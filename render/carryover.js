@@ -14,21 +14,23 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.16';
-import { проставитьДень } from './msg-feed.js?v=23.90.16';
-import { normalizeJSONData } from '../schema.js?v=23.90.16';
-import { settings } from '../settings.js?v=23.90.16';
-import { статусРужья } from '../codes.js?v=23.90.16';
-import { extractHudBlock } from '../hud-block.js?v=23.90.16';
-import { развернутьHUD } from '../offload.js?v=23.90.16';
-import { namesLikelySame } from '../names.js?v=23.90.16';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.16';
-import { readParsed, writeParsed } from '../store.js?v=23.90.16';
-import { разобратьПричину, сверитьСдвиг } from '../turn-notes.js?v=23.90.16';
-import { ключСлуха } from './rumor-times.js?v=23.90.16';
-import { применитьСтупени, ступениВкл } from './trust-stages.js?v=23.90.16';
-import { getSafeUserName } from '../utils.js?v=23.90.16';
-import { полеВкл } from '../deep-fields.js?v=23.90.16';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.17';
+import { проставитьДень } from './msg-feed.js?v=23.90.17';
+import { normalizeJSONData } from '../schema.js?v=23.90.17';
+import { settings } from '../settings.js?v=23.90.17';
+import { статусРужья } from '../codes.js?v=23.90.17';
+import { extractHudBlock } from '../hud-block.js?v=23.90.17';
+import { развернутьHUD } from '../offload.js?v=23.90.17';
+import { namesLikelySame } from '../names.js?v=23.90.17';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.17';
+import { readParsed, writeParsed } from '../store.js?v=23.90.17';
+import { разобратьПричину, сверитьСдвиг } from '../turn-notes.js?v=23.90.17';
+import { ключСлуха } from './rumor-times.js?v=23.90.17';
+import { применитьСтупени, ступениВкл } from './trust-stages.js?v=23.90.17';
+import { getSafeUserName } from '../utils.js?v=23.90.17';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.17';
+import { сPhoneST } from '../phone-st-link.js?v=23.90.17';
+import { полеВкл } from '../deep-fields.js?v=23.90.17';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
@@ -594,6 +596,13 @@ function наложить(накоплено, ход, предел, предел
  * (сохранение, регенерация) ничего не заметили.
  */
 export function mergeCarryOver(data, messageElement) {
+  // Чей телефон (phone-owner.js): телефон не того владельца в ходе не показываем.
+  // Телефон {{user}} при связи с Phone-ST (phone-st-link.js) — его переписки и
+  // кошелёк к этому ходу, поверх всего перенесённого.
+  const номер = Number(messageElement && messageElement.getAttribute && messageElement.getAttribute('mesid'));
+  return сPhoneST(переносХодов(телефонПоНастройке(data), messageElement), Number.isInteger(номер) ? номер : Infinity);
+}
+function переносХодов(data, messageElement) {
   if (!data || settings.carryOver === false) return data;
 
   const индекс = Number(messageElement && messageElement.getAttribute('mesid'));
@@ -627,12 +636,18 @@ export function mergeCarryOver(data, messageElement) {
   // где он был: вкладка показывает тот телефон, без чужих переписок.
   const прошлые = [];
   for (let i = начало; i < индекс && i < chat.length; i++) прошлые.push([i, разобратьХод(chat[i])]);
-  const своиТелефоны = settings.phoneWhenCharAway === 'present' || settings.phoneWhenCharAway === 'both';
+  // При телефоне {{user}} (настройка «Чей телефон») — тоже: у {{user}} и у
+  // персонажа телефоны разные, и ход с чужим владельцем в этот не идёт.
+  const своиТелефоны = телефонВОтсутствие() !== 'char' || чейТелефон() !== 'char';
   let владелецСейчас = своиТелефоны ? владелецТелефонаХода(data) : '';
   if (своиТелефоны && !владелецСейчас) {
-    for (let j = прошлые.length - 1; j >= 0 && !владелецСейчас; j--) владелецСейчас = прошлые[j][1] ? владелецТелефонаХода(прошлые[j][1]) : '';
+    // Телефон не того владельца по настройке «Чей телефон» владельцем этого не считается.
+    for (let j = прошлые.length - 1; j >= 0 && !владелецСейчас; j--) { const в = прошлые[j][1] ? владелецТелефонаХода(прошлые[j][1]) : ''; владелецСейчас = основнойНеПоНастройке(в) ? '' : в; }
   }
   const чужойТелефон = (ход) => {
+    // Телефон не того владельца по настройке «Чей телефон» — всегда чужой:
+    // при «персонажа» так отсекается телефон {{user}}, записанный моделью по ошибке.
+    if (основнойНеПоНастройке(владелецТелефонаХода(ход))) return true;
     if (!владелецСейчас) return false;
     const в = владелецТелефонаХода(ход);
     return !!в && !namesLikelySame(в, владелецСейчас);
@@ -730,7 +745,15 @@ export function mergeCarryOver(data, messageElement) {
     });
   }
   // Второй телефон (phx, настройка «оба») — свой перенос по ходам.
-  if (data.phone2 && typeof data.phone2 === 'object') итог.phone2 = второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, итог.phone);
+  if (телефонИгрокаВторым()) {
+    // Телефон {{user}} второй вкладкой — каждый ход, даже если модель его не
+    // прислала: копится из прошлых ходов, где он был вторым или основным.
+    const игрок = имяИгрока() || '{{user}}';
+    const свой = data.phone2 && typeof data.phone2 === 'object' ? data.phone2 : { chatsMap: {}, phone: { owner: игрок } };
+    const тел = второйТелефонСПрошлым({ ...data, phone2: свой }, прошлые, предел, пределСообщений, итог.phone, игрок);
+    const есть = Object.keys(тел.chatsMap || {}).length || ['contacts', 'notes', 'gallery', 'maps', 'calendar', 'search', 'callLog'].some(к => Array.isArray(тел.phone[к]) && тел.phone[к].length);
+    итог.phone2 = есть ? тел : (data.phone2 || null);
+  } else if (data.phone2 && typeof data.phone2 === 'object') итог.phone2 = второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, итог.phone);
   // Мир остаётся таким, каким его прислал текущий ход.
   return итог;
 }
@@ -738,8 +761,8 @@ export function mergeCarryOver(data, messageElement) {
 // Телефон того, за кем идёт сюжет: копим ходы, где телефон того же владельца
 // был вторым (phx) или основным (настройка «того, за кем сюжет» раньше).
 // Телефон {{char}} сюда не попадает, его переписки — тоже.
-function второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, основной) {
-  const кто = владелецТелефонаХода(data.phone2);
+function второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, основной, владелец = '') {
+  const кто = владелецТелефонаХода(data.phone2) || владелец;
   const накоплено = {
     chatsMap: {}, intercepts: [],
     memory: { timeline: [], important: [], secrets: [], guns: [] },
@@ -747,7 +770,8 @@ function второйТелефонСПрошлым(data, прошлые, пре
     letters: [], overheard: [],
     satchel: { notes: [], maps: [], calendar: [], documents: [], keepsakes: [] },
   };
-  const тот = (тел) => !!тел && !!кто && namesLikelySame(владелецТелефонаХода(тел), кто);
+  // {{user}} модель пишет то именем, то макросом — это один владелец.
+  const тот = (тел) => { if (!тел || !кто) return false; const в = владелецТелефонаХода(тел); return namesLikelySame(в, кто) || (владелецИгрок(кто) && владелецИгрок(в)); };
   for (const [, ход] of прошлые) {
     if (!ход) continue;
     const тел = тот(ход.phone2) ? ход.phone2 : тот({ phone: ход.phone, chatsMap: ход.chatsMap }) ? { phone: ход.phone, chatsMap: ход.chatsMap } : null;

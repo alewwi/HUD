@@ -659,8 +659,11 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.16**:
+The latest version is **23.90.17**:
 
+- 📱 "Whose phone": the character's, the user's or both — two tabs. On the user's phone the model writes only what others do.
+- 🔗 Phone-ST link: the user's chats and wallet come from it, spending goes into Daily life; the model doesn't write them, the request is shorter.
+- Phone settings have their own "📱 Phone" subgroup with clear sections.
 - Edit one item at a time: tapping a secret, gun, news item or contact opens just that item. The secret window: "Remove from secret" removes the person together with how they learned it, ✕ erases only "How they learned". "Meanwhile" can be edited and deleted too.
 - Phone look: ready themes and bubble palettes, bubble style, "My presets", the lock screen clock (size, weight, colour, date), wallpaper dimming and blur, tile order and a dock on the home screen.
 - Maps: the Traffic and Where am I buttons no longer drift past the map edge.

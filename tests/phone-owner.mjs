@@ -104,6 +104,55 @@ const хвост = (снимокОба.match(/Мама -> Лена: \d/g) || [])
 проверить('«оба»: phx в снимке, переписки — хвостом, как у основного телефона', снимокОба.includes('"phx":{"ow":"Лена"') && хвост > 0 && хвост < 8, снимокОба);
 проверить('легенда снимка объясняет phx и phc', Sn.легендаСнимка(снимокОба).includes('second phone') && Sn.легендаСнимка(снимок).includes("{{char}}'s own phone as it was left"));
 
+// --- «Чей телефон» (phoneOwner, phone-owner.js): персонажа, юзера, оба -------
+// Игрок — Вера (name1), персонаж — Глеб (name2).
+settings.phoneWhenCharAway = 'char';
+settings.phoneOwner = 'user';
+const pUser = await промпт({ nsfw: false });
+проверить('«юзера»: владелец всегда {{user}}, правило «не писать за {{user}}», без phx',
+  pUser.includes("ALWAYS {{user}} — the same name as phn.ow") && pUser.includes("ALWAYS {{user}}, the same name every turn") && pUser.includes("📱 {{user}}'S PHONE") && pUser.includes('never answer for {{user}}')
+  && pUser.includes("The phone (cm, phn) is {{user}}'s own") && !pUser.includes('"phx"') && !pUser.includes('ALWAYS {{char}}, the same name every turn'));
+const регенЮзера = P.промптТелефона(pUser);
+проверить('«юзера»: перегенерация телефона — телефон {{user}} и то же правило', регенЮзера.includes('with the phone of {{user}}') && регенЮзера.includes("📱 {{user}}'S PHONE"));
+settings.phoneOwner = 'both';
+settings.phoneWhenCharAway = 'both';
+const pДва = await промпт({ nsfw: false });
+проверить('«юзера и персонажа»: основной — {{char}}, phx — всегда {{user}}; «оба» при отсутствии не работает',
+  pДва.includes('ALWAYS {{char}}, the same name every turn') && pДва.includes("\"ow\": \"[ALWAYS {{user}} — {{user}}'s own phone, every turn") && !pДва.includes('ONLY while {{char}} is NOT in the scene')
+  && pДва.includes("On {{user}}'s phone (phx)") && pДва.includes("{{user}}'s own phone is phx, every turn."));
+проверить('«юзера и персонажа»: перегенерация просит и phx', P.промптТелефона(pДва).includes(`"phx" — {{user}}'s own phone`));
+settings.phoneOwner = 'char';
+settings.phoneWhenCharAway = 'char';
+проверить('«персонажа»: инструкция как раньше, без правила телефона игрока', (await промпт({ nsfw: false })) === pChar);
+
+const тВеры = { cm: { 'Аня': { ow: 'Вера', ms: ['Аня -> Вера: Привет | 18:00 | Read'] } }, phn: { ow: 'Вера', ct: [{ n: 'Аня' }] } };
+const тВерыНовый = { cm: { 'Кира': { ow: 'Вера', ms: ['Кира -> Вера: Ты дома? | 20:00 | Unread'] } }, phn: { ow: 'Вера' } };
+чат.length = 0;
+чат.push({ is_user: true, mes: 'привет' }, ход(тГлеба), { is_user: true, mes: 'дальше' }, ход(тВеры), { is_user: true, mes: 'ещё' }, ход(тВерыНовый));
+const ход5 = (режим) => { settings.phoneOwner = режим; return C.mergeCarryOver(данные(5), сообщение(5)); };
+const чаты = (д) => Object.keys((д && д.chatsMap) || {}).sort().join();
+проверить('«персонажа»: телефон Веры (игрока) не показывается и не переносится — виден прежний телефон Глеба', чаты(ход5('char')) === 'Лена', чаты(ход5('char')));
+проверить('«юзера»: только переписки Веры, без Глеба', чаты(ход5('user')) === 'Аня,Кира', чаты(ход5('user')));
+const два = ход5('both');
+проверить('«юзера и персонажа»: основной — Глеба, второй — Веры, собранный из ходов, где он был основным',
+  чаты(два) === 'Лена' && два.phone2 && чаты(два.phone2) === 'Аня,Кира', чаты(два) + ' / ' + чаты(два && два.phone2));
+// Первый ход без прошлых: телефон игрока при «персонажа» отбрасывается сразу.
+settings.phoneOwner = 'char';
+проверить('«персонажа»: телефон игрока в первом же ходе — пустой', чаты(C.mergeCarryOver(данные(3), сообщение(0))) === '');
+
+// Снимок: модель видит телефон того, чей он по настройке.
+чат.length = 0;
+чат.push({ is_user: true, mes: 'привет' }, ход(тГлеба), { is_user: true, mes: 'дальше' }, ход(тВеры));
+const снимокНа3 = (режим) => { settings.phoneOwner = режим; return Sn.строкаСнимка(Sn.собратьСнимок(чат[3].mes), false); };
+const сChar = снимокНа3('char');
+проверить('снимок «персонажа»: вместо телефона Веры — последний телефон Глеба', /"phn":\{"ow":"Глеб"/.test(сChar) && !сChar.includes('"Аня"'), сChar);
+const сUser = снимокНа3('user');
+проверить('снимок «юзера»: телефон Веры', /"phn":\{"ow":"Вера"/.test(сUser) && !сUser.includes('"Лена"'), сUser);
+const сДва = снимокНа3('both');
+проверить('снимок «юзера и персонажа»: основной — Глеба, phx — Веры из истории', /"phn":\{"ow":"Глеб"/.test(сДва) && /"phx":\{"ow":"Вера"/.test(сДва) && сДва.includes('"Аня"'), сДва);
+проверить('легенда снимка: phx — телефон {{user}}', Sn.легендаСнимка(сДва).includes("{{user}}'s own phone"));
+settings.phoneOwner = 'char';
+
 settings.phoneWhenCharAway = было ?? 'char';
 console.log(`\nпроверок: ${проб}, провалов: ${провалов}`);
 process.exitCode = провалов ? 1 : 0;

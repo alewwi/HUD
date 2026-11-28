@@ -36,6 +36,8 @@
 .hud-guide-tip { margin: 8px 0; padding: 8px 12px; border-radius: 10px; font-size: 13px;
   background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 12%, transparent); border-left: 3px solid var(--hud-accent, #8c5ad2); }
 .hud-guide-note { opacity: .78; font-style: italic; }
+/* Подзаголовок внутри подгруппы настроек (settings-ui.js, .hud-set-subhead). */
+.hud-guide-subhead { list-style: none; margin: 10px 0 2px; font-weight: 700; font-size: .92em; opacity: .8; }
 .hud-guide-opts { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0 2px; }
 .hud-guide-opts span { padding: 1px 8px; border-radius: 999px; font-size: 11.5px; line-height: 1.6;
   background: color-mix(in srgb, var(--hud-text, #e6e6ee) 7%, transparent); border: 1px solid color-mix(in srgb, var(--hud-border, rgba(255, 255, 255, .14)) 80%, transparent); }

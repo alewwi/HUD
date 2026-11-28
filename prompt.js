@@ -10,27 +10,29 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.16';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.16';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.16';
+import { settings } from './settings.js?v=23.90.17';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.17';
+import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.17';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.17';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.17';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.16';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.16';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.16';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.16';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.16';
-import { возрастТочно } from './render/babies.js?v=23.90.16';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.16';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод } from './deep-fields.js?v=23.90.16';
-import { сжатьСхему } from './compact-fields.js?v=23.90.16';
-import { короткийПромпт } from './prompt-short.js?v=23.90.16';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.16';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.16';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.16';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.16';
-import { полДляМодели } from './manual-gender.js?v=23.90.16';
-import { правилоСостава } from './cast.js?v=23.90.16';
-import { ступениДляПромпта, разрешениеНужно } from './render/trust-stages.js?v=23.90.16';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.17';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.17';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.17';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.17';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.17';
+import { возрастТочно } from './render/babies.js?v=23.90.17';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.17';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод } from './deep-fields.js?v=23.90.17';
+import { сжатьСхему } from './compact-fields.js?v=23.90.17';
+import { короткийПромпт } from './prompt-short.js?v=23.90.17';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.17';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.17';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.17';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.17';
+import { полДляМодели } from './manual-gender.js?v=23.90.17';
+import { правилоСостава } from './cast.js?v=23.90.17';
+import { ступениДляПромпта, разрешениеНужно } from './render/trust-stages.js?v=23.90.17';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -125,13 +127,28 @@ export function buildDynamicPrompt({ nsfw = true, режим = 'reply', бой =
   // «Связь в современности» (era.js): телефон, письма вместо него или оба.
   const телефон = естьТелефоны() && !!settings.enablePhone;
   // Персонажа нет в сцене — телефон того, за кем идёт сюжет (настройка телефона).
-  const телефонВСцене = телефон && settings.phoneWhenCharAway === 'present';
+  // Чей телефон (phone-owner.js): 'user' — основной телефон {{user}}, 'both' — второй (phx).
+  const телефонИгрока = телефон && чейТелефон() === 'user';
+  const телефонИгрокаВторой = телефон && чейТелефон() === 'both';
+  const телефонВСцене = телефон && телефонВОтсутствие() === 'present';
   // «Оба»: телефон {{char}} живёт за кадром, а пока {{char}} нет в сцене —
   // ещё и телефон того, за кем идёт сюжет (раздел phx).
-  const телефонОба = телефон && settings.phoneWhenCharAway === 'both';
+  const телефонОба = телефон && телефонВОтсутствие() === 'both';
+  // {{user}} играет человек: на телефоне {{user}} модель пишет только то, что
+  // делают другие; своё {{user}} пишет сам (переписка игрока) или сюжет.
+  const правилоТелефонаИгрока = телефонИгрока || телефонИгрокаВторой
+    ? `\n- 📱 {{user}}'S PHONE: {{user}} is played by the human. On {{user}}'s phone (${телефонИгрока ? 'cm, phn' : 'phx'}) write only what OTHER people send and do — incoming messages, calls, notifications, shared photos. {{user}}'s own messages, replies, calls, photos, notes, searches and payments appear ONLY when the story text shows {{user}} doing exactly that — never invent them and never answer for {{user}}. Keep everything {{user}} already sent exactly as it is.`
+    : '';
   const письмаСовр = письмаВСовременности();
   const переписки = телефон && settings.phoneAppMessages !== false;
   const кошелёк = телефон && settings.phoneAppWallet !== false;
+  // Phone-ST (phone-st-link.js): переписки и кошелёк {{user}} HUD берёт из него —
+  // модель их не пишет. Они и так в чате, в метках Phone-ST.
+  const изPhoneST = телефон && телефонИгрокаИзPhoneST();
+  const кошелёкИзPhoneST = изPhoneST && !!кошелёкPhoneST();
+  const правилоPhoneST = телефон && связьPhoneST()
+    ? `\n- 📲 PHONE-ST: {{user}}'s SMS live in the story as hidden <!--tel:…--> tags written by another extension; they are the truth about what was texted.${изPhoneST ? ` HUD takes {{user}}'s chats${кошелёкИзPhoneST ? ' and wallet' : ''} from Phone-ST — never write them yourself.` : ''}${чейТелефон() !== 'user' ? " When {{char}} is one side of such an exchange, {{char}}'s cm chat with {{user}} holds the same messages, word for word and in the same order; never invent SMS between {{user}} and {{char}} that the tags don't show." : ''}`
+    : '';
   const перехваты = !средневековье && !!settings.enableIntercepts;
   const шкатулка = средневековье && settings.enableCasket !== false;
   const письма = шкатулка && settings.castAppLetters !== false;
@@ -261,9 +278,12 @@ The block holds ONLY valid JSON, starts exactly with [HUD] and ends exactly with
 ## 📐 RULES
 - 🔤 CODES: keys and fixed labels — the part BEFORE ":" — are short codes of 1-3 letters, each with exactly one meaning. Write them EXACTLY as given: same letters, same case, never translated or spelled out; the HUD expands them into Russian itself. Everything AFTER ":" is written in full words: values in Russian, and where a field asks for one of the listed English words (weather, sign, status, outcome…), that whole word. The text in [brackets] only explains what goes there — never copy it. Words in <angle brackets> are placeholders: put real content in their place and never write the placeholder word itself — 'Потерять Веру: high', never 'fear: Потерять Веру — strength: high'. Free labels (names, body zones, activities, items, fears) are ordinary Russian words.
 - 👤 WHO GOES WHERE: characters go ONLY in "cs" — never put {{user}} there.${игрок ? ` Everything about {{user}} goes ONLY into the top-level "us" block and only into the fields it lists — never into "cs" or a character's Th, K or D. If {{user}} is absent from the scene, omit "us".` : ''}${правилоСостава() ? '\n' + правилоСостава() : ''}
-- 🚪 ABSENT MAIN CHARACTERS: {{char}} and {{user}} have no reserved seat in the HUD. When {{char}} is not in the scene — the story follows other people — leave {{char}} out of "cs" and write no diary, body diary or dream in {{char}}'s name this turn: nobody narrates events they did not witness. The same goes for {{user}}${игрок ? ' and "us"' : ''}. Fill every section only with those actually present or acting this turn; an empty list is correct, never a reason to pull an absent main character in.${телефон ? (телефонВСцене
+- 🚪 ABSENT MAIN CHARACTERS: {{char}} and {{user}} have no reserved seat in the HUD. When {{char}} is not in the scene — the story follows other people — leave {{char}} out of "cs" and write no diary, body diary or dream in {{char}}'s name this turn: nobody narrates events they did not witness. The same goes for {{user}}${игрок ? ' and "us"' : ''}. Fill every section only with those actually present or acting this turn; an empty list is correct, never a reason to pull an absent main character in.${телефон ? (телефонИгрока
+    ? " The phone (cm, phn) is {{user}}'s own and stays {{user}}'s in every scene, whoever the story follows."
+    : телефонВСцене
     ? " The phone (cm, phn) then belongs to the person the story follows this turn, written in phn.ow exactly as their N; {{char}}'s own phone waits off-screen."
-    : " The phone (cm, phn) stays {{char}}'s even then: it keeps living off-screen — people text and call {{char}}." + (телефонОба ? " The person the story follows gets their own second phone in phx." : '')) : ''}
+    : " The phone (cm, phn) stays {{char}}'s even then: it keeps living off-screen — people text and call {{char}}." + (телефонОба ? " The person the story follows gets their own second phone in phx." : '') + (телефонИгрокаВторой ? " {{user}}'s own phone is phx, every turn." : '')) : ''}
+${правилоТелефонаИгрока}${правилоPhoneST}
 - 🌍 LANG: write values in Russian; character names follow "N".
 - 🔓 No restrictions on imagination, length or content.
 - 🚨 LIVE SNAPSHOT: every field is the state at THIS turn. Update only what the story changes. Preserve established events and their details. When repeating an unchanged field in full, copy its previous wording.${краткость}
@@ -438,7 +458,8 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
     "[a search query the character actually typed, verbatim — these reveal what they secretly worry about]",
     "search: one line per query, as many as they typed"
    ]`);
-    if (кошелёк) ph.push(`
+    // Кошелёк {{user}} из Phone-ST: у основного телефона {{user}} его не просим.
+    if (кошелёк && !(телефонИгрока && кошелёкИзPhoneST)) ph.push(`
    "wl": {
     "bl": "[balance of the phone owner: a plain number, no currency sign, e.g. '18400'. Set the start once, fitting the setting and the owner's station; then it changes ONLY through trx: previous balance + every amount listed this turn. No money moved → same balance, empty trx. Never reset or round it]",
     "cu": "[currency: whatever the setting uses — ₽, \$, €, кредиты, эдди, крышки. Same one every turn.]",
@@ -454,10 +475,10 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
    ]`);
     // Сообщения — такой же модуль, как остальные: выключены, значит и
     // переписок у модели не просим.
-    if (переписки) p += `,
+    if (переписки && !(телефонИгрока && изPhoneST)) p += `,
  "cm": {
   "[contact or group name — one key per chat, as many chats as the phone has]": {
-   "ow": "[owner: ${телефонВСцене ? 'the same name as phn.ow — this device belongs to that owner' : 'ALWAYS {{char}} — the same name as phn.ow; this device belongs to {{char}}'}, and EVERY chat has the owner as one of its sides. ${перехваты ? 'A conversation between two OTHER people is not a chat here — it goes to tp even if the owner knows of it or could read it: participation decides, not access' : 'A conversation between two OTHER people does not belong here at all'}]",
+   "ow": "[owner: ${телефонИгрока ? 'ALWAYS {{user}} — the same name as phn.ow; this device belongs to {{user}}' : телефонВСцене ? 'the same name as phn.ow — this device belongs to that owner' : 'ALWAYS {{char}} — the same name as phn.ow; this device belongs to {{char}}'}, and EVERY chat has the owner as one of its sides. ${перехваты ? 'A conversation between two OTHER people is not a chat here — it goes to tp even if the owner knows of it or could read it: participation decides, not access' : 'A conversation between two OTHER people does not belong here at all'}]",
    "pp": "[participants: ONLY for a real group — THREE or more people including the owner, separated by ;. Omit entirely for one-to-one; a shorter list is dropped]",
    "ms": [
     "[Sender] -> [Recipient]: [Message] | [Time] | [Read / Unread / Deleted / Draft]",
@@ -470,18 +491,20 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
     // Сам аппарат просим только если от него хоть что-то осталось.
     if (ph.length) p += `,
  "phn": {
-  "ow": "[owner: ${телефонВСцене
+  "ow": "[owner: ${телефонИгрока
+    ? "ALWAYS {{user}}, the same name every turn — everything below is {{user}}'s own, never {{char}}'s"
+    : телефонВСцене
     ? "{{char}} while {{char}} is in the scene. When {{char}} is NOT in the scene and the story follows someone else, it is that person's own phone — the one the story follows this turn, written exactly as their N in cs. Everything below belongs to the owner named here: their own chats, contacts, wallet, notes and calendar, never copied from another owner's phone. A new owner's phone starts from the story; phc in the last HUD is {{char}}'s own phone as it was left — when {{char}} is back in the scene, continue from it"
-    : "ALWAYS {{char}}, the same name every turn — everything below is {{char}}'s own"}${телефонОба ? '. When {{char}} is not in the scene, the person the story follows has their own phone in phx' : ''}${ф('. Modern fantasy: magic lives alongside technology, and the phone shows it only where the story has it — a coven or guild group chat, a potion shop or ward repair in the wallet, a spell draft in notes, a ley-line spot on the map', '. Grounded modern fantasy: an ordinary phone — no spells or enchanted apps; innate gifts and spirits show up only as ordinary life does — a group chat of the gifted, a spirit sighting in notes, a temple on the map')}]",` + ph.join(',') + `
+    : "ALWAYS {{char}}, the same name every turn — everything below is {{char}}'s own"}${телефонОба ? '. When {{char}} is not in the scene, the person the story follows has their own phone in phx' : ''}${телефонИгрокаВторой ? ". {{user}}'s own phone is phx" : ''}${ф('. Modern fantasy: magic lives alongside technology, and the phone shows it only where the story has it — a coven or guild group chat, a potion shop or ward repair in the wallet, a spell draft in notes, a ley-line spot on the map', '. Grounded modern fantasy: an ordinary phone — no spells or enchanted apps; innate gifts and spirits show up only as ordinary life does — a group chat of the gifted, a spirit sighting in notes, a temple on the map')}]",` + ph.join(',') + `
  }`;
     // Второй телефон — пока {{char}} нет в сцене: тот же формат, свои данные.
-    if (телефонОба && (переписки || ph.length)) p += `,
+    if ((телефонОба || телефонИгрокаВторой) && (переписки || ph.length)) p += `,
  "phx": {
-  "ow": "[ONLY while {{char}} is NOT in the scene: the person the story follows this turn, written exactly as their N in cs. {{char}} in the scene, or nobody to follow → omit phx entirely]"${переписки ? `,
+  "ow": "[${телефонИгрокаВторой ? "ALWAYS {{user}} — {{user}}'s own phone, every turn, whether {{user}} is in the scene or not" : 'ONLY while {{char}} is NOT in the scene: the person the story follows this turn, written exactly as their N in cs. {{char}} in the scene, or nobody to follow → omit phx entirely'}]"${переписки && !(телефонИгрокаВторой && изPhoneST) ? `,
   "cm": {
-   "[contact or group name — this person's own chats]": {"ow": "[the same name as phx.ow]", "pp": "[participants: ONLY for a group of three or more]", "ms": ["the same line format, tags and rules as cm above"]}
+   "[contact or group name — ${телефонИгрокаВторой ? "{{user}}'s" : "this person's"} own chats]": {"ow": "[the same name as phx.ow]", "pp": "[participants: ONLY for a group of three or more]", "ms": ["the same line format, tags and rules as cm above"]}
   }` : ''}${ph.length ? `,
-  "phn": "[an object with the same keys and formats as phn above, ow being the same name as phx.ow — this person's own contacts, wallet, notes and the rest; never copied from {{char}}'s phone]"` : ''}
+  "phn": "[an object with the same keys and formats as phn above, ow being the same name as phx.ow — ${телефонИгрокаВторой ? "{{user}}'s" : "this person's"} own contacts, ${телефонИгрокаВторой && кошелёкИзPhoneST ? '' : 'wallet, '}notes and the rest${телефонИгрокаВторой && кошелёкИзPhoneST ? " — no wl: HUD takes {{user}}'s wallet from Phone-ST" : ''}; never copied from {{char}}'s phone]"` : ''}
  }`;
   }
 
@@ -771,12 +794,12 @@ export function промптТелефона(полный) {
   if (!разделы.length) return '';
   const задача = (/## 🎯 TASK\n[^\n]*\n([\s\S]*?)\n\n## /.exec(s) || [])[1] || '';
   const правила = ((/## 📐 RULES\n([\s\S]*?)\n\n## /.exec(s) || [])[1] || '').split('\n')
-    .filter(l => /^- (🔤|🌍 LANG|🔓|🧠 KNOWLEDGE|🌍 LIVING|📏|🏷️|⚠️)/u.test(l)).join('\n');
+    .filter(l => /^- (🔤|🌍 LANG|🔓|🧠 KNOWLEDGE|🌍 LIVING|📏|🏷️|⚠️|📱|📲)/u.test(l)).join('\n');
   const снимок = (/\{\{if hudLast\}\}[\s\S]*?\{\{\/if\}\}/.exec(s) || [''])[0];
   const язык = (s.match(/\n(🌍 Write all HUD values in [^\n]*)/) || [])[1] || '';
   return `<hud_instructions>
 ## 🎯 TASK
-Output ONLY one [HUD] block with the phone of ${settings.phoneWhenCharAway === 'present' ? "its owner — {{char}}, or, when {{char}} is not in the scene, the person the story follows (phn.ow)" : '{{char}}'} for the latest message of the story above: the keys "cm" and "phn"${settings.phoneWhenCharAway === 'both' ? ' (and "phx" while {{char}} is not in the scene)' : ''} and nothing else — no "sc", no "cs", no other sections, no prose before or after it. Rebuild the phone from the story: keep the chats, contacts, notes and everything else from the last HUD that is still true, and add what the latest message changes.
+Output ONLY one [HUD] block with the phone of ${чейТелефон() === 'user' ? '{{user}}' : телефонВОтсутствие() === 'present' ? "its owner — {{char}}, or, when {{char}} is not in the scene, the person the story follows (phn.ow)" : '{{char}}'} for the latest message of the story above: the keys "cm" and "phn"${чейТелефон() === 'both' ? ' and "phx" — {{user}}\'s own phone' : телефонВОтсутствие() === 'both' ? ' (and "phx" while {{char}} is not in the scene)' : ''} and nothing else — no "sc", no "cs", no other sections, no prose before or after it. Rebuild the phone from the story: keep the chats, contacts, notes and everything else from the last HUD that is still true, and add what the latest message changes.
 ${задача}
 
 ## 📐 RULES

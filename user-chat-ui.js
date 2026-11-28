@@ -11,22 +11,23 @@
 //
 // Грузится при первом касании поля или кнопки (index.js, загрузитьПереписку).
 
-import { settings } from './settings.js?v=23.90.16';
-import { escapeHtml, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.16';
-import { G_ICONS } from './render/icons.js?v=23.90.16';
-import { msgKey, путьСнимка } from './render/msg-parts.js?v=23.90.16';
-import { разобратьСообщение } from './render/msg-feed.js?v=23.90.16';
-import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.16';
-import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.16';
-import { английский, языкЗначенийМодели } from './i18n.js?v=23.90.16';
-import { фотоПоИмени } from './avatars.js?v=23.90.16';
+import { settings } from './settings.js?v=23.90.17';
+import { естьВторойТелефон, телефонИгрокаВторым } from './phone-owner.js?v=23.90.17';
+import { escapeHtml, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.17';
+import { G_ICONS } from './render/icons.js?v=23.90.17';
+import { msgKey, путьСнимка } from './render/msg-parts.js?v=23.90.17';
+import { разобратьСообщение } from './render/msg-feed.js?v=23.90.17';
+import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.17';
+import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.17';
+import { английский, языкЗначенийМодели } from './i18n.js?v=23.90.17';
+import { фотоПоИмени } from './avatars.js?v=23.90.17';
 import {
   этоИгрок, чатСИгроком, перехватИгрока, времяОтправки, строкаИгрока, найтиПереписку, дописатьВПереписку,
   удалитьСтрокуИгрока, промптОтвета, разобратьОтвет, применитьЗвонок, запомнитьПереписку,
   ключЧерновика, черновикИгрока, запомнитьЧерновик, сторонаСтроки,
   имяФайлаСнимка, новыеСнимки, вписатьОписанияСнимков, именаИгрока,
   номерЗвонка, длительностьЗвонка, строкаЗвонка, промптЗвонка, разобратьЗвонок, разобратьЗвонокСТемой, запомнитьЗвонок, найтиЗвонок,
-} from './user-chat.js?v=23.90.16';
+} from './user-chat.js?v=23.90.17';
 
 // Всё нужное из index.js (геттеры — значения живые): showHudToast,
 // последнийHUD, hudНомера, разборНомера, записатьПереписку, идётОтвет,
@@ -857,12 +858,14 @@ function перепискиИгрока(номер) {
     for (const [ключ, ч] of Object.entries(карта || {})) {
       if (!ч || !чатСИгроком(ключ, { pp: ч.participants, ms: ч.messages }, именаИгрока(игрок(), (где === 'phx' ? данные.phone2 && данные.phone2.phone && данные.phone2.phone.contacts : данные.phone && данные.phone.contacts) || []))) continue;
       const pp = String(ч.participants || '').split(/[;,]/).map(x => x.trim()).filter(Boolean).filter(x => !этоИгрок(x, игрок()));
-      const имя = pp.length > 1 ? ключ : (String(ч.owner || '').trim() || владелецТелефона(hud, где, данные) || ключ);
-      out.push({ место: { где, ключ, игрок: игрок(), тело: null }, имя, подпись: где === 'phx' ? 'Второй телефон' : 'Сообщения' });
+      // На телефоне {{user}} (настройка «Чей телефон») владелец — сам игрок: подпись — собеседник.
+      const владелец = String(ч.owner || '').trim() || владелецТелефона(hud, где, данные) || '';
+      const имя = pp.length > 1 || !владелец || этоИгрок(владелец, игрок()) ? ключ : владелец;
+      out.push({ место: { где, ключ, игрок: игрок(), тело: null }, имя, подпись: где === 'phx' ? (телефонИгрокаВторым() ? 'Телефон игрока' : 'Второй телефон') : 'Сообщения' });
     }
   };
   if (settings.enablePhone !== false) изТелефона(данные.chatsMap, 'cm');
-  if (данные.phone2 && settings.phoneWhenCharAway === 'both') изТелефона(данные.phone2.chatsMap, 'phx');
+  if (данные.phone2 && естьВторойТелефон()) изТелефона(данные.phone2.chatsMap, 'phx');
   if (settings.enableIntercepts !== false) {
     for (const п of данные.intercepts || []) {
       if (!п || !перехватИгрока({ tg: п.target, cn: п.chatName, pp: п.participants, ms: п.messages }, игрок())) continue;

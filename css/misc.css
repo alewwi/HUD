@@ -1691,6 +1691,12 @@
 .hud-set-group.hud-set-sub { background: rgba(255,255,255,.025); border-radius: 7px; }
 .hud-set-group.hud-set-sub > summary { font-size: 12.5px; padding-top: 7px; padding-bottom: 7px; }
 .hud-set-body > .hud-set-sub { margin-top: 4px; }
+/* Подзаголовок внутри подгруппы («Чей телефон», «Экраны»): делит длинный
+   список на смысловые куски, сам ничего не переключает. */
+.hud-set-subhead { margin: 10px 0 2px; padding-top: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; opacity: .7;
+  border-top: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 14%, transparent); }
+.hud-set-body > .hud-set-subhead:first-child { margin-top: 2px; padding-top: 0; border-top: 0; }
+.hud-set-group[hidden] { display: none !important; }
 .hud-set-check { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-wrap: wrap; }
 .hud-set-check[hidden] { display: none; }
 .hud-set-num { background: rgba(0,0,0,.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px; }

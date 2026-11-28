@@ -18,21 +18,23 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.16';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.16';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.16';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.16';
-import { settings } from '../settings.js?v=23.90.16';
-import { градусы } from '../units.js?v=23.90.16';
-import { разобратьХод } from './carryover.js?v=23.90.16';
-import { моментСцены } from './intimacy.js?v=23.90.16';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.16';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.16';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.16';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.16';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.90.16';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.16';
-import { английский } from '../i18n.js?v=23.90.16';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.17';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.17';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.17';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.17';
+import { settings } from '../settings.js?v=23.90.17';
+import { градусы } from '../units.js?v=23.90.17';
+import { разобратьХод } from './carryover.js?v=23.90.17';
+import { моментСцены } from './intimacy.js?v=23.90.17';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.17';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.17';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.17';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.17';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.90.17';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.17';
+import { английский } from '../i18n.js?v=23.90.17';
+import { чейТелефон } from '../phone-owner.js?v=23.90.17';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.17';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -682,6 +684,22 @@ export function журналБыта(chat, конец = chat ? chat.length : 0, 
         const ключТрх = 'trx|' + норм(что).slice(0, 40) + '|' + сумма + '|' + (когда.точно ? Math.floor(tt / СУТКИ) : '');
         добавить({ вид: сумма < 0 ? 'buy' : 'income', что, сумма: Math.abs(сумма), t: tt, источник: 'trx', заметка: текст(x.note), ключ: ключТрх });
         if (сумма < 0) цены.set(норм(что), { что, сумма: Math.abs(сумма), t: tt });
+      }
+    }
+    // Деньги {{user}} из Phone-ST (phone-st-link.js) при телефоне {{user}}: модель
+    // кошелёк тогда не пишет. Один раз, на последнем ходу журнала; операция
+    // встаёт в ход, к которому она относится по времени отправки сообщений.
+    if (j === ходы[ходы.length - 1].j && чейТелефон() === 'user') {
+      const gp = кошелёкPhoneST(j);
+      if (gp) {
+        if (!пусто(текст(gp.balance))) { баланс = текст(gp.balance); валюта = текст(gp.currency) || валюта; }
+        for (const x of gp.transactions) {
+          const сумма = суммаТрх(x.amount);
+          if (сумма === null || !текст(x.title)) continue;
+          const ход = ходы.find(h => h.j >= x.__ход) || ходы[ходы.length - 1];
+          добавить({ вид: сумма < 0 ? 'buy' : 'income', что: текст(x.title), сумма: Math.abs(сумма), t: ход.t, источник: 'trx', заметка: текст(x.note), ключ: 'gp|' + (x.__id || текст(x.title) + '|' + сумма) });
+          if (сумма < 0) цены.set(норм(текст(x.title)), { что: текст(x.title), сумма: Math.abs(сумма), t: ход.t });
+        }
       }
     }
     // Что кончилось в доме — по таймлайну: сам запас, а не вся запись.

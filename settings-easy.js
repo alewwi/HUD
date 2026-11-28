@@ -21,10 +21,10 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.16';
-import { escapeHtml } from './utils.js?v=23.90.16';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.16';
-import { т } from './i18n.js?v=23.90.16';
+import { settings, defaultSettings } from './settings.js?v=23.90.17';
+import { escapeHtml } from './utils.js?v=23.90.17';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.17';
+import { т } from './i18n.js?v=23.90.17';
 
 // --- Сколько HUD ---------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный]. Полный — заводские значения.
@@ -199,6 +199,8 @@ export const ЗАВИСИМЫЕ = [
   ['hud-baby-years', 'hud-enable-babies', 1], ['hud-babies-open', 'hud-enable-babies', 1], ['hud-baby-facts', 'hud-enable-babies', 1],
   ['hud-life-to-model', 'hud-enable-life', 1], ['hud-sleep-norm', 'hud-enable-life', 1], ['hud-consistency-check', 'hud-enable-life', 0],
   ['hud-combat-prompt', 'hud-enable-combat', 1],
+  // Телефон выключен — его настройки приглушены (экраны — рядом, ЗАВИСИМЫЕ_РЯДЫ).
+  ...['hud-phone-owner', 'hud-phone-away', 'hud-phone-st-link', 'hud-phone-float', 'hud-phone-chat-avatars', 'hud-user-chat'].map(id => [id, 'hud-enable-phone', 0]),
   ['hud-enable-economy', 'hud-enable-world', 1], ['hud-enable-events', 'hud-enable-world', 1], ['hud-factions', 'hud-enable-world', 1],
   ['hud-enable-city', 'hud-enable-world', 1], ['hud-enable-horoscope', 'hud-enable-world', 1],
   ['hud-holiday-reminder', 'hud-holiday-gen', 1], ['hud-holiday-prep', 'hud-holiday-gen', 1],

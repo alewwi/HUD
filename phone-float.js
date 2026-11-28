@@ -15,9 +15,10 @@
 // Собирается только открытое окно; закрытое держит одну кнопку и значок
 // непрочитанных.
 
-import { settings } from './settings.js?v=23.90.16';
-import { непрочитанные } from './render/msg-feed.js?v=23.90.16';
-import { namesLikelySame } from './names.js?v=23.90.16';
+import { settings } from './settings.js?v=23.90.17';
+import { телефонИгрокаВторым, телефонВОтсутствие, второйПоНастройке, владелецТелефона } from './phone-owner.js?v=23.90.17';
+import { непрочитанные } from './render/msg-feed.js?v=23.90.17';
+import { namesLikelySame } from './names.js?v=23.90.17';
 
 // Из index.js (геттеры — значения живые): getStContextSafe, saveSettings,
 // readCardUiState, applyCardUiState, собратьКарточкуПанели,
@@ -250,7 +251,10 @@ function обновитьЗначок() {
 // же владельца или персонаж карточки в сцене. Значок считает его по тем же
 // правилам, иначе светил бы чужими непрочитанными, которых не открыть.
 function второйВиден(данные) {
-  if (settings.phoneWhenCharAway !== 'both' || !данные.phone2 || typeof данные.phone2 !== 'object') return false;
+  if (!данные.phone2 || typeof данные.phone2 !== 'object') return false;
+  // Телефон {{user}} второй вкладкой (настройка «Чей телефон») — в любой сцене.
+  if (телефонИгрокаВторым()) return второйПоНастройке(владелецТелефона(данные.phone2));
+  if (телефонВОтсутствие() !== 'both') return false;
   const втор = данные.phone2;
   const чей = владелецИли((втор.phone && втор.phone.owner) || Object.values(втор.chatsMap || {}).map(ч => ч && ч.owner).find(Boolean), '');
   const основной = String((данные.phone && данные.phone.owner) || '').trim();

@@ -4,6 +4,27 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.17 — 2026-11-29
+
+### Added
+- **📱 Whose phone.** A new setting: "the character's" (as before), "the user's", or "the user's and the character's" — two tabs, the second one "Phone · user's name".
+  - On the user's phone the model writes only what others do: incoming messages, calls, things sent. The user's own messages, photos and notes appear only if the story showed them or you wrote them yourself. The same goes for regenerating the phone.
+  - With "the character's", a phone the model wrote to the user is not shown, not carried to later turns and not shown to the model — the character's previous phone stays.
+  - With "the user's and the character's", the user's phone carries over between turns even when the model leaves it out; one written into the main phone by mistake moves to the second tab.
+- **🔗 Phone-ST link.** If the Phone-ST extension (the user's phone) is installed, HUD takes from it:
+  - chats — into the user's phone, as Phone-ST shows them, with photos and unread marks;
+  - the wallet — balance, currency and operations; older turns show the balance as it was then;
+  - spending and income — into Daily life (with "the user's").
+  - The model then doesn't write the user's chats and wallet — a shorter request; the instruction gets one line about Phone-ST tags. With "the character's", the character's phone repeats the user's SMS with them word for word.
+  - HUD writes nothing into Phone-ST. The box is "Take chats and wallet from Phone-ST".
+
+### Changed
+- **Phone settings have their own "📱 Phone" subgroup** with sections Owner, Screens, How it opens and looks, Writing as the player, Other people's phones. Magic and the medieval casket are separate subgroups, each shown only in its era. Turning the phone off dims its settings.
+- Changing "Character not in the scene — phone" redraws the cards at once.
+
+### Fixed
+- The icon of "Keep only the cards near the screen built" no longer shows as a box on Windows 10.
+
 ## 23.90.16 — 2026-11-28
 
 ### Added

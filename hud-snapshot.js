@@ -12,25 +12,27 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.90.16';
+import { settings } from './settings.js?v=23.90.17';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.17';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.17';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.90.16';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.16';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.16';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.16';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.90.16';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.16';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.16';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.16';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.16';
-import { доверияБезПричин } from './turn-notes.js?v=23.90.16';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.16';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.90.16';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.16';
+import { тМодели as т } from './i18n.js?v=23.90.17';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.17';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.17';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.17';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.90.17';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.17';
+import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.17';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.17';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.17';
+import { доверияБезПричин } from './turn-notes.js?v=23.90.17';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.17';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.90.17';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.17';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.90.16';
-import { составСнимка } from './cast.js?v=23.90.16';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.90.16';
+import { применитьРучнойПол } from './manual-gender.js?v=23.90.17';
+import { составСнимка } from './cast.js?v=23.90.17';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.90.17';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -281,8 +283,8 @@ export function собратьСнимок(текстБлока) {
   // (render/carryover.js). Целиком они стоили около трети снимка памяти и
   // переписывались слово в слово.
   if (объект(к.cm)) for (const ч of Object.values(к.cm)) { if (объект(ч) && Array.isArray(ч.ms)) ч.ms = ч.ms.filter(непусто).slice(-ХВОСТ_ПЕРЕПИСКИ); }
-  // Второй телефон (phx) — только при настройке «оба»; переписки тоже хвостом.
-  if (!settings.enablePhone || settings.phoneWhenCharAway !== 'both') delete к.phx;
+  // Второй телефон (phx) — при «оба» или телефоне {{user}} второй вкладкой; переписки тоже хвостом.
+  if (!settings.enablePhone || !естьВторойТелефон()) delete к.phx;
   else if (объект(к.phx)) {
     if (выкл('phoneAppMessages')) delete к.phx.cm;
     if (объект(к.phx.cm)) for (const ч of Object.values(к.phx.cm)) { if (объект(ч) && Array.isArray(ч.ms)) ч.ms = ч.ms.filter(непусто).slice(-ХВОСТ_ПЕРЕПИСКИ); }
@@ -532,14 +534,57 @@ function искатьТелефонЧара(имяЧара, чат, глубин
     if (!блок) continue;
     let с = null;
     try { с = собратьСнимок(блок); } catch (_) { с = null; }
-    if (!объект(с) || (!объект(с.phn) && !объект(с.cm))) continue;
-    const ow = владелецВСнимке(с);
-    if (ow && namesLikelySame(ow, имяЧара)) return { ...(объект(с.cm) ? { cm: с.cm } : {}), ...(объект(с.phn) ? { phn: с.phn } : {}) };
+    if (!объект(с)) continue;
+    // Телефон {{user}} при «юзера и персонажа» лежит во втором телефоне (phx).
+    for (const т of [с, объект(с.phx) ? с.phx : null]) {
+      if (!т || (!объект(т.phn) && !объект(т.cm))) continue;
+      const ow = владелецВСнимке(т);
+      if (ow && (namesLikelySame(ow, имяЧара) || (владелецИгрок(имяЧара) && владелецИгрок(ow)))) return { ...(объект(т.cm) ? { cm: т.cm } : {}), ...(объект(т.phn) ? { phn: т.phn } : {}) };
+    }
   }
   return null;
 }
+// Чей телефон (phone-owner.js): модель видит телефон только того владельца,
+// чей он по настройке. Иначе она продолжала бы чужие переписки: при
+// «персонажа» — телефон {{user}}, который модель когда-то записала по ошибке.
+// Нужного телефона в последнем HUD нет — берём последний такой из истории.
+function имяЧараТаверны() {
+  let чар = '';
+  try { чар = String(window.SillyTavern?.getContext?.()?.name2 || '').trim(); } catch (_) { чар = ''; }
+  return /^\{\{char\}\}$/i.test(чар) ? '' : чар;
+}
+function телефоныПоВладельцу(копия) {
+  if (!settings.enablePhone) return;
+  const чей = чейТелефон();
+  const ow = владелецВСнимке(копия);
+  const игрок = имяИгрока() || '{{user}}';
+  const основнойИгрока = !!ow && владелецИгрок(ow);
+  if ((чей === 'user') !== основнойИгрока && ow) {
+    delete копия.cm; delete копия.phn;
+    const нужный = чей === 'user' ? игрок : имяЧараТаверны();
+    const тел = нужный ? телефонЧараИзИстории(нужный) : null;
+    if (тел) Object.assign(копия, тел);
+  }
+  if (чей === 'both') {
+    const вл = объект(копия.phx) ? владелецВСнимке(копия.phx) || String(копия.phx.ow || '') : '';
+    if (!объект(копия.phx) || !вл || !владелецИгрок(вл)) {
+      delete копия.phx;
+      const тел = телефонЧараИзИстории(игрок);
+      if (тел) копия.phx = { ow: игрок, ...тел };
+    }
+  }
+  // Phone-ST (phone-st-link.js): переписки и кошелёк {{user}} — из него, модель
+  // их не пишет; в снимке их нет, чтобы она не продолжала их сама.
+  if (телефонИгрокаИзPhoneST()) {
+    const тел = чей === 'user' ? копия : объект(копия.phx) ? копия.phx : null;
+    if (тел) {
+      delete тел.cm;
+      if (объект(тел.phn) && кошелёкPhoneST()) delete тел.phn.wl;
+    }
+  }
+}
 function добавитьТелефонЧара(копия) {
-  if (!settings.enablePhone || settings.phoneWhenCharAway !== 'present' || объект(копия.phc)) return;
+  if (!settings.enablePhone || телефонВОтсутствие() !== 'present' || объект(копия.phc)) return;
   if (!объект(копия.phn) && !объект(копия.cm)) return;
   let чар = '';
   try { чар = String(window.SillyTavern?.getContext?.()?.name2 || '').trim(); } catch (_) { чар = ''; }
@@ -557,6 +602,7 @@ export function строкаСнимка(снимок, nsfw, сцена = null) 
   // Состав по настройке и пол: цикл и беременность мужчине модель не видит (cast.js).
   применитьРучнойПол(копия);
   try { составСнимка(копия); } catch (_) { /* как было */ }
+  try { телефоныПоВладельцу(копия); } catch (_) { /* как было */ }
   try { добавитьТелефонЧара(копия); } catch (_) { /* без телефона {{char}} */ }
   // Номер и давность у записей памяти (memory-age.js) — после правок игрока:
   // те сверяют записи по тексту, а пометка его меняет.
@@ -652,7 +698,8 @@ export function легендаСнимка(строка) {
   const подразделы = (о, словарь) => Object.keys(объект(о) ? о : {}).map(k => `${k} ${ПОЯСНЕНИЯ[k] || (словарь[k] ? т(словарь[k]) : k)}`).join(', ');
   const части = [];
   for (const [код, знач] of Object.entries(с)) {
-    const раздел = НАЗВАНИЯ_РАЗДЕЛОВ[код] || (НАЗВАНИЯ_КОДОВ.корень[код] ? т(НАЗВАНИЯ_КОДОВ.корень[код]) : код);
+    const раздел = (код === 'phx' && телефонИгрокаВторым() ? "{{user}}'s own phone (same format as cm and phn; keep it every turn)"
+      : код === 'phn' && чейТелефон() === 'user' ? "{{user}}'s phone" : '') || НАЗВАНИЯ_РАЗДЕЛОВ[код] || (НАЗВАНИЯ_КОДОВ.корень[код] ? т(НАЗВАНИЯ_КОДОВ.корень[код]) : код);
     let внутри = '';
     if (код === 'sc' || код === 'us') внутри = поля([знач]);
     else if (код === 'cs') внутри = поля(Array.isArray(знач) ? знач : [знач]);

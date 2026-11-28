@@ -12,10 +12,10 @@
 // Не разобрали данные — пустая строка, и поле рисуется по-старому.
 // Оформление — css/views-fields.css.
 
-import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки } from '../utils.js?v=23.90.16';
-import { ИКОНКИ } from './view-icons.js?v=23.90.16';
-import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.90.16';
-import { settings } from '../settings.js?v=23.90.16';
+import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки } from '../utils.js?v=23.90.17';
+import { ИКОНКИ } from './view-icons.js?v=23.90.17';
+import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.90.17';
+import { settings } from '../settings.js?v=23.90.17';
 
 const т = (s) => escapeHtml(String(s ?? '').trim());
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто|—|-|nc|n\/c)$/i.test(String(v).trim());
