@@ -8,19 +8,19 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени } from '../utils.js?v=23.90.17';
-import { английский } from '../i18n.js?v=23.90.17';
-import { градусы, ДЛИТ } from '../units.js?v=23.90.17';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.17';
-import { G_ICONS } from './icons.js?v=23.90.17';
-import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.17';
-import { контактСНастоящимИменем, ложноеИмяHTML } from './phone-common.js?v=23.90.17';
-import { parseMsgParties } from './phone-common.js?v=23.90.17';
-import { дниСообщений, моментПоследнего, полеВремени } from './msg-feed.js?v=23.90.17';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.17';
-import { namesLikelySame } from '../names.js?v=23.90.17';
-import { зоныКарты } from './intimacy.js?v=23.90.17';
-import { сводкаБолезней } from './character.js?v=23.90.17';
+import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени } from '../utils.js?v=23.90.18';
+import { английский } from '../i18n.js?v=23.90.18';
+import { градусы, ДЛИТ } from '../units.js?v=23.90.18';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.18';
+import { G_ICONS } from './icons.js?v=23.90.18';
+import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.18';
+import { контактСНастоящимИменем, ложноеИмяHTML } from './phone-common.js?v=23.90.18';
+import { parseMsgParties } from './phone-common.js?v=23.90.18';
+import { дниСообщений, моментПоследнего, полеВремени } from './msg-feed.js?v=23.90.18';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.18';
+import { namesLikelySame } from '../names.js?v=23.90.18';
+import { зоныКарты } from './intimacy.js?v=23.90.18';
+import { сводкаБолезней } from './character.js?v=23.90.18';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));

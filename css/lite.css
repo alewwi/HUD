@@ -1,0 +1,53 @@
+/* =========================================================================
+   Лёгкий вид (settings.liteMode, класс :root.hud-lite)
+   -------------------------------------------------------------------------
+   Стекло (backdrop-filter) и размытие (filter: blur) браузер пересчитывает
+   по пикселям при каждой прокрутке и каждом сдвиге под ними. На всю
+   карточку это самая дорогая отрисовка HUD: на телефоне — рывки ленты и
+   горячий аппарат. Здесь снимаем крупные площади: стекло карточки, размытые
+   обои под ней, плашки сцены, телефон, модальные подложки. Мелкие декоративные
+   размытия в видах блоков (тени, свечение рисунков) остаются: они по
+   нескольку десятков пикселей и почти ничего не стоят.
+
+   Цвета и прозрачность не трогаем — только сам фильтр. Подложка под стеклом
+   у карточки и так полупрозрачная тёмная, текст остаётся читаемым.
+   Файл грузится, только когда лёгкий вид включён (css-loader.js).
+   ========================================================================= */
+
+:root.hud-lite .hud-os-card::after,
+:root.hud-lite .hud-scene-time-group,
+:root.hud-lite .hud-weather-item,
+:root.hud-lite .hud-mood-item,
+:root.hud-lite .hud-scene-atm,
+:root.hud-lite .hud-moonchip,
+:root.hud-lite .hud-scene-fold,
+:root.hud-lite .hud-memory-body.hud-memory-scroll,
+:root.hud-lite .hud-dream-pane,
+:root.hud-lite .hud-cask.era-skin,
+:root.hud-lite .hud-banner-name,
+:root.hud-lite .hud-header.has-banner .hud-banner::after,
+:root.hud-lite .hud-mv .m-sheet,
+:root.hud-lite .hud-mv .wl-sheet,
+:root.hud-lite .hud-phone-emulator::after,
+:root.hud-lite .hud-phone-lock-notice,
+:root.hud-lite .hud-phone-app > span,
+:root.hud-lite .hud-phone-bottom-bar,
+:root.hud-lite .hud-phone-notif,
+:root.hud-lite .hud-phone-dock,
+:root.hud-lite .hud-phone-app-title,
+:root.hud-lite .hud-phone-photo-time,
+:root.hud-lite .hud-chatbg-sheet,
+:root.hud-lite .hud-msg-wrapper .hud-msg-bubble,
+:root.hud-lite .hud-modal-overlay,
+:root.hud-lite .hud-arc-overlay,
+:root.hud-lite .hud-rel-graph-backdrop,
+:root.hud-lite .hud-be-overlay,
+:root.hud-lite .hud-side-backdrop {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Обои карточки (свои картинки) — без размытия: картинка та же, только
+   резкая. Размытие на всю карточку плюс полсотни пикселей запаса — самый
+   большой фильтр в HUD. */
+:root.hud-lite .hud-os-card::before { filter: none !important; }

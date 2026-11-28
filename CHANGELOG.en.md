@@ -4,6 +4,23 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.18 — 2026-11-29
+
+### Added
+- **📱 Lite look** (⚡ Performance): no frosted glass or blurred wallpapers in cards, the phone and dialogs — the browser repaints them on every scroll. Colours, pictures and block views stay. "On phones" (default), "always" or "never".
+
+### Changed
+- **Faster in long chats**, especially on a phone:
+  - opening a chat: the longest freeze is much shorter, fewer needless style rewrites that woke up Tavern itself;
+  - parsing a HUD block is several times faster, with the same result;
+  - building the request: summaries of old turns are remembered and computed in the background, and only those that fit in the context are used;
+  - while streaming, the unfinished reply is rebuilt at most every 1.5 s (3 s on a phone) and not before [HUD appears;
+  - old cards come back after scrolling stops, not during it; fewer freezes after a reply ends and on "Show more".
+
+### Fixed
+- **The family tree no longer glues unrelated families together.** An entry about several people at once ("Cohen and Lyra: brother and sister", "Brandon and Leila: brother and friend") no longer makes each of them a relative — the card still shows it as one line.
+- "Younger twin" from an outsider is a description, not kinship: when one person calls two people that, or the named person already has a twin. "His older/younger twin" works as before.
+
 ## 23.90.17 — 2026-11-29
 
 ### Added

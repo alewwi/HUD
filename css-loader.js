@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings } from './settings.js?v=23.90.17';
-import { естьПодМагию } from './era.js?v=23.90.17';
+import { settings, лёгкийВид } from './settings.js?v=23.90.18';
+import { естьПодМагию } from './era.js?v=23.90.18';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -69,6 +69,8 @@ export const ЧАСТИ = [
   ['world-life-views', (s) => s.era === 'medieval' || s.era === 'fantasy-medieval'],
   ['powers', (s) => s.era === 'fantasy-modern' || s.era === 'fantasy-medieval' || s.magicPresence === 'hidden'],
   ['compact'],
+  // Лёгкий вид (settings.liteMode): без стекла и размытий — на телефоне по умолчанию.
+  ['lite', (s) => лёгкийВид(s)],
   // Английские подписи, которые живут в CSS (content: '…').
   ['lang-en', (s) => s.language === 'en'],
   // Панель HUD сбоку (sidebar.js) — только когда она включена.

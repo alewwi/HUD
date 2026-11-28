@@ -16,7 +16,10 @@ const БАЗА = 'tavernos-hud';
 const ХРАНИЛИЩЕ = 'archive';
 // Разобранные ходы чата — кэш для истории карточек (render/carryover.js).
 const РАЗОБРАННЫЕ = 'parsed';
-const ВЕРСИЯ = 2;
+// Готовые сводки старых HUD для запроса (index.js, сводкаHUD) — короткие
+// строки, своим хранилищем: в общем с разборами они вычищали бы его быстрее.
+const СВОДКИ = 'summaries';
+const ВЕРСИЯ = 3;
 const ПРЕФИКС = 'hud_archive_';
 
 /* --- Сжатие ---------------------------------------------------------------
@@ -88,6 +91,7 @@ function открыть() {
       const db = запрос.result;
       if (!db.objectStoreNames.contains(ХРАНИЛИЩЕ)) db.createObjectStore(ХРАНИЛИЩЕ);
       if (!db.objectStoreNames.contains(РАЗОБРАННЫЕ)) db.createObjectStore(РАЗОБРАННЫЕ);
+      if (!db.objectStoreNames.contains(СВОДКИ)) db.createObjectStore(СВОДКИ);
     };
     запрос.onsuccess = () => {
       // Другая вкладка обновляет базу — уступаем, иначе она будет ждать нас.
@@ -241,6 +245,35 @@ export async function readParsed(ключи) {
     console.debug('[TavernOS HUD] чтение разобранных ходов не удалось:', err && err.message);
   }
   return out;
+}
+
+const ПРЕДЕЛ_СВОДОК = 8000;
+/** Готовые сводки по ключам: Map(ключ → строка). */
+export async function readSummaries(ключи) {
+  const out = new Map();
+  try {
+    const хранилище = await сделка('readonly', СВОДКИ);
+    if (!хранилище || !ключи || !ключи.length) return out;
+    await Promise.all(ключи.map(k => обещание(хранилище.get(k)).then(з => { if (typeof з === 'string') out.set(k, з); }, () => {})));
+  } catch (err) {
+    console.debug('[TavernOS HUD] чтение сводок не удалось:', err && err.message);
+  }
+  return out;
+}
+/** Положить пачку [ключ, строка]. За пределом хранилище очищается — это кэш. */
+export async function writeSummaries(пары) {
+  if (!пары || !пары.length) return false;
+  try {
+    const хранилище = await сделка('readwrite', СВОДКИ);
+    if (!хранилище) return false;
+    const всего = await обещание(хранилище.count());
+    if (всего + пары.length > ПРЕДЕЛ_СВОДОК) await обещание(хранилище.clear());
+    await Promise.all(пары.map(([k, с]) => обещание(хранилище.put(с, k))));
+    return true;
+  } catch (err) {
+    console.debug('[TavernOS HUD] запись сводок не удалась:', err && err.message);
+    return false;
+  }
 }
 
 /** Положить пачку [ключ, данные]. За пределом база очищается целиком — это кэш. */

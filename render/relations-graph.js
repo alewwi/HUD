@@ -7,14 +7,14 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.17';
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.17';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.17';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.17';
-import { buildFamilyTree, родствоИз, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.17';
-import { settings } from '../settings.js?v=23.90.17';
-import { ответыПроДядей } from './family-asks.js?v=23.90.17';
-import { законностьДляДрева } from './medieval-life.js?v=23.90.17';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.18';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.18';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.18';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.18';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.18';
+import { settings } from '../settings.js?v=23.90.18';
+import { ответыПроДядей } from './family-asks.js?v=23.90.18';
+import { законностьДляДрева } from './medieval-life.js?v=23.90.18';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';
@@ -39,7 +39,9 @@ export function parseRelationList(raw) {
   }).filter(item => item && hudFilled(item.target) && hudFilled(item.rel))
     // «Остин Ларош, Дарен Ларош: предатели» — связь с каждым, а не узел с
     // именем из трёх людей.
-    .flatMap(item => (именаГруппы(item.target) || [item.target]).map(target => ({ target, rel: item.rel })));
+    // Родство из такой записи в дерево не идёт (family-tree.js, родствоСвязи):
+    // пункт помнит свою группу.
+    .flatMap(item => { const группа = именаГруппы(item.target); return группа ? группа.map(target => ({ target, rel: item.rel, группа: item.target })) : [{ target: item.target, rel: item.rel }]; });
 }
 
 // Метка пола в начале «Внешности»: «М, …» / «Ж, …» (M/F по-английски).
@@ -79,8 +81,9 @@ export function mergeCharacterRecords(characters) {
         const parts = [old, value].filter(v => hudFilled(v)).map(v => String(v).trim()).filter(Boolean);
         const unique = [];
         for (const part of parts) for (const rel of parseRelationList(part)) {
-          const signature = `${nameIdentityKey(rel.target)}::${rel.rel.toLowerCase()}`;
-          if (!unique.some(x => x.sig === signature)) unique.push({ sig: signature, text: `${rel.target}: ${rel.rel}` });
+          const кто = rel.группа || rel.target;
+          const signature = `${rel.группа ? rel.группа.toLowerCase() : nameIdentityKey(rel.target)}::${rel.rel.toLowerCase()}`;
+          if (!unique.some(x => x.sig === signature)) unique.push({ sig: signature, text: `${кто}: ${rel.rel}` });
         }
         if (unique.length) existing.Rel = unique.map(x => x.text).join('; ');
       }
@@ -137,7 +140,7 @@ function collectRelationGraph(hudData) {
   const addEdgesFrom = (fromName, relRaw, flags) => {
     const from = addNode(fromName, flags);
     if (!from) return;
-    parseRelationList(relRaw).forEach(({ target, rel }) => {
+    parseRelationList(relRaw).forEach(({ target, rel, группа }) => {
       // Сначала ищем уже известного NPC. Таким образом "Майкл" не станет
       // вторым узлом рядом с уже существующим "Michael".
       // «Леонард Хартли (заочно)» — тот же Леонард Хартли.
@@ -146,7 +149,7 @@ function collectRelationGraph(hudData) {
       const to = existing ? existing.id : addNode(имяЦели, {});
       if (from && to && from !== to) {
         const duplicate = edges.some(e => e.from === from && e.to === to && e.label === rel);
-        if (!duplicate) edges.push({ from, to, label: rel });
+        if (!duplicate) edges.push(группа ? { from, to, label: rel, группа: true } : { from, to, label: rel });
       }
     });
   };
@@ -333,7 +336,7 @@ function деревоСИсторией(nodes, edges, дайХоды, hudData = 
     return n;
   };
   const ключ = (a, b) => a + '|' + b;
-  const занято = new Set(edges.filter(e => родствоИз(e.label)).map(e => ключ(e.from, e.to)));
+  const занято = new Set(edges.filter(e => родствоСвязи(e)).map(e => ключ(e.from, e.to)));
   const игрок = getSafeUserName();
   // Все имена, что встречались в ходах, — в именительном: «сын Джонатана
   // Вэйла» говорит о Джонатане, которого нет в графе; его имя берём отсюда.
@@ -356,10 +359,10 @@ function деревоСИсторией(nodes, edges, дайХоды, hudData = 
       if (!запись) continue;
       if (имя) имена.add(String(имя));
       учестьСтатус(имя, запись);
-      for (const { target, rel } of parseRelationList(hudRelField(запись))) {
+      for (const { target, rel, группа } of parseRelationList(hudRelField(запись))) {
         const цель = String(target || '').replace(/\s*\([^()]*\)\s*$/, '').trim();
         for (const и of именаГруппы(цель) || [цель]) if (и) имена.add(и);
-        if (!родствоИз(rel)) continue;
+        if (группа || !родствоИз(rel)) continue;
         const от = узел(имя), к = узел(target);
         if (!от || !к || от === к || занято.has(ключ(от.id, к.id))) continue;
         занято.add(ключ(от.id, к.id));
@@ -375,7 +378,7 @@ function деревоСИсторией(nodes, edges, дайХоды, hudData = 
     const имяСупруга = найден ? найден.name : [...имена].find(n => n.split(/\s+/).length >= с.супруг.split(/\s+/).length && namesLikelySame(с.супруг, n));
     const к = имяСупруга ? узел(имяСупруга) : null;
     if (!от || !к || от === к) continue;
-    if (рёбра.some(e => ((e.from === от.id && e.to === к.id) || (e.from === к.id && e.to === от.id)) && /spouse/i.test((родствоИз(e.label) || {}).тип || ''))) continue;
+    if (рёбра.some(e => ((e.from === от.id && e.to === к.id) || (e.from === к.id && e.to === от.id)) && /spouse/i.test((родствоСвязи(e) || {}).тип || ''))) continue;
     рёбра.push({ from: от.id, to: к.id, label: с.слово });
   }
   // Свежий статус «холост», «разведена», «вдовец»: брак из прошлых ходов —
@@ -386,7 +389,7 @@ function деревоСИсторией(nodes, edges, дайХоды, hudData = 
     if (!он) continue;
     for (let i = 0; i < рёбра.length; i++) {
       const e = рёбра[i];
-      const р = родствоИз(e.label);
+      const р = родствоСвязи(e);
       if (!р || р.тип !== 'spouse') continue;
       // Кто в этом браке. «Лидия: жена Дориана» в чужой записи — брак
       // Лидии и Дориана; «Мирабель: жена Феликса» в его — не его брак.
@@ -398,7 +401,7 @@ function деревоСИсторией(nodes, edges, дайХоды, hudData = 
   // графе нет: добавляем его по имени в именительном, если оно встречалось в
   // ходах. Иначе дерево молча теряло отца.
   for (const e of рёбра) {
-    const р = родствоИз(e.label);
+    const р = родствоСвязи(e);
     if (!р || !р.чей || люди.some(x => namesLikelySame(р.чей, x.name))) continue;
     const слов = р.чей.split(/\s+/).length;
     const имя = [...имена].find(n => n.split(/\s+/).length >= слов && namesLikelySame(р.чей, n));

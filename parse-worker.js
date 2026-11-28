@@ -21,7 +21,9 @@ const загрузка = Promise.all([
 ]);
 
 self.onmessage = async (событие) => {
-  const { id, настройки, имена, тексты } = событие.data || {};
+  // сырой — разбор блока для сводок истории (index.js, разборДляСводки):
+  // текст — сам блок с метками, без нормализации, как в главном потоке.
+  const { id, настройки, имена, тексты, сырой } = событие.data || {};
   let ответ = [];
   try {
     const [{ settings }, { extractHudBlock }, { parseHUDComplex }, { normalizeJSONData }] = await загрузка;
@@ -29,6 +31,7 @@ self.onmessage = async (событие) => {
     self.SillyTavern = { getContext: () => ({ name1: (имена && имена.user) || '', name2: (имена && имена.char) || '', chat: [] }) };
     ответ = (тексты || []).map(([ключ, текст]) => {
       try {
+        if (сырой) return [ключ, parseHUDComplex(текст) || null];
         const блок = extractHudBlock(текст);
         return [ключ, блок ? normalizeJSONData(parseHUDComplex(блок)) : null];
       } catch (_) {

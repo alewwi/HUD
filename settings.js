@@ -24,6 +24,10 @@ export const defaultSettings = {
   // Карточки сверх лимита прятать совсем: без полоски «HUD свёрнут»,
   // и при прокрутке они не собираются. Блок [HUD] в сообщении остаётся.
   hideOldCards: false,
+  // Лёгкий вид (css/lite.css): без стекла (backdrop-filter), размытий и
+  // теней-ореолов в карточках. auto — на сенсорных экранах (телефон,
+  // планшет), on — всегда, off — никогда.
+  liteMode: 'auto',
   // Приложения телефона по отдельности. Выключенное не просится у модели и
   // не показывается на домашнем экране.
   phoneAppMessages: true,
@@ -788,6 +792,14 @@ function createDefaultSettings() {
     try { return structuredClone(defaultSettings); } catch (_) { /* ниже */ }
   }
   return JSON.parse(JSON.stringify(defaultSettings));
+}
+
+/** Включён ли лёгкий вид: «на телефоне» — по грубому указателю (палец). */
+export function лёгкийВид(s = settings) {
+  const р = s && s.liteMode;
+  if (р === 'on') return true;
+  if (р === 'off') return false;
+  try { return typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches; } catch (_) { return false; }
 }
 
 export function hexToRgba(hex, alpha) {

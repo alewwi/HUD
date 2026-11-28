@@ -16,31 +16,31 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.17';
-import { уверены } from './confirm-erase.js?v=23.90.17';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.17';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.90.17';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.17';
-import { прикрытьСырой } from './raw-guard.js?v=23.90.17';
-import { кликТелефона, изменениеНастроек, наполнитьНастройки, подключитьТелефонные } from './render/phone-settings.js?v=23.90.17';
-import { кнопкиПузыря } from './render/messenger.js?v=23.90.17';
-import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.17';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, ЛИЧНЫЕ_КЛЮЧИ, themeSnapshot, parseThemeFile } from './themes.js?v=23.90.17';
-import { settings, defaultSettings, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.17';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.17';
-import { полныйПорядок } from './tabs-order.js?v=23.90.17';
-import { getWorldVotes } from './render/world.js?v=23.90.17';
-import { действиеМира } from './render/world-views.js?v=23.90.17';
-import { действиеМузыки } from './render/music.js?v=23.90.17';
-import { раскрытьПорцию } from './render/long-list.js?v=23.90.17';
-import { прогретьИсторию } from './render/carryover.js?v=23.90.17';
-import { подключитьПалитру } from './color-picker.js?v=23.90.17';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.17';
-import { замер } from './utils.js?v=23.90.17';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.17';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.17';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.17';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.17';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.18';
+import { уверены } from './confirm-erase.js?v=23.90.18';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.18';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.90.18';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.18';
+import { прикрытьСырой } from './raw-guard.js?v=23.90.18';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные } from './render/phone-settings.js?v=23.90.18';
+import { кнопкиПузыря } from './render/messenger.js?v=23.90.18';
+import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.18';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, ЛИЧНЫЕ_КЛЮЧИ, themeSnapshot, parseThemeFile } from './themes.js?v=23.90.18';
+import { settings, defaultSettings, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.18';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.18';
+import { полныйПорядок } from './tabs-order.js?v=23.90.18';
+import { getWorldVotes } from './render/world.js?v=23.90.18';
+import { действиеМира } from './render/world-views.js?v=23.90.18';
+import { действиеМузыки } from './render/music.js?v=23.90.18';
+import { раскрытьПорцию } from './render/long-list.js?v=23.90.18';
+import { прогретьИсторию } from './render/carryover.js?v=23.90.18';
+import { подключитьПалитру } from './color-picker.js?v=23.90.18';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.18';
+import { замер } from './utils.js?v=23.90.18';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.18';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.18';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.18';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.18';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -61,10 +61,59 @@ let аватаркиМенялись = false;
 const РАЗБОР_ТИШИНА = 120;
 const РАЗБОР_ПОТОЛОК = 600;
 
+// Ответ, который ещё печатается потоком. Его карточку пересобирать на
+// каждом проходе (раз в 0,6 с) незачем: полная сборка по недописанному HUD
+// стоила десятки миллисекунд на ПК и сотни на телефоне, а через секунду
+// текст всё равно другой. Пока блок HUD не начался — не трогаем вовсе (иначе
+// в недописанный ответ вставлялась кнопка «Создать HUD»), потом — не чаще
+// шага. Конец потока Таверна дорисовывает сама, и тот проход идёт как обычно.
+const ПЕЧАТАЮТСЯ = new Set();
+let стримТаймер = 0, конецСтримаСлушаем = false, последнийРазбор = null;
+const шагСтрима = () => (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches ? 3000 : 1500);
+function печатается(mes) {
+  try {
+    const sp = window.SillyTavern?.getContext?.()?.streamingProcessor;
+    return !!(sp && !sp.isFinished && !sp.isStopped && String(sp.messageId) === String(mes.getAttribute('mesid')));
+  } catch (_) { return false; }
+}
+function вернутьПечатаемые() {
+  if (стримТаймер) { clearTimeout(стримТаймер); стримТаймер = 0; }
+  if (!ПЕЧАТАЮТСЯ.size) return;
+  ПЕЧАТАЮТСЯ.forEach(m => ЖДУЩИЕ.add(m));
+  ПЕЧАТАЮТСЯ.clear();
+  if (!разборТаймер && последнийРазбор) разборТаймер = setTimeout(последнийРазбор, 0);
+}
+function слушатьКонецСтрима() {
+  if (конецСтримаСлушаем) return;
+  try {
+    const c = window.SillyTavern?.getContext?.();
+    const es = c?.eventSource, et = c?.eventTypes || c?.event_types;
+    if (!es || !et) return;
+    конецСтримаСлушаем = true;
+    for (const имя of ['GENERATION_ENDED', 'GENERATION_STOPPED', 'MESSAGE_RECEIVED']) if (et[имя]) es.on(et[имя], () => setTimeout(вернутьПечатаемые, 200));
+  } catch (_) { /* без событий — догонит таймер шага */ }
+}
+/** true — сообщение печатается и сейчас его не разбираем (оно вернётся само). */
+function отложитьПечатаемое(mes) {
+  if (!печатается(mes)) return false;
+  слушатьКонецСтрима();
+  const шаг = шагСтрима(), сейчас = Date.now();
+  const тело = mes.querySelector('.mes_text');
+  if (!/\[HUD/i.test(тело ? тело.textContent || '' : '')) { ПЕЧАТАЮТСЯ.add(mes); return true; }
+  const прошло = сейчас - (mes.__hudStreamT || 0);
+  if (прошло >= шаг) { mes.__hudStreamT = сейчас; return false; }
+  ПЕЧАТАЮТСЯ.add(mes);
+  // Новых кусков может и не быть (модель замолчала посреди блока) — тогда
+  // карточку догонит этот таймер.
+  if (!стримТаймер) стримТаймер = setTimeout(() => { стримТаймер = 0; вернутьПечатаемые(); }, шаг - прошло);
+  return true;
+}
+
 function отменитьРазбор() {
   if (разборТаймер) { clearTimeout(разборТаймер); разборТаймер = 0; }
   разборНачат = 0;
   ЖДУЩИЕ.clear();
+  ПЕЧАТАЮТСЯ.clear();
   аватаркиМенялись = false;
 }
 
@@ -308,6 +357,7 @@ export function initGlobalEvents(ctx) {
   const { saveSettings, applyThemeColors, showHudToast } = ctx;
   подключитьТелефонные({ saveSettings, applyThemeColors, перерисоватьКарточкиЧата: () => ctx.перерисоватьКарточкиЧата?.({ сохранитьВид: true }) });
   document.body.addEventListener('change', изменениеНастроек);
+  document.body.addEventListener('input', вводНастроек);
   сохранитьНастройки = saveSettings;
 
   if (window.hudEventsInitialized) return;
@@ -737,9 +787,13 @@ export function initGlobalEvents(ctx) {
         if (подсказка && !подсказка.hidden) { подсказка.classList.remove('is-open'); подсказка.style.maxHeight = ''; подсказка.hidden = true; delete подсказка.dataset.helpKey; }
         parent.querySelectorAll('.hud-help-mark[data-tab-help].is-open').forEach(з => з.classList.remove('is-open'));
       }
-      parent.querySelectorAll('.hud-tab').forEach(t => { t.classList.remove('active'); if (t.hasAttribute('role')) { t.setAttribute('aria-selected', 'false'); t.tabIndex = -1; } });
-      parent.querySelectorAll('.hud-tab-content').forEach(c => c.classList.remove('active'));
-      tab.classList.add('active');
+      // toggle с явным значением: атрибут class меняется только у тех, кому
+      // правда нужно. remove по всем вкладкам писал class каждой, и наблюдатель
+      // клавиатуры Таверны (keyboard.js) на каждую запись перебирал всё её
+      // содержимое двадцатью восемью селекторами.
+      parent.querySelectorAll('.hud-tab').forEach(t => { if (t === tab) return; t.classList.toggle('active', false); if (t.hasAttribute('role')) { t.setAttribute('aria-selected', 'false'); t.tabIndex = -1; } });
+      parent.querySelectorAll('.hud-tab-content').forEach(c => c.classList.toggle('active', false));
+      tab.classList.toggle('active', true);
       if (tab.hasAttribute('role')) { tab.setAttribute('aria-selected', 'true'); tab.tabIndex = 0; }
       // Полоса прокручивается вбок: выбранный ярлык — целиком в её кадр.
       const полоса = tab.closest('.hud-tabs-header');
@@ -1749,6 +1803,7 @@ export function initObserver(ctx, chatContainer) {
         // В Performance Mode старые сообщения не гоняем через полный процессор на каждую
         // внутреннюю мутацию. IntersectionObserver обработает их, когда они приблизятся к экрану.
         if (performanceActive && mes.classList.contains('hud-perf-older') && !mes.classList.contains('hud-perf-visible')) continue;
+        if (отложитьПечатаемое(mes)) continue;
         safeProcessMessage(mes);
         if (performance.now() - кусок > РАЗБОР_КУСОК) { await new Promise(r => setTimeout(r)); кусок = performance.now(); }
       }
@@ -1756,6 +1811,7 @@ export function initObserver(ctx, chatContainer) {
       schedulePerformanceRefresh();
     };
 
+    последнийРазбор = разобрать;
     const сейчас = Date.now();
     if (!разборНачат) разборНачат = сейчас;
     if (разборТаймер) clearTimeout(разборТаймер);
@@ -2181,7 +2237,19 @@ function окноВкладки(с) {
   const тело = с.closest('.hud-body, .hud-memory-body');
   return (тело && parseFloat(getComputedStyle(тело).maxHeight)) || 0;
 }
-function ужатьСписки() { замер('ужатьСписки', ужатьСпискиСразу); }
+// Очередь карточек для ужатьСписки: проход идёт только по тем, что
+// изменились (вставка, клик, раскрытие). null в очереди — «все сразу»
+// (смена ширины окна, первый проход). Раньше каждый клик по вкладке и каждая
+// карточка, вставленная в ленту (в том числе на каждом шаге прокрутки длинного
+// чата и на каждом куске стрима), мерили все раскрытые карточки документа.
+let ужатьВсе = false;
+const ужатьКарточки = new Set();
+function ужатьСписки() {
+  const все = ужатьВсе, набор = [...ужатьКарточки].filter(к => к.isConnected);
+  ужатьВсе = false; ужатьКарточки.clear();
+  if (!все && !набор.length) return;
+  замер('ужатьСписки', () => ужатьСпискиСразу(все ? null : набор));
+}
 function ужатьСпискиСразу(карточки = null, область = null) {
   if (typeof window.matchMedia !== 'function' || !document.querySelectorAll) return;
   const широкий = window.matchMedia('(min-width: 601px)').matches;
@@ -2592,12 +2660,32 @@ document.addEventListener('touchmove', (e) => { if (тягаСтата && тяг
 document.addEventListener('contextmenu', (e) => { if (тягаСтата && тягаСтата.активна) e.preventDefault(); }, true);
 
 let таймерСписков = 0;
-const ужатьПозже =(мс = 120) => { clearTimeout(таймерСписков); таймерСписков = setTimeout(ужатьСписки, мс); };
+// куда: карточка, узел внутри неё (берём его карточку), null — все карточки.
+const ужатьПозже = (мс = 120, куда = null) => {
+  if (куда === null) ужатьВсе = true;
+  else {
+    const к = куда.closest ? куда.closest('.hud-os-card') : null;
+    if (к) ужатьКарточки.add(к);
+    else if (куда.querySelectorAll) куда.querySelectorAll('.hud-os-card').forEach(x => ужатьКарточки.add(x));
+  }
+  clearTimeout(таймерСписков); таймерСписков = setTimeout(ужатьСписки, мс);
+};
+// Вставки: только узлы с карточкой или её частью. Граф отношений, развёрнутый
+// в body, тоже карточка — по своей .hud-os-card внутри.
+const ЧАСТИ_КАРТОЧКИ = '.hud-os-card, .hud-tab-content, .hud-rel-graph';
 if (typeof MutationObserver !== 'undefined') new MutationObserver((записи) => замер('наблюдательСписков', () => {
-  if (записи.some(з => [...з.addedNodes].some(у => у.nodeType === 1 && (у.matches?.('.hud-os-card, .hud-tab-content, .mes, .mes_text, .hud-rel-graph') || у.querySelector?.('.hud-os-card, .hud-rel-graph'))))) ужатьПозже();
+  for (const з of записи) for (const у of з.addedNodes) {
+    if (у.nodeType !== 1) continue;
+    if (у.matches(ЧАСТИ_КАРТОЧКИ)) { ужатьПозже(120, у); continue; }
+    if (у.querySelector(ЧАСТИ_КАРТОЧКИ)) ужатьПозже(120, у);
+  }
 })).observe(document.body, { childList: true, subtree: true });
-document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.hud-tab, .hud-kid-tab, .hud-kid-chip, summary, .hud-toggle-input, label')) ужатьПозже(80); }, true);
-document.addEventListener('toggle', () => ужатьПозже(60), true);
+document.addEventListener('click', (e) => {
+  const т = e.target.closest && e.target.closest('.hud-tab, .hud-kid-tab, .hud-kid-chip, summary, .hud-toggle-input, label');
+  if (т) ужатьПозже(80, т.closest('.hud-os-card') ? т : null);
+}, true);
+// toggle у <details> Таверны (настройки, панели) к карточкам отношения не имеет.
+document.addEventListener('toggle', (e) => { const к = e.target && e.target.closest && e.target.closest('.hud-os-card'); if (к) ужатьПозже(60, к); }, true);
 if (typeof window.addEventListener === 'function') window.addEventListener('resize', () => ужатьПозже(200));
 // Долистал до конца — затухание у края убираем.
 document.addEventListener('scroll', (e) => {

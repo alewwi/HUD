@@ -659,8 +659,10 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.17**:
+The latest version is **23.90.18**:
 
+- Faster in long chats, especially on a phone: opening a chat, HUD parsing, request building, streaming and scrolling. A new "📱 Lite look" setting — no glass or blur.
+- The family tree no longer glues unrelated families together from entries about several people and outsiders' "younger twin".
 - 📱 "Whose phone": the character's, the user's or both — two tabs. On the user's phone the model writes only what others do.
 - 🔗 Phone-ST link: the user's chats and wallet come from it, spending goes into Daily life; the model doesn't write them, the request is shorter.
 - Phone settings have their own "📱 Phone" subgroup with clear sections.

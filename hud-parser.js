@@ -12,9 +12,9 @@
 // Здесь это по очереди чинится, кандидаты оцениваются и лучший отдаётся в
 // нормализацию схемы.
 
-import { normalizeJSONData } from './schema.js?v=23.90.17';
-import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.90.17';
-import { имяБезПриставки } from './utils.js?v=23.90.17';
+import { normalizeJSONData } from './schema.js?v=23.90.18';
+import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.90.18';
+import { имяБезПриставки } from './utils.js?v=23.90.18';
 
 function decodeHighlightedHudHtml(input) {
   if (typeof input !== 'string') return '';
@@ -481,43 +481,51 @@ function пробелыМеждуТокенами(текст) {
   return out;
 }
 
+// Попытки разбора — по очереди и лениво: каждая следующая починка
+// считается, только если все прежние не разобрались. Раньше весь список
+// (полтора десятка проходов регулярками по 40 КБ) собирался заранее, и
+// правильный HUD, который берётся первой же попыткой, платил за все починки:
+// замер на телефоне — две трети времени разбора, секунды на открытии чата.
+// Порядок и тексты попыток те же, значит и результат тот же.
+function* попыткиРазбора(raw) {
+  yield { text: raw, mode: 'direct' };
+  const controlSafe = repairHudJsonControlChars(raw);
+  yield { text: controlSafe, mode: 'control-chars' };
+  const innerQuotes = repairHudJsonInnerQuotes(controlSafe);
+  yield { text: innerQuotes, mode: 'inner-quotes' };
+  yield { text: repairHudJsonSyntax(innerQuotes), mode: 'inner-quotes+syntax' };
+  // Незакрытый список перед следующим разделом: «"cs":[{…},"us":{…}».
+  yield { text: закрытьСписокПередКлючом(controlSafe), mode: 'unclosed-array' };
+  yield { text: repairHudJsonSyntax(закрытьСписокПередКлючом(repairHudJsonSyntax(controlSafe))), mode: 'unclosed-array+syntax' };
+
+  // New state-aware path: close only an actually open JSON string first,
+  // then let the existing truncation repair close arrays/objects.
+  const stateful = repairHudJsonUnterminatedString(controlSafe);
+  if (stateful) {
+    yield { text: stateful, mode: 'unterminated-string' };
+    const statefulTruncated = repairTruncatedHudJson(stateful);
+    yield { text: statefulTruncated, mode: 'unterminated-string+truncated' };
+    yield { text: repairHudJsonSyntax(stateful), mode: 'unterminated-string+syntax' };
+    yield { text: repairCommonJsonDialect(stateful), mode: 'unterminated-string+dialect' };
+    yield { text: repairCommonJsonDialect(statefulTruncated), mode: 'unterminated-string+truncated+dialect' };
+  }
+
+  for (const item of repairHudJsonStructural(controlSafe)) yield { text: item.text, mode: `control-chars+${item.mode}` };
+  yield { text: repairHudJsonSyntax(raw), mode: 'syntax' };
+  yield { text: repairHudJsonSyntax(controlSafe), mode: 'control-chars+syntax' };
+  const truncated = repairTruncatedHudJson(raw);
+  yield { text: truncated, mode: 'truncated' };
+  yield { text: repairCommonJsonDialect(raw), mode: 'dialect' };
+  yield { text: repairCommonJsonDialect(truncated), mode: 'truncated+dialect' };
+  yield { text: repairCommonJsonDialect(controlSafe), mode: 'control-chars+dialect' };
+}
+
 function tryParseHudJsonCandidate(candidate) {
   candidate = пробелыМеждуТокенами(candidate);
   const raw = String(candidate || '');
-  const controlSafe = repairHudJsonControlChars(raw);
-  const stateful = repairHudJsonUnterminatedString(controlSafe);
-  const structural = repairHudJsonStructural(controlSafe);
-
-  const attempts = [
-    { text: raw, mode: 'direct' },
-    { text: controlSafe, mode: 'control-chars' },
-    { text: repairHudJsonInnerQuotes(controlSafe), mode: 'inner-quotes' },
-    { text: repairHudJsonSyntax(repairHudJsonInnerQuotes(controlSafe)), mode: 'inner-quotes+syntax' },
-    // Незакрытый список перед следующим разделом: «"cs":[{…},"us":{…}».
-    { text: закрытьСписокПередКлючом(controlSafe), mode: 'unclosed-array' },
-    { text: repairHudJsonSyntax(закрытьСписокПередКлючом(repairHudJsonSyntax(controlSafe))), mode: 'unclosed-array+syntax' },
-
-    // New state-aware path: close only an actually open JSON string first,
-    // then let the existing truncation repair close arrays/objects.
-    ...(stateful ? [
-      { text: stateful, mode: 'unterminated-string' },
-      { text: repairTruncatedHudJson(stateful), mode: 'unterminated-string+truncated' },
-      { text: repairHudJsonSyntax(stateful), mode: 'unterminated-string+syntax' },
-      { text: repairCommonJsonDialect(stateful), mode: 'unterminated-string+dialect' },
-      { text: repairCommonJsonDialect(repairTruncatedHudJson(stateful)), mode: 'unterminated-string+truncated+dialect' },
-    ] : []),
-
-    ...structural.map(item => ({ text: item.text, mode: `control-chars+${item.mode}` })),
-    { text: repairHudJsonSyntax(raw), mode: 'syntax' },
-    { text: repairHudJsonSyntax(controlSafe), mode: 'control-chars+syntax' },
-    { text: repairTruncatedHudJson(raw), mode: 'truncated' },
-    { text: repairCommonJsonDialect(raw), mode: 'dialect' },
-    { text: repairCommonJsonDialect(repairTruncatedHudJson(raw)), mode: 'truncated+dialect' },
-    { text: repairCommonJsonDialect(controlSafe), mode: 'control-chars+dialect' },
-  ];
 
   let lastError = null;
-  for (const attempt of attempts) {
+  for (const attempt of попыткиРазбора(raw)) {
     if (typeof attempt.text !== 'string' || !attempt.text.trim()) continue;
     try {
       const parsed = JSON.parse(attempt.text);

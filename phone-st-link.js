@@ -15,9 +15,9 @@
 // связи нет, HUD ведёт телефон и кошелёк сам, как без него.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.17';
-import { собратьСообщение } from './block-edit.js?v=23.90.17';
-import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.90.17';
+import { settings } from './settings.js?v=23.90.18';
+import { собратьСообщение } from './block-edit.js?v=23.90.18';
+import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.90.18';
 
 let модуль = null;     // state.js Phone-ST
 let поиск = null;      // промис поиска (один на сессию)

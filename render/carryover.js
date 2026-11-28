@@ -14,23 +14,23 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.17';
-import { проставитьДень } from './msg-feed.js?v=23.90.17';
-import { normalizeJSONData } from '../schema.js?v=23.90.17';
-import { settings } from '../settings.js?v=23.90.17';
-import { статусРужья } from '../codes.js?v=23.90.17';
-import { extractHudBlock } from '../hud-block.js?v=23.90.17';
-import { развернутьHUD } from '../offload.js?v=23.90.17';
-import { namesLikelySame } from '../names.js?v=23.90.17';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.17';
-import { readParsed, writeParsed } from '../store.js?v=23.90.17';
-import { разобратьПричину, сверитьСдвиг } from '../turn-notes.js?v=23.90.17';
-import { ключСлуха } from './rumor-times.js?v=23.90.17';
-import { применитьСтупени, ступениВкл } from './trust-stages.js?v=23.90.17';
-import { getSafeUserName } from '../utils.js?v=23.90.17';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.17';
-import { сPhoneST } from '../phone-st-link.js?v=23.90.17';
-import { полеВкл } from '../deep-fields.js?v=23.90.17';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.18';
+import { проставитьДень } from './msg-feed.js?v=23.90.18';
+import { normalizeJSONData } from '../schema.js?v=23.90.18';
+import { settings } from '../settings.js?v=23.90.18';
+import { статусРужья } from '../codes.js?v=23.90.18';
+import { extractHudBlock } from '../hud-block.js?v=23.90.18';
+import { развернутьHUD } from '../offload.js?v=23.90.18';
+import { namesLikelySame } from '../names.js?v=23.90.18';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.18';
+import { readParsed, writeParsed } from '../store.js?v=23.90.18';
+import { разобратьПричину, сверитьСдвиг } from '../turn-notes.js?v=23.90.18';
+import { ключСлуха } from './rumor-times.js?v=23.90.18';
+import { применитьСтупени, ступениВкл } from './trust-stages.js?v=23.90.18';
+import { getSafeUserName } from '../utils.js?v=23.90.18';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.18';
+import { сPhoneST } from '../phone-st-link.js?v=23.90.18';
+import { полеВкл } from '../deep-fields.js?v=23.90.18';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
@@ -124,7 +124,21 @@ function запомнитьВБазе(k, d) {
 // в той же базе и с тем же отпечатком, что ходы: после перезагрузки страницы
 // первая генерация не разбирает заново десятки старых HUD. Приставка «с:» —
 // ключ блока, а не всего сообщения.
-export const ключБлокаСводки = (текст) => 'с:' + ключХода(String(текст || ''), отпечаток());
+// Ключ на текст блока — запоминаем: при прогреве и сборке запроса он
+// спрашивается для каждого старого HUD (по два раза: блок и прошлый), а хэш
+// сорока килобайт в цикле JS — заметные доли секунды на телефоне. Поиск в Map
+// по самой строке делает движок, это в разы быстрее.
+const ключиБлоков = new Map();
+export const ключБлокаСводки = (текст) => {
+  const s = String(текст || ''), fp = отпечаток();
+  const з = ключиБлоков.get(s);
+  if (з && з.fp === fp) return з.k;
+  const k = 'с:' + ключХода(s, fp);
+  ключиБлоков.delete(s);
+  ключиБлоков.set(s, { fp, k });
+  if (ключиБлоков.size > 1200) ключиБлоков.delete(ключиБлоков.keys().next().value);
+  return k;
+};
 export const достатьРазборыСводки = (ключи) => readParsed(ключи);
 export const запомнитьРазборСводки = (k, d) => запомнитьВБазе(k, d);
 
@@ -192,15 +206,31 @@ function взятьПоток() {
   return поток;
 }
 
-function разобратьВПотоке(тексты) {
+function разобратьВПотоке(тексты, сырой = false) {
   const п = взятьПоток();
   if (!п) return Promise.resolve(null);
   const id = ++номерЗадания;
   return new Promise((готово) => {
     ждут.set(id, готово);
     setTimeout(() => { if (ждут.delete(id)) готово({ ошибка: 'тишина' }); }, 20000);
-    п.postMessage({ id, настройки: настройкиРазбора(), имена: именаТаверны(), тексты });
+    п.postMessage({ id, настройки: настройкиРазбора(), имена: именаТаверны(), тексты, сырой });
   });
+}
+
+/**
+ * Блоки HUD для сводок истории — в отдельном потоке (тот же parseHUDComplex,
+ * без нормализации). Возвращает Map(текст → данные) по тем, что разобрались;
+ * потока нет — пустую карту, и index.js разберёт как раньше, при запросе.
+ */
+export async function разобратьСводкиВПотоке(тексты) {
+  const итог = new Map();
+  for (let i = 0; i < тексты.length; i += ПАЧКА_ПОТОКА) {
+    const пачка = тексты.slice(i, i + ПАЧКА_ПОТОКА).map((т, j) => [String(i + j), т]);
+    const ответ = await разобратьВПотоке(пачка, true);
+    if (!ответ || ответ.ошибка || !Array.isArray(ответ.ответ)) break;
+    for (const [к, d] of ответ.ответ) if (d) итог.set(тексты[Number(к)], d);
+  }
+  return итог;
 }
 
 const ПРОГРЕВ_ХОДОВ = 400;
