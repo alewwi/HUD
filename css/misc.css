@@ -5871,6 +5871,45 @@ html.hud-custom-open body { overflow: hidden; }
 .hud-be-sub:has(> .hud-be-del) > .hud-be-label, .hud-be-field:has(> .hud-be-del) > .hud-be-label { min-height: 30px; padding-inline-end: 36px; display: flex; align-items: center; }
 .hud-be-sub > .hud-be-del, .hud-be-field > .hud-be-del { position: absolute; inset-inline-end: 0; top: 0; }
 .hud-be-del.is-wide { width: auto; height: auto; line-height: 1.3; padding: 5px 10px; font-size: 12px; align-self: flex-start; opacity: .8; }
+/* Секрет: разделы «В курсе», «В неведении», «Кого обманули». У знающего —
+   карточка: имя и «Убрать из секрета» сверху, «Как узнал» и ✕ снизу. */
+.hud-be-sec-part { display: flex; flex-direction: column; gap: 7px; padding: 9px 10px 10px; border-radius: 10px;
+  border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .14)); }
+.hud-be-sec-title { font-size: 12.5px; font-weight: 700; color: var(--SmartThemeQuoteColor, #e0a050); }
+.hud-be-sec-hint { margin: 0; font-size: 11.5px; line-height: 1.4; opacity: .7; }
+.hud-be-knower { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 9px; min-width: 0;
+  background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 5%, transparent); }
+.hud-be-knower-top, .hud-be-knower-src { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; align-items: center; min-width: 0; }
+.hud-be-knower-src { grid-template-columns: auto minmax(0, 1fr) auto; padding-inline-start: 4px; border-inline-start: 2px solid color-mix(in srgb, var(--SmartThemeQuoteColor, #e0a050) 45%, transparent); }
+.hud-be-knower-src > .hud-be-label { white-space: nowrap; }
+.hud-be-knower-ico { font-size: 15px; opacity: .8; }
+.hud-be-drop, .hud-be-clear { all: unset; cursor: pointer; box-sizing: border-box; border-radius: 8px; font-size: 12px; line-height: 1.2; text-align: center; white-space: nowrap; }
+.hud-be-drop { padding: 6px 10px; color: #ffd9d9; border: 1px solid rgba(220, 80, 90, .45); background: rgba(200, 40, 50, .16); }
+.hud-be-clear { width: 28px; height: 28px; line-height: 28px; font-size: 13px; background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 9%, transparent); }
+.hud-be-drop:focus-visible, .hud-be-clear:focus-visible { outline: 2px solid var(--SmartThemeQuoteColor, #e0a050); outline-offset: 2px; }
+.hud-be-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hud-be-chip { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; align-items: center; flex: 1 1 140px; max-width: 100%; }
+.hud-be-trust.is-wrong { grid-template-columns: minmax(0, 1fr) auto; }
+.hud-be-trust.is-wrong > .is-wide { grid-column: 1 / 2; }
+:root.hud-scheme-light .hud-be-drop { color: #8a1f28; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-be-drop:hover { background: rgba(200, 40, 50, .3); }
+  .hud-be-clear:hover { background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 18%, transparent); }
+}
+@media (max-width: 600px) {
+  .hud-be-knower-top { grid-template-columns: auto minmax(0, 1fr); }
+  .hud-be-knower-top > .hud-be-drop { grid-column: 1 / -1; justify-self: start; }
+  .hud-be-knower-src { grid-template-columns: minmax(0, 1fr) auto; }
+  .hud-be-knower-src > .hud-be-label { grid-column: 1 / -1; }
+}
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  .hud-be-knower-top { grid-template-columns: auto minmax(0, 1fr); }
+  .hud-be-knower-top > .hud-be-drop { grid-column: 1 / -1; justify-self: start; }
+  .hud-be-knower-src { grid-template-columns: minmax(0, 1fr) auto; }
+  .hud-be-knower-src > .hud-be-label { grid-column: 1 / -1; }
+} }
+/* cq ↑ */
 .hud-be-pick { display: flex; flex-wrap: wrap; gap: 8px; }
 .hud-be-pickbtn { padding: 8px 12px; border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .18)); background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 6%, transparent); }
 .hud-be-error { margin: 0 14px; padding: 7px 10px; border-radius: 8px; font-size: 12.5px; color: #ffd6d6; background: rgba(200, 40, 50, .3); }

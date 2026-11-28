@@ -4,6 +4,24 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.16 — 2026-11-28
+
+### Added
+- **Edit one item at a time.** In edit mode (✎), tapping a secret, Chekhov's gun, promise, news item, rumor, economy line, contact or casket record opens just that item, not the whole list. A switcher on top lists the other items by their opening words, plus "Whole list".
+- **Secret window.** The secret itself, "How damaging" and "How far it has spread" as buttons; "In the know" is a card per person with a "How they learned" field:
+  - "🗑 Remove from secret" removes the person together with how they learned it;
+  - ✕ next to "How they learned" erases only that; the person stays;
+  - "In the dark" is a list of names with ✕, "Who was misled" holds who and what they believe instead of the truth.
+- **"Meanwhile" can be edited.** Tapping an entry opens it: who, where and when, what is happening, what they know, what they don't, what they suspect. Each field has its own 🗑, and the bottom one deletes the whole entry.
+- **Phone look.** In the Settings app:
+  - ready themes (Midnight, Mint, Amber, Lavender, Ocean, Graphite, Forest…) and bubble palettes;
+  - bubble style: classic, with a tail, round, square, petal, outline, glass, comic;
+  - "My presets": save the phone's look and bring it back with one tap;
+  - lock screen clock: size, weight, colour, date on the screen;
+  - wallpaper dimming and blur, separately for the lock and home screens;
+  - custom bubbles for a single chat;
+  - home screen: tile order and a dock at the bottom for up to four apps.
+
 ## 23.90.12 — 2026-11-28
 
 ### Fixed

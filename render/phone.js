@@ -6,25 +6,26 @@
 // Переписки живут в messenger.js, разбор тегов сообщения — в
 // msg-parts.js, значки — в icons.js, общая мелочь — в phone-common.js.
 
-import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки } from '../utils.js?v=23.90.15';
-import { форматВремени } from '../units.js?v=23.90.15';
-import { английский } from '../i18n.js?v=23.90.15';
-import { settings } from '../settings.js?v=23.90.15';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.90.15';
-import { G_ICONS } from './icons.js?v=23.90.15';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.15';
-import { buildMessengerHTML } from './messenger.js?v=23.90.15';
-import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.15';
-import { безШапокСообщения } from './msg-parts.js?v=23.90.15';
-import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.90.15';
-import { buildWeatherApp, buildCallsApp, buildHealthApp } from './phone-extra.js?v=23.90.15';
-import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.90.15';
-import { buildCalendarApp } from './calendar.js?v=23.90.15';
-import { приложениеМузыки } from './music.js?v=23.90.15';
-import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.90.15';
+import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки } from '../utils.js?v=23.90.16';
+import { форматВремени } from '../units.js?v=23.90.16';
+import { английский } from '../i18n.js?v=23.90.16';
+import { settings } from '../settings.js?v=23.90.16';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.90.16';
+import { G_ICONS } from './icons.js?v=23.90.16';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.16';
+import { раскладкаГлавного } from './phone-settings.js?v=23.90.16';
+import { buildMessengerHTML } from './messenger.js?v=23.90.16';
+import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.16';
+import { безШапокСообщения } from './msg-parts.js?v=23.90.16';
+import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.90.16';
+import { buildWeatherApp, buildCallsApp, buildHealthApp } from './phone-extra.js?v=23.90.16';
+import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.90.16';
+import { buildCalendarApp } from './calendar.js?v=23.90.16';
+import { приложениеМузыки } from './music.js?v=23.90.16';
+import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.90.16';
 
 
-import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.90.15';
+import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.90.16';
 
 // Мессенджер как приложение телефона: возвращает только внутренности
 // (полоса чатов + тела переписок), без обёртки вкладки.
@@ -153,8 +154,8 @@ function buildWalletApp(wallet, owner) {
 // --- Календарь ---------------------------------------------------------------
 // Живёт в render/calendar.js; отсюда его по-прежнему берёт альманах
 // (render/medieval.js).
-export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.90.15';
-import { ближайшиеДела } from './calendar.js?v=23.90.15';
+export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.90.16';
+import { ближайшиеДела } from './calendar.js?v=23.90.16';
 
 // Слухи города: то, что модель и так пишет в мир, — последние десять, свежие
 // сверху. Экран — анонимная лента соцсети. Два раздела вкладками
@@ -404,10 +405,14 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
 
   // Обычный значок остаётся в разметке: набор ложится поверх и может уехать.
   const сНабором = естьНабор();
-  const grid = apps.map(a => { const значок = значокПриложения(a.id, ''); return `<button class="hud-phone-app" data-phone-app="${a.id}" data-phone-uid="${uid}">
+  // Порядок плиток и док — настройки «Главный экран» (phone-settings.js).
+  const раскладка = раскладкаГлавного(apps);
+  const плитка = (a) => { const значок = значокПриложения(a.id, ''); return `<button class="hud-phone-app" data-phone-app="${a.id}" data-phone-uid="${uid}">
     <span${сНабором && значок ? ' class="has-pi"' : ''}>${значок}${a.icon}${a.badge ? `<i class="hud-unread-badge">${a.badge}</i>` : ''}</span>
     <small>${escapeHtml(a.label)}</small>
-  </button>`; }).join('');
+  </button>`; };
+  const grid = раскладка.сетка.map(плитка).join('');
+  const док = раскладка.док.length ? `<div class="hud-phone-dock" style="--dock-n:${раскладка.док.length}">${раскладка.док.map(плитка).join('')}</div>` : '';
 
   const views = apps.map(a => `<div class="hud-phone-app-view" data-phone-view="${a.id}" data-phone-uid="${uid}">
     <div class="hud-phone-app-title"><span class="hud-phone-back" role="button" tabindex="0" aria-label="Назад" title="Назад">⟨</span>${a.icon} ${escapeHtml(a.label)}<span class="hud-phone-app-owner">${escapeHtml(имяБезПриставки(phoneOwner))}</span>${a.id === 'messages' && пишет ? `<span class="hud-uc-new" data-uc="new" role="button" tabindex="0" aria-label="Новое сообщение" title="Новое сообщение">${G_ICONS.pen}</span>` : ''}</div>
@@ -524,6 +529,7 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
 
   const lockScreen = `<div class="hud-phone-lockscreen" data-phone-uid="${uid}" role="button" tabindex="0"
         aria-label="Экран блокировки. Проведите вверх, чтобы разблокировать">
+      <i class="hud-phone-wall" aria-hidden="true"></i>
       <div class="hud-phone-statusline"><span>${escapeHtml(latestTime || '')}</span>${statusGlyphs}</div>
       ${часыБлокировки(latestTime)}
       ${lockDate ? `<div class="hud-phone-lock-day">${defeatWI(escapeHtml(lockDate))}</div>` : ''}
@@ -545,9 +551,10 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
       <span class="hud-phone-cracks" aria-hidden="true"></span>
       ${lockScreen}
       <div class="hud-phone-unlocked">
+        <i class="hud-phone-wall" aria-hidden="true"></i>
         <div class="hud-phone-top-status"><span>${escapeHtml(latestTime || "")}</span><span class="hud-phone-status-glyphs">${КНОПКА_РЕГЕНА}<span class="hud-phone-sig"><i></i><i></i><i></i><i></i></span><span class="hud-phone-bat"></span></span></div>
         <div class="hud-phone-home-wrap">
-          <div class="hud-phone-home-screen">${виджет}${notice}<div class="hud-phone-app-grid">${grid}</div></div>
+          <div class="hud-phone-home-screen">${виджет}${notice}<div class="hud-phone-app-grid">${grid}</div>${док}</div>
           ${views}
         </div>
         <div class="hud-phone-bottom-bar"><button type="button" class="hud-phone-nav-btn is-back" data-nav="back" aria-label="Назад"></button><button class="hud-phone-home-btn" data-phone-home="${uid}"></button><button type="button" class="hud-phone-nav-btn is-recent" data-nav="home" aria-label="Домой"></button></div>

@@ -746,6 +746,14 @@ export const defaultSettings = {
   phoneNotifMax: 3,
   sceneHidden: [], customClickNav: true,
   phoneDevice: 'iphone', phoneCracks: 'off', phoneNotifStyle: 'stack', phoneLockClock: 'classic',
+  // Часы блокировки: размер в процентах, начертание ('' — как в стиле часов),
+  // цвет ('' — как в теме), показывать ли дату. Свои наборы вида телефона —
+  // phonePresets: [{ n: имя, v: { ключ: значение } }].
+  phoneLockScale: 100, phoneLockWeight: '', phoneLockColor: '', phoneLockDate: true, phonePresets: [],
+  // Вид пузырей в переписках: classic, tail, round, sharp, leaf, outline, glass, retro.
+  phoneBubbleStyle: 'classic',
+  // Главный экран: порядок плиток (id приложений) и док внизу (до четырёх id).
+  phoneHomeOrder: [], phoneDock: [],
   weatherBgColor: '#000000', weatherBgAlpha: 40, weatherBlur: 6, // Цвета погоды
 
   badgeColor: '#ff3b30',

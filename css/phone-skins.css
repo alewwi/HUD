@@ -199,6 +199,134 @@
 .hud-wall-swatch { aspect-ratio: 10 / 14; min-width: 0; padding: 0; border: 1px solid color-mix(in srgb, currentColor 24%, transparent); border-radius: 7px; cursor: pointer; }
 .hud-wall-swatch.is-on { outline: 2px solid var(--hud-phone-accent, #de859f); outline-offset: 1px; }
 .hud-chatbg-row button[disabled] { opacity: .45; cursor: default; }
+/* Слой обоев внутри экрана блокировки и главного экрана: его рисует и
+   размывает правило владельца (phone-settings.js), часы и значки — над ним. */
+.hud-phone-wall { display: none; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.hud-phone-wall::before { content: ''; position: absolute; inset: calc(var(--wb, 0px) * -2); }
+
+/* Часы блокировки: размер, начертание, цвет, дата (настройки телефона). */
+.hud-phone-lock-time, .hud-phone-lock-analog { zoom: var(--hud-lock-k, 1); }
+[data-hud-lock-w="200"] .hud-phone-lock-time { font-weight: 200 !important; }
+[data-hud-lock-w="400"] .hud-phone-lock-time { font-weight: 400 !important; }
+[data-hud-lock-w="700"] .hud-phone-lock-time { font-weight: 700 !important; }
+[data-hud-lock-ink] :is(.hud-phone-lock-time, .hud-phone-lock-time .m, .hud-phone-lock-analog) { color: var(--hud-lock-ink) !important; }
+[data-hud-lock-date="off"] .hud-phone-lock-day { display: none; }
+.hud-pset-mini { flex: none; padding: 3px 7px; color: inherit; font: inherit; font-size: 10.5px; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 7px; background: color-mix(in srgb, currentColor 8%, transparent); cursor: pointer; }
+.hud-pset-mini[disabled] { opacity: .45; cursor: default; }
+
+/* Готовые темы: мини-телефон в цветах темы. */
+.hud-ptheme-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px 5px; margin-bottom: 8px; }
+.hud-ptheme-card { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 0; color: inherit; font: inherit; background: none; border: 0; cursor: pointer; }
+.hud-ptheme-mini {
+  position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden;
+  background: linear-gradient(165deg, var(--t1, #222), var(--t2, #000)); box-shadow: inset 0 0 0 2px var(--tf, #333), 0 2px 6px rgba(0,0,0,.3);
+}
+.hud-ptheme-card.is-hud .hud-ptheme-mini { --t1: var(--hud-phone-bg-user, #222); background: var(--hud-phone-bg, #222); --ta: var(--hud-phone-accent, #de859f); --to1: var(--hud-msg-out-start, #2badde); --to2: var(--hud-msg-out-end, #a9789a); }
+.hud-ptheme-mini i { position: absolute; display: block; border-radius: 5px; }
+.hud-ptheme-mini i:nth-child(1) { left: 22%; right: 22%; top: 9%; height: 4px; background: var(--ta, #de859f); border-radius: 2px; }
+.hud-ptheme-mini i:nth-child(2) { left: 12%; width: 46%; top: 38%; height: 13%; background: rgba(255,255,255,.16); }
+.hud-ptheme-mini i:nth-child(3) { right: 12%; width: 50%; top: 58%; height: 13%; background: linear-gradient(135deg, var(--to1, #2badde), var(--to2, #a9789a)); }
+.hud-ptheme-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; opacity: .78; }
+.hud-ptheme-card.is-on .hud-ptheme-mini { outline: 2px solid var(--hud-phone-accent, #de859f); outline-offset: 2px; }
+.hud-ptheme-card.is-on .hud-ptheme-name { opacity: 1; font-weight: 700; }
+.hud-ptheme-card:focus-visible .hud-ptheme-mini { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* --- Виды пузырей (phoneBubbleStyle → data-hud-bub на корне) -----------------
+   Форма и материал пузыря; цвета остаются от палитры и темы. Те же правила
+   рисуют образцы в «Настройках» (.hud-pbub[data-b]), поэтому корень берётся
+   только с лентой переписки. */
+:is([data-hud-bub="round"] .hud-phone-chat-area, .hud-pbub[data-b="round"]) .hud-msg-wrapper .hud-msg-bubble { border-radius: 20px !important; }
+:is([data-hud-bub="sharp"] .hud-phone-chat-area, .hud-pbub[data-b="sharp"]) .hud-msg-wrapper .hud-msg-bubble { border-radius: 4px !important; }
+:is([data-hud-bub="leaf"] .hud-phone-chat-area, .hud-pbub[data-b="leaf"]) .hud-msg-wrapper.incoming .hud-msg-bubble { border-radius: 4px 18px 4px 18px !important; }
+:is([data-hud-bub="leaf"] .hud-phone-chat-area, .hud-pbub[data-b="leaf"]) .hud-msg-wrapper.outgoing .hud-msg-bubble { border-radius: 18px 4px 18px 4px !important; }
+/* С хвостиком: вогнутый уголок у нижнего края, цветом конца градиента. */
+:is([data-hud-bub="tail"] .hud-phone-chat-area, .hud-pbub[data-b="tail"]) .hud-msg-wrapper.incoming .hud-msg-bubble { border-radius: 16px 16px 16px 6px !important; }
+:is([data-hud-bub="tail"] .hud-phone-chat-area, .hud-pbub[data-b="tail"]) .hud-msg-wrapper.outgoing .hud-msg-bubble { border-radius: 16px 16px 6px 16px !important; }
+:is([data-hud-bub="tail"] .hud-phone-chat-area, .hud-pbub[data-b="tail"]) .hud-msg-wrapper .hud-msg-bubble::after {
+  content: ''; position: absolute; bottom: 0; width: 9px; height: 10px; pointer-events: none;
+}
+:is([data-hud-bub="tail"] .hud-phone-chat-area, .hud-pbub[data-b="tail"]) .hud-msg-wrapper.incoming .hud-msg-bubble::after {
+  left: -6px; background: var(--hud-msg-in); -webkit-mask: radial-gradient(circle at 0 0, transparent 8.5px, #000 9px); mask: radial-gradient(circle at 0 0, transparent 8.5px, #000 9px);
+}
+:is([data-hud-bub="tail"] .hud-phone-chat-area, .hud-pbub[data-b="tail"]) .hud-msg-wrapper.outgoing .hud-msg-bubble::after {
+  right: -6px; background: var(--hud-msg-out-end); -webkit-mask: radial-gradient(circle at 100% 0, transparent 8.5px, #000 9px); mask: radial-gradient(circle at 100% 0, transparent 8.5px, #000 9px);
+}
+/* Контур: без заливки, рамка цветом пузыря. */
+:is([data-hud-bub="outline"] .hud-phone-chat-area, .hud-pbub[data-b="outline"]) .hud-msg-wrapper .hud-msg-bubble { background: transparent !important; box-shadow: none !important; color: inherit !important; }
+:is([data-hud-bub="outline"] .hud-phone-chat-area, .hud-pbub[data-b="outline"]) .hud-msg-wrapper.outgoing .hud-msg-bubble { border: 1.5px solid var(--hud-msg-out-start) !important; }
+:is([data-hud-bub="outline"] .hud-phone-chat-area, .hud-pbub[data-b="outline"]) .hud-msg-wrapper.incoming .hud-msg-bubble { border: 1.5px solid color-mix(in srgb, currentColor 32%, transparent) !important; }
+/* Стекло: полупрозрачные, с бликом по краю. */
+:is([data-hud-bub="glass"] .hud-phone-chat-area, .hud-pbub[data-b="glass"]) .hud-msg-wrapper .hud-msg-bubble {
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 1px rgba(255,255,255,.12) !important;
+}
+:is([data-hud-bub="glass"] .hud-phone-chat-area, .hud-pbub[data-b="glass"]) .hud-msg-wrapper.outgoing .hud-msg-bubble {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--hud-msg-out-start) 48%, transparent), color-mix(in srgb, var(--hud-msg-out-end) 48%, transparent)) !important;
+}
+/* Комикс: плоская заливка, тёмная обводка и жёсткая тень. */
+:is([data-hud-bub="retro"] .hud-phone-chat-area, .hud-pbub[data-b="retro"]) .hud-msg-wrapper .hud-msg-bubble {
+  border-radius: 10px !important; border: 2px solid rgba(0,0,0,.55) !important; box-shadow: 3px 3px 0 rgba(0,0,0,.45) !important;
+}
+:is([data-hud-bub="retro"] .hud-phone-chat-area, .hud-pbub[data-b="retro"]) .hud-msg-wrapper.outgoing .hud-msg-bubble { background: var(--hud-msg-out-start) !important; }
+
+/* Образцы видов в «Настройках». */
+.hud-pbub-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; padding: 2px 0 8px; }
+.hud-pbub { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 6px 7px 4px; color: inherit; font: inherit; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 16%, transparent); background: color-mix(in srgb, currentColor 5%, transparent); cursor: pointer; overflow: hidden; }
+.hud-pbub .hud-msg-wrapper { display: flex; flex-direction: row; max-width: 100%; margin: 0; padding: 0; align-self: stretch; }
+.hud-pbub .hud-msg-wrapper.outgoing { justify-content: flex-end; }
+.hud-pbub .hud-msg-bubble { display: block; width: 66%; min-height: 11px; padding: 0; animation: none !important; filter: none !important; }
+.hud-pbub-name { margin-top: 2px; font-size: 9.5px; line-height: 1.15; text-align: center; opacity: .75; overflow-wrap: anywhere; }
+.hud-pbub.is-on { outline: 2px solid var(--hud-phone-accent, #de859f); outline-offset: 1px; }
+.hud-pbub.is-on .hud-pbub-name { opacity: 1; font-weight: 700; }
+
+/* --- Главный экран: док и раздел «Главный экран» в «Настройках» ------------- */
+/* С доком экран тянется на всю высоту, а док встаёт у нижнего края. */
+.hud-phone-home-wrap:has(> .hud-phone-home-screen > .hud-phone-dock) { display: flex; flex-direction: column; }
+.hud-phone-home-screen:has(> .hud-phone-dock) { display: flex; flex-direction: column; flex: 1 0 auto; }
+.hud-phone-dock {
+  display: grid; grid-template-columns: repeat(var(--dock-n, 4), minmax(0, 1fr)); gap: 10px; margin: auto -6px 0; padding: 10px 12px 9px;
+  border-radius: 24px; background: color-mix(in srgb, currentColor 9%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent);
+}
+.hud-phone-home-screen > .hud-phone-app-grid { margin-bottom: 18px; }
+.hud-phone-dock .hud-phone-app small { display: none; }
+[data-hud-phone="keypad"] .hud-phone-dock { display: contents; }
+.hud-phome { display: flex; flex-direction: column; gap: 3px; }
+.hud-phome-row { display: flex; align-items: center; gap: 4px; padding: 3px 4px 3px 8px; border-radius: 9px; font-size: 12px; background: color-mix(in srgb, currentColor 5%, transparent); }
+.hud-phome-row.is-dock { background: color-mix(in srgb, var(--hud-phone-accent, #de859f) 16%, transparent); }
+.hud-phome-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-phome-row button { flex: none; min-width: 24px; height: 22px; padding: 0 6px; color: inherit; font: inherit; font-size: 11px; border-radius: 7px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); background: color-mix(in srgb, currentColor 7%, transparent); cursor: pointer; }
+.hud-phome-row button[disabled] { opacity: .35; cursor: default; }
+.hud-phome-row .hud-phome-dock[aria-pressed="true"] { color: #fff; background: var(--hud-phone-accent, #de859f); border-color: transparent; }
+.hud-phome-hint { margin: 6px 0; font-size: 10.5px; opacity: .6; }
+
+/* Палитры пузырей: входящий и исходящий. */
+.hud-ptheme-pal { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; padding: 2px 0 6px; }
+.hud-ptheme-bub { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 5px; border-radius: 9px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); background: color-mix(in srgb, currentColor 6%, transparent); cursor: pointer; }
+.hud-ptheme-bub i { display: block; height: 7px; border-radius: 4px; }
+.hud-ptheme-bub i:first-child { width: 70%; opacity: .5; }
+.hud-ptheme-bub i:last-child { width: 78%; align-self: flex-end; }
+.hud-ptheme-bub.is-on { outline: 2px solid var(--hud-phone-accent, #de859f); outline-offset: 1px; }
+
+/* «Мои пресеты». */
+.hud-ppresets { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 4px 0 8px; margin-bottom: 4px; border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.hud-ppresets-head { flex: 1 0 100%; font-size: 11px; font-weight: 700; opacity: .7; }
+.hud-ppresets-empty { flex: 1 0 100%; font-size: 11px; opacity: .55; }
+.hud-ppreset { display: inline-flex; align-items: stretch; max-width: 100%; border-radius: 999px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--hud-phone-accent, #de859f) 45%, transparent); }
+.hud-ppreset button { padding: 3px 8px; color: inherit; font: inherit; font-size: 11px; border: 0; background: color-mix(in srgb, var(--hud-phone-accent, #de859f) 16%, transparent); cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-ppreset .hud-ppreset-x { padding: 3px 7px; background: color-mix(in srgb, currentColor 8%, transparent); opacity: .7; }
+.hud-ppreset-save { display: flex; gap: 5px; flex: 1 0 100%; min-width: 0; }
+.hud-ppreset-save input { flex: 1 1 auto; min-width: 0; padding: 4px 7px; color: inherit; font: inherit; font-size: 11.5px; border-radius: 8px; border: 1px solid color-mix(in srgb, currentColor 24%, transparent); background: color-mix(in srgb, currentColor 8%, transparent); }
+.hud-ppreset-save button { flex: none; padding: 4px 8px; color: inherit; font: inherit; font-size: 11px; border-radius: 8px; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); background: color-mix(in srgb, currentColor 10%, transparent); cursor: pointer; }
+
+/* Живое превью обоев: экран блокировки с часами и главный экран. */
+.hud-wall-prev { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 2px 6% 8px; }
+.hud-wall-prev-scr { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 12px; isolation: isolate; color: #fff; background: var(--hud-phone-bg, #111); box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor 14%, transparent), 0 3px 10px rgba(0,0,0,.35); }
+.hud-wall-prev-bg { position: absolute; inset: calc(var(--wpb, 0px) * -2); z-index: -1; background: var(--wp, transparent); filter: blur(var(--wpb, 0px)); }
+.hud-wall-prev-in { display: flex; flex-direction: column; align-items: center; zoom: .3; pointer-events: none; }
+.hud-wall-prev-in .hud-phone-lock-time { margin-top: 60px; }
+.hud-wall-prev-grid { position: absolute; left: 12%; right: 12%; top: 16%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px 12%; }
+.hud-wall-prev-grid i { aspect-ratio: 1; border-radius: 28%; background: color-mix(in srgb, var(--hud-phone-accent, #de859f) 55%, rgba(255,255,255,.25)); }
+
 .hud-chatbg-row button { flex: 1 1 70px; padding: 5px 4px; color: inherit; font: inherit; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 8px; background: color-mix(in srgb, currentColor 8%, transparent); cursor: pointer; }
 
 /* --- Перегенерация телефона ---------------------------------------------------

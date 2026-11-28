@@ -68,5 +68,72 @@ const снимок = 'data:image/webp;base64,UklGRhoAAABXRUJQVlA4';
 проверить('фон чата: вариант', н.правилоФона('abc1', { p: 'night' }).includes('data-bgk="abc1"'));
 проверить('у обоев свои варианты поверх фонов чата', н.ОБОИ.length > н.ФОНЫ_ЧАТА.length && new Set(н.ОБОИ.map(([к]) => к)).size === н.ОБОИ.length);
 
+// --- Затемнение и размытие обоев -----------------------------------------------
+{
+  const п = н.правилоОбоев('abc1', { lock: { p: 'aurora', d: 40, b: 8 } });
+  проверить('обои рисует слой экрана, а сам экран прозрачный', п.includes('.hud-phone-lockscreen.hud-phone-lockscreen{background:transparent') && п.includes('> .hud-phone-wall::before{background:'), п);
+  проверить('размытие — фильтром слоя', п.includes('filter:blur(8px)'), п);
+  проверить('затемнение — слоем поверх обоев', п.includes('rgba(0,0,0,0.4)'), п);
+  проверить('размытие и затемнение не выходят за пределы', н.фонОбоев({ p: 'mono', d: 500 }, 'lock').includes('rgba(0,0,0,0.85)') && !н.правилоОбоев('abc1', { lock: { p: 'mono', b: 99 } }).includes('blur(99'));
+  проверить('у фото без своего затемнения — притемнение по умолчанию', н.фонОбоев({ img: снимок }, 'home').includes('rgba(0,0,0,0.4)'));
+  проверить('у варианта без затемнения — без слоя тени', !н.фонОбоев({ p: 'dusk' }, 'home').includes('rgba(0,0,0,'));
+  проверить('пока открыто приложение, обоев главного экрана нет', /:not\(:has\(\.hud-phone-app-view\.active\)\)\{background:transparent/.test(н.правилоОбоев('abc1', { home: { p: 'dusk' } })));
+}
+
+// --- Пузыри отдельного чата ------------------------------------------------------
+проверить('пузыри чата: палитра — переменные на ленте', н.правилоФона('abc1', { u: 'ember' }).includes('--hud-msg-out-start:#c23a1f'));
+проверить('пузыри чата: чужая палитра не проходит', н.правилоФона('abc1', { u: 'x;}*{display:none' }) === '');
+проверить('фон и пузыри чата вместе', (() => { const п = н.правилоФона('abc1', { p: 'night', u: 'mint' }); return п.includes('background:') && п.includes('--hud-msg-in'); })());
+
+// --- Готовые темы и пресеты -------------------------------------------------------
+проверить('у тем свои id и все ключи темы — цвета или числа', new Set(н.ТЕМЫ_ТЕЛЕФОНА.map(т => т.id)).size === н.ТЕМЫ_ТЕЛЕФОНА.length
+  && н.ТЕМЫ_ТЕЛЕФОНА.every(т => н.КЛЮЧИ_ТЕМЫ.every(к => к === 'phoneBubbleStyle' || /^#[0-9a-f]{6}$/i.test(String(т.з[к])) || Number.isFinite(т.з[к]))));
+проверить('у каждой темы известный вид пузырей', н.ТЕМЫ_ТЕЛЕФОНА.every(т => н.ВИДЫ_ПУЗЫРЕЙ.some(([к]) => к === т.з.phoneBubbleStyle)));
+{
+  const корень = { dataset: {}, classList: { toggle() {} }, style: { setProperty() {}, removeProperty() {} } };
+  settings.phoneBubbleStyle = 'glass'; н.применитьВидТелефона(корень);
+  const есть = корень.dataset.hudBub === 'glass';
+  settings.phoneBubbleStyle = 'x"]{}'; н.применитьВидТелефона(корень);
+  const чужой = !корень.dataset.hudBub;
+  settings.phoneBubbleStyle = 'classic'; н.применитьВидТелефона(корень);
+  проверить('вид пузырей — на корне, чужой и обычный не ставятся', есть && чужой && !корень.dataset.hudBub);
+}
+проверить('палитры пузырей — цвета', н.ПАЛИТРЫ_ПУЗЫРЕЙ.every(([, ...ц]) => ц.every(x => /^#[0-9a-f]{6}$/i.test(x))));
+{
+  const ч = н.чистыйПресет({ phoneAccent: '#ff0000', phoneLockDate: false, phoneBlur: 9, enablePhone: false, phoneFont: 'x;}</style>', msgInBg: { a: 1 } });
+  проверить('пресет берёт только свои ключи и простые значения', ч.phoneAccent === '#ff0000' && ч.phoneLockDate === false && ч.phoneBlur === 9 && !('enablePhone' in ч) && !('phoneFont' in ч) && !('msgInBg' in ч), JSON.stringify(ч));
+  проверить('пресет из мусора — пустой', Object.keys(н.чистыйПресет(null)).length === 0 && Object.keys(н.чистыйПресет('x')).length === 0);
+}
+
+// --- Часы блокировки --------------------------------------------------------------
+{
+  const стиль = {}, корень = { dataset: {}, classList: { toggle() {} }, style: { setProperty: (к, з) => { стиль[к] = з; }, removeProperty: (к) => { delete стиль[к]; } } };
+  Object.assign(settings, { phoneLockScale: 999, phoneLockWeight: '700', phoneLockColor: '#ff8800', phoneLockDate: false });
+  н.применитьВидТелефона(корень);
+  проверить('часы: размер прижат, начертание, цвет и дата — на корне', стиль['--hud-lock-k'] === '1.4' && корень.dataset.hudLockW === '700' && стиль['--hud-lock-ink'] === '#ff8800' && корень.dataset.hudLockDate === 'off', JSON.stringify([стиль, корень.dataset]));
+  Object.assign(settings, { phoneLockScale: 100, phoneLockWeight: 'bold;', phoneLockColor: 'red;}', phoneLockDate: true });
+  н.применитьВидТелефона(корень);
+  проверить('часы: чужие значения не проходят', !корень.dataset.hudLockW && !('--hud-lock-ink' in стиль) && !корень.dataset.hudLockDate && !корень.dataset.hudLockInk, JSON.stringify([стиль, корень.dataset]));
+  Object.assign(settings, { phoneLockScale: 100, phoneLockWeight: '', phoneLockColor: '', phoneLockDate: true });
+}
+
+// --- Главный экран: порядок и док --------------------------------------------------
+{
+  const п = (...id) => id.map(x => ({ id: x }));
+  const приложения = п('calls', 'weather', 'messages', 'notes', 'settings');
+  settings.phoneHomeOrder = []; settings.phoneDock = [];
+  let р = н.раскладкаГлавного(приложения);
+  проверить('без настроек — обычный порядок и без дока', р.сетка.map(a => a.id).join() === 'calls,weather,messages,notes,settings' && р.док.length === 0);
+  settings.phoneHomeOrder = ['notes', 'messages']; settings.phoneDock = ['settings', 'calls'];
+  р = н.раскладкаГлавного(приложения);
+  проверить('свой порядок, остальные следом; док — по своему порядку', р.сетка.map(a => a.id).join() === 'notes,messages,weather' && р.док.map(a => a.id).join() === 'settings,calls', JSON.stringify(р));
+  settings.phoneHomeOrder = ['x"]', 42, 'notes', 'notes']; settings.phoneDock = ['calls', 'calls', 'messages', 'notes', 'weather', 'settings', 'zzz'];
+  р = н.раскладкаГлавного(приложения);
+  проверить('мусор и повторы отброшены, в доке не больше четырёх', р.док.length === 4 && р.сетка.map(a => a.id).join() === 'settings', JSON.stringify(р));
+  settings.phoneDock = ['music']; р = н.раскладкаГлавного(приложения);
+  проверить('док без выключенного приложения — пустой', р.док.length === 0 && р.сетка.length === 5);
+  settings.phoneHomeOrder = []; settings.phoneDock = [];
+}
+
 console.log(`\nпроверок: ${проб}, провалов: ${провалов}`);
 process.exitCode = провалов ? 1 : 0;

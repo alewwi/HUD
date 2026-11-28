@@ -1,0 +1,121 @@
+<!doctype html><html class="hud-glass-frosted hud-cq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Вид телефона: темы, часы, обои, пузыри</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 0 14px 30px; background: #17141d; color: #d6cfe2; font: 13px/1.45 system-ui, sans-serif; }
+.bar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 0; background: inherit; border-bottom: 1px solid #2e2740; margin-bottom: 14px; }
+.bar b { font-size: 14px; margin-right: 6px; }
+.pill { font: 600 12px/1 system-ui; color: #d6cfe2; padding: 6px 10px; border-radius: 999px; background: #221c2e; border: 1px solid #3a3150; cursor: pointer; }
+.pill.is-on { background: #8c5ad2; border-color: #8c5ad2; color: #fff; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--card-w, 300px), 1fr)); gap: 18px; align-items: start; }
+.case { width: var(--card-w, 300px); }
+.case h4 { margin: 0 0 6px; font-size: 11.5px; font-weight: 600; opacity: .7; }
+h2 { margin: 22px 0 10px; font-size: 13px; opacity: .85; }
+.mes_text { width: 100%; }
+.mes_text .hud-tab-content { display: block; opacity: 1 !important; animation: none !important; }
+.hud-os-card { padding: 8px; }
+</style></head>
+<body>
+<div class="bar">
+  <b>Вид телефона</b>
+  <span>Ширина:</span>
+  <button class="pill" data-w="215px">215</button><button class="pill" data-w="255px">255</button><button class="pill is-on" data-w="300px">300</button><button class="pill" data-w="380px">380</button>
+  <button class="pill" id="reset">Сбросить настройки стенда</button>
+</div>
+
+<h2>Живые телефоны — «Настройки» открыты; правки сразу видны во всех</h2>
+<div class="gallery"><div class="case" id="live"></div><div class="case" id="live2"></div></div>
+<h2>Экраны блокировки и главные экраны</h2>
+<div class="gallery" id="gallery"></div>
+
+<script type="module">
+// Стенд вида телефона (render/phone-settings.js): готовые темы, «Мои пресеты»,
+// часы блокировки, обои с затемнением и размытием, палитры пузырей и свои
+// пузыри у чата. Открывать: node tests/tools/serve.mjs phone-look-stand.html
+// Настройки и метаданные чата живут в localStorage стенда. Имена выдуманы.
+const P = new URLSearchParams(location.search);
+const ХРАН = 'hud-phone-look-stand';
+const сохранённое = (() => { try { return JSON.parse(localStorage.getItem(ХРАН) || '{}'); } catch (_) { return {}; } })();
+const мета = сохранённое.meta || {};
+window.SillyTavern = { getContext: () => ({ chat: [], chatMetadata: мета, name1: 'Вера', name2: 'Олег', characters: [], saveMetadataDebounced: записать }) };
+const V = '?v=' + (await (await fetch('../../manifest.json', { cache: 'no-store' })).json()).version;
+const ссылка = (href) => { const t = document.createElement('link'); t.rel = 'stylesheet'; t.href = href; document.head.append(t); };
+ссылка('../../css/all.css' + V);
+const { settings } = await import('../../settings.js' + V);
+settings.language = 'ru';
+Object.assign(settings, сохранённое.settings || {});
+const SC = await import('../../schema.js' + V);
+const PH = await import('../../render/phone.js' + V);
+const PS = await import('../../render/phone-settings.js' + V);
+const КЛЮЧИ = [...PS.КЛЮЧИ_ПРЕСЕТА, 'phoneThemeAuto', 'phonePresets', 'phoneHomeOrder', 'phoneDock'];
+function записать() {
+  const s = {}; for (const к of КЛЮЧИ) s[к] = settings[к];
+  localStorage.setItem(ХРАН, JSON.stringify({ settings: s, meta: мета }));
+}
+document.getElementById('reset').onclick = () => { localStorage.removeItem(ХРАН); location.reload(); };
+
+// Как applyThemeColors (index.js): телефонная часть.
+const rgba = (hex, a) => { const n = parseInt(String(hex || '#000').slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${(a ?? 100) / 100})`; };
+function применитьТему() {
+  const r = document.documentElement, s = settings, авто = s.phoneThemeAuto !== false;
+  const нач = авто ? '#2a0c14' : s.phoneBgStart, кон = авто ? '#100408' : s.phoneBgEnd, а = авто ? 92 : s.phoneBgAlpha, акц = авто ? '#de859f' : s.phoneAccent;
+  for (const [к, з] of [['--hud-phone-bg-user', `linear-gradient(160deg, ${rgba(нач, а)}, ${rgba(кон, а)})`], ['--hud-phone-accent-user', акц], ['--hud-phone-blur-user', (авто ? 14 : s.phoneBlur) + 'px']]) { r.style.setProperty(к, з); r.style.setProperty(к.replace('-user', ''), з); }
+  r.style.setProperty('--hud-phone-radius', s.phoneBubbleRadius + 'px'); r.style.setProperty('--hud-phone-radius-user', s.phoneBubbleRadius + 'px');
+  r.style.setProperty('--hud-phone-icon-radius-user', s.phoneIconRadius + 'px');
+  r.style.setProperty('--hud-phone-frame-user', s.phoneFrameColor);
+  r.style.setProperty('--hud-phone-screen-glow-user', (s.phoneScreenGlow / 100).toFixed(2));
+  r.style.setProperty('--hud-msg-in', rgba(s.msgInBg, s.msgInAlpha));
+  r.style.setProperty('--hud-msg-out-start', s.msgOutStart); r.style.setProperty('--hud-msg-out-end', rgba(s.msgOutEnd, s.msgOutAlpha));
+  r.classList.toggle('hud-phone-inherit', авто);
+  PS.применитьВидТелефона(r);
+}
+PS.подключитьТелефонные({ saveSettings: записать, applyThemeColors: применитьТему, перерисоватьКарточкиЧата: () => { записать(); location.reload(); } });
+применитьТему();
+PS.обновитьФоныЧатов(true);
+
+const ширина = P.get('w') || '300px';
+document.documentElement.style.setProperty('--card-w', ширина);
+document.querySelectorAll('[data-w]').forEach(б => { б.classList.toggle('is-on', б.dataset.w === ширина); б.onclick = () => { const p = new URLSearchParams(location.search); p.set('w', б.dataset.w); location.search = p; }; });
+
+const ОН = 'Олег Ракитин', ОНА = 'Вера Лунина';
+function карточка(uid, владелец = ОН) {
+  const д = SC.normalizeJSONData({ sc: { T: '21:40', Dt: 'среда, 12.03.2025' }, cs: [{ N: владелец, 'Место': 'Дом' }],
+    cm: { 'Вера': { ow: владелец, ms: ['Вера -> ' + владелец + ': ты где? | 20:40 | Read', владелец + ' -> Вера: уже еду, минут десять | 20:42 | Read', 'Вера -> ' + владелец + ': жду у подъезда | 20:43 | Read'] } },
+    phn: { ow: владелец, ntf: ['Вера: жду у подъезда | 20:43'] } });
+  const тел = PH.buildPhoneTabsHTML(д.chatsMap, uid, true, владелец, д.phone, '12.03.2025', '21:40', д.characters, {});
+  return `<div class="mes_text"><div class="hud-os-card no-swipe"><input type="checkbox" class="hud-toggle-input" checked><div class="hud-os-wrapper"><div class="hud-tabs-body">${тел}</div></div></div></div>`;
+}
+const эм = (к) => к.querySelector('.hud-phone-emulator');
+function открыть(корень, app) {
+  const э = эм(корень); if (!э) return;
+  э.classList.add('unlocked');
+  const вид = app && э.querySelector(`.hud-phone-app-view[data-phone-view="${app}"]`);
+  if (вид) { вид.classList.add('active'); if (app === 'settings') PS.наполнитьНастройки(вид); }
+}
+const живой = document.getElementById('live');
+живой.innerHTML = карточка('live'); открыть(живой, 'settings');
+const живой2 = document.getElementById('live2');
+живой2.innerHTML = карточка('live2'); открыть(живой2, 'messages');
+
+const СЛУЧАИ = [['Экран блокировки', null], ['Главный экран', ''], ['Экран блокировки — телефон Веры', null, ОНА], ['Главный экран — телефон Веры', '', ОНА], ['Открыто приложение', 'calendar']];
+const гал = document.getElementById('gallery');
+СЛУЧАИ.forEach(([имя, app, кто], i) => {
+  const д = document.createElement('div'); д.className = 'case';
+  д.innerHTML = `<h4>${имя}</h4>` + карточка('g' + i, кто || ОН);
+  гал.append(д);
+  if (app !== null) открыть(д, app);
+});
+
+document.body.addEventListener('change', PS.изменениеНастроек);
+document.body.addEventListener('input', PS.вводНастроек);
+document.addEventListener('click', (e) => {
+  if (PS.кликТелефона(e)) return;
+  const app = e.target.closest('.hud-phone-app');
+  const э = e.target.closest('.hud-phone-emulator');
+  if (app && э) { э.querySelectorAll('.hud-phone-app-view').forEach(v => v.classList.toggle('active', v.dataset.phoneView === app.dataset.phoneApp)); if (app.dataset.phoneApp === 'settings') PS.наполнитьНастройки(э.querySelector('[data-phone-view="settings"]')); return; }
+  if (e.target.closest('.hud-phone-back, .hud-phone-home-btn') && э) э.querySelectorAll('.hud-phone-app-view.active').forEach(v => v.classList.remove('active'));
+  // Открыть переписку: список прячем, нужное тело показываем (как events.js).
+  const ряд = e.target.closest('.hud-phone-chat-row[data-chat-target]');
+  if (ряд && э) { const тело = document.getElementById(ряд.dataset.chatTarget); if (тело) { тело.classList.add('active'); ряд.closest('.hud-phone-app-view').classList.add('is-chat-open'); } }
+});
+</script>
+</body></html>
