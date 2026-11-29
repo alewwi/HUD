@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.22 — 2026-11-29
+
+### Fixed
+- "User and character": you can write in the chat with the user on the character's phone again, as before. What you write shows on both phones.
+
 ## 23.90.21 — 2026-11-29
 
 ### Changed

@@ -6,19 +6,19 @@
 // Вынесено из phone.js: тот разросся до девятисот строк и держал в себе
 // разом мессенджер, кошелёк, календарь и сборку самого аппарата.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.21';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.21';
-import { G_ICONS } from './icons.js?v=23.90.21';
-import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.21';
-import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML } from './phone-common.js?v=23.90.21';
-import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.21';
-import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.21';
-import { namesLikelySame } from '../names.js?v=23.90.21';
-import { settings } from '../settings.js?v=23.90.21';
-import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.21';
-import { фотоПоИмени } from '../avatars.js?v=23.90.21';
-import { чатСИгроком, ключЧерновика, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата } from '../user-chat.js?v=23.90.21';
-import { телефонИгрокаЗдесь, телефонИгрокаВторым } from '../phone-owner.js?v=23.90.21';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.22';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.22';
+import { G_ICONS } from './icons.js?v=23.90.22';
+import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.22';
+import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML } from './phone-common.js?v=23.90.22';
+import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.22';
+import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.22';
+import { namesLikelySame } from '../names.js?v=23.90.22';
+import { settings } from '../settings.js?v=23.90.22';
+import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.22';
+import { фотоПоИмени } from '../avatars.js?v=23.90.22';
+import { чатСИгроком, ключЧерновика, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата } from '../user-chat.js?v=23.90.22';
+import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.22';
 
 /**
  * Строка ввода чата с игроком (user-chat-ui.js): лицо игрока, «+», поле
@@ -113,9 +113,8 @@ export function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, ко�
     // На телефоне самого игрока (настройка «Чей телефон») каждый чат — его: писать можно в любом.
     const телефонЧата = String(uid).startsWith('phone2-') ? 'phx' : 'cm';
     const свойТелефон = телефонИгрокаЗдесь(телефонЧата) || этоИгрок(activeOwner, именаИгрокаЗдесь);
-    // «Юзера и персонажа»: у игрока свой телефон — он пишет оттуда, а в телефоне
-    // персонажа та же переписка только видна (user-chat.js, зеркалоДвухТелефонов).
-    const сИгроком = settings.userChat !== false && (свойТелефон || (!(телефонЧата === 'cm' && телефонИгрокаВторым()) && чатСИгроком(rawChatName, { pp: chatObj.participants, ms: chatObj.messages }, именаИгрокаЗдесь)));
+    // «Юзера и персонажа»: писать можно и отсюда — переписка видна на обоих телефонах (user-chat.js, зеркалоДвухТелефонов).
+    const сИгроком = settings.userChat !== false && (свойТелефон || чатСИгроком(rawChatName, { pp: chatObj.participants, ms: chatObj.messages }, именаИгрокаЗдесь));
     // Игрок, записанный по фамилии («Грей»), подписывает свои строки именем
     // («Вера»): это один собеседник, а не группа. Иначе после первой же его
     // строки чат считался групповым и в «+» пропадал «Звонок». Остаётся то

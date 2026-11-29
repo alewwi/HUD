@@ -19,13 +19,13 @@
 // Хранилище — метаданные чата (tavernosHudNotice), бросок привязан к ходу
 // (mesid), свайпу и человеку. Бросок из старой сцены тоже идёт в ближайший ответ.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.21';
-import { settings } from '../settings.js?v=23.90.21';
-import { namesLikelySame } from '../names.js?v=23.90.21';
-import { escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.90.21';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.21';
-import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.90.21';
-import { ико } from './view-icons.js?v=23.90.21';
+import { имяДляВкладки } from '../utils.js?v=23.90.22';
+import { settings } from '../settings.js?v=23.90.22';
+import { namesLikelySame } from '../names.js?v=23.90.22';
+import { escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.90.22';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.22';
+import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.90.22';
+import { ико } from './view-icons.js?v=23.90.22';
 
 const КЛЮЧ = 'tavernosHudNotice';
 export const кубикВкл = () => settings.noticeDice !== false;
