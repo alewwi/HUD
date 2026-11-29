@@ -21,12 +21,12 @@
 // «После» в следующие ходы — пока nsfwPrompt не «никогда», как нейтральная
 // история близости в prompt.js.
 
-import { ручнойПол } from './manual-gender.js?v=23.90.20';
-import { settings } from './settings.js?v=23.90.20';
-import { полеВкл } from './deep-fields.js?v=23.90.20';
-import { flattenFieldValue } from './utils.js?v=23.90.20';
-import { namesLikelySame } from './names.js?v=23.90.20';
-import { старина } from './era.js?v=23.90.20';
+import { ручнойПол } from './manual-gender.js?v=23.90.21';
+import { settings } from './settings.js?v=23.90.21';
+import { полеВкл } from './deep-fields.js?v=23.90.21';
+import { flattenFieldValue } from './utils.js?v=23.90.21';
+import { namesLikelySame } from './names.js?v=23.90.21';
+import { старина } from './era.js?v=23.90.21';
 
 const стр = (v) => String(flattenFieldValue(v) ?? '').trim();
 const ЗАГЛУШКА = /^(?:[\d\s.,:;%\/—–-]|empty|none|null|нет|пусто|n\/a)*$/iu;

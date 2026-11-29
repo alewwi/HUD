@@ -665,8 +665,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.20**:
+The latest version is **23.90.21**:
 
+- "User and character": the user's chat with the character shows on both phones, and a reply from either reaches the user. Edit ✎ no longer pulls the chat back, and group members in Intercepts open again.
 - Schedule: the end of a period ("— Friday, 15.11.2024") is its own pill again.
 - On your own phone you can start a chat with a character or contact, reply to an incoming message, and call the person you are texting.
 - Faster in long chats, especially on a phone: opening a chat, HUD parsing, request building, streaming and scrolling. A new "📱 Lite look" setting — no glass or blur.

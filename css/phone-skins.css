@@ -69,7 +69,7 @@
 [data-hud-phone="keypad"] .hud-phone-lock-hint-keys { display: block; font-size: 12px; opacity: .8; }
 [data-hud-phone="keypad"] .hud-phone-top-status { padding: 4px 8px; }
 [data-hud-phone="keypad"] .hud-phone-home-screen { min-height: 0; height: 100%; box-sizing: border-box; overflow-y: auto; padding: 4px 6px 8px; }
-[data-hud-phone="keypad"] .hud-phone-app-view { padding: 6px 8px 10px; }
+[data-hud-phone="keypad"] .hud-phone-app-view { padding: 6px 8px 10px; --hud-av-pt: 6px; }
 [data-hud-phone="keypad"] .hud-phone-app-grid { display: flex; flex-direction: column; gap: 0; counter-reset: k; }
 [data-hud-phone="keypad"] .hud-phone-app { flex-direction: row; gap: 8px; padding: 3px 6px; counter-increment: k; align-items: center; color: inherit; }
 [data-hud-phone="keypad"] .hud-phone-app::before { content: counter(k); width: 16px; font-size: 13px; font-weight: 700; opacity: .9; text-align: right; }

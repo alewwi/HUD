@@ -12,8 +12,8 @@
 // Дальше она идёт только в следующий ответ — в снимке прошлого HUD и
 // заметкой «между ходами игрок писал…» (заметкаДляОтвета).
 
-import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.20';
-import { тотЖеСтрого, namesLikelySame } from './names.js?v=23.90.20';
+import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.21';
+import { тотЖеСтрого, namesLikelySame } from './names.js?v=23.90.21';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
@@ -642,12 +642,109 @@ export function вернутьПереписку(hud, записи, игрок) 
 }
 
 /** Строка для промпта следующего ответа: игрок писал между ходами. '' — не писал. */
-export function заметкаДляОтвета(записи, { игрок = '{{user}}', персонаж = '{{char}}' } = {}) {
+export function заметкаДляОтвета(записи, { игрок = '{{user}}', персонаж = '{{char}}', двое = false } = {}) {
   if (!Array.isArray(записи) || !записи.length) return '';
   const куски = записи.map(з => `«${текст(з.чат)}»:\n${з.строки.slice(-24).join('\n')}`
     + (Array.isArray(з.разговоры) ? з.разговоры.map(р => `\nPhone call${р.итог ? ' — ' + р.итог : ''} (spoken, shortened):\n${р.реплики.join('\n')}`).join('') : ''));
   const звонили = записи.some(з => Array.isArray(з.разговоры) && з.разговоры.length || з.строки.some(x => /\[CALL:/i.test(x)));
-  return `📱 BETWEEN TURNS ${игрок} TEXTED${звонили ? ' and CALLED' : ''} by phone — this already happened, the people in these chats have read what is marked Read, and it is already in the phone in the last HUD:\n${куски.join('\n\n')}\nLet it shape this reply where it matters (what ${персонаж} and the others know, feel or do next); never retell the texts${звонили ? ' or the calls' : ''} and never repeat them as new messages.`;
+  return `📱 BETWEEN TURNS ${игрок} TEXTED${звонили ? ' and CALLED' : ''} by phone — this already happened, the people in these chats have read what is marked Read, and it is already in the phone in the last HUD:\n${куски.join('\n\n')}\nLet it shape this reply where it matters (what ${персонаж} and the others know, feel or do next); never retell the texts${звонили ? ' or the calls' : ''} and never repeat them as new messages.${записи.some(з => з.где === 'phx') ? `\nTexts left Unread or unanswered may get their answer now: add only the new lines to that same chat${двое ? ` — a chat between ${игрок} and ${персонаж} shows on both phones, so write it in one of them` : ''}.` : ''}`;
+}
+
+/* --- Одна переписка на двух телефонах --------------------------------------------- */
+//
+// «Чей телефон: юзера и персонажа». Игрок пишет со своего телефона (phx)
+// владельцу основного — те же сообщения видны и в телефоне персонажа, только
+// с другой стороны; и наоборот: что модель записала в телефон персонажа,
+// приходит игроку. Это только показ: HUD хода не меняется, модель в
+// следующем ходе видит переписку в снимке и заметке.
+
+const ТЕГ_ЗВОНКА = /\[(CALL|ЗВОНОК)(\s*:?\s*)([^\]]*)\]/i;
+/** Строка с другой стороны: исходящий звонок становится входящим, и наоборот. */
+export function строкаСДругойСтороны(s) {
+  return String(s).replace(ТЕГ_ЗВОНКА, (всё, тег, раздел, тело) => `[${тег}${раздел}${тело.replace(/\b(incoming|outgoing)\b|(входящ|исходящ)/gi, (с, en, ru) => {
+    if (en) return /^incoming$/i.test(en) ? 'outgoing' : 'incoming';
+    return /^входящ$/i.test(ru) ? 'исходящ' : 'входящ';
+  })}]`);
+}
+
+/** Чья строка и что в ней — без имён, времени, статуса и стороны звонка. */
+function ключСтроки(s, игрок) {
+  const { от } = сторонаСтроки(s);
+  const тело = String(s).split('|')[0].replace(/^[^:[\]]*:\s*/, '').replace(/\b(?:incoming|outgoing)\b|(?:входящ|исходящ)[а-яё]*/gi, '');
+  return (этоИгрок(от, игрок) ? 'я' : 'он') + '\u0001' + тело.replace(/[\s,]+/g, ' ').trim().toLowerCase();
+}
+
+/**
+ * Свести две записи одной переписки: строки б, которых нет в а, встают в а
+ * после той общей строки, за которой шли в б. Повторы («ок», «ок») не
+ * склеиваются: совпадение ищется только дальше уже найденного.
+ */
+export function свестиПереписки(а, б, игрок) {
+  const out = (Array.isArray(а) ? а : []).map(s => ({ s: String(s), к: ключСтроки(s, игрок) }));
+  const список = Array.isArray(б) ? б : [];
+  const ключиБ = new Set(список.map(s => ключСтроки(s, игрок)));
+  // Без дня в поле времени — часы, чтобы встать между строками, которых в б нет.
+  const часы = (s) => { const поле = String(s).split('|')[1] || ''; return СДНЁМ.test(поле) ? null : вМинуты(поле); };
+  let после = -1;
+  for (const s of список) {
+    const к = ключСтроки(s, игрок);
+    const найдено = out.findIndex((x, i) => i > после && x.к === к);
+    if (найдено > -1) { после = найдено; continue; }
+    const ч = часы(s);
+    while (ч !== null && после + 1 < out.length && !ключиБ.has(out[после + 1].к)) {
+      const т = часы(out[после + 1].s);
+      if (т === null || т > ч) break;
+      после++;
+    }
+    out.splice(после + 1, 0, { s: String(s), к });
+    после++;
+  }
+  return out.map(x => x.s);
+}
+
+/**
+ * Данные хода (после разбора и переноса) → те же, но личная переписка игрока
+ * с персонажем одинакова на обоих телефонах. игрок — имя игрока, персонаж —
+ * владелец основного телефона. Данные не меняются: копия, если есть что свести.
+ */
+export function зеркалоДвухТелефонов(data, { игрок, персонаж }) {
+  if (!объект(data) || !объект(data.phone2) || !текст(игрок) || !текст(персонаж) || этоИгрок(персонаж, игрок)) return data;
+  const тел2 = data.phone2;
+  const чаты1 = объект(data.chatsMap) ? data.chatsMap : {}, чаты2 = объект(тел2.chatsMap) ? тел2.chatsMap : {};
+  const контакты1 = (data.phone && Array.isArray(data.phone.contacts)) ? data.phone.contacts : [];
+  const контакты2 = (тел2.phone && Array.isArray(тел2.phone.contacts)) ? тел2.phone.contacts : [];
+  // Как игрок записан у персонажа («Вера») и персонаж у игрока («Олег»).
+  const игрокВ1 = именаИгрока(игрок, контакты1);
+  const записьПерсонажа = контакты2.find(c => объект(c) && текст(c.name ?? c.n) && тотЖеСтрого(текст(c.realName ?? c.rn) || текст(c.name ?? c.n), персонаж));
+  const настоящее2 = (имя) => {
+    const c = контакты2.find(c => объект(c) && текст(c.name ?? c.n).toLowerCase() === текст(имя).toLowerCase() && текст(c.realName ?? c.rn));
+    return c ? текст(c.realName ?? c.rn) : имя;
+  };
+  const с = (ч) => ({ pp: ч.participants, ms: ч.messages });
+  const ключ2 = Object.keys(чаты2).find(к => {
+    if (!объект(чаты2[к])) return false;
+    const люди = собеседникиЧата(к, с(чаты2[к]), игрок, настоящее2);
+    return люди.length === 1 && тотЖеСтрого(люди[0], персонаж);
+  });
+  const ключ1 = Object.keys(чаты1).find(к => {
+    if (!объект(чаты1[к])) return false;
+    const люди = собеседникиЧата(к, с(чаты1[к]), персонаж);
+    return люди.length === 1 && этоИгрок(люди[0], игрокВ1);
+  });
+  if (!ключ1 && !ключ2) return data;
+  const ms1 = ключ1 && Array.isArray(чаты1[ключ1].messages) ? чаты1[ключ1].messages : [];
+  const ms2 = ключ2 && Array.isArray(чаты2[ключ2].messages) ? чаты2[ключ2].messages : [];
+  const имена = [...игрокВ1, игрок];
+  const все1 = свестиПереписки(ms1, ms2.map(строкаСДругойСтороны), имена);
+  const все2 = свестиПереписки(ms2, ms1.map(строкаСДругойСтороны), имена);
+  if (все1.length === ms1.length && все2.length === ms2.length) return data;
+  const к1 = ключ1 || игрокВ1[1] || игрок;
+  const к2 = ключ2 || (записьПерсонажа ? текст(записьПерсонажа.name ?? записьПерсонажа.n) : персонаж);
+  return {
+    ...data,
+    chatsMap: все1.length === ms1.length ? чаты1 : { ...чаты1, [к1]: { ...(чаты1[к1] || { owner: персонаж }), messages: все1 } },
+    phone2: все2.length === ms2.length ? тел2 : { ...тел2, chatsMap: { ...чаты2, [к2]: { ...(чаты2[к2] || { owner: игрок }), messages: все2 } } },
+  };
 }
 
 /* --- Черновики ----------------------------------------------------------------- */

@@ -4,6 +4,17 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.21 — 2026-11-29
+
+### Changed
+- "Whose phone: user and character": the user's chat with the character shows on both phones. A message from your own phone appears on the character's phone at once (from the other side, a call becomes incoming), and a reply the model writes into either phone reaches the user. The HUD itself is not changed. You write into this chat only from your own phone.
+
+### Fixed
+- Edit mode ✎: after saving, the chat no longer jumps back while you are already scrolling — by momentum, with the scrollbar or with the next edit.
+- Intercepts: the arrow by a group's name opens the member list again — the header was clipping it.
+- Phone settings: the scrolled list no longer shows through above the sticky "Settings" header.
+- "Who to write to" on your own phone: a character and their contact with the same real name are one row.
+
 ## 23.90.20 — 2026-11-29
 
 ### Fixed

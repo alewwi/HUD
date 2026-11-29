@@ -688,6 +688,13 @@
 .hud-phone-app-title .hud-phone-back {
   flex: 0 0 auto; margin-right: 2px;
 }
+/* Прилипшая шапка встаёт к самому краю экрана, а не под верхний отступ
+   приложения: иначе в этой полоске над ней просвечивал прокрученный список. */
+.hud-phone-app-view > .hud-phone-app-title {
+  top: calc(-1 * var(--hud-av-pt, 10px));
+  margin-top: calc(-1 * var(--hud-av-pt, 10px));
+  padding-top: calc(4px + var(--hud-av-pt, 10px));
+}
 
 /* Плитка NSFW на бумаге: вместо винной заливки — светлая с тёмной кромкой. */
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-nsfw-pill {

@@ -4060,7 +4060,9 @@
 }
 
 /* 3. Шапка перехвата: строчная сетка развёртки поверх заголовка. */
-.hud-intercept-header { position: relative; overflow: hidden; }
+/* Сетка (::after) и так в пределах шапки; overflow не прячем — иначе обрезался
+   выпадающий список участников группы под шапкой, и стрелка будто не работала. */
+.hud-intercept-header { position: relative; overflow: visible; z-index: 12; }
 .hud-intercept-header::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px);
@@ -4376,7 +4378,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-phone-app > span { width:54px; height:54px; display:flex; align-items:center; justify-content:center; border-radius:16px; font-size:26px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
 @media (hover: hover) and (pointer: fine) { .hud-phone-app:hover > span { transform:translateY(-2px) scale(1.04); background:rgba(255,255,255,.19); } }
 .hud-phone-app small { font-size:10px; opacity:.85; }
-.hud-phone-app-view { display:none; position:absolute; inset:0; padding:10px 12px 55px; overflow:auto; background:rgba(5,7,12,.48); }
+.hud-phone-app-view { display:none; position:absolute; inset:0; padding:10px 12px 55px; --hud-av-pt:10px; overflow:auto; background:rgba(5,7,12,.48); }
 .hud-phone-app-view.active { display:block; }
 .hud-phone-app-title { font-weight:700; font-size:16px; padding:4px 2px 12px; }
 /* Нижняя панель обязана быть выше экрана приложения (z-index:40):
@@ -7835,7 +7837,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   .hud-phone-notif-meta em { font-size: 9px; }
 
   /* Переписка: чуть плотнее поля, чтобы текст не жался в колонку. */
-  .hud-phone-app-view { padding: 8px 8px 46px; }
+  .hud-phone-app-view { padding: 8px 8px 46px; --hud-av-pt: 8px; }
   
   .hud-phone-chat-row { grid-template-columns: 36px minmax(0,1fr) auto; gap: 8px; padding: 7px 6px; }
   .hud-phone-chat-ava { width: 36px; height: 36px; flex: 0 0 36px; font-size: 15px; }
@@ -7878,7 +7880,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   .hud-phone-notif-meta em { font-size: 9px; }
 
   /* Переписка: чуть плотнее поля, чтобы текст не жался в колонку. */
-  .hud-phone-app-view { padding: 8px 8px 46px; }
+  .hud-phone-app-view { padding: 8px 8px 46px; --hud-av-pt: 8px; }
   
   .hud-phone-chat-row { grid-template-columns: 36px minmax(0,1fr) auto; gap: 8px; padding: 7px 6px; }
   .hud-phone-chat-ava { width: 36px; height: 36px; flex: 0 0 36px; font-size: 15px; }

@@ -9,11 +9,11 @@
 // честно бывает 'empty', комментариев может не быть вовсе. Ложная тревога
 // здесь стоит лишнего запроса к модели, поэтому лучше промолчать.
 
-import { settings } from './settings.js?v=23.90.20';
-import { extractHudBlock } from './hud-block.js?v=23.90.20';
-import { HUDвКодах, непусто } from './hud-snapshot.js?v=23.90.20';
-import { противоречияБыта } from './render/life.js?v=23.90.20';
-import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.90.20';
+import { settings } from './settings.js?v=23.90.21';
+import { extractHudBlock } from './hud-block.js?v=23.90.21';
+import { HUDвКодах, непусто } from './hud-snapshot.js?v=23.90.21';
+import { противоречияБыта } from './render/life.js?v=23.90.21';
+import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.90.21';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const МЕТКА = /<\s*new this turn\b[^>]*>/i;
