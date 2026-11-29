@@ -5,7 +5,7 @@
 <p align="center"><a href="README.md">RU</a> · <b>ENG</b></p>
 
 <p align="center">
-  <a href="https://t.me/alewwiHUD"><img src="https://img.shields.io/badge/Telegram-alewwiHUD-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram: alewwiHUD"></a>
+  <a href="https://t.me/alewwiHUD"><img src="https://img.shields.io/badge/Telegram_channel-alewwiHUD-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram channel: alewwiHUD"></a>
   <img src="https://img.shields.io/badge/Discord-alewwi-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord: alewwi">
   <br><sub>Questions, bugs, ideas — write on Telegram or Discord</sub>
 </p>
