@@ -4,6 +4,12 @@
 
 <p align="center"><b>RU</b> · <a href="README.en.md">ENG</a></p>
 
+<p align="center">
+  <a href="https://t.me/alewwiHUD"><img src="https://img.shields.io/badge/Telegram-alewwiHUD-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram: alewwiHUD"></a>
+  <img src="https://img.shields.io/badge/Discord-alewwi-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord: alewwi">
+  <br><sub>Вопросы, ошибки, идеи — пишите в Telegram или Discord</sub>
+</p>
+
 > Каждый ответ модели получает карточку состояния мира: время и погода сцены, что на ком надето, кто что думает и скрывает, чей телефон разрывается от сообщений, сколько часов персонаж не спал и не ел, кто кому кем приходится — и всё это не теряется от хода к ходу.
 
 <p align="center"><img src="docs/screens/overview.webp" alt="Карточка TavernOS: шапка сцены, поворот сюжета и вкладка персонажа" width="560"></p>
@@ -869,15 +875,6 @@ node tests/tools/docs-shots.mjs [--lang en] [--era medieval] # снимки дл
 Английский интерфейс: новая русская подпись в разметке переводится словарём `i18n-en.js` — целая строка в `СЛОВАРЬ_EN`, строка с числами или подстановками в `ШАБЛОНЫ_EN`. Подписи в CSS (`content`) дублируются в `css/lang-en.css`, русские примеры в инструкции модели — в `prompt-en.js`. `node tests/i18n.mjs` проверяет переводчик, инструкцию без кириллицы, CSS и разбор английских значений.
 
 Другие языки — через английский: переводчик заполняет таблицу английских строк. Инструкция для переводчиков — [translations/README.md](translations/README.md) (на английском). `node translations/build.mjs` собирает языки, новый язык сам появляется в 🌐 Язык.
-
----
-
-## Связь
-
-Вопросы, ошибки, идеи — пишите:
-
-- **Telegram:** [t.me/alewwiHUD](https://t.me/alewwiHUD)
-- **Discord:** `alewwi`
 
 ---
 

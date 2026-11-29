@@ -4,6 +4,12 @@
 
 <p align="center"><a href="README.md">RU</a> · <b>ENG</b></p>
 
+<p align="center">
+  <a href="https://t.me/alewwiHUD"><img src="https://img.shields.io/badge/Telegram-alewwiHUD-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram: alewwiHUD"></a>
+  <img src="https://img.shields.io/badge/Discord-alewwi-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord: alewwi">
+  <br><sub>Questions, bugs, ideas — write on Telegram or Discord</sub>
+</p>
+
 > Every model reply gets a card with the state of the world: the time and weather of the scene, who is wearing what, who thinks and hides what, whose phone is blowing up with messages, how many hours a character hasn't slept or eaten, who is related to whom — and none of it gets lost from turn to turn.
 
 <p align="center"><img src="docs/screens/en/overview.webp" alt="TavernOS card: scene header, plot twist and a character tab" width="560"></p>
@@ -870,15 +876,6 @@ node tests/tools/docs-shots.mjs [--lang en] [--era medieval] # README screenshot
 English interface: a new Russian label in the markup is translated by the `i18n-en.js` dictionary — a whole string in `СЛОВАРЬ_EN`, a string with numbers or substitutions in `ШАБЛОНЫ_EN`. Labels in CSS (`content`) are duplicated in `css/lang-en.css`, Russian examples in the model instruction in `prompt-en.js`. `node tests/i18n.mjs` checks the translator, the instruction without Cyrillic, the CSS and the parsing of English values.
 
 Other languages go through English: translators fill in a spreadsheet of English strings. The guide is in [translations/README.md](translations/README.md). `node translations/build.mjs` builds the language files, and a new language appears in 🌐 Language by itself.
-
----
-
-## Contact
-
-Questions, bugs, ideas — get in touch:
-
-- **Telegram:** [t.me/alewwiHUD](https://t.me/alewwiHUD)
-- **Discord:** `alewwi`
 
 ---
 
