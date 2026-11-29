@@ -12,10 +12,10 @@
 // Не разобрали данные — пустая строка, и поле рисуется по-старому.
 // Оформление — css/views-fields.css.
 
-import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки } from '../utils.js?v=23.90.19';
-import { ИКОНКИ } from './view-icons.js?v=23.90.19';
-import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.90.19';
-import { settings } from '../settings.js?v=23.90.19';
+import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки } from '../utils.js?v=23.90.20';
+import { ИКОНКИ } from './view-icons.js?v=23.90.20';
+import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.90.20';
+import { settings } from '../settings.js?v=23.90.20';
 
 const т = (s) => escapeHtml(String(s ?? '').trim());
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто|—|-|nc|n\/c)$/i.test(String(v).trim());
@@ -616,6 +616,11 @@ const ЧАСТЬ_ДНЯ = /(?<=^|[\s,])(?:утр(?:о|ом)|д(?:ень|нём|�
 /** Текст → HTML, где каждое «ЧЧ:ММ» не разрывается переносом строки. */
 export const времяЦеликом = (s) => т(s).replace(/\d{1,2}:\d{2}/g, '<span class="hud-nowrap">$&</span>');
 
+// Конец периода в начале текста события: день недели и/или дата, может быть
+// с часами, затем тире и само событие.
+const ДЕНЬ_НЕДЕЛИ = '(?:понедельник|вторник|сред[аыу]|четверг|пятниц[аыу]|суббот[аыу]|воскресенье|пн|вт|ср|чт|пт|сб|вс|monday|tuesday|wednesday|thursday|friday|saturday|sunday)';
+const ДАТА_ПУНКТА = '\\d{1,2}[./]\\d{1,2}(?:[./]\\d{2,4})?';
+const КОНЕЦ_ПЕРИОДА = new RegExp(`^((?:${ДЕНЬ_НЕДЕЛИ}(?![\\p{L}])\\.?,?\\s*(?:${ДАТА_ПУНКТА})?|${ДАТА_ПУНКТА})(?:,?\\s*\\d{1,2}:\\d{2})?)\\s+[-—–]\\s+(.+)$`, 'iu');
 export function разобратьРасписание(value) {
   const v = String(value || '');
   return v.split(v.includes(';') ? /;/ : /(?:\.\s+(?=[А-ЯA-ZЁ])|\n)/).map(i => i.trim().replace(/\.$/, '')).filter(Boolean).map(text => {
@@ -625,8 +630,13 @@ export function разобратьРасписание(value) {
     // Без часов время — часть дня в конце: «Воскресенье, 16.05.2027, день - …»
     // показывает «день» крупно, а не прочерк под «в течение дня».
     const когда = m[1].trim(), время = (когда.match(ВРЕМЯ_ПУНКТА) || когда.match(ЧАСТЬ_ДНЯ) || [''])[0];
+    // Период: «Вторник, 20:06 — Пятница, 15.11.2024 - Четыре ночи…» — конец
+    // («Пятница, 15.11.2024») своей плашкой, а не началом текста события.
+    let что = m[2].trim(), до = '';
+    const конец = что.match(КОНЕЦ_ПЕРИОДА);
+    if (конец && конец[2].trim()) { до = конец[1].replace(/[\s,.;]+$/, '').trim(); что = конец[2].trim(); }
     // День без хвостовых запятых и тире: «Воскресенье, 16.05.2027, 07:15» → «Воскресенье, 16.05.2027».
-    return { когда, что: m[2].trim(), время, день: когда.replace(время, '').replace(/^[\s,.;—–-]+|[\s,.;—–-]+$/g, '').trim() };
+    return { когда, до, что, время, день: когда.replace(время, '').replace(/^[\s,.;—–-]+|[\s,.;—–-]+$/g, '').trim() };
   });
 }
 function видРасписания(value, вид) {
@@ -635,7 +645,7 @@ function видРасписания(value, вид) {
   if (вид === 'calendar') {
     // Отрывной календарь: корешок с кольцами, под листом — стопка, низ рваный.
     return обёртка('sched', 'calendar', с.map((x, i) => `<div class="pad" style="--i:${i}"><i class="spine" aria-hidden="true"><s></s><s></s><s></s></i>`
-      + `<div class="leaf"><span class="day">${т(x.день || 'в течение дня')}</span><b class="big">${времяЦеликом(x.время || '—')}</b><span class="what">${т(с1(x.что))}</span></div><i class="stack" aria-hidden="true"></i></div>`).join(''));
+      + `<div class="leaf"><span class="day">${т(x.день || 'в течение дня')}${x.до ? ' → ' + т(x.до) : ''}</span><b class="big">${времяЦеликом(x.время || '—')}</b><span class="what">${т(с1(x.что))}</span></div><i class="stack" aria-hidden="true"></i></div>`).join(''));
   }
   if (вид === 'planner') {
     // Ежедневник: кожаная обложка со строчкой, ленточка-закладка, лист с полями.
@@ -646,7 +656,7 @@ function видРасписания(value, вид) {
     // Входные билеты: шапка, поля «день / время / №», голографическая полоса,
     // перфорация и корешок со штрихкодом.
     return обёртка('sched', 'tickets', с.map((x, i) => `<div class="tk" style="--h:${(i * 97) % 300 - 150}"><div class="main"><span class="head">Входной билет<i class="holo" aria-hidden="true"></i></span>`
-      + `<b class="ev">${т(с1(x.что))}</b><span class="fields"><span><small>день</small>${т(x.день || '—')}</span><span><small>время</small>${времяЦеликом(x.время || '—')}</span><span><small>№</small>${String(i + 1).padStart(3, '0')}</span></span></div>`
+      + `<b class="ev">${т(с1(x.что))}</b><span class="fields"><span><small>день</small>${т(x.день || '—')}${x.до ? ' → ' + т(x.до) : ''}</span><span><small>время</small>${времяЦеликом(x.время || '—')}</span><span><small>№</small>${String(i + 1).padStart(3, '0')}</span></span></div>`
       + `<div class="stub" aria-hidden="true"><span class="code"></span><small>${времяЦеликом(x.время || '—')}</small></div></div>`).join(''));
   }
   return '';

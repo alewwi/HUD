@@ -6456,6 +6456,9 @@ html:not(.hud-phone-noglow) body.noShadows .hud-phone-emulator .hud-wx-temp { te
    упирались в правый край. Колонка «когда» вмещает и «воскресенье 14:00». */
 .hud-schedule-container { box-sizing: border-box; }
 .hud-schedule-time { max-width: 9.5em; white-space: normal; line-height: 1.25; }
+/* Конец периода («— Пятница, 15.11.2024») — своей плашкой под началом. */
+.hud-schedule-until { display: block; width: fit-content; margin-top: 4px; padding: 1px 7px; border-radius: 999px; font-size: .88em; font-weight: 600; opacity: .9; background: color-mix(in srgb, var(--hud-accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--hud-accent) 30%, transparent); }
+.hud-schedule-until::before { content: '→ '; opacity: .7; }
 /* «09:00» целиком: перенос — между словами и между временами, но не внутри. */
 .hud-nowrap { white-space: nowrap; }
 /* Событие — гибкая колонка: на узкой карточке сжимается и переносит длинное

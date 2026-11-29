@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.20 — 2026-11-29
+
+### Fixed
+- Schedule: for a period ("Tuesday, 20:06 — Friday, 15.11.2024 - …") the end is its own pill under the start again, not the first words of the event. The Calendar and Tickets views show "start → end".
+
 ## 23.90.19 — 2026-11-29
 
 ### Fixed

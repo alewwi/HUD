@@ -24,12 +24,12 @@
 //
 // Картинка фона в снимок не входит: она тяжёлая (до 3 МБ) и общая.
 
-import { settings, defaultSettings, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.19';
-import { КЛЮЧИ_ВИДА } from './themes.js?v=23.90.19';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.19';
-import { КЛЮЧИ_ПАНЕЛИ } from './events.js?v=23.90.19';
-import { escapeHtml } from './utils.js?v=23.90.19';
-import { база, присутствиеМагии, магияВМире, видМагииВМире, технологии } from './era.js?v=23.90.19';
+import { settings, defaultSettings, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.20';
+import { КЛЮЧИ_ВИДА } from './themes.js?v=23.90.20';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.20';
+import { КЛЮЧИ_ПАНЕЛИ } from './events.js?v=23.90.20';
+import { escapeHtml } from './utils.js?v=23.90.20';
+import { база, присутствиеМагии, магияВМире, видМагииВМире, технологии } from './era.js?v=23.90.20';
 
 // Эпоха — тоже вид истории: в средневековом чате нет телефона.
 const ЭПОХА = ['era', 'fantasyMagic', 'magicPresence', 'techLevel', 'modernComms', 'eraModern', 'eraMagic'];
