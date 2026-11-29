@@ -14,24 +14,24 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.22';
-import { проставитьДень } from './msg-feed.js?v=23.90.22';
-import { normalizeJSONData } from '../schema.js?v=23.90.22';
-import { settings } from '../settings.js?v=23.90.22';
-import { статусРужья } from '../codes.js?v=23.90.22';
-import { extractHudBlock } from '../hud-block.js?v=23.90.22';
-import { развернутьHUD } from '../offload.js?v=23.90.22';
-import { namesLikelySame } from '../names.js?v=23.90.22';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.22';
-import { readParsed, writeParsed } from '../store.js?v=23.90.22';
-import { разобратьПричину, сверитьСдвиг } from '../turn-notes.js?v=23.90.22';
-import { ключСлуха } from './rumor-times.js?v=23.90.22';
-import { применитьСтупени, ступениВкл } from './trust-stages.js?v=23.90.22';
-import { getSafeUserName } from '../utils.js?v=23.90.22';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.22';
-import { сPhoneST } from '../phone-st-link.js?v=23.90.22';
-import { полеВкл } from '../deep-fields.js?v=23.90.22';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.22';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.23';
+import { проставитьДень } from './msg-feed.js?v=23.90.23';
+import { normalizeJSONData } from '../schema.js?v=23.90.23';
+import { settings } from '../settings.js?v=23.90.23';
+import { статусРужья } from '../codes.js?v=23.90.23';
+import { extractHudBlock } from '../hud-block.js?v=23.90.23';
+import { развернутьHUD } from '../offload.js?v=23.90.23';
+import { namesLikelySame } from '../names.js?v=23.90.23';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.23';
+import { readParsed, writeParsed } from '../store.js?v=23.90.23';
+import { разобратьПричину, сверитьСдвиг } from '../turn-notes.js?v=23.90.23';
+import { ключСлуха } from './rumor-times.js?v=23.90.23';
+import { применитьСтупени, ступениВкл } from './trust-stages.js?v=23.90.23';
+import { getSafeUserName } from '../utils.js?v=23.90.23';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.23';
+import { сPhoneST } from '../phone-st-link.js?v=23.90.23';
+import { полеВкл } from '../deep-fields.js?v=23.90.23';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.23';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');

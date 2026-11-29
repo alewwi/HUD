@@ -9,14 +9,14 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.90.22';
-import { settings } from '../settings.js?v=23.90.22';
-import { namesLikelySame } from '../names.js?v=23.90.22';
-import { раскрывашка } from './fold.js?v=23.90.22';
-import { видМираСтарины } from './medieval-views.js?v=23.90.22';
-import { видБлока } from './views.js?v=23.90.22';
-import { подЗамками, замокСтроки, кнопкаЗамка } from './faction-locks.js?v=23.90.22';
-import { безЛюдей } from '../faction-groups.js?v=23.90.22';
+import { escapeHtml } from '../utils.js?v=23.90.23';
+import { settings } from '../settings.js?v=23.90.23';
+import { namesLikelySame } from '../names.js?v=23.90.23';
+import { раскрывашка } from './fold.js?v=23.90.23';
+import { видМираСтарины } from './medieval-views.js?v=23.90.23';
+import { видБлока } from './views.js?v=23.90.23';
+import { подЗамками, замокСтроки, кнопкаЗамка } from './faction-locks.js?v=23.90.23';
+import { безЛюдей } from '../faction-groups.js?v=23.90.23';
 
 /** «Гильдия | Лилиан | 80 | уважают | за что» → { кто, к, число, как, почему }. */
 export function разобратьФракцию(строка) {
@@ -160,7 +160,7 @@ function залСовета(список, uid, цель, имяЦели) {
     return `<li class="${тон(ф.число)}${ф.замок ? ' is-locked' : ''}"><i class="no">${i + 1}</i><span class="t"><b>${escapeHtml(ф.кто)}</b>${ф.как ? `<em>${escapeHtml(ф.как)}</em>` : ''}${чипСдвига(шаг)}</span>`
       + `<span class="n">${ф.число === null ? '' : `${ф.число > 0 ? '+' : ''}${ф.число}`}${ф.кнопка || ''}</span>${ф.почему ? `<small class="why">${escapeHtml(ф.почему)}</small>` : ''}${свёрнутаяИстория(п.сдвиги)}</li>`;
   }).join('');
-  return `<div class="hud-rep-council">${svg}<ol class="hud-rep-legend">${легенда}</ol></div>`;
+  return `<div class="hud-rep-council">${svg}<ol class="hud-rep-legend" data-hud-list="rep-legend">${легенда}</ol></div>`;
 }
 
 /* --- Вид «Оранжерея» -------------------------------------------------------
@@ -198,7 +198,7 @@ function растение(n, кл) {
     + `<path class="pot-hi" d="M17 62.5h5l-2.4 11.5h-1.6Z"/>${трещина}<ellipse class="soil" cx="30" cy="55.6" rx="15.6" ry="2.2"/>${колышек}</svg>`;
 }
 function оранжерея(список) {
-  return `<div class="hud-rep-greenhouse"><ul class="hud-rep-garden">${список.map(п => {
+  return `<div class="hud-rep-greenhouse"><ul class="hud-rep-garden" data-hud-list="rep-garden">${список.map(п => {
     const ф = п.ф, кл = тон(ф.число), шаг = шагСдвига(п.сдвиги);
     return `<li class="hud-rep-plant ${кл}${ф.замок ? ' is-locked' : ''}"><span class="spot">${растение(ф.число, кл)}${ф.кнопка || ''}</span>`
       + `<span class="t"><b>${escapeHtml(ф.кто)}</b>${ф.как ? `<em>${escapeHtml(ф.как)}</em>` : ''}${чипСдвига(шаг)}</span>`
@@ -248,12 +248,12 @@ export function блокФракций(строки, { игрок = '', перс
     .sort((а, б) => (б.число ?? -999) - (а.число ?? -999))
     .map(ф => ({ ф, сдвиги: сдвиги.get(цель + '|' + ключ(ф)) })), вид, uid, цель, цель === 'char' ? (персонаж || 'персонаж') : (игрок || 'игрок'));
   const заголовок = '<div class="hud-world-title">🛡 Фракции и репутация</div>';
-  if (режим !== 'both') return `<div class="hud-world-section hud-rep is-${вид}">${заголовок}<div class="hud-rep-list">${группа(режим === 'char' ? 'char' : 'user')}</div></div>`;
+  if (режим !== 'both') return `<div class="hud-world-section hud-rep is-${вид}">${заголовок}<div class="hud-rep-list"${вид === 'classic' ? ' data-hud-list="rep"' : ''}>${группа(режим === 'char' ? 'char' : 'user')}</div></div>`;
   const кИгроку = группа('user'), кПерсонажу = группа('char');
   const имя = (s, запас) => escapeHtml(String(s || запас));
   return `<div class="hud-world-section hud-rep is-two is-${вид}">${заголовок}`
     + `<input type="radio" class="hud-rep-r u" name="${uid}-rep" id="${uid}-rep-u" checked hidden><input type="radio" class="hud-rep-r c" name="${uid}-rep" id="${uid}-rep-c" hidden>`
     + `<div class="hud-rep-tabs" role="tablist"><label for="${uid}-rep-u" role="tab">К игроку · ${имя(игрок, 'игрок')}</label><label for="${uid}-rep-c" role="tab">К персонажу · ${имя(персонаж, 'персонаж')}</label></div>`
-    + `<div class="hud-rep-list pane-u">${кИгроку || '<p class="hud-rep-empty">Пока никто не определился.</p>'}</div>`
-    + `<div class="hud-rep-list pane-c">${кПерсонажу || '<p class="hud-rep-empty">Пока никто не определился.</p>'}</div></div>`;
+    + `<div class="hud-rep-list pane-u"${вид === 'classic' ? ' data-hud-list="rep-u"' : ''}>${кИгроку || '<p class="hud-rep-empty">Пока никто не определился.</p>'}</div>`
+    + `<div class="hud-rep-list pane-c"${вид === 'classic' ? ' data-hud-list="rep-c"' : ''}>${кПерсонажу || '<p class="hud-rep-empty">Пока никто не определился.</p>'}</div></div>`;
 }

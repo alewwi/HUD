@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.23 — 2026-11-29
+
+### Changed
+- Factions and reputation: in every view (Shields, Council hall, Greenhouse, Armorial, Constellation circle) three entries are shown and the rest open smoothly with the "More N of M" button. On a wide card the Greenhouse shows three rows of pots.
+
 ## 23.90.22 — 2026-11-29
 
 ### Fixed
