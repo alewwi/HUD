@@ -153,6 +153,39 @@ const сДва = снимокНа3('both');
 проверить('легенда снимка: phx — телефон {{user}}', Sn.легендаСнимка(сДва).includes("{{user}}'s own phone"));
 settings.phoneOwner = 'char';
 
+// Пустой аппарат в первом HUD. Личные данные и приложения проверяем у обоих слотов.
+const Phone = await м('render/phone.js');
+const персона = { 'Место': 'Библиотека', 'Жизненные показатели': 'hr: 72', 'Расписание': '21:00 - Лекция' };
+const глеб = { 'Имя': 'Глеб', 'Место': 'Вокзал', 'Жизненные показатели': 'hr: 111' };
+for (const режим of ['user', 'both']) {
+  settings.phoneOwner = режим;
+  const д = C.mergeCarryOver({ scene: {}, user: персона, characters: [глеб], chatsMap: {}, world: { rumors: ['Открылся театр'] } }, сообщение(0));
+  const свой = режим === 'both' ? д.phone2 : д;
+  проверить(режим + ': телефон Веры есть без phn, cm и phx', свой?.phone?.owner === 'Вера' && !Object.keys(свой?.chatsMap || {}).length);
+  const html = Phone.buildPhoneTabsHTML(свой.chatsMap, режим === 'both' ? 'phone2-test' : 'phone-test', true, 'Вера', свой.phone, '01.03.2030', '20:00', [глеб], { scene: д.scene, user: персона, world: д.world, mesId: 0 }).replace(/[​-‍⁠﻿]/g, '');
+  проверить(режим + ': свои показатели, карта, расписание и общие слухи', html.includes('<b>72</b>') && !html.includes('<b>111</b>') && html.includes('Библиотека') && !html.includes('Вокзал') && html.includes('Лекция') && html.includes('Открылся театр'));
+  проверить(режим + ': можно написать первым', html.includes('data-uc="new"') && html.includes('Новое сообщение'));
+}
+settings.phoneOwner = 'char';
+// Меняем режим существующего чата, где личные данные других владельцев уже записаны.
+const Owners = await м('phone-owner.js');
+const U = await м('user-chat.js');
+for (const режим of ['user', 'both']) {
+  settings.phoneOwner = режим;
+  for (const занят of [false, true]) {
+    const hud = structuredClone(тГлеба);
+    if (занят) hud.phx = { ow: 'Лида', phn: { ow: 'Лида' }, cm: { Мама: { ow: 'Лида', ms: ['Мама -> Лида: привет'] } } };
+    const до = JSON.stringify([hud.cm, hud.phn, занят && hud.phx]);
+    const место = { где: режим === 'user' ? 'cm' : 'phx', ключ: 'Лена' };
+    const строка = 'Вера -> Лена: тест | 21:00 | Unread';
+    Owners.чатыПоВладельцу(hud, вид => U.дописатьВПереписку(вид, место, [строка], { владелец: 'Вера' }));
+    const после = Owners.чатыПоВладельцу(JSON.parse(JSON.stringify(hud)));
+    const д = C.mergeCarryOver(Sc.normalizeJSONData(structuredClone(hud)), сообщение(0));
+    const тел = режим === 'user' ? д : д.phone2;
+    проверить(режим + ', второй занят=' + занят + ': личный чат пережил сохранение без слияния одноимённых переписок', U.найтиПереписку(после, место)?.ms.join() === строка && тел.chatsMap['Лена'].messages.join() === строка && JSON.stringify([hud.cm, hud.phn, занят && hud.phx]) === до, JSON.stringify([U.найтиПереписку(после, место)?.ms, тел.chatsMap, до === JSON.stringify([hud.cm, hud.phn, занят && hud.phx])]));
+  }
+}
+settings.phoneOwner = 'char';
 settings.phoneWhenCharAway = было ?? 'char';
 console.log(`\nпроверок: ${проб}, провалов: ${провалов}`);
 process.exitCode = провалов ? 1 : 0;

@@ -87,6 +87,8 @@ export const СЛОВАРЬ_EN = {
   "Другое имя": "Another name",
   "Кому — переписка уйдёт в «Перехваты»": "Who — the chat goes to “Intercepts”",
   "В HUD нет никого, кому можно написать.": "There's no one in the HUD to write to.",
+  "в «Сообщения» вашего телефона": "to Messages on your phone",
+  "Кому — новый чат в вашем телефоне": "Recipient for a new chat on your phone",
   "в «Сообщения» — телефон персонажа": "to “Messages” — the character’s phone",
   "в «Перехваты» — телефон этого человека": "to “Intercepts” — this person’s phone",
   "Не отправлено": "Not sent",

@@ -8,19 +8,20 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени } from '../utils.js?v=23.90.18';
-import { английский } from '../i18n.js?v=23.90.18';
-import { градусы, ДЛИТ } from '../units.js?v=23.90.18';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.18';
-import { G_ICONS } from './icons.js?v=23.90.18';
-import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.18';
-import { контактСНастоящимИменем, ложноеИмяHTML } from './phone-common.js?v=23.90.18';
-import { parseMsgParties } from './phone-common.js?v=23.90.18';
-import { дниСообщений, моментПоследнего, полеВремени } from './msg-feed.js?v=23.90.18';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.18';
-import { namesLikelySame } from '../names.js?v=23.90.18';
-import { зоныКарты } from './intimacy.js?v=23.90.18';
-import { сводкаБолезней } from './character.js?v=23.90.18';
+import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени } from '../utils.js?v=23.90.19';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.19';
+import { английский } from '../i18n.js?v=23.90.19';
+import { градусы, ДЛИТ } from '../units.js?v=23.90.19';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.19';
+import { G_ICONS } from './icons.js?v=23.90.19';
+import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.19';
+import { контактСНастоящимИменем, ложноеИмяHTML } from './phone-common.js?v=23.90.19';
+import { parseMsgParties } from './phone-common.js?v=23.90.19';
+import { дниСообщений, моментПоследнего, полеВремени } from './msg-feed.js?v=23.90.19';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.19';
+import { namesLikelySame } from '../names.js?v=23.90.19';
+import { зоныКарты } from './intimacy.js?v=23.90.19';
+import { сводкаБолезней } from './character.js?v=23.90.19';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -239,10 +240,9 @@ function деньИз(дата) {
 // Тело чужого человека телефону показывать нельзя: первая карточка — только
 // когда хозяин вообще неизвестен. Телефон игрока — его блок (user).
 function телоХозяина(characters, владелец, user) {
-  const о = карточкаВладельца(characters, владелец);
-  if (о) return о;
+  if (владелецИгрок(владелец)) return user || null;
   if (!владелец) return Array.isArray(characters) ? characters[0] || null : null;
-  return user && typeof user === 'object' && namesLikelySame(getSafeUserName(), владелец) ? user : null;
+  return карточкаВладельца(characters, владелец);
 }
 
 function карточкаВладельца(characters, владелец) {

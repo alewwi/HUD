@@ -6,18 +6,19 @@
 // Вынесено из phone.js: тот разросся до девятисот строк и держал в себе
 // разом мессенджер, кошелёк, календарь и сборку самого аппарата.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.18';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.18';
-import { G_ICONS } from './icons.js?v=23.90.18';
-import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.18';
-import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML } from './phone-common.js?v=23.90.18';
-import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.18';
-import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.18';
-import { namesLikelySame } from '../names.js?v=23.90.18';
-import { settings } from '../settings.js?v=23.90.18';
-import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.18';
-import { фотоПоИмени } from '../avatars.js?v=23.90.18';
-import { чатСИгроком, ключЧерновика, черновикИгрока, этоИгрок, именаИгрока } from '../user-chat.js?v=23.90.18';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.19';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.19';
+import { G_ICONS } from './icons.js?v=23.90.19';
+import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.19';
+import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML } from './phone-common.js?v=23.90.19';
+import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.19';
+import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.19';
+import { namesLikelySame } from '../names.js?v=23.90.19';
+import { settings } from '../settings.js?v=23.90.19';
+import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.19';
+import { фотоПоИмени } from '../avatars.js?v=23.90.19';
+import { чатСИгроком, ключЧерновика, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата } from '../user-chat.js?v=23.90.19';
+import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.19';
 
 /**
  * Строка ввода чата с игроком (user-chat-ui.js): лицо игрока, «+», поле
@@ -109,7 +110,10 @@ export function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, ко�
     // Чат с игроком: в нём можно писать от его лица (user-chat-ui.js).
     // Игрок может быть записан в телефоне иначе («Смирнова» — по фамилии): чат его и под этим именем.
     const именаИгрокаЗдесь = именаИгрока(getSafeUserName(), контакты);
-    const сИгроком = settings.userChat !== false && чатСИгроком(rawChatName, { pp: chatObj.participants, ms: chatObj.messages }, именаИгрокаЗдесь);
+    // На телефоне самого игрока (настройка «Чей телефон») каждый чат — его: писать можно в любом.
+    const телефонЧата = String(uid).startsWith('phone2-') ? 'phx' : 'cm';
+    const свойТелефон = телефонИгрокаЗдесь(телефонЧата) || этоИгрок(activeOwner, именаИгрокаЗдесь);
+    const сИгроком = settings.userChat !== false && (свойТелефон || чатСИгроком(rawChatName, { pp: chatObj.participants, ms: chatObj.messages }, именаИгрокаЗдесь));
     // Игрок, записанный по фамилии («Грей»), подписывает свои строки именем
     // («Вера»): это один собеседник, а не группа. Иначе после первой же его
     // строки чат считался групповым и в «+» пропадал «Звонок». Остаётся то
@@ -121,8 +125,7 @@ export function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, ко�
       const сохранён = игрок.find(c => именаИгрокаЗдесь.slice(1).some(з => этоИгрок(c, з))) || игрок[0];
       return все.filter(c => !игрок.includes(c) || c === сохранён);
     })();
-    const isGroupChat = Boolean(chatObj.participants) || counterparts.length > 1;
-    const телефонЧата = String(uid).startsWith('phone2-') ? 'phx' : 'cm';
+    const isGroupChat = свойТелефон ? собеседникиЧата(rawChatName, chatObj, именаИгрокаЗдесь, имя => контактСНастоящимИменем(контакты, имя)?.настоящее || имя).length > 1 : Boolean(chatObj.participants) || counterparts.length > 1;
     const keyIsOwner = !displayChatName || namesLikelySame(displayChatName, activeOwner);
 
     if (keyIsOwner) {
@@ -171,7 +174,7 @@ export function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, ко�
       preview = p.length > 46 ? p.slice(0, 45) + '…' : p;
     }
     const avaColor = HUD_AVATAR_COLORS[hudHashSeed(displayChatName) % HUD_AVATAR_COLORS.length];
-    const isGroup = Boolean(chatObj.participants);
+    const isGroup = свойТелефон ? isGroupChat : Boolean(chatObj.participants);
 
     chatList += `<button class="hud-phone-chat-row" data-chat-target="subchat-${uid}-${idx}">
       ${avaFace(displayChatName, 'hud-phone-chat-ava', `linear-gradient(150deg, ${avaColor}, rgba(0,0,0,.55))`, isGroup ? '<i class="hud-phone-chat-group">👥</i>' : '')}

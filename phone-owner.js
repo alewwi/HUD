@@ -13,9 +13,9 @@
 // плавающий телефон понимали настройку одинаково.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.18';
-import { getSafeUserName } from './utils.js?v=23.90.18';
-import { namesLikelySame } from './names.js?v=23.90.18';
+import { settings } from './settings.js?v=23.90.19';
+import { getSafeUserName } from './utils.js?v=23.90.19';
+import { namesLikelySame } from './names.js?v=23.90.19';
 
 /** 'char' | 'user' | 'both'. */
 export function чейТелефон(s = settings) {
@@ -37,6 +37,8 @@ export function телефонВОтсутствие(s = settings) {
 export const телефонИгрокаВторым = (s = settings) => чейТелефон(s) === 'both';
 /** Основной телефон (cm, phn) — телефон {{user}}. */
 export const телефонИгрокаОсновным = (s = settings) => чейТелефон(s) === 'user';
+/** Этот телефон ('cm' — основной, 'phx' — второй) — телефон {{user}}: переписку в нём ведёт сам игрок. */
+export const телефонИгрокаЗдесь = (где, s = settings) => (где === 'phx' ? телефонИгрокаВторым(s) : где === 'cm' ? телефонИгрокаОсновным(s) : false);
 /** Раздел phx в ходу вообще бывает: телефон {{user}} или «оба» при отсутствии. */
 export const естьВторойТелефон = (s = settings) => телефонИгрокаВторым(s) || телефонВОтсутствие(s) === 'both';
 
@@ -70,6 +72,51 @@ export function владелецТелефона(тел) {
   return [...голоса].sort((а, б) => б[1] - а[1])[0]?.[0] || '';
 }
 
+// Редактор работает в координатах вкладки. В старом HUD оба физических
+// слота могут уже принадлежать другим людям. Тогда личная запись игрока
+// хранится отдельно, чтобы смена настройки не перезаписала их данные.
+export function чатыПоВладельцу(hud, изменить = null) {
+  if (!hud) return hud;
+  const хозяин = т => [т?.phn?.ow, т?.ow, ...Object.values(т?.cm || {}).map(ч => ч?.ow)].find(и => !пустоеИмя(и));
+  const первый = хозяин(hud), второй = хозяин(hud.phx);
+  const свой = чейТелефон();
+  const запас = второй && !владелецИгрок(второй) ? 'phu' : 'phx';
+  if ((свой === 'user' && первый && !владелецИгрок(первый)) ||
+      (свой === 'user' && !первый && (владелецИгрок(второй) || hud.phu))) {
+    const тел = hud[запас] || {};
+    const вид = { ...hud, cm: тел.cm || {}, phn: тел.phn || { ow: имяИгрока() || '{{user}}' } };
+    if (изменить) {
+      изменить(вид);
+      hud[запас] = { ...тел, cm: вид.cm, phn: вид.phn, ow: вид.phn.ow };
+      if (вид.tp) hud.tp = вид.tp;
+    }
+    return вид;
+  }
+  if (свой === 'both' && владелецИгрок(первый) && !владелецИгрок(второй)) {
+    const вид = { ...hud, cm: hud.phx?.cm || {}, phn: hud.phx?.phn || {}, phx: { ow: первый, cm: hud.cm || {}, phn: hud.phn || { ow: первый } } };
+    if (изменить) {
+      изменить(вид);
+      hud.cm = вид.phx.cm;
+      hud.phn = вид.phx.phn;
+      hud.phx = { ...hud.phx, cm: вид.cm, phn: вид.phn };
+      if (вид.tp) hud.tp = вид.tp;
+    }
+    return вид;
+  }
+  if (свой === 'both' && запас === 'phu') {
+    const вид = { ...hud, phx: hud.phu };
+    if (изменить) {
+      изменить(вид);
+      if (вид.phx) hud.phu = вид.phx;
+      if (вид.cm) hud.cm = вид.cm;
+      if (вид.tp) hud.tp = вид.tp;
+    }
+    return вид;
+  }
+  if (изменить) изменить(hud);
+  return hud;
+}
+
 /** Основной телефон этого владельца не по настройке: при «юзера» — не {{user}}, иначе — {{user}}. */
 export function основнойНеПоНастройке(владелец, s = settings) {
   return !!владелец && (чейТелефон(s) === 'user') !== владелецИгрок(владелец);
@@ -101,6 +148,22 @@ export function телефонПоНастройке(data, s = settings) {
     for (const поле of ['rumors', 'cityTalk']) if (Array.isArray(тел[поле])) общее[поле] = тел[поле];
     итог = { ...итог, chatsMap: {}, phone: общее };
   }
+  if (телефонИгрокаОсновным(s) && (!основной || !владелецИгрок(основной))) {
+    const свой = data.playerPhone || (владелецИгрок(владелецТелефона(data.phone2)) ? data.phone2 : null);
+    if (свой) итог = { ...итог, chatsMap: свой.chatsMap, phone: свой.phone };
+  }
+  if (телефонИгрокаВторым(s) && data.playerPhone) итог = { ...итог, phone2: data.playerPhone };
+  if (телефонИгрокаВторым(s) && владелецИгрок(основной) && data.phone2 && !владелецИгрок(владелецТелефона(data.phone2))) {
+    итог = { ...итог, chatsMap: data.phone2.chatsMap, phone: data.phone2.phone, phone2: { chatsMap: data.chatsMap, phone: data.phone } };
+  }
   if (итог.phone2 && typeof итог.phone2 === 'object' && !второйПоНастройке(владелецТелефона(итог.phone2), s)) итог = { ...итог, phone2: null };
+  // Пустой аппарат нужен уже в первом HUD, в том числе без переноса между ходами.
+  if (телефонИгрокаОсновным(s) && !итог.phone?.owner) {
+    итог = { ...итог, phone: { ...итог.phone, owner: имяИгрока() || '{{user}}' } };
+  }
+  if (телефонИгрокаВторым(s) && !итог.phone2?.phone?.owner) {
+    const свой = итог.phone2 || { chatsMap: {} };
+    итог = { ...итог, phone2: { ...свой, phone: { ...свой.phone, owner: имяИгрока() || '{{user}}' } } };
+  }
   return итог;
 }

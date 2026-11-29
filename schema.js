@@ -7,11 +7,11 @@
 // Правила видимости UI намеренно не трогаются: пустые NSFW-значения
 // остаются скрываемыми.
 
-import { settings } from './settings.js?v=23.90.18';
-import { mapKey } from './utils.js?v=23.90.18';
-import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.18';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.18';
-import { развернутьКоды, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.18';
+import { settings } from './settings.js?v=23.90.19';
+import { mapKey } from './utils.js?v=23.90.19';
+import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.19';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.19';
+import { развернутьКоды, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.19';
 
 // Fixed schema defaults. This repairs omitted non-NSFW keys after generation.
 // UI visibility rules are intentionally left intact: empty NSFW values remain hideable.
@@ -522,7 +522,9 @@ export function normalizeJSONData(parsed) {
     if (ow && !toStr(тел.owner)) тел.owner = ow;
     if (Object.keys(в.chatsMap || {}).length || toStr(тел.owner)) phone2 = { chatsMap: в.chatsMap || {}, phone: тел };
   }
+  const playerPhone = parsed.phu && typeof parsed.phu === 'object' ? normalizeJSONData({ phx: parsed.phu }).phone2 : null;
   return {
+    ...(playerPhone ? { playerPhone } : {}),
     phone2,
     // Фаза близости приходит кодом (fp, cx…); шкала фаз узнаёт полные слова.
     scene: mapKeys(parsed.scene), characters: chars.map(c => сосвоими(c, mapKeys(c))).map(c => { if (c['Фаза близости']) c['Фаза близости'] = фазаБлизости(c['Фаза близости']); return безМеткиРаны(c); }), user: безМеткиРаны(сосвоими(parsed.user, mapKeys(parsed.user))),

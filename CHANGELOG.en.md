@@ -4,6 +4,14 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.19 — 2026-11-29
+
+### Fixed
+
+- The player’s phone is available from the first HUD, even with no messages or contacts. Health, current location and schedule use the player’s own data. Rumors and the forecast come from the story world.
+- The pencil in Messages opens a chat on the player’s phone. Pick a contact or enter a name. If the conversation started on an earlier turn, its history opens with it.
+- Replies come from the contact or group members. Calls placed by the player are marked as outgoing, and forwarded messages go to the selected chat when both phones are enabled.
+
 ## 23.90.18 — 2026-11-29
 
 ### Added

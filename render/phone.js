@@ -6,26 +6,27 @@
 // Переписки живут в messenger.js, разбор тегов сообщения — в
 // msg-parts.js, значки — в icons.js, общая мелочь — в phone-common.js.
 
-import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки } from '../utils.js?v=23.90.18';
-import { форматВремени } from '../units.js?v=23.90.18';
-import { английский } from '../i18n.js?v=23.90.18';
-import { settings } from '../settings.js?v=23.90.18';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.90.18';
-import { G_ICONS } from './icons.js?v=23.90.18';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.18';
-import { раскладкаГлавного } from './phone-settings.js?v=23.90.18';
-import { buildMessengerHTML } from './messenger.js?v=23.90.18';
-import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.18';
-import { безШапокСообщения } from './msg-parts.js?v=23.90.18';
-import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.90.18';
-import { buildWeatherApp, buildCallsApp, buildHealthApp } from './phone-extra.js?v=23.90.18';
-import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.90.18';
-import { buildCalendarApp } from './calendar.js?v=23.90.18';
-import { приложениеМузыки } from './music.js?v=23.90.18';
-import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.90.18';
+import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки } from '../utils.js?v=23.90.19';
+import { форматВремени } from '../units.js?v=23.90.19';
+import { английский } from '../i18n.js?v=23.90.19';
+import { settings } from '../settings.js?v=23.90.19';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.90.19';
+import { G_ICONS } from './icons.js?v=23.90.19';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.19';
+import { раскладкаГлавного } from './phone-settings.js?v=23.90.19';
+import { buildMessengerHTML } from './messenger.js?v=23.90.19';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.19';
+import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.19';
+import { безШапокСообщения } from './msg-parts.js?v=23.90.19';
+import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.90.19';
+import { buildWeatherApp, buildCallsApp, buildHealthApp } from './phone-extra.js?v=23.90.19';
+import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.90.19';
+import { buildCalendarApp } from './calendar.js?v=23.90.19';
+import { приложениеМузыки } from './music.js?v=23.90.19';
+import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.90.19';
 
 
-import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.90.18';
+import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.90.19';
 
 // Мессенджер как приложение телефона: возвращает только внутренности
 // (полоса чатов + тела переписок), без обёртки вкладки.
@@ -154,8 +155,8 @@ function buildWalletApp(wallet, owner) {
 // --- Календарь ---------------------------------------------------------------
 // Живёт в render/calendar.js; отсюда его по-прежнему берёт альманах
 // (render/medieval.js).
-export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.90.18';
-import { ближайшиеДела } from './calendar.js?v=23.90.18';
+export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.90.19';
+import { ближайшиеДела } from './calendar.js?v=23.90.19';
 
 // Слухи города: то, что модель и так пишет в мир, — последние десять, свежие
 // сверху. Экран — анонимная лента соцсети. Два раздела вкладками
@@ -365,7 +366,11 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
   // Переписка от лица игрока (user-chat-ui.js): карандаш «Новое сообщение».
   const пишет = settings.userChat !== false;
   // Где сейчас владелец: для «Погоды» и отметки «Вы здесь» на карте.
-  const владелецКарточка = (Array.isArray(characters) ? characters : []).find(c => c && c['Имя'] && namesLikelySame(c['Имя'], phoneOwner));
+  const люди = Array.isArray(characters) ? characters : [];
+  const совпадает = c => c && c['Имя'] && namesLikelySame(c['Имя'], phoneOwner);
+  const свой = владелецИгрок(phoneOwner);
+  const владелецКарточка = свой ? доп.user : люди.find(совпадает);
+  const дляКалендаря = свой ? [...люди.filter(c => !совпадает(c)), { ...доп.user, 'Имя': phoneOwner }] : люди;
   const местоВладельца = владелецКарточка ? String(владелецКарточка['Место'] || '').trim() : '';
   // Пропущенные сегодня — значком на «Звонках»; журнал считает их сам.
   const экранЗвонков = on('phoneAppCalls') ? buildCallsApp(chatsMap, phone.callLog, phoneOwner, sceneDate, uid, phone.contacts) : '';
@@ -387,10 +392,10 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
     on('phoneAppWeather') && { id: 'weather', icon: G_ICONS.weather, label: 'Погода', body: buildWeatherApp(доп.scene, доп.world, местоВладельца) },
     on('phoneAppHealth') && { id: 'health', icon: G_ICONS.health, label: 'Здоровье', body: buildHealthApp(phone, доп.scene, characters, phoneOwner, доп.user) },
     on('phoneAppMessages') && { id: 'messages', icon: G_ICONS.chat, label: 'Сообщения', badge: unread,
-      body: messenger || (emptyApp(G_ICONS.chat, 'В текущем повествовании нет переписок') + (пишет ? `<button type="button" class="hud-uc-start" data-uc="new">${G_ICONS.pen}<span>Написать · ${escapeHtml(имяБезПриставки(phoneOwner))}</span></button>` : '')) },
+      body: messenger || (emptyApp(G_ICONS.chat, 'В текущем повествовании нет переписок') + (пишет ? `<button type="button" class="hud-uc-start" data-uc="new">${G_ICONS.pen}<span>${владелецИгрок(phoneOwner) ? 'Новое сообщение' : 'Написать · ' + escapeHtml(имяБезПриставки(phoneOwner))}</span></button>` : '')) },
     on('phoneAppContacts') && { id: 'contacts', icon: G_ICONS.person, label: 'Контакты',  body: buildContactsApp(phone.contacts, { владелец: имяБезПриставки(phoneOwner), чаты: чатыКонтактов }) },
     on('phoneAppWallet') && { id: 'wallet',   icon: G_ICONS.card, label: 'Кошелёк',   body: buildWalletApp(phone.wallet, phoneOwner) },
-    on('phoneAppCalendar') && { id: 'calendar', icon: G_ICONS.cal, label: 'Календарь', body: buildCalendarApp(phone.calendar, characters, sceneDate, phoneOwner) },
+    on('phoneAppCalendar') && { id: 'calendar', icon: G_ICONS.cal, label: 'Календарь', body: buildCalendarApp(phone.calendar, дляКалендаря, sceneDate, phoneOwner) },
     on('phoneAppGallery') && { id: 'gallery',  icon: G_ICONS.image, label: 'Галерея',   body: buildGalleryApp(phone.gallery) },
     on('phoneAppNotes') && { id: 'notes',    icon: G_ICONS.note, label: 'Заметки',   body: buildNotesApp(phone.notes) },
     on('phoneAppMaps') && { id: 'maps',     icon: G_ICONS.map, label: 'Карты',     body: buildMapsApp(phone.maps, местоВладельца, uid) },
@@ -511,7 +516,7 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
   // свайпа. Разблокировка живёт в events.js (жест тянут пальцем, поэтому
   // это pointer-события, а не клик).
   // Ближайшее дело: на домашнем экране ведёт в календарь, на блокировке — просто строка.
-  const дела = on('phoneAppCalendar') ? ближайшиеДела(phone.calendar, characters, sceneDate, sceneTime, phoneOwner) : [];
+  const дела = on('phoneAppCalendar') ? ближайшиеДела(phone.calendar, дляКалендаря, sceneDate, sceneTime, phoneOwner) : [];
   const текстДела = (д) => `<b>${escapeHtml(д.когда)}</b><small>${defeatWI(escapeHtml(д.название))}</small>`;
   const виджет = дела.length ? `<button type="button" class="hud-phone-widget" data-phone-app="calendar">${дела.map(д => `<span class="hud-phone-next">${ДЕЛО_ИКОНКА(д)}${текстДела(д)}</span>`).join('')}</button>` : '';
   const строкаДела = дела.length ? `<div class="hud-phone-lock-next">${дела.map(д => `<span class="hud-phone-next">${ДЕЛО_ИКОНКА(д)}${текстДела(д)}</span>`).join('')}</div>` : '';
