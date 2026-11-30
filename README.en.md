@@ -665,8 +665,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.24**:
+The latest version is **23.90.25**:
 
+- 🚪 Closed scene: while it is closed, the model brings in no new people and does not cut away to others; it closes by itself during intimacy or by hand. New setting "Parallel scenes in the message".
 - Phone: widgets in three sizes, rearranging apps and the dock, a second page, money transfers in chats, updated apps and clear settings. Animations run only under the mouse or after a tap.
 - Trust pace per character, "Story mode", streaks and cooling. A question when the age does not match the date of birth. A HUD cut by a regex comes back from the stream.
 - Factions and reputation: three entries in every view, the rest behind the "More" button.

@@ -21,12 +21,12 @@
 // «После» в следующие ходы — пока nsfwPrompt не «никогда», как нейтральная
 // история близости в prompt.js.
 
-import { ручнойПол } from './manual-gender.js?v=23.90.24';
-import { settings } from './settings.js?v=23.90.24';
-import { полеВкл } from './deep-fields.js?v=23.90.24';
-import { flattenFieldValue } from './utils.js?v=23.90.24';
-import { namesLikelySame } from './names.js?v=23.90.24';
-import { старина } from './era.js?v=23.90.24';
+import { ручнойПол } from './manual-gender.js?v=23.90.25';
+import { settings } from './settings.js?v=23.90.25';
+import { полеВкл } from './deep-fields.js?v=23.90.25';
+import { flattenFieldValue } from './utils.js?v=23.90.25';
+import { namesLikelySame } from './names.js?v=23.90.25';
+import { старина } from './era.js?v=23.90.25';
 
 const стр = (v) => String(flattenFieldValue(v) ?? '').trim();
 const ЗАГЛУШКА = /^(?:[\d\s.,:;%\/—–-]|empty|none|null|нет|пусто|n\/a)*$/iu;
@@ -264,6 +264,8 @@ function фетишВКадре(с) {
   return null;
 }
 const ЖЕЛАНИЕ = /(?<!(?:нервн|эмоциональн|психомоторн|умственн)\p{L}*\s+)возбужд|влечени|вожделени|похоть|томлени\p{L}*\s+(?:внизу|между)|желани\p{L}*\s+(?:близости|секса|его|её|ее|тела|прикосновен)|sexual(?:ly)?\s+(?:desire|arous|tension)|(?<!nervous\s+)arous|horny|turned on|lust(?![\p{L}])/iu;
+/** Желание в строке поля: возбуждение, влечение, похоть — без «нет возбуждения» и «нервного возбуждения». */
+export const желаниеВТексте = (т) => { const s = String(т ?? ''); return ЖЕЛАНИЕ.test(s) && !/(?<![\p{L}])(?:ни\s+малейшего|ни\s+капли)\s+(?:возбужд|желани|влечени)|(?<![\p{L}])(?:нет|без|не)\s+(?:(?:никакого|никакой|ни\s+малейшего|ни\s+капли|особого|особой|чувствует|испытывает|ощущает)\s+)?(?:возбужд|желани|влечени)|no (?:real |sexual )?(?:arousal|desire)|not (?:aroused|turned on)/iu.test(s); };
 const ПРИМЕР_ЖЕН = (жен, муж, общие) => (с) => (с.жен ? жен : с.муж ? муж : общие);
 
 // Пауза — сообщений до повтора той же приметы у того же человека.

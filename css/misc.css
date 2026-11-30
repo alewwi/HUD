@@ -7201,6 +7201,28 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-hint-chip::before { content: '✦'; font-size: 11px; color: var(--SmartThemeQuoteColor, #e0a050); }
 .hud-hint-chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60vw; }
 .hud-hint-chip > button { all: unset; cursor: pointer; width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 50%; background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 12%, transparent); }
+/* Закрытая сцена (scene-focus.js): чип над полем ввода — дверь и круг; нажать — окно круга. */
+.hud-sfocus-chip { cursor: pointer; padding-right: 10px; border-color: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 30%, transparent);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 14%, transparent), color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 5%, transparent)); }
+.hud-sfocus-chip::before { content: none; }
+.hud-sfocus-chip > svg { width: 13px; height: 13px; flex: none; opacity: .85; }
+.hud-sfocus-chip.is-auto > svg { color: var(--SmartThemeQuoteColor, #e0a050); }
+.hud-sfocus-chip:focus-visible { outline: 2px solid var(--SmartThemeQuoteColor, #e0a050); outline-offset: 2px; }
+.hud-sfocus-pop { position: fixed; z-index: 10050; display: grid; gap: 8px; padding: 12px; border-radius: 14px; font-size: 13px; line-height: 1.35;
+  color: var(--SmartThemeBodyColor, #ddd); background: color-mix(in srgb, var(--SmartThemeBlurTintColor, #17171c) 96%, #000);
+  border: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 16%, transparent); box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+.hud-sfocus-pop > b { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; opacity: .85; }
+.hud-sfocus-pop > small { font-size: 11.5px; opacity: .7; }
+.hud-sfocus-people { display: flex; flex-wrap: wrap; gap: 6px; }
+.hud-sfocus-person, .hud-sfocus-open { all: unset; box-sizing: border-box; cursor: pointer; font-size: 12.5px; border-radius: 999px; }
+.hud-sfocus-person { padding: 4px 11px; border: 1px dashed color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 32%, transparent); opacity: .7; }
+.hud-sfocus-person[aria-pressed='true'] { opacity: 1; border-style: solid; border-color: color-mix(in srgb, var(--SmartThemeQuoteColor, #e0a050) 70%, transparent); background: color-mix(in srgb, var(--SmartThemeQuoteColor, #e0a050) 18%, transparent); }
+.hud-sfocus-person[aria-pressed='true']::before { content: '✓ '; font-size: 11px; }
+.hud-sfocus-open { justify-self: start; padding: 5px 12px; background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 10%, transparent); }
+.hud-sfocus-person:focus-visible, .hud-sfocus-open:focus-visible { outline: 2px solid var(--SmartThemeQuoteColor, #e0a050); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-sfocus-chip:hover, .hud-sfocus-person:hover, .hud-sfocus-open:hover { filter: brightness(1.15); }
+}
 /* Разовая подсказка в карточке своего хода: что ушло (уйдёт) модели и «Отменить». */
 .hud-nudge-strip { display: grid; gap: 6px; margin: 8px 10px 4px; }
 /* HUD этого ответа вернули из потока (stream-rescue.js): тонкая строка над карточкой, пояснение — в подсказке. */

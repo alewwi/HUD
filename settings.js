@@ -185,6 +185,12 @@ export const defaultSettings = {
   // персонажу, 'both' — к обоим, двумя вкладками.
   factions: 'user',
   meanwhile: true,
+  // Закрытая сцена (scene-focus.js): 'auto' — сама при близости и прелюдии,
+  // 'manual' — только вручную (меню у поля ввода).
+  sceneFocus: 'auto',
+  // Переходы рассказа к другим героям («а в это время…»): 'yes' — можно,
+  // кроме закрытой сцены; 'no' — никогда, жизнь за кадром только в HUD.
+  sceneCutaways: 'yes',
   // Защита HUD при переводе чата Таверны: блок HUD не переводится, карточка — на языке перевода (translate-guard.js).
   chatTranslation: true,
   enableRestHints: true,

@@ -12,27 +12,28 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.90.24';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.24';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.24';
+import { settings } from './settings.js?v=23.90.25';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.25';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.25';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.90.24';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.24';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.24';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.24';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.90.24';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.24';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.24';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.24';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.24';
-import { доверияБезПричин } from './turn-notes.js?v=23.90.24';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.24';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.90.24';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.24';
+import { тМодели as т } from './i18n.js?v=23.90.25';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.25';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.25';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.25';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.90.25';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.25';
+import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.25';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.25';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.25';
+import { доверияБезПричин } from './turn-notes.js?v=23.90.25';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.25';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.90.25';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.25';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.90.24';
-import { составСнимка } from './cast.js?v=23.90.24';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.90.24';
+import { применитьРучнойПол } from './manual-gender.js?v=23.90.25';
+import { составСнимка } from './cast.js?v=23.90.25';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.90.25';
+import { желаниеВТексте } from './body-cues.js?v=23.90.25';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -264,6 +265,9 @@ export function собратьСнимок(текстБлока) {
   // сообщения без блока HUD этого не знает (словаБлизости вырезает блоки).
   // Свойство неперечисляемое — в строку снимка для модели не попадает.
   const желание = желаниеВХУД(к);
+  // Кто именно: закрытая сцена (scene-focus.js) берёт их в круг. Мысли и
+  // подтекст сейчас уйдут из снимка, поэтому имена — до того.
+  const желающие = (Array.isArray(к.cs) ? к.cs : []).filter(c => объект(c) && (желаниеЧеловека(c) || прелюдияЧеловека(c))).map(c => String(c.N || '').trim()).filter(Boolean);
   delete к.dy; delete к.bd; delete к.dr;
   убрать(к.wd, ['zd', 'fate', 'com']);
   (Array.isArray(к.cs) ? к.cs : []).forEach(c => убрать(c, СВЕЖИЕ_ПЕРСОНАЖА));
@@ -371,6 +375,7 @@ export function собратьСнимок(текстБлока) {
   const чистый = вычистить(к);
   if (!объект(чистый)) return null;
   if (желание) Object.defineProperty(чистый, '__желание', { value: true, enumerable: false });
+  if (желающие.length) Object.defineProperty(чистый, '__желающие', { value: желающие, enumerable: false });
   // Заметки ступеней доверия (потолки, замки) — тоже мимо строки снимка.
   if (к.__ступени) Object.defineProperty(чистый, '__ступени', { value: к.__ступени, enumerable: false, configurable: true });
   return чистый;
@@ -435,11 +440,27 @@ const СЛАБЫЕ = [
 // Дневник: настроение «желание/похоть» или сильное слово в тексте записи.
 const ЖЕЛАНИЕ_НАСТРОЕНИЕ = /(?<![\p{L}])(?:желани|похот|вожделе|страст|возбужд|desire|lust|aroused|horny|de(?![\p{L}]))/iu;
 const ПОЛЯ_ТЕЛА_СЕЙЧАС = ['B', 'Ph', 'Th', 'D', 'Bs'];
+const строкаПоля = (v) => (Array.isArray(v) ? v.map(строкаПоля).join(' ') : объект(v) ? Object.values(v).map(строкаПоля).join(' ') : String(v ?? ''));
+const желаниеЧеловека = (c) => ПОЛЯ_ТЕЛА_СЕЙЧАС.some(п => непусто(c[п]) && сильное(строкаПоля(c[п])));
+// Прелюдия: желание словами потише — «возбуждение», «влечение». Часть промта
+// про близость от этого не включается, закрытая сцена — да.
+const прелюдияЧеловека = (c) => ['B', 'Ph', 'Th', 'D'].some(п => непусто(c[п]) && желаниеВТексте(строкаПоля(c[п])));
+
+/** Участвует ли человек в близости по своим полям прошлого HUD: фаза и поля
+ *  сцены, бельё игрока или желание в теле и мыслях (прелюдия). */
+export function близостьЧеловека(c, снимок = null) {
+  if (!объект(c)) return false;
+  if (идётПоФазе(c.SS) || ИДЁТ_СЦЕНА.some(k => k !== 'SS' && поСути(c[k])) || поСути(c.UW)) return true;
+  const имя = String(c.N || '').trim();
+  if (имя && Array.isArray(снимок?.__желающие) && снимок.__желающие.some(и => namesLikelySame(и, имя))) return true;
+  return желаниеЧеловека(c) || прелюдияЧеловека(c);
+}
+
 export function желаниеВХУД(к) {
   if (!объект(к)) return false;
-  const строка = (v) => (Array.isArray(v) ? v.map(строка).join(' ') : объект(v) ? Object.values(v).map(строка).join(' ') : String(v ?? ''));
+  const строка = строкаПоля;
   const люди = [...(Array.isArray(к.cs) ? к.cs : []), к.us].filter(объект);
-  if (люди.some(c => ПОЛЯ_ТЕЛА_СЕЙЧАС.some(п => непусто(c[п]) && сильное(строка(c[п]))))) return true;
+  if (люди.some(желаниеЧеловека)) return true;
   // Настроение — только у обычного дневника. Дневник тела пишется лишь в
   // близости, и его «desire» держало бы её часть в промте само собой: сцена
   // кончилась, а запись с таким настроением просит близость на следующий ход.

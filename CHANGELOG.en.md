@@ -4,6 +4,16 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.25 — 2026-11-30
+
+### Added
+- 🚪 Closed scene. While a scene is closed, the model brings no new people into it and does not cut away to others ("meanwhile…") unless someone in the scene calls them or an event already under way needs it. Turn notes are only about the people in the scene; deadlines, holidays and invitations wait for its end and are not lost. "Meanwhile", intercepts and the phone go on, but only inside the HUD block. The scene closes by itself during intimacy, foreplay included, or by hand from the wand menu by the input field; above the field you see that the scene is closed and who is in it. Where: Settings → 🧩 What the HUD shows → 🚪 Closed scene.
+- 🎬 "Parallel scenes in the message": "allowed, except in a closed scene" or "never" — then the reply always stays in the scene, and other characters' lives go only into "Meanwhile".
+
+### Fixed
+- The red counter on the card header goes down again after you answer a question, even when the card is not rebuilt (secrets in "Memory", "Building up", age).
+- An age fixed by hand no longer brings the question and the counter back when it does not match the date of birth.
+
 ## 23.90.24 — 2026-11-30
 
 ### Added

@@ -10,29 +10,29 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.24';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.24';
-import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.24';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.24';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.24';
+import { settings } from './settings.js?v=23.90.25';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.25';
+import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.25';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.25';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.25';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.24';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.24';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.24';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.24';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.24';
-import { возрастТочно } from './render/babies.js?v=23.90.24';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.24';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.24';
-import { сжатьСхему } from './compact-fields.js?v=23.90.24';
-import { короткийПромпт } from './prompt-short.js?v=23.90.24';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.24';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.24';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.24';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.24';
-import { полДляМодели } from './manual-gender.js?v=23.90.24';
-import { правилоСостава } from './cast.js?v=23.90.24';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.24';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.25';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.25';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.25';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.25';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.25';
+import { возрастТочно } from './render/babies.js?v=23.90.25';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.25';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.25';
+import { сжатьСхему } from './compact-fields.js?v=23.90.25';
+import { короткийПромпт } from './prompt-short.js?v=23.90.25';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.25';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.25';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.25';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.25';
+import { полДляМодели } from './manual-gender.js?v=23.90.25';
+import { правилоСостава } from './cast.js?v=23.90.25';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.25';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -278,7 +278,8 @@ The block holds ONLY valid JSON, starts exactly with [HUD] and ends exactly with
 
 ## 📐 RULES
 - 🔤 CODES: keys and fixed labels — the part BEFORE ":" — are short codes of 1-3 letters, each with exactly one meaning. Write them EXACTLY as given: same letters, same case, never translated or spelled out; the HUD expands them into Russian itself. Everything AFTER ":" is written in full words: values in Russian, and where a field asks for one of the listed English words (weather, sign, status, outcome…), that whole word. The text in [brackets] only explains what goes there — never copy it. Words in <angle brackets> are placeholders: put real content in their place and never write the placeholder word itself — 'Потерять Веру: high', never 'fear: Потерять Веру — strength: high'. Free labels (names, body zones, activities, items, fears) are ordinary Russian words.
-- 👤 WHO GOES WHERE: characters go ONLY in "cs" — never put {{user}} there.${игрок ? ` Everything about {{user}} goes ONLY into the top-level "us" block and only into the fields it lists — never into "cs" or a character's Th, K or D. If {{user}} is absent from the scene, omit "us".` : ''}${правилоСостава() ? '\n' + правилоСостава() : ''}
+${settings.sceneCutaways === 'no' ? `- 🎬 THE REPLY STAYS IN THE SCENE: the prose follows only the people in the current scene — no cutaways to other characters elsewhere ("meanwhile…", a parallel scene).${settings.meanwhile !== false ? ' What they do off-screen goes only into mw inside the HUD block.' : ''}
+` : ''}- 👤 WHO GOES WHERE: characters go ONLY in "cs" — never put {{user}} there.${игрок ? ` Everything about {{user}} goes ONLY into the top-level "us" block and only into the fields it lists — never into "cs" or a character's Th, K or D. If {{user}} is absent from the scene, omit "us".` : ''}${правилоСостава() ? '\n' + правилоСостава() : ''}
 - 🚪 ABSENT MAIN CHARACTERS: {{char}} and {{user}} have no reserved seat in the HUD. When {{char}} is not in the scene — the story follows other people — leave {{char}} out of "cs" and write no diary, body diary or dream in {{char}}'s name this turn: nobody narrates events they did not witness. The same goes for {{user}}${игрок ? ' and "us"' : ''}. Fill every section only with those actually present or acting this turn; an empty list is correct, never a reason to pull an absent main character in.${телефон ? (телефонИгрока
     ? " The phone (cm, phn) is {{user}}'s own and stays {{user}}'s in every scene, whoever the story follows."
     : телефонВСцене
@@ -633,7 +634,7 @@ ${блокПисем(true)}`;
   if (settings.meanwhile !== false) {
     p += `,
  "mw": [
-  {"N": "[OPTIONAL — an important character who is NOT in the scene right now and whose life matters to the story; at most 2 objects, [] when nobody fits; never someone present]", "at": "[time · place where they are right now]", "tx": "[2-3 sentences in third person: what they are doing and thinking at this moment, picking up where their last mw entry stopped; mostly ordinary life, now and then a small seed of the plot]", "kn": "[what they know about the main events, one short line]", "nk": "[what they do NOT know, one short line]", "gs": "[what they only guess or sense, one short line or empty]"}
+  {"N": "[OPTIONAL — an important character who is NOT in the scene right now and whose life matters to the story; at most 2 objects, [] when nobody fits; never someone present]", "at": "[time · place where they are right now]", "tx": "[2-3 sentences in third person: what they are doing and thinking at this moment, picking up where their last mw entry stopped; mostly ordinary life, now and then a small seed of the plot${settings.sceneCutaways === 'no' ? '. It lives only here in the HUD: the reply never cuts away to them' : ''}]", "kn": "[what they know about the main events, one short line]", "nk": "[what they do NOT know, one short line]", "gs": "[what they only guess or sense, one short line or empty]"}
  ]`;
   }
 

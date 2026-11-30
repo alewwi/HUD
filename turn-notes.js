@@ -21,25 +21,26 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.90.24';
-import { английский } from './i18n.js?v=23.90.24';
-import { flattenFieldValue } from './utils.js?v=23.90.24';
-import { ступени, заметкиСтупеней, ходДоверия } from './render/trust-stages.js?v=23.90.24';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.24';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.24';
-import { статусОбещания } from './hud-expand.js?v=23.90.24';
-import { полеВкл } from './deep-fields.js?v=23.90.24';
-import { естьЗаглушкаHUD } from './hud-block.js?v=23.90.24';
-import { namesLikelySame } from './names.js?v=23.90.24';
-import { датаИзТекста, дм } from './render/conception.js?v=23.90.24';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.24';
-import { праздникиГода } from './render/holidays.js?v=23.90.24';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.24';
-import { заметкаМеста } from './render/place-lore.js?v=23.90.24';
-import { заметкаПоста } from './render/almanac.js?v=23.90.24';
-import { заметкаСил } from './render/powers.js?v=23.90.24';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.24';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте } from './body-cues.js?v=23.90.24';
+import { settings } from './settings.js?v=23.90.25';
+import { английский } from './i18n.js?v=23.90.25';
+import { flattenFieldValue } from './utils.js?v=23.90.25';
+import { ступени, заметкиСтупеней, ходДоверия } from './render/trust-stages.js?v=23.90.25';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.25';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.25';
+import { статусОбещания } from './hud-expand.js?v=23.90.25';
+import { полеВкл } from './deep-fields.js?v=23.90.25';
+import { естьЗаглушкаHUD } from './hud-block.js?v=23.90.25';
+import { namesLikelySame } from './names.js?v=23.90.25';
+import { датаИзТекста, дм } from './render/conception.js?v=23.90.25';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.25';
+import { праздникиГода } from './render/holidays.js?v=23.90.25';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.25';
+import { заметкаМеста } from './render/place-lore.js?v=23.90.25';
+import { заметкаПоста } from './render/almanac.js?v=23.90.25';
+import { заметкаСил } from './render/powers.js?v=23.90.25';
+import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.25';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте } from './body-cues.js?v=23.90.25';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.25';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -325,7 +326,7 @@ function заметкаХодаДоверия(х, снимок, чат, цель
   }
   for (const з of нота('cool') ? все.filter(е => е.вид === 'застой').slice(0, ЗАСТОЕВ_ЗА_ХОД) : []) {
     const текст = з.v > 0
-      ? `Nothing has moved between ${з.кто} and ${з.к} for a while (trust steady at ${з.v}). Without new shared moments warmth slowly cools: a little more routine and distance, less initiative from ${з.кто}. If this reply gives them nothing new, let that trust slip by 1–3; a real moment together stops the cooling.`
+      ? `Nothing has moved between ${з.кто} and ${з.к} for a while (trust steady at ${з.v}). Without new shared moments warmth slowly cools: a little more routine and distance, less initiative from ${з.кто}. If this reply gives them nothing new, let that trust slip by 1–3; a real moment together stops the cooling — when the story itself brings them together, never staged for it.`
       : `${з.кто}'s grudge against ${з.к} has not been fed for a while (steady at ${з.v}). Without new reasons old anger slowly dulls — a little less sharpness; if nothing new happens, that trust may creep up by 1–2. A fresh offence brings it all back.`;
     if (пораНапомнить(х, чат, цель, `застой|${з.кто}|${з.к}`, текст)) строки.push(текст);
   }
@@ -442,7 +443,7 @@ function заметкаДеталей(х, снимок, цель, имяИгро
     строки.push(`${имя} — ${п.что}${п.деталь ? ` (${п.деталь})` : ''}, ${СИЛА[п.сила]} (like: ${п.примеры[показов % п.примеры.length]})`);
     после ||= п.после;
   }
-  const текст = строки.length ? `Living details for this reply, one small sign per person — shown, never named. Make it your own sign in this person's manner (a cold or guarded one lets only a trace slip), not the example and not one used lately: ${строки.join('; ')}.${после ? ' Colour what comes after intimacy by how it was for them: it may not have been wanted.' : ''}` : '';
+  const текст = строки.length ? `Living details for this reply, one small sign per person already in the scene — shown, never named, and never a reason to bring someone in. Make it your own sign in this person's manner (a cold or guarded one lets only a trace slip), not the example and not one used lately: ${строки.join('; ')}.${после ? ' Colour what comes after intimacy by how it was for them: it may not have been wanted.' : ''}` : '';
   х.разовые.детали = { цель, текст };
   сохранить();
   return текст;
@@ -920,7 +921,7 @@ export function разобратьНить(строка, год = null) {
   return { завязка, кто, статус, срок: сроки ? срок : '', дата: сроки ? датаИзТекста(срок, год) : null, вид: /^(?:main|side|short)$/i.test(вид) ? вид.toLowerCase() : '' };
 }
 export function срокиНитей() { const х = хранилище(); return х ? х.сроки.slice() : []; }
-function заметкаСроков(х, снимок, цель, сцена, чат = null) {
+function заметкаСроков(х, снимок, цель, сцена, чат = null, тихо = false) {
   if (!вкл('enableDeadlines')) { х.сроки = []; return []; }
   const годСцены = Number.isFinite(сцена) ? new Date(сцена).getUTCFullYear() : null;
   // Срок — как его назвал сюжет, с якорем в первом появлении нити
@@ -943,7 +944,8 @@ function заметкаСроков(х, снимок, цель, сцена, ча
     return { ...н, дата: Number.isFinite(день) ? день : null, с };
   }).filter(Boolean);
   х.сроки = нити.filter(н => Number.isFinite(н.дата)).map(н => ({ завязка: н.завязка, кто: н.кто, дата: н.дата, вид: н.вид }));
-  if (!Number.isFinite(сцена)) return [];
+  // Закрытая сцена: напоминания ждут её конца и не считаются отданными.
+  if (тихо || !Number.isFinite(сцена)) return [];
   const строки = [];
   for (const н of нота('due.gun') ? нити : []) {
     const прошло = н.с ? н.с.прошло : Number.isFinite(н.дата) && н.дата < сцена;
@@ -1022,18 +1024,22 @@ function заметкаЗнаний(х, снимок, чат, цель, игро
 // самого порога: раз в восемь ответов на пару, не больше двух строк.
 // Пороги — начала ступеней выше нуля (render/trust-stages.js), с отрицательной
 // стороны тоже: из вражды в неприязнь одной болтовнёй не выйти.
-function заметкаЗамков(х, снимок, чат, цель) {
+function заметкаЗамков(х, снимок, чат, цель, игрок = '') {
   if (settings.trustLocks === false) return [];
   const ЗАМКИ = ступени().filter(с => с.min > -100).map(с => [с.min, с.en && английский() ? с.en : с.name]);
   // У потолка, который игрок ещё не открыл, и у замка — своя заметка (заметкиСтупеней).
   const своя = [...(снимок?.__ступени?.потолки || []), ...(снимок?.__ступени?.замки || [])];
   const занято = (кто, к) => своя.some(п => namesLikelySame(п.кто, кто) && namesLikelySame(п.к, к));
   const строки = [];
+  // Второй тоже должен быть в сцене (в закрытой — в её круге): заметка о
+  // пороге с тем, кого нет рядом, звала модель устроить им «ключевое событие».
+  const люди = (Array.isArray(снимок?.cs) ? снимок.cs : []).map(c => чисто(c && c.N)).filter(Boolean);
+  const рядом = (имя) => люди.some(и => namesLikelySame(и, имя)) || (!!игрок && namesLikelySame(имя, игрок));
   for (const c of Array.isArray(снимок?.cs) ? снимок.cs : []) {
     if (!c || !c.N || строки.length >= 2) continue;
     for (const ч of String(Array.isArray(c.Tr) ? c.Tr.join('; ') : c.Tr ?? '').split(/[;\n]/)) {
       const м = ч.match(/^\s*([^:：(]{1,40}?)\s*[:：]\s*([−–-]?\d{1,3})/);
-      if (!м || строки.length >= 2 || /\[locked/i.test(ч) || занято(чисто(c.N), м[1].trim())) continue;
+      if (!м || строки.length >= 2 || /\[locked/i.test(ч) || занято(чисто(c.N), м[1].trim()) || !рядом(м[1].trim())) continue;
       const v = +м[2].replace(/[−–]/, '-'), замок = ЗАМКИ.find(([п]) => v >= п - 3 && v < п);
       if (!замок) continue;
       const текст = `${чисто(c.N)}'s trust in ${м[1].trim()} is ${v}, right below the "${замок[1]}" line at ${замок[0]}. It crosses that line only after a key event in the story: real help with nothing to gain, danger faced together, a secret shared, support in a weak moment, a sacrifice. Ordinary kindness keeps it below.`;
@@ -1046,13 +1052,17 @@ function заметкаЗамков(х, снимок, чат, цель) {
 /* --- Всё вместе -------------------------------------------------------------- */
 
 /** Текст заметок к этому запросу. тип — тип генерации Таверны. */
-export function заметкиХода({ чат, снимок = null, тип = 'normal', имяИгрока = '', nsfw = false, опасно = false } = {}) {
+export function заметкиХода({ чат, снимок: весьСнимок = null, тип = 'normal', имяИгрока = '', nsfw = false, опасно = false, фокус = null } = {}) {
   if (тип === 'impersonate' || тип === 'quiet') return '';
   const х = хранилище();
   if (!х || !Array.isArray(чат)) return '';
   const цель = цельХода(чат, тип);
-  const сцена = датаИзТекста(снимок?.sc?.Dt);
+  const сцена = датаИзТекста(весьСнимок?.sc?.Dt);
   const игрок = имяИгрока || контекст()?.name1 || '{{user}}';
+  // Закрытая сцена (scene-focus.js): заметки о людях — только о круге сцены,
+  // сроки, праздники и приглашения ждут её конца.
+  const закрыта = !!(фокус && фокус.закрыта);
+  const снимок = закрыта ? снимокКруга(весьСнимок, фокус, игрок) : весьСнимок;
   // Свайп переписывает ответ цель: вес и приглашения из него не считаем.
   const доЦели = чат.slice(0, цель);
   собратьВес(доЦели, сцена);
@@ -1072,6 +1082,7 @@ export function заметкиХода({ чат, снимок = null, тип = '
     запись.неделя = метка(з.Prg, 'wk') ?? 0;
   }
   const части = [подсказкиХода(х, цель)];
+  if (закрыта) части.push(заметкаЗакрытойСцены(фокус));
   // Ответы игрока на вопросы о противоречиях (disputes.js): «верно у HUD» и «своё» — поправка модели.
   { const п = заметкаСпоров(цель); if (п.length) части.push(`## ⚖️ CORRECTIONS FROM THE PLAYER — the player checked these, take them as true\n- ${п.join('\n- ')}`); }
   const строки = заметкиКубика(чат, цель);
@@ -1079,30 +1090,36 @@ export function заметкиХода({ чат, снимок = null, тип = '
     if (вкл('enableScars')) строки.push(...заметкаОтношений(х, снимок, чат, цель, игрок));
     строки.push(...заметкаХодаДоверия(х, снимок, чат, цель, игрок));
     строки.push(...заметкаЗнаний(х, снимок, чат, цель, игрок));
-    строки.push(...заметкаЗамков(х, снимок, чат, цель));
+    строки.push(...заметкаЗамков(х, снимок, чат, цель, игрок));
     // Ступени: потолок, который игрок ещё не открыл, замки и только что открытые ступени.
     строки.push(...заметкиСтупеней(снимок));
     // Фракции, чью репутацию игрок зафиксировал.
-    строки.push(...заметкиЗамковФракций(снимок));
+    if (!закрыта) строки.push(...заметкиЗамковФракций(снимок));
 
     // Живые детали: обычные (cue) и близости (cx) — у каждой группы своя галка.
     if ((вкл('enableBodyCues') && нота('cue')) || (вкл('enableIntimacyCues') && нота('cx'))) { const д = заметкаДеталей(х, снимок, цель, игрок, { nsfw, бой: опасно }); if (д) строки.push(д); }
     if (вкл('enableNeglect') && нота('neg')) строки.push(...заметкаЗапущенного(х, снимок, чат, цель, сцена, игрок));
     if (вкл('enableWeight') && нота('wg')) { const в = заметкаВеса(х, снимок, цель, сцена, игрок); if (в) строки.push(в); }
-    if (вкл('enableEraHolidays') && нота('hol')) { const п = заметкаПраздников(х, снимок, цель, сцена); if (п) строки.push(п); }
-    // Праздники мира (render/holiday-lore.js): напоминание в день или заранее.
-    { const п = заметкаПраздниковМира(сцена); if (п) строки.push(п); }
-    // Как празднуют (render/holiday-day.js): в сам день — суть и три детали, если их уже придумали.
-    { const п = заметкаДеталейПраздника(сцена); if (п) строки.push(п); }
-    // Подготовка, которую ведёт модель (render/holiday-lore.js): открытые шаги, в сам день — что успели.
-    строки.push(...заметкаПодготовки(сцена));
-    // Пост в святцах средневековья (render/almanac.js) — только по настройке.
-    { const п = заметкаПоста(сцена); if (п) строки.push(п); }
     // Правила и власть места (средневековье, render/place-lore.js): что действует сейчас.
     { const п = заметкаМеста(снимок); if (п) строки.push(п); }
     // Силы приземлённого фэнтези (render/powers.js): мана, чары по времени, тело и сила.
     строки.push(...заметкаСил(людиСнимка(снимок, игрок), снимок.sc));
-    строки.push(...заметкаПриглашений(х, цель, сцена, игрок), ...заметкаСроков(х, снимок, цель, сцена, чат));
+    if (закрыта) {
+      // Календарь сроков всё равно обновляем: он нужен экрану. Напоминания
+      // ждут конца сцены — не считаются отданными.
+      заметкаСроков(х, снимок, цель, сцена, чат, true);
+    } else {
+      if (вкл('enableEraHolidays') && нота('hol')) { const п = заметкаПраздников(х, снимок, цель, сцена); if (п) строки.push(п); }
+      // Праздники мира (render/holiday-lore.js): напоминание в день или заранее.
+      { const п = заметкаПраздниковМира(сцена); if (п) строки.push(п); }
+      // Как празднуют (render/holiday-day.js): в сам день — суть и три детали, если их уже придумали.
+      { const п = заметкаДеталейПраздника(сцена); if (п) строки.push(п); }
+      // Подготовка, которую ведёт модель (render/holiday-lore.js): открытые шаги, в сам день — что успели.
+      строки.push(...заметкаПодготовки(сцена));
+      // Пост в святцах средневековья (render/almanac.js) — только по настройке.
+      { const п = заметкаПоста(сцена); if (п) строки.push(п); }
+      строки.push(...заметкаПриглашений(х, цель, сцена, игрок), ...заметкаСроков(х, снимок, цель, сцена, чат));
+    }
   }
   if (строки.length) части.push(`## 📝 THIS TURN\n- ${строки.join('\n- ')}`);
   сохранить();

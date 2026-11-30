@@ -6,6 +6,30 @@
 // Шаблоны — для строк с числами и вставками («3 трека», «с хода 5»).
 
 export const СЛОВАРЬ_EN = {
+  // Закрытая сцена (scene-focus.js)
+  "Закрытая сцена": "Closed scene",
+  "Кто в сцене": "Who is in the scene",
+  "О тех, кого нет в круге, модель не услышит, пока сцена закрыта. Имена в тексте круг не меняют": "The model hears nothing about people outside the circle while the scene is closed. Names in the text do not change the circle.",
+  "Открыть до конца этой сцены": "Open until this scene ends",
+  "Открыть сцену": "Open the scene",
+  "Закрыть сцену": "Close the scene",
+  "Сцена закрылась сама — идёт близость. Модели — только о тех, кто в ней; новые люди не входят. Нажмите — поправить круг или открыть сцену": "The scene closed on its own: intimacy is going on. The model hears only about the people in it, and nobody new walks in. Tap to adjust the circle or open the scene.",
+  "Сцена закрыта вручную. Модели — только о тех, кто в ней; новые люди не входят. Нажмите — поправить круг или открыть сцену": "The scene was closed by hand. The model hears only about the people in it, and nobody new walks in. Tap to adjust the circle or open the scene.",
+  "круг поправить можно чипом над полем ввода": "adjust the circle with the chip above the message box.",
+  "Закрытая сцена: модель слышит только о тех, кто в ней, новые люди не входят": "Closed scene: the model hears only about the people in it, and nobody new walks in",
+  "Сцена открыта": "Scene opened",
+  "До конца этой близости HUD не закрывает её сам": "Until this intimacy ends, HUD will not close the scene on its own.",
+  "Модель снова слышит обо всех": "The model hears about everyone again.",
+  "Сцена закрыта": "Scene closed",
+  "Кто-то должен остаться": "Someone has to stay",
+  "В закрытой сцене хотя бы один человек": "A closed scene needs at least one person.",
+  "Закрывать сцену": "Close the scene",
+  "сама — при близости и прелюдии": "on its own: during intimacy and the lead-up",
+  "только вручную": "only by hand",
+  "Параллельные сцены в сообщении": "Parallel scenes in the message",
+  "можно, кроме закрытой сцены": "allowed, except in a closed scene",
+  "Пока сцена закрыта, HUD пишет модели только о тех, кто в ней: живые детали, доверие, шрамы. Сроки, праздники и приглашения ждут конца сцены. «Тем временем», перехваты и телефон ведутся дальше, но только в блоке HUD. Новые люди не входят, если кого-то не позовёт кто-то из сцены или этого не требует уже начатое событие. Кто в сцене — по прошлому HUD, а не по именам в тексте. Вручную — пункт «Закрыть сцену» в меню у поля ввода, круг — чипом над полем": "While the scene is closed, HUD tells the model only about the people in it: living details, trust, scars. Deadlines, holidays and invitations wait until the scene ends. «Meanwhile», intercepts and the phone carry on, but only inside the HUD block. Nobody new walks in unless someone in the scene calls them or an event already in motion requires it. Who is in the scene comes from the last HUD, not from names in the text. By hand: «Close the scene» in the menu by the message box; the circle: the chip above the box.",
+  "Параллельная сцена — когда сообщение модели уходит от тех, кто в сцене, к другим героям где-то ещё: «а в это время…». «Кроме закрытой сцены» — можно всегда, кроме неё. «Никогда» — ответ всегда остаётся в сцене; что делают другие, модель пишет только в «Тем временем» в HUD": "A parallel scene is when the model's message leaves the people in the scene for other characters somewhere else: «meanwhile…». «Except in a closed scene»: allowed any time but then. «Never»: the reply always stays in the scene; what others do, the model writes only in «Meanwhile» inside the HUD.",
   // Виджеты главного экрана телефона (render/phone-widgets.js, phone-home-edit.js)
   "Малый": "Small",
   "Широкий": "Wide",
