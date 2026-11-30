@@ -1561,3 +1561,108 @@
 .hud-v-map .road { stroke: color-mix(in srgb, currentColor 10%, transparent); }
 .hud-v-map .block { fill: color-mix(in srgb, currentColor 5%, transparent); stroke: color-mix(in srgb, currentColor 9%, transparent); }
 .hud-v-map .trail { stroke: var(--v-acc); }
+
+/* --- Кривые доверия основных пар (render/archive-trust.js, архив → «Отношения») ---
+   График по ходам: линия «кто → кому» в цвете акцента, обратная — в
+   дополнительном тоне. Звёзды — ключевые события, пунктир вверх — сколько
+   хотела модель, когда темп или ступень удержали число. Движение (пульс
+   последней точки, мерцание звёзд, блик, сердце пары) объявлено на самих
+   элементах и стоит на паузе общим правилом .hud-v выше: идёт под мышью или
+   после касания и замирает на том же кадре. */
+.hud-v-tcurves { margin: 2px 0 14px; }
+.hud-v-tc-intro { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 2px 0 4px; }
+.hud-v-tc-intro > span { opacity: .6; font-size: 11.5px; }
+.hud-v-tc { --tc-a: var(--v-acc); --tc-b: #4fa3d9; --tc-b: hsl(from var(--v-acc) calc(h + 165) calc(s * .85) l); --tc-star: #e9b949; cursor: default; }
+.hud-v-tc.is-romance { --v-acc: var(--v-heat, var(--hud-nsfw-color, #d9548a)); }
+.hud-v-tc + .hud-v-tc { margin-top: 10px; }
+.hud-v-tc .is-a { --c: var(--tc-a); }
+.hud-v-tc .is-b { --c: var(--tc-b); }
+.hud-v-tc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.hud-v-tc-faces { display: inline-flex; align-items: center; flex: none; }
+.hud-v-tc-faces .hud-v-face { width: 26px; height: 26px; }
+.hud-v-tc-faces .hud-v-face.is-b { --тон: 165; }
+.hud-v-tc-link { display: inline-grid; place-items: center; width: 20px; font-style: normal; color: color-mix(in srgb, var(--v-acc) 70%, var(--ink-hi, #fff)); }
+.hud-v-tc-link .hud-v-ico { width: 14px; height: 14px; animation: hud-tc-beat 1.6s ease-in-out infinite; }
+.hud-v-tc-title { flex: 1 1 110px; min-width: 0; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.hud-v-tc-title span { opacity: .55; font-weight: 400; }
+.hud-v-tc-head .hud-v-tag { padding: 2px 7px; }
+.hud-v-tc-plot {
+  position: relative; height: 112px; margin: 9px 0 2px; border-radius: 10px; overflow: hidden;
+  background: color-mix(in srgb, var(--v-acc) 7%, color-mix(in srgb, currentColor 4%, transparent));
+  box-shadow: inset 0 0 0 1px var(--v-line);
+}
+.hud-v-tc-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hud-v-tc-svg line { stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hud-v-tc-svg line.st { stroke-opacity: .16; stroke-dasharray: 2 3; }
+.hud-v-tc-svg line.zero { stroke-opacity: .34; }
+.hud-v-tc-svg .s0 { stop-color: var(--tc-a); stop-opacity: .34; }
+.hud-v-tc-svg .s1 { stop-color: var(--tc-a); stop-opacity: 0; }
+.hud-v-tc-svg path.ln { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hud-v-tc-svg path.ln.is-a { stroke: var(--tc-a); }
+.hud-v-tc-svg path.ln.is-b { stroke: var(--tc-b); stroke-width: 1.8; }
+.hud-v-tc-st { position: absolute; right: 5px; transform: translateY(-115%); font-size: 9px; line-height: 1; letter-spacing: .02em; opacity: .5; white-space: nowrap; pointer-events: none; }
+.hud-v-tc-m { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; }
+.hud-v-tc-m.is-now { background: var(--c); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 30%, transparent), 0 0 8px color-mix(in srgb, var(--c) 70%, transparent); }
+.hud-v-tc-m.is-now::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--c); opacity: 0; transform: scale(.6); animation: hud-tc-pulse 1.9s ease-out infinite; }
+.hud-v-tc-m.is-peak { width: 8px; height: 8px; margin: -4px 0 0 -4px; border: 1.5px solid var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); }
+.hud-v-tc-m.is-star { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 0; color: var(--tc-star); animation: hud-tc-twinkle 2.6s ease-in-out var(--d, 0s) infinite; }
+.hud-v-tc-m.is-star svg, .hud-v-tc-ev > label.is-star svg { display: block; width: 100%; height: 100%; fill: currentColor; stroke: color-mix(in srgb, #000 35%, var(--tc-star)); stroke-width: .6; }
+.hud-v-tc-hold { position: absolute; width: 0; margin-left: -.75px; border-left: 1.5px dotted var(--c); opacity: .8; animation: hud-tc-ghost 2.4s ease-in-out infinite; }
+.hud-v-tc-hold::before { content: ''; position: absolute; top: -3.5px; left: -4.25px; width: 7px; height: 7px; border-radius: 50%; border: 1.5px dashed var(--c); box-sizing: border-box; }
+.hud-v-tc-sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 38%, color-mix(in srgb, var(--ink-hi, #fff) 12%, transparent) 50%, transparent 62%); transform: translateX(-110%); animation: hud-tc-sheen 3.4s ease-in-out infinite; }
+.hud-v-tc-guess { margin: 4px 2px 0; font-size: 10.5px; line-height: 1.35; font-style: italic; opacity: .6; }
+.hud-v-tc-axis { display: flex; justify-content: space-between; padding: 0 3px; font-size: 10px; opacity: .5; font-variant-numeric: tabular-nums; }
+.hud-v-tc-lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; margin-top: 8px; }
+.hud-v-tc-line { --v-acc: var(--c); min-width: 0; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--c) 8%, transparent); border: 1px solid color-mix(in srgb, var(--c) 26%, transparent); }
+.hud-v-tc-who { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px; font-size: 12px; line-height: 1.35; min-width: 0; }
+.hud-v-tc-who > span:not(.rel) { min-width: 0; overflow-wrap: anywhere; }
+.hud-v-tc-who .sw { flex: none; width: 14px; height: 3px; border-radius: 2px; background: var(--c); }
+.hud-v-tc-who > .rel { flex-basis: 100%; font-size: 11px; font-style: italic; opacity: .62; overflow-wrap: anywhere; }
+.hud-v-tc-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 3px 0 5px; }
+.hud-v-tc-now .hud-v-num { font-size: 22px; line-height: 1.1; color: color-mix(in srgb, var(--c) 55%, var(--ink-hi, #fff)); text-shadow: 0 0 10px color-mix(in srgb, var(--c) 40%, transparent); }
+.hud-v-tc-now .hud-v-tag { padding: 2px 7px; white-space: normal; color: color-mix(in srgb, var(--c) 50%, var(--ink-hi, #fff)); }
+.hud-v-tc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 3px 12px; margin: 0; font-size: 11.5px; }
+.hud-v-tc-stats > div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; min-width: 0; }
+.hud-v-tc-stats dt { opacity: .62; min-width: 0; }
+.hud-v-tc-stats dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.hud-v-tc-stats .is-up dd { color: color-mix(in srgb, #5fbf72 80%, currentColor); }
+.hud-v-tc-stats .is-down dd { color: color-mix(in srgb, #e07a7a 85%, currentColor); }
+.hud-v-tc-more { margin-top: 8px; }
+/* Список моментов дорисовывается при раскрытии в .hud-arc-earlier-body — там строки, а не цепочка. */
+.hud-v-tc-more > .hud-arc-earlier-body { display: block; margin-top: 2px; }
+/* На телефоне строки архива встают столбиком — у моментов значок остаётся слева. */
+.hud-v-tc .hud-arc-row.hud-v-tc-ev { flex-direction: row; align-items: flex-start; gap: 8px; }
+.hud-v-tc .hud-arc-row.hud-v-tc-ev > label { flex: 0 0 16px; opacity: 1; display: inline-grid; place-items: center; height: 15px; margin-top: 1px; color: var(--c); }
+.hud-v-tc-ev > label .hud-v-ico { width: 14px; height: 14px; }
+.hud-v-tc-ev > label.is-star { color: var(--tc-star); }
+.hud-v-tc-ev > label.is-up { color: color-mix(in srgb, #5fbf72 80%, currentColor); }
+.hud-v-tc-ev > label.is-down { color: color-mix(in srgb, #e07a7a 85%, currentColor); }
+.hud-v-tc-ev .hud-arc-path { display: block; line-height: 1.45; overflow-wrap: anywhere; }
+@keyframes hud-tc-pulse { 0% { opacity: 0; transform: scale(.6); } 15% { opacity: .9; } 100% { opacity: 0; transform: scale(2.1); } }
+@keyframes hud-tc-twinkle { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.32) rotate(36deg); } }
+@keyframes hud-tc-ghost { 0%, 100% { opacity: .8; } 50% { opacity: .3; } }
+@keyframes hud-tc-sheen { 0% { transform: translateX(-110%); } 60%, 100% { transform: translateX(110%); } }
+@keyframes hud-tc-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(1); } 45% { transform: scale(1.14); } }
+@media (prefers-reduced-motion: reduce) { .hud-v-tc *, .hud-v-tc *::before, .hud-v-tc *::after { animation: none !important; } }
+
+/* --- Флешбэки в хронологии архива (render/archive.js, story-time.js) ---
+   Дни прошлого стоят на своей дате, раньше настоящего: тёплая метка
+   «прошлое» (тон .hud-preview-tag.is-past из base.css), точки и линия дня —
+   пунктиром. «Когда-то раньше» — прошлое без даты в начале линии. */
+.hud-arc-past { flex: none; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; font-style: italic; letter-spacing: .02em; color: #ecd3ac; background: rgba(217, 178, 124, .14); border: 1px solid rgba(217, 178, 124, .4); white-space: nowrap; }
+.hud-arc-timeline.is-past .hud-arc-dot { background: transparent; border: 1.5px dashed rgba(217, 178, 124, .8); box-sizing: border-box; }
+.hud-arc-timeline.is-past::before { background: none; border-left: 1px dashed rgba(217, 178, 124, .6); }
+.hud-arc-timeline.is-past .hud-arc-when { color: color-mix(in srgb, #ecd3ac 55%, currentColor); }
+:root:is(.hud-scheme-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-arc-past { color: #7a5524; background: rgba(160, 110, 50, .12); border-color: rgba(160, 110, 50, .45); }
+:root:is(.hud-scheme-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-arc-timeline.is-past .hud-arc-when { color: color-mix(in srgb, #7a5524 60%, currentColor); }
+/* Флешбэк на кривой доверия: пунктир на своей дате, зона «прошлое» слева от
+   начала чата, полые точки. Линия настоящего соединяется через флешбэк. */
+.hud-v-tc-svg path.ln-past { fill: none; stroke-width: 1.6; stroke-dasharray: 3 3; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .85; }
+.hud-v-tc-svg path.ln-past.is-a { stroke: var(--tc-a); }
+.hud-v-tc-svg path.ln-past.is-b { stroke: var(--tc-b); }
+.hud-v-tc-svg line.sep { stroke: rgba(217, 178, 124, .55); stroke-dasharray: 2 3; }
+.hud-v-tc-m.is-past { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border: 1.5px dashed var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); box-sizing: border-box; }
+.hud-v-tc-m.is-past.is-key { border-style: solid; border-color: var(--tc-star); }
+.hud-v-tc-axis.has-past { display: grid; grid-template-columns: var(--tc-zone, 18%) 1fr auto; }
+.hud-v-tc-axis.has-past .past { color: #d9b27c; font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root:is(.hud-scheme-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-v-tc-axis.has-past .past { color: #7a5524; }

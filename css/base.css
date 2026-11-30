@@ -1718,6 +1718,22 @@
     letter-spacing: 1.5px; margin-top: 6px; font-weight: 600; 
 }
 
+/* Флешбэк (story-time.js): кнопка у даты сцены. У настоящего — только в режиме
+   правки ✎ (исправить ошибку HUD), у прошлого — всегда: «Это не флешбэк». */
+.hud-past-mark {
+    pointer-events: auto; align-self: flex-start; display: none; align-items: center; gap: .4em;
+    margin-top: 7px; padding: 3px 10px 3px 8px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(0, 0, 0, 0.3);
+    color: inherit; font: inherit; font-size: .66em; letter-spacing: .05em; line-height: 1.2; cursor: pointer;
+}
+.hud-past-mark > .hud-ico { width: 1.15em; height: 1.15em; flex: none; }
+.hud-past-mark.is-past, .hud-os-card.hud-edit-mode .hud-past-mark { display: inline-flex; }
+.hud-past-mark.is-past { border-color: rgba(217, 178, 124, 0.55); color: #ecd3ac; }
+/* Шапка флешбэка: тёплая «старая фотография» вместо даты. */
+.hud-preview-tag.is-past { color: #ecd3ac; font-style: italic; }
+.hud-os-card.hud-past-turn > .hud-os-topbar { box-shadow: inset 0 -1px 0 rgba(217, 178, 124, 0.5); }
+:root.hud-scheme-light .hud-preview-tag.is-past, :root.hud-scheme-light .hud-past-mark.is-past { color: #7a5524; }
+
 .hud-scene-weather-group { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: right; max-width: 60%; }
 .hud-weather-item, .hud-mood-item {
     border: 1px solid rgba(255, 255, 255, 0.15);

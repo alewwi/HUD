@@ -1171,8 +1171,8 @@ settings.tempoView = 'xray';
         "('🤖 Как HUD получается'": ['hud-auto-inject', 'hud-complete-check', 'hud-regen-profile', 'hud-lorebooks', 'hud-cache-stable'],
         "('🚀 Быстрый старт'": ['hud-era', 'hud-tech-level', 'hud-magic-presence', 'hud-fantasy-magic'],
         "('🤝 Помощники'": ['hud-enable-assistant', 'hud-music-enable'],
-        "('🧰 Служебное'": ['hud-mb-link', 'hud-whats-new-auto', 'hud-settings-export', 'hud-strip-chat'],
-        "('⚡ Производительность'": ['hud-card-limit', 'hud-clear-cache'] };
+        "('🧰 Служебное'": ['hud-mb-link', 'hud-whats-new-auto', 'hud-settings-export', 'hud-strip-chat', 'hud-clear-cache'],
+        "('⚡ Производительность'": ['hud-card-limit'] };
       const мимо = Object.entries(где).flatMap(([з, ids]) => ids.filter(id => !раздел(з).includes("'" + id + "'") && !раздел(з).includes('"' + id + '"')).map(id => id + ' не в ' + з));
       проверить('настройки: каждая в своём разделе', !мимо.length, мимо.join('; '));
       // Сводка хода [HUD_SUMMARY] в тексте — карточкой; нажатие — полный HUD сообщения.
@@ -1208,7 +1208,7 @@ settings.tempoView = 'xray';
       настр.iconSet = было;
       проверить('шапка: «Эмодзи везде» — прежние эмодзи, иначе рисунки', эмодзи === '🕒 🌤️ 📅 ❓ 🔄 ▼ ➕' && рисунки, эмодзи);
       const шапка = инд.slice(инд.indexOf('let subTags = [];'), инд.indexOf('<div class="hud-os-wrapper">'));
-      проверить('шапка: в разметке карточки эмодзи нет — только метки', !/[🕒🌤📅❓🔄▼]/u.test(шапка) && (шапка.match(/меткаШапки\('/g) || []).length === 6 && инд.includes("${меткаШапки('создать')} Создать HUD"));
+      проверить('шапка: в разметке карточки эмодзи нет — только метки', !/[🕒🌤📅❓🔄▼]/u.test(шапка) && (шапка.match(/меткаШапки\('/g) || []).length === 7 && инд.includes("${меткаШапки('создать')} Создать HUD"));
       проверить('значки: выбор в «Виде и языке», три варианта; в «Новом оформлении» дубля нет; разовый переход на рисунки в шапке', раздел("('✨ Вид и язык'").includes('data-key="iconSet"') && /value="emoji"[\s\S]*value="header"[\s\S]*value="svg"/.test(раздел("('✨ Вид и язык'")) && !css('customize.js').includes("в('iconSet'") && инд.includes("if (settings.iconSetHeaderMigration !== 1) {"));
       const близость = раздел("('🔞 Близость'");
       проверить('настройки: «Усиления» — не внутри подписи «Часть про близость»', !близость.includes('hud-adapt-prompt') && /🔞 Часть про близость:\s*<select id="hud-nsfw-prompt"/.test(близость));
@@ -1382,7 +1382,7 @@ settings.tempoView = 'xray';
     проверить('летопись: чаты персонажа — с файлом летописи каждого', чаты9.length === 2 && чаты9[0].летопись === 'hud-chronicle-old9.json' && чаты9[0].сообщений === 3, JSON.stringify(чаты9));
     проверить('летопись: из файла чата — HUD его ходов, под его integrity и с его подписью', из9.файл === 'hud-chronicle-old9.json' && из9.ходов === 2 && записано9 && записано9.ходы.length === 2 && указатель9 && указатель9.летописи['hud-chronicle-old9.json'].чат === 'old 9', JSON.stringify([из9, указатель9]));
     const арх = css('render/archive.js');
-    проверить('архив: пока ищутся чаты — список закрыт, «ищу чаты…» и кольцо; открыт только после загрузки', арх.includes('<select class="hud-arc-chron-sel" disabled><option value="">ищу чаты…</option></select>') && арх.includes('<i class="hud-arc-spin" aria-hidden="true"></i>ищу другие чаты персонажа и летописи…') && /const заполнитьСписок = async \(\) => \{\s*if \(!найденныеЧаты\) ищу\(/.test(арх) && /найдено других чатов[\s\S]{0,200}выборЛетописи\.disabled = false;\s*\};/.test(арх) && css('css/themes.css').includes('@keyframes hud-arc-spin'));
+    проверить('архив: пока ищутся чаты — список закрыт, «ищу чаты…» и кольцо; открыт после быстрого списка', арх.includes('<select class="hud-arc-chron-sel" disabled><option value="">ищу чаты…</option></select>') && арх.includes('<i class="hud-arc-spin" aria-hidden="true"></i>ищу другие чаты персонажа и летописи…') && /const заполнитьСписок = async \(\) => \{\s*if \(!найденныеЧаты && !быстрыеЧаты\) ищу\(/.test(арх) && /найдено других чатов[\s\S]{0,500}выборЛетописи\.disabled = false;/.test(арх) && css('css/themes.css').includes('@keyframes hud-arc-spin'));
     проверить('архив: без добавленной — «только своя», не «ничего»', арх.includes('<option value="">только своя') && !арх.includes('<option value="">ничего'));
     проверить('архив: в списке — чаты персонажа, чат читается при выборе', css('render/archive.js').includes('летописьИзЧата(') && css('render/archive.js').includes('Чаты персонажа'));
     проверить('архив: у хода вне чата — подпись «летопись», не ссылка', css('render/archive.js').includes('is-chron') && css('css/themes.css').includes('.hud-arc-ref.is-chron'));
@@ -1684,7 +1684,7 @@ settings.tempoView = 'xray';
   const вкладка = A.вкладкаСаундтрека(отчётА, '');
   проверить('архив: саундтрек — день, главы, ходы, сцена, телефон, ссылки', вкладка.includes('31.10.2024') && вкладка.includes('морозная ночь самайна') && вкладка.includes('data-mes="3"') && вкладка.includes('data-mes="7"') && вкладка.includes('радио в гольф-каре') && вкладка.includes('В телефоне у Дамиан') && вкладка.includes('open.spotify.com') && (вкладка.match(/hud-arc-st-day/g) || []).length === 1);
   проверить('архив: поиск по треку и старый отчёт без саундтрека', A.вкладкаСаундтрека(отчётА, 'says').includes('утро после') && !A.вкладкаСаундтрека(отчётА, 'says').includes('самайна') && A.вкладкаСаундтрека({}, '').includes('пересчитать'));
-  проверить('архив: вкладка «Саундтрек» в окне', css('render/archive.js').includes("data-tab=\"soundtrack\">${значок('music')}<span>Саундтрек</span>"));
+  проверить('архив: вкладка «Музыка» в окне', css('render/archive.js').includes("data-tab=\"soundtrack\">${значок('music')}<span>Музыка</span>"));
 
   // Анализатор: подряд одна подборка — одна глава; новая — новая глава.
   const H = await модуль('history-analyzer.js');

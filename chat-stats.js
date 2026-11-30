@@ -9,10 +9,10 @@
 // Текст сообщения здесь только считается, на экран не выводится, поэтому
 // разметку режем регуляркой — DOM на тысячу сообщений не нужен.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.25';
-import { hudFilled } from './utils.js?v=23.90.25';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.26';
+import { hudFilled, имяБезПриставки } from './utils.js?v=23.90.26';
 
-import { заменитьHudБлоки, hudБлоки } from './hud-block.js?v=23.90.25';
+import { заменитьHudБлоки, hudБлоки } from './hud-block.js?v=23.90.26';
 
 // Служебные вставки других расширений и размышления модели — не проза.
 const СЛУЖЕБНОЕ = /<(think|thinking|plan|comics|img|script|style|details|summary)\b[^>]*>[\s\S]*?<\/\1>/gi;
@@ -80,8 +80,21 @@ const ключМеста = (s) => String(s || '').toLowerCase().replace(/ё/g, '
 const тотЖеМесто = (a, b) => a === b || (a.length > 3 && b.length > 3 && (a.startsWith(b) || b.startsWith(a)));
 const экранRx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const медиана = (xs) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); const i = Math.floor(s.length / 2); return s.length % 2 ? s[i] : (s[i - 1] + s[i]) / 2; };
-const топ = (карта, n, минимум = 1) => [...карта.entries()].filter(([, c]) => c >= минимум)
-  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, n);
+// Первые n без сортировки всей карты: слов в длинном чате десятки тысяч, и
+// полная сортировка с localeCompare стоила ~140 мс. Держим n лучших.
+const лучше = (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]);
+const топ = (карта, n, минимум = 1) => {
+  const лучшие = [];
+  for (const пара of карта) {
+    if (пара[1] < минимум) continue;
+    if (лучшие.length === n && лучше(пара, лучшие[n - 1]) >= 0) continue;
+    let i = лучшие.length;
+    while (i > 0 && лучше(пара, лучшие[i - 1]) < 0) i--;
+    лучшие.splice(i, 0, пара);
+    if (лучшие.length > n) лучшие.pop();
+  }
+  return лучшие;
+};
 
 // --- Сколько вы ролите -------------------------------------------------------
 // Все генерации по дням отправки: реплики игрока, ответы персонажей, лишние
@@ -159,7 +172,7 @@ export function createActivity({ hudSeparate = false } = {}) {
       const ждал = источник ? Date.parse(источник.gen_finished) - Date.parse(источник.gen_started) : NaN;
       учесть(k === 0 ? 'ai' : 'swipes', когда, {
         модель: extra && typeof extra.model === 'string' ? extra.model.trim().slice(0, 80) : '',
-        герой: String(mes.name || '').trim().slice(0, 80),
+        герой: имяБезПриставки(String(mes.name || '').trim()).slice(0, 80),
         токены: Number(extra && extra.token_count) || 0,
         ждал: Number.isFinite(ждал) && ждал > 0 && ждал < 3600000 ? ждал : 0,
       });
@@ -254,7 +267,8 @@ export function createDashboard({ userName = '', hudSeparate = false } = {}) {
     const текст = чистыйТекст(mes.mes);
     if (!текст && !data) return;
     const игрок = !!mes.is_user;
-    const имя = String(mes.name || (игрок ? userName : '') || '?').trim();
+    // Без приставки карточки («THE LANTERNS  Damian») — как везде в архиве.
+    const имя = имяБезПриставки(String(mes.name || (игрок ? userName : '') || '?').trim()) || '?';
     const токены = текст.match(/[\p{L}\p{N}]+/gu) || [];
     всего++; if (игрок) отИгрока++;
     знаков += текст.length; слов += токены.length;

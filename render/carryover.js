@@ -14,26 +14,27 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.25';
-import { проставитьДень } from './msg-feed.js?v=23.90.25';
-import { normalizeJSONData } from '../schema.js?v=23.90.25';
-import { settings } from '../settings.js?v=23.90.25';
-import { статусРужья } from '../codes.js?v=23.90.25';
-import { extractHudBlock } from '../hud-block.js?v=23.90.25';
-import { развернутьHUD } from '../offload.js?v=23.90.25';
-import { namesLikelySame } from '../names.js?v=23.90.25';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.25';
-import { readParsed, writeParsed } from '../store.js?v=23.90.25';
-import { разобратьПричину, сверитьСдвиг } from '../turn-notes.js?v=23.90.25';
-import { ключСлуха } from './rumor-times.js?v=23.90.25';
-import { применитьСтупени, ступениВкл, дополнитьШаги } from './trust-stages.js?v=23.90.25';
-import { getSafeUserName, имяБезПриставки } from '../utils.js?v=23.90.25';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.25';
-import { сPhoneST } from '../phone-st-link.js?v=23.90.25';
-import { полеВкл } from '../deep-fields.js?v=23.90.25';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.25';
-import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.25';
-import { подписьПеревода } from './msg-parts.js?v=23.90.25';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.26';
+import { проставитьДень } from './msg-feed.js?v=23.90.26';
+import { normalizeJSONData } from '../schema.js?v=23.90.26';
+import { settings } from '../settings.js?v=23.90.26';
+import { статусРужья } from '../codes.js?v=23.90.26';
+import { extractHudBlock } from '../hud-block.js?v=23.90.26';
+import { развернутьHUD } from '../offload.js?v=23.90.26';
+import { namesLikelySame } from '../names.js?v=23.90.26';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.26';
+import { readParsed, writeParsed } from '../store.js?v=23.90.26';
+import { разобратьПричину, сверитьСдвиг } from '../turn-notes.js?v=23.90.26';
+import { ключСлуха } from './rumor-times.js?v=23.90.26';
+import { применитьСтупени, ступениВкл, дополнитьШаги } from './trust-stages.js?v=23.90.26';
+import { getSafeUserName, имяБезПриставки } from '../utils.js?v=23.90.26';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.26';
+import { сPhoneST } from '../phone-st-link.js?v=23.90.26';
+import { полеВкл } from '../deep-fields.js?v=23.90.26';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.26';
+import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.26';
+import { подписьПеревода } from './msg-parts.js?v=23.90.26';
+import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.26';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
@@ -639,7 +640,7 @@ export function mergeCarryOver(data, messageElement) {
 }
 // Возраст: HUD показывает то, что написала модель; расхождение с датой рождения
 // спрашивает у игрока карточка персонажа (age-check.js).
-export { возрастКДате } from '../age-check.js?v=23.90.25';
+export { возрастКДате } from '../age-check.js?v=23.90.26';
 // Переводы из переписки — сразу в кошельке (render/wallet-transfers.js), на обоих
 // телефонах: после зеркала переписка у каждого своя. Перевод «подтверждён»,
 // если модель записала такую же операцию в каком-то ходе с этим переводом:
@@ -771,6 +772,14 @@ function переносХодов(data, messageElement) {
   for (const [i, прошлый] of прошлые) {
     if (!прошлый) continue;
     былиПрошлые = true;
+    // Флешбэк и настоящее (story-time.js) — разные куски времени: телефон,
+    // письма, маршрут и таймлайн дня из одного в другой не переходят. Факты —
+    // важное и секреты — правда в обоих: это было.
+    if (!тотЖеПоток(индекс, i, chat)) {
+      const пам = прошлый.memory || {};
+      наложить(накоплено, { memory: { important: пам.important, secrets: пам.secrets } }, предел, пределСообщений, { безТелефона: true });
+      continue;
+    }
     отметитьСлухи(прошлый, i);
     const чужой = чужойТелефон(прошлый);
     const свойОсновной = чейТелефон() === 'user';
@@ -929,7 +938,9 @@ export function дополнитьКарточкиСнимка(снимок, cha
   const нужно = снимок.cs.filter(c => c && typeof c === 'object' && c.N && пустоЗначение(c.Ap));
   if (!нужно.length) return снимок;
   const ждут = new Set(нужно);
+  const последнийХод = (() => { for (let j = chat.length - 1; j >= 0; j--) if (chat[j] && !chat[j].is_user) return j; return chat.length - 1; })();
   for (let j = chat.length - 1; j >= 0 && j >= chat.length - ГЛУБИНА_КАРТОЧКИ && ждут.size; j--) {
+    if (!тотЖеПоток(последнийХод, j, chat)) continue;
     const ход = чертыХода(chat[j]);
     if (!ход) continue;
     for (const c of [...ждут]) {
@@ -1057,6 +1068,9 @@ export function вернутьЧерты(data, messageElement) {
   for (let j = Math.min(индекс, chat.length) - 1; j >= 0 && j >= индекс - ГЛУБИНА_ЧЕРТ; j--) {
     // Карточку ищем неглубоко: не нашлась — так и останется пустой.
     if (j === индекс - ГЛУБИНА_КАРТОЧКИ - 1) for (const x of нужно) for (const п of ПОЛЯ_КАРТОЧКИ) if (x.поля.includes(п) && !(п in x.найдено)) x.найдено[п] = undefined;
+    // Флешбэк и настоящее (story-time.js): внешность, одежда и история близости
+    // из другого куска времени — не про этот ход.
+    if (!тотЖеПоток(индекс, j, chat)) continue;
     const ход = чертыХода(chat[j]);
     if (!ход) continue;
     for (const x of нужно) {
@@ -1115,10 +1129,14 @@ export function сдвинутьЦикл(значение, дней) {
   return `cyd: ${((день + дней - 1) % длина) + 1}; cyl: ${длина}`;
 }
 // Последний известный цикл человека до хода «индекс»: { значение, дней }.
+// Цикл идёт только в настоящем: во флешбэке его не дописываем, а после
+// возврата считаем от последнего хода настоящего (story-time.js).
 function прежнийЦикл(chat, индекс, кто, имя, деньСейчас) {
+  if (прошлоеЛи(индекс, chat)) return null;
   for (let j = Math.min(индекс, chat.length) - 1; j >= 0 && j >= индекс - ГЛУБИНА_ЦИКЛА; j--) {
     const сообщение = chat[j];
     if (!сообщение || сообщение.is_user || !ЕСТЬ_ЦИКЛ.test(текст(сообщение.mes))) continue;
+    if (прошлоеЛи(j, chat)) continue;
     const ход = разобратьХод(сообщение);
     if (!ход) continue;
     // Сначала точное имя: «Ян» с нечётким сравнением находил цикл «Яны».
@@ -1205,11 +1223,14 @@ export function сдвигиДоверия(data, messageElement, повтор = 
     chat = ctx && Array.isArray(ctx.chat) ? ctx.chat : (Array.isArray(window.chat) ? window.chat : null);
   } catch (_) { chat = Array.isArray(window.chat) ? window.chat : null; }
   if (!chat) return data;
+  // Флешбэк (story-time.js): доверие — как написала модель, без ступеней,
+  // сдвигов и шрамов; настоящее его не видит.
+  if (прошлоеЛи(индекс, chat)) return data;
   // Ступени доверия (render/trust-stages.js): потолок открытой ступени и
   // замок игрока — до сдвигов, чтобы стрелки и шрамы считались по тому же
   // числу, что на экране. Новые пары заводит только самый свежий ход с HUD.
   let последний = true;
-  if (ступениВкл()) for (let j = индекс + 1; j < chat.length; j++) { const х = разобратьХод(chat[j]); if (х && Array.isArray(х.characters) && х.characters.length) { последний = false; break; } }
+  if (ступениВкл()) for (let j = индекс + 1; j < chat.length; j++) { if (прошлоеЛи(j, chat)) continue; const х = разобратьХод(chat[j]); if (х && Array.isArray(х.characters) && х.characters.length) { последний = false; break; } }
   const копияКарточки = о => Object.defineProperties({}, Object.getOwnPropertyDescriptors(о));
   const поСтупеням = (о, имя, путь) => {
     if (!ступениВкл() || !о || !имя || !полеВкл(settings, путь)) return о;
@@ -1229,6 +1250,7 @@ export function сдвигиДоверия(data, messageElement, повтор = 
   // Прошлые ходы с HUD, от ближнего к дальнему.
   const прошлые = [];
   for (let j = Math.min(индекс, chat.length) - 1; j >= 0 && прошлые.length < ГЛУБИНА_ДОВЕРИЯ; j--) {
+    if (прошлоеЛи(j, chat)) continue;
     const ход = разобратьХод(chat[j]);
     if (ход && Array.isArray(ход.characters) && ход.characters.length) прошлые.push({ ход, j });
   }

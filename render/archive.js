@@ -6,19 +6,20 @@
 // Отчёт приходит готовым объектом, поэтому окно одинаково рисует и свежий
 // расчёт, и поднятый из кэша.
 
-import { escapeHtml, guardTouchSwipe, имяБезПриставки } from '../utils.js?v=23.90.25';
-import { английский } from '../i18n.js?v=23.90.25';
-import { settings } from '../settings.js?v=23.90.25';
-import { задатьЕдиницы, htmlВФормате } from '../units.js?v=23.90.25';
-import { вкладкаКалендаря, вкладкаАтласа, вкладкаКартыОтношений } from './archive-maps.js?v=23.90.25';
-import { выбраннаяЛетопись, выбранныйЧат, свойФайлЛетописи, списокЛетописей, совпаденийСЧатом, выбратьЛетопись, чатыПерсонажа, летописьИзЧата } from '../chronicle-store.js?v=23.90.25';
-import { analyzeChat, getChatMessages, readCache, writeCache, parseSceneDate } from '../history-analyzer.js?v=23.90.25';
-import { ссылкиТрека } from './music.js?v=23.90.25';
-import { историяБеременностей, ВИДЫ_ПОТЕРИ, дм, журналБеременностей, осложненияБеременности, открытыеЗачатия, датаИзТекста } from './conception.js?v=23.90.25';
-import { сдвигиЧата, чистаяПричина } from '../turn-notes.js?v=23.90.25';
-import { ико } from './view-icons.js?v=23.90.25';
-import { namesLikelySame } from '../names.js?v=23.90.25';
-import { старина, стариннаяЗабота } from '../era.js?v=23.90.25';
+import { escapeHtml, guardTouchSwipe, имяБезПриставки } from '../utils.js?v=23.90.26';
+import { английский } from '../i18n.js?v=23.90.26';
+import { settings } from '../settings.js?v=23.90.26';
+import { задатьЕдиницы, htmlВФормате } from '../units.js?v=23.90.26';
+import { вкладкаКалендаря, вкладкаАтласа, вкладкаКартыОтношений } from './archive-maps.js?v=23.90.26';
+import { кривыеДоверияHTML } from './archive-trust.js?v=23.90.26';
+import { выбраннаяЛетопись, выбранныйЧат, свойФайлЛетописи, списокЛетописей, совпаденийСЧатом, выбратьЛетопись, чатыПерсонажа, чатыПерсонажаСразу, летописьИзЧата } from '../chronicle-store.js?v=23.90.26';
+import { analyzeChat, getChatMessages, readCache, writeCache, parseSceneDate } from '../history-analyzer.js?v=23.90.26';
+import { ссылкиТрека } from './music.js?v=23.90.26';
+import { историяБеременностей, ВИДЫ_ПОТЕРИ, дм, журналБеременностей, осложненияБеременности, открытыеЗачатия, датаИзТекста } from './conception.js?v=23.90.26';
+import { сдвигиЧата, чистаяПричина } from '../turn-notes.js?v=23.90.26';
+import { ико } from './view-icons.js?v=23.90.26';
+import { namesLikelySame } from '../names.js?v=23.90.26';
+import { старина, стариннаяЗабота } from '../era.js?v=23.90.26';
 
 let окноОткрыто = false;
 // Дата и время ходов открытого отчёта (history-analyzer.js → moments).
@@ -58,6 +59,26 @@ const ссылка = (at, часть = 'all') => {
 const значок = (имя) => ико(имя, 'hud-arc-ico');
 const пусто = (поиск, пустой) => `<div class="hud-arc-empty">${поиск ? 'По запросу ничего не нашлось' : пустой}</div>`;
 
+// «?» с пояснением. Раскрывается нажатием (<details>): подсказка в title на
+// телефоне не видна вовсе, а объяснять надо именно там.
+export const вопрос = (текст, подпись = '') => `<details class="hud-arc-q"><summary aria-label="Что это?" title="Что это?"><i aria-hidden="true">?</i>${подпись ? `<span>${escapeHtml(подпись)}</span>` : ''}</summary><div class="hud-arc-q-body">${escapeHtml(текст)}</div></details>`;
+// Что показывает вкладка и откуда это берётся — сверху каждой вкладки.
+const ПОЯСНЕНИЯ_ВКЛАДОК = {
+  secrets: 'Тайны из HUD: что скрывают герои, кто уже знает и кто ещё нет. Секрет показан таким, каким он записан в последний раз; «Кто и когда узнал» — по ходам. «#12» — номер сообщения в чате: нажмите, и чат прокрутится к нему.',
+  guns: '«Ружьё» — деталь сюжета, которая должна когда-нибудь сыграть, как ружьё на стене у Чехова. «Висит» — только появилось, «назревает» — к нему подводят, «выстрелило» — случилось. Модель пересказывает одну нить разными словами — похожие формулировки архив склеивает в одну.',
+  relations: 'Как герои относятся друг к другу по HUD и как это менялось. Сверху — доверие главных пар по ходам, ниже — карточка каждого героя: к кому и как он относится. Последние перемены видны сразу, ранние — по «раньше».',
+  reputation: 'Как к героям относятся группы — семьи, компании, город. Число от −100 до +100: откуда началось, куда пришло и за что менялось.',
+  timeline: 'Дни сюжета по датам из HUD и места, где шла сцена. Сверху — последний день, внутри дня — последнее событие.',
+  moodcal: 'Настроение героев: сверху — по дням сюжета, цвет клетки — настроение, которое за день преобладало. Ниже — каждая смена настроения по ходам.',
+  atlas: 'Места, где бывали герои: сколько раз туда приходили, кто бывал чаще, кто где живёт и у кого ночевал.',
+  heat: 'Кто с кем проводил время. Число в клетке — сколько ходов двое были в одном месте. Ниже — пары, у которых падает доверие, и те, кто давно не виделся.',
+  pregnancies: 'Беременности по HUD ходов: срок, кто отец, кто знает, как проходит. Роды и потери — по отметкам в чате.',
+  soundtrack: 'Музыка, которую HUD подбирал к сценам («Музыка сцены» в настройках), по главам сюжета.',
+  stats: 'Итоги выбранных сообщений по HUD: сколько ходов прочитано, сколько людей, мест, секретов. «HUD не прочитался» — блок, который не удалось разобрать: обычно ответ оборвался посередине HUD.',
+  dash: 'Цифры про сам чат, а не про сюжет: сколько и когда вы играете, длина ответов, свайпы, повторы. Галочками сверху выбирается, какие карточки показывать.',
+};
+const пояснениеВкладки = (вкладка) => (ПОЯСНЕНИЯ_ВКЛАДОК[вкладка] ? `<div class="hud-arc-help">${вопрос(ПОЯСНЕНИЯ_ВКЛАДОК[вкладка], 'Что здесь')}</div>` : '');
+
 // Длинные вкладки: сверху новые, сначала порция, остальное — по кнопке.
 // Сколько показано и какой фильтр выбран — по вкладкам. Новый отчёт
 // сбрасывает показанное, выбранный фильтр остаётся.
@@ -70,10 +91,12 @@ export const показатьЕщё = (вкладка, все = false) => { по
 export const свернуть = (вкладка) => { delete показано[вкладка]; };
 const фильтр = (вкладка) => фильтры[вкладка] || 'all';
 // Кнопки фильтра с числами; пустые не показываем, кроме выбранной. Одна
-// непустая кроме «Все» — фильтровать нечего, ряд не нужен.
+// непустая кроме «Все» — фильтровать нечего, ряд не нужен. Кнопка с тем же
+// числом, что «Все» («Менялись 76» при «Все 76»), ничего не отбирает — её тоже нет.
 function фильтрыHTML(вкладка, варианты) {
   const выбран = фильтр(вкладка);
-  const видимые = варианты.filter(([id, , n]) => id === 'all' || n || id === выбран);
+  const всего = (варианты.find(([id]) => id === 'all') || [])[2];
+  const видимые = варианты.filter(([id, , n]) => id === 'all' || id === выбран || (n && n !== всего));
   if (видимые.length < 3 && выбран === 'all') return '';
   return `<div class="hud-arc-filter" role="group">${видимые.map(([id, подпись, n]) =>
     `<button type="button" class="${выбран === id ? 'is-on' : ''}" aria-pressed="${выбран === id}" data-arc-filter="${вкладка}:${id}"><span>${подпись}</span><i class="hud-arc-count">${n}</i></button>`).join('')}</div>`;
@@ -105,6 +128,8 @@ export function ещёHTML(строки, подпись = 'Ещё') {
 // найденное может быть в начале.
 let отложенное = new Map();
 const сброситьОтложенное = () => { отложенное = new Map(); };
+// Свой ленивый кусок (render/archive-trust.js, «Моменты» пары): id для data-arc-lazy.
+const отложитьHTML = (html) => { const id = String(отложенное.size + 1); отложенное.set(id, html); return id; };
 function путьHTML(шаги, сразу, поиск) {
   if (поиск || шаги.length <= сразу + 1) return шаги.join('<i>→</i>');
   const ранние = шаги.slice(0, -сразу);
@@ -267,12 +292,14 @@ export function вкладкаОтношений(отчёт, поиск) {
       ${ещёHTML(лишние.map(строка))}
     </div>` });
   }
-  if (!карточки.length) return поиск ? пусто(true, '') : '<div class="hud-arc-empty">В этом отрезке отношения не менялись</div>';
-  const ряд = фильтрыHTML('relations', [['all', 'Все', карточки.length], ['changed', 'Менялись', карточки.filter(к => к.менялись).length], ['trust', 'Доверие', карточки.filter(к => к.вид === 'trust').length]]);
+  // Кривые доверия основных пар (render/archive-trust.js) — сверху, кроме «Менялись».
   const ф = фильтр('relations');
+  const кривые = ф === 'changed' ? '' : кривыеДоверияHTML(отчёт, поиск, ссылка, ещёHTML, отложитьHTML);
+  if (!карточки.length) return кривые || (поиск ? пусто(true, '') : '<div class="hud-arc-empty">В этом отрезке отношения не менялись</div>');
+  const ряд = фильтрыHTML('relations', [['all', 'Все', карточки.length], ['changed', 'Менялись', карточки.filter(к => к.менялись).length], ['trust', 'Доверие', карточки.filter(к => к.вид === 'trust').length]]);
   const список = карточки.filter(к => ф === 'all' || (ф === 'trust' ? к.вид === 'trust' : к.менялись));
-  if (!список.length) return ряд + пусто(true, '');
-  return ряд + порцией('relations', список.sort(новыеСверху).map(к => к.html));
+  if (!список.length) return ряд + кривые + пусто(true, '');
+  return ряд + кривые + порцией('relations', список.sort(новыеСверху).map(к => к.html));
 }
 
 // Репутация фракций (history-analyzer.js → reputation): вся история числа
@@ -449,43 +476,81 @@ export function вкладкаХронологии(отчёт, поиск) {
   моменты = (отчёт && отчёт.moments) || {};
   // Даты и локации — один поток событий: так видно, что переезд случился
   // в тот же вечер, а не «когда-то между». Потери — там же, у своего хода.
+  // Флешбэк (story-time.js → history-analyzer.js): даты и места прошлого
+  // помечены past и стоят на своей дате, раньше настоящего, а не там, где
+  // их написали в чате.
+  const прошлое = (x) => (x && x.past ? { past: 1, t: x.t ?? null, someday: x.someday ? 1 : 0, label: x.label || '', stream: x.stream || 1 } : {});
   const все = [
-    ...отчёт.dates.map(d => ({ at: d.at, kind: 'date', text: d.date + (d.time ? `, ${String(d.time).split(/\s*\|\s*/).filter(Boolean).join(' · ')}` : '') })),
-    ...отчёт.locations.map(l => ({ at: l.at, kind: 'place', text: l.place })),
+    ...отчёт.dates.map(d => ({ at: d.at, kind: 'date', raw: d.date, text: d.date + (d.time ? `, ${String(d.time).split(/\s*\|\s*/).filter(Boolean).join(' · ')}` : ''), ...прошлое(d) })),
+    ...отчёт.locations.map(l => ({ at: l.at, kind: 'place', text: l.place, ...прошлое(l) })),
     ...историяБеременностей().filter(з => Number.isInteger(з.сообщение)).map(з => ({ at: з.сообщение, kind: 'life', значок: з.вид === 'birth' ? 'star' : 'heartbreak', text: `${названиеИсхода(з)} · ${имяМатери(з.кто)}` })),
     // Начало каждой беременности — у первого хода, где HUD её записал.
     ...(Array.isArray(отчёт.pregnancies) ? отчёт.pregnancies : []).map(э => ({ at: э.from, kind: 'life', значок: 'hearts', text: `Беременность · ${имяБезПриставки(э.name)}${Number.isFinite(э.weekFrom) ? ` · ${э.weekFrom}-я неделя` : ''}` })),
-  ].sort((a, b) => a.at - b.at || (a.kind === 'date' ? -1 : 1));
+  // Один ход: дата раньше места и исходов; равные — в порядке записи
+  // (сортировка устойчивая; прежнее «date ? -1 : 1» путало ходы летописи с одним номером).
+  ].sort((a, b) => a.at - b.at || (a.kind === 'date' ? 0 : 1) - (b.kind === 'date' ? 0 : 1));
   const найдены = все.filter(e => !поиск || e.text.toLowerCase().includes(поиск));
   if (!найдены.length) return пусто(поиск, 'В этом отрезке сцена не менялась');
 
   const дней = отчёт.stats.storyDays;
-  const шапка = `<div class="hud-arc-note">${дней === null
+  const годы = Array.isArray(отчёт.stats.flashbackYears) ? отчёт.stats.flashbackYears : [];
+  const толькоПрошлое = дней === null && !!отчёт.stats.flashbacks && !отчёт.dates.some(d => !d.past);
+  const флешбэки = толькоПрошлое ? '' : годы.length ? ` <span>Плюс флешбэки: ${годы.join(', ')}.</span>` : отчёт.stats.flashbacks ? ' <span>Плюс флешбэки без даты.</span>' : '';
+  const шапка = `<div class="hud-arc-note">${толькоПрошлое ? 'В этом отрезке только флешбэки — у настоящего дат нет.' : дней === null
     ? 'Длительность сюжета посчитать не вышло: даты в HUD записаны в свободной форме.'
-    : `В сюжете прошло <b>${дней}</b> ${склон(дней, 'день', 'дня', 'дней')} — по датам из HUD.`}</div>`;
+    : `В сюжете прошло <b>${дней}</b> ${склон(дней, 'день', 'дня', 'дней')} — по датам из HUD.`}${флешбэки}</div>`;
   const сколько = (вид) => найдены.filter(e => e.kind === вид).length;
   const ряд = фильтрыHTML('timeline', [['all', 'Все', найдены.length], ['date', 'Даты', сколько('date')], ['place', 'Места', сколько('place')], ['life', 'Беременности', сколько('life')]]);
   const ф = фильтр('timeline');
 
   // Дни: дата сцены — заголовок, места и исходы — под ней. Сверху — последний
   // день, внутри дня — последнее событие первым. Заголовок дня остаётся и при
-  // фильтре по местам: без него не понять, когда это было.
+  // фильтре по местам: без него не понять, когда это было. Настоящее и каждый
+  // флешбэк — своими днями: вернулись из прошлого в тот же вечер — тот же день.
   const дни = [];
+  const последний = new Map(); // поток → его последний день
   for (const e of все) {
-    if (e.kind === 'date' || !дни.length) дни.push({ дата: e.kind === 'date' ? e : null, события: [] });
-    if (e.kind !== 'date') дни[дни.length - 1].события.push(e);
+    const поток = e.past ? 'f' + e.stream : 'n';
+    let д = последний.get(поток);
+    if (e.kind === 'date' || !д) {
+      // Вернулись к той же дате (настоящее после флешбэка) — тот же день.
+      if (e.kind === 'date' && д && д.дата && д.дата.raw === e.raw) { последний.set(поток, д); continue; }
+      д = { дата: e.kind === 'date' ? e : null, события: [], past: !!e.past, someday: !!e.someday, t: e.past ? e.t : (e.kind === 'date' ? parseSceneDate(e.raw) : null), label: e.label || '' };
+      дни.push(д);
+      последний.set(поток, д);
+    }
+    if (e.kind !== 'date') д.события.push(e);
+  }
+  // Линия по времени сюжета (от старого к новому): настоящее — в порядке чата;
+  // дни прошлого — перед первым днём настоящего, что позже их даты; прошлое
+  // без даты — «Когда-то раньше» в самом начале линии.
+  const линия = дни.filter(д => !д.past);
+  const когдаТо = дни.filter(д => д.past && (д.someday || !Number.isFinite(д.t)));
+  const датированные = дни.filter(д => д.past && !д.someday && Number.isFinite(д.t)).sort((а, б) => а.t - б.t);
+  for (const д of датированные) {
+    let куда = линия.findIndex(x => !x.past && Number.isFinite(x.t) && x.t > д.t);
+    if (куда < 0) куда = линия.some(x => !x.past && Number.isFinite(x.t)) ? линия.length : 0;
+    // Среди уже вставленного прошлого — по дате.
+    while (куда > 0 && линия[куда - 1].past && Number.isFinite(линия[куда - 1].t) && линия[куда - 1].t > д.t) куда--;
+    линия.splice(куда, 0, д);
   }
   const подходит = (e) => (!поиск || e.text.toLowerCase().includes(поиск)) && (ф === 'all' || e.kind === ф);
-  const ИКОНКИ_СОБЫТИЙ = { date: 'calendar', place: 'pin', life: 'heartbreak' };
-  const строкаДаты = (e) => `<div class="hud-arc-event is-date"><span class="hud-arc-dot"></span><span class="hud-arc-when">${значок('calendar')}<b>${escapeHtml(e.text)}</b></span>${ссылка(e.at, 'none')}</div>`;
+  const ИКОНКИ_СОБЫТИЙ = { date: 'calendar', when: 'calendar', place: 'pin', life: 'heartbreak' };
+  // «прошлое» у даты; у «пять лет назад» — сама подпись.
+  const меткаПрошлого = (д) => `<span class="hud-arc-past">${escapeHtml(/назад|ago/i.test(д.label) ? д.label : 'прошлое')}</span>`;
+  const строкаДаты = (e, д) => `<div class="hud-arc-event is-date"><span class="hud-arc-dot"></span><span class="hud-arc-when">${значок('calendar')}<b>${escapeHtml(e.text)}</b>${д.past ? меткаПрошлого(д) : ''}</span>${ссылка(e.at, 'none')}</div>`;
   const строка = (e) => `<div class="hud-arc-event is-${e.kind}"><span class="hud-arc-dot"></span><span class="hud-arc-when">${значок(e.значок || ИКОНКИ_СОБЫТИЙ[e.kind])}${escapeHtml(e.text)}</span>${ссылка(e.at, 'time')}</div>`;
-  const блоки = [];
-  for (const д of дни.reverse()) {
+  const деньHTML = (д) => {
     const события = д.события.filter(подходит).reverse();
     const датаПодходит = д.дата && подходит(д.дата);
-    if (!события.length && !датаПодходит) continue;
-    блоки.push('<div class="hud-arc-timeline">' + (д.дата ? строкаДаты(д.дата) : '') + события.map(строка).join('') + '</div>');
-  }
+    if (!события.length && !датаПодходит) return '';
+    return `<div class="hud-arc-timeline${д.past ? ' is-past' : ''}">` + (д.дата ? строкаДаты(д.дата, д) : '') + события.map(строка).join('') + '</div>';
+  };
+  const блоки = линия.slice().reverse().map(деньHTML).filter(Boolean);
+  // «Когда-то раньше» — внизу (сверху новое): начало линии сюжета.
+  // Сверху новое — как у остальных дней.
+  const раньше = когдаТо.slice().reverse().flatMap(д => [...д.события.filter(подходит).reverse().map(строка), ...(д.дата && подходит(д.дата) ? [строка({ ...д.дата, kind: 'when' })] : [])]);
+  if (раньше.length) блоки.push(`<div class="hud-arc-timeline is-past is-someday"><div class="hud-arc-event is-date"><span class="hud-arc-dot"></span><span class="hud-arc-when">${значок('hourglass')}<b>Когда-то раньше</b><span class="hud-arc-past">прошлое без даты</span></span></div>${раньше.join('')}</div>`);
   if (!блоки.length) return шапка + ряд + пусто(true, '');
   return шапка + ряд + порцией('timeline', блоки);
 }
@@ -540,19 +605,21 @@ export function вкладкаСтатистики(отчёт) {
     плитка(s.totalMessages, 'сообщений в отрезке'),
     // Из летописи — HUD, вычищенные из сообщений (chronicle.js).
     плитка(s.withHud, 'из них с HUD', доля + '% отрезка' + (s.fromChronicle ? ', ' + s.fromChronicle + ' — из летописи' : '') + (s.chronicleOnly ? ', ещё ' + s.chronicleOnly + ' — из летописи, которых в чате нет' : '')),
-    плитка(s.brokenHud, 'битых блоков', s.brokenHud ? 'разобрать не удалось' : 'все разобрались'),
+    плитка(s.brokenHud, 'HUD не прочитались', s.brokenHud ? 'обычно ответ оборвался' : 'все прочитались'),
     плитка(s.uniqueCharacters, 'персонажей'),
     плитка(s.storyDays === null ? '—' : s.storyDays, 'дней в сюжете', s.storyDays === null ? 'даты не разобрались' : (s.datesFromTags ? 'часть дат — из тега <time>' : '')),
-    плитка(s.uniqueLocations, 'локаций', s.locationChanges + ' переходов'),
+    плитка(s.uniqueLocations, 'мест', s.locationChanges + ' переходов между ними'),
     плитка(s.moodChanges, 'смен настроения'),
     плитка(s.secretsTotal, 'секретов', s.secretsRevealedToSomeone + ' хоть кому-то известны'),
-    плитка(s.relationPairs, 'пар в отношениях'),
-    плитка(s.gunsTotal ?? '—', 'ружей Чехова', s.gunsTotal ? `${s.gunsFired} выстрелило` : ''),
+    плитка(s.relationPairs, 'связей между героями', 'кто к кому как относится'),
+    плитка(s.gunsTotal ?? '—', 'ружей', s.gunsTotal ? `${s.gunsFired} выстрелило` : ''),
   ].join('');
 
+  // Погода по видам (history-analyzer.js); пример формулировки — в подсказке.
+  // Старый отчёт хранил сами фразы — их видно как есть.
   const погода = s.weather.length
-    ? `<div class="hud-arc-card"><div class="hud-arc-card-head"><i class="hud-arc-medal">${значок('cloud')}</i><b>Погода</b></div>
-        <div class="hud-arc-row"><div>${s.weather.map(w => `<span class="hud-arc-who">${escapeHtml(w.kind)} <small>×${w.times}</small></span>`).join('')}</div></div></div>`
+    ? `<div class="hud-arc-card"><div class="hud-arc-card-head"><i class="hud-arc-medal">${значок('cloud')}</i><b>Погода</b><small class="hud-arc-head-note">сколько ходов</small></div>
+        <div class="hud-arc-row"><div>${s.weather.map(w => `<span class="hud-arc-who"${w.example ? ` title="${escapeHtml('например: ' + w.example)}"` : ''}>${escapeHtml(w.kind)} <small>×${w.times}</small></span>`).join('')}</div></div></div>`
     : '';
 
   const люди = s.characters.length
@@ -560,17 +627,24 @@ export function вкладкаСтатистики(отчёт) {
         <div class="hud-arc-row"><div>${s.characters.map(n => `<span class="hud-arc-who">${escapeHtml(n)}</span>`).join('')}</div></div></div>`
     : '';
 
-  // Настроение: последние смены, ранние — по «раньше»; люди сверх восьми — под «Ещё».
-  сброситьОтложенное();
-  const строкаНастроения = (m) => `<div class="hud-arc-row"><label>${escapeHtml(m.name)}</label>
-          <div class="hud-arc-path">${путьHTML(m.changes.map(c => `<span class="hud-arc-status">${escapeHtml(c.mood)} ${ссылка(c.at)}</span>`), 6, '')}</div></div>`;
-  const настроения = отчёт.moods.length
-    ? `<div class="hud-arc-card"><div class="hud-arc-card-head"><i class="hud-arc-medal">${значок('wave')}</i><b>Настроение по персонажам</b></div>
-        ${отчёт.moods.slice(0, 8).map(строкаНастроения).join('')}${ещёHTML(отчёт.moods.slice(8).map(строкаНастроения))}
-      </div>`
-    : '';
+  // «Сколько вы ролите» — во вкладке «Чат», смены настроения — во вкладке
+  // «Настроение»: здесь были одни и те же вещи в двух местах.
+  return `<div class="hud-arc-tiles">${плитки}</div>${люди}${погода}`;
+}
 
-  return `<div class="hud-arc-tiles">${плитки}</div>${карточкаГенераций(отчёт)}${люди}${настроения}${погода}`;
+// Смены настроения по ходам — во вкладке «Настроение», под календарём.
+// Последние смены видны, ранние — по «раньше»; люди сверх восьми — под «Ещё».
+export function сменыНастроенияHTML(отчёт, поиск = '') {
+  моменты = (отчёт && отчёт.moments) || {};
+  сброситьОтложенное();
+  const люди = ((отчёт && отчёт.moods) || []).filter(m => !поиск
+    || [m.name, ...m.changes.map(c => c.mood)].join(' ').toLowerCase().includes(поиск));
+  if (!люди.length) return '';
+  const строкаНастроения = (m) => `<div class="hud-arc-row"><label>${escapeHtml(m.name)}</label>
+          <div class="hud-arc-path">${путьHTML(m.changes.map(c => `<span class="hud-arc-status">${escapeHtml(c.mood)} ${ссылка(c.at)}</span>`), 6, поиск)}</div></div>`;
+  return `<div class="hud-arc-card"><div class="hud-arc-card-head"><i class="hud-arc-medal">${значок('wave')}</i><b>Смены настроения</b><small class="hud-arc-head-note">по ходам</small></div>
+        ${люди.slice(0, 8).map(строкаНастроения).join('')}${ещёHTML(люди.slice(8).map(строкаНастроения))}
+      </div>`;
 }
 
 // Сколько вы ролите: генерации в день — сначала сообщения игрока и персонажей,
@@ -583,7 +657,8 @@ function деньКоротко(ключ) {
   return isNaN(дата) ? ключ : дата.toLocaleDateString(английский() ? 'en-US' : 'ru-RU', { day: 'numeric', month: 'short' });
 }
 const часМинуты = (t) => { const d = new Date(t); return isNaN(d) ? '—' : String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
-export function карточкаГенераций(отчёт) {
+// внутри — тело для карточки вкладки «Чат» (заголовок рисует она сама).
+export function карточкаГенераций(отчёт, внутри = false) {
   const а = отчёт && отчёт.dashboard && отчёт.dashboard.activity;
   if (!а) return '';
   const т = а.totals, вд = а.perDay;
@@ -635,28 +710,32 @@ export function карточкаГенераций(отчёт) {
     сHUD && а.hudApprox ? (а.hudSeparate ? 'HUD отдельно у старых ходов посчитан примерно: по сохранённым версиям HUD и включённому «HUD отдельным запросом».' : 'HUD отдельно у старых ходов посчитан примерно: по сохранённым версиям HUD.') : '',
     'Приветствие карточки и его альтернативы не считаются.',
   ].filter(Boolean).map(x => `<span>${escapeHtml(x)}</span>`).join(' ');
-  return `<div class="hud-arc-card hud-gens"><div class="hud-arc-card-head"><i class="hud-arc-medal">${значок('chart')}</i><b>Сколько вы ролите</b></div>`
-    + `<div class="hud-arc-tiles${сHUD ? ' has-hud' : ''}">${плитки}</div>`
+  const тело = `<div class="hud-arc-tiles${сHUD ? ' has-hud' : ''}">${плитки}</div>`
     + серии
     + (дни ? `<div class="hud-dash-sub">По дням <small>— нажмите на день, чтобы раскрыть</small></div><div class="hud-gens-days">${дни}</div>${легенда}` : '')
-    + `<div class="hud-dash-foot">${пояснения}</div></div>`;
+    + `<div class="hud-dash-foot">${пояснения}</div>`;
+  return внутри ? `<div class="hud-gens">${тело}</div>`
+    : `<div class="hud-arc-card hud-gens"><div class="hud-arc-card-head"><i class="hud-arc-medal">${значок('chart')}</i><b>Сколько вы ролите</b></div>${тело}</div>`;
 }
 
 // --- Дашборд ------------------------------------------------------------------
 // Виджеты выбираются галочками; выбор живёт в localStorage и одинаков для всех
 // чатов. Цвета — по одному на смысл: серия одна — цвет один.
 
+// «Сколько вы ролите» — первой: сколько и когда вы играете (раньше жила во
+// вкладке «Статистика», рядом с итогами сюжета, и спорила с «Чатом в целом»).
 const ВИДЖЕТЫ = [
-  ['health', '🩺', 'Здоровье чата'],
+  ['activity', '📅', 'Сколько вы ролите'],
+  ['health', '🩺', 'Чат в целом'],
   ['speakers', '🗣', 'Кто чаще говорит'],
-  ['heatmap', '🕰', 'Активность по времени сцены'],
-  ['words', '🔤', 'Топ-10 слов и фраз'],
+  ['heatmap', '🕰', 'Во сколько идёт действие'],
+  ['words', '🔤', 'Частые слова и фразы'],
   ['length', '📏', 'Длина ответов модели'],
-  ['engagement', '🔁', 'Вовлечённость'],
-  ['boring', '🥱', 'Скучные зоны'],
-  ['scenes', '🎬', 'Ритм сцен'],
+  ['engagement', '🔁', 'Свайпы'],
+  ['boring', '🥱', 'Повторы'],
+  ['scenes', '🎬', 'Сцены'],
   ['dialogue', '💬', 'Диалог и описание'],
-  ['nsfw', '🔞', 'Частота NSFW-сцен'],
+  ['nsfw', '🔞', 'Близость (NSFW)'],
   ['mentions', '🕸', 'Кто кого упоминает'],
 ];
 const КЛЮЧ_ВИДЖЕТОВ = 'hud_archive_widgets';
@@ -685,14 +764,16 @@ const склон = (n, one, few, many) => { const a = Math.abs(n) % 100, b = a %
 const ШКАЛА = ['#184f95', '#1c5cab', '#256abf', '#2a78d6', '#3987e5', '#5598e7', '#86b6ef'];
 
 const РИСУНКИ = {
+  activity(д, отчёт) { return карточкаГенераций(отчёт, true); },
   health(д) {
     const h = д.health;
     return `<div class="hud-arc-tiles">`
       + плитка(число(h.messages), 'сообщений', `вы ${число(h.user)} · модель ${число(h.ai)}`)
       + плитка(число(h.avgChars), 'знаков в среднем', `≈ ${число(h.avgWords)} слов`)
-      + плитка(h.perDay === null ? '—' : число(h.perDay), 'сообщений в день', h.days ? `за ${число(h.days)} ${склон(h.days, 'день', 'дня', 'дней')}` : 'нет дат отправки')
-      + плитка(h.medianGapMin === null ? '—' : число(h.medianGapMin) + ' мин', 'обычная пауза', 'медиана между сообщениями')
-      + плитка(число(h.sessions), склон(h.sessions, 'сессия', 'сессии', 'сессий'), 'перерыв больше двух часов — новая')
+      // «Сообщений в день» — в «Сколько вы ролите»: здесь было второе число
+      // в день, посчитанное иначе (по календарю, а не по дням игры).
+      + плитка(h.medianGapMin === null ? '—' : число(h.medianGapMin) + ' мин', 'обычная пауза', 'между сообщениями: половина пауз короче')
+      + плитка(число(h.sessions), склон(h.sessions, 'заход', 'захода', 'заходов'), 'перерыв больше двух часов — новый заход')
       + `</div>`;
   },
   speakers(д) {
@@ -763,7 +844,7 @@ const РИСУНКИ = {
       ? `<div class="hud-dash-bars">${b.zones.map(z => полоса(`${ссылка(z.prev)} → ${ссылка(z.at)}${z.phrase ? ` <em>«${escapeHtml(z.phrase)}…»</em>` : ''}`, z.similarity, z.similarity + '%', `Совпадает ${z.similarity}% троек слов с прошлым ответом`)).join('')}</div>`
       : '<div class="hud-arc-empty">Заметных повторов нет</div>';
     return `<div class="hud-arc-tiles">${плитка(b.avgSimilarity + '%', 'среднее совпадение', 'соседних ответов модели')}</div>${зоны}`
-      + `<div class="hud-dash-foot">Считаются общие тройки слов у соседних ответов модели. От 12% — зона повтора.</div>`;
+      + `<div class="hud-dash-foot">Сравниваются соседние ответы модели: сколько в них одинаковых сочетаний из трёх слов подряд. От 12% — уже повтор.</div>`;
   },
   scenes(д) {
     const s = д.scenes;
@@ -806,17 +887,17 @@ const РИСУНКИ = {
 
 export function buildDashboardHTML(отчёт) {
   const д = отчёт && отчёт.dashboard;
-  if (!д) return '<div class="hud-arc-empty">Этот отчёт посчитан до появления дашборда — нажмите «пересчитать».</div>';
+  if (!д) return '<div class="hud-arc-empty">Этот отчёт посчитан до появления этой вкладки — нажмите «пересчитать».</div>';
   const выбор = выборВиджетов();
   const включён = (id) => выбор[id] !== false;
-  const галочки = `<div class="hud-dash-pick" role="group" aria-label="Какие виджеты показывать">${ВИДЖЕТЫ.map(([id, значок, имя]) =>
+  const галочки = `<div class="hud-dash-pick" role="group" aria-label="Какие карточки показывать">${ВИДЖЕТЫ.map(([id, значок, имя]) =>
     `<label class="hud-dash-chip${включён(id) ? ' is-on' : ''}"><input type="checkbox" data-widget="${id}"${включён(id) ? ' checked' : ''}> ${значок} ${escapeHtml(имя)}</label>`).join('')}</div>`;
   const карточки = ВИДЖЕТЫ.filter(([id]) => включён(id)).map(([id, значок, имя]) => {
     let тело = '';
-    try { тело = РИСУНКИ[id](д); } catch (e) { console.warn('[TavernOS HUD] Дашборд: виджет не собрался', id, e); тело = ''; }
+    try { тело = РИСУНКИ[id](д, отчёт); } catch (e) { console.warn('[TavernOS HUD] Дашборд: виджет не собрался', id, e); тело = ''; }
     return тело ? `<section class="hud-arc-card hud-dash-card" data-widget="${id}"><div class="hud-arc-card-head">${значок} <b>${escapeHtml(имя)}</b></div>${тело}</section>` : '';
   }).join('');
-  return галочки + `<div class="hud-dash-grid">${карточки || '<div class="hud-arc-empty">Нечего показать: отметьте виджеты выше.</div>'}</div>`;
+  return галочки + `<div class="hud-dash-grid">${карточки || '<div class="hud-arc-empty">Нечего показать: отметьте карточки выше.</div>'}</div>`;
 }
 
 // --- Окно --------------------------------------------------------------------
@@ -843,6 +924,7 @@ export function openArchiveDialog() {
           <label>${английский() ? 'from' : 'с'} <input type="number" class="hud-arc-from" min="0" max="${последний}" value="${начало}"></label>
           <label>по <input type="number" class="hud-arc-to" min="0" max="${последний}" value="${последний}"></label>
           <span class="hud-arc-total">всего ${chat.length} сообщ.</span>
+          ${вопрос('«с» и «по» — номера сообщений в чате, те же, что у сообщений в Таверне. Архив прочитает HUD в этих сообщениях и соберёт из них отчёт. Готовый отчёт запоминается: пока в чате ничего не поменялось, он откроется сразу.')}
         </div>
         <div class="hud-arc-sliders">
           <input type="range" class="hud-arc-slide-from" min="0" max="${последний}" value="${начало}">
@@ -855,8 +937,9 @@ export function openArchiveDialog() {
           <button type="button" class="hud-arc-run">Анализировать</button>
         </div>
         <div class="hud-arc-progress" hidden><div class="hud-arc-bar"></div><span></span></div>
-        <div class="hud-arc-chron" title="Летопись — выжимки HUD, которые архив берёт, когда HUD вычищен из сообщений. Своя ведётся по копии чата всегда. Если HUD узнал чат не так или старые HUD остались в другом чате — выберите тот чат (или его летопись): HUD прочитает его файл, его ходы закроют пропуски своей, а ходы, которых здесь нет, архив добавит без дублей. Сам выбранный чат не меняется.">
+        <div class="hud-arc-chron">
           <label>Летопись: своя + <select class="hud-arc-chron-sel" disabled><option value="">ищу чаты…</option></select></label>
+          ${вопрос('Летопись — копия HUD каждого хода в отдельном файле. Она выручает, когда HUD уже убран из сообщений: архив возьмёт его оттуда. Своя летопись ведётся сама. Если старые ходы этой истории остались в другом чате — копии, ветке, старом файле, — выберите его здесь: архив прочитает его HUD и добавит недостающие ходы без повторов. Сам тот чат не меняется.')}
           <small class="hud-arc-chron-info" aria-live="polite"><i class="hud-arc-spin" aria-hidden="true"></i>ищу другие чаты персонажа и летописи…</small>
         </div>
       </div>
@@ -867,12 +950,12 @@ export function openArchiveDialog() {
         <button type="button" data-tab="reputation">${значок('shield')}<span>Репутация</span></button>
         <button type="button" data-tab="timeline">${значок('calendar')}<span>Хронология</span></button>
         <button type="button" data-tab="moodcal">${значок('sun')}<span>Настроение</span></button>
-        <button type="button" data-tab="atlas">${значок('pin')}<span>Атлас мест</span></button>
-        <button type="button" data-tab="heat">${значок('chain')}<span>Карта отношений</span></button>
+        <button type="button" data-tab="atlas">${значок('pin')}<span>Места</span></button>
+        <button type="button" data-tab="heat">${значок('chain')}<span>Кто с кем</span></button>
         <button type="button" data-tab="pregnancies">${значок('hearts')}<span>Беременности</span></button>
-        <button type="button" data-tab="soundtrack">${значок('music')}<span>Саундтрек</span></button>
+        <button type="button" data-tab="soundtrack">${значок('music')}<span>Музыка</span></button>
         <button type="button" data-tab="stats">${значок('chart')}<span>Статистика</span></button>
-        <button type="button" data-tab="dash">${значок('frame')}<span>Дашборд</span></button>
+        <button type="button" data-tab="dash">${значок('frame')}<span>Чат</span></button>
         <input type="search" class="hud-arc-search" placeholder="Поиск по отчёту…">
       </div>
       <div class="hud-modal-body hud-arc-body"><div class="hud-arc-empty">Выберите диапазон и нажмите «Анализировать».</div></div>
@@ -954,19 +1037,19 @@ export function openArchiveDialog() {
       n.hidden = !числа[b.dataset.tab];
     });
     задатьЕдиницы(settings);
-    тело.innerHTML = htmlВФормате(
+    тело.innerHTML = htmlВФормате(пояснениеВкладки(активная) + (
       активная === 'secrets' ? вкладкаСекретов(отчёт, поиск)
       : активная === 'guns' ? вкладкаРужей(отчёт, поиск)
       : активная === 'relations' ? вкладкаОтношений(отчёт, поиск)
       : активная === 'reputation' ? вкладкаРепутации(отчёт, поиск)
       : активная === 'timeline' ? вкладкаХронологии(отчёт, поиск)
-      : активная === 'moodcal' ? вкладкаКалендаря(отчёт, поиск)
+      : активная === 'moodcal' ? вкладкаКалендаря(отчёт, поиск) + сменыНастроенияHTML(отчёт, поиск)
       : активная === 'atlas' ? вкладкаАтласа(отчёт, поиск)
       : активная === 'heat' ? вкладкаКартыОтношений(отчёт, поиск)
       : активная === 'pregnancies' ? вкладкаБеременностей(отчёт, поиск)
       : активная === 'soundtrack' ? вкладкаСаундтрека(отчёт, поиск)
       : активная === 'dash' ? buildDashboardHTML(отчёт)
-      : вкладкаСтатистики(отчёт));
+      : вкладкаСтатистики(отчёт)));
     тело.scrollTop = прокрутка;
   };
   вкладки.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
@@ -1118,34 +1201,51 @@ export function openArchiveDialog() {
   };
   // В списке — чаты персонажа (их файл HUD прочитает сам) и летописи из
   // указателя, у которых здесь нет чата. Значение: «chat:<id>» или «chron:<файл>».
-  // Пока ищем, список закрыт и подписан «ищу чаты…»: чаты персонажа Таверна
-  // читает с диска целиком, на длинных чатах это секунды, и пустой список
-  // «ничего» выглядел так, будто HUD чатов не видит. Список — только после
-  // полной загрузки.
+  // Пока ищем, список закрыт и подписан «ищу чаты…»: пустой список «ничего»
+  // выглядел так, будто HUD чатов не видит.
   const ищу = (текст) => {
     выборЛетописи.disabled = true;
     выборЛетописи.innerHTML = '<option value="">ищу чаты…</option>';
     инфоЛетописи.innerHTML = `<i class="hud-arc-spin" aria-hidden="true"></i>${escapeHtml(текст)}`;
   };
-  // Чаты персонажа читаются с диска целиком: на 18 чатах это минуты, поэтому
-  // после выбора список собирается из уже найденного, а не ищется заново.
-  let найденныеЧаты = null;
+  // Чаты персонажа: сначала сразу — имена файлов и что знали о них прошлый
+  // раз (chronicle-store.js), список открыт за миллисекунды. Число сообщений
+  // Таверна считает, читая файлы целиком, — это секунды; уточнённый список
+  // подменяет быстрый, когда придёт. После выбора список собирается из уже
+  // найденного, а не ищется заново.
+  let найденныеЧаты = null, быстрыеЧаты = null, полныеЧаты = null, чатыНеПрочитались = false;
+  const ждатьВсеЧаты = async () => найденныеЧаты || (полныеЧаты ? await полныеЧаты : null) || быстрыеЧаты || [];
+  const уточнитьЧаты = () => {
+    полныеЧаты ||= чатыПерсонажа()
+      .then(ч => { найденныеЧаты = ч; чатыНеПрочитались = false; return ч; })
+      // Не вышло — остаёмся с быстрым списком (без этого окно снова и снова
+      // перерисовывало список, дожидаясь того же упавшего запроса).
+      .catch(e => { console.warn('[TavernOS HUD] чаты персонажа', e); if (быстрыеЧаты) найденныеЧаты = быстрыеЧаты; else чатыНеПрочитались = true; return быстрыеЧаты || []; });
+    return полныеЧаты;
+  };
   const заполнитьСписок = async () => {
-    if (!найденныеЧаты) ищу('ищу другие чаты персонажа и летописи…');
+    if (!найденныеЧаты && !быстрыеЧаты) ищу('ищу другие чаты персонажа и летописи…');
     const c = ctxЛ();
     const своя = свойФайлЛетописи(c), текущая = выбраннаяЛетопись(c), чатВыбран = выбранныйЧат(c);
     const идЧата = String((typeof c?.getCurrentChatId === 'function' && c.getCurrentChatId()) || '');
-    let чатыНеПрочитались = false;
-    const [список, чаты] = await Promise.all([списокЛетописей(), найденныеЧаты || чатыПерсонажа().catch(() => { чатыНеПрочитались = true; return []; })]);
-    if (!чатыНеПрочитались) найденныеЧаты = чаты;
+    if (!найденныеЧаты && !быстрыеЧаты) {
+      try { быстрыеЧаты = await чатыПерсонажаСразу(); } catch (_) { быстрыеЧаты = null; }
+      // Быстрый список не вышел — ждём полный, как раньше.
+      if (!быстрыеЧаты) await уточнитьЧаты();
+    }
+    const уточняется = !найденныеЧаты && !чатыНеПрочитались;
+    const список = await списокЛетописей();
+    const чаты = найденныеЧаты || быстрыеЧаты || [];
     const поФайлу = new Map(список.map(л => [л.файл, л]));
     const моя = поФайлу.get(своя);
     // «N ход.» словарь по-английски видел как «N turn.» — число ходов собираем сразу на языке.
     const ходовЛетописи = (n) => (английский() ? `${n || 0} turns` : `${n || 0} ход.`);
     const летописьЧата = (л) => л ? ` · летопись: ${ходовЛетописи(л.ходов)}${диапазонДат(л)}` : '';
     const другиеЧаты = чаты.filter(ч => ч.id !== идЧата);
-    const опцииЧатов = другиеЧаты.map(ч => `<option value="chat:${escapeHtml(ч.id)}">${escapeHtml(ч.id)} · ${ч.сообщений} сообщ.${ч.летопись === своя ? ' · копия этого чата' : escapeHtml(летописьЧата(поФайлу.get(ч.летопись)))}</option>`).join('');
-    const уЧатов = new Set(чаты.map(ч => ч.летопись));
+    // Новый чат (ещё не видели): ни числа сообщений, ни летописи пока нет.
+    const сообщенийЧата = (ч) => (ч.известен === false ? 'новый' : `${ч.сообщений} сообщ.`);
+    const опцииЧатов = другиеЧаты.map(ч => `<option value="chat:${escapeHtml(ч.id)}">${escapeHtml(ч.id)} · ${сообщенийЧата(ч)}${ч.летопись === своя ? ' · копия этого чата' : escapeHtml(летописьЧата(поФайлу.get(ч.летопись)))}</option>`).join('');
+    const уЧатов = new Set(чаты.map(ч => ч.летопись).filter(Boolean));
     const чужие = список.filter(л => л.файл !== своя && !уЧатов.has(л.файл));
     if (текущая && !уЧатов.has(текущая) && !чужие.some(л => л.файл === текущая)) чужие.unshift({ файл: текущая });
     const опцииЛетописей = чужие.map(л => `<option value="chron:${escapeHtml(л.файл)}">${escapeHtml(`${л.чат || л.файл}${л.персонаж ? ' — ' + имяБезПриставки(л.персонаж) : ''} · ${ходовЛетописи(л.ходов)}${диапазонДат(л)}`)}</option>`).join('');
@@ -1160,19 +1260,22 @@ export function openArchiveDialog() {
     // Что нашлось — первой строкой подсказки, чтобы пустой список не казался поломкой.
     const найдено = чатыНеПрочитались ? 'чаты персонажа не прочитались' : `найдено других чатов: ${другиеЧаты.length}${чужие.length ? `, летописей: ${чужие.length}` : ''}`;
     инфоЛетописи.textContent = найдено + ' · ' + инфоЛетописи.textContent;
+    if (уточняется) инфоЛетописи.insertAdjacentHTML('beforeend', ' · <i class="hud-arc-spin" aria-hidden="true"></i>уточняю число сообщений…');
     выборЛетописи.disabled = false;
+    // Уточнённый список — на место быстрого, если окно открыто и список не занят.
+    if (уточняется) уточнитьЧаты().then(() => { if (!отменено && !выборЛетописи.disabled) заполнитьСписок().catch(() => {}); });
   };
   // Собрать летопись из чата персонажа и запомнить выбор.
   const добавитьЧат = async (id) => {
     const итог = await летописьИзЧата(id, (i, n) => { инфоЛетописи.innerHTML = `<i class="hud-arc-spin" aria-hidden="true"></i>читаю чат: ${i} из ${n} сообщений`; });
-    const ч = (найденныеЧаты || []).find(x => x.id === id);
+    const ч = (await ждатьВсеЧаты()).find(x => x.id === id);
     await выбратьЛетопись(итог.файл, { id, сообщений: ч ? ч.сообщений : 0 });
     return итог;
   };
   // Перед анализом: если в выбранном чате с тех пор прибавились сообщения.
   const освежитьЧат = async () => {
     const в = выбранныйЧат(ctxЛ());
-    const ч = в && найденныеЧаты && найденныеЧаты.find(x => x.id === в.id);
+    const ч = в && (await ждатьВсеЧаты()).find(x => x.id === в.id);
     // Открытый чат пишет свою летопись сам: перечитывать его файл незачем.
     const открыт = String((typeof ctxЛ()?.getCurrentChatId === 'function' && ctxЛ().getCurrentChatId()) || '');
     if (!ч || ч.id === открыт || ч.сообщений === в.сообщений) return false;

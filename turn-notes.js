@@ -21,26 +21,27 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.90.25';
-import { английский } from './i18n.js?v=23.90.25';
-import { flattenFieldValue } from './utils.js?v=23.90.25';
-import { ступени, заметкиСтупеней, ходДоверия } from './render/trust-stages.js?v=23.90.25';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.25';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.25';
-import { статусОбещания } from './hud-expand.js?v=23.90.25';
-import { полеВкл } from './deep-fields.js?v=23.90.25';
-import { естьЗаглушкаHUD } from './hud-block.js?v=23.90.25';
-import { namesLikelySame } from './names.js?v=23.90.25';
-import { датаИзТекста, дм } from './render/conception.js?v=23.90.25';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.25';
-import { праздникиГода } from './render/holidays.js?v=23.90.25';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.25';
-import { заметкаМеста } from './render/place-lore.js?v=23.90.25';
-import { заметкаПоста } from './render/almanac.js?v=23.90.25';
-import { заметкаСил } from './render/powers.js?v=23.90.25';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.25';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте } from './body-cues.js?v=23.90.25';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.25';
+import { settings } from './settings.js?v=23.90.26';
+import { английский } from './i18n.js?v=23.90.26';
+import { flattenFieldValue } from './utils.js?v=23.90.26';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.26';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.26';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.26';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.26';
+import { статусОбещания } from './hud-expand.js?v=23.90.26';
+import { полеВкл } from './deep-fields.js?v=23.90.26';
+import { естьЗаглушкаHUD } from './hud-block.js?v=23.90.26';
+import { namesLikelySame } from './names.js?v=23.90.26';
+import { датаИзТекста, дм } from './render/conception.js?v=23.90.26';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.26';
+import { праздникиГода } from './render/holidays.js?v=23.90.26';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.26';
+import { заметкаМеста } from './render/place-lore.js?v=23.90.26';
+import { заметкаПоста } from './render/almanac.js?v=23.90.26';
+import { заметкаСил } from './render/powers.js?v=23.90.26';
+import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.26';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте } from './body-cues.js?v=23.90.26';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.26';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -1052,6 +1053,32 @@ function заметкаЗамков(х, снимок, чат, цель, игро
 /* --- Всё вместе -------------------------------------------------------------- */
 
 /** Текст заметок к этому запросу. тип — тип генерации Таверны. */
+// Флешбэк для модели: это прошлое, как его писать, и где стоит настоящее —
+// дата, время и доверие последнего хода настоящего, чтобы вернуться к нему.
+function заметкаФлешбэка(в, чат, цель) {
+  const н = последнееНастоящее(цель, чат);
+  const строки = [`This part of the story is a FLASHBACK — it happened before the present (${подписьПрошлого(в, true)}).`,
+    'Write the HUD as things were then: sc.Dt is the date of that past moment (or how long before the present, e.g. "5 years ago", "childhood"); clothes, places, trust and moods as they were then.',
+    'Present-only things stay as they are: no new phone messages, wallet changes, cycle days or deadlines in the flashback.'];
+  if (н) {
+    const sc = н.d.scene || {};
+    const когда = [sc['Дата'] ?? sc.Dt, String(sc['Время'] ?? sc.T ?? '').split('|')[0].trim()].filter(x => x && x !== 'empty').join(', ');
+    // Коротко: четыре человека, у каждого четыре связи, числа без причин —
+    // полные строки доверия с причинами съедали сотни токенов.
+    const доверие = (Array.isArray(н.d.characters) ? н.d.characters : []).slice(0, 4).map(c => {
+      const имя = flattenFieldValue(c && c['Имя']);
+      const tr = c && c['Доверие'];
+      if (!имя || !tr || tr === 'empty') return '';
+      let v = flattenFieldValue(tr);
+      try { v = flattenFieldValue(применитьСтупени(имя, tr, н.j).значение) || v; } catch (_) { /* как есть */ }
+      const пары = String(v).split(/[;\n]/).map(ч => ч.replace(/\s*[([{].*$/, '').trim()).filter(ч => /[:：]\s*[-−–]?\d/.test(ч)).slice(0, 4);
+      return пары.length ? `${имя} → ${пары.join(', ')}` : '';
+    }).filter(Boolean);
+    строки.push(`The present stopped at ${когда || 'the last present turn'}. When the story comes back to the present, continue the HUD from there${доверие.length ? ' — trust then: ' + доверие.join('; ') : ''}.`);
+  }
+  return `## ⏪ FLASHBACK\n- ${строки.join('\n- ')}`;
+}
+
 export function заметкиХода({ чат, снимок: весьСнимок = null, тип = 'normal', имяИгрока = '', nsfw = false, опасно = false, фокус = null } = {}) {
   if (тип === 'impersonate' || тип === 'quiet') return '';
   const х = хранилище();
@@ -1081,12 +1108,21 @@ export function заметкиХода({ чат, снимок: весьСним�
     запись.женщина = !/^\s*(?:м|муж\p{L}*|m|male)(?![\p{L}])|(?<![\p{L}])(?:мужчин\p{L}*|парень|юноша|man|male)(?![\p{L}])/iu.test(String(з.Ap ?? ''));
     запись.неделя = метка(з.Prg, 'wk') ?? 0;
   }
+  // Флешбэк (story-time.js): последний ход — прошлое до настоящего. Счётчики
+  // настоящего (сроки, праздники, вес, запущенное, серия доверия, ступени)
+  // молчат; модели — что это прошлое и где остановилось настоящее.
+  const флешбэк = (() => { try { const в = времяХода(цель - 1, чат); return в && в.прошлое ? в : null; } catch (_) { return null; } })();
   const части = [подсказкиХода(х, цель)];
+  if (флешбэк) части.push(заметкаФлешбэка(флешбэк, чат, цель));
   if (закрыта) части.push(заметкаЗакрытойСцены(фокус));
   // Ответы игрока на вопросы о противоречиях (disputes.js): «верно у HUD» и «своё» — поправка модели.
   { const п = заметкаСпоров(цель); if (п.length) части.push(`## ⚖️ CORRECTIONS FROM THE PLAYER — the player checked these, take them as true\n- ${п.join('\n- ')}`); }
   const строки = заметкиКубика(чат, цель);
-  if (снимок) {
+  if (снимок && флешбэк) {
+    // Во флешбэке — только то, что не про часы настоящего: знания и силы.
+    строки.push(...заметкаЗнаний(х, снимок, чат, цель, игрок));
+    строки.push(...заметкаСил(людиСнимка(снимок, игрок), снимок.sc));
+  } else if (снимок) {
     if (вкл('enableScars')) строки.push(...заметкаОтношений(х, снимок, чат, цель, игрок));
     строки.push(...заметкаХодаДоверия(х, снимок, чат, цель, игрок));
     строки.push(...заметкаЗнаний(х, снимок, чат, цель, игрок));

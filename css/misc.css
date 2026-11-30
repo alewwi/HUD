@@ -1629,7 +1629,19 @@
 .hud-dash-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .hud-dash-legend i { width: 10px; height: 10px; border-radius: 2px; }
 
-/* Сколько вы ролите (вкладка «Статистика»): итог — последней плиткой в цвет темы. */
+/* «?» с пояснением в архиве: раскрывается нажатием, на телефоне тоже. */
+.hud-arc-help { margin: 0 0 8px; }
+.hud-arc-q > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 11.5px; opacity: .72; border-radius: 999px; }
+.hud-arc-q > summary::-webkit-details-marker { display: none; }
+.hud-arc-q > summary:focus-visible { outline: 2px solid var(--hud-accent, #8c5ad2); outline-offset: 2px; }
+.hud-arc-q > summary i { font-style: normal; display: inline-grid; place-items: center; width: 16px; height: 16px; flex: none; border-radius: 50%; border: 1px solid currentColor; font-size: 10.5px; font-weight: 700; line-height: 1; }
+.hud-arc-q[open] > summary { opacity: 1; }
+.hud-arc-q-body { margin-top: 6px; max-width: 62ch; font-size: 12px; line-height: 1.5; padding: 8px 10px; border-radius: 0 7px 7px 0; background: rgba(0,0,0,.18); border-left: 2px solid var(--hud-accent, #8c5ad2); }
+.hud-arc-range .hud-arc-q[open], .hud-arc-chron .hud-arc-q[open] { flex-basis: 100%; }
+.hud-arc-head-note { margin-left: auto; font-size: 11px; font-weight: 400; opacity: .6; }
+.hud-dash-card[data-widget="activity"] { grid-column: 1 / -1; }
+
+/* Сколько вы ролите (вкладка «Чат»): итог — последней плиткой в цвет темы. */
 .hud-gens .hud-arc-tiles { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); margin-bottom: 10px; }
 /* Телефон: две колонки; с HUD плиток пять — итог встаёт на всю ширину. */
 @media (max-width: 600px) { .hud-gens .hud-arc-tiles.has-hud .hud-arc-tile:last-child { grid-column: 1 / -1; } }
@@ -6221,6 +6233,12 @@ html.hud-custom-open body { overflow: hidden; }
 .hud-be-sub:has(> .hud-be-del) > .hud-be-label, .hud-be-field:has(> .hud-be-del) > .hud-be-label { min-height: 30px; padding-inline-end: 36px; display: flex; align-items: center; }
 .hud-be-sub > .hud-be-del, .hud-be-field > .hud-be-del { position: absolute; inset-inline-end: 0; top: 0; }
 .hud-be-del.is-wide { width: auto; height: auto; line-height: 1.3; padding: 5px 10px; font-size: 12px; align-self: flex-start; opacity: .8; }
+/* «✕ убрать» у поля или строки — убирает только его; «🗑 Удалить целиком» —
+   своя красная строка над кнопками окна, с именем пункта. */
+.hud-be-del.is-item { width: auto; min-width: 30px; padding: 0 9px; font-size: 11.5px; white-space: nowrap; opacity: .85; }
+.hud-be-sub:has(> .hud-be-del.is-item) > .hud-be-label, .hud-be-field:has(> .hud-be-del.is-item) > .hud-be-label { padding-inline-end: 84px; }
+.hud-be-foot > .hud-be-whole { flex: 1 1 100%; order: -1; display: flex; align-items: baseline; gap: 6px; min-width: 0; text-align: start; padding: 7px 12px; }
+.hud-be-whole-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .8; font-size: 11.5px; }
 /* Секрет: разделы «В курсе», «В неведении», «Кого обманули». У знающего —
    карточка: имя и «Убрать из секрета» сверху, «Как узнал» и ✕ снизу. */
 .hud-be-sec-part { display: flex; flex-direction: column; gap: 7px; padding: 9px 10px 10px; border-radius: 10px;
@@ -8077,6 +8095,10 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
 .hud-set-q.is-open { opacity: 1; border-color: var(--hud-accent, #d9a64a); }
 .hud-set-hint { margin: -2px 0 4px 26px; padding: 6px 8px; border-left: 2px solid var(--hud-accent, #d9a64a); background: rgba(0,0,0,.18); border-radius: 0 6px 6px 0; font-size: 12px; line-height: 1.45; opacity: .9; }
 .hud-set-hint[hidden] { display: none; }
+.hud-qs-own { cursor: default; }
+.hud-qs-own[hidden] { display: none; }
+.hud-set-hint.hud-set-soft { border-left-color: #d9b45a; background: rgba(217, 180, 90, .10); }
+.hud-set-hint.hud-set-warn { border-left-color: #e0866a; background: rgba(224, 134, 106, .12); }
 .hud-set-check > .hud-set-cost { flex: none; font-size: 10.5px; padding: 0 5px; border-radius: 8px; background: rgba(255,255,255,.07); opacity: .75; white-space: nowrap; }
 .hud-set-dep { margin-left: 22px; }
 .hud-set-hint.hud-set-dep { margin-left: 48px; }

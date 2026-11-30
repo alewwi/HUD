@@ -12,10 +12,10 @@
 // Дальше она идёт только в следующий ответ — в снимке прошлого HUD и
 // заметкой «между ходами игрок писал…» (заметкаДляОтвета).
 
-import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.25';
-import { тотЖеСтрого, namesLikelySame } from './names.js?v=23.90.25';
-import { имяБезПриставки } from './utils.js?v=23.90.25';
-import { подписьПеревода } from './render/msg-parts.js?v=23.90.25';
+import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.26';
+import { тотЖеСтрого, namesLikelySame } from './names.js?v=23.90.26';
+import { имяБезПриставки } from './utils.js?v=23.90.26';
+import { подписьПеревода } from './render/msg-parts.js?v=23.90.26';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
@@ -141,7 +141,7 @@ export function длительностьГолоса(слова) {
  * текст, что (снимок/ролик), ответ: { кто, что }, переслано, опрос: { вопрос, варианты: [текст] } }.
  * Статус — Unread: персонаж ещё не прочёл.
  */
-export function строкаИгрока({ игрок, кому, время = '', м = {}, свой = false }) {
+export function строкаИгрока({ игрок, кому, время = '', м = {}, свой = false, кем = '' }) {
   const вид = ['voice', 'photo', 'video', 'call', 'poll'].includes(м.вид) ? м.вид : 'text';
   return собратьСообщение({
     от: игрок, кому: кому || '', текст: вид === 'call' || вид === 'poll' ? '' : текст(м.текст), время,
@@ -156,7 +156,8 @@ export function строкаИгрока({ игрок, кому, время = ''
     опрос: { вопрос: текст(м.опрос && м.опрос.вопрос), варианты: ((м.опрос && м.опрос.варианты) || []).map(т => ({ текст: т, кто: '' })) },
     ответ: м.ответ && текст(м.ответ.что) ? { кто: текст(м.ответ.кто), что: текст(м.ответ.что) } : null,
     переслано: м.переслано ? текст(м.переслано) : null,
-    кем: null, прочее: [],
+    // Чужая рука: строка уходит от владельца (игрок), набрал её кем.
+    кем: текст(кем) || null, прочее: [],
   }).replace(/\[CALL: (incoming|outgoing), missed\]/, '[CALL: $1]');
 }
 
@@ -296,9 +297,14 @@ export function удалитьСтрокуИгрока(ms, индекс, игр�
  * группы, кроме игрока), чат (название), ms (вся переписка), новых (сколько строк
  * в конце — свежие от игрока), время, дата, язык, карточка, персона, лор, снимок, история }.
  */
+/** Строка без меток чужой руки [BY: …] (render/msg-parts.js). */
+export const безМеткиРуки = (s) => String(s ?? '').replace(/\[(?:BY|ЧУЖАЯ РУКА)\s*:[^\]]*\]\s*/gi, '');
+
 /** Что модель знает о сюжете: карточка, персона, лорбуки, HUD, последние сообщения. */
 function разделыКонтекста(к, кто, роль) {
   const разделы = [];
+  // Чужая рука: метки [BY: …] нет нигде — ни в переписке, ни в снимке HUD.
+  if (текст(к.рука)) к = { ...к, снимок: безМеткиРуки(к.снимок), история: к.история };
   if (текст(к.карточка)) разделы.push(`## ${кто}\n${текст(к.карточка)}`);
   if (текст(к.персона)) разделы.push(`## ${текст(к.игрок)} (${роль})\n${текст(к.персона)}`);
   if (текст(к.лор)) разделы.push(текст(к.лор));
@@ -311,8 +317,10 @@ export function промптОтвета(к) {
   const кто = текст(к.кто) || '{{char}}';
   const группа = Array.isArray(к.состав) && к.состав.length > 1;
   const отвечают = группа ? `the people in this group chat (${к.состав.join(', ')}) — whoever would plausibly answer, each in their own voice; maybe only one, maybe none` : кто;
-  const ms = Array.isArray(к.ms) ? к.ms : [];
-  const старые = ms.slice(0, Math.max(0, ms.length - (к.новых || 0)));
+  // Чужая рука: строки «от владельца» набрал игрок, но отвечающий видит только
+  // номер владельца — метку [BY: …] ему не показываем.
+  const ms = (Array.isArray(к.ms) ? к.ms : []).map(s => (к.рука ? String(s).replace(/\[(?:BY|ЧУЖАЯ РУКА)\s*:[^\]]*\]\s*/gi, '') : s));
+  const старые =ms.slice(0, Math.max(0, ms.length - (к.новых || 0)));
   const свежие = ms.slice(Math.max(0, ms.length - (к.новых || 0)));
   const звонок = !!звонокБезИсхода(ms, к.игрок);
   // Настоящие снимки: приложены картинками (видно) или модель их не видит.
@@ -325,13 +333,13 @@ export function промптОтвета(к) {
   const какЗаписан = записан.length ? ` (saved in this phone as «${записан.join('», «')}» — lines from that name are ${текст(к.игрок)}'s)` : '';
   return `<hud_instructions>
 ## 🎯 TASK
-${к.свой ? `The chat below is on ${текст(к.игрок)}'s own phone; ${группа ? 'the others in it' : кто} ${группа ? 'are' : 'is'} on the other end, texting from their own phone.` : `${текст(к.игрок)} has no phone of their own in this story view; the chat below is shown on the phone of ${к.где === 'tp' ? кто : кто + ' (its owner)'}.`} ${текст(к.игрок)} just wrote the last message(s) of the chat «${текст(к.чат)}». Write the reply from ${отвечают} — as phone messages, nothing else.${какЗаписан ? `\n${текст(к.игрок)}${какЗаписан}.` : ''}
+${к.свой ? `The chat below is on ${текст(к.игрок)}'s own phone; ${группа ? 'the others in it' : кто} ${группа ? 'are' : 'is'} on the other end, texting from their own phone.` : `${текст(к.игрок)} has no phone of their own in this story view; the chat below is shown on the phone of ${к.где === 'tp' ? кто : кто + ' (its owner)'}.`} ${текст(к.игрок)} just wrote the last message(s) of the chat «${текст(к.чат)}». Write the reply from ${отвечают} — as phone messages, nothing else.${какЗаписан ? `\n${текст(к.игрок)}${какЗаписан}.` : ''}${к.рука ? `\n${группа ? 'They see' : кто + ' sees'} only messages from ${текст(к.игрок)}'s number and ${группа ? 'know' : 'knows'} only what ${группа ? 'they' : кто} could know from that.` : ''}
 
 ## 📐 RULES
 - Stay in character: how ${группа ? 'each of them' : кто} really texts — length, tone, slang, punctuation, emoji or none, typos if that is them. Use what they know now: the story, the HUD, their mood, where they are and what they are doing at ${текст(к.время) || 'this moment'}.
 - A real person may not answer at once or at all: busy, asleep, angry, in the middle of a scene, phone away. Then return no messages; say whether they saw it ("read": true — left on read; false — not seen yet).
 - One to four short messages is usual; one long one is fine if that is them. Voice, photo, video, reply, forward or a call back are allowed with the same tags the HUD uses: [VOICE_M:SS] transcript, [PHOTO: what is in the shot] caption, [VIDEO_M:SS: what happens] caption, [REPLY: Who :: quoted words], [FWD: from whom], [CALL: ${к.свой ? 'incoming' : 'outgoing'}, answered|declined|missed, M:SS].
-- NEVER write a message from ${текст(к.игрок)}${записан.length ? ` or «${записан.join('», «')}»` : ''}: their words are theirs alone.
+- You write as ${группа ? `${к.состав.join(', ')} and only as them, each in their own voice` : `${кто} and only as ${кто}`}: every line in "ms" is from ${группа ? 'one of them' : кто}. The messages of ${текст(к.игрок)}${записан.length ? ` («${записан.join('», «')}»)` : ''} are already sent above; the reply comes after them.
 - Times: not earlier than ${текст(к.время) || 'the last message'}, today — clock only (HH:MM).${звонок ? `
 - The last thing ${текст(к.игрок)} did was CALL. Decide what happened to the call in "call": "answered, M:SS — one short line of what was said" | "declined" | "missed". A declined or missed call may be followed by a text.` : ''}
 - 🌍 Write the messages in ${текст(к.язык) || 'the language of the chat'}.${видноСнимки ? `
@@ -449,13 +457,13 @@ export function длительностьЗвонка(секунд) {
  * Строка звонка игрока в формате модели. исход: answered | declined | missed.
  * Звонок игрока владельцу телефона на этом телефоне — входящий.
  */
-export function строкаЗвонка({ игрок, кому, время = '', исход = 'missed', длит = '', итог = '', номер = '', свой = false }) {
+export function строкаЗвонка({ игрок, кому, время = '', исход = 'missed', длит = '', итог = '', номер = '', свой = false, кем = '' }) {
   const заметка = [текст(итог), номер ? `(call: ${номер})` : ''].filter(Boolean).join(' ');
   return собратьСообщение({
     от: игрок, кому: кому || '', текст: заметка, время, статус: '', статусКак: '', вид: 'call',
     голос: { длит: '' }, фото: { что: '' }, видео: { длит: '', что: '' },
     звонок: { куда: свой ? 'out' : 'in', исход: ['answered', 'declined', 'missed'].includes(исход) ? исход : 'missed', длит: исход === 'answered' ? длит : '' },
-    опрос: { вопрос: '', варианты: [] }, ответ: null, переслано: null, кем: null, прочее: [],
+    опрос: { вопрос: '', варианты: [] }, ответ: null, переслано: null, кем: текст(кем) || null, прочее: [],
   });
 }
 
@@ -468,7 +476,7 @@ export function промптЗвонка(к) {
   const кто = текст(к.кто) || '{{char}}';
   const игрок = текст(к.игрок);
   const язык = текст(к.язык) || 'the language of the chat';
-  const ms = Array.isArray(к.ms) ? к.ms.slice(-12) : [];
+  const ms = (Array.isArray(к.ms) ? к.ms.slice(-12) : []).map(s => (текст(к.рука) ? String(s).replace(/\[(?:BY|ЧУЖАЯ РУКА)\s*:[^\]]*\]\s*/gi, '') : s));
   // Долгий звонок: модели — последние 40 реплик, иначе запрос растёт с каждой фразой.
   const всеРеплики = Array.isArray(к.реплики) ? к.реплики : [];
   const разговор = всеРеплики.slice(-40).map(р => `${р.кто === 'me' ? игрок : кто}: ${текст(р.текст)}`);
@@ -486,12 +494,16 @@ export function промптЗвонка(к) {
     : к.этап === 'quick'
       ? `{"call": "answered" | "declined" | "missed", "dur": "M:SS — only when answered", "lines": ["${кто}: …", "${игрок}: …", "… 4 to 8 spoken lines in order, each starting with who speaks — only when answered"], "sum": "one short line: what the call was about — only when answered", ${сообщенияВместо}}`
       : `{"say": ["one to three short spoken lines from ${кто}"], "end": false, "sum": "one short line: what the whole call is about so far"}`;
+  // Чужая рука: звонят с телефона владельца, но голос — игрока. Его слышно.
+  const рукаЗвонка = текст(к.рука) && к.этап !== 'talk'
+    ? `\n${игрок} is calling from ${текст(к.рука)}'s phone: ${кто}'s screen shows ${текст(к.рука)}, but the voice is ${игрок}'s — ${кто} hears someone else on ${текст(к.рука)}'s phone, or recognizes ${игрок}'s voice if ${кто} knows it.`
+    : текст(к.рука) ? `\nThe call came from ${текст(к.рука)}'s phone, but it is ${игрок} talking.` : '';
   const заИгрока = к.этап === 'quick'
     ? `- ${игрок} says only what their intent above covers, in their own voice; ${кто}'s lines are yours. ${кто} speaks first on picking up.`
-    : `- NEVER speak for ${игрок}: their words are theirs alone.`;
+    : `- You speak as ${кто} and only as ${кто}: every line in "say" is ${кто}'s. ${игрок}'s lines are already said above.`;
   return `<hud_instructions>
 ## 🎯 TASK
-${задача}
+${задача}${рукаЗвонка}
 
 ## 📐 RULES
 - Stay in character: how ${кто} really speaks — tone, pauses, interruptions, slang, emotion in the voice. Spoken words only: no actions, no narration, no quotes around lines. Short phone lines, not speeches.
@@ -643,9 +655,22 @@ export function вернутьПереписку(hud, записи, игрок) 
   return вернули;
 }
 
+// Строка, набранная чужой рукой: [BY: кто] (render/msg-parts.js).
+const ТЕГ_РУКИ = /\[(?:BY|ЧУЖАЯ РУКА)\s*:/i;
 /** Строка для промпта следующего ответа: игрок писал между ходами. '' — не писал. */
 export function заметкаДляОтвета(записи, { игрок = '{{user}}', персонаж = '{{char}}', двое = false } = {}) {
   if (!Array.isArray(записи) || !записи.length) return '';
+  // Чужая рука: переписка, где игрок писал с телефона владельца, — отдельной заметкой.
+  const рукой = записи.filter(з => Array.isArray(з.строки) && з.строки.some(x => ТЕГ_РУКИ.test(String(x))));
+  if (рукой.length) {
+    const свои = записи.filter(з => !рукой.includes(з));
+    const первая = рукой[0].строки.find(x => ТЕГ_РУКИ.test(String(x)));
+    const владелец = сторонаСтроки(String(первая).replace(/\[(?:BY|ЧУЖАЯ РУКА)\s*:[^\]]*\]\s*/gi, '')).от || персонаж;
+    const тайно = `🤫 BETWEEN TURNS ${игрок} SECRETLY TEXTED FROM ${владелец}'S PHONE — the lines marked [BY: ${игрок}] were typed by ${игрок} and sent under ${владелец}'s name. The people in these chats believe it was ${владелец}; ${владелец} does not know unless they look at the phone or someone brings it up:\n`
+      + рукой.map(з => `«${текст(з.чат)}»:\n${з.строки.slice(-24).join('\n')}`).join('\n\n')
+      + `\nLet it play out where it matters — the answers, a misunderstanding, ${владелец} finding out later; never retell the texts and never repeat them as new messages.`;
+    return свои.length ? тайно + '\n\n' + заметкаДляОтвета(свои, { игрок, персонаж, двое }) : тайно;
+  }
   const куски = записи.map(з => `«${текст(з.чат)}»:\n${з.строки.slice(-24).join('\n')}`
     + (Array.isArray(з.разговоры) ? з.разговоры.map(р => `\nPhone call${р.итог ? ' — ' + р.итог : ''} (spoken, shortened):\n${р.реплики.join('\n')}`).join('') : ''));
   const звонили = записи.some(з => Array.isArray(з.разговоры) && з.разговоры.length || з.строки.some(x => /\[CALL:/i.test(x)));

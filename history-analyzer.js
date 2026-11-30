@@ -11,25 +11,27 @@
 // упрощённый парсер здесь был бы третьим по счёту и разошёлся бы с ними на
 // первой же правке схемы.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.25';
-import { ручнойПол, полДляМодели } from './manual-gender.js?v=23.90.25';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.25';
-import { normalizeJSONData } from './schema.js?v=23.90.25';
-import { parseRelationList } from './render/relations-graph.js?v=23.90.25';
-import { nameLettersOnly, namePhoneticLatin, namesLikelySame } from './names.js?v=23.90.25';
-import { hudFilled, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.25';
-import { createDashboard, времяОтправки } from './chat-stats.js?v=23.90.25';
-import { settings } from './settings.js?v=23.90.25';
-import { статусРужья } from './codes.js?v=23.90.25';
-import { readEntry, writeEntry, clearAll, usage } from './store.js?v=23.90.25';
-import { историяБеременностей } from './render/conception.js?v=23.90.25';
-import { выжимкаHUD, ключСообщения, датаИзТегов } from './chronicle.js?v=23.90.25';
-import { летописьЧата, летописьЕсли, дописатьВЛетопись } from './chronicle-store.js?v=23.90.25';
-import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.25';
-import { создатьКарты } from './history-maps.js?v=23.90.25';
-import { разобратьФракцию } from './render/factions.js?v=23.90.25';
-import { подЗамками } from './render/faction-locks.js?v=23.90.25';
-import { людиHUD, безЛюдей, этоЧеловек } from './faction-groups.js?v=23.90.25';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.26';
+import { ручнойПол, полДляМодели } from './manual-gender.js?v=23.90.26';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.26';
+import { normalizeJSONData } from './schema.js?v=23.90.26';
+import { parseRelationList, задатьРодныхТёзок } from './render/relations-graph.js?v=23.90.26';
+import { сборщикКривых, ключКривых } from './trust-curves.js?v=23.90.26';
+import { времяХода, картаВремени, подписьПрошлого, датаХода, ПОРОГ_ПРОШЛОГО } from './story-time.js?v=23.90.26';
+import { nameLettersOnly, namePhoneticLatin, namesLikelySame } from './names.js?v=23.90.26';
+import { hudFilled, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.26';
+import { createDashboard, времяОтправки } from './chat-stats.js?v=23.90.26';
+import { settings } from './settings.js?v=23.90.26';
+import { статусРужья } from './codes.js?v=23.90.26';
+import { readEntry, writeEntry, clearAll, usage } from './store.js?v=23.90.26';
+import { историяБеременностей } from './render/conception.js?v=23.90.26';
+import { выжимкаHUD, ключСообщения, датаИзТегов } from './chronicle.js?v=23.90.26';
+import { летописьЧата, летописьЕсли, дописатьВЛетопись } from './chronicle-store.js?v=23.90.26';
+import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.26';
+import { создатьКарты } from './history-maps.js?v=23.90.26';
+import { разобратьФракцию } from './render/factions.js?v=23.90.26';
+import { подЗамками } from './render/faction-locks.js?v=23.90.26';
+import { людиHUD, безЛюдей, этоЧеловек } from './faction-groups.js?v=23.90.26';
 
 // --- Мелкие помощники --------------------------------------------------------
 
@@ -41,7 +43,19 @@ const значимо = (v) => hudFilled(v) && !/^(empty|none|n\/a|-|—|нет)$
 // Ключ личности: «Гордон» и «брэндон,» — один человек. Транслитерация ловит
 // случай, когда модель в одном сообщении пишет имя кириллицей, в другом —
 // латиницей.
+// Родные тёзки (archive-names.js): у имён из этого набора — свой ключ, без
+// созвучия, иначе отец «Леонард Эшби» и сын «Leonard Ashby» сливались
+// в одну запись ещё при сборе. Набор задаёт analyzeChat на каждый проход.
+let раздельно = new Set();
+// За проход: пары родных [кто, кому] и тёзки-родные, найденные впервые.
+let родняПрохода = [];
+let новыеРаздельные = new Set();
+const РОДНЯ_ТИПЫ = new Set(['parent', 'child', 'grandparent', 'grandchild', 'sibling', 'uncle', 'nephew', 'cousin', 'parentInLaw', 'childInLaw']);
 function ключИмени(name) {
+  if (раздельно.size && раздельно.has(нормаИмени(name))) return 'точно:' + нормаИмени(name);
+  return общийКлюч(name);
+}
+function общийКлюч(name) {
   if (нужноПолноеИмя(name)) return String(name).trim().toLowerCase().replace(/\s+/g, ' ');
   const letters = nameLettersOnly(name);
   if (!letters) return '';
@@ -123,8 +137,13 @@ const чистоеИмя = (имя) => имяБезПриставки(текст
 // Извлечение блока [HUD] из текста сообщения. Тот же набор написаний, что и в
 // index.js: модель иногда шлёт < > вместо скобок, а ST успевает заэкранировать.
 // Поиск блока — общий, в hud-block.js. Экспорт оставлен: его берут отсюда.
-import { extractHudBlock } from './hud-block.js?v=23.90.25';
-import { развернутьHUD, подгрузитьЧат } from './offload.js?v=23.90.25';
+import { extractHudBlock } from './hud-block.js?v=23.90.26';
+import { единыеИмена, нормаИмени } from './archive-names.js?v=23.90.26';
+import { родствоИз } from './render/family-tree.js?v=23.90.26';
+import { видПогоды } from './render/summary-card.js?v=23.90.26';
+const ВИДЫ_ПОГОДЫ = { 'weather-storm': 'гроза', 'weather-hail': 'град', 'weather-snow': 'снег', 'weather-rain': 'дождь', 'weather-fog': 'туман', 'weather-wind': 'ветер', 'weather-cloudy': 'облачно', 'weather-clear': 'ясно' };
+const ЯСНО = /ясн|солн|безоблач|чист\S* неб|clear|sunny|cloudless/i;
+import { развернутьHUD, подгрузитьЧат } from './offload.js?v=23.90.26';
 export { extractHudBlock };
 
 // Массив сообщений текущего чата.
@@ -141,11 +160,13 @@ export function getChatMessages() {
 
 // Разбор одного сообщения. Битый HUD — не ошибка выполнения, а обычное дело:
 // возвращаем null и считаем такие сообщения отдельно.
-function разобрать(mes) {
+// Блок уже найден — передаём его вторым аргументом: поиск блока по ответу в
+// 100 тысяч знаков — заметная доля разбора, второй раз его не делаем.
+function разобрать(mes, найденный = null) {
   // Выгруженный ход (offload.js) — с полным HUD из файла.
-  const raw = развернутьHUD(текст(mes && (mes.mes ?? mes.message ?? '')));
-  if (!raw) return null;
-  const block = extractHudBlock(raw);
+  const raw = найденный ? '' : развернутьHUD(текст(mes && (mes.mes ?? mes.message ?? '')));
+  if (!найденный && !raw) return null;
+  const block = найденный || extractHudBlock(raw);
   if (!block) return null;
   try {
     return normalizeJSONData(parseHUDComplex(block));
@@ -214,9 +235,11 @@ function собратьСекреты(накоп, data, at) {
 
 // Отношения. Пишем только смены тега: иначе на 300 сообщений выйдет 300
 // одинаковых строк «влюблён».
-function собратьОтношения(накоп, data, at) {
+// У игрока в HUD поля «Имя» обычно нет — тогда его имя из Таверны. Без этого
+// отношения игрока к остальным в архив не попадали вовсе.
+function собратьОтношения(накоп, data, at, игрок = '') {
   const персонажи = [];
-  if (data.user && typeof data.user === 'object') персонажи.push(data.user);
+  if (data.user && typeof data.user === 'object') персонажи.push(текст(data.user['Имя']) ? data.user : { ...data.user, 'Имя': игрок });
   if (Array.isArray(data.characters)) персонажи.push(...data.characters);
 
   for (const c of персонажи) {
@@ -230,6 +253,16 @@ function собратьОтношения(накоп, data, at) {
     if (!ветка) { ветка = { name: субъект, targets: new Map() }; накоп.set(sk, ветка); }
     for (const пара of пары) {
       const цель = чистоеИмя(пара.target);
+      // Родство в начале отношения («отец, строгий») — то же, из чего строится
+      // генеалогическое дерево. Родные — разные люди: запоминаем пару, а если
+      // их имена сошлись в один ключ — проход повторится с раздельными ключами.
+      const р = родствоИз(текст(пара.rel));
+      if (р && !р.чей && РОДНЯ_ТИПЫ.has(р.тип) && цель) {
+        родняПрохода.push([субъект, цель]);
+        if (общийКлюч(субъект) === общийКлюч(цель) || namesLikelySame(субъект, цель)) {
+          for (const и of [субъект, цель]) if (!раздельно.has(нормаИмени(и))) новыеРаздельные.add(нормаИмени(и));
+        }
+      }
       const tk = ключИмени(цель);
       if (!tk || tk === sk) continue;
       let линия = ветка.targets.get(tk);
@@ -302,20 +335,29 @@ function местоСцены(data) {
   return полное.split(/[,;(]/).map(ч => ч.trim()).filter(Boolean).slice(0, 2).join(', ');
 }
 
-function собратьСцену(состояние, data, at) {
+// Флешбэк (story-time.js): ход прошлого — со своей датой и потоком. У
+// настоящего и у каждого флешбэка своя «последняя дата» и «последнее место»:
+// вернулись из 2019-го в тот же вечер — это не новая дата и не переезд.
+// когда — { past, t, someday, label, stream } (у настоящего past: 0) или null.
+function собратьСцену(состояние, data, at, когда = null) {
+  const прошлое = когда && когда.past ? когда : null;
   const scene = data.scene && typeof data.scene === 'object' ? data.scene : {};
   const дата = текст(scene['Дата']);
   const время = текст(scene['Время']);
   const место = местоСцены(data);
+  const поток = прошлое ? 'f' + прошлое.stream : 'n';
+  const был = состояние.потоки[поток] || (состояние.потоки[поток] = { дата: '', место: '' });
+  // У настоящего — t из story-time.js (год подставлен), по нему считаются дни.
+  const метка = прошлое ? { past: 1, t: прошлое.t, someday: прошлое.someday, label: прошлое.label, stream: прошлое.stream } : (когда && Number.isFinite(когда.t) ? { t: когда.t } : {});
 
-  if (значимо(дата) && дата !== состояние.последняяДата) {
-    состояние.dates.push({ date: дата, time: значимо(время) ? время : '', at });
-    состояние.последняяДата = дата;
+  if (значимо(дата) && дата !== был.дата) {
+    состояние.dates.push({ date: дата, time: значимо(время) ? время : '', at, ...метка });
+    был.дата = дата;
   }
-  if (значимо(место) && !тоЖеМесто(место, состояние.последнееМесто)) {
-    состояние.locations.push({ place: место, at });
+  if (значимо(место) && !тоЖеМесто(место, был.место)) {
+    состояние.locations.push({ place: место, at, ...метка });
   }
-  if (значимо(место)) состояние.последнееМесто = место;
+  if (значимо(место)) был.место = место;
 }
 // «Край причала в трёх с половиной метрах позади Мари» и «край причала в трёх
 // метрах позади Мари» — одно место: то же начало адреса и почти те же слова.
@@ -325,6 +367,11 @@ function тоЖеМесто(а, б) {
   const [а1, ...а2] = а.split(',').map(x => x.trim().toLowerCase());
   const [б1, ...б2] = б.split(',').map(x => x.trim().toLowerCase());
   if (а1 !== б1) return false;
+  // Подробное начало адреса (от двух слов) совпало — то же место: после
+  // запятой модель часто пишет позу («на корточках перед рысью», «стоит
+  // спиной к чаще»), а не другое место. «Брукфилд-Холл, комната 308» и
+  // «…, комната 310» — одно слово в начале, их сравниваем дальше.
+  if (а1.split(/\s+/).length >= 2 && а1.length >= 12) return true;
   const х = основыСлов(а2.join(' ')), у = основыСлов(б2.join(' '));
   if (!х.length || !у.length) return false;
   const A = new Set(х), B = new Set(у);
@@ -494,27 +541,86 @@ export function parseSceneDate(raw) {
 // дёргаются; таймаут не даёт зависнуть, если простоя всё нет.
 function передышка() {
   return new Promise(готово => {
-    if (typeof requestIdleCallback === 'function') requestIdleCallback(() => готово(), { timeout: 120 });
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(() => готово(), { timeout: 60 });
     else setTimeout(готово, 0);
   });
 }
 
+// Родных тёзок разбор HUD (relations-graph.js) знает только на время анализа:
+// снимаем и при отмене, и при ошибке.
 export async function analyzeChat(startIndex, endIndex, options = {}) {
+  задатьРодныхТёзок(options._раздельно instanceof Set ? options._раздельно : null);
+  try { return await разборЧата(startIndex, endIndex, options); }
+  finally { задатьРодныхТёзок(null); }
+}
+async function разборЧата(startIndex, endIndex, options = {}) {
   const chat = getChatMessages();
   const total = chat.length;
   let from = Math.max(0, Math.min(total - 1, Math.floor(Number(startIndex) || 0)));
   let to = Math.max(0, Math.min(total - 1, Math.floor(Number(endIndex))));
   if (Number.isNaN(to)) to = total - 1;
   if (to < from) [from, to] = [to, from];
+  // Родные тёзки: набор с прошлого прохода (повтор ниже) или пустой.
+  раздельно = options._раздельно instanceof Set ? options._раздельно : new Set();
+  родняПрохода = [];
+  новыеРаздельные = new Set();
 
   const onProgress = typeof options.onProgress === 'function' ? options.onProgress : null;
   const shouldStop = typeof options.shouldStop === 'function' ? options.shouldStop : () => false;
-  const КУСОК = 25;
+  // Не дольше 40 мс без передышки; кусок в 100 сообщений — потолок для
+  // прогресса на коротких сообщениях.
+  const КУСОК = 100, КУСОК_МС = 40;
 
   const секреты = new Map();
   const отношения = new Map();
   const настроения = new Map();
-  const сцена = { dates: [], locations: [], последняяДата: '', последнееМесто: '' };
+  const сцена = { dates: [], locations: [], потоки: {} };
+  // Время хода по story-time.js: флешбэк — прошлое до настоящего. Ход
+  // летописи (дробный номер) — по ближайшему ходу до места вставки.
+  // Ход летописи (дробный номер, в чате его нет) — по своей дате: прошлое,
+  // если отстаёт от «сейчас» на этом месте больше порога story-time.js.
+  // «Сейчас» — дальше всего, куда дошло настоящее до этого места.
+  let сейчасАрхива = null, сГодомАрхива = false;
+  // Свои потоки у прошлого, что архив узнал сам (летопись, дата из <time>):
+  // новый — каждый раз, когда перед ним было настоящее.
+  let своихПотоков = 0, своёПрошлое = false;
+  const настоящее = (t, дата) => {
+    своёПрошлое = false;
+    if (t !== null) { сейчасАрхива = Math.max(сейчасАрхива ?? t, t); if (/\d{4}/.test(дата)) сГодомАрхива = true; }
+    return { past: 0, t };
+  };
+  const времяАрхива = (at, data = null) => {
+    try {
+      const в = времяХода(at, chat);
+      // Своя запись в карте времени есть только у сообщения с HUD. Ход летописи
+      // (дробный номер), сообщение с вычищенным HUD и дата из тега <time> —
+      // по своей дате, а не по соседу: иначе 21.01 после флешбэка в 2019-й
+      // унаследовал бы его «прошлое».
+      const точно = Number.isInteger(at) ? (картаВремени(chat)[at] || null) : null;
+      const sc = data && data.scene && typeof data.scene === 'object' ? data.scene : null;
+      if (!точно && sc) {
+        const дата = текст(sc['Дата']);
+        const опора = Math.max(Number.isFinite(в && в.сейчас) ? в.сейчас : -Infinity, Number.isFinite(сейчасАрхива) ? сейчасАрхива : -Infinity);
+        const сейчас = Number.isFinite(опора) ? опора : null;
+        const д = датаХода(дата, текст(sc['Время']), сейчас);
+        // «Пять лет назад» при настоящем без года — не год 1995, а «когда-то»
+        // (то же правило, что в story-time.js).
+        const t = Number.isFinite(д.t) && !(д.назад && !сГодомАрхива) ? д.t : null;
+        const когдаТо = д.когдаТо || (!!д.назад && t === null);
+        if (когдаТо || (t !== null && сейчас !== null && t < сейчас - ПОРОГ_ПРОШЛОГО)) {
+          if (!своёПрошлое) { своихПотоков++; своёПрошлое = true; }
+          return { past: 1, t, someday: t === null ? 1 : 0, label: подписьПрошлого({ прошлое: true, t, когдаТо, назад: д.назад }), stream: 1000 + своихПотоков };
+        }
+        return настоящее(t, дата);
+      }
+      const ход = точно || в;
+      if (!ход) return null;
+      const t = Number.isFinite(ход.t) ? ход.t : null;
+      if (!ход.прошлое) return настоящее(t, текст(sc && sc['Дата']) || String(ход.дата || ''));
+      своёПрошлое = false;
+      return { past: 1, t, someday: ход.когдаТо ? 1 : 0, label: подписьПрошлого(ход), stream: ход.поток || 1 };
+    } catch (_) { return null; }
+  };
   const персонажи = new Map();
   const погода = new Map();
   const ружья = new Map();
@@ -533,7 +639,8 @@ export async function analyzeChat(startIndex, endIndex, options = {}) {
   };
   const игрок = getSafeUserName();
   // Календарь настроения, атлас мест, карта отношений (history-maps.js).
-  const карты = создатьКарты();
+  const карты = создатьКарты({ раздельно });
+  const кривые = сборщикКривых();
 
   // Дашборд считает все сообщения, а не только с HUD, — в этом же проходе.
   // «HUD отдельным запросом» включён — первый HUD ответа тоже запрос (подсчёт генераций).
@@ -563,13 +670,15 @@ export async function analyzeChat(startIndex, endIndex, options = {}) {
     отметить(i, data.scene);
     собратьСаундтрек(саундтрек, музыка, data, i);
     собратьСекреты(секреты, data, i);
-    собратьОтношения(отношения, data, i);
-    собратьСцену(сцена, data, i);
+    собратьОтношения(отношения, data, i, игрок);
+    const прошлое = времяАрхива(i, data);
+    собратьСцену(сцена, data, i, прошлое);
     собратьНастроения(настроения, data, i);
     собратьРужья(ружья, data, i);
     собратьРепутацию(репутация, data, i, [...людиАрхива.values()]);
     собратьБеременности(беременности, data, i, игрок, исходыБеременностей);
     карты.учесть(data, i, деньСцены);
+    кривые.учесть(data, i, прошлое);
 
     const имена = [];
     if (data.user && значимо(data.user['Имя'])) имена.push(чистоеИмя(data.user['Имя']));
@@ -580,8 +689,19 @@ export async function analyzeChat(startIndex, endIndex, options = {}) {
       const k = ключИмени(имя);
       if (k && !персонажи.has(k)) персонажи.set(k, { name: имя, firstSeen: i });
     }
+    // Погода — по видам, как значок в шапке карточки: модель каждый ход пишет
+    // её своими словами с местом и градусами, и «самая частая погода» была
+    // списком неповторимых фраз по разу-два.
     const w = текст(data.scene && data.scene['Погода']);
-    if (значимо(w)) погода.set(w.toLowerCase(), (погода.get(w.toLowerCase()) || 0) + 1);
+    if (значимо(w)) {
+      // Значок шапки без примет показывает «ясно»; здесь «ясно» — только когда
+      // так и написано, иначе «4°C, сырой холод над городом» считался бы ясным днём.
+      const найдено = видПогоды(w);
+      const вид = найдено === 'weather-clear' && !ЯСНО.test(w) ? 'другое' : (ВИДЫ_ПОГОДЫ[найдено] || 'другое');
+      const было = погода.get(вид) || { n: 0, пример: w };
+      было.n++;
+      погода.set(вид, было);
+    }
   };
 
   // Ходы летописи, которых среди сообщений чата нет: старый чат был длиннее,
@@ -649,15 +769,21 @@ export async function analyzeChat(startIndex, endIndex, options = {}) {
     }
   };
 
+  // Передышка — по времени, а не через каждые N сообщений: ответы бывают по
+  // сто тысяч знаков, и 25 таких держали вкладку ~200 мс, а 25 коротких
+  // отдавали управление зря.
+  let отдыхали = performance.now();
   for (let i = from; i <= to; i++) {
-    if (i > from && (i - from) % КУСОК === 0) {
+    if (i > from && (performance.now() - отдыхали > КУСОК_МС || (i - from) % КУСОК === 0)) {
       if (onProgress) onProgress(i - from, to - from + 1);
       await передышка();
+      отдыхали = performance.now();
       if (shouldStop()) return null;
     }
     const raw = развернутьHUD(текст(chat[i] && (chat[i].mes ?? '')));
-    const естьHud = !!raw && !!extractHudBlock(raw);
-    let data = естьHud ? разобрать(chat[i]) : null;
+    const блок = raw ? extractHudBlock(raw) : '';
+    const естьHud = !!блок;
+    let data = естьHud ? разобрать(chat[i], блок) : null;
     const ключ = ключСообщения(chat[i], i);
     // Ходы летописи вне чата — перед этим сообщением, если оно в ней есть. До
     // начала отрезка («последние 50») их не берём: они раньше него.
@@ -672,7 +798,7 @@ export async function analyzeChat(startIndex, endIndex, options = {}) {
       if (естьHud) битых++;
       else if (chat[i] && !chat[i].is_user) {
         const д = датаИзТегов(raw);
-        if (д) { собратьСцену(сцена, { scene: { 'Дата': д.дата, 'Время': д.время } }, i); отметить(i, { 'Дата': д.дата, 'Время': д.время }); датИзТегов++; }
+        if (д) { const сТега = { scene: { 'Дата': д.дата, 'Время': д.время } }; собратьСцену(сцена, сТега, i, времяАрхива(i, сТега)); отметить(i, { 'Дата': д.дата, 'Время': д.время }); датИзТегов++; }
       }
       continue;
     }
@@ -685,7 +811,16 @@ export async function analyzeChat(startIndex, endIndex, options = {}) {
 
   // Длительность сюжета: считаем по разобранным датам. Если разобрать не
   // удалось ни одной — так и пишем, вместо выдуманного числа.
-  const метки = сцена.dates.map(d => parseSceneDate(d.date)).filter(v => v !== null);
+  // Флешбэк длительность не раздувает: дни — по датам настоящего, годы
+  // прошлого — отдельной строкой («плюс флешбэки: 2019»).
+  // По t из story-time.js: «16 марта» без года — тот же год, что и у соседей, а не 2000-й.
+  // Календарные дни: у t есть время суток, «18.10 22:18 → 31.10 08:45» — 14 дней, а не 13.
+  const метки = сцена.dates.filter(d => !d.past).map(d => (Number.isFinite(d.t) ? Math.floor(d.t / 864e5) * 864e5 : parseSceneDate(d.date))).filter(v => v !== null);
+  // Годы — только у флешбэков раньше начала настоящего: вчерашний вечер в
+  // том же году отдельной строкой не нужен.
+  const началоНастоящего = метки.length ? Math.min(...метки) : null;
+  const годыПрошлого = [...new Set(сцена.dates.filter(d => d.past && Number.isFinite(d.t) && (началоНастоящего === null || d.t < началоНастоящего)).map(d => new Date(d.t).getUTCFullYear()))].sort((а, б) => а - б);
+  const флешбэков = new Set(сцена.dates.filter(d => d.past).map(d => d.stream)).size;
   const дней = метки.length >= 2
     ? Math.round((Math.max(...метки) - Math.min(...метки)) / 86400000) + 1
     : (метки.length === 1 ? 1 : null);
@@ -711,7 +846,7 @@ export async function analyzeChat(startIndex, endIndex, options = {}) {
   const настроенияМассив = [...настроения.values()].sort((a, b) => b.changes.length - a.changes.length);
   const сменНастроения = настроенияМассив.reduce((n, x) => n + Math.max(0, x.changes.length - 1), 0);
 
-  return {
+  const отчёт = {
     version: ВЕРСИЯ_ОТЧЁТА,
     range: { from, to, chatLength: total },
     generatedAt: new Date().toISOString(),
@@ -727,6 +862,9 @@ export async function analyzeChat(startIndex, endIndex, options = {}) {
     reputation: [...репутация.values()].filter(л => !этоЧеловек(л.name, [...людиАрхива.values()])).sort((a, b) => a.firstSeen - b.firstSeen),
     soundtrack: саундтрек,
     maps: карты.итог(),
+    // Кривые доверия основных пар (trust-curves.js).
+    trustCurves: кривые.итог(),
+    trustKey: ключКривых(),
     stats: {
       totalMessages: to - from + 1,
       withHud: сОбработанным,
@@ -744,6 +882,8 @@ export async function analyzeChat(startIndex, endIndex, options = {}) {
       moodChanges: сменНастроения,
       dateChanges: Math.max(0, сцена.dates.length - 1),
       storyDays: дней,
+      flashbackYears: годыПрошлого,
+      flashbacks: флешбэков,
       secretsTotal: секретыМассив.length,
       secretsRevealedToSomeone: секретыМассив.filter(s => s.knows.length).length,
       relationPairs: пар,
@@ -751,9 +891,19 @@ export async function analyzeChat(startIndex, endIndex, options = {}) {
       soundtrackChapters: саундтрек.length,
       soundtrackTracks: всехТреков.size,
       gunsFired: ружьяМассив.filter(g => g.statusHistory.some(h => h.status === 'fired')).length,
-      weather: [...погода.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => ({ kind: k, times: v })),
+      weather: [...погода.entries()].sort((a, b) => b[1].n - a[1].n).map(([k, v]) => ({ kind: k, times: v.n, example: v.пример })),
     },
   };
+  // Один человек — одним именем во всех вкладках (archive-names.js).
+  let главный = '';
+  try { главный = String(window.SillyTavern?.getContext?.()?.name2 || ''); } catch (_) { /* нет Таверны */ }
+  // Родные тёзки нашлись, когда их записи уже слились под одним ключом, —
+  // один повтор с раздельными ключами с самого начала. Бывает редко: отец и
+  // сын с одним именем, записанным по-разному.
+  if (новыеРаздельные.size && !options._повтор) {
+    return analyzeChat(startIndex, endIndex, { ...options, _раздельно: new Set([...раздельно, ...новыеРаздельные]), _повтор: true });
+  }
+  return единыеИмена(отчёт, { главный, родня: родняПрохода });
 }
 
 // --- Кэш ---------------------------------------------------------------------
@@ -801,11 +951,16 @@ function ключКэша(from, to) {
 // 7: прежние версии ответов из летописи (свайпы, перегенерации) — не ходы.
 // 8: где кто живёт — дома по жилищу и ночам сюжета, переезды, ночёвки в гостях.
 // 9: история репутации фракций (reputation).
-export const ВЕРСИЯ_ОТЧЁТА = 9;
+// 10: кривые доверия основных пар (trustCurves).
+// 11: флешбэки (story-time.js): даты и места прошлого с пометкой, дни по настоящему.
+// 12: единые имена (archive-names.js), отношения игрока, погода по видам.
+export const ВЕРСИЯ_ОТЧЁТА = 12;
 export async function readCache(from, to) {
   const payload = await readEntry(ключКэша(from, to));
   if (!payload || !payload.report) return null;
-  payload.stale = payload.signature !== chatSignature() || payload.report.version !== ВЕРСИЯ_ОТЧЁТА;
+  payload.stale = payload.signature !== chatSignature() || payload.report.version !== ВЕРСИЯ_ОТЧЁТА
+    // Ступени, темп, замки и журнал доверия сменились — кривые уже не те.
+    || (payload.report.trustKey !== undefined && payload.report.trustKey !== ключКривых());
   return payload;
 }
 

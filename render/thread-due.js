@@ -17,11 +17,12 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { датаИзТекста, дм } from './conception.js?v=23.90.25';
-import { parseSceneDate, getChatMessages } from '../history-analyzer.js?v=23.90.25';
-import { разборХода } from './carryover.js?v=23.90.25';
-import { namesLikelySame } from '../names.js?v=23.90.25';
-import { имяБезПриставки } from '../utils.js?v=23.90.25';
+import { датаИзТекста, дм } from './conception.js?v=23.90.26';
+import { parseSceneDate, getChatMessages } from '../history-analyzer.js?v=23.90.26';
+import { разборХода } from './carryover.js?v=23.90.26';
+import { тотЖеПоток } from '../story-time.js?v=23.90.26';
+import { namesLikelySame } from '../names.js?v=23.90.26';
+import { имяБезПриставки } from '../utils.js?v=23.90.26';
 
 const МИНУТА = 6e4, ЧАС = 36e5, ДЕНЬ = 864e5;
 // Запас: точное время — два часа сцены; день без часа — до шести утра
@@ -277,6 +278,8 @@ export function цепочкаНити(строка, индекс, чат = getC
     let data = null;
     try { data = разборХода(m); } catch (_) { data = null; }
     if (!data) continue;
+    // Флешбэк и настоящее (story-time.js) — разные куски времени: якорь срока не через них.
+    if (!тотЖеПоток(индекс, j, чат)) continue;
     const ружья = data.memory && Array.isArray(data.memory.guns) ? data.memory.guns : null;
     if (!ружья || !ружья.length) continue;
     // Самая похожая запись хода. Та, что дословно совпадает с другой нитью

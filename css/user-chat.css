@@ -468,3 +468,39 @@
 @keyframes hud-uc-pill-glow { 50% { box-shadow: 0 4px 20px rgba(52, 194, 106, .7); } }
 .hud-uc-call-pill { animation-play-state: running !important; }
 @media (prefers-reduced-motion: reduce) { .hud-uc-call-pill { animation: none !important; } }
+
+/* Чужая рука (phone-hand.js): плашка над списком чатов — взять телефон, он у
+   вас (открыт / заблокирован: разблокировать, вернуть) или у кого-то ещё.
+   Действовать можно только в последнем HUD — в прошлых ходах плашки нет. */
+#chat .mes:not(.last_mes) .hud-hand-bar { display: none; }
+.hud-hand-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 6px 8px 4px; padding: 7px 10px;
+  border-radius: 12px; font-size: .78em; line-height: 1.3; color: rgba(226,232,240,.9);
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+}
+.hud-hand-bar.is-offer { justify-content: flex-end; padding: 0; background: none; border: 0; margin: 4px 8px 2px; }
+.hud-hand-bar.is-mine { border-color: color-mix(in srgb, var(--hud-accent, #8c5ad2) 45%, transparent); background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 12%, transparent); }
+.hud-hand-bar.is-mine.is-locked { border-style: dashed; }
+.hud-hand-state { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.hud-hand-state b { font-weight: 600; }
+.hud-hand-state small { font-size: .92em; opacity: .7; }
+.hud-hand-bar.is-other .hud-hand-state { flex-direction: row; gap: 4px; align-items: baseline; }
+.hud-hand-acts, .hud-hand-ways { display: flex; flex-wrap: wrap; gap: 6px; }
+.hud-hand-ways { flex: 1 1 100%; }
+.hud-hand-ways[hidden] { display: none; }
+.hud-hand-bar button {
+  all: unset; box-sizing: border-box; cursor: pointer; padding: 4px 10px; border-radius: 999px; font-size: .95em; white-space: nowrap;
+  color: #fff; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12);
+}
+.hud-hand-bar.is-offer button { opacity: .75; }
+.hud-hand-acts [data-uc="hand-unlock"], .hud-hand-ways button { background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 26%, transparent); border-color: color-mix(in srgb, var(--hud-accent, #8c5ad2) 55%, transparent); }
+.hud-hand-bar button:focus-visible { outline: 2px solid var(--hud-accent, #8c5ad2); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-hand-bar button:hover { filter: brightness(1.18); opacity: 1; }
+}
+/* Поле ввода чужой рукой: строка-напоминание, от чьего имени уходит сообщение. */
+.hud-uc-hand-note {
+  flex: 0 0 auto; margin: 4px 10px 0; padding: 3px 10px; border-radius: 8px; font-size: .72em;
+  color: rgba(226,232,240,.85); background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 14%, transparent);
+  border-left: 2px solid var(--hud-accent, #8c5ad2);
+}

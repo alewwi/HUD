@@ -11,11 +11,12 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.25';
-import { getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.25';
-import { применитьСтупени, ступениВкл } from './render/trust-stages.js?v=23.90.25';
-import { namesLikelySame, упомянутВТексте } from './names.js?v=23.90.25';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.25';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.26';
+import { getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.26';
+import { применитьСтупени, ступениВкл } from './render/trust-stages.js?v=23.90.26';
+import { namesLikelySame, упомянутВТексте, namePhoneticLatin } from './names.js?v=23.90.26';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.26';
+import { нормаИмени } from './archive-names.js?v=23.90.26';
 
 const текст = (v) => (v === null || v === undefined ? '' : typeof v === 'string' ? v : Array.isArray(v) ? v.map(текст).join('; ') : typeof v === 'object' ? Object.values(v).map(текст).join('; ') : String(v)).trim();
 const значимо = (s) => !!s && !/^(?:empty|none|null|—|-|n\/a|nc)$/i.test(String(s).trim());
@@ -56,6 +57,39 @@ export function ключМеста(место) {
   return ж && первое === ж.часть ? ж.начало : первое;
 }
 const норма = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+
+// Одно место, записанное по-русски и по-английски: «Ларсен-Тауэр» и
+// «Larsen Tower», «Брукфилд-Холл» и «Brookfield Hall». Сравниваем скелет
+// звучания — согласные (kh и h, w и v, ey и y как i, двойные как одна);
+// гласные модель передаёт по-разному (Delacour — «Делакур»). Только когда
+// одно название кириллицей, а другое латиницей: внутри одного письма похожие
+// названия — разные места («Larsen Tower» и «Larson Tower»).
+const кириллицей = (s) => /[а-яё]/i.test(s);
+const скелеты = new Map();
+function скелет(s) {
+  let к = скелеты.get(s);
+  if (к === undefined) {
+    const з = (namePhoneticLatin(s) || '').replace(/kh/g, 'h').replace(/w/g, 'v').replace(/ey|y/g, 'i').replace(/(.)\1+/g, '$1');
+    к = з ? з[0] + з.slice(1).replace(/[aeiou]/g, '') : '';
+    if (скелеты.size > 2000) скелеты.clear();
+    скелеты.set(s, к);
+  }
+  return к;
+}
+function правок(a, b) {
+  const d = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let пред = d[0]; d[0] = i;
+    for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, пред + (a[i - 1] === b[j - 1] ? 0 : 1)); пред = t; }
+  }
+  return d[b.length];
+}
+export function тоЖеМестоНаДругомЯзыке(a, b) {
+  if (!a || !b || кириллицей(a) === кириллицей(b)) return false;
+  const х = скелет(a), у = скелет(b);
+  if (х.length < 4 || у.length < 4 || х[0] !== у[0]) return false;
+  return х === у || 1 - правок(х, у) / Math.max(х.length, у.length) >= 0.85;
+}
 
 // Признаки работы для атласа: в самом месте — смена, пост, стойка; по роли —
 // прислуга и охрана, что работают в чужом доме.
@@ -146,12 +180,19 @@ function главныйПерсонаж(data) {
   return чистоеИмя(Array.isArray(data.characters) && data.characters[0] && data.characters[0]['Имя']);
 }
 
-export function создатьКарты() {
+// раздельно — нормы имён родных тёзок (history-analyzer.js): такое имя идёт
+// только к точно такому же, не к созвучному — отец и сын с одним именем.
+export function создатьКарты({ раздельно = null } = {}) {
   const люди = new Map(); // ключ → отображаемое имя
+  const отдельно = (s) => !!(раздельно && раздельно.size && раздельно.has(нормаИмени(s)));
   const кто = (имя) => {
     const и = чистоеИмя(имя);
     if (!и) return '';
-    for (const [к, показ] of люди) if (namesLikelySame(показ, и)) return к;
+    const сам = отдельно(и);
+    for (const [к, показ] of люди) {
+      if (нормаИмени(показ) === нормаИмени(и)) return к;
+      if (!сам && !отдельно(показ) && namesLikelySame(показ, и)) return к;
+    }
     const к = норма(и);
     люди.set(к, и);
     return к;
@@ -192,7 +233,10 @@ export function создатьКарты() {
     // длинное название, что продолжает уже известное (от двух слов), идёт к нему;
     // известное длинное, когда появилось короткое, переезжает под короткое.
     const канон = (м, показ) => {
+      if (места.has(м)) return м;
       for (const к of места.keys()) if (к.includes(' ') && м.startsWith(к + ' ')) return к;
+      // То же место на другом языке — к уже известному.
+      for (const к of места.keys()) if (тоЖеМестоНаДругомЯзыке(к, м)) return к;
       if (м.includes(' ')) for (const к of [...места.keys()]) if (к.startsWith(м + ' ')) {
         const з = места.get(к);
         места.delete(к);
@@ -211,7 +255,8 @@ export function создатьКарты() {
       || (!ЖИЛЬЁ.test(ключ) && основыМеста(ключ).some(о => основы(роль).includes(о)));
     const добавить = (имя, место, роль = '') => {
       const к = кто(имя), м = ключМеста(текст(место));
-      if (!к || !значимо(м)) return;
+      // «14, задний двор» — номер дома, не место: без букв в атлас не идёт.
+      if (!к || !значимо(м) || !/\p{L}/u.test(м)) return;
       присутствие.push({ к, м: канон(норма(м), м), показ: м, работа: наРаботе(текст(место), текст(роль), м), дом: жилищеИз(текст(место)), гостевая: ГОСТЕВАЯ.test(текст(место)), своё: СВОЁ.test(текст(место)) });
     };
     // Ночь сюжета: с 22:00 до 07:00, после полуночи — ещё прошлая ночь.
@@ -225,6 +270,8 @@ export function создатьКарты() {
     for (const { к, м, показ, работа } of присутствие) {
       let з = места.get(м);
       if (!з) { з = { place: показ, visits: 0, turns: 0, people: {}, days: {}, firstAt: at, lastAt: at, lastDate: d }; места.set(м, з); }
+      // Интерфейс русский: из двух написаний одного места показываем русское.
+      else if (кириллицей(показ) && !кириллицей(з.place)) з.place = показ;
       з.turns++;
       з.people[к] = (з.people[к] || 0) + 1;
       if (работа) з.days[к] = (з.days[к] || 0) + 1;
@@ -238,8 +285,9 @@ export function создатьКарты() {
       if (!дома.has(к)) дома.set(к, new Map());
       const мои = дома.get(к);
       let ж = мои.get(дом.ключ);
-      if (!ж) for (const [кл, з] of мои) if (кл.startsWith(дом.ключ + ' ') || дом.ключ.startsWith(кл + ' ')) { ж = з; break; }
+      if (!ж) for (const [кл, з] of мои) if (кл.startsWith(дом.ключ + ' ') || дом.ключ.startsWith(кл + ' ') || тоЖеМестоНаДругомЯзыке(кл, дом.ключ)) { ж = з; break; }
       if (!ж) { ж = { показ: дом.показ, атлас: м, ночи: new Set(), гостевые: new Set(), firstAt: at, lastAt: at, firstDate: d, lastDate: d, ночьС: null, ночьПо: null, датаС: '', датаПо: '' }; мои.set(дом.ключ, ж); }
+      if (кириллицей(дом.показ) && !кириллицей(ж.показ)) ж.показ = дом.показ;
       ж.lastAt = at; ж.lastDate = d || ж.lastDate; if (!ж.firstDate) ж.firstDate = d;
       if (своё) ж.своё = true;
       if (ночь) {

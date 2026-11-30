@@ -10,17 +10,17 @@
 // Дерево глубокой настройки большое (две с половиной сотни галочек), поэтому
 // собирается при первом раскрытии, а не вместе со всеми настройками.
 
-import { settings } from './settings.js?v=23.90.25';
-import { escapeHtml, mapKey } from './utils.js?v=23.90.25';
-import { т, английский } from './i18n.js?v=23.90.25';
-import { уверены } from './confirm-erase.js?v=23.90.25';
-import { КАТАЛОГ, списокВыключенного, каталогДляНастроек, ЧИСЛА_ХОДА, сколькоЗаХод } from './deep-fields.js?v=23.90.25';
-import { КАТАЛОГ_СЖАТИЯ, ПУТИ_СЖАТИЯ, лимитПоля, подписьЛимита, очиститьЛимиты, МАКС_СЛОВ, МАКС_ПУНКТОВ } from './compact-fields.js?v=23.90.25';
-import { КАТАЛОГ_СВОДКИ, ОСНОВА_СВОДКИ, ПУТИ_СВОДКИ, выборСводки, выборСвой, имяПункта, пунктВыключен } from './summary-fields.js?v=23.90.25';
-import { hudБлоки } from './hud-block.js?v=23.90.25';
-import { карточкаСводки } from './render/summary-card.js?v=23.90.25';
-import { оценкаТокенов } from './token-budget.js?v=23.90.25';
-import { ВИДЫ_СТАТОВ, ЧЬИ_СТАТЫ, ВКЛАДКИ_ИСТОРИИ, ШАБЛОН_СВОИХ, ЗНАКИ_СТАТОВ, ЦВЕТА_СТАТОВ, СВОЙ_ЦВЕТ, цветСтата } from './custom-stats.js?v=23.90.25';
+import { settings } from './settings.js?v=23.90.26';
+import { escapeHtml, mapKey } from './utils.js?v=23.90.26';
+import { т, английский } from './i18n.js?v=23.90.26';
+import { уверены } from './confirm-erase.js?v=23.90.26';
+import { КАТАЛОГ, списокВыключенного, каталогДляНастроек, ЧИСЛА_ХОДА, сколькоЗаХод } from './deep-fields.js?v=23.90.26';
+import { КАТАЛОГ_СЖАТИЯ, ПУТИ_СЖАТИЯ, лимитПоля, подписьЛимита, очиститьЛимиты, МАКС_СЛОВ, МАКС_ПУНКТОВ } from './compact-fields.js?v=23.90.26';
+import { КАТАЛОГ_СВОДКИ, ОСНОВА_СВОДКИ, ПУТИ_СВОДКИ, выборСводки, выборСвой, имяПункта, пунктВыключен } from './summary-fields.js?v=23.90.26';
+import { hudБлоки } from './hud-block.js?v=23.90.26';
+import { карточкаСводки } from './render/summary-card.js?v=23.90.26';
+import { оценкаТокенов } from './token-budget.js?v=23.90.26';
+import { ВИДЫ_СТАТОВ, ЧЬИ_СТАТЫ, ВКЛАДКИ_ИСТОРИИ, ШАБЛОН_СВОИХ, ЗНАКИ_СТАТОВ, ЦВЕТА_СТАТОВ, СВОЙ_ЦВЕТ, цветСтата } from './custom-stats.js?v=23.90.26';
 
 // --- Глубокая настройка -------------------------------------------------------
 
@@ -28,7 +28,7 @@ export function разметкаГлубокой() {
   return `<details class="hud-set-group hud-set-sub hud-fine" id="hud-fine">
     <summary>🔬 Глубокая настройка <span class="hud-fine-count"></span></summary>
     <div class="hud-set-body">
-      <div class="hud-set-note">Внутри каждого блока — каждое поле, а где в поле несколько данных, то и каждое из них. Снятая галочка убирает это из промта (модель перестаёт писать) и с карточки — и в старых сообщениях тоже. Блок целиком выключается галочками выше.</div>
+      <div class="hud-set-note">Внутри каждого блока — каждое поле, а где в поле несколько данных, то и каждое из них. Снятая галочка убирает это из промта (инструкции модели) (модель перестаёт писать) и с карточки — и в старых сообщениях тоже. Блок целиком выключается галочками выше.</div>
       <label class="hud-set-check hud-fine-comms" title="Современный мир, где люди пишут друг другу бумажные письма">✉️ Связь в современности:
         <select id="hud-modern-comms" class="hud-theme-select-input">
           ${[['phone', '📱 Телефон'], ['letters', '✉️ Письма вместо телефона'], ['both', '📱✉️ Телефон и письма']].map(([к, п]) => `<option value="${к}"${(settings.modernComms || 'phone') === к ? ' selected' : ''}>${п}</option>`).join('')}
@@ -89,7 +89,7 @@ export function разметкаСжатия() {
     <summary>🗜️ Сжатые значения <span class="hud-fine-count"></span></summary>
     <div class="hud-set-body">
       <label class="hud-set-check" title="Промт перестаёт просить «как можно подробнее»: у отмеченных полей появляется жёсткий размер — сколько слов и пунктов. HUD короче, ответ дешевле и быстрее. Размеры — в «Глубокой настройке» ниже."><input type="checkbox" id="hud-compact" ${settings.hudCompact === true ? 'checked' : ''}><span>🗜️ Сжимать значения полей</span></label>
-      <div class="hud-set-note">Отмеченные поля модель пишет коротко, в пределах размера: мысли — до 15 слов, ключевые мысли — до 3 пунктов по 6 слов, дневник — до 80 слов. Неотмеченные — как прежде, подробно. Поле выключенного блока не сжимается — его и так нет в промте.</div>
+      <div class="hud-set-note">Отмеченные поля модель пишет коротко, в пределах размера: мысли — до 15 слов, ключевые мысли — до 3 пунктов по 6 слов, дневник — до 80 слов. Неотмеченные — как прежде, подробно. Поле выключенного блока не сжимается — его и так нет в промте (инструкции модели).</div>
       <div class="hud-fine-tree" id="hud-squeeze-tree"></div>
       <div class="hud-set-apps"><button type="button" class="hud-theme-act" id="hud-squeeze-all" title="Сжать все поля из списка">Отметить все</button><button type="button" class="hud-theme-act" id="hud-squeeze-none" title="Вернуть всем полям обычную длину">Снять все</button></div>
     </div>
@@ -279,7 +279,7 @@ export function разметкаСвоихСтатов() {
       <div class="hud-set-body">
         <div class="hud-set-note">Общий текст для всех статов. Список статов встаёт на место {{stats}} (если его убрать — в конец). Пусто — общий текст по умолчанию.</div>
         <textarea class="text_pole hud-cst-prompt" id="hud-cst-prompt" rows="6"></textarea>
-        <div class="hud-set-apps"><button type="button" class="hud-theme-act" id="hud-cst-prompt-reset" title="Вернуть общий текст промта своих статов по умолчанию вместо своего">Вернуть общий текст</button></div>
+        <div class="hud-set-apps"><button type="button" class="hud-theme-act" id="hud-cst-prompt-reset" title="Вернуть общий текст промта (инструкции модели) своих статов по умолчанию вместо своего">Вернуть общий текст</button></div>
       </div>
     </details>`;
 }
@@ -480,7 +480,7 @@ export function подключитьРазделы(основа) {
       основа.saveSettings();
     });
     document.getElementById('hud-cst-prompt-reset')?.addEventListener('click', async () => {
-      if (settings.customStatsPrompt && !await уверены({ текст: 'Ваш текст промпта заменится встроенным.', кнопка: 'Вернуть встроенный' })) return;
+      if (settings.customStatsPrompt && !await уверены({ текст: 'Ваш текст промпта (инструкции модели) заменится встроенным.', кнопка: 'Вернуть встроенный' })) return;
       settings.customStatsPrompt = '';
       промт.value = ШАБЛОН_СВОИХ;
       основа.saveSettings();

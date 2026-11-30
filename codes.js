@@ -43,6 +43,8 @@ const ПЕРЕХВАТ = { tg: 'target', cn: 'chatName', pp: 'participants', ms:
 const ТЕЛЕФОН = {
   ow: 'owner', ct: 'contacts', gl: 'gallery', nb: 'notes', mp: 'maps', sq: 'search', wl: 'wallet', cl: 'calendar', hl: 'health',
   pics: 'gallery', cal: 'calendar',
+  // Чужая рука (phone-hand.js): у кого телефон, если не у владельца — «Вера; o».
+  hd: 'holder',
 };
 const ПОЛЯ_ТЕЛЕФОНА = {
   contacts: { n: 'name', nte: 'note', nt: 'note', rn: 'realName' },

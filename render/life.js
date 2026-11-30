@@ -18,25 +18,26 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.25';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.25';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.25';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.25';
-import { settings } from '../settings.js?v=23.90.25';
-import { полеВкл } from '../deep-fields.js?v=23.90.25';
-import { градусы } from '../units.js?v=23.90.25';
-import { разобратьХод } from './carryover.js?v=23.90.25';
-import { моментСцены } from './intimacy.js?v=23.90.25';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.25';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.25';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.25';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.25';
-import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.25';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.25';
-import { английский } from '../i18n.js?v=23.90.25';
-import { чейТелефон } from '../phone-owner.js?v=23.90.25';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.25';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.25';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.26';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.26';
+import { тотЖеПоток } from '../story-time.js?v=23.90.26';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.26';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.26';
+import { settings } from '../settings.js?v=23.90.26';
+import { полеВкл } from '../deep-fields.js?v=23.90.26';
+import { градусы } from '../units.js?v=23.90.26';
+import { разобратьХод } from './carryover.js?v=23.90.26';
+import { моментСцены } from './intimacy.js?v=23.90.26';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.26';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.26';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.26';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.26';
+import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.26';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.26';
+import { английский } from '../i18n.js?v=23.90.26';
+import { чейТелефон } from '../phone-owner.js?v=23.90.26';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.26';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.26';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -504,18 +505,33 @@ export function журналБыта(chat, конец = chat ? chat.length : 0, 
     if (!d) continue;
     const t = моментСцены(d.scene);
     if (!t) continue;
-    // Идём от конца: на скачке времени сюжета дальше не читаем (см. ниже).
-    const позже = ходы.length ? ходы[ходы.length - 1].t : null;
-    if (позже !== null && (позже - t > 14 * СУТКИ || t - позже > 2 * СУТКИ)) break;
     ходы.push({ d, t, j });
   }
   if (!готовые) ходы.reverse();
-  // Скачок времени сюжета — «три года спустя» (больше 14 суток вперёд) или
-  // флешбэк (больше 2 суток назад): быт начинается заново с последнего куска,
-  // иначе вышло бы «1318 сут. без душа» от душа другой эпохи.
+  // Ходы — по времени сюжета, а не по порядку в чате (story-time.js): флешбэк
+  // в чате идёт позже, а случился раньше. Ход журнала — последний; всё, что в
+  // сюжете было после него, в его быт не входит. Флешбэк «про вчера» встаёт во
+  // вчерашний день, у самого флешбэка — свой быт тех дней.
+  // Внутри одного куска (настоящее или тот же флешбэк) порядок — как в чате:
+  // модель путает время на полчаса назад, и ход не должен выпадать из быта.
+  // Ходы другого куска встают на свою дату.
+  if (ходы.length) {
+    const последний = ходы[ходы.length - 1].j;
+    let бег = -Infinity;
+    for (const х of ходы) {
+      if (готовые || тотЖеПоток(последний, х.j, chat)) { бег = Math.max(бег, х.t); х.t = бег; х.свой = true; }
+    }
+    const конецВремени = ходы[ходы.length - 1].t;
+    const своё = ходы.filter(х => х.свой || х.t <= конецВремени).sort((а, б) => а.t - б.t || а.j - б.j);
+    ходы.length = 0;
+    ходы.push(...своё);
+  }
+  // Скачок времени сюжета — «три года спустя» (больше 14 суток без ходов):
+  // быт начинается заново с последнего куска, иначе вышло бы «1318 сут. без
+  // душа» от душа другой эпохи. Далёкий флешбэк по дате встаёт до этого
+  // разрыва и в быт настоящего не попадает.
   for (let k = ходы.length - 1; k > 0; k--) {
-    const шаг = ходы[k].t - ходы[k - 1].t;
-    if (шаг > 14 * СУТКИ || шаг < -2 * СУТКИ) { ходы.splice(0, k); break; }
+    if (ходы[k].t - ходы[k - 1].t > 14 * СУТКИ) { ходы.splice(0, k); break; }
   }
   if (!ходы.length) return null;
   const сейчас = ходы[ходы.length - 1].t;

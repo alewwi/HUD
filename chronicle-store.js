@@ -13,11 +13,11 @@
 // Пополняется сама: при открытии чата — фоном, по кусочку, все HUD, которых в
 // летописи ещё нет; после каждого ответа, свайпа и правки — последние ходы.
 
-import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.90.25';
-import { extractHudBlock } from './hud-block.js?v=23.90.25';
-import { развернутьHUD } from './offload.js?v=23.90.25';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.25';
-import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.25';
+import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.90.26';
+import { extractHudBlock } from './hud-block.js?v=23.90.26';
+import { развернутьHUD } from './offload.js?v=23.90.26';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.26';
+import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.26';
 
 const кэш = new Map();   // имя файла → { хранилище: { [КЛЮЧ_ЛЕТОПИСИ]: … }, карта, загрузка, таймер }
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
@@ -198,19 +198,67 @@ const персонажЧата = (c) => {
   if (c && c.groupId) return null; // у группы нет одного персонажа
   return id !== undefined && id !== null && Number(id) >= 0 ? c.characters?.[id] || null : null;
 };
-/** Чаты персонажа открытого чата: [{ id, сообщений, integrity, летопись }]. */
+// Список чатов персонажа. С метаданными Таверна читает каждый файл целиком
+// и шлёт метаданные всех чатов: на 22 чатах по 20–70 МБ это 5–10 секунд и
+// 17 МБ ответа (2026-11-30), и всё это время сервер занят — анализ ждал его
+// в очереди. Поэтому: имена файлов (simple — миллисекунды) + что знали о
+// чатах прошлый раз (localStorage), а число сообщений уточняется фоном.
+// integrity у файла не меняется — метаданные нужны, только если появился
+// чат, которого ещё не видели.
+const КЛЮЧ_СПИСКА = 'hud_char_chats_';
+function прочитатьСписок(аватар) {
+  try { const о = JSON.parse(localStorage.getItem(КЛЮЧ_СПИСКА + аватар) || 'null'); return о && typeof о === 'object' ? о : {}; } catch (_) { return {}; }
+}
+function сохранитьСписок(аватар, о) {
+  try { localStorage.setItem(КЛЮЧ_СПИСКА + аватар, JSON.stringify(о)); } catch (_) { /* не поместилось — в следующий раз спросим заново */ }
+}
+const записьЧата = (id, о) => ({
+  id, сообщений: Number(о && о.n) || 0, integrity: (о && о.i) || '',
+  летопись: о ? свойФайлЛетописи({ chatMetadata: { integrity: о.i || undefined }, chatId: id }) : null,
+  известен: !!о,
+});
+async function спросить(c, п, тело) {
+  const заголовки = typeof c.getRequestHeaders === 'function' ? c.getRequestHeaders() : { 'Content-Type': 'application/json' };
+  const r = await fetch('/api/characters/chats', { method: 'POST', headers: заголовки, body: JSON.stringify({ avatar_url: п.avatar, ...тело }) });
+  if (!r.ok) throw new Error('список чатов: ' + r.status);
+  const д = await r.json();
+  return Array.isArray(д) ? д.filter(ч => ч && ч.file_id) : [];
+}
+/**
+ * Чаты персонажа сразу: имена файлов и прошлое знание о них
+ * [{ id, сообщений, integrity, летопись, известен }]. У чата, которого ещё
+ * не видели, летопись null, а сообщений 0 — их даст чатыПерсонажа().
+ */
+export async function чатыПерсонажаСразу() {
+  const c = ctx();
+  const п = персонажЧата(c);
+  if (!п || !п.avatar) return [];
+  const знали = прочитатьСписок(п.avatar);
+  return (await спросить(c, п, { simple: true })).map(ч => записьЧата(String(ч.file_id), знали[String(ч.file_id)]));
+}
+/** Чаты персонажа открытого чата с числом сообщений: [{ id, сообщений, integrity, летопись }]. */
 export async function чатыПерсонажа() {
   const c = ctx();
   const п = персонажЧата(c);
   if (!п || !п.avatar) return [];
-  const заголовки = typeof c.getRequestHeaders === 'function' ? c.getRequestHeaders() : { 'Content-Type': 'application/json' };
-  const r = await fetch('/api/characters/chats', { method: 'POST', headers: заголовки, body: JSON.stringify({ avatar_url: п.avatar, metadata: true }) });
-  const д = r.ok ? await r.json() : [];
-  if (!Array.isArray(д)) return [];
-  return д.filter(ч => ч && ч.file_id).map(ч => {
-    const integrity = ч.chat_metadata && ч.chat_metadata.integrity;
-    return { id: String(ч.file_id), сообщений: Number(ч.chat_items) || 0, integrity: integrity || '', летопись: свойФайлЛетописи({ chatMetadata: { integrity }, chatId: String(ч.file_id) }) };
-  });
+  const знали = прочитатьСписок(п.avatar);
+  const файлы = await спросить(c, п, { simple: true });
+  const новых = файлы.some(ч => !знали[String(ч.file_id)]);
+  let д = await спросить(c, п, новых ? { metadata: true } : {});
+  // Сообщений стало меньше — файл могли заменить другим чатом под тем же
+  // именем (импорт, восстановление из копии), и integrity из памяти уже не
+  // его. Переспрашиваем с метаданными.
+  const заменён = !новых && д.some(ч => знали[String(ч.file_id)] && (Number(ч.chat_items) || 0) < знали[String(ч.file_id)].n);
+  if (заменён) д = await спросить(c, п, { metadata: true });
+  const сМетаданными = новых || заменён;
+  const стало = {};
+  for (const ч of д) {
+    const id = String(ч.file_id);
+    const i = сМетаданными ? ((ч.chat_metadata && ч.chat_metadata.integrity) || '') : ((знали[id] && знали[id].i) || '');
+    стало[id] = { i, n: Number(ч.chat_items) || 0 };
+  }
+  сохранитьСписок(п.avatar, стало);
+  return Object.keys(стало).map(id => { const з = записьЧата(id, стало[id]); delete з.известен; return з; });
 }
 /**
  * Собрать летопись из файла чата персонажа (id — имя файла без .jsonl) и

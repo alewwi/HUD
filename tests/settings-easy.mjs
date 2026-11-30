@@ -26,8 +26,26 @@ const проверить = (что, ок, подробно = '') => { всего
 const сохранено = { n: 0 };
 const основа = { saveSettings: () => сохранено.n++ };
 
-// Заводские настройки — это «Полный».
-проверить('заводские настройки — полный HUD', Л.уровеньСейчас() === 'full');
+// Заводские значения без выбора — «Полный» по таблице 23.90.25 (тогда полный = заводские).
+проверить('до 23.90.26: заводские значения узнаются как «Полный»', Л.уровеньСейчас() === 'full');
+// Обновление: игрок выбрал «Лёгкий» до 23.90.26 — новые строки таблицы стоят по умолчанию.
+{
+  const старыйЛёгкий = { enablePhone: false, enableCasket: false, enableIntercepts: false, enableOverheard: false, enableDeadlines: false, enableTwists: false, enableInvitations: false,
+    betsList: false, consequences: false, enableCompanions: false, enableScars: false, enableNeglect: false, enableWeight: false, enableLife: false, enableVerbalDuel: false,
+    enableDiary: false, enableDreams: false, enableWorld: false, enableEconomy: false, enableEvents: false, enableCity: false, enableHoroscope: false, meanwhile: false,
+    factions: 'off', enableEraHolidays: false, holidayGen: false };
+  проверить('обновление: «Лёгкий» до 23.90.26 остаётся «Лёгким»', Л.уровеньСейчас(старыйЛёгкий) === 'light');
+  проверить('обновление: «Лёгкий» с одним блоком руками — «Своё»', Л.уровеньСейчас({ ...старыйЛёгкий, enableDiary: true }) === 'custom');
+  проверить('обновление: «Обычный» до 23.90.26 остаётся «Обычным»', Л.уровеньСейчас({ ...старыйЛёгкий, enablePhone: true, enableCasket: true, enableDeadlines: true, enableTwists: true,
+    enableInvitations: true, consequences: true, enableCompanions: true, enableScars: true, enableNeglect: true, enableLife: true, enableVerbalDuel: true, enableDiary: true,
+    enableWorld: true, enableEraHolidays: true, holidayGen: true }) === 'normal');
+  // Выбран после 23.90.26: снимок того, что поставил уровень; новая строка таблицы (её нет в снимке) не сбивает.
+  const выбран = { hudLevel: 'light', hudLevelSnap: { enablePhone: false, enableDiary: false, factions: 'off' }, enablePhone: false, enableDiary: false, factions: 'off' };
+  проверить('выбранный уровень со снимком узнаётся, даже если таблица выросла', Л.уровеньСейчас(выбран) === 'light');
+  проверить('выбранный уровень: правка руками — «Своё»', Л.уровеньСейчас({ ...выбран, enableDiary: true }) === 'custom');
+  проверить('выбранный уровень: близость (выбор 18+) не сбивает', Л.уровеньСейчас({ ...выбран, hudLevelSnap: { ...выбран.hudLevelSnap, enableUnderwear: true }, enableUnderwear: false }) === 'light');
+  проверить('выбранный уровень: старая таблица его не подменяет', Л.уровеньСейчас({ ...старыйЛёгкий, hudLevel: 'normal', hudLevelSnap: { enablePhone: true }, enablePhone: false }) === 'custom');
+}
 const доНабора = сохранено.n;
 Л.применитьВыбор('level', 'light', основа);
 проверить('набор — одним сохранением, а не на каждое поле', сохранено.n - доНабора === 1, String(сохранено.n - доНабора));
@@ -37,15 +55,24 @@ const доПовтора = сохранено.n;
 проверить('лёгкий: без телефона, мира, быта и дневника, с памятью, телом и боем', settings.enablePhone === false && settings.enableWorld === false && settings.enableLife === false && settings.enableDiary === false
   && settings.enableMemory === true && settings.enableBodyState === true && settings.enableCombat === true && settings.factions === 'off');
 проверить('лёгкий узнаётся', Л.уровеньСейчас() === 'light' && сохранено.n > 0);
+проверить('выбор уровня запоминается со снимком', settings.hudLevel === 'light' && settings.hudLevelSnap && settings.hudLevelSnap.enablePhone === false && !('enableUnderwear' in settings.hudLevelSnap));
 Л.применитьВыбор('level', 'normal', основа);
 проверить('обычный: телефон, мир, быт, дневник — да; гороскоп, экономика, сны, перехваты — нет', settings.enablePhone && settings.enableWorld && settings.enableLife && settings.enableDiary
   && !settings.enableHoroscope && !settings.enableEconomy && !settings.enableDreams && !settings.enableIntercepts && Л.уровеньСейчас() === 'normal');
 settings.enableHoroscope = true;
 проверить('блок, включённый руками, — «своё»', Л.уровеньСейчас() === 'custom');
 Л.применитьВыбор('level', 'full', основа);
-проверить('полный — заводские значения', Л.РАЗМЕР_HUD.every(([к]) => String(settings[к]) === String(defaultSettings[к])) && Л.уровеньСейчас() === 'full');
+проверить('полный — включено всё', Л.РАЗМЕР_HUD.every(([к, , , , полный]) => (typeof полный !== 'boolean' || полный === true) && String(settings[к]) === String(полный)) && Л.уровеньСейчас() === 'full');
+проверить('полный: и то, что по умолчанию выключено', settings.userAllFields === true && settings.enableUnderwear === true && settings.pregnancySerious === true && settings.medLaw === true && settings.factions === 'both');
 проверить('уровни отличаются: лёгкий < обычный < полный по числу включённого', (() => { const вкл = (у) => Л.наборУровня(у).filter(п => п[2] === true).length; return вкл('light') < вкл('normal') && вкл('normal') < вкл('full'); })());
-проверить('вид на экране уровни не трогают', !Л.РАЗМЕР_HUD.some(([к]) => ['enableFamilyTree', 'enableSceneClock', 'enableTempo', 'enablePerception'].includes(к)));
+проверить('чистый вид на экране уровни не трогают', !Л.РАЗМЕР_HUD.some(([к]) => ['enableSceneClock', 'initials', 'heraldry', 'phoneChatAvatars', 'enableRestHints'].includes(к)));
+проверить('уровни видят новые пункты: доверие, беременность, цикл, чужая рука', ['trustLocks', 'trustPace', 'enablePregnancy', 'enableMenstruation', 'phoneHand', 'userChat'].every(к => Л.РАЗМЕР_HUD.some(с => с[0] === к)));
+проверить('у каждой строки уровня — пять значений', Л.РАЗМЕР_HUD.every(с => с.length === 5));
+{ const было = settings.nsfwPrompt; settings.nsfwPrompt = 'never'; settings.enableUnderwear = false; Л.применитьВыбор('level', 'full', основа);
+  проверить('18+ «нет»: полный не включает близость', settings.enableUnderwear === false && Л.уровеньСейчас() === 'full');
+  Л.применитьВыбор('adult', 'yes', основа);
+  проверить('18+ «да» при «Полном»: близость как в полном, с бельём', settings.enableUnderwear === true && settings.enableIntimacyCues === true && Л.уровеньСейчас() === 'full');
+  settings.nsfwPrompt = было; }
 
 // 18+.
 Л.применитьВыбор('adult', 'no', основа);
@@ -71,6 +98,7 @@ settings.nsfwPrompt = 'always';
 // Первый запуск.
 const новичок = {};
 Л.первыйЗапуск(новичок);
+проверить('первый запуск запоминает «Обычный»', новичок.hudLevel === 'normal' && новичок.hudLevelSnap && новичок.hudLevelSnap.enablePhone === true);
 проверить('первый запуск: обычный HUD и «Основные», с отметкой «не сверено»', новичок.settingsView === 'simple' && Л.уровеньСейчас(новичок) === 'normal' && новичок.hudFirstRun === true);
 проверить('у прежних пользователей панель как была', defaultSettings.settingsView === 'all');
 
@@ -89,7 +117,7 @@ const цены = Л.посчитатьЦены((о) => Object.keys(settings).fil
 }
 
 // Поля, на которые ссылается модуль, есть в панели.
-const ui = fs.readFileSync(path.join(КОРЕНЬ, 'settings-ui.js'), 'utf8') + fs.readFileSync(path.join(КОРЕНЬ, 'settings-deep.js'), 'utf8');
+const ui = ['settings-ui.js', 'settings-deep.js', 'trust-stages-settings.js'].map(f => fs.readFileSync(path.join(КОРЕНЬ, f), 'utf8')).join('\n');
 const естьПоле = (id) => ui.includes(`'${id}'`) || ui.includes(`"${id}"`);
 const нетПолей = [...new Set([...Л.РАЗМЕР_HUD.map(с => с[1]), ...Object.values(Л.НАБОРЫ).flatMap(н => Object.values(н).flat().map(п => п[1])), ...Л.ЗАВИСИМЫЕ.flat().filter(x => typeof x === 'string'), ...Л.ТОНКИЕ, 'hud-auto-inject', 'hud-separate', 'hud-cache-stable'])].filter(id => !естьПоле(id));
 проверить('все поля быстрого старта, зависимых и тонких — в панели', !нетПолей.length, нетПолей.join(', '));

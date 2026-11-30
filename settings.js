@@ -673,6 +673,8 @@ export const defaultSettings = {
   // в него идёт — ниже. userChatNote — сказать следующему ответу, что игрок писал.
   userChat: true,
   userChatNote: true,
+  // Чужая рука (phone-hand.js): телефон персонажа в руках игрока — писать его контактам от его имени.
+  phoneHand: true,
   userChatHistory: 6,
   userChatCard: true,
   userChatPersona: true,

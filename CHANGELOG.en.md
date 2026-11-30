@@ -4,6 +4,36 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.26 — 2026-12-01
+
+### Added
+- ✋ "Someone else's hand": the character's phone can end up with the player. A "✋ Take the phone" button above the chat list, or the model itself writes who holds the phone and whether it is unlocked. A locked phone is read-only until the player picks how they opened it: knows the code, peeked at it, the sleeping owner's finger or face, the owner handed it over. An unlocked one lets you text the owner's contacts as the owner: they reply to the owner and don't know the player is writing, and a call from someone else's phone gives away a different voice. "Give the phone back" returns it. In the next reply the model learns who holds the phone and what the player secretly wrote. Where: "Phone" → "✋ Someone else's hand" (on).
+- 📈 Archive → "Relations": "Trust curves" of the main pairs — the card character and the player (in a group, each member with the player) plus romantic pairs. Exes, family, friends, arranged engagements and group entries are left out. Per pair: trust turn by turn both ways, now, peak, low, growth over 10 turns and the stage; "Moments" list key events ★, stage changes and holds ("pace held it · the model wanted N"). The numbers are the ones HUD showed, for the whole chat: trust stages now keep a log of turns where the screen showed a different number than the model wrote.
+- 🕰 Flashbacks in the archive: past days sit in the timeline at their own date marked "past", undated past goes into "Some time before". "Story time passed" counts the present only, flashbacks on a separate line. On the trust curve a flashback is dotted.
+- ❓ Every archive tab has a "?" "What's here" — what it shows and where it comes from; also a "?" by the message numbers and by "Chronicle". They open on tap, on a phone too.
+
+### Changed
+- A faster archive: the character's other chats are found in a fraction of a second instead of 5–10 seconds — the list opens at once and the message counts are filled in the background. While that search ran the server was busy and the analysis waited for it; not any more. The analysis no longer stalls on very long replies.
+- Archive tabs "Places", "Who with whom", "Music" and "Chat" (were "Places atlas", "Relationship map", "Soundtrack", "Dashboard"). "How much you roleplay" lives in "Chat", mood changes by turn in "Mood": the same things used to sit in two places. Plainer labels: "HUDs not read", "places", "links between characters", "Swipes", "Repetition", "sittings" instead of "sessions".
+- Archive: one person, one name in every tab ("Nolan" and "Nolan Reyes" are one). Different surnames are not merged, except a surname changed by marriage (the fiancée and the wife of the same man); relatives with the same name — a father and son — also stay two people when the relationships record the kinship.
+- Archive: one place written in Russian and English ("Ларсен-Тауэр" and "Larsen Tower") is one place; a character's pose after a comma no longer splits a place in two. Weather is counted by kind (rain, wind, fog…), not as a list of one-off phrases.
+- The "Light / Normal / Full" presets cover every "What the HUD shows" item (33 before, 95 now); "Full" turns everything on. The chosen level no longer drops to "Custom" after an update, and "Custom" shows its token cost. Where: Settings → 🚀 Quick start → 📦 How much HUD.
+- "When the HUD is written" is one list: with the reply, as a separate request or only on the button (Settings → 🤖 How the HUD is made). Settings items moved to where they belong, and the words "user", "prompt", "regen" got explanations.
+- Incompatible phone settings can no longer be picked together — a note explains why; a pale item tells on tap what to turn on.
+- Items deleted or renamed with ✎ no longer come back from earlier turns — neither to the card nor to the model request. Each turn's previous HUD stays in «↶».
+- Edit ✎: tapping an avatar or the edge of a row opens that item, not the whole list; the second phone edits like the main one. Delete buttons are labelled («✕ remove entry #N»), deleting the whole item is its own red row, and the question names the item.
+- Chat replies and calls get a firm "you write as X and only X" instead of "don't write for the player".
+- "nc" (no change) is filled in from the previous turn everywhere — in secrets, parts split by "|" and ";", labelled fields, multi-line entries. The card no longer shows "nc".
+
+### Fixed
+- Two characters with similar names in one turn are no longer merged into one when one's relationships record kinship with the other.
+- The player's relationships reach the archive again: without a "Name" field for the player they were dropped entirely.
+- "Cloudless" no longer shows as cloudy weather.
+- The archive recalculates after a change of stages, pace, a lock or the "This is a flashback" mark; dates without a year no longer inflate the story length.
+- Restoring a trash deletion with «↶» no longer adds the item to the latest HUD when it wasn't there; swiping away and back no longer reverts a ✎ edit.
+- The "Who is in the scene" window of the closed-scene chip no longer slides past the top of the screen on a phone.
+- The music source no longer shows two options selected; settings search doesn't count hidden items; "18+: yes" with "Full" brings back intimacy details; items go pale without their main setting.
+
 ## 23.90.25 — 2026-11-30
 
 ### Added

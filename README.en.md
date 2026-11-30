@@ -665,7 +665,13 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.25**:
+The latest version is **23.90.26**:
+
+- ✋ "Someone else's hand": the character's phone can end up with the player — to read it, and when unlocked, to text the owner's contacts as the owner.
+- Archive: "Trust curves" of the main pairs and flashbacks in the timeline. Plainer tab names, a "?" explainer on every tab, the character's other chats found in a fraction of a second. One person and one place keep one name in every tab, and relatives with the same name stay apart.
+- The "Light / Normal / Full" presets cover every HUD item, "When the HUD is written" is a single list, and settings sit where they belong.
+- Items deleted with ✎ no longer come back from earlier turns; editing opens a single item, and delete buttons are labelled.
+- "nc" is filled in from the previous turn everywhere and no longer shows on the card.
 
 - 🚪 Closed scene: while it is closed, the model brings in no new people and does not cut away to others; it closes by itself during intimacy or by hand. New setting "Parallel scenes in the message".
 - Phone: widgets in three sizes, rearranging apps and the dock, a second page, money transfers in chats, updated apps and clear settings. Animations run only under the mouse or after a tap.

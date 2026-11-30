@@ -12,7 +12,7 @@
 // округлый) — по теме, тем же классом на <html>, что у остальных значков
 // (render/hud-icons.js, css/platform.css).
 
-import { settings } from '../settings.js?v=23.90.25';
+import { settings } from '../settings.js?v=23.90.26';
 
 export const значкиШапки = (s = settings) => s.iconSet !== 'emoji';
 
@@ -64,6 +64,8 @@ export function значокДаты() {
 export const ЗНАЧОК_СПРОСИТЬ = svg('<path d="M4.5 18.5V7a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v6.5a3 3 0 0 1-3 3H8.3Z"/><path d="M10.3 8.6a1.9 1.9 0 1 1 2.6 1.75c-.55.22-.9.7-.9 1.3v.25M12 14.3h.01"/>', 'is-ask');
 export const ЗНАЧОК_ОБНОВИТЬ = svg('<path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.8 3.6v3.6h-3.6M6.2 20.4v-3.6h3.6"/>', 'is-regen');
 export const ЗНАЧОК_РАСКРЫТЬ = svg('<path d="m6 9.5 6 6 6-6"/>', 'is-chevron');
+// Флешбэк: часы со стрелкой против хода — время назад.
+export const ЗНАЧОК_ПРОШЛОЕ = svg('<path d="M4.6 9.2A8 8 0 1 1 4 12.5"/><path d="M4.2 4.8v4.6h4.6"/><path d="M12 8v4.2l2.8 1.8"/>', 'is-past');
 export const ЗНАЧОК_СОЗДАТЬ = svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>', 'is-create');
 
 /** Метка шапки: значок или эмодзи — по настройке. */
@@ -77,6 +79,7 @@ export function меткаШапки(что, данные = {}) {
     case 'обновить': return значки ? ЗНАЧОК_ОБНОВИТЬ : '🔄';
     case 'раскрыть': return значки ? ЗНАЧОК_РАСКРЫТЬ : '▼';
     case 'создать': return значки ? ЗНАЧОК_СОЗДАТЬ : '➕';
+    case 'прошлое': return значки ? ЗНАЧОК_ПРОШЛОЕ : '⏪';
     default: return '';
   }
 }

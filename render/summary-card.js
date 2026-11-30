@@ -13,11 +13,11 @@
 // выключить (настройка summaryCards). Если в том же сообщении есть полная
 // карточка HUD, нажатие на сводку раскрывает её.
 
-import { escapeHtml } from '../utils.js?v=23.90.25';
-import { значокЧасов, значокПогоды, значокДаты } from './topbar-icons.js?v=23.90.25';
-import { settings } from '../settings.js?v=23.90.25';
-import { т, тМодели, кодЯзыка } from '../i18n.js?v=23.90.25';
-import { меткиСводки } from '../summary-fields.js?v=23.90.25';
+import { escapeHtml } from '../utils.js?v=23.90.26';
+import { значокЧасов, значокПогоды, значокДаты } from './topbar-icons.js?v=23.90.26';
+import { settings } from '../settings.js?v=23.90.26';
+import { т, тМодели, кодЯзыка } from '../i18n.js?v=23.90.26';
+import { меткиСводки } from '../summary-fields.js?v=23.90.26';
 
 // Метки пунктов сводки, выбранных игроком сверх основы («Мысли: …»): по-русски,
 // на языке интерфейса и на языке модели (сводку пишет тМодели). Список
@@ -119,7 +119,8 @@ export function видПогоды(текст) {
   if (/дожд|ливн|ливен|морос|rain|drizzle|shower/.test(t)) return 'weather-rain';
   if (/туман|дымк|мгл|fog|mist|haze/.test(t)) return 'weather-fog';
   if (/ветер|ветр|бриз|шторм|wind|breeze|gust/.test(t)) return 'weather-wind';
-  if (/облач|пасмур|туч|хмур|cloud|overcast/.test(t)) return 'weather-cloudy';
+  // «Безоблачно», cloudless — это ясно, а не облачно.
+  if (/(?<!без)облач|пасмур|туч|хмур|cloud(?!less)|overcast/.test(t)) return 'weather-cloudy';
   return 'weather-clear';
 }
 function фазаСуток(время, сутки) {

@@ -7,14 +7,15 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.25';
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.25';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.25';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.25';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.25';
-import { settings } from '../settings.js?v=23.90.25';
-import { ответыПроДядей } from './family-asks.js?v=23.90.25';
-import { законностьДляДрева } from './medieval-life.js?v=23.90.25';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.26';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.26';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.26';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.26';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.26';
+import { settings } from '../settings.js?v=23.90.26';
+import { ответыПроДядей } from './family-asks.js?v=23.90.26';
+import { законностьДляДрева } from './medieval-life.js?v=23.90.26';
+import { нормаИмени } from '../archive-names.js?v=23.90.26';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';
@@ -46,6 +47,29 @@ export function parseRelationList(raw) {
 
 // Метка пола в начале «Внешности»: «М, …» / «Ж, …» (M/F по-английски).
 const меткаПола = (c) => { const m = String((c && (c.Ap ?? c['Внешность'])) ?? '').match(/^\s*([МЖMF])(?=$|[\s,.;:·—–-])/u); return m ? (/[МM]/u.test(m[1]) ? 'm' : 'f') : ''; };
+// Родство в «Отношениях» одного к другому («Leonard Ashby: сын») — точно
+// два человека, как бы ни совпадали имена: отец и сын с одним именем.
+// Себя в отношения не пишут, поэтому родной с созвучным именем — другой.
+const РОДНЯ_ТИПЫ = new Set(['parent', 'child', 'grandparent', 'grandchild', 'sibling', 'uncle', 'nephew', 'cousin', 'parentInLaw', 'childInLaw']);
+const имяЗаписи = (c) => String((c && (c.N || c['Имя'] || c.name || c.Name)) || '');
+// Родные тёзки, известные по всему чату (архив, history-analyzer.js, на время
+// своего разбора): в ходу, где родство ещё не записано, их тоже не сливаем.
+let родныеТёзки = null;
+export function задатьРодныхТёзок(набор) { родныеТёзки = набор && набор.size ? набор : null; }
+const тёзкиРодные = (а, б) => {
+  if (!родныеТёзки) return false;
+  const x = нормаИмени(имяЗаписи(а)), y = нормаИмени(имяЗаписи(б));
+  return x !== y && родныеТёзки.has(x) && родныеТёзки.has(y);
+};
+function роднаЗапись(а, б) {
+  const имяБ = имяЗаписи(б);
+  if (!имяБ) return false;
+  return parseRelationList((а && (а.Rl ?? а['Отношения'] ?? а.Rel)) || '').some(п => {
+    if (!п.target || п.группа || !namesLikelySame(п.target, имяБ)) return false;
+    const р = родствоИз(п.rel);
+    return !!(р && !р.чей && РОДНЯ_ТИПЫ.has(р.тип));
+  });
+}
 
 export function mergeCharacterRecords(characters) {
   const merged = [];
@@ -64,7 +88,7 @@ export function mergeCharacterRecords(characters) {
     }
     // Разные метки «М» и «Ж» — точно два человека, как бы ни были похожи имена.
     const пол = меткаПола(current);
-    const existing = merged.find(x => namesLikelySame(rawName, x.N || x['Имя'] || x.name || x.Name || '') && !(пол && меткаПола(x) && пол !== меткаПола(x)));
+    const existing = merged.find(x => namesLikelySame(rawName, x.N || x['Имя'] || x.name || x.Name || '') && !(пол && меткаПола(x) && пол !== меткаПола(x)) && !роднаЗапись(current, x) && !роднаЗапись(x, current) && !тёзкиРодные(current, x));
     if (!existing) {
       current.N = rawName;
       merged.push(current);
