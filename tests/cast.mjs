@@ -240,10 +240,10 @@ for (const [настройка, поле, название, значение, в
   const раньше = settings[настройка];
   for (const [вид, класс] of Object.entries(виды)) {
     settings[настройка] = вид;
-    const данные = { Имя: 'Софи', [поле]: значение };
+    const данные = { Имя: 'Элоди', [поле]: значение };
     for (const [кто, карточка] of [
       ['user', UI.buildUserHTML(данные, 'test-user', true, [])],
-      ['char:Софи', UI.buildCharacterHTML(данные, 'test-char', true, false)],
+      ['char:Элоди', UI.buildCharacterHTML(данные, 'test-char', true, false)],
     ]) {
       const кнопка = карточка.match(/<button\b[^>]*data-hud-gender="[^"]+"[^>]*>[\s\S]*?<\/button>/u)?.[0] || '';
       проверить(название + ' / ' + вид + ' / ' + кто, карточка.includes(класс) &&
@@ -253,7 +253,7 @@ for (const [настройка, поле, название, значение, в
   settings[настройка] = раньше;
 }
 const пары = { A: { ждёт: {} }, B: { ждёт: {} } };
-const сУведомлениями = { Имя: 'Софи', Возраст: '31', __ступениДоверия: пары };
+const сУведомлениями = { Имя: 'Элоди', Возраст: '31', __ступениДоверия: пары };
 for (const карточка of [UI.buildCharacterHTML(сУведомлениями, 'char-test', true, false), UI.buildUserHTML(сУведомлениями, 'user-test', true, [])]) {
   проверить('уведомление доверия не дублируется у имени внутри карточки', карточка.includes('hud-header') && !карточка.includes('hud-tab-attn'));
 }

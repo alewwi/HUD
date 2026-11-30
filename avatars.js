@@ -10,10 +10,10 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.26';
-import { settings } from './settings.js?v=23.90.26';
-import { getSafeUserName } from './utils.js?v=23.90.26';
-import { namesLikelySame } from './names.js?v=23.90.26';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.27';
+import { settings } from './settings.js?v=23.90.27';
+import { getSafeUserName } from './utils.js?v=23.90.27';
+import { namesLikelySame } from './names.js?v=23.90.27';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.
@@ -33,7 +33,7 @@ export function invalidateAvatarCache() { avatarUrlCache = {}; кэшМиниа�
 
 // --- Ручные аватарки -------------------------------------------------------
 // Нормализация имени для сравнения: регистр, ё/е и лишние пробелы не должны
-// мешать совпадению «Дарен Ларош» и «арес  бомонт».
+// мешать совпадению «Дарен Ларош» и «эдгар  харгрейв».
 function normName(s) {
   return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
 }

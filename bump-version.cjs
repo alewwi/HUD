@@ -58,6 +58,10 @@ for (const f of files) {
       if (выходитИзПапки) return m;
       return `${a}${spec}?v=${v}${z}`;
     });
+  // Импорт ради побочного действия без from: import './x.js?v=старая';
+  // его не меняли, и проверка в конце ругалась на «чужую версию».
+  out = out.replace(/(^\s*import\s+['"])(\.{1,2}\/[^'"?]+\.js)(\?v=[^'"]*)?(['"])/gm,
+    (_m, a, spec, _q, z) => `${a}${spec}?v=${v}${z}`);
   if (out !== src) pending.push({ file: f, text: out });
 }
 

@@ -12,10 +12,10 @@
 // Дальше она идёт только в следующий ответ — в снимке прошлого HUD и
 // заметкой «между ходами игрок писал…» (заметкаДляОтвета).
 
-import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.26';
-import { тотЖеСтрого, namesLikelySame } from './names.js?v=23.90.26';
-import { имяБезПриставки } from './utils.js?v=23.90.26';
-import { подписьПеревода } from './render/msg-parts.js?v=23.90.26';
+import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.27';
+import { тотЖеСтрого, namesLikelySame } from './names.js?v=23.90.27';
+import { имяБезПриставки } from './utils.js?v=23.90.27';
+import { подписьПеревода } from './render/msg-parts.js?v=23.90.27';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
@@ -754,7 +754,7 @@ export function зеркалоДвухТелефонов(data, { игрок, п�
   const ключ2 = Object.keys(чаты2).find(к => {
     if (!объект(чаты2[к])) return false;
     const люди = собеседникиЧата(к, с(чаты2[к]), игрок, настоящее2);
-    // Чат мог завестись под именем карточки с приставкой («THE REGENTS  Tristan Kingsley»).
+    // Чат мог завестись под именем карточки с приставкой («THE WARDENS  Adrian Winslow»).
     return люди.length === 1 && тотЖеСтрого(имяБезПриставки(люди[0]), имяБезПриставки(персонаж));
   });
   const ключ1 = Object.keys(чаты1).find(к => {

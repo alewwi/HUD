@@ -17,7 +17,8 @@ globalThis.document = { createElement: узел, querySelector: () => null, quer
 for (const k of ['info', 'debug', 'warn']) console[k] = () => {};
 const модуль = (имя) => import('file:///' + path.join(КОРЕНЬ, имя).replace(/\\/g, '/') + '?v=' + ВЕРСИЯ);
 
-const ФАЙЛ = process.argv[2] || path.resolve(КОРЕНЬ, '..', '..', 'chats', 'THE LANTERNS  Damian Hartley', 'THE_REGENTS_Tristan_Kingsley_2026_09_27@19h28m46s177ms_imported.jsonl');
+const ФАЙЛ = process.argv[2];
+if (!ФАЙЛ) { console.error('Укажите путь к копии чата (.jsonl): node tests/tools/render-away-stand.mjs <чат.jsonl>'); process.exit(1); }
 const ГЛАВНЫЙ = 'THE LANTERNS  Damian Hartley';
 const строки = fs.readFileSync(ФАЙЛ, 'utf8').trim().split('\n').map(s => JSON.parse(s));
 const чат = строки[0] && строки[0].chat_metadata && !('mes' in строки[0]) ? строки.slice(1) : строки;

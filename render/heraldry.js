@@ -13,17 +13,17 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.90.26';
-import { settings } from '../settings.js?v=23.90.26';
-import { старина } from '../era.js?v=23.90.26';
-import { примерМета } from '../sample-meta.js?v=23.90.26';
+import { escapeHtml } from '../utils.js?v=23.90.27';
+import { settings } from '../settings.js?v=23.90.27';
+import { старина } from '../era.js?v=23.90.27';
+import { примерМета } from '../sample-meta.js?v=23.90.27';
 
 const КЛЮЧ = 'tavernosHudArms';
 export const гербыВкл = () => старина() && settings.heraldry !== false;
 
 // --- Род и сословие ------------------------------------------------------------
 const ЧАСТИЦЫ = /(?:^|\s)(?:фон|von|де|ди|дю|de|di|du|van|ван|из|of|ап|ab|мак|mac|о'|o')\s+(\S.*)$/iu;
-/** «Ричард фон Вельт» → «вельт»; «Анна Грей» → «грей»; «Ульрих» → «ульрих». */
+/** «Рональд фон Вельт» → «вельт»; «Анна Грей» → «грей»; «Ульрих» → «ульрих». */
 export function родИмени(имя) {
   const s = String(имя || '').replace(/[«»"'„“”()]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!s) return '';
@@ -184,7 +184,7 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
     if (!кнопка) return;
     e.preventDefault(); e.stopPropagation();
     if (кнопка.closest('.hud-custom-preview-body')) return;
-    import('./heraldry-edit.js?v=23.90.26').then(м => м.открытьГерб(кнопка.dataset.hudArms, кнопка.dataset.role || ''))
+    import('./heraldry-edit.js?v=23.90.27').then(м => м.открытьГерб(кнопка.dataset.hudArms, кнопка.dataset.role || ''))
       .catch(err => console.error('[TavernOS HUD] окно герба не загрузилось:', err));
   }, true);
 }

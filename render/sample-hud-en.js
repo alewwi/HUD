@@ -43,7 +43,7 @@ export const ПРИМЕР_HUD = {
       St: 'not married, the relationship with Artyom is just beginning',
       Eo: '60%: her voice breaks, her cheeks burn; this afternoon at the workshop Anna read everything in her eyes',
       X: 'wy: Mark is against her relationship with Artyom; dys: 3; sg: cold war',
-      SxL: 'dt: 17.10.2024, 21:10, her living room; pr: Artyom Wolf, the person she loves; ak: started with a kiss by the door, the dress came unbuttoned in the hallway, went on on the sofa; en: still going',
+      SxL: 'dt: 17.10.2024, 21:10, her living room; pr: Artyom Wolf, the person she loves; ak: kissing from the doorway, took a while to reach the sofa; en: still going',
       SxC: '3',
       SxR: 'Nobody for the last six months; relieves the tension herself a couple of times a week, thinking of Artyom. High libido, fades only from fatigue and fights with her brother.',
       Ln: '«I thought you\'d never dare»; «Don\'t you dare joke right now»; «Stay… please»',

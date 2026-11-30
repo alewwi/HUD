@@ -12,14 +12,14 @@ const { settings } = await м('settings.js');
 const DU = await м('render/duel.js');
 
 // Дуэль: четыре хода спора, Мари отыгрывает.
-const тристан = { 'Имя': 'Дамиан', 'Глубина конфликта': 'wy: свадьба с Валерией; dys: 2; sg: open' };
-Object.defineProperty(тристан, '__hudИстория', { value: () => [
+const адриан = { 'Имя': 'Дамиан', 'Глубина конфликта': 'wy: свадьба с Валерией; dys: 2; sg: open' };
+Object.defineProperty(адриан, '__hudИстория', { value: () => [
   { назад: 1, данные: { 'Словесная дуэль': 'ini: Дамиан, 55; gv: Мари признала, что знала о помолвке; tn: укол' } },
   { назад: 2, данные: { 'Словесная дуэль': 'ini: Дамиан, 75; tn: спор' } },
   { назад: 3, данные: { 'Словесная дуэль': 'ini: Дамиан, 60; tn: холод' } },
 ] });
-Object.defineProperty(тристан, '__hudХод', { value: () => ({ memory: { timeline: ['12.06 21:00 - объявили помолвку с Валерией на свадьбе Холлоуэйов'] } }) });
-const дуэль = ['tug', 'scales', 'chart'].map(в => { settings.duelView = в; return `<h2>duelView: ${в}</h2>` + DU.buildDuel('ini: Мари, 70; gv: Дамиан уступил в деньгах; tn: ссора', тристан); });
+Object.defineProperty(адриан, '__hudХод', { value: () => ({ memory: { timeline: ['12.06 21:00 - объявили помолвку с Валерией на свадьбе Холлоуэйов'] } }) });
+const дуэль = ['tug', 'scales', 'chart'].map(в => { settings.duelView = в; return `<h2>duelView: ${в}</h2>` + DU.buildDuel('ini: Мари, 70; gv: Дамиан уступил в деньгах; tn: ссора', адриан); });
 delete settings.duelView;
 
 delete settings.sceneClockView;

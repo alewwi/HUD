@@ -17,8 +17,8 @@
 // HUD (и свайпе), где его сделали; модель узнаёт о нём заметкой в следующий
 // ответ и дальше пишет hd сама.
 
-import { settings } from './settings.js?v=23.90.26';
-import { namesLikelySame } from './names.js?v=23.90.26';
+import { settings } from './settings.js?v=23.90.27';
+import { namesLikelySame } from './names.js?v=23.90.27';
 
 const ПОЛЕ = 'hud_phone_hand';
 export const СПОСОБЫ = {

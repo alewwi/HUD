@@ -16,11 +16,11 @@
 // Полоса появляется, только когда есть что сказать, и не про сдвиг меньше
 // порога (settings.sceneClockMin, по умолчанию 15 минут).
 
-import { имяДляВкладки } from '../utils.js?v=23.90.26';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.26';
-import { settings } from '../settings.js?v=23.90.26';
-import { namesLikelySame } from '../names.js?v=23.90.26';
-import { ико, медаль } from './view-icons.js?v=23.90.26';
+import { имяДляВкладки } from '../utils.js?v=23.90.27';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.27';
+import { settings } from '../settings.js?v=23.90.27';
+import { namesLikelySame } from '../names.js?v=23.90.27';
+import { ико, медаль } from './view-icons.js?v=23.90.27';
 
 const МИН = 60000;
 const поле = (о, имя) => {

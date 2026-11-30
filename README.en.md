@@ -665,7 +665,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.26**:
+The latest version is **23.90.27**:
+
+- Examples in code, tests and stands use only made-up people and text; the World stand builds again.
 
 - ✋ "Someone else's hand": the character's phone can end up with the player — to read it, and when unlocked, to text the owner's contacts as the owner.
 - Archive: "Trust curves" of the main pairs and flashbacks in the timeline. Plainer tab names, a "?" explainer on every tab, the character's other chats found in a fraction of a second. One person and one place keep one name in every tab, and relatives with the same name stay apart.

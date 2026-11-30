@@ -14,15 +14,15 @@
 // обработчик кликов (events.js). Своего состояния у календаря нет: всё в
 // классах и data-атрибутах разметки.
 
-import { escapeHtml, defeatWI, имяБезПриставки } from '../utils.js?v=23.90.26';
-import { namesLikelySame } from '../names.js?v=23.90.26';
-import { G_ICONS } from './icons.js?v=23.90.26';
-import { праздникиГода } from './holidays.js?v=23.90.26';
-import { праздникиМираГода, скрытыеПраздникиЭпохи, деталиПраздника, ярмаркиЧата } from './holiday-lore.js?v=23.90.26';
-import { срокиНитей } from '../turn-notes.js?v=23.90.26';
-import { святцыВкл, постыГода, святыеГода, частиСегодня } from './almanac.js?v=23.90.26';
-import { православныйМир } from './holidays.js?v=23.90.26';
-import { settings } from '../settings.js?v=23.90.26';
+import { escapeHtml, defeatWI, имяБезПриставки } from '../utils.js?v=23.90.27';
+import { namesLikelySame } from '../names.js?v=23.90.27';
+import { G_ICONS } from './icons.js?v=23.90.27';
+import { праздникиГода } from './holidays.js?v=23.90.27';
+import { праздникиМираГода, скрытыеПраздникиЭпохи, деталиПраздника, ярмаркиЧата } from './holiday-lore.js?v=23.90.27';
+import { срокиНитей } from '../turn-notes.js?v=23.90.27';
+import { святцыВкл, постыГода, святыеГода, частиСегодня } from './almanac.js?v=23.90.27';
+import { православныйМир } from './holidays.js?v=23.90.27';
+import { settings } from '../settings.js?v=23.90.27';
 
 const МЕСЯЦЫ_РОД = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const МЕСЯЦЫ = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
@@ -447,7 +447,7 @@ export function обработатьКликКалендаря(e) {
   if (праздник) {
     e.preventDefault();
     const д = праздник.dataset;
-    import('./holiday-day.js?v=23.90.26').then(м => м.открытьПраздник({ имя: д.holName, модели: д.holModel, о: д.holAbout, дата: д.holDate, откуда: д.holFrom, год: +д.holYear || null, сцена: кал.dataset.scene || '', предпросмотр: !!кал.closest('.hud-custom-preview-body, .hud-custom-preview') }))
+    import('./holiday-day.js?v=23.90.27').then(м => м.открытьПраздник({ имя: д.holName, модели: д.holModel, о: д.holAbout, дата: д.holDate, откуда: д.holFrom, год: +д.holYear || null, сцена: кал.dataset.scene || '', предпросмотр: !!кал.closest('.hud-custom-preview-body, .hud-custom-preview') }))
       .catch(err => console.error('[TavernOS HUD] окно праздника не загрузилось:', err));
     return true;
   }
@@ -455,7 +455,7 @@ export function обработатьКликКалендаря(e) {
   const генератор = e.target.closest('.hud-cal-gen');
   if (генератор) {
     e.preventDefault();
-    import('./holiday-gen.js?v=23.90.26').then(м => м.открытьГенераторПраздников({ дата: кал.dataset.scene || '', год: parseDayMonth(кал.dataset.scene)?.y }))
+    import('./holiday-gen.js?v=23.90.27').then(м => м.открытьГенераторПраздников({ дата: кал.dataset.scene || '', год: parseDayMonth(кал.dataset.scene)?.y }))
       .catch(err => console.error('[TavernOS HUD] окно праздников не загрузилось:', err));
     return true;
   }

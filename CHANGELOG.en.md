@@ -4,6 +4,16 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.27 — 2026-12-01
+
+### Changed
+- Every example in code comments, tests and test stands now uses made-up people and made-up text. One line of the Customization sample (Lilian's last sex) is worded anew. Nothing changes in how the HUD works.
+
+### Fixed
+- Rearranging the phone home screen can no longer stay stuck on an old copy from the browser cache after an update: the version bump now refreshes that module too.
+- The World tab stand builds again: it skips World blocks that have their own stands instead of crashing on them.
+- The scene history stand no longer opens a chat from a hard-coded path: you pass the path to a chat copy when you run it.
+
 ## 23.90.26 — 2026-12-01
 
 ### Added
@@ -133,7 +143,7 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - old cards come back after scrolling stops, not during it; fewer freezes after a reply ends and on "Show more".
 
 ### Fixed
-- **The family tree no longer glues unrelated families together.** An entry about several people at once ("Cohen and Lyra: brother and sister", "Brandon and Leila: brother and friend") no longer makes each of them a relative — the card still shows it as one line.
+- **The family tree no longer glues unrelated families together.** An entry about several people at once ("Ethan and Tessa: brother and sister", "Gavin and Ingrid: brother and friend") no longer makes each of them a relative — the card still shows it as one line.
 - "Younger twin" from an outsider is a description, not kinship: when one person calls two people that, or the named person already has a twin. "His older/younger twin" works as before.
 
 ## 23.90.17 — 2026-11-29
@@ -963,7 +973,7 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 ## 23.89.46 — 2026-11-16
 
 ### Fixed
-- **Building up for everyone a gun involves.** The gun's "who" list was split on the letter «и» inside words, so a name like «Тристан» fell apart and that person got neither the plate nor the tab badge. Now «и» splits names only as a word. The same fault was in reading odd-coloured pet eyes.
+- **Building up for everyone a gun involves.** The gun's "who" list was split on the letter «и» inside words, so a name like «Адриан» fell apart and that person got neither the plate nor the tab badge. Now «и» splits names only as a word. The same fault was in reading odd-coloured pet eyes.
 - **Decide in one tab, badges update everywhere.** A gun that involves several people shows up for each of them; after "Suggest to the model" or "No thanks" the card rebuilds in a couple of seconds and the item leaves every tab and the bell.
 - **English interface.** "2 gifts", "5 gifts" and "N spells" stayed in Russian (two dictionary templates had a broken backslash). "Shields (as it was)", the "Labels («Timeline», «Money»…)" caption in Era look and the new Building up hint are translated.
 

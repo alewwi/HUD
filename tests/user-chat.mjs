@@ -309,9 +309,9 @@ const м2 = з2.chatsMap['Вера'].messages;
 проверить('зеркало: звонок игрока встал в телефон персонажа на своё место', м2.length === 4 && /\[CALL: incoming\]/.test(м2[2]) && /жду у входа/.test(м2[3]), JSON.stringify(м2));
 проверить('зеркало: повторный проход ничего не добавляет', U.зеркалоДвухТелефонов(з2, { игрок: 'Вера Лунина', персонаж: 'Олег Ракитин' }) === з2);
 проверить('свести: одинаковые «ок» подряд не склеиваются', U.свестиПереписки(['A -> B: ок | 1:00', 'A -> B: ок | 1:01'], ['A -> B: ок | 1:00', 'A -> B: ок | 1:01', 'B -> A: ну | 1:02'], 'B').length === 3);
-const ходП = { phone: { owner: 'THE REGENTS  Tristan Kingsley' }, chatsMap: {}, phone2: { phone: { owner: 'Софи' }, chatsMap: { 'THE REGENTS  Tristan Kingsley': { owner: 'Софи', messages: ['Софи -> THE REGENTS  Tristan Kingsley: ты где? | 20:00 | Unread'] } } } };
-const зП = U.зеркалоДвухТелефонов(ходП, { игрок: 'Софи', персонаж: 'Tristan Kingsley' });
-проверить('зеркало: чат под именем карточки с приставкой тоже виден у персонажа', зП.chatsMap['Софи']?.messages.length === 1, JSON.stringify(зП.chatsMap));
+const ходП = { phone: { owner: 'THE WARDENS  Adrian Winslow' }, chatsMap: {}, phone2: { phone: { owner: 'Элоди' }, chatsMap: { 'THE WARDENS  Adrian Winslow': { owner: 'Элоди', messages: ['Элоди -> THE WARDENS  Adrian Winslow: ты где? | 20:00 | Unread'] } } } };
+const зП = U.зеркалоДвухТелефонов(ходП, { игрок: 'Элоди', персонаж: 'Adrian Winslow' });
+проверить('зеркало: чат под именем карточки с приставкой тоже виден у персонажа', зП.chatsMap['Элоди']?.messages.length === 1, JSON.stringify(зП.chatsMap));
 const заметка2 = U.заметкаДляОтвета([{ чат: 'Олег', где: 'phx', строки: ['Вера -> Олег: бегу | 20:58 | Unread'] }], { игрок: 'Вера', персонаж: 'Олег', двое: true });
 проверить('заметка: неотвеченное можно ответить, чат на обоих телефонах', /may get their answer now/.test(заметка2) && /shows on both phones/.test(заметка2), заметка2);
 

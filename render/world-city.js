@@ -5,9 +5,9 @@
 // Оформление — в духе остальной вкладки, газетной полосы: биржевая сводка,
 // театральные билеты, сводка происшествий.
 
-import { escapeHtml, applyTooltips } from '../utils.js?v=23.90.26';
-import { settings } from '../settings.js?v=23.90.26';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.26';
+import { escapeHtml, applyTooltips } from '../utils.js?v=23.90.27';
+import { settings } from '../settings.js?v=23.90.27';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.27';
 // В средневековье — свои заголовки и без «ADMIT ONE» на билетах.
 const средневековье = () => старина();
 

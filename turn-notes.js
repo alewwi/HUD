@@ -21,27 +21,27 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.90.26';
-import { английский } from './i18n.js?v=23.90.26';
-import { flattenFieldValue } from './utils.js?v=23.90.26';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.26';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.26';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.26';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.26';
-import { статусОбещания } from './hud-expand.js?v=23.90.26';
-import { полеВкл } from './deep-fields.js?v=23.90.26';
-import { естьЗаглушкаHUD } from './hud-block.js?v=23.90.26';
-import { namesLikelySame } from './names.js?v=23.90.26';
-import { датаИзТекста, дм } from './render/conception.js?v=23.90.26';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.26';
-import { праздникиГода } from './render/holidays.js?v=23.90.26';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.26';
-import { заметкаМеста } from './render/place-lore.js?v=23.90.26';
-import { заметкаПоста } from './render/almanac.js?v=23.90.26';
-import { заметкаСил } from './render/powers.js?v=23.90.26';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.26';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте } from './body-cues.js?v=23.90.26';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.26';
+import { settings } from './settings.js?v=23.90.27';
+import { английский } from './i18n.js?v=23.90.27';
+import { flattenFieldValue } from './utils.js?v=23.90.27';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.27';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.27';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.27';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.27';
+import { статусОбещания } from './hud-expand.js?v=23.90.27';
+import { полеВкл } from './deep-fields.js?v=23.90.27';
+import { естьЗаглушкаHUD } from './hud-block.js?v=23.90.27';
+import { namesLikelySame } from './names.js?v=23.90.27';
+import { датаИзТекста, дм } from './render/conception.js?v=23.90.27';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.27';
+import { праздникиГода } from './render/holidays.js?v=23.90.27';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.27';
+import { заметкаМеста } from './render/place-lore.js?v=23.90.27';
+import { заметкаПоста } from './render/almanac.js?v=23.90.27';
+import { заметкаСил } from './render/powers.js?v=23.90.27';
+import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.27';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте } from './body-cues.js?v=23.90.27';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.27';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -518,7 +518,7 @@ export function вернутьВБыт(имя) {
 // (около килограмма в неделю). За день — не больше 0,4 кг, за три дня — 0,7,
 // за месяц — почти 5. Голод (ест меньше половины нормы) уводит ещё воду и
 // гликоген — до 1,2 кг сразу и 0,35 кг в сутки: четыре дня без еды — это
-// минус 3–4 кг, а не 1,4, как выходило у Софи. Шире — только роды,
+// минус 3–4 кг, а не 1,4, как выходило у Элоди. Шире — только роды,
 // ампутация, большая операция: модель помечает их словом sudden.
 const ВЕС_ВОДА = 0.25, ВЕС_В_СУТКИ = 0.15, ВЕС_РЕЗКО = 15;
 const ВЕС_ВОДА_ГОЛОД = 1.2, ВЕС_В_СУТКИ_ГОЛОД = 0.35;

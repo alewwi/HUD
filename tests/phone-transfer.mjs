@@ -128,7 +128,7 @@ const итог = C.mergeCarryOver(JSON.parse(JSON.stringify(данные)), { ge
 проверить('carryover: перевод сразу в обоих кошельках', итог.phone.wallet.transactions.some(т => т.amount === '+1500') && итог.phone2.phone.wallet.transactions.some(т => т.amount === '-1500'), JSON.stringify([итог.phone.wallet, итог.phone2 && итог.phone2.phone.wallet]));
 // Дубли: модель записала один перевод в оба телефона под разными именами и суммой «2 500» / «2500».
 const U = await м('user-chat.js');
-const двойные = { chatsMap: { 'Ховард': { owner: 'Глеб', messages: ['Вера -> Глеб: [TRANSFER: 2 500 $ ;; на цветы] | 22:40 | Unread'] } },
+const двойные = { chatsMap: { 'Мэллори': { owner: 'Глеб', messages: ['Вера -> Глеб: [TRANSFER: 2 500 $ ;; на цветы] | 22:40 | Unread'] } },
   phone: { owner: 'Глеб', wallet: { balance: '10000', currency: '$', transactions: [] }, contacts: [] },
   phone2: { chatsMap: { 'Глебушка': { owner: 'Вера', messages: ['Вера -> Глебушка: [TRANSFER: 2500 $ ;; на цветы!] | 22:41 | Read'] } }, phone: { owner: 'Вера', wallet: { balance: '3000', currency: '$', transactions: [] }, contacts: [{ name: 'Глебушка', realName: 'Глеб' }] } } };
 const зеркало = U.зеркалоДвухТелефонов(JSON.parse(JSON.stringify(двойные)), { игрок: 'Вера', персонаж: 'Глеб' });
@@ -138,8 +138,8 @@ const срЗеркалом = C.mergeCarryOver(JSON.parse(JSON.stringify(двой
 проверить('кошельки: одно пополнение у получателя, одно списание у отправителя', срЗеркалом.phone.wallet.transactions.length === 1 && срЗеркалом.phone.wallet.balance === '12500' && срЗеркалом.phone2.phone.wallet.transactions.length === 1 && срЗеркалом.phone2.phone.wallet.balance === '500', JSON.stringify([срЗеркалом.phone.wallet, срЗеркалом.phone2.phone.wallet]));
 проверить('кошелёк: один перевод в двух чатах одного телефона — одна строка', W.переводыТелефона({ a: { owner: 'Глеб', messages: ['Вера -> Глеб: [TRANSFER: 2 500 $ ;; на цветы] | 22:40'] }, b: { owner: 'Глеб', messages: ['Вера Л. -> Глеб: [TRANSFER: 2500 $ ;; на цветы] | 22:40'] } }, 'Глеб').length === 1);
 проверить('кошелёк: два одинаковых перевода в разное время — оба', W.переводыТелефона({ a: { owner: 'Глеб', messages: ['Вера -> Глеб: [TRANSFER: 500 $ ;; на такси] | 09:10', 'Вера -> Глеб: [TRANSFER: 500 $ ;; на такси] | 22:40'] } }, 'Глеб').length === 2);
-контекст.chat = [{ is_user: true, mes: 'привет' }, ход('12.03.2025', '20:00', { 'Ховард': { ow: 'Глеб', ms: ['Вера -> Глеб: [TRANSFER: 2 500 $ ;; на цветы] | 22:40 | Unread'] }, 'Вера (рабочий)': { ow: 'Глеб', ms: ['Вера Лунина -> Глеб: [TRANSFER: 2500 $ ;; на цветы] | 22:40 | Read'] } }),
-  { is_user: true, mes: 'ну' }, ход('12.03.2025', '20:30', { 'Ховард': { ow: 'Глеб', ms: ['Вера -> Глеб: [TRANSFER: 2500 $ ;; На цветы.] | 22:40 | Read'] } })];
+контекст.chat = [{ is_user: true, mes: 'привет' }, ход('12.03.2025', '20:00', { 'Мэллори': { ow: 'Глеб', ms: ['Вера -> Глеб: [TRANSFER: 2 500 $ ;; на цветы] | 22:40 | Unread'] }, 'Вера (рабочий)': { ow: 'Глеб', ms: ['Вера Лунина -> Глеб: [TRANSFER: 2500 $ ;; на цветы] | 22:40 | Read'] } }),
+  { is_user: true, mes: 'ну' }, ход('12.03.2025', '20:30', { 'Мэллори': { ow: 'Глеб', ms: ['Вера -> Глеб: [TRANSFER: 2500 $ ;; На цветы.] | 22:40 | Read'] } })];
 проверить('«Быт»: один приход 2500, сколько бы раз и как бы ни записали', L.журналБыта(контекст.chat).события.filter(с => с.источник === 'xfer' && с.сумма === 2500).length === 1, JSON.stringify(L.журналБыта(контекст.chat).события.filter(с => с.источник === 'xfer')));
 
 // Модель учла деньги в балансе, а операцию не вписала: второй раз не прибавляем.

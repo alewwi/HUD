@@ -21,11 +21,11 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.26';
-import { escapeHtml } from './utils.js?v=23.90.26';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.26';
-import { т } from './i18n.js?v=23.90.26';
-import { выборСводки } from './summary-fields.js?v=23.90.26';
+import { settings, defaultSettings } from './settings.js?v=23.90.27';
+import { escapeHtml } from './utils.js?v=23.90.27';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.27';
+import { т } from './i18n.js?v=23.90.27';
+import { выборСводки } from './summary-fields.js?v=23.90.27';
 
 // --- Сколько HUD ---------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
