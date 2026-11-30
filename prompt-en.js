@@ -34,6 +34,7 @@ const ЗАМЕНЫ = [
   ['[FWD: Отдел кадров] Совещание переносится | 20:03', '[FWD: HR] The meeting is postponed | 20:03'],
   ['[BY: Лена] Не пиши ему больше | 23:10', '[BY: Lena] Stop texting him | 23:10'],
   ['[BY: Лена :: прочла всю переписку и заблокировала контакт] | 23:12', '[BY: Lena :: read the whole chat and blocked the contact] | 23:12'],
+  ['[TRANSFER: 500 ₽ ;; на такси] | 20:07', '[TRANSFER: 500 $ ;; for a taxi] | 20:07'],
   ['[POLL: Куда идём в пятницу? ;; Кафе = Лена, Петя ;; Кино = Мира ;; Никуда] | 20:05', '[POLL: Where are we going on Friday? ;; Café = Lena, Pete ;; Cinema = Mira ;; Nowhere] | 20:05'],
 
   // Сцена.

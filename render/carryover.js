@@ -14,24 +14,26 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.23';
-import { проставитьДень } from './msg-feed.js?v=23.90.23';
-import { normalizeJSONData } from '../schema.js?v=23.90.23';
-import { settings } from '../settings.js?v=23.90.23';
-import { статусРужья } from '../codes.js?v=23.90.23';
-import { extractHudBlock } from '../hud-block.js?v=23.90.23';
-import { развернутьHUD } from '../offload.js?v=23.90.23';
-import { namesLikelySame } from '../names.js?v=23.90.23';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.23';
-import { readParsed, writeParsed } from '../store.js?v=23.90.23';
-import { разобратьПричину, сверитьСдвиг } from '../turn-notes.js?v=23.90.23';
-import { ключСлуха } from './rumor-times.js?v=23.90.23';
-import { применитьСтупени, ступениВкл } from './trust-stages.js?v=23.90.23';
-import { getSafeUserName } from '../utils.js?v=23.90.23';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.23';
-import { сPhoneST } from '../phone-st-link.js?v=23.90.23';
-import { полеВкл } from '../deep-fields.js?v=23.90.23';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.23';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.24';
+import { проставитьДень } from './msg-feed.js?v=23.90.24';
+import { normalizeJSONData } from '../schema.js?v=23.90.24';
+import { settings } from '../settings.js?v=23.90.24';
+import { статусРужья } from '../codes.js?v=23.90.24';
+import { extractHudBlock } from '../hud-block.js?v=23.90.24';
+import { развернутьHUD } from '../offload.js?v=23.90.24';
+import { namesLikelySame } from '../names.js?v=23.90.24';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.24';
+import { readParsed, writeParsed } from '../store.js?v=23.90.24';
+import { разобратьПричину, сверитьСдвиг } from '../turn-notes.js?v=23.90.24';
+import { ключСлуха } from './rumor-times.js?v=23.90.24';
+import { применитьСтупени, ступениВкл, дополнитьШаги } from './trust-stages.js?v=23.90.24';
+import { getSafeUserName, имяБезПриставки } from '../utils.js?v=23.90.24';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.24';
+import { сPhoneST } from '../phone-st-link.js?v=23.90.24';
+import { полеВкл } from '../deep-fields.js?v=23.90.24';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.24';
+import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.24';
+import { подписьПеревода } from './msg-parts.js?v=23.90.24';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
@@ -175,6 +177,8 @@ function разобратьХод(mes) {
   if (результат) запомнитьВБазе(k, результат);
   return результат;
 }
+// Тот же разбор с кэшем — срокам ружей (thread-due.js): первое появление нити.
+export { разобратьХод as разборХода };
 
 // --- Фоновый прогрев истории --------------------------------------------------
 // При открытии чата прошлые ходы разбираем заранее: сперва берём сохранённое
@@ -631,7 +635,52 @@ export function mergeCarryOver(data, messageElement) {
   // Телефон {{user}} при связи с Phone-ST (phone-st-link.js) — его переписки и
   // кошелёк к этому ходу, поверх всего перенесённого.
   const номер = Number(messageElement && messageElement.getAttribute && messageElement.getAttribute('mesid'));
-  return сЗеркалом(сPhoneST(переносХодов(телефонПоНастройке(data), messageElement), Number.isInteger(номер) ? номер : Infinity));
+  return сПереводами(сЗеркалом(сPhoneST(переносХодов(телефонПоНастройке(data), messageElement), Number.isInteger(номер) ? номер : Infinity)), Number.isInteger(номер) ? номер : Infinity);
+}
+// Возраст: HUD показывает то, что написала модель; расхождение с датой рождения
+// спрашивает у игрока карточка персонажа (age-check.js).
+export { возрастКДате } from '../age-check.js?v=23.90.24';
+// Переводы из переписки — сразу в кошельке (render/wallet-transfers.js), на обоих
+// телефонах: после зеркала переписка у каждого своя. Перевод «подтверждён»,
+// если модель записала такую же операцию в каком-то ходе с этим переводом:
+// идём назад, пока перевод ещё есть в переписке хода.
+const ГЛУБИНА_ПЕРЕВОДОВ = 40;
+function сПереводами(data, номер) {
+  if (!data || settings.walletTransfers === false || !полеВкл(settings, 'ui.xfer.wallet')) return data;
+  let chat = null;
+  try { chat = window.SillyTavern?.getContext?.()?.chat; } catch (_) { chat = null; }
+  const ключиХода = (ход) => { const к = new Set(); for (const чаты of [ход && ход.chatsMap, ход && ход.phone2 && ход.phone2.chatsMap]) for (const ч of Object.values(чаты || {})) for (const с of Array.isArray(ч && ч.messages) ? ч.messages : []) { const п = подписьПеревода(с, { сВременем: true }); if (п) к.add(п); } return к; };
+  // Записала — значит: такая же операция в кошельке хода с этим переводом, или
+  // баланс между соседними ходами сдвинулся ровно на сумму перевода (операцию
+  // модель не вписала, а деньги учла — второй раз не прибавляем).
+  const кошелёкХода = (ход, сторона) => (сторона === 'phone2' ? ход && ход.phone2 && ход.phone2.phone && ход.phone2.phone.wallet : ход && ход.phone && ход.phone.wallet);
+  const подтверждено = (сторона, сейчас) => (п) => {
+    if (!Array.isArray(chat) || !Number.isFinite(номер)) return false;
+    let новее = суммаОперации(сейчас && сейчас.balance);
+    for (let j = Math.min(номер, chat.length) - 1, n = 0; j >= 0 && n < ГЛУБИНА_ПЕРЕВОДОВ; j--) {
+      const ход = разобратьХод(chat[j]);
+      if (!ход) continue;
+      n++;
+      const кош = кошелёкХода(ход, сторона);
+      const старее = суммаОперации(кош && кош.balance);
+      if (новее !== null && старее !== null && Math.abs((новее - старее) - п.знак * п.сумма) < 0.005) return true;
+      if (!ключиХода(ход).has(п.ключ)) break;
+      if (естьОперация(кош, п)) return true;
+      новее = старее;
+    }
+    return false;
+  };
+  let итог = data;
+  if (data.phone && typeof data.phone === 'object') {
+    const п = переводыТелефона(data.chatsMap, data.phone.owner);
+    if (п.length) { const к = кошелёкСПереводами(data.phone.wallet, п, подтверждено('phone', data.phone.wallet)); if (к !== data.phone.wallet) итог = { ...итог, phone: { ...data.phone, wallet: к } }; }
+  }
+  const т2 = data.phone2 && data.phone2.phone;
+  if (т2 && typeof т2 === 'object') {
+    const п = переводыТелефона(data.phone2.chatsMap, т2.owner);
+    if (п.length) { const к = кошелёкСПереводами(т2.wallet, п, подтверждено('phone2', т2.wallet)); if (к !== т2.wallet) итог = { ...итог, phone2: { ...data.phone2, phone: { ...т2, wallet: к } } }; }
+  }
+  return итог;
 }
 // «Юзера и персонажа»: личная переписка игрока с персонажем видна на обоих
 // телефонах (user-chat.js, зеркалоДвухТелефонов) — только на экране.
@@ -639,7 +688,8 @@ function сЗеркалом(data) {
   if (!data || !телефонИгрокаВторым() || !data.phone2) return data;
   let персонаж = владелецТелефонаХода(data);
   if (!персонаж) { try { персонаж = текст(window.SillyTavern?.getContext?.()?.name2); } catch (_) { персонаж = ''; } }
-  return зеркалоДвухТелефонов(data, { игрок: имяИгрока(), персонаж });
+  // «THE REGENTS  Tristan Kingsley» — приставка карточки, в переписке он просто Tristan Kingsley.
+  return зеркалоДвухТелефонов(data, { игрок: имяИгрока(), персонаж: имяБезПриставки(персонаж) });
 }
 function переносХодов(data, messageElement) {
   if (!data || settings.carryOver === false) return data;
@@ -1145,7 +1195,7 @@ const разобратьДоверие = (v) => {
   });
   return о;
 };
-export function сдвигиДоверия(data, messageElement) {
+export function сдвигиДоверия(data, messageElement, повтор = false) {
   if (!data || typeof data !== 'object') return data;
   const индекс = Number(messageElement && messageElement.getAttribute('mesid'));
   if (!Number.isInteger(индекс) || индекс < 0) return data;
@@ -1163,7 +1213,7 @@ export function сдвигиДоверия(data, messageElement) {
   const копияКарточки = о => Object.defineProperties({}, Object.getOwnPropertyDescriptors(о));
   const поСтупеням = (о, имя, путь) => {
     if (!ступениВкл() || !о || !имя || !полеВкл(settings, путь)) return о;
-    const { значение, сведения } = применитьСтупени(имя, о['Доверие'], индекс, { последний });
+    const { значение, сведения } = применитьСтупени(имя, о['Доверие'], индекс, { последний, темп: о['Темп доверия'] });
     if (!сведения) return о;
     const копия = копияКарточки(о);
     Object.defineProperty(копия, '__исходноеДоверие', { value: о['Доверие'], configurable: true });
@@ -1183,7 +1233,7 @@ export function сдвигиДоверия(data, messageElement) {
     if (ход && Array.isArray(ход.characters) && ход.characters.length) прошлые.push({ ход, j });
   }
   if (!прошлые.length) return сСтупенями;
-  let были = false;
+  let были = false, дополнено = false;
   const characters = ступенчатые.map(c => {
     const сейчас = разобратьДоверие(c && c['Доверие']);
     if (!Object.keys(сейчас).length) return c;
@@ -1206,6 +1256,8 @@ export function сдвигиДоверия(data, messageElement) {
         назад = другое < 0 ? -1 : другое;
       }
       сдвиги[кто] = { d, назад, почему };
+      // Серия и застой (render/trust-stages.js) — по истории, если шагов ещё мало.
+      if (последний && !повтор && дополнитьШаги(имя, кто, прошлые.map(({ j }, k) => ({ i: j, v: значения[k] })).filter(ш => ш.v !== null))) дополнено = true;
       // Шрамы и повороты: запись на этот ход, свайп её заменит.
       сверитьСдвиг({ кто: имя, кому: кто, индекс, d, было: значения[первое], стало: v, почему, рана });
     }
@@ -1215,5 +1267,7 @@ export function сдвигиДоверия(data, messageElement) {
     Object.defineProperty(копия, '__сдвигиДоверия', { value: сдвиги, configurable: true });
     return копия;
   });
+  // Шаги дополнили историей — значки серии и застоя считаются заново, уже по ней.
+  if (дополнено) return сдвигиДоверия(data, messageElement, true);
   return были ? { ...сСтупенями, characters } : сСтупенями;
 }

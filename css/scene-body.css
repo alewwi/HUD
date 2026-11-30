@@ -258,6 +258,9 @@
 .xr-press-hi { fill: none; stroke: #ffe2ea; stroke-opacity: .4; stroke-width: .9; stroke-linecap: round; filter: blur(.5px); }
 @keyframes xr-slick { 0%, 100% { stroke-opacity: calc(.06 + var(--wet, .3) * .14); } 50% { stroke-opacity: calc(.14 + var(--wet, .3) * .22); } }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on) .xr-slick { animation: xr-slick calc(var(--beat1, 1.6s) * 2) ease-in-out infinite; }
-@media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone):hover .xr-slick { animation: xr-slick calc(var(--beat1, 1.6s) * 2) ease-in-out infinite; } }
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold) .xr-slick { animation: xr-slick calc(var(--beat1, 1.6s) * 2) ease-in-out infinite; }
+  @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .xr-slick { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-slick { animation-play-state: paused !important; } }
+@media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold) .xr-slick { animation: xr-slick calc(var(--beat1, 1.6s) * 2) ease-in-out infinite; }
+:is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .xr-slick { animation-play-state: paused !important; } }
 }

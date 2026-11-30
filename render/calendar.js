@@ -14,15 +14,15 @@
 // обработчик кликов (events.js). Своего состояния у календаря нет: всё в
 // классах и data-атрибутах разметки.
 
-import { escapeHtml, defeatWI, имяБезПриставки } from '../utils.js?v=23.90.23';
-import { namesLikelySame } from '../names.js?v=23.90.23';
-import { G_ICONS } from './icons.js?v=23.90.23';
-import { праздникиГода } from './holidays.js?v=23.90.23';
-import { праздникиМираГода, скрытыеПраздникиЭпохи, деталиПраздника, ярмаркиЧата } from './holiday-lore.js?v=23.90.23';
-import { срокиНитей } from '../turn-notes.js?v=23.90.23';
-import { святцыВкл, постыГода, святыеГода, частиСегодня } from './almanac.js?v=23.90.23';
-import { православныйМир } from './holidays.js?v=23.90.23';
-import { settings } from '../settings.js?v=23.90.23';
+import { escapeHtml, defeatWI, имяБезПриставки } from '../utils.js?v=23.90.24';
+import { namesLikelySame } from '../names.js?v=23.90.24';
+import { G_ICONS } from './icons.js?v=23.90.24';
+import { праздникиГода } from './holidays.js?v=23.90.24';
+import { праздникиМираГода, скрытыеПраздникиЭпохи, деталиПраздника, ярмаркиЧата } from './holiday-lore.js?v=23.90.24';
+import { срокиНитей } from '../turn-notes.js?v=23.90.24';
+import { святцыВкл, постыГода, святыеГода, частиСегодня } from './almanac.js?v=23.90.24';
+import { православныйМир } from './holidays.js?v=23.90.24';
+import { settings } from '../settings.js?v=23.90.24';
 
 const МЕСЯЦЫ_РОД = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const МЕСЯЦЫ = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
@@ -237,6 +237,18 @@ export function buildCalendarApp(events, characters, sceneDate, владелец
     const д = new Date(н.дата), к = календарь('own', 'Мой', 'var(--hud-cal-own)');
     список.push({ день: { d: д.getUTCDate(), mo: д.getUTCMonth() + 1, y: д.getUTCFullYear() }, время: '', до: '', часть: '', порядок: '', название: н.завязка, тип: 'event', кал: к.id, кто: '' });
   }
+  // Праздник, который модель уже записала в календарь, HUD своим списком не
+  // повторяет: «Хэллоуин» 31.10 — одна строка, а не две.
+  {
+    const было = new Set();
+    for (let i = 0; i < список.length; i++) {
+      const з = список[i];
+      if (з.тип !== 'holiday' || з.статус === 'moved-away') continue;
+      const ключ = `${з.день.d}.${з.день.mo}.${з.день.y}|${String(з.название || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim()}`;
+      if (было.has(ключ)) { список.splice(i--, 1); continue; }
+      было.add(ключ);
+    }
+  }
 
 
   // Расписания из карточек: хозяина — в «Мой», остальных — в их календари.
@@ -435,7 +447,7 @@ export function обработатьКликКалендаря(e) {
   if (праздник) {
     e.preventDefault();
     const д = праздник.dataset;
-    import('./holiday-day.js?v=23.90.23').then(м => м.открытьПраздник({ имя: д.holName, модели: д.holModel, о: д.holAbout, дата: д.holDate, откуда: д.holFrom, год: +д.holYear || null, сцена: кал.dataset.scene || '', предпросмотр: !!кал.closest('.hud-custom-preview-body, .hud-custom-preview') }))
+    import('./holiday-day.js?v=23.90.24').then(м => м.открытьПраздник({ имя: д.holName, модели: д.holModel, о: д.holAbout, дата: д.holDate, откуда: д.holFrom, год: +д.holYear || null, сцена: кал.dataset.scene || '', предпросмотр: !!кал.closest('.hud-custom-preview-body, .hud-custom-preview') }))
       .catch(err => console.error('[TavernOS HUD] окно праздника не загрузилось:', err));
     return true;
   }
@@ -443,7 +455,7 @@ export function обработатьКликКалендаря(e) {
   const генератор = e.target.closest('.hud-cal-gen');
   if (генератор) {
     e.preventDefault();
-    import('./holiday-gen.js?v=23.90.23').then(м => м.открытьГенераторПраздников({ дата: кал.dataset.scene || '', год: parseDayMonth(кал.dataset.scene)?.y }))
+    import('./holiday-gen.js?v=23.90.24').then(м => м.открытьГенераторПраздников({ дата: кал.dataset.scene || '', год: parseDayMonth(кал.dataset.scene)?.y }))
       .catch(err => console.error('[TavernOS HUD] окно праздников не загрузилось:', err));
     return true;
   }

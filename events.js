@@ -16,31 +16,32 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.23';
-import { уверены } from './confirm-erase.js?v=23.90.23';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.23';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.90.23';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.23';
-import { прикрытьСырой } from './raw-guard.js?v=23.90.23';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные } from './render/phone-settings.js?v=23.90.23';
-import { кнопкиПузыря } from './render/messenger.js?v=23.90.23';
-import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.23';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, ЛИЧНЫЕ_КЛЮЧИ, themeSnapshot, parseThemeFile } from './themes.js?v=23.90.23';
-import { settings, defaultSettings, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.23';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.23';
-import { полныйПорядок } from './tabs-order.js?v=23.90.23';
-import { getWorldVotes } from './render/world.js?v=23.90.23';
-import { действиеМира } from './render/world-views.js?v=23.90.23';
-import { действиеМузыки } from './render/music.js?v=23.90.23';
-import { раскрытьПорцию } from './render/long-list.js?v=23.90.23';
-import { прогретьИсторию } from './render/carryover.js?v=23.90.23';
-import { подключитьПалитру } from './color-picker.js?v=23.90.23';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.23';
-import { замер } from './utils.js?v=23.90.23';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.23';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.23';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.23';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.23';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.24';
+import { уверены } from './confirm-erase.js?v=23.90.24';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.24';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.90.24';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.24';
+import { прикрытьСырой } from './raw-guard.js?v=23.90.24';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные } from './render/phone-settings.js?v=23.90.24';
+import { кнопкиПузыря } from './render/messenger.js?v=23.90.24';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.24';
+import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.24';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, ЛИЧНЫЕ_КЛЮЧИ, themeSnapshot, parseThemeFile } from './themes.js?v=23.90.24';
+import { settings, defaultSettings, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.24';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.24';
+import { полныйПорядок } from './tabs-order.js?v=23.90.24';
+import { getWorldVotes } from './render/world.js?v=23.90.24';
+import { действиеМира } from './render/world-views.js?v=23.90.24';
+import { действиеМузыки } from './render/music.js?v=23.90.24';
+import { раскрытьПорцию } from './render/long-list.js?v=23.90.24';
+import { прогретьИсторию } from './render/carryover.js?v=23.90.24';
+import { подключитьПалитру } from './color-picker.js?v=23.90.24';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.24';
+import { замер } from './utils.js?v=23.90.24';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.24';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.24';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.24';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.24';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -851,10 +852,20 @@ export function initGlobalEvents(ctx) {
     // вместе с остальным: рендерер до сих пор кладёт data-chat-target именно
     // ради неё (см. комментарий в render/phone.js), но снимать непрочитанное
     // было некому — счётчики и уведомления висели после захода в чат.
-    const markChatRead = (view, body) => {
+    const markChatRead = (view, body, повтор = false) => {
       const emulator = view.closest('.hud-phone-emulator') || view;
       const id = body && body.id;
       if (!id) return;
+      // 0. Увиденное запоминаем (phone-read.js): перерисовка карточки, телефон,
+      // открытый заново, и следующий ход не вернут эти строки непрочитанными.
+      const владелец = body.dataset && body.dataset.readOwner;
+      if (владелец) {
+        const ключи = [...body.querySelectorAll('.msg-status.unread-dot')].map(dot => {
+          const пузырь = dot.closest('[data-msg-key]');
+          return пузырь ? ключСтроки(владелец, пузырь.dataset.msgSender, пузырь.dataset.msgKey, пузырь.dataset.msgTime) : '';
+        });
+        try { запомнитьПрочитанное(ключи); } catch (_) { /* не запомнили — точки всё равно снимем */ }
+      }
       // 1. Точки «не прочитано» у сообщений превращаются в двойную галочку.
       body.querySelectorAll('.msg-status.unread-dot').forEach(dot => {
         dot.classList.remove('unread-dot');
@@ -887,6 +898,22 @@ export function initGlobalEvents(ctx) {
       if (appBadge) {
         if (left > 0) appBadge.textContent = String(left);
         else appBadge.remove();
+      }
+      // 5. Тот же чат того же телефона в другой карточке (плавающий телефон и
+      // карточка ленты за ним, панель сбоку) — прочитан и там, если в нём нет
+      // ничего сверх увиденного.
+      if (владелец && !повтор) {
+        const ключЧата = body.dataset.chatKey;
+        document.querySelectorAll('.hud-phone-subbody[data-read-owner]').forEach(другое => {
+          if (другое === body || другое.dataset.chatKey !== ключЧата || другое.dataset.readOwner !== владелец) return;
+          const точки = [...другое.querySelectorAll('.msg-status.unread-dot')];
+          if (!точки.length) return;
+          const всёВидено = точки.every(dot => {
+            const пузырь = dot.closest('[data-msg-key]');
+            return пузырь && прочитаноЛи(ключСтроки(владелец, пузырь.dataset.msgSender, пузырь.dataset.msgKey, пузырь.dataset.msgTime));
+          });
+          if (всёВидено) markChatRead(другое.closest('.hud-phone-emulator') || другое, другое, true);
+        });
       }
     };
 
@@ -1137,7 +1164,7 @@ export function initGlobalEvents(ctx) {
       relGraph.dataset.panY = '0';
       relGraph.style.setProperty('--hud-rel-pan-x', '0px');
       relGraph.style.setProperty('--hud-rel-pan-y', '0px');
-      relGraph.classList.toggle('fx-active', true);
+      // Движение в раскрытом графе — как везде: под мышью или по касанию, не само по себе.
       setRelGraphExpandedState(relGraph, true);
 
       if (!relGraph.dataset.relZoomBound) {
@@ -2008,11 +2035,11 @@ function вернутьПоСобытию(e) {
 
 
 // --- Движение по касанию -----------------------------------------------------
-// Украшения карточки стоят на месте, пока их не тронуть. Под курсором их
-// запускает :hover, на телефоне наведения нет — поэтому касание вешает на
-// ближайший оживающий элемент класс fx-tap на пару секунд (повторное касание
-// перезапускает движение), а на саму карточку — fx-live, чтобы ожили и слои
-// темы. Обработчик пассивный и ничего не отменяет: клики живут как раньше.
+// Украшения карточки стоят на месте, пока их не тронуть. На компьютере их
+// запускает только наведение (:hover), на телефоне — касание: оно включает
+// у ближайшего оживающего элемента класс fx-tap, второе касание выключает.
+// Выключенное движение замирает там, где было, и потом продолжается с того
+// же кадра (fx-hold). Обработчик пассивный и ничего не отменяет.
 // Масштаб генеалогического дерева. Размер svg ставим сами (width/height в px),
 // сцена .hud-fam-scroll прокручивается. 'start' — вписать, но не мельче 0,6
 // (шрифт иначе нечитаем) и встать на «вас» или героя; 'fit' — вписать в ширину.
@@ -2113,11 +2140,10 @@ function семьяЖесты(граф) {
   });
 }
 
-const ОЖИВАЮТ_ПО_КАСАНИЮ = ".hud-tempo, .hud-key-item, .hud-detail-pill, .hud-inventory-pill, .hud-conflict-pill, .hud-kink-pill, .hud-fetish-pill, .hud-nogo-pill, .hud-noturn-pill, .hud-nsfw-pill, .hud-schedule-event, .hud-exp-reality, .hud-phase-step, .hud-fear, .hud-ill, .hud-prg, .hud-zone, .hud-perc, .hud-scene-chip, .hud-prot, .hud-org, .hud-vit, .hud-sound, .hud-heat-row, .hud-mark, .hud-cycle-badge, .hud-eco-row, .hud-afisha-card, .hud-city-row, .hud-news-article, .hud-world-list li, .hud-comment, .hud-horo-card, .hud-timeline-content, .hud-mood-chip, .hud-gun, .hud-pet, .hud-line-quote, .hud-phone-contact, .hud-pc-row, .hud-phone-photo-card, .hud-phone-lock-notice, .hud-phone-note, .hud-phone-chat-row, .hud-phone-search-row, .hud-ps-row, .hud-phone-map-row, .hud-row, .hud-heat, .hud-cycle, .hud-secret-summary, .hud-fam-svg, .hud-phone-app, .hud-phone-lockscreen, .hud-mood-group, .hud-scene-strip-wrap";
+const ОЖИВАЮТ_ПО_КАСАНИЮ = ".hud-tempo, .hud-key-item, .hud-detail-pill, .hud-inventory-pill, .hud-conflict-pill, .hud-kink-pill, .hud-fetish-pill, .hud-nogo-pill, .hud-noturn-pill, .hud-nsfw-pill, .hud-schedule-event, .hud-exp-reality, .hud-phase-step, .hud-fear, .hud-ill, .hud-prg, .hud-zone, .hud-perc, .hud-scene-chip, .hud-prot, .hud-org, .hud-vit, .hud-sound, .hud-heat-row, .hud-mark, .hud-cycle-badge, .hud-eco-row, .hud-afisha-card, .hud-city-row, .hud-news-article, .hud-world-list li, .hud-comment, .hud-horo-card, .hud-timeline-content, .hud-mood-chip, .hud-gun, .hud-pet, .hud-line-quote, .hud-phone-contact, .hud-pc-row, .hud-phone-photo-card, .hud-phone-lock-notice, .hud-phone-note, .hud-phone-chat-row, .hud-phone-search-row, .hud-ps-row, .hud-phone-map-row, .hud-row, .hud-heat, .hud-cycle, .hud-secret-summary, .hud-fam-svg, .hud-phone-app, .hud-phone-lockscreen, .hud-mood-group, .hud-scene-strip-wrap, .hud-pet2, .hud-conseq, .hud-rep-council, .hud-rep-greenhouse, .hud-tab, .hud-os-topbar, .hud-side-jump";
 const таймерыОживления = new WeakMap();
 // fx-tap — переключатель: первое касание оживляет, второе замораживает
 // движение там, где оно было (css: .fx-hold без касания — на паузе).
-// fx-live (оживить всю карточку) — по-прежнему на время.
 function оживить(элемент, класс, мс) {
   clearTimeout(таймерыОживления.get(элемент));
   if (класс === 'fx-tap') {
@@ -2129,21 +2155,59 @@ function оживить(элемент, класс, мс) {
   таймерыОживления.set(элемент, setTimeout(() => элемент.classList.remove(класс), мс));
 }
 // Метка «уже двигался»: с ней анимация остаётся назначенной и после того,
-// как курсор ушёл, — и замирает на месте, а не прыгает к началу. Ставим
-// всем предкам под курсором или пальцем внутри карточки.
+// как курсор ушёл, — и замирает на месте, а не прыгает к началу. Под мышью
+// ставим её всем предкам внутри карточки (они все под :hover и движутся).
+// На телефоне — только тому, что включили касанием (оживить и
+// «включённым» после нажатия ниже): иначе соседний блок получил бы метку
+// без включения и замер бы на первом кадре (пустая шкала, невидимый пункт).
+// Раскрытый граф связей живёт в body, вне карточки — для движения он та же карточка.
+const НОСИТЕЛЬ_ДВИЖЕНИЯ = '.hud-os-card, .hud-rel-graph.is-expanded';
+// Метку ставим только «хозяевам» — элементам, на которых её ждёт какое-нибудь
+// правило (X.fx-hold, X:is(…, .fx-hold)). Список собираем из стилей HUD сами:
+// метка на корне карточки или на обёртке вкладки заставляла пересчитывать стили
+// всей карточки — первый заход мыши давал рывок больше секунды.
+// Если стили разобрать не вышло — метим всех предков, кроме больших контейнеров.
+const БОЛЬШИЕ_КОНТЕЙНЕРЫ = '.hud-os-card, .hud-os-wrapper, .hud-tabs-body, .hud-tab-content, .hud-tabs-header, .hud-body, .hud-user-body, .hud-memory-body, .hud-memory-scroll, .hud-world-container, .hud-world-scroll';
+let хозяеваДвижения = null, листовХозяев = -1, листовВсего = -1;
+function собратьХозяев() {
+  if (document.styleSheets.length === листовВсего) return хозяеваДвижения;
+  листовВсего = document.styleSheets.length;
+  const листы =[...document.styleSheets].filter(л => л.ownerNode && л.ownerNode.matches && л.ownerNode.matches('link[data-hud-css]'));
+  if (листы.length === листовХозяев) return хозяеваДвижения;
+  const найдено = new Set();
+  const обойти = (правила) => { for (const п of правила) {
+    if (п.selectorText && п.selectorText.includes('fx-hold')) {
+      for (const m of п.selectorText.matchAll(/((?:[.#][\w-]+|\[[^\]]*\]|:is\([^()]*\))+)(?=\.fx-hold\b|:is\([^()]*\.fx-hold[^()]*\))/g)) найдено.add(m[1]);
+    }
+    if (п.cssRules) обойти(п.cssRules);
+  } };
+  try { for (const л of листы) обойти(л.cssRules); } catch (_) { return хозяеваДвижения; }
+  листовХозяев = листы.length;
+  const список = [...найдено].filter(с => { try { document.documentElement.matches(с); return true; } catch (_) { return false; } });
+  хозяеваДвижения = список.length ? список.join(', ') : null;
+  return хозяеваДвижения;
+}
 function пометитьДвижение(e) {
-  const карточка = e.target && e.target.closest && e.target.closest('.hud-os-card');
+  if (e.pointerType !== 'mouse') return;
+  const карточка = e.target && e.target.closest && e.target.closest(НОСИТЕЛЬ_ДВИЖЕНИЯ);
   if (!карточка) return;
-  for (let у = e.target; у && у !== карточка.parentElement; у = у.parentElement) if (у.classList && !у.classList.contains('fx-hold')) у.classList.add('fx-hold');
+  const хозяева = собратьХозяев();
+  for (let у = e.target; у && у !== карточка.parentElement; у = у.parentElement) {
+    if (!у.classList || у.classList.contains('fx-hold')) continue;
+    if (хозяева ? у.matches(хозяева) : !у.matches(БОЛЬШИЕ_КОНТЕЙНЕРЫ)) у.classList.add('fx-hold');
+  }
 }
 document.addEventListener('pointerover', пометитьДвижение, { passive: true });
-document.addEventListener('pointerdown', пометитьДвижение, { passive: true });
+// Строки телефона, у которых fx-tap — не движение, а «раскрыть»: полный текст,
+// подсветка (css/phone-apps.css). Их и мышью открывают щелчком, как раньше.
+const РАСКРЫВАЮТСЯ_ЩЕЛЧКОМ = '.hud-pc-row, .hud-ps-row, .hud-pcl-call';
 document.addEventListener('pointerup', (e) => {
-  const карточка = e.target.closest && e.target.closest('.hud-os-card');
+  const карточка = e.target.closest && e.target.closest(НОСИТЕЛЬ_ДВИЖЕНИЯ);
   if (!карточка) return;
   const цель = e.target.closest(ОЖИВАЮТ_ПО_КАСАНИЮ);
+  // На компьютере движением управляет только наведение.
+  if (e.pointerType === 'mouse' && !(цель && цель.matches(РАСКРЫВАЮТСЯ_ЩЕЛЧКОМ))) return;
   if (цель && карточка.contains(цель)) оживить(цель, 'fx-tap', 3600);
-  if (e.pointerType && e.pointerType !== 'mouse') оживить(карточка, 'fx-live', 9000);
 }, { passive: true });
 
 
@@ -2698,11 +2762,13 @@ document.addEventListener('scroll', (e) => {
 
 // Семейные блоки (беременность, роды, «Детская»): нажатие включает движение,
 // второе — замораживает его на том же кадре (css/family.css, fx-on). Вложенные
-// блоки (вехи внутри карточки малыша) переключаются вместе.
+// блоки (вехи внутри карточки малыша) переключаются вместе. Нажатие на веху с
+// подсказкой (data-fam-tip) тоже переключает: виды «Наклейки», «Сутки», «Настолка»
+// почти целиком из таких вех, иначе на телефоне их было бы не оживить.
 const СЕМЕЙНЫЕ = '.hud-fetus, .hud-pp, .hud-kids-head, .hud-kid-card, .hud-kid-care, .hud-kid-chip';
 document.addEventListener('click', (e) => {
   const блок = e.target.closest && e.target.closest(СЕМЕЙНЫЕ);
-  if (!блок || e.target.closest('a, input, select, summary, .hud-help-mark, [data-hud-fetus], [data-hud-birth], [data-fam-tip]')) return;
+  if (!блок || e.target.closest('a, input, select, summary, .hud-help-mark, [data-hud-fetus], [data-hud-birth]')) return;
   const вкл = !блок.classList.contains('fx-on');
   for (let у = блок; у && !у.classList.contains('hud-os-card'); у = у.parentElement) if (у.matches(СЕМЕЙНЫЕ)) у.classList.toggle('fx-on', вкл);
 });
@@ -2745,9 +2811,9 @@ document.addEventListener('click', (e) => {
   // Карта таро рубашкой вверх переворачивается нажатием.
   const карта = e.target.closest && e.target.closest('.hud-v-tarot.is-hidden');
   if (карта) { карта.classList.toggle('is-open'); return; }
-  // Виды блоков оживают по нажатию (на телефоне наведения нет) и
-  // замирают по второму — как погода в «Мире».
-  const вид = e.target.closest && e.target.closest('.hud-v, .hud-v-bond');
+  // Виды блоков (и старинные .hud-mv) оживают по нажатию (на телефоне
+  // наведения нет) и замирают по второму — как погода в «Мире».
+  const вид = e.target.closest && e.target.closest('.hud-v, .hud-v-bond, .hud-mv');
   if (вид && !e.target.closest('a, button, input, select, .hud-help-mark')) вид.classList.toggle('fx-active');
   // «Дыхание» света (часы, имя, портрет, вкладка) — так же: нажал — дышит,
   // нажал ещё — замерло там, где было (misc.css, animation-play-state).
@@ -2764,8 +2830,40 @@ document.addEventListener('click', (e) => {
   if (украшение && !e.target.closest('a, button, input, select, .hud-help-mark')) украшение.classList.toggle('fx-deco');
   // Сдвиги доверия под строкой: на телефоне наведения нет — открываем нажатием.
   const строка = e.target.closest && e.target.closest('.hud-row');
-  if (строка && строка.querySelector(':scope > .hud-trust-meta') && !e.target.closest('a, button, input, select, .hud-help-mark')) строка.classList.toggle('is-meta-open');
+  // Чат прижат к низу: раскрытая строка сдвигала всё над собой вверх, и следующее
+  // касание попадало мимо — держим строку на месте, пока она раскрывается.
+  // Держим то, на что нажали: сдвиги встают внутри строки выше видов и толкают их вниз.
+  if (строка && строка.querySelector(':scope > .hud-trust-meta') && !e.target.closest('a, button, input, select, .hud-help-mark')) держатьНаМесте(e.target, () => строка.classList.toggle('is-meta-open'));
 });
+// Держит элемент на том же месте экрана, пока под ним меняется высота (сдвиги
+// доверия раскрываются с переходом ~0,3 с): правим прокрутку ленты на сдвиг.
+function держатьНаМесте(эл, действие, мс = 450) {
+  const лента = эл.closest('#chat') || эл.closest('.hud-rel-graph.is-expanded') || document.scrollingElement;
+  const было = эл.getBoundingClientRect().top;
+  if (действие) действие();
+  if (!лента) return;
+  const до = performance.now() + мс;
+  const шаг = () => {
+    if (!эл.isConnected) return;
+    const сдвиг = эл.getBoundingClientRect().top - было;
+    if (Math.abs(сдвиг) > .5) лента.scrollTop += сдвиг;
+    if (performance.now() < до) requestAnimationFrame(шаг);
+  };
+  шаг();
+}
+// На компьютере сдвиги раскрываются наведением (css/extras.css) — то же самое при входе и выходе мыши.
+document.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const строка = e.target.closest && e.target.closest('.hud-row');
+  if (!строка || (e.relatedTarget && строка.contains(e.relatedTarget)) || !строка.querySelector(':scope > .hud-trust-meta')) return;
+  держатьНаМесте(e.target, null);   // то, что под курсором, остаётся под курсором
+}, { passive: true });
+document.addEventListener('pointerout', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const строка = e.target.closest && e.target.closest('.hud-row');
+  if (!строка || (e.relatedTarget && строка.contains(e.relatedTarget)) || !строка.querySelector(':scope > .hud-trust-meta')) return;
+  держатьНаМесте(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('#chat') ? e.relatedTarget : строка, null);
+}, { passive: true });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
   if (действиеМира(e)) return;
@@ -2889,3 +2987,88 @@ document.addEventListener('click', (e) => {
   ход.onfinish = () => { if (!открыть) раздел.open = false; раздел.style.overflow = ''; раздел.__hudAnim = null; };
   ход.oncancel = () => { раздел.style.overflow = ''; };
 });
+
+// --- Движение только под мышью или по касанию (2026-11-30) ---------------------
+// Правило анимаций: на компьютере анимации идут, пока мышь над элементом, на
+// телефоне — от касания до следующего касания. Остановка замораживает кадр
+// там, где он был, следующее включение продолжает с него.
+//
+// Обработчики нажатий выше включают fx-active / fx-on / fx-deco / fx-breath /
+// fx-bg. Этот слушатель стоит последним (он зарегистрирован позже них):
+//  • нажатие мышью — снимаем включённое движение: на компьютере им управляет
+//    только наведение, иначе после щелчка оно шло бы и без мыши;
+//  • касание — включённому блоку ставим fx-hold (анимация останется
+//    назначенной и после выключения замрёт на месте) и перезапускаем его
+//    доигравшие разовые движения.
+const КЛАССЫ_ДВИЖЕНИЯ = ['fx-active', 'fx-on', 'fx-tap', 'fx-deco', 'fx-breath', 'fx-bg'];
+// Чем нажали — берём из pointerdown: у click поле pointerType есть не во всех
+// браузерах (старые Firefox/Safari), а без него щелчок мышью сочли бы касанием.
+let указательНажатия = '';
+document.addEventListener('pointerdown', (e) => { указательНажатия = e.pointerType || ''; }, { capture: true, passive: true });
+document.addEventListener('click', (e) => {
+  if (!e.target || !e.target.closest || !e.target.closest('.hud-os-card, .hud-phone-float, .hud-phone-mockup, .hud-rel-graph')) return;
+  // detail === 0 — клик с клавиатуры (Enter/пробел): это не мышь, включение остаётся.
+  const мышь = e.detail > 0 && (e.pointerType || указательНажатия) === 'mouse';
+  for (let у = e.target; у && у.nodeType === 1; у = у.parentElement) {
+    if (!КЛАССЫ_ДВИЖЕНИЯ.some(к => у.classList.contains(к))) continue;
+    if (мышь) {
+      const раскрыта = у.matches(РАСКРЫВАЮТСЯ_ЩЕЛЧКОМ) && у.classList.contains('fx-tap');
+      у.classList.remove(...КЛАССЫ_ДВИЖЕНИЯ);
+      if (раскрыта) у.classList.add('fx-tap');
+      if (у === фонПодМышью) у.classList.add('fx-bg');
+    } else {
+      const хозяева = собратьХозяев();
+      if (!у.classList.contains('fx-hold') && (хозяева ? у.matches(хозяева) : !у.matches(БОЛЬШИЕ_КОНТЕЙНЕРЫ))) у.classList.add('fx-hold');
+      перезапуститьДоигравшие(у);
+    }
+  }
+});
+
+// Разовые движения (шкала наполняется, линия прорисовывается, пункты
+// всплывают) после конца снимаем с элемента классом fx-done: следующее
+// наведение или включение касанием сыграет их заново с начала. Прерванные на
+// середине не трогаем — они замерли на месте и продолжатся с того же кадра.
+// Имена — разовые анимации из правил с fx-hold (css/misc.css, xray.css, views.css, dream-views.css).
+const РАЗОВЫЕ = new Set(['hud-mo-rise', 'hud-mo-appear', 'hud-mi-pip', 'hud-mi-fill', 'xr-streak', 'hud-mi-ring', 'xr-drip', 'hud-dv-weave', 'hud-mi-draw-300', 'hud-mi-draw-200', 'hud-mi-gauge', 'hud-mi-draw-40', 'hud-mo-fade', 'hud-mi-shine', 'xr-pump', 'xr-canal-fill', 'xr-film', 'xr-jet', 'hud-v-sheen', 'hud-attn-pulse', 'hud-hand-tremor']);
+const КЛАСС_ДОИГРАЛ = { '': 'fx-done', '::before': 'fx-done-b', '::after': 'fx-done-a' };
+const ЕДИНИЦА_ДВИЖЕНИЯ = ОЖИВАЮТ_ПО_КАСАНИЮ + ', .hud-v, .hud-v-bond, .hud-mv, .hud-route-map, ' + СЕМЕЙНЫЕ;
+const доиграли = new Set();
+document.addEventListener('animationend', (e) => {
+  const эл = e.target, кл = КЛАСС_ДОИГРАЛ[e.pseudoElement || ''];
+  if (!кл || !РАЗОВЫЕ.has(e.animationName) || !эл.closest || !эл.closest('.fx-hold')) return;
+  эл.classList.add(кл);
+  const единица = эл.closest(ЕДИНИЦА_ДВИЖЕНИЯ) || эл.parentElement;
+  эл.__hudЕдиница = единица;
+  if (единица) единица.__hudВышли = false;
+  доиграли.add(эл);
+}, true);
+function перезапуститьДоигравшие(корень) {
+  for (const эл of [...доиграли]) {
+    if (!эл.isConnected) { доиграли.delete(эл); continue; }
+    if (корень.contains(эл)) { эл.classList.remove('fx-done', 'fx-done-b', 'fx-done-a'); доиграли.delete(эл); }
+  }
+}
+// Мышь: доигравшее сыграет снова, когда курсор вернётся в свой блок, побывав снаружи.
+document.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse' || !доиграли.size) return;
+  for (const эл of [...доиграли]) {
+    const единица = эл.__hudЕдиница;
+    if (!эл.isConnected || !единица) { доиграли.delete(эл); continue; }
+    if (!единица.contains(e.target)) единица.__hudВышли = true;
+    else if (единица.__hudВышли) перезапуститьДоигравшие(единица);
+  }
+}, { passive: true });
+
+// Фон темы на компьютере движется, пока мышь над пустым местом карточки
+// (то же место, нажатие на которое включает его на телефоне), и замирает,
+// когда мышь уходит на плашку или из карточки.
+const ПУСТОЕ_МЕСТО = '.hud-os-card, .hud-os-wrapper, .hud-tabs-body, .hud-tab-content, .hud-body, .hud-user-body, .hud-memory-body, .hud-memory-scroll, .hud-world-container, .hud-world-scroll, .hud-pets, .hud-header, .hud-header-info';
+let фонПодМышью = null;
+document.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse' || !e.target || !e.target.closest) return;
+  const карточка = e.target.matches(ПУСТОЕ_МЕСТО) ? e.target.closest('.hud-os-card') : null;
+  if (карточка === фонПодМышью) return;   // ничего не поменялось — классы не трогаем (каждая запись будит наблюдателей Таверны)
+  if (фонПодМышью) фонПодМышью.classList.remove('fx-bg');
+  if (карточка && !карточка.classList.contains('fx-bg')) карточка.classList.add('fx-bg');
+  фонПодМышью = карточка;
+}, { passive: true });

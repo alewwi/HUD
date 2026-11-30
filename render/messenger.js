@@ -6,19 +6,19 @@
 // Вынесено из phone.js: тот разросся до девятисот строк и держал в себе
 // разом мессенджер, кошелёк, календарь и сборку самого аппарата.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.23';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.23';
-import { G_ICONS } from './icons.js?v=23.90.23';
-import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.23';
-import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML } from './phone-common.js?v=23.90.23';
-import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.23';
-import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.23';
-import { namesLikelySame } from '../names.js?v=23.90.23';
-import { settings } from '../settings.js?v=23.90.23';
-import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.23';
-import { фотоПоИмени } from '../avatars.js?v=23.90.23';
-import { чатСИгроком, ключЧерновика, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата } from '../user-chat.js?v=23.90.23';
-import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.23';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.24';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.24';
+import { G_ICONS } from './icons.js?v=23.90.24';
+import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.24';
+import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML } from './phone-common.js?v=23.90.24';
+import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.24';
+import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.24';
+import { namesLikelySame } from '../names.js?v=23.90.24';
+import { settings } from '../settings.js?v=23.90.24';
+import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.24';
+import { фотоПоИмени } from '../avatars.js?v=23.90.24';
+import { чатСИгроком, ключЧерновика, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата } from '../user-chat.js?v=23.90.24';
+import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.24';
 
 /**
  * Строка ввода чата с игроком (user-chat-ui.js): лицо игрока, «+», поле
@@ -177,7 +177,7 @@ export function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, ко�
     const avaColor = HUD_AVATAR_COLORS[hudHashSeed(displayChatName) % HUD_AVATAR_COLORS.length];
     const isGroup = свойТелефон ? isGroupChat : Boolean(chatObj.participants);
 
-    chatList += `<button class="hud-phone-chat-row" data-chat-target="subchat-${uid}-${idx}">
+    chatList += `<button class="hud-phone-chat-row${unreadCount > 0 ? ' is-unread' : ''}" data-chat-target="subchat-${uid}-${idx}">
       ${avaFace(displayChatName, 'hud-phone-chat-ava', `linear-gradient(150deg, ${avaColor}, rgba(0,0,0,.55))`, isGroup ? '<i class="hud-phone-chat-group">👥</i>' : '')}
       <span class="hud-phone-chat-meta">
         <b>${личность && личность.ложное ? меткаЛожногоИмени() : ''}${defeatWI(escapeHtml(displayChatName))}</b>
@@ -194,8 +194,8 @@ export function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, ко�
     const строкаВСети = !isGroupChat && лента.вСети && !лента.блокировка ? `<span class="hud-phone-online">в сети: ${escapeHtml(лента.вСети)}</span>` : '';
     const ключФона = ключФонаЧата(displayChatName);
 
-    chatBodies += `<div class="hud-phone-subbody" id="subchat-${uid}-${idx}" data-chat-key="${escapeHtml(rawChatName)}"${isGroup ? ' data-chat-group="1"' : ''}${сИгроком ? ` data-user-chat="1" data-uc-names="${escapeHtml(JSON.stringify(именаИгрокаЗдесь))}"` : ''}>
-      <div class="hud-phone-header"><span class="hud-phone-back">⟨</span><div class="hud-phone-title-group" ${chatObj.participants ? 'style="cursor:pointer;" title="Нажми, чтобы увидеть участников"' : ''}><span class="hud-phone-name">${defeatWI(escapeHtml(displayChatName))} ${chatObj.participants ? '<span style="font-size:0.8em; opacity:0.7;">▾</span>' : ''}</span>${строкаВСети}${личность && личность.ложное ? ложноеИмяHTML(личность) : ''}${chatObj.participants ? `<div class="hud-phone-participants-list">${G_ICONS.people} Участники: ${escapeHtml(chatObj.participants)}</div>` : ''}</div><span class="hud-phone-options" data-chat-bg="${ключФона}" role="button" tabindex="0" aria-label="Фон этого чата" title="Фон этого чата">⋮</span></div>
+    chatBodies += `<div class="hud-phone-subbody" id="subchat-${uid}-${idx}" data-chat-key="${escapeHtml(rawChatName)}" data-read-owner="${escapeHtml(activeOwner)}"${isGroup ? ' data-chat-group="1"' : ''}${сИгроком ? ` data-user-chat="1" data-uc-names="${escapeHtml(JSON.stringify(именаИгрокаЗдесь))}"` : ''}>
+      <div class="hud-phone-header"><span class="hud-phone-back">⟨</span>${avaFace(displayChatName, 'hud-phone-head-ava', `linear-gradient(150deg, ${avaColor}, rgba(0,0,0,.55))`, '')}<div class="hud-phone-title-group" ${chatObj.participants ? 'style="cursor:pointer;" title="Нажми, чтобы увидеть участников"' : ''}><span class="hud-phone-name">${defeatWI(escapeHtml(displayChatName))} ${chatObj.participants ? '<span style="font-size:0.8em; opacity:0.7;">▾</span>' : ''}</span>${строкаВСети}${личность && личность.ложное ? ложноеИмяHTML(личность) : ''}${chatObj.participants ? `<div class="hud-phone-participants-list">${G_ICONS.people} Участники: ${escapeHtml(chatObj.participants)}</div>` : ''}</div><span class="hud-phone-options" data-chat-bg="${ключФона}" role="button" tabindex="0" aria-label="Фон этого чата" title="Фон этого чата">⋮</span></div>
       <div class="hud-phone-chat-area${isGroupChat ? ' is-group' : ''}" data-bgk="${ключФона}">`;
 		
     // Сообщения, разделители дней и черновик — общая лента (msg-feed.js):

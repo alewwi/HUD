@@ -18,23 +18,25 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.23';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.23';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.23';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.23';
-import { settings } from '../settings.js?v=23.90.23';
-import { градусы } from '../units.js?v=23.90.23';
-import { разобратьХод } from './carryover.js?v=23.90.23';
-import { моментСцены } from './intimacy.js?v=23.90.23';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.23';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.23';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.23';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.23';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.90.23';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.23';
-import { английский } from '../i18n.js?v=23.90.23';
-import { чейТелефон } from '../phone-owner.js?v=23.90.23';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.23';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.24';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.24';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.24';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.24';
+import { settings } from '../settings.js?v=23.90.24';
+import { полеВкл } from '../deep-fields.js?v=23.90.24';
+import { градусы } from '../units.js?v=23.90.24';
+import { разобратьХод } from './carryover.js?v=23.90.24';
+import { моментСцены } from './intimacy.js?v=23.90.24';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.24';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.24';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.24';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.24';
+import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.24';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.24';
+import { английский } from '../i18n.js?v=23.90.24';
+import { чейТелефон } from '../phone-owner.js?v=23.90.24';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.24';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.24';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -686,6 +688,22 @@ export function журналБыта(chat, конец = chat ? chat.length : 0, 
         if (сумма < 0) цены.set(норм(что), { что, сумма: Math.abs(сумма), t: tt });
       }
     }
+    // Переводы в переписке ([TRANSFER: …], render/msg-parts.js): деньги хозяина
+    // телефона видны сразу, не дожидаясь, пока модель запишет их в кошелёк.
+    // Ключ — строка без времени и статуса: «Unread → Read» не новый перевод.
+    const хозяин = текст(d.phone && d.phone.owner);
+    if (хозяин && d.chatsMap && typeof d.chatsMap === 'object' && полеВкл(settings, 'ui.xfer.life')) {
+      for (const чат of Object.values(d.chatsMap)) {
+        for (const строка of Array.isArray(чат && чат.messages) ? чат.messages : []) {
+          const п = разобратьПеревод(строка);
+          const адрес = п && String(строка).match(/^\s*([^:>|]+?)\s*->\s*([^:|]+?)\s*:/);
+          if (!адрес) continue;
+          const платит = namesLikelySame(адрес[1], хозяин), получает = namesLikelySame(адрес[2], хозяин);
+          if (платит === получает) continue;
+          добавить({ вид: платит ? 'buy' : 'income', что: платит ? `Перевод: ${адрес[2].trim()}` : `Перевод от ${именемОт(адрес[1].trim())}`, сумма: п.сумма, t, источник: 'xfer', заметка: п.заметка, ключ: (платит ? '-' : '+') + подписьПеревода(строка, { сВременем: true }) });
+        }
+      }
+    }
     // Деньги {{user}} из Phone-ST (phone-st-link.js) при телефоне {{user}}: модель
     // кошелёк тогда не пишет. Один раз, на последнем ходу журнала; операция
     // встаёт в ход, к которому она относится по времени отправки сообщений.
@@ -907,6 +925,13 @@ export function журналБыта(chat, конец = chat ? chat.length : 0, 
   }
   // Подсказка по погоде: что из шкафа годится, а чего нет вовсе (зацепка).
   const поПогоде = последнийХод && последнийХод.наУлице !== undefined ? гардероб.map(г => подсказкаПоПогоде(г, { текст: последнийХод.погода, градусы: последнийХод.жара })).filter(Boolean) : [];
+  // Перевод модель уже записала в кошелёк (та же сумма, то же направление,
+  // в пределах двух суток) — остаётся её строка, а не обе.
+  for (let k = события.length - 1; k >= 0; k--) {
+    const п = события[k];
+    if (п.источник !== 'xfer') continue;
+    if (события.some(с => с.источник === 'trx' && с.вид === п.вид && с.сумма === п.сумма && Math.abs(с.t - п.t) <= 2 * СУТКИ)) события.splice(k, 1);
+  }
   // На что хватит: баланс против средней цены знакомых покупок по категориям.
   const числоБаланса = числоДенег(баланс);
   const хватит = [];

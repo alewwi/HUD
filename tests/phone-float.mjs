@@ -48,7 +48,15 @@ globalThis.innerWidth = 375; globalThis.innerHeight = 800;
 проверить('узкое место рядом с широким', settings.phoneFloatPos.narrow.x === 0.5 && settings.phoneFloatPos.wide.x === 0.1, JSON.stringify(settings.phoneFloatPos));
 settings.phoneFloatPos = { x: 0.5, y: 0.5 };
 { const п = место(); проверить('старое место {x, y} годится и узкому', п.x === Math.round(0.5 * 375 - 25), JSON.stringify(п)); }
-globalThis.innerWidth = 1000;
+// Телефон боком шире 600px, но это телефон: место узкого экрана, не ПК.
+settings.phoneFloatPos = { wide: { x: 0.1, y: 0.9 }, narrow: { x: 0.5, y: 0.2 } };
+globalThis.matchMedia = (q) => ({ matches: /pointer:\s*coarse/.test(q) });
+globalThis.innerWidth = 844; globalThis.innerHeight = 390;
+{ const п = место(); проверить('телефон боком берёт место узкого экрана', п.x === Math.round(0.5 * 844 - 25) && п.y === Math.round(0.2 * 390 - 25), JSON.stringify(п)); }
+globalThis.matchMedia = () => ({ matches: false });
+{ const п = место(); проверить('низкое окно на ПК (мышь) — место широкого', п.x === Math.round(0.1 * 844 - 25), JSON.stringify(п)); }
+delete globalThis.matchMedia;
+globalThis.innerWidth = 1000; globalThis.innerHeight = 800;
 settings.phoneFloatPos = null;
 
 // --- Обои и фон чата ----------------------------------------------------------------

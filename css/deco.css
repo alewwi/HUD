@@ -515,6 +515,15 @@
 :root.hud-light-heads:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light))
   .hud-os-card :is(.hud-row[class*=" kind-"]:not(.nsfw) > .hud-key, .hud-key-block[class*="kind-"] > .hud-key-label) {
   color: oklch(from var(--kind-ink, var(--hud-accent)) max(l, 0.82) c h) !important;
+  /* Красные и багровые не светлим: поднятый до 0,82 багровый глаз видит
+     розовым. Порог светлоты опускается только у настоящего красного
+     (oklch h ≈ 22, степень 12 — узко): там ~0,53, свой цвет остаётся. Розовые
+     (h 340–5) светлеют почти как прежде: на «Вампире» вся палитра групп
+     красно-розовая, и широкая поправка гасила половину подписей. Поправка
+     растёт с насыщенностью (c до 0,08): у серого тона нет, браузер считает
+     его за 0 — без этого серые сошли бы за красные. Браузер без этих
+     функций берёт строку выше. */
+  color: oklch(from var(--kind-ink, var(--hud-accent)) max(l, calc(0.82 - 0.3 * pow(max(0, cos(calc((h - 22) * 1deg))), 12) * min(1, c / 0.08))) c h) !important;
 }
 
 /* --- Подпись в конце вкладки («酒馆来信») ------------------------------- */

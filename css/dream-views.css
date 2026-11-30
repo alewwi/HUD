@@ -158,8 +158,11 @@
 
 /* Нить паутины неспешно прорисовывается заново от обруча к центру — каждый раз,
    когда ловец трогают (наведение или нажатие), а не сама при открытии. */
-.hud-dv-catch.fx-active .hud-dv-hoop .web { animation: hud-dv-weave 4.2s cubic-bezier(.45,.05,.3,1); }
-@media (hover: hover) and (pointer: fine) { .hud-dv-catch:hover .hud-dv-hoop .web { animation: hud-dv-weave 4.2s cubic-bezier(.45,.05,.3,1); } }
+.hud-dv-catch:is(.fx-active, .fx-hold) .hud-dv-hoop .web { animation: hud-dv-weave 4.2s cubic-bezier(.45,.05,.3,1); }
+@media not all and (hover: hover) and (pointer: fine) { .hud-dv-catch.fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .hud-dv-hoop .web { animation-play-state: paused !important; } }
+@media (hover: hover) and (pointer: fine) { .hud-dv-catch.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .hud-dv-hoop .web { animation-play-state: paused !important; } }
+@media (hover: hover) and (pointer: fine) { .hud-dv-catch:is(:hover, .fx-hold) .hud-dv-hoop .web { animation: hud-dv-weave 4.2s cubic-bezier(.45,.05,.3,1); }
+.hud-dv-catch.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .hud-dv-hoop .web { animation-play-state: paused !important; } }
 @keyframes hud-dv-weave { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 .hud-dv-hoop :is(.bead, .knot) { transform-box: fill-box; transform-origin: center; }
 
@@ -169,8 +172,9 @@
 .hud-dv-catch .hud-dv-feather { animation: hud-dv-swing 2.6s ease-in-out infinite alternate; animation-play-state: paused; }
 .hud-dv-catch .hud-dv-feather.f2 { animation-duration: 3.1s; animation-delay: -1.2s; }
 .hud-dv-catch .hud-dv-feather.f3 { animation-duration: 2.2s; animation-delay: -.7s; }
-.hud-dv-catch .hud-dv-hoop svg .bead { animation: hud-dv-glow 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
-.hud-dv-catch .hud-dv-hoop svg .knot { animation: hud-dv-twitch 1.4s steps(2, jump-none) infinite; animation-play-state: paused; }
+/* Без «svg» в селекторе: с ним пауза была весомее правил ниже, и бусина с узелком не оживали никогда. */
+.hud-dv-catch .hud-dv-hoop .bead { animation: hud-dv-glow 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
+.hud-dv-catch .hud-dv-hoop .knot { animation: hud-dv-twitch 1.4s steps(2, jump-none) infinite; animation-play-state: paused; }
 .hud-dv-catch.fx-active :is(.hud-dv-hoop, .hud-dv-feather, .bead, .knot) { animation-play-state: running; }
 @media (hover: hover) and (pointer: fine) {
   .hud-dv-catch:hover :is(.hud-dv-hoop, .hud-dv-feather, .bead, .knot) { animation-play-state: running; }

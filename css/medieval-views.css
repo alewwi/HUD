@@ -842,22 +842,25 @@
    кадр, поэтому разовых «появлений» (свиток разворачивается, медальон
    открывается, бумага раскладывается) нет: всё нарисовано сразу в итоговом
    виде. Петли — огонь, флажки, облака, звёзды, дым, гонец — стоят и оживают
-   под курсором или после касания карточки (fx-live). */
+   под курсором или по касанию вида (fx-active: второе касание замораживает на месте). */
 .hud-mv :is(.w-balance i, .c-letter-body, .c-string, .m-botanical, .c-rolled-doc, .m-comments cite, details[open] section, .c-courier-track i) { animation: none !important; }
 /* С !important: правило вида «animation: …» с селектором сильнее иначе снова
    запускало петлю, и виды двигались сами по себе. */
 .hud-mv *, .hud-mv *::before, .hud-mv *::after { animation-play-state: paused !important; }
-.hud-os-card.fx-live .hud-mv *, .hud-os-card.fx-live .hud-mv *::before, .hud-os-card.fx-live .hud-mv *::after { animation-play-state: running !important; }
+.hud-mv.fx-active *, .hud-mv.fx-active *::before, .hud-mv.fx-active *::after { animation-play-state: running !important; }
 @media (hover: hover) and (pointer: fine) {
   .hud-mv:hover *, .hud-mv:hover *::before, .hud-mv:hover *::after { animation-play-state: running !important; }
 }
 /* Гонец бежит по дороге книги гонца — только живым. */
 @keyframes hud-mv-courier-run { 0% { left: 4%; } 50% { left: 72%; } 100% { left: 4%; } }
 @media (prefers-reduced-motion: no-preference) {
-  .hud-os-card.fx-live .hud-mv .c-courier-track i { animation: hud-mv-courier-run 7s ease-in-out infinite !important; }
+  .hud-mv:is(.fx-active, .fx-hold) .c-courier-track i { animation: hud-mv-courier-run 7s ease-in-out infinite !important; }
+  @media not all and (hover: hover) and (pointer: fine) { .hud-mv.fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .c-courier-track i { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { .hud-mv.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .c-courier-track i { animation-play-state: paused !important; } }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .hud-mv:hover .c-courier-track i { animation: hud-mv-courier-run 7s ease-in-out infinite !important; }
+  .hud-mv:is(:hover, .fx-hold) .c-courier-track i { animation: hud-mv-courier-run 7s ease-in-out infinite !important; }
+  .hud-mv.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .c-courier-track i { animation-play-state: paused !important; }
 }
 
 /* Тон фона: на тёмных темах листы темнее и прозрачнее, на светлых — светлее.
@@ -1068,7 +1071,7 @@
 /* ── Мастерская: оформление «Обновлённое» со стенда ──────────────────────────────
    tests/tools/medieval-views-stand.html. Золочёные уголки, эмалевые миниатюры,
    восковые печати на письмах (render/medieval-workshop.js), доска трактира.
-   Движение — как у всего HUD: на паузе, под мышью или после касания (fx-live). */
+   Движение — как у всего HUD: на паузе, под мышью или по касанию вида (fx-active), второе касание замораживает на месте. */
 .hud-mv .m-sheet,
 .hud-mv .tavern-board {
   --foil: color-mix(in srgb, #f8d584 75%, var(--hud-accent));

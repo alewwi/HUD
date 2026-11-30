@@ -266,11 +266,23 @@ button.hud-music-play svg { width: 13px; height: 13px; }
    (--mu-dur) — настоящая: 30 с у отрывка, минуты у полного трека. */
 .hud-music-prog { position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; border-radius: 2px; overflow: hidden; opacity: 0; background: color-mix(in srgb, var(--mu) 25%, transparent); }
 .hud-music-prog b { display: block; width: 100%; height: 100%; background: var(--mu); transform-origin: left; transform: scaleX(0); }
-:is(.hud-music, .hud-mphone):is(.is-playing, .is-paused) :is(.hud-music-prog b, .hud-mphone-bar i) { animation: hud-music-prog var(--mu-dur, 30s) linear forwards; }
+:is(.hud-music, .hud-mphone):is(.is-playing, .is-paused) :is(.hud-music-prog b, .hud-mphone-bar i) { animation: hud-music-prog var(--mu-dur, 30s) linear var(--mu-at, 0s) forwards; }
+/* Перемотка: новое имя анимации запускает полосу заново с места трека (render/music.js, --mu-at). */
+:is(.hud-music, .hud-mphone).mu-re:is(.is-playing, .is-paused) :is(.hud-music-prog b, .hud-mphone-bar i) { animation-name: hud-music-prog-b; }
 :is(.hud-music, .hud-mphone).is-paused :is(.hud-music-prog b, .hud-mphone-bar i) { animation-play-state: paused; }
 .hud-music:is(.is-playing, .is-paused, .is-loading) .hud-music-prog { opacity: 1; }
 :is(.hud-mphone):is(.is-playing, .is-paused) .hud-mphone-bar i { width: 100%; transform-origin: left; }
 @keyframes hud-music-prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hud-music-prog-b { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* Полоса хода — ползунок: полоска та же, а ловит палец полоса повыше. */
+.hud-music-prog { height: 12px; overflow: visible; background: none; cursor: pointer; touch-action: none; pointer-events: none; outline: none; }
+.hud-music:is(.is-playing, .is-paused) .hud-music-prog { pointer-events: auto; }
+.hud-music-prog::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--mu) 25%, transparent); transition: height .15s ease; }
+.hud-music-prog b { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 2px; border-radius: 2px; transition: height .15s ease; }
+.hud-music-prog:focus-visible::before, .hud-music-prog:focus-visible b { height: 4px; }
+@media (hover: hover) and (pointer: fine) { .hud-music-prog:hover::before, .hud-music-prog:hover b { height: 4px; } }
+.hud-mphone-bar { box-sizing: content-box; padding: 6px 0; margin: 3px 0 2px; background-clip: content-box; cursor: pointer; touch-action: none; outline: none; }
+.hud-mphone-bar:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, #fff 35%, transparent); }
 /* Пока играет, кассета и пластинка крутятся сами: звук включили нажатием. */
 .hud-music.is-playing :is(.hud-music-label-art, .hud-music-tape i) { animation: hud-music-spin 2.2s linear infinite; }
 .hud-music.is-playing .sc-notes { animation: hud-music-bob .8s ease-in-out infinite alternate; }
@@ -278,14 +290,20 @@ button.hud-music-play svg { width: 13px; height: 13px; }
 /* --- Движение: под мышью и в раскрытом плейлисте --- */
 @keyframes hud-music-spin { to { transform: rotate(360deg); } }
 @keyframes hud-music-bob { from { transform: translateY(.6px); } to { transform: translateY(-1.4px); } }
-.hud-music.fx-active :is(.hud-music-label-art, .hud-music-tape i) { animation: hud-music-spin 2.2s linear infinite; }
-.hud-music.fx-active .sc-notes { animation: hud-music-bob .8s ease-in-out infinite alternate; }
+.hud-music:is(.fx-active, .fx-hold) :is(.hud-music-label-art, .hud-music-tape i) { animation: hud-music-spin 2.2s linear infinite; }
+@media not all and (hover: hover) and (pointer: fine) { .hud-music.fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) :is(.hud-music-label-art, .hud-music-tape i) { animation-play-state: paused !important; } }
+@media (hover: hover) and (pointer: fine) { .hud-music.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) :is(.hud-music-label-art, .hud-music-tape i) { animation-play-state: paused !important; } }
+.hud-music:is(.fx-active, .fx-hold) .sc-notes { animation: hud-music-bob .8s ease-in-out infinite alternate; }
+@media not all and (hover: hover) and (pointer: fine) { .hud-music.fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .sc-notes { animation-play-state: paused !important; } }
+@media (hover: hover) and (pointer: fine) { .hud-music.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .sc-notes { animation-play-state: paused !important; } }
 @media (hover: hover) and (pointer: fine) {
   .hud-music-artplay:not(.is-on) { opacity: 0; transition: opacity .15s ease; }
   :is(.hud-music-tr, .hud-mphone-list li):hover .hud-music-artplay, .hud-music-artplay:focus-visible { opacity: 1; }
   .hud-music-bar:hover { background: color-mix(in srgb, var(--mu) 8%, transparent); }
-  .hud-music-bar:hover :is(.hud-music-label-art, .hud-music-tape i) { animation: hud-music-spin 2.2s linear infinite; }
-  .hud-music-bar:hover .sc-notes { animation: hud-music-bob .8s ease-in-out infinite alternate; }
+  .hud-music-bar:is(:hover, .fx-hold) :is(.hud-music-label-art, .hud-music-tape i) { animation: hud-music-spin 2.2s linear infinite; }
+  .hud-music-bar.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) :is(.hud-music-label-art, .hud-music-tape i) { animation-play-state: paused !important; }
+  .hud-music-bar:is(:hover, .fx-hold) .sc-notes { animation: hud-music-bob .8s ease-in-out infinite alternate; }
+  .hud-music-bar.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .sc-notes { animation-play-state: paused !important; }
   .hud-music-tt:hover b { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--mu) 60%, transparent); text-underline-offset: 2px; }
   .hud-music-svc:hover, .hud-music-go .hud-music-mt:hover { background: color-mix(in srgb, var(--svc) 30%, transparent); }
   .hud-music-btn:hover { background: color-mix(in srgb, var(--mu) 30%, transparent); }
@@ -432,3 +450,19 @@ button.hud-music-play svg { width: 13px; height: 13px; }
   .hud-mphone-back:hover, .hud-mphone-del:hover { background: rgba(255,255,255,.2); }
   .hud-music-like:hover, .hud-music-ban:hover { border-color: currentColor; }
 }
+
+/* --- Экран «Музыка» в телефоне: живее, как в плеере телефона ----------------
+   Под обложкой — мягкое свечение цветом трека; пока играет, обложка дышит;
+   «Недавно» — одной группой на поверхности. В покое движение стоит, наведение
+   или нажатие оживляет (как во всём телефоне). */
+.hud-mphone-now { position: relative; isolation: isolate; }
+.hud-mphone-now::before { content: ''; position: absolute; left: 10%; right: 10%; top: 4px; height: 70%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--mp) 45%, transparent), transparent); opacity: .7; pointer-events: none; }
+.hud-mphone-cover { box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--mp) 70%, rgba(0,0,0,.8)), 0 0 0 1px rgba(255,255,255,.08); }
+.hud-mphone.is-playing .hud-mphone-cover { animation: hud-mphone-breathe 3.6s ease-in-out infinite; }
+@keyframes hud-mphone-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+.hud-mphone.is-paused .hud-mphone-cover { transform: scale(.94); transition: transform .4s ease; }
+.hud-mphone-list { border-radius: 14px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); overflow: hidden; }
+.hud-mphone .hud-mphone-cover, .hud-mphone .hud-mphone-now::before { animation-play-state: paused; }
+.hud-mphone.fx-run .hud-mphone-cover { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { .hud-mphone:hover:not(.fx-stop) .hud-mphone-cover { animation-play-state: running; } }
+@media (prefers-reduced-motion: reduce) { .hud-mphone.is-playing .hud-mphone-cover { animation: none; } }

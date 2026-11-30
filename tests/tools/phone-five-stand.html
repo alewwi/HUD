@@ -1,0 +1,177 @@
+<!doctype html><html class="hud-glass-frosted hud-cq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Звонки, Погода, Здоровье, Галерея, Заметки — стенд</title>
+<style>
+/* Как в Таверне (public/style.css): без этого рамка телефона прибавляется к ширине. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 0 14px 30px; background: #17141d; color: #d6cfe2; font: 13px/1.45 system-ui, sans-serif; }
+.bar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 0; background: inherit; border-bottom: 1px solid #2e2740; margin-bottom: 14px; }
+.bar b { font-size: 14px; margin-right: 6px; }
+.bar label { display: inline-flex; align-items: center; gap: 6px; }
+.bar select, .pill { font: 600 12px/1 system-ui; color: #d6cfe2; padding: 6px 10px; border-radius: 999px; background: #221c2e; border: 1px solid #3a3150; cursor: pointer; }
+.pill.is-on { background: #8c5ad2; border-color: #8c5ad2; color: #fff; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--card-w, 300px), 1fr)); gap: 18px; align-items: start; }
+.case { width: var(--card-w, 300px); }
+.case h4 { margin: 0 0 6px; font-size: 11.5px; font-weight: 600; opacity: .7; }
+.mes_text { width: 100%; }
+.mes_text .hud-tab-content { display: block; opacity: 1 !important; animation: none !important; }
+.hud-os-card { padding: 8px; }
+</style></head>
+<body>
+<div class="bar">
+  <b>Звонки · Погода · Здоровье · Галерея · Заметки</b>
+  <label>Тема: <select id="theme">
+    <option value="default">по умолчанию</option>
+    <option value="cyberpunk">Киберпанк</option>
+    <option value="noir">Нуар</option>
+    <option value="ocean">Океан</option>
+    <option value="kawaii">Каваи (светлая)</option>
+    <option value="cottage">Коттедж (светлая)</option>
+    <option value="western">Вестерн (светлая)</option>
+  </select></label>
+  <label>Тема телефона: <select id="ptheme"><option value="">как HUD</option></select></label>
+  <span>Ширина:</span>
+  <button class="pill" data-w="215px">215</button><button class="pill" data-w="255px">255</button><button class="pill is-on" data-w="300px">300</button><button class="pill" data-w="380px">380</button>
+  <button class="pill" id="lang">EN</button>
+</div>
+<div class="gallery" id="gallery"></div>
+
+<script type="module">
+// Стенд пяти приложений телефона (render/phone-extra.js). Открывать через сервер
+// стендов: node tests/tools/serve.mjs phone-five-stand.html
+// ?w=215px — ширина карточки, ?t=<тема HUD>, ?p=<тема телефона>, ?lang=en.
+// Люди, места и записи выдуманы.
+const P = new URLSearchParams(location.search);
+window.SillyTavern = { getContext: () => ({ chat: [], chatMetadata: {}, name1: 'Вера', name2: 'Олег', characters: [] }) };
+const V = '?v=' + (await (await fetch('../../manifest.json', { cache: 'no-store' })).json()).version;
+const ссылка = (href) => { const t = document.createElement('link'); t.rel = 'stylesheet'; t.href = href; document.head.append(t); };
+ссылка('../../css/all.css' + V);
+const { settings } = await import('../../settings.js' + V);
+settings.language = 'ru';
+const { themeVars, СВЕТЛЫЕ_ТЕМЫ } = await import('../../themes.js' + V);
+const SC = await import('../../schema.js' + V);
+const PH = await import('../../render/phone.js' + V);
+const PS = await import('../../render/phone-settings.js' + V);
+const EN = P.get('lang') === 'en';
+let I = null;
+if (EN) { I = await import('../../i18n.js' + V); settings.language = 'en'; I.применитьЯзык('en'); }
+
+const rgba = (hex, a) => { const h = String(hex || '#000').replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + ((a ?? 100) / 100) + ')'; };
+const r = document.documentElement.style;
+const тема = P.get('t') || 'default';
+document.getElementById('theme').value = тема;
+if (тема !== 'default') {
+  const светлая = СВЕТЛЫЕ_ТЕМЫ.includes(тема);
+  document.documentElement.classList.add('hud-theme-' + тема);
+  if (светлая) ссылка('../../css/themes/light.css' + V);
+  ссылка('../../css/themes/' + тема + '.css' + V);
+  const p = themeVars(тема) || {};
+  if (p.textColor) r.setProperty('--hud-text', p.textColor); if (p.textMutedColor) r.setProperty('--hud-text-muted', p.textMutedColor);
+  if (p.accentColor) r.setProperty('--hud-accent', p.accentColor);
+  if (p.cardBgStart) r.setProperty('--hud-phone-bg-user', 'linear-gradient(160deg, ' + rgba(p.cardBgStart, 92) + ', ' + rgba(p.cardBgEnd, 92) + ')');
+  if (p.accentColor) r.setProperty('--hud-phone-accent-user', p.accentColor);
+  if (p.cardBgStart) r.setProperty('--hud-bg', 'linear-gradient(135deg, ' + rgba(p.cardBgStart, p.cardBgAlpha) + ', ' + rgba(p.cardBgEnd, p.cardBgAlpha) + ')');
+  if (светлая) { document.documentElement.classList.add('hud-scheme-light'); document.body.style.background = '#e9e4ee'; document.body.style.color = '#3a2f44'; }
+}
+// Готовая тема телефона — как применитьТему: фон, акцент.
+const ps = document.getElementById('ptheme');
+PS.ТЕМЫ_ТЕЛЕФОНА.forEach(т => ps.insertAdjacentHTML('beforeend', `<option value="${т.id}">${т.имя}</option>`));
+const тт = PS.ТЕМЫ_ТЕЛЕФОНА.find(т => т.id === P.get('p'));
+if (тт) { ps.value = тт.id; r.setProperty('--hud-phone-bg-user', 'linear-gradient(160deg, ' + rgba(тт.з.phoneBgStart, 94) + ', ' + rgba(тт.з.phoneBgEnd, 94) + ')'); r.setProperty('--hud-phone-accent-user', тт.з.phoneAccent); r.setProperty('--hud-phone-accent', тт.з.phoneAccent); }
+const перейти = (к, з) => { const p = new URLSearchParams(location.search); if (з) p.set(к, з); else p.delete(к); location.search = p; };
+document.getElementById('theme').onchange = (e) => перейти('t', e.target.value === 'default' ? '' : e.target.value);
+ps.onchange = (e) => перейти('p', e.target.value);
+const ширина = P.get('w') || '300px';
+document.documentElement.style.setProperty('--card-w', ширина);
+document.querySelectorAll('[data-w]').forEach(б => { б.classList.toggle('is-on', б.dataset.w === ширина); б.onclick = () => перейти('w', б.dataset.w); });
+document.getElementById('lang').textContent = EN ? 'RU' : 'EN';
+document.getElementById('lang').onclick = () => перейти('lang', EN ? '' : 'en');
+
+// --- данные ---
+const ОН = 'Олег Ракитин';
+const ЧАТЫ = {
+  'Мама': { ow: ОН, ms: [
+    'Мама -> Олег Ракитин: [CALL: incoming, missed] | 08:40',
+    'Мама -> Олег Ракитин: [CALL: incoming, missed] | 08:52',
+    'Олег Ракитин -> Мама: [CALL: outgoing, answered, 6:20] Перезвонил, всё хорошо, в воскресенье обед | 09:15',
+  ] },
+  'Лёва Брагин': { ow: ОН, ms: [
+    'Лёва Брагин -> Олег Ракитин: [CALL: incoming, answered, 1:05] | 13:10',
+    'Олег Ракитин -> Лёва Брагин: [CALL: outgoing, declined] | 19:30',
+  ] },
+  'Шеф': { ow: ОН, ms: ['Шеф -> Олег Ракитин: [CALL: incoming, declined] Опять про отчёт | 20:05'] },
+  'Т.': { ow: ОН, ms: ['Олег Ракитин -> Т.: [CALL: outgoing, missed] | 20:40'] },
+};
+const ЖУРНАЛ = [{ чат: 'Аня Соколова', строка: 'Аня Соколова -> Олег Ракитин: [CALL: incoming, answered, 12:48] Договорились про йогу | 11.03.2025, 18:20' }];
+const КОНТАКТЫ = [{ n: 'Мама' }, { n: 'Лёва Брагин' }, { n: 'Шеф' }, { n: 'Т.', rn: 'Тимур Ланской' }, { n: 'Аня Соколова' }];
+const ПРОГНОЗ = ['Утро | ясно, лёгкий мороз | −2°C', 'День | переменная облачность | +6°C | к обеду потеплеет', 'Вечер | мелкий дождь | +4°C | зонт', 'Ночь | ясно | −3°C'];
+const ГАЛЕРЕЯ = [
+  { ti: 'Два бокала', tm: '18:48', dsc: 'Свечи на подоконнике, за стеклом дождь', mt: 'не отправлено маме' },
+  { ti: 'УЗИ', tm: '12:05', dsc: 'Снимок от Ани, крошечный профиль' },
+  { ti: 'Набережная', tm: 'Вчера', dsc: 'Закат над рекой, чайки' },
+  { ti: 'Скриншот', tm: 'Вчера', dsc: 'Расписание электричек' },
+  { ti: 'Кот соседа', tm: '10.03', dsc: 'Рыжий кот спит на капоте' },
+  { ti: 'Мы с Лёвой', tm: '09.03', dsc: 'Селфи на крыше' },
+  { ti: 'Ночной город', tm: '08.03', dsc: 'Огни с моста, ночь' },
+  { ti: 'Ужин', tm: '07.03', dsc: 'Паста с грибами' },
+];
+const ЗАМЕТКИ = [
+  { ti: 'Что сказать шефу', tm: '16:00', tx: 'Не мямлить. Сказать прямо, что отчёт будет в пятницу.\nЕсли начнёт орать — выйти и подышать.', ftr: 'ты справишься' },
+  { ti: 'Купить', tm: 'Вчера', tx: '✓ хлеб; молоко; батарейки для пульта; подарок маме' },
+  { ti: 'Пароль от вайфая у Лёвы', tm: '02.03' },
+];
+const ЧАСЫ = [
+  { день: '06.03', мин: 1300, пульс: null, шаги: 9400, сон: '7 ч' }, { день: '07.03', мин: 1300, пульс: null, шаги: 5200, сон: '6 ч 10 мин' },
+  { день: '08.03', мин: 1300, пульс: null, шаги: 11800, сон: '8 ч' }, { день: '09.03', мин: 1300, пульс: null, шаги: 3100, сон: '5 ч' },
+  { день: '10.03', мин: 1300, пульс: null, шаги: 7600, сон: '7 ч' }, { день: '11.03', мин: 1300, пульс: null, шаги: 8900, сон: '6 ч' },
+  { день: '12.03', мин: 480, пульс: 64, шаги: 900, сон: '' }, { день: '12.03', мин: 760, пульс: 88, шаги: 4100, сон: '' }, { день: '12.03', мин: 1100, пульс: 118, шаги: 6240, сон: '', сцена: true },
+];
+const ЕГО = { N: ОН, 'Место': 'Набережная, 14', Vit: 'hr: 96; br: 18; tmp: 36.9', BM: 'Колено: 4 lingering — ушиб; Плечо: 3 — тянет после зала', Ill: 'nm: простуда; sg: healing; rc: 70%; sy: заложен нос', BS: 'slp: 6 ч 40 мин, лёг в 00:50' };
+
+function карточка({ phn = {}, cm = ЧАТЫ, sc = {}, мир = {}, люди = [ЕГО], журнал = null } = {}, uid) {
+  const сцена = { T: '21:00', Dt: 'среда, 12.03.2025', Wt: 'мелкий дождь, +4°C, ветер с реки, влажность 90%', ...sc };
+  const д = SC.normalizeJSONData({ sc: сцена, cs: люди, cm, phn: { ow: ОН, ct: КОНТАКТЫ, ...phn } });
+  if (журнал) д.phone.healthLog = журнал;
+  д.phone.callLog = Object.keys(cm).length ? ЖУРНАЛ : [];
+  const тел = PH.buildPhoneTabsHTML(д.chatsMap, uid, true, ОН, д.phone, '12.03.2025', сцена.T, д.characters, { scene: д.scene, world: { forecast: ПРОГНОЗ, ...мир }, user: {} });
+  return `<div class="mes_text"><div class="hud-os-card no-swipe"><input type="checkbox" class="hud-toggle-input" checked><label class="hud-os-topbar"><div class="hud-os-topbar-left"><span class="hud-os-logo">TavernOS</span></div></label><div class="hud-os-wrapper"><div class="hud-os-content"><div class="hud-tabs-wrap">${тел}</div></div></div></div></div>`;
+}
+function открыть(корень, app) {
+  const эм = корень.querySelector('.hud-phone-emulator');
+  эм.classList.add('unlocked');
+  if (app) эм.querySelector(`.hud-phone-app-view[data-phone-view="${app}"]`)?.classList.add('active');
+}
+const ВСЕ = { phn: { hl: { st: '6240', hr: '118', sl: '' }, gl: ГАЛЕРЕЯ, nb: ЗАМЕТКИ }, журнал: ЧАСЫ };
+const СЛУЧАИ = [
+  ['Звонки', 'calls', ВСЕ],
+  ['Погода: дождь вечером', 'weather', ВСЕ],
+  ['Здоровье: неделя, пульс, тело', 'health', ВСЕ],
+  ['Галерея', 'gallery', ВСЕ, (д) => { д.querySelectorAll('.hud-pgl-item')[1].open = true; }],
+  ['Заметки', 'notes', ВСЕ, (д) => { д.querySelectorAll('.hud-pnt-item')[0].open = true; д.querySelectorAll('.hud-pnt-item')[1].open = true; }],
+  ['Погода: ясная ночь, без прогноза', 'weather', { ...ВСЕ, sc: { T: '23:40', Wt: 'ясно, −8°C, штиль' }, мир: { forecast: [] } }],
+  ['Погода: снег днём', 'weather', { ...ВСЕ, sc: { T: '12:10', Wt: 'снегопад, −3°C' } }],
+  ['Погода: гроза', 'weather', { ...ВСЕ, sc: { T: '17:00', Wt: 'гроза, +19°C, порывы до 15 м/с' } }],
+  ['Звонки: фильтр «Пропущенные»', 'calls', ВСЕ, (д) => { д.querySelector('.hud-pcl-in.is-miss').checked = true; }],
+  ['Здоровье: «без сна», один ход', 'health', { phn: { hl: { sl: 'без сна (ночное дежурство)', st: '100', hr: '70' } }, люди: [{ N: ОН }] }],
+  ['Здоровье: только шаги, чужой телефон', 'health', { phn: { ow: 'Гость', hl: { st: '1200' } } }],
+  ['Звонки: пусто', 'calls', { cm: {} }],
+  ['Галерея: один снимок', 'gallery', { phn: { gl: ГАЛЕРЕЯ.slice(0, 1) } }],
+  ['Заметки: одна без текста', 'notes', { phn: { nb: ЗАМЕТКИ.slice(2) } }],
+  ['Галерея: пусто', 'gallery', {}],
+];
+const гал = document.getElementById('gallery');
+СЛУЧАИ.forEach(([имя, app, о, после], i) => {
+  const д = document.createElement('div'); д.className = 'case';
+  д.innerHTML = `<h4>${имя}</h4>` + карточка(о, 'g' + i);
+  гал.append(д); открыть(д, app);
+  if (после) после(д);
+});
+if (I) I.перевестиДерево(document.body);
+// Открытие приложений и «назад» — как events.js.
+document.addEventListener('click', (e) => {
+  const app = e.target.closest('.hud-phone-app');
+  const эм = e.target.closest('.hud-phone-emulator');
+  if (app && эм) { эм.querySelectorAll('.hud-phone-app-view').forEach(v => v.classList.toggle('active', v.dataset.phoneView === app.dataset.phoneApp)); return; }
+  if (e.target.closest('.hud-phone-back, .hud-phone-home-btn') && эм) эм.querySelectorAll('.hud-phone-app-view.active').forEach(v => v.classList.remove('active'));
+});
+window.__готово = true;
+</script>
+</body></html>

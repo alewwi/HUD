@@ -4,6 +4,47 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.24 — 2026-11-30
+
+### Added
+- Widgets on the phone home screen: weather with a live sky, health, music, last message, note, photo and wallet (small shows the balance, wide and large show the balance and recent charges). Three sizes: 2×2, wide and large; resize with the corner handle in edit mode.
+- Apps, widgets and the dock rearrange by dragging, like on a real phone. When everything does not fit, a second page appears with dots at the bottom; swipe to flip, or drag to the edge.
+- Money transfers in chats: a "Money" button in a private chat with amount, currency and comment. A transfer looks like a bank card, lands in the wallet at once (on both phones in two-phone mode) and in "Daily life". Once the model writes the operation itself, the temporary line disappears. Separate checkboxes are in "Deep settings" → Phone.
+- Age: when the years do not match the date of birth, a question appears under "Age" — "By date", "As the model" or "Fix by hand". The red counter on the card header counts it too.
+- 📈 Trust pace per character: slow, normal or fast. The HUD keeps trust from growing past the pace in one turn; a key event (★) allows a leap. The pace shows and changes with a button by the "Trust" label.
+- 🎭 "Story mode" for all relationships in a chat ("Slow burn", "Harsh", "Stormy"), 🧊 "Cold start" for strangers and 🔥 "Streaks and cooling": a flame while trust keeps growing turn after turn, a snowflake when the number has stood still for long.
+- ↺ Bring the HUD back from the stream: when a regex, sentence trimming or a stop string cuts the HUD block, it is taken from the stream with no new request, with a mark above the card.
+- 💐 Getting ready for meetings: an accepted invitation with a date offers "Start getting ready?", like a holiday.
+- One-off hints: tick several chips of a section or press "All" — they go to the model as one hint. New hints about wallpapers and guns.
+- The overdue thread plate is now "Let it fire" and has an "Already happened" button.
+
+### Changed
+- Phone apps updated: messages, wallet, calendar, music, lock screen; notes, calls, health, weather and gallery got new views. The gallery shows one shared, pretty blurred picture instead of empty frames.
+- Phone settings are a clear list of sections, each with an icon and a short summary; the open section is remembered.
+- Music can be seeked: with the slider, the arrow keys and from the lock screen.
+- Animations run only under the mouse on a PC or after a tap on a phone; a second tap stops them. A stopped animation freezes on the same frame. X-ray, World views, old-era views, the attention die, the pet and the consequence ring now behave this way too.
+- The phone follows the HUD theme and its own theme: on a dark own theme, light HUD themes (like kawaii) no longer recolour the text; the wallet balance is light on light themes.
+- Thread deadlines are labelled the way the story named them ("by 31.10, 24:00", "at the ball"). The HUD counts them from the turn where the thread first appeared.
+- Read state on the phone is stored in the chat itself and does not turn new again after a redraw or the next turn. The floating phone badge counts the same as "Messages".
+- Intercept bubbles no longer take the phone's bubble shape and colours.
+- Notes, gallery and search on the phone: newest first, older below.
+- On dark red-pink themes (like "Vampire") labels such as "Jealousy" keep their own red.
+
+### Fixed
+- Chat names on your own phone come without the card prefix.
+- The app header stretches the full width of the phone with no gaps, and the phone's bottom corners are no longer clipped.
+- Lock screen: big clocks no longer hide the notification — the clock shrinks and there is always room for the notification.
+- Floating phone on a low screen or with the keyboard open: the input line no longer goes under the keyboard.
+- The missed-calls badge on the "Calls" icon shows again.
+- One transfer written differently on two phones is no longer doubled.
+- The rival's avatar in "Jealousy" shows again when they are named with first and last name.
+- On a fast chat switch, background preparation of the old chat stops.
+- A temperature with a typographic minus ("−2°C") counts as frost.
+- "No thanks" on an overdue thread plate no longer brings it back when the model rewrites the thread text.
+- Wallet and "Daily life": the sender's name in "Перевод от …" is declined in Russian (Артёма, Веры).
+- Calendar: a holiday the model already wrote is not repeated from the HUD list — one "Halloween", not two.
+- "Health": close identical pulse readings are one dot on the chart, and "128–128 today" is not shown.
+
 ## 23.90.23 — 2026-11-29
 
 ### Changed

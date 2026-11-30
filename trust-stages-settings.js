@@ -10,9 +10,9 @@
 // с какого числа начинается и как называется. Свои ступени HUD помнит в
 // настройках (trustStageList), модель получает их списком в описании Tr.
 
-import { settings } from './settings.js?v=23.90.23';
-import { escapeHtml } from './utils.js?v=23.90.23';
-import { ступени, СТУПЕНИ_ПО_УМОЛЧАНИЮ, имяВРедакторе } from './render/trust-stages.js?v=23.90.23';
+import { settings } from './settings.js?v=23.90.24';
+import { escapeHtml } from './utils.js?v=23.90.24';
+import { ступени, СТУПЕНИ_ПО_УМОЛЧАНИЮ, имяВРедакторе, РЕЖИМЫ_ДОВЕРИЯ } from './render/trust-stages.js?v=23.90.24';
 
 const строка = (с) => `<div class="hud-tst-set-row"><input type="number" class="hud-set-num hud-tst-set-min" min="-100" max="100" step="1" value="${с.min}" aria-label="С какого числа"><input type="text" class="hud-set-text hud-tst-set-name" maxlength="40" value="${escapeHtml(с.name)}" placeholder="Название ступени" aria-label="Название ступени"><button type="button" class="hud-tst-set-del menu_button" title="Убрать ступень" aria-label="Убрать ступень">×</button></div>`;
 
@@ -26,6 +26,12 @@ export function разметкаСтупеней() {
       <option value="ask"${settings.trustPermit !== 'free' ? ' selected' : ''}>с моего разрешения</option>
       <option value="free"${settings.trustPermit === 'free' ? ' selected' : ''}>сама, по событию</option>
     </select></label>
+    <label class="hud-set-check" title="У каждого персонажа своя кривая доверия. Недоверчивый теплеет медленно: без ключевого события не больше +2 за ход, с ключевым (★ в причине) — до +10. Обычный — +4 и +15, открытый — +6 и +20. Незнакомые при первой встрече начинают не выше 10, 20 или 30. Темп модель берёт из карточки, HUD его запоминает; сменить — кнопкой у строки доверия. Падать доверие может сколько угодно."><input type="checkbox" id="hud-trust-pace"${settings.trustPace !== false ? ' checked' : ''}> 📈 Темп доверия у каждого свой</label>
+    <label class="hud-set-check" title="Один выбор на все отношения поверх личного темпа. «Медленное горение» — рост вдвое медленнее, ключевое событие — на треть. «Жёстко» — растёт так же медленно, а падает в полтора раза сильнее, чем написала модель. «Бурно» — и растёт, и падает в полтора раза резче. Работает вместе с темпом доверия.">🎭 Характер истории: <select id="hud-trust-mode" class="hud-set-select"${settings.trustPace === false ? ' disabled' : ''}>
+      ${Object.entries(РЕЖИМЫ_ДОВЕРИЯ).map(([к, р]) => `<option value="${к}"${(settings.trustMode || 'card') === к ? ' selected' : ''}>${р.имя} — ${р.пояснение}</option>`).join('')}
+    </select></label>
+    <label class="hud-set-check" title="Незнакомые при первой встрече начинают не выше «Холодка» (−10): доверие ещё надо заработать. Ключевое событие (★) при знакомстве этот предел снимает. Работает вместе с темпом доверия."><input type="checkbox" id="hud-trust-cold"${settings.trustColdStart ? ' checked' : ''}${settings.trustPace === false ? ' disabled' : ''}> 🧊 Холодный старт</label>
+    <label class="hud-set-check" title="HUD сам следит за числами доверия. Три хода подряд рост — у строки огонёк, следующий рост можно в полтора раза больше, модель узнаёт про разгон. Давно ничего не двигается — снежинка, и модель узнаёт, что без новых общих моментов тепло понемногу остывает (а обида притупляется). Модель ни о чём не просим — только говорим."><input type="checkbox" id="hud-trust-flow"${settings.trustFlow !== false ? ' checked' : ''}> 🔥 Серия и остывание</label>
     <details class="hud-tst-set-edit"><summary title="Ступени от вражды до близости: с какого числа начинается каждая и как называется">✏️ Свои ступени${свои ? ' · свои' : ''}</summary>
       <div class="hud-set-note">Шкала от −100 до 100. Ступень длится от своего числа до следующей. HUD помнит этот список, модель получает его в описании доверия.</div>
       <div class="hud-tst-set-rows">${список.map(строка).join('')}</div>
@@ -42,6 +48,25 @@ export function привязатьСтупени(основа) {
   document.getElementById('hud-trust-locks')?.addEventListener('change', (e) => { коробка.hidden = !e.target.checked; setTimeout(() => основа.перерисоватьКарточкиЧата({ сохранитьВид: true }), 0); });
   // Кубик «Заметили ли»: кнопка в карточках появляется и пропадает сразу.
   document.getElementById('hud-notice-dice')?.addEventListener('change', () => setTimeout(() => основа.перерисоватьКарточкиЧата({ сохранитьВид: true }), 0));
+  document.getElementById('hud-trust-pace')?.addEventListener('change', (e) => {
+    settings.trustPace = !!e.target.checked;
+    // Характер истории и холодный старт держатся темпом: без него им нечем.
+    for (const id of ['hud-trust-mode', 'hud-trust-cold']) { const п = document.getElementById(id); if (п) п.disabled = !settings.trustPace; }
+    основа.saveSettings();
+    основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
+  });
+  document.getElementById('hud-trust-mode')?.addEventListener('change', (e) => {
+    settings.trustMode = РЕЖИМЫ_ДОВЕРИЯ[e.target.value] ? e.target.value : 'card';
+    основа.saveSettings();
+    основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
+  });
+  for (const [id, ключ] of [['hud-trust-cold', 'trustColdStart'], ['hud-trust-flow', 'trustFlow']]) {
+    document.getElementById(id)?.addEventListener('change', (e) => {
+      settings[ключ] = !!e.target.checked;
+      основа.saveSettings();
+      основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
+    });
+  }
   document.getElementById('hud-trust-permit')?.addEventListener('change', (e) => {
     settings.trustPermit = e.target.value === 'free' ? 'free' : 'ask';
     основа.saveSettings();

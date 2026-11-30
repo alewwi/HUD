@@ -665,8 +665,10 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.23**:
+The latest version is **23.90.24**:
 
+- Phone: widgets in three sizes, rearranging apps and the dock, a second page, money transfers in chats, updated apps and clear settings. Animations run only under the mouse or after a tap.
+- Trust pace per character, "Story mode", streaks and cooling. A question when the age does not match the date of birth. A HUD cut by a regex comes back from the stream.
 - Factions and reputation: three entries in every view, the rest behind the "More" button.
 - "User and character": the user's chat with the character shows on both phones, you can write from either, and replies show on both. Edit ✎ no longer pulls the chat back, and group members in Intercepts open again.
 - Schedule: the end of a period ("— Friday, 15.11.2024") is its own pill again.

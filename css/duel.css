@@ -257,7 +257,7 @@
   .hud-clash-arena .spark { animation: hud-clash-spark 1.1s ease-in-out infinite; animation-play-state: paused; }
   .hud-clash-arena .spark.s1 { animation-delay: -.4s; } .hud-clash-arena .spark.s2 { animation-delay: -.8s; }
   .hud-stage-box .beam { animation: hud-stage-beam 2.8s ease-in-out infinite; animation-play-state: paused; }
-  .hud-os-card.fx-live :is(.hud-clash-arena :is(.bolt-glow, .bolt, .spark), .hud-stage-box .beam) { animation-play-state: running; }
+  .hud-duel.fx-active :is(.hud-clash-arena :is(.bolt-glow, .bolt, .spark), .hud-stage-box .beam) { animation-play-state: running; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .hud-duel:hover :is(.hud-clash-arena :is(.bolt-glow, .bolt, .spark), .hud-stage-box .beam) { animation-play-state: running; }

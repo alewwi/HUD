@@ -17,20 +17,20 @@
 // версии HUD, и сохраняется в файле чата. Запрос идёт с флагом
 // window.__tavernOSHudSkipInject: инструкция HUD в него не попадает.
 
-import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.23';
-import { settings } from '../settings.js?v=23.90.23';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.23';
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.23';
-import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.23';
-import { hudHasCombat } from './combat.js?v=23.90.23';
-import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.23';
-import { английский } from '../i18n.js?v=23.90.23';
-import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.23';
-import { ключСообщения } from '../chronicle.js?v=23.90.23';
+import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.24';
+import { settings } from '../settings.js?v=23.90.24';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.24';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.24';
+import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.24';
+import { hudHasCombat } from './combat.js?v=23.90.24';
+import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.24';
+import { английский } from '../i18n.js?v=23.90.24';
+import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.24';
+import { ключСообщения } from '../chronicle.js?v=23.90.24';
 import { норм, нормНазв, ключТрека, вСписке, переключить, безЗапрещённых, строкиВкуса, языкПесен, правилоЯзыка, мемныйРежим, правилоМемов,
-  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.23';
-import { станцииСцены } from './music-radio.js?v=23.90.23';
-import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.23';
+  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.24';
+import { станцииСцены } from './music-radio.js?v=23.90.24';
+import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.24';
 
 export { музыкаХода, норм, нормНазв };
 
@@ -693,7 +693,7 @@ async function собратьКонтекстМузыки(ctx, chat, индек�
   let карточка = null, персона = '';
   if (нуженПомощник) {
     try {
-      const A = await import('./assistant.js?v=23.90.23');
+      const A = await import('./assistant.js?v=23.90.24');
       if (settings.musicIncludeCard === true) карточка = A.карточкаПерсонажа(ctx);
       if (settings.musicIncludePersona === true) персона = A.персонаИгрока(ctx);
     } catch (e) { console.warn('[TavernOS HUD] музыка: карточка и персона', e); }
@@ -1233,7 +1233,7 @@ export function полосаМузыки(индекс, { chat = null, откры
     + (метка ? `<span class="hud-music-tag">${escapeHtml(метка)}</span>` : '')
     + (занято ? `<button type="button" class="hud-music-act" data-mu="cancel" title="Отменить подбор">${ико('stop')}</button>` : '')
     + (текущий ? кнопкаИгры(группаТекущего, номерТекущего, текущий) : '')
-    + `<span class="hud-music-chev" aria-hidden="true">${ико('chev')}</span><i class="hud-music-prog" aria-hidden="true"><b></b></i></div>`
+    + `<span class="hud-music-chev" aria-hidden="true">${ико('chev')}</span><i class="hud-music-prog" role="slider" tabindex="0" aria-label="Перемотка" title="Перемотать" data-mu="seek"><b></b></i></div>`
     + `<div class="hud-music-list">`
     + частьПлейлиста({ часть: 'soundtrack', заголовок: 'Саундтрек', пояснение: 'для вас, как в кино' + (саундтрек.length ? ' · ' + сЧислом(саундтрек.length, ['трек', 'трека', 'треков']) : ''), треки: саундтрек, группа: 's', текущий, занята: занятыЧасти.includes('soundtrack'), доп: фонСтрока(i) })
     + частьПлейлиста({ часть: 'scene', заголовок: 'В сцене', пояснение: escapeHtml((м && м.scene && м.scene.src) || 'то, что слышат герои') + (settings.musicSceneLine && вСцене.length ? ' · модель знает' : ''), треки: вСцене, группа: 'c', текущий, занята: занятыЧасти.includes('scene'), класс: ' is-scene', доп: радиоСтрока(i, м) })
@@ -1606,7 +1606,66 @@ function отметитьИгру() {
     // Класс бывает и из двух слов: «is-live is-loading» у радио.
     for (const к of класс.split(' ').filter(Boolean)) эл.classList.add(к);
     if (эл.style.getPropertyValue('--mu-dur') !== длина) эл.style.setProperty('--mu-dur', длина);
+    // Полоса хода — с того места, где трек сейчас (перемотка, пауза, перерисовка):
+    // отрицательная задержка и смена имени анимации запускают её заново оттуда.
+    if (игра.g !== 'r') { эл.style.setProperty('--mu-at', -(Number(игра.audio && игра.audio.currentTime) || 0).toFixed(2) + 's'); эл.classList.toggle('mu-re'); }
     эл.querySelectorAll(`[data-mu="play"][data-g="${игра.g}"][data-i="${игра.i}"]`).forEach(б => б.classList.add('is-on'));
+  });
+}
+
+// --- Перемотка ----------------------------------------------------------------
+// Полоса хода — ползунок: нажатие или протяжка ставят место в треке, стрелки —
+// по 5 с. Только у той полосы, что играет сейчас; у радио перематывать нечего.
+function длинаТрека() {
+  const a = игра.audio;
+  return a && Number.isFinite(a.duration) && a.duration > 0 ? a.duration : игра.длина;
+}
+function своюПолосуИграет(полоса) {
+  return !!(полоса && игра.audio && игра.g !== 'r' && игра.mesid === Number(полоса.dataset.mesid)
+    && полоса.classList.contains('hud-mphone') === этоТелефон(игра.g) && длинаТрека() > 0);
+}
+function доляПолосы(эл, x) {
+  const р = эл.getBoundingClientRect();
+  return р.width ? Math.max(0, Math.min(1, (x - р.left) / р.width)) : 0;
+}
+// Отметки полосы пишут стиль в сообщение, а это дорого (Таверна следит за style):
+// при протяжке — не чаще кадра.
+let отметкаЖдёт = 0;
+function отметитьСкоро() {
+  if (отметкаЖдёт) return;
+  const кадр = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f) => setTimeout(f, 16);
+  отметкаЖдёт = кадр(() => { отметкаЖдёт = 0; отметитьИгру(); });
+}
+function перемотатьНа(сек, { скоро = false } = {}) {
+  const a = игра.audio, длина = длинаТрека();
+  try { a.currentTime = Math.max(0, Math.min(длина - 0.25, сек)); } catch (_) { return false; }
+  if (скоро) отметитьСкоро(); else отметитьИгру();
+  return true;
+}
+function перемотать(полоса, доля, опции) {
+  return своюПолосуИграет(полоса) ? перемотатьНа(доля * длинаТрека(), опции) : false;
+}
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+  // Протяжка пальцем или мышью: место ставится сразу, полоса едет за пальцем.
+  document.addEventListener('pointerdown', (e) => {
+    const эл = e.target && e.target.closest && e.target.closest('[data-mu="seek"]');
+    const полоса = эл && эл.closest('.hud-music, .hud-mphone');
+    if (!своюПолосуИграет(полоса)) return;
+    e.preventDefault();
+    перемотать(полоса, доляПолосы(эл, e.clientX));
+    const ход = (ev) => перемотать(полоса, доляПолосы(эл, ev.clientX), { скоро: true });
+    const конец = () => { document.removeEventListener('pointermove', ход); document.removeEventListener('pointerup', конец); document.removeEventListener('pointercancel', конец); };
+    document.addEventListener('pointermove', ход);
+    document.addEventListener('pointerup', конец);
+    document.addEventListener('pointercancel', конец);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const эл = e.target && e.target.closest && e.target.closest('[data-mu="seek"]');
+    const полоса = эл && эл.closest('.hud-music, .hud-mphone');
+    if (!своюПолосуИграет(полоса)) return;
+    e.preventDefault(); e.stopPropagation();
+    перемотатьНа((Number(игра.audio.currentTime) || 0) + (e.key === 'ArrowRight' ? 5 : -5));
   });
 }
 
@@ -1622,6 +1681,9 @@ function медиаСессия(т) {
     ms.setActionHandler('pause', () => игра.audio && игра.audio.pause());
     ms.setActionHandler('nexttrack', () => следующий(1));
     ms.setActionHandler('previoustrack', () => следующий(-1));
+    // Перемотка с экрана блокировки и гарнитуры.
+    for (const [д, шаг] of [['seekbackward', -10], ['seekforward', 10]]) ms.setActionHandler(д, (о) => { if (игра.audio && игра.g !== 'r') перемотатьНа((Number(игра.audio.currentTime) || 0) + (о && о.seekOffset ? Math.sign(шаг) * о.seekOffset : шаг)); });
+    ms.setActionHandler('seekto', (о) => { if (игра.audio && игра.g !== 'r' && о && Number.isFinite(о.seekTime)) перемотатьНа(о.seekTime); });
   } catch (_) { /* старый браузер */ }
 }
 
@@ -2046,7 +2108,7 @@ export function приложениеМузыки(индекс, владелец 
   return обёртка(`<div class="hud-mphone-now">`
     + `<div class="hud-mphone-cover">${обложкаБольшая}${кнопкаИгры('p', n0, первый, 'hud-mphone-bigplay')}</div>`
     + `<small>${играетЗдесь >= 0 ? 'Сейчас играет' : 'Последнее, что слушал(а) ' + ктоHtml}</small><b>${escapeHtml(первый.t)}</b><em>${escapeHtml(первый.a)}</em>`
-    + `<div class="hud-mphone-bar" aria-hidden="true"><i></i></div>${плеерВключён() ? `<small class="hud-mphone-hint">${settings.musicSource === 'youtube' ? 'Полные треки с YouTube через зеркала' : settings.musicSource === 'full' ? 'Полные треки через неофициальный сервис' : черезMoodTube() ? 'Целиком — в MoodTube' : 'Отрывки по 30 секунд; целиком — по ссылке'}</small>` : ''}`
+    + `<div class="hud-mphone-bar" role="slider" tabindex="0" aria-label="Перемотка" title="Перемотать" data-mu="seek"><i></i></div>${плеерВключён() ? `<small class="hud-mphone-hint">${settings.musicSource === 'youtube' ? 'Полные треки с YouTube через зеркала' : settings.musicSource === 'full' ? 'Полные треки через неофициальный сервис' : черезMoodTube() ? 'Целиком — в MoodTube' : 'Отрывки по 30 секунд; целиком — по ссылке'}</small>` : ''}`
     + `<div class="hud-mphone-go">${кнопкаЛайка(первый, 'p', n0, лайкнут(первый), 'plike')}${ссылкиТрека(первый)}<button type="button" class="hud-music-mt" data-mu="queue" data-g="p" data-i="${n0}" title="Отдать в очередь MoodTube">${ико('queue')}</button></div></div>`
     + (остальные.length ? `<div class="hud-mphone-sec">Недавно</div><ol class="hud-mphone-list">${остальные.map(([тр, k]) => строкаТелефона(тр, k, 'p', лайкнут(тр))).join('')}</ol>` : '')
     + `<div class="hud-mphone-foot">${т.i !== i ? `<small>библиотека с хода ${т.i + 1}</small>` : ''}${кнопка('Обновить')}</div>`);
@@ -2262,6 +2324,10 @@ export function действиеМузыки(e) {
   if (e.type === 'keydown') e.preventDefault();
   const индекс = Number(полоса.dataset.mesid);
   const д = эл.dataset.mu;
+  if (д === 'seek') {
+    if (e.type === 'click') перемотать(полоса, доляПолосы(эл, e.clientX));
+    return true;
+  }
   if (д === 'open') {
     const открыта = полоса.classList.toggle('is-open');
     полоса.classList.toggle('fx-active', открыта);

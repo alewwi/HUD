@@ -9,51 +9,53 @@
 // и правилами вёрстки (полноширинные / драматические / обрезаемые ключи).
 // Вынесено из index.js без изменения поведения.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.23';
-import { escapeHtml, defeatWI, applyTooltips, buildPillList, инициалыИмени, именаГруппы, getSafeUserName, mapKey, flattenFieldValue, перевестиМетку, снятьЗаглушки, разбитьСписок, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.23';
-import { иконка } from './hud-icons.js?v=23.90.23';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.90.23';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.23';
-import { разобратьСилуСтраха, страхиБезГолойСилы, стадияБолезни } from '../codes.js?v=23.90.23';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.24';
+import { escapeHtml, defeatWI, applyTooltips, buildPillList, инициалыИмени, именаГруппы, getSafeUserName, mapKey, flattenFieldValue, перевестиМетку, снятьЗаглушки, разбитьСписок, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.24';
+import { иконка } from './hud-icons.js?v=23.90.24';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.90.24';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.24';
+import { разобратьСилуСтраха, страхиБезГолойСилы, стадияБолезни } from '../codes.js?v=23.90.24';
 import { buildSceneStrip, buildProtection, buildOrgasm, buildVitals, buildSounds, buildHeatMap, buildCycle, трендПоРусски,
-  блокТемпаСцены, активныеСледы, карточкаСледа, группаНавсегда, разобратьСледы, видСледа, тотЖеВред, повязкаНаРане, тоЖеМесто, видПодШрамом, историяВладельца, моментВладельца, зонаПоСлову, циклСейчас, модификаторыФазы, рискЗачатия, почемуРиск } from './intimacy.js?v=23.90.23';
-import { часыСцены } from './scene-clock.js?v=23.90.23';
-import { полПерсонажа, проникновенияИзТекста } from './scene-body.js?v=23.90.23';
-import { buildUnderwear } from './underwear.js?v=23.90.23';
-import { buildDuel } from './duel.js?v=23.90.23';
-import { ЗНАЧОК_КОРЗИНЫ, кнопкаПодсказки } from './erase-button.js?v=23.90.23';
-import { полЧеловека } from '../cast.js?v=23.90.23';
-import { ручнойПол } from '../manual-gender.js?v=23.90.23';
-import { buildPregnancy } from './pregnancy.js?v=23.90.23';
-import { мешаетБлизости, больноПриБлизости } from './rest-hint.js?v=23.90.23';
-import { buildPostpartum } from './postpartum.js?v=23.90.23';
-import { состояниеЗачатия, родыЧьи, близостиБезЗачатия, попыткиЗачатия, зарегистрироватьРоды, зарегистрироватьПотерю, закрывшаяПотеря, послеПотери, видПотери, словаПотери, частьПотери, датаИзТекста, дм as деньМесяц, датаЗачатия, чертыРодителей } from './conception.js?v=23.90.23';
-import { блокПотери, кнопкаПотери } from './pregnancy-loss.js?v=23.90.23';
-import { доверияБезПричин, чистаяПричина, шрамыЧеловека, запущенноеУ, весЧеловека, сдвигВеса, срокСдвигаВеса, историяВеса } from '../turn-notes.js?v=23.90.23';
-import { видШрамов, видНеЗнает, видВеса } from './views-plus.js?v=23.90.23';
-import { видОтношений } from './views-story.js?v=23.90.23';
-import { плодовитость, сбойЦикла, пытаются, послеродовое, видКормления, часовМежду } from './fertility.js?v=23.90.23';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.23';
-import { settings, настройка } from '../settings.js?v=23.90.23';
-import { старина, стариннаяЗабота } from '../era.js?v=23.90.23';
-import { знакРода } from './heraldry.js?v=23.90.23';
-import { бракВкл, раныВкл, тонРаны, каплаГумора } from './medieval-life.js?v=23.90.23';
-import { полеВкл } from '../deep-fields.js?v=23.90.23';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.90.23';
-import { видСостоянияТела } from './extras.js?v=23.90.23';
-import { видСпособностей, видЧар, ступеньОтдачи, лесенкаОтдачи, СТУПЕНИ_ОТДАЧИ, силыНаЭкране, имяЧар } from './powers.js?v=23.90.23';
-import { видПоля, видТела, ВИД_ПОЛЯ, ШИРОКИЕ_ВИДЫ, разобратьРасписание, времяЦеликом, знакПоДатеРождения } from './views-fields.js?v=23.90.23';
-import { parseRelationList } from './relations-graph.js?v=23.90.23';
-import { раскладкаСтатов, пометитьСтроку } from '../custom-stats.js?v=23.90.23';
-import { плашкаПоследствий } from './consequences.js?v=23.90.23';
-import { карточкиПари } from './bets.js?v=23.90.23';
-import { отложитьРисунок } from './lazy-svg.js?v=23.90.23';
-import { обликИзТекстов, сУчётомРучного, естьОблик } from './look.js?v=23.90.23';
-import { видБлока, видДоверия, видСтрахов, видОргазма, видРазоблачения, видКартыТела, видПоказателей, видИнвентаря, видВлечений, видВоспоминаний, видРевности } from './views.js?v=23.90.23';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.90.23';
-import { блокКубика } from './notice-dice.js?v=23.90.23';
-import { девственность, несовершеннолетний, описаниеПерсоны } from '../body-cues.js?v=23.90.23';
-import { девственностьВЗаметках } from '../turn-notes.js?v=23.90.23';
+  блокТемпаСцены, активныеСледы, карточкаСледа, группаНавсегда, разобратьСледы, видСледа, тотЖеВред, повязкаНаРане, тоЖеМесто, видПодШрамом, историяВладельца, моментВладельца, зонаПоСлову, циклСейчас, модификаторыФазы, рискЗачатия, почемуРиск } from './intimacy.js?v=23.90.24';
+import { часыСцены } from './scene-clock.js?v=23.90.24';
+import { полПерсонажа, проникновенияИзТекста } from './scene-body.js?v=23.90.24';
+import { buildUnderwear } from './underwear.js?v=23.90.24';
+import { buildDuel } from './duel.js?v=23.90.24';
+import { ЗНАЧОК_КОРЗИНЫ, кнопкаПодсказки } from './erase-button.js?v=23.90.24';
+import { полЧеловека } from '../cast.js?v=23.90.24';
+import { ручнойПол } from '../manual-gender.js?v=23.90.24';
+import { buildPregnancy } from './pregnancy.js?v=23.90.24';
+import { мешаетБлизости, больноПриБлизости } from './rest-hint.js?v=23.90.24';
+import { buildPostpartum } from './postpartum.js?v=23.90.24';
+import { состояниеЗачатия, родыЧьи, близостиБезЗачатия, попыткиЗачатия, зарегистрироватьРоды, зарегистрироватьПотерю, закрывшаяПотеря, послеПотери, видПотери, словаПотери, частьПотери, датаИзТекста, дм as деньМесяц, датаЗачатия, чертыРодителей } from './conception.js?v=23.90.24';
+import { блокПотери, кнопкаПотери } from './pregnancy-loss.js?v=23.90.24';
+import { доверияБезПричин, чистаяПричина, шрамыЧеловека, запущенноеУ, весЧеловека, сдвигВеса, срокСдвигаВеса, историяВеса } from '../turn-notes.js?v=23.90.24';
+import { видШрамов, видНеЗнает, видВеса } from './views-plus.js?v=23.90.24';
+import { видОтношений } from './views-story.js?v=23.90.24';
+import { плодовитость, сбойЦикла, пытаются, послеродовое, видКормления, часовМежду } from './fertility.js?v=23.90.24';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.24';
+import { settings, настройка } from '../settings.js?v=23.90.24';
+import { спорВозрастаПерсонажа } from '../age-check.js?v=23.90.24';
+import { т as тВ } from '../i18n.js?v=23.90.24';
+import { старина, стариннаяЗабота } from '../era.js?v=23.90.24';
+import { знакРода } from './heraldry.js?v=23.90.24';
+import { бракВкл, раныВкл, тонРаны, каплаГумора } from './medieval-life.js?v=23.90.24';
+import { полеВкл } from '../deep-fields.js?v=23.90.24';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.90.24';
+import { видСостоянияТела } from './extras.js?v=23.90.24';
+import { видСпособностей, видЧар, ступеньОтдачи, лесенкаОтдачи, СТУПЕНИ_ОТДАЧИ, силыНаЭкране, имяЧар } from './powers.js?v=23.90.24';
+import { видПоля, видТела, ВИД_ПОЛЯ, ШИРОКИЕ_ВИДЫ, разобратьРасписание, времяЦеликом, знакПоДатеРождения } from './views-fields.js?v=23.90.24';
+import { parseRelationList } from './relations-graph.js?v=23.90.24';
+import { раскладкаСтатов, пометитьСтроку } from '../custom-stats.js?v=23.90.24';
+import { плашкаПоследствий } from './consequences.js?v=23.90.24';
+import { карточкиПари } from './bets.js?v=23.90.24';
+import { отложитьРисунок } from './lazy-svg.js?v=23.90.24';
+import { обликИзТекстов, сУчётомРучного, естьОблик } from './look.js?v=23.90.24';
+import { видБлока, видДоверия, видСтрахов, видОргазма, видРазоблачения, видКартыТела, видПоказателей, видИнвентаря, видВлечений, видВоспоминаний, видРевности } from './views.js?v=23.90.24';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени, кнопкаТемпаБлока } from './trust-stages.js?v=23.90.24';
+import { блокКубика } from './notice-dice.js?v=23.90.24';
+import { девственность, несовершеннолетний, описаниеПерсоны } from '../body-cues.js?v=23.90.24';
+import { девственностьВЗаметках } from '../turn-notes.js?v=23.90.24';
 
 const FULL_WIDTH_KEYS = ['мысли', 'ключ', 'ожидание vs реальность', 'отношения', 'общие воспоминания', 'флаг-монитор', 'социальное разоблачение', 'детализация nsfw', 'отзыв о сексе', 'nsfw', 'сновидение', 'расписание', 'скрытый подтекст', 'последний секс', 'кинк', 'фетиш', 'никогда не сделает', 'не возбуждает', 'болезни и травмы', 'беременность',
   'цикл', 'защита', 'готовность к оргазму', 'жизненные показатели', 'звуки', 'следы на теле', 'состояние тела', 'способности', 'чары'];
@@ -72,7 +74,7 @@ const FIELD_ORDER = ['Имя', 'Возраст', 'Одежда', 'Бельё', '
 // Доверие: то же устройство, что у карты тела, но шкала 0-100 и свой цвет.
 // Доверие и отношение — разные вещи: любить и не доверять можно одновременно,
 // поэтому шкала отдельная, а не строка внутри «Отношений».
-function buildTrustMap(value, сведения = null) {
+export function buildTrustMap(value, сведения = null) {
   // «Остин Ларош, Дарен Ларош: 40» — полоска у каждого.
   const куски = разбитьСписок(value).flatMap(к => { const m = к.match(/^\s*([^:：]+)[:：]\s*(.+)$/); const г = m && именаГруппы(m[1].trim()); return г ? г.map(и => и + ': ' + m[2]) : [к]; });
   return поИгрокуВперёд(куски, к => к.split(/[:：]/, 1)[0]).map(кусок => {
@@ -349,6 +351,16 @@ const ПОЛЕ_СТРОКИ = {
    под ней; одежда — списком, как чек; роль — главная строкой, остальное
    мелким под ней; тело — тегами. Остальное — текстом, как раньше. Каждый
    кусок проходит через applyTooltips, то есть экранируется. */
+// Возраст не сходится с датой рождения к дню сцены: модель — одно, HUD — другое.
+// Три ответа: «HUD» пишет пересчитанное в HUD, «Модель» оставляет как есть,
+// «Исправить вручную» открывает поле «Возраст» в редакторе.
+function уведомлениеВозраста(имя, значение, сцена) {
+  const р = спорВозрастаПерсонажа(имя, значение, сцена);
+  if (!р) return '';
+  return `<div class="hud-age-dispute" role="group" data-age-who="${escapeHtml(String(имя || ''))}" data-age-raw="${escapeHtml(String(значение ?? ''))}" data-age-fix="${escapeHtml(р.исправлено)}">`
+    + `<p><b>${escapeHtml(тВ('Возраст не сходится с датой рождения'))}</b><span>${escapeHtml(тВ(`Модель пишет ${р.модель}, а по дате рождения к дню сцены выходит ${р.лет}. Что верно?`))}</span></p>`
+    + `<div class="hud-age-dispute-btns"><button type="button" data-age-pick="hud">${escapeHtml(тВ(`По дате: ${р.лет}`))}</button><button type="button" data-age-pick="model">${escapeHtml(тВ(`Как у модели: ${р.модель}`))}</button><button type="button" data-age-pick="own">${escapeHtml(тВ('Исправить вручную'))}</button></div></div>`;
+}
 function значениеПоля(ключ, значение, класс = 'hud-value') {
   const текст = String(значение ?? '');
   // Свой вид поля из «Кастомизации» (render/views-fields.js).
@@ -1682,7 +1694,8 @@ export function строкиКарточки(charData, charName, uid, свои =
     const lowerKey = key.toLowerCase();
     полеКлюч = lowerKey; полеНачало = html.length;
     // Свои статы рисуются блоками (выше и ниже), а не строкой поля.
-    if (lowerKey === 'имя' || lowerKey === 'cst') continue;
+    // Темп доверия показывает блок доверия (render/trust-stages.js), а не своя строка.
+    if (lowerKey === 'имя' || lowerKey === 'cst' || lowerKey === 'темп доверия') continue;
     // Брак и законность (render/medieval-life.js) — только в старине и с галкой «Брак и законность детей».
     if ((lowerKey === 'брак' || lowerKey === 'законность') && !бракВкл()) continue;
     // Трекер малыша (render/babies.js) кладёт сюда готовую разметку вех и ухода.
@@ -1755,7 +1768,7 @@ export function строкиКарточки(charData, charName, uid, свои =
       // Подтекст спрятан под «водой»: открывается нажатием (events.js, .hud-veil).
       html += `<div class="${rowClass}"><span class="hud-key">${icon}${escapeHtml(key)}:</span> <div class="hud-deep is-closed" role="button" tabindex="0" aria-expanded="false"><i class="hud-deep-caust"></i><i class="hud-deep-b" style="left:10%;top:70%;width:10px;height:10px"></i><i class="hud-deep-b" style="left:84%;top:30%;width:8px;height:8px"></i><i class="hud-deep-b" style="left:60%;top:82%;width:6px;height:6px"></i><p>${applyTooltips(value)}</p><span class="hud-veil"><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="r" cx="17" cy="17" r="5"/><circle class="r" cx="17" cy="17" r="10" opacity=".6"/><circle class="r" cx="17" cy="17" r="15" opacity=".3"/></svg><span>Нажми, чтобы заглянуть глубже</span></span></div></div>`;
     } else if (lowerKey === 'доверие') {
-      html += `<div class="${rowClass} full-width"><span class="hud-key">${icon}${escapeHtml(key)}:</span> ${содержимоеДоверия(charName, value, charData.__ступениДоверия, charData.__сдвигиДоверия)}</div>`;
+      html += `<div class="${rowClass} full-width"><span class="hud-key">${icon}${escapeHtml(key)}:${кнопкаТемпаБлока(charData.__ступениДоверия)}</span> ${содержимоеДоверия(charName, value, charData.__ступениДоверия, charData.__сдвигиДоверия)}</div>`;
     } else if (lowerKey === 'страхи') {
       const страхи = страхиБезГолойСилы(value);
       if (страхи) html += `<div class="${rowClass} full-width"><span class="hud-key">${icon}${escapeHtml(key)}:</span> ${видСтрахов(страхи, видБлока('fearsView')) || `<div class="hud-fears">${buildFears(страхи)}</div>`}</div>`;
@@ -1879,6 +1892,8 @@ export function строкиКарточки(charData, charName, uid, свои =
       html += `<div class="${rowClass}"><span class="hud-key">${icon}${escapeHtml(key)}:</span> <span class="${valueClass}">${escapeHtml(String(value))}</span> ${плашкаДевственности(charData['Внешность'])}</div>`;
     } else {
       html += `<div class="${rowClass}"><span class="hud-key">${icon}${escapeHtml(key)}:</span> ${значениеПоля(lowerKey, value, valueClass)}</div>`;
+      // Годы не сходятся с датой рождения — спросить, что верно (age-check.js, выбор — index.js).
+      if (lowerKey === 'возраст') html += уведомлениеВозраста(charName, value, charData && charData.__датаСцены);
     }
   }
   закрытьПоле();

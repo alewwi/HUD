@@ -11,11 +11,11 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.23';
-import { getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.23';
-import { применитьСтупени, ступениВкл } from './render/trust-stages.js?v=23.90.23';
-import { namesLikelySame, упомянутВТексте } from './names.js?v=23.90.23';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.23';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.24';
+import { getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.24';
+import { применитьСтупени, ступениВкл } from './render/trust-stages.js?v=23.90.24';
+import { namesLikelySame, упомянутВТексте } from './names.js?v=23.90.24';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.24';
 
 const текст = (v) => (v === null || v === undefined ? '' : typeof v === 'string' ? v : Array.isArray(v) ? v.map(текст).join('; ') : typeof v === 'object' ? Object.values(v).map(текст).join('; ') : String(v)).trim();
 const значимо = (s) => !!s && !/^(?:empty|none|null|—|-|n\/a|nc)$/i.test(String(s).trim());

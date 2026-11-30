@@ -11,9 +11,14 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном } from '../settings.js?v=23.90.23';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.23';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.23';
+import { settings, унаследованноеТелефоном } from '../settings.js?v=23.90.24';
+import { полеВкл } from '../deep-fields.js?v=23.90.24';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.24';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.24';
+import { т, английский } from '../i18n.js?v=23.90.24';
+import { G_ICONS } from './icons.js?v=23.90.24';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.24';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.24';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -122,12 +127,16 @@ export const ГАЛКИ_АВАТАРОК = [['phoneChatAvatarsGroup', 'В гру
 // конце, в обычном порядке); phoneDock — до четырёх id в доке внизу экрана.
 export const ПРИЛОЖЕНИЯ_ГЛАВНОГО = [...ПРИЛОЖЕНИЯ_ТЕЛЕФОНА.map(([к, п]) => [к.replace('phoneApp', '').toLowerCase(), п, к]), ['settings', 'Настройки', 'phoneAppSettings']];
 export const МЕСТ_В_ДОКЕ = 4;
-const списокId = (v) => (Array.isArray(v) ? v.filter(x => typeof x === 'string' && ПРИЛОЖЕНИЯ_ГЛАВНОГО.some(([id]) => id === x)) : []);
-const порядокГлавного = () => {
-  const свой = [...new Set(списокId(settings.phoneHomeOrder))];
-  return [...свой, ...ПРИЛОЖЕНИЯ_ГЛАВНОГО.map(([id]) => id).filter(id => !свой.includes(id))];
+// Виджеты (render/phone-widgets.js) стоят в том же порядке, что и плитки:
+// 'w:погода' среди id приложений. Виджет, которого нет в списке, — наверху.
+const этоПриложение = (x) => typeof x === 'string' && ПРИЛОЖЕНИЯ_ГЛАВНОГО.some(([id]) => id === x);
+const списокId = (v) => (Array.isArray(v) ? v.filter(x => этоПриложение(x) || этоВиджет(x)) : []);
+export const порядокГлавного = () => {
+  const стоят = виджетыНастроек().map(в => idВиджета(в.k));
+  const свой = [...new Set(списокId(settings.phoneHomeOrder))].filter(id => !этоВиджет(id) || стоят.includes(id));
+  return [...стоят.filter(id => !свой.includes(id)), ...свой, ...ПРИЛОЖЕНИЯ_ГЛАВНОГО.map(([id]) => id).filter(id => !свой.includes(id))];
 };
-const докГлавного = () => [...new Set(списокId(settings.phoneDock))].slice(0, МЕСТ_В_ДОКЕ);
+export const докГлавного = () => [...new Set(списокId(settings.phoneDock))].filter(этоПриложение).slice(0, МЕСТ_В_ДОКЕ);
 /** Плитки главного экрана: { сетка, док } — по настройкам порядка и дока. */
 export function раскладкаГлавного(приложения) {
   const список = Array.isArray(приложения) ? приложения : [];
@@ -142,6 +151,7 @@ export function раскладкаГлавного(приложения) {
 // Плитка есть на экране: приложение включено, а «Музыка» и «Слухи» живут,
 // только пока включены музыка сцены и мир (как в render/phone.js).
 const видна = (id) => {
+  if (этоВиджет(id)) { const k = видВиджета(id); return виджетДоступен(k) && виджетыНастроек().some(в => в.k === k); }
   const з = ПРИЛОЖЕНИЯ_ГЛАВНОГО.find(([к]) => к === id);
   if (!з || settings[з[2]] === false) return false;
   if (id === 'music') return settings.enableMusic === true;
@@ -151,17 +161,46 @@ const видна = (id) => {
 function главныйРазметка() {
   const док = докГлавного(), полон = док.length >= МЕСТ_В_ДОКЕ;
   const вкл = порядокГлавного().filter(видна);
+  const виджеты = виджетыНастроек();
   const строки = вкл.map((id, i) => {
+    const стрелки = `<button type="button" data-home-move="-1" aria-label="Выше"${i === 0 ? ' disabled' : ''}>↑</button>`
+      + `<button type="button" data-home-move="1" aria-label="Ниже"${i === вкл.length - 1 ? ' disabled' : ''}>↓</button>`;
+    if (этоВиджет(id)) {
+      const k = видВиджета(id), в = виджеты.find(x => x.k === k) || { s: 'w' };
+      return `<div class="hud-phome-row is-widget" data-home-app="${id}"><span class="hud-phome-name"><i class="hud-phome-wmark" aria-hidden="true"></i>${названиеВиджета(k)}</span>${стрелки}`
+        + `<button type="button" class="hud-phome-size" data-home-size title="${{ s: 'Малый — 2×2', w: 'Широкий — 4×2', l: 'Большой — 4×4' }[размерВиджета(в.s)]}. Нажмите, чтобы сменить">${названиеРазмера(в.s)}</button>`
+        + `<button type="button" data-home-remove aria-label="Убрать виджет" title="Убрать виджет">×</button></div>`;
+    }
     const имя = (ПРИЛОЖЕНИЯ_ГЛАВНОГО.find(([к]) => к === id) || [])[1] || id;
     const вДоке = док.includes(id);
-    return `<div class="hud-phome-row${вДоке ? ' is-dock' : ''}" data-home-app="${id}"><span class="hud-phome-name">${имя}</span>`
-      + `<button type="button" data-home-move="-1" aria-label="Выше"${i === 0 ? ' disabled' : ''}>↑</button>`
-      + `<button type="button" data-home-move="1" aria-label="Ниже"${i === вкл.length - 1 ? ' disabled' : ''}>↓</button>`
+    return `<div class="hud-phome-row${вДоке ? ' is-dock' : ''}" data-home-app="${id}"><span class="hud-phome-name">${имя}</span>${стрелки}`
       + `<button type="button" class="hud-phome-dock" data-home-dock aria-pressed="${вДоке}"${!вДоке && полон ? ' disabled' : ''}>Док</button></div>`;
   }).join('');
   const своё = списокId(settings.phoneHomeOrder).length || док.length;
-  return `<div class="hud-phome">${строки}</div><p class="hud-phome-hint">В доке до четырёх приложений: они стоят внизу главного экрана.</p>`
+  const можно = виджеты.length < МАКС_ВИДЖЕТОВ ? ВИДЖЕТЫ.filter(([k]) => виджетДоступен(k) && !виджеты.some(в => в.k === k)) : [];
+  const добавить = можно.length ? `<div class="hud-phome-add"><span>Добавить виджет:</span>${можно.map(([k, имя]) => `<button type="button" data-home-add="${k}">+ ${имя}</button>`).join('')}</div>` : '';
+  return примерРаскладки() + `<div class="hud-phome">${строки}</div>${добавить}<p class="hud-phome-hint">В доке до четырёх приложений: они стоят внизу главного экрана. Виджеты и плитки можно и перетащить: зажмите любую на главном экране.</p>`
     + `<div class="hud-chatbg-row"><button type="button" data-home-reset${своё ? '' : ' disabled'}>Как было</button></div>`;
+}
+
+/** Запись раскладки из режима правки на главном экране (phone-home-edit.js). */
+export function записатьРаскладку(набор) {
+  Object.assign(settings, набор);
+  сохранить();
+}
+/** Виджеты: добавить, убрать, сменить размер. Возвращает новый набор настроек. */
+export function правкаВиджетов(что, k, размер = '') {
+  const виджеты = виджетыНастроек();
+  const id = idВиджета(k);
+  if (что === 'add') {
+    if (!виджетДоступен(k) || виджеты.some(в => в.k === k) || виджеты.length >= МАКС_ВИДЖЕТОВ) return null;
+    // Новый — наверх, как на настоящем телефоне.
+    return { phoneWidgets: [{ k, s: 's' }, ...виджеты], phoneHomeOrder: [id, ...порядокГлавного().filter(x => x !== id)] };
+  }
+  if (что === 'remove') return { phoneWidgets: виджеты.filter(в => в.k !== k), phoneHomeOrder: порядокГлавного().filter(x => x !== id) };
+  // Размер: заданный (протянули ручку) или следующий по кругу.
+  if (что === 'size') return { phoneWidgets: виджеты.map(в => (в.k === k ? { k, s: размер ? размерВиджета(размер) : следующийРазмер(в.s) } : в)) };
+  return null;
 }
 function кликПоГлавному(e) {
   const т = e.target;
@@ -169,8 +208,16 @@ function кликПоГлавному(e) {
   const раздел = т.closest('.hud-pset-home');
   if (!раздел) return false;
   if (т.closest('[data-home-reset]')) { e.preventDefault(); записатьГлавный({ phoneHomeOrder: [], phoneDock: [] }, раздел); return true; }
+  const добавить = т.closest('[data-home-add]');
+  if (добавить) { e.preventDefault(); const н = правкаВиджетов('add', добавить.dataset.homeAdd); if (н) записатьГлавный(н, раздел); return true; }
   if (!ряд) return false;
   const id = ряд.dataset.homeApp;
+  if (этоВиджет(id) && (т.closest('[data-home-size]') || т.closest('[data-home-remove]'))) {
+    e.preventDefault();
+    const н = правкаВиджетов(т.closest('[data-home-size]') ? 'size' : 'remove', видВиджета(id));
+    if (н) записатьГлавный(н, раздел);
+    return true;
+  }
   const сдвиг = т.closest('[data-home-move]');
   if (сдвиг) {
     e.preventDefault();
@@ -202,13 +249,122 @@ function записатьГлавный(набор, раздел) {
   if (тело) тело.innerHTML = главныйРазметка();
 }
 
+// --- Маленькие примеры над разделами ---------------------------------------------
+// Как образец переписки в настройках Telegram: в начале раздела — крошечный
+// экран, и правка поля сразу видна на нём. Примеры собраны из тех же классов,
+// что и сам телефон: переменные темы и атрибуты вида лежат на корне страницы,
+// поэтому пример меняется без перерисовки (css/phone-skins.css, .hud-pprev).
+// Перерисовываются только значки (набор грузится отдельно) и раскладка.
+const ЗНАЧОК_ПРИМЕРА = { calls: 'handset', weather: 'weather', health: 'health', messages: 'chat', contacts: 'person', wallet: 'card', calendar: 'cal', gallery: 'image', notes: 'note', maps: 'map', search: 'glass', music: 'music', rumors: 'people', settings: 'gear' };
+const имяПриложения = (id) => (ПРИЛОЖЕНИЯ_ГЛАВНОГО.find(([к]) => к === id) || [])[1] || id;
+const плиткаПримера = (id) => {
+  const набор = значокПриложения(id, '');
+  return `<span class="hud-phone-app"><span${естьНабор() && набор ? ' class="has-pi"' : ''}>${набор}${G_ICONS[ЗНАЧОК_ПРИМЕРА[id]] || ''}</span><small>${имяПриложения(id)}</small></span>`;
+};
+const пример = (вид, тело) => `<div class="hud-pprev is-${вид}" aria-hidden="true" data-pprev="${вид}">${тело}</div>`;
+const строкаСостояния = (время) => `<div class="hud-pprev-status"><span>${escapeHtml(время)}</span><span class="hud-phone-status-glyphs"><span class="hud-phone-sig"><i></i><i></i><i></i><i></i></span><span class="hud-phone-bat"></span></span></div>`;
+
+function примерАппарата() {
+  return пример('device', `<span class="hud-pprev-phone"><span class="hud-pprev-scr">${строкаСостояния('21:00')}<b class="hud-pprev-clock">21:00</b><span class="hud-phone-cracks"></span></span><span class="hud-pprev-keys">${'<i></i>'.repeat(12)}</span></span>`);
+}
+// Часы и дата — с настоящего экрана блокировки этого телефона (те же вид,
+// размер, начертание и цвет), уведомление — образец.
+function примерБлокировки(корпус) {
+  const экран = корпус && корпус.querySelector ? корпус.querySelector('.hud-phone-lockscreen') : null;
+  const взять = (с) => (экран && экран.querySelector(с) ? экран.querySelector(с).outerHTML : '');
+  const часы = взять('.hud-phone-lock-time') + взять('.hud-phone-lock-analog') || '<div class="hud-phone-lock-time"><span class="h">21</span><i class="c">:</i><span class="m">00</span></div>';
+  const день = взять('.hud-phone-lock-day') || '<div class="hud-phone-lock-day">Среда, 12.03</div>';
+  const уведомление = `<div class="hud-phone-lock-notifications"><div class="hud-phone-lock-notice"><em>20:40</em><span>${G_ICONS.chat} Сообщения</span><b>Вера</b><small>Ты где? Все уже собрались</small></div></div>`;
+  return пример('lock', `<div class="hud-pprev-lock">${часы}${день}${уведомление}</div>`);
+}
+function примерТемы() {
+  return пример('home', `<div class="hud-pprev-home">${строкаСостояния('21:00')}<div class="hud-phone-app-grid">${['messages', 'calls', 'weather', 'gallery'].map(плиткаПримера).join('')}</div>`
+    + `<div class="hud-phone-dock" style="--dock-n:4">${['contacts', 'maps', 'notes', 'settings'].map(плиткаПримера).join('')}</div></div>`);
+}
+function примерПереписки() {
+  const пузырь = (кто, текст, время) => `<div class="hud-msg-wrapper ${кто}"><div class="hud-msg-content"><div class="hud-msg-bubble">${текст}<div class="hud-msg-meta"><span class="hud-msg-time">${время}</span></div></div></div></div>`;
+  return пример('chat', `<div class="hud-phone-chat-area hud-pprev-chat">${пузырь('incoming', 'Ты где? Все уже собрались', '20:40')}${пузырь('outgoing', 'Бегу, буду через пять минут', '20:41')}${пузырь('incoming', 'Возьми зонт, тут ливень', '20:42')}</div>`);
+}
+function примерЗначков() {
+  return пример('icons', `<div class="hud-phone-app-grid">${['calls', 'weather', 'health', 'messages', 'contacts', 'wallet', 'calendar', 'gallery'].map(плиткаПримера).join('')}</div>`);
+}
+// Раскладка главного экрана — схемой: плитки по порядку, виджеты полосками, док внизу.
+function примерРаскладки() {
+  const док = докГлавного();
+  const вкл = порядокГлавного().filter(видна);
+  const виджеты = виджетыНастроек();
+  const клетки = вкл.filter(id => !док.includes(id)).map(id => {
+    if (этоВиджет(id)) { const в = виджеты.find(x => x.k === видВиджета(id)) || { s: 'w' }; return `<span class="hud-pprev-w${в.s === 's' ? ' is-s' : ''}"><small>${названиеВиджета(видВиджета(id))}</small></span>`; }
+    return `<span class="hud-pprev-t">${G_ICONS[ЗНАЧОК_ПРИМЕРА[id]] || ''}</span>`;
+  }).join('');
+  const низ = док.length ? `<span class="hud-pprev-dock">${док.map(id => `<span class="hud-pprev-t">${G_ICONS[ЗНАЧОК_ПРИМЕРА[id]] || ''}</span>`).join('')}</span>` : '';
+  return пример('layout', `<span class="hud-pprev-mini"><span class="hud-pprev-cells">${клетки}</span>${низ}</span>`);
+}
+function примерПриложений() {
+  const вкл = ПРИЛОЖЕНИЯ_ГЛАВНОГО.map(([id]) => id).filter(id => id !== 'settings' && видна(id));
+  return пример('apps', вкл.length ? `<div class="hud-phone-app-grid">${вкл.map(плиткаПримера).join('')}</div>` : '<span class="hud-pprev-none">Все приложения выключены</span>');
+}
+// Значки и выключенные приложения меняют разметку — пример собирается заново.
+function обновитьПримеры(откуда) {
+  const место = откуда && откуда.closest ? откуда.closest('.hud-pset') : null;
+  if (!место) return;
+  const заново = { home: примерТемы, icons: примерЗначков, apps: примерПриложений, layout: примерРаскладки };
+  место.querySelectorAll('[data-pprev]').forEach(п => { const f = заново[п.dataset.pprev]; if (f) п.outerHTML = f(); });
+}
+// Выключили приложение — его строка уходит и из списка «Главного экрана».
+function обновитьРаскладку(откуда) {
+  const тело = откуда && откуда.closest ? (откуда.closest('.hud-pset') || { querySelector: () => null }).querySelector('.hud-pset-home-body') : null;
+  if (тело) тело.innerHTML = главныйРазметка();
+}
+
 // --- Приложение «Настройки» ---------------------------------------------------
 const значения = () => (settings.phoneThemeAuto !== false ? { ...settings, ...унаследованноеТелефоном() } : settings);
 const строка = (подпись, поле) => `<div class="hud-pset-row"><label>${подпись}</label><div class="hud-pset-field">${поле}</div></div>`;
 const выбор = (ключ, варианты, текущее) => `<select class="hud-theme-select-input" data-key="${ключ}">${варианты.map(([к, п]) => `<option value="${к}"${String(текущее) === к ? ' selected' : ''}>${escapeHtml(п)}</option>`).join('')}</select>`;
 const цвет = (ключ, с) => `<input type="color" class="hud-theme-color-input" data-key="${ключ}" value="${escapeHtml(String(с[ключ] || '#000000'))}">`;
 const ползунок = (ключ, от, до, с, единица = 'px') => `<input type="range" class="hud-theme-range-input" data-key="${ключ}" min="${от}" max="${до}" value="${escapeHtml(String(с[ключ] ?? от))}"><span>${escapeHtml(String(с[ключ] ?? от))}${единица}</span>`;
-const раздел = (заголовок, тело) => `<section class="hud-pset-group"><h4>${заголовок}</h4>${тело}</section>`;
+// Раздел — строка списка, как в настройках телефона: значок, название и то, что
+// выбрано сейчас. Нажатие раскрывает раздел, остальные сворачиваются (details с
+// общим name — по одному на телефон). Какой открыт — помним между перерисовками.
+let открытыйРаздел = '';
+let имяГруппы = 'hud-pset';
+const свойЗначок = (d) => `<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+// Свои значки разделов: палитра, главный экран (виджет и плитки), набор приложений.
+const СВОИ_ЗНАЧКИ = {
+  theme: свойЗначок('<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.9 1.8-1.8 0-1.3-1-1.7-1-2.7 0-.9.7-1.6 1.6-1.6h2.1a4 4 0 0 0 4-4C20.5 6.7 16.7 3.5 12 3.5z"/><circle cx="7.6" cy="11.4" r="1.2"/><circle cx="10.2" cy="7.6" r="1.2"/><circle cx="14.6" cy="7.4" r="1.2"/>'),
+  home: свойЗначок('<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="14" width="6.5" height="6" rx="1.6"/><rect x="13.5" y="14" width="6.5" height="6" rx="1.6"/>'),
+  apps: свойЗначок('<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'),
+};
+const ЗНАЧКИ_РАЗДЕЛОВ = { device: 'phone', lock: 'clock', walls: 'image', chat: 'chat', icons: 'gear' };
+const раздел = (заголовок, тело, ключ = '', итог = '') => `<details class="hud-pset-group" data-pset-sec="${ключ}" name="${имяГруппы}"${ключ && ключ === открытыйРаздел ? ' open' : ''}>`
+  + `<summary class="hud-pset-sum"><i class="hud-pset-ico" aria-hidden="true">${СВОИ_ЗНАЧКИ[ключ] || G_ICONS[ЗНАЧКИ_РАЗДЕЛОВ[ключ]] || ''}</i>`
+  + `<span class="hud-pset-t"><b>${заголовок}</b>${итог ? `<small data-pset-sum>${итог}</small>` : '<small data-pset-sum></small>'}</span><i class="hud-pset-chev" aria-hidden="true"></i></summary>`
+  + `<div class="hud-pset-body">${тело}</div></details>`;
+// Редкое и тонкое — под «Тонкой настройкой»: сначала главный выбор и образец.
+const тонко = (тело) => `<details class="hud-pset-more"><summary>Тонкая настройка</summary><div class="hud-pset-more-b">${тело}</div></details>`;
+const подпись = (список, к) => ((список.find(([з]) => з === к) || [])[1] || '');
+/** Что выбрано сейчас — строкой под названием раздела. */
+export function итогРаздела(ключ) {
+  try {
+    if (ключ === 'device') return [подпись(ВИДЫ_АППАРАТА, settings.phoneDevice || 'iphone'), подпись(ТРЕЩИНЫ, settings.phoneCracks || 'off')].filter(Boolean).map(т).join(' · ');
+    if (ключ === 'lock') return т(`Часы: ${подпись(ЧАСЫ_БЛОКИРОВКИ, settings.phoneLockClock || 'classic').toLowerCase()}`) + ' · ' + т(подпись(СТИЛИ_УВЕДОМЛЕНИЙ, settings.phoneNotifStyle || 'stack'));
+    if (ключ === 'theme') { if (settings.phoneThemeAuto !== false) return т('Как HUD'); const тема = ТЕМЫ_ТЕЛЕФОНА.find(темаВключена); return т(тема ? тема.имя : 'Свои цвета'); }
+    if (ключ === 'chat') return т(`Пузыри: ${подпись(ВИДЫ_ПУЗЫРЕЙ, settings.phoneBubbleStyle || 'classic').toLowerCase()}`);
+    if (ключ === 'icons') { const виды = ((ВИДЫ_БЛОКОВ.find(в => в.ключ === 'phoneIconsView') || {}).виды) || {}; return т(виды[settings.phoneIconsView || 'auto'] || 'Авто по теме'); }
+    if (ключ === 'home') { const в = виджетыНастроек().length, д = докГлавного().length; return т(`Виджетов: ${в} · в доке: ${д}`); }
+    if (ключ === 'apps') { const все = ПРИЛОЖЕНИЯ_ТЕЛЕФОНА.length, вкл = ПРИЛОЖЕНИЯ_ТЕЛЕФОНА.filter(([к]) => settings[к] !== false).length; return т(`Включено ${вкл} из ${все}`); }
+  } catch (_) { /* без итога */ }
+  return '';
+}
+/** Обновить итоги разделов в открытых «Настройках» (после любой правки). */
+export function обновитьИтоги(корень = document) {
+  if (!корень || !корень.querySelectorAll) return;
+  корень.querySelectorAll('.hud-pset-group[data-pset-sec]').forEach(г => {
+    const м = г.querySelector(':scope > summary [data-pset-sum]');
+    const т = итогРаздела(г.dataset.psetSec);
+    if (м && т && м.textContent !== т) м.textContent = т;
+  });
+}
 
 // Пузырёк палитры: входящий и исходящий градиентом.
 const пузырьПалитры = ([id, вх, и1, и2], атрибут, вкл) => `<button type="button" class="hud-ptheme-bub${вкл ? ' is-on' : ''}" ${атрибут}="${id}" aria-pressed="${!!вкл}" aria-label="Палитра пузырей"><i style="background:${вх}"></i><i style="background:linear-gradient(135deg, ${и1}, ${и2})"></i></button>`;
@@ -238,7 +394,8 @@ function часыРазметка() {
     + `<label class="hud-pset-row is-check"><input type="checkbox" data-pset-lock="phoneLockDate"${settings.phoneLockDate !== false ? ' checked' : ''}><span>Дата на экране блокировки</span></label>`;
 }
 
-export function разметкаНастроек() {
+export function разметкаНастроек(корпус = null) {
+  имяГруппы = 'hud-pset-' + Math.random().toString(36).slice(2, 8);
   const с = значения();
   const виды = ((ВИДЫ_БЛОКОВ.find(в => в.ключ === 'phoneIconsView') || {}).виды) || { auto: 'Авто по теме' };
   const аппарат = строка('Вид телефона', выбор('phoneDevice', ВИДЫ_АППАРАТА, settings.phoneDevice || 'iphone'))
@@ -246,10 +403,10 @@ export function разметкаНастроек() {
     + строка('Цвет корпуса', цвет('phoneFrameColor', с));
   const блокировка = строка('Часы', выбор('phoneLockClock', ЧАСЫ_БЛОКИРОВКИ, settings.phoneLockClock || 'classic'))
     + строка('Уведомления', выбор('phoneNotifStyle', СТИЛИ_УВЕДОМЛЕНИЙ, settings.phoneNotifStyle || 'stack'))
-    + строка('Карточек уведомлений', ползунок('phoneNotifMax', 1, 5, с, ''))
+    + тонко(строка('Карточек уведомлений', ползунок('phoneNotifMax', 1, 5, с, ''))
     + строка('Плотность уведомлений', ползунок('phoneNotifAlpha', 40, 100, с, '%'))
-    + часыРазметка();
-  const тема = темыРазметка() + `<label class="hud-pset-row is-check"><input type="checkbox" class="hud-phone-theme-auto"${settings.phoneThemeAuto !== false ? ' checked' : ''}><span>Наследовать тему HUD</span></label>`
+    + часыРазметка());
+  const тема = темыРазметка() + тонко(`<label class="hud-pset-row is-check"><input type="checkbox" class="hud-phone-theme-auto"${settings.phoneThemeAuto !== false ? ' checked' : ''}><span>Наследовать тему HUD</span></label>`
     + строка('Фон: начало', цвет('phoneBgStart', с))
     + строка('Фон: конец', цвет('phoneBgEnd', с))
     + строка('Прозрачность фона', ползунок('phoneBgAlpha', 0, 100, с, '%'))
@@ -259,38 +416,41 @@ export function разметкаНастроек() {
     + строка('Свечение телефона', выбор('phoneGlow', [['on', 'Включено'], ['off', 'Выключено']], settings.phoneGlow === 'off' ? 'off' : 'on'))
     + строка('Шрифт', `<select class="hud-theme-select-input" data-key="phoneFont" data-pset-fonts="1"><option value="${escapeHtml(String(с.phoneFont || 'inherit'))}">…</option></select>`)
     + строка('Размер шрифта', ползунок('phoneFontSize', 10, 20, с))
-    + строка('Скругление иконок', ползунок('phoneIconRadius', 6, 26, с));
+    + строка('Скругление иконок', ползунок('phoneIconRadius', 6, 26, с)));
   const пузыри = `<div class="hud-pbub-row" role="group" aria-label="Вид пузырей">${ВИДЫ_ПУЗЫРЕЙ.map(видПузыря).join('')}</div>`
     + `<div class="hud-ptheme-pal" role="group" aria-label="Палитры пузырей">${ПАЛИТРЫ_ПУЗЫРЕЙ.map(п => пузырьПалитры(п, 'data-pset-pal', settings.msgInBg === п[1] && settings.msgOutStart === п[2] && settings.msgOutEnd === п[3])).join('')}</div>`
-    + строка('Входящие', цвет('msgInBg', с) + ползунок('msgInAlpha', 0, 100, с, '%'))
+    + тонко(строка('Входящие', цвет('msgInBg', с) + ползунок('msgInAlpha', 0, 100, с, '%'))
     + строка('Исходящие: начало', цвет('msgOutStart', с))
     + строка('Исходящие: конец', цвет('msgOutEnd', с) + ползунок('msgOutAlpha', 0, 100, с, '%'))
-    + строка('Скругление пузырей', ползунок('phoneBubbleRadius', 2, 24, с))
+    + строка('Скругление пузырей', ползунок('phoneBubbleRadius', 2, 24, с)))
     + `<label class="hud-pset-row is-check"><input type="checkbox" data-pset-ava="phoneChatAvatars"${settings.phoneChatAvatars !== false ? ' checked' : ''}><span>Аватарки в чатах на узких экранах</span></label>`
     + ГАЛКИ_АВАТАРОК.map(([к, п]) => `<label class="hud-pset-row is-check hud-pset-sub" data-pset-ava-where${settings.phoneChatAvatars !== false ? '' : ' hidden'}><input type="checkbox" data-pset-ava="${к}"${settings[к] !== false ? ' checked' : ''}><span>${п}</span></label>`).join('');
   const значки = строка('Иконки приложений', `<select data-pset-redraw="phoneIconsView">${Object.entries(виды).map(([к, п]) => `<option value="${к}"${(settings.phoneIconsView || 'auto') === к ? ' selected' : ''}>${escapeHtml(п)}</option>`).join('')}</select>`);
   const галка = (ключ, подпись) => `<label class="hud-pset-row is-check"><input type="checkbox" data-pset-app="${ключ}"${settings[ключ] !== false ? ' checked' : ''}><span>${подпись}</span></label>`;
   const приложения = ПРИЛОЖЕНИЯ_ТЕЛЕФОНА.map(([к, п]) => галка(к, п)).join('');
   const общее = галка('enablePhone', 'Просить модель вести телефон');
-  return `<div class="hud-pset">${раздел('Аппарат', аппарат)}${раздел('Блокировка и уведомления', блокировка)}${раздел('Тема', тема)}${раздел('Сообщения', пузыри)}${раздел('Значки', значки)}${раздел('Главный экран', `<div class="hud-pset-home-body">${главныйРазметка()}</div>`).replace('<section class="hud-pset-group"', '<section class="hud-pset-group hud-pset-home"')}${раздел('Приложения', приложения)}${раздел('Телефон', общее)}</div>`;
+  const и = итогРаздела;
+  // Главный выключатель — первым и всегда на виду: без него остальное не нужно.
+  const вверху = `<div class="hud-pset-master">${общее}<p>Модель пишет переписки, звонки, заметки и всё остальное в телефоне. Выключено — телефон показывает только то, что уже есть.</p></div>`;
+  return `<div class="hud-pset">${вверху}<div class="hud-pset-list">${раздел('Аппарат', примерАппарата() + аппарат, 'device', и('device'))}${раздел('Экран блокировки', примерБлокировки(корпус) + блокировка, 'lock', и('lock'))}${раздел('Тема', примерТемы() + тема, 'theme', и('theme'))}${раздел('Сообщения', примерПереписки() + пузыри, 'chat', и('chat'))}${раздел('Значки', примерЗначков() + значки, 'icons', и('icons'))}${раздел('Главный экран', `<div class="hud-pset-home-body">${главныйРазметка()}</div>`, 'home', и('home')).replace('<details class="hud-pset-group"', '<details class="hud-pset-group hud-pset-home"')}${раздел('Приложения', примерПриложений() + приложения, 'apps', и('apps'))}</div></div>`;
 }
 
 export function наполнитьНастройки(вид) {
   const место = вид && вид.querySelector('[data-pset-host]');
   if (!место) return;
-  место.innerHTML = разметкаНастроек();
+  const корпус = вид.closest('.hud-phone-emulator');
+  место.innerHTML = разметкаНастроек(корпус);
   // Обои — под «Блокировкой»: они у этого телефона, у его владельца, а в
   // превью видны и часы, настроенные строкой выше.
-  const корпус = вид.closest('.hud-phone-emulator');
   const ключ = корпус && корпус.dataset.wallK;
   if (ключ) {
     const владелец = ((вид.querySelector('.hud-phone-app-owner')) || {}).textContent || '';
-    const группы = место.querySelectorAll('.hud-pset-group');
+    const группы = место.querySelectorAll('.hud-pset-list > .hud-pset-group');
     const после = группы[1] || группы[0];
     if (после) после.insertAdjacentHTML('afterend', разделОбоев(ключ, владелец.trim(), корпус));
   }
   // Список шрифтов живёт в Кастомизации, а её модуль грузится по требованию.
-  import('../customize.js?v=23.90.23').then(м => {
+  import('../customize.js?v=23.90.24').then(м => {
     const поле = место.querySelector('[data-pset-fonts]');
     if (поле) { const с = значения(); поле.innerHTML = м.makeFontOptions(с.phoneFont); }
   }).catch(() => {});
@@ -313,8 +473,8 @@ function записать(ключ, значение) {
 export function изменениеНастроек(e) {
   const цель = e.target;
   if (!цель || !цель.dataset) return false;
-  if (цель.dataset.psetApp) { записать(цель.dataset.psetApp, цель.checked); return true; }
-  if (цель.dataset.psetRedraw) { записать(цель.dataset.psetRedraw, цель.value); return true; }
+  if (цель.dataset.psetApp) { записать(цель.dataset.psetApp, цель.checked); обновитьПримеры(цель); обновитьРаскладку(цель); return true; }
+  if (цель.dataset.psetRedraw) { записать(цель.dataset.psetRedraw, цель.value); обновитьПримеры(цель); return true; }
   if (цель.dataset.psetLock) { записатьЧасы(цель); return true; }
   if (цель.dataset.wallDim !== undefined || цель.dataset.wallBlur !== undefined) { правкаОбоев(цель, true); return true; }
   // Аватарки в чатах — классы на корне: применяем сразу, перерисовка не нужна.
@@ -535,8 +695,11 @@ export const правилоОбоев = (ключ, обои) => {
   };
   const блок = слой(`${корпус} .hud-phone-lockscreen.hud-phone-lockscreen`, обои.lock, 'lock');
   const дом = слой(`${корпус} .hud-phone-unlocked.hud-phone-unlocked:not(:has(.hud-phone-app-view.active))`, обои.home, 'home');
-  if (!блок && !дом) return '';
-  return `${корпус}{isolation:isolate;}` + блок
+  // Снимок виджета «Фото» (render/phone-widgets.js) — тот же наш data:-снимок.
+  const снимокВиджета = обои.pw && снимокИли(обои.pw.img);
+  const фото = снимокВиджета ? `${корпус} .hud-pw-photo .hud-pw-img{display:block;background:url("${снимокВиджета}") center / cover;}` : '';
+  if (!блок && !дом) return фото;
+  return фото + `${корпус}{isolation:isolate;}` + блок
     + (дом ? дом + `${корпус} .hud-phone-unlocked:not(:has(.hud-phone-app-view.active)) .hud-phone-home-screen.hud-phone-home-screen{background:transparent !important;}` : '');
 };
 
@@ -594,6 +757,31 @@ function записатьОбои(ключ, где, запись) {
   if (!Object.keys(свои).length) delete все[ключ];
   сохранитьМету(ctx);
 }
+/**
+ * Фото для виджета «Фото»: выбрать файл, сжать и положить к обоям владельца.
+ * готово(есть) — когда снимок записан (или убран).
+ */
+export function фотоВиджета(ключ, { убрать = false, готово = () => {} } = {}) {
+  const ctx = контекст(), мета = метаЧата(ctx);
+  if (!мета || !КЛЮЧ.test(String(ключ))) return;
+  const записатьФото = (img) => {
+    if (!мета[ПОЛЕ_ОБОЕВ] || typeof мета[ПОЛЕ_ОБОЕВ] !== 'object') мета[ПОЛЕ_ОБОЕВ] = {};
+    const все = мета[ПОЛЕ_ОБОЕВ];
+    if (!все[ключ] || typeof все[ключ] !== 'object') все[ключ] = {};
+    if (img) все[ключ].pw = { img }; else delete все[ключ].pw;
+    if (!Object.keys(все[ключ]).length) delete все[ключ];
+    сохранитьМету(ctx);
+    готово(!!img);
+  };
+  if (убрать) return записатьФото('');
+  const поле = document.createElement('input');
+  поле.type = 'file'; поле.accept = 'image/*';
+  поле.onchange = () => {
+    const ф = поле.files && поле.files[0];
+    if (ф) сжатьСнимок(ф, 640).then(img => { if (снимокИли(img)) записатьФото(img); }).catch(() => {});
+  };
+  поле.click();
+}
 const обоиВладельца = (ключ) => { const з = (((метаЧата() || {})[ПОЛЕ_ОБОЕВ] || {})[ключ]); return з && typeof з === 'object' ? з : {}; };
 
 // Живое превью: экран блокировки с часами этого телефона и главный экран.
@@ -621,7 +809,8 @@ function разделОбоев(ключ, владелец, корпус) {
   };
   // Имя владельца — мимо переводчика интерфейса (i18n.js): имя, совпавшее со
   // словом словаря, иначе «перевелось» бы.
-  return раздел(`Обои${владелец ? ` · <span data-i18n-skip>${escapeHtml(владелец)}</span>` : ''}`, превьюОбоев(свои, корпус) + ГДЕ_ОБОИ.map(ряд).join('')).replace('<section class="hud-pset-group"', `<section class="hud-pset-group hud-pset-walls" data-wall-k="${escapeHtml(ключ)}"`);
+  const итог = т(Object.keys(свои || {}).some(к => свои[к]) ? 'Свои обои' : 'Как в теме');
+  return раздел(`Обои${владелец ? ` · <span data-i18n-skip>${escapeHtml(владелец)}</span>` : ''}`, превьюОбоев(свои, корпус) + ГДЕ_ОБОИ.map(ряд).join(''), 'walls', итог).replace('<details class="hud-pset-group"', `<details class="hud-pset-group hud-pset-walls" data-wall-k="${escapeHtml(ключ)}"`);
 }
 function перерисоватьОбои(раздел) {
   const вид = раздел && раздел.closest('.hud-phone-app-view');
@@ -700,17 +889,40 @@ function открытьЛист(кнопка) {
   лист.innerHTML = `<b>Фон этого чата</b><div class="hud-chatbg-grid">${ФОНЫ_ЧАТА.map(([к, css]) => `<button type="button" class="hud-chatbg-swatch" data-bg-preset="${к}" style="background:${css}" aria-label="Фон"></button>`).join('')}</div>`
     + `<div class="hud-chatbg-row"><button type="button" data-bg-photo="1">Своё фото</button><button type="button" data-bg-reset="1">Сбросить</button><button type="button" data-bg-close="1">Закрыть</button></div>`
     + `<b>Пузыри этого чата</b><div class="hud-ptheme-pal">${ПАЛИТРЫ_ПУЗЫРЕЙ.map(п => пузырьПалитры(п, 'data-bg-bub', ((((метаЧата() || {})[ПОЛЕ_ФОНОВ] || {})[кнопка.dataset.chatBg]) || {}).u === п[0])).join('')}</div>`
-    + `<div class="hud-chatbg-row"><button type="button" data-bg-bub="">Как во всех чатах</button></div>`;
+    + `<div class="hud-chatbg-row"><button type="button" data-bg-bub="">Как во всех чатах</button></div>`
+    // Чат, где пишет игрок: смену обоев может увидеть собеседник, как в мессенджерах.
+    + (тело.hasAttribute('data-user-chat') && settings.enableHintButtons !== false && полеВкл(settings, 'ui.hint.wall') ? `<label class="hud-chatbg-tell" title="Как в мессенджерах: собеседник узнает о новых обоях и может отреагировать в следующем ответе — или промолчать. Заметка видна над полем ввода, её можно отменить"><input type="checkbox" data-bg-tell> Сказать собеседнику</label>` : '');
   тело.appendChild(лист);
+}
+// Как обои звучат на чипе над вводом и для модели — на языке интерфейса.
+const ИМЕНА_ФОНОВ = {
+  night: ['тёмно-синие, как ночь', 'deep night blue'], rose: ['тёмно-розовые', 'dark rose'], sea: ['цвета морской глубины', 'deep sea green'],
+  forest: ['тёмно-зелёные, лесные', 'dark forest green'], ember: ['тёплые, как угли', 'warm ember'], violet: ['тёмно-фиолетовые', 'dark violet'],
+  dots: ['в точку', 'dotted'], lines: ['в полоску', 'striped'], photo: ['своё фото', 'a photo of their own'],
+};
+const имяФона = (к) => { const п = ИМЕНА_ФОНОВ[к] || ИМЕНА_ФОНОВ.night; return английский() ? п[1] : п[0]; };
+// Собеседнику сказать про обои: разовая заметка модели (turn-notes.js) в следующий ответ.
+async function сказатьПроОбои(лист, тело, что) {
+  if (!лист.querySelector('[data-bg-tell]')?.checked) return;
+  const ctx = контекст();
+  const чат = String(тело.dataset.chatKey || тело.dataset.ucTarget || '').trim();
+  const игрок = String(ctx?.name1 || '{{user}}');
+  const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
+  try {
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.24');
+    if (добавитьПодсказку('wallpaper', английский() ? `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${имяФона(что)}` : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после)) document.dispatchEvent(new CustomEvent('hud:hints'));
+  } catch (e) { console.warn('[TavernOS HUD] обои: заметка модели', e); }
 }
 function кликПоЛисту(e) {
   const лист = e.target.closest('.hud-chatbg-sheet');
   if (!лист) return false;
+  // Галочка «Сказать собеседнику» переключается сама: без preventDefault.
+  if (e.target.closest('.hud-chatbg-tell')) return true;
   e.preventDefault();
   const тело = лист.closest('.hud-phone-subbody');
   const ключ = лист.dataset.bgk;
   const пресет = e.target.closest('[data-bg-preset]');
-  if (пресет) { записатьФон(ключ, { p: пресет.dataset.bgPreset }); закрытьЛист(тело); return true; }
+  if (пресет) { записатьФон(ключ, { p: пресет.dataset.bgPreset }); void сказатьПроОбои(лист, тело, пресет.dataset.bgPreset); закрытьЛист(тело); return true; }
   if (e.target.closest('[data-bg-reset]')) { записатьФон(ключ, { p: '' }); закрытьЛист(тело); return true; }
   const пузыри = e.target.closest('[data-bg-bub]');
   if (пузыри) { записатьФон(ключ, { u: пузыри.dataset.bgBub || '' }); закрытьЛист(тело); return true; }
@@ -718,7 +930,7 @@ function кликПоЛисту(e) {
   if (e.target.closest('[data-bg-photo]')) {
     const поле = document.createElement('input');
     поле.type = 'file'; поле.accept = 'image/*';
-    поле.onchange = () => { const ф = поле.files && поле.files[0]; if (ф) сжатьСнимок(ф).then(img => { записатьФон(ключ, { img }); закрытьЛист(тело); }).catch(() => {}); };
+    поле.onchange = () => { const ф = поле.files && поле.files[0]; if (ф) сжатьСнимок(ф).then(img => { записатьФон(ключ, { img }); void сказатьПроОбои(лист, тело, 'photo'); закрытьЛист(тело); }).catch(() => {}); };
     поле.click();
   }
   return true;
@@ -755,4 +967,20 @@ export function кликТелефона(e) {
   const фон = e.target.closest('.hud-phone-options[data-chat-bg]');
   if (фон) { e.preventDefault(); открытьЛист(фон); return true; }
   return false;
+}
+
+// Какой раздел открыт — помним, чтобы перерисовка (тема, пресет, обои) его не
+// закрывала. toggle не всплывает — ловим на фазе погружения. Итоги под
+// названиями разделов обновляются после любой правки в «Настройках».
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function' && !globalThis.__hudPsetSec) {
+  globalThis.__hudPsetSec = true;
+  document.addEventListener('toggle', (e) => {
+    const г = e.target;
+    if (!г || !г.matches || !г.matches('.hud-pset-group[data-pset-sec]')) return;
+    if (г.open) открытыйРаздел = г.dataset.psetSec;
+    else if (открытыйРаздел === г.dataset.psetSec) открытыйРаздел = '';
+  }, true);
+  const позже = (e) => { const п = e.target && e.target.closest && e.target.closest('.hud-pset'); if (п) setTimeout(() => обновитьИтоги(п), 60); };
+  document.addEventListener('change', позже, true);
+  document.addEventListener('click', позже, true);
 }

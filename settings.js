@@ -162,6 +162,15 @@ export const defaultSettings = {
   trustLocks: true,
   trustPermit: 'ask',
   trustStageList: null,
+  // Темп доверия (render/trust-stages.js): у каждого персонажа своя кривая —
+  // недоверчивый растёт медленно, открытый быстро; HUD держит рост за ход.
+  trustPace: true,
+  // Характер истории поверх личного темпа: card | slowburn | hard | stormy;
+  // холодный старт — незнакомые не выше «Холодка»; серия и остывание — HUD
+  // сам видит рост три хода подряд и застой и говорит об этом модели.
+  trustMode: 'card',
+  trustColdStart: false,
+  trustFlow: true,
   // Тайный бросок «Заметили ли» под «Социальным разоблачением» (render/notice-dice.js).
   noticeDice: true,
   // Кубик «Заметили ли» бросается и за игрока, если он в том же помещении.
@@ -207,6 +216,8 @@ export const defaultSettings = {
   holidayGen: true,
   holidayReminder: 'day',
   holidayPrepDays: 7,
+  // Подготовка к встречам: принятое приглашение с датой — как праздник (render/holiday-lore.js).
+  datePrep: true,
   // Средневековье: ярмарки, которые HUD сам расставляет в календаре (render/holiday-lore.js),
   // правила и власть места во вкладке «Мир» и строка о них модели (render/place-lore.js).
   enableFairs: true,
@@ -553,6 +564,8 @@ export const defaultSettings = {
   // Неполный HUD после ответа (нет мыслей, дневника, гороскопа): 'regen' —
   // досоздать перегенерацией HUD, 'warn' — только предупредить, 'off' — не проверять.
   hudCompleteCheck: 'regen',
+  // Блок HUD вырезала регулярка или обрезка — вернуть из сырого текста потока (stream-rescue.js).
+  hudStreamRescue: true,
   // Противоречия хода с журналом быта (hud-check.js, проблемыОтвета) — туда же.
   hudConsistencyCheck: false,
   // Вопросы о противоречиях (disputes.js): HUD спрашивает, прежде чем поставить своё вместо написанного моделью.
@@ -764,6 +777,9 @@ export const defaultSettings = {
   phoneBubbleStyle: 'classic',
   // Главный экран: порядок плиток (id приложений) и док внизу (до четырёх id).
   phoneHomeOrder: [], phoneDock: [],
+  // Виджеты главного экрана (render/phone-widgets.js): [{ k: вид, s: 's' | 'w' }].
+  // null — как прежде: одни «дела» во всю ширину. Порядок — в phoneHomeOrder ('w:вид').
+  phoneWidgets: null,
   weatherBgColor: '#000000', weatherBgAlpha: 40, weatherBlur: 6, // Цвета погоды
 
   badgeColor: '#ff3b30',

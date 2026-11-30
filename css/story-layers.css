@@ -41,6 +41,10 @@
 /* Кольцо расходится от молнии — украшение: в замершем кадре это просто ободок. */
 .hud-conseq-ico::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid var(--cq); opacity: .5; animation: hud-cq-ring 2.6s ease-out infinite; }
 @keyframes hud-cq-ring { from { transform: scale(1); opacity: .5; } to { transform: scale(1.65); opacity: 0; } }
+/* Кольцо расходится только под курсором или по касанию блока (fx-tap, events.js) и замирает на месте. */
+.hud-conseq-ico::after { animation-play-state: paused; }
+.hud-conseq.fx-tap .hud-conseq-ico::after { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { .hud-conseq:hover .hud-conseq-ico::after { animation-play-state: running; } }
 .hud-conseq-top .hud-section-title { margin: 0; color: color-mix(in srgb, var(--cq) 78%, var(--ink-hi, #fff)); letter-spacing: .14em; }
 .hud-conseq-n { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; font-size: 11px; color: #2a1a04; background: var(--cq); }
 .hud-conseq-list { display: flex; flex-direction: column; gap: 6px; }
@@ -62,7 +66,7 @@
 }
 .hud-conseq-item .acts button[data-hud-conseq="send"] { color: #2a1a04; font-weight: 650; border-color: transparent; background: linear-gradient(135deg, #ffd27a, var(--cq)); }
 @media (hover: hover) and (pointer: fine) {
-  .hud-conseq-item .acts button[data-hud-conseq="skip"]:hover { background: color-mix(in srgb, var(--cq) 22%, transparent); }
+  .hud-conseq-item .acts button:is([data-hud-conseq="skip"], [data-hud-conseq="done"]):hover { background: color-mix(in srgb, var(--cq) 22%, transparent); }
   .hud-conseq-item .acts button[data-hud-conseq="send"]:hover { filter: brightness(1.08); }
 }
 
@@ -529,7 +533,7 @@
   .hud-rep-plant .sway { animation: hud-rep-sway 3.6s ease-in-out infinite alternate; animation-play-state: paused; }
   .hud-rep-plant:nth-child(2n) .sway { animation-duration: 4.4s; animation-direction: alternate-reverse; }
   .hud-rep-plant .halo { animation: hud-rep-glow 3s ease-in-out infinite; animation-play-state: paused; }
-  .hud-os-card.fx-live :is(.hud-rep-hemi .trail, .hud-rep-plant .sway, .hud-rep-plant .halo) { animation-play-state: running; }
+  :is(.hud-rep-council, .hud-rep-greenhouse).fx-tap :is(.hud-rep-hemi .trail, .hud-rep-plant .sway, .hud-rep-plant .halo) { animation-play-state: running; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .hud-rep-council:hover .trail, .hud-rep-greenhouse:hover :is(.sway, .halo) { animation-play-state: running; }

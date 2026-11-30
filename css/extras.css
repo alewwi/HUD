@@ -95,8 +95,10 @@
 :root.hud-skin-ghost .hud-os-card .hud-body > .hud-row > .hud-key::before, :root.hud-skin-ghost .hud-os-card .hud-body > .hud-key-block > .hud-key::before { content: '✦ '; display: inline-block; margin-right: 2px; color: var(--hud-accent-text, var(--hud-accent)); }
 @keyframes hud-ghost-flip { to { transform: perspective(400px) rotateY(360deg); } }
 :root.hud-skin-ghost .hud-os-card .hud-body > .hud-row:is(.fx-hold) > .hud-key::before, :root.hud-skin-ghost .hud-os-card .hud-body > .hud-key-block:is(.fx-hold) > .hud-key::before { animation: hud-ghost-flip 2.4s linear infinite; }
-@media (hover: hover) and (pointer: fine) { :root.hud-skin-ghost .hud-os-card .hud-body > .hud-row:hover > .hud-key::before, :root.hud-skin-ghost .hud-os-card .hud-body > .hud-key-block:hover > .hud-key::before { animation: hud-ghost-flip 2.4s linear infinite; } }
-:root.hud-skin-ghost .hud-os-card .hud-body > .hud-row.fx-hold:not(:hover):not(.fx-tap):not(.fx-active):not(.fx-on) > .hud-key::before { animation-play-state: paused !important; }
+@media (hover: hover) and (pointer: fine) { :root.hud-skin-ghost .hud-os-card .hud-body > .hud-row:is(:hover, .fx-hold) > .hud-key::before, :root.hud-skin-ghost .hud-os-card .hud-body > .hud-key-block:is(:hover, .fx-hold) > .hud-key::before { animation: hud-ghost-flip 2.4s linear infinite; }
+:root.hud-skin-ghost .hud-os-card .hud-body > .hud-row.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) > .hud-key::before, :root.hud-skin-ghost .hud-os-card .hud-body > .hud-key-block.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) > .hud-key::before { animation-play-state: paused !important; } }
+@media not all and (hover: hover) and (pointer: fine) { :root.hud-skin-ghost .hud-os-card .hud-body > .hud-row.fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) > .hud-key::before { animation-play-state: paused !important; } }
+@media (hover: hover) and (pointer: fine) { :root.hud-skin-ghost .hud-os-card .hud-body > .hud-row.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) > .hud-key::before { animation-play-state: paused !important; } }
 
 /* --- «Газета» -------------------------------------------------------------- */
 :root.hud-skin-news .hud-os-card { --n-paper: color-mix(in srgb, var(--hud-accent) 5%, #26221e); --n-ink: #ece3d2; --n-rule: rgba(236,227,210,.7); --n-edge: rgba(0,0,0,.45); }
@@ -311,8 +313,10 @@
 .hud-deep.is-closed p { filter: blur(6px); opacity: .55; user-select: none; }
 .hud-deep.is-closed .hud-veil { display: flex; }
 .hud-deep:is(.fx-hold) .hud-veil .r { animation: hud-ripple 1.6s ease-out infinite; transform-origin: 17px 17px; }
-@media (hover: hover) and (pointer: fine) { .hud-deep:hover .hud-veil .r { animation: hud-ripple 1.6s ease-out infinite; transform-origin: 17px 17px; } }
-  .hud-deep.fx-hold:not(:hover):not(.fx-tap):not(.fx-active):not(.fx-on) .hud-veil .r { animation-play-state: paused !important; }
+@media (hover: hover) and (pointer: fine) { .hud-deep:is(:hover, .fx-hold) .hud-veil .r { animation: hud-ripple 1.6s ease-out infinite; transform-origin: 17px 17px; }
+.hud-deep.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .hud-veil .r { animation-play-state: paused !important; } }
+  @media not all and (hover: hover) and (pointer: fine) { .hud-deep.fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .hud-veil .r { animation-play-state: paused !important; } }
+  @media (hover: hover) and (pointer: fine) { .hud-deep.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .hud-veil .r { animation-play-state: paused !important; } }
 @keyframes hud-ripple { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
 
 .hud-diary-about-user.hud-wash { position: relative; margin-top: 10px; padding: 10px 12px; border-radius: 12px; overflow: hidden; cursor: pointer;
@@ -561,6 +565,9 @@
    ========================================================================= */
 .hud-trust-deltas { display: flex; flex-wrap: wrap; gap: 5px; }
 .hud-trust-meta { max-height: 0; opacity: 0; overflow: hidden; margin-top: 0; font: 11px 'Courier New', monospace; transition: opacity .3s ease, margin-top .3s ease; }
+/* Сдвиги раскрываются в самом низу строки: стояли перед «Шрамами доверия» и при
+   раскрытии (наведение, касание) выталкивали вид из-под курсора и пальца. */
+.hud-row > .hud-trust-meta { order: 1; }
 .hud-row:focus-within > .hud-trust-meta, .hud-row.is-meta-open > .hud-trust-meta { max-height: none; opacity: .9; margin-top: 8px; }
 @media (hover: hover) and (pointer: fine) { .hud-row:hover > .hud-trust-meta { max-height: none; opacity: .9; margin-top: 8px; } }
 .hud-trust-deltas > span { padding: 1px 8px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--hud-text, #eee) 25%, transparent); white-space: nowrap; }
@@ -896,6 +903,14 @@
 .hud-pet2-skills + .hud-pet2-trail { margin-top: 2px; }
 
 @media (prefers-reduced-motion: reduce) { .hud-pet2-face, .hud-pet2-face .eyes, .hud-pet2-face .led, .hud-pet2-face .spark, .hud-pet2-trail .pr { animation: none; } }
+/* Питомец оживает только под курсором или по касанию (fx-tap, events.js): мышь ушла
+   или второе касание — дыхание, моргание и следы замирают на том же кадре и потом
+   продолжаются с него. */
+.hud-pet2 :is(.hud-pet2-face, .hud-pet2-face .eyes, .hud-pet2-face .led, .hud-pet2-face .spark, .hud-pet2-trail .pr) { animation-play-state: paused; }
+.hud-pet2.fx-tap :is(.hud-pet2-face, .hud-pet2-face .eyes, .hud-pet2-face .led, .hud-pet2-face .spark, .hud-pet2-trail .pr) { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-pet2:hover :is(.hud-pet2-face, .hud-pet2-face .eyes, .hud-pet2-face .led, .hud-pet2-face .spark, .hud-pet2-trail .pr) { animation-play-state: running; }
+}
 :root.hud-scheme-light .hud-pet2-needs .nd b { background: rgba(0,0,0,.1); }
 :root.hud-scheme-light .hud-pet2-face .whisk { stroke: rgba(60,40,30,.5); }
 

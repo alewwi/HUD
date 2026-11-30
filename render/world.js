@@ -7,14 +7,14 @@
 // settings.showComments напрямую из замыкания index.js. Теперь флаг
 // приходит четвёртым аргументом — модуль не знает про глобальные настройки.
 
-import { кнопкаПодсказки } from './erase-button.js?v=23.90.23';
-import { escapeHtml, hudHashSeed, commentInitials, hudHasMeaningfulValue } from '../utils.js?v=23.90.23';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.23';
-import { buildEconomyHTML, buildEventsHTML, buildCityHTML, разборЭкономики, разборАфиши, разборГорода } from './world-city.js?v=23.90.23';
-import { видБлока } from './views.js?v=23.90.23';
-import { settings } from '../settings.js?v=23.90.23';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.23';
-import { разобратьВесть } from './medieval-life.js?v=23.90.23';
+import { кнопкаПодсказки } from './erase-button.js?v=23.90.24';
+import { escapeHtml, hudHashSeed, commentInitials, hudHasMeaningfulValue } from '../utils.js?v=23.90.24';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.24';
+import { buildEconomyHTML, buildEventsHTML, buildCityHTML, разборЭкономики, разборАфиши, разборГорода } from './world-city.js?v=23.90.24';
+import { видБлока } from './views.js?v=23.90.24';
+import { settings } from '../settings.js?v=23.90.24';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.24';
+import { разобратьВесть } from './medieval-life.js?v=23.90.24';
 
 // Заголовки разделов «Мира» по эпохе: в средневековье нет «новостей»,
 // «афиши» и «комментариев Сети» — есть глашатай, ярмарки и пересуды.
@@ -30,8 +30,8 @@ const СРЕДНЕВЕКОВЬЕ = {
   '💬 Комментарии Сети': '💬 Пересуды',
 };
 const З = (заголовок) => (старина() && СРЕДНЕВЕКОВЬЕ[заголовок]) || заголовок;
-import { знакЗодиака } from '../i18n.js?v=23.90.23';
-import { видНовостей, видСлухов, видЭкономики, видГорода, видПрогноза, видГороскопа, видАфиши, видОбъявлений, видКомментариев } from './world-views.js?v=23.90.23';
+import { знакЗодиака } from '../i18n.js?v=23.90.24';
+import { видНовостей, видСлухов, видЭкономики, видГорода, видПрогноза, видГороскопа, видАфиши, видОбъявлений, видКомментариев } from './world-views.js?v=23.90.24';
 
 // Вид блока «Мира» из «Кастомизации»: новый — если выбран и собрался,
 // иначе прежний (render/world-views.js).
@@ -85,7 +85,8 @@ const W_RULES = [
 // Температура из строки вида «+7°C», «-3°», «9». Нужна не для показа, а
 // чтобы покрасить шкалу под числом: холод синий, тепло янтарное.
 export function parseTempC(raw) {
-  const m = String(raw || '').replace(',', '.').match(/-?\d+(?:\.\d+)?/);
+  // «−2°C» модель пишет и типографским минусом — это тоже мороз, а не +2.
+  const m = String(raw || '').replace(',', '.').replace(/[−–]\s?(?=\d)/g, '-').match(/-?\d+(?:\.\d+)?/);
   return m ? parseFloat(m[0]) : null;
 }
 

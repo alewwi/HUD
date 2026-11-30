@@ -6,27 +6,28 @@
 // Вкладка памяти встраивает граф отношений, поэтому модуль зависит от
 // ./relations-graph.js.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.23';
-import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.90.23';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.90.23';
-import { buildRelGraphHTML, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.90.23';
-import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.90.23';
-import { отложитьРисунок } from './lazy-svg.js?v=23.90.23';
-import { длинныйСписок } from './long-list.js?v=23.90.23';
-import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.90.23';
-import { общиеМеста } from './route-places.js?v=23.90.23';
-import { статусРужья } from '../codes.js?v=23.90.23';
-import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.90.23';
-import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.90.23';
-import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.90.23';
-import { дм } from './conception.js?v=23.90.23';
-import { settings } from '../settings.js?v=23.90.23';
-import { статусОбещания } from '../hud-expand.js?v=23.90.23';
-import { getAvatarUrl } from '../avatars.js?v=23.90.23';
-import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.90.23';
-import { видМираСтарины } from './medieval-views.js?v=23.90.23';
-import { namesLikelySame } from '../names.js?v=23.90.23';
-import { полеВкл } from '../deep-fields.js?v=23.90.23';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.24';
+import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.90.24';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.90.24';
+import { buildRelGraphHTML, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.90.24';
+import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.90.24';
+import { отложитьРисунок } from './lazy-svg.js?v=23.90.24';
+import { длинныйСписок } from './long-list.js?v=23.90.24';
+import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.90.24';
+import { общиеМеста } from './route-places.js?v=23.90.24';
+import { статусРужья } from '../codes.js?v=23.90.24';
+import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.90.24';
+import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.90.24';
+import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.90.24';
+import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.90.24';
+import { дм } from './conception.js?v=23.90.24';
+import { settings } from '../settings.js?v=23.90.24';
+import { статусОбещания } from '../hud-expand.js?v=23.90.24';
+import { getAvatarUrl } from '../avatars.js?v=23.90.24';
+import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.90.24';
+import { видМираСтарины } from './medieval-views.js?v=23.90.24';
+import { namesLikelySame } from '../names.js?v=23.90.24';
+import { полеВкл } from '../deep-fields.js?v=23.90.24';
 
 function parseRoutePoint(item) {
   // Модель иногда ставит дату перед временем («09.11, 22:15») — дату отбрасываем.
@@ -121,11 +122,29 @@ function блокПриглашений() {
 export const вопросыПамяти = (memoryData, hudData) => (settings.enableAttnBadges === false || !полеВкл(settings, 'ui.attn.mem') ? 0 : приглашенияБезОтвета().length + вопросыСекретов(memoryData && memoryData.secrets, hudData));
 // Срок нити и её вид: цветные метки, красная, если дата прошла.
 const ЧАСЫ = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-function меткаСрока(строка, сцена = null) {
+// Срок — как его назвал сюжет (render/thread-due.js): «до 31.10, 24:00» для
+// «в полночь», «на балу» для события; красное — срок прошёл или событие позади.
+function меткаСрока(строка, hudData = null) {
+  const сцена = моментСцены(hudData);
   const н = разобратьНить(строка, Number.isFinite(сцена) ? new Date(сцена).getUTCFullYear() : null);
   const вид = { main: 'главное', side: 'побочное', short: 'мелкое' }[н.вид] || '';
-  const поздно = Number.isFinite(н.дата) && Number.isFinite(сцена) && сцена > н.дата;
-  const метки = [вид ? `<small class="hud-gun-due is-${н.вид}">${вид}</small>` : '', Number.isFinite(н.дата) ? `<small class="hud-gun-due${поздно ? ' is-late' : ''}">${ЧАСЫ}${поздно ? 'просрочено' : 'до'} ${дм(н.дата)}</small>` : ''].join('');
+  let срок = '';
+  if (н.срок) {
+    let с = null;
+    try { с = срокНити(строка, { индекс: Number.isInteger(hudData && hudData.__ходСроков) ? hudData.__ходСроков : текущийХодСроков(), data: hudData, сцена }); } catch (_) { с = null; }
+    const выстрелило = /fired|выстрел|сработ|исполн|done/i.test(н.статус);
+    // Событие без даты в Афише — словами; с датой из Афиши — как обычный срок.
+    if (с && с.вид === 'событие' && !Number.isFinite(с.момент)) {
+      const слово = выстрелило ? '' : с.прошло ? 'прошло: ' : с.сейчас ? 'сейчас: ' : 'когда: ';
+      срок = `<small class="hud-gun-due${с.прошло && !выстрелило ? ' is-late' : ''}">${ЧАСЫ}${escapeHtml(слово + с.событие)}</small>`;
+    } else if (с && Number.isFinite(с.момент)) {
+      const поздно = с.прошло && !выстрелило;
+      срок = `<small class="hud-gun-due${поздно ? ' is-late' : ''}">${ЧАСЫ}${поздно ? 'просрочено' : 'до'} ${escapeHtml(с.подпись)}</small>`;
+    } else if (Number.isFinite(н.дата)) {
+      срок = `<small class="hud-gun-due">${ЧАСЫ}до ${дм(н.дата)}</small>`;
+    }
+  }
+  const метки = [вид ? `<small class="hud-gun-due is-${н.вид}">${вид}</small>` : '', срок].join('');
   return метки ? `<span class="hud-gun-tags">${метки}</span>` : '';
 }
 
@@ -308,7 +327,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
       const запись = [завязка, кто ? 'Связано с: ' + кто : '', 'Статус: ' + с.текст].filter(Boolean).join('\n');
       const новое = isNewLoreItem(завязка);
       return `<div class="hud-gun is-${с.ключ} hud-lore-item${новое ? ' is-new' : ''}"><span class="hud-gun-ico" aria-hidden="true">${значок}</span>`
-        + `<div class="hud-gun-body"><p>${applyTooltips(завязка)}</p>${кто ? `<small>${escapeHtml(кто)}</small>` : ''}${меткаСрока(строка, parseSceneDate((hudData && hudData.scene || {})['Дата']))}</div>`
+        + `<div class="hud-gun-body"><p>${applyTooltips(завязка)}</p>${кто ? `<small>${escapeHtml(кто)}</small>` : ''}${меткаСрока(строка, hudData)}</div>`
         + `<em class="hud-gun-status">${escapeHtml(с.текст)}</em>`
         + loreButtonHTML(запись, ключи, новое) + `</div>`;
     }).filter(Boolean).join('');

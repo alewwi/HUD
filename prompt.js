@@ -10,29 +10,29 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.23';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.23';
-import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.23';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.23';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.23';
+import { settings } from './settings.js?v=23.90.24';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.24';
+import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.24';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.24';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.24';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.23';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.23';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.23';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.23';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.23';
-import { возрастТочно } from './render/babies.js?v=23.90.23';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.23';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод } from './deep-fields.js?v=23.90.23';
-import { сжатьСхему } from './compact-fields.js?v=23.90.23';
-import { короткийПромпт } from './prompt-short.js?v=23.90.23';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.23';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.23';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.23';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.23';
-import { полДляМодели } from './manual-gender.js?v=23.90.23';
-import { правилоСостава } from './cast.js?v=23.90.23';
-import { ступениДляПромпта, разрешениеНужно } from './render/trust-stages.js?v=23.90.23';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.24';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.24';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.24';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.24';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.24';
+import { возрастТочно } from './render/babies.js?v=23.90.24';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.24';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.24';
+import { сжатьСхему } from './compact-fields.js?v=23.90.24';
+import { короткийПромпт } from './prompt-short.js?v=23.90.24';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.24';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.24';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.24';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.24';
+import { полДляМодели } from './manual-gender.js?v=23.90.24';
+import { правилоСостава } from './cast.js?v=23.90.24';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.24';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -231,6 +231,7 @@ export function buildDynamicPrompt({ nsfw = true, режим = 'reply', бой =
     '"FORWARD: a message passed on from someone else — [FWD: who it came from], e.g. \'[Sender] -> [Recipient]: [FWD: Отдел кадров] Совещание переносится | 20:03\'."',
     '"SOMEONE ELSE AT THE PHONE: only when the scene really puts the owner\'s phone in another person\'s hands, never guessed and never the owner — [BY: who] before a message they typed from it; the line still goes out under the owner\'s name, e.g. \'[Sender] -> [Recipient]: [BY: Лена] Не пиши ему больше | 23:10\'. Something they did there without typing — read the chat, blocked this contact — is [BY: who :: what they did] with no text after it, what they did worded to follow their name in the past tense, and a block named as a block, e.g. \'[Sender] -> [Recipient]: [BY: Лена :: прочла всю переписку и заблокировала контакт] | 23:12\'."',
     '"POLL: a poll inside the chat — [POLL: Question ;; Option = Voter, Voter ;; Option with no votes], e.g. \'[Sender] -> [Recipient]: [POLL: Куда идём в пятницу? ;; Кафе = Лена, Петя ;; Кино = Мира ;; Никуда] | 20:05\'. Voters by name; never write percentages, they are calculated. Separator ;;, never |."',
+    ...(полеВкл(settings, 'ui.xfer') ? ['"TRANSFER: money sent by phone — [TRANSFER: amount currency ;; optional note], e.g. \'[Sender] -> [Recipient]: [TRANSFER: 500 ₽ ;; на такси] | 20:07\'. The amount is always positive: the sender is the one who paid. When the owner of a phone in this HUD — either phone, if there are two — sends or receives one, the same move goes into THAT phone\'s wallet trx (sent: minus, received: plus) in this HUD. Only real transfers the story shows — never invent them."'] : [])
   ];
 
   // Экономия токенов ответа: что можно писать коротко. HUD сразу после ответа
@@ -368,8 +369,9 @@ ${бельё ? `   "Un": "[OPTIONAL, only when it matters in the scene — under
    "AC": "[aftercare (phase 3 only): what this character needs now it's over — touch, water, silence, words, or nothing. 2-3 sentences: what exactly, from whom, why it matters now, what would hurt instead, e.g. 'Молча обнять и не говорить ни слова — любые слова разрушат ощущение сейчас']",
    "SxV": "[sex review (phase 3 only), once it has ended: 4-6 sentences in this character's own voice — what worked, what didn't, the best and most awkward moment, how body and heart felt, what to repeat or never again — ending with a rating like ★★★★☆]",` : ''}${следы ? `
    "Mrk": "[visible body marks and physical aftermath — ${интим ? 'hickeys, bites, scratches, bruises, redness, soreness, heaviness' : 'bruises, scratches, grazes, redness, soreness'} — every turn from appearance until they fade in story time${интим ? ', whatever the intimacy phase' : ''}. Each '<what>: <where> — <how it looks/feels now> | <fade time from appearance: 12h, 3d>':${интим ? `'Засос: шея слева — наливается фиолетовым, ноет | 5d; Следы ногтей: спина — красные полосы | 2d'` : `'Синяк: левое предплечье — желтеет по краям, ноет при нажатии | 5d; Ссадины: костяшки правой руки — подсохли корочкой | 2d'`}. The fade time is set once and counted from sc.Dt and sc.T — keep both accurate; the look changes as it heals. Marks that never fade — scars, tattoos, piercings, birthmarks — have no fade time: write when they were obtained instead, '| получен: <date, age or event>' ('Шрам: левая бровь — тонкая белая полоса | получен: в 14 лет, драка'). Body only, no feelings. 'empty' when none; separate by ;]",` : ''}
-   "Tr": "[trust: how much this character trusts each other named character, ${settings.trustLocks === false ? "0-100, '<name>: <0-100>'" : "-100 to 100 — below 0 is hostility, -100 a sworn enemy, 0 a wary stranger, 100 trust with one's life; '<name>: <number>'"}: 'Вера: 82; Павел: 9'. One entry per person they know. Not the same as Rl — one can love and not trust.${settings.trustLocks === false ? '' : ` Stages, each from its number up: ${ступениДляПромпта()}. Trust crosses a stage line upward only on a turn with a key event (real help with nothing to gain, danger faced together, a secret shared, support in a weak moment, a sacrifice); talk alone stops just below it. Falling needs no event.${разрешениеНужно() ? ' The player opens each higher stage. An entry marked [held: <stage>] in the last HUD sits at the top of the stage the player has opened: keep that number and play the relation at that stage. Only on a turn whose key event earns the next stage, write one point above it — that asks the player, and the HUD holds the number until they agree.' : ''} An entry marked [locked: <stage>] in the last HUD is fixed by the player: write it exactly as it is.`}${settings.enableScars === false ? '' : " Only when a value moves by 5 or more THIS turn, add why in a few words in brackets: 'Вера: 82 (выручила, когда никто не пришёл)'; a deep wound starts with !: 'Вера: 40 (!накричала при всех)'."} Separate by ;]",
-   "Fr": "[fears: what this character is afraid of RIGHT NOW, each '<what they fear>: <low | moderate | high | panic>': 'Потерять Веру: high; Отец узнает: moderate'. Live fears in this scene, not lifelong phobias unless surfaced. Never the level alone: no live fear — write empty. Separate by ;]"${своиЧьи.has('chars') ? полеСвоих('chars') : ''}
+   "Tr": "[trust: how much this character trusts each other named character, ${settings.trustLocks === false ? "0-100, '<name>: <0-100>'" : "-100 to 100 — below 0 is hostility, -100 a sworn enemy, 0 a wary stranger, 100 trust with one's life; '<name>: <number>'"}: 'Вера: 82; Павел: 9'. One entry per person they know. Not the same as Rl — one can love and not trust.${темпВкл() ? ` Each character has their own trust pace in TrP — slow (wary, distrustful, proud, hurt), normal or fast (open, warm, trusting), from their card and lore. The HUD holds trust to that pace: a turn without a key event raises it by at most +${числаТемпа().slow.рост} slow, +${числаТемпа().normal.рост} normal, +${числаТемпа().fast.рост} fast; a key event (real help with nothing to gain, danger faced together, a secret shared, support in a weak moment, a sacrifice) — start its reason with ★, like '(★pulled her out of the fire)' — by up to +${числаТемпа().slow.событие}, +${числаТемпа().normal.событие} or +${числаТемпа().fast.событие}. Strangers who just met start no higher than ${числаТемпа().slow.старт}, ${числаТемпа().normal.старт} or ${числаТемпа().fast.старт}, unless they already knew each other — then ★ and how. Betrayal or a wound drops fast. Never move everyone by the same steps.` : ' Each character has their own pace, from their card and lore: a wary, distrustful, proud or hurt one gains slowly (+1–2 for a good moment), an open, warm one faster; a key event moves anyone more (+5–15), betrayal or a wound drops fast — never move everyone by the same steps.'} Another relationship scale in the context (bond, affinity, affection, slow-burn tiers) measures feeling, not trust: Tr does not have to match it, and a tier like ally, friend or companion does not by itself mean high trust — a wary character can stay low while feeling close.${settings.trustLocks === false ? '' : ` Stages, each from its number up: ${ступениДляПромпта()}. Trust crosses a stage line upward only on a turn with a key event (real help with nothing to gain, danger faced together, a secret shared, support in a weak moment, a sacrifice); talk alone stops just below it. Falling needs no event.${разрешениеНужно() ? ' The player opens each higher stage. An entry marked [held: <stage>] in the last HUD sits at the top of the stage the player has opened: keep that number and play the relation at that stage. Only on a turn whose key event earns the next stage, write one point above it — that asks the player, and the HUD holds the number until they agree.' : ''} An entry marked [locked: <stage>] in the last HUD is fixed by the player: write it exactly as it is.`}${settings.enableScars === false ? '' : " Only when a value moves by 5 or more THIS turn, add why in a few words in brackets: 'Вера: 82 (выручила, когда никто не пришёл)'; a deep wound starts with !: 'Вера: 40 (!накричала при всех)'."} Separate by ;]",
+${темпВкл() ? `   "TrP": "[trust pace of this character: slow, normal or fast — from their card and lore, the same every turn]",
+` : ''}   "Fr": "[fears: what this character is afraid of RIGHT NOW, each '<what they fear>: <low | moderate | high | panic>': 'Потерять Веру: high; Отец узнает: moderate'. Live fears in this scene, not lifelong phobias unless surfaced. Never the level alone: no live fear — write empty. Separate by ;]"${своиЧьи.has('chars') ? полеСвоих('chars') : ''}
   }
  ]`;
 
@@ -417,7 +419,7 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
   "fct": ["[fact: an important or newly learned fact, stated plainly, people by their real names]", "facts: as many lines as matter"],${settings.promisesList === false ? '' : `
   "prm": ["[who] → [to whom] | [what exactly was promised or agreed] | [by when: a date, or open] | [open | kept | broken]", "promises: one line per promise or agreement between people that still binds someone; mark kept or broken on the turn it resolves, drop it the next. A promise goes here, not into gun"],`}${ружья ? `${быт ? `
   "hk": "[OPTIONAL — only in a turn where any of this happened: 'eat: what, where, with whom; wash: what; buy: what and how much; fix: what; break: what household thing broke that can be repaired — an appliance, furniture, a lock, a tap (not dishes or glasses, they are just thrown away; not an injury, not a near miss); wear: what was put on or taken off', separated by ;]",` : ''}
-  "gun": ["[a setup planted and not yet paid off — promise, threat, hint, unexplained object, open mystery, debt, foreshadowing] | [who or what it is tied to] | [open | building | fired] | ${settings.enableDeadlines === false ? '[leave this part empty]' : '[deadline date, only if the story set one]'} | [main, side or short, only for a task someone must do]", "chekhov's guns: one line per unresolved thread, from the Fl flags and what the story left hanging — never invent plot to fill it. Keep each until it pays off: mark it fired that turn, drop it the next"],
+  "gun": ["[a setup planted and not yet paid off — promise, threat, hint, unexplained object, open mystery, debt, foreshadowing] | [who or what it is tied to] | [open | building | fired] | ${settings.enableDeadlines === false ? '[leave this part empty]' : '[when it is due, only if the story set it, worded as the story said it and the same every turn: a date (22.12), a weekday (on Sunday), tomorrow, a time of day (at midnight, after noon) or an event (at the ball) — the HUD dates it from the turn the thread first appeared]'} | [main, side or short, only for a task someone must do]", "chekhov's guns: one line per unresolved thread, from the Fl flags and what the story left hanging — never invent plot to fill it. Keep each until it pays off: mark it fired that turn, drop it the next"],
   "inv": ["[only on a turn someone in the story invites {{user}} somewhere: who | what | date and time]"],` : ''}
   "sec": [
    {

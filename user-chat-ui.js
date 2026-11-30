@@ -11,24 +11,25 @@
 //
 // Грузится при первом касании поля или кнопки (index.js, загрузитьПереписку).
 
-import { settings } from './settings.js?v=23.90.23';
-import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.23';
-import { escapeHtml, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.23';
-import { G_ICONS } from './render/icons.js?v=23.90.23';
-import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.23';
-import { msgKey, путьСнимка } from './render/msg-parts.js?v=23.90.23';
-import { разобратьСообщение } from './render/msg-feed.js?v=23.90.23';
-import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.23';
-import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.23';
-import { английский, языкЗначенийМодели } from './i18n.js?v=23.90.23';
-import { фотоПоИмени } from './avatars.js?v=23.90.23';
+import { settings } from './settings.js?v=23.90.24';
+import { полеВкл } from './deep-fields.js?v=23.90.24';
+import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.24';
+import { escapeHtml, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.24';
+import { G_ICONS } from './render/icons.js?v=23.90.24';
+import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.24';
+import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.90.24';
+import { разобратьСообщение } from './render/msg-feed.js?v=23.90.24';
+import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.24';
+import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.24';
+import { английский, языкЗначенийМодели } from './i18n.js?v=23.90.24';
+import { фотоПоИмени } from './avatars.js?v=23.90.24';
 import {
   этоИгрок, чатСИгроком, перехватИгрока, времяОтправки, строкаИгрока, найтиПереписку, дописатьВПереписку,
   удалитьСтрокуИгрока, промптОтвета, разобратьОтвет, применитьЗвонок, запомнитьПереписку,
   ключЧерновика, черновикИгрока, запомнитьЧерновик, сторонаСтроки, собеседникиЧата,
   имяФайлаСнимка, новыеСнимки, вписатьОписанияСнимков, именаИгрока,
   номерЗвонка, длительностьЗвонка, строкаЗвонка, промптЗвонка, разобратьЗвонок, разобратьЗвонокСТемой, запомнитьЗвонок, найтиЗвонок,
-} from './user-chat.js?v=23.90.23';
+} from './user-chat.js?v=23.90.24';
 
 // Всё нужное из index.js (геттеры — значения живые): showHudToast,
 // последнийHUD, hudНомера, разборНомера, записатьПереписку, идётОтвет,
@@ -635,14 +636,23 @@ function лист(тело, html) {
 }
 
 const ВИДЫ = [
-  ['voice', 'mic', 'Голосовое'], ['photo', 'image', 'Фото'], ['video', 'video', 'Видео'], ['call', 'handset', 'Звонок'], ['poll', 'people', 'Опрос'],
+  ['voice', 'mic', 'Голосовое'], ['photo', 'image', 'Фото'], ['video', 'video', 'Видео'], ['call', 'handset', 'Звонок'], ['poll', 'people', 'Опрос'], ['transfer', 'card', 'Деньги'],
 ];
+
+/** Валюта кошелька этого телефона из HUD хода — чтобы перевод был в деньгах истории. */
+function валютаМеста(место, номер) {
+  if (номер === null) return '';
+  const д = основа.разборНомера(номер);
+  const кош = место && место.где === 'phx' ? д && д.phone2 && д.phone2.phone && д.phone2.phone.wallet : д && д.phone && д.phone.wallet;
+  const в = String((кош && кош.currency) || '').trim();
+  return /^(?:empty|none|unknown)?$/i.test(в) ? '' : в.slice(0, 12);
+}
 
 function открытьВложения(бар) {
   const место = местоУзла(бар);
   if (!место || !можноПисать(номерУзла(бар))) return;
   const группа = !!место.тело.dataset.chatGroup || место.тело.querySelector('.hud-phone-chat-area.is-group');
-  const кнопки = ВИДЫ.filter(([в]) => (в !== 'poll' || группа) && (в !== 'call' || !группа)).map(([в, ико, подпись]) =>
+  const кнопки = ВИДЫ.filter(([в]) => (в !== 'poll' || группа) && ((в !== 'call' && в !== 'transfer') || !группа) && (в !== 'transfer' || полеВкл(settings, 'ui.xfer.kind'))).map(([в, ико, подпись]) =>
     `<button type="button" class="hud-uc-kind" data-uc="kind" data-kind="${в}"><span>${G_ICONS[ико] || ''}</span><small>${подпись}</small></button>`).join('');
   лист(место.тело, `<div class="hud-uc-sheet-title">Отправить</div><div class="hud-uc-kinds">${кнопки}</div>`);
 }
@@ -650,7 +660,8 @@ function открытьВложения(бар) {
 function формаВида(узел, вид) {
   const место = местоУзла(узел);
   if (!место) return;
-  const кому = вид === 'call' ? собеседникТела(место) : '';
+  const кому = вид === 'call' || вид === 'transfer' ? собеседникТела(место) : '';
+  const валюта = вид === 'transfer' ? валютаМеста(место, номерУзла(узел)) : '';
   const поля = {
     voice: `<label>Что говоришь голосом<textarea class="hud-uc-f" data-f="текст" rows="3" placeholder="Слова голосового — модель их «услышит»"></textarea></label>`,
     photo: `<div class="hud-uc-seg" role="tablist">
@@ -666,6 +677,7 @@ function формаВида(узел, вид) {
       <label>Подпись<input class="hud-uc-f" data-f="текст" placeholder="Необязательно"></label>`,
     video: `<label>Что в кадре<textarea class="hud-uc-f" data-f="что" rows="2" placeholder="Снимаю дождь с балкона"></textarea></label><label>Подпись<input class="hud-uc-f" data-f="текст" placeholder="Необязательно"></label>`,
     call: `<p class="hud-uc-sheet-note">Кому: ${escapeHtml(кому || 'собеседнику')}. Возьмёт ли трубку, решит модель.</p><label>Что хочешь сказать<textarea class="hud-uc-f" data-f="тема" rows="2" placeholder="Необязательно — например: жду у ворот, замёрзла"></textarea></label><p class="hud-uc-sheet-note">«Позвонить» — модель сразу пишет короткий разговор. «Живой звонок» — говоришь сама, реплика за репликой.</p>`,
+    transfer: `<p class="hud-uc-sheet-note">Кому: ${escapeHtml(кому || 'собеседнику')}. Деньги придут сразу: в «Быте» видно, модель запишет перевод в кошелёк.</p><div class="hud-uc-row"><label>Сколько<input class="hud-uc-f" data-f="сумма" inputmode="decimal" placeholder="500"></label><label class="is-short">Валюта<input class="hud-uc-f" data-f="валюта" value="${escapeHtml(валюта)}" placeholder="₽" maxlength="12"></label></div><label>Комментарий к переводу<input class="hud-uc-f" data-f="текст" placeholder="Необязательно — например: на такси" maxlength="120"></label>`,
     poll: `<label>Вопрос<input class="hud-uc-f" data-f="вопрос" placeholder="Куда идём в субботу?"></label><label>Варианты, каждый с новой строки<textarea class="hud-uc-f" data-f="варианты" rows="3"></textarea></label>`,
   }[вид];
   if (!поля) return;
@@ -763,6 +775,12 @@ async function отправитьВид(кнопка) {
     catch (e) { тост('error', 'Фото', String((e && e.message) || e)); if (кнопкаОтправки) { кнопкаОтправки.disabled = false; кнопкаОтправки.textContent = 'Отправить'; } return; }
     м.что = з.кто || ''; м.текст = з.текст || '';
   } else if (вид === 'photo' || вид === 'video') { if (!з.что) return; м.что = з.что; м.текст = з.текст || ''; }
+  if (вид === 'transfer') {
+    const сумма = Number(String(з.сумма || '').replace(/[\s ]+/g, '').replace(',', '.'));
+    if (!Number.isFinite(сумма) || сумма <= 0) { тост('info', 'Перевод', 'Сколько перевести? Нужно число больше нуля.'); return; }
+    м.вид = 'text';
+    м.текст = строкаПеревода(сумма, з.валюта || '', з.текст || '');
+  }
   if (вид === 'poll') {
     const варианты = String(з.варианты || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
     if (!з.вопрос || варианты.length < 2) { тост('info', 'Опрос', 'Нужны вопрос и хотя бы два варианта.'); return; }
@@ -794,7 +812,8 @@ function кандидатыСвоего(данные, где) {
   const своиИмена = именаИгрока(игрок(), контакты);
   const имена = [];
   const добавить = (и) => {
-    const v = String(и || '').trim();
+    // Приставка карточки («THE REGENTS  Tristan Kingsley») — не имя: чат и строки модели — под самим именем.
+    const v = имяБезПриставки(String(и || '').trim());
     if (!v || /^(?:empty|none|unknown)$/i.test(v) || этоИгрок(v, своиИмена)) return;
     if (имена.some(x => x.имя.toLowerCase() === v.toLowerCase())) return;
     имена.push({ имя: v, куда: где });
@@ -855,7 +874,7 @@ async function начатьЧат(узел, имя, куда) {
     const ключ = ключи.find(к => к.toLowerCase() === имя.toLowerCase()) || ключи.find(к => {
       const люди = собеседникиЧата(к, показано?.[к] || cm[к], имена, настоящее);
       return люди.length === 1 && этоИгрок(люди[0], настоящее(имя));
-    }) || имя;
+    }) || имяБезПриставки(имя);
     const место = { где: своё, ключ, игрок: игрок() };
     if (!найтиПереписку(hud, место) && !(показано && показано[ключ])) {
       try {

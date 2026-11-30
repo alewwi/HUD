@@ -27,7 +27,8 @@
 .hud-ntc-roll span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) {
   .hud-ntc-roll:hover { background: color-mix(in srgb, var(--n-acc) 26%, transparent); }
-  .hud-ntc-roll:hover .hud-v-ico { animation: hud-ntc-shake .5s ease-in-out infinite; }
+  .hud-ntc-roll:is(:hover, .fx-hold) .hud-v-ico { animation: hud-ntc-shake .5s ease-in-out infinite; }
+  .hud-ntc-roll.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .hud-v-ico { animation-play-state: paused !important; }
 }
 @keyframes hud-ntc-shake { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
 .hud-ntc-who { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
@@ -93,8 +94,10 @@
 .hud-ntc-fog s:nth-child(2) { right: -18%; top: 30%; width: 80%; }
 .hud-ntc-fog s:nth-child(3) { left: 20%; bottom: -25%; }
 @media (hover: hover) and (pointer: fine) {
-  .hud-ntc-veil:hover .hud-ntc-fog s:nth-child(1) { animation: hud-ntc-drift 4s ease-in-out infinite alternate; }
-  .hud-ntc-veil:hover .hud-ntc-fog s:nth-child(2) { animation: hud-ntc-drift 5s ease-in-out infinite alternate-reverse; }
+  .hud-ntc-veil:is(:hover, .fx-hold) .hud-ntc-fog s:nth-child(1) { animation: hud-ntc-drift 4s ease-in-out infinite alternate; }
+  .hud-ntc-veil.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .hud-ntc-fog s:nth-child(1) { animation-play-state: paused !important; }
+  .hud-ntc-veil:is(:hover, .fx-hold) .hud-ntc-fog s:nth-child(2) { animation: hud-ntc-drift 5s ease-in-out infinite alternate-reverse; }
+  .hud-ntc-veil.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .hud-ntc-fog s:nth-child(2) { animation-play-state: paused !important; }
 }
 @keyframes hud-ntc-drift { to { transform: translateX(14%); } }
 .hud-ntc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: 7px; }

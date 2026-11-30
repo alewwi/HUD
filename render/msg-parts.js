@@ -7,11 +7,11 @@
 // жил в phone.js, и в перехватах теги оставались сырым текстом посреди
 // сообщения просто потому, что до них не доходили руки.
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.23';
-import { ДЛИТ } from '../units.js?v=23.90.23';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.23';
-import { G_ICONS } from './icons.js?v=23.90.23';
-import { namesLikelySame } from '../names.js?v=23.90.23';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.24';
+import { ДЛИТ } from '../units.js?v=23.90.24';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.24';
+import { G_ICONS } from './icons.js?v=23.90.24';
+import { namesLikelySame } from '../names.js?v=23.90.24';
 
 // Звонок: [CALL: исходящий, принят, 4:12]. Порядок слов внутри не важен —
 // разбираем по смыслу, а не по позиции: модели путают порядок постоянно.
@@ -136,8 +136,52 @@ export function безШапокСообщения(строка) {
   if (forward) p = p.replace(forward.tag, '').trim();
   const reply = parseReply(p);
   if (reply) p = p.replace(reply.tag, '').trim();
+  const перевод = разобратьПеревод(p);
+  if (перевод) p = `Денежный перевод ${суммаСловами(перевод)}${перевод.заметка ? ' — ' + перевод.заметка : ''}`;
   if (p || !by) return p;
   return видБлокировки(by.what) === 'block' ? ЗАГОЛОВОК_БЛОКА : ЗАГОЛОВОК_ЗА_КАДРОМ;
+}
+
+// Перевод денег: [TRANSFER: 500 ₽ ;; на такси]. Сумма всегда без знака —
+// платит отправитель строки; «;;» по той же причине, что у опроса.
+const ТЕГ_ПЕРЕВОДА = /\[(?:TRANSFER|ПЕРЕВОД|MONEY)\s*:\s*([^\]]*)\]/i;
+/** «500 ₽ ;; на такси» → { tag, сумма: 500, валюта: '₽', заметка } или null. */
+export function разобратьПеревод(text) {
+  const m = String(text || '').match(ТЕГ_ПЕРЕВОДА);
+  if (!m) return null;
+  const [голова, ...хвост] = m[1].split(';;');
+  // «12 000 ₽» — пробел внутри числа убираем, и валюту берём из той же строки.
+  const слитно = String(голова || '').replace(/(\d)[\s\u00a0\u202f]+(?=\d{3}\b)/g, '$1');
+  const ч = слитно.match(/([+\-−]?)\s*(\d+(?:[.,]\d+)?)/);
+  if (!ч) return null;
+  const сумма = Number(ч[2].replace(',', '.'));
+  if (!Number.isFinite(сумма) || сумма <= 0) return null;
+  const валюта = слитно.replace(ч[0], '').replace(/^[\s,;:.]+|[\s,;:.]+$/g, '').slice(0, 12);
+  return { tag: m[0], сумма, валюта, заметка: хвост.join(';;').trim() };
+}
+/**
+ * Отпечаток перевода — без имён и вида записи суммы: «2 500 $» и «2500 $» один
+ * перевод. сВременем — добавить ЧЧ:ММ из поля времени строки (кошелёк и «Быт»
+ * различают два одинаковых перевода в разное время). '' — в строке не перевод.
+ */
+export function подписьПеревода(строка, { сВременем = false } = {}) {
+  const п = разобратьПеревод(строка);
+  if (!п) return '';
+  const норм = (s) => String(s || '').toLowerCase().replace(/[\s.,;:!?«»"'—–-]+/g, ' ').trim();
+  const время = сВременем ? ((String(строка).split('|')[1] || '').match(/\d{1,2}:\d{2}/) || [''])[0] : '';
+  return ['xfer', п.сумма, норм(п.валюта), норм(п.заметка), время].join('|');
+}
+/** Строка перевода для сообщения игрока. */
+export function строкаПеревода(сумма, валюта = '', заметка = '') {
+  const чисто = (s) => String(s || '').replace(/[\[\]|]/g, ' ').replace(/;;/g, ';').replace(/\s+/g, ' ').trim();
+  const n = Math.round(Number(сумма) * 100) / 100;
+  return `[TRANSFER: ${n}${чисто(валюта) ? ' ' + чисто(валюта) : ''}${чисто(заметка) ? ' ;; ' + чисто(заметка) : ''}]`;
+}
+const суммаСловами = (п) => `${п.сумма.toLocaleString('ru-RU')}${п.валюта ? ' ' + п.валюта : ''}`;
+function buildTransferHTML(п) {
+  // Комментарий к переводу — внутри карточки, как в банковском приложении.
+  return `<div class="hud-msg-xfer"><div class="hud-msg-xfer-top"><span class="hud-msg-xfer-ico" aria-hidden="true">${G_ICONS.card}</span><span class="hud-msg-xfer-body"><b class="hud-msg-xfer-sum">${escapeHtml(суммаСловами(п))}</b><small>Денежный перевод</small></span></div>`
+    + (п.заметка ? `<div class="hud-msg-xfer-note"><small>Комментарий</small><span>${defeatWI(escapeHtml(п.заметка))}</span></div>` : '') + `</div>`;
 }
 
 // Опрос: [POLL: Вопрос ;; Вариант = Кто, Кто ;; Вариант без голосов].
@@ -262,6 +306,13 @@ export function buildBubbleInner(rawMessage, { владелец = '' } = {}) {
     ? `<div class="hud-msg-reply">${reply.who ? `<span class="hud-msg-reply-who">${defeatWI(escapeHtml(reply.who))}</span>` : ''}`
       + `<span class="hud-msg-reply-text">${defeatWI(escapeHtml(reply.quote))}</span></div>`
     : '');
+
+  // Перевод — карточкой: сумма крупно, сообщение к переводу под ней.
+  const перевод = разобратьПеревод(message);
+  if (перевод) {
+    const остаток = message.replace(перевод.tag, '').trim();
+    return шапка + buildTransferHTML(перевод.заметка || !остаток ? перевод : { ...перевод, заметка: остаток });
+  }
 
   // Опрос занимает пузырь целиком: подпись к нему не нужна.
   const poll = parsePoll(message);

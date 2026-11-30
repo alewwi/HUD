@@ -21,24 +21,25 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.90.23';
-import { английский } from './i18n.js?v=23.90.23';
-import { flattenFieldValue } from './utils.js?v=23.90.23';
-import { ступени, заметкиСтупеней } from './render/trust-stages.js?v=23.90.23';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.23';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.23';
-import { статусОбещания } from './hud-expand.js?v=23.90.23';
-import { полеВкл } from './deep-fields.js?v=23.90.23';
-import { естьЗаглушкаHUD } from './hud-block.js?v=23.90.23';
-import { namesLikelySame } from './names.js?v=23.90.23';
-import { датаИзТекста, дм } from './render/conception.js?v=23.90.23';
-import { праздникиГода } from './render/holidays.js?v=23.90.23';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.23';
-import { заметкаМеста } from './render/place-lore.js?v=23.90.23';
-import { заметкаПоста } from './render/almanac.js?v=23.90.23';
-import { заметкаСил } from './render/powers.js?v=23.90.23';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.23';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте } from './body-cues.js?v=23.90.23';
+import { settings } from './settings.js?v=23.90.24';
+import { английский } from './i18n.js?v=23.90.24';
+import { flattenFieldValue } from './utils.js?v=23.90.24';
+import { ступени, заметкиСтупеней, ходДоверия } from './render/trust-stages.js?v=23.90.24';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.24';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.24';
+import { статусОбещания } from './hud-expand.js?v=23.90.24';
+import { полеВкл } from './deep-fields.js?v=23.90.24';
+import { естьЗаглушкаHUD } from './hud-block.js?v=23.90.24';
+import { namesLikelySame } from './names.js?v=23.90.24';
+import { датаИзТекста, дм } from './render/conception.js?v=23.90.24';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.24';
+import { праздникиГода } from './render/holidays.js?v=23.90.24';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.24';
+import { заметкаМеста } from './render/place-lore.js?v=23.90.24';
+import { заметкаПоста } from './render/almanac.js?v=23.90.24';
+import { заметкаСил } from './render/powers.js?v=23.90.24';
+import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.24';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте } from './body-cues.js?v=23.90.24';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -109,9 +110,15 @@ const ПОДСКАЗКИ = {
   economy: (т) => `Market and price news: «${т}». Tie it to someone's money, work or a passing remark where that fits; skip it if nothing in the scene touches it.`,
   comment: (т) => `An online comment, author before the colon: «${т}». Use it as that one person's opinion, credited to them — someone may read it, quote it or react to it; it is not a fact.`,
   ads: (т) => `An ad or notice in the world: «${т}». It can catch someone's eye or come up in passing.`,
+  // Игрок сменил обои чата и сказал собеседнику (render/phone-settings.js).
+  wallpaper: (т) => `The player changed the wallpaper of one of their phone chats — «${т}». The other person in that chat sees a service note about it and may react in a text — or not at all, as fits them. Do not describe it as new messages from the player.`,
   memory: (т) => `Someone remembers this now: «${т}».`,
   // Последствие накопленного (render/consequences.js): событие, к которому всё шло.
   consequence: (т) => `What has been building up now has its consequence — let it land in this reply, the way the scene allows: «${т}».`,
+  // Ружьё, чей срок прошёл (render/consequences.js): игрок хочет, чтобы оно выстрелило.
+  gunFire: (т) => `This thread's time has come and it never paid off — let it pay off now, the way the scene allows, then mark it fired in gun: «${т}».`,
+  // Игрок отметил: это уже было в сюжете.
+  gunDone: (т) => `This thread already paid off earlier in the story — do not replay it; just mark it fired in gun this turn and drop it the next: «${т}».`,
   // Праздник мира скоро (render/holiday-lore.js): игрок решил начать подготовку.
   holiday: (т) => `An event of this world is coming: ${т}. The characters can start getting ready for it.`,
   // Подготовка (render/holiday-prep.js): событие и шаги, которые игрок выбрал в окне подготовки.
@@ -130,7 +137,9 @@ export function подсказки() { const х = хранилище(); return �
 export function добавитьПодсказку(вид, текст, ключ = '', после = null) {
   const х = хранилище();
   // Детали праздника — суть и три детали, им нужно больше места, чем короткой подсказке.
-  const т = String(текст || '').trim().slice(0, вид === 'holidayDetails' ? 1200 : вид === 'holidayPrep' ? 900 : 300);
+  // «Все сразу» (ключ all|вид) — весь раздел одной подсказкой: ей тоже нужно место.
+  // Набор плашек (all|, pick|) — до пяти записей по 300 знаков.
+  const т = String(текст || '').trim().slice(0, /^(?:all|pick)\|/.test(String(ключ)) ? 1500 : вид === 'holidayDetails' ? 1200 : вид === 'holidayPrep' ? 900 : 300);
   if (!х || !т || !ПОДСКАЗКИ[вид] || х.подсказки.length >= ПРЕДЕЛ_ПОДСКАЗОК || х.подсказки.some(п => п.текст === т)) return false;
   х.подсказки.push({ id: Date.now().toString(36) + х.подсказки.length, вид, текст: т, цель: null, ...(ключ ? { ключ: String(ключ) } : {}), ...(Number.isInteger(после) && после >= 0 ? { после } : {}) });
   сохранить();
@@ -155,11 +164,15 @@ export function убратьПодсказку(id) {
   if (х.подсказки.length !== было) сохранить();
   return х.подсказки.length !== было;
 }
+// Несколько плашек одной подсказкой (index.js): «все» — модель берёт одну или
+// несколько; выбранные игроком — каждую.
+const шапкаНабора = (п) => { const к = String(п.ключ || ''); if (к.startsWith('all|')) return 'Several at once — bring in one or more of them, whichever fit the scene: '; if (к.startsWith('pick|') && String(п.текст).includes('» · «')) return 'The player picked several — bring in each of them where it fits the scene: '; return ''; };
 // Свайпы того же сообщения получают ту же подсказку; новое сообщение её снимает.
 function подсказкиХода(х, цель) {
   if (!вкл('enableHintButtons')) return '';
   // «Праздники мира» выключены — их подсказки подготовки не уходят и не копятся.
-  const живые = х.подсказки.filter(п => (п.цель === null || п.цель === цель) && !(п.вид === 'holiday' && settings.holidayGen === false && !/^(?:fair|era)\|/.test(String(п.ключ || '')))
+  // Обои: «Сказать собеседнику» выключили в глубокой настройке — заметка не уходит.
+  const живые = х.подсказки.filter(п => !(п.вид === 'wallpaper' && !полеВкл(settings, 'ui.hint.wall')) && (п.цель === null || п.цель === цель) && !(п.вид === 'holiday' && settings.holidayGen === false && !/^(?:fair|era)\|/.test(String(п.ключ || '')))
     && !(п.вид === 'holidayDetails' && settings.holidayGen === false && settings.enableEraHolidays === false));
   // Свайп сообщения, из HUD которого подсказку отправили, — ещё не её ход: ждёт.
   const ждёт = (п) => п.цель === null && Number.isInteger(п.после) && цель <= п.после;
@@ -171,7 +184,7 @@ function подсказкиХода(х, цель) {
   if (!идут.length) return '';
   return `## 🎯 ONE-TIME NUDGE — from the player, for this reply only
 Work it in softly, the way this scene allows. Never force it, never mention this note.
-- ${идут.map(п => ПОДСКАЗКИ[п.вид](п.текст)).join('\n- ')}`;
+- ${идут.map(п => шапкаНабора(п) + ПОДСКАЗКИ[п.вид](п.текст)).join('\n- ')}`;
 }
 
 /* --- Последствия: предлагаются один раз ----------------------------------------- */
@@ -295,6 +308,26 @@ function заметкаОтношений(х, снимок, чат, цель, и
     const кусок = отношения.split(/[;\n]/).find(ч => namesLikelySame((ч.split(/[:：]/)[0] || '').trim(), з.кому));
     const текст = `${з.кому}, ${имяИгрока}'s rival, gained ground with ${з.кто}: it costs ${имяИгрока} some of ${з.кто}'s warmth.`;
     if (кусок && /соперни|rival/i.test(кусок) && пораНапомнить(х, чат, цель, `соперник|${з.id}`, текст)) строки.push(текст);
+  }
+  return строки;
+}
+
+// Серия и застой (render/trust-stages.js): HUD сам видит по числам на экране,
+// что доверие растёт третий ход подряд или давно не двигается, и говорит об
+// этом модели. Тексты без числа ходов — тогда напоминание раз в три ответа.
+const СЕРИЙ_ЗА_ХОД = 2, ЗАСТОЕВ_ЗА_ХОД = 2;
+function заметкаХодаДоверия(х, снимок, чат, цель, имяИгрока) {
+  const строки = [];
+  const все = ходДоверия(снимок, цель, имяИгрока);
+  for (const з of нота('streak') ? все.filter(е => е.вид === 'серия').slice(0, СЕРИЙ_ЗА_ХОД) : []) {
+    const текст = `${з.кто}'s trust in ${з.к} has grown turn after turn — momentum: warmth comes easier now. Let it show as ease, private jokes, bolder small moves from ${з.кто}. It is not a free pass: one real misstep breaks the streak.`;
+    if (пораНапомнить(х, чат, цель, `серия|${з.кто}|${з.к}`, текст)) строки.push(текст);
+  }
+  for (const з of нота('cool') ? все.filter(е => е.вид === 'застой').slice(0, ЗАСТОЕВ_ЗА_ХОД) : []) {
+    const текст = з.v > 0
+      ? `Nothing has moved between ${з.кто} and ${з.к} for a while (trust steady at ${з.v}). Without new shared moments warmth slowly cools: a little more routine and distance, less initiative from ${з.кто}. If this reply gives them nothing new, let that trust slip by 1–3; a real moment together stops the cooling.`
+      : `${з.кто}'s grudge against ${з.к} has not been fed for a while (steady at ${з.v}). Without new reasons old anger slowly dulls — a little less sharpness; if nothing new happens, that trust may creep up by 1–2. A fresh offence brings it all back.`;
+    if (пораНапомнить(х, чат, цель, `застой|${з.кто}|${з.к}`, текст)) строки.push(текст);
   }
   return строки;
 }
@@ -847,6 +880,11 @@ export function приглашенияБезОтвета() {
   const х = хранилище();
   return х && приглашенияВкл() ? х.приглашения.filter(п => !п.ответ && п.ждёт) : [];
 }
+/** Принятые приглашения с датой — встречи, к которым можно готовиться (render/holiday-lore.js). */
+export function принятыеПриглашения() {
+  const х = хранилище();
+  return х && приглашенияВкл() ? х.приглашения.filter(п => п.ответ === 'yes' && Number.isFinite(п.дата)).map(п => ({ id: п.id, кто: п.кто, что: п.что, когда: п.когда, дата: п.дата })) : [];
+}
 export function ответитьНаПриглашение(id, ответ) {
   const х = хранилище();
   const п = х && х.приглашения.find(е => е.id === id);
@@ -882,18 +920,53 @@ export function разобратьНить(строка, год = null) {
   return { завязка, кто, статус, срок: сроки ? срок : '', дата: сроки ? датаИзТекста(срок, год) : null, вид: /^(?:main|side|short)$/i.test(вид) ? вид.toLowerCase() : '' };
 }
 export function срокиНитей() { const х = хранилище(); return х ? х.сроки.slice() : []; }
-function заметкаСроков(х, снимок, цель, сцена) {
+function заметкаСроков(х, снимок, цель, сцена, чат = null) {
   if (!вкл('enableDeadlines')) { х.сроки = []; return []; }
-  const нити = (Array.isArray(снимок?.me?.gun) ? снимок.me.gun : []).map(с => разобратьНить(с, Number.isFinite(сцена) ? new Date(сцена).getUTCFullYear() : null)).filter(н => н.завязка && Number.isFinite(н.дата) && !/fired/i.test(н.статус));
-  х.сроки = нити.map(н => ({ завязка: н.завязка, кто: н.кто, дата: н.дата, вид: н.вид }));
+  const годСцены = Number.isFinite(сцена) ? new Date(сцена).getUTCFullYear() : null;
+  // Срок — как его назвал сюжет, с якорем в первом появлении нити
+  // (render/thread-due.js): «в полночь» — день, когда нить появилась,
+  // «завтра» и «в воскресенье» — от того же дня, «на балу» — Афиша или место.
+  const момент = моментСцены(снимок);
+  let индекс = null;
+  if (Array.isArray(чат)) for (let i = Math.min(цель, чат.length) - 1; i >= 0; i--) {
+    const m = чат[i];
+    if (m && !m.is_user && /\[HUD\]|&lt;HUD|<HUD/i.test(String(m.mes || ''))) { индекс = i; break; }
+  }
+  const полночь = (ms) => { const d = new Date(ms); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
+  const нити = (Array.isArray(снимок?.me?.gun) ? снимок.me.gun : []).map(строка => {
+    const н = разобратьНить(строка, годСцены);
+    if (!н.завязка || !н.срок || /fired|выстрел|сработ|исполн|done/i.test(н.статус)) return null;
+    let с = null;
+    if (Number.isFinite(момент)) { try { с = срокНити(строка, { индекс, сцена: момент, ...(Array.isArray(чат) ? { чат } : {}) }); } catch (_) { с = null; } }
+    // День для календаря — из срока; без него — дата, как модель её написала.
+    const день = с && Number.isFinite(с.момент) ? полночь(с.точно ? с.момент - 1 : с.момент - ДЕНЬ) : н.дата;
+    return { ...н, дата: Number.isFinite(день) ? день : null, с };
+  }).filter(Boolean);
+  х.сроки = нити.filter(н => Number.isFinite(н.дата)).map(н => ({ завязка: н.завязка, кто: н.кто, дата: н.дата, вид: н.вид }));
   if (!Number.isFinite(сцена)) return [];
   const строки = [];
   for (const н of нота('due.gun') ? нити : []) {
-    if (н.дата >= сцена) continue;
-    const ключ = 'срок ' + н.завязка.slice(0, 60);
-    if (х.разовые[ключ] && х.разовые[ключ] !== цель) continue;
-    х.разовые[ключ] = цель;
-    строки.push(`The deadline of this thread passed on ${дм(н.дата)}: «${н.завязка}». Resolve it in the story: it either happened or failed, then mark it fired or drop it.`);
+    const прошло = н.с ? н.с.прошло : Number.isFinite(н.дата) && н.дата < сцена;
+    if (!прошло) continue;
+    // Ключ — люди и срок: модель переписывает завязку каждый ход.
+    // Игрок на плашке отметил «Уже случилось» — нить закрывает подсказка, без напоминания.
+    const ключНити = ключСрока(н.кто, н.с, н.срок);
+    if (отметкаПоследствия(ключНити) === 'done') continue;
+    const ключ = 'срок ' + ключНити;
+    // Два напоминания: в ход, когда срок прошёл, и ещё одно через два ответа,
+    // если модель нить так и не закрыла. Свайп того же ответа получает то же.
+    const было = х.разовые[ключ];
+    const раз = typeof было === 'number' ? { цель: было, n: 1 } : было && typeof было === 'object' ? было : null;
+    if (!раз) х.разовые[ключ] = { цель, n: 1 };
+    else if (раз.цель !== цель) {
+      const ответов = Array.isArray(чат) ? чат.slice(раз.цель, цель).filter(м => м && !м.is_user).length : 0;
+      if (раз.n >= 2 || ответов < 2) continue;
+      х.разовые[ключ] = { цель, n: раз.n + 1 };
+    }
+    const когда = н.с && н.с.вид === 'событие'
+      ? `The event this thread waited for («${н.с.событие}») is over`
+      : `The deadline of this thread passed (${н.с && н.с.подпись ? н.с.подпись : дм(н.дата)})`;
+    строки.push(`${когда}: «${н.завязка}». Resolve it in the story: it either happened or failed, then mark it fired or drop it.`);
   }
   // Обещания с прошедшим сроком: сдержали или нарушили — один раз на обещание.
   for (const с of settings.promisesList === false ? [] : Array.isArray(снимок?.me?.prm) ? снимок.me.prm : []) {
@@ -1004,6 +1077,7 @@ export function заметкиХода({ чат, снимок = null, тип = '
   const строки = заметкиКубика(чат, цель);
   if (снимок) {
     if (вкл('enableScars')) строки.push(...заметкаОтношений(х, снимок, чат, цель, игрок));
+    строки.push(...заметкаХодаДоверия(х, снимок, чат, цель, игрок));
     строки.push(...заметкаЗнаний(х, снимок, чат, цель, игрок));
     строки.push(...заметкаЗамков(х, снимок, чат, цель));
     // Ступени: потолок, который игрок ещё не открыл, замки и только что открытые ступени.
@@ -1028,7 +1102,7 @@ export function заметкиХода({ чат, снимок = null, тип = '
     { const п = заметкаМеста(снимок); if (п) строки.push(п); }
     // Силы приземлённого фэнтези (render/powers.js): мана, чары по времени, тело и сила.
     строки.push(...заметкаСил(людиСнимка(снимок, игрок), снимок.sc));
-    строки.push(...заметкаПриглашений(х, цель, сцена, игрок), ...заметкаСроков(х, снимок, цель, сцена));
+    строки.push(...заметкаПриглашений(х, цель, сцена, игрок), ...заметкаСроков(х, снимок, цель, сцена, чат));
   }
   if (строки.length) части.push(`## 📝 THIS TURN\n- ${строки.join('\n- ')}`);
   сохранить();

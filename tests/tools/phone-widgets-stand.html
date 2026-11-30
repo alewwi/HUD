@@ -1,0 +1,142 @@
+<!doctype html><html class="hud-glass-frosted hud-cq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Виджеты телефона — стенд</title>
+<style>
+/* Как в Таверне (public/style.css): без этого рамка телефона прибавляется к ширине. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 0 14px 30px; background: #17141d; color: #d6cfe2; font: 13px/1.45 system-ui, sans-serif; }
+.bar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 0; background: inherit; border-bottom: 1px solid #2e2740; margin-bottom: 14px; }
+.bar b { font-size: 14px; margin-right: 6px; }
+.bar label { display: inline-flex; align-items: center; gap: 6px; }
+.bar select, .pill { font: 600 12px/1 system-ui; color: #d6cfe2; padding: 6px 10px; border-radius: 999px; background: #221c2e; border: 1px solid #3a3150; cursor: pointer; }
+.pill.is-on { background: #8c5ad2; border-color: #8c5ad2; color: #fff; }
+.gallery { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+.case { width: var(--card-w, 300px); flex: none; }
+.case h4 { margin: 0 0 6px; font-size: 11.5px; font-weight: 600; opacity: .7; }
+h2 { margin: 22px 0 10px; font-size: 13px; opacity: .85; }
+.mes_text { width: 100%; }
+.mes_text .hud-tab-content { display: block; opacity: 1 !important; animation: none !important; }
+.hud-os-card { padding: 8px; }
+</style></head>
+<body>
+<div class="bar">
+  <b>Виджеты телефона</b>
+  <label>Тема: <select id="theme">
+    <option value="default">по умолчанию</option>
+    <option value="cyberpunk">Киберпанк</option>
+    <option value="noir">Нуар</option>
+    <option value="kawaii">Каваи (светлая)</option>
+    <option value="cottage">Коттедж (светлая)</option>
+  </select></label>
+  <label>Аппарат: <select id="device">
+    <option value="">обычный</option>
+    <option value="android">Android</option>
+    <option value="keypad">кнопочный</option>
+  </select></label>
+  <label>Набор: <select id="set">
+    <option value="all">все виджеты</option>
+    <option value="small">все малые</option>
+    <option value="large">большие (кошелёк, погода)</option>
+    <option value="default">как по умолчанию</option>
+    <option value="empty">без данных</option>
+  </select></label>
+  <button class="pill" id="lang">EN</button>
+</div>
+
+<h2>Живой телефон — зажмите плитку или виджет, тащите, «+ Виджет», «Готово»</h2>
+<div class="gallery"><div class="case" id="live" style="--card-w:300px"></div><div class="case" id="live2" style="--card-w:215px"></div></div>
+<h2>Ширины 215 · 255 · 300 · 380</h2>
+<div class="gallery" id="gallery"></div>
+
+<script type="module">
+// Стенд виджетов главного экрана (render/phone-widgets.js, phone-home-edit.js).
+// Открывать через сервер стендов: node tests/tools/serve.mjs phone-widgets-stand.html
+// ?t=<тема>, ?d=android|keypad, ?set=all|small|default|empty, ?lang=en.
+// Люди, места и треки выдуманы.
+const P = new URLSearchParams(location.search);
+const ЧАТ = [{ swipe_id: 0, extra: { hud_music: { swipe: 0, soundtrack: [], phone: { owner: 'Вера', tracks: [
+  { t: 'Огни над рекой', a: 'Северный ветер' }, { t: 'Пятый этаж', a: 'Лампы' }, { t: 'Без названия', a: 'Сонные кошки' }, { t: 'Дождь в июне', a: 'Тихий отдел' } ] } } } }];
+window.SillyTavern = { getContext: () => ({ chat: ЧАТ, chatMetadata: {}, name1: 'Ира', name2: 'Вера', characters: [] }) };
+const V = '?v=' + (await (await fetch('../../manifest.json', { cache: 'no-store' })).json()).version;
+const ссылка = (href) => { const t = document.createElement('link'); t.rel = 'stylesheet'; t.href = href; document.head.append(t); };
+ссылка('../../css/all.css' + V);
+const { settings } = await import('../../settings.js' + V);
+settings.language = 'ru';
+settings.enableMusic = true;
+const { themeVars, СВЕТЛЫЕ_ТЕМЫ } = await import('../../themes.js' + V);
+const PH = await import('../../render/phone.js' + V);
+const EN = P.get('lang') === 'en';
+let I = null;
+if (EN) { I = await import('../../i18n.js' + V); settings.language = 'en'; I.применитьЯзык('en'); }
+
+const тема = P.get('t') || 'default';
+document.getElementById('theme').value = тема;
+if (тема !== 'default') {
+  const светлая = СВЕТЛЫЕ_ТЕМЫ.includes(тема);
+  document.documentElement.classList.add('hud-theme-' + тема);
+  if (светлая) ссылка('../../css/themes/light.css' + V);
+  ссылка('../../css/themes/' + тема + '.css' + V);
+  const p = themeVars(тема) || {}, r = document.documentElement.style;
+  const rgba = (hex, a) => { const h = String(hex || '#000').replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + ((a ?? 100) / 100) + ')'; };
+  if (p.textColor) r.setProperty('--hud-text', p.textColor);
+  if (p.accentColor) r.setProperty('--hud-accent', p.accentColor);
+  if (p.cardBgStart) r.setProperty('--hud-phone-bg-user', 'linear-gradient(160deg, ' + rgba(p.cardBgStart, 92) + ', ' + rgba(p.cardBgEnd, 92) + ')');
+  if (p.accentColor) r.setProperty('--hud-phone-accent-user', p.accentColor);
+  if (p.cardBgStart) r.setProperty('--hud-bg', 'linear-gradient(135deg, ' + rgba(p.cardBgStart, p.cardBgAlpha) + ', ' + rgba(p.cardBgEnd, p.cardBgAlpha) + ')');
+  if (светлая) { document.documentElement.classList.add('hud-scheme-light'); document.body.style.background = '#e9e4ee'; document.body.style.color = '#3a2f44'; }
+}
+const аппарат = P.get('d') || '';
+document.getElementById('device').value = аппарат;
+if (аппарат) document.documentElement.dataset.hudPhone = аппарат;
+const набор = P.get('set') || 'all';
+document.getElementById('set').value = набор;
+const перейти = (к, з) => { const p = new URLSearchParams(location.search); if (з) p.set(к, з); else p.delete(к); location.search = p; };
+document.getElementById('theme').onchange = (e) => перейти('t', e.target.value === 'default' ? '' : e.target.value);
+document.getElementById('device').onchange = (e) => перейти('d', e.target.value);
+document.getElementById('set').onchange = (e) => перейти('set', e.target.value === 'all' ? '' : e.target.value);
+document.getElementById('lang').textContent = EN ? 'RU' : 'EN';
+document.getElementById('lang').onclick = () => перейти('lang', EN ? '' : 'en');
+
+settings.phoneWidgets = набор === 'default' ? null
+  : набор === 'small' ? [{ k: 'weather', s: 's' }, { k: 'health', s: 's' }, { k: 'message', s: 's' }, { k: 'note', s: 's' }, { k: 'music', s: 's' }, { k: 'next', s: 's' }, { k: 'wallet', s: 's' }]
+  : набор === 'large' ? [{ k: 'wallet', s: 'l' }, { k: 'weather', s: 'l' }, { k: 'health', s: 'w' }, { k: 'photo', s: 's' }]
+  : [{ k: 'weather', s: 'w' }, { k: 'message', s: 's' }, { k: 'health', s: 's' }, { k: 'wallet', s: 'w' }, { k: 'music', s: 'w' }, { k: 'note', s: 's' }, { k: 'next', s: 's' }];
+settings.phoneHomeOrder = набор === 'all' ? ['w:weather', 'w:message', 'calls', 'messages', 'w:health', 'contacts', 'w:wallet', 'wallet', 'w:music'] : [];
+
+const ОН = 'Вера';
+const пусто = набор === 'empty';
+const чаты = пусто ? {} : {
+  'Олег': { owner: ОН, messages: ['Олег → Вера: Ты где? Я у подъезда | 14:02 | unread', 'Олег → Вера: Позвони, как сможешь, есть новости про квартиру [PHOTO: ключи на ладони] | 14:05 | unread'] },
+  'Мама': { owner: ОН, messages: ['Вера → Мама: Буду к ужину, купить хлеб? | 09:10 | read'] },
+  'Работа': { owner: ОН, participants: 'Вера, Ира, Шеф', messages: ['Ира → все: Отчёт перенесли на пятницу | 11:40 | read'] },
+};
+const phone = пусто ? { owner: ОН } : {
+  owner: ОН,
+  notes: [{ title: 'Купить', text: 'Хлеб, молоко, батарейки для пульта, корм коту — не забыть' }, { title: 'Идеи подарка Лёве' }, { title: 'Пароль от вайфая у Иры' }],
+  health: { steps: '6 400', pulse: '74', sleep: '00:30–07:10' },
+  wallet: { balance: '18400', currency: '₽', transactions: [{ title: 'Кофейня «Сова»', amount: '-320', time: 'Сегодня, 13:40' }, { title: 'Перевод от Иры', amount: '+1500', time: 'Сегодня, 11:05' }, { title: 'Такси', amount: '-460', time: 'Вчера, 23:10' }, { title: 'Продукты', amount: '-1240', time: 'Вчера, 19:20' }, { title: 'Зарплата', amount: '+52000', time: '10.03' }] },
+  calendar: [{ date: '06.03.2031', title: 'Стоматолог на Литейном', time: '16:00' }, { date: '07.03.2031', title: 'День рождения Иры', kind: 'birthday' }, { date: '08.03.2031', title: 'Ужин у мамы', time: '19:00' }],
+};
+const scene = пусто ? {} : { 'Погода': 'мелкий дождь, +9°C, ветер с реки', 'Время': '15:10', 'Дата': 'Четверг, 06.03.2031' };
+const world = пусто ? {} : { forecast: ['Вечер | Дождь | +7°C', 'Ночь | Ясно | +3°C', 'Утро | Облачно | +5°C', 'День | Солнечно | +11°C'] };
+
+function карточка(uid) {
+  const тел = PH.buildPhoneTabsHTML(чаты, uid, true, ОН, phone, 'Четверг, 06.03.2031', '15:10', [{ 'Имя': ОН, 'Место': 'Набережная, у моста' }], { scene, world, mesId: 0 });
+  return `<div class="mes_text"><div class="hud-os-card no-swipe"><input type="checkbox" class="hud-toggle-input" checked><label class="hud-os-topbar"><div class="hud-os-topbar-left"><span class="hud-os-logo">TavernOS</span></div></label><div class="hud-os-wrapper"><div class="hud-tabs-body">${тел}</div></div></div></div>`;
+}
+const открыть = (корень) => корень.querySelector('.hud-phone-emulator').classList.add('unlocked');
+for (const [id, uid] of [['live', 'L1'], ['live2', 'L2']]) { const к = document.getElementById(id); к.innerHTML = карточка(uid); открыть(к); }
+const гал = document.getElementById('gallery');
+['215px', '255px', '300px', '380px'].forEach((w, i) => {
+  const д = document.createElement('div'); д.className = 'case'; д.style.setProperty('--card-w', w);
+  д.innerHTML = `<h4>${w}</h4>` + карточка('g' + i);
+  гал.append(д); открыть(д);
+});
+if (I) I.перевестиДерево(document.body);
+// Открытие приложений и «назад» — как events.js.
+document.addEventListener('click', (e) => {
+  const app = e.target.closest('.hud-phone-app, .hud-phone-widget');
+  const эм = e.target.closest('.hud-phone-emulator');
+  if (app && эм && app.dataset.phoneApp) { эм.querySelectorAll('.hud-phone-app-view').forEach(v => v.classList.toggle('active', v.dataset.phoneView === app.dataset.phoneApp)); return; }
+  if (e.target.closest('.hud-phone-back, .hud-phone-home-btn') && эм) эм.querySelectorAll('.hud-phone-app-view.active').forEach(v => v.classList.remove('active'));
+});
+</script>
+</body></html>

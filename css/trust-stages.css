@@ -51,12 +51,57 @@
   .hud-tst-lock:hover { opacity: 1; background: color-mix(in srgb, var(--tst-acc) 20%, transparent); }
   .hud-tst-lock.is-on:hover { background: radial-gradient(circle at 35% 30%, #fff6d8, #ebbf5e 55%, #b07c22); }
   .hud-tst-up:hover { background: color-mix(in srgb, var(--tst-acc) 22%, transparent); border-style: solid; }
-  .hud-tst-up:hover .hud-v-ico { animation: hud-tst-climb .9s ease-in-out infinite; }
+  .hud-tst-up:is(:hover, .fx-hold) .hud-v-ico { animation: hud-tst-climb .9s ease-in-out infinite; }
+  .hud-tst-up.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .hud-v-ico { animation-play-state: paused !important; }
 }
 @keyframes hud-tst-climb { 50% { transform: translate(1px, -1.5px); } }
 .hud-tst.is-locked .hud-tst-name::after { content: ' ·'; opacity: .5; }
+/* Темп доверия: три столбика — медленно, обычно, быстро. Модель хотела
+   больше, чем позволяет темп, — кнопка светится. */
+.hud-tst-pace {
+  -webkit-appearance: none; appearance: none; font: inherit; cursor: pointer; margin: 0 0 0 auto;
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 21px; height: 21px; padding: 0; border-radius: 50%; opacity: .75; color: inherit;
+  background: color-mix(in srgb, var(--tst-acc) 8%, transparent); border: 1px solid color-mix(in srgb, var(--tst-acc) 32%, transparent);
+}
+.hud-tst-pace svg { width: 13px; height: 11px; }
+.hud-tst-pace rect { fill: color-mix(in srgb, currentColor 38%, transparent); }
+.hud-tst-pace rect.on { fill: var(--tst-acc); }
+.hud-tst-pace.is-slow rect.on { fill: #8cc8f5; }
+.hud-tst-pace.is-fast rect.on { fill: #f0b45a; }
+.hud-tst-pace.is-held { opacity: 1; box-shadow: 0 0 8px -1px color-mix(in srgb, var(--tst-acc) 75%, transparent); border-style: dashed; }
+.hud-tst-pace + .hud-tst-lock { margin-left: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-tst-pace:hover { opacity: 1; background: color-mix(in srgb, var(--tst-acc) 20%, transparent); }
+}
+/* Серия роста (огонёк и число ходов) и застой (снежинка): значок перед темпом. */
+.hud-tst-flow {
+  flex: none; display: inline-flex; align-items: center; gap: 2px; height: 19px; padding: 0 6px 0 5px; margin: 0 0 0 auto;
+  border-radius: 999px; font-size: 10.5px; font-weight: 700; line-height: 1; cursor: help;
+}
+.hud-tst-flow svg { width: 10px; height: 12px; flex: none; }
+.hud-tst-flow i { font-style: normal; }
+.hud-tst-flow.is-streak { color: #f2a65a; background: color-mix(in srgb, #f2a65a 15%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, #f2a65a 40%, transparent); }
+.hud-tst-flow.is-streak svg { fill: currentColor; }
+.hud-tst-flow.is-cool { color: #8ec5ea; background: color-mix(in srgb, #8ec5ea 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, #8ec5ea 38%, transparent); padding: 0 5px; }
+.hud-tst-flow.is-cool svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.hud-tst-flow.is-grudge { color: #b9a6d6; background: color-mix(in srgb, #b9a6d6 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, #b9a6d6 36%, transparent); }
+.hud-tst-flow + :is(.hud-tst-pace, .hud-tst-lock) { margin-left: 0; }
+:root.hud-scheme-light .hud-tst-flow.is-streak { color: #b8641c; }
+:root.hud-scheme-light .hud-tst-flow.is-cool { color: #2f7bb0; }
+:root.hud-scheme-light .hud-tst-flow.is-grudge { color: #6b5592; }
+:root.hud-scheme-light .hud-tst-pace.is-slow rect.on { fill: #3d86c4; }
+:root.hud-scheme-light .hud-tst-pace.is-fast rect.on { fill: #c77a12; }
 .hud-tst.is-compact { justify-content: center; gap: 4px 5px; }
-.hud-tst.is-compact .hud-tst-lock { margin-left: 0; }
+.hud-tst.is-compact :is(.hud-tst-lock, .hud-tst-pace, .hud-tst-flow) { margin-left: 0; }
+/* Значок серии, темп и замок — одной группой справа: переносятся вместе,
+   а не по одному (замок один на новой строке выглядел оторванным). */
+.hud-tst-ctl { flex: none; display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
+.hud-tst-ctl > :is(.hud-tst-lock, .hud-tst-pace, .hud-tst-flow) { margin-left: 0; }
+.hud-tst-ctl:empty { display: none; }
+.hud-tst.is-compact .hud-tst-ctl { margin-left: 0; }
+/* Темп человека — один раз, у подписи «Доверие». */
+.hud-key > .hud-tst-pace { --tst-acc: var(--hud-accent, #c9a0ff); margin: 0 0 0 6px; width: 19px; height: 19px; vertical-align: -4px; }
 
 /* --- Полоски (прежний вид) --- */
 .hud-trustmap .hud-zone.has-stage { row-gap: 2px; }
@@ -132,3 +177,4 @@
 /* «Что о тебе думают»: вражда — штрихованная алая полоска, подпись — ступень. */
 .hud-perc.is-neg .hud-perc-trust > i > i { background: repeating-linear-gradient(-45deg, #c8414f 0 4px, #8a2431 4px 7px); }
 .hud-perc.is-neg .hud-perc-trust em { color: color-mix(in srgb, #e0606e 75%, var(--ink-hi, #fff)); }
+

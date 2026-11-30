@@ -15,10 +15,10 @@
 // Собирается только открытое окно; закрытое держит одну кнопку и значок
 // непрочитанных.
 
-import { settings } from './settings.js?v=23.90.23';
-import { телефонИгрокаВторым, телефонВОтсутствие, второйПоНастройке, владелецТелефона } from './phone-owner.js?v=23.90.23';
-import { непрочитанные } from './render/msg-feed.js?v=23.90.23';
-import { namesLikelySame } from './names.js?v=23.90.23';
+import { settings } from './settings.js?v=23.90.24';
+import { телефонИгрокаВторым, телефонВОтсутствие, второйПоНастройке, владелецТелефона } from './phone-owner.js?v=23.90.24';
+import { непрочитанные } from './render/msg-feed.js?v=23.90.24';
+import { namesLikelySame } from './names.js?v=23.90.24';
 
 // Из index.js (геттеры — значения живые): getStContextSafe, saveSettings,
 // readCardUiState, applyCardUiState, собратьКарточкуПанели,
@@ -75,7 +75,7 @@ export function включить() {
   const ист = ctx && ctx.eventSource, типы = ctx && (ctx.event_types || ctx.eventTypes);
   if (ист && типы) {
     const на = (имя, f) => { if (типы[имя]) { ист.on(типы[имя], f); подписки.push([типы[имя], f]); } };
-    на('CHAT_CHANGED', () => { показан = null; ключ = ''; прошлыйВид = null; выбран = 0; прочитано.clear(); if (открыто()) закрыть(); заметить(null, true); });
+    на('CHAT_CHANGED', () => { показан = null; ключ = ''; прошлыйВид = null; выбран = 0; if (открыто()) закрыть(); заметить(null, true); });
     ['MESSAGE_RECEIVED', 'MESSAGE_SWIPED', 'MESSAGE_UPDATED', 'MESSAGE_EDITED', 'MESSAGE_DELETED', 'CHARACTER_MESSAGE_RENDERED', 'GENERATION_ENDED']
       .forEach(имя => на(имя, () => заметить()));
   }
@@ -91,7 +91,7 @@ export function включить() {
 export function выключить() {
   if (!включена) return;
   включена = false;
-  [таймер, таймерЗначка, таймерУхода, ...таймерыРазвода].forEach(clearTimeout);
+  [таймер, таймерЗначка, таймерУхода, таймерПоля, ...таймерыРазвода].forEach(clearTimeout);
   таймерыРазвода.length = 0;
   const ctx = основа.getStContextSafe();
   const ист = ctx && ctx.eventSource;
@@ -102,7 +102,6 @@ export function выключить() {
   window.visualViewport?.removeEventListener('scroll', подогнатьОкно);
   document.removeEventListener('keydown', поEsc, true);
   document.removeEventListener('click', отметитьПрочтение, true);
-  прочитано.clear();
   document.documentElement.classList.remove('hud-pf-open');
   [кнопка, окно].forEach(у => у && у.remove());
   кнопка = значок = окно = обёртка = владельцы = пусто = null;
@@ -123,7 +122,15 @@ function показатьКнопку() {
 // Настройки синхронизируются между устройствами, поэтому место у узкого
 // экрана (телефон, ≤600px) и широкого своё: кнопку, отведённую на ПК влево
 // вниз, телефон не получает. Старое место {x, y} годится для обоих.
-const видЭкрана = () => (window.innerWidth <= 600 ? 'narrow' : 'wide');
+// Телефон, повёрнутый боком, шире 600px, но остаётся телефоном: сенсорный
+// экран, меньшая сторона которого не больше 600px, — тоже узкий.
+const видЭкрана = () => {
+  const ш = window.innerWidth, в = window.innerHeight;
+  if (ш <= 600) return 'narrow';
+  let палец = false;
+  try { палец = !!window.matchMedia && window.matchMedia('(pointer: coarse)').matches; } catch (_) { палец = false; }
+  return палец && Math.min(ш, в) <= 600 ? 'narrow' : 'wide';
+};
 function запомненноеМесто() {
   const п = settings.phoneFloatPos;
   if (!п || typeof п !== 'object') return null;
@@ -214,12 +221,9 @@ function значокПозже() {
   clearTimeout(таймерЗначка);
   таймерЗначка = setTimeout(обновитьЗначок, 700);
 }
-// Прочитанное. Телефон снимает непрочитанное только в разметке (events.js,
-// markChatRead), в HUD оно так и остаётся «Unread». Значок помнит, сколько
-// строк было в чате, когда его открыли: пришло новое — снова считается.
-// Ключ — ход, телефон (1 — основной, 2 — второй) и имя чата (data-chat-key).
-const прочитано = new Map();
-const ключПрочтения = (id, тел, чат) => `${id}|${тел}|${чат}`;
+// Прочитанное — общее с телефоном в ленте (phone-read.js): открытый чат
+// запомнен в метаданных чата, и значок считает его так же, как иконка
+// «Сообщения», после пересборки окна и в следующих ходах.
 // Чужое имя «empty»/«none» — не владелец.
 const владелецИли = (имя, запас) => { const в = String(имя || '').trim(); return в && !/^(empty|none)$/i.test(в) ? в : запас; };
 
@@ -229,17 +233,16 @@ function обновитьЗначок() {
   try {
     const id = основа.последнийСHud();
     const данные = id == null ? null : основа.разборНомера(id);
-    const сосчитать = (чаты, телефон, тел) => {
+    const сосчитать = (чаты, телефон) => {
       const хозяин = String((телефон && телефон.owner) || '').trim();
-      for (const [имя, ч] of Object.entries(чаты || {})) {
+      for (const ч of Object.values(чаты || {})) {
         const строки = Array.isArray(ч && ч.messages) ? ч.messages : [];
-        if ((прочитано.get(ключПрочтения(id, тел, имя)) ?? -1) >= строки.length) continue;
         n += непрочитанные(строки, владелецИли(ч && ч.owner, хозяин)).length;
       }
     };
     if (данные && settings.phoneAppMessages !== false) {
-      сосчитать(данные.chatsMap, данные.phone, 1);
-      if (второйВиден(данные)) сосчитать(данные.phone2.chatsMap, данные.phone2.phone, 2);
+      сосчитать(данные.chatsMap, данные.phone);
+      if (второйВиден(данные)) сосчитать(данные.phone2.chatsMap, данные.phone2.phone);
     }
   } catch (_) { n = 0; }
   значок.hidden = n <= 0;
@@ -265,28 +268,11 @@ function второйВиден(данные) {
   return !(чар && (данные.characters || []).some(c => c && c['Имя'] && namesLikelySame(String(c['Имя']), чар)));
 }
 
-// Открыли чат в телефоне этого хода (в окне или в карточке ленты) — его
-// непрочитанные значок больше не считает.
+// Открыли чат в телефоне (в окне или в карточке ленты) — прочтение
+// запомнил events.js, значок пересчитываем.
 function отметитьПрочтение(e) {
   const цель = e.target && e.target.closest && e.target.closest('.hud-phone-chat-row, .hud-phone-notif[data-chat-target], .hud-phone-lock-notice[data-chat-target]');
-  if (!цель) return;
-  setTimeout(() => {
-    try {
-      const корень = цель.closest('.mes, .hud-side-mes');
-      const id = основа.последнийСHud();
-      if (!корень || id == null || Number(корень.getAttribute('mesid')) !== id) return;
-      const вкладка = цель.closest('.hud-tab-content');
-      const тело = вкладка && вкладка.querySelector('.hud-phone-subbody.active[data-chat-key]');
-      if (!тело) return;
-      const тел = /^content-phone2-/.test(вкладка.id) ? 2 : 1;
-      const данные = основа.разборНомера(id);
-      const чаты = тел === 2 ? данные && данные.phone2 && данные.phone2.chatsMap : данные && данные.chatsMap;
-      const ч = чаты && чаты[тело.dataset.chatKey];
-      if (!ч) return;
-      прочитано.set(ключПрочтения(id, тел, тело.dataset.chatKey), Array.isArray(ч.messages) ? ч.messages.length : 0);
-      значокПозже();
-    } catch (_) { /* значок — не повод ломать нажатие */ }
-  }, 0);
+  if (цель) значокПозже();
 }
 
 // --- Окно ----------------------------------------------------------------------------
@@ -348,7 +334,15 @@ function подогнатьОкно() {
   if (!вв || (вв.scale && Math.abs(вв.scale - 1) > 0.05)) { окно.style.removeProperty('--hud-pf-h'); окно.style.removeProperty('--hud-pf-top'); return; }
   окно.style.setProperty('--hud-pf-h', Math.round(вв.height) + 'px');
   окно.style.setProperty('--hud-pf-top', Math.round(вв.offsetTop || 0) + 'px');
+  // Клавиатура поднялась, а поле ввода в окне — не даём ему остаться под ней:
+  // аппарат ниже 380px не сжимается, и на совсем низком экране окно листается.
+  const поле = document.activeElement;
+  if (поле && окно.contains(поле) && поле.matches && поле.matches('textarea, input')) {
+    clearTimeout(таймерПоля);
+    таймерПоля = setTimeout(() => { try { поле.scrollIntoView({ block: 'nearest' }); } catch (_) { /* старый браузер */ } }, 80);
+  }
 }
+let таймерПоля = 0;
 
 export function переключить() { открыто() ? закрыть() : открыть(); }
 

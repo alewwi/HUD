@@ -16,30 +16,30 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.90.23';
-import { settings } from '../settings.js?v=23.90.23';
-import { т } from '../i18n.js?v=23.90.23';
-import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.90.23';
-import { связьПраздников, сохранитьПодготовку, ответитьНаПодготовку, подготовка, подготовкаСписком } from './holiday-lore.js?v=23.90.23';
-import { отправить, текстОтвета, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, ЛОР_СИМВОЛОВ, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.90.23';
-import { историяДляПраздника } from './holiday-day.js?v=23.90.23';
-import { добавитьПодсказку } from '../turn-notes.js?v=23.90.23';
+import { escapeHtml } from '../utils.js?v=23.90.24';
+import { settings } from '../settings.js?v=23.90.24';
+import { т } from '../i18n.js?v=23.90.24';
+import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.90.24';
+import { связьПраздников, сохранитьПодготовку, ответитьНаПодготовку, подготовка, подготовкаСписком } from './holiday-lore.js?v=23.90.24';
+import { отправить, текстОтвета, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, ЛОР_СИМВОЛОВ, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.90.24';
+import { историяДляПраздника } from './holiday-day.js?v=23.90.24';
+import { добавитьПодсказку } from '../turn-notes.js?v=23.90.24';
 
 function контекст() { try { return globalThis.SillyTavern?.getContext?.() || null; } catch (_) { return null; } }
 function сохранитьНастройки() { try { связьПраздников().сохранить?.(); } catch (_) { /* не критично */ } }
 const источник = (ключ) => settings[ключ] !== false;
 
 /** Промпт: 2–4 шага подготовки одним JSON. было — прошлые шаги (при «Заново»). */
-export function промптПодготовки({ имя = '', о = '', когда = '', через = 0, ярмарка = false, карточка = '', персона = '', лор = '', история = '', эпоха = '', язык = 'Russian', было = [] } = {}) {
+export function промптПодготовки({ имя = '', о = '', когда = '', через = 0, ярмарка = false, встреча = false, кто = '', карточка = '', персона = '', лор = '', история = '', эпоха = '', язык = 'Russian', было = [] } = {}) {
   const блоки = [];
   if (карточка) блоки.push(`<character_card>\n${карточка}\n</character_card>`);
   if (персона) блоки.push(`<player_persona>\n${персона}\n</player_persona>`);
   if (лор) блоки.push(`<lorebook>\n${лор}\n</lorebook>`);
   if (история) блоки.push(`<recent_story>\n${история}\n</recent_story>`);
-  const что = ярмарка ? `A fair${имя ? ` «${имя}»` : ''}` : `The holiday «${имя}»`;
+  const что = встреча ? `A meeting with ${кто || 'someone'} — «${имя}» —` : ярмарка ? `A fair${имя ? ` «${имя}»` : ''}` : `The holiday «${имя}»`;
   const user = `${блоки.length ? блоки.join('\n\n') + '\n\n' : ''}${что} comes in ${через} ${через === 1 ? 'day' : 'days'}${когда ? ` (${когда})` : ''}.${о ? ` What is known: ${о}` : ''}${эпоха ? `\n${эпоха}` : ''}
 
-The player's character wants to get ready for it. Suggest 2 to 4 concrete preparation steps they could take before that day — ${ярмарка ? 'what to bring to sell, what to look for, coin to set aside, whom to find there' : 'what to make, cook, sew, buy or gather, whom to invite or ask, what to rehearse'}.
+The player's character wants to get ready for it. Suggest 2 to 4 concrete preparation steps they could take before that day — ${встреча ? 'a plan for it: what to wear, a small gift or flowers, where exactly to go and how to get there, something to ask or tell them, what to book or arrange; the steps are the player\'s side only, never what the other person does or feels' : ярмарка ? 'what to bring to sell, what to look for, coin to set aside, whom to find there' : 'what to make, cook, sew, buy or gather, whom to invite or ask, what to rehearse'}.
 - Fit the world, its era, technology and magic, and the character's situation${блоки.length ? ' from the materials' : ''}.
 - Each step is one short sentence starting with a verb. Things to do, not outcomes: never decide what the character feels or how it goes.${было.length ? `\n- Earlier you suggested: ${было.join('; ')}. Now give different steps.` : ''}
 - Write the steps in ${язык}.
@@ -171,7 +171,7 @@ export async function открытьПодготовку(данные = {}) {
         лор = записи.map(к => `## ${к.name}\n${к.entries.join('\n\n')}`).join('\n\n').slice(0, ЛОР_СИМВОЛОВ);
       }
       const { system, user } = промптПодготовки({
-        имя: данные.модели || данные.имя, о: данные.о, когда: данные.когда, через: данные.через, ярмарка: данные.ярмарка,
+        имя: данные.модели || данные.имя, о: данные.о, когда: данные.когда, через: данные.через, ярмарка: данные.ярмарка, встреча: !!данные.встреча, кто: данные.кто || '',
         карточка: карта ? `${карта.name}\n${карта.text}` : '', персона, лор, история, эпоха: эпохаПраздников(), язык: языкПраздников(), было,
       });
       статус.textContent = т('Модель думает…');

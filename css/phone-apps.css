@@ -1,14 +1,14 @@
 /* TavernOS HUD — «Контакты», «Поиск», «Карты» в облике настоящих приложений
    (render/phone-apps.js). Поверхности смешиваются из currentColor: на тёмном
    экране они светлее фона, на светлом — темнее, без отдельных правил. Карта —
-   своя палитра, светлая только под :root.hud-scheme-light. Наведение — только
+   своя палитра, светлая только под :root.hud-scheme-light:not(.hud-phone-dark). Наведение — только
    мышью; на телефоне всё работает касанием (:focus у мест на карте).
    Классы: .hud-pa-* общие, .hud-pc-* контакты, .hud-ps-* поиск, .hud-pm-* карты. */
 
 /* Непрозрачная поверхность экрана — под листом карты и обводками значков.
    --hud-phone-solid задаёт тёмную подложку экрана; на светлой схеме — светлая. */
 .hud-phone-emulator { --pa-surf: color-mix(in srgb, currentColor 4%, var(--hud-phone-solid, #0b0c12)); }
-:root.hud-scheme-light .hud-phone-emulator { --pa-surf: color-mix(in srgb, var(--hud-phone-accent, #de859f) 5%, #fff); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-emulator { --pa-surf: color-mix(in srgb, var(--hud-phone-accent, #de859f) 5%, #fff); }
 
 .hud-pa-ico {
   width: 16px; height: 16px; flex: none; display: block;
@@ -110,7 +110,7 @@
   background-color: color-mix(in srgb, var(--hud-phone-accent) 16%, var(--pa-surf, #0b0c12));
   box-shadow: 0 12px 22px -10px rgba(0,0,0,.6), 0 0 0 1px color-mix(in srgb, var(--hud-phone-accent) 45%, transparent);
 }
-:root.hud-scheme-light :is(.hud-pc-row, .hud-ps-row).fx-tap { box-shadow: 0 10px 20px -10px rgba(0,0,0,.3), 0 0 0 1px color-mix(in srgb, var(--hud-phone-accent) 45%, transparent); }
+:root.hud-scheme-light:not(.hud-phone-dark) :is(.hud-pc-row, .hud-ps-row).fx-tap { box-shadow: 0 10px 20px -10px rgba(0,0,0,.3), 0 0 0 1px color-mix(in srgb, var(--hud-phone-accent) 45%, transparent); }
 :is(.hud-pc-row, .hud-ps-row).fx-tap::before, :is(.hud-pc-row, .hud-ps-row).fx-tap + :is(.hud-pc-row, .hud-ps-row)::before { opacity: 0; }
 .hud-pc-row.fx-tap .hud-pc-sub { -webkit-line-clamp: unset; opacity: .8; }
 .hud-pc-row.fx-tap .hud-pc-ava { box-shadow: 0 0 0 2px var(--hud-phone-accent), 0 4px 10px rgba(0,0,0,.3); }
@@ -198,7 +198,7 @@
   --mp-water: #1a3550; --mp-bank: #23415f; --mp-ave: #6a5a3c; --mp-ave-case: #2a2620;
   --mp-me: #4d94ff; --mp-route: #4d94ff; --mp-sheet: var(--pa-surf, #0b0c12);
 }
-:root.hud-scheme-light .hud-pm {
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pm {
   --mp-road: #ffffff; --mp-block: #e6e8ec; --mp-park: #cde9cf; --mp-tree: #b4dcb8;
   --mp-water: #a9d3f5; --mp-bank: #c4e1f8; --mp-ave: #fbd98e; --mp-ave-case: #e5c06a;
   --mp-me: #2f7cf6; --mp-route: #2f7cf6;
@@ -235,7 +235,10 @@
 .hud-pm-drop text { fill: #fff; font: 700 9px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
 .hud-pm-pin.is-here .hud-pm-drop path { stroke: var(--mp-me); stroke-width: 2.2; }
 .hud-pm-beam { fill: color-mix(in srgb, var(--mp-me) 22%, transparent); }
-.hud-pm-pulse { fill: color-mix(in srgb, var(--mp-me) 30%, transparent); transform-box: fill-box; transform-origin: center; animation: hud-pm-pulse 2.4s ease-out infinite; animation-play-state: running !important; }
+.hud-pm-pulse { fill: color-mix(in srgb, var(--mp-me) 30%, transparent); transform-box: fill-box; transform-origin: center; animation: hud-pm-pulse 2.4s ease-out infinite; animation-play-state: paused; }
+/* «Я здесь» пульсирует под курсором или по касанию карты (fx-run, render/phone-extra.js), в покое стоит. */
+.hud-pm-canvas.fx-run .hud-pm-pulse { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { .hud-pm-canvas:hover .hud-pm-pulse { animation-play-state: running; } }
 .hud-pm-dot { fill: var(--mp-me); stroke: #fff; stroke-width: 2.4; }
 @keyframes hud-pm-pulse { from { transform: scale(.5); opacity: .95; } to { transform: scale(1.7); opacity: 0; } }
 
@@ -246,7 +249,7 @@
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   box-shadow: 0 4px 14px rgba(0,0,0,.28), inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent);
 }
-.hud-pm-find > .hud-pa-ico:last-child { color: var(--hud-phone-accent); opacity: 1; }
+.hud-pm-find > .hud-pa-ico:last-child { color: var(--hud-phone-accent-text); opacity: 1; }
 .hud-pm-ctl { position: absolute; z-index: 2; right: 10px; left: auto; top: auto; bottom: 28px; width: auto; height: auto; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .hud-pm-ctl > label {
   position: relative; box-sizing: border-box; flex: none; margin: 0; padding: 0; min-width: 0; max-width: none; line-height: 0; cursor: pointer;
@@ -264,7 +267,7 @@
   box-shadow: 0 -6px 18px rgba(0,0,0,.25), inset 0 0 0 1px color-mix(in srgb, currentColor 8%, transparent);
   display: flex; flex-direction: column; gap: 8px;
 }
-:root.hud-scheme-light .hud-pm-sheet { box-shadow: 0 -6px 16px rgba(0,0,0,.08), inset 0 0 0 1px color-mix(in srgb, currentColor 8%, transparent); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pm-sheet { box-shadow: 0 -6px 16px rgba(0,0,0,.08), inset 0 0 0 1px color-mix(in srgb, currentColor 8%, transparent); }
 .hud-pm-grip { align-self: center; width: 34px; height: 4px; border-radius: 99px; background: color-mix(in srgb, currentColor 25%, transparent); margin-bottom: 2px; }
 .hud-pm-here {
   display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 13px;
@@ -304,7 +307,7 @@
   background: var(--mp-sheet); box-shadow: inset 0 0 0 1.5px var(--pc0);
 }
 :root:not(.hud-scheme-light) .hud-pm-badge > span { color: #fff; }
-:root.hud-scheme-light .hud-pm-badge > span { color: #222; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pm-badge > span { color: #222; }
 
 /* Выбранное место: булавка подпрыгивает, путь прорисовывается. Касание даёт
    фокус строке, мышь — наведение; правила на двенадцать мест (больше
@@ -361,7 +364,7 @@ html:not(.hud-phone-noglow) .hud-phone-emulator .hud-pm-canvas {
    голоса ▲▼ и сердце — radio/checkbox .hud-rf-in: отмеченная показывает
    число на единицу больше (меньше). Без скриптов. */
 .hud-rf { --rm-acc: var(--hud-phone-accent, #de859f); --rf-live: #3ccf7a; container: hud-rf / inline-size; display: flex; flex-direction: column; gap: 10px; padding: 2px 0 6px; }
-:root.hud-scheme-light .hud-rf { --rf-live: #1f9d55; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-rf { --rf-live: #1f9d55; }
 .hud-rf .hud-g-ico { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .hud-rf-ico { width: 15px; height: 15px; flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .hud-rf-in, .hud-rumors-in { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; margin: 0; }
@@ -381,7 +384,10 @@ html:not(.hud-phone-noglow) .hud-phone-emulator .hud-pm-canvas {
   flex: none; display: flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 99px;
   font-size: 10px; font-weight: 700; line-height: 1.2; color: var(--rf-live); background: color-mix(in srgb, var(--rf-live) 15%, transparent);
 }
-.hud-rf-live > span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 30%, transparent); animation: hud-rf-blink 2.2s ease-in-out infinite; animation-play-state: running !important; }
+.hud-rf-live > span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 30%, transparent); animation: hud-rf-blink 2.2s ease-in-out infinite; animation-play-state: paused; }
+/* Точка «в эфире» мигает под курсором или по касанию шапки (fx-run), в покое стоит. */
+.hud-rf-top.fx-run .hud-rf-live > span { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { .hud-rf-top:hover .hud-rf-live > span { animation-play-state: running; } }
 @keyframes hud-rf-blink { 50% { opacity: .35; } }
 
 /* Вкладки — как в соцсети: подпись и полоска снизу. */
@@ -640,3 +646,606 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 @container hud-pm (max-width: 190px) { .hud-pm-go { width: 24px; height: 24px; } .hud-pm-chips { top: 38px; right: 36px; } .hud-pm-chip { height: 20px; padding: 0 7px; font-size: 9.5px; } }
 @media (prefers-reduced-motion: reduce) { .hud-rf-rp:has(:checked) .hud-rf-ico { animation: none; } }
 [data-hud-phone="keypad"] .hud-pm-chips { display: none; }
+
+/* ================= Звонки, Погода, Здоровье, Галерея, Заметки ================= */
+/* render/phone-extra.js. Тот же язык, что у контактов: группы на поверхности из
+   currentColor (тёмные на тёмном экране, светлые на светлом), акцент — телефона.
+   Свои цвета — только там, где они есть у настоящего телефона: красный
+   пропущенный, небо погоды, разделы «Здоровья». Рисунки неподвижны: анимации
+   HUD часто стоят на паузе, а первый кадр рисунка — пустой.
+   Классы: .hud-pcl-* звонки, .hud-pwx-* погода, .hud-phl-* здоровье,
+   .hud-pgl-* галерея, .hud-pnt-* заметки. */
+
+:is(.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list) {
+  border-radius: 16px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 6%, transparent);
+}
+
+/* ================================ Звонки ================================ */
+.hud-pcl { container: hud-pcl / inline-size; display: flex; flex-direction: column; gap: 10px; padding-top: 2px; --pcl-miss: #ff5b61; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pcl { --pcl-miss: #d3343c; }
+.hud-pcl-in { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* Сегменты с ползунком: он едет под отмеченную вкладку. */
+.hud-pcl-seg {
+  --i: 0; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 2px; border-radius: 10px; background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.hud-pcl-seg::before {
+  content: ''; position: absolute; top: 2px; bottom: 2px; left: calc(2px + var(--i) * (100% - 4px) / 4); width: calc((100% - 4px) / 4);
+  border-radius: 8px; background: color-mix(in srgb, currentColor 15%, var(--pa-surf, #0b0c12));
+  box-shadow: 0 1px 4px rgba(0,0,0,.35), inset 0 0 0 .5px color-mix(in srgb, currentColor 14%, transparent);
+  transition: left .3s cubic-bezier(.3,.8,.3,1);
+}
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pcl-seg::before { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.16); }
+.hud-pcl-in.is-miss:checked ~ .hud-pcl-seg { --i: 1; }
+.hud-pcl-in.is-out:checked ~ .hud-pcl-seg { --i: 2; }
+.hud-pcl-in.is-in:checked ~ .hud-pcl-seg { --i: 3; }
+.hud-pcl-seg label {
+  position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 3px; min-width: 0; height: 26px; padding: 0 3px;
+  border-radius: 8px; font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; opacity: .62;
+  transition: opacity .2s ease; -webkit-tap-highlight-color: transparent;
+}
+.hud-pcl-in.is-all:checked ~ .hud-pcl-seg .t-all, .hud-pcl-in.is-miss:checked ~ .hud-pcl-seg .t-miss,
+.hud-pcl-in.is-out:checked ~ .hud-pcl-seg .t-out, .hud-pcl-in.is-in:checked ~ .hud-pcl-seg .t-in { opacity: 1; }
+.hud-pcl-in:focus-visible ~ .hud-pcl-seg { outline: 2px solid color-mix(in srgb, var(--hud-phone-accent) 70%, transparent); outline-offset: 1px; }
+.hud-pcl-sg-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hud-pcl-sg-i { display: none; line-height: 0; }
+.hud-pcl-sg-i .hud-call-svg { width: 14px; height: 14px; }
+.hud-pcl-seg .t-miss .hud-pcl-sg-i { color: var(--pcl-miss); }
+.hud-pcl-seg label > i {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 15px; height: 15px; padding: 0 4px; box-sizing: border-box;
+  border-radius: 99px; font-style: normal; font-size: 9.5px; font-weight: 700; color: #fff; background: var(--pcl-miss);
+}
+@container hud-pcl (max-width: 240px) {
+  .hud-pcl-seg label:not(.t-all) .hud-pcl-sg-t { display: none; }
+  .hud-pcl-sg-i { display: inline-flex; }
+}
+
+.hud-pcl-list { display: flex; flex-direction: column; gap: 10px; }
+.hud-pcl-dh { margin: 0 4px 5px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .5; }
+.hud-pcl-call { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 7px 10px 7px 8px; }
+.hud-pcl-call + .hud-pcl-call::before { content: ''; position: absolute; top: 0; left: 49px; right: 0; height: 1px; background: color-mix(in srgb, currentColor 9%, transparent); }
+.hud-pcl-ava {
+  width: 32px; height: 32px; flex: none; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; color: #fff; font-size: 13px; font-weight: 700; line-height: 1;
+  background-size: cover; background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 2px 6px rgba(0,0,0,.22); text-shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+.hud-pcl-ava.has-img { color: transparent; text-shadow: none; }
+.hud-pcl-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.hud-pcl-txt > b { font-size: 12.5px; font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-pcl-txt > b em { font-style: normal; font-weight: 500; opacity: .7; }
+.hud-pcl-call.kind-miss .hud-pcl-txt > b { color: var(--pcl-miss); }
+.hud-pcl-txt > small { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 10.5px; line-height: 1.3; opacity: .6; }
+.hud-pcl-txt > small > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-pcl-dir { flex: none; display: inline-flex; line-height: 0; }
+.hud-pcl-dir .hud-call-svg { width: 12px; height: 12px; }
+.hud-pcl-call.kind-miss .hud-pcl-dir { color: var(--pcl-miss); }
+.hud-pcl-txt > .hud-fake-name { margin: 2px 0 0; font-size: 10.5px; }
+.hud-pcl-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 1px; font-size: 10.5px; line-height: 1.3; opacity: .5; overflow-wrap: anywhere; }
+.hud-pcl-side { display: flex; align-items: center; gap: 6px; }
+.hud-pcl-side time { font-size: 11px; opacity: .55; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud-pcl-i { display: inline-flex; line-height: 0; color: var(--hud-phone-accent-text); }
+.hud-pcl-i .hud-pa-ico { width: 17px; height: 17px; stroke-width: 1.6; }
+@container hud-pcl (max-width: 200px) {
+  .hud-pcl-i { display: none; }
+  .hud-pcl-call { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 7px; padding-left: 7px; padding-right: 8px; }
+  .hud-pcl-call + .hud-pcl-call::before { left: 42px; }
+  .hud-pcl-ava { width: 28px; height: 28px; font-size: 12px; }
+}
+/* Фильтр: прячем чужие строки и дни, где нужного вида нет. */
+.hud-pcl-in.is-miss:checked ~ .hud-pcl-list :is(.hud-pcl-call:not(.kind-miss), .hud-pcl-day:not(.has-miss)),
+.hud-pcl-in.is-out:checked ~ .hud-pcl-list :is(.hud-pcl-call:not(.kind-out), .hud-pcl-day:not(.has-out)),
+.hud-pcl-in.is-in:checked ~ .hud-pcl-list :is(.hud-pcl-call:not(.kind-in), .hud-pcl-day:not(.has-in)) { display: none; }
+.hud-pcl-none { display: none; text-align: center; font-size: 11.5px; opacity: .55; padding: 18px 0; }
+.hud-pcl.none-miss > .hud-pcl-in.is-miss:checked ~ .hud-pcl-list .hud-pcl-none,
+.hud-pcl.none-out > .hud-pcl-in.is-out:checked ~ .hud-pcl-list .hud-pcl-none,
+.hud-pcl.none-in > .hud-pcl-in.is-in:checked ~ .hud-pcl-list .hud-pcl-none { display: block; }
+
+/* ================================ Погода ================================ */
+.hud-pwx { container: hud-pwx / inline-size; display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
+.hud-pwx .hud-fc-ico > * { animation: none !important; }
+/* Небо: свой цвет у каждой погоды, ночью — тёмное. Текст на нём белый всегда. */
+.hud-pwx-hero {
+  --s1: #285c9c; --s2: #4a8fd2; --sun: transparent;
+  position: relative; isolation: isolate; overflow: hidden; padding: 14px 12px 13px; border-radius: 20px;
+  text-align: center; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.28);
+  background: radial-gradient(90% 70% at 85% 0%, var(--sun), transparent 70%), linear-gradient(180deg, var(--s1), var(--s2));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 10px 24px -14px rgba(0,0,0,.6);
+}
+.hud-pwx-hero.sky-clear { --s1: #1f5ea8; --s2: #4c97dc; --sun: rgba(255,214,120,.55); }
+.hud-pwx-hero.sky-partly { --s1: #2f5f92; --s2: #6a94bf; --sun: rgba(255,214,120,.32); }
+.hud-pwx-hero.sky-wind { --s1: #2c5f78; --s2: #5a8fa3; }
+.hud-pwx-hero:is(.sky-cloudy, .sky-overcast) { --s1: #46525f; --s2: #6c7887; }
+.hud-pwx-hero:is(.sky-rain, .sky-drizzle, .sky-shower) { --s1: #2e3f52; --s2: #536a80; }
+.hud-pwx-hero.sky-storm { --s1: #251e3a; --s2: #4a3e68; }
+.hud-pwx-hero.sky-snow { --s1: #3d5a78; --s2: #7590ab; }
+.hud-pwx-hero.sky-fog { --s1: #4c545e; --s2: #747c86; }
+.hud-pwx-hero.is-night { --s1: #070d22; --s2: #1b2a52; --sun: rgba(220,226,255,.14); }
+.hud-pwx-hero.is-night:is(.sky-cloudy, .sky-overcast, .sky-fog) { --s1: #12161f; --s2: #2c3441; --sun: transparent; }
+.hud-pwx-hero.is-night:is(.sky-rain, .sky-drizzle, .sky-shower, .sky-storm) { --s1: #0c1119; --s2: #24304a; --sun: transparent; }
+.hud-pwx-hero.is-night.sky-snow { --s1: #141c2c; --s2: #33445e; --sun: transparent; }
+.hud-pwx-sky { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+/* Живое небо (render/phone-extra.js, небо). Каждый цикл с первого кадра — готовый
+   рисунок: на паузе небо замирает, а не пустеет. Движение — только transform и opacity. */
+.hud-pwx-sky * { transform-box: fill-box; }
+.hud-pwx-sky .st { fill: #fff; animation: hud-pwx-twinkle 3.2s ease-in-out infinite; }
+.hud-pwx-sky .st.t1 { animation-delay: -.8s; animation-duration: 4.1s; }
+.hud-pwx-sky .st.t2 { animation-delay: -1.9s; animation-duration: 2.7s; }
+.hud-pwx-sky .st.t3 { animation-delay: -2.6s; animation-duration: 3.7s; }
+@keyframes hud-pwx-twinkle { 0%, 100% { transform: scale(1); } 50% { transform: scale(.45); } }
+.hud-pwx-sky .mn-halo { fill: #e9ecff; opacity: .1; transform-origin: center; animation: hud-pwx-glow 6s ease-in-out infinite; }
+.hud-pwx-sky .mn-disc { fill: #f2f0de; }
+.hud-pwx-sky .mn-cr { fill: #cfcbb4; opacity: .55; }
+.hud-pwx-sky .sun-halo { fill: #ffe39a; opacity: .22; transform-origin: center; animation: hud-pwx-glow 5s ease-in-out infinite; }
+.hud-pwx-sky .sun-disc { fill: #ffe8a8; }
+.hud-pwx-sky .sun-rays { fill: none; stroke: #ffe8a8; stroke-width: 2; stroke-linecap: round; opacity: .55; transform-origin: center; animation: hud-pwx-spin 40s linear infinite; }
+@keyframes hud-pwx-glow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes hud-pwx-spin { to { transform: rotate(360deg); } }
+.hud-pwx-sky .cl { fill: #fff; opacity: .1; }
+.hud-pwx-sky .cl2 { opacity: .14; }
+.hud-pwx-hero:is(.sky-overcast, .sky-storm, .sky-rain, .sky-shower) .hud-pwx-sky .cl2 { fill: #0d1420; opacity: .22; }
+.hud-pwx-sky .cl-far { animation: hud-pwx-drift 46s ease-in-out infinite alternate; }
+.hud-pwx-sky .cl-near { animation: hud-pwx-drift 30s ease-in-out infinite alternate-reverse; }
+@keyframes hud-pwx-drift { to { transform: translateX(14px); } }
+.hud-pwx-sky .rn { fill: none; stroke: #d6e6ff; stroke-width: .8; stroke-linecap: round; opacity: .36; animation: hud-pwx-fall .9s linear infinite; }
+.hud-pwx-sky .rn.is-light { opacity: .26; animation-duration: 1.6s; }
+.hud-pwx-sky .sn { fill: #fff; opacity: .5; animation: hud-pwx-fall 9s linear infinite; }
+@keyframes hud-pwx-fall { from { transform: translateY(0); } to { transform: translateY(50%); } }
+.hud-pwx-sky .bolt { fill: #fff6c8; opacity: 0; animation: hud-pwx-bolt 6s linear infinite; }
+@keyframes hud-pwx-bolt { 0%, 88%, 92%, 95%, 100% { opacity: 0; } 89%, 93% { opacity: .95; } }
+.hud-pwx-hero.sky-storm::after { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff; opacity: 0; pointer-events: none; animation: hud-pwx-flash 6s linear infinite; }
+@keyframes hud-pwx-flash { 0%, 88%, 91%, 100% { opacity: 0; } 89% { opacity: .16; } 93% { opacity: .08; } }
+.hud-pwx-sky .fg { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; opacity: .08; animation: hud-pwx-drift 18s ease-in-out infinite alternate; }
+.hud-pwx-sky .wd { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; opacity: .22; animation: hud-pwx-drift 6s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .hud-pwx-sky *, .hud-pwx-hero.sky-storm::after { animation: none !important; } }
+.hud-pwx-place { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.25; }
+.hud-pwx-place > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-pwx-place .hud-pa-ico { width: 12px; height: 12px; flex: none; stroke-width: 2.2; }
+.hud-pwx-temp { margin: 4px 0 3px; padding-left: .18em; font-size: 50px; font-weight: 200; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud-pwx-cond { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 13px; font-weight: 600; line-height: 1.25; }
+.hud-pwx-cond > span:last-child { display: inline-block; min-width: 0; overflow-wrap: anywhere; }
+.hud-pwx-cond > span:last-child::first-letter, .hud-pwx-p > b::first-letter, .hud-pwx-tile > b::first-letter { text-transform: uppercase; }
+.hud-pwx-ci { flex: none; display: inline-flex; line-height: 0; }
+.hud-pwx-ci .hud-fc-ico { width: 18px; height: 18px; stroke-width: 1.8; }
+.hud-pwx-hl { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 9px; margin-top: 3px; font-size: 11.5px; font-weight: 600; opacity: .92; white-space: nowrap; }
+.hud-pwx-when { margin-top: 8px; font-size: 10.5px; opacity: .72; }
+
+/* Цвет значка — общий набор с «Миром» (css/misc.css, «Цвета погоды»); здесь
+   луна и светлые варианты для карточки на светлом экране. Солнце и луна залиты. */
+.hud-pwx .w-moon { --wx: #e2e5ff; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-clear { --wx: #e0981a; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-partly { --wx: #7a8494; --wx-sun: #e0981a; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card :is(.w-cloudy, .w-overcast) { --wx: #7a8494; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card :is(.w-rain, .w-drizzle, .w-shower) { --wx: #2f7fd0; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-storm { --wx: #7b52d6; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-snow { --wx: #3b98c4; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-fog { --wx: #737e90; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-wind { --wx: #23a07f; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-moon { --wx: #6267bd; }
+:is(.hud-pwx-ci, .hud-pwx-ri) { color: var(--wx, currentColor); }
+.hud-pwx .w-clear .ic-sun, .hud-pwx .w-moon .ic-moon { fill: currentColor; }
+
+.hud-pwx-card { padding: 8px 12px 2px; }
+.hud-pwx-h { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; opacity: .55; }
+.hud-pwx-h > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-pwx-h .hud-pa-ico { width: 12px; height: 12px; flex: none; stroke-width: 2; }
+.hud-pwx-card > .hud-pwx-h { padding: 2px 0 7px; box-shadow: 0 1px 0 color-mix(in srgb, currentColor 12%, transparent); }
+.hud-pwx-row { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(26px, 52px) 34px; align-items: center; gap: 8px; padding: 8px 0; }
+.hud-pwx-row + .hud-pwx-row { box-shadow: 0 -1px 0 color-mix(in srgb, currentColor 9%, transparent); }
+.hud-pwx-p { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.hud-pwx-p > b { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-pwx-p > small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 10.5px; line-height: 1.3; opacity: .6; overflow-wrap: anywhere; }
+.hud-pwx-ri { display: flex; justify-content: center; line-height: 0; }
+.hud-pwx-ri .hud-fc-ico { width: 22px; height: 22px; stroke-width: 1.6; }
+/* Полоска размаха дня, точка — это время суток. */
+.hud-pwx-bar { position: relative; height: 5px; border-radius: 99px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.hud-pwx-bar > i {
+  position: absolute; top: 50%; left: calc(var(--x, .5) * (100% - 7px)); width: 7px; height: 7px; margin-top: -3.5px;
+  border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.5);
+}
+.hud-pwx-bar.is-empty { background: color-mix(in srgb, currentColor 12%, transparent); }
+.hud-pwx-t { text-align: right; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@container hud-pwx (max-width: 205px) {
+  .hud-pwx-row { grid-template-columns: minmax(0, 1fr) 20px 32px; gap: 6px; }
+  .hud-pwx-bar { display: none; }
+  .hud-pwx-temp { font-size: 44px; }
+}
+.hud-pwx-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.hud-pwx-tile { padding: 9px 11px 10px; min-width: 0; }
+.hud-pwx-tile > b { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.hud-pwx-tiles > .hud-pwx-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@container hud-pwx (max-width: 170px) { .hud-pwx-tiles { grid-template-columns: minmax(0, 1fr); } }
+
+/* =============================== Здоровье =============================== */
+.hud-phl {
+  container: hud-phl / inline-size; display: flex; flex-direction: column; gap: 10px; padding-top: 2px;
+  --phl-steps: #ff9f2e; --phl-sleep: #8b88ff; --phl-pulse: #ff4d6d; --phl-body: var(--hud-phone-accent);
+}
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-phl { --phl-steps: #d97706; --phl-sleep: #5b57d9; --phl-pulse: #dc2a4c; }
+.hud-phl :is(.is-steps) { --phk: var(--phl-steps); }
+.hud-phl :is(.is-sleep) { --phk: var(--phl-sleep); }
+.hud-phl :is(.is-pulse) { --phk: var(--phl-pulse); }
+.hud-phl :is(.is-body) { --phk: var(--phl-body); }
+.hud-phl-card { padding: 10px 12px; min-width: 0; }
+.hud-phl-h { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 11.5px; font-weight: 700; line-height: 1.2; color: var(--phk, currentColor); }
+.hud-phl-h > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-phl-h > em { margin-left: auto; flex: none; font-style: normal; font-weight: 500; font-size: 10.5px; color: var(--hud-text, currentColor); opacity: .5; white-space: nowrap; }
+.hud-phl-h .hud-pa-ico { width: 14px; height: 14px; flex: none; stroke-width: 2; }
+.hud-phl-h.is-pulse .hud-pa-ico, .hud-phl-h.is-sleep .hud-pa-ico { fill: currentColor; }
+
+/* Кольца дня и подписи к ним. */
+.hud-phl-sum { display: flex; align-items: center; gap: 12px; }
+.hud-phl-rings { width: 86px; height: 86px; flex: none; }
+.hud-phl-rings .tr { fill: none; stroke: color-mix(in srgb, var(--phk) 22%, transparent); stroke-width: 9; }
+.hud-phl-rings .rg { fill: none; stroke: var(--phk); stroke-width: 9; stroke-linecap: round; }
+.hud-phl-rings .hr { fill: var(--phl-pulse); }
+.hud-phl-rings text { fill: currentColor; font-size: 12px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.hud-phl-legend { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.hud-phl-lg { display: flex; flex-direction: column; min-width: 0; }
+.hud-phl-lg > small { font-size: 9.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--phk); }
+.hud-phl-lg > b { font-size: 14px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.hud-phl-lg > b > i { margin-left: 2px; font-style: normal; font-size: 10.5px; font-weight: 500; opacity: .55; }
+@container hud-phl (max-width: 190px) {
+  .hud-phl-sum { flex-direction: column; align-items: stretch; gap: 8px; }
+  .hud-phl-rings { align-self: center; width: 96px; height: 96px; }
+  .hud-phl-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 6px; }
+}
+
+/* Плитки сна и пульса. */
+.hud-phl-big { display: flex; flex-direction: column; margin-top: 6px; min-width: 0; }
+.hud-phl-big > b { font-size: 21px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.hud-phl-big > b > i { margin-left: 3px; font-style: normal; font-size: 11px; font-weight: 500; opacity: .55; }
+.hud-phl-big > small { font-size: 11px; opacity: .62; margin-top: 1px; }
+.hud-phl-tile.is-words .hud-phl-big > b { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.hud-phl-note { display: block; margin-top: 6px; font-size: 10.5px; line-height: 1.35; opacity: .62; overflow-wrap: anywhere; }
+.hud-phl-note.is-ok { margin-top: 8px; }
+.hud-phl-night { display: block; margin-top: 9px; }
+.hud-phl-night-t { position: relative; display: block; height: 8px; border-radius: 99px; background: color-mix(in srgb, currentColor 10%, transparent); overflow: hidden; }
+.hud-phl-night-t > i { position: absolute; top: 0; bottom: 0; border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--phl-sleep) 70%, #000), var(--phl-sleep)); }
+.hud-phl-night-x { display: flex; justify-content: space-between; margin-top: 3px; font-size: 9px; opacity: .5; font-variant-numeric: tabular-nums; }
+.hud-phl-chart { display: block; width: 100%; height: auto; margin-top: 8px; overflow: visible; }
+.hud-phl-chart .rest { fill: color-mix(in srgb, var(--phl-pulse) 9%, transparent); }
+.hud-phl-chart .g { stroke: color-mix(in srgb, currentColor 10%, transparent); stroke-width: 1; }
+.hud-phl-chart .tk { fill: currentColor; opacity: .5; font-size: 8px; text-anchor: middle; }
+.hud-phl-chart .tk.is-y { text-anchor: end; }
+.hud-phl-chart .ln { fill: none; stroke: var(--phl-pulse); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.hud-phl-chart .hit { fill: transparent; }
+.hud-phl-chart .dot { fill: var(--phl-pulse); stroke: var(--pa-surf, #0b0c12); stroke-width: 1.5; }
+.hud-phl-chart .pt.is-scene .dot { fill: color-mix(in srgb, var(--phl-pulse) 45%, #fff); }
+.hud-phl-chart .pt.is-now .dot { r: 4.6; }
+@media (hover: hover) and (pointer: fine) { .hud-phl-chart .pt:hover .dot { r: 5.4; } }
+.hud-phl-legend-sc { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 10px; opacity: .62; }
+.hud-phl-legend-sc > i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--phl-pulse) 45%, #fff); }
+
+/* Неделя шагов: столбики, пунктир цели. */
+.hud-phl-week { position: relative; display: flex; gap: 5px; height: 80px; margin-top: 8px; padding-top: 4px; box-sizing: border-box; }
+.hud-phl-week::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: calc(15px + (100% - 19px) * var(--goal, 1));
+  border-top: 1px dashed color-mix(in srgb, var(--phl-steps) 60%, transparent); pointer-events: none;
+}
+.hud-phl-day { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.hud-phl-day > .b { flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 0; }
+.hud-phl-day > .b > i { display: block; width: 100%; max-width: 18px; border-radius: 4px 4px 2px 2px; background: color-mix(in srgb, var(--phl-steps) 38%, transparent); }
+.hud-phl-day.is-goal > .b > i { background: color-mix(in srgb, var(--phl-steps) 62%, transparent); }
+.hud-phl-day.is-today > .b > i { background: var(--phl-steps); }
+.hud-phl-day > small { height: 12px; text-align: center; font-size: 8.5px; line-height: 12px; opacity: .55; white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+.hud-phl-day.is-today > small { opacity: .95; font-weight: 700; }
+@container hud-phl (max-width: 190px) { .hud-phl-week { gap: 3px; } .hud-phl-day > small { font-size: 7.5px; } }
+
+/* Тело сейчас. */
+.hud-phl-vitals { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 6px; margin-top: 8px; }
+.hud-phl-vitals > span { display: flex; flex-direction: column; align-items: center; padding: 6px 2px 5px; border-radius: 10px; background: color-mix(in srgb, currentColor 7%, transparent); min-width: 0; }
+.hud-phl-vitals small { font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .6; white-space: nowrap; }
+.hud-phl-vitals b { font-size: 15px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.hud-phl-vitals > .is-pulse b { color: var(--phl-pulse); }
+.hud-phl-zones { display: flex; flex-direction: column; gap: 6px; margin-top: 9px; }
+.hud-phl-zone { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 16px; align-items: center; gap: 7px; font-size: 11px; }
+.hud-phl-zone em { font-style: normal; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-phl-zone > i { display: block; height: 6px; border-radius: 99px; background: color-mix(in srgb, currentColor 11%, transparent); overflow: hidden; }
+.hud-phl-zone > i > b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--phl-body) 45%, transparent), var(--phl-body)); }
+.hud-phl-zone small { text-align: right; opacity: .7; font-variant-numeric: tabular-nums; }
+.hud-phl-ills { display: flex; flex-direction: column; margin-top: 8px; }
+.hud-phl-ill { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 0; font-size: 11.5px; }
+.hud-phl-ill + .hud-phl-ill { box-shadow: 0 -1px 0 color-mix(in srgb, currentColor 9%, transparent); }
+.hud-phl-ill > i { font-style: normal; text-align: center; line-height: 1; }
+.hud-phl-ill > span { display: flex; flex-direction: column; min-width: 0; }
+.hud-phl-ill em { font-style: normal; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-phl-ill small { font-size: 10px; opacity: .6; overflow-wrap: anywhere; }
+.hud-phl-ill > b { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--phl-body); }
+
+/* ================================ Галерея ================================ */
+.hud-pgl { container: hud-pgl / inline-size; display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
+.hud-pgl-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 3px; }
+.hud-pgl-top > b { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+.hud-pgl-top > span { font-size: 11px; opacity: .55; white-space: nowrap; }
+/* Квадраты по три, просветы в два пикселя, углы сетки скруглены. Раскрытый
+   снимок занимает весь ряд; остальные плотно подтягиваются (dense). */
+.hud-pgl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 2px; border-radius: 14px; overflow: hidden; }
+.hud-pgl-item { min-width: 0; }
+.hud-pgl-item > summary { display: block; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hud-pgl-item > summary::-webkit-details-marker { display: none; }
+.hud-pgl-item > summary::marker { content: ''; }
+.hud-pgl-ph { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: #1c1640; transition: filter .2s ease; }
+/* Заставка снимка — одна на все: HUD не видит фото и сюжет не угадывает. Абстракция,
+   которая подходит к любому кадру: размытые пятна света плывут (только transform),
+   поверх — боке-огоньки, мягкая виньетка и стеклянный блик. Соседние плитки
+   различаются раскладкой пятен, палитра одна. Первый кадр каждого цикла — готовый вид. */
+.hud-pgl-ph.hud-pgl-art { background: radial-gradient(120% 90% at 20% 10%, #3a2a6e, transparent 60%), linear-gradient(160deg, #1b1536, #2e1d4a 55%, #120e24); }
+.hud-pgl-art > span { position: absolute; display: block; pointer-events: none; }
+.hud-pgl-art .a-o { width: 78%; aspect-ratio: 1; border-radius: 50%; opacity: .85; }
+.hud-pgl-art .a-o1 { left: -18%; top: -14%; background: radial-gradient(circle, rgba(255,128,170,.95), rgba(255,128,170,0) 66%); animation: hud-pgl-o1 13s ease-in-out infinite alternate; }
+.hud-pgl-art .a-o2 { right: -22%; top: 18%; background: radial-gradient(circle, rgba(120,170,255,.9), rgba(120,170,255,0) 66%); animation: hud-pgl-o2 16s ease-in-out infinite alternate; }
+.hud-pgl-art .a-o3 { left: 14%; bottom: -30%; background: radial-gradient(circle, rgba(255,200,120,.85), rgba(255,200,120,0) 66%); animation: hud-pgl-o3 11s ease-in-out infinite alternate; }
+@keyframes hud-pgl-o1 { to { transform: translate(14%, 10%) scale(1.08); } }
+@keyframes hud-pgl-o2 { to { transform: translate(-12%, -8%) scale(.92); } }
+@keyframes hud-pgl-o3 { to { transform: translate(8%, -12%) scale(1.1); } }
+.hud-pgl-item:nth-child(3n+2) .a-o1 { left: 30%; top: -24%; } .hud-pgl-item:nth-child(3n+2) .a-o2 { right: 34%; top: 40%; } .hud-pgl-item:nth-child(3n+2) .a-o3 { left: -24%; bottom: -10%; }
+.hud-pgl-item:nth-child(3n) .a-o1 { left: 40%; top: 30%; } .hud-pgl-item:nth-child(3n) .a-o2 { right: 40%; top: -26%; } .hud-pgl-item:nth-child(3n) .a-o3 { left: 40%; bottom: -36%; }
+.hud-pgl-item:nth-child(4n+1) .a-o2 { background: radial-gradient(circle, rgba(170,120,255,.9), rgba(170,120,255,0) 66%); }
+.hud-pgl-item:nth-child(5n+3) .a-o3 { background: radial-gradient(circle, rgba(110,220,200,.8), rgba(110,220,200,0) 66%); }
+.hud-pgl-art .a-bokeh { inset: 0; background:
+  radial-gradient(circle at 22% 70%, rgba(255,255,255,.35) 0 3%, transparent 3.6%), radial-gradient(circle at 70% 26%, rgba(255,255,255,.28) 0 4.5%, transparent 5.2%),
+  radial-gradient(circle at 82% 78%, rgba(255,230,200,.3) 0 2.6%, transparent 3.2%), radial-gradient(circle at 40% 40%, rgba(255,255,255,.18) 0 6%, transparent 6.8%),
+  radial-gradient(circle at 12% 22%, rgba(255,210,240,.25) 0 2%, transparent 2.6%);
+  animation: hud-pgl-bokeh 9s ease-in-out infinite alternate; }
+@keyframes hud-pgl-bokeh { to { transform: translate(-4%, 3%); opacity: .7; } }
+.hud-pgl-art .a-glass { inset: -30%; background: linear-gradient(120deg, transparent 38%, rgba(255,255,255,.16) 47%, rgba(255,255,255,.05) 53%, transparent 62%); transform: translateX(-55%); transition: transform .9s ease; }
+.hud-pgl-art::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 26px rgba(8,5,20,.6); background: radial-gradient(100% 100% at 50% 50%, transparent 55%, rgba(8,5,20,.35)); }
+@media (hover: hover) and (pointer: fine) { .hud-pgl-item > summary:hover .hud-pgl-art .a-glass { transform: translateX(55%); } }
+.hud-pgl-item[open] .hud-pgl-art .a-glass { animation: hud-pgl-glass 7s ease-in-out infinite; }
+@keyframes hud-pgl-glass { 0%, 100% { transform: translateX(-55%); } 50% { transform: translateX(55%); } }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pgl-ph.hud-pgl-art { background: radial-gradient(120% 90% at 20% 10%, #f6d5ec, transparent 60%), linear-gradient(160deg, #e9defc, #f8e6f0 55%, #dfe8fb); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pgl-art::after { box-shadow: inset 0 0 22px rgba(60,40,90,.18); background: none; }
+@media (prefers-reduced-motion: reduce) { .hud-pgl-art span { animation: none !important; transition: none !important; } }
+.hud-pgl-item > summary:focus-visible .hud-pgl-ph { outline: 2px solid var(--hud-phone-accent); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .hud-pgl-item:not([open]) > summary:hover .hud-pgl-ph { filter: brightness(1.12); } }
+.hud-pgl-item[open] { grid-column: 1 / -1; background: color-mix(in srgb, currentColor 6%, var(--pa-surf, #0b0c12)); }
+.hud-pgl-item[open] .hud-pgl-ph { aspect-ratio: 4 / 3; }
+.hud-pgl-info { display: flex; flex-direction: column; gap: 2px; padding: 9px 11px 11px; font-size: 11.5px; line-height: 1.4; }
+.hud-pgl-info time { font-size: 10px; font-weight: 600; opacity: .55; font-variant-numeric: tabular-nums; }
+.hud-pgl-info b { font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.hud-pgl-info p { margin: 0; opacity: .85; overflow-wrap: anywhere; }
+.hud-pgl-info em { display: flex; align-items: flex-start; gap: 4px; margin-top: 4px; font-style: normal; font-size: 10.5px; opacity: .65; overflow-wrap: anywhere; }
+.hud-pgl-info em .hud-pa-ico { width: 12px; height: 12px; flex: none; margin-top: 1px; }
+
+/* ================================ Заметки ================================ */
+.hud-pnt { container: hud-pnt / inline-size; display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
+.hud-pnt-item > summary { list-style: none; }
+.hud-pnt-item > summary::-webkit-details-marker { display: none; }
+.hud-pnt-item > summary::marker { content: ''; }
+.hud-pnt-row { display: flex; align-items: center; gap: 8px; padding: 9px 10px 9px 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hud-pnt-item + .hud-pnt-item > .hud-pnt-row { background: linear-gradient(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 10%, transparent)) no-repeat 12px 0 / calc(100% - 12px) 1px; }
+.hud-pnt-row:focus-visible { outline: 2px solid color-mix(in srgb, var(--hud-phone-accent) 70%, transparent); outline-offset: -2px; border-radius: 14px; }
+.hud-pnt-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hud-pnt-txt > b { font-size: 13px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-pnt-txt > small { display: flex; gap: 6px; min-width: 0; font-size: 11px; line-height: 1.3; }
+.hud-pnt-txt > small > time { flex: none; font-weight: 600; opacity: .8; white-space: nowrap; }
+.hud-pnt-txt > small > span { min-width: 0; opacity: .55; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-pnt-row > .hud-pa-ico { width: 14px; height: 14px; opacity: .35; transition: transform .25s ease, opacity .25s ease; }
+@media (hover: hover) and (pointer: fine) { .hud-pnt-row:hover > .hud-pa-ico { opacity: .7; } }
+.hud-pnt-item[open] > .hud-pnt-row > .hud-pa-ico { transform: rotate(90deg); opacity: .8; color: var(--hud-phone-accent); }
+.hud-pnt-item[open] .hud-pnt-txt > small { display: none; }
+.hud-pnt-item[open] .hud-pnt-txt > b { font-size: 15px; white-space: normal; overflow-wrap: anywhere; }
+/* Лист заметки: тёмный на тёмном экране, светлый — только на светлом. */
+.hud-pnt-sheet {
+  margin: 0 8px 8px; padding: 10px 12px 8px; border-radius: 12px; font-size: 12.5px; line-height: 1.5;
+  background: color-mix(in srgb, currentColor 5%, var(--pa-surf, #0b0c12));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 8%, transparent);
+}
+.hud-pnt-date { margin-bottom: 6px; text-align: center; font-size: 10px; font-weight: 600; opacity: .5; }
+.hud-pnt-text { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.hud-pnt-text.is-empty { opacity: .5; font-style: italic; }
+.hud-pnt-check { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.hud-pnt-check > li { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.hud-pnt-check > li > i {
+  flex: none; display: flex; align-items: center; justify-content: center; width: 15px; height: 15px; margin-top: 2px; box-sizing: border-box;
+  border-radius: 50%; border: 1.5px solid color-mix(in srgb, currentColor 38%, transparent);
+}
+.hud-pnt-check > li > span { min-width: 0; overflow-wrap: anywhere; }
+.hud-pnt-check > li.is-done > i { border-color: var(--hud-phone-accent); background: var(--hud-phone-accent); color: #fff; }
+.hud-pnt-check > li.is-done > i .hud-pa-ico { width: 11px; height: 11px; stroke-width: 2.6; }
+.hud-pnt-check > li.is-done > span { text-decoration: line-through; opacity: .55; }
+.hud-pnt-sheet > footer { margin-top: 10px; padding-top: 7px; border-top: 1px dashed color-mix(in srgb, currentColor 20%, transparent); font-size: 11px; font-style: italic; opacity: .72; overflow-wrap: anywhere; }
+.hud-pnt-tools { display: flex; justify-content: space-between; margin-top: 10px; padding: 7px 4px 0; border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent); color: var(--hud-phone-accent); }
+.hud-pnt-tools .hud-pa-ico { width: 15px; height: 15px; opacity: .85; }
+.hud-pnt-total { text-align: center; font-size: 11px; opacity: .42; padding: 2px 0; }
+
+/* ================= Живые детали пяти приложений ================= */
+/* Циклы, у которых первый кадр — готовый вид (на паузе ничего не пропадает);
+   движутся только transform и opacity. */
+
+/* --- Звонки: аватар с ободком, пропущенный — красный ореол и вздрагивающая трубка. */
+.hud-pcl-ava { box-shadow: 0 0 0 1.5px color-mix(in srgb, currentColor 14%, transparent), 0 3px 8px -3px rgba(0, 0, 0, .55); }
+.hud-pcl-call.kind-miss .hud-pcl-ava { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--pcl-miss) 70%, transparent), 0 0 12px -2px color-mix(in srgb, var(--pcl-miss) 55%, transparent); }
+.hud-pcl-call.kind-miss .hud-pcl-dir { display: inline-flex; transform-origin: 50% 60%; animation: hud-pcl-ring 4.5s ease-in-out infinite; }
+@keyframes hud-pcl-ring { 0%, 84%, 100% { transform: none; } 86% { transform: rotate(-14deg); } 88% { transform: rotate(12deg); } 90% { transform: rotate(-9deg); } 92% { transform: rotate(6deg); } }
+.hud-pcl-call { transition: background-color .2s ease; }
+.hud-pcl-call.fx-tap, .hud-pcl-call:active { background: color-mix(in srgb, currentColor 6%, transparent); }
+.hud-pcl-dh { position: sticky; top: 0; z-index: 1; padding-block: 4px; background: linear-gradient(var(--pa-surf, #0b0c12) 60%, transparent); }
+.hud-pcl-seg .t-miss b, .hud-pcl-seg .t-miss i:not(.hud-pcl-sg-i) { animation: hud-pcl-badge 2.6s ease-in-out infinite; }
+@keyframes hud-pcl-badge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+/* --- Здоровье: сердце в кольцах бьётся, последняя точка пульса светится, кольца
+   с мягким ореолом, сон — ночное небо со звёздами. */
+.hud-phl-rings .hr { transform-box: fill-box; transform-origin: center; animation: hud-phl-beat 1.1s ease-in-out infinite; }
+@keyframes hud-phl-beat { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 28% { transform: scale(.96); } }
+.hud-phl-rings .rg { stroke-width: 9.5; }
+.hud-phl-rings .tr { stroke-dasharray: 1.4 2.2; }
+.hud-phl .pt.is-now circle:not(.hit) { transform-box: fill-box; transform-origin: center; }
+.hud-phl .pt.is-now::after { content: none; }
+.hud-phl .pt.is-now circle:not(.hit):last-child { animation: hud-phl-now 2s ease-out infinite; }
+@keyframes hud-phl-now { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+.hud-phl-card { position: relative; overflow: hidden; }
+.hud-phl-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 60px; pointer-events: none; background: radial-gradient(70% 100% at 18% 0%, color-mix(in srgb, var(--phk, var(--hud-phone-accent)) 16%, transparent), transparent 70%); }
+
+/* --- Погода: прогноз — полоски с бликом, плитки с подсветкой значка. */
+.hud-pwx-bar i { box-shadow: 0 0 0 2px color-mix(in srgb, var(--pa-surf, #0b0c12) 80%, transparent), 0 0 8px rgba(255, 255, 255, .5); }
+.hud-pwx-tile { background-image: radial-gradient(70px 70px at calc(100% + 10px) -10px, color-mix(in srgb, var(--hud-phone-accent) 18%, transparent), transparent 70%); }
+
+/* --- Заметки: лист в линейку с полем, как блокнот; галочка выполненного «щёлкает». */
+.hud-pnt { --pnt-gold: #f5c84c; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pnt { --pnt-gold: #c98a06; }
+.hud-pnt-row > .hud-pa-ico { color: var(--pnt-gold); }
+.hud-pnt-item[open] > .hud-pnt-row > .hud-pa-ico { color: var(--pnt-gold); }
+.hud-pnt-item[open] .hud-pnt-txt > b { color: var(--pnt-gold); }
+.hud-pnt-sheet {
+  position: relative;
+  background-image: linear-gradient(90deg, transparent 18px, color-mix(in srgb, #ff6b6b 35%, transparent) 18px 19px, transparent 19px),
+    repeating-linear-gradient(180deg, transparent 0 calc(1.5em - 1px), color-mix(in srgb, currentColor 7%, transparent) calc(1.5em - 1px) 1.5em);
+  background-position: 0 0, 0 10px;
+  padding-left: 26px;
+}
+.hud-pnt-sheet::before { content: ''; position: absolute; top: -1px; right: 14px; width: 14px; height: 18px; border-radius: 0 0 3px 3px; background: var(--pnt-gold); opacity: .85; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+.hud-pnt-check > li.is-done > i { animation: hud-pnt-pop 3.8s ease-in-out infinite; }
+@keyframes hud-pnt-pop { 0%, 90%, 100% { transform: scale(1); } 94% { transform: scale(1.18); } }
+.hud-pnt-item > .hud-pnt-row { transition: background-color .2s ease; }
+.hud-pnt-item[open] > .hud-pnt-row { background-color: color-mix(in srgb, var(--pnt-gold) 7%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-pcl-call.kind-miss .hud-pcl-dir, .hud-pcl-seg .t-miss b, .hud-pcl-seg .t-miss i, .hud-phl-rings .hr,
+  .hud-phl .pt.is-now circle, .hud-pnt-check > li.is-done > i { animation: none !important; }
+}
+
+/* --- Пилюли живые: по каждой карточке раз в несколько секунд проходит мягкий
+   блик (у каждой со своей задержкой), строки отвечают на нажатие и наведение.
+   Блик в первом кадре за краем — на паузе карточка просто без него. */
+:is(.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list) { position: relative; overflow: hidden; isolation: isolate; }
+:is(.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list)::after {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, currentColor 9%, transparent) 48%, color-mix(in srgb, #fff 6%, transparent) 52%, transparent 65%);
+  transform: translateX(-110%); animation: hud-pa-sheen 7.5s ease-in-out infinite;
+}
+:is(.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list):nth-child(2n)::after { animation-delay: -2.4s; animation-duration: 8.5s; }
+:is(.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list):nth-child(3n)::after { animation-delay: -5s; animation-duration: 9.5s; }
+@keyframes hud-pa-sheen { 0%, 70% { transform: translateX(-110%); } 100% { transform: translateX(110%); } }
+:is(.hud-pcl-call, .hud-pwx-row, .hud-pnt-row, .hud-phl-card, .hud-pwx-tile) { transition: transform .18s ease, background-color .2s ease; }
+:is(.hud-pcl-call, .hud-pwx-row, .hud-pnt-row):active { transform: scale(.985); }
+:is(.hud-phl-card, .hud-pwx-tile):active { transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.hud-pcl-call, .hud-pwx-row, .hud-pnt-row):hover { background-color: color-mix(in srgb, currentColor 5%, transparent); }
+}
+/* Значки строк прогноза чуть покачиваются; точка «сейчас» на полоске дышит. */
+.hud-pwx-ri { display: inline-flex; animation: hud-pa-bob 4.2s ease-in-out infinite; }
+.hud-pwx-row:nth-child(2n) .hud-pwx-ri { animation-delay: -1.4s; }
+.hud-pwx-row:nth-child(3n) .hud-pwx-ri { animation-delay: -2.8s; }
+@keyframes hud-pa-bob { 0%, 100% { transform: none; } 50% { transform: translateY(-1.5px); } }
+.hud-pwx-bar i { animation: hud-pa-dot 2.4s ease-in-out infinite; }
+@keyframes hud-pa-dot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.hud-pcl-group, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pnt-list)::after, .hud-pwx-ri, .hud-pwx-bar i { animation: none !important; }
+}
+
+/* --- Движение по требованию: в покое всё стоит (готовый рисунок); на компьютере
+   оживляет только наведение мышью (щелчок ничего не переключает), на телефоне —
+   касание, следующее касание замораживает на том же кадре (render/phone-extra.js,
+   fx-run; fx-stop больше не ставится, :not(.fx-stop) ниже — для старых карточек). Единицы: небо, карточки, группы, плитки, снимки. */
+:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list),
+:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *, :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *::before, :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *::after,
+:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list)::before,
+:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list)::after { animation-play-state: paused !important; }
+:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run,
+:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run *, :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run *::before, :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run *::after,
+:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run::before,
+:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run::after { animation-play-state: running !important; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop),
+  :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *, :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *::before, :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *::after,
+  :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop)::before,
+  :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop)::after { animation-play-state: running !important; }
+}
+
+/* ======================= Сообщения: список и шапка ======================= */
+/* render/messenger.js. Список — одна группа на поверхности, разделители после
+   лица; непрочитанные — жирное имя, синее время, светящийся кружок вокруг лица.
+   В шапке открытой переписки — лицо собеседника рядом с именем. */
+.hud-phone-app-view[data-phone-view="messages"] .hud-phone-chat-list { gap: 0; padding: 2px 0; border-radius: 16px; background: color-mix(in srgb, currentColor 6%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 6%, transparent); overflow: hidden; }
+.hud-phone-app-view[data-phone-view="messages"] .hud-phone-chat-row { border-radius: 0; }
+.hud-phone-app-view[data-phone-view="messages"] .hud-phone-chat-row + .hud-phone-chat-row { box-shadow: none; background-image: linear-gradient(color-mix(in srgb, currentColor 9%, transparent), color-mix(in srgb, currentColor 9%, transparent)); background-repeat: no-repeat; background-size: calc(100% - 62px) 1px; background-position: 62px 0; }
+.hud-phone-chat-row.is-unread .hud-phone-chat-meta b { font-weight: 800; color: inherit; }
+.hud-phone-chat-row.is-unread .hud-phone-chat-meta small { color: inherit; opacity: .78; }
+.hud-phone-chat-row.is-unread .hud-phone-chat-side em { opacity: 1; color: var(--hud-phone-accent-text, #de859f); font-weight: 650; }
+.hud-phone-chat-row.is-unread .hud-phone-chat-ava { box-shadow: 0 0 0 2px var(--pa-surf, #0b0c12), 0 0 0 3.5px var(--hud-phone-accent, #de859f), 0 4px 12px rgba(0, 0, 0, .45); }
+.hud-phone-chat-row.is-unread .hud-unread-badge { animation: hud-pcl-badge 2.6s ease-in-out infinite; animation-play-state: paused; }
+/* Шапка переписки: назад · лицо · имя и «в сети» слева · меню. */
+.hud-phone-head-ava { flex: none; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 0 8px 0 4px; border-radius: 50%; background-size: cover; background-position: center; font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); box-shadow: 0 2px 8px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .2); }
+.hud-phone-head-ava.has-img { font-size: 0; }
+.hud-phone-head-ava + .hud-phone-title-group { flex: 1; min-width: 0; align-items: flex-start; text-align: left; }
+.hud-phone-head-ava + .hud-phone-title-group .hud-phone-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-phone-head-ava + .hud-phone-title-group .hud-phone-online { font-size: 10px; }
+/* Движение по требованию, как у остальных: в покое стоит. */
+.hud-phone-chat-row .hud-unread-badge { animation-play-state: paused; }
+.hud-phone-chat-row.fx-tap .hud-unread-badge { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { .hud-phone-chat-row:hover .hud-unread-badge { animation-play-state: running; } }
+
+/* ================================ Кошелёк ================================ */
+/* render/phone.js, buildWalletApp. Баланс — как карта банка: глубокий градиент
+   и блик; ниже итог по списку (списано / пришло), карты лентой с бликом и
+   операции одной группой с кружками направлений, как в приложении банка. */
+.hud-wallet-balance { position: relative; overflow: hidden; isolation: isolate; padding: 14px 14px 13px; border: 0; border-radius: 18px; color: #fff;
+  background: radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--hud-phone-accent, #8c5ad2) 55%, transparent), transparent 62%), linear-gradient(150deg, #1f2446, #11142b 62%, #0b0d1d);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 10px 22px -12px rgba(0, 0, 0, .7); }
+.hud-wallet-balance b { font-size: 28px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.hud-wallet-balance::after { content: ''; position: absolute; inset: -40%; z-index: -1; pointer-events: none; background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .12) 48%, rgba(255, 255, 255, .03) 54%, transparent 62%); transform: translateX(-60%); animation: hud-pw-wl-shine 6.5s ease-in-out infinite; }
+.hud-wallet-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hud-wallet-sum > span { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 14px; background: color-mix(in srgb, currentColor 6%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 6%, transparent); }
+.hud-wallet-sum small { font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .55; }
+.hud-wallet-sum b { font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud-wallet-sum .is-out b { color: #ff8a9a; }
+.hud-wallet-sum .is-in b { color: #5fd897; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-sum .is-out b { color: #d33f55; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-sum .is-in b { color: #1f9a55; }
+.hud-wallet-card { box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .16); }
+.hud-wallet-tx-list { border-radius: 16px; background: color-mix(in srgb, currentColor 6%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 6%, transparent); overflow: hidden; }
+.hud-wallet-tx { align-items: center; padding: 8px 10px; border-bottom: 0; }
+.hud-wallet-tx + .hud-wallet-tx { box-shadow: inset 0 1px 0 color-mix(in srgb, currentColor 8%, transparent); }
+.hud-wallet-tx-ico { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; font-size: 13px; font-style: normal; line-height: 1; }
+.hud-wallet-tx.is-out .hud-wallet-tx-ico { color: #ff8a9a; background: rgba(255, 90, 110, .14); }
+.hud-wallet-tx.is-in .hud-wallet-tx-ico { color: #5fd897; background: rgba(60, 200, 120, .14); }
+.hud-wallet-tx-title { flex: 1; }
+.hud-wallet-tx.is-in .hud-wallet-tx-side b { color: #5fd897; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-tx.is-in .hud-wallet-tx-side b { color: #1f9a55; }
+/* В покое блик стоит; наведение или нажатие — проходит (как у остальных). */
+.hud-wallet-balance::after { animation-play-state: paused; }
+.hud-wallet-balance.fx-run::after { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { .hud-wallet-balance:hover:not(.fx-stop)::after { animation-play-state: running; } }
+@media (prefers-reduced-motion: reduce) { .hud-wallet-balance::after { animation: none; } }
+
+/* ================================ Календарь ================================ */
+/* render/calendar.js. Уже как в телефоне — здесь полировка: месяц на своей
+   карточке, выходные чуть подкрашены, сегодняшний день светится, лист дня и
+   «Скоро» — группами на поверхности. Цвета — из темы телефона. */
+.hud-cal .hud-cal-month { padding: 8px 6px 6px; border-radius: 18px; background: color-mix(in srgb, currentColor 5%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 6%, transparent); }
+.hud-cal-day.is-weekend b { opacity: .85; color: color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 55%, currentColor); }
+.hud-cal-day.is-weekend.is-past b { opacity: .42; }
+.hud-cal-day.is-selected.is-today b { box-shadow: 0 0 0 3px color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 28%, transparent), 0 0 14px color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 55%, transparent); animation: hud-cal-today 3.2s ease-in-out infinite; animation-play-state: paused; }
+@keyframes hud-cal-today { 0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 28%, transparent), 0 0 14px color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 55%, transparent); } 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 12%, transparent), 0 0 18px color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 40%, transparent); } }
+.hud-cal-day.is-today b { animation-play-state: paused; }
+.hud-cal-day.is-today.fx-tap b, .hud-cal-month.fx-run .hud-cal-day.is-today b { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { .hud-cal-month:hover .hud-cal-day.is-today b { animation-play-state: running; } }
+.hud-cal .hud-cal-sheet { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 7%, transparent), 0 8px 20px -14px rgba(0, 0, 0, .6); }
+@media (prefers-reduced-motion: reduce) { .hud-cal-day.is-today b { animation: none; } }
+.hud-cal .hud-cal-soon { padding: 8px 6px 6px; border-radius: 16px; background: color-mix(in srgb, currentColor 5%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 6%, transparent); }
+.hud-cal .hud-cal-soon-head { padding: 0 6px 4px; }
+
+/* ======================= Экран блокировки: уведомления ======================= */
+/* Виды часов и уведомлений уже свои (Настройки → Экран блокировки) — здесь только
+   отклик: карточка уведомления проседает под пальцем и светлеет под мышью. */
+.hud-phone-lock-notice { transition: transform .18s ease, filter .2s ease; }
+.hud-phone-lock-notice:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .hud-phone-lock-notice:hover { filter: brightness(1.12); } }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-tx.is-out .hud-wallet-tx-ico { color: #d33f55; background: rgba(211, 63, 85, .12); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-tx.is-in .hud-wallet-tx-ico { color: #1f9a55; background: rgba(31, 154, 85, .12); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-tx.is-out .hud-wallet-tx-side b { color: #d33f55; }
+/* Баланс на светлых темах — светлая карта: бумага с акцентом темы, тёмный текст. */
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-balance { color: #2a2233;
+  background: radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--hud-phone-accent, #8c5ad2) 26%, transparent), transparent 62%), linear-gradient(150deg, #ffffff, #f6f1fa 62%, #efe8f6);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hud-phone-accent, #8c5ad2) 18%, rgba(60, 30, 70, .08)), 0 10px 22px -14px rgba(60, 30, 90, .35); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-balance::after { background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .7) 48%, rgba(255, 255, 255, .2) 54%, transparent 62%); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wallet .hud-pw-in { color: #2a2233; background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--hud-phone-accent, #8c5ad2) 24%, transparent), transparent 60%), linear-gradient(150deg, #ffffff, #f4eefa); border-color: rgba(60, 30, 70, .1); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wallet .hud-pw-head.is-wallet { color: color-mix(in srgb, var(--hud-phone-accent, #8c5ad2) 70%, #2a2233); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wl-tx li { background: rgba(60, 30, 70, .05); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wl-tx li.is-out > i { color: #d33f55; background: rgba(211, 63, 85, .12); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wl-tx li.is-in > i, :root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wl-tx li.is-in > b { color: #1f9a55; }

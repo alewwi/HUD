@@ -8,12 +8,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки } from '../utils.js?v=23.90.23';
-import { settings } from '../settings.js?v=23.90.23';
-import { namesLikelySame } from '../names.js?v=23.90.23';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.23';
-import { запущенноеУ, срокиНитей, разобратьНить, добавитьПодсказку, отметкаПоследствия, отметитьПоследствие } from '../turn-notes.js?v=23.90.23';
-import { раскрывашка } from './fold.js?v=23.90.23';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки } from '../utils.js?v=23.90.24';
+import { settings } from '../settings.js?v=23.90.24';
+import { namesLikelySame } from '../names.js?v=23.90.24';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.24';
+import { запущенноеУ, срокиНитей, добавитьПодсказку, отметкаПоследствия, отметитьПоследствие } from '../turn-notes.js?v=23.90.24';
+import { раскрывашка } from './fold.js?v=23.90.24';
+import { срокНити, частиНити, моментСцены, текущийХодСроков, ключСрока } from './thread-due.js?v=23.90.24';
 
 const ДЕНЬ = 864e5;
 // Пороги: «накопленное», а не плохой час.
@@ -58,18 +59,41 @@ export function последствияЧеловека(о, имя) {
     const месяц = сцена !== null ? new Date(сцена).toISOString().slice(0, 7) : 'x';
     out.push({ ключ: `долг|${имя}|${месяц}`, что: 'Приходит коллектор', почему: `на счету ${контекст.баланс}${контекст.валюта ? ' ' + контекст.валюта : ''}` });
   }
-  // Ружьё с истёкшим сроком, привязанное к этому человеку. Срок — день: в сам
-  // этот день ружьё ещё не просрочено (дата сцены без часа — та же полночь).
-  const нити = контекст.ружья && сцена !== null
-    ? контекст.ружья.map(с => разобратьНить(typeof с === 'string' ? с : '', new Date(сцена).getUTCFullYear())).filter(н => !/fired|выстрел|сработ|исполн|done/i.test(н.статус))
-    : срокиНитей();
-  if (сцена !== null) for (const н of нити) {
-    if (!Number.isFinite(н.дата) || н.дата >= сцена || !н.завязка || !н.кто) continue;
+  // Ружьё, чей срок прошёл, а модель его так и не отметила выстрелившим, —
+  // предложение: пусть выстрелит. Срок — как его назвал сюжет: время дня
+  // держится за день первого появления нити, событие («на балу») — за Афишу
+  // или за место сцены (render/thread-due.js).
+  for (const н of ружьяЧеловека(о, имя)) out.push(н);
+  return out.filter(п => !отметкаПоследствия(п.ключ) && !(п.старыйКлюч && отметкаПоследствия(п.старыйКлюч)));
+}
+
+// Ключ отказа — люди нити и её срок, а не текст (ключСрока, thread-due.js):
+// модель переписывает завязку каждый ход, и «Не надо» по тексту возвращало
+// плашку с новой формулировкой.
+function ружьяЧеловека(о, имя) {
+  const ружья = Array.isArray(о && о.__ружья) ? о.__ружья : контекст.ружья;
+  const сцена = моментСцены({ scene: { 'Дата': о && о.__датаСцены, 'Время': о && о.__времяСцены } });
+  if (сцена === null) return [];
+  const индекс = Number.isInteger(о && о.__ходСроков) ? о.__ходСроков : текущийХодСроков();
+  // Без ружей этого хода — сроки из последней генерации (turn-notes.js), как раньше.
+  const строки = Array.isArray(ружья) ? ружья.filter(с => typeof с === 'string')
+    : срокиНитей().map(н => [н.завязка, н.кто, '', Number.isFinite(н.дата) ? new Date(н.дата).toISOString().slice(0, 10) : '', н.вид || ''].join(' | '));
+  const out = [];
+  for (const строка of строки) {
+    const н = частиНити(строка);
+    if (!н.завязка || !н.кто || !н.срок || /fired|выстрел|сработ|исполн|done/i.test(н.статус)) continue;
     if (!String(н.кто).split(/\s*[,;&/]\s*|\s+(?:и|and)\s+/i).some(кто => кто.trim() && namesLikelySame(кто.trim(), имя))) continue;
-    const д = new Date(н.дата);
-    out.push({ ключ: `ружьё|${нормаКлюча(н.завязка)}`, что: `Ружьё стреляет: ${н.завязка}`, почему: `срок истёк ${String(д.getUTCDate()).padStart(2, '0')}.${String(д.getUTCMonth() + 1).padStart(2, '0')}` });
+    let с;
+    try { с = срокНити(строка, { индекс, сцена }); } catch (_) { continue; }
+    if (!с.прошло) continue;
+    const почему = с.вид === 'событие' ? `событие прошло: ${с.событие}` : `срок прошёл: ${с.подпись}${с.текст && !/^\d/.test(с.текст) ? ` (${с.текст})` : ''}`;
+    out.push({
+      ключ: ключСрока(н.кто, с, н.срок),
+      старыйКлюч: `ружьё|${нормаКлюча(н.завязка)}`,
+      что: `Пусть выстрелит: ${н.завязка}`, почему, ружьё: н.завязка,
+    });
   }
-  return out.filter(п => !отметкаПоследствия(п.ключ));
+  return out;
 }
 
 /** Сколько «Назревает» ждёт решения игрока — для значка на вкладке человека. */
@@ -118,7 +142,9 @@ export function плашкаПоследствий(о, имя) {
   if (!список.length) return '';
   const пункты = список.map(п => раскрывашка('hud-conseq-item', `<b class="what">${escapeHtml(п.что)}</b>`,
     `<p class="why">Почему: ${escapeHtml(п.почему)}</p>`
-      + `<span class="acts"><button type="button" data-hud-conseq="send" data-conseq-text="${escapeHtml(п.что + ' (' + п.почему + ')')}">Предложить модели</button><button type="button" data-hud-conseq="skip">Не надо</button></span>`,
+      + `<span class="acts"><button type="button" data-hud-conseq="send" data-conseq-text="${escapeHtml(п.ружьё ? п.ружьё + ' (' + п.почему + ')' : п.что + ' (' + п.почему + ')')}"${п.ружьё ? ' data-conseq-kind="gun"' : ''}>Предложить модели</button>`
+      + (п.ружьё ? `<button type="button" data-hud-conseq="done" data-conseq-text="${escapeHtml(п.ружьё)}" title="Это уже было в сюжете: модель отметит нить выстрелившей и уберёт её">Уже случилось</button>` : '')
+      + `<button type="button" data-hud-conseq="skip">Не надо</button></span>`,
     ` data-conseq-key="${escapeHtml(п.ключ)}"`)).join('');
   return `<div class="hud-conseq" role="status"><div class="hud-conseq-top"><i class="hud-conseq-ico">${МОЛНИЯ}</i><span class="hud-section-title hud-note-eye">Назревает</span>`
     + (список.length > 1 ? `<b class="hud-conseq-n">${список.length}</b>` : '') + `</div><div class="hud-conseq-list">${пункты}</div></div>`;
@@ -137,9 +163,22 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
     if (!ключ) return;
     // Окно кастомизации показывает пример или прошлый ход: оттуда в настоящий чат ничего не уходит.
     if (кнопка.closest('.hud-custom-preview-body')) { пункт.querySelector('.why').textContent = 'Это предпросмотр: отсюда модели ничего не отправляется.'; return; }
+    if (кнопка.dataset.hudConseq === 'done') {
+      // Уже было в сюжете: модель отметит нить выстрелившей и в следующем ходе
+      // уберёт; плашка больше не предлагается. Очередь полна — всё равно
+      // запоминаем, а модели скажет срок нити (turn-notes.js).
+      const после = сообщениеКнопки(кнопка);
+      const ушла = добавитьПодсказку('gunDone', кнопка.dataset.conseqText || '', '', Number.isInteger(после) ? после : null);
+      отметитьПоследствие(ключ, 'done');
+      снятьЗначок(пункт);
+      решено(кнопка);
+      пункт.className = 'hud-conseq-item is-done';
+      пункт.innerHTML = `<small class="done">${ушла ? '✓ Модель отметит нить выстрелившей в следующем ответе и уберёт её.' : '✓ Запомнено: больше не предложу.'}</small>`;
+      return;
+    }
     if (кнопка.dataset.hudConseq === 'send') {
       const после = сообщениеКнопки(кнопка);
-      if (!добавитьПодсказку('consequence', кнопка.dataset.conseqText || '', '', Number.isInteger(после) ? после : null)) {
+      if (!добавитьПодсказку(кнопка.dataset.conseqKind === 'gun' ? 'gunFire' : 'consequence', кнопка.dataset.conseqText || '', '', Number.isInteger(после) ? после : null)) {
         пункт.querySelector('.why').textContent = 'Очередь подсказок полна (до трёх на ответ) — предложите после следующего ответа.';
         return;
       }

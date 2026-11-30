@@ -46,12 +46,12 @@
   .hud-phone-top-status, .hud-phone-statusline, .hud-phone-app small,
   .hud-phone-lock-time, .hud-phone-lock-day, .hud-phone-lock-hint,
   .hud-phone-notif-body b, .hud-phone-notif-label, .hud-phone-chat-meta b,
-  .hud-phone-note b, .hud-phone-contact b, .hud-msg-bubble, .hud-msg-sender,
+  .hud-phone-contact b, .hud-msg-bubble, .hud-msg-sender,
   .hud-phone-app-owner, .hud-phone-search-row, .hud-g-query,
   .hud-diary-text, .hud-diary-about-user, .hud-phone-lockscreen
 ) { color: var(--lt-ink) !important; }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(
-  .hud-phone-notif-body small, .hud-phone-chat-meta small, .hud-phone-note small,
+  .hud-phone-notif-body small, .hud-phone-chat-meta small,
   .hud-phone-contact small, .hud-phone-lock-notice small, .hud-phone-lock-notice span,
   .hud-msg-time, .hud-phone-notif-meta, .hud-phone-lock-empty
 ) { color: var(--lt-ink-soft) !important; }
@@ -449,27 +449,13 @@
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cycle-tips { background: rgba(255, 255, 255, .5); border-color: color-mix(in srgb, var(--hud-accent) 20%, transparent); }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cycle-ring .c-disc { stroke: color-mix(in srgb, var(--hud-accent) 25%, transparent); }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cycle-ring .c-sub { fill: var(--hud-text-muted, #7a4a63); }
-/* --- Светлые темы: «Погода», «Звонки», «Здоровье» ---------------------------
-   Та же бумага, что у контактов и заметок (base.css, «Карточки: светлая
-   бумага»): на тёмном экране тёмный текст темы не читался. Погодные значки
-   светлых оттенков на бумаге пропадают — притемняем их, различие цветов
-   остаётся. */
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(.hud-wx-now, .hud-wx-fc, .hud-hl-tile, .hud-hl-card, .hud-calls-list, .hud-calls-tabs) {
-  background: var(--lt-paper) !important;
-  color: var(--lt-ink);
-  border-color: var(--lt-line);
-}
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-calls-list { border-radius: 14px; padding: 2px 4px; }
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(.hud-calls-tab-in:checked ~ .hud-calls-tabs label) { box-shadow: none; }
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(.hud-wx-ico, .hud-wx-row-ico, .hud-forecast-icon) { filter: brightness(.62) saturate(1.5) !important; }
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-calls-row + .hud-calls-row,
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-wx-row + .hud-wx-row { border-top-color: var(--lt-line); }
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(.hud-hl-tile.is-pulse.is-high .hud-hl-val b, .hud-calls-row.is-missed .hud-calls-body b, .hud-calls-row.is-missed .hud-calls-ico) {
-  color: color-mix(in oklab, var(--hud-phone-accent) 75%, #000);
-}
+/* --- Светлые темы: прогноз в «Мире» ------------------------------------------
+   Погодные значки светлых оттенков на бумаге пропадают — притемняем их,
+   различие цветов остаётся. Приложения телефона — css/phone-apps.css. */
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-forecast-icon { filter: brightness(.62) saturate(1.5) !important; }
 /* Светлые темы: почти белый снег на бумаге становился серым и сливался с
    «облачно» — даём ему ледяной оттенок. */
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(.hud-wx, .hud-world-section-forecast) .w-snow { --wx: #5aa9cf; }
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-world-section-forecast .w-snow { --wx: #5aa9cf; }
 /* Готовность к оргазму: число залито градиентом от белого — на светлых
    темах оно сливалось с фоном. Там заливка от цвета NSFW к тёмному. */
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-org-head b {
@@ -477,12 +463,8 @@
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-org.is-edge .hud-org-head em { color: color-mix(in srgb, var(--nsfw) 70%, #000); }
-/* «Здоровье» в телефоне на светлых темах: мелкие подписи («штиль») и легенда
-   графика оставались светлыми на бумажной плитке. */
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(.hud-hl-tile, .hud-hl-card) :is(small, .hud-hl-legend, .hud-hl-title) { color: var(--lt-ink-soft, var(--lt-ink)) !important; opacity: 1; }
-/* Светлые темы: подпись «Баланс счёта» и описания в прогнозе («штиль»)
-   оставались светлыми на бумаге кошелька и погоды. */
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(.hud-wallet-balance small, .hud-wallet-balance em, .hud-wx-row-desc small) { color: var(--lt-ink-soft, var(--lt-ink)) !important; opacity: 1; }
+/* Светлые темы: подпись «Баланс счёта» оставалась светлой на бумаге кошелька. */
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(.hud-wallet-balance small, .hud-wallet-balance em) { color: var(--lt-ink-soft, var(--lt-ink)) !important; opacity: 1; }
 
 /* --- из css/views.css --- */
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-v-gun-col-head { color: color-mix(in srgb, var(--col) 65%, #000); }
@@ -752,3 +734,17 @@
 :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-v-monitor-bpm { color: color-mix(in srgb, var(--v-acc) 70%, #000); text-shadow: none; }
 :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-wv.is-forum :is(aside small, .no, .body .foot) { color: var(--x-ink-soft); }
 :root:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card .hud-prof-pill { color: #fff !important; }
+
+/* Своя тёмная тема телефона на светлой теме HUD (index.js, hud-phone-dark):
+   телефон — свой тёмный аппарат. Его буквы, бумага и линии снова свои, светлые
+   правила выше (они берут --lt-*) сами становятся тёмными внутри телефона. */
+:root.hud-phone-dark .hud-phone-emulator {
+  --lt-ink: #f1edf7;
+  --lt-ink-soft: rgba(241, 237, 247, .66);
+  --lt-line: rgba(255, 255, 255, .14);
+  --lt-paper: rgba(255, 255, 255, .08);
+  --lt-paper-2: rgba(255, 255, 255, .06);
+  --lt-solid: #0b0c12;
+  color: #f1edf7;
+  color-scheme: dark;
+}

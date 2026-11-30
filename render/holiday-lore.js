@@ -13,13 +13,14 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.90.23';
-import { settings } from '../settings.js?v=23.90.23';
-import { добавитьПодсказку, убратьПодсказкиПраздника, убратьПодсказкиПоКлючу } from '../turn-notes.js?v=23.90.23';
-import { праздникиГода } from './holidays.js?v=23.90.23';
-import { раскрывашка } from './fold.js?v=23.90.23';
-import { старина } from '../era.js?v=23.90.23';
-import { примерМета } from '../sample-meta.js?v=23.90.23';
+import { escapeHtml } from '../utils.js?v=23.90.24';
+import { settings } from '../settings.js?v=23.90.24';
+import { полеВкл } from '../deep-fields.js?v=23.90.24';
+import { добавитьПодсказку, убратьПодсказкиПраздника, убратьПодсказкиПоКлючу, принятыеПриглашения } from '../turn-notes.js?v=23.90.24';
+import { праздникиГода } from './holidays.js?v=23.90.24';
+import { раскрывашка } from './fold.js?v=23.90.24';
+import { старина } from '../era.js?v=23.90.24';
+import { примерМета } from '../sample-meta.js?v=23.90.24';
 
 const КЛЮЧ = 'tavernosHudHolidays';
 const ДЕНЬ = 864e5;
@@ -476,6 +477,7 @@ export function ответитьНаПодготовку(ключ, ответ) {
 export function подсказкаПодготовки(п, когда) {
   const дней = `${п.через} ${п.через === 1 ? 'day' : 'days'}`;
   if (п.ярмарка) return `A fair${п.имя !== ЯРМАРКА ? ` — «${п.модели}»` : ''} comes to town in ${дней} (${когда}): rare craftsmen, buyers, storytellers and carters from afar will be here for that one day. The player wants to get ready for it`;
+  if (п.встреча) return `The player accepted ${п.кто}'s invitation — «${п.модели}» — in ${дней} (${п.когдаСюжет && String(п.когдаСюжет).includes(когда) ? п.когдаСюжет : когда + (п.когдаСюжет ? ', ' + п.когдаСюжет : '')}). The player wants to get ready for it`;
   return `«${п.модели}» starts in ${дней} (${когда})${п.о ? ': ' + безТочки(п.о) : ''}`;
 }
 
@@ -484,6 +486,16 @@ export function подсказкаПодготовки(п, когда) {
 // напоминает своя заметка (turn-notes.js), поэтому в вокруг() их нет.
 function кандидатыПодготовки(сцена) {
   const все = settings.holidayGen === false ? вокруг(сцена).filter(п => п.ярмарка) : вокруг(сцена);
+  // Встречи: принятые приглашения с датой (turn-notes.js) — свидание, ужин,
+  // поездка. Готовятся так же, как к празднику: шаги плана, «Начать подготовку?».
+  if (settings.datePrep !== false && полеВкл(settings, 'ui.meet')) {
+    let встречи = [];
+    try { встречи = принятыеПриглашения(); } catch (_) { встречи = []; }
+    for (const в of встречи) {
+      const д = new Date(в.дата), день = Date.UTC(д.getUTCFullYear(), д.getUTCMonth(), д.getUTCDate());
+      все.push({ id: 'inv|' + в.id, имя: в.что, модели: в.что, о: '', кто: в.кто, когдаСюжет: в.когда, дата: день, год: д.getUTCFullYear(), через: Math.round((день - сцена) / ДЕНЬ), встреча: true });
+    }
+  }
   if (settings.enableEraHolidays === false) return все;
   const скрытые = скрытыеПраздникиЭпохи();
   const год = new Date(сцена).getUTCFullYear();
@@ -538,9 +550,9 @@ export function плашкаПодготовки(сценаДата) {
   }
   const п = кандидаты.find(п => п.через > 0 && п.через <= n && !х.ответы[ключ(п)]);
   if (!п) return html;
-  const данные = { ключ: ключ(п), имя: п.имя, модели: п.модели, о: п.о || '', когда: когдаСтрокой(п), через: п.через, срок: срок(п), дата: п.дата, ярмарка: !!п.ярмарка, текст: подсказкаПодготовки(п, когдаСтрокой(п)) };
+  const данные = { ключ: ключ(п), имя: п.имя, модели: п.модели, о: п.о || '', когда: когдаСтрокой(п), через: п.через, срок: срок(п), дата: п.дата, ярмарка: !!п.ярмарка, ...(п.встреча ? { встреча: true, кто: п.кто } : {}), текст: подсказкаПодготовки(п, когдаСтрокой(п)) };
   return html + `<div class="hud-holprep" data-hol-key="${escapeHtml(данные.ключ)}" data-hol-text="${escapeHtml(данные.текст)}" data-hol-prep="${escapeHtml(JSON.stringify(данные))}">`
-    + раскрывашка('hud-holprep-fold', голова(п, срок(п)), п.о ? `<p class="hud-holprep-about">${escapeHtml(п.о)}</p>` : '')
+    + раскрывашка('hud-holprep-fold', голова(п, (п.встреча ? escapeHtml(п.кто) + ' · ' : '') + срок(п)), п.о ? `<p class="hud-holprep-about">${escapeHtml(п.о)}</p>` : '')
     + `<div class="hud-holprep-ask"><span>Начать подготовку?</span><button type="button" data-hud-holprep="gen">✨ Да, сгенерировать подготовку</button><button type="button" data-hud-holprep="yes">Просто сообщить модели</button><button type="button" data-hud-holprep="no">Без подготовки</button></div></div>`;
 }
 
@@ -556,7 +568,7 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
       if (шаг.dataset.hudPrepdrop !== undefined) {
         // Окно подтверждения (confirm-erase.js): подготовка уходит совсем.
         const ключ = шаг.dataset.hudPrepdrop;
-        import('../confirm-erase.js?v=23.90.23').then(м => м.уверены({
+        import('../confirm-erase.js?v=23.90.24').then(м => м.уверены({
           что: `«${шаг.dataset.name || ''}»`, текст: 'Подготовка уберётся совсем: модель перестанет её получать, а список шагов пропадёт.', кнопка: 'Убрать',
         })).then(да => {
           if (!да) return;
@@ -592,7 +604,7 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
       let данные = null;
       try { данные = JSON.parse(плашка.dataset.holPrep || 'null'); } catch (_) { данные = null; }
       if (!данные) return;
-      import('./holiday-prep.js?v=23.90.23').then(м => м.открытьПодготовку(данные))
+      import('./holiday-prep.js?v=23.90.24').then(м => м.открытьПодготовку(данные))
         .catch(err => console.error('[TavernOS HUD] окно подготовки не загрузилось:', err));
       return;
     }

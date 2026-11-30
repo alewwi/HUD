@@ -143,7 +143,15 @@ let текстЧата = '';
 // (летопись, разгрузка) удалены, иначе второй прогон шёл бы по готовому.
 function записатьЧат() {
   fs.mkdirSync(path.dirname(путьЧата()), { recursive: true });
-  fs.writeFileSync(путьЧата(), текстЧата);
+  // BENCH_LOOK — файл с видом чата (tavernOS_hud_look): цвета и оформление чужого чата без его текста.
+  let текст = текстЧата;
+  if (process.env.BENCH_LOOK) {
+    const [шапка, ...прочее] = текст.split(String.fromCharCode(10));
+    const ш = JSON.parse(шапка);
+    ш.chat_metadata.tavernOS_hud_look = JSON.parse(fs.readFileSync(process.env.BENCH_LOOK, "utf8"));
+    текст = [JSON.stringify(ш), ...прочее].join(String.fromCharCode(10));
+  }
+  fs.writeFileSync(путьЧата(), текст);
   const файлы = path.join(ДАННЫЕ, 'default-user', 'user', 'files');
   if (fs.existsSync(файлы)) for (const f of fs.readdirSync(файлы)) if (/^hud-/.test(f)) fs.rmSync(path.join(файлы, f), { force: true });
 }
@@ -549,6 +557,30 @@ async function сценарийLight(стр) {
   return { ...р, ждали: ждали.length + " с", стало: ждали[ждали.length - 1], ...вст };
 }
 
+// Произвольный замер: выражение из BENCH_JS, результат — в итоги.
+async function сценарийJs(стр) {
+  if (process.env.BENCH_PRE) {
+    await стр.eval(process.env.BENCH_PRE);
+    await пауза(2500);
+    await стр.send("Page.reload", {});
+    await пауза(15000);
+    await стр.eval("(async () => { await SillyTavern.getContext().openCharacterChat('perf-bench'); })()").catch(() => {});
+    await пауза(10000);
+  }
+  const итог = await стр.eval(process.env.BENCH_JS || "null");
+  // BENCH_SHOT — снимок экрана после выражения; BENCH_JS2 — второе выражение и второй снимок.
+  if (process.env.BENCH_SHOT) {
+    for (const [i, выр] of [[1, null], [2, process.env.BENCH_JS2]]) {
+      if (i === 2 && !выр) break;
+      if (выр) await стр.eval(выр);
+      await пауза(800);
+      const { data } = await стр.send("Page.captureScreenshot", { format: "png" });
+      fs.writeFileSync(process.env.BENCH_SHOT.replace(/\.png$/i, "-" + i + ".png"), Buffer.from(data, "base64"));
+    }
+  }
+  return итог;
+}
+
 // --- Прогон профиля -------------------------------------------------------------------
 async function прогнатьПрофиль(профиль) {
   const п = ПРОФИЛЬ[профиль];
@@ -603,6 +635,7 @@ async function прогнатьПрофиль(профиль) {
       await шаг('stream', () => сценарийStream(стр));
       await шаг('more', () => сценарийMore(стр, профиль));
       await шаг('shot', () => сценарийShot(стр, профиль, прогон));
+      await шаг('js', () => сценарийJs(стр));
       await шаг('light', () => сценарийLight(стр));
       await шаг('dump', () => сценарийDump(стр, профиль, прогон));
       итоги.push(r);
