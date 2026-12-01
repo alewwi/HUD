@@ -21,13 +21,13 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.27';
-import { escapeHtml } from './utils.js?v=23.90.27';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.27';
-import { т } from './i18n.js?v=23.90.27';
-import { выборСводки } from './summary-fields.js?v=23.90.27';
+import { settings, defaultSettings } from './settings.js?v=23.90.28';
+import { escapeHtml } from './utils.js?v=23.90.28';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.28';
+import { т } from './i18n.js?v=23.90.28';
+import { выборСводки } from './summary-fields.js?v=23.90.28';
 
-// --- Сколько HUD ---------------------------------------------------------------
+// --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
 // а не только блоки: в «Полном» включено всё. Вне уровней — то, что выбирают
 // по вкусу, а не по размеру (чей телефон, характер истории, эпоха, правила 18+),
@@ -159,7 +159,7 @@ const ВАРИАНТЫ = {
     ['button', 'Только по кнопке', 'Ответы приходят без HUD, а под каждым — кнопка «➕ Создать HUD». HUD пишется, только когда вы её нажмёте.'],
   ],
 };
-const ЗАГОЛОВКИ = { level: '📦 Сколько HUD', adult: '🔞 Сцены 18+', model: '🧠 Какая модель', appear: '🔌 Как появляется HUD' };
+const ЗАГОЛОВКИ = { level: '📦 Какой HUD', adult: '🔞 Сцены 18+', model: '🧠 Какая модель', appear: '🔌 Как появляется HUD' };
 
 function ряд(что) {
   const выбран = выборСейчас(что);

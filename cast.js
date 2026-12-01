@@ -22,13 +22,13 @@
 //    Не понять — ничего не трогаем. Омегаверс, mpreg, трансгендерность и
 //    интерсекс-тела — исключение: там решает модель.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.27';
-import { ручнойПол, очиститьКарточку } from './manual-gender.js?v=23.90.27';
-import { settings } from './settings.js?v=23.90.27';
-import { namesLikelySame, normalizeNameText, запомнитьРазныхЛюдей } from './names.js?v=23.90.27';
-import { полПерсонажа, МЕТКА_ПОЛА } from './render/scene-body.js?v=23.90.27';
-import { текущаяГруппа } from './group-cards.js?v=23.90.27';
-import { имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.27';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.28';
+import { ручнойПол, очиститьКарточку } from './manual-gender.js?v=23.90.28';
+import { settings } from './settings.js?v=23.90.28';
+import { namesLikelySame, normalizeNameText, запомнитьРазныхЛюдей } from './names.js?v=23.90.28';
+import { полПерсонажа, МЕТКА_ПОЛА } from './render/scene-body.js?v=23.90.28';
+import { текущаяГруппа } from './group-cards.js?v=23.90.28';
+import { имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.28';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const строка = (v) => {

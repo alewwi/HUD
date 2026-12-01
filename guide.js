@@ -11,10 +11,10 @@
 //     настройки» (код и название) и словарь вопросиков (что это).
 // Слева оглавление по разделам, сверху поиск по всему тексту.
 
-import { английский, т } from './i18n.js?v=23.90.27';
-import { escapeHtml } from './utils.js?v=23.90.27';
-import { TAB_HELP, findTermHelp } from './help.js?v=23.90.27';
-import { КАТАЛОГ } from './deep-fields.js?v=23.90.27';
+import { английский, т } from './i18n.js?v=23.90.28';
+import { escapeHtml } from './utils.js?v=23.90.28';
+import { TAB_HELP, findTermHelp } from './help.js?v=23.90.28';
+import { КАТАЛОГ } from './deep-fields.js?v=23.90.28';
 
 let открыто = false;
 const э = (s) => escapeHtml(String(s ?? ''));

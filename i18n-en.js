@@ -3509,7 +3509,7 @@ export const СЛОВАРЬ_EN = {
   "Лорбуки для отдельного запроса": "Lorebooks for the separate request",
   "Помощники": "Helpers",
   "Служебное": "Maintenance",
-  "Сколько HUD": "How much HUD",
+  "Какой HUD": "HUD level",
   "Сцены 18+": "18+ scenes",
   "Какая модель": "Which model",
   "Как появляется HUD": "How the HUD appears",

@@ -665,7 +665,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.27**:
+The latest version is **23.90.28**:
+
+- The "Light / Normal / Full" levels in Quick start are called "📦 HUD level".
 
 - Examples in code, tests and stands use only made-up people and text; the World stand builds again.
 

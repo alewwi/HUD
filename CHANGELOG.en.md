@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.28 — 2026-12-01
+
+### Changed
+- The setting with the "Light / Normal / Full" levels is now called "📦 HUD level" (it was "How much HUD", which sounded as if the HUD could be written several times in one reply). In Russian it is «Какой HUD». Where: Settings → 🚀 Quick start.
+
 ## 23.90.27 — 2026-12-01
 
 ### Changed
