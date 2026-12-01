@@ -9,7 +9,7 @@
 // него и шлёт обычное событие input — сохранение, применение темы и шаги
 // «Отменить» работают как раньше (events.js).
 
-import { settings } from './settings.js?v=23.90.28';
+import { settings } from './settings.js?v=23.90.29';
 
 // Какая плашка показывает цвет: первый найденный селектор в карточке.
 // zoom — для крупных частей (телефон, сцена), чтобы влезли в окно.
@@ -149,27 +149,34 @@ export function открытьПалитру(поле) {
 
   const полосы = { h: $('[data-cp="h"]'), s: $('[data-cp="s"]'), l: $('[data-cp="l"]') };
   const hex = $('.hud-cp-hex');
+  // Точный цвет: набранный HEX, образец, «было» пишем как есть. Через
+  // целые H/S/L цвет округлялся (#de859f → #de87a1), и сохранялся не тот,
+  // что выбрали. Ползунки двигают — тогда цвет считается из H/S/L.
+  let точный = null;
+  const полный = (v) => { let x = String(v || '').trim().toLowerCase(); if (!x.startsWith('#')) x = '#' + x; if (x.length === 4) x = '#' + [...x.slice(1)].map(c => c + c).join(''); return x; };
+  const взять = (v) => { точный = полный(v); ({ h, s, l } = hexВhsl(точный)); };
   const показать = (писать = true) => {
-    const цвет = hslВhex(h, s, l);
+    const цвет = точный || hslВhex(h, s, l);
     полосы.h.value = h; полосы.s.value = s; полосы.l.value = l;
     окно.style.setProperty('--cp-h', h); окно.style.setProperty('--cp-s', s + '%'); окно.style.setProperty('--cp-l', l + '%');
     $('.hud-cp-now').style.background = цвет;
     if (document.activeElement !== hex) hex.value = цвет;
     if (писать && поле.value !== цвет) { поле.value = цвет; поле.dispatchEvent(new Event('input', { bubbles: true })); }
   };
-  for (const [к, п] of Object.entries(полосы)) п.addEventListener('input', () => { if (к === 'h') h = +п.value; else if (к === 's') s = +п.value; else l = +п.value; показать(); });
+  for (const [к, п] of Object.entries(полосы)) п.addEventListener('input', () => { точный = null; if (к === 'h') h = +п.value; else if (к === 's') s = +п.value; else l = +п.value; показать(); });
   hex.addEventListener('input', () => {
     const v = hex.value.trim().replace(/^([^#])/, '#$1');
-    if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)) { ({ h, s, l } = hexВhsl(v)); показать(); }
+    if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)) { взять(v); показать(); }
   });
-  $('.hud-cp-sw').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; ({ h, s, l } = hexВhsl(b.dataset.c)); показать(); });
-  $('.hud-cp-was').addEventListener('click', () => { ({ h, s, l } = hexВhsl(исходное)); показать(); });
+  $('.hud-cp-sw').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; взять(b.dataset.c); показать(); });
+  $('.hud-cp-was').addEventListener('click', () => { if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(исходное || '').trim())) взять(исходное); else ({ h, s, l } = hexВhsl(исходное)); показать(); });
   $('.hud-cp-ok').addEventListener('click', () => закрыть(false));
   $('.hud-cp-cancel').addEventListener('click', () => закрыть(true));
   окно.addEventListener('click', (e) => { if (e.target === окно) закрыть(false); });
   const клавиши = (e) => { if (e.key === 'Escape') { e.stopPropagation(); закрыть(true); } else if (e.key === 'Enter' && e.target === hex) закрыть(false); };
   document.addEventListener('keydown', клавиши, true);
   открыто = { поле, исходное, окно, клавиши };
+  if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(исходное || '').trim())) точный = полный(исходное);
   показать(false);
   setTimeout(() => полосы.h.focus({ preventScroll: true }), 0);
 }

@@ -667,6 +667,8 @@
   text-shadow: none !important; animation: hud-name-sheen 4s linear infinite !important;
 }
 @keyframes hud-name-sheen { to { background-position: -200% 0; } }
+/* «Уменьшить движение»: блеск имени шёл мимо общего запрета (правило выше сильнее). */
+@media (prefers-reduced-motion: reduce) { :root.hud-name-sheen .hud-os-card .hud-header .hud-title { animation: none !important; } }
 
 /* --- Сердечки у доверия («奇迹之夜», heartBurst) — цвета темы --------------
    Табличка справа, левее значка группы: подпись «Доверие», «?» и значки

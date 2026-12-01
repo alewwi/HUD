@@ -174,7 +174,7 @@ The list is built from the "🔬 Fine tuning" catalog and the question-mark dict
 
 ### Data in the card
 - **A character died or left, but Life still counts them.** Press the bin next to their name in weight, sleep or wardrobe. Bring them back at the bottom of Life, in "Not counted".
-- **A relative disappeared from the tree.** The tree takes kinship from the chronicle; check "🌳 HUD messages for the family tree". If the model wrote kinship only through a third person ("Jonathan's son"), the person appears once their name shows up in the turns.
+- **A relative disappeared from the tree.** The tree takes kinship from the chronicle; check "🌳 HUD messages for the family tree". If the model wrote kinship only through a third person ("Benedict's son"), the person appears once their name shows up in the turns.
 - **A wrong entry in memory, relationships or the phone.** Turn on 🗑 and remove the plate, or fix it with ✎.
 - **The model marked the end of a pregnancy by mistake.** Press "Undo" on the plate.
 

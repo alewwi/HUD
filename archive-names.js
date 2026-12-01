@@ -12,8 +12,8 @@
 // имени счёл бы их одним. Одно имя без фамилии («Вера») идёт к человеку,
 // только если подходит ровно один; иначе остаётся как есть.
 
-import { namesLikelySame, namePhoneticLatin } from './names.js?v=23.90.28';
-import { имяБезПриставки } from './utils.js?v=23.90.28';
+import { namesLikelySame, namePhoneticLatin } from './names.js?v=23.90.29';
+import { имяБезПриставки } from './utils.js?v=23.90.29';
 
 // Имя для сверки родни: без регистра, кавычек и скобок, ё как е.
 export const нормаИмени = (s) => имяБезПриставки(String(s || '')).toLowerCase().replace(/ё/g, 'е').replace(/[«»"“”()]/g, ' ').replace(/\s+/g, ' ').trim();

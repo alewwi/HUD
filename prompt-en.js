@@ -23,6 +23,12 @@ const ЗАМЕНЫ = [
   ['Write all HUD values in Russian, even if', 'Write all HUD values in English, even if'],
   ['the HUD expands them into Russian itself', 'the HUD expands them into words itself'],
   ['The place is in Russian words', 'The place is in English words'],
+  // Правило о кодах и карта тела: три места ещё просили русских значений,
+  // споря со строкой LANG и с последней строкой инструкции.
+  ['values in Russian, and where a field asks', 'values in English, and where a field asks'],
+  ['values in Russian, or the whole English word', 'values in English, or the whole English word'],
+  ['are ordinary Russian words', 'are ordinary English words'],
+  ['Zones are ordinary Russian body-part words', 'Zones are ordinary English body-part words'],
 
   // Телефон.
   ['«Вчера, 22:30»', '«Yesterday, 22:30»'],

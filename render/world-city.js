@@ -5,9 +5,9 @@
 // Оформление — в духе остальной вкладки, газетной полосы: биржевая сводка,
 // театральные билеты, сводка происшествий.
 
-import { escapeHtml, applyTooltips } from '../utils.js?v=23.90.28';
-import { settings } from '../settings.js?v=23.90.28';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.28';
+import { escapeHtml, applyTooltips } from '../utils.js?v=23.90.29';
+import { settings } from '../settings.js?v=23.90.29';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.29';
 // В средневековье — свои заголовки и без «ADMIT ONE» на билетах.
 const средневековье = () => старина();
 
@@ -78,7 +78,9 @@ const подписьВида = (слово, запасное) => {
 export function разборАфиши(rows) {
   return (Array.isArray(rows) ? rows : []).map(row => {
     const ч = части(row);
-    const вид = ч.length > 1 ? ВИДЫ_АФИШИ.find(([, rx]) => rx.test(ч[0])) : null;
+    // Вид — только с начала слова: кусок внутри другого слова («party» в
+    // чужом слове, «клуб» в «клубнике») давал неоновый «Клуб» не тому событию.
+    const вид = ч.length > 1 ? ВИДЫ_АФИШИ.find(([, rx]) => new RegExp(`(?<![\\p{L}])(?:${rx.source})`, 'iu').test(ч[0])) : null;
     const [ключ, значок, подпись] = вид ? [вид[0], вид[2], вид[3]] : ['other', '📅', ч.length > 2 ? подписьВида(ч[0], 'Событие') : 'Событие'];
     return { ключ, значок, подпись, название: ч.length > 1 ? ч[1] : ч[0], где: ч.length > 2 ? ч.slice(2).join(' · ') : '' };
   });

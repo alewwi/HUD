@@ -9,14 +9,14 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.90.28';
-import { settings } from '../settings.js?v=23.90.28';
-import { namesLikelySame } from '../names.js?v=23.90.28';
-import { раскрывашка } from './fold.js?v=23.90.28';
-import { видМираСтарины } from './medieval-views.js?v=23.90.28';
-import { видБлока } from './views.js?v=23.90.28';
-import { подЗамками, замокСтроки, кнопкаЗамка } from './faction-locks.js?v=23.90.28';
-import { безЛюдей } from '../faction-groups.js?v=23.90.28';
+import { escapeHtml } from '../utils.js?v=23.90.29';
+import { settings } from '../settings.js?v=23.90.29';
+import { namesLikelySame } from '../names.js?v=23.90.29';
+import { раскрывашка } from './fold.js?v=23.90.29';
+import { видМираСтарины } from './medieval-views.js?v=23.90.29';
+import { видБлока } from './views.js?v=23.90.29';
+import { подЗамками, замокСтроки, кнопкаЗамка } from './faction-locks.js?v=23.90.29';
+import { безЛюдей } from '../faction-groups.js?v=23.90.29';
 
 /** «Гильдия | Лилиан | 80 | уважают | за что» → { кто, к, число, как, почему }. */
 export function разобратьФракцию(строка) {
@@ -33,7 +33,7 @@ const ключ = (ф) => String(ф.кто).toLowerCase().replace(/ё/g, 'е').re
 // К кому строка: игрок, персонаж или (при одной цели) — та, что в настройке.
 function цельСтроки(ф, игрок, персонаж, режим) {
   const к = ф.к;
-  // Строка про третьего («Персонал башни | Клара Прескотт | -100») — не игроку и не
+  // Строка про третьего («Персонал башни | Агата Фэрроу | -100») — не игроку и не
   // персонажу: раньше в режиме «к игроку» она вставала под именем игрока.
   const это = (имя) => !!(к && имя && (namesLikelySame(к, имя) || namesLikelySame(имя, к)));
   if (к && (игрок || персонаж) && !/\{\{(?:user|char)\}\}|^(?:user|player|игрок|вы|you|char|персонаж)$/iu.test(к.trim()) && !это(игрок) && !это(персонаж)) return 'other';

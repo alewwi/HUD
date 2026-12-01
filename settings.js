@@ -157,6 +157,9 @@ export const defaultSettings = {
   enableScars: true,
   // Кто чего не знает (карточка, заметки хода), замки доверия, обещания, «Тем временем».
   knowledgeLine: true,
+  // Антивсезнание (reply-knowledge.js): в ответе персонажа герои знают только
+  // то, что могли узнать; HUD и сводки — закулисье автора. Любой режим HUD.
+  antiOmniscience: true,
   // Ступени доверия (render/trust-stages.js): шкала −100…100, следующая ступень —
   // с разрешения игрока ('ask') или сама ('free'); свои ступени — [{ min, name }].
   trustLocks: true,
@@ -740,7 +743,7 @@ export const defaultSettings = {
   cardBgStart: '#0f0f14', cardBgEnd: '#0f0f14', cardBgAlpha: 15,
   infoBlockBgStart: '#000000', infoBlockBgEnd: '#000000', infoBlockBgAlpha: 15,
   memoryBgStart: '#15121c', memoryBgEnd: '#0d0d14', memoryBgAlpha: 22,
-  memoryAccent: '#8c5ad2', memoryGlowAlpha: 28, memoryBlur: 8, memoryMaxHeight: 300, tabMaxHeight: 0,
+  memoryAccent: '#8c5ad2', memoryGlowAlpha: 28, memoryBlur: 8, memoryMaxHeight: 0, tabMaxHeight: 0,
 
   topBarBg: '#0f0f14', topBarAlpha: 25,
   tabsBg: '#000000', tabsAlpha: 15,

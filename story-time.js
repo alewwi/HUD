@@ -24,10 +24,10 @@
 //
 // Ручные отметки — в метаданных чата: hud_flashback = { [номер]: 'past' | 'present' }.
 
-import { parseSceneDate } from './history-analyzer.js?v=23.90.28';
-import { разборХода } from './render/carryover.js?v=23.90.28';
-import { extractHudBlock } from './hud-block.js?v=23.90.28';
-import { развернутьHUD } from './offload.js?v=23.90.28';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.29';
+import { разборХода } from './render/carryover.js?v=23.90.29';
+import { extractHudBlock } from './hud-block.js?v=23.90.29';
+import { развернутьHUD } from './offload.js?v=23.90.29';
 
 const ПОЛЕ = 'hud_flashback';
 const ЧАС = 3600e3;
@@ -112,12 +112,33 @@ export function ручныеОтметки() {
   return объект(з) ? з : {};
 }
 
+// Отметка привязана к самому сообщению (время отправки), а не к номеру:
+// после удаления сообщения выше номера сдвигаются, и отметка «флешбэк»
+// переезжала на соседний ход, а новый ответ на месте удалённого сразу
+// становился прошлым. Старые отметки по номеру читаем, пока их не переставят.
+// Свайп меняет send_date сообщения на дату своего варианта, поэтому берём дату
+// первого варианта (swipe_info[0]): она у хода одна на все свайпы.
+const ключОтметки = (m, i) => {
+  const первый = m && Array.isArray(m.swipe_info) && m.swipe_info[0] ? m.swipe_info[0].send_date : undefined;
+  const д = первый !== undefined && первый !== null && String(первый).trim() ? первый : m && m.send_date;
+  return д !== undefined && д !== null && String(д).trim() ? 'd:' + String(д).trim() : String(i);
+};
+const отметкаХода = (ручные, chat, i) => {
+  const м = chat[i];
+  const р = ручные[ключОтметки(м, i)] ?? (м && м.send_date ? ручные['d:' + String(м.send_date).trim()] : undefined) ?? ручные[i];
+  return р === 'past' || р === 'present' ? р : '';
+};
+
 /** Отметить ход: 'past' — это флешбэк, 'present' — не флешбэк, null — как решит HUD. */
 export function отметитьХод(номер, как) {
   const ctx = контекст(), мета = метаЧата(ctx);
   if (!мета || !Number.isInteger(номер) || номер < 0) return false;
   const з = { ...ручныеОтметки() };
-  if (как === 'past' || как === 'present') з[номер] = как; else delete з[номер];
+  const сообщение = Array.isArray(ctx && ctx.chat) ? ctx.chat[номер] : null;
+  delete з[номер];
+  if (сообщение && сообщение.send_date) delete з['d:' + String(сообщение.send_date).trim()];
+  const ключ = ключОтметки(сообщение, номер);
+  if (как === 'past' || как === 'present') з[ключ] = как; else delete з[ключ];
   if (Object.keys(з).length) мета[ПОЛЕ] = з; else delete мета[ПОЛЕ];
   кэш = null;
   try { (ctx.saveMetadataDebounced || ctx.saveMetadata || (() => {})).call(ctx); } catch (_) { /* запишется со следующим сохранением чата */ }
@@ -289,7 +310,7 @@ export function картаВремени(chat = чатСейчас()) {
     if (до.length === х.length && до.slice(0, -1).every((з, k) => тоЖе(з, х[k]))) {
       const н = chat.length - 1;
       const с = { ...кэш.доПоследнего };
-      const р = ручные[н] === 'past' || ручные[н] === 'present' ? ручные[н] : '';
+      const р = отметкаХода(ручные, chat, н);
       кэш.карта = кэш.карта.slice();
       кэш.карта[н] = шаг(с, chat[н], р);
       кэш.хвост = х;
@@ -301,7 +322,7 @@ export function картаВремени(chat = чатСейчас()) {
   let доПоследнего = { ...с };
   for (let i = 0; i < chat.length; i++) {
     if (i === chat.length - 1) доПоследнего = { ...с };
-    const р = ручные[i] === 'past' || ручные[i] === 'present' ? ручные[i] : '';
+    const р = отметкаХода(ручные, chat, i);
     карта[i] = шаг(с, chat[i], р);
   }
   кэш = { chat, n: chat.length, мета, отметки, длины: длиныЧата(chat), сверено: Date.now(), хвост: х, карта, доПоследнего };

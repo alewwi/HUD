@@ -6,12 +6,12 @@
 // index.js импортирует отсюда только buildDiaryHTML и hudHasMeaningfulDiary —
 // остальное экспортируется для тестов и внутренних нужд домена.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки } from '../utils.js?v=23.90.28';
-import { settings } from '../settings.js?v=23.90.28';
-import { ико } from './view-icons.js?v=23.90.28';
-import { английский } from '../i18n.js?v=23.90.28';
-import { видБлока } from './views.js?v=23.90.28';
-import { видДневника, видДневникаТела } from './views-diary.js?v=23.90.28';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки } from '../utils.js?v=23.90.29';
+import { settings } from '../settings.js?v=23.90.29';
+import { ико } from './view-icons.js?v=23.90.29';
+import { английский } from '../i18n.js?v=23.90.29';
+import { видБлока } from './views.js?v=23.90.29';
+import { видДневника, видДневникаТела } from './views-diary.js?v=23.90.29';
 
 // Дневник: словарь эмоциональных синонимов. Раньше всё сводилось к
 // четырём темам (sad / angry / panic / neutral) — «скука», «презрение»,
@@ -55,6 +55,20 @@ export const ТЕМЫ_ДНЕВНИКА = {
   // не влюблённость, защита — не верность.
   embarrassment: { имя: 'смущение', пример: 'смущение', значок: 'blush' }, tenderness: { имя: 'нежность', пример: 'нежность', значок: 'hearts' },
   protection: { имя: 'защита', пример: 'protective', значок: 'shield' },
+};
+
+// Слова настроения для промпта: по одному на каждую тему листа, от светлых к
+// тёмным. Раньше модель видела девять примеров и в чатах писала «anger»
+// чаще всего остального: брала слово из примера. Каждое слово ведёт ровно
+// в свою тему (тест в tests/wave3.mjs сверяет через normalizeDiaryMood).
+export const СЛОВА_НАСТРОЕНИЯ = {
+  neutral: 'calm', peace: 'peaceful', cozy: 'cozy', joy: 'joy', relief: 'relief', triumph: 'triumph',
+  love: 'love', tenderness: 'tenderness', devotion: 'devotion', protection: 'protective', respect: 'respect',
+  curiosity: 'curiosity', irony: 'irony', thrill: 'thrill', resolve: 'resolve', calc: 'calculation', control: 'control',
+  lust: 'lust', craving: 'strong desire', longing: 'longing', obsession: 'obsession', codependency: 'dependency', jealousy: 'jealousy',
+  realization: 'realization', embarrassment: 'embarrassment', shame: 'shame', guilt: 'guilt',
+  nervous: 'nervous', stress: 'stress', panic: 'fear', irritation: 'irritation', angry: 'anger', contempt: 'contempt', disgust: 'disgust',
+  cold: 'indifference', bored: 'boredom', apathy: 'apathy', disappointment: 'disappointment', sad: 'sadness', collapse: 'collapse', madness: 'madness',
 };
 
 // Слова ищем с начала слова: подстрокой «дно» ловилось в «холоДНОе»,
@@ -186,6 +200,7 @@ export function normalizeDiaryMood(value) {
       'thrill','thrilling','reckless','daring','bold','defiant','defiance','rebel','rebellious','hunt','hunting','predatory','bloodlust','gamble'
     ]},
     { key: 'calc', tests: [
+      'деловит','прагмат','businesslike','matter-of-fact','pragmat',
       'расчет','рассудит','аналит','следствен','процессуал','трезв','ясност','сосредоточ','собранност','фокус','стратег','методич','просчит','логик',
       'calculat','calculus','analytic','analytical','clinical','focus','focused','strategic','strategy','methodical','precise','precision','logic','logical','cold logic'
     ]},
@@ -202,6 +217,7 @@ export function normalizeDiaryMood(value) {
       'stress','stressed','tense','tension','pressure','strain','strained','overload','overloaded','overworked','under pressure','pressured'
     ]},
     { key: 'nervous', tests: [
+      'насторож','бдительн','wary','wariness','guarded','vigilant','vigilance',
       'нервоз','нервнич','нервн','нервы','мандраж','волнени','взволнован','ерзает','ерзан','неусидч','беспокойств','беспокоитс','взвинчен','на взводе','дергаетс','дерган','суетлив','теребит','кусает губ','места себе не',
       'nervous','nervousness','nervy','jittery','jitters','fidget','fidgety','restless','restlessness','antsy','edgy','on edge','keyed up','wound up','apprehensive','apprehension','unsettled','uneasy','butterflies','stage fright','concern','concerned','обеспокоен'
     ]},
@@ -226,6 +242,8 @@ export function normalizeDiaryMood(value) {
       'bored','boredom','boring','dull','dullness','tedious','tedium','monotony','monotonous','humdrum','uneventful','idle','idling','restive','killing time','nothing to do','yawn'
     ]},
     { key: 'cold', tests: [
+      // Месть в дневнике — «сухая», «холодная»: выдержанная, а не вспышка гнева.
+      'месть','мести','мстит','мщени','отомст','revenge','vengeance','vengeful',
       'равнодуш','безразлич','холодност','холодно относ','холоден','холодна','отстранен','отчужден','отчуждени','дистанц','бесстраст','безучаст','черств','ледян','холод','хладнокров','беспощадн','озноб','замкнут','закрылас','закрылс',
       'indifferent','indifference','uncaring','unmoved','detached','detachment','aloof','aloofness','distant','withdrawn','impassive','dispassionate','unfeeling','callous','cold','coldness','icy','frosty','remote','disinterested','disengaged'
     ]},

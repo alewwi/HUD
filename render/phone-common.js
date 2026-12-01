@@ -4,11 +4,11 @@
 // сообщения и сбор собеседников по строкам переписки. Лежит отдельно,
 // чтобы ни один из двух модулей не пришлось объявлять главным.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.28';
-import { разобратьАдресСообщения, escapeHtml, defeatWI, инициалыИмени } from '../utils.js?v=23.90.28';
-import { overrideAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.28';
-import { namesLikelySame } from '../names.js?v=23.90.28';
-import { G_ICONS } from './icons.js?v=23.90.28';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.29';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.29';
+import { overrideAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.29';
+import { namesLikelySame } from '../names.js?v=23.90.29';
+import { G_ICONS } from './icons.js?v=23.90.29';
 
 // Обращения без адресата: такие имена в собеседники не годятся.
 const GENERIC_PARTY = /^(все|всем|all|everyone|группа|group|чат|chat|вы|you|user|я|me)$/i;
@@ -38,7 +38,7 @@ export function msgTimeOf(raw) {
   return tail ? tail[1] : '';
 }
 export function avaFace(name, cls, fallbackBg, inner) {
-  const url = overrideAvatarUrl(name);
+  const url = адресДляCss(overrideAvatarUrl(name));
   const letter = String(name || '').trim() ? инициалыИмени(name, 1) : '?';
   const bg = fallbackBg && fallbackBg !== 'transparent' ? fallbackBg : 'none';
   return `<span class="${cls}${url ? ' has-img' : ''}" data-ava-auto="1" data-ava-name="${escapeHtml(String(name || ''))}` +

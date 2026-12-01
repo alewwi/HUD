@@ -4681,7 +4681,7 @@
 }
 
 /* --- Отношения: несколько людей под одной меткой --------------------------
-   «Остин Ларош, Дарен Ларош, Гордон Рид: предатели» — стопка кружков
+   «Остин Ларош, Дарен Ларош, Гордон Ларк: предатели» — стопка кружков
    (каждый своим цветом и аватаркой) и имена бейджами того же цвета. Работает
    в любом виде плашек: обычном, визитками, в узкой карточке. */
 .hud-pill-who { --тон: calc(var(--hud-tone-base, 330) + var(--тон-сдвиг, 0)); }
@@ -6775,9 +6775,19 @@ html:not(.hud-phone-noglow) body.noShadows .hud-phone-emulator .hud-pwx-temp { t
 /* История: виден один кадр пятен — текущий или выбранный ползунком. */
 .hud-heat-svg .z-frame { display: none; }
 .hud-heat-svg .z-frame.is-now { display: inline; }
-.hud-heat-time { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--hud-text-muted, #c3c2b7); }
-.hud-heat-time input { flex: 1; min-width: 60px; accent-color: var(--heat); }
-.hud-heat-time b { font-weight: 600; color: var(--hud-text, #eee); white-space: nowrap; }
+/* Подпись кадра сверху, ползунок — своей строкой на всю ширину. Раньше подпись
+   стояла справа от ползунка: «сейчас · 23:32» длиннее «ход назад · 23:25», и
+   ползунок шириной в 60px сдвигался и менял ширину прямо под пальцем —
+   значение прыгало туда-обратно, кадры моргали. */
+.hud-heat-time { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 6px; row-gap: 0; font-size: 10.5px; color: var(--hud-text-muted, #c3c2b7); }
+.hud-heat-time > span { grid-area: 1 / 1; }
+.hud-heat-time b { grid-area: 1 / 2; font-weight: 600; color: var(--hud-text, #eee); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Высота 28px — попасть пальцем; pan-y: вертикальный жест листает чат, вбок — ползунок.
+   Темы Таверны задают ползункам высоту 3px с !important: бегунок рисуется
+   крупным, а нажатие ловит только полоска в 3px. Рамку держим 28px, а видимую
+   полоску темы — тонкой внутри неё (фон по содержимому, поля сверху и снизу). */
+.hud-heat-time input { grid-area: 2 / 1 / 3 / 3; width: 100%; min-width: 0; height: 28px; margin: 0; accent-color: var(--heat); touch-action: pan-y; cursor: pointer; }
+.hud-heat .hud-heat-time input[type="range"] { box-sizing: border-box !important; height: 28px !important; padding: 12px 0 !important; margin: 0 !important; background-clip: content-box !important; }
 
 /* Слои. */
 .hud-heat.hide-heat .z-heat-layer, .hud-heat.hide-heat .hud-heat-row { display: none; }

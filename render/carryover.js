@@ -14,27 +14,28 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.28';
-import { проставитьДень } from './msg-feed.js?v=23.90.28';
-import { normalizeJSONData } from '../schema.js?v=23.90.28';
-import { settings } from '../settings.js?v=23.90.28';
-import { статусРужья } from '../codes.js?v=23.90.28';
-import { extractHudBlock } from '../hud-block.js?v=23.90.28';
-import { развернутьHUD } from '../offload.js?v=23.90.28';
-import { namesLikelySame } from '../names.js?v=23.90.28';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.28';
-import { readParsed, writeParsed } from '../store.js?v=23.90.28';
-import { разобратьПричину, сверитьСдвиг } from '../turn-notes.js?v=23.90.28';
-import { ключСлуха } from './rumor-times.js?v=23.90.28';
-import { применитьСтупени, ступениВкл, дополнитьШаги } from './trust-stages.js?v=23.90.28';
-import { getSafeUserName, имяБезПриставки } from '../utils.js?v=23.90.28';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.28';
-import { сPhoneST } from '../phone-st-link.js?v=23.90.28';
-import { полеВкл } from '../deep-fields.js?v=23.90.28';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.28';
-import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.28';
-import { подписьПеревода } from './msg-parts.js?v=23.90.28';
-import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.28';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.29';
+import { проставитьДень } from './msg-feed.js?v=23.90.29';
+import { normalizeJSONData } from '../schema.js?v=23.90.29';
+import { settings } from '../settings.js?v=23.90.29';
+import { статусРужья } from '../codes.js?v=23.90.29';
+import { extractHudBlock } from '../hud-block.js?v=23.90.29';
+import { развернутьHUD } from '../offload.js?v=23.90.29';
+import { namesLikelySame } from '../names.js?v=23.90.29';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.29';
+import { readParsed, writeParsed } from '../store.js?v=23.90.29';
+import { разобратьПричину, сверитьСдвиг } from '../turn-notes.js?v=23.90.29';
+import { ключСлуха } from './rumor-times.js?v=23.90.29';
+import { применитьСтупени, ступениВкл, дополнитьШаги } from './trust-stages.js?v=23.90.29';
+import { getSafeUserName, имяБезПриставки } from '../utils.js?v=23.90.29';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.29';
+import { сPhoneST } from '../phone-st-link.js?v=23.90.29';
+import { полеВкл } from '../deep-fields.js?v=23.90.29';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.29';
+import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.29';
+import { подписьПеревода } from './msg-parts.js?v=23.90.29';
+import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.29';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.29';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
@@ -640,7 +641,7 @@ export function mergeCarryOver(data, messageElement) {
 }
 // Возраст: HUD показывает то, что написала модель; расхождение с датой рождения
 // спрашивает у игрока карточка персонажа (age-check.js).
-export { возрастКДате } from '../age-check.js?v=23.90.28';
+export { возрастКДате } from '../age-check.js?v=23.90.29';
 // Переводы из переписки — сразу в кошельке (render/wallet-transfers.js), на обоих
 // телефонах: после зеркала переписка у каждого своя. Перевод «подтверждён»,
 // если модель записала такую же операцию в каком-то ходе с этим переводом:
@@ -689,7 +690,7 @@ function сЗеркалом(data) {
   if (!data || !телефонИгрокаВторым() || !data.phone2) return data;
   let персонаж = владелецТелефонаХода(data);
   if (!персонаж) { try { персонаж = текст(window.SillyTavern?.getContext?.()?.name2); } catch (_) { персонаж = ''; } }
-  // «THE WARDENS  Adrian Winslow» — приставка карточки, в переписке он просто Adrian Winslow.
+  // «THE WARDENS  Felix Rothwell» — приставка карточки, в переписке он просто Felix Rothwell.
   return зеркалоДвухТелефонов(data, { игрок: имяИгрока(), персонаж: имяБезПриставки(персонаж) });
 }
 function переносХодов(data, messageElement) {
@@ -939,14 +940,17 @@ export function дополнитьКарточкиСнимка(снимок, cha
   if (!нужно.length) return снимок;
   const ждут = new Set(нужно);
   const последнийХод = (() => { for (let j = chat.length - 1; j >= 0; j--) if (chat[j] && !chat[j].is_user) return j; return chat.length - 1; })();
+  // Убранное игроком (метка на ходе) — ни из этого хода, ни старше.
+  const убрано = new Map(нужно.map(c => [c, new Set()]));
   for (let j = chat.length - 1; j >= 0 && j >= chat.length - ГЛУБИНА_КАРТОЧКИ && ждут.size; j--) {
+    for (const c of ждут) for (const поле of ПОЛЯ_КАРТОЧКИ) if (убраноПоле(chat[j], String(c.N), поле)) убрано.get(c).add(поле);
     if (!тотЖеПоток(последнийХод, j, chat)) continue;
     const ход = чертыХода(chat[j]);
     if (!ход) continue;
     for (const c of [...ждут]) {
       const запись = ход.find(з => namesLikelySame(з.имя, String(c.N)) && з.поля['Внешность'] !== undefined);
       if (!запись) continue;
-      for (const [код, поле] of Object.entries(КАРТОЧКА)) if (пустоЗначение(c[код]) && запись.поля[поле] !== undefined) c[код] = запись.поля[поле];
+      for (const [код, поле] of Object.entries(КАРТОЧКА)) if (пустоЗначение(c[код]) && запись.поля[поле] !== undefined && !убрано.get(c).has(поле)) c[код] = запись.поля[поле];
       ждут.delete(c);
     }
   }
@@ -988,6 +992,11 @@ const ГЛУБИНА_ЧЕРТ = 300;
 // подтекст — свежие каждого хода, их не возвращаем.
 const КАРТОЧКА = { Ap: 'Внешность', C: 'Одежда', I: 'Инвентарь', Ln: 'Реплики', Fr: 'Страхи', Mrk: 'Следы на теле' };
 const ПОЛЯ_КАРТОЧКИ = Object.values(КАРТОЧКА);
+// Код поля по названию разбора — для меток «убрано игроком» (cleared-fields.js):
+// поле, убранное карандашом, из ходов до метки не возвращаем.
+const КОД_ПОЛЯ = { ...Object.fromEntries(Object.entries(КАРТОЧКА).map(([к, п]) => [п, к])),
+  'Кинк': 'Kn', 'Фетиш': 'Ft', 'Никогда не сделает': 'NG', 'Не возбуждает': 'NT', 'Последний секс': 'SxL', 'Количество партнеров': 'SxC', 'Регулярность секса': 'SxR' };
+const убраноПоле = (сообщение, имя, поле) => !!сообщение && !сообщение.is_user && убраноВХоде(сообщение, имя, КОД_ПОЛЯ[поле] || поле);
 const ГЛУБИНА_КАРТОЧКИ = 40;
 const короткаяЗапись = (c) => c && пустоЗначение(c['Внешность']);
 // Запись вне сцены целиком — без внешности и без одежды: по ней карточка
@@ -1063,11 +1072,15 @@ export function вернутьЧерты(data, messageElement) {
   const нужно = data.characters
     .map((c, i) => ({ i, имя: текст(c && c['Имя']), поля: УСТОЙЧИВЫЕ.filter(п => c && (пустоЗначение(c[п]) || (п === 'Последний секс' && короткаяИстория(c[п])))).concat(короткаяЗапись(c) && дополнятьВне ? ПОЛЯ_КАРТОЧКИ.filter(п => пустоЗначение(c[п])) : []), найдено: {}, дата: c && датаИстории(c['Последний секс']) }))
     .filter(x => x.имя && x.поля.length);
+  // Убранное игроком в этом ходу не возвращаем вовсе (cleared-fields.js).
+  for (const x of нужно) for (const п of x.поля) if (убраноПоле(chat[индекс], x.имя, п)) x.найдено[п] = undefined;
   if (!нужно.length) return пометитьВнеСцены(data);
 
   for (let j = Math.min(индекс, chat.length) - 1; j >= 0 && j >= индекс - ГЛУБИНА_ЧЕРТ; j--) {
     // Карточку ищем неглубоко: не нашлась — так и останется пустой.
     if (j === индекс - ГЛУБИНА_КАРТОЧКИ - 1) for (const x of нужно) for (const п of ПОЛЯ_КАРТОЧКИ) if (x.поля.includes(п) && !(п in x.найдено)) x.найдено[п] = undefined;
+    // Метка «убрано игроком» в этом ходу: старше неё это поле не ищем.
+    for (const x of нужно) for (const п of x.поля) if (!(п in x.найдено) && убраноПоле(chat[j], x.имя, п)) x.найдено[п] = undefined;
     // Флешбэк и настоящее (story-time.js): внешность, одежда и история близости
     // из другого куска времени — не про этот ход.
     if (!тотЖеПоток(индекс, j, chat)) continue;
@@ -1135,6 +1148,8 @@ function прежнийЦикл(chat, индекс, кто, имя, деньСе
   if (прошлоеЛи(индекс, chat)) return null;
   for (let j = Math.min(индекс, chat.length) - 1; j >= 0 && j >= индекс - ГЛУБИНА_ЦИКЛА; j--) {
     const сообщение = chat[j];
+    // Цикл убран игроком в этом ходу (cleared-fields.js) — старше не ищем.
+    if (сообщение && !сообщение.is_user && убраноВХоде(сообщение, кто === 'user' ? ИГРОК : имя, 'Mns')) return null;
     if (!сообщение || сообщение.is_user || !ЕСТЬ_ЦИКЛ.test(текст(сообщение.mes))) continue;
     if (прошлоеЛи(j, chat)) continue;
     const ход = разобратьХод(сообщение);
@@ -1163,6 +1178,7 @@ export function вернутьЦикл(data, messageElement) {
   const сейчас = деньСцены(data.scene && data.scene['Дата']);
   const дополнить = (о, кто, имя) => {
     if (!о || typeof о !== 'object' || !пустоЗначение(о['Цикл']) || беременна(о) || циклВыключен(кто)) return о;
+    if (chat[индекс] && убраноВХоде(chat[индекс], кто === 'user' ? ИГРОК : имя, 'Mns')) return о;
     const было = прежнийЦикл(chat, индекс, кто, имя, сейчас);
     if (!было) return о;
     const копия = { ...о, 'Цикл': сдвинутьЦикл(было.значение, было.дней) };

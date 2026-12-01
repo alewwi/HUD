@@ -14,8 +14,8 @@
 // Правка живёт, пока её не снимут; если модель потом пишет в то же поле
 // другое — это показывается как расхождение, а не чинится молча.
 
-import { settings } from './settings.js?v=23.90.28';
-import { namesLikelySame, упомянутВТексте } from './names.js?v=23.90.28';
+import { settings } from './settings.js?v=23.90.29';
+import { namesLikelySame, упомянутВТексте } from './names.js?v=23.90.29';
 
 const КЛЮЧ = 'tavernosHudEdits';
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -81,9 +81,12 @@ export function наложитьНаСнимок(к, все = правки()) {
     for (const [путь, п] of Object.entries(все)) {
       const [вид, ключ, кто] = путь.split('|');
       if (вид !== 'sec' || ключ !== ключСекрета(факт) || !кто || !['known', 'suspected'].includes(п.значение)) continue;
-      const знающие = Array.isArray(с.knw) ? с.knw : (с.knw = []);
+      // «knw»/«hd» модель пишет и строкой («Мира; Ада») — раньше такая строка
+      // заменялась одним отмеченным игроком, и остальные «забывали» секрет.
+      const списком = (v) => (Array.isArray(v) ? v : typeof v === 'string' && v.trim() ? v.split(/[;,]/).map(x => x.trim()).filter(Boolean) : []);
+      const знающие = с.knw = списком(с.knw);
       if (!знающие.some(x => тот(String((x && (x.n || x.name)) || x || ''), кто))) знающие.push({ n: кто, src: п.значение === 'known' ? 'узнал(а) — отметил игрок' : 'подозревает — отметил игрок' });
-      if (Array.isArray(с.hd)) с.hd = с.hd.filter(x => !тот(String(x || ''), кто));
+      if (с.hd !== undefined) с.hd = списком(с.hd).filter(x => !тот(String((x && (x.n || x.name)) || x || ''), кто));
     }
   }
   return к;

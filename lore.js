@@ -6,8 +6,8 @@
 // какие ключи активации у неё будут и как выглядит запись в формате World Info.
 // Сеть и диалог выбора книги живут в index.js: там есть контекст SillyTavern.
 
-import { escapeHtml } from './utils.js?v=23.90.28';
-import { английский } from './i18n.js?v=23.90.28';
+import { escapeHtml } from './utils.js?v=23.90.29';
+import { английский } from './i18n.js?v=23.90.29';
 
 // Уже виденные записи за эту сессию. Карточки отрисовываются сверху вниз,
 // поэтому первая встреча текста и есть его появление в истории. Ключ —
@@ -26,8 +26,8 @@ export function isNewLoreItem(text) {
   return true;
 }
 
-import { namePhoneticLatin, формыИмени } from './names.js?v=23.90.28';
-import { заменитьHudБлоки, hudБлоки } from './hud-block.js?v=23.90.28';
+import { namePhoneticLatin, формыИмени } from './names.js?v=23.90.29';
+import { заменитьHudБлоки, hudБлоки } from './hud-block.js?v=23.90.29';
 
 // Служебные слова, которые в ключи активации не годятся: они встречаются
 // в каждом втором сообщении и запись срабатывала бы постоянно.
@@ -177,7 +177,7 @@ export function окноКонтекстаЛора(chat, до, факт, ско�
   }
   const взять = (i) => ({ name: String(все[i] && все[i].name || ''), text: stripHudBlock(String(все[i] && все[i].mes || '')) });
   const хвост = [];
-  for (let i = начало; i <= конец; i++) хвост.push(взять(i));
+  for (let i = начало; i <= конец; i++) if (!(все[i] && все[i].is_system)) хвост.push(взять(i));
   if (первое < 0) return хвост.filter(m => m.text);
   const голова = [];
   for (let i = Math.max(0, первое - 1); i <= первое; i++) голова.push(взять(i));

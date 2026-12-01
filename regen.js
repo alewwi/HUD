@@ -5,20 +5,20 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { настройка, settings, defaultSettings, HUD_MAX_TOKENS_CAP } from './settings.js?v=23.90.28';
-import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.28';
-import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.28';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.28';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.28';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.28';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.28';
-import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.28';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.28';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.28';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.28';
-import { сводкаВыключена } from './summary-fields.js?v=23.90.28';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.28';
-import { getSafeUserName } from './utils.js?v=23.90.28';
+import { настройка, settings, defaultSettings, HUD_MAX_TOKENS_CAP } from './settings.js?v=23.90.29';
+import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.29';
+import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.29';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.29';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.29';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.29';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.29';
+import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.29';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.29';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.29';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.29';
+import { сводкаВыключена } from './summary-fields.js?v=23.90.29';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.29';
+import { getSafeUserName } from './utils.js?v=23.90.29';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в
@@ -620,7 +620,7 @@ export async function handleHudRegenButton(regenBtn) {
   // телефон): вторая затёрла бы её отмену и вставила свой ответ поверх.
   {
     const mes = regenBtn.closest('.mes, .hud-side-mes');
-    if (mes && основа.генерацииHUD.has(String(mes.getAttribute('mesid')))) {
+    if (mes && основа.генерацииHUD.has(основа.ключГенерацииHUD(mes.getAttribute('mesid')))) {
       основа.showHudToast('info', 'HUD', 'Для этого сообщения уже идёт генерация — дождись её или отмени.');
       return;
     }
@@ -641,7 +641,7 @@ export async function handleHudRegenButton(regenBtn) {
 
       let mesEl = regenBtn.closest('.mes, .hud-side-mes');
       const отмена = new AbortController();
-      const ключГенерации = String(mesEl && mesEl.getAttribute('mesid'));
+      const ключГенерации = основа.ключГенерацииHUD(mesEl && mesEl.getAttribute('mesid'));
       основа.генерацииHUD.set(ключГенерации, отмена);
       const отменено = () => отмена.signal.aborted;
       // Предел ожидания (Настройки → Как HUD получается → Перегенерация HUD):
@@ -779,7 +779,7 @@ export async function handleHudRegenButton(regenBtn) {
 
           for (let i = startIndex; i <= mesIdNum; i++) {
           let msg = chatData[i];
-          if (!msg) continue;
+          if (!msg || (msg.is_system && i !== mesIdNum)) continue;
           let role = regenRoleForBackend(msg.is_user ? 'user' : 'assistant');
           let content = msg.swipes && msg.swipes[msg.swipe_id] !== undefined ? msg.swipes[msg.swipe_id] : msg.mes;
           

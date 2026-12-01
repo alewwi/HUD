@@ -121,7 +121,7 @@
   background: repeating-linear-gradient(180deg, transparent 0 19px, rgba(60,90,140,.08) 19px 20px), #f3eee2; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 10px 18px -10px rgba(0,0,0,.6), 6px 6px 0 -2px #d9c48f, 6px 6px 0 -1px rgba(0,0,0,.15); }
 .hud-vp-redact-tab { position: absolute; left: 0; top: -14px; padding: 2px 10px 3px; border-radius: 6px 6px 0 0; background: #d9c48f; font: 800 .6em/1.2 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #5a4520; }
 .hud-vp-redact-clip { position: absolute; right: 52px; top: -8px; width: 10px; height: 26px; border: 2px solid #9aa0a8; border-radius: 6px; border-bottom-color: transparent; transform: rotate(8deg); }
-.hud-vp-redact-photo { position: absolute; right: 10px; top: -6px; padding: 3px 3px 9px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.3); transform: rotate(4deg); }
+.hud-vp-redact-photo { position: absolute; right: 10px; top: -6px; padding: 3px 3px 9px; background: var(--hud-paper); box-shadow: 0 2px 4px rgba(0,0,0,.3); transform: rotate(4deg); }
 .hud-vp-redact-photo .hud-v-face { width: 30px; height: 30px; border-radius: 1px; background-size: cover; background-position: center; filter: grayscale(.6); }
 .hud-vp-redact-photo .hud-v-face.has-img { color: transparent; text-shadow: none; }
 .hud-vp-redact-stamp { position: absolute; right: 8px; bottom: 8px; padding: 2px 6px; border: 2px solid rgba(180,30,30,.55); border-radius: 3px; font: 900 .7em/1 system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: rgba(180,30,30,.55); transform: rotate(-12deg); pointer-events: none; }
@@ -384,14 +384,14 @@
 
 /* --- Кто что знает: допуск --- */
 .hud-vp-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 104px), 1fr)); gap: 14px 10px; align-items: start; padding-top: 10px; }
-.hud-vp-badge { --lv: #8a8a96; position: relative; border-radius: 10px; background: linear-gradient(180deg, #f7f8fa, #dde1e8); color: #1c1a22; box-shadow: 0 10px 18px -10px rgba(0,0,0,.7); }
+.hud-vp-badge { --lv: #8a8a96; position: relative; border-radius: 10px; background: linear-gradient(180deg, var(--hud-paper), color-mix(in oklab, #b8c0cc var(--hud-paper-tint), var(--hud-paper-2))); color: var(--hud-paper-ink); box-shadow: 0 10px 18px -10px rgba(0,0,0,.7); }
 .hud-vp-badge.lvl-a { --lv: #d9443a; } .hud-vp-badge.lvl-b { --lv: #e08a2f; } .hud-vp-badge.lvl-c { --lv: #d4ad3c; } .hud-vp-badge.lvl-d { --lv: #4f97cc; }
 .hud-vp-badge > summary { position: relative; list-style: none; cursor: pointer; display: grid; justify-items: center; gap: 3px; padding: 14px 0 0; border-radius: 10px; }
 .hud-vp-badge > summary::-webkit-details-marker { display: none; }
 .hud-vp-badge-strap { position: absolute; top: -12px; left: 50%; width: 14px; height: 14px; transform: translateX(-50%); background: var(--lv); clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%); }
 .hud-vp-badge-clip { position: absolute; top: 5px; left: 50%; width: 20px; height: 4px; transform: translateX(-50%); border-radius: 3px; background: rgba(0,0,0,.28); box-shadow: inset 0 1px 1px rgba(0,0,0,.4); }
-.hud-vp-badge-org { font: 800 .56em/1 system-ui, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: #6c6a74; }
-.hud-vp-badge-photo { padding: 2px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.hud-vp-badge-org { font: 800 .56em/1 system-ui, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--hud-paper-ink-soft); }
+.hud-vp-badge-photo { padding: 2px; border-radius: 6px; background: var(--hud-paper-2); box-shadow: 0 0 0 1px var(--hud-paper-line); }
 .hud-vp-badge-photo .hud-sgrid-ring { width: 40px; height: 40px; }
 .hud-vp-badge-name { max-width: calc(100% - 12px); font-size: .9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-vp-badge-count { font-size: .68em; color: #5c5a64; }
@@ -687,7 +687,7 @@
 :where(html:not(.hud-kinds-light, .hud-scheme-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty)) .hud-vp-redact-head { color: #ec7a70; border-bottom-color: rgba(255,255,255,.12); } :where(html:not(.hud-kinds-light, .hud-scheme-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty)) .hud-vp-redact-head em { border-color: #ec7a70; }
 :where(html:not(.hud-kinds-light, .hud-scheme-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty)) .hud-vp-redact-hint, :where(html:not(.hud-kinds-light, .hud-scheme-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty)) .hud-vp-redact li small { color: #9a9182; }
 :where(html:not(.hud-kinds-light, .hud-scheme-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty)) .hud-vp-redact .hud-vp-redact-bar { background: #050505 !important; box-shadow: 0 0 0 1px rgba(255,255,255,.07); }
-:where(html:not(.hud-kinds-light, .hud-scheme-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty)) .hud-vp-redact-photo { background: #e8e0d0; }
+:where(html:not(.hud-kinds-light, .hud-scheme-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty)) .hud-vp-redact-photo { background: var(--hud-paper-2); }
 /* Гербарий */
 :where(html:not(.hud-kinds-light, .hud-scheme-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty)) .hud-vp-herb-sheet { color: #e9e0cf; background: radial-gradient(90% 70% at 30% 20%, rgba(255,255,255,.05), transparent 60%), repeating-linear-gradient(17deg, rgba(255,230,190,.035) 0 2px, transparent 2px 5px), #27231d; box-shadow: 0 10px 18px -10px rgba(0,0,0,.8), inset 0 0 26px rgba(0,0,0,.35); }
 :where(html:not(.hud-kinds-light, .hud-scheme-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty)) .hud-vp-herb-label { background: rgba(255,255,255,.04); border-color: rgba(255,230,190,.2); }

@@ -665,7 +665,13 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.28**:
+The latest version is **23.90.29**:
+
+- 🎭 "No omniscience": characters in the reply know only what they saw, heard or were told (Settings → 💬 Character's reply).
+- Paper in block views matches any theme; era and power animations run only on hover or tap; every tab has the same height.
+- "↶ Restore HUD" after a failed "Fix HUD"; a field deleted with the pencil no longer comes back.
+- Living details are rarer and do not repeat, summaries of past turns are shorter and more precise, the diary mood uses all 41 themes.
+- About forty fixes: a cut-off HUD, clothes on the body map, Daily life, flashbacks, gun deadlines, the calendar, the phone.
 
 - The "Light / Normal / Full" levels in Quick start are called "📦 HUD level".
 

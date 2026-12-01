@@ -130,13 +130,13 @@
 .hud-mv .wl-bell .belfry svg { width: 100%; stroke-width: 1.6; }
 .hud-mv .wl-bell .billboard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; align-items: start; padding: 15px 11px 8px; }
 .hud-mv .wl-bell .billboard.wl-n1 { grid-template-columns: minmax(0, 1fr); }
-.hud-mv .wl-bell .broadside { position: relative; color: #39251b; background: #fae9bf; border: 1px solid #b4945b; padding: 20px 12px 14px; text-align: center;
-  box-shadow: inset 0 0 0 3px #fae9bf, inset 0 0 0 4px #bc9e68, 2px 3px 0 #36182169; }
+.hud-mv .wl-bell .broadside { --bs: color-mix(in oklab, #fae9bf var(--hud-paper-tint), var(--hud-paper)); position: relative; color: var(--hud-paper-ink); background: var(--bs); border: 1px solid #b4945b; padding: 20px 12px 14px; text-align: center;
+  box-shadow: inset 0 0 0 3px var(--bs), inset 0 0 0 4px #bc9e68, 2px 3px 0 #36182169; }
 .hud-mv .wl-bell .broadside::before { content: ""; position: absolute; top: 5px; left: calc(50% - 3px); width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(at 35% 32%, #ffe7ae, #b18347 52%, #624435 78%); box-shadow: 0 1px 2px #4e351b; }
-.hud-mv .wl-bell .billboard .broadside:nth-child(2) { margin-top: 12px; background: #f5dcc0; border-color: #b68161; box-shadow: inset 0 0 0 3px #f5dcc0, inset 0 0 0 4px #bc9e68, 2px 3px 0 #36182169; }
-.hud-mv .wl-bell .broadside small { color: #674329; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.hud-mv .wl-bell .billboard .broadside:nth-child(2) { --bs: color-mix(in oklab, #f5c8a8 var(--hud-paper-tint), var(--hud-paper)); margin-top: 12px; border-color: #b68161; }
+.hud-mv .wl-bell .broadside small { color: var(--hud-paper-ink-soft); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
 .hud-mv .wl-bell .broadside h4 { margin: 7px 0; font-size: clamp(18px, 4.5cqi, 29px); line-height: 1.06; hyphens: auto; }
-.hud-mv .wl-bell .bell-time { color: #7c252c; font-weight: 750; font-size: 13px; }
+.hud-mv .wl-bell .bell-time { color: color-mix(in oklab, #c0303a 70%, var(--hud-paper-ink)); font-weight: 750; font-size: 13px; }
 .hud-mv .wl-bell .broadside footer { margin-top: 10px; border-top: 3px double #bd9870; padding-top: 6px; font: 14px/1.4 Georgia, serif; }
 .hud-mv .wl-bell .broadside footer b { display: block; color: #792c2d; font: 700 13px/1.6 var(--wl-f-caps); font-size-adjust: .5; letter-spacing: .05em; }
 .hud-mv .wl-bell .bell-quiet { margin: 14px 12px; color: #ffe6c2; font-style: italic; }

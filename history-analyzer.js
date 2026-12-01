@@ -11,27 +11,27 @@
 // упрощённый парсер здесь был бы третьим по счёту и разошёлся бы с ними на
 // первой же правке схемы.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.28';
-import { ручнойПол, полДляМодели } from './manual-gender.js?v=23.90.28';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.28';
-import { normalizeJSONData } from './schema.js?v=23.90.28';
-import { parseRelationList, задатьРодныхТёзок } from './render/relations-graph.js?v=23.90.28';
-import { сборщикКривых, ключКривых } from './trust-curves.js?v=23.90.28';
-import { времяХода, картаВремени, подписьПрошлого, датаХода, ПОРОГ_ПРОШЛОГО } from './story-time.js?v=23.90.28';
-import { nameLettersOnly, namePhoneticLatin, namesLikelySame } from './names.js?v=23.90.28';
-import { hudFilled, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.28';
-import { createDashboard, времяОтправки } from './chat-stats.js?v=23.90.28';
-import { settings } from './settings.js?v=23.90.28';
-import { статусРужья } from './codes.js?v=23.90.28';
-import { readEntry, writeEntry, clearAll, usage } from './store.js?v=23.90.28';
-import { историяБеременностей } from './render/conception.js?v=23.90.28';
-import { выжимкаHUD, ключСообщения, датаИзТегов } from './chronicle.js?v=23.90.28';
-import { летописьЧата, летописьЕсли, дописатьВЛетопись } from './chronicle-store.js?v=23.90.28';
-import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.28';
-import { создатьКарты } from './history-maps.js?v=23.90.28';
-import { разобратьФракцию } from './render/factions.js?v=23.90.28';
-import { подЗамками } from './render/faction-locks.js?v=23.90.28';
-import { людиHUD, безЛюдей, этоЧеловек } from './faction-groups.js?v=23.90.28';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.29';
+import { ручнойПол, полДляМодели } from './manual-gender.js?v=23.90.29';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.29';
+import { normalizeJSONData } from './schema.js?v=23.90.29';
+import { parseRelationList, задатьРодныхТёзок } from './render/relations-graph.js?v=23.90.29';
+import { сборщикКривых, ключКривых } from './trust-curves.js?v=23.90.29';
+import { времяХода, картаВремени, подписьПрошлого, датаХода, ПОРОГ_ПРОШЛОГО } from './story-time.js?v=23.90.29';
+import { nameLettersOnly, namePhoneticLatin, namesLikelySame } from './names.js?v=23.90.29';
+import { hudFilled, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.29';
+import { createDashboard, времяОтправки } from './chat-stats.js?v=23.90.29';
+import { settings } from './settings.js?v=23.90.29';
+import { статусРужья } from './codes.js?v=23.90.29';
+import { readEntry, writeEntry, clearAll, usage } from './store.js?v=23.90.29';
+import { историяБеременностей } from './render/conception.js?v=23.90.29';
+import { выжимкаHUD, ключСообщения, датаИзТегов } from './chronicle.js?v=23.90.29';
+import { летописьЧата, летописьЕсли, дописатьВЛетопись } from './chronicle-store.js?v=23.90.29';
+import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.29';
+import { создатьКарты } from './history-maps.js?v=23.90.29';
+import { разобратьФракцию } from './render/factions.js?v=23.90.29';
+import { подЗамками } from './render/faction-locks.js?v=23.90.29';
+import { людиHUD, безЛюдей, этоЧеловек } from './faction-groups.js?v=23.90.29';
 
 // --- Мелкие помощники --------------------------------------------------------
 
@@ -137,13 +137,13 @@ const чистоеИмя = (имя) => имяБезПриставки(текст
 // Извлечение блока [HUD] из текста сообщения. Тот же набор написаний, что и в
 // index.js: модель иногда шлёт < > вместо скобок, а ST успевает заэкранировать.
 // Поиск блока — общий, в hud-block.js. Экспорт оставлен: его берут отсюда.
-import { extractHudBlock } from './hud-block.js?v=23.90.28';
-import { единыеИмена, нормаИмени } from './archive-names.js?v=23.90.28';
-import { родствоИз } from './render/family-tree.js?v=23.90.28';
-import { видПогоды } from './render/summary-card.js?v=23.90.28';
+import { extractHudBlock } from './hud-block.js?v=23.90.29';
+import { единыеИмена, нормаИмени } from './archive-names.js?v=23.90.29';
+import { родствоИз } from './render/family-tree.js?v=23.90.29';
+import { видПогоды } from './render/summary-card.js?v=23.90.29';
 const ВИДЫ_ПОГОДЫ = { 'weather-storm': 'гроза', 'weather-hail': 'град', 'weather-snow': 'снег', 'weather-rain': 'дождь', 'weather-fog': 'туман', 'weather-wind': 'ветер', 'weather-cloudy': 'облачно', 'weather-clear': 'ясно' };
 const ЯСНО = /ясн|солн|безоблач|чист\S* неб|clear|sunny|cloudless/i;
-import { развернутьHUD, подгрузитьЧат } from './offload.js?v=23.90.28';
+import { развернутьHUD, подгрузитьЧат } from './offload.js?v=23.90.29';
 export { extractHudBlock };
 
 // Массив сообщений текущего чата.
@@ -510,17 +510,28 @@ const МЕСЯЦЫ = ['январ', 'феврал', 'март', 'апрел', '�
 export function parseSceneDate(raw) {
   const s = текст(raw).toLowerCase().replace(/[ё]/g, 'е');
   if (!s) return null;
-  let m = s.match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
-  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
-  m = s.match(/(\d{1,2})[-./](\d{1,2})[-./](\d{2,4})/);
-  if (m) { const y = +m[3]; return Date.UTC(y < 100 ? 2000 + y : y, +m[2] - 1, +m[1]); }
-  m = s.match(/(\d{1,2})\s+([а-я]+)(?:\s+(\d{4}))?/);
-  if (m) {
-    const i = МЕСЯЦЫ.findIndex(x => new RegExp('^(?:' + x + ')').test(m[2]));
-    if (i >= 0) return Date.UTC(m[3] ? +m[3] : 2000, i, +m[1]);
+  // Месяц 1–12, день 1–31: «17-18.10.2024» читалось как 17.18.2010 (месяц
+  // 18 перетекал в 2011 год), «10/17/2024» — как месяц 17. Берём первое
+  // совпадение, похожее на дату; американский порядок узнаём по дню > 12.
+  const годный = (y, mo, d) => (mo >= 1 && mo <= 12 && d >= 1 && d <= 31 ? Date.UTC(y, mo - 1, d) : null);
+  for (const m of s.matchAll(/(?<![\d.])(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?!\d)/g)) {
+    const r = годный(+m[1], +m[2], +m[3]);
+    if (r !== null) return r;
+  }
+  for (const m of s.matchAll(/(?<!\d)(?=(\d{1,2})[-./](\d{1,2})[-./](\d{4}|\d{2}(?!\d)))/g)) {
+    const y = +m[3] < 100 ? 2000 + +m[3] : +m[3];
+    let d = +m[1], mo = +m[2];
+    if (mo > 12 && d <= 12) [d, mo] = [mo, d];
+    const r = годный(y, mo, d);
+    if (r !== null) return r;
+  }
+  // «17 окт. 2024», «3 день, 15 марта 2025»: первая пара «число + месяц».
+  for (const m of s.matchAll(/(\d{1,2})\s+([а-я]{3,})\.?(?:\s+(\d{4}))?/g)) {
+    const i = МЕСЯЦЫ.findIndex(x => x.split('|').some(к => m[2].startsWith(к) || (m[2].length <= 4 && к.startsWith(m[2]))));
+    if (i >= 0 && +m[1] >= 1 && +m[1] <= 31) return Date.UTC(m[3] ? +m[3] : 2000, i, +m[1]);
   }
   // По-английски: «17 October 2024», «October 17th, 2024».
-  m = s.match(/(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([a-z]{3,})\.?,?(?:\s+(\d{4}))?/) || s.match(/([a-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(\d{4}))?/);
+  const m = s.match(/(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([a-z]{3,})\.?,?(?:\s+(\d{4}))?/) || s.match(/([a-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(\d{4}))?/);
   if (m) {
     const [д, слово] = /^\d/.test(m[1]) ? [m[1], m[2]] : [m[2], m[1]];
     const i = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].findIndex(x => слово.startsWith(x));

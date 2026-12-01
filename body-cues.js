@@ -21,12 +21,12 @@
 // «После» в следующие ходы — пока nsfwPrompt не «никогда», как нейтральная
 // история близости в prompt.js.
 
-import { ручнойПол } from './manual-gender.js?v=23.90.28';
-import { settings } from './settings.js?v=23.90.28';
-import { полеВкл } from './deep-fields.js?v=23.90.28';
-import { flattenFieldValue } from './utils.js?v=23.90.28';
-import { namesLikelySame } from './names.js?v=23.90.28';
-import { старина } from './era.js?v=23.90.28';
+import { ручнойПол } from './manual-gender.js?v=23.90.29';
+import { settings } from './settings.js?v=23.90.29';
+import { полеВкл } from './deep-fields.js?v=23.90.29';
+import { flattenFieldValue } from './utils.js?v=23.90.29';
+import { namesLikelySame } from './names.js?v=23.90.29';
+import { старина } from './era.js?v=23.90.29';
 
 const стр = (v) => String(flattenFieldValue(v) ?? '').trim();
 const ЗАГЛУШКА = /^(?:[\d\s.,:;%\/—–-]|empty|none|null|нет|пусто|n\/a)*$/iu;
@@ -211,6 +211,15 @@ const ВСЕ = ['calm', 'fight', 'sex', 'after'];
 // Боль и болезнь: группа с самым низким выздоровлением. Рана (есть зона или
 // травма в названии) — «боль» с зоной; остальное — «болезнь» с её названием.
 // «Ill: empty», зажившее, хроническое и почти здоровое (rc от 90) — не примета.
+// Название раны или болезни для модели: до первой запятой («…колбы, 6 швов под
+// мембраной» → «…колбы»), не длиннее 80 знаков и по границе слова.
+function короткоеИмя(имя) {
+  let s = String(имя || '').trim();
+  const доЗапятой = s.split(/[,;(]/)[0].trim();
+  if (доЗапятой.length >= 8) s = доЗапятой;
+  if (s.length > 80) s = s.slice(0, 80).replace(/\s+\S*$/u, '');
+  return s;
+}
 const ТРАВМА = /ран[аыуе]?(?![\p{L}])|ранен|порез|ушиб|перелом|ожог|вывих|растяж|травм|укус|синяк|ссадин|сотряс|огнестр|ножев|wound|cut|bruise|fracture|burn|sprain|injur|gash|stab|gunshot/iu;
 function боль(с) {
   let лучшая = null;
@@ -222,12 +231,29 @@ function боль(с) {
     const зона = с.пол('Ill.zn') ? текстМетки(г, 'zn') : '';
     const имя = текстМетки(г, 'nm') || (г.includes(':') ? '' : г.trim());
     if (!имя && !зона) continue;
-    if (!лучшая || сила > лучшая.сила) лучшая = { сила, зона, рана: !!зона || ТРАВМА.test(имя), имя: имя.slice(0, 40) };
+    if (!лучшая || сила > лучшая.сила) лучшая = { сила, rc, зона, рана: !!зона || ТРАВМА.test(имя), имя: короткоеИмя(имя) };
   }
   if (лучшая) return лучшая;
   const текст = [с.ph, с.h].join(' ');
   const словами = /(?:^|[^\p{L}])(?:болит|боль|ноет|рана|ранен|pain|ache|wound|hurts?|sore)/iu.test(текст) && !/(?:нет|без|не)\s+(?:бол|ран)|no (?:pain|wound)|doesn.t hurt/iu.test(текст);
-  return словами ? { сила: 1, зона: '', рана: true, имя: '' } : null;
+  return словами ? { сила: 1, rc: null, зона: '', рана: true, имя: '' } : null;
+}
+// Боль раны — без примеров: с примером «бледнеет от неловкого движения» модель
+// каждые несколько ответов устраивала новый удар или хватала кого-то раненой
+// рукой. Теперь — что за рана и насколько больно, реакцию придумывает сама.
+// Уровень боли — обратное выздоровлению (rc 35% → 65%), без rc — по силе.
+const УРОВЕНЬ_БЕЗ_RC = [0, 25, 55, 80];
+function строкаБоли(с) {
+  const б = боль(с);
+  if (!б || !б.рана) return '';
+  // «rc: -5» или «rc: 120» от модели — не больше 100% и не меньше 1%.
+  const уровень = б.rc !== null ? Math.min(100, Math.max(1, 100 - б.rc)) : УРОВЕНЬ_БЕЗ_RC[б.сила];
+  const что = б.имя ? `«${б.имя}»` : 'their pain';
+  // Зона уже в названии («правая ладонь» в «порез правой ладони») — по корням слов.
+  const вНазвании = б.имя && б.зона && б.зона.toLowerCase().split(/[^\p{L}]+/u).filter(w => w.length >= 3)
+    .every(w => б.имя.toLowerCase().includes(w.slice(0, Math.max(3, w.length - 2))));
+  const зона = б.зона && !вНазвании ? ` (${б.зона})` : '';
+  return `show ${с.имя}'s reaction to ${что}${зона} in ${с.имя}'s own character; pain level ${уровень}%`;
 }
 const холодИЖара = (с) => с.общее.температура?.(с) ?? null;
 // Часы с последнего кормления по времени сцены.
@@ -281,9 +307,11 @@ export const ПРИМЕТЫ = [
     прим: [['a tight jaw', 'fingers that will not stay still'], ['a breath held a moment too long', 'snaps at a small thing'], ['hands shaking', 'cannot sit still at all']] },
   { к: 'pain', что: (с) => (боль(с)?.рана === false ? 'illness' : 'pain'), где: ВСЕ, сила: (с) => боль(с)?.сила || 0,
     деталь: (с) => { const б = боль(с); return б ? (б.рана ? б.зона : б.имя) : ''; },
+    // Рана — своей строкой без примера (строкаБоли), болезнь — с примерами.
+    строка: строкаБоли,
     прим: (с) => (боль(с)?.рана === false
       ? [['a sniff or cough held back', 'paler than usual'], ['feverish eyes, a shiver', 'moves like everything aches'], ['barely upright, glassy-eyed']]
-      : [['a careful way of moving', 'a wince hidden too late'], ['favours that side', 'goes pale at a wrong move'], ['every move costs; breath hisses through the teeth']]) },
+      : [[''], [''], ['']]) },
   { к: 'hang', что: 'hangover', где: ['calm'], сила: (с) => (/похмел|hangover/i.test(с.текст) ? (/сильн|жутк|тяжёл|тяжел|severe|brutal/i.test(с.текст) ? 2 : 1) : 0),
     прим: [['squints at the light', 'reaches for water'], ['winces at loud sounds', 'queasy at the smell of food']] },
   { к: 'tipsy', что: 'tipsiness', где: ['calm'], сила: (с) => { const т = [с.ph, с.b].join(' '); return /похмел|hangover/i.test(т) ? 0 : /сильно пьян|в стельку|very drunk|wasted|smashed/i.test(т) ? 2 : /пьян|навесел|захмел|подвыпив|хмельн|tipsy|drunk|buzzed/i.test(т) ? 1 : 0; },
@@ -339,8 +367,10 @@ export const ПРИМЕТЫ = [
     [['a slick warmth between her thighs she can’t ignore', 'shifts her legs, aware of how damp she is'], ['wet enough to feel it with every step', 'breath shallow, gaze lingering']],
     [['has to shift how he stands', 'gaze lingering a beat too long'], ['a tightness he can’t hide for long', 'jaw set, breathing slow on purpose']],
     [['gaze lingering a beat too long', 'aware of every brush of contact'], ['breath shallow, attention slipping']]) },
+  // Фетиш — как боль раны: без примера, только кто и на что реагирует.
   { к: 'fetish', гр: 'cx', что: 'a turn-on in sight', где: ['calm', 'sex'], сила: (с) => (с.фаза !== 3 && фетишВКадре(с) ? 1 : 0), деталь: (с) => фетишВКадре(с) || '',
-    прим: [['eyes keep coming back to it', 'loses the thread of what was said', 'a reaction they would rather hide']] },
+    строка: (с) => { const в = фетишВКадре(с); return в ? `show ${с.имя}'s reaction to «${в.length > 80 ? в.slice(0, 80).replace(/\s+\S*$/u, '') : в}» in ${с.имя}'s own character` : ''; },
+    прим: [['']] },
   // Первый раз. У него — трудно сдержаться, и чем ближе к краю, тем сильнее.
   // У неё — боль в начале или её нет (кубик при начале сцены; что прямо сказано
   // в тексте сцены — важнее кубика), иногда немного крови. У обоих — нервы.
@@ -412,7 +442,7 @@ export function приметыЧеловека(з, игрок, имя, обще�
     const сила = Math.min(3, п.сила(с) || 0);
     if (!сила) continue;
     const наборы = typeof п.прим === 'function' ? п.прим(с) : п.прим;
-    итог.push({ к: п.к, гр: п.гр || 'cue', что: typeof п.что === 'function' ? п.что(с) : п.что, сила, деталь: п.деталь ? п.деталь(с) : '', примеры: наборы[Math.min(сила, наборы.length) - 1], пауза: п.пауза, после: п.к === 'after' || п.к === 'firstafter' });
+    итог.push({ к: п.к, гр: п.гр || 'cue', что: typeof п.что === 'function' ? п.что(с) : п.что, сила, деталь: п.деталь ? п.деталь(с) : '', строка: п.строка ? п.строка(с) : '', примеры: наборы[Math.min(сила, наборы.length) - 1], пауза: п.пауза, после: п.к === 'after' || п.к === 'firstafter' });
   }
   return итог;
 }

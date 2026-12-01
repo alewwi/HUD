@@ -590,10 +590,10 @@
   /* Рот: язычок качается, глоток катится по горлу. */
   :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on):not(.l0) .xr-uvula-sw { transform: rotate(calc(var(--sw, -1) * 9deg)); }
 @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone):hover:not(.l0) .xr-uvula-sw { transform: rotate(calc(var(--sw, -1) * 9deg)); } }
-  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold):not(.l0) .xr-drool { animation: xr-wet-fall calc(var(--beat1, 1s) * 4) ease-in infinite; }
+  :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on, .fx-hold):not(.l0) .xr-drool { animation: xr-drool-fall calc(var(--beat1, 1s) * 4) ease-in infinite; }
   @media not all and (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on):not(.l0) .xr-drool { animation-play-state: paused !important; } }
   @media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on):not(.l0) .xr-drool { animation-play-state: paused !important; } }
-@media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold):not(.l0) .xr-drool { animation: xr-wet-fall calc(var(--beat1, 1s) * 4) ease-in infinite; }
+@media (hover: hover) and (pointer: fine) { :is(.hud-tempo, .hud-xray.is-standalone):is(:hover, .fx-hold):not(.l0) .xr-drool { animation: xr-drool-fall calc(var(--beat1, 1s) * 4) ease-in infinite; }
 :is(.hud-tempo, .hud-xray.is-standalone).fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on):not(.l0) .xr-drool { animation-play-state: paused !important; } }
   /* Куни: голова покачивается, язык перекатывается, клитор вздрагивает в такт. */
   :is(.hud-tempo, .hud-xray.is-standalone):is(.fx-tap, .fx-on):not(.l0) .xr-nod { transform: rotate(calc(var(--sw, -1) * 1.8deg)); }
@@ -622,7 +622,7 @@
 @keyframes xr-jet { 0% { stroke-dashoffset: 100; opacity: 0; } 15% { opacity: .95; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 
 /* --- Влага: капля набухает, тянется, срывается; бусины поблёскивают ------- */
-@keyframes xr-wet-fall { 0% { transform: translateY(0) scale(.3); opacity: 0; } 20% { opacity: 1; } 55% { transform: translateY(0) scale(1, 1); } 72% { transform: translateY(2px) scale(.9, 1.4); } 86% { transform: translateY(12px) scale(.8, 1.2); opacity: .9; } 100% { transform: translateY(22px) scale(.7, 1.1); opacity: 0; } }
+@keyframes xr-drool-fall { 0% { transform: translateY(0) scale(.3); opacity: 0; } 20% { opacity: 1; } 55% { transform: translateY(0) scale(1, 1); } 72% { transform: translateY(2px) scale(.9, 1.4); } 86% { transform: translateY(12px) scale(.8, 1.2); opacity: .9; } 100% { transform: translateY(22px) scale(.7, 1.1); opacity: 0; } }
 @keyframes xr-twinkle { 0%, 100% { opacity: .9; } 50% { opacity: .35; } }
 @keyframes xr-coat { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -95; } }
 

@@ -48,8 +48,9 @@ export function ощущенияИзТекста(...тексты) {
 /* --- Одежда --------------------------------------------------------------
    Вещь → область силуэта. Порядок важен: «платье» закрывает и верх, и низ;
    бельё и чулки проверяются раньше «низа», иначе «трусики» стали бы брюками. */
+const КУПАЛЬНИК = слово('бикини|купальник|bikini|swimsuit|bathing suit|swimwear');
 export const ВЕЩИ = [
-  ['bra', 'Бельё сверху', слово('бюстгальтер|лифчик|бра(?![\\p{L}])|бюстье|корсет|топик-бра|bra(?![\\p{L}])|bralette|bustier|corset')],
+  ['bra', 'Бельё сверху', слово('бикини|купальник|bikini|swimsuit|bathing suit|swimwear|бюстгальтер|лифчик|бра(?![\\p{L}])|бюстье|корсет|топик-бра|bra(?![\\p{L}])|bralette|bustier|corset')],
   ['panties', 'Бельё снизу', слово('трусик|трусы|стринг|бельё|белье|боксер|плавк|panties|knickers|thong|underwear|lingerie|boxers|briefs')],
   ['stockings', 'Чулки', слово('чул|колгот|гольф|гетр|носк|stocking|tights|pantyhose|socks?(?![\\p{L}])|knee-high')],
   // «Сорочка» — мужская рубашка; платье — только ночная, кружевная, на бретельках.
@@ -67,7 +68,18 @@ export const ВЕЩИ = [
 
 // Состояние вещи: снята совсем, частично (расстёгнута, спущена, задрана)
 // или надета. «Босиком» — обувь снята.
-const СНЯТО = слово('сброшен|снят|сорван|стянут|скинут|на полу|валяется|без (?:него|неё|нее|одежд|бель|трусик|лифчик|обув)|босиком|боса|разделась|раздет|taken off|removed|off(?![\\p{L}])|torn off|on the floor|tossed aside|undressed|naked|barefoot|without (?:a |her |his )?(?:bra|panties|underwear|shoes)');
+// Вещь где-то лежит, а не на теле: «рубашка оставлена на шезлонге», «пиджак
+// висит на спинке стула», «футболка в руке», «перекинут через плечо». Без
+// предлога «оставлена» — о виде («оставлена расстёгнутой»), это не «снята».
+// Общая с render/scene-body.js.
+// «Оставлены на ней», «left on» — наоборот, ещё надето.
+export const ЛЕЖИТ_ОТДЕЛЬНО = 'оставлен\\p{L}* (?:на|в|во|у|под|возле|около|рядом|за)(?![\\p{L}])(?! (?:ней|нём|нем|себе|теле|бёдр|бедр|талии|ногах|плечах))|(?:лежит|лежат|брошен\\p{L}*|сложен\\p{L}*|забыт\\p{L}*) (?:на|в|во|у|под|возле|около|рядом)(?![\\p{L}])|вис(?:ит|ят) на (?:спинк|стул|кресл|вешалк|крючк|двер|ветк|перил|ширм)|в (?:его |её |ее |своей )?рук(?:е|ах)(?![\\p{L}])|перекинут\\p{L}* через (?:плеч|руку|локоть|спинк)'
+  + '|left behind|left (?:on|in|at|by|over) (?:the|a) (?!(?:body|hips|waist|floor of her))|(?:lying|lies|lay|tossed|thrown|folded|draped|hung|hanging|slung) (?:on|over|across|in) (?:a |the |his |her )?(?:chair|couch|sofa|bed|lounger|deck ?chair|floor|railing|hook|door|hanger|banister|arm|shoulder|bag|car)|in (?:his|her) hands?(?![\\p{L}])';
+// «Обнажён по пояс», «голый по пояс», «shirtless» — верха нет (общая с render/scene-body.js).
+export const БЕЗ_ВЕРХА = 'голый торс|торс обнаж|обнаж[её]нн\\p{L}* торс|без рубашк|без футболк|без майк|по пояс (?:гол|обнаж|раздет)|(?:гол|обнаж[её]н|раздет)\\p{L}* (?:по|до) пояс'
+  + '|shirtless|bare-?chested|bare chest|bare torso|naked torso|stripped to the waist|naked (?:from the waist up|to the waist)|no shirt|without (?:a |his |her )?shirt';
+const ГОЛЫЙ_ВЕРХ = слово(БЕЗ_ВЕРХА);
+const СНЯТО = слово('сброшен|снят|сорван|стянут|скинут|на полу|валяется|без (?:него|неё|нее|одежд|бель|трусик|лифчик|обув)|босиком|боса|разделась|раздет(?!\\p{L}* (?:по|до) пояс)|taken off|removed|off(?![\\p{L}])|torn off|on the floor|tossed aside|undressed|naked(?! (?:from the waist|to the waist))|barefoot|without (?:a |her |his )?(?:bra|panties|underwear|shoes)|' + ЛЕЖИТ_ОТДЕЛЬНО);
 const ЧАСТИЧНО = слово('расст[её]гн|спущ|приспущ|задран|сполз|распахн|сдвинут|порван|разорван|мокр|помят|съехал|наполовину|задрал|unbutton|unzip|unhook|undone|loosen|pulled down|pushed aside|pushed up|hiked up|slipp|open(?![\\p{L}])|ripped|torn|wet|soaked|rumpled|crumpled|half(?![\\p{L}])|askew');
 
 // «Левая рука без перчатки», «без белых перчаток», «without gloves» — вещи нет:
@@ -80,13 +92,19 @@ export function одеждаИзТекста(t) {
   const out = [];
   for (const кусок of текст(t).split(/[,;\n]/).map(x => x.trim()).filter(Boolean)) {
     if (/^(empty|none|нет|пусто)$/i.test(кусок)) continue;
-    const вещи = ВЕЩИ.filter(([, , rx]) => rx.test(кусок));
+    // «Обнажён по пояс (рубашка оставлена на шезлонге)» — верх снят, что бы ни было в скобках.
+    // «В пиджаке без рубашки» — пиджак остаётся своей вещью.
+    const безВерха = ГОЛЫЙ_ВЕРХ.test(кусок);
+    if (безВерха && !out.some(в => в.id === 'top')) out.push({ id: 'top', имя: 'Верх', текст: кусок, состояние: 'off' });
+    const вещи = ВЕЩИ.filter(([id, , rx]) => rx.test(кусок) && !(безВерха && id === 'top'));
     if (!вещи.length) continue;
     // В одном куске бывает и «чулки», и «туфли»: берём первую вещь — список
     // режется по запятым, и соседние вещи придут своими кусками.
     const [id, имя, rx] = вещи[0];
     const состояние = безВещи(кусок, rx) || СНЯТО.test(кусок) ? 'off' : ЧАСТИЧНО.test(кусок) ? 'half' : 'on';
     if (!out.some(в => в.id === id)) out.push({ id, имя, текст: кусок, состояние });
+    // Купальник, бикини — верх и низ сразу.
+    if (id === 'bra' && КУПАЛЬНИК.test(кусок) && !out.some(в => в.id === 'panties')) out.push({ id: 'panties', имя: 'Бельё снизу', текст: кусок, состояние });
   }
   return out;
 }

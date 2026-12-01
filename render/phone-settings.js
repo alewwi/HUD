@@ -11,14 +11,14 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном } from '../settings.js?v=23.90.28';
-import { полеВкл } from '../deep-fields.js?v=23.90.28';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.28';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.28';
-import { т, английский } from '../i18n.js?v=23.90.28';
-import { G_ICONS } from './icons.js?v=23.90.28';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.28';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.28';
+import { settings, унаследованноеТелефоном } from '../settings.js?v=23.90.29';
+import { полеВкл } from '../deep-fields.js?v=23.90.29';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.29';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.29';
+import { т, английский } from '../i18n.js?v=23.90.29';
+import { G_ICONS } from './icons.js?v=23.90.29';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.29';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.29';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -136,7 +136,13 @@ export const порядокГлавного = () => {
   const свой = [...new Set(списокId(settings.phoneHomeOrder))].filter(id => !этоВиджет(id) || стоят.includes(id));
   return [...стоят.filter(id => !свой.includes(id)), ...свой, ...ПРИЛОЖЕНИЯ_ГЛАВНОГО.map(([id]) => id).filter(id => !свой.includes(id))];
 };
-export const докГлавного = () => [...new Set(списокId(settings.phoneDock))].filter(этоПриложение).slice(0, МЕСТ_В_ДОКЕ);
+// Выключенное приложение место в доке не занимает: раньше «Музыка», убранная
+// в настройках, держала одно из четырёх мест, док с тремя плитками считался
+// полным, а убрать её из дока было нельзя. Её место запоминаем в хвосте
+// списка (докСкрытые) — включите снова, и она вернётся в док, если есть место.
+const докВесь = () => [...new Set(списокId(settings.phoneDock))].filter(этоПриложение);
+export const докГлавного = () => докВесь().filter(id => видна(id)).slice(0, МЕСТ_В_ДОКЕ);
+export const докСкрытые = () => докВесь().filter(id => !видна(id));
 /** Плитки главного экрана: { сетка, док } — по настройкам порядка и дока. */
 export function раскладкаГлавного(приложения) {
   const список = Array.isArray(приложения) ? приложения : [];
@@ -236,7 +242,7 @@ function кликПоГлавному(e) {
     e.preventDefault();
     const док = докГлавного();
     const новый = док.includes(id) ? док.filter(x => x !== id) : [...док, id].slice(0, МЕСТ_В_ДОКЕ);
-    записатьГлавный({ phoneDock: новый }, раздел);
+    записатьГлавный({ phoneDock: [...новый, ...докСкрытые().filter(x => x !== id)] }, раздел);
     return true;
   }
   return false;
@@ -450,7 +456,7 @@ export function наполнитьНастройки(вид) {
     if (после) после.insertAdjacentHTML('afterend', разделОбоев(ключ, владелец.trim(), корпус));
   }
   // Список шрифтов живёт в Кастомизации, а её модуль грузится по требованию.
-  import('../customize.js?v=23.90.28').then(м => {
+  import('../customize.js?v=23.90.29').then(м => {
     const поле = место.querySelector('[data-pset-fonts]');
     if (поле) { const с = значения(); поле.innerHTML = м.makeFontOptions(с.phoneFont); }
   }).catch(() => {});
@@ -909,7 +915,7 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.28');
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.29');
     if (добавитьПодсказку('wallpaper', английский() ? `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${имяФона(что)}` : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после)) document.dispatchEvent(new CustomEvent('hud:hints'));
   } catch (e) { console.warn('[TavernOS HUD] обои: заметка модели', e); }
 }

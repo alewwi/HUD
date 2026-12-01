@@ -17,12 +17,12 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { датаИзТекста, дм } from './conception.js?v=23.90.28';
-import { parseSceneDate, getChatMessages } from '../history-analyzer.js?v=23.90.28';
-import { разборХода } from './carryover.js?v=23.90.28';
-import { тотЖеПоток } from '../story-time.js?v=23.90.28';
-import { namesLikelySame } from '../names.js?v=23.90.28';
-import { имяБезПриставки } from '../utils.js?v=23.90.28';
+import { датаИзТекста, дм } from './conception.js?v=23.90.29';
+import { parseSceneDate, getChatMessages } from '../history-analyzer.js?v=23.90.29';
+import { разборХода } from './carryover.js?v=23.90.29';
+import { тотЖеПоток } from '../story-time.js?v=23.90.29';
+import { namesLikelySame } from '../names.js?v=23.90.29';
+import { имяБезПриставки } from '../utils.js?v=23.90.29';
 
 const МИНУТА = 6e4, ЧАС = 36e5, ДЕНЬ = 864e5;
 // Запас: точное время — два часа сцены; день без часа — до шести утра
@@ -67,7 +67,8 @@ export function времяИзТекста(текст, { толькоСлова 
     }
     // «в 3 часа ночи», «в 7 вечера», «at 9 pm».
     м = s.match(/(?<![\d.])(\d{1,2})\s*(?:час\p{L}*|ч\.?)?\s*(утра|дня|вечера|ночи|am|pm)(?![\p{L}])/u);
-    if (м && +м[1] >= 1 && +м[1] <= 12) {
+    const дниАНеЧас = м && м[2] === 'дня' && !/час|ч\.?\s*дня/.test(м[0]) && !/(?:^|\s)(?:в|к|до|после|около|с|ровно)\s*$/.test(s.slice(Math.max(0, м.index - 8), м.index));
+    if (м && !дниАНеЧас && +м[1] >= 1 && +м[1] <= 12) {
       const ч = +м[1], часть = ЧАСТЬ_СУТОК[м[2]];
       let час = ч;
       if (часть === 'утро') час = ч === 12 ? 0 : ч;
@@ -77,7 +78,7 @@ export function времяИзТекста(текст, { толькоСлова 
       return { минуты: п ? (часть === 'ночь' ? 1800 : 1440) : час * 60, после: п };
     }
     // «после 12», «к 6», «в 9 часов» — голый час.
-    м = s.match(/(?<![\p{L}])(в|к|до|после|около|ровно|at|by|after|before)\s+(\d{1,2})(?:\s*час\p{L}*)?(?![\d.:/\p{L}])/u);
+    м = s.match(/(?<![\p{L}])(в|к|до|после|около|ровно|at|by|after|before)\s+(\d{1,2})(?:\s*час\p{L}*)?(?![\d.:/\p{L}])(?!\s+(?:янв|фев|мар|апр|ма[яй]|июн|июл|авг|сен|окт|ноя|дек|числ|дн|день|недел|сут|day|week|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\p{L}*)/u);
     if (м && +м[2] >= 0 && +м[2] <= 24) {
       const п = /^(?:после|after)$/.test(м[1]);
       // Голый час без «утра» и «вечера»: «в 12», сказанное в 20:00, — полночь.
@@ -102,8 +103,9 @@ export function сдвигДней(текст, деньНеделиЯкоря) {
   const s = норм(текст);
   if (!s) return null;
   if (/послезавтра|day\s+after\s+tomorrow/.test(s)) return 2;
-  if (/завтра|tomorrow/.test(s)) return 1;
-  if (/сегодня|today|tonight|этой\s+ночью|этим\s+вечером/.test(s)) return 0;
+  // «завтрашний», «сегодняшнего» — тот же день; «завтрак» — нет.
+  if (/(?<![\p{L}])завтра(?!к)|tomorrow/u.test(s)) return 1;
+  if (/(?<![\p{L}])сегодня|today|tonight|этой\s+ночью|этим\s+вечером/u.test(s)) return 0;
   const через = s.match(/(?:через|in)\s+(\d+|[a-zа-я]+)?\s*(дн\p{L}*|день|сут\p{L}*|недел\p{L}*|месяц\p{L}*|days?|weeks?|months?)/u);
   if (через) {
     const n = через[1] ? (/^\d+$/.test(через[1]) ? +через[1] : ЧИСЛА[через[1]] ?? 1) : 1;
@@ -252,7 +254,28 @@ export const таЖеНить = (а, б) => сходствоНитей(а, б) >
 /* --- Цепочка по прошлым ходам --------------------------------------------------- */
 
 const кэшЦепочек = new Map();
-const ПРЕДЕЛ_КЭША = 400;
+const ПРЕДЕЛ_КЭША = 4000;
+// Правка, удаление, свайп или другой чат меняют прошлые ходы, а ключ видит
+// только свой ход: цепочки после таких событий собираем заново.
+let подписаноНаЧат = false, подписаноНаHUD = false;
+/** Забыть собранные цепочки (HUD прошлого хода переписан). */
+export function сброситьЦепочки() { кэшЦепочек.clear(); }
+function подписатьсяНаЧат() {
+  // Правка ✎ и Fix HUD пишут HUD прошлого хода в обход событий Таверны.
+  if (!подписаноНаHUD && typeof document !== 'undefined' && document.addEventListener) {
+    подписаноНаHUD = true;
+    document.addEventListener('hud:written', сброситьЦепочки);
+  }
+  if (подписаноНаЧат) return;
+  try {
+    const c = globalThis.SillyTavern && globalThis.SillyTavern.getContext && globalThis.SillyTavern.getContext();
+    const es = c && c.eventSource, et = c && c.eventTypes;
+    if (!es || !et) return;
+    подписаноНаЧат = true;
+    for (const имя of ['MESSAGE_EDITED', 'MESSAGE_UPDATED', 'MESSAGE_DELETED', 'MESSAGE_SWIPED', 'CHAT_CHANGED']) if (et[имя]) es.on(et[имя], () => кэшЦепочек.clear());
+  } catch (_) { /* без подписки — как раньше, по ключу */ }
+}
+const ключЦепочки = (завязка, срок, индекс, чат) => [индекс, норм(завязка).slice(0, 120), норм(срок), String((чат[индекс] && чат[индекс].mes) || '').length].join('|');
 const есть = (m) => m && !m.is_user && typeof m.mes === 'string' && m.mes.length > 0;
 
 /**
@@ -262,8 +285,9 @@ const есть = (m) => m && !m.is_user && typeof m.mes === 'string' && m.mes.le
  */
 export function цепочкаНити(строка, индекс, чат = getChatMessages()) {
   if (!Array.isArray(чат) || !Number.isInteger(индекс) || индекс < 0) return [];
+  подписатьсяНаЧат();
   const п = частиНити(строка);
-  const ключ = [индекс, норм(п.завязка).slice(0, 120), норм(п.срок), чат.length, String((чат[индекс] && чат[индекс].mes) || '').length].join('|');
+  const ключ = ключЦепочки(п.завязка, п.срок, индекс, чат);
   if (кэшЦепочек.has(ключ)) return кэшЦепочек.get(ключ);
   const out = [];
   let голова = п;
@@ -294,9 +318,17 @@ export function цепочкаНити(строка, индекс, чат = getC
     if (!найдено) break;
     out.push({ i: j, data, строка: String(найдено) });
     голова = частиНити(найдено);
+    // У этой записи цепочка уже собрана (прошлый ход, прошлая карточка) —
+    // берём её целиком. Так глубина не обрезает начало нити заново каждый ход:
+    // раньше после 160 ходов «впервые замечено» сдвигалось на ход вперёд с
+    // каждым ответом, и «через неделю» не наступало никогда.
+    const готовая = кэшЦепочек.get(ключЦепочки(голова.завязка, голова.срок, j, чат));
+    if (готовая) { out.push(...готовая); break; }
   }
-  if (кэшЦепочек.size >= ПРЕДЕЛ_КЭША) кэшЦепочек.delete(кэшЦепочек.keys().next().value);
-  кэшЦепочек.set(ключ, out);
+  const запомнить = (к, v) => { if (кэшЦепочек.size >= ПРЕДЕЛ_КЭША) кэшЦепочек.delete(кэшЦепочек.keys().next().value); кэшЦепочек.set(к, v); };
+  // Каждому звену — его хвост: следующий ход найдёт готовую цепочку за шаг.
+  out.forEach((з, k) => { const ч = частиНити(з.строка); const к = ключЦепочки(ч.завязка, ч.срок, з.i, чат); if (!кэшЦепочек.has(к)) запомнить(к, out.slice(k + 1)); });
+  запомнить(ключ, out);
   return out;
 }
 

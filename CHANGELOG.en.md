@@ -4,6 +4,36 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.29 — 2026-12-01
+
+### Added
+- 🎭 "No omniscience" (Settings → 💬 Character's reply, on by default): every normal character reply gets a rule — characters know only what they saw, heard or were told, nobody hears the player's thoughts, nobody suspects secrets without a reason, the HUD and summaries are backstage. In "with the reply" mode the model writes the reply first, as if there were no HUD. In the snapshot of the previous HUD, thoughts, diary and dreams are marked "only they know", and secrets say who knows. About 200–300 tokens, does not break the cache.
+- "↶ Restore HUD" next to "Create HUD": if "Fix HUD" cut the block and a new one was not created, the previous one comes back in one tap.
+- A field deleted with the pencil (clothes, looks, cycle, dreams…) stays deleted: it is not filled in from past turns, not sent to the model, and "nc" does not bring it back. The model is asked once to write it again, only if it is in the story right now. A new value or "↶" removes the mark.
+
+### Changed
+- Paper in block views (receipts, notes, folders, envelopes, signs, stickers) takes its colour from the theme: a light sheet on light themes, a dark one on dark themes, readable on your own theme and the Tavern theme.
+- Animations of the Medieval and Fantasy eras, magic power effects and the lock screen rings run only on mouse hover or after a tap, and freeze where they were stopped.
+- Every tab except the phone and diaries has the same height as the character card; long content scrolls inside. "📏 Max height of Memory" defaults to 0 — same as the tabs (Settings → ✨ Look and language); the old default 300 moves to the shared height, a custom value stays.
+- Diary mood: the model gets the full list of 41 themes instead of 9 examples and writes "anger" less often. "Businesslike", "wariness" and "revenge" got their own themes.
+- Living details: one sign per reply, then 3 replies without signs, then 2; the same sign no sooner than 6 replies later. Wound pain and fetish reactions come without examples, with a name and a pain level.
+- Summaries of past turns: the full temperature, the exact place is kept, every event of the turn instead of the last one; weather, "who is where" and clothes only when they change. Summaries got shorter.
+- A quote in a chat shows on both phones (the user's and the character's), each from its own side.
+- The phone dock counts only visible apps; hidden apps no longer disappear after rearranging.
+- Every example in comments, tests and stands was checked again: names and places that matched live chats were replaced with made-up ones.
+
+### Fixed
+- A reply cut off by the limit in the middle of the HUD: the story after the block is no longer treated as part of the HUD, so editing, the summary and "Clear chat of HUD" do not erase it.
+- An edited message in intercepts or chats, a deleted chat, the route, the player's phone and marks on the body no longer come back from past turns.
+- Clothes on the body map: "left on the lounger", "in hand", "over the shoulder" — taken off; "knee-length shorts" — a length, not pulled down; "bare to the waist" — no top, not naked; bikini and swimsuit; every item has its own colour. The "how it changed" slider is easier to drag.
+- Daily life: "Sleep here" counts nights, "Favourites" no longer takes "name + verb", promises are not counted as food or purchases, "cedar soap" is not sneakers, "windless" is not wind, "Broken" shows the breakage itself, weight with a comma.
+- "[/HUD]" and "<think>" typed in with the ✎ editor no longer break the block; "Fix HUD" during the model's reply no longer cuts the reply.
+- The "This is a flashback" mark no longer moves to the neighbouring turn after a deletion and is not lost on a swipe; music no longer plays from a deleted message.
+- Gun deadlines no longer drift ("at 9" vs "9 December", "after breakfast" is not "tomorrow"); the calendar reads "2024/10/17", "10/17/2024", "17–18 October".
+- A draft and a quote in chats no longer leak into another chat; holidays use the current chat's city; the colour picker no longer shifts the colour.
+- The currency in Daily life shows in full; odd characters in the date, weather, places and currencies no longer break the card; the Windows 10 emoji fallback no longer touches the story text.
+- Pregnancy "12 weeks (3 months)" reads the first number; the cycle day no longer climbs into the hundreds; HUD regeneration and the lorebook skip system messages; the settings file keeps chats with "key" or "token" in the name; the remaining strings are translated in English mode.
+
 ## 23.90.28 — 2026-12-01
 
 ### Changed
@@ -876,7 +906,7 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 - **Sleep over several nights.** "slp: 1.5 h; 5 nights: 9 h" is understood and the sleep debt counts all those nights; the model is asked to write it so after several bad nights in a row. A week of insomnia inside a time skip no longer drops out of the debt.
 - **Body gauges against sleep.** Alertness or energy of 75+ after a night of 4 hours or less is marked "⚠ after 1.5 h of sleep?"; with the consistency check on, it is a reason to recheck the reply.
 - **Marks and scars.** "Healing teeth marks over a scar | 2d" heals instead of going to "Permanent" because of the word "scar". An old injury that became a scar is one scar under "Permanent", without a second illness card. An injury from "Illnesses" merges with this turn's mark, not with an old "from HUD memory" one under its former name. Injection, catheter and IV marks are their own kind 💉, without duplicates.
-- **Factions.** A row about a third person ("Staff | Clara | −100") no longer shows under the player's name.
+- **Factions.** A row about a third person ("Staff | Agnes | −100") no longer shows under the player's name.
 
 ## 23.89.54 — 2026-11-16
 
@@ -978,7 +1008,7 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 ## 23.89.46 — 2026-11-16
 
 ### Fixed
-- **Building up for everyone a gun involves.** The gun's "who" list was split on the letter «и» inside words, so a name like «Адриан» fell apart and that person got neither the plate nor the tab badge. Now «и» splits names only as a word. The same fault was in reading odd-coloured pet eyes.
+- **Building up for everyone a gun involves.** The gun's "who" list was split on the letter «и» inside words, so a name like «Феликс» fell apart and that person got neither the plate nor the tab badge. Now «и» splits names only as a word. The same fault was in reading odd-coloured pet eyes.
 - **Decide in one tab, badges update everywhere.** A gun that involves several people shows up for each of them; after "Suggest to the model" or "No thanks" the card rebuilds in a couple of seconds and the item leaves every tab and the bell.
 - **English interface.** "2 gifts", "5 gifts" and "N spells" stayed in Russian (two dictionary templates had a broken backslash). "Shields (as it was)", the "Labels («Timeline», «Money»…)" caption in Era look and the new Building up hint are translated.
 
@@ -1588,7 +1618,7 @@ Ideas from the Chinese SillyTavern community: "knowledge isolation", the "yester
 A second check of the conclusions HUD draws itself.
 
 ### Fixed
-- **Names.** Two characters of one card ("THE CLUB  Mark Grey" and "THE CLUB  Anna Grey") counted as one person by the shared first word of the prefix: the prefix no longer takes part in the comparison. Short names with two consonants no longer merge on two edits: "Nina" and "Нона", "Kim" and "Кай" are different people, "Nina" and "Нина" are one.
+- **Names.** Two characters of one card ("THE CLUB  Mark Grey" and "THE CLUB  Anna Grey") counted as one person by the shared first word of the prefix: the prefix no longer takes part in the comparison. Short names with two consonants no longer merge on two edits: "Nina" and "Нона", "Kim" and "Рин" are different people, "Nina" and "Нина" are one.
 - **Protection during intimacy.**
   - Oral sex alone ("oral", "cunnilingus") now carries no conception risk, even when the field says "none: no protection". "Oral contraceptives" are still pills.
   - "No ejaculation inside" and "ejaculation control" are withdrawal, not "no protection".

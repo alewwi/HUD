@@ -17,20 +17,20 @@
 // версии HUD, и сохраняется в файле чата. Запрос идёт с флагом
 // window.__tavernOSHudSkipInject: инструкция HUD в него не попадает.
 
-import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.28';
-import { settings } from '../settings.js?v=23.90.28';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.28';
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.28';
-import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.28';
-import { hudHasCombat } from './combat.js?v=23.90.28';
-import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.28';
-import { английский } from '../i18n.js?v=23.90.28';
-import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.28';
-import { ключСообщения } from '../chronicle.js?v=23.90.28';
+import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.29';
+import { settings } from '../settings.js?v=23.90.29';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.29';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.29';
+import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.29';
+import { hudHasCombat } from './combat.js?v=23.90.29';
+import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.29';
+import { английский } from '../i18n.js?v=23.90.29';
+import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.29';
+import { ключСообщения } from '../chronicle.js?v=23.90.29';
 import { норм, нормНазв, ключТрека, вСписке, переключить, безЗапрещённых, строкиВкуса, языкПесен, правилоЯзыка, мемныйРежим, правилоМемов,
-  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.28';
-import { станцииСцены } from './music-radio.js?v=23.90.28';
-import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.28';
+  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.29';
+import { станцииСцены } from './music-radio.js?v=23.90.29';
+import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.29';
 
 export { музыкаХода, норм, нормНазв };
 
@@ -693,7 +693,7 @@ async function собратьКонтекстМузыки(ctx, chat, индек�
   let карточка = null, персона = '';
   if (нуженПомощник) {
     try {
-      const A = await import('./assistant.js?v=23.90.28');
+      const A = await import('./assistant.js?v=23.90.29');
       if (settings.musicIncludeCard === true) карточка = A.карточкаПерсонажа(ctx);
       if (settings.musicIncludePersona === true) персона = A.персонаИгрока(ctx);
     } catch (e) { console.warn('[TavernOS HUD] музыка: карточка и персона', e); }
@@ -2404,8 +2404,22 @@ export function подключитьМузыку(связь) {
   const позже = (f, мс) => (...a) => setTimeout(() => { try { f(...a); } catch (e) { console.warn('[TavernOS HUD] музыка:', e); } }, мс);
   if (et.MESSAGE_RECEIVED) es.on(et.MESSAGE_RECEIVED, (id) => { свежие.set(Number(id), Date.now()); позже(проверитьХод, 1500)(id); });
   if (et.MESSAGE_UPDATED) es.on(et.MESSAGE_UPDATED, позже(проверитьХод, 900));
-  if (et.MESSAGE_SWIPED) es.on(et.MESSAGE_SWIPED, позже(обновитьСтрокуСцены, 300));
-  if (et.MESSAGE_DELETED) es.on(et.MESSAGE_DELETED, позже(обновитьСтрокуСцены, 300));
+  // Станции и фон хранятся по номеру сообщения. Свайп — другой ответ: его
+  // очередь не та. Удаление сдвигает номера (Таверна отдаёт новую длину чата):
+  // всё с этого места — чужое, иначе соседняя карточка играла бы чужой список.
+  if (et.MESSAGE_SWIPED) es.on(et.MESSAGE_SWIPED, позже((id) => {
+    const i = Number(id);
+    if (Number.isInteger(i)) { радиоХода.delete(i); фонХода.delete(i); if (игра.mesid === i) остановитьИгру(); }
+    обновитьСтрокуСцены();
+  }, 300));
+  if (et.MESSAGE_DELETED) es.on(et.MESSAGE_DELETED, позже((длина) => {
+    const с = Number.isInteger(Number(длина)) ? Number(длина) : 0;
+    // Какое сообщение удалили, событие не говорит: списки собираем заново по
+    // нажатию, а игру останавливаем, если её карточки больше нет.
+    радиоХода.clear(); фонХода.clear();
+    if (игра.mesid !== null && игра.mesid >= с) остановитьИгру();
+    обновитьСтрокуСцены();
+  }, 300));
   // Станции и фон — по номерам сообщений: в другом чате они чужие.
   if (et.CHAT_CHANGED) es.on(et.CHAT_CHANGED, позже(() => { свежие.clear(); ошибки.clear(); радиоХода.clear(); фонХода.clear(); остановитьИгру(); обновитьСтрокуСцены(); }, 300));
   обновитьСтрокуСцены();

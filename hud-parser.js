@@ -12,9 +12,9 @@
 // Здесь это по очереди чинится, кандидаты оцениваются и лучший отдаётся в
 // нормализацию схемы.
 
-import { normalizeJSONData } from './schema.js?v=23.90.28';
-import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.90.28';
-import { имяБезПриставки } from './utils.js?v=23.90.28';
+import { normalizeJSONData } from './schema.js?v=23.90.29';
+import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.90.29';
+import { имяБезПриставки } from './utils.js?v=23.90.29';
 
 function decodeHighlightedHudHtml(input) {
   if (typeof input !== 'string') return '';
@@ -43,7 +43,10 @@ function decodeHighlightedHudHtml(input) {
   // is no longer plain JSON: keys become e.g. <span class="hljs-string">"scene"</span>.
   // Use a DOM text extraction pass so the markup is removed while the actual
   // JSON characters and HTML entities are preserved/decoded.
-  if (/[<][a-z!/][^>]*>/i.test(text)) {
+  // Только настоящая разметка (подсветка, теги HTML): «сердце </3 болит» с
+  // любым «>» дальше («Ада -> Олег») вырезало кусок JSON, и терялся весь HUD;
+  // «<user>» как отправитель сообщения стирался.
+  if (/<\/?(?:span|code|pre|q|br|div|p|em|strong|i|b|u|s|del|ins|mark|small|sup|sub|font|a|img|hr|ul|ol|li|h[1-6]|blockquote|table|thead|tbody|tr|td|th|details|summary|style|script|template|noscript)(?:\s+[\w:-]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'<>]+))?)*\s*\/?>|<!--/i.test(text)) {
     try {
       // DOMParser, а не innerHTML отстёгнутого div: там <img onerror> из
       // ответа модели срабатывал бы прямо при разборе. В документе DOMParser

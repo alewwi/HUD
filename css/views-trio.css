@@ -104,7 +104,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .hud-v-hearts.is-glass svg:is(.is-full, .is-part) { animation: hud-v-beat 1.7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .14s); }
-  .hud-v-hearts.is-glass .liquid { animation: hud-f-wave 1.6s ease-in-out infinite; }
+  .hud-v-hearts.is-glass .liquid { animation: hud-v-liquid-wave 1.6s ease-in-out infinite; }
   .hud-v-bigheart svg { animation: hud-v-beat 1.2s ease-in-out infinite; }
   .hud-v-sparks s { animation: hud-f-spark 1.4s ease-in-out infinite; }
   .hud-v-sparks s:nth-child(2) { animation-delay: .4s; } .hud-v-sparks s:nth-child(3) { animation-delay: .8s; }
@@ -116,7 +116,7 @@
   .hud-v-candle .flame { animation: hud-f-flame .9s ease-in-out infinite alternate; }
   .hud-v-night .glow { animation: hud-v-lightflick 2.2s ease-in-out infinite; }
 }
-@keyframes hud-f-wave { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-3px); } }
+@keyframes hud-v-liquid-wave { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-3px); } }
 @keyframes hud-f-spark { 0%, 100% { transform: scale(.4); opacity: 0; } 50% { transform: scale(1.2); opacity: 1; } }
 @keyframes hud-f-look { 0%, 18%, 100% { transform: translate(0, 0); } 28%, 42% { transform: translate(-6px, 1px); } 55%, 70% { transform: translate(6px, 0); } }
 @keyframes hud-f-ray { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
@@ -135,9 +135,9 @@
    ========================================================================= */
 .hud-v { --vp-mute: 12%; }
 
-.hud-v-file { background: linear-gradient(175deg, color-mix(in srgb, color-mix(in srgb, var(--v-acc) 14%, #e3d4ad), #000 var(--vp-mute)), color-mix(in srgb, color-mix(in srgb, var(--v-acc) 16%, #cdb88a), #000 var(--vp-mute))); }
-.hud-v-file-tab { background: color-mix(in srgb, color-mix(in srgb, var(--v-acc) 14%, #e3d4ad), #000 var(--vp-mute)); }
+.hud-v-file { background: linear-gradient(175deg, color-mix(in oklab, color-mix(in oklab, var(--v-acc) 14%, #e3d4ad) var(--hud-paper-tint), var(--hud-paper)), color-mix(in oklab, color-mix(in oklab, var(--v-acc) 16%, #cdb88a) var(--hud-paper-tint), var(--hud-paper-2))); }
+.hud-v-file-tab { background: color-mix(in oklab, color-mix(in oklab, var(--v-acc) 14%, #e3d4ad) var(--hud-paper-tint), var(--hud-paper)); }
 .hud-v-board { background-color: color-mix(in srgb, color-mix(in srgb, var(--v-acc) 18%, #8f6843), #000 var(--vp-mute)); }
-.hud-v-note-card { background: linear-gradient(175deg, color-mix(in srgb, color-mix(in srgb, var(--v-acc) 14%, #fff8cf), #000 var(--vp-mute)), color-mix(in srgb, color-mix(in srgb, var(--v-acc) 16%, #f5e9a8), #000 var(--vp-mute))); }
-.hud-v-note-card.is-building { background: linear-gradient(175deg, color-mix(in srgb, color-mix(in srgb, var(--v-acc) 14%, #ffe7cf), #000 var(--vp-mute)), color-mix(in srgb, color-mix(in srgb, var(--v-acc) 16%, #f9cf9f), #000 var(--vp-mute))); }
-.hud-v-note-card.is-fired { background: linear-gradient(175deg, color-mix(in srgb, color-mix(in srgb, var(--v-acc) 10%, #efefef), #000 var(--vp-mute)), color-mix(in srgb, color-mix(in srgb, var(--v-acc) 12%, #d8d8d8), #000 var(--vp-mute))); }
+.hud-v-note-card { background: linear-gradient(175deg, color-mix(in oklab, color-mix(in oklab, var(--v-acc) 14%, #fff8cf) var(--hud-paper-tint), var(--hud-paper)), color-mix(in oklab, color-mix(in oklab, var(--v-acc) 16%, #f5e9a8) var(--hud-paper-tint), var(--hud-paper-2))); }
+.hud-v-note-card.is-building { background: linear-gradient(175deg, color-mix(in oklab, color-mix(in oklab, var(--v-acc) 14%, #ffe7cf) var(--hud-paper-tint), var(--hud-paper)), color-mix(in oklab, color-mix(in oklab, var(--v-acc) 16%, #f9cf9f) var(--hud-paper-tint), var(--hud-paper-2))); }
+.hud-v-note-card.is-fired { background: linear-gradient(175deg, color-mix(in oklab, color-mix(in oklab, var(--v-acc) 14%, #efefef) 10%, var(--hud-paper)), color-mix(in oklab, #d8d8d8 10%, var(--hud-paper-2))); }

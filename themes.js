@@ -18,9 +18,9 @@
 // Ключи в vars — те же, что в settings.js. Незнакомые ключи не пишем: их
 // applyThemeColors() всё равно не читает.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.28';
-import { последнийСтильHUD } from './css-loader.js?v=23.90.28';
-import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.28';
+import { settings, defaultSettings } from './settings.js?v=23.90.29';
+import { последнийСтильHUD } from './css-loader.js?v=23.90.29';
+import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.29';
 
 const HUD_THEMES = [
   {
@@ -937,7 +937,7 @@ export function themeSnapshot(label) {
 // в CSS: строка вида «"><img onerror=…>» в цвете исполнила бы скрипт.
 // Цвет — только #hex (или пусто, где пусто значит «цвет темы»), шрифт — без
 // скобок, точек с запятой и угловых скобок, перечисление — короткое слово.
-const ЦВЕТ = /^#[0-9a-f]{3,8}$/i;
+const ЦВЕТ = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 const ШРИФТ = /^[\p{L}\p{N}\s'",.-]{1,80}$/u;
 const СЛОВО = /^[a-z0-9-]{1,24}$/i;
 function значениеИзФайла(ключ, v) {

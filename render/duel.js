@@ -12,12 +12,12 @@
 //   всплыло       — запись памяти (таймлайн, важное), с которой совпадает
 //                   суть спора: «это про тот вечер 12-го».
 
-import { имяДляВкладки } from '../utils.js?v=23.90.28';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.28';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.90.28';
-import { settings } from '../settings.js?v=23.90.28';
-import { getAvatarUrl } from '../avatars.js?v=23.90.28';
-import { ико, медаль } from './view-icons.js?v=23.90.28';
+import { имяДляВкладки } from '../utils.js?v=23.90.29';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.29';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.90.29';
+import { settings } from '../settings.js?v=23.90.29';
+import { getAvatarUrl } from '../avatars.js?v=23.90.29';
+import { ико, медаль } from './view-icons.js?v=23.90.29';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const поле = (о, имя) => {
@@ -116,7 +116,7 @@ export function buildDuel(value, c) {
   // Прошлые ходы того же спора — подряд, пока Vd был. Vd идёт ход за ходом
   // и через смену спора: в живом чате спор с Дареном под стволом сразу
   // перетёк в спор с Мари о таблетке, а утренний спор с Мари о завтраке — в
-  // косу Инес. Склеенные, они давали «+100 в пользу Дамиана» и чужие
+  // косу Олив. Склеенные, они давали «+100 в пользу Дамиана» и чужие
   // уступки. Спор кончился, если сменился соперник или у сути конфликта
   // (X) не осталось ни одного общего корня с соседним ходом.
   const соперникХода = (п) => [п.ведёт, кто(п.уступка)].find(n => n && !тот(n, я)) || '';

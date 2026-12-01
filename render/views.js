@@ -7,17 +7,17 @@
 // старые сборщики, а здесь только новые. Данные те же, что у прежних видов,
 // — модель ничего нового не пишет. Оформление — css/views.css.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.28';
-import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки } from '../utils.js?v=23.90.28';
-import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.28';
-import { namesLikelySame } from '../names.js?v=23.90.28';
-import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.90.28';
-import { settings } from '../settings.js?v=23.90.28';
-import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.90.28';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.28';
-import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.90.28';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.90.28';
-import { разобратьМаску } from './notice-dice.js?v=23.90.28';
+import { имяДляВкладки } from '../utils.js?v=23.90.29';
+import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки } from '../utils.js?v=23.90.29';
+import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.29';
+import { namesLikelySame } from '../names.js?v=23.90.29';
+import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.90.29';
+import { settings } from '../settings.js?v=23.90.29';
+import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.90.29';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.29';
+import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.90.29';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.90.29';
+import { разобратьМаску } from './notice-dice.js?v=23.90.29';
 
 // Порядок — как строки идут в карточке (character.js → FIELD_ORDER, вкладка
 // «Память» — сверху вниз), чтобы в «Кастомизации» блоки шли так же.
@@ -1258,7 +1258,7 @@ const СЛОВО_РЕВНОСТИ = ['', 'лёгкий укол', 'тлеет', 
 // «Итану Пембертону»): по одной фамилии аватарка не находилась, и у соперника
 // оставалась буква. Нет фото по полному имени — как прежде, последнее слово.
 // Хвост берём из самой строки, а не склеиваем слова: двойной пробел в имени
-// карточки («THE WARDENS  Adrian Winslow») остаётся, и фото находится.
+// карточки («THE WARDENS  Felix Rothwell») остаётся, и фото находится.
 // Запятая хвост обрывает: «Мира, Лена» — два человека, а не «Мира Лена».
 const ХВОСТ_ИМЕНИ = /((?:\p{Lu}[\p{L}'’-]*[ \t]+)*\p{Lu}[\p{L}'’-]*)[^\p{L}]*$/u;
 const имяИз = (фраза) => {

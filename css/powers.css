@@ -427,3 +427,13 @@
   .pw-t-paper { padding-inline: 5px; }
   .pw-t-paper > b { font-size: .84em; overflow-wrap: break-word; }
 }
+/* --- Движение только по запросу (виды чар) ---------------------------------
+   Блок встаёт на место .hud-v, и общая пауза видов (views.css) до него не
+   доходила: свечи, лампы и огоньки двигались без наведения. Стоят, пока на
+   блок не навели мышь или не коснулись (events.js ставит .fx-active). */
+.hud-ef *, .hud-ef *::before, .hud-ef *::after, .hud-ef::before, .hud-ef::after { animation-play-state: paused !important; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-ef:hover *, .hud-ef:hover *::before, .hud-ef:hover *::after, .hud-ef:hover::before, .hud-ef:hover::after { animation-play-state: running !important; }
+}
+.hud-ef.fx-active *, .hud-ef.fx-active *::before, .hud-ef.fx-active *::after, .hud-ef.fx-active::before, .hud-ef.fx-active::after { animation-play-state: running !important; }
+

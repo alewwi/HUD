@@ -577,3 +577,18 @@
   .era-leech.gr-scroll .seal-n { align-self: start; margin-top: 1px; }
 } }
 /* cq ↑ */
+/* --- Движение только по запросу (фэнтези-блоки) ---------------------------------
+   Блок встаёт на место .hud-v, и общая пауза видов (views.css) до него не
+   доходила: свечи, лампы и огоньки двигались без наведения. Стоят, пока на
+   блок не навели мышь или не коснулись (events.js ставит .fx-active). */
+:is(.fx, .hud-cask.is-arcane) *, :is(.fx, .hud-cask.is-arcane) *::before, :is(.fx, .hud-cask.is-arcane) *::after, :is(.fx, .hud-cask.is-arcane)::before, :is(.fx, .hud-cask.is-arcane)::after { animation-play-state: paused !important; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.fx, .hud-cask.is-arcane):hover *, :is(.fx, .hud-cask.is-arcane):hover *::before, :is(.fx, .hud-cask.is-arcane):hover *::after, :is(.fx, .hud-cask.is-arcane):hover::before, :is(.fx, .hud-cask.is-arcane):hover::after { animation-play-state: running !important; }
+}
+:is(.fx, .hud-cask.is-arcane).fx-active *, :is(.fx, .hud-cask.is-arcane).fx-active *::before, :is(.fx, .hud-cask.is-arcane).fx-active *::after, :is(.fx, .hud-cask.is-arcane).fx-active::before, :is(.fx, .hud-cask.is-arcane).fx-active::after { animation-play-state: running !important; }
+/* Кольца печати на экране блокировки — только пока на телефон навели мышь. */
+:root[data-hud-era="fantasy-modern"][data-hud-magic="high"] .hud-phone-lockscreen::before, :root[data-hud-era="fantasy-modern"][data-hud-magic="high"] .hud-phone-lockscreen::after { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-hud-era="fantasy-modern"][data-hud-magic="high"] .hud-phone-lockscreen:hover::before, :root[data-hud-era="fantasy-modern"][data-hud-magic="high"] .hud-phone-lockscreen:hover::after { animation-play-state: running; }
+}
+

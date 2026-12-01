@@ -16,8 +16,8 @@
 // можно сменить (ст.color): цвет группы полей (kind-*, его подбирает палитра
 // темы) или свой #rrggbb. Без выбора блок перекрашивается вместе с темой.
 
-import { escapeHtml } from './utils.js?v=23.90.28';
-import { ико, медаль } from './render/view-icons.js?v=23.90.28';
+import { escapeHtml } from './utils.js?v=23.90.29';
+import { ико, медаль } from './render/view-icons.js?v=23.90.29';
 
 // макс — верх шкалы для уровня (низкий, средний, высокий); у числа его нет.
 export const ВИДЫ_СТАТОВ = [
@@ -119,7 +119,7 @@ export function промптСвоихСтатов(s, { игрок = true } = {}
     return `- "${кавычки(ст.name)}" — ${МЕСТО_В_ОТВЕТЕ[ст.who]}.${что} Value: ${ВИД[ст.view].формат}.`;
   }).join('\n');
   const свой = s && typeof s.customStatsPrompt === 'string' && s.customStatsPrompt.trim() ? s.customStatsPrompt.trim() : ШАБЛОН_СВОИХ;
-  const текст = свой.includes('{{stats}}') ? свой.replace('{{stats}}', строки) : свой + '\n' + строки;
+  const текст = свой.includes('{{stats}}') ? свой.replace('{{stats}}', () => строки) : свой + '\n' + строки;
   return '\n\n' + текст;
 }
 

@@ -7,11 +7,11 @@
 // жил в phone.js, и в перехватах теги оставались сырым текстом посреди
 // сообщения просто потому, что до них не доходили руки.
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.28';
-import { ДЛИТ } from '../units.js?v=23.90.28';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.28';
-import { G_ICONS } from './icons.js?v=23.90.28';
-import { namesLikelySame } from '../names.js?v=23.90.28';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.29';
+import { ДЛИТ } from '../units.js?v=23.90.29';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.29';
+import { G_ICONS } from './icons.js?v=23.90.29';
+import { namesLikelySame } from '../names.js?v=23.90.29';
 
 // Звонок: [CALL: исходящий, принят, 4:12]. Порядок слов внутри не важен —
 // разбираем по смыслу, а не по позиции: модели путают порядок постоянно.
@@ -25,8 +25,8 @@ export function parseCall(text) {
   else if (/отклон|сброш|declined|rejected|отказ/.test(body)) outcome = 'declined';
   // Направление берём из текста, если оно там есть; иначе решит отправитель.
   let dir = null;
-  if (/входящ|incoming|in\b/.test(body)) dir = 'in';
-  else if (/исходящ|outgoing|out\b/.test(body)) dir = 'out';
+  if (/входящ|incoming|\bin\b/.test(body)) dir = 'in';
+  else if (/исходящ|outgoing|\bout\b/.test(body)) dir = 'out';
   return { tag: m[0], dir, outcome, dur };
 }
 

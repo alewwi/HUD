@@ -7,15 +7,15 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.28';
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.28';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.28';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.28';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.28';
-import { settings } from '../settings.js?v=23.90.28';
-import { ответыПроДядей } from './family-asks.js?v=23.90.28';
-import { законностьДляДрева } from './medieval-life.js?v=23.90.28';
-import { нормаИмени } from '../archive-names.js?v=23.90.28';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.29';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.29';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.29';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.29';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.29';
+import { settings } from '../settings.js?v=23.90.29';
+import { ответыПроДядей } from './family-asks.js?v=23.90.29';
+import { законностьДляДрева } from './medieval-life.js?v=23.90.29';
+import { нормаИмени } from '../archive-names.js?v=23.90.29';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';
@@ -71,6 +71,29 @@ function роднаЗапись(а, б) {
   });
 }
 
+// Две записи ОДНОГО HUD — это один человек? Модель сама перечислила их
+// отдельно, так что похожести имён мало: «Охранник 1» и «Охранник 2»,
+// «Доктор Вейн» и «Доктор Рош», «Мария» и «Марина», «Том Ларк» и «Тим Ларк»
+// сливались в одну карточку, и данные второго пропадали. Сливаем, когда имя
+// то же самое, когда одно — часть другого («Ада» и «Ада Вейс»), или когда это
+// одно имя разными алфавитами («Mira» и «Мира»).
+const словаЗаписи = (имя) => normalizeNameText(имяБезПриставки(String(имя || ''))).split(/[\s\-‐-―]+/).filter(Boolean);
+const алфавит = (имя) => (/[а-яё]/i.test(имя) ? 'к' : '') + (/[a-z]/i.test(имя) ? 'л' : '');
+function однаЗаписьHUD(а, б) {
+  const x = словаЗаписи(а), y = словаЗаписи(б);
+  if (!x.length || !y.length) return true;
+  if (x.join(' ') === y.join(' ')) return true;
+  if (x.length === 1 && y.length === 1) return алфавит(а) !== алфавит(б);
+  if (x.length === 1 || y.length === 1) {
+    const [одно, полное] = x.length === 1 ? [x[0], y] : [y[0], x];
+    return [полное[0], полное[полное.length - 1]].some(с => с === одно || (алфавит(с) !== алфавит(одно) && namesLikelySame(с, одно)));
+  }
+  // Слово за словом с начала: «Мира Холт» — начало «Миры
+  // Холт-Эшби», это один человек; «Охранник 1» и «Охранник 2» — нет.
+  const [кор, длин] = x.length <= y.length ? [x, y] : [y, x];
+  return кор.every((с, i) => с === длин[i] || (алфавит(с) !== алфавит(длин[i]) && namesLikelySame(с, длин[i])));
+}
+
 export function mergeCharacterRecords(characters) {
   const merged = [];
   // Два человека одного HUD — «Ян» и «Яна», «Евгений» и «Евгения» — разные
@@ -88,7 +111,7 @@ export function mergeCharacterRecords(characters) {
     }
     // Разные метки «М» и «Ж» — точно два человека, как бы ни были похожи имена.
     const пол = меткаПола(current);
-    const existing = merged.find(x => namesLikelySame(rawName, x.N || x['Имя'] || x.name || x.Name || '') && !(пол && меткаПола(x) && пол !== меткаПола(x)) && !роднаЗапись(current, x) && !роднаЗапись(x, current) && !тёзкиРодные(current, x));
+    const existing = merged.find(x => namesLikelySame(rawName, x.N || x['Имя'] || x.name || x.Name || '') && однаЗаписьHUD(rawName, x.N || x['Имя'] || x.name || x.Name || '') && !(пол && меткаПола(x) && пол !== меткаПола(x)) && !роднаЗапись(current, x) && !роднаЗапись(x, current) && !тёзкиРодные(current, x));
     if (!existing) {
       current.N = rawName;
       merged.push(current);
@@ -362,8 +385,8 @@ function деревоСИсторией(nodes, edges, дайХоды, hudData = 
   const ключ = (a, b) => a + '|' + b;
   const занято = new Set(edges.filter(e => родствоСвязи(e)).map(e => ключ(e.from, e.to)));
   const игрок = getSafeUserName();
-  // Все имена, что встречались в ходах, — в именительном: «сын Джонатана
-  // Вэйла» говорит о Джонатане, которого нет в графе; его имя берём отсюда.
+  // Все имена, что встречались в ходах, — в именительном: «сын Бенедикта
+  // Вэйла» говорит о Бенедикте, которого нет в графе; его имя берём отсюда.
   const имена = new Set(nodes.map(n => n.name));
   // Статусы: свежий — первый встреченный (сначала этот ход, потом прошлые от
   // новых к старым); все — чтобы найти брак, о котором писали только в статусе.
@@ -421,7 +444,7 @@ function деревоСИсторией(nodes, edges, дайХоды, hudData = 
       if (стороны.includes(он.id)) рёбра[i] = { ...e, label: бывшееСлово(р.слово) + (р.чей ? ' ' + р.чей : '') };
     }
   }
-  // Родство через третьего («младший сын Джонатана Вэйла»), а третьего в
+  // Родство через третьего («младший сын Бенедикта Вэйла»), а третьего в
   // графе нет: добавляем его по имени в именительном, если оно встречалось в
   // ходах. Иначе дерево молча теряло отца.
   for (const e of рёбра) {

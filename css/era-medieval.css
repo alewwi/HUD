@@ -524,6 +524,16 @@
   .era-seal .band { padding-left: 26px; }
 } }
 /* cq ↑ */
+/* --- Движение только по запросу (средневековые блоки) ---------------------------------
+   Блок встаёт на место .hud-v, и общая пауза видов (views.css) до него не
+   доходила: свечи, лампы и огоньки двигались без наведения. Стоят, пока на
+   блок не навели мышь или не коснулись (events.js ставит .fx-active). */
+.era *, .era *::before, .era *::after, .era::before, .era::after { animation-play-state: paused !important; }
+@media (hover: hover) and (pointer: fine) {
+  .era:hover *, .era:hover *::before, .era:hover *::after, .era:hover::before, .era:hover::after { animation-play-state: running !important; }
+}
+.era.fx-active *, .era.fx-active *::before, .era.fx-active *::after, .era.fx-active::before, .era.fx-active::after { animation-play-state: running !important; }
+
 
 /* Кошель шкатулки: мешочек с монетами и книга (render/era-fantasy.js, кошель).
    В явной магии мешочек бархатный со светящимся знаком — цвет чар из css/era-fantasy.css. */

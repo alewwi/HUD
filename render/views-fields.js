@@ -12,10 +12,10 @@
 // Не разобрали данные — пустая строка, и поле рисуется по-старому.
 // Оформление — css/views-fields.css.
 
-import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки } from '../utils.js?v=23.90.28';
-import { ИКОНКИ } from './view-icons.js?v=23.90.28';
-import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.90.28';
-import { settings } from '../settings.js?v=23.90.28';
+import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки } from '../utils.js?v=23.90.29';
+import { ИКОНКИ } from './view-icons.js?v=23.90.29';
+import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.90.29';
+import { settings } from '../settings.js?v=23.90.29';
 
 const т = (s) => escapeHtml(String(s ?? '').trim());
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто|—|-|nc|n\/c)$/i.test(String(v).trim());
@@ -579,7 +579,7 @@ function видЦелей(value, вид) {
     return обёртка('goals', 'ladder', `<div class="stairs">${ц.map(([когда, что], i) => `<div class="step" style="--i:${i};--n:${n}">`
       + (i === 0 ? `<svg class="me" viewBox="0 0 24 26" aria-hidden="true"><path d="${СИЛУЭТ}"/></svg>` : '')
       + (i === n - 1 ? `<svg class="flag" viewBox="0 0 24 30" aria-hidden="true"><path class="pole" d="M5 2v28"/><path class="cloth" d="M5 3h15l-4 5 4 5H5Z"/></svg>` : '')
-      + `<span class="face"><small>${когда}</small>${т(с1(что))}</span></div>`).join('')}</div>`);
+      + `<span class="face"><small>${escapeHtml(когда)}</small>${т(с1(что))}</span></div>`).join('')}</div>`);
   }
   if (вид === 'target') {
     // Мишень лучника и дротики: «сейчас» — в золото, остальные дальше.

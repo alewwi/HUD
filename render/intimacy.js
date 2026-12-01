@@ -13,25 +13,26 @@
 // карточки ненадёжны — у неё content-visibility, и браузер может не
 // двигать их время.
 
-import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.28';
-import { namesLikelySame } from '../names.js?v=23.90.28';
-import { разобратьХод } from './carryover.js?v=23.90.28';
-import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.90.28';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.28';
-import { исходЗачатия, датаИзТекста, недавняяБлизость, близостьЧерезПолночь, ЖИЗНЕСПОСОБНЫЙ_ЦИКЛ } from './conception.js?v=23.90.28';
-import { блокПлодов } from './fetus.js?v=23.90.28';
-import { кровотечение } from './fertility.js?v=23.90.28';
-import { settings } from '../settings.js?v=23.90.28';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези } from '../era.js?v=23.90.28';
-import { английский } from '../i18n.js?v=23.90.28';
-import { имяЗначка, значкиВключены } from './hud-icons.js?v=23.90.28';
-import { полЧеловека, безМатки } from '../cast.js?v=23.90.28';
-import { одеждаПодробно, слойОдежды, темпИзТекста, темпыПроникновений, ктоВедётРтом, движениеГоловы, рукаУОснования, блокТемпа, позаТела, проникновенияИзТекста, меткиПроникновения, строкиПроникновения, членИзТекста, членИзКанона, семяИзТекста, влагаИзТекста, тугостьИзТекста, финалСцены, вышелИзТекста, снаружиИзТекста, движениеИзОргазма } from './scene-body.js?v=23.90.28';
-import { ощущенияИзТекста } from './body-layers.js?v=23.90.28';
-import { полосаВлечения } from './cycle-libido.js?v=23.90.28';
-import { обликИзТекстов, естьОблик, причёска, волосыСзади, лицо, масштабСложения, масштабРоста, стильОблика, меткиОтметин, нуженКонтур } from './look.js?v=23.90.28';
-import { канонОблика, полИзКанона, подтянутьЛор } from './canon.js?v=23.90.28';
-import { силуэтТела, силуэтБезРук, открытоеТело, очертанияТела, defsОбъёма, слоиОбъёма, кромка, параметрыФигуры, деталиФигуры, кФигуре, грудьФигуры } from './body-art.js?v=23.90.28';
+import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.29';
+import { namesLikelySame } from '../names.js?v=23.90.29';
+import { разобратьХод } from './carryover.js?v=23.90.29';
+import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.90.29';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.29';
+import { исходЗачатия, датаИзТекста, недавняяБлизость, близостьЧерезПолночь, ЖИЗНЕСПОСОБНЫЙ_ЦИКЛ } from './conception.js?v=23.90.29';
+import { блокПлодов } from './fetus.js?v=23.90.29';
+import { кровотечение } from './fertility.js?v=23.90.29';
+import { settings } from '../settings.js?v=23.90.29';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези } from '../era.js?v=23.90.29';
+import { английский } from '../i18n.js?v=23.90.29';
+import { имяЗначка, значкиВключены } from './hud-icons.js?v=23.90.29';
+import { полЧеловека, безМатки } from '../cast.js?v=23.90.29';
+import { одеждаПодробно, слойОдежды, темпИзТекста, темпыПроникновений, ктоВедётРтом, движениеГоловы, рукаУОснования, блокТемпа, позаТела, проникновенияИзТекста, меткиПроникновения, строкиПроникновения, членИзТекста, членИзКанона, семяИзТекста, влагаИзТекста, тугостьИзТекста, финалСцены, вышелИзТекста, снаружиИзТекста, движениеИзОргазма } from './scene-body.js?v=23.90.29';
+import { ощущенияИзТекста } from './body-layers.js?v=23.90.29';
+import { полосаВлечения } from './cycle-libido.js?v=23.90.29';
+import { обликИзТекстов, естьОблик, причёска, волосыСзади, лицо, масштабСложения, масштабРоста, стильОблика, меткиОтметин, нуженКонтур } from './look.js?v=23.90.29';
+import { канонОблика, полИзКанона, подтянутьЛор } from './canon.js?v=23.90.29';
+import { силуэтТела, силуэтБезРук, открытоеТело, очертанияТела, defsОбъёма, слоиОбъёма, кромка, параметрыФигуры, деталиФигуры, кФигуре, грудьФигуры } from './body-art.js?v=23.90.29';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.29';
 
 const пусто = (v) => { const s = String(v ?? '').trim(); return !s || /^(empty|none|null|нет|пусто)$/i.test(s); };
 const число = (s) => { const m = String(s ?? '').replace(/(\d),(\d)/g, '$1.$2').match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : NaN; };
@@ -79,7 +80,7 @@ function прошлыеХоды(индекс) {
   const out = [];
   for (let j = Math.min(индекс, chat.length) - 1; j >= 0 && j >= индекс - ГЛУБИНА_СООБЩЕНИЙ && out.length < ГЛУБИНА_ХОДОВ; j--) {
     const d = разобратьХод(chat[j]);
-    if (d) out.push({ назад: out.length + 1, d });
+    if (d) out.push({ назад: out.length + 1, d, сообщение: chat[j] });
   }
   return out;
 }
@@ -91,10 +92,12 @@ function прошлыеХоды(индекс) {
 const ГЛУБИНА_ОБЛИКА = 400;
 const кэшОблика = new Map();
 function внешностиПоЧату(индекс, достать, ключ) {
-  let chat = null;
-  try { const ctx = window.SillyTavern && window.SillyTavern.getContext && window.SillyTavern.getContext(); chat = ctx && Array.isArray(ctx.chat) ? ctx.chat : null; } catch (_) { chat = null; }
+  let chat = null, чат = '';
+  try { const ctx = window.SillyTavern && window.SillyTavern.getContext && window.SillyTavern.getContext(); chat = ctx && Array.isArray(ctx.chat) ? ctx.chat : null; чат = String(ctx && (ctx.chatId ?? (typeof ctx.getCurrentChatId === 'function' ? ctx.getCurrentChatId() : '')) || ''); } catch (_) { chat = null; }
   if (!chat || !Number.isInteger(индекс)) return [];
-  const к = ключ + '|' + индекс + '|' + chat.length;
+  // Чат в ключе: тот же персонаж в другом чате (ветка, второй чат) получал
+  // чужую внешность. Длина прошлого хода — грубая метка его правки.
+  const к = чат + '|' + ключ + '|' + индекс + '|' + chat.length + '|' + String((chat[индекс - 1] && chat[индекс - 1].mes) || '').length;
   if (кэшОблика.has(к)) return кэшОблика.get(к);
   const out = [];
   for (let j = Math.min(индекс, chat.length) - 1; j >= 0 && j >= индекс - ГЛУБИНА_ОБЛИКА; j--) {
@@ -118,7 +121,8 @@ export function привязатьИсторию(data, индекс) {
     if (!о || typeof о !== 'object') return;
     Object.defineProperty(о, '__hudИстория', {
       // ход — весь прошлый ход целиком: часам сцены нужны чужие расписания.
-      value: () => ходы().map(х => ({ назад: х.назад, данные: достать(х.d), момент: моментСцены(х.d.scene), ход: х.d })).filter(x => x.данные),
+      // убраноОдежда — одежду этого человека в том ходу игрок убрал карандашом (cleared-fields.js).
+      value: () => ходы().map(х => ({ назад: х.назад, данные: достать(х.d), момент: моментСцены(х.d.scene), ход: х.d, убраноОдежда: !!х.сообщение && убраноВХоде(х.сообщение, о === data.user ? ИГРОК : String(о['Имя'] || ''), 'C') })).filter(x => x.данные),
       enumerable: false, configurable: true,
     });
     Object.defineProperty(о, '__hudМомент', { value: () => сейчас, enumerable: false, configurable: true });
@@ -664,7 +668,7 @@ export function buildHeatMap(value, владелец, начальный = 'both
   const прошлые = история(владелец)
     .map(х => {
       const т = поле(х.данные, 'Одежда');
-      return { назад: х.назад, момент: х.момент, карта: зоныКарты(поле(х.данные, 'Карта тела')).поId, следы: следыХода(поле(х.данные, 'Следы на теле')), одежда: пусто(т) ? null : одеждаПодробно(т, пол) };
+      return { назад: х.назад, момент: х.момент, карта: зоныКарты(поле(х.данные, 'Карта тела')).поId, следы: следыХода(поле(х.данные, 'Следы на теле')), одежда: х.убраноОдежда ? [] : пусто(т) ? null : одеждаПодробно(т, пол) };
     })
     .filter(к => к.карта.size || к.следы.length || к.одежда)
     .slice(0, ИСТОРИЯ_КАДРОВ - 1)
@@ -790,7 +794,7 @@ export function buildHeatMap(value, владелец, начальный = 'both
     + (проникн.length ? слой('pen', '◎ Проникновение', true) : '') + `</div></div>`;
 
   const время = кадры.length > 1
-    ? `<div class="hud-heat-time"><span>как менялась</span><input type="range" min="0" max="${сейчас}" step="1" value="${сейчас}" data-heat-time aria-label="Ход"`
+    ? `<div class="hud-heat-time"><span>как менялась</span><input type="range" min="0" max="${сейчас}" step="1" value="${сейчас}" data-heat-time aria-label="Ход" aria-valuetext="${escapeHtml(подписьКадра(0, кадры[сейчас].момент))}"`
       + ` data-labels="${escapeHtml(JSON.stringify(кадры.map(к => подписьКадра(к.назад, к.момент))))}"><b class="hud-heat-time-label">${escapeHtml(подписьКадра(0, кадры[сейчас].момент))}</b></div>`
     : '';
 
@@ -1610,7 +1614,9 @@ export function циклСейчас(value) {
   const п = метки(value);
   const L = ограничить(Math.round(число(п['длина цикла'])) || 28, 21, 45);
   const деньЧисло = Math.round(число(п['день цикла']));
-  const день = Number.isFinite(деньЧисло) && деньЧисло > 0 ? деньЧисло : null;
+  // День без точек («20241017») или мусор строил десятки тысяч клеток и ронял
+  // карточку: больше четырёх месяцев задержки не рисуем.
+  const день = Number.isFinite(деньЧисло) && деньЧисло > 0 ? Math.min(деньЧисло, L + 120) : null;
   let фаза = Object.keys(ФАЗЫ_ЦИКЛА).find(k => ФАЗЫ_ЦИКЛА[k].rx.test(п['фаза'] || ''));
   const ov = фаза === 'ovulation' && день && день <= L && Math.abs(день - (L - 14)) > 1 ? ограничить(день, 8, L - 2) : L - 14;
   if (!фаза && день) {
@@ -1643,7 +1649,9 @@ export function buildCycle(value, контекст = {}) {
   const п = метки(value);
   const L = ограничить(Math.round(число(п['длина цикла'])) || 28, 21, 45);
   const деньЧисло = Math.round(число(п['день цикла']));
-  const день = Number.isFinite(деньЧисло) && деньЧисло > 0 ? деньЧисло : null;
+  // День без точек («20241017») или мусор строил десятки тысяч клеток и ронял
+  // карточку: больше четырёх месяцев задержки не рисуем.
+  const день = Number.isFinite(деньЧисло) && деньЧисло > 0 ? Math.min(деньЧисло, L + 120) : null;
   const задержка = Math.max(0, Math.round(число(п['задержка'])) || 0, день && день > L ? день - L : 0);
   let фаза = Object.keys(ФАЗЫ_ЦИКЛА).find(k => ФАЗЫ_ЦИКЛА[k].rx.test(п['фаза'] || ''));
   // Модель назвала овуляцию, а по дню она выходит на пару дней позже или

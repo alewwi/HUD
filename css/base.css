@@ -190,6 +190,15 @@
     border-color: var(--hud-accent); background: rgba(255,255,255,0.08);
 } }
 .hud-create-btn.hud-spinning { opacity: 1; border-style: solid; }
+/* «↶ Вернуть HUD» рядом с «Создать HUD»: тише, без рамки — запасной путь. */
+.hud-missing-placeholder { flex-wrap: wrap; gap: 8px; align-items: center; }
+.hud-restore-btn {
+    display: inline-flex; align-items: center; min-height: 32px; padding: 6px 10px;
+    font-size: 0.85em; font-weight: 600; cursor: pointer; border-radius: 8px;
+    color: var(--hud-text-muted, var(--hud-text, #fff)); opacity: 0.85;
+}
+.hud-restore-btn:active { opacity: 1; color: var(--hud-accent-text, var(--hud-accent)); background: rgba(255,255,255,0.08); }
+@media (hover: hover) and (pointer: fine) { .hud-restore-btn:hover { opacity: 1; color: var(--hud-accent-text, var(--hud-accent)); } }
 
 .hud-stars { display: flex; gap: 2px; }
 .hud-star {
@@ -2155,7 +2164,7 @@
 }
 .hud-diary-sticker {
     position: absolute; right: 8px; top: 10px; transform: rotate(10deg);
-    background: rgba(255, 245, 197, 0.85); color: #3d2f1f; border: 1px solid rgba(110, 80, 35, 0.45);
+    background: color-mix(in oklab, rgb(255 245 197) var(--hud-paper-tint), var(--hud-paper)); color: var(--hud-paper-ink); border: 1px solid var(--hud-paper-line);
     border-radius: 4px; padding: 4px 6px; font-size: 0.68em; font-weight: 700; letter-spacing: 0.08em;
     box-shadow: 0 4px 10px rgba(0,0,0,0.18); font-family: 'Segoe UI', sans-serif;
     line-height: 1.1; z-index: 2;
@@ -2301,9 +2310,9 @@
     opacity: 0.9;
 }
 
-.hud-diary-entry.hud-diary-mood-neutral .hud-diary-sticker { background: rgba(248, 248, 255, 0.9); }
-.hud-diary-entry.hud-diary-mood-angry .hud-diary-sticker { background: rgba(255, 214, 191, 0.87); }
-.hud-diary-entry.hud-diary-mood-panic .hud-diary-sticker { background: rgba(255, 233, 160, 0.82); }
+.hud-diary-entry.hud-diary-mood-neutral .hud-diary-sticker { background: color-mix(in oklab, rgb(248 248 255) var(--hud-paper-tint), var(--hud-paper)); }
+.hud-diary-entry.hud-diary-mood-angry .hud-diary-sticker { background: color-mix(in oklab, rgb(255 214 191) var(--hud-paper-tint), var(--hud-paper)); }
+.hud-diary-entry.hud-diary-mood-panic .hud-diary-sticker { background: color-mix(in oklab, rgb(255 233 160) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* --- Дневник: настроение записи -------------------------------------
    Тем стало четырнадцать вместо четырёх. Каждая — это не просто другой
@@ -2327,7 +2336,7 @@
 .hud-diary-entry.hud-diary-mood-apathy .hud-diary-about-user { opacity: 0.78; letter-spacing: 0.2px; }
 .hud-diary-entry.hud-diary-mood-apathy .hud-diary-text::first-letter { color: var(--hud-text-muted); text-shadow: none; }
 .hud-diary-entry.hud-diary-mood-apathy .hud-diary-curl { opacity: 0.35; }
-.hud-diary-entry.hud-diary-mood-apathy .hud-diary-sticker { background: rgba(198, 200, 206, 0.70); }
+.hud-diary-entry.hud-diary-mood-apathy .hud-diary-sticker { background: color-mix(in oklab, rgb(198 200 206) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Скука: на полях машинально нарисованы спираль, штриховка и точки. */
 .hud-diary-entry.hud-diary-mood-bored {
@@ -2349,7 +2358,7 @@
     -webkit-mask-image: radial-gradient(80% 80% at 50% 50%, #000 55%, transparent 100%);
             mask-image: radial-gradient(80% 80% at 50% 50%, #000 55%, transparent 100%);
 }
-.hud-diary-entry.hud-diary-mood-bored .hud-diary-sticker { background: rgba(228, 224, 178, 0.82); }
+.hud-diary-entry.hud-diary-mood-bored .hud-diary-sticker { background: color-mix(in oklab, rgb(228 224 178) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Радость: лист приподнят и тёплый, по бумаге разлит свет. */
 .hud-diary-entry.hud-diary-mood-joy {
@@ -2368,7 +2377,7 @@
         radial-gradient(circle at 46% 40%, rgba(255,236,196,0.07), transparent 40%);
 }
 .hud-diary-entry.hud-diary-mood-joy .hud-diary-text::first-letter { color: #ffce7d; text-shadow: 0 2px 8px rgba(255,190,100,0.40); }
-.hud-diary-entry.hud-diary-mood-joy .hud-diary-sticker { background: rgba(255, 232, 168, 0.92); }
+.hud-diary-entry.hud-diary-mood-joy .hud-diary-sticker { background: color-mix(in oklab, rgb(255 232 168) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Облегчение: выдох. Лист выровнен, снизу поднимается светлая дымка. */
 .hud-diary-entry.hud-diary-mood-relief {
@@ -2384,7 +2393,7 @@
 }
 .hud-diary-entry.hud-diary-mood-relief .hud-diary-text,
 .hud-diary-entry.hud-diary-mood-relief .hud-diary-about-user { text-shadow: 0 0 6px rgba(150, 220, 196, 0.16); }
-.hud-diary-entry.hud-diary-mood-relief .hud-diary-sticker { background: rgba(196, 236, 222, 0.85); }
+.hud-diary-entry.hud-diary-mood-relief .hud-diary-sticker { background: color-mix(in oklab, rgb(196 236 222) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Спокойствие: ровный лист без наклона, сверху прохладный отсвет. */
 .hud-diary-entry.hud-diary-mood-neutral {
@@ -2422,7 +2431,7 @@
     font-style: normal; letter-spacing: 0.35px; color: rgba(214, 228, 242, 0.90);
 }
 .hud-diary-entry.hud-diary-mood-cold .hud-diary-text::first-letter { color: #b9d6ee; text-shadow: none; }
-.hud-diary-entry.hud-diary-mood-cold .hud-diary-sticker { background: rgba(206, 226, 244, 0.80); }
+.hud-diary-entry.hud-diary-mood-cold .hud-diary-sticker { background: color-mix(in oklab, rgb(206 226 244) var(--hud-paper-tint), var(--hud-paper)); }
 
 
 /* Раздражение: тёплый лист и злая короткая штриховка в углу. */
@@ -2446,7 +2455,7 @@
     -webkit-mask-composite: source-in;
             mask-composite: intersect;
 }
-.hud-diary-entry.hud-diary-mood-irritation .hud-diary-sticker { background: rgba(255, 208, 158, 0.88); }
+.hud-diary-entry.hud-diary-mood-irritation .hud-diary-sticker { background: color-mix(in oklab, rgb(255 208 158) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Нервозность: наколотые точки, неровные чёрточки и мелкая дрожь листа
    (дрожь стоит на паузе до тапа или наведения). */
@@ -2479,7 +2488,7 @@
     48% { transform: translateX(0.6px) rotate(-0.08deg); }
     60% { transform: translateX(0) rotate(0deg); }
 }
-.hud-diary-entry.hud-diary-mood-nervous .hud-diary-sticker { background: rgba(238, 242, 178, 0.85); }
+.hud-diary-entry.hud-diary-mood-nervous .hud-diary-sticker { background: color-mix(in oklab, rgb(238 242 178) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Триумф: золотая кромка и блик, идущий по листу — тоже до тапа стоит. */
 .hud-diary-entry.hud-diary-mood-triumph {
@@ -2505,7 +2514,7 @@
     100% { background-position: -40% 0, 0 0; }
 }
 .hud-diary-entry.hud-diary-mood-triumph .hud-diary-text::first-letter { color: #f0c95f; text-shadow: 0 2px 10px rgba(240,200,90,0.45); }
-.hud-diary-entry.hud-diary-mood-triumph .hud-diary-sticker { background: rgba(255, 227, 150, 0.92); border-color: rgba(150, 110, 30, 0.50); }
+.hud-diary-entry.hud-diary-mood-triumph .hud-diary-sticker { background: color-mix(in oklab, rgb(255 227 150) var(--hud-paper-tint), var(--hud-paper)); border-color: rgba(150, 110, 30, 0.50); }
 
 /* Похоть и желание: тёмный винный лист, жар поднимается снизу, строки
    чуть плывут. */
@@ -2526,7 +2535,7 @@
 .hud-diary-entry.hud-diary-mood-lust .hud-diary-text,
 .hud-diary-entry.hud-diary-mood-lust .hud-diary-about-user { filter: blur(0.18px); text-shadow: 0 0 7px rgba(255,120,170,0.22); }
 .hud-diary-entry.hud-diary-mood-lust .hud-diary-text::first-letter { color: #ff8ab4; text-shadow: 0 2px 10px rgba(230,80,140,0.45); }
-.hud-diary-entry.hud-diary-mood-lust .hud-diary-sticker { background: rgba(248, 186, 210, 0.88); }
+.hud-diary-entry.hud-diary-mood-lust .hud-diary-sticker { background: color-mix(in oklab, rgb(248 186 210) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Любовь: тёплый розово-золотой ореол, лист чуть приподнят. Отличается
    от радости мягкостью и цветом — там золото, здесь розовое тепло. */
@@ -2546,7 +2555,7 @@
         radial-gradient(80% 70% at 50% 55%, rgba(255,190,200,0.10), transparent 72%);
 }
 .hud-diary-entry.hud-diary-mood-love .hud-diary-text::first-letter { color: #ffb3c4; text-shadow: 0 2px 10px rgba(255,140,170,0.40); }
-.hud-diary-entry.hud-diary-mood-love .hud-diary-sticker { background: rgba(255, 214, 224, 0.90); }
+.hud-diary-entry.hud-diary-mood-love .hud-diary-sticker { background: color-mix(in oklab, rgb(255 214 224) var(--hud-paper-tint), var(--hud-paper)); }
 
 
 
@@ -2569,7 +2578,7 @@
         radial-gradient(ellipse 22px 12px at 62% 34%, rgba(150,170,60,0.16), transparent 74%),
         radial-gradient(ellipse 16px 10px at 82% 74%, rgba(150,170,60,0.13), transparent 74%);
 }
-.hud-diary-entry.hud-diary-mood-disgust .hud-diary-sticker { background: rgba(214, 224, 160, 0.82); }
+.hud-diary-entry.hud-diary-mood-disgust .hud-diary-sticker { background: color-mix(in oklab, rgb(214 224 160) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Разочарование: свет ушёл сверху вниз, краски выцвели, лист осел. */
 .hud-diary-entry.hud-diary-mood-disappointment {
@@ -2587,7 +2596,7 @@
 .hud-diary-entry.hud-diary-mood-disappointment .hud-diary-text,
 .hud-diary-entry.hud-diary-mood-disappointment .hud-diary-about-user { opacity: 0.86; }
 .hud-diary-entry.hud-diary-mood-disappointment .hud-diary-text::first-letter { color: #8f9bab; text-shadow: none; }
-.hud-diary-entry.hud-diary-mood-disappointment .hud-diary-sticker { background: rgba(206, 212, 222, 0.75); }
+.hud-diary-entry.hud-diary-mood-disappointment .hud-diary-sticker { background: color-mix(in oklab, rgb(206 212 222) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Осознание: по листу проходит светлая полоса, бумага чистая и ровная —
    в отличие от спокойствия здесь есть направление, луч. */
@@ -2605,7 +2614,7 @@
         radial-gradient(circle at 16% 20%, rgba(190,232,255,0.16), transparent 26%);
 }
 .hud-diary-entry.hud-diary-mood-realization .hud-diary-text::first-letter { color: #9adcff; text-shadow: 0 2px 10px rgba(120,200,245,0.40); }
-.hud-diary-entry.hud-diary-mood-realization .hud-diary-sticker { background: rgba(196, 228, 248, 0.88); }
+.hud-diary-entry.hud-diary-mood-realization .hud-diary-sticker { background: color-mix(in oklab, rgb(196 228 248) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Крах: лист надломлен — по нему идёт трещина, низ оборван, тень тяжёлая.
    Рваный край сделан clip-path'ом, как у ярости, но другой формы: там
@@ -2628,7 +2637,7 @@
 }
 .hud-diary-entry.hud-diary-mood-collapse .hud-diary-text,
 .hud-diary-entry.hud-diary-mood-collapse .hud-diary-about-user { opacity: 0.88; }
-.hud-diary-entry.hud-diary-mood-collapse .hud-diary-sticker { background: rgba(196, 178, 184, 0.72); transform: rotate(-14deg); }
+.hud-diary-entry.hud-diary-mood-collapse .hud-diary-sticker { background: color-mix(in oklab, rgb(196 178 184) var(--hud-paper-tint), var(--hud-paper)); transform: rotate(-14deg); }
 
 /* Преданность и защита: лист под охраной — по кромке идёт золотой обод,
    и свет медленно обходит его по кругу. */
@@ -2654,7 +2663,7 @@
 @property --dv-turn { syntax: '<angle>'; inherits: false; initial-value: 0turn; }
 @keyframes hud-diary-ward { from { --dv-turn: 0turn; } to { --dv-turn: 1turn; } }
 .hud-diary-entry.hud-diary-mood-devotion .hud-diary-text::first-letter { color: #e8c565; text-shadow: 0 2px 9px rgba(216,178,74,0.40); }
-.hud-diary-entry.hud-diary-mood-devotion .hud-diary-sticker { background: rgba(240, 220, 168, 0.88); }
+.hud-diary-entry.hud-diary-mood-devotion .hud-diary-sticker { background: color-mix(in oklab, rgb(240 220 168) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Уют: круг лампового света, который еле заметно дышит, и вязаная кромка
    пледа по нижнему краю. */
@@ -2679,7 +2688,7 @@
 }
 @keyframes hud-diary-lamp { from { opacity: .78; } to { opacity: 1; } }
 .hud-diary-entry.hud-diary-mood-cozy .hud-diary-text::first-letter { color: #ffc98a; text-shadow: 0 2px 9px rgba(230,169,92,0.42); }
-.hud-diary-entry.hud-diary-mood-cozy .hud-diary-sticker { background: rgba(250, 218, 172, 0.90); }
+.hud-diary-entry.hud-diary-mood-cozy .hud-diary-sticker { background: color-mix(in oklab, rgb(250 218 172) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Покой: по листу очень медленно проходит ровная волна света. Ни наклона,
    ни пятен — в отличие от спокойствия здесь именно неподвижность. */
@@ -2702,7 +2711,7 @@
     from { background-position: 0 -60%; }
     to   { background-position: 0 160%; }
 }
-.hud-diary-entry.hud-diary-mood-peace .hud-diary-sticker { background: rgba(198, 234, 232, 0.85); }
+.hud-diary-entry.hud-diary-mood-peace .hud-diary-sticker { background: color-mix(in oklab, rgb(198 234 232) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* --- Штамп настроения (render/diary.js, штампНастроения) ----------------------
    При тридцати семи темах цвет бумаги один их не различает: штамп рядом с
@@ -2789,7 +2798,7 @@
         linear-gradient(100deg, transparent 55%, rgba(255,196,140,0.07) 78%, transparent 92%);
 }
 .hud-diary-entry.hud-diary-mood-craving .hud-diary-text::first-letter { color: #ff8a8f; text-shadow: 0 2px 10px rgba(232,68,90,0.45); }
-.hud-diary-entry.hud-diary-mood-craving .hud-diary-sticker { background: rgba(255,200,190,0.88); }
+.hud-diary-entry.hud-diary-mood-craving .hud-diary-sticker { background: color-mix(in oklab, rgb(255 200 190) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Томление (longing): тяга к тому, кого нет рядом. Сумеречный лист — вечернее
    небо от сиреневого к чернильному, одна далёкая звезда в правом верхнем углу
@@ -2812,7 +2821,7 @@
         linear-gradient(180deg, transparent 80%, rgba(200,180,255,0.08) 88%, transparent 96%);
 }
 .hud-diary-entry.hud-diary-mood-longing .hud-diary-text::first-letter { color: #d6ccff; text-shadow: 0 0 12px rgba(169,155,230,0.65); }
-.hud-diary-entry.hud-diary-mood-longing .hud-diary-sticker { background: rgba(222,214,255,0.88); }
+.hud-diary-entry.hud-diary-mood-longing .hud-diary-sticker { background: color-mix(in oklab, rgb(222 214 255) var(--hud-paper-tint), var(--hud-paper)); }
 /* Светлая бумага: буквица и звезда темнее, иначе сиреневое пропадает. */
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-diary-entry.hud-diary-mood-longing .hud-diary-text::first-letter { color: #5f4cc0; text-shadow: 0 1px 6px rgba(120,100,220,0.3); }
 
@@ -2832,7 +2841,7 @@
         linear-gradient(160deg, transparent 22.7%, rgba(255,140,230,0.18) 22.9%, rgba(255,140,230,0.18) 23.1%, transparent 23.3%);
 }
 .hud-diary-entry.hud-diary-mood-madness .hud-diary-text { text-shadow: -1px 0 rgba(255,60,120,0.55), 1px 0 rgba(60,220,255,0.5); }
-.hud-diary-entry.hud-diary-mood-madness .hud-diary-sticker { background: rgba(255,190,240,0.9); transform: rotate(8deg); }
+.hud-diary-entry.hud-diary-mood-madness .hud-diary-sticker { background: color-mix(in oklab, rgb(255 190 240) var(--hud-paper-tint), var(--hud-paper)); transform: rotate(8deg); }
 
 /* Расчёт: чертёжная калька — тёмно-синяя, с мелкой и крупной сеткой. */
 .hud-diary-entry.hud-diary-mood-calc {
@@ -2849,7 +2858,7 @@
         repeating-linear-gradient(0deg, transparent 0 49px, rgba(79,209,232,0.10) 49px 50px),
         repeating-linear-gradient(90deg, transparent 0 49px, rgba(79,209,232,0.10) 49px 50px);
 }
-.hud-diary-entry.hud-diary-mood-calc .hud-diary-sticker { background: rgba(190,240,250,0.9); }
+.hud-diary-entry.hud-diary-mood-calc .hud-diary-sticker { background: color-mix(in oklab, rgb(190 240 250) var(--hud-paper-tint), var(--hud-paper)); }
 
 
 /* Азарт: косые гоночные полосы по краю и лист, чуть подавшийся вперёд. */
@@ -2864,7 +2873,7 @@
     background: repeating-linear-gradient(-55deg, rgba(255,176,46,0.16) 0 6px, transparent 6px 14px) right top / 46px 100% no-repeat;
     -webkit-mask: linear-gradient(90deg, transparent, #000 60%); mask: linear-gradient(90deg, transparent, #000 60%);
 }
-.hud-diary-entry.hud-diary-mood-thrill .hud-diary-sticker { background: rgba(255,214,140,0.92); }
+.hud-diary-entry.hud-diary-mood-thrill .hud-diary-sticker { background: color-mix(in oklab, rgb(255 214 140) var(--hud-paper-tint), var(--hud-paper)); }
 
 
 /* Уважение: двойная тонкая рамка, как у почётной грамоты. */
@@ -2874,7 +2883,7 @@
     box-shadow: 0 4px 14px rgba(0,0,0,0.36), inset 0 0 0 4px rgba(22,20,17,0.9), inset 0 0 0 5px rgba(232,215,168,0.4), inset 0 0 0 8px rgba(22,20,17,0.9), inset 0 0 0 9px rgba(232,215,168,0.22);
 }
 .hud-diary-entry.hud-diary-mood-respect::before { background: rgba(232,215,168,0.55); }
-.hud-diary-entry.hud-diary-mood-respect .hud-diary-sticker { background: rgba(244,234,204,0.94); }
+.hud-diary-entry.hud-diary-mood-respect .hud-diary-sticker { background: color-mix(in oklab, rgb(244 234 204) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Любопытство: луч лупы — светлый круг на тёмном листе. */
 .hud-diary-entry.hud-diary-mood-curiosity {
@@ -2883,7 +2892,7 @@
     box-shadow: 0 5px 14px rgba(0,0,0,0.36);
 }
 .hud-diary-entry.hud-diary-mood-curiosity::before { background: rgba(79,224,176,0.55); }
-.hud-diary-entry.hud-diary-mood-curiosity .hud-diary-sticker { background: rgba(190,250,228,0.92); }
+.hud-diary-entry.hud-diary-mood-curiosity .hud-diary-sticker { background: color-mix(in oklab, rgb(190 250 228) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Напряжение: строки сжаты теснее, края давит тёмная виньетка, лист чуть приплюснут. */
 .hud-diary-entry.hud-diary-mood-stress {
@@ -2902,7 +2911,7 @@
         repeating-linear-gradient(90deg, rgba(232,100,42,0.35) 0 2px, transparent 2px 22px) bottom / 100% 3px no-repeat;
 }
 .hud-diary-entry.hud-diary-mood-stress .hud-diary-text { letter-spacing: -0.01em; }
-.hud-diary-entry.hud-diary-mood-stress .hud-diary-sticker { background: rgba(255,200,160,0.92); }
+.hud-diary-entry.hud-diary-mood-stress .hud-diary-sticker { background: color-mix(in oklab, rgb(255 200 160) var(--hud-paper-tint), var(--hud-paper)); }
 .hud-diary-entry:is(.hud-diary-mood-craving, .hud-diary-mood-longing, .hud-diary-mood-control, .hud-diary-mood-madness, .hud-diary-mood-calc, .hud-diary-mood-resolve, .hud-diary-mood-thrill, .hud-diary-mood-irony, .hud-diary-mood-respect, .hud-diary-mood-curiosity, .hud-diary-mood-stress) { --dm-letter: var(--dm); }
 
 /* Отклик на прикосновение. Это transition, а не анимация: в фоне ничего
@@ -3366,6 +3375,29 @@
 .hud-body::-webkit-scrollbar, .hud-phone-chat-area::-webkit-scrollbar, .hud-diary-container::-webkit-scrollbar, .hud-world-container::-webkit-scrollbar, .hud-world-scroll::-webkit-scrollbar, .hud-dream-container::-webkit-scrollbar { width: 4px; }
 .hud-body::-webkit-scrollbar-track, .hud-phone-chat-area::-webkit-scrollbar-track, .hud-diary-container::-webkit-scrollbar-track, .hud-world-container::-webkit-scrollbar-track, .hud-world-scroll::-webkit-scrollbar-track, .hud-dream-container::-webkit-scrollbar-track { background: transparent; }
 .hud-body::-webkit-scrollbar-thumb, .hud-phone-chat-area::-webkit-scrollbar-thumb, .hud-diary-container::-webkit-scrollbar-thumb, .hud-world-container::-webkit-scrollbar-thumb, .hud-world-scroll::-webkit-scrollbar-thumb, .hud-dream-container::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+
+/* ОДНА ВЫСОТА У ВКЛАДОК. Вкладки высотой как карточка персонажа: шапка
+   с аватаром (48px и 12px отступа) и список под ней (--hud-tab-max-height,
+   по умолчанию 300px). Длинное прокручивается внутри вкладки. Своя высота —
+   только у телефона (и «Перехватов» в виде телефона), дневника и дневника
+   тела. «Память» по умолчанию той же высоты; если в настройках задана своя,
+   к ней прибавляется та же шапка (ниже, .hud-memory-scroll).
+   Раньше «Бой» и «Быт» были ниже карточки, «Мир», «Сны», «Перехваты» и
+   «Спутники» — выше, а «Детская», «Шкатулка» и «Подслушанное» росли без предела. */
+:root, .hud-os-card { --hud-tab-full: calc(var(--hud-tab-max-height, 300px) + 60px); }
+.hud-tab-content > :is(.hud-body.hud-cb, .hud-body.hud-life, .hud-body.hud-pets, .hud-world-container, .hud-dream-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard) { max-height: var(--hud-tab-full); }
+.hud-tab-content > :is(.hud-kids, .hud-cask, .hud-overheard) { overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+/* В «Детской» листается вся вкладка: у списка в карточке малыша своей
+   прокрутки нет, иначе прокрутка в прокрутке. */
+.hud-tab-content > .hud-kids .hud-kid-card .hud-body { max-height: none; }
+/* Игрушки на краях карточки малыша выглядывают за неё на 6–8px: прокрутка
+   их резала бы. Поля по бокам взяты из отступа вкладки, ширина та же. */
+.hud-tab-content > .hud-kids { margin-inline: -10px; padding-inline: 12px; }
+.hud-tab-content > :is(.hud-kids, .hud-cask, .hud-overheard)::-webkit-scrollbar { width: 4px; }
+.hud-tab-content > :is(.hud-kids, .hud-cask, .hud-overheard)::-webkit-scrollbar-track { background: transparent; }
+.hud-tab-content > :is(.hud-kids, .hud-cask, .hud-overheard)::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+/* «Перехваты» в виде телефона — как телефон, своей высоты: на узком экране
+   шапка перехвата в три строки, и ниже 380px переписке не оставалось места. */
 
 /* =========================================
    ЗАЩИТА HOVER ДЛЯ СЕНСОРОВ
@@ -6099,7 +6131,8 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     width: 100%;
     max-width: 100%;
     /* Тема памяти: переменные выставляет applyThemeColors из настроек. */
-    max-height: var(--hud-memory-max-height, 300px) !important;
+    /* + шапка карточки персонажа. Своей высоты нет (0) — как у остальных вкладок. */
+    max-height: calc(var(--hud-memory-max-height, var(--hud-tab-max-height, 300px)) + 60px) !important;
     background: var(--hud-memory-bg);
     backdrop-filter: blur(var(--hud-memory-blur));
     -webkit-backdrop-filter: blur(var(--hud-memory-blur));
@@ -9288,3 +9321,29 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 /* Уголок плёнки и подпись времени поверх кадра. */
 /* Абзац в дневнике — с красной строки. */
 .hud-diary-indent { display: inline-block; width: 1.6em; }
+
+/* === Бумага видов из цветов темы ==========================================
+   Записки, чеки, афиши, бирки. Лист выводится из цвета текста темы: светлый
+   текст (тёмная карточка) — тёмный лист, тёмный текст — светлый. Так он
+   подстраивается под любую тему: готовую, свою, «Как в Таверне». Чернила —
+   цвет текста темы. Оттенок вида (жёлтая записка, розовая афиша) подмешивается
+   поверх: на тёмном листе слабее (--hud-paper-tint), чтобы не светиться.
+   Запасные значения — для браузеров без относительных цветов. */
+:root { --hud-paper: #2b2621; --hud-paper-2: #221e1a; --hud-paper-tint: 22%; }
+:root.hud-scheme-light { --hud-paper: #f6f1e4; --hud-paper-2: #ebe3cf; --hud-paper-tint: 60%; }
+:root {
+  --hud-paper-ink: var(--hud-text, #ece4d6);
+  --hud-paper-ink-soft: color-mix(in oklab, var(--hud-paper-ink) 66%, var(--hud-paper));
+  --hud-paper-line: color-mix(in oklab, var(--hud-paper-ink) 34%, transparent);
+}
+/* Порог крутой: лист либо тёмный, либо светлый, без серой середины — у своей
+   темы с серым текстом (#808080) мягкий порог давал серый лист и контраст 1.2.
+   Чернила — пара к листу с оттенком текста темы: на тёмном листе светлые, на
+   светлом тёмные, при любом тексте. */
+@supports (color: oklch(from red l c h)) {
+  :root, :root.hud-scheme-light {
+    --hud-paper: oklch(from var(--hud-text, #ece4d6) clamp(.25, calc((.62 - l) * 60 + .5), .96) calc(c * .3) h);
+    --hud-paper-2: oklch(from var(--hud-text, #ece4d6) clamp(.21, calc((.62 - l) * 60 + .44), .91) calc(c * .35) h);
+    --hud-paper-ink: oklch(from var(--hud-text, #ece4d6) clamp(.2, calc((l - .62) * 60 + .5), .93) min(c, .08) h);
+  }
+}

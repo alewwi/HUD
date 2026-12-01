@@ -17,9 +17,9 @@
 // в кодах (hud-snapshot.js, HUDвКодах).
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { namesLikelySame } from './names.js?v=23.90.28';
-import { блокКакБыл } from './hud-block.js?v=23.90.28';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.28';
+import { namesLikelySame } from './names.js?v=23.90.29';
+import { блокКакБыл } from './hud-block.js?v=23.90.29';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.29';
 
 export const NC = /^\s*(?:nc|n\/c|no change|unchanged)\s*\.?\s*$/i;
 export const ПОЛЯ_NC = ['Ap', 'C', 'Kn', 'Ft', 'NG', 'SxL'];
@@ -488,8 +488,10 @@ export const безДавности = (s) => typeof s === 'string' ? s.replace(�
 function индексПоНомеру(поле, x) {
   const буква = поле === 'fct' ? 'f' : поле === 'gun' ? 'g' : поле === 'sec' ? 's' : поле === 'prm' ? 'p' : '';
   if (!буква) return -1;
-  const с = поле === 'sec' && объект(x) ? String(x.id ?? '') + ' ' + String(x.f ?? '') : String(x ?? '');
-  const м = с.match(new RegExp(`(?:^|\\[)\\s*${буква}(\\d{1,3})\\b`, 'i'));
+  // Только «[f3]» в скобках (и id секрета «s3»): «F1 race is on Sunday» — новый
+  // факт, а не правка факта №1.
+  const м = поле === 'sec' && объект(x) && new RegExp(`^\\s*${буква}(\\d{1,3})\\s*$`, 'i').exec(String(x.id ?? ''))
+    || String(поле === 'sec' && объект(x) ? x.f ?? '' : x ?? '').match(new RegExp(`^\\s*(?:[-−–]\\s*)?\\[\\s*${буква}(\\d{1,3})\\b`, 'i'));
   return м ? +м[1] - 1 : -1;
 }
 function чистыйПункт(поле, x) {

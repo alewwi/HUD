@@ -137,6 +137,7 @@
   animation: hud-dmf-blink 1.1s steps(1, end) infinite; animation-play-state: paused;
 }
 @keyframes hud-dmf-blink { 50% { opacity: 0; } }
+@keyframes hud-dmf-blush { from { opacity: .35; } to { opacity: .7; } }
 /* Шестьдесят щелчков: каждый — короткий рывок и почти секунда неподвижности. */
 @keyframes hud-dmf-tick { 0.00%, 1.50% { rotate: 0deg; } 1.67%, 3.17% { rotate: 6deg; } 3.33%, 4.83% { rotate: 12deg; } 5.00%, 6.50% { rotate: 18deg; } 6.67%, 8.17% { rotate: 24deg; } 8.33%, 9.83% { rotate: 30deg; } 10.00%, 11.50% { rotate: 36deg; } 11.67%, 13.17% { rotate: 42deg; } 13.33%, 14.83% { rotate: 48deg; } 15.00%, 16.50% { rotate: 54deg; } 16.67%, 18.17% { rotate: 60deg; } 18.33%, 19.83% { rotate: 66deg; } 20.00%, 21.50% { rotate: 72deg; } 21.67%, 23.17% { rotate: 78deg; } 23.33%, 24.83% { rotate: 84deg; } 25.00%, 26.50% { rotate: 90deg; } 26.67%, 28.17% { rotate: 96deg; } 28.33%, 29.83% { rotate: 102deg; } 30.00%, 31.50% { rotate: 108deg; } 31.67%, 33.17% { rotate: 114deg; } 33.33%, 34.83% { rotate: 120deg; } 35.00%, 36.50% { rotate: 126deg; } 36.67%, 38.17% { rotate: 132deg; } 38.33%, 39.83% { rotate: 138deg; } 40.00%, 41.50% { rotate: 144deg; } 41.67%, 43.17% { rotate: 150deg; } 43.33%, 44.83% { rotate: 156deg; } 45.00%, 46.50% { rotate: 162deg; } 46.67%, 48.17% { rotate: 168deg; } 48.33%, 49.83% { rotate: 174deg; } 50.00%, 51.50% { rotate: 180deg; } 51.67%, 53.17% { rotate: 186deg; } 53.33%, 54.83% { rotate: 192deg; } 55.00%, 56.50% { rotate: 198deg; } 56.67%, 58.17% { rotate: 204deg; } 58.33%, 59.83% { rotate: 210deg; } 60.00%, 61.50% { rotate: 216deg; } 61.67%, 63.17% { rotate: 222deg; } 63.33%, 64.83% { rotate: 228deg; } 65.00%, 66.50% { rotate: 234deg; } 66.67%, 68.17% { rotate: 240deg; } 68.33%, 69.83% { rotate: 246deg; } 70.00%, 71.50% { rotate: 252deg; } 71.67%, 73.17% { rotate: 258deg; } 73.33%, 74.83% { rotate: 264deg; } 75.00%, 76.50% { rotate: 270deg; } 76.67%, 78.17% { rotate: 276deg; } 78.33%, 79.83% { rotate: 282deg; } 80.00%, 81.50% { rotate: 288deg; } 81.67%, 83.17% { rotate: 294deg; } 83.33%, 84.83% { rotate: 300deg; } 85.00%, 86.50% { rotate: 306deg; } 86.67%, 88.17% { rotate: 312deg; } 88.33%, 89.83% { rotate: 318deg; } 90.00%, 91.50% { rotate: 324deg; } 91.67%, 93.17% { rotate: 330deg; } 93.33%, 94.83% { rotate: 336deg; } 95.00%, 96.50% { rotate: 342deg; } 96.67%, 98.17% { rotate: 348deg; } 98.33%, 99.83% { rotate: 354deg; } 100% { rotate: 360deg; } }
 
@@ -259,7 +260,7 @@
   background: radial-gradient(circle at 10% 20%, rgba(120,200,232,.16), transparent 14%), radial-gradient(circle at 84% 70%, rgba(120,200,232,.12), transparent 16%), linear-gradient(0deg, rgba(74,152,191,.10), transparent 40%);
 }
 .hud-diary-entry.hud-diary-mood-sad :is(.hud-diary-text, .hud-diary-about-user) { text-shadow: 0 0 .5px rgba(255,255,255,.22); }
-.hud-diary-entry.hud-diary-mood-sad .hud-diary-sticker { background: rgba(176,220,240,.86); }
+.hud-diary-entry.hud-diary-mood-sad .hud-diary-sticker { background: color-mix(in oklab, rgb(176 220 240) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Вина: застиранный голубой лист. Кто-то стирает ластиком одно и то же
    место — пятно светлеет, сыплются крошки, и всё начинается заново. */
@@ -274,7 +275,7 @@
   background: radial-gradient(ellipse 70px 16px at 74% 62%, rgba(170,212,232,.14), transparent 70%), radial-gradient(ellipse 46px 11px at 28% 80%, rgba(170,212,232,.10), transparent 70%), radial-gradient(ellipse 30px 9px at 52% 30%, rgba(170,212,232,.08), transparent 70%);
 }
 .hud-diary-entry.hud-diary-mood-guilt :is(.hud-diary-text, .hud-diary-about-user) { opacity: .9; }
-.hud-diary-entry.hud-diary-mood-guilt .hud-diary-sticker { background: rgba(200,226,238,.88); }
+.hud-diary-entry.hud-diary-mood-guilt .hud-diary-sticker { background: color-mix(in oklab, rgb(200 226 238) var(--hud-paper-tint), var(--hud-paper)); }
 .hud-diary-mood-guilt .hud-diary-fx::before {
   content: ''; inset: 0; opacity: .35;
   background: radial-gradient(ellipse 64px 15px at 74% 62%, rgba(214,236,246,.32), transparent 72%);
@@ -302,7 +303,7 @@
 .hud-diary-entry.hud-diary-mood-contempt::before { background: rgba(214,217,227,.4); }
 .hud-diary-entry.hud-diary-mood-contempt::after { content: ''; position: absolute; inset: 6px 6px 6px 10px; pointer-events: none; border: 1px solid rgba(214,217,227,.16); }
 .hud-diary-entry.hud-diary-mood-contempt :is(.hud-diary-text, .hud-diary-about-user) { color: rgba(234,236,242,.92); }
-.hud-diary-entry.hud-diary-mood-contempt .hud-diary-sticker { background: rgba(228,230,236,.92); }
+.hud-diary-entry.hud-diary-mood-contempt .hud-diary-sticker { background: color-mix(in oklab, rgb(228 230 236) var(--hud-paper-tint), var(--hud-paper)); }
 .hud-diary-mood-contempt .hud-diary-fx::before, .hud-diary-mood-contempt .hud-diary-fx::after {
   content: ''; right: 16px; top: 40px; width: 50px; height: 26px;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 30' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='11' r='9'/%3E%3Ccircle cx='35' cy='11' r='9'/%3E%3Cpath d='M21 10q2.5-3 5 0M43 17l11 12'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -328,7 +329,7 @@
   background: repeating-radial-gradient(circle at calc(100% - 52px) 50%, rgba(160,110,255,.10) 0 1px, transparent 1px 11px);
   -webkit-mask: radial-gradient(circle at calc(100% - 52px) 50%, #000 10%, transparent 62%); mask: radial-gradient(circle at calc(100% - 52px) 50%, #000 10%, transparent 62%);
 }
-.hud-diary-entry.hud-diary-mood-obsession .hud-diary-sticker { background: rgba(212,190,255,.88); }
+.hud-diary-entry.hud-diary-mood-obsession .hud-diary-sticker { background: color-mix(in oklab, rgb(212 190 255) var(--hud-paper-tint), var(--hud-paper)); }
 .hud-diary-mood-obsession .hud-diary-fx::before {
   content: ''; right: 21px; top: 50%; width: 62px; height: 30px; margin-top: -15px;
   /* Зрачок с бликом и радужка — слои фона самого глаза, а не отдельный
@@ -361,7 +362,7 @@
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(70% 100% at 104% 50%, rgba(57,255,20,.22), transparent 70%), radial-gradient(circle at 30% 30%, rgba(120,255,120,.06), transparent 34%);
 }
-.hud-diary-entry.hud-diary-mood-jealousy .hud-diary-sticker { background: rgba(190,255,180,.9); }
+.hud-diary-entry.hud-diary-mood-jealousy .hud-diary-sticker { background: color-mix(in oklab, rgb(190 255 180) var(--hud-paper-tint), var(--hud-paper)); }
 .hud-diary-mood-jealousy .hud-diary-fx::before {
   content: ''; left: 0; right: 0; top: 0; height: 8px;
   background: conic-gradient(from 135deg at 50% 0, rgba(57,255,20,.7) 90deg, transparent 0) 0 0 / 11px 8px repeat-x, linear-gradient(rgba(30,150,30,.7) 0 0) 0 0 / 100% 1.5px no-repeat;
@@ -385,7 +386,7 @@
 }
 .hud-diary-entry.hud-diary-mood-codependency::before { background: rgba(200,134,182,.5); box-shadow: 4px 0 0 rgba(200,134,182,.26); }
 .hud-diary-entry.hud-diary-mood-codependency::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 60% at 0% 50%, rgba(200,134,182,.10), transparent 70%), radial-gradient(50% 60% at 100% 50%, rgba(200,134,182,.10), transparent 70%); }
-.hud-diary-entry.hud-diary-mood-codependency .hud-diary-sticker { background: rgba(236,206,226,.9); }
+.hud-diary-entry.hud-diary-mood-codependency .hud-diary-sticker { background: color-mix(in oklab, rgb(236 206 226) var(--hud-paper-tint), var(--hud-paper)); }
 .hud-diary-mood-codependency .hud-diary-fx::before {
   content: ''; left: 26px; right: 22px; bottom: 6px; height: 18px; transform-origin: 50% 0;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 1Q50 38 100 1' fill='none' stroke='%23d79cc6' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
@@ -407,7 +408,7 @@
 .hud-diary-entry.hud-diary-mood-control::before { background: rgba(58,208,122,.7); }
 .hud-diary-entry.hud-diary-mood-control::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); }
 .hud-diary-entry.hud-diary-mood-control :is(.hud-diary-text, .hud-diary-about-user) { text-shadow: 0 0 5px rgba(58,208,122,.28); }
-.hud-diary-entry.hud-diary-mood-control .hud-diary-sticker { background: rgba(196,240,212,.92); border-radius: 1px; }
+.hud-diary-entry.hud-diary-mood-control .hud-diary-sticker { background: color-mix(in oklab, rgb(196 240 212) var(--hud-paper-tint), var(--hud-paper)); border-radius: 1px; }
 
 /* Решимость: кобальтовая сталь с заклёпками на срезанных углах. */
 .hud-diary-entry.hud-diary-mood-resolve {
@@ -420,7 +421,7 @@
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(circle at 15px 15px, rgba(205,218,255,.6) 0 2px, rgba(0,0,0,.5) 2.5px, transparent 3.5px), radial-gradient(circle at calc(100% - 15px) 15px, rgba(205,218,255,.6) 0 2px, rgba(0,0,0,.5) 2.5px, transparent 3.5px), radial-gradient(circle at 15px calc(100% - 15px), rgba(205,218,255,.6) 0 2px, rgba(0,0,0,.5) 2.5px, transparent 3.5px), radial-gradient(circle at calc(100% - 15px) calc(100% - 15px), rgba(205,218,255,.6) 0 2px, rgba(0,0,0,.5) 2.5px, transparent 3.5px);
 }
-.hud-diary-entry.hud-diary-mood-resolve .hud-diary-sticker { background: rgba(200,214,255,.92); }
+.hud-diary-entry.hud-diary-mood-resolve .hud-diary-sticker { background: color-mix(in oklab, rgb(200 214 255) var(--hud-paper-tint), var(--hud-paper)); }
 
 /* Ирония: терракота с комиксным растром и смещённой «печатной» тенью. */
 .hud-diary-entry.hud-diary-mood-irony {
@@ -429,7 +430,7 @@
   box-shadow: 3px 3px 0 rgba(224,137,90,.22), 0 5px 14px rgba(0,0,0,.36);
 }
 .hud-diary-entry.hud-diary-mood-irony::before { background: rgba(224,137,90,.55); }
-.hud-diary-entry.hud-diary-mood-irony .hud-diary-sticker { background: rgba(250,212,188,.92); transform: rotate(-9deg); }
+.hud-diary-entry.hud-diary-mood-irony .hud-diary-sticker { background: color-mix(in oklab, rgb(250 212 188) var(--hud-paper-tint), var(--hud-paper)); transform: rotate(-9deg); }
 
 /* Раздражение: лист царапают — три полосы от ногтей вспыхивают то тут,
    то там и медленно бледнеют. */
@@ -484,7 +485,7 @@
   background: radial-gradient(ellipse 18% 22% at 18% 58%, rgba(255,90,70,.12), transparent 70%), radial-gradient(ellipse 18% 22% at 82% 58%, rgba(255,90,70,.12), transparent 70%);
 }
 .hud-diary-entry.hud-diary-mood-shame :is(.hud-diary-text, .hud-diary-about-user) { opacity: .93; }
-.hud-diary-entry.hud-diary-mood-shame .hud-diary-sticker { background: rgba(255,232,150,.92); }
+.hud-diary-entry.hud-diary-mood-shame .hud-diary-sticker { background: color-mix(in oklab, rgb(255 232 150) var(--hud-paper-tint), var(--hud-paper)); }
 .hud-diary-mood-shame .hud-diary-fx::before {
   content: ''; inset: 0; opacity: .3;
   background: radial-gradient(ellipse 22% 26% at 18% 58%, rgba(255,70,60,.42), transparent 72%), radial-gradient(ellipse 22% 26% at 82% 58%, rgba(255,70,60,.42), transparent 72%), radial-gradient(ellipse 14% 12% at 50% 30%, rgba(255,90,70,.22), transparent 72%);
@@ -521,7 +522,7 @@
   box-shadow: 0 4px 14px rgba(0,0,0,.36), inset 0 0 26px rgba(255,176,200,.12);
 }
 .hud-diary-entry.hud-diary-mood-embarrassment::before { background: rgba(255,176,200,.5); }
-.hud-diary-entry.hud-diary-mood-embarrassment .hud-diary-sticker { background: rgba(255,222,232,.92); transform: rotate(-16deg) translate(2px, 2px); }
+.hud-diary-entry.hud-diary-mood-embarrassment .hud-diary-sticker { background: color-mix(in oklab, rgb(255 222 232) var(--hud-paper-tint), var(--hud-paper)); transform: rotate(-16deg) translate(2px, 2px); }
 .hud-diary-mood-embarrassment .hud-diary-fx::before {
   content: ''; inset: 0; opacity: .35;
   background:
@@ -548,7 +549,7 @@
   box-shadow: 0 6px 20px rgba(0,0,0,.3), inset 0 0 30px rgba(255,209,220,.12);
 }
 .hud-diary-entry.hud-diary-mood-tenderness::before { background: rgba(255,209,220,.5); }
-.hud-diary-entry.hud-diary-mood-tenderness .hud-diary-sticker { background: rgba(255,234,240,.94); }
+.hud-diary-entry.hud-diary-mood-tenderness .hud-diary-sticker { background: color-mix(in oklab, rgb(255 234 240) var(--hud-paper-tint), var(--hud-paper)); }
 .hud-diary-mood-tenderness .hud-diary-fx::before {
   content: ''; inset: 0; opacity: .35;
   background: radial-gradient(55% 60% at 50% 55%, rgba(255,209,220,.16), transparent 70%);
@@ -570,7 +571,7 @@
   box-shadow: 0 5px 16px rgba(0,0,0,.4), inset 0 0 0 1px rgba(63,184,255,.22), inset 0 0 30px rgba(63,184,255,.10);
 }
 .hud-diary-entry.hud-diary-mood-protection::before { background: rgba(63,184,255,.55); }
-.hud-diary-entry.hud-diary-mood-protection .hud-diary-sticker { background: rgba(200,235,255,.92); }
+.hud-diary-entry.hud-diary-mood-protection .hud-diary-sticker { background: color-mix(in oklab, rgb(200 235 255) var(--hud-paper-tint), var(--hud-paper)); }
 .hud-diary-mood-protection .hud-diary-fx::before {
   content: ''; inset: 0; opacity: .14;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 49'%3E%3Cpath fill='none' stroke='%233fb8ff' stroke-width='1' d='M14 8.7l12.1 7v14l-12.1 7-12.1-7v-14zM14 37.7V49M14 0v8.7'/%3E%3C/svg%3E") 0 0 / 28px 49px;

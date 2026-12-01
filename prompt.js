@@ -10,29 +10,31 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.28';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.28';
-import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.28';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.28';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.28';
+import { settings } from './settings.js?v=23.90.29';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.29';
+import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.29';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.29';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.29';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.28';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.28';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.28';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.28';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.28';
-import { возрастТочно } from './render/babies.js?v=23.90.28';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.28';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.28';
-import { сжатьСхему } from './compact-fields.js?v=23.90.28';
-import { короткийПромпт } from './prompt-short.js?v=23.90.28';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.28';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.28';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.28';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.28';
-import { полДляМодели } from './manual-gender.js?v=23.90.28';
-import { правилоСостава } from './cast.js?v=23.90.28';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.28';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.29';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.29';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.29';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.29';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.29';
+import { возрастТочно } from './render/babies.js?v=23.90.29';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.29';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.29';
+import { сжатьСхему } from './compact-fields.js?v=23.90.29';
+import { короткийПромпт } from './prompt-short.js?v=23.90.29';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.29';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.29';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.29';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.29';
+import { полДляМодели } from './manual-gender.js?v=23.90.29';
+import { правилоСостава } from './cast.js?v=23.90.29';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.29';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.29';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.29';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -216,7 +218,9 @@ export function buildDynamicPrompt({ nsfw = true, режим = 'reply', бой =
 
   const задача = режим === 'regen'
     ? 'Output ONLY one [HUD] block for the latest message of the story above — no prose before or after it. Rebuild every field from the story; keep known facts instead of replacing them with empty values.'
-    : 'Write your next reply exactly as the story and every instruction above require. Then, as the very last part of that same reply, append ONE [HUD] block — the state of the world AFTER the events of your reply. Nothing may follow [/HUD].';
+    : 'Write your next reply exactly as the story and every instruction above require. Then, as the very last part of that same reply, append ONE [HUD] block — the state of the world AFTER the events of your reply. Nothing may follow [/HUD].'
+      // Антивсезнание: сначала ответ, будто HUD нет (reply-knowledge.js).
+      + (антивсезнание(settings) ? ПОРЯДОК_ОТВЕТА : '');
   const чего = режим === 'regen' ? 'the latest message' : 'your reply';
   // Правила сообщений — общие для переписок и перехватов.
   // Сколько за ход (Глубокая настройка): 0 — без числа.
@@ -608,7 +612,7 @@ ${блокПисем(true)}`;
    "tm": "[time: date and time of the entry]",
    "tx": "[text: a real diary entry the author sits down to write — never a single thought, a note or a one-line musing. 6-10 full sentences in 2-3 short paragraphs separated by a line break: what happened today told in their own words with concrete details (a place, words someone said, a small gesture they can't stop replaying); what they felt and why; what they doubt, regret, hope for or are ashamed of; what they decide to do next. Their own voice and habits of speech — they may address the diary, contradict themselves, cross a phrase out with ~~like this~~, stress a word with **bold**, *italics* or __underline__ (sparingly) or break off mid-thought. Longer when the day was heavy. Private writing about their own life, never a scene summary, never an omniscient narrator.]",
    "ab": "[about {{user}}: a separate private first-person passage about {{user}} only, 2-4 full sentences — what the author feels, wants, fears, notices and remembers about them today, the things they would never say aloud. 'empty' if nothing meaningful this turn.]",
-   "md": "[mood: one English word for the dominant mood, which drives the page's visual style — sadness, stress, anger, panic, calm, relief, guilt, longing, joy, or another that fits better]"
+   "md": "[mood: pick the word from this list closest to the feeling of the entry you just wrote — it sets the page's look: ${Object.values(СЛОВА_НАСТРОЕНИЯ).join(', ')}. Read the entry and name its real tone, different authors and days feel different: 'anger' only for open rage; a quiet grudge is contempt, revenge or indifference; annoyance is irritation; worry is nervous or stress.]"
   }
  ]${интим ? `,
  "bd": [
@@ -736,7 +740,7 @@ ${блокПисем(true)}`;
   // нет. Переносы строк снаружи {{if}}: движок ST срезает края содержимого.
   // Канон — только для ответа: при перегенерации прозы нет, есть только HUD.
   const канон = режим === 'regen' ? '' : `
-It is also canon for the prose of your reply: do not contradict it — what people wear, their injuries and health, who is where, relationships, who knows which secret (people in hd do NOT know it and must not act on it), open threads in gun.`;
+It is also canon for the prose of your reply: do not contradict it — what people wear, their injuries and health, who is where, relationships, who knows which secret (people in hd do NOT know it and must not act on it), open threads in gun.${антивсезнание(settings) ? закулисьеСнимка() : ''}`;
   p += `\n\n{{if hudLast}}## 📸 LAST HUD — the state before ${чего}
 To save space, empty fields are left out, and the texts written fresh every turn (Th, K, Ex, D, diary, dreams, horoscope, comments) are cut down to "<new this turn>". That mark means the opposite of optional: the field is REQUIRED in your HUD, written anew and in full in the schema's format. The schema above, not this copy, decides which fields you write.${settings.enableDiary && (авторов !== 1 || (интим && авторовТела !== 1)) ? ` One mark in ${[авторов !== 1 ? '"dy"' : '', интим && авторовТела !== 1 ? '"bd"' : ''].filter(Boolean).join(' or ')} stands for all of this turn's entries there, not for a single one.` : ''} Memory items here start with [id · age]: the age is how long ago it first came up in story time, so never call older things "yesterday"; never copy the [ … ] part into your HUD.
 Codes: {{hudLastKeys}}
@@ -771,7 +775,11 @@ export function наЯзыкеТаблицы(p, язык = языкЗначен�
   return p
     .replace('- 🌍 LANG: write values in English;', `- 🌍 LANG: write values in ${язык} (${коды});`)
     .replace('Write all HUD values in English, even if', `Write all HUD values in ${язык} (${коды}), even if`)
-    .replace('The place is in English words', `The place is in ${язык} words`);
+    .replace('The place is in English words', `The place is in ${язык} words`)
+    .replaceAll('values in English, and where a field asks', `values in ${язык}, and where a field asks`)
+    .replaceAll('values in English, or the whole English word', `values in ${язык}, or the whole English word`)
+    .replaceAll('are ordinary English words', `are ordinary ${язык} words`)
+    .replace('Zones are ordinary English body-part words', `Zones are ordinary ${язык} body-part words`);
 }
 
 /**

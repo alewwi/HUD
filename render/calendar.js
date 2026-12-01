@@ -14,15 +14,15 @@
 // обработчик кликов (events.js). Своего состояния у календаря нет: всё в
 // классах и data-атрибутах разметки.
 
-import { escapeHtml, defeatWI, имяБезПриставки } from '../utils.js?v=23.90.28';
-import { namesLikelySame } from '../names.js?v=23.90.28';
-import { G_ICONS } from './icons.js?v=23.90.28';
-import { праздникиГода } from './holidays.js?v=23.90.28';
-import { праздникиМираГода, скрытыеПраздникиЭпохи, деталиПраздника, ярмаркиЧата } from './holiday-lore.js?v=23.90.28';
-import { срокиНитей } from '../turn-notes.js?v=23.90.28';
-import { святцыВкл, постыГода, святыеГода, частиСегодня } from './almanac.js?v=23.90.28';
-import { православныйМир } from './holidays.js?v=23.90.28';
-import { settings } from '../settings.js?v=23.90.28';
+import { escapeHtml, defeatWI, имяБезПриставки } from '../utils.js?v=23.90.29';
+import { namesLikelySame } from '../names.js?v=23.90.29';
+import { G_ICONS } from './icons.js?v=23.90.29';
+import { праздникиГода } from './holidays.js?v=23.90.29';
+import { праздникиМираГода, скрытыеПраздникиЭпохи, деталиПраздника, ярмаркиЧата } from './holiday-lore.js?v=23.90.29';
+import { срокиНитей } from '../turn-notes.js?v=23.90.29';
+import { святцыВкл, постыГода, святыеГода, частиСегодня } from './almanac.js?v=23.90.29';
+import { православныйМир } from './holidays.js?v=23.90.29';
+import { settings } from '../settings.js?v=23.90.29';
 
 const МЕСЯЦЫ_РОД = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const МЕСЯЦЫ = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
@@ -51,18 +51,32 @@ const разницаДней = (а, б) => Math.round((Date.UTC(б.y, б.mo - 1,
 // Дата сцены приходит как «16.01.2025», «16.01» или «ЧЕТВЕРГ, 16 ЯНВАРЯ 2025».
 export function parseDayMonth(str) {
   const s = String(str || '').toLowerCase();
-  let m = s.match(/(\d{1,2})\s*[.\/-]\s*(\d{1,2})(?:\s*[.\/-]\s*(\d{2,4}))?/);
+  // ISO «2024-10-17» — первой: иначе из него читалось «24.10.2017».
+  // Разделитель — любой из «-./»: «2024/10/17», «2024.10.17».
+  let m = s.match(/(?<!\d)(\d{4})\s*([-.\/])\s*(\d{1,2})\s*\2\s*(\d{1,2})(?!\d)/);
+  if (m && +m[3] >= 1 && +m[3] <= 12 && +m[4] >= 1 && +m[4] <= 31) return { d: +m[4], mo: +m[3], y: +m[1] };
+  m = s.match(/(?<!\d)(\d{1,2})\s*[.\/-]\s*(\d{1,2})(?!\d)(?:\s*[.\/-]\s*(\d{2,4})(?!\d))?/);
+  // «1-2 мая» — тоже диапазон, а не 2 января: за цифрами идёт слово месяца.
+  const словоДальше = m && /^\s+([а-яё]+|[a-z]+)/.exec(s.slice(m.index + m[0].length));
+  const месяцСловом = (w) => МЕСЯЦЫ_РОД.some(name => w.startsWith(name.slice(0, 4)))
+    || (w.length >= 3 && ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'].some(f => f.startsWith(w)));
+  if (словоДальше && месяцСловом(словоДальше[1])) m = null;
   if (m) {
     const y = m[3] ? (m[3].length === 2 ? 2000 + +m[3] : +m[3]) : null;
-    return { d: +m[1], mo: +m[2], y };
+    let d = +m[1], mo = +m[2];
+    // «10/17/2024» — американский порядок: месяца 17 не бывает.
+    if (mo > 12 && d <= 12) [d, mo] = [mo, d];
+    if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) return { d, mo, y };
+    // «17-18 октября» — не дата цифрами, а диапазон дней: ниже, по слову месяца.
   }
-  m = s.match(/(\d{1,2})\s+([а-яё]+)(?:\s+(\d{4}))?/);
+  // «17-18 октября 2024» — день начала диапазона.
+  m = s.match(/(\d{1,2})(?:\s*[-–—]\s*\d{1,2})?\s+([а-яё]+)(?:\s+(\d{4}))?/);
   if (m) {
     const idx = МЕСЯЦЫ_РОД.findIndex(name => m[2].startsWith(name.slice(0, 4)));
     if (idx >= 0) return { d: +m[1], mo: idx + 1, y: m[3] ? +m[3] : null };
   }
   // По-английски: «17 October 2024», «October 17th, 2024».
-  m = s.match(/(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([a-z]{3,})\.?,?(?:\s+(\d{4}))?/) || s.match(/([a-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?/);
+  m = s.match(/(\d{1,2})(?:st|nd|rd|th)?(?:\s*[-–—]\s*\d{1,2}(?:st|nd|rd|th)?)?\s+(?:of\s+)?([a-z]{3,})\.?,?(?:\s+(\d{4}))?/) || s.match(/([a-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?/);
   if (m) {
     const [d, слово] = /^\d/.test(m[1]) ? [m[1], m[2]] : [m[2], m[1]];
     const idx = месяцEN(слово);
@@ -447,7 +461,7 @@ export function обработатьКликКалендаря(e) {
   if (праздник) {
     e.preventDefault();
     const д = праздник.dataset;
-    import('./holiday-day.js?v=23.90.28').then(м => м.открытьПраздник({ имя: д.holName, модели: д.holModel, о: д.holAbout, дата: д.holDate, откуда: д.holFrom, год: +д.holYear || null, сцена: кал.dataset.scene || '', предпросмотр: !!кал.closest('.hud-custom-preview-body, .hud-custom-preview') }))
+    import('./holiday-day.js?v=23.90.29').then(м => м.открытьПраздник({ имя: д.holName, модели: д.holModel, о: д.holAbout, дата: д.holDate, откуда: д.holFrom, год: +д.holYear || null, сцена: кал.dataset.scene || '', предпросмотр: !!кал.closest('.hud-custom-preview-body, .hud-custom-preview') }))
       .catch(err => console.error('[TavernOS HUD] окно праздника не загрузилось:', err));
     return true;
   }
@@ -455,7 +469,7 @@ export function обработатьКликКалендаря(e) {
   const генератор = e.target.closest('.hud-cal-gen');
   if (генератор) {
     e.preventDefault();
-    import('./holiday-gen.js?v=23.90.28').then(м => м.открытьГенераторПраздников({ дата: кал.dataset.scene || '', год: parseDayMonth(кал.dataset.scene)?.y }))
+    import('./holiday-gen.js?v=23.90.29').then(м => м.открытьГенераторПраздников({ дата: кал.dataset.scene || '', год: parseDayMonth(кал.dataset.scene)?.y }))
       .catch(err => console.error('[TavernOS HUD] окно праздников не загрузилось:', err));
     return true;
   }
