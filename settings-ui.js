@@ -5,39 +5,39 @@
 // грузится через import() в конце запуска (загрузитьПанельНастроек): для
 // первой отрисовки чата она не нужна.
 
-import { показатьЧтоНового } from './whats-new.js?v=23.90.29';
-import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.29';
-import { показатьГайд } from './guide.js?v=23.90.29';
-import { settings, defaultSettings, HUD_MAX_TOKENS_CAP } from './settings.js?v=23.90.29';
-import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.29';
-import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.29';
-import { видБлока } from './render/views.js?v=23.90.29';
-import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.29';
-import { escapeHtml } from './utils.js?v=23.90.29';
-import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.29';
-import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.29';
-import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.29';
-import { убратьМетку } from './hud-erase.js?v=23.90.29';
-import { убратьЛетопись } from './chronicle-store.js?v=23.90.29';
-import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.29';
+import { показатьЧтоНового } from './whats-new.js?v=23.90.30';
+import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.30';
+import { показатьГайд } from './guide.js?v=23.90.30';
+import { settings, defaultSettings } from './settings.js?v=23.90.30';
+import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.30';
+import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.30';
+import { видБлока } from './render/views.js?v=23.90.30';
+import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.30';
+import { escapeHtml } from './utils.js?v=23.90.30';
+import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.30';
+import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.30';
+import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.30';
+import { убратьМетку } from './hud-erase.js?v=23.90.30';
+import { убратьЛетопись } from './chronicle-store.js?v=23.90.30';
+import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.30';
 
 // Пункты меню языка: русский, английский, собранные из таблиц и свой файл.
 const optionЯзыков = () => языкиМеню().map(я => `<option value="${escapeHtml(я.code)}" ${кодЯзыка() === я.code ? 'selected' : ''}>${escapeHtml(я.name)}</option>`).join('');
-import { уверены } from './confirm-erase.js?v=23.90.29';
-import { промптАссистента, встроенныйПромптАссистента } from './render/assistant-prompt.js?v=23.90.29';
-import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.29';
-import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.29';
-import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.29';
-import { clearReactions, вернутьКарточку } from './events.js?v=23.90.29';
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.29';
-import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.29';
-import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.29';
-import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.29';
-import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.29';
-import { меткаШапки } from './render/topbar-icons.js?v=23.90.29';
-import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.29';
-import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.29';
-import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость } from './settings-easy.js?v=23.90.29';
+import { уверены } from './confirm-erase.js?v=23.90.30';
+import { промптАссистента, встроенныйПромптАссистента } from './render/assistant-prompt.js?v=23.90.30';
+import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.30';
+import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.30';
+import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.30';
+import { clearReactions, вернутьКарточку } from './events.js?v=23.90.30';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.30';
+import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.30';
+import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.30';
+import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.30';
+import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.30';
+import { меткаШапки } from './render/topbar-icons.js?v=23.90.30';
+import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.30';
+import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.30';
+import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость } from './settings-easy.js?v=23.90.30';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyThemeColors, cachedChatContainer, enforceCardLimit, getAvailableHudLorebooks, getStContextSafe, hudVersionLabel, processAllMessages, restoreEvictedCard, safeProcessMessage, saveSettings, setupPerformanceObserver, showHudToast, updatePerformanceMode, запланироватьОблегчение, наЭкране, открытьКастомизацию, списокПрофилей.
@@ -56,7 +56,7 @@ export function addSettingsUI() {
   const галка = (id, включено, текст, пояснение = '') =>
     '<label class="hud-set-check"' + (пояснение ? ' title="' + пояснение + '"' : '') + '><input type="checkbox" id="' + id + '" ' + (включено ? 'checked' : '') + '><span>' + текст + '</span></label>';
   const число = (id, мин, макс, значение, ширина = 52, шаг = '') =>
-    '<input type="number" id="' + id + '" min="' + мин + '" max="' + макс + '"' + (шаг ? ' step="' + шаг + '"' : '') + ' value="' + escapeHtml(String(значение ?? '')) + '" class="hud-set-num" style="width:' + ширина + 'px">';
+    '<input type="number" id="' + id + '" min="' + мин + '"' + (макс === '' ? '' : ' max="' + макс + '"') + (шаг ? ' step="' + шаг + '"' : '') + ' value="' + escapeHtml(String(значение ?? '')) + '" class="hud-set-num" style="width:' + ширина + 'px">';
   const группа = (заголовок, тело, доп = '') => '<details class="hud-set-group' + (доп.includes('data-adv') ? ' hud-set-adv' : '') + '"' + (доп.includes('open') ? ' open' : '') + '><summary>' + заголовок + '</summary><div class="hud-set-body">' + тело + '</div></details>';
   const подгруппа = (заголовок, тело, доп = '', класс = '', атрибуты = '') => '<details class="hud-set-group hud-set-sub' + (доп.includes('data-adv') || ТОНКИЕ_ПОДГРУППЫ.has(заголовок) ? ' hud-set-adv' : '') + (класс ? ' ' + класс : '') + '"' + (атрибуты ? ' ' + атрибуты : '') + '><summary>' + заголовок + '</summary><div class="hud-set-body">' + тело + '</div></details>';
   const заметка = (текст) => '<div class="hud-set-note">' + текст + '</div>';
@@ -107,6 +107,7 @@ export function addSettingsUI() {
         </label>
 
         ${разметкаБыстрогоСтарта()}
+        ${галка('hud-retry-double', settings.hudRetryDouble === true, '🔁 Оборвалось по лимиту — повторить с удвоенным лимитом', 'Если ответ оборвался по лимиту токенов раньше, чем модель дописала HUD (чаще всего рассуждающая модель потратила всё на раздумья), HUD сам отправит запрос ещё раз с вдвое большим лимитом, но не больше 131072. Второй запрос — это снова токены и деньги, поэтому по умолчанию выключено. Работает и для переписки от лица игрока.')}
       `, ' open')}
 
       ${группа('💬 Ответ персонажа', `
@@ -486,8 +487,9 @@ export function addSettingsUI() {
         `)}
 
         ${подгруппа('🔄 Перегенерация HUD', `
-          <label class="hud-set-check" title="Отдельный лимит токенов только для запроса создания/регенерации HUD. До 131072 — больше, чем умеет провайдер, он сам отклонит. У Claude и Gemini от него зависит и запас на рассуждения: чем выше лимит, тем дольше они могут думать. 0 — длина ответа из настроек Таверны.">🧠 Лимит токенов HUD: ${число('hud-max-tokens', 0, HUD_MAX_TOKENS_CAP, settings.hudMaxTokens ?? 8192, 78, 256)} <small class="hud-set-max">0 — как в Таверне · максимум 131072</small></label>
-          <label class="hud-set-check" title="Лимит ответа, когда перегенерируется только телефон (кнопка ↻ в строке состояния телефона). Телефону обычно хватает меньше, чем всему HUD. 0 — длина ответа из настроек Таверны.">📱 Лимит токенов телефона: ${число('hud-phone-max-tokens', 0, HUD_MAX_TOKENS_CAP, settings.phoneMaxTokens ?? 8192, 78, 256)} <small class="hud-set-max">0 — как в Таверне · максимум 131072</small></label>
+          <label class="hud-set-check" title="Отдельный лимит токенов только для запроса создания/регенерации HUD. Без потолка: сколько поставите, столько и уйдёт в запрос; больше, чем умеет провайдер, он сам отклонит. У Claude и Gemini от него зависит и запас на рассуждения: чем выше лимит, тем дольше они могут думать. 0 — длина ответа из настроек Таверны.">🧠 Лимит токенов HUD: ${число('hud-max-tokens', 0, '', settings.hudMaxTokens ?? 8192, 92, 256)} <small class="hud-set-max">0 — как в Таверне · без потолка</small></label>
+          <label class="hud-set-check" title="Лимит ответа, когда перегенерируется только телефон (кнопка ↻ в строке состояния телефона). Телефону обычно хватает меньше, чем всему HUD. 0 — длина ответа из настроек Таверны.">📱 Лимит токенов телефона: ${число('hud-phone-max-tokens', 0, '', settings.phoneMaxTokens ?? 8192, 92, 256)} <small class="hud-set-max">0 — как в Таверне · без потолка</small></label>
+          <div class="hud-set-note">Повтор с удвоенным лимитом при обрыве — в «Быстром старте». <button type="button" class="hud-qs-go" data-qs-go="hud-retry-double" title="Показать эту настройку">Показать</button></div>
           <label class="hud-set-check" title="Сколько модель может молчать: столько минут подряд ничего не приходит — генерация HUD останавливается с понятной ошибкой. Пока ответ идёт, отсчёт начинается заново. Рассуждающим моделям нужно больше; у локальных моделей на основном подключении меряется весь ответ. 0 — ждать без предела.">⏱ Ждать ответа: ${число('hud-regen-timeout', 0, 60, settings.hudRegenTimeout ?? 6, 52)} мин</label>
           <label class="hud-set-check" title="Сколько модели думать, когда она пишет HUD отдельным запросом: 🔄, ➕ и HUD после ответа. «Поменьше» — если модель долго думает и не доходит до HUD: полям HUD долгие раздумья не нужны. На обычные ответы не влияет. Работает в Chat Completion у моделей, где Таверна умеет управлять рассуждениями.">🤔 Рассуждения:
             <select id="hud-regen-reasoning" class="hud-theme-select-input">
@@ -840,7 +842,7 @@ export function addSettingsUI() {
     const новая = document.getElementById('hud-settings-wrapper');
     if (новая && родитель) { родитель.insertBefore(новая, сосед); новая.open = открыта; }
     основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
-    import('./render/music.js?v=23.90.29').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
+    import('./render/music.js?v=23.90.30').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
     основа.showHudToast('success', 'Настройки загружены', 'Всё уже применилось.');
   });
 
@@ -1279,7 +1281,7 @@ export function addSettingsUI() {
     // за собой окно и вёрстку отчёта. Версию пишем литералом — её
     // подменяет bump-version.cjs, как и во всех остальных импортах.
     try {
-      const mod = await import('./render/archive.js?v=23.90.29');
+      const mod = await import('./render/archive.js?v=23.90.30');
       mod.openArchiveDialog();
     } catch (e) {
       console.error('[TavernOS HUD] Архив не открылся:', e);
@@ -1434,14 +1436,17 @@ export function addSettingsUI() {
   });
   // Лимиты токенов: 0 или пусто — длина ответа из настроек Таверны, иначе от мин до макс.
   const полеЛимита = (id, ключ, мин, макс) => document.getElementById(id)?.addEventListener('change', (e) => {
-    let val = parseInt(e.target.value, 10);
+    // Number, а не parseInt: поле number пропускает «1e6», parseInt дал бы 1.
+    let val = Math.floor(Number(e.target.value));
     if (!Number.isFinite(val) || val <= 0) val = 0; else val = Math.max(мин, Math.min(макс, val));
     settings[ключ] = val; e.target.value = val; основа.saveSettings();
   });
-  полеЛимита('hud-max-tokens', 'hudMaxTokens', 256, HUD_MAX_TOKENS_CAP);
-  полеЛимита('hud-phone-max-tokens', 'phoneMaxTokens', 256, HUD_MAX_TOKENS_CAP);
+  // HUD и телефон — без потолка сверху.
+  полеЛимита('hud-max-tokens', 'hudMaxTokens', 256, Number.MAX_SAFE_INTEGER);
+  полеЛимита('hud-phone-max-tokens', 'phoneMaxTokens', 256, Number.MAX_SAFE_INTEGER);
   полеЛимита('hud-music-tokens', 'musicMaxTokens', 2048, 65536);
   полеЛимита('hud-ask-tokens', 'assistantMaxTokens', 256, 16000);
+  document.getElementById('hud-retry-double')?.addEventListener('change', (e) => { settings.hudRetryDouble = e.target.checked === true; основа.saveSettings(); });
   document.getElementById('hud-regen-reasoning')?.addEventListener('change', (e) => { settings.hudRegenReasoning = e.target.value === 'low' ? 'low' : 'same'; основа.saveSettings(); });
   document.getElementById('hud-regen-timeout').addEventListener('change', (e) => {
     let val = parseInt(e.target.value, 10);
@@ -1603,7 +1608,7 @@ export function addSettingsUI() {
   [['hud-music-enable', 'enableMusic'], ['hud-music-auto', 'musicAuto'], ['hud-music-verify', 'musicVerify'], ['hud-music-line', 'musicSceneLine'], ['hud-music-player', 'musicPlayer']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.29').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
+      import('./render/music.js?v=23.90.30').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
     });
   });
   document.getElementById('hud-music-profile').addEventListener('change', (e) => { settings.musicProfileId = e.target.value || ''; основа.saveSettings(); });
@@ -1638,20 +1643,20 @@ export function addSettingsUI() {
     ['hud-music-free-fonau', 'musicFreeFonau'], ['hud-music-free-audius', 'musicFreeAudius'], ['hud-music-free-incompetech', 'musicFreeIncompetech'], ['hud-music-free-commons', 'musicFreeCommons']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.29').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
+      import('./render/music.js?v=23.90.30').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
     });
   });
   [['hud-music-liked-clear', 'musicLiked'], ['hud-music-banned-clear', 'musicBanned']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('click', async () => {
       if ((settings[ключ] || []).length && !await уверены({ текст: ключ === 'musicLiked' ? 'Весь список понравившихся треков очистится.' : 'Весь список запрещённых треков очистится.', кнопка: 'Очистить' })) return;
       settings[ключ] = []; основа.saveSettings(); вкусМузыки();
-      import('./render/music.js?v=23.90.29').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      import('./render/music.js?v=23.90.30').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
   [['hud-music-medieval', 'musicMedieval'], ['hud-music-style', 'musicStyle'], ['hud-music-source', 'musicSource']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.value; основа.saveSettings();
-      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.29').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.30').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
 

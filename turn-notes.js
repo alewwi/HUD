@@ -21,27 +21,27 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.90.29';
-import { английский } from './i18n.js?v=23.90.29';
-import { flattenFieldValue } from './utils.js?v=23.90.29';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.29';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.29';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.29';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.29';
-import { статусОбещания } from './hud-expand.js?v=23.90.29';
-import { полеВкл } from './deep-fields.js?v=23.90.29';
-import { естьЗаглушкаHUD } from './hud-block.js?v=23.90.29';
-import { namesLikelySame } from './names.js?v=23.90.29';
-import { датаИзТекста, дм } from './render/conception.js?v=23.90.29';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.29';
-import { праздникиГода } from './render/holidays.js?v=23.90.29';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.29';
-import { заметкаМеста } from './render/place-lore.js?v=23.90.29';
-import { заметкаПоста } from './render/almanac.js?v=23.90.29';
-import { заметкаСил } from './render/powers.js?v=23.90.29';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.29';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте } from './body-cues.js?v=23.90.29';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.29';
+import { settings } from './settings.js?v=23.90.30';
+import { английский } from './i18n.js?v=23.90.30';
+import { flattenFieldValue } from './utils.js?v=23.90.30';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.30';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.30';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.30';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.30';
+import { статусОбещания } from './hud-expand.js?v=23.90.30';
+import { полеВкл } from './deep-fields.js?v=23.90.30';
+import { естьЗаглушкаHUD } from './hud-block.js?v=23.90.30';
+import { namesLikelySame } from './names.js?v=23.90.30';
+import { датаИзТекста, дм } from './render/conception.js?v=23.90.30';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.30';
+import { праздникиГода } from './render/holidays.js?v=23.90.30';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.30';
+import { заметкаМеста } from './render/place-lore.js?v=23.90.30';
+import { заметкаПоста } from './render/almanac.js?v=23.90.30';
+import { заметкаСил } from './render/powers.js?v=23.90.30';
+import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.30';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте } from './body-cues.js?v=23.90.30';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.30';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;

@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид } from './settings.js?v=23.90.29';
-import { естьПодМагию } from './era.js?v=23.90.29';
+import { settings, лёгкийВид } from './settings.js?v=23.90.30';
+import { естьПодМагию } from './era.js?v=23.90.30';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';

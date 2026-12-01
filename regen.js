@@ -5,20 +5,20 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { настройка, settings, defaultSettings, HUD_MAX_TOKENS_CAP } from './settings.js?v=23.90.29';
-import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.29';
-import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.29';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.29';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.29';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.29';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.29';
-import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.29';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.29';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.29';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.29';
-import { сводкаВыключена } from './summary-fields.js?v=23.90.29';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.29';
-import { getSafeUserName } from './utils.js?v=23.90.29';
+import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.90.30';
+import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.30';
+import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.30';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.30';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.30';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.30';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.30';
+import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.30';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.30';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.30';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.30';
+import { сводкаВыключена } from './summary-fields.js?v=23.90.30';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.30';
+import { getSafeUserName } from './utils.js?v=23.90.30';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в
@@ -194,7 +194,7 @@ export function нуженЛимитБольше(data, извлечь = null) {
   return !hudБлоки(текст).some(б => hudCloseRe().test(б.full));
 }
 /** Лимит для повтора, когда рассуждения съели весь прежний. */
-export const лимитПовтора = (лимит) => Math.min(HUD_MAX_TOKENS_CAP, лимит * 2);
+export const лимитПовтора = (лимит) => Math.min(HUD_RETRY_TOKENS_CAP, лимит * 2);
 /** В разобранном HUD есть основа — сцена или персонажи. */
 export function естьОсноваHUD(р) {
   if (!р || typeof р !== 'object') return false;
@@ -592,8 +592,9 @@ export async function запросКМодели({ stContext, сообщения
       let data = await запросить(hudMaxTokens);
       // Ответ оборвался раньше конца HUD (чаще всего рассуждающая модель —
       // DeepSeek, GLM — потратила лимит на рассуждения): один повтор с
-      // вдвое большим лимитом.
-      if (повторЕсли(data, извлечь) && hudMaxTokens < HUD_MAX_TOKENS_CAP && !отменено()) {
+      // вдвое большим лимитом. Только по галке «Повтор с удвоенным лимитом»:
+      // второй запрос — снова деньги.
+      if (settings.hudRetryDouble === true && повторЕсли(data, извлечь) && hudMaxTokens < HUD_RETRY_TOKENS_CAP && !отменено()) {
           const больше = лимитПовтора(hudMaxTokens);
           основа.showHudToast('info', 'HUD', 'Ответ оборвался по лимиту токенов — повторяю с удвоенным лимитом.');
           живой();
@@ -876,7 +877,8 @@ export async function handleHudRegenButton(regenBtn) {
       const лимитЗадан = телефон ? settings.phoneMaxTokens : settings.hudMaxTokens;
       const лимитЧисло = parseInt(лимитЗадан, 10);
       const лимитКакВТаверне = !(лимитЧисло > 0) && лимитЗадан !== undefined && лимитЗадан !== null && лимитЗадан !== '';
-      const hudMaxTokens = Math.max(256, Math.min(HUD_MAX_TOKENS_CAP, (лимитЧисло > 0 ? лимитЧисло : лимитКакВТаверне ? длинаОтветаТаверны(stContext) : 0) || 8192));
+      // Сверху без потолка: сколько поставили, столько и просим.
+      const hudMaxTokens = Math.max(256, (лимитЧисло > 0 ? лимитЧисло : лимитКакВТаверне ? длинаОтветаТаверны(stContext) : 0) || 8192);
 
       const { текст: присланоМоделью, оборвался: обрывОтвета, символов: hudPromptChars } = await запросКМодели({ stContext, сообщения: freshMessages, лимит: hudMaxTokens, отмена, живой, ход });
       aiText = присланоМоделью;

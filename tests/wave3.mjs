@@ -1105,6 +1105,20 @@ settings.tempoView = 'xray';
     проверить('реген: повтор с большим лимитом — только при обрыве без целого HUD',
       R.нуженЛимитБольше(обрыв('""')) && R.нуженЛимитБольше(обрыв('[HUD]\n```json\n{"sc":{"T":"1"')) && !R.нуженЛимитБольше(обрыв('[HUD]\n```json\n{"sc":{}}\n```\n[/HUD]')) && !R.нуженЛимитБольше(обрыв('""', 'stop'))
       && R.обрывПоЛимиту({ stop_reason: 'max_tokens' }) && R.лимитПовтора(8192) === 16384 && R.лимитПовтора(20000) === 40000 && R.лимитПовтора(100000) === 131072);
+    // Лимит HUD и телефона без потолка сверху; потолок только у автоповтора.
+    const настрUI = css('settings-ui.js');
+    проверить('реген: лимит HUD без потолка — в запрос идёт столько, сколько поставили',
+      рег.includes('const hudMaxTokens = Math.max(256, (лимитЧисло > 0 ?') && !/HUD_MAX_TOKENS_CAP/.test(рег)
+      && настрUI.includes("'hudMaxTokens', 256, Number.MAX_SAFE_INTEGER") && настрUI.includes("'phoneMaxTokens', 256, Number.MAX_SAFE_INTEGER")
+      && настрUI.includes("число('hud-max-tokens', 0, '',") && настрUI.includes("число('hud-phone-max-tokens', 0, '',") && настрUI.includes('0 — как в Таверне · без потолка')
+      && настрUI.includes('let val = Math.floor(Number(e.target.value));'));
+    // Повтор с удвоенным лимитом — второй запрос, деньги: только по галке, по умолчанию выключен.
+    const Нст = await модуль('settings.js');
+    проверить('реген: повтор с удвоенным лимитом — только по галке, по умолчанию выключен',
+      Нст.defaultSettings.hudRetryDouble === false && рег.includes('if (settings.hudRetryDouble === true && повторЕсли(data, извлечь)')
+      && настрUI.includes("галка('hud-retry-double', settings.hudRetryDouble === true,") && настрUI.includes('settings.hudRetryDouble = e.target.checked === true')
+      // В «Быстром старте» — виден и в «Основных»; в «Перегенерации HUD» — ссылка на неё.
+      && /\$\{разметкаБыстрогоСтарта\(\)\}\s*\$\{галка\('hud-retry-double'/.test(настрUI) && настрUI.includes('data-qs-go="hud-retry-double"'));
     проверить('реген: штрафы за повторы — 0, профиль отдаёт сырой ответ', рег.includes("['frequency_penalty', 'presence_penalty'].forEach") && рег.includes('extractData: false'));
     const Сн = await модуль('hud-snapshot.js');
     const сПоворотом = '[HUD]\n```json\n{"sc":{"T":"10:00","Tw":"ttl: Дым; hap: она вышла из дыма"}}\n```\n[/HUD]';

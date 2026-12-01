@@ -4,6 +4,15 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.30 — 2026-12-01
+
+### Added
+- A "🔁 Cut off by the limit — retry with a doubled limit" checkbox (Settings → 🚀 Quick start, also shown in "Essentials"). Before, when a reply was cut off by the token limit before the end of the HUD, HUD sent a second request with a doubled limit on its own. Now it does so only when the checkbox is on, and it is off by default: the second request costs tokens and money again. The doubled limit still stops at 131072. The checkbox also covers writing as the player.
+
+### Changed
+- "🧠 HUD token limit" and "📱 Phone token limit" have no upper limit (it was 131072 at most): whatever you set goes into the request. If that is more than the provider allows, the provider refuses it. Where: Settings → 🤖 How the HUD is made → 🔄 HUD regeneration.
+- The limit field accepts "1e6": it saves 1,000,000 instead of 256.
+
 ## 23.90.29 — 2026-12-01
 
 ### Added

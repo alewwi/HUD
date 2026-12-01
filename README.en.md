@@ -665,7 +665,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.29**:
+The latest version is **23.90.30**:
+
+- The HUD and phone token limits have no upper limit; retrying with a doubled limit after a cut-off happens only with the new checkbox in Quick start, off by default.
 
 - 🎭 "No omniscience": characters in the reply know only what they saw, heard or were told (Settings → 💬 Character's reply).
 - Paper in block views matches any theme; era and power animations run only on hover or tap; every tab has the same height.
