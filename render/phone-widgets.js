@@ -18,21 +18,21 @@
 // Картинка у «Фото» — только наш сжатый снимок в метаданных чата, рядом с
 // обоями этого владельца (render/phone-settings.js). Ссылок на чужие сайты нет.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.31';
-import { settings } from '../settings.js?v=23.90.31';
-import { градусы } from '../units.js?v=23.90.31';
-import { английский } from '../i18n.js?v=23.90.31';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.31';
-import { G_ICONS } from './icons.js?v=23.90.31';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.31';
-import { разобратьПогоду, записьЗдоровья, склеитьЗдоровье, небо, КАРТИНКА_СНИМКА } from './phone-extra.js?v=23.90.31';
-import { музыкаТелефона } from './music.js?v=23.90.31';
-import { avaFace, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.31';
-import { безШапокСообщения } from './msg-parts.js?v=23.90.31';
-import { разобратьСообщение, непрочитанные, времяВСписке } from './msg-feed.js?v=23.90.31';
-import { namesLikelySame } from '../names.js?v=23.90.31';
-import { ВИДЖЕТЫ, виджетыНастроек, виджетДоступен, idВиджета, названиеВиджета } from './phone-widget-list.js?v=23.90.31';
-export * from './phone-widget-list.js?v=23.90.31';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.32';
+import { settings } from '../settings.js?v=23.90.32';
+import { градусы } from '../units.js?v=23.90.32';
+import { английский } from '../i18n.js?v=23.90.32';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.32';
+import { G_ICONS } from './icons.js?v=23.90.32';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.32';
+import { разобратьПогоду, записьЗдоровья, склеитьЗдоровье, небо, КАРТИНКА_СНИМКА } from './phone-extra.js?v=23.90.32';
+import { музыкаТелефона } from './music.js?v=23.90.32';
+import { avaFace, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.32';
+import { безШапокСообщения } from './msg-parts.js?v=23.90.32';
+import { разобратьСообщение, непрочитанные, времяВСписке } from './msg-feed.js?v=23.90.32';
+import { namesLikelySame } from '../names.js?v=23.90.32';
+import { ВИДЖЕТЫ, виджетыНастроек, виджетДоступен, idВиджета, названиеВиджета } from './phone-widget-list.js?v=23.90.32';
+export * from './phone-widget-list.js?v=23.90.32';
 
 
 // --- Мелочь ------------------------------------------------------------------

@@ -57,7 +57,7 @@ export function пометкаЗнания(путь) {
   const [раздел, поле] = String(путь || '').split('.');
   if (['Th', 'K', 'Ex', 'D'].includes(поле) && ['cs', 'us', 'bb', 'pet'].includes(раздел)) return ТОЛЬКО_САМ;
   if (['dy.tx', 'dy.ab', 'bd.tx', 'dr.tx'].includes(путь)) return ТОЛЬКО_САМ;
-  if (путь === 'mw.tx') return НЕ_В_СЦЕНЕ;
+  if (путь === 'mw.tx' || путь === 'mw.kn') return НЕ_В_СЦЕНЕ;
   if (путь === 'me.sec') return ПОСВЯЩЁННЫЕ;
   return '';
 }

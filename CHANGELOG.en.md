@@ -4,6 +4,12 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.32 — 2026-12-02
+
+### Changed
+- "Meanwhile" (people off-screen) in the "What goes into the summary" picker now sits in the World section, in an "Off-screen" group next to news and rumours — where the block lives in the HUD. Before, it was tucked away under "Diary and dreams" and hard to find.
+- New summary item "Who knows what off-screen": what each person off-screen knows, does not know and suspects. Before, this never reached the summary at all, only where they are and what they are doing. With No omniscience on, the item is marked "backstage: unknown to the scene", like "Meanwhile".
+
 ## 23.90.31 — 2026-12-02
 
 ### Added

@@ -665,7 +665,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.31**:
+The latest version is **23.90.32**:
+
+- "Meanwhile" in the summary picker sits in the World section; new item "Who knows what off-screen": knows, does not know, suspects.
 
 - 🦠 New "STIs" block with hidden rolls, tests and views for every era; an emergency pill taken "the next morning" lowers the conception chance; size and tightness in intimate scenes; "🌱 What it takes to heal" under trust scars.
 - Living details frequency Rarer / Normal / More often / Custom; a third fantasy magic kind — spells and innate powers together.

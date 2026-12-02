@@ -2243,6 +2243,8 @@ export const СЛОВАРЬ_EN = {
   "Антивсезнание": "No omniscience",
   "Модель в ответе не знает лишнего: герои знают только то, что видели, слышали или им рассказали. Не читают ваши мысли — и те, что вы пишете в своём сообщении, тоже. Не подозревают тайны без повода в сцене. Мысли, дневники и секреты из HUD и сводок для неё — закулисье автора, а не то, что знают герои. Правило уходит с каждым обычным ответом персонажа. Когда HUD пишется вместе с ответом, модель сначала пишет ответ, будто HUD нет, но держит в голове всё, что есть в HUD, как сторонний наблюдатель, знающий всё. HUD — после ответа. Около 200 токенов в запросе, а когда HUD пишется вместе с ответом, — около 300": "The model doesn't know too much in its reply: characters know only what they saw, heard or were told. They don't read your thoughts — including the ones you write in your own message. They don't suspect secrets without a reason in the scene. Thoughts, diaries and secrets from the HUD and summaries are the author's backstage notes to it, not things the characters know. The rule goes with every normal character reply. When the HUD is written together with the reply, the model writes the reply first, as if there were no HUD, but keeps everything in the HUD in mind, like an outside observer who knows it all. The HUD comes after the reply. About 200 tokens per request, about 300 when the HUD is written together with the reply",
   "закулисье: знает только сам": "backstage: only they know",
+  "За кадром": "Off-screen",
+  "Кто что знает за кадром": "Who knows what off-screen",
   "закулисье: в сцене не знают": "backstage: unknown to the scene",
   "знают только посвящённые": "known only to those in on it",
   "Замки доверия": "Trust locks",
