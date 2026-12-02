@@ -5,20 +5,20 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.90.32';
-import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.32';
-import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.32';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.32';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.32';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.32';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.32';
-import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.32';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.32';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.32';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.32';
-import { сводкаВыключена } from './summary-fields.js?v=23.90.32';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.32';
-import { getSafeUserName } from './utils.js?v=23.90.32';
+import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.90.33';
+import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.33';
+import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.33';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.33';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.33';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.33';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.33';
+import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.33';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.33';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.33';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.33';
+import { сводкаВыключена } from './summary-fields.js?v=23.90.33';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.33';
+import { getSafeUserName } from './utils.js?v=23.90.33';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в

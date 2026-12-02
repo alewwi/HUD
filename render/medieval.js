@@ -12,16 +12,16 @@
 // Переключение разделов шкатулки — на радиокнопках и CSS, без скриптов:
 // карточка HUD перерисовывается целиком, и состояние не нужно восстанавливать.
 
-import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue } from '../utils.js?v=23.90.32';
-import { английский } from '../i18n.js?v=23.90.32';
-import { settings } from '../settings.js?v=23.90.32';
-import { явнаяМагия, приземлённое } from '../era.js?v=23.90.32';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.32';
-import { namesLikelySame } from '../names.js?v=23.90.32';
-import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.90.32';
-import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.90.32';
-import { видБлока } from './views.js?v=23.90.32';
-import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.90.32';
+import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue } from '../utils.js?v=23.90.33';
+import { английский } from '../i18n.js?v=23.90.33';
+import { settings } from '../settings.js?v=23.90.33';
+import { явнаяМагия, приземлённое } from '../era.js?v=23.90.33';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.33';
+import { namesLikelySame } from '../names.js?v=23.90.33';
+import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.90.33';
+import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.90.33';
+import { видБлока } from './views.js?v=23.90.33';
+import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.90.33';
 
 const т = (v) => defeatWI(escapeHtml(String(v ?? '')));
 

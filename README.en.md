@@ -665,7 +665,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.32**:
+The latest version is **23.90.33**:
+
+- "🌱 What it takes to heal" can be edited in ✎ mode — tap the line's text; the scar window opens in every scar view.
 
 - "Meanwhile" in the summary picker sits in the World section; new item "Who knows what off-screen": knows, does not know, suspects.
 

@@ -4,6 +4,13 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.33 — 2026-12-02
+
+### Fixed
+- "🌱 What it takes to heal" can now be edited in ✎ mode. Tapping the line's text opens the scar window right at the "What it takes to heal" field; tapping the "to heal" label still just unfolds the line. Before, this line could not be corrected at all. The same window holds the scar's reason, and if a scar has no line yet, you can write one yourself. Only the entry about that person changes, the others stay; the model sees the correction next turn. A line you erase doesn't come back from past turns.
+- In the Kintsugi, Seams and Patches scar views, tapping a scar in ✎ mode opened the whole trust field instead of the scar window. Now the scar window opens in every view, as in the classic one.
+- After "Allow" or "all the way to…" on a trust stage, the "to heal" lines vanished until the card was redrawn. Now they stay.
+
 ## 23.90.32 — 2026-12-02
 
 ### Changed

@@ -14,28 +14,28 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.32';
-import { проставитьДень } from './msg-feed.js?v=23.90.32';
-import { normalizeJSONData } from '../schema.js?v=23.90.32';
-import { settings } from '../settings.js?v=23.90.32';
-import { статусРужья } from '../codes.js?v=23.90.32';
-import { extractHudBlock } from '../hud-block.js?v=23.90.32';
-import { развернутьHUD } from '../offload.js?v=23.90.32';
-import { namesLikelySame } from '../names.js?v=23.90.32';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.32';
-import { readParsed, writeParsed } from '../store.js?v=23.90.32';
-import { разобратьПричину, сверитьСдвиг, заживлениеВкл, разобратьЗаживление } from '../turn-notes.js?v=23.90.32';
-import { ключСлуха } from './rumor-times.js?v=23.90.32';
-import { применитьСтупени, ступениВкл, дополнитьШаги } from './trust-stages.js?v=23.90.32';
-import { getSafeUserName, имяБезПриставки } from '../utils.js?v=23.90.32';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.32';
-import { сPhoneST } from '../phone-st-link.js?v=23.90.32';
-import { полеВкл } from '../deep-fields.js?v=23.90.32';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.32';
-import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.32';
-import { подписьПеревода } from './msg-parts.js?v=23.90.32';
-import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.32';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.32';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.33';
+import { проставитьДень } from './msg-feed.js?v=23.90.33';
+import { normalizeJSONData } from '../schema.js?v=23.90.33';
+import { settings } from '../settings.js?v=23.90.33';
+import { статусРужья } from '../codes.js?v=23.90.33';
+import { extractHudBlock } from '../hud-block.js?v=23.90.33';
+import { развернутьHUD } from '../offload.js?v=23.90.33';
+import { namesLikelySame } from '../names.js?v=23.90.33';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.33';
+import { readParsed, writeParsed } from '../store.js?v=23.90.33';
+import { разобратьПричину, сверитьСдвиг, заживлениеВкл, разобратьЗаживление } from '../turn-notes.js?v=23.90.33';
+import { ключСлуха } from './rumor-times.js?v=23.90.33';
+import { применитьСтупени, ступениВкл, дополнитьШаги } from './trust-stages.js?v=23.90.33';
+import { getSafeUserName, имяБезПриставки } from '../utils.js?v=23.90.33';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.33';
+import { сPhoneST } from '../phone-st-link.js?v=23.90.33';
+import { полеВкл } from '../deep-fields.js?v=23.90.33';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.33';
+import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.33';
+import { подписьПеревода } from './msg-parts.js?v=23.90.33';
+import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.33';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.33';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
@@ -641,7 +641,7 @@ export function mergeCarryOver(data, messageElement) {
 }
 // Возраст: HUD показывает то, что написала модель; расхождение с датой рождения
 // спрашивает у игрока карточка персонажа (age-check.js).
-export { возрастКДате } from '../age-check.js?v=23.90.32';
+export { возрастКДате } from '../age-check.js?v=23.90.33';
 // Переводы из переписки — сразу в кошельке (render/wallet-transfers.js), на обоих
 // телефонах: после зеркала переписка у каждого своя. Перевод «подтверждён»,
 // если модель записала такую же операцию в каком-то ходе с этим переводом:
@@ -1237,7 +1237,7 @@ export function заживлениеИзПрошлого(имя, до, chat) {
     if (!ход || !Array.isArray(ход.characters) || !ход.characters.length) continue;
     ходов++;
     const з = ход.characters.find(x => namesLikelySame(текст(x && x['Имя']), имя));
-    if (з) список.push(...разобратьЗаживление(з['Чтобы зажило']).map(е => ({ ...е, j })));
+    if (з) список.push(...разобратьЗаживление(з['Чтобы зажило'], true).map(е => ({ ...е, j })));
   }
   return список;
 }
@@ -1290,7 +1290,7 @@ export function сдвигиДоверия(data, messageElement, повтор = 
     const characters = итог.characters.map(c => {
       const имя = текст(c && c['Имя']);
       if (!имя) return c;
-      const список = [...разобратьЗаживление(c['Чтобы зажило']).map(е => ({ ...е, j: индекс })), ...заживлениеИзПрошлого(имя, индекс, chat)];
+      const список = [...разобратьЗаживление(c['Чтобы зажило'], true).map(е => ({ ...е, j: индекс })), ...заживлениеИзПрошлого(имя, индекс, chat)];
       if (!список.length) return c;
       есть = true;
       const копия = копияКарточки(c);

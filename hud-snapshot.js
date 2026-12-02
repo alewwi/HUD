@@ -12,29 +12,29 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.90.32';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.32';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.32';
+import { settings } from './settings.js?v=23.90.33';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.33';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.33';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.90.32';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.32';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.32';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.32';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.90.32';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.32';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.32';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.32';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.32';
-import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.32';
-import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.32';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.32';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.90.32';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.32';
+import { тМодели as т } from './i18n.js?v=23.90.33';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.33';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.33';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.33';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.90.33';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.33';
+import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.33';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.33';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.33';
+import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.33';
+import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.33';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.33';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.90.33';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.33';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.90.32';
-import { составСнимка } from './cast.js?v=23.90.32';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.90.32';
-import { желаниеВТексте } from './body-cues.js?v=23.90.32';
+import { применитьРучнойПол } from './manual-gender.js?v=23.90.33';
+import { составСнимка } from './cast.js?v=23.90.33';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.90.33';
+import { желаниеВТексте } from './body-cues.js?v=23.90.33';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -362,12 +362,14 @@ export function собратьСнимок(текстБлока) {
       const имя = String(c.N || '');
       const шрамы = шрамыЧеловека(имя, c.Tr);
       const записи = разобратьЗаживление(заживлениеДляСнимка(c.TrH, шрамы));
-      const без = шрамы.filter(ш => !записи.some(е => namesLikelySame(е.кому, ш.кому)));
+      // «Зоя: —» — игрок стёр строку в правке: из прошлых ходов её не подтягиваем.
+      const стёрто = разобратьЗаживление(c.TrH, true).filter(е => е.пусто);
+      const без = шрамы.filter(ш => !записи.some(е => namesLikelySame(е.кому, ш.кому)) && !стёрто.some(е => namesLikelySame(е.кому, ш.кому)));
       if (без.length) {
         const прошлые = прошлоеИсточника(имя);
         for (const ш of без) {
           const е = прошлые.find(п => namesLikelySame(п.кому, ш.кому) && п.j >= (ш.с ?? 0));
-          if (е) записи.push({ кому: е.кому, текст: е.текст });
+          if (е && !е.пусто) записи.push({ кому: е.кому, текст: е.текст });
         }
       }
       if (записи.length) c.TrH = записи.map(е => `${е.кому}: ${е.текст}`).join('; '); else delete c.TrH;

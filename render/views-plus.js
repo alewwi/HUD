@@ -6,9 +6,9 @@
 // прежний, его рисуют сами блоки; здесь только новые. Данные те же —
 // модель ничего нового не пишет. Оформление — css/views-plus.css.
 
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.90.32';
-import { лицоЧеловека as лицо } from './views.js?v=23.90.32';
-import { ико } from './view-icons.js?v=23.90.32';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.90.33';
+import { лицоЧеловека as лицо } from './views.js?v=23.90.33';
+import { ико } from './view-icons.js?v=23.90.33';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -57,7 +57,7 @@ function шрамыКинцуги(шрамы, кнопка, строка) {
     + '<path class="gloss" d="M24 32 C26 48 36 60 48 66"/>'
     + '<ellipse class="rim" cx="70" cy="24" rx="58" ry="8"/><ellipse class="inside" cx="70" cy="24" rx="53" ry="5.6" fill="url(#' + id + 'i)"/>'
     + '<g class="cracks" style="--au:url(#' + id + 'au)">' + трещины + '</g></svg>';
-  const список = шрамы.map(з => '<li class="hud-vp-kin-item"><i class="hud-vp-kin-dot" aria-hidden="true"></i><b>' + э(з.кому) + '</b>'
+  const список = шрамы.map(з => '<li class="hud-vp-kin-item" data-scar-edit="' + э(з.id) + '"><i class="hud-vp-kin-dot" aria-hidden="true"></i><b>' + э(з.кому) + '</b>'
     + '<em title="Доверие упало с ' + э(з.было) + ' до ' + э(з.стало) + '">' + э(з.было) + '<i aria-hidden="true">→</i>' + э(з.стало) + '</em>' + кнопка(з)
     + '<span class="hud-vp-scar-why">' + (з.почему ? applyTooltips(з.почему) : 'шрам') + '</span>' + строка(з) + '</li>').join('');
   return '<div class="hud-v hud-vp-kin hud-v-card">' + чаша + '<div class="hud-vp-kin-side"><span class="hud-vp-cap">склеено золотом</span><ul class="hud-trust-scar-list" data-hud-list="scars">' + список + '</ul></div></div>';
@@ -80,7 +80,7 @@ function шрамыШвы(шрамы, кнопка, строка) {
       return `<path class="thread" d="M${ф(x - н)} 4.5 L${ф(x + н)} 19.5"/><path class="hole" d="M${ф(x - н)} 4.5 h.01 M${ф(x + н)} 19.5 h.01"/>`;
     }).join('');
     const шов = `<svg class="hud-vp-seam-svg" viewBox="0 0 ${Ш} 24" preserveAspectRatio="none" aria-hidden="true"><path class="welt" d="${рубец}"/><path class="cut" d="${рубец}"/><path class="hi" d="${рубец}"/>${стежки}</svg>`;
-    return `<div class="hud-vp-seam"><div class="hud-vp-seam-head"><b>${э(з.кому)}</b><em>−${падение}</em>${кнопка(з)}</div>`
+    return `<div class="hud-vp-seam" data-scar-edit="${э(з.id)}"><div class="hud-vp-seam-head"><b>${э(з.кому)}</b><em>−${падение}</em>${кнопка(з)}</div>`
       + `<div class="hud-vp-seam-cut" style="--w:${огр(падение * 2.2, 34, 100)}%" title="Доверие упало с ${э(з.было)} до ${э(з.стало)}">${шов}</div>`
       + (з.почему ? `<p>${applyTooltips(з.почему)}</p>` : '') + строка(з) + `</div>`;
   }).join('') + `</div>`;
@@ -98,7 +98,7 @@ function шрамыЗаплатки(шрамы, кнопка, строка) {
   }).join('');
   const сердце = '<svg class="hud-vp-heart" viewBox="0 0 100 90" aria-hidden="true"><g class="beat"><path class="shape" d="M50 84 C20 64 6 48 6 30 C6 16 17 6 30 6 C39 6 46 11 50 18 C54 11 61 6 70 6 C83 6 94 16 94 30 C94 48 80 64 50 84Z"/>'
     + '<path class="gloss" d="M20 24 C22 16 28 12 34 12"/>' + заплатки + '</g></svg>';
-  const список = шрамы.map((з, i) => '<li><b class="hud-vp-heart-n">' + (i + 1) + '</b><b>' + э(з.кому) + '</b>'
+  const список = шрамы.map((з, i) => '<li data-scar-edit="' + э(з.id) + '"><b class="hud-vp-heart-n">' + (i + 1) + '</b><b>' + э(з.кому) + '</b>'
     + '<em title="Доверие упало с ' + э(з.было) + ' до ' + э(з.стало) + '">−' + Math.max(0, (з.было ?? 0) - (з.стало ?? 0)) + '</em>' + кнопка(з) + '<span class="hud-vp-scar-why">' + (з.почему ? applyTooltips(з.почему) : 'шрам') + '</span>' + строка(з) + '</li>').join('');
   return '<div class="hud-v hud-vp-patches hud-v-card">' + сердце + '<div class="hud-vp-patches-side"><span class="hud-vp-cap">заштопано</span><ul class="hud-trust-scar-list" data-hud-list="scars">' + список + '</ul></div></div>';
 }
