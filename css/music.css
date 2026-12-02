@@ -349,7 +349,10 @@ button.hud-music-play svg { width: 13px; height: 13px; }
    пока музыка идёт, а карточка с ней ушла из виду. */
 .hud-music-float {
   /* Выше кнопки Таверны «к последнему сообщению» — она тоже у правого края. */
-  position: fixed; right: 10px; bottom: 150px; z-index: 3000; display: flex; align-items: center; flex-direction: row-reverse; gap: 6px;
+  /* От верха, а не bottom: у Таверны на <html> transform, а на узком экране
+     (до 1000 px) body — position: fixed, и html нулевой высоты становится
+     опорой fixed-блоков: bottom: 150px уводил значок за верхний край. */
+  position: fixed; right: 10px; top: calc(100vh - 150px); top: calc(100dvh - 150px); transform: translateY(-100%); z-index: 3000; display: flex; align-items: center; flex-direction: row-reverse; gap: 6px;
   font: 12px/1.3 system-ui, sans-serif; color: #fff; pointer-events: none;
 }
 .hud-music-float[hidden] { display: none; }
@@ -384,6 +387,19 @@ button.hud-music-play svg { width: 13px; height: 13px; }
   .hud-mf-btn:hover { background: rgba(255,255,255,.22); }
 }
 @media (prefers-reduced-motion: reduce) { .hud-mf-dot i { animation: none !important; } }
+/* Полоса хода значка с перемоткой — по низу панели, как у полосы в карточке:
+   2 px видно, 12 px под пальцем; у радио перематывать нечего. */
+.hud-mf-panel { position: relative; padding-bottom: 8px; }
+.hud-mf-prog { position: absolute; left: 10px; right: 10px; bottom: -4px; height: 12px; cursor: pointer; touch-action: none; outline: none; }
+.hud-mf-prog::before, .hud-mf-prog b { content: ''; position: absolute; left: 0; right: 0; bottom: 5px; height: 2px; border-radius: 2px; transition: height .15s ease, bottom .15s ease; }
+.hud-mf-prog::before { background: rgba(255,255,255,.2); }
+.hud-mf-prog b { display: block; background: color-mix(in srgb, var(--hud-accent, #c31f38) 55%, #fff); transform-origin: left; transform: scaleX(0); }
+.hud-music-float:is(.is-playing, .is-paused) .hud-mf-prog b { animation: hud-music-prog var(--mu-dur, 30s) linear var(--mu-at, 0s) forwards; }
+.hud-music-float.mu-re:is(.is-playing, .is-paused) .hud-mf-prog b { animation-name: hud-music-prog-b; }
+.hud-music-float.is-paused .hud-mf-prog b { animation-play-state: paused; }
+.hud-music-float.is-live .hud-mf-prog { display: none; }
+.hud-mf-prog:focus-visible::before, .hud-mf-prog:focus-visible b { height: 4px; bottom: 4px; }
+@media (hover: hover) and (pointer: fine) { .hud-mf-prog:hover::before, .hud-mf-prog:hover b { height: 4px; bottom: 4px; } }
 
 /* --- «Музыка» в телефоне: вкладки, плейлисты с названиями, «Нравится» --- */
 .hud-mphone-tabs { display: flex; gap: 2px; margin: 0 0 10px; padding: 2px; border-radius: 10px; background: rgba(255,255,255,.08); }

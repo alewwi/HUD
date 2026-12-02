@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид } from './settings.js?v=23.90.30';
-import { естьПодМагию } from './era.js?v=23.90.30';
+import { settings, лёгкийВид } from './settings.js?v=23.90.31';
+import { естьПодМагию } from './era.js?v=23.90.31';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -68,6 +68,8 @@ export const ЧАСТИ = [
   // Виды средневековых блоков Мира (render/world-life-views.js): план слободы, гербовник, часовня, усадьба, суд.
   ['world-life-views', (s) => s.era === 'medieval' || s.era === 'fantasy-medieval'],
   ['powers', (s) => s.era === 'fantasy-modern' || s.era === 'fantasy-medieval' || s.magicPresence === 'hidden'],
+  // Виды анализа на ЗППП (render/sti-views.js) — когда ЗППП включены.
+  ['sti-views', (s) => s.stiMode === 'basic' || s.stiMode === 'full'],
   ['compact'],
   // Лёгкий вид (settings.liteMode): без стекла и размытий — на телефоне по умолчанию.
   ['lite', (s) => лёгкийВид(s)],

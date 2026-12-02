@@ -26,11 +26,11 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from '../settings.js?v=23.90.30';
-import { магияВМире, заклинанияВМире } from '../era.js?v=23.90.30';
-import { escapeHtml, перевестиМетку } from '../utils.js?v=23.90.30';
-import { видБлока } from './views.js?v=23.90.30';
-import { рисунокАтласа } from './power-atlas.js?v=23.90.30';
+import { settings } from '../settings.js?v=23.90.31';
+import { магияВМире, заклинанияВМире, смешаннаяМагия } from '../era.js?v=23.90.31';
+import { escapeHtml, перевестиМетку } from '../utils.js?v=23.90.31';
+import { видБлока } from './views.js?v=23.90.31';
+import { рисунокАтласа } from './power-atlas.js?v=23.90.31';
 
 /* --- Включено ли ----------------------------------------------------------- */
 
@@ -300,9 +300,11 @@ export function манаПолнаяК(мана, сейчас) {
 // дары — новичок…мастер. Вид один, меняются только слова.
 const РАНГИ = { чары: ['ученик', 'подмастерье', 'адепт', 'магистр'], дары: ['новичок', 'обученный', 'опытный', 'мастер'] };
 const РИМ = ['I', 'II', 'III', 'IV'];
-const рангМира = (у) => (заклинанияВМире() ? РАНГИ.чары : РАНГИ.дары)[у.n - 1];
+// Смешанная магия (заклинания у людей, дары у магических рас): в одной книге
+// и школы, и врождённые силы — слова общие: новичок…мастер, «силы».
+const рангМира = (у) => (заклинанияВМире() && !смешаннаяМагия() ? РАНГИ.чары : РАНГИ.дары)[у.n - 1];
 function числоДаров(n) {
-  const слова = заклинанияВМире() ? ['заклинание', 'заклинания', 'заклинаний'] : ['дар', 'дара', 'даров'];
+  const слова = смешаннаяМагия() ? ['сила', 'силы', 'сил'] : заклинанияВМире() ? ['заклинание', 'заклинания', 'заклинаний'] : ['дар', 'дара', 'даров'];
   const к = n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2;
   return `${n} ${слова[к]}`;
 }
@@ -390,7 +392,7 @@ export function видСпособностей(value, о = null) {
   const лист = вид === 'grimoire' ? листГримуара : вид === 'atlas' ? листАтласа : карточкаДара;
   const карточки = дары.map(д => лист(д, стихия(д.что, д.может))).join('');
   const список = вид === 'grimoire'
-    ? `<div class="pw-g-book"><div class="pw-g-run"><span>${заклинанияВМире() ? 'Гримуар' : 'Книга даров'}</span>${ФЛЕРОН}<span>${числоДаров(дары.length)}</span></div><div class="hud-pw-list">${карточки}</div></div>`
+    ? `<div class="pw-g-book"><div class="pw-g-run"><span>${смешаннаяМагия() ? 'Книга сил' : заклинанияВМире() ? 'Гримуар' : 'Книга даров'}</span>${ФЛЕРОН}<span>${числоДаров(дары.length)}</span></div><div class="hud-pw-list">${карточки}</div></div>`
     : `<div class="hud-pw-list">${карточки}</div>`;
   // Мана и срок, когда наполнится.
   const мана = частьСил('mana') && о ? манаИз(поле(о, 'Состояние тела', 'Bs')) : null;
@@ -522,8 +524,8 @@ export function заметкаСил(люди, sc) {
       if (ф.length) тело.push(`${имя}: ${ф.map(x => x.модели).join('; ')}`);
     }
   }
-  if (маны.length) строки.push(`Mana at the last HUD (${sc?.T ? String(sc.T).split('|')[0].trim() : 'last turn'}): ${маны.join(', ')}. It returns about ${МАНА_В_ЧАС} per hour of rest and fully after a night's sleep; ${заклинанияВМире() ? 'every spell spends it' : 'using the gift spends it'}. Count the time your reply covers before writing mn.`);
+  if (маны.length) строки.push(`Mana at the last HUD (${sc?.T ? String(sc.T).split('|')[0].trim() : 'last turn'}): ${маны.join(', ')}. It returns about ${МАНА_В_ЧАС} per hour of rest and fully after a night's sleep; ${смешаннаяМагия() ? 'every spell or use of a gift spends it' : заклинанияВМире() ? 'every spell spends it' : 'using the gift spends it'}. Count the time your reply covers before writing mn.`);
   if (чары.length) строки.push(`Effects by story time: ${чары.join('; ')}.`);
-  if (тело.length) строки.push(`Body and power — let this shape how well each ${заклинанияВМире() ? 'caster’s magic' : 'gift'} obeys, shown in the scene and never named as a rule: ${тело.join(' | ')}.`);
+  if (тело.length) строки.push(`Body and power — let this shape how well each ${смешаннаяМагия() ? 'spell or gift' : заклинанияВМире() ? 'caster’s magic' : 'gift'} obeys, shown in the scene and never named as a rule: ${тело.join(' | ')}.`);
   return строки;
 }

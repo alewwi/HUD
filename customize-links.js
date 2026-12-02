@@ -9,9 +9,9 @@
 // телефона в примере работают как обычно. Что каждая настройка есть в карте,
 // проверяет tests/unit.mjs.
 
-import { settings } from './settings.js?v=23.90.30';
-import { слои, адресСлоя, файлИз, сПоказаннымиЧастями, запомнитьРазмер, прямоугольникСлоя } from './scene-pieces.js?v=23.90.30';
-import { т } from './i18n.js?v=23.90.30';
+import { settings } from './settings.js?v=23.90.31';
+import { слои, адресСлоя, файлИз, сПоказаннымиЧастями, запомнитьРазмер, прямоугольникСлоя } from './scene-pieces.js?v=23.90.31';
+import { т } from './i18n.js?v=23.90.31';
 
 const ВИДЫ_ПОД_КЛАСС = {
   age: 'ageView', clothes: 'clothesView', looks: 'looksView', role: 'roleView', body: 'bodyStateView', phys: 'physView', powers: 'abilitiesView', health: 'healthView',
@@ -36,6 +36,8 @@ const ПЛАШКИ_ПИЛЮЛЬ = '.hud-key-item, .hud-detail-pill, .hud-invento
 const МИР = { horo: 'horoscopeView', news: 'newsView', rumors: 'rumorsView', eco: 'economyView', city: 'cityView', fc: 'forecastView', afisha: 'eventsView', ads: 'adsView', cmt: 'commentsView' };
 
 export const КАРТА = [
+  // Анализ на ЗППП (render/sti.js, render/sti-views.js) — после близости в чате.
+  ['.hud-stiv, .hud-sti-slip, .hud-sti-row', ['stiView']],
   // Новые блоки с выбором вида (render/views-plus.js).
   ['.hud-vp-kin, .hud-vp-seams, .hud-trust-scars', ['trustScarsView', 'enableScars']],
   ['.hud-vp-engr, .hud-vp-engr-list, .hud-vp-seal, .hud-vp-seal-list, .hud-vp-plane-list, .hud-invite', ['invitesView']],
@@ -340,6 +342,11 @@ export function заполнитьКартинки(окно) {
   const место = окно.querySelector('.hud-scene-pieces');
   const карточка = окно.querySelector('.hud-custom-preview-body .hud-os-card:not(.hud-swap-old)');
   if (!место || !карточка) return;
+  // Раздел свёрнут — список не нужен, а картинкиТемы на каждой пересборке
+  // просмотра снимала скрытие картинок (пересчёт стилей всей страницы с чатом).
+  // Заполнится, когда раздел раскроют (customize.js, toggle).
+  if (место.closest('details:not([open]), [hidden]')) { место.dataset.stale = '1'; return; }
+  delete место.dataset.stale;
   const список = картинкиТемы(карточка);
   const скрыто = new Set(Array.isArray(settings.sceneHidden) ? settings.sceneHidden : []);
   место.innerHTML = список.length ? список.map(к => {

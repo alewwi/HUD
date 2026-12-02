@@ -23,9 +23,10 @@
 @media (hover: hover) and (pointer: fine) { .hud-vp-x:hover { opacity: 1; border-color: var(--v-acc); } }
 
 /* --- Шрамы: кинцуги --- */
-.hud-vp-kin { display: grid; grid-template-columns: minmax(110px, 46%) minmax(0, 1fr); gap: 10px; align-items: center;
+.hud-vp-kin { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center;
   --gold: #e4b54f; --kin-glaze-hi: color-mix(in srgb, var(--v-acc) 30%, #5d5566); --kin-glaze: color-mix(in srgb, var(--v-acc) 22%, #2f2a36); --kin-glaze-lo: #17141b; }
-.hud-vp-kin-bowl { width: 100%; height: auto; display: block; overflow: visible; }
+.hud-vp-kin-bowl { flex: 1 1 110px; width: 100%; max-width: min(46%, 230px); min-width: 96px; height: auto; display: block; overflow: visible; }
+.hud-vp-kin-side { flex: 1.4 1 190px; min-width: 0; }
 .hud-vp-kin-bowl .shadow { fill: rgba(0,0,0,.4); }
 .hud-vp-kin-bowl .body, .hud-vp-kin-bowl .foot { stroke: rgba(255,255,255,.12); stroke-width: .6; }
 .hud-vp-kin-bowl .band { fill: none; stroke: color-mix(in srgb, var(--gold) 45%, transparent); stroke-width: .7; stroke-dasharray: 1.5 2.5; }
@@ -42,11 +43,10 @@
 @keyframes hud-vp-sheen { 0% { stroke-dashoffset: 405; } 70%, 100% { stroke-dashoffset: 300; } }
 @keyframes hud-vp-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 .hud-vp-kin-side ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
-.hud-vp-kin-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 6px; align-items: center; font-size: .88em; }
+.hud-vp-kin-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 1px 6px; align-items: center; font-size: .88em; }
 .hud-vp-kin-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 6px var(--gold); }
-.hud-vp-kin-item div { min-width: 0; display: grid; }
-.hud-vp-kin-item b { font-size: .95em; }
-.hud-vp-kin-item span { font-size: .92em; line-height: 1.35; color: color-mix(in srgb, currentColor 78%, transparent); overflow-wrap: anywhere; }
+.hud-vp-kin-item > b { min-width: 0; font-size: .95em; overflow-wrap: anywhere; }
+.hud-vp-kin-item > .hud-vp-scar-why { grid-column: 2 / -1; font-size: .92em; line-height: 1.35; color: color-mix(in srgb, currentColor 78%, transparent); overflow-wrap: anywhere; }
 .hud-vp-kin-item em { font-style: normal; font-size: .82em; font-weight: 800; color: color-mix(in srgb, var(--gold) 80%, currentColor); white-space: nowrap; }
 .hud-vp-kin-item em i { font-style: normal; opacity: .6; margin: 0 2px; }
 
@@ -68,6 +68,25 @@
 .hud-vp-seam-svg .hole { stroke: #4a1518; stroke-width: 3; }
 @keyframes hud-vp-tug { 0%, 100% { transform: rotate(var(--r, 0deg)) scaleY(1); } 50% { transform: rotate(var(--r, 0deg)) scaleY(.7); } }
 .hud-vp-seam p { margin: 2px 0 0; font-size: .86em; line-height: 1.4; color: var(--v-ink-soft); }
+
+/* --- Шрамы: «чтобы зажило» (галка scarHeal). Свёрнуто: зелёная подпись со стрелкой;
+   нажатие раскрывает текст плавно (::details-content), зелёная кромка — новая кожа под раной.
+   Зелёный смешан с цветом текста: на тёмной теме светлеет, на светлой темнеет. --- */
+.hud-scar-heal { --heal: color-mix(in srgb, #5fae6e 55%, currentColor); display: block; margin-top: 2px; font-size: .86em; line-height: 1.4; interpolate-size: allow-keywords; }
+.hud-scar-heal > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding-right: 6px; list-style: none; cursor: pointer; color: var(--heal); font-weight: 600; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
+.hud-scar-heal > summary::-webkit-details-marker { display: none; }
+.hud-scar-heal > summary::before { content: ''; flex: none; width: 5px; height: 5px; margin-left: 2px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; rotate: -45deg; transition: rotate .22s cubic-bezier(.22, .8, .28, 1); }
+.hud-scar-heal[open] > summary::before { rotate: 45deg; translate: 0 -1px; }
+.hud-scar-heal > summary:focus-visible { outline: 2px solid var(--heal); outline-offset: 1px; }
+.hud-scar-heal::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .32s cubic-bezier(.22, .8, .28, 1), opacity .22s ease, content-visibility .32s allow-discrete; }
+.hud-scar-heal[open]::details-content { block-size: auto; opacity: 1; }
+.hud-scar-heal-t { margin: 0 0 2px 3px; padding-left: 7px; border-left: 2px solid color-mix(in srgb, var(--heal) 55%, transparent); text-wrap: pretty; overflow-wrap: anywhere; color: color-mix(in srgb, currentColor 84%, transparent); }
+@media (prefers-reduced-motion: reduce) { .hud-scar-heal > summary::before, .hud-scar-heal::details-content { transition: none; } }
+.hud-trust-scar-list > li > .hud-scar-heal { grid-column: 2 / -1; margin-top: 0; }
+/* Плашка со строкой «чтобы зажило» — сетка: имя, причина и крестик в первой строке (крестик не уезжает
+   вниз на узкой карточке), «чтобы зажило» под ними во всю ширину. */
+.hud-trust-scar.is-heal { display: inline-grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 6px; row-gap: 0; }
+.hud-trust-scar.is-heal > .hud-scar-heal { grid-column: 1 / -1; margin: -1px 0 3px; padding-right: 5px; min-width: 0; }
 
 /* --- Приглашения: пригласительная --- */
 .hud-vp-engr-list, .hud-vp-seal-list { display: grid; gap: 10px; }
@@ -439,8 +458,9 @@
    ========================================================================= */
 
 /* --- Шрамы: заплатки на сердце --- */
-.hud-vp-patches { display: grid; grid-template-columns: minmax(96px, 40%) minmax(0, 1fr); gap: 10px; align-items: center; }
-.hud-vp-heart { width: 100%; max-width: 170px; height: auto; display: block; overflow: visible; justify-self: center; }
+.hud-vp-patches { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }
+.hud-vp-heart { flex: 1 1 96px; width: 100%; max-width: min(40%, 170px); min-width: 90px; height: auto; display: block; overflow: visible; }
+.hud-vp-patches-side { flex: 1.4 1 190px; min-width: 0; }
 .hud-vp-heart .beat { transform-origin: 50px 46px; }
 .hud-vp-heart .shape { fill: color-mix(in srgb, var(--v-acc) 55%, #5a1c2c); stroke: color-mix(in srgb, #fff 25%, transparent); stroke-width: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
 .hud-vp-heart .gloss { fill: none; stroke: rgba(255,255,255,.35); stroke-width: 3; stroke-linecap: round; }
@@ -450,10 +470,10 @@
 @media (prefers-reduced-motion: no-preference) { .hud-vp-heart .beat { animation: hud-vp-beat 1.3s ease-in-out infinite; } }
 @keyframes hud-vp-beat { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.06); } 28% { transform: scale(.98); } }
 .hud-vp-patches-side ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
-.hud-vp-patches-side li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; gap: 6px; align-items: center; font-size: .88em; }
+.hud-vp-patches-side li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; gap: 1px 6px; align-items: center; font-size: .88em; }
 .hud-vp-heart-n { width: 18px; height: 18px; border-radius: 4px; display: grid; place-items: center; font-size: .72em; color: #3a2016; background: #d9b98a; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
-.hud-vp-patches-side li > div { min-width: 0; display: grid; }
-.hud-vp-patches-side li > div span { font-size: .9em; line-height: 1.35; color: var(--v-ink-soft); overflow-wrap: anywhere; }
+.hud-vp-patches-side li > b:not(.hud-vp-heart-n) { min-width: 0; overflow-wrap: anywhere; }
+.hud-vp-patches-side li > .hud-vp-scar-why { grid-column: 2 / -1; font-size: .9em; line-height: 1.35; color: var(--v-ink-soft); overflow-wrap: anywhere; }
 .hud-vp-patches-side li em { font-style: normal; font-weight: 800; font-size: .8em; color: #e0625a; }
 
 /* --- Приглашения: бумажный самолётик --- */

@@ -17,9 +17,9 @@
 // в кодах (hud-snapshot.js, HUDвКодах).
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { namesLikelySame } from './names.js?v=23.90.30';
-import { блокКакБыл } from './hud-block.js?v=23.90.30';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.30';
+import { namesLikelySame } from './names.js?v=23.90.31';
+import { блокКакБыл } from './hud-block.js?v=23.90.31';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.31';
 
 export const NC = /^\s*(?:nc|n\/c|no change|unchanged)\s*\.?\s*$/i;
 export const ПОЛЯ_NC = ['Ap', 'C', 'Kn', 'Ft', 'NG', 'SxL'];
@@ -213,6 +213,29 @@ function развернутьУзел(узел, прошлые, { постоян
         if (первый >= 0 && индексы[первый] >= 0 && индексСекрета(пункт, списки[первый], true) < 0 && !String(пункт.id ?? '').trim()) пункт.id = 's' + (индексы[первый] + 1);
       }
       if (пустые.length) { узел[поле] = v.filter(x => !пустые.includes(x)); было = true; }
+      // «nc» развернулся в текст секрета, который в списке уже есть (старый ход
+      // нёс «nc»-копию рядом с самим секретом): один секрет, люди — вместе.
+      const список = узел[поле];
+      const двойные = [];
+      for (let i = 0; i < список.length; i++) {
+        const а = список[i];
+        if (!объект(а) || двойные.includes(а)) continue;
+        for (let j = i + 1; j < список.length; j++) {
+          const б = список[j];
+          if (!объект(б) || !тотЖеПункт(безМетки(String(а.f ?? '')), безМетки(String(б.f ?? '')))) continue;
+          for (const к of ['hd', 'knw']) {
+            if (!Array.isArray(б[к])) continue;
+            const итог = Array.isArray(а[к]) ? а[к] : [];
+            for (const y of б[к]) {
+              const имя = String(объект(y) ? y.n ?? '' : y ?? '');
+              if (!итог.some(z => namesLikelySame(String(объект(z) ? z.n ?? '' : z ?? ''), имя))) итог.push(копия(y));
+            }
+            а[к] = итог;
+          }
+          двойные.push(б);
+        }
+      }
+      if (двойные.length) { узел[поле] = список.filter(x => !двойные.includes(x)); было = true; }
     } else if (Array.isArray(v) && v.some(объект)) {
       const списки = прошлые.map(з => (объект(з) && Array.isArray(з[поле]) ? з[поле] : null));
       for (const пункт of v) {
@@ -513,8 +536,29 @@ function снятьПометки(hud) {
   return было;
 }
 
+// Пункт прошлого списка с неразвёрнутым «nc» (ход сохранён старой версией): без
+// него «nc» переезжал бы из хода в ход — «Не знает: nc» в карточке. Пункт, где
+// «nc» — сам текст, уходит; «nc» в остальных полях секрета и частях «|» — пусто.
+function безNCвСтаром(поле, x) {
+  if (NC.test(текстПункта(поле, x).replace(МЕТКА_ЗАПИСИ, ''))) return undefined;
+  if (поле === 'sec' && объект(x)) {
+    const о = {};
+    for (const [к, v] of Object.entries(x)) {
+      if (этоNC(v)) continue;
+      о[к] = Array.isArray(v) ? v.filter(y => !(typeof y === 'string' && NC.test(y)) && !(объект(y) && NC.test(String(y.n ?? '')))) : v;
+    }
+    return о;
+  }
+  if (typeof x === 'string' && x.includes('|') && ЕСТЬ_ТРУБА_NC.test(x)) return x.split('|').map(ч => (NC.test(ч) ? ' ' : ч)).join('|');
+  return x;
+}
+/** Прошлый список памяти без обломков и «nc»-пунктов. Тот же шаг — у номеров
+ *  снимка (memory-age.js): «[s3]» модели и третий пункт здесь — одна запись. */
+export function чистыйСписокПамяти(поле, список) {
+  return Array.isArray(список) ? безОбломков(список).map(x => безNCвСтаром(поле, x)).filter(x => x !== undefined) : список;
+}
 function развернутьПоле(поле, новое, старое, { новыйДень }) {
-  const итог = (поле === 'lg' && новыйДень) ? [] : безОбломков(списком(старое)).map(копия);
+  const итог = (поле === 'lg' && новыйДень) ? [] : чистыйСписокПамяти(поле, списком(старое)).map(копия);
   // Номера — по прошлому списку, каким его видела модель; до правок этого хода.
   const поНомеру = итог.slice();
   const тронуто = new Set();

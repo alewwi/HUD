@@ -107,5 +107,20 @@ for (const коротко of [false, true]) {
   проверить('мужские пары: у игрока «Пол» — «м»' + подпись, /"sx": "\[gender of \{\{user\}\}[^"]*'м' — \{\{user\}\} is a man/.test(us(вкл)));
 }
 
+// «Чтобы зажило» (TrH): только с галкой и со шрамами, в полной и короткой инструкции, без примеров.
+{
+  const безГалки = собрать({ scarHeal: false });
+  проверить('TrH: без галки поля нет', !/"TrH"/.test(безГалки));
+  проверить('TrH: без шрамов поля нет', !/"TrH"/.test(собрать({ scarHeal: true, enableScars: false })));
+  const правилоNC = (т) => (т.match(/NO CHANGE: in ([^\n]*?) write just "nc"/) || ['', ''])[1];
+  проверить('TrH: в списке «nc» только с галкой', /\bTrH\b/.test(правилоNC(собрать({ scarHeal: true }))) && !/\bTrH\b/.test(правилоNC(безГалки)), правилоNC(собрать({ scarHeal: true })));
+  for (const коротко of [false, true]) {
+    const сГалкой = собрать({ scarHeal: true, hudPromptShort: коротко });
+    const строка = (сГалкой.match(/"TrH": "\[[^\n]*/) || [''])[0];
+    проверить('TrH: с галкой поле есть, «nc» без перемен' + (коротко ? ' (коротко)' : ''), /what it would take for that wound to heal/.test(строка) && /own character/.test(строка) && /"nc" when nothing in it changed/.test(строка), строка);
+    проверить('TrH: без примеров и без кириллицы' + (коротко ? ' (коротко)' : ''), !/[Ѐ-ӿ]/.test(строка) && !/apolog|revenge|time alone/i.test(строка), строка);
+  }
+}
+
 console.log(`\nпроверок: ${проб}, провалов: ${провалов}`);
 if (провалов) process.exitCode = 1;

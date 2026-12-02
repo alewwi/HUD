@@ -4,6 +4,33 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.31 — 2026-12-02
+
+### Added
+- 🦠 New "STIs" block with basic and full levels: hidden infection rolls after intimacy, carriers, tests and treatment. The HUD decides, not the model; characters learn about it from symptoms or a test. Test results have three era-specific views: modern — Under the microscope, PCR curves, Prescription; old era — Apothecary's mortar, Charm towel, Healer's note; fantasy — Healer's eye, Healer's pendulum, Potion scroll. Period disease names in old-era views get a "?" that reveals the modern name (The clap ? → now: Gonorrhea). Turning the block on in a long chat doesn't roll dice for old intimate scenes: only the last 20 messages count.
+- 💊 An emergency pill now counts even when the story has her take it later, say the next morning: the conception chance drops with the hours since the act — the sooner, the stronger. Her orgasm raises the chance a little, and "why" shows ×1.15.
+- 📏 Size and tightness in intimate scenes — vaginal, anal and oral, with a chance roll: stretch and pain for the receiver, tightness for the partner, depth and gag reflex for oral. Size comes from the HUD, the card, a lorebook or the message text. The HUD prompt has a size rule.
+- 🌱 "What it takes to heal" setting (off; the Full level turns it on). Each trust scar gets a foldable line saying what that person needs for the hurt to heal, written by the model in their own character. While nothing changes, the reply just says "nc".
+- 🌿 Living details frequency: Rarer / Normal / More often / Custom with a "✏️ Custom frequency" block (Settings → under Living details). Deep settings have a "Living details" section with separate toggles for characters and the player. New signs: a fetish in sight and a kink happening in the scene.
+- 🌗 A third fantasy magic kind — "Spells and innate powers": people learn spells, magical races are born with gifts. Blocks look as with spells, and the book of powers holds both schools and gifts.
+- The x-ray stays after sex while he is still inside. A finger on the clit gets its own row with its own tempo beside the penis. "Slowing towards the end" is drawn as slowing, with no speed-up and no freeze; more ways of writing "tight" are recognised.
+
+### Changed
+- "🎨 Customization" no longer freezes SillyTavern: closing the window after changing a block view took 12 seconds on PC and about a minute on phones, now about one second on PC and two on phones. Changing a block view in the window is about a third faster, the "Sample" button twice as fast. Decorations in the preview continue from the same frame after a view change, weather forecast icons included.
+- After Customization had been opened once, every model reply and every settings change also computed the full token budget, up to a second on PC and five on phones. The budget is now computed only while its section is open, and searching the window no longer triggers it.
+- Style recalculation across SillyTavern is 15–20% faster: the pause rule for phone app decorations was checked against every element on the page. The phone's Settings app no longer loads the whole Customization window just for the font list.
+- Living details are calmer and less frequent; wound pain no longer uses examples: name, injury and pain level in %.
+- Kintsugi and Patches read well on a narrow card: the list drops under the picture instead of squeezing into a column.
+- Floating music icon: a seek bar like the card's; music in the side panel and the floating phone updates along with the chat.
+
+### Fixed
+- Trust stages: a sharp drop is measured from the value last shown, not from the ceiling; swiping or deleting the turn with the drop undoes it; "Allow all" is no longer rolled back; a [held] tag echoed by the model is stripped; the "stage opened" note survives a swipe; a healed wound no longer merges with a new one.
+- A test result the player has already seen no longer flips to pregnant when the scene goes on. A pose "astride his thighs" no longer counts as pulling out, "she brought him to orgasm" as her orgasm, and "they drank tea, the pill was in her bag" as taking the pill.
+- Lorebooks are re-read after edits without a reload. Living details reach the model in the "HUD as a separate request" and "KoboldCpp cache" modes and respect a closed scene; card prefixes are stripped from names in signs; "after intimacy" fires once per scene.
+- "nc" from turns saved by an older version no longer shows on screen ("Doesn't know: nc", a secret "nc") or travels from turn to turn.
+- Arrow keys on the tab strip and the music seek bar no longer swipe SillyTavern messages or start a new generation on the last message.
+- The "Entry about the player" label is translated in the English interface.
+
 ## 23.90.30 — 2026-12-01
 
 ### Added

@@ -5,39 +5,40 @@
 // грузится через import() в конце запуска (загрузитьПанельНастроек): для
 // первой отрисовки чата она не нужна.
 
-import { показатьЧтоНового } from './whats-new.js?v=23.90.30';
-import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.30';
-import { показатьГайд } from './guide.js?v=23.90.30';
-import { settings, defaultSettings } from './settings.js?v=23.90.30';
-import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.30';
-import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.30';
-import { видБлока } from './render/views.js?v=23.90.30';
-import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.30';
-import { escapeHtml } from './utils.js?v=23.90.30';
-import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.30';
-import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.30';
-import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.30';
-import { убратьМетку } from './hud-erase.js?v=23.90.30';
-import { убратьЛетопись } from './chronicle-store.js?v=23.90.30';
-import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.30';
+import { показатьЧтоНового } from './whats-new.js?v=23.90.31';
+import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.31';
+import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.90.31';
+import { показатьГайд } from './guide.js?v=23.90.31';
+import { settings, defaultSettings } from './settings.js?v=23.90.31';
+import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.31';
+import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.31';
+import { видБлока } from './render/views.js?v=23.90.31';
+import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.31';
+import { escapeHtml } from './utils.js?v=23.90.31';
+import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.31';
+import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.31';
+import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.31';
+import { убратьМетку } from './hud-erase.js?v=23.90.31';
+import { убратьЛетопись } from './chronicle-store.js?v=23.90.31';
+import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.31';
 
 // Пункты меню языка: русский, английский, собранные из таблиц и свой файл.
 const optionЯзыков = () => языкиМеню().map(я => `<option value="${escapeHtml(я.code)}" ${кодЯзыка() === я.code ? 'selected' : ''}>${escapeHtml(я.name)}</option>`).join('');
-import { уверены } from './confirm-erase.js?v=23.90.30';
-import { промптАссистента, встроенныйПромптАссистента } from './render/assistant-prompt.js?v=23.90.30';
-import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.30';
-import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.30';
-import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.30';
-import { clearReactions, вернутьКарточку } from './events.js?v=23.90.30';
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.30';
-import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.30';
-import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.30';
-import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.30';
-import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.30';
-import { меткаШапки } from './render/topbar-icons.js?v=23.90.30';
-import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.30';
-import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.30';
-import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость } from './settings-easy.js?v=23.90.30';
+import { уверены } from './confirm-erase.js?v=23.90.31';
+import { промптАссистента, встроенныйПромптАссистента } from './render/assistant-prompt.js?v=23.90.31';
+import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.31';
+import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.31';
+import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.31';
+import { clearReactions, вернутьКарточку } from './events.js?v=23.90.31';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.31';
+import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.31';
+import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.31';
+import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.31';
+import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.31';
+import { меткаШапки } from './render/topbar-icons.js?v=23.90.31';
+import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.31';
+import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.31';
+import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость } from './settings-easy.js?v=23.90.31';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyThemeColors, cachedChatContainer, enforceCardLimit, getAvailableHudLorebooks, getStContextSafe, hudVersionLabel, processAllMessages, restoreEvictedCard, safeProcessMessage, saveSettings, setupPerformanceObserver, showHudToast, updatePerformanceMode, запланироватьОблегчение, наЭкране, открытьКастомизацию, списокПрофилей.
@@ -99,9 +100,9 @@ export function addSettingsUI() {
               .map(([к, п]) => `<option value="${к}" ${присутствиеМагии() === к ? 'selected' : ''}>${п}</option>`).join('')}
           </select>
         </label>
-        <label class="hud-set-check hud-era-magic" ${магияВМире() ? '' : 'hidden'} title="Какая в мире магия: она меняет то, что модель может придумать, а при общедоступной — и оформление блоков">Вид магии:
+        <label class="hud-set-check hud-era-magic" ${магияВМире() ? '' : 'hidden'} title="Какая в мире магия: она меняет то, что модель может придумать, а при общедоступной — и оформление блоков. «Заклинания и врождённые силы» — и то и другое: обычные люди учатся заклинаниям, а магические существа и расы рождаются со стихиями и духами; кто чем владеет, модель берёт из карточки и лорбука. Оформление блоков при этом — как у заклинаний.">Вид магии:
           <select id="hud-fantasy-magic" class="hud-theme-select-input">
-            ${[['high', '✨ Заклинания — школы, руны, порталы, зачарованные вещи'], ['grounded', '🍃 Врождённые силы — стихии и духи, без заклинаний и порталов']]
+            ${[['high', '✨ Заклинания — школы, руны, порталы, зачарованные вещи'], ['grounded', '🍃 Врождённые силы — стихии и духи, без заклинаний и порталов'], ['mixed', '🌗 Заклинания и врождённые силы — люди учатся чарам, магические расы рождаются с даром']]
               .map(([к, п]) => `<option value="${к}" ${(видМагииВМире() || 'high') === к ? 'selected' : ''}>${п}</option>`).join('')}
           </select>
         </label>
@@ -230,12 +231,14 @@ export function addSettingsUI() {
           ${галка('hud-trust-locks', settings.trustLocks !== false, '🪜 Ступени доверия', 'Доверие от −100 до 100 делится на ступени: от «Заклятых врагов» до «Родных». Ступень выше открывается только в ход с ключевым событием: помощь без выгоды, общая опасность, общий секрет, поддержка в слабости, жертва. В карточке у каждого — имя ступени и замок: замок фиксирует доверие, и модель больше его не меняет.')}
           ${разметкаСтупеней()}
           ${галка('hud-enable-scars', settings.enableScars !== false, '🩹 Шрамы отношений', 'Резкое падение доверия оставляет шрам: модель помнит обиду, пока доверие не вернётся')}
+          ${галка('hud-scar-heal', settings.scarHeal === true, '🌱 Что нужно, чтобы зажило', 'Под каждым шрамом доверия — что нужно этому человеку, чтобы обида прошла. Пишет модель, по характеру и по тому, что случилось, и меняет, когда что-то меняется; пока ничего не меняется — в ответе коротко «nc». Но во входе модель каждый ход видит эти строки целиком, по одной на каждый живой шрам — поэтому выключено. Работает вместе со «Шрамами отношений».')}
           ${галка('hud-notice-dice', settings.noticeDice !== false, '🎲 Кубик «Заметили ли»', 'Под «Социальным разоблачением» — кнопка: заметил ли кто-нибудь из тех, кто рядом, что маска соскользнула. Пока не нажмёте, кубик не брошен и никто ничего не знает. Итог — под дымкой; у каждого можно перевернуть исход или отменить бросок. В следующем ходу модель узнаёт, кто заметил. Кубик бросается только за тех, кто в том же помещении: человек из параллельной сцены не видит.')}
           ${галка('hud-notice-dice-user', settings.noticeDiceUser === true, '🙋 Кубик и за игрока', 'Среди тех, кто мог заметить, — и ваш герой, если он в том же помещении. Выключено — что заметил ваш герой, решаете вы сами. Заметил — модель узнаёт это, но реакцию героя играете вы.')}
         `)}
 
         ${подгруппа('💊 Тело и здоровье', `
           ${галка('hud-enable-cues', settings.enableBodyCues !== false, '🌿 Живые детали', 'Голод, жажда, усталость, боль, холод и жара в помещении, фазы цикла и другое модель показывает мелкими приметами в манере персонажа, а не называет. Сильное состояние — первым, неуместное в сцене (еда в драке) не уходит')}
+          ${разметкаЧастоты()}
           ${галка('hud-cues-player', settings.bodyCuesPlayer !== false, '🙋 Живые детали и про игрока', 'Выключено — приметы тела и напоминания «столько-то дней без еды и сна» уходят модели только про персонажей. Своего героя вы ведёте сами, и модель не пишет за него, как у него урчит живот или ноет рана. На карточке всё видно по-прежнему.')}
           ${галка('hud-enable-neglect', settings.enableNeglect !== false, '🥀 Запущенное состояние', 'Дни подряд без еды и сна видны на карточке и в сюжете')}
           ${галка('hud-enable-weight', settings.enableWeight !== false, '⚖️ Вес и калории', 'Модель пишет рост и вес один раз и обновляет раз в неделю по времени сюжета')}
@@ -254,7 +257,7 @@ export function addSettingsUI() {
             </select></label>
           ${галка('hud-enable-exams', settings.enablePregnancyExams !== false, '🩺 Осмотры при беременности', 'Результаты осмотра на 12, 20 и 30 неделе: итог открываете вы')}
           ${галка('hud-enable-threat', settings.enableThreatDice !== false, '🎲 Кубик угрозы', 'Если беременности грозит опасность, исход решает кубик')}
-          ${галка('hud-enable-loss', settings.enablePregnancyLoss !== false, '💔 Выкидыш и аборт', 'Кнопка и метка потери: HUD закрывает беременность и ведёт восстановление')}
+          ${галка('hud-enable-loss', settings.enablePregnancyLoss !== false, '💔 Выкидыш и аборт','Кнопка и метка потери: HUD закрывает беременность и ведёт восстановление')}
           ${галка('hud-enable-babies', settings.enableBabies !== false, '🍼 Роды и малыши', 'Вкладка «Детская»: вехи развития, нормы ухода и карточка каждого малыша — и рождённого в сюжете, и того, кто был до его начала. После родов промт (инструкция модели) беременности уходит, вместо него — послеродовой период (кормление, молоко).')}
           <label class="hud-set-check" title="Когда ребёнок старше — он уходит из «Детской» в обычные карточки персонажей, с тем же промтом (инструкцией модели)">🎓 Из «Детской» в карточки с ${число('hud-baby-years', 1, 12, Math.max(1, Number(settings.babyGraduateYears) || 3), 52)} лет</label>
           <label class="hud-set-check" title="Ребёнок мог родиться до начала истории или быть приёмным. «Сама» — HUD открывает «Детскую», если малыш младше порога есть в последнем HUD или его называют карточка, персона или последние сообщения. «Всегда» — если HUD его не узнаёт: раздел уходит модели каждый ход, это около 900 токенов запроса.">🧸 Открывать «Детскую»: <select id="hud-babies-open" class="hud-set-select">${[['auto', 'сама: после родов или если есть малыш'], ['births', 'только после родов в сюжете'], ['always', 'всегда']].map(([к, п]) => `<option value="${к}"${(settings.babiesOpen || 'auto') === к ? ' selected' : ''}>${п}</option>`).join('')}</select></label>
@@ -276,13 +279,14 @@ export function addSettingsUI() {
           </select>
           </label>
           ${галка('hud-enable-intimacy-extras', settings.enableIntimacyExtras !== false, '🔞 Подробности сцены', 'Поза, раунд, длительность, защита, готовность к оргазму, пульс, дыхание и температура, звуки, следы на теле с таймером. Просится у модели только во время близости.')}
-          ${галка('hud-enable-intimacy-cues', settings.enableIntimacyCues !== false, '🌶️ Живые детали близости', 'Желание и влага до сцены, тело у самого оргазма (от 60), долгая сцена, месячные, живот, молоко, «после» — мелкими приметами в манере персонажа. Только когда часть про близость уходит модели (Всегда или Авто во время сцены); «после» ещё несколько ответов, пока не «Никогда». Каждую можно выключить в «Заметках модели».')}
+          ${галка('hud-enable-intimacy-cues', settings.enableIntimacyCues !== false, '🌶️ Живые детали близости', 'Желание и влага до сцены, фетиш и кинк в сцене, размер и тугость, тело у самого оргазма (от 60), долгая сцена, месячные, живот, молоко, «после» — мелкими приметами в манере персонажа. Только когда часть про близость уходит модели (Всегда или Авто во время сцены); «после» ещё несколько ответов, пока не «Никогда». Каждую можно выключить — отдельно про персонажей и про игрока — в «Глубокой настройке», раздел «Живые детали».')}
           ${галка('hud-first-time', settings.firstTimeCues !== false, '🌸 Первый раз', 'Кто девственник или девственница — видно по «Количеству партнёров»: 0. В первый раз живые детали подскажут модели: у него — трудно сдержаться, край ближе; у неё — боль в начале или её нет, иногда немного крови, а после — ноющая боль или только переживания. Боль решает кубик в начале сцены; что прямо сказано в тексте сцены, важнее кубика.')}
           <label class="hud-set-check" title="Шанс, что у девственницы в первый раз будет больно в начале и что будет ныть после. Без боли в начале шанс боли после — вдвое меньше. 0 — никогда, 100 — всегда">🎲 Боль в первый раз: в начале ${число('hud-first-pain', 0, 100, settings.firstTimePainDuring ?? 70, 52)} %, после ${число('hud-first-pain-after', 0, 100, settings.firstTimePainAfter ?? 50, 52)} %</label>
           ${галка('hud-enable-tempo', settings.enableTempo !== false, '💓 Темп и X-ray', 'Под полосой сцены: темп толчков, ритм и X-ray в разрезе. Выключите — блока не будет совсем, ни в одном виде. Модель ничего для него не пишет, промт (инструкция модели) не меняется.')}
           ${галка('hud-enable-rest', settings.enableRestHints !== false, '🕊 Напоминания о близости', 'Полупрозрачные подсказки после потери, родов и свежей раны. Модели не уходят')}
           ${галка('hud-enable-sceneclock', settings.enableSceneClock !== false, '🕰 Часы сцены', 'Под полосой сцены: сколько шла близость по времени сюжета и что за это время пропустили по расписанию — ужин, звонок, кто-то ждал. Считает HUD, у модели ничего не просится.')}
-          ${галка('hud-enable-underwear', settings.enableUnderwear === true, '🩲 Бельё', 'В близости: какой комплект, кто выбирал и для кого, на месте ли. Просится у модели только в сцене; в карточке — под покрывалом, открывается нажатием.')}
+          ${пунктыЗППП()}
+          ${галка('hud-enable-underwear', settings.enableUnderwear === true, '🩲 Бельё','В близости: какой комплект, кто выбирал и для кого, на месте ли. Просится у модели только в сцене; в карточке — под покрывалом, открывается нажатием.')}
         `)}
 
         ${подгруппа('🚪 Закрытая сцена', `
@@ -842,7 +846,7 @@ export function addSettingsUI() {
     const новая = document.getElementById('hud-settings-wrapper');
     if (новая && родитель) { родитель.insertBefore(новая, сосед); новая.open = открыта; }
     основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
-    import('./render/music.js?v=23.90.30').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
+    import('./render/music.js?v=23.90.31').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
     основа.showHudToast('success', 'Настройки загружены', 'Всё уже применилось.');
   });
 
@@ -1182,7 +1186,7 @@ export function addSettingsUI() {
   document.getElementById('hud-tech-level')?.addEventListener('change', (e) => { settings.techLevel = технологии(e.target.value); основа.saveSettings(); document.dispatchEvent(new CustomEvent('hud-theme-changed', { detail: { разметка: true } })); });
   // Вид магии: что модель может придумать, а при общедоступной — и вид блоков.
   document.getElementById('hud-fantasy-magic')?.addEventListener('change', (e) => {
-    settings.fantasyMagic = e.target.value === 'grounded' ? 'grounded' : 'high';
+    settings.fantasyMagic = ['grounded', 'mixed'].includes(e.target.value) ? e.target.value : 'high';
     document.querySelectorAll('.hud-era-powers').forEach(b => { b.hidden = !магияВМире(); });
     отметитьЭпоху();
     основа.saveSettings();
@@ -1214,9 +1218,11 @@ export function addSettingsUI() {
   document.getElementById('hud-holiday-prep')?.addEventListener('change', (e) => { const n = parseInt(e.target.value, 10); settings.holidayPrepDays = Number.isFinite(n) ? Math.max(0, Math.min(60, n)) : 7; e.target.value = settings.holidayPrepDays; основа.saveSettings(); основа.перерисоватьКарточкиЧата({ сохранитьВид: true }); });
   // Ступени доверия: режим разрешения и свои ступени (trust-stages-settings.js).
   привязатьСтупени(основа);
+  // Частота живых деталей: режим и свои числа (cues-settings.js).
+  привязатьЧастоту(основа);
   document.getElementById('hud-factions')?.addEventListener('change', (e) => { settings.factions = e.target.value; основа.saveSettings(); основа.перерисоватьКарточкиЧата({ сохранитьВид: true }); });
   [['hud-enable-exams', 'enablePregnancyExams'], ['hud-enable-threat', 'enableThreatDice'], ['hud-enable-loss', 'enablePregnancyLoss'], ['hud-enable-rest', 'enableRestHints'], ['hud-enable-attn', 'enableAttnBadges'], ['hud-enable-hints', 'enableHintButtons'], ['hud-enable-invites', 'enableInvitations'], ['hud-enable-deadlines', 'enableDeadlines'],
-   ['hud-enable-era-holidays', 'enableEraHolidays'], ['hud-holiday-gen', 'holidayGen'], ['hud-enable-fairs', 'enableFairs'], ['hud-place-lore', 'placeLore'], ['hud-place-lore-note', 'placeLoreReminder'], ['hud-med-almanac', 'medievalAlmanac'], ['hud-med-care', 'medievalCare'], ['hud-med-oaths', 'medievalOaths'], ['hud-med-fast-note', 'medievalFastNote'], ['hud-heraldry', 'heraldry'], ['hud-initials', 'initials'], ['hud-med-honour', 'medHonour'], ['hud-med-news', 'medNews'], ['hud-med-charters', 'medCharters'], ['hud-med-supplies', 'medSupplies'], ['hud-med-faith', 'medFaith'], ['hud-med-faith-personal', 'medFaithPersonal'], ['hud-med-church', 'medChurch'], ['hud-med-witch', 'medWitch'], ['hud-med-marriage', 'medMarriage'], ['hud-med-humours', 'medHumours'], ['hud-med-wounds', 'medWounds'], ['hud-med-household', 'medHousehold'], ['hud-med-law', 'medLaw'], ['hud-enable-scars', 'enableScars'], ['hud-notice-dice', 'noticeDice'], ['hud-notice-dice-user', 'noticeDiceUser'], ['hud-knowledge-line', 'knowledgeLine'], ['hud-trust-locks', 'trustLocks'], ['hud-promises', 'promisesList'], ['hud-bets', 'betsList'], ['hud-consequences', 'consequences'], ['hud-meanwhile', 'meanwhile'], ['hud-chat-translation', 'chatTranslation'], ['hud-table-lang-values', 'tableLangValues'], ['hud-enable-cues', 'enableBodyCues'], ['hud-enable-neglect', 'enableNeglect'], ['hud-enable-weight', 'enableWeight'], ['hud-preg-serious', 'pregnancySerious'], ['hud-enable-guns', 'enableGuns'], ['hud-enable-illness', 'enableIllness'], ['hud-enable-pregnancy', 'enablePregnancy'], ['hud-enable-babies', 'enableBabies'],
+   ['hud-enable-era-holidays', 'enableEraHolidays'], ['hud-holiday-gen', 'holidayGen'], ['hud-enable-fairs', 'enableFairs'], ['hud-place-lore', 'placeLore'], ['hud-place-lore-note', 'placeLoreReminder'], ['hud-med-almanac', 'medievalAlmanac'], ['hud-med-care', 'medievalCare'], ['hud-med-oaths', 'medievalOaths'], ['hud-med-fast-note', 'medievalFastNote'], ['hud-heraldry', 'heraldry'], ['hud-initials', 'initials'], ['hud-med-honour', 'medHonour'], ['hud-med-news', 'medNews'], ['hud-med-charters', 'medCharters'], ['hud-med-supplies', 'medSupplies'], ['hud-med-faith', 'medFaith'], ['hud-med-faith-personal', 'medFaithPersonal'], ['hud-med-church', 'medChurch'], ['hud-med-witch', 'medWitch'], ['hud-med-marriage', 'medMarriage'], ['hud-med-humours', 'medHumours'], ['hud-med-wounds', 'medWounds'], ['hud-med-household', 'medHousehold'], ['hud-med-law', 'medLaw'], ['hud-enable-scars', 'enableScars'], ['hud-scar-heal', 'scarHeal'],['hud-notice-dice', 'noticeDice'], ['hud-notice-dice-user', 'noticeDiceUser'], ['hud-knowledge-line', 'knowledgeLine'], ['hud-trust-locks', 'trustLocks'], ['hud-promises', 'promisesList'], ['hud-bets', 'betsList'], ['hud-consequences', 'consequences'], ['hud-meanwhile', 'meanwhile'], ['hud-chat-translation', 'chatTranslation'], ['hud-table-lang-values', 'tableLangValues'], ['hud-enable-cues', 'enableBodyCues'], ['hud-enable-neglect', 'enableNeglect'], ['hud-enable-weight', 'enableWeight'], ['hud-preg-serious', 'pregnancySerious'], ['hud-enable-guns', 'enableGuns'], ['hud-enable-illness', 'enableIllness'], ['hud-enable-pregnancy', 'enablePregnancy'], ['hud-enable-babies', 'enableBabies'],
    ['hud-cues-player', 'bodyCuesPlayer'], ['hud-enable-intimacy-cues', 'enableIntimacyCues'], ['hud-first-time', 'firstTimeCues'], ['hud-enable-companions', 'enableCompanions'], ['hud-enable-bodystate', 'enableBodyState'], ['hud-enable-twists', 'enableTwists'], ['hud-enable-perception', 'enablePerception'], ['hud-enable-familytree', 'enableFamilyTree'], ['hud-enable-assistant', 'enableAssistant'],
    ['hud-enable-menstruation', 'enableMenstruation'], ['hud-enable-sceneclock', 'enableSceneClock'], ['hud-enable-tempo', 'enableTempo'], ['hud-enable-underwear', 'enableUnderwear'], ['hud-male-pairs', 'malePairs'], ['hud-enable-duel', 'enableVerbalDuel'], ['hud-enable-combat', 'enableCombat'], ['hud-enable-life', 'enableLife'], ['hud-enable-intimacy-extras', 'enableIntimacyExtras'], 
    ['hud-enable-economy', 'enableEconomy'], ['hud-enable-events', 'enableEvents'], ['hud-enable-city', 'enableCity'], ['hud-enable-horoscope', 'enableHoroscope'],
@@ -1281,7 +1287,7 @@ export function addSettingsUI() {
     // за собой окно и вёрстку отчёта. Версию пишем литералом — её
     // подменяет bump-version.cjs, как и во всех остальных импортах.
     try {
-      const mod = await import('./render/archive.js?v=23.90.30');
+      const mod = await import('./render/archive.js?v=23.90.31');
       mod.openArchiveDialog();
     } catch (e) {
       console.error('[TavernOS HUD] Архив не открылся:', e);
@@ -1417,6 +1423,9 @@ export function addSettingsUI() {
   });
   document.getElementById('hud-baby-years')?.addEventListener('change', (e) => { let v = parseInt(e.target.value, 10); if (isNaN(v)) v = 3; v = Math.max(1, Math.min(12, v)); settings.babyGraduateYears = v; e.target.value = v; основа.saveSettings(); });
   document.getElementById('hud-preg-reveal')?.addEventListener('change', (e) => { settings.pregnancyReveal = e.target.value; основа.saveSettings(); });
+  // ЗППП: карточки перерисовываются — строка «ЗППП» появляется или уходит.
+  document.getElementById('hud-sti-mode')?.addEventListener('change', (e) => { settings.stiMode = ['basic', 'full'].includes(e.target.value) ? e.target.value : 'off'; основа.saveSettings(); основа.перерисоватьКарточкиЧата({ сохранитьВид: true }); });
+  document.getElementById('hud-sti-chance')?.addEventListener('change', (e) => { settings.stiChance = ['rare', 'often'].includes(e.target.value) ? e.target.value : 'real'; основа.saveSettings(); });
   document.getElementById('hud-babies-open')?.addEventListener('change', (e) => { settings.babiesOpen = ['births', 'always'].includes(e.target.value) ? e.target.value : 'auto'; основа.saveSettings(); });
   document.getElementById('hud-baby-facts')?.addEventListener('change', (e) => { settings.babyFactsToModel = e.target.value === 'off' ? 'off' : 'hidden'; основа.saveSettings(); });
   document.getElementById('hud-memory-max-height').addEventListener('change', (e) => { let v=parseInt(e.target.value,10); if(isNaN(v) || v<=0) v=0; else v=Math.max(200,Math.min(1500,v)); settings.memoryMaxHeight=v; e.target.value=v; основа.saveSettings(); основа.applyThemeColors(); });
@@ -1608,7 +1617,7 @@ export function addSettingsUI() {
   [['hud-music-enable', 'enableMusic'], ['hud-music-auto', 'musicAuto'], ['hud-music-verify', 'musicVerify'], ['hud-music-line', 'musicSceneLine'], ['hud-music-player', 'musicPlayer']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.30').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
+      import('./render/music.js?v=23.90.31').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
     });
   });
   document.getElementById('hud-music-profile').addEventListener('change', (e) => { settings.musicProfileId = e.target.value || ''; основа.saveSettings(); });
@@ -1643,20 +1652,20 @@ export function addSettingsUI() {
     ['hud-music-free-fonau', 'musicFreeFonau'], ['hud-music-free-audius', 'musicFreeAudius'], ['hud-music-free-incompetech', 'musicFreeIncompetech'], ['hud-music-free-commons', 'musicFreeCommons']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.30').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
+      import('./render/music.js?v=23.90.31').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
     });
   });
   [['hud-music-liked-clear', 'musicLiked'], ['hud-music-banned-clear', 'musicBanned']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('click', async () => {
       if ((settings[ключ] || []).length && !await уверены({ текст: ключ === 'musicLiked' ? 'Весь список понравившихся треков очистится.' : 'Весь список запрещённых треков очистится.', кнопка: 'Очистить' })) return;
       settings[ключ] = []; основа.saveSettings(); вкусМузыки();
-      import('./render/music.js?v=23.90.30').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      import('./render/music.js?v=23.90.31').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
   [['hud-music-medieval', 'musicMedieval'], ['hud-music-style', 'musicStyle'], ['hud-music-source', 'musicSource']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.value; основа.saveSettings();
-      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.30').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.31').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
 
@@ -1826,4 +1835,16 @@ export function populateRegenProfileSelect() {
     opt.textContent = '(Connection Manager не найден или профилей нет)';
     select.appendChild(opt); // раньше опция создавалась, но не добавлялась в select — была мёртвым кодом
   }
+}
+
+// ЗППП (render/sti.js) в «Близости»: уровень и частота. Отдельной функцией,
+// чтобы раздел «Близость» в разметке оставался коротким.
+function пунктыЗППП() {
+  const режим = settings.stiMode === 'basic' || settings.stiMode === 'full' ? settings.stiMode : 'off';
+  const частота = settings.stiChance === 'rare' || settings.stiChance === 'often' ? settings.stiChance : 'real';
+  const вариант = (знач, текст, выбрано) => `<option value="${знач}"${знач === выбрано ? ' selected' : ''}>${текст}</option>`;
+  return `<label class="hud-set-check" title="Заразиться можно от близости без презерватива. Решает скрытый кубик HUD, модель узнаёт итог, когда приходят признаки или когда вы сдали анализ в карточке. «Средний» — новая пара рискует один раз, а уже известная болезнь (её нашёл анализ или пошли признаки) передаётся партнёру с каждой близостью. «Полный» — у каждого скрытый статус носителя, инфекция идёт дальше по цепочке, анализ показывает, кто от кого, есть хронические болезни и осложнения без лечения"><span>🦠 ЗППП</span>
+            <select id="hud-sti-mode" class="hud-theme-select-input">${вариант('off', 'Выключено', режим)}${вариант('basic', 'Средний: новый партнёр и известные болезни', режим)}${вариант('full', 'Полный: носители, цепочка, хронические', режим)}</select></label>
+          <label class="hud-set-check" title="Как часто инфекция встречается: у новой пары («Средний») или среди людей («Полный»)"><span>🎲 Как часто ЗППП</span>
+            <select id="hud-sti-chance" class="hud-theme-select-input">${вариант('rare', 'Редко', частота)}${вариант('real', 'Как в жизни', частота)}${вариант('often', 'Часто', частота)}</select></label>`;
 }

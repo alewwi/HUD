@@ -11,27 +11,27 @@
 // упрощённый парсер здесь был бы третьим по счёту и разошёлся бы с ними на
 // первой же правке схемы.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.30';
-import { ручнойПол, полДляМодели } from './manual-gender.js?v=23.90.30';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.30';
-import { normalizeJSONData } from './schema.js?v=23.90.30';
-import { parseRelationList, задатьРодныхТёзок } from './render/relations-graph.js?v=23.90.30';
-import { сборщикКривых, ключКривых } from './trust-curves.js?v=23.90.30';
-import { времяХода, картаВремени, подписьПрошлого, датаХода, ПОРОГ_ПРОШЛОГО } from './story-time.js?v=23.90.30';
-import { nameLettersOnly, namePhoneticLatin, namesLikelySame } from './names.js?v=23.90.30';
-import { hudFilled, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.30';
-import { createDashboard, времяОтправки } from './chat-stats.js?v=23.90.30';
-import { settings } from './settings.js?v=23.90.30';
-import { статусРужья } from './codes.js?v=23.90.30';
-import { readEntry, writeEntry, clearAll, usage } from './store.js?v=23.90.30';
-import { историяБеременностей } from './render/conception.js?v=23.90.30';
-import { выжимкаHUD, ключСообщения, датаИзТегов } from './chronicle.js?v=23.90.30';
-import { летописьЧата, летописьЕсли, дописатьВЛетопись } from './chronicle-store.js?v=23.90.30';
-import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.30';
-import { создатьКарты } from './history-maps.js?v=23.90.30';
-import { разобратьФракцию } from './render/factions.js?v=23.90.30';
-import { подЗамками } from './render/faction-locks.js?v=23.90.30';
-import { людиHUD, безЛюдей, этоЧеловек } from './faction-groups.js?v=23.90.30';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.31';
+import { ручнойПол, полДляМодели } from './manual-gender.js?v=23.90.31';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.31';
+import { normalizeJSONData } from './schema.js?v=23.90.31';
+import { parseRelationList, задатьРодныхТёзок } from './render/relations-graph.js?v=23.90.31';
+import { сборщикКривых, ключКривых } from './trust-curves.js?v=23.90.31';
+import { времяХода, картаВремени, подписьПрошлого, датаХода, ПОРОГ_ПРОШЛОГО } from './story-time.js?v=23.90.31';
+import { nameLettersOnly, namePhoneticLatin, namesLikelySame } from './names.js?v=23.90.31';
+import { hudFilled, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.31';
+import { createDashboard, времяОтправки } from './chat-stats.js?v=23.90.31';
+import { settings } from './settings.js?v=23.90.31';
+import { статусРужья } from './codes.js?v=23.90.31';
+import { readEntry, writeEntry, clearAll, usage } from './store.js?v=23.90.31';
+import { историяБеременностей } from './render/conception.js?v=23.90.31';
+import { выжимкаHUD, ключСообщения, датаИзТегов } from './chronicle.js?v=23.90.31';
+import { летописьЧата, летописьЕсли, дописатьВЛетопись } from './chronicle-store.js?v=23.90.31';
+import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.31';
+import { создатьКарты } from './history-maps.js?v=23.90.31';
+import { разобратьФракцию } from './render/factions.js?v=23.90.31';
+import { подЗамками } from './render/faction-locks.js?v=23.90.31';
+import { людиHUD, безЛюдей, этоЧеловек } from './faction-groups.js?v=23.90.31';
 
 // --- Мелкие помощники --------------------------------------------------------
 
@@ -137,13 +137,13 @@ const чистоеИмя = (имя) => имяБезПриставки(текст
 // Извлечение блока [HUD] из текста сообщения. Тот же набор написаний, что и в
 // index.js: модель иногда шлёт < > вместо скобок, а ST успевает заэкранировать.
 // Поиск блока — общий, в hud-block.js. Экспорт оставлен: его берут отсюда.
-import { extractHudBlock } from './hud-block.js?v=23.90.30';
-import { единыеИмена, нормаИмени } from './archive-names.js?v=23.90.30';
-import { родствоИз } from './render/family-tree.js?v=23.90.30';
-import { видПогоды } from './render/summary-card.js?v=23.90.30';
+import { extractHudBlock } from './hud-block.js?v=23.90.31';
+import { единыеИмена, нормаИмени } from './archive-names.js?v=23.90.31';
+import { родствоИз } from './render/family-tree.js?v=23.90.31';
+import { видПогоды } from './render/summary-card.js?v=23.90.31';
 const ВИДЫ_ПОГОДЫ = { 'weather-storm': 'гроза', 'weather-hail': 'град', 'weather-snow': 'снег', 'weather-rain': 'дождь', 'weather-fog': 'туман', 'weather-wind': 'ветер', 'weather-cloudy': 'облачно', 'weather-clear': 'ясно' };
 const ЯСНО = /ясн|солн|безоблач|чист\S* неб|clear|sunny|cloudless/i;
-import { развернутьHUD, подгрузитьЧат } from './offload.js?v=23.90.30';
+import { развернутьHUD, подгрузитьЧат } from './offload.js?v=23.90.31';
 export { extractHudBlock };
 
 // Массив сообщений текущего чата.
@@ -187,6 +187,8 @@ function собратьСекреты(накоп, data, at) {
   const secrets = (data.memory && Array.isArray(data.memory.secrets)) ? data.memory.secrets : [];
   const занятые = new Set();
   for (const s of secrets) {
+    // «nc» вместо текста — неразвёрнутый старый ход (летопись хранит разобранное как было).
+    if (!s || /^\s*(?:nc|n\/c|no change|unchanged)\s*\.?\s*$/i.test(String(s.fact ?? ''))) continue;
     const key = ключФакта(s.fact);
     if (!key) continue;
     const основы = основыСлов(s.fact);
@@ -218,7 +220,7 @@ function собратьСекреты(накоп, data, at) {
     for (const k of (Array.isArray(s.knows) ? s.knows : [])) {
       const имя = чистоеИмя(k && k.name);
       const kk = ключИмени(имя);
-      if (!kk) continue;
+      if (!kk || /^(?:nc|n\/c|no change|unchanged)\.?$/i.test(String(имя).trim())) continue;
       const откуда = текст(k && k.source);
       const был = item._знали.get(kk);
       if (!был) {
@@ -229,7 +231,7 @@ function собратьСекреты(накоп, data, at) {
     }
     // «Не знают» — состояние на последний ход, а не история: список тает по
     // мере того, как секрет расходится.
-    item.unaware = (Array.isArray(s.hidden) ? s.hidden : []).map(чистоеИмя).filter(Boolean);
+    item.unaware = (Array.isArray(s.hidden) ? s.hidden : []).map(чистоеИмя).filter(n => n && !/^(?:nc|n\/c|no change|unchanged)\.?$/i.test(n));
   }
 }
 

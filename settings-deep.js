@@ -10,17 +10,17 @@
 // Дерево глубокой настройки большое (две с половиной сотни галочек), поэтому
 // собирается при первом раскрытии, а не вместе со всеми настройками.
 
-import { settings } from './settings.js?v=23.90.30';
-import { escapeHtml, mapKey } from './utils.js?v=23.90.30';
-import { т, английский } from './i18n.js?v=23.90.30';
-import { уверены } from './confirm-erase.js?v=23.90.30';
-import { КАТАЛОГ, списокВыключенного, каталогДляНастроек, ЧИСЛА_ХОДА, сколькоЗаХод } from './deep-fields.js?v=23.90.30';
-import { КАТАЛОГ_СЖАТИЯ, ПУТИ_СЖАТИЯ, лимитПоля, подписьЛимита, очиститьЛимиты, МАКС_СЛОВ, МАКС_ПУНКТОВ } from './compact-fields.js?v=23.90.30';
-import { КАТАЛОГ_СВОДКИ, ОСНОВА_СВОДКИ, ПУТИ_СВОДКИ, выборСводки, выборСвой, имяПункта, пунктВыключен } from './summary-fields.js?v=23.90.30';
-import { hudБлоки } from './hud-block.js?v=23.90.30';
-import { карточкаСводки } from './render/summary-card.js?v=23.90.30';
-import { оценкаТокенов } from './token-budget.js?v=23.90.30';
-import { ВИДЫ_СТАТОВ, ЧЬИ_СТАТЫ, ВКЛАДКИ_ИСТОРИИ, ШАБЛОН_СВОИХ, ЗНАКИ_СТАТОВ, ЦВЕТА_СТАТОВ, СВОЙ_ЦВЕТ, цветСтата } from './custom-stats.js?v=23.90.30';
+import { settings } from './settings.js?v=23.90.31';
+import { escapeHtml, mapKey } from './utils.js?v=23.90.31';
+import { т, английский } from './i18n.js?v=23.90.31';
+import { уверены } from './confirm-erase.js?v=23.90.31';
+import { КАТАЛОГ, списокВыключенного, каталогДляНастроек, ЧИСЛА_ХОДА, сколькоЗаХод } from './deep-fields.js?v=23.90.31';
+import { КАТАЛОГ_СЖАТИЯ, ПУТИ_СЖАТИЯ, лимитПоля, подписьЛимита, очиститьЛимиты, МАКС_СЛОВ, МАКС_ПУНКТОВ } from './compact-fields.js?v=23.90.31';
+import { КАТАЛОГ_СВОДКИ, ОСНОВА_СВОДКИ, ПУТИ_СВОДКИ, выборСводки, выборСвой, имяПункта, пунктВыключен } from './summary-fields.js?v=23.90.31';
+import { hudБлоки } from './hud-block.js?v=23.90.31';
+import { карточкаСводки } from './render/summary-card.js?v=23.90.31';
+import { оценкаТокенов } from './token-budget.js?v=23.90.31';
+import { ВИДЫ_СТАТОВ, ЧЬИ_СТАТЫ, ВКЛАДКИ_ИСТОРИИ, ШАБЛОН_СВОИХ, ЗНАКИ_СТАТОВ, ЦВЕТА_СТАТОВ, СВОЙ_ЦВЕТ, цветСтата } from './custom-stats.js?v=23.90.31';
 
 // --- Глубокая настройка -------------------------------------------------------
 
@@ -54,7 +54,10 @@ function деревоГлубокой() {
       // Одна группа в разделе — без лишнего уровня.
       return р.группы.length > 1 ? `<details class="hud-set-group hud-set-sub hud-fine-grp"><summary>${escapeHtml(г.имя)}</summary><div class="hud-set-body">${поля}</div></details>` : поля;
     }).join('');
-    return `<details class="hud-set-group hud-set-sub hud-fine-sec" data-sec="${[...new Set(р.группы.map(г => г.код || р.код))].join(' ')}"><summary>${escapeHtml(р.имя)} <span class="hud-fine-count"></span></summary><div class="hud-set-body">${группы}</div></details>`;
+    // data-paths — поля раздела: у «Заметок модели» и «Живых деталей» один код
+    // nt, и счётчик выключенного по коду был бы у них общим.
+    const пути = р.группы.flatMap(г => г.поля.map(([к]) => (г.код || р.код) + '.' + к)).join(' ');
+    return `<details class="hud-set-group hud-set-sub hud-fine-sec" data-sec="${[...new Set(р.группы.map(г => г.код || р.код))].join(' ')}" data-paths="${пути}"><summary>${escapeHtml(р.имя)} <span class="hud-fine-count"></span></summary><div class="hud-set-body">${группы}</div></details>`;
   }).join('');
 }
 
@@ -72,8 +75,9 @@ function счётчики(корень) {
   const общий = корень.querySelector(':scope > summary .hud-fine-count');
   if (общий) общий.textContent = выклСколько(выкл.length);
   корень.querySelectorAll('.hud-fine-sec').forEach(р => {
+    const пути = (р.dataset.paths || '').split(' ').filter(Boolean);
     const коды = р.dataset.sec.split(' ');
-    const n = выкл.filter(п => коды.includes(п.split('.')[0])).length;
+    const n = пути.length ? выкл.filter(п => пути.some(x => п === x || п.startsWith(x + '.'))).length : выкл.filter(п => коды.includes(п.split('.')[0])).length;
     const м = р.querySelector(':scope > summary .hud-fine-count');
     if (м) м.textContent = выклСколько(n);
   });

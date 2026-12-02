@@ -21,11 +21,11 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.30';
-import { escapeHtml } from './utils.js?v=23.90.30';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.30';
-import { т } from './i18n.js?v=23.90.30';
-import { выборСводки } from './summary-fields.js?v=23.90.30';
+import { settings, defaultSettings } from './settings.js?v=23.90.31';
+import { escapeHtml } from './utils.js?v=23.90.31';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.31';
+import { т } from './i18n.js?v=23.90.31';
+import { выборСводки } from './summary-fields.js?v=23.90.31';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -45,7 +45,7 @@ export const РАЗМЕР_HUD = [
   ['castMode', 'hud-cast-mode', 'main', 'all', 'all'], ['enableUserBlock', 'hud-enable-user', true, true, true], ['userAllFields', 'hud-user-all-fields', false, false, true],
   ['enablePerception', 'hud-enable-perception', false, true, true], ['enableCompanions', 'hud-enable-companions', false, true, true],
   ['trustLocks', 'hud-trust-locks', false, true, true], ['trustPace', 'hud-trust-pace', false, true, true], ['trustColdStart', 'hud-trust-cold', false, false, true],
-  ['trustFlow', 'hud-trust-flow', false, true, true], ['enableScars', 'hud-enable-scars', false, true, true],
+  ['trustFlow', 'hud-trust-flow', false, true, true], ['enableScars', 'hud-enable-scars', false, true, true], ['scarHeal', 'hud-scar-heal', false, false, true],
   ['noticeDice', 'hud-notice-dice', false, true, true], ['noticeDiceUser', 'hud-notice-dice-user', false, false, true],
   // Тело и здоровье
   ['enableBodyCues', 'hud-enable-cues', false, true, true], ['bodyCuesPlayer', 'hud-cues-player', false, true, true],
@@ -282,7 +282,7 @@ export const ЗАВИСИМЫЕ = [
   ['hud-away-fill', 'hud-away-short', 0], ['hud-knowledge-line', 'hud-enable-memory', 1],
   ['hud-enable-fairs', 'hud-med-almanac', 0], ['hud-med-fast-note', 'hud-med-almanac', 1], ['hud-place-lore-note', 'hud-place-lore', 1],
   ['hud-med-faith-personal', 'hud-med-faith', 1], ['hud-med-oaths', 'hud-promises', 0],
-  ['hud-cues-player', 'hud-enable-cues', 1], ['hud-notice-dice-user', 'hud-notice-dice', 1], ['hud-first-pain', 'hud-first-time', 1],
+  ['hud-cues-player', 'hud-enable-cues', 1], ['hud-notice-dice-user', 'hud-notice-dice', 1], ['hud-scar-heal', 'hud-enable-scars', 1], ['hud-first-pain', 'hud-first-time', 1],
   ['hud-med-humours', 'hud-enable-illness', 0], ['hud-med-wounds', 'hud-enable-illness', 0], ['hud-powers-backlash', 'hud-enable-illness', 0],
   ['hud-powers-mana', 'hud-enable-bodystate', 0], ['hud-med-mounts', 'hud-enable-companions', 0],
   ['hud-date-prep', 'hud-enable-invites', 0],

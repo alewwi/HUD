@@ -17,20 +17,20 @@
 // версии HUD, и сохраняется в файле чата. Запрос идёт с флагом
 // window.__tavernOSHudSkipInject: инструкция HUD в него не попадает.
 
-import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.30';
-import { settings } from '../settings.js?v=23.90.30';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.30';
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.30';
-import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.30';
-import { hudHasCombat } from './combat.js?v=23.90.30';
-import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.30';
-import { английский } from '../i18n.js?v=23.90.30';
-import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.30';
-import { ключСообщения } from '../chronicle.js?v=23.90.30';
+import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.31';
+import { settings } from '../settings.js?v=23.90.31';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.31';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.31';
+import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.31';
+import { hudHasCombat } from './combat.js?v=23.90.31';
+import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.31';
+import { английский } from '../i18n.js?v=23.90.31';
+import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.31';
+import { ключСообщения } from '../chronicle.js?v=23.90.31';
 import { норм, нормНазв, ключТрека, вСписке, переключить, безЗапрещённых, строкиВкуса, языкПесен, правилоЯзыка, мемныйРежим, правилоМемов,
-  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.30';
-import { станцииСцены } from './music-radio.js?v=23.90.30';
-import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.30';
+  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.31';
+import { станцииСцены } from './music-radio.js?v=23.90.31';
+import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.31';
 
 export { музыкаХода, норм, нормНазв };
 
@@ -693,7 +693,7 @@ async function собратьКонтекстМузыки(ctx, chat, индек�
   let карточка = null, персона = '';
   if (нуженПомощник) {
     try {
-      const A = await import('./assistant.js?v=23.90.30');
+      const A = await import('./assistant.js?v=23.90.31');
       if (settings.musicIncludeCard === true) карточка = A.карточкаПерсонажа(ctx);
       if (settings.musicIncludePersona === true) персона = A.персонаИгрока(ctx);
     } catch (e) { console.warn('[TavernOS HUD] музыка: карточка и персона', e); }
@@ -1251,13 +1251,19 @@ export function полосаМузыки(индекс, { chat = null, откры
 export function обновитьПолосу(индекс) {
   const ctx = контекст();
   const chat = ctx && Array.isArray(ctx.chat) ? ctx.chat : [];
+  // Экран «Музыки» в телефоне — если вкладку уже собрали: в ленте, боковой
+  // панели и плавающем телефоне (.hud-side-mes — копии хода вне ленты).
+  document.querySelectorAll(`:is(#chat .mes, .hud-side-mes)[mesid="${Number(индекс)}"] .hud-mphone`).forEach(эк => { эк.outerHTML = приложениеМузыки(индекс, эк.dataset.owner || '', { chat }); });
   const mes = document.querySelector(`#chat .mes[mesid="${Number(индекс)}"]`);
   const карточка = mes && mes.querySelector('.hud-os-card');
   if (!карточка) return;
-  // Экран «Музыки» в телефоне — если вкладку уже собрали.
-  mes.querySelectorAll('.hud-mphone').forEach(эк => { эк.outerHTML = приложениеМузыки(индекс, эк.dataset.owner || '', { chat }); });
   const старая = карточка.querySelector('.hud-music');
   const html = полосаМузыки(индекс, { chat, открыта: !!(старая && старая.classList.contains('is-open')) });
+  // Та же полоса в копиях хода (плавающий телефон, боковая панель) — своя раскрытость.
+  document.querySelectorAll(`.hud-side-mes[mesid="${Number(индекс)}"] .hud-music`).forEach(п => {
+    const своя = html && полосаМузыки(индекс, { chat, открыта: п.classList.contains('is-open') });
+    if (своя) п.outerHTML = своя; else п.remove();
+  });
   if (старая) { if (html) старая.outerHTML = html; else старая.remove(); if (игра.mesid === Number(индекс)) обновитьЗначок(); return; }
   if (!html) return;
   const якорь = карточка.querySelector('.hud-tabs-header');
@@ -1602,7 +1608,8 @@ function отметитьИгру() {
   const класс = классИгры(игра.mesid, этоТелефон(игра.g)).trim();
   const где = этоТелефон(игра.g) ? '.hud-mphone' : '.hud-music';
   const длина = Math.round(игра.длина || 30) + 's';
-  document.querySelectorAll(`#chat .mes[mesid="${игра.mesid}"] ${где}`).forEach(эл => {
+  // И копии хода вне ленты: боковая панель и плавающий телефон (.hud-side-mes).
+  document.querySelectorAll(`:is(#chat .mes, .hud-side-mes)[mesid="${игра.mesid}"] ${где}`).forEach(эл => {
     // Класс бывает и из двух слов: «is-live is-loading» у радио.
     for (const к of класс.split(' ').filter(Boolean)) эл.classList.add(к);
     if (эл.style.getPropertyValue('--mu-dur') !== длина) эл.style.setProperty('--mu-dur', длина);
@@ -1645,15 +1652,25 @@ function перемотатьНа(сек, { скоро = false } = {}) {
 function перемотать(полоса, доля, опции) {
   return своюПолосуИграет(полоса) ? перемотатьНа(доля * длинаТрека(), опции) : false;
 }
+// Полоса плавающего значка (data-mf="seek") ведёт то, что играет сейчас, где бы
+// ни была карточка; полосы карточки и телефона — только свой трек.
+const ПОЛОСЫ = '[data-mu="seek"], [data-mf="seek"]';
+const полосаЗначка = (эл) => !!(эл && эл.dataset && эл.dataset.mf === 'seek');
+function можноПеремотать(эл) {
+  if (!эл) return false;
+  if (полосаЗначка(эл)) return !!(игра.audio && игра.g !== 'r' && длинаТрека() > 0);
+  return своюПолосуИграет(эл.closest('.hud-music, .hud-mphone'));
+}
 if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
   // Протяжка пальцем или мышью: место ставится сразу, полоса едет за пальцем.
   document.addEventListener('pointerdown', (e) => {
-    const эл = e.target && e.target.closest && e.target.closest('[data-mu="seek"]');
-    const полоса = эл && эл.closest('.hud-music, .hud-mphone');
-    if (!своюПолосуИграет(полоса)) return;
+    const эл = e.target && e.target.closest && e.target.closest(ПОЛОСЫ);
+    if (!можноПеремотать(эл)) return;
     e.preventDefault();
-    перемотать(полоса, доляПолосы(эл, e.clientX));
-    const ход = (ev) => перемотать(полоса, доляПолосы(эл, ev.clientX), { скоро: true });
+    const наЗначке = полосаЗначка(эл);
+    const на = (x, опции) => { if (можноПеремотать(эл)) перемотатьНа(доляПолосы(эл, x) * длинаТрека(), опции); if (наЗначке) раскрытьЗначок(true); };
+    на(e.clientX);
+    const ход = (ev) => на(ev.clientX, { скоро: true });
     const конец = () => { document.removeEventListener('pointermove', ход); document.removeEventListener('pointerup', конец); document.removeEventListener('pointercancel', конец); };
     document.addEventListener('pointermove', ход);
     document.addEventListener('pointerup', конец);
@@ -1661,12 +1678,16 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    const эл = e.target && e.target.closest && e.target.closest('[data-mu="seek"]');
-    const полоса = эл && эл.closest('.hud-music, .hud-mphone');
-    if (!своюПолосуИграет(полоса)) return;
+    const эл = e.target && e.target.closest && e.target.closest(ПОЛОСЫ);
+    if (!эл) return;
+    // Стрелка на полосе — всегда её, даже когда играет другое: иначе Таверна
+    // (keydown на document) примет её за свайп, а на последнем сообщении — за
+    // новую генерацию. Поэтому и слушаем на погружении: до её обработчика.
     e.preventDefault(); e.stopPropagation();
+    if (!можноПеремотать(эл)) return;
     перемотатьНа((Number(игра.audio.currentTime) || 0) + (e.key === 'ArrowRight' ? 5 : -5));
-  });
+    if (полосаЗначка(эл)) раскрытьЗначок(true);
+  }, true);
 }
 
 // Экран блокировки и гарнитура телефона: название, обложка, «дальше».
@@ -1832,11 +1853,11 @@ function сохранитьМетаданные(ctx) {
   } catch (e) { console.warn('[TavernOS HUD] музыка: библиотека не сохранилась', e); }
 }
 
-/** Перерисовать экраны «Музыки» в ленте (у одного владельца или у всех). */
+/** Перерисовать экраны «Музыки» в ленте, боковой панели и плавающем телефоне (у одного владельца или у всех). */
 export function обновитьТелефоны(владелец = null) {
   const ctx = контекст();
   const chat = ctx && Array.isArray(ctx.chat) ? ctx.chat : [];
-  document.querySelectorAll('#chat .hud-mphone').forEach(эк => {
+  document.querySelectorAll(':is(#chat, .hud-side-mes) .hud-mphone').forEach(эк => {
     if (владелец && ключВладельца(эк.dataset.owner) !== владелец) return;
     эк.outerHTML = приложениеМузыки(эк.dataset.mesid, эк.dataset.owner || '', { chat });
   });
@@ -2160,7 +2181,9 @@ function создатьЗначок() {
     + `<div class="hud-mf-panel"><span class="hud-mf-tt"><b></b><em></em></span>`
     + `<button type="button" class="hud-mf-btn hud-mf-play" data-mf="play" aria-label="Пауза или продолжить">${ИГРА}</button>`
     + `<button type="button" class="hud-mf-btn" data-mf="go" aria-label="К карточке" title="К карточке">${ико('up')}</button>`
-    + `<button type="button" class="hud-mf-btn" data-mf="stop" aria-label="Остановить" title="Остановить">${ико('close')}</button></div>`;
+    + `<button type="button" class="hud-mf-btn" data-mf="stop" aria-label="Остановить" title="Остановить">${ико('close')}</button>`
+    // Полоса хода с перемоткой — как у полосы в карточке (протяжка, стрелки по 5 с).
+    + `<i class="hud-mf-prog" role="slider" tabindex="0" aria-label="Перемотка" title="Перемотать" data-mf="seek"><b></b></i></div>`;
   значок.addEventListener('click', (e) => {
     const б = e.target.closest && e.target.closest('[data-mf]');
     if (!б) return;
@@ -2177,6 +2200,7 @@ function создатьЗначок() {
       if (эл) эл.scrollIntoView({ block: 'center', behavior: 'smooth' });
       раскрытьЗначок(false);
     } else if (д === 'stop') { раскрытьЗначок(false); остановитьИгру(); }
+    else if (д === 'seek') раскрытьЗначок(true);   // место ставит pointerdown; панель не сворачивается
   });
   document.body.appendChild(значок);
   return значок;
@@ -2186,6 +2210,18 @@ function показатьЗначок() {
   if (!значок) return;
   значок.hidden = !звукЕсть() || (видна && !!наблюдаем);
   if (значок.hidden) раскрытьЗначок(false);
+  else ходЗначка();
+}
+// Полоса хода значка: как в карточке — длина трека и место, откуда идти
+// (перемотка, пауза). Только у видимого значка: запись стиля будит
+// пересчёт стилей Таверны, а при протяжке полосы в карточке это каждый кадр.
+function ходЗначка() {
+  const эфир = игра.g === 'r';
+  значок.classList.toggle('is-live', эфир);
+  значок.classList.toggle('is-paused', !игра.играет && !игра.грузится);
+  const длина = Math.round(игра.длина || 30) + 's';
+  if (значок.style.getPropertyValue('--mu-dur') !== длина) значок.style.setProperty('--mu-dur', длина);
+  if (!эфир) { значок.style.setProperty('--mu-at', -(Number(игра.audio && игра.audio.currentTime) || 0).toFixed(2) + 's'); значок.classList.toggle('mu-re'); }
 }
 
 /** Значок под текущую игру: что играет, где карточка, виден ли. */

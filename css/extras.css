@@ -699,7 +699,10 @@
    Окно поверх страницы: предпросмотр изменяемой плашки, полосы тона,
    насыщенности и светлоты, HEX и образцы. На телефоне — снизу во всю ширину.
    ========================================================================= */
-.hud-cp { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(6, 5, 10, .45); }
+/* Размер — в единицах экрана, не inset: 0: на узком экране у Таверны body —
+   position: fixed, а <html> с transform и нулевой высотой становится опорой
+   fixed-блоков, и палитра уезжала за верхний край (как подложка графа связей). */
+.hud-cp { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; box-sizing: border-box; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(6, 5, 10, .45); }
 .hud-cp-panel { width: min(380px, 100%); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px;
   border-radius: 16px; color: #eceaf2; font: 14px/1.35 system-ui, -apple-system, 'Segoe UI', sans-serif;
   background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 10%, #16141c); border: 1px solid color-mix(in srgb, var(--hud-accent, #8c5ad2) 40%, transparent);

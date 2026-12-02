@@ -7,11 +7,11 @@
 // Правила видимости UI намеренно не трогаются: пустые NSFW-значения
 // остаются скрываемыми.
 
-import { settings } from './settings.js?v=23.90.30';
-import { mapKey } from './utils.js?v=23.90.30';
-import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.30';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.30';
-import { развернутьКоды, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.30';
+import { settings } from './settings.js?v=23.90.31';
+import { mapKey } from './utils.js?v=23.90.31';
+import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.31';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.31';
+import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.31';
 
 // Fixed schema defaults. This repairs omitted non-NSFW keys after generation.
 // UI visibility rules are intentionally left intact: empty NSFW values remain hideable.
@@ -100,6 +100,8 @@ function normalizeHUDSchema(parsed) {
   // коды промта. Так оно уходит и из старых сообщений, где модель его писала.
   убратьВыключенное(root, выключеноВОтвете(settings));
   развернутьКоды(root);
+  // Неразвёрнутое «nc» в памяти (старый ход) на экран не идёт: «Не знает: nc».
+  безNCвПамяти(root.memory);
   root.scene =fillMissingObjectFields(root.scene, HUD_SCENE_DEFAULTS);
   root.characters = Array.isArray(root.characters) ? root.characters.map(c => fillMissingObjectFields(c, HUD_CHARACTER_DEFAULTS)) : [];
   if (settings.enableUserBlock) root.user = fillMissingObjectFields(root.user, HUD_USER_DEFAULTS);

@@ -155,6 +155,8 @@ export const defaultSettings = {
   enableCompanions: true,
   enableIllness: true,
   enableScars: true,
+  // Под шрамом доверия — что нужно, чтобы зажило (модель пишет TrH). Это токены: выключено.
+  scarHeal: false,
   // Кто чего не знает (карточка, заметки хода), замки доверия, обещания, «Тем временем».
   knowledgeLine: true,
   // Антивсезнание (reply-knowledge.js): в ответе персонажа герои знают только
@@ -204,10 +206,20 @@ export const defaultSettings = {
   enablePregnancyExams: true,
   enableThreatDice: true,
   enablePregnancyLoss: true,
+  // ЗППП (render/sti.js): off — выключено, basic — «средний» (риск у новой
+  // пары), full — «полный» (носители, цепочка, хронические, осложнения).
+  // stiChance — как часто: rare, real или often.
+  stiMode: 'off',
+  stiChance: 'real',
   enableBodyCues: true,
   // Живые детали и «запущенное состояние» — и про игрока ({{user}}). Выключено —
   // только про персонажей: игрока ведёт сам игрок.
   bodyCuesPlayer: true,
+  // Частота живых деталей (turn-notes.js): rare / normal / often / custom.
+  // custom — свои числа cueRhythmCustom: после приметы ждать a, потом b
+  // ответов по очереди; одна и та же примета не чаще раза в pause ответов.
+  cueRhythm: 'normal',
+  cueRhythmCustom: { a: 3, b: 2, pause: 6 },
   // Живые детали близости (body-cues.js, группа cx): желание, оргазм, долгая
   // сцена, после — только когда часть про близость уходит модели.
   enableIntimacyCues: true,

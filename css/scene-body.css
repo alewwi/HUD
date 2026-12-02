@@ -174,6 +174,7 @@
   .hud-tempo.is-tease { animation-name: hud-tk-tease, hud-tsw, hud-tv-tease; animation-duration: var(--beat, 4.8s), calc(var(--beat1, 1s) * 2), var(--beat, 4.8s); animation-timing-function: cubic-bezier(.37, 0, .63, 1), ease-in-out, linear; }
   .hud-tempo.is-grind { animation-name: hud-tk-grind, hud-tsw-grind, hud-tv-grind; animation-duration: var(--beat, 1.5s), var(--beat, 1.5s), var(--beat, 1.5s); }
   .hud-tempo.is-build { animation-name: hud-tk-build, hud-tsw, hud-tv-build; animation-duration: var(--beat, 4s), calc(var(--beat1, 1s) * 2), var(--beat, 4s); }
+  .hud-tempo.is-ease { animation-name: hud-tk-ease, hud-tsw, hud-tv-ease; animation-duration: var(--beat, 4s), calc(var(--beat1, 1s) * 2), var(--beat, 4s); }
   .hud-tempo.is-long { animation-name: hud-tk-long, hud-tsw, hud-tv; animation-duration: var(--beat, 1.4s), calc(var(--beat1, 1s) * 2), var(--beat, 1.4s); }
 }
 /* Дразнит — внутрь не входит (render/xray.js: разрез → трение, строка
@@ -208,6 +209,9 @@
 @keyframes hud-tv-grind { 0%, 50%, 100% { --v: 0; animation-timing-function: cubic-bezier(.33, .66, .66, 1); } 25% { --v: -.3; animation-timing-function: cubic-bezier(.33, 0, .66, .33); } 75% { --v: .3; animation-timing-function: cubic-bezier(.33, 0, .66, .33); } }
 @keyframes hud-tk-build { 0% { --k: 1; } 20% { --k: .12; } 36% { --k: 1; } 50% { --k: .16; } 62% { --k: 1; } 71% { --k: .2; } 79% { --k: 1; } 86% { --k: .24; } 92% { --k: 1; } 96% { --k: .3; } 100% { --k: 1; } }
 @keyframes hud-tv-build { 0% { --v: -1; } 19% { --v: -1; } 21% { --v: 1; } 35% { --v: 1; } 37% { --v: -1; } 49% { --v: -1; } 51% { --v: 1; } 61% { --v: 1; } 63% { --v: -1; } 70% { --v: -1; } 72% { --v: 1; } 78% { --v: 1; } 80% { --v: -1; } 85% { --v: -1; } 87% { --v: 1; } 91% { --v: 1; } 93% { --v: -1; } 95.5% { --v: -1; } 96.5% { --v: 1; } 100% { --v: 1; } }
+/* Замедляется — зеркало «нарастает»: толчки всё реже и длиннее, глубже к концу. */
+@keyframes hud-tk-ease { 0% { --k: 1; } 4% { --k: .3; } 8% { --k: 1; } 14% { --k: .24; } 21% { --k: 1; } 29% { --k: .2; } 38% { --k: 1; } 50% { --k: .16; } 64% { --k: 1; } 80% { --k: .12; } 100% { --k: 1; } }
+@keyframes hud-tv-ease { 0% { --v: -1; } 3.5% { --v: -1; } 4.5% { --v: 1; } 7.5% { --v: 1; } 8.5% { --v: -1; } 13.5% { --v: -1; } 14.5% { --v: 1; } 20.5% { --v: 1; } 21.5% { --v: -1; } 28.5% { --v: -1; } 29.5% { --v: 1; } 37.5% { --v: 1; } 38.5% { --v: -1; } 49% { --v: -1; } 51% { --v: 1; } 63% { --v: 1; } 65% { --v: -1; } 79% { --v: -1; } 81% { --v: 1; } 100% { --v: 1; } }
 @keyframes hud-tk-long { 0% { --k: 1; animation-timing-function: cubic-bezier(.6, 0, .35, 1); } 60% { --k: .02; animation-timing-function: cubic-bezier(.5, 0, .85, .5); } 100% { --k: 1; } }
 
 /* Трётся у входа (узор rub): головка снаружи и ходит по губам вверх к клитору

@@ -1141,20 +1141,24 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 /* --- Движение по требованию: в покое всё стоит (готовый рисунок); на компьютере
    оживляет только наведение мышью (щелчок ничего не переключает), на телефоне —
    касание, следующее касание замораживает на том же кадре (render/phone-extra.js,
-   fx-run; fx-stop больше не ставится, :not(.fx-stop) ниже — для старых карточек). Единицы: небо, карточки, группы, плитки, снимки. */
-:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list),
-:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *, :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *::before, :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *::after,
-:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list)::before,
-:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list)::after { animation-play-state: paused !important; }
-:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run,
-:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run *, :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run *::before, :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run *::after,
-:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run::before,
-:is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run::after { animation-play-state: running !important; }
+   fx-run; fx-stop больше не ставится, :not(.fx-stop) ниже — для старых карточек). Единицы: небо, карточки, группы, плитки, снимки. 
+   Слева .hud-phone-emulator: с одним «*» справа правило проверялось у каждого
+   элемента страницы (сотни тысяч проверок на пересчёт стилей); с классом
+   корпуса браузер сразу отбрасывает всё вне телефона. Блоки — только в нём.
+   */
+.hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list),
+.hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *::before, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list) *::after,
+.hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list)::before,
+.hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list)::after { animation-play-state: paused !important; }
+.hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run,
+.hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run *, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run *::before, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run *::after,
+.hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run::before,
+.hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list).fx-run::after { animation-play-state: running !important; }
 @media (hover: hover) and (pointer: fine) {
-  :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop),
-  :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *, :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *::before, :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *::after,
-  :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop)::before,
-  :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop)::after { animation-play-state: running !important; }
+  .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop),
+  .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *::before, .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop) *::after,
+  .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop)::before,
+  .hud-phone-emulator :is(.hud-pwx-hero, .hud-pwx-card, .hud-pwx-tile, .hud-phl-card, .hud-pcl-group, .hud-pcl-seg, .hud-pgl-item, .hud-pnt-list):hover:not(.fx-stop)::after { animation-play-state: running !important; }
 }
 
 /* ======================= Сообщения: список и шапка ======================= */

@@ -906,6 +906,7 @@
   .hud-xray-row.has-beat.is-tease { animation-name: hud-tk-tease, hud-tsw; animation-timing-function: cubic-bezier(.37, 0, .63, 1), ease-in-out; }
   .hud-xray-row.has-beat.is-grind { animation-name: hud-tk-grind, hud-tsw-grind; animation-duration: var(--beat, 1.5s), var(--beat, 1.5s); }
   .hud-xray-row.has-beat.is-build { animation-name: hud-tk-build, hud-tsw; }
+  .hud-xray-row.has-beat.is-ease { animation-name: hud-tk-ease, hud-tsw; }
   .hud-xray-row.has-beat.is-long { animation-name: hud-tk-long, hud-tsw; }
   /* Ход по губам (--ry) — тоже у строки: без него своё трение стояло на месте. */
   .hud-xray-row.has-beat.is-rub { animation-name: hud-tk-rub, hud-tsw, hud-ry; animation-duration: var(--beat, 2.4s), calc(var(--beat1, 1.6s) * 2), var(--beat, 2.4s); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }

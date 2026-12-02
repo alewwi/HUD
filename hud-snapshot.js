@@ -12,38 +12,39 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.90.30';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.30';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.30';
+import { settings } from './settings.js?v=23.90.31';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.31';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.31';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.90.30';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.30';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.30';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.30';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.90.30';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.30';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.30';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.30';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.30';
-import { доверияБезПричин } from './turn-notes.js?v=23.90.30';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.30';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.90.30';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.30';
+import { тМодели as т } from './i18n.js?v=23.90.31';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.31';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.31';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.31';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.90.31';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.31';
+import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.31';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.31';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.31';
+import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.31';
+import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.31';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.31';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.90.31';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.31';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.90.30';
-import { составСнимка } from './cast.js?v=23.90.30';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.90.30';
-import { желаниеВТексте } from './body-cues.js?v=23.90.30';
+import { применитьРучнойПол } from './manual-gender.js?v=23.90.31';
+import { составСнимка } from './cast.js?v=23.90.31';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.90.31';
+import { желаниеВТексте } from './body-cues.js?v=23.90.31';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 // Коды полей в том виде, в каком их просит промт.
 const ПОЛЯ_СЦЕНЫ = ['T', 'Wt', 'Dt', 'At', 'Md', 'Tw'];
 const ПОЛЯ_ПЕРСОНАЖА = ['N', 'sx', 'A', 'C', 'Ap', 'R', 'Mrg', 'Lgt', 'B', 'H', 'Ill', 'Prg', 'Pp', 'Mns', 'Ph', 'Bs', 'L', 'Th', 'K', 'Ex', 'D', 'I', 'G', 'S', 'Rl', 'Mm', 'Fl',
-  'Jl', 'Bt', 'St', 'Eo', 'X', 'SxL', 'SxC', 'SxR', 'Ln', 'Tr', 'TrP', 'Fr', 'SS', 'Pos', 'Rnd', 'Dur', 'Prt', 'Org', 'Vit', 'Snd', 'BM', 'W', 'Kn', 'Ft',
+  'Jl', 'Bt', 'St', 'Eo', 'X', 'SxL', 'SxC', 'SxR', 'Ln', 'Tr', 'TrP', 'TrH', 'Fr', 'SS', 'Pos', 'Rnd', 'Dur', 'Prt', 'Org', 'Vit', 'Snd', 'BM', 'W', 'Kn', 'Ft',
   'NG', 'NT', 'ND', 'Mrk', 'AC', 'SxV', 'Ab', 'Ef'];
 // Игрок ведёт те же поля, что и персонажи; вместо W — своя близость UW.
-const ПОЛЯ_ИГРОКА = [...ПОЛЯ_ПЕРСОНАЖА.filter(к => к !== 'N' && к !== 'W' && к !== 'TrP'), 'UW'];
+const ПОЛЯ_ИГРОКА = [...ПОЛЯ_ПЕРСОНАЖА.filter(к => к !== 'N' && к !== 'W' && к !== 'TrP' && к !== 'TrH'), 'UW'];
 
 // Поля близости. Вне сцены их нет ни в схеме, ни в снимке; устойчивые черты
 // (кинки, фетиши, последний секс) HUD на экране берёт из прошлых ходов.
@@ -337,6 +338,41 @@ export function собратьСнимок(текстБлока) {
   // Игрок — первым в каждом Tr: модель повторяет порядок снимка, и в новом
   // ходе строка доверия к игроку не уезжает вниз уже в самом ответе.
   if (имяИгрокаСнимка()) (Array.isArray(к.cs) ? к.cs : []).forEach(c => { if (объект(c) && c.Tr) c.Tr = игрокПервымВСтроке(c.Tr, имяИгрокаСнимка()); });
+  // «Чтобы зажило» (TrH): только о шрамах, которые ещё болят, и только с галкой.
+  // Модель на ход уронила запись о живом шраме — отдаём её же прежние слова из
+  // прошлых ходов (не старше раны), а не просим написать заново другими.
+  {
+    let чат = null, источник;
+    const прошлоеИсточника = (имя) => {
+      if (источник === undefined) {
+        источник = -1;
+        try { чат = window.SillyTavern?.getContext?.()?.chat; } catch (_) { чат = null; }
+        // Ход, из которого снимок: ищем его блок среди последних сообщений. Не
+        // нашли (правка, выгрузка) — прошлого не добавляем: лучше просьба, чем чужое.
+        if (Array.isArray(чат)) for (let j = чат.length - 1; j >= 0 && j >= чат.length - 8; j--) {
+          const м = чат[j];
+          if (м && !м.is_user && typeof м.mes === 'string' && extractHudBlock(м.mes) === текстБлока) { источник = j; break; }
+        }
+      }
+      return источник < 0 ? [] : заживлениеИзПрошлого(имя, источник, чат);
+    };
+    (Array.isArray(к.cs) ? к.cs : []).forEach(c => {
+      if (!объект(c)) return;
+      if (!заживлениеВкл()) { delete c.TrH; return; }
+      const имя = String(c.N || '');
+      const шрамы = шрамыЧеловека(имя, c.Tr);
+      const записи = разобратьЗаживление(заживлениеДляСнимка(c.TrH, шрамы));
+      const без = шрамы.filter(ш => !записи.some(е => namesLikelySame(е.кому, ш.кому)));
+      if (без.length) {
+        const прошлые = прошлоеИсточника(имя);
+        for (const ш of без) {
+          const е = прошлые.find(п => namesLikelySame(п.кому, ш.кому) && п.j >= (ш.с ?? 0));
+          if (е) записи.push({ кому: е.кому, текст: е.текст });
+        }
+      }
+      if (записи.length) c.TrH = записи.map(е => `${е.кому}: ${е.текст}`).join('; '); else delete c.TrH;
+    });
+  }
   if (выкл('enablePregnancy')) поПерсонажам(['Prg']);
   // Беременность, закрытая потерей: иначе модель перепишет Prg из снимка.
   const сценаМс = датаИзТекста(объект(к.sc) ? к.sc.Dt : '');
@@ -699,7 +735,7 @@ const НАЗВАНИЯ_ПОЛЕЙ = {
   N: 'name', A: 'age', C: 'clothing', Ap: 'appearance', R: 'role', B: 'body and mind', H: 'health', Ill: 'illnesses and injuries',
   Prg: 'pregnancy', Mns: 'cycle', Ph: 'physiology', L: 'location', Th: 'thought', K: 'key thoughts', Ex: 'expectation vs reality',
   D: 'hidden subtext', I: 'inventory', G: 'goals', S: 'schedule', Rl: 'relationships', Mm: 'memories', Fl: 'flags', Bt: 'bets', Jl: 'jealousy',
-  St: 'status', Eo: 'exposure', X: 'conflict', Ln: 'lines', Tr: 'trust', TrP: 'trust pace', Fr: 'fears', Mrk: 'body marks',
+  St: 'status', Eo: 'exposure', X: 'conflict', Ln: 'lines', Tr: 'trust', TrP: 'trust pace', TrH: 'what heals a trust wound', Fr: 'fears', Mrk: 'body marks',
   SxL: 'last encounter', SxC: 'sex count', SxR: 'sex regularity', SxV: 'sex review', SS: 'scene phase', Pos: 'position', Rnd: 'round',
   Dur: 'duration', Prt: 'protection', Org: 'orgasm readiness', Vit: 'vitals', Snd: 'sounds', BM: 'body map', W: 'intimate state',
   Kn: 'kinks', Ft: 'fetishes', NG: 'never', NT: 'turn-offs', ND: 'intimate detail', AC: 'aftercare', UW: 'intimate state',

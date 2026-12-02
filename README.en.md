@@ -665,7 +665,11 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.30**:
+The latest version is **23.90.31**:
+
+- 🦠 New "STIs" block with hidden rolls, tests and views for every era; an emergency pill taken "the next morning" lowers the conception chance; size and tightness in intimate scenes; "🌱 What it takes to heal" under trust scars.
+- Living details frequency Rarer / Normal / More often / Custom; a third fantasy magic kind — spells and innate powers together.
+- "🎨 Customization" no longer freezes SillyTavern after a view change (it took up to a minute on phones), style recalculation across SillyTavern is 15–20% faster; fixes for trust stages, pregnancy, "nc" from old turns and arrow keys on tabs.
 
 - The HUD and phone token limits have no upper limit; retrying with a doubled limit after a cut-off happens only with the new checkbox in Quick start, off by default.
 

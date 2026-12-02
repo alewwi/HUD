@@ -115,6 +115,30 @@ function поднятьИзПамяти(к) {
   }
 }
 
+// «nc», которое не развернулось (ход сохранён старой версией, а «память
+// обновлениями» тянет его из хода в ход), на экран не идёт: секрет с текстом
+// «nc» — не секрет, «nc» в «кто не знает» — не человек. Как hud-expand.js NC.
+// Только для показа (schema.js, после развернутьКоды): здесь, в самом
+// развернутьКоды, оно стёрло бы сокращения модели до hud-expand.js — через
+// свернутьКоды его зовёт и HUDвКодах, которым разворачивают новый ответ.
+const ЭТО_NC = /^\s*(?:nc|n\/c|no change|unchanged)\s*\.?\s*$/i;
+const ncЛи = (v) => typeof v === 'string' && ЭТО_NC.test(v);
+/** Память разобранного HUD (развёрнутые ключи) без неразвёрнутых «nc». */
+export function безNCвПамяти(п) {
+  if (!объект(п)) return;
+  if (Array.isArray(п.secrets)) {
+    п.secrets = п.secrets.filter(с => !(объект(с) ? ncЛи(String(с.fact ?? '')) : ncЛи(с)));
+    for (const с of п.secrets) {
+      if (!объект(с)) continue;
+      for (const [ключ, v] of Object.entries(с)) {
+        if (ncЛи(v)) delete с[ключ];
+        else if (Array.isArray(v)) с[ключ] = v.filter(x => !ncЛи(x) && !(объект(x) && ncЛи(String(x.name ?? x.n ?? ''))));
+      }
+    }
+  }
+  for (const к of ['important', 'guns', 'promises', 'timeline']) if (Array.isArray(п[к])) п[к] = п[к].filter(x => !ncЛи(x) && !(typeof x === 'string' && ncЛи(x.split('|')[0])));
+}
+
 export function развернутьКоды(к) {
   if (!объект(к)) return к;
   поднятьИзПамяти(к);

@@ -69,7 +69,8 @@ function нашлось(текст, rx) {
   const перед = String(текст).slice(Math.max(0, m.index - 12), m.index).toLowerCase();
   if (/(?:^|\s)(?:не|нет|без|no|not)\s*$/.test(перед)) return false;
   const после = String(текст).slice(m.index, m.index + 60).toLowerCase();
-  if (/(?:вылечен|излечен|прошл[аио]|cured)/.test(после)) return false;
+  // «sg: healed» — так модель отмечает вылеченное в «Болезнях и травмах».
+  if (/(?:вылечен|излечен|прошл[аио]|cured|healed)/.test(после)) return false;
   return true;
 }
 

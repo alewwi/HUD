@@ -5,24 +5,25 @@
 // грузится через import() при первом открытии окна (загрузитьКастомизацию):
 // при старте ни окно, ни пример HUD не нужны.
 
-import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.90.30';
-import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.30';
-import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.90.30';
-import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.90.30';
-import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.90.30';
-import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.90.30';
-import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.90.30';
-import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.90.30';
-import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.90.30';
-import { порядокГрупп } from './tabs-order.js?v=23.90.30';
-import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.90.30';
-import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.90.30';
-import { hudБлоки } from './hud-block.js?v=23.90.30';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.30';
-import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.90.30';
-import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.90.30';
-import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.90.30';
-import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.90.30';
+import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.90.31';
+import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.31';
+import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.90.31';
+import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.90.31';
+import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.90.31';
+import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.90.31';
+import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.90.31';
+import { makeFontOptions } from './fonts.js?v=23.90.31';
+import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.90.31';
+import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.90.31';
+import { порядокГрупп } from './tabs-order.js?v=23.90.31';
+import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.90.31';
+import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.90.31';
+import { hudБлоки } from './hud-block.js?v=23.90.31';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.31';
+import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.90.31';
+import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.90.31';
+import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.90.31';
+import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.90.31';
 // Пример HUD на языке интерфейса: английский — в режиме ENG (i18n.js).
 // Язык из таблицы переводчика: английский пример с переведёнными кусками
 // (render/sample-translate.js), пересобирается при смене языка или файла.
@@ -35,16 +36,16 @@ const пример = () => {
   return примерТаблицы;
 };
 const текстПримера = (s) => (ключЯзыкаТаблицы() ? отобразитьСтроку(s, (к) => строкаТаблицы(к) || к) : s);
-import { задатьПримерСемьи } from './render/conception.js?v=23.90.30';
-import { задатьПримерЗаметок } from './turn-notes.js?v=23.90.30';
-import { задатьПримерМета } from './sample-meta.js?v=23.90.30';
-import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.90.30';
-import { привязатьИсторию } from './render/intimacy.js?v=23.90.30';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.30';
-import { собратьРисунок } from './render/lazy-svg.js?v=23.90.30';
-import { attachHelpMarks } from './help.js?v=23.90.30';
-import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.90.30';
-import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.90.30';
+import { задатьПримерСемьи } from './render/conception.js?v=23.90.31';
+import { задатьПримерЗаметок } from './turn-notes.js?v=23.90.31';
+import { задатьПримерМета } from './sample-meta.js?v=23.90.31';
+import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.90.31';
+import { привязатьИсторию } from './render/intimacy.js?v=23.90.31';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.31';
+import { собратьРисунок } from './render/lazy-svg.js?v=23.90.31';
+import { attachHelpMarks } from './help.js?v=23.90.31';
+import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.90.31';
+import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.90.31';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyCardUiState, applyThemeColors, getStContextSafe, lastLazyThunks, readCardUiState, renderHUD, saveSettings, РАЗДЕЛИТЕЛИ, РАМКИ_ПОРТРЕТА, УГЛЫ_ШАПКИ, видыМенялись, выбор, перерисоватьКарточкиЧата, путьУзла.
@@ -61,35 +62,8 @@ const рисункиМеста = (место, приставка = '') => Object
 });
 export function подключить(связь) { основа = связь; }
 
-// Вспомогательная функция для генерации опций шрифтов (все поддерживают кириллицу)
-export function makeFontOptions(selectedVal) {
-  const groups = {
-    "Базовые (System)": [
-      {v:"inherit", n:"Тема Tavern"}, {v:"system-ui, sans-serif", n:"Системный (Apple/UI)"}, {v:"'Times New Roman', serif", n:"Times New Roman"}, {v:"'Courier New', monospace", n:"Courier New"}, {v:"Arial, sans-serif", n:"Arial"}
-    ],
-    "Современные & UI (Clean)": [
-      {v:"'Roboto', sans-serif", n:"Roboto"}, {v:"'Montserrat', sans-serif", n:"Montserrat"}, {v:"'Open Sans', sans-serif", n:"Open Sans"}, {v:"'Nunito', sans-serif", n:"Nunito"}, {v:"'Comfortaa', cursive", n:"Comfortaa"}, {v:"'Oswald', sans-serif", n:"Oswald"}
-    ],
-    "Киберпанк & Sci-Fi": [
-      {v:"'Jura', sans-serif", n:"Jura (Технический)"}, {v:"'Unbounded', sans-serif", n:"Unbounded (Неоновый)"}, {v:"'Russo One', sans-serif", n:"Russo One (Тяжелый)"}, {v:"'Exo 2', sans-serif", n:"Exo 2 (Космос)"}, {v:"'Rubik Mono One', sans-serif", n:"Rubik Mono (Блок)"}, {v:"'Press Start 2P', cursive", n:"Press Start 2P (Пиксель)"}
-    ],
-    "Фэнтези & Готика": [
-      {v:"'Playfair Display', serif", n:"Playfair (Элегантный)"}, {v:"'Cormorant Garamond', serif", n:"Cormorant (Древний)"}, {v:"'Philosopher', sans-serif", n:"Philosopher (Эльфийский)"}, {v:"'Alice', serif", n:"Alice (Винтаж)"}, {v:"'Lora', serif", n:"Lora (Магический)"}, {v:"'Kurale', serif", n:"Kurale (Сказка)"}, {v:"'Eczar', serif", n:"Eczar (Алхимия)"}, {v:"'Kelly Slab', cursive", n:"Kelly Slab (Дизельпанк)"}
-    ],
-    "Рукописные & Дневник": [
-      {v:"'Caveat', cursive", n:"Caveat (Быстрый)"}, {v:"'Pacifico', cursive", n:"Pacifico (Маркер)"}, {v:"'Marck Script', cursive", n:"Marck Script (Каллиграфия)"}, {v:"'Bad Script', cursive", n:"Bad Script (Почерк)"}, {v:"'Neucha', cursive", n:"Neucha (Карандаш)"}, {v:"'Pangolin', cursive", n:"Pangolin (Мягкий)"}, {v:"'Amatic SC', cursive", n:"Amatic SC (Тонкий)"}
-    ]
-  };
-  let html = '';
-  for (const [group, fonts] of Object.entries(groups)) {
-    html += `<optgroup label="${group}">`;
-    for (const f of fonts) {
-      html += `<option value="${f.v}" ${selectedVal === f.v ? 'selected' : ''}>${f.n}</option>`;
-    }
-    html += `</optgroup>`;
-  }
-  return html;
-}
+// Список шрифтов — в fonts.js: его берёт и телефон, не грузя это окно.
+export { makeFontOptions };
 
 // Строковые настройки для подстановки в разметку: кавычка, угловые скобки
 // и амперсанд — сущностями. Апостроф не трогаем: он внутри value="…" безвреден,
@@ -439,7 +413,7 @@ const ИМЕНА_ЭПОХ = { modern: 'Современность', medieval: '�
 function обликЭпохи() {
   const скрыта = магияСкрыта(), м = скрыта ? видМагииВМире() : магия();
   const ряды = ОБЛИЧЬЯ.map(о => [о, вариантыОбличья(о)]).filter(([, в]) => в.эпохи || в.подМагию);
-  const имя = [ИМЕНА_ЭПОХ[скрыта ? база() : эпоха()] || '', скрыта ? 'магия скрыта' : '', м === 'grounded' ? 'врождённые силы' : м === 'high' ? 'заклинания' : ''].filter(Boolean).map(x => т(x)).join(', ');
+  const имя = [ИМЕНА_ЭПОХ[скрыта ? база() : эпоха()] || '', скрыта ? 'магия скрыта' : '', видМагииВМире() === 'mixed' ? 'заклинания и врождённые силы' : м === 'grounded' ? 'врождённые силы' : м === 'high' ? 'заклинания' : ''].filter(Boolean).map(x => т(x)).join(', ');
   if (!ряды.length) return `<details class="hud-custom-sub hud-smooth hud-era-looks"><summary>Обличье эпохи</summary><div class="hud-theme-presets-note">В современности без магии блоки не переодеваются. Эпоха и магия выбираются в настройках HUD: «Быстрый старт» → «Мир».</div></details>`;
   return `<details class="hud-custom-sub hud-smooth hud-era-looks"><summary>Обличье эпохи: ${escapeHtml(имя)}</summary><div class="hud-theme-grid">`
     + ряды.map(([о, в]) => `<div class="hud-theme-row"><label>${escapeHtml(т(о.имя))}:</label>${выборОбличья(о, в, 'Как в современности')}</div>`).join('')
@@ -570,30 +544,25 @@ export function снятьПрокрутки(корень) {
     .map(эл => [основа.путьУзла(эл, корень), эл.scrollTop, эл.scrollLeft, эл.scrollHeight - эл.clientHeight, эл.scrollTop > 0 ? якорьПрокрутки(эл, корень) : null]);
 }
 
+// Узлы ищем спуском по пути (index.js, узелПути): раньше путь считался у
+// каждого из ~1600 узлов карточки и у каждого читались размеры — четыре раза
+// на пересборку, сотни миллисекунд на телефоне.
 export function вернутьПрокрутки(корень, снимок) {
   if (!снимок || !снимок.length) return;
-  const нужно = new Map(снимок.map(([путь, сверху, слева, было, якорь]) => [путь, [сверху, слева, было, якорь]]));
-  const все = [корень, ...корень.querySelectorAll('*')];
-  let поПути = null;
-  const узелПути = (путь) => {
-    if (!поПути) { поПути = new Map(); for (const эл of все) { const п = основа.путьУзла(эл, корень); if (!поПути.has(п)) поПути.set(п, эл); } }
-    return поПути.get(путь) || null;
-  };
-  for (const эл of все) {
-    if (эл.scrollHeight <= эл.clientHeight && эл.scrollWidth <= эл.clientWidth) continue;
-    const з = нужно.get(основа.путьУзла(эл, корень));
-    if (!з) continue;
-    эл.scrollLeft = з[1];
+  for (const [путь, сверху, слева, было, якорьЗ] of снимок) {
+    const эл = основа.узелПути(путь, корень);
+    if (!эл || (эл.scrollHeight <= эл.clientHeight && эл.scrollWidth <= эл.clientWidth)) continue;
+    эл.scrollLeft = слева;
     // Тот же узел под верхним краем — на то же место.
-    const якорь = з[3] && узелПути(з[3][0]);
+    const якорь = якорьЗ && основа.узелПути(якорьЗ[0], корень);
     if (якорь && эл.contains(якорь)) {
-      эл.scrollTop += якорь.getBoundingClientRect().top - (эл.getBoundingClientRect().top + 1) + з[3][1];
+      эл.scrollTop += якорь.getBoundingClientRect().top - (эл.getBoundingClientRect().top + 1) + якорьЗ[1];
       continue;
     }
     // Якоря нет (разметка блока сменилась целиком) — держим ту же долю:
     // была середина — остаётся середина.
     const стало = эл.scrollHeight - эл.clientHeight;
-    эл.scrollTop = з[2] > 0 && Math.abs(стало - з[2]) > 2 ? Math.round(з[0] / з[2] * стало) : з[0];
+    эл.scrollTop = было > 0 && Math.abs(стало - было) > 2 ? Math.round(сверху / было * стало) : сверху;
   }
 }
 
@@ -633,13 +602,30 @@ function снятьАнимации(корень) {
   }
   return итог;
 }
+// Возврат — по узлам из снимка (спуском по пути), а не путём каждой анимации
+// новой карточки.
 function вернутьАнимации(корень, снимок) {
   if (!снимок || !снимок.size || typeof корень.getAnimations !== 'function') return;
+  const поУзлу = new Map();
+  for (const [ключ, t] of снимок) {
+    const черта = ключ.lastIndexOf('|');
+    const путь = ключ.slice(0, черта);
+    if (!поУзлу.has(путь)) поУзлу.set(путь, new Map());
+    поУзлу.get(путь).set(ключ.slice(черта + 1), t);
+  }
+  const узлы = new Map();
+  for (const [путь, имена] of поУзлу) { const цель = основа.узелПути(путь, корень); if (цель) узлы.set(цель, имена); }
+  if (!узлы.size) return;
+  // Второй вызов (кадром позже) не трогает уже возвращённые: идущая под мышью
+  // анимация не должна отскочить назад.
+  const готовы = снимок.готовы || (снимок.готовы = new WeakSet());
+  // Один проход по анимациям; у ::before/::after target — сам узел.
   for (const а of корень.getAnimations({ subtree: true })) {
-    const цель = а.effect && а.effect.target;
-    if (!а.animationName || !цель) continue;
-    const t = снимок.get(основа.путьУзла(цель, корень) + '|' + а.animationName);
-    if (t != null) try { а.currentTime = t; } catch (_) { /* не все анимации дают себя двигать */ }
+    if (готовы.has(а)) continue;
+    const имена = а.animationName && а.effect && узлы.get(а.effect.target);
+    if (!имена || !имена.has(а.animationName)) continue;
+    готовы.add(а);
+    try { а.currentTime = имена.get(а.animationName); } catch (_) { /* не все анимации дают себя двигать */ }
   }
 }
 
@@ -718,7 +704,9 @@ export function собратьПросмотр(окно) {
     if (свёртка) свёртка.checked = true;
     if (состояние) {
       место.__hudUiState = { ...состояние, свёрнута: true };
-      основа.applyCardUiState(место);
+      // Без своей раскладки: ниже карточку всё равно раскладываем (offsetHeight),
+      // а две полные раскладки на пересборку — лишние сотни мс на телефоне.
+      основа.applyCardUiState(место, { раскладкаПозже: true });
     }
     if (прежняя) {
       // Граф и дерево открытой вкладки — сразу, а не когда «покажутся»:
@@ -735,6 +723,11 @@ export function собратьПросмотр(окно) {
       void карточка.offsetHeight;
       setTimeout(() => карточка.classList.remove('hud-swap-new'), 60);
     }
+    // Разложена с выключенными переходами — переходы обратно (applyCardUiState, раскладкаПозже).
+    if (карточка.classList.contains('hud-restoring-view')) {
+      void карточка.offsetHeight;
+      карточка.classList.remove('hud-restoring-view');
+    }
   }
   const вернуть = () => {
     if (карточка && карточка.isConnected) вернутьПрокрутки(карточка, внутри);
@@ -746,6 +739,9 @@ export function собратьПросмотр(окно) {
     // прокрутку ставим ещё раз, пока старая карточка растворяется.
     requestAnimationFrame(() => {
       вернуть();
+      // Часть украшений (значки прогноза в «Мире», проявление вкладки) браузер
+      // заводит только к этому кадру — им кадр возвращаем здесь.
+      if (карточка && карточка.isConnected) вернутьАнимации(карточка, кадры);
       старые.forEach(узел => узел.classList.add('is-leaving'));
     });
     setTimeout(вернуть, 180);
@@ -860,10 +856,33 @@ export function открытьКастомизацию() {
     подключитьВкладки(окно, основа, () => собратьПросмотр(окно));
     // Бюджет считаем, когда раздел открыли: двадцать с лишним сборок
     // инструкции незачем делать при каждом открытии окна.
+    // Поиск по окну сам раскрывает найденные разделы (customize-easy.js) — тогда
+    // не считаем: подсчёт бюджета — секунда на ПК и до пяти на телефоне на
+    // каждую букву. Считаем, когда раздел открыли нажатием (мышь, палец, Enter).
+    окно.addEventListener('click', (e) => {
+      const заголовок = e.target.closest && e.target.closest('summary');
+      const d = заголовок && заголовок.parentElement;
+      if (d && d.matches('.hud-custom-budget, .hud-custom-tabs')) d.__hudРукой = true;
+    }, true);
+    // Список «Картинки темы по одной» — когда его раздел раскрыли (заполнитьКартинки).
+    // Поиск и «Подробно» показывают разделы и без toggle — после них тоже.
     окно.addEventListener('toggle', (e) => {
       const d = e.target;
-      if (!d || !d.matches || !d.open) return;
-      if (!d.matches('.hud-custom-budget, .hud-custom-tabs')) return;
+      if (d && d.open && d.querySelector && d.querySelector('.hud-scene-pieces[data-stale]')) заполнитьКартинки(окно);
+    }, true);
+    let картинкиПослеПоиска = 0;
+    окно.addEventListener('input', (e) => {
+      if (!e.target.matches || !e.target.matches('.hud-custom-search')) return;
+      clearTimeout(картинкиПослеПоиска);
+      картинкиПослеПоиска = setTimeout(() => { if (окно.querySelector('.hud-scene-pieces[data-stale]')) заполнитьКартинки(окно); }, 250);
+    });
+    окно.addEventListener('toggle', (e) => {
+      const d = e.target;
+      if (!d || !d.matches || !d.matches('.hud-custom-budget, .hud-custom-tabs')) return;
+      const рукой = d.__hudРукой === true;
+      d.__hudРукой = false;
+      if (!d.open) return;
+      if (!рукой && d.closest('.hud-custom-searching')) return;
       const тело = окно.querySelector('.hud-custom-budget-body');
       Promise.resolve(основа.посчитатьБюджет && основа.посчитатьБюджет()).then(итог => {
         if (!итог) return;
@@ -886,7 +905,7 @@ export function открытьКастомизацию() {
       if (e.target.closest('.hud-theme-preset')) setTimeout(() => заполнитьКартинки(окно), 500);
       нажатиеВПримере(окно, e, () => { const панель = окно.querySelector('.hud-custom-settings .hud-theme-panel'); if (панель) задатьОткрыто(панель, true); });
       const подробно = e.target.closest('.hud-detail-toggle');
-      if (подробно) { переключитьПодробно(подробно, основа.saveSettings); return; }
+      if (подробно) { переключитьПодробно(подробно, основа.saveSettings); заполнитьКартинки(окно); return; }
       if (e.target.closest('.hud-custom-refresh')) собратьПросмотр(окно);
       const пример = e.target.closest('.hud-custom-sample');
       if (пример) {

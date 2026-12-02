@@ -6,9 +6,9 @@
 // прежний, его рисуют сами блоки; здесь только новые. Данные те же —
 // модель ничего нового не пишет. Оформление — css/views-plus.css.
 
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.90.30';
-import { лицоЧеловека as лицо } from './views.js?v=23.90.30';
-import { ико } from './view-icons.js?v=23.90.30';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.90.31';
+import { лицоЧеловека as лицо } from './views.js?v=23.90.31';
+import { ико } from './view-icons.js?v=23.90.31';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -22,7 +22,7 @@ const сид = (s, i = 0) => { let h = hudHashSeed(String(s) + '#' + i) >>> 0; r
 // шрамы — [{ id, кому, почему, было, стало }]; кнопка(з) — «убрать шрам».
 
 /** Кинцуги: глазурованная чаша на ножке, трещины залиты золотом, с ветками и золотой пылью. */
-function шрамыКинцуги(шрамы, кнопка) {
+function шрамыКинцуги(шрамы, кнопка, строка) {
   const id = 'k' + (hudHashSeed(шрамы.map(з => з.id).join()) >>> 0).toString(36);
   // Ширина чаши на высоте y: по ней трещина не выходит за край.
   const полуширина = (y) => 58 * Math.sqrt(Math.max(0, 1 - ((y - 24) / 50) ** 2));
@@ -57,13 +57,14 @@ function шрамыКинцуги(шрамы, кнопка) {
     + '<path class="gloss" d="M24 32 C26 48 36 60 48 66"/>'
     + '<ellipse class="rim" cx="70" cy="24" rx="58" ry="8"/><ellipse class="inside" cx="70" cy="24" rx="53" ry="5.6" fill="url(#' + id + 'i)"/>'
     + '<g class="cracks" style="--au:url(#' + id + 'au)">' + трещины + '</g></svg>';
-  const список = шрамы.map(з => '<li class="hud-vp-kin-item"><i class="hud-vp-kin-dot" aria-hidden="true"></i><div><b>' + э(з.кому) + '</b>'
-    + '<span>' + (з.почему ? applyTooltips(з.почему) : 'шрам') + '</span></div><em title="Доверие упало с ' + э(з.было) + ' до ' + э(з.стало) + '">' + э(з.было) + '<i aria-hidden="true">→</i>' + э(з.стало) + '</em>' + кнопка(з) + '</li>').join('');
+  const список = шрамы.map(з => '<li class="hud-vp-kin-item"><i class="hud-vp-kin-dot" aria-hidden="true"></i><b>' + э(з.кому) + '</b>'
+    + '<em title="Доверие упало с ' + э(з.было) + ' до ' + э(з.стало) + '">' + э(з.было) + '<i aria-hidden="true">→</i>' + э(з.стало) + '</em>' + кнопка(з)
+    + '<span class="hud-vp-scar-why">' + (з.почему ? applyTooltips(з.почему) : 'шрам') + '</span>' + строка(з) + '</li>').join('');
   return '<div class="hud-v hud-vp-kin hud-v-card">' + чаша + '<div class="hud-vp-kin-side"><span class="hud-vp-cap">склеено золотом</span><ul class="hud-trust-scar-list" data-hud-list="scars">' + список + '</ul></div></div>';
 }
 
 /** Швы: зашитый разрез под каждой обидой — чем глубже падение, тем длиннее шов. */
-function шрамыШвы(шрамы, кнопка) {
+function шрамыШвы(шрамы, кнопка, строка) {
   return `<div class="hud-v hud-vp-seams" data-hud-list="scars">` + шрамы.map((з, i) => {
     const падение = Math.max(0, (з.было ?? 0) - (з.стало ?? 0));
     const стежков = огр(Math.round(падение / 4), 3, 14);
@@ -81,12 +82,12 @@ function шрамыШвы(шрамы, кнопка) {
     const шов = `<svg class="hud-vp-seam-svg" viewBox="0 0 ${Ш} 24" preserveAspectRatio="none" aria-hidden="true"><path class="welt" d="${рубец}"/><path class="cut" d="${рубец}"/><path class="hi" d="${рубец}"/>${стежки}</svg>`;
     return `<div class="hud-vp-seam"><div class="hud-vp-seam-head"><b>${э(з.кому)}</b><em>−${падение}</em>${кнопка(з)}</div>`
       + `<div class="hud-vp-seam-cut" style="--w:${огр(падение * 2.2, 34, 100)}%" title="Доверие упало с ${э(з.было)} до ${э(з.стало)}">${шов}</div>`
-      + (з.почему ? `<p>${applyTooltips(з.почему)}</p>` : '') + `</div>`;
+      + (з.почему ? `<p>${applyTooltips(з.почему)}</p>` : '') + строка(з) + `</div>`;
   }).join('') + `</div>`;
 }
 
 /** Заплатки: сердце, на котором каждая обида — нашитая заплатка; чем глубже, тем больше и краснее. */
-function шрамыЗаплатки(шрамы, кнопка) {
+function шрамыЗаплатки(шрамы, кнопка, строка) {
   const места = [[34, 30, -14], [64, 34, 12], [48, 52, -6], [30, 50, 18], [68, 56, -16], [50, 28, 8]];
   const заплатки = шрамы.slice(0, места.length).map((з, i) => {
     const [x, y, а] = места[i];
@@ -97,16 +98,16 @@ function шрамыЗаплатки(шрамы, кнопка) {
   }).join('');
   const сердце = '<svg class="hud-vp-heart" viewBox="0 0 100 90" aria-hidden="true"><g class="beat"><path class="shape" d="M50 84 C20 64 6 48 6 30 C6 16 17 6 30 6 C39 6 46 11 50 18 C54 11 61 6 70 6 C83 6 94 16 94 30 C94 48 80 64 50 84Z"/>'
     + '<path class="gloss" d="M20 24 C22 16 28 12 34 12"/>' + заплатки + '</g></svg>';
-  const список = шрамы.map((з, i) => '<li><b class="hud-vp-heart-n">' + (i + 1) + '</b><div><b>' + э(з.кому) + '</b><span>' + (з.почему ? applyTooltips(з.почему) : 'шрам') + '</span></div>'
-    + '<em title="Доверие упало с ' + э(з.было) + ' до ' + э(з.стало) + '">−' + Math.max(0, (з.было ?? 0) - (з.стало ?? 0)) + '</em>' + кнопка(з) + '</li>').join('');
+  const список = шрамы.map((з, i) => '<li><b class="hud-vp-heart-n">' + (i + 1) + '</b><b>' + э(з.кому) + '</b>'
+    + '<em title="Доверие упало с ' + э(з.было) + ' до ' + э(з.стало) + '">−' + Math.max(0, (з.было ?? 0) - (з.стало ?? 0)) + '</em>' + кнопка(з) + '<span class="hud-vp-scar-why">' + (з.почему ? applyTooltips(з.почему) : 'шрам') + '</span>' + строка(з) + '</li>').join('');
   return '<div class="hud-v hud-vp-patches hud-v-card">' + сердце + '<div class="hud-vp-patches-side"><span class="hud-vp-cap">заштопано</span><ul class="hud-trust-scar-list" data-hud-list="scars">' + список + '</ul></div></div>';
 }
 
-export function видШрамов(шрамы, вид, кнопка = () => '') {
+export function видШрамов(шрамы, вид, кнопка = () => '', строка = () => '') {
   if (!Array.isArray(шрамы) || !шрамы.length) return '';
-  if (вид === 'kintsugi') return шрамыКинцуги(шрамы, кнопка);
-  if (вид === 'seams') return шрамыШвы(шрамы, кнопка);
-  if (вид === 'patches') return шрамыЗаплатки(шрамы, кнопка);
+  if (вид === 'kintsugi') return шрамыКинцуги(шрамы, кнопка, строка);
+  if (вид === 'seams') return шрамыШвы(шрамы, кнопка, строка);
+  if (вид === 'patches') return шрамыЗаплатки(шрамы, кнопка, строка);
   return '';
 }
 

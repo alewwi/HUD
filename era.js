@@ -38,10 +38,15 @@
 // мир современный, но люди пишут друг другу письма (письма вместо телефона или
 // вместе с ним).
 
-import { settings } from './settings.js?v=23.90.30';
+import { settings } from './settings.js?v=23.90.31';
 
 export const ЭПОХИ = ['modern', 'fantasy-modern', 'medieval', 'fantasy-medieval'];
-export const МАГИЯ = ['high', 'grounded'];
+// mixed — и то и другое: люди учатся заклинаниям (школы, руны, порталы),
+// а магические существа и расы рождаются с силой (стихии, духи). Облик блоков
+// у mixed — как у high: заклинания и порталы в мире есть (обликВида()).
+export const МАГИЯ = ['high', 'grounded', 'mixed'];
+/** Вид магии → облик блоков: mixed выглядит как high. */
+export const обликВида = (м) => (м === 'mixed' ? 'high' : м);
 export const СВЯЗЬ = ['phone', 'letters', 'both'];
 export const ПРИСУТСТВИЕ = ['none', 'hidden', 'open'];
 export const ТЕХНОЛОГИИ = ['auto', 'primitive', 'preindustrial', 'industrial', 'modern', 'future'];
@@ -57,18 +62,22 @@ export const стариннаяЗабота = () => старина() && settings
 export const фэнтези = (э = settings.era) => э === 'fantasy-modern' || э === 'fantasy-medieval';
 /** Пара блоков эпохи: 'medieval' (шкатулка) или 'modern' (телефон). */
 export const основаЭпохи = (э = settings.era) => (старина(э) ? 'medieval' : 'modern');
-/** Уровень магии: 'high' | 'grounded' в фэнтези, '' вне фэнтези. */
-export const магия = (э = settings.era, м = settings.fantasyMagic) => (фэнтези(э) ? (МАГИЯ.includes(м) ? м : 'high') : '');
+/** Уровень магии для облика: 'high' | 'grounded' в фэнтези, '' вне фэнтези (mixed → high). */
+export const магия = (э = settings.era, м = settings.fantasyMagic) => (фэнтези(э) ? обликВида(МАГИЯ.includes(м) ? м : 'high') : '');
 /** База эпохи без магии: 'modern' | 'medieval'. */
 export const база = (э = settings.era) => (старина(э) ? 'medieval' : 'modern');
 /** Магия в мире: 'none' | 'hidden' | 'open'. Эпоха фэнтези — всегда open. */
 export const присутствиеМагии = (э = settings.era, п = settings.magicPresence) => (фэнтези(э) ? 'open' : п === 'hidden' ? 'hidden' : 'none');
 /** В мире есть магия — скрытая или общедоступная: промт и блоки сил. */
 export const магияВМире = (э = settings.era) => присутствиеМагии(э) !== 'none';
-/** Вид магии в мире: 'high' (заклинания) | 'grounded' (врождённые силы) | ''. */
+/** Вид магии в мире: 'high' (заклинания) | 'grounded' (врождённые силы) | 'mixed' (и то и другое) | ''. */
 export const видМагииВМире = (э = settings.era, м = settings.fantasyMagic) => (магияВМире(э) ? (МАГИЯ.includes(м) ? м : 'high') : '');
-export const заклинанияВМире = (э = settings.era) => видМагииВМире(э) === 'high';
-export const дарыВМире = (э = settings.era) => видМагииВМире(э) === 'grounded';
+/** В мире есть заклинания (high или mixed). */
+export const заклинанияВМире = (э = settings.era) => ['high', 'mixed'].includes(видМагииВМире(э));
+/** В мире есть врождённые силы (grounded или mixed). */
+export const дарыВМире = (э = settings.era) => ['grounded', 'mixed'].includes(видМагииВМире(э));
+/** И заклинания у людей, и врождённые силы у магических существ и рас. */
+export const смешаннаяМагия = (э = settings.era) => видМагииВМире(э) === 'mixed';
 /** Магия скрыта от общества: мир с виду обычный. */
 export const магияСкрыта = (э = settings.era) => присутствиеМагии(э) === 'hidden';
 /** Уровень технологий: auto — из карточки и лорбука. */
@@ -113,7 +122,7 @@ export const современныйВид = (ключ) => !!(settings.eraModern 
 export function видПодМагию(о, s = settings) {
   if (!о || присутствиеМагии(s.era, s.magicPresence) !== 'hidden') return '';
   const э = база(s.era);
-  const вид = о.вид(собратьЭпоху(э, 'open'), МАГИЯ.includes(s.fantasyMagic) ? s.fantasyMagic : 'high');
+  const вид = о.вид(собратьЭпоху(э, 'open'), обликВида(МАГИЯ.includes(s.fantasyMagic) ? s.fantasyMagic : 'high'));
   return вид !== о.вид(э, '') ? вид : '';
 }
 /** Скрытая магия: для блока выбран доступный магический вид. */
@@ -123,7 +132,7 @@ export const естьПодМагию = (s = settings) => Object.keys(s.eraMagic
 /** Эпоха облика блоков: при скрытой магии с переодетыми блоками — фэнтези-вариант базы. */
 export const эпохаОблика = () => (фэнтези() ? эпоха() : естьПодМагию() ? собратьЭпоху(база(), 'open') : эпоха());
 /** Магия облика: 'high' | 'grounded' | ''. */
-export const магияОблика = () => (фэнтези() ? магия() : естьПодМагию() ? видМагииВМире() : '');
+export const магияОблика = () => (фэнтези() ? магия() : естьПодМагию() ? обликВида(видМагииВМире()) : '');
 /** Блок в обличье магии: при общедоступной — пока не возвращён к современному, при скрытой — только выбранный. */
 export const блокПодМагию = (ключ) => (фэнтези() ? !современныйВид(ключ) : подМагию(ключ));
 

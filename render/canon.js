@@ -19,10 +19,10 @@
 // картинок (names.js: алиасыИмени). Чего нет ни в карточке, ни в лорбуках —
 // берётся из истории чата.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.30';
-import { settings } from '../settings.js?v=23.90.30';
-import { namesLikelySame, алиасыИмени } from '../names.js?v=23.90.30';
-import { имяБезПриставки } from '../utils.js?v=23.90.30';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.31';
+import { settings } from '../settings.js?v=23.90.31';
+import { namesLikelySame, алиасыИмени } from '../names.js?v=23.90.31';
+import { имяБезПриставки } from '../utils.js?v=23.90.31';
 
 const контекст = () => { try { return window.SillyTavern && window.SillyTavern.getContext && window.SillyTavern.getContext(); } catch (_) { return null; } };
 const чистоеИмя = (н) => имяБезПриставки(String(н || '')).trim();
@@ -103,9 +103,11 @@ export function безЧужихРазделов(текст, имя) {
 
 // --- Лорбуки ----------------------------------------------------------------
 let лорЗаписи = [];        // { ключи: [], название, текст }
+let лорЗаписиЧат = null;   // для какого чата эти записи уже загружены
 let лорЧат = null;         // для какого чата загружено
 let лорВерсия = 0;
 let лорЗагрузка = null;
+let лорНомер = 0;          // номер последней начатой загрузки
 
 const записиКниги = (данные) => {
   const e = данные && данные.entries;
@@ -155,12 +157,27 @@ async function именаКниг(ctx) {
  * Загрузить записи лорбуков для текущего чата — один раз на чат. Возвращает
  * обещание; повторный вызов в том же чате — то же обещание.
  */
+// Книгу поправили в редакторе или сменили выбор книг — следующий вызов
+// перечитывает. Старые записи служат, пока не придут новые.
+let лорУстарел = false, лорСлушает = false;
+function слушатьКниги(ctx) {
+  if (лорСлушает) return;
+  const es = ctx.eventSource, et = ctx.eventTypes || ctx.event_types;
+  if (!es || typeof es.on !== 'function' || !et) return;
+  лорСлушает = true;
+  const устарел = () => { лорУстарел = true; };
+  if (et.WORLDINFO_UPDATED) es.on(et.WORLDINFO_UPDATED, устарел);
+  if (et.WORLDINFO_SETTINGS_UPDATED) es.on(et.WORLDINFO_SETTINGS_UPDATED, устарел);
+}
 export function подтянутьЛор({ заново = false } = {}) {
   const ctx = контекст();
   if (!ctx) return Promise.resolve(0);
+  try { слушатьКниги(ctx); } catch (_) { /* без событий — раз на чат */ }
   const чат = (typeof ctx.getCurrentChatId === 'function' ? ctx.getCurrentChatId() : ctx.chatId) || '';
-  if (!заново && лорЧат === чат && лорЗагрузка) return лорЗагрузка;
+  if (!заново && !лорУстарел && лорЧат === чат && лорЗагрузка) return лорЗагрузка;
+  лорУстарел = false;
   лорЧат = чат;
+  const номер = ++лорНомер;
   лорЗагрузка = (async () => {
     const книги = await именаКниг(ctx);
     const записи = [];
@@ -169,8 +186,10 @@ export function подтянутьЛор({ заново = false } = {}) {
       записи.push(...записиКниги(д));
     }
     // Чат могли сменить, пока грузили, — тогда результат не наш.
-    if (лорЧат !== чат) return 0;
+    // Пока грузили, начали новую загрузку (книгу поправили) — её данные свежее.
+    if (лорЧат !== чат || номер !== лорНомер) return 0;
     лорЗаписи = записи;
+    лорЗаписиЧат = чат;
     лорВерсия++;
     кэш.clear();
     try { document.dispatchEvent(new CustomEvent('hud-canon-updated', { detail: { записей: записи.length } })); } catch (_) { /* нет DOM */ }
@@ -203,7 +222,15 @@ export function канонОблика(имя, игрок = false) {
   const кто = чистоеИмя(имя);
   const карточки = Array.isArray(ctx.characters) ? ctx.characters : [];
   if (!кто) return [];
-  const ключ = кто + '|' + карточки.length + '|' + лорВерсия;
+  // Лорбуки — только загруженные для этого чата: после смены чата старые
+  // записи до новой загрузки не в счёт (и в ключе кэша — чат).
+  const чат = (typeof ctx.getCurrentChatId === 'function' ? ctx.getCurrentChatId() : ctx.chatId) || '';
+  // Не лорЧат: он уже новый, пока записи нового чата ещё грузятся.
+  const лор = лорЗаписиЧат === чат ? лорЗаписи : [];
+  // Длина описаний — в ключе: поправили карточку (дописали размер) — канон
+  // пересчитывается, а не берётся из кэша до перезагрузки.
+  const длина = карточки.reduce((с, c) => с + String((c && c.data && c.data.description) || (c && c.description) || '').length, 0);
+  const ключ = кто + '|' + карточки.length + '|' + длина + '|' + лорВерсия + '|' + чат;
   if (кэш.has(ключ)) return кэш.get(ключ);
   const out = [];
   for (const c of карточки) {
@@ -217,7 +244,7 @@ export function канонОблика(имя, игрок = false) {
     const книга = c.data && c.data.character_book;
     if (книга) for (const з of записиКниги(книга)) if (записьОГерое(з, кто)) out.push(своя ? з.текст : абзацыОГерое(з.текст, кто, { своя: з.ключи.some(к => тотЖеГерой(к, кто)) }));
   }
-  for (const з of лорЗаписи) if (записьОГерое(з, кто)) out.push(абзацыОГерое(з.текст, кто, { своя: з.ключи.some(к => тотЖеГерой(к, кто)) }));
+  for (const з of лор) if (записьОГерое(з, кто)) out.push(абзацыОГерое(з.текст, кто, { своя: з.ключи.some(к => тотЖеГерой(к, кто)) }));
   const итог = out.filter(т => String(т).trim());
   if (кэш.size > 300) кэш.clear();
   кэш.set(ключ, итог);

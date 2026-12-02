@@ -16,7 +16,9 @@
 //   stream  — настоящий стрим ответа через мок-провайдера (без генерации):
 //             сборка запроса, кадры во время стрима, сборка карточки после;
 //   more    — «показать ещё» до 260 сообщений (режим производительности) и
-//             прокрутка по ним.
+//             прокрутка по ним;
+//   custom  — окно «Кастомизация»: первое и повторное открытие, смена вида
+//             блока, «Пример», буква в поиске (только по --scenarios custom).
 // Числа: длинные кадры (long-animation-frame: сумма блокировки, худший кадр,
 // виновники по скриптам), разрывы между кадрами rAF, Performance.getMetrics
 // (пересчёт стилей, раскладка, скрипт), узлы DOM и куча JS.
@@ -517,6 +519,79 @@ async function сценарийMore(стр, профиль) {
   return { mes: n, loadMs: т.idleMs, ...разницаМетрик(m0, m1), nodes: mGC.Nodes, heapMB: +(mGC.JSHeapUsedSize / 1048576).toFixed(1), dom, loaf, scroll: скролл };
 }
 
+// Окно «Кастомизация» (customize.js): первое открытие (с загрузкой модулей),
+// закрытие, повторное, смена вида блока, «Пример», буква в поиске.
+// Готово = в окне есть панель и карточка просмотра и прошли два кадра.
+async function сценарийCustom(стр) {
+  const чат = await стр.eval(`SillyTavern.getContext().getCurrentChatId()`);
+  // Чат с HUD и его фоновая доработка (облегчение старых карточек) — до замера,
+  // иначе на телефоне окно меряется вперемешку с разбором ленты.
+  if (чат !== 'perf-bench') await сценарийOpen(стр);
+  await пауза(4000);
+  const m0 = await стр.метрики();
+  const r = await стр.eval(`(async () => {
+    const B = window.__bench;
+    const пауза = (мс) => new Promise(r => setTimeout(r, мс));
+    const готово = async (проверка, потолок = 60000) => { const до = performance.now() + потолок; while (performance.now() < до) { if (проверка()) { await B.frames2(); return true; } await new Promise(r => setTimeout(r, 10)); } return false; };
+    const окноОткрыто = () => { const о = document.getElementById('hud-custom-modal'); return !!(о && о.classList.contains('is-open') && о.querySelector('.hud-custom-preview-body .hud-os-card') && о.querySelector('.hud-theme-panel').children.length); };
+    const ресурсыДо = performance.getEntriesByType('resource').length;
+    const итог = {};
+    // 1. Первое открытие.
+    let a = performance.now();
+    document.dispatchEvent(new Event('hud:customize'));
+    итог.ok1 = await готово(окноОткрыто);
+    итог.open1 = Math.round(performance.now() - a);
+    итог.t0 = a;
+    const рес = performance.getEntriesByType('resource').slice(ресурсыДо);
+    итог.files = рес.length; итог.filesKB = Math.round(рес.reduce((s, e) => s + (e.decodedBodySize || 0), 0) / 1024);
+    итог.filesMs = Math.round(рес.reduce((m, e) => Math.max(m, e.responseEnd), 0) - a);
+    await пауза(1500);
+    const о = document.getElementById('hud-custom-modal');
+    итог.panelNodes = о.querySelector('.hud-custom-settings').getElementsByTagName('*').length;
+    итог.previewNodes = о.querySelector('.hud-custom-preview-body').getElementsByTagName('*').length;
+    итог.t1 = performance.now();
+    // 2. Закрытие и повторное открытие (модули уже в памяти).
+    a = performance.now(); о.querySelector('.hud-custom-close').click(); await B.frames2(); итог.close = Math.round(performance.now() - a);
+    await пауза(800);
+    итог.t2 = performance.now();
+    a = performance.now(); document.dispatchEvent(new Event('hud:customize'));
+    итог.ok2 = await готово(окноОткрыто); итог.open2 = Math.round(performance.now() - a);
+    await пауза(1200);
+    итог.t3 = performance.now();
+    // 3. Смена вида блока: первый список видов, который пересобирает карточку.
+    const список = [...о.querySelectorAll('select.hud-custom-rerender, .hud-custom-rerender select')].find(s => s.options.length > 1);
+    if (список) {
+      const было = список.value, иное = [...список.options].find(x => x.value !== было).value;
+      const снять = () => о.querySelector('.hud-custom-preview-body .hud-os-card:not(.hud-swap-old)');
+      const старая = снять();
+      a = performance.now(); список.value = иное; список.dispatchEvent(new Event('input', { bubbles: true })); список.dispatchEvent(new Event('change', { bubbles: true }));
+      await готово(() => снять() !== старая); итог.view = Math.round(performance.now() - a); итог.viewKey = список.dataset.key || '';
+      await пауза(700);
+      список.value = было; список.dispatchEvent(new Event('input', { bubbles: true })); список.dispatchEvent(new Event('change', { bubbles: true }));
+      await пауза(700);
+    }
+    итог.t4 = performance.now();
+    // 4. «Пример» туда и обратно.
+    const кн = о.querySelector('.hud-custom-sample');
+    if (кн) { a = performance.now(); кн.click(); await B.frames2(); итог.sample = Math.round(performance.now() - a); await пауза(700); кн.click(); await пауза(700); }
+    итог.t5 = performance.now();
+    // 5. Буква в поиске по окну.
+    const поиск = о.querySelector('.hud-custom-search');
+    if (поиск) { a = performance.now(); поиск.value = 'ц'; поиск.dispatchEvent(new Event('input', { bubbles: true })); const найд = о.querySelector('.hud-custom-found'); await готово(() => найд && найд.textContent, 3000); итог.search = Math.round(performance.now() - a); await пауза(500); поиск.value = ''; поиск.dispatchEvent(new Event('input', { bubbles: true })); await пауза(300); }
+    итог.t6 = performance.now();
+    // 6. Закрытие после смены вида: карточки чата перерисовываются, чипы
+    // бюджета пересчитываются (saveSettings) — блокировка за 5 с после клика.
+    a = performance.now(); о.querySelector('.hud-custom-close').click(); await B.frames2(); итог.closeAfterView = Math.round(performance.now() - a);
+    await пауза(5000);
+    итог.t7 = performance.now();
+    return итог;
+  })()`);
+  const m1 = await стр.метрики();
+  const loaf = {};
+  for (const [имя, a, b] of [['open1', r.t0, r.t1], ['open2', r.t2, r.t3], ['view', r.t3, r.t4], ['sample', r.t4, r.t5], ['search', r.t5, r.t6], ['closeView', r.t6, r.t7]]) loaf[имя] = await стр.eval(`(${СВОДКА_КАДРОВ})(${a}, ${b})`);
+  return { ...r, ...разницаМетрик(m0, m1), loaf };
+}
+
 // Снимки последней карточки: с лёгким видом и без (только для глаз, не замер).
 async function сценарийShot(стр, профиль, прогон) {
   const файлы = [];
@@ -634,6 +709,7 @@ async function прогнатьПрофиль(профиль) {
       await шаг('scroll', () => прокрутить(стр, профиль));
       await шаг('stream', () => сценарийStream(стр));
       await шаг('more', () => сценарийMore(стр, профиль));
+      await шаг('custom', () => сценарийCustom(стр));
       await шаг('shot', () => сценарийShot(стр, профиль, прогон));
       await шаг('js', () => сценарийJs(стр));
       await шаг('light', () => сценарийLight(стр));
@@ -659,6 +735,7 @@ function кратко(имя, r) {
     case 'expand': return { open: r.openMs, close: r.closeMs, tabs: (r.tabClicks || []).join('/'), block: r.loaf.block, recalc: r.recalcMs };
     case 'scroll': return { p50: r.p50, p95: r.p95, max: r.max, jank50: r.jank50, block: r.loaf.block, recalc: r.recalcMs, px: r.scrolledPx };
     case 'stream': return { prompt: r.promptBuildMs, blockPrompt: r.loafPrompt.block, p95: r.stream.p95, max: r.stream.max, jank50: r.stream.jank50, blockStream: r.loafStream.block, card: r.cardAfterEndMs, idle: r.idleAfterEndMs, blockAfter: r.loafAfter.block };
+    case 'custom': return { open1: r.open1, open2: r.open2, close: r.close, view: r.view, sample: r.sample, search: r.search, closeAfterView: r.closeAfterView, blockClose: r.loaf.closeView.block, maxClose: r.loaf.closeView.max, files: r.files, filesKB: r.filesKB, block1: r.loaf.open1.block, max1: r.loaf.open1.max, block2: r.loaf.open2.block, blockView: r.loaf.view.block, panelNodes: r.panelNodes, previewNodes: r.previewNodes };
     case 'more': return { mes: r.mes, load: r.loadMs, block: r.loaf.block, perf: r.dom.perfMode, cards: r.dom.cards, evicted: r.dom.evicted, chatNodes: r.dom.chatNodes, heapMB: r.heapMB, scrollP95: r.scroll.p95, scrollMax: r.scroll.max, scrollJank: r.scroll.jank50 };
   }
   return r;

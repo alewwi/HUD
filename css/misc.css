@@ -5800,6 +5800,78 @@
 @keyframes hud-test-line { 0%, 35% { opacity: 0; } 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hud-test, .hud-test-window .t-line { animation: none; } }
 
+/* ЗППП (render/sti.js): «Сдать анализы» раскрывает бланк лаборатории —
+   бумага темы (--hud-paper), пунктир отрыва сверху, строки с точками до
+   результата. Найденное — акцентом и строкой «от кого · чем лечат».
+   Выезд бланка — только сдвигом: застывший кадр всё равно читается. */
+.hud-sti { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; width: 100%; }
+small.hud-sti-last { font-size: .8em; color: var(--hud-text-muted, #b8a9ad); overflow-wrap: break-word; }
+.hud-sti-test { width: 100%; min-width: 0; }
+.hud-sti-test > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: var(--hud-r-chip); font-size: .86em; user-select: none;
+  border: 1px solid color-mix(in srgb, var(--hud-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--hud-accent) 14%, transparent);
+  transition: background-color .15s ease, scale .1s ease;
+}
+.hud-sti-test > summary::-webkit-details-marker { display: none; }
+.hud-sti-test > summary:active { scale: .97; }
+@media (hover: hover) and (pointer: fine) { .hud-sti-test > summary:hover { background: color-mix(in srgb, var(--hud-accent) 24%, transparent); } }
+.hud-sti-test[open] > summary { opacity: .75; }
+.hud-sti-test > summary:focus-visible, .hud-sti-fate:focus-visible { outline: 2px solid var(--hud-accent); outline-offset: 2px; }
+.hud-sti-slip {
+  position: relative; box-sizing: border-box; margin-top: 10px; padding: 13px 12px 10px;
+  border-radius: 3px 3px 8px 8px; font-size: .86em; line-height: 1.35;
+  background: linear-gradient(180deg, var(--hud-paper), var(--hud-paper-2));
+  color: var(--hud-paper-ink); box-shadow: 0 2px 8px rgba(0, 0, 0, .28);
+  animation: hud-sti-slip-in .45s cubic-bezier(.2, .8, .2, 1) both;
+}
+.hud-sti-slip::before { content: ''; position: absolute; left: 7px; right: 7px; top: 4px; border-top: 1px dashed var(--hud-paper-line); }
+.hud-sti-slip-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; padding-bottom: 6px; margin-bottom: 7px; border-bottom: 1px solid var(--hud-paper-line); }
+.hud-sti-slip-head b { font-size: .86em; letter-spacing: .05em; text-transform: uppercase; }
+.hud-sti-slip-head span { font-variant-numeric: tabular-nums; color: var(--hud-paper-ink-soft); }
+.hud-sti-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.hud-sti-list > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; min-width: 0; }
+.hud-sti-list > li > span { flex: 1 1 auto; display: flex; align-items: baseline; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.hud-sti-list > li > span::after { content: ''; flex: 1 1 6px; min-width: 6px; border-bottom: 1px dotted var(--hud-paper-line); translate: 0 -3px; }
+/* Что сдавали: мазок, кровь, осмотр — маленькой меткой у названия. */
+/* :is(em, i) — иначе цвет курсива Таверны (.mes_text i) перебивает свой. */
+:is(em, i).hud-sti-probe {
+  flex: none; order: 1; font-style: normal; font-size: .72em; font-weight: 600; letter-spacing: .02em; line-height: 1;
+  padding: 2px 5px; border-radius: 999px; white-space: nowrap; color: var(--hud-paper-ink-soft, currentColor);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 28%, transparent);
+}
+:is(em, i).hud-sti-probe.is-blood { color: color-mix(in oklab, #c2343c 70%, var(--hud-paper-ink, currentColor)); }
+.hud-sti-list > li > span::after { order: 2; }
+.hud-sti-list > li > b { font-size: .9em; font-weight: 600; color: var(--hud-paper-ink-soft); white-space: nowrap; }
+/* «?» у старинного названия: нажал — рядом нынешнее имя болезни (render/sti.js, подсказкаИмени). */
+.hud-sti-what { display: inline; margin-inline-start: .3em; font-weight: 400; font-style: normal; white-space: normal; }
+.hud-sti-what > summary {
+  position: relative; display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; border-radius: 50%; list-style: none; cursor: help;
+  font-size: .72em; font-weight: 700; line-height: 1; vertical-align: .18em; color: inherit; opacity: .7;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 45%, transparent);
+}
+.hud-sti-what > summary::-webkit-details-marker { display: none; }
+/* Зона касания шире самого кружка. */
+.hud-sti-what > summary::after { content: ''; position: absolute; inset: -7px; }
+.hud-sti-what[open] > summary { opacity: 1; background: color-mix(in oklab, currentColor 16%, transparent); }
+.hud-sti-what > summary:focus-visible { outline: 2px solid color-mix(in oklab, currentColor 60%, transparent); outline-offset: 2px; }
+.hud-sti-what > span { margin-inline-start: .35em; font-size: .86em; font-style: italic; opacity: .82; overflow-wrap: anywhere; }
+.hud-sti-list > li.is-pos > span { font-weight: 700; }
+.hud-sti-list > li.is-pos > b { font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: color-mix(in oklab, var(--hud-accent) 82%, var(--hud-paper-ink)); }
+.hud-sti-list > li > small { flex: 1 1 100%; font-size: .9em; line-height: 1.4; color: var(--hud-paper-ink-soft); overflow-wrap: break-word; }
+.hud-sti-verdict { margin: 0; font-weight: 700; }
+small.hud-sti-note { display: block; margin-top: 7px; font-size: .86em; line-height: 1.4; color: var(--hud-paper-ink-soft); }
+.hud-sti-fate {
+  flex: 0 0 auto; margin-top: 2px; padding: 3px 10px; min-height: 24px; border-radius: var(--hud-r-chip);
+  border: 1px solid var(--hud-paper-line); background: transparent; color: inherit; font: inherit; font-size: .84em; cursor: pointer;
+  transition: background-color .15s ease, scale .1s ease;
+}
+.hud-sti-fate:active { scale: .97; }
+@media (hover: hover) and (pointer: fine) { .hud-sti-fate:hover { background: color-mix(in srgb, var(--hud-accent) 16%, transparent); } }
+@keyframes hud-sti-slip-in { from { transform: translateY(-6px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hud-sti-slip { animation: none; } }
+
 /* Кнопка голосового: белый треугольник на акценте терялся, когда акцент
    светлый (золото «Академии», пастель «Каваи»). Притемняем подложку. */
 .hud-voice-btn { background: color-mix(in oklab, var(--hud-accent) 72%, #000); }

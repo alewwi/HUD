@@ -13,12 +13,12 @@
 // попадают — hud-expand.js снимает их, если модель всё-таки их переписала.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { разобратьХод } from './render/carryover.js?v=23.90.30';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.30';
-import { времяХода } from './story-time.js?v=23.90.30';
-import { безОбломков, безМетки, безДавности } from './hud-expand.js?v=23.90.30';
+import { разобратьХод } from './render/carryover.js?v=23.90.31';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.31';
+import { времяХода } from './story-time.js?v=23.90.31';
+import { чистыйСписокПамяти, безМетки, безДавности } from './hud-expand.js?v=23.90.31';
 
-export { МЕТКА_ЗАПИСИ, безМетки, безДавности } from './hud-expand.js?v=23.90.30';
+export { МЕТКА_ЗАПИСИ, безМетки, безДавности } from './hud-expand.js?v=23.90.31';
 
 const ДЕНЬ = 864e5;
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -130,8 +130,9 @@ export function пометитьПамятьСнимка(снимок, chat) {
   const метка = (номер, сколько) => `[${номер}${сколько ? ' · ' + сколько : ''}] `;
   const me = объект(снимок.me) ? снимок.me : null;
   if (me) {
-    // Нумеруем те же записи, к которым развернутьПоле применит правку.
-    for (const к of ['fct', 'prm', 'gun', 'sec']) if (Array.isArray(me[к])) me[к] = безОбломков(me[к]);
+    // Нумеруем те же записи, к которым развернутьПоле применит правку: без
+    // обломков и «nc»-пунктов (старый ход с неразвёрнутым «nc»).
+    for (const к of ['fct', 'prm', 'gun', 'sec']) if (Array.isArray(me[к])) me[к] = чистыйСписокПамяти(к, me[к]);
     if (Array.isArray(me.fct)) me.fct = me.fct.map((s, i) => typeof s === 'string' ? метка('f' + (i + 1), давность(даты && даты.fct, s)) + безМетки(s) : s);
     if (Array.isArray(me.prm)) me.prm = me.prm.map((s, i) => typeof s === 'string' ? метка('p' + (i + 1), давность(даты && даты.prm, текстОбещания(безМетки(s)))) + безМетки(s) : s);
     if (Array.isArray(me.gun)) me.gun = me.gun.map((s, i) => typeof s === 'string' ? метка('g' + (i + 1), давность(даты && даты.gun, текстРужья(безМетки(s)))) + безМетки(s) : s);

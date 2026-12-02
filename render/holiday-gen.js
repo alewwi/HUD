@@ -12,13 +12,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.30';
-import { settings } from '../settings.js?v=23.90.30';
-import { старина, заклинанияВМире, дарыВМире, магияСкрыта, магияВМире, технологии } from '../era.js?v=23.90.30';
-import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.90.30';
-import { связьПраздников, разобратьПраздники, нормализоватьПраздник, праздникиМира, добавитьПраздникиМира, убратьПраздникМира, скрытыеПраздникиЭпохи, скрытьПраздникЭпохи } from './holiday-lore.js?v=23.90.30';
-import { праздникиГода } from './holidays.js?v=23.90.30';
-import { т, английский, языкЗначенийМодели } from '../i18n.js?v=23.90.30';
+import { escapeHtml, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.31';
+import { settings } from '../settings.js?v=23.90.31';
+import { старина, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, магияВМире, технологии } from '../era.js?v=23.90.31';
+import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.90.31';
+import { связьПраздников, разобратьПраздники, нормализоватьПраздник, праздникиМира, добавитьПраздникиМира, убратьПраздникМира, скрытыеПраздникиЭпохи, скрытьПраздникЭпохи } from './holiday-lore.js?v=23.90.31';
+import { праздникиГода } from './holidays.js?v=23.90.31';
+import { т, английский, языкЗначенийМодели } from '../i18n.js?v=23.90.31';
 
 export const ЖДЁМ_МС = 180000;
 export const ЛОР_СИМВОЛОВ = 40000;
@@ -50,7 +50,7 @@ const ТЕХ_КРАТКО = {
 };
 export function эпохаПраздников() {
   const магия = !магияВМире() ? 'none'
-    : (заклинанияВМире() ? 'spells and enchanted things' : дарыВМире() ? 'innate elemental gifts and spirits, no spells or magic tools' : 'present') + (магияСкрыта() ? ', hidden from ordinary society' : ', known to all');
+    : (смешаннаяМагия() ? 'learned spells among humans and innate powers among magical creatures and races' : заклинанияВМире() ? 'spells and enchanted things' : дарыВМире() ? 'innate elemental gifts and spirits, no spells or magic tools' : 'present') + (магияСкрыта() ? ', hidden from ordinary society' : ', known to all');
   return `Era: ${старина() ? 'medieval' : 'modern'}. Technology: ${ТЕХ_КРАТКО[технологии()] || ТЕХ_КРАТКО.auto}. Magic: ${магия}.`;
 }
 /** Язык ответа модели — как у значений HUD в настройках расширения: русский, английский или язык таблицы перевода. */
