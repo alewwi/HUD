@@ -14,10 +14,10 @@
 // фон. Кожа на портретах остаётся живой. Только свой набор в своей теме с
 // родными цветами показывается как нарисован.
 
-import { settings } from '../settings.js?v=23.90.33';
-import { эпоха, явнаяМагия } from '../era.js?v=23.90.33';
-import { видБлока } from './views.js?v=23.90.33';
-import { getTheme } from '../themes.js?v=23.90.33';
+import { settings } from '../settings.js?v=23.90.34';
+import { эпоха, явнаяМагия } from '../era.js?v=23.90.34';
+import { видБлока } from './views.js?v=23.90.34';
+import { getTheme } from '../themes.js?v=23.90.34';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const НАБОРЫ = ['kawaii', 'academia', 'vamp', 'cyberpunk', 'noir', 'medieval', 'fantasy', 'mafia', 'web1', 'cottage', 'ice', 'ocean', 'steampunk', 'dieselpunk', 'solarpunk', 'biopunk', 'spaceopera', 'japan', 'egypt', 'western', 'pirate', 'witch', 'voodoo', 'spacehorror', 'darkroom', 'teaparty', 'bujo'];
@@ -233,18 +233,29 @@ export const естьНабор = () => { const имя = наборТелефо�
 export function обновитьЗначки() {
   const имя = наборТелефона();
   if (имя && !загружено.has(имя)) { загрузить(имя); return; }
-  for (const кнопка of document.querySelectorAll('.hud-phone-app[data-phone-app]')) {
+  // Отпечаток нарисованного: набор и цвета, которыми он раскрашен. Тот же —
+  // значок не трогаем: функция зовётся при каждой правке вида (applyThemeColors),
+  // а замена разметки — пересчёт стилей и работа наблюдателей.
+  // Нет значков на странице — набор и не раскрашиваем (это переписало бы стили).
+  const кнопки = document.querySelectorAll('.hud-phone-app[data-phone-app]');
+  if (!кнопки.length) return;
+  const отпечаток = имя ? имя + '|' + подготовить(имя).ключ : '';
+  for (const кнопка of кнопки) {
     const место = кнопка.querySelector(':scope > span');
     if (!место) continue;
-    const новый = имя ? разметка(имя, кнопка.dataset.phoneApp) : '';
     const был = место.querySelector(':scope > svg.hud-pi');
+    if (!имя && !был) continue;
+    if (имя && был && место.dataset.piKey === отпечаток) continue;
+    const новый = имя ? разметка(имя, кнопка.dataset.phoneApp) : '';
     if (!новый) {
       // Обычный значок лежит рядом и только прячется, см. phone.js.
       if (был) был.remove();
       место.classList.remove('has-pi');
+      delete место.dataset.piKey;
       continue;
     }
     if (был) был.outerHTML = новый; else место.insertAdjacentHTML('afterbegin', новый);
     место.classList.add('has-pi');
+    место.dataset.piKey = отпечаток;
   }
 }

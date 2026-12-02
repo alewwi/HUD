@@ -16,32 +16,32 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.33';
-import { уверены } from './confirm-erase.js?v=23.90.33';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.33';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.90.33';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.33';
-import { прикрытьСырой } from './raw-guard.js?v=23.90.33';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные } from './render/phone-settings.js?v=23.90.33';
-import { кнопкиПузыря } from './render/messenger.js?v=23.90.33';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.33';
-import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.33';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, ЛИЧНЫЕ_КЛЮЧИ, themeSnapshot, parseThemeFile } from './themes.js?v=23.90.33';
-import { settings, defaultSettings, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.33';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.33';
-import { полныйПорядок } from './tabs-order.js?v=23.90.33';
-import { getWorldVotes } from './render/world.js?v=23.90.33';
-import { действиеМира } from './render/world-views.js?v=23.90.33';
-import { действиеМузыки } from './render/music.js?v=23.90.33';
-import { раскрытьПорцию } from './render/long-list.js?v=23.90.33';
-import { прогретьИсторию } from './render/carryover.js?v=23.90.33';
-import { подключитьПалитру } from './color-picker.js?v=23.90.33';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.33';
-import { замер } from './utils.js?v=23.90.33';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.33';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.33';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.33';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.33';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.34';
+import { уверены } from './confirm-erase.js?v=23.90.34';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.34';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.90.34';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.34';
+import { прикрытьСырой } from './raw-guard.js?v=23.90.34';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные } from './render/phone-settings.js?v=23.90.34';
+import { кнопкиПузыря } from './render/messenger.js?v=23.90.34';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.34';
+import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.34';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, ЛИЧНЫЕ_КЛЮЧИ, themeSnapshot, parseThemeFile, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.34';
+import { settings, defaultSettings, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.34';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.34';
+import { полныйПорядок } from './tabs-order.js?v=23.90.34';
+import { getWorldVotes } from './render/world.js?v=23.90.34';
+import { действиеМира } from './render/world-views.js?v=23.90.34';
+import { действиеМузыки } from './render/music.js?v=23.90.34';
+import { раскрытьПорцию } from './render/long-list.js?v=23.90.34';
+import { прогретьИсторию } from './render/carryover.js?v=23.90.34';
+import { подключитьПалитру } from './color-picker.js?v=23.90.34';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.34';
+import { замер } from './utils.js?v=23.90.34';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.34';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.34';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.34';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.34';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -707,13 +707,22 @@ export function initGlobalEvents(ctx) {
       // Растворение при смене темы (настройка themeSwitchFade): снимок всей
       // страницы плавно сменяется новым за ~0,2 с. Без API или при «уменьшить
       // движение» — мгновенно, как раньше.
-      плавнаяСменаТемы(() => {
-        applyThemeColors();
-        redrawPalettes();
-        // Украшения на «Авто» с разметкой по теме пересобирает index.js;
-        // после сброса — всегда: могли поменяться виды блоков.
-        document.dispatchEvent(new CustomEvent('hud-theme-changed', id ? undefined : { detail: { разметка: true } }));
-      });
+      // Включаем, когда файлы и шрифты темы готовы (не дольше ~0,6 с): иначе
+      // первый кадр шёл с новыми цветами и старым оформлением или запасным
+      // шрифтом, а потом перескакивал. Нажали другую тему, пока ждали, —
+      // включится только последняя.
+      const мояСмена = ++сменаТемыНомер;
+      const включить = () => {
+        if (мояСмена !== сменаТемыНомер) return;
+        плавнаяСменаТемы(() => {
+          applyThemeColors();
+          redrawPalettes();
+          // Украшения на «Авто» с разметкой по теме пересобирает index.js;
+          // после сброса — всегда: могли поменяться виды блоков.
+          document.dispatchEvent(new CustomEvent('hud-theme-changed', id ? undefined : { detail: { разметка: true } }));
+        });
+      };
+      готовностьТемы(settings.themePreset).then(включить, включить);
 
       syncThemeInputs();
       document.querySelectorAll('.hud-theme-preset').forEach(b => {
@@ -1481,6 +1490,47 @@ export function initGlobalEvents(ctx) {
     saveSettings(); applyThemeColors(); syncThemeInputs();
   });
 
+  // Цвет, ползунок и текстовое поле шлют input на каждый сдвиг или букву —
+  // десятки раз в секунду. Вид применяем не чаще раза за кадр, а сохраняем,
+  // когда отпустили (change) или после короткой паузы: сохранение пишет все
+  // настройки целиком, а применение перебирает всю тему. Выпадающие списки —
+  // по-прежнему сразу: там одно событие на выбор.
+  let видЖдёт = 0, сохранениеЖдёт = 0;
+  const ПОЛЯ_ПОТОКОМ = '.hud-theme-color-input, .hud-theme-range-input, .hud-theme-text-input';
+  function применитьВидПозже() {
+    if (видЖдёт) return;
+    const кадр = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f) => setTimeout(f, 16);
+    видЖдёт = кадр(() => { видЖдёт = 0; applyThemeColors(); });
+  }
+  const отменитьКадр = (id) => (typeof cancelAnimationFrame === 'function' ? cancelAnimationFrame(id) : clearTimeout(id));
+  // В фоновой вкладке кадров нет — таймер сохранения применит вид и сам.
+  function сохранитьВидСейчас() {
+    if (видЖдёт) { отменитьКадр(видЖдёт); видЖдёт = 0; applyThemeColors(); }
+    const ждало = сохранениеЖдёт;
+    clearTimeout(сохранениеЖдёт);
+    сохранениеЖдёт = 0;
+    if (ждало) saveSettings();
+  }
+  function сохранитьВидПозже() {
+    clearTimeout(сохранениеЖдёт);
+    сохранениеЖдёт = setTimeout(сохранитьВидСейчас, 400);
+  }
+  document.body.addEventListener('change', (e) => {
+    if (e.target.closest && e.target.closest(ПОЛЯ_ПОТОКОМ)) сохранитьВидСейчас();
+  });
+  // Перезагрузка или уход со вкладки сразу после правки — не теряем её.
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') window.addEventListener('pagehide', сохранитьВидСейчас);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') сохранитьВидСейчас(); });
+
+  // Мышь или палец легли на кнопку темы — её файлы качаются заранее, не
+  // применяясь (themes.js, заготовитьТему). Нажатие включает тему за один
+  // пересчёт, без кадра со старой темой без оформления.
+  const заготовить = (e) => {
+    const кнопка = e.target && e.target.closest && e.target.closest('.hud-theme-preset');
+    if (кнопка) try { заготовитьТему(кнопка.dataset.themePreset || ''); } catch (_) { /* заготовка — не повод мешать нажатию */ }
+  };
+  ['pointerover', 'pointerdown', 'focusin'].forEach(тип => document.addEventListener(тип, заготовить, { passive: true, capture: true }));
+
   document.body.addEventListener('input', function(e) {
     const themeInput = e.target.closest('.hud-theme-color-input, .hud-theme-range-input, .hud-theme-select-input, .hud-theme-text-input');
     if (themeInput) {
@@ -1512,9 +1562,14 @@ export function initGlobalEvents(ctx) {
         }
         
         settings[varKey] = новоеЗначение;
-        
-        applyThemeColors(); 
-        saveSettings();     
+
+        if (themeInput.matches(ПОЛЯ_ПОТОКОМ)) { применитьВидПозже(); сохранитьВидПозже(); }
+        else {
+          // Отложенное от ползунка не нужно: ниже вид применяется и сохраняется целиком.
+          if (видЖдёт) { отменитьКадр(видЖдёт); видЖдёт = 0; }
+          clearTimeout(сохранениеЖдёт); сохранениеЖдёт = 0;
+          applyThemeColors(); saveSettings();
+        }
         
         let displayVal = themeInput.nextElementSibling;
         if (displayVal && displayVal.tagName === 'SPAN') {
@@ -1986,6 +2041,8 @@ const ЛЁГКИЕ_ЧАСТИ = ':scope > .hud-theme-panel, :scope > .hud-os-wra
 // (имя view-transition-name у каждой из многих карточек дать нельзя — имена
 // должны быть уникальны), поэтому это растворение страницы целиком; во время
 // перехода нажатия не принимаются — он короткий.
+// Номер последнего нажатия на тему: включается только она (см. обработчик .hud-theme-preset).
+let сменаТемыНомер = 0;
 export function плавнаяСменаТемы(применить) {
   const можно = settings.themeSwitchFade === 'on' && typeof document.startViewTransition === 'function'
     && !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);

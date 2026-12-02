@@ -4,6 +4,16 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.34 — 2026-12-03
+
+### Changed
+- "🎨 Customization" responds several times faster on phones and weaker computers. Before, every step of a slider or colour, every theme and view change recalculated the styles of the whole page several times over, and the window lagged. Now it is one recalculation per step, and only for what is visible. In a test of 30 colour steps: PC 3.4 seconds instead of 10.6, phone 17 instead of 54; a single step on a phone takes about 70 ms instead of 300.
+  - While the window is open on a phone, the chat, the side panel and the floating phone underneath are not recalculated. On PC only messages far off screen are skipped; the visible chat stays as it was.
+  - Parts of the preview card outside the window are skipped too and appear as soon as you scroll to them.
+  - Colour and sliders apply once per frame and are saved right after you let go.
+  - A theme starts loading when you hover over or touch its button.
+- Switching a block view or a theme in "Customization" no longer flickers. Before, on a weak phone a view change briefly showed two cards on top of each other, a new theme could appear half-applied, and the clock was drawn in the plain font first and then "jumped" to the theme's font. Now in the light look the block swaps at once, and a theme switches on in one go once both the theme and its font have loaded; it waits no longer than 0.6 seconds. If you tap several themes quickly, the last one wins.
+
 ## 23.90.33 — 2026-12-02
 
 ### Fixed

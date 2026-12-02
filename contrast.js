@@ -186,12 +186,20 @@ export function значокКонтраста(к, { норма = НОРМА_Т�
  * Подложка чата Таверны: её цвет размытия (--SmartThemeBlurTintColor) поверх
  * тёмного. Без DOM или без темы Таверны — тёмная по умолчанию.
  */
-export function подложкаЧата() {
+// замер — значение --hud-chat-bg, если его уже знают (applyThemeColors сам
+// его ставит): тогда нашу переменную не читаем. Чтение стиля после записей на
+// <html> — это полный пересчёт страницы, поэтому applyThemeColors зовёт эту
+// функцию один раз, до записей, и передаёт замер сам.
+export function подложкаЧата(замер) {
   try {
+    if (замер !== undefined) {
+      const своя = разобратьЦвет(String(замер || '').trim());
+      if (своя) return вHex(своя);
+    }
     const стиль = getComputedStyle(document.body);
     // «Как в Таверне» знает настоящий фон под карточкой: панели бывают тёмные,
     // а сообщения — на светлой бумаге (index.js ставит переменную).
-    const своя = разобратьЦвет(стиль.getPropertyValue('--hud-chat-bg').trim());
+    const своя = замер === undefined ? разобратьЦвет(стиль.getPropertyValue('--hud-chat-bg').trim()) : null;
     if (своя) return вHex(своя);
     const v = стиль.getPropertyValue('--SmartThemeBlurTintColor').trim();
     const c = разобратьЦвет(v);

@@ -18,7 +18,8 @@
 //   more    — «показать ещё» до 260 сообщений (режим производительности) и
 //             прокрутка по ним;
 //   custom  — окно «Кастомизация»: первое и повторное открытие, смена вида
-//             блока, «Пример», буква в поиске (только по --scenarios custom).
+//             блока, «Пример», буква в поиске (только по --scenarios custom);
+//   drag    — там же: тянем цвет и ползунок, жмём темы (только по --scenarios drag).
 // Числа: длинные кадры (long-animation-frame: сумма блокировки, худший кадр,
 // виновники по скриптам), разрывы между кадрами rAF, Performance.getMetrics
 // (пересчёт стилей, раскладка, скрипт), узлы DOM и куча JS.
@@ -89,10 +90,13 @@ async function закончитьСлед(cdp) {
   return Array.isArray(j) ? j : (j.traceEvents || []);
 }
 function разобратьСлед(события) {
-  const сел = {}; let recalc = 0;
+  const сел = {}; let recalc = 0, элементов = 0, большой = 0;
   const инв = {};
+  // Время по видам работы (вложенные события считаются дважды — для ориентира).
+  const виды = {};
   for (const e of события) {
-    if (e.name === 'UpdateLayoutTree' && e.ph === 'X') recalc += (e.dur || 0);
+    if (e.ph === 'X' && e.dur && /devtools\.timeline/.test(e.cat || '')) { const v = виды[e.name] || (виды[e.name] = { ms: 0, n: 0 }); v.ms += e.dur / 1000; v.n++; }
+    if (e.name === 'UpdateLayoutTree' && e.ph === 'X') { recalc += (e.dur || 0); const n = (e.args && (e.args.elementCount ?? (e.args.endData && e.args.endData.elementCount))) || 0; элементов += n; if (n > большой) большой = n; }
     const st = e.args && e.args.selector_stats && e.args.selector_stats.selector_timings;
     if (st) for (const t of st) { const v = сел[t.selector] || (сел[t.selector] = { us: 0, attempts: 0, matches: 0 }); v.us += t['elapsed (us)'] || 0; v.attempts += t.match_attempts || 0; v.matches += t.match_count || 0; }
     if (/InvalidationTracking/.test(e.name) && e.args && e.args.data) {
@@ -102,7 +106,8 @@ function разобратьСлед(события) {
     }
   }
   return {
-    recalcMs: Math.round(recalc / 1000),
+    recalcMs: Math.round(recalc / 1000), элементов, большойПересчёт: большой,
+    виды: Object.entries(виды).sort((a, b) => b[1].ms - a[1].ms).slice(0, 20).map(([k, v]) => [Math.round(v.ms), v.n, k]),
     селекторы: Object.entries(сел).sort((a, b) => b[1].us - a[1].us).slice(0, 80).map(([s, v]) => ({ ms: +(v.us / 1000).toFixed(1), attempts: v.attempts, matches: v.matches, s: s.length > 240 ? s.slice(0, 240) + '…' : s })),
     инвалидации: Object.entries(инв).sort((a, b) => b[1] - a[1]).slice(0, 60).map(([k, n]) => ({ n, k: k.length > 300 ? k.slice(0, 300) + '…' : k })),
   };
@@ -248,7 +253,7 @@ class CDP {
   send(method, params = {}, sessionId) {
     const id = ++this.id;
     this.ws.send(JSON.stringify({ id, method, params, sessionId }));
-    return new Promise((r, j) => { this.ждут.set(id, { r, j }); setTimeout(() => { if (this.ждут.has(id)) { this.ждут.delete(id); j(new Error('CDP timeout ' + method)); } }, 180000); });
+    return new Promise((r, j) => { this.ждут.set(id, { r, j }); setTimeout(() => { if (this.ждут.has(id)) { this.ждут.delete(id); j(new Error('CDP timeout ' + method)); } }, Number(process.env.BENCH_CDP_TIMEOUT) || 180000); });
   }
 }
 
@@ -592,6 +597,92 @@ async function сценарийCustom(стр) {
   return { ...r, ...разницаМетрик(m0, m1), loaf };
 }
 
+// Окно «Кастомизация» открыто: тянем цвет акцента и ползунок свечения (по
+// событию input на кадр, как при перетаскивании), жмём две темы. Время шага —
+// от первого события до двух кадров после последнего; плюс сохранение после
+// отпускания (change). Только по --scenarios drag.
+async function сценарийDrag(стр) {
+  const чат = await стр.eval(`SillyTavern.getContext().getCurrentChatId()`);
+  if (чат !== 'perf-bench') await сценарийOpen(стр);
+  await пауза(4000);
+  const открыто = await стр.eval(`(async () => {
+    const B = window.__bench;
+    const до = performance.now() + 60000;
+    document.dispatchEvent(new Event('hud:customize'));
+    while (performance.now() < до) {
+      const о = document.getElementById('hud-custom-modal');
+      if (о && о.classList.contains('is-open') && о.querySelector('.hud-custom-preview-body .hud-os-card') && о.querySelector('.hud-theme-panel').children.length) { await B.frames2(); return true; }
+      await new Promise(r => setTimeout(r, 20));
+    }
+    return false;
+  })()`);
+  if (!открыто) throw new Error('окно не открылось');
+  await пауза(2500);
+  const итог = {};
+  // Перетаскивание: шаги — значения поля по очереди.
+  const тянуть = async (имя, селектор, значения) => {
+    const m0 = await стр.метрики();
+    const r = await стр.eval(`(async () => {
+      const B = window.__bench;
+      const поле = document.querySelector('#hud-custom-modal ${селектор}');
+      if (!поле) return { err: 'нет поля' };
+      const было = поле.value;
+      const кадр = () => new Promise(r => requestAnimationFrame(() => r()));
+      const t0 = performance.now();
+      for (const v of ${JSON.stringify(значения)}) { поле.value = v; поле.dispatchEvent(new Event('input', { bubbles: true })); await кадр(); }
+      поле.dispatchEvent(new Event('change', { bubbles: true }));
+      await B.frames2();
+      const t1 = performance.now();
+      await new Promise(r => setTimeout(r, 1200));
+      const t2 = performance.now();
+      // Назад, чтобы следующий шаг начинался с того же вида.
+      поле.value = было; поле.dispatchEvent(new Event('input', { bubbles: true })); поле.dispatchEvent(new Event('change', { bubbles: true }));
+      await new Promise(r => setTimeout(r, 1200));
+      return { ms: Math.round(t1 - t0), шагов: ${значения.length}, t0, t1, t2 };
+    })()`);
+    const m1 = await стр.метрики();
+    if (r.err) { итог[имя] = r; return; }
+    const loaf = await стр.eval(`(${СВОДКА_КАДРОВ})(${r.t0}, ${r.t2})`);
+    итог[имя] = { ms: r.ms, perStep: Math.round(r.ms / r.шагов), ...разницаМетрик(m0, m1), loaf };
+  };
+  const цвета = Array.from({ length: 30 }, (_, i) => { const h = (i * 12) % 360, f = (n) => { const k = (n + h / 30) % 12; return Math.round(255 * (0.55 - 0.45 * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }; return '#' + [f(0), f(8), f(4)].map(x => x.toString(16).padStart(2, '0')).join(''); });
+  await тянуть('color', 'input.hud-theme-color-input[data-key="accentColor"]', цвета);
+  await тянуть('range', 'input.hud-theme-range-input[data-key="glowAlpha"]', Array.from({ length: 30 }, (_, i) => String(20 + i * 2)));
+  // Темы: две разные (не текущая и не «Таверна»), потом обратно на исходную.
+  const темы = await стр.eval(`(() => { const все = [...document.querySelectorAll('#hud-custom-modal .hud-theme-preset')]; const тек = все.find(b => b.classList.contains('active')); return { было: тек ? (тек.dataset.themePreset || '') : '', иные: все.map(b => b.dataset.themePreset || '').filter(id => id && id !== 'tavern' && !(тек && id === тек.dataset.themePreset)).slice(2, 4) }; })()`);
+  const темаЗа = [];
+  for (const id of [...темы.иные, темы.было]) {
+    const m0 = await стр.метрики();
+    const r = await стр.eval(`(async () => {
+      const B = window.__bench;
+      const кн = document.querySelector('#hud-custom-modal .hud-theme-preset[data-theme-preset="${id}"]');
+      if (!кн) return { err: 'нет кнопки ${id}' };
+      const t0 = performance.now();
+      кн.click();
+      const до = performance.now() + 8000;
+      // Готово: старые файлы темы сняты, новые загрузились.
+      while (performance.now() < до) {
+        const ссылки = [...document.head.querySelectorAll('link[data-hud-theme-css]')];
+        if (!ссылки.some(l => l.dataset.hudThemeOld) && ссылки.every(l => l.sheet)) break;
+        await new Promise(r => setTimeout(r, 10));
+      }
+      await B.frames2();
+      const t1 = performance.now();
+      await new Promise(r => setTimeout(r, 1500));
+      document.querySelectorAll('.hud-toast').forEach(т => т.remove());
+      return { ms: Math.round(t1 - t0), t0, t2: performance.now() };
+    })()`);
+    const m1 = await стр.метрики();
+    if (r.err) { темаЗа.push(r); continue; }
+    const loaf = await стр.eval(`(${СВОДКА_КАДРОВ})(${r.t0}, ${r.t2})`);
+    темаЗа.push({ id, ms: r.ms, ...разницаМетрик(m0, m1), loaf });
+  }
+  итог.theme = темаЗа;
+  await стр.eval(`document.querySelector('#hud-custom-modal .hud-custom-close')?.click()`);
+  await пауза(3000);
+  return итог;
+}
+
 // Снимки последней карточки: с лёгким видом и без (только для глаз, не замер).
 async function сценарийShot(стр, профиль, прогон) {
   const файлы = [];
@@ -643,6 +734,30 @@ async function сценарийJs(стр) {
     await пауза(10000);
   }
   const итог = await стр.eval(process.env.BENCH_JS || "null");
+  // BENCH_FILM — покадровая запись экрана, пока выполняется BENCH_JS2 (после
+  // BENCH_JS): каждый новый кадр — файл <BENCH_FILM>-NNN-<мс>.jpg. Ловит
+  // вспышки и недорисованные кадры, которых не видно в итоговом снимке.
+  if (process.env.BENCH_FILM && process.env.BENCH_JS2) {
+    const кадры = [];
+    const приём = (m) => {
+      if (m.method !== 'Page.screencastFrame' || m.sessionId !== стр.s) return;
+      кадры.push({ t: m.params.metadata.timestamp, data: m.params.data });
+      стр.send('Page.screencastFrameAck', { sessionId: m.params.sessionId }).catch(() => {});
+    };
+    стр.cdp.слушатели.push(приём);
+    await стр.send('Page.startScreencast', { format: 'jpeg', quality: 70, maxWidth: Number(process.env.BENCH_FILM_W) || 300, maxHeight: 2000, everyNthFrame: 1 });
+    await пауза(600);
+    const начало = кадры.length;
+    const t0 = Date.now() / 1000;
+    let итог2 = null;
+    try { итог2 = await стр.eval(process.env.BENCH_JS2); } catch (e) { итог2 = { err: String(e.message || e) }; }
+    await пауза(Number(process.env.BENCH_FILM_MS) || 1500);
+    await стр.send('Page.stopScreencast');
+    стр.cdp.слушатели = стр.cdp.слушатели.filter(f => f !== приём);
+    const снятые = кадры.slice(Math.max(0, начало - 1));
+    снятые.forEach((к, i) => fs.writeFileSync(`${process.env.BENCH_FILM}-${String(i).padStart(3, '0')}-${Math.round((к.t - t0) * 1000)}.jpg`, Buffer.from(к.data, 'base64')));
+    return { итог, итог2, кадров: снятые.length };
+  }
   // BENCH_SHOT — снимок экрана после выражения; BENCH_JS2 — второе выражение и второй снимок.
   if (process.env.BENCH_SHOT) {
     for (const [i, выр] of [[1, null], [2, process.env.BENCH_JS2]]) {
@@ -693,7 +808,7 @@ async function прогнатьПрофиль(профиль) {
           const итог = разобратьСлед(события);
           fs.mkdirSync(ИТОГИ, { recursive: true });
           fs.writeFileSync(path.join(ИТОГИ, `${МЕТКА}-${профиль}-${прогон}-${имя}.selectors.json`), JSON.stringify(итог, null, 1));
-          if (r[имя] && !r[имя].err) r[имя].trace = { recalcMs: итог.recalcMs, top: итог.селекторы.slice(0, 12), invalidations: итог.инвалидации.slice(0, 12) };
+          if (r[имя] && !r[имя].err) r[имя].trace = { recalcMs: итог.recalcMs, виды: итог.виды, элементов: итог.элементов, большой: итог.большойПересчёт, top: итог.селекторы.slice(0, 12), invalidations: итог.инвалидации.slice(0, 12) };
         }
         if (ПРОФИЛЬ_CPU) {
           const { profile } = await стр.send('Profiler.stop');
@@ -710,6 +825,7 @@ async function прогнатьПрофиль(профиль) {
       await шаг('stream', () => сценарийStream(стр));
       await шаг('more', () => сценарийMore(стр, профиль));
       await шаг('custom', () => сценарийCustom(стр));
+      await шаг('drag', () => сценарийDrag(стр));
       await шаг('shot', () => сценарийShot(стр, профиль, прогон));
       await шаг('js', () => сценарийJs(стр));
       await шаг('light', () => сценарийLight(стр));
@@ -736,6 +852,7 @@ function кратко(имя, r) {
     case 'scroll': return { p50: r.p50, p95: r.p95, max: r.max, jank50: r.jank50, block: r.loaf.block, recalc: r.recalcMs, px: r.scrolledPx };
     case 'stream': return { prompt: r.promptBuildMs, blockPrompt: r.loafPrompt.block, p95: r.stream.p95, max: r.stream.max, jank50: r.stream.jank50, blockStream: r.loafStream.block, card: r.cardAfterEndMs, idle: r.idleAfterEndMs, blockAfter: r.loafAfter.block };
     case 'custom': return { open1: r.open1, open2: r.open2, close: r.close, view: r.view, sample: r.sample, search: r.search, closeAfterView: r.closeAfterView, blockClose: r.loaf.closeView.block, maxClose: r.loaf.closeView.max, files: r.files, filesKB: r.filesKB, block1: r.loaf.open1.block, max1: r.loaf.open1.max, block2: r.loaf.open2.block, blockView: r.loaf.view.block, panelNodes: r.panelNodes, previewNodes: r.previewNodes };
+    case 'drag': return { color: r.color && r.color.ms, colorBlock: r.color && r.color.loaf && r.color.loaf.block, colorRecalc: r.color && r.color.recalcMs, colorScript: r.color && r.color.scriptMs, range: r.range && r.range.ms, rangeBlock: r.range && r.range.loaf && r.range.loaf.block, rangeRecalc: r.range && r.range.recalcMs, theme: (r.theme || []).map(t => t.ms).join('/'), themeBlock: (r.theme || []).map(t => t.loaf && t.loaf.block).join('/'), themeRecalc: (r.theme || []).map(t => t.recalcMs).join('/') };
     case 'more': return { mes: r.mes, load: r.loadMs, block: r.loaf.block, perf: r.dom.perfMode, cards: r.dom.cards, evicted: r.dom.evicted, chatNodes: r.dom.chatNodes, heapMB: r.heapMB, scrollP95: r.scroll.p95, scrollMax: r.scroll.max, scrollJank: r.scroll.jank50 };
   }
   return r;

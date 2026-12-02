@@ -18,9 +18,9 @@
 // Ключи в vars — те же, что в settings.js. Незнакомые ключи не пишем: их
 // applyThemeColors() всё равно не читает.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.33';
-import { последнийСтильHUD } from './css-loader.js?v=23.90.33';
-import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.33';
+import { settings, defaultSettings } from './settings.js?v=23.90.34';
+import { последнийСтильHUD } from './css-loader.js?v=23.90.34';
+import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.34';
 
 const HUD_THEMES = [
   {
@@ -982,27 +982,143 @@ const МЕТКА_CSS = 'data-hud-theme-css';
 // стояли в общем каскаде: пользовательский CSS Таверны и другие расширения
 // по-прежнему идут после и перебивают так же, как раньше. Старые файлы
 // снимаем, когда новые загрузились, — без мигания голой темой.
+const файлыТемы = (id) => (светлаяТаверна(id) ? ['light'] : !id || !HUD_THEME_IDS.includes(id) ? [] : СВЕТЛЫЕ_ТЕМЫ.includes(id) ? ['light', id] : [id]);
+const МЕТКА_ЗАГОТОВКИ = 'data-hud-theme-pre';
+const ЗАГОТОВОК_НЕ_БОЛЬШЕ = 4;
+// Готов: файл разобран или уже ответил ошибкой (у заготовки — пометка): ждать его нечего.
+const загружен = (l) => { try { return !!l.sheet || l.dataset.hudThemeDone === '1'; } catch (_) { return false; } };
+
 function подключитьCSSТемы(id) {
   const head = document.head;
   if (!head) return;
-  const нужно = светлаяТаверна(id) ? ['light'] : !id || !HUD_THEME_IDS.includes(id) ? [] : СВЕТЛЫЕ_ТЕМЫ.includes(id) ? ['light', id] : [id];
+  const нужно = файлыТемы(id);
   const есть = [...head.querySelectorAll(`link[${МЕТКА_CSS}]`)];
-  const уже = есть.filter(l => !l.dataset.hudThemeOld).map(l => l.getAttribute(МЕТКА_CSS));
-  if (уже.join() === нужно.join()) return;
-  есть.forEach(l => { l.dataset.hudThemeOld = '1'; });
+  const живые = есть.filter(l => !l.dataset.hudThemeOld);
+  if (живые.map(l => l.getAttribute(МЕТКА_CSS)).join() === нужно.join()) return;
+  // Общий слой светлых тем при смене светлой на светлую остаётся на месте —
+  // не грузим и не пересчитываем его заново. Остальное уходит в «старые».
+  const оставить = new Set();
+  for (const l of живые) {
+    const имя = l.getAttribute(МЕТКА_CSS);
+    if (нужно.includes(имя) && !оставить.has(имя) && нужно.indexOf(имя) === оставить.size) оставить.add(имя);
+    else l.dataset.hudThemeOld = '1';
+  }
+  const старые = есть.filter(l => l.dataset.hudThemeOld);
   // За последней частью стилей HUD (css-loader.js), а не за style.css: части
   // теперь отдельными <link> сразу за ним.
   let после = есть.length ? есть[есть.length - 1] : последнийСтильHUD(head);
-  const новые = нужно.map(имя => {
+  const новые = нужно.filter(имя => !оставить.has(имя)).map(имя => {
+    // Заготовка (заготовитьТему: палец или мышь на кнопке темы) уже скачана и
+    // разобрана, но не применялась — включаем её, без загрузки.
+    let l = head.querySelector(`link[${МЕТКА_ЗАГОТОВКИ}="${имя}"]`);
+    // Заготовка должна стоять за предыдущим файлом: общий слой светлых тем —
+    // раньше файла темы, иначе он перебьёт её правила. Заготовки заводятся в
+    // разное время и могут оказаться выше — тогда берём свежий файл (он уже
+    // в кэше), а заготовку снимаем. 4 = DOCUMENT_POSITION_FOLLOWING.
+    if (l && после && !(после.compareDocumentPosition(l) & 4)) { l.remove(); l = null; }
+    if (l) {
+      l.removeAttribute(МЕТКА_ЗАГОТОВКИ);
+      l.setAttribute(МЕТКА_CSS, имя);
+      l.media = 'all';
+    } else {
+      l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.setAttribute(МЕТКА_CSS, имя);
+      l.href = адресCSS(имя);
+      if (после && после.parentNode === head) после.after(l); else head.appendChild(l);
+    }
+    после = l;
+    return l;
+  });
+  // Всё нужное уже загружено — старое снимаем сразу: новая тема встаёт за один
+  // пересчёт стилей, а не за два (класс темы, потом её файл) с голым кадром между.
+  if (новые.every(загружен)) { старые.forEach(l => l.remove()); return; }
+  Promise.all(новые.map(l => (загружен(l) ? null : new Promise(r => { l.addEventListener('load', r, { once: true }); l.addEventListener('error', r, { once: true }); })))).then(() => старые.forEach(l => l.remove()));
+}
+
+/** Скачать и разобрать файлы темы заранее, не применяя (media="print"):
+ *  нажатие на кнопку темы потом включает их сразу. Зовётся, когда мышь или
+ *  палец легли на кнопку темы. Лишние заготовки убираем — держим немного. */
+export function заготовитьТему(id) {
+  const head = typeof document !== 'undefined' && document.head;
+  if (!head) return;
+  const активные = new Set([...head.querySelectorAll(`link[${МЕТКА_CSS}]:not([data-hud-theme-old])`)].map(l => l.getAttribute(МЕТКА_CSS)));
+  const есть = [...head.querySelectorAll(`link[${МЕТКА_CSS}], link[${МЕТКА_ЗАГОТОВКИ}]`)];
+  let после = есть.length ? есть[есть.length - 1] : последнийСтильHUD(head);
+  for (const имя of файлыТемы(id)) {
+    if (активные.has(имя)) continue;
+    const была = head.querySelector(`link[${МЕТКА_ЗАГОТОВКИ}="${имя}"]`);
+    if (была) { порядокЗаготовок.обновить(была); continue; }
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.setAttribute(МЕТКА_CSS, имя);
+    l.media = 'print';
+    l.setAttribute(МЕТКА_ЗАГОТОВКИ, имя);
+    // Скачался — заодно начинаем качать шрифты темы, пока палец ещё на кнопке.
+    const готово = (e) => { l.dataset.hudThemeDone = '1'; if (e && e.type === 'load') загрузитьШрифтыТемы([l]); };
+    l.addEventListener('load', готово, { once: true });
+    l.addEventListener('error', готово, { once: true });
     l.href = адресCSS(имя);
     if (после && после.parentNode === head) после.after(l); else head.appendChild(l);
     после = l;
-    return new Promise(r => { l.onload = l.onerror = r; });
-  });
-  Promise.all(новые).then(() => есть.forEach(l => l.remove()));
+    порядокЗаготовок.обновить(l);
+  }
+  const заготовки = порядокЗаготовок.порядок.filter(l => l.isConnected && l.hasAttribute(МЕТКА_ЗАГОТОВКИ));
+  порядокЗаготовок.порядок = заготовки;
+  while (заготовки.length > ЗАГОТОВОК_НЕ_БОЛЬШЕ) { заготовки.shift().remove(); }
+}
+// Порядок заготовок: свежая — в конце, лишние снимаются с начала.
+const порядокЗаготовок = { порядок: [], обновить(l) { this.порядок = this.порядок.filter(x => x !== l); this.порядок.push(l); } };
+
+/* Шрифты тем приходят из Google Fonts (css/base.css) и качаются, только когда
+   текст впервые ими рисуется. Без подготовки первый кадр новой темы шёл
+   запасным шрифтом, а через миг текст перескакивал на свой — «моргание».
+   Качаем заранее: латиница, кириллица и цифры (часы). */
+const ОБРАЗЕЦ_ШРИФТА = 'AaЯя0189:';
+const шрифтыЗагружались = new Set();
+function шрифтыЛиста(лист, итог) {
+  let правила;
+  try { правила = лист.cssRules; } catch (_) { return; }
+  for (const п of правила || []) {
+    if (итог.size >= 16) return;
+    if (п.style) {
+      const семья = String(п.style.getPropertyValue('font-family') || '').split(',')[0].trim();
+      if (семья && !семья.includes('var(') && !/^(inherit|initial|unset|revert|serif|sans-serif|monospace|cursive|fantasy|system-ui)$/i.test(семья)) {
+        const вес = String(п.style.getPropertyValue('font-weight') || '').trim();
+        const начертание = String(п.style.getPropertyValue('font-style') || '').trim();
+        итог.add(`${/^italic$/i.test(начертание) ? 'italic ' : ''}${/^(\d{3}|bold)$/i.test(вес) ? вес + ' ' : ''}16px ${семья}`);
+      }
+    }
+    // Вложенные правила: @media, @supports и вложенность CSS.
+    if (п.cssRules) шрифтыЛиста(п, итог);
+  }
+}
+function загрузитьШрифтыТемы(ссылки) {
+  if (typeof document === 'undefined' || !document.fonts || typeof document.fonts.load !== 'function') return Promise.resolve();
+  const шрифты = new Set();
+  for (const l of ссылки) if (l && l.sheet) шрифтыЛиста(l.sheet, шрифты);
+  const ждём = [];
+  for (const ш of шрифты) {
+    // Уже загруженный шрифт check() подтверждает сразу — не ждём его.
+    try { if (шрифтыЗагружались.has(ш) && document.fonts.check(ш, ОБРАЗЕЦ_ШРИФТА)) continue; } catch (_) { /* странное значение — просто грузим */ }
+    шрифтыЗагружались.add(ш);
+    ждём.push(document.fonts.load(ш, ОБРАЗЕЦ_ШРИФТА).catch(() => null));
+  }
+  return Promise.all(ждём);
+}
+
+/** Тема готова к включению: её файлы скачаны и шрифты загружены — но не
+ *  дольше `мс`. Нажатие на тему ждёт этого и включает её одним кадром:
+ *  без кадра «цвета новые, оформление старое» (телефон по сети не успевает
+ *  скачать файл, пока палец на кнопке) и без перескока шрифта. */
+export function готовностьТемы(id, мс = 600) {
+  const head = typeof document !== 'undefined' && document.head;
+  if (!head) return Promise.resolve();
+  try { заготовитьТему(id); } catch (_) { /* без заготовки — включится как обычно */ }
+  const ссылки = файлыТемы(id).map(имя => head.querySelector(`link[${МЕТКА_CSS}="${имя}"]:not([data-hud-theme-old])`) || head.querySelector(`link[${МЕТКА_ЗАГОТОВКИ}="${имя}"]`)).filter(Boolean);
+  if (!ссылки.length) return Promise.resolve();
+  const файлы = Promise.all(ссылки.map(l => (загружен(l) ? null : new Promise(r => { l.addEventListener('load', r, { once: true }); l.addEventListener('error', r, { once: true }); }))));
+  const всё = файлы.then(() => загрузитьШрифтыТемы(ссылки));
+  return Promise.race([всё, new Promise(r => setTimeout(r, мс))]).catch(() => {});
 }
 
 // «Как в Таверне» на светлой теме SillyTavern: фон карточки светлый.
@@ -1016,9 +1132,12 @@ export function applyThemeClass(id) {
   const root = document.documentElement;
   if (!root) return;
   подключитьCSSТемы(id);
-  HUD_THEME_IDS.forEach(t => root.classList.remove('hud-theme-' + t));
+  // Каждый класс — сразу в нужное состояние. Раньше все классы тем снимались,
+  // а нужный ставился заново: для браузера это две смены темы и пересчёт
+  // всей страницы на каждое движение любого ползунка, даже без смены темы.
+  const нужный = id && HUD_THEME_IDS.includes(id) ? id : '';
+  HUD_THEME_IDS.forEach(t => root.classList.toggle('hud-theme-' + t, t === нужный));
   // Светлая тема Таверны (Bujo и подобные) берёт общий слой светлых тем
   // (css/themes/light.css) — своего класса темы у неё нет.
   root.classList.toggle('hud-tavern-light', светлаяТаверна(id));
-  if (id && HUD_THEME_IDS.includes(id)) root.classList.add('hud-theme-' + id);
 }

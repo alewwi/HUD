@@ -5,25 +5,25 @@
 // грузится через import() при первом открытии окна (загрузитьКастомизацию):
 // при старте ни окно, ни пример HUD не нужны.
 
-import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.90.33';
-import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.33';
-import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.90.33';
-import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.90.33';
-import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.90.33';
-import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.90.33';
-import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.90.33';
-import { makeFontOptions } from './fonts.js?v=23.90.33';
-import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.90.33';
-import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.90.33';
-import { порядокГрупп } from './tabs-order.js?v=23.90.33';
-import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.90.33';
-import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.90.33';
-import { hudБлоки } from './hud-block.js?v=23.90.33';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.33';
-import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.90.33';
-import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.90.33';
-import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.90.33';
-import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.90.33';
+import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.90.34';
+import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.34';
+import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.90.34';
+import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.90.34';
+import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.90.34';
+import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.90.34';
+import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.90.34';
+import { makeFontOptions } from './fonts.js?v=23.90.34';
+import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.90.34';
+import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.90.34';
+import { порядокГрупп } from './tabs-order.js?v=23.90.34';
+import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.90.34';
+import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.90.34';
+import { hudБлоки } from './hud-block.js?v=23.90.34';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.34';
+import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.90.34';
+import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.90.34';
+import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.90.34';
+import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.90.34';
 // Пример HUD на языке интерфейса: английский — в режиме ENG (i18n.js).
 // Язык из таблицы переводчика: английский пример с переведёнными кусками
 // (render/sample-translate.js), пересобирается при смене языка или файла.
@@ -36,16 +36,16 @@ const пример = () => {
   return примерТаблицы;
 };
 const текстПримера = (s) => (ключЯзыкаТаблицы() ? отобразитьСтроку(s, (к) => строкаТаблицы(к) || к) : s);
-import { задатьПримерСемьи } from './render/conception.js?v=23.90.33';
-import { задатьПримерЗаметок } from './turn-notes.js?v=23.90.33';
-import { задатьПримерМета } from './sample-meta.js?v=23.90.33';
-import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.90.33';
-import { привязатьИсторию } from './render/intimacy.js?v=23.90.33';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.33';
-import { собратьРисунок } from './render/lazy-svg.js?v=23.90.33';
-import { attachHelpMarks } from './help.js?v=23.90.33';
-import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.90.33';
-import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.90.33';
+import { задатьПримерСемьи } from './render/conception.js?v=23.90.34';
+import { задатьПримерЗаметок } from './turn-notes.js?v=23.90.34';
+import { задатьПримерМета } from './sample-meta.js?v=23.90.34';
+import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.90.34';
+import { привязатьИсторию } from './render/intimacy.js?v=23.90.34';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.34';
+import { собратьРисунок } from './render/lazy-svg.js?v=23.90.34';
+import { attachHelpMarks } from './help.js?v=23.90.34';
+import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.90.34';
+import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.90.34';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyCardUiState, applyThemeColors, getStContextSafe, lastLazyThunks, readCardUiState, renderHUD, saveSettings, РАЗДЕЛИТЕЛИ, РАМКИ_ПОРТРЕТА, УГЛЫ_ШАПКИ, видыМенялись, выбор, перерисоватьКарточкиЧата, путьУзла.
@@ -677,7 +677,12 @@ export function собратьПросмотр(окно) {
   // Старая разметка остаётся поверх новой и растворяется: перекрёстный
   // переход без «провала» яркости и без скачка высоты. Узлы не переносим —
   // перенос сбросил бы их прокрутку, и старая карточка мигнула бы началом.
-  const старые = прежняя ? Array.from(место.children) : [];
+  // В лёгком виде (телефоны и сенсорные экраны, css/lite.css) — без
+  // растворения: две полные карточки разом и лишние пересчёты старой там
+  // ощутимо тормозят. Новая встаёт на место старой сразу, с той же вкладкой
+  // и прокруткой (переходы в ней выключены — hud-swap-new ниже).
+  const плавно = !document.documentElement.classList.contains('hud-lite');
+  const старые = прежняя && плавно ? Array.from(место.children) : [];
   старые.forEach(узел => {
     узел.classList.add('hud-swap-old');
     узел.setAttribute('aria-hidden', 'true');
@@ -734,7 +739,7 @@ export function собратьПросмотр(окно) {
     снаружи.forEach(([узел, сверху]) => { узел.scrollTop = сверху; });
   };
   вернуть();
-  if (старые.length) {
+  if (прежняя) {
     // Отложенные рисунки и шрифты меняют высоту в первые кадры —
     // прокрутку ставим ещё раз, пока старая карточка растворяется.
     requestAnimationFrame(() => {
@@ -745,10 +750,199 @@ export function собратьПросмотр(окно) {
       старые.forEach(узел => узел.classList.add('is-leaving'));
     });
     setTimeout(вернуть, 180);
-    setTimeout(() => { старые.forEach(узел => узел.remove()); вернуть(); }, 420);
+    if (старые.length) setTimeout(() => { старые.forEach(узел => узел.remove()); вернуть(); }, 420);
   }
   окно.querySelector('.hud-custom-source').textContent = откуда;
   заполнитьКартинки(окно);
+  // Далёкие от края части нового примера — не обсчитывать (подключитьПримерЗаКраем).
+  спрятатьПримерПозже(окно, 500);
+}
+
+/* Чат на ПК под окном. Он виден сквозь затемнение, но каждая правка цвета или
+   ползунка пересчитывает стили всей страницы, и больше половины этой работы —
+   сообщения за краем чата, которых не видно. Пока окно открыто, браузер их не
+   обсчитывает (content-visibility: auto). Высоту каждого держим ровно прежней,
+   чтобы прокрутка не сдвинулась ни на пиксель. Видимые сообщения не трогаем
+   совсем, поэтому чат под затемнением выглядит как раньше. На телефоне окно
+   на весь экран, и чат прячется целиком (css/misc.css). */
+/* Пример в окне виден лишь частично: окно показывает кусок карточки, а
+   остальное ниже края. Каждая правка цвета или ползунка пересчитывает стили
+   всей карточки, и на телефоне это девять десятых всей работы шага. Части
+   примера, которые сейчас далеко за краем, браузер не обсчитывает
+   (content-visibility: hidden). Размер каждой держим ровно прежним, поэтому
+   ничего не сдвигается. При прокрутке части возвращаются заранее, ещё на
+   подъезде к краю. Нажатие в примере (вкладка, «клик ведёт к настройке»)
+   сначала возвращает всё, и пример работает как обычно. Заново прячем, когда
+   берутся за настройки слева: именно тогда шаги идут один за другим. */
+const ID_ПРИМЕРА_ЗА_КРАЕМ = 'hud-custom-preview-offscreen';
+const МЕТКА_ЗА_КРАЕМ = 'data-hud-pv';
+const заКраем = { правила: new Map(), счёт: 0, кадр: 0, таймер: 0, ширина: 0 };
+
+function картаПримера(окно) {
+  return окно && окно.classList.contains('is-open') ? окно.querySelector('.hud-custom-preview-body .hud-os-card:not(.hud-swap-old)') : null;
+}
+// Видимая часть примера и запас вокруг: в запасе ничего не прячем, оттуда
+// часть возвращается раньше, чем покажется.
+function областьПримера(окно) {
+  const прокрутка = окно.querySelector('.hud-custom-preview');
+  if (!прокрутка) return null;
+  const r = прокрутка.getBoundingClientRect();
+  const верх = Math.max(r.top, 0), низ = Math.min(r.bottom, window.innerHeight || r.bottom);
+  if (!(низ > верх)) return null;
+  const запас = Math.max(200, (низ - верх) / 2);
+  return { верх, низ, отВерх: верх - запас, доНиз: низ + запас };
+}
+function записатьПравилаЗаКраем() {
+  let ст = document.getElementById(ID_ПРИМЕРА_ЗА_КРАЕМ);
+  if (!заКраем.правила.size) { if (ст) ст.remove(); return; }
+  if (!ст) { ст = document.createElement('style'); ст.id = ID_ПРИМЕРА_ЗА_КРАЕМ; document.head.appendChild(ст); }
+  ст.textContent = [...заКраем.правила.values()].join('\n');
+}
+/** Вернуть все спрятанные части примера (или только из старой карточки — без разницы: метки снимаются везде). */
+function вернутьПримерЦеликом() {
+  for (const эл of document.querySelectorAll(`#hud-custom-modal [${МЕТКА_ЗА_КРАЕМ}]`)) эл.removeAttribute(МЕТКА_ЗА_КРАЕМ);
+  заКраем.правила.clear();
+  записатьПравилаЗаКраем();
+}
+// Части, подъехавшие к краю при прокрутке или растяжке, — обратно.
+function вернутьБлизкие(окно) {
+  const область = областьПримера(окно);
+  if (!область) return;
+  let было = false;
+  for (const эл of окно.querySelectorAll(`[${МЕТКА_ЗА_КРАЕМ}]`)) {
+    const r = эл.getBoundingClientRect();
+    if (r.bottom >= область.отВерх && r.top <= область.доНиз) {
+      заКраем.правила.delete(эл.getAttribute(МЕТКА_ЗА_КРАЕМ));
+      эл.removeAttribute(МЕТКА_ЗА_КРАЕМ);
+      было = true;
+    }
+  }
+  if (было) записатьПравилаЗаКраем();
+}
+// content-visibility не действует на строчные куски, ячейки таблиц и SVG.
+const годитсяДляПропуска = (с) => !/^(none|contents|inline|ruby|table-)/.test(с.display) || /^inline-(block|flex|grid)$/.test(с.display);
+function спрятатьПримерЗаКраем(окно) {
+  const карта = картаПримера(окно);
+  if (!карта) return;
+  const область = областьПримера(окно);
+  if (!область) return;
+  // Метки старой карточки (после пересборки) больше не нужны.
+  for (const [ид] of заКраем.правила) if (!окно.querySelector(`[${МЕТКА_ЗА_КРАЕМ}="${ид}"]`)) заКраем.правила.delete(ид);
+  // Сначала только чтения — раскладка считается один раз, — потом записи.
+  const найдено = [];
+  const обойти = (эл, глуб) => {
+    for (const ч of эл.children) {
+      if (ч.hasAttribute(МЕТКА_ЗА_КРАЕМ) || ч instanceof SVGElement) continue;
+      const r = ч.getBoundingClientRect();
+      if (!r.width && !r.height) continue;
+      if (r.bottom < область.отВерх || r.top > область.доНиз) {
+        // Мелочь прятать незачем: выигрыша нет, а метка — запись в DOM.
+        if (ч.getElementsByTagName('*').length < 3) continue;
+        const с = getComputedStyle(ч);
+        if (!годитсяДляПропуска(с) || с.position === 'fixed' || с.contentVisibility !== 'visible') continue;
+        найдено.push([ч, r, с]);
+        continue;
+      }
+      // Целиком на виду — внутри прятать нечего; на границе — смотрим глубже.
+      if (глуб < 14 && !(r.top >= область.верх && r.bottom <= область.низ)) обойти(ч, глуб + 1);
+    }
+  };
+  обойти(карта, 0);
+  if (!найдено.length) return;
+  const размеры = найдено.map(([ч, r, с]) => {
+    const w = r.width - (parseFloat(с.paddingLeft) || 0) - (parseFloat(с.paddingRight) || 0) - (parseFloat(с.borderLeftWidth) || 0) - (parseFloat(с.borderRightWidth) || 0);
+    const h = r.height - (parseFloat(с.paddingTop) || 0) - (parseFloat(с.paddingBottom) || 0) - (parseFloat(с.borderTopWidth) || 0) - (parseFloat(с.borderBottomWidth) || 0);
+    // В колонке flex с ограниченной высотой часть без содержимого сжалась бы.
+    const родитель = ч.parentElement ? getComputedStyle(ч.parentElement) : null;
+    const колонка = родитель && /flex/.test(родитель.display) && /column/.test(родитель.flexDirection);
+    return [ч, Math.max(0, w), Math.max(0, h), колонка];
+  });
+  for (const [ч, w, h, колонка] of размеры) {
+    const ид = String(++заКраем.счёт);
+    ч.setAttribute(МЕТКА_ЗА_КРАЕМ, ид);
+    заКраем.правила.set(ид, `#hud-custom-modal [${МЕТКА_ЗА_КРАЕМ}="${ид}"]{content-visibility:hidden;contain-intrinsic-size:${w.toFixed(2)}px ${h.toFixed(2)}px${колонка ? ';flex-shrink:0' : ''}}`);
+  }
+  записатьПравилаЗаКраем();
+}
+function спрятатьПримерПозже(окно, мс) {
+  clearTimeout(заКраем.таймер);
+  // Пересборка дорисовывает рисунки и шрифты ещё в первые кадры (собратьПросмотр
+  // ставит прокрутку повторно на 180 и 420 мс) — меряем после.
+  заКраем.таймер = setTimeout(() => { заКраем.таймер = 0; requestAnimationFrame(() => { try { спрятатьПримерЗаКраем(окно); } catch (e) { вернутьПримерЦеликом(); console.warn('[HUD] пример за краем:', e); } }); }, мс);
+}
+function подключитьПримерЗаКраем(окно) {
+  const прокрутка = окно.querySelector('.hud-custom-preview');
+  const настройки = окно.querySelector('.hud-custom-settings');
+  if (!прокрутка || !настройки) return;
+  const ближеПозже = () => {
+    if (заКраем.кадр || !заКраем.правила.size) return;
+    заКраем.кадр = requestAnimationFrame(() => { заКраем.кадр = 0; вернутьБлизкие(окно); });
+  };
+  // scroll не всплывает: ловим на погружении — и окно примера, и прокрутки внутри карточки.
+  прокрутка.addEventListener('scroll', ближеПозже, { capture: true, passive: true });
+  // Граница примера и настроек на телефоне и размер окна. Ширина поменялась —
+  // поменялась раскладка всей карточки, прежние размеры частей неверны.
+  // Высота самой карточки (шрифт, отступы, тема) — спрятанное снизу могло
+  // подъехать к краю без всякой прокрутки.
+  const тело = окно.querySelector('.hud-custom-preview-body');
+  if (typeof ResizeObserver === 'function') {
+    const набл = new ResizeObserver(() => {
+      const ш = Math.round(прокрутка.clientWidth);
+      if (ш !== заКраем.ширина) { заКраем.ширина = ш; if (заКраем.правила.size) вернутьПримерЦеликом(); return; }
+      ближеПозже();
+    });
+    набл.observe(прокрутка);
+    if (тело) набл.observe(тело);
+  }
+  // Нажатие в примере — до его обработчиков: вкладки и переходы видят всю карточку.
+  // Фокус в примере (Tab с клавиатуры) — тоже: спрятанное браузер пропускает
+  // при переходе по Tab, и часть кнопок проскочила бы.
+  const вернутьВсё = () => { if (заКраем.правила.size) вернутьПримерЦеликом(); };
+  прокрутка.addEventListener('click', вернутьВсё, { capture: true });
+  прокрутка.addEventListener('focusin', вернутьВсё, { capture: true });
+  // Взялись за настройку — прячем заново (у части, вернувшейся при прокрутке, могли появиться свои далёкие куски).
+  let прошлый = 0;
+  const заново = () => {
+    const сейчас = performance.now();
+    if (сейчас - прошлый < 300 || заКраем.таймер) return;
+    прошлый = сейчас;
+    try { спрятатьПримерЗаКраем(окно); } catch (e) { вернутьПримерЦеликом(); console.warn('[HUD] пример за краем:', e); }
+  };
+  ['pointerdown', 'keydown', 'focusin'].forEach(тип => настройки.addEventListener(тип, заново, { capture: true, passive: true }));
+}
+
+const ID_ЧАТА_ЗА_КРАЕМ = 'hud-custom-offscreen-chat';
+function убратьЧатЗаКраем() {
+  const ст = document.getElementById(ID_ЧАТА_ЗА_КРАЕМ);
+  if (ст) ст.remove();
+}
+function спрятатьЧатЗаКраем() {
+  убратьЧатЗаКраем();
+  const чат = document.getElementById('chat');
+  if (!чат || typeof CSS === 'undefined' || !CSS.supports || !CSS.supports('content-visibility', 'auto')) return;
+  if (typeof matchMedia === 'function' && matchMedia('(max-width: 800px)').matches) return;
+  const вид = чат.getBoundingClientRect();
+  if (!вид.height) return;
+  // С запасом в высоту чата: сообщения у самого края браузер всё равно рисует.
+  const запас = вид.height;
+  const правила = [];
+  // Только чтения, без записей между ними: раскладка считается один раз.
+  // flex-shrink: 0 — #chat у Таверны колонка flex, и сообщение без
+  // содержимого для раскладки иначе сжалось бы почти в ноль.
+  for (const mes of чат.querySelectorAll(':scope > .mes[mesid]')) {
+    const r = mes.getBoundingClientRect();
+    if (!r.height || (r.bottom > вид.top - запас && r.top < вид.bottom + запас)) continue;
+    const с = getComputedStyle(mes);
+    // Свёрнутое сообщение занимает высоту содержимого — без полей и рамки.
+    const h = r.height - (parseFloat(с.paddingTop) || 0) - (parseFloat(с.paddingBottom) || 0) - (parseFloat(с.borderTopWidth) || 0) - (parseFloat(с.borderBottomWidth) || 0);
+    if (!(h >= 0)) continue;
+    правила.push(`#chat > .mes[mesid="${CSS.escape(mes.getAttribute('mesid'))}"]{content-visibility:auto;contain-intrinsic-height:auto ${h.toFixed(2)}px;flex-shrink:0}`);
+  }
+  if (!правила.length) return;
+  const ст = document.createElement('style');
+  ст.id = ID_ЧАТА_ЗА_КРАЕМ;
+  ст.textContent = правила.join('\n');
+  document.head.appendChild(ст);
 }
 
 export function закрытьКастомизацию() {
@@ -756,6 +950,8 @@ export function закрытьКастомизацию() {
   if (!окно || !окно.classList.contains('is-open')) return;
   окно.classList.remove('is-open');
   document.documentElement.classList.remove('hud-custom-open');
+  // Сообщения за краем — снова как обычно, до перерисовки карточек чата ниже.
+  убратьЧатЗаКраем();
   задатьПримерСемьи(null);
   задатьПримерКубика(null);
   задатьПримерЗаметок(null);
@@ -771,6 +967,8 @@ export function закрытьКастомизацию() {
   });
   // Правую карточку убираем: в ней тысяча узлов, а окно закрыто.
   окно.querySelector('.hud-custom-preview-body').innerHTML = '';
+  clearTimeout(заКраем.таймер); заКраем.таймер = 0;
+  вернутьПримерЦеликом();
   if (основа.видыМенялись) { основа.видыМенялись = false; основа.перерисоватьКарточкиЧата(); }
 }
 
@@ -1008,7 +1206,10 @@ export function открытьКастомизацию() {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !document.querySelector('.hud-rel-graph.is-expanded, .hud-modal-overlay')) закрытьКастомизацию();
     });
+    подключитьПримерЗаКраем(окно);
   }
+  // До записей на страницу: замер сообщений не заставляет раскладывать её лишний раз.
+  try { спрятатьЧатЗаКраем(); } catch (e) { убратьЧатЗаКраем(); console.warn('[HUD] чат под окном:', e); }
   окно.classList.add('is-open');
   document.documentElement.classList.add('hud-custom-open');
   // Граница просмотра и настроек — по запомненной доле, когда окно видно.

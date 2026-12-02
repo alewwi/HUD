@@ -38,7 +38,7 @@
 // мир современный, но люди пишут друг другу письма (письма вместо телефона или
 // вместе с ним).
 
-import { settings } from './settings.js?v=23.90.33';
+import { settings } from './settings.js?v=23.90.34';
 
 export const ЭПОХИ = ['modern', 'fantasy-modern', 'medieval', 'fantasy-medieval'];
 // mixed — и то и другое: люди учатся заклинаниям (школы, руны, порталы),
@@ -136,14 +136,17 @@ export const магияОблика = () => (фэнтези() ? магия() : �
 /** Блок в обличье магии: при общедоступной — пока не возвращён к современному, при скрытой — только выбранный. */
 export const блокПодМагию = (ключ) => (фэнтези() ? !современныйВид(ключ) : подМагию(ключ));
 
+// Метка на корне — только если изменилась (запись того же значения будит наблюдателей).
+const задатьМетку = (эл, ключ, знач) => { if (знач == null) { if (ключ in эл.dataset) delete эл.dataset[ключ]; } else if (эл.dataset[ключ] !== знач) эл.dataset[ключ] = знач; };
+
 /** Эпоха и магия — атрибутами на корне страницы: стили фэнтези выбираются по ним. */
 export function отметитьЭпоху(root = typeof document !== 'undefined' ? document.documentElement : null) {
   if (!root || !root.dataset) return;
-  root.dataset.hudEra = эпоха();
+  задатьМетку(root, 'hudEra', эпоха());
   // Буквицы средневековья (css/medieval-extra.css): по настройке initials.
-  if (старина() && settings.initials !== false) root.dataset.hudInitials = '1'; else delete root.dataset.hudInitials;
+  задатьМетку(root, 'hudInitials', старина() && settings.initials !== false ? '1' : null);
   // Переменные цвета фэнтези-видов висят на data-hud-magic; при скрытой магии
   // эпоха на корне остаётся обычной — общий колдовской оттенок не включается.
   const м = магияОблика();
-  if (м) root.dataset.hudMagic = м; else delete root.dataset.hudMagic;
+  задатьМетку(root, 'hudMagic', м || null);
 }

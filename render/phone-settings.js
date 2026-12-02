@@ -11,15 +11,15 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном } from '../settings.js?v=23.90.33';
-import { полеВкл } from '../deep-fields.js?v=23.90.33';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.33';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.33';
-import { т, английский } from '../i18n.js?v=23.90.33';
-import { G_ICONS } from './icons.js?v=23.90.33';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.33';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.33';
-import { makeFontOptions } from '../fonts.js?v=23.90.33';
+import { settings, унаследованноеТелефоном } from '../settings.js?v=23.90.34';
+import { полеВкл } from '../deep-fields.js?v=23.90.34';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.34';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.34';
+import { т, английский } from '../i18n.js?v=23.90.34';
+import { G_ICONS } from './icons.js?v=23.90.34';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.34';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.34';
+import { makeFontOptions } from '../fonts.js?v=23.90.34';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -91,26 +91,30 @@ export const ПРИЛОЖЕНИЯ_ТЕЛЕФОНА = [['phoneAppCalls', 'Зво�
   ['phoneAppWallet', 'Кошелёк'], ['phoneAppCalendar', 'Календарь'], ['phoneAppGallery', 'Галерея'], ['phoneAppNotes', 'Заметки'], ['phoneAppMaps', 'Карты'],
   ['phoneAppSearch', 'Поиск'], ['phoneAppMusic', 'Музыка'], ['phoneAppRumors', 'Слухи']];
 
+// Метка на корне — только если изменилась: запись того же значения будит
+// наблюдателей Таверны, а Кастомизация зовёт это на каждый шаг ползунка.
+const задатьМетку = (эл, ключ, знач) => { if (знач == null) { if (ключ in эл.dataset) delete эл.dataset[ключ]; } else if (эл.dataset[ключ] !== знач) эл.dataset[ключ] = знач; };
+
 // Значение на корне страницы — вид выбирается стилями, без перерисовки карточек.
 export function применитьВидТелефона(root) {
   if (!root || !root.dataset) return;
   const из = (список, ключ) => (список.some(([к]) => к === settings[ключ]) ? settings[ключ] : список[0][0]);
-  root.dataset.hudPhone = из(ВИДЫ_АППАРАТА, 'phoneDevice');
-  root.dataset.hudPhoneCracks = из(ТРЕЩИНЫ, 'phoneCracks');
-  root.dataset.hudPhoneNotif = из(СТИЛИ_УВЕДОМЛЕНИЙ, 'phoneNotifStyle');
-  root.dataset.hudPhoneClock = из(ЧАСЫ_БЛОКИРОВКИ, 'phoneLockClock');
+  задатьМетку(root, 'hudPhone', из(ВИДЫ_АППАРАТА, 'phoneDevice'));
+  задатьМетку(root, 'hudPhoneCracks', из(ТРЕЩИНЫ, 'phoneCracks'));
+  задатьМетку(root, 'hudPhoneNotif', из(СТИЛИ_УВЕДОМЛЕНИЙ, 'phoneNotifStyle'));
+  задатьМетку(root, 'hudPhoneClock', из(ЧАСЫ_БЛОКИРОВКИ, 'phoneLockClock'));
   // Часы блокировки: размер, начертание, цвет, дата (css/phone-skins.css).
   if (root.style && root.style.setProperty) {
     root.style.setProperty('--hud-lock-k', String(числоИли(settings.phoneLockScale, 60, 140, 100) / 100));
     const цвет = ЦВЕТ.test(String(settings.phoneLockColor || '')) ? settings.phoneLockColor : '';
     if (цвет) root.style.setProperty('--hud-lock-ink', цвет); else root.style.removeProperty('--hud-lock-ink');
-    if (цвет) root.dataset.hudLockInk = '1'; else delete root.dataset.hudLockInk;
+    задатьМетку(root, 'hudLockInk', цвет ? '1' : null);
   }
   const вес = String(settings.phoneLockWeight || '');
-  if (НАЧЕРТАНИЯ_ЧАСОВ.some(([к]) => к && к === вес)) root.dataset.hudLockW = вес; else delete root.dataset.hudLockW;
-  if (settings.phoneLockDate === false) root.dataset.hudLockDate = 'off'; else delete root.dataset.hudLockDate;
+  задатьМетку(root, 'hudLockW', НАЧЕРТАНИЯ_ЧАСОВ.some(([к]) => к && к === вес) ? вес : null);
+  задатьМетку(root, 'hudLockDate', settings.phoneLockDate === false ? 'off' : null);
   const пузырь = String(settings.phoneBubbleStyle || '');
-  if (пузырь !== 'classic' && ВИДЫ_ПУЗЫРЕЙ.some(([к]) => к === пузырь)) root.dataset.hudBub = пузырь; else delete root.dataset.hudBub;
+  задатьМетку(root, 'hudBub', пузырь !== 'classic' && ВИДЫ_ПУЗЫРЕЙ.some(([к]) => к === пузырь) ? пузырь : null);
   // Аватарки в чатах на узком экране (css/compact.css): общий выключатель и где.
   if (root.classList) {
     const есть = settings.phoneChatAvatars !== false;
@@ -914,7 +918,7 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.33');
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.34');
     if (добавитьПодсказку('wallpaper', английский() ? `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${имяФона(что)}` : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после)) document.dispatchEvent(new CustomEvent('hud:hints'));
   } catch (e) { console.warn('[TavernOS HUD] обои: заметка модели', e); }
 }

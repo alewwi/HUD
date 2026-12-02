@@ -6092,6 +6092,11 @@ html.hud-custom-open body { overflow: hidden; }
   .hud-custom-preview { padding: 8px; }
   .hud-custom-settings { border-right: 0; }
   .hud-custom-settings .hud-theme-panel { padding: 10px 12px 28px; }
+  /* Окно закрывает весь экран: чат, боковую панель HUD и плавающий телефон
+     под ним не видно. Пока оно открыто, браузер их не пересчитывает — иначе
+     каждый сдвиг цвета или ползунка пересчитывал весь чат с карточками.
+     Прокрутка и раскладка чата сохраняются, после закрытия всё на месте. */
+  html.hud-custom-open :is(#sheld, #hud-side, .hud-pf) { content-visibility: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hud-custom-overlay.is-open .hud-custom-dialog { animation: hud-fade-in .2s ease; }

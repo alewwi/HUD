@@ -665,7 +665,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.33**:
+The latest version is **23.90.34**:
+
+- "🎨 Customization" is several times faster on phones and weaker PCs: a colour step on a phone takes about 70 ms instead of 300; view and theme changes no longer flicker.
 
 - "🌱 What it takes to heal" can be edited in ✎ mode — tap the line's text; the scar window opens in every scar view.
 
