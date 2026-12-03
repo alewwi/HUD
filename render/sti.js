@@ -26,16 +26,16 @@
 // (номер и свайп). Ни одного живого — акт не в счёт, и заражения от него тоже;
 // вернул свайп — вернулись и они.
 
-import { settings } from '../settings.js?v=23.90.35-omega.1';
-import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.35-omega.1';
-import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.35-omega.1';
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.35-omega.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.35-omega.1';
-import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.90.35-omega.1';
-import { английский, языкЗначенийМодели } from '../i18n.js?v=23.90.35-omega.1';
-import { безМатки } from '../cast.js?v=23.90.35-omega.1';
-import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.90.35-omega.1';
-import { дм } from './conception.js?v=23.90.35-omega.1';
+import { settings } from '../settings.js?v=23.90.36-omega.1';
+import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.36-omega.1';
+import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.36-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.36-omega.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.36-omega.1';
+import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.90.36-omega.1';
+import { английский, языкЗначенийМодели } from '../i18n.js?v=23.90.36-omega.1';
+import { безМатки } from '../cast.js?v=23.90.36-omega.1';
+import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.90.36-omega.1';
+import { дм } from './conception.js?v=23.90.36-omega.1';
 
 const КЛЮЧ = 'tavernosHudSti';
 const Д = 864e5;

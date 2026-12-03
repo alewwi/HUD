@@ -152,8 +152,13 @@ settings.era = 'modern';
 проверить('английская инструкция модели — без кириллицы (эпохи, сцена и вне её)', !русское.length, русское.slice(0, 8).join(' · '));
 settings.language = 'ru';
 const ру = await window.__tavernosHudPrompt({ nsfw: false });
-проверить('русская инструкция кончается просьбой писать по-русски', /Write all HUD values in Russian, even if earlier HUDs used another language\.\n<\/hud_instructions>/.test(ру));
-проверить('русская инструкция осталась русской (примеры значений)', /write values in Russian/.test(ру) && К.test(ру));
+проверить('русская инструкция кончается просьбой писать по-русски', /Write all HUD values in Russian[^\n]*, even if earlier HUDs used another language\.\n<\/hud_instructions>/.test(ру));
+// Примеры значений и в русской инструкции английские (короче в токенах),
+// язык значений задают строки LANG.
+// Перехваты: личный чат — по имени собеседника, канал не переходит к другому
+// человеку (иначе HUD склеивал две личные переписки в одну «группу»).
+проверить('перехваты: правило названий чатов', ру.includes('a private chat is named after the other person') && ру.includes('never reused for someone else'));
+проверить('русская инструкция: значения по-русски, примеры без кириллицы', /write values in Russian/.test(ру) && !К.test(ру), (ру.match(/[^\n]{0,40}[а-яё][^\n]{0,40}/i) || [''])[0]);
 settings.language = 'en';
 
 // --- CSS: подписи в content -------------------------------------------------

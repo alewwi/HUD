@@ -25,8 +25,8 @@
 // (settings.omegaCarry): омега — может; у альф и бет решает обычный пол, а в
 // классическом омегаверсе альфа не беременеет и при женском теле.
 
-import { escapeHtml, applyTooltips, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.35-omega.1';
-import { найтиСвойВторичный } from '../omega-kinds.js?v=23.90.35-omega.1';
+import { escapeHtml, applyTooltips, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.36-omega.1';
+import { найтиСвойВторичный } from '../omega-kinds.js?v=23.90.36-omega.1';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const пусто = (s) => !s || /^(?:empty|none|нет|—|-)$/i.test(String(s).trim());
