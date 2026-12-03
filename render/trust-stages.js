@@ -24,13 +24,13 @@
 // к кому», потолок и номер хода, с которого он действует. Старые ходы до
 // этого номера рисуются как модель их написала.
 
-import { settings } from '../settings.js?v=23.90.37';
-import { namesLikelySame } from '../names.js?v=23.90.37';
-import { escapeHtml, flattenFieldValue, именаГруппы, getSafeUserName } from '../utils.js?v=23.90.37';
-import { полеВкл } from '../deep-fields.js?v=23.90.37';
-import { английский, тМодели } from '../i18n.js?v=23.90.37';
-import { ико } from './view-icons.js?v=23.90.37';
-import { прошлоеЛи, идётФлешбэк, картаВремени } from '../story-time.js?v=23.90.37';
+import { settings } from '../settings.js?v=23.90.38';
+import { namesLikelySame } from '../names.js?v=23.90.38';
+import { escapeHtml, flattenFieldValue, именаГруппы, getSafeUserName } from '../utils.js?v=23.90.38';
+import { полеВкл } from '../deep-fields.js?v=23.90.38';
+import { английский, тМодели } from '../i18n.js?v=23.90.38';
+import { ико } from './view-icons.js?v=23.90.38';
+import { прошлоеЛи, идётФлешбэк, картаВремени } from '../story-time.js?v=23.90.38';
 
 const КЛЮЧ = 'tavernosHudTrust';
 

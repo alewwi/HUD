@@ -17,9 +17,9 @@
 // в кодах (hud-snapshot.js, HUDвКодах).
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { namesLikelySame } from './names.js?v=23.90.37';
-import { блокКакБыл } from './hud-block.js?v=23.90.37';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.37';
+import { namesLikelySame } from './names.js?v=23.90.38';
+import { блокКакБыл } from './hud-block.js?v=23.90.38';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.38';
 
 export const NC = /^\s*(?:nc|n\/c|no change|unchanged)\s*\.?\s*$/i;
 export const ПОЛЯ_NC = ['Ap', 'C', 'Kn', 'Ft', 'NG', 'SxL'];
@@ -503,8 +503,11 @@ const деньСцены = (h) => нормаТекста(h && объект(h.sc)
 // В снимке у фактов, ружей и секретов стоят номер и давность. Номер — позиция
 // в прошлом HUD: «[f3] новый текст» меняет третий факт, «- [f3]» убирает его.
 // Пометки в сообщение не идут: если модель их переписала, они снимаются.
-export const МЕТКА_ЗАПИСИ = /^\s*\[\s*([fgsp]\d{1,3})?\s*(?:·\s*)?(?:today|yesterday|a year ago|\d+ (?:days?|weeks?|months?|years?) ago)?\s*\]\s*/i;
-const ДАВНОСТЬ_ЭПИЗОДА = /(^|;\s*)\[(?:today|yesterday|a year ago|\d+ (?:days?|weeks?|months?|years?) ago)\]\s*/gi;
+// Давность модель переписывает и по-своему: «[3d ago]», «[2w ago]», «[long ago]» —
+// это тоже пометка, а не текст воспоминания.
+const ДАВНОСТЬ = String.raw`(?:today|yesterday|long ago|a year ago|\d+ (?:days?|weeks?|months?|years?) ago|\d+\s?(?:d|w|wk|mo|m|y|yr|h)\.?\s?ago)`;
+export const МЕТКА_ЗАПИСИ = new RegExp(String.raw`^\s*\[\s*([fgsp]\d{1,3})?\s*(?:·\s*)?${ДАВНОСТЬ}?\s*\]\s*`, 'i');
+const ДАВНОСТЬ_ЭПИЗОДА = new RegExp(String.raw`(^|;\s*)\[${ДАВНОСТЬ}\]\s*`, 'gi');
 export const безМетки = (s) => typeof s === 'string' ? s.replace(МЕТКА_ЗАПИСИ, '') : s;
 export const безДавности = (s) => typeof s === 'string' ? s.replace(ДАВНОСТЬ_ЭПИЗОДА, '$1') : s;
 /** «[f3] …», «- [f3]», секрет с "id": "s3" → индекс 2 в прошлом списке; иначе -1. */

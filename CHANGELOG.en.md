@@ -4,6 +4,19 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.38 — 2026-12-03
+
+### Fixed
+- The conception chance now takes into account how intimacy ended. Before, the HUD read only the protection from "Last sex" and ignored what happened next:
+  - "came on her back" or "pulled out at the last moment" counts as withdrawal: the chance is much lower, not the same as with no protection at all;
+  - touching with hands or mouth without penetration gives zero chance. If there was sex afterwards, the sex counts;
+  - her orgasm is recognised from more descriptions ("it washed over her", "shuddered in orgasm") and is no longer confused with his. "Fingers inside" no longer hides withdrawal;
+  - a bare "orgasm" that does not say who came counts for her only in her own record.
+- "Fears" no longer show the English "high" instead of the level. A long fear with a colon inside (and with a time like "20:00") is now parsed correctly.
+- "Memories" no longer carry the model's notes like "3d ago": the HUD shows how long ago on its own.
+- The side panel on phones no longer shifts the page sideways. The closed panel hid past the right edge of the screen and made the page wider, so a finger could drag the chat to the side. Now the closed panel is removed entirely, opens and closes with the same animation and remembers how far you scrolled.
+- The intimate part of the instruction no longer gets stuck after intimacy. Before, a body diary entry like "the body still remembers the orgasm" switched the intimate part on for the next turn, the model wrote a new entry, and so on in a loop. Now the body diary does not prolong intimacy, it is required only while the scene is going, and after it the model adds at most one more entry.
+
 ## 23.90.37 — 2026-12-03
 
 ### Changed

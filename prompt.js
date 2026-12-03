@@ -10,32 +10,32 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.37';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.37';
-import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.37';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.37';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.37';
+import { settings } from './settings.js?v=23.90.38';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.38';
+import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.38';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.38';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.38';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.37';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.37';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.37';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.37';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.37';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.37';
-import { возрастТочно } from './render/babies.js?v=23.90.37';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.37';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.37';
-import { сжатьСхему } from './compact-fields.js?v=23.90.37';
-import { короткийПромпт } from './prompt-short.js?v=23.90.37';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.37';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.37';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.37';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.37';
-import { полДляМодели } from './manual-gender.js?v=23.90.37';
-import { правилоСостава } from './cast.js?v=23.90.37';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.37';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.37';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.37';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.38';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.38';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.38';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.38';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.38';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.38';
+import { возрастТочно } from './render/babies.js?v=23.90.38';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.38';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.38';
+import { сжатьСхему } from './compact-fields.js?v=23.90.38';
+import { короткийПромпт } from './prompt-short.js?v=23.90.38';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.38';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.38';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.38';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.38';
+import { полДляМодели } from './manual-gender.js?v=23.90.38';
+import { правилоСостава } from './cast.js?v=23.90.38';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.38';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.38';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.38';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -626,7 +626,7 @@ ${блокПисем(true)}`;
   {
    "au": "[author: ${авторыТела}]",
    "tm": "[time: date and time of the entry]",
-   "tx": "[body diary, written EVERY turn of intimacy phases 2 and 3, and in phase 1 only while the body still clearly carries the encounter (soreness, marks, the memory of touch next morning); otherwise leave this array empty. A first-person entry about the body at THIS moment of the scene: during — what it wants, what it gets, where it burns; after — what aches, what lingers, which marks it finds, what surprised it, what it is ashamed of. Frank, physical, no euphemisms. 3-6 sentences.]",
+   "tx": "[body diary, written EVERY turn of intimacy phases 2 and 3. In phase 1 at most ONE more entry per encounter — on the first turn after it ends or on the morning right after it, about what the body still carries (soreness, marks, the memory of touch); after that leave this array empty ([]), even while marks or soreness remain, until a new encounter begins. Outside intimacy this array stays empty. A first-person entry about the body at THIS moment of the scene: during — what it wants, what it gets, where it burns; after — what aches, what lingers, which marks it finds, what surprised it, what it is ashamed of. Frank, physical, no euphemisms. 3-6 sentences.]",
    "md": "[mood: one word — desire, shame, tenderness, emptiness, triumph or anxiety]"
   }
  ]` : ''}`;

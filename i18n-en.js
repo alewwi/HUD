@@ -5697,6 +5697,7 @@ export const СЛОВАРЬ_EN = {
   "её оргазм — шанс чуть выше": "her orgasm — a slightly higher chance",
   "презерватив": "condom",
   "прерванный акт": "withdrawal",
+  "без проникновения": "no penetration",
   "спермицид": "spermicide",
   "травяной отвар": "herbal draught",
   "кишечный чехол": "gut sheath",

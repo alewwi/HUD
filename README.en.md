@@ -665,7 +665,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.37**:
+The latest version is **23.90.38**:
+
+- The conception chance takes into account how intimacy ended: "came on her back" is withdrawal, touching without penetration is zero, her orgasm is recognised better. "Fears" without "high", "Memories" without "3d ago"; the side panel on phones no longer shifts the page sideways; the intimate part of the instruction no longer gets stuck after intimacy.
 
 - 🧺 "Day" in "Daily life" is no longer a jumble on phones: icons have one size and do not overlap, below the strip is a "time · what happened" feed, and an entry expands on tap and lights up its icon.
 
