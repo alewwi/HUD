@@ -10,32 +10,32 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.35';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.35';
-import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.35';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.35';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.35';
+import { settings } from './settings.js?v=23.90.36';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.36';
+import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.36';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.36';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.36';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.35';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.35';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.35';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.35';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.35';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.35';
-import { возрастТочно } from './render/babies.js?v=23.90.35';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.35';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.35';
-import { сжатьСхему } from './compact-fields.js?v=23.90.35';
-import { короткийПромпт } from './prompt-short.js?v=23.90.35';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.35';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.35';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.35';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.35';
-import { полДляМодели } from './manual-gender.js?v=23.90.35';
-import { правилоСостава } from './cast.js?v=23.90.35';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.35';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.35';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.35';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.36';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.36';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.36';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.36';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.36';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.36';
+import { возрастТочно } from './render/babies.js?v=23.90.36';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.36';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.36';
+import { сжатьСхему } from './compact-fields.js?v=23.90.36';
+import { короткийПромпт } from './prompt-short.js?v=23.90.36';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.36';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.36';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.36';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.36';
+import { полДляМодели } from './manual-gender.js?v=23.90.36';
+import { правилоСостава } from './cast.js?v=23.90.36';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.36';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.36';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.36';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -337,7 +337,7 @@ ${правилоТелефонаИгрока}${правилоPhoneST}
    "Mns": "[menstrual cycle, ONLY for someone with a uterus — never for a man, whoever he is with. 'cyd: cycle day, a number; cyl: cycle length, days; phs: menstrual, follicular, ovulation, luteal or late; nxt: next period date; pms: PMS window, dates; dly: days late, 0 if none; rsn: reason for a delay — stress, illness, contraception, pregnancy; empty if none'. Moves with story days: the day grows, the phase follows, the period comes on time unless something delays it. From a known pregnancy (Prg) until the period returns after birth — only 'phs: paused', no day count or delay]",` : ''}
    "Ph": "[physiology: bodily sensations right now — hunger, thirst, cold, pain, drowsiness${интим ? ', arousal' : ''}. What the body feels, not what it does. Not the phone]",
 ${состояниеТела ? `   "Bs": "[body state, 0-100 each followed by a word: 'eng: energy; awk: alertness; sat: satiety; str: stress; slp: last night's sleep — hours and bedtime, and after several bad nights in a row also how many and the total, e.g. '1.5 h, 03:30; 5 nights: 9 h'; dut: the work or study duty ahead and when${мана ? `; mn: mana — the reserve their ${ф('magic', 'gift', 'magic or gift')} draws on, ONLY for someone ${ф('who wields magic', 'with a gift', 'who wields magic or has a gift')}` : ''}'. eng and awk never rise by themselves: only sleep or a nap, coffee or another stimulant, or adrenaline can raise them; otherwise they stay or fall, hour by hour, with effort, hunger and time awake. A lift from coffee or adrenaline is borrowed: when it wears off (coffee after a few hours, adrenaline soon after the danger passes) comes the crash — eng and awk drop hard, below where they were before it. Food fills sat; stress rises with danger and conflict${мана ? `; mana is spent by using ${ф('magic', 'the gift', 'magic or a gift')} and returns about ${МАНА_В_ЧАС} per hour of rest, fully after a night's sleep` : ''}]",
-` : ''}${дары ? `   "Ab": "[${ф("magic, ONLY for someone who wields it: one group per school or signature spell, separated by |: 'nm: the school or spell — e.g. огненная магия, иллюзии, порталы, целительство, обереги, проклятия; mst: novice, trained, adept or master; cn: what they can really cast at this level, with a concrete scale — how big, how far, how long, how many at once, and what it needs (words, gestures, a focus, a circle); lim: what they can NOT do; cst: what casting costs the body'. The SAME schools every turn; the level grows slowly and only through the story", "abilities, ONLY for someone with an innate gift: one group per gift, separated by |: 'nm: the gift — element or force, e.g. огонь, вода, земля, воздух, духи; mst: novice, trained, adept or master; cn: what it can really do at this level, with a concrete scale — how much, how far, how long; lim: what it can NOT do; cst: what using it costs the body'. Innate and physical — never spells, portals or teleportation. The SAME gifts every turn; the level grows slowly and only through the story", "magic or innate powers, ONLY for someone who has them: one group per spell school or innate gift, separated by |: 'nm: the school, spell or gift — for a human who learned magic e.g. огненная магия, иллюзии, порталы, целительство, обереги, проклятия; for a magical creature or race its innate power, e.g. огонь, вода, духи, чары крови, облик зверя; mst: novice, trained, adept or master; cn: what they can really do at this level, with a concrete scale — how big, how far, how long, how many at once, and for a spell what it needs (words, gestures, a focus, a circle); lim: what they can NOT do; cst: what it costs the body'. Humans cast learned spells; creatures and non-human races use what they were born with, without spells. The SAME schools and gifts every turn; the level grows slowly and only through the story")}]",
+` : ''}${дары ? `   "Ab": "[${ф("magic, ONLY for someone who wields it: one group per school or signature spell, separated by |: 'nm: the school or spell — e.g. огненная магия, иллюзии, порталы, целительство, обереги, проклятия; mst: novice, trained, adept or master; cn: what they can really cast at this level, with a concrete scale — how big, how far, how long, how many at once, and what it needs (words, gestures, a focus, a circle); lim: what they can NOT do; cst: what casting costs the body'. The SAME schools every turn; the level grows slowly and only through the story", "abilities, ONLY for someone with an innate gift: one group per gift, separated by |: 'nm: the gift — element or force, e.g. огонь, вода, земля, воздух, духи; mst: novice, trained, adept or master; cn: what it can really do at this level, with a concrete scale — how much, how far, how long; lim: what it can NOT do; cst: what using it costs the body'. Innate and physical — never spells, portals or teleportation. The SAME gifts every turn; the level grows slowly and only through the story", "magic or innate powers, ONLY for someone who has them: one group per spell school or innate gift, separated by |: 'nm: the school, spell or gift — for a human who learned magic e.g. огненная магия, иллюзии, порталы, целительство, обереги, проклятия; for a magical creature or race its innate power, e.g. fire, water, spirits, blood magic, beast form; mst: novice, trained, adept or master; cn: what they can really do at this level, with a concrete scale — how big, how far, how long, how many at once, and for a spell what it needs (words, gestures, a focus, a circle); lim: what they can NOT do; cst: what it costs the body'. Humans cast learned spells; creatures and non-human races use what they were born with, without spells. The SAME schools and gifts every turn; the level grows slowly and only through the story")}]",
 ` : ''}${эффекты ? `   "Ef": "[${ф("spells and enchantments acting on them right now, ONLY if any — a curse, a ward, a charm, a glamour, a geas, a tracking mark", "lasting effects acting on them right now, ONLY if any — a spirit's mark or blessing, chi blocked, a bending hold, frostbite or heat from a gift, a poison; never spells", "spells, enchantments and lasting effects of innate powers acting on them right now, ONLY if any — a curse, a ward, a charm, a glamour, a spirit's mark, a bending hold, frostbite or heat from a gift, a poison")}: one group per effect, separated by |: 'nm: what acts on them; src: who or what caused it; til: when it ends — HH:MM today or DD.MM HH:MM; sy: how it shows'. The HUD counts the time left by sc.T; remove it once til has passed, unless the story renews it]",
 ` : ''}   "L": "[location: the exact place right now — city, building, room, spot in the room]",
    "Th": "[thought: the one thought running through their head this very moment, in their own voice — the layer UNDER the reply: what they do not say aloud and what the reply does not already show. Never repeat or paraphrase their own lines, actions or the narration from the reply; if the reply says it, the thought says what lies behind it]",
@@ -530,7 +530,7 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
  "tp": [
   {
    "tg": "[target: the NPC whose phone is intercepted — a conversation between people other than ${телефон ? 'the phone owner' : '{{char}}'}; one object per intercepted chat${перехватов ? `, about ${перехватов} each turn between different people` : ', as many as are going on'}. Intercepts are the OFF-SCREEN story: what others plan, fear, hide, trade or gossip about while the reply follows someone else. They may have nothing to do with this scene, pick up their own threads from earlier turns and move on without it; never a retelling of the reply. Never invent an intercept just to hand the protagonist information — it must be a conversation those people would plausibly have on their own]",
-   "cn": "[chat name: the NPC-to-NPC or group chat title — the same one every turn for the same conversation]",
+   "cn": "[chat name: a private chat is named after the other person; a title only for a real group (then pp is required); the same one every turn for the same conversation, and never reused for someone else]",
    "pp": "[participants: ONLY for a group of 3+, separated by ;; omit for private chats]",
    "ms": [
     "[Sender] -> [Recipient]: [Msg] | [Time] | [Read / Unread / Deleted / Draft]",
@@ -655,7 +655,7 @@ ${блокПисем(true)}`;
   if (спутники) {
     p += `,
  "pet": [
-  {"n": "[name of a companion that exists in the story — animal, familiar, drone, robot; one object each, [] when none]", "sp": "[species or kind, e.g. 'рыжий кот', 'ворон-фамильяр', 'боевой дрон']", "ag": "[age, e.g. '3 years', 'kitten, 4 months', 'old, 12 years'; for a machine or spirit — how long it has served or existed]"${промптВьючных()}, "eye": "[OPTIONAL eye colour, once known — it is remembered]", "wnt": "[what it wants right now, a few words — food, a walk, attention, to be left alone]", "trt": "[OPTIONAL its favourite treat or snack, if known]", "ow": "[owner, or whom it is bound to]", "md": "[mood right now in a word or two]", "cnd": "[condition in a phrase: health, tiredness, charge; wounds and illnesses go to inj]"${промптРанСпутника()}, "fd": "[diet: what it eats or runs on, when last fed or charged — companions have their own needs: they eat, sleep, get hurt, react to the scene]", "bnd": "[bond with the owner, 0-100]", "skl": "[OPTIONAL its 3-4 most telling skills, tricks or quirks — a few words each, separated by ; — replace weaker ones instead of adding more every turn]", "nte": "[OPTIONAL what it is doing right now]", "lv": "[OPTIONAL needs 0-5 each: 'sat: satiety; eng: energy; cln: cleanliness; joy: mood' — a machine instead 'chg: charge; fix: working order; joy: mood']"}
+  {"n": "[name of a companion that exists in the story — animal, familiar, drone, robot; one object each, [] when none]", "sp": "[species or kind, e.g. 'ginger cat', 'hunting falcon', 'combat drone']", "ag": "[age, e.g. '3 years', 'kitten, 4 months', 'old, 12 years'; for a machine or spirit — how long it has served or existed]"${промптВьючных()}, "eye": "[OPTIONAL eye colour, once known — it is remembered]", "wnt": "[what it wants right now, a few words — food, a walk, attention, to be left alone]", "trt": "[OPTIONAL its favourite treat or snack, if known]", "ow": "[owner, or whom it is bound to]", "md": "[mood right now in a word or two]", "cnd": "[condition in a phrase: health, tiredness, charge; wounds and illnesses go to inj]"${промптРанСпутника()}, "fd": "[diet: what it eats or runs on, when last fed or charged — companions have their own needs: they eat, sleep, get hurt, react to the scene]", "bnd": "[bond with the owner, 0-100]", "skl": "[OPTIONAL its 3-4 most telling skills, tricks or quirks — a few words each, separated by ; — replace weaker ones instead of adding more every turn]", "nte": "[OPTIONAL what it is doing right now]", "lv": "[OPTIONAL needs 0-5 each: 'sat: satiety; eng: energy; cln: cleanliness; joy: mood' — a machine instead 'chg: charge; fix: working order; joy: mood']"}
  ]`;
   }
 
@@ -777,7 +777,9 @@ Update it to match ${чего}: keep what is still true, change what ${чего}
   p += '\n\n🌍 Write all HUD values in Russian, even if earlier HUDs used another language.';
   p += `\n</hud_instructions>`;
   // Английский интерфейс — и HUD по-английски: примеры значений тоже (prompt-en.js).
-  return английский() ? наЯзыкеТаблицы(промптНаАнглийском(p)) : p;
+  // Русский — те же английские примеры (так короче в токенах), а язык значений
+  // задают строки LANG, как у языков из таблицы переводчика.
+  return английский() ? наЯзыкеТаблицы(промптНаАнглийском(p)) : наЯзыкеТаблицы(промптНаАнглийском(p), 'Russian');
 }
 
 // Язык из таблицы переводчика (китайский, испанский…): инструкция и примеры

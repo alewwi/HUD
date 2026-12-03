@@ -235,8 +235,8 @@ const лоно = { sc: { Dt: '01.03.2027' }, cs: [
   // каждый ход; пример из правила разбирается в 19 см, толстый — и по-английски.
   Object.assign(settings, { enableUserBlock: true });
   const промпт = await window.__tavernosHudPrompt({ nsfw: true });
-  проверить('правило W: pn — сначала точная длина в см и толщина, одинаково каждый ход', /pn: penis — FIRST its exact erect length in cm and its thickness, the same every turn[^;]*e\.g\. '19 см, толстый'/.test(промпт), (промпт.match(/pn: penis[^;]*;[^;]*;/) || [''])[0]);
-  проверить('правило UW: у мужчины — длина и толщина члена в an:', /an: [^;]*FIRST the penis's exact erect length in cm and its thickness[^;]*'член 19 см, толстый'/.test(промпт), (промпт.match(/"UW": "[^"]{0,600}/) || [''])[0]);
+  проверить('правило W: pn — сначала точная длина в см и толщина, одинаково каждый ход', /pn: penis — FIRST its exact erect length in cm and its thickness, the same every turn[^;]*e\.g\. '19 cm, thick'/.test(промпт), (промпт.match(/pn: penis[^;]*;[^;]*;/) || [''])[0]);
+  проверить('правило UW: у мужчины — длина и толщина члена в an:', /an: [^;]*FIRST the penis's exact erect length in cm and its thickness[^;]*'penis 19 cm, thick'/.test(промпт), (промпт.match(/"UW": "[^"]{0,600}/) || [''])[0]);
   const S = await м('render/scene-body.js');
   const ру = S.членИзТекста('pn: 19 см, толстый; твёрдый'), ан = S.членИзТекста('pn: 19 cm, thick; rock hard'), анU = S.членИзТекста('an: penis 19 cm, thick, veins');
   проверить('пример из правила разбирается: 19 см, толстый — по-русски и по-английски', ру?.см === 19 && ру.толщина === 'thick' && ан?.см === 19 && ан.толщина === 'thick' && анU?.см === 19, JSON.stringify([ру, ан, анU]));

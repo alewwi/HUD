@@ -920,7 +920,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
   const было = { ...Ст.settings };
   Object.assign(Ст.settings, { enableMemory: true, promisesList: true, meanwhile: true, trustLocks: true });
   const с = Пр.buildDynamicPrompt({ nsfw: false, cacheStable: true });
-  проверить('промт: обещания, «тем временем», замки доверия', с.includes('"prm": [') && с.includes('"mw": [') && с.includes('Stages, each from its number up: -100 Заклятые враги') && с.includes('[locked: <stage>]'));
+  проверить('промт: обещания, «тем временем», замки доверия', с.includes('"prm": [') && с.includes('"mw": [') && с.includes('Stages, each from its number up: -100 Sworn enemies') && с.includes('[locked: <stage>]'));
   Object.assign(Ст.settings, { promisesList: false, meanwhile: false, trustLocks: false });
   const без = Пр.buildDynamicPrompt({ nsfw: false, cacheStable: true });
   проверить('промт: выключено — ничего из этого', !без.includes('"prm": [') && !без.includes('"mw": [') && !без.includes('Stages, each from its number up'));

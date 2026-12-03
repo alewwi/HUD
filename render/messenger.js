@@ -6,20 +6,20 @@
 // Вынесено из phone.js: тот разросся до девятисот строк и держал в себе
 // разом мессенджер, кошелёк, календарь и сборку самого аппарата.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText, адресДляCss } from '../utils.js?v=23.90.35';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.35';
-import { G_ICONS } from './icons.js?v=23.90.35';
-import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.35';
-import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML } from './phone-common.js?v=23.90.35';
-import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.35';
-import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.35';
-import { namesLikelySame } from '../names.js?v=23.90.35';
-import { settings } from '../settings.js?v=23.90.35';
-import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.35';
-import { фотоПоИмени } from '../avatars.js?v=23.90.35';
-import { чатСИгроком, ключЧерновика, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата } from '../user-chat.js?v=23.90.35';
-import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.35';
-import { игрокДержит, рукаВкл } from '../phone-hand.js?v=23.90.35';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText, адресДляCss } from '../utils.js?v=23.90.36';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.36';
+import { G_ICONS } from './icons.js?v=23.90.36';
+import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.36';
+import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML } from './phone-common.js?v=23.90.36';
+import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.36';
+import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.36';
+import { namesLikelySame } from '../names.js?v=23.90.36';
+import { settings } from '../settings.js?v=23.90.36';
+import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.36';
+import { фотоПоИмени } from '../avatars.js?v=23.90.36';
+import { чатСИгроком, ключЧерновика, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата } from '../user-chat.js?v=23.90.36';
+import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.36';
+import { игрокДержит, рукаВкл } from '../phone-hand.js?v=23.90.36';
 
 /**
  * Строка ввода чата с игроком (user-chat-ui.js): лицо игрока, «+», поле

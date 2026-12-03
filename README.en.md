@@ -665,7 +665,10 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.35**:
+The latest version is **23.90.36**:
+
+- A deleted, swiped away or edited message no longer leaves data behind: conception and births, hints to the model, memory age, the "Chronicle", trust stages, weight and scars roll back with it.
+- With the Russian interface the model's instruction is entirely in English, about 300 tokens shorter every turn; the HUD is still written in Russian. 📡 Two private chats in "Intercepts" no longer merge into one "group" because of the same channel name.
 
 - 🛡️ A custom SillyTavern theme no longer repaints the HUD (marker on bold, italics colour); labels, avatar letters and trust numbers are back in their own colours instead of grey.
 

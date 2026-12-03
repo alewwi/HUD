@@ -11,27 +11,27 @@
 //
 // Грузится при первом касании поля или кнопки (index.js, загрузитьПереписку).
 
-import { settings } from './settings.js?v=23.90.35';
-import { полеВкл } from './deep-fields.js?v=23.90.35';
-import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.35';
-import { escapeHtml, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.35';
-import { G_ICONS } from './render/icons.js?v=23.90.35';
-import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.35';
-import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.90.35';
-import { разобратьСообщение } from './render/msg-feed.js?v=23.90.35';
-import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.35';
-import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.35';
-import { английский, языкЗначенийМодели } from './i18n.js?v=23.90.35';
-import { фотоПоИмени } from './avatars.js?v=23.90.35';
+import { settings } from './settings.js?v=23.90.36';
+import { полеВкл } from './deep-fields.js?v=23.90.36';
+import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.36';
+import { escapeHtml, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.36';
+import { G_ICONS } from './render/icons.js?v=23.90.36';
+import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.36';
+import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.90.36';
+import { разобратьСообщение } from './render/msg-feed.js?v=23.90.36';
+import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.36';
+import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.36';
+import { английский, языкЗначенийМодели } from './i18n.js?v=23.90.36';
+import { фотоПоИмени } from './avatars.js?v=23.90.36';
 import {
   этоИгрок, чатСИгроком, перехватИгрока, времяОтправки, строкаИгрока, найтиПереписку, дописатьВПереписку,
   удалитьСтрокуИгрока, промптОтвета, разобратьОтвет, применитьЗвонок, запомнитьПереписку,
   ключЧерновика, черновикИгрока, запомнитьЧерновик, сторонаСтроки, собеседникиЧата,
   имяФайлаСнимка, новыеСнимки, вписатьОписанияСнимков, именаИгрока,
   номерЗвонка, длительностьЗвонка, строкаЗвонка, промптЗвонка, разобратьЗвонок, разобратьЗвонокСТемой, запомнитьЗвонок, найтиЗвонок,
-} from './user-chat.js?v=23.90.35';
+} from './user-chat.js?v=23.90.36';
 
-import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.90.35';
+import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.90.36';
 
 // Всё нужное из index.js (геттеры — значения живые): showHudToast,
 // последнийHUD, hudНомера, разборНомера, записатьПереписку, идётОтвет,

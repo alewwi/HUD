@@ -58,13 +58,14 @@ const нашлись = new Set();
 for (const [имя, настройки, опции] of сочетания) {
   const полный = собрать({ ...настройки, hudPromptShort: false }, опции);
   const короткий = собрать({ ...настройки, hudPromptShort: true }, опции);
-  К.ЗАМЕНЫ_КОРОТКО.forEach(([было], i) => { if (typeof было === 'string' ? полный.includes(было) : было.test(полный)) нашлись.add(i); });
+  // Замены идут до английских примеров (prompt-en.js), а готовый текст уже с ними.
+  К.ЗАМЕНЫ_КОРОТКО.forEach(([было], i) => { if (typeof было === 'string' ? полный.includes(P.наЯзыкеТаблицы(E.промптНаАнглийском(было), 'Russian')) : было.test(полный)) нашлись.add(i); });
   проверить(`${имя}: короче`, Б.оценкаТокенов(короткий) < Б.оценкаТокенов(полный), Б.оценкаТокенов(короткий) + ' / ' + Б.оценкаТокенов(полный));
   // Ни одного куска прежних формулировок там, где замена должна была сработать.
   const остатки = ['"VOICE: prefix the text with', 'The block holds ONLY valid JSON', 'short codes of 1-3 letters', 'it only lengthens the reply', 'emit every section and every field', 'is almost always a sign you stopped', 'Quote speech and phrases inside a value', 'the story follows other people — leave', 'same rules and order as for characters'].filter(к => короткий.includes(к));
   проверить(`${имя}: прежних формулировок нет`, !остатки.length, остатки.join(' | '));
   // Требования, на которые опираются разбор, тесты и перегенерация телефона.
-  const нужны = ['is not a dropped field', 'Copying an unchanged field out in full is a mistake', 'Any real change', '«ёлочки»', 'escape it as', 'NO upper limit', 'aim for 3+', 'never put {{user}} there', 'nobody narrates events they did not witness'];
+  const нужны = ['is not a dropped field', 'Copying an unchanged field out in full is a mistake', 'Any real change', '«guillemets»', 'escape it as', 'NO upper limit', 'aim for 3+', 'never put {{user}} there', 'nobody narrates events they did not witness'];
   if (настройки.hudOneLine !== false) нужны.push('Write the JSON on ONE line', 'is written as \\n.');
   if (S.settings.enableCompanions !== false) нужны.push('its 3-4 most telling skills');
   const нет = нужны.filter(к => !короткий.includes(к));
@@ -103,8 +104,8 @@ for (const коротко of [false, true]) {
   проверить('мужские пары вкл: в UW нет груди и влаги, есть член и анус' + подпись, !/\b(?:ch|lb): /.test(UW(вкл)) && /\ban: his/.test(UW(вкл)) && /\bas: his anus/.test(UW(вкл)), UW(вкл).slice(0, 400));
   проверить('мужские пары вкл: у персонажа анус, когда его берут сзади' + подпись, /\bas: anus — whenever this person is taken from behind/.test(W(вкл)));
   // Пол — базовое поле, как одежда: у персонажа и у игрока, каждый ход.
-  проверить('поле «Пол» (sx) у персонажа и игрока' + подпись, /"sx": "\[gender — a basic field like clothing: ALWAYS/.test(выкл) && /"sx": "\[gender of \{\{user\}\}[^"]*'м' \(мужчина\) or 'ж' \(женщина\)/.test(us(выкл)));
-  проверить('мужские пары: у игрока «Пол» — «м»' + подпись, /"sx": "\[gender of \{\{user\}\}[^"]*'м' — \{\{user\}\} is a man/.test(us(вкл)));
+  проверить('поле «Пол» (sx) у персонажа и игрока' + подпись, /"sx": "\[gender — a basic field like clothing: ALWAYS/.test(выкл) && /"sx": "\[gender of \{\{user\}\}[^"]*'m' \(male\) or 'f' \(female\)/.test(us(выкл)));
+  проверить('мужские пары: у игрока «Пол» — «м»' + подпись, /"sx": "\[gender of \{\{user\}\}[^"]*'m' — \{\{user\}\} is a man/.test(us(вкл)));
 }
 
 // «Чтобы зажило» (TrH): только с галкой и со шрамами, в полной и короткой инструкции, без примеров.

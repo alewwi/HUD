@@ -4,6 +4,24 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.36 — 2026-12-03
+
+### Changed
+- With the Russian interface, the HUD instruction for the model is now entirely in English, without a single Russian word: it is shorter by about 300 tokens every turn. Before, it carried Russian example values, and they told the model which language to write in. Now the language is set by two lines, at the start and at the very end of the instruction: values in Russian, codes in English. The HUD is still written in Russian; the parser also understands English enumeration words (gender, combat stages, argument tone, underwear) and shows them in Russian. The instruction already worked this way for languages from the translation table.
+
+### Fixed
+- A deleted, swiped away or edited message no longer leaves its data behind. Before, the HUD remembered a lot from a reply for good, and after a delete or a swipe it stayed even though the reply itself was gone. Now each such record remembers which reply it came from and leaves together with it:
+  - conception: intimacy rolls, the conception itself, a birth, a loss and exams from a deleted reply are cancelled. The pregnancy before the birth comes back if the birth was only in the deleted reply. A swipe does not reroll the dice: the earlier roll for the same intimacy stays;
+  - one-off hints to the model, living details, repeats and invitations from a deleted turn are withdrawn, and the next turn does not hear them;
+  - memory age ("first came up…") forgets what appeared only in deleted turns;
+  - the archive "Chronicle" does not bring back turns deleted from the end of the chat;
+  - trust stages, the cap and the pace are recalculated after a swipe, a delete and an edit;
+  - weight and scars now roll back on the card right after a delete: before, the rollback happened but never reached the screen;
+  - "Delete this swipe" works the same way as deleting a message.
+  Not rolled back yet: a pregnancy threat from a deleted reply while the pregnancy goes on; turns deleted from the middle of the chat in the "Chronicle" (on purpose, so chat cleaning keeps working); a birth, if an edit removes the whole pregnancy from a turn.
+- 📡 Two different private chats in "Intercepts" could merge into one "group" of three. The model gave both the same channel name (for example "Work channel"), and the HUD rebuilds a chat from past turns by phone owner and chat name, so messages from two different people ended up in one feed. Now the model names a private chat after the other person, gives a channel name only to a real group with its participants, and never reuses it for someone else. Chats already merged in old turns stay as they were.
+- The companion species example said "raven familiar" even in grounded fantasy and worlds without magic. Now the example for every world is a cat, a hunting falcon, a combat drone.
+
 ## 23.90.35 — 2026-12-03
 
 ### Added
