@@ -8,10 +8,10 @@
 // Модуль не знает про граф отношений: получает готовые узлы и рёбра и отдаёт
 // SVG. Так нет круговой зависимости с relations-graph.js.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.38-species.1';
-import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.90.38-species.1';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.38-species.1';
-import { найтиПоИмени } from '../names.js?v=23.90.38-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.39-species.1';
+import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.90.39-species.1';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.39-species.1';
+import { найтиПоИмени } from '../names.js?v=23.90.39-species.1';
 
 // Кем «кому» приходится тому, у кого записано отношение. Ищем только в
 // первых словах: дальше идёт чувство, где «любит как сына» или «брат по
@@ -50,11 +50,19 @@ const ПРИСТАВКИ = /^(?:мой|моя|мое|мои|ее|его|их|н�
 
 // Возвращает { тип, слово, чей }. «чей» — имя из «сестра Гордона»: родство
 // тогда не с говорящим, а с названным человеком.
+// Братство не по крови: «брат по оружию», «сестра (по оружию)», «брат — по
+// оружию», «brother-in-arms», «побратим». Строку дальше режем по скобке и тире,
+// и оборот после них терялся — оставалось голое «брат», и боевой товарищ
+// вставал в древо родным братом. Ищем оборот в первой части записи целиком.
+// «Боевой брат» — тоже оборот, а «боевой племянник» — бойкий, но родной.
+const НЕ_ПО_КРОВИ = /(?:^|[\s(,—–-])(?:по\s+(?:оружию|духу|несчастью|разуму|ремеслу|цеху|ордену|клятве|присяге|службе|отряду|команде|клубу|вере|судьбе|борьбе|делу|партии|банде|стае)|in[- ]arms|побратим\p{L}*|(?:боев|ратн|фронтов|армейск)\p{L}*\s+(?:брат\p{L}*|сестр\p{L}*)|посестрим\p{L}*|(?:battle|war|sworn|oath|shield|blood[- ]?oath|spiritual|honorary)[- ](?:brother|sister|sibling)s?)(?=$|[\s),.;:!?—–-])/iu;
 export function родствоИз(отношение) {
+  const строка = String(отношение || '').replace(/ё/g, 'е').replace(/Ё/g, 'Е');
+  // До «;» — одна запись; дальше может идти уже другое отношение.
+  if (НЕ_ПО_КРОВИ.test(строка.split(';')[0])) return null;
   // Регистр нужен, чтобы отличить имя («сестра Гордона») от обычного слова
   // («сестра жены»), поэтому слова берём в двух видах с одинаковой нумерацией.
-  const исходная = String(отношение || '').replace(/ё/g, 'е').replace(/Ё/g, 'Е')
-    .split(/[,;:—–(]|\s-\s/)[0].trim();
+  const исходная = строка.split(/[,;:—–(]|\s-\s/)[0].trim();
   let исходные = исходная.split(/\s+/).filter(Boolean);
   let слова = исходные.map(w => w.toLowerCase());
   for (let i = 0; i < 3 && слова.length && ПРИСТАВКИ.test(слова[0] + ' '); i++) { слова = слова.slice(1); исходные = исходные.slice(1); }
@@ -70,7 +78,7 @@ export function родствоИз(отношение) {
   return null;
 }
 const ОПИСАНИЕ = /^(?:[\d.,]+-?\p{L}*|\p{L}+-?(?:летн|месячн|недельн)\p{L}*|\p{L}+(?:ый|ий|ой|ая|яя|ое|ее|ые|ие)|\p{L}{3,}о|ему|ей|им|мне|нам|вам|тебе|и|and|very|dear|beloved|unknown|\p{L}+(?:ed|ful|ous|ive|ish))$/u;
-const НЕ_РОДСТВО = /^(?:назван|крестн|духовн|молочн|будущ|втор|потенциальн|возможн|предполагаем|бывш|почти|god|sworn|future|would|surrogate|second|a$|an$|the$|not$|no$|like$|as$|of$|for$|to$|with$|from$|by$|in$|on$|at$|former|fake|pseudo|honorary|almost|kind$|sort$|best$|friend|call|name|nickname|treat|consider|act|play|feel|seen$|regard|\p{L}+'s$|her$|his$|him$|their$|them$|its$|your$|my$|our$|me$|us$)/u;
+const НЕ_РОДСТВО = /^(?:назван|крестн|духовн|молочн|будущ|втор|battle$|war$|comrade|потенциальн|возможн|предполагаем|бывш|почти|god|sworn|future|would|surrogate|second|a$|an$|the$|not$|no$|like$|as$|of$|for$|to$|with$|from$|by$|in$|on$|at$|former|fake|pseudo|honorary|almost|kind$|sort$|best$|friend|call|name|nickname|treat|consider|act|play|feel|seen$|regard|\p{L}+'s$|her$|his$|him$|their$|them$|its$|your$|my$|our$|me$|us$)/u;
 // По-английски прилагательные без примет: «strict uncle», «icy little niece».
 // Любое строчное латинское слово — описание, кроме слов из НЕ_РОДСТВО.
 const АНГЛ_СЛОВО = /^[a-z][a-z-]*$/;

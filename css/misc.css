@@ -8308,3 +8308,53 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
   background: color-mix(in srgb, currentColor 8%, transparent); border: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
 .hud-age-dispute-btns button[data-age-pick="hud"] { color: #fff; background: var(--hud-accent, #de859f); border-color: transparent; }
 @media (hover: hover) and (pointer: fine) { .hud-age-dispute-btns button:hover { filter: brightness(1.1); } }
+
+/* =========================================================================
+   📌 ЗАКРЕПИТЬ ПОЛЕ (pinned-fields.js): переключатель в окне правки и булавка
+   у строки карточки. Булавка — контур; закреплено — залита и стоит прямо,
+   «воткнута». Покачивание — только пока мышь над ней, замирает где была.
+   ========================================================================= */
+.hud-pin-svg { display: block; overflow: visible; }
+.hud-pin-svg g { fill: currentColor; fill-opacity: .15; transition: fill-opacity .15s ease-out; }
+.hud-be-pin.is-on .hud-pin-svg g, .hud-pin-mark .hud-pin-svg g { fill-opacity: 1; }
+@keyframes hud-pin-sway { 0%, 100% { rotate: 0deg; } 30% { rotate: -12deg; } 70% { rotate: 8deg; } }
+
+.hud-be-pin {
+  all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  min-height: 44px; padding: 8px 10px; border-radius: 12px; color: inherit;
+  border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .14)); background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 5%, transparent);
+  transition-property: background-color, border-color; transition-duration: .15s; transition-timing-function: ease-out;
+}
+.hud-be-pin.is-on { border-color: color-mix(in srgb, var(--SmartThemeQuoteColor, #e0a050) 55%, transparent); background: color-mix(in srgb, var(--SmartThemeQuoteColor, #e0a050) 11%, transparent); }
+.hud-be-pin:focus-visible { outline: 2px solid var(--SmartThemeQuoteColor, #e0a050); outline-offset: 2px; }
+.hud-be-pin-ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--SmartThemeQuoteColor, #e0a050); background: color-mix(in srgb, var(--SmartThemeQuoteColor, #e0a050) 13%, transparent); }
+.hud-be-pin-ico .hud-pin-svg { width: 17px; height: 17px; transform: rotate(38deg) translateY(-1px); transition: transform .2s cubic-bezier(0.2, 0, 0, 1); animation: hud-pin-sway 1.6s ease-in-out infinite paused; }
+.hud-be-pin.is-on .hud-be-pin-ico .hud-pin-svg { transform: rotate(0deg) translateY(1.5px); }
+.hud-be-pin-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hud-be-pin-text > b { font-size: 13px; line-height: 1.25; }
+.hud-be-pin-sub { font-size: 11.5px; line-height: 1.35; opacity: .72; overflow-wrap: anywhere; }
+.hud-be-pin-knob { position: relative; flex: none; width: 34px; height: 20px; border-radius: 999px; background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 20%, transparent); transition: background-color .15s ease-out; }
+.hud-be-pin-knob::after { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--SmartThemeBodyColor, #e8e3ea); box-shadow: 0 1px 2px rgba(0, 0, 0, .35); transition: translate .2s cubic-bezier(0.2, 0, 0, 1), background-color .15s ease-out; }
+.hud-be-pin.is-on .hud-be-pin-knob { background: var(--SmartThemeQuoteColor, #e0a050); }
+.hud-be-pin.is-on .hud-be-pin-knob::after { translate: 14px 0; background: #1b1410; }
+.hud-be-pin:active .hud-be-pin-ico { scale: .96; }
+
+/* Булавка у строки: перед подписью поля, хит-зона 26px поверх иконки 13px. */
+.hud-os-card .hud-pin-mark {
+  all: unset; box-sizing: border-box; position: relative; display: inline-grid; place-items: center; width: 17px; height: 17px; margin-inline-end: 4px;
+  vertical-align: -3px; border-radius: 50%; cursor: pointer; color: var(--hud-accent-text, var(--hud-accent, #e0a050));
+  background: color-mix(in srgb, var(--hud-accent, #e0a050) 16%, transparent);
+}
+.hud-os-card .hud-pin-mark::before { content: ''; position: absolute; inset: -5px; }
+.hud-os-card .hud-pin-mark .hud-pin-svg { width: 12px; height: 12px; transform-origin: 50% 85%; animation: hud-pin-sway 1.6s ease-in-out infinite paused; }
+.hud-os-card .hud-pin-mark:focus-visible { outline: 2px solid var(--hud-accent, #e0a050); outline-offset: 1px; }
+.hud-os-card .hud-pin-mark:active { scale: .96; }
+.hud-os-card .is-pinned { position: relative; }
+.hud-os-card .hud-pin-mark.is-corner { position: absolute; top: 7px; inset-inline-end: 7px; margin: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-be-pin:hover { border-color: color-mix(in srgb, var(--SmartThemeQuoteColor, #e0a050) 40%, var(--SmartThemeBorderColor, rgba(255, 255, 255, .14))); }
+  .hud-be-pin:hover .hud-be-pin-ico .hud-pin-svg, .hud-os-card .hud-pin-mark:hover .hud-pin-svg { animation-play-state: running; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-be-pin-ico .hud-pin-svg, .hud-os-card .hud-pin-mark .hud-pin-svg { animation: none; }
+}

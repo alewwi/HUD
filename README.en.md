@@ -675,11 +675,13 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.38-species.1**:
+Test branch `species` — **23.90.39-species.1**:
 
 - 🧬 Species biology: a species questionnaire with its own cycle, conception and ways of carrying (live birth, egg laying, incubation); the HUD keeps the calendar itself and draws it in the card instead of the human cycle and pregnancy. Every field of the questionnaire has a "?" with an explanation. How to install — see "Test branch: species biology".
 
-The main version is **23.90.38**:
+The main version is **23.90.39**:
+
+- 📌 A field can be pinned: ✎ → the field → "Pin this field", and the model no longer rewrites it. HUD regeneration (🔄, ➕, separate request) no longer wipes "World" and "Meanwhile"; the model is stricter about not inventing "Last sex", kinks and fetishes; English time, weather and date are shown in Russian with the Russian interface; a "brother-in-arms" no longer joins the family tree as a real brother.
 
 - The conception chance takes into account how intimacy ended: "came on her back" is withdrawal, touching without penetration is zero, her orgasm is recognised better. "Fears" without "high", "Memories" without "3d ago"; the side panel on phones no longer shifts the page sideways; the intimate part of the instruction no longer gets stuck after intimacy.
 

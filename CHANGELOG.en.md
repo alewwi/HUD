@@ -4,6 +4,40 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.39-species.1 — 2026-12-04
+
+Test branch `species`: species biology is not in the main version yet.
+
+### Changed
+- The branch is updated to the main version 23.90.39: everything released there is here too (see 23.90.39 below). Most importantly, a field can be pinned 📌 so the model no longer rewrites it; HUD regeneration no longer wipes "World" and "Meanwhile"; the model is stricter about not inventing "Last sex", kinks and fetishes.
+
+## 23.90.39 — 2026-12-04
+
+### Added
+- 📌 **Pin a field.** The model likes to rewrite what is already settled: it gives a character an appearance they never had, invents relationships, kinks or "last sex". Now such a field can be pinned, and the model leaves it alone:
+  - how to pin: ✎ "Fix" on the card → tap the field → the "Pin this field" switch → "Save". Appearance, relationships, kinks, fetishes, taboos and last sex can be pinned, for characters and for you;
+  - the HUD holds a pinned field itself: whatever the model writes in later turns, the card and the message keep your text. The model sees in the request that the field is pinned and writes "no change" for it;
+  - a pinned field has a small pin before its label on the card. Tap it, and the HUD asks and unpins it. The same switch in the edit window unpins it too;
+  - to change a pinned field, type the new text in the edit window: the pin then holds the new text. An empty field can't be pinned, and a deleted field is unpinned automatically;
+  - a pin covers the whole chat: swipes, deleted and edited messages don't remove it. It doesn't rewrite old turns, only new replies and HUD regeneration.
+
+### Changed
+- The model is stricter about not inventing: "Last sex", kinks and fetishes come only from the character card or from what happened in the story. If there was nothing like that, the field stays empty.
+- With the Russian interface, the time, weather and date the model wrote in English are shown in Russian: "14:18 | day" → "14:18 | день", "overcast, light drizzle" → "пасмурно, лёгкая морось", "Monday, March 3, 2025" → "Понедельник, 3 марта 2025". Only what the HUD recognises as a whole is translated, and the message itself does not change.
+- The edit window without a chosen item now hints: "What should be fixed? You can also tap the item itself on the card".
+
+### Fixed
+- 🔄 HUD regeneration no longer spoils the turn. Before, 🔄, ➕, the HUD as a separate request and "Fill in what was missed" wrote into the message an empty template of every section instead of the model's reply. Because of that:
+  - "World" (news, rumours, ads) vanished, and stayed gone in the next turns;
+  - "Meanwhile" was saved in a form the HUD itself did not recognise, so it was not shown;
+  - fields of people that the model skipped became "empty", and "no change" no longer pulled the previous value.
+  
+  Now the message gets what the model wrote. Turns already spoiled this way are read correctly by the HUD on its own; nothing needs fixing.
+- "World" is written once per story day, and an empty section on the same day now keeps the earlier news, rumours and ads instead of wiping them. On the first turn of a new day an empty section stays empty: yesterday's is not carried over.
+- "Meanwhile" is shown even when "World" and "Memory" are empty this turn. Before, the entry was in the edit window but the card had nowhere to show it.
+- In the family tree, "brother-in-arms", "battle brother", "sworn brother" and the like no longer become real brothers and sisters, while a "feisty nephew" stays a nephew.
+- In the English interface some phrases ended with two dots ("…again.."). Now there is one.
+
 ## 23.90.38-species.1 — 2026-12-03
 
 Test branch `species`: the main version does not have this yet. How to install the branch and how to go back — see the README, "Test branch: species biology".
