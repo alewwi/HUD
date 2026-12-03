@@ -18,26 +18,26 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.36-omega.1';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.36-omega.1';
-import { тотЖеПоток } from '../story-time.js?v=23.90.36-omega.1';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.36-omega.1';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.36-omega.1';
-import { settings } from '../settings.js?v=23.90.36-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.36-omega.1';
-import { градусы } from '../units.js?v=23.90.36-omega.1';
-import { разобратьХод } from './carryover.js?v=23.90.36-omega.1';
-import { моментСцены } from './intimacy.js?v=23.90.36-omega.1';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.36-omega.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.36-omega.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.36-omega.1';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.36-omega.1';
-import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.36-omega.1';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.36-omega.1';
-import { английский } from '../i18n.js?v=23.90.36-omega.1';
-import { чейТелефон } from '../phone-owner.js?v=23.90.36-omega.1';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.36-omega.1';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.36-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.39-omega.1';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.39-omega.1';
+import { тотЖеПоток } from '../story-time.js?v=23.90.39-omega.1';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.39-omega.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.39-omega.1';
+import { settings } from '../settings.js?v=23.90.39-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.39-omega.1';
+import { градусы } from '../units.js?v=23.90.39-omega.1';
+import { разобратьХод } from './carryover.js?v=23.90.39-omega.1';
+import { моментСцены } from './intimacy.js?v=23.90.39-omega.1';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.39-omega.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.39-omega.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.39-omega.1';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.39-omega.1';
+import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.39-omega.1';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.39-omega.1';
+import { английский } from '../i18n.js?v=23.90.39-omega.1';
+import { чейТелефон } from '../phone-owner.js?v=23.90.39-omega.1';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.39-omega.1';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.39-omega.1';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -1513,9 +1513,29 @@ function суткиБыта(ж) {
     г.виды = [...new Set(г.все.map(с => с.вид))];
     г.подсказка = г.все.map(подсказка).join('\n');
   }
-  const плашка = (г) => `${г.виды.slice(0, 3).map(в => икоСобытия(в)).join('')}${г.все.length > 1 ? `<b>${г.все.length}</b>` : ''}`;
-  const легенда = `<ul class="hud-life-day-legend">${сон ? `<li>${ико('moon')}<span>сон ${чм(сон.с)}–${чм(сон.по)}${сон.точно ? '' : ' (примерно)'}</span></li>` : ''}`
-    + группы.slice(-4).reverse().map(г => `<li title="${escapeHtml(г.подсказка)}">${икоСобытия(г.виды[0])}<span><time>${чм(г.все[0].t)}${г.все.length > 1 && г.по - г.с >= 5 * 60e3 ? '–' + чм(г.по) : ''}</time> ${escapeHtml(кратко(г.все.map(с => String(с.что).replace(/\s*;\s*/g, ' · ')).join(' · '), 90))}</span></li>`).join('') + `</ul>`;
+  // На полосе у всех плашек один размер: один значок, счётчик — в уголке
+  // (ниже, разложить). Раньше счётчик и до трёх значков растягивали плашку
+  // вбок, и на узкой карточке соседние плашки ложились друг на друга.
+  const времяГруппы = (г) => `${чм(г.с)}${г.все.length > 1 && г.по - г.с >= 5 * 60e3 ? '–' + чм(г.по) : ''}`;
+  // Лента под полосой: время и что было — строкой сверху, текст ниже. Нажатие
+  // раскрывает строку: каждое событие отдельно, со своим временем, и
+  // подсвечивает её плашку на полосе (и наоборот).
+  const ВИДНО = 4, ПОДРОБНО = 12;
+  const строка = (г, i, k) => {
+    const текст = г.все.map(с => String(с.что).replace(/\s*;\s*/g, ' · ')).join(' · ');
+    const больше = г.все.length > 1 || текст.length > 70;
+    // Длинную цепочку — последние ПОДРОБНО событий; сколько было до них — строкой сверху.
+    const подробно = больше ? `<div class="hud-life-day-more"><div><ul>${г.все.length > ПОДРОБНО ? `<li class="is-rest"><b>+${г.все.length - ПОДРОБНО}</b> <span>раньше</span></li>` : ''}${г.все.slice(-ПОДРОБНО).map(с => `<li><time>${чм(с.t)}</time>${икоСобытия(с.вид)}<span>${escapeHtml(String(с.что).replace(/\s*;\s*/g, ' · '))}${с.сумма ? ' — ' + деньгиHtml(с.сумма, ж.деньги.валюта) : ''}</span></li>`).join('')}`
+      + `</ul></div></div>` : '';
+    return `<li class="hud-life-day-row${больше ? ' is-more' : ''}${k >= ВИДНО ? ' is-older' : ''}" data-day-g="${i}" title="${escapeHtml(г.подсказка)}" role="button" tabindex="0" aria-pressed="false"${больше ? ' aria-expanded="false"' : ''}>`
+      + `<i class="hud-life-day-dot">${икоСобытия(г.виды[0])}</i><span class="hud-life-day-row-head"><time>${времяГруппы(г)}</time>${г.виды.map(в => `<em>${escapeHtml(ИМЯ_СОБЫТИЯ(в))}</em>`).join('')}${больше ? '<span class="hud-life-day-chev" aria-hidden="true"></span>' : ''}</span>`
+      + `<span class="hud-life-day-short"><span>${escapeHtml(кратко(текст, 140))}</span></span>${подробно}</li>`;
+  };
+  const новые = группы.map((г, i) => [г, i]).reverse();
+  const старых = Math.max(0, новые.length - ВИДНО);
+  const легенда = `<ul class="hud-life-day-legend">${сон ? `<li class="hud-life-day-row is-sleep" title="Сон ${чм(сон.с)}–${чм(сон.по)}"><i class="hud-life-day-dot">${ико('moon')}</i><span class="hud-life-day-row-head"><time>${чм(сон.с)}–${чм(сон.по)}</time><em>Сон</em>${сон.точно ? '' : '<small>примерно</small>'}</span></li>` : ''}`
+    + новые.map(([г, i], k) => строка(г, i, k)).join('')
+    + (старых ? `<li class="hud-life-day-older-row"><button type="button" class="hud-life-day-older" data-day-older aria-expanded="false"><span>Раньше</span><b>${старых}</b></button></li>` : '') + `</ul>`;
   if (вид === 'clock') {
     // Циферблат на 24 часа: полночь сверху, сон дугой, быт значками по кругу.
     const угол = (t) => (((t / Ч) % 24) / 24) * 2 * Math.PI;
@@ -1531,7 +1551,7 @@ function суткиБыта(ж) {
     const [sx, sy] = точка(ж.сейчас, 33);
     const значки = группы.map((г, i) => {
       const [x, y] = точка(г.t, i % 2 ? 19 : 25);
-      return `<g class="ev" transform="translate(${ф(x)} ${ф(y)})"><title>${escapeHtml(г.подсказка)}</title><circle r="5.2"/><path transform="translate(-3.3 -3.3) scale(.275)" d="${ИКОНКИ[ИКОНКА_СОБЫТИЯ[г.виды[0]]] || ИКОНКИ.diamond}"/>`
+      return `<g class="ev" data-day-g="${i}" role="button" tabindex="0" aria-pressed="false" transform="translate(${ф(x)} ${ф(y)})"><title>${escapeHtml(г.подсказка)}</title><circle r="5.2"/><path transform="translate(-3.3 -3.3) scale(.275)" d="${ИКОНКИ[ИКОНКА_СОБЫТИЯ[г.виды[0]]] || ИКОНКИ.diamond}"/>`
         + (г.все.length > 1 ? `<circle class="n" cx="4.2" cy="-4.2" r="2.6"/><text class="n" x="4.2" y="-4.2">${г.все.length}</text>` : '') + `</g>`;
     }).join('');
     return `<div class="hud-life-day is-clock"><svg class="hud-life-dial" viewBox="0 0 100 100" role="img" aria-label="Сутки: сон и быт">`
@@ -1544,20 +1564,39 @@ function суткиБыта(ж) {
   const метки = [];
   // Метки у правого края не ставим: там подпись «сейчас».
   for (let t = Math.ceil(от / (3 * Ч)) * 3 * Ч; t <= ж.сейчас - 5.5 * Ч; t += 3 * Ч) метки.push(`<span class="hud-life-day-tick${new Date(t).getUTCHours() % 6 ? ' is-minor' : ''}${x(t) > 55 ? ' is-late' : ''}" style="left:${x(t)}%">${new Date(t).getUTCHours() % 6 ? '' : чм(t)}</span>`);
-  // Плашки у краёв прижимаются внутрь: у правого края — линия «сейчас».
-  // Соседние ближе 15% — одна выше, другая ниже середины.
-  группы.forEach((г, i) => {
-    г.п = +x(г.t); г.ряд = '';
-    const пред = группы[i - 1];
-    if (пред && г.п - пред.п < 15) { if (!пред.ряд) пред.ряд = ' r1'; г.ряд = пред.ряд === ' r1' ? ' r2' : ' r1'; }
-  });
-  const значки = группы.map(г => {
-    const край = г.п > 90 ? ' is-end' : г.п < 6 ? ' is-start' : '';
-    const место = г.п > 90 ? 'right:8px' : г.п < 6 ? 'left:2px' : `left:${г.п}%`;
-    return `<span class="hud-life-day-ev${г.ряд}${край}${г.все.length > 1 ? ' is-many' : ''}" style="${место}" title="${escapeHtml(г.подсказка)}">${плашка(г)}</span>`;
-  }).join('');
+  // Плашки у краёв прижимаются внутрь (css: clamp), у правого края — линия
+  // «сейчас». Плашка — круг в пикселях, а место на полосе — в процентах,
+  // поэтому раскладок две: для широкой полосы (от ~290px, плашка ≈ 8,5%) и
+  // для узкой (от ~150px — телефон, плашка ≈ 14,5%); какую показать, решает
+  // css по ширине карточки. Близкие плашки — поочерёдно выше и ниже середины,
+  // одиночная — посередине; если места нет и так, событие уходит в соседнюю
+  // плашку (счётчик общий, нажатие выбирает все её строки).
+  группы.forEach(г => { г.п = +x(г.t); });
+  const разложить = (шаг) => {
+    const место = (п) => Math.min(89, Math.max(7, п));
+    const плашки = [], последняя = { r1: -1e9, r2: -1e9 };
+    группы.forEach((г, i) => {
+      const п = место(г.п);
+      const ряд = п - последняя.r1 >= шаг ? 'r1' : п - последняя.r2 >= шаг ? 'r2' : null;
+      if (!ряд) { плашки[плашки.length - 1].гр.push(i); return; }
+      последняя[ряд] = п;
+      плашки.push({ гр: [i], п: г.п, м: п, ряд });
+    });
+    плашки.forEach((пл, k) => {
+      const пред = плашки[k - 1], след = плашки[k + 1];
+      if ((!пред || пл.м - пред.м >= шаг) && (!след || след.м - пл.м >= шаг)) пл.ряд = '';
+    });
+    // У правого края счётчик — слева от значка: справа линия «сейчас».
+    return плашки.map(пл => {
+      const гр = пл.гр.map(i => группы[i]), все = гр.flatMap(г => г.все), виды = [...new Set(гр.flatMap(г => г.виды))];
+      const время = гр.length > 1 ? `${чм(гр[0].с)}–${чм(гр[гр.length - 1].по)}` : времяГруппы(гр[0]);
+      return `<button type="button" class="hud-life-day-ev${пл.ряд ? ' ' + пл.ряд : ''}${все.length > 1 ? ' is-many' : ''}${пл.п > 86 ? ' is-end' : ''}" data-day-g="${пл.гр.join(' ')}" aria-pressed="false" style="--x:${пл.п}%" title="${escapeHtml(гр.map(г => г.подсказка).join('\n'))}" aria-label="${escapeHtml(время + ' · ' + виды.map(ИМЯ_СОБЫТИЯ).join(', '))}">`
+        + `${икоСобытия(виды[0])}${все.length > 1 ? `<b>${все.length}</b>` : ''}</button>`;
+    }).join('');
+  };
+  const значки = `<span class="hud-life-day-evs is-wide">${разложить(8.5)}</span><span class="hud-life-day-evs is-narrow">${разложить(14.5)}</span>`;
   const полоса = сон ? `<span class="hud-life-day-sleep${сон.точно ? '' : ' is-approx'}" style="left:${x(сон.с)}%;width:${(x(сон.по) - x(сон.с)).toFixed(2)}%" title="Сон ${чм(сон.с)}–${чм(сон.по)}${сон.точно ? '' : ' (примерно)'}">${ико('moon')}</span>` : '';
-  return `<div class="hud-life-day is-strip" role="img" aria-label="Последние сутки"><div class="hud-life-day-track"><i class="hud-life-day-sky"></i>${полоса}${значки}<span class="hud-life-day-now" title="Сейчас ${чм(ж.сейчас)}"></span></div>`
+  return `<div class="hud-life-day is-strip" role="group" aria-label="Последние сутки"><div class="hud-life-day-track"><i class="hud-life-day-sky"></i>${полоса}${значки}<span class="hud-life-day-now" title="Сейчас ${чм(ж.сейчас)}"></span></div>`
     + `<div class="hud-life-day-ticks">${метки.join('')}<span class="hud-life-day-tick is-now" style="left:100%">сейчас ${чм(ж.сейчас)}</span></div>${легенда}</div>`;
 }
 
@@ -1733,4 +1772,59 @@ export function buildLifeHTML(ж, uid, active) {
     + раздел('house', 'Дом', дом)
     + раздел('trash', 'Не считаются', снятыеБыта())
     + `</div></div>`;
+}
+
+// Сутки: плашка на полосе (или значок на циферблате) и её строка в ленте —
+// одна запись. Нажатие на любую выбирает обе и раскрывает строку, повторное —
+// снимает выбор. «Раньше» показывает строки старше четырёх последних.
+export function выбратьВСутках(цель) {
+  const день = цель && цель.closest && цель.closest('.hud-life-day');
+  if (!день) return false;
+  if (цель.matches('[data-day-older]')) {
+    const все = !день.classList.contains('is-all');
+    день.classList.toggle('is-all', все);
+    цель.setAttribute('aria-expanded', String(все));
+    return true;
+  }
+  // У плашки, куда ушло несколько записей, номера через пробел: «2 3».
+  const номера = String(цель.getAttribute('data-day-g') ?? '').split(' ').filter(n => /^\d+$/.test(n));
+  if (!номера.length) return false;
+  const было = цель.matches('.is-on');
+  день.querySelectorAll('[data-day-g].is-on').forEach(э => {
+    э.classList.remove('is-on');
+    if (э.hasAttribute('aria-pressed')) э.setAttribute('aria-pressed', 'false');
+    if (э.hasAttribute('aria-expanded')) э.setAttribute('aria-expanded', 'false');
+  });
+  if (было) return true;
+  день.querySelectorAll(номера.map(n => `[data-day-g~="${n}"]`).join(', ')).forEach(э => {
+    э.classList.add('is-on');
+    if (э.hasAttribute('aria-pressed')) э.setAttribute('aria-pressed', 'true');
+    if (э.hasAttribute('aria-expanded')) э.setAttribute('aria-expanded', 'true');
+    if (э.matches('.is-older')) {
+      день.classList.add('is-all');
+      день.querySelector('[data-day-older]')?.setAttribute('aria-expanded', 'true');
+    }
+  });
+  return true;
+}
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function' && !globalThis.__hudLifeDayBound) {
+  globalThis.__hudLifeDayBound = true;
+  const цельСуток = (e) => {
+    const э = e.target && e.target.closest ? e.target.closest('.hud-life-day [data-day-g], .hud-life-day [data-day-older]') : null;
+    if (!э || e.target.closest('a, input, select, textarea')) return null;
+    return э;
+  };
+  document.addEventListener('click', (e) => {
+    const э = цельСуток(e);
+    // Выделяли текст мышью — строку не трогаем.
+    if (э && !String(globalThis.getSelection?.() || '').trim()) выбратьВСутках(э);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const э = цельСуток(e);
+    // У <button> Enter и пробел и так дают click.
+    if (!э || e.target !== э || э.tagName === 'BUTTON') return;
+    e.preventDefault();
+    выбратьВСутках(э);
+  });
 }

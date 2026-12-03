@@ -81,16 +81,53 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--life-sleep) 70%, transparent), 0 0 12px -2px color-mix(in srgb, var(--life-sleep) 60%, transparent); }
 .hud-life-day-sleep.is-approx { opacity: .8; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--life-sleep) 50%, transparent); }
 .hud-life-day-sleep .hud-v-ico { width: 14px; height: 14px; filter: drop-shadow(0 0 4px #b8ccff); }
-.hud-life-day-ev { position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 1; height: 24px; min-width: 24px; padding: 0 6px; box-sizing: border-box;
-  display: inline-flex; align-items: center; justify-content: center; gap: 3px; border-radius: var(--hud-r-pill); cursor: help; white-space: nowrap;
+/* Плашка события: круглая, у всех один размер; счётчик — в уголке.
+   Прижата к краям через clamp, чтобы не вылезать за полосу и не закрывать «сейчас». */
+.hud-life-day { text-align: start; }
+.hud-life-day-ev { --d: 24px; position: absolute; top: 50%; left: clamp(calc(var(--d) / 2), var(--x, 50%), calc(100% - var(--d) / 2 - 6px)); transform: translate(-50%, -50%); z-index: 1;
+  appearance: none; -webkit-appearance: none; width: var(--d); height: var(--d); min-width: 0; margin: 0; padding: 0; border: 0; box-sizing: border-box; font: inherit;
+  display: grid; place-items: center; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent;
   color: color-mix(in srgb, var(--v-acc) 30%, #fff);
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--v-acc) 45%, #2a2030), color-mix(in srgb, var(--v-acc) 20%, #120d16));
   box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 0 1px color-mix(in srgb, var(--v-acc) 45%, transparent), 0 4px 10px -2px rgba(0,0,0,.6); }
-.hud-life-day-ev .hud-v-ico { width: 13px; height: 13px; filter: drop-shadow(0 0 3px var(--v-glow)); }
-.hud-life-day-ev b { margin-left: 2px; min-width: 15px; padding: 0 4px; border-radius: var(--hud-r-chip); font: 800 9.5px/15px system-ui, sans-serif; text-align: center; background: #fff; }
-.hud-life-day-ev.r1 { top: 27%; } .hud-life-day-ev.r2 { top: 73%; }
-.hud-life-day-ev.is-end, .hud-life-day-ev.is-start { transform: translateY(-50%); }
-@media (hover: hover) and (pointer: fine) { .hud-life-day-ev:hover { z-index: 3; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 2px var(--v-acc), 0 6px 14px -2px var(--v-glow); } }
+.hud-life-day-ev .hud-v-ico { width: 13px; height: 13px; filter: drop-shadow(0 0 3px var(--v-glow)); pointer-events: none; }
+.hud-life-day-ev b { position: absolute; top: -6px; right: -6px; min-width: 15px; height: 15px; padding: 0 3px; box-sizing: border-box; border-radius: var(--hud-r-chip);
+  font: 800 9px/15px system-ui, sans-serif; font-variant-numeric: tabular-nums; text-align: center; pointer-events: none; }
+/* Счётчик смотрит наружу: у нижнего ряда — вниз, у верхнего и среднего — вверх.
+   У правого края — ближе к значку: плашка там стоит в 6px от края, и счётчик
+   не доходит до линии «сейчас» (влево его не уводим — сходился с соседним в «2 18»). */
+.hud-life-day-ev.r2 b { top: auto; bottom: -6px; }
+.hud-life-day-ev.is-end b { right: -4px; }
+/* Две раскладки плашек (render/life.js, разложить): широкая и узкая — по ширине вкладки. */
+.hud-life-day-evs { position: absolute; inset: 0; pointer-events: none; }
+.hud-life-day-evs > * { pointer-events: auto; }
+.hud-life-day-evs.is-narrow { display: none; }
+@container (max-width: 340px) {
+  .hud-life-day-evs.is-wide { display: none; }
+  .hud-life-day-evs.is-narrow { display: block; }
+}
+/* Совсем узко: «последние 24 часа» переносилось на две строки, а «Сутки» и так это говорят. */
+@container (max-width: 250px) { .hud-life-sec:has(> .hud-life-day) > .hud-v-head > span { display: none; } }
+.hud-life-day-ev.r1 { top: 26%; } .hud-life-day-ev.r2 { top: 74%; }
+/* Кольцо выбора: дышит, пока мышь над плашкой (ПК) или пока плашка выбрана касанием (телефон);
+   остановилось — замирает там же. Без движения выбранную видно по кольцу и подсветке. */
+.hud-life-day-ev::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 1.5px var(--v-acc), 0 0 10px var(--v-glow, var(--v-acc));
+  animation: hud-life-day-ring 1.6s ease-in-out infinite alternate; animation-play-state: paused; }
+.hud-life-day-ev.is-on { z-index: 3; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 2px var(--v-acc), 0 6px 14px -2px var(--v-glow, rgba(0,0,0,.6)); }
+.hud-life-day-ev.is-on::after { opacity: 1; }
+@keyframes hud-life-day-ring { from { scale: 1; } to { scale: 1.32; } }
+@media (hover: hover) and (pointer: fine) {
+  .hud-life-day-ev:hover { z-index: 3; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 2px var(--v-acc), 0 6px 14px -2px var(--v-glow); }
+  .hud-life-day-ev:hover::after { opacity: .75; animation-play-state: running; }
+}
+/* views.css держит всё внутри .hud-v на паузе (!important) и пускает весь блок разом
+   по наведению или касанию блока. Кольцу нужно точнее: на ПК — только мышь над
+   самой плашкой, на телефоне — пока плашка выбрана (касание по ней — кнопка, блок
+   его не ловит). Поэтому здесь тоже !important и селектор точнее. */
+@media (hover: hover) and (pointer: fine) { .hud-v .hud-life-day-ev:not(:hover):not(:focus-visible)::after { animation-play-state: paused !important; } }
+@media not all and (hover: hover) and (pointer: fine) { .hud-v .hud-life-day-ev.is-on::after { animation-play-state: running !important; } }
+.hud-life-day-ev:focus-visible { outline: 2px solid var(--v-acc); outline-offset: 3px; }
 .hud-life-day-now { position: absolute; right: -1px; top: -5px; bottom: -5px; width: 2px; border-radius: var(--hud-r-xs); background: #fff; box-shadow: 0 0 0 1px var(--v-acc), 0 0 10px var(--v-acc); }
 .hud-life-day-now::before { content: ''; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; border-radius: 50%; transform: translateX(-50%); background: var(--v-acc); box-shadow: 0 0 8px var(--v-acc); }
 .hud-life-day-ticks { position: relative; height: 14px; margin: 0 4px; font-size: 9.5px; color: var(--v-ink-soft); }
@@ -99,12 +136,68 @@
 .hud-life-day-tick.is-minor::before { height: 3px; top: -5px; opacity: .35; }
 .hud-life-day-tick.is-now { transform: translateX(-100%); font-weight: 700; color: color-mix(in srgb, var(--v-acc) 45%, var(--ink-hi, #fff)); }
 .hud-life-day-tick.is-now::before { display: none; }
-.hud-life-day-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--hud-sp-2); font-size: 11.5px; min-width: 0; }
-.hud-life-day-legend li { display: flex; align-items: center; gap: 7px; min-width: 0; cursor: help; }
-.hud-life-day-legend li .hud-v-ico { flex: none; width: 13px; height: 13px; color: color-mix(in srgb, var(--v-acc) 50%, var(--ink-hi, #fff)); }
-.hud-life-day-legend li:first-child .hud-v-ico { color: var(--life-sleep); }
-.hud-life-day-legend span { flex: 1; min-width: 0; overflow-wrap: break-word; color: var(--v-ink-soft); }
-.hud-life-day-legend time { font-weight: 700; color: var(--hud-text, #e6e6ee); font-variant-numeric: tabular-nums; }
+/* Лента под полосой: бусины на нити, у каждой — время и что было, текст ниже.
+   Тема Таверны может выравнивать текст по ширине — здесь всегда по левому краю. */
+.hud-life-day-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 11.5px; min-width: 0; text-align: start; }
+.hud-life-day-row { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 9px; align-items: start; min-width: 0;
+  padding: 6px 8px 6px 4px; border-radius: 10px; -webkit-tap-highlight-color: transparent; }
+.hud-life-day-row[role="button"] { cursor: pointer; }
+.hud-life-day-row > :not(.hud-life-day-dot) { grid-column: 2; min-width: 0; }
+/* Нить между бусинами. */
+.hud-life-day-row:not(:last-child)::before { content: ''; position: absolute; left: 14.5px; top: 29px; bottom: -3px; width: 1px; pointer-events: none;
+  background: linear-gradient(color-mix(in srgb, var(--v-acc) 45%, transparent), color-mix(in srgb, var(--v-acc) 12%, transparent)); }
+.hud-life-day-dot { grid-column: 1; grid-row: 1 / span 3; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%;
+  color: color-mix(in srgb, var(--v-acc) 30%, #fff);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--v-acc) 40%, #2a2030), color-mix(in srgb, var(--v-acc) 16%, #120d16));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 1px color-mix(in srgb, var(--v-acc) 35%, transparent); }
+.hud-life .hud-life-day-dot .hud-v-ico { width: 12px; height: 12px; }
+.hud-life-day-row.is-sleep .hud-life-day-dot { color: #dfe9ff; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--life-sleep) 50%, #1a2040), color-mix(in srgb, var(--life-sleep) 22%, #0c1022)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 1px color-mix(in srgb, var(--life-sleep) 45%, transparent); }
+.hud-life-day-row-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 7px; min-height: 22px; align-content: center; }
+.hud-life-day-row-head time { font-weight: 700; white-space: nowrap; color: var(--hud-text, #e6e6ee); font-variant-numeric: tabular-nums; }
+.hud-life .hud-life-day-row-head > :is(em, small) { font-style: normal; font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; color: var(--v-ink-soft); }
+.hud-life .hud-life-day-row-head > em + em::before { content: '·'; margin-right: 7px; opacity: .6; }
+.hud-life .hud-life-day-row-head > small { text-transform: none; letter-spacing: 0; font-size: 10px; opacity: .8; }
+.hud-life-day-chev { flex: none; align-self: center; width: 6px; height: 6px; margin-left: auto; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .45; color: var(--v-ink-soft); }
+.hud-life-day-row.is-on .hud-life-day-chev { transform: translateY(1px) rotate(-135deg); opacity: .8; }
+/* Кратко — две строки; раскрыто — каждое событие отдельно (сетка 0fr → 1fr). */
+.hud-life-day-short, .hud-life-day-more { display: grid; grid-template-rows: 1fr; }
+.hud-life-day-short > span { min-height: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  line-height: 1.4; overflow-wrap: break-word; color: var(--v-ink-soft); margin-top: 1px; }
+.hud-life-day-more { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+.hud-life-day-more > div { min-height: 0; overflow: hidden; }
+.hud-life-day-row.is-more.is-on .hud-life-day-short { grid-template-rows: 0fr; opacity: 0; }
+.hud-life-day-row.is-more.is-on .hud-life-day-more { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.hud-life-day-more ul { list-style: none; margin: 4px 0 2px; padding: 0; display: grid; gap: 5px; }
+.hud-life-day-more li { display: grid; grid-template-columns: auto 12px minmax(0, 1fr); column-gap: 6px; align-items: baseline; line-height: 1.4; color: var(--v-ink-soft); }
+.hud-life-day-more li time { font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--hud-text, #e6e6ee); opacity: .85; }
+.hud-life .hud-life-day-more li .hud-v-ico { width: 11px; height: 11px; align-self: center; color: color-mix(in srgb, var(--v-acc) 50%, var(--ink-hi, #fff)); }
+.hud-life-day-more li > span { min-width: 0; overflow-wrap: break-word; }
+.hud-life-day-more li.is-rest { display: block; font-size: 10.5px; opacity: .75; }
+.hud-life-day-more li.is-rest b { font-variant-numeric: tabular-nums; }
+/* Выбранная запись — подсветка строки и её бусины. */
+.hud-life-day-row.is-on { background: color-mix(in srgb, var(--v-acc) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--v-acc) 30%, transparent); }
+.hud-life-day-row.is-on .hud-life-day-dot { color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 2px var(--v-acc); }
+@media (hover: hover) and (pointer: fine) { .hud-life-day-row[role="button"]:hover:not(.is-on) { background: color-mix(in srgb, var(--v-acc) 7%, transparent); } }
+.hud-life-day-row:focus-visible { outline: 2px solid var(--v-acc); outline-offset: 1px; }
+/* Строки старше четырёх последних — за кнопкой «Раньше». */
+.hud-life-day-row.is-older { display: none; }
+.hud-life-day.is-all .hud-life-day-row.is-older { display: grid; }
+.hud-life-day-older-row { padding: 4px 0 0 31px; }
+.hud-life-day-older { appearance: none; -webkit-appearance: none; margin: 0; border: 0; font: inherit; font-size: 10.5px; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 24px; padding: 3px 10px; border-radius: var(--hud-r-pill, 999px); cursor: pointer; color: color-mix(in srgb, var(--v-acc) 35%, var(--ink-hi, #fff));
+  background: color-mix(in srgb, var(--v-acc) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--v-acc) 32%, transparent); -webkit-tap-highlight-color: transparent; }
+.hud-life-day-older b { font-variant-numeric: tabular-nums; }
+.hud-life-day-older::after { content: ''; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-1px) rotate(45deg); opacity: .7; }
+.hud-life-day-older[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
+.hud-life-day-older:focus-visible { outline: 2px solid var(--v-acc); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .hud-life-day-older:hover { background: color-mix(in srgb, var(--v-acc) 20%, transparent); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hud-life-day-short, .hud-life-day-more { transition: grid-template-rows .32s cubic-bezier(.22, .8, .28, 1), opacity .22s ease, visibility 0s linear .32s; }
+  .hud-life-day-row.is-on :is(.hud-life-day-short, .hud-life-day-more) { transition: grid-template-rows .32s cubic-bezier(.22, .8, .28, 1), opacity .26s ease .04s, visibility 0s; }
+  .hud-life-day-chev, .hud-life-day-older::after { transition: transform .28s cubic-bezier(.22, .8, .28, 1); }
+  .hud-life-day-row, .hud-life-day-ev { transition: background-color .15s ease, box-shadow .15s ease; }
+}
+@media (prefers-reduced-motion: reduce) { .hud-life-day-ev::after { animation: none; } }
 
 /* --- Сутки: циферблат ---------------------------------------------------------- */
 .hud-life-day.is-clock { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: var(--hud-sp-7); align-items: center; }
@@ -119,7 +212,8 @@
 .hud-life-dial .sleep.is-approx { stroke-dasharray: 2.5 1.5; }
 .hud-life-dial .hand { stroke: #fff; stroke-width: 1.3; stroke-linecap: round; filter: drop-shadow(0 0 2px var(--v-acc)); }
 .hud-life-dial .hub { fill: var(--v-acc); stroke: #fff; stroke-width: .6; }
-.hud-life-dial .ev { cursor: help; }
+.hud-life-dial .ev { cursor: pointer; outline: none; }
+.hud-life-dial .ev.is-on > circle:not(.n), .hud-life-dial .ev:focus-visible > circle:not(.n) { stroke: #fff; stroke-width: 1.1; fill: color-mix(in srgb, var(--v-acc) 60%, #1a1320); }
 .hud-life-dial .ev > circle:not(.n) { fill: color-mix(in srgb, var(--v-acc) 35%, #1a1320); stroke: color-mix(in srgb, var(--v-acc) 60%, transparent); stroke-width: .6; }
 .hud-life-dial .ev > path { fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .hud-life-dial .ev circle.n { fill: #fff; }
@@ -293,8 +387,6 @@
   .hud-life-gauges.is-rings .hud-v-ring-face { font-size: var(--hud-fs-sm); }
   .hud-life-gauge-name { font-size: 10.5px; } .hud-life-gauge-name .hud-v-ico { display: none; }
   .hud-life-gauge .hud-v-tag { font-size: .58em; padding: 1px 5px; letter-spacing: .03em; }
-  .hud-life-day-ev .hud-v-ico ~ .hud-v-ico { display: none; }
-  .hud-life-day-ev { padding: 0 4px; }
   .hud-life-hero { padding: 10px 11px 12px; }
   .hud-life-sec { padding: 10px 11px 12px; }
 }
@@ -317,6 +409,9 @@
   .hud-life-timers { grid-template-columns: minmax(0, 1fr); }
   .hud-life-wallet > b { font-size: 18px; }
   .hud-life-dial, .hud-life-day.is-clock { width: 100%; }
+  /* Полоса суток ~190px: плашки чуть меньше, чтобы две соседние в ряд не касались. */
+  .hud-life-day-ev { --d: 22px; }
+  .hud-life-day-row { padding-right: 6px; column-gap: 8px; }
 }
 /* Разделы не распираются длинной строкой без переносов (цены, легенда суток). */
 .hud-life-sec { grid-template-columns: minmax(0, 1fr); }

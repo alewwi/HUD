@@ -5,20 +5,21 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.90.36-omega.1';
-import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.36-omega.1';
-import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.36-omega.1';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.36-omega.1';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.36-omega.1';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.36-omega.1';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.36-omega.1';
-import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.36-omega.1';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.36-omega.1';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.36-omega.1';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.36-omega.1';
-import { сводкаВыключена } from './summary-fields.js?v=23.90.36-omega.1';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.36-omega.1';
-import { getSafeUserName } from './utils.js?v=23.90.36-omega.1';
+import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.90.39-omega.1';
+import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.39-omega.1';
+import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.39-omega.1';
+import { заметкаЗакреплённого } from './pinned-fields.js?v=23.90.39-omega.1';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.39-omega.1';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.39-omega.1';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.39-omega.1';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.39-omega.1';
+import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.39-omega.1';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.39-omega.1';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.39-omega.1';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.39-omega.1';
+import { сводкаВыключена } from './summary-fields.js?v=23.90.39-omega.1';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.39-omega.1';
+import { getSafeUserName } from './utils.js?v=23.90.39-omega.1';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в
@@ -775,7 +776,10 @@ export async function handleHudRegenButton(regenBtn) {
           const инструкцияРеген = buildDynamicPrompt({ nsfw: nsfwРеген, режим: 'regen', бой: решитьБой(объектСнимкаРеген, последниеТекстыЧата(chatData, mesIdNum + 1)) });
           const инструкция = телефон ? промптТелефона(инструкцияРеген) : инструкцияРеген;
           if (!инструкция) throw new Error('телефон выключен в настройках — перегенерировать нечего');
-          const факты = телефон ? [] : [...заметкиСтупеней(объектСнимкаРеген), ...заметкиЗамковФракций(объектСнимкаРеген), ...заметкиКубика(chatData, mesIdNum)];
+          // 📌 Закреплённое игроком (pinned-fields.js): модели — «nc», HUD подставит сам.
+          const ctxЗакреп = globalThis.SillyTavern?.getContext?.();
+          const закреп = телефон ? '' : заметкаЗакреплённого(ctxЗакреп?.chatMetadata, ctxЗакреп?.name1 || '');
+          const факты = телефон ? [] : [...заметкиСтупеней(объектСнимкаРеген), ...заметкиЗамковФракций(объектСнимкаРеген), ...заметкиКубика(chatData, mesIdNum), ...(закреп ? [закреп] : [])];
           const strictBasePrompt = [основа.раскрытьИнструкцию(инструкция, соСнимком && объектСнимкаРеген ? строкаСнимка(объектСнимкаРеген, nsfwРеген, { толькоПометки: true, пометить: (к) => пометитьПамятьСнимка(к, chatData.slice(0, mesIdNum)) }) : ''), ...факты].join('\n');
 
           for (let i = startIndex; i <= mesIdNum; i++) {
@@ -917,7 +921,9 @@ export async function handleHudRegenButton(regenBtn) {
           // коды» и учили модель обратному. Страховка: если разбор кодовой
           // версии хоть в чём-то расходится с исправленной, оставляем её.
           try {
-            const внутри = (hudБлоки(String(aiText))[0] || {}).inner;
+            // Из исправленного блока, а не из сырого ответа: там JSON уже починен,
+            // а метки снимка «<new this turn>» сняты — в сообщение они не идут.
+            const внутри = (hudБлоки(String(newHudText))[0] || {}).inner;
             const вКодах = внутри ? HUDвКодах(внутри, { сПоворотом: true }) : null;
             if (вКодах && Object.keys(вКодах).length) {
               const кодами = блокКакБыл(вКодах, newHudText);
@@ -932,7 +938,7 @@ export async function handleHudRegenButton(regenBtn) {
           // Текст — нынешний: правка сообщения за время ожидания не теряется.
           const текущийТекст = основа.текстСообщенияЧата(targetMessage);
           // «nc», мир раз в день, память обновлениями — в полный HUD (hud-expand.js).
-          newHudText = основа.развернутьКраткоеВБлоке(newHudText, mesIdNum);
+          newHudText = основа.развернутьКраткоеВБлоке(newHudText, mesIdNum, { закрепы: true });
           const блоки = hudБлоки(текущийТекст);
           const updatedFullText = блоки.length
             ? заменитьHudБлоки(текущийТекст, (_, i) => i === блоки.length - 1 ? newHudText : '')

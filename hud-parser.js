@@ -12,9 +12,9 @@
 // Здесь это по очереди чинится, кандидаты оцениваются и лучший отдаётся в
 // нормализацию схемы.
 
-import { normalizeJSONData } from './schema.js?v=23.90.36-omega.1';
-import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.90.36-omega.1';
-import { имяБезПриставки } from './utils.js?v=23.90.36-omega.1';
+import { normalizeJSONData } from './schema.js?v=23.90.39-omega.1';
+import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.90.39-omega.1';
+import { имяБезПриставки } from './utils.js?v=23.90.39-omega.1';
 
 function decodeHighlightedHudHtml(input) {
   if (typeof input !== 'string') return '';
@@ -676,8 +676,11 @@ export function repairGeneratedHudBlock(aiText) {
   const rawInner = match.inner || '';
   try {
     // Пишется обратно в чат — текст модели как есть, без выравнивания пробелов.
-    const parsed = normalizeJSONData(безМеток(разобратьHUDСырой(rawInner)));
-    return блокКакБыл(parsed, rawInner);
+    // Только сырой объект, не normalizeJSONData: развёрнутая схема писала в
+    // сообщение болванку — все разделы пустыми «[]» и «empty», «Тем временем»
+    // внутренними ключами «имя/текст». Пустой «Мир» больше не переносился, а
+    // свою же запись «Тем временем» HUD при чтении не узнавал.
+    return блокКакБыл(безМеток(разобратьHUDСырой(rawInner)), rawInner);
   } catch (initialError) {
     const decoded = склеитьРаннийКорень(decodeHighlightedHudHtml(rawInner));
     const candidates = кандидатыHUD(decoded);

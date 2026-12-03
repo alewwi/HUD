@@ -4,6 +4,61 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.39-omega.1 — 2026-12-04
+
+### Changed
+- The branch is updated to the main version 23.90.39: everything released in 23.90.37, 23.90.38 and 23.90.39 is here too (see below). Most importantly, a field can be pinned 📌 so the model no longer rewrites it; HUD regeneration no longer wipes "World" and "Meanwhile"; the conception chance takes into account how intimacy ended, together with heat too; "Day" in "Daily life" is redrawn for phones.
+
+## 23.90.39 — 2026-12-04
+
+### Added
+- 📌 **Pin a field.** The model likes to rewrite what is already settled: it gives a character an appearance they never had, invents relationships, kinks or "last sex". Now such a field can be pinned, and the model leaves it alone:
+  - how to pin: ✎ "Fix" on the card → tap the field → the "Pin this field" switch → "Save". Appearance, relationships, kinks, fetishes, taboos and last sex can be pinned, for characters and for you;
+  - the HUD holds a pinned field itself: whatever the model writes in later turns, the card and the message keep your text. The model sees in the request that the field is pinned and writes "no change" for it;
+  - a pinned field has a small pin before its label on the card. Tap it, and the HUD asks and unpins it. The same switch in the edit window unpins it too;
+  - to change a pinned field, type the new text in the edit window: the pin then holds the new text. An empty field can't be pinned, and a deleted field is unpinned automatically;
+  - a pin covers the whole chat: swipes, deleted and edited messages don't remove it. It doesn't rewrite old turns, only new replies and HUD regeneration.
+
+### Changed
+- The model is stricter about not inventing: "Last sex", kinks and fetishes come only from the character card or from what happened in the story. If there was nothing like that, the field stays empty.
+- With the Russian interface, the time, weather and date the model wrote in English are shown in Russian: "14:18 | day" → "14:18 | день", "overcast, light drizzle" → "пасмурно, лёгкая морось", "Monday, March 3, 2025" → "Понедельник, 3 марта 2025". Only what the HUD recognises as a whole is translated, and the message itself does not change.
+- The edit window without a chosen item now hints: "What should be fixed? You can also tap the item itself on the card".
+
+### Fixed
+- 🔄 HUD regeneration no longer spoils the turn. Before, 🔄, ➕, the HUD as a separate request and "Fill in what was missed" wrote into the message an empty template of every section instead of the model's reply. Because of that:
+  - "World" (news, rumours, ads) vanished, and stayed gone in the next turns;
+  - "Meanwhile" was saved in a form the HUD itself did not recognise, so it was not shown;
+  - fields of people that the model skipped became "empty", and "no change" no longer pulled the previous value.
+  
+  Now the message gets what the model wrote. Turns already spoiled this way are read correctly by the HUD on its own; nothing needs fixing.
+- "World" is written once per story day, and an empty section on the same day now keeps the earlier news, rumours and ads instead of wiping them. On the first turn of a new day an empty section stays empty: yesterday's is not carried over.
+- "Meanwhile" is shown even when "World" and "Memory" are empty this turn. Before, the entry was in the edit window but the card had nowhere to show it.
+- In the family tree, "brother-in-arms", "battle brother", "sworn brother" and the like no longer become real brothers and sisters, while a "feisty nephew" stays a nephew.
+- In the English interface some phrases ended with two dots ("…again.."). Now there is one.
+
+## 23.90.38 — 2026-12-03
+
+### Fixed
+- The conception chance now takes into account how intimacy ended. Before, the HUD read only the protection from "Last sex" and ignored what happened next:
+  - "came on her back" or "pulled out at the last moment" counts as withdrawal: the chance is much lower, not the same as with no protection at all;
+  - touching with hands or mouth without penetration gives zero chance. If there was sex afterwards, the sex counts;
+  - her orgasm is recognised from more descriptions ("it washed over her", "shuddered in orgasm") and is no longer confused with his. "Fingers inside" no longer hides withdrawal;
+  - a bare "orgasm" that does not say who came counts for her only in her own record.
+- "Fears" no longer show the English "high" instead of the level. A long fear with a colon inside (and with a time like "20:00") is now parsed correctly.
+- "Memories" no longer carry the model's notes like "3d ago": the HUD shows how long ago on its own.
+- The side panel on phones no longer shifts the page sideways. The closed panel hid past the right edge of the screen and made the page wider, so a finger could drag the chat to the side. Now the closed panel is removed entirely, opens and closes with the same animation and remembers how far you scrolled.
+- The intimate part of the instruction no longer gets stuck after intimacy. Before, a body diary entry like "the body still remembers the orgasm" switched the intimate part on for the next turn, the model wrote a new entry, and so on in a loop. Now the body diary does not prolong intimacy, it is required only while the scene is going, and after it the model adds at most one more entry.
+
+## 23.90.37 — 2026-12-03
+
+### Changed
+- 🧺 "Day" in "Daily life" is redrawn for narrow cards. Before, the icons on the strip overlapped on phones: the counter ("19") and up to three icons stretched a badge sideways, and neighbouring badges stood almost on top of each other. Below the strip was one block of text, and a SillyTavern theme with justified text spread the words with huge gaps. Now:
+  - every icon on the strip has the same size, the counter sits in the icon's corner, facing out of the strip. Close events alternate above and below the middle, a lone one stays in the middle. The layout is separate for wide and narrow cards; if two events have no room at all on a phone, they share one icon with a total counter;
+  - below the strip is a feed: each entry shows the time and what happened ("19:50–21:56 · Food"), with two lines of left-aligned text under it. A tap expands the entry — every event on its own, with its own time;
+  - an icon and its entry are linked: tap an icon and its entry lights up and expands, tap an entry and its icon lights up. A ring "breathes" around the selected icon: on a computer while the mouse is over it, on a phone while it is selected;
+  - the four latest entries are shown, the rest are behind the "Earlier" button. In the "Dial" view icons and entries can be tapped too;
+  - on a very narrow card the "last 24 hours" label is gone: it wrapped onto two lines.
+
 ## 23.90.36-omega.1 — 2026-12-03
 
 ### Changed

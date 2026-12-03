@@ -28,7 +28,13 @@
   box-shadow: -14px 0 34px rgba(0, 0, 0, 0.38), -1px 0 0 var(--side-line);
   transform: translateX(104%); opacity: 0.4; visibility: hidden;
   transition: transform 0.34s cubic-bezier(0.22, 0.9, 0.25, 1), opacity 0.34s ease, visibility 0s linear 0.34s;
+  /* Закрытая панель — display: none, а не только невидима: сдвинутая за край,
+     она расширяла страницу (у <html> Таверны transform — опора для fixed), и
+     на телефоне всё листалось вбок. allow-discrete держит её до конца выезда;
+     браузер без него просто спрячет сразу. */
+  transition: transform 0.34s cubic-bezier(0.22, 0.9, 0.25, 1), opacity 0.34s ease, visibility 0s linear 0.34s, display 0s linear 0.34s allow-discrete;
 }
+.hud-side:not(.is-open) { display: none; }
 /* Светящаяся кромка со стороны чата: акцент, гаснущий к концам. */
 .hud-side::before {
   content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; pointer-events: none;
@@ -43,6 +49,11 @@
 .hud-side.is-open {
   transform: none; opacity: 1; visibility: visible;
   transition: transform 0.34s cubic-bezier(0.22, 0.9, 0.25, 1), opacity 0.25s ease;
+}
+/* Появилась из display: none — выезжает с того же места, что и раньше. */
+@starting-style {
+  .hud-side.is-open { transform: translateX(104%); opacity: 0.4; }
+  .hud-side.is-open[data-edge="left"] { transform: translateX(-104%); }
 }
 .hud-side.is-resizing { transition: none; user-select: none; }
 

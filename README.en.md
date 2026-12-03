@@ -674,11 +674,17 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.36-omega.1**:
+Test branch `omegaverse` — **23.90.39-omega.1**:
 
 - 🐺 Omegaverse: secondary sex (alpha, beta, omega and your own kinds), scent, bond and nest in the card; heat and rut with their own calendar and the "Fuse" block; everything editable in ✎ mode. How to install — see "Test branch: omegaverse".
 
-The main version is **23.90.36**:
+The main version is **23.90.39**:
+
+- 📌 A field can be pinned: ✎ → the field → "Pin this field", and the model no longer rewrites it. HUD regeneration (🔄, ➕, separate request) no longer wipes "World" and "Meanwhile"; the model is stricter about not inventing "Last sex", kinks and fetishes; English time, weather and date are shown in Russian with the Russian interface; a "brother-in-arms" no longer joins the family tree as a real brother.
+
+- The conception chance takes into account how intimacy ended: "came on her back" is withdrawal, touching without penetration is zero, her orgasm is recognised better. "Fears" without "high", "Memories" without "3d ago"; the side panel on phones no longer shifts the page sideways; the intimate part of the instruction no longer gets stuck after intimacy.
+
+- 🧺 "Day" in "Daily life" is no longer a jumble on phones: icons have one size and do not overlap, below the strip is a "time · what happened" feed, and an entry expands on tap and lights up its icon.
 
 - A deleted, swiped away or edited message no longer leaves data behind: conception and births, hints to the model, memory age, the "Chronicle", trust stages, weight and scars roll back with it.
 - With the Russian interface the model's instruction is entirely in English, about 300 tokens shorter every turn; the HUD is still written in Russian. 📡 Two private chats in "Intercepts" no longer merge into one "group" because of the same channel name.

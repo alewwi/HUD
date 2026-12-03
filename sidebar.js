@@ -12,8 +12,8 @@
 // колонки чата. Узкий экран (≤1000px, как у самой Таверны) — выезжающая
 // панель с затемнением. Грузится, только когда панель включена.
 
-import { settings } from './settings.js?v=23.90.36-omega.1';
-import { английский } from './i18n.js?v=23.90.36-omega.1';
+import { settings } from './settings.js?v=23.90.39-omega.1';
+import { английский } from './i18n.js?v=23.90.39-omega.1';
 
 // Из index.js (геттеры — значения живые): getStContextSafe, saveSettings,
 // собратьКарточкуПанели, оживитьКарточкуПанели, ключКарточкиПанели,
@@ -33,7 +33,7 @@ let включена = false;
 let панель = null, обёртка = null, область = null, затемнение = null, кнопка = null;
 // Номер сообщения, который смотрят вручную; null — идём за последним.
 let закреп = null;
-let показан = null, ключ = '', нужнаСила = false, таймер = 0;
+let показан = null, ключ = '', нужнаСила = false, таймер = 0, прокруткаДоЗакрытия = 0;
 let наблюдатель = null, направляющая = null;
 const подписки = [];
 
@@ -174,6 +174,9 @@ export function открыть(id = null) {
 
 export function закрыть() {
   if (!открыта()) return;
+  // Закрытая панель — display: none (css/sidebar.css), и прокрутка в ней
+  // сбрасывается: помним её до следующего открытия.
+  прокруткаДоЗакрытия = область ? область.scrollTop : 0;
   панель.classList.remove('is-open');
   отметитьЗаглушку(null);
   document.documentElement.classList.remove('hud-side-open');
@@ -364,7 +367,8 @@ function показать(id, сила) {
   // Вид до пересборки: открытая вкладка, раскрытое, экран телефона — и на
   // другом ходу тоже, чтобы листать ходы, не теряя места.
   const состояние = текст.querySelector('.hud-os-card') ? основа.readCardUiState(обёртка) : null;
-  const сверху = область.scrollTop;
+  const сверху = область.scrollTop || прокруткаДоЗакрытия;
+  прокруткаДоЗакрытия = 0;
   обёртка.setAttribute('mesid', String(id));
   let итог = null;
   try { итог = основа.собратьКарточкуПанели(id, обёртка); } catch (err) { console.error('[TavernOS HUD] панель: карточка не собралась', err); }

@@ -7,18 +7,18 @@
 // старые сборщики, а здесь только новые. Данные те же, что у прежних видов,
 // — модель ничего нового не пишет. Оформление — css/views.css.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.36-omega.1';
-import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки } from '../utils.js?v=23.90.36-omega.1';
-import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.36-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.36-omega.1';
-import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.90.36-omega.1';
-import { settings } from '../settings.js?v=23.90.36-omega.1';
-import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.90.36-omega.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.36-omega.1';
-import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.90.36-omega.1';
-import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.90.36-omega.1';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.90.36-omega.1';
-import { разобратьМаску } from './notice-dice.js?v=23.90.36-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.90.39-omega.1';
+import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки } from '../utils.js?v=23.90.39-omega.1';
+import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.39-omega.1';
+import { namesLikelySame } from '../names.js?v=23.90.39-omega.1';
+import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.90.39-omega.1';
+import { settings } from '../settings.js?v=23.90.39-omega.1';
+import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.90.39-omega.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.39-omega.1';
+import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.90.39-omega.1';
+import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.90.39-omega.1';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.90.39-omega.1';
+import { разобратьМаску } from './notice-dice.js?v=23.90.39-omega.1';
 
 // Порядок — как строки идут в карточке (character.js → FIELD_ORDER, вкладка
 // «Память» — сверху вниз), чтобы в «Кастомизации» блоки шли так же.
@@ -345,6 +345,14 @@ const ЗНАЧКИ_СТРАХА = [
 // что у списка в render/character.js. Без силы — середина.
 function разобратьСтрахи(value) {
   return пары(value).map(п => {
+    // Длинный страх (до двоеточия больше 140 знаков) пары() не делят, и сила
+    // оставалась в названии: «…на глазах у отца: high». Делим по последнему
+    // двоеточию — не внутри времени «20:00».
+    if (!п.текст) {
+      let i = п.имя.length;
+      while ((i = Math.max(п.имя.lastIndexOf(':', i - 1), п.имя.lastIndexOf('：', i - 1))) > 0 && /\d/.test(п.имя[i - 1]) && /^\d\d/.test(п.имя.slice(i + 1)));
+      if (i > 0 && п.имя.slice(i + 1).trim()) п = { имя: п.имя.slice(0, i).trim(), текст: п.имя.slice(i + 1).trim() };
+    }
     const с = разобратьСилуСтраха(п.текст);
     const пара = ЗНАЧКИ_СТРАХА.find(([rx]) => rx.test(п.имя));
     return { что: п.имя, слово: с.слово, пояснение: с.пояснение, сила: с.сила || 3, значок: пара ? пара[1] : 'ghost' };
