@@ -15,13 +15,15 @@
 //    меняются: SVG вписан в 1em и встаёт туда же, где стоял символ;
 //  · значок декоративный (aria-hidden), смысл несёт текст рядом.
 
-import { settings } from '../settings.js?v=23.90.35';
-import { ИКОНКИ } from './view-icons.js?v=23.90.35';
-import { ЕЩЁ, ЕЩЁ_ЭМОДЗИ } from './icon-paths.js?v=23.90.35';
+import { settings } from '../settings.js?v=23.90.35-omega.1';
+import { ИКОНКИ } from './view-icons.js?v=23.90.35-omega.1';
+import { ЕЩЁ, ЕЩЁ_ЭМОДЗИ } from './icon-paths.js?v=23.90.35-omega.1';
 
 // Рисунки, которых не было в view-icons.js. Квадрат 24×24, обводка.
 const ДОП = {
-  person: 'M12 4a3.8 3.8 0 1 0 0 7.6A3.8 3.8 0 1 0 12 4Z M4.8 20.2a7.2 7.2 0 0 1 14.4 0',
+  // Голова волка — «Вторичный пол» (омегаверс, render/omegaverse.js).
+  wolf: 'M5 3.5l3.6 4.9a9 9 0 0 1 6.8 0L19 3.5l.6 7a6 6 0 0 1-2.6 6L12 20.5l-5-4a6 6 0 0 1-2.6-6Z M9 11.6h.01 M15 11.6h.01 M10.8 15.6h2.4l-1.2 1.4Z',
+  person:'M12 4a3.8 3.8 0 1 0 0 7.6A3.8 3.8 0 1 0 12 4Z M4.8 20.2a7.2 7.2 0 0 1 14.4 0',
   people: 'M9 5.4a3.2 3.2 0 1 0 0 6.4a3.2 3.2 0 1 0 0-6.4Z M3 19.6a6 6 0 0 1 12 0 M16.2 6.1a3.2 3.2 0 0 1 0 6 M17.6 14.2a6 6 0 0 1 3.4 5.4',
   bottle: 'M10 2.8h4 M10.5 2.8v3.4L8.6 8.4a3 3 0 0 0-.6 1.8v8.6A2.2 2.2 0 0 0 10.2 21h3.6a2.2 2.2 0 0 0 2.2-2.2v-8.6a3 3 0 0 0-.6-1.8l-1.9-2.2V2.8 M8 13h8',
   basket: 'M3.5 10h17l-1.8 9.2a1.6 1.6 0 0 1-1.6 1.3H6.9a1.6 1.6 0 0 1-1.6-1.3Z M7.5 10 11 4 M16.5 10 13 4 M9 14v3.5 M12 14v3.5 M15 14v3.5',
@@ -55,7 +57,7 @@ const ЭМОДЗИ = {
   '🧺': 'basket', '👂': 'ear', '📡': 'antenna', '📖': 'book', '🕯': 'candle', '🌙': 'moon',
   '🐾': 'paw', '🌍': 'globe',
   // Поля карточки
-  '🙈': 'lock', '⏳': 'hourglass', '👕': 'shirt', '🩲': 'briefs', '🎭': 'mask', '📍': 'pin', '🎯': 'target',
+  '🐺': 'wolf', '🙈': 'lock', '⏳': 'hourglass', '👕': 'shirt', '🩲': 'briefs','🎭': 'mask', '📍': 'pin', '🎯': 'target',
   '🎒': 'bag', '📌': 'pin', '🧍': 'torso', '🪞': 'mirror', '🩺': 'stetho', '🩹': 'bandage',
   '💭': 'thought', '🔮': 'gem', '🎞': 'film', '🚩': 'flag', '👁': 'eye', '🩸': 'drop',
   '🔋': 'battery', '👁‍🗨': 'eye', '🤝': 'handshake', '💔': 'heartbreak', '🛏': 'bed',

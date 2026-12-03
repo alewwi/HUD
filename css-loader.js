@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид } from './settings.js?v=23.90.35';
-import { естьПодМагию } from './era.js?v=23.90.35';
+import { settings, лёгкийВид } from './settings.js?v=23.90.35-omega.1';
+import { естьПодМагию } from './era.js?v=23.90.35-omega.1';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -49,6 +49,7 @@ export const ЧАСТИ = [
   ['secrets-grid', (s) => s.enableMemory !== false && s.secretsGrid !== 'off'],
   ['life', (s) => s.enableLife !== false],
   ['underwear', (s) => s.enableUnderwear !== false],
+  ['omegaverse', (s) => s.omegaverse === true],
   ['duel', (s) => s.enableVerbalDuel !== false],
   ['combat', (s) => s.enableCombat !== false],
   // Виды блоков в обличье эпохи (render/era-medieval.js) — только в средневековье

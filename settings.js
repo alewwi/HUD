@@ -345,6 +345,24 @@ export const defaultSettings = {
   // и у персонажа, когда его берут сзади. Выключено — блок близости как
   // раньше, без ануса.
   malePairs: false,
+  // 🐺 Омегаверс (render/omegaverse.js): вторичный пол альфа/бета/омега —
+  // поле Ov с запахом, связью, блокатором, гнездом и голосом альфы; омега
+  // любого пола может выносить ребёнка (cast.js). omegaWorld — как общество
+  // относится к омегам: card (решает карточка), equal, protected, unequal.
+  // omegaCarry — кто может выносить: women (женщины как обычно плюс омеги
+  // любого пола) или classic (омеги любого пола и беты-женщины с меньшим
+  // шансом; у альф-женщин ни цикла, ни беременности, у омег течка вместо
+  // месячных). omegaHeatEvery + omegaHeatUnit — как часто течка и гон:
+  // 0 — по карточке или лорбуку, иначе раз в 2 месяца; число — железно,
+  // главнее карточки и лорбука (render/omega-heat.js).
+  omegaverse: false,
+  omegaWorld: 'card',
+  omegaCarry: 'women',
+  omegaHeatEvery: 0,
+  omegaHeatUnit: 'months',
+  // Свои вторичные полы кроме альфы, беты и омеги (omega-kinds.js):
+  // [{ id, name, word, glyph, base: omega|alpha|beta, hint, color }].
+  omegaKinds: [],
   underwearView: 'set',
   underwearVeil: true,
   enableLife: true,

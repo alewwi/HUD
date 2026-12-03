@@ -17,13 +17,13 @@
 // переформулировка давала бы новый бросок — лишний шанс. Поэтому ключ —
 // время близости и партнёр, а первый бросок по этому ключу запоминается.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.35';
-import { namesLikelySame } from '../names.js?v=23.90.35';
-import { settings } from '../settings.js?v=23.90.35';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.35';
-import { полеВкл } from '../deep-fields.js?v=23.90.35';
-import { ручнойПол } from '../manual-gender.js?v=23.90.35';
-import { безМатки } from '../cast.js?v=23.90.35';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.35-omega.1';
+import { namesLikelySame } from '../names.js?v=23.90.35-omega.1';
+import { settings } from '../settings.js?v=23.90.35-omega.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.35-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.35-omega.1';
+import { ручнойПол } from '../manual-gender.js?v=23.90.35-omega.1';
+import { безМатки, омегаБезМесячных } from '../cast.js?v=23.90.35-omega.1';
 
 const КЛЮЧ = 'tavernosHudConception';
 
@@ -517,21 +517,30 @@ export function скрытыеФактыЗачатия(сценаMs = null, сн
     const текст = String((з && з.Prg) ?? '').trim();
     return /^(?:empty|none)$/i.test(текст) ? '' : текст;
   };
+  // 🐺 Омега без месячных (омега-мужчина, любая омега в классическом
+  // омегаверсе, cast.js): задержки месячных нет, и это не обязательно «она».
+  const безМесячных = (кто) => {
+    if (!снимок || typeof снимок !== 'object' || !кто) return false;
+    const люди = [...(Array.isArray(снимок.cs) ? снимок.cs : []), ...(снимок.us && typeof снимок.us === 'object' ? [снимок.us] : [])];
+    const з = кто === 'user' ? снимок.us : человекСнимка(снимок, String(кто).replace(/^char:/, ''));
+    try { return !!з && омегаБезМесячных(з, кто === 'user' ? { люди, игрок: true } : { люди }); } catch (_) { return false; }
+  };
   // HUD — «за кадром»: Prg ведётся сразу после теста в HUD, а в сюжете
   // никто не знает (knw: nobody), пока не узнает по-настоящему.
   for (const [кто, з] of Object.entries(х.зачатие || {})) {
     if (мужчина(кто)) continue;
     if (!з.проверено) continue;
     const prg = прг(кто);
+    const омега = безМесячных(кто);
     if (/(?:^|;)\s*wk\s*[:：]/i.test(prg)) {
       // Prg уже есть: пока в knw никого, напоминаем, что это тайна сюжета.
-      if (никтоНеЗнает(prg)) строки.push(`${имя(кто)}'s pregnancy is in Prg for the reader only: nobody in the story knows yet (knw: nobody). Keep it off-screen — no hints in narration or thoughts; only her body's real signs on schedule (a late period, nausea, tender breasts, tiredness). The moment someone finds out in the story (a test, a doctor, the body), write them in knw.`);
+      if (никтоНеЗнает(prg)) строки.push(`${имя(кто)}'s pregnancy is in Prg for the reader only: nobody in the story knows yet (knw: nobody). Keep it off-screen — no hints in narration or thoughts; only ${омега ? "the body's real signs on schedule (nausea, tiredness, a sweeter, changed scent, a tender chest — no periods to miss)" : "her body's real signs on schedule (a late period, nausea, tender breasts, tiredness)"}. The moment someone finds out in the story (a test, a doctor, the body), write them in knw.`);
       continue;
     }
     const зачMs = датаИзТекста(з.когда);
     const срок = зачMs !== null && Number.isFinite(сценаMs) && сценаMs >= зачMs
       ? ` Conceived on ${дм(зачMs)}: on the scene date it is week ${Math.floor(((сценаMs - зачMs) / ДЕНЬ_МС + 14) / 7) + 1} (counted from the last period, as doctors do), due date ${дм(зачMs + 266 * ДЕНЬ_МС)} — use exactly these numbers in Prg (wk, due).` : '';
-    строки.push(`${имя(кто)} IS PREGNANT${при(з.когда)}.${срок} Track it in Prg from this turn on: the HUD shows what happens off-screen, so Prg is for the reader, not the characters. Write knw: nobody — not even she knows yet — and in sy only what her body really shows by now. In the story, let it unfold on its real schedule: no signs for about two weeks, then a late period, nausea, tender breasts, tiredness; only a pregnancy test or a doctor in the story confirms it. Never hint at it in narration or thoughts before the characters find out; when someone does, write them in knw.`);
+    строки.push(`${имя(кто)} IS PREGNANT${при(з.когда)}.${срок} Track it in Prg from this turn on: the HUD shows what happens off-screen, so Prg is for the reader, not the characters. Write knw: nobody — ${омега ? 'not even the omega knows yet — and in sy only what the body really shows by now. In the story, let it unfold on its real schedule: no signs for about two weeks, then nausea, tiredness, a sweeter, changed scent, a tender chest — there are no periods to miss' : 'not even she knows yet — and in sy only what her body really shows by now. In the story, let it unfold on its real schedule: no signs for about two weeks, then a late period, nausea, tender breasts, tiredness'}; only a pregnancy test or a doctor in the story confirms it. Never hint at it in narration or thoughts before the characters find out; when someone does, write them in knw.`);
   }
   // Срок по якорю: модель держит неделю и дату родов HUD, а не свою.
   const беременныВСюжете = new Set();
@@ -558,10 +567,11 @@ export function скрытыеФактыЗачатия(сценаMs = null, сн
     if (потеряЗаписана(п, кто, снимок, сценаMs)) continue;
     const вид = (ВИДЫ_ПОТЕРИ[п.вид] || ВИДЫ_ПОТЕРИ.miscarriage).модели;
     const в = восстановлениеПосле(п.вид, п.неделя);
-    const цикл = Number.isFinite(п.циклК) ? ` In Mns write only 'phs: paused' until the first period, about ${дм(п.циклК)}; then the cycle goes on as usual.` : '';
+    const омега = безМесячных(кто);
+    const цикл = омега ? '' : Number.isFinite(п.циклК) ? ` In Mns write only 'phs: paused' until the first period, about ${дм(п.циклК)}; then the cycle goes on as usual.` : '';
     const тело = в.молоко === 'есть' ? 'bleeding for four to six weeks; milk comes in on day 2–5 and dries up over one or two weeks, with tender, leaking breasts'
       : в.молоко === 'может' ? 'bleeding for about two weeks; a little milk may come in for a few days' : 'bleeding for one or two weeks, no milk at this term';
-    const зачатие = Number.isFinite(п.дата) ? ` She can conceive again from the first ovulation, about ${дм(п.дата + в.овуляция * ДЕНЬ_МС)}, even before the first period.` : ' She can conceive again.';
+    const зачатие = омега ? ' Conceiving again is possible from the next heat.' : Number.isFinite(п.дата) ? ` She can conceive again from the first ovulation, about ${дм(п.дата + в.овуляция * ДЕНЬ_МС)}, even before the first period.` : ' She can conceive again.';
     строки.push(`${имя(кто)}'s pregnancy is OVER: ${вид}${Number.isFinite(п.дата) ? ` on ${дм(п.дата)}` : ''}${Number.isFinite(п.неделя) ? `, at week ${п.неделя}` : ''}. This is final, even if the HUD or the prose so far still reads otherwise: there is no pregnancy now, so no Prg, no Pp, no pregnancy symptoms, no due date, no baby in anyone's plans. If the prose has not shown it yet, let it come out in the story now. The body recovers: ${тело}, tiredness, and whatever grief or relief fits the person.${цикл}${зачатие}`);
   }
   // Один из двойни или тройни: беременность идёт дальше.

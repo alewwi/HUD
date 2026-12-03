@@ -1,0 +1,455 @@
+/* Омегаверс: поле «Вторичный пол» (render/omegaverse.js), вид «Шлейф».
+   Буква и название, под ними волнистый след запаха: чем сильнее запах, тем
+   след длиннее и толще. Волны плывут только при наведении или касании:
+   css/views.css держит анимации .hud-v на паузе, и кадр замирает там, где
+   остановили. */
+.hud-omv { --v-acc: #9a98a6; --s: 3; container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 9px 11px; }
+.hud-omv.is-alpha { --v-acc: #e8904f; }
+.hud-omv.is-beta { --v-acc: #7fb5a5; }
+.hud-omv.is-omega { --v-acc: #c58ee8; }
+/* Свои вторичные полы (omega-kinds.js): цвет базы или свой оттенок; незнакомое слово — нейтральный. */
+.hud-omv.is-other { --v-acc: #a8a3b8; }
+.hud-omv.is-c-gold { --v-acc: #e2bf57; } .hud-omv.is-c-teal { --v-acc: #4fc4b4; }
+.hud-omv.is-c-rose { --v-acc: #ec7fa6; } .hud-omv.is-c-sky { --v-acc: #6fb2f0; }
+.hud-omv.is-c-lime { --v-acc: #9ccf5a; } .hud-omv.is-c-crimson { --v-acc: #e5555f; }
+.hud-omv.is-c-silver { --v-acc: #b9c0cc; }
+.hud-omv.is-other .hud-omv-glyph { font-family: inherit; font-size: 15px; }
+/* Сила запаха 0–5. Ноль — едва заметный хвостик, чтобы след не пропадал совсем. */
+.hud-omv.is-s0 { --s: .4; } .hud-omv.is-s1 { --s: 1; } .hud-omv.is-s2 { --s: 2; }
+.hud-omv.is-s3 { --s: 3; } .hud-omv.is-s4 { --s: 4; } .hud-omv.is-s5 { --s: 5; }
+
+/* Верхняя строка: буква в кружке, название, справа сила словом. */
+.hud-omv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
+.hud-omv-glyph {
+  display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%;
+  font: 600 16px/1 Georgia, 'Times New Roman', serif; color: color-mix(in srgb, var(--v-acc) 30%, var(--ink-hi, #fff));
+  background: color-mix(in srgb, var(--v-acc) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--v-acc) 60%, transparent), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.hud-omv.is-none .hud-omv-glyph { font-family: inherit; font-size: 14px; }
+.hud-omv-kind { font-size: 14px; font-weight: 700; color: color-mix(in srgb, var(--v-acc) 55%, var(--ink-hi, #fff)); }
+.hud-omv-str { margin-inline-start: auto; min-width: 0; font-size: 11px; color: var(--hud-text-muted, #a8a5ad); overflow-wrap: anywhere; }
+.hud-omv-str-n { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: color-mix(in srgb, var(--v-acc) 45%, var(--ink-hi, #fff)); }
+/* Узкая карточка (телефон): сила уходит строкой под название. */
+@container (max-width: 230px) { .hud-omv-str { margin-inline-start: 0; flex-basis: 100%; } }
+
+/* Шлейф: длина — маской, толщина — шириной линии; обе растут с силой. */
+.hud-omv-trail { display: flex; height: 22px; }
+.hud-omv-waves {
+  flex: 1; min-width: 0; height: 22px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(var(--s) * 14%), transparent calc(12% + var(--s) * 17%));
+          mask-image: linear-gradient(90deg, #000 0, #000 calc(var(--s) * 14%), transparent calc(12% + var(--s) * 17%));
+}
+.hud-omv-flow { animation: hud-omv-drift 3.2s linear infinite; }
+.hud-omv-flow path { fill: none; stroke: var(--v-acc); stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-width: calc(1px + var(--s) * .45px); }
+.hud-omv-flow path:nth-child(2) { opacity: .55; stroke-width: calc(.8px + var(--s) * .3px); }
+.hud-omv-flow path:nth-child(3) { opacity: .3; stroke-width: .9px; }
+@keyframes hud-omv-drift { to { transform: translateX(-100px); } }
+/* Под блокатором запах приглушён: след серый и пунктирный. */
+.hud-omv.is-masked .hud-omv-flow path { stroke: color-mix(in srgb, var(--v-acc) 40%, #8b8d99); stroke-dasharray: 3 4; }
+
+/* Течка и гон (render/omega-heat.js): в течку след «горячий» — теплее и толще.
+   Сам календарь — блоком «Течка/Гон» (render/heat-block.js) или на цикле. */
+.hud-omv.is-hot .hud-omv-flow path { stroke: color-mix(in srgb, var(--v-acc) 55%, #ff7a59); }
+.hud-omv.is-hot .hud-omv-flow path:first-child { stroke-width: calc(1.6px + var(--s) * .5px); }
+.hud-omv-left { white-space: nowrap; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--v-acc) 45%, var(--ink-hi, #fff)); }
+/* Кубик зачатия омеги без месячных — под карточкой шлейфа, как в блоке цикла. */
+.hud-omv + .hud-conception { margin-top: 6px; }
+
+.hud-omv-notes { min-width: 0; font-size: 12.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.hud-omv-notes.is-empty { color: var(--hud-text-muted, #a8a5ad); font-style: italic; }
+
+/* Связь, блокатор, гнездо, голос: значки в строку, нажатие раскрывает. */
+.hud-omv-more { min-width: 0; margin-top: 2px; interpolate-size: allow-keywords; }
+.hud-omv-more > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; list-style: none; cursor: pointer; border-radius: var(--hud-r-chip, 8px); }
+.hud-omv-more > summary::-webkit-details-marker { display: none; }
+.hud-omv-more > summary:focus-visible { outline: 2px solid color-mix(in srgb, var(--v-acc) 70%, var(--ink-hi, #fff)); outline-offset: 2px; }
+.hud-omv-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: var(--hud-r-chip, 8px); font-size: 11px; font-weight: 600; white-space: nowrap;
+  color: color-mix(in srgb, var(--v-acc) 35%, var(--ink-hi, #fff));
+  border: 1px solid color-mix(in srgb, var(--v-acc) 38%, transparent); background: color-mix(in srgb, var(--v-acc) 11%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07); transition-property: background-color, border-color; transition-duration: .15s;
+}
+.hud-omv-ico { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hud-omv-chip.is-bd .hud-omv-ico, .hud-omv-row.is-bd .hud-omv-ico { stroke-width: 2.6; }
+.hud-omv-chev { width: 7px; height: 7px; margin-left: 2px; border: solid var(--hud-text-muted, #a8a5ad); border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -2px; transition: rotate .2s cubic-bezier(.2, 0, 0, 1), translate .2s cubic-bezier(.2, 0, 0, 1); }
+.hud-omv-more[open] .hud-omv-chev { rotate: -135deg; translate: 0 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-omv-more > summary:hover .hud-omv-chip { background: color-mix(in srgb, var(--v-acc) 20%, transparent); border-color: color-mix(in srgb, var(--v-acc) 60%, transparent); }
+}
+.hud-omv-more::details-content { block-size: 0; overflow: clip; transition: block-size .25s cubic-bezier(.2, 0, 0, 1), content-visibility .25s allow-discrete; }
+.hud-omv-more[open]::details-content { block-size: auto; }
+.hud-omv-rows { display: grid; gap: 5px; padding: 7px 0 1px; }
+.hud-omv-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px; align-items: start; margin: 0; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.hud-omv-row .hud-omv-ico { margin-top: 2px; color: color-mix(in srgb, var(--v-acc) 50%, var(--ink-hi, #fff)); }
+.hud-omv-row b { font-weight: 700; color: color-mix(in srgb, var(--v-acc) 45%, var(--ink-hi, #fff)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-omv-flow { animation: none; }
+  .hud-omv-more::details-content, .hud-omv-chev { transition: none; }
+}
+
+/* Блок «Течка» / «Гон» (render/heat-block.js), вид «Фитиль»: слева тлеет
+   фитиль — сколько ждать, справа язычки пламени — дни течки. Искра, язычки
+   и раскалённый конец двигаются только при наведении или касании
+   (css/views.css держит .hud-v на паузе); замерший кадр — тоже рабочая
+   картинка: искра на месте, язычки видны. */
+.hud-fuse { --v-acc: #c58ee8; --fl: #ff7a59; --phase: color-mix(in srgb, var(--fl) 45%, var(--v-acc)); container-type: inline-size; display: grid; gap: 6px; padding: 9px 11px; }
+.hud-fuse.is-alpha { --v-acc: #e8904f; --fl: #ffb347; }
+/* Тепло фона: --warm 0…1 из разметки — чем ближе течка, тем ярче отсвет
+   из-за заряда в правом нижнем углу. Слой под содержимым. */
+.hud-fuse > * { position: relative; z-index: 1; }
+.hud-fuse > .hud-fuse-glow {
+  position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(85% 120% at 88% 100%, color-mix(in srgb, var(--fl) calc(var(--warm, 0) * 30%), transparent), transparent 70%);
+}
+.hud-fuse-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.hud-fuse-name { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: color-mix(in srgb, var(--v-acc) 55%, var(--ink-hi, #fff)); }
+.hud-fuse-name b { font-weight: 700; }
+.hud-fuse-name .hud-v-ico { width: 16px; height: 16px; color: color-mix(in srgb, var(--fl) 60%, var(--v-acc)); }
+.hud-fuse-pill {
+  padding: 1px 8px; border-radius: var(--hud-r-chip, 8px); font-size: 11px; font-weight: 600; white-space: nowrap;
+  color: color-mix(in srgb, var(--v-acc) 35%, var(--ink-hi, #fff));
+  background: color-mix(in srgb, var(--v-acc) 14%, transparent); border: 1px solid color-mix(in srgb, var(--v-acc) 40%, transparent);
+}
+.hud-fuse.is-active .hud-fuse-pill { color: #fff; background: color-mix(in srgb, var(--fl) 60%, var(--v-acc)); border-color: transparent; }
+.hud-fuse.is-pre .hud-fuse-pill { border-color: color-mix(in srgb, var(--fl) 65%, transparent); }
+.hud-fuse:is(.is-held, .is-paused) .hud-fuse-pill { color: var(--hud-text-muted, #a8a5ad); background: transparent; border-style: dashed; }
+.hud-fuse-big { margin-inline-start: auto; display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+.hud-fuse-big b { font-size: 22px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--v-acc) 40%, var(--ink-hi, #fff)); }
+.hud-fuse-big small { font-size: 10.5px; color: var(--hud-text-muted, #a8a5ad); }
+/* Узкая карточка (телефон): число уходит строкой под название. */
+@container (max-width: 230px) { .hud-fuse-big { margin-inline-start: 0; flex-basis: 100%; } }
+
+/* Дорожка: фитиль 64%, заряд 36% (на телефоне 56/44 — язычкам нужно место). */
+.hud-fuse-track { display: grid; grid-template-columns: 64fr 36fr; align-items: end; gap: 6px; height: 50px; margin-top: 2px; }
+@container (max-width: 230px) { .hud-fuse-track, .hud-fuse-scale { grid-template-columns: 56fr 44fr; gap: 4px; } }
+/* В течку фитиль уже сгорел — главное заряд: ему почти всё место. */
+.hud-fuse.is-active :is(.hud-fuse-track, .hud-fuse-scale) { grid-template-columns: 30fr 70fr; }
+.hud-fuse-wick { position: relative; height: 100%; min-width: 0; }
+/* Витая верёвка из трёх прядей; сгоревшая часть срезана — на её месте пепел. */
+.hud-fuse-rope { position: absolute; left: 0; bottom: 16px; width: 100%; height: 12px; overflow: visible; clip-path: inset(-6px 0 -6px var(--now)); }
+.hud-fuse-rope path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hud-fuse-rope .r0 { stroke: color-mix(in srgb, var(--v-acc) 20%, #5a4a3b); stroke-width: 5px; opacity: .55; }
+.hud-fuse-rope .r1 { stroke: color-mix(in srgb, var(--v-acc) 40%, #c8ad8a); stroke-width: 2.4px; }
+.hud-fuse-rope .r2 { stroke: color-mix(in srgb, var(--v-acc) 25%, #8a7560); stroke-width: 2.4px; }
+.hud-fuse-ash {
+  position: absolute; left: 0; bottom: 20px; width: var(--now); height: 3px; border-radius: 2px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 55%, transparent) 0 1px, transparent 1.6px) 0 50% / 5px 3px repeat-x;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%);
+}
+/* Узелки по неделям: тугие бусины на верёвке, сгоревшие — серые точки пепла. */
+.hud-fuse-knot {
+  position: absolute; bottom: 18.5px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--v-acc) 35%, #e6cfae), color-mix(in srgb, var(--v-acc) 20%, #6e5a46));
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .35);
+}
+.hud-fuse-knot.is-burnt { width: 4px; height: 4px; margin-left: -2px; bottom: 20px; background: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 45%, transparent); box-shadow: none; }
+/* Конец фитиля у заряда — предтечка: в ожидании едва тёплый, перед течкой раскалён. */
+.hud-fuse-hot {
+  position: absolute; bottom: 15px; right: 0; left: max(var(--now), var(--pre)); height: 14px; border-radius: 7px; opacity: .35;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fl) 55%, transparent) 60%, color-mix(in srgb, var(--fl) 30%, transparent)) 0 0 / 200% 100%;
+  animation: hud-fuse-shim 2.4s linear infinite;
+}
+.hud-fuse.is-pre .hud-fuse-hot { opacity: 1; }
+/* Искра: ядро, свечение, три уголька и дымок над ней. */
+.hud-fuse-spark {
+  position: absolute; left: var(--now); bottom: 16px; width: 12px; height: 12px; border-radius: 50%; transform: translateX(-50%);
+  background: radial-gradient(circle, #fff 0 22%, var(--fl) 45%, transparent 72%);
+  box-shadow: 0 0 10px 3px color-mix(in srgb, var(--fl) 55%, transparent);
+  animation: hud-fuse-pulse 1.1s ease-in-out infinite;
+}
+.hud-fuse-spark s { position: absolute; left: 5px; top: 5px; width: 2px; height: 2px; border-radius: 50%; background: var(--fl); animation: hud-fuse-fly 1s ease-out infinite; }
+.hud-fuse-spark s:nth-of-type(1) { --dx: -6px; animation-delay: -.25s; }
+.hud-fuse-spark s:nth-of-type(2) { --dx: 2px; animation-delay: -.55s; }
+.hud-fuse-spark s:nth-of-type(3) { --dx: 7px; animation-delay: -.85s; }
+.hud-fuse-smoke { position: absolute; left: -2px; bottom: 9px; width: 16px; height: 22px; overflow: visible; pointer-events: none; }
+.hud-fuse-smoke path { fill: none; stroke: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 55%, transparent); stroke-width: 1.3px; stroke-linecap: round; opacity: .5; }
+.hud-fuse-smoke .s1 { animation: hud-fuse-smoke 2.6s ease-out infinite; }
+.hud-fuse-smoke .s2 { opacity: .3; animation: hud-fuse-smoke 2.6s ease-out -1.3s infinite; }
+.hud-fuse-spark.is-held { background: radial-gradient(circle, #d9dbe2 0 25%, #8b8d99 55%, transparent 72%); box-shadow: none; animation: none; }
+.hud-fuse-spark.is-held s { display: none; }
+/* Скоба подавителей — маленький металлический зажим поверх фитиля. */
+.hud-fuse-clamp {
+  position: absolute; left: var(--now); bottom: 12px; width: 8px; height: 20px; margin-left: 6px; border-radius: 2px;
+  background: linear-gradient(90deg, #8a8f9c, #d8dbe3 45%, #7d828f);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 2px rgba(0,0,0,.45);
+}
+/* Заряд: язычки на тлеющих углях. Высота язычка — сила дня (--h), под ним
+   число месяца. Язычок — подпись к радиокнопке: нажатый подсвечен кольцом,
+   строка справа под дорожкой рассказывает о нём. */
+.hud-fuse-charge { position: relative; height: 100%; min-width: 0; }
+.hud-fuse-bed {
+  position: absolute; left: 0; right: 0; bottom: 13px; height: 9px; border-radius: 5px 5px 7px 7px;
+  background:
+    radial-gradient(circle at 18% 60%, color-mix(in srgb, var(--fl) 70%, #3a1d14) 0 1.6px, transparent 2.2px) 0 0 / 11px 9px repeat-x,
+    radial-gradient(circle at 62% 35%, color-mix(in srgb, var(--fl) 45%, #2a1610) 0 1.3px, transparent 1.9px) 0 0 / 8px 9px repeat-x,
+    linear-gradient(180deg, color-mix(in srgb, var(--fl) 22%, #2d1a14), #1d120e);
+  box-shadow: 0 -4px 10px -3px color-mix(in srgb, var(--fl) calc(var(--warm, 0) * 70%), transparent), inset 0 1px 0 rgba(255, 255, 255, .08);
+  animation: hud-fuse-ember 2.2s ease-in-out infinite;
+}
+.hud-fuse.is-held .hud-fuse-bed { background: linear-gradient(180deg, #4a4d57, #2b2d33); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); animation: none; }
+.hud-fuse-tongues { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-around; gap: 1px; padding: 0 2px; }
+.hud-fuse-tongue {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; flex: 1 1 0; min-width: 0; max-width: 22px; height: 100%;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.hud-fuse-tongue input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.hud-fuse-tongue svg {
+  display: block; width: 100%; max-width: 18px; height: calc(12px + 22px * var(--h, 1)); margin-bottom: 3px; overflow: visible;
+  transform-origin: 50% 100%; transition: transform .15s cubic-bezier(.2, 0, 0, 1);
+}
+.hud-fuse-tongue small {
+  display: block; height: 11px; font-size: 9.5px; line-height: 11px; font-weight: 600; font-variant-numeric: tabular-nums;
+  color: var(--hud-text-muted, #a8a5ad); white-space: nowrap;
+}
+.hud-fuse-mm { font: inherit; color: inherit; }
+/* Часы под язычками: на узкой карточке, при 6–7 язычках и пока ждём — только час. */
+.hud-fuse.is-many .hud-fuse-mm { display: none; }
+/* Пока ждём, заряду достаётся меньше места: на узкой карточке при 5–7
+   язычках подписаны через один, выбранный — всегда, его соседи молчат. */
+@container (max-width: 230px) {
+  .hud-fuse-mm { display: none; }
+  .hud-fuse.is-crowd .hud-fuse-tongue:nth-child(even) small { visibility: hidden; }
+  .hud-fuse.is-crowd .hud-fuse-tongue:has(input:checked) small,
+  .hud-fuse.is-crowd:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue.is-def small { visibility: visible; }
+  .hud-fuse.is-crowd .hud-fuse-tongue:has(+ .hud-fuse-tongue input:checked) small,
+  .hud-fuse.is-crowd .hud-fuse-tongue:has(input:checked) + .hud-fuse-tongue small,
+  .hud-fuse.is-crowd:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue:has(+ .hud-fuse-tongue.is-def) small,
+  .hud-fuse.is-crowd:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue.is-def + .hud-fuse-tongue small { visibility: hidden; }
+}
+/* Подпись «Влечение» с уровнем внутри узкого запала переносится, а не вылезает за край. */
+.hud-fuse .hud-libido { grid-template-columns: minmax(0, 1fr); }
+.hud-fuse .hud-libido-title { flex-wrap: wrap; row-gap: 2px; }
+.hud-fuse-tongue path { vector-effect: non-scaling-stroke; }
+.hud-fuse-tongue .f-out { fill: none; stroke: color-mix(in srgb, var(--v-acc) 55%, transparent); stroke-width: 1.2px; }
+.hud-fuse-tongue .f-in { fill: none; }
+.hud-fuse-tongue.is-warm .f-out { fill: color-mix(in srgb, var(--fl) 20%, transparent); stroke: color-mix(in srgb, var(--fl) 70%, transparent); }
+.hud-fuse-tongue.is-warm svg { animation: hud-fuse-flick 2.4s ease-in-out infinite; }
+.hud-fuse-tongue.is-past svg { animation: hud-fuse-flick 2.8s ease-in-out infinite; }
+.hud-fuse-tongue.is-past .f-out { fill: color-mix(in srgb, var(--fl) 35%, var(--v-acc)); stroke: none; opacity: .5; }
+.hud-fuse-tongue.is-now svg { animation: hud-fuse-flick 1.3s ease-in-out infinite; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--fl) 75%, transparent)); }
+.hud-fuse-tongue.is-now .f-out { fill: var(--fl); stroke: none; }
+.hud-fuse-tongue.is-now .f-in { fill: #ffe0a3; }
+.hud-fuse-tongue.is-now small { color: color-mix(in srgb, var(--fl) 55%, var(--ink-hi, #fff)); }
+.hud-fuse-tongue.is-off .f-out { stroke: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 50%, transparent); stroke-dasharray: 2 2; }
+.hud-fuse.is-harsh .hud-fuse-tongue.is-now .f-out { fill: color-mix(in srgb, #ff3b3b 70%, var(--fl)); }
+/* Выбранный день: число в плашке, язычок чуть выше. Без выбора — день по умолчанию. */
+.hud-fuse-tongue:has(input:checked) small,
+.hud-fuse:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue.is-def small { padding: 0 3px; border-radius: 4px; color: var(--ink-hi, #fff); background: color-mix(in srgb, var(--fl) 45%, transparent); }
+.hud-fuse.is-held .hud-fuse-tongue:has(input:checked) small,
+.hud-fuse.is-held:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue.is-def small { background: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 35%, transparent); }
+.hud-fuse-tongue:has(input:checked) svg { transform: translateY(-2px); }
+.hud-fuse-tongue:has(input:focus-visible) small { outline: 2px solid color-mix(in srgb, var(--fl) 75%, var(--ink-hi, #fff)); outline-offset: 1px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .hud-fuse-tongue:hover svg { transform: translateY(-2px) scale(1.06); } }
+.hud-fuse-tongue:active svg { transform: scale(.96); }
+/* Под дорожкой: слева откуда шёл отсчёт и «сегодня» под искрой, справа —
+   строка о выбранном дне. */
+.hud-fuse-scale { display: grid; grid-template-columns: 64fr 36fr; gap: 6px; margin-top: -3px; font-size: 10.5px; line-height: 1.35; color: var(--hud-text-muted, #a8a5ad); font-variant-numeric: tabular-nums; }
+.hud-fuse-from { position: relative; min-width: 0; min-height: 14px; white-space: nowrap; }
+.hud-fuse-from > span { display: inline-block; max-width: 45%; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
+.hud-fuse.is-active .hud-fuse-from > span { max-width: 100%; }
+.hud-fuse-today {
+  position: absolute; top: 0; left: clamp(26px, var(--now), calc(100% - 26px)); translate: -50% 0; font-weight: 600; white-space: nowrap;
+  color: color-mix(in srgb, var(--fl) 55%, var(--ink-hi, #fff));
+}
+.hud-fuse-today::before { content: ''; position: absolute; left: 50%; top: -5px; width: 1px; height: 4px; background: currentColor; opacity: .7; }
+.hud-fuse-cap { min-width: 0; font-size: 11px; line-height: 1.4; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--v-acc) 30%, var(--ink-hi, #fff)); }
+.hud-fuse-cap > span {
+  display: none; flex-wrap: wrap; justify-content: flex-end; column-gap: 5px; padding: 2px 8px; border-radius: var(--hud-r-chip, 8px);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fl) 10%, transparent));
+}
+.hud-fuse-cap em { font-style: normal; opacity: .5; }
+.hud-fuse-cap > span > span:first-child { font-weight: 700; }
+.hud-fuse:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-cap > [data-def] { display: flex; }
+.hud-fuse:has(.hud-fuse-tongue input[value="1"]:checked) .hud-fuse-cap > [data-d="1"],
+.hud-fuse:has(.hud-fuse-tongue input[value="2"]:checked) .hud-fuse-cap > [data-d="2"],
+.hud-fuse:has(.hud-fuse-tongue input[value="3"]:checked) .hud-fuse-cap > [data-d="3"],
+.hud-fuse:has(.hud-fuse-tongue input[value="4"]:checked) .hud-fuse-cap > [data-d="4"],
+.hud-fuse:has(.hud-fuse-tongue input[value="5"]:checked) .hud-fuse-cap > [data-d="5"],
+.hud-fuse:has(.hud-fuse-tongue input[value="6"]:checked) .hud-fuse-cap > [data-d="6"],
+.hud-fuse:has(.hud-fuse-tongue input[value="7"]:checked) .hud-fuse-cap > [data-d="7"] { display: flex; animation: hud-smooth-in .2s ease both; animation-play-state: running !important; }
+.hud-fuse-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.hud-fuse-tag {
+  max-width: 100%; padding: 1px 7px; border-radius: var(--hud-r-chip, 8px); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: color-mix(in srgb, var(--v-acc) 35%, var(--ink-hi, #fff)); border: 1px dashed color-mix(in srgb, var(--v-acc) 45%, transparent);
+}
+/* «Подробнее»: кнопка с галочкой, раскрывается плавно (details.hud-smooth). */
+.hud-fuse-more > summary {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 26px; padding: 2px 10px; list-style: none; cursor: pointer;
+  border-radius: var(--hud-r-chip, 8px); font-size: 11.5px; font-weight: 600;
+  color: color-mix(in srgb, var(--v-acc) 35%, var(--ink-hi, #fff));
+  background: color-mix(in srgb, var(--v-acc) 10%, transparent); border: 1px solid color-mix(in srgb, var(--v-acc) 30%, transparent);
+  transition-property: background-color, border-color; transition-duration: .15s;
+}
+.hud-fuse-more > summary::-webkit-details-marker { display: none; }
+.hud-fuse-more > summary:focus-visible { outline: 2px solid color-mix(in srgb, var(--v-acc) 70%, var(--ink-hi, #fff)); outline-offset: 2px; }
+.hud-fuse-more > summary:active { scale: .96; }
+@media (hover: hover) and (pointer: fine) { .hud-fuse-more > summary:hover { background: color-mix(in srgb, var(--v-acc) 20%, transparent); border-color: color-mix(in srgb, var(--v-acc) 55%, transparent); } }
+.hud-fuse-chev { width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -2px; transition: rotate .2s cubic-bezier(.2, 0, 0, 1), translate .2s cubic-bezier(.2, 0, 0, 1); }
+.hud-fuse-more[open] .hud-fuse-chev { rotate: -135deg; translate: 0 1px; }
+/* Виды держат анимации на паузе до наведения (views.css), и плавное появление
+   раскрытого застывало на первом кадре — невидимым. Раскрытие — само касание,
+   поэтому появление идёт всегда; анимации внутри по-прежнему ждут наведения. */
+.hud-fuse details.hud-smooth[open] > :not(summary) { animation-play-state: running !important; }
+.hud-fuse-rows { display: grid; gap: 5px; padding: 8px 0 6px; }
+.hud-fuse-row { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 8px; font-size: 12px; line-height: 1.45; }
+.hud-fuse-row .k { color: var(--hud-text-muted, #a8a5ad); }
+.hud-fuse-row .v { min-width: 0; overflow-wrap: anywhere; }
+@container (max-width: 230px) { .hud-fuse-row { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.hud-fuse-past { display: flex; flex-wrap: wrap; gap: 4px; }
+.hud-fuse-past b { padding: 0 6px; border-radius: 6px; font-size: 11px; font-weight: 600; background: color-mix(in srgb, var(--v-acc) 14%, transparent); }
+.hud-fuse .hud-libido { margin-top: 2px; }
+.hud-libido-svg .lib-heat { fill: color-mix(in srgb, var(--cyc-heat, var(--fl, #ff7a59)) 15%, transparent); }
+.hud-libido-svg .lib-heat-top { fill: var(--cyc-heat, var(--fl, #ff7a59)); opacity: .85; }
+.hud-libido-svg .lib-heat-zone.is-held .lib-heat { fill: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 10%, transparent); }
+.hud-fuse-pause { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 12px; line-height: 1.45; color: var(--hud-text-muted, #a8a5ad); }
+/* Пауза: погасший фитиль свёрнут кольцом; при наведении медленно поворачивается. */
+.hud-fuse-coil { flex: none; width: 30px; height: 30px; overflow: visible; animation: hud-fuse-coil 9s linear infinite; }
+.hud-fuse-coil path { fill: none; stroke: color-mix(in srgb, var(--v-acc) 30%, #8a7560); stroke-width: 2.2px; stroke-linecap: round; stroke-dasharray: 3 1.6; }
+.hud-fuse-coil circle { fill: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 60%, transparent); }
+.hud-fuse-pause > i { font-style: normal; }
+/* Кубик зачатия омеги — под блоком течки, как в блоке цикла. */
+.hud-fuse + .hud-conception { margin-top: 6px; }
+@keyframes hud-fuse-pulse { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.35); } }
+@keyframes hud-fuse-fly { 0% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(var(--dx, 0), -13px); opacity: 0; } }
+@keyframes hud-fuse-flick { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(.93, 1.08) rotate(-2deg); } 65% { transform: scale(1.05, .95) rotate(2deg); } }
+@keyframes hud-fuse-shim { to { background-position: -200% 0; } }
+@keyframes hud-fuse-ember { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+@keyframes hud-fuse-smoke { 0% { transform: translateY(0); opacity: .5; } 100% { transform: translateY(-7px) scaleX(1.3); opacity: 0; } }
+@keyframes hud-fuse-coil { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .hud-fuse-spark, .hud-fuse-spark s, .hud-fuse-tongue svg, .hud-fuse-hot, .hud-fuse-bed, .hud-fuse-smoke path, .hud-fuse-coil { animation: none !important; }
+  .hud-fuse-chev, .hud-fuse-tongue svg { transition: none; }
+}
+
+/* Течка на цикле омеги (render/intimacy.js, buildCycle): в каждом из семи
+   видов дни течки — огнём: дуга с огоньком (кольцо, луна), тлеющая полоса
+   над лентой, огоньки в клетках календаря, тёплая зона на гормонах, отрезок
+   на капсуле, ореол у лепестков. На подавителях — серым пунктиром: «течка
+   была бы». Огоньки дрожат только при наведении или касании и замирают на
+   месте (анимация объявлена здесь, пауза — пока блок не трогают). */
+.hud-cycle { --cyc-heat: #ff7a59; --cyc-heat-held: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 70%, transparent); }
+/* Огонёк: в рисунках — путь .cyc-flame, в разметке — .hud-cyc-flame (маска). */
+.hud-cycle .cyc-flame { fill: var(--cyc-heat); stroke: rgba(0, 0, 0, .35); stroke-width: .7px; paint-order: stroke; }
+.hud-cyc-flame {
+  display: inline-block; flex: none; width: 9px; height: 12px; vertical-align: -1px; background: var(--cyc-heat);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 13.5c-2.6 0-4.2-1.8-4.2-4.2C.8 6.4 3.4 5 4 1.2c1.6 1.4 2.2 3.1 2 4.9.8-.5 1.4-1.4 1.5-2.6C8.8 4.9 9.2 6.8 9.2 9.3c0 2.4-1.6 4.2-4.2 4.2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 13.5c-2.6 0-4.2-1.8-4.2-4.2C.8 6.4 3.4 5 4 1.2c1.6 1.4 2.2 3.1 2 4.9.8-.5 1.4-1.4 1.5-2.6C8.8 4.9 9.2 6.8 9.2 9.3c0 2.4-1.6 4.2-4.2 4.2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.hud-cycle :is(.cyc-flame, .hud-cyc-flame) { transform-box: fill-box; transform-origin: 50% 100%; animation: hud-cyc-flick 1.5s ease-in-out infinite; animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .hud-cycle:hover :is(.cyc-flame, .hud-cyc-flame) { animation-play-state: running; } }
+.hud-cycle:is(.fx-tap, .fx-active) :is(.cyc-flame, .hud-cyc-flame) { animation-play-state: running; }
+@keyframes hud-cyc-flick { 0%, 100% { scale: 1 1; } 35% { scale: .9 1.12; } 70% { scale: 1.06 .94; } }
+/* Кольцо и луна: огненная дуга снаружи; засечки дней течки под ней не нужны. */
+.hud-cycle .cyc-heat-arc { fill: none; stroke: var(--cyc-heat); stroke-linecap: round; filter: drop-shadow(0 0 2px color-mix(in srgb, var(--cyc-heat) 70%, transparent)); }
+.hud-cycle-ring .c-tick.is-heat { fill: transparent; }
+.hud-cycle .cyc-heat.is-held .cyc-heat-arc { stroke: var(--cyc-heat-held); filter: none; }
+.hud-cycle .cyc-heat.is-held .cyc-flame, .hud-cycle .is-held .hud-cyc-flame, .hud-cycle .held .hud-cyc-flame { fill: var(--cyc-heat-held); background: var(--cyc-heat-held); animation: none; }
+.hud-cyc-moon circle.is-heat { stroke: var(--cyc-heat); stroke-width: 1.2px; }
+/* Лента: над днями течки — тлеющая полоса с огоньком. */
+/* Полоса стоит прямо над короткими днями (лента 42px, дни 16px снизу, между
+   строками .hud-cyc зазор 8px), а высокий столбик «сегодня» проходит сквозь неё поверх. */
+.hud-cyc-heatrow { position: relative; display: grid; gap: 2px; height: 18px; margin-bottom: -33px; pointer-events: none; }
+.hud-cyc-heatrow > span {
+  position: relative; display: flex; align-items: flex-end; justify-content: center; min-width: 0; padding: 0 1px; border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--cyc-heat) 60%, transparent) 0 2px, color-mix(in srgb, var(--cyc-heat) 22%, transparent) 2px, transparent 90%);
+  pointer-events: auto;
+}
+.hud-cyc-heatrow > span.to-start { justify-content: flex-start; }
+.hud-cyc-heatrow > span.to-end { justify-content: flex-end; }
+.hud-cyc-heatrow > span.held { background: linear-gradient(0deg, var(--cyc-heat-held) 0 2px, transparent 2px); }
+.hud-cyc-heatrow .hud-cyc-flame { margin-bottom: 3px; }
+.hud-cyc-strip .d.heat:not(.today) { box-shadow: inset 0 0 0 1.5px var(--cyc-heat); }
+.hud-cyc-strip .d.heat.held:not(.today) { box-shadow: inset 0 0 0 1.5px var(--cyc-heat-held); }
+/* Календарь: клетка течки в огненной рамке, огонёк в углу (::before — ::after занят точкой фертильного дня). */
+.hud-cyc-cal .c.heat { position: relative; box-shadow: inset 0 0 0 2px var(--cyc-heat), inset 0 -8px 10px -6px color-mix(in srgb, var(--cyc-heat) 80%, transparent); }
+.hud-cyc-cal .c.heat::before {
+  content: ''; position: absolute; right: 1px; top: 1px; width: 7px; height: 9px; background: var(--cyc-heat); pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 13.5c-2.6 0-4.2-1.8-4.2-4.2C.8 6.4 3.4 5 4 1.2c1.6 1.4 2.2 3.1 2 4.9.8-.5 1.4-1.4 1.5-2.6C8.8 4.9 9.2 6.8 9.2 9.3c0 2.4-1.6 4.2-4.2 4.2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 13.5c-2.6 0-4.2-1.8-4.2-4.2C.8 6.4 3.4 5 4 1.2c1.6 1.4 2.2 3.1 2 4.9.8-.5 1.4-1.4 1.5-2.6C8.8 4.9 9.2 6.8 9.2 9.3c0 2.4-1.6 4.2-4.2 4.2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.hud-cyc-cal .c.heat.held { box-shadow: inset 0 0 0 1.5px var(--cyc-heat-held); }
+.hud-cyc-cal .c.heat.held::before { background: var(--cyc-heat-held); }
+.hud-cyc-legend.is-marks .is-heat { display: inline-flex; align-items: center; gap: 4px; color: var(--cyc-heat); }
+/* Гормоны: тёплая зона во всю высоту, огонёк наверху. */
+.hud-cyc-horm .h-heat { fill: color-mix(in srgb, var(--cyc-heat) 16%, transparent); stroke: color-mix(in srgb, var(--cyc-heat) 45%, transparent); stroke-width: 1px; stroke-dasharray: 3 3; }
+.hud-cyc-horm .cyc-heat.is-held .h-heat { fill: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 8%, transparent); stroke: var(--cyc-heat-held); }
+/* Капсула: над полосой — тлеющий отрезок с огоньком. */
+.hud-cyc-caps .bar .hw {
+  position: absolute; top: -7px; height: 4px; border-radius: 3px; background: linear-gradient(90deg, color-mix(in srgb, var(--cyc-heat) 50%, transparent), var(--cyc-heat), color-mix(in srgb, var(--cyc-heat) 50%, transparent));
+  box-shadow: 0 0 6px color-mix(in srgb, var(--cyc-heat) 60%, transparent);
+}
+.hud-cyc-caps .bar .hw::before {
+  content: ''; position: absolute; left: var(--fx, 50%); bottom: 3px; width: 8px; height: 11px; translate: -50% 0; background: var(--cyc-heat);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 13.5c-2.6 0-4.2-1.8-4.2-4.2C.8 6.4 3.4 5 4 1.2c1.6 1.4 2.2 3.1 2 4.9.8-.5 1.4-1.4 1.5-2.6C8.8 4.9 9.2 6.8 9.2 9.3c0 2.4-1.6 4.2-4.2 4.2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M5 13.5c-2.6 0-4.2-1.8-4.2-4.2C.8 6.4 3.4 5 4 1.2c1.6 1.4 2.2 3.1 2 4.9.8-.5 1.4-1.4 1.5-2.6C8.8 4.9 9.2 6.8 9.2 9.3c0 2.4-1.6 4.2-4.2 4.2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.hud-cyc-caps .bar .hw.held { background: var(--cyc-heat-held); box-shadow: none; }
+.hud-cyc-caps .bar .hw.held::before { background: var(--cyc-heat-held); }
+/* Огонёк поднимается на 17px над полосой: даём ему место, чтобы не вылезал за плашку
+   (в одну строку — сверху, в узкой карточке, где полоса уходит второй строкой, — между строками). */
+.hud-cyc-caps.has-heat { padding-block: 13px; }
+@media (max-width: 600px) { .hud-os-card .hud-cyc-caps.has-heat { padding-block: 7px; row-gap: 20px; } }
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) { .hud-os-card .hud-cyc-caps.has-heat { padding-block: 7px; row-gap: 20px; } } }
+/* cq ↑ */
+/* Огоньки на псевдоэлементах (календарь, капсула) дрожат вместе с остальными. */
+.hud-cycle :is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before { transform-origin: 50% 100%; animation: hud-cyc-flick 1.5s ease-in-out infinite; animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .hud-cycle:hover :is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before { animation-play-state: running; } }
+.hud-cycle:is(.fx-tap, .fx-active) :is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before { animation-play-state: running; }
+.hud-cycle :is(.hud-cyc-cal .c.heat.held, .hud-cyc-caps .hw.held)::before { animation: none; }
+/* Цветок: лепестки течки в огненном ореоле. */
+.hud-cyc-flower .f-heat { fill: color-mix(in srgb, var(--cyc-heat) 45%, transparent); stroke: var(--cyc-heat); stroke-width: 1px; }
+.hud-cyc-flower .f-heat.is-held { fill: transparent; stroke: var(--cyc-heat-held); stroke-dasharray: 2 2; }
+/* Сами лепестки течки — в тонкой огненной кайме (лепесток «сегодня» оставляет свою). */
+.hud-cyc-flower ellipse.is-heat:not(.is-today) { stroke: color-mix(in srgb, var(--cyc-heat) 85%, transparent); stroke-width: .9px; }
+.hud-cyc-flower ellipse.is-heat.is-held:not(.is-today) { stroke: var(--cyc-heat-held); }
+@media (prefers-reduced-motion: reduce) { .hud-cycle :is(.cyc-flame, .hud-cyc-flame), .hud-cycle :is(.hud-cyc-cal .c.heat, .hud-cyc-caps .hw)::before { animation: none !important; } }
+.hud-cycle-badge.is-heat {
+  background: color-mix(in oklab, var(--cyc-heat) 18%, transparent);
+  border-color: color-mix(in oklab, var(--cyc-heat) 55%, transparent);
+}
+.hud-cycle-row.is-heat > span { color: var(--cyc-heat); }
+/* «Риск зачатия» в течку: огненная метка у заголовка, полоса горит, процент — цвета огня.
+   Тлеющий перелив и дрожь огонька — только при наведении или касании (касание оживляет
+   .hud-cycle или .hud-row вокруг), иначе стоят там, где остановились. */
+.hud-conception:is(.is-heat, .is-heat-held) { --cyc-heat: #ff7a59; --cyc-heat-held: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 70%, transparent); }
+.hud-conception:is(.is-heat, .is-heat-held) .hud-conception-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; opacity: 1; }
+.hud-conception:is(.is-heat, .is-heat-held) .hud-conception-title > span:first-child { opacity: .7; }
+.hud-conception-heat {
+  display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 1px 7px 1px 5px; border-radius: 999px;
+  font-size: 1.05em; letter-spacing: .04em; white-space: nowrap; color: var(--cyc-heat);
+  background: color-mix(in srgb, var(--cyc-heat) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cyc-heat) 40%, transparent);
+}
+.hud-conception-heat .hud-cyc-flame { width: 7px; height: 10px; }
+.hud-conception.is-heat-held .hud-conception-heat { color: var(--hud-text-muted, #a8a5ad); background: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 12%, transparent); box-shadow: inset 0 0 0 1px var(--cyc-heat-held); }
+.hud-conception.is-heat-held .hud-conception-heat .hud-cyc-flame { background: var(--cyc-heat-held); animation: none; }
+.hud-conception.is-heat .hud-conception-head b { color: var(--cyc-heat); }
+.hud-conception.is-heat .hud-conception-bar > i {
+  background: linear-gradient(90deg, #c2410c, var(--cyc-heat) 35%, #ffc46b 50%, var(--cyc-heat) 65%, #c2410c) 0 0 / 200% 100%;
+  box-shadow: 0 0 6px color-mix(in srgb, var(--cyc-heat) 55%, transparent);
+  animation: hud-conc-ember 2.4s linear infinite; animation-play-state: paused;
+}
+.hud-conception.is-heat-pre .hud-conception-bar > i { opacity: .8; }
+.hud-conception.is-heat .hud-conception-heat .hud-cyc-flame { transform-origin: 50% 100%; animation: hud-cyc-flick 1.5s ease-in-out infinite; animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-conception.is-heat:hover :is(.hud-conception-bar > i, .hud-conception-heat .hud-cyc-flame) { animation-play-state: running; }
+}
+:is(.hud-cycle, .hud-row):is(.fx-tap, .fx-active) .hud-conception.is-heat :is(.hud-conception-bar > i, .hud-conception-heat .hud-cyc-flame) { animation-play-state: running; }
+@keyframes hud-conc-ember { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .hud-conception.is-heat :is(.hud-conception-bar > i, .hud-conception-heat .hud-cyc-flame) { animation: none !important; } }
+/* Строка «Течка» под циклом: заголовок с огоньком над плашками фактов (во всю ширину —
+   в колонке 118px + текст узкая карточка рвала слова по буквам). */
+.hud-cycle-row.is-heat { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+.hud-cycle-row.is-heat > span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.hud-cycle-row.is-heat.is-held > span { color: var(--hud-text-muted, #a8a5ad); }
+.hud-cycle-row.is-heat > p { display: flex; flex-wrap: wrap; gap: 4px; }
+.hud-cycle-row.is-heat > p > span {
+  padding: 2px 7px; border-radius: 6px; white-space: nowrap; font-size: 11px; line-height: 1.35;
+  background: color-mix(in srgb, var(--cyc-heat) 9%, transparent); color: var(--hud-text, #eee);
+}
+.hud-cycle-row.is-heat > p > span.is-key { background: color-mix(in srgb, var(--cyc-heat) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cyc-heat) 45%, transparent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hud-cycle-row.is-heat > p > span.is-warn { background: color-mix(in srgb, #e04848 20%, transparent); }
+.hud-cycle-row.is-heat > p > span.is-held { background: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 16%, transparent); }
+.hud-cycle-row.is-heat.is-held > p > span.is-key { background: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 14%, transparent); box-shadow: inset 0 0 0 1px var(--cyc-heat-held); }

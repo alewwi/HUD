@@ -19,10 +19,10 @@
 // картинок (names.js: алиасыИмени). Чего нет ни в карточке, ни в лорбуках —
 // берётся из истории чата.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.35';
-import { settings } from '../settings.js?v=23.90.35';
-import { namesLikelySame, алиасыИмени } from '../names.js?v=23.90.35';
-import { имяБезПриставки } from '../utils.js?v=23.90.35';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.35-omega.1';
+import { settings } from '../settings.js?v=23.90.35-omega.1';
+import { namesLikelySame, алиасыИмени } from '../names.js?v=23.90.35-omega.1';
+import { имяБезПриставки } from '../utils.js?v=23.90.35-omega.1';
 
 const контекст = () => { try { return window.SillyTavern && window.SillyTavern.getContext && window.SillyTavern.getContext(); } catch (_) { return null; } };
 const чистоеИмя = (н) => имяБезПриставки(String(н || '')).trim();
@@ -249,6 +249,46 @@ export function канонОблика(имя, игрок = false) {
   if (кэш.size > 300) кэш.clear();
   кэш.set(ключ, итог);
   return итог;
+}
+
+/**
+ * Тексты мира для правил, которые пишут в карточке или лорбуке («течка раз в
+ * три месяца»): описание, личность и сценарий карточек чата (в группе —
+ * участников), их встроенные книги и загруженные лорбуки (render/omega-heat.js).
+ * → [{ текст, откуда: 'card' | 'lore' }]. Лорбуки грузятся в фоне: до загрузки
+ * — только карточки.
+ */
+let кэшМира = { ключ: '', сырые: [], тексты: [] };
+export function текстыМира() {
+  const ctx = контекст();
+  if (!ctx) return [];
+  try { подтянутьЛор(); } catch (_) { /* без лорбуков */ }
+  const чат = (typeof ctx.getCurrentChatId === 'function' ? ctx.getCurrentChatId() : ctx.chatId) || '';
+  const карточки = Array.isArray(ctx.characters) ? ctx.characters : [];
+  let свои = [];
+  try {
+    const г = ctx.groupId != null && Array.isArray(ctx.groups) ? ctx.groups.find(x => x && String(x.id) === String(ctx.groupId)) : null;
+    свои = г && Array.isArray(г.members) ? карточки.filter(c => c && г.members.includes(c.avatar))
+      : (ctx.characterId != null && карточки[ctx.characterId] ? [карточки[ctx.characterId]] : []);
+  } catch (_) { свои = []; }
+  const поля = (c) => ['description', 'personality', 'scenario'].map(к => String((c.data && c.data[к]) || c[к] || '')).filter(т => т.trim());
+  // Сверяем сами строки полей и встроенные книги, а не сумму длин: правка
+  // «раз в 3» → «раз в 4» той же длины тоже сбрасывает кэш. Строки те же —
+  // сравнение мгновенное (та же строка в памяти).
+  const сырые = [];
+  for (const c of свои) { сырые.push(...поля(c)); const к = c.data && c.data.character_book; сырые.push(к || null, к && Array.isArray(к.entries) ? к.entries.length : 0); }
+  const лор = лорЗаписиЧат === чат ? лорЗаписи : [];
+  const ключ = чат + '|' + свои.map(c => c.avatar).join(',') + '|' + лорВерсия + '|' + лор.length;
+  if (кэшМира.ключ === ключ && кэшМира.сырые.length === сырые.length && сырые.every((x, i) => x === кэшМира.сырые[i])) return кэшМира.тексты;
+  const тексты = [];
+  for (const c of свои) {
+    поля(c).forEach(т => тексты.push({ текст: т, откуда: 'card' }));
+    const книга = c.data && c.data.character_book;
+    if (книга) записиКниги(книга).forEach(з => тексты.push({ текст: з.текст, откуда: 'card' }));
+  }
+  лор.forEach(з => тексты.push({ текст: з.текст, откуда: 'lore' }));
+  кэшМира = { ключ, сырые, тексты };
+  return тексты;
 }
 
 /** Пол из канона: «Gender: Male», «Пол: женский» — когда HUD о нём молчит. */

@@ -11,7 +11,7 @@
 // сейчас есть в сюжете (сны после пробуждения возвращать незачем).
 // Игрок вписал в поле новое значение или вернул прежнее — метка снимается.
 
-import { namesLikelySame } from './names.js?v=23.90.35';
+import { namesLikelySame } from './names.js?v=23.90.35-omega.1';
 
 const КЛЮЧ = 'tavernosHudCleared';
 export const ИГРОК = '@user';
@@ -151,7 +151,7 @@ export function безУбранного(строки, message) {
 const НАЗВАНИЯ = {
   Ap: 'appearance', C: 'clothing', I: 'inventory', Ln: 'lines', Fr: 'fears', Mrk: 'marks on the body', Mm: 'shared memories',
   Kn: 'kinks', Ft: 'fetishes', NG: 'hard limits', NT: 'turn-offs', SxL: 'last sex', SxC: 'partner count', SxR: 'sex regularity',
-  Mns: 'menstrual cycle', Prg: 'pregnancy', Ill: 'illness', Bs: 'body state', Th: 'thoughts', dr: 'dreams', dy: 'diary',
+  Mns: 'menstrual cycle', Prg: 'pregnancy', Ov: 'secondary sex', Ill: 'illness', Bs: 'body state', Th: 'thoughts', dr: 'dreams', dy: 'diary',
 };
 const подпись = (з, игрок) => {
   const поле = `"${з.код}"${НАЗВАНИЯ[з.код] ? ` (${НАЗВАНИЯ[з.код]})` : ''}`;

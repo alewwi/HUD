@@ -5734,7 +5734,7 @@
   border: 1px solid color-mix(in srgb, var(--phase, var(--hud-accent)) 30%, transparent);
   background: color-mix(in srgb, var(--phase, var(--hud-accent)) 8%, transparent);
 }
-.hud-conception-head { display: flex; justify-content: space-between; align-items: baseline; font-size: .86em; letter-spacing: .03em; }
+.hud-conception-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: .86em; letter-spacing: .03em; }
 .hud-conception-head b { font-size: 1.35em; font-variant-numeric: tabular-nums; color: var(--phase, var(--hud-accent)); }
 .hud-conception-bar { display: block; height: 6px; margin: 6px 0 5px; border-radius: 6px; background: rgba(127,127,127,.2); overflow: hidden; }
 .hud-conception-bar > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--phase, var(--hud-accent)) 55%, transparent), var(--phase, var(--hud-accent))); }

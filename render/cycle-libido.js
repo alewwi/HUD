@@ -14,9 +14,9 @@
 // снижают. Рядом с картинкой всегда те же значения словами.
 // Отдельная строка под любым из семи видов цикла (settings.cycleLibido).
 
-import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.35';
-import { settings } from '../settings.js?v=23.90.35';
-import { ико } from './view-icons.js?v=23.90.35';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.35-omega.1';
+import { settings } from '../settings.js?v=23.90.35-omega.1';
+import { ико } from './view-icons.js?v=23.90.35-omega.1';
 
 const поле = (о, имя) => {
   if (!о || typeof о !== 'object') return '';
@@ -81,6 +81,26 @@ export function желаниеИз(nsfw) {
 const словоУровня = (v) => v >= .85 ? 'пик' : v >= .62 ? 'высокое' : v >= .4 ? 'среднее' : 'низкое';
 const деньИз = (текст) => { const м = String(текст || '').match(/(?:cyd|день цикла|cycle day)\s*:\s*(\d{1,2})/i); return м ? +м[1] : null; };
 
+// 🐺 Течка или гон на графике влечения: зона во всю высоту (снизу теплее) с
+// огненной кромкой сверху и линия, которая над этими днями меняет цвет фазы
+// на цвет огня. Отрезки — [x0, x1] в единицах viewBox 0…280. id градиента —
+// свой у каждого графика: общий id брал бы градиент из первого на странице,
+// а в свёрнутой вкладке (display: none) Chrome его не рисует.
+const заливкаЛинии = (id) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>`;
+let номерГрадиента = 0;
+const новыйIdГрадиента = () => 'hud-lib-h' + (++номерГрадиента).toString(36);
+function градиентЖара(отрезки, id) {
+  const огонь = 'var(--cyc-heat, var(--fl, #ff7a59))', фаза = 'var(--phase, var(--hud-accent, #d96a8a))';
+  const в = (x) => (Math.max(0, Math.min(280, x)) / 280).toFixed(4);
+  let стопы = `<stop offset="0" style="stop-color:${фаза}"/>`;
+  for (const [x0, x1] of отрезки) {
+    стопы += `<stop offset="${в(x0 - 4)}" style="stop-color:${фаза}"/><stop offset="${в(x0 + 2)}" style="stop-color:${огонь}"/>`
+      + `<stop offset="${в(x1 - 2)}" style="stop-color:${огонь}"/><stop offset="${в(x1 + 4)}" style="stop-color:${фаза}"/>`;
+  }
+  return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="280" y2="0">${стопы}<stop offset="1" style="stop-color:${фаза}"/></linearGradient>`;
+}
+const зонаЖара = (x0, x1, имя) => `<g class="lib-heat-zone"><title>${имя}</title><rect class="lib-heat" x="${x0.toFixed(1)}" y="8" width="${Math.max(1, x1 - x0).toFixed(1)}" height="40" rx="3"/><rect class="lib-heat-top" x="${x0.toFixed(1)}" y="7" width="${Math.max(1, x1 - x0).toFixed(1)}" height="1.6" rx=".8"/></g>`;
+
 /**
  * В — разбор цикла из buildCycle ({ L, день, ov, отрезки, опоздание });
  * владелец — объект персонажа (Bs, NSFW, история ходов).
@@ -89,10 +109,15 @@ export function полосаВлечения(В, владелец) {
   const режим = settings.cycleLibido || 'phase+actual';
   if (режим === 'off' || !В || !В.день || В.опоздание || В.день > В.L) return '';
   const { L, день, ov } = В;
+  // 🐺 Омега с циклом: в дни течки влечение на пике, перед ней растёт
+  // (В.жарДня(d) — 0…1 из render/intimacy.js, по календарю течки).
+  const жарДня = typeof В.жарДня === 'function' ? В.жарДня : () => 0;
+  const уровень = (d) => Math.max(фонВлечения(d, L, ov), жарДня(d));
+  const сТечкой = Array.from({ length: L }, (_, i) => жарДня(i + 1)).some(v => v > 0);
   const X = (d) => 8 + (d - 1) / (L - 1) * 264, Y = (v) => 46 - v * 36;
   let путь = '';
-  for (let d = 1; d <= L; d++) путь += (d === 1 ? 'M' : 'L') + X(d).toFixed(1) + ' ' + Y(фонВлечения(d, L, ov)).toFixed(1);
-  const фон = фонВлечения(день, L, ov);
+  for (let d = 1; d <= L; d++) путь += (d === 1 ? 'M' : 'L') + X(d).toFixed(1) + ' ' + Y(уровень(d)).toFixed(1);
+  const фон = уровень(день);
   const п = поправкаВлечения(владелец);
   const сегодня = фон * п.доля;
   // Точки: прошлые ходы этого цикла, где желание названо.
@@ -114,22 +139,68 @@ export function полосаВлечения(В, владелец) {
     }
   }
   const пмс = `<rect class="lib-pms" x="${X(L - 6).toFixed(1)}" y="8" width="${(X(L) - X(L - 6)).toFixed(1)}" height="40" rx="3"><title>Окно ПМС</title></rect>`;
+  // 🐺 Дни течки — тёплая зона, а линия над ними горит цветом огня (градиент по оси дней).
+  const жарОтрезки = [];
+  for (let d = 1; d <= L; d++) if (жарДня(d) >= 1) { const п0 = жарОтрезки[жарОтрезки.length - 1]; if (п0 && п0[1] === d - 1) п0[1] = d; else жарОтрезки.push([d, d]); }
+  const жарX = жарОтрезки.map(([a, b]) => [X(Math.max(1, a - .5)), X(Math.min(L, b + .5))]);
+  const жарЗона = жарX.map(([x0, x1]) => зонаЖара(x0, x1, 'Течка')).join('');
+  const idЖара = жарX.length ? новыйIdГрадиента() : '', idЗаливки = новыйIdГрадиента();
   const отрезки = (В.отрезки || []).map(([k, a, b]) => `<rect class="lib-seg" x="${X(a).toFixed(1)}" y="48" width="${Math.max(1, X(b) - X(a)).toFixed(1)}" height="3" rx="1.5" style="fill:var(--cyc-${k})"/>`).join('');
   // Кружки — HTML поверх растянутого SVG: в процентах, чтобы не сплющивались.
   const где = (x, y) => `left:${(x / 280 * 100).toFixed(2)}%;top:${(y / 54 * 100).toFixed(2)}%`;
   const метки = точки.map(т => `<i class="lib-dot" style="${где(X(т.d), Y(т.v))}" title="${escapeHtml(`День ${т.d} (${т.когда}): ${т.текст}`)}"></i>`).join('');
   const svg = `<svg class="hud-libido-svg" viewBox="0 0 280 54" preserveAspectRatio="none" role="img" aria-label="Влечение по дням цикла: сегодня ${словоУровня(сегодня)}">`
-    + пмс + отрезки
+    + пмс + жарЗона + отрезки
     // Заливка под линией — градиентом цвета фазы: видно, где пик, издалека.
-    + `<defs><linearGradient id="hud-lib-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>`
-    + `<path class="lib-area" d="${путь} L${X(L).toFixed(1)} 48 L${X(1).toFixed(1)} 48 Z"/><path class="lib-line" d="${путь}"/>`
+    + `<defs>${заливкаЛинии(idЗаливки)}${idЖара ? градиентЖара(жарX, idЖара) : ''}</defs>`
+    + `<path class="lib-area" d="${путь} L${X(L).toFixed(1)} 48 L${X(1).toFixed(1)} 48 Z" style="fill:url(#${idЗаливки})"/><path class="lib-line" d="${путь}"${idЖара ? ` style="stroke:url(#${idЖара})"` : ''}/>`
     + `<path class="lib-now" d="M${X(день).toFixed(1)} 6V48"/>`
     + `</svg>`
     + `<i class="lib-today" style="${где(X(день), Y(фон))}" title="Фон по фазе: ${словоУровня(фон)}"></i>`
     + (п.доля < .95 ? `<i class="lib-adj" style="${где(X(день), Y(сегодня))}" title="С поправкой: ${escapeHtml(п.причины.join(', '))}"></i>` : '')
     + метки;
-  const слова = `<b>Влечение по фазе: ${словоУровня(фон)}</b>`
+  const слова = `<b>${сТечкой ? 'Влечение по фазе и течке' : 'Влечение по фазе'}: ${словоУровня(фон)}</b>`
     + (п.доля < .95 ? ` · сегодня ниже: ${escapeHtml(п.причины.join(', '))}` : '')
     + (точки.length ? ` · точки — как было на деле` : '');
   return `<div class="hud-libido"><span class="hud-libido-title">${ико('flame')}Влечение<em>${словоУровня(сегодня)}</em></span><div class="hud-libido-plot">${svg}</div><p class="hud-libido-text">${слова}</p></div>`;
+}
+
+/**
+ * 🐺 Влечение по календарю течки или гона (render/heat-block.js) — для тех,
+ * у кого нет цикла: омеги без месячных, альфы. Ось — та же, что у фитиля:
+ * слева ожидание (fuse — доля ширины), дальше дни течки. Фон: ровно и низко,
+ * перед течкой растёт, в течку пик. На подавителях фон приглушён.
+ * м — { сейчас, предтечка, фитиль } в долях 0–1; ж — состояниеЖара.
+ */
+export function полосаВлеченияЖара(ж, м, владелец) {
+  const режим = settings.cycleLibido || 'phase+actual';
+  if (режим === 'off' || !ж || !м || !Number.isFinite(м.сейчас)) return '';
+  const держат = ж.фаза === 'held';
+  const гладко = (t) => t * t * (3 - 2 * t);
+  const фон = (x) => {
+    if (x < м.предтечка) return держат ? .26 : .3;
+    if (x < м.фитиль) return (держат ? .26 : .3) + (держат ? .14 : .42) * гладко((x - м.предтечка) / Math.max(.001, м.фитиль - м.предтечка));
+    return держат ? .45 : x > .93 ? .86 : 1;
+  };
+  const X = (x) => 8 + x * 264, Y = (v) => 46 - v * 36;
+  let путь = '';
+  for (let i = 0; i <= 60; i++) { const x = i / 60; путь += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(фон(x)).toFixed(1); }
+  const сейчас = Math.max(0, Math.min(1, м.сейчас));
+  const п = поправкаВлечения(владелец);
+  const база = фон(сейчас), сегодня = база * п.доля;
+  const где = (x, y) => `left:${(x / 280 * 100).toFixed(2)}%;top:${(y / 54 * 100).toFixed(2)}%`;
+  const течка = ж.вид === 'heat';
+  const idЖара = держат ? '' : новыйIdГрадиента(), idЗаливки = новыйIdГрадиента();
+  const svg = `<svg class="hud-libido-svg" viewBox="0 0 280 54" preserveAspectRatio="none" role="img" aria-label="Влечение по календарю ${течка ? 'течки' : 'гона'}: сейчас ${словоУровня(сегодня)}">`
+    + (держат ? `<g class="lib-heat-zone is-held"><title>${течка ? 'Течка' : 'Гон'}</title><rect class="lib-heat" x="${X(м.фитиль).toFixed(1)}" y="8" width="${(X(1) - X(м.фитиль)).toFixed(1)}" height="40" rx="3"/></g>` : зонаЖара(X(м.фитиль), X(1), течка ? 'Течка' : 'Гон'))
+    // Заливка под линией объявлена здесь же: без блока цикла на странице её градиента не было, и заливка пропадала.
+    + `<defs>${заливкаЛинии(idЗаливки)}${idЖара ? градиентЖара([[X(м.фитиль), X(1) + 8]], idЖара) : ''}</defs>`
+    + `<path class="lib-area" d="${путь} L${X(1).toFixed(1)} 48 L${X(0).toFixed(1)} 48 Z" style="fill:url(#${idЗаливки})"/><path class="lib-line" d="${путь}"${idЖара ? ` style="stroke:url(#${idЖара})"` : ''}/>`
+    + `<path class="lib-now" d="M${X(сейчас).toFixed(1)} 6V48"/></svg>`
+    + `<i class="lib-today" style="${где(X(сейчас), Y(база))}" title="Фон по календарю: ${словоУровня(база)}"></i>`
+    + (п.доля < .95 ? `<i class="lib-adj" style="${где(X(сейчас), Y(сегодня))}" title="С поправкой: ${escapeHtml(п.причины.join(', '))}"></i>` : '');
+  const слова = `<b>${течка ? 'Влечение по течке' : 'Влечение по гону'}: ${словоУровня(база)}</b>`
+    + (держат ? ' · подавители приглушают' : '')
+    + (п.доля < .95 ? ` · сегодня ниже: ${escapeHtml(п.причины.join(', '))}` : '');
+  return `<div class="hud-libido is-heat"><span class="hud-libido-title">${ико('flame')}Влечение<em>${словоУровня(сегодня)}</em></span><div class="hud-libido-plot">${svg}</div><p class="hud-libido-text">${слова}</p></div>`;
 }

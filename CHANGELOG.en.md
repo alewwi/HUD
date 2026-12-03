@@ -4,6 +4,27 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.35-omega.1 — 2026-12-03
+
+Test branch `omegaverse`: the main version does not have this yet. How to install the branch and how to go back — see the README, section "Test branch: omegaverse".
+
+### Added
+- 🐺 "Omegaverse" (HUD settings → 👤 Characters, off by default). Every character gets a secondary sex: alpha, beta, omega or "not presented yet". The card shows a letter and a name, with a wavy scent trail across the card. The stronger the scent, the longer and thicker the trail; under a blocker it turns grey and dashed. Below are the scent notes, and the bond after a bite, the blocker, the nest and the alpha voice sit as icons; a tap opens the details.
+- 🔥 Heat for omegas and rut for alphas. The HUD keeps their calendar by itself: when the last one was, when to expect the next, which day it is now and how strong. Characters without periods (male omegas, alphas, omegas in classic omegaverse) get their own "Heat" or "Rut" block in place of the cycle — a smouldering fuse: knots on the rope are the weeks of waiting, little flames are the heat days. Tap a flame to see its date, day number and strength. An omega with periods sees the heat right on the cycle.
+- Settings next to the checkbox:
+  - "🏛️ Omegas in society": the card decides, equal, protected and looked after, or with fewer rights;
+  - "🤰 Who can carry": "women + omegas" or "classic omegaverse";
+  - "🔥 Heat and rut: every …": empty — as the card or lorebook says, and if they say nothing, every 2 months; a number — exactly that.
+- 🧬 "Your own secondary sexes". Add your own kind, for example gamma or enigma: a letter, a name, the word the model writes for it, a colour and which one it takes after in body (alpha, beta or omega). The HUD recognises it in the reply and draws its own plate.
+- In ✎ mode everything omegaverse can be edited and deleted: secondary sex, scent, scent strength, bond, nest and the rest. Tapping the heat block opens the secondary sex editor.
+
+### Fixed
+- When a reply where heat or rut began is deleted, swiped or edited, the calendar rolls back with it, and the previous turn's card is redrawn without what was removed.
+
+### Known limitations
+- This is a test version and may have rough edges. If something looks or counts wrong, please let us know.
+- If you go back to the `main` branch, messages written with omegaverse show the secondary sex as a plain line with the `Ov` code — the main version does not know this field.
+
 ## 23.90.35 — 2026-12-03
 
 ### Added

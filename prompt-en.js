@@ -8,6 +8,10 @@
 // тоже понимает. Применяется к готовой инструкции целиком.
 
 const ЗАМЕНЫ = [
+  // Омегаверс (render/omegaverse.js): примеры в описании Ov.
+  ['e.g. «кедр, дым, мёд»', 'e.g. «cedar, smoke, honey»'],
+  ['e.g. «4 — тревога»', 'e.g. «4 — anxiety»'],
+  ['e.g. «пластырь, до 22:00»', 'e.g. «patch, until 22:00»'],
   // Силы фэнтези (render/powers.js).
   ['e.g. огонь, вода, земля, воздух, духи', 'e.g. fire, water, earth, air, spirits'],
   ['e.g. огненная магия, иллюзии, порталы, целительство, обереги, проклятия', 'e.g. fire magic, illusions, portals, healing, wards, curses'],

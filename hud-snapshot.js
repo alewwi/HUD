@@ -12,35 +12,35 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.90.35';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.35';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.35';
+import { settings } from './settings.js?v=23.90.35-omega.1';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.35-omega.1';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.35-omega.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.90.35';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.35';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.35';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.35';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.90.35';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.35';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.35';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.35';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.35';
-import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.35';
-import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.35';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.35';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.90.35';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.35';
+import { тМодели as т } from './i18n.js?v=23.90.35-omega.1';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.35-omega.1';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.35-omega.1';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.35-omega.1';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.90.35-omega.1';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.35-omega.1';
+import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.35-omega.1';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.35-omega.1';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.35-omega.1';
+import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.35-omega.1';
+import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.35-omega.1';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.35-omega.1';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.90.35-omega.1';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.35-omega.1';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.90.35';
-import { составСнимка } from './cast.js?v=23.90.35';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.90.35';
-import { желаниеВТексте } from './body-cues.js?v=23.90.35';
+import { применитьРучнойПол } from './manual-gender.js?v=23.90.35-omega.1';
+import { составСнимка } from './cast.js?v=23.90.35-omega.1';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.90.35-omega.1';
+import { желаниеВТексте } from './body-cues.js?v=23.90.35-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 // Коды полей в том виде, в каком их просит промт.
 const ПОЛЯ_СЦЕНЫ = ['T', 'Wt', 'Dt', 'At', 'Md', 'Tw'];
-const ПОЛЯ_ПЕРСОНАЖА = ['N', 'sx', 'A', 'C', 'Ap', 'R', 'Mrg', 'Lgt', 'B', 'H', 'Ill', 'Prg', 'Pp', 'Mns', 'Ph', 'Bs', 'L', 'Th', 'K', 'Ex', 'D', 'I', 'G', 'S', 'Rl', 'Mm', 'Fl',
+const ПОЛЯ_ПЕРСОНАЖА = ['N', 'sx', 'A', 'C', 'Ap', 'Ov', 'R', 'Mrg', 'Lgt', 'B', 'H', 'Ill', 'Prg', 'Pp', 'Mns', 'Ph', 'Bs', 'L', 'Th', 'K', 'Ex', 'D', 'I', 'G', 'S', 'Rl', 'Mm', 'Fl',
   'Jl', 'Bt', 'St', 'Eo', 'X', 'SxL', 'SxC', 'SxR', 'Ln', 'Tr', 'TrP', 'TrH', 'Fr', 'SS', 'Pos', 'Rnd', 'Dur', 'Prt', 'Org', 'Vit', 'Snd', 'BM', 'W', 'Kn', 'Ft',
   'NG', 'NT', 'ND', 'Mrk', 'AC', 'SxV', 'Ab', 'Ef'];
 // Игрок ведёт те же поля, что и персонажи; вместо W — своя близость UW.
@@ -386,12 +386,15 @@ export function собратьСнимок(текстБлока) {
   (Array.isArray(к.cs) ? к.cs : []).forEach(c => безПотерянной(c, 'char:' + String((c && c.N) || '').trim()));
   безПотерянной(к.us, 'user');
   if (выкл('enableMenstruation')) поПерсонажам(['Mns']);
+  // Омегаверс выключен — старый вторичный пол модели не показываем, иначе она пишет его дальше.
+  if (settings.omegaverse !== true) поПерсонажам(['Ov']);
   // «👬 Мужские пары»: у игрока в снимке нет женской анатомии — цикла,
   // беременности, послеродового, груди и влаги в UW, иначе модель перепишет
   // их из старого хода. Без настройки нет ануса (as:) — ни у кого.
   const безМеток = (v, коды) => typeof v === 'string' ? v.split(';').filter(ч => !new RegExp(`^\\s*(?:${коды})\\s*:`, 'i').test(ч)).join(';').trim() : v;
   if (settings.malePairs === true) {
-    if (объект(к.us)) { убрать(к.us, ['Mns', 'Prg', 'Pp']); if ('UW' in к.us) к.us.UW = безМеток(к.us.UW, 'lb|ch'); if ('sx' in к.us) к.us.sx = 'м'; }
+    // 🐺 Омегаверс: беременность и послеродовое игрока-омеги остаются (cast.js решает, омега ли он).
+    if (объект(к.us)) { убрать(к.us, settings.omegaverse === true ? ['Mns'] : ['Mns', 'Prg', 'Pp']); if ('UW' in к.us) к.us.UW = безМеток(к.us.UW, 'lb|ch'); if ('sx' in к.us) к.us.sx = 'м'; }
   } else {
     (Array.isArray(к.cs) ? к.cs : []).forEach(c => { if (объект(c) && 'W' in c) c.W = безМеток(c.W, 'as'); });
     if (объект(к.us) && 'UW' in к.us) к.us.UW = безМеток(к.us.UW, 'as');
