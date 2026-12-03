@@ -7,11 +7,12 @@
 // Правила видимости UI намеренно не трогаются: пустые NSFW-значения
 // остаются скрываемыми.
 
-import { settings } from './settings.js?v=23.90.38';
-import { mapKey } from './utils.js?v=23.90.38';
-import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.38';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.38';
-import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.38';
+import { settings } from './settings.js?v=23.90.39';
+import { mapKey } from './utils.js?v=23.90.39';
+import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.39';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.39';
+import { сценаПоРусски } from './scene-ru.js?v=23.90.39';
+import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.39';
 
 // Fixed schema defaults. This repairs omitted non-NSFW keys after generation.
 // UI visibility rules are intentionally left intact: empty NSFW values remain hideable.
@@ -531,7 +532,8 @@ export function normalizeJSONData(parsed) {
     ...(playerPhone ? { playerPhone } : {}),
     phone2,
     // Фаза близости приходит кодом (fp, cx…); шкала фаз узнаёт полные слова.
-    scene: mapKeys(parsed.scene), characters: chars.map(c => сосвоими(c, mapKeys(c))).map(c => { if (c['Фаза близости']) c['Фаза близости'] = фазаБлизости(c['Фаза близости']); return безМеткиРаны(c); }), user: безМеткиРаны(сосвоими(parsed.user, mapKeys(parsed.user))),
+    // Сцена, выписанная моделью по-английски, при русском интерфейсе — по-русски (scene-ru.js).
+    scene: (!settings.language || settings.language === 'ru') ? сценаПоРусски(mapKeys(parsed.scene)) : mapKeys(parsed.scene), characters: chars.map(c => сосвоими(c, mapKeys(c))).map(c => { if (c['Фаза близости']) c['Фаза близости'] = фазаБлизости(c['Фаза близости']); return безМеткиРаны(c); }), user: безМеткиРаны(сосвоими(parsed.user, mapKeys(parsed.user))),
     // Свои статы всей истории (custom-stats.js): корневой "cst".
     // «Тем временем» (render/memory.js): кто вне кадра, где он и что знает.
     meanwhile: (Array.isArray(parsed.meanwhile) ? parsed.meanwhile : parsed.meanwhile && typeof parsed.meanwhile === 'object' ? [parsed.meanwhile] : [])

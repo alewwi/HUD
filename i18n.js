@@ -26,9 +26,9 @@
 // английское: персонаж по имени Leo не должен стать знаком зодиака.
 // Текст для модели — всегда английский: тМодели().
 
-import { settings } from './settings.js?v=23.90.38';
-import { СЛОВАРЬ_EN, ШАБЛОНЫ_EN, ЗОДИАК_EN } from './i18n-en.js?v=23.90.38';
-import { ЯЗЫКИ } from './translations/languages.js?v=23.90.38';
+import { settings } from './settings.js?v=23.90.39';
+import { СЛОВАРЬ_EN, ШАБЛОНЫ_EN, ЗОДИАК_EN } from './i18n-en.js?v=23.90.39';
+import { ЯЗЫКИ } from './translations/languages.js?v=23.90.39';
 
 /** Выбранный язык интерфейса: 'ru', 'en' или код из translations/ ('zh', 'es' …). */
 // Свой перевод, загруженный файлом в настройках (код 'file'): переводчик
@@ -91,7 +91,7 @@ export const файлПеревода = () => { const ф = прочитатьФ�
  */
 export async function загрузитьФайлПеревода(текст) {
   const [{ собратьЯзык }, { default: мета }] = await Promise.all([
-    import('./translations/table.js?v=23.90.38'), import('./translations/meta.js?v=23.90.38')]);
+    import('./translations/table.js?v=23.90.39'), import('./translations/meta.js?v=23.90.39')]);
   const итог = собратьЯзык(текст, мета, 'file');
   if (итог.ошибка) return { ошибка: итог.ошибка };
   const язык = { ...итог.язык, loaded: Date.now() };
@@ -300,7 +300,9 @@ function перевод(s, глубина) {
   // находилась ни целиком, ни ядром — срезаем только саму точку.
   const безТочки = s.trim().replace(/[.…]$/, '');
   const безТочкиV = безТочки !== s.trim() ? словарь.get(безТочки) : undefined;
-  if (безТочкиV !== undefined) return s.replace(безТочки, безТочкиV);
+  // Перевод уже со своей точкой («…again.») — точку исходной строки не дописываем,
+  // иначе выходило «again..».
+  if (безТочкиV !== undefined) return /[.…!?]$/.test(безТочкиV) ? s.replace(s.trim(), безТочкиV) : s.replace(безТочки, безТочкиV);
   const [до, суть, после] = ядро(s);
   if (!суть) return null;
   // Строка начинается с числа — сначала она же целиком, с числом: «23-я

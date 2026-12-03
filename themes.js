@@ -18,9 +18,9 @@
 // Ключи в vars — те же, что в settings.js. Незнакомые ключи не пишем: их
 // applyThemeColors() всё равно не читает.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.38';
-import { последнийСтильHUD } from './css-loader.js?v=23.90.38';
-import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.38';
+import { settings, defaultSettings } from './settings.js?v=23.90.39';
+import { последнийСтильHUD } from './css-loader.js?v=23.90.39';
+import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.39';
 
 const HUD_THEMES = [
   {

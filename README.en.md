@@ -665,7 +665,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.38**:
+The latest version is **23.90.39**:
+
+- 📌 A field can be pinned: ✎ → the field → "Pin this field", and the model no longer rewrites it. HUD regeneration (🔄, ➕, separate request) no longer wipes "World" and "Meanwhile"; the model is stricter about not inventing "Last sex", kinks and fetishes; English time, weather and date are shown in Russian with the Russian interface; a "brother-in-arms" no longer joins the family tree as a real brother.
 
 - The conception chance takes into account how intimacy ended: "came on her back" is withdrawal, touching without penetration is zero, her orgasm is recognised better. "Fears" without "high", "Memories" without "3d ago"; the side panel on phones no longer shifts the page sideways; the intimate part of the instruction no longer gets stuck after intimacy.
 
