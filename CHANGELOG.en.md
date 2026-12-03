@@ -4,6 +4,16 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.37 — 2026-12-03
+
+### Changed
+- 🧺 "Day" in "Daily life" is redrawn for narrow cards. Before, the icons on the strip overlapped on phones: the counter ("19") and up to three icons stretched a badge sideways, and neighbouring badges stood almost on top of each other. Below the strip was one block of text, and a SillyTavern theme with justified text spread the words with huge gaps. Now:
+  - every icon on the strip has the same size, the counter sits in the icon's corner, facing out of the strip. Close events alternate above and below the middle, a lone one stays in the middle. The layout is separate for wide and narrow cards; if two events have no room at all on a phone, they share one icon with a total counter;
+  - below the strip is a feed: each entry shows the time and what happened ("19:50–21:56 · Food"), with two lines of left-aligned text under it. A tap expands the entry — every event on its own, with its own time;
+  - an icon and its entry are linked: tap an icon and its entry lights up and expands, tap an entry and its icon lights up. A ring "breathes" around the selected icon: on a computer while the mouse is over it, on a phone while it is selected;
+  - the four latest entries are shown, the rest are behind the "Earlier" button. In the "Dial" view icons and entries can be tapped too;
+  - on a very narrow card the "last 24 hours" label is gone: it wrapped onto two lines.
+
 ## 23.90.36 — 2026-12-03
 
 ### Changed

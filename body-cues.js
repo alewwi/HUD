@@ -21,14 +21,14 @@
 // «После» в следующие ходы — пока nsfwPrompt не «никогда», как нейтральная
 // история близости в prompt.js.
 
-import { ручнойПол } from './manual-gender.js?v=23.90.36';
-import { settings } from './settings.js?v=23.90.36';
-import { полеВкл } from './deep-fields.js?v=23.90.36';
-import { flattenFieldValue } from './utils.js?v=23.90.36';
-import { namesLikelySame } from './names.js?v=23.90.36';
-import { старина } from './era.js?v=23.90.36';
-import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.36';
-import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.36';
+import { ручнойПол } from './manual-gender.js?v=23.90.37';
+import { settings } from './settings.js?v=23.90.37';
+import { полеВкл } from './deep-fields.js?v=23.90.37';
+import { flattenFieldValue } from './utils.js?v=23.90.37';
+import { namesLikelySame } from './names.js?v=23.90.37';
+import { старина } from './era.js?v=23.90.37';
+import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.37';
+import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.37';
 
 const стр = (v) => String(flattenFieldValue(v) ?? '').trim();
 const ЗАГЛУШКА = /^(?:[\d\s.,:;%\/—–-]|empty|none|null|нет|пусто|n\/a)*$/iu;

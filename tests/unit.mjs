@@ -2322,7 +2322,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     проверить('быт: сутки — лента со сном и значками, циферблат с дугой сна', виды['lifeDayView:strip'].includes('hud-life-day-ev') && виды['lifeDayView:clock'].includes('hud-life-dial'), виды['lifeDayView:strip'].match(/hud-life-day[^>]*>/g));
     проверить('быт: вешалка — плечики цветом вещи, список — значок вида', виды['wardrobeView:rail'].includes('hud-life-hanger') && /--wc:#/.test(виды['wardrobeView:rail']) && виды['wardrobeView:list'].includes('hud-life-wlist') && виды['wardrobeView:list'].includes('hud-v-ico'));
     const лента = виды['lifeDayView:strip'];
-    const плашки = лента.match(/<span class="hud-life-day-ev[^>]*>.*?<\/span>/g) || [];
+    const плашки = лента.match(/<button type="button" class="hud-life-day-ev[^>]*>.*?<\/button>/g) || [];
     const событийЗаСутки = ж2.события.filter(с => с.t > ж2.сейчас - 864e5 && с.вид !== 'sleep').length;
     проверить('быт: сутки — события одного часа одной плашкой со счётчиком, без наложения', плашки.length < событийЗаСутки && плашки.some(п => /is-many/.test(п) && /<b>\d+<\/b>/.test(п)), JSON.stringify(плашки));
     проверить('быт: ни один вид не даёт NaN и undefined', !Object.values(виды).some(h => /NaN|undefined/.test(h)));
