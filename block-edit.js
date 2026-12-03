@@ -12,10 +12,10 @@
 // значение, сообщение и путь; как найти блок по тексту на экране. Окно —
 // block-edit-ui.js, запись в чат — index.js.
 
-import { КАТАЛОГ } from './deep-fields.js?v=23.90.34';
-import { разобратьАдресСообщения, mapKey, имяБезПриставки } from './utils.js?v=23.90.34';
-import { раныВкл, гуморыВкл } from './render/medieval-life.js?v=23.90.34';
-import { namesLikelySame } from './names.js?v=23.90.34';
+import { КАТАЛОГ } from './deep-fields.js?v=23.90.35';
+import { разобратьАдресСообщения, mapKey, имяБезПриставки } from './utils.js?v=23.90.35';
+import { раныВкл, гуморыВкл } from './render/medieval-life.js?v=23.90.35';
+import { namesLikelySame } from './names.js?v=23.90.35';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const ПУСТО = /^(?:|empty|none|null|n\/a|нет|-|—)$/i;

@@ -1464,6 +1464,7 @@
   background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 16%, transparent);
   border: 1px solid color-mix(in srgb, var(--hud-accent, #8c5ad2) 34%, transparent);
 }
+:is(em, i).hud-arc-medal { color: var(--hud-accent-text, var(--hud-accent, #8c5ad2)); } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-arc-medal .hud-arc-ico { width: 14px; height: 14px; }
 .hud-arc-head .hud-arc-medal { width: 28px; height: 28px; }
 /* Цвет записи: уровень секрета, состояние нити и беременности. */

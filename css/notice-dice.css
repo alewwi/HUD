@@ -44,6 +44,7 @@
   background: color-mix(in srgb, var(--n-acc) 70%, #222) center / cover no-repeat;
   box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--n-acc) 40%, transparent);
 }
+:is(em, i).hud-ntc-face { color: #fff; } /* мимо цвета курсива Таверны */
 .hud-ntc-one .hud-ntc-face { width: 26px; height: 26px; font-size: .7em; }
 
 /* После броска */

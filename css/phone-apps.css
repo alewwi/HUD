@@ -33,6 +33,8 @@
   text-shadow: 0 1px 2px rgba(0,0,0,.3);
 }
 :is(.hud-pc-ava, .hud-pc-me-ava, .hud-pc-fav-ava).has-img { color: transparent; text-shadow: none; }
+/* Буква — <i>: мимо цвета курсива Таверны (.mes_text i, 0,1,1); .has-img (0,2,0) сильнее. */
+:is(em, i):is(.hud-pc-ava, .hud-pc-me-ava, .hud-pc-fav-ava), :is(em, i).hud-pcl-ava { color: #fff; }
 
 /* ============================== Контакты ============================== */
 .hud-pc { container: hud-pc / inline-size; display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }

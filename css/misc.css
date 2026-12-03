@@ -240,6 +240,7 @@
   text-align: right; font-variant-numeric: tabular-nums;
   color: var(--уровень, var(--hud-text-muted, rgba(226,232,240,.6)));
 }
+:is(em, i).hud-zone-val { color: var(--уровень, var(--hud-text-muted, rgba(226,232,240,.6))); } /* мимо цвета курсива Таверны (.mes_text i/em) */
 /* Строка без числа: имя занимает всю ширину, пустых колонок не остаётся. */
 .hud-zone:not(:has(.hud-zone-bar)) { grid-template-columns: minmax(0, 1fr) auto; }
 .hud-zone-bar {
@@ -5285,6 +5286,7 @@
   font-style: normal; font-variant: small-caps; letter-spacing: .08em; padding: 2px 9px; border-radius: 3px;
   border: 2px solid currentColor; color: #2f5a2c; transform: rotate(-4deg); opacity: .85;
 }
+:is(em, i).hud-doc-stamp { color: #2f5a2c; } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-doc.st-forged .hud-doc-stamp, .hud-doc.st-revoked .hud-doc-stamp { color: var(--ink-red); }
 .hud-doc.st-expired .hud-doc-stamp { color: var(--ink-soft); }
 .hud-doc.st-forged .hud-doc-title { text-decoration: line-through wavy rgba(142,27,27,.5); }
@@ -5762,7 +5764,8 @@
   color: var(--hud-bg-solid, #fff); background: var(--phase, var(--hud-accent));
   transition: rotate .25s ease;
 }
-@supports (color: oklch(from red l c h)) { .hud-why-ico { color: oklch(from var(--phase, var(--hud-accent)) clamp(0, calc((.7 - l) * 1000), 1) 0 0); } }
+:is(em, i).hud-why-ico { color: var(--hud-bg-solid, #fff); } /* мимо цвета курсива Таверны */
+@supports (color: oklch(from red l c h)) { .hud-why-ico, :is(em, i).hud-why-ico { color: oklch(from var(--phase, var(--hud-accent)) clamp(0, calc((.7 - l) * 1000), 1) 0 0); } }
 .hud-why[open] > summary .hud-why-ico { rotate: 180deg; }
 @media (hover: hover) and (pointer: fine) { .hud-why > summary:hover { background: color-mix(in srgb, var(--phase, var(--hud-accent)) 16%, transparent); } }
 .hud-why-steps { margin: 7px 0 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 4px; font-size: .8em; line-height: 1.45; overflow-wrap: break-word; }
@@ -5914,6 +5917,7 @@ small.hud-sti-note { display: block; margin-top: 7px; font-size: .86em; line-hei
 }
 .hud-cycle.is-late { --phase: var(--cyc-menstrual); }
 .hud-cycle-late, .hud-cycle-row.is-late span { color: var(--cyc-ovulation); }
+:is(em, i).hud-cycle-late { color: var(--cyc-ovulation); } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-cycle-late i { background: var(--cyc-menstrual); }
 .hud-cycle-badge.is-fertile, .hud-cycle-badge.is-pms {
   background: color-mix(in oklab, var(--cyc-a) 20%, transparent);

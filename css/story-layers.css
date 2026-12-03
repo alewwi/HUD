@@ -37,6 +37,7 @@
   background: radial-gradient(circle at 35% 30%, #ffe0a0, var(--cq) 70%);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--cq) 20%, transparent), 0 0 14px color-mix(in srgb, var(--cq) 55%, transparent);
 }
+:is(em, i).hud-conseq-ico { color: #2a1a04; } /* мимо цвета курсива Таверны */
 .hud-conseq-ico svg { width: 14px; height: 14px; fill: currentColor; }
 /* Кольцо расходится от молнии — украшение: в замершем кадре это просто ободок. */
 .hud-conseq-ico::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid var(--cq); opacity: .5; animation: hud-cq-ring 2.6s ease-out infinite; }
@@ -84,6 +85,7 @@
 .hud-bet.is-mirror { border-style: dashed; }
 .hud-bet-ico { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; color: var(--bet);
   background: color-mix(in srgb, var(--bet) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bet) 35%, transparent); }
+:is(em, i).hud-bet-ico { color: var(--bet); } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-bet-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .hud-bet-ico svg circle { fill: currentColor; stroke: none; }
 .hud-bet .with { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.3; text-align: left; overflow-wrap: break-word; }
@@ -114,6 +116,7 @@
 .hud-rep-ico { grid-area: ico; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: var(--rep);
   background: linear-gradient(160deg, color-mix(in srgb, var(--rep) 30%, transparent), color-mix(in srgb, var(--rep) 8%, transparent));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rep) 40%, transparent), 0 0 12px -4px var(--rep); }
+:is(em, i).hud-rep-ico { color: var(--rep); } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-rep-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
 .hud-rep-card .name { grid-area: name; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; min-width: 0; text-align: left; }
 .hud-rep-card .who { min-width: 0; max-width: 100%; font-size: 13.5px; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
@@ -346,6 +349,7 @@
 }
 .hud-holprep-fold { --fold-acc: var(--hp); }
 .hud-holprep-ico { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; color: var(--hp); background: color-mix(in srgb, var(--hp) 18%, transparent); }
+:is(em, i).hud-holprep-ico { color: var(--hp); } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-holprep-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .hud-holprep-ico svg .star { fill: currentColor; stroke: none; }
 .hud-holprep-what { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; text-align: left; }

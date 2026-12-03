@@ -37,6 +37,7 @@
   background-size: cover; background-position: center;
   box-shadow: 0 0 0 1px rgba(255,255,255,.18);
 }
+:is(em, i).hud-uc-me { color: #fff; } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-uc-me.has-img { color: transparent; }
 .hud-uc-input {
   flex: 1 1 auto; min-width: 0; width: 100%; max-height: 120px;

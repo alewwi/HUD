@@ -4,6 +4,15 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.35 — 2026-12-03
+
+### Added
+- "🛡️ The Tavern theme doesn't repaint the HUD" (✨ Look and language, on by default). A custom SillyTavern theme often styles message text: it recolours italics, highlights bold text with a marker, changes quotes and sliders — marked "override everything". The HUD sits inside the message, so before it got those rules too: bold labels in the card ran as marker stripes, and status colours on italics were lost. Now such theme rules style only the message text, and the HUD keeps its own colours. The theme itself is not changed; its colours, font and "Like the Tavern" still work. Turn the checkbox off if you want the theme to style the HUD too.
+
+### Fixed
+- Letters on avatar circles, trust numbers in the "Hearts", "Shield", "Rings" and "Traffic light" views, the "?" icon of "why", the icons of consequences, bets, reputation and holiday prep, phone badges and about a dozen other labels were grey in almost any theme. SillyTavern paints all italics in a message with its "italics colour", these HUD labels are marked up as italics, and their own colour lost. Now they have their own colour again.
+- The number in the big heart of the "Hearts" view was hard to read on a light heart: white on pale pink. The bottom of the heart is darker now and the number has a shadow; the heart stays pink.
+
 ## 23.90.34 — 2026-12-03
 
 ### Changed

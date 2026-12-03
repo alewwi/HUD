@@ -37,6 +37,10 @@
   text-shadow: 0 1px 2px rgba(0,0,0,.4);
 }
 .hud-v-num { font-style: normal; font-weight: 800; font-size: 1.05em; color: color-mix(in srgb, var(--v-acc) 45%, #fff); text-shadow: 0 0 10px var(--v-glow); }
+/* Лицо и число — <i>/<em>, а Таверна красит .mes_text i/em цветом курсива темы
+   (0,1,1, обычно серым). Свой цвет — тем же весом; модификаторы 0,2,0 сильнее. */
+:is(em, i).hud-v-face { color: #fff; }
+:is(em, i).hud-v-num { color: color-mix(in srgb, var(--v-acc) 45%, #fff); }
 .hud-v-num.is-small { font-size: .85em; }
 .hud-v-tag, :is(em, i).hud-v-tag {
   display: inline-block; align-self: flex-start; border-radius: 999px; font-size: .68em; font-weight: 700; font-style: normal;
@@ -1585,6 +1589,7 @@
 .hud-v-tc-faces .hud-v-face { width: 26px; height: 26px; }
 .hud-v-tc-faces .hud-v-face.is-b { --тон: 165; }
 .hud-v-tc-link { display: inline-grid; place-items: center; width: 20px; font-style: normal; color: color-mix(in srgb, var(--v-acc) 70%, var(--ink-hi, #fff)); }
+:is(em, i).hud-v-tc-link { color: color-mix(in srgb, var(--v-acc) 70%, var(--ink-hi, #fff)); } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-v-tc-link .hud-v-ico { width: 14px; height: 14px; animation: hud-tc-beat 1.6s ease-in-out infinite; }
 .hud-v-tc-title { flex: 1 1 110px; min-width: 0; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
 .hud-v-tc-title span { opacity: .55; font-weight: 400; }

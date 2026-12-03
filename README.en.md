@@ -665,7 +665,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.34**:
+The latest version is **23.90.35**:
+
+- 🛡️ A custom SillyTavern theme no longer repaints the HUD (marker on bold, italics colour); labels, avatar letters and trust numbers are back in their own colours instead of grey.
 
 - "🎨 Customization" is several times faster on phones and weaker PCs: a colour step on a phone takes about 70 ms instead of 300; view and theme changes no longer flicker.
 

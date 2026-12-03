@@ -918,6 +918,7 @@
 .hud-xray-row.has-beat.l0 { animation: none; }
 /* Подпись своего темпа у строки: «медленно · кругами». */
 .hud-xray-own { font-style: normal; font-size: .78em; margin-left: 6px; padding: 0 6px; border-radius: var(--hud-r-chip); background: color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 22%, transparent); color: color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 45%, var(--ink-hi, #fff)); white-space: nowrap; }
+:is(em, i).hud-xray-own { color: color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 45%, var(--ink-hi, #fff)); } /* мимо цвета курсива Таверны (.mes_text i/em) */
 
 /* --- Кровь (render/xray.js: подтёкКрови, разрывУВхода, следСухогоТрения,
    мойСледНаЧлене) — мягкие формы, размытие, без штрихов. -------------------- */

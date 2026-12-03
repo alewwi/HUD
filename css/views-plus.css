@@ -390,6 +390,7 @@
 .hud-vp-door-face .hud-sgrid-ring { width: 26px; height: 26px; }
 .hud-vp-door-face.is-suspects { opacity: .75; } .hud-vp-door-face.is-not { filter: grayscale(1); opacity: .6; }
 .hud-vp-door-badge { position: absolute; right: -3px; bottom: -3px; width: 13px; height: 13px; border-radius: 50%; display: grid; place-items: center; font: 800 9px/1 system-ui, sans-serif; font-style: normal; color: #1a1420; background: #e7c46a; }
+:is(em, i).hud-vp-door-badge { color: #1a1420; } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-vp-door-face.is-wrong .hud-vp-door-badge { background: #e0625a; }
 .hud-vp-door-badge .hud-v-ico { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 2.4; }
 .hud-vp-door-fact { font-size: .78em; line-height: 1.3; text-align: center; overflow-wrap: anywhere; }

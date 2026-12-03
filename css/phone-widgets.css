@@ -191,6 +191,7 @@
 .hud-pw[data-s="s"] .hud-pw-msg.is-main { grid-template-columns: 30px minmax(0, 1fr); }
 .hud-pw-msg.is-new .hud-pw-msg-h b::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 4px; border-radius: 50%; background: var(--hud-phone-accent, #0a84ff); vertical-align: 1px; }
 .hud-pw-badge { position: absolute; top: -4px; left: 15px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; font-style: normal; font-size: 9px; font-weight: 700; color: #fff; background: #ff3b30; box-shadow: 0 0 0 2px rgba(14, 16, 24, .9); }
+:is(em, i).hud-pw-badge { color: #fff; } /* мимо цвета курсива Таверны (.mes_text i/em) */
 
 /* --- Заметка --------------------------------------------------------------------- */
 .hud-pw-note .hud-pw-in { background: linear-gradient(180deg, rgba(46, 39, 20, .84), rgba(22, 19, 12, .86)); border-color: rgba(255, 210, 63, .18); }

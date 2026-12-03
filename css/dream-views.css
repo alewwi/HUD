@@ -23,6 +23,7 @@
   background: hsl(calc(var(--hud-tone-base, 330) + var(--тон, 0)) 45% 42%);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--dt) 45%, transparent);
 }
+:is(em, i).hud-dv-face { color: #fff; } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-dv-type {
   display: inline-flex; align-items: center; gap: 4px; margin-left: auto; padding: 1px 8px; border-radius: var(--hud-r-chip);
   font: 600 10.5px/1.6 system-ui, sans-serif; letter-spacing: .05em; text-transform: lowercase;
