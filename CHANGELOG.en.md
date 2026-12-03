@@ -4,6 +4,34 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.38-species.1 — 2026-12-03
+
+Test branch `species`: the main version does not have this yet. How to install the branch and how to go back — see the README, "Test branch: species biology".
+
+### Added
+- 🧬 "Species biology" (HUD settings → 💊 Body and health → "Open"). The HUD knows one biology, the human one: a 28-day cycle and a 40-week pregnancy. Now non-humans from your world — dragons, chimeras, winged folk, anyone — can get a species questionnaire, and the HUD keeps their calendar instead of the human one. While there are no species, everything works as before and the model's instruction does not change.
+- The species questionnaire has five steps:
+  1. **Who it is:** name, the word for the model (the model marks a character's species with it), colour, which characters belong to it, the species in short.
+  2. **Cycle:** how often the whole cycle repeats (even once a year), the phases in order with their own length, which ones can conceive and which ones bleed; the chance to conceive in the fertile phase and outside it; the fertile phase can come early when conditions are good (calm, fed, healthy, warm, a partner); its signs.
+  3. **Conception:** how many embryos at once and whether some can resorb; what counts as an attempt — any intimacy or only under a condition from your lore; whether one attempt decides the whole fertile phase; whether the phase ends right after an attempt; how many days it lasts after conception and when its end shows — "after the test" (default: the dice result is not given away before the test) or "right away".
+  4. **Ways of carrying:** live birth, egg laying or your own; each has stages with a "from–to" length, inside the body or outside (incubation), and whether temperature decides the young's sex.
+  5. **What else the model should know.**
+- The questionnaire is easy to read, dyslexia included: numbered steps, plain labels without all caps, a larger font and room between lines. Every field has a "?" — press it and a short explanation of what the field does opens right under it.
+- Next to the questionnaire there is a live card preview: the cycle spiral and the fork of ways change while you edit.
+- "From lore": paste a description of the species or take it from the card and the lorebook — the model lays it out into the questionnaire once, and you check and fix it. "To file" and "From file" — share a species with others.
+- In the card of a character of this species, a "🧬 Species biology" row replaces "Cycle" and "Pregnancy":
+  - the cycle is a spiral: one turn is one full cycle, phases are coloured segments, rest is dotted, "now" is a glowing dot. Phase chips can be pressed and show the dates. Below are the conditions for an early fertile phase and the conception dice;
+  - pregnancy is a fork: until a way is chosen, all branches and the choice buttons are shown; once chosen, one branch lights up with its stages and events (laying, birth, hatching), embryos shown as seeds;
+  - a clutch is a nest with eggs, cracks towards hatching and the window when temperature decides the sex.
+  As everywhere in the HUD, animations run only on hover or tap.
+- The HUD counts the calendar, not the model: everyone's first cycle is their own, the dice decide an early fertile phase when conditions are good, pregnancy pauses the cycle. Every turn the model gets a hint: who is in the fertile phase, who is resting and when the next one comes, which stage of carrying it is and when to expect laying, birth or hatching. The model itself writes only the species word and events in the `Sp` field.
+- A reply was deleted, swiped or edited — the species calendar recounts by itself.
+
+### Known limitations
+- This is a test version and may be rough in places. If something looks or counts wrong, please tell us.
+- Omegaverse is not in this branch: it lives in its own `omegaverse` branch.
+- If you go back to the `main` branch, messages written with species show species biology as a plain line with the `Sp` code — the main version does not know this field.
+
 ## 23.90.38 — 2026-12-03
 
 ### Fixed

@@ -15,12 +15,14 @@
 //    меняются: SVG вписан в 1em и встаёт туда же, где стоял символ;
 //  · значок декоративный (aria-hidden), смысл несёт текст рядом.
 
-import { settings } from '../settings.js?v=23.90.38';
-import { ИКОНКИ } from './view-icons.js?v=23.90.38';
-import { ЕЩЁ, ЕЩЁ_ЭМОДЗИ } from './icon-paths.js?v=23.90.38';
+import { settings } from '../settings.js?v=23.90.38-species.1';
+import { ИКОНКИ } from './view-icons.js?v=23.90.38-species.1';
+import { ЕЩЁ, ЕЩЁ_ЭМОДЗИ } from './icon-paths.js?v=23.90.38-species.1';
 
 // Рисунки, которых не было в view-icons.js. Квадрат 24×24, обводка.
 const ДОП = {
+  // Двойная спираль — «Биология вида» (render/species-block.js).
+  dna: 'M7 3c0 4.6 10 4.4 10 9s-10 4.4-10 9 M17 3c0 4.6-10 4.4-10 9s10 4.4 10 9 M8.2 5.4h7.6 M8.2 18.6h7.6 M9.6 12h4.8',
   person: 'M12 4a3.8 3.8 0 1 0 0 7.6A3.8 3.8 0 1 0 12 4Z M4.8 20.2a7.2 7.2 0 0 1 14.4 0',
   people: 'M9 5.4a3.2 3.2 0 1 0 0 6.4a3.2 3.2 0 1 0 0-6.4Z M3 19.6a6 6 0 0 1 12 0 M16.2 6.1a3.2 3.2 0 0 1 0 6 M17.6 14.2a6 6 0 0 1 3.4 5.4',
   bottle: 'M10 2.8h4 M10.5 2.8v3.4L8.6 8.4a3 3 0 0 0-.6 1.8v8.6A2.2 2.2 0 0 0 10.2 21h3.6a2.2 2.2 0 0 0 2.2-2.2v-8.6a3 3 0 0 0-.6-1.8l-1.9-2.2V2.8 M8 13h8',
@@ -55,7 +57,7 @@ const ЭМОДЗИ = {
   '🧺': 'basket', '👂': 'ear', '📡': 'antenna', '📖': 'book', '🕯': 'candle', '🌙': 'moon',
   '🐾': 'paw', '🌍': 'globe',
   // Поля карточки
-  '🙈': 'lock', '⏳': 'hourglass', '👕': 'shirt', '🩲': 'briefs', '🎭': 'mask', '📍': 'pin', '🎯': 'target',
+  '🧬': 'dna', '🙈': 'lock', '⏳': 'hourglass', '👕': 'shirt', '🩲': 'briefs', '🎭': 'mask', '📍': 'pin', '🎯': 'target',
   '🎒': 'bag', '📌': 'pin', '🧍': 'torso', '🪞': 'mirror', '🩺': 'stetho', '🩹': 'bandage',
   '💭': 'thought', '🔮': 'gem', '🎞': 'film', '🚩': 'flag', '👁': 'eye', '🩸': 'drop',
   '🔋': 'battery', '👁‍🗨': 'eye', '🤝': 'handshake', '💔': 'heartbreak', '🛏': 'bed',

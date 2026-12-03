@@ -1,0 +1,437 @@
+/* 🧬 Биология видов: строка «Биология вида» (render/species-block.js).
+   Три вида по состоянию: виток (цикл спиралью), развилка (пути вынашивания),
+   гнездо (кладка). Анимации объявлены на базовых правилах — css/views.css
+   держит их на паузе, пока на .hud-v не навели мышь или не коснулись, и кадр
+   замирает там, где остановили. */
+.hud-spc {
+  --v-acc: #e3a04f;
+  --spc-hot: color-mix(in oklab, #ff7656 72%, var(--v-acc));
+  --spc-bleed: #dc4a5e;
+  --spc-mid: color-mix(in oklab, var(--v-acc) 80%, #b9a6ff);
+  --spc-rest: color-mix(in srgb, currentColor 22%, transparent);
+  --spc-out: #e8bd62;
+  --spc-ink: color-mix(in srgb, var(--v-acc) 40%, var(--ink-hi, #fff));
+  container-type: inline-size;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px;
+  padding: 9px 11px 10px; border-radius: 14px;
+  background: var(--v-surf); border: 1px solid var(--v-line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 8px 18px -14px rgba(0,0,0,.7);
+}
+.hud-spc[data-spc-color="teal"] { --v-acc: #4fc4b4; }
+.hud-spc[data-spc-color="rose"] { --v-acc: #ec7fa6; }
+.hud-spc[data-spc-color="sky"] { --v-acc: #6fb2f0; }
+.hud-spc[data-spc-color="lime"] { --v-acc: #9ccf5a; }
+.hud-spc[data-spc-color="crimson"] { --v-acc: #e5555f; }
+.hud-spc[data-spc-color="violet"] { --v-acc: #a98cf0; }
+
+/* Шапка: буква вида в кружке и название; форма тела — меткой. */
+.hud-spc .spc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.hud-spc .spc-badge { display: inline-flex; align-items: center; gap: 7px; min-width: 0; font-weight: 700; font-size: 13.5px; color: var(--spc-ink); overflow-wrap: break-word; }
+.hud-spc .spc-badge > i {
+  display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%;
+  font: 600 14px/1 Georgia, 'Times New Roman', serif; font-style: normal; color: var(--spc-ink);
+  background: color-mix(in srgb, var(--v-acc) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--v-acc) 60%, transparent), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.hud-spc .spc-empty { margin: 0; font-size: 12px; opacity: .75; }
+.hud-spc small { font-size: 11.5px; line-height: 1.4; color: color-mix(in srgb, currentColor 72%, transparent); }
+
+/* --- Виток ---------------------------------------------------------------------- */
+.hud-spc .spc-cycle { display: grid; gap: 8px; min-width: 0; }
+.hud-spc .spc-cycle-top, .hud-spc .spc-clutch { display: grid; grid-template-columns: 108px minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; }
+.hud-spc .spc-spiral { width: 100%; height: auto; display: block; overflow: visible; }
+.hud-spc .spc-core { fill: color-mix(in srgb, var(--v-acc) 16%, transparent); stroke: color-mix(in srgb, var(--v-acc) 45%, transparent); stroke-width: .8; }
+.hud-spc .spc-seg { fill: none; stroke-linecap: round; stroke-width: 4.2; transition: opacity .2s ease, stroke-width .2s ease; }
+.hud-spc .spc-seg.is-hot { stroke: var(--spc-hot); stroke-width: 5.6; }
+.hud-spc .spc-seg.is-bleed { stroke: var(--spc-bleed); }
+.hud-spc .spc-seg.is-mid { stroke: var(--spc-mid); }
+.hud-spc .spc-seg.is-rest { stroke: var(--spc-rest); stroke-width: 2.2; stroke-dasharray: 1.4 3.2; }
+.hud-spc .spc-seg.is-now { filter: drop-shadow(0 0 3px var(--v-glow)); }
+/* Пройденная часть цикла — тонкая «тропинка» поверх: точки текут к «сейчас». */
+.hud-spc .spc-trail { fill: none; stroke: color-mix(in srgb, var(--ink-hi, #fff) 70%, transparent); stroke-width: .9; stroke-linecap: round; stroke-dasharray: .1 3; opacity: .7; animation: spc-flow 2.6s linear infinite; }
+.hud-spc .spc-now { fill: var(--ink-hi, #fff); stroke: var(--v-acc); stroke-width: 1.4; }
+.hud-spc .spc-now-ring { fill: none; stroke: var(--v-acc); stroke-width: 1.2; opacity: .55; transform-box: fill-box; transform-origin: center; animation: spc-ping 2s cubic-bezier(.2,.7,.2,1) infinite; }
+.hud-spc.has-pick .spc-seg:not(.is-pick) { opacity: .28; }
+.hud-spc .spc-seg.is-pick { stroke-width: 6.4; opacity: 1; }
+
+.hud-spc .spc-side { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.hud-spc .spc-phase { font-size: 15px; line-height: 1.15; font-weight: 800; color: var(--spc-ink); overflow-wrap: break-word; text-wrap: balance; }
+.hud-spc .spc-phase.is-hot { color: color-mix(in srgb, var(--spc-hot) 55%, var(--ink-hi, #fff)); }
+.hud-spc .spc-phase.is-bleed { color: color-mix(in srgb, var(--spc-bleed) 50%, var(--ink-hi, #fff)); }
+.hud-spc .spc-phase.is-out { color: color-mix(in srgb, var(--spc-out) 50%, var(--ink-hi, #fff)); }
+.hud-spc .spc-day { font-variant-numeric: tabular-nums; }
+.hud-spc .spc-flag { display: inline-block; max-width: 100%; padding: 1px 7px; border-radius: 9px; font-size: 10.5px; font-weight: 700; line-height: 1.35; letter-spacing: .04em; overflow-wrap: break-word; }
+.hud-spc .spc-flag.is-hot { color: color-mix(in srgb, var(--spc-hot) 45%, var(--ink-hi, #fff)); background: color-mix(in srgb, var(--spc-hot) 20%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--spc-hot) 40%, transparent); }
+.hud-spc .spc-flag.is-bleed { color: color-mix(in srgb, var(--spc-bleed) 45%, var(--ink-hi, #fff)); background: color-mix(in srgb, var(--spc-bleed) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--spc-bleed) 40%, transparent); }
+.hud-spc .spc-flag.is-temp { color: color-mix(in srgb, #ff9a5a 45%, var(--ink-hi, #fff)); background: linear-gradient(90deg, color-mix(in srgb, #5aa8ff 22%, transparent), color-mix(in srgb, #ff7a4a 24%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, #ff9a5a 35%, transparent); }
+.hud-spc .spc-next { display: inline-flex; align-items: baseline; gap: 6px; font-size: 11.5px; line-height: 1.35; font-variant-numeric: tabular-nums; color: color-mix(in srgb, currentColor 86%, transparent); }
+.hud-spc .spc-next > i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--spc-hot); box-shadow: 0 0 6px var(--spc-hot); transform: translateY(-1px); }
+.hud-spc .spc-next.is-lay > i, .hud-spc .spc-next.is-hatch > i { width: 6px; height: 8px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--spc-out); box-shadow: 0 0 6px color-mix(in srgb, var(--spc-out) 70%, transparent); }
+.hud-spc .spc-next.is-birth > i { background: #ff8fae; box-shadow: 0 0 6px #ff8fae; }
+.hud-spc .spc-src { padding: 1px 7px; margin-top: 2px; }
+
+/* Чипы фаз — кнопки: подсветить свой отрезок и показать даты. */
+.hud-spc .spc-chips { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.hud-spc .spc-chip {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 26px; max-width: 100%; padding: 3px 9px 3px 7px; border-radius: 999px;
+  font: inherit; font-size: 11.5px; color: inherit; cursor: pointer;
+  background: color-mix(in srgb, currentColor 7%, transparent); border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  transition: background-color .15s ease, border-color .15s ease, scale .15s ease;
+}
+.hud-spc .spc-chip:active { scale: .96; }
+.hud-spc .spc-chip > i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--spc-mid); }
+.hud-spc .spc-chip.is-hot > i { background: var(--spc-hot); }
+.hud-spc .spc-chip.is-bleed > i { background: var(--spc-bleed); }
+.hud-spc .spc-chip.is-rest > i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--spc-rest); }
+.hud-spc .spc-chip > b { font-weight: 700; overflow-wrap: break-word; }
+.hud-spc .spc-chip > small { font-size: 10.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hud-spc .spc-chip.is-now { border-color: color-mix(in srgb, var(--v-acc) 55%, transparent); }
+.hud-spc .spc-chip[aria-pressed="true"] { background: color-mix(in srgb, var(--v-acc) 22%, transparent); border-color: color-mix(in srgb, var(--v-acc) 70%, transparent); }
+.hud-spc .spc-chip:focus-visible, .hud-spc .spc-pick-path:focus-visible, .hud-spc .spc-unpick:focus-visible { outline: 2px solid var(--v-acc); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-spc .spc-chip:hover { background: color-mix(in srgb, var(--v-acc) 14%, transparent); }
+}
+.hud-spc .spc-pick-dates { display: grid; min-width: 0; }
+.hud-spc .spc-pick-line { display: none; flex-wrap: wrap; gap: 2px 8px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.hud-spc .spc-pick-line.is-pick { display: flex; }
+.hud-spc .spc-pick-line > span:first-child { font-weight: 700; color: var(--spc-ink); }
+
+/* Условия раннего эструса: по пункту — да, нет, не знаем. */
+.hud-spc .spc-early { display: grid; gap: 5px; padding: 7px 9px; border-radius: 10px; background: color-mix(in srgb, currentColor 5%, transparent); }
+.hud-spc .spc-early.is-good { background: color-mix(in srgb, var(--spc-hot) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--spc-hot) 28%, transparent); }
+.hud-spc .spc-early-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.hud-spc .spc-early-head > b { font-size: 12px; color: var(--spc-ink); }
+.hud-spc .spc-early ul { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0; padding: 0; list-style: none; }
+.hud-spc .spc-early li { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; }
+.hud-spc .spc-early li > i { flex: none; width: 9px; height: 9px; border-radius: 50%; }
+.hud-spc .spc-early li.is-ok > i { background: #6fc28d; box-shadow: 0 0 5px color-mix(in srgb, #6fc28d 60%, transparent); }
+.hud-spc .spc-early li.is-no > i { background: transparent; box-shadow: inset 0 0 0 2px #e2626b; }
+.hud-spc .spc-early li.is-unk > i { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 40%, transparent); }
+.hud-spc .spc-early li { flex-wrap: wrap; }
+.hud-spc .spc-early li > small { font-size: 10.5px; white-space: nowrap; }
+
+/* --- Развилка ------------------------------------------------------------------- */
+.hud-spc .spc-preg { display: grid; gap: 8px; min-width: 0; }
+.hud-spc .spc-fork { width: 100%; height: auto; display: block; overflow: visible; }
+.hud-spc .spc-stem { stroke: color-mix(in srgb, var(--v-acc) 60%, transparent); stroke-width: 3; stroke-linecap: round; }
+.hud-spc .spc-branch { fill: none; stroke: color-mix(in srgb, var(--v-acc) 50%, transparent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 3 3; animation: spc-flow-long 3s linear infinite; }
+.hud-spc .spc-branch.is-off { stroke: var(--spc-rest); stroke-width: 1.6; animation: none; }
+.hud-spc .spc-branch-name { font-size: 9.5px; font-weight: 700; fill: var(--spc-ink); }
+.hud-spc .spc-stage { stroke-width: 5; stroke-linecap: round; }
+.hud-spc .spc-stage.is-in { stroke: color-mix(in srgb, var(--v-acc) 34%, transparent); }
+.hud-spc .spc-stage.is-out { stroke: color-mix(in srgb, var(--spc-out) 34%, transparent); }
+.hud-spc .spc-stage.is-now { stroke-width: 6.5; }
+.hud-spc .spc-progress { stroke: var(--v-acc); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 5 2.5; animation: spc-flow-long 1.8s linear infinite; }
+.hud-spc .spc-ev path { stroke-width: .9; }
+.hud-spc .spc-ev .ev-egg { fill: color-mix(in srgb, var(--spc-out) 30%, transparent); stroke: var(--spc-out); }
+.hud-spc .spc-ev .ev-heart { fill: color-mix(in srgb, #ff8fae 30%, transparent); stroke: #ff8fae; }
+.hud-spc .spc-ev .ev-crack { fill: none; stroke: var(--spc-out); }
+.hud-spc .spc-ev.is-done .ev-egg { fill: var(--spc-out); fill-opacity: .9; }
+.hud-spc .spc-ev.is-done .ev-heart { fill: #ff8fae; fill-opacity: .9; }
+.hud-spc .spc-seed { fill: color-mix(in srgb, var(--v-acc) 50%, var(--ink-hi, #fff)); stroke: var(--v-acc); stroke-width: .7; transform-box: fill-box; transform-origin: center; animation: spc-seed 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.3s); }
+.hud-spc .spc-seed.is-gone { fill: none; stroke: var(--spc-rest); stroke-dasharray: 1 1; animation: none; }
+.hud-spc .spc-stage-card { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.hud-spc .spc-stage-card > b { font-size: 14px; font-weight: 800; color: var(--spc-ink); overflow-wrap: break-word; }
+.hud-spc .spc-choose { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+.hud-spc .spc-pick-path, .hud-spc .spc-unpick {
+  min-height: 30px; padding: 4px 12px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  color: var(--spc-ink); background: color-mix(in srgb, var(--v-acc) 16%, transparent); border: 1px solid color-mix(in srgb, var(--v-acc) 50%, transparent);
+  transition: background-color .15s ease, scale .15s ease;
+}
+.hud-spc .spc-unpick { min-height: 24px; padding: 2px 10px; font-size: 11px; font-weight: 600; background: transparent; border-color: color-mix(in srgb, currentColor 20%, transparent); color: inherit; opacity: .8; }
+.hud-spc .spc-pick-path:active, .hud-spc .spc-unpick:active { scale: .96; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-spc .spc-pick-path:hover { background: color-mix(in srgb, var(--v-acc) 30%, transparent); }
+  .hud-spc .spc-unpick:hover { opacity: 1; }
+}
+.hud-spc .spc-embryos { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.hud-spc .spc-seeds { display: inline-flex; gap: 3px; }
+.hud-spc .spc-seeds > i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--v-acc) 60%, var(--ink-hi, #fff)); box-shadow: 0 0 4px var(--v-glow); }
+.hud-spc .spc-seeds > i.is-gone { background: transparent; box-shadow: inset 0 0 0 1px var(--spc-rest); }
+.hud-spc .spc-stages { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; counter-reset: spc; }
+.hud-spc .spc-stages li { display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 6px; align-items: baseline; font-size: 12px; counter-increment: spc; }
+.hud-spc .spc-stages li::before { content: counter(spc); grid-row: span 2; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font-size: 9.5px; font-weight: 800; color: var(--spc-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--v-acc) 45%, transparent); }
+.hud-spc .spc-stages li.is-out::before { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--spc-out) 55%, transparent); }
+.hud-spc .spc-stages li.is-now::before { background: var(--v-acc); color: #1a1408; }
+.hud-spc .spc-stages li.is-past { opacity: .55; }
+.hud-spc .spc-stages li > b { font-weight: 700; overflow-wrap: break-word; }
+
+/* Строки беременности от модели под развилкой (отец, как проходит). */
+.hud-spc .spc-prg { display: grid; gap: 2px; font-size: 12px; }
+.hud-spc .spc-prg > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; }
+.hud-spc .spc-prg span { opacity: .7; white-space: nowrap; }
+.hud-spc .spc-prg p { margin: 0; overflow-wrap: break-word; }
+
+/* --- Гнездо ---------------------------------------------------------------------- */
+.hud-spc .spc-nest { width: 100%; height: auto; display: block; overflow: visible; }
+.hud-spc .nest-back { fill: none; stroke: color-mix(in srgb, #9a7a4e 60%, transparent); stroke-width: 2; stroke-linecap: round; }
+.hud-spc .nest-bowl { fill: color-mix(in srgb, #8a6a40 55%, transparent); stroke: color-mix(in srgb, #c09a62 70%, transparent); stroke-width: 1; }
+.hud-spc .nest-twig { fill: none; stroke: color-mix(in srgb, #d4b07a 55%, transparent); stroke-width: .8; stroke-linecap: round; }
+.hud-spc .spc-egg { transform-box: fill-box; transform-origin: 50% 90%; animation: spc-wobble 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.45s); }
+.hud-spc .spc-egg ellipse { fill: color-mix(in oklab, #f3e2bd 78%, var(--v-acc)); stroke: color-mix(in srgb, #7a5a30 60%, transparent); stroke-width: .7; }
+.hud-spc .spc-egg .sp { fill: color-mix(in srgb, #7a5a30 50%, transparent); }
+.hud-spc .spc-egg .crack { fill: none; stroke: #5a3f1e; stroke-width: .8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Узкая карточка телефона (~160px внутри): рядом с рисунком на подписи
+   оставалось ~70px и слова рвались по буквам. Рисунок — сверху по центру,
+   подписи — под ним во всю ширину. */
+@container (max-width: 240px) {
+  .hud-spc .spc-cycle-top, .hud-spc .spc-clutch { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px; }
+  .hud-spc .spc-spiral { width: 112px; }
+  .hud-spc .spc-nest { width: 150px; max-width: 100%; }
+  .hud-spc .spc-side { width: 100%; align-items: center; text-align: center; }
+  .hud-spc .spc-next { justify-content: center; }
+  .hud-spc .spc-phase { font-size: 14px; }
+  .hud-spc .spc-side .spc-src { align-self: center; }
+  .hud-spc .spc-branch-name { font-size: 11px; }
+}
+
+@keyframes spc-ping { 0% { transform: scale(.7); opacity: .7; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes spc-flow { to { stroke-dashoffset: -6.2; } }
+@keyframes spc-flow-long { to { stroke-dashoffset: -15; } }
+@keyframes spc-seed { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+@keyframes spc-wobble { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-6deg); } 80% { transform: rotate(5deg); } 90% { transform: rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .hud-spc .spc-trail, .hud-spc .spc-now-ring, .hud-spc .spc-branch, .hud-spc .spc-progress, .hud-spc .spc-seed, .hud-spc .spc-egg { animation: none; }
+}
+
+/* Окно анкеты (species-ui.js): слева превью, справа анкета; на узком — столбиком. */
+.hud-modal.hud-species-modal { width: min(820px, 100%); }
+/* Подложка под фоном темы: у стеклянных тем фон окна почти прозрачный и держится
+   на размытии, а с «без размытия» в Таверне за анкетой читался текст чата.
+   Цвет — лист из цвета текста темы (base.css), тёмный или светлый по теме. */
+.hud-modal.hud-species-modal { background-color: color-mix(in srgb, var(--hud-paper-2, #1b1a20) 94%, transparent); }
+body.no-blur .hud-modal.hud-species-modal { background-color: var(--hud-paper-2, #1b1a20); }
+.hud-species-modal .hud-modal-body { gap: 10px; font-size: 13px; }
+.hud-species-modal .hud-modal-note { margin-top: 0; }
+.spe-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.spe-tab {
+  min-height: 30px; padding: 4px 12px; border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 650; cursor: pointer;
+  color: inherit; background: color-mix(in srgb, currentColor 6%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  transition: background-color .15s, border-color .15s;
+}
+.spe-tab.is-on { background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 22%, transparent); border-color: color-mix(in srgb, var(--hud-accent, #8c5ad2) 60%, transparent); }
+.spe-tab:active, .spe-mini:active { scale: .96; }
+@media (hover: hover) and (pointer: fine) {
+  .spe-tab:not(.is-on):hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .spe-mini:not(:disabled):hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+}
+.spe-tab:focus-visible, .spe-mini:focus-visible { outline: 2px solid var(--hud-accent, #8c5ad2); outline-offset: 2px; }
+.spe-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.spe-lore { display: grid; gap: 8px; padding: 10px; border-radius: 10px; background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 7%, transparent); border: 1px dashed color-mix(in srgb, var(--hud-accent, #8c5ad2) 40%, transparent); }
+.spe-lore[hidden] { display: none; }
+.spe-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 680px) {
+  .spe-layout { grid-template-columns: 270px minmax(0, 1fr); align-items: start; }
+  .spe-preview { position: sticky; top: 0; }
+}
+.spe-preview { display: grid; gap: 8px; min-width: 0; }
+/* Превью — та же карточка, что в чате, а её фон там стеклянный (градиент с прозрачностью).
+   В анкете под стекло кладём сплошной лист: карточка видна чётко и не сливается с окном. */
+.spe-preview > .hud-v { background-color: color-mix(in oklab, var(--hud-paper-2, #1b1a20) 82%, #000); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .spe-preview > .hud-v { background-color: #fff; }
+/* Анкета читается легко, в том числе с дислексией: шаги с номерами, подписи
+   обычным регистром (без капса и курсива), крупнее и с воздухом между
+   строками, одна подпись — одно поле. У каждого поля «?» раскрывает короткое
+   пояснение прямо под ним. */
+.spe-form { --spe-acc: var(--hud-accent, #8c5ad2); display: grid; gap: 12px; min-width: 0; font-size: 14px; line-height: 1.5; letter-spacing: .01em; word-spacing: .05em; }
+.spe-sec {
+  margin: 0; padding: 12px; min-width: 0; display: grid; gap: 12px; border-radius: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  background: color-mix(in srgb, currentColor 2.5%, transparent);
+}
+.spe-sec-head { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.spe-num {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0;
+  color: color-mix(in srgb, var(--spe-acc) 45%, var(--ink-hi, #fff));
+  background: color-mix(in srgb, var(--spe-acc) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--spe-acc) 55%, transparent);
+  transition: opacity .2s, filter .2s;
+}
+:root.hud-scheme-light .spe-num, :root.hud-tavern-light .spe-num { color: color-mix(in srgb, var(--spe-acc) 70%, #000); }
+.spe-sec-t { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
+.spe-sec-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.spe-sec-sum { font-size: 13px; line-height: 1.5; opacity: .8; }
+.spe-sec-head > .spe-q { margin-top: 2px; }
+/* Отступы между строками раздела и группы — полями соседей, а не gap сетки:
+   закрытое пояснение (высота 0) тогда не добавляет пустой промежуток. */
+.spe-form :is(.spe-sec, .spe-sec-body, .spe-group) { row-gap: 0; }
+.spe-form :is(.spe-sec, .spe-sec-body) > * + * { margin-top: 12px; }
+.spe-form .spe-group > * + * { margin-top: 10px; }
+.spe-form :is(.spe-sec, .spe-sec-body, .spe-group) > .spe-hint { margin-top: 0; }
+.spe-sec-body { display: grid; gap: 12px; min-width: 0; transition: opacity .2s; }
+.spe-sec.is-off .spe-sec-body { opacity: .45; }
+.spe-sec.is-off .spe-num { opacity: .55; filter: grayscale(1); }
+.spe-group { display: grid; gap: 10px; min-width: 0; padding: 10px; border-radius: 10px; background: color-mix(in srgb, currentColor 3.5%, transparent); }
+.spe-group-t { font-size: 13.5px; font-weight: 700; }
+.spe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: start; }
+
+/* Поле: подпись (+ «?»), под ней поле; в ряд — подпись слева, число справа. */
+/* Без отступа сетки: закрытое пояснение иначе оставляло бы щель под полем. */
+.spe-field { display: grid; gap: 0; min-width: 0; align-content: start; }
+.spe-field:not(.is-row):not(.is-check) > .spe-lab { margin-bottom: 5px; }
+.spe-lab { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+.spe-lab > label { min-width: 0; cursor: pointer; }
+/* В ряд, пока влезает; на узком числа уходят строкой ниже, подпись не рвётся. */
+.spe-field.is-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; }
+.spe-field.is-row > .spe-lab { flex: 1 1 auto; }
+.spe-field.is-row > .spe-hint { flex: 0 0 100%; }
+.spe-ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; margin: 3px 0 3px auto; }
+.spe-u { font-size: 13px; font-weight: 500; opacity: .8; white-space: nowrap; }
+.spe-field.is-check .spe-lab { align-items: flex-start; font-weight: 500; }
+.spe-form :is(input[type="text"], input[type="number"], textarea, select) { box-sizing: border-box; min-width: 0; margin: 0; font-size: 14px; letter-spacing: normal; word-spacing: normal; }
+/* Светлая тема HUD поверх тёмной Таверны: поля Таверны остаются тёмными и полупрозрачными,
+   светлый текст на розовом не читается — даём полям светлый лист и цвет текста анкеты. */
+:root.hud-scheme-light .spe-form :is(input[type="text"], input[type="number"], textarea, select) {
+  color: inherit; background-color: color-mix(in srgb, var(--spe-acc) 6%, rgba(255, 255, 255, .8)); border-color: rgba(0, 0, 0, .16);
+}
+:root.hud-scheme-light .spe-form :is(input, textarea)::placeholder { color: inherit; opacity: .55; }
+.spe-field > :is(input, select, textarea), .spe-sec-body > textarea { width: 100%; max-width: none; }
+/* Списки по ширине текста: общий потолок HUD в 140px резал «только при условии». */
+/* Стрелка списка, как у селектов Таверны: класс темы HUD сносит её шортхендом background. */
+.spe-form select { max-width: 100%; padding-right: 20px; background-image: url('/img/down-arrow.svg'); background-repeat: no-repeat; background-position: right 6px center; background-size: 8px 5px; }
+.spe-ctl select, .spe-row select { width: auto; field-sizing: content; min-width: 4.2em; }
+.spe-form textarea { line-height: 1.5; }
+.spe-n { width: 4.6em !important; flex: 0 0 auto; font-variant-numeric: tabular-nums; text-align: center; }
+.spe-cond[hidden] { display: none; }
+
+/* «?» — круглая кнопка; зона нажатия шире круга. Открыта — залита акцентом. */
+.spe-q {
+  position: relative; flex: none; width: 22px; height: 22px; padding: 0; margin: 0; border-radius: 50%;
+  display: inline-grid; place-items: center; font: inherit; font-size: 12.5px; font-weight: 800; line-height: 1; letter-spacing: 0; cursor: pointer;
+  color: inherit; background: color-mix(in srgb, currentColor 7%, transparent); border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.spe-q::before { content: ''; position: absolute; inset: -6px; }
+.spe-q.is-open { color: color-mix(in srgb, var(--spe-acc) 40%, var(--ink-hi, #fff)); background: color-mix(in srgb, var(--spe-acc) 30%, transparent); border-color: var(--spe-acc); }
+:root.hud-scheme-light .spe-q.is-open, :root.hud-tavern-light .spe-q.is-open { color: color-mix(in srgb, var(--spe-acc) 75%, #000); }
+.spe-q:active { scale: .96; }
+.spe-q:focus-visible { outline: 2px solid var(--spe-acc); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .spe-q:not(.is-open):hover { background: color-mix(in srgb, currentColor 15%, transparent); border-color: color-mix(in srgb, currentColor 50%, transparent); }
+}
+/* Пояснение плавно раскрывается под полем по нажатию на «?». */
+.spe-hint { display: grid; grid-template-rows: 0fr; min-width: 0; transition: grid-template-rows .24s cubic-bezier(.2, 0, 0, 1); }
+.spe-hint > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s linear .24s; }
+.spe-hint.is-open { grid-template-rows: 1fr; }
+.spe-hint.is-open > div { visibility: visible; transition-delay: 0s; }
+.spe-hint p {
+  margin: 6px 0 0; padding: 8px 11px; max-width: 62ch; border-radius: 0 9px 9px 0;
+  border-left: 3px solid var(--spe-acc); background: color-mix(in srgb, var(--spe-acc) 10%, transparent);
+  font-size: 13.5px; font-weight: 400; line-height: 1.6;
+}
+@media (prefers-reduced-motion: reduce) { .spe-hint, .spe-hint > div, .spe-sec-body, .spe-num { transition: none; } }
+
+/* Переключатель «Цикл есть». */
+.spe-switch { flex: none; display: inline-flex; align-items: center; gap: 7px; margin-top: 2px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.spe-switch input {
+  appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 34px; height: 20px; margin: 0; border-radius: 999px; cursor: pointer;
+  background: color-mix(in srgb, currentColor 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 25%, transparent);
+  transition: background-color .18s;
+}
+.spe-switch input::before {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%;
+  background: currentColor; opacity: .75; transition: transform .18s cubic-bezier(.2, 0, 0, 1), opacity .18s;
+  /* Галка Таверны (style.css) рисует ::before заливкой с вырезом-галочкой — снимаем. */
+  box-shadow: none; clip-path: none; -webkit-mask: none; mask: none; transform-origin: center;
+}
+.spe-switch input:checked { background: color-mix(in srgb, var(--spe-acc) 55%, transparent); }
+.spe-switch input:checked::before { transform: translateX(14px); opacity: 1; }
+.spe-switch input:focus-visible { outline: 2px solid var(--spe-acc); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .spe-switch input, .spe-switch input::before { transition: none; } }
+
+/* Галки: крупнее обычных, подпись переносится. */
+.spe-tick { display: inline-flex; align-items: flex-start; gap: 8px; font-size: 13.5px; line-height: 1.45; cursor: pointer; }
+.spe-tick input[type="checkbox"], .spe-chip input[type="checkbox"] { flex: none; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--spe-acc); }
+/* Метки-переключатели фаз и условий: включённая окрашена своим цветом. */
+.spe-ticks { display: flex; flex-wrap: wrap; gap: 6px; }
+.spe-chip {
+  --chip: var(--spe-acc); display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 3px 11px 3px 8px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent); transition: background-color .15s, border-color .15s;
+}
+.spe-chip input[type="checkbox"] { margin: 0; width: 15px; height: 15px; accent-color: var(--chip); }
+.spe-chip:has(input:checked) { background: color-mix(in srgb, var(--chip) 18%, transparent); border-color: color-mix(in srgb, var(--chip) 60%, transparent); }
+.spe-chip.is-fertile { --chip: #e0809c; }
+.spe-chip.is-bleed { --chip: #d8545a; }
+.spe-chip.is-temp { --chip: #ee9a52; }
+.spe-chip:focus-within { outline: 2px solid var(--chip); outline-offset: 1px; }
+
+/* Строки фаз и этапов: номер, название, длительность, метки, кнопки. */
+.spe-rows { display: grid; gap: 8px; }
+.spe-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; border-radius: 9px;
+  background: color-mix(in srgb, currentColor 4%, transparent); border: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+.spe-idx { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; background: color-mix(in srgb, currentColor 10%, transparent); }
+.spe-row > input[type="text"] { flex: 1 1 140px; }
+.spe-row-len, .spe-row-ticks { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.spe-range { display: inline-flex; align-items: center; gap: 3px; }
+.spe-row-acts { display: inline-flex; gap: 4px; margin-left: auto; }
+.spe-mini {
+  width: 30px; height: 30px; display: inline-grid; place-items: center; padding: 0; border-radius: 8px; font: inherit; font-size: 13px; cursor: pointer;
+  color: inherit; background: transparent; border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  transition: background-color .15s;
+}
+.spe-mini:disabled { opacity: .35; cursor: default; }
+.spe-wide { display: grid; gap: 4px; min-width: 0; font-size: 13.5px; }
+.spe-wide[hidden] { display: none; }
+.spe-wide > :is(input[type="text"], textarea) { width: 100%; max-width: none; }
+.spe-path { display: grid; gap: 8px; padding: 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.spe-path-top { display: flex; gap: 6px; align-items: center; }
+.spe-path-top > input { flex: 1 1 auto; font-weight: 600; }
+.spe-path-sum { font-size: 13px; line-height: 1.5; opacity: .8; }
+.spe-note { font-size: 13px; line-height: 1.5; opacity: .78; }
+.spe-form .hud-theme-act { justify-self: start; }
+/* Кнопки окна крупнее общих 10.5px — читать легче; в светлой теме — светлые, как нижние кнопки окна. */
+.hud-species-modal .hud-theme-act { font-size: 12.5px; padding: 6px 11px; }
+:root.hud-scheme-light .hud-species-modal .hud-theme-act { color: inherit; background: color-mix(in srgb, var(--spe-acc) 8%, rgba(255, 255, 255, .75)); border-color: rgba(0, 0, 0, .14); }
+@media (hover: hover) and (pointer: fine) { :root.hud-scheme-light .hud-species-modal .hud-theme-act:hover { background: rgba(255, 255, 255, .95); } }
+@media (max-width: 520px) {
+  .spe-sec { padding: 10px; }
+  .spe-group { padding: 8px; }
+  .spe-chip { white-space: normal; }
+  /* Кнопки строки — в первую линию, рядом с названием, а не одни внизу. */
+  .spe-row > input[type="text"] { flex-basis: 90px; }
+  .spe-row-len, .spe-row-ticks { order: 2; }
+}
+
+/* Кубик зачатия внутри вида: метка плодной фазы у заголовка — своя, не из
+   omegaverse.css (он грузится только с омегаверсом). Точка вместо огонька. */
+.hud-spc .hud-conception.is-heat { --cyc-heat: var(--spc-hot); }
+.hud-spc .hud-conception.is-heat .hud-conception-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; opacity: 1; }
+.hud-spc .hud-conception.is-heat .hud-conception-title > span:first-child { opacity: .7; }
+.hud-spc .hud-conception-heat {
+  display: inline-flex; align-items: center; gap: 5px; flex: none; padding: 1px 7px 1px 6px; border-radius: 999px;
+  font-size: 1.05em; letter-spacing: .04em; white-space: nowrap; color: color-mix(in srgb, var(--spc-hot) 55%, var(--ink-hi, #fff));
+  background: color-mix(in srgb, var(--spc-hot) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--spc-hot) 40%, transparent);
+}
+.hud-spc .hud-conception-heat .hud-cyc-flame { width: 6px; height: 6px; border-radius: 50%; background: var(--spc-hot); -webkit-mask: none; mask: none; animation: none; }
+/* Засчитана ли попытка (анкета «Что считается попыткой»): закрашенная точка —
+   в счёт, пустое кольцо — мимо, строка приглушена. */
+.hud-spc .hud-conception-cond { display: flex; align-items: baseline; gap: 6px; overflow-wrap: break-word; }
+.hud-spc .hud-conception-cond::before {
+  content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; transform: translateY(-1px);
+  background: var(--spc-hot); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--spc-hot) 35%, transparent);
+}
+.hud-spc .hud-conception-cond.is-off { opacity: .75; }
+.hud-spc .hud-conception-cond.is-off::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--spc-hot); }
+/* Узкая карточка телефона: кубик вложен в карточку вида, ему остаётся ~120px.
+   Метка фазы уходит под заголовок, процент — под текст, кнопки сжимаются. */
+@media (max-width: 600px) {
+  .hud-spc .hud-conception { padding: 8px 8px 9px; }
+  .hud-spc .hud-conception.is-heat .hud-conception-title { flex-wrap: wrap; justify-content: flex-start; row-gap: 3px; }
+  .hud-spc .hud-conception-head { flex-wrap: wrap; row-gap: 0; }
+  .hud-spc .hud-conception-head > :first-child { min-width: 0; }
+  .hud-spc .hud-conception :is(button, summary) { min-width: 0; max-width: 100%; }
+}
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  .hud-spc .hud-conception { padding: 8px 8px 9px; }
+  .hud-spc .hud-conception.is-heat .hud-conception-title { flex-wrap: wrap; justify-content: flex-start; row-gap: 3px; }
+  .hud-spc .hud-conception-head { flex-wrap: wrap; row-gap: 0; }
+  .hud-spc .hud-conception-head > :first-child { min-width: 0; }
+  .hud-spc .hud-conception :is(button, summary) { min-width: 0; max-width: 100%; }
+} }
+/* cq ↑ */

@@ -17,13 +17,14 @@
 // переформулировка давала бы новый бросок — лишний шанс. Поэтому ключ —
 // время близости и партнёр, а первый бросок по этому ключу запоминается.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.38';
-import { namesLikelySame } from '../names.js?v=23.90.38';
-import { settings } from '../settings.js?v=23.90.38';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.38';
-import { полеВкл } from '../deep-fields.js?v=23.90.38';
-import { ручнойПол } from '../manual-gender.js?v=23.90.38';
-import { безМатки } from '../cast.js?v=23.90.38';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.38-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.38-species.1';
+import { settings } from '../settings.js?v=23.90.38-species.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.38-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.38-species.1';
+import { ручнойПол } from '../manual-gender.js?v=23.90.38-species.1';
+import { безМатки } from '../cast.js?v=23.90.38-species.1';
+import { видВСнимке, событияПоля } from '../species.js?v=23.90.38-species.1';
 
 const КЛЮЧ = 'tavernosHudConception';
 
@@ -252,10 +253,14 @@ export const порогКубика = (шанс) => {
   return Number.isFinite(ш) && ш > 0 ? Math.max(1, Math.min(100, Math.round(ш * 100))) : 0;
 };
 export function сложитьШансы(шансы) {
-  if (шансы.length === 1) return Math.min(1, Math.max(0, Number(шансы[0]) || 0));
+  // Нулевые (попытка вида не засчитана) ничего не меняют. Вместе — не меньше
+  // лучшей одной: у течки и видов шанс бывает выше V, и вторая близость
+  // иначе срезала бы 60% до 38%.
+  const ш = шансы.map(p => Math.min(1, Math.max(0, Number(p) || 0))).filter(p => p > 0);
+  if (ш.length <= 1) return ш[0] || 0;
   const V = ЖИЗНЕСПОСОБНЫЙ_ЦИКЛ;
-  const мимо = шансы.reduce((п, p) => п * (1 - Math.min(0.95, Math.max(0, Number(p) || 0) / V)), 1);
-  return V * (1 - мимо);
+  const мимо = ш.reduce((п, p) => п * (1 - Math.min(0.95, p / V)), 1);
+  return Math.max(...ш, V * (1 - мимо));
 }
 // Близости одного окна зачатия: сперматозоиды живут до пяти дней, окно — шесть.
 const ОКНО_ЗАЧАТИЯ = 6 * 864e5;
@@ -643,10 +648,21 @@ export function скрытыеФактыЗачатия(сценаMs = null, сн
   };
   // HUD — «за кадром»: Prg ведётся сразу после теста в HUD, а в сюжете
   // никто не знает (knw: nobody), пока не узнает по-настоящему.
+  // 🧬 Вид со своей биологией (species.js): срок, кладку и роды подсказывает
+  // календарь вида (render/species-facts.js), человеческие недели не годятся.
+  const видКого = (кто) => { try { return видВСнимке(снимок, кто, контекстST()?.name1 || ''); } catch (_) { return null; } };
   for (const [кто, з] of Object.entries(х.зачатие || {})) {
     if (мужчина(кто)) continue;
     if (!з.проверено) continue;
     const prg = прг(кто);
+    const вид = видКого(кто);
+    if (вид) {
+      // Яйца уже отложены — она больше не носит их: о беременности молчим.
+      if (событияПоля(вид.sp).кладка) continue;
+      if (/(?:^|;)\s*wk\s*[:：]/i.test(prg)) { if (никтоНеЗнает(prg)) строки.push(`${имя(кто)}'s pregnancy is in Prg for the reader only: nobody in the story knows yet (knw: nobody). Keep it off-screen — no hints in narration or thoughts; only the body's real signs as this species has them. The moment someone finds out in the story, write them in knw.`); continue; }
+      строки.push(`${имя(кто)} IS PREGNANT${при(з.когда)} (${вид.вид.name}: the species calendar below gives the stage and dates). Track it in Prg from this turn on, with wk as weeks since conception; write knw: nobody — nobody in the story knows yet, and in sy only what the body really shows by now. Let it unfold on this species' own schedule; never hint at it before the characters find out; when someone does, write them in knw.`);
+      continue;
+    }
     if (/(?:^|;)\s*wk\s*[:：]/i.test(prg)) {
       // Prg уже есть: пока в knw никого, напоминаем, что это тайна сюжета.
       if (никтоНеЗнает(prg)) строки.push(`${имя(кто)}'s pregnancy is in Prg for the reader only: nobody in the story knows yet (knw: nobody). Keep it off-screen — no hints in narration or thoughts; only her body's real signs on schedule (a late period, nausea, tender breasts, tiredness). The moment someone finds out in the story (a test, a doctor, the body), write them in knw.`);
@@ -661,7 +677,7 @@ export function скрытыеФактыЗачатия(сценаMs = null, сн
   const беременныВСюжете = new Set();
   if (Number.isFinite(сценаMs)) {
     for (const [кто, б] of Object.entries(х.беременности || {})) {
-      if (мужчина(кто)) continue;
+      if (мужчина(кто) || видКого(кто)) continue;
       if (!Number.isFinite(б.lmp) || (х.зачатие[кто] && !х.зачатие[кто].проверено)) continue;
       // Уже родила после начала этого срока — беременность позади.
       if (х.роды.some(р => р.кто === кто && (деньРодов(р) ?? 0) > б.lmp)) continue;
@@ -1564,6 +1580,14 @@ export function датаЗачатия(кто) {
   if (!х || !кто) return null;
   const з = х.зачатие[своёИмя(х, кто)];
   return з ? датаИзТекста(з.когда) : null;
+}
+// То же, но только после теста (раскрытьТест): календарь вида не выдаёт итог
+// кубика ни карточке, ни модели раньше, чем игрок его подсмотрел.
+export function датаЗачатияРаскрытая(кто) {
+  const х = хранилище();
+  if (!х || !кто) return null;
+  const з = х.зачатие[своёИмя(х, кто)];
+  return з && з.проверено ? датаИзТекста(з.когда) : null;
 }
 // Малыш без записи о родах (роды не отметили): день рождения запоминаем,
 // когда HUD увидел его впервые, — дальше возраст считает сам, а не верит

@@ -5,9 +5,9 @@
 // вести руками и он бы отставал. Настройка whatsNewAuto выключает показ сам по
 // себе, кнопка в настройках открывает окно в любой момент.
 
-import { settings } from './settings.js?v=23.90.38';
-import { английский, т } from './i18n.js?v=23.90.38';
-import { escapeHtml } from './utils.js?v=23.90.38';
+import { settings } from './settings.js?v=23.90.38-species.1';
+import { английский, т } from './i18n.js?v=23.90.38-species.1';
+import { escapeHtml } from './utils.js?v=23.90.38-species.1';
 
 const ПОЛНЫХ_ВЕРСИЙ = 6;     // столько новых версий раскрыто сразу, если пропущено много
 const ВЕРСИЙ_В_ОКНЕ = 40;    // остальная история — свёрнутыми строками
@@ -23,7 +23,8 @@ export function разобратьЧейнджлог(текст) {
     return блок;
   };
   for (const строка of String(текст || '').split(/\r?\n/)) {
-    const в = строка.match(/^##\s+v?(\d+(?:\.\d+)+)\s*(?:[—–-]\s*(.+?))?\s*$/);
+    // Хвост «-species.1» — пробная ветка; он пишется без пробела, дата — через « — ».
+    const в = строка.match(/^##\s+v?(\d+(?:\.\d+)+(?:-[0-9A-Za-z.]+)?)\s*(?:[—–-]\s*(.+?))?\s*$/);
     if (в) { версия = { версия: в[1], дата: в[2] || '', блоки: [] }; версии.push(версия); блок = null; пункт = null; continue; }
     if (!версия) continue;
     const з = строка.match(/^###\s+(.+?)\s*$/);
@@ -75,7 +76,7 @@ async function загрузить() {
   const файл = английский() ? 'CHANGELOG.en.md' : 'CHANGELOG.md';
   // Версия в адресе: после обновления браузер не отдаст старый файл из кэша.
   const адрес = new URL(файл, import.meta.url);
-  адрес.searchParams.set('v', document.querySelector('script[src*="HUD/index.js"]')?.src.match(/[?&]v=([\d.]+)/)?.[1] || String(Date.now()));
+  адрес.searchParams.set('v', document.querySelector('script[src*="HUD/index.js"]')?.src.match(/[?&]v=(\d[\d.]*(?:-[0-9A-Za-z.]+)?)/)?.[1] || String(Date.now()));
   const ответ = await fetch(адрес.href);
   if (!ответ.ok) throw new Error('HTTP ' + ответ.status);
   return разобратьЧейнджлог(await ответ.text());
@@ -133,7 +134,7 @@ export async function показатьЧтоНового(виденная = '') 
 /** При запуске: версия сменилась — показать один раз. Не загрузилось — покажем в следующий запуск. */
 export async function проверитьЧтоНового(версия, сохранитьНастройки) {
   if (typeof сохранитьНастройки === 'function') сохранить = сохранитьНастройки;
-  if (!/^\d+(?:\.\d+)+$/.test(String(версия || '')) || settings.lastSeenVersion === версия) return;
+  if (!/^\d+(?:\.\d+)+(?:-[0-9A-Za-z.]+)?$/.test(String(версия || '')) || settings.lastSeenVersion === версия) return;
   const виденная = settings.lastSeenVersion || '';
   if (settings.whatsNewAuto !== false && !(await показатьЧтоНового(виденная))) return;
   settings.lastSeenVersion = версия;

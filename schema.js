@@ -7,11 +7,11 @@
 // Правила видимости UI намеренно не трогаются: пустые NSFW-значения
 // остаются скрываемыми.
 
-import { settings } from './settings.js?v=23.90.38';
-import { mapKey } from './utils.js?v=23.90.38';
-import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.38';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.38';
-import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.38';
+import { settings } from './settings.js?v=23.90.38-species.1';
+import { mapKey } from './utils.js?v=23.90.38-species.1';
+import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.38-species.1';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.38-species.1';
+import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.38-species.1';
 
 // Fixed schema defaults. This repairs omitted non-NSFW keys after generation.
 // UI visibility rules are intentionally left intact: empty NSFW values remain hideable.
@@ -187,7 +187,14 @@ export function normalizeJSONData(parsed) {
   const mapKeys = (obj) => {
     if (typeof obj !== 'object' || obj === null) return {};
     const res = {};
-    for (const k of Object.keys(obj)) res[mapKey(k)] = normalizeValue(obj[k]);
+    for (const k of Object.keys(obj)) {
+      const ключ = mapKey(k), v = obj[k];
+      // «Биология вида» объектом ({…}): подкоды совпадают с кодами других полей,
+      // поэтому не переводим их, а собираем строку «к: …; к: …», как просит промт.
+      res[ключ] = ключ === 'Биология вида' && v && typeof v === 'object' && !Array.isArray(v)
+        ? Object.entries(v).map(([к, з]) => `${к}: ${Array.isArray(з) ? з.join(', ') : toStr(з)}`).join('; ')
+        : normalizeValue(v);
+    }
     return res;
   };
   const toArr = (v) => Array.isArray(v) ? v.map(toStr) : (v ? [toStr(v)] : []);
