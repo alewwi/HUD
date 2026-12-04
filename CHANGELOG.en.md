@@ -4,6 +4,17 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.40-species.1 — 2026-12-04
+
+### Changed
+- The branch is updated to the main version 23.90.40: phone contacts now include people from the card and the lorebooks, not only from the latest messages (see below).
+
+## 23.90.40 — 2026-12-04
+
+### Changed
+- 📇 **Phone contacts are no longer only the people from the latest messages.** The model saved only people from recent replies, so friends, crew, neighbours and coworkers from the card and the lorebook never reached the phone. The instruction now says the phone holds everyone the owner would realistically have a number for — from the card, the persona, lorebooks, relations and the whole story — and old contacts are kept.
+- The HUD finds people in the chat's, the card's and the global lorebooks (an entry with a name and signs of a person: age, looks, a profile; places, events, teams and memory chapters do not count) and names the ones not in the contacts yet to the model, which decides whom to save. Each name is offered on at most two turns (swipes of the same reply do not count), up to 12 at a time. Someone who was already in the contacts is not offered again, even after the contact is deleted with ✎. Works whether the HUD comes with the reply or in a separate request; off together with the phone or the Contacts app.
+
 ## 23.90.39-species.1 — 2026-12-04
 
 Test branch `species`: species biology is not in the main version yet.
