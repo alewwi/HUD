@@ -18,9 +18,9 @@
 // Ключи в vars — те же, что в settings.js. Незнакомые ключи не пишем: их
 // applyThemeColors() всё равно не читает.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.40-omega.2';
-import { последнийСтильHUD } from './css-loader.js?v=23.90.40-omega.2';
-import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.40-omega.2';
+import { settings, defaultSettings } from './settings.js?v=23.90.42-omega.1';
+import { последнийСтильHUD } from './css-loader.js?v=23.90.42-omega.1';
+import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.42-omega.1';
 
 const HUD_THEMES = [
   {

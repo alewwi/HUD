@@ -674,13 +674,17 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.40-omega.2**:
+Test branch `omegaverse` — **23.90.42-omega.1**:
 
 - 🐺 Omegaverse in living details: someone else's scent, a true mate and a bonded pair apart. A "Heat and rut" phone widget, your own heat dates, stress and a neighbour's heat shift the calendar, 📌 pins the secondary sex and scent.
 
 - 🐺 Omegaverse: secondary sex (alpha, beta, omega and your own kinds), scent, bond and nest in the card; heat and rut with their own calendar and the "Fuse" block; everything editable in ✎ mode. How to install — see "Test branch: omegaverse".
 
-The main version is **23.90.40**:
+The main version is **23.90.42**:
+
+- 💊 A stimulant or aphrodisiac no longer puts the character to sleep: while it works, living details no longer suggest tiredness and sleep and energy stays up, and once it clears the crash comes. A mix with a paralytic is a poisoning; a pacemaker or an implant is not a substance.
+
+- 📖 The diary is no longer written for your persona: the HUD hides such entries from the model. 📐 A custom SillyTavern theme no longer stretches HUD text to full width — no more gaps between words on phones.
 
 - 📇 Phone contacts now include people from the card and the lorebooks, not only from the latest messages: the HUD tells the model who is missing from the phone.
 

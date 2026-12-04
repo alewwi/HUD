@@ -954,7 +954,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
   проверить('разворот: монограмма, настроение по-русски, уголок «о ней» закрыт', кн.includes('>МБ<') && кн.includes('тревога') && кн.includes('hud-jv-bk-fold hud-sv is-closed'));
   St.settings.diaryView = 'type';
   проверить('машинка: каретка и «о ней» иксами', Dn.buildDiaryHTML(дн, 'd', true).includes('class="caret"') && Dn.buildDiaryHTML(дн, 'd', true).includes('hud-jv-tp-xx hud-sv is-closed'));
-  const тело = [{ author: 'Мари', time: '21:40', text: 'Горю.', mood: 'на грани' }];
+  const тело = [{ author: 'Вера', time: '21:40', text: 'Горю.', mood: 'на грани' }];
   St.settings.bodyDiaryView = 'silk';
   проверить('шёлк: накал по готовности — на пике, четыре жемчужины', (() => { const h = Dn.buildBodyDiaryHTML(тело, 'b', true, () => ({ org: '9/10' })); return h.includes('is-peak') && (h.match(/<i class="on">/g) || []).length === 4; })());
   St.settings.bodyDiaryView = 'therm';
