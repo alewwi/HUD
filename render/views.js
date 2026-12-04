@@ -7,18 +7,18 @@
 // старые сборщики, а здесь только новые. Данные те же, что у прежних видов,
 // — модель ничего нового не пишет. Оформление — css/views.css.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.43-species.1';
-import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки } from '../utils.js?v=23.90.43-species.1';
-import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.43-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.43-species.1';
-import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.90.43-species.1';
-import { settings } from '../settings.js?v=23.90.43-species.1';
-import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.90.43-species.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.43-species.1';
-import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.90.43-species.1';
-import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.90.43-species.1';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.90.43-species.1';
-import { разобратьМаску } from './notice-dice.js?v=23.90.43-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.90.44-species.1';
+import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки } from '../utils.js?v=23.90.44-species.1';
+import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.44-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.44-species.1';
+import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.90.44-species.1';
+import { settings } from '../settings.js?v=23.90.44-species.1';
+import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.90.44-species.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.44-species.1';
+import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.90.44-species.1';
+import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.90.44-species.1';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.90.44-species.1';
+import { разобратьМаску } from './notice-dice.js?v=23.90.44-species.1';
 
 // Порядок — как строки идут в карточке (character.js → FIELD_ORDER, вкладка
 // «Память» — сверху вниз), чтобы в «Кастомизации» блоки шли так же.

@@ -26,16 +26,16 @@
 // (номер и свайп). Ни одного живого — акт не в счёт, и заражения от него тоже;
 // вернул свайп — вернулись и они.
 
-import { settings } from '../settings.js?v=23.90.43-species.1';
-import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.43-species.1';
-import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.43-species.1';
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.43-species.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.43-species.1';
-import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.90.43-species.1';
-import { английский, языкЗначенийМодели } from '../i18n.js?v=23.90.43-species.1';
-import { безМатки } from '../cast.js?v=23.90.43-species.1';
-import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.90.43-species.1';
-import { дм } from './conception.js?v=23.90.43-species.1';
+import { settings } from '../settings.js?v=23.90.44-species.1';
+import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.44-species.1';
+import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.90.44-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.44-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.44-species.1';
+import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.90.44-species.1';
+import { английский, языкЗначенийМодели } from '../i18n.js?v=23.90.44-species.1';
+import { безМатки } from '../cast.js?v=23.90.44-species.1';
+import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.90.44-species.1';
+import { дм } from './conception.js?v=23.90.44-species.1';
 
 const КЛЮЧ = 'tavernosHudSti';
 const Д = 864e5;
@@ -207,10 +207,12 @@ export function людиСцены(данные) {
 function партнёрыИз(секс, я, люди) {
   const pr = кусок(секс, 'pr').trim();
   if (!pr) return [];
-  const найдены = люди.filter(п => п !== я && п.имя && (упомянутВТексте(pr, п.имя) || pr.split(/[\s,()]+/).some(w => w && namesLikelySame(w, п.имя))));
+  // Только имена партнёров, без пояснений: «pr: Ада, мать Веры» — Вера тут ни при чём.
+  const имена = именаИзPr(pr);
+  const найдены = люди.filter(п => п !== я && п.имя && (упомянутВТексте(имена, п.имя) || имена.split(/[\s,]+/).some(w => w && namesLikelySame(w, п.имя))));
   if (найдены.length) return найдены;
   const игрок = getSafeUserName();
-  if (я.кто !== 'user' && игрок && упомянутВТексте(pr, игрок)) return [{ кто: 'user', имя: игрок, данные: null }];
+  if (я.кто !== 'user' && игрок && упомянутВТексте(имена, игрок)) return [{ кто: 'user', имя: игрок, данные: null }];
   const первое = pr.split(/[\s,()]+/).filter(Boolean)[0] || '';
   const имя = нужноПолноеИмя(pr.split(/[,(]/)[0].trim()) ? pr.split(/[,(]/)[0].trim() : первое;
   if (!имя || !/^\p{Lu}/u.test(имя)) return [];

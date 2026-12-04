@@ -17,14 +17,14 @@
 // переформулировка давала бы новый бросок — лишний шанс. Поэтому ключ —
 // время близости и партнёр, а первый бросок по этому ключу запоминается.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.43-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.43-species.1';
-import { settings } from '../settings.js?v=23.90.43-species.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.43-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.43-species.1';
-import { ручнойПол } from '../manual-gender.js?v=23.90.43-species.1';
-import { безМатки } from '../cast.js?v=23.90.43-species.1';
-import { видВСнимке, событияПоля } from '../species.js?v=23.90.43-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.44-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.44-species.1';
+import { settings } from '../settings.js?v=23.90.44-species.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.44-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.44-species.1';
+import { ручнойПол } from '../manual-gender.js?v=23.90.44-species.1';
+import { безМатки } from '../cast.js?v=23.90.44-species.1';
+import { видВСнимке, событияПоля } from '../species.js?v=23.90.44-species.1';
 
 const КЛЮЧ = 'tavernosHudConception';
 
@@ -208,6 +208,28 @@ const минутыСцены = (строка) => {
   const время = [...String(строка || '').matchAll(/\b(\d{1,2}):(\d{2})\b/g)].at(-1);
   return время && +время[1] < 24 && +время[2] < 60 ? (+время[1] * 60 + +время[2]) * 60e3 : null;
 };
+
+// Дата «из будущего»: в 00:05 модель пишет «15.06, 23:40» — то есть 23:40
+// вчерашнего вечера, ведь сегодняшние 23:40 ещё не наступили. Такая запись
+// становилась отдельной близостью на сутки позже (второй бросок, другой день
+// цикла). Если близость по дате и времени позже сцены больше чем на час,
+// её дата — предыдущий день. Меняем только числовую дату («15.06.2028»,
+// «2028-06-15»); словесные и запись без времени — как есть.
+export function датаБлизостиПоСцене(секс, датаСцены, времяСцены) {
+  const s = String(секс || '');
+  const акт = приметыАкта(s), время = минутыСцены(времяСцены);
+  if (акт?.t == null || время === null || !Number.isFinite(датаСцены)) return s;
+  const день = Math.floor(датаСцены / 864e5) * 864e5;
+  if (акт.день !== день || акт.t <= день + время + 3600e3) return s;
+  const вчера = new Date(день - 864e5);
+  const дд = String(вчера.getUTCDate()).padStart(2, '0'), мм = String(вчера.getUTCMonth() + 1).padStart(2, '0'), гг = вчера.getUTCFullYear();
+  const dt = s.match(/(^|[;|])(\s*dt\s*:\s*)([^;|]+)/i);
+  const заменить = (т) => т.replace(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/, `${гг}-${мм}-${дд}`)
+    .replace(/(?<!\d)(\d{1,2})([-./])(\d{1,2})\2(\d{2,4})(?!\d)/, (_, д, р, м, г) => `${дд}${р}${мм}${р}${г.length === 2 ? String(гг).slice(2) : гг}`);
+  if (!dt) return заменить(s);
+  const начало = dt.index + dt[1].length + dt[2].length;
+  return s.slice(0, начало) + заменить(dt[3]) + s.slice(начало + dt[3].length);
+}
 
 export function близостьЧерезПолночь(секс, датаСцены, времяСцены) {
   const акт = приметыАкта(секс), время = минутыСцены(времяСцены);
