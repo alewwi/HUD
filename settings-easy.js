@@ -21,11 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.42-species.1';
-import { escapeHtml } from './utils.js?v=23.90.42-species.1';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.42-species.1';
-import { т } from './i18n.js?v=23.90.42-species.1';
-import { выборСводки } from './summary-fields.js?v=23.90.42-species.1';
+import { settings, defaultSettings } from './settings.js?v=23.90.43-species.1';
+import { escapeHtml } from './utils.js?v=23.90.43-species.1';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.43-species.1';
+import { т } from './i18n.js?v=23.90.43-species.1';
+import { выборСводки } from './summary-fields.js?v=23.90.43-species.1';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.43-species.1';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -155,11 +156,11 @@ const ВАРИАНТЫ = {
   ],
   appear: [
     ['with', 'Вместе с ответом', 'Модель пишет HUD в том же ответе, что и историю. Проще всего и без лишних запросов.'],
-    ['after', 'Отдельно после ответа', 'После каждого ответа HUD пишется отдельным запросом. Историю может вести одна модель, а HUD — другая, подешевле: профиль выбирается в «Как HUD получается → Перегенерация HUD».'],
+    ['after', 'Отдельно после ответа', 'После каждого ответа HUD пишется отдельным запросом. Историю может вести одна модель, а HUD — другая, подешевле: подключение выбирается в «Для опытных → Пересоздание HUD».'],
     ['button', 'Только по кнопке', 'Ответы приходят без HUD, а под каждым — кнопка «➕ Создать HUD». HUD пишется, только когда вы её нажмёте.'],
   ],
 };
-const ЗАГОЛОВКИ = { level: '📦 Какой HUD', adult: '🔞 Сцены 18+', model: '🧠 Какая модель', appear: '🔌 Как появляется HUD' };
+const ЗАГОЛОВКИ = { level: '📦 Какой HUD', adult: '🔞 Сцены 18+', model: '🤖 Какой у вас ИИ', appear: '🔌 Как появляется HUD' };
 
 function ряд(что) {
   const выбран = выборСейчас(что);
@@ -172,14 +173,14 @@ function ряд(что) {
 }
 function пояснениеВыбора(что) {
   const выбран = выборСейчас(что);
-  if (что === 'level' && выбран === 'custom') return 'Сейчас — своё: блоки выбраны вручную, в «Что показывает HUD». Нажмите любой вариант, чтобы поставить его набор.';
+  if (что === 'level' && выбран === 'custom') return 'Сейчас — своё: блоки выбраны вручную, в «Что будет в HUD». Нажмите любой вариант, чтобы поставить его набор.';
   return (ВАРИАНТЫ[что].find(в => в[0] === выбран) || [])[2] || '';
 }
 
 /** Ряды быстрого старта (кроме мира: его поля — в settings-ui.js). */
 export function разметкаБыстрогоСтарта() {
   return ряд('level') + ряд('adult') + ряд('model') + ряд('appear')
-    + `<div class="hud-set-note">KoboldCpp или другой Text Completion с кэшем контекста: включите ещё «Не сбивать кэш KoboldCpp». <button type="button" class="hud-qs-go" data-qs-go="hud-cache-stable" title="Показать эту настройку">Показать</button></div>`;
+    + `<div class="hud-set-note">KoboldCpp или другой Text Completion с кэшем контекста: включите ещё «Быстрее на KoboldCpp». <button type="button" class="hud-qs-go" data-qs-go="hud-cache-stable" title="Показать эту настройку">Показать</button></div>`;
 }
 
 /** Поиск и режим «Основные / Все» — над всеми разделами. */
@@ -192,7 +193,8 @@ export function разметкаВерха() {
       <button type="button" class="hud-qs-opt" data-view="all" aria-pressed="${вид === 'all'}" title="Все настройки HUD, включая тонкую настройку для опытных">Все</button>
     </div>
     <div class="hud-set-found" aria-live="polite"></div>
-  </div>`;
+  </div>
+  ${разметкаПомощи()}`;
 }
 
 // --- Применение ---------------------------------------------------------------------
@@ -299,9 +301,9 @@ export const ЗАВИСИМЫЕ = [
 const стоит = (поле, знач) => !!поле && (typeof знач === 'function' ? знач(поле) : поле.type === 'checkbox' ? поле.checked === знач : поле.value === String(знач));
 export const КОНФЛИКТЫ = [
   { а: 'hud-phone-owner', аЗнач: 'both', б: 'hud-phone-away', бЗнач: 'both',
-    текстА: '«Чей телефон: юзера и персонажа» нельзя выбрать, пока для сцены без персонажа выбрано «оба»: телефонов в HUD стало бы три. Выберите что-то одно.',
-    текстБ: '«Оба» нельзя выбрать, пока в «Чей телефон» стоит «юзера и персонажа»: телефонов в HUD стало бы три. Выберите что-то одно.',
-    текстВместе: 'Сейчас стоят вместе «Чей телефон: юзера и персонажа» и «оба» для сцены без персонажа — так не работает: телефонов в HUD стало бы три. Выберите что-то одно.' },
+    текстА: '«Чей телефон: вашего и персонажа» нельзя выбрать, пока для сцены без персонажа выбрано «оба»: телефонов в HUD стало бы три. Выберите что-то одно.',
+    текстБ: '«Оба» нельзя выбрать, пока в «Чей телефон» стоит «вашего и персонажа»: телефонов в HUD стало бы три. Выберите что-то одно.',
+    текстВместе: 'Сейчас стоят вместе «Чей телефон: вашего и персонажа» и «оба» для сцены без персонажа — так не работает: телефонов в HUD стало бы три. Выберите что-то одно.' },
 ];
 function показатьЗапрет(поле, текст, надолго = false) {
   const место = местоПоля(поле);
@@ -475,21 +477,25 @@ function переключитьПояснение(кнопка) {
     текст = document.createElement('div');
     текст.className = 'hud-set-hint';
     текст.hidden = true;
-    // Пояснение берём из title сейчас: так оно уже на языке интерфейса.
-    текст.textContent = пункт.getAttribute('title') || '';
+    // «Подробнее» (settings-friendly.js): остаток пояснения или ответы на три
+    // вопроса. Иначе — пояснение из title: так оно уже на языке интерфейса.
+    if (!заполнитьПодробно(кнопка, текст)) текст.textContent = пункт.getAttribute('title') || '';
     if (пункт.classList.contains('hud-set-dep')) текст.classList.add('hud-set-dep');
     пункт.after(текст);
   }
   текст.hidden = !текст.hidden;
   кнопка.setAttribute('aria-expanded', String(!текст.hidden));
   кнопка.classList.toggle('is-open', !текст.hidden);
+  подписатьПодробно(кнопка, !текст.hidden);
 }
 
 // --- Поиск ------------------------------------------------------------------------------------
 const ПУНКТЫ = 'label.hud-set-check, div.hud-set-check, .hud-set-apps > label, .hud-set-apps > button, .hud-qs-row, .hud-set-tools > button';
 const норм = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+// Окончание длинного слова не важно: «копия чата» находит «копию чата».
+const безОкончания = (с) => (с.length >= 5 ? с.replace(/[аяоеёиыуюйь]+$/u, '') : с);
 function искать(корень, запрос) {
-  const слова = норм(запрос).trim().split(' ').filter(Boolean);
+  const слова = норм(запрос).trim().split(' ').filter(Boolean).map(безОкончания);
   const группы = [...корень.querySelectorAll('details.hud-set-group')];
   const итог = корень.querySelector('.hud-set-found');
   if (!слова.length) {
@@ -502,11 +508,15 @@ function искать(корень, запрос) {
   if (!корень.classList.contains('hud-set-searching')) группы.forEach(д => { д.dataset.wasOpen = д.open ? '1' : '0'; });
   корень.classList.add('hud-set-searching');
   let найдено = 0;
+  // Жалоба («дорого», «тормозит», «забывает») находит и настройки, которые её лечат.
+  const жалоба = повод(запрос);
+  const пунктПоля = (п) => п && (п.matches(ПУНКТЫ) ? п : п.closest(ПУНКТЫ));
+  const лечат = new Set((жалоба?.ids || []).map(id => пунктПоля(корень.querySelector('#' + id))).filter(Boolean));
   for (const пункт of корень.querySelectorAll(ПУНКТЫ)) {
     // Скрытое (старые галки под списком, ряды чужого режима) не находится и не считается.
     if (пункт.closest('.hud-set-top') || пункт.closest('[hidden]')) { пункт.classList.remove('hud-set-hit'); пункт.classList.add('hud-set-miss'); continue; }
     const текст = норм(пункт.textContent + ' ' + (пункт.getAttribute('title') || '') + ' ' + [...пункт.querySelectorAll('option')].map(о => о.textContent).join(' '));
-    const есть = слова.every(с => текст.includes(с));
+    const есть = слова.every(с => текст.includes(с)) || лечат.has(пункт);
     пункт.classList.toggle('hud-set-hit', есть);
     пункт.classList.toggle('hud-set-miss', !есть);
     if (есть) найдено++;
@@ -517,7 +527,9 @@ function искать(корень, запрос) {
     д.classList.toggle('hud-set-miss', !есть);
     if (есть) д.open = true;
   }
-  if (итог) итог.textContent = найдено ? `${т('Найдено')}: ${найдено}` : т('Ничего не нашлось');
+  if (итог) итог.textContent = жалоба && лечат.size
+    ? `«${запрос.trim()}» — ${т('это ' + жалоба.про)}. ${т('Вот что поможет')}: ${найдено}`
+    : найдено ? `${т('Найдено')}: ${найдено}` : т('Ничего не нашлось');
 }
 
 // --- Цена блоков в токенах ---------------------------------------------------------------------
@@ -529,7 +541,7 @@ const ЦЕНА_ПОЛЕЙ = { enablePhone: 'hud-enable-phone', enableMemory: 'hu
   enableIllness: 'hud-enable-illness', enableCompanions: 'hud-enable-companions', enableMenstruation: 'hud-enable-menstruation', enableUnderwear: 'hud-enable-underwear',
   enableIntimacyExtras: 'hud-enable-intimacy-extras', enableVerbalDuel: 'hud-enable-duel', enableHoroscope: 'hud-enable-horoscope', enableEconomy: 'hud-enable-economy',
   enableEvents: 'hud-enable-events', enableCity: 'hud-enable-city', enableGuns: 'hud-enable-guns', enableBodyState: 'hud-enable-bodystate', enableTwists: 'hud-enable-twists',
-  enableCombat: 'hud-enable-combat' };
+  enableCombat: 'hud-enable-combat', enableFamilyTree: 'hud-enable-familytree', betsList: 'hud-bets', consequences: 'hud-consequences' };
 /**
  * Цены: { блоки: {ключ: токены}, уровни: {light, normal, full} }. собрать(опции)
  * — buildDynamicPrompt. Настройки меняются на время подсчёта и возвращаются.
@@ -585,11 +597,15 @@ function показатьЦены(корень, цены) {
     if (!метка) {
       метка = document.createElement('span');
       метка.className = 'hud-set-cost';
-      метка.title = т('Примерно столько токенов этот блок добавляет к инструкции HUD в каждом запросе. Ответ модели с этим блоком тоже длиннее.');
-      пункт.querySelector(':scope > .hud-set-q') ? пункт.querySelector(':scope > .hud-set-q').before(метка) : пункт.append(метка);
+      // Точки — сразу за названием, на одной строке с ним.
+      const имя = пункт.querySelector(':scope > span:not([class])');
+      const после = пункт.querySelector(':scope > .hud-set-line, :scope > .hud-set-q');
+      if (имя) имя.after(метка); else if (после) после.before(метка); else пункт.append(метка);
     }
-    метка.textContent = '≈' + коротко(цены.блоки[ключ]);
+    // Цена точками ●●○ (settings-friendly.js), число — в подписи.
+    метка.innerHTML = точки(цены.блоки[ключ]);
   }
+  показатьЦеныДружелюбия(цены);
   for (const у of УРОВНИ) {
     const метка = корень.querySelector(`[data-qs-cost="${у}"]`);
     if (метка && Number.isFinite(цены.уровни[у])) метка.textContent = '≈' + коротко(цены.уровни[у]);
@@ -629,6 +645,23 @@ export function подключитьЛёгкость(корень, основа)
   if (!корень || корень.dataset.easy) return;
   корень.dataset.easy = '1';
   разметитьПояснения(корень);
+  // Строки «что вы увидите», точки, плитки, «Что-то не так?», словарик (settings-friendly.js).
+  // Уровень из «Что-то не так?» ставится как из быстрого старта и отменяется снимком.
+  const обновитьВсё = () => { обновитьВыборы(корень); обновитьЗависимые(корень); обновитьРяды(корень); основа?.перерисоватьКарточкиЧата?.({ сохранитьВид: true }); };
+  подключитьДружелюбие(корень, основа, {
+    показать: (id) => показатьНастройку(корень, id),
+    уровень: () => уровеньСейчас(),
+    применитьУровень: (v) => { применитьВыбор('level', v, основа); обновитьВсё(); },
+    снимок: () => ({ значения: Object.fromEntries(РАЗМЕР_HUD.map(с => [с[0], сейчас(с[0])])), hudLevel: settings.hudLevel, hudLevelSnap: settings.hudLevelSnap }),
+    вернуть: (сн) => {
+      if (сн.hudLevel === undefined) delete settings.hudLevel; else settings.hudLevel = сн.hudLevel;
+      if (сн.hudLevelSnap === undefined) delete settings.hudLevelSnap; else settings.hudLevelSnap = сн.hudLevelSnap;
+      поставить(РАЗМЕР_HUD.map(с => [с[0], с[1], сн.значения[с[0]]]), основа, { события: СОБЫТИЯ_УРОВНЯ, сохранить: true });
+      обновитьВсё();
+    },
+    итог: () => (собратьСвоё ? оценкаТокенов(собратьСвоё({ nsfw: false, бой: false })) : 0),
+    ценаПолей: ЦЕНА_ПОЛЕЙ,
+  });
   разметитьТонкие(корень);
   разметитьЗависимые(корень);
   обновитьЗависимые(корень); обновитьРяды(корень);
@@ -642,7 +675,7 @@ export function подключитьЛёгкость(корень, основа)
     if (выбор) {
       e.preventDefault();
       применитьВыбор(выбор.dataset.qs, выбор.dataset.v, основа);
-      обновитьВыборы(корень); обновитьЗависимые(корень); обновитьРяды(корень);
+      обновитьВыборы(корень); обновитьЗависимые(корень); обновитьРяды(корень); обновитьДружелюбие();
       if (выбор.dataset.qs === 'level') основа?.перерисоватьКарточкиЧата?.({ сохранитьВид: true });
       return;
     }

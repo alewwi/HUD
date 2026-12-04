@@ -11,10 +11,10 @@
 //     настройки» (код и название) и словарь вопросиков (что это).
 // Слева оглавление по разделам, сверху поиск по всему тексту.
 
-import { английский, т } from './i18n.js?v=23.90.42-species.1';
-import { escapeHtml } from './utils.js?v=23.90.42-species.1';
-import { TAB_HELP, findTermHelp } from './help.js?v=23.90.42-species.1';
-import { КАТАЛОГ } from './deep-fields.js?v=23.90.42-species.1';
+import { английский, т } from './i18n.js?v=23.90.43-species.1';
+import { escapeHtml } from './utils.js?v=23.90.43-species.1';
+import { TAB_HELP, findTermHelp } from './help.js?v=23.90.43-species.1';
+import { КАТАЛОГ } from './deep-fields.js?v=23.90.43-species.1';
 
 let открыто = false;
 const э = (s) => escapeHtml(String(s ?? ''));
@@ -73,13 +73,15 @@ export function разобратьГайд(текст) {
 const чисто = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 function подписьЭлемента(эл) {
   const копия = эл.cloneNode(true);
-  копия.querySelectorAll('select, input, textarea, option, .hud-help-mark, .hud-set-q, .hud-set-cost, .hud-qs-cost, script, style').forEach(x => x.remove());
+  // Строка «что вы увидите», цена точками и кнопки выбора (settings-friendly.js) —
+  // украшения панели: в гайде название, полное пояснение из title и варианты.
+  копия.querySelectorAll('select, input, textarea, option, .hud-help-mark, .hud-set-q, .hud-set-cost, .hud-qs-cost, .hud-set-line, .hud-dots, .hud-set-why, .hud-chips, script, style').forEach(x => x.remove());
   return чисто(копия.textContent).replace(/[:：]\s*$/, '');
 }
 function пунктНастройки(эл) {
   const имя = подписьЭлемента(эл);
   if (!имя) return '';
-  const пояснение = чисто(эл.getAttribute('title') || эл.querySelector('[title]')?.getAttribute('title') || '');
+  const пояснение = чисто(эл.getAttribute('title') || эл.querySelector('[title]:not(.hud-dots):not(.hud-set-cost)')?.getAttribute('title') || '');
   const варианты = [...эл.querySelectorAll('select option')].map(o => чисто(o.textContent)).filter(Boolean);
   return `<li><b>${э(имя)}</b>${пояснение ? ` — ${э(пояснение)}` : ''}${варианты.length > 1 && варианты.length <= 12 ? `<div class="hud-guide-opts">${варианты.map(в => `<span>${э(в)}</span>`).join('')}</div>` : ''}</li>`;
 }
@@ -92,7 +94,8 @@ function пунктыУровня(корень) {
       // Списки, которые панель заполняет сама (аватарки персонажей), — это данные
       // игрока, а не настройки: в гайде без них, иначе десятки «Заменить картинку».
       // Спрятанное (подгруппы другой эпохи, магия без магии в мире) — тоже мимо.
-      if (ребёнок.hidden || ребёнок.matches('.hud-ava-list, [data-guide-skip]')) continue;
+      // Служебные кнопки панели («?», «Подробнее», картинка, переключатель плитки) — не настройки.
+      if (ребёнок.hidden || ребёнок.matches('.hud-ava-list, [data-guide-skip], .hud-set-q, .hud-set-more, .hud-shot, .hud-sw')) continue;
       if (ребёнок.matches('details.hud-set-group')) { out.push(группаНастроек(ребёнок)); continue; }
       // Подзаголовок внутри подгруппы («Владелец», «Экраны») — и в гайде подзаголовок.
       if (ребёнок.matches('.hud-set-subhead')) { const т = чисто(ребёнок.textContent); if (т) out.push(`<li class="hud-guide-subhead">${э(т)}</li>`); continue; }
@@ -107,11 +110,15 @@ function пунктыУровня(корень) {
   return out.filter(Boolean);
 }
 function группаНастроек(details) {
-  const заголовок = чисто(details.querySelector(':scope > summary')?.textContent);
+  // Под названием раздела — строка «зачем сюда заходить»: в гайде мелко, отдельно.
+  const шапка = details.querySelector(':scope > summary')?.cloneNode(true);
+  const зачем = чисто(шапка?.querySelector('.hud-set-why')?.textContent);
+  шапка?.querySelectorAll('.hud-set-why').forEach(x => x.remove());
+  const заголовок = чисто(шапка?.textContent);
   const тело = details.querySelector(':scope > .hud-set-body') || details;
   const пункты = пунктыУровня(тело);
   if (!пункты.length) return '';
-  return `<li class="hud-guide-group"><details><summary>${э(заголовок)}</summary><ul>${пункты.join('')}</ul></details></li>`;
+  return `<li class="hud-guide-group"><details><summary>${э(заголовок)}${зачем ? ` <small>${э(зачем)}</small>` : ''}</summary><ul>${пункты.join('')}</ul></details></li>`;
 }
 export function настройкиИзПанели(корень = document.getElementById('hud-settings-wrapper')) {
   if (!корень) return `<p class="hud-guide-note">${э(т('Откройте настройки HUD в «Расширениях», и здесь появится полный список.'))}</p>`;

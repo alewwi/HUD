@@ -1079,6 +1079,17 @@
   border: 1px solid var(--hud-border, rgba(255,255,255,.14));
   box-shadow: 0 18px 48px rgba(0, 0, 0, .55);
 }
+/* «Быстрый интерфейс» Таверны (body.no-blur) снимает размытие под окном, а фон
+   стеклянной темы прозрачный (у «Льда» 32%): сквозь окно читался чат. Под цвет
+   темы — сплошной лист из цвета её текста (base.css, --hud-paper-2): у светлого
+   текста тёмный, у тёмного светлый. С размытием окна выглядят как раньше. */
+body.no-blur :is(.hud-modal, .hud-media-view) { background-color: var(--hud-paper-2, #1b1a20); }
+/* Окно выбора пола пишет цветом текста Таверны — и лист под ним из того же цвета. */
+body.no-blur .hud-gender-dialog { background: linear-gradient(var(--SmartThemeBlurTintColor, transparent), var(--SmartThemeBlurTintColor, transparent)), #1d1a22; }
+@supports (color: oklch(from red l c h)) {
+  body.no-blur .hud-gender-dialog { background: linear-gradient(var(--SmartThemeBlurTintColor, transparent), var(--SmartThemeBlurTintColor, transparent)),
+    oklch(from var(--SmartThemeBodyColor, #e8e3ea) clamp(.21, calc((.62 - l) * 60 + .44), .91) calc(c * .35) h); }
+}
 .hud-modal-head {
   padding: 12px 16px; letter-spacing: .04em;
   font-weight: 700; font-size: 13px; line-height: 1.3; font-family: inherit;
@@ -1123,6 +1134,9 @@
   background: rgba(0, 0, 0, .28);
   border: 1px solid var(--hud-border, rgba(255,255,255,.14));
 }
+/* На светлых темах чёрная вуаль делала поля грязно-серыми — там поля светлее листа. */
+:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-modal-text, .hud-modal-keys, .hud-modal-book, .hud-modal-title) { background: rgba(255, 255, 255, .62); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-modal-tokens { background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 10%, rgba(255, 255, 255, .62)); }
 /* Токены на ответ модели: без своего правила поле было белой плашкой
    браузера даже на тёмной теме. Число — коротким полем, цифры ровно,
    стрелки браузера в цвет схемы. */

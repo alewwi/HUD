@@ -1,0 +1,236 @@
+/* Настройки для всех (settings-friendly.js): строка «что вы увидите» под
+   названием, цена точками, «Подробнее», плитки блоков с картинками, счётчик,
+   «Что-то не так?», словарик, «Удобное чтение», спокойное удаление, кнопки
+   выбора в омегаверсе. Галочки не перерисовываем: у тем HUD они свои.
+   Наведение — только мышью; всё, что двигается, — от нажатия или наведения. */
+
+/* --- Строка под названием и «Подробнее» --------------------------------------- */
+#hud-settings-wrapper .hud-set-check.hud-set-hasline { padding-right: 0; row-gap: 2px; align-items: center; }
+.hud-set-check > .hud-set-line { flex: 1 1 100%; min-width: 0; font-size: 12px; line-height: 1.4; opacity: .72; text-wrap: pretty; overflow-wrap: break-word; }
+.hud-set-check.hud-set-cbrow > .hud-set-line,
+.hud-set-check.hud-set-cbrow > .hud-set-more { margin-left: 23px; }
+/* Длинный вариант в списке («сама — при близости и прелюдии») на узком
+   телефоне раздвигал строку за край панели: список не шире строки. */
+#hud-settings-wrapper .hud-set-check > select { max-width: 100%; }
+#hud-settings-wrapper .hud-set-check.hud-set-hasq > .hud-set-q.hud-set-more {
+  position: static; transform: none; flex: none; width: auto; height: auto; min-height: 24px; margin-top: -2px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 4px 0 0; border: 0; border-radius: 4px; background: none;
+  color: var(--hud-accent-text, var(--hud-accent, #d9a64a)); font-size: 11.5px; line-height: 1.2; text-align: start; opacity: .92;
+}
+.hud-set-more::before {
+  content: ''; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  rotate: -45deg; transition: rotate .18s cubic-bezier(.2, 0, 0, 1);
+}
+.hud-set-more[aria-expanded="true"]::before { rotate: 45deg; }
+@media (hover: hover) and (pointer: fine) { .hud-set-more:hover { text-decoration: underline; text-underline-offset: 2px; } }
+.hud-set-hint .hud-set-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.hud-set-facts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 6px; line-height: 1.45; }
+.hud-set-facts li > i { font-style: normal; text-align: center; }
+.hud-set-facts li b { display: block; font-size: 11px; font-weight: 600; opacity: .7; }
+.hud-set-facts li.is-warn b { color: #f0b37a; opacity: 1; }
+
+/* --- Цена точками ●●○ --------------------------------------------------------- */
+.hud-set-check > .hud-set-cost { background: none; padding: 0 2px; opacity: 1; }
+.hud-dots { display: inline-block; font-size: 9px; line-height: 1; letter-spacing: 1px; color: #e9c46a; white-space: nowrap; font-style: normal; cursor: help; }
+.hud-dots > i { font-style: normal; color: rgba(255, 255, 255, .22); }
+.hud-dots.is-free { font-size: 10.5px; letter-spacing: 0; padding: 1px 6px; border-radius: 8px; background: rgba(255, 255, 255, .07); color: inherit; opacity: .75; }
+:is(:root.hud-tavern-light #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-dots:not(.is-free) { color: #9a6a14; }
+:is(:root.hud-tavern-light #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-dots > i { color: rgba(0, 0, 0, .44); }
+
+/* --- Переключатель плиток ----------------------------------------------------- */
+.hud-sw { flex: none; position: relative; width: 32px; height: 20px; padding: 0; border: 0; border-radius: 10px; cursor: pointer;
+  background: rgba(255, 255, 255, .16); transition-property: background-color; transition-duration: .15s; }
+.hud-sw::before { content: ''; position: absolute; inset: -6px -4px; }
+.hud-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #d9d2dd;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .4); transition-property: translate, background-color; transition-duration: .18s; transition-timing-function: cubic-bezier(.2, 0, 0, 1); }
+.hud-sw[aria-checked="true"] { background: var(--hud-accent, #d9a64a); }
+.hud-sw[aria-checked="true"]::after { translate: 12px 0; background: #fff; }
+.hud-sw:active { scale: .96; }
+:is(:root.hud-tavern-light #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-sw:not([aria-checked="true"]) { background: rgba(0, 0, 0, .18); }
+
+/* --- Счётчик: сколько HUD стоит за ход ----------------------------------------- */
+.hud-set-blocks { display: flex; flex-direction: column; gap: 8px; }
+.hud-meter { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 2px 10px; align-items: center; padding: 8px 10px; border-radius: 8px;
+  background: linear-gradient(160deg, rgba(196, 145, 58, .12), transparent 60%), rgba(255, 255, 255, .04); }
+.hud-meter-stack { grid-row: span 2; width: 46px; height: 52px; overflow: visible; }
+.hud-meter-num { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 5px; }
+.hud-meter-val { font-size: 19px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.hud-meter-num small { font-size: 11.5px; opacity: .65; }
+.hud-meter-sub { font-size: 11.5px; line-height: 1.35; opacity: .7; text-wrap: pretty; }
+.hud-meter-top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 11px; opacity: .85; }
+.hud-meter-top:empty { display: none; }
+.hud-meter-tag { padding: 1px 7px; border-radius: 8px; background: rgba(255, 255, 255, .07); white-space: nowrap; }
+.hud-meter-tag small { opacity: .65; font-variant-numeric: tabular-nums; }
+.hud-meter-coin.is-new { animation: hud-meter-drop .32s cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes hud-meter-drop { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* --- Плитки блоков с картинками ----------------------------------------------- */
+.hud-tiles-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; }
+.hud-tiles-head b { font-size: 12.5px; }
+.hud-tiles-head small { font-size: 11px; opacity: .6; }
+.hud-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); grid-auto-flow: row dense; gap: 6px; }
+.hud-tile { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 4px 4px 6px; border-radius: 7px; background: rgba(255, 255, 255, .04); }
+.hud-tile[hidden] { display: none; }
+.hud-tile.is-big { grid-column: 1 / -1; }
+.hud-tile-name { font-weight: 650; font-size: 12px; line-height: 1.25; padding: 0 2px; overflow-wrap: anywhere; }
+.hud-tile-line { font-size: 11px; line-height: 1.35; padding: 0 2px; opacity: .68; }
+.hud-tile-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: auto; padding: 0 2px; min-height: 24px; }
+.hud-tile.is-off :is(.hud-tile-name, .hud-tile-line) { opacity: .5; }
+.hud-tile.is-off .hud-shot img { filter: grayscale(1) brightness(.6); }
+
+/* Картинка настоящего блока: маленькая — кусок, по нажатию — целиком. */
+.hud-shot { position: relative; display: block; width: 100%; aspect-ratio: 1.6; overflow: hidden; padding: 0; border: 0; border-radius: 4px; cursor: zoom-in;
+  background: #0d0b10; outline: 1px solid rgba(255, 255, 255, .1); outline-offset: -1px; }
+.hud-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); pointer-events: none;
+  transition: scale .25s cubic-bezier(.2, 0, 0, 1); }
+.hud-shot.is-fit img { object-fit: contain; object-position: 50% 50%; }
+.hud-shot-zoom { position: absolute; right: 3px; bottom: 3px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(0, 0, 0, .6); color: #fff; font-size: 11px; line-height: 1; }
+:is(.hud-tile, .hud-thumb).is-big .hud-shot { aspect-ratio: auto; max-height: min(70vh, 640px); overflow-y: auto; overscroll-behavior: contain; cursor: zoom-out; }
+:is(.hud-tile, .hud-thumb).is-big .hud-shot img { position: static; display: block; height: auto; object-fit: initial; }
+:is(.hud-tile, .hud-thumb).is-big .hud-shot-zoom { position: sticky; float: right; margin: -22px 3px 3px 0; bottom: 3px; }
+@media (hover: hover) and (pointer: fine) { :is(.hud-tile, .hud-thumb):not(.is-big) .hud-shot:hover img { scale: 1.06; } }
+.hud-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); grid-auto-flow: row dense; gap: 6px; margin: 0 0 2px 23px; }
+.hud-thumbs[hidden] { display: none; }
+/* У «Биологии видов» нет галочки впереди: плитка встаёт под текст ряда, а не под отступ. */
+#hud-species-thumbs { margin-left: 0; }
+/* На узкой панели «нет — у всех человеческая» сжималось в столбик по слову:
+   пусть лучше уходит целиком на свою строку. */
+#hud-species-row .hud-species-count { min-width: min(100%, 11em) !important; }
+/* «Добавить вторичный пол» — одна кнопка, а не сетка галок: в клетке сетки она ломалась на две строки. */
+.hud-okd .hud-set-apps { display: flex; flex-wrap: wrap; }
+/* В поиске картинки — только под найденным пунктом, а не под соседом. */
+#hud-settings-wrapper.hud-set-searching .hud-thumbs:not(.hud-set-hit + .hud-thumbs) { display: none !important; }
+.hud-thumb { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.hud-thumb.is-big { grid-column: 1 / -1; }
+.hud-thumb > small { font-size: 11px; line-height: 1.3; opacity: .68; padding: 0 2px; }
+
+/* --- Кнопки-фишки: «Что-то не так?», словарик, выбор в омегаверсе -------------- */
+.hud-set-chipbtn { min-height: 28px; padding: 4px 10px; border: 1px solid var(--hud-border); border-radius: 14px; background: rgba(0, 0, 0, .22);
+  color: inherit; font: inherit; font-size: 12px; line-height: 1.25; text-align: start; cursor: pointer;
+  transition-property: background-color, border-color; transition-duration: .15s; }
+.hud-set-chipbtn[aria-pressed="true"], .hud-set-chipbtn[aria-expanded="true"] { border-color: var(--hud-accent, #d9a64a); background: color-mix(in srgb, var(--hud-accent, #d9a64a) 20%, rgba(0, 0, 0, .25)); font-weight: 600; }
+.hud-set-chipbtn:active { scale: .96; }
+@media (hover: hover) and (pointer: fine) { .hud-set-chipbtn:hover { border-color: color-mix(in srgb, var(--hud-accent, #d9a64a) 65%, transparent); } }
+
+.hud-fix { display: flex; flex-direction: column; gap: 5px; padding: 6px 0 2px; border-top: 1px solid rgba(255, 255, 255, .06); }
+.hud-fix-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.hud-fix-list { display: flex; flex-direction: column; gap: 5px; }
+.hud-fix-list[hidden] { display: none; }
+.hud-fix-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; align-items: center; padding: 7px 9px; border-radius: 7px; background: rgba(255, 255, 255, .04); }
+.hud-fix-item b { font-size: 12.5px; }
+.hud-fix-item p { grid-column: 1; margin: 0; font-size: 11.5px; line-height: 1.4; opacity: .72; }
+.hud-fix-btn { grid-row: 1 / span 2; grid-column: 2; min-height: 28px; padding: 4px 11px; border-radius: 7px; white-space: nowrap; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--hud-accent, #d9a64a) 55%, transparent); background: color-mix(in srgb, var(--hud-accent, #d9a64a) 16%, transparent);
+  color: inherit; font: inherit; font-size: 12px; font-weight: 600; transition-property: background-color, border-color; transition-duration: .15s; }
+.hud-fix-btn:active { scale: .96; }
+.hud-fix-btn.is-done { cursor: default; border-color: rgba(127, 200, 160, .5); background: rgba(127, 200, 160, .14); color: #8fd4ae; }
+:is(:root.hud-tavern-light #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-fix-btn.is-done { color: #2f7a52; }
+@media (max-width: 600px) {
+  .hud-fix-item { grid-template-columns: minmax(0, 1fr); }
+  .hud-fix-btn { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 4px; }
+}
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  .hud-fix-item { grid-template-columns: minmax(0, 1fr); }
+  .hud-fix-btn { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 4px; }
+} }
+/* cq ↑ */
+/* Узкая боковая панель Таверны в широком окне: окно больше 600px, а список
+   советов — меньше 300px, и текст сжимался в столбик по слову. Меряем сам список. */
+.hud-fix-list { container-type: inline-size; }
+@container (max-width: 300px) {
+  .hud-fix-item { grid-template-columns: minmax(0, 1fr); }
+  .hud-fix-btn { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 4px; }
+}
+
+.hud-chips-select { display: none !important; }
+.hud-set-check > .hud-chips { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 4px; }
+.hud-chips .hud-set-chipbtn { padding: 3px 9px; min-height: 26px; font-size: 11.5px; }
+
+/* --- Словарик и «Удобное чтение» ---------------------------------------------- */
+.hud-set-help { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.hud-set-easyread { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; min-height: 28px; }
+.hud-gloss { flex: 1 1 100%; display: flex; flex-direction: column; gap: 6px; padding: 7px 9px; border-radius: 7px; background: rgba(255, 255, 255, .04); }
+.hud-gloss[hidden], .hud-gloss-defn[hidden] { display: none; }
+.hud-gloss-terms { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; }
+.hud-gloss-defn, .hud-set-hint.hud-set-defn { font-size: 12px; line-height: 1.45; }
+.hud-gloss-defn { padding: 6px 8px; border-left: 2px solid var(--hud-accent, #d9a64a); background: rgba(0, 0, 0, .18); border-radius: 0 6px 6px 0; }
+.hud-gloss-defn b, .hud-set-defn b { color: var(--hud-accent-text, var(--hud-accent, #d9a64a)); }
+.hud-set-group > .hud-set-defn { margin: 0 10px 6px; }
+.hud-term { display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: help; text-align: inherit;
+  text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--hud-accent, #d9a64a) 75%, transparent); }
+.hud-term[aria-expanded="true"] { color: var(--hud-accent-text, var(--hud-accent, #d9a64a)); }
+.hud-set-check > .hud-term-host { flex: 0 1 auto; min-width: 0; }
+
+#hud-settings-wrapper.hud-set-easyread { font-family: Verdana, "Atkinson Hyperlegible", "Noto Sans", sans-serif; letter-spacing: .02em; word-spacing: .06em; }
+#hud-settings-wrapper.hud-set-easyread :is(.hud-set-line, .hud-set-hint, .hud-set-note, .hud-qs-note, .hud-tile-line, .hud-fix-item p, .hud-meter-sub, .hud-set-why, [data-guide-note]) { line-height: 1.65; font-size: 12.5px; opacity: .85; }
+#hud-settings-wrapper.hud-set-easyread :is(i, em, cite) { font-style: normal; }
+#hud-settings-wrapper.hud-set-easyread .hud-set-line { max-width: 60ch; }
+
+/* --- Строка «зачем сюда заходить» под названием раздела --------------------------- */
+#hud-settings-wrapper .hud-set-group > summary { flex-wrap: wrap; row-gap: 0; }
+.hud-set-group > summary > .hud-set-why { flex: 1 1 100%; order: 2; font-size: 11.5px; font-weight: 400; line-height: 1.35; opacity: .62; color: var(--SmartThemeBodyColor, inherit); }
+
+/* --- Удалить HUD из чата: спокойно, но заметно ------------------------------------ */
+.hud-set-group.hud-set-danger { background: rgba(224, 112, 112, .08); box-shadow: inset 0 0 0 1px rgba(224, 112, 112, .4); border-color: transparent; }
+.hud-set-danger > summary { color: #f0a0a0; }
+:is(:root.hud-tavern-light #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-set-danger > summary { color: #a83a3a; }
+.hud-set-danger-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.hud-set-danger-btns > button { flex: 1 1 140px; }
+
+/* --- Тост «Включено · Вернуть» ---------------------------------------------------- */
+.hud-set-toast { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; z-index: 99999;
+  max-width: min(440px, calc(100vw - 24px)); display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 12px;
+  background: #262029; color: #ebe6ee; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 12px 32px rgba(0, 0, 0, .5); font-size: 13px;
+  transition-property: opacity, translate; transition-duration: .2s; transition-timing-function: cubic-bezier(.2, 0, 0, 1); }
+.hud-set-toast[hidden] { display: flex; opacity: 0; translate: -50% 8px; pointer-events: none; visibility: hidden; transition-property: opacity, translate, visibility; }
+.hud-set-toast-msg { flex: 1 1 0; min-width: 0; line-height: 1.35; }
+.hud-set-toast-msg small { display: block; font-size: 12px; opacity: .65; font-variant-numeric: tabular-nums; }
+.hud-set-toast-undo { flex: none; min-height: 30px; padding: 4px 12px; border-radius: 8px; border: 1px solid rgba(222, 133, 159, .55); background: rgba(222, 133, 159, .18);
+  color: inherit; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.hud-set-toast-undo[hidden] { display: none; }
+.hud-set-toast-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%; background: none; color: inherit; opacity: .65; font-size: 17px; line-height: 1; cursor: pointer; }
+
+/* --- Светлая тема Таверны (settings-friendly.js ставит hud-st-light) ---------------
+   Панель лежит на фоне Таверны, а цвета у неё от темы HUD: на светлом фоне
+   чёрные полупрозрачные подложки становились грязно-серыми, а светлые подписи
+   и розовые заголовки терялись. Здесь подложки светлые, текст — цвет Таверны,
+   акцент для текста — затемнённый акцент HUD. */
+#hud-settings-wrapper.hud-st-light {
+  --hud-text: var(--SmartThemeBodyColor, #262421);
+  --hud-text-muted: color-mix(in srgb, var(--SmartThemeBodyColor, #262421) 74%, transparent);
+  --hud-border: rgba(0, 0, 0, .14);
+  --hud-accent-text: color-mix(in oklab, var(--hud-accent, #d9a64a) 52%, #000);
+  background: rgba(0, 0, 0, .03);
+}
+/* У заголовка «📊 TavernOS» цвет во встроенном стиле (settings-ui.js) — перебить можно только так. */
+#hud-settings-wrapper.hud-st-light > summary { color: var(--hud-accent-text, var(--hud-accent)) !important; }
+#hud-settings-wrapper.hud-st-light .hud-meter-top small { opacity: .8; }
+#hud-settings-wrapper.hud-st-light .hud-set-group { background: rgba(255, 255, 255, .55); }
+#hud-settings-wrapper.hud-st-light .hud-set-group.hud-set-danger { background: rgba(200, 60, 60, .06); box-shadow: inset 0 0 0 1px rgba(168, 58, 58, .45); }
+#hud-settings-wrapper.hud-st-light :is(.hud-set-note, .hud-set-hint, .hud-gloss-defn, .hud-ava-row) { background: rgba(0, 0, 0, .045); color: var(--hud-text-muted); }
+#hud-settings-wrapper.hud-st-light :is(.hud-set-note, .hud-set-hint, .hud-gloss-defn) b { color: var(--hud-text); }
+#hud-settings-wrapper.hud-st-light :is(.hud-meter, .hud-tile, .hud-fix-item, .hud-gloss, .hud-dots.is-free, .hud-meter-tag) { background-color: rgba(0, 0, 0, .045); }
+#hud-settings-wrapper.hud-st-light .hud-fix { border-top-color: rgba(0, 0, 0, .1); }
+#hud-settings-wrapper.hud-st-light :is(.hud-set-chipbtn, .hud-qs-opt, .hud-qs-go, .hud-set-q, .hud-theme-act, .hud-ava-btn) { background-color: rgba(255, 255, 255, .7); color: var(--hud-text); }
+#hud-settings-wrapper.hud-st-light :is(.hud-set-chipbtn, .hud-qs-opt)[aria-pressed="true"],
+#hud-settings-wrapper.hud-st-light .hud-set-chipbtn[aria-expanded="true"] { background-color: color-mix(in srgb, var(--hud-accent, #d9a64a) 22%, #fff); }
+#hud-settings-wrapper.hud-st-light :is(select, textarea, input:is([type="text"], [type="number"], [type="search"], :not([type])), .hud-set-num, .hud-set-text, .hud-set-search, .hud-theme-select-input, .hud-ava-names) {
+  /* !important: у части полей цвет записан прямо в разметке (style="color:#fff"),
+     без него они оставались тёмными с белым текстом. */
+  background-color: rgba(255, 255, 255, .85) !important; color: var(--SmartThemeBodyColor, #262421) !important; border-color: rgba(0, 0, 0, .22) !important; }
+#hud-settings-wrapper.hud-st-light select option { background: #fff; color: #262421; }
+#hud-settings-wrapper.hud-st-light ::placeholder { color: rgba(0, 0, 0, .52); opacity: 1; }
+#hud-settings-wrapper.hud-st-light .hud-set-facts li.is-warn b { color: #9a4f14; }
+#hud-settings-wrapper.hud-st-light .hud-set-hasq > .hud-set-q.hud-set-more { background: none; color: var(--hud-accent-text, var(--hud-accent)); }
+
+/* --- Фокус с клавиатуры ----------------------------------------------------------- */
+:is(.hud-sw, .hud-set-chipbtn, .hud-shot, .hud-term, .hud-set-more, .hud-fix-btn, .hud-set-toast-undo, .hud-set-toast-x):focus-visible {
+  outline: 2px solid var(--hud-accent, #d9a64a); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.hud-sw, .hud-sw::after, .hud-shot img, .hud-set-more::before, .hud-set-toast, .hud-set-chipbtn, .hud-fix-btn) { transition: none !important; }
+  .hud-meter-coin.is-new { animation: none !important; }
+}
