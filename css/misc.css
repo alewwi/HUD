@@ -2079,6 +2079,12 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: 12px; line-
    чтобы в тексте остались одни минуты (их узнаёт перевод). */
 .hud-scene-chip .hud-round-now { margin-inline-start: .3em; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; color: inherit; opacity: .82; }
 .hud-scene-chip .hud-round-now::before { content: '·\00a0'; }
+/* Узкая карточка телефона: зазоры плашки раунда поуже, чтобы «· только начался»
+   встал одной строкой; на совсем узкой он переносится, а не тянет строку вбок. */
+@media screen and (max-width: 600px) { .hud-scene-chip.is-round { column-gap: 5px; } .hud-scene-chip .hud-round-now { white-space: normal; } }
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media screen and (min-width: 601px) { @container hud (max-width: 470px) { .hud-scene-chip.is-round { column-gap: 5px; } .hud-scene-chip .hud-round-now { white-space: normal; } } }
+/* cq ↑ */
 .hud-round-chev {
   flex: none; width: 5px; height: 5px; margin: 0 1px 2px 3px; text-decoration: none;
   border: solid currentColor; border-width: 0 1.5px 1.5px 0; opacity: .6; transform: rotate(45deg);
@@ -5793,7 +5799,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: 12px; line-
   border: 1px solid color-mix(in srgb, var(--phase, var(--hud-accent)) 30%, transparent);
   background: color-mix(in srgb, var(--phase, var(--hud-accent)) 8%, transparent);
 }
-.hud-conception-head { display: flex; justify-content: space-between; align-items: baseline; font-size: .86em; letter-spacing: .03em; }
+.hud-conception-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: .86em; letter-spacing: .03em; }
 .hud-conception-head b { font-size: 1.35em; font-variant-numeric: tabular-nums; color: var(--phase, var(--hud-accent)); }
 .hud-conception-bar { display: block; height: 6px; margin: 6px 0 5px; border-radius: 6px; background: rgba(127,127,127,.2); overflow: hidden; }
 .hud-conception-bar > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--phase, var(--hud-accent)) 55%, transparent), var(--phase, var(--hud-accent))); }
@@ -5804,6 +5810,11 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: 12px; line-
 .hud-conception-sec + .hud-conception-sec { margin-top: 9px; padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--phase, var(--hud-accent)) 30%, transparent); }
 .hud-conception-head .hud-conception-when { font-style: normal; font-size: .9em; opacity: .7; letter-spacing: 0; white-space: nowrap; }
 .hud-conception .hud-conception-old { margin-top: 4px; font-style: italic; }
+/* ✎ Шанс близости задан вручную (render/intimacy.js, строкаРиска): метка
+   цветом фазы, процент — с пунктиром снизу, как у правленого. */
+.hud-conception .hud-conception-manual { display: inline-flex; align-items: center; gap: 4px; opacity: .9; color: color-mix(in srgb, var(--phase, var(--hud-accent)) 75%, currentColor); }
+.hud-conception .hud-conception-manual > i { font-style: normal; }
+.hud-conception-head.is-manual b { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .hud-conception-title { font-size: .72em; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: 4px; }
 /* «почему N%» (render/intimacy.js, почемуРиск): маленькая кнопка, под ней
    плавно раскрывается разбор по шагам (details.hud-smooth, events.js). Цвет —
@@ -6280,6 +6291,12 @@ html.hud-custom-open body { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) {
   .hud-os-card.hud-edit-mode :is(.hud-row[data-k], .hud-key-block[data-k], .hud-cst[data-cst] > .hud-v-card, .hud-scene-widget [data-scene-k]):hover { outline-style: solid; }
 }
+/* «Риск зачатия» в ✎: процент считает HUD, нажатие открывает своё окно (index.js, открытьПравкуЗачатия). */
+.hud-os-card.hud-edit-mode .hud-conception-head[data-conc-edit] { outline: 1px dashed color-mix(in oklab, var(--hud-accent, #c31f38) 60%, transparent); outline-offset: 3px; border-radius: 4px; cursor: pointer; }
+.hud-os-card.hud-edit-mode .hud-mod[data-conc-edit] { outline: 1px dashed color-mix(in oklab, var(--hud-accent, #c31f38) 60%, transparent); outline-offset: 2px; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-os-card.hud-edit-mode :is(.hud-conception-head, .hud-mod)[data-conc-edit]:hover { outline-style: solid; }
+}
 .hud-edit-box {
   grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; margin: 4px 0 8px; padding: 10px; min-width: 0;
   border: 1px solid color-mix(in oklab, var(--hud-accent, #c31f38) 50%, transparent); border-radius: var(--hud-r-lg, 10px);
@@ -6427,6 +6444,17 @@ html.hud-custom-open body { overflow: hidden; }
   border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .18)); background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 7%, transparent); }
 .hud-be-btn.is-main { color: #1b1410; border-color: transparent; background: var(--SmartThemeQuoteColor, #e0a050); }
 .hud-be-btn:disabled { opacity: .4; cursor: default; }
+/* Окно, которое правит то, что считает сам HUD («Риск зачатия», index.js):
+   акцент темы HUD вместо цвета цитат Таверны. Текст на заливке — тёмный на
+   светлом акценте и белый на тёмном (относительный цвет; без него — тёмный). */
+.hud-be-overlay.is-hud-tone { --be-tone: var(--hud-accent, #de859f); }
+.hud-be-overlay.is-hud-tone .hud-be-plate { color: var(--hud-accent-text, var(--hud-accent, #de859f)); background: color-mix(in srgb, var(--be-tone) 16%, transparent); }
+.hud-be-overlay.is-hud-tone .hud-be-sub > .hud-be-label { color: var(--hud-accent-text, var(--hud-accent, #de859f)); }
+.hud-be-overlay.is-hud-tone :is(.hud-be-pill[aria-checked="true"], .hud-be-btn.is-main) {
+  background: var(--be-tone); color: #1b1410; color: oklch(from var(--be-tone) clamp(0, (0.6 - l) * 1000, 1) 0 0);
+}
+.hud-be-overlay.is-hud-tone .hud-be-input:focus { outline-color: color-mix(in srgb, var(--be-tone) 70%, transparent); }
+.hud-be-overlay.is-hud-tone :is(.hud-be-pill, .hud-be-btn):focus-visible { outline-color: var(--be-tone); }
 .hud-be-overlay.is-pick .hud-be-foot .hud-be-btn:not(:first-child) { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .hud-be-btn:not(:disabled):hover, .hud-be-pill:hover, .hud-be-add:hover, .hud-be-del:hover, .hud-be-pickbtn:hover { filter: brightness(1.15); }

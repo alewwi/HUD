@@ -4,6 +4,23 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.45-species.1 — 2026-12-04
+
+### Changed
+- The branch is updated to the main version 23.90.45: the conception chance can be tuned ("Rarer / As in life / More often" and a percent adjustment), and ✎ sets a chance of your own for one intimacy; the round time wraps on a narrow phone, and after a break the first round starts at the intimacy time (see below). A species from the questionnaire keeps its own chance in the fertile phase, the general setting does not change it; your own chance from ✎ works for species too.
+
+## 23.90.45 — 2026-12-04
+
+### New
+- 🎲 **You can tune the conception chance.** The HUD used to count the chance on its own, from the cycle day, protection and rounds, and there was no way to change it. Now the HUD settings have "Conception chance": "Rarer" halves it, "As in life" keeps it as before, "More often" doubles it. Below it, "Conception chance adjustment" in percent, from 10 to 300, fine-tunes it. The setting is global, in every chat. Under the percentage the card shows "setting: rarer — ×0.5", and "why" names its multiplier.
+- ✎ **Your own chance for one intimacy.** In ✎ mode, tap the percentage in "Conception risk" next to an intimacy and a window opens. Type your own chance or pick 0, 10, 30, 50 or 100%; an empty field brings back the HUD's count. The dice stay the same, only the chance at which they "hit" changes, and you learn the result from the test as usual. If the test is already done, only the number changes; "Change fate" changes the result. Such an intimacy is marked "✎ set by hand" on the card, and "why" shows what the HUD had counted. The "Today" percentage (if intimacy happens today) opens the global setting.
+- Today's intimacy with no test yet is recalculated with the new setting right away. Intimacy from earlier days stays as it was.
+
+### Fixed
+- 📱 **A round on a narrow phone.** The "round 2 · just began" pill did not fit on a phone-width card and pushed the row sideways. Now the round time wraps to a second line.
+- 🔁 **The start of the first round.** After a long break before the scene (the last turn was the day before), or when the scene began in the chat's very first reply, the first round started at the reply time, even though the model wrote when the intimacy began. Now the start comes from the intimacy entry if it is no more than three hours before the reply.
+- In the English interface, multipliers in "why" use a dot (×0.5), and reasons such as infertility or breastfeeding are translated.
+
 ## 23.90.44-species.1 — 2026-12-04
 
 ### Changed
