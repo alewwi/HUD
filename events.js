@@ -16,32 +16,32 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.45-omega.1';
-import { уверены } from './confirm-erase.js?v=23.90.45-omega.1';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.45-omega.1';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.90.45-omega.1';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.45-omega.1';
-import { прикрытьСырой } from './raw-guard.js?v=23.90.45-omega.1';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные } from './render/phone-settings.js?v=23.90.45-omega.1';
-import { кнопкиПузыря } from './render/messenger.js?v=23.90.45-omega.1';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.45-omega.1';
-import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.45-omega.1';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, ЛИЧНЫЕ_КЛЮЧИ, themeSnapshot, parseThemeFile, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.45-omega.1';
-import { settings, defaultSettings, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.45-omega.1';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.45-omega.1';
-import { полныйПорядок } from './tabs-order.js?v=23.90.45-omega.1';
-import { getWorldVotes } from './render/world.js?v=23.90.45-omega.1';
-import { действиеМира } from './render/world-views.js?v=23.90.45-omega.1';
-import { действиеМузыки } from './render/music.js?v=23.90.45-omega.1';
-import { раскрытьПорцию } from './render/long-list.js?v=23.90.45-omega.1';
-import { прогретьИсторию } from './render/carryover.js?v=23.90.45-omega.1';
-import { подключитьПалитру } from './color-picker.js?v=23.90.45-omega.1';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.45-omega.1';
-import { замер } from './utils.js?v=23.90.45-omega.1';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.45-omega.1';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.45-omega.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.45-omega.1';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.45-omega.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.46-omega.1';
+import { уверены } from './confirm-erase.js?v=23.90.46-omega.1';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.46-omega.1';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.90.46-omega.1';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.46-omega.1';
+import { прикрытьСырой } from './raw-guard.js?v=23.90.46-omega.1';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.46-omega.1';
+import { кнопкиПузыря } from './render/messenger.js?v=23.90.46-omega.1';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.46-omega.1';
+import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.46-omega.1';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, ЛИЧНЫЕ_КЛЮЧИ, themeSnapshot, parseThemeFile, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.46-omega.1';
+import { settings, defaultSettings, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.46-omega.1';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.46-omega.1';
+import { полныйПорядок } from './tabs-order.js?v=23.90.46-omega.1';
+import { getWorldVotes } from './render/world.js?v=23.90.46-omega.1';
+import { действиеМира } from './render/world-views.js?v=23.90.46-omega.1';
+import { действиеМузыки } from './render/music.js?v=23.90.46-omega.1';
+import { раскрытьПорцию } from './render/long-list.js?v=23.90.46-omega.1';
+import { прогретьИсторию } from './render/carryover.js?v=23.90.46-omega.1';
+import { подключитьПалитру } from './color-picker.js?v=23.90.46-omega.1';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.46-omega.1';
+import { замер } from './utils.js?v=23.90.46-omega.1';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.46-omega.1';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.46-omega.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.46-omega.1';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.46-omega.1';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -1210,8 +1210,6 @@ export function initGlobalEvents(ctx) {
               baseX: Number(relGraph.dataset.panX || 0),
               baseY: Number(relGraph.dataset.panY || 0),
             };
-            try { stage.setPointerCapture(ev.pointerId); } catch (err) {}
-            stage.classList.add('is-panning');
           });
 
           stage.addEventListener('pointermove', (ev) => {
@@ -1219,6 +1217,14 @@ export function initGlobalEvents(ctx) {
             const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
             const dist = Math.hypot(dx, dy);
             if (dist > drag.moved) drag.moved = dist;
+            // Захват — только когда палец или мышь правда потащили: захват сразу
+            // при нажатии уводил щелчок с линии связи на сцену, и связь не выбиралась.
+            if (!drag.cap) {
+              if (dist <= 4) return;
+              drag.cap = true;
+              try { stage.setPointerCapture(ev.pointerId); } catch (err) {}
+              stage.classList.add('is-panning');
+            }
             setPan(drag.baseX + dx, drag.baseY + dy);
           });
 
@@ -1341,6 +1347,9 @@ export function initGlobalEvents(ctx) {
     document.querySelectorAll('.hud-theme-color-input, .hud-theme-range-input, .hud-theme-select-input').forEach(inp => {
       const k = inp.dataset.key;
       if (!k) return;
+      // «Настройки» телефона со своим видом показывают его, а не общий (render/phone-settings.js).
+      // Свечение, уведомления и набор значков общие — их подтягиваем и там.
+      if (КЛЮЧИ_СВОЕГО_ВИДА.includes(k) && inp.closest('.hud-pset[data-look-own]')) return;
       if (settings[k] === undefined) { if (inp.tagName === 'SELECT' && ключиСброса().includes(k) && defaultSettings[k] === undefined) inp.selectedIndex = 0; return; }
       // Пустой ползунок — «как в теме» (скругление карточки): ставим на data-empty.
       if (inp.type === 'range' && settings[k] === '' && inp.dataset.empty) {
@@ -1361,7 +1370,7 @@ export function initGlobalEvents(ctx) {
           : /Blur$|Radius$|Size$/.test(k) ? v + 'px' : v;
       }
     });
-    document.querySelectorAll('.hud-phone-theme-auto').forEach(c => { c.checked = settings.phoneThemeAuto !== false; });
+    document.querySelectorAll('.hud-phone-theme-auto').forEach(c => { if (!c.closest('.hud-pset[data-look-own]')) c.checked = settings.phoneThemeAuto !== false; });
   }
 
   // Ряд пресетов пересобираем, когда появляется или исчезает своя тема.
@@ -1580,7 +1589,7 @@ export function initGlobalEvents(ctx) {
         }
         
         document.querySelectorAll(`[data-key="${varKey}"]`).forEach(inp => {
-            if (inp !== themeInput) inp.value = themeInput.value;
+            if (inp !== themeInput && !(КЛЮЧИ_СВОЕГО_ВИДА.includes(varKey) && inp.closest('.hud-pset[data-look-own]'))) inp.value = themeInput.value;
         });
     }
   });
@@ -1670,6 +1679,21 @@ export function refreshReactions(корень) {
   корень.querySelectorAll('.hud-msg-bubble').forEach(показатьРеакции);
 }
 
+// Палитра чата игрока раскрывается вниз. У последнего сообщения низ ленты её
+// обрезал — от палитры оставалась пустая полоска над полем ввода, а прокрутить
+// пальцем нельзя: касание мимо палитры её закрывает. Не влезает вниз — вверх,
+// если там место есть; иначе лента сама докручивает, чтобы палитру было видно.
+function уместитьПалитру(палитра, пузырь) {
+  const лента = пузырь.closest('.hud-phone-chat-area');
+  if (!лента || !палитра.classList.contains('has-uc')) return;
+  const л = лента.getBoundingClientRect(), п = пузырь.getBoundingClientRect(), h = палитра.offsetHeight;
+  if (!л.height || !h) return;
+  const лишнее = п.bottom + 6 + h - л.bottom;
+  if (лишнее <= 0) return;
+  if (п.top - 6 - h >= л.top) { палитра.classList.add('is-up'); return; }
+  лента.scrollTop += лишнее + 8;
+}
+
 function открытьПалитру(пузырь) {
   document.querySelectorAll('.hud-reaction-palette').forEach(п => п.remove());
   // Сообщение с открытой палитрой — над соседями: палитра раскрывается и вниз (чат игрока).
@@ -1684,6 +1708,7 @@ function открытьПалитру(пузырь) {
   if (действия) { палитра.classList.add('has-uc'); палитра.insertAdjacentHTML('beforeend', действия); }
   пузырь.appendChild(палитра);
   пузырь.closest('.hud-msg-wrapper')?.classList.add('has-palette');
+  уместитьПалитру(палитра, пузырь);
   // Закрываем по первому же нажатию мимо палитры.
   const закрыть = (e) => {
     if (палитра.contains(e.target)) return;
@@ -2451,7 +2476,10 @@ function ужатьСпискиСразу(карточки = null, област�
     // Краешек — доля её высоты: ровные 34px показывали маленькую пилюлю
     // инвентаря почти целиком, и казалось, что видно четыре.
     const ряды = п.сетка ? верхиРядов(п.дети) : null;
-    const четвёртая = (п.сетка ? п.дети.find(x => Math.round(x.offsetTop) >= ряды[3]) : п.дети[3]).getBoundingClientRect();
+    const узелЧетвёртой = п.сетка ? п.дети.find(x => Math.round(x.offsetTop) >= ряды[3]) : п.дети[3];
+    // Сетка к замеру сложилась в три ряда (ширина поменялась) — сворачивать нечего.
+    if (!узелЧетвёртой) { п.пропуск = true; continue; }
+    const четвёртая = узелЧетвёртой.getBoundingClientRect();
     п.краешек = Math.round(Math.min(28, Math.max(10, четвёртая.height * 0.4)));
     п.высота = Math.ceil(четвёртая.top - верх + п.краешек);
     // Окно вкладки — 300px, а три карточки ран выходили на 800: низ списка стоял
@@ -2465,6 +2493,9 @@ function ужатьСпискиСразу(карточки = null, област�
   }
   // 4. Записи: потолки.
   // Затухание внизу — на высоту краешка, чтобы третья карточка не бледнела.
+  // Как у короткого списка выше: снять и кнопку «Ещё N из M», иначе она висела бы мёртвой.
+  for (const п of мерить.filter(п => п.пропуск)) { п.с.classList.remove('is-capped', 'is-capped-x', 'is-end', 'is-x2', 'is-fit', 'is-cap-more', 'is-cap-open'); п.с.style.maxHeight = ''; убратьКнопкуСписка(п.с); }
+  мерить.splice(0, мерить.length, ...мерить.filter(п => !п.пропуск));
   for (const п of мерить) { п.с.style.maxHeight = п.высота + 'px'; п.с.style.setProperty('--cap-fade', п.краешек + 'px'); п.с.dataset.cap = п.ключ; п.с.dataset.capH = п.высота + 'px'; }
   // 5. Чтения, потом записи: долистан ли список до конца.
   const концы = мерить.map(п => п.с.scrollHeight - п.с.clientHeight < 4);

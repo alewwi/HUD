@@ -1559,20 +1559,40 @@
 @media (min-width: 601px) { @container hud (max-width: 470px) { .hud-fam-ask { grid-template-columns: minmax(0, 1fr); } .hud-fam-ask > .btns > button { flex: 1; } } }
 /* cq ↑ */
 
-.hud-fam-svg { display: block; margin: 0 auto; max-width: none; font-family: inherit; }
-.hud-fam-link { fill: none; stroke: rgba(196,181,253,.6); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.hud-fam-link.is-siblings { stroke-dasharray: 5 4; }
+.hud-fam-svg { display: block; margin: 0 auto; max-width: none; font-family: inherit; --fc: #79a6ff; }
+/* У каждой семьи свой цвет (data-fb ставит family-tree.js, шесть по кругу):
+   подложка, название, линии родства, рамки и ободки карточек. Браки — розовым. */
+.hud-fam-svg [data-fb="0"] { --fc: #79a6ff; }
+.hud-fam-svg [data-fb="1"] { --fc: #45d4b4; }
+.hud-fam-svg [data-fb="2"] { --fc: #c08cff; }
+.hud-fam-svg [data-fb="3"] { --fc: #ff9a6b; }
+.hud-fam-svg [data-fb="4"] { --fc: #a6d86e; }
+.hud-fam-svg [data-fb="5"] { --fc: #e58bd6; }
+.hud-fam-link { fill: none; stroke: color-mix(in srgb, var(--fc) 78%, transparent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hud-fam-link.is-siblings { stroke-dasharray: 5 4; stroke: color-mix(in srgb, var(--fc) 64%, transparent); }
+/* Подложка семьи: каждая ветка — своим островком своего оттенка. */
+.hud-fam-branch-bg { fill: color-mix(in srgb, var(--fc) 6%, transparent); stroke: color-mix(in srgb, var(--fc) 30%, transparent); stroke-width: 1; pointer-events: none; }
+.hud-fam-svg .hud-fam-branch[data-fb] { color: color-mix(in srgb, var(--fc) 72%, #fff); }
+/* Приёмное родство (foster, adopted, опекун): штрих-точка — не кровь, но семья. */
+.hud-fam-link.is-foster { stroke-dasharray: 8 4 1.5 4; }
 .hud-fam-spouse { stroke: #ff8fb1; stroke-width: 2.2; }
 .hud-fam-spouse.is-ex { stroke: rgba(255,143,177,.5); stroke-dasharray: 4 4; }
 .hud-fam-spouse-mark { fill: #ff8fb1; font-size: 11px; }
 .hud-fam-cousin { fill: none; stroke: rgba(138,180,255,.55); stroke-width: 1.4; stroke-dasharray: 2 4; }
-.hud-fam-card { fill: rgba(12,14,24,.72); stroke: rgba(255,255,255,.14); stroke-width: 1; }
-.hud-fam-node.is-user .hud-fam-card { stroke: var(--hud-accent, #de859f); stroke-width: 2; }
-.hud-fam-node.is-primary .hud-fam-card { stroke: rgba(140,90,210,.85); stroke-width: 1.6; }
+/* Карточка: тёмная, с тонкой рамкой; вы — белой, герой — золотой, как в графе связей. */
+.hud-fam-card { fill: rgba(16,18,30,.94); stroke: color-mix(in srgb, var(--fc) 32%, transparent); stroke-width: 1; transition: stroke .18s ease, fill .18s ease; }
+.hud-fam-node.is-user .hud-fam-card { stroke: rgba(255,255,255,.9); stroke-width: 1.8; }
+.hud-fam-node.is-primary .hud-fam-card { stroke: #f2c46b; stroke-width: 1.8; }
 .hud-fam-node.is-unknown .hud-fam-card { fill: rgba(255,255,255,.03); stroke-dasharray: 5 4; }
+.hud-fam-ava-bg { stroke: color-mix(in srgb, var(--fc) 70%, transparent); stroke-width: 1.6; }
+.hud-fam-node.is-user .hud-fam-ava-bg { stroke: #fff; stroke-width: 2; }
+.hud-fam-node.is-primary .hud-fam-ava-bg { stroke: #f2c46b; stroke-width: 2; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-fam-node:hover .hud-fam-card { fill: rgba(26,30,48,.96); stroke: color-mix(in srgb, var(--fc) 80%, transparent); }
+}
 .hud-fam-initials { fill: #fff; font-size: 12px; font-weight: 800; pointer-events: none; }
-.hud-fam-name { fill: #f5f1ff; font-size: 11.5px; font-weight: 700; pointer-events: none; }
-.hud-fam-role { fill: rgba(226,232,240,.6); font-size: 9.5px; pointer-events: none; }
+.hud-fam-name { fill: #f5f1ff; font-size: 12.5px; font-weight: 700; pointer-events: none; }
+.hud-fam-role { fill: rgba(226,232,240,.6); font-size: 10px; pointer-events: none; }
 .hud-fam-branch { color: var(--hud-accent-text, var(--hud-accent, #d8b4fe)); fill: currentColor; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; dominant-baseline: hanging; pointer-events: none; }
 .hud-fam-node.is-unknown .hud-fam-name { fill: rgba(226,232,240,.55); font-style: italic; }
 
@@ -1694,7 +1714,7 @@
 .hud-ask-input { width: 100%; box-sizing: border-box; min-height: 4.5em; }
 
 /* Подписи родства в дереве: на ветке к ребёнку и над парой. */
-.hud-fam-kin rect { fill: rgba(20,22,34,.94); stroke: rgba(196,181,253,.5); stroke-width: 1; }
+.hud-fam-kin rect { fill: rgba(16,20,36,.97); stroke: rgba(121,166,255,.55); stroke-width: 1; }
 .hud-fam-kin text { fill: #ece6ff; font-size: 9.5px; font-weight: 600; font-family: inherit; pointer-events: none; }
 
 /* Спутники: шапка переносится. Раньше длинное настроение забирало всю ширину,
@@ -2158,8 +2178,10 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: 12px; line-
 /* --- Готовность к оргазму: шкала с отметками и светящимся концом ------- */
 .hud-org-head b {
   font-size: 22px; line-height: 1;
-  background: linear-gradient(90deg, #fff, color-mix(in srgb, var(--nsfw) 60%, #fff));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  /* Сплошной цвет, не градиент по буквам: тень Таверны (* { text-shadow })
+     просвечивала сквозь прозрачные буквы, и число выходило серым и мутным. */
+  color: color-mix(in srgb, var(--nsfw) 10%, #fff);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--nsfw) 45%, transparent), 0 1px 2px rgba(0,0,0,.45);
 }
 .hud-org.is-edge .hud-org-head em { color: color-mix(in srgb, var(--nsfw) 50%, #fff); font-weight: 600; }
 .hud-org-meter {
@@ -6388,6 +6410,8 @@ html.hud-custom-open body { overflow: hidden; }
 .hud-be-check { display: flex; align-items: center; gap: 6px; font-size: 13px; }
 .hud-be-add, .hud-be-del, .hud-be-pickbtn { all: unset; cursor: pointer; box-sizing: border-box; font-size: 12.5px; border-radius: 8px; }
 .hud-be-add { align-self: flex-start; padding: 5px 12px; border: 1px dashed var(--SmartThemeBorderColor, rgba(255, 255, 255, .25)); }
+/* «+ Настоящее имя», «+ Заметка» — поля, которых у пункта ещё нет. */
+.hud-be-addrow { display: flex; flex-wrap: wrap; gap: 6px; }
 .hud-be-del { width: 30px; height: 30px; text-align: center; line-height: 30px; font-size: 16px; background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 8%, transparent); }
 .hud-be-foot > .hud-be-del { margin-inline-end: auto; }
 .hud-be-sub:has(> .hud-be-del), .hud-be-field:has(> .hud-be-del) { position: relative; }
@@ -7449,7 +7473,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
   background: linear-gradient(100deg, color-mix(in srgb, #d6a8c0 17%, transparent), color-mix(in srgb, #d6a8c0 5%, transparent)); border: 1px solid color-mix(in srgb, #d6a8c0 30%, transparent); }
 .hud-trust-scar::after { content: ''; position: absolute; left: 8px; right: 26px; bottom: 2px; height: 3px; opacity: .7;
   background: repeating-linear-gradient(100deg, transparent 0 4px, #d6a8c0 4px 5px, transparent 5px 9px); }
-.hud-trust-scar > button { all: unset; cursor: pointer; flex: none; width: 17px; height: 17px; line-height: 17px; text-align: center; border-radius: 50%; opacity: .7; }
+.hud-trust-scar > .hud-scar-acts > button:not(.hud-scar-forgive) { all: unset; cursor: pointer; flex: none; width: 17px; height: 17px; line-height: 17px; text-align: center; border-radius: 50%; opacity: .7; }
 .hud-state-plaque.is-neglect { flex-wrap: wrap; border-color: color-mix(in srgb, #c9a35a 45%, transparent); background: linear-gradient(120deg, color-mix(in srgb, #c9a35a 16%, transparent), color-mix(in srgb, #c9a35a 4%, transparent)); }
 .hud-state-plaque.is-neglect > i svg { width: 22px; height: 22px; fill: none; stroke: #c9a35a; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .hud-state-plaque.is-neglect .hud-neglect-days { flex-direction: row; flex-wrap: wrap; gap: 4px 6px; margin-top: 3px; }
@@ -8026,6 +8050,8 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
 .hud-erase-list small { display: block; margin-top: 2px; opacity: .65; font-size: .85em; }
 .hud-erase-box .hud-erase-all { display: inline-block; width: auto; margin: 0 0 10px; padding: 3px 10px; font-size: .9em; }
 .hud-erase-box > p.is-warn { color: #e0566b; opacity: 1; margin-bottom: 0; }
+/* Не удаление (🕊 «Простить»): итог — спокойная сноска, а не красное предупреждение. */
+.hud-erase-box > p.is-note { margin-bottom: 0; font-size: .92em; opacity: .7; }
 .hud-erase-box > p.is-lead { opacity: 1; margin-bottom: 6px; }
 
 /* =========================================================================

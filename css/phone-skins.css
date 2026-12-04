@@ -358,7 +358,8 @@
   background-color: var(--hud-phone-solid, #0b0c12); background-image: var(--hud-phone-bg);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent), inset 0 0 26px rgba(150,180,255,calc(var(--hud-phone-screen-glow, .35) * .5));
 }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pprev { background-color: color-mix(in srgb, var(--hud-phone-accent, #de859f) 6%, #fff); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pprev:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pprev { background-color: color-mix(in srgb, var(--hud-phone-accent, #de859f) 6%, #fff); }
 .hud-pprev-status { display: flex; justify-content: space-between; align-items: center; padding: 0 2px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.85); }
 .hud-pprev-none { font-size: 11px; opacity: .55; }
 
@@ -438,6 +439,18 @@
 .hud-pset-master { padding: 10px 12px 9px; border-radius: 14px; background: color-mix(in srgb, currentColor 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 6%, transparent); }
 .hud-pset-master > .hud-pset-row { padding: 0; font-size: 13px; font-weight: 650; }
 .hud-pset-master > p { margin: 5px 0 0; font-size: 10.5px; line-height: 1.4; opacity: .62; }
+/* «Для этого телефона / Для всех» (render/phone-settings.js, переключательВида):
+   две половинки и бегунок, который переезжает под выбранную. */
+.hud-pset-scope { margin-top: 8px; }
+.hud-pset-seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 12px; background: color-mix(in srgb, currentColor 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 7%, transparent); }
+.hud-pset-seg > button { position: relative; z-index: 1; min-height: 30px; padding: 5px 6px; color: inherit; font: inherit; font-size: 11.5px; font-weight: 600; line-height: 1.2; text-align: center; border: 0; border-radius: 9px; background: none; opacity: .62; cursor: pointer; transition: opacity .15s ease; -webkit-tap-highlight-color: transparent; }
+.hud-pset-seg > button[aria-checked="true"] { opacity: 1; }
+.hud-pset-seg > button:focus-visible { outline: 2px solid var(--hud-phone-accent, currentColor); outline-offset: -2px; }
+.hud-pset-seg-thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 9px; background: color-mix(in srgb, var(--hud-phone-accent, currentColor) 30%, transparent); box-shadow: 0 1px 3px rgba(0, 0, 0, .25), inset 0 0 0 1px color-mix(in srgb, var(--hud-phone-accent, currentColor) 45%, transparent); transition: translate .22s cubic-bezier(0.2, 0, 0, 1); pointer-events: none; }
+.hud-pset-scope:not(.is-own) .hud-pset-seg-thumb { translate: 100% 0; }
+.hud-pset-scope > p { margin: 5px 2px 0; font-size: 10.5px; line-height: 1.4; opacity: .62; }
+@media (hover: hover) and (pointer: fine) { .hud-pset-seg > button:hover { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .hud-pset-seg-thumb { transition: none; } }
 .hud-pset-list { display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: color-mix(in srgb, currentColor 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 6%, transparent); }
 .hud-pset-list > .hud-pset-group { padding: 0; border-radius: 0; background: none; }
 .hud-pset-list > .hud-pset-group + .hud-pset-group > .hud-pset-sum { box-shadow: inset 44px 1px 0 -0px transparent, 0 -1px 0 0 color-mix(in srgb, currentColor 8%, transparent); }

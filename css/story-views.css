@@ -477,7 +477,7 @@
 .hud-bt-fight .top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
 .hud-bt-fight .top :is(.round, .turn) { display: grid; min-width: 0; }
 .hud-bt-fight .top small { font: 800 .58em system-ui; letter-spacing: .22em; text-transform: uppercase; opacity: .65; }
-.hud-bt-fight .top .round b { font: 900 1.28em/1 Impact, 'Oswald', 'Arial Black', sans-serif; letter-spacing: .06em; text-transform: uppercase; background: linear-gradient(180deg, #fff6c8, #ffd05a 40%, #ff7a1a 70%, #c4241a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hud-bt-fight .top .round b { font: 900 1.28em/1 Impact, 'Oswald', 'Arial Black', sans-serif; letter-spacing: .06em; text-transform: uppercase; background: linear-gradient(180deg, #fff6c8, #ffd05a 40%, #ff7a1a 70%, #c4241a); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
 :root.hud-scheme-light .hud-bt-fight .top .round b { background: linear-gradient(180deg, #ff7a1a, #c4241a 60%, #6a0a0a); -webkit-background-clip: text; background-clip: text; }
 .hud-bt-fight .timer { padding: 2px 8px; font: 900 1.2em/1 Impact, 'Arial Black', sans-serif; color: #fff; background: linear-gradient(180deg, #3a2a2a, #1a1010); border: 2px solid #ffd05a; border-radius: 4px; box-shadow: 0 0 10px rgba(255, 200, 80, .4); }
 .hud-bt-fight .top b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
@@ -485,7 +485,7 @@
 :root.hud-scheme-light .hud-bt-fight .top .turn b { color: #b8401a; }
 .hud-bt-fight .arena { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
 .hud-bt-fight .vs { display: flex; font: 900 1.8em/1 Impact, 'Arial Black', sans-serif; letter-spacing: -.04em; animation: hud-bt-vs 1.6s ease-in-out infinite; }
-.hud-bt-fight .vs span { background: linear-gradient(180deg, #fff, #ffd05a 45%, #ff4a1a); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px #6a0a0a; }
+.hud-bt-fight .vs span { background: linear-gradient(180deg, #fff, #ffd05a 45%, #ff4a1a); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px #6a0a0a; text-shadow: none; }
 .hud-bt-fight .vs span + span { transform: translateY(6px); }
 @keyframes hud-bt-vs { 0%, 100% { transform: scale(1) rotate(-8deg); } 50% { transform: scale(1.14) rotate(-8deg); } }
 .hud-bt-fight .side { display: grid; gap: 6px; min-width: 0; }

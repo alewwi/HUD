@@ -10,16 +10,16 @@
 // голосового, переключили на обычное и обратно — она на месте. В строку
 // уходит только то, что относится к выбранному виду.
 
-import { т } from './i18n.js?v=23.90.45-omega.1';
+import { т } from './i18n.js?v=23.90.46-omega.1';
 import {
   формаЗначения, подписьКлюча, разобратьМетки, собратьМетки, разобратьСписок, собратьСписок, разобратьЧасти, собратьЧасти,
   разобратьДоверие, собратьДоверие, разобратьСообщениеПравки, собратьСообщение, ВИДЫ_СООБЩЕНИЯ, СТАТУСЫ_СООБЩЕНИЯ, пусто,
-} from './block-edit.js?v=23.90.45-omega.1';
-import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.90.45-omega.1';
-import { перевестиМетку } from './utils.js?v=23.90.45-omega.1';
-import { магияВМире } from './era.js?v=23.90.45-omega.1';
-import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.90.45-omega.1';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.90.45-omega.1';
+} from './block-edit.js?v=23.90.46-omega.1';
+import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.90.46-omega.1';
+import { перевестиМетку } from './utils.js?v=23.90.46-omega.1';
+import { магияВМире } from './era.js?v=23.90.46-omega.1';
+import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.90.46-omega.1';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.90.46-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const эл = (тег, класс = '', текст = '') => {
@@ -384,17 +384,41 @@ function частьСообщения(значение, путь) {
   return { узел, взять: () => ряды.map(ч => ч.взять()).filter(s => !/^\s*(?:[^:]*:)?\s*$/.test(s)) };
 }
 
+// Поля, которых у пункта может не быть, но они бывают: окно показывает только
+// записанное моделью, и «Настоящее имя» у контакта «Папа» было не вписать.
+const ДОП_ПОЛЯ = { 'phn.ct': ['n', 'rn', 'nte'] };
+const допПоля = (путь) => ДОП_ПОЛЯ[путь.filter(x => typeof x === 'string').slice(-2).join('.')] || [];
+
 function частьОбъект(значение, путь) {
   const узел = эл('div', 'hud-be-group is-object');
-  const части = Object.entries(значение || {}).map(([к, v]) => {
+  const строка = (к, v) => {
     const ч = часть([...путь, к], v);
     const р = эл('div', 'hud-be-sub');
     const имя = подписьКлюча([...путь, к]);
     р.append(эл('span', 'hud-be-label', т(имя)), корзина(имя, () => р.remove(), [...путь, к]), ч.узел);
-    узел.append(р);
     return [к, ч, р];
-  });
-  return { узел, взять: () => Object.fromEntries(части.filter(([, , р]) => р.parentNode === узел).map(([к, ч]) => [к, ч.взять()])) };
+  };
+  const части = Object.entries(значение || {}).map(([к, v]) => { const с = строка(к, v); узел.append(с[2]); return с; });
+  const добавленные = new Set();
+  const нет = допПоля(путь).filter(к => !Object.prototype.hasOwnProperty.call(значение || {}, к));
+  if (нет.length) {
+    const ряд = эл('div', 'hud-be-addrow');
+    for (const к of нет) {
+      const б = кнопка('', 'hud-be-add', () => {
+        const с = строка(к, '');
+        части.push(с); добавленные.add(к);
+        узел.insertBefore(с[2], ряд);
+        б.remove();
+        if (!ряд.children.length) ряд.remove();
+        с[2].querySelector('input, textarea')?.focus();
+      });
+      б.textContent = '+ ' + т(подписьКлюча([...путь, к]));
+      ряд.append(б);
+    }
+    узел.append(ряд);
+  }
+  // Добавленное и оставленное пустым не записывается.
+  return { узел, взять: () => Object.fromEntries(части.filter(([к, ч, р]) => р.parentNode === узел).map(([к, ч]) => [к, ч.взять()]).filter(([к, v]) => !(добавленные.has(к) && (v === null || v === 'empty' || (typeof v === 'string' && !v.trim()))))) };
 }
 
 /* --- Секрет ------------------------------------------------------------------- */

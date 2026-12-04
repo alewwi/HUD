@@ -17,9 +17,9 @@
 // в кодах (hud-snapshot.js, HUDвКодах).
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { namesLikelySame } from './names.js?v=23.90.45-omega.1';
-import { блокКакБыл } from './hud-block.js?v=23.90.45-omega.1';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.45-omega.1';
+import { namesLikelySame } from './names.js?v=23.90.46-omega.1';
+import { блокКакБыл } from './hud-block.js?v=23.90.46-omega.1';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.46-omega.1';
 
 export const NC = /^\s*(?:nc|n\/c|no change|unchanged)\s*\.?\s*$/i;
 export const ПОЛЯ_NC = ['Ap', 'C', 'Kn', 'Ft', 'NG', 'SxL'];
@@ -157,6 +157,15 @@ function развернутьЧастиЗаписей(s, прошлые) {
   });
   return было ? { значение: итог.map(x => x.trim()).filter(Boolean).join(' | ') } : null;
 }
+// «Чтобы зажило» (TrH): «<имя>: healed» — разовая отметка «рана закрыта»
+// (turn-notes.js, сверитьПрощенияОтвета). «nc» её не переносит: иначе старое
+// «healed» стояло бы в каждом следующем ходу и закрыло бы новую рану той же пары.
+const ЗАЖИЛО_TRH = /^\s*[^:：]{1,40}[:：]\s*(?:healed|forgiven|зажило|прощено|прощ[её]н|прощена)[\s.!…,;—-]*$/i;
+function безЗажившего(узел, поле) {
+  if (поле !== 'TrH' || typeof узел[поле] !== 'string') return;
+  const н = узел[поле].split(/[;\n]/).filter(ч => ч.trim() && !ЗАЖИЛО_TRH.test(ч)).map(ч => ч.trim()).join('; ');
+  if (н) узел[поле] = н; else delete узел[поле];
+}
 // В пункте есть «nc» — целым значением, частью через «|» или «метка: nc».
 const естьNC = (о) => { const t = JSON.stringify(о); return ЕСТЬ_NC_ВНУТРИ.test(t) || /\|\s*(?:nc|n\/c|no change|unchanged)\s*\.?\s*(?:\||")|"\s*(?:nc|n\/c|no change|unchanged)\s*\.?\s*\|/i.test(t) || ОСТАЛАСЬ_ЧАСТЬ_NC.test(t); };
 function развернутьУзел(узел, прошлые, { постоянные = null, мимо = null, части = true, люди = false } = {}) {
@@ -169,6 +178,7 @@ function развернутьУзел(узел, прошлые, { постоян
       if (старое === undefined && прошёлКороткие && !частиУбирать) { нужноГлубже = true; continue; }
       // Прежнего нет — пусто, а не «nc» на карточке.
       if (старое === undefined) delete узел[поле]; else узел[поле] = копия(старое);
+      безЗажившего(узел, поле);
       было = true;
     } else if (typeof v === 'string' && v.includes('|') && ЕСТЬ_ТРУБА_NC.test(v)) {
       const н = развернутьТрубы(v, прошлые.map(з => (объект(з) ? з[поле] : undefined)));
@@ -179,7 +189,7 @@ function развернутьУзел(узел, прошлые, { постоян
       if (!люди) частиУбирать = true;
       let р;
       try { р = развернутьЧастиЗаписей(v, прошлые.map(з => (объект(з) ? з[поле] : undefined))); } finally { частиУбирать = былоУбирать; }
-      if (р) { if (р.значение.trim()) узел[поле] = р.значение; else delete узел[поле]; было = true; }
+      if (р) { if (р.значение.trim()) узел[поле] = р.значение; else delete узел[поле]; безЗажившего(узел, поле); было = true; }
     } else if (Array.isArray(v) && v.every(x => typeof x === 'string') && v.some(x => x.includes('|') && ЕСТЬ_ТРУБА_NC.test(x))) {
       // Список строк с частями «|»: ружья, обещания, переписка.
       const старые = прошлые.map(з => (объект(з) && Array.isArray(з[поле]) ? з[поле] : null)).filter(Boolean);

@@ -21,14 +21,14 @@
 // «После» в следующие ходы — пока nsfwPrompt не «никогда», как нейтральная
 // история близости в prompt.js.
 
-import { ручнойПол } from './manual-gender.js?v=23.90.45-omega.1';
-import { settings } from './settings.js?v=23.90.45-omega.1';
-import { полеВкл } from './deep-fields.js?v=23.90.45-omega.1';
-import { flattenFieldValue } from './utils.js?v=23.90.45-omega.1';
-import { namesLikelySame } from './names.js?v=23.90.45-omega.1';
-import { старина } from './era.js?v=23.90.45-omega.1';
-import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.45-omega.1';
-import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.45-omega.1';
+import { ручнойПол } from './manual-gender.js?v=23.90.46-omega.1';
+import { settings } from './settings.js?v=23.90.46-omega.1';
+import { полеВкл } from './deep-fields.js?v=23.90.46-omega.1';
+import { flattenFieldValue } from './utils.js?v=23.90.46-omega.1';
+import { namesLikelySame } from './names.js?v=23.90.46-omega.1';
+import { старина } from './era.js?v=23.90.46-omega.1';
+import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.46-omega.1';
+import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.46-omega.1';
 
 const стр = (v) => String(flattenFieldValue(v) ?? '').trim();
 const ЗАГЛУШКА = /^(?:[\d\s.,:;%\/—–-]|empty|none|null|нет|пусто|n\/a)*$/iu;
@@ -699,6 +699,7 @@ export function партнёрБлизости(ч, люди) {
       return те.length === 1 && !своё ? те[0] : null;
     })();
 }
+
 export function парыРазмера(люди, { запомнено = () => null, проза = '' } = {}) {
   // Младше 18 по возрасту — никаких примет, как у первого раза.
   const в2 = (люди || []).filter(ч => ч && ч.з && фазаБлизости(ч.з) === 2).map(ч => ({ ...ч, т: null }));
