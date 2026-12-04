@@ -14,8 +14,8 @@
 // показывает её значком, а игрок получает одно сообщение — проверить регулярки.
 // Работает только с потоковым выводом: без него сырого текста нет.
 
-import { settings } from './settings.js?v=23.90.46-species.1';
-import { hudБлоки, hudCloseRe, естьHudБлок } from './hud-block.js?v=23.90.46-species.1';
+import { settings } from './settings.js?v=23.90.47-species.1';
+import { hudБлоки, hudCloseRe, естьHudБлок } from './hud-block.js?v=23.90.47-species.1';
 
 export const МЕТКА = 'hud_from_stream';
 let поток = '';

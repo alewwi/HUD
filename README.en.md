@@ -676,13 +676,15 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.46-species.1**:
+Test branch `species` — **23.90.47-species.1**:
 
 - 🧬 "Species biology" in the settings works like the other options: a short line, "More" and a picture of the species card.
 
 - 🧬 Species biology: a species questionnaire with its own cycle, conception and ways of carrying (live birth, egg laying, incubation); the HUD keeps the calendar itself and draws it in the card instead of the human cycle and pregnancy. Every field of the questionnaire has a "?" with an explanation. How to install — see "Test branch: species biology".
 
-The main version is **23.90.46**:
+The main version is **23.90.47**:
+
+- 🤝 A trust number set in ✎ no longer turns into −6: the edit is your choice, the pace and "Cold start" no longer cut it. 👪 Relatives from "Relationships" no longer start at "Cold". 📦 "Full" no longer turns on "Cold start".
 
 - 🕊 A trust scar can be forgiven: the wound closes, the model stops carrying it, the history stays. 🕸 The relations graph in seven colours, one line per pair; every family in the tree has its own colour, foster and adopted ties are dashed. 📱 Each phone in a group chat can have its own look, and the Gallery takes your own photo. Trust stages no longer cut old acquaintances.
 
