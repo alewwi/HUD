@@ -295,23 +295,42 @@
 
 /* --- Светлая схема: светлые виджеты, как у телефона в светлом режиме ---------------
    Небо погоды и цвет трека остаются: они цветные и в светлом режиме. */
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-widget.hud-pw { color: #2a2230; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw:not(.hud-pw-weather):not(.hud-pw-music) > .hud-pw-in { background: linear-gradient(160deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .7)); border-color: rgba(60, 30, 70, .08); box-shadow: 0 4px 14px rgba(70, 40, 80, .14); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-widget.hud-pw-weather, :root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-widget.hud-pw-music { color: #fff; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-weather .hud-pw-in { border-color: rgba(255, 255, 255, .2); box-shadow: 0 4px 14px rgba(30, 60, 120, .22); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-music .hud-pw-in { border-color: rgba(255, 255, 255, .16); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-health .hud-pw-in { background: linear-gradient(160deg, #fff, #fff1f3); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-health .hud-pw-head { color: #e0244a; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-hl.is-steps b { color: #e0244a; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-hl.is-sleep b { color: #3d6fd8; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-hl.is-pulse b { color: #d9483b; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-note .hud-pw-in { background: linear-gradient(180deg, #fffaf0, #fff4d6); border-color: rgba(200, 150, 0, .18); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-head.is-note { color: #b77900; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-note-more { border-top-color: rgba(180, 130, 0, .2); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-note-more li::before { background: #d99a00; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-cal small { color: #e0362c; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-badge { box-shadow: 0 0 0 2px #fff; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-photo .hud-pw-ph { color: #2a2230; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-widget.hud-pw:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-phone-widget.hud-pw { color: #2a2230; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw:not(.hud-pw-weather):not(.hud-pw-music) > .hud-pw-in:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw:not(.hud-pw-weather):not(.hud-pw-music) > .hud-pw-in { background: linear-gradient(160deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .7)); border-color: rgba(60, 30, 70, .08); box-shadow: 0 4px 14px rgba(70, 40, 80, .14); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-widget.hud-pw-weather:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-widget.hud-pw-music:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-phone-widget.hud-pw-weather,
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-phone-widget.hud-pw-music { color: #fff; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-weather .hud-pw-in:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-weather .hud-pw-in { border-color: rgba(255, 255, 255, .2); box-shadow: 0 4px 14px rgba(30, 60, 120, .22); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-music .hud-pw-in:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-music .hud-pw-in { border-color: rgba(255, 255, 255, .16); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-health .hud-pw-in:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-health .hud-pw-in { background: linear-gradient(160deg, #fff, #fff1f3); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-health .hud-pw-head:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-health .hud-pw-head { color: #e0244a; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-hl.is-steps b:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-hl.is-steps b { color: #e0244a; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-hl.is-sleep b:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-hl.is-sleep b { color: #3d6fd8; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-hl.is-pulse b:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-hl.is-pulse b { color: #d9483b; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-note .hud-pw-in:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-note .hud-pw-in { background: linear-gradient(180deg, #fffaf0, #fff4d6); border-color: rgba(200, 150, 0, .18); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-head.is-note:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-head.is-note { color: #b77900; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-note-more:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-note-more { border-top-color: rgba(180, 130, 0, .2); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-note-more li:where(:not([data-hud-phone-tone] *))::before,
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-note-more li::before { background: #d99a00; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-cal small:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-cal small { color: #e0362c; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-badge:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-badge { box-shadow: 0 0 0 2px #fff; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-photo .hud-pw-ph:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-photo .hud-pw-ph { color: #2a2230; }
 
 /* --- Страницы главного экрана (render/phone-home-edit.js, страницы) --------------- */
 /* Отступ внутри страницы: кнопки правки («−», размер) торчат за край плитки на 6px —

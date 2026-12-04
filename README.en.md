@@ -676,13 +676,15 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.45-species.1**:
+Test branch `species` — **23.90.46-species.1**:
 
 - 🧬 "Species biology" in the settings works like the other options: a short line, "More" and a picture of the species card.
 
 - 🧬 Species biology: a species questionnaire with its own cycle, conception and ways of carrying (live birth, egg laying, incubation); the HUD keeps the calendar itself and draws it in the card instead of the human cycle and pregnancy. Every field of the questionnaire has a "?" with an explanation. How to install — see "Test branch: species biology".
 
-The main version is **23.90.45**:
+The main version is **23.90.46**:
+
+- 🕊 A trust scar can be forgiven: the wound closes, the model stops carrying it, the history stays. 🕸 The relations graph in seven colours, one line per pair; every family in the tree has its own colour, foster and adopted ties are dashed. 📱 Each phone in a group chat can have its own look, and the Gallery takes your own photo. Trust stages no longer cut old acquaintances.
 
 - 🎲 You can tune the conception chance: "Rarer / As in life / More often" and a percent adjustment in the HUD settings, and in ✎ your own chance for one intimacy (same dice, the result comes from the test). On a narrow phone the round time wraps to a second line; after a break the first round starts at the intimacy time, not the reply time.
 

@@ -14,28 +14,28 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.45-species.1';
-import { проставитьДень } from './msg-feed.js?v=23.90.45-species.1';
-import { normalizeJSONData } from '../schema.js?v=23.90.45-species.1';
-import { settings } from '../settings.js?v=23.90.45-species.1';
-import { статусРужья } from '../codes.js?v=23.90.45-species.1';
-import { extractHudBlock } from '../hud-block.js?v=23.90.45-species.1';
-import { развернутьHUD } from '../offload.js?v=23.90.45-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.45-species.1';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.45-species.1';
-import { readParsed, writeParsed } from '../store.js?v=23.90.45-species.1';
-import { разобратьПричину, сверитьСдвиг, заживлениеВкл, разобратьЗаживление } from '../turn-notes.js?v=23.90.45-species.1';
-import { ключСлуха } from './rumor-times.js?v=23.90.45-species.1';
-import { применитьСтупени, ступениВкл, дополнитьШаги } from './trust-stages.js?v=23.90.45-species.1';
-import { getSafeUserName, имяБезПриставки } from '../utils.js?v=23.90.45-species.1';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.45-species.1';
-import { сPhoneST } from '../phone-st-link.js?v=23.90.45-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.45-species.1';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.45-species.1';
-import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.45-species.1';
-import { подписьПеревода } from './msg-parts.js?v=23.90.45-species.1';
-import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.45-species.1';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.45-species.1';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.46-species.1';
+import { проставитьДень } from './msg-feed.js?v=23.90.46-species.1';
+import { normalizeJSONData } from '../schema.js?v=23.90.46-species.1';
+import { settings } from '../settings.js?v=23.90.46-species.1';
+import { статусРужья } from '../codes.js?v=23.90.46-species.1';
+import { extractHudBlock } from '../hud-block.js?v=23.90.46-species.1';
+import { развернутьHUD } from '../offload.js?v=23.90.46-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.46-species.1';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.46-species.1';
+import { readParsed, writeParsed } from '../store.js?v=23.90.46-species.1';
+import { разобратьПричину, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.90.46-species.1';
+import { ключСлуха } from './rumor-times.js?v=23.90.46-species.1';
+import { применитьСтупени, ступениВкл, дополнитьШаги } from './trust-stages.js?v=23.90.46-species.1';
+import { getSafeUserName, имяБезПриставки } from '../utils.js?v=23.90.46-species.1';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.46-species.1';
+import { сPhoneST } from '../phone-st-link.js?v=23.90.46-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.46-species.1';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.46-species.1';
+import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.46-species.1';
+import { подписьПеревода } from './msg-parts.js?v=23.90.46-species.1';
+import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.46-species.1';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.46-species.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
@@ -641,7 +641,7 @@ export function mergeCarryOver(data, messageElement) {
 }
 // Возраст: HUD показывает то, что написала модель; расхождение с датой рождения
 // спрашивает у игрока карточка персонажа (age-check.js).
-export { возрастКДате } from '../age-check.js?v=23.90.45-species.1';
+export { возрастКДате } from '../age-check.js?v=23.90.46-species.1';
 // Переводы из переписки — сразу в кошельке (render/wallet-transfers.js), на обоих
 // телефонах: после зеркала переписка у каждого своя. Перевод «подтверждён»,
 // если модель записала такую же операцию в каком-то ходе с этим переводом:
@@ -1221,6 +1221,8 @@ export { разобратьХод };
 // менялось в последний раз. Карточка показывает это мелкой строкой под
 // «Доверием», и только при наведении или нажатии (character.js).
 const ГЛУБИНА_ДОВЕРИЯ = 30;
+// Знакомство ищем глубже: человек мог надолго пропасть из сцены.
+const ГЛУБИНА_ЗНАКОМСТВА = 80;
 
 /**
  * «Чтобы зажило» (TrH) человека из ходов до номера «до», от ближнего к дальнему:
@@ -1240,6 +1242,24 @@ export function заживлениеИзПрошлого(имя, до, chat) {
     if (з) список.push(...разобратьЗаживление(з['Чтобы зажило'], true).map(е => ({ ...е, j })));
   }
   return список;
+}
+/**
+ * Кому человек уже писал «<имя>: healed» в прошлом ходу, где он был. Закрыть рану
+ * может только новое «healed»: повтор (модель переписала TrH или «nc» перенёс
+ * старую строку) — та же старая, иначе он мгновенно закрыл бы новую рану.
+ */
+function зажилоВПрошломХоду(имя, до, chat) {
+  if (!имя || !Array.isArray(chat)) return [];
+  let ходов = 0;
+  for (let j = Math.min(до, chat.length) - 1; j >= 0 && ходов < ГЛУБИНА_ДОВЕРИЯ; j--) {
+    if (прошлоеЛи(j, chat)) continue;
+    const ход = разобратьХод(chat[j]);
+    if (!ход || !Array.isArray(ход.characters) || !ход.characters.length) continue;
+    ходов++;
+    const з = ход.characters.find(x => namesLikelySame(текст(x && x['Имя']), имя));
+    if (з) return разобратьЗаживление(з['Чтобы зажило'], true).filter(е => е.зажило).map(е => е.кому);
+  }
+  return [];
 }
 const разобратьДоверие = (v) => {
   const о = {};
@@ -1268,9 +1288,28 @@ export function сдвигиДоверия(data, messageElement, повтор = 
   let последний = true;
   if (ступениВкл()) for (let j = индекс + 1; j < chat.length; j++) { if (прошлоеЛи(j, chat)) continue; const х = разобратьХод(chat[j]); if (х && Array.isArray(х.characters) && х.characters.length) { последний = false; break; } }
   const копияКарточки = о => Object.defineProperties({}, Object.getOwnPropertyDescriptors(о));
+  // Знакомы ли по прошлым ходам: в Tr человека уже было это имя (флешбэк тоже —
+  // там они уже знают друг друга). Пары ступеней нет — ветка чата, ступени
+  // включили посреди истории — а это не первая встреча: холодный старт не нужен.
+  const знакомыУ = new Map();
+  const знакомы = (кто, к) => {
+    let имена = знакомыУ.get(кто);
+    if (!имена) {
+      имена = [];
+      for (let j = Math.min(индекс, chat.length) - 1, ходов = 0; j >= 0 && ходов < ГЛУБИНА_ЗНАКОМСТВА; j--) {
+        const ход = разобратьХод(chat[j]);
+        if (!ход || !Array.isArray(ход.characters) || !ход.characters.length) continue;
+        ходов++;
+        const з = ход.characters.find(x => namesLikelySame(текст(x && x['Имя']), кто));
+        if (з) for (const е of Object.values(разобратьДоверие(з['Доверие']))) if (е && е.имя) имена.push(е.имя);
+      }
+      знакомыУ.set(кто, имена);
+    }
+    return имена.some(и => namesLikelySame(и, к));
+  };
   const поСтупеням = (о, имя, путь) => {
     if (!ступениВкл() || !о || !имя || !полеВкл(settings, путь)) return о;
-    const { значение, сведения } = применитьСтупени(имя, о['Доверие'], индекс, { последний, темп: о['Темп доверия'] });
+    const { значение, сведения } = применитьСтупени(имя, о['Доверие'], индекс, { последний, темп: о['Темп доверия'], знакомы: последний ? знакомы : null });
     if (!сведения) return о;
     const копия = копияКарточки(о);
     Object.defineProperty(копия, '__исходноеДоверие', { value: о['Доверие'], configurable: true });
@@ -1290,7 +1329,13 @@ export function сдвигиДоверия(data, messageElement, повтор = 
     const characters = итог.characters.map(c => {
       const имя = текст(c && c['Имя']);
       if (!имя) return c;
-      const список = [...разобратьЗаживление(c['Чтобы зажило'], true).map(е => ({ ...е, j: индекс })), ...заживлениеИзПрошлого(имя, индекс, chat)];
+      const сейчас = разобратьЗаживление(c['Чтобы зажило'], true);
+      // «<имя>: healed» — модель закрыла рану этим ответом (turn-notes.js). Только
+      // новое: то же «healed» прошлого хода — повтор, а не прощение.
+      const зажило = сейчас.filter(е => е.зажило).map(е => е.кому);
+      const было = зажило.length ? зажилоВПрошломХоду(имя, индекс, chat) : [];
+      сверитьПрощенияОтвета(имя, индекс, зажило.filter(к => !было.some(б => namesLikelySame(б, к))));
+      const список = [...сейчас.map(е => ({ ...е, j: индекс })), ...заживлениеИзПрошлого(имя, индекс, chat)];
       if (!список.length) return c;
       есть = true;
       const копия = копияКарточки(c);
@@ -1313,6 +1358,9 @@ export function сдвигиДоверия(data, messageElement, повтор = 
     const сейчас = разобратьДоверие(c && c['Доверие']);
     if (!Object.keys(сейчас).length) return c;
     const имя = текст(c['Имя']);
+    // Число модели до ступеней: в тексте ответа стоит оно — по нему свайп и
+    // удаление узнают, что сдвиг всё ещё в этом ответе.
+    const сырые = c && c.__исходноеДоверие !== undefined ? разобратьДоверие(c.__исходноеДоверие) : сейчас;
     const история = прошлые.map(({ ход, j }) => {
       const з = ход.characters.find(x => namesLikelySame(текст(x && x['Имя']), имя));
       if (!з) return null;
@@ -1334,7 +1382,7 @@ export function сдвигиДоверия(data, messageElement, повтор = 
       // Серия и застой (render/trust-stages.js) — по истории, если шагов ещё мало.
       if (последний && !повтор && дополнитьШаги(имя, кто, прошлые.map(({ j }, k) => ({ i: j, v: значения[k] })).filter(ш => ш.v !== null))) дополнено = true;
       // Шрамы и повороты: запись на этот ход, свайп её заменит.
-      сверитьСдвиг({ кто: имя, кому: кто, индекс, d, было: значения[первое], стало: v, почему, рана });
+      сверитьСдвиг({ кто: имя, кому: кто, индекс, d, было: значения[первое], стало: v, сырое: сырые[к]?.v, почему, рана });
     }
     if (!Object.keys(сдвиги).length) return c;
     были = true;

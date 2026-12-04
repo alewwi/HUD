@@ -105,6 +105,7 @@
   font: 700 14px/1 var(--hud-font-headers, inherit); letter-spacing: 0.06em;
   background: linear-gradient(90deg, var(--side-ink), color-mix(in srgb, var(--side-acc) 70%, var(--side-ink)));
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none; /* тень Таверны просвечивает сквозь прозрачные буквы */
 }
 .hud-side-brand > small {
   font: 700 9.5px/1 var(--hud-font-headers, inherit); letter-spacing: 0.14em; text-transform: uppercase;

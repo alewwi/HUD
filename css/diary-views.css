@@ -69,6 +69,7 @@
 .hud-jv-bk-head .mono b {
   position: absolute; inset: 0; display: grid; place-items: center; font: 700 12px/1 Georgia, 'Times New Roman', serif; letter-spacing: .06em;
   background: linear-gradient(180deg, #f2d47c, #a87a22 70%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none; /* тень Таверны просвечивает сквозь прозрачные буквы */
 }
 .hud-jv-bk-head .who { display: grid; min-width: 0; flex: 1 1 90px; }
 .hud-jv-bk-head .who b { font: 700 1.02em/1.15 Georgia, 'Times New Roman', serif; color: var(--bk-name); }

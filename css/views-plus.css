@@ -9,16 +9,16 @@
 .hud-vp-cap { display: block; font-size: .66em; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--v-acc) 55%, var(--ink-hi, #fff)); opacity: .85; }
 /* Крестик «убрать шрам» нарисован двумя линиями: символ «×» в разных шрифтах
    стоит ниже или выше середины, и кнопка выглядела кривой. */
-.hud-vp-x, .hud-trust-scar > button {
+.hud-vp-x, .hud-trust-scar > .hud-scar-acts > button:not(.hud-scar-forgive) {
   position: relative; display: inline-block; vertical-align: middle; flex: none; width: 20px; height: 20px; padding: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
   background: transparent; color: inherit; opacity: .55; font-size: 0; line-height: 0; cursor: pointer; box-sizing: border-box;
 }
-.hud-vp-x::before, .hud-vp-x::after, .hud-trust-scar > button::before, .hud-trust-scar > button::after {
+.hud-vp-x::before, .hud-vp-x::after, .hud-trust-scar > .hud-scar-acts > button:not(.hud-scar-forgive)::before, .hud-trust-scar > .hud-scar-acts > button:not(.hud-scar-forgive)::after {
   content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 1.6px; margin: -.8px 0 0 -4.5px; border-radius: 1px; background: currentColor; rotate: 45deg;
 }
-.hud-vp-x::after, .hud-trust-scar > button::after { rotate: -45deg; }
-.hud-trust-scar > button { width: 17px; height: 17px; border-color: transparent; }
-.hud-trust-scar > button::before, .hud-trust-scar > button::after { width: 8px; margin-left: -4px; }
+.hud-vp-x::after, .hud-trust-scar > .hud-scar-acts > button:not(.hud-scar-forgive)::after { rotate: -45deg; }
+.hud-trust-scar > .hud-scar-acts > button:not(.hud-scar-forgive) { width: 17px; height: 17px; border-color: transparent; }
+.hud-trust-scar > .hud-scar-acts > button:not(.hud-scar-forgive)::before, .hud-trust-scar > .hud-scar-acts > button:not(.hud-scar-forgive)::after { width: 8px; margin-left: -4px; }
 .hud-vp-x:focus-visible { opacity: 1; outline: 2px solid var(--v-acc); }
 @media (hover: hover) and (pointer: fine) { .hud-vp-x:hover { opacity: 1; border-color: var(--v-acc); } }
 
@@ -86,6 +86,40 @@
 /* Плашка со строкой «чтобы зажило» — сетка: имя, причина и крестик в первой строке (крестик не уезжает
    вниз на узкой карточке), «чтобы зажило» под ними во всю ширину. */
 .hud-trust-scar.is-heal { display: inline-grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 6px; row-gap: 0; }
+/* 🕊 «Простить» и × — одна колонка (.hud-scar-acts): на широкой карточке рядом,
+   на телефоне столбиком — текст шрама не теряет ширину. Простить: рана зажила —
+   шрам закрывается, история в архиве остаётся, новая рана той же пары — своя.
+   Голубь машет крыльями, пока над ним мышь, и замирает там, где остановили;
+   на телефоне касание сразу спрашивает. */
+.hud-scar-acts { display: inline-flex; flex: none; align-items: center; gap: 4px; }
+.hud-scar-forgive {
+  all: unset; position: relative; box-sizing: border-box; display: inline-grid; place-items: center; flex: none; vertical-align: middle;
+  width: 20px; height: 20px; border-radius: 50%; border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font-size: 11px; line-height: 1; text-align: center; cursor: pointer; opacity: .7;
+  transition-property: opacity, border-color, scale; transition-duration: .15s;
+  animation: hud-dove-flap 1.1s ease-in-out infinite; animation-play-state: paused;
+}
+/* Невидимая зона касания 24px. */
+.hud-scar-forgive::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; }
+.hud-scar-forgive:focus-visible { opacity: 1; outline: 2px solid var(--v-acc, currentColor); outline-offset: 1px; }
+.hud-scar-forgive:active { scale: .96; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-scar-forgive:hover { opacity: 1; border-color: color-mix(in srgb, #8fc3e6 70%, transparent); animation-play-state: running; }
+}
+@keyframes hud-dove-flap { 0%, 100% { rotate: 0deg; translate: 0 0; } 30% { rotate: -12deg; translate: 0 -1.5px; } 65% { rotate: 7deg; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .hud-scar-forgive { animation: none; transition: none; } }
+/* Строчка-шов под плашкой обходит обе кнопки (у misc.css — только крестик). */
+.hud-trust-scars > .hud-trust-scar::after { right: 50px; }
+@media (max-width: 600px) {
+  .hud-scar-acts { flex-direction: column; gap: 3px; }
+  .hud-trust-scars > .hud-trust-scar::after { right: 28px; }
+}
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  .hud-scar-acts { flex-direction: column; gap: 3px; }
+  .hud-trust-scars > .hud-trust-scar::after { right: 28px; }
+} }
+/* cq ↑ */
 .hud-trust-scar.is-heal > .hud-scar-heal { grid-column: 1 / -1; margin: -1px 0 3px; padding-right: 5px; min-width: 0; }
 
 /* --- Приглашения: пригласительная --- */

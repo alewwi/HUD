@@ -4,6 +4,34 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.46-species.1 — 2026-12-04
+
+### Changed
+- The branch is updated to the main version 23.90.46: a trust scar can be forgiven 🕊, the relations graph comes in seven colours, every family in the tree has its own colour, each phone in a group chat can have its own look and the Gallery takes your own photo; trust stages no longer cut old acquaintances.
+
+## 23.90.46 — 2026-12-04
+
+### New
+- 🕊 **A trust scar can be forgiven.** An old wound used to linger until trust grew back on its own, even when what it took to heal had long happened, and × wiped the scar from the whole HUD. Now a scar has a 🕊 "Forgive" button: the wound closes, the model learns once that it has healed and stops carrying it, and the history stays in the archive. If trust drops sharply again later, a new scar appears. With "What it would take to heal" on, the model also writes "healed" itself when that happens, and the scar closes without you.
+- 🕸 **The relations graph is easier to read and nicer to look at.** Ties come in seven colours (love, family, friendship, work, tension, hostility, other) with a legend, two people share one line, and you and the Hero get badges. Lines show a short label up to the first comma; the full text opens on click. Clicking a person recolours their lines by how they feel about each one.
+- 🌳 **Family tree:** every family gets its own soft colour on its frame, name, lines and card outlines; cards and pills look neater. Foster and adopted children and guardians are drawn dashed with labels like "foster mother → foster daughter".
+- 📱 **Each phone can have its own look.** In a group chat Phone Settings has a "This one only / For all" switch. Device, theme, lock clock and bubbles are kept for that phone in that chat; glow and icons stay shared.
+- 🖼 **Gallery: your own photo.** An opened photo has "Own photo" to put your picture in place of the drawing and "Remove photo" to bring it back.
+
+### Small things
+- Contact editing can add "Real name" again.
+- A phone with its own dark theme no longer turns light in a light HUD scheme (and the other way round); the colour picker preview shows the real device; own-look sliders no longer lag.
+
+### Fixed
+- 🤝 **Trust stages no longer take old acquaintances for strangers.** In a branched chat, or when stages were turned on mid-story, the HUD could decide the character had just met someone close: cut trust from, say, 95 to 19 and record a false scar. Now the HUD looks at past turns, and a pair already cut this way on the latest turn fixes itself.
+- A forgiven scar no longer comes back when you swipe a reply back and forth or delete messages; "healed" from a past turn no longer closes a new wound through "nc"; editing one scar's "What it would take to heal" no longer reopens the others.
+- Swiping a reply where trust was capped by stages no longer loses the shift and the scar.
+- In the expanded relations graph lines are clickable again and labels near the edges are no longer cut off.
+- Family tree: "gang brother/sister", "brother in arms" and the like no longer make people blood relatives; the missing side of a label uses the language of the written side.
+- The reaction palette on the last message of the player's chat no longer hangs as an empty oval above the input; it opens upward.
+- A dead "More N of M" button no longer stays under a list that shrank below four rows.
+- Gradient letters (fight headers, the intimacy round, the diary, the side panel) no longer turn muddy under the SillyTavern theme's text shadow.
+
 ## 23.90.45-species.1 — 2026-12-04
 
 ### Changed

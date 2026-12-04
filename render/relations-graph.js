@@ -7,15 +7,15 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.45-species.1';
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.45-species.1';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.45-species.1';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.45-species.1';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.45-species.1';
-import { settings } from '../settings.js?v=23.90.45-species.1';
-import { ответыПроДядей } from './family-asks.js?v=23.90.45-species.1';
-import { законностьДляДрева } from './medieval-life.js?v=23.90.45-species.1';
-import { нормаИмени } from '../archive-names.js?v=23.90.45-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.46-species.1';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.46-species.1';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.46-species.1';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.46-species.1';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.46-species.1';
+import { settings } from '../settings.js?v=23.90.46-species.1';
+import { ответыПроДядей } from './family-asks.js?v=23.90.46-species.1';
+import { законностьДляДрева } from './medieval-life.js?v=23.90.46-species.1';
+import { нормаИмени } from '../archive-names.js?v=23.90.46-species.1';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';
@@ -497,6 +497,135 @@ function сценаСемьи(семья, рисовать) {
 }
 const кнопкиВида = (семья) => семья ? `<div class="hud-rel-modes" role="tablist" aria-label="Вид графа"><button type="button" class="hud-rel-mode is-active" data-rel-mode="graph" role="tab" aria-selected="true">🕸 Связи</button><button type="button" class="hud-rel-mode" data-rel-mode="family" role="tab" aria-selected="false">🌳 Семья</button></div>` : '';
 
+// Двадцать типов связи — для подписи («Родитель», «Ревность»), а цвет у
+// графа — один из семи: двадцать оттенков на круге не различить.
+const ГРУППА_ГРАФА = { love: 'love', forbidden: 'love', family: 'kin', parent: 'kin', child: 'kin', sibling: 'kin',
+  friend: 'friend', group: 'friend', boss: 'deal', subordinate: 'deal', mentor: 'deal', student: 'deal', debt: 'deal', accomplice: 'deal',
+  jealous: 'tension', fear: 'tension', suspicious: 'tension', hostile: 'enemy', neutral: 'calm', other: 'calm' };
+const ГРУППЫ_ГРАФА = [['love', 'Любовь'], ['kin', 'Семья'], ['friend', 'Дружба'], ['deal', 'Дела и учёба'], ['tension', 'Напряжение'], ['enemy', 'Вражда'], ['calm', 'Прочее']];
+// Чей цвет у пары, если стороны чувствуют разное: важнее — раньше.
+const ВАЖНОСТЬ_ГРУПП = ['enemy', 'love', 'kin', 'tension', 'friend', 'deal', 'calm'];
+export const группаГрафа = (тип) => ГРУППА_ГРАФА[тип] || 'calm';
+
+/** Пара людей — одна линия: «туда» и, если есть, «обратно». Главная сторона —
+ *  та, чьё чувство важнее (её цвет у линии). */
+function парыГрафа(edges, видСвязи) {
+  const пары = new Map();
+  for (const e of edges) {
+    if (e.from === e.to) continue;
+    const k = [e.from, e.to].sort().join('|');
+    const п = пары.get(k);
+    if (!п) пары.set(k, { k, туда: e, обратно: null });
+    else if (!п.обратно && п.туда.from !== e.from) п.обратно = e;
+  }
+  for (const п of пары.values()) {
+    п.типТуда = видСвязи(п.туда);
+    п.типОбратно = п.обратно ? видСвязи(п.обратно) : '';
+    if (п.обратно && ВАЖНОСТЬ_ГРУПП.indexOf(группаГрафа(п.типОбратно)) < ВАЖНОСТЬ_ГРУПП.indexOf(группаГрафа(п.типТуда))) {
+      [п.туда, п.обратно] = [п.обратно, п.туда];
+      [п.типТуда, п.типОбратно] = [п.типОбратно, п.типТуда];
+    }
+    п.группа = группаГрафа(п.типТуда);
+    п.группа2 = п.обратно ? группаГрафа(п.типОбратно) : '';
+  }
+  return [...пары.values()];
+}
+
+// Фамилия для «одной семьи»: Орлов и Орлова — одна.
+const фамилияСемьи = (слово) => String(слово || '').toLowerCase().replace(/ё/g, 'е').replace(/(ов|ев|ин|ын)а$/, '$1').replace(/ская$/, 'ский');
+
+/** Порядок людей на круге. Сверху — игрок. Семья (общая фамилия или родство)
+ *  стоит подряд; кто связан только с одной семьёй — с ней же (близнецы,
+ *  дети без фамилии). Дальше по кругу — тот, у кого больше связей с только что
+ *  поставленными: линии выходят короткими и меньше перечёркивают граф. */
+function порядокКольца(nodes, пары) {
+  const соседи = new Map(nodes.map(n => [n.id, new Set()]));
+  for (const п of пары) { соседи.get(п.туда.from)?.add(п.туда.to); соседи.get(п.туда.to)?.add(п.туда.from); }
+  const род = new Map(nodes.map(n => [n.id, n.id]));
+  const корень = (x) => { while (род.get(x) !== x) x = род.get(x); return x; };
+  const слить = (a, b) => { const ra = корень(a), rb = корень(b); if (ra !== rb) род.set(ra, rb); };
+  const поФамилии = new Map();
+  for (const n of nodes) {
+    const слова = имяБезПриставки(n.name).split(/\s+/).filter(Boolean);
+    if (слова.length < 2) continue;
+    const ф = фамилияСемьи(слова[слова.length - 1]);
+    if (поФамилии.has(ф)) слить(n.id, поФамилии.get(ф)); else поФамилии.set(ф, n.id);
+  }
+  for (const п of пары) if (п.группа === 'kin' || п.группа2 === 'kin') слить(п.туда.from, п.туда.to);
+  const размер = (id) => nodes.filter(n => корень(n.id) === корень(id)).length;
+  // «Почти свой»: две и больше связей с одной семьёй и ни одной с другой; входит,
+  // если остальные его связи — с такими же «почти своими» (близнецы друг с другом).
+  const кандидат = new Map();
+  for (const n of nodes) {
+    if (размер(n.id) > 1) continue;
+    const вСемьях = [...соседи.get(n.id)].filter(id => размер(id) > 1);
+    const корни = new Set(вСемьях.map(корень));
+    if (вСемьях.length >= 2 && корни.size === 1) кандидат.set(n.id, корень(вСемьях[0]));
+  }
+  for (const [id, r] of кандидат) {
+    if ([...соседи.get(id)].every(с => (размер(с) > 1 && корень(с) === r) || кандидат.get(с) === r)) слить(id, r);
+  }
+  const степень = (n) => соседи.get(n.id).size;
+  const блоки = new Map();
+  for (const n of nodes) { const r = корень(n.id); if (!блоки.has(r)) блоки.set(r, []); блоки.get(r).push(n); }
+  const важный = (n) => n.isUser ? 2 : n.isPrimary ? 1 : 0;
+  const список = [...блоки.values()].map(б => б.sort((x, y) => важный(y) - важный(x) || степень(y) - степень(x)));
+  const первый = список.find(б => б.some(n => n.isUser)) || список.find(б => б.some(n => n.isPrimary)) || список[0];
+  const порядок = [...(первый || [])];
+  const остальные = список.filter(б => б !== первый);
+  while (остальные.length) {
+    let лучший = 0, оценка = -Infinity;
+    остальные.forEach((б, i) => {
+      let s = (б.some(n => n.isPrimary) ? .5 : 0) + б.length * .01;
+      порядок.forEach((n, k) => {
+        const вес = k === порядок.length - 1 ? 3 : k >= порядок.length - 3 ? 1.5 : .4;
+        for (const m of б) if (соседи.get(n.id).has(m.id)) s += вес;
+      });
+      if (s > оценка) { оценка = s; лучший = i; }
+    });
+    const блок = остальные.splice(лучший, 1)[0];
+    // Внутри семьи первым встаёт тот, кто связан с предыдущим соседом по кругу.
+    const пред = порядок[порядок.length - 1];
+    const стык = пред ? блок.findIndex(m => соседи.get(пред.id).has(m.id)) : -1;
+    if (стык > 0 && !блок.some(n => n.isPrimary)) блок.unshift(...блок.splice(стык, 1));
+    порядок.push(...блок);
+  }
+  return порядок;
+}
+
+/** Короткие имена на круге: только имя («Лилиан»), полное — если два одинаковых. */
+function короткиеИмена(nodes) {
+  const имя = (n) => имяДляВкладки(имяБезПриставки(n.name)) || имяБезПриставки(n.name);
+  const сколько = new Map();
+  for (const n of nodes) сколько.set(имя(n), (сколько.get(имя(n)) || 0) + 1);
+  return new Map(nodes.map(n => { const к = сколько.get(имя(n)) > 1 ? имяБезПриставки(n.name) : имя(n); return [n.id, к.length > 16 ? к.slice(0, 15) + '…' : к]; }));
+}
+
+// Короткая часть подписи: до запятой, скобки или «который…» (не до тире:
+// «брат — по оружию» стал бы просто «братом») — модель
+// пишет «брат по оружию, который прикрывал…», под именем — «брат по оружию».
+// Остальное — в списке под графом.
+export function короткаяПодпись(подпись) {
+  const s = String(подпись || '').trim();
+  // \b в JS не видит кириллицу: границу слова проверяем через (?!\p{L}).
+  const м = s.match(/[,;(]|\s(?=(?:котор\p{L}*|чей|чья|чь[её]|чьи|чью|кто|что|где|когда|who|which)(?!\p{L}))/iu);
+  return (м ? s.slice(0, м.index) : s).trim();
+}
+
+const ДЛИНА_СТРОКИ_СЛОВА = 20;
+// Короткая часть — в одну-две строки по ~20 знаков, длиннее — с «…».
+function словоСвязи(подпись, приставка = '') {
+  const слова = (приставка + короткаяПодпись(подпись)).split(/\s+/).filter(Boolean);
+  const строки = [''];
+  for (const с of слова) {
+    const тут = строки[строки.length - 1];
+    if (!тут || (тут + ' ' + с).length <= ДЛИНА_СТРОКИ_СЛОВА) { строки[строки.length - 1] = тут ? тут + ' ' + с : с; continue; }
+    if (строки.length === 2) { строки[1] += ' …'; break; }
+    строки.push(с);
+  }
+  return строки.filter(Boolean).map(с => с.length > ДЛИНА_СТРОКИ_СЛОВА + 2 ? с.slice(0, ДЛИНА_СТРОКИ_СЛОВА) + '…' : с.replace(/ …$/, '…'));
+}
+
 export function buildRelGraphHTML(hudData, uid, дайХоды = null, опции = {}) {
   const { nodes, edges } = collectRelationGraph(hudData || {});
   if (nodes.length < 2 && !edges.length) return '';
@@ -505,19 +634,14 @@ export function buildRelGraphHTML(hudData, uid, дайХоды = null, опци�
   const чужиеБлизнецы = ложныеБлизнецы(родня.edges);
   const видСвязи = (e) => classifyRelationVisual(чужиеБлизнецы.has(e) ? String(e.label || '').replace(/(?:(?:младш|старш)\p{L}*\s+)?(?:(?:брат|сестра)-)?близн\p{L}*|(?:(?:older|younger)\s+)?twin(?:\s+(?:brother|sister))?/giu, ' ') : (e.label || e.rel || ''));
 
-  // Responsive virtual canvas: every person gets an equal, deterministic place.
-  // User and {{char}} are no longer glued to a single hub position, so the whole
-  // cast stays visually separated even when only 3-4 people are present.
-  // The outer margin is large enough for the labels and relation badges and the
-  // SVG scales down naturally to the available phone/desktop width.
+  // Круг: каждый на своём месте, сверху — игрок. Порядок подбирает
+  // порядокКольца: семьи и связанные люди стоят рядом, их линии короткие.
   const W = 1000, H = 760, cx = W / 2, cy = H / 2;
   const n = Math.max(nodes.length, 1);
   const pos = {};
-  const orderedNodes = [
-    ...nodes.filter(nd => nd.isUser),
-    ...nodes.filter(nd => nd.isPrimary && !nd.isUser),
-    ...nodes.filter(nd => !nd.isUser && !nd.isPrimary)
-  ];
+  const пары = парыГрафа(edges, видСвязи);
+  const orderedNodes = порядокКольца(nodes, пары);
+  const поИд = new Map(nodes.map(nd => [nd.id, nd]));
 
   const nodeRadius = (node) => {
     if (n >= 22) return node.isUser || node.isPrimary ? 26 : 22;
@@ -530,55 +654,69 @@ export function buildRelGraphHTML(hudData, uid, дайХоды = null, опци�
     if (!count) return;
     ringNodes.forEach((node, i) => {
       const angle = phase + (i * Math.PI * 2 / count);
-      pos[node.id] = {
-        x: cx + Math.cos(angle) * rx,
-        y: cy + Math.sin(angle) * ry
-      };
+      pos[node.id] = { x: cx + Math.cos(angle) * rx, y: cy + Math.sin(angle) * ry };
     });
   };
 
-  // Small graphs: one perfectly even ellipse. This gives 2 nodes a line of
-  // opposition, 3 a triangle, 4 a square, etc. — no privileged center node.
-  // Двое — в ряд и ближе: столбиком через весь холст 760 по высоте граф
-  // почти не подрезался, и подписи оставались мелкими.
+  // Двое — в ряд; до 20 человек — одно кольцо; больше — два, повёрнутые
+  // друг против друга, чтобы имена не вставали столбиком.
+  let кольцо = null;
   if (n === 2) {
     placeRing(orderedNodes, 230, 0, Math.PI);
   } else if (n <= 20) {
-    // Одно кольцо держим до 20 человек: с 13-го граф переходил на два кольца,
-    // и в узкой карточке внутреннее кольцо с крупными именами сбивалось в кашу.
-    // Узлы с 14 человек и так мельче, на кольце им хватает места.
-    const rx = n <= 3 ? 315 : n <= 6 ? 330 : 345;
-    const ry = n <= 3 ? 285 : n <= 6 ? 300 : 320;
-    placeRing(orderedNodes, rx, ry, -Math.PI / 2);
+    кольцо = { rx: n <= 3 ? 290 : n <= 6 ? 305 : 330, ry: n <= 3 ? 260 : n <= 6 ? 275 : 300 };
+    placeRing(orderedNodes, кольцо.rx, кольцо.ry, -Math.PI / 2);
   } else {
-    // Larger graphs use two balanced concentric ellipses. Both rings are
-    // rotated against each other to avoid vertical stacks and label collisions.
     const innerCount = Math.ceil(n / 2);
     placeRing(orderedNodes.slice(0, innerCount), 200, 175, -Math.PI / 2);
     placeRing(orderedNodes.slice(innerCount), 350, 315, -Math.PI / 2 + Math.PI / Math.max(2, n - innerCount));
   }
 
-  // Холст подрезаем по узлам с запасом под подписи, сохраняя пропорции
-  // 1000×760: у двух-трёх персонажей пустые поля съедали половину ширины,
-  // и в карточке 525px имена выходили по 5–8px. Не мельче 560×426 — один
-  // узел не раздувается во весь блок.
+  // Имя — снаружи круга: у боковых сбоку, у верхних и нижних — над и под
+  // кружком. Под именем — место для слова связи (появляется по нажатию).
+  // На телефоне свёрнутый граф пишет имена крупнее (34): место под них — по большему.
+  const РАЗМ = { имя: 24, слово: 19, роль: 14, имяТелефон: 34 };
+  const короткие = короткиеИмена(nodes);
+  const ширинаТекста = (текст, размер) => String(текст).length * размер * .56;
+  // Слово связи — до двух строк по ДЛИНА_СТРОКИ_СЛОВА знаков: место под них заранее.
+  const ЗАПАС_СЛОВА = ширинаТекста('x'.repeat(ДЛИНА_СТРОКИ_СЛОВА), РАЗМ.слово) * .9;
+  const СТРОКА_СЛОВА = РАЗМ.слово + 2;
+  const подписи = {};
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const nd of orderedNodes) {
+    const p = pos[nd.id]; if (!p) continue;
+    const r = nodeRadius(nd);
+    const dx = p.x - cx, dy = p.y - cy, l = Math.hypot(dx, dy);
+    const ux = l ? dx / l : 0, uy = l ? dy / l : 1;
+    const ш = Math.max(ширинаТекста(короткие.get(nd.id), РАЗМ.имяТелефон), ЗАПАС_СЛОВА);
+    let м;
+    if (Math.abs(ux) < .45) {
+      const вниз = uy >= 0;
+      const имяY = вниз ? p.y + r + 10 + РАЗМ.имя * .8 : p.y - r - 12;
+      // Над верхним именем две строки слова растут вверх (вверх — data-up).
+      м = { x: p.x, имяY, словоY: вниз ? имяY + РАЗМ.слово + 3 : имяY - РАЗМ.имя - 2, якорь: 'middle', вверх: !вниз };
+      x0 = Math.min(x0, p.x - ш / 2); x1 = Math.max(x1, p.x + ш / 2);
+      if (вниз) y1 = Math.max(y1, м.словоY + СТРОКА_СЛОВА + 6); else y0 = Math.min(y0, м.словоY - СТРОКА_СЛОВА - РАЗМ.слово);
+    } else {
+      const вправо = ux > 0, x = p.x + (вправо ? 1 : -1) * (r + 9);
+      const имяY = p.y + РАЗМ.имя * .35 - (РАЗМ.слово * .45);
+      м = { x, имяY, словоY: имяY + РАЗМ.слово + 2, якорь: вправо ? 'start' : 'end' };
+      if (вправо) x1 = Math.max(x1, x + ш); else x0 = Math.min(x0, x - ш);
+      y1 = Math.max(y1, м.словоY + СТРОКА_СЛОВА + 6);
+    }
+    подписи[nd.id] = м;
+    x0 = Math.min(x0, p.x - r - 12); x1 = Math.max(x1, p.x + r + 12);
+    y0 = Math.min(y0, p.y - r - 12); y1 = Math.max(y1, p.y + r + 12);
+  }
+  // Холст — по узлам и подписям, в пропорции 1000×760 (под неё сцена), не
+  // мельче 560×426: двое-трое не раздуваются во весь блок.
   let vb = [0, 0, W, H];
-  if (orderedNodes.length) {
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const nd of orderedNodes) {
-      const p = pos[nd.id]; if (!p) continue; const r = nodeRadius(nd);
-      x0 = Math.min(x0, p.x - r - 95); x1 = Math.max(x1, p.x + r + 95);
-      y0 = Math.min(y0, p.y - r - 34); y1 = Math.max(y1, p.y + r + 46);
-    }
-    if (isFinite(x0)) {
-      let w = Math.max(x1 - x0, 560), h = Math.max(y1 - y0, 426);
-      if (w / h > W / H) h = w * H / W; else w = h * W / H;
-      if (w < W - 1) {
-        const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
-        const vx = Math.max(0, Math.min(W - w, mx - w / 2)), vy = Math.max(0, Math.min(H - h, my - h / 2));
-        vb = [vx, vy, Math.min(w, W), Math.min(h, H)].map(v => +v.toFixed(1));
-      }
-    }
+  if (isFinite(x0)) {
+    x0 -= 14; x1 += 14; y0 -= 14; y1 += 14;
+    let w = Math.max(x1 - x0, 560), h = Math.max(y1 - y0, 426);
+    if (w / h > W / H) h = w * H / W; else w = h * W / H;
+    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    vb = [mx - w / 2, my - h / 2, w, h].map(v => +v.toFixed(1));
   }
 
   const markerBase = `hud-rel-${uid}`.replace(/[^a-zA-Z0-9_-]/g, '');
@@ -606,9 +744,9 @@ export function buildRelGraphHTML(hudData, uid, дайХоды = null, опци�
       + `</div></div></div>`;
   }
 
-  const markerTypes = ['love','friend','hostile','jealous','fear','suspicious','family','parent','child','sibling',
-    'boss','subordinate','mentor','student','debt','forbidden','accomplice','group','neutral','other'];
-  let svg = `<div class="hud-rel-graph" data-rel-graph-id="${graphId}" title="Нажмите на персонажа или связь для подробностей">
+  // Наконечник — только у связи с одной стороны: у взаимной направление не
+  // важно, а две стрелки на линии только шумели. В единицах графа, не толщины.
+  let svg = `<div class="hud-rel-graph is-v2" data-rel-graph-id="${graphId}" title="Нажмите на персонажа или связь для подробностей">
     <div class="hud-rel-toolbar">
       <div class="hud-rel-heading"><span class="hud-rel-heading-icon">🕸</span><div><strong>Граф отношений</strong><small>${nodes.length} персонажей · ${edges.length} связей</small></div></div>
       ${кнопкиВида(семья)}
@@ -616,94 +754,49 @@ export function buildRelGraphHTML(hudData, uid, дайХоды = null, опци�
     </div>
     <div class="hud-rel-stage">
     <svg viewBox="${vb.join(' ')}" class="hud-rel-svg" role="img" aria-label="Граф отношений персонажей">
-    <defs>
-      <filter id="${markerBase}-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      <radialGradient id="${markerBase}-core" cx="35%" cy="30%"><stop offset="0%" stop-color="#fff" stop-opacity=".32"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient>
-      ${markerTypes.map(type => {
-        // Наконечник в единицах графа, а не толщины линии: у линий
-        // non-scaling-stroke, и в размере толщины стрелка всегда ~14 экранных
-        // пикселей — на узкой карточке, где граф сжат вчетверо, она была
-        // размером с аватар.
-        const markerId = `${markerBase}-arr-${type}`;
-        return `<marker id="${markerId}" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M 0 1.2 L 10 5 L 0 8.8 Z" class="hud-rel-marker hud-rel-${type}"/></marker>`;
-      }).join('')}
-    </defs>`;
+    <defs>${ГРУППЫ_ГРАФА.map(([г]) => `<marker id="${markerBase}-arr-${г}" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="17" orient="auto"><path d="M 0 1.4 L 10 5 L 0 8.6 Z" class="hud-rel-marker" data-rel-group="${г}"/></marker>`).join('')}</defs>`;
 
-  // Soft grid / constellation background.
-  svg += `<circle class="hud-rel-orbit orbit-1" cx="${cx}" cy="${cy}" r="270" fill="none"/>
-          <circle class="hud-rel-orbit orbit-2" cx="${cx}" cy="${cy}" r="180" fill="none"/>
-          <circle class="hud-rel-core-glow" cx="${cx}" cy="${cy}" r="74" fill="url(#${markerBase}-core)"/>`;
+  // Тонкая орбита под узлами: видно, что люди стоят по кругу.
+  if (кольцо) svg += `<ellipse class="hud-rel-orbit" cx="${cx}" cy="${cy}" rx="${кольцо.rx}" ry="${кольцо.ry}"/>`;
 
-  const pairCount = {};
-  edges.forEach(e => {
-    const key = [e.from, e.to].sort().join('|');
-    pairCount[key] = (pairCount[key] || 0) + 1;
-  });
-
-  edges.forEach(e => {
-    const a = pos[e.from], b = pos[e.to];
-    if (!a || !b) return;
-    const pairKey = [e.from, e.to].sort().join('|');
-    const bidirectional = pairCount[pairKey] > 1;
-    const dx0 = b.x - a.x, dy0 = b.y - a.y;
-    const len0 = Math.hypot(dx0, dy0) || 1;
-    const perp = { x: -dy0 / len0, y: dx0 / len0 };
-  
-  // 1. Смещаем координаты старта и конца по перпендикуляру для двусторонних связей
-  // Вектор perp сам разносит встречные линии в разные стороны.
-  const offset = bidirectional ? 14 : 0; 
-  const aShifted = { x: a.x + perp.x * offset, y: a.y + perp.y * offset };
-  const bShifted = { x: b.x + perp.x * offset, y: b.y + perp.y * offset };
-
-  const startPad = nodeRadius(nodes.find(nd => nd.id === e.from) || {}) + 7;
-  const endPad = nodeRadius(nodes.find(nd => nd.id === e.to) || {}) + 7;
-  
-  // 2. Вычисляем точки старта и конца на краях аватарок, используя смещенные координаты
-  const start = shortenToward(bShifted, aShifted, startPad);
-  const end = shortenToward(aShifted, bShifted, endPad);
-  
-  // 3. Строим прямую линию (L) и находим ее математическую середину для бейджа
-  const d = `M ${start.x.toFixed(1)} ${start.y.toFixed(1)} L ${end.x.toFixed(1)} ${end.y.toFixed(1)}`;
-  // Встречные связи (А→Б и Б→А) идут параллельно: значки у каждой ближе к
-  // своему началу, иначе оба значка и подписи ложатся в одну середину.
-  const t = bidirectional ? .36 : .5;
-  const lp = { x: start.x + (end.x - start.x) * t, y: start.y + (end.y - start.y) * t };
-    const type = видСвязи(e);
-    const meta = relationVisualMeta(type);
-    // Directional key: A=>B and B=>A are distinct clickable relations.
+  // Связь — дуга, слегка прогнутая к центру: у соседей по кругу она идёт
+  // вдоль круга, у дальних — через середину, но мягко, без острых углов.
+  const отступ = (P, C, pad) => { const dx = C.x - P.x, dy = C.y - P.y, l = Math.hypot(dx, dy) || 1; return { x: P.x + dx / l * pad, y: P.y + dy / l * pad }; };
+  const ф = (v) => v.toFixed(1);
+  for (const п of пары) {
+    const e = п.туда, a = pos[e.from], b = pos[e.to];
+    if (!a || !b) continue;
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const C = { x: mx + (cx - mx) * .3, y: my + (cy - my) * .3 };
+    const взаимно = Boolean(п.обратно);
+    const s = отступ(a, C, nodeRadius(поИд.get(e.from) || {}) + 5);
+    const t = отступ(b, C, nodeRadius(поИд.get(e.to) || {}) + (взаимно ? 5 : 8));
+    const d = `M ${ф(s.x)} ${ф(s.y)} Q ${ф(C.x)} ${ф(C.y)} ${ф(t.x)} ${ф(t.y)}`;
     const edgeKey = `${e.from}=>${e.to}`;
     const label = String(e.label || '').trim();
-    // Подпись связи переносится на строки (до трёх), а не обрезается многоточием:
-    // wrapRelationLabel режет по словам, длинные слова — по символам.
-    // В плотном графе (n >= 18) строка короче, чтобы подписи не наезжали друг на друга.
-    const labelLines = wrapRelationLabel(label, n >= 18 ? 16 : 22);
-    const labelLineH = 11;
-    // Блок поднимаем так, чтобы его низ остался там же, где была одиночная строка.
-    // У встречной связи подпись уходит на внешнюю сторону своей линии.
-    const lx = bidirectional ? lp.x + perp.x * (18 + labelLines.length * labelLineH / 2) : lp.x;
-    const labelBaseY = bidirectional
-      ? lp.y + perp.y * (18 + labelLines.length * labelLineH / 2) - (labelLines.length * labelLineH) / 2 + 8
-      : lp.y - 15 - (labelLines.length - 1) * labelLineH;
-    const labelTspans = labelLines
-      .map((ln, li) => `<tspan x="${lx.toFixed(1)}" dy="${li === 0 ? 0 : labelLineH}">${escapeHtml(ln)}</tspan>`)
-      .join('');
-    const markerId = `${markerBase}-arr-${type}`;
-    // Wide invisible hit target sits directly under the visible line. This makes
-    // relations easy to tap/click on both desktop and touch screens without
-    // making the visual line thicker.
-    // Полный текст связи (data-edge-label) и направление — только у самой
-    // линии: их читает инспектор. Линия, её полоса под палец, значок и подпись
-    // несут лишь ключи для подсветки — в графе на 70 связей это треть разметки.
-    const ключи = `data-rel-type="${type}" data-edge-from="${escapeHtml(e.from)}" data-edge-to="${escapeHtml(e.to)}" data-edge-key="${escapeHtml(edgeKey)}"`;
-    const встречная = `data-rel-bidir="${bidirectional ? 'true' : 'false'}"`;
-    svg += `<path class="hud-rel-edge-hit" ${ключи} ${встречная} d="${d}"/>`;
-    svg += `<path class="hud-rel-edge hud-rel-${type}" ${ключи} data-edge-direction="${escapeHtml(edgeKey)}" data-edge-label="${escapeHtml(label)}" ${встречная} d="${d}" marker-end="url(#${markerId})"/>`;
-    svg += `<g class="hud-rel-edge-badge" ${ключи} ${встречная}><circle cx="${lp.x.toFixed(1)}" cy="${lp.y.toFixed(1)}" r="10" class="hud-rel-edge-dot hud-rel-${type}"/><text x="${lp.x.toFixed(1)}" y="${(lp.y + 3.3).toFixed(1)}" text-anchor="middle">${meta.icon}</text></g>`;
-    svg += `<text class="hud-rel-edge-label" ${ключи} ${встречная} x="${lx.toFixed(1)}" y="${labelBaseY.toFixed(1)}" text-anchor="middle">${labelTspans}</text>`;
-  });
+    const ключи = `data-rel-type="${п.типТуда}" data-rel-group="${п.группа}"${п.группа2 ? ` data-rel-group2="${п.группа2}"` : ''} data-edge-from="${escapeHtml(e.from)}" data-edge-to="${escapeHtml(e.to)}" data-edge-key="${escapeHtml(edgeKey)}" data-rel-bidir="${взаимно}"`;
+    // Полный текст (обе стороны) — только у видимой линии: его читает строка под графом.
+    svg += `<path class="hud-rel-edge hud-rel-${п.типТуда}" data-rel-type="${п.типТуда}" data-rel-group="${п.группа}"${п.группа2 ? ` data-rel-group2="${п.группа2}"` : ''} data-edge-from="${escapeHtml(e.from)}" data-edge-to="${escapeHtml(e.to)}" data-edge-key="${escapeHtml(edgeKey)}" data-rel-bidir="${взаимно}" data-edge-direction="${escapeHtml(edgeKey)}" data-edge-label="${escapeHtml(label)}"`
+      + (взаимно ? ` data-back-type="${п.типОбратно}" data-back-label="${escapeHtml(String(п.обратно.label || '').trim())}"` : ` marker-end="url(#${markerBase}-arr-${п.группа})"`)
+      + ` d="${d}"/>`;
+    svg += `<path class="hud-rel-edge-hit" ${ключи} d="${d}"/>`;
+    svg += `<path class="hud-rel-flow" ${ключи} d="${d}"/>`;
+  }
 
-  nodes.forEach(node => {
-    const p = pos[node.id];
+  // С кем у человека связь с игроком — тем цветом его ободок.
+  const я = nodes.find(nd => nd.isUser);
+  const кИгроку = new Map();
+  if (я) for (const п of пары) {
+    const e = п.туда;
+    if (e.from !== я.id && e.to !== я.id) continue;
+    const другой = e.from === я.id ? e.to : e.from;
+    // Как он относится к игроку; если молчит — как игрок к нему.
+    кИгроку.set(другой, e.from === другой ? п.группа : п.обратно ? п.группа2 : п.группа);
+  }
+
+  for (const node of orderedNodes) {
+    const p = pos[node.id], м = подписи[node.id];
+    if (!p || !м) continue;
     const r = nodeRadius(node);
     const color = HUD_AVATAR_COLORS[hudHashSeed(node.name) % HUD_AVATAR_COLORS.length];
     const clipId = `${markerBase}-c-${escId(node.id)}`;
@@ -713,65 +806,89 @@ export function buildRelGraphHTML(hudData, uid, дайХоды = null, опци�
       const av = getAvatarUrl(node.name, node.isPrimary);
       url = (av && av.url) || '';
     }
-    const видимое = имяБезПриставки(node.name);
-    const short = видимое.length > 18 ? видимое.slice(0, 17) + '…' : видимое;
     const roleClass = relNodeRoleClass(node);
-    // Подпись роли над узлом. Была английской, а у главного персонажа —
-    // сырой макрос «{{char}}» прямо на экране.
-    const roleText = node.isUser ? 'ТЫ' : node.isPrimary ? 'ГЕРОЙ' : 'НПС';
+    const roleText = node.isUser ? 'ТЫ' : node.isPrimary ? 'ГЕРОЙ' : '';
+    const связь = кИгроку.get(node.id);
     svg += `<g class="hud-rel-node ${roleClass}" data-node-id="${escapeHtml(node.id)}" data-node-name="${escapeHtml(node.name)}">`;
-    svg += `<circle class="hud-rel-node-halo" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r + 7}"/>`;
-    svg += `<circle class="hud-rel-node-bg" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" style="fill:${color}"/>`;
-    svg += `<clipPath id="${clipId}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r - 2}"/></clipPath>`;
-    svg += `<text class="hud-rel-initials" x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central">${escapeHtml(commentInitials(имяБезПриставки(node.name)))}</text>`;
-    if (url) svg += `<image href="${escapeHtml(url)}" x="${(p.x - r + 2).toFixed(1)}" y="${(p.y - r + 2).toFixed(1)}" width="${(r * 2 - 4).toFixed(1)}" height="${(r * 2 - 4).toFixed(1)}" clip-path="url(#${clipId})" preserveAspectRatio="xMidYMid slice"/>`;
-    svg += `<circle class="hud-rel-ring" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="none"/>`;
-    svg += `<rect class="hud-rel-node-pill" x="${(p.x - 42).toFixed(1)}" y="${(p.y + r + 8).toFixed(1)}" width="84" height="22" rx="11"/>`;
-    svg += `<text class="hud-rel-name" x="${p.x.toFixed(1)}" y="${(p.y + r + 22.5).toFixed(1)}" text-anchor="middle">${escapeHtml(short)}</text>`;
-    svg += `<text class="hud-rel-role" x="${p.x.toFixed(1)}" y="${(p.y - r - 8).toFixed(1)}" text-anchor="middle">${escapeHtml(roleText)}</text>`;
+    svg += `<circle class="hud-rel-aura" cx="${ф(p.x)}" cy="${ф(p.y)}" r="${r + 7}"/>`;
+    svg += `<circle class="hud-rel-node-bg" cx="${ф(p.x)}" cy="${ф(p.y)}" r="${r}" style="fill:${color}"/>`;
+    svg += `<clipPath id="${clipId}"><circle cx="${ф(p.x)}" cy="${ф(p.y)}" r="${r - 2}"/></clipPath>`;
+    svg += `<text class="hud-rel-initials" x="${ф(p.x)}" y="${ф(p.y)}" text-anchor="middle" dominant-baseline="central">${escapeHtml(commentInitials(имяБезПриставки(node.name)))}</text>`;
+    if (url) svg += `<image href="${escapeHtml(url)}" x="${ф(p.x - r + 2)}" y="${ф(p.y - r + 2)}" width="${ф(r * 2 - 4)}" height="${ф(r * 2 - 4)}" clip-path="url(#${clipId})" preserveAspectRatio="xMidYMid slice"/>`;
+    svg += `<circle class="hud-rel-ring" cx="${ф(p.x)}" cy="${ф(p.y)}" r="${r}" fill="none"${связь && !node.isUser ? ` data-rel-group="${связь}"` : ''}/>`;
+    svg += `<text class="hud-rel-name" x="${ф(м.x)}" y="${ф(м.имяY)}" text-anchor="${м.якорь}" data-i18n-skip>${escapeHtml(короткие.get(node.id))}</text>`;
+    svg += `<text class="hud-rel-word" data-w="${escapeHtml(node.id)}" x="${ф(м.x)}" y="${ф(м.словоY)}" text-anchor="${м.якорь}"${м.вверх ? ' data-up="1"' : ''} data-i18n-skip></text>`;
+    // Роль — плашкой на нижнем краю кружка: подпись сбоку к центру ложилась
+    // на линии связей и терялась в них.
+    if (roleText) {
+      const ш = roleText.length * РАЗМ.роль * .78 + 14;
+      svg += `<g class="hud-rel-badge" aria-hidden="true"><rect x="${ф(p.x - ш / 2)}" y="${ф(p.y + r - 10)}" width="${ф(ш)}" height="19" rx="9.5"/>`
+        + `<text class="hud-rel-role" x="${ф(p.x)}" y="${ф(p.y + r + 4.4)}" text-anchor="middle">${roleText}</text></g>`;
+    }
     svg += `</g>`;
-  });
-  // Close only the SVG stage here. Keep .hud-rel-graph open so the legend
-  // and inspector below belong to the same interactive graph element.
-  // This is important when the graph is portaled to <body> in expanded mode:
-  // the controls must travel with the graph instead of staying behind in Memory.
+  }
+  // Закрываем только сцену: легенда и строка под графом — внутри того же
+  // .hud-rel-graph и при раскрытии переезжают в body вместе с ним.
   svg += `</svg></div>`;
   // Дерево шире телефона: сверху — масштаб (мельче / вписать / крупнее), под
   // ним — прокручиваемая сцена. Масштаб ставит events.js (семьяМасштаб).
   if (семья) svg += сценаСемьи(семья, опции.рисоватьДрево);
 
-  // Типов теперь два десятка, и списком «все подряд» легенда занимала бы
-  // пол-экрана. Показываем только те, что действительно есть в этом графе,
-  // в привычном порядке.
-  const порядокТипов = ['love','forbidden','friend','group','family','parent','child','sibling',
-    'boss','subordinate','mentor','student','debt','accomplice','jealous','fear','suspicious','hostile','neutral','other'];
-  const встречаются = new Set(edges.map(видСвязи));
-  const legendTypes = порядокТипов.filter(t => встречаются.has(t));
-  const legend = legendTypes.map(type => {
-    const meta = relationVisualMeta(type);
-    return `<button type="button" class="hud-rel-legend-item" data-rel-filter="${type}" title="Показать только связи: ${escapeHtml(meta.label)}"><i class="hud-rel-legend-dot hud-rel-${type}"></i><span>${escapeHtml(meta.label)}</span></button>`;
-  }).join('');
+  // Легенда — только цвета, что есть в графе; нажатие оставляет связи этого цвета.
+  const есть = new Set(пары.flatMap(п => [п.группа, п.группа2]).filter(Boolean));
+  const legend = ГРУППЫ_ГРАФА.filter(([г]) => есть.has(г)).map(([г, подпись]) =>
+    `<button type="button" class="hud-rel-legend-item" data-rel-filter="${г}" title="Показать только связи: ${подпись}"><i class="hud-rel-legend-dot" data-rel-group="${г}"></i><span>${подпись}</span></button>`).join('')
+    + `<span class="hud-rel-key" aria-hidden="true"><i class="is-both"></i><span>взаимно</span><i class="is-one"></i><span>с одной стороны</span></span>`;
 
-  return `<div class="hud-row full-width"><div class="hud-rel-shell">${svg}<div class="hud-rel-bottom"><div class="hud-rel-legend">${legend}</div><div class="hud-rel-inspector"><div class="hud-rel-inspector-main">Выбери персонажа или связь</div><div class="hud-rel-inspector-sub">Клик по узлу подсветит его окружение</div></div></div></div></div></div>`;
+  return `<div class="hud-row full-width"><div class="hud-rel-shell">${svg}<div class="hud-rel-bottom"><div class="hud-rel-legend">${legend}</div><div class="hud-rel-inspector" aria-live="polite"><div class="hud-rel-inspector-main">Выбери персонажа или связь</div><div class="hud-rel-inspector-sub">Клик по узлу подсветит его окружение</div></div></div></div></div></div>`;
 }
+
+// Слова одной стороны о другой по видимой линии пары: { текст, группа } или null.
+function словаПары(линия, кто) {
+  if (!линия) return null;
+  const d = линия.dataset;
+  if (d.edgeFrom === кто) return { текст: d.edgeLabel || '', группа: d.relGroup || 'calm' };
+  if (d.relBidir === 'true' && d.edgeTo === кто) return { текст: d.backLabel || '', группа: d.relGroup2 || d.relGroup || 'calm' };
+  return null;
+}
+
+const связейСлово = (n) => { const к = n % 10, с = n % 100; return к === 1 && с !== 11 ? 'связь' : к >= 2 && к <= 4 && (с < 12 || с > 14) ? 'связи' : 'связей'; };
+const подписьГруппы = (г) => (ГРУППЫ_ГРАФА.find(([к]) => к === г) || [, 'Прочее'])[1];
 
 function updateRelGraphInspector(graphEl) {
   if (!graphEl) return;
   const main = graphEl.querySelector('.hud-rel-inspector-main');
   const sub = graphEl.querySelector('.hud-rel-inspector-sub');
   if (!main || !sub) return;
+  const нов = graphEl.classList.contains('is-v2');
 
   const focusNode = graphEl.dataset.focusNode || '';
   const focusEdge = graphEl.dataset.focusEdge || '';
   const focusType = graphEl.dataset.focusType || '';
+  // В data-edge-from лежит служебный ключ узла, а не имя.
+  const имяУзла = (id) => graphEl.querySelector(`.hud-rel-node[data-node-id="${CSS.escape(id)}"]`)?.dataset.nodeName || id;
+  const имя = (id) => `<b data-i18n-skip>${escapeHtml(имяБезПриставки(имяУзла(id)))}</b>`;
+  const строка = (группа, кто, текст, ответ) => `<li data-rel-group="${escapeHtml(группа)}"><i aria-hidden="true"></i>${кто}<span>${текст}</span>${ответ ? `<small>${ответ}</small>` : ''}</li>`;
+  // Короткая часть (её видно на графе) — жирным, остальное — обычным.
+  const текстСвязи = (т) => { const к = короткаяПодпись(т); return к && к.length < т.length && т.startsWith(к) ? `<b class="hud-rel-short">${escapeHtml(к)}</b>${escapeHtml(т.slice(к.length))}` : escapeHtml(т); };
+  const слова = (т) => т ? `<span data-i18n-skip>${текстСвязи(т)}</span>` : '<em>ничего не сказано</em>';
 
   if (focusEdge) {
-    const edge = graphEl.querySelector(`.hud-rel-edge[data-edge-key=\"${CSS.escape(focusEdge)}\"]`);
-    const label = graphEl.querySelector(`.hud-rel-edge-label[data-edge-key=\"${CSS.escape(focusEdge)}\"]`);
-    // В data-edge-from лежит служебный ключ узла («tristankingsley»), а не имя.
-    const имяУзла = (id) => graphEl.querySelector(`.hud-rel-node[data-node-id="${CSS.escape(id)}"]`)?.dataset.nodeName || id;
-    const from = edge?.dataset.edgeFrom ? имяУзла(edge.dataset.edgeFrom) : 'Персонаж';
-    const to = edge?.dataset.edgeTo ? имяУзла(edge.dataset.edgeTo) : 'Персонаж';
+    const edge = graphEl.querySelector(`.hud-rel-edge[data-edge-key="${CSS.escape(focusEdge)}"]`);
+    const label = graphEl.querySelector(`.hud-rel-edge-label[data-edge-key="${CSS.escape(focusEdge)}"]`);
+    const a = edge?.dataset.edgeFrom || '', b = edge?.dataset.edgeTo || '';
+    if (нов && edge) {
+      const взаимно = edge.dataset.relBidir === 'true';
+      main.innerHTML = `${имя(a)} <span class="hud-rel-arrow" aria-hidden="true">${взаимно ? '⇄' : '→'}</span> ${имя(b)}`;
+      const ab = словаПары(edge, a), ba = словаПары(edge, b);
+      sub.innerHTML = `<ul class="hud-rel-ties">`
+        + строка(ab?.группа || 'calm', имя(a), слова(ab?.текст))
+        + строка(ba?.группа || 'calm', имя(b), слова(ba?.текст))
+        + `</ul>`;
+      return;
+    }
+    const from = a ? имяУзла(a) : 'Персонаж';
+    const to = b ? имяУзла(b) : 'Персонаж';
     const relationText = edge?.dataset.edgeLabel || label?.textContent.trim() || 'Выбранная связь';
     main.textContent = `${from} → ${to}`;
     sub.textContent = relationText || 'Выбранная связь';
@@ -779,19 +896,43 @@ function updateRelGraphInspector(graphEl) {
   }
 
   if (focusNode) {
-    const node = graphEl.querySelector(`.hud-rel-node[data-node-id=\"${CSS.escape(focusNode)}\"]`);
+    const node = graphEl.querySelector(`.hud-rel-node[data-node-id="${CSS.escape(focusNode)}"]`);
     const name = node?.dataset.nodeName || focusNode;
-    const count = Array.from(graphEl.querySelectorAll('.hud-rel-edge')).filter(edge =>
-      edge.dataset.edgeFrom === focusNode || edge.dataset.edgeTo === focusNode
-    ).length;
+    const линии = Array.from(graphEl.querySelectorAll('.hud-rel-edge')).filter(edge =>
+      edge.dataset.edgeFrom === focusNode || edge.dataset.edgeTo === focusNode);
+    const count = линии.length;
+    if (нов) {
+      main.innerHTML = `${имя(focusNode)} <small class="hud-rel-count">${count ? `<span>${count}</span> <span>${связейСлово(count)} с персонажем</span>` : '<span>Связей пока нет</span>'}</small>`;
+      const важность = (г) => { const i = ВАЖНОСТЬ_ГРУПП.indexOf(г); return i < 0 ? 99 : i; };
+      let ответы = false;
+      const ряды = линии.map(линия => {
+        const другой = линия.dataset.edgeFrom === focusNode ? линия.dataset.edgeTo : линия.dataset.edgeFrom;
+        const мои = словаПары(линия, focusNode), его = словаПары(линия, другой);
+        const главное = мои || его;
+        const ответ = мои && его && его.текст ? `↩ <span data-i18n-skip>${escapeHtml(его.текст)}</span>` : '';
+        const текст = мои ? слова(мои.текст) : `↩ ${слова(его?.текст)}`;
+        if (!мои || ответ) ответы = true;
+        return { г: главное?.группа || 'calm', html: строка(главное?.группа || 'calm', имя(другой), текст, ответ) };
+      }).sort((x, y) => важность(x.г) - важность(y.г));
+      sub.innerHTML = ряды.length
+        ? `<ul class="hud-rel-ties">${ряды.map(р => р.html).join('')}</ul>` + (ответы ? `<p class="hud-rel-note">↩ — <span>слова другой стороны</span></p>` : '')
+        : '';
+      return;
+    }
     main.textContent = name;
     sub.textContent = count ? `${count} связ${count === 1 ? 'ь' : 'и'} с персонажем` : 'Связей пока нет';
     return;
   }
 
   if (focusType) {
+    if (нов) {
+      const count = graphEl.querySelectorAll(`.hud-rel-edge[data-rel-group="${CSS.escape(focusType)}"], .hud-rel-edge[data-rel-group2="${CSS.escape(focusType)}"]`).length;
+      main.innerHTML = `<i class="hud-rel-legend-dot" data-rel-group="${escapeHtml(focusType)}" aria-hidden="true"></i> <span>${подписьГруппы(focusType)}</span>`;
+      sub.innerHTML = `<span>${count}</span> <span>${связейСлово(count)} этого типа</span>`;
+      return;
+    }
     const meta = relationVisualMeta(focusType);
-    const count = graphEl.querySelectorAll(`.hud-rel-edge[data-rel-type=\"${CSS.escape(focusType)}\"]`).length;
+    const count = graphEl.querySelectorAll(`.hud-rel-edge[data-rel-type="${CSS.escape(focusType)}"]`).length;
     main.textContent = meta.label;
     sub.textContent = `${count} связ${count === 1 ? 'ь' : 'и'} этого типа`;
     return;
@@ -803,15 +944,16 @@ function updateRelGraphInspector(graphEl) {
 
 export function applyRelGraphFocus(graphEl, focusNodeId, focusEdgeKey, focusType) {
   if (!graphEl) return;
+  const нов = graphEl.classList.contains('is-v2');
   const nodes = graphEl.querySelectorAll('.hud-rel-node');
-  const edges = graphEl.querySelectorAll('.hud-rel-edge, .hud-rel-edge-hit, .hud-rel-edge-badge');
+  const edges = graphEl.querySelectorAll('.hud-rel-edge, .hud-rel-edge-hit, .hud-rel-edge-badge, .hud-rel-flow');
   const labels = graphEl.querySelectorAll('.hud-rel-edge-label');
   const legendItems = graphEl.querySelectorAll('.hud-rel-legend-item');
   const activeNodeId = focusNodeId || '';
   const activeEdge = focusEdgeKey || '';
   const activeType = focusType || '';
   const activeEdgeEl = activeEdge
-    ? graphEl.querySelector(`.hud-rel-edge[data-edge-key=\"${CSS.escape(activeEdge)}\"]`)
+    ? graphEl.querySelector(`.hud-rel-edge[data-edge-key="${CSS.escape(activeEdge)}"]`)
     : null;
   const edgeNodes = activeEdgeEl
     ? [activeEdgeEl.dataset.edgeFrom || '', activeEdgeEl.dataset.edgeTo || '']
@@ -822,25 +964,34 @@ export function applyRelGraphFocus(graphEl, focusNodeId, focusEdgeKey, focusType
   graphEl.dataset.focusEdge = activeEdge;
   graphEl.dataset.focusType = activeType;
 
+  // В новом графе фильтр легенды — по цвету (группе), у пары их может быть два.
+  const поТипу = (el) => нов
+    ? el.dataset.relGroup === activeType || el.dataset.relGroup2 === activeType
+    : el.dataset.relType === activeType;
+
   nodes.forEach(node => {
     const id = node.dataset.nodeId || '';
     const isFocusedNode = Boolean(activeNodeId) && id === activeNodeId;
     // When a line is selected BOTH endpoints are highlighted as first-class targets.
     const isEdgeEndpoint = Boolean(activeEdge) && edgeNodes.includes(id);
-    const isTypeRelated = Boolean(activeType) && Array.from(edges).some(e => e.dataset.relType === activeType && (e.dataset.edgeFrom === id || e.dataset.edgeTo === id));
-    const isActive = isFocusedNode || isEdgeEndpoint || isTypeRelated;
+    const isTypeRelated = Boolean(activeType) && Array.from(edges).some(e => поТипу(e) && (e.dataset.edgeFrom === id || e.dataset.edgeTo === id));
+    const isNeighbour = нов && Boolean(activeNodeId) && !isFocusedNode && Array.from(edges).some(e => (e.dataset.edgeFrom === activeNodeId && e.dataset.edgeTo === id) || (e.dataset.edgeTo === activeNodeId && e.dataset.edgeFrom === id));
+    const isActive = isFocusedNode || isEdgeEndpoint || isTypeRelated || isNeighbour;
     const shouldDim = hasFocus && !isActive;
     node.classList.toggle('is-focused', isFocusedNode || isEdgeEndpoint);
     node.classList.toggle('is-edge-endpoint', isEdgeEndpoint);
     node.classList.toggle('is-active-line', isEdgeEndpoint || isTypeRelated);
+    node.classList.toggle('is-neighbour', isNeighbour);
     node.classList.toggle('is-dimmed', shouldDim);
 
-    if (isEdgeEndpoint) {
+    // Прежний граф раздвигал концы выбранной связи; в новом линия одна на пару,
+    // и сдвиг только отрывал её от кружков.
+    if (!нов && isEdgeEndpoint) {
       const [from] = edgeNodes;
       const dx = id === from ? 14 : -14;
       const dy = id === from ? -10 : 10;
       node.setAttribute('transform', `translate(${dx} ${dy})`);
-    } else {
+    } else if (node.hasAttribute('transform')) {
       node.setAttribute('transform', 'translate(0 0)');
     }
   });
@@ -849,18 +1000,31 @@ export function applyRelGraphFocus(graphEl, focusNodeId, focusEdgeKey, focusType
     const from = edge.dataset.edgeFrom || '';
     const to = edge.dataset.edgeTo || '';
     const key = `${from}=>${to}`;
-    const type = edge.dataset.relType || '';
     const isActiveByNode = Boolean(activeNodeId) && (from === activeNodeId || to === activeNodeId);
     const isActiveByEdge = Boolean(activeEdge) && key === activeEdge;
-    const isActiveByType = Boolean(activeType) && type === activeType;
+    const isActiveByType = Boolean(activeType) && поТипу(edge);
     const isActive = isActiveByNode || isActiveByEdge || isActiveByType;
     // is-flowing — только у стрелки, по которой ткнули напрямую. Клик по узлу
     // или фильтр легенды подсвечивают связи, но бегущий пунктир не запускают.
     // focusEdgeKey всегда один, поэтому одновременно течёт ровно одна стрелка.
-    edge.classList.toggle('is-flowing', isActiveByEdge);
+    // В новом графе бегут точки (.hud-rel-flow), а сама линия не мигает.
+    if (!нов) {
+      edge.classList.toggle('is-flowing', isActiveByEdge);
+      edge.classList.toggle('is-pulsing', isActive);
+    }
     edge.classList.toggle('is-active', isActive);
     edge.classList.toggle('is-dimmed', hasFocus && !isActive);
-    edge.classList.toggle('is-pulsing', isActive);
+    // Выбран человек — его линии в цвет ЕГО отношения: у Брэндона к Лейле
+    // любовь, у Лейлы к Брэндону — прочее, и линия перекрашивается вслед за
+    // выбором. Если он о другом молчит — цвет слов другого.
+    if (нов) {
+      let своё = '';
+      if (isActiveByNode) {
+        const d = edge.dataset;
+        своё = d.edgeFrom === activeNodeId ? d.relGroup : d.relBidir === 'true' ? (d.relGroup2 || d.relGroup) : d.relGroup;
+      }
+      if (своё) edge.dataset.focusGroup = своё; else delete edge.dataset.focusGroup;
+    }
   });
 
   labels.forEach(label => {
@@ -875,6 +1039,48 @@ export function applyRelGraphFocus(graphEl, focusNodeId, focusEdgeKey, focusType
     label.classList.toggle('is-active', isActive);
     label.classList.toggle('is-dimmed', hasFocus && !isActive);
   });
+
+  // Слова связи под именами: у соседей выбранного — что он о них говорит (или
+  // «↩» и их слова о нём), у концов выбранной линии — каждый о другом.
+  if (нов) {
+    const слова = new Map();
+    const линии = graphEl.querySelectorAll('.hud-rel-edge');
+    if (activeNodeId) {
+      линии.forEach(л => {
+        const d = л.dataset;
+        if (d.edgeFrom !== activeNodeId && d.edgeTo !== activeNodeId) return;
+        const другой = d.edgeFrom === activeNodeId ? d.edgeTo : d.edgeFrom;
+        const мои = словаПары(л, activeNodeId), его = словаПары(л, другой);
+        if (мои && мои.текст) слова.set(другой, { т: словоСвязи(мои.текст), г: мои.группа });
+        else if (его && его.текст) слова.set(другой, { т: словоСвязи(его.текст, '↩ '), г: его.группа });
+      });
+    } else if (activeEdgeEl) {
+      const [a, b] = edgeNodes;
+      const ab = словаПары(activeEdgeEl, a), ba = словаПары(activeEdgeEl, b);
+      // Под каждым — слова о нём другой стороны.
+      if (ab && ab.текст) слова.set(b, { т: словоСвязи(ab.текст), г: ab.группа });
+      if (ba && ba.текст) слова.set(a, { т: словоСвязи(ba.текст), г: ba.группа });
+    }
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    graphEl.querySelectorAll('.hud-rel-word').forEach(w => {
+      const с = слова.get(w.dataset.w);
+      // Строки — отдельными tspan; над верхним именем вторая строка ближе к
+      // имени, первая выше: блок растёт вверх.
+      w.textContent = '';
+      if (с) {
+        const x = w.getAttribute('x'), шаг = 21;
+        с.т.forEach((строка, i) => {
+          const t = document.createElementNS(SVG_NS, 'tspan');
+          t.setAttribute('x', x);
+          t.setAttribute('dy', String(i === 0 ? (w.dataset.up ? -(с.т.length - 1) * шаг : 0) : шаг));
+          t.textContent = строка;
+          w.appendChild(t);
+        });
+      }
+      if (с) w.dataset.relGroup = с.г; else delete w.dataset.relGroup;
+      w.classList.toggle('is-on', Boolean(с));
+    });
+  }
 
   legendItems.forEach(item => item.classList.toggle('is-selected', item.dataset.relFilter === activeType));
   updateRelGraphInspector(graphEl);
@@ -974,6 +1180,9 @@ export function растянутьСвойВид(graphEl) {
 function подогнатьХолст(graphEl, раскрыт) {
   const svg = graphEl.querySelector('.hud-rel-svg');
   if (!svg) return;
+  // Новый граф уже подрезан при сборке — с местом под слова связи, которые
+  // появляются по нажатию; подрезка по видимым подписям их обрезала бы.
+  if (раскрыт && graphEl.classList.contains('is-v2')) return;
   if (!раскрыт || window.innerWidth > 680) {
     if (svg.dataset.fullViewBox) { svg.setAttribute('viewBox', svg.dataset.fullViewBox); delete svg.dataset.fullViewBox; }
     return;
@@ -981,7 +1190,7 @@ function подогнатьХолст(graphEl, раскрыт) {
   const полный = svg.dataset.fullViewBox || svg.getAttribute('viewBox');
   svg.setAttribute('viewBox', полный);
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  svg.querySelectorAll('.hud-rel-node-halo, .hud-rel-node text, text.hud-rel-edge-label').forEach(e => {
+  svg.querySelectorAll('.hud-rel-node-halo, .hud-rel-aura, .hud-rel-node text, text.hud-rel-edge-label').forEach(e => {
     try { const b = e.getBBox(); if (!b.width && !b.height) return;
       x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); } catch (_) {}
   });
