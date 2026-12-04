@@ -18,23 +18,23 @@
 // Картинка у «Фото» — только наш сжатый снимок в метаданных чата, рядом с
 // обоями этого владельца (render/phone-settings.js). Ссылок на чужие сайты нет.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.46-omega.1';
-import { settings } from '../settings.js?v=23.90.46-omega.1';
-import { градусы } from '../units.js?v=23.90.46-omega.1';
-import { английский } from '../i18n.js?v=23.90.46-omega.1';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.46-omega.1';
-import { G_ICONS } from './icons.js?v=23.90.46-omega.1';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.46-omega.1';
-import { разобратьПогоду, записьЗдоровья, склеитьЗдоровье, небо, КАРТИНКА_СНИМКА } from './phone-extra.js?v=23.90.46-omega.1';
-import { музыкаТелефона } from './music.js?v=23.90.46-omega.1';
-import { avaFace, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.46-omega.1';
-import { безШапокСообщения } from './msg-parts.js?v=23.90.46-omega.1';
-import { разобратьСообщение, непрочитанные, времяВСписке } from './msg-feed.js?v=23.90.46-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.46-omega.1';
-import { ВИДЖЕТЫ, виджетыНастроек, виджетДоступен, idВиджета, названиеВиджета } from './phone-widget-list.js?v=23.90.46-omega.1';
-import { жарЧеловекаПоДанным, предвестиеЖара, срокСловами } from './omega-heat.js?v=23.90.46-omega.1';
-import { владелецИгрок } from '../phone-owner.js?v=23.90.46-omega.1';
-export * from './phone-widget-list.js?v=23.90.46-omega.1';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.47-omega.1';
+import { settings } from '../settings.js?v=23.90.47-omega.1';
+import { градусы } from '../units.js?v=23.90.47-omega.1';
+import { английский } from '../i18n.js?v=23.90.47-omega.1';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.47-omega.1';
+import { G_ICONS } from './icons.js?v=23.90.47-omega.1';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.47-omega.1';
+import { разобратьПогоду, записьЗдоровья, склеитьЗдоровье, небо, КАРТИНКА_СНИМКА } from './phone-extra.js?v=23.90.47-omega.1';
+import { музыкаТелефона } from './music.js?v=23.90.47-omega.1';
+import { avaFace, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.47-omega.1';
+import { безШапокСообщения } from './msg-parts.js?v=23.90.47-omega.1';
+import { разобратьСообщение, непрочитанные, времяВСписке } from './msg-feed.js?v=23.90.47-omega.1';
+import { namesLikelySame } from '../names.js?v=23.90.47-omega.1';
+import { ВИДЖЕТЫ, виджетыНастроек, виджетДоступен, idВиджета, названиеВиджета } from './phone-widget-list.js?v=23.90.47-omega.1';
+import { жарЧеловекаПоДанным, предвестиеЖара, срокСловами } from './omega-heat.js?v=23.90.47-omega.1';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.47-omega.1';
+export * from './phone-widget-list.js?v=23.90.47-omega.1';
 
 
 // --- Мелочь ------------------------------------------------------------------

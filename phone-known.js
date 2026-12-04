@@ -12,8 +12,8 @@
 // Каждое имя предлагается не больше ПОКАЗОВ раз за чат (метаданные чата):
 // если модель решила, что человек владельцу не знаком, заметка не висит вечно.
 
-import { namesLikelySame } from './names.js?v=23.90.46-omega.1';
-import { имяБезПриставки } from './utils.js?v=23.90.46-omega.1';
+import { namesLikelySame } from './names.js?v=23.90.47-omega.1';
+import { имяБезПриставки } from './utils.js?v=23.90.47-omega.1';
 
 export const КЛЮЧ_МЕТЫ = 'hud_known_contacts';
 export const ПОКАЗОВ = 2;

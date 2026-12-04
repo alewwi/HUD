@@ -21,12 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.46-omega.1';
-import { escapeHtml } from './utils.js?v=23.90.46-omega.1';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.46-omega.1';
-import { т } from './i18n.js?v=23.90.46-omega.1';
-import { выборСводки } from './summary-fields.js?v=23.90.46-omega.1';
-import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.46-omega.1';
+import { settings, defaultSettings } from './settings.js?v=23.90.47-omega.1';
+import { escapeHtml } from './utils.js?v=23.90.47-omega.1';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.47-omega.1';
+import { т } from './i18n.js?v=23.90.47-omega.1';
+import { выборСводки } from './summary-fields.js?v=23.90.47-omega.1';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.47-omega.1';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -45,7 +45,9 @@ export const РАЗМЕР_HUD = [
   // Персонажи и доверие
   ['castMode', 'hud-cast-mode', 'main', 'all', 'all'], ['enableUserBlock', 'hud-enable-user', true, true, true], ['userAllFields', 'hud-user-all-fields', false, false, true],
   ['enablePerception', 'hud-enable-perception', false, true, true], ['enableCompanions', 'hud-enable-companions', false, true, true],
-  ['trustLocks', 'hud-trust-locks', false, true, true], ['trustPace', 'hud-trust-pace', false, true, true], ['trustColdStart', 'hud-trust-cold', false, false, true],
+  // «Холодный старт» — вне уровней, по вкусу (как характер истории): в «Полном»
+  // он резал до −10 и родню, которую модель забыла отметить ★.
+  ['trustLocks', 'hud-trust-locks', false, true, true], ['trustPace', 'hud-trust-pace', false, true, true],
   ['trustFlow', 'hud-trust-flow', false, true, true], ['enableScars', 'hud-enable-scars', false, true, true], ['scarHeal', 'hud-scar-heal', false, false, true],
   ['noticeDice', 'hud-notice-dice', false, true, true], ['noticeDiceUser', 'hud-notice-dice-user', false, false, true],
   // Тело и здоровье

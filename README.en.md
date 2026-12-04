@@ -675,7 +675,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.46-omega.1**:
+Test branch `omegaverse` — **23.90.47-omega.1**:
 
 - 🐺 Omegaverse settings work like the rest: three pictures under the switch, "Omegas in society" and "Who can carry" as buttons with a note; the "Heat and rut: every" list shows its arrow again.
 
@@ -683,7 +683,9 @@ Test branch `omegaverse` — **23.90.46-omega.1**:
 
 - 🐺 Omegaverse: secondary sex (alpha, beta, omega and your own kinds), scent, bond and nest in the card; heat and rut with their own calendar and the "Fuse" block; everything editable in ✎ mode. How to install — see "Test branch: omegaverse".
 
-The main version is **23.90.46**:
+The main version is **23.90.47**:
+
+- 🤝 A trust number set in ✎ no longer turns into −6: the edit is your choice, the pace and "Cold start" no longer cut it. 👪 Relatives from "Relationships" no longer start at "Cold". 📦 "Full" no longer turns on "Cold start".
 
 - 🕊 A trust scar can be forgiven: the wound closes, the model stops carrying it, the history stays. 🕸 The relations graph in seven colours, one line per pair; every family in the tree has its own colour, foster and adopted ties are dashed. 📱 Each phone in a group chat can have its own look, and the Gallery takes your own photo. Trust stages no longer cut old acquaintances.
 
