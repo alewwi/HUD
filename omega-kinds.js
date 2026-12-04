@@ -13,8 +13,8 @@
 // календарь течки и гона (render/omega-heat.js) и кто может выносить (cast.js).
 // settings.omegaKinds = [{ id, name, word, glyph, base, hint, color }].
 
-import { settings } from './settings.js?v=23.90.43-omega.1';
-import { escapeHtml } from './utils.js?v=23.90.43-omega.1';
+import { settings } from './settings.js?v=23.90.44-omega.1';
+import { escapeHtml } from './utils.js?v=23.90.44-omega.1';
 
 export const БАЗЫ_ВТОРИЧНОГО = [
   ['omega', 'как омега — течка, может выносить'],
@@ -181,7 +181,7 @@ export function подключитьСвоиВторичные(основа) {
     const в = список().find(x => x && x.id === ред.dataset.id);
     const имя = в ? String(в.name || в.word || '').trim() : '';
     // Окно подтверждения — только из настроек: распознаванию (карточки, тесты) оно не нужно.
-    const { уверены } = await import('./confirm-erase.js?v=23.90.43-omega.1');
+    const { уверены } = await import('./confirm-erase.js?v=23.90.44-omega.1');
     if (имя && !await уверены({ что: имя, текст: 'Модель перестанет о нём знать, а в карточках он станет просто словом без печати и без течки или гона.' })) return;
     settings.omegaKinds = список().filter(x => x && x.id !== ред.dataset.id);
     показать();

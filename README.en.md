@@ -675,7 +675,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.43-omega.1**:
+Test branch `omegaverse` — **23.90.44-omega.1**:
 
 - 🐺 Omegaverse settings work like the rest: three pictures under the switch, "Omegas in society" and "Who can carry" as buttons with a note; the "Heat and rut: every" list shows its arrow again.
 
@@ -683,7 +683,9 @@ Test branch `omegaverse` — **23.90.43-omega.1**:
 
 - 🐺 Omegaverse: secondary sex (alpha, beta, omega and your own kinds), scent, bond and nest in the card; heat and rut with their own calendar and the "Fuse" block; everything editable in ✎ mode. How to install — see "Test branch: omegaverse".
 
-The main version is **23.90.43**:
+The main version is **23.90.44**:
+
+- 🔁 A round shows its time: "round 4 · 5 min", and a tap opens every round of the scene with its start, end and length. One scene across midnight — one dice roll; old intimacy ("six years ago") rolls no dice; "Vera's mother" in the partner no longer makes the act Vera's.
 
 - 🧭 Clearer settings: a short line and "More" under each option, cost as dots ●●○, block tiles with pictures, "🩺 Something wrong?", search by complaint ("expensive", "lags"), a glossary and "Easy reading"; sections named by purpose, removing the HUD from a chat comes with a chat copy. 🌫 HUD windows are no longer see-through with "No Blur Effect", and the settings panel reads well on a light SillyTavern theme.
 

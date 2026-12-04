@@ -4,6 +4,21 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.44-omega.1 — 2026-12-04
+
+### Changed
+- The branch is updated to the main version 23.90.44: a round of intimacy shows its length, and a tap opens every round of the scene; one scene across midnight gets one conception roll, an old act from the past no longer rolls dice, and a note about the partner no longer credits the act to someone else (see below). This works for omegas in heat too.
+
+## 23.90.44 — 2026-12-04
+
+### New
+- 🔁 **The time of each round.** Intimacy used to have one time for the whole scene ("1 h 7 min"), and rounds were only a number. Now the current round shows how long it has lasted: "round 4 · 5 min". Tap the round to open a list of every round in the scene: when each one began and ended and how long it took, with the current one marked "ongoing". The HUD finds where a round began from past turns, and uses the round time when the model wrote it in "Last sex". On a phone the tab scrolls itself to the list. With no past turns the round pill looks as before.
+
+### Fixed
+- 🎲 **One scene across midnight — one dice roll.** Around midnight the model sometimes gives an act today's date with last night's time: at 00:05 it writes "15.06, 23:40". The HUD took that for a new act a day later — a second roll on a different cycle day. Now such an entry joins the same act.
+- 🕰 **Old intimacy from the past no longer rolls the dice now.** An undated entry like "more than six years ago, before the wedding" counted as fresh, and the conception chance used today's cycle day. Now the HUD reads how long ago it was in words — "3 days ago", "two weeks ago", "last year", "год назад" — and old intimacy rolls no dice.
+- 👥 **A note about the partner no longer credits the act to someone else.** "Partner: Ada Grey, the maid and Vera's mother" also counted for Vera, because of "Vera's mother". Now the HUD takes only the partners' own names: "his wife Vera", "её муж Павел", "Gleb von Grey" and a name in brackets are recognised, "Vera's mother" is not.
+
 ## 23.90.43-omega.1 — 2026-12-04
 
 ### Changed

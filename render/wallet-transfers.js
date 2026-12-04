@@ -12,8 +12,8 @@
 // операцию (тот же знак и сумма), HUD показывает её сам и поправляет баланс.
 // Только на экране: текст сообщений и снимок для модели не меняются.
 
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.43-omega.1';
-import { namesLikelySame, именемОт } from '../names.js?v=23.90.43-omega.1';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.44-omega.1';
+import { namesLikelySame, именемОт } from '../names.js?v=23.90.44-omega.1';
 
 const текст = (v) => String(v ?? '').trim();
 const ПУСТО = /^(?:|empty|none|null|unknown)$/i;

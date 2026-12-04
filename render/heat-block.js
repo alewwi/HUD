@@ -23,10 +23,10 @@
 // длится, прошлые течки и влечение по календарю. Анимации — только при
 // наведении или касании (css/views.css держит .hud-v на паузе).
 
-import { escapeHtml } from '../utils.js?v=23.90.43-omega.1';
-import { ико } from './view-icons.js?v=23.90.43-omega.1';
-import { срокСловами, предвестиеЖара, имяПоКлючу, своиДатыМожно } from './omega-heat.js?v=23.90.43-omega.1';
-import { полосаВлеченияЖара } from './cycle-libido.js?v=23.90.43-omega.1';
+import { escapeHtml } from '../utils.js?v=23.90.44-omega.1';
+import { ико } from './view-icons.js?v=23.90.44-omega.1';
+import { срокСловами, предвестиеЖара, имяПоКлючу, своиДатыМожно } from './omega-heat.js?v=23.90.44-omega.1';
+import { полосаВлеченияЖара } from './cycle-libido.js?v=23.90.44-omega.1';
 
 const ЧАС = 3600e3, ДЕНЬ = 864e5;
 const ФИТИЛЬ = 0.64;
