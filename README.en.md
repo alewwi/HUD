@@ -675,11 +675,15 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.40-species.1**:
+Test branch `species` — **23.90.42-species.1**:
 
 - 🧬 Species biology: a species questionnaire with its own cycle, conception and ways of carrying (live birth, egg laying, incubation); the HUD keeps the calendar itself and draws it in the card instead of the human cycle and pregnancy. Every field of the questionnaire has a "?" with an explanation. How to install — see "Test branch: species biology".
 
-The main version is **23.90.40**:
+The main version is **23.90.42**:
+
+- 💊 A stimulant or aphrodisiac no longer puts the character to sleep: while it works, living details no longer suggest tiredness and sleep and energy stays up, and once it clears the crash comes. A mix with a paralytic is a poisoning; a pacemaker or an implant is not a substance.
+
+- 📖 The diary is no longer written for your persona: the HUD hides such entries from the model. 📐 A custom SillyTavern theme no longer stretches HUD text to full width — no more gaps between words on phones.
 
 - 📇 Phone contacts now include people from the card and the lorebooks, not only from the latest messages: the HUD tells the model who is missing from the phone.
 

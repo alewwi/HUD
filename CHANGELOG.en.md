@@ -4,10 +4,31 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.42-species.1 — 2026-12-04
+
+### Changed
+- The branch is updated to the main version 23.90.42: a stimulant or aphrodisiac no longer puts the character to sleep (no tiredness or sleep while it works, a crash after), the diary is no longer written for your persona, and a custom SillyTavern theme no longer stretches HUD text to full width.
+
 ## 23.90.40-species.1 — 2026-12-04
 
 ### Changed
 - The branch is updated to the main version 23.90.40: phone contacts now include people from the card and the lorebooks, not only from the latest messages (see below).
+## 23.90.42 — 2026-12-04
+
+### Fixed
+- 💊 **A stimulant or aphrodisiac no longer puts the character to sleep.** When a substance was recorded in illnesses ("Acute effect of a stimulant") or the physiology said "under a stimulant", living details still nudged the model towards tiredness, and the substance itself went out as an illness — "barely upright, glassy-eyed". The model yawned, put the character to bed and dropped their energy, even though a stimulant lifts it for a while. Now:
+  - while the substance works, there is no tiredness cue; it has its own instead: pupils too wide, fingers drumming, talking fast, wide awake. An aphrodisiac gets hot, over-sensitive skin and desire that comes back almost at once (only when intimate cues are on);
+  - the model gets a rule: the energy is borrowed — no yawning or thoughts of sleep, energy and alertness stay up, while sore muscles and a battered body still show. The rule comes as soon as the substance appears, then follows the shared living-details rhythm (Rarer / Normal / More often). The energy description says the same, so it also holds when the HUD is written in a separate request;
+  - once the substance clears (or the model writes "comedown", "crash", "wearing off"), the crash comes: exhaustion, headache, chills, sleep pulling hard. One rule at the start; after that the crash cue fades as the person recovers;
+  - while a stimulant works, the "several days with almost no sleep" reminder waits: the days are counted, and the reminder arrives with the crash;
+  - a stimulant mixed with a paralytic or a sleeping drug is a poisoning, not a lift: the illness cue stays, and an aphrodisiac in the mix works as usual. A pacemaker or a neural implant is not a substance. The word "stimulant" somewhere in the text without "under the influence" gives only a faint cue, with no rule;
+  - turn off in the deep settings, "Living details" section: "stimulant", "crash after a stimulant", "aphrodisiac" — separately for characters and for you.
+
+## 23.90.41 — 2026-12-04
+
+### Fixed
+- 📖 **The diary is no longer written for you.** Only characters keep diaries, and the model's instruction says so plainly, yet the model sometimes still wrote an entry as your persona. Now the HUD hides such entries — in "Diary" and in "Body diary"; if the turn has no other entries, the tab does not appear. The HUD recognises you both by the persona name and by the name on your HUD card, and treats a namesake with a surname (with the persona "Mari", "Mari Bennett") as another person. Such an entry no longer adds a mood for you to the "Archive" mood map either.
+- 📐 **A custom SillyTavern theme no longer stretches HUD text to full width.** Many themes justify message text, and the HUD inherited it: on a narrow phone card huge gaps opened between words — in the diary, the news and everywhere else. The theme shield protected everything inside the card but not the card itself; now it protects the card too, and the HUD aligns its text to the left. The HUD's own newspaper justification (a news article, the "Noir" theme, the front page) stays on wide screens; on phones and in a narrow column it is left-aligned too, since without Russian hyphenation it made the same gaps.
 
 ## 23.90.40 — 2026-12-04
 

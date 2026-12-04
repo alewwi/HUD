@@ -10,34 +10,34 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.40-species.1';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.40-species.1';
-import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.40-species.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.40-species.1';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.40-species.1';
+import { settings } from './settings.js?v=23.90.42-species.1';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.42-species.1';
+import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.42-species.1';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.42-species.1';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.42-species.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.40-species.1';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.40-species.1';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.40-species.1';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.40-species.1';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.40-species.1';
-import { правилоВидов, полеВидаДляМодели, естьВиды as естьВидыВНастройках } from './species.js?v=23.90.40-species.1';
-import { скрытыеФактыВидов } from './render/species-facts.js?v=23.90.40-species.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.40-species.1';
-import { возрастТочно } from './render/babies.js?v=23.90.40-species.1';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.40-species.1';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.40-species.1';
-import { сжатьСхему } from './compact-fields.js?v=23.90.40-species.1';
-import { короткийПромпт } from './prompt-short.js?v=23.90.40-species.1';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.40-species.1';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.40-species.1';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.40-species.1';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.40-species.1';
-import { полДляМодели } from './manual-gender.js?v=23.90.40-species.1';
-import { правилоСостава } from './cast.js?v=23.90.40-species.1';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.40-species.1';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.40-species.1';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.40-species.1';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.42-species.1';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.42-species.1';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.42-species.1';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.42-species.1';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.42-species.1';
+import { правилоВидов, полеВидаДляМодели, естьВиды as естьВидыВНастройках } from './species.js?v=23.90.42-species.1';
+import { скрытыеФактыВидов } from './render/species-facts.js?v=23.90.42-species.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.42-species.1';
+import { возрастТочно } from './render/babies.js?v=23.90.42-species.1';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.42-species.1';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.42-species.1';
+import { сжатьСхему } from './compact-fields.js?v=23.90.42-species.1';
+import { короткийПромпт } from './prompt-short.js?v=23.90.42-species.1';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.42-species.1';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.42-species.1';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.42-species.1';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.42-species.1';
+import { полДляМодели } from './manual-gender.js?v=23.90.42-species.1';
+import { правилоСостава } from './cast.js?v=23.90.42-species.1';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.42-species.1';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.42-species.1';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.42-species.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -338,7 +338,7 @@ ${правилоТелефонаИгрока}${правилоPhoneST}
    "Pp": "[after childbirth, ONLY for a woman who has given birth in the story — otherwise omit. 'bf: breast, formula or mixed${заботаСтарины ? ' (formula here means a wet nurse or animal milk)' : ''}; lfd: time of the last breastfeed as HH:MM; brs: breasts — fullness, pain, leaking, nipples; sy: how she feels — healing, bleeding, tiredness, mood'. Keep it while she recovers and feeds]",` : ''}${цикл ? `
    "Mns": "[menstrual cycle, ONLY for someone with a uterus — never for a man, whoever he is with. 'cyd: cycle day, a number; cyl: cycle length, days; phs: menstrual, follicular, ovulation, luteal or late; nxt: next period date; pms: PMS window, dates; dly: days late, 0 if none; rsn: reason for a delay — stress, illness, contraception, pregnancy; empty if none'. Moves with story days: the day grows, the phase follows, the period comes on time unless something delays it. From a known pregnancy (Prg) until the period returns after birth — only 'phs: paused', no day count or delay]",` : ''}
    "Ph": "[physiology: bodily sensations right now — hunger, thirst, cold, pain, drowsiness${интим ? ', arousal' : ''}. What the body feels, not what it does. Not the phone]",
-${состояниеТела ? `   "Bs": "[body state, 0-100 each followed by a word: 'eng: energy; awk: alertness; sat: satiety; str: stress; slp: last night's sleep — hours and bedtime, and after several bad nights in a row also how many and the total, e.g. '1.5 h, 03:30; 5 nights: 9 h'; dut: the work or study duty ahead and when${мана ? `; mn: mana — the reserve their ${ф('magic', 'gift', 'magic or gift')} draws on, ONLY for someone ${ф('who wields magic', 'with a gift', 'who wields magic or has a gift')}` : ''}'. eng and awk never rise by themselves: only sleep or a nap, coffee or another stimulant, or adrenaline can raise them; otherwise they stay or fall, hour by hour, with effort, hunger and time awake. A lift from coffee or adrenaline is borrowed: when it wears off (coffee after a few hours, adrenaline soon after the danger passes) comes the crash — eng and awk drop hard, below where they were before it. Food fills sat; stress rises with danger and conflict${мана ? `; mana is spent by using ${ф('magic', 'the gift', 'magic or a gift')} and returns about ${МАНА_В_ЧАС} per hour of rest, fully after a night's sleep` : ''}]",
+${состояниеТела ? `   "Bs": "[body state, 0-100 each followed by a word: 'eng: energy; awk: alertness; sat: satiety; str: stress; slp: last night's sleep — hours and bedtime, and after several bad nights in a row also how many and the total, e.g. '1.5 h, 03:30; 5 nights: 9 h'; dut: the work or study duty ahead and when${мана ? `; mn: mana — the reserve their ${ф('magic', 'gift', 'magic or gift')} draws on, ONLY for someone ${ф('who wields magic', 'with a gift', 'who wields magic or has a gift')}` : ''}'. eng and awk never rise by themselves: only sleep or a nap, coffee or another stimulant, or adrenaline can raise them; otherwise they stay or fall, hour by hour, with effort, hunger and time awake. A lift from coffee, adrenaline or a stimulant drug is borrowed: while it works, eng and awk stay up whatever the hour; when it wears off (coffee after a few hours, adrenaline soon after the danger passes, a drug in Ill once it clears) comes the crash — eng and awk drop hard, below where they were before it. Food fills sat; stress rises with danger and conflict${мана ? `; mana is spent by using ${ф('magic', 'the gift', 'magic or a gift')} and returns about ${МАНА_В_ЧАС} per hour of rest, fully after a night's sleep` : ''}]",
 ` : ''}${дары ? `   "Ab": "[${ф("magic, ONLY for someone who wields it: one group per school or signature spell, separated by |: 'nm: the school or spell — e.g. огненная магия, иллюзии, порталы, целительство, обереги, проклятия; mst: novice, trained, adept or master; cn: what they can really cast at this level, with a concrete scale — how big, how far, how long, how many at once, and what it needs (words, gestures, a focus, a circle); lim: what they can NOT do; cst: what casting costs the body'. The SAME schools every turn; the level grows slowly and only through the story", "abilities, ONLY for someone with an innate gift: one group per gift, separated by |: 'nm: the gift — element or force, e.g. огонь, вода, земля, воздух, духи; mst: novice, trained, adept or master; cn: what it can really do at this level, with a concrete scale — how much, how far, how long; lim: what it can NOT do; cst: what using it costs the body'. Innate and physical — never spells, portals or teleportation. The SAME gifts every turn; the level grows slowly and only through the story", "magic or innate powers, ONLY for someone who has them: one group per spell school or innate gift, separated by |: 'nm: the school, spell or gift — for a human who learned magic e.g. огненная магия, иллюзии, порталы, целительство, обереги, проклятия; for a magical creature or race its innate power, e.g. fire, water, spirits, blood magic, beast form; mst: novice, trained, adept or master; cn: what they can really do at this level, with a concrete scale — how big, how far, how long, how many at once, and for a spell what it needs (words, gestures, a focus, a circle); lim: what they can NOT do; cst: what it costs the body'. Humans cast learned spells; creatures and non-human races use what they were born with, without spells. The SAME schools and gifts every turn; the level grows slowly and only through the story")}]",
 ` : ''}${эффекты ? `   "Ef": "[${ф("spells and enchantments acting on them right now, ONLY if any — a curse, a ward, a charm, a glamour, a geas, a tracking mark", "lasting effects acting on them right now, ONLY if any — a spirit's mark or blessing, chi blocked, a bending hold, frostbite or heat from a gift, a poison; never spells", "spells, enchantments and lasting effects of innate powers acting on them right now, ONLY if any — a curse, a ward, a charm, a glamour, a spirit's mark, a bending hold, frostbite or heat from a gift, a poison")}: one group per effect, separated by |: 'nm: what acts on them; src: who or what caused it; til: when it ends — HH:MM today or DD.MM HH:MM; sy: how it shows'. The HUD counts the time left by sc.T; remove it once til has passed, unless the story renews it]",
 ` : ''}   "L": "[location: the exact place right now — city, building, room, spot in the room]",
