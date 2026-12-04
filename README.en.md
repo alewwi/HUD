@@ -670,6 +670,8 @@ The latest version is **23.90.43**:
 
 - 🧭 Clearer settings: a short line and "More" under each option, cost as dots ●●○, block tiles with pictures, "🩺 Something wrong?", search by complaint ("expensive", "lags"), a glossary and "Easy reading"; sections named by purpose, removing the HUD from a chat comes with a chat copy. 🌫 HUD windows are no longer see-through with "No Blur Effect", and the settings panel reads well on a light SillyTavern theme.
 
+- 💊 A stimulant or aphrodisiac no longer puts the character to sleep: while it works, living details no longer suggest tiredness and sleep and energy stays up, and once it clears the crash comes. A mix with a paralytic is a poisoning; a pacemaker or an implant is not a substance.
+
 - 📖 The diary is no longer written for your persona: the HUD hides such entries from the model. 📐 A custom SillyTavern theme no longer stretches HUD text to full width — no more gaps between words on phones.
 
 - 📇 Phone contacts now include people from the card and the lorebooks, not only from the latest messages: the HUD tells the model who is missing from the phone.
