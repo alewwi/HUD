@@ -19,10 +19,10 @@
 // картинок (names.js: алиасыИмени). Чего нет ни в карточке, ни в лорбуках —
 // берётся из истории чата.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.39-omega.1';
-import { settings } from '../settings.js?v=23.90.39-omega.1';
-import { namesLikelySame, алиасыИмени } from '../names.js?v=23.90.39-omega.1';
-import { имяБезПриставки } from '../utils.js?v=23.90.39-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.40-omega.1';
+import { settings } from '../settings.js?v=23.90.40-omega.1';
+import { namesLikelySame, алиасыИмени } from '../names.js?v=23.90.40-omega.1';
+import { имяБезПриставки } from '../utils.js?v=23.90.40-omega.1';
 
 const контекст = () => { try { return window.SillyTavern && window.SillyTavern.getContext && window.SillyTavern.getContext(); } catch (_) { return null; } };
 const чистоеИмя = (н) => имяБезПриставки(String(н || '')).trim();
@@ -300,3 +300,35 @@ export function полИзКанона(тексты) {
   return '';
 }
 
+/**
+ * Записи лорбуков целиком — с названием и ключами (phone-known.js ищет в них
+ * людей для контактов телефона): загруженные книги чата, карточки, глобальные
+ * и HUD, плюс встроенные книги карточек чата (в группе — участников).
+ * → [{ ключи, название, текст }]. Лорбуки грузятся в фоне: до загрузки — только
+ * встроенные книги.
+ */
+export function записиЛора() {
+  const ctx = контекст();
+  if (!ctx) return [];
+  try { подтянутьЛор(); } catch (_) { /* без лорбуков */ }
+  const чат = (typeof ctx.getCurrentChatId === 'function' ? ctx.getCurrentChatId() : ctx.chatId) || '';
+  const карточки = Array.isArray(ctx.characters) ? ctx.characters : [];
+  let свои = [];
+  try {
+    const г = ctx.groupId != null && Array.isArray(ctx.groups) ? ctx.groups.find(x => x && String(x.id) === String(ctx.groupId)) : null;
+    свои = г && Array.isArray(г.members) ? карточки.filter(c => c && г.members.includes(c.avatar))
+      : (ctx.characterId != null && карточки[ctx.characterId] ? [карточки[ctx.characterId]] : []);
+  } catch (_) { свои = []; }
+  const итог = [];
+  for (const c of свои) { const к = c && c.data && c.data.character_book; if (к) итог.push(...записиКниги(к)); }
+  if (лорЗаписиЧат === чат) итог.push(...лорЗаписи);
+  return итог;
+}
+
+/** Лорбуки этого чата уже хоть раз загружены (старые записи служат, пока грузятся новые). */
+export function лорЗагружен() {
+  const ctx = контекст();
+  if (!ctx) return false;
+  const чат = (typeof ctx.getCurrentChatId === 'function' ? ctx.getCurrentChatId() : ctx.chatId) || '';
+  return лорЗаписиЧат === чат;
+}
