@@ -4,6 +4,13 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.47 — 2026-12-04
+
+### Fixed
+- 🤝 **A trust number set in ✎ no longer turns into −6.** The HUD used to take your edit for the model's words: the trust pace let it grow only +4 per turn, and "Cold start" held new people at −10, so whatever you entered became −6. Now the number you enter in the trust edit window is your choice: the pace, "Cold start" and "Harsh" no longer cut it, and a closed stage opens up to it. The model sees your number on the next turn, and trust grows from there. The ✎ window now shows the numbers as they are on screen, not the model's hidden ones.
+- 👪 **Relatives no longer start at "Cold".** If "Relationships" names someone as a daughter, son, husband, ex-wife, childhood friend or best friend (also as a group: "daughters"), the HUD does not take them for a stranger, even when the model forgot to mark the old acquaintance with ★. Someone else's relatives ("Gleb's sister") and real strangers still start cautiously.
+- 📦 **The "Full" level no longer turns on "🧊 Cold start".** It is a matter of taste, like the story mood: you turn it on separately in the trust settings. If "Full" turned it on for you, it switches off once by itself after the update; if you turned it on by hand, it stays.
+
 ## 23.90.46 — 2026-12-04
 
 ### New

@@ -12,29 +12,29 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.90.46';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.46';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.46';
+import { settings } from './settings.js?v=23.90.47';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.47';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.47';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.90.46';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.46';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.46';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.46';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.90.46';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.46';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.46';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.46';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.46';
-import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.46';
-import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.46';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.46';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.90.46';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.46';
+import { тМодели as т } from './i18n.js?v=23.90.47';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.47';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.47';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.47';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.90.47';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.47';
+import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.47';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.47';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.47';
+import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.47';
+import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.47';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.47';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.90.47';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.47';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.90.46';
-import { составСнимка } from './cast.js?v=23.90.46';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.90.46';
-import { желаниеВТексте } from './body-cues.js?v=23.90.46';
+import { применитьРучнойПол } from './manual-gender.js?v=23.90.47';
+import { составСнимка } from './cast.js?v=23.90.47';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.90.47';
+import { желаниеВТексте } from './body-cues.js?v=23.90.47';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 

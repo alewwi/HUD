@@ -6,12 +6,12 @@
 // index.js импортирует отсюда только buildDiaryHTML и hudHasMeaningfulDiary —
 // остальное экспортируется для тестов и внутренних нужд домена.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.46';
-import { settings } from '../settings.js?v=23.90.46';
-import { ико } from './view-icons.js?v=23.90.46';
-import { английский } from '../i18n.js?v=23.90.46';
-import { видБлока } from './views.js?v=23.90.46';
-import { видДневника, видДневникаТела } from './views-diary.js?v=23.90.46';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.47';
+import { settings } from '../settings.js?v=23.90.47';
+import { ико } from './view-icons.js?v=23.90.47';
+import { английский } from '../i18n.js?v=23.90.47';
+import { видБлока } from './views.js?v=23.90.47';
+import { видДневника, видДневникаТела } from './views-diary.js?v=23.90.47';
 
 // Дневник: словарь эмоциональных синонимов. Раньше всё сводилось к
 // четырём темам (sad / angry / panic / neutral) — «скука», «презрение»,
