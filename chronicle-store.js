@@ -13,12 +13,12 @@
 // Пополняется сама: при открытии чата — фоном, по кусочку, все HUD, которых в
 // летописи ещё нет; после каждого ответа, свайпа и правки — последние ходы.
 
-import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.90.44';
-import { extractHudBlock } from './hud-block.js?v=23.90.44';
-import { развернутьHUD } from './offload.js?v=23.90.44';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.44';
-import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.44';
-import { времяОтправки } from './chat-stats.js?v=23.90.44';
+import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.90.45';
+import { extractHudBlock } from './hud-block.js?v=23.90.45';
+import { развернутьHUD } from './offload.js?v=23.90.45';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.45';
+import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.45';
+import { времяОтправки } from './chat-stats.js?v=23.90.45';
 
 const кэш = new Map();   // имя файла → { хранилище: { [КЛЮЧ_ЛЕТОПИСИ]: … }, карта, загрузка, таймер }
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };

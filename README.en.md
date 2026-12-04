@@ -666,7 +666,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.44**:
+The latest version is **23.90.45**:
+
+- 🎲 You can tune the conception chance: "Rarer / As in life / More often" and a percent adjustment in the HUD settings, and in ✎ your own chance for one intimacy (same dice, the result comes from the test). On a narrow phone the round time wraps to a second line; after a break the first round starts at the intimacy time, not the reply time.
 
 - 🔁 A round shows its time: "round 4 · 5 min", and a tap opens every round of the scene with its start, end and length. One scene across midnight — one dice roll; old intimacy ("six years ago") rolls no dice; "Vera's mother" in the partner no longer makes the act Vera's.
 
