@@ -1208,13 +1208,14 @@ settings.tempoView = 'xray';
         "('🧺 Быт'": ['hud-enable-life', 'hud-life-to-model', 'hud-sleep-norm'],
         "('🧠 Память и сюжет'": ['hud-enable-memory', 'hud-enable-guns', 'hud-enable-twists'],
         "('💊 Тело и здоровье'": ['hud-enable-illness', 'hud-enable-bodystate', 'hud-enable-menstruation', 'hud-enable-pregnancy', 'hud-enable-babies'],
-        "('✨ Вид и язык'": ['hud-memory-max-height', 'hud-carry-over', 'hud-away-fill', 'hud-language', 'hud-date-format', 'hud-ava-list'],
-        "('💰 Экономия токенов'": ['hud-snapshot', 'hud-away-short', 'hud-no-change', 'hud-one-line', 'hud-keep-count'],
-        "('🤖 Как HUD получается'": ['hud-auto-inject', 'hud-complete-check', 'hud-regen-profile', 'hud-lorebooks', 'hud-cache-stable'],
+        "('🎨 Вид и язык'": ['hud-memory-max-height', 'hud-carry-over', 'hud-away-fill', 'hud-language', 'hud-date-format', 'hud-ava-list'],
+        "('💰 Дешевле и быстрее'": ['hud-snapshot', 'hud-away-short', 'hud-no-change', 'hud-one-line', 'hud-keep-count', 'hud-prompt-short'],
+        "('🔧 Если HUD не появляется'": ['hud-appear', 'hud-auto-inject', 'hud-complete-check', 'hud-stream-rescue', 'hud-regen-profile', 'hud-max-tokens'],
+        "('🛠 Для опытных'": ['hud-prompt-separate', 'hud-prompt-cache', 'hud-lorebooks', 'hud-cache-stable'],
         "('🚀 Быстрый старт'": ['hud-era', 'hud-tech-level', 'hud-magic-presence', 'hud-fantasy-magic'],
         "('🤝 Помощники'": ['hud-enable-assistant', 'hud-music-enable'],
-        "('🧰 Служебное'": ['hud-mb-link', 'hud-whats-new-auto', 'hud-settings-export', 'hud-strip-chat', 'hud-clear-cache'],
-        "('⚡ Производительность'": ['hud-card-limit'] };
+        "('🧳 Сохранить и перенести'": ['hud-mb-link', 'hud-whats-new-auto', 'hud-settings-export', 'hud-strip-chat', 'hud-chat-backup', 'hud-clear-cache'],
+        "('🐢 Если Таверна тормозит'": ['hud-card-limit'] };
       const мимо = Object.entries(где).flatMap(([з, ids]) => ids.filter(id => !раздел(з).includes("'" + id + "'") && !раздел(з).includes('"' + id + '"')).map(id => id + ' не в ' + з));
       проверить('настройки: каждая в своём разделе', !мимо.length, мимо.join('; '));
       // Сводка хода [HUD_SUMMARY] в тексте — карточкой; нажатие — полный HUD сообщения.
@@ -1233,7 +1234,7 @@ settings.tempoView = 'xray';
       const безHUD = SC.карточкаСводки('[HUD_SUMMARY] 25.10.2024 · 16:35 | Gordon — коридор [/HUD_SUMMARY]', false);
       проверить('сводка: с полным HUD в сообщении — кнопка «открыть полный HUD», без — просто карточка', карт.includes('class="hud-sum can-open"') && карт.includes('role="button"') && карт.includes('открыть полный HUD') && !безHUD.includes('can-open') && !безHUD.includes('открыть полный HUD'));
       проверить('сводка: исходная строка хранится в карточке, текст сообщения не правится', карт.includes('data-raw="[HUD_SUMMARY] 25.10.2024 · 16:35 | Gordon — коридор [/HUD_SUMMARY]"') && !/\.mes\s*=|swipes\[/.test(css('render/summary-card.js')));
-      проверить('сводка: после разбора сообщения, по нажатию и Enter, с выключателем в «Виде и языке»', инд.includes("try { оформитьСводки(messageElement); }") && css('events.js').includes("e.target.closest('.hud-sum.can-open')") && раздел("('✨ Вид и язык'").includes("'hud-summary-cards'") && css('css/misc.css').includes('.hud-sum.can-open'));
+      проверить('сводка: после разбора сообщения, по нажатию и Enter, с выключателем в «Виде и языке»', инд.includes("try { оформитьСводки(messageElement); }") && css('events.js').includes("e.target.closest('.hud-sum.can-open')") && раздел("('🎨 Вид и язык'").includes("'hud-summary-cards'") && css('css/misc.css').includes('.hud-sum.can-open'));
       // Значки свёрнутой шапки: рисунки по делу, эмодзи — по выбору.
       const TI = await модуль('render/topbar-icons.js');
       const { settings: настр } = await модуль('settings.js');
@@ -1251,12 +1252,12 @@ settings.tempoView = 'xray';
       проверить('шапка: «Эмодзи везде» — прежние эмодзи, иначе рисунки', эмодзи === '🕒 🌤️ 📅 ❓ 🔄 ▼ ➕' && рисунки, эмодзи);
       const шапка = инд.slice(инд.indexOf('let subTags = [];'), инд.indexOf('<div class="hud-os-wrapper">'));
       проверить('шапка: в разметке карточки эмодзи нет — только метки', !/[🕒🌤📅❓🔄▼]/u.test(шапка) && (шапка.match(/меткаШапки\('/g) || []).length === 7 && инд.includes("${меткаШапки('создать')} Создать HUD"));
-      проверить('значки: выбор в «Виде и языке», три варианта; в «Новом оформлении» дубля нет; разовый переход на рисунки в шапке', раздел("('✨ Вид и язык'").includes('data-key="iconSet"') && /value="emoji"[\s\S]*value="header"[\s\S]*value="svg"/.test(раздел("('✨ Вид и язык'")) && !css('customize.js').includes("в('iconSet'") && инд.includes("if (settings.iconSetHeaderMigration !== 1) {"));
+      проверить('значки: выбор в «Виде и языке», три варианта; в «Новом оформлении» дубля нет; разовый переход на рисунки в шапке', раздел("('🎨 Вид и язык'").includes('data-key="iconSet"') && /value="emoji"[\s\S]*value="header"[\s\S]*value="svg"/.test(раздел("('🎨 Вид и язык'")) && !css('customize.js').includes("в('iconSet'") && инд.includes("if (settings.iconSetHeaderMigration !== 1) {"));
       const близость = раздел("('🔞 Близость'");
       проверить('настройки: «Усиления» — не внутри подписи «Часть про близость»', !близость.includes('hud-adapt-prompt') && /🔞 Часть про близость:\s*<select id="hud-nsfw-prompt"/.test(близость));
       // Раздел вырезан точно, а не до конца разметки: иначе проверка выше прошла бы зря.
       const порядок = [...разметка.matchAll(/\$\{группа\('([^']+)'/g)].map(m => m[1]).join(' → ');
-      проверить('настройки: разделы по задачам — быстрый старт, что показывает, вид, экономия, как получается, помощники, служебное', порядок === '🚀 Быстрый старт → 💬 Ответ персонажа → 🧩 Что показывает HUD → 📊 Свои статы → ✨ Вид и язык → 💰 Экономия токенов → 🤖 Как HUD получается → 🤝 Помощники → ⚡ Производительность → 🧰 Служебное', порядок);
+      проверить('настройки: разделы по желанию игрока — быстрый старт, ответ, что в HUD, вид, дешевле, если не появляется, помощники, тормозит, сохранить, для опытных', порядок === '🚀 Быстрый старт → 💬 Как пишет персонаж → 🧩 Что будет в HUD → 📊 Свои показатели → 🎨 Вид и язык → 💰 Дешевле и быстрее → 🔧 Если HUD не появляется → 🤝 Помощники → 🐢 Если Таверна тормозит → 🧳 Сохранить и перенести → 🛠 Для опытных', порядок);
       проверить('настройки: карта тела картинкой — только видом блока в «Кастомизации», без дубля-галки', !су.includes('hud-enable-heatmap') && css('customize.js').includes('пунктыСилуэта()'));
       // «Без сознания» — только у того, кто сам упал: чужой обморок в его тексте не в счёт.
       const Чр = await модуль('render/character.js');

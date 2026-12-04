@@ -5211,7 +5211,8 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
   проверить('гайд: разделы, обе вставки и контакты в конце', ru.length >= 9 && вставки(ru).join() === 'settings,fields' && ru[ru.length - 1].заголовок === 'Связь' && html(ru).includes('href="https://t.me/alewwiHUD"') && html(ru).includes('<code>alewwi</code>'), ru.map(с => с.заголовок).join(' | '));
   проверить('гайд: английский — то же строение', en.length === ru.length && вставки(en).join() === вставки(ru).join() && html(en).includes('t.me/alewwiHUD'));
   проверить('гайд: списки, вложенность, код и заметка', html(ru).includes('<ol>') && html(ru).includes('<pre><code>') && html(ru).includes('hud-guide-tip') && /<li>[^]*?<ul>/.test(html(ru)));
-  проверить('гайд: аватарки из панели не попадают в список настроек', /\.hud-ava-list, \[data-guide-skip\]'\)\) continue;[\s\S]{0,80}details\.hud-set-group/.test(fs.readFileSync(path.join(КОРЕНЬ, 'guide.js'), 'utf8')));
+  проверить('гайд: аватарки из панели не попадают в список настроек', /\.hud-ava-list, \[data-guide-skip\][^'\n]*'\)\) continue;[\s\S]{0,80}details\.hud-set-group/.test(fs.readFileSync(path.join(КОРЕНЬ, 'guide.js'), 'utf8')));
+  проверить('гайд: служебные кнопки панели («?», «Подробнее», картинка, переключатель) — не пункты', /\[data-guide-skip\], \.hud-set-q, \.hud-set-more, \.hud-shot, \.hud-sw'\)\) continue;/.test(fs.readFileSync(path.join(КОРЕНЬ, 'guide.js'), 'utf8')));
   {
     // Гайд берёт пояснение из title: пункт без него в гайде — голое название.
     const панель = fs.readFileSync(path.join(КОРЕНЬ, 'settings-ui.js'), 'utf8').split('\n').slice(55, 535);

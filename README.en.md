@@ -378,7 +378,7 @@ The archive also works for chats the HUD has been cleaned out of: the HUD keeps 
 
 ### 🗂 HUD on the side
 
-The card can live in a panel at the window edge instead of the messages. Turn it on in the settings: **✨ Display → Where the HUD is**.
+The card can live in a panel at the window edge instead of the messages. Turn it on in the settings: **🎨 Look and language → Where the HUD is**.
 
 - **In messages** — as before.
 - **On the side and in messages** — a panel with the HUD of the latest reply; cards in chat stay.
@@ -518,7 +518,7 @@ The extension is built for chats with hundreds of messages and for phones:
 - **Only on the side** — a single full card is built, in the side panel; messages get a small button instead of the card.
 - **Parse cache** in IndexedDB and a background worker for heavy history parsing.
 - **KoboldCpp context cache** — in Text Completion the HUD instruction is a regular SillyTavern extension prompt placed before the reply prefix: it counts toward the context budget and stays the same between turns, so KoboldCpp doesn't reprocess the whole chat on every reply. Requests with a negative prompt also get the instruction and no longer need a second repair request.
-- **🗜 Unload the chat** (⚡ Performance) — full HUDs of old turns, inactive swipes and message copies move into SillyTavern files, and a turn summary stays in their place. SillyTavern rewrites the whole chat on every save, so a lighter file saves noticeably faster: a 111-reply chat went from 67 to 29 MB. The model sees the same summaries as before; daily life, the archive and lists from past turns read the full blocks from the file; «Restore all» brings the chat back byte for byte, and every summary has a «bring back the full HUD» button.
+- **🗜 Unload the chat** (🐢 If the Tavern lags) — full HUDs of old turns, inactive swipes and message copies move into SillyTavern files, and a turn summary stays in their place. SillyTavern rewrites the whole chat on every save, so a lighter file saves noticeably faster: a 111-reply chat went from 67 to 29 MB. The model sees the same summaries as before; daily life, the archive and lists from past turns read the full blocks from the file; «Restore all» brings the chat back byte for byte, and every summary has a «bring back the full HUD» button.
 
 ---
 
@@ -552,16 +552,17 @@ All settings are in the **📊 TavernOS** block in "Extensions" and in the "Cust
 
 | Section | What you configure |
 |---|---|
-| 🧩 HUD blocks | HUD in every reply (network intercept) or only on the button; the player block; era (phone or casket) and individual apps; intercepts or overheard talk; memory and Chekhov's guns; illnesses, pregnancy, birth and babies, the cycle; "what they think of you"; family tree; body state; plot twists; companions; adult-scene blocks (each separately); verbal duel; combat (decide itself, always, never); daily life and the sleep norm; diary, dreams, world, economy, events, city services, horoscope. "Fine tuning" — switch off single fields and sub-labels; they are cut from the instruction. Checkboxes for the new features: question badges, one-time nudges, invitations, thread deadlines, scars, era holidays, living details, the neglected state, weight, check-ups, the threat die, miscarriage and abortion, intimacy reminders. |
-| 📊 Custom stats | Master switch; the list of stats: name, meaning, view, icon, colour, whose, tab and place; the shared prompt with a "Restore the default text" button. |
-| ✨ Display | Where the HUD is: in messages, on the side and in messages, only on the side; panel width (custom or up to the chat) and edge (right or left). Question-mark hints; lists from past turns: how many turns to look back, the item limit per list and messages per chat. |
-| ⚡ Performance | Lighter old cards, how many cards to build at once, lazy tabs, Performance Mode, virtualization, card limit; 🗜 unload the chat and restore all. |
-| 🖼️ Avatars | Images for character names, pinned avatars. |
-| 📚 Lorebooks | Which lorebooks to add to the HUD regeneration request; how many messages to send when saving to a lorebook. |
-| 🤖 Generation | HUD token limit; the instruction as a separate message; a snapshot of the latest HUD; completeness check; "Fill in what was skipped"; contradictions with daily life; the adult-scene part (auto, always, never); boosts; HUD summary (how many HUDs the model sees in full); context and profile for regeneration. |
-| ❓ Assistant | The "Ask about the story" button; what the assistant sees (messages, HUD, author's notes, card, persona, lorebooks); profile, reply limit and system prompt. |
-| 🎵 Scene music | Picking music for the scene; refreshing when the scene changes; connection profile; the Middle Ages (period music or a movie soundtrack); strip style (cassette, vinyl, scroll); how long to wait for a playlist (any number of seconds, 0 — no timer); reply limit (from 2048 tokens — with room for thinking models); the built-in player and source (clips, YouTube via mirrors, NetEase, MoodTube); checking tracks by search and fallback services (NetEase, QQ); the prompt: your own taste rules, how many messages to read, the character card, the persona, your lorebooks; in-scene music — to the model as one line; song language, meme soundtrack, radio in the scene, floating icon, clearing likes and bans; scene background in full, "after a clip — background", background sources (Fonau, Audius, Incompetech, Wikimedia Commons). |
-| ⚠️ !!DANGER!! Remove HUD from chat | The very last item. Permanently cuts `[HUD]` blocks out of every message and swipe of the open chat, together with saved HUD versions and music picks. Asks first and shows how many messages and blocks it will touch. |
+| 🚀 Quick start | World, how much HUD (light, normal, full), 18+, what AI you use, how the HUD appears. Below them, "Something wrong?": tap what bothers you (too expensive, slow, forgets, misses the point, lags, HUD too big) and the HUD shows and turns on the right settings, with an "Undo" button. |
+| 💬 How the character writes | "Characters don’t know too much" and the other rules for the character's reply that the HUD adds to the instruction. |
+| 🧩 What the HUD will show | Switch tiles for the main blocks, and below them every block by topic: magic, phone or casket, memory and plot, characters, body and health, daily life, intimacy, combat, diary, dreams and world. Each block shows dots ●●○ for what it costs in the request. "🔬 Fine tuning" turns off single fields. |
+| 📊 Your own stats | Master switch; the list of stats: name, meaning, view, icon, colour, whose, tab and place; the shared prompt with a "Restore the default text" button. |
+| 🎨 Look and language | Language; where the HUD is (in messages, on the side and in messages, only on the side); icon set; question-mark hints; HUD summaries as a card; 🖌 look per chat; lists from past turns; 🖼️ character avatars. |
+| 💰 Cheaper and faster | Short instruction, HUD on one line, "don't rewrite what hasn't changed", world once per story day, memory: only new, remind the model of the last HUD, how many past HUDs the AI sees in full, who's off-scene — briefly. |
+| 🔧 If the HUD doesn’t appear | How the HUD appears (with the reply or as a separate request); 🩺 reply check: incomplete HUD, "Recover the HUD from the stream", contradictions with daily life, "Fill in what was skipped"; 🔄 re-creating the HUD: connection, how many messages to send, HUD and phone reply length, how long to wait. |
+| 🤝 Helpers | ❓ the "Ask about the story" assistant and 🎵 scene music: connection, reply length, what they see, your own prompt; music also has the player, sources and scene background. |
+| 🐢 If the Tavern lags | Lighter old cards, lazy tabs, faster SillyTavern styles; for long chats — long-chat mode and virtualization; 🗜 unload the chat and bring it all back; card limit. |
+| 🧳 Save and move | MemoryBooks link, archive cache, 💾 settings file, 🚚 before removing the extension, and at the very end 🗑️ "Remove the HUD from this chat" — with a "💾 Save a copy of the chat" button next to it. |
+| 🛠 For advanced users | The HUD instruction as a separate message, prompt cache at providers, "Faster on KoboldCpp", lorebooks for the separate HUD request. |
 
 ### Mini-guide: what does what
 
@@ -569,7 +570,7 @@ Settings are grouped — expand the one you need. Below is the essential part of
 
 **🌐 Язык / Language** — the language of the interface and of the HUD values. The very first item.
 
-**🧩 HUD blocks** — what goes into the card at all. Every block you turn off disappears both from the screen and from the model's instruction, so it saves tokens.
+**🧩 What the HUD will show** — what goes into the card at all. Every block you turn off disappears both from the screen and from the model's instruction, so it saves tokens.
 - *Era, technology and magic* — the era "modern" (phone and intercepts) or "medieval" (casket and overheard talk); the level of technology; magic — none, hidden or open (fantasy), spells or innate powers; mana, abilities, backlash, spells, body and power. Phone apps and casket sections are turned on one by one.
 - *Memory and plot* — timeline, secrets, routes; Chekhov's guns; plot twist cards; the family tree and how many HUD messages to scan for it.
 - *Characters* — the player block, "What they think of you", companions, trust stages (with your permission or by themselves, own stages), the "Did anyone notice" dice.
@@ -586,7 +587,7 @@ Settings are grouped — expand the one you need. Below is the essential part of
 - *Combat and arguments* — combat (decide itself, always, never) and the verbal duel.
 - *Diary, dreams and world* — diary, dreams, world, economy, events, city services, horoscope.
 
-**🤖 Generation** — how the HUD goes to the model and how it's checked.
+**🔧 If the HUD doesn’t appear, 💰 Cheaper and faster, 🛠 For advanced users** — how the HUD goes to the model and how it's checked.
 - *HUD in every reply* — the main switch: on — the model writes the HUD in every reply; off — the HUD only via the “➕ Create HUD” button, as a separate request.
 - *Instruction as a separate message* — the schema goes as the last message after the preset and history. Turn it off if your backend doesn't accept a system message at the end.
 - *Snapshot of the latest HUD* — the model updates the previous HUD instead of rebuilding the world. Helps continuity a lot.
@@ -594,25 +595,25 @@ Settings are grouped — expand the one you need. Below is the essential part of
 - *Reply check* — what to do with an incomplete HUD (warn or complete it), contradictions with daily life, "Fill in what was skipped", "Boosts".
 - *HUD regeneration* — connection profile (can be cheaper than the main one), how many messages to send, token limit.
 
-**📚 Lorebooks** — which lorebooks to add to HUD regeneration; how many messages to send when saving to a lorebook; the MemoryBooks link.
+**📚 Lorebooks** (🛠 For advanced users) — which lorebooks to add to HUD regeneration; how many messages to send when saving to a lorebook; the MemoryBooks link.
 
-**✨ Display** — where the HUD is (in messages or in the side panel, see “🗂 HUD on the side”), question-mark hints, the icon set, `[HUD_SUMMARY]` lines shown as a card. *Lists from past turns* — how many turns to look back and how many items to keep on screen (on screen only, nothing goes to the request).
+**🎨 Look and language** — where the HUD is (in messages or in the side panel, see “🗂 HUD on the side”), question-mark hints, the icon set, `[HUD_SUMMARY]` lines shown as a card. *Lists from past turns* — how many turns to look back and how many items to keep on screen (on screen only, nothing goes to the request).
 
-**🖼️ Character avatars** — your own image for a name (or several spellings of one name), pinned player and character avatars.
+**🖼️ Character avatars** (🎨 Look and language) — your own image for a name (or several spellings of one name), pinned player and character avatars.
 
-**❓ Assistant** — the "Ask about the story" button: what it sees (how many messages, the HUD, author's notes, the card, the persona, lorebooks), profile, reply limit, your own system prompt.
+**❓ Assistant** (🤝 Helpers) — the "Ask about the story" button: what it sees (how many messages, the HUD, author's notes, the card, the persona, lorebooks), profile, reply limit, your own system prompt.
 
-**🎵 Scene music** — on/off and auto-refresh when the scene changes, profile, strip style, medieval music, the built-in player and sound source, checking tracks by search, how long to wait for a playlist, reply limit, your own prompt and context for picking.
+**🎵 Scene music** (🤝 Helpers) — on/off and auto-refresh when the scene changes, profile, strip style, medieval music, the built-in player and sound source, checking tracks by search, how long to wait for a playlist, reply limit, your own prompt and context for picking.
 
-**⚡ Performance** — lighter old cards, lazy tabs, speeding up two SillyTavern rules; for chats over 200 messages — Performance Mode and virtualization; a card limit. *🗜 Unload the chat* — full HUDs of old turns into separate SillyTavern files with turn summaries in their place; «↩ Restore all» puts them back.
+**🐢 If the Tavern lags** — lighter old cards, lazy tabs, speeding up two SillyTavern rules; for chats over 200 messages — Performance Mode and virtualization; a card limit. *🗜 Unload the chat* — full HUDs of old turns into separate SillyTavern files with turn summaries in their place; «↩ Restore all» puts them back.
 
-**🧹 Maintenance** — "Clear cache": removes saved archive reports and reaction marks; settings, themes and avatars stay.
+**🗄 Archive cache** (🧳 Save and move) — "Clear cache": removes saved archive reports and reaction marks; settings, themes and avatars stay.
 
 **💾 Settings file** — all HUD settings in one file: main settings, customization, your themes and stats, images. "Save to file" exports them, "Load from file" replaces the current ones and reloads the page. Chats and HUD records are not included. API keys and passwords stay out too: HUD does not store them, and if a key was pasted into a text field, that field is not saved.
 
 **🧳 Before removing the extension** — a button next to the section below. Puts offloaded HUDs back into the open chat and removes service files from disk: offload files and this chat's chronicle. The chat and its HUD stay intact. If other chats of the character are offloaded, HUD names them and keeps the offload files.
 
-**⚠️ !!DANGER!! Remove HUD from chat** — at the very end of the settings, set apart on purpose. Permanently removes the HUD from the open chat: `[HUD]` blocks in every message and swipe, saved HUD versions, music picks. Reply text, `[HUD_SUMMARY]` summaries and HUD mentions inside `<plan>` stay. Everything HUD remembered from those cards goes with them: the phone, the diary, relationships. A window with the number of messages and blocks comes first; it can't be undone, so save a copy of the chat first (chat menu → "Manage chat files" → export).
+**🗑️ Remove the HUD from this chat** — at the very end of the settings, in a red frame. Permanently removes the HUD from the open chat: `[HUD]` blocks in every message and swipe, saved HUD versions, music picks. Reply text, `[HUD_SUMMARY]` summaries and HUD mentions inside `<plan>` stay. Everything HUD remembered from those cards goes with them: the phone, the diary, relationships. A window with the number of messages and blocks comes first; it can't be undone, so save a copy of the chat first (chat menu → "Manage chat files" → export).
 
 The look (themes, colors, fonts, the view of each block) is in the **🎨 Customization** window, the button at the top of the settings.
 
@@ -644,7 +645,7 @@ Yes. All such blocks can be turned off separately, and the corresponding part of
 
 **How do I remove the HUD from a chat or uninstall the extension?**
 To remove only the extension, first press **🧳 Remove service files** at the end of the settings with the chat open: HUD returns to the messages, offload files and the chronicle leave the disk, and the chat stays whole. SillyTavern itself deletes only the extension folder. To remove HUD from a chat entirely:
-Open the chat and press **⚠️ !!DANGER!! Remove HUD from chat** at the end of the settings: blocks are cut out of every message and swipe, reply text stays. Do this in every chat where you no longer want the HUD, then remove the extension. To only hide the blocks without touching files, add a Regex extension rule with "Alter Chat Display" and "Alter Outgoing Prompt": `/\[HUD\](?:(?!\[HUD\])[\s\S])*?\[\/HUD\]/gi` with an empty replacement.
+Open the chat, press **💾 Save a copy of the chat**, then **🗑️ Remove the HUD from this chat** at the end of the settings: blocks are cut out of every message and swipe, reply text stays. Do this in every chat where you no longer want the HUD, then remove the extension. To only hide the blocks without touching files, add a Regex extension rule with "Alter Chat Display" and "Alter Outgoing Prompt": `/\[HUD\](?:(?!\[HUD\])[\s\S])*?\[\/HUD\]/gi` with an empty replacement.
 
 **The chat is open on two devices.**
 SillyTavern silently accepts a save of an old copy: the last save wins. So after a deletion or restore on another device, HUD offers to update the chat, and asks again before saving over it. HUD doesn't track text edits and new messages: for those it's still best to reload the page when switching devices.
@@ -659,15 +660,15 @@ Since version 23.88.7 HUD settings are stored in SillyTavern too, and the freshe
 Press the trash button next to their name in weight, sleep or wardrobe. The model stops counting their weight and sleep. Bring the person back at the bottom of Daily life, under Not counted.
 
 **It's slow in a long chat.**
-Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last N cards at once" and set a card limit. If the chat itself is slow to save and open, press **🗜 Unload** (⚡ Performance → 🗜 Unload the chat): the chat file gets several times lighter, and everything comes back with one button.
+Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last N cards at once" and set a card limit. If the chat itself is slow to save and open, press **🗜 Unload** (🐢 If the Tavern lags → 🗜 Unload the chat): the chat file gets several times lighter, and everything comes back with one button.
 
 ---
 
 ## Changelog
 
-The latest version is **23.90.42**:
+The latest version is **23.90.43**:
 
-- 💊 A stimulant or aphrodisiac no longer puts the character to sleep: while it works, living details no longer suggest tiredness and sleep and energy stays up, and once it clears the crash comes. A mix with a paralytic is a poisoning; a pacemaker or an implant is not a substance.
+- 🧭 Clearer settings: a short line and "More" under each option, cost as dots ●●○, block tiles with pictures, "🩺 Something wrong?", search by complaint ("expensive", "lags"), a glossary and "Easy reading"; sections named by purpose, removing the HUD from a chat comes with a chat copy. 🌫 HUD windows are no longer see-through with "No Blur Effect", and the settings panel reads well on a light SillyTavern theme.
 
 - 📖 The diary is no longer written for your persona: the HUD hides such entries from the model. 📐 A custom SillyTavern theme no longer stretches HUD text to full width — no more gaps between words on phones.
 

@@ -4,6 +4,29 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.43 — 2026-12-04
+
+### New
+- 🧭 **The HUD settings are easier to understand, including for people who find a wall of text hard to read.** Each option used to carry a long paragraph, and the token cost was guesswork. Now:
+  - under each option's name there is one short line: what you will see. "More" opens the rest. For the main options it answers three questions: what changes, what the AI does, what it costs;
+  - the cost per turn is shown as dots ●●○: low, medium, high. The exact number is in the tooltip;
+  - "🧩 What the HUD will show" starts with a counter: how much your HUD adds to every request and which blocks cost the most. Below it, the main blocks are tiles with a picture of the real block and a switch;
+  - "🩺 Something wrong?" at the end of "🚀 Quick start": pick what bothers you ("Too costly or too slow", "The HUD is too long", "The AI forgets what happened", "The HUD doesn’t appear", "The Tavern lags"…), and the HUD points to the settings that help. A change of the block set can be undone;
+  - search understands complaints: "expensive", "lags", "forgets", "HUD is gone" find what helps. Russian words are matched without their endings;
+  - 📖 the "Glossary" under the search explains settings words: token, lorebook, instruction, context, connection, regeneration;
+  - "Easy reading" under the search switches to the Verdana font, adds space between lines and letters and drops italics.
+
+### Changed
+- Settings sections are named after why you open them: "💬 How the character writes", "🧩 What the HUD will show", "💰 Cheaper and faster", "🔧 If the HUD doesn’t appear", "🐢 If the Tavern lags", "🧳 Save and move", "🛠 For advanced users". Under each name there is a line about what is inside. Options lost the jargon: "Characters don’t know too much" instead of "No omniscience", "HUD reply length" instead of "HUD token limit", "Connection for re-creating the HUD" instead of "Profile for regen".
+- 🗑️ **Removing the HUD from a chat: calmer, and with a copy.** Instead of "⚠️ !!DANGER!!" the option is now "Remove the HUD from this chat" in a red frame at the end of the settings. Next to it, "💾 Save a copy of the chat" downloads the chat as a .jsonl file that can be imported back. The HUD asks once more before removing.
+- The settings list in the Guide is taken from the panel without decorations (lines, dots, buttons), and each section shows the line about what is inside.
+- In the English interface the block pictures in the settings come from the English sample.
+
+### Fixed
+- 🌫 **HUD windows are no longer see-through.** With SillyTavern's "No Blur Effect" on, glass themes such as "Ice" made "What's new", "HUD archive", "Remember forever" and other windows almost transparent: the text lay right on the chat. Now each window has a solid sheet in the theme's colour. With blur on, everything looks as before.
+- ☀️ On a light SillyTavern theme the settings panel is no longer grey and muddy: dark text, light fields, readable hints and headers.
+- On light HUD themes the fields in the "Remember forever" window are no longer muddy grey.
+
 ## 23.90.42 — 2026-12-04
 
 ### Fixed

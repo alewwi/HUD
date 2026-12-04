@@ -4,10 +4,10 @@
 // с помощью модели) и записать её через SillyTavern. Вынесено из index.js и
 // грузится через import() при первом открытии окна (загрузитьЛор).
 
-import { guardTouchSwipe, escapeHtml, генерацияТаверны } from './utils.js?v=23.90.42';
-import { settings } from './settings.js?v=23.90.42';
-import { т } from './i18n.js?v=23.90.42';
-import { окноКонтекстаЛора, buildLoreGenPrompt, parseLoreGenResponse, loreAlreadyHas, buildLoreEntry } from './lore.js?v=23.90.42';
+import { guardTouchSwipe, escapeHtml, генерацияТаверны } from './utils.js?v=23.90.43';
+import { settings } from './settings.js?v=23.90.43';
+import { т } from './i18n.js?v=23.90.43';
+import { окноКонтекстаЛора, buildLoreGenPrompt, parseLoreGenResponse, loreAlreadyHas, buildLoreEntry } from './lore.js?v=23.90.43';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // getAvailableHudLorebooks, getMainProtagonistNames, getStContextSafe, getStRequestHeadersSafe, loadHudLorebook, showHudToast.
