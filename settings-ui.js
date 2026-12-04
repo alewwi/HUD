@@ -5,44 +5,44 @@
 // грузится через import() в конце запуска (загрузитьПанельНастроек): для
 // первой отрисовки чата она не нужна.
 
-import { показатьЧтоНового } from './whats-new.js?v=23.90.44-omega.1';
-import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.44-omega.1';
-import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.90.44-omega.1';
-import { показатьГайд } from './guide.js?v=23.90.44-omega.1';
-import { settings, defaultSettings } from './settings.js?v=23.90.44-omega.1';
-import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.44-omega.1';
-import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.44-omega.1';
-import { видБлока } from './render/views.js?v=23.90.44-omega.1';
-import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.44-omega.1';
-import { escapeHtml } from './utils.js?v=23.90.44-omega.1';
-import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.44-omega.1';
-import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.44-omega.1';
-import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.44-omega.1';
-import { разметкаСвоихВторичных, подключитьСвоиВторичные } from './omega-kinds.js?v=23.90.44-omega.1';
-import { убратьМетку } from './hud-erase.js?v=23.90.44-omega.1';
-import { убратьЛетопись } from './chronicle-store.js?v=23.90.44-omega.1';
-import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.44-omega.1';
+import { показатьЧтоНового } from './whats-new.js?v=23.90.45-omega.1';
+import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.45-omega.1';
+import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.90.45-omega.1';
+import { показатьГайд } from './guide.js?v=23.90.45-omega.1';
+import { settings, defaultSettings } from './settings.js?v=23.90.45-omega.1';
+import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.45-omega.1';
+import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.45-omega.1';
+import { видБлока } from './render/views.js?v=23.90.45-omega.1';
+import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.45-omega.1';
+import { escapeHtml } from './utils.js?v=23.90.45-omega.1';
+import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.45-omega.1';
+import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.45-omega.1';
+import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.45-omega.1';
+import { разметкаСвоихВторичных, подключитьСвоиВторичные } from './omega-kinds.js?v=23.90.45-omega.1';
+import { убратьМетку } from './hud-erase.js?v=23.90.45-omega.1';
+import { убратьЛетопись } from './chronicle-store.js?v=23.90.45-omega.1';
+import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.45-omega.1';
 
 // Пункты меню языка: русский, английский, собранные из таблиц и свой файл.
 const optionЯзыков = () => языкиМеню().map(я => `<option value="${escapeHtml(я.code)}" ${кодЯзыка() === я.code ? 'selected' : ''}>${escapeHtml(я.name)}</option>`).join('');
-import { уверены } from './confirm-erase.js?v=23.90.44-omega.1';
-import { промптАссистента, встроенныйПромптАссистента } from './render/assistant-prompt.js?v=23.90.44-omega.1';
-import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.44-omega.1';
-import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.44-omega.1';
-import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.44-omega.1';
-import { clearReactions, вернутьКарточку } from './events.js?v=23.90.44-omega.1';
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.44-omega.1';
-import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.44-omega.1';
-import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.44-omega.1';
-import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.90.44-omega.1';
-import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.44-omega.1';
-import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.44-omega.1';
-import { меткаШапки } from './render/topbar-icons.js?v=23.90.44-omega.1';
-import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.44-omega.1';
-import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.44-omega.1';
-import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость } from './settings-easy.js?v=23.90.44-omega.1';
-import { перевестиДружелюбие } from './settings-friendly.js?v=23.90.44-omega.1';
-import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.90.44-omega.1';
+import { уверены } from './confirm-erase.js?v=23.90.45-omega.1';
+import { промптАссистента, встроенныйПромптАссистента } from './render/assistant-prompt.js?v=23.90.45-omega.1';
+import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.45-omega.1';
+import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.45-omega.1';
+import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.45-omega.1';
+import { clearReactions, вернутьКарточку } from './events.js?v=23.90.45-omega.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.45-omega.1';
+import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.45-omega.1';
+import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.45-omega.1';
+import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.90.45-omega.1';
+import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.45-omega.1';
+import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.45-omega.1';
+import { меткаШапки } from './render/topbar-icons.js?v=23.90.45-omega.1';
+import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.45-omega.1';
+import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.45-omega.1';
+import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость } from './settings-easy.js?v=23.90.45-omega.1';
+import { перевестиДружелюбие } from './settings-friendly.js?v=23.90.45-omega.1';
+import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.90.45-omega.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyThemeColors, cachedChatContainer, enforceCardLimit, getAvailableHudLorebooks, getStContextSafe, hudVersionLabel, processAllMessages, restoreEvictedCard, safeProcessMessage, saveSettings, setupPerformanceObserver, showHudToast, updatePerformanceMode, запланироватьОблегчение, наЭкране, открытьКастомизацию, списокПрофилей.
@@ -276,6 +276,9 @@ export function addSettingsUI() {
           ${галка('hud-enable-bodystate', settings.enableBodyState !== false, '🔋 Состояние тела', 'Энергия, бодрость, сытость, стресс, сон и дела на завтра у каждого персонажа. Батарейки, колбы или строка — в «Вид блоков».')}
           ${галка('hud-enable-menstruation', settings.enableMenstruation !== false, '🌸 Цикл', 'День цикла, фаза, ожидаемые месячные, окно ПМС и задержка — кольцом, с советами по фазе. Только у тех, у кого есть матка, в том числе у игрока.')}
           <label class="hud-set-check" title="Строка под циклом: линия — склонность по фазе, её считает HUD; точки — желание из близости, когда о нём писали">💗 Влечение под циклом: <select id="hud-cycle-libido" class="hud-set-select"><option value="phase+actual"${(settings.cycleLibido || 'phase+actual') === 'phase+actual' ? ' selected' : ''}>фаза и как было</option><option value="phase"${(settings.cycleLibido || 'phase+actual') === 'phase' ? ' selected' : ''}>только по фазе</option><option value="off"${(settings.cycleLibido || 'phase+actual') === 'off' ? ' selected' : ''}>не показывать</option></select></label>
+          <label class="hud-set-check" title="Как часто близость приводит к беременности. «Как в жизни» — по настоящим данным о днях цикла и защите. «Реже» — вдвое реже, «Чаще» — вдвое чаще. Меняет шанс на карточке и для новых близостей, а сегодняшнюю близость пересчитывает, пока не сделан тест. Близости прошлых дней не меняет — их шанс можно поменять нажатием на процент в режиме ✎. У видов из «Биологии видов» шанс свой, он задаётся в их анкете."><span>🎲 Шанс зачатия</span>
+            <select id="hud-conception-pace" class="hud-set-select">${[['rare', 'Реже'], ['real', 'Как в жизни'], ['often', 'Чаще']].map(([к, п]) => `<option value="${к}"${(settings.conceptionPace || 'real') === к ? ' selected' : ''}>${п}</option>`).join('')}</select></label>
+          <label class="hud-set-check" title="Точная поправка к шансу зачатия, в процентах. 100 — без поправки, 50 — вдвое реже, 200 — вдвое чаще, от 10 до 300. Умножается на выбор «Реже / Как в жизни / Чаще». Шанс одной близости всё равно не больше 100%.">🎯 Поправка шанса зачатия: ${число('hud-conception-mult', 10, 300, settings.conceptionMult ?? 100, 60, 5)} %</label>
           ${галка('hud-enable-pregnancy', settings.enablePregnancy !== false, '🤰 Беременность', 'Срок, триместр, симптомы и дата родов у того, кто беременен. Просится у модели, пишется только когда есть.')}
           ${галка('hud-preg-serious', settings.pregnancySerious === true, '🩺 Тяжёлые находки на скрининге', 'Без этой галочки скрининг находит только безобидные особенности малыша')}
           <label class="hud-set-check" title="Что можно узнать до родов: зависит от эпохи или задаётся вручную"><span>🔎 Раскрытие беременности</span>
@@ -880,7 +883,7 @@ export function addSettingsUI() {
     const новая = document.getElementById('hud-settings-wrapper');
     if (новая && родитель) { родитель.insertBefore(новая, сосед); новая.open = открыта; }
     основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
-    import('./render/music.js?v=23.90.44-omega.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
+    import('./render/music.js?v=23.90.45-omega.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
     основа.showHudToast('success', 'Настройки загружены', 'Всё уже применилось.');
   });
 
@@ -1346,7 +1349,7 @@ export function addSettingsUI() {
     // за собой окно и вёрстку отчёта. Версию пишем литералом — её
     // подменяет bump-version.cjs, как и во всех остальных импортах.
     try {
-      const mod = await import('./render/archive.js?v=23.90.44-omega.1');
+      const mod = await import('./render/archive.js?v=23.90.45-omega.1');
       mod.openArchiveDialog();
     } catch (e) {
       console.error('[TavernOS HUD] Архив не открылся:', e);
@@ -1483,6 +1486,18 @@ export function addSettingsUI() {
   });
   document.getElementById('hud-baby-years')?.addEventListener('change', (e) => { let v = parseInt(e.target.value, 10); if (isNaN(v)) v = 3; v = Math.max(1, Math.min(12, v)); settings.babyGraduateYears = v; e.target.value = v; основа.saveSettings(); });
   document.getElementById('hud-preg-reveal')?.addEventListener('change', (e) => { settings.pregnancyReveal = e.target.value; основа.saveSettings(); });
+  // Шанс зачатия (render/intimacy.js, поправкаШанса): карточки — сразу с новым шансом.
+  document.getElementById('hud-conception-pace')?.addEventListener('change', (e) => {
+    settings.conceptionPace = ['rare', 'real', 'often'].includes(e.target.value) ? e.target.value : 'real';
+    основа.saveSettings(); основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
+  });
+  document.getElementById('hud-conception-mult')?.addEventListener('change', (e) => {
+    let v = parseInt(e.target.value, 10);
+    if (isNaN(v)) v = 100;
+    v = Math.max(10, Math.min(300, v));
+    settings.conceptionMult = v; e.target.value = v;
+    основа.saveSettings(); основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
+  });
   // ЗППП: карточки перерисовываются — строка «ЗППП» появляется или уходит.
   document.getElementById('hud-sti-mode')?.addEventListener('change', (e) => { settings.stiMode = ['basic', 'full'].includes(e.target.value) ? e.target.value : 'off'; основа.saveSettings(); основа.перерисоватьКарточкиЧата({ сохранитьВид: true }); });
   document.getElementById('hud-sti-chance')?.addEventListener('change', (e) => { settings.stiChance = ['rare', 'often'].includes(e.target.value) ? e.target.value : 'real'; основа.saveSettings(); });
@@ -1677,7 +1692,7 @@ export function addSettingsUI() {
   [['hud-music-enable', 'enableMusic'], ['hud-music-auto', 'musicAuto'], ['hud-music-verify', 'musicVerify'], ['hud-music-line', 'musicSceneLine'], ['hud-music-player', 'musicPlayer']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.44-omega.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
+      import('./render/music.js?v=23.90.45-omega.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
     });
   });
   document.getElementById('hud-music-profile').addEventListener('change', (e) => { settings.musicProfileId = e.target.value || ''; основа.saveSettings(); });
@@ -1712,20 +1727,20 @@ export function addSettingsUI() {
     ['hud-music-free-fonau', 'musicFreeFonau'], ['hud-music-free-audius', 'musicFreeAudius'], ['hud-music-free-incompetech', 'musicFreeIncompetech'], ['hud-music-free-commons', 'musicFreeCommons']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.44-omega.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
+      import('./render/music.js?v=23.90.45-omega.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
     });
   });
   [['hud-music-liked-clear', 'musicLiked'], ['hud-music-banned-clear', 'musicBanned']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('click', async () => {
       if ((settings[ключ] || []).length && !await уверены({ текст: ключ === 'musicLiked' ? 'Весь список понравившихся треков очистится.' : 'Весь список запрещённых треков очистится.', кнопка: 'Очистить' })) return;
       settings[ключ] = []; основа.saveSettings(); вкусМузыки();
-      import('./render/music.js?v=23.90.44-omega.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      import('./render/music.js?v=23.90.45-omega.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
   [['hud-music-medieval', 'musicMedieval'], ['hud-music-style', 'musicStyle'], ['hud-music-source', 'musicSource']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.value; основа.saveSettings();
-      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.44-omega.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.45-omega.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
 

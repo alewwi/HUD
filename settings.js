@@ -297,6 +297,10 @@ export const defaultSettings = {
   holidayUseCard: true,
   pregnancySerious: false,
   pregnancyReveal: 'auto',
+  // Шанс зачатия (render/intimacy.js, поправкаШанса): rare ×0,5 / real / often ×2
+  // и поправка в процентах поверх (10…300). У видов из анкеты шанс свой.
+  conceptionPace: 'real',
+  conceptionMult: 100,
   enablePregnancy: true,
   // Роды и малыши: вкладка «Детская», послеродовой период; с какого возраста
   // ребёнок уходит в обычные карточки; число и пол малышей — модели скрытым
