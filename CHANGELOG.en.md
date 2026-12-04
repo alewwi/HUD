@@ -4,6 +4,17 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.42 — 2026-12-04
+
+### Fixed
+- 💊 **A stimulant or aphrodisiac no longer puts the character to sleep.** When a substance was recorded in illnesses ("Acute effect of a stimulant") or the physiology said "under a stimulant", living details still nudged the model towards tiredness, and the substance itself went out as an illness — "barely upright, glassy-eyed". The model yawned, put the character to bed and dropped their energy, even though a stimulant lifts it for a while. Now:
+  - while the substance works, there is no tiredness cue; it has its own instead: pupils too wide, fingers drumming, talking fast, wide awake. An aphrodisiac gets hot, over-sensitive skin and desire that comes back almost at once (only when intimate cues are on);
+  - the model gets a rule: the energy is borrowed — no yawning or thoughts of sleep, energy and alertness stay up, while sore muscles and a battered body still show. The rule comes as soon as the substance appears, then follows the shared living-details rhythm (Rarer / Normal / More often). The energy description says the same, so it also holds when the HUD is written in a separate request;
+  - once the substance clears (or the model writes "comedown", "crash", "wearing off"), the crash comes: exhaustion, headache, chills, sleep pulling hard. One rule at the start; after that the crash cue fades as the person recovers;
+  - while a stimulant works, the "several days with almost no sleep" reminder waits: the days are counted, and the reminder arrives with the crash;
+  - a stimulant mixed with a paralytic or a sleeping drug is a poisoning, not a lift: the illness cue stays, and an aphrodisiac in the mix works as usual. A pacemaker or a neural implant is not a substance. The word "stimulant" somewhere in the text without "under the influence" gives only a faint cue, with no rule;
+  - turn off in the deep settings, "Living details" section: "stimulant", "crash after a stimulant", "aphrodisiac" — separately for characters and for you.
+
 ## 23.90.41 — 2026-12-04
 
 ### Fixed

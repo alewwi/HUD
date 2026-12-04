@@ -665,7 +665,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.41**:
+The latest version is **23.90.42**:
+
+- 💊 A stimulant or aphrodisiac no longer puts the character to sleep: while it works, living details no longer suggest tiredness and sleep and energy stays up, and once it clears the crash comes. A mix with a paralytic is a poisoning; a pacemaker or an implant is not a substance.
 
 - 📖 The diary is no longer written for your persona: the HUD hides such entries from the model. 📐 A custom SillyTavern theme no longer stretches HUD text to full width — no more gaps between words on phones.
 

@@ -21,14 +21,14 @@
 // «После» в следующие ходы — пока nsfwPrompt не «никогда», как нейтральная
 // история близости в prompt.js.
 
-import { ручнойПол } from './manual-gender.js?v=23.90.41';
-import { settings } from './settings.js?v=23.90.41';
-import { полеВкл } from './deep-fields.js?v=23.90.41';
-import { flattenFieldValue } from './utils.js?v=23.90.41';
-import { namesLikelySame } from './names.js?v=23.90.41';
-import { старина } from './era.js?v=23.90.41';
-import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.41';
-import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.41';
+import { ручнойПол } from './manual-gender.js?v=23.90.42';
+import { settings } from './settings.js?v=23.90.42';
+import { полеВкл } from './deep-fields.js?v=23.90.42';
+import { flattenFieldValue } from './utils.js?v=23.90.42';
+import { namesLikelySame } from './names.js?v=23.90.42';
+import { старина } from './era.js?v=23.90.42';
+import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.42';
+import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.42';
 
 const стр = (v) => String(flattenFieldValue(v) ?? '').trim();
 const ЗАГЛУШКА = /^(?:[\d\s.,:;%\/—–-]|empty|none|null|нет|пусто|n\/a)*$/iu;
@@ -100,6 +100,86 @@ export function температураМеста(погода, место) {
   return null;
 }
 
+/* --- Стимулятор и афродизиак в крови ------------------------------------------ */
+
+// Модель пишет вещество болезнью в Ill: «nm: Острое действие стимулятора;
+// sg: fresh; rc: 0%». Пока не выведено (rc ниже 100, sg не «прошло») — оно
+// действует: бодрость взята в долг, усталость и сон спрятаны до отката.
+// «Откат после стимулятора», «отходняк», comedown — это уже откат, не действие.
+// Без Ill — слово в физиологии или теле («под стимулятором»), но не «без
+// стимулятора» и не «после стимулятора». Кардиостимулятор — не вещество.
+const СТИМУЛЯТОР = /(?<!кардио|электро|кардио-|электро-)стимулятор\p{L}*|амфетамин\p{L}*|первитин\p{L}*|кокаин\p{L}*|мефедрон\p{L}*|экстази|(?<![\p{L}])мдма(?![\p{L}])|модафинил\p{L}*|аддерол\p{L}*|риталин\p{L}*|(?<![\p{L}])энергетик(?:ов|ом|и)?(?![\p{L}])|(?:выпил\p{L}*|пь[её]т|глотн\p{L}*|банк\p{L}*|бутылк\p{L}*)\s+(?:\p{L}+\s+)?энергетика(?![\p{L}])|(?:бодрящ|тонизирующ)\p{L}*\s+(?:зель|отвар|эликсир|снадобь)\p{L}*|(?:зель|эликсир)\p{L}*\s+бодрости|stimulant|amphetamine|cocaine|(?<![\p{L}])mdma(?![\p{L}])|ecstasy|modafinil|adderall|ritalin|energy drink|stamina potion/iu;
+const АФРОДИЗИАК = /афродизиак\p{L}*|возбуждающ\p{L}*\s+(?:средств|препарат|зель|снадобь|таблет|капл|порош|напит|эликсир)\p{L}*|(?:любовн|приворотн)\p{L}*\s+(?:зель|напит|эликсир)\p{L}*|зель\p{L}*\s+(?:страсти|похоти|желания)|шпанск\p{L}*\s+мушк\p{L}*|aphrodisiac|love potion|lust potion|spanish fly/iu;
+// «Действие спадает / выветривается», wearing off — это уже начало отката.
+const ОТКАТ_ВЕЩЕСТВА = /откат|отходняк|отход(?:ит|ят|няк)|ломк|абстинен|похмель|спада\p{L}*|спал[аио]?\s+действ|выветрив\p{L}*|comedown|come-down|crash|withdrawal|hangover|wear(?:ing|s)? off|wore off/iu;
+// Имплант, а не вещество: «нейростимулятор за ухом», «вживлённый стимулятор».
+const ИМПЛАНТ = /имплант|вживл|чип|за ухом|в затылк|в позвоночник|implant|implanted|device|устройств/iu;
+// Стимулятор в смеси с паралитиком или снотворным («отравление комбинацией
+// курареподобного миорелаксанта и стимулятора»: полусознание, головокружение) —
+// не бодрость в долг, а отравление: примета болезни остаётся, правила «не
+// засыпать» нет. Афродизиак в такой смеси действует как обычно.
+const ПОДАВЛЯЕТ = /миорелаксант|курар|паралит|парализ|седатив|снотворн|транквилиз|барбитур|опиат|опиоид|морфин|героин|клофелин|рогипнол|флунитразепам|бензодиазепин|relaxant|curare|paralytic|sedative|tranquil|opioid|opiate|morphine|heroin|barbiturat|rohypnol|roofie|ghb/iu;
+const ПРОШЛО = /(?:^|;)\s*sg\s*[:：]\s*(?:healed|cured|recovered|gone|resolved|выздоров\p{L}*|вылечен\p{L}*|прошл\p{L}*|выведен\p{L}*)/iu;
+// Сказано, что человек под ним: «под действием», «принял», «выпил», «интоксикация».
+const ПОД_ДЕЙСТВИЕМ = /под\s+(?:\p{L}+\s+)?(?:действием|кайфом)|интоксикац\p{L}*|принял\p{L}*|выпил\p{L}*|вколол\p{L}*|проглотил\p{L}*|пь[её]т|глотн\p{L}*|high on|dosed|took|drank|under the influence/iu;
+const ДО_СЛОВА_НЕТ =/(?:без|не|после|отход\p{L}*|откат\p{L}*|without|after|off)\s+(?:\p{L}+\s+)?$/iu;
+const силаВещества = (группа) => {
+  const rc = (группа.match(/(?:^|;)\s*rc\s*[:：]\s*(\d{1,3})/i) || [])[1];
+  return rc !== undefined && +rc > 50 ? 1 : 2;
+};
+// Название для модели: без пояснения в скобках, до 140 знаков и по границе
+// слова — не «стимулятора-афр» и не «афродизиака )».
+const имяВещества = (имя) => {
+  let с = имя.split(/[(\[]/)[0].replace(/\s+/g, ' ').trim();
+  if (с.length > 140) с = с.slice(0, 141).replace(/\s+\S*$/, '');
+  return с.replace(/[\s,.;:—–-]+$/, '') || имя.slice(0, 140).trim();
+};
+/**
+ * Что действует сейчас: { стим, стимСила, афро, афроСила, откат, откатСила } — названия
+ * (без скобок, до 140 знаков) и сила 1–2 (2 — пик: rc до 50 %). откат — название вещества,
+ * чей откат модель уже записала в Ill.
+ */
+export function веществаВКрови(ill, ...тексты) {
+  // стимСлабо / афроСлабо — найдено только словом в тексте, без «под действием».
+  const итог = { стим: '', стимСила: 0, стимСлабо: false, афро: '', афроСила: 0, афроСлабо: false, откат: '', откатСила: 0 };
+  for (const группа of стр(ill).split('|')) {
+    const имя = ((группа.match(/(?:^|;)\s*nm\s*[:：]\s*([^;]+)/i) || [])[1] || группа).trim();
+    if (!имя) continue;
+    // Имплант и паралитик — по самому названию, не по пояснению в скобках:
+    // «(после полного снятия миорелаксанта антидотом)» смесью не делает.
+    const суть = имяВещества(имя);
+    const стим = СТИМУЛЯТОР.test(имя) && !ИМПЛАНТ.test(суть) && !ПОДАВЛЯЕТ.test(суть), афро = АФРОДИЗИАК.test(имя);
+    if (!стим && !афро) continue;
+    const rc = (группа.match(/(?:^|;)\s*rc\s*[:：]\s*(\d{1,3})/i) || [])[1];
+    if (ПРОШЛО.test(группа) || (rc !== undefined && +rc >= 100)) continue;
+    // Откат слабеет вместе с выздоровлением: rc выше 50 % — уже не пик.
+    if (ОТКАТ_ВЕЩЕСТВА.test(имя)) { if (стим && !итог.откат) { итог.откат = имяВещества(имя); итог.откатСила = силаВещества(группа); } continue; }
+    if (стим && !итог.стим) { итог.стим = имяВещества(имя); итог.стимСила = силаВещества(группа); }
+    if (афро && !итог.афро) { итог.афро = имяВещества(имя); итог.афроСила = силаВещества(группа); }
+  }
+  const т = тексты.map(стр).join(' ');
+  // Из текста — только слабо (сила 1). Правило модели на каждый ход (явно) —
+  // лишь когда сказано, что человек под ним: «горячая от стимулятора кожа»
+  // в поле другого человека — про неё, а не про него.
+  const слово = (rx, мешает) => {
+    const m = т.match(rx);
+    if (!m) return null;
+    const до = т.slice(Math.max(0, m.index - 30), m.index), около = т.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30);
+    if (ДО_СЛОВА_НЕТ.test(до) || ОТКАТ_ВЕЩЕСТВА.test(до) || (мешает && мешает.test(около))) return null;
+    return { имя: m[0], явно: ПОД_ДЕЙСТВИЕМ.test(т.slice(Math.max(0, m.index - 40), m.index)) };
+  };
+  const НЕ_СТИМ = new RegExp(`${ИМПЛАНТ.source}|${ПОДАВЛЯЕТ.source}`, 'iu');
+  if (!итог.стим && !итог.откат) { const с = слово(СТИМУЛЯТОР, НЕ_СТИМ); if (с) { итог.стим = с.имя; итог.стимСила = 1; итог.стимСлабо = !с.явно; } }
+  if (!итог.афро) { const а = слово(АФРОДИЗИАК); if (а) { итог.афро = а.имя; итог.афроСила = 1; итог.афроСлабо = !а.явно; } }
+  return итог;
+}
+/** То же по человеку из снимка — только из включённых полей. */
+export function веществаЧеловека(з, игрок) {
+  const пол = (п) => полеВкл(settings, (игрок ? 'us.' : 'cs.') + п);
+  if (!з || typeof з !== 'object') return веществаВКрови('');
+  return веществаВКрови(вкл('enableIllness') && пол('Ill') ? стр(з.Ill) : '', пол('Ph') ? стр(з.Ph) : '', пол('B') ? стр(з.B) : '');
+}
+
 /* --- Что известно о человеке -------------------------------------------------- */
 
 const ЖЕН = /^\s*(?:ж|f)(?![\p{L}])|^\s*(?:жен\p{L}*|female|woman)(?![\p{L}])/iu;
@@ -141,6 +221,7 @@ function состояние(з, игрок, имя, общее) {
   с.жен = вручную ? вручную === 'f' : ЖЕН.test(ap) || (!МУЖ.test(ap) && (поСути(цикл) || поСути(берем)));
   с.муж = вручную ? вручную === 'm' : !с.жен && МУЖ.test(ap);
   с.текст = [с.ph, с.h, ill].join(' ');
+  с.вещества = веществаЧеловека(з, игрок);
   return с;
 }
 
@@ -237,6 +318,11 @@ function боль(с) {
     const зона = с.пол('Ill.zn') ? текстМетки(г, 'zn') : '';
     const имя = текстМетки(г, 'nm') || (г.includes(':') ? '' : г.trim());
     if (!имя && !зона) continue;
+    // Стимулятор и афродизиак — не болезнь и не рана (у модели бывает «zn:
+    // центральная нервная система»): «еле на ногах, стеклянный взгляд» толкали
+    // модель к измотанности под стимулятором. У них свои приметы — stim, aphro, crash.
+    const суть = имяВещества(имя);
+    if (((СТИМУЛЯТОР.test(имя) && !ИМПЛАНТ.test(суть)) || АФРОДИЗИАК.test(имя)) && !ПОДАВЛЯЕТ.test(суть)) continue;
     if (!лучшая || сила > лучшая.сила) лучшая = { сила, rc, зона, рана: !!зона || ТРАВМА.test(имя), имя: короткоеИмя(имя) };
   }
   if (лучшая) return лучшая;
@@ -325,7 +411,8 @@ export const ПРИМЕТЫ = [
     прим: [['a quiet rumble from the stomach', 'a glance at anything edible', 'mentions a skipped meal'], ['hands not quite steady', 'loses the thread, thinking of food'], ['light-headed, has to sit down', 'short and sharp with everyone']] },
   { к: 'thirst', что: 'thirst', где: ['calm', 'fight', 'after'], сила: (с) => (/обезвож|dehydrat/i.test(с.текст) ? 2 : /жажд|хочет пить|пересохл|thirst|parched|dry mouth/i.test(с.текст) ? 1 : 0),
     прим: [['licks dry lips', 'eyes the nearest glass'], ['a dull headache, voice gone rough', 'swallows and finds nothing']] },
-  { к: 'tired', что: 'tiredness', где: ВСЕ, сила: (с) => ниже(с.энергия, [25, 12, 5]),
+  // Стимулятор в крови прячет усталость до отката (приметы stim и crash ниже).
+  { к: 'tired', что: 'tiredness', где: ВСЕ, сила: (с) => (с.вещества.стим ? 0 : ниже(с.энергия, [25, 12, 5])),
     прим: [['a yawn swallowed halfway', 'slow to answer, eyes heavy'], ['leans on whatever is near', 'reads the same line twice'], ['nods off mid-sentence', 'clumsy, drops things']] },
   { к: 'stress', что: 'stress', где: ['calm', 'fight'], сила: (с) => выше(с.стресс, [75, 88, 96]),
     прим: [['a tight jaw', 'fingers that will not stay still'], ['a breath held a moment too long', 'snaps at a small thing'], ['hands shaking', 'cannot sit still at all']] },
@@ -340,6 +427,13 @@ export const ПРИМЕТЫ = [
     прим: [['squints at the light', 'reaches for water'], ['winces at loud sounds', 'queasy at the smell of food']] },
   { к: 'tipsy', что: 'tipsiness', где: ['calm'], сила: (с) => { const т = [с.ph, с.b].join(' '); return /похмел|hangover/i.test(т) ? 0 : /сильно пьян|в стельку|very drunk|wasted|smashed/i.test(т) ? 2 : /пьян|навесел|захмел|подвыпив|хмельн|tipsy|drunk|buzzed/i.test(т) ? 1 : 0; },
     прим: [['laughs a little too easily', 'words a touch too warm'], ['loses balance on a turn', 'says more than meant']] },
+  // Стимулятор действует: бодрость взята в долг — ни зевоты, ни сна. Правило
+  // для модели на каждый ход, пока действует, — turn-notes.js (правилаВеществ).
+  { к: 'stim', что: 'a stimulant at work', где: ВСЕ, сила: (с) => с.вещества.стимСила, деталь: (с) => с.вещества.стим,
+    прим: [['pupils too wide, eyes too bright', 'a knee bouncing, fingers drumming'], ['talks fast, jaw clenched', 'wired and wide awake, buzzing with restless energy']] },
+  // Откат после стимулятора: выведен — и долг пришёл (память — turn-notes.js).
+  { к: 'crash', что: 'the crash after a stimulant', где: ['calm', 'after'], пауза: 4, сила: (с) => Math.min(2, с.общее.откат?.(с) || 0),
+    прим: [['heavy-limbed and slow, a dull headache', 'flat and irritable, everything an effort'], ['cold sweat and shaking hands, low and empty', 'sleep pulls hard, eyes closing mid-sentence']] },
   { к: 'sated', что: 'fullness after eating', где: ['calm'], пауза: 12, сила: (с) => (с.сытость !== null && с.сытость >= 90 ? 1 : 0),
     прим: [['slow and warm after the meal', 'pushes the plate away, content']] },
   { к: 'cold', что: 'cold', где: ВСЕ, сила: (с) => {
@@ -391,6 +485,10 @@ export const ПРИМЕТЫ = [
     [['a slick warmth between her thighs she can’t ignore', 'shifts her legs, aware of how damp she is'], ['wet enough to feel it with every step', 'breath shallow, gaze lingering']],
     [['has to shift how he stands', 'gaze lingering a beat too long'], ['a tightness he can’t hide for long', 'jaw set, breathing slow on purpose']],
     [['gaze lingering a beat too long', 'aware of every brush of contact'], ['breath shallow, attention slipping']]) },
+  // Афродизиак действует: желание и чувствительность держатся, пауза после
+  // разрядки короткая — до сцены, в ней и после.
+  { к: 'aphro', гр: 'cx', что: 'an aphrodisiac at work', где: ['calm', 'sex', 'after'], сила: (с) => с.вещества.афроСила, деталь: (с) => с.вещества.афро,
+    прим: [['skin hot and over-sensitive, even fabric is too much', 'a restless heat low in the belly that will not settle'], ['wanting again almost at once, however often', 'pupils blown, breath quick and shallow']] },
   // Фетиш — как боль раны: без примера, только кто и на что реагирует.
   { к: 'fetish', гр: 'cx', что: 'a turn-on in sight', где: ['calm', 'sex'], сила: (с) => (с.фаза !== 3 && фетишВКадре(с) ? 1 : 0), деталь: (с) => фетишВКадре(с) || '',
     строка: (с) => { const в = фетишВКадре(с); return в ? `show ${с.имя}'s reaction to «${в.length > 80 ? в.slice(0, 80).replace(/\s+\S*$/u, '') : в}» in ${с.имя}'s own character` : ''; },
