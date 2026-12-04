@@ -37,6 +37,7 @@ h2 { margin: 22px 0 10px; font-size: 13px; opacity: .85; }
     <option value="large">большие (кошелёк, погода)</option>
     <option value="default">как по умолчанию</option>
     <option value="empty">без данных</option>
+    <option value="heat">🐺 течка (&amp;hs=s|w|l — размер)</option>
   </select></label>
   <button class="pill" id="lang">EN</button>
 </div>
@@ -95,7 +96,10 @@ document.getElementById('set').onchange = (e) => перейти('set', e.target.
 document.getElementById('lang').textContent = EN ? 'RU' : 'EN';
 document.getElementById('lang').onclick = () => перейти('lang', EN ? '' : 'en');
 
+// 🐺 Течка (render/phone-widgets.js, виджетТечки): календарь — из render/character.js.
+if (набор === 'heat') { settings.omegaverse = true; await import('../../render/character.js' + V); }
 settings.phoneWidgets = набор === 'default' ? null
+  : набор === 'heat' ? [{ k: 'heat', s: P.get('hs') || 'w' }, { k: 'weather', s: 's' }]
   : набор === 'small' ? [{ k: 'weather', s: 's' }, { k: 'health', s: 's' }, { k: 'message', s: 's' }, { k: 'note', s: 's' }, { k: 'music', s: 's' }, { k: 'next', s: 's' }, { k: 'wallet', s: 's' }]
   : набор === 'large' ? [{ k: 'wallet', s: 'l' }, { k: 'weather', s: 'l' }, { k: 'health', s: 'w' }, { k: 'photo', s: 's' }]
   : [{ k: 'weather', s: 'w' }, { k: 'message', s: 's' }, { k: 'health', s: 's' }, { k: 'wallet', s: 'w' }, { k: 'music', s: 'w' }, { k: 'note', s: 's' }, { k: 'next', s: 's' }];
@@ -119,7 +123,9 @@ const scene = пусто ? {} : { 'Погода': 'мелкий дождь, +9°
 const world = пусто ? {} : { forecast: ['Вечер | Дождь | +7°C', 'Ночь | Ясно | +3°C', 'Утро | Облачно | +5°C', 'День | Солнечно | +11°C'] };
 
 function карточка(uid) {
-  const тел = PH.buildPhoneTabsHTML(чаты, uid, true, ОН, phone, 'Четверг, 06.03.2031', '15:10', [{ 'Имя': ОН, 'Место': 'Набережная, у моста' }], { scene, world, mesId: 0 });
+  const вера = { 'Имя': ОН, 'Место': 'Набережная, у моста' };
+  if (набор === 'heat') Object.assign(вера, { 'Вторичный пол': 'ss: omega; sc: сирень; bd: Глеб, метка; ht: heat, day 2', __датаСцены: 'Четверг, 06.03.2031', __времяСцены: '15:10' });
+  const тел = PH.buildPhoneTabsHTML(чаты, uid, true, ОН, phone, 'Четверг, 06.03.2031', '15:10', [вера], { scene, world, mesId: 0 });
   return `<div class="mes_text"><div class="hud-os-card no-swipe"><input type="checkbox" class="hud-toggle-input" checked><label class="hud-os-topbar"><div class="hud-os-topbar-left"><span class="hud-os-logo">TavernOS</span></div></label><div class="hud-os-wrapper"><div class="hud-tabs-body">${тел}</div></div></div></div>`;
 }
 const открыть = (корень) => корень.querySelector('.hud-phone-emulator').classList.add('unlocked');

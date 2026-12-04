@@ -4,6 +4,34 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.40-omega.2 — 2026-12-04
+
+### Added
+- 🐺 **Omegaverse in living details.** The model gets three new cues, with no ready-made phrases: how a person reacts is up to their character.
+  - **Someone else's scent.** A person still carries the scent of whoever they were recently intimate with, and others can smell it. A fresh scent is stronger than yesterday's, and a shower washes it off.
+  - **True mate.** At the first meeting, they recognise each other by scent; after that, while the mate is near, they feel the pull.
+  - **Apart.** A bonded pair lives apart: the longer the separation, the stronger it shows. A flashback scene with an old date does not break the count.
+  - Each cue can be turned off in the living details settings: "someone else's scent", "true mate", "apart from the mate".
+- 💍 **True mate on the card.** "Secondary sex" has a new "True mate" row with its own icon, two linked rings.
+- 📌 **Pin "Secondary sex".** The pin holds only the sex itself and the scent. Scent strength, heat, the mark and the rest still change with the story. If the field has neither sex nor scent, the HUD tells you there is nothing to pin.
+- 📱 **"Heat and rut" widget on the phone home screen.** It shows which day of heat it is or how soon it comes, the week ahead (heat days filled, today framed), and in the large size, when the next one is and how often. A glow smoulders at the bottom, and on hover or tap sparks fly up from it: more of them right before and during heat. Without a scene date, the widget says so instead of staying blank. Add it where the other widgets are: phone settings → "Home screen".
+- ✏️ **Your own heat and rut dates.** The heat block has a new "Your own dates" fold with a pencil: when the last one began or how soon the next one comes, how long it lasts and how often it repeats. One number is enough, and the HUD works out the rest. "Dates — back to the HUD" returns to the usual count. The model learns the new dates with its next reply.
+- 🌡️ **The heat calendar follows the scene.**
+  - Stress from "Body state" holds heat and rut back.
+  - Heat or rut of someone else in the scene brings them earlier, and a true mate nearby does so most of all.
+  - Under the calendar, the HUD says why the date moved: "stress is holding the heat back — later by ≈ 2 d" or "rut nearby — Gleb: the heat will come earlier by ≈ 1 d".
+  - A bonded pair with the mate not in the scene: an ongoing heat is harder, and the card shows it: "… is not near — the heat is harder".
+
+### Changed
+- In ✎ mode, every "Secondary sex" field now has a hint underneath saying what it means and how to fill it in. "Heat or rut" has buttons: "Soon", "Heat is on" (or "Rut is on" for an alpha), "In 3 days", "Heat is over", "No". No need to guess which word the HUD understands.
+
+### Fixed
+- The libido strip in the heat block disappeared when periods were turned off in the settings.
+- If a card puts an all-caps tag before the name, the bond mark now finds the person by their real name.
+- A heat that lasts longer than usual no longer cuts off in the widget at the usual length.
+- A player without a secondary sex no longer gets in the way of the model's heat hints for everyone else.
+- While heat has not come yet, the shift reads "will come earlier" rather than "came earlier".
+
 ## 23.90.40-omega.1 — 2026-12-04
 
 ### Changed

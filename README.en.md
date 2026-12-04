@@ -674,7 +674,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.40-omega.1**:
+Test branch `omegaverse` — **23.90.40-omega.2**:
+
+- 🐺 Omegaverse in living details: someone else's scent, a true mate and a bonded pair apart. A "Heat and rut" phone widget, your own heat dates, stress and a neighbour's heat shift the calendar, 📌 pins the secondary sex and scent.
 
 - 🐺 Omegaverse: secondary sex (alpha, beta, omega and your own kinds), scent, bond and nest in the card; heat and rut with their own calendar and the "Fuse" block; everything editable in ✎ mode. How to install — see "Test branch: omegaverse".
 

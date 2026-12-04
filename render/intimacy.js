@@ -13,28 +13,29 @@
 // карточки ненадёжны — у неё content-visibility, и браузер может не
 // двигать их время.
 
-import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.40-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.40-omega.1';
-import { разобратьХод } from './carryover.js?v=23.90.40-omega.1';
-import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.90.40-omega.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.40-omega.1';
-import { исходЗачатия, датаИзТекста, недавняяБлизость, близостьЧерезПолночь, ЖИЗНЕСПОСОБНЫЙ_ЦИКЛ } from './conception.js?v=23.90.40-omega.1';
-import { таблеткиПосле, таблеткаВХоде, доляТаблетки, имяСредства, моментБлизости, длинаЧата } from './morning-pill.js?v=23.90.40-omega.1';
-import { блокПлодов } from './fetus.js?v=23.90.40-omega.1';
-import { кровотечение } from './fertility.js?v=23.90.40-omega.1';
-import { settings } from '../settings.js?v=23.90.40-omega.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези } from '../era.js?v=23.90.40-omega.1';
-import { английский } from '../i18n.js?v=23.90.40-omega.1';
-import { имяЗначка, значкиВключены } from './hud-icons.js?v=23.90.40-omega.1';
-import { полЧеловека, безМатки } from '../cast.js?v=23.90.40-omega.1';
-import { одеждаПодробно, слойОдежды, темпИзТекста, темпыПроникновений, ктоВедётРтом, движениеГоловы, рукаУОснования, блокТемпа, позаТела, проникновенияИзТекста, меткиПроникновения, строкиПроникновения, членИзТекста, членИзКанона, семяИзТекста, влагаИзТекста, тугостьИзТекста, финалСцены, вышелИзТекста, снаружиИзТекста, движениеИзОргазма } from './scene-body.js?v=23.90.40-omega.1';
-import { ощущенияИзТекста } from './body-layers.js?v=23.90.40-omega.1';
-import { полосаВлечения } from './cycle-libido.js?v=23.90.40-omega.1';
-import { срокСловами } from './omega-heat.js?v=23.90.40-omega.1';
-import { обликИзТекстов, естьОблик, причёска, волосыСзади, лицо, масштабСложения, масштабРоста, стильОблика, меткиОтметин, нуженКонтур } from './look.js?v=23.90.40-omega.1';
-import { канонОблика, полИзКанона, подтянутьЛор } from './canon.js?v=23.90.40-omega.1';
-import { силуэтТела, силуэтБезРук, открытоеТело, очертанияТела, defsОбъёма, слоиОбъёма, кромка, параметрыФигуры, деталиФигуры, кФигуре, грудьФигуры } from './body-art.js?v=23.90.40-omega.1';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.40-omega.1';
+import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.40-omega.2';
+import { namesLikelySame } from '../names.js?v=23.90.40-omega.2';
+import { разобратьХод } from './carryover.js?v=23.90.40-omega.2';
+import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.90.40-omega.2';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.40-omega.2';
+import { исходЗачатия, датаИзТекста, недавняяБлизость, близостьЧерезПолночь, ЖИЗНЕСПОСОБНЫЙ_ЦИКЛ } from './conception.js?v=23.90.40-omega.2';
+import { таблеткиПосле, таблеткаВХоде, доляТаблетки, имяСредства, моментБлизости, длинаЧата } from './morning-pill.js?v=23.90.40-omega.2';
+import { блокПлодов } from './fetus.js?v=23.90.40-omega.2';
+import { кровотечение } from './fertility.js?v=23.90.40-omega.2';
+import { settings } from '../settings.js?v=23.90.40-omega.2';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези } from '../era.js?v=23.90.40-omega.2';
+import { английский } from '../i18n.js?v=23.90.40-omega.2';
+import { имяЗначка, значкиВключены } from './hud-icons.js?v=23.90.40-omega.2';
+import { полЧеловека, безМатки } from '../cast.js?v=23.90.40-omega.2';
+import { одеждаПодробно, слойОдежды, темпИзТекста, темпыПроникновений, ктоВедётРтом, движениеГоловы, рукаУОснования, блокТемпа, позаТела, проникновенияИзТекста, меткиПроникновения, строкиПроникновения, членИзТекста, членИзКанона, семяИзТекста, влагаИзТекста, тугостьИзТекста, финалСцены, вышелИзТекста, снаружиИзТекста, движениеИзОргазма } from './scene-body.js?v=23.90.40-omega.2';
+import { ощущенияИзТекста } from './body-layers.js?v=23.90.40-omega.2';
+import { полосаВлечения } from './cycle-libido.js?v=23.90.40-omega.2';
+import { срокСловами } from './omega-heat.js?v=23.90.40-omega.2';
+import { формаСвоихДат } from './heat-block.js?v=23.90.40-omega.2';
+import { обликИзТекстов, естьОблик, причёска, волосыСзади, лицо, масштабСложения, масштабРоста, стильОблика, меткиОтметин, нуженКонтур } from './look.js?v=23.90.40-omega.2';
+import { канонОблика, полИзКанона, подтянутьЛор } from './canon.js?v=23.90.40-omega.2';
+import { силуэтТела, силуэтБезРук, открытоеТело, очертанияТела, defsОбъёма, слоиОбъёма, кромка, параметрыФигуры, деталиФигуры, кФигуре, грудьФигуры } from './body-art.js?v=23.90.40-omega.2';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.40-omega.2';
 
 const пусто = (v) => { const s = String(v ?? '').trim(); return !s || /^(empty|none|null|нет|пусто)$/i.test(s); };
 const число = (s) => { const m = String(s ?? '').replace(/(\d),(\d)/g, '$1.$2').match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : NaN; };
@@ -2026,8 +2027,10 @@ function строкаТечкиЦикла(ж, T) {
   else if (Number.isFinite(ж.след)) ч.unshift([`${ж.фаза === 'held' ? 'была бы' : 'следующая'} ≈ ${когда(ж.след)}`, 'is-key']);
   if (!часы) ч.push(['длится 3–5 дн.']);
   if (ж.фаза === 'held') ч.push(['подавители', 'is-held']);
-  else if (ж.тяжелее) ч.push(['тяжелее обычного', 'is-warn']);
+  else if (ж.тяжелее || (ж.фаза === 'active' && ж.безПары)) ч.push(['тяжелее обычного', 'is-warn']);
   else if (ж.прорыв) ч.push(['прорывная', 'is-warn']);
+  // Связана меткой, а пары нет рядом (render/character.js) — как в блоке течки.
+  if (ж.фаза === 'active' && ж.безПары) ч.push([`${ж.безПары} не рядом — течка тяжелее`, 'is-warn']);
   return { кратко: escapeHtml(кратко), подробно: ч.map(([x, к]) => `<span${к ? ` class="${к}"` : ''}>${escapeHtml(x)}</span>`).join('') };
 }
 
@@ -2093,6 +2096,8 @@ export function buildCycle(value, контекст = {}) {
     + вид(В)
     + полосаВлечения(В, контекст.владелец)
     + (значокТечки ? `<div class="hud-cycle-row is-heat${жар.фаза === 'held' ? ' is-held' : ''}"><span><i class="hud-cyc-flame" aria-hidden="true"></i>Течка</span><p>${значокТечки.подробно}</p></div>` : '')
+    // Свои даты течки (render/heat-block.js) — и для омеги с месячными.
+    + (жар && контекст.кто ? формаСвоихДат(жар, контекст.жар.T, контекст.кто) : '')
     + строка('Месячные', п['следующие месячные'])
     + строка('ПМС', п['пмс'])
     + (() => {

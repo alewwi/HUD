@@ -18,21 +18,23 @@
 // Картинка у «Фото» — только наш сжатый снимок в метаданных чата, рядом с
 // обоями этого владельца (render/phone-settings.js). Ссылок на чужие сайты нет.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.40-omega.1';
-import { settings } from '../settings.js?v=23.90.40-omega.1';
-import { градусы } from '../units.js?v=23.90.40-omega.1';
-import { английский } from '../i18n.js?v=23.90.40-omega.1';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.40-omega.1';
-import { G_ICONS } from './icons.js?v=23.90.40-omega.1';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.40-omega.1';
-import { разобратьПогоду, записьЗдоровья, склеитьЗдоровье, небо, КАРТИНКА_СНИМКА } from './phone-extra.js?v=23.90.40-omega.1';
-import { музыкаТелефона } from './music.js?v=23.90.40-omega.1';
-import { avaFace, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.40-omega.1';
-import { безШапокСообщения } from './msg-parts.js?v=23.90.40-omega.1';
-import { разобратьСообщение, непрочитанные, времяВСписке } from './msg-feed.js?v=23.90.40-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.40-omega.1';
-import { ВИДЖЕТЫ, виджетыНастроек, виджетДоступен, idВиджета, названиеВиджета } from './phone-widget-list.js?v=23.90.40-omega.1';
-export * from './phone-widget-list.js?v=23.90.40-omega.1';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.40-omega.2';
+import { settings } from '../settings.js?v=23.90.40-omega.2';
+import { градусы } from '../units.js?v=23.90.40-omega.2';
+import { английский } from '../i18n.js?v=23.90.40-omega.2';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.40-omega.2';
+import { G_ICONS } from './icons.js?v=23.90.40-omega.2';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.40-omega.2';
+import { разобратьПогоду, записьЗдоровья, склеитьЗдоровье, небо, КАРТИНКА_СНИМКА } from './phone-extra.js?v=23.90.40-omega.2';
+import { музыкаТелефона } from './music.js?v=23.90.40-omega.2';
+import { avaFace, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.40-omega.2';
+import { безШапокСообщения } from './msg-parts.js?v=23.90.40-omega.2';
+import { разобратьСообщение, непрочитанные, времяВСписке } from './msg-feed.js?v=23.90.40-omega.2';
+import { namesLikelySame } from '../names.js?v=23.90.40-omega.2';
+import { ВИДЖЕТЫ, виджетыНастроек, виджетДоступен, idВиджета, названиеВиджета } from './phone-widget-list.js?v=23.90.40-omega.2';
+import { жарЧеловекаПоДанным, предвестиеЖара, срокСловами } from './omega-heat.js?v=23.90.40-omega.2';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.40-omega.2';
+export * from './phone-widget-list.js?v=23.90.40-omega.2';
 
 
 // --- Мелочь ------------------------------------------------------------------
@@ -292,7 +294,99 @@ function виджетКошелька(s, о) {
   return оболочка('wallet', s, тело, { приложение: 'wallet' });
 }
 
-const СТРОИТЕЛИ = { wallet: виджетКошелька, next: виджетДел, weather: виджетПогоды, health: виджетЗдоровья, music: виджетМузыки, message: виджетСообщения, note: виджетЗаметки, photo: виджетФото };
+// --- 🐺 Течка и гон ----------------------------------------------------------------
+// Как виджет трекера цикла: сколько ждать или какой день идёт, под этим неделя
+// от сегодня — дни течки залиты, предтечка штрихом. Календарь — тот же, что у
+// блока «Течка» в карточке владельца (render/omega-heat.js через
+// жарЧеловекаПоДанным), модель для виджета ничего не пишет. Из отсвета снизу
+// поднимаются искры: чем ближе течка, тем их больше и ярче (--warm); летят
+// только при наведении или после касания, как все виджеты.
+const ДЕНЬ_МС = 864e5, ЧАС_МС = 36e5;
+// Дни недели по-русски: ENG-оверлей (i18n.js) переводит их сам.
+const ДНИ_НЕДЕЛИ = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+const ВЕРХ_ДНЯ = (t) => Math.floor(t / ДЕНЬ_МС) * ДЕНЬ_МС;
+const дм = (t) => { const d = new Date(t); return `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
+const чм = (t) => { const d = new Date(t); return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
+// Искры: места и скорость — в css/omegaverse.css по порядку (без style в разметке).
+const ИСКРЫ = '<i class="hud-pw-ht-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i>';
+// Чей телефон: персонаж сцены по имени, иначе игрок. → { данные, кто } или null.
+function данныеВладельца(о) {
+  const имя = текст(о.владелец);
+  if (!имя) return null;
+  const люди = Array.isArray(о.characters) ? о.characters : [];
+  const п = люди.find(c => c && typeof c === 'object' && текст(c['Имя']) && namesLikelySame(текст(c['Имя']), имя));
+  if (п) return { данные: п, кто: 'char:' + текст(п['Имя']) };
+  if (о.user && typeof о.user === 'object' && владелецИгрок(имя)) return { данные: о.user, кто: 'user' };
+  return null;
+}
+function виджетТечки(s, о) {
+  const приложение = settings.phoneAppHealth !== false ? 'health' : '';
+  const в = данныеВладельца(о);
+  const р = в ? жарЧеловекаПоДанным(в.данные, в.кто) : null;
+  const ж = р && р.жар, T = р && р.T;
+  if (!ж || (ж.вид !== 'heat' && ж.вид !== 'rut') || !Number.isFinite(T)) {
+    // Течка есть, а даты сцены нет — честно: посчитать не от чего.
+    const безДаты = ж && (ж.вид === 'heat' || ж.вид === 'rut');
+    return оболочка('heat', s, заглушка(G_ICONS.health, 'Течка и гон', безДаты ? 'Нет даты сцены — сроки не посчитать' : 'У владельца нет течки и гона'), { пустой: true, приложение });
+  }
+  const течка = ж.вид === 'heat';
+  const имя = течка ? 'Течка' : 'Гон';
+  const часы = Number.isFinite(ж.I) && ж.I < 4 * ДЕНЬ_МС;
+  const пауза = ж.фаза === 'pregnant' || ж.фаза === 'postpartum';
+  const активна = ж.фаза === 'active', держат = ж.фаза === 'held', пред = ж.фаза === 'pre';
+  // Окно ближайшей (или идущей) течки.
+  // Затянулась сверх срока (конца нет) — в неделе горит хотя бы сегодня.
+  const окно = активна ? { с: Number.isFinite(ж.начало) ? ж.начало : ВЕРХ_ДНЯ(T), по: Number.isFinite(ж.конец) ? ж.конец : Math.max(T, ВЕРХ_ДНЯ(T) + ДЕНЬ_МС) } : (Array.isArray(ж.окна) && ж.окна[0]) || (Number.isFinite(ж.след) ? { с: ж.след, по: ж.след + 4 * ДЕНЬ_МС } : null);
+  // Большое число и подпись под ним.
+  let число = '', подпись = '';
+  if (пауза) { число = '—'; подпись = ж.фаза === 'pregnant' ? 'пауза: беременность' : 'пауза после родов'; }
+  else if (активна && часы && окно && Number.isFinite(окно.с)) {
+    const идёт = Math.max(1, Math.ceil((T - окно.с) / ЧАС_МС));
+    число = String(идёт); подпись = `ч из ${Math.max(идёт, Math.round(((окно.по || T) - окно.с) / ЧАС_МС))}`;
+  } else if (активна) { число = String(ж.день || 1); подпись = `день из ${ж.дней || ж.день || 1}`; }
+  else if (держат) { число = '·'; подпись = течка ? 'сдержана' : 'сдержан'; }
+  else if (Number.isFinite(ж.след) && ж.след > T) {
+    const ч = (ж.след - T) / ЧАС_МС;
+    if (ч < 36) { число = String(Math.max(1, Math.round(ч))); подпись = `ч до ${течка ? 'течки' : 'гона'}`; }
+    else { число = String(Math.round(ч / 24)); подпись = `дн. до ${течка ? 'течки' : 'гона'}`; }
+  } else { число = '·'; подпись = 'ждём'; }
+  const пилюля = пауза ? '' : активна ? 'идёт' : держат ? 'подавители' : пред ? 'скоро' : '';
+  // Тепло искр: в течку — полное, перед ней — сильное, в ожидании растёт к сроку.
+  const доля = !активна && !держат && !пауза && Number.isFinite(ж.след) && ж.I > 0 ? Math.max(0, Math.min(1, 1 - (ж.след - T) / ж.I)) : 0;
+  const тепло = пауза || держат ? 0.1 : активна ? 1 : пред ? 0.8 : 0.15 + 0.45 * доля * доля;
+  // Неделя от сегодня (у коротких сроков вместо неё — время следующей).
+  let неделя = '';
+  if (!пауза && !часы) {
+    const до = окно && Number.isFinite(окно.с) ? окно.с - предвестиеЖара(ж.I || ДЕНЬ_МС) : null;
+    const дни = [];
+    for (let i = 0; i < 7; i++) {
+      const н = ВЕРХ_ДНЯ(T) + i * ДЕНЬ_МС, к = н + ДЕНЬ_МС;
+      const вТечку = !держат && окно && Number.isFinite(окно.с) && Number.isFinite(окно.по) && н < окно.по && к > окно.с;
+      const вПред = !вТечку && !держат && до !== null && н < окно.с && к > до;
+      const d = new Date(н);
+      const подсказка = `${дм(н)}${вТечку ? ` · ${имя.toLowerCase()}` : вПред ? ' · скоро' : ''}`;
+      дни.push(`<li class="${i === 0 ? 'is-today' : ''}${вТечку ? ' is-heat' : ''}${вПред ? ' is-pre' : ''}" title="${escapeHtml(подсказка)}"><small>${ДНИ_НЕДЕЛИ[d.getUTCDay()]}</small><b>${d.getUTCDate()}</b></li>`);
+    }
+    неделя = `<ol class="hud-pw-ht-week pw-wo" aria-label="${escapeHtml(имя)}">${дни.join('')}</ol>`;
+  } else if (!пауза && Number.isFinite(ж.след) && ж.след > T) {
+    неделя = `<div class="hud-pw-ht-soon pw-wo">${escapeHtml(течка ? 'Следующая' : 'Следующий')} ≈ ${escapeHtml(Math.abs(ж.след - T) < ДЕНЬ_МС ? чм(ж.след) : `${дм(ж.след)} ${чм(ж.след)}`)}</div>`;
+  }
+  // Большой: когда следующая, как часто и чем отличается этот раз.
+  const строки = [];
+  if (!пауза && Number.isFinite(ж.след) && (активна || ж.след > T)) строки.push([течка ? 'Следующая' : 'Следующий', `≈ ${часы ? `${дм(ж.след)} ${чм(ж.след)}` : дм(ж.след)}`]);
+  if (активна && Number.isFinite(ж.конец)) строки.push(['Закончится', `≈ ${часы ? чм(ж.конец) : дм(ж.конец)}`]);
+  if (Number.isFinite(ж.I)) строки.push(['Как часто', срокСловами(ж.I)]);
+  if (ж.синхронИмя) строки.push(['Вместе с', ж.синхронИмя]);
+  const большой = строки.length ? `<dl class="hud-pw-ht-rows pw-lo">${строки.map(([к, з]) => `<div><dt>${escapeHtml(к)}</dt><dd>${defeatWI(escapeHtml(з))}</dd></div>`).join('')}</dl>` : '';
+  const значок = `<svg class="hud-g-ico hud-pw-ht-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a6 6 0 0 1-6-6c0-4 3-5.5 3.5-9.5 1.5 1.5 2.5 3 2.5 5 1.5-1 2-3 2-4.5 2 2 4 4.8 4 9a6 6 0 0 1-6 6Z"/></svg>`;
+  const тело = `<i class="hud-pw-ht-glow" aria-hidden="true"></i>${ИСКРЫ}`
+    + `<div class="hud-pw-head">${значок}<span>${escapeHtml(имя)}</span>${пилюля ? `<em class="hud-pw-ht-pill">${escapeHtml(пилюля)}</em>` : ''}</div>`
+    + `<div class="hud-pw-ht-now"><b>${escapeHtml(число)}</b><small>${escapeHtml(подпись)}</small></div>`
+    + неделя + большой;
+  return оболочка('heat', s, тело, { приложение, класс: `${течка ? 'is-omega' : 'is-alpha'} is-${ж.фаза}`, стиль: `--warm:${тепло.toFixed(2)}` });
+}
+
+const СТРОИТЕЛИ = { wallet: виджетКошелька, next: виджетДел, weather: виджетПогоды, health: виджетЗдоровья, music: виджетМузыки, message: виджетСообщения, note: виджетЗаметки, photo: виджетФото, heat: виджетТечки };
 
 /**
  * Разметка одного виджета: вид, размер, данные телефона. Содержимое у обоих

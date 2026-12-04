@@ -6270,6 +6270,10 @@ html.hud-custom-open body { overflow: hidden; }
 .hud-be-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .hud-be-field { display: flex; flex-direction: column; gap: 4px; margin: 0; min-width: 0; }
 .hud-be-label { font-size: 11.5px; font-weight: 700; letter-spacing: .02em; opacity: .75; }
+/* Что значит поле (вторичный пол, block-edit-ui.js) — мелко под ним. */
+.hud-be-hint { font-size: 11.5px; line-height: 1.4; opacity: .7; text-wrap: pretty; }
+.hud-be-heat { gap: 5px; }
+.hud-be-heat .hud-be-pill { padding: 4px 10px; font-size: 12px; }
 .hud-be-sub { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .hud-be-sub > .hud-be-label { font-size: 12.5px; opacity: .9; color: var(--SmartThemeQuoteColor, #e0a050); }
 .hud-be-input {

@@ -242,5 +242,28 @@ const сцена = {
   settings.fieldsOff = [];
 }
 
+{
+  // 🐺 Омегаверс: чужой запах доходит до модели строкой без примеров; выключен
+  // омегаверс или галка — нет.
+  const до = { sc: { Dt: '01.03.2027', T: '22:00' }, cs: [{ N: 'Лео', A: '25', Ov: 'ss: omega', SS: '2' }, { N: 'Ролан', A: '30', Ov: 'ss: alpha', SS: '2' }] };
+  const после = { sc: { Dt: '01.03.2027', T: '23:00' }, cs: [{ N: 'Лео', A: '25', Ov: 'ss: omega', SS: '1' }, { N: 'Дан', A: '28', Ov: 'ss: alpha' }] };
+  const прогон = () => { const чат = новыйЧат(); ход(чат, до); const итог = []; for (let i = 0; i < 6; i++) итог.push(ход(чат, после)); return итог.join('\n'); };
+  settings.omegaverse = true;
+  const вкл = прогон();
+  проверить('омегаверс: альфа чует на Лео запах Ролана — строка модели', вкл.includes("show Дан's reaction to Ролан's scent still on Лео"), вкл);
+  settings.fieldsOff = ['nt.cue.ovscent'];
+  проверить('омегаверс: галка «чужой запах» выключена — строки нет', !прогон().includes('scent still on'));
+  settings.fieldsOff = [];
+  settings.omegaverse = false;
+  проверить('омегаверс выключен — строки нет', !прогон().includes('scent still on'));
+  // Истинная пара: первая встреча уходит сразу.
+  settings.omegaverse = true;
+  const пара = { sc: { Dt: '01.03.2027', T: '12:00' }, cs: [{ N: 'Лео', A: '25', Ov: 'ss: omega; tm: Ролан' }, { N: 'Ролан', A: '30', Ov: 'ss: alpha' }] };
+  const чат = новыйЧат();
+  const п = [ход(чат, пара), ход(чат, пара), ход(чат, пара), ход(чат, пара)].join('\n');
+  проверить('омегаверс: первая встреча истинной пары — «recognising … as their true mate»', /recognising (?:Ролан|Лео) as their true mate by scent/.test(п), п);
+  settings.omegaverse = false;
+}
+
 console.log(`\nпроверок: ${проб}, провалов: ${провалов}`);
 process.exitCode = провалов ? 1 : 0;

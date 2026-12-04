@@ -4,7 +4,7 @@
 // Отдельно от самих виджетов (render/phone-widgets.js): этот список нужен и
 // «Настройкам» телефона, а им незачем тянуть погоду, музыку и переписки.
 
-import { settings } from '../settings.js?v=23.90.40-omega.1';
+import { settings } from '../settings.js?v=23.90.40-omega.2';
 
 // --- Виды и раскладка --------------------------------------------------------
 // [вид, название, приложение, ключ включения приложения]
@@ -17,8 +17,10 @@ export const ВИДЖЕТЫ = [
   ['note', 'Заметка', 'notes', 'phoneAppNotes'],
   ['photo', 'Фото', 'gallery', 'phoneAppGallery'],
   ['wallet', 'Кошелёк', 'wallet', 'phoneAppWallet'],
+  // 🐺 Омегаверс: календарь течки или гона владельца, открывает «Здоровье».
+  ['heat', 'Течка и гон', 'health', 'phoneAppHealth'],
 ];
-export const МАКС_ВИДЖЕТОВ = 8;
+export const МАКС_ВИДЖЕТОВ = 9;
 // Как на настоящем телефоне: малый 2×2, широкий 4×2, большой 4×4 клетки.
 export const РАЗМЕРЫ = [['s', 'Малый'], ['w', 'Широкий'], ['l', 'Большой']];
 export const размерВиджета = (s) => (s === 's' || s === 'l' ? s : 'w');
@@ -34,7 +36,7 @@ export const этоВиджет = (id) => typeof id === 'string' && id.startsWit
 export const видВиджета = (id) => (этоВиджет(id) ? id.slice(ПРЕФИКС.length) : '');
 export const названиеВиджета = (k) => (ВИДЖЕТЫ.find(([в]) => в === k) || [])[1] || k;
 
-/** Виджеты из настроек: известные виды, без повторов, до восьми. */
+/** Виджеты из настроек: известные виды, без повторов, не больше МАКС_ВИДЖЕТОВ. */
 export function виджетыНастроек(v = settings.phoneWidgets) {
   if (!Array.isArray(v)) return ПО_УМОЛЧАНИЮ.map(x => ({ ...x }));
   const out = [];
@@ -52,6 +54,8 @@ export function виджетДоступен(k, s = settings) {
   const з = ВИДЖЕТЫ.find(([в]) => в === k);
   if (!з) return false;
   if (k === 'photo') return true;
+  // Течка — только с омегаверсом; без «Здоровья» виджет есть, но никуда не ведёт.
+  if (k === 'heat') return s.omegaverse === true;
   if (s[з[3]] === false) return false;
   if (k === 'music') return s.enableMusic === true;
   return true;

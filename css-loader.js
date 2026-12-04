@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид } from './settings.js?v=23.90.40-omega.1';
-import { естьПодМагию } from './era.js?v=23.90.40-omega.1';
+import { settings, лёгкийВид } from './settings.js?v=23.90.40-omega.2';
+import { естьПодМагию } from './era.js?v=23.90.40-omega.2';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -45,7 +45,8 @@ export const ЧАСТИ = [
   // В xray.css и шкала темпа (.hud-tempo), не только рентген.
   ['xray', (s) => s.enableTempo !== false],
   ['scene-clock', (s) => s.enableSceneClock !== false],
-  ['cycle-libido', (s) => s.enableMenstruation !== false],
+  // Полоса влечения стоит и под циклом, и в блоке течки омегаверса (render/heat-block.js).
+  ['cycle-libido', (s) => s.enableMenstruation !== false || s.omegaverse === true],
   ['secrets-grid', (s) => s.enableMemory !== false && s.secretsGrid !== 'off'],
   ['life', (s) => s.enableLife !== false],
   ['underwear', (s) => s.enableUnderwear !== false],

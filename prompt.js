@@ -10,35 +10,35 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.40-omega.1';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.40-omega.1';
-import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.40-omega.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.40-omega.1';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.40-omega.1';
+import { settings } from './settings.js?v=23.90.40-omega.2';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.40-omega.2';
+import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.40-omega.2';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.40-omega.2';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.40-omega.2';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.40-omega.1';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.40-omega.1';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.40-omega.1';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.40-omega.1';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.40-omega.1';
-import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.90.40-omega.1';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.90.40-omega.1';
-import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.90.40-omega.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.40-omega.1';
-import { возрастТочно } from './render/babies.js?v=23.90.40-omega.1';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.40-omega.1';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.40-omega.1';
-import { сжатьСхему } from './compact-fields.js?v=23.90.40-omega.1';
-import { короткийПромпт } from './prompt-short.js?v=23.90.40-omega.1';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.40-omega.1';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.40-omega.1';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.40-omega.1';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.40-omega.1';
-import { полДляМодели } from './manual-gender.js?v=23.90.40-omega.1';
-import { правилоСостава } from './cast.js?v=23.90.40-omega.1';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.40-omega.1';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.40-omega.1';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.40-omega.1';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.40-omega.2';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.40-omega.2';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.40-omega.2';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.40-omega.2';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.40-omega.2';
+import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.90.40-omega.2';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.90.40-omega.2';
+import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.90.40-omega.2';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.40-omega.2';
+import { возрастТочно } from './render/babies.js?v=23.90.40-omega.2';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.40-omega.2';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.40-omega.2';
+import { сжатьСхему } from './compact-fields.js?v=23.90.40-omega.2';
+import { короткийПромпт } from './prompt-short.js?v=23.90.40-omega.2';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.40-omega.2';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.40-omega.2';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.40-omega.2';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.40-omega.2';
+import { полДляМодели } from './manual-gender.js?v=23.90.40-omega.2';
+import { правилоСостава } from './cast.js?v=23.90.40-omega.2';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.40-omega.2';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.40-omega.2';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.40-omega.2';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -340,7 +340,7 @@ ${правилоТелефонаИгрока}${правилоPhoneST}
   {
    "N": "[name: the character's original name, copied EXACTLY as on their card — same script, same spelling, never translated. The avatar is matched by this string; a mismatch loses the picture]",
    "sx": "[gender — a basic field like clothing: ALWAYS, every turn, never skipped: 'м' (мужчина) or 'ж' (женщина). It decides who can have a cycle or a pregnancy]",${омегаверс ? `
-   "Ov": "[secondary sex — omegaverse, ALWAYS, every turn: 'ss: alpha, beta, omega${словаВторичныхДляМодели()}, or unpresented for a teen who has not presented yet — the same every turn; sc: their own scent in 2-4 notes, the same every turn, e.g. «кедр, дым, мёд»; sn: how strong the scent is right now, 0-5, then what it gives away — calm, fear, arousal, anger, e.g. «4 — тревога»; 0 when fully hidden; blk: OPTIONAL — a scent blocker or suppressants acting right now: what and until when, e.g. «пластырь, до 22:00»; bd: OPTIONAL — bonded: to whom, where the bite mark is, since when; ns: OPTIONAL, omegas only — nesting right now: where, and whose things are in the nest; vc: OPTIONAL, alphas only — ONLY on a turn they used the command voice: on whom and what it made them do; ht: OPTIONAL — ONLY while heat (omegas) or rut (alphas) is on or close: 'pre' in the hours before it, 'heat, day N' or 'rut, day N' while it lasts — follow the HUD calendar']",` : ''}
+   "Ov": "[secondary sex — omegaverse, ALWAYS, every turn: 'ss: alpha, beta, omega${словаВторичныхДляМодели()}, or unpresented for a teen who has not presented yet — the same every turn; sc: their own scent in 2-4 notes, the same every turn, e.g. «кедр, дым, мёд»; sn: how strong the scent is right now, 0-5, then what it gives away — calm, fear, arousal, anger, e.g. «4 — тревога»; 0 when fully hidden; blk: OPTIONAL — a scent blocker or suppressants acting right now: what and until when, e.g. «пластырь, до 22:00»; bd: OPTIONAL — bonded: to whom, where the bite mark is, since when; tm: OPTIONAL — true mate (fated pair): who, ONLY once the card or the story has established it — the same every turn; ns: OPTIONAL, omegas only — nesting right now: where, and whose things are in the nest; vc: OPTIONAL, alphas only — ONLY on a turn they used the command voice: on whom and what it made them do; ht: OPTIONAL — ONLY while heat (omegas) or rut (alphas) is on or close: 'pre' in the hours before it, 'heat, day N' or 'rut, day N' while it lasts — follow the HUD calendar']",` : ''}
    "A": "[age: years and date of birth as DD.MM.YYYY, e.g. '24, 03.11.2000']",
    "C": "[clothing: what they are wearing right now, head to toe, including its state — wet, torn, half-unbuttoned]",
    "Ap": "[appearance, the LASTING look in the same words every turn: 'М' or 'Ж' and a comma — always, never skipped: it decides who can have a cycle or a pregnancy — then height in cm; build (shoulders, waist, hips, chest, muscle); hair (colour, length, how worn); eyes; skin tone; permanent marks and where — tattoos, scars, piercings, freckles, glasses. NOT mood, expression, gaze, pose or what they hold (that is B). Take it from the character card and the story; a detail neither of them gives may be filled in once, and from then on it never changes. Change only when the look changes: haircut, new scar, weight]",
@@ -415,7 +415,7 @@ ${темпВкл() ? `   "TrP": "[trust pace of this character: slow, normal or 
     p += `,
  "us": {
   "sx": "[gender of {{user}} — same as for characters, ALWAYS: ${мужскиеПары ? "'м' — {{user}} is a man" : "'м' (мужчина) or 'ж' (женщина)"}]",${омегаверс ? `
-  "Ov": "[secondary sex of {{user}} — same format and rules as for characters: 'ss; sc; sn; blk; bd; ns; vc; ht']",` : ''}
+  "Ov": "[secondary sex of {{user}} — same format and rules as for characters: 'ss; sc; sn; blk; bd; tm; ns; vc; ht']",` : ''}
   "A": "[age: years and date of birth as DD.MM.YYYY]",
   "C": "[clothing: what {{user}} is wearing right now and its state]",
   "Ap": "[appearance of {{user}} — same rules and order as for characters: 'М' or 'Ж', height, build, hair, eyes, skin, permanent marks; no mood, expression, pose or what they hold]",${промптБрака('user')}
