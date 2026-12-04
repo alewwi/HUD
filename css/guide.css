@@ -2,6 +2,10 @@
    поиск в шапке. На телефоне оглавление — свёрнутым списком над текстом.
    Цвета — переменные темы, как у остальных окон (.hud-modal). */
 .hud-guide { width: min(980px, 100%); height: calc(100dvh - 32px); max-height: calc(100dvh - 32px); }
+/* Стеклянная тема (полупрозрачный --hud-bg) при «Быстром интерфейсе» Таверны
+   (body.no-blur — размытия нет): без сплошной подложки текст гайда ложился
+   прямо на чат. Подложка — бумага темы, под градиентом темы. */
+body.no-blur .hud-modal.hud-guide { background-color: var(--hud-paper-2, #1b1a20); }
 .hud-guide .hud-modal-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .hud-guide .hud-modal-head > span { flex: 1 1 auto; min-width: 0; font-size: 14px; }
 .hud-guide-search { flex: 0 1 260px; min-width: 0; height: 32px; padding: 4px 10px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 400; letter-spacing: 0;

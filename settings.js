@@ -69,6 +69,8 @@ export const defaultSettings = {
   // Панель настроек: все пункты или только основные (settings-easy.js). Новичку
   // при первом запуске ставится «simple», у прежних всё как было.
   settingsView: 'all',
+  // «Удобное чтение» в панели настроек (settings-friendly.js): Verdana, шире строки.
+  settingsEasyRead: false,
   chatLooks: {},
   lookCommon: null,
   era: 'modern',
