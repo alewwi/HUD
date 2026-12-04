@@ -118,6 +118,24 @@
     /* Делаем сам контейнер прозрачным, всю работу делают слои ниже */
 }
 
+/* Своя тема Таверны часто ставит тексту сообщений выключку по ширине
+   (.mes_text { text-align: justify }). HUD её наследовал: на узкой карточке
+   без переносов слова разъезжались дырами. HUD выравнивает текст сам.
+   Щит тем (theme-shield.js) ограждает только то, что внутри HUD, а правило
+   вида `.mes_text div { … !important }` попадает и в саму карточку — отсюда
+   !important и вес id через :is(). */
+:is(.hud-os-card, .hud-pf, #hud-side) { text-align: start !important; }
+/* Газетная выключка самого HUD (статья, нуар, первая полоса) — только на
+   широком экране: на телефоне без русских переносов она даёт те же дыры. */
+@media (max-width: 600px) {
+  :is(.hud-os-card, .hud-pf, #hud-side) :is(.article-text, .hud-diary-text, .hud-diary-about-user, .hud-wv.is-front .lead p, .hud-wv.is-front .story p, .hud-wv.is-classified p) { text-align: start; }
+}
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  :is(.hud-os-card, .hud-pf, #hud-side) :is(.article-text, .hud-diary-text, .hud-diary-about-user, .hud-wv.is-front .lead p, .hud-wv.is-front .story p, .hud-wv.is-classified p) { text-align: start; }
+} }
+/* cq ↑ */
+
 /* СЛОЙ 1: Картинка (с возможностью масштабирования и смещения) */
 .hud-os-card::before {
     content: ''; position: absolute; 

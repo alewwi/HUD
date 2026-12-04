@@ -665,7 +665,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.40**:
+The latest version is **23.90.41**:
+
+- 📖 The diary is no longer written for your persona: the HUD hides such entries from the model. 📐 A custom SillyTavern theme no longer stretches HUD text to full width — no more gaps between words on phones.
 
 - 📇 Phone contacts now include people from the card and the lorebooks, not only from the latest messages: the HUD tells the model who is missing from the phone.
 

@@ -17,13 +17,13 @@
 // переформулировка давала бы новый бросок — лишний шанс. Поэтому ключ —
 // время близости и партнёр, а первый бросок по этому ключу запоминается.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.40';
-import { namesLikelySame } from '../names.js?v=23.90.40';
-import { settings } from '../settings.js?v=23.90.40';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.40';
-import { полеВкл } from '../deep-fields.js?v=23.90.40';
-import { ручнойПол } from '../manual-gender.js?v=23.90.40';
-import { безМатки } from '../cast.js?v=23.90.40';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.41';
+import { namesLikelySame } from '../names.js?v=23.90.41';
+import { settings } from '../settings.js?v=23.90.41';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.41';
+import { полеВкл } from '../deep-fields.js?v=23.90.41';
+import { ручнойПол } from '../manual-gender.js?v=23.90.41';
+import { безМатки } from '../cast.js?v=23.90.41';
 
 const КЛЮЧ = 'tavernosHudConception';
 

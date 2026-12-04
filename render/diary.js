@@ -6,12 +6,12 @@
 // index.js импортирует отсюда только buildDiaryHTML и hudHasMeaningfulDiary —
 // остальное экспортируется для тестов и внутренних нужд домена.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки } from '../utils.js?v=23.90.40';
-import { settings } from '../settings.js?v=23.90.40';
-import { ико } from './view-icons.js?v=23.90.40';
-import { английский } from '../i18n.js?v=23.90.40';
-import { видБлока } from './views.js?v=23.90.40';
-import { видДневника, видДневникаТела } from './views-diary.js?v=23.90.40';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.41';
+import { settings } from '../settings.js?v=23.90.41';
+import { ико } from './view-icons.js?v=23.90.41';
+import { английский } from '../i18n.js?v=23.90.41';
+import { видБлока } from './views.js?v=23.90.41';
+import { видДневника, видДневникаТела } from './views-diary.js?v=23.90.41';
 
 // Дневник: словарь эмоциональных синонимов. Раньше всё сводилось к
 // четырём темам (sad / angry / panic / neutral) — «скука», «презрение»,
@@ -410,7 +410,26 @@ export function записьДляВида(entry) {
   };
 }
 
-export function buildDiaryHTML(diaryData, uid, isChecked, пол = '') {
+// Дневники ведут только персонажи: в промпте «NEVER {{user}}», но модель
+// иногда пишет запись и за игрока — от лица его персоны. Такие записи HUD не
+// показывает: мысли игрока пишет сам игрок. Тёзка игрока с фамилией
+// («Мари Беннет» при игроке «Мари») — другой человек, его запись остаётся.
+const словаИмени = (v) => String(v || '').toLowerCase().replace(/ё/g, 'е').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+// игрок — имя или список имён: персона и имя игрока из его карточки HUD
+// (персона «Павел», в карточке «Павел Орлов» — модель подписывает и так, и так).
+export function этоЗаписьИгрока(запись, игрок = getSafeUserName()) {
+  if (Array.isArray(игрок)) return игрок.some(и => и && этоЗаписьИгрока(запись, и));
+  const автор = запись && typeof запись === 'object' ? String(запись.author ?? запись['Автор'] ?? '').trim() : '';
+  if (!автор) return false;
+  if (/^\{\{\s*user\s*\}\}$/i.test(автор)) return true;
+  const А = словаИмени(имяБезПриставки(автор)), И = словаИмени(имяБезПриставки(игрок));
+  if (!А.length || !И.length) return false;
+  return А.join(' ') === И.join(' ') || (А.length === 1 && А[0] === И[0]);
+}
+export const безЗаписейИгрока = (items, игрок) => Array.isArray(items) ? items.filter(з => !этоЗаписьИгрока(з, игрок)) : items;
+
+export function buildDiaryHTML(diaryData, uid, isChecked, пол = '', игрок) {
+  diaryData = безЗаписейИгрока(diaryData, игрок);
   let html = `<div class="hud-tab-content ${isChecked ? 'active' : ''}" id="content-${uid}"><div class="hud-diary-container">`;
   if (!diaryData || diaryData.length === 0) {
     return html + `<div class="hud-diary-empty">📖 Записей дневника пока нет.</div></div></div>`;
@@ -452,8 +471,8 @@ export function buildDiaryHTML(diaryData, uid, isChecked, пол = '') {
   return html + `</div></div>`;
 }
 
-export function hudHasMeaningfulDiary(items) {
-  return Array.isArray(items) && items.some(i => {
+export function hudHasMeaningfulDiary(items, игрок) {
+  return Array.isArray(items) && безЗаписейИгрока(items, игрок).some(i => {
     if (typeof i === 'string') return hudHasMeaningfulValue(i);
     if (!i || typeof i !== 'object') return false;
     return hudHasMeaningfulValue(i.text) || hudHasMeaningfulValue(i.aboutUser);
@@ -507,7 +526,8 @@ export function ритмПочерка(текст) {
   return { наклон: Math.round(a * 50) / 100, подъём: Math.round(b * 50) / 100 };
 }
 
-export function buildBodyDiaryHTML(items, uid, isChecked, накалАвтора = null) {
+export function buildBodyDiaryHTML(items, uid, isChecked, накалАвтора = null, игрок) {
+  items = безЗаписейИгрока(items, игрок);
   let html = `<div class="hud-tab-content ${isChecked ? "active" : ""}" id="content-${uid}"><div class="hud-diary-container hud-body-diary">`;
   if (!Array.isArray(items) || !items.length) {
     return html + `<div class="hud-diary-empty">Записей пока нет.</div></div></div>`;
@@ -546,6 +566,6 @@ export function buildBodyDiaryHTML(items, uid, isChecked, накалАвтора
   return html + `</div></div>`;
 }
 
-export function hudHasMeaningfulBodyDiary(items) {
-  return Array.isArray(items) && items.some(i => i && hudHasMeaningfulValue(typeof i === "string" ? i : i.text));
+export function hudHasMeaningfulBodyDiary(items, игрок) {
+  return Array.isArray(items) && безЗаписейИгрока(items, игрок).some(i => i && hudHasMeaningfulValue(typeof i === "string" ? i : i.text));
 }

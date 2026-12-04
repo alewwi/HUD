@@ -4,6 +4,12 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.41 — 2026-12-04
+
+### Fixed
+- 📖 **The diary is no longer written for you.** Only characters keep diaries, and the model's instruction says so plainly, yet the model sometimes still wrote an entry as your persona. Now the HUD hides such entries — in "Diary" and in "Body diary"; if the turn has no other entries, the tab does not appear. The HUD recognises you both by the persona name and by the name on your HUD card, and treats a namesake with a surname (with the persona "Mari", "Mari Bennett") as another person. Such an entry no longer adds a mood for you to the "Archive" mood map either.
+- 📐 **A custom SillyTavern theme no longer stretches HUD text to full width.** Many themes justify message text, and the HUD inherited it: on a narrow phone card huge gaps opened between words — in the diary, the news and everywhere else. The theme shield protected everything inside the card but not the card itself; now it protects the card too, and the HUD aligns its text to the left. The HUD's own newspaper justification (a news article, the "Noir" theme, the front page) stays on wide screens; on phones and in a narrow column it is left-aligned too, since without Russian hyphenation it made the same gaps.
+
 ## 23.90.40 — 2026-12-04
 
 ### Changed
