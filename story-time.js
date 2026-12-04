@@ -24,10 +24,10 @@
 //
 // Ручные отметки — в метаданных чата: hud_flashback = { [номер]: 'past' | 'present' }.
 
-import { parseSceneDate } from './history-analyzer.js?v=23.90.39';
-import { разборХода } from './render/carryover.js?v=23.90.39';
-import { extractHudBlock } from './hud-block.js?v=23.90.39';
-import { развернутьHUD } from './offload.js?v=23.90.39';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.40';
+import { разборХода } from './render/carryover.js?v=23.90.40';
+import { extractHudBlock } from './hud-block.js?v=23.90.40';
+import { развернутьHUD } from './offload.js?v=23.90.40';
 
 const ПОЛЕ = 'hud_flashback';
 const ЧАС = 3600e3;
