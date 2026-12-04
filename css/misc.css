@@ -2066,6 +2066,65 @@
 .hud-round-dots i { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--nsfw) 55%, transparent); }
 .hud-round-dots i.is-now { background: var(--nsfw); box-shadow: 0 0 6px var(--nsfw); }
 
+/* --- Раунды по времени: раунд — кнопка, под полосой — бусины на нити -------
+   Точки в пилюле — те же раунды; раскрытые, они висят столбиком, у каждой
+   своё время. Текущая бусина светится, при наведении (касании) — пульс. */
+/* Кнопка раунда — последней в полосе: её список раскрывается прямо под ней,
+   а не под переносом «⏱ 1 ч 7 мин» на узкой карточке. */
+button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: 12px; line-height: inherit; cursor: pointer; text-align: start; }
+/* Цвет кнопки — как у пилюль. Сброс без веса: иначе он перебивал чернила светлых тем. */
+:where(button.hud-scene-chip.is-round) { color: inherit; }
+.hud-round-label { white-space: nowrap; }
+/* small — двойной класс: голый small у Таверны красит своим цветом. Точка — из CSS,
+   чтобы в тексте остались одни минуты (их узнаёт перевод). */
+.hud-scene-chip .hud-round-now { margin-inline-start: .3em; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; color: inherit; opacity: .82; }
+.hud-scene-chip .hud-round-now::before { content: '·\00a0'; }
+.hud-round-chev {
+  flex: none; width: 5px; height: 5px; margin: 0 1px 2px 3px; text-decoration: none;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; opacity: .6; transform: rotate(45deg);
+}
+.hud-scene-chip.is-round[aria-expanded="true"] .hud-round-chev { transform: translateY(2px) rotate(-135deg); }
+.hud-scene-chip.is-round:focus-visible { outline: 2px solid color-mix(in srgb, var(--nsfw) 70%, #fff); outline-offset: 2px; }
+/* Свёрнутый список гасит зазор колонки (7px), чтобы под полосой не было лишней щели. */
+.hud-rounds { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; margin-top: -7px; container: hud-rounds / inline-size; }
+.hud-rounds.is-open { grid-template-rows: 1fr; opacity: 1; visibility: visible; margin-top: -3px; }
+.hud-rounds-in { min-height: 0; overflow: hidden; }
+.hud-rounds .hud-rounds-in ol { position: relative; display: grid; gap: 2px; margin: 0; padding: 2px 0 2px 16px; list-style: none; }
+.hud-rounds ol::before {
+  content: ''; position: absolute; left: 19px; top: 11px; bottom: 11px; width: 1px; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--nsfw) 15%, transparent), color-mix(in srgb, var(--nsfw) 55%, transparent));
+}
+.hud-rounds li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 8px; min-width: 0; padding: 3px 4px 3px 0; font-size: 12px; line-height: 1.35; }
+.hud-rounds-bead {
+  position: relative; z-index: 1; flex: none; align-self: center; width: 7px; height: 7px; border-radius: 50%;
+  background: color-mix(in srgb, var(--nsfw) 50%, #120d14); box-shadow: 0 0 0 2px color-mix(in srgb, var(--nsfw) 10%, #120d14);
+}
+.hud-rounds li.is-now .hud-rounds-bead, .hud-rounds li.is-last .hud-rounds-bead { background: var(--nsfw); box-shadow: 0 0 0 2px color-mix(in srgb, var(--nsfw) 25%, #120d14), 0 0 7px var(--nsfw); }
+.hud-rounds-bead::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--nsfw); opacity: 0; pointer-events: none; }
+.hud-rounds li b { font-weight: 650; white-space: nowrap; color: color-mix(in srgb, var(--nsfw) 35%, #fff); }
+.hud-rounds li:not(.is-now):not(.is-last) b { font-weight: 550; }
+.hud-rounds-time { font-variant-numeric: tabular-nums; white-space: nowrap; opacity: .8; }
+.hud-rounds-dur { display: inline-flex; align-items: baseline; gap: 6px; margin-inline-start: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud-rounds .hud-rounds-dur em { font-style: normal; font-size: 10px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--nsfw) 45%, #fff); }
+/* Узкая карточка (телефон): раунд и минуты — первой строкой, время — под ними. */
+@container hud-rounds (max-width: 300px) {
+  .hud-rounds li { display: grid; grid-template-columns: 7px minmax(0, 1fr) auto; column-gap: 8px; row-gap: 0; }
+  .hud-rounds-bead { grid-column: 1; grid-row: 1 / span 2; align-self: start; margin-top: 5px; }
+  .hud-rounds li b { grid-column: 2; grid-row: 1; }
+  .hud-rounds-dur { grid-column: 3; grid-row: 1; }
+  .hud-rounds-time { grid-column: 2 / -1; grid-row: 2; font-size: 11px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hud-rounds { transition: grid-template-rows .36s cubic-bezier(.22, .8, .28, 1), margin-top .36s cubic-bezier(.22, .8, .28, 1), opacity .24s ease, visibility 0s linear .36s; }
+  .hud-rounds.is-open { transition: grid-template-rows .36s cubic-bezier(.22, .8, .28, 1), margin-top .36s cubic-bezier(.22, .8, .28, 1), opacity .3s ease .05s, visibility 0s; }
+  .hud-round-chev { transition: transform .25s cubic-bezier(.2, 0, 0, 1); }
+  /* Пульс текущей бусины: стоит на месте, пока не навели (не коснулись), и
+     замирает там, где остановили. */
+  .hud-rounds li.is-now .hud-rounds-bead::after { animation: hud-mi-ping 1.8s ease-out infinite; animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) { .hud-rounds:hover li.is-now .hud-rounds-bead::after { animation-play-state: running; } }
+  @media not all and (hover: hover) and (pointer: fine) { .hud-rounds.is-open li.is-now .hud-rounds-bead::after { animation-play-state: running; } }
+}
+
 /* --- Защита: щит ---------------------------------------------------------- */
 .hud-prot {
   display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 10px; row-gap: 6px; align-items: center;

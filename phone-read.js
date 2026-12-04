@@ -12,7 +12,7 @@
 // для неё персонаж сообщения не читал. Это только экран.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { msgKey } from './render/msg-parts.js?v=23.90.43';
+import { msgKey } from './render/msg-parts.js?v=23.90.44';
 
 const ПОЛЕ = 'hud_phone_read';
 // Старые строки уходят первыми: столько входящих хватает на долгий чат.
