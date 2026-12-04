@@ -3,12 +3,16 @@
    экране они светлее фона, на светлом — темнее, без отдельных правил. Карта —
    своя палитра, светлая только под :root.hud-scheme-light:not(.hud-phone-dark). Наведение — только
    мышью; на телефоне всё работает касанием (:focus у мест на карте).
+   Светлые правила — парами: вне телефонов по классу корня, внутри вкладки
+   телефона — по её data-hud-phone-tone (у телефона бывает свой тёмный вид,
+   render/phone-settings.js, тёмныйТелефон). Специфичность у обеих половин одна.
    Классы: .hud-pa-* общие, .hud-pc-* контакты, .hud-ps-* поиск, .hud-pm-* карты. */
 
 /* Непрозрачная поверхность экрана — под листом карты и обводками значков.
    --hud-phone-solid задаёт тёмную подложку экрана; на светлой схеме — светлая. */
 .hud-phone-emulator { --pa-surf: color-mix(in srgb, currentColor 4%, var(--hud-phone-solid, #0b0c12)); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-emulator { --pa-surf: color-mix(in srgb, var(--hud-phone-accent, #de859f) 5%, #fff); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-emulator:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-phone-emulator { --pa-surf: color-mix(in srgb, var(--hud-phone-accent, #de859f) 5%, #fff); }
 
 .hud-pa-ico {
   width: 16px; height: 16px; flex: none; display: block;
@@ -112,7 +116,8 @@
   background-color: color-mix(in srgb, var(--hud-phone-accent) 16%, var(--pa-surf, #0b0c12));
   box-shadow: 0 12px 22px -10px rgba(0,0,0,.6), 0 0 0 1px color-mix(in srgb, var(--hud-phone-accent) 45%, transparent);
 }
-:root.hud-scheme-light:not(.hud-phone-dark) :is(.hud-pc-row, .hud-ps-row).fx-tap { box-shadow: 0 10px 20px -10px rgba(0,0,0,.3), 0 0 0 1px color-mix(in srgb, var(--hud-phone-accent) 45%, transparent); }
+:root.hud-scheme-light:not(.hud-phone-dark) :is(.hud-pc-row, .hud-ps-row).fx-tap:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) :is(.hud-pc-row, .hud-ps-row).fx-tap { box-shadow: 0 10px 20px -10px rgba(0,0,0,.3), 0 0 0 1px color-mix(in srgb, var(--hud-phone-accent) 45%, transparent); }
 :is(.hud-pc-row, .hud-ps-row).fx-tap::before, :is(.hud-pc-row, .hud-ps-row).fx-tap + :is(.hud-pc-row, .hud-ps-row)::before { opacity: 0; }
 .hud-pc-row.fx-tap .hud-pc-sub { -webkit-line-clamp: unset; opacity: .8; }
 .hud-pc-row.fx-tap .hud-pc-ava { box-shadow: 0 0 0 2px var(--hud-phone-accent), 0 4px 10px rgba(0,0,0,.3); }
@@ -200,7 +205,8 @@
   --mp-water: #1a3550; --mp-bank: #23415f; --mp-ave: #6a5a3c; --mp-ave-case: #2a2620;
   --mp-me: #4d94ff; --mp-route: #4d94ff; --mp-sheet: var(--pa-surf, #0b0c12);
 }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pm {
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pm:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pm {
   --mp-road: #ffffff; --mp-block: #e6e8ec; --mp-park: #cde9cf; --mp-tree: #b4dcb8;
   --mp-water: #a9d3f5; --mp-bank: #c4e1f8; --mp-ave: #fbd98e; --mp-ave-case: #e5c06a;
   --mp-me: #2f7cf6; --mp-route: #2f7cf6;
@@ -269,7 +275,8 @@
   box-shadow: 0 -6px 18px rgba(0,0,0,.25), inset 0 0 0 1px color-mix(in srgb, currentColor 8%, transparent);
   display: flex; flex-direction: column; gap: 8px;
 }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pm-sheet { box-shadow: 0 -6px 16px rgba(0,0,0,.08), inset 0 0 0 1px color-mix(in srgb, currentColor 8%, transparent); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pm-sheet:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pm-sheet { box-shadow: 0 -6px 16px rgba(0,0,0,.08), inset 0 0 0 1px color-mix(in srgb, currentColor 8%, transparent); }
 .hud-pm-grip { align-self: center; width: 34px; height: 4px; border-radius: 99px; background: color-mix(in srgb, currentColor 25%, transparent); margin-bottom: 2px; }
 .hud-pm-here {
   display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 13px;
@@ -309,7 +316,8 @@
   background: var(--mp-sheet); box-shadow: inset 0 0 0 1.5px var(--pc0);
 }
 :root:not(.hud-scheme-light) .hud-pm-badge > span { color: #fff; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pm-badge > span { color: #222; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pm-badge > span:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pm-badge > span { color: #222; }
 
 /* Выбранное место: булавка подпрыгивает, путь прорисовывается. Касание даёт
    фокус строке, мышь — наведение; правила на двенадцать мест (больше
@@ -366,7 +374,8 @@ html:not(.hud-phone-noglow) .hud-phone-emulator .hud-pm-canvas {
    голоса ▲▼ и сердце — radio/checkbox .hud-rf-in: отмеченная показывает
    число на единицу больше (меньше). Без скриптов. */
 .hud-rf { --rm-acc: var(--hud-phone-accent, #de859f); --rf-live: #3ccf7a; container: hud-rf / inline-size; display: flex; flex-direction: column; gap: 10px; padding: 2px 0 6px; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-rf { --rf-live: #1f9d55; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-rf:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-rf { --rf-live: #1f9d55; }
 .hud-rf .hud-g-ico { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .hud-rf-ico { width: 15px; height: 15px; flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .hud-rf-in, .hud-rumors-in { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; margin: 0; }
@@ -666,7 +675,8 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 
 /* ================================ Звонки ================================ */
 .hud-pcl { container: hud-pcl / inline-size; display: flex; flex-direction: column; gap: 10px; padding-top: 2px; --pcl-miss: #ff5b61; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pcl { --pcl-miss: #d3343c; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pcl:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pcl { --pcl-miss: #d3343c; }
 .hud-pcl-in { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 /* Сегменты с ползунком: он едет под отмеченную вкладку. */
@@ -680,7 +690,8 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
   box-shadow: 0 1px 4px rgba(0,0,0,.35), inset 0 0 0 .5px color-mix(in srgb, currentColor 14%, transparent);
   transition: left .3s cubic-bezier(.3,.8,.3,1);
 }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pcl-seg::before { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.16); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pcl-seg:where(:not([data-hud-phone-tone] *))::before,
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pcl-seg::before { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.16); }
 .hud-pcl-in.is-miss:checked ~ .hud-pcl-seg { --i: 1; }
 .hud-pcl-in.is-out:checked ~ .hud-pcl-seg { --i: 2; }
 .hud-pcl-in.is-in:checked ~ .hud-pcl-seg { --i: 3; }
@@ -818,15 +829,24 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 /* Цвет значка — общий набор с «Миром» (css/misc.css, «Цвета погоды»); здесь
    луна и светлые варианты для карточки на светлом экране. Солнце и луна залиты. */
 .hud-pwx .w-moon { --wx: #e2e5ff; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-clear { --wx: #e0981a; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-partly { --wx: #7a8494; --wx-sun: #e0981a; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card :is(.w-cloudy, .w-overcast) { --wx: #7a8494; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card :is(.w-rain, .w-drizzle, .w-shower) { --wx: #2f7fd0; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-storm { --wx: #7b52d6; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-snow { --wx: #3b98c4; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-fog { --wx: #737e90; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-wind { --wx: #23a07f; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-moon { --wx: #6267bd; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-clear:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-clear { --wx: #e0981a; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-partly:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-partly { --wx: #7a8494; --wx-sun: #e0981a; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card :is(.w-cloudy, .w-overcast):where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card :is(.w-cloudy, .w-overcast) { --wx: #7a8494; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card :is(.w-rain, .w-drizzle, .w-shower):where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card :is(.w-rain, .w-drizzle, .w-shower) { --wx: #2f7fd0; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-storm:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-storm { --wx: #7b52d6; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-snow:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-snow { --wx: #3b98c4; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-fog:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-fog { --wx: #737e90; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-wind:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-wind { --wx: #23a07f; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pwx-card .w-moon:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pwx-card .w-moon { --wx: #6267bd; }
 :is(.hud-pwx-ci, .hud-pwx-ri) { color: var(--wx, currentColor); }
 .hud-pwx .w-clear .ic-sun, .hud-pwx .w-moon .ic-moon { fill: currentColor; }
 
@@ -866,7 +886,8 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
   container: hud-phl / inline-size; display: flex; flex-direction: column; gap: 10px; padding-top: 2px;
   --phl-steps: #ff9f2e; --phl-sleep: #8b88ff; --phl-pulse: #ff4d6d; --phl-body: var(--hud-phone-accent);
 }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-phl { --phl-steps: #d97706; --phl-sleep: #5b57d9; --phl-pulse: #dc2a4c; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-phl:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-phl { --phl-steps: #d97706; --phl-sleep: #5b57d9; --phl-pulse: #dc2a4c; }
 .hud-phl :is(.is-steps) { --phk: var(--phl-steps); }
 .hud-phl :is(.is-sleep) { --phk: var(--phl-sleep); }
 .hud-phl :is(.is-pulse) { --phk: var(--phl-pulse); }
@@ -999,8 +1020,10 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 @media (hover: hover) and (pointer: fine) { .hud-pgl-item > summary:hover .hud-pgl-art .a-glass { transform: translateX(55%); } }
 .hud-pgl-item[open] .hud-pgl-art .a-glass { animation: hud-pgl-glass 7s ease-in-out infinite; }
 @keyframes hud-pgl-glass { 0%, 100% { transform: translateX(-55%); } 50% { transform: translateX(55%); } }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pgl-ph.hud-pgl-art { background: radial-gradient(120% 90% at 20% 10%, #f6d5ec, transparent 60%), linear-gradient(160deg, #e9defc, #f8e6f0 55%, #dfe8fb); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pgl-art::after { box-shadow: inset 0 0 22px rgba(60,40,90,.18); background: none; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pgl-ph.hud-pgl-art:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pgl-ph.hud-pgl-art { background: radial-gradient(120% 90% at 20% 10%, #f6d5ec, transparent 60%), linear-gradient(160deg, #e9defc, #f8e6f0 55%, #dfe8fb); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pgl-art:where(:not([data-hud-phone-tone] *))::after,
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pgl-art::after { box-shadow: inset 0 0 22px rgba(60,40,90,.18); background: none; }
 @media (prefers-reduced-motion: reduce) { .hud-pgl-art span { animation: none !important; transition: none !important; } }
 .hud-pgl-item > summary:focus-visible .hud-pgl-ph { outline: 2px solid var(--hud-phone-accent); outline-offset: -2px; }
 @media (hover: hover) and (pointer: fine) { .hud-pgl-item:not([open]) > summary:hover .hud-pgl-ph { filter: brightness(1.12); } }
@@ -1012,6 +1035,15 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 .hud-pgl-info p { margin: 0; opacity: .85; overflow-wrap: anywhere; }
 .hud-pgl-info em { display: flex; align-items: flex-start; gap: 4px; margin-top: 4px; font-style: normal; font-size: 10.5px; opacity: .65; overflow-wrap: anywhere; }
 .hud-pgl-info em .hud-pa-ico { width: 12px; height: 12px; flex: none; margin-top: 1px; }
+/* «Своё фото» / «Убрать фото» (render/phone-settings.js, фотоГалереи): «Убрать»
+   показывает стиль снимка, только когда своё фото есть. */
+.hud-pgl-own { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.hud-pgl-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 4px 11px; color: inherit; font: inherit; font-size: 11px; font-weight: 600; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--hud-phone-accent, currentColor) 14%, transparent); cursor: pointer; transition: background-color .15s ease, scale .15s ease; -webkit-tap-highlight-color: transparent; }
+.hud-pgl-btn:active { scale: .96; }
+.hud-pgl-btn .hud-pa-ico, .hud-pgl-btn svg { width: 13px; height: 13px; flex: none; }
+.hud-pgl-btn.is-clear { display: none; background: transparent; opacity: .75; }
+.hud-pgl-btn:focus-visible { outline: 2px solid var(--hud-phone-accent, currentColor); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) { .hud-pgl-btn:hover { background: color-mix(in srgb, var(--hud-phone-accent, currentColor) 26%, transparent); } }
 
 /* ================================ Заметки ================================ */
 .hud-pnt { container: hud-pnt / inline-size; display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
@@ -1089,7 +1121,8 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 
 /* --- Заметки: лист в линейку с полем, как блокнот; галочка выполненного «щёлкает». */
 .hud-pnt { --pnt-gold: #f5c84c; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pnt { --pnt-gold: #c98a06; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pnt:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pnt { --pnt-gold: #c98a06; }
 .hud-pnt-row > .hud-pa-ico { color: var(--pnt-gold); }
 .hud-pnt-item[open] > .hud-pnt-row > .hud-pa-ico { color: var(--pnt-gold); }
 .hud-pnt-item[open] .hud-pnt-txt > b { color: var(--pnt-gold); }
@@ -1201,8 +1234,10 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 .hud-wallet-sum b { font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hud-wallet-sum .is-out b { color: #ff8a9a; }
 .hud-wallet-sum .is-in b { color: #5fd897; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-sum .is-out b { color: #d33f55; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-sum .is-in b { color: #1f9a55; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-sum .is-out b:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-wallet-sum .is-out b { color: #d33f55; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-sum .is-in b:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-wallet-sum .is-in b { color: #1f9a55; }
 .hud-wallet-card { box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .16); }
 .hud-wallet-tx-list { border-radius: 16px; background: color-mix(in srgb, currentColor 6%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 6%, transparent); overflow: hidden; }
 .hud-wallet-tx { align-items: center; padding: 8px 10px; border-bottom: 0; }
@@ -1212,7 +1247,8 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 .hud-wallet-tx.is-in .hud-wallet-tx-ico { color: #5fd897; background: rgba(60, 200, 120, .14); }
 .hud-wallet-tx-title { flex: 1; }
 .hud-wallet-tx.is-in .hud-wallet-tx-side b { color: #5fd897; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-tx.is-in .hud-wallet-tx-side b { color: #1f9a55; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-tx.is-in .hud-wallet-tx-side b:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-wallet-tx.is-in .hud-wallet-tx-side b { color: #1f9a55; }
 /* В покое блик стоит; наведение или нажатие — проходит (как у остальных). */
 .hud-wallet-balance::after { animation-play-state: paused; }
 .hud-wallet-balance.fx-run::after { animation-play-state: running; }
@@ -1242,16 +1278,28 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 .hud-phone-lock-notice { transition: transform .18s ease, filter .2s ease; }
 .hud-phone-lock-notice:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) { .hud-phone-lock-notice:hover { filter: brightness(1.12); } }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-tx.is-out .hud-wallet-tx-ico { color: #d33f55; background: rgba(211, 63, 85, .12); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-tx.is-in .hud-wallet-tx-ico { color: #1f9a55; background: rgba(31, 154, 85, .12); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-tx.is-out .hud-wallet-tx-side b { color: #d33f55; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-tx.is-out .hud-wallet-tx-ico:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-wallet-tx.is-out .hud-wallet-tx-ico { color: #d33f55; background: rgba(211, 63, 85, .12); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-tx.is-in .hud-wallet-tx-ico:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-wallet-tx.is-in .hud-wallet-tx-ico { color: #1f9a55; background: rgba(31, 154, 85, .12); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-tx.is-out .hud-wallet-tx-side b:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-wallet-tx.is-out .hud-wallet-tx-side b { color: #d33f55; }
 /* Баланс на светлых темах — светлая карта: бумага с акцентом темы, тёмный текст. */
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-balance { color: #2a2233;
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-balance:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-wallet-balance { color: #2a2233;
   background: radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--hud-phone-accent, #8c5ad2) 26%, transparent), transparent 62%), linear-gradient(150deg, #ffffff, #f6f1fa 62%, #efe8f6);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hud-phone-accent, #8c5ad2) 18%, rgba(60, 30, 70, .08)), 0 10px 22px -14px rgba(60, 30, 90, .35); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-balance::after { background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .7) 48%, rgba(255, 255, 255, .2) 54%, transparent 62%); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wallet .hud-pw-in { color: #2a2233; background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--hud-phone-accent, #8c5ad2) 24%, transparent), transparent 60%), linear-gradient(150deg, #ffffff, #f4eefa); border-color: rgba(60, 30, 70, .1); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wallet .hud-pw-head.is-wallet { color: color-mix(in srgb, var(--hud-phone-accent, #8c5ad2) 70%, #2a2233); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wl-tx li { background: rgba(60, 30, 70, .05); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wl-tx li.is-out > i { color: #d33f55; background: rgba(211, 63, 85, .12); }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wl-tx li.is-in > i, :root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wl-tx li.is-in > b { color: #1f9a55; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-wallet-balance:where(:not([data-hud-phone-tone] *))::after,
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-wallet-balance::after { background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .7) 48%, rgba(255, 255, 255, .2) 54%, transparent 62%); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wallet .hud-pw-in:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-wallet .hud-pw-in { color: #2a2233; background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--hud-phone-accent, #8c5ad2) 24%, transparent), transparent 60%), linear-gradient(150deg, #ffffff, #f4eefa); border-color: rgba(60, 30, 70, .1); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wallet .hud-pw-head.is-wallet:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-wallet .hud-pw-head.is-wallet { color: color-mix(in srgb, var(--hud-phone-accent, #8c5ad2) 70%, #2a2233); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wl-tx li:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-wl-tx li { background: rgba(60, 30, 70, .05); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wl-tx li.is-out > i:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-wl-tx li.is-out > i { color: #d33f55; background: rgba(211, 63, 85, .12); }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wl-tx li.is-in > i:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wl-tx li.is-in > b:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-wl-tx li.is-in > i,
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-wl-tx li.is-in > b { color: #1f9a55; }

@@ -650,6 +650,7 @@
 :root.hud-drop-cap:not(.hud-brackets) .hud-os-card .hud-row.f-thoughts .hud-value::first-letter {
   float: left; font: 400 2.6em/.9 Georgia, 'Times New Roman', serif; margin: 2px 8px 0 0; font-style: normal;
   background: linear-gradient(135deg, var(--hud-accent), color-mix(in srgb, var(--hud-accent) 40%, #fff)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: none; /* тень Таверны просвечивает сквозь прозрачные буквы */
 }
 
 /* --- Ноты у реплик («秦素-情诗») — цвета темы ---------------------------- */

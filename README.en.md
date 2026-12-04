@@ -666,7 +666,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.45**:
+The latest version is **23.90.46**:
+
+- 🕊 A trust scar can be forgiven: the wound closes, the model stops carrying it, the history stays. 🕸 The relations graph in seven colours, one line per pair; every family in the tree has its own colour, foster and adopted ties are dashed. 📱 Each phone in a group chat can have its own look, and the Gallery takes your own photo. Trust stages no longer cut old acquaintances.
 
 - 🎲 You can tune the conception chance: "Rarer / As in life / More often" and a percent adjustment in the HUD settings, and in ✎ your own chance for one intimacy (same dice, the result comes from the test). On a narrow phone the round time wraps to a second line; after a break the first round starts at the intimacy time, not the reply time.
 

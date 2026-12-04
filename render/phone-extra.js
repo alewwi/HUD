@@ -8,20 +8,20 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.45';
-import { владелецИгрок } from '../phone-owner.js?v=23.90.45';
-import { английский } from '../i18n.js?v=23.90.45';
-import { градусы, ДЛИТ } from '../units.js?v=23.90.45';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.45';
-import { G_ICONS } from './icons.js?v=23.90.45';
-import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.45';
-import { контактСНастоящимИменем, ложноеИмяHTML } from './phone-common.js?v=23.90.45';
-import { parseMsgParties } from './phone-common.js?v=23.90.45';
-import { дниСообщений, моментПоследнего, полеВремени, сначалаНовые } from './msg-feed.js?v=23.90.45';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.45';
-import { namesLikelySame } from '../names.js?v=23.90.45';
-import { зоныКарты } from './intimacy.js?v=23.90.45';
-import { сводкаБолезней } from './character.js?v=23.90.45';
+import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.46';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.46';
+import { английский } from '../i18n.js?v=23.90.46';
+import { градусы, ДЛИТ } from '../units.js?v=23.90.46';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.46';
+import { G_ICONS } from './icons.js?v=23.90.46';
+import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.46';
+import { контактСНастоящимИменем, ложноеИмяHTML } from './phone-common.js?v=23.90.46';
+import { parseMsgParties } from './phone-common.js?v=23.90.46';
+import { дниСообщений, моментПоследнего, полеВремени, сначалаНовые } from './msg-feed.js?v=23.90.46';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.46';
+import { namesLikelySame } from '../names.js?v=23.90.46';
+import { зоныКарты } from './intimacy.js?v=23.90.46';
+import { сводкаБолезней } from './character.js?v=23.90.46';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -595,6 +595,11 @@ export const КАРТИНКА_СНИМКА = '<span class="a-o a-o1"></span><spa
 function снимок(p, класс) {
   return `<span class="${класс} hud-pgl-art" aria-hidden="true">${КАРТИНКА_СНИМКА}</span>`;
 }
+// Своё фото на место абстракции: кнопка в раскрытом снимке, сам снимок лежит
+// у владельца телефона в метаданных чата (render/phone-settings.js, фотоГалереи)
+// и рисуется стилем по ключу — по названию, оно у снимка постоянное.
+// Снимок без названия и подписи держится за время.
+export const ключСнимка = (p) => hudHashSeed(String(текст(p && p.title) || текст(p && p.desc) || ('t:' + текст(p && p.time))).trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 120)).toString(36);
 
 export function buildGalleryApp(gallery, сцена = '') {
   // Сначала свежие снимки, ниже — старые.
@@ -602,15 +607,26 @@ export function buildGalleryApp(gallery, сцена = '') {
   if (!снимки.length) return пустойЭкран(G_ICONS.image, 'В галерее пока пусто');
   const n = снимки.length;
   const итог = английский() ? `${n} ${n === 1 ? 'photo' : 'photos'}` : `${n} фото`;
+  // Два снимка с одним названием — разные ключи. Номер повтора считаем от
+  // старых: новый снимок встаёт сверху, и своё фото не перепрыгивает на него.
+  const занятые = new Map();
+  const ключи = new Map();
+  for (let i = снимки.length - 1; i >= 0; i--) {
+    const основа = ключСнимка(снимки[i]), повтор = занятые.get(основа) || 0;
+    занятые.set(основа, повтор + 1);
+    ключи.set(снимки[i], повтор ? (основа + повтор).slice(0, 16) : основа);
+  }
   const плитки = снимки.map(p => {
     const название = текст(p.title) || 'Без названия';
-    return `<details class="hud-pgl-item">
+    const к = ключи.get(p);
+    return `<details class="hud-pgl-item" data-pgl-k="${к}">
       <summary title="${escapeHtml(название)}">${снимок(p, 'hud-pgl-ph')}</summary>
       <div class="hud-pgl-info">
         ${текст(p.time) ? `<time>${escapeHtml(текст(p.time))}</time>` : ''}
         <b>${defeatWI(escapeHtml(название))}</b>
         ${текст(p.desc) ? `<p>${defeatWI(escapeHtml(текст(p.desc)))}</p>` : ''}
         ${текст(p.meta) ? `<em>${И.info}<span>${defeatWI(escapeHtml(текст(p.meta)))}</span></em>` : ''}
+        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn" data-pgl-photo>${G_ICONS.image}<span>Своё фото</span></button><button type="button" class="hud-pgl-btn is-clear" data-pgl-clear>Убрать фото</button></div>
       </div>
     </details>`;
   }).join('');

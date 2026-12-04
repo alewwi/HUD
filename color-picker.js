@@ -9,7 +9,7 @@
 // него и шлёт обычное событие input — сохранение, применение темы и шаги
 // «Отменить» работают как раньше (events.js).
 
-import { settings } from './settings.js?v=23.90.45';
+import { settings } from './settings.js?v=23.90.46';
 
 // Какая плашка показывает цвет: первый найденный селектор в карточке.
 // zoom — для крупных частей (телефон, сцена), чтобы влезли в окно.
@@ -88,6 +88,9 @@ function копияПлашки(ключ) {
     const оболочка = document.createElement(e.tagName.toLowerCase() === 'details' ? 'div' : e.tagName.toLowerCase());
     оболочка.className = e.className;
     if (e.getAttribute('style')) оболочка.setAttribute('style', e.getAttribute('style'));
+    // Вид телефона (аппарат, пузыри, тон, свой вид владельца) — метками на его
+    // вкладке (render/phone-settings.js): без них превью было бы iPhone по умолчанию.
+    for (const а of e.attributes) if (/^data-(?:hud-|phone-k$)/.test(а.name)) оболочка.setAttribute(а.name, а.value);
     if (оболочка.classList.contains('hud-tab-content')) оболочка.classList.add('active');
     оболочка.appendChild(узел);
     узел = оболочка;

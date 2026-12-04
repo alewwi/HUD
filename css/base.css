@@ -9366,3 +9366,171 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     --hud-paper-ink: oklch(from var(--hud-text, #ece4d6) clamp(.2, calc((l - .62) * 60 + .5), .93) min(c, .08) h);
   }
 }
+
+/* =========================================================================
+   Граф отношений, новый вид (.is-v2): семь цветов связей, одна линия на
+   пару (толще — взаимно, тоньше со стрелкой — с одной стороны), имена
+   снаружи круга, слова связи под соседями по нажатию, бегущие точки только
+   при наведении (мышь) или после касания (телефон).
+   ========================================================================= */
+.hud-rel-graph.is-v2 {
+  --rg-love: #ff79b0; --rg-kin: #79a6ff; --rg-friend: #45d4b4; --rg-deal: #f2b45c;
+  --rg-tension: #c08cff; --rg-enemy: #ff5c5c; --rg-calm: #a6aec0;
+  --rg: var(--rg-calm);
+}
+.hud-rel-graph.is-v2 [data-rel-group="love"] { --rg: var(--rg-love); }
+.hud-rel-graph.is-v2 [data-rel-group="kin"] { --rg: var(--rg-kin); }
+.hud-rel-graph.is-v2 [data-rel-group="friend"] { --rg: var(--rg-friend); }
+.hud-rel-graph.is-v2 [data-rel-group="deal"] { --rg: var(--rg-deal); }
+.hud-rel-graph.is-v2 [data-rel-group="tension"] { --rg: var(--rg-tension); }
+.hud-rel-graph.is-v2 [data-rel-group="enemy"] { --rg: var(--rg-enemy); }
+.hud-rel-graph.is-v2 [data-rel-group="calm"] { --rg: var(--rg-calm); }
+/* Выбран человек: его линии — в цвет его отношения (ставит applyRelGraphFocus). */
+.hud-rel-graph.is-v2 [data-focus-group="love"] { --rg: var(--rg-love); }
+.hud-rel-graph.is-v2 [data-focus-group="kin"] { --rg: var(--rg-kin); }
+.hud-rel-graph.is-v2 [data-focus-group="friend"] { --rg: var(--rg-friend); }
+.hud-rel-graph.is-v2 [data-focus-group="deal"] { --rg: var(--rg-deal); }
+.hud-rel-graph.is-v2 [data-focus-group="tension"] { --rg: var(--rg-tension); }
+.hud-rel-graph.is-v2 [data-focus-group="enemy"] { --rg: var(--rg-enemy); }
+.hud-rel-graph.is-v2 [data-focus-group="calm"] { --rg: var(--rg-calm); }
+
+/* Сцена: без сетки — только мягкий свет в середине круга. */
+.hud-rel-graph.is-v2 .hud-rel-stage {
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(140,90,210,.10), transparent 70%);
+}
+.hud-rel-graph.is-v2 .hud-rel-orbit {
+  fill: none; stroke: rgba(196,181,253,.10); stroke-width: 1.2; stroke-dasharray: 2 9;
+  vector-effect: non-scaling-stroke; pointer-events: none;
+}
+
+/* Линии. Пунктир и пульс прежнего графа здесь не нужны. */
+.hud-rel-graph.is-v2 .hud-rel-edge {
+  stroke: var(--rg); stroke-width: 2.6; opacity: .8; filter: none;
+  animation: none !important; stroke-dasharray: none !important;
+  transition: opacity .2s ease, stroke-width .2s ease, stroke .2s ease;
+}
+.hud-rel-graph.is-v2 .hud-rel-edge[data-rel-bidir="false"] { stroke-width: 1.4; opacity: .6; }
+.hud-rel-graph.is-v2 .hud-rel-edge.is-active { stroke-width: 3.4; opacity: 1; filter: none; }
+.hud-rel-graph.is-v2 .hud-rel-edge.is-active[data-rel-bidir="false"] { stroke-width: 2.2; }
+.hud-rel-graph.is-v2 .hud-rel-edge.is-dimmed { opacity: .07; }
+.hud-rel-graph.is-v2 .hud-rel-marker { fill: var(--rg); }
+.hud-rel-graph.is-v2 .hud-rel-edge-hit { stroke-width: 20px; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-rel-graph.is-v2 .hud-rel-edge-hit:hover ~ .hud-rel-edge { opacity: 1; }
+}
+
+/* Бегущие точки по линии: объявлены всегда и стоят на паузе — так кадр
+   замирает там, где его остановили. Видны у выбранных линий и у линии под
+   мышью; бегут, пока мышь над графом (ПК) или пока выбор включён (касание). */
+.hud-rel-graph.is-v2 .hud-rel-flow {
+  fill: none; stroke: color-mix(in srgb, var(--rg) 45%, #fff); stroke-width: 4.2; stroke-linecap: round;
+  stroke-dasharray: .1 15; vector-effect: non-scaling-stroke; pointer-events: none; opacity: 0;
+  animation: hud-rel-dots 1.3s linear infinite; animation-play-state: paused;
+  transition: opacity .2s ease;
+}
+.hud-rel-graph.is-v2 .hud-rel-flow.is-active { opacity: .95; }
+@keyframes hud-rel-dots { to { stroke-dashoffset: -15.1; } }
+@media (hover: hover) and (pointer: fine) {
+  .hud-rel-graph.is-v2 .hud-rel-edge-hit:hover + .hud-rel-flow { opacity: .95; animation-play-state: running; }
+  .hud-rel-graph.is-v2 .hud-rel-stage:hover .hud-rel-flow.is-active { animation-play-state: running; }
+}
+@media not all and (hover: hover) and (pointer: fine) {
+  .hud-rel-graph.is-v2.is-focused .hud-rel-flow.is-active { animation-play-state: running; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-rel-graph.is-v2 .hud-rel-flow { animation: none; }
+}
+
+/* Люди. Ободок — цвет связи с игроком; игрок — белый, герой — золотой. */
+.hud-rel-graph.is-v2 .hud-rel-node.is-focused,
+.hud-rel-graph.is-v2 .hud-rel-node.is-edge-endpoint { filter: none; }
+.hud-rel-graph.is-v2 .hud-rel-aura {
+  fill: none; stroke: var(--rg); stroke-width: 2; opacity: 0; pointer-events: none;
+  transition: opacity .2s ease;
+}
+.hud-rel-graph.is-v2 .hud-rel-node.is-primary .hud-rel-aura {
+  --rg: #f2c46b; opacity: .7; stroke-dasharray: 3 5; stroke-width: 1.6;
+}
+.hud-rel-graph.is-v2 .hud-rel-node.is-user .hud-rel-aura { --rg: #fff; opacity: .35; }
+.hud-rel-graph.is-v2 .hud-rel-node.is-focused .hud-rel-aura { opacity: 1; stroke-width: 3; stroke-dasharray: none; }
+.hud-rel-graph.is-v2 .hud-rel-node-bg { stroke: none; }
+.hud-rel-graph.is-v2 .hud-rel-ring { stroke: var(--rg); stroke-width: 3.4; opacity: .95; }
+.hud-rel-graph.is-v2 .hud-rel-node.is-user .hud-rel-ring { stroke: #fff; stroke-width: 3.4; }
+.hud-rel-graph.is-v2 .hud-rel-node.is-primary .hud-rel-ring { stroke: #f2c46b; stroke-width: 3.4; }
+.hud-rel-graph.is-v2 .hud-rel-node.is-edge-endpoint .hud-rel-ring { stroke-width: 4.4; }
+.hud-rel-graph.is-v2 .hud-rel-node.is-dimmed,
+.hud-rel-graph.is-v2.is-focused .hud-rel-node:not(.is-focused):not(.is-active-line):not(.is-neighbour) { opacity: .2; }
+.hud-rel-graph.is-v2.is-focused .hud-rel-node.is-neighbour { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-rel-graph.is-v2 .hud-rel-node:hover .hud-rel-aura { opacity: .8; }
+}
+
+/* Подписи: имя крупно и с тёмной обводкой, чтобы читалось поверх линий. */
+.hud-rel-graph.is-v2 .hud-rel-name {
+  font-size: 24px; font-weight: 700; fill: #f5f1ff;
+  paint-order: stroke; stroke: rgba(8,10,18,.92); stroke-width: 6px; stroke-linejoin: round;
+}
+/* Роль — плашка на нижнем краю кружка: тёмная, с рамкой цвета ободка. */
+.hud-rel-graph.is-v2 .hud-rel-badge { pointer-events: none; }
+.hud-rel-graph.is-v2 .hud-rel-badge rect { fill: rgba(10,12,20,.94); stroke: rgba(255,255,255,.85); stroke-width: 1.6; }
+.hud-rel-graph.is-v2 .hud-rel-badge .hud-rel-role {
+  font-size: 12.5px; font-weight: 800; letter-spacing: .1em; fill: #fff; stroke: none;
+}
+.hud-rel-graph.is-v2 .hud-rel-node.is-primary .hud-rel-badge rect { stroke: #f2c46b; }
+.hud-rel-graph.is-v2 .hud-rel-node.is-primary .hud-rel-badge .hud-rel-role { fill: #f2c46b; }
+.hud-rel-graph.is-v2 .hud-rel-word {
+  font-size: 19px; font-weight: 600; font-style: italic; fill: var(--rg); opacity: 0; pointer-events: none;
+  paint-order: stroke; stroke: rgba(8,10,18,.92); stroke-width: 5px; stroke-linejoin: round; user-select: none;
+  transition: opacity .2s ease;
+}
+.hud-rel-graph.is-v2 .hud-rel-word.is-on { opacity: 1; }
+/* На телефоне свёрнутый граф — превью: слова там по 4–5px, их читают в
+   списке под графом. В раскрытом окне — видны. */
+@media (max-width: 600px) {
+  .hud-rel-graph.is-v2:not(.is-expanded) :is(.hud-rel-word, .hud-rel-badge) { display: none; }
+  .hud-rel-graph.is-v2:not(.is-expanded) .hud-rel-name { font-size: 34px; }
+}
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  .hud-rel-graph.is-v2:not(.is-expanded) :is(.hud-rel-word, .hud-rel-badge) { display: none; }
+  .hud-rel-graph.is-v2:not(.is-expanded) .hud-rel-name { font-size: 34px; }
+} }
+/* cq ↑ */
+
+/* Низ: легенда цветов над строкой подробностей. */
+.hud-rel-graph.is-v2 .hud-rel-bottom { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.hud-rel-graph.is-v2 .hud-rel-legend { gap: 5px 6px; }
+.hud-rel-graph.is-v2 .hud-rel-legend-item { font-size: 10px; padding: 4px 9px 4px 7px; gap: 6px; color: rgba(236,230,246,.78); }
+.hud-rel-graph.is-v2 .hud-rel-legend-dot {
+  width: 14px; height: 4px; flex: 0 0 14px; border-radius: 2px; background: var(--rg); box-shadow: none;
+}
+.hud-rel-graph.is-v2 .hud-rel-key {
+  display: inline-flex; align-items: center; gap: 5px; margin-left: 4px;
+  font-size: 9.5px; color: rgba(226,232,240,.62); white-space: nowrap;
+}
+.hud-rel-graph.is-v2 .hud-rel-key i { display: inline-block; width: 16px; border-radius: 2px; background: rgba(226,232,240,.7); position: relative; }
+.hud-rel-graph.is-v2 .hud-rel-key i.is-both { height: 3px; }
+.hud-rel-graph.is-v2 .hud-rel-key i.is-one { height: 1.5px; margin-left: 6px; margin-right: 4px; }
+.hud-rel-graph.is-v2 .hud-rel-key i.is-one::after {
+  content: ''; position: absolute; right: -4px; top: 50%; transform: translateY(-50%);
+  border-left: 5px solid rgba(226,232,240,.7); border-top: 3px solid transparent; border-bottom: 3px solid transparent;
+}
+
+.hud-rel-graph.is-v2 .hud-rel-inspector { padding: 9px 11px; }
+.hud-rel-graph.is-v2 .hud-rel-inspector-main { font-size: 12px; line-height: 1.3; max-height: none; overflow: visible; }
+.hud-rel-graph.is-v2 .hud-rel-inspector-main .hud-rel-arrow { color: rgba(226,232,240,.6); font-weight: 600; margin: 0 2px; }
+.hud-rel-graph.is-v2 .hud-rel-inspector-main .hud-rel-legend-dot { display: inline-block; vertical-align: middle; }
+.hud-rel-graph.is-v2 .hud-rel-count { font-size: 10.5px; font-weight: 600; color: rgba(226,232,240,.62); margin-left: 4px; }
+.hud-rel-graph.is-v2 .hud-rel-inspector-sub { font-size: 11px; line-height: 1.5; max-height: 16em; margin-top: 6px; color: rgba(236,230,246,.86); }
+.hud-rel-graph.is-v2 .hud-rel-ties { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hud-rel-graph.is-v2 .hud-rel-ties li {
+  display: grid; grid-template-columns: 4px minmax(0, 1fr); column-gap: 8px; row-gap: 1px; align-items: baseline;
+}
+.hud-rel-graph.is-v2 .hud-rel-ties li > i { grid-row: 1 / span 3; align-self: stretch; width: 4px; border-radius: 2px; background: var(--rg); }
+.hud-rel-graph.is-v2 .hud-rel-ties li > b { color: #f8f2ff; font-weight: 700; }
+.hud-rel-graph.is-v2 .hud-rel-ties li > span,
+.hud-rel-graph.is-v2 .hud-rel-ties li > small { grid-column: 2; overflow-wrap: anywhere; }
+.hud-rel-graph.is-v2 .hud-rel-ties li > small { font-size: 10px; color: rgba(226,232,240,.6); }
+.hud-rel-graph.is-v2 .hud-rel-ties .hud-rel-short { color: #fff; font-weight: 700; }
+.hud-rel-graph.is-v2 .hud-rel-ties em { font-style: italic; color: rgba(226,232,240,.5); }
+.hud-rel-graph.is-v2 .hud-rel-note { margin: 7px 0 0; font-size: 10px; color: rgba(226,232,240,.55); }
