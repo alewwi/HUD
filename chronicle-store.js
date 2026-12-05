@@ -13,12 +13,12 @@
 // Пополняется сама: при открытии чата — фоном, по кусочку, все HUD, которых в
 // летописи ещё нет; после каждого ответа, свайпа и правки — последние ходы.
 
-import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.90.47';
-import { extractHudBlock } from './hud-block.js?v=23.90.47';
-import { развернутьHUD } from './offload.js?v=23.90.47';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.47';
-import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.47';
-import { времяОтправки } from './chat-stats.js?v=23.90.47';
+import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.90.48';
+import { extractHudBlock } from './hud-block.js?v=23.90.48';
+import { развернутьHUD } from './offload.js?v=23.90.48';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.48';
+import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.48';
+import { времяОтправки } from './chat-stats.js?v=23.90.48';
 
 const кэш = new Map();   // имя файла → { хранилище: { [КЛЮЧ_ЛЕТОПИСИ]: … }, карта, загрузка, таймер }
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
@@ -426,6 +426,76 @@ export async function срезатьХвостЛетописи() {
   return лишние.size;
 }
 
+// Удалённые игроком ходы. Срезать хвост мало: ход, удалённый из середины чата,
+// остаётся в летописи и вставал бы в архив ходом «вне чата», как вычищенный.
+// Стереть его из летописи нельзя — она общая у веток и копий (integrity), и в
+// ветке, где этот ход есть, а его HUD вычищен, он пропал бы насовсем. Поэтому
+// помним удалённое в метаданных самого чата: архив этого чата (и веток,
+// сделанных после удаления) его не берёт, ветка, где ход остался, берёт.
+// Что удалено, узнаём по снимку ключей до удаления (у Таверны нет события
+// «перед удалением»): снимок обновляется на каждом событии чата.
+export const КЛЮЧ_УДАЛЁННЫХ = 'tavernosHudChronicleDeleted';
+const УДАЛЁННЫХ_НЕ_БОЛЬШЕ = 3000;
+let снимок = { id: '', ключи: new Set() };
+// Ключи ответов чата со всеми свайпами. Номерные («#5») не берём: после
+// удаления выше номер принадлежит другому сообщению.
+function ключиОтветов(чат) {
+  const out = new Set();
+  const учесть = (д) => { const к = д === undefined || д === null ? '' : String(д).trim(); if (к) out.add(к); };
+  for (const m of Array.isArray(чат) ? чат : []) {
+    if (!m || m.is_user) continue;
+    // Даты вариантов — из swipe_info. send_date самого сообщения в момент
+    // MESSAGE_SWIPE_DELETED ещё от удалённого показанного варианта (Таверна
+    // переключает показ уже после события) — по нему удаление не заметить.
+    const инфо = Array.isArray(m.swipe_info) ? m.swipe_info : [];
+    for (const и of инфо) учесть(и && и.send_date);
+    const показан = Number.isInteger(m.swipe_id) ? инфо[m.swipe_id] : инфо[0];
+    if (!инфо.length || !(показан && показан.send_date)) учесть(m.send_date);
+  }
+  return out;
+}
+/** Запомнить, какие ответы сейчас в чате (снимок до возможного удаления). */
+export function запомнитьЧат(c = ctx()) {
+  снимок = { id: idЧата(c), ключи: ключиОтветов(c && c.chat) };
+}
+/** Метка списка удалённых для кэшей: длина и последний ключ (у потолка длина не растёт). */
+export function меткаУдалённых(c = ctx()) {
+  const с = c && c.chatMetadata && c.chatMetadata[КЛЮЧ_УДАЛЁННЫХ];
+  return Array.isArray(с) ? с.length + ':' + String(с[с.length - 1] || '') : '0';
+}
+/** Ключи ответов, которые игрок удалил в этом чате (Set). */
+export function удалённыеЧата(c = ctx()) {
+  const с = c && c.chatMetadata && c.chatMetadata[КЛЮЧ_УДАЛЁННЫХ];
+  return new Set(Array.isArray(с) ? с.filter(к => typeof к === 'string') : []);
+}
+/**
+ * После удаления сообщения или свайпа: ответы, что были в снимке и пропали, —
+ * в список удалённых чата. Возвращает, сколько добавлено.
+ */
+export function отметитьУдалённые(c = ctx(), неявно = false) {
+  if (!c || !Array.isArray(c.chat) || !c.chatMetadata) return 0;
+  const id = idЧата(c);
+  // Без события удаления (тот же чат перечитан после /delname): пустой чат
+  // Таверна как раз перечитывает — снимок не трогаем.
+  if (неявно && !c.chat.length && снимок.id === id && снимок.ключи.size) return 0;
+  const сейчас = ключиОтветов(c.chat);
+  const было = снимок.id === id ? снимок.ключи : null;
+  снимок = { id, ключи: сейчас };
+  if (!было) return 0;
+  const новые = [...было].filter(к => !сейчас.has(к));
+  if (!новые.length) return 0;
+  // …и если не уцелел ни один прежний ответ, это другой чат под тем же
+  // именем, а не удаление.
+  if (неявно && новые.length === было.size) return 0;
+  const список = Array.isArray(c.chatMetadata[КЛЮЧ_УДАЛЁННЫХ]) ? c.chatMetadata[КЛЮЧ_УДАЛЁННЫХ].filter(к => typeof к === 'string') : [];
+  const есть = new Set(список);
+  const добавить = новые.filter(к => !есть.has(к));
+  if (!добавить.length) return 0;
+  c.chatMetadata[КЛЮЧ_УДАЛЁННЫХ] = [...список, ...добавить].slice(-УДАЛЁННЫХ_НЕ_БОЛЬШЕ);
+  try { if (typeof c.saveMetadataDebounced === 'function') c.saveMetadataDebounced(); else if (typeof c.saveMetadata === 'function') c.saveMetadata(); } catch (_) { /* запишется со следующим сохранением */ }
+  return добавить.length;
+}
+
 // Выгруженный ход (offload.js) — с полным HUD из файла, если тот загружен.
 const текстСообщения = (m) => развернутьHUD(String((m && (m.mes ?? m.message)) || ''));
 /**
@@ -516,4 +586,13 @@ export function подключитьЛетопись() {
   for (const имя of ['MESSAGE_RECEIVED', 'MESSAGE_SWIPED', 'MESSAGE_UPDATED', 'MESSAGE_EDITED']) if (et[имя]) es.on(et[имя], хвост);
   if (et.CHAT_CHANGED) es.on(et.CHAT_CHANGED, () => setTimeout(() => пополнитьЛетопись().catch(() => {}), 4000));
   setTimeout(() => пополнитьЛетопись().catch(() => {}), 6000);
+  // Снимок ответов — на каждом событии чата; удалили — сразу, пока ничего
+  // другого не успело его обновить, сверяем со снимком.
+  // Снимок сверяем на каждом событии: /delname вырезает ответы без события
+  // удаления и перечитывает чат — пропавшие ответы тоже удалены (другой чат —
+  // снимок чужой, просто новый снимок).
+  const снять = () => { try { отметитьУдалённые(ctx(), true); } catch (_) { /* в следующий раз */ } };
+  for (const имя of ['CHAT_CHANGED', 'MESSAGE_RECEIVED', 'MESSAGE_SENT', 'MESSAGE_SWIPED', 'MESSAGE_UPDATED', 'MESSAGE_EDITED', 'GENERATION_ENDED', 'CHARACTER_MESSAGE_RENDERED', 'USER_MESSAGE_RENDERED']) if (et[имя]) es.on(et[имя], снять);
+  for (const имя of ['MESSAGE_DELETED', 'MESSAGE_SWIPE_DELETED']) if (et[имя]) es.on(et[имя], () => { try { отметитьУдалённые(); } catch (e) { console.warn('[TavernOS HUD] удалённые ходы', e); } });
+  снять();
 }

@@ -7,15 +7,15 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.47';
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.47';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.47';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.47';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.47';
-import { settings } from '../settings.js?v=23.90.47';
-import { ответыПроДядей } from './family-asks.js?v=23.90.47';
-import { законностьДляДрева } from './medieval-life.js?v=23.90.47';
-import { нормаИмени } from '../archive-names.js?v=23.90.47';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.48';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.48';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.48';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.48';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.48';
+import { settings } from '../settings.js?v=23.90.48';
+import { ответыПроДядей } from './family-asks.js?v=23.90.48';
+import { законностьДляДрева } from './medieval-life.js?v=23.90.48';
+import { нормаИмени } from '../archive-names.js?v=23.90.48';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';
@@ -148,7 +148,20 @@ function nameIdentityKey(name) {
 /** Люди и связи хода для видов графа (render/views-story.js): узлы и пары с типом. */
 export function данныеОтношений(hudData) {
   const { nodes, edges } = collectRelationGraph(hudData || {});
-  return { nodes, edges: edges.map(e => ({ ...e, тип: classifyRelationVisual(e.label) })) };
+  // Тот же тип, что у прежнего графа: чужое «младший близнец» — не родство.
+  const { вид } = видыСвязей(nodes, edges, null, hudData || {});
+  return { nodes, edges: edges.map(e => ({ ...e, тип: вид(e) })) };
+}
+
+// Тип связи для графа: чужое «младший близнец» — не родство, связь судим по
+// остальному тексту. Родня — для дерева (настоящий близнец мог выйти из сцены,
+// а пара всё равно известна).
+function видыСвязей(nodes, edges, дайХоды, hudData) {
+  const родня = деревоСИсторией(nodes, edges, дайХоды, hudData);
+  const чужиеБлизнецы = ложныеБлизнецы(родня.edges);
+  const имена = new Map(nodes.map(n => [n.id, n.name]));
+  const вид = (e) => classifyRelationVisual(чужиеБлизнецы.has(e) ? String(e.label || '').replace(/(?:(?:младш|старш)\p{L}*\s+)?(?:(?:брат|сестра)-)?близн\p{L}*|(?:(?:older|younger)\s+)?twin(?:\s+(?:brother|sister))?/giu, ' ') : (e.label || e.rel || ''), имена.get(e.to) || '');
+  return { родня, вид };
 }
 
 function collectRelationGraph(hudData) {
@@ -285,9 +298,12 @@ const ГРУППЫ_СВЯЗЕЙ = (() => {
     ['debt', ру('должен|должна|долг(?:и|а|у|ом|ов|ам)?(?![\\p{L}])|обязан|расплат|кредит'), ан('debts?|owes?|indebted|blood debt|life debt')],
     // Родство по ролям. Родитель и ребёнок разведены: стрелка в графе
     // направленная, и «отец → сын» должен читаться иначе, чем «сын → отец».
-    ['parent', ру('отец|отц|мать|матер(?!иал)|матушк|мам|пап(?!арац|к)|родител|опекун|отчим|мачех|усыновител|приемн\\p{L}* (?:отец|мать)'), ан('father|mother|parents?|guardian|step(?:father|mother)|foster parent|dad|mom|mum')],
-    ['child', ру('сын|доч|падчериц|пасын|подопечн|воспитанни'), ан('child(?:ren)?|sons?|daughters?|step(?:daughter|son)|ward')],
-    ['sibling', ру('брат(?!в|ств)|сестр|близнец'), ан('siblings?|brothers?|sisters?|twins?')],
+    // Родство — только сама роль («отец», «сестра», «брат-близнец»), не любой
+    // падеж: «отцовский фарфор», «помимо сестры», «подарил подопечную» — это
+    // история, а не родство этих двоих.
+    ['parent', ру('(?:отец|мать|мама|мамочка|мамуля|матушка|маменька|папа|папочка|папуля|батя|отчим|мачеха|родител(?:ь|и|ьница)|опекун(?:ша)?|усыновител(?:ь|ьница)|приемн\\p{L}* (?:отец|мать))(?![\\p{L}])'), ан('father|mother|parents?|guardian|step(?:father|mother)|foster parent|dad|mom|mum')],
+    ['child', ру('(?:сын|сынок|сыночек|дочь|дочка|доченька|дочурка|падчерица|пасынок|подопечн(?:ый|ая)|воспитанни(?:к|ца))(?![\\p{L}])'), ан('child(?:ren)?|sons?|daughters?|step(?:daughter|son)|ward')],
+    ['sibling', ру('(?:брат|братик|братишка|братец|сестра|сестричка|сестренка|близнец|близняшка|близнецы)(?![\\p{L}])'), ан('siblings?|brothers?|sisters?|twins?')],
     // Иерархия: служебная и учебная.
     ['boss', ру('начальни|руководител|командир|босс|шеф|хозяин|наниматель|работодател'), ан('boss|chief|commander|employer|superior')],
     ['subordinate', ру('подчиненн|подчин|сотрудни|работни|помощни|секретар'), ан('subordinate|employee|assistant|underling')],
@@ -297,7 +313,7 @@ const ГРУППЫ_СВЯЗЕЙ = (() => {
     // Общая принадлежность: группа, класс, курс, отряд, братство.
     ['group', ру('член |одногруппни|одноклассни|однокурсни|сокурсни|сослужив|соратни|коллега по|состоит в|входит в|братств'), ан('member of|classmates?|teammates?|squadmates?|fellow')],
     // «Невестка» — родня (ниже), «невеста» — романтика.
-    ['love', ру('люб(?!опыт)|влюб|обожа|страст|симпати|привязан|романт|возлюбл|невест(?!к)|жених|девушк|парень|парня|парнем|бойфренд'), ан('loves?|loved|loving|adores?|adored|romance|romantic|crush|attract\\w*|fond|cherish\\w*|desires?|girlfriend|boyfriend|fianc[ée]e?')],
+    ['love', ру('люб(?!опыт)|влюб|обожа|страст|симпати|привязан|романт|возлюбл|избранни|одержимост|невест(?!к)|жених|девушк|парень|парня|парнем|бойфренд'), ан('loves?|loved|loving|adores?|adored|romance|romantic|crush|attract\\w*|fond|cherish\\w*|desires?|obsession|girlfriend|boyfriend|fianc[ée]e?')],
     // «Друг» — с начала слова и не «другой/другая»; «товарищ» прежде был с опечаткой.
     ['friend', ру('друж|друг(?!ой|ая|ое|ие|их|ую|им|ом|ими|ого|ому)|друз|подруг|довер|уважа|товарищ|союз|приятел|опора|защитни'), ан('friends?|friendly|trust\\w*|respect\\w*|ally|allies|support\\w*')],
     ['hostile', ру('ненав|вражд|враг|презир|ярост|злост|противни|ликвидац|мститель|палач|мучител|похитител'), ан('hate[sd]?|hatred|enem(?:y|ies)|hostile|loathe[sd]?|disgust\\w*|rage|enmity|nemesis')],
@@ -308,14 +324,55 @@ const ГРУППЫ_СВЯЗЕЙ = (() => {
     ['suspicious', ру('подоз|насторож|невер|сомне'), ан('suspicious|suspect\\w*|doubt\\w*|distrust\\w*|wary|skeptic\\w*')],
     // Семья вообще — запасной вариант, если роль не названа: «родня», «муж».
     // «Мужчина», «женщина», «мужество» — не семья.
-    ['family', ру('семь|семей|родн(?!ик)|родствен|муж(?!чин|ик|еств|ск)|жена|жены|жене|женой|жену|жен(?![\\p{L}])|супруг|племянни|тет(?!рад)|дяд|дед(?!лайн)|бабуш|кузен|кузин|шурин|девер|золовк|свояк|зят|невестк|свекр|тест(?:ь|я|ю|ем)(?![\\p{L}])|тещ'), ан('family|husband|wife|spouse|cousins?|uncle|aunt|nephew|niece|grand(?:mother|father|ma|pa)|in-laws?')],
+    ['family', ру('семь(?=[яеию])|семей|родн(?!ик)|родствен|муж(?!чин|ик|еств|ск)|жена|жены|жене|женой|жену|жен(?![\\p{L}])|супруг|племянни|тет(?!рад)|дяд|дед(?!лайн)|бабуш|кузен|кузин|шурин|девер|золовк|свояк|зят|невестк|свекр|тест(?:ь|я|ю|ем)(?![\\p{L}])|тещ'), ан('family|husband|wife|spouse|cousins?|uncle|aunt|nephew|niece|grand(?:mother|father|ma|pa)|in-laws?')],
     ['neutral', ру('нейтр|коллег|знаком|незнаком|делов|рабоч|формаль'), ан('neutral|colleagues?|acquaint\\w*|professional|formal|stranger')],
   ];
 })();
 
-export function classifyRelationVisual(label) {
-  const s = String(label || '').toLowerCase().replace(/ё/g, 'е');
+function типПоСловам(текст) {
+  const s = String(текст || '').toLowerCase().replace(/ё/g, 'е');
   for (const [type, rx, en] of ГРУППЫ_СВЯЗЕЙ) if (rx.test(s) || (en && en.test(s))) return type;
+  return 'other';
+}
+
+// Чужое родство и чужая пара — не про этих двоих: «отец Виктории», «сестра
+// Брэндона», «брат-близнец Атласа», «девушка брата», «друг её брата Коэна»,
+// «невеста Тристана». Роль, за которой идёт чужое имя или чужая роль в
+// родительном падеже, — вместе с «родной», «младший» перед ней. Имя самого
+// человека («его младшая сестра Лира Дэвенпорт» у Лиры) — не чужое.
+// «Будущий тесть» — ещё не родня, «будущий муж» — жених.
+const ЧУЖАЯ_РОЛЬ = new RegExp('(?<![\\p{L}])(?:(?:родн|сводн|младш|старш|двоюродн|единокровн|единоутробн)\\p{L}*\\s+){0,3}(?:брат\\p{L}*(?:-близнец\\p{L}*)?|сестр\\p{L}*(?:-близнец\\p{L}*)?|близнец\\p{L}*|близняшк\\p{L}*|отец|отц\\p{L}*|мать|матер\\p{L}*|мам\\p{L}*|пап[аеуы]|папой|сын\\p{L}*|доч\\p{L}*|муж|мужа|мужем|жена|жены|женой|невест(?!к)\\p{L}*|жених\\p{L}*|девушк\\p{L}*|парень|парн\\p{L}*|бойфренд\\p{L}*|друг|друга|другом|дружок|дружка|подруг\\p{L}*|возлюбленн\\p{L}*|любовни\\p{L}*)'
+  + '\\s+(?:(?:его|её|ее|их|своего|своей|своих|моего|моей)\\s+)?(\\p{Lu}[\\p{L}\'’-]*|брата|сестры|отца|матери|мамы|папы|друга|подруги|жены|мужа|сына|дочери|босса|лидера|хозяина|хозяйки)(?![\\p{L}])'
+  + '|(?<![\\p{L}])будущ\\p{L}*\\s+(\\p{L}+)', 'gu');
+const ЧУЖАЯ_РОЛЬ_АНГЛ = /\b([A-Z][\w-]*)['’]s\s+(?:\w+\s+)?(?:father|mother|dad|mom|mum|son|daughter|brother|sister|twin|wife|husband|fianc[ée]e?|girlfriend|boyfriend|friend|lover)\b|\b(?:his|her|their|my)\s+(?:brother|sister|father|mother|friend|wife|husband)['’]s\s+\w+|\b(?:father|mother|son|daughter|brother|sister|twin|wife|husband|fianc[ée]e?|girlfriend|boyfriend|friend|lover)\s+of\s+(?:(?:his|her|their)\s+\w+|([A-Z][\w-]*))|\bfuture\s+(\w+)(?:-in-law)?/g;
+const СУПРУГ_РУ = /^(?:муж|мужем|мужа|жена|жену|женой|жены|супруг\p{L}*)$/u, СУПРУГ_АН = /^(?:husband|wife|spouse)$/i;
+// Слово — из имени того, о ком запись: «Лира» у «Лира Вэнс».
+const изИмени = (слово, цель) => { const с = String(слово || '').toLowerCase().replace(/ё/g, 'е'); return с.length >= 3 && String(цель || '').toLowerCase().replace(/ё/g, 'е').split(/[\s-]+/).some(ч => ч.length >= 3 && ч.slice(0, 4) === с.slice(0, 4)); };
+// Заглавная в начале записи («Отец Виктории») — не имя: роль ищем строчной.
+const безЧужих = (s, цель = '') => String(s || '')
+  .replace(ЧУЖАЯ_РОЛЬ_АНГЛ, (м, чей1, чей2, будущее) => будущее !== undefined ? (СУПРУГ_АН.test(будущее) ? ' fiance ' : ' ') : изИмени(чей1 || чей2, цель) ? м : ' ')
+  .replace(/^(\s*)(\p{Lu})(?=\p{Ll})/u, (_, п, б) => п + б.toLowerCase())
+  .replace(ЧУЖАЯ_РОЛЬ, (м, чей, будущее) => будущее !== undefined ? (СУПРУГ_РУ.test(будущее.toLowerCase()) ? ' жених ' : ' ') : /^\p{Lu}/u.test(чей) && изИмени(чей, цель) ? м : ' ');
+// Придаточное и оборот — история, а не роль: «который…», «чей…»,
+// «поручивший…», «стоящий…».
+const ИСТОРИЯ = /^\s*(?:котор\p{L}*|чей|чья|чье|чьё|чьи|чью|чьим\p{L}*|кто|что|где|когда|who|whose|which|that)(?![\p{L}])|^\s*(?!будущ|бывш|настоящ|следующ|предыдущ)\p{L}+(?:ш|щ)(?:ий|ая|ее|ие|его|ей|ему|им|ую|их|ими)(?![\p{L}])/iu;
+
+// Тип связи — по роли, которую видно под линией (короткаяПодпись): модель пишет
+// «роль, а дальше история», и слово из истории («отцовский фарфор», «в семь
+// утра», «её брата») красило линию не в тот цвет. Роль ничего не говорит
+// («лидер Регентов») — смотрим следующие части записи, кроме придаточных и
+// оборотов, текста в скобках и в кавычках. цель — имя того, о ком запись.
+export function classifyRelationVisual(label, цель = '') {
+  const полная = String(label || '');
+  const голова = короткаяПодпись(полная);
+  const тип = типПоСловам(безЧужих(голова, цель));
+  if (тип !== 'other') return тип;
+  const хвост = полная.slice(голова.length).replace(/\([^()]*\)/g, ' ').replace(/«[^«»]*»|"[^"]*"|“[^”]*”/g, ' ');
+  for (const часть of хвост.split(/[,;(]/)) {
+    if (!часть.trim() || ИСТОРИЯ.test(часть)) continue;
+    const т = типПоСловам(безЧужих(часть, цель));
+    if (т !== 'other') return т;
+  }
   return 'other';
 }
 
@@ -629,10 +686,7 @@ function словоСвязи(подпись, приставка = '') {
 export function buildRelGraphHTML(hudData, uid, дайХоды = null, опции = {}) {
   const { nodes, edges } = collectRelationGraph(hudData || {});
   if (nodes.length < 2 && !edges.length) return '';
-  // Чужое «младший близнец» — не родство: связь судим по остальному тексту.
-  const родня = деревоСИсторией(nodes, edges, дайХоды, hudData);   // настоящий близнец мог выйти из сцены, а пара всё равно известна
-  const чужиеБлизнецы = ложныеБлизнецы(родня.edges);
-  const видСвязи = (e) => classifyRelationVisual(чужиеБлизнецы.has(e) ? String(e.label || '').replace(/(?:(?:младш|старш)\p{L}*\s+)?(?:(?:брат|сестра)-)?близн\p{L}*|(?:(?:older|younger)\s+)?twin(?:\s+(?:brother|sister))?/giu, ' ') : (e.label || e.rel || ''));
+  const { родня, вид: видСвязи } = видыСвязей(nodes, edges, дайХоды, hudData);
 
   // Круг: каждый на своём месте, сверху — игрок. Порядок подбирает
   // порядокКольца: семьи и связанные люди стоят рядом, их линии короткие.

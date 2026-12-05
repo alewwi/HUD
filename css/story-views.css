@@ -639,7 +639,7 @@
 .hud-pg-mobile .sky { display: grid; justify-items: center; }
 .hud-pg-mobile .mob { width: 100%; max-width: 230px; height: auto; overflow: visible; }
 .hud-pg-mobile :is(.hook, .str) { stroke: rgba(240, 230, 210, .55); stroke-width: .8; fill: none; }
-:root.hud-scheme-light .hud-pg-mobile :is(.hook, .str) { stroke: rgba(60, 50, 40, .5); }
+:root.hud-scheme-light .hud-pg-mobile :is(.hook, .str) { stroke: rgba(60, 50, 40, .68); }
 .hud-pg-mobile .knob { fill: #c9a06a; }
 .hud-pg-mobile .bar { fill: none; stroke: #c9a06a; stroke-width: 4; stroke-linecap: round; }
 .hud-pg-mobile .spin { transform-origin: 118px 16px; animation: hud-pg-spin 7s ease-in-out infinite; }
@@ -651,7 +651,10 @@
 .hud-pg-mobile .toy .m { fill: rgba(240, 230, 210, .65); font: 700 5.5px system-ui; text-anchor: middle; }
 :root.hud-scheme-light .hud-pg-mobile .toy .m { fill: rgba(40, 30, 20, .6); }
 .hud-pg-mobile .toy.todo .felt { fill: none; stroke: rgba(240, 230, 210, .45); stroke-dasharray: 2 2; }
-:root.hud-scheme-light .hud-pg-mobile .toy.todo .felt { stroke: rgba(60, 50, 40, .4); }
+:root.hud-scheme-light .hud-pg-mobile .toy.todo .felt { stroke: rgba(60, 40, 50, .72); stroke-width: 1; }
+/* Текущий месяц: жёлтое на светлом не видно — тот же тёплый тон, что у цифры месяца. */
+:root.hud-scheme-light .hud-pg-mobile .toy.now .felt { stroke: #b0602a; }
+:root.hud-scheme-light .hud-pg-mobile .toy.now .m { fill: #b0602a; }
 .hud-pg-mobile .toy.todo .stitch { display: none; }
 .hud-pg-mobile .toy.now .felt { stroke: #ffd27a; stroke-width: 1.4; }
 .hud-pg-mobile .toy.now .sway { animation-name: hud-pg-now; transform: scale(1.2); }

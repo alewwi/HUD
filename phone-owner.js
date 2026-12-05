@@ -13,9 +13,9 @@
 // плавающий телефон понимали настройку одинаково.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.47';
-import { getSafeUserName } from './utils.js?v=23.90.47';
-import { namesLikelySame } from './names.js?v=23.90.47';
+import { settings } from './settings.js?v=23.90.48';
+import { getSafeUserName } from './utils.js?v=23.90.48';
+import { namesLikelySame } from './names.js?v=23.90.48';
 
 /** 'char' | 'user' | 'both'. */
 export function чейТелефон(s = settings) {

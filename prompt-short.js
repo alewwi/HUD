@@ -43,7 +43,7 @@ export const ЗАМЕНЫ_КОРОТКО = [
   ["  \"Ap\": \"[appearance of {{user}} — same rules and order as for characters: 'М' or 'Ж', height, build, hair, eyes, skin, permanent marks; no mood, expression, pose or what they hold]\",",
    "  \"Ap\": \"[appearance of {{user}} — same rules as for characters]\","],
   // us.Prg
-  ["  \"Prg\": \"[pregnancy of {{user}}, ONLY if pregnant — same format and rules as for characters: 'wk; due; fa; sy; knw; cnd; gnd; bnm; vis; crv; brn; lost']\",",
+  ["  \"Prg\": \"[pregnancy of {{user}}, ONLY if pregnant — same format and rules as for characters: 'wk; due; fa; sy; knw; cnd; gnd; bnm; nmi; vis; crv; brn; lost']\",",
    "  \"Prg\": \"[pregnancy of {{user}}, ONLY if pregnant — same format and rules as for characters]\","],
   // us.Mns
   ["  \"Mns\": \"[menstrual cycle of {{user}}, ONLY with a uterus — same format and rules as for characters: 'cyd; cyl; phs; nxt; pms; dly; rsn'; while pregnant and until the period returns — only 'phs: paused']\",",

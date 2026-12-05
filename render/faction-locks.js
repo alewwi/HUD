@@ -22,11 +22,12 @@
 // с }] }, с — номер хода. Своих строк замок не добавляет: стёртая группа не
 // возвращается.
 
-import { settings } from '../settings.js?v=23.90.47';
-import { namesLikelySame } from '../names.js?v=23.90.47';
-import { escapeHtml, getSafeUserName } from '../utils.js?v=23.90.47';
-import { полеВкл } from '../deep-fields.js?v=23.90.47';
-import { ико } from './view-icons.js?v=23.90.47';
+import { settings } from '../settings.js?v=23.90.48';
+import { namesLikelySame } from '../names.js?v=23.90.48';
+import { escapeHtml, getSafeUserName } from '../utils.js?v=23.90.48';
+import { полеВкл } from '../deep-fields.js?v=23.90.48';
+import { ико } from './view-icons.js?v=23.90.48';
+import { наСдвиг } from '../chat-shift.js?v=23.90.48';
 
 const КЛЮЧ = 'tavernosHudFactions';
 const ПОМЕТКА = /\s*\[(?:locked|зафикс)[^\]]*\]/gi;
@@ -47,6 +48,19 @@ function сохранить() {
   const ctx = контекст();
   try { (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) { /* не критично */ }
 }
+// Удалили сообщения выше (chat-shift.js): замок действует с того же ответа.
+// Удалили сам ответ, с которого он стоял, — с ближайшего следующего.
+наСдвиг(({ следующий }) => {
+  const х = хранилище();
+  if (!х) return false;
+  let изменено = false;
+  for (const з of х.замки) {
+    if (!з || !Number.isInteger(з.с)) continue;
+    const н = следующий(з.с);
+    if (н !== з.с) { з.с = н; изменено = true; }
+  }
+  return изменено;
+});
 const замкиЧата = () => (вкл() && хранилище()?.замки) || [];
 export const естьЗамкиФракций = () => замкиЧата().length > 0;
 

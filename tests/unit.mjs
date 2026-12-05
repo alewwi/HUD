@@ -1099,12 +1099,13 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
 группа('long-list: длинные списки памяти');
 {
   const LL = await модуль('render/long-list.js');
+  // Пункты — от свежих к старым: <p>0</p> — самый свежий.
   const пункты = Array.from({ length: 80 }, (_, i) => `<p>${i}</p>`);
   const html = LL.длинныйСписок(пункты, 'x');
   const видимые = html.replace(/<template[\s\S]*?<\/template>/g, '');
-  проверить('видны последние 25', (видимые.match(/<p>/g) || []).length === LL.ВИДНО_СРАЗУ && видимые.includes('<p>79</p>') && !видимые.includes('<p>54</p>'));
-  проверить('ранние — порциями в template, порядок сохранён', (html.match(/<template/g) || []).length === 2 && html.indexOf('<p>0</p>') < html.indexOf('<p>54</p>') && html.indexOf('<p>54</p>') < html.indexOf('<p>55</p>'));
-  проверить('на кнопке число скрытых', /data-more-left="55"/.test(html));
+  проверить('видны первые 25 — свежие', (видимые.match(/<p>/g) || []).length === LL.ВИДНО_СРАЗУ && видимые.includes('<p>0</p>') && видимые.includes('<p>24</p>') && !видимые.includes('<p>25</p>'));
+  проверить('ранние — порциями в template под ними, порядок сохранён', (html.match(/<template/g) || []).length === 2 && html.indexOf('<p>24</p>') < html.indexOf('<p>25</p>') && html.indexOf('<p>25</p>') < html.indexOf('<p>79</p>'));
+  проверить('на кнопке число скрытых, кнопка под списком', /data-more-left="55"/.test(html) && html.indexOf('hud-more-btn') > html.indexOf('<p>79</p>'));
   проверить('короткий список — без кнопки', !LL.длинныйСписок(пункты.slice(0, 30), 'x').includes('hud-more-btn'));
 }
 
@@ -2574,7 +2575,8 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     проверить('«Настройки»: все приложения, кроме самих настроек', Нс.ПРИЛОЖЕНИЯ_ТЕЛЕФОНА.every(([к]) => нстр.includes('data-pset-app="' + к + '"')) && !нстр.includes('phoneAppSettings'));
     проверить('фон чата: пресет и снимок без разрыва CSS', /background:linear-gradient/.test(Нс.правилоФона('a', { p: 'night' })) && !/"\);\}x/.test(Нс.правилоФона('a', { img: 'data:x");}x' })) && Нс.правилоФона('a', { p: 'нет такого' }) === '' && Нс.правилоФона('a', null) === '');
     const Тф = await модуль('render/phone.js');
-    const слухи = Array.from({ length: 14 }, (_, i) => 'Слух №' + i);
+    // Склейка ходов отдаёт слухи от свежих к старым (carryover.js → новыеСверху).
+    const слухи = Array.from({ length: 14 }, (_, i) => 'Слух №' + i).reverse();
     const тел = Тф.buildPhoneTabsHTML({}, 'u', () => false, 'Анна', { owner: 'Анна', rumors: слухи, cityTalk: ['Ник42: тайна'] }, '20.10.2026', '12:00', [], {}).replace(/\u200b/g, '');
     проверить('слухи: последние десять, свежие сверху', /Слух №13/.test(тел) && /Слух №4/.test(тел) && !/Слух №3</.test(тел) && тел.indexOf('Слух №13') < тел.indexOf('Слух №4'), тел.length);
     проверить('слухи: автор скрыт до нажатия', /<summary>Аноним<\/summary><span>Ник42<\/span>/.test(тел) && /data-reveal/.test(тел));
@@ -3648,9 +3650,17 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
   const снимок = { sc: { Dt: '01.03.2027' }, us: { Rl: 'Нолан: соперник', Bs: 'sat: 10; eng: 50' }, cs: [{ N: 'Дамиан', Tr: 'Мари: 50; Нолан: 60', Bs: 'eng: 15; sat: 80', A: '30' }], me: { gun: ['Долг | Нолан | open | 20.02.2027 | main', 'Новая нить | Нолан | open'] } };
   чат.push({ is_user: true, mes: 'x' });
   const заметка = N.заметкиХода({ чат, снимок, тип: 'normal' });
-  проверить('шрам и инерция уходят модели', /still carries a wound from Мари/.test(заметка) && /still under the impression/.test(заметка));
+  проверить('шрам и инерция уходят модели', /Дамиан's reaction to the trust wound from Мари/.test(заметка) && /still under the impression/.test(заметка));
   проверить('живая деталь показана, не названа', /Living details for this reply[^\n]*never named/.test(заметка));
-  проверить('живые детали: по умолчанию и про игрока', /Living details[^\n]*Мари — hunger/.test(заметка), заметка);
+  {
+    // Свежий шрам Дамиана занял единственную примету этого хода — голод игрока проверяем в отдельном чате.
+    const контекст = globalThis.SillyTavern.getContext;
+    const мета3 = {}, чат3 = [{ is_user: true, mes: 'a' }, { is_user: false, mes: 'b' }, { is_user: true, mes: 'c' }];
+    globalThis.SillyTavern.getContext = () => ({ chat: чат3, chatMetadata: мета3, name1: 'Мари', saveMetadataDebounced() {} });
+    const сИгроком = N.заметкиХода({ чат: чат3, снимок: { sc: { Dt: '01.03.2027' }, us: { Bs: 'sat: 10; eng: 50' }, cs: [{ N: 'Дамиан', Bs: 'eng: 15; sat: 80' }] }, тип: 'normal' });
+    globalThis.SillyTavern.getContext = контекст;
+    проверить('живые детали: по умолчанию и про игрока', /Living details[^\n]*Мари — hunger/.test(сИгроком), сИгроком);
+  }
   {
     // Галка «Живые детали и про игрока» выключена: приметы — только персонажам.
     const Ст = await модуль('settings.js');
@@ -3730,7 +3740,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
       // Беременность, кормление, цикл — без своих блоков и полей приметы нет.
       const мама = { Ap: 'Ж', Prg: 'wk: 22; knw: муж', Pp: 'bf: breast; lfd: 06:00; brs: налитая', Mns: 'phs: luteal' };
       const полная = к(ключи(мама, {}, false, { sc: { T: '12:00' } }));
-      проверить('детали: беременность, кормление, цикл — есть', /cue\.preg/.test(полная) && /cue\.milk:2/.test(полная) && /cue\.pms/.test(полная), полная);
+      проверить('детали: беременность, кормление, цикл — есть', /cuep\.preg/.test(полная) && /cue\.milk:2/.test(полная) && /cue\.pms/.test(полная), полная);
       Ст.enablePregnancy = false; Ст.enableMenstruation = false;
       проверить('детали: блоки выключены — нет беременности, кормления, цикла', !/preg|milk|pms/.test(к(ключи(мама))));
       вернуть();
@@ -4256,19 +4266,28 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     const м6 = {}, старый = globalThis.SillyTavern.getContext;
     const ч6 = [{ is_user: false, mes: 'z' }, { is_user: true, mes: 'a' }];
     globalThis.SillyTavern.getContext = () => ({ chat: ч6, chatMetadata: м6, name1: 'Мари', saveMetadataDebounced() {} });
-    N.сверитьСдвиг({ кто: 'Ева', кому: 'Прайор', индекс: 0, d: -50, было: 50, стало: 0, почему: 'предал' });
     const сн6 = { sc: { Dt: '10.05.2027' }, cs: [{ N: 'Ева', Tr: 'Прайор: 0' }, { N: 'Прайор' }] };
-    проверить('шрам: второго нет в последнем HUD — напоминания нет', !/wound/.test(N.заметкиХода({ чат: ч6, снимок: { sc: сн6.sc, cs: [сн6.cs[0]] }, тип: 'normal' })));
-    проверить('шрам: самого человека нет в последнем HUD — напоминания нет', !/wound/.test(N.заметкиХода({ чат: ч6, снимок: { sc: сн6.sc, cs: [сн6.cs[1]] }, тип: 'normal' })));
+    // Живые детали одного хода помнятся (свайп получает то же) — «нет в HUD»
+    // проверяем каждое в своём чате.
+    for (const [имя, cs] of [['шрам: второго нет в последнем HUD — напоминания нет', [сн6.cs[0]]], ['шрам: самого человека нет в последнем HUD — напоминания нет', [сн6.cs[1]]]]) {
+      const мН = {}, чН = [{ is_user: false, mes: 'z' }, { is_user: true, mes: 'a' }];
+      globalThis.SillyTavern.getContext = () => ({ chat: чН, chatMetadata: мН, name1: 'Мари', saveMetadataDebounced() {} });
+      N.сверитьСдвиг({ кто: 'Ева', кому: 'Прайор', индекс: 0, d: -50, было: 50, стало: 0, почему: 'предал' });
+      проверить(имя, !/wound/.test(N.заметкиХода({ чат: чН, снимок: { sc: сн6.sc, cs }, тип: 'normal' })));
+    }
+    globalThis.SillyTavern.getContext = () => ({ chat: ч6, chatMetadata: м6, name1: 'Мари', saveMetadataDebounced() {} });
+    N.сверитьСдвиг({ кто: 'Ева', кому: 'Прайор', индекс: 0, d: -50, было: 50, стало: 0, почему: 'предал' });
     const ход = () => N.заметкиХода({ чат: ч6, снимок: сн6, тип: 'normal' });
     const дальше = () => { ч6.push({ is_user: false, mes: 'ответ' }, { is_user: true, mes: 'вопрос' }); return ход(); };
     const ход1 = ход();
-    проверить('шрам: первый раз сразу, без обещания помириться', /still carries a wound/.test(ход1) && !/rebuilt/.test(ход1));
+    проверить('шрам: первый раз сразу, без обещания помириться', /Ева's reaction to the trust wound from Прайор/.test(ход1) && !/rebuilt/.test(ход1));
     проверить('шрам: свайп того же ответа получает то же', ход() === ход1);
     const между = Array.from({ length: 7 }, () => дальше()), ход9 = дальше();
-    проверить('шрам: напоминание раз в восемь ответов', между.every(х => !/wound/.test(х)) && /^- Reminder: Ева still carries a wound/m.test(ход9));
+    проверить('шрам: напоминание раз в восемь ответов', между.every(х => !/wound/.test(х)) && /Ева's reaction to the trust wound from Прайор/.test(ход9));
     N.сверитьСдвиг({ кто: 'Ева', кому: 'Прайор', индекс: ч6.length, d: -5, было: 5, стало: 0, почему: 'новое', рана: true });
-    проверить('шрам: изменился — напоминание сразу', /новое/.test(дальше()));
+    // Доверие не упало ниже (было 0 — и осталось 0), модель перефразировала
+    // причину — это повтор той же раны, не новая боль: ждёт свою очередь.
+    проверить('шрам: та же рана другими словами — не сразу, ждёт очереди', !/wound/.test(дальше()));
     const шрам6 = N.шрамыЧеловека('Ева', 'Прайор: 0')[0];
     проверить('шрам снимается', N.убратьШрам(шрам6.id) && !/wound/.test(дальше()));
     N.сверитьСдвиг({ кто: 'Ева', кому: 'Прайор', индекс: ч6.length, d: 0, было: 0, стало: 0, почему: 'снова то же', рана: true });
@@ -4309,12 +4328,12 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     N.сверитьСдвиг({ кто: 'Ева', кому: 'Прайор', индекс: 0, d: -30, было: 70, стало: 40, почему: 'оттолкнул', рана: true });
     const шрам9 = N.шрамыЧеловека('Ева', 'Прайор: 40')[0];
     const до9 = ход();
-    проверить('прощение: до прощения рана жива и напоминается', !!шрам9 && /still carries a wound/.test(до9) && /still under the impression/.test(до9));
+    проверить('прощение: до прощения рана жива и напоминается', !!шрам9 && /Ева's reaction to the trust wound from Прайор/.test(до9) && /still under the impression/.test(до9));
     проверить('прощение: игрок прощает — шрама нет', N.простьШрам(шрам9.id) === true && N.шрамыЧеловека('Ева', 'Прайор: 40').length === 0);
     проверить('прощение: второе нажатие ничего не пишет', N.простьШрам(шрам9.id) === false && м9.tavernosHudNotes.прощения.length === 1);
     проверить('прощение: история остаётся (× не нажимали)', N.сдвигиЧата().length === 1);
     const з9 = ход();
-    проверить('прощение: модель узнаёт, что рана зажила, без напоминаний о ней', /Ева's trust wound from Прайор \(«оттолкнул»\) has healed/.test(з9) && !/still carries|still under the impression/.test(з9), з9);
+    проверить('прощение: модель узнаёт, что рана зажила, без напоминаний о ней', /Ева's trust wound from Прайор \(«оттолкнул»\) has healed/.test(з9) && !/still carries|still under the impression|reaction to the trust wound/.test(з9), з9);
     проверить('прощение: свайп того же ответа получает то же', ход() === з9);
     ч9.push({ is_user: true, mes: 'генерация оборвалась, дописала', send_date: 'tu' });
     проверить('прощение: ответа ещё не было — строка не теряется', /has healed/.test(ход()));

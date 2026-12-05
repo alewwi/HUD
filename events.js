@@ -16,32 +16,32 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.47';
-import { уверены } from './confirm-erase.js?v=23.90.47';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.47';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.90.47';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.47';
-import { прикрытьСырой } from './raw-guard.js?v=23.90.47';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.47';
-import { кнопкиПузыря } from './render/messenger.js?v=23.90.47';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.47';
-import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.47';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, ЛИЧНЫЕ_КЛЮЧИ, themeSnapshot, parseThemeFile, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.47';
-import { settings, defaultSettings, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.47';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.47';
-import { полныйПорядок } from './tabs-order.js?v=23.90.47';
-import { getWorldVotes } from './render/world.js?v=23.90.47';
-import { действиеМира } from './render/world-views.js?v=23.90.47';
-import { действиеМузыки } from './render/music.js?v=23.90.47';
-import { раскрытьПорцию } from './render/long-list.js?v=23.90.47';
-import { прогретьИсторию } from './render/carryover.js?v=23.90.47';
-import { подключитьПалитру } from './color-picker.js?v=23.90.47';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.47';
-import { замер } from './utils.js?v=23.90.47';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.47';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.47';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.47';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.47';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.48';
+import { уверены } from './confirm-erase.js?v=23.90.48';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.48';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.90.48';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.48';
+import { прикрытьСырой } from './raw-guard.js?v=23.90.48';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.48';
+import { кнопкиПузыря } from './render/messenger.js?v=23.90.48';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.48';
+import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.48';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, ЛИЧНЫЕ_КЛЮЧИ, themeSnapshot, parseThemeFile, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.48';
+import { settings, defaultSettings, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.48';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.48';
+import { полныйПорядок } from './tabs-order.js?v=23.90.48';
+import { getWorldVotes } from './render/world.js?v=23.90.48';
+import { действиеМира } from './render/world-views.js?v=23.90.48';
+import { действиеМузыки } from './render/music.js?v=23.90.48';
+import { раскрытьПорцию } from './render/long-list.js?v=23.90.48';
+import { прогретьИсторию } from './render/carryover.js?v=23.90.48';
+import { подключитьПалитру } from './color-picker.js?v=23.90.48';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.48';
+import { замер } from './utils.js?v=23.90.48';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.48';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.48';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.48';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.48';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -2237,7 +2237,7 @@ function семьяЖесты(граф) {
   });
 }
 
-const ОЖИВАЮТ_ПО_КАСАНИЮ = ".hud-tempo, .hud-key-item, .hud-detail-pill, .hud-inventory-pill, .hud-conflict-pill, .hud-kink-pill, .hud-fetish-pill, .hud-nogo-pill, .hud-noturn-pill, .hud-nsfw-pill, .hud-schedule-event, .hud-exp-reality, .hud-phase-step, .hud-fear, .hud-ill, .hud-prg, .hud-zone, .hud-perc, .hud-scene-chip, .hud-prot, .hud-org, .hud-vit, .hud-sound, .hud-heat-row, .hud-mark, .hud-cycle-badge, .hud-eco-row, .hud-afisha-card, .hud-city-row, .hud-news-article, .hud-world-list li, .hud-comment, .hud-horo-card, .hud-timeline-content, .hud-mood-chip, .hud-gun, .hud-pet, .hud-line-quote, .hud-phone-contact, .hud-pc-row, .hud-phone-photo-card, .hud-phone-lock-notice, .hud-phone-note, .hud-phone-chat-row, .hud-phone-search-row, .hud-ps-row, .hud-phone-map-row, .hud-row, .hud-heat, .hud-cycle, .hud-secret-summary, .hud-fam-svg, .hud-phone-app, .hud-phone-lockscreen, .hud-mood-group, .hud-scene-strip-wrap, .hud-pet2, .hud-conseq, .hud-rep-council, .hud-rep-greenhouse, .hud-tab, .hud-os-topbar, .hud-side-jump";
+const ОЖИВАЮТ_ПО_КАСАНИЮ = ".hud-dad, .hud-kick, .hud-knw, .hud-names, .hud-tempo,.hud-key-item, .hud-detail-pill, .hud-inventory-pill, .hud-conflict-pill, .hud-kink-pill, .hud-fetish-pill, .hud-nogo-pill, .hud-noturn-pill, .hud-nsfw-pill, .hud-schedule-event, .hud-exp-reality, .hud-phase-step, .hud-fear, .hud-ill, .hud-prg, .hud-zone, .hud-perc, .hud-scene-chip, .hud-prot, .hud-org, .hud-vit, .hud-sound, .hud-heat-row, .hud-mark, .hud-cycle-badge, .hud-eco-row, .hud-afisha-card, .hud-city-row, .hud-news-article, .hud-world-list li, .hud-comment, .hud-horo-card, .hud-timeline-content, .hud-mood-chip, .hud-gun, .hud-pet, .hud-line-quote, .hud-phone-contact, .hud-pc-row, .hud-phone-photo-card, .hud-phone-lock-notice, .hud-phone-note, .hud-phone-chat-row, .hud-phone-search-row, .hud-ps-row, .hud-phone-map-row, .hud-row, .hud-heat, .hud-cycle, .hud-secret-summary, .hud-fam-svg, .hud-phone-app, .hud-phone-lockscreen, .hud-mood-group, .hud-scene-strip-wrap, .hud-pet2, .hud-conseq, .hud-rep-council, .hud-rep-greenhouse, .hud-tab, .hud-os-topbar, .hud-side-jump";
 const таймерыОживления = new WeakMap();
 // fx-tap — переключатель: первое касание оживляет, второе замораживает
 // движение там, где оно было (css: .fx-hold без касания — на паузе).

@@ -18,21 +18,22 @@
 // Картинка у «Фото» — только наш сжатый снимок в метаданных чата, рядом с
 // обоями этого владельца (render/phone-settings.js). Ссылок на чужие сайты нет.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.47';
-import { settings } from '../settings.js?v=23.90.47';
-import { градусы } from '../units.js?v=23.90.47';
-import { английский } from '../i18n.js?v=23.90.47';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.47';
-import { G_ICONS } from './icons.js?v=23.90.47';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.47';
-import { разобратьПогоду, записьЗдоровья, склеитьЗдоровье, небо, КАРТИНКА_СНИМКА } from './phone-extra.js?v=23.90.47';
-import { музыкаТелефона } from './music.js?v=23.90.47';
-import { avaFace, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.47';
-import { безШапокСообщения } from './msg-parts.js?v=23.90.47';
-import { разобратьСообщение, непрочитанные, времяВСписке } from './msg-feed.js?v=23.90.47';
-import { namesLikelySame } from '../names.js?v=23.90.47';
-import { ВИДЖЕТЫ, виджетыНастроек, виджетДоступен, idВиджета, названиеВиджета } from './phone-widget-list.js?v=23.90.47';
-export * from './phone-widget-list.js?v=23.90.47';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.48';
+import { settings } from '../settings.js?v=23.90.48';
+import { градусы } from '../units.js?v=23.90.48';
+import { английский } from '../i18n.js?v=23.90.48';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.48';
+import { G_ICONS } from './icons.js?v=23.90.48';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.48';
+import { разобратьПогоду, записьЗдоровья, склеитьЗдоровье, небо, КАРТИНКА_СНИМКА } from './phone-extra.js?v=23.90.48';
+import { музыкаТелефона } from './music.js?v=23.90.48';
+import { avaFace, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.48';
+import { безШапокСообщения } from './msg-parts.js?v=23.90.48';
+import { разобратьСообщение, непрочитанные, времяВСписке, поВремениСверху } from './msg-feed.js?v=23.90.48';
+import { операцииСначалаНовые } from './wallet-transfers.js?v=23.90.48';
+import { namesLikelySame } from '../names.js?v=23.90.48';
+import { ВИДЖЕТЫ, виджетыНастроек, виджетДоступен, idВиджета, названиеВиджета } from './phone-widget-list.js?v=23.90.48';
+export * from './phone-widget-list.js?v=23.90.48';
 
 
 // --- Мелочь ------------------------------------------------------------------
@@ -230,8 +231,11 @@ function виджетСообщения(s, о) {
 }
 
 // --- Заметка ---------------------------------------------------------------------
+// Сверху — самая свежая, как в приложении «Заметки» (render/phone-extra.js):
+// склейка ходов отдаёт новое первым, а время ставит на место то, что модель
+// записала не по порядку.
 function виджетЗаметки(s, о) {
-  const заметки = (о.phone && Array.isArray(о.phone.notes) ? о.phone.notes : []).filter(n => n && (текст(n.title) || текст(n.text)));
+  const заметки = поВремениСверху((о.phone && Array.isArray(о.phone.notes) ? о.phone.notes : []).filter(n => n && typeof n === 'object' && (текст(n.title) || текст(n.text))), n => текст(n.time), о.sceneDate);
   if (!заметки.length) return оболочка('note', s, заглушка(G_ICONS.note, 'Заметки', 'Заметок нет'), { пустой: true, приложение: 'notes' });
   const n = заметки[0];
   const ещё = заметки.length > 1 ? заметки.slice(1, 3).map(x => `<li>${defeatWI(escapeHtml(текст(x.title) || текст(x.text).slice(0, 40)))}</li>`).join('') : '';
@@ -275,7 +279,8 @@ const деньги = (v) => {
 };
 function виджетКошелька(s, о) {
   const w = о.phone && о.phone.wallet && typeof о.phone.wallet === 'object' ? о.phone.wallet : {};
-  const операции = (Array.isArray(w.transactions) ? w.transactions : []).filter(t => t && (текст(t.title) || текст(t.amount)));
+  // Последние операции — по времени, как в приложении «Кошелёк».
+  const операции = операцииСначалаНовые(w.transactions, о.sceneDate).filter(t => текст(t.title) || текст(t.amount));
   if (пусто(w.balance) && !операции.length) return оболочка('wallet', s, заглушка(G_ICONS.card, 'Кошелёк', 'Счёт пока не заведён'), { пустой: true, приложение: 'wallet' });
   const валюта = текст(w.currency);
   const строки = операции.slice(0, 5).map((t, i) => {

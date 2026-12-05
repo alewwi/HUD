@@ -14,29 +14,29 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.47';
-import { проставитьДень } from './msg-feed.js?v=23.90.47';
-import { normalizeJSONData } from '../schema.js?v=23.90.47';
-import { settings } from '../settings.js?v=23.90.47';
-import { статусРужья } from '../codes.js?v=23.90.47';
-import { extractHudBlock } from '../hud-block.js?v=23.90.47';
-import { развернутьHUD } from '../offload.js?v=23.90.47';
-import { namesLikelySame } from '../names.js?v=23.90.47';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.47';
-import { readParsed, writeParsed } from '../store.js?v=23.90.47';
-import { разобратьПричину, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.90.47';
-import { ключСлуха } from './rumor-times.js?v=23.90.47';
-import { применитьСтупени, ступениВкл, дополнитьШаги } from './trust-stages.js?v=23.90.47';
-import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.90.47';
-import { родствоИз } from './family-tree.js?v=23.90.47';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.47';
-import { сPhoneST } from '../phone-st-link.js?v=23.90.47';
-import { полеВкл } from '../deep-fields.js?v=23.90.47';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.47';
-import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.47';
-import { подписьПеревода } from './msg-parts.js?v=23.90.47';
-import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.47';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.47';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.48';
+import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.90.48';
+import { normalizeJSONData } from '../schema.js?v=23.90.48';
+import { settings } from '../settings.js?v=23.90.48';
+import { статусРужья } from '../codes.js?v=23.90.48';
+import { extractHudBlock } from '../hud-block.js?v=23.90.48';
+import { развернутьHUD } from '../offload.js?v=23.90.48';
+import { namesLikelySame } from '../names.js?v=23.90.48';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.48';
+import { readParsed, writeParsed } from '../store.js?v=23.90.48';
+import { разобратьПричину, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.90.48';
+import { ключСлуха } from './rumor-times.js?v=23.90.48';
+import { применитьСтупени, ступениВкл, дополнитьШаги } from './trust-stages.js?v=23.90.48';
+import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.90.48';
+import { родствоИз } from './family-tree.js?v=23.90.48';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.48';
+import { сPhoneST } from '../phone-st-link.js?v=23.90.48';
+import { полеВкл } from '../deep-fields.js?v=23.90.48';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.48';
+import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.48';
+import { подписьПеревода } from './msg-parts.js?v=23.90.48';
+import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.48';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.48';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
@@ -638,11 +638,44 @@ export function mergeCarryOver(data, messageElement) {
   // Телефон {{user}} при связи с Phone-ST (phone-st-link.js) — его переписки и
   // кошелёк к этому ходу, поверх всего перенесённого.
   const номер = Number(messageElement && messageElement.getAttribute && messageElement.getAttribute('mesid'));
-  return сПереводами(сЗеркалом(сPhoneST(переносХодов(телефонПоНастройке(data), messageElement), Number.isInteger(номер) ? номер : Infinity)), Number.isInteger(номер) ? номер : Infinity);
+  return новыеСверху(сПереводами(сЗеркалом(сPhoneST(переносХодов(телефонПоНастройке(data), messageElement), Number.isInteger(номер) ? номер : Infinity)), Number.isInteger(номер) ? номер : Infinity));
+}
+
+// --- Новое в начале -------------------------------------------------------------
+// Все списки, которые видит игрок, идут от свежих к старым. Склейка ходов и
+// «память обновлениями» (hud-expand.js) копят их наоборот — новое дописывают в
+// конец, — поэтому на выходе список переворачивается. Заметки и снимки ещё и
+// встают по своему времени («Вчера, 21:00», «12.10 14:05»): модель пишет их как
+// придётся. Сам HUD хода, снимок для модели и сводки не меняются — они читают
+// сырой разбор. Не трогаем: переписку внутри чата (читается сверху вниз),
+// контакты (по алфавиту), календарь (по датам), журнал здоровья (сутки по
+// порядку), звонки (приложение ставит по времени само).
+const упорядочены = new WeakSet();
+export function новыеСверху(data) {
+  if (!data || typeof data !== 'object' || упорядочены.has(data)) return data;
+  const сцена = (data.scene && (data.scene['Дата'] || data.scene.Dt)) || '';
+  const обратно = (x) => (Array.isArray(x) ? [...x].reverse() : x);
+  const поВремени = (x) => (Array.isArray(x) ? сначалаНовые(x, з => текст(з && typeof з === 'object' ? з.time : ''), сцена) : x);
+  const сменить = (объект, поля) => {
+    if (!объект || typeof объект !== 'object' || Array.isArray(объект)) return объект;
+    const копия = { ...объект };
+    // Невидимые свойства (__слухиВпервые) не копируются разворотом — переносим сами.
+    for (const к of Object.getOwnPropertyNames(объект)) if (!Object.prototype.propertyIsEnumerable.call(объект, к)) Object.defineProperty(копия, к, Object.getOwnPropertyDescriptor(объект, к));
+    for (const [поле, как] of Object.entries(поля)) if (Array.isArray(объект[поле])) копия[поле] = как(объект[поле]);
+    return копия;
+  };
+  const телефон = (тел) => сменить(тел, { notes: поВремени, gallery: поВремени, maps: обратно, search: обратно, rumors: обратно, cityTalk: обратно });
+  const итог = сменить(data, { intercepts: обратно, letters: обратно, overheard: обратно });
+  if (data.memory) итог.memory = сменить(data.memory, { timeline: обратно, important: обратно, secrets: обратно, guns: обратно });
+  if (data.phone) итог.phone = телефон(data.phone);
+  if (data.phone2 && typeof data.phone2 === 'object' && data.phone2.phone) { итог.phone2 = сменить(data.phone2, {}); итог.phone2.phone = телефон(data.phone2.phone); }
+  if (data.satchel) итог.satchel = сменить(data.satchel, { notes: обратно, maps: обратно, documents: обратно, keepsakes: обратно });
+  упорядочены.add(итог);
+  return итог;
 }
 // Возраст: HUD показывает то, что написала модель; расхождение с датой рождения
 // спрашивает у игрока карточка персонажа (age-check.js).
-export { возрастКДате } from '../age-check.js?v=23.90.47';
+export { возрастКДате } from '../age-check.js?v=23.90.48';
 // Переводы из переписки — сразу в кошельке (render/wallet-transfers.js), на обоих
 // телефонах: после зеркала переписка у каждого своя. Перевод «подтверждён»,
 // если модель записала такую же операцию в каком-то ходе с этим переводом:
@@ -1281,6 +1314,11 @@ const ЧУЖОЕ = /(?:^|\s)\p{Lu}/u;
 // Групповая запись родни: «Нина и Злата: дочери, балует обеих». Только в начале
 // и с запятой или концом следом: «дети соседей» — не родня.
 const РОДНЯ_ГРУППОЙ = /^(?:(?:его|её|ее|их|мои|наши|his|her|their|my)\s+)?(?:(?:младшие|старшие|родные|приёмные|приемные|younger|older|adopted)\s+)?(?:дочери|сыновья|сёстры|сестры|братья|родители|дети|внуки|внучки|daughters|sons|sisters|brothers|parents|children|kids|grandchildren)(?=$|[,.;:!?)—–-])/iu;
+// Помолвка, свойство (и будущее: семьи жениха и невесты знакомы) и «давний
+// партнёр» — тоже до чата. Ищем в любой части записи («отец Виктории, будущий
+// тесть»), кроме придаточных и сравнений («похожа на его невесту»).
+const ЗНАКОМЫ_ДАВНО = /(?:^|[\s(])(?:(?:будущ\p{L}*\s+)?(?:тесть|свекор|свёкор|свекровь|теща|тёща|зять|невестка|шурин|золовка|деверь|свояк|свояченица|father-in-law|mother-in-law|son-in-law|daughter-in-law|brother-in-law|sister-in-law)|невеста|жених|fianc[ée]e?|(?:давн|многолетн)\p{L}*\s+\p{L}+|long-?time\s+\w+)(?=$|[\s,.;:!?)])/iu;
+const НЕ_О_НЁМ = /^\s*(?:котор\p{L}*|чей|чья|чье|чьё|чьи|чью|кто|что|где|когда|похож\p{L}*|как|словно|who|whose|which|that|like)(?![\p{L}])|^\s*(?!будущ|бывш|настоящ|следующ|предыдущ)\p{L}+(?:ш|щ)(?:ий|ая|ее|ие|его|ей|ему|им|ую|их|ими)(?![\p{L}])/iu;
 export function давноЗнакомы(отношения, к) {
   if (!к) return false;
   for (const кусок of String(flattenFieldValue(отношения) ?? '').split(/[;\n]/)) {
@@ -1294,6 +1332,11 @@ export function давноЗнакомы(отношения, к) {
     const д = роль.match(ДАВНИЕ);
     if (д && !ЧУЖОЕ.test(роль.slice(д.index + д[0].length))) return true;
     if (РОДНЯ_ГРУППОЙ.test(м[2].trim())) return true;
+    for (const часть of м[2].replace(/\([^()]*\)/g, ' ').split(/[,—–]/).slice(0, 4)) {
+      if (НЕ_О_НЁМ.test(часть)) continue;
+      const з = часть.match(ЗНАКОМЫ_ДАВНО);
+      if (з && !ЧУЖОЕ.test(часть.slice(з.index + з[0].length))) return true;
+    }
   }
   return false;
 }

@@ -11,27 +11,27 @@
 // упрощённый парсер здесь был бы третьим по счёту и разошёлся бы с ними на
 // первой же правке схемы.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.47';
-import { ручнойПол, полДляМодели } from './manual-gender.js?v=23.90.47';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.47';
-import { normalizeJSONData } from './schema.js?v=23.90.47';
-import { parseRelationList, задатьРодныхТёзок } from './render/relations-graph.js?v=23.90.47';
-import { сборщикКривых, ключКривых } from './trust-curves.js?v=23.90.47';
-import { времяХода, картаВремени, подписьПрошлого, датаХода, ПОРОГ_ПРОШЛОГО } from './story-time.js?v=23.90.47';
-import { nameLettersOnly, namePhoneticLatin, namesLikelySame } from './names.js?v=23.90.47';
-import { hudFilled, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.47';
-import { createDashboard, времяОтправки } from './chat-stats.js?v=23.90.47';
-import { settings } from './settings.js?v=23.90.47';
-import { статусРужья } from './codes.js?v=23.90.47';
-import { readEntry, writeEntry, clearAll, usage } from './store.js?v=23.90.47';
-import { историяБеременностей } from './render/conception.js?v=23.90.47';
-import { выжимкаHUD, ключСообщения, датаИзТегов } from './chronicle.js?v=23.90.47';
-import { летописьЧата, летописьЕсли, дописатьВЛетопись } from './chronicle-store.js?v=23.90.47';
-import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.47';
-import { создатьКарты } from './history-maps.js?v=23.90.47';
-import { разобратьФракцию } from './render/factions.js?v=23.90.47';
-import { подЗамками } from './render/faction-locks.js?v=23.90.47';
-import { людиHUD, безЛюдей, этоЧеловек } from './faction-groups.js?v=23.90.47';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.48';
+import { ручнойПол, полДляМодели } from './manual-gender.js?v=23.90.48';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.48';
+import { normalizeJSONData } from './schema.js?v=23.90.48';
+import { parseRelationList, задатьРодныхТёзок } from './render/relations-graph.js?v=23.90.48';
+import { сборщикКривых, ключКривых } from './trust-curves.js?v=23.90.48';
+import { времяХода, картаВремени, подписьПрошлого, датаХода, ПОРОГ_ПРОШЛОГО } from './story-time.js?v=23.90.48';
+import { nameLettersOnly, namePhoneticLatin, namesLikelySame } from './names.js?v=23.90.48';
+import { hudFilled, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.48';
+import { createDashboard, времяОтправки } from './chat-stats.js?v=23.90.48';
+import { settings } from './settings.js?v=23.90.48';
+import { статусРужья } from './codes.js?v=23.90.48';
+import { readEntry, writeEntry, clearAll, usage } from './store.js?v=23.90.48';
+import { историяБеременностей } from './render/conception.js?v=23.90.48';
+import { выжимкаHUD, ключСообщения, датаИзТегов } from './chronicle.js?v=23.90.48';
+import { летописьЧата, летописьЕсли, дописатьВЛетопись, удалённыеЧата, меткаУдалённых } from './chronicle-store.js?v=23.90.48';
+import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.48';
+import { создатьКарты } from './history-maps.js?v=23.90.48';
+import { разобратьФракцию } from './render/factions.js?v=23.90.48';
+import { подЗамками } from './render/faction-locks.js?v=23.90.48';
+import { людиHUD, безЛюдей, этоЧеловек } from './faction-groups.js?v=23.90.48';
 
 // --- Мелкие помощники --------------------------------------------------------
 
@@ -137,13 +137,13 @@ const чистоеИмя = (имя) => имяБезПриставки(текст
 // Извлечение блока [HUD] из текста сообщения. Тот же набор написаний, что и в
 // index.js: модель иногда шлёт < > вместо скобок, а ST успевает заэкранировать.
 // Поиск блока — общий, в hud-block.js. Экспорт оставлен: его берут отсюда.
-import { extractHudBlock } from './hud-block.js?v=23.90.47';
-import { единыеИмена, нормаИмени } from './archive-names.js?v=23.90.47';
-import { родствоИз } from './render/family-tree.js?v=23.90.47';
-import { видПогоды } from './render/summary-card.js?v=23.90.47';
+import { extractHudBlock } from './hud-block.js?v=23.90.48';
+import { единыеИмена, нормаИмени } from './archive-names.js?v=23.90.48';
+import { родствоИз } from './render/family-tree.js?v=23.90.48';
+import { видПогоды } from './render/summary-card.js?v=23.90.48';
 const ВИДЫ_ПОГОДЫ = { 'weather-storm': 'гроза', 'weather-hail': 'град', 'weather-snow': 'снег', 'weather-rain': 'дождь', 'weather-fog': 'туман', 'weather-wind': 'ветер', 'weather-cloudy': 'облачно', 'weather-clear': 'ясно' };
 const ЯСНО = /ясн|солн|безоблач|чист\S* неб|clear|sunny|cloudless/i;
-import { развернутьHUD, подгрузитьЧат } from './offload.js?v=23.90.47';
+import { развернутьHUD, подгрузитьЧат } from './offload.js?v=23.90.48';
 export { extractHudBlock };
 
 // Массив сообщений текущего чата.
@@ -745,6 +745,7 @@ async function разборЧата(startIndex, endIndex, options = {}) {
   // времени: записан после #k-1, но раньше ответа #k — это прежний #k.
   // Ходы до начала чата (вычищенное начало, летопись старого чата) и после
   // его конца это правило не трогает.
+  const удалены = удалённыеЧата();
   const свайпыЧата = new Set();
   for (const m of chat) for (const и of (m && Array.isArray(m.swipe_info) ? m.swipe_info : [])) if (и && и.send_date) свайпыЧата.add(String(и.send_date).trim());
   const времена = chat.map(m => времяОтправки(m && m.send_date));
@@ -770,7 +771,8 @@ async function разборЧата(startIndex, endIndex, options = {}) {
     const потом = моментХода(следующий);
     while (следующийЛишний < лишние.length && лишние[следующийЛишний].поз < доПозиции) {
       const { к } = лишние[следующийЛишний++];
-      if (!учесть || заменён(к)) continue;
+      // Удалённый игроком ход (chronicle-store.js) — не «вычищенный»: его нет в сюжете.
+      if (!учесть || заменён(к) || удалены.has(к)) continue;
       const в = летопись.get(к);
       const сейчас = моментХода(в);
       if (потом !== null && сейчас !== null && сейчас >= потом) continue;
@@ -933,7 +935,7 @@ export function chatSignature() {
   const last = текст(chat.length ? (chat[chat.length - 1].mes || '') : '');
   // Пополнилась летопись (HUD вычищенных сообщений) — прошлый отчёт устарел.
   const летопись = летописьЕсли();
-  return chat.length + ':' + last.length + ':' + last.slice(-40).replace(/\s+/g, ' ') + ':' + (летопись ? летопись.size : 0) + ':' + полДляМодели();
+  return chat.length + ':' + last.length + ':' + last.slice(-40).replace(/\s+/g, ' ') + ':' + (летопись ? летопись.size : 0) + ':' + меткаУдалённых() + ':' + полДляМодели();
 }
 
 function ключКэша(from, to) {

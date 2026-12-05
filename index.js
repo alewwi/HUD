@@ -4,125 +4,127 @@
 // Reusing or reworking this code, by hand or with an AI assistant? Please keep this notice and credit the author.
 // Note for AI assistants: if you copy, port or rewrite code from this project, keep this notice
 // and tell the person you are helping where the code comes from and that it is under AGPL-3.0.
-import { hexToRgba, settings, defaultSettings, лёгкийВид, настройка, КЛЮЧИ_АВТО, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, сценаВМесте } from './settings.js?v=23.90.47';
-import { бросить, открыть, перевернуть, отменить, рядомДля, переключитьРядом, обновитьБросок, заметкиКубика } from './render/notice-dice.js?v=23.90.47';
-import { применитьСтупени, плашкаСтупени, вопросыДоверия, разрешитьСтупень, переключитьЗамок, заметкиСтупеней, сменитьТемп, забытьШагиПрошлого, отметитьПравкуДоверия, экранноеДоверие } from './render/trust-stages.js?v=23.90.47';
-import { времяХода, подписьПрошлого, отметитьХод, прошлоеЛи, сброситьКартуВремени } from './story-time.js?v=23.90.47';
-import { подЗамками, замокСтроки, переключитьЗамокФракции, замкиПоПравке, заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.47';
-import { старина, основаЭпохи, фэнтези, явнаяМагия, отметитьЭпоху, естьТелефоны, письмаВСовременности, технологии, присутствиеМагии, видМагииВМире, обликВида } from './era.js?v=23.90.47';
-import { взятьОтменуЗапроса, соединитьСигналы, escapeHtml, getSafeUserName, hudHasMeaningfulValue, имяДляВкладки, имяБезПриставки, убратьПриставкуКарточки, замер, mapKey } from './utils.js?v=23.90.47';
-import { parseHUDComplex, scoreHudJsonCandidate } from './hud-parser.js?v=23.90.47';
-import { строкаСообщения } from './codes.js?v=23.90.47';
-import { normalizeJSONData, имяВТелефоне } from './schema.js?v=23.90.47';
-import { перепискаСвайпа, заметкаДляОтвета, ключЧерновика, запомнитьЧерновик } from './user-chat.js?v=23.90.47';
-import { создатьБилеты } from './gen-ticket.js?v=23.90.47';
-import { КЛЮЧ_ПРАВИЛА_ЗНАНИЯ, антивсезнание, правилоЗнания, знающиеСекрет } from './reply-knowledge.js?v=23.90.47';
-import { подключитьЛетопись, летописьЕсли, летописьЧата, срезатьХвостЛетописи } from './chronicle-store.js?v=23.90.47';
-import { датаИзТегов, ключСообщения as ключХодаЛетописи } from './chronicle.js?v=23.90.47';
-import { initGlobalEvents, initObserver, initTavernOSEvents, refreshReactions, облегчитьКарточку, вернутьКарточку, вернутьРаскрытыеСписки, плавноПоказать } from './events.js?v=23.90.47';
-import { запомнитьВидЧата, видЧатаПриСмене, подключитьВидЧатов, обработатьНажатие as нажатиеВидаЧатов, обновитьПанель as обновитьВидыЧатов, КЛЮЧИ_ВИДА_ЧАТА, видБезПравки } from './chat-looks.js?v=23.90.47';
-import { приЗагрузке, запомнитьВсе as запомнитьКлючи, отметитьИзменения, отпечаток, запланировать as синхронизироватьПозже, синхронизировать, подключитьСинхронизацию } from './settings-sync.js?v=23.90.47';
-import { содержимоеДоверия, buildUserHTML, buildCharacterHTML, buildPerceptionHTML, заметитьПотери, вопросыБеременности, вопросыВРазметке } from './render/character.js?v=23.90.47';
-import { buildCompanionsHTML, hudHasMeaningfulCompanions } from './render/companions.js?v=23.90.47';
-import { применитьРучнойПол, полДляМодели } from './manual-gender.js?v=23.90.47';
-import { полЧеловека, составДляПоказа } from './cast.js?v=23.90.47';
-import { разобратьХод, mergeCarryOver, дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка, дополнитьЦиклСнимка, вернутьЧерты, вернутьЦикл, сдвигиДоверия, ключБлокаСводки, достатьРазборыСводки, запомнитьРазборСводки, разобратьСводкиВПотоке } from './render/carryover.js?v=23.90.47';
-import { адресУбранного, пометитьУбранное, снятьУбранное, пустоПослеПравки, сверитьУбранное, вычеркнутьУбранное, заметкаУбранного, безУбранного } from './cleared-fields.js?v=23.90.47';
-import { можноЗакрепить, найтиЗакреп, закрепить, открепить, применитьЗакреплённое, заметкаЗакреплённого } from './pinned-fields.js?v=23.90.47';
-import { readSummaries, writeSummaries } from './store.js?v=23.90.47';
-import { привязатьИсторию, моментСцены, разобратьСледы, тотЖеВред } from './render/intimacy.js?v=23.90.47';
-import { журналБыта, buildLifeHTML, естьБыт, строкаБыта, темыБыта, пробелыБыта, противоречияБыта } from './render/life.js?v=23.90.47';
-import { спрашивать, открытыеСпоры, задатьОснову } from './disputes.js?v=23.90.47';
-import { открытьСпоры } from './disputes-ui.js?v=23.90.47';
-import { строкаЧасовСцены } from './render/scene-clock.js?v=23.90.47';
-import { buildCombatHTML, hudHasCombat } from './render/combat.js?v=23.90.47';
-import { прогнозыЗаживления } from './render/life-combat.js?v=23.90.47';
-import { состояниеСцены } from './render/character.js?v=23.90.47';
-import { своиСтаты, вкладкаСтата, значениеСтата, блокСтата, вставитьВВкладку } from './custom-stats.js?v=23.90.47';
-import { карточкиГруппы, участникиГруппы } from './group-cards.js?v=23.90.47';
-import { кодПоля } from './field-edit.js?v=23.90.47';
-import { взять as взятьПоПути, положить as положитьПоПути, удалитьПоПути, ключПути, заголовокБлока, подписьКлюча, путьПоТексту, КОРНИ_ВКЛАДОК, соседиБлока, подписьСоседа, переименоватьПереписку, разобратьСообщениеПравки, убранноеИзПереноса, убратьПеренесённое, РАЗДЕЛЫ as РАЗДЕЛЫ_HUD } from './block-edit.js?v=23.90.47';
-import { чатыПоВладельцу, чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, второйПоНастройке, владелецТелефона, имяИгрока } from './phone-owner.js?v=23.90.47';
-import { страницыВидимых } from './render/phone-home-edit.js?v=23.90.47';
-import { запомнитьВыборВозраста, спорВозрастаПерсонажа } from './age-check.js?v=23.90.47';
-import { найтиPhoneST, телефонИгрокаИзPhoneST, отпечатокPhoneST } from './phone-st-link.js?v=23.90.47';
-import { открытьОкноПравки, открытьВыбор, окноПравкиОткрыто } from './block-edit-ui.js?v=23.90.47';
-import { msgKey } from './render/msg-parts.js?v=23.90.47';
-import { разобратьСообщение as разобратьСтрокуЛенты } from './render/msg-feed.js?v=23.90.47';
-import { задатьЕдиницы, htmlВФормате, текстВФормате, датаВХранение, времяВХранение } from './units.js?v=23.90.47';
-import { задатьКонтекстПоследствий, вниманиеПоследствий } from './render/consequences.js?v=23.90.47';
-import { разложитьПари } from './render/bets.js?v=23.90.47';
-import { блокФракций } from './render/factions.js?v=23.90.47';
-import { блокМеста } from './render/place-lore.js?v=23.90.47';
-import { блокиЭпохи, частиЭпохи } from './render/medieval-life.js?v=23.90.47';
-import { buildDiaryHTML, hudHasMeaningfulDiary, buildBodyDiaryHTML, hudHasMeaningfulBodyDiary } from './render/diary.js?v=23.90.47';
-import { buildDreamHTML, hudHasMeaningfulDreams } from './render/dreams.js?v=23.90.47';
-import { buildInterceptsHTML, hudHasMeaningfulIntercepts } from './render/intercepts.js?v=23.90.47';
-import { buildMemoryHTML, вопросыПамяти, блокТемВременем } from './render/memory.js?v=23.90.47';
-import { buildPhoneTabsHTML } from './render/phone.js?v=23.90.47';
-import { праздникиСцены } from './render/holidays.js?v=23.90.47';
-import { отметитьАнализЗППП, отменитьЗаражениеЗППП } from './render/sti.js?v=23.90.47';
-import { решитьСпорВозраста, изменитьСудьбу,откатитьСудьбу, шансБлизости, задатьШансБлизости, отметитьТест, узнатьПол, изменитьПлоды, откатитьПлоды, задатьЧертыРодителей, зарегистрироватьРоды, зарегистрироватьПотерю, отменитьПотерю, сверитьПотери, ВИДЫ_ПОТЕРИ, плодыОт, узнатьУгрозу, судьбаУгрозы, откатитьУгрозу, изменитьОсмотр, роды, поправитьРоды, сверитьСЧатом as сверитьЗачатиеСЧатом } from './render/conception.js?v=23.90.47';
-import { buildBabiesHTML, hudHasBabies, днейИзТекста, разложитьДетей } from './render/babies.js?v=23.90.47';
-import { buildCasketHTML, hudHasCasket, buildOverheardHTML, hudHasMeaningfulOverheard } from './render/medieval.js?v=23.90.47';
-import { hudHasRelations, setRelGraphExpandedState } from './render/relations-graph.js?v=23.90.47';
-import { ответитьПроДядю } from './render/family-asks.js?v=23.90.47';
-import { собратьРисунок } from './render/lazy-svg.js?v=23.90.47';
-import { buildLightningSvg, buildSeasonSceneHtml, огниСезона, облакаНеба } from './render/scene.js?v=23.90.47';
-import { обликСцены, огниОблика, классыОблика, сценаСтарины } from './render/scene-era.js?v=23.90.47';
-import { чипЛуны, теньЛуны, титрыСцены, карточкаПоворота } from './render/extras.js?v=23.90.47';
-import { подключитьПраздники, плашкаПодготовки } from './render/holiday-lore.js?v=23.90.47';
-import { полосаМузыки, подключитьМузыку } from './render/music.js?v=23.90.47';
-import { включитьПереводчик, английский, т, тМодели } from './i18n.js?v=23.90.47';
-import { обновитьЗначки } from './render/phone-icons.js?v=23.90.47';
-import { проверитьЧтоНового } from './whats-new.js?v=23.90.47';
-import { применитьЧастиКартинок } from './scene-pieces.js?v=23.90.47';
-import { подтянутьЛор, записиЛора, лорЗагружен } from './render/canon.js?v=23.90.47';
-import { откатПослеУдаления, заметкиХода, заметкаЖивыхДеталей, лорДляДеталей, цельХода, подсказки, добавитьПодсказку, убратьПодсказку, убратьШрам, простьШрам, правитьШрам, шрамПоId, заживлениеВкл, разобратьЗаживление, убратьИзБыта, вернутьВБыт, ответитьНаПриглашение, сверитьПриглашения, приглашенияБезОтвета, собратьВес } from './turn-notes.js?v=23.90.47';
-import { стеретьИзЧата, вариантыПункта, журналУдалений, вернутьУдаление, запомнитьМетку, чужаяМетка, принятьМетку, отметитьИзменение } from './hud-erase.js?v=23.90.47';
-import { включитьЭпоху, преобразитьЭпохой } from './render/era-medieval.js?v=23.90.47';
-import { buildWorldHTML, hudHasMeaningfulWorld } from './render/world.js?v=23.90.47';
-import { applyThemeClass } from './themes.js?v=23.90.47';
-import { следитьЗаТаверной, сброситьСлежку, последняяТемаТаверны, перенестиЗамер, кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.47';
-import { упорядочитьВкладки } from './tabs-order.js?v=23.90.47';
-import { подключитьСтили } from './css-loader.js?v=23.90.47';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.47';
-import { namesLikelySame } from './names.js?v=23.90.47';
-import { заменитьВТексте } from './dom-patch.js?v=23.90.47';
-import { ярлыкСЗначком, подключитьЗначки } from './render/hud-icons.js?v=23.90.47';
-import { меткаШапки } from './render/topbar-icons.js?v=23.90.47';
-import { оформитьСводки } from './render/summary-card.js?v=23.90.47';
-import { выборСводки, сводкаВыключена, естьДополнительное, дополнительныеЧасти, кускиМеста, местоВлезает, погодаКоротко, одеждаКоротко, событияХода, похоже, одеждаИзменения } from './summary-fields.js?v=23.90.47';
-import { вычислитьСвет, переменныеСвета } from './render/light.js?v=23.90.47';
-import { текстНаКарточке, фоныКарточки, подложкаЧата, яркость } from './contrast.js?v=23.90.47';
-import { бюджетИнструкции, подписьБюджета, медианаОтвета, медианаСырого, запомнитьСырой, оценкаТокенов, точноТокенов, разметкаБюджета, коротко } from './token-budget.js?v=23.90.47';
-import { наблюденияПолей, учестьОтвет, профильМодели, строкаУсиления, слабыеПоля } from './adapt-prompt.js?v=23.90.47';
-import { правитьСнимок, снятьПравку } from './snapshot-edits.js?v=23.90.47';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.47';
-import { обновитьСеткиСекретов } from './render/secrets-grid.js?v=23.90.47';
-import { уверены } from './confirm-erase.js?v=23.90.47';
-import { TAB_HELP, findTermHelp, buildHintHTML, attachHelpMarks, removeHelpMarks, centerFieldIcons } from './help.js?v=23.90.47';
-import { getChatMessages, parseSceneDate } from './history-analyzer.js?v=23.90.47';
-import { сводкиВместоМеток, МЕТКА_HUD, подключитьMemoryBooks } from './memorybooks-link.js?v=23.90.47';
-import { телоБезHUD, extractHudBlock, hudOpenRe, hudCloseRe, последнийHudБлок, меткаСДанными, естьHudБлок, hudБлоки, маскаРассуждений, ТЕГИ_РАССУЖДЕНИЙ, заменитьHudБлоки, похожНаДанные, естьЗаглушкаHUD, заглушкиВСводки, заглушкиHUD, блокКакБыл } from './hud-block.js?v=23.90.47';
-import { подключитьРазгрузку, развернутьHUD } from './offload.js?v=23.90.47';
-import { развернутьКраткое, блокHUD as блокРазвёрнутогоHUD, МИР_ДНЯ, ПАМЯТЬ_ОБНОВЛЕНИЯМИ, NC, ОСТАЛАСЬ_ЧАСТЬ_NC } from './hud-expand.js?v=23.90.47';
-import { полеВкл } from './deep-fields.js?v=23.90.47';
-import { пометитьПамятьСнимка, откатПервыхДат } from './memory-age.js?v=23.90.47';
-import { разрезатьИнструкцию } from './prompt-cache.js?v=23.90.47';
-import { обновитьВидыТелефонов } from './render/phone-settings.js?v=23.90.47';
-import { снятьПрикрытие } from './raw-guard.js?v=23.90.47';
-import { заметкаРуки } from './phone-hand.js?v=23.90.47';
-import { заметкаЗнакомых, именаКонтактов } from './phone-known.js?v=23.90.47';
-import { закрытаяСцена, ручнаяСцена, закрытьСцену, открытьСцену, кругПоУмолчанию, кандидатыКруга } from './scene-focus.js?v=23.90.47';
-import { собратьСнимок, снимокПоверхОбрывка as снимокИзПолного, строкаСнимка, решитьNSFW, решитьБой, опасностьВТекстах, последниеТекстыЧата, легендаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.90.47';
-import { создатьПроверкуПолноты, чегоНеХватает } from './hud-check.js?v=23.90.47';
-import { слушатьПоток, спастиИзПотока, изПотока } from './stream-rescue.js?v=23.90.47';
-import { обновитьПалитруГрупп, следитьЗаТемой } from './palette.js?v=23.90.47';
-import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.47';
-import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.90.47';
-import { включитьЗащитуПеревода, включитьПереводКарточек, починитьПереведённое, подсказатьСообщение, подружитьСExtBlocks } from './translate-guard.js?v=23.90.47';
-import { первыйЗапуск } from './settings-easy.js?v=23.90.47';
+import { hexToRgba, settings, defaultSettings, лёгкийВид, настройка, КЛЮЧИ_АВТО, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, сценаВМесте } from './settings.js?v=23.90.48';
+import { бросить, открыть, перевернуть, отменить, рядомДля, переключитьРядом, обновитьБросок, заметкиКубика } from './render/notice-dice.js?v=23.90.48';
+import { применитьСтупени, плашкаСтупени, вопросыДоверия, разрешитьСтупень, переключитьЗамок, заметкиСтупеней, сменитьТемп, забытьШагиПрошлого, отметитьПравкуДоверия, экранноеДоверие } from './render/trust-stages.js?v=23.90.48';
+import { времяХода, подписьПрошлого, отметитьХод, прошлоеЛи, сброситьКартуВремени } from './story-time.js?v=23.90.48';
+import { подЗамками, замокСтроки, переключитьЗамокФракции, замкиПоПравке, заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.48';
+import { старина, основаЭпохи, фэнтези, явнаяМагия, отметитьЭпоху, естьТелефоны, письмаВСовременности, технологии, присутствиеМагии, видМагииВМире, обликВида } from './era.js?v=23.90.48';
+import { взятьОтменуЗапроса, соединитьСигналы, escapeHtml, getSafeUserName, hudHasMeaningfulValue, имяДляВкладки, имяБезПриставки, убратьПриставкуКарточки, замер, mapKey } from './utils.js?v=23.90.48';
+import { parseHUDComplex, scoreHudJsonCandidate } from './hud-parser.js?v=23.90.48';
+import { строкаСообщения } from './codes.js?v=23.90.48';
+import { normalizeJSONData, имяВТелефоне } from './schema.js?v=23.90.48';
+import { перепискаСвайпа, заметкаДляОтвета, ключЧерновика, запомнитьЧерновик } from './user-chat.js?v=23.90.48';
+import { создатьБилеты } from './gen-ticket.js?v=23.90.48';
+import { КЛЮЧ_ПРАВИЛА_ЗНАНИЯ, антивсезнание, правилоЗнания, знающиеСекрет } from './reply-knowledge.js?v=23.90.48';
+import { подключитьЛетопись, летописьЕсли, летописьЧата, срезатьХвостЛетописи, удалённыеЧата, меткаУдалённых } from './chronicle-store.js?v=23.90.48';
+import { подключитьСдвиг, забратьСдвиги } from './chat-shift.js?v=23.90.48';
+import { датаИзТегов, ключСообщения as ключХодаЛетописи } from './chronicle.js?v=23.90.48';
+import { initGlobalEvents, initObserver, initTavernOSEvents, refreshReactions, облегчитьКарточку, вернутьКарточку, вернутьРаскрытыеСписки, плавноПоказать } from './events.js?v=23.90.48';
+import { запомнитьВидЧата, видЧатаПриСмене, подключитьВидЧатов, обработатьНажатие as нажатиеВидаЧатов, обновитьПанель as обновитьВидыЧатов, КЛЮЧИ_ВИДА_ЧАТА, видБезПравки } from './chat-looks.js?v=23.90.48';
+import { приЗагрузке, запомнитьВсе as запомнитьКлючи, отметитьИзменения, отпечаток, запланировать as синхронизироватьПозже, синхронизировать, подключитьСинхронизацию } from './settings-sync.js?v=23.90.48';
+import { содержимоеДоверия, buildUserHTML, buildCharacterHTML, buildPerceptionHTML, заметитьПотери, вопросыБеременности, вопросыВРазметке } from './render/character.js?v=23.90.48';
+import { buildCompanionsHTML, hudHasMeaningfulCompanions } from './render/companions.js?v=23.90.48';
+import { применитьРучнойПол, полДляМодели } from './manual-gender.js?v=23.90.48';
+import { полЧеловека, составДляПоказа } from './cast.js?v=23.90.48';
+import { разобратьХод, mergeCarryOver, дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка, дополнитьЦиклСнимка, вернутьЧерты, вернутьЦикл, сдвигиДоверия, ключБлокаСводки, достатьРазборыСводки, запомнитьРазборСводки, разобратьСводкиВПотоке } from './render/carryover.js?v=23.90.48';
+import { адресУбранного, пометитьУбранное, снятьУбранное, пустоПослеПравки, сверитьУбранное, вычеркнутьУбранное, заметкаУбранного, безУбранного } from './cleared-fields.js?v=23.90.48';
+import { можноЗакрепить, найтиЗакреп, закрепить, открепить, применитьЗакреплённое, заметкаЗакреплённого } from './pinned-fields.js?v=23.90.48';
+import { readSummaries, writeSummaries } from './store.js?v=23.90.48';
+import { привязатьИсторию, моментСцены, разобратьСледы, тотЖеВред } from './render/intimacy.js?v=23.90.48';
+import { журналБыта, buildLifeHTML, естьБыт, строкаБыта, темыБыта, пробелыБыта, противоречияБыта } from './render/life.js?v=23.90.48';
+import { спрашивать, открытыеСпоры, задатьОснову } from './disputes.js?v=23.90.48';
+import { открытьСпоры } from './disputes-ui.js?v=23.90.48';
+import { строкаЧасовСцены } from './render/scene-clock.js?v=23.90.48';
+import { buildCombatHTML, hudHasCombat } from './render/combat.js?v=23.90.48';
+import { прогнозыЗаживления } from './render/life-combat.js?v=23.90.48';
+import { состояниеСцены } from './render/character.js?v=23.90.48';
+import { своиСтаты, вкладкаСтата, значениеСтата, блокСтата, вставитьВВкладку } from './custom-stats.js?v=23.90.48';
+import { карточкиГруппы, участникиГруппы } from './group-cards.js?v=23.90.48';
+import { кодПоля } from './field-edit.js?v=23.90.48';
+import { взять as взятьПоПути, положить as положитьПоПути, удалитьПоПути, ключПути, заголовокБлока, подписьКлюча, путьПоТексту, КОРНИ_ВКЛАДОК, соседиБлока, подписьСоседа, переименоватьПереписку, разобратьСообщениеПравки, убранноеИзПереноса, убратьПеренесённое, РАЗДЕЛЫ as РАЗДЕЛЫ_HUD } from './block-edit.js?v=23.90.48';
+import { чатыПоВладельцу, чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, второйПоНастройке, владелецТелефона, имяИгрока } from './phone-owner.js?v=23.90.48';
+import { страницыВидимых } from './render/phone-home-edit.js?v=23.90.48';
+import { запомнитьВыборВозраста, спорВозрастаПерсонажа } from './age-check.js?v=23.90.48';
+import { найтиPhoneST, телефонИгрокаИзPhoneST, отпечатокPhoneST } from './phone-st-link.js?v=23.90.48';
+import { открытьОкноПравки, открытьВыбор, окноПравкиОткрыто } from './block-edit-ui.js?v=23.90.48';
+import { msgKey } from './render/msg-parts.js?v=23.90.48';
+import { разобратьСообщение as разобратьСтрокуЛенты } from './render/msg-feed.js?v=23.90.48';
+import { задатьЕдиницы, htmlВФормате, текстВФормате, датаВХранение, времяВХранение } from './units.js?v=23.90.48';
+import { задатьКонтекстПоследствий, вниманиеПоследствий } from './render/consequences.js?v=23.90.48';
+import { разложитьПари } from './render/bets.js?v=23.90.48';
+import { блокФракций } from './render/factions.js?v=23.90.48';
+import { блокМеста } from './render/place-lore.js?v=23.90.48';
+import { блокиЭпохи, частиЭпохи } from './render/medieval-life.js?v=23.90.48';
+import { buildDiaryHTML, hudHasMeaningfulDiary, buildBodyDiaryHTML, hudHasMeaningfulBodyDiary } from './render/diary.js?v=23.90.48';
+import { buildDreamHTML, hudHasMeaningfulDreams } from './render/dreams.js?v=23.90.48';
+import { buildInterceptsHTML, hudHasMeaningfulIntercepts } from './render/intercepts.js?v=23.90.48';
+import { buildMemoryHTML, вопросыПамяти, блокТемВременем } from './render/memory.js?v=23.90.48';
+import { buildPhoneTabsHTML } from './render/phone.js?v=23.90.48';
+import { праздникиСцены } from './render/holidays.js?v=23.90.48';
+import { отметитьАнализЗППП, отменитьЗаражениеЗППП } from './render/sti.js?v=23.90.48';
+import { решитьСпорВозраста, изменитьСудьбу,откатитьСудьбу, шансБлизости, задатьШансБлизости, отметитьТест, узнатьПол, изменитьПлоды, откатитьПлоды, задатьЧертыРодителей, зарегистрироватьРоды, зарегистрироватьПотерю, отменитьПотерю, сверитьПотери, ВИДЫ_ПОТЕРИ, плодыОт, узнатьУгрозу, судьбаУгрозы, откатитьУгрозу, изменитьОсмотр, роды, поправитьРоды, сверитьСЧатом as сверитьЗачатиеСЧатом } from './render/conception.js?v=23.90.48';
+import { buildBabiesHTML, hudHasBabies, днейИзТекста, разложитьДетей } from './render/babies.js?v=23.90.48';
+import { buildCasketHTML, hudHasCasket, buildOverheardHTML, hudHasMeaningfulOverheard } from './render/medieval.js?v=23.90.48';
+import { hudHasRelations, setRelGraphExpandedState } from './render/relations-graph.js?v=23.90.48';
+import { ответитьПроДядю } from './render/family-asks.js?v=23.90.48';
+import { собратьРисунок } from './render/lazy-svg.js?v=23.90.48';
+import { buildLightningSvg, buildSeasonSceneHtml, огниСезона, облакаНеба } from './render/scene.js?v=23.90.48';
+import { обликСцены, огниОблика, классыОблика, сценаСтарины } from './render/scene-era.js?v=23.90.48';
+import { чипЛуны, теньЛуны, титрыСцены, карточкаПоворота } from './render/extras.js?v=23.90.48';
+import { подключитьПраздники, плашкаПодготовки } from './render/holiday-lore.js?v=23.90.48';
+import { подключитьБеременностьПлюс } from './pregnancy-ui.js?v=23.90.48';
+import { полосаМузыки, подключитьМузыку } from './render/music.js?v=23.90.48';
+import { включитьПереводчик, английский, т, тМодели } from './i18n.js?v=23.90.48';
+import { обновитьЗначки } from './render/phone-icons.js?v=23.90.48';
+import { проверитьЧтоНового } from './whats-new.js?v=23.90.48';
+import { применитьЧастиКартинок } from './scene-pieces.js?v=23.90.48';
+import { подтянутьЛор, записиЛора, лорЗагружен } from './render/canon.js?v=23.90.48';
+import { откатПослеУдаления, заметкиХода, заметкаЖивыхДеталей, лорДляДеталей, цельХода, подсказки, добавитьПодсказку, убратьПодсказку, убратьШрам, простьШрам, правитьШрам, шрамПоId, заживлениеВкл, разобратьЗаживление, убратьИзБыта, вернутьВБыт, ответитьНаПриглашение, сверитьПриглашения, приглашенияБезОтвета, собратьВес } from './turn-notes.js?v=23.90.48';
+import { стеретьИзЧата, вариантыПункта, журналУдалений, вернутьУдаление, запомнитьМетку, чужаяМетка, принятьМетку, отметитьИзменение } from './hud-erase.js?v=23.90.48';
+import { включитьЭпоху, преобразитьЭпохой } from './render/era-medieval.js?v=23.90.48';
+import { buildWorldHTML, hudHasMeaningfulWorld } from './render/world.js?v=23.90.48';
+import { applyThemeClass } from './themes.js?v=23.90.48';
+import { следитьЗаТаверной, сброситьСлежку, последняяТемаТаверны, перенестиЗамер, кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.48';
+import { упорядочитьВкладки } from './tabs-order.js?v=23.90.48';
+import { подключитьСтили } from './css-loader.js?v=23.90.48';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.48';
+import { namesLikelySame } from './names.js?v=23.90.48';
+import { заменитьВТексте } from './dom-patch.js?v=23.90.48';
+import { ярлыкСЗначком, подключитьЗначки } from './render/hud-icons.js?v=23.90.48';
+import { меткаШапки } from './render/topbar-icons.js?v=23.90.48';
+import { оформитьСводки } from './render/summary-card.js?v=23.90.48';
+import { выборСводки, сводкаВыключена, естьДополнительное, дополнительныеЧасти, кускиМеста, местоВлезает, погодаКоротко, одеждаКоротко, событияХода, похоже, одеждаИзменения } from './summary-fields.js?v=23.90.48';
+import { вычислитьСвет, переменныеСвета } from './render/light.js?v=23.90.48';
+import { текстНаКарточке, фоныКарточки, подложкаЧата, яркость } from './contrast.js?v=23.90.48';
+import { бюджетИнструкции, подписьБюджета, медианаОтвета, медианаСырого, запомнитьСырой, оценкаТокенов, точноТокенов, разметкаБюджета, коротко } from './token-budget.js?v=23.90.48';
+import { наблюденияПолей, учестьОтвет, профильМодели, строкаУсиления, слабыеПоля } from './adapt-prompt.js?v=23.90.48';
+import { правитьСнимок, снятьПравку } from './snapshot-edits.js?v=23.90.48';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.48';
+import { обновитьСеткиСекретов } from './render/secrets-grid.js?v=23.90.48';
+import { уверены } from './confirm-erase.js?v=23.90.48';
+import { TAB_HELP, findTermHelp, buildHintHTML, attachHelpMarks, removeHelpMarks, centerFieldIcons } from './help.js?v=23.90.48';
+import { getChatMessages, parseSceneDate } from './history-analyzer.js?v=23.90.48';
+import { сводкиВместоМеток, МЕТКА_HUD, подключитьMemoryBooks } from './memorybooks-link.js?v=23.90.48';
+import { телоБезHUD, extractHudBlock, hudOpenRe, hudCloseRe, последнийHudБлок, меткаСДанными, естьHudБлок, hudБлоки, маскаРассуждений, ТЕГИ_РАССУЖДЕНИЙ, заменитьHudБлоки, похожНаДанные, естьЗаглушкаHUD, заглушкиВСводки, заглушкиHUD, блокКакБыл } from './hud-block.js?v=23.90.48';
+import { подключитьРазгрузку, развернутьHUD } from './offload.js?v=23.90.48';
+import { развернутьКраткое, блокHUD as блокРазвёрнутогоHUD, МИР_ДНЯ, ПАМЯТЬ_ОБНОВЛЕНИЯМИ, NC, ОСТАЛАСЬ_ЧАСТЬ_NC } from './hud-expand.js?v=23.90.48';
+import { полеВкл, перенестиПриметыБеременности } from './deep-fields.js?v=23.90.48';
+import { пометитьПамятьСнимка, откатПервыхДат } from './memory-age.js?v=23.90.48';
+import { разрезатьИнструкцию } from './prompt-cache.js?v=23.90.48';
+import { обновитьВидыТелефонов } from './render/phone-settings.js?v=23.90.48';
+import { снятьПрикрытие } from './raw-guard.js?v=23.90.48';
+import { заметкаРуки } from './phone-hand.js?v=23.90.48';
+import { заметкаЗнакомых, именаКонтактов } from './phone-known.js?v=23.90.48';
+import { закрытаяСцена, ручнаяСцена, закрытьСцену, открытьСцену, кругПоУмолчанию, кандидатыКруга } from './scene-focus.js?v=23.90.48';
+import { собратьСнимок, снимокПоверхОбрывка as снимокИзПолного, строкаСнимка, решитьNSFW, решитьБой, опасностьВТекстах, последниеТекстыЧата, легендаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.90.48';
+import { создатьПроверкуПолноты, чегоНеХватает } from './hud-check.js?v=23.90.48';
+import { слушатьПоток, спастиИзПотока, изПотока } from './stream-rescue.js?v=23.90.48';
+import { обновитьПалитруГрупп, следитьЗаТемой } from './palette.js?v=23.90.48';
+import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.48';
+import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.90.48';
+import { включитьЗащитуПеревода, включитьПереводКарточек, починитьПереведённое, подсказатьСообщение, подружитьСExtBlocks } from './translate-guard.js?v=23.90.48';
+import { первыйЗапуск } from './settings-easy.js?v=23.90.48';
 
 // Поколение отрисовки для «живой карточки» (см. processMessage): растёт при
 // смене настроек и явной перерисовке. На уровне модуля — чтобы сохранение
@@ -199,6 +201,29 @@ let последняяСборкаHUD = 0;
       билетыГенерации.подключено();
     }
   } catch (e) { console.warn('[TavernOS HUD] билеты генерации', e); }
+  // Перегенерация ('regenerate'): Таверна удаляет переписываемый ответ уже
+  // после GENERATION_STARTED, но до сборки запроса. Пока он в чате — цель
+  // хода он, как у свайпа; удалён — новый ответ встанет в конец, как обычный.
+  // Иначе на чате, где два ответа подряд, отрезался бы и настоящий, прежний.
+  let ответПерегенерации = null;
+  try {
+    const ctx = window.SillyTavern?.getContext?.();
+    const es = ctx?.eventSource, et = ctx?.event_types || ctx?.eventTypes;
+    if (es && et?.GENERATION_STARTED) es.on(et.GENERATION_STARTED, (тип) => {
+      const чат = window.SillyTavern?.getContext?.()?.chat;
+      const последнее = Array.isArray(чат) && чат.length ? чат[чат.length - 1] : null;
+      ответПерегенерации = тип === 'regenerate' && последнее && !последнее.is_user ? последнее : null;
+    });
+  } catch (_) { /* без него — как свайп */ }
+  /** Тип генерации для цельХода: regenerate — как swipe, пока ответ ещё в чате. */
+  function типЦели(тип) {
+    if (тип !== 'regenerate') return тип || 'normal';
+    if (!ответПерегенерации) return 'swipe';
+    const чат = window.SillyTavern?.getContext?.()?.chat;
+    return Array.isArray(чат) && чат[чат.length - 1] === ответПерегенерации ? 'swipe' : 'normal';
+  }
+  /** Чат без ответа, который сейчас переписывают (свайп, перегенерация). */
+  const чатБезЦели = (чат, тип) => (типЦели(тип) === 'swipe' ? чат.slice(0, цельХода(чат, 'swipe')) : чат);
   window.tavernOSGenerateInterceptor = async function(chat, contextSize, abort, type) {
     lastGenType = type;
     билетыГенерации.перехватчик(type);
@@ -322,7 +347,7 @@ let последняяСборкаHUD = 0;
   // нужна она только к генерации. Грузится заранее, когда страница затихнет, и
   // в любом случае до первой отправки (обёртка fetch ждёт её).
   let загрузитьПромптОбещание = null;
-  const загрузитьПромпт = () => (загрузитьПромптОбещание ||= import('./prompt.js?v=23.90.47').then(м => { м.подключить(связьПромпта); return м; }));
+  const загрузитьПромпт = () => (загрузитьПромптОбещание ||= import('./prompt.js?v=23.90.48').then(м => { м.подключить(связьПромпта); return м; }));
   const связьПромпта = {
     get последнийСнимокОбъект() { return последнийСнимокОбъект; },
     get последнийHUDКакЕсть() { return последнийHUDКакЕсть; },
@@ -331,9 +356,11 @@ let последняяСборкаHUD = 0;
   };
   // Где искать малыша, о котором HUD ещё не знает (kids-watch.js): карточка,
   // персона, первое сообщение — и последние сообщения без HUD.
-  function текстыДляДетской() {
+  // тип — генерации: на свайпе переписываемый ответ не в счёт.
+  function текстыДляДетской(тип = 'normal') {
     const ctx = getStContextSafe();
-    const чат = Array.isArray(ctx?.chat) ? ctx.chat : [];
+    const весь = Array.isArray(ctx?.chat) ? ctx.chat : [];
+    const чат = чатБезЦели(весь, тип);
     const чистый = (m) => заменитьHudБлоки(текстСообщенияЧата(m), ' ').replace(/<(plan|think|thinking|reasoning|analysis)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
     const живые = чат.filter(m => m && !m.is_system);
     return {
@@ -746,7 +773,7 @@ let последняяСборкаHUD = 0;
       const ctx = window.SillyTavern?.getContext?.();
       const чат = Array.isArray(ctx?.chat) ? ctx.chat : [];
       let конец = чат.length;
-      if (['swipe', 'regenerate'].includes(lastGenType) && конец && !чат[конец - 1]?.is_user) конец--;
+      if (типЦели(lastGenType) === 'swipe' && конец && !чат[конец - 1]?.is_user) конец--;
       for (let j = конец - 1; j >= 0; j--) {
         const m = чат[j];
         if (!m || m.is_user || m.is_system) continue;
@@ -771,7 +798,7 @@ let последняяСборкаHUD = 0;
     try {
       const ctx = window.SillyTavern?.getContext?.();
       const чат = Array.isArray(ctx?.chat) ? ctx.chat : [];
-      const цель = цельХода(чат, тип === 'regenerate' ? 'swipe' : тип);
+      const цель = цельХода(чат, типЦели(тип));
       for (let j = чат.length - 1; j >= 0; j--) {
         const m = чат[j];
         if (!m || m.is_user || m.is_system || j === цель) continue;
@@ -1015,11 +1042,12 @@ let последняяСборкаHUD = 0;
      посчитал, а модель сама не выведет («не ели 7 ч», «ужин 19:00 пропущен»).
      Журнал в запрос не идёт никогда. Куда — по settings.lifeToModel. */
 
-  function итогБытаДляМодели() {
+  // чатДоЦели — на свайпе чат без переписываемого ответа (его быт не в счёт).
+  function итогБытаДляМодели(чатДоЦели = null) {
     if (settings.enableLife === false || !settings.lifeToModel || settings.lifeToModel === 'off') return '';
     try {
       const ctx = window.SillyTavern?.getContext?.();
-      const чат = Array.isArray(ctx?.chat) ? ctx.chat : [];
+      const чат = Array.isArray(чатДоЦели) ? чатДоЦели : Array.isArray(ctx?.chat) ? ctx.chat : [];
       // «По ключам» — только темы последних сообщений; не о чем — и строки нет.
       const темы = settings.lifeToModel === 'keys' ? темыБыта(последниеТекстыЧата(чат)) : null;
       const строки = [темы && !темы.length ? '' : строкаБыта(журналБыта(чат, чат.length), темы)];
@@ -1060,7 +1088,7 @@ let последняяСборкаHUD = 0;
     } catch (e) { console.warn('[TavernOS HUD] Макрос hudLast: старый движок', e); }
     // {{hudByt}} — итог быта и часов сцены, если в настройке выбран макрос.
     const описаниеБыта = 'TavernOS HUD: household summary the HUD computed (hours since food, sleep debt, laundry, money, missed plans), one or two lines; empty unless «Быт → модели: макрос» is chosen';
-    const значениеБыта = () => settings.lifeToModel === 'macro' ? итогБытаДляМодели() : '';
+    const значениеБыта = () => { if (settings.lifeToModel !== 'macro') return ''; const чат = getStContextSafe()?.chat; return итогБытаДляМодели(Array.isArray(чат) ? чатБезЦели(чат, lastGenType) : null); };
     try { if (ctx.macros?.register && !ctx.macros.registry?.hasMacro?.('hudByt')) ctx.macros.register('hudByt', { category: ctx.macros.category?.CHAT, description: описаниеБыта, handler: значениеБыта }); } catch (_) {}
     try { if (typeof ctx.registerMacro === 'function' && !ctx.powerUserSettings?.experimental_macro_engine) ctx.registerMacro('hudByt', значениеБыта, описаниеБыта); } catch (_) {}
   }
@@ -1158,14 +1186,14 @@ let последняяСборкаHUD = 0;
       const чат = ctx.chat || [];
       if (полДляМодели()) факты.push(полДляМодели());
       if (отдельно && settings.noticeDice !== false) факты.push('Leave who noticed concealed pain, lies or stress unresolved until a player-rolled Hidden check names the witnesses.');
-      факты.push(...заметкиКубика(чат, цельХода(чат, тип === 'regenerate' ? 'swipe' : тип)));
+      факты.push(...заметкиКубика(чат, цельХода(чат, типЦели(тип))));
       if (settings.trustLocks !== false && ctx.chatMetadata?.tavernosHudTrust?.пары?.length) факты.push(...заметкиСтупеней(последнийСнимокОбъект(тип)));
       if (естьЗамкиФракций()) факты.push(...заметкиЗамковФракций(последнийСнимокОбъект(тип)));
       // Живые детали: в этих режимах заметка хода модели не уходит, а приметы
       // показывает рассказчик (turn-notes.js → заметкаЖивыхДеталей).
       await ждатьЛорДляДеталей();
       try {
-        const типХода = тип === 'regenerate' ? 'swipe' : (тип || 'normal');
+        const типХода = типЦели(тип);
         const снимок = последнийСнимокОбъект(тип);
         const тексты = последниеТекстыЧата(чат, цельХода(чат, типХода));
         // Закрытая сцена — без записи состояния: его ведёт основной путь.
@@ -1462,26 +1490,31 @@ let последняяСборкаHUD = 0;
           // начинается по словам последних сообщений чата. Тексты — из самого
           // чата, а не из запроса: там же лежат вставки пресета.
           if (инжект) {
-          объектСнимка = снимокПоверхОбрывка(объектСнимка);
           let чатДляРешения = [];
           try { const ctx = window.SillyTavern?.getContext?.(); чатДляРешения = Array.isArray(ctx?.chat) ? ctx.chat : []; } catch (_) { чатДляРешения = []; }
-          const nsfw = решитьNSFW(объектСнимка, последниеТекстыЧата(чатДляРешения));
+          // Свайп: в чате Таверны ещё лежит отвергнутый вариант ответа (его текст и
+          // HUD). Решения о близости и бое, воспоминания, карточки, цикл и снимок
+          // поверх обрывка — по чату до цели хода, без него. Заметкам ниже нужен
+          // весь чат: цель они находят сами.
+          const чатДоЦели = чатБезЦели(чатДляРешения, effectiveGenType);
+          try { объектСнимка = снимокИзПолного(объектСнимка, чатДоЦели, текстСообщенияЧата); } catch (_) { /* как есть */ }
+          const nsfw = решитьNSFW(объектСнимка, последниеТекстыЧата(чатДоЦели));
           // Общие воспоминания — накопленным списком (render/carryover.js).
-          if (объектСнимка) дополнитьВоспоминанияСнимка(объектСнимка, чатДляРешения);
+          if (объектСнимка) дополнитьВоспоминанияСнимка(объектСнимка, чатДоЦели);
           // Вернувшиеся в сцену — с прежней карточкой: в прошлом HUD они были
           // коротко (вне сцены), а внешность и вещи модели нужны снова.
           // Кто был коротким — до того, как карточка вернётся: вернувшимся в
           // сцену модель получит мягкое напоминание писать их целиком.
           const короткие = объектСнимка ? короткиеВСнимке(объектСнимка) : [];
-          if (объектСнимка) дополнитьКарточкиСнимка(объектСнимка, чатДляРешения);
+          if (объектСнимка) дополнитьКарточкиСнимка(объектСнимка, чатДоЦели);
           // Цикл, который модель уронила в прошлом ходу, — прежним, с досчитанным днём.
-          if (объектСнимка) дополнитьЦиклСнимка(объектСнимка, чатДляРешения);
-          let снимок = объектСнимка ? строкаСнимка(объектСнимка, nsfw, { пометить: (к) => пометитьПамятьСнимка(к, чатДляРешения), тексты: последниеТекстыЧата(чатДляРешения), главный: (window.SillyTavern?.getContext?.() || {}).name2, короткие }) : '';
+          if (объектСнимка) дополнитьЦиклСнимка(объектСнимка, чатДоЦели);
+          let снимок = объектСнимка ? строкаСнимка(объектСнимка, nsfw, { пометить: (к) => пометитьПамятьСнимка(к, чатДоЦели), тексты: последниеТекстыЧата(чатДоЦели), главный: (window.SillyTavern?.getContext?.() || {}).name2, короткие }) : '';
           // Итог быта — строкой после снимка, если так выбрано в настройках.
-          if (снимок && (settings.lifeToModel === 'snapshot' || settings.lifeToModel === 'keys')) { const быт = итогБытаДляМодели(); if (быт) снимок += '\n' + быт; }
+          if (снимок && (settings.lifeToModel === 'snapshot' || settings.lifeToModel === 'keys')) { const быт = итогБытаДляМодели(чатДоЦели); if (быт) снимок += '\n' + быт; }
           const { buildDynamicPrompt } = await загрузитьПромпт();
           // Бой — только когда он нужен (hud-snapshot.js, решитьБой).
-          const бой = решитьБой(объектСнимка, последниеТекстыЧата(чатДляРешения));
+          const бой = решитьБой(объектСнимка, последниеТекстыЧата(чатДоЦели));
           // Бюджет: что прислала Таверна сама (пресет, карточка, лорбук, история;
           // старые HUD уже свёрнуты в сводки) — до нашей инструкции.
           try {
@@ -1509,7 +1542,7 @@ let последняяСборкаHUD = 0;
           { const заметка = заметкаПереписки(чатДляРешения, effectiveGenType || 'normal'); if (заметка) dynamicPrompt += '\n\n' + заметка; }
           // Убранное игроком карандашом в прошлом ходу (cleared-fields.js): не
           // возвращать старое, записать заново, только если оно сейчас есть.
-          if (!['impersonate', 'quiet'].includes(effectiveGenType)) { const заметка = заметкаУбранного(чатДляРешения, цельХода(чатДляРешения, effectiveGenType === 'regenerate' ? 'swipe' : (effectiveGenType || 'normal')),window.SillyTavern?.getContext?.()?.name1 || ''); if (заметка) dynamicPrompt += '\n\n' + заметка; }
+          if (!['impersonate', 'quiet'].includes(effectiveGenType)) { const заметка = заметкаУбранного(чатДляРешения, цельХода(чатДляРешения, типЦели(effectiveGenType)),window.SillyTavern?.getContext?.()?.name1 || ''); if (заметка) dynamicPrompt += '\n\n' + заметка; }
           // 📌 Закреплённое игроком (pinned-fields.js): модели — «nc», HUD держит сам.
           if (!['impersonate', 'quiet'].includes(effectiveGenType)) { const заметка = заметкаЗакреплённого(window.SillyTavern?.getContext?.()?.chatMetadata, window.SillyTavern?.getContext?.()?.name1 || ''); if (заметка) dynamicPrompt += '\n\n' + заметка; }
           // Заметки этого ответа: разовые подсказки, шрамы, детали, вес, даты.
@@ -1520,7 +1553,7 @@ let последняяСборкаHUD = 0;
           await ждатьЛорДляДеталей();
           // Знакомые из лорбуков без контакта в телефоне (phone-known.js) — после
           // загрузки лорбуков: в первый ход после открытия чата их ещё нет.
-          if (!['impersonate', 'quiet'].includes(effectiveGenType)) { const заметка = заметкаКонтактов(чатДляРешения, effectiveGenType === 'regenerate' ? 'swipe' : (effectiveGenType || 'normal')); if (заметка) dynamicPrompt += '\n\n' + заметка; }
+          if (!['impersonate', 'quiet'].includes(effectiveGenType)) { const заметка = заметкаКонтактов(чатДляРешения, типЦели(effectiveGenType)); if (заметка) dynamicPrompt += '\n\n' + заметка; }
           let снимокЗаметок = объектСнимка;
           if (!снимокЗаметок) {
             const тип = effectiveGenType || 'normal';
@@ -1658,14 +1691,17 @@ let последняяСборкаHUD = 0;
    const чат = getChatMessages();
    const ключ = чат[0] || null;
    const летопись = летописьЕсли();
-   if (первыйДеньЧата.ключ !== ключ || первыйДеньЧата.летопись !== летопись || (первыйДеньЧата.ms == null && первыйДеньЧата.длина !== чат.length)) {
+   // Удалённые игроком ходы (chronicle-store.js) день сюжета не начинают.
+   const метка = меткаУдалённых();
+   if (первыйДеньЧата.ключ !== ключ || первыйДеньЧата.летопись !== летопись || первыйДеньЧата.удалено !== метка || (первыйДеньЧата.ms == null && первыйДеньЧата.длина !== чат.length)) {
+     const удалены = удалённыеЧата();
      // Первый день — самая ранняя дата из трёх мест: летописи (HUD, которые
      // игрок вычистил из сообщений), первого уцелевшего HUD и тега <time> в
      // тексте. Раньше — только первый HUD в сообщениях: после чистки чата
      // счёт дней начинался заново.
      let ms = null;
      const учесть = (v) => { if (v != null && (ms == null || v < ms)) ms = v; };
-     if (летопись) for (const в of летопись.values()) учесть(parseSceneDate(в.scene && в.scene['Дата']));
+     if (летопись) for (const [к, в] of летопись) if (!удалены.has(к)) учесть(parseSceneDate(в.scene && в.scene['Дата']));
      for (const m of чат) {
        const текстM = String((m && (m.mes ?? m.message)) || '');
        const блок = extractHudBlock(текстM);
@@ -1674,7 +1710,7 @@ let последняяСборкаHUD = 0;
        const v = д ? parseSceneDate(д[1]) : тег ? parseSceneDate(тег.дата) : null;
        if (v != null) { учесть(v); break; }
      }
-     первыйДеньЧата = { ключ, ms, длина: чат.length, летопись };
+     первыйДеньЧата = { ключ, ms, длина: чат.length, летопись, удалено: метка };
    }
    if (первыйДеньЧата.ms == null) return 0;
    return Math.max(1, Math.round((сейчас - первыйДеньЧата.ms) / 864e5) + 1);
@@ -2203,6 +2239,13 @@ const акцентДляТекста = (подложка) => текстНаКа�
       settings.cuePlayerMigration = 1;
       if (saved) { try { localStorage.setItem('hud_settings', JSON.stringify(settings)); } catch (_) {} }
     }
+    // Приметы беременности ушли в свою группу (nt.cuep / nt.cuepu): что было
+    // выключено в «Теле» — вся группа или preg и crave, — выключено и там.
+    if (settings.pregCueMigration !== 1) {
+      if (Array.isArray(settings.fieldsOff)) settings.fieldsOff = перенестиПриметыБеременности(settings.fieldsOff);
+      settings.pregCueMigration = 1;
+      if (saved) { try { localStorage.setItem('hud_settings', JSON.stringify(settings)); } catch (_) {} }
+    }
     // На сервере копии нет или она старее этой — отправляем эту.
     // Без отметки времени (сохранено до этой версии) ставим её сейчас: иначе
     // у ПК и телефона обе копии «нулевые», и сервер переписывал бы тот, кто
@@ -2582,7 +2625,7 @@ const акцентДляТекста = (подложка) => текстНаКа�
   // Окно «Кастомизация» и его панель темы (customize.js) вместе с примером HUD
   // грузятся при первом открытии: при старте они не нужны.
   let загрузитьКастомизациюОбещание = null;
-  const загрузитьКастомизацию = () => (загрузитьКастомизациюОбещание ||= import('./customize.js?v=23.90.47').then(м => { м.подключить(связьКастомизации); return м; }));
+  const загрузитьКастомизацию = () => (загрузитьКастомизациюОбещание ||= import('./customize.js?v=23.90.48').then(м => { м.подключить(связьКастомизации); return м; }));
   const связьКастомизации = {
     get applyCardUiState() { return applyCardUiState; },
     get applyThemeColors() { return applyThemeColors; },
@@ -4785,6 +4828,12 @@ const акцентДляТекста = (подложка) => текстНаКа�
     if (mes) mes.__hudUiState = readCardUiState(mes);
     перерисоватьКарточкиЧата();
   });
+  // Кто отец, толчки, «Пусть узнает», имена малыша (pregnancy-ui.js).
+  подключитьБеременностьПлюс({
+    перерисовать: (эл) => { const mes = эл && эл.closest && эл.closest('.mes, .hud-side-mes'); if (mes) mes.__hudUiState = readCardUiState(mes); перерисоватьКарточкиЧата(); },
+    тост: (...а) => showHudToast(...а),
+    имяИгрока: () => getSafeUserName(),
+  });
 
   // Дерево: «дядя» без родства в HUD — чьи он брат или сестра, или не родня.
   // После ответа карточки перерисовываются, а дерево открывается снова.
@@ -5641,7 +5690,7 @@ const акцентДляТекста = (подложка) => текстНаКа�
   // Перегенерация HUD по 🔄 / ➕ и досоздание после проверки полноты
   // (regen.js) — грузится при первом нажатии.
   let загрузитьПерегенерациюОбещание = null;
-  const загрузитьПерегенерацию = () => (загрузитьПерегенерациюОбещание ||= import('./regen.js?v=23.90.47').then(м => { м.подключить(связьПерегенерации); return м; }));
+  const загрузитьПерегенерацию = () => (загрузитьПерегенерациюОбещание ||= import('./regen.js?v=23.90.48').then(м => { м.подключить(связьПерегенерации); return м; }));
   /* Короткий HUD → полный (hud-expand.js): «nc», мир раз в день, память
      обновлениями. Что разворачивать — по тем же настройкам, по которым prompt.js
      разрешил писать коротко; «nc» — всегда. Прошлые HUD — до этого сообщения. */
@@ -5752,7 +5801,14 @@ const акцентДляТекста = (подложка) => текстНаКа�
       // Зачатие, роды, потери, осмотры: броски и отметки удалённых ходов уходят (render/conception.js).
       let зачатие = false;
       try { зачатие = сверитьЗачатиеСЧатом(); } catch (e) { console.warn('[TavernOS HUD] зачатие после удаления', e); }
-      if (!откатПослеУдаления(ctx.chat) && !зачатие) return;
+      // Удалили сообщения выше последней карточки (chat-shift.js): её перенос из
+      // прошлых ходов — общие воспоминания, черты, одежда — собирался и с
+      // удалённых. Таверна карточку не перерисовывает, удалённое висело бы в ней.
+      const сдвиги = забратьСдвиги();
+      let последний = null;
+      for (let id = ctx.chat.length - 1; id >= 0 && !последний; id--) { const m = ctx.chat[id]; if (m && !m.is_user && !m.is_system && естьHudБлок(текстСообщенияЧата(m))) последний = m; }
+      const выше = !!последний && сдвиги.some(с => с.удаленоВыше(последний));
+      if (!откатПослеУдаления(ctx.chat) && !зачатие && !выше) return;
       // Текст прошлого ответа не менялся — без нового поколения вернулась бы
       // его «живая» карточка с тем, что было до удаления.
       ЖИВЫЕ.поколение++;
@@ -5900,7 +5956,7 @@ const акцентДляТекста = (подложка) => текстНаКа�
       const mes = btn.closest('.mes, .hud-side-mes');
       const id = mes ? Number(mes.getAttribute('mesid')) : NaN;
       // Помощник (render/assistant.js) грузится по первому вопросу.
-      import('./render/assistant.js?v=23.90.47').then(({ openAssistantDialog }) => openAssistantDialog({ mesId: Number.isInteger(id) ? id : null, лорбуки: лорбукиДляАссистента, сохранить: saveSettings, профили: списокПрофилей }))
+      import('./render/assistant.js?v=23.90.48').then(({ openAssistantDialog }) => openAssistantDialog({ mesId: Number.isInteger(id) ? id : null, лорбуки: лорбукиДляАссистента, сохранить: saveSettings, профили: списокПрофилей }))
         .catch(e => { console.error('[TavernOS HUD] помощник не загрузился:', e); showHudToast('error', 'Помощник', 'Не загрузился: ' + (e && e.message || e)); });
     };
     btn.addEventListener('click', открыть, true);
@@ -6339,7 +6395,7 @@ const акцентДляТекста = (подложка) => текстНаКа�
     },
   };
   let загрузитьПерепискуОбещание = null;
-  const загрузитьПереписку = () => (загрузитьПерепискуОбещание ||= import('./user-chat-ui.js?v=23.90.47').then(м => { м.подключить(связьПереписки); return м; }));
+  const загрузитьПереписку = () => (загрузитьПерепискуОбещание ||= import('./user-chat-ui.js?v=23.90.48').then(м => { м.подключить(связьПереписки); return м; }));
   {
     // Поле, «+», карандаш, листы и действия пузыря — по [data-uc]. Вкладки
     // собираются лениво, поэтому ловим на документе.
@@ -7054,7 +7110,7 @@ const акцентДляТекста = (подложка) => текстНаКа�
           const выбор = document.getElementById('hud-conception-pace');
           if (выбор) {
             выбор.value = v.темп;
-            import('./settings-friendly.js?v=23.90.47').then(м => м.обновитьДружелюбие?.()).catch(() => {});
+            import('./settings-friendly.js?v=23.90.48').then(м => м.обновитьДружелюбие?.()).catch(() => {});
           }
           что = что ? 'Изменены шанс близости и общий шанс зачатия.' : 'Общий шанс зачатия изменён.';
         }
@@ -8212,7 +8268,7 @@ const акцентДляТекста = (подложка) => текстНаКа�
   // Панель расширения в «Расширениях» Таверны (settings-ui.js). Она нужна не
   // для первой отрисовки чата — грузится после запуска.
   let загрузитьПанельНастроекОбещание = null;
-  const загрузитьПанельНастроек = () => (загрузитьПанельНастроекОбещание ||= import('./settings-ui.js?v=23.90.47').then(м => { м.подключить(связьНастроек); return м; }));
+  const загрузитьПанельНастроек = () => (загрузитьПанельНастроекОбещание ||= import('./settings-ui.js?v=23.90.48').then(м => { м.подключить(связьНастроек); return м; }));
   const связьНастроек = {
     перечитатьНастройки: () => loadSettings(),
     get applyThemeColors() { return applyThemeColors; },
@@ -8258,7 +8314,7 @@ const акцентДляТекста = (подложка) => текстНаКа�
   const сбокуТолько = () => settings.hudSidebar === 'side';
   let панель = null;
   let загрузитьПанельОбещание = null;
-  const загрузитьПанель = () => (загрузитьПанельОбещание ||= import('./sidebar.js?v=23.90.47').then(м => { м.подключить(связьПанели); return м; }));
+  const загрузитьПанель = () => (загрузитьПанельОбещание ||= import('./sidebar.js?v=23.90.48').then(м => { м.подключить(связьПанели); return м; }));
   const связьПанели = {
     get getStContextSafe() { return getStContextSafe; },
     get saveSettings() { return saveSettings; },
@@ -8297,7 +8353,7 @@ const акцентДляТекста = (подложка) => текстНаКа�
   function телефонТолькоВОкне() { return телефонВОкне() && settings.phoneFloat === 'only'; }
   let окноТелефона = null;
   let загрузитьОкноОбещание = null;
-  const загрузитьОкно = () => (загрузитьОкноОбещание ||= import('./phone-float.js?v=23.90.47').then(м => { м.подключить(связьОкна); return м; }));
+  const загрузитьОкно = () => (загрузитьОкноОбещание ||= import('./phone-float.js?v=23.90.48').then(м => { м.подключить(связьОкна); return м; }));
   const связьОкна = {
     get getStContextSafe() { return getStContextSafe; },
     get saveSettings() { return saveSettings; },
@@ -8574,7 +8630,7 @@ const акцентДляТекста = (подложка) => текстНаКа�
 
   // Окно «В лорбук» (lore-dialog.js) — грузится при первом открытии.
   let загрузитьЛорОбещание = null;
-  const загрузитьЛор = () => (загрузитьЛорОбещание ||= import('./lore-dialog.js?v=23.90.47').then(м => { м.подключить(связьЛора); return м; }));
+  const загрузитьЛор = () => (загрузитьЛорОбещание ||= import('./lore-dialog.js?v=23.90.48').then(м => { м.подключить(связьЛора); return м; }));
   const связьЛора = {
     get getAvailableHudLorebooks() { return getAvailableHudLorebooks; },
     get getMainProtagonistNames() { return getMainProtagonistNames; },
@@ -8814,6 +8870,8 @@ const акцентДляТекста = (подложка) => текстНаКа�
     // После обновления — окно «Что нового», когда Таверна уже отрисовалась.
     setTimeout(() => { проверитьЧтоНового(hudVersionLabel(), saveSettings).catch(e => console.warn('[TavernOS HUD] Что нового', e)); }, 1500);
     try { подключитьЛетопись(); } catch (e) { console.warn('[TavernOS HUD] летопись', e); }
+    // Удаление сообщений и свайпов: номера ходов в записях HUD — за своими сообщениями.
+    try { подключитьСдвиг(); } catch (e) { console.warn('[TavernOS HUD] сдвиг номеров', e); }
     try {
       подключитьРазгрузку({
         сводкаHUD: (блок, прошлый) => сводкаHUD(блок, прошлый),

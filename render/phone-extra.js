@@ -8,20 +8,20 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.47';
-import { владелецИгрок } from '../phone-owner.js?v=23.90.47';
-import { английский } from '../i18n.js?v=23.90.47';
-import { градусы, ДЛИТ } from '../units.js?v=23.90.47';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.47';
-import { G_ICONS } from './icons.js?v=23.90.47';
-import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.47';
-import { контактСНастоящимИменем, ложноеИмяHTML } from './phone-common.js?v=23.90.47';
-import { parseMsgParties } from './phone-common.js?v=23.90.47';
-import { дниСообщений, моментПоследнего, полеВремени, сначалаНовые } from './msg-feed.js?v=23.90.47';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.47';
-import { namesLikelySame } from '../names.js?v=23.90.47';
-import { зоныКарты } from './intimacy.js?v=23.90.47';
-import { сводкаБолезней } from './character.js?v=23.90.47';
+import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.48';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.48';
+import { английский } from '../i18n.js?v=23.90.48';
+import { градусы, ДЛИТ } from '../units.js?v=23.90.48';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.48';
+import { G_ICONS } from './icons.js?v=23.90.48';
+import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.48';
+import { контактСНастоящимИменем, ложноеИмяHTML } from './phone-common.js?v=23.90.48';
+import { parseMsgParties } from './phone-common.js?v=23.90.48';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху } from './msg-feed.js?v=23.90.48';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.48';
+import { namesLikelySame } from '../names.js?v=23.90.48';
+import { зоныКарты } from './intimacy.js?v=23.90.48';
+import { сводкаБолезней } from './character.js?v=23.90.48';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -603,7 +603,7 @@ export const ключСнимка = (p) => hudHashSeed(String(текст(p && p.
 
 export function buildGalleryApp(gallery, сцена = '') {
   // Сначала свежие снимки, ниже — старые.
-  const снимки = сначалаНовые((Array.isArray(gallery) ? gallery : []).filter(p => p && typeof p === 'object'), p => текст(p.time), сцена);
+  const снимки = поВремениСверху((Array.isArray(gallery) ? gallery : []).filter(p => p && typeof p === 'object'), p => текст(p.time), сцена);
   if (!снимки.length) return пустойЭкран(G_ICONS.image, 'В галерее пока пусто');
   const n = снимки.length;
   const итог = английский() ? `${n} ${n === 1 ? 'photo' : 'photos'}` : `${n} фото`;
@@ -661,7 +661,7 @@ function пункты(t) {
 
 export function buildNotesApp(notes, сцена = '') {
   // Сначала свежие заметки, ниже — старые.
-  const список = сначалаНовые((Array.isArray(notes) ? notes : []).filter(n => n && typeof n === 'object'), z => текст(z.time), сцена);
+  const список = поВремениСверху((Array.isArray(notes) ? notes : []).filter(n => n && typeof n === 'object'), z => текст(z.time), сцена);
   if (!список.length) return пустойЭкран(G_ICONS.note, 'Заметок нет');
   const n = список.length;
   const склон = (k) => { const к = k % 100, е = к % 10; return к > 10 && к < 20 ? 'заметок' : е === 1 ? 'заметка' : е >= 2 && е <= 4 ? 'заметки' : 'заметок'; };

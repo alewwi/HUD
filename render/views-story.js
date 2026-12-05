@@ -17,12 +17,12 @@
 // Конечный вид рисуется сразу: анимации HUD держит на паузе, пока на вид не
 // навели мышь или не нажали (css/views.css), — петли и на паузе законченны.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.47';
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.47';
-import { лицоЧеловека as лицо } from './views.js?v=23.90.47';
-import { normalizeDiaryMood } from './diary.js?v=23.90.47';
-import { relationVisualMeta, classifyRelationVisual, parseRelationList } from './relations-graph.js?v=23.90.47';
-import { namesLikelySame } from '../names.js?v=23.90.47';
+import { имяДляВкладки } from '../utils.js?v=23.90.48';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.48';
+import { лицоЧеловека as лицо } from './views.js?v=23.90.48';
+import { normalizeDiaryMood } from './diary.js?v=23.90.48';
+import { relationVisualMeta, classifyRelationVisual, parseRelationList } from './relations-graph.js?v=23.90.48';
+import { namesLikelySame } from '../names.js?v=23.90.48';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const ф = (n) => Number(n).toFixed(1);
@@ -67,8 +67,8 @@ function таймлайнЖурнал(с) {
   const строки = с.map((е, i) => {
     const б = склянки(е.время);
     const колокол = б ? `<span class="bells" aria-hidden="true">${Array.from({ length: б }, (_, k) => `<i class="${k % 2 ? 'b2' : ''}"></i>`).join('')}</span>` : '<span class="bells"></span>';
-    return `<li class="${i === с.length - 1 ? 'is-now' : ''}">${колокол}<time data-i18n-skip>${э(е.время || '—')}</time><p data-i18n-skip>${applyTooltips(е.текст)}</p>`
-      + (i === с.length - 1 ? `<svg class="anchor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 7v14M7 11h10M4 15c1 4 4 6 8 6s7-2 8-6"/></svg>` : '') + `</li>`;
+    return `<li class="${i === 0 ? 'is-now' : ''}">${колокол}<time data-i18n-skip>${э(е.время || '—')}</time><p data-i18n-skip>${applyTooltips(е.текст)}</p>`
+      + (i === 0 ? `<svg class="anchor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 7v14M7 11h10M4 15c1 4 4 6 8 6s7-2 8-6"/></svg>` : '') + `</li>`;
   }).join('');
   return `<div class="hud-v hud-tl hud-tl-log"><div class="frame"><header class="cover">${розаВетров()}<div class="title"><small>вахтенный журнал</small><b>записей: ${с.length}</b></div></header>`
     + `<div class="cols" aria-hidden="true"><span>склянки</span><span>время</span><span>запись</span></div><ol class="page">${строки}</ol></div></div>`;
@@ -125,13 +125,17 @@ function таймлайнЛинейка(с) {
     + `<ol>${с.map((е, i) => `<li style="--i:${i}">${е.время ? `<time data-i18n-skip>${э(е.время)}</time>` : '<time>—</time>'}<p data-i18n-skip>${э(е.текст)}</p></li>`).join('')}</ol></div>`;
 }
 
+// список — от свежих к старым (carryover.js → новыеСверху). Журнал так и
+// пишется — свежая запись сверху, под якорем. Стан, раскадровка и линейка —
+// ось времени слева направо: им события в порядке суток, старые первыми.
 export function видТаймлайна(список, вид) {
   const с = разобратьСобытия(список);
   if (!с.length) return '';
+  const поСуткам = () => [...с].reverse();
   if (вид === 'log') return таймлайнЖурнал(с);
-  if (вид === 'staff') return таймлайнНоты(с);
-  if (вид === 'board') return таймлайнКадры(с);
-  if (вид === 'ruler') return таймлайнЛинейка(с);
+  if (вид === 'staff') return таймлайнНоты(поСуткам());
+  if (вид === 'board') return таймлайнКадры(поСуткам());
+  if (вид === 'ruler') return таймлайнЛинейка(поСуткам());
   return '';
 }
 
@@ -277,7 +281,7 @@ const ГРУППА = {
 };
 export const группаСвязи = (тип) => ГРУППА[тип] || 'plain';
 function связиИз(значение) {
-  return parseRelationList(значение).map(({ target, rel }) => { const тип = classifyRelationVisual(rel); return { кто: target.replace(/\s*\([^()]*\)\s*$/, '').trim() || target, что: rel, тип, группа: группаСвязи(тип), метка: relationVisualMeta(тип).label }; });
+  return parseRelationList(значение).map(({ target, rel }) => { const тип = classifyRelationVisual(rel, target); return { кто: target.replace(/\s*\([^()]*\)\s*$/, '').trim() || target, что: rel, тип, группа: группаСвязи(тип), метка: relationVisualMeta(тип).label }; });
 }
 
 // Формы медальонов: сердце у любви, овал у семьи, круг у дружбы, шестигранник
