@@ -24,14 +24,14 @@
 // к кому», потолок и номер хода, с которого он действует. Старые ходы до
 // этого номера рисуются как модель их написала.
 
-import { settings } from '../settings.js?v=23.90.49';
-import { namesLikelySame } from '../names.js?v=23.90.49';
-import { escapeHtml, flattenFieldValue, именаГруппы, getSafeUserName } from '../utils.js?v=23.90.49';
-import { полеВкл } from '../deep-fields.js?v=23.90.49';
-import { английский, тМодели } from '../i18n.js?v=23.90.49';
-import { ико } from './view-icons.js?v=23.90.49';
-import { прошлоеЛи, идётФлешбэк, картаВремени } from '../story-time.js?v=23.90.49';
-import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.90.49';
+import { settings } from '../settings.js?v=23.90.50';
+import { namesLikelySame } from '../names.js?v=23.90.50';
+import { escapeHtml, flattenFieldValue, именаГруппы, getSafeUserName } from '../utils.js?v=23.90.50';
+import { полеВкл } from '../deep-fields.js?v=23.90.50';
+import { английский, тМодели } from '../i18n.js?v=23.90.50';
+import { ико } from './view-icons.js?v=23.90.50';
+import { прошлоеЛи, идётФлешбэк, картаВремени } from '../story-time.js?v=23.90.50';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.90.50';
 
 const КЛЮЧ = 'tavernosHudTrust';
 

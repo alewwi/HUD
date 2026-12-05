@@ -539,7 +539,7 @@
 .hud-iv-tm-bar small { margin-left: auto; opacity: .6; white-space: nowrap; }
 .hud-iv-tm-tabs { padding: 5px 6px 0; gap: 3px; background: #0b100d; border-bottom: 1px solid rgba(80, 255, 140, .22); }
 .hud-iv-tm-tabs .hud-iv-tab { padding: 4px 8px; border: 1px solid rgba(80, 255, 140, .2); border-bottom: 0; border-radius: 5px 5px 0 0; margin-bottom: -1px; font: .7em/1.2 'JetBrains Mono', 'Consolas', monospace; color: #5f9f76; background: #0e1611; transition: color .2s, background .2s; }
-.hud-iv-tm-tabs .hud-iv-tab i { font-style: normal; opacity: .6; }
+.hud-iv-tm-tabs .hud-iv-tab i { font-style: normal; color: inherit; opacity: .75; }
 .hud-iv-tm-tabs .hud-iv-tab.active { color: #5dff9a; background: #050a07; border-color: rgba(93, 255, 154, .55); text-shadow: 0 0 6px rgba(93, 255, 154, .6); }
 .hud-iv-tm-tabs .hud-iv-tab .n { padding: 0 4px; border-radius: 3px; background: #56e3ff; color: #03140b; font-weight: 700; text-shadow: none; }
 .hud-iv-tm-body {

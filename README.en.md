@@ -666,7 +666,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.49**:
+The latest version is **23.90.50**:
+
+- 🔅 The intimacy blocks no longer leave words and numbers translucent when you move the mouse away quickly. Small HUD captions no longer fade twice under SillyTavern, and group labels are lighter on dark themes. "Front page" and the conception percent follow the theme. The phone clock over your own wallpaper reads well on light themes. Mark ribbons and active buttons pick black or white text by themselves.
 
 - 📝 "In detail" in the settings ("💬 How the character writes"): if the model starts writing in a clipped, dry way, ask it to unfold the HUD fields, the reply itself or both — nothing invented, only from what the story already holds.
 

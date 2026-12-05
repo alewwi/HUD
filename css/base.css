@@ -2963,8 +2963,10 @@
     background: #1e1e1e; /* Темная газетная бумага */
     border-radius: 2px; 
     padding: 16px; 
-    border-top: 4px solid #fff; /* Толстый газетный колонтитул */
-    border-bottom: 2px solid #fff; 
+    /* Толстый газетный колонтитул — цветом текста темы, а не белым: чисто
+       белые полосы резали розовые и тёплые темы. */
+    border-top: 4px solid color-mix(in srgb, var(--hud-text, #fff) 72%, transparent);
+    border-bottom: 2px solid color-mix(in srgb, var(--hud-text, #fff) 55%, transparent);
     font-family: 'Times New Roman', Times, serif; 
 }
 .hud-world-title { 
@@ -4410,7 +4412,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-phone-lock-notifications { flex:0 1 auto; min-height:0; overflow-y:auto; scrollbar-width:none; }
 .hud-phone-lock-notifications::-webkit-scrollbar { width:0; height:0; }
 .hud-phone-lock-notifications > * { flex-shrink:0; }
-.hud-phone-lock-empty { margin-top:10px; font-size:11px; opacity:.42; }
+.hud-phone-lock-empty { margin-top:10px; font-size:11px; opacity:.62; }
 /* Время в углу карточки. В прежней вёрстке оно было float-ом с отрицательным
    margin — при другом порядке элементов такой приём вылезает за карточку,
    поэтому ставим его абсолютно и освобождаем под него поле справа. */
@@ -9366,6 +9368,13 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     --hud-paper-ink: oklch(from var(--hud-text, #ece4d6) clamp(.2, calc((l - .62) * 60 + .5), .93) min(c, .08) h);
   }
 }
+
+/* <small> в Таверне: `small { color: тело темы; opacity: .7 }` (style.css).
+   Виды HUD и так дают мелкой подписи полупрозрачный цвет (--v-ink-soft и т. п.),
+   и вместе с .7 подпись гасла дважды: 9–11px выходили 2.2–3.6:1. Снимаем
+   только .7 Таверны. Правила HUD со своей opacity (их ~180) сильнее и остаются
+   как есть; цвет не трогаем. :where — вес как у правила Таверны. */
+:where(.hud-os-card, .hud-pf, #hud-side) small { opacity: 1; }
 
 /* =========================================================================
    Граф отношений, новый вид (.is-v2): семь цветов связей, одна линия на
