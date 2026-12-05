@@ -666,7 +666,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.51**:
+The latest version is **23.90.52**:
+
+- 🔁 "How often": the HUD can be written not in every character reply but in every 2nd, 3rd… up to the 10th, and replies in between come with a "➕ Create HUD" button. 🤖 "Which model writes the HUD" is now in the quick start. 📝 "In detail" for the HUD fields gives the model a length for each field and stops it repeating short scraps. 🌐 The "When the HUD is written" options are translated into English, and "Front page" no longer has gaps between words.
 
 - ✎ An edit holds while your text stays in the field: "↶", deleting a turn, a swipe or a regeneration bring back everything it changed (sex, age, babies, twins, a loss, the secrets grid). Edits from a past pregnancy don't carry into a new one, and phone chats, marks, relationships and faction locks follow ✎. 🐾 A healthy pet is no longer "injured" because of the word "bed".
 

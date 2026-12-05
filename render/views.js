@@ -7,18 +7,18 @@
 // старые сборщики, а здесь только новые. Данные те же, что у прежних видов,
 // — модель ничего нового не пишет. Оформление — css/views.css.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.51';
-import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки } from '../utils.js?v=23.90.51';
-import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.51';
-import { namesLikelySame } from '../names.js?v=23.90.51';
-import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.90.51';
-import { settings } from '../settings.js?v=23.90.51';
-import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.90.51';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.51';
-import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.90.51';
-import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.90.51';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.90.51';
-import { разобратьМаску } from './notice-dice.js?v=23.90.51';
+import { имяДляВкладки } from '../utils.js?v=23.90.52';
+import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки } from '../utils.js?v=23.90.52';
+import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.52';
+import { namesLikelySame } from '../names.js?v=23.90.52';
+import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.90.52';
+import { settings } from '../settings.js?v=23.90.52';
+import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.90.52';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.52';
+import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.90.52';
+import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.90.52';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.90.52';
+import { разобратьМаску } from './notice-dice.js?v=23.90.52';
 
 // Порядок — как строки идут в карточке (character.js → FIELD_ORDER, вкладка
 // «Память» — сверху вниз), чтобы в «Кастомизации» блоки шли так же.

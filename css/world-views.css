@@ -58,6 +58,10 @@
 .hud-wv.is-front .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 18px; margin-top: 10px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); }
 .hud-wv.is-front .story h4 { font: 700 1em/1.2 Georgia, serif; margin-bottom: 3px; }
 .hud-wv.is-front .story p { font-size: .84em; line-height: 1.4; color: var(--soft); text-align: justify; hyphens: auto; }
+/* Колонка заметки уже 340px — без русских переносов выключка по ширине даёт дыры
+   между словами («Синоптики    обещают»), даже когда сама карточка широкая. */
+.hud-wv.is-front .story { container-type: inline-size; }
+@container (max-width: 340px) { .hud-wv.is-front .story p { text-align: start; } }
 
 /* Узко: без выключки по ширине (дыры между словами), шапка мельче. */
 @container (max-width: 300px) {

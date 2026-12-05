@@ -7,16 +7,16 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.51';
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.51';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.51';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.51';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.51';
-import { settings } from '../settings.js?v=23.90.51';
-import { ответыПроДядей } from './family-asks.js?v=23.90.51';
-import { законностьДляДрева } from './medieval-life.js?v=23.90.51';
-import { нормаИмени } from '../archive-names.js?v=23.90.51';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.90.51';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.52';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.52';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.52';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.52';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.52';
+import { settings } from '../settings.js?v=23.90.52';
+import { ответыПроДядей } from './family-asks.js?v=23.90.52';
+import { законностьДляДрева } from './medieval-life.js?v=23.90.52';
+import { нормаИмени } from '../archive-names.js?v=23.90.52';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.90.52';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';
