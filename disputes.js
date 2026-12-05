@@ -21,7 +21,8 @@
 //
 // Хранится в метаданных чата: { r: решения, o: открытые }.
 
-import { settings } from './settings.js?v=23.90.47-species.1';
+import { settings } from './settings.js?v=23.90.48-species.1';
+import { наСдвиг } from './chat-shift.js?v=23.90.48-species.1';
 
 const КЛЮЧ = 'tavernosHudDisputes';
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -45,6 +46,27 @@ function сохранить() {
   try { const c = window.SillyTavern?.getContext?.(); (c?.saveMetadataDebounced || c?.saveMetadata)?.call(c); } catch (_) { /* со следующим */ }
 }
 function сообщить() { try { document.dispatchEvent(new CustomEvent('hud:disputes')); } catch (_) { /* без страницы */ } }
+// Удалили сообщения выше (chat-shift.js): открытый вопрос — за своим ответом
+// (удалён ответ — вопроса нет), поправка — за ответом, которому её сказали.
+// Удалили сам этот ответ — поправка не дошла: скажем её следующему.
+наСдвиг(({ новый }) => {
+  let м = null;
+  try { const c = window.SillyTavern?.getContext?.(); м = c && (c.chatMetadata || c.chat_metadata) || null; } catch (_) { м = null; }
+  const х = м && объект(м[КЛЮЧ]) ? м[КЛЮЧ] : null;
+  if (!х) return false;
+  let изменено = false;
+  if (объект(х.o)) for (const [к, о] of Object.entries(х.o)) {
+    if (!о || !Number.isInteger(о.ход)) continue;
+    const н = новый(о.ход);
+    if (н === null) { delete х.o[к]; изменено = true; } else if (н !== о.ход) { о.ход = н; изменено = true; }
+  }
+  if (объект(х.r)) for (const р of Object.values(х.r)) {
+    if (!р || !р.сказать || !Number.isInteger(р.цель)) continue;
+    const н = новый(р.цель);
+    if (н !== р.цель) { р.цель = н; изменено = true; }
+  }
+  return изменено;
+});
 
 export const спрашивать = () => settings.askContradictions === true;
 

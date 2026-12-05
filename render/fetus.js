@@ -7,13 +7,14 @@
 // «Убрать беременность» стирает её из HUD совсем (hud-erase.js).
 // Клики ловит index.js (data-hud-fetus). Оформление — css/family.css.
 
-import { escapeHtml } from '../utils.js?v=23.90.47-species.1';
-import { settings } from '../settings.js?v=23.90.47-species.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.47-species.1';
-import { плодыОт, ТИПЫ_ПЛОДОВ, СОЧЕТАНИЯ, словоПолов } from './conception.js?v=23.90.47-species.1';
-import { наследование, узнатьЧерты } from './fertility.js?v=23.90.47-species.1';
-import { видСемьи, видПлодов } from './family-views.js?v=23.90.47-species.1';
-import { ЗНАЧОК_КОРЗИНЫ } from './erase-button.js?v=23.90.47-species.1';
+import { escapeHtml } from '../utils.js?v=23.90.48-species.1';
+import { settings } from '../settings.js?v=23.90.48-species.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.48-species.1';
+import { плодыОт, ТИПЫ_ПЛОДОВ, СОЧЕТАНИЯ, словоПолов } from './conception.js?v=23.90.48-species.1';
+import { наследование, узнатьЧерты } from './fertility.js?v=23.90.48-species.1';
+import { видСемьи, видПлодов } from './family-views.js?v=23.90.48-species.1';
+import { ЗНАЧОК_КОРЗИНЫ } from './erase-button.js?v=23.90.48-species.1';
+import { английский } from '../i18n.js?v=23.90.48-species.1';
 
 // Малыш в плодном пузыре: свернувшийся эмбрион (голова, спинка дугой,
 // ручка у лица, ножки), пуповина, объём от градиента и блик.
@@ -50,29 +51,44 @@ const описатьЧерты = (тексты) => {
   const ч = узнатьЧерты(тексты);
   return [ч.глаза && `${ч.глаза} глаза`, ч.волосы && `${ч.волосы} волосы`].filter(Boolean).join(', ');
 };
-function панельЧерт(кто, черты, найдено) {
+// Подписи родителей по их полу. «mama» — тот, кто вынашивает: у омеги-мужчины
+// (омегаверс) это «Папа». Оба одного пола — рядом имя, чтобы два «Папы» не путались.
+function подписиРодителей(родители) {
+  const р = родители || {};
+  const роль = (пол, своя) => (пол === 'm' ? ['Папа', '♂'] : пол === 'f' ? ['Мама', '♀'] : своя);
+  const м = роль(р.мама && р.мама.пол, ['Мама', '♀']);
+  const п = роль(р.папа && р.папа.пол, ['Папа', '♂']);
+  const имя = (кто) => String((кто && кто.имя) || '').trim();
+  if (м[0] !== п[0]) return { mama: [...м, ''], papa: [...п, ''] };
+  // Одного пола: оба имени известны — имена, иначе отмечаем того, кто вынашивает.
+  if (имя(р.мама) && имя(р.папа)) return { mama: [...м, имя(р.мама)], papa: [...п, имя(р.папа)] };
+  return { mama: [...м, английский() ? 'carrying' : 'вынашивает'], papa: [...п, ''] };
+}
+function панельЧерт(кто, черты, найдено, родители) {
   const своё = { mama: черты && черты.мама, papa: черты && черты.папа };
   const нашёл = { mama: описатьЧерты((найдено && найдено.мама) || []), papa: описатьЧерты((найдено && найдено.папа) || []) };
-  const поле = (кого, имя, знак) => {
+  const подписи = подписиРодителей(родители);
+  const поле = (кого) => {
+    const [имя, знак, чьё] = подписи[кого];
     const значение = своё[кого] || нашёл[кого] || '';
     const ч = значение ? описатьЧерты(значение) : '';
     const подпись = своё[кого]
       ? (ч ? `<small class="ok">считаю: ${ч}</small>` : '<small class="warn">не узнала цвет — например, «зелёные глаза, чёрные волосы»</small>')
       : нашёл[кого] ? '<small>нашёл сам — поправь, если не так</small>' : '<small>не нашёл — впиши</small>';
-    return `<label class="trait-field"><span class="who"><i aria-hidden="true">${знак}</i>${имя}</span>`
+    return `<label class="trait-field"><span class="who"><i aria-hidden="true">${знак}</i>${имя}${чьё ? `<em class="whose" data-i18n-skip> · ${escapeHtml(чьё)}</em>` : ''}</span>`
       + `<input type="text" data-trait="${кого}" data-found="${escapeHtml(нашёл[кого])}" value="${escapeHtml(значение)}" placeholder="${кого === 'mama' ? 'зелёные глаза, чёрные волосы' : 'голубые глаза, светлые волосы'}" maxlength="200" autocomplete="off" spellcheck="false">${подпись}</label>`;
   };
   const есть = своё.mama || своё.papa;
   return `<details class="hud-fetus-traits"${есть ? ' data-set="1"' : ''}><summary title="Черты родителей: глаза и волосы" aria-label="Черты родителей">`
     + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg>${есть ? '<b>свои</b>' : ''}</summary>`
     + `<div class="pane"><p class="lead">Черты родителей — по ним считается, на кого похож малыш.</p>`
-    + поле('mama', 'Мама', '♀') + поле('papa', 'Папа', '♂')
+    + поле('mama') + поле('papa')
     + `<div class="row"><button type="button" class="hud-fetus-btn is-on" data-hud-fetus="traits" data-kto="${escapeHtml(кто)}">Записать</button>`
     + (есть ? `<button type="button" class="hud-fetus-btn is-undo" data-hud-fetus="traits-clear" data-kto="${escapeHtml(кто)}" title="Вернуть то, что нашёл HUD">Как нашёл HUD</button>` : '')
     + `</div></div></details>`;
 }
 
-export function блокПлодов(кто, { вСюжете = false, полИзСюжета = '', мама = '', папа = '', черты = null, найдено = null, неделя = null, текстСюжета = '' } = {}) {
+export function блокПлодов(кто, { вСюжете = false, полИзСюжета = '', мама = '', папа = '', черты = null, найдено = null, неделя = null, текстСюжета = '', родители = null } = {}) {
   const п = плодыОт(кто, { вСюжете, изСюжета: текстСюжета + ' ' + полИзСюжета });
   if (!п) return '';
   const данные = `data-kto="${escapeHtml(п.кто)}"`;
@@ -87,7 +103,7 @@ export function блокПлодов(кто, { вСюжете = false, полИ�
   const похож = [].concat(мама, папа).some(Boolean) ? полы.map((_, i) => наследование(мама, папа, п.кто + '|' + i)).filter(Boolean) : [];
   const черта = (ч, что, вид) => ч ? `<span class="trait is-${вид}"><i style="--sw:${ОБРАЗЦЫ[ч.имя] || '#999'}"></i>${ч.имя} ${что}<small>${ч.шанс}%</small></span>` : '';
   // Черты родителей — только у беременности из сюжета: карандашик в заголовке «на кого похож».
-  const правкаЧерт = вСюжете ? панельЧерт(п.кто, черты, найдено) : '';
+  const правкаЧерт = вСюжете ? панельЧерт(п.кто, черты, найдено, родители) : '';
   const строкаПохож = похож.length || правкаЧерт
     ? `<div class="looks"><div class="looks-top"><small class="looks-head">на кого похож${п.число > 1 ? 'и' : ''}</small>${правкаЧерт}</div>`
       + (похож.length ? похож.map((н, i) => `<span class="looks-row">${п.число > 1 ? `<b>${i + 1}</b>` : ''}${черта(н.глаза, 'глаза', 'eye')}${черта(н.волосы, 'волосы', 'hair')}</span>`).join('') : '<small class="looks-empty">впиши черты родителей — карандаш справа</small>')

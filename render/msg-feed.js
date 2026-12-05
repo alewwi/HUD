@@ -12,11 +12,11 @@
 // оказываются рядом вчерашнее «22:30» и сегодняшнее «08:30», и без подписи
 // «Вчера» это читается как один разговор подряд.
 
-import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.90.47-species.1';
-import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.90.47-species.1';
-import { avaFace } from './phone-common.js?v=23.90.47-species.1';
-import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.90.47-species.1';
-import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.90.47-species.1';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.90.48-species.1';
+import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.90.48-species.1';
+import { avaFace } from './phone-common.js?v=23.90.48-species.1';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.90.48-species.1';
+import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.90.48-species.1';
 
 // Один человек в переписке под разными подписями: «Грей» и «Профессор Грей»,
 // «Butler» и «Private Butler», «Damian» и «THE LANTERNS Damian Hartley».
@@ -126,10 +126,17 @@ const ключДня = (день) => день ? (день.сдвиг !== undefin
 
 // Заметки, снимки, запросы — сначала новые, как в телефоне. Время записи
 // («Вчера, 21:00», «12.10 14:05», «14:05») ставит её на место; записи без
-// времени остаются в своих гнёздах. Исходный порядок перевёрнут: склейка
-// ходов (carryover.js) дописывает новое в конец.
+// времени остаются в своих гнёздах. Исходный порядок перевёрнут: так список
+// стоит у склейки ходов (carryover.js) до последнего шага — новое в конце.
 export function сначалаНовые(список, времяЗаписи, сценаСтрока) {
-  const обратно = [...(Array.isArray(список) ? список : [])].reverse();
+  return поВремениСверху([...(Array.isArray(список) ? список : [])].reverse(), времяЗаписи, сценаСтрока);
+}
+
+// То же для списка, который уже идёт от новых к старым (склейка ходов отдаёт
+// списки так, carryover.js → новыеСверху): записи со временем — по времени,
+// без времени — на своих местах. Повторный вызов ничего не меняет.
+export function поВремениСверху(список, времяЗаписи, сценаСтрока) {
+  const обратно = [...(Array.isArray(список) ? список : [])];
   let сцена = датаСцены(сценаСтрока);
   const разбор = обратно.map(x => {
     const поле = String(времяЗаписи(x) || '');

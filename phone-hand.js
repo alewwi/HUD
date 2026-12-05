@@ -17,8 +17,9 @@
 // HUD (и свайпе), где его сделали; модель узнаёт о нём заметкой в следующий
 // ответ и дальше пишет hd сама.
 
-import { settings } from './settings.js?v=23.90.47-species.1';
-import { namesLikelySame } from './names.js?v=23.90.47-species.1';
+import { settings } from './settings.js?v=23.90.48-species.1';
+import { namesLikelySame } from './names.js?v=23.90.48-species.1';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from './chat-shift.js?v=23.90.48-species.1';
 
 const ПОЛЕ = 'hud_phone_hand';
 export const СПОСОБЫ = {
@@ -32,6 +33,29 @@ const контекст = () => { try { return window.SillyTavern?.getContext?.()
 const метаЧата = (ctx = контекст()) => (ctx && (ctx.chatMetadata || ctx.chat_metadata)) || null;
 const чисто = (v) => String(v ?? '').trim();
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+// Удалили сообщения выше (chat-shift.js): отметка «взял телефон» — за своим
+// ответом, удалили сам ответ — отметки нет. Без сдвига она выключалась
+// (номер ответа стал другим), и модель переставала слышать, что телефон у игрока.
+наСдвиг(({ новый }) => {
+  const мета = метаЧата(), з = мета && мета[ПОЛЕ];
+  if (!объект(з) || !Number.isInteger(з.номер)) return false;
+  const н = новый(з.номер);
+  if (н === null) { delete мета[ПОЛЕ]; return true; }
+  const сказано = Number.isInteger(з.сказано) ? новый(з.сказано) : з.сказано;
+  if (н === з.номер && сказано === з.сказано) return false;
+  мета[ПОЛЕ] = { ...з, номер: н, сказано };
+  return true;
+});
+// Удалили вариант ответа: отметка на варианте после него — на номер меньше.
+наСдвигСвайпов(({ сообщение, удалён }) => {
+  const мета = метаЧата(), з = мета && мета[ПОЛЕ];
+  if (!объект(з) || з.номер !== сообщение) return false;
+  const св = новыйСвайп(з.свайп ?? 0, удалён);
+  if (св === null) { delete мета[ПОЛЕ]; return true; }
+  if (св === (з.свайп ?? 0)) return false;
+  мета[ПОЛЕ] = { ...з, свайп: св };
+  return true;
+});
 const пусто = (s) => !s || /^(?:empty|none|null|нет|—|-)$/i.test(s);
 
 export const рукаВкл = () => settings.phoneHand !== false && settings.userChat !== false;

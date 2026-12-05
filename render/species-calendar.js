@@ -21,12 +21,12 @@
 //   • Беременность ставит цикл на паузу до родов или вылупления; после неё
 //     следующий эструс — не раньше, чем через полсрока.
 
-import { разборХода } from './carryover.js?v=23.90.47-species.1';
-import { моментСцены } from './intimacy.js?v=23.90.47-species.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.47-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.47-species.1';
-import { flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.47-species.1';
-import { ДЕНЬ, срокМс, видИзПоля, событияПоля, видыИзНастроек, УСЛОВИЯ_ВИДА } from '../species.js?v=23.90.47-species.1';
+import { разборХода } from './carryover.js?v=23.90.48-species.1';
+import { моментСцены } from './intimacy.js?v=23.90.48-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.48-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.48-species.1';
+import { flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.48-species.1';
+import { ДЕНЬ, срокМс, видИзПоля, событияПоля, видыИзНастроек, УСЛОВИЯ_ВИДА } from '../species.js?v=23.90.48-species.1';
 
 const огр = (x, a, b) => Math.max(a, Math.min(b, x));
 /** Доля 0–1 от строки: тот же ответ на ту же строку. */
@@ -297,6 +297,22 @@ export function беременностьВида(в, { зачатие, T, пут
     зародыши: { ...з, рассосались, живых: рассосались ? з.останется : з.всего },
     тепло: !!(э && э.temp && T >= э.с && T < э.по),
   };
+}
+
+/**
+ * Срок вида в «человеческих неделях» для толчков и примет тела: доля
+ * вынашивания внутри (до кладки или родов) × 40. Конец вынашивания — 41-я
+ * неделя, как дата родов у человека (HUD считает неделю N как N−1 полных).
+ * null — малыши уже не внутри (яйца в кладке, роды прошли) или срок не задан.
+ */
+export function эквНеделя(бер, T) {
+  if (!бер || !бер.внутри || !Number.isFinite(T) || !Array.isArray(бер.этапы) || !бер.этапы.length) return null;
+  const начало = бер.этапы[0].с;
+  const конецВнутри = бер.этапы.find(э => э.событие === 'lay' || э.событие === 'birth');
+  const конец = конецВнутри ? конецВнутри.по : null;
+  if (!Number.isFinite(начало) || !Number.isFinite(конец) || конец <= начало || T < начало) return null;
+  const доля = (T - начало) / (конец - начало);
+  return Math.max(1, Math.min(42, 1 + Math.floor(доля * 40)));
 }
 
 /* --- Ходы из чата ------------------------------------------------------------------- */

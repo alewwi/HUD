@@ -19,13 +19,14 @@
 // Хранилище — метаданные чата (tavernosHudNotice), бросок привязан к ходу
 // (mesid), свайпу и человеку. Бросок из старой сцены тоже идёт в ближайший ответ.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.47-species.1';
-import { settings } from '../settings.js?v=23.90.47-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.47-species.1';
-import { escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.90.47-species.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.47-species.1';
-import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.90.47-species.1';
-import { ико } from './view-icons.js?v=23.90.47-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.90.48-species.1';
+import { settings } from '../settings.js?v=23.90.48-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.48-species.1';
+import { escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.90.48-species.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.48-species.1';
+import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.90.48-species.1';
+import { ико } from './view-icons.js?v=23.90.48-species.1';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.90.48-species.1';
 
 const КЛЮЧ = 'tavernosHudNotice';
 export const кубикВкл = () => settings.noticeDice !== false;
@@ -47,6 +48,77 @@ function сохранить() {
   if (пример) return;
   const ctx = контекст();
   try { (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) { /* не критично */ }
+}
+// Удалили сообщения выше (chat-shift.js): бросок — за своим ходом, бросок
+// удалённого хода уходит. Без этого бросок пропадал с карточки, кнопка
+// появлялась снова, а сделанный бросок не доходил до модели.
+наСдвиг(({ новый }) => {
+  const х = мета();
+  if (!х) return false;
+  let изменено = false;
+  if (Array.isArray(х.броски)) {
+    const было = х.броски.length;
+    х.броски = х.броски.filter(б => б && (!Number.isInteger(б.ход) || новый(б.ход) !== null)).map(б => {
+      if (!Number.isInteger(б.ход)) return б;
+      const ход = новый(б.ход);
+      const после = Number.isInteger(б.после) ? (новый(б.после) ?? ход) : б.после;
+      if (ход === б.ход && после === б.после) return б;
+      изменено = true;
+      return { ...б, ход, после };
+    });
+    if (х.броски.length !== было) изменено = true;
+  }
+  if (х.вне && typeof х.вне === 'object') {
+    const вне = {};
+    for (const [к, в] of Object.entries(х.вне)) {
+      const [ход, ...хвост] = к.split('|');
+      const н = /^\d+$/.test(ход) ? новый(Number(ход)) : Number(ход);
+      if (н === null) { изменено = true; continue; }
+      const ключ = [н, ...хвост].join('|');
+      if (ключ !== к) изменено = true;
+      вне[ключ] = в;
+    }
+    х.вне = вне;
+  }
+  return изменено;
+});
+// Удалили вариант ответа: броски и «нет рядом» на вариантах после него — на номер меньше.
+наСдвигСвайпов(({ сообщение, удалён }) => {
+  const х = мета();
+  if (!х) return false;
+  let изменено = false;
+  if (Array.isArray(х.броски)) {
+    const было = х.броски.length;
+    х.броски = х.броски.filter(б => !(б && б.ход === сообщение && новыйСвайп(б.свайп ?? 0, удалён) === null)).map(б => {
+      if (!б || б.ход !== сообщение) return б;
+      const св = новыйСвайп(б.свайп ?? 0, удалён);
+      if (св === (б.свайп ?? 0)) return б;
+      изменено = true;
+      return { ...б, свайп: св };
+    });
+    if (х.броски.length !== было) изменено = true;
+  }
+  if (х.вне && typeof х.вне === 'object') {
+    const вне = {};
+    for (const [к, в] of Object.entries(х.вне)) {
+      const [ход, свайп, ...кто] = к.split('|');
+      if (Number(ход) !== сообщение) { вне[к] = в; continue; }
+      const св = новыйСвайп(Number(свайп), удалён);
+      if (св === null) { изменено = true; continue; }
+      const ключ = [ход, св, ...кто].join('|');
+      if (ключ !== к) изменено = true;
+      вне[ключ] = в;
+    }
+    х.вне = вне;
+  }
+  return изменено;
+});
+// Хранилище чата без создания (для сдвига: нечего двигать — не заводим).
+function мета() {
+  const ctx = контекст();
+  const м = ctx && (ctx.chatMetadata || ctx.chat_metadata);
+  const х = м && м[КЛЮЧ];
+  return х && typeof х === 'object' ? х : null;
 }
 // Свайп хода: бросок принадлежит тому варианту ответа, на котором его бросили.
 function свайпХода(ход) {

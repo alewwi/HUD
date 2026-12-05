@@ -11,7 +11,28 @@
 // — в метаданных чата (tavernosHudPets), с номером хода: упоминание из старого
 // хода, если его карточку перерисовали, не перезапишет более новое.
 
+import { наСдвиг } from '../chat-shift.js?v=23.90.48-species.1';
 const КЛЮЧ = 'tavernosHudPets';
+// Удалили сообщения выше (chat-shift.js): номер хода приметы — за своим
+// сообщением; примета удалённого хода забывается (иначе её номер мешал
+// записать примету нового хода, пока чат не дорастёт до старого номера).
+наСдвиг(({ новый }) => {
+  const м = (() => { try { const c = globalThis.SillyTavern?.getContext?.(); return c && (c.chatMetadata || c.chat_metadata) || null; } catch (_) { return null; } })();
+  const х = м && м[КЛЮЧ];
+  if (!х || typeof х !== 'object') return false;
+  let изменено = false;
+  for (const [имя, з] of Object.entries(х)) {
+    if (!з || typeof з !== 'object') continue;
+    for (const поле of ['окрас', 'глаза']) {
+      const п = з[поле];
+      if (!п || !Number.isInteger(п.ход)) continue;
+      const н = новый(п.ход);
+      if (н === null) { delete з[поле]; изменено = true; } else if (н !== п.ход) { п.ход = н; изменено = true; }
+    }
+    if (!Object.keys(з).length) delete х[имя];
+  }
+  return изменено;
+});
 
 // Окрас: [основа слова, мех, светлое (морда, грудка)]. Первое совпадение —
 // главный цвет; второй цвет в «чёрно-белый» — светлое.

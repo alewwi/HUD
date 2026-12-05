@@ -19,9 +19,9 @@
 //     к вылуплению, окно температуры, когда она решает пол.
 // Анимации — через .hud-v: стоят, пока не навели мышь или не коснулись.
 
-import { escapeHtml } from '../utils.js?v=23.90.47-species.1';
-import { ДЕНЬ, срокМс, УСЛОВИЯ_ВИДА } from '../species.js?v=23.90.47-species.1';
-import { отрезкиЦикла, беременностьВида } from './species-calendar.js?v=23.90.47-species.1';
+import { escapeHtml } from '../utils.js?v=23.90.48-species.1';
+import { ДЕНЬ, срокМс, УСЛОВИЯ_ВИДА } from '../species.js?v=23.90.48-species.1';
+import { отрезкиЦикла, беременностьВида } from './species-calendar.js?v=23.90.48-species.1';
 
 const z = (n) => String(n).padStart(2, '0');
 const огр = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -260,7 +260,8 @@ function видСкрытойФазы(с, T, годСцены) {
  * кубик зачатия (готовая разметка от карточки), prg — строки беременности
  * от модели (отец, как проходит) для показа под развилкой.
  */
-export function buildSpeciesBlock(к, { кто = '', зачатиеHtml = '', prgСтроки = '' } = {}) {
+// плюсHtml — «Кто отец?», толчки, «Кто знает», имена (render/pregnancy-plus.js) у идущей беременности.
+export function buildSpeciesBlock(к, { кто = '', зачатиеHtml = '', prgСтроки = '', плюсHtml = '' } = {}) {
   if (!к || !к.вид) return '';
   const в = к.вид;
   const T = к.T;
@@ -268,8 +269,8 @@ export function buildSpeciesBlock(к, { кто = '', зачатиеHtml = '', pr
   const шапка = `<div class="spc-head"><span class="spc-badge"><i aria-hidden="true">${escapeHtml((в.name || '?').charAt(0).toUpperCase())}</i>${escapeHtml(в.name)}</span>${к.форма ? `<em class="hud-v-tag">${escapeHtml(к.форма)}</em>` : ''}</div>`;
   let тело = '';
   if (!Number.isFinite(T)) тело = `<p class="spc-empty">Нет даты сцены — календарю не от чего считать.</p>`;
-  else if (к.беременность && к.беременность.кладкой) тело = видГнездо(к.беременность, T, годСцены) + prgСтроки;
-  else if (к.беременность) тело = видРазвилка(в, к.беременность, T, годСцены, кто, к.зачатие) + prgСтроки;
+  else if (к.беременность && к.беременность.кладкой) тело = видГнездо(к.беременность, T, годСцены) + prgСтроки + плюсHtml;
+  else if (к.беременность) тело = видРазвилка(в, к.беременность, T, годСцены, кто, к.зачатие) + prgСтроки + плюсHtml;
   else if (к.скрыто) тело = видСкрытойФазы(к.скрыто, T, годСцены) + зачатиеHtml;
   else if (к.цикл && !к.цикл.пауза) тело = видВиток(к.цикл, T, годСцены) + условияHtml(в, к.цикл) + зачатиеHtml;
   else if (!в.cycle.on) тело = `<p class="spc-empty">Цикла в анкете вида нет.</p>` + зачатиеHtml;

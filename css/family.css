@@ -111,6 +111,8 @@
 .hud-fetus-traits .trait-field { flex: 1 1 170px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .hud-fetus-traits .trait-field > .who { display: flex; align-items: center; gap: 5px; font-size: .68em; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
 .hud-fetus-traits .trait-field > .who > i { font-style: normal; letter-spacing: 0; color: var(--fam-acc); }
+/* Имя рядом с «Папа»/«Мама», когда родители одного пола (омегаверс). */
+.hud-fetus-traits .trait-field > .who > em.whose { font-style: normal; color: inherit; text-transform: none; letter-spacing: .02em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-fetus-traits .trait-field > input { width: 100%; box-sizing: border-box; margin: 0; padding: 6px 10px; font: inherit; font-size: .86em; color: inherit; border-radius: 9px;
   border: 1px solid color-mix(in srgb, var(--fam-acc) 40%, transparent); background: color-mix(in srgb, var(--fam-acc) 6%, rgba(0, 0, 0, .22)); }
 .hud-fetus-traits .trait-field > input::placeholder { color: inherit; opacity: .4; }

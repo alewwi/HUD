@@ -11,7 +11,8 @@
 // сейчас есть в сюжете (сны после пробуждения возвращать незачем).
 // Игрок вписал в поле новое значение или вернул прежнее — метка снимается.
 
-import { namesLikelySame } from './names.js?v=23.90.47-species.1';
+import { namesLikelySame } from './names.js?v=23.90.48-species.1';
+import { наСдвигСвайпов, новыйСвайп } from './chat-shift.js?v=23.90.48-species.1';
 
 const КЛЮЧ = 'tavernosHudCleared';
 export const ИГРОК = '@user';
@@ -86,6 +87,36 @@ export function сверитьУбранное(message, hud) {
   }
   return снято;
 }
+
+// Удалили вариант ответа (chat-shift.js): Таверна вырезает его из swipe_info,
+// варианты после него получают номер на единицу меньше. Метки в них помнят
+// прежний номер — без поправки метка «убрано» переставала действовать, старое
+// значение возвращалось из прошлых ходов, а модель не слышала просьбу.
+наСдвигСвайпов(({ сообщение, удалён }) => {
+  const m = (() => { try { return window.SillyTavern?.getContext?.()?.chat?.[сообщение]; } catch (_) { return null; } })();
+  if (!m) return false;
+  let изменено = false;
+  // Сообщение и его вариант делят один объект меток (вСвайп): двигаем каждый раз один.
+  const пройдены = new Set();
+  const поправить = (extra) => {
+    const метки = объект(extra) ? extra[КЛЮЧ] : null;
+    if (!объект(метки)) return;
+    if (!пройдены.has(метки)) {
+      пройдены.add(метки);
+      for (const [к, з] of Object.entries(метки)) {
+        if (!з || !Number.isInteger(з.свайп)) continue;
+        const св = новыйСвайп(з.свайп, удалён);
+        if (св === null) { delete метки[к]; изменено = true; } else if (св !== з.свайп) { з.свайп = св; изменено = true; }
+      }
+    }
+    if (!Object.keys(метки).length) delete extra[КЛЮЧ];
+  };
+  if (Array.isArray(m.swipe_info)) for (const и of m.swipe_info) if (объект(и)) поправить(и.extra);
+  поправить(m.extra);
+  // Метки в сообщении, а не в метаданных: Таверна сохранит чат сама.
+  if (изменено) try { window.SillyTavern?.getContext?.()?.saveChatDebounced?.(); } catch (_) { /* со следующим сохранением */ }
+  return false;
+});
 
 /** Метки хода — только того свайпа, что на экране: другой вариант ответа их не несёт. */
 export function меткиХода(message) {

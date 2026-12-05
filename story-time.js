@@ -24,10 +24,11 @@
 //
 // Ручные отметки — в метаданных чата: hud_flashback = { [номер]: 'past' | 'present' }.
 
-import { parseSceneDate } from './history-analyzer.js?v=23.90.47-species.1';
-import { разборХода } from './render/carryover.js?v=23.90.47-species.1';
-import { extractHudBlock } from './hud-block.js?v=23.90.47-species.1';
-import { развернутьHUD } from './offload.js?v=23.90.47-species.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.48-species.1';
+import { разборХода } from './render/carryover.js?v=23.90.48-species.1';
+import { extractHudBlock } from './hud-block.js?v=23.90.48-species.1';
+import { развернутьHUD } from './offload.js?v=23.90.48-species.1';
+import { наСдвиг, наСдвигСвайпов } from './chat-shift.js?v=23.90.48-species.1';
 
 const ПОЛЕ = 'hud_flashback';
 const ЧАС = 3600e3;
@@ -38,6 +39,34 @@ export const ПОРОГ_ПРОШЛОГО = 2 * СУТКИ;
 const контекст = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
 const метаЧата = (ctx = контекст()) => (ctx && (ctx.chatMetadata || ctx.chat_metadata)) || null;
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+// Удалили сообщения выше (chat-shift.js): старые отметки по номеру — за своим
+// сообщением, отметка удалённого уходит. Отметки по дате не двигаются.
+наСдвиг(({ новый }) => {
+  const мета = метаЧата(), з = мета && мета[ПОЛЕ];
+  if (!объект(з)) return false;
+  let изменено = false;
+  const стало = {};
+  for (const [к, в] of Object.entries(з)) {
+    if (!/^\d+$/.test(к)) { стало[к] = в; continue; }
+    const н = новый(Number(к));
+    if (н === null) { изменено = true; continue; }
+    if (String(н) !== к) изменено = true;
+    if (!(String(н) in стало)) стало[String(н)] = в;
+  }
+  if (изменено) мета[ПОЛЕ] = стало;
+  return изменено;
+});
+// Удалили первый вариант ответа: у сообщения новая дата первого варианта —
+// отметка хода переезжает на неё.
+наСдвигСвайпов(({ былаДата, сталаДата }) => {
+  const мета = метаЧата(), з = мета && мета[ПОЛЕ];
+  if (!объект(з) || !былаДата || !сталаДата || былаДата === сталаДата) return false;
+  const было = 'd:' + String(былаДата).trim(), стало = 'd:' + String(сталаДата).trim();
+  if (!(было in з)) return false;
+  if (!(стало in з)) з[стало] = з[было];
+  delete з[было];
+  return true;
+});
 const чатСейчас = () => { const ctx = контекст(); return ctx && Array.isArray(ctx.chat) ? ctx.chat : []; };
 
 /* --- Дата сцены и «сколько назад» ------------------------------------------------ */

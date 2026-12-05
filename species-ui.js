@@ -13,12 +13,12 @@
 //   • «В файл» и «Из файла» — обмен анкетами: собрал вид — отдал другим.
 // Формат анкеты — species.js (нормализовать).
 
-import { settings } from './settings.js?v=23.90.47-species.1';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны } from './utils.js?v=23.90.47-species.1';
-import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА } from './species.js?v=23.90.47-species.1';
-import { превьюВида } from './render/species-block.js?v=23.90.47-species.1';
-import { подключитьСтили } from './css-loader.js?v=23.90.47-species.1';
-import { т } from './i18n.js?v=23.90.47-species.1';
+import { settings } from './settings.js?v=23.90.48-species.1';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны } from './utils.js?v=23.90.48-species.1';
+import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА } from './species.js?v=23.90.48-species.1';
+import { превьюВида } from './render/species-block.js?v=23.90.48-species.1';
+import { подключитьСтили } from './css-loader.js?v=23.90.48-species.1';
+import { т } from './i18n.js?v=23.90.48-species.1';
 
 let основа = null;
 const список = () => { if (!Array.isArray(settings.speciesProfiles)) settings.speciesProfiles = []; return settings.speciesProfiles; };
@@ -322,7 +322,7 @@ export function открытьОкно() {
     if (act === 'export') return выгрузить(с);
     if (act === 'lore') return панельЛора();
     if (act === 'delete' && с) {
-      const { уверены } = await import('./confirm-erase.js?v=23.90.47-species.1');
+      const { уверены } = await import('./confirm-erase.js?v=23.90.48-species.1');
       if (!await уверены({ что: с.name || 'этот вид', текст: 'Анкета пропадёт; у этого вида в карточках снова станет человеческая биология.' })) return;
       settings.speciesProfiles = список().filter(x => x !== с);
       показать(); сохранить(); return;
@@ -385,7 +385,7 @@ export function открытьОкно() {
       <div class="hud-modal-note spe-lore-state" hidden></div>`;
     п.querySelector('.spe-lore-world').addEventListener('click', async () => {
       try {
-        const { текстыМира } = await import('./render/canon.js?v=23.90.47-species.1');
+        const { текстыМира } = await import('./render/canon.js?v=23.90.48-species.1');
         const про = /цикл|эструс|течк|овуляц|менстру|беремен|вынаш|зачат|зароды|кладк|яйц|инкубац|вылуп|рожд|роды|потомств|размнож|cycle|estrus|heat|ovulat|menstru|pregnan|gestat|concept|embryo|clutch|egg|incubat|hatch|birth|offspring|breed/i;
         const тексты = текстыМира().map(т => т.текст).filter(т => про.test(т));
         п.querySelector('.spe-lore-text').value = тексты.join('\n\n').slice(0, 14000);

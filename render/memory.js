@@ -6,28 +6,28 @@
 // Вкладка памяти встраивает граф отношений, поэтому модуль зависит от
 // ./relations-graph.js.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.47-species.1';
-import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.90.47-species.1';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.90.47-species.1';
-import { buildRelGraphHTML, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.90.47-species.1';
-import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.90.47-species.1';
-import { отложитьРисунок } from './lazy-svg.js?v=23.90.47-species.1';
-import { длинныйСписок } from './long-list.js?v=23.90.47-species.1';
-import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.90.47-species.1';
-import { общиеМеста } from './route-places.js?v=23.90.47-species.1';
-import { статусРужья } from '../codes.js?v=23.90.47-species.1';
-import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.90.47-species.1';
-import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.90.47-species.1';
-import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.90.47-species.1';
-import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.90.47-species.1';
-import { дм } from './conception.js?v=23.90.47-species.1';
-import { settings } from '../settings.js?v=23.90.47-species.1';
-import { статусОбещания } from '../hud-expand.js?v=23.90.47-species.1';
-import { getAvatarUrl } from '../avatars.js?v=23.90.47-species.1';
-import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.90.47-species.1';
-import { видМираСтарины } from './medieval-views.js?v=23.90.47-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.47-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.47-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.48-species.1';
+import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.90.48-species.1';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.90.48-species.1';
+import { buildRelGraphHTML, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.90.48-species.1';
+import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.90.48-species.1';
+import { отложитьРисунок } from './lazy-svg.js?v=23.90.48-species.1';
+import { длинныйСписок } from './long-list.js?v=23.90.48-species.1';
+import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.90.48-species.1';
+import { общиеМеста } from './route-places.js?v=23.90.48-species.1';
+import { статусРужья } from '../codes.js?v=23.90.48-species.1';
+import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.90.48-species.1';
+import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.90.48-species.1';
+import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.90.48-species.1';
+import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.90.48-species.1';
+import { дм } from './conception.js?v=23.90.48-species.1';
+import { settings } from '../settings.js?v=23.90.48-species.1';
+import { статусОбещания } from '../hud-expand.js?v=23.90.48-species.1';
+import { getAvatarUrl } from '../avatars.js?v=23.90.48-species.1';
+import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.90.48-species.1';
+import { видМираСтарины } from './medieval-views.js?v=23.90.48-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.48-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.48-species.1';
 
 function parseRoutePoint(item) {
   // Модель иногда ставит дату перед временем («09.11, 22:15») — дату отбрасываем.
@@ -297,11 +297,11 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
     // должен пережить откат чата и остаться в мире.
     const пункты = memoryData.important.map(item => { const isNew = isNewLoreItem(item); return { текст: String(item), isNew, кнопка: loreButtonHTML(item, [], isNew) }; });
     // Давнее сворачивается: список растёт весь чат, а нужны в основном свежие.
-    const давних = пункты.length > СВЕЖИХ_ФАКТОВ ? пункты.length - СВЕЖИХ_ФАКТОВ : 0;
-    const давнее = давних ? пункты.splice(0, давних) : [];
+    // Список идёт от свежих к старым (carryover.js → новыеСверху): давнее — в конце.
+    const давнее = пункты.length > СВЕЖИХ_ФАКТОВ ? пункты.splice(СВЕЖИХ_ФАКТОВ) : [];
     const важное = пункты.map(п => `<div class="hud-detail-pill drama-alert hud-lore-item${п.isNew ? ' is-new' : ''}">` +
       `<span class="hud-lore-text">${escapeHtml(п.текст)}</span>` + п.кнопка + `</div>`);
-    html += `<div class="hud-row full-width"><span class="hud-key">❗ Важное:${кнопкаПодсказки('important', [...давнее, ...пункты].map(п => п.текст))}${кнопкаУдаления('important', [...давнее, ...пункты].map(п => п.текст))}</span> ${видВажного(пункты, видБлока('importantView')) || длинныйСписок(важное, 'hud-vertical-container', 'ранние')}${блокДавнего(давнее)}</div>`;
+    html += `<div class="hud-row full-width"><span class="hud-key">❗ Важное:${кнопкаПодсказки('important', [...пункты, ...давнее].map(п => п.текст))}${кнопкаУдаления('important', [...пункты, ...давнее].map(п => п.текст))}</span> ${видВажного(пункты, видБлока('importantView')) || длинныйСписок(важное, 'hud-vertical-container', 'ранние')}${блокДавнего(давнее)}</div>`;
   }
   if (Array.isArray(memoryData.recently_learned) && memoryData.recently_learned.length > 0) {
     html += `<div class="hud-row full-width"><span class="hud-key">💡 Недавно узнали:</span> <div class="hud-vertical-container">${buildPillList(memoryData.recently_learned.join('; '), 'hud-detail-pill')}</div></div>`;

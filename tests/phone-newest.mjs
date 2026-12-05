@@ -46,12 +46,17 @@ ok('галерея: свежий снимок первым', () => {
   const html = buildGalleryApp([{ title: 'Старое', time: 'Вчера, 20:00' }, { title: 'Новое', time: '11:00' }, { title: 'Среднее', time: '09:00' }], '16.01.2025');
   assert.deepEqual(порядок(html, /<summary title="([^"]+)"/g), ['Новое', 'Среднее', 'Старое']);
 });
+// Склейка ходов отдаёт списки уже от свежих к старым (carryover.js → новыеСверху).
 ok('заметки: свежая первой', () => {
-  const html = buildNotesApp([{ title: 'Первая', text: 'x' }, { title: 'Вторая', text: 'y' }, { title: 'Третья', text: 'z' }], '');
+  const html = buildNotesApp([{ title: 'Третья', text: 'z' }, { title: 'Вторая', text: 'y' }, { title: 'Первая', text: 'x' }], '');
   assert.deepEqual(порядок(html, /<b>([^<]+)<\/b><small>/g), ['Третья', 'Вторая', 'Первая']);
 });
+ok('заметки: время главнее места в списке', () => {
+  const html = buildNotesApp([{ title: 'Вчерашняя', text: 'x', time: 'Вчера, 20:00' }, { title: 'Сегодняшняя', text: 'y', time: '11:00' }], '16.01.2025');
+  assert.deepEqual(порядок(html, /<b>([^<]+)<\/b><small>/g), ['Сегодняшняя', 'Вчерашняя']);
+});
 ok('поиск: последний запрос сверху и подсвечен', () => {
-  const html = buildSearchApp(['первый', 'второй', 'третий']);
+  const html = buildSearchApp(['третий', 'второй', 'первый']);
   assert.deepEqual(порядок(html, /hud-ps-q" data-i18n-skip>([^<]+)</g), ['третий', 'второй', 'первый']);
   assert.match(html, /hud-ps-row is-last"><span class="hud-ps-clock">[^]*?>третий</);
 });

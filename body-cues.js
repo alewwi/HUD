@@ -21,14 +21,15 @@
 // «После» в следующие ходы — пока nsfwPrompt не «никогда», как нейтральная
 // история близости в prompt.js.
 
-import { ручнойПол } from './manual-gender.js?v=23.90.47-species.1';
-import { settings } from './settings.js?v=23.90.47-species.1';
-import { полеВкл } from './deep-fields.js?v=23.90.47-species.1';
-import { flattenFieldValue } from './utils.js?v=23.90.47-species.1';
-import { namesLikelySame } from './names.js?v=23.90.47-species.1';
-import { старина } from './era.js?v=23.90.47-species.1';
-import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.47-species.1';
-import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.47-species.1';
+import { ручнойПол } from './manual-gender.js?v=23.90.48-species.1';
+import { settings } from './settings.js?v=23.90.48-species.1';
+import { полеВкл } from './deep-fields.js?v=23.90.48-species.1';
+import { flattenFieldValue } from './utils.js?v=23.90.48-species.1';
+import { namesLikelySame } from './names.js?v=23.90.48-species.1';
+import { старина } from './era.js?v=23.90.48-species.1';
+import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.48-species.1';
+import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.48-species.1';
+import { никтоНеЗнает } from './render/conception.js?v=23.90.48-species.1';
 
 const стр = (v) => String(flattenFieldValue(v) ?? '').trim();
 const ЗАГЛУШКА = /^(?:[\d\s.,:;%\/—–-]|empty|none|null|нет|пусто|n\/a)*$/iu;
@@ -198,14 +199,22 @@ function состояние(з, игрок, имя, общее) {
   const pp = вручную !== 'm' && вкл('enablePregnancy') && пол('Pp') ? стр(з.Pp) : '';
   const ap = пол('Ap') ? стр(з.Ap) : '';
   const фазаЦикла = цикл && пол('Mns.phs') ? текстМетки(цикл, 'phs').toLowerCase() : '';
+  let видСрок = null;
+  try { видСрок = берем && typeof общее?.срокВида === 'function' ? общее.срокВида(з, игрок) : null; } catch (_) { видСрок = null; }
   const с = {
     з, игрок, имя, пол, общее,
     сытость: bs('sat'), энергия: bs('eng'), стресс: bs('str'),
     ph: пол('Ph') ? стр(з.Ph) : '', b: пол('B') ? стр(з.B) : '', h: пол('H') ? стр(з.H) : '', ill,
     фазаЦикла, деньЦикла: цикл && пол('Mns.cyd') ? метка(цикл, 'cyd') : null, длинаЦикла: цикл && пол('Mns.cyl') ? метка(цикл, 'cyl') : null,
-    срок: берем && пол('Prg.wk') ? метка(берем, 'wk') ?? 0 : 0,
-    // Пока никто не знает, примет беременности быть не должно.
-    знают: !!берем && пол('Prg.knw') && /(?:^|;)\s*knw\s*[:：]\s*(?!empty|none|нет|никто|nobody|no one)\S/i.test(берем),
+    // 🧬 Вид со своим сроком (ветка species, общее.срокВида): неделя — по доле его
+    // вынашивания, а не wk модели; яйца в кладке — уже не беременность.
+    срок: видСрок ? видСрок.неделя ?? 0 : берем && пол('Prg.wk') ? метка(берем, 'wk') ?? 0 : 0,
+    срокСлово: видСрок && видСрок.неделя ? `${Math.min(100, Math.round((видСрок.неделя - 1) / 40 * 100))}% through the species' term` : '',
+    толчкиВида: видСрок ? !!видСрок.толчки : true,
+    // Пока никто не знает, примет беременности быть не должно. Общий словарь
+    // «никто» (пока никто, not yet, unknown, «-», никого…; «никто, кроме X» —
+    // знают) — как у плашки беременности.
+    знают: !!берем && пол('Prg.knw') && !никтоНеЗнает(берем),
     тяга: берем && пол('Prg.crv') ? текстМетки(берем, 'crv') : '',
     кормит: !!pp && пол('Pp.bf') && /breast|mixed|груд|смеш/i.test(текстМетки(pp, 'bf')),
     кормлениеВ: pp && пол('Pp.lfd') ? текстМетки(pp, 'lfd') : '',
@@ -459,9 +468,26 @@ export const ПРИМЕТЫ = [
     if (!/lute|лютеин|pms|пмс/.test(с.фазаЦикла)) return 0;
     return с.деньЦикла !== null && с.длинаЦикла !== null && с.длинаЦикла - с.деньЦикла <= 5 ? 2 : 1;
   }, прим: [['tender breasts make her careful', 'clothes feel a little tight'], ['shorter patience than usual', 'a craving for something sweet', 'tears closer than usual']] },
-  { к: 'preg', что: 'pregnancy', где: ['calm', 'after'], сила: (с) => (с.срок >= 5 && с.знают ? 1 : 0), деталь: (с) => `week ${с.срок}`,
-    прим: (с) => (с.срок < 14 ? [['turns away from a strong smell', 'tires sooner than usual']] : с.срок < 28 ? [['a hand resting on the stomach without thinking', 'an ache low in the back']] : [['slow to get up, a hand under the belly', 'short of breath on the stairs']]) },
-  { к: 'crave', что: 'pregnancy craving', где: ['calm'], пауза: 10, сила: (с) => (с.знают && с.тяга ? 1 : 0), деталь: (с) => с.тяга.slice(0, 40),
+  // Беременность — своя группа cuep (у игрока cuepu): своя галка «Приметы
+  // беременности» и свои глубокие значения. Семья preg: после любой приметы
+  // беременности другая ждёт ту же паузу, что одна и та же примета, — иначе
+  // срок, шевеления, схватки и тяга по очереди занимали бы каждую свободную
+  // примету. Примеры — без клише «рука на животе» и без второго человека.
+  { к: 'preg', гр: 'cuep', семья: 'preg', что: 'pregnancy', где: ['calm', 'after'], сила: (с) => (с.срок >= 5 && с.знают ? 1 : 0), деталь: (с) => с.срокСлово || `week ${с.срок}`,
+    прим: (с) => (с.срок < 14 ? [['turns away from a smell that never bothered them before', 'a sudden queasy swallow, waits it out', 'needs to sit down halfway through the day']]
+      : с.срок < 24 ? [['a waistband left undone under the shirt', 'a sharp twinge low in the side on standing up too fast', 'an ache low in the back']]
+      : с.срок < 34 ? [['heartburn after eating, a sip of water to chase it', 'shifts again and again — no way to sit is comfortable', 'up in the night again and again']]
+      : [['gets up from a chair in two goes', 'ankles swollen by evening', 'short of breath on the stairs']]) },
+  // По срокам: шевеления с 18-й недели (с 24-й их чувствуют и рукой), тренировочные
+  // схватки с 28-й, гнездование и тяжесть последних недель с 34-й.
+  { к: 'kick', гр: 'cuep', семья: 'preg', что: 'the baby moving', где: ['calm', 'after'], пауза: 6, сила: (с) => (с.знают && с.толчкиВида !== false && с.срок >= 18 && с.срок <= 42 ? 1 : 0), деталь: (с) => с.срокСлово || `week ${с.срок}`,
+    прим: (с) => (с.срок < 24 ? [['goes still mid-word at a faint flutter inside', 'a small startled breath at something only they felt']]
+      : [['catches the breath at a kick under the ribs', 'the belly shifts visibly under the shirt', 'winces at a heel pressing somewhere it should not']]) },
+  { к: 'bhx', гр: 'cuep', семья: 'preg', что: 'practice contractions', где: ['calm'], пауза: 10, сила: (с) => (с.знают && с.срок >= 28 && с.срок <= 42 ? 1 : 0), деталь: (с) => с.срокСлово || `week ${с.срок}`,
+    прим: [['the belly goes hard for a moment, a slow breath through it', 'stops mid-step until the tightness lets go']] },
+  { к: 'nest', гр: 'cuep', семья: 'preg', что: 'the last weeks of pregnancy', где: ['calm'], пауза: 10, сила: (с) => (с.знают && с.срок >= 34 && с.срок <= 42 ? 1 : 0), деталь: (с) => с.срокСлово || `week ${с.срок}`,
+    прим: [['folds and refolds the baby things that are already folded', 'sleeps propped up on pillows', 'checks again what is packed for the birth']] },
+  { к: 'crave', гр: 'cuep', семья: 'preg', что: 'pregnancy craving', где: ['calm'], пауза: 10, сила: (с) => (с.знают && с.тяга ? 1 : 0), деталь: (с) => с.тяга.slice(0, 40),
     прим: [['keeps thinking about it', 'eyes it the moment it appears']] },
   { к: 'milk', что: 'breastfeeding', где: ['calm', 'after'], сила: (с) => {
     if (!с.кормит) return 0;
@@ -537,7 +563,7 @@ export const ПРИМЕТЫ = [
   }, прим: [['a cramp in a calf', 'dry mouth, needs water'], ['over-sensitive now, flinching at a touch', 'muscles burning, shaking arms']] },
   { к: 'period', гр: 'cx', что: 'her period', где: ['sex'], сила: (с) => (с.фаза === 2 && /menstru|менстр|месячн/.test(с.фазаЦикла) ? 1 : 0),
     прим: [['blood on skin or sheets', 'a cramp that comes and goes']] },
-  { к: 'belly', гр: 'cx', что: 'pregnant belly', где: ['sex'], сила: (с) => (с.фаза === 2 && с.знают ? выше(с.срок, [20, 30]) : 0), деталь: (с) => `week ${с.срок}`,
+  { к: 'belly', гр: 'cx', что: 'pregnant belly', где: ['sex'], сила: (с) => (с.фаза === 2 && с.знают ? выше(с.срок, [20, 30]) : 0), деталь: (с) => с.срокСлово || `week ${с.срок}`,
     прим: [['the belly in the way, shifting to make room', 'a hand under the bump'], ['short of breath sooner', 'needs a pillow, slower']] },
   { к: 'milk', гр: 'cx', что: 'breastfeeding', где: ['sex'], сила: (с) => (с.фаза === 2 && с.кормит ? 1 : 0),
     прим: [['milk beading at the nipples', 'breasts tender and full under touch']] },
@@ -573,16 +599,18 @@ export function приметыЧеловека(з, игрок, имя, обще�
     const cx = п.гр === 'cx';
     if (cx && !((п.к === 'after' || п.к === 'firstafter') && с.фаза === 1 ? общее.послеВкл : общее.nsfw)) continue;
     if (!п.где.includes(вид) || !можно(п.гр || 'cue', п.к)) continue;
+    // Галка «Приметы беременности»: и группа cuep, и живот в близости.
+    if ((п.семья === 'preg' || п.к === 'belly') && settings.pregnancyCues === false) continue;
     const сила = Math.min(3, п.сила(с) || 0);
     if (!сила) continue;
     const наборы = typeof п.прим === 'function' ? п.прим(с) : п.прим;
-    итог.push({ к: п.к, гр: п.гр || 'cue', что: typeof п.что === 'function' ? п.что(с) : п.что, сила, деталь: п.деталь ? п.деталь(с) : '', строка: п.строка ? п.строка(с) : '', примеры: наборы[Math.min(сила, наборы.length) - 1], пауза: п.пауза, после: п.к === 'after' || п.к === 'firstafter' });
+    итог.push({ к: п.к, гр: п.гр || 'cue', семья: п.семья || '', что: typeof п.что === 'function' ? п.что(с) : п.что, сила, деталь: п.деталь ? п.деталь(с) : '', строка: п.строка ? п.строка(с) : '', примеры: наборы[Math.min(сила, наборы.length) - 1], пауза: п.пауза, после: п.к === 'after' || п.к === 'firstafter' });
   }
   return итог;
 }
 
 /** Общие сведения сцены для приметы: температура, время, одежда остальных, адреналин. */
-export function общееСцены(снимок, люди, { бой = false, nsfw = false, недавноБыло = () => false, первый = () => null, первыйБыл = () => null, размер = () => null, тугостьУ = () => null } = {}) {
+export function общееСцены(снимок, люди, { бой = false, nsfw = false, недавноБыло = () => false, первый = () => null, первыйБыл = () => null, размер = () => null, тугостьУ = () => null, срокВида = null } = {}) {
   const sc = снимок?.sc || {};
   const погода = полеВкл(settings, 'sc.Wt') ? sc.Wt : '';
   const cb = вкл('enableCombat') && снимок?.cb && typeof снимок.cb === 'object' ? снимок.cb : null;
@@ -607,6 +635,9 @@ export function общееСцены(снимок, люди, { бой = false, n
     // тех, кто в сцене, — только из включённого.
     сцена: (с) => люди.filter(ч => ч && ч.з && фазаБлизости(ч.з) === 2).map(ч => { const т = текстыБлизости(ч); return [т.nsfw, т.поза, т.звуки].join(' '); }).join(' ; '),
     недавноБыло, первый, первыйБыл, размер, тугостьУ,
+    // Срок вида для примет беременности: (з, игрок) → { неделя, толчки } или null.
+    // В main всегда null; функцию передаёт ветка species.
+    срокВида,
   };
 }
 

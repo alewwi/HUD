@@ -10,14 +10,35 @@
 // кладку, роды или вылупление. Модель плохо держит сроки в месяцы и годы —
 // HUD подсказывает их каждый ход, как течку у омегаверса.
 
-import { естьВиды } from '../species.js?v=23.90.47-species.1';
-import { календарьЧеловека, фактВида, видЧеловека } from './species-calendar.js?v=23.90.47-species.1';
-import { датаЗачатия, датаЗачатияРаскрытая, родыЧьи } from './conception.js?v=23.90.47-species.1';
-import { getSafeUserName } from '../utils.js?v=23.90.47-species.1';
+import { естьВиды } from '../species.js?v=23.90.48-species.1';
+import { календарьЧеловека, фактВида, видЧеловека, эквНеделя } from './species-calendar.js?v=23.90.48-species.1';
+import { датаЗачатия, датаЗачатияРаскрытая, родыЧьи } from './conception.js?v=23.90.48-species.1';
+import { getSafeUserName } from '../utils.js?v=23.90.48-species.1';
 
 function конецЧата() {
   try { const chat = window.SillyTavern?.getContext?.()?.chat; return Array.isArray(chat) ? chat.length - 1 : null; } catch (_) { return null; }
 }
+/**
+ * Срок вида для живых деталей (body-cues.js): человеческие недели по доле
+ * вынашивания (эквНеделя). null — человек не вида; неделя null — малыши не
+ * внутри (кладка, роды) или срока нет. толчки — только у живородящих: яйца
+ * внутри не толкаются.
+ */
+export function срокВидаДляПримет(з, игрок, T) {
+  if (!естьВиды() || !з || typeof з !== 'object' || !Number.isFinite(T)) return null;
+  const имя = игрок ? getSafeUserName() : String(з.N || '').trim();
+  if (!имя || !видЧеловека(з, имя)) return null;
+  const кто = игрок ? 'user' : 'char:' + имя;
+  let к = null;
+  try {
+    const роды = родыЧьи(кто);
+    к = календарьЧеловека({ имя, игрок, кто, данные: з, T, индекс: конецЧата(), зачатие: датаЗачатияРаскрытая(кто), зачатиеСкрытое: датаЗачатия(кто), прошлыеРоды: роды && Number.isFinite(роды.дата) ? роды.дата : null });
+  } catch (_) { к = null; }
+  const б = к && к.беременность;
+  const конец = б && б.этапы.find(э => э.событие === 'lay' || э.событие === 'birth');
+  return { неделя: б ? эквНеделя(б, T) : null, толчки: !!конец && конец.событие === 'birth' };
+}
+
 /** Блок для инструкции. снимок — последний HUD (короткие коды), T — момент его сцены. */
 export function скрытыеФактыВидов(снимок, T) {
   if (!естьВиды() || !снимок || typeof снимок !== 'object' || !Number.isFinite(T)) return '';

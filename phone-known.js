@@ -12,10 +12,27 @@
 // Каждое имя предлагается не больше ПОКАЗОВ раз за чат (метаданные чата):
 // если модель решила, что человек владельцу не знаком, заметка не висит вечно.
 
-import { namesLikelySame } from './names.js?v=23.90.47-species.1';
-import { имяБезПриставки } from './utils.js?v=23.90.47-species.1';
+import { namesLikelySame } from './names.js?v=23.90.48-species.1';
+import { имяБезПриставки } from './utils.js?v=23.90.48-species.1';
 
+import { наСдвиг } from './chat-shift.js?v=23.90.48-species.1';
 export const КЛЮЧ_МЕТЫ = 'hud_known_contacts';
+// Удалили сообщения выше (chat-shift.js): «at» — ответ, для которого имя
+// предложили; свайпы того же ответа показ не тратят. Номер — за сдвигом,
+// удалили сам ответ — показ возвращается.
+наСдвиг(({ новый }) => {
+  const м = (() => { try { const c = globalThis.SillyTavern?.getContext?.(); return c && (c.chatMetadata || c.chat_metadata) || null; } catch (_) { return null; } })();
+  const счёт = м && м[КЛЮЧ_МЕТЫ];
+  if (!счёт || typeof счёт !== 'object' || Array.isArray(счёт)) return false;
+  let изменено = false;
+  for (const [имя, з] of Object.entries(счёт)) {
+    if (!з || typeof з !== 'object' || !Number.isInteger(з.at)) continue;
+    const н = новый(з.at);
+    if (н === null) { счёт[имя] = { n: Math.max(0, (Number(з.n) || 0) - 1), at: null }; изменено = true; }
+    else if (н !== з.at) { з.at = н; изменено = true; }
+  }
+  return изменено;
+});
 export const ПОКАЗОВ = 2;
 export const НЕ_БОЛЬШЕ = 12;
 

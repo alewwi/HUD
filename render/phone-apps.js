@@ -16,12 +16,12 @@
 // Схема города выводится из названий мест: одно и то же место всегда на
 // одной и той же точке. Это набросок, а не навигатор.
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.47-species.1';
-import { английский } from '../i18n.js?v=23.90.47-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.47-species.1';
-import { G_ICONS } from './icons.js?v=23.90.47-species.1';
-import { контактСНастоящимИменем, ложноеИмяHTML, меткаЛожногоИмени } from './phone-common.js?v=23.90.47-species.1';
-import { лицо } from './phone-extra.js?v=23.90.47-species.1';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.48-species.1';
+import { английский } from '../i18n.js?v=23.90.48-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.48-species.1';
+import { G_ICONS } from './icons.js?v=23.90.48-species.1';
+import { контактСНастоящимИменем, ложноеИмяHTML, меткаЛожногоИмени } from './phone-common.js?v=23.90.48-species.1';
+import { лицо } from './phone-extra.js?v=23.90.48-species.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -126,8 +126,9 @@ export function buildContactsApp(contacts, { владелец = '', чаты = [
 // Строка поиска и ярлыки — рисунок, как в приложении. Недавние запросы по
 // касанию «всплывают», как пилюли в карточке (events.js → fx-tap).
 export function buildSearchApp(search) {
-  // Последний набранный запрос — сверху: склейка ходов дописывает новые в конец.
-  const запросы = (Array.isArray(search) ? search : []).map(текст).filter(q => q && !пусто(q)).reverse();
+  // Последний набранный запрос — сверху: склейка ходов отдаёт новые первыми
+  // (carryover.js → новыеСверху).
+  const запросы = (Array.isArray(search) ? search : []).map(текст).filter(q => q && !пусто(q));
   const строка = `<div class="hud-ps-bar" aria-hidden="true">${И.glass}<span class="hud-ps-hint">Поиск в Google или URL</span><span class="hud-ps-tools"><span class="hud-ps-mic">${И.mic}</span><span class="hud-ps-lens">${И.lens}</span></span></div>`;
   const ярлык = (ико, подпись, тон) => `<span class="hud-ps-tile" style="--t:${тон}"><span class="hud-ps-tile-i">${ико}</span><span class="hud-ps-tile-l">${подпись}</span></span>`;
   const ярлыки = `<div class="hud-ps-tiles" aria-hidden="true">${ярлык(И.image, 'Картинки', '#5b9cf5')}${ярлык(И.translate, 'Перевод', '#4fc28a')}${ярлык(И.music, 'Музыка', '#e46aa8')}${ярлык(И.pin, 'Места', '#f0a03c')}</div>`;
