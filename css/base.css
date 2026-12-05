@@ -4357,7 +4357,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-phone-emulator {
   position: relative;
   width: min(100%, 430px);
-  min-height: 610px;
+  min-height: calc(var(--hud-ph, 610px) + 2 * var(--hud-phone-frame-w, 9px));
   margin: 0 auto;
   overflow: hidden;
   isolation: isolate;
@@ -4370,7 +4370,19 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   pointer-events:none;
 }
 .hud-phone-lockscreen,
-.hud-phone-unlocked { min-height:610px; position:relative; }
+.hud-phone-unlocked { min-height:var(--hud-ph, 610px); position:relative; }
+/* Телефон одной высоты: главный экран и каждое приложение — ровно экран
+   аппарата, что длиннее — листается внутри, а не вытягивает телефон.
+   Высота — --hud-ph: «📱 Высота телефона» в настройках (--hud-phone-h на ПК,
+   --hud-phone-h-narrow на узком экране), без неё 610px / 520px. */
+.hud-phone-emulator { --hud-ph: var(--hud-phone-h, 610px); --hud-ph-mode: pc; }
+.hud-phone-unlocked { height:var(--hud-ph, 610px); }
+.hud-phone-unlocked > .hud-phone-home-wrap > .hud-phone-home-screen {
+  flex:1 1 auto; height:100%; min-height:0; box-sizing:border-box;
+  overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none;
+}
+/* Полосы нет, как у настоящего экрана: подсказка — плитки, обрезанные краем. */
+.hud-phone-unlocked > .hud-phone-home-wrap > .hud-phone-home-screen::-webkit-scrollbar { width:0; height:0; }
 .hud-phone-lockscreen { display:flex; flex-direction:column; align-items:center; padding:18px 18px 30px; text-align:center; }
 .hud-phone-statusline,
 .hud-phone-top-status { display:flex; justify-content:space-between; width:100%; box-sizing:border-box; font-size:11px; color:rgba(255,255,255,.82); }
@@ -4496,8 +4508,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-phone-empty-line { padding:14px; text-align:center; opacity:.5; }
 
 @media (max-width:600px) {
-  .hud-phone-emulator { min-height:560px; }
-  .hud-phone-lockscreen,.hud-phone-unlocked { min-height:560px; }
+  .hud-phone-emulator { --hud-ph: var(--hud-phone-h-narrow, 520px); --hud-ph-mode: narrow; }
   .hud-phone-lock-time { margin-top:72px; font-size:58px; }
   .hud-phone-home-screen { min-height:490px; padding-left:12px; padding-right:12px; }
   .hud-phone-app > span { width:48px; height:48px; font-size:23px; }
@@ -4505,8 +4516,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
-  .hud-phone-emulator { min-height:560px; }
-  .hud-phone-lockscreen,.hud-phone-unlocked { min-height:560px; }
+  .hud-phone-emulator { --hud-ph: var(--hud-phone-h-narrow, 520px); --hud-ph-mode: narrow; }
   .hud-phone-lock-time { margin-top:72px; font-size:58px; }
   .hud-phone-home-screen { min-height:490px; padding-left:12px; padding-right:12px; }
   .hud-phone-app > span { width:48px; height:48px; font-size:23px; }

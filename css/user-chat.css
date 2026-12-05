@@ -507,3 +507,33 @@
   color: rgba(226,232,240,.85); background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 14%, transparent);
   border-left: 2px solid var(--hud-accent, #8c5ad2);
 }
+
+/* --- «Другой ответ»: перегенерация ответа в переписке (user-chat-ui.js) ------- */
+.hud-uc-regen-row { display: flex; justify-content: center; padding: 2px 0 6px; }
+.hud-uc-regen {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 26px; padding: 3px 11px 3px 9px;
+  border-radius: 13px; cursor: pointer; font: inherit; font-size: .72em; line-height: 1.2;
+  color: rgba(226,232,240,.78);
+  border: 1px solid color-mix(in srgb, var(--hud-accent, #8c5ad2) 38%, transparent);
+  background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 10%, transparent);
+  transition-property: color, background-color, border-color, scale; transition-duration: 150ms; transition-timing-function: ease-out;
+}
+.hud-uc-regen:active { scale: .96; }
+.hud-uc-regen:focus-visible { outline: 2px solid var(--hud-accent, #8c5ad2); outline-offset: 2px; }
+.hud-uc-regen-ico {
+  width: 13px; height: 13px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  /* Крутится, пока мышь над кнопкой; ушла — замирает там, где была. */
+  animation: hud-uc-regen-spin 1.6s linear infinite; animation-play-state: paused;
+}
+@keyframes hud-uc-regen-spin { to { rotate: 360deg; } }
+@media (hover: hover) and (pointer: fine) {
+  .hud-uc-regen:hover { color: #fff; background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 22%, transparent); border-color: color-mix(in srgb, var(--hud-accent, #8c5ad2) 70%, transparent); }
+  .hud-uc-regen:hover .hud-uc-regen-ico { animation-play-state: running; }
+}
+@media (prefers-reduced-motion: reduce) { .hud-uc-regen-ico { animation: none; } }
+.hud-uc-regen-undo { margin-left: 6px; }
+.hud-uc-status .hud-uc-retry + .hud-uc-regen-undo { margin-left: 6px; }
+.hud-uc-status > span + .hud-uc-regen-undo { margin-left: auto; }
+/* Пока печатается другой ответ: прежний спрятан (в HUD он цел), кнопки «Другой ответ» нет. */
+.hud-phone-chat-area > .hud-uc-regen-old,
+.hud-phone-subbody.hud-uc-regen-wait .hud-uc-regen-row { display: none !important; }

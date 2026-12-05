@@ -5,44 +5,47 @@
 // грузится через import() в конце запуска (загрузитьПанельНастроек): для
 // первой отрисовки чата она не нужна.
 
-import { показатьЧтоНового } from './whats-new.js?v=23.90.53-omega.1';
-import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.53-omega.1';
-import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.90.53-omega.1';
-import { показатьГайд } from './guide.js?v=23.90.53-omega.1';
-import { settings, defaultSettings } from './settings.js?v=23.90.53-omega.1';
-import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.53-omega.1';
-import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.53-omega.1';
-import { видБлока } from './render/views.js?v=23.90.53-omega.1';
-import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.53-omega.1';
-import { escapeHtml } from './utils.js?v=23.90.53-omega.1';
-import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.53-omega.1';
-import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.53-omega.1';
-import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.53-omega.1';
-import { разметкаСвоихВторичных, подключитьСвоиВторичные } from './omega-kinds.js?v=23.90.53-omega.1';
-import { убратьМетку } from './hud-erase.js?v=23.90.53-omega.1';
-import { убратьЛетопись } from './chronicle-store.js?v=23.90.53-omega.1';
-import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.53-omega.1';
+import { показатьЧтоНового } from './whats-new.js?v=23.90.54-omega.1';
+import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.54-omega.1';
+import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.90.54-omega.1';
+import { показатьГайд } from './guide.js?v=23.90.54-omega.1';
+import { settings, defaultSettings } from './settings.js?v=23.90.54-omega.1';
+import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.54-omega.1';
+import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.54-omega.1';
+import { видБлока } from './render/views.js?v=23.90.54-omega.1';
+import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.54-omega.1';
+import { escapeHtml } from './utils.js?v=23.90.54-omega.1';
+import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.54-omega.1';
+import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.54-omega.1';
+import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.54-omega.1';
+import { разметкаСвоихВторичных, подключитьСвоиВторичные } from './omega-kinds.js?v=23.90.54-omega.1';
+import { убратьМетку } from './hud-erase.js?v=23.90.54-omega.1';
+import { убратьЛетопись } from './chronicle-store.js?v=23.90.54-omega.1';
+import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.54-omega.1';
 
 // Пункты меню языка: русский, английский, собранные из таблиц и свой файл.
 const optionЯзыков = () => языкиМеню().map(я => `<option value="${escapeHtml(я.code)}" ${кодЯзыка() === я.code ? 'selected' : ''}>${escapeHtml(я.name)}</option>`).join('');
-import { уверены } from './confirm-erase.js?v=23.90.53-omega.1';
-import { промптАссистента, встроенныйПромптАссистента } from './render/assistant-prompt.js?v=23.90.53-omega.1';
-import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.53-omega.1';
-import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.53-omega.1';
-import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.53-omega.1';
-import { clearReactions, вернутьКарточку } from './events.js?v=23.90.53-omega.1';
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.53-omega.1';
-import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.53-omega.1';
-import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.53-omega.1';
-import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.90.53-omega.1';
-import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.53-omega.1';
-import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.53-omega.1';
-import { меткаШапки } from './render/topbar-icons.js?v=23.90.53-omega.1';
-import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.53-omega.1';
-import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.53-omega.1';
-import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.90.53-omega.1';
-import { перевестиДружелюбие } from './settings-friendly.js?v=23.90.53-omega.1';
-import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.90.53-omega.1';
+import { уверены } from './confirm-erase.js?v=23.90.54-omega.1';
+import { промптАссистента, встроенныйПромптАссистента } from './render/assistant-prompt.js?v=23.90.54-omega.1';
+import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.54-omega.1';
+import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.54-omega.1';
+import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.54-omega.1';
+import { clearReactions, вернутьКарточку } from './events.js?v=23.90.54-omega.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.54-omega.1';
+import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.54-omega.1';
+import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.54-omega.1';
+import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.90.54-omega.1';
+import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.54-omega.1';
+import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.54-omega.1';
+import { меткаШапки } from './render/topbar-icons.js?v=23.90.54-omega.1';
+import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.54-omega.1';
+import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.54-omega.1';
+import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.90.54-omega.1';
+import { перевестиДружелюбие } from './settings-friendly.js?v=23.90.54-omega.1';
+import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.90.54-omega.1';
+
+/** Свой телефон или переписка от лица игрока: настройкам ответов в переписке есть что настраивать. */
+const ответыИгрока = () => settings.userChat !== false || settings.phoneOwner === 'user' || settings.phoneOwner === 'both';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyThemeColors, cachedChatContainer, enforceCardLimit, getAvailableHudLorebooks, getStContextSafe, hudVersionLabel, processAllMessages, restoreEvictedCard, safeProcessMessage, saveSettings, setupPerformanceObserver, showHudToast, updatePerformanceMode, запланироватьОблегчение, наЭкране, открытьКастомизацию, списокПрофилей.
@@ -203,9 +206,9 @@ export function addSettingsUI() {
             ${ГАЛКИ_АВАТАРОК.map(([k, label, tip]) => `<label title="${tip}"><input type="checkbox" data-phone-ava-key="${k}" ${settings[k] !== false ? 'checked' : ''}> ${label}</label>`).join('')}
           </div>
           <div class="hud-set-subhead">✍️ Переписка от лица игрока</div>
-          ${галка('hud-user-chat', settings.userChat !== false, '✍️ Переписка от лица игрока', 'Своего телефона у вас нет — пишете в телефоне персонажа: в чате с вами появляется поле ввода, «+» (голосовое, фото, видео, звонок, опрос), а карандаш в «Сообщениях» начинает чат. Другим персонажам — через «Перехваты». Ответ пишет модель отдельным запросом и вставляет прямо в последний HUD, нового сообщения в чате нет. Переписка остаётся в том свайпе, где её писали.')}
+          ${галка('hud-user-chat', settings.userChat !== false, '✍️ Переписка от лица игрока', 'Своего телефона у вас нет — пишете в телефоне персонажа: в чате с вами появляется поле ввода, «+» (голосовое, фото, видео, звонок, опрос), а карандаш в «Сообщениях» начинает чат. Другим персонажам — через «Перехваты». Ответ пишет модель отдельным запросом и вставляет прямо в последний HUD, нового сообщения в чате нет. Переписка остаётся в том свайпе, где её писали. В своём телефоне (📱 «Чей телефон» — юзера или оба) писать можно всегда, с этой галкой и без.')}
           <label class="hud-set-check hud-user-chat-ctx" ${settings.userChat !== false ? '' : 'hidden'} title="Телефон персонажа оказался у вас в руках: владелец уснул, ушёл в душ, отдал телефон сам — или вы его стащили. Нажмите «Взять телефон» над списком чатов (или модель сама отметит это). Заблокированный — только читать, пока не скажете, как открыли. Открытый — пишите контактам от имени владельца: они отвечают владельцу и не знают, что это вы, а модель в следующем ответе знает всё. Смотреть телефон как зритель можно всегда."><input type="checkbox" id="hud-phone-hand" ${settings.phoneHand !== false ? 'checked' : ''}><span>✋ Чужая рука</span></label>
-          <div class="hud-set-apps hud-user-chat-ctx" ${settings.userChat !== false ? '' : 'hidden'}>
+          <div class="hud-set-apps hud-user-chat-ctx is-reply-ctx" ${ответыИгрока() ? '' : 'hidden'}>
             <label title="Описание, характер и сценарий карточки — когда отвечает персонаж карточки"><input type="checkbox" data-uc-set="userChatCard" ${settings.userChatCard !== false ? 'checked' : ''}> 🪪 Карточка</label>
             <label title="Описание вашей персоны"><input type="checkbox" data-uc-set="userChatPersona" ${settings.userChatPersona !== false ? 'checked' : ''}> 🙂 Персона</label>
             <label title="Снимок последнего HUD: где все, настроение, отношения, телефон"><input type="checkbox" data-uc-set="userChatHud" ${settings.userChatHud !== false ? 'checked' : ''}> 📊 HUD</label>
@@ -213,8 +216,8 @@ export function addSettingsUI() {
             <label title="Своя картинка из галереи уходит модели самой картинкой — большинство моделей видят фото и мемы. Если модель или источник картинки не принимают, ответ придёт по описанию"><input type="checkbox" data-uc-set="userChatImages" ${settings.userChatImages !== false ? 'checked' : ''}> 🖼️ Картинки модели</label>
             <label title="Сказать следующему ответу модели, что вы переписывались: персонаж будет это знать. Только в следующий ответ"><input type="checkbox" data-uc-set="userChatNote" ${settings.userChatNote !== false ? 'checked' : ''}> 📨 В следующий ответ</label>
           </div>
-          <label class="hud-set-check hud-user-chat-ctx" ${settings.userChat !== false ? '' : 'hidden'} title="Сколько последних сообщений чата Таверны (без блоков HUD) видит модель, когда отвечает в переписке. 0 — ни одного">💬 Сообщений истории в ответ: ${число('hud-user-chat-history', 0, 30, settings.userChatHistory ?? 6, 52)}</label>
-          <label class="hud-set-check hud-user-chat-ctx" ${settings.userChat !== false ? '' : 'hidden'} title="Лимит ответа в переписке. Рассуждающим моделям нужно больше">✍️ Лимит токенов ответа: ${число('hud-user-chat-tokens', 256, 16000, settings.userChatMaxTokens ?? 2048, 70, 256)}</label>
+          <label class="hud-set-check hud-user-chat-ctx is-reply-ctx" ${ответыИгрока() ? '' : 'hidden'} title="Сколько последних сообщений чата Таверны (без блоков HUD) видит модель, когда отвечает в переписке. 0 — ни одного">💬 Сообщений истории в ответ: ${число('hud-user-chat-history', 0, 30, settings.userChatHistory ?? 6, 52)}</label>
+          <label class="hud-set-check hud-user-chat-ctx is-reply-ctx" ${ответыИгрока() ? '' : 'hidden'} title="Лимит ответа в переписке. Рассуждающим моделям нужно больше">✍️ Лимит токенов ответа: ${число('hud-user-chat-tokens', 256, 16000, settings.userChatMaxTokens ?? 2048, 70, 256)}</label>
           <div class="hud-set-subhead">📡 Чужие телефоны</div>
           ${галка('hud-enable-intercepts', settings.enableIntercepts, '📡 Перехваты (чужие телефоны)', 'Чужие разговоры, которые ваш персонаж знать не должен: переписки между другими, звонки, обрывки')}
         `, '', 'hud-era-block', `data-era="modern" ${старина() ? 'hidden' : ''}`)}
@@ -463,6 +466,8 @@ export function addSettingsUI() {
         ${галка('hud-summary-cards', settings.summaryCards !== false, '📋 Сводки HUD в тексте — карточкой', 'Строки [HUD_SUMMARY] … [/HUD_SUMMARY] в сообщениях (в старых и вычищенных чатах) показываются карточкой: дата, время и погода значками, люди по местам, событие и новое. Нажатие раскрывает полный HUD этого сообщения, если он в нём есть. Только вид: текст сообщения не меняется.')}
         <label class="hud-set-check" title="Выше этой высоты вкладка «Память» прокручивается внутри карточки, а не растягивает её. 0 — такой же высоты, как остальные вкладки. Только вид: в запрос это не уходит.">📏 Максимальная высота Памяти (0 — как у вкладок): ${число('hud-memory-max-height', 0, 1500, Number(settings.memoryMaxHeight) || 0, 70)} px</label>
         <label class="hud-set-check" title="Персонаж, вы, дневник, мир, сны, питомцы и остальные вкладки. Содержимое выше этого значения прокручивается внутри вкладки. Память по умолчанию такой же высоты, свою можно задать строкой выше.">📏 Максимальная высота вкладок (0 — стандартная): ${число('hud-tab-max-height', 0, 1500, settings.tabMaxHeight || 0, 70)} px</label>
+        <label class="hud-set-check" title="Высота телефона во вкладке карточки. Главный экран и все приложения — ровно этой высоты, что длиннее — листается внутри. 0 — стандартная: 610 px. Плавающий телефон подстраивается под окно сам.">📱 Высота телефона на ПК (0 — стандартная): ${число('hud-phone-height', 0, 1200, settings.phoneHeight || 0, 70)} px</label>
+        <label class="hud-set-check" title="То же для телефона и узкой карточки HUD. 0 — стандартная: 520 px.">📱 Высота телефона на узком экране (0 — стандартная): ${число('hud-phone-height-narrow', 0, 1200, settings.phoneHeightNarrow || 0, 70)} px</label>
 
         ${подгруппа('🧷 Списки из прошлых ходов', `
           ${галка('hud-carry-over', settings.carryOver !== false, '🧷 Держать списки из прошлых ходов', 'Переписки, секреты, важное, заметки, календарь и новости из прошлых ходов остаются на экране, даже если модель перестала их повторять. Работает только на отрисовке: в запрос к модели не уходит ни одного лишнего символа.')}
@@ -519,7 +524,7 @@ export function addSettingsUI() {
           ${галка('hud-stream-rescue', settings.hudStreamRescue !== false, '↺ Возвращать HUD из потока', 'Модель написала HUD, а в сообщение он не попал: его вырезала регулярка (Regex → AI Output), обрезка незаконченных предложений или стоп-строка. HUD берёт блок из сырого текста потока и дописывает его обратно — бесплатно, без «Создать HUD» и нового запроса. На карточке остаётся пометка «HUD вернули из потока». Работает только с потоковым выводом.')}
           ${галка('hud-consistency-check', settings.hudConsistencyCheck === true, '🧮 Противоречия с бытом', 'Вдобавок к полноте: сытость высокая, а по журналу не ели 7 часов и больше и в этом ходе о еде ни слова; баланс сдвинулся без единой транзакции. Тогда HUD считается неполным — так же досоздаётся или предупреждает, как выбрано выше. Нужна вкладка «Быт».')}
           ${галка('hud-ask-contradictions', settings.askContradictions === true, '⚖️ Спрашивать о расхождениях', 'Где HUD считает сам (срок беременности, вес, сон и бодрость, сытость, баланс), а модель написала другое, HUD не исправляет молча: спрашивает, что верно и почему возникло расхождение. Пока ответа нет, остаётся написанное моделью. Можно задать своё значение, от него HUD будет считать дальше. Решённое повторно не спрашивается.')}
-          ${галка('hud-fill-gaps', settings.hudFillGaps !== false, '🧩 Дописывать пропущенное', 'С инструкцией нового ответа — короткая просьба: если в прошлом HUD не было обязательного (мысли, дневник, гороскоп), включить это сейчас; если в быте еда без подробностей («поели», «семейный ужин»), дописать в таймлайн, что ели, с прежним временем. Это не перегенерация: просьба едет вместе с обычным запросом.')}
+          ${галка('hud-fill-gaps', settings.hudFillGaps !== false, '🧩 Дописывать пропущенное', 'С инструкцией нового ответа — короткая просьба: если в прошлом HUD не было обязательного (мысли, дневник, гороскоп), включить это сейчас; если в быте еда без подробностей («поели», «семейный ужин»), дописать в таймлайн, что ели, с прежним временем. Свайп, «Перегенерировать» и 🔄 тоже напомнят, чего не было в отвергнутом варианте. Лишнего запроса нет: просьба едет вместе с обычным.')}
           ${галка('hud-adapt-prompt', settings.hudAdaptPrompt !== false, '🎯 Напоминать про поля, которые модель пропускает', 'Если модель в этом чате регулярно оставляет пустыми мысли, дневник или гороскоп (больше трети ходов из последних 50, минимум 12), — короткая строка-напоминание в инструкции. Не больше трёх полей; счёт отдельный для каждой модели. Видно в бюджете токенов.')}
         `)}
 
@@ -886,7 +891,7 @@ export function addSettingsUI() {
     const новая = document.getElementById('hud-settings-wrapper');
     if (новая && родитель) { родитель.insertBefore(новая, сосед); новая.open = открыта; }
     основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
-    import('./render/music.js?v=23.90.53-omega.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
+    import('./render/music.js?v=23.90.54-omega.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
     основа.showHudToast('success', 'Настройки загружены', 'Всё уже применилось.');
   });
 
@@ -1359,7 +1364,7 @@ export function addSettingsUI() {
     // за собой окно и вёрстку отчёта. Версию пишем литералом — её
     // подменяет bump-version.cjs, как и во всех остальных импортах.
     try {
-      const mod = await import('./render/archive.js?v=23.90.53-omega.1');
+      const mod = await import('./render/archive.js?v=23.90.54-omega.1');
       mod.openArchiveDialog();
     } catch (e) {
       console.error('[TavernOS HUD] Архив не открылся:', e);
@@ -1372,10 +1377,13 @@ export function addSettingsUI() {
       основа.saveSettings();
     });
   });
+  // Ответы в переписке (контекст, история, лимит) нужны и своему телефону игрока,
+  // даже когда «Переписка от лица игрока» (телефон персонажа) выключена.
+  const показатьОтветыИгрока = () => document.querySelectorAll('.hud-user-chat-ctx').forEach(у => { у.hidden = у.classList.contains('is-reply-ctx') ? !ответыИгрока() : settings.userChat === false; });
   // Переписка от лица игрока (user-chat-ui.js): поле ввода и что идёт в ответ.
   document.getElementById('hud-user-chat')?.addEventListener('change', (e) => {
     settings.userChat = e.target.checked;
-    document.querySelectorAll('.hud-user-chat-ctx').forEach(у => { у.hidden = !e.target.checked; });
+    показатьОтветыИгрока();
     основа.saveSettings();
     основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
   });
@@ -1400,6 +1408,7 @@ export function addSettingsUI() {
   document.getElementById('hud-phone-owner')?.addEventListener('change', (e) => {
     settings.phoneOwner = ['user', 'both'].includes(e.target.value) ? e.target.value : 'char';
     основа.saveSettings();
+    показатьОтветыИгрока();
     const away = document.getElementById('hud-phone-away');
     if (away) {
       const ярлык = away.closest('label');
@@ -1515,6 +1524,9 @@ export function addSettingsUI() {
   document.getElementById('hud-baby-facts')?.addEventListener('change', (e) => { settings.babyFactsToModel = e.target.value === 'off' ? 'off' : 'hidden'; основа.saveSettings(); });
   document.getElementById('hud-memory-max-height').addEventListener('change', (e) => { let v=parseInt(e.target.value,10); if(isNaN(v) || v<=0) v=0; else v=Math.max(200,Math.min(1500,v)); settings.memoryMaxHeight=v; e.target.value=v; основа.saveSettings(); основа.applyThemeColors(); });
   document.getElementById('hud-tab-max-height').addEventListener('change', (e) => { let v = parseInt(e.target.value, 10); if (isNaN(v) || v <= 0) v = 0; else v = Math.max(200, Math.min(1500, v)); settings.tabMaxHeight = v; e.target.value = v; основа.saveSettings(); основа.applyThemeColors(); });
+  for (const [id, ключ] of [['hud-phone-height', 'phoneHeight'], ['hud-phone-height-narrow', 'phoneHeightNarrow']]) {
+    document.getElementById(id)?.addEventListener('change', (e) => { let v = parseInt(e.target.value, 10); if (isNaN(v) || v <= 0) v = 0; else v = Math.max(360, Math.min(1200, v)); settings[ключ] = v; e.target.value = v; основа.saveSettings(); основа.applyThemeColors(); });
+  }
   
 
   populateHudLorebookSelect();
@@ -1705,7 +1717,7 @@ export function addSettingsUI() {
   [['hud-music-enable', 'enableMusic'], ['hud-music-auto', 'musicAuto'], ['hud-music-verify', 'musicVerify'], ['hud-music-line', 'musicSceneLine'], ['hud-music-player', 'musicPlayer']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.53-omega.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
+      import('./render/music.js?v=23.90.54-omega.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
     });
   });
   document.getElementById('hud-music-profile').addEventListener('change', (e) => { settings.musicProfileId = e.target.value || ''; основа.saveSettings(); });
@@ -1740,20 +1752,20 @@ export function addSettingsUI() {
     ['hud-music-free-fonau', 'musicFreeFonau'], ['hud-music-free-audius', 'musicFreeAudius'], ['hud-music-free-incompetech', 'musicFreeIncompetech'], ['hud-music-free-commons', 'musicFreeCommons']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.53-omega.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
+      import('./render/music.js?v=23.90.54-omega.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
     });
   });
   [['hud-music-liked-clear', 'musicLiked'], ['hud-music-banned-clear', 'musicBanned']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('click', async () => {
       if ((settings[ключ] || []).length && !await уверены({ текст: ключ === 'musicLiked' ? 'Весь список понравившихся треков очистится.' : 'Весь список запрещённых треков очистится.', кнопка: 'Очистить' })) return;
       settings[ключ] = []; основа.saveSettings(); вкусМузыки();
-      import('./render/music.js?v=23.90.53-omega.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      import('./render/music.js?v=23.90.54-omega.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
   [['hud-music-medieval', 'musicMedieval'], ['hud-music-style', 'musicStyle'], ['hud-music-source', 'musicSource']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.value; основа.saveSettings();
-      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.53-omega.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.54-omega.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
 

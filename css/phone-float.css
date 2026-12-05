@@ -152,13 +152,14 @@
 .hud-pf .hud-pf-mes .hud-phone-emulator,
 .hud-pf .hud-pf-mes .hud-phone-lockscreen,
 .hud-pf .hud-pf-mes .hud-phone-unlocked { min-height: var(--hud-pf-ph) !important; }
-.hud-pf .hud-pf-mes .hud-phone-home-screen { min-height: calc(var(--hud-pf-ph) - 70px) !important; }
+/* Высоту в руке задаёт окно, а не настройка «Высота телефона»; главный экран
+   и приложения — того же размера, длинное листается внутри (base.css, --hud-ph). */
+.hud-pf .hud-pf-mes .hud-phone-emulator { --hud-ph: var(--hud-pf-ph); --hud-ph-mode: float; }
 /* Открыто приложение (чат, заметки) — аппарат не выше видимой части окна:
    лента листается внутри, строка ввода остаётся на экране, а не под
-   клавиатурой. Высоту задаёт домашний экран под приложением, поэтому его
-   обёртку и ограничиваем; на высоком экране ограничение не достаётся. */
+   клавиатурой. Экран аппарата — ровно --hud-ph, так что хватает поменять
+   высоту; на высоком экране она та же, что у главного экрана. */
 .hud-pf .hud-pf-mes .hud-phone-emulator:has(.hud-phone-app-view.active) { --hud-pf-ph: max(260px, min(800px, calc(var(--hud-pf-h, 100dvh) - 92px))); }
-.hud-pf .hud-pf-mes .hud-phone-unlocked:has(.hud-phone-app-view.active) .hud-phone-home-wrap { max-height: calc(var(--hud-pf-ph) - 54px); }
 .hud-pf-hold, .hud-pf-bar { max-width: 400px; }
 
 /* Телефона в ходе нет. */

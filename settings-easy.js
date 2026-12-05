@@ -21,12 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.53-omega.1';
-import { escapeHtml } from './utils.js?v=23.90.53-omega.1';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.53-omega.1';
-import { т } from './i18n.js?v=23.90.53-omega.1';
-import { выборСводки } from './summary-fields.js?v=23.90.53-omega.1';
-import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.53-omega.1';
+import { settings, defaultSettings } from './settings.js?v=23.90.54-omega.1';
+import { escapeHtml } from './utils.js?v=23.90.54-omega.1';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.54-omega.1';
+import { т } from './i18n.js?v=23.90.54-omega.1';
+import { выборСводки } from './summary-fields.js?v=23.90.54-omega.1';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.54-omega.1';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -496,7 +496,7 @@ export const ТОНКИЕ = ['hud-secrets-grid', 'hud-secrets-raise', 'hud-famil
   'hud-preg-serious', 'hud-preg-reveal', 'hud-enable-exams', 'hud-enable-threat', 'hud-enable-loss', 'hud-baby-years', 'hud-babies-open', 'hud-baby-facts',
   'hud-life-to-model', 'hud-sleep-norm', 'hud-enable-rest', 'hud-enable-sceneclock', 'hud-combat-prompt',
   'hud-holiday-reminder', 'hud-holiday-prep', 'hud-powers-body', 'hud-knowledge-line', 'hud-user-all-fields',
-  'hud-table-lang-values', 'hud-wind-unit', 'hud-chat-translation', 'hud-summary-cards', 'hud-memory-max-height', 'hud-tab-max-height',
+  'hud-table-lang-values', 'hud-wind-unit', 'hud-chat-translation', 'hud-summary-cards', 'hud-memory-max-height', 'hud-tab-max-height', 'hud-phone-height', 'hud-phone-height-narrow',
   'hud-enable-attn', 'hud-enable-hints', 'hud-music-profile', 'hud-music-timeout', 'hud-music-tokens', 'hud-music-medieval', 'hud-music-style',
   'hud-music-verify', 'hud-music-search-ne', 'hud-music-search-qq', 'hud-music-line'];
 function разметитьТонкие(корень) {

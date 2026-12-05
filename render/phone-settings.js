@@ -11,16 +11,16 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.53-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.53-omega.1';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.53-omega.1';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.53-omega.1';
-import { т, английский } from '../i18n.js?v=23.90.53-omega.1';
-import { G_ICONS } from './icons.js?v=23.90.53-omega.1';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.53-omega.1';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.53-omega.1';
-import { makeFontOptions } from '../fonts.js?v=23.90.53-omega.1';
-import { яркость } from '../contrast.js?v=23.90.53-omega.1';
+import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.54-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.54-omega.1';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.54-omega.1';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.54-omega.1';
+import { т, английский } from '../i18n.js?v=23.90.54-omega.1';
+import { G_ICONS } from './icons.js?v=23.90.54-omega.1';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.54-omega.1';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.54-omega.1';
+import { makeFontOptions } from '../fonts.js?v=23.90.54-omega.1';
+import { яркость } from '../contrast.js?v=23.90.54-omega.1';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -525,6 +525,81 @@ function темыРазметка() {
     + `<div class="hud-ppreset-save"><input type="text" maxlength="32" placeholder="Название" data-pset-preset-name aria-label="Название пресета"><button type="button" data-pset-preset-save>Сохранить текущий</button></div></div>`;
 }
 
+// --- Высота экрана -------------------------------------------------------------
+// Та же настройка, что «📱 Высота телефона» в панели расширения: общая для всех
+// телефонов, у ПК и узкого экрана своя. Какой режим у этого телефона — метка
+// --hud-ph-mode из стилей (base.css, phone-float.css): pc / narrow / float.
+export const ВЫСОТА_ТЕЛЕФОНА = {
+  pc: { ключ: 'phoneHeight', имя: '--hud-phone-h', стандарт: 610, поле: 'hud-phone-height' },
+  narrow: { ключ: 'phoneHeightNarrow', имя: '--hud-phone-h-narrow', стандарт: 520, поле: 'hud-phone-height-narrow' },
+};
+export const ВЫСОТА_ОТ = 360, ВЫСОТА_ДО = 1200, ВЫСОТА_ПОЛЗУНОК_ДО = 1000;
+/** 0 или число вне границ → 0 (стандартная), иначе в пределах 360…1200. */
+export function высотаИз(v) { const n = parseInt(v, 10); return !Number.isFinite(n) || n <= 0 ? 0 : Math.max(ВЫСОТА_ОТ, Math.min(ВЫСОТА_ДО, n)); }
+/** Переменные высоты на корне по настройкам; true — что-то поменялось. */
+export function применитьВысотуТелефона(root, s = settings) {
+  if (!root || !root.style) return false;
+  let было = false;
+  for (const р of Object.values(ВЫСОТА_ТЕЛЕФОНА)) {
+    const px = высотаИз(s[р.ключ]);
+    const старое = root.style.getPropertyValue(р.имя);
+    if (px) root.style.setProperty(р.имя, px + 'px'); else root.style.removeProperty(р.имя);
+    if (root.style.getPropertyValue(р.имя) !== старое) было = true;
+  }
+  return было;
+}
+function режимВысоты(корпус) {
+  if (!корпус || typeof getComputedStyle !== 'function' || !корпус.isConnected) return 'pc';
+  if (корпус.closest('[data-hud-phone="keypad"]')) return 'keypad';
+  const р = getComputedStyle(корпус).getPropertyValue('--hud-ph-mode').trim();
+  return р === 'narrow' || р === 'float' ? р : 'pc';
+}
+function высотаРазметка(корпус) {
+  const р = режимВысоты(корпус);
+  if (р === 'float') return '<p class="hud-pset-hint">Высота экрана: в руке телефон подстраивается под окно сам.</p>';
+  if (р === 'keypad') return '<p class="hud-pset-hint">Высота экрана: у кнопочного телефона своя, небольшая.</p>';
+  const в = ВЫСОТА_ТЕЛЕФОНА[р];
+  const своя = высотаИз(settings[в.ключ]);
+  const з = своя || в.стандарт;
+  return строка('Высота экрана', `<input type="range" data-pset-height="${р}" min="${ВЫСОТА_ОТ}" max="${Math.max(ВЫСОТА_ПОЛЗУНОК_ДО, з)}" step="10" value="${з}" aria-label="${т('Высота экрана')}"><span>${з} px</span>`)
+    + `<div class="hud-pset-hint"><span>${р === 'narrow' ? 'Для всех телефонов на узком экране' : 'Для всех телефонов на ПК'}</span>`
+    + `<button type="button" class="hud-pset-mini" data-pset-height-reset="${р}"${своя ? '' : ' disabled'}>Стандартная</button></div>`;
+}
+// Поле в панели расширения и ползунки в других телефонах — за последней правкой,
+// чтобы старое значение не вернулось следующим касанием.
+export function отразитьВысоту() {
+  if (typeof document === 'undefined') return;
+  for (const [р, в] of Object.entries(ВЫСОТА_ТЕЛЕФОНА)) {
+    const поле = document.getElementById(в.поле);
+    if (поле && document.activeElement !== поле) поле.value = String(высотаИз(settings[в.ключ]));
+    const з = высотаИз(settings[в.ключ]) || в.стандарт;
+    document.querySelectorAll(`[data-pset-height="${р}"]`).forEach(п => {
+      if (document.activeElement === п) return;
+      if (Number(п.max) < з) п.max = String(з);
+      п.value = String(з);
+      if (п.nextElementSibling) п.nextElementSibling.textContent = з + ' px';
+    });
+    document.querySelectorAll(`[data-pset-height-reset="${р}"]`).forEach(б => { б.disabled = !высотаИз(settings[в.ключ]); });
+  }
+}
+// Переменные ставим сами, не дожидаясь applyThemeColors: ползунок мог оставить
+// на корне своё значение, а «Стандартная» должна его снять.
+function высотаЗаписана() {
+  if (typeof document !== 'undefined') применитьВысотуТелефона(document.documentElement);
+  сохранить(); применить();
+  отразитьВысоту();
+}
+function записатьВысоту(поле, безЗаписи) {
+  const в = ВЫСОТА_ТЕЛЕФОНА[поле.dataset.psetHeight];
+  if (!в) return;
+  const v = высотаИз(поле.value);
+  if (поле.nextElementSibling) поле.nextElementSibling.textContent = v + ' px';
+  // Тянут ползунок — телефон меняется сразу, запись — на отпускании.
+  if (безЗаписи) { if (typeof document !== 'undefined') document.documentElement.style.setProperty(в.имя, v + 'px'); return; }
+  settings[в.ключ] = v === в.стандарт ? 0 : v;
+  высотаЗаписана();
+}
+
 function часыРазметка() {
   const k = числоИли(В.phoneLockScale, 60, 140, 100);
   const цвет = ЦВЕТ.test(String(В.phoneLockColor || '')) ? В.phoneLockColor : '';
@@ -556,7 +631,8 @@ function разметкаНастроекИз(корпус) {
   const виды = ((ВИДЫ_БЛОКОВ.find(в => в.ключ === 'phoneIconsView') || {}).виды) || { auto: 'Авто по теме' };
   const аппарат = строка('Вид телефона', выбор('phoneDevice', ВИДЫ_АППАРАТА, В.phoneDevice || 'iphone'))
     + строка('Состояние экрана', выбор('phoneCracks', ТРЕЩИНЫ, В.phoneCracks || 'off'))
-    + строка('Цвет корпуса', цвет('phoneFrameColor', с));
+    + строка('Цвет корпуса', цвет('phoneFrameColor', с))
+    + высотаРазметка(корпус);
   const блокировка = строка('Часы', выбор('phoneLockClock', ЧАСЫ_БЛОКИРОВКИ, В.phoneLockClock || 'classic'))
     + строка('Уведомления', выбор('phoneNotifStyle', СТИЛИ_УВЕДОМЛЕНИЙ, В.phoneNotifStyle || 'stack'))
     + тонко(строка('Карточек уведомлений', ползунок('phoneNotifMax', 1, 5, с, ''))
@@ -631,6 +707,7 @@ export function изменениеНастроек(e) {
   if (цель.dataset.psetApp) { записать(цель.dataset.psetApp, цель.checked); обновитьПримеры(цель); обновитьРаскладку(цель); return true; }
   if (цель.dataset.psetRedraw) { записать(цель.dataset.psetRedraw, цель.value); обновитьПримеры(цель); return true; }
   if (цель.dataset.psetLock) { записатьЧасы(цель); return true; }
+  if (цель.dataset.psetHeight) { записатьВысоту(цель, false); return true; }
   if (цель.dataset.wallDim !== undefined || цель.dataset.wallBlur !== undefined) { правкаОбоев(цель, true); return true; }
   // Аватарки в чатах — классы на корне: применяем сразу, перерисовка не нужна.
   if (цель.dataset.psetAva) {
@@ -646,6 +723,7 @@ export function вводНастроек(e) {
   const цель = e.target;
   if (!цель || !цель.dataset) return false;
   if (цель.dataset.psetLock === 'phoneLockScale' || цель.dataset.psetLock === 'phoneLockColor') { записатьЧасы(цель, true); return true; }
+  if (цель.dataset.psetHeight) { записатьВысоту(цель, true); return true; }
   if (цель.dataset.wallDim !== undefined || цель.dataset.wallBlur !== undefined) { правкаОбоев(цель, false); return true; }
   return false;
 }
@@ -758,6 +836,15 @@ function кликПоТемам(e) {
     const [снимок, авто] = сВидом(т, () => [чистыйПресет(значения()), В.phoneThemeAuto !== false]);
     if (авто) снимок.phoneThemeAuto = true;
     применитьНабор({ phonePresets: [...список(), { n: имя, v: снимок }].slice(-12) }, т);
+    return true;
+  }
+  const сбросВысоты = т.closest('[data-pset-height-reset]');
+  if (сбросВысоты) {
+    e.preventDefault();
+    const в = ВЫСОТА_ТЕЛЕФОНА[сбросВысоты.dataset.psetHeightReset];
+    if (!в) return true;
+    settings[в.ключ] = 0;
+    высотаЗаписана();
     return true;
   }
   if (т.closest('[data-pset-lock-reset]')) {
@@ -1234,7 +1321,7 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.53-omega.1');
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.54-omega.1');
     if (добавитьПодсказку('wallpaper', английский() ? `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${имяФона(что)}` : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после)) document.dispatchEvent(new CustomEvent('hud:hints'));
   } catch (e) { console.warn('[TavernOS HUD] обои: заметка модели', e); }
 }
