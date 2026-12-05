@@ -12,30 +12,30 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.90.52-species.1';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.52-species.1';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.52-species.1';
+import { settings } from './settings.js?v=23.90.53-species.1';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.53-species.1';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.53-species.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.90.52-species.1';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.52-species.1';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.52-species.1';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.52-species.1';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.90.52-species.1';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.52-species.1';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.52-species.1';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.52-species.1';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.52-species.1';
-import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.52-species.1';
-import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.52-species.1';
-import { убранноеИзЗаживления } from './turn-notes.js?v=23.90.52-species.1';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.52-species.1';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.90.52-species.1';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.52-species.1';
+import { тМодели as т } from './i18n.js?v=23.90.53-species.1';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.53-species.1';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.53-species.1';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.53-species.1';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.90.53-species.1';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.53-species.1';
+import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.53-species.1';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.53-species.1';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.53-species.1';
+import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.53-species.1';
+import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.53-species.1';
+import { убранноеИзЗаживления } from './turn-notes.js?v=23.90.53-species.1';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.53-species.1';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.90.53-species.1';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.53-species.1';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.90.52-species.1';
-import { составСнимка } from './cast.js?v=23.90.52-species.1';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.90.52-species.1';
-import { желаниеВТексте } from './body-cues.js?v=23.90.52-species.1';
+import { применитьРучнойПол } from './manual-gender.js?v=23.90.53-species.1';
+import { составСнимка } from './cast.js?v=23.90.53-species.1';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.90.53-species.1';
+import { желаниеВТексте } from './body-cues.js?v=23.90.53-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -263,7 +263,7 @@ export function собратьСнимок(текстБлока) {
   // гороскоп, «судьба» и комментарии модель каждый ход пишет заново. В снимке
   // они стоили около пятой части токенов и подталкивали переписать вчерашнее.
   // Но до того смотрим, не началась ли близость в них: «эрекция» в
-  // физиологии или мыслях, «желание/похоть» настроением дневника. Текст
+  // физиологии, «возбуждение» в мыслях, «желание/похоть» настроением дневника. Текст
   // сообщения без блока HUD этого не знает (словаБлизости вырезает блоки).
   // Свойство неперечисляемое — в строку снимка для модели не попадает.
   const желание = желаниеВХУД(к);
@@ -457,7 +457,7 @@ function сценаИдёт(снимок) {
 // «голая» бывает в ванной, «стон» — от боли, а вместе они уже сцена.
 // «Член» сам по себе не берём: «член совета» — обычная фраза; его узнают
 // по глаголам рядом («встал», «набух», «вошёл в…»).
-const СИЛЬНЫЕ = /(?<![\p{L}])(?:секс(?!олог|изм|ист)|трах|выеб(?![ыо]ва|он)|отъеб(?!ис|ит)|минет|отсос|куннилинг|куни(?![\p{L}])|оргазм|кончил(?:а|и)?(?![\p{L}])|конча(?:ет|ют|ю)(?![\p{L}])|кончить(?![\p{L}])|клитор|вагин|влагалищ|эрекци|стояк|презерватив|пенетрац|дроч|онанир|мастурбац|дилдо|вибратор(?![\p{L}])|страпон|фистинг|fisting|римминг|догги(?![\p{L}])|(?<!(?:бол\p{L}+|умер\p{L}*|бор\p{L}+|диагноз\p{L}*|с|от)\s)раком(?![\p{L}])|член\s+(?:встал|набух|уперся|д[её]рнулся|дрогнул)|тв[её]рд\p{L}*\s+член|sex(?![\p{L}])|fuck|cock(?![\p{L}])|pussy|orgasm|blowjob|condom|cunnilingus|erection|dick(?![\p{L}])|cum(?![\p{L}])|cumming|clit(?![\p{L}])|vagina|penis|handjob|deepthroat|dildo|vibrator|strap-?on|masturbat|jerk(?:s|ed|ing)? (?:him |himself |her )?off|creampie|doggy(?![\p{L}])|rimming|horny|penetrat\p{L}* (?:her|him|me)(?![\p{L}])|penetration(?![\p{L}]))/iu;
+const СИЛЬНЫЕ = /(?<![\p{L}])(?:секс(?!олог|изм|ист)|трах(?!е[яиюейо])|выеб(?![ыо]ва|он)|отъеб(?!ис|ит)|минет|отсос|куннилинг|куни(?![\p{L}])|оргазм|кончил(?:а|и)?(?![\p{L}])|конча(?:ет|ют|ю)(?![\p{L}])|кончить(?![\p{L}])|клитор|вагин|влагалищ|эрекци|стояк|презерватив|пенетрац|дроч|онанир|мастурбац|дилдо|вибратор(?![\p{L}])|страпон|фистинг|fisting|римминг|догги(?![\p{L}])|(?<!(?:бол\p{L}+|умер\p{L}*|бор\p{L}+|диагноз\p{L}*|с|от|\p{L}+[ыи]м)\s)раком(?![\p{L}])|член\s+(?:встал|набух|уперся|д[её]рнулся|дрогнул)|тв[её]рд\p{L}*\s+член|sex(?![\p{L}])|fuck|cock(?![\p{L}])|pussy|orgasm|blowjob|condom|cunnilingus|erection|dick(?![\p{L}])|cum(?![\p{L}])|cumming|clit(?![\p{L}])|vagina|penis|handjob|deepthroat|dildo|vibrator|strap-?on|masturbat|jerk(?:s|ed|ing)? (?:him |himself |her )?off|creampie|doggy(?![\p{L}])|rimming|horny|penetrat\p{L}* (?:her|him|me)(?![\p{L}])|penetration(?![\p{L}]))/iu;
 // Брань — не сцена: «what the fuck», «fucking idiot», «Fuck.» в ссоре или в
 // перестрелке включали часть про близость на следующий ход.
 const БРАНЬ = /(?<![\p{L}])(?:what the fuck|the fuck|for fuck'?s sake|fucked up|fuck(?:ing)? (?:hell|off|no|yes|it|this|that|knows|sake|you)(?![\p{L}])|fuck(?=\s*(?:[.,!?…—"'*]|$))|fucking (?!(?:her|him|me|you|them|each|into)(?![\p{L}])))/giu;
@@ -465,15 +465,16 @@ const сильное = (т) => СИЛЬНЫЕ.test(String(т).replace(БРАНЬ
 const СЛАБЫЕ = [
   // «обнажённая правда», «обнажённый клинок» — не про тело.
   /(?<![\p{L}])(?:голая|голый|голые|голой|обнаж[её]нн\p{L}*(?![\s\u2800]+(?:правд|истин|нерв|душ|клин|меч|шпаг|зуб|провод|корн))|нагишом|naked|nude)/iu,
-  /(?<![\p{L}])(?:раздева|раздел(?:ась|ся|ись)|сорвал\p{L}* (?:с неё|с нее|с него|одежд|бель)|undress|strip(?:s|ped|ping)?(?![\p{L}])|topless|took off (?:her|his) (?:clothes|shirt|dress|bra|panties|top))/iu,
+  /(?<![\p{L}])(?:раздева|раздел(?:ась|ся|ись)|сорвал\p{L}* (?:с неё|с нее|с него|с меня|одежд|бель)|undress|strip(?:s|ped|ping)?(?![\p{L}])|topless|took off (?:her|his|my) (?:clothes|shirt|dress|bra|panties|top))/iu,
   /(?<![\p{L}])(?:стон(?:ет|ы|ал|ала|ом|ами|ут)?(?![\p{L}])|застонал|moan|groan|whimper)/iu,
   /(?<![\p{L}])(?:возбужд|твердеющ|набухш|aroused|arousal|throbbing|hard(?:ening|ened)? (?:cock|length|shaft))/iu,
   // Не «соскользнула»: только формы слова «сосок».
   /(?<![\p{L}])(?:сос(?:ок|ки|ка|ку|ков|кам|ками|ках)(?![\p{L}])|лобок|промежност|nipple|perineum|mound)/iu,
   /(?<![\p{L}])(?:смазк|влажн\p{L}* (?:между|внутри)|wet between|slick (?:between|with)|soaked through|dripping wet)/iu,
   // Одиночный «толчок» бывает какой угодно; ритм — это «толчки», «толчками».
-  /(?<![\p{L}])(?:толч(?:ки|ками|ков)|вход(?:ит|ил) в не[её]|проник|thrust|inside (?:her|him)(?![\p{L}])|entered (?:her|him)|slid into (?:her|him))/iu,
-  /(?<![\p{L}])(?:ласка(?:ет|ть|ми)|бёдра раздв|бедра раздв|ноги раздв|между (?:её|ее|его) (?:ног|бёдер|бедер)|spread her|caress|between (?:her|his) (?:legs|thighs)|spread (?:her|his) legs|parted (?:her|his) thighs)/iu,
+  // Игрок часто пишет от первого лица: «вошёл в меня», «между моих ног».
+  /(?<![\p{L}])(?:толч(?:ки|ками|ков)|вход(?:ит|ил) в (?:не[её]|меня)|вош[её]л в (?:не[её]|меня)|проник|thrust|inside (?:her|him|me)(?![\p{L}])|entered (?:her|him|me)(?![\p{L}])|slid into (?:her|him|me)(?![\p{L}]))/iu,
+  /(?<![\p{L}])(?:ласка(?:ет|ть|ми)|бёдра раздв|бедра раздв|ноги раздв|между (?:её|ее|его|моих|моими) (?:ног|бёдер|бедер)|spread her|caress|between (?:her|his|my) (?:legs|thighs)|spread (?:her|his|my) legs|parted (?:her|his|my) thighs)/iu,
   // Грудь трогают: мнёт, сжимает, целует — само по себе слабое, но с любым
   // вторым слабым словом — уже сцена.
   /(?<![\p{L}])(?:груд(?:ь|и|ей|ями)?\s*(?:его|её|ее)?\s*(?:мн[её]т|сжима|сжал|ласка|гладит|целует|лижет|обхватил|мял|губами)|(?:мн[её]т|сжима|сжал|ласкает|гладит|целует|лижет)\s+(?:её|ее|его)?\s*груд|(?:grop|squeez|fondl|cupp?|knead|kiss|lick|suck)\p{L}* (?:her |his )?(?:breasts?|tits|nipples?)|(?:breasts?|tits|nipples?) (?:in|under|against) (?:his|her) (?:hands?|palms?|mouth|lips))/iu,
@@ -489,12 +490,47 @@ const СЛАБЫЕ = [
   /(?<![\p{L}])(?:дыхание\s+(?:сби|участил|перехват)|дышит\s+(?:часто|прерывисто)\s+(?:от|и\s+(?:стон|шепч|хвата))|breath (?:hitch|catch|quicken)\p{L}*|breathing (?:hard|heavily|raggedly)|panting)/iu,
 ];
 // Желание в самом HUD прошлого хода. Только поля «сейчас»: тело, физиология,
-// мысли, подтекст — не «Последний секс» и не кинки (они есть и вне сцены).
+// базовые нужды — не «Последний секс» и не кинки (они есть и вне сцены).
+// Мысли и подтекст: «сильное» слово там бывает о чужих — сплетня «сбежавший
+// со стояком Тристан», — и человек попадал в близость, которой нет. Поэтому
+// в них слово не считается, когда рядом чьё-то имя; «Чёртова эрекция, только
+// бы она не заметила» — своё и считается.
 // Дневник: настроение «желание/похоть» или сильное слово в тексте записи.
 const ЖЕЛАНИЕ_НАСТРОЕНИЕ = /(?<![\p{L}])(?:желани|похот|вожделе|страст|возбужд|desire|lust|aroused|horny|de(?![\p{L}]))/iu;
-const ПОЛЯ_ТЕЛА_СЕЙЧАС = ['B', 'Ph', 'Th', 'D', 'Bs'];
+const ПОЛЯ_ТЕЛА_СЕЙЧАС = ['B', 'Ph', 'Bs'];
+const ПОЛЯ_МЫСЛЕЙ = ['Th', 'D'];
 const строкаПоля = (v) => (Array.isArray(v) ? v.map(строкаПоля).join(' ') : объект(v) ? Object.values(v).map(строкаПоля).join(' ') : String(v ?? ''));
-const желаниеЧеловека = (c) => ПОЛЯ_ТЕЛА_СЕЙЧАС.some(п => непусто(c[п]) && сильное(строкаПоля(c[п])));
+// Имя рядом: слово с большой буквы не в начале предложения — не «Боже»,
+// «Господи», «Вас». Своё — когда «я/меня/мне» не дальше имени: «хочу, чтобы
+// Марк трахнул меня» — желание думающего, хоть имя и рядом.
+const ИМЯ_РЯДОМ = /(?<=[^.!?…\s«"„“(\[]\s+)(?!(?:Боже|Бог|Бога|Господи|Господь|Вас|Вам|Ваш\p{L}*|God|Lord|Jesus|Christ)(?![\p{L}]))\p{Lu}\p{Ll}{2,}/gu;
+const Я_РЯДОМ = /(?<![\p{L}])(?:я|меня|мне|мной|мо[йяеёю]|моей|моего|моему|моим|моих|my|me|mine|myself)(?![\p{L}])|(?<![\p{L}])I(?![\p{L}])/giu;
+const ОКНО_ИМЕНИ = 40;
+function ближе(rx, s, от, до) {
+  let лучше = Infinity;
+  rx.lastIndex = 0;
+  for (let м; (м = rx.exec(s));) {
+    const к = м.index, ко = к + м[0].length;
+    const д = ко <= от ? от - ко : к >= до ? к - до : 0;
+    if (д <= ОКНО_ИМЕНИ && д < лучше) лучше = д;
+    if (!м[0]) rx.lastIndex++;
+  }
+  return лучше;
+}
+function сильноеОСебе(т) {
+  const s = String(т).replace(БРАНЬ, ' ');
+  const все = new RegExp(СИЛЬНЫЕ.source, 'giu');
+  for (let м; (м = все.exec(s));) {
+    if (!м[0]) { все.lastIndex++; continue; }
+    // Слово целиком: «трах» ловится корнем, а «меня» стоит после «трахнул».
+    const от = м.index, до = от + м[0].length + (s.slice(от + м[0].length).match(/^\p{L}*/u) || [''])[0].length;
+    const имя = ближе(ИМЯ_РЯДОМ, s, от, до);
+    if (имя === Infinity || ближе(Я_РЯДОМ, s, от, до) <= имя) return true;
+  }
+  return false;
+}
+const желаниеЧеловека = (c) => ПОЛЯ_ТЕЛА_СЕЙЧАС.some(п => непусто(c[п]) && сильное(строкаПоля(c[п])))
+  || ПОЛЯ_МЫСЛЕЙ.some(п => непусто(c[п]) && сильноеОСебе(строкаПоля(c[п])));
 // Прелюдия: желание словами потише — «возбуждение», «влечение». Часть промта
 // про близость от этого не включается, закрытая сцена — да.
 const прелюдияЧеловека = (c) => ['B', 'Ph', 'Th', 'D'].some(п => непусто(c[п]) && желаниеВТексте(строкаПоля(c[п])));
@@ -528,7 +564,46 @@ export function желаниеВХУД(к) {
 // «does not attack», «even at gunpoint» — это не сцена. Ники зрителей и метки
 // через подчёркивание («too_busy_chasing_the_ghost») — тоже не рассказ.
 const РАССУЖДЕНИЯ = /<(plan|think|thinking|reasoning|analysis)\b[^>]*>[\s\S]*?<\/\1\s*>/gi;
-export const текстДляРешений = (тексты) => заменитьHudБлоки((Array.isArray(тексты) ? тексты : [тексты]).filter(Boolean).join('\n'), ' ').replace(РАССУЖДЕНИЯ, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/[\p{L}\d]+(?:_[\p{L}\d]+)+/gu, ' ');
+// Комментарии зрителей под ответом («Comments (6)», «caldwell_roof_club: АХАХАХ,
+// он сбежал со стояком!») — болтовня о сюжете, не сама сцена. Их шутки и
+// пересказы включали закрытую сцену и часть про близость в мирных ходах.
+// Вырезаем весь блок: обёртку, где заголовок идёт первым, иначе — сам
+// заголовок и строки «<b>ник:</b> …» сразу за ним.
+const ЗАГОЛОВОК_КОММЕНТОВ = /<h[1-6]\b[^>]*>[^\p{L}\d<]{0,8}(?:comments|комментарии)[\s⠀]*\(\s*\d+\s*\)\s*<\/h[1-6]\s*>/giu;
+const СТРОКИ_КОММЕНТОВ = /^(?:\s*(?:<div\b[^>]*>\s*)?<p\b[^>]*>\s*<(b|strong)>[^<]{1,60}:\s*<\/\1>[\s\S]*?<\/p\s*>(?:\s*<\/div\s*>)?)+/i;
+function безКомментариев(текст) {
+  if (!/comments|комментарии/i.test(текст)) return текст;
+  let out = текст;
+  for (let шаг = 0; шаг < 50; шаг++) {
+    ЗАГОЛОВОК_КОММЕНТОВ.lastIndex = 0;
+    const з = ЗАГОЛОВОК_КОММЕНТОВ.exec(out);
+    if (!з) break;
+    // Обёртка заголовка: последний незакрытый <div> перед ним.
+    const стек = [];
+    for (const т of out.slice(0, з.index).matchAll(/<(\/?)div\b[^>]*>/gi)) { if (т[1]) стек.pop(); else стек.push({ от: т.index, после: т.index + т[0].length }); }
+    const обёртка = стек[стек.length - 1];
+    // Обёртка только своя: до заголовка в ней нет текста рассказа.
+    const своя = обёртка && out.slice(обёртка.после, з.index).replace(/<[^>]*>/g, '').replace(/[\s⠀]/g, '').length < 20;
+    // Обёртка не закрыта (ответ оборвался) — только строки комментариев, а не
+    // всё до конца сообщения: рассказ после них мог продолжиться.
+    let конец = -1;
+    if (своя) {
+      let глубина = 1;
+      const тег = /<(\/?)div\b[^>]*>/gi;
+      тег.lastIndex = з.index + з[0].length;
+      for (let т; (т = тег.exec(out));) { глубина += т[1] ? -1 : 1; if (!глубина) { конец = т.index + т[0].length; break; } }
+    }
+    if (конец >= 0) {
+      out = out.slice(0, обёртка.от) + ' ' + out.slice(конец);
+    } else {
+      const хвост = out.slice(з.index + з[0].length);
+      const строки = хвост.match(СТРОКИ_КОММЕНТОВ);
+      out = out.slice(0, з.index) + ' ' + хвост.slice(строки ? строки[0].length : 0);
+    }
+  }
+  return out;
+}
+export const текстДляРешений = (тексты) => безКомментариев(заменитьHudБлоки((Array.isArray(тексты) ? тексты : [тексты]).filter(Boolean).join('\n'), ' ')).replace(РАССУЖДЕНИЯ, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/[\p{L}\d]+(?:_[\p{L}\d]+)+/gu, ' ');
 
 export function словаБлизости(тексты) {
   const текст = текстДляРешений(тексты);

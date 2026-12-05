@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.53-species.1 — 2026-12-05
+
+### Changed
+- The branch is updated to main version 23.90.53: phone contacts get "Who it is" — an affectionate label ("My love", "Dad") has a dashed underline and a tap shows the real name; the private chat and shared group chats are the same on the character's phone and yours; your own home-screen wallpaper is no longer buried under the glass; replies without a HUD get the turn notes again; the closed scene no longer switches on from stray words.
+
 ## 23.90.52-species.1 — 2026-12-05
 
 ### Changed
@@ -34,6 +39,20 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - Kicks come only for live-bearing species and follow the share of the species' term: a species with a short term feels them sooner, one with a long term later. Eggs inside don't kick.
   - Body cues of pregnancy follow that share too and stop once the eggs are laid.
   - Human week milestones ("first movements at week 18" and so on) are not suggested for such beings; the doctor visit reminder stays.
+
+## 23.90.53 — 2026-12-05
+
+### Added
+- 📇 **"Who it is" for phone contacts.** Before, the model often put a pet or family name on the phone ("My love", "Dad", "Bro") into the "real name" field, and the contact showed a mask, as if the person were saved under a false name. Now these are two different fields. "Who it is" says who really stands behind an affectionate label. "Real name" is only for labels that hide a person, like "Car service" for a secret lover. A label with "Who it is" gets a dashed underline: the dashes run on hover, and a tap opens a bubble with the real name — in contacts, in the chat header and in the call log. The photo comes from the real name, so "My love" shows the person's face too. You can fill in or clear the field in ✎, right under "Name". It works in both phones, the character's and yours. In old chats a "real name" made only of pet words ("Bunny", "Kitten") also counts as a label, not a mask.
+- 📱 **One conversation across two phones.** If the character and you each have a phone, the private chat between you is now the same on both: what is written in one shows in the other. Pet names from the other phone no longer turn your chat into a "group" of two nicknames. Group chats with both the character and you match too: messages are merged by the real sender and the text, and a group that exists in only one phone appears in the other. If you open ✎ on a message that came from the other phone, the HUD tells you to edit it there.
+
+### Improved
+- 🖼 **Your own home-screen wallpaper on the phone.** Your own photo on the home screen is no longer buried under the case's dark glass: it shows the way the lock screen does. Small labels, the time and the date get a shadow and stay readable on light wallpapers.
+- 🩺 **"Something wrong?" knows about "How often".** If the HUD doesn't come in every reply, there is a hint that this is intended and a button to the setting. "A HUD not in every reply" joined the ways to save tokens.
+
+### Fixed
+- 🔁 **Replies without a HUD get the turn notes again.** In the "every Nth reply" mode the replies between HUDs left the character without living details, dice and locks. Now the turn notes reach those replies too.
+- 🔞 **The closed scene and intimacy no longer switch on from stray words.** Before, they were switched on by jokes in viewers' comments, gossip about someone else's body in the hero's thoughts, and a "trachea" or a crayfish on a plate. Not any more. A scene the player writes in the first person is now recognised.
 
 ## 23.90.52 — 2026-12-05
 
@@ -112,22 +131,12 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 - In-laws, a fiancée or fiancé and an "old friend" in Relationships are no longer treated as strangers. Old cards show the trust of their own turn, not today's ceiling.
 - The Notes widget showed an old note instead of the latest one, and the Wallet widget and app did not put the newest transaction first.
 
-## 23.90.47-species.1 — 2026-12-05
-
-### Changed
-- The branch is updated to the main version 23.90.47: a trust number set in ✎ no longer turns into −6, relatives from "Relationships" no longer start at "Cold", and the "Full" level no longer turns on "🧊 Cold start".
-
 ## 23.90.47 — 2026-12-04
 
 ### Fixed
 - 🤝 **A trust number set in ✎ no longer turns into −6.** The HUD used to take your edit for the model's words: the trust pace let it grow only +4 per turn, and "Cold start" held new people at −10, so whatever you entered became −6. Now the number you enter in the trust edit window is your choice: the pace, "Cold start" and "Harsh" no longer cut it, and a closed stage opens up to it. The model sees your number on the next turn, and trust grows from there. The ✎ window now shows the numbers as they are on screen, not the model's hidden ones.
 - 👪 **Relatives no longer start at "Cold".** If "Relationships" names someone as a daughter, son, husband, ex-wife, childhood friend or best friend (also as a group: "daughters"), the HUD does not take them for a stranger, even when the model forgot to mark the old acquaintance with ★. Someone else's relatives ("Gleb's sister") and real strangers still start cautiously.
 - 📦 **The "Full" level no longer turns on "🧊 Cold start".** It is a matter of taste, like the story mood: you turn it on separately in the trust settings. If "Full" turned it on for you, it switches off once by itself after the update; if you turned it on by hand, it stays.
-
-## 23.90.46-species.1 — 2026-12-04
-
-### Changed
-- The branch is updated to the main version 23.90.46: a trust scar can be forgiven 🕊, the relations graph comes in seven colours, every family in the tree has its own colour, each phone in a group chat can have its own look and the Gallery takes your own photo; trust stages no longer cut old acquaintances.
 
 ## 23.90.46 — 2026-12-04
 
@@ -152,11 +161,6 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 - A dead "More N of M" button no longer stays under a list that shrank below four rows.
 - Gradient letters (fight headers, the intimacy round, the diary, the side panel) no longer turn muddy under the SillyTavern theme's text shadow.
 
-## 23.90.45-species.1 — 2026-12-04
-
-### Changed
-- The branch is updated to the main version 23.90.45: the conception chance can be tuned ("Rarer / As in life / More often" and a percent adjustment), and ✎ sets a chance of your own for one intimacy; the round time wraps on a narrow phone, and after a break the first round starts at the intimacy time (see below). A species from the questionnaire keeps its own chance in the fertile phase, the general setting does not change it; your own chance from ✎ works for species too.
-
 ## 23.90.45 — 2026-12-04
 
 ### New
@@ -169,11 +173,6 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 - 🔁 **The start of the first round.** After a long break before the scene (the last turn was the day before), or when the scene began in the chat's very first reply, the first round started at the reply time, even though the model wrote when the intimacy began. Now the start comes from the intimacy entry if it is no more than three hours before the reply.
 - In the English interface, multipliers in "why" use a dot (×0.5), and reasons such as infertility or breastfeeding are translated.
 
-## 23.90.44-species.1 — 2026-12-04
-
-### Changed
-- The branch is updated to the main version 23.90.44: a round of intimacy shows its length, and a tap opens every round of the scene; one scene across midnight gets one conception roll, an old act from the past no longer rolls dice, and a note about the partner no longer credits the act to someone else (see below).
-
 ## 23.90.44 — 2026-12-04
 
 ### New
@@ -183,12 +182,6 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 - 🎲 **One scene across midnight — one dice roll.** Around midnight the model sometimes gives an act today's date with last night's time: at 00:05 it writes "15.06, 23:40". The HUD took that for a new act a day later — a second roll on a different cycle day. Now such an entry joins the same act.
 - 🕰 **Old intimacy from the past no longer rolls the dice now.** An undated entry like "more than six years ago, before the wedding" counted as fresh, and the conception chance used today's cycle day. Now the HUD reads how long ago it was in words — "3 days ago", "two weeks ago", "last year", "год назад" — and old intimacy rolls no dice.
 - 👥 **A note about the partner no longer credits the act to someone else.** "Partner: Ada Grey, the maid and Vera's mother" also counted for Vera, because of "Vera's mother". Now the HUD takes only the partners' own names: "his wife Vera", "её муж Павел", "Gleb von Grey" and a name in brackets are recognised, "Vera's mother" is not.
-
-## 23.90.43-species.1 — 2026-12-04
-
-### Changed
-- The branch is updated to the main version 23.90.43: clearer settings — a short line and "More" under each option, cost as dots, block tiles with pictures, "🩺 Something wrong?", a glossary and "Easy reading"; HUD windows are no longer see-through with "No Blur Effect" (see below).
-- 🧬 "Species biology" in the settings has a short line, "More" and a picture of the species card, like the other options. On a narrow panel the species counter no longer runs into the buttons.
 
 ## 23.90.43 — 2026-12-04
 
@@ -213,15 +206,6 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 - ☀️ On a light SillyTavern theme the settings panel is no longer grey and muddy: dark text, light fields, readable hints and headers.
 - On light HUD themes the fields in the "Remember forever" window are no longer muddy grey.
 
-## 23.90.42-species.1 — 2026-12-04
-
-### Changed
-- The branch is updated to the main version 23.90.42: a stimulant or aphrodisiac no longer puts the character to sleep (no tiredness or sleep while it works, a crash after), the diary is no longer written for your persona, and a custom SillyTavern theme no longer stretches HUD text to full width.
-
-## 23.90.40-species.1 — 2026-12-04
-
-### Changed
-- The branch is updated to the main version 23.90.40: phone contacts now include people from the card and the lorebooks, not only from the latest messages (see below).
 ## 23.90.42 — 2026-12-04
 
 ### Fixed
@@ -244,13 +228,6 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 ### Changed
 - 📇 **Phone contacts are no longer only the people from the latest messages.** The model saved only people from recent replies, so friends, crew, neighbours and coworkers from the card and the lorebook never reached the phone. The instruction now says the phone holds everyone the owner would realistically have a number for — from the card, the persona, lorebooks, relations and the whole story — and old contacts are kept.
 - The HUD finds people in the chat's, the card's and the global lorebooks (an entry with a name and signs of a person: age, looks, a profile; places, events, teams and memory chapters do not count) and names the ones not in the contacts yet to the model, which decides whom to save. Each name is offered on at most two turns (swipes of the same reply do not count), up to 12 at a time. Someone who was already in the contacts is not offered again, even after the contact is deleted with ✎. Works whether the HUD comes with the reply or in a separate request; off together with the phone or the Contacts app.
-
-## 23.90.39-species.1 — 2026-12-04
-
-Test branch `species`: species biology is not in the main version yet.
-
-### Changed
-- The branch is updated to the main version 23.90.39: everything released there is here too (see 23.90.39 below). Most importantly, a field can be pinned 📌 so the model no longer rewrites it; HUD regeneration no longer wipes "World" and "Meanwhile"; the model is stricter about not inventing "Last sex", kinks and fetishes.
 
 ## 23.90.39 — 2026-12-04
 
@@ -278,34 +255,6 @@ Test branch `species`: species biology is not in the main version yet.
 - "Meanwhile" is shown even when "World" and "Memory" are empty this turn. Before, the entry was in the edit window but the card had nowhere to show it.
 - In the family tree, "brother-in-arms", "battle brother", "sworn brother" and the like no longer become real brothers and sisters, while a "feisty nephew" stays a nephew.
 - In the English interface some phrases ended with two dots ("…again.."). Now there is one.
-
-## 23.90.38-species.1 — 2026-12-03
-
-Test branch `species`: the main version does not have this yet. How to install the branch and how to go back — see the README, "Test branch: species biology".
-
-### Added
-- 🧬 "Species biology" (HUD settings → 💊 Body and health → "Open"). The HUD knows one biology, the human one: a 28-day cycle and a 40-week pregnancy. Now non-humans from your world — dragons, chimeras, winged folk, anyone — can get a species questionnaire, and the HUD keeps their calendar instead of the human one. While there are no species, everything works as before and the model's instruction does not change.
-- The species questionnaire has five steps:
-  1. **Who it is:** name, the word for the model (the model marks a character's species with it), colour, which characters belong to it, the species in short.
-  2. **Cycle:** how often the whole cycle repeats (even once a year), the phases in order with their own length, which ones can conceive and which ones bleed; the chance to conceive in the fertile phase and outside it; the fertile phase can come early when conditions are good (calm, fed, healthy, warm, a partner); its signs.
-  3. **Conception:** how many embryos at once and whether some can resorb; what counts as an attempt — any intimacy or only under a condition from your lore; whether one attempt decides the whole fertile phase; whether the phase ends right after an attempt; how many days it lasts after conception and when its end shows — "after the test" (default: the dice result is not given away before the test) or "right away".
-  4. **Ways of carrying:** live birth, egg laying or your own; each has stages with a "from–to" length, inside the body or outside (incubation), and whether temperature decides the young's sex.
-  5. **What else the model should know.**
-- The questionnaire is easy to read, dyslexia included: numbered steps, plain labels without all caps, a larger font and room between lines. Every field has a "?" — press it and a short explanation of what the field does opens right under it.
-- Next to the questionnaire there is a live card preview: the cycle spiral and the fork of ways change while you edit.
-- "From lore": paste a description of the species or take it from the card and the lorebook — the model lays it out into the questionnaire once, and you check and fix it. "To file" and "From file" — share a species with others.
-- In the card of a character of this species, a "🧬 Species biology" row replaces "Cycle" and "Pregnancy":
-  - the cycle is a spiral: one turn is one full cycle, phases are coloured segments, rest is dotted, "now" is a glowing dot. Phase chips can be pressed and show the dates. Below are the conditions for an early fertile phase and the conception dice;
-  - pregnancy is a fork: until a way is chosen, all branches and the choice buttons are shown; once chosen, one branch lights up with its stages and events (laying, birth, hatching), embryos shown as seeds;
-  - a clutch is a nest with eggs, cracks towards hatching and the window when temperature decides the sex.
-  As everywhere in the HUD, animations run only on hover or tap.
-- The HUD counts the calendar, not the model: everyone's first cycle is their own, the dice decide an early fertile phase when conditions are good, pregnancy pauses the cycle. Every turn the model gets a hint: who is in the fertile phase, who is resting and when the next one comes, which stage of carrying it is and when to expect laying, birth or hatching. The model itself writes only the species word and events in the `Sp` field.
-- A reply was deleted, swiped or edited — the species calendar recounts by itself.
-
-### Known limitations
-- This is a test version and may be rough in places. If something looks or counts wrong, please tell us.
-- Omegaverse is not in this branch: it lives in its own `omegaverse` branch.
-- If you go back to the `main` branch, messages written with species show species biology as a plain line with the `Sp` code — the main version does not know this field.
 
 ## 23.90.38 — 2026-12-03
 

@@ -14,32 +14,32 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.52-species.1';
-import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.90.52-species.1';
-import { normalizeJSONData } from '../schema.js?v=23.90.52-species.1';
-import { settings } from '../settings.js?v=23.90.52-species.1';
-import { статусРужья } from '../codes.js?v=23.90.52-species.1';
-import { extractHudBlock } from '../hud-block.js?v=23.90.52-species.1';
-import { развернутьHUD } from '../offload.js?v=23.90.52-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.52-species.1';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.52-species.1';
-import { readParsed, writeParsed } from '../store.js?v=23.90.52-species.1';
-import { разобратьПричину, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.90.52-species.1';
-import { ключСлуха } from './rumor-times.js?v=23.90.52-species.1';
-import { применитьСтупени, ступениВкл, дополнитьШаги } from './trust-stages.js?v=23.90.52-species.1';
-import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.90.52-species.1';
-import { родствоИз } from './family-tree.js?v=23.90.52-species.1';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.52-species.1';
-import { сPhoneST } from '../phone-st-link.js?v=23.90.52-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.52-species.1';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.52-species.1';
-import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.52-species.1';
-import { подписьПеревода } from './msg-parts.js?v=23.90.52-species.1';
-import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.52-species.1';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.52-species.1';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.53-species.1';
+import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.90.53-species.1';
+import { normalizeJSONData } from '../schema.js?v=23.90.53-species.1';
+import { settings } from '../settings.js?v=23.90.53-species.1';
+import { статусРужья } from '../codes.js?v=23.90.53-species.1';
+import { extractHudBlock } from '../hud-block.js?v=23.90.53-species.1';
+import { развернутьHUD } from '../offload.js?v=23.90.53-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.53-species.1';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.53-species.1';
+import { readParsed, writeParsed } from '../store.js?v=23.90.53-species.1';
+import { разобратьПричину, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.90.53-species.1';
+import { ключСлуха } from './rumor-times.js?v=23.90.53-species.1';
+import { применитьСтупени, ступениВкл, дополнитьШаги } from './trust-stages.js?v=23.90.53-species.1';
+import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.90.53-species.1';
+import { родствоИз } from './family-tree.js?v=23.90.53-species.1';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.53-species.1';
+import { сPhoneST } from '../phone-st-link.js?v=23.90.53-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.53-species.1';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.53-species.1';
+import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.53-species.1';
+import { подписьПеревода } from './msg-parts.js?v=23.90.53-species.1';
+import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.53-species.1';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.53-species.1';
 // Правка игрока в ✎ главнее склейки ходов (player-edits.js).
-import { правкиПрефикса } from '../player-edits.js?v=23.90.52-species.1';
-import { убранноеИзЗаживления } from '../turn-notes.js?v=23.90.52-species.1';
+import { правкиПрефикса } from '../player-edits.js?v=23.90.53-species.1';
+import { убранноеИзЗаживления } from '../turn-notes.js?v=23.90.53-species.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
@@ -642,7 +642,9 @@ function очищенноеИгроком(правки, префикс, коды
     const до = разборПравки(з.было), после = разборПравки(з.стало);
     for (const [поле, код] of Object.entries(коды)) {
       if (хвост.length === 2 && хвост[1] === код && /^\d+$/.test(хвост[0])) { if (пустоПравки(после) && !пустоПравки(до)) отметить(поле, +хвост[0]); }
-      else if (хвост.length === 1 && /^\d+$/.test(хвост[0])) { if (объектПравки(до) && объектПравки(после) && пустоПравки(после[код]) && !пустоПравки(до[код])) отметить(поле, +хвост[0], имяСырое(после)); }
+      // Стёрто и то, что пришло из прошлых ходов: в самом ходе поля не было,
+      // а игрок записал его пустым («Кто это» у контакта, показанное в окне).
+      else if (хвост.length === 1 && /^\d+$/.test(хвост[0])) { if (объектПравки(до) && объектПравки(после) && пустоПравки(после[код]) && (!пустоПравки(до[код]) || (код in после && !(код in до)))) отметить(поле, +хвост[0], имяСырое(после)); }
       else if (!хвост.length && Array.isArray(до) && Array.isArray(после)) {
         for (const б of до) {
           if (!объектПравки(б) || пустоПравки(б[код])) continue;
@@ -674,7 +676,7 @@ function очищенноеВЧатах(правки) {
 // (другой владелец, настройка «того, за кем сюжет»): его переписки,
 // контакты, заметки и журналы в этот телефон не идут. правки — правки ✎
 // этого хода (см. выше), null — нет.
-function наложить(накоплено, ход, предел, пределСообщений, { безТелефона = false, правки = null } = {}) {
+function наложить(накоплено, ход, предел, пределСообщений, { безТелефона = false, правки = null, контакты = null } = {}) {
   const out = накоплено;
   // Сообщения прошлого хода датируются его собственным днём: «08:30» там
   // значило тот день, а «вчера» отсчитывалось от него. Ход не трогаем —
@@ -696,8 +698,11 @@ function наложить(накоплено, ход, предел, предел
 
   const тел = безТелефона ? {} : ход.phone || {};
   const телИгрока = правки && !безТелефона ? правки : null;
-  out.phone.contacts = склеитьОбъекты(out.phone.contacts, тел.contacts, c => c.name || c['Имя'], предел, ['realName'],
-    очищенноеИгроком(телИгрока, 'phn.ct', { realName: 'rn' }, x => x.n || x.name, x => x.name || x['Имя']));
+  // Контакты второго телефона и телефона игрока правятся по своему пути
+  // (phx.phn.ct, phu.phn.ct): контакты — { правки, префикс } того хода.
+  const пк = контакты && !безТелефона ? контакты : { правки: телИгрока, префикс: 'phn' };
+  out.phone.contacts = склеитьОбъекты(out.phone.contacts, тел.contacts, c => c.name || c['Имя'], предел, ['realName', 'whoIs'],
+    очищенноеИгроком(пк.правки, пк.префикс + '.ct', { realName: 'rn', whoIs: 'wh' }, x => x.n || x.name, x => x.name || x['Имя']));
   out.phone.notes = склеитьОбъекты(out.phone.notes, тел.notes, x => x.title || x.text, предел);
   out.phone.gallery = склеитьОбъекты(out.phone.gallery, тел.gallery, x => x.title || x.desc, предел);
   out.phone.maps = склеитьОбъекты(out.phone.maps, тел.maps, x => x.place || x.title, предел);
@@ -778,7 +783,7 @@ export function новыеСверху(data) {
 }
 // Возраст: HUD показывает то, что написала модель; расхождение с датой рождения
 // спрашивает у игрока карточка персонажа (age-check.js).
-export { возрастКДате } from '../age-check.js?v=23.90.52-species.1';
+export { возрастКДате } from '../age-check.js?v=23.90.53-species.1';
 // Переводы из переписки — сразу в кошельке (render/wallet-transfers.js), на обоих
 // телефонах: после зеркала переписка у каждого своя. Перевод «подтверждён»,
 // если модель записала такую же операцию в каком-то ходе с этим переводом:
@@ -943,7 +948,8 @@ function переносХодов(data, messageElement) {
     // Телефон нынешнего владельца мог быть в том ходе вторым (phx, «оба»).
     const второй = свойОсновной && прошлый.playerPhone ? прошлый.playerPhone : прошлый.phone2;
     if (владелецСейчас && второй && namesLikelySame(владелецТелефонаХода(второй), владелецСейчас) && чужой)
-      наложить(накоплено, { scene: прошлый.scene, user: прошлый.user, characters: прошлый.characters, chatsMap: второй.chatsMap || {}, phone: второй.phone || {} }, предел, пределСообщений);
+      наложить(накоплено, { scene: прошлый.scene, user: прошлый.user, characters: прошлый.characters, chatsMap: второй.chatsMap || {}, phone: второй.phone || {} }, предел, пределСообщений,
+        { контакты: { правки: правкиХода(i), префикс: второй === прошлый.playerPhone ? 'phu.phn' : 'phx.phn' } });
     копитьВоспоминания(воспоминания, прошлый);
     копитьДень(прошлый, i);
   }
@@ -1007,8 +1013,8 @@ function переносХодов(data, messageElement) {
     // прислала: копится из прошлых ходов, где он был вторым или основным.
     const игрок = имяИгрока() || '{{user}}';
     const свой = data.phone2 && typeof data.phone2 === 'object' ? data.phone2 : { chatsMap: {}, phone: { owner: игрок } };
-    итог.phone2 = второйТелефонСПрошлым({ ...data, phone2: свой }, прошлые, предел, пределСообщений, итог.phone, игрок);
-  } else if (data.phone2 && typeof data.phone2 === 'object') итог.phone2 = второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, итог.phone);
+    итог.phone2 = второйТелефонСПрошлым({ ...data, phone2: свой }, прошлые, предел, пределСообщений, итог.phone, игрок, правкиХода, индекс);
+  } else if (data.phone2 && typeof data.phone2 === 'object') итог.phone2 = второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, итог.phone, '', правкиХода, индекс);
   // Мир остаётся таким, каким его прислал текущий ход.
   return итог;
 }
@@ -1016,7 +1022,9 @@ function переносХодов(data, messageElement) {
 // Телефон того, за кем идёт сюжет: копим ходы, где телефон того же владельца
 // был вторым (phx) или основным (настройка «того, за кем сюжет» раньше).
 // Телефон {{char}} сюда не попадает, его переписки — тоже.
-function второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, основной, владелец = '') {
+function второйТелефонСПрошлым(data, прошлые, предел, пределСообщений, основной, владелец = '', правкиХода = null, индекс = null) {
+  // Правки ✎ контактов этого телефона в ходе i: путь — где он в том ходе лежал.
+  const контактыХода = (i, префикс) => (правкиХода && Number.isInteger(i) ? { правки: правкиХода(i), префикс } : null);
   const кто = владелецТелефонаХода(data.phone2) || владелец;
   const накоплено = {
     chatsMap: {}, intercepts: [],
@@ -1027,15 +1035,17 @@ function второйТелефонСПрошлым(data, прошлые, пре
   };
   // {{user}} модель пишет то именем, то макросом — это один владелец.
   const тот = (тел) => { if (!тел || !кто) return false; const в = владелецТелефонаХода(тел); return namesLikelySame(в, кто) || (владелецИгрок(кто) && владелецИгрок(в)); };
-  for (const [, ход] of прошлые) {
+  for (const [i, ход] of прошлые) {
     if (!ход) continue;
     const тел = тот(ход.playerPhone) ? ход.playerPhone : тот(ход.phone2) ? ход.phone2 : тот({ phone: ход.phone, chatsMap: ход.chatsMap }) ? { phone: ход.phone, chatsMap: ход.chatsMap } : null;
+    const префикс = !тел ? '' : тел === ход.playerPhone ? 'phu.phn' : тел === ход.phone2 ? 'phx.phn' : 'phn';
     if (тел || владелецИгрок(кто)) наложить(накоплено, {
       scene: ход.scene, user: ход.user, characters: ход.characters,
       chatsMap: тел?.chatsMap || {}, phone: { ...тел?.phone, owner: кто },
-    }, предел, пределСообщений);
+    }, предел, пределСообщений, { контакты: префикс ? контактыХода(i, префикс) : null });
   }
-  наложить(накоплено, { scene: data.scene, characters: data.characters, user: data.user, chatsMap: data.phone2.chatsMap || {}, phone: { ...data.phone2.phone, owner: кто } }, предел, пределСообщений);
+  наложить(накоплено, { scene: data.scene, characters: data.characters, user: data.user, chatsMap: data.phone2.chatsMap || {}, phone: { ...data.phone2.phone, owner: кто } }, предел, пределСообщений,
+    { контакты: контактыХода(индекс, 'phx.phn') });
   const phone = { ...(data.phone2.phone || {}) };
   for (const поле of ['contacts', 'notes', 'gallery', 'maps', 'calendar', 'search', 'callLog', 'healthLog']) {
     if (накоплено.phone[поле].length) phone[поле] = накоплено.phone[поле];

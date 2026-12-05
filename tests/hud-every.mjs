@@ -87,5 +87,54 @@ for (const с of ['🔁 Как часто:', ...[...ui.matchAll(/\['\d+', '(Ка
 // Перевод списка «Когда пишется HUD» (issue: опция оставалась русской в ENG).
 for (const с of ['Вместе с ответом персонажа', 'Отдельным запросом после ответа', 'Только по кнопке «➕ Создать HUD»', 'Та же, что пишет историю']) проверить(`перевод опции: «${с}»`, !!E.СЛОВАРЬ_EN[с]);
 
+// --- Рассказчик в пропущенном ответе -------------------------------------------------
+// Вместе с ответом заметки хода едут внутри инструкции HUD. В пропущенном
+// ответе её нет — заметки получает рассказчик, как при отдельном HUD.
+{
+  globalThis.window = globalThis;
+  globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+  globalThis.sessionStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+  const узел = () => { let t = ''; return { style: { setProperty() {}, removeProperty() {} }, dataset: {}, classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, set innerHTML(x) { t = String(x); }, get innerHTML() { return t; }, set textContent(x) { t = String(x); }, get textContent() { return t; }, get value() { return t; }, querySelector: () => null, querySelectorAll: () => [], appendChild() {}, setAttribute() {}, getAttribute: () => null, addEventListener() {} }; };
+  globalThis.document = { createElement: узел, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, documentElement: узел(), body: узел(), addEventListener() {}, head: узел() };
+  const обработчики = {}, вставки = {};
+  const ТИПЫ = { GENERATION_STARTED: 'generation_started', GENERATION_ENDED: 'generation_ended', GENERATION_STOPPED: 'generation_stopped' };
+  const контекст = {
+    chat: [], chatMetadata: {}, name1: 'Ида', name2: 'Тео', mainApi: 'openai',
+    eventSource: { on(имя, f) { (обработчики[имя] ||= []).push(f); }, once() {}, removeListener() {}, emit() {} },
+    event_types: ТИПЫ,
+    setExtensionPrompt(ключ, текст) { вставки[ключ] = текст; },
+  };
+  globalThis.SillyTavern = { getContext: () => контекст };
+  const тихо = { info: console.info, warn: console.warn, debug: console.debug };
+  console.info = () => {}; console.warn = () => {}; console.debug = () => {};
+  await import('file:///' + ROOT + 'index.js?v=' + v + '&t=' + Date.now());
+  const S = await import('file:///' + ROOT + 'settings.js?v=' + v);
+  const старт = async (тип = 'normal') => { delete вставки.tavernos_hud_player_facts; for (const f of обработчики[ТИПЫ.GENERATION_STARTED] || []) await f(тип, {}, false); };
+  const факты = () => String(вставки.tavernos_hud_player_facts ?? '');
+  const МЕТКА = 'Leave who noticed concealed pain';
+  const ответ = (hud) => ({ is_user: false, mes: 'Он кивнул.' + (hud ? '\n[HUD]\n{"time":"09:00"}\n[/HUD]' : '') });
+  const игрок = () => ({ is_user: true, mes: 'Привет' });
+  Object.assign(S.settings, { autoInject: true, hudSeparate: false, hudCacheStable: false, noticeDice: true, hudEvery: 2 });
+  контекст.chat = [ответ(true), игрок()];
+  await старт();
+  проверить('вместе с ответом, пропущенный ответ: заметки рассказчику уходят', факты().includes(МЕТКА), факты());
+  контекст.chat = [ответ(true), игрок(), ответ(false), игрок()];
+  await старт();
+  проверить('вместе с ответом, ответ с HUD: заметки только в инструкции', !факты().includes(МЕТКА), факты());
+  S.settings.hudEvery = 1; контекст.chat = [ответ(true), игрок()];
+  await старт();
+  проверить('каждый ответ: как раньше, рассказчику ничего', !факты().includes(МЕТКА));
+  Object.assign(S.settings, { autoInject: false, hudSeparate: true, hudEvery: 2 });
+  await старт();
+  проверить('отдельный HUD: заметки рассказчику, как раньше', факты().includes(МЕТКА));
+  Object.assign(S.settings, { autoInject: false, hudSeparate: false });
+  await старт();
+  проверить('только по кнопке: рассказчику ничего, как раньше', !факты().includes(МЕТКА));
+  Object.assign(S.settings, { autoInject: true, hudEvery: 2 }); контекст.chat = [ответ(true), игрок()];
+  await старт('quiet');
+  проверить('тихий запрос (саммари): без заметок', !факты().includes(МЕТКА));
+  Object.assign(console, тихо);
+}
+
 console.log(`\nпроверок: ${проб}, провалов: ${провалов}`);
 process.exit(провалов ? 1 : 0);

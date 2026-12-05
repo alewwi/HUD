@@ -21,15 +21,15 @@
 // «После» в следующие ходы — пока nsfwPrompt не «никогда», как нейтральная
 // история близости в prompt.js.
 
-import { ручнойПол } from './manual-gender.js?v=23.90.52-species.1';
-import { settings } from './settings.js?v=23.90.52-species.1';
-import { полеВкл } from './deep-fields.js?v=23.90.52-species.1';
-import { flattenFieldValue } from './utils.js?v=23.90.52-species.1';
-import { namesLikelySame } from './names.js?v=23.90.52-species.1';
-import { старина } from './era.js?v=23.90.52-species.1';
-import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.52-species.1';
-import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.52-species.1';
-import { никтоНеЗнает } from './render/conception.js?v=23.90.52-species.1';
+import { ручнойПол } from './manual-gender.js?v=23.90.53-species.1';
+import { settings } from './settings.js?v=23.90.53-species.1';
+import { полеВкл } from './deep-fields.js?v=23.90.53-species.1';
+import { flattenFieldValue } from './utils.js?v=23.90.53-species.1';
+import { namesLikelySame } from './names.js?v=23.90.53-species.1';
+import { старина } from './era.js?v=23.90.53-species.1';
+import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.53-species.1';
+import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.53-species.1';
+import { никтоНеЗнает } from './render/conception.js?v=23.90.53-species.1';
 
 const стр = (v) => String(flattenFieldValue(v) ?? '').trim();
 const ЗАГЛУШКА = /^(?:[\d\s.,:;%\/—–-]|empty|none|null|нет|пусто|n\/a)*$/iu;
@@ -206,7 +206,7 @@ function состояние(з, игрок, имя, общее) {
     сытость: bs('sat'), энергия: bs('eng'), стресс: bs('str'),
     ph: пол('Ph') ? стр(з.Ph) : '', b: пол('B') ? стр(з.B) : '', h: пол('H') ? стр(з.H) : '', ill,
     фазаЦикла, деньЦикла: цикл && пол('Mns.cyd') ? метка(цикл, 'cyd') : null, длинаЦикла: цикл && пол('Mns.cyl') ? метка(цикл, 'cyl') : null,
-    // 🧬 Вид со своим сроком (ветка species, общее.срокВида): неделя — по доле его
+    // 🧬 Вид со своим сроком (render/species-facts.js): неделя — по доле его
     // вынашивания, а не wk модели; яйца в кладке — уже не беременность.
     срок: видСрок ? видСрок.неделя ?? 0 : берем && пол('Prg.wk') ? метка(берем, 'wk') ?? 0 : 0,
     срокСлово: видСрок && видСрок.неделя ? `${Math.min(100, Math.round((видСрок.неделя - 1) / 40 * 100))}% through the species' term` : '',

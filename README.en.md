@@ -676,7 +676,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.52-species.1**:
+Test branch `species` — **23.90.53-species.1**:
 
 - 🧬 Species from "Species biology" get "Who's the father?", "Who knows", names and kicks too, right in the species block; kicks and body cues follow the share of the species' term and stop once eggs are laid.
 
@@ -684,7 +684,9 @@ Test branch `species` — **23.90.52-species.1**:
 
 - 🧬 Species biology: a species questionnaire with its own cycle, conception and ways of carrying (live birth, egg laying, incubation); the HUD keeps the calendar itself and draws it in the card instead of the human cycle and pregnancy. Every field of the questionnaire has a "?" with an explanation. How to install — see "Test branch: species biology".
 
-The main version is **23.90.52**:
+The main version is **23.90.53**:
+
+- 📇 "Who it is" for contacts: "My love" or "Dad" get a dashed underline, a tap shows the real name, and the mask stays only on labels that hide a person. 📱 The private chat and shared group chats are the same on the character's phone and yours. 🖼 Your own home-screen wallpaper is no longer buried under the glass. 🔁 Replies without a HUD get the turn notes again. 🔞 The closed scene no longer switches on from a "trachea", viewers' jokes or gossip.
 
 - 🔁 "How often": the HUD can be written not in every character reply but in every 2nd, 3rd… up to the 10th, and replies in between come with a "➕ Create HUD" button. 🤖 "Which model writes the HUD" is now in the quick start. 📝 "In detail" for the HUD fields gives the model a length for each field and stops it repeating short scraps. 🌐 The "When the HUD is written" options are translated into English, and "Front page" no longer has gaps between words.
 

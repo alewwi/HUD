@@ -8,20 +8,20 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.52-species.1';
-import { владелецИгрок } from '../phone-owner.js?v=23.90.52-species.1';
-import { английский } from '../i18n.js?v=23.90.52-species.1';
-import { градусы, ДЛИТ } from '../units.js?v=23.90.52-species.1';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.52-species.1';
-import { G_ICONS } from './icons.js?v=23.90.52-species.1';
-import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.52-species.1';
-import { контактСНастоящимИменем, ложноеИмяHTML } from './phone-common.js?v=23.90.52-species.1';
-import { parseMsgParties } from './phone-common.js?v=23.90.52-species.1';
-import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху } from './msg-feed.js?v=23.90.52-species.1';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.52-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.52-species.1';
-import { зоныКарты } from './intimacy.js?v=23.90.52-species.1';
-import { сводкаБолезней } from './character.js?v=23.90.52-species.1';
+import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.53-species.1';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.53-species.1';
+import { английский } from '../i18n.js?v=23.90.53-species.1';
+import { градусы, ДЛИТ } from '../units.js?v=23.90.53-species.1';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.53-species.1';
+import { G_ICONS } from './icons.js?v=23.90.53-species.1';
+import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.53-species.1';
+import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.90.53-species.1';
+import { parseMsgParties } from './phone-common.js?v=23.90.53-species.1';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху } from './msg-feed.js?v=23.90.53-species.1';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.53-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.53-species.1';
+import { зоныКарты } from './intimacy.js?v=23.90.53-species.1';
+import { сводкаБолезней } from './character.js?v=23.90.53-species.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -29,13 +29,16 @@ const пустойЭкран = (icon, text) => `<div class="hud-phone-empty-app"
 
 // Лицо собеседника: ручная аватарка, аватарка персоны игрока, карточка
 // персонажа в Таверне — что найдётся первым. Иначе кружок с буквой.
-export function лицо(имя, класс) {
+// подпись — имя на экране, если фото ищем по другому: «Любимая» — буква «Л»,
+// а фото — её настоящего имени (phone-common.js → имяДляФото).
+export function лицо(имя, класс, подпись = '') {
   const игрок = getSafeUserName();
   let url = overrideAvatarUrl(имя);
   if (!url && игрок && namesLikelySame(имя, игрок)) url = getUserAvatarUrl();
   if (!url) { const a = getAvatarUrl(имя, false); url = a && a.url; }
-  const буква = текст(имя) ? инициалыИмени(текст(имя), 1) : '?';
-  const фон = `linear-gradient(150deg, ${HUD_AVATAR_COLORS[hudHashSeed(имя) % HUD_AVATAR_COLORS.length]}, rgba(0,0,0,.5))`;
+  const наЭкране = текст(подпись) || текст(имя);
+  const буква = наЭкране ? инициалыИмени(наЭкране, 1) : '?';
+  const фон = `linear-gradient(150deg, ${HUD_AVATAR_COLORS[hudHashSeed(наЭкране) % HUD_AVATAR_COLORS.length]}, rgba(0,0,0,.5))`;
   return `<span class="${класс}${url ? ' has-img' : ''}" data-ava-name="${escapeHtml(имя)}" data-ava-auto="1" data-ava-bg="${escapeHtml(фон)}" style="background-image:${url && адресДляCss(url) ? `url('${адресДляCss(url)}')` : фон}">${escapeHtml(буква)}</span>`;
 }
 
@@ -314,9 +317,9 @@ export function buildCallsApp(chatsMap, журнал, владелец, сцен
       const подпись = [исход ? `${вид}, ${исход}` : вид, з.outcome === 'answered' && з.dur ? ДЛИТ + з.dur : ''].filter(Boolean).join(' · ');
       const личность = контактСНастоящимИменем(контакты, з.кто);
       return `<div class="hud-pcl-call is-${з.outcome} dir-${з.dir} kind-${видЗвонка(з)}">
-      ${лицо(личность ? личность.сохранён : з.кто, 'hud-pcl-ava')}
+      ${лицо(имяДляФото(личность ? личность.сохранён : з.кто, личность), 'hud-pcl-ava', личность ? личность.сохранён : з.кто)}
       <span class="hud-pcl-txt">
-        <b>${defeatWI(escapeHtml(личность ? личность.сохранён : з.кто))}${з.раз > 1 ? ` <em>(${з.раз})</em>` : ''}</b>${личность && личность.ложное ? ложноеИмяHTML(личность) : ''}
+        <b>${имяКонтактаHTML(личность ? личность.сохранён : з.кто, личность)}${з.раз > 1 ? ` <em>(${з.раз})</em>` : ''}</b>${личность && личность.ложное ? ложноеИмяHTML(личность) : ''}
         <small><i class="hud-pcl-dir">${значок}</i><span>${escapeHtml(подпись)}</span></small>
         ${з.заметка ? `<span class="hud-pcl-note">${defeatWI(escapeHtml(з.заметка))}</span>` : ''}
       </span>

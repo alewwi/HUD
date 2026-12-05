@@ -1303,3 +1303,51 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 :root.hud-scheme-light:not(.hud-phone-dark) .hud-pw-wl-tx li.is-in > b:where(:not([data-hud-phone-tone] *)),
 :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-wl-tx li.is-in > i,
 :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw-wl-tx li.is-in > b { color: #1f9a55; }
+
+/* Ласковая запись контакта («Любимая», «Папа» — phone-common.js → имяСЯрлыкомHTML):
+   имя подчёркнуто бегущими чёрточками, нажатие раскрывает пузырь с настоящим
+   именем. Чёрточки бегут, пока мышь над именем (ПК) или пока пузырь открыт
+   (телефон), и замирают там, где остановились. Ложное имя — маска, не это. */
+.hud-nick { display: block; min-width: 0; max-width: 100%; }
+.hud-nick > summary { list-style: none; cursor: pointer; }
+.hud-nick > summary::-webkit-details-marker { display: none; }
+.hud-nick-name {
+  /* Своя высота строки: в списке чатов у строки 23px, и чёрточки висели
+     отдельной полоской ниже букв. */
+  display: inline-block; max-width: 100%; vertical-align: middle; box-sizing: border-box;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-bottom: 2px; line-height: 1.25;
+  background: linear-gradient(90deg, color-mix(in srgb, currentColor 60%, transparent) 55%, transparent 0) 0 100% / 5px 1px repeat-x;
+  animation: hud-nick-dash 1.1s linear infinite; animation-play-state: paused;
+}
+@keyframes hud-nick-dash { to { background-position: 5px 100%; } }
+@media (hover: hover) and (pointer: fine) { .hud-nick-name:hover { animation-play-state: running; } }
+@media not all and (hover: hover) and (pointer: fine) { .hud-nick[open] > .hud-nick-name { animation-play-state: running; } }
+.hud-nick[open] > .hud-nick-name { background-image: linear-gradient(90deg, currentColor 55%, transparent 0); }
+.hud-nick > .hud-nick-name:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px; }
+
+/* Пузырь: хвостик смотрит на имя, цвет — от текста, поэтому подходит к любой теме. */
+.hud-nick-pop {
+  position: relative; display: flex; align-items: center; gap: 5px;
+  width: fit-content; max-width: 100%; box-sizing: border-box;
+  margin: 7px 0 2px; padding: 3px 10px 3px 3px; border-radius: 11px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-weight: 400; font-style: normal; white-space: normal; text-align: left;
+  transform-origin: 12px 0;
+}
+.hud-nick-pop::before {
+  content: ''; position: absolute; left: 8px; top: -5px; width: 10px; height: 5px;
+  background: inherit; clip-path: polygon(50% 0, 100% 100%, 0 100%); pointer-events: none;
+}
+.hud-nick-ico {
+  flex: 0 0 16px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+.hud-nick-ico .hud-g-ico, .hud-nick-ico svg { width: 10px; height: 10px; opacity: 1; fill: currentColor; }
+.hud-nick-real { min-width: 0; font-size: 11px; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .hud-nick-pop { transition: scale .22s cubic-bezier(0.2, 0, 0, 1), translate .22s cubic-bezier(0.2, 0, 0, 1), opacity .16s ease-out; }
+  @starting-style { .hud-nick[open] .hud-nick-pop { scale: .6; translate: 0 -4px; opacity: 0; } }
+}
+/* В строке контакта пузырь — под именем, тем же шрифтом, что заметка. */
+.hud-pc-txt > b .hud-nick-pop { margin-top: 6px; }
+.hud-phone-name .hud-nick-pop { font-size: 11px; }
