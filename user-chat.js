@@ -12,10 +12,10 @@
 // Дальше она идёт только в следующий ответ — в снимке прошлого HUD и
 // заметкой «между ходами игрок писал…» (заметкаДляОтвета).
 
-import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.50-species.1';
-import { тотЖеСтрого, namesLikelySame } from './names.js?v=23.90.50-species.1';
-import { имяБезПриставки } from './utils.js?v=23.90.50-species.1';
-import { подписьПеревода } from './render/msg-parts.js?v=23.90.50-species.1';
+import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.51-species.1';
+import { тотЖеСтрого, namesLikelySame } from './names.js?v=23.90.51-species.1';
+import { имяБезПриставки } from './utils.js?v=23.90.51-species.1';
+import { подписьПеревода } from './render/msg-parts.js?v=23.90.51-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
@@ -627,6 +627,52 @@ export function запомнитьПереписку(message, { чат, где, 
 export function перепискаСвайпа(message) {
   const з = message && объект(message.extra) && Array.isArray(message.extra.hud_user_chat) ? message.extra.hud_user_chat : [];
   return з.filter(x => x && Array.isArray(x.строки) && x.строки.length);
+}
+
+/**
+ * Игрок поправил или удалил в ✎ строки переписки этого хода (index.js — при
+ * сохранении и удалении пункта): до и после — значение по пути правки (после
+ * удаления — undefined). Запись свайпа (hud_user_chat) идёт за правкой сразу:
+ * переписанная строка встаёт в новом виде, удалённая уходит. Иначе
+ * перегенерация HUD (regen.js) и заметка следующему ответу вернули бы
+ * прежнюю. Остальные строки не трогаем. → true, если запись поменялась.
+ */
+export function поправитьЗаписьПереписки(message, до, после) {
+  const з = message && объект(message.extra) && Array.isArray(message.extra.hud_user_chat) ? message.extra.hud_user_chat : null;
+  if (!з || !з.length) return false;
+  const тело = (s) => String(s || '').split('|')[0].replace(/\s+/g, ' ').trim().toLowerCase();
+  const строкиВ = (v, out = []) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach(x => строкиВ(x, out)); else if (объект(v)) Object.values(v).forEach(x => строкиВ(x, out)); return out; };
+  // Прежнее тело строки → новая строка; убранные — были до правки и пропали.
+  const замены = new Map(), убраны = new Set();
+  if (typeof до === 'string' && typeof после === 'string') { if (тело(до) !== тело(после)) замены.set(тело(до), после); }
+  else if (Array.isArray(до) && Array.isArray(после) && до.length === после.length) {
+    до.forEach((x, i) => { if (typeof x === 'string' && typeof после[i] === 'string' && тело(x) !== тело(после[i])) замены.set(тело(x), после[i]); });
+  }
+  const осталось = new Set(строкиВ(после).map(тело)), былые = new Set(строкиВ(до).map(тело));
+  const ушли = строкиВ(до).filter(s => !осталось.has(тело(s)) && !замены.has(тело(s)));
+  // Правка целого чата или списка другой длины: ушедших столько же, сколько
+  // новых, — это переписанные строки, по порядку.
+  const пришли = строкиВ(после).filter(s => !былые.has(тело(s)) && ![...замены.values()].includes(s));
+  if (ушли.length && ушли.length === пришли.length) ушли.forEach((s, i) => замены.set(тело(s), пришли[i]));
+  else for (const s of ушли) убраны.add(тело(s));
+  if (!замены.size && !убраны.size) return false;
+  let было = false;
+  const новые = з.map(запись => {
+    if (!запись || !Array.isArray(запись.строки)) return запись;
+    const строки = [];
+    for (const s of запись.строки) {
+      const новая = замены.get(тело(s));
+      if (новая !== undefined) { строки.push(новая); было = true; continue; }
+      if (убраны.has(тело(s))) { было = true; continue; }
+      строки.push(s);
+    }
+    return { ...запись, строки };
+  }).filter(запись => !запись || !Array.isArray(запись.строки) || запись.строки.length);
+  if (!было) return false;
+  message.extra.hud_user_chat = новые;
+  const свайп = Array.isArray(message.swipe_info) && Number.isInteger(message.swipe_id) ? message.swipe_info[message.swipe_id] : null;
+  if (объект(свайп) && объект(свайп.extra)) свайп.extra.hud_user_chat = новые;
+  return true;
 }
 
 /**

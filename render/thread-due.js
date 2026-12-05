@@ -17,12 +17,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { датаИзТекста, дм } from './conception.js?v=23.90.50-species.1';
-import { parseSceneDate, getChatMessages } from '../history-analyzer.js?v=23.90.50-species.1';
-import { разборХода } from './carryover.js?v=23.90.50-species.1';
-import { тотЖеПоток } from '../story-time.js?v=23.90.50-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.50-species.1';
-import { имяБезПриставки } from '../utils.js?v=23.90.50-species.1';
+import { датаИзТекста, дм } from './conception.js?v=23.90.51-species.1';
+import { parseSceneDate, getChatMessages } from '../history-analyzer.js?v=23.90.51-species.1';
+import { разборХода } from './carryover.js?v=23.90.51-species.1';
+import { тотЖеПоток } from '../story-time.js?v=23.90.51-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.51-species.1';
+import { имяБезПриставки } from '../utils.js?v=23.90.51-species.1';
+import { правкиПрефикса } from '../player-edits.js?v=23.90.51-species.1';
 
 const МИНУТА = 6e4, ЧАС = 36e5, ДЕНЬ = 864e5;
 // Запас: точное время — два часа сцены; день без часа — до шести утра
@@ -374,6 +375,41 @@ function сценаНаСобытии(основыС, data) {
   return [...места, свежее].some(т => совпадений(основыС, т) >= нужно(основыС));
 }
 
+/* --- Правка срока игроком ------------------------------------------------------- */
+
+// Строки ружей из записи правки (player-edits.js): весь список 'me.gun' или
+// одна строка 'me.gun.3' — значения там JSON-строки.
+const строкиПравки = (json) => {
+  let v;
+  try { v = JSON.parse(json); } catch (_) { return []; }
+  return Array.isArray(v) ? v.filter(x => typeof x === 'string') : typeof v === 'string' ? [v] : [];
+};
+/**
+ * Игрок сам поставил срок этой нити в ✎ на ходу j: после правки у неё этот
+ * срок, а до правки его не было (вписал, сменил, завёл нить заново). строка —
+ * запись нити на том ходу. Такая правка — новый якорь срока: «завтра»,
+ * вписанное игроком в четверг, — пятница, а не день из старых ходов.
+ */
+export function срокПравленИгроком(j, строка, чат = getChatMessages()) {
+  let правки = [];
+  try { правки = правкиПрефикса(j, '', 'me.gun', чат); } catch (_) { правки = []; }
+  if (!правки.length) return false;
+  const п = частиНити(строка);
+  if (!п.срок) return false;
+  const тотСрок = (ч) => норм(ч.срок) === норм(п.срок);
+  for (const з of правки) {
+    const после = строкиПравки(з.стало).map(частиНити), до = строкиПравки(з.было).map(частиНити);
+    // Одна строка ('me.gun.3'): та же запись до и после — сравниваем только срок.
+    if (з.код !== 'me.gun' && после.length === 1) {
+      if (тотСрок(после[0]) && таЖеНить(после[0], п) && !(до.length === 1 && тотСрок(до[0]))) return true;
+      continue;
+    }
+    if (!после.some(ч => тотСрок(ч) && таЖеНить(ч, п))) continue;
+    if (!до.some(ч => тотСрок(ч) && таЖеНить(ч, п))) return true;
+  }
+  return false;
+}
+
 /* --- Главное: срок нити в чате ---------------------------------------------------- */
 
 /**
@@ -393,8 +429,17 @@ export function срокНити(строка, { индекс = null, data = nul
   // в четверг. Срок сменился («завтра» → «сегодня») — считаем от смены.
   const времяСрока = (т) => { const в = !деньИзДаты(т, моментХода) && сдвигДней(т, 0) === null ? времяИзТекста(т) : null; return в ? в.минуты : null; };
   const тотЖеСрок = (т) => норм(т) === норм(п.срок) || (времяСрока(п.срок) !== null && времяСрока(т) === времяСрока(п.срок));
+  // Срок, поставленный игроком в ✎, — новый якорь (player-edits.js): ходы до
+  // его правки срок не начинают и «событие прошло» не решают. Правка этого
+  // хода — якорь сам ход; правка в прошлом звене — цепочка кончается на нём.
+  let звеньев = цепочка.length;
+  if (п.срок && Number.isInteger(индекс)) {
+    if (срокПравленИгроком(индекс, строка, чат)) звеньев = 0;
+    else { const k = цепочка.findIndex(х => срокПравленИгроком(х.i, х.строка, чат)); if (k >= 0) звеньев = k + 1; }
+  }
+  const своиЗвенья = звеньев < цепочка.length ? цепочка.slice(0, звеньев) : цепочка;
   let якорь = моментХода;
-  if (п.срок) for (const х of цепочка) {
+  if (п.срок) for (const х of своиЗвенья) {
     if (!тотЖеСрок(частиНити(х.строка).срок)) break;
     const м = моментСцены(х.data);
     if (Number.isFinite(м)) якорь = м;
@@ -404,6 +449,7 @@ export function срокНити(строка, { индекс = null, data = nul
   if (с.вид === 'событие') {
     const о = основыСобытия(с.событие);
     if (о.length) {
+      // Дата из Афиши — факт мира, её ищем по всей цепочке.
       const ходы = [{ data }, ...цепочка].filter(х => х.data);
       const поАфише = ходы.map(х => датаСобытия(о, х.data, якорь)).find(Boolean);
       if (поАфише) {
@@ -412,7 +458,7 @@ export function срокНити(строка, { индекс = null, data = nul
       } else {
         сейчас = сценаНаСобытии(о, data);
         // Были там в одном из прошлых ходов этой нити, а сейчас уже нет.
-        прошло = !сейчас && цепочка.some(х => сценаНаСобытии(о, х.data));
+        прошло = !сейчас && своиЗвенья.some(х => сценаНаСобытии(о, х.data));
       }
     }
   }
@@ -435,4 +481,37 @@ export function текущийХодСроков(чат = getChatMessages()) {
   if (!Array.isArray(чат)) return null;
   for (let i = чат.length - 1; i >= 0; i--) if (есть(чат[i]) && /\[HUD\]|&lt;HUD|<HUD/i.test(чат[i].mes)) return i;
   return null;
+}
+
+/**
+ * Сроки нитей для календаря с учётом ✎. сохранённые — turn-notes.js
+ * срокиНитей(): их собирают к отправке модели, и правка ружей последнего хода
+ * в календарь до следующего ответа не попадала. Игрок правил ружья последнего
+ * хода — сроки заново по этому ходу, так же, как их считает заметка сроков.
+ * → [{ завязка, кто, дата, вид }].
+ */
+export function срокиСПравкой(сохранённые, чат = getChatMessages()) {
+  const было = Array.isArray(сохранённые) ? сохранённые : [];
+  if (!Array.isArray(чат)) return было;
+  const i = текущийХодСроков(чат);
+  if (!Number.isInteger(i)) return было;
+  let правки = [];
+  try { правки = правкиПрефикса(i, '', 'me.gun', чат); } catch (_) { правки = []; }
+  if (!правки.length) return было;
+  let data = null;
+  try { data = разборХода(чат[i]); } catch (_) { data = null; }
+  const ружья = data && data.memory && Array.isArray(data.memory.guns) ? data.memory.guns : null;
+  const момент = моментСцены(data);
+  if (!ружья || !Number.isFinite(момент)) return было;
+  const год = new Date(момент).getUTCFullYear();
+  const out = [];
+  for (const строка of ружья) {
+    const ч = частиНити(строка);
+    if (!ч.завязка || !ч.срок || /fired|выстрел|сработ|исполн|done/i.test(ч.статус)) continue;
+    let с = null;
+    try { с = срокНити(String(строка), { индекс: i, data, чат, сцена: момент }); } catch (_) { с = null; }
+    const день = с && Number.isFinite(с.момент) ? полночьДня(с.точно ? с.момент - 1 : с.момент - ДЕНЬ) : датаИзТекста(ч.срок, год);
+    if (Number.isFinite(день)) out.push({ завязка: ч.завязка, кто: ч.кто, дата: день, вид: /^(?:main|side|short)$/i.test(ч.вид) ? ч.вид.toLowerCase() : '' });
+  }
+  return out;
 }

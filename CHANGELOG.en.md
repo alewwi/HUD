@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.51-species.1 — 2026-12-05
+
+### Changed
+- The branch is updated to main version 23.90.51: an ✎ edit holds while your text stays in the field, and "↶", deleting a turn, a swipe or a regeneration bring back everything it changed; edits from a past pregnancy don't carry into a new one; phone chats, marks, relationships, faction locks and the cycle follow ✎; a healthy pet is no longer "injured" because of the word "bed".
+
 ## 23.90.50-species.1 — 2026-12-05
 
 ### Changed
@@ -24,6 +29,20 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - Kicks come only for live-bearing species and follow the share of the species' term: a species with a short term feels them sooner, one with a long term later. Eggs inside don't kick.
   - Body cues of pregnancy follow that share too and stop once the eggs are laid.
   - Human week milestones ("first movements at week 18" and so on) are not suggested for such beings; the doctor visit reminder stays.
+
+## 23.90.51 — 2026-12-05
+
+### Fixed
+- ✎ **An edit holds while your text stays in the field.** Before, what you typed in ✎ could stick in the HUD forever or, the other way round, lose to an old record from earlier turns. Now an edit is in force while its text is in the field. If you press "↶", delete the turn, swipe, regenerate the HUD or type the old text back, everything the edit changed goes back: sex, the age choice, a baby's age, twins, a cancelled loss, marks in the secrets grid.
+- 🤰 **Pregnancy and ✎.** Edits from a past pregnancy no longer carry into a new one. If you edit the week or the due date in ✎, the term, exams and kicks count from the edit. A father typed into "Father" beats the dice until you later pick someone else with "Change fate". An erased pregnancy, threat or exam finding no longer comes back from the dice's memory. Protection or intimacy edited after the fact moves the conception chance both ways, and a cleared "Last sex" is no longer filled in from memory. The first time is not lost when the partner count is edited from 0 to 1.
+- 👶 **Babies.** A baby's age comes from an edit only if you really changed the age, not the name or a note. "нет", "none" and "—" in a baby's name no longer count as a chosen name. Similar names (a short one and a longer one) no longer get mixed up: an exact match is tried first.
+- 🩹 **Marks and illnesses.** A mark you edited in ✎ counts from the turn of the edit, not from when it first appeared. A removed mark no longer comes back from earlier turns, and an illness with the same name older than the edit is not prolonged.
+- 🕸 **Relationships and status from ✎ beat earlier turns.** A removed spouse no longer comes back into the graph and the tree from old turns, and a twin you added yourself is no longer cut from the tree.
+- 📱 **Phone.** Chat lines you wrote, rewrote or deleted are no longer lost or brought back when the HUD is regenerated. Who holds the phone is decided by whatever came later: your edit in ✎ or the button on the phone. A line you shortened, a message time you changed, a chat owner or members you cleared no longer lose to the older, longer records from earlier turns.
+- 🛡 **Factions.** "↶" on a neighbouring field no longer resets a faction lock, and "↶" on the line itself puts the lock back as it was before the edit. Groups you typed into reputation are not cut by the list limit.
+- 🗓 **Cycle.** A day past the cycle length wraps around again. If a delay is written ("cyd: 35; dly: 7"), the day and the delay grow together without wrapping. A cycle typed in ✎ is shown as is, not as a pause chip.
+- 🐾 **A healthy pet is no longer "injured".** The HUD looked for pieces of words in a companion's condition: "sleeps on the bed" (кровати) read as blood, "frolicked" (порезвился) as a cut, "Guard" (Охрана) as a wound, and a healthy pet went around "injured" for weeks. Now whole words are matched, and "not injured", "no wounds", "the wound healed" and "the scar closed" do not count as a wound.
+- Small things: an invitation time from ✎ makes "late" count from it. A schedule edited during a scene is not marked "missed". The HUD does not argue with weight, numbers and sleep from ✎. The chronicle notices an edit to the first turn's date, and "gun" deadlines count from the edit.
 
 ## 23.90.50 — 2026-12-05
 

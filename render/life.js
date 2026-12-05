@@ -18,26 +18,27 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.50-species.1';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.50-species.1';
-import { тотЖеПоток } from '../story-time.js?v=23.90.50-species.1';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.50-species.1';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.50-species.1';
-import { settings } from '../settings.js?v=23.90.50-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.50-species.1';
-import { градусы } from '../units.js?v=23.90.50-species.1';
-import { разобратьХод } from './carryover.js?v=23.90.50-species.1';
-import { моментСцены } from './intimacy.js?v=23.90.50-species.1';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.50-species.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.50-species.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.50-species.1';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.50-species.1';
-import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.50-species.1';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.50-species.1';
-import { английский } from '../i18n.js?v=23.90.50-species.1';
-import { чейТелефон } from '../phone-owner.js?v=23.90.50-species.1';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.50-species.1';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.50-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.51-species.1';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.51-species.1';
+import { тотЖеПоток } from '../story-time.js?v=23.90.51-species.1';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.51-species.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.51-species.1';
+import { settings } from '../settings.js?v=23.90.51-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.51-species.1';
+import { градусы } from '../units.js?v=23.90.51-species.1';
+import { разобратьХод } from './carryover.js?v=23.90.51-species.1';
+import { моментСцены } from './intimacy.js?v=23.90.51-species.1';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.51-species.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.51-species.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.51-species.1';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.51-species.1';
+import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.51-species.1';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.51-species.1';
+import { английский } from '../i18n.js?v=23.90.51-species.1';
+import { чейТелефон } from '../phone-owner.js?v=23.90.51-species.1';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.51-species.1';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.51-species.1';
+import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.90.51-species.1';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -1330,7 +1331,11 @@ export function противоречияБыта(chat, индекс) {
     const р = спор(д);
     if (р.решение === 'hud') нет.push(строка);
   };
-  if (t && еда && (t - еда.t) / Ч >= 7 && sat !== null && sat >= 70 && !елиСейчас) {
+  // Поле, которое игрок сам поправил ✎ на этом ходу (player-edits.js), — его
+  // слово, а не ошибка модели: спора о нём нет, и модели не говорят «верни как у HUD».
+  const правилИгрок = (кто, код) => { try { return !!правкаПоля(индекс, кто, код, chat); } catch (_) { return false; } };
+  const кошелёкПравлен = () => { try { return ['phn.wl', 'sm.wl'].some(п => правкиПрефикса(индекс, '', п, chat).length > 0); } catch (_) { return false; } };
+  if (t && еда && (t - еда.t) / Ч >= 7 && sat !== null && sat >= 70 && !елиСейчас && !(главный && правилИгрок(String(главный['Имя']), 'Bs'))) {
     const кто = главный ? имяКоротко(главный['Имя']) : ж.главный;
     const часов = Math.round((t - еда.t) / Ч);
     спросить({ ход: индекс, ключ: 'eat|' + кто, подпись: Math.round(еда.t / 60e3), что: 'Сытость', кто,
@@ -1343,7 +1348,7 @@ export function противоречияБыта(chat, индекс) {
   const кош = (d.phone && d.phone.wallet) || (d.satchel && d.satchel.wallet) || null;
   const сейчасБаланс = кош ? числоДенег(текст(кош.balance)) : NaN;
   const былБаланс = числоДенег(ж.деньги.баланс);
-  if (Number.isFinite(сейчасБаланс) && Number.isFinite(былБаланс) && Math.abs(сейчасБаланс - былБаланс) > Math.max(1, былБаланс * .01)) {
+  if (Number.isFinite(сейчасБаланс) && Number.isFinite(былБаланс) && Math.abs(сейчасБаланс - былБаланс) > Math.max(1, былБаланс * .01) && !кошелёкПравлен()) {
     const трх = Array.isArray(кош.transactions) ? кош.transactions.map(x => суммаТрх(x && x.amount)).filter(x => x !== null) : [];
     const новых = трх.filter(с => !ж.события.some(е => (е.вид === 'buy' || е.вид === 'income') && Math.abs(е.сумма - Math.abs(с)) < .01));
     if (!новых.length) спросить({ ход: индекс, ключ: 'bal|' + ж.главный, подпись: `${былБаланс}>${сейчасБаланс}`, что: 'Баланс', кто: ж.главный,
@@ -1357,7 +1362,7 @@ export function противоречияБыта(chat, индекс) {
     const bs = поле(c, 'Состояние тела');
     const ч = сонИз(bs);
     const awk = числоBs(bs, 'awk');
-    if (ч && ч.часов <= 4 && awk !== null && awk >= 75) {
+    if (ч && ч.часов <= 4 && awk !== null && awk >= 75 && !правилИгрок(String(c['Имя']), 'Bs')) {
       const кто = имяКоротко(c['Имя']);
       const часы = String(ч.часов).replace('.', ',');
       спросить({ ход: индекс, ключ: 'bsl|' + кто, подпись: подписьСна(awk, ч.текст), что: 'Бодрость после сна', кто,

@@ -676,7 +676,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.50-species.1**:
+Test branch `species` — **23.90.51-species.1**:
 
 - 🧬 Species from "Species biology" get "Who's the father?", "Who knows", names and kicks too, right in the species block; kicks and body cues follow the share of the species' term and stop once eggs are laid.
 
@@ -684,7 +684,9 @@ Test branch `species` — **23.90.50-species.1**:
 
 - 🧬 Species biology: a species questionnaire with its own cycle, conception and ways of carrying (live birth, egg laying, incubation); the HUD keeps the calendar itself and draws it in the card instead of the human cycle and pregnancy. Every field of the questionnaire has a "?" with an explanation. How to install — see "Test branch: species biology".
 
-The main version is **23.90.50**:
+The main version is **23.90.51**:
+
+- ✎ An edit holds while your text stays in the field: "↶", deleting a turn, a swipe or a regeneration bring back everything it changed (sex, age, babies, twins, a loss, the secrets grid). Edits from a past pregnancy don't carry into a new one, and phone chats, marks, relationships and faction locks follow ✎. 🐾 A healthy pet is no longer "injured" because of the word "bed".
 
 - 🔅 The intimacy blocks no longer leave words and numbers translucent when you move the mouse away quickly. Small HUD captions no longer fade twice under SillyTavern, and group labels are lighter on dark themes. "Front page" and the conception percent follow the theme. The phone clock over your own wallpaper reads well on light themes. Mark ribbons and active buttons pick black or white text by themselves.
 
