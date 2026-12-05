@@ -5,44 +5,44 @@
 // грузится через import() в конце запуска (загрузитьПанельНастроек): для
 // первой отрисовки чата она не нужна.
 
-import { показатьЧтоНового } from './whats-new.js?v=23.90.51-species.1';
-import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.51-species.1';
-import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.90.51-species.1';
-import { показатьГайд } from './guide.js?v=23.90.51-species.1';
-import { settings, defaultSettings } from './settings.js?v=23.90.51-species.1';
-import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.51-species.1';
-import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.51-species.1';
-import { видБлока } from './render/views.js?v=23.90.51-species.1';
-import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.51-species.1';
-import { escapeHtml } from './utils.js?v=23.90.51-species.1';
-import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.51-species.1';
-import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.51-species.1';
-import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.51-species.1';
-import { разметкаВидов, подключитьВиды } from './species-ui.js?v=23.90.51-species.1';
-import { убратьМетку } from './hud-erase.js?v=23.90.51-species.1';
-import { убратьЛетопись } from './chronicle-store.js?v=23.90.51-species.1';
-import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.51-species.1';
+import { показатьЧтоНового } from './whats-new.js?v=23.90.52-species.1';
+import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.52-species.1';
+import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.90.52-species.1';
+import { показатьГайд } from './guide.js?v=23.90.52-species.1';
+import { settings, defaultSettings } from './settings.js?v=23.90.52-species.1';
+import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.52-species.1';
+import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.52-species.1';
+import { видБлока } from './render/views.js?v=23.90.52-species.1';
+import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.52-species.1';
+import { escapeHtml } from './utils.js?v=23.90.52-species.1';
+import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.52-species.1';
+import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.52-species.1';
+import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.52-species.1';
+import { разметкаВидов, подключитьВиды } from './species-ui.js?v=23.90.52-species.1';
+import { убратьМетку } from './hud-erase.js?v=23.90.52-species.1';
+import { убратьЛетопись } from './chronicle-store.js?v=23.90.52-species.1';
+import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.52-species.1';
 
 // Пункты меню языка: русский, английский, собранные из таблиц и свой файл.
 const optionЯзыков = () => языкиМеню().map(я => `<option value="${escapeHtml(я.code)}" ${кодЯзыка() === я.code ? 'selected' : ''}>${escapeHtml(я.name)}</option>`).join('');
-import { уверены } from './confirm-erase.js?v=23.90.51-species.1';
-import { промптАссистента, встроенныйПромптАссистента } from './render/assistant-prompt.js?v=23.90.51-species.1';
-import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.51-species.1';
-import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.51-species.1';
-import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.51-species.1';
-import { clearReactions, вернутьКарточку } from './events.js?v=23.90.51-species.1';
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.51-species.1';
-import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.51-species.1';
-import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.51-species.1';
-import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.90.51-species.1';
-import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.51-species.1';
-import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.51-species.1';
-import { меткаШапки } from './render/topbar-icons.js?v=23.90.51-species.1';
-import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.51-species.1';
-import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.51-species.1';
-import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость } from './settings-easy.js?v=23.90.51-species.1';
-import { перевестиДружелюбие } from './settings-friendly.js?v=23.90.51-species.1';
-import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.90.51-species.1';
+import { уверены } from './confirm-erase.js?v=23.90.52-species.1';
+import { промптАссистента, встроенныйПромптАссистента } from './render/assistant-prompt.js?v=23.90.52-species.1';
+import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.52-species.1';
+import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.52-species.1';
+import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.52-species.1';
+import { clearReactions, вернутьКарточку } from './events.js?v=23.90.52-species.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.52-species.1';
+import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.52-species.1';
+import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.52-species.1';
+import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.90.52-species.1';
+import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.52-species.1';
+import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.52-species.1';
+import { меткаШапки } from './render/topbar-icons.js?v=23.90.52-species.1';
+import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.52-species.1';
+import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.52-species.1';
+import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.90.52-species.1';
+import { перевестиДружелюбие } from './settings-friendly.js?v=23.90.52-species.1';
+import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.90.52-species.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyThemeColors, cachedChatContainer, enforceCardLimit, getAvailableHudLorebooks, getStContextSafe, hudVersionLabel, processAllMessages, restoreEvictedCard, safeProcessMessage, saveSettings, setupPerformanceObserver, showHudToast, updatePerformanceMode, запланироватьОблегчение, наЭкране, открытьКастомизацию, списокПрофилей.
@@ -120,7 +120,7 @@ export function addSettingsUI() {
       ${группа('💬 Как пишет персонаж', `
         ${заметка('Это про то, как модель пишет само сообщение персонажа, а не про HUD. Работает при любом способе получения HUD.')}
         ${галка('hud-anti-omni', settings.antiOmniscience !== false, '🎭 Герои не знают лишнего','Модель в ответе не знает лишнего: герои знают только то, что видели, слышали или им рассказали. Не читают ваши мысли — и те, что вы пишете в своём сообщении, тоже. Не подозревают тайны без повода в сцене. Мысли, дневники и секреты из HUD и сводок для неё — закулисье автора, а не то, что знают герои. Правило уходит с каждым обычным ответом персонажа. Когда HUD пишется вместе с ответом, модель сначала пишет ответ, будто HUD нет, но держит в голове всё, что есть в HUD, как сторонний наблюдатель, знающий всё. HUD — после ответа. Около 200 токенов в запросе, а когда HUD пишется вместе с ответом, — около 300.')}
-        <label class="hud-set-check" title="Если модель стала писать скомканно и сухо — одно короткое предложение там, где можно раскрыть. Просит писать полнее и подробнее: в полях HUD — одно-два полных предложения вместо обрывка, в ответе — несколько развёрнутых абзацев с действиями, ощущениями и обстановкой. Ничего выдуманного: подробность только из того, что уже есть в истории. Коды, числа, даты и имена остаются как были. Около 150 токенов в запросе на каждую часть.">📝 Подробно: <select id="hud-detail-boost" class="hud-set-num" style="width:auto">${[['off', 'выкл'], ['hud', 'поля HUD'], ['reply', 'ответ'], ['all', 'ответ и HUD']].map(([к, п]) => `<option value="${к}"${(settings.detailBoost || 'off') === к ? ' selected' : ''}>${п}</option>`).join('')}</select></label>
+        <label class="hud-set-check" title="Если модель стала писать скомканно и сухо — одно короткое предложение там, где можно раскрыть. Просит писать полнее и подробнее. Поля HUD — длиной как у подробной модели: мысль около 200 знаков, подтекст, ожидания и ключевые мысли около 300, тело и здоровье около 200, остальное — два-три полных предложения; короткие обрывки прошлого HUD модель дописывает, а не повторяет. Ответ — несколько развёрнутых абзацев с действиями, ощущениями и обстановкой. Ничего выдуманного: подробность только из того, что уже есть в истории. Коды, числа, даты и имена остаются как были. Около 400 токенов в запросе для полей HUD и 100 — для ответа.">📝 Подробно: <select id="hud-detail-boost" class="hud-set-num" style="width:auto">${[['off', 'выкл'], ['hud', 'поля HUD'], ['reply', 'ответ'], ['all', 'ответ и HUD']].map(([к, п]) => `<option value="${к}"${(settings.detailBoost || 'off') === к ? ' selected' : ''}>${п}</option>`).join('')}</select></label>
       `, '', 'Правила для самого ответа, не для HUD')}
 
       ${группа('🧩 Что будет в HUD', `
@@ -483,7 +483,8 @@ export function addSettingsUI() {
       `, ' data-adv', 'Если дорого или долго отвечает')}
 
       ${группа('🔧 Если HUD не появляется', `
-        <label class="hud-set-check" title="Вместе с ответом — модель пишет HUD в том же ответе, что и историю: проще всего и без лишних запросов. Отдельным запросом — после каждого ответа HUD пишется вторым запросом; подключение для него выбирается ниже, в «Пересоздание HUD». Только по кнопке — ответы приходят без HUD, а под каждым кнопка «➕ Создать HUD».">🔌 Когда пишется HUD: <select id="hud-appear" class="hud-theme-select-input"><option value="with"${settings.autoInject ? ' selected' : ''}>Вместе с ответом персонажа</option><option value="after"${!settings.autoInject && settings.hudSeparate ? ' selected' : ''}>Отдельным запросом после ответа</option><option value="button"${!settings.autoInject && !settings.hudSeparate ? ' selected' : ''}>Только по кнопке «➕ Создать HUD»</option></select></label>
+        <label class="hud-set-check" title="Вместе с ответом — модель пишет HUD в том же ответе, что и историю: проще всего и без лишних запросов. Отдельным запросом — после каждого ответа HUD пишется вторым запросом; модель для него выбирается в «Быстром старте», в «Какая модель пишет HUD». Только по кнопке — ответы приходят без HUD, а под каждым кнопка «➕ Создать HUD».">🔌 Когда пишется HUD: <select id="hud-appear" class="hud-theme-select-input"><option value="with"${settings.autoInject ? ' selected' : ''}>Вместе с ответом персонажа</option><option value="after"${!settings.autoInject && settings.hudSeparate ? ' selected' : ''}>Отдельным запросом после ответа</option><option value="button"${!settings.autoInject && !settings.hudSeparate ? ' selected' : ''}>Только по кнопке «➕ Создать HUD»</option></select></label>
+        <label class="hud-set-check" id="hud-every-row" title="HUD пишется не в каждом ответе персонажа, а в каждом N-м — экономит токены и запросы. Работает и вместе с ответом, и отдельным запросом, как выбрано выше. Между ними ответы приходят без HUD, как в режиме «только по кнопке»: под ними кнопка «➕ Создать HUD», а карточка остаётся от прошлого HUD, поэтому HUD отстаёт от истории на несколько ответов. Свайп и перегенерация считают так же, а HUD, созданный кнопкой, начинает счёт заново. В режиме кэша KoboldCpp не действует: там HUD в каждом ответе."${settings.autoInject || settings.hudSeparate ? '' : ' style="display:none"'}>🔁 Как часто: <select id="hud-every" class="hud-theme-select-input">${[['1', 'Каждый ответ персонажа'], ['2', 'Каждый 2-й ответ персонажа'], ['3', 'Каждый 3-й ответ персонажа'], ['4', 'Каждый 4-й ответ персонажа'], ['5', 'Каждый 5-й ответ персонажа'], ['6', 'Каждый 6-й ответ персонажа'], ['8', 'Каждый 8-й ответ персонажа'], ['10', 'Каждый 10-й ответ персонажа']].map(([n, т]) => `<option value="${n}"${String(settings.hudEvery || 1) === n ? ' selected' : ''}>${т}</option>`).join('')}</select></label>
         <div hidden>${галка('hud-auto-inject', settings.autoInject, '🔌 HUD вместе с ответом персонажа', 'Включено — схема HUD уходит в каждый запрос, и основная модель пишет HUD вместе с ответом. Выключено — ответы приходят без HUD, а под каждым появляется кнопка «➕ Создать HUD»: HUD пишется отдельным запросом, только когда нажмёте, — можно другим, более дешёвым профилем подключения (Если HUD не появляется → Пересоздание HUD).')}${галка('hud-separate', settings.hudSeparate && !settings.autoInject, '➕ HUD отдельным запросом после ответа', 'После каждого ответа персонажа HUD сам создаётся отдельным запросом — через профиль ниже, если он выбран, иначе основной моделью. Историю может вести одна модель (например, локальная), а HUD — другая. Вместо «HUD вместе с ответом персонажа»: включая одно, выключаете другое.')}</div>
         ${подгруппа('🩺 Проверка ответа', `
           <label class="hud-set-check" title="После ответа HUD проверяется на поля, которые схема требует каждый ход: мысли и «ожидание и реальность» каждого персонажа, дневник и гороскоп, если они включены. Условные поля (сны, дневник тела, подтекст, комментарии) не проверяются. Одна попытка на ответ; если вы сами остановили генерацию, проверки нет.">🩺 Неполный HUD:
@@ -512,8 +513,8 @@ export function addSettingsUI() {
             </select>
           </label>
           <label class="hud-set-check" title="Сколько последних сообщений отправлять модели при нажатии на 🔄 (регенерация HUD). 0 = отправлять всю историю чата до этого сообщения.">📜 Пересоздавая HUD, показывать ИИ последние ${число('hud-regen-context', 0, 50, settings.regenContextMessages, 40)} сообщений</label>
-          <label class="hud-set-check" title="Через какой сохранённый профиль подключения идут отдельные запросы HUD: 🔄, ➕ и HUD отдельным запросом после ответа. Пока включено «HUD вместе с ответом персонажа», HUD пишет основная модель вместе с ответом, и этот профиль работает только по кнопкам.">
-            🔗 Подключение для пересоздания HUD:
+          <label class="hud-set-check" title="Какая модель пишет HUD, когда он идёт отдельным запросом: 🔄, ➕ и HUD отдельным запросом после ответа. Это сохранённый профиль подключения Таверны. Пока включено «HUD вместе с ответом персонажа», HUD пишет основная модель вместе с ответом, и этот профиль работает только по кнопкам. Тот же выбор — в «Быстром старте».">
+            🔗 Модель для HUD (профиль подключения):
             <select id="hud-regen-profile" style="flex:1; min-width:0; background: rgba(0,0,0,0.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px;">
               <option value="">Основной (текущий активный)</option>
             </select>
@@ -863,7 +864,7 @@ export function addSettingsUI() {
     const новая = document.getElementById('hud-settings-wrapper');
     if (новая && родитель) { родитель.insertBefore(новая, сосед); новая.open = открыта; }
     основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
-    import('./render/music.js?v=23.90.51-species.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
+    import('./render/music.js?v=23.90.52-species.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
     основа.showHudToast('success', 'Настройки загружены', 'Всё уже применилось.');
   });
 
@@ -1117,6 +1118,12 @@ export function addSettingsUI() {
   });
   document.getElementById('hud-auto-inject')?.addEventListener('change', сверитьКогда);
   отдельно?.addEventListener('change', сверитьКогда);
+  // «Как часто» (hud-every.js) — только когда HUD пишется сам, не по кнопке.
+  const строкаЧастоты = document.getElementById('hud-every-row');
+  const показатьЧастоту = () => { if (строкаЧастоты) строкаЧастоты.style.display = settings.autoInject || settings.hudSeparate ? '' : 'none'; };
+  document.getElementById('hud-every')?.addEventListener('change', (e) => { settings.hudEvery = parseInt(e.target.value, 10) || 1; основа.saveSettings(); });
+  document.getElementById('hud-auto-inject')?.addEventListener('change', показатьЧастоту);
+  отдельно?.addEventListener('change', показатьЧастоту);
   const разделБлоков = document.getElementById('hud-enable-phone').closest('.hud-set-group:not(.hud-set-sub)');
   for (const [id, ключ] of [
     ['phone', 'enablePhone'], ['intercepts', 'enableIntercepts'], ['casket', 'enableCasket'],
@@ -1311,7 +1318,7 @@ export function addSettingsUI() {
     // за собой окно и вёрстку отчёта. Версию пишем литералом — её
     // подменяет bump-version.cjs, как и во всех остальных импортах.
     try {
-      const mod = await import('./render/archive.js?v=23.90.51-species.1');
+      const mod = await import('./render/archive.js?v=23.90.52-species.1');
       mod.openArchiveDialog();
     } catch (e) {
       console.error('[TavernOS HUD] Архив не открылся:', e);
@@ -1618,8 +1625,11 @@ export function addSettingsUI() {
 
   populateRegenProfileSelect();
   document.getElementById('hud-regen-profile-refresh').addEventListener('click', populateRegenProfileSelect);
-  document.getElementById('hud-regen-profile').addEventListener('change', (e) => {
+  document.querySelector('[data-qs-profile-refresh]')?.addEventListener('click', populateRegenProfileSelect);
+  // Один выбор в двух местах: «Пересоздание HUD» и «Какая модель пишет HUD» в быстром старте.
+  for (const id of СПИСКИ_ПРОФИЛЯ_HUD) document.getElementById(id)?.addEventListener('change', (e) => {
     settings.regenProfileId = e.target.value || '';
+    for (const другой of СПИСКИ_ПРОФИЛЯ_HUD) { const с = document.getElementById(другой); if (с && с !== e.target) с.value = settings.regenProfileId; }
     основа.saveSettings();
   });
 
@@ -1654,7 +1664,7 @@ export function addSettingsUI() {
   [['hud-music-enable', 'enableMusic'], ['hud-music-auto', 'musicAuto'], ['hud-music-verify', 'musicVerify'], ['hud-music-line', 'musicSceneLine'], ['hud-music-player', 'musicPlayer']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.51-species.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
+      import('./render/music.js?v=23.90.52-species.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
     });
   });
   document.getElementById('hud-music-profile').addEventListener('change', (e) => { settings.musicProfileId = e.target.value || ''; основа.saveSettings(); });
@@ -1689,20 +1699,20 @@ export function addSettingsUI() {
     ['hud-music-free-fonau', 'musicFreeFonau'], ['hud-music-free-audius', 'musicFreeAudius'], ['hud-music-free-incompetech', 'musicFreeIncompetech'], ['hud-music-free-commons', 'musicFreeCommons']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.51-species.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
+      import('./render/music.js?v=23.90.52-species.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
     });
   });
   [['hud-music-liked-clear', 'musicLiked'], ['hud-music-banned-clear', 'musicBanned']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('click', async () => {
       if ((settings[ключ] || []).length && !await уверены({ текст: ключ === 'musicLiked' ? 'Весь список понравившихся треков очистится.' : 'Весь список запрещённых треков очистится.', кнопка: 'Очистить' })) return;
       settings[ключ] = []; основа.saveSettings(); вкусМузыки();
-      import('./render/music.js?v=23.90.51-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      import('./render/music.js?v=23.90.52-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
   [['hud-music-medieval', 'musicMedieval'], ['hud-music-style', 'musicStyle'], ['hud-music-source', 'musicSource']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.value; основа.saveSettings();
-      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.51-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.52-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
 
@@ -1840,9 +1850,10 @@ export function статусЛорбуковАссистента() {
   метка.textContent = n ? `Выбрано: ${n}` : 'Не выбрано';
 }
 
+const СПИСКИ_ПРОФИЛЯ_HUD = ['hud-regen-profile', 'hud-qs-profile'];
 export function populateRegenProfileSelect() {
-  const select = document.getElementById('hud-regen-profile');
-  if (!select) return;
+  const списки = СПИСКИ_ПРОФИЛЯ_HUD.map(id => document.getElementById(id)).filter(Boolean);
+  if (!списки.length) return;
   let stContext = null;
   if (typeof window.SillyTavern !== 'undefined' && typeof window.SillyTavern.getContext === 'function') {
     stContext = window.SillyTavern.getContext();
@@ -1856,22 +1867,28 @@ export function populateRegenProfileSelect() {
     : [];
 
   const prevValue = settings.regenProfileId || '';
-  select.innerHTML = `<option value="">Основной (текущий активный)</option>`;
-  profiles.forEach(p => {
-    const opt = document.createElement('option');
-    opt.value = p.id;
-    opt.textContent = p.name || p.id;
-    select.appendChild(opt);
-  });
-  select.value = profiles.some(p => p.id === prevValue) ? prevValue : '';
-  if (select.value !== prevValue) { settings.regenProfileId = select.value; основа.saveSettings(); }
-
-  if (!profiles.length) {
-    const opt = document.createElement('option');
-    opt.value = ''; opt.disabled = true;
-    opt.textContent = '(Connection Manager не найден или профилей нет)';
-    select.appendChild(opt); // раньше опция создавалась, но не добавлялась в select — была мёртвым кодом
+  const value = profiles.some(p => p.id === prevValue) ? prevValue : '';
+  for (const select of списки) {
+    const вСтарте = select.id === 'hud-qs-profile';
+    select.innerHTML = `<option value="">${вСтарте ? 'Та же, что пишет историю' : 'Основной (текущий активный)'}</option>`;
+    profiles.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = p.name || p.id;
+      select.appendChild(opt);
+    });
+    select.value = value;
+    // В быстром старте без профилей выбирать нечего: что делать — в строке под списком.
+    if (вСтарте) select.disabled = !profiles.length;
+    else if (!profiles.length) {
+      const opt = document.createElement('option');
+      opt.value = ''; opt.disabled = true;
+      opt.textContent = '(Connection Manager не найден или профилей нет)';
+      select.appendChild(opt); // раньше опция создавалась, но не добавлялась в select — была мёртвым кодом
+    }
   }
+  if (value !== prevValue) { settings.regenProfileId = value; основа.saveSettings(); }
+  обновитьМодель();
 }
 
 // ЗППП (render/sti.js) в «Близости»: уровень и частота. Отдельной функцией,

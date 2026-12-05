@@ -21,12 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.51-species.1';
-import { escapeHtml } from './utils.js?v=23.90.51-species.1';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.51-species.1';
-import { т } from './i18n.js?v=23.90.51-species.1';
-import { выборСводки } from './summary-fields.js?v=23.90.51-species.1';
-import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.51-species.1';
+import { settings, defaultSettings } from './settings.js?v=23.90.52-species.1';
+import { escapeHtml } from './utils.js?v=23.90.52-species.1';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.52-species.1';
+import { т } from './i18n.js?v=23.90.52-species.1';
+import { выборСводки } from './summary-fields.js?v=23.90.52-species.1';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.52-species.1';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -158,7 +158,7 @@ const ВАРИАНТЫ = {
   ],
   appear: [
     ['with', 'Вместе с ответом', 'Модель пишет HUD в том же ответе, что и историю. Проще всего и без лишних запросов.'],
-    ['after', 'Отдельно после ответа', 'После каждого ответа HUD пишется отдельным запросом. Историю может вести одна модель, а HUD — другая, подешевле: подключение выбирается в «Для опытных → Пересоздание HUD».'],
+    ['after', 'Отдельно после ответа', 'После каждого ответа HUD пишется отдельным запросом. Историю может вести одна модель, а HUD — другая, подешевле: её выбирают прямо ниже, в «Какая модель пишет HUD».'],
     ['button', 'Только по кнопке', 'Ответы приходят без HUD, а под каждым — кнопка «➕ Создать HUD». HUD пишется, только когда вы её нажмёте.'],
   ],
 };
@@ -179,9 +179,51 @@ function пояснениеВыбора(что) {
   return (ВАРИАНТЫ[что].find(в => в[0] === выбран) || [])[2] || '';
 }
 
+// --- Какая модель пишет HUD ---------------------------------------------------------
+// Профиль подключения для HUD отдельным запросом жил только в «Для опытных →
+// Пересоздание HUD», и его не находили. Здесь тот же выбор (settings.regenProfileId,
+// список и сохранение — populateRegenProfileSelect в settings-ui.js), сразу под
+// «Как появляется HUD», а строка под ним говорит, кто пишет HUD сейчас.
+function рядМодели() {
+  return `<div class="hud-qs-row hud-qs-model" data-qs-model>
+    <label class="hud-qs-name" for="hud-qs-profile">🤖 Какая модель пишет HUD</label>
+    <div class="hud-qs-pick">
+      <select id="hud-qs-profile" class="hud-qs-select" aria-describedby="hud-qs-profile-note"><option value="">Та же, что пишет историю</option></select>
+      <button type="button" class="hud-qs-refresh" data-qs-profile-refresh title="Обновить список профилей" aria-label="Обновить список профилей">🔄</button>
+    </div>
+    <div class="hud-qs-note" id="hud-qs-profile-note" data-qs-model-note></div>
+    <div class="hud-qs-model-act" data-qs-model-act hidden><button type="button" class="hud-qs-go" data-qs="appear" data-v="after" title="HUD пойдёт отдельным запросом после каждого ответа, и писать его будет выбранный профиль">Писать HUD отдельно</button></div>
+  </div>`;
+}
+/** Кто пишет HUD при этом способе появления и выбранном профиле. */
+export function пояснениеМодели(как, профиль, естьПрофили) {
+  if (!естьПрофили) return 'В Таверне нет сохранённых профилей подключения, поэтому HUD пишет та же модель, что и историю. Чтобы HUD писала другая модель, сохраните её профиль: «Подключение к API» (значок вилки) → Connection Profile → кнопка с плюсом. Потом нажмите 🔄 здесь.';
+  if (как === 'with') return профиль
+    ? 'Сейчас каждый HUD пишет модель истории, в том же ответе. Выбранный профиль работает только для кнопок 🔄 и ➕. Чтобы он писал каждый HUD, HUD должен идти отдельным запросом.'
+    : 'Сейчас HUD пишет та же модель, что и историю, в том же ответе и с теми же рассуждениями. Другая модель для HUD, подешевле или без долгих раздумий, работает, когда HUD идёт отдельным запросом.';
+  if (как === 'after') return профиль
+    ? 'Каждый HUD пишет выбранный профиль, отдельным запросом после ответа. Историю по-прежнему пишет основная модель.'
+    : 'HUD пишет та же модель, что и историю, только вторым запросом. Выберите профиль, чтобы HUD писала другая модель.';
+  return профиль
+    ? 'По кнопке ➕ HUD пишет выбранный профиль. Историю — основная модель.'
+    : 'По кнопке ➕ HUD пишет та же модель, что и историю. Выберите профиль, чтобы HUD писала другая.';
+}
+/** Строка и кнопка под «Какая модель пишет HUD» — к нынешним настройкам и списку. */
+export function обновитьМодель(корень = typeof document !== 'undefined' ? document.getElementById('hud-settings-wrapper') : null) {
+  const ряд = корень?.querySelector?.('[data-qs-model]');
+  if (!ряд) return;
+  const список = ряд.querySelector('#hud-qs-profile');
+  const естьПрофили = !!список && [...список.options].some(о => о.value && !о.disabled);
+  const как = выборСейчас('appear');
+  const заметка = ряд.querySelector('[data-qs-model-note]');
+  if (заметка) заметка.textContent = т(пояснениеМодели(как, settings.regenProfileId || '', естьПрофили));
+  const кнопка = ряд.querySelector('[data-qs-model-act]');
+  if (кнопка) кнопка.hidden = !(естьПрофили && как === 'with');
+}
+
 /** Ряды быстрого старта (кроме мира: его поля — в settings-ui.js). */
 export function разметкаБыстрогоСтарта() {
-  return ряд('level') + ряд('adult') + ряд('model') + ряд('appear')
+  return ряд('level') + ряд('adult') + ряд('model') + ряд('appear') + рядМодели()
     + `<div class="hud-set-note">KoboldCpp или другой Text Completion с кэшем контекста: включите ещё «Быстрее на KoboldCpp». <button type="button" class="hud-qs-go" data-qs-go="hud-cache-stable" title="Показать эту настройку">Показать</button></div>`;
 }
 
@@ -636,6 +678,7 @@ function обновитьВыборы(корень) {
     const заметка = ряд.querySelector('[data-qs-note]');
     if (заметка) заметка.textContent = т(пояснениеВыбора(что));
   }
+  обновитьМодель(корень);
 }
 function поставитьВид(корень, вид) {
   корень.classList.toggle('hud-set-simple', вид === 'simple');

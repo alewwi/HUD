@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.52-species.1 — 2026-12-05
+
+### Changed
+- The branch is updated to main version 23.90.52: the HUD can be written not in every character reply but in every 2nd, 3rd… up to the 10th ("🔁 How often"); "Which model writes the HUD" is now in the quick start; "In detail" gives the model a length for each HUD field; the "When the HUD is written" options are translated into English; "Front page" no longer has gaps between words.
+
 ## 23.90.51-species.1 — 2026-12-05
 
 ### Changed
@@ -29,6 +34,19 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - Kicks come only for live-bearing species and follow the share of the species' term: a species with a short term feels them sooner, one with a long term later. Eggs inside don't kick.
   - Body cues of pregnancy follow that share too and stop once the eggs are laid.
   - Human week milestones ("first movements at week 18" and so on) are not suggested for such beings; the doctor visit reminder stays.
+
+## 23.90.52 — 2026-12-05
+
+### Added
+- 🔁 **A HUD every few replies.** "🔧 If the HUD doesn't appear" has a new "🔁 How often" line under "When the HUD is written": the HUD can be written not in every character reply but in every 2nd, 3rd and so on up to the 10th. Only character replies count, your messages don't. Replies in between come without a HUD, as in the "only by the button" mode: they get a "➕ Create HUD" button, and the card stays from the previous HUD. This spends fewer tokens and requests, but the HUD lags a few replies behind the story. It works both with the reply and as a separate request. A swipe counts the same way as the first time, and a HUD created with the button starts the count over. It has no effect in the KoboldCpp cache mode. Requested on GitHub.
+- 🤖 **"Which model writes the HUD" in the quick start.** The connection profile for the HUD lived deep in "Re-creating the HUD", and people couldn't find it. Now it sits right under "How the HUD appears", with a 🔄 button that refreshes the list. The line under it says who writes the HUD right now: the story model in the same reply or the chosen profile as a separate request. If a profile is chosen but the HUD is written with the reply, a button there switches the HUD to a separate request. In "Re-creating the HUD" the choice is now called "Model for the HUD (connection profile)", and both lists show the same thing.
+
+### Improved
+- 📝 **"In detail" for the HUD fields writes longer.** Before, the model answered "write fuller" with the same single phrase. Now the fields have target lengths, as in detailed HUDs: the thought about 150–250 characters; subtext, expectation vs reality and key thoughts about 250–400; body, physiology and health about 150–250; other free text 2–3 full sentences. Field descriptions that say "in a phrase" become "full sentences" in this mode, the model no longer repeats short scraps from the previous HUD, and a reminder with the lengths sits at the very end of the instruction. Codes, numbers and short labels stay short. About 400 tokens per request.
+
+### Fixed
+- 🌐 **English interface.** The "When the HUD is written" options ("Together with the character's reply", "As a separate request after the reply", "Only by the button") stayed in Russian. Now they are translated. Reported on GitHub.
+- 📰 **Gaps between words in "Front page".** In the narrow column of the story the text was stretched to full width, leaving gaps between words even on a wide card. Now in a column narrower than 340 pixels the text is aligned to the left.
 
 ## 23.90.51 — 2026-12-05
 

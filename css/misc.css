@@ -8306,6 +8306,15 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
 .hud-qs-name { font-weight: 600; font-size: 12.5px; }
 .hud-qs-note { font-size: 11.5px; opacity: .72; line-height: 1.4; }
 .hud-qs-go { margin-left: 4px; padding: 1px 8px; border-radius: 5px; border: 1px solid var(--hud-border); background: rgba(0,0,0,.2); color: inherit; font-size: 11.5px; cursor: pointer; }
+/* «Какая модель пишет HUD»: список профилей на всю ширину и 🔄 рядом. */
+.hud-qs-pick { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.hud-qs-select { flex: 1 1 auto; min-width: 0; max-width: 100%; box-sizing: border-box; padding: 5px 8px; border-radius: 7px; border: 1px solid var(--hud-border); background-color: rgba(0,0,0,.3); color: inherit; font: inherit; font-size: 12.5px; text-overflow: ellipsis; }
+.hud-qs-select:disabled { opacity: .55; cursor: not-allowed; }
+.hud-qs-refresh { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 7px; border: 1px solid var(--hud-border); background: rgba(0,0,0,.22); color: inherit; font-size: 14px; line-height: 1; cursor: pointer; }
+.hud-qs-refresh:active { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) { .hud-qs-refresh:hover, .hud-qs-select:not(:disabled):hover { border-color: var(--hud-accent, #d9a64a); } }
+.hud-qs-model-act[hidden] { display: none; }
+.hud-qs-model-act .hud-qs-go { margin-left: 0; padding: 4px 10px; }
 .hud-set-q { flex: none; width: 18px; height: 18px; padding: 0; margin-left: auto; border-radius: 50%; border: 1px solid var(--hud-border); background: rgba(0,0,0,.25); color: inherit; font-size: 11px; line-height: 16px; text-align: center; cursor: pointer; opacity: .7; }
 /* «?» всегда справа, по центру строки: в подписи с полем внутри он иначе
    уезжал на свою строку. */
