@@ -16,12 +16,12 @@
 // Схема города выводится из названий мест: одно и то же место всегда на
 // одной и той же точке. Это набросок, а не навигатор.
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.53';
-import { английский } from '../i18n.js?v=23.90.53';
-import { namesLikelySame, настоящееИмяКонтакта } from '../names.js?v=23.90.53';
-import { G_ICONS } from './icons.js?v=23.90.53';
-import { контактСНастоящимИменем, ложноеИмяHTML, меткаЛожногоИмени, имяКонтактаHTML, имяСЯрлыкомHTML, имяДляФото } from './phone-common.js?v=23.90.53';
-import { лицо } from './phone-extra.js?v=23.90.53';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.54';
+import { английский } from '../i18n.js?v=23.90.54';
+import { namesLikelySame, настоящееИмяКонтакта } from '../names.js?v=23.90.54';
+import { G_ICONS } from './icons.js?v=23.90.54';
+import { контактСНастоящимИменем, ложноеИмяHTML, меткаЛожногоИмени, имяКонтактаHTML, имяСЯрлыкомHTML, имяДляФото } from './phone-common.js?v=23.90.54';
+import { лицо } from './phone-extra.js?v=23.90.54';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -62,7 +62,7 @@ const буква = (имя) => {
  * @param contacts — phone.contacts: [{ name, note, realName }]
  * @param доп — { владелец, чаты: [{ имя, цель }] }
  */
-export function buildContactsApp(contacts, { владелец = '', чаты = [] } = {}) {
+export function buildContactsApp(contacts, { владелец = '', чаты = [], написать = false } = {}) {
   const список = (Array.isArray(contacts) ? contacts : []).filter(c => c && !пусто(c.name));
   if (!список.length) return пустойЭкран(G_ICONS.person, 'Список контактов пуст');
 
@@ -92,14 +92,16 @@ export function buildContactsApp(contacts, { владелец = '', чаты = [
   // б — буква раздела у первого контакта на неё (столбик слева, как в Android), иначе пусто.
   // Касание строки — она «всплывает», как пилюли в карточке (events.js,
   // ОЖИВАЮТ_ПО_КАСАНИЮ → fx-tap): поднимается, светится и показывает заметку целиком.
-  // Кнопка чата — только там, где переписка есть, и она её открывает.
+  // Кнопка чата открывает переписку. В своём телефоне игрока она у каждого:
+  // нет переписки — пустой чат, в HUD он попадёт с первым сообщением (user-chat-ui.js).
   const строка = (л, б) => {
     const ложное = л.личность && л.личность.ложное;
     // «Озерова» у «Веры Озеровой» — полное имя второй строкой; ласковое
     // («Любимая») — чёрточками и пузырём; ложное — маской.
     const полное = л.личность && !ложное && !л.личность.ярлык ? `<span class="hud-pc-sub hud-contact-full" data-i18n-skip>${defeatWI(escapeHtml(л.личность.настоящее))}</span>` : '';
     const заметка = л.заметка ? `<span class="hud-pc-sub hud-pc-note">${escapeHtml(л.заметка)}</span>` : '';
-    const чат = л.чат ? `<button type="button" class="hud-pc-go hud-pc-msg" data-chat-target="${escapeHtml(л.чат)}" title="Написать">${И.chat}</button>` : '';
+    const чат = л.чат ? `<button type="button" class="hud-pc-go hud-pc-msg" data-chat-target="${escapeHtml(л.чат)}" title="Написать">${И.chat}</button>`
+      : написать ? `<button type="button" class="hud-pc-go" data-uc="contact-new" data-name="${escapeHtml(л.имя)}" title="Написать" aria-label="Написать">${И.chat}</button>` : '';
     return `<div class="hud-pc-row${б ? ' is-first' : ''}"><span class="hud-pc-l" data-i18n-skip>${escapeHtml(б)}</span>${лицо(имяДляФото(л.имя, л.личность), 'hud-pc-ava', л.имя)}<span class="hud-pc-txt"><b data-i18n-skip>${ложное ? меткаЛожногоИмени() : ''}${имяКонтактаHTML(л.имя, л.личность)}</b>${полное}${заметка}${ложное ? ложноеИмяHTML(л.личность) : ''}</span>${чат}</div>`;
   };
 

@@ -4,6 +4,24 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.54 — 2026-12-05
+
+### Added
+- ✍ **You can always write from your own phone.** Before, turning off "Writing as the player" silenced your own phone too: you could open a chat but not reply. Now that setting covers only the character's phone and intercepts. Your own phone (when it is yours, or when you both have one) always has an input field, and its chats still reach the note for the model's next reply. If only the character has a phone in the story and the setting is off, there is still nowhere to write — that is intended.
+- 💬 **"Write" for every contact.** In your phone's "Contacts" every person now has a message button, even if you have never chatted. It opens an empty chat with an input field. If you leave without writing anything, the draft chat disappears and never reaches the HUD.
+- 🔄 **"Another reply" in phone chats.** Under a reply that came to your phone message there is a small "Another reply" button: the model writes it again. While the new reply is being typed you can cancel it. The previous reply stays saved in the HUD until the new one arrives, so cancelling, switching chats, reloading the page or a new turn lose nothing. The model sees the chat without the old reply and doesn't repeat it. The button is only on the latest HUD.
+- 📏 **One phone height.** The home screen and every app are now exactly the height of the phone screen, and anything longer scrolls inside. Before, a home screen with widgets stretched the phone up to 850 px on a wide card. You can set the height yourself: "📱 Phone height on PC" and "📱 … on a narrow screen" next to the tab heights (0 = default, 610 and 520 px), and right in the phone: Settings → Device → Screen height. The slider resizes the phone live while you drag it, and "Default" puts it back.
+
+### Improved
+- ⚡ **Phone replies show up at once.** After you send a phone message the card no longer flashes a waiting placeholder, and the open chat stays open. With both phones open, the one you are writing in stays open.
+- 🧩 **"Fill in what was missed" works on swipes too.** The reminder about skipped HUD fields now comes not only in the next reply but also when you swipe or Regenerate the incomplete reply itself, and when the HUD is recreated (🔄, ➕, auto-repair, "HUD as a separate request"). Before, the model wrote those blind and often skipped the same fields again. Fields you erased with ✎ are not asked for.
+- 📱 **Short phones.** On a phone lower than 470 px the lock screen tightens its spacing, so the "Swipe up" hint and notifications no longer fall off the bottom. The locked and unlocked phone are the same height and no longer jump on unlock.
+
+### Fixed
+- 📨 **"Forward" respects the setting.** When "Writing as the player" is off, forwarding offers only your own phone, not the character's.
+- 🧩 **False "HUD incomplete".** For characters away from the scene the HUD no longer counts a missing "expectation vs reality" as a gap: by the rules those are written short.
+- 📲 An open app in the floating phone is no longer 7 px shorter than the home screen, and its home screen scrolls inside too.
+
 ## 23.90.53 — 2026-12-05
 
 ### Added

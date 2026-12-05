@@ -16,32 +16,32 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.53';
-import { уверены } from './confirm-erase.js?v=23.90.53';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.53';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.90.53';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.53';
-import { прикрытьСырой } from './raw-guard.js?v=23.90.53';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.53';
-import { кнопкиПузыря } from './render/messenger.js?v=23.90.53';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.53';
-import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.53';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, ЛИЧНЫЕ_КЛЮЧИ, themeSnapshot, parseThemeFile, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.53';
-import { settings, defaultSettings, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.53';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.53';
-import { полныйПорядок } from './tabs-order.js?v=23.90.53';
-import { getWorldVotes } from './render/world.js?v=23.90.53';
-import { действиеМира } from './render/world-views.js?v=23.90.53';
-import { действиеМузыки } from './render/music.js?v=23.90.53';
-import { раскрытьПорцию } from './render/long-list.js?v=23.90.53';
-import { прогретьИсторию } from './render/carryover.js?v=23.90.53';
-import { подключитьПалитру } from './color-picker.js?v=23.90.53';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.53';
-import { замер } from './utils.js?v=23.90.53';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.53';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.53';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.53';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.53';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.54';
+import { уверены } from './confirm-erase.js?v=23.90.54';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.54';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.90.54';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.54';
+import { прикрытьСырой } from './raw-guard.js?v=23.90.54';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.54';
+import { кнопкиПузыря } from './render/messenger.js?v=23.90.54';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.54';
+import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.54';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, ЛИЧНЫЕ_КЛЮЧИ, themeSnapshot, parseThemeFile, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.54';
+import { settings, defaultSettings, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.54';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.54';
+import { полныйПорядок } from './tabs-order.js?v=23.90.54';
+import { getWorldVotes } from './render/world.js?v=23.90.54';
+import { действиеМира } from './render/world-views.js?v=23.90.54';
+import { действиеМузыки } from './render/music.js?v=23.90.54';
+import { раскрытьПорцию } from './render/long-list.js?v=23.90.54';
+import { прогретьИсторию } from './render/carryover.js?v=23.90.54';
+import { подключитьПалитру } from './color-picker.js?v=23.90.54';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.54';
+import { замер } from './utils.js?v=23.90.54';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.54';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.54';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.54';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.54';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -928,7 +928,11 @@ export function initGlobalEvents(ctx) {
 
     const openChat = (view, body) => {
       if (!view) return;
-      view.querySelectorAll('.hud-phone-subbody.active').forEach(b => b.classList.remove('active'));
+      view.querySelectorAll('.hud-phone-subbody.active').forEach(b => {
+        b.classList.remove('active');
+        // Пустой чат телефона игрока убирается, если в нём ничего не написали (user-chat-ui.js).
+        if (b !== body) document.dispatchEvent(new CustomEvent('hud-phone-chat-left', { detail: { body: b } }));
+      });
       if (body) {
         body.classList.add('active');
         view.classList.add('is-chat-open');

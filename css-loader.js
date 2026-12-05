@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид } from './settings.js?v=23.90.53';
-import { естьПодМагию } from './era.js?v=23.90.53';
+import { settings, лёгкийВид } from './settings.js?v=23.90.54';
+import { естьПодМагию } from './era.js?v=23.90.54';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -27,7 +27,7 @@ const МЕТКА = 'data-hud-css';
 // [файл, когда нужен]. Без условия — нужен всегда.
 export const ЧАСТИ = [
   // Токены — первыми: только объявления переменных, остальные части их читают.
-  ['tokens'], ['base'], ['themes'], ['misc'], ['settings-friendly'], ['phone-skins'], ['phone-widgets'], ['phone-apps'], ['user-chat', (s) => s.userChat !== false && (s.enablePhone !== false || s.enableIntercepts !== false)], ['views'], ['views-fields'], ['views-trio'], ['views-plus'], ['trust-stages'], ['notice-dice', (s) => s.noticeDice !== false], ['family'], ['family-views'],
+  ['tokens'], ['base'], ['themes'], ['misc'], ['settings-friendly'], ['phone-skins'], ['phone-widgets'], ['phone-apps'], ['user-chat', (s) => (s.userChat !== false && (s.enablePhone !== false || s.enableIntercepts !== false)) || ((s.phoneOwner === 'user' || s.phoneOwner === 'both') && s.enablePhone !== false)], ['views'], ['views-fields'], ['views-trio'], ['views-plus'], ['trust-stages'], ['notice-dice', (s) => s.noticeDice !== false], ['family'], ['family-views'],
   // Кто отец, толчки, кто знает, имена (render/pregnancy-plus.js).
   ['pregnancy-plus', (s) => s.enablePregnancy !== false],
   ['world-views', (s) => s.enableWorld !== false],

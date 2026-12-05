@@ -666,7 +666,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.53**:
+The latest version is **23.90.54**:
+
+- ✍ You can always write from your own phone, even with "Writing as the player" off. 💬 "Write" on every contact opens an empty chat. 🔄 "Another reply" in phone chats, with cancel, and the previous reply is never lost. 📏 One phone height, longer content scrolls inside; set the height in the settings or in the phone itself. ⚡ Phone replies show up at once and the chat stays open. 🧩 "Fill in what was missed" works on swipes too.
 
 - 📇 "Who it is" for contacts: "My love" or "Dad" get a dashed underline, a tap shows the real name, and the mask stays only on labels that hide a person. 📱 The private chat and shared group chats are the same on the character's phone and yours. 🖼 Your own home-screen wallpaper is no longer buried under the glass. 🔁 Replies without a HUD get the turn notes again. 🔞 The closed scene no longer switches on from a "trachea", viewers' jokes or gossip.
 
