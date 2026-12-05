@@ -676,7 +676,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.48-species.1**:
+Test branch `species` — **23.90.49-species.1**:
 
 - 🧬 Species from "Species biology" get "Who's the father?", "Who knows", names and kicks too, right in the species block; kicks and body cues follow the share of the species' term and stop once eggs are laid.
 
@@ -684,7 +684,9 @@ Test branch `species` — **23.90.48-species.1**:
 
 - 🧬 Species biology: a species questionnaire with its own cycle, conception and ways of carrying (live birth, egg laying, incubation); the HUD keeps the calendar itself and draws it in the card instead of the human cycle and pregnancy. Every field of the questionnaire has a "?" with an explanation. How to install — see "Test branch: species biology".
 
-The main version is **23.90.48**:
+The main version is **23.90.49**:
+
+- 📝 "In detail" in the settings ("💬 How the character writes"): if the model starts writing in a clipped, dry way, ask it to unfold the HUD fields, the reply itself or both — nothing invented, only from what the story already holds.
 
 - 🤰 Pregnancy: a "Who's the father?" envelope, kicks, a "Who knows" ribbon and baby names right in the card, plus week-by-week hints for the model. 👶 Pregnancy cues are their own living-details group and keep the secret while nobody knows. 🩹 Trust scars remind of themselves as living details. 🗑 Deleted means forgotten, and a rejected swipe no longer reaches the request. 🔃 Every list goes newest first.
 

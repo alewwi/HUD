@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.49-species.1 — 2026-12-05
+
+### Changed
+- The branch is updated to the main version 23.90.49: "📝 In detail" in the settings ("💬 How the character writes") asks the model to unfold the HUD fields, the reply itself or both, without inventing anything.
+
 ## 23.90.48-species.1 — 2026-12-05
 
 ### Changed
@@ -14,6 +19,15 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - Kicks come only for live-bearing species and follow the share of the species' term: a species with a short term feels them sooner, one with a long term later. Eggs inside don't kick.
   - Body cues of pregnancy follow that share too and stop once the eggs are laid.
   - Human week milestones ("first movements at week 18" and so on) are not suggested for such beings; the doctor visit reminder stays.
+
+## 23.90.49 — 2026-12-05
+
+### New
+- 📝 **"In detail": for when the model starts writing in a clipped, dry way.** Some models drift into answering with one short sentence and filling HUD fields with scraps. Now you can ask them to unfold: HUD settings → "💬 How the character writes" → "📝 In detail".
+  - **HUD fields** — one or two full sentences in every text field instead of a scrap: what exactly, how it shows, why.
+  - **reply** — the character's reply itself gets fuller: several developed paragraphs with actions, sensations, surroundings and dialogue, without rushing past moments.
+  - **reply and HUD** — both at once.
+  - Nothing invented: detail comes only from what the story already holds. Codes, numbers, dates and names stay as they were. The reply rule goes out with any way of getting the HUD; summaries and other quiet requests don't get it. About 150 tokens per part. Off by default.
 
 ## 23.90.48 — 2026-12-05
 

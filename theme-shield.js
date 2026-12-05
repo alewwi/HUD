@@ -19,7 +19,7 @@
 // когда Таверна ставит другую тему, лист пересоздаётся, и мы проходим его снова.
 // Настройка shieldThemeCss (по умолчанию включена); выключение возвращает всё.
 
-import { settings } from './settings.js?v=23.90.48-species.1';
+import { settings } from './settings.js?v=23.90.49-species.1';
 
 /** Где живёт HUD: карточка в чате, плавающий телефон, боковая панель. */
 export const ОБЛАСТЬ_HUD = '.hud-os-card, .hud-pf, #hud-side';
