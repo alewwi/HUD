@@ -411,7 +411,7 @@ const A = await модуль('render/archive.js');
 {
   const ход = (cs, us, wth) => ({ is_user: false, send_date: 'x', mes: '[HUD]' + JSON.stringify({ sc: { T: '20:00', Dt: '01.03.2026', L: 'Дом', Wth: wth }, us, cs }) + '[/HUD]' });
   const чат = [
-    ход([{ N: 'THE LANTERNS  Damian Hartley', Rl: 'Мари: напарница' }, { N: 'Selena Hale', Rl: 'Мари: соперница' }], { Rl: 'Дамиан Хартли: напарник' }, 'проливной дождь, +6°C, над доками'),
+    ход([{ N: 'THE LANTERNS  Damian Hartley', Rl: 'Мари: напарница' }, { N: 'Selena Marsh', Rl: 'Мари: соперница' }], { Rl: 'Дамиан Хартли: напарник' }, 'проливной дождь, +6°C, над доками'),
     { is_user: true, mes: 'ход' },
     ход([{ N: 'Дамиан Хартли', Rl: 'Мари: напарница, почти друг' }, { N: 'Нолан', Rl: 'Damian Hartley (считает его братом): друг' }], { Rl: 'Damian: напарник' }, 'ливень и ветер у причала, +5°C'),
     { is_user: true, mes: 'ход' },
@@ -423,17 +423,17 @@ const A = await модуль('render/archive.js');
   проверить('отношения игрока без поля «Имя» — под именем из Таверны', люди.includes('Мари') && Object.keys(о.relations['Мари']).length >= 1, JSON.stringify(о.relations));
   проверить('один человек — одно имя: латиница, кириллица, без приставки карточки и пометки в скобках', люди.filter(x => /Damian|Дамиан/.test(x)).join('|') === 'Damian Hartley' && Object.keys(о.relations['Мари']).join('|') === 'Damian Hartley' && Object.keys(о.relations['Нолан'] || {}).join('|') === 'Damian Hartley', JSON.stringify(Object.fromEntries(Object.entries(о.relations).map(([k, v]) => [k, Object.keys(v)]))));
   проверить('смены одного человека под двумя написаниями — одной лентой по ходам', о.relations['Damian Hartley']['Мари'].map(c => c.rel).join(' → ') === 'напарница → напарница, почти друг → друг', JSON.stringify(о.relations['Damian Hartley']));
-  проверить('разные фамилии — разные люди, даже с одним именем', люди.includes('Selena Hale') && люди.includes('Селена Морроу'), люди.join(', '));
+  проверить('разные фамилии — разные люди, даже с одним именем', люди.includes('Selena Marsh') && люди.includes('Селена Морроу'), люди.join(', '));
   проверить('погода по видам, «безоблачно» — ясно', JSON.stringify(о.stats.weather.map(w => [w.kind, w.times])) === '[["дождь",2],["ясно",1]]' && о.stats.weather[0].example.includes('проливной'), JSON.stringify(о.stats.weather));
   проверить('персонажи без повторов одного человека', о.stats.characters.filter(x => /Damian|Дамиан/.test(x)).length === 1 && о.stats.uniqueCharacters === о.stats.characters.length, о.stats.characters.join(', '));
   контекст = { chat: [], chatMetadata: {}, name1: 'Мари', name2: 'Дамиан' };
 
   const N = await модуль('archive-names.js');
-  const имена = new Map([['Селена', 3], ['Selena Hale', 2], ['Селена Морроу', 2], ['Нолан', 4], ['Nolan Reyes', 1], ['Нолан Рейес', 2]]);
+  const имена = new Map([['Селена', 3], ['Selena Marsh', 2], ['Селена Морроу', 2], ['Нолан', 4], ['Nolan Reyes', 1], ['Нолан Рейес', 2]]);
   const карта = N.картаИмён(имена, { главный: '' });
   проверить('короткое имя при двух людях — само по себе; при одном — к нему', !карта.has('Селена') && карта.get('Нолан') === 'Нолан Рейес' && карта.get('Nolan Reyes') === 'Нолан Рейес', JSON.stringify([...карта]));
   проверить('сёстры и тёзки: «Нина/Анна Морозова», «Кира/Мира Белова» — разные; «Пётр Белов» и «Пётр Седов» — разные', !N.одинЧеловек('Нина Морозова', 'Анна Морозова') && !N.одинЧеловек('Кира Белова', 'Мира Белова') && !N.одинЧеловек('Пётр Белов', 'Пётр Седов') && N.одинЧеловек('Маргарита «Рита» Ланская', 'Рита Ланская'));
-  проверить('фамилии на слух: Уитфилд и Whitfield — один, Хейл и Морроу — разные',N.одинЧеловек('Нора Уитфилд', 'Nora Whitfield') && !N.одинЧеловек('Selena Hale', 'Selena Morrow'));
+  проверить('фамилии на слух: Уитфилд и Whitfield — один, Хейл и Морроу — разные',N.одинЧеловек('Нора Уитфилд', 'Nora Whitfield') && !N.одинЧеловек('Selena Marsh', 'Selena Morrow'));
   // Сменила фамилию в браке: невеста Дамиана Mira Holt и жена
   // Дамиана «Мира Хартли» — одна; мать «Мира Хартли» замужем за
   // Леонардом — не невеста Дамиана.
