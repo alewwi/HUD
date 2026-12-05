@@ -11,16 +11,16 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.49-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.49-species.1';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.49-species.1';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.49-species.1';
-import { т, английский } from '../i18n.js?v=23.90.49-species.1';
-import { G_ICONS } from './icons.js?v=23.90.49-species.1';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.49-species.1';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.49-species.1';
-import { makeFontOptions } from '../fonts.js?v=23.90.49-species.1';
-import { яркость } from '../contrast.js?v=23.90.49-species.1';
+import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.50-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.50-species.1';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.50-species.1';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.50-species.1';
+import { т, английский } from '../i18n.js?v=23.90.50-species.1';
+import { G_ICONS } from './icons.js?v=23.90.50-species.1';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.50-species.1';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.50-species.1';
+import { makeFontOptions } from '../fonts.js?v=23.90.50-species.1';
+import { яркость } from '../contrast.js?v=23.90.50-species.1';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -920,7 +920,11 @@ export const правилоОбоев = (ключ, обои) => {
     const фон = фонОбоев(запись, где);
     if (!фон) return '';
     const b = размытие(запись);
-    return `${экран}{background:transparent !important;}${экран} > .hud-phone-wall{display:block;--wb:${b}px;}`
+    // Обои все тёмные, фото притемнены — буквы на них светлые и на светлой
+    // теме HUD: её правила (css/themes/light.css) берут --lt-*, и без этого
+    // часы и дата шли тёмными по тёмным обоям. Как у :root.hud-phone-dark.
+    return `${экран}{background:transparent !important;--lt-ink:#f1edf7;--lt-ink-soft:rgba(241,237,247,.66);--lt-line:rgba(255,255,255,.14);--lt-paper:rgba(255,255,255,.08);--lt-paper-2:rgba(255,255,255,.06);}`
+      + `${экран} > .hud-phone-wall{display:block;--wb:${b}px;}`
       + `${экран} > .hud-phone-wall::before{background:${фон};${b ? `filter:blur(${b}px);` : ''}}`;
   };
   const блок = слой(`${корпус} .hud-phone-lockscreen.hud-phone-lockscreen`, обои.lock, 'lock');
@@ -1213,7 +1217,7 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.49-species.1');
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.50-species.1');
     if (добавитьПодсказку('wallpaper', английский() ? `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${имяФона(что)}` : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после)) document.dispatchEvent(new CustomEvent('hud:hints'));
   } catch (e) { console.warn('[TavernOS HUD] обои: заметка модели', e); }
 }

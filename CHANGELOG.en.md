@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.50-species.1 — 2026-12-05
+
+### Changed
+- The branch is updated to main version 23.90.50: words and numbers in the intimacy blocks no longer stay translucent, small captions no longer fade twice, group labels are lighter on dark themes, "Front page" and the conception percent follow the theme, the phone clock over its own wallpaper reads well on light themes.
+
 ## 23.90.49-species.1 — 2026-12-05
 
 ### Changed
@@ -19,6 +24,18 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - Kicks come only for live-bearing species and follow the share of the species' term: a species with a short term feels them sooner, one with a long term later. Eggs inside don't kick.
   - Body cues of pregnancy follow that share too and stop once the eggs are laid.
   - Human week milestones ("first movements at week 18" and so on) are not suggested for such beings; the doctor visit reminder stays.
+
+## 23.90.50 — 2026-12-05
+
+### Fixed
+- 🔅 **Translucent words and numbers in the intimacy blocks.** Phase steps, the orgasm scale numbers and the cycle items faded in from transparency. If you moved the mouse away within the first second, the animation froze halfway (in the HUD all motion freezes where it was stopped), and the words stayed pale until the next hover. Now they appear with a flash and read well at any moment. "Breathing:" in the wellbeing notes and the upcoming phase steps ("Peak", "Care", "After") are easier to see too.
+- 🔎 **Small captions faded twice.** SillyTavern dims all small text by a third, and the HUD views already make captions translucent, so 9–11 px captions came out barely visible. SillyTavern's dimming is lifted inside the HUD; the HUD's own shades stay.
+- 🎨 **Group labels are lighter on dark themes.** "Clothing", "Status" and other group headings sometimes got too dark a shade and blended into the row. Now the HUD picks only light enough colours for them. On dark themes the group colours shift a little, but every group keeps its own colour.
+- 🎲 **The conception chance percent** sometimes took the colour of a dark cycle phase and was hard to read. Now it is lighter on a dark theme and darker on a light one, keeping the phase's hue.
+- 📰 **"Front page" follows the theme.** The newspaper was bright cream on every theme and glowed like a patch on a dark card. Now the sheet comes from the theme's paper: dark on a dark theme, light on a light one. The newspaper rules in "World" are drawn in the theme's text colour too, not pure white.
+- 📱 **The phone on light HUD themes.** With the phone's own wallpaper and a light HUD theme, the clock, date and labels on the lock screen and home screen were dark on dark wallpaper. Now they are light, as intended for wallpapers.
+- 🏷 **"Body marks" ribbons** in the "Enamel pins" view are light on dark themes, so the white text on them blended in and the "stable" chip almost vanished. The text is now black or white depending on the ribbon colour. The active button in "Ties" and the "?" badge in the conception block pick their colour the same way: on light accents they used to stay white.
+- Small things: forum captions and "No new notifications" on the phone are easier to see. HUD italic labels ("expected", tabs, group heads) no longer take the SillyTavern theme's grey italic colour.
 
 ## 23.90.49 — 2026-12-05
 

@@ -610,6 +610,7 @@
 .hud-f-exp.is-arrow .ends { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
 .hud-f-exp.is-arrow .ends p { padding: 7px 12px; border-radius: 10px; }
 .hud-f-exp.is-arrow .ends small { display: block; font-size: .64em; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.hud-f-exp.is-arrow .was small { color: inherit; }
 .hud-f-exp.is-arrow .was { opacity: .62; text-decoration: line-through; text-decoration-color: rgba(224,72,72,.6); border: 1px dashed color-mix(in srgb, currentColor 25%, transparent); }
 .hud-f-exp.is-arrow .is { font-weight: 600; background: var(--f-inset); box-shadow: inset 3px 0 0 var(--t-acc), inset 0 0 0 1px var(--f-inset-line), 0 0 16px -8px var(--t-acc); }
 .hud-f-exp.is-arrow .is small { color: var(--f-ink); }
@@ -949,7 +950,7 @@
 @media (prefers-reduced-motion: reduce) { .hud-kit-case, .hud-kit-case .cross { transition: none; } .hud-kit-case[open] > .hud-health { animation: none; } }
 .hud-hv-kit .hud-health * { color: inherit; }
 .hud-hv-kit .hud-ill, .hud-hv-kit .hud-mark { background: var(--f-inset) !important; border: 0 !important; border-radius: 6px !important; box-shadow: inset 0 4px 0 color-mix(in srgb, var(--t-acc) 40%, #d0313a), inset 0 0 0 1px var(--f-inset-line) !important; padding-top: 12px !important; }
-.hud-hv-kit :is(.hud-ill-row, .hud-mark-rows) span { color: var(--f-paper-soft) !important; }
+.hud-hv-kit :is(.hud-ill-row, .hud-mark-rows) span { color: var(--f-paper-soft) !important; opacity: 1; }
 
 /* «Навсегда» (шрамы, тату, пирсинг) — в каждом виде своим языком: в медкарте —
    графой на той же разлинованной бумаге, в кардиограмме — плашками с полосой,
@@ -989,6 +990,12 @@
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), 0 6px 10px -4px rgba(0,0,0,.6), inset 0 -10px 12px -10px rgba(0,0,0,.5); }
 .hud-mkv-badges .hud-mark-body { align-items: center; }
 .hud-mkv-badges .hud-mark-body b { padding: 1px 10px; border-radius: 3px; background: var(--mk); color: #fff; clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%); }
+/* Лента следа — приглушённый цвет темы (misc.css, «нейтральные»): на тёмных
+   темах он светлый, и белая надпись шла 2–3:1, а плашка стадии внутри ленты
+   своим тусклым цветом почти пропадала. Надпись — чёрная или белая по
+   светлоте ленты, плашка — цветом надписи. */
+@supports (color: oklch(from red l c h)) { .hud-mkv-badges .hud-mark-body b { color: oklch(from var(--mk) clamp(0, calc((.62 - l) * 1000), 1) 0 0 / 1); } }
+.hud-mkv-badges .hud-mark-body b .hud-mark-stage:not(#_) { color: inherit; opacity: .8; }
 .hud-mkv-badges .hud-mark-look { font-size: .8em; margin: 0; }
 .hud-mkv-badges .hud-mark-heal { width: 100%; }
 
