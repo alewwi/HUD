@@ -15,14 +15,14 @@
 // Оформление — детское: у девочек бантики и куколки, у мальчиков машинки и
 // динозавры (css/family.css).
 
-import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.50';
-import { английский } from '../i18n.js?v=23.90.50';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.50';
-import { settings } from '../settings.js?v=23.90.50';
-import { роды, деньРодов, малышиБезРодов, деньРожденияМалыша, поправитьДатуРодов, дм, спорВозраста, забытьСпорВозраста } from './conception.js?v=23.90.50';
-import { часовМежду } from './fertility.js?v=23.90.50';
-import { buildCharacterHTML } from './character.js?v=23.90.50';
-import { видСемьи, видТрекера, видУхода, подсказкаВехи } from './family-views.js?v=23.90.50';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.51';
+import { английский } from '../i18n.js?v=23.90.51';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.51';
+import { settings } from '../settings.js?v=23.90.51';
+import { роды, деньРодов, малышиБезРодов, деньРожденияМалыша, поправитьДатуРодов, дм, спорВозраста, забытьСпорВозраста, решитьСпорВозраста } from './conception.js?v=23.90.51';
+import { часовМежду } from './fertility.js?v=23.90.51';
+import { buildCharacterHTML } from './character.js?v=23.90.51';
+import { видСемьи, видТрекера, видУхода, подсказкаВехи } from './family-views.js?v=23.90.51';
 
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто)$/i.test(String(v).trim());
 const текст = (о, к) => снятьЗаглушки(flattenFieldValue(о && о[к]));
@@ -383,6 +383,26 @@ function спорПоВозрасту(о, д, сценаMs, запись) {
   if (было && было.ошибся === 'model' && Math.abs(было.рожд - рождМодели) <= допуск * 864e5) return null;
   return { имя, слова, поСловам, рождМодели, рождHUD: сценаMs - д * 864e5, запись: запись ? { кто: запись.кто, когда: запись.когда, дата: запись.дата } : null };
 }
+/**
+ * Игрок поправил возраст малыша в ✎ (index.js → послеПравкиИгрока): его слова
+ * главнее дня рождения, который запомнил HUD, — как нажатие «HUD ошибся» в
+ * плашке «Возраст не сходится». babies и сцена — разбор хода (data.babies,
+ * data.scene). → true, если день рождения передвинут.
+ */
+export function возрастОтИгрока(babies, сцена, имя) {
+  const сценаMs = parseSceneDate((сцена || {})['Дата']);
+  if (сценаMs === null || !Array.isArray(babies)) return false;
+  const записи = роды().flatMap(р => Array.from({ length: р.число || 1 }, (_, k) => ({ ...р, пол: р.полы ? р.полы[k] : '' })));
+  const сИменем = babies.filter(b => b && !пусто(b['Имя']));
+  const i = сИменем.findIndex(о => String(о['Имя']).trim().toLowerCase() === String(имя || '').trim().toLowerCase());
+  if (i < 0) return false;
+  const чьи = записиДетей(сИменем, записи, сценаMs);
+  const { д } = возрастДней(сИменем[i], сценаMs, чьи[i] ? [чьи[i]] : [], 0);
+  const с = спорПоВозрасту(сИменем[i], д, сценаMs, чьи[i] || null);
+  if (!с) return false;
+  return решитьСпорВозраста(с.имя, 'hud', { рожд: с.рождМодели, рождHUD: с.рождHUD, текст: с.слова, запись: с.запись });
+}
+
 // Плашка с вопросом в карточке малыша.
 function плашкаСпора(с, д) {
   return `<div class="hud-kid-age-ask" data-kid-name="${escapeHtml(с.имя)}" data-born="${Math.round(с.рождМодели)}" data-hud-born="${Math.round(с.рождHUD)}" data-text="${escapeHtml(с.слова.slice(0, 80))}"${с.запись ? ` data-rec="${escapeHtml(JSON.stringify(с.запись))}"` : ''}>`

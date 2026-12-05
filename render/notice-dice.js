@@ -19,14 +19,14 @@
 // Хранилище — метаданные чата (tavernosHudNotice), бросок привязан к ходу
 // (mesid), свайпу и человеку. Бросок из старой сцены тоже идёт в ближайший ответ.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.50';
-import { settings } from '../settings.js?v=23.90.50';
-import { namesLikelySame } from '../names.js?v=23.90.50';
-import { escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.90.50';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.50';
-import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.90.50';
-import { ико } from './view-icons.js?v=23.90.50';
-import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.90.50';
+import { имяДляВкладки } from '../utils.js?v=23.90.51';
+import { settings } from '../settings.js?v=23.90.51';
+import { namesLikelySame } from '../names.js?v=23.90.51';
+import { escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.90.51';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.51';
+import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.90.51';
+import { ико } from './view-icons.js?v=23.90.51';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.90.51';
 
 const КЛЮЧ = 'tavernosHudNotice';
 export const кубикВкл = () => settings.noticeDice !== false;

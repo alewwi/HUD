@@ -5,14 +5,14 @@
 // одного из двойни, кубик исхода угрозы и осмотры. Логика и запись —
 // render/conception.js, клики ловит index.js. Оформление — css/misc.css.
 
-import { escapeHtml } from '../utils.js?v=23.90.50';
-import { settings } from '../settings.js?v=23.90.50';
-import { полеВкл } from '../deep-fields.js?v=23.90.50';
-import { ВИДЫ_ПОТЕРИ, дм, восстановлениеПосле } from './conception.js?v=23.90.50';
-import { ЗНАЧОК_КОРЗИНЫ } from './erase-button.js?v=23.90.50';
-import { подождатьДо, ДНЕЙ_ОСЛОЖНЕНИЕ } from './rest-hint.js?v=23.90.50';
-import { видБлока } from './views.js?v=23.90.50';
-import { видПотери } from './views-plus.js?v=23.90.50';
+import { escapeHtml } from '../utils.js?v=23.90.51';
+import { settings } from '../settings.js?v=23.90.51';
+import { полеВкл } from '../deep-fields.js?v=23.90.51';
+import { ВИДЫ_ПОТЕРИ, дм, восстановлениеПосле } from './conception.js?v=23.90.51';
+import { ЗНАЧОК_КОРЗИНЫ } from './erase-button.js?v=23.90.51';
+import { подождатьДо, ДНЕЙ_ОСЛОЖНЕНИЕ } from './rest-hint.js?v=23.90.51';
+import { видБлока } from './views.js?v=23.90.51';
+import { видПотери } from './views-plus.js?v=23.90.51';
 
 const ДЕНЬ = 864e5;
 const Р = 25, ДЛИНА = 2 * Math.PI * Р;
@@ -116,7 +116,7 @@ export function блокОсмотров(осмотры, кто) {
         + `<button type="button" class="hud-fetus-btn is-roll" data-hud-exam="open" data-val="${о.порог}" data-kto="${к}">Посмотреть</button></div>`;
     }
     const итог = о.снято ? [] : [о.осложнениеИмя, о.находкаИмя].filter(Boolean);
-    return `<div class="hud-note-card ${итог.length ? 'is-warn' : 'is-good'}">${значок('pulse')}<div class="hud-note-body">${шапка}<b>${о.порог}-я неделя${о.снято ? '<i class="fate-mark" title="Изменено судьбой">✦︎</i>' : ''}</b>`
+    return `<div class="hud-note-card ${итог.length ? 'is-warn' : 'is-good'}">${значок('pulse')}<div class="hud-note-body">${шапка}<b>${о.порог}-я неделя${о.снято ? '<i class="fate-mark" title="Изменено судьбой">✦︎</i>' : о.рукой ? '<i class="fate-mark" title="Убрано вами в ✎">✎︎</i>' : ''}</b>`
       + (итог.length ? `<span class="hud-note-tags">${итог.map(т => `<em>${т}</em>`).join('')}</span>` : `<small>На осмотре всё в норме</small>`) + `</div>`
       + ((о.осложнениеИмя || о.находкаИмя) ? `<button type="button" class="hud-fetus-btn is-undo" data-hud-exam="${о.снято ? 'back' : 'clear'}" data-val="${о.порог}" data-kto="${к}">${о.снято ? '↺ Откатить' : '✦︎ Изменить судьбу'}</button>` : '')
       + `</div>`;

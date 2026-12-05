@@ -8,10 +8,10 @@
 // Модуль не знает про граф отношений: получает готовые узлы и рёбра и отдаёт
 // SVG. Так нет круговой зависимости с relations-graph.js.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.50';
-import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.90.50';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.50';
-import { найтиПоИмени } from '../names.js?v=23.90.50';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.51';
+import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.90.51';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.51';
+import { найтиПоИмени } from '../names.js?v=23.90.51';
 
 // Кем «кому» приходится тому, у кого записано отношение. Ищем только в
 // первых словах: дальше идёт чувство, где «любит как сына» или «брат по
@@ -161,7 +161,9 @@ export function ложныеБлизнецы(рёбра) {
   const близнецыЧеловека = new Map();
   все.forEach(e => { if (!близнецыЧеловека.has(e.from)) близнецыЧеловека.set(e.from, new Set()); близнецыЧеловека.get(e.from).add(e.to); });
   const свойУже = (e) => [...(близнецыЧеловека.get(e.to) || [])].some(x => x !== e.from);
-  return new Set(спорные.filter(e => подтверждены.has(e.to) || подтверждены.has(e.from) || заявок.get(e.to) > 1 || (!своё(e) && (уОдного.get(e.from) > 1 || свойУже(e)))));
+  // Близнеца вписал сам игрок в ✎ (отИгрока — relations-graph.js, деревоСИсторией):
+  // его слово, а не догадка модели, — не срезаем.
+  return new Set(спорные.filter(e => !e.отИгрока && (подтверждены.has(e.to) || подтверждены.has(e.from) || заявок.get(e.to) > 1 || (!своё(e) && (уОдного.get(e.from) > 1 || свойУже(e))))));
 }
 
 // Пол по слову родства о человеке: «сын», «жена», «брат» его выдают. Нужен,

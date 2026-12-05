@@ -17,9 +17,9 @@
 // в кодах (hud-snapshot.js, HUDвКодах).
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { namesLikelySame } from './names.js?v=23.90.50';
-import { блокКакБыл } from './hud-block.js?v=23.90.50';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.50';
+import { namesLikelySame } from './names.js?v=23.90.51';
+import { блокКакБыл } from './hud-block.js?v=23.90.51';
+import { людиHUD, безЛюдей, строкаИгрока, группыОтИгрока } from './faction-groups.js?v=23.90.51';
 
 export const NC = /^\s*(?:nc|n\/c|no change|unchanged)\s*\.?\s*$/i;
 export const ПОЛЯ_NC = ['Ap', 'C', 'Kn', 'Ft', 'NG', 'SxL'];
@@ -397,7 +397,11 @@ export function развернутьРепутацию(hud, прошлые, за
     if (i >= 0) итог[i] = s; else итог.push(s);
   }
   let лишних = итог.length - ПРЕДЕЛ_РЕПУТАЦИИ;
-  const новое = безЛюдей(подЗамки(итог.filter(s => !(лишних > 0 && !(замки && замки.держит && замки.держит(s)) && лишних--))), люди);
+  // Строки, которые игрок вписал или поправил в ✎ (faction-groups.js), предел
+  // не режет — как строки замков.
+  const своиИгрока = группыОтИгрока();
+  const держим = (s) => (замки && замки.держит && замки.держит(s)) || строкаИгрока(s, своиИгрока);
+  const новое = безЛюдей(подЗамки(итог.filter(s => !(лишних > 0 && !держим(s) && лишних--))), люди);
   if (Array.isArray(v) && JSON.stringify(v) === JSON.stringify(новое)) return false;
   if (!объект(hud.wd)) hud.wd = {};
   hud.wd.rep = новое;

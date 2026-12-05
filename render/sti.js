@@ -26,16 +26,17 @@
 // (номер и свайп). Ни одного живого — акт не в счёт, и заражения от него тоже;
 // вернул свайп — вернулись и они.
 
-import { settings } from '../settings.js?v=23.90.50';
-import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.50';
-import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.90.50';
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.50';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.50';
-import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.90.50';
-import { английский, языкЗначенийМодели } from '../i18n.js?v=23.90.50';
-import { безМатки } from '../cast.js?v=23.90.50';
-import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.90.50';
-import { дм } from './conception.js?v=23.90.50';
+import { settings } from '../settings.js?v=23.90.51';
+import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.51';
+import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.90.51';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.51';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.51';
+import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.90.51';
+import { английский, языкЗначенийМодели } from '../i18n.js?v=23.90.51';
+import { безМатки } from '../cast.js?v=23.90.51';
+import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.90.51';
+import { дм } from './conception.js?v=23.90.51';
+import { убралИгрок } from '../player-edits.js?v=23.90.51';
 
 const КЛЮЧ = 'tavernosHudSti';
 const Д = 864e5;
@@ -353,7 +354,7 @@ function завестиЗаражение(х, { кто, вид, от = null, о�
     // Близость нашли задним числом — признаки начинаются не раньше сегодняшней сцены.
     if (Number.isFinite(сценаMs) && начало < сценаMs) начало = Math.floor(сценаMs / Д) * Д;
   }
-  const з = { id: новыйId(), кто, вид, от, отЗаражения, акт, дата, симптомы, начало, исходное, матка: м === null ? null : !м };
+  const з = { id: новыйId(), кто, вид, от, отЗаражения, акт, дата, симптомы, начало, исходное, матка: м === null ? null : !м, создано: Date.now() };
   х.заражения.push(з);
   return з;
 }
@@ -725,6 +726,9 @@ export function скрытыеФактыЗППП(сценаMs = null, снимо
   for (const з of х.заражения) {
     if (!заражениеЖиво(х, з)) continue;
     const в = ВИДЫ_ЗППП[з.вид];
+    // Игрок сам убрал болезнь из Ill в ✎ — его правка главнее кубика.
+    // Правка из прошлой болезни (до этого заражения) — не про эту.
+    if (в && в.rx && убралИгрок(null, з.кто, ['Ill', 'H'], в.rx, undefined, { после: Number(з.создано) || 0 })) continue;
     const имя = имяДля(з.кто, true);
     const нм = имяДляМодели(з.вид);
     // Вылечено: две недели напоминаем убрать из Ill.

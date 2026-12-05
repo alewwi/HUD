@@ -19,13 +19,13 @@
 // раздел «плюс»), каждая запись привязана к сроку (lmp): новая беременность
 // начинает с чистого листа.
 
-import { escapeHtml } from '../utils.js?v=23.90.50';
-import { settings } from '../settings.js?v=23.90.50';
-import { полеВкл } from '../deep-fields.js?v=23.90.50';
-import { namesLikelySame } from '../names.js?v=23.90.50';
-import { английский } from '../i18n.js?v=23.90.50';
-import { стариннаяЗабота } from '../era.js?v=23.90.50';
-import { отцовство, плюсБеременности, дм } from './conception.js?v=23.90.50';
+import { escapeHtml } from '../utils.js?v=23.90.51';
+import { settings } from '../settings.js?v=23.90.51';
+import { полеВкл } from '../deep-fields.js?v=23.90.51';
+import { namesLikelySame } from '../names.js?v=23.90.51';
+import { английский } from '../i18n.js?v=23.90.51';
+import { стариннаяЗабота } from '../era.js?v=23.90.51';
+import { отцовство, плюсБеременности, дм } from './conception.js?v=23.90.51';
 
 const ДЕНЬ = 864e5;
 const склон = (n, a, b, c) => { const k = Math.abs(n) % 100, d = k % 10; return k > 10 && k < 20 ? c : d === 1 ? a : d >= 2 && d <= 4 ? b : c; };
@@ -47,9 +47,9 @@ const КОНВЕРТ = (открыт, имя = '') => `<svg class="hud-dad-env${
   + (открыт ? `<path class="fold" d="M3 30 L18 20 M41 30 L26 20"/>` : `<path class="fold" d="M3 13 L22 25 L41 13"/><g class="seal"><circle cx="22" cy="24" r="5.2"/><path d="M22 27.2c-2.8-1.7-3.6-3.2-3.2-4.4.4-1.1 1.9-1.3 3.2-.1 1.3-1.2 2.8-1 3.2.1.4 1.2-.4 2.7-3.2 4.4Z"/></g>`)
   + `</svg>`;
 
-export function блокОтца(кто) {
+export function блокОтца(кто, ход = null) {
   if (!кто || !полеВкл(settings, 'ui.dad')) return '';
-  const о = отцовство(кто);
+  const о = отцовство(кто, ход);
   if (!о) return '';
   const к = escapeHtml(кто);
   const шапка = `<span class="hud-note-eye hud-section-title">Кто отец?</span>`;
@@ -65,9 +65,9 @@ export function блокОтца(кто) {
   const как = стариннаяЗабота() ? 'по тому, на кого похож малыш' : 'по тесту ДНК или по тому, на кого похож малыш';
   const выбор = о.кандидаты.map(в => `<button type="button" class="hud-fetus-btn${в.имя === итог ? ' is-on' : ''}" data-hud-dad="fate" data-val="${escapeHtml(в.имя)}" data-kto="${к}"><span data-i18n-skip>${escapeHtml(в.имя)}</span></button>`).join('');
   return `<div class="hud-note-card is-good hud-dad is-open">${КОНВЕРТ(true, итог)}<div class="hud-note-body">${шапка}`
-    + `<b><span data-i18n-skip>${escapeHtml(итог)}</span>${о.судьба ? '<i class="fate-mark" title="Изменено судьбой">✦︎</i>' : ''}</b>`
+    + `<b><span data-i18n-skip>${escapeHtml(итог)}</span>${о.рукой ? '<i class="fate-mark" title="Вписали вы в ✎">✎︎</i>' : о.судьба ? '<i class="fate-mark" title="Изменено судьбой">✦︎</i>' : ''}</b>`
     + `<span class="hud-dad-odds" title="Шансы по близостям окна зачатия">${доли}</span>`
-    + `<small>В сюжете это пока никто не знает: узнают ${как}.</small></div>`
+    + `<small>${о.рукой ? 'Отца вы вписали сами — кубик ему уступает.' : `В сюжете это пока никто не знает: узнают ${как}.`}</small></div>`
     + `<div class="acts"><details class="hud-fetus-fate"><summary>✦︎ Изменить судьбу</summary><div class="opts"><div class="row">${выбор}</div></div></details>`
     + (о.судьба ? `<button type="button" class="hud-fetus-btn is-undo" data-hud-dad="undo" data-kto="${к}" title="Вернуть то, что выпало на кубике">↺ Откатить</button>` : '')
     + `</div></div>`;

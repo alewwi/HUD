@@ -18,7 +18,7 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { разобратьЦвет, вHex, наложить, яркость, контраст } from './contrast.js?v=23.90.50';
+import { разобратьЦвет, вHex, наложить, яркость, контраст } from './contrast.js?v=23.90.51';
 
 export const ID_ТАВЕРНЫ = 'tavern';
 

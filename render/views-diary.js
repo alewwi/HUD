@@ -17,11 +17,11 @@
 // Конечный вид рисуется сразу, без анимации появления: HUD держит анимации
 // на паузе, пока на вид не навели мышь или не нажали (css/views.css).
 
-import { имяДляВкладки } from '../utils.js?v=23.90.50';
-import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.90.50';
-import { лицоЧеловека as лицо } from './views.js?v=23.90.50';
-import { ико } from './view-icons.js?v=23.90.50';
-import { градусы } from '../units.js?v=23.90.50';
+import { имяДляВкладки } from '../utils.js?v=23.90.51';
+import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.90.51';
+import { лицоЧеловека as лицо } from './views.js?v=23.90.51';
+import { ико } from './view-icons.js?v=23.90.51';
+import { градусы } from '../units.js?v=23.90.51';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));

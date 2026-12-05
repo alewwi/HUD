@@ -7,15 +7,16 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.50';
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.50';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.50';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.50';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.50';
-import { settings } from '../settings.js?v=23.90.50';
-import { ответыПроДядей } from './family-asks.js?v=23.90.50';
-import { законностьДляДрева } from './medieval-life.js?v=23.90.50';
-import { нормаИмени } from '../archive-names.js?v=23.90.50';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.51';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.51';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.51';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.51';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.51';
+import { settings } from '../settings.js?v=23.90.51';
+import { ответыПроДядей } from './family-asks.js?v=23.90.51';
+import { законностьДляДрева } from './medieval-life.js?v=23.90.51';
+import { нормаИмени } from '../archive-names.js?v=23.90.51';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.90.51';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';
@@ -422,11 +423,78 @@ function бывшееСлово(слово) {
   return 'бывший ' + (w || 'супруг');
 }
 
+// Номер хода этого HUD в чате: привязатьИсторию (render/intimacy.js) вешает его на людей.
+function номерХода(hudData) {
+  const кто = [hudData && hudData.user, ...(Array.isArray(hudData && hudData.characters) ? hudData.characters : [])];
+  for (const о of кто) {
+    try { const i = о && typeof о.__hudИндекс === 'function' ? о.__hudИндекс() : null; if (Number.isInteger(i)) return i; } catch (_) { /* следующий */ }
+  }
+  return null;
+}
+
+// «Отношения» (Rl) и «Статус» (St), которые игрок поправил ✎ на этом ходу
+// (player-edits.js): [{ имя, кто, rl: { было, стало } | null, st: bool }].
+// было и стало — разобранные списки связей до и после правки.
+function правкиРодстваХода(hudData, записи) {
+  const i = номерХода(hudData);
+  if (!Number.isInteger(i)) return [];
+  const out = [];
+  for (const [имя, запись] of записи) {
+    if (!имя || !запись) continue;
+    const кто = запись === (hudData && hudData.user) ? '@user' : String(имя);
+    let rl = null, st = null;
+    try { rl = правкаПоля(i, кто, 'Rl'); st = правкаПоля(i, кто, 'St'); } catch (_) { rl = st = null; }
+    if (!rl && !st) continue;
+    out.push({ имя: String(имя), rl: rl ? { было: parseRelationList(текстЗаписи(rl.было)), стало: parseRelationList(текстЗаписи(rl.стало)) } : null, st: !!st });
+  }
+  return out;
+}
+
 function деревоСИсторией(nodes, edges, дайХоды, hudData = null) {
   const глубина = Math.max(0, Math.min(500, Math.round(Number(settings.familyTreeDepth ?? 100)) || 0));
   const сИсторией = глубина && typeof дайХоды === 'function';
   const люди = nodes.map(n => ({ ...n }));
-  const рёбра = [...edges];
+  const имяУзла = new Map(nodes.map(n => [n.id, n.name]));
+  // Игрок поправил «Отношения» или «Статус» на этом ходу — это его слово, а не
+  // забывчивость модели: родство и брак из прошлых ходов ему не перечат.
+  //  · запрет — пары, о которых игрок сказал иначе: человек был в его Rl до
+  //    правки или стоит после неё, но не родня (убрал «жена: Лидия», вписал
+  //    «Лидия: подруга»). Прошлые связи этой пары в обе стороны не берём;
+  //  · статус — брак из прошлых ходов (Rl и «женат на…») у него не берём, если
+  //    нынешний ход сам его не пишет;
+  //  · его новые записи — отИгрока: близнеца, вписанного игроком, не срезает
+  //    ложныеБлизнецы (family-tree.js).
+  const чисто = (t) => String(t || '').replace(/\s*\([^()]*\)\s*$/, '').trim();
+  const правки = правкиРодстваХода(hudData, [...(hudData && hudData.user ? [[getSafeUserName(), hudData.user]] : []), ...(Array.isArray(hudData && hudData.characters) ? hudData.characters : []).map(c => [c && (c['Имя'] || c.N), c])]);
+  const запреты = [], статусИгрока = [];
+  const рёбра = edges.map(e => {
+    for (const п of правки) {
+      if (!п.rl || !namesLikelySame(п.имя, имяУзла.get(e.from) || '')) continue;
+      const новая = п.rl.стало.some(с => с.rel === e.label && namesLikelySame(чисто(с.target), имяУзла.get(e.to) || ''))
+        && !п.rl.было.some(с => с.rel === e.label && namesLikelySame(чисто(с.target), имяУзла.get(e.to) || ''));
+      if (новая) return { ...e, отИгрока: true };
+    }
+    return e;
+  });
+  for (const п of правки) {
+    if (п.st) статусИгрока.push(п.имя);
+    if (!п.rl) continue;
+    for (const с of [...п.rl.было, ...п.rl.стало]) {
+      const цель = чисто(с.target);
+      if (!цель) continue;
+      const сейчас = п.rl.стало.filter(x => namesLikelySame(чисто(x.target), цель));
+      if (!сейчас.some(x => !x.группа && родствоИз(x.rel))) запреты.push([п.имя, цель]);
+    }
+  }
+  const запрещено = (а, б) => запреты.some(([x, y]) => (namesLikelySame(x, а) && namesLikelySame(y, б)) || (namesLikelySame(x, б) && namesLikelySame(y, а)));
+  const бракСейчас = (а, б) => edges.some(e => {
+    const x = имяУзла.get(e.from) || '', y = имяУзла.get(e.to) || '';
+    return ((namesLikelySame(x, а) && namesLikelySame(y, б)) || (namesLikelySame(x, б) && namesLikelySame(y, а))) && (родствоСвязи(e) || {}).тип === 'spouse';
+  });
+  const бракСпорит = (а, б, rel) => {
+    if (!статусИгрока.some(и => namesLikelySame(и, а) || namesLikelySame(и, б))) return false;
+    return (родствоИз(rel) || {}).тип === 'spouse' && !бракСейчас(а, б);
+  };
   const узел = (имя) => {
     const чисто = String(имя || '').replace(/\s*\([^()]*\)\s*$/, '').trim();
     if (!hudFilled(чисто)) return null;
@@ -462,11 +530,13 @@ function деревоСИсторией(nodes, edges, дайХоды, hudData = 
     for (const [имя, запись] of записи) {
       if (!запись) continue;
       if (имя) имена.add(String(имя));
-      учестьСтатус(имя, запись);
+      // Статус поправлен игроком на этом ходу — прошлые «женат на…» у него не в счёт.
+      if (!(имя && статусИгрока.some(и => namesLikelySame(и, String(имя))))) учестьСтатус(имя, запись);
       for (const { target, rel, группа } of parseRelationList(hudRelField(запись))) {
         const цель = String(target || '').replace(/\s*\([^()]*\)\s*$/, '').trim();
         for (const и of именаГруппы(цель) || [цель]) if (и) имена.add(и);
         if (группа || !родствоИз(rel)) continue;
+        if (имя && (запрещено(String(имя), цель) || бракСпорит(String(имя), цель, rel))) continue;
         const от = узел(имя), к = узел(target);
         if (!от || !к || от === к || занято.has(ключ(от.id, к.id))) continue;
         занято.add(ключ(от.id, к.id));

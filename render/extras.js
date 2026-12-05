@@ -4,14 +4,15 @@
 // поворот сюжета, спутник карточкой и тамагочи. Всё здесь — чистые функции
 // «данные → разметка»; оформление живёт в css/extras.css.
 
-import { escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.90.50';
-import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.90.50';
-import { settings } from '../settings.js?v=23.90.50';
-import { аватаркаПоИмени } from './views.js?v=23.90.50';
-import { магияВМире } from '../era.js?v=23.90.50';
-import { кодЯзыка } from '../i18n.js?v=23.90.50';
-import { реальныйПортрет } from './pet-real.js?v=23.90.50';
-import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.90.50';
+import { escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.90.51';
+import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.90.51';
+import { settings } from '../settings.js?v=23.90.51';
+import { аватаркаПоИмени } from './views.js?v=23.90.51';
+import { магияВМире } from '../era.js?v=23.90.51';
+import { кодЯзыка } from '../i18n.js?v=23.90.51';
+import { реальныйПортрет } from './pet-real.js?v=23.90.51';
+import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.90.51';
+import { правкиСвайпа, текстЗаписи } from '../player-edits.js?v=23.90.51';
 
 // Умения спутника — не больше четырёх: модель копит их ходами, и в карточке
 // выстраивалась стена пилюль. Короткие (до шести слов) — вперёд, в порядке
@@ -120,7 +121,46 @@ export function часыСна(т) {
   if (!m) return null;
   return Math.round((parseFloat(m[1].replace(',', '.')) + (m[2] ? +m[2] / 60 : 0)) * 10) / 10;
 }
-export function разобратьСостояниеТела(value) {
+// «Состояние тела», которое игрок сам вписал в ✎ (player-edits.js): тексты Bs
+// после правок по всему чату. Карточке номер хода и человек не передаются,
+// поэтому узнаём правку по тексту: те же числа — его, а не ошибка модели.
+// Метка живёт на ходе и свайпе — удалили ход, вернули «↶», и текст снова чужой.
+let текстыBsИгрока = { чат: null, n: -1, свайп: null, набор: new Set() };
+try { if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('hud:written', () => { текстыBsИгрока = { чат: null, n: -1, свайп: null, набор: new Set() }; }); } catch (_) { /* не в браузере */ }
+const нормаBs = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+const кодЗаписи = (путь, з) => {
+  if (з && typeof з.код === 'string' && з.код) return з.код;
+  try { const п = JSON.parse(путь); return Array.isArray(п) && п.length ? String(п[п.length - 1]) : ''; } catch (_) { return ''; }
+};
+export function bsОтИгрока(value) {
+  const т = нормаBs(value);
+  if (!т) return false;
+  let чат = null;
+  try { const c = globalThis.SillyTavern?.getContext?.(); чат = c && Array.isArray(c.chat) ? c.chat : null; } catch (_) { чат = null; }
+  if (!чат || !чат.length) return false;
+  // Тот же массив чата у ST и после смены чата: ключ — ещё id чата и текст последнего хода.
+  let idЧата = '';
+  try { const c = globalThis.SillyTavern?.getContext?.(); idЧата = String(c?.getCurrentChatId?.() ?? c?.chatId ?? ''); } catch (_) { idЧата = ''; }
+  const последнее = чат[чат.length - 1], свайп = последнее ? последнее.swipe_id + '|' + idЧата + '|' + String(последнее.mes || '').length : null;
+  const к = текстыBsИгрока;
+  if (!(к.чат === чат && к.n === чат.length && к.свайп === свайп)) {
+    const набор = new Set();
+    for (const м of чат) {
+      const правки = правкиСвайпа(м);
+      if (!правки) continue;
+      for (const [путь, з] of Object.entries(правки)) {
+        const код = кодЗаписи(путь, з);
+        if (код !== 'Bs' && !код.endsWith('.Bs')) continue;
+        const стало = нормаBs(текстЗаписи(з && з.стало));
+        if (стало) набор.add(стало);
+      }
+    }
+    текстыBsИгрока = { чат, n: чат.length, свайп, набор };
+  }
+  return текстыBsИгрока.набор.has(т);
+}
+
+export function разобратьСостояниеТела(value, { отИгрока = null } = {}) {
   const шкалы = [], текст = { сон: '', дела: '', прочее: [] };
   String(value || '').split(/;|\n/).map(s => s.trim()).filter(Boolean).forEach(часть => {
     const m = часть.match(/^([^:]{1,24}):\s*(.+)$/);
@@ -147,7 +187,9 @@ export function разобратьСостояниеТела(value) {
   const бодрость = (шкалы.find(ш => ш.к === 'awake') || {}).v;
   const решено = часы !== null && Number.isFinite(бодрость) ? решениеПоПодписи('bsl|', подписьСна(бодрость, текст.сон)) : null;
   const снято = решено && (решено.решение === 'model' || (решено.решение === 'own' && parseFloat(String(решено.своё).replace(',', '.')) > 4));
-  if (часы !== null && часы <= 4 && !снято) for (const ш of шкалы) if ((ш.к === 'awake' || ш.к === 'energy') && ш.v >= 75) ш.спор = `после ${String(часы).replace('.', ',')} ч сна?`;
+  // Числа и сон вписал сам игрок в ✎ — не переспрашиваем «после N ч сна?».
+  const игрока = часы !== null && часы <= 4 && !снято && (отИгрока === null ? bsОтИгрока(value) : !!отИгрока);
+  if (часы !== null && часы <= 4 && !снято && !игрока) for (const ш of шкалы) if ((ш.к === 'awake' || ш.к === 'energy') && ш.v >= 75) ш.спор = `после ${String(часы).replace('.', ',')} ч сна?`;
   return { шкалы, ...текст, часыСна: часы };
 }
 // Сон прошлой ночью — для показа. Промпт просит «часы, время отбоя» и после
@@ -198,8 +240,10 @@ function колба(s) {
     + `<path class="glass" d="${форма}"/><rect class="cork" x="16" y="1" width="16" height="6" rx="2"/><path class="shine" d="M10 36c0-5 2-8 6-10"/></svg>`
     + `<b>${s.v}</b><small>${s.имя}</small>${s.слово ? `<em>${escapeHtml(s.слово)}</em>` : ''}${спорШкалы(s)}</div>`;
 }
-export function видСостоянияТела(value, вид) {
-  const д = разобратьСостояниеТела(value);
+// опции.отИгрока — правка ✎ этого хода известна вызывающему (true / false); без
+// неё — по тексту (bsОтИгрока).
+export function видСостоянияТела(value, вид, опции = {}) {
+  const д = разобратьСостояниеТела(value, опции);
   if (!д.шкалы.length && !д.сон && !д.дела) return '';
   д.сон = сонДляПоказа(д.сон);
   const бок = (д.сон || д.дела) ? `<div class="hud-bs-side">${д.сон ? `<div class="hud-bs-sleep">${ЛУНА_СНА}<div><b>${escapeHtml(д.сон)}</b><small>сон прошлой ночью</small></div></div>` : ''}${д.дела ? `<div class="hud-bs-work">${escapeHtml(д.дела)}</div>` : ''}</div>` : '';
@@ -304,7 +348,8 @@ const И = {
  *  Подписи верховых — из schema.js (ПОДПИСИ_ВЬЮЧНЫХ), по-английски — из перевода. */
 export function видПоляСпутника(ключ) {
   const к = String(ключ || '').toLowerCase();
-  if (/ран|wound|injur/.test(к)) return { ик: 'wound', значок: '🩹', класс: ' is-wound' };
+  // С начала слова: «Охрана» или «Страна» — не рана.
+  if (/(?<!\p{L})(?:ран|травм|wound|injur)/u.test(к)) return { ик: 'wound', значок: '🩹', класс: ' is-wound' };
   if (/груз|ноша|поклаж|load|cargo|pack/.test(к)) return { ик: 'load', значок: '📦', класс: ' is-load' };
   if (/вынослив|сил[ыа]|stamina|endur|rest/.test(к)) return { ик: 'stamina', значок: '⏳', класс: ' is-stamina' };
   if (/корм|овёс|овес|сено|fodder|feed|forage/.test(к)) return { ик: 'fodder', значок: '🌾', класс: ' is-fodder' };
@@ -628,14 +673,34 @@ function портретСпутника(род, вид, узор) {
 // Время кормления из рациона: «покормлена в 19:00», «ужинал в 19:45».
 const времяКорма = (рацион) => (String(рацион || '').match(/(\d{1,2}[:.]\d{2})/) || [])[1] || '';
 // Здоровье одним словом по состоянию: зелёное «здоров», жёлтое «устал», красное «ранен».
-function здоровье(состояние, механизм) {
+// Слова — целиком, с начала слова: кусок «кров» ловил «спит на кровати», и
+// здоровый спутник неделями ходил «раненым»; «порез» — «порезвился», «рана» —
+// «охрана». По частям фразы: «не ранен», «без ран», «рана зажила» — не рана.
+const РАНЕН = /(?<!\p{L})(?:ранен\p{L}*|ранк(?:а|и|у|ой|е)|ран(?:а|ы|у|е|ой|ами|ах|ам)(?!\p{L})|травм\p{L}*|кровоточ\p{L}*|кровотеч\p{L}*|кров(?:ь|и|ью)(?!\p{L})|окровав\p{L}*|перелом\p{L}*|хрома(?:ет|ют|ть|л|ла|я)(?!\p{L})|хромот\p{L}*|порез(?:ы|а|ом|ов|ан\p{L}*)?(?!\p{L})|укус(?:ы|а|ом)?(?!\p{L})|wound\p{L}*|injur\p{L}*|bleed\p{L}*|broken (?:leg|paw|wing|bone)|limp(?:s|ing)?(?!\p{L}))/u;
+const БОЛЕН = /(?<!\p{L})(?:болен|больн\p{L}*|болезн\p{L}*|болеет|заболел\p{L}*|нездоров\p{L}*|лихорад\p{L}*|отравл\p{L}*|отравил\p{L}*|кашл\p{L}*|простуд\p{L}*|sick|ill|fever\p{L}*|poison\p{L}*)(?!\p{L})/u;
+const СБОЙ = /(?<!\p{L})(?:слома\p{L}*|сломан\p{L}*|поврежд\p{L}*|сбо(?:й|я|и|ем|ит)|застрял\p{L}*|broken|damaged|glitch\p{L}*|stuck|error\p{L}*)(?!\p{L})/u;
+const УСТАЛ = /(?<!\p{L})(?:устал\p{L}*|вымот\p{L}*|слаб\p{L}*|ослаб\p{L}*|хандр\p{L}*|tired|exhausted|weak\p{L}*)(?!\p{L})/u;
+const ЗДОРОВ = /(?<!\p{L})(?:здоров\p{L}*|выздоров\p{L}*|восстановил\p{L}*|поправил(?:ся|ась|ось)|в порядке|в норме|цел(?:ы|ый|а|ая|ое|ёхонек|ехонек)?|бодр\p{L}*|отличн\p{L}*|healthy|fine|well|unharmed|recovered)(?!\p{L})/u;
+const ОТРИЦАНИЕ_ПЕРЕД = /(?<!\p{L})(?:не|без|нет|ни|no|not|without|never)\s+(?:\p{L}+\s+)?$/u;
+const ЗАЖИЛО = /(?<!\p{L})(?:зажил\p{L}*|затянул\p{L}*|зарубц\p{L}*|прош(?:ла|ли|ло|ёл)|выздоров\p{L}*|поправил\p{L}*|восстановил\p{L}*|healed|gone|recovered)(?!\p{L})/u;
+function естьВСостоянии(s, rx, сЗаживлением = false) {
+  for (const кусок of s.split(/[,;.!?()\n]|\s[—–-]\s/)) {
+    const m = кусок.match(rx);
+    if (!m) continue;
+    if (ОТРИЦАНИЕ_ПЕРЕД.test(кусок.slice(0, m.index))) continue;
+    if (сЗаживлением && ЗАЖИЛО.test(кусок)) continue;
+    return true;
+  }
+  return false;
+}
+export function здоровье(состояние, механизм) {
   const s = String(состояние || '').toLowerCase();
   if (!s) return null;
-  if (/ранен|травм|кров|перелом|хромает|рана|wound|injur|bleed|broken leg|limp/.test(s)) return ['bad', 'ранен'];
-  if (/болен|болезн|лихорад|отрав|кашля|sick|\bill\b|fever|poison/.test(s)) return ['bad', 'болен'];
-  if (механизм && /слом|поврежд|сбой|застрял|broken|damaged|glitch|stuck|error/.test(s)) return ['bad', 'сбой'];
-  if (/устал|вымот|слаб|хандр|tired|exhausted|weak/.test(s)) return ['mid', 'устал'];
-  if (/здоров|в порядке|в норме|цел|бодр|отлич|healthy|fine|well|unharmed/.test(s)) return ['ok', механизм ? 'исправен' : 'здоров'];
+  if (естьВСостоянии(s, РАНЕН, true)) return ['bad', 'ранен'];
+  if (естьВСостоянии(s, БОЛЕН, true)) return ['bad', 'болен'];
+  if (механизм && естьВСостоянии(s, СБОЙ)) return ['bad', 'сбой'];
+  if (естьВСостоянии(s, УСТАЛ)) return ['mid', 'устал'];
+  if (естьВСостоянии(s, ЗДОРОВ)) return ['ok', механизм ? 'исправен' : 'здоров'];
   return null;
 }
 const СЛЕДЫ = {
