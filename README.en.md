@@ -675,7 +675,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.50-omega.1**:
+Test branch `omegaverse` — **23.90.51-omega.1**:
 
 - 🍼 In baby traits a male omega who carries is now "Dad", not "Mom"; same-sex parents get their names next to the label; "fa: unknown" is no longer the father's name.
 
@@ -685,7 +685,9 @@ Test branch `omegaverse` — **23.90.50-omega.1**:
 
 - 🐺 Omegaverse: secondary sex (alpha, beta, omega and your own kinds), scent, bond and nest in the card; heat and rut with their own calendar and the "Fuse" block; everything editable in ✎ mode. How to install — see "Test branch: omegaverse".
 
-The main version is **23.90.50**:
+The main version is **23.90.51**:
+
+- ✎ An edit holds while your text stays in the field: "↶", deleting a turn, a swipe or a regeneration bring back everything it changed (sex, age, babies, twins, a loss, the secrets grid). Edits from a past pregnancy don't carry into a new one, and phone chats, marks, relationships and faction locks follow ✎. 🐾 A healthy pet is no longer "injured" because of the word "bed".
 
 - 🔅 The intimacy blocks no longer leave words and numbers translucent when you move the mouse away quickly. Small HUD captions no longer fade twice under SillyTavern, and group labels are lighter on dark themes. "Front page" and the conception percent follow the theme. The phone clock over your own wallpaper reads well on light themes. Mark ribbons and active buttons pick black or white text by themselves.
 

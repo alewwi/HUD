@@ -17,6 +17,9 @@ globalThis.SillyTavern = { getContext: () => ({ chat: чат, chatMetadata: {}, 
 console.info = () => {}; console.warn = () => {}; console.debug = () => {};
 const v = JSON.parse(fs.readFileSync(ROOT + 'manifest.json', 'utf8')).version;
 await import('file:///' + ROOT + 'index.js?v=' + v + '&t=' + Date.now());
+// Ходы-заготовки без текста HUD: проверку «правка ещё в тексте хода» (player-edits.js)
+// снимаем — её проверяет tests/player-edits.mjs.
+(await import('file:///' + ROOT + 'player-edits.js?v=' + v)).задатьРазборХода(null);
 const промпт = window.__tavernosHudPrompt;
 const S = await import('file:///' + ROOT + 'settings.js?v=' + v);
 const Z = await import('file:///' + ROOT + 'render/sti.js?v=' + v);
@@ -75,6 +78,20 @@ const секс = (дата, с, конец = 'кончил внутрь, без 
   const факты = Z.скрытыеФактыЗППП(Date.UTC(2027, 5, 11));
   проверить('после анализа модель знает и ведёт в Ill', факты.includes('HAS CHLAMYDIA') && факты.includes("'nm: Хламидиоз'") && факты.includes('doxycycline'), факты);
   проверить('правило «ЗППП только от HUD» в фактах', факты.includes('STIs come ONLY from the HUD'));
+  {
+    // ✎ Игрок убрал болезнь из Ill — модели о ней не напоминаем (player-edits.js).
+    const чей = получил.кто === 'user' ? '@user' : String(получил.кто).replace(/^char:/, '');
+    // Ключ — путь поля, как пишет index.js; время — после заражения.
+    const ключ = чей === '@user' ? '["us","Ill"]' : '["cs",0,"Ill"]';
+    чат[5].extra = { tavernosHudEdits: { 0: { [ключ]: { было: '"nm: Хламидиоз; sg: fresh"', стало: '""', кто: чей, код: 'Ill', когда: Date.now() + 1000 } } } };
+    проверить('✎ убрал хламидиоз из Ill — модель о нём не слышит', !Z.скрытыеФактыЗППП(Date.UTC(2027, 5, 11)).includes('HAS CHLAMYDIA'));
+    delete чат[5].extra;
+    проверить('правку убрали — снова слышит', Z.скрытыеФактыЗППП(Date.UTC(2027, 5, 11)).includes('HAS CHLAMYDIA'));
+    // Правка из прошлой болезни (сделана до этого заражения) — не про эту.
+    чат[5].extra = { tavernosHudEdits: { 0: { [ключ]: { было: '"nm: Хламидиоз; sg: fresh"', стало: '""', кто: чей, код: 'Ill', когда: 1 } } } };
+    проверить('правка до заражения — модель всё равно слышит', Z.скрытыеФактыЗППП(Date.UTC(2027, 5, 11)).includes('HAS CHLAMYDIA'));
+    delete чат[5].extra;
+  }
   // Повтор той же пары через неделю — в среднем режиме нового броска нет.
   кубики(0.0, 0.0, 0.0);
   const [г2] = сцена('08.06.2027', 3, ['Глеб', { 'Имя': 'Глеб', 'Последний секс': секс('08.06.2027', 'Мари') }], ['Мари', { 'Последний секс': секс('08.06.2027', 'Глеб') }, true]);

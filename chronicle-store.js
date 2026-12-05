@@ -13,12 +13,12 @@
 // Пополняется сама: при открытии чата — фоном, по кусочку, все HUD, которых в
 // летописи ещё нет; после каждого ответа, свайпа и правки — последние ходы.
 
-import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.90.50-omega.1';
-import { extractHudBlock } from './hud-block.js?v=23.90.50-omega.1';
-import { развернутьHUD } from './offload.js?v=23.90.50-omega.1';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.50-omega.1';
-import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.50-omega.1';
-import { времяОтправки } from './chat-stats.js?v=23.90.50-omega.1';
+import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.90.51-omega.1';
+import { extractHudBlock } from './hud-block.js?v=23.90.51-omega.1';
+import { развернутьHUD } from './offload.js?v=23.90.51-omega.1';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.51-omega.1';
+import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.51-omega.1';
+import { времяОтправки } from './chat-stats.js?v=23.90.51-omega.1';
 
 const кэш = new Map();   // имя файла → { хранилище: { [КЛЮЧ_ЛЕТОПИСИ]: … }, карта, загрузка, таймер }
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
@@ -568,6 +568,7 @@ export async function пополнитьЛетопись({ от = 0, все = fa
     if (!m || m.is_user) continue;
     const к = ключСообщения(m, i);
     запомнитьСвои([к], c);
+    виденныйТекст.set(m, текстДляСверки(m));
     if (!все && карта.has(к)) continue;
     if (i % 20 === 0) await ждать();
     if (свойФайлЛетописи() !== имя) return; // чат сменился посреди прохода
@@ -575,6 +576,38 @@ export async function пополнитьЛетопись({ от = 0, все = fa
     if (в) новые.set(к, в);
   }
   if (новые.size) await дописатьВЛетопись(новые);
+}
+
+// Текст и свайп хода, который летопись уже видела. ✎ и «↶» пишут в ход без
+// события Таверны (index.js шлёт только 'hud:written'), и правка дальше
+// последних ходов — дата первого хода, от которой считается день сюжета, —
+// в летопись не попадала. По 'hud:written' переписываем ходы с новым текстом.
+const виденныйТекст = new WeakMap();
+const текстДляСверки = (m) => (m && (m.swipe_id | 0)) + '|' + String((m && (m.mes ?? m.message)) || '');
+async function пополнитьПравленные() {
+  const c = ctx();
+  const чат = c?.chat;
+  const имя = свойФайлЛетописи(c);
+  if (!Array.isArray(чат) || !имя) return;
+  await запись(имя).загрузка;
+  if (свойФайлЛетописи() !== имя) return; // чат сменился, пока грузилась летопись
+  const новые = new Map();
+  for (let i = 0; i < чат.length; i++) {
+    const m = чат[i];
+    if (!m || m.is_user || !виденныйТекст.has(m)) continue;
+    const т = текстДляСверки(m);
+    if (виденныйТекст.get(m) === т) continue;
+    виденныйТекст.set(m, т);
+    const в = выжимкаСообщения(m);
+    if (в) новые.set(ключСообщения(m, i), в);
+  }
+  if (новые.size) await дописатьВЛетопись(новые);
+}
+let правленыеТаймер = 0;
+/** Ходы, переписанные ✎ / «↶», — в летопись (через миг: правка пишет пачкой). */
+export function летописьПослеПравки() {
+  clearTimeout(правленыеТаймер);
+  правленыеТаймер = setTimeout(() => пополнитьПравленные().catch(() => {}), 400);
 }
 
 /** Подписки: открыли чат — пополнить фоном; ответ, свайп, правка — хвост. */
@@ -586,6 +619,10 @@ export function подключитьЛетопись() {
   for (const имя of ['MESSAGE_RECEIVED', 'MESSAGE_SWIPED', 'MESSAGE_UPDATED', 'MESSAGE_EDITED']) if (et[имя]) es.on(et[имя], хвост);
   if (et.CHAT_CHANGED) es.on(et.CHAT_CHANGED, () => setTimeout(() => пополнитьЛетопись().catch(() => {}), 4000));
   setTimeout(() => пополнитьЛетопись().catch(() => {}), 6000);
+  if (!подключитьЛетопись.правки) {
+    подключитьЛетопись.правки = true;
+    try { document.addEventListener('hud:written', летописьПослеПравки); } catch (_) { /* не в браузере */ }
+  }
   // Снимок ответов — на каждом событии чата; удалили — сразу, пока ничего
   // другого не успело его обновить, сверяем со снимком.
   // Снимок сверяем на каждом событии: /delname вырезает ответы без события

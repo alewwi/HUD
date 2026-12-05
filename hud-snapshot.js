@@ -12,29 +12,30 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.90.50-omega.1';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.50-omega.1';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.50-omega.1';
+import { settings } from './settings.js?v=23.90.51-omega.1';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.51-omega.1';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.51-omega.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.90.50-omega.1';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.50-omega.1';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.50-omega.1';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.50-omega.1';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.90.50-omega.1';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.50-omega.1';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.50-omega.1';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.50-omega.1';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.50-omega.1';
-import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.50-omega.1';
-import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.50-omega.1';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.50-omega.1';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.90.50-omega.1';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.50-omega.1';
+import { тМодели as т } from './i18n.js?v=23.90.51-omega.1';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.51-omega.1';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.51-omega.1';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.51-omega.1';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.90.51-omega.1';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.51-omega.1';
+import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.51-omega.1';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.51-omega.1';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.51-omega.1';
+import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.51-omega.1';
+import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.51-omega.1';
+import { убранноеИзЗаживления } from './turn-notes.js?v=23.90.51-omega.1';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.51-omega.1';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.90.51-omega.1';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.51-omega.1';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.90.50-omega.1';
-import { составСнимка } from './cast.js?v=23.90.50-omega.1';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.90.50-omega.1';
-import { желаниеВТексте } from './body-cues.js?v=23.90.50-omega.1';
+import { применитьРучнойПол } from './manual-gender.js?v=23.90.51-omega.1';
+import { составСнимка } from './cast.js?v=23.90.51-omega.1';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.90.51-omega.1';
+import { желаниеВТексте } from './body-cues.js?v=23.90.51-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -368,8 +369,11 @@ export function собратьСнимок(текстБлока) {
       const записи = разобратьЗаживление(заживлениеДляСнимка(c.TrH, шрамы));
       // «Зоя: —» — игрок стёр строку в правке: из прошлых ходов её не подтягиваем.
       const стёрто = разобратьЗаживление(c.TrH, true).filter(е => е.пусто);
+      // Игрок убрал строку в ✎ на этом ходу (без «—») — то же, что стёр; поле целиком — прошлое не берём.
+      const убрано = найтиИсточник() < 0 ? { все: false, кому: [] } : убранноеИзЗаживления(имя, источник, чат);
+      for (const кому of убрано.кому) стёрто.push({ кому, текст: '', пусто: true });
       const без = шрамы.filter(ш => !записи.some(е => namesLikelySame(е.кому, ш.кому)) && !стёрто.some(е => namesLikelySame(е.кому, ш.кому)));
-      if (без.length) {
+      if (без.length && !убрано.все) {
         const прошлые = прошлоеИсточника(имя);
         for (const ш of без) {
           const е = прошлые.find(п => namesLikelySame(п.кому, ш.кому) && п.j >= (ш.с ?? 0));

@@ -16,11 +16,12 @@
 // Полоса появляется, только когда есть что сказать, и не про сдвиг меньше
 // порога (settings.sceneClockMin, по умолчанию 15 минут).
 
-import { имяДляВкладки } from '../utils.js?v=23.90.50-omega.1';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.50-omega.1';
-import { settings } from '../settings.js?v=23.90.50-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.50-omega.1';
-import { ико, медаль } from './view-icons.js?v=23.90.50-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.90.51-omega.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.51-omega.1';
+import { settings } from '../settings.js?v=23.90.51-omega.1';
+import { namesLikelySame } from '../names.js?v=23.90.51-omega.1';
+import { ико, медаль } from './view-icons.js?v=23.90.51-omega.1';
+import { правкаПоля } from '../player-edits.js?v=23.90.51-omega.1';
 
 const МИН = 60000;
 const поле = (о, имя) => {
@@ -96,11 +97,31 @@ export function итогСцены(c, фазаСцены) {
   try { история = typeof c.__hudИстория === 'function' ? c.__hudИстория() : []; } catch (_) { история = []; }
   // Самый ранний ход подряд со сценой.
   let начало = сейчас, ходНачала = typeof c.__hudХод === 'function' ? c.__hudХод() : null;
+  const индекс = typeof c.__hudИндекс === 'function' ? c.__hudИндекс() : null;
+  let индексНачала = индекс;
   for (const х of история) {
     if (!фазаСцены(поле(х.данные, 'Фаза близости')) || !х.момент || х.момент > начало) break;
     начало = х.момент;
     ходНачала = х.ход || ходНачала;
+    if (Number.isInteger(х.индекс)) индексНачала = х.индекс;
   }
+  // Расписание, которое игрок поправил ✎ уже во время сцены (на этом ходу или
+  // между ним и началом), — его: план с начала сцены уже не тот, и «пропущено»
+  // по старому плану было бы неправдой. Берём человека из хода с правкой.
+  const ходПо = (j) => (j === индекс ? (typeof c.__hudХод === 'function' ? c.__hudХод() : null) : (история.find(х => х.индекс === j) || {}).ход || null);
+  const правленоеРасписание = (имя, кто = имя) => {
+    if (!Number.isInteger(индекс) || !Number.isInteger(индексНачала) || !кто) return null;
+    for (let j = индекс; j > индексНачала; j--) {
+      let з = null;
+      try { з = правкаПоля(j, String(кто), 'S'); } catch (_) { з = null; }
+      if (!з) continue;
+      const ход = ходПо(j);
+      const р = !ход ? null : кто === '@user' ? ход.user
+        : Array.isArray(ход.characters) ? ход.characters.find(p => p && namesLikelySame(p['Имя'], имя)) : null;
+      if (р) return р;
+    }
+    return null;
+  };
   // Сцена началась в этом же ходу — длительность только со слов модели.
   const длит = parseFloat(поле(c, 'Длительность'));
   if (начало === сейчас && Number.isFinite(длит) && длит > 0) начало = сейчас - длит * МИН;
@@ -109,7 +130,8 @@ export function итогСцены(c, фазаСцены) {
   const идёт = фаза === 'live';
   const пункты = [];
   const люди = ходНачала && Array.isArray(ходНачала.characters) ? ходНачала.characters : [];
-  const я = люди.find(p => p && namesLikelySame(p['Имя'], c['Имя'])) || c;
+  const ктоЯ = (() => { try { return typeof c.__hudКто === 'function' ? c.__hudКто() : c['Имя']; } catch (_) { return c['Имя']; } })();
+  const я = правленоеРасписание(c['Имя'], ктоЯ) || люди.find(p => p && namesLikelySame(p['Имя'], c['Имя'])) || c;
   const игрок = (() => { try { return window.SillyTavern.getContext().name1 || ''; } catch (_) { return ''; } })();
   const партнёры = партнёрыСцены(c, игрок);
   // План, стоявший на сам момент начала, — это и есть сцена.
@@ -122,7 +144,8 @@ export function итогСцены(c, фазаСцены) {
   }
   for (const р of люди) {
     if (!р || р === я || namesLikelySame(р['Имя'], c['Имя'])) continue;
-    for (const п of пунктыРасписания(поле(р, 'Расписание'))) {
+    const чей = правленоеРасписание(р['Имя']) || р;
+    for (const п of пунктыРасписания(поле(чей, 'Расписание'))) {
       if (!упоминает(п.что, c['Имя']) || !ВСТРЕЧА.test(п.что)) continue;
       const t = моментПункта(п, начало);
       if (t <= начало + 10 * МИН) continue;
