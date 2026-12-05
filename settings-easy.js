@@ -21,12 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.47-omega.1';
-import { escapeHtml } from './utils.js?v=23.90.47-omega.1';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.47-omega.1';
-import { т } from './i18n.js?v=23.90.47-omega.1';
-import { выборСводки } from './summary-fields.js?v=23.90.47-omega.1';
-import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.47-omega.1';
+import { settings, defaultSettings } from './settings.js?v=23.90.48-omega.1';
+import { escapeHtml } from './utils.js?v=23.90.48-omega.1';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.48-omega.1';
+import { т } from './i18n.js?v=23.90.48-omega.1';
+import { выборСводки } from './summary-fields.js?v=23.90.48-omega.1';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.48-omega.1';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -51,7 +51,7 @@ export const РАЗМЕР_HUD = [
   ['trustFlow', 'hud-trust-flow', false, true, true], ['enableScars', 'hud-enable-scars', false, true, true], ['scarHeal', 'hud-scar-heal', false, false, true],
   ['noticeDice', 'hud-notice-dice', false, true, true], ['noticeDiceUser', 'hud-notice-dice-user', false, false, true],
   // Тело и здоровье
-  ['enableBodyCues', 'hud-enable-cues', false, true, true], ['bodyCuesPlayer', 'hud-cues-player', false, true, true],
+  ['enableBodyCues', 'hud-enable-cues', false, true, true], ['bodyCuesPlayer', 'hud-cues-player', false, true, true], ['pregnancyCues', 'hud-preg-cues', false, true, true],
   ['enableNeglect', 'hud-enable-neglect', false, true, true], ['enableWeight', 'hud-enable-weight', false, false, true],
   ['enableIllness', 'hud-enable-illness', true, true, true], ['enableBodyState', 'hud-enable-bodystate', true, true, true],
   ['enableMenstruation', 'hud-enable-menstruation', false, true, true], ['enablePregnancy', 'hud-enable-pregnancy', false, true, true],

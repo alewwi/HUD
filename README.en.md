@@ -675,7 +675,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.47-omega.1**:
+Test branch `omegaverse` — **23.90.48-omega.1**:
+
+- 🍼 In baby traits a male omega who carries is now "Dad", not "Mom"; same-sex parents get their names next to the label; "fa: unknown" is no longer the father's name.
 
 - 🐺 Omegaverse settings work like the rest: three pictures under the switch, "Omegas in society" and "Who can carry" as buttons with a note; the "Heat and rut: every" list shows its arrow again.
 
@@ -683,7 +685,9 @@ Test branch `omegaverse` — **23.90.47-omega.1**:
 
 - 🐺 Omegaverse: secondary sex (alpha, beta, omega and your own kinds), scent, bond and nest in the card; heat and rut with their own calendar and the "Fuse" block; everything editable in ✎ mode. How to install — see "Test branch: omegaverse".
 
-The main version is **23.90.47**:
+The main version is **23.90.48**:
+
+- 🤰 Pregnancy: a "Who's the father?" envelope, kicks, a "Who knows" ribbon and baby names right in the card, plus week-by-week hints for the model. 👶 Pregnancy cues are their own living-details group and keep the secret while nobody knows. 🩹 Trust scars remind of themselves as living details. 🗑 Deleted means forgotten, and a rejected swipe no longer reaches the request. 🔃 Every list goes newest first.
 
 - 🤝 A trust number set in ✎ no longer turns into −6: the edit is your choice, the pace and "Cold start" no longer cut it. 👪 Relatives from "Relationships" no longer start at "Cold". 📦 "Full" no longer turns on "Cold start".
 

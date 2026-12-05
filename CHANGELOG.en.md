@@ -4,6 +4,43 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.48-omega.1 — 2026-12-05
+
+### Changed
+- The branch is updated to the main version 23.90.48: "Who's the father?", kicks, "Who knows" and baby names in the pregnancy card; pregnancy cues are their own living-details group; trust scars remind as living details; deleted means forgotten; every list goes newest first.
+
+### Fixed
+- 🍼 **Baby traits for a male omega.** The carrying parent used to be labelled "Mom" even when he was a male omega. Now the label follows their sex: a male omega is "Dad". If both parents are the same sex, a name stands next to it so two "Dads" don't get mixed up, and if the father is unknown, the carrying parent is marked "carrying". "fa: unknown", "неизвестно" or "?" is no longer taken for the father's name.
+
+## 23.90.48 — 2026-12-05
+
+### New
+- 🤰 **Pregnancy: "Who's the father?", kicks, "Who knows" and baby names.** The pregnancy card used to show only the week and the timeline; paternity, who knows and the baby's name lived only in the model's text. Now the card shows them:
+  - ✉ **"Who's the father?" envelope.** If there were several partners in the fertile window, an envelope appears after the test. A die secretly decides the father. You open the envelope whenever you like, or change the outcome with "Change fate". The model learns the answer only after you do, and nobody in the story knows until they find out for real.
+  - 🖐 **Kicks.** From week 18 you can place a palm on the belly and feel a kick. From week 28 the HUD counts the day's kicks up to ten, as doctors advise.
+  - 👥 **"Who knows".** A ribbon of everyone who already knows, with dates. Next to it are the father and the people from the HUD with a "Let them know" button: the model gets a one-time hint to let them find out.
+  - 💗 **Baby names.** The model suggests names (new nmi field). You can add your own, heart favourites ♥ and choose a name for each baby. The model writes the chosen name down and uses it.
+  - 🗓 **Week-by-week hints for the model:** first movements, full term, due date, overdue, the day of the doctor's or midwife's visit, the chosen name. While nobody in the story knows about the pregnancy, the HUD stays silent.
+  - A birth or a loss closes this pregnancy's records, so the next one starts fresh. Each block can be turned off in Deep settings, group "Pregnancy".
+- 👶 **Pregnancy cues are their own living-details group.** It has a "👶 Pregnancy cues" toggle and its own items under "Deep settings → Living details → Pregnancy". Pregnancy stage, the baby moving, practice contractions, nesting and cravings share one pause and take turns instead of coming back to back. Examples no longer use the "hand on the belly" cliché.
+- 🩹 **Trust-scar reminders are now living details**, like wound pain: no ready-made examples, one sign per reply, at the common living-details frequency. A fresh wound comes at once. The model repeating the same grievance no longer brings the reminder two replies in a row. The reminder also reaches the model in "HUD as a separate request" and "KoboldCpp cache" modes. After 🕊 Forgive, a swipe of the same reply no longer mentions the wound.
+- 🗑 **Deleted means forgotten.** Messages can be removed with the button, /cut, /del, delete mode or /delname, or a single reply variant can be deleted. HUD now erases everything that came from the deleted part: trust steps, "Did anyone notice?" rolls, holiday preparations, disputes, the phone in hand, flashbacks, ✎ marks, pets, rumours, known contacts, one-off hints. Records of other turns move with their own messages instead of sliding onto neighbours. Inserting a message in the middle (/sys at=, /sendas at=) no longer mixes up turns either.
+- 🔃 **Every list now goes newest first:** timeline, Important, secrets, Chekhov's guns, notes, gallery, search, maps, rumours, intercepts, letters, overheard and the casket sections. Notes and photos are placed by their own time ("Yesterday, 21:00", "12.10 14:05"). Long lists show the newest 25 first; older ones open with "Show earlier" at the bottom. The Staff, Storyboard and Ruler timeline views keep time running left to right.
+
+### Small things
+- The Customization window shows lists in the same order as the chat.
+- The relations graph takes a link's colour from the main word of the role. Someone else's relative ("a friend's father") is not kin, "future husband" is love, "future father-in-law" is not kin. Custom views follow the same rule.
+
+### Fixed
+- A pregnancy no longer gives itself away with cues while nobody knows: "nobody yet", "not yet", "unknown" or "-" in the "who knows" field now count as a secret too.
+- A pregnancy threat no longer stays after swiping to a reply that didn't have it, and no longer shifts to another turn when messages are deleted.
+- Swipe and regenerate: the rejected variant no longer reaches the request. Not the HUD snapshot, not the NSFW and combat decisions, memories, cards, cycle, household (the {{hudByt}} macro too), not the nursery. A new variant no longer inherits the rejected one's phone messages, calls, ↶ versions or counters.
+- The archive no longer brings back a turn deleted from the middle of the chat, or a deleted reply variant. A branch that still has the turn keeps it.
+- After a deletion above it, the last card redraws and stops showing shared memories from the deleted turn.
+- Regenerate with two character replies in a row at the end no longer cuts off the real previous reply.
+- In-laws, a fiancée or fiancé and an "old friend" in Relationships are no longer treated as strangers. Old cards show the trust of their own turn, not today's ceiling.
+- The Notes widget showed an old note instead of the latest one, and the Wallet widget and app did not put the newest transaction first.
+
 ## 23.90.47-omega.1 — 2026-12-05
 
 ### Changed

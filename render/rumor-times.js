@@ -12,9 +12,25 @@
 //    переноса. Новые записи получают время своего, нового хода.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { hudHashSeed } from '../utils.js?v=23.90.47-omega.1';
+import { hudHashSeed } from '../utils.js?v=23.90.48-omega.1';
 
+import { наСдвиг } from '../chat-shift.js?v=23.90.48-omega.1';
 const КЛЮЧ_ХРАНИЛИЩА = 'tavernosHudRumorTimes';
+// Удалили сообщения выше (chat-shift.js): номер хода записи — за своим
+// сообщением. Запись, впервые появившаяся в удалённом ходе, забывается: при
+// следующем появлении она получит время своего, уцелевшего хода.
+наСдвиг(({ новый }) => {
+  const м = (() => { try { const c = globalThis.SillyTavern?.getContext?.(); return c && (c.chatMetadata || c.chat_metadata) || null; } catch (_) { return null; } })();
+  const х = м && м[КЛЮЧ_ХРАНИЛИЩА];
+  if (!х || typeof х !== 'object') return false;
+  let изменено = false;
+  for (const [к, з] of Object.entries(х)) {
+    if (!з || typeof з !== 'object' || !Number.isInteger(з.ход)) continue;
+    const н = новый(з.ход);
+    if (н === null) { delete х[к]; изменено = true; } else if (н !== з.ход) { з.ход = н; изменено = true; }
+  }
+  return изменено;
+});
 const ПРЕДЕЛ = 600;
 
 /** Ключ записи: тот же текст, записанный чуть иначе, — та же запись. */
