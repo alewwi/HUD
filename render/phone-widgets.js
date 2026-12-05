@@ -18,24 +18,24 @@
 // Картинка у «Фото» — только наш сжатый снимок в метаданных чата, рядом с
 // обоями этого владельца (render/phone-settings.js). Ссылок на чужие сайты нет.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.52-omega.1';
-import { settings } from '../settings.js?v=23.90.52-omega.1';
-import { градусы } from '../units.js?v=23.90.52-omega.1';
-import { английский } from '../i18n.js?v=23.90.52-omega.1';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.52-omega.1';
-import { G_ICONS } from './icons.js?v=23.90.52-omega.1';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.52-omega.1';
-import { разобратьПогоду, записьЗдоровья, склеитьЗдоровье, небо, КАРТИНКА_СНИМКА } from './phone-extra.js?v=23.90.52-omega.1';
-import { музыкаТелефона } from './music.js?v=23.90.52-omega.1';
-import { avaFace, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.52-omega.1';
-import { безШапокСообщения } from './msg-parts.js?v=23.90.52-omega.1';
-import { разобратьСообщение, непрочитанные, времяВСписке, поВремениСверху } from './msg-feed.js?v=23.90.52-omega.1';
-import { операцииСначалаНовые } from './wallet-transfers.js?v=23.90.52-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.52-omega.1';
-import { ВИДЖЕТЫ, виджетыНастроек, виджетДоступен, idВиджета, названиеВиджета } from './phone-widget-list.js?v=23.90.52-omega.1';
-import { жарЧеловекаПоДанным, предвестиеЖара, срокСловами } from './omega-heat.js?v=23.90.52-omega.1';
-import { владелецИгрок } from '../phone-owner.js?v=23.90.52-omega.1';
-export * from './phone-widget-list.js?v=23.90.52-omega.1';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.90.53-omega.1';
+import { settings } from '../settings.js?v=23.90.53-omega.1';
+import { градусы } from '../units.js?v=23.90.53-omega.1';
+import { английский } from '../i18n.js?v=23.90.53-omega.1';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.53-omega.1';
+import { G_ICONS } from './icons.js?v=23.90.53-omega.1';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.53-omega.1';
+import { разобратьПогоду, записьЗдоровья, склеитьЗдоровье, небо, КАРТИНКА_СНИМКА } from './phone-extra.js?v=23.90.53-omega.1';
+import { музыкаТелефона } from './music.js?v=23.90.53-omega.1';
+import { avaFace, collectCounterparts, parseMsgParties, контактСНастоящимИменем, имяДляФото } from './phone-common.js?v=23.90.53-omega.1';
+import { безШапокСообщения } from './msg-parts.js?v=23.90.53-omega.1';
+import { разобратьСообщение, непрочитанные, времяВСписке, поВремениСверху } from './msg-feed.js?v=23.90.53-omega.1';
+import { операцииСначалаНовые } from './wallet-transfers.js?v=23.90.53-omega.1';
+import { namesLikelySame } from '../names.js?v=23.90.53-omega.1';
+import { ВИДЖЕТЫ, виджетыНастроек, виджетДоступен, idВиджета, названиеВиджета } from './phone-widget-list.js?v=23.90.53-omega.1';
+import { жарЧеловекаПоДанным, предвестиеЖара, срокСловами } from './omega-heat.js?v=23.90.53-omega.1';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.53-omega.1';
+export * from './phone-widget-list.js?v=23.90.53-omega.1';
 
 
 // --- Мелочь ------------------------------------------------------------------
@@ -207,11 +207,14 @@ export function последниеПереписки(chatsMap, владелец�
       имя = !c.participants && те.length === 1 ? те[0] : (parties.sender || '');
     }
     const какВТелефоне = (x) => (контактСНастоящимИменем(контакты, x) || { сохранён: x }).сохранён;
-    if (имя && !c.participants) имя = какВТелефоне(имя);
+    // «Любимая» с «Кто это» — аватар по настоящему имени, буква — по записанному.
+    const личность = имя && !c.participants ? контактСНастоящимИменем(контакты, имя) : null;
+    if (личность) имя = личность.сохранён;
+    const фото = личность ? имяДляФото(имя, личность) : '';
     const свой = parties.sender && namesLikelySame(parties.sender, владелец);
     const кто = c.participants && parties.sender && !свой ? какВТелефоне(parties.sender) : '';
     out.push({
-      имя: имя || 'Сообщение', кто, свой: !!свой,
+      имя: имя || 'Сообщение', фото, кто, свой: !!свой,
       текст: БЕЗ_ВЛОЖЕНИЙ(разобратьСообщение(s).текст),
       время: времяВСписке(msgs, i, sceneDate),
       новых: непрочитанные(msgs, владелец).length,
@@ -224,7 +227,7 @@ function виджетСообщения(s, о) {
   const чаты = последниеПереписки(о.chatsMap, о.владелец, о.sceneDate, о.uid, о.phone && о.phone.contacts, 3);
   if (!чаты.length) return оболочка('message', s, заглушка(G_ICONS.chat, 'Сообщения', 'Переписок нет'), { пустой: true, приложение: 'messages' });
   const строка = (ч, главный) => `<div class="hud-pw-msg${главный ? ' is-main' : ' pw-wo'}${ч.новых ? ' is-new' : ''}" data-pw-chat="${ч.цель}">`
-    + avaFace(ч.имя, 'hud-pw-ava', `linear-gradient(150deg, ${цветПо(ч.имя)}, rgba(0,0,0,.5))`)
+    + avaFace(ч.фото || ч.имя, 'hud-pw-ava', `linear-gradient(150deg, ${цветПо(ч.имя)}, rgba(0,0,0,.5))`, '', ч.имя)
     + `<span class="hud-pw-msg-b"><span class="hud-pw-msg-h"><b>${defeatWI(escapeHtml(ч.имя))}</b><em>${escapeHtml(ч.время)}</em></span>`
     + `<small>${ч.свой ? '<i>Вы: </i>' : ч.кто ? `<i>${defeatWI(escapeHtml(ч.кто))}: </i>` : ''}${escapeHtml(ч.текст || 'Сообщение')}</small></span>`
     + (ч.новых ? `<i class="hud-pw-badge">${ч.новых > 9 ? '9+' : ч.новых}</i>` : '') + `</div>`;

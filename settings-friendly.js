@@ -17,11 +17,11 @@
 // — Омегаверс и виды: картинки блоков и выбор кнопками вместо списков.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.52-omega.1';
-import { escapeHtml } from './utils.js?v=23.90.52-omega.1';
-import { т, английский } from './i18n.js?v=23.90.52-omega.1';
-import { коротко } from './token-budget.js?v=23.90.52-omega.1';
-import { разобратьЦвет, яркость } from './contrast.js?v=23.90.52-omega.1';
+import { settings } from './settings.js?v=23.90.53-omega.1';
+import { escapeHtml } from './utils.js?v=23.90.53-omega.1';
+import { т, английский } from './i18n.js?v=23.90.53-omega.1';
+import { коротко } from './token-budget.js?v=23.90.53-omega.1';
+import { разобратьЦвет, яркость } from './contrast.js?v=23.90.53-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const тэ = (s) => э(т(s));
@@ -182,7 +182,8 @@ export const ЖАЛОБЫ = [
   ['cost', '💸 Дорого или долго', [
     { b: '📝 Короткая инструкция', p: 'Те же правила HUD, сказанные короче. Около 750 токенов меньше за ход.', id: 'hud-prompt-short', знач: true },
     { b: '🗞️ Мир раз в сюжетный день', p: 'Новости и слухи пишутся только в первом HUD нового дня.', id: 'hud-world-daily', знач: true },
-    { b: '📱 Выключить телефон', p: 'Самый дорогой блок. Если вы им не пользуетесь.', id: 'hud-enable-phone', знач: false, act: 'Выключить' }]],
+    { b: '📱 Выключить телефон', p: 'Самый дорогой блок. Если вы им не пользуетесь.', id: 'hud-enable-phone', знач: false, act: 'Выключить' },
+    { b: '🔁 HUD не в каждом ответе', p: 'Например, в каждом 3-м: ответы между ними приходят без HUD, токенов и запросов меньше.', куда: 'hud-every' }]],
   ['long', '📏 HUD слишком длинный', [
     { b: '📦 Уровень «Лёгкий»', p: 'Только главное: персонажи, тело, память, бой.', уровень: 'light', act: 'Поставить' },
     { b: '🚶 Кто вне сцены — коротко', p: 'Тех, кого нет рядом, HUD пишет короче.', id: 'hud-away-short', знач: true },
@@ -194,7 +195,8 @@ export const ЖАЛОБЫ = [
   ['missing', '🙈 HUD не появляется', [
     { b: '↺ Возвращать HUD из потока', p: 'Если Таверна обрезала HUD, он вернётся сам, бесплатно.', id: 'hud-stream-rescue', знач: true },
     { b: '🔁 Повторить с удвоенным лимитом', p: 'Если ответ оборвался раньше HUD. Это ещё один запрос.', id: 'hud-retry-double', знач: true },
-    { b: '🔌 Когда пишется HUD', p: 'Проверьте: вместе с ответом, после него или по кнопке.', куда: 'hud-appear' }]],
+    { b: '🔌 Когда пишется HUD', p: 'Проверьте: вместе с ответом, после него или по кнопке.', куда: 'hud-appear' },
+    { b: '🔁 Как часто', p: 'Если выбран каждый 2-й ответ или реже, ответы между ними приходят без HUD — так и задумано.', куда: 'hud-every' }]],
   ['nophone', '📵 Не нужен телефон', [
     { b: '📱 Выключить телефон', p: 'Вкладка пропадёт, ИИ перестанет его писать.', id: 'hud-enable-phone', знач: false, act: 'Выключить' }]],
   ['slow', '🐢 Таверна тормозит', [
@@ -223,13 +225,13 @@ export const ПОВОДЫ = [
   { слова: ['подключ', 'профил', 'думалк', 'другая модел', 'другую модел', 'модель для hud', 'модель hud', 'connection', 'profile', 'other model', 'different model'], про: 'про модель, которая пишет HUD',
     ids: ['hud-qs-profile', 'hud-appear', 'hud-regen-profile', 'hud-regen-reasoning'] },
   { слова: ['дорог', 'деньг', 'цена', 'цену', 'токен', 'эконом', 'дешев', 'expens', 'cost', 'token', 'cheap'], про: 'про цену',
-    ids: ['hud-prompt-short', 'hud-world-daily', 'hud-one-line', 'hud-no-change', 'hud-memory-delta', 'hud-keep-count', 'hud-away-short', 'hud-prompt-cache'] },
+    ids: ['hud-prompt-short', 'hud-world-daily', 'hud-one-line', 'hud-no-change', 'hud-memory-delta', 'hud-keep-count', 'hud-away-short', 'hud-prompt-cache', 'hud-every'] },
   { слова: ['долго отвеча', 'медленно отвеча', 'долго дума', 'slow repl', 'slow answer'], про: 'про скорость ответа',
     ids: ['hud-prompt-short', 'hud-one-line', 'hud-regen-reasoning', 'hud-regen-timeout'] },
   { слова: ['забыва', 'помнит', 'не помн', 'путает', 'путаетс', 'forget', 'forgot', 'remember'], про: 'про память ИИ',
     ids: ['hud-snapshot', 'hud-summary-cut', 'hud-keep-count', 'hud-enable-memory', 'hud-memory-delta', 'hud-carry-over'] },
   { слова: ['пропал', 'не появ', 'исчез', 'обрез', 'пуст', 'нет hud', 'не приш', 'оборвал', 'неполн', 'missing', 'empty', 'cut off', 'no hud'], про: 'про проверку ответа',
-    ids: ['hud-stream-rescue', 'hud-retry-double', 'hud-complete-check', 'hud-appear', 'hud-max-tokens'] },
+    ids: ['hud-stream-rescue', 'hud-retry-double', 'hud-complete-check', 'hud-appear', 'hud-every', 'hud-max-tokens'] },
   { слова: ['тормоз', 'лаг', 'виснет', 'зависа', 'медлен', 'долго откры', 'подвиса', 'lag', 'freez', 'slow'], про: 'про скорость Таверны',
     ids: ['hud-lazy-tabs', 'hud-lighten-old', 'hud-performance-mode', 'hud-card-limit', 'hud-cards-full', 'hud-lite-mode', 'hud-fix-st-css', 'hud-offload-run'] },
   { слова: ['длинн', 'слишком много', 'огромн', 'too long', 'too big'], про: 'про размер HUD',
@@ -455,7 +457,10 @@ function обновитьСчётчик(сразу = false) {
 
 // «Что-то не так?»
 const применён = (с) => (с.уровень ? связь?.уровень?.() === с.уровень : с.id ? (() => { const п = поле(с.id); return п && String(значениеПоля(п)) === String(с.знач); })() : false);
-const доступен = (с) => (с.id ? !!поле(с.id) && !поле(с.id).closest('[hidden]') : с.куда ? !!(поле(с.куда) || document.getElementById(с.куда)) : true);
+// «Показать» — только то, что сейчас видно: строку «Как часто» в режиме «по
+// кнопке» прячет инлайн-стиль display:none.
+const скрытоСтилем = (у) => !!у?.closest?.('[style*="display:none"], [style*="display: none"]');
+const доступен = (с) => (с.id ? !!поле(с.id) && !поле(с.id).closest('[hidden]') : с.куда ? (() => { const у = поле(с.куда) || document.getElementById(с.куда); return !!у && !скрытоСтилем(у); })() : true);
 function нарисоватьСоветы(ключ) {
   const список = корень.querySelector('.hud-fix-list');
   const ж = ЖАЛОБЫ.find(([к]) => к === ключ);

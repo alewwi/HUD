@@ -47,7 +47,7 @@ const ТЕЛЕФОН = {
   hd: 'holder',
 };
 const ПОЛЯ_ТЕЛЕФОНА = {
-  contacts: { n: 'name', nte: 'note', nt: 'note', rn: 'realName' },
+  contacts: { n: 'name', nte: 'note', nt: 'note', rn: 'realName', wh: 'whoIs' },
   gallery: { ti: 'title', tm: 'time', dsc: 'desc', mt: 'meta', ds: 'desc' },
   notes: { ti: 'title', tm: 'time', tx: 'text', ftr: 'footer', ft: 'footer' },
   maps: { pl: 'place', nte: 'note', nt: 'note' },

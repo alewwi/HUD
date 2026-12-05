@@ -7,12 +7,12 @@
 // Правила видимости UI намеренно не трогаются: пустые NSFW-значения
 // остаются скрываемыми.
 
-import { settings } from './settings.js?v=23.90.52-omega.1';
-import { mapKey } from './utils.js?v=23.90.52-omega.1';
-import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.52-omega.1';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.52-omega.1';
-import { сценаПоРусски } from './scene-ru.js?v=23.90.52-omega.1';
-import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.52-omega.1';
+import { settings } from './settings.js?v=23.90.53-omega.1';
+import { mapKey } from './utils.js?v=23.90.53-omega.1';
+import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.53-omega.1';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.53-omega.1';
+import { сценаПоРусски } from './scene-ru.js?v=23.90.53-omega.1';
+import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.53-omega.1';
 
 // Fixed schema defaults. This repairs omitted non-NSFW keys after generation.
 // UI visibility rules are intentionally left intact: empty NSFW values remain hideable.
@@ -451,7 +451,9 @@ export function normalizeJSONData(parsed) {
     owner: toStr(rawPhone.owner),
     // Чужая рука (phone-hand.js): «Вера; o» — телефон у неё и открыт; пусто — у владельца.
     holder: toStr(rawPhone.holder),
-    contacts: phoneSection(rawPhone.contacts, ['name', 'note', 'realName']),
+    // realName — под ложным именем («Автосервис»), whoIs — кто под ласковым или
+    // родственным («Любимая», «Папа»): разные вещи, рисуются по-разному.
+    contacts: phoneSection(rawPhone.contacts, ['name', 'note', 'realName', 'whoIs']),
     gallery:  phoneSection(rawPhone.gallery,  ['title', 'time', 'desc', 'meta']),
     notes:    phoneSection(rawPhone.notes,    ['title', 'time', 'text', 'footer']),
     maps:     phoneSection(rawPhone.maps,     ['place', 'note']),

@@ -4,11 +4,11 @@
 // сообщения и сбор собеседников по строкам переписки. Лежит отдельно,
 // чтобы ни один из двух модулей не пришлось объявлять главным.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.52-omega.1';
-import { разобратьАдресСообщения, escapeHtml, defeatWI, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.52-omega.1';
-import { overrideAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.52-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.52-omega.1';
-import { G_ICONS } from './icons.js?v=23.90.52-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.53-omega.1';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.53-omega.1';
+import { overrideAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.53-omega.1';
+import { namesLikelySame, ктоЗаЗаписью, настоящееИмяКонтакта } from '../names.js?v=23.90.53-omega.1';
+import { G_ICONS } from './icons.js?v=23.90.53-omega.1';
 
 // Обращения без адресата: такие имена в собеседники не годятся.
 const GENERIC_PARTY = /^(все|всем|all|everyone|группа|group|чат|chat|вы|you|user|я|me)$/i;
@@ -37,9 +37,12 @@ export function msgTimeOf(raw) {
   const tail = s.match(/(?:\b(?:Вчера|Сегодня|Завтра)[,\s]*)?\b(\d{1,2}:\d{2})\s*(?:✓+|read|unread|доставлен[а-я]*|прочитан[а-я]*|отправлен[а-я]*|draft|черновик)?\s*$/i);
   return tail ? tail[1] : '';
 }
-export function avaFace(name, cls, fallbackBg, inner) {
+// label — имя на экране, если фото ищем по другому (ласковая запись «Любимая»:
+// фото её настоящего имени, буква «Л»).
+export function avaFace(name, cls, fallbackBg, inner, label = '') {
   const url = адресДляCss(overrideAvatarUrl(name));
-  const letter = String(name || '').trim() ? инициалыИмени(name, 1) : '?';
+  const наЭкране = String(label || '').trim() || String(name || '').trim();
+  const letter = наЭкране ? инициалыИмени(наЭкране, 1) : '?';
   const bg = fallbackBg && fallbackBg !== 'transparent' ? fallbackBg : 'none';
   return `<span class="${cls}${url ? ' has-img' : ''}" data-ava-auto="1" data-ava-name="${escapeHtml(String(name || ''))}` +
     `" data-ava-bg="${escapeHtml(bg)}" style="background-image:${url ? `url('${url}')` : bg}"` +
@@ -48,7 +51,9 @@ export function avaFace(name, cls, fallbackBg, inner) {
 // Контакт, записанный не своим именем: { сохранён, настоящее } или null.
 // Ищем и по записи в телефоне, и по настоящему имени: чат или звонок модель
 // может назвать любым из них, а на экране телефона всегда то, как сохранено.
-const настоящееИмяЗаписи = (c) => { const v = String((c && c.realName) || '').trim(); return /^(?:empty|none|нет|пусто|unknown|n\/a|неизвест\S*|—|-)?$/i.test(v) ? '' : v; };
+// Настоящее имя — из whoIs («Любимая» → жена) или realName («Автосервис» →
+// любовница): names.js → ктоЗаЗаписью решает, ложное это имя или ласковое.
+const настоящееИмяЗаписи = (c) => настоящееИмяКонтакта(c);
 // Строже обычного сравнения имён: namesLikelySame считает «Эрик Вайс» и «Эрик
 // Смит» одним человеком, и чужой чат подписался бы ложным именем. Полное имя —
 // только целиком, одно слово — только если оно есть в настоящем имени.
@@ -67,13 +72,33 @@ export function контактСНастоящимИменем(контакты,
   const запись = точно || список.find(c => этоОнПоИмени(настоящееИмяЗаписи(c), имя));
   const настоящее = настоящееИмяЗаписи(запись);
   if (!настоящее || namesLikelySame(настоящее, запись.name)) return null;
-  // Записан по фамилии или по имени («Смирнова» у «Веры Смирновой») — это не
+  // Записан по фамилии или по имени («Озерова» у «Веры Озеровой») — это не
   // ложное имя: тот же человек, просто так он сохранён. Маску «ложное имя»
   // рисуем, только когда записанного нет в настоящем имени.
+  // ярлык — записан ласково или по родству («Любимая», «Папа»): имя
+  // подчёркнуто чёрточками, кто это — в пузыре по нажатию.
   const сохр = словаИмени(запись.name), наст = словаИмени(настоящее);
-  const ложное = !(сохр.length && сохр.every(w => наст.includes(w)));
-  return { сохранён: String(запись.name).trim(), настоящее, ложное };
+  const поЧастиИмени = сохр.length > 0 && сохр.every(w => наст.includes(w));
+  const кто = ктоЗаЗаписью(запись);
+  const ложное = кто.ложное && !поЧастиИмени;
+  return { сохранён: String(запись.name).trim(), настоящее, ложное, ярлык: !ложное && !поЧастиИмени };
 }
+
+// Записан ласково («Любимая», «Папа»): имя подчёркнуто чёрточками, нажатие
+// открывает пузырь с настоящим именем. пузырь = false — там, где нажатие
+// занято (строка чата открывает чат): остаются одни чёрточки, имя — в title.
+export function имяСЯрлыкомHTML(личность, { пузырь = true } = {}) {
+  const сохр = defeatWI(escapeHtml(личность.сохранён));
+  const наДеле = defeatWI(escapeHtml(личность.настоящее));
+  if (!пузырь) return `<span class="hud-nick-name" title="${escapeHtml(личность.настоящее)}" data-i18n-skip>${сохр}</span>`;
+  return `<details class="hud-nick" data-reveal="1"><summary class="hud-nick-name" data-i18n-skip>${сохр}</summary>`
+    + `<span class="hud-nick-pop" role="note"><span class="hud-nick-ico" aria-hidden="true">${G_ICONS.person}</span><span class="hud-nick-real" data-i18n-skip>${наДеле}</span></span></details>`;
+}
+// Имя контакта на экране: ласковое — с чёрточками, остальное — как есть.
+export const имяКонтактаHTML = (имя, личность, опц) => личность && личность.ярлык ? имяСЯрлыкомHTML(личность, опц) : defeatWI(escapeHtml(имя));
+// По какому имени искать фото: у ласковой записи — по настоящему («Любимая» → её
+// карточка), у ложной — по записи, иначе лицо выдаст, кто это.
+export const имяДляФото = (имя, личность) => (личность && личность.ярлык ? личность.настоящее : имя);
 
 // Отметка рядом с именем там, где нажатие занято (строка чата открывает чат).
 export const меткаЛожногоИмени = () => `<span class="hud-fake-mark" title="Записан под ложным именем">${G_ICONS.mask}</span>`;

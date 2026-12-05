@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.53-omega.1 — 2026-12-05
+
+### Changed
+- The branch is updated to main version 23.90.53: phone contacts get "Who it is" — an affectionate label ("My love", "Dad") has a dashed underline and a tap shows the real name; the private chat and shared group chats are the same on the character's phone and yours; your own home-screen wallpaper is no longer buried under the glass; replies without a HUD get the turn notes again; the closed scene no longer switches on from stray words.
+
 ## 23.90.52-omega.1 — 2026-12-05
 
 ### Changed
@@ -31,6 +36,20 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 
 ### Fixed
 - 🍼 **Baby traits for a male omega.** The carrying parent used to be labelled "Mom" even when he was a male omega. Now the label follows their sex: a male omega is "Dad". If both parents are the same sex, a name stands next to it so two "Dads" don't get mixed up, and if the father is unknown, the carrying parent is marked "carrying". "fa: unknown", "неизвестно" or "?" is no longer taken for the father's name.
+
+## 23.90.53 — 2026-12-05
+
+### Added
+- 📇 **"Who it is" for phone contacts.** Before, the model often put a pet or family name on the phone ("My love", "Dad", "Bro") into the "real name" field, and the contact showed a mask, as if the person were saved under a false name. Now these are two different fields. "Who it is" says who really stands behind an affectionate label. "Real name" is only for labels that hide a person, like "Car service" for a secret lover. A label with "Who it is" gets a dashed underline: the dashes run on hover, and a tap opens a bubble with the real name — in contacts, in the chat header and in the call log. The photo comes from the real name, so "My love" shows the person's face too. You can fill in or clear the field in ✎, right under "Name". It works in both phones, the character's and yours. In old chats a "real name" made only of pet words ("Bunny", "Kitten") also counts as a label, not a mask.
+- 📱 **One conversation across two phones.** If the character and you each have a phone, the private chat between you is now the same on both: what is written in one shows in the other. Pet names from the other phone no longer turn your chat into a "group" of two nicknames. Group chats with both the character and you match too: messages are merged by the real sender and the text, and a group that exists in only one phone appears in the other. If you open ✎ on a message that came from the other phone, the HUD tells you to edit it there.
+
+### Improved
+- 🖼 **Your own home-screen wallpaper on the phone.** Your own photo on the home screen is no longer buried under the case's dark glass: it shows the way the lock screen does. Small labels, the time and the date get a shadow and stay readable on light wallpapers.
+- 🩺 **"Something wrong?" knows about "How often".** If the HUD doesn't come in every reply, there is a hint that this is intended and a button to the setting. "A HUD not in every reply" joined the ways to save tokens.
+
+### Fixed
+- 🔁 **Replies without a HUD get the turn notes again.** In the "every Nth reply" mode the replies between HUDs left the character without living details, dice and locks. Now the turn notes reach those replies too.
+- 🔞 **The closed scene and intimacy no longer switch on from stray words.** Before, they were switched on by jokes in viewers' comments, gossip about someone else's body in the hero's thoughts, and a "trachea" or a crayfish on a plate. Not any more. A scene the player writes in the first person is now recognised.
 
 ## 23.90.52 — 2026-12-05
 
@@ -109,22 +128,12 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 - In-laws, a fiancée or fiancé and an "old friend" in Relationships are no longer treated as strangers. Old cards show the trust of their own turn, not today's ceiling.
 - The Notes widget showed an old note instead of the latest one, and the Wallet widget and app did not put the newest transaction first.
 
-## 23.90.47-omega.1 — 2026-12-05
-
-### Changed
-- The branch is updated to the main version 23.90.47: a trust number set in ✎ no longer turns into −6, relatives from "Relationships" no longer start at "Cold", and the "Full" level no longer turns on "🧊 Cold start".
-
 ## 23.90.47 — 2026-12-04
 
 ### Fixed
 - 🤝 **A trust number set in ✎ no longer turns into −6.** The HUD used to take your edit for the model's words: the trust pace let it grow only +4 per turn, and "Cold start" held new people at −10, so whatever you entered became −6. Now the number you enter in the trust edit window is your choice: the pace, "Cold start" and "Harsh" no longer cut it, and a closed stage opens up to it. The model sees your number on the next turn, and trust grows from there. The ✎ window now shows the numbers as they are on screen, not the model's hidden ones.
 - 👪 **Relatives no longer start at "Cold".** If "Relationships" names someone as a daughter, son, husband, ex-wife, childhood friend or best friend (also as a group: "daughters"), the HUD does not take them for a stranger, even when the model forgot to mark the old acquaintance with ★. Someone else's relatives ("Gleb's sister") and real strangers still start cautiously.
 - 📦 **The "Full" level no longer turns on "🧊 Cold start".** It is a matter of taste, like the story mood: you turn it on separately in the trust settings. If "Full" turned it on for you, it switches off once by itself after the update; if you turned it on by hand, it stays.
-
-## 23.90.46-omega.1 — 2026-12-04
-
-### Changed
-- The branch is updated to the main version 23.90.46: a trust scar can be forgiven 🕊, the relations graph comes in seven colours, every family in the tree has its own colour, each phone in a group chat can have its own look and the Gallery takes your own photo; trust stages no longer cut old acquaintances.
 
 ## 23.90.46 — 2026-12-04
 
@@ -149,11 +158,6 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 - A dead "More N of M" button no longer stays under a list that shrank below four rows.
 - Gradient letters (fight headers, the intimacy round, the diary, the side panel) no longer turn muddy under the SillyTavern theme's text shadow.
 
-## 23.90.45-omega.1 — 2026-12-04
-
-### Changed
-- The branch is updated to the main version 23.90.45: the conception chance can be tuned ("Rarer / As in life / More often" and a percent adjustment), and ✎ sets a chance of your own for one intimacy; the round time wraps on a narrow phone, and after a break the first round starts at the intimacy time (see below). The setting and your own chance work for omegas too, heat included.
-
 ## 23.90.45 — 2026-12-04
 
 ### New
@@ -166,11 +170,6 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 - 🔁 **The start of the first round.** After a long break before the scene (the last turn was the day before), or when the scene began in the chat's very first reply, the first round started at the reply time, even though the model wrote when the intimacy began. Now the start comes from the intimacy entry if it is no more than three hours before the reply.
 - In the English interface, multipliers in "why" use a dot (×0.5), and reasons such as infertility or breastfeeding are translated.
 
-## 23.90.44-omega.1 — 2026-12-04
-
-### Changed
-- The branch is updated to the main version 23.90.44: a round of intimacy shows its length, and a tap opens every round of the scene; one scene across midnight gets one conception roll, an old act from the past no longer rolls dice, and a note about the partner no longer credits the act to someone else (see below). This works for omegas in heat too.
-
 ## 23.90.44 — 2026-12-04
 
 ### New
@@ -180,15 +179,6 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 - 🎲 **One scene across midnight — one dice roll.** Around midnight the model sometimes gives an act today's date with last night's time: at 00:05 it writes "15.06, 23:40". The HUD took that for a new act a day later — a second roll on a different cycle day. Now such an entry joins the same act.
 - 🕰 **Old intimacy from the past no longer rolls the dice now.** An undated entry like "more than six years ago, before the wedding" counted as fresh, and the conception chance used today's cycle day. Now the HUD reads how long ago it was in words — "3 days ago", "two weeks ago", "last year", "год назад" — and old intimacy rolls no dice.
 - 👥 **A note about the partner no longer credits the act to someone else.** "Partner: Ada Grey, the maid and Vera's mother" also counted for Vera, because of "Vera's mother". Now the HUD takes only the partners' own names: "his wife Vera", "её муж Павел", "Gleb von Grey" and a name in brackets are recognised, "Vera's mother" is not.
-
-## 23.90.43-omega.1 — 2026-12-04
-
-### Changed
-- The branch is updated to the main version 23.90.43: clearer settings — a short line and "More" under each option, cost as dots, block tiles with pictures, "🩺 Something wrong?", a glossary and "Easy reading"; HUD windows are no longer see-through with "No Blur Effect" (see below).
-- 🐺 The omegaverse settings work like the rest: with omegaverse on, three pictures sit under it — an alpha with the sign and scent, an omega with a blocker and nest, heat and rut by day. "Omegas in society" and "Who can carry" are picked with buttons, and a line underneath says what the choice means.
-
-### Fixed
-- The "hours / days / weeks" list in "🔥 Heat and rut: every" shows its arrow again, and the word is no longer cut off.
 
 ## 23.90.43 — 2026-12-04
 
@@ -213,43 +203,6 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 - ☀️ On a light SillyTavern theme the settings panel is no longer grey and muddy: dark text, light fields, readable hints and headers.
 - On light HUD themes the fields in the "Remember forever" window are no longer muddy grey.
 
-## 23.90.42-omega.1 — 2026-12-04
-
-### Changed
-- The branch is updated to the main version 23.90.42: a stimulant or aphrodisiac no longer puts the character to sleep (no tiredness or sleep while it works, a crash after), the diary is no longer written for your persona, and a custom SillyTavern theme no longer stretches HUD text to full width.
-
-## 23.90.40-omega.2 — 2026-12-04
-
-### Added
-- 🐺 **Omegaverse in living details.** The model gets three new cues, with no ready-made phrases: how a person reacts is up to their character.
-  - **Someone else's scent.** A person still carries the scent of whoever they were recently intimate with, and others can smell it. A fresh scent is stronger than yesterday's, and a shower washes it off.
-  - **True mate.** At the first meeting, they recognise each other by scent; after that, while the mate is near, they feel the pull.
-  - **Apart.** A bonded pair lives apart: the longer the separation, the stronger it shows. A flashback scene with an old date does not break the count.
-  - Each cue can be turned off in the living details settings: "someone else's scent", "true mate", "apart from the mate".
-- 💍 **True mate on the card.** "Secondary sex" has a new "True mate" row with its own icon, two linked rings.
-- 📌 **Pin "Secondary sex".** The pin holds only the sex itself and the scent. Scent strength, heat, the mark and the rest still change with the story. If the field has neither sex nor scent, the HUD tells you there is nothing to pin.
-- 📱 **"Heat and rut" widget on the phone home screen.** It shows which day of heat it is or how soon it comes, the week ahead (heat days filled, today framed), and in the large size, when the next one is and how often. A glow smoulders at the bottom, and on hover or tap sparks fly up from it: more of them right before and during heat. Without a scene date, the widget says so instead of staying blank. Add it where the other widgets are: phone settings → "Home screen".
-- ✏️ **Your own heat and rut dates.** The heat block has a new "Your own dates" fold with a pencil: when the last one began or how soon the next one comes, how long it lasts and how often it repeats. One number is enough, and the HUD works out the rest. "Dates — back to the HUD" returns to the usual count. The model learns the new dates with its next reply.
-- 🌡️ **The heat calendar follows the scene.**
-  - Stress from "Body state" holds heat and rut back.
-  - Heat or rut of someone else in the scene brings them earlier, and a true mate nearby does so most of all.
-  - Under the calendar, the HUD says why the date moved: "stress is holding the heat back — later by ≈ 2 d" or "rut nearby — Gleb: the heat will come earlier by ≈ 1 d".
-  - A bonded pair with the mate not in the scene: an ongoing heat is harder, and the card shows it: "… is not near — the heat is harder".
-
-### Changed
-- In ✎ mode, every "Secondary sex" field now has a hint underneath saying what it means and how to fill it in. "Heat or rut" has buttons: "Soon", "Heat is on" (or "Rut is on" for an alpha), "In 3 days", "Heat is over", "No". No need to guess which word the HUD understands.
-
-### Fixed
-- The libido strip in the heat block disappeared when periods were turned off in the settings.
-- If a card puts an all-caps tag before the name, the bond mark now finds the person by their real name.
-- A heat that lasts longer than usual no longer cuts off in the widget at the usual length.
-- A player without a secondary sex no longer gets in the way of the model's heat hints for everyone else.
-- While heat has not come yet, the shift reads "will come earlier" rather than "came earlier".
-
-## 23.90.40-omega.1 — 2026-12-04
-
-### Changed
-- The branch is updated to the main version 23.90.40: phone contacts now include people from the card and the lorebooks, not only from the latest messages (see below).
 ## 23.90.42 — 2026-12-04
 
 ### Fixed
@@ -272,11 +225,6 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 ### Changed
 - 📇 **Phone contacts are no longer only the people from the latest messages.** The model saved only people from recent replies, so friends, crew, neighbours and coworkers from the card and the lorebook never reached the phone. The instruction now says the phone holds everyone the owner would realistically have a number for — from the card, the persona, lorebooks, relations and the whole story — and old contacts are kept.
 - The HUD finds people in the chat's, the card's and the global lorebooks (an entry with a name and signs of a person: age, looks, a profile; places, events, teams and memory chapters do not count) and names the ones not in the contacts yet to the model, which decides whom to save. Each name is offered on at most two turns (swipes of the same reply do not count), up to 12 at a time. Someone who was already in the contacts is not offered again, even after the contact is deleted with ✎. Works whether the HUD comes with the reply or in a separate request; off together with the phone or the Contacts app.
-
-## 23.90.39-omega.1 — 2026-12-04
-
-### Changed
-- The branch is updated to the main version 23.90.39: everything released in 23.90.37, 23.90.38 and 23.90.39 is here too (see below). Most importantly, a field can be pinned 📌 so the model no longer rewrites it; HUD regeneration no longer wipes "World" and "Meanwhile"; the conception chance takes into account how intimacy ended, together with heat too; "Day" in "Daily life" is redrawn for phones.
 
 ## 23.90.39 — 2026-12-04
 
@@ -328,11 +276,6 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - the four latest entries are shown, the rest are behind the "Earlier" button. In the "Dial" view icons and entries can be tapped too;
   - on a very narrow card the "last 24 hours" label is gone: it wrapped onto two lines.
 
-## 23.90.36-omega.1 — 2026-12-03
-
-### Changed
-- The branch is updated to the main version 23.90.36: everything fixed there is here too (see 23.90.36 below). Most importantly, a deleted, swiped away or edited message no longer leaves data behind: conception, hints to the model, memory age, the Chronicle, trust stages, weight and scars roll back with it, just like heat and rut.
-
 ## 23.90.36 — 2026-12-03
 
 ### Changed
@@ -350,27 +293,6 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   Not rolled back yet: a pregnancy threat from a deleted reply while the pregnancy goes on; turns deleted from the middle of the chat in the "Chronicle" (on purpose, so chat cleaning keeps working); a birth, if an edit removes the whole pregnancy from a turn.
 - 📡 Two different private chats in "Intercepts" could merge into one "group" of three. The model gave both the same channel name (for example "Work channel"), and the HUD rebuilds a chat from past turns by phone owner and chat name, so messages from two different people ended up in one feed. Now the model names a private chat after the other person, gives a channel name only to a real group with its participants, and never reuses it for someone else. Chats already merged in old turns stay as they were.
 - The companion species example said "raven familiar" even in grounded fantasy and worlds without magic. Now the example for every world is a cat, a hunting falcon, a combat drone.
-
-## 23.90.35-omega.1 — 2026-12-03
-
-Test branch `omegaverse`: the main version does not have this yet. How to install the branch and how to go back — see the README, section "Test branch: omegaverse".
-
-### Added
-- 🐺 "Omegaverse" (HUD settings → 👤 Characters, off by default). Every character gets a secondary sex: alpha, beta, omega or "not presented yet". The card shows a letter and a name, with a wavy scent trail across the card. The stronger the scent, the longer and thicker the trail; under a blocker it turns grey and dashed. Below are the scent notes, and the bond after a bite, the blocker, the nest and the alpha voice sit as icons; a tap opens the details.
-- 🔥 Heat for omegas and rut for alphas. The HUD keeps their calendar by itself: when the last one was, when to expect the next, which day it is now and how strong. Characters without periods (male omegas, alphas, omegas in classic omegaverse) get their own "Heat" or "Rut" block in place of the cycle — a smouldering fuse: knots on the rope are the weeks of waiting, little flames are the heat days. Tap a flame to see its date, day number and strength. An omega with periods sees the heat right on the cycle.
-- Settings next to the checkbox:
-  - "🏛️ Omegas in society": the card decides, equal, protected and looked after, or with fewer rights;
-  - "🤰 Who can carry": "women + omegas" or "classic omegaverse";
-  - "🔥 Heat and rut: every …": empty — as the card or lorebook says, and if they say nothing, every 2 months; a number — exactly that.
-- 🧬 "Your own secondary sexes". Add your own kind, for example gamma or enigma: a letter, a name, the word the model writes for it, a colour and which one it takes after in body (alpha, beta or omega). The HUD recognises it in the reply and draws its own plate.
-- In ✎ mode everything omegaverse can be edited and deleted: secondary sex, scent, scent strength, bond, nest and the rest. Tapping the heat block opens the secondary sex editor.
-
-### Fixed
-- When a reply where heat or rut began is deleted, swiped or edited, the calendar rolls back with it, and the previous turn's card is redrawn without what was removed.
-
-### Known limitations
-- This is a test version and may have rough edges. If something looks or counts wrong, please let us know.
-- If you go back to the `main` branch, messages written with omegaverse show the secondary sex as a plain line with the `Ov` code — the main version does not know this field.
 
 ## 23.90.35 — 2026-12-03
 

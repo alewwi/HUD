@@ -11,27 +11,28 @@
 //
 // Грузится при первом касании поля или кнопки (index.js, загрузитьПереписку).
 
-import { settings } from './settings.js?v=23.90.52-omega.1';
-import { полеВкл } from './deep-fields.js?v=23.90.52-omega.1';
-import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.52-omega.1';
-import { escapeHtml, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.52-omega.1';
-import { G_ICONS } from './render/icons.js?v=23.90.52-omega.1';
-import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.52-omega.1';
-import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.90.52-omega.1';
-import { разобратьСообщение } from './render/msg-feed.js?v=23.90.52-omega.1';
-import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.52-omega.1';
-import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.52-omega.1';
-import { английский, языкЗначенийМодели } from './i18n.js?v=23.90.52-omega.1';
-import { фотоПоИмени } from './avatars.js?v=23.90.52-omega.1';
+import { settings } from './settings.js?v=23.90.53-omega.1';
+import { полеВкл } from './deep-fields.js?v=23.90.53-omega.1';
+import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.53-omega.1';
+import { escapeHtml, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.53-omega.1';
+import { G_ICONS } from './render/icons.js?v=23.90.53-omega.1';
+import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.53-omega.1';
+import { настоящееИмяКонтакта } from './names.js?v=23.90.53-omega.1';
+import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.90.53-omega.1';
+import { разобратьСообщение } from './render/msg-feed.js?v=23.90.53-omega.1';
+import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.53-omega.1';
+import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.53-omega.1';
+import { английский, языкЗначенийМодели } from './i18n.js?v=23.90.53-omega.1';
+import { фотоПоИмени } from './avatars.js?v=23.90.53-omega.1';
 import {
   этоИгрок, чатСИгроком, перехватИгрока, времяОтправки, строкаИгрока, найтиПереписку, дописатьВПереписку,
   удалитьСтрокуИгрока, промптОтвета, разобратьОтвет, применитьЗвонок, запомнитьПереписку,
   ключЧерновика, черновикИгрока, запомнитьЧерновик, сторонаСтроки, собеседникиЧата,
   имяФайлаСнимка, новыеСнимки, вписатьОписанияСнимков, именаИгрока,
   номерЗвонка, длительностьЗвонка, строкаЗвонка, промптЗвонка, разобратьЗвонок, разобратьЗвонокСТемой, запомнитьЗвонок, найтиЗвонок,
-} from './user-chat.js?v=23.90.52-omega.1';
+} from './user-chat.js?v=23.90.53-omega.1';
 
-import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.90.52-omega.1';
+import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.90.53-omega.1';
 
 // Всё нужное из index.js (геттеры — значения живые): showHudToast,
 // последнийHUD, hudНомера, разборНомера, записатьПереписку, идётОтвет,
@@ -839,7 +840,7 @@ function кандидатыСвоего(данные, где) {
   for (const c of (данные && Array.isArray(данные.characters) ? данные.characters : [])) добавить(c && c['Имя']);
   for (const c of Array.isArray(контакты) ? контакты : []) {
     // Контакт «Олег» с настоящим именем «Олег Ракитин» — тот же персонаж, второй строкой не нужен.
-    const настоящее = String((c && typeof c === 'object' && (c.realName || c.rn)) || '').trim();
+    const настоящее = настоящееИмяКонтакта(c);
     if (настоящее && имена.some(x => этоИгрок(x.имя, настоящее))) continue;
     добавить(c && typeof c === 'object' ? (c.name || c.n) : c);
   }
