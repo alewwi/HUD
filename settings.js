@@ -166,6 +166,9 @@ export const defaultSettings = {
   // Антивсезнание (reply-knowledge.js): в ответе персонажа герои знают только
   // то, что могли узнать; HUD и сводки — закулисье автора. Любой режим HUD.
   antiOmniscience: true,
+  // «Подробно» (detail-boost.js): просить модель раскрывать, а не комкать —
+  // 'off' | 'hud' (поля HUD) | 'reply' (сам ответ) | 'all'. Выдумывать нельзя.
+  detailBoost: 'off',
   // Ступени доверия (render/trust-stages.js): шкала −100…100, следующая ступень —
   // с разрешения игрока ('ask') или сама ('free'); свои ступени — [{ min, name }].
   trustLocks: true,

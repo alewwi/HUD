@@ -10,35 +10,36 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.48-omega.1';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.48-omega.1';
-import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.48-omega.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.48-omega.1';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.48-omega.1';
+import { settings } from './settings.js?v=23.90.49-omega.1';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.49-omega.1';
+import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.49-omega.1';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.49-omega.1';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.49-omega.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.48-omega.1';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.48-omega.1';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.48-omega.1';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.48-omega.1';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.48-omega.1';
-import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.90.48-omega.1';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.90.48-omega.1';
-import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.90.48-omega.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.48-omega.1';
-import { возрастТочно } from './render/babies.js?v=23.90.48-omega.1';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.48-omega.1';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.48-omega.1';
-import { сжатьСхему } from './compact-fields.js?v=23.90.48-omega.1';
-import { короткийПромпт } from './prompt-short.js?v=23.90.48-omega.1';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.48-omega.1';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.48-omega.1';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.48-omega.1';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.48-omega.1';
-import { полДляМодели } from './manual-gender.js?v=23.90.48-omega.1';
-import { правилоСостава } from './cast.js?v=23.90.48-omega.1';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.48-omega.1';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.48-omega.1';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.48-omega.1';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.49-omega.1';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.49-omega.1';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.49-omega.1';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.49-omega.1';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.49-omega.1';
+import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.90.49-omega.1';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.90.49-omega.1';
+import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.90.49-omega.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.49-omega.1';
+import { возрастТочно } from './render/babies.js?v=23.90.49-omega.1';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.49-omega.1';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.49-omega.1';
+import { сжатьСхему } from './compact-fields.js?v=23.90.49-omega.1';
+import { короткийПромпт } from './prompt-short.js?v=23.90.49-omega.1';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.49-omega.1';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.49-omega.1';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.49-omega.1';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.49-omega.1';
+import { полДляМодели } from './manual-gender.js?v=23.90.49-omega.1';
+import { правилоСостава } from './cast.js?v=23.90.49-omega.1';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.49-omega.1';
+import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО } from './detail-boost.js?v=23.90.49-omega.1';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.49-omega.1';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.49-omega.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -318,7 +319,7 @@ ${правилоТелефонаИгрока}${правилоPhoneST}
 - 🪞 NO RETELLING: the HUD adds what the reply does not say. Thoughts (Th, K) and hidden subtext (D) never repeat or paraphrase lines, actions or narration from the reply — they show what is under them. Hidden subtext is always something NEW: often it is not in the reply at all.
 - 🧠 KNOWLEDGE BOUNDARIES: each character knows only what they plausibly could. Never leak another's private thoughts, messages or plans without a believable path.
 - 📦 SCHEMA FIXED: emit every section and every field of the schema below, every turn. Empty means [] / {} / "empty" — never drop a key to say "nothing changed". The only exceptions are fields marked OPTIONAL or "ONLY … otherwise omit"${ключиМира.length || ключиПамяти.length || фракции ? ', and the WORLD, MEMORY and REPUTATION rules above' : ''}.${settings.hudNoChange !== false ? ' An unchanged field written as "nc" under the NO CHANGE rule is not a dropped field.' : ''}
-- 📏 HOW MANY ITEMS: list fields have NO upper limit unless their description gives a size. Give as many items as the story actually supports — one item where four are obvious is a loss of information, including when a fuller description quietly folds several real things into one instead of splitting them by ;. More detail is never a reason for fewer items: it lengthens each item, it doesn't merge neighbours into it. A single-item list is almost always a sign you stopped too early. Aim for 3+ wherever the material allows. NOT in the fields that record what really is in the story — ${списокБезКавычек(ТОЧНЫЕ)}: there write exactly as many entries as there really are. One is right when there is one, four when there are four; never invent, split or reword an entry to reach a number, never drop a real one; when you write out an entry that stays, keep its words and change only what really changed in it — a bruise fading, an item used.${ключиПамяти.length || фракции ? ' In the update lists (MEMORY, REPUTATION) only what is new counts — one item or none is normal there.' : ''}
+- 📏 HOW MANY ITEMS: list fields have NO upper limit unless their description gives a size. Give as many items as the story actually supports — one item where four are obvious is a loss of information, including when a fuller description quietly folds several real things into one instead of splitting them by ;. More detail is never a reason for fewer items: it lengthens each item, it doesn't merge neighbours into it. A single-item list is almost always a sign you stopped too early. Aim for 3+ wherever the material allows. NOT in the fields that record what really is in the story — ${списокБезКавычек(ТОЧНЫЕ)}: there write exactly as many entries as there really are. One is right when there is one, four when there are four; never invent, split or reword an entry to reach a number, never drop a real one; when you write out an entry that stays, keep its words and change only what really changed in it — a bruise fading, an item used.${ключиПамяти.length || фракции ? ' In the update lists (MEMORY, REPUTATION) only what is new counts — one item or none is normal there.' : ''}${подробныйHUD(settings) ? ПРАВИЛО_HUD_ПОДРОБНО : ''}
 - 🏷️ LABELED ITEMS: wherever a field's description shows its items as "<label>: <value>" or "code: value", write every item that way, separated by SEMICOLONS, never commas — a comma-separated list collapses into one unreadable pill. Never output a bare value without its label.
 - ⚠️ FORMATTING: use exactly these codes as keys. Quote speech and phrases inside a value with «ёлочки», never with straight double quotes — a raw " ends the JSON string and cuts the text off; if one is unavoidable, escape it as \\". Separate list items with ; — never with slashes — and never put ; inside a single item.
 
