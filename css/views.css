@@ -423,7 +423,7 @@
 .hud-v-inv.is-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
 .hud-v-group-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: .72em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--v-acc) 50%, #fff); }
 .hud-v-group-head i { font-style: normal; font-size: 1.5em; }
-.hud-v-group-head em { margin-left: auto; font-style: normal; padding: 0 7px; border-radius: var(--hud-r-chip); background: color-mix(in srgb, var(--v-acc) 20%, transparent); }
+.hud-v-group-head em { margin-left: auto; font-style: normal; color: inherit; padding: 0 7px; border-radius: var(--hud-r-chip); background: color-mix(in srgb, var(--v-acc) 20%, transparent); }
 .hud-v-row-item { display: flex; flex-direction: column; padding: 6px 0; }
 .hud-v-row-item + .hud-v-row-item { border-top: 1px dashed color-mix(in srgb, var(--v-acc) 22%, transparent); }
 .hud-v-row-item b { font-size: .92em; }
@@ -1524,7 +1524,7 @@
 .hud-v-dial .up { display: block; margin-top: 1px; }
 .hud-v-vit-notes { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; flex-basis: 100%; }
 .hud-v-vit-notes .hud-v-note { margin: 0; }
-.hud-v-vit-notes .hud-v-note b { font-weight: 700; color: var(--v-ink-soft); }
+.hud-v-vit-notes .hud-v-note b { font-weight: 700; color: inherit; }
 .hud-v-vit.is-dashboard > .hud-v-vit-notes { grid-column: 1 / -1; }
 .hud-v-people-lbl { flex-basis: 100%; font-size: .62em; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .6; margin-top: 2px; }
 .hud-v-people-lbl.is-u { margin-top: 4px; }

@@ -402,7 +402,7 @@
 .hud-twist h5 svg { color: var(--tw); }
 .hud-twist-rib { position: absolute; right: -34px; top: 13px; transform: rotate(35deg); padding: 3px 40px; font-size: .56em; font-weight: 900; letter-spacing: .2em; background: var(--tw); color: #fff !important; }
 /* Надпись на ленте — тёмная на светлом цвете поворота, белая на тёмном. */
-@supports (color: oklch(from red l c h)) { .hud-twist-rib { color: oklch(from var(--tw) clamp(0, calc((.7 - l) * 1000), 1) 0 0) !important; } }
+@supports (color: oklch(from red l c h)) { .hud-twist-rib { color: oklch(from var(--tw) clamp(0, calc((.62 - l) * 1000), 1) 0 0) !important; } }
 .hud-twist h5 { margin: 0 0 6px; padding-right: 70px; display: flex; align-items: center; gap: 8px; font-family: Georgia, serif; font-size: 1.08em; }
 .hud-twist h5 svg { width: 21px; height: 21px; flex: none; }
 .hud-twist p { margin: 0; line-height: 1.5; font-size: .9em; }

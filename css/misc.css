@@ -1007,7 +1007,7 @@
   height: 2px; border-radius: 1px;
   background: color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 50%, transparent);
 }
-.hud-phase-step:not(.is-now):not(.is-past) { opacity: .6; }
+.hud-phase-step:not(.is-now):not(.is-past) { opacity: .8; }
 
 /* --- Звёзды отзыва: градиент вместо плоского жёлтого -------------------- */
 .hud-stars-rating {
@@ -1459,7 +1459,7 @@
 }
 .hud-prg-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .hud-prg-ico { font-size: 1.2em; }
-.hud-prg-head em { font-style: normal; font-size: 10.5px; padding: 1px 8px; border-radius: var(--hud-r-chip); background: rgba(255,180,210,.18); }
+.hud-prg-head em { font-style: normal; color: inherit; font-size: 10.5px; padding: 1px 8px; border-radius: var(--hud-r-chip); background: rgba(255,180,210,.18); }
 .hud-prg-head small { margin-left: auto; opacity: .7; }
 .hud-prg-meter { position: relative; height: 8px; margin: 8px 0 6px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
 .hud-prg-meter i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffb3cf, #b69cff); }
@@ -1516,6 +1516,8 @@
   border: 0; background: transparent; color: inherit; opacity: .7; cursor: pointer;
 }
 .hud-rel-mode.is-active { opacity: 1; background: var(--hud-accent, #8c5ad2); color: #fff; }
+/* Светлый акцент — тёмная подпись: чёрный или белый по светлоте акцента. */
+@supports (color: oklch(from red l c h)) { .hud-rel-mode.is-active { color: oklch(from var(--hud-accent, #8c5ad2) clamp(0, calc((.62 - l) * 1000), 1) 0 0); } }
 .hud-rel-mode:focus-visible { outline: 2px solid rgba(216,180,254,.7); outline-offset: 2px; }
 .hud-rel-graph.is-expanded .hud-rel-modes { margin-right: 6px; }
 
@@ -3693,11 +3695,11 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: 12px; line-
 /* NSFW после акта */
 @keyframes hud-mo-cool { from { opacity: .9; } to { opacity: .35; } }
 @keyframes hud-mo-afterglow { from { opacity: .25; } to { opacity: 1; } }
-@keyframes hud-mo-drift { from { opacity: 1; } to { opacity: .72; } }
+@keyframes hud-mo-drift { from { opacity: 1; } to { opacity: .86; } }
 /* Цикл, маршрут, эмоции */
 @keyframes hud-mo-phase { from { opacity: .35; } to { opacity: .9; } }
 @keyframes hud-mo-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes hud-mo-rise { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes hud-mo-rise { from { filter: brightness(1.4); text-shadow: 0 0 6px currentColor; } }
 @keyframes hud-mo-route-flow { from { background-position: 0 0; } to { background-position: 0 9px; } }
 @keyframes hud-mo-mood {
   from { text-shadow: 0 0 0 transparent; }
@@ -3729,7 +3731,11 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: 12px; line-
 }
 @keyframes hud-mo-fold-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 /* Уникальные NSFW */
-@keyframes hud-mo-appear { from { opacity: .2; } }
+/* Появление по очереди (шаги фазы, цифры шкалы оргазма, пункты цикла) —
+   вспышкой, а не прозрачностью: анимация замирает там, где увели мышь
+   (.fx-hold), и с прозрачностью слова оставались полупрозрачными до
+   следующего наведения. Вспышка в любом кадре читается. */
+@keyframes hud-mo-appear { from { filter: brightness(1.4); text-shadow: 0 0 6px currentColor; } }
 @keyframes hud-mo-now {
   from { box-shadow: 0 0 14px color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.22); }
   to { box-shadow: 0 0 22px color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 75%, transparent), inset 0 1px 0 rgba(255,255,255,.3); }
@@ -5830,7 +5836,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: 12px; line-
 /* Два риска (render/intimacy.js, блокРиска): сегодня и в день близости —
    разделены пунктиром; дата близости — мелко рядом с заголовком. */
 .hud-conception-sec + .hud-conception-sec { margin-top: 9px; padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--phase, var(--hud-accent)) 30%, transparent); }
-.hud-conception-head .hud-conception-when { font-style: normal; font-size: .9em; opacity: .7; letter-spacing: 0; white-space: nowrap; }
+.hud-conception-head .hud-conception-when { font-style: normal; font-size: .9em; color: inherit; opacity: .8; letter-spacing: 0; white-space: nowrap; }
 .hud-conception .hud-conception-old { margin-top: 4px; font-style: italic; }
 /* ✎ Шанс близости задан вручную (render/intimacy.js, строкаРиска): метка
    цветом фазы, процент — с пунктиром снизу, как у правленого. */
@@ -5857,13 +5863,22 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: 12px; line-
   transition: rotate .25s ease;
 }
 :is(em, i).hud-why-ico { color: var(--hud-bg-solid, #fff); } /* мимо цвета курсива Таверны */
-@supports (color: oklch(from red l c h)) { .hud-why-ico, :is(em, i).hud-why-ico { color: oklch(from var(--phase, var(--hud-accent)) clamp(0, calc((.7 - l) * 1000), 1) 0 0); } }
+@supports (color: oklch(from red l c h)) { .hud-why-ico, :is(em, i).hud-why-ico { color: oklch(from var(--phase, var(--hud-accent)) clamp(0, calc((.62 - l) * 1000), 1) 0 0); } }
 .hud-why[open] > summary .hud-why-ico { rotate: 180deg; }
 @media (hover: hover) and (pointer: fine) { .hud-why > summary:hover { background: color-mix(in srgb, var(--phase, var(--hud-accent)) 16%, transparent); } }
 .hud-why-steps { margin: 7px 0 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 4px; font-size: .8em; line-height: 1.45; overflow-wrap: break-word; }
 .hud-why-steps > li::marker { color: var(--phase, var(--hud-accent)); font-weight: 700; }
 .hud-why-sum { margin: 6px 0 2px; font-size: .82em; }
 .hud-why-sum b { font-variant-numeric: tabular-nums; color: var(--phase, var(--hud-accent)); }
+/* Текст цветом фазы — светлее на тёмной карточке и темнее на светлой: сама
+   фаза бывает тёмной заливкой кольца (менструальная, фолликулярная), и
+   процент шанса ею читался 1.7–2.6:1. Оттенок фазы остаётся. */
+@supports (color: oklch(from red l c h)) {
+  :root:not(.hud-scheme-light) :is(.hud-conception-head b, .hud-why-sum b) { color: oklch(from var(--phase, var(--hud-accent)) max(l, .76) c h); }
+  :root.hud-scheme-light :is(.hud-conception-head b, .hud-why-sum b) { color: oklch(from var(--phase, var(--hud-accent)) min(l, .46) c h); }
+  :root:not(.hud-scheme-light) .hud-why > summary { color: color-mix(in srgb, oklch(from var(--phase, var(--hud-accent)) max(l, .76) c h) 70%, currentColor); }
+  :root.hud-scheme-light .hud-why > summary { color: color-mix(in srgb, oklch(from var(--phase, var(--hud-accent)) min(l, .46) c h) 70%, currentColor); }
+}
 .hud-scene-mods-why { flex: 1 1 100%; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 /* Тест на беременность: кнопка раскрывает тест-полоску. Контрольная линия
    есть всегда, вторая — только при «+». Итог берётся из скрытого броска. */

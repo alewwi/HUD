@@ -17,9 +17,9 @@
 // HUD (и свайпе), где его сделали; модель узнаёт о нём заметкой в следующий
 // ответ и дальше пишет hd сама.
 
-import { settings } from './settings.js?v=23.90.49-omega.1';
-import { namesLikelySame } from './names.js?v=23.90.49-omega.1';
-import { наСдвиг, наСдвигСвайпов, новыйСвайп } from './chat-shift.js?v=23.90.49-omega.1';
+import { settings } from './settings.js?v=23.90.50-omega.1';
+import { namesLikelySame } from './names.js?v=23.90.50-omega.1';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from './chat-shift.js?v=23.90.50-omega.1';
 
 const ПОЛЕ = 'hud_phone_hand';
 export const СПОСОБЫ = {
