@@ -324,7 +324,7 @@ export const ПРИМЕР_HUD = {
 
   phn: {
     ow: 'Lilian Grey',
-    ct: [{ n: 'Car service', nte: 'texts only', rn: 'Eric Weiss' }, { n: 'Artyom ❤️', nte: 'never let go' }, { n: 'Mark', nte: 'brother' }, { n: 'Anna', nte: 'sister-in-law' }, { n: 'Mom', nte: 'don\'t pick up after ten' }, { n: 'Mira', nte: 'Artyom\'s colleague' }],
+    ct: [{ n: 'Car service', nte: 'texts only', rn: 'Eric Weiss' }, { n: 'Artyom ❤️', nte: 'never let go' }, { n: 'Bro', wh: 'Mark Grey', nte: 'brother' }, { n: 'Anna', nte: 'sister-in-law' }, { n: 'Mom', nte: 'don\'t pick up after ten' }, { n: 'Mira', nte: 'Artyom\'s colleague' }],
     gl: [
       { ti: 'Two glasses', tm: '18:48', dsc: 'Candles on the windowsill, rain behind the glass', mt: 'not sent to mom' },
       { ti: 'Sophia\'s ultrasound', tm: '12:05', dsc: 'A picture from Anna, a tiny profile' },

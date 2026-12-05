@@ -12,10 +12,10 @@
 // Каждое имя предлагается не больше ПОКАЗОВ раз за чат (метаданные чата):
 // если модель решила, что человек владельцу не знаком, заметка не висит вечно.
 
-import { namesLikelySame } from './names.js?v=23.90.52';
-import { имяБезПриставки } from './utils.js?v=23.90.52';
+import { namesLikelySame, настоящееИмяКонтакта } from './names.js?v=23.90.53';
+import { имяБезПриставки } from './utils.js?v=23.90.53';
 
-import { наСдвиг } from './chat-shift.js?v=23.90.52';
+import { наСдвиг } from './chat-shift.js?v=23.90.53';
 export const КЛЮЧ_МЕТЫ = 'hud_known_contacts';
 // Удалили сообщения выше (chat-shift.js): «at» — ответ, для которого имя
 // предложили; свайпы того же ответа показ не тратят. Номер — за сдвигом,
@@ -184,7 +184,7 @@ export function знакомыеБезКонтакта(записи, конта�
 /** Имена контактов телефона из разобранного HUD (сохранённое имя и настоящее). */
 export function именаКонтактов(данные) {
   const из = (тел) => (тел && Array.isArray(тел.contacts) ? тел.contacts : [])
-    .flatMap(c => [c && (c.name || c['Имя']), c && c.realName]).filter(Boolean).map(String);
+    .flatMap(c => [c && (c.name || c['Имя']), настоящееИмяКонтакта(c)]).filter(Boolean).map(String);
   return [...из(данные && данные.phone), ...из(данные && данные.phone2 && данные.phone2.phone)];
 }
 

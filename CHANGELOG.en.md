@@ -4,6 +4,20 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.53 — 2026-12-05
+
+### Added
+- 📇 **"Who it is" for phone contacts.** Before, the model often put a pet or family name on the phone ("My love", "Dad", "Bro") into the "real name" field, and the contact showed a mask, as if the person were saved under a false name. Now these are two different fields. "Who it is" says who really stands behind an affectionate label. "Real name" is only for labels that hide a person, like "Car service" for a secret lover. A label with "Who it is" gets a dashed underline: the dashes run on hover, and a tap opens a bubble with the real name — in contacts, in the chat header and in the call log. The photo comes from the real name, so "My love" shows the person's face too. You can fill in or clear the field in ✎, right under "Name". It works in both phones, the character's and yours. In old chats a "real name" made only of pet words ("Bunny", "Kitten") also counts as a label, not a mask.
+- 📱 **One conversation across two phones.** If the character and you each have a phone, the private chat between you is now the same on both: what is written in one shows in the other. Pet names from the other phone no longer turn your chat into a "group" of two nicknames. Group chats with both the character and you match too: messages are merged by the real sender and the text, and a group that exists in only one phone appears in the other. If you open ✎ on a message that came from the other phone, the HUD tells you to edit it there.
+
+### Improved
+- 🖼 **Your own home-screen wallpaper on the phone.** Your own photo on the home screen is no longer buried under the case's dark glass: it shows the way the lock screen does. Small labels, the time and the date get a shadow and stay readable on light wallpapers.
+- 🩺 **"Something wrong?" knows about "How often".** If the HUD doesn't come in every reply, there is a hint that this is intended and a button to the setting. "A HUD not in every reply" joined the ways to save tokens.
+
+### Fixed
+- 🔁 **Replies without a HUD get the turn notes again.** In the "every Nth reply" mode the replies between HUDs left the character without living details, dice and locks. Now the turn notes reach those replies too.
+- 🔞 **The closed scene and intimacy no longer switch on from stray words.** Before, they were switched on by jokes in viewers' comments, gossip about someone else's body in the hero's thoughts, and a "trachea" or a crayfish on a plate. Not any more. A scene the player writes in the first person is now recognised.
+
 ## 23.90.52 — 2026-12-05
 
 ### Added

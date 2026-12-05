@@ -12,11 +12,11 @@
 // оказываются рядом вчерашнее «22:30» и сегодняшнее «08:30», и без подписи
 // «Вчера» это читается как один разговор подряд.
 
-import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.90.52';
-import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.90.52';
-import { avaFace } from './phone-common.js?v=23.90.52';
-import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.90.52';
-import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.90.52';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.90.53';
+import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.90.53';
+import { avaFace } from './phone-common.js?v=23.90.53';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.90.53';
+import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.90.53';
 
 // Один человек в переписке под разными подписями: «Грей» и «Профессор Грей»,
 // «Butler» и «Private Butler», «Damian» и «THE LANTERNS Damian Hartley».
@@ -351,13 +351,25 @@ const ЦВЕТА_ИМЁН = ['#5fb8ff', '#8fd18a', '#c59bff', '#ffb36b', '#55d6c
  * перехват показывает его пузырём: чужой недописанный текст — находка.
  * блокВПоле — телефон показывает блокировку вместо строки ввода;
  * имяНаЭкране — как подписать отправителя (контакт сохранён под другим именем).
+ * личность(кто) — контакт отправителя ({ сохранён, настоящее, ярлык }) или null:
+ * записанный ласково («Любимая») подписан чёрточками, фото — по настоящему имени.
+ * Подпись остаётся одним текстом: её читают «Ответить» и «Переслать».
  * цветаИмён — у каждого участника группы свой цвет имени.
  * Возвращает { html, draft, блокировка, вСети }.
  */
-export function собратьЛенту(messages, { owner = '', сцена = '', лицо = null, черновикВПоле = false, блокВПоле = false, имяНаЭкране = null, цветаИмён = false } = {}) {
+export function собратьЛенту(messages, { owner = '', сцена = '', лицо = null, черновикВПоле = false, блокВПоле = false, имяНаЭкране = null, личность = null, цветаИмён = false } = {}) {
   const строки = Array.isArray(messages) ? messages : [];
   const дни = дниСообщений(строки, сцена);
-  const кружок = лицо || ((имя) => avaFace(имя, 'hud-msg-avatar', 'rgba(255,255,255,0.1)'));
+  const кружокПоИмени = лицо || ((имя, фото = имя) => avaFace(фото, 'hud-msg-avatar', 'rgba(255,255,255,0.1)', '', имя));
+  // Ярлык контакта отправителя: кэш на ленту, строк от одного человека много.
+  const ярлыки = new Map();
+  const ярлык = (кто) => {
+    if (!личность) return null;
+    if (!ярлыки.has(кто)) { const л = личность(кто); ярлыки.set(кто, л && л.ярлык ? л : null); }
+    return ярлыки.get(кто);
+  };
+  const кружок = (подпись, кто) => { const л = ярлык(кто); return л && !лицо ? кружокПоИмени(подпись, л.настоящее) : кружокПоИмени(подпись); };
+  const имяОтправителя = (подпись, кто) => { const л = ярлык(кто); return л ? `<span class="hud-nick-name" title="${escapeHtml(л.настоящее)}">${escapeHtml(подпись)}</span>` : escapeHtml(подпись); };
   let html = '', draft = '', прошлыйДень = '', блокировка = null, вСети = '';
   // Чат продолжился после блокировки — значит, она уже не действует.
   let последняяНастоящая = -1;
@@ -395,9 +407,9 @@ export function собратьЛенту(messages, { owner = '', сцена = ''
 
     if (удалено) {
       html += `<div class="hud-msg-wrapper ${исходящее ? 'outgoing' : 'incoming'}" ${адресПравки}>
-        ${!исходящее ? кружок(подпись) : ''}
+        ${!исходящее ? кружок(подпись, кто) : ''}
         <div class="hud-msg-content" style="max-width: 100%;">
-          <span class="hud-msg-sender">${escapeHtml(подпись)}</span>
+          <span class="hud-msg-sender">${имяОтправителя(подпись, кто)}</span>
           <details class="hud-msg-deleted-details" data-reveal="1">
             <summary>🚫 Сообщение удалено</summary>
             <div class="hud-msg-deleted-text">${defeatWI(escapeHtml(безШапокСообщения(текст)))}</div>
@@ -422,9 +434,9 @@ export function собратьЛенту(messages, { owner = '', сцена = ''
       ? `<div class="hud-msg-meta" style="display: flex; justify-content: flex-end; align-items: center; gap: 4px; font-size: 0.75em; opacity: 0.6; margin-top: 4px;"><span class="hud-msg-time">${escapeHtml(время)}</span>${отметка(статус, исходящее, непроч.has(i))}</div>`
       : '';
     html += `<div class="hud-msg-wrapper ${исходящее ? 'outgoing' : 'incoming'}${черновик ? ' is-draft' : ''}">
-      ${!исходящее ? кружок(подпись) : ''}
+      ${!исходящее ? кружок(подпись, кто) : ''}
       <div class="hud-msg-content" style="max-width: 100%;">
-        <span class="hud-msg-sender"${стильИмени}>${escapeHtml(подпись)}</span>
+        <span class="hud-msg-sender"${стильИмени}>${имяОтправителя(подпись, кто)}</span>
         <div class="hud-msg-bubble" ${адресПравки}${статус ? ` data-st="${escapeHtml(String(статус).trim().toLowerCase())}"` : ''}>
           ${черновик ? '<div class="hud-msg-draft-mark">✎ черновик, не отправлено</div>' : ''}
           ${внутри}

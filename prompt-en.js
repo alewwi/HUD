@@ -101,6 +101,8 @@ const ЗАМЕНЫ = [
   ['главный персонаж', 'main character'],
   ['вход в Брэдшоу-холл', 'entrance to Bradshaw Hall'],
   ['Не брать трубку', 'Don\'t pick up'],
+  ['\'Любимая\', \'Сестрёнка\', \'Папа\', \'Босс\'', '\'My love\', \'Sis\', \'Dad\', \'Boss\''],
+  ['saved as \'Автосервис\'', 'saved as \'Car service\''],
   ['Смотрели вчера в 23:40', 'Watched yesterday at 23:40'],
   ['Кофейня на углу', 'Coffee shop on the corner'],
   ['Перевод от [имя]', 'Transfer from [name]'],

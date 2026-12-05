@@ -11,13 +11,13 @@
 // флаг window.__tavernOSHudSkipInject: без него перехват запросов в index.js
 // вшил бы в вопрос HUD-инструкцию, и модель ответила бы HUD-блоком.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.52';
-import { escapeHtml, guardTouchSwipe, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.52';
-import { settings } from '../settings.js?v=23.90.52';
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.52';
-import { extractHudBlock, заменитьHudБлоки } from '../hud-block.js?v=23.90.52';
-import { ПРОМПТ_АССИСТЕНТА, промптАссистента } from './assistant-prompt.js?v=23.90.52';
-import { английский, т } from '../i18n.js?v=23.90.52';
+import { имяДляВкладки } from '../utils.js?v=23.90.53';
+import { escapeHtml, guardTouchSwipe, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.53';
+import { settings } from '../settings.js?v=23.90.53';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.53';
+import { extractHudBlock, заменитьHudБлоки } from '../hud-block.js?v=23.90.53';
+import { ПРОМПТ_АССИСТЕНТА, промптАссистента } from './assistant-prompt.js?v=23.90.53';
+import { английский, т } from '../i18n.js?v=23.90.53';
 
 const ЖДЁМ_МС = 180000;
 
