@@ -22,12 +22,12 @@
 // с }] }, с — номер хода. Своих строк замок не добавляет: стёртая группа не
 // возвращается.
 
-import { settings } from '../settings.js?v=23.90.48';
-import { namesLikelySame } from '../names.js?v=23.90.48';
-import { escapeHtml, getSafeUserName } from '../utils.js?v=23.90.48';
-import { полеВкл } from '../deep-fields.js?v=23.90.48';
-import { ико } from './view-icons.js?v=23.90.48';
-import { наСдвиг } from '../chat-shift.js?v=23.90.48';
+import { settings } from '../settings.js?v=23.90.49';
+import { namesLikelySame } from '../names.js?v=23.90.49';
+import { escapeHtml, getSafeUserName } from '../utils.js?v=23.90.49';
+import { полеВкл } from '../deep-fields.js?v=23.90.49';
+import { ико } from './view-icons.js?v=23.90.49';
+import { наСдвиг } from '../chat-shift.js?v=23.90.49';
 
 const КЛЮЧ = 'tavernosHudFactions';
 const ПОМЕТКА = /\s*\[(?:locked|зафикс)[^\]]*\]/gi;

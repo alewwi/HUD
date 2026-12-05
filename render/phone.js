@@ -6,31 +6,31 @@
 // Переписки живут в messenger.js, разбор тегов сообщения — в
 // msg-parts.js, значки — в icons.js, общая мелочь — в phone-common.js.
 
-import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.48';
-import { форматВремени } from '../units.js?v=23.90.48';
-import { английский } from '../i18n.js?v=23.90.48';
-import { settings } from '../settings.js?v=23.90.48';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.90.48';
-import { G_ICONS } from './icons.js?v=23.90.48';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.48';
-import { раскладкаГлавного, атрибутыТелефона } from './phone-settings.js?v=23.90.48';
-import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.90.48';
-import './phone-home-edit.js?v=23.90.48';
-import { buildMessengerHTML } from './messenger.js?v=23.90.48';
-import { владелецИгрок } from '../phone-owner.js?v=23.90.48';
-import { рукаНомера } from '../phone-hand.js?v=23.90.48';
-import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.48';
-import { безШапокСообщения } from './msg-parts.js?v=23.90.48';
-import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.90.48';
-import { операцииСначалаНовые } from './wallet-transfers.js?v=23.90.48';
-import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.90.48';
-import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.90.48';
-import { buildCalendarApp } from './calendar.js?v=23.90.48';
-import { приложениеМузыки } from './music.js?v=23.90.48';
-import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.90.48';
+import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.49';
+import { форматВремени } from '../units.js?v=23.90.49';
+import { английский } from '../i18n.js?v=23.90.49';
+import { settings } from '../settings.js?v=23.90.49';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.90.49';
+import { G_ICONS } from './icons.js?v=23.90.49';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.49';
+import { раскладкаГлавного, атрибутыТелефона } from './phone-settings.js?v=23.90.49';
+import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.90.49';
+import './phone-home-edit.js?v=23.90.49';
+import { buildMessengerHTML } from './messenger.js?v=23.90.49';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.49';
+import { рукаНомера } from '../phone-hand.js?v=23.90.49';
+import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.49';
+import { безШапокСообщения } from './msg-parts.js?v=23.90.49';
+import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.90.49';
+import { операцииСначалаНовые } from './wallet-transfers.js?v=23.90.49';
+import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.90.49';
+import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.90.49';
+import { buildCalendarApp } from './calendar.js?v=23.90.49';
+import { приложениеМузыки } from './music.js?v=23.90.49';
+import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.90.49';
 
 
-import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.90.48';
+import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.90.49';
 
 // Мессенджер как приложение телефона: возвращает только внутренности
 // (полоса чатов + тела переписок), без обёртки вкладки.
@@ -166,8 +166,8 @@ function buildWalletApp(wallet, owner, sceneDate = '') {
 // --- Календарь ---------------------------------------------------------------
 // Живёт в render/calendar.js; отсюда его по-прежнему берёт альманах
 // (render/medieval.js).
-export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.90.48';
-import { ближайшиеДела } from './calendar.js?v=23.90.48';
+export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.90.49';
+import { ближайшиеДела } from './calendar.js?v=23.90.49';
 
 // Слухи города: то, что модель и так пишет в мир, — последние десять, свежие
 // сверху. Экран — анонимная лента соцсети. Два раздела вкладками

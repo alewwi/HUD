@@ -666,7 +666,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.48**:
+The latest version is **23.90.49**:
+
+- 📝 "In detail" in the settings ("💬 How the character writes"): if the model starts writing in a clipped, dry way, ask it to unfold the HUD fields, the reply itself or both — nothing invented, only from what the story already holds.
 
 - 🤰 Pregnancy: a "Who's the father?" envelope, kicks, a "Who knows" ribbon and baby names right in the card, plus week-by-week hints for the model. 👶 Pregnancy cues are their own living-details group and keep the secret while nobody knows. 🩹 Trust scars remind of themselves as living details. 🗑 Deleted means forgotten, and a rejected swipe no longer reaches the request. 🔃 Every list goes newest first.
 

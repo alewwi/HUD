@@ -4,11 +4,11 @@
 // сообщения и сбор собеседников по строкам переписки. Лежит отдельно,
 // чтобы ни один из двух модулей не пришлось объявлять главным.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.48';
-import { разобратьАдресСообщения, escapeHtml, defeatWI, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.48';
-import { overrideAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.48';
-import { namesLikelySame } from '../names.js?v=23.90.48';
-import { G_ICONS } from './icons.js?v=23.90.48';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.49';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.49';
+import { overrideAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.49';
+import { namesLikelySame } from '../names.js?v=23.90.49';
+import { G_ICONS } from './icons.js?v=23.90.49';
 
 // Обращения без адресата: такие имена в собеседники не годятся.
 const GENERIC_PARTY = /^(все|всем|all|everyone|группа|group|чат|chat|вы|you|user|я|me)$/i;
