@@ -9,11 +9,11 @@
 // честно бывает 'empty', комментариев может не быть вовсе. Ложная тревога
 // здесь стоит лишнего запроса к модели, поэтому лучше промолчать.
 
-import { settings } from './settings.js?v=23.90.53-species.1';
-import { extractHudBlock } from './hud-block.js?v=23.90.53-species.1';
-import { HUDвКодах, непусто } from './hud-snapshot.js?v=23.90.53-species.1';
-import { противоречияБыта } from './render/life.js?v=23.90.53-species.1';
-import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.90.53-species.1';
+import { settings } from './settings.js?v=23.90.54-species.1';
+import { extractHudBlock } from './hud-block.js?v=23.90.54-species.1';
+import { HUDвКодах, непусто } from './hud-snapshot.js?v=23.90.54-species.1';
+import { противоречияБыта } from './render/life.js?v=23.90.54-species.1';
+import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.90.54-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const МЕТКА = /<\s*new this turn\b[^>]*>/i;
@@ -48,7 +48,11 @@ export function чегоНеХватает(текстСообщения, { дл�
   (Array.isArray(к.cs) ? к.cs : []).filter(объект).forEach(c => {
     const имя = непусто(c.N) ? String(c.N) : м('персонаж', 'character');
     if (!заполнено(c.Th)) нет.push(м('мысли', 'Th (thoughts)', имя));
-    if (!заполнено(c.Ex)) нет.push(м('ожидание и реальность', 'Ex (expectation vs reality)', имя));
+    // Вне сцены промт велит писать коротко (hud-snapshot.js, строкаВнеСцены):
+    // мысль — да, а Ex — поле сцены, как C, K и Ln. Запись без всех трёх —
+    // это короткая форма, Ex у неё не пропуск.
+    const внеСцены = !заполнено(c.C) && !заполнено(c.K) && !заполнено(c.Ln);
+    if (!заполнено(c.Ex) && !внеСцены) нет.push(м('ожидание и реальность', 'Ex (expectation vs reality)', имя));
   });
   // Дневник пишут присутствующие. Никого в cs нет — {{char}} вне сцены, и
   // писать от его имени промт запрещает: пустой дневник тогда честный.
@@ -73,6 +77,52 @@ export function чегоНеХватает(текстСообщения, { дл�
     if (!заполнено(к.cb.pt)) нет.push(м('участники боя', 'cb.pt (combat participants)'));
   }
   return нет;
+}
+
+/**
+ * «Дописывать пропущенное» (settings.hudFillGaps): строки-напоминания модели.
+ *   прошлый     — текст HUD прошлого хода (тот, что ушёл в запрос);
+ *   отвергнутый — текст варианта этого же ответа, который сейчас переписывают
+ *                 (свайп, «Перегенерировать», 🔄 и досоздание HUD): его пропуски
+ *                 модель иначе не увидит — в запросе этого варианта нет;
+ *   фильтр(список, 'прошлый' | 'отвергнутый') — убрать поля, стёртые игроком ✎.
+ * Пропуск «весь HUD» не просим: инструкция и так требует HUD целиком.
+ */
+export function строкиПропусков({ прошлый = '', отвергнутый = '', фильтр = (с) => с } = {}) {
+  const пропуски = (текст, чей) => {
+    if (!текст) return [];
+    const нет = чегоНеХватает(текст, { дляМодели: true }).filter(x => !/^the whole HUD/.test(x));
+    return нет.length ? (фильтр(нет, чей) || []) : [];
+  };
+  const было = пропуски(прошлый, 'прошлый');
+  const строки = [];
+  if (было.length) строки.push('Last HUD missed: ' + было.slice(0, 5).join(', ') + ' — include them in this HUD.');
+  const ещё = пропуски(отвергнутый, 'отвергнутый').filter(x => !было.includes(x));
+  if (ещё.length) строки.push(`The previous version of this reply${было.length ? ' also' : ''} missed: ` + ещё.slice(0, 5).join(', ') + ' — include them in this HUD.');
+  return строки;
+}
+
+/**
+ * Вариант ответа, который сейчас переписывают: тот, что был на экране. Таверна
+ * при свайпе уже перевела swipe_id на новый, ещё пустой вариант — тогда это
+ * последний из готовых (новый вариант генерируется только с последнего).
+ * Вариант без HUD — без HUD: старые варианты не подставляем.
+ *   текст     — его текст;
+ *   сообщение — копия сообщения «на этом варианте»: метки стёртого ✎
+ *               (cleared-fields.js) привязаны к номеру варианта, а extra
+ *               чужого варианта Таверна держит в swipe_info.
+ * null — переписывать нечего или в варианте нет HUD.
+ */
+export function вариантОтвергнутого(сообщение) {
+  if (!сообщение || typeof сообщение !== 'object' || сообщение.is_user || сообщение.is_system) return null;
+  const св = Array.isArray(сообщение.swipes) ? сообщение.swipes : [];
+  const текущий = Number.isInteger(сообщение.swipe_id) ? сообщение.swipe_id : 0;
+  const номер = !св.length ? текущий : св[текущий] !== undefined ? текущий : св.length - 1;
+  const текст = String((св.length ? св[номер] : сообщение.mes) || '');
+  if (!extractHudBlock(текст)) return null;
+  if (номер === текущий) return { текст, сообщение };
+  const extra = сообщение.swipe_info?.[номер]?.extra;
+  return { текст, сообщение: { ...сообщение, swipe_id: номер, mes: текст, extra: объект(extra) ? extra : сообщение.extra } };
 }
 
 /**

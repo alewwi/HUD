@@ -200,7 +200,8 @@ const второйТел = M.buildMessengerHTML({ Дача: группаБезС
 const основнойТел = M.buildMessengerHTML({ Лида: { messages: ['Лида -> Олег: привет'] } }, 'phone-test', 'Олег', '');
 проверить('оба телефона: на основном чужой чат доступен только для чтения', !основнойТел.includes('hud-uc-input'));
 settings.userChat = false;
-проверить('выключенная переписка: на своём телефоне поля нет', !M.buildMessengerHTML({ Лида: { messages: [] } }, 'phone2-test', 'Вера', '').includes('hud-uc-input'));
+// Её решение (05.12.2026): «Переписка от лица игрока» — про телефон персонажа; в своём писать можно всегда.
+проверить('выключенная переписка: на своём телефоне поле есть', M.buildMessengerHTML({ Лида: { messages: [] } }, 'phone2-test', 'Вера', '').includes('hud-uc-input'));
 settings.userChat = true;
 settings.phoneOwner = 'user';
 const свойТел = M.buildMessengerHTML({ 'Олег': { owner: 'Вера', messages: ['Олег -> Вера: ты где? | 9:00 | Unread'] } }, 'phone-t', 'Вера', '');

@@ -6,31 +6,33 @@
 // Переписки живут в messenger.js, разбор тегов сообщения — в
 // msg-parts.js, значки — в icons.js, общая мелочь — в phone-common.js.
 
-import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.53-species.1';
-import { форматВремени } from '../units.js?v=23.90.53-species.1';
-import { английский } from '../i18n.js?v=23.90.53-species.1';
-import { settings } from '../settings.js?v=23.90.53-species.1';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.90.53-species.1';
-import { G_ICONS } from './icons.js?v=23.90.53-species.1';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.53-species.1';
-import { раскладкаГлавного, атрибутыТелефона } from './phone-settings.js?v=23.90.53-species.1';
-import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.90.53-species.1';
-import './phone-home-edit.js?v=23.90.53-species.1';
-import { buildMessengerHTML } from './messenger.js?v=23.90.53-species.1';
-import { владелецИгрок } from '../phone-owner.js?v=23.90.53-species.1';
-import { рукаНомера } from '../phone-hand.js?v=23.90.53-species.1';
-import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.53-species.1';
-import { безШапокСообщения } from './msg-parts.js?v=23.90.53-species.1';
-import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.90.53-species.1';
-import { операцииСначалаНовые } from './wallet-transfers.js?v=23.90.53-species.1';
-import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.90.53-species.1';
-import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.90.53-species.1';
-import { buildCalendarApp } from './calendar.js?v=23.90.53-species.1';
-import { приложениеМузыки } from './music.js?v=23.90.53-species.1';
-import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.90.53-species.1';
+import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.54-species.1';
+import { форматВремени } from '../units.js?v=23.90.54-species.1';
+import { английский } from '../i18n.js?v=23.90.54-species.1';
+import { settings } from '../settings.js?v=23.90.54-species.1';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.90.54-species.1';
+import { G_ICONS } from './icons.js?v=23.90.54-species.1';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.54-species.1';
+import { раскладкаГлавного, атрибутыТелефона } from './phone-settings.js?v=23.90.54-species.1';
+import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.90.54-species.1';
+import './phone-home-edit.js?v=23.90.54-species.1';
+import { buildMessengerHTML } from './messenger.js?v=23.90.54-species.1';
+import { владелецИгрок, телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.54-species.1';
+import { черновойЧат } from '../phone-draft-chat.js?v=23.90.54-species.1';
+import { естьHudБлок } from '../hud-block.js?v=23.90.54-species.1';
+import { рукаНомера } from '../phone-hand.js?v=23.90.54-species.1';
+import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.54-species.1';
+import { безШапокСообщения } from './msg-parts.js?v=23.90.54-species.1';
+import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.90.54-species.1';
+import { операцииСначалаНовые } from './wallet-transfers.js?v=23.90.54-species.1';
+import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.90.54-species.1';
+import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.90.54-species.1';
+import { buildCalendarApp } from './calendar.js?v=23.90.54-species.1';
+import { приложениеМузыки } from './music.js?v=23.90.54-species.1';
+import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.90.54-species.1';
 
 
-import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.90.53-species.1';
+import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.90.54-species.1';
 
 // Мессенджер как приложение телефона: возвращает только внутренности
 // (полоса чатов + тела переписок), без обёртки вкладки.
@@ -166,8 +168,8 @@ function buildWalletApp(wallet, owner, sceneDate = '') {
 // --- Календарь ---------------------------------------------------------------
 // Живёт в render/calendar.js; отсюда его по-прежнему берёт альманах
 // (render/medieval.js).
-export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.90.53-species.1';
-import { ближайшиеДела } from './calendar.js?v=23.90.53-species.1';
+export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.90.54-species.1';
+import { ближайшиеДела } from './calendar.js?v=23.90.54-species.1';
 
 // Слухи города: то, что модель и так пишет в мир, — последние десять, свежие
 // сверху. Экран — анонимная лента соцсети. Два раздела вкладками
@@ -321,10 +323,28 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
   const topChatOwner = Object.keys(ownerVotes).sort((a, b) => ownerVotes[b] - ownerVotes[a])[0] || '';
   const phoneOwner = (phone.owner && !/^(empty|none)$/i.test(phone.owner) ? phone.owner : '') || topChatOwner || mainCharName || '';
 
+  // Телефон самого игрока: писать в нём можно всегда, у каждого контакта — «Написать».
+  // Свой — по «Чей телефон», как в заметке следующему ответу и загрузке стилей.
+  const гдеТелефон = String(uid).startsWith('phone2-') ? 'phx' : 'cm';
+  const свойТелефон = телефонИгрокаЗдесь(гдеТелефон);
+  // Пустой чат из «Контактов» (phone-draft-chat.js): на экране и сверху, пока игрок не напишет.
+  const черновой = свойТелефон && Number.isInteger(доп.mesId) ? черновойЧат(доп.mesId, гдеТелефон) : '';
+  if (черновой && !Object.keys(chatsMap || {}).some(к => к.toLowerCase() === черновой.toLowerCase())) chatsMap = { [черновой]: { owner: phoneOwner, messages: [] }, ...(chatsMap || {}) };
+
   // Мессенджер собираем уже зная владельца: он задаёт и подпись, и сторону пузырей.
   // Чужая рука (phone-hand.js): у кого телефон в этом HUD — поле hd или кнопка игрока.
   const рука = рукаНомера({ номер: Number.isInteger(доп.mesId) ? доп.mesId : null, держатель: phone.holder, владелец: phoneOwner, игрок: getSafeUserName(), где: String(uid).startsWith('phone2-') ? 'phx' : 'cm' });
-  const messenger = buildMessengerHTML(chatsMap, uid, phoneOwner, sceneDate, phone.contacts, рука);
+  // «Другой ответ» (user-chat-ui.js): ответы, пришедшие запросом переписки этого свайпа.
+  const перегенерация = {};
+  try {
+    const чат = Number.isInteger(доп.mesId) ? globalThis.SillyTavern?.getContext?.()?.chat : null;
+    const сообщение = Array.isArray(чат) ? чат[доп.mesId] : null;
+    const записи = сообщение && сообщение.extra && Array.isArray(сообщение.extra.hud_uc_regen) ? сообщение.extra.hud_uc_regen : [];
+    // Только в последнем HUD: в старых ответить уже нельзя, кнопка только дразнила бы.
+    const последний = записи.length && !чат.slice(доп.mesId + 1).some(м => м && !м.is_user && !м.is_system && естьHudБлок(String(м.mes || '')));
+    if (последний) for (const з of записи) if (з && з.где === гдеТелефон && Array.isArray(з.ответ) && з.ответ.length) перегенерация[String(з.чат)] = з.ответ;
+  } catch (_) { /* без кнопки */ }
+  const messenger = buildMessengerHTML(chatsMap, uid, phoneOwner, sceneDate, phone.contacts, рука, { перегенерация });
 
 
   // Часы телефона — те же, что на плашке погоды: одно время сцены на весь HUD.
@@ -355,7 +375,8 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
   // ключей ещё нет, вели себя как «всё включено».
   const on = (key) => settings[key] !== false;
   // Переписка от лица игрока (user-chat-ui.js): карандаш «Новое сообщение».
-  const пишет = settings.userChat !== false;
+  // В своём телефоне игрока — всегда: настройка только про телефон персонажа.
+  const пишет = settings.userChat !== false || свойТелефон;
   // Где сейчас владелец: для «Погоды» и отметки «Вы здесь» на карте.
   const люди = Array.isArray(characters) ? characters : [];
   const совпадает = c => c && c['Имя'] && namesLikelySame(c['Имя'], phoneOwner);
@@ -384,7 +405,7 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
     on('phoneAppHealth') && { id: 'health', icon: G_ICONS.health, label: 'Здоровье', body: buildHealthApp(phone, доп.scene, characters, phoneOwner, доп.user) },
     on('phoneAppMessages') && { id: 'messages', icon: G_ICONS.chat, label: 'Сообщения', badge: unread,
       body: messenger || (emptyApp(G_ICONS.chat, 'В текущем повествовании нет переписок') + (пишет ? `<button type="button" class="hud-uc-start" data-uc="new">${G_ICONS.pen}<span>${владелецИгрок(phoneOwner) ? 'Новое сообщение' : 'Написать · ' + escapeHtml(имяБезПриставки(phoneOwner))}</span></button>` : '')) },
-    on('phoneAppContacts') && { id: 'contacts', icon: G_ICONS.person, label: 'Контакты',  body: buildContactsApp(phone.contacts, { владелец: имяБезПриставки(phoneOwner), чаты: чатыКонтактов }) },
+    on('phoneAppContacts') && { id: 'contacts', icon: G_ICONS.person, label: 'Контакты',  body: buildContactsApp(phone.contacts, { владелец: имяБезПриставки(phoneOwner), чаты: чатыКонтактов, написать: свойТелефон && on('phoneAppMessages') }) },
     on('phoneAppWallet') && { id: 'wallet',   icon: G_ICONS.card, label: 'Кошелёк',   body: buildWalletApp(phone.wallet, phoneOwner, sceneDate) },
     on('phoneAppCalendar') && { id: 'calendar', icon: G_ICONS.cal, label: 'Календарь', body: buildCalendarApp(phone.calendar, дляКалендаря, sceneDate, phoneOwner) },
     on('phoneAppGallery') && { id: 'gallery',  icon: G_ICONS.image, label: 'Галерея',   body: buildGalleryApp(phone.gallery, sceneDate) },

@@ -782,6 +782,8 @@ export const defaultSettings = {
   infoBlockBgStart: '#000000', infoBlockBgEnd: '#000000', infoBlockBgAlpha: 15,
   memoryBgStart: '#15121c', memoryBgEnd: '#0d0d14', memoryBgAlpha: 22,
   memoryAccent: '#8c5ad2', memoryGlowAlpha: 28, memoryBlur: 8, memoryMaxHeight: 0, tabMaxHeight: 0,
+  // Высота телефона в карточке, px; 0 — стандартная (610 на ПК, 520 на узком экране).
+  phoneHeight: 0, phoneHeightNarrow: 0,
 
   topBarBg: '#0f0f14', topBarAlpha: 25,
   tabsBg: '#000000', tabsAlpha: 15,

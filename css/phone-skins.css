@@ -216,6 +216,9 @@
 [data-hud-lock-date="off"] .hud-phone-lock-day { display: none; }
 .hud-pset-mini { flex: none; padding: 3px 7px; color: inherit; font: inherit; font-size: 10.5px; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 7px; background: color-mix(in srgb, currentColor 8%, transparent); cursor: pointer; }
 .hud-pset-mini[disabled] { opacity: .45; cursor: default; }
+/* Пояснение под строкой (высота экрана: для каких телефонов) и кнопка сброса. */
+.hud-pset-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin: 0; padding: 0 0 4px; font-size: 10.5px; line-height: 1.3; }
+.hud-pset-hint > span, p.hud-pset-hint { opacity: .7; min-width: 0; }
 
 /* Готовые темы: мини-телефон в цветах темы. */
 .hud-ptheme-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px 5px; margin-bottom: 8px; }
@@ -511,6 +514,17 @@
 @container hud-lock (max-height: 680px) { .hud-phone-lock-time { zoom: calc(var(--hud-lock-k, 1) * .85); } }
 @container hud-lock (max-height: 560px) { .hud-phone-lock-time, .hud-phone-lock-analog { zoom: calc(var(--hud-lock-k, 1) * .75); } }
 .hud-phone-lock-notifications { min-height: min(74px, 100%); flex-shrink: 0; }
+/* Низкий телефон («Высота телефона» до 360 px): отступы над часами, делами и
+   уведомлениями и вокруг «смахните» ужимаются — иначе подсказка и уведомление
+   уходили за нижний край. */
+@container hud-lock (max-height: 470px) {
+  .hud-phone-lock-time { margin-top: 3cqh; }
+  [data-hud-phone-clock="analog"] .hud-phone-lock-analog { margin-top: 2cqh; width: min(150px, 20cqh); height: min(150px, 20cqh); }
+  .hud-phone-lock-day { margin-top: 4px; }
+  .hud-phone-lock-next { margin-top: 6px; }
+  .hud-phone-lock-notifications { margin-top: 10px; }
+  .hud-phone-lock-swipe { padding: 8px 0 2px; gap: 5px; }
+}
 /* Узкий экран блокировки (узкая карточка в широком окне): «Сегодня · 16:00» — своей
    строкой, дело — под ним во всю ширину; раньше текст дела сыпался по букве. */
 @container hud-lock (max-width: 300px) { .hud-phone-next { grid-template-columns: 8px minmax(0, 1fr); } .hud-phone-next small { grid-column: 2; } }
