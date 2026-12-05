@@ -53,8 +53,17 @@ for (const режим of ['hud', 'all']) {
   const п = промт(режим);
   проверить(`${режим}: правило DETAIL в правилах`, п.includes(D.ПРАВИЛО_HUD_ПОДРОБНО.trim()) && п.indexOf('📝 DETAIL') > п.indexOf('## 📐 RULES') && п.indexOf('📝 DETAIL') < п.indexOf('## 🧾 SCHEMA'));
   проверить(`${режим}: стоит своей строкой после «сколько пунктов»`, /\n- 📝 DETAIL/.test(п) && п.indexOf('📏 HOW MANY ITEMS') < п.indexOf('📝 DETAIL'));
-  проверить(`${режим}: остальной промт не изменился`, п.replace(D.ПРАВИЛО_HUD_ПОДРОБНО, '') === выкл);
+  проверить(`${режим}: остальной промт не изменился (кроме размеров полей)`, п.replace(D.ПРАВИЛО_HUD_ПОДРОБНО, '').replace(D.НАПОМИНАНИЕ_HUD_ПОДРОБНО, '') === D.подробнееОписания(выкл));
+  проверить(`${режим}: описания «in a phrase» стали полными предложениями`, выкл.includes('in a phrase') && !п.includes('in a phrase') && !п.includes('one short line') && п.includes('in two or three full sentences'));
+  const безПравила = п.replace(D.ПРАВИЛО_HUD_ПОДРОБНО, '');
+  проверить(`${режим}: ярлыки «in a word or two» и «1-3 words» не тронуты`, (безПравила.match(/in a word or two/g) || []).length === (выкл.match(/in a word or two/g) || []).length && (безПравила.match(/1-3 words/g) || []).length === (выкл.match(/1-3 words/g) || []).length && (выкл.match(/in a word or two/g) || []).length > 0);
+  const нап = п.indexOf(D.НАПОМИНАНИЕ_HUD_ПОДРОБНО.trim());
+  проверить(`${режим}: напоминание с длинами в самом конце, перед языком`, нап > п.indexOf('## 🧾 SCHEMA') && нап < п.indexOf('Write all HUD values') && п.indexOf('Write all HUD values') - нап < D.НАПОМИНАНИЕ_HUD_ПОДРОБНО.length + 20);
 }
+проверить('длины как в её подробных HUD: Th 150-250, D 250-400', /Th\) about 150-250 characters/.test(D.ПРАВИЛО_HUD_ПОДРОБНО) && /\(D\)[^.]*250-400/.test(D.ПРАВИЛО_HUD_ПОДРОБНО) && /Th about 150-250/.test(D.НАПОМИНАНИЕ_HUD_ПОДРОБНО));
+проверить('короткий прошлый HUD не повторять, «nc» один раз уступает', /do not imitate their brevity/.test(D.ПРАВИЛО_HUD_ПОДРОБНО) && /instead of "nc"/.test(D.ПРАВИЛО_HUD_ПОДРОБНО));
+проверить('выкл: описания полей прежние, напоминания нет', выкл.includes('in a phrase or two') && !выкл.includes('DETAIL is on'));
+проверить('напоминание тоже без слэшей и обратных кавычек', !/[\\`]/.test(D.НАПОМИНАНИЕ_HUD_ПОДРОБНО));
 проверить('reply: в инструкции HUD правила нет', !промт('reply').includes('📝 DETAIL'));
 проверить('короткая инструкция: правило остаётся', промт('all', { hudPromptShort: true }).includes('📝 DETAIL'));
 проверить('английский интерфейс модели: правило остаётся', промт('all', { hudPromptShort: false, language: 'en' }).includes('📝 DETAIL'));
