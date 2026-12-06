@@ -193,7 +193,10 @@
   .hud-phone-input-bar.is-user-chat { gap: 4px; padding: 5px 4px; }
   .hud-phone-input-bar.is-user-chat .hud-uc-attach, .hud-phone-input-bar.is-user-chat .hud-uc-send { width: 22px; height: 22px; font-size: 1em; }
   .hud-phone-input-bar.is-user-chat .hud-uc-attach { font-size: 1.2em; }
-  .hud-phone-input-bar.is-user-chat .hud-uc-field { padding: 4px 6px; }
+  /* Скругление 14px: в одну строку (~28px) — та же «таблетка», а длинный текст
+     растит поле в рамку со скруглёнными углами. С 999px (base.css, узкий блок
+     .hud-phone-inputfield) многострочное поле становилось кругом и резало текст. */
+  .hud-phone-input-bar.is-user-chat .hud-uc-field { padding: 4px 6px; border-radius: 14px; }
   .hud-phone-input-bar.is-user-chat .hud-uc-input { font-size: .92em; }
   .hud-uc-field .hud-uc-me { display: none; }
   /* Шапке «Сообщений» с карандашом не хватает места: без значка приложения и
@@ -211,7 +214,10 @@
   .hud-phone-input-bar.is-user-chat { gap: 4px; padding: 5px 4px; }
   .hud-phone-input-bar.is-user-chat .hud-uc-attach, .hud-phone-input-bar.is-user-chat .hud-uc-send { width: 22px; height: 22px; font-size: 1em; }
   .hud-phone-input-bar.is-user-chat .hud-uc-attach { font-size: 1.2em; }
-  .hud-phone-input-bar.is-user-chat .hud-uc-field { padding: 4px 6px; }
+  /* Скругление 14px: в одну строку (~28px) — та же «таблетка», а длинный текст
+     растит поле в рамку со скруглёнными углами. С 999px (base.css, узкий блок
+     .hud-phone-inputfield) многострочное поле становилось кругом и резало текст. */
+  .hud-phone-input-bar.is-user-chat .hud-uc-field { padding: 4px 6px; border-radius: 14px; }
   .hud-phone-input-bar.is-user-chat .hud-uc-input { font-size: .92em; }
   .hud-uc-field .hud-uc-me { display: none; }
   /* Шапке «Сообщений» с карандашом не хватает места: без значка приложения и
