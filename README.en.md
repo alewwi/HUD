@@ -675,7 +675,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.55-omega.1**:
+Test branch `omegaverse` — **23.90.56-omega.1**:
 
 - 🍼 In baby traits a male omega who carries is now "Dad", not "Mom"; same-sex parents get their names next to the label; "fa: unknown" is no longer the father's name.
 
@@ -685,7 +685,9 @@ Test branch `omegaverse` — **23.90.55-omega.1**:
 
 - 🐺 Omegaverse: secondary sex (alpha, beta, omega and your own kinds), scent, bond and nest in the card; heat and rut with their own calendar and the "Fuse" block; everything editable in ✎ mode. How to install — see "Test branch: omegaverse".
 
-The main version is **23.90.55**:
+The main version is **23.90.56**:
+
+- 🩸 The x-ray no longer mistakes someone else's blood (split knuckles, a bite, a cut) for blood inside, and its blood dictionary is bigger.
 
 - 🪜 "Allow" in trust stages updates the plate again and opens exactly one stage. ✎ A trust number you set yourself outranks an opened stage: the edit lowers the ceiling, and a drop from your edit is no longer a scar. 📱 A sent message no longer stays in the phone's input field, a long field on phones is no longer a circle, and the model no longer writes an extra phone reply for you.
 

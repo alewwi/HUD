@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.56-omega.1 — 2026-12-06
+
+### Changed
+- The branch is updated to the main version 23.90.56: the x-ray no longer draws blood inside because of split knuckles, bites or phrases like "engorged with blood".
+
 ## 23.90.55-omega.1 — 2026-12-06
 
 ### Changed
@@ -46,6 +51,12 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 
 ### Fixed
 - 🍼 **Baby traits for a male omega.** The carrying parent used to be labelled "Mom" even when he was a male omega. Now the label follows their sex: a male omega is "Dad". If both parents are the same sex, a name stands next to it so two "Dads" don't get mixed up, and if the father is unknown, the carrying parent is marked "carrying". "fa: unknown", "неизвестно" or "?" is no longer taken for the father's name.
+
+## 23.90.56 — 2026-12-06
+
+### Fixed
+- 🩸 **The x-ray no longer mistakes someone else's blood for blood inside.** The word "blood" next to a body word used to be enough: knuckles split in a fight, a bite or a cut, and the x-ray drew blood at the entrance. Now the HUD checks what the word "blood" is closer to: the vagina, or a wound, hand, face or clothes. If the scene has a bleeding wound ("Health" and "Illnesses and injuries" count too), "blood on the thighs" or "on the sheets" with no other sign is taken as blood from that wound. Memories and other people's blood are not drawn either.
+- 📖 **A bigger blood dictionary.** "Engorged with blood", "a stimulant in the blood", "blood pounding in the temples", "blood-red", "smells of blood", "blood test", "drinks blood" and their Russian versions no longer count as a wound. Body words are no longer found inside other Russian words. First-time blood and direct words ("her vagina is bleeding") show as before.
 
 ## 23.90.55 — 2026-12-06
 
