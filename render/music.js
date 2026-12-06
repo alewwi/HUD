@@ -17,20 +17,20 @@
 // версии HUD, и сохраняется в файле чата. Запрос идёт с флагом
 // window.__tavernOSHudSkipInject: инструкция HUD в него не попадает.
 
-import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.59-omega.1';
-import { settings } from '../settings.js?v=23.90.59-omega.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.59-omega.1';
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.59-omega.1';
-import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.59-omega.1';
-import { hudHasCombat } from './combat.js?v=23.90.59-omega.1';
-import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.59-omega.1';
-import { английский } from '../i18n.js?v=23.90.59-omega.1';
-import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.59-omega.1';
-import { ключСообщения } from '../chronicle.js?v=23.90.59-omega.1';
+import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.60-omega.1';
+import { settings } from '../settings.js?v=23.90.60-omega.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.60-omega.1';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.60-omega.1';
+import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.60-omega.1';
+import { hudHasCombat } from './combat.js?v=23.90.60-omega.1';
+import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.60-omega.1';
+import { английский } from '../i18n.js?v=23.90.60-omega.1';
+import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.60-omega.1';
+import { ключСообщения } from '../chronicle.js?v=23.90.60-omega.1';
 import { норм, нормНазв, ключТрека, вСписке, переключить, безЗапрещённых, строкиВкуса, языкПесен, правилоЯзыка, мемныйРежим, правилоМемов,
-  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.59-omega.1';
-import { станцииСцены } from './music-radio.js?v=23.90.59-omega.1';
-import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.59-omega.1';
+  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.60-omega.1';
+import { станцииСцены } from './music-radio.js?v=23.90.60-omega.1';
+import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.60-omega.1';
 
 export { музыкаХода, норм, нормНазв };
 
@@ -679,7 +679,7 @@ function проза(message, предел = 1200) {
 }
 
 // Что ещё видит модель, кроме сцены: сообщения, карточка, персона, лорбуки —
-// по настройкам «Музыки сцены». Помощники — те же, что у «Спросить про сюжет».
+// по настройкам «Музыки сцены». Помощники — те же, что у «Ассистента».
 async function собратьКонтекстМузыки(ctx, chat, индекс) {
   const сколько = Math.max(0, Math.min(30, parseInt(settings.musicContextMessages ?? 1, 10) || 0));
   const сообщения = [];
@@ -693,7 +693,7 @@ async function собратьКонтекстМузыки(ctx, chat, индек�
   let карточка = null, персона = '';
   if (нуженПомощник) {
     try {
-      const A = await import('./assistant.js?v=23.90.59-omega.1');
+      const A = await import('./assistant.js?v=23.90.60-omega.1');
       if (settings.musicIncludeCard === true) карточка = A.карточкаПерсонажа(ctx);
       if (settings.musicIncludePersona === true) персона = A.персонаИгрока(ctx);
     } catch (e) { console.warn('[TavernOS HUD] музыка: карточка и персона', e); }
