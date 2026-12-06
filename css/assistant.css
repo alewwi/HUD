@@ -139,10 +139,12 @@
 .hud-as-tool.is-done svg { opacity: 1; }
 .hud-as-tool .hud-as-mv { transform-box: fill-box; transform-origin: center; animation: 1.5s ease-in-out infinite paused; }
 .hud-as-tool.is-copy .hud-as-mv { animation-name: hud-as-slip; }
+.hud-as-tool.is-edit .hud-as-mv { animation-name: hud-as-write; transform-origin: 0 100%; }
 .hud-as-tool.is-again .hud-as-mv { animation-name: hud-as-turnover; animation-timing-function: linear; }
 .hud-as-tool.is-branch .hud-as-mv { animation-name: hud-as-grow; stroke-dasharray: 1; }
 .hud-as-tool.is-trash .hud-as-mv { animation-name: hud-as-lid; transform-origin: 10% 100%; }
 @keyframes hud-as-slip { 0%, 100% { transform: none; } 50% { transform: translate(-2.5px, -2.5px); } }
+@keyframes hud-as-write { 0%, 100% { transform: none; } 25% { transform: translate(1px, -1px) rotate(-7deg); } 50% { transform: translate(2.5px, 0); } 75% { transform: translate(1px, -1px) rotate(6deg); } }
 @keyframes hud-as-turnover { to { transform: rotate(360deg); } }
 @keyframes hud-as-grow { 0%, 100% { stroke-dashoffset: 0; } 55% { stroke-dashoffset: 0; } 56% { stroke-dashoffset: 1; } }
 @keyframes hud-as-lid { 0%, 70%, 100% { transform: none; } 35% { transform: rotate(-16deg); } }
@@ -157,6 +159,24 @@
 .hud-as-win.is-touch .hud-as-tool { width: 44px; height: 44px; }
 .hud-as-win.is-touch .hud-as-tools { margin-block: -8px -6px; }
 .hud-as-win.is-touch .hud-ask-log:not(.is-picking) :is(.hud-ask-q, .hud-ask-a) { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* Правка своего сообщения: тот же пузырь, раскрытый в поле. Пальцем нижнее поле на
+   это время уходит: с клавиатурой на экране места хватает только одному. */
+.hud-as-edit { align-self: flex-end; width: 100%; max-width: 480px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+/* Под полем лежит невидимая копия текста (data-text): по ней растёт высота. */
+.hud-as-edit-bubble { box-sizing: border-box; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); max-height: calc(var(--as-edit-h, 240px) + 8px); padding: 4px; border-radius: 16px 16px 4px 16px; color: #fff; background: var(--as-fill); overflow: hidden; }
+.hud-as-edit-bubble::after { content: attr(data-text) ' '; visibility: hidden; pointer-events: none; white-space: pre-wrap; }
+.hud-as-edit-bubble::after, .hud-modal.hud-as .hud-as-edit textarea.hud-as-edit-text { grid-area: 1 / 1; box-sizing: border-box; min-width: 0; min-height: 42px; margin: 0; padding: 9px 12px; border: 0; font: inherit; font-size: 13px; line-height: 1.5; letter-spacing: normal; overflow-wrap: anywhere; }
+.hud-modal.hud-as .hud-as-edit textarea.hud-as-edit-text {
+  display: block; width: 100%; max-width: none; height: 100%; max-height: none; resize: none; overflow: auto; overscroll-behavior: contain;
+  border-radius: 12px 12px 2px 12px; outline: none; box-shadow: none; color: #fff; caret-color: #fff; background: rgba(0, 0, 0, .26);
+}
+.hud-modal.hud-as .hud-as-edit textarea.hud-as-edit-text:focus-visible { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .75); }
+.hud-as-edit .hud-as-acts { gap: 6px; margin-top: 0; }
+.hud-as-edit .hud-as-btn { flex: 1 1 auto; padding-inline: 10px; font-size: 12px; }
+.hud-as-win:is(.is-narrow, .is-slim) .hud-as-edit .hud-as-btn.is-main { flex-basis: 100%; }
+.hud-as-win.is-narrow .hud-as-edit-bubble::after, .hud-modal.hud-as.hud-as-win.is-narrow .hud-as-edit textarea.hud-as-edit-text { font-size: 16px; }
+.hud-as-win.is-touch:has(.hud-as-edit) .hud-as-compose { display: none; }
 
 /* Удаление: у каждого сообщения кружок, отмеченное гаснет и зачёркивается. */
 .hud-ask-log.is-picking .hud-as-tools { display: none; }

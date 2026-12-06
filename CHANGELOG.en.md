@@ -4,6 +4,14 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.61 — 2026-12-07
+
+### New
+- ✏️ **You can edit your own message to the assistant.** There is a pencil under it in the assistant window: the text is edited right in place. "Save and ask" makes the assistant answer again, now to the corrected text, and the messages below stay. "Just save" changes only your text. If the new answer does not arrive, the previous one stays.
+
+### Fixed
+- ❓ A long question to the assistant is no longer cut after 4,000 characters: up to 12,000 now fit.
+
 ## 23.90.60 — 2026-12-06
 
 ### New
