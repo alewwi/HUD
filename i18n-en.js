@@ -1385,7 +1385,6 @@ export const СЛОВАРЬ_EN = {
   "Его текст стоит в «Из лора». Нажмите «Разобрать моделью» — модель соберёт анкету вида": "Its text is now in «From lore». Press «Parse with the model» and the model will build the species profile",
   "Кто разбирает": "Who parses", "Обновить список подключений": "Refresh the connection list", "Токенов ответа": "Reply tokens",
   "Как у HUD — модель чата": "Same as the HUD: the chat model", "Модель чата": "The chat model", "Подключение не найдено": "Connection not found",
-  "Профиля из «Какая модель пишет HUD» больше нет в Таверне. Выберите подключение в «Кто разбирает»": "The profile from “Which model writes the HUD” is no longer in SillyTavern. Pick a connection in “Who parses”",
   "Выбранного подключения больше нет в Таверне. Выберите другое в «Кто разбирает»": "The chosen connection is no longer in SillyTavern. Pick another one in “Who parses”",
   "В этой Таверне нет Connection Manager — выберите «Модель чата»": "This SillyTavern has no Connection Manager: choose “The chat model”",
   "В карточке и лорбуке этого чата нет текста о цикле и беременности. Вставьте лор вручную": "The card and lorebook of this chat have no text about the cycle and pregnancy. Paste the lore by hand",

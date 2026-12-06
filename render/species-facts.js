@@ -10,10 +10,10 @@
 // кладку, роды или вылупление. Модель плохо держит сроки в месяцы и годы —
 // HUD подсказывает их каждый ход, как течку у омегаверса.
 
-import { естьВиды } from '../species.js?v=23.90.54-species.2';
-import { календарьЧеловека, фактВида, видЧеловека, эквНеделя } from './species-calendar.js?v=23.90.54-species.2';
-import { датаЗачатия, датаЗачатияРаскрытая, родыЧьи } from './conception.js?v=23.90.54-species.2';
-import { getSafeUserName } from '../utils.js?v=23.90.54-species.2';
+import { естьВиды } from '../species.js?v=23.90.54-species.3';
+import { календарьЧеловека, фактВида, видЧеловека, эквНеделя } from './species-calendar.js?v=23.90.54-species.3';
+import { датаЗачатия, датаЗачатияРаскрытая, родыЧьи } from './conception.js?v=23.90.54-species.3';
+import { getSafeUserName } from '../utils.js?v=23.90.54-species.3';
 
 function конецЧата() {
   try { const chat = window.SillyTavern?.getContext?.()?.chat; return Array.isArray(chat) ? chat.length - 1 : null; } catch (_) { return null; }

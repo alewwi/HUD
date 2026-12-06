@@ -21,12 +21,12 @@
 //   • Беременность ставит цикл на паузу до родов или вылупления; после неё
 //     следующий эструс — не раньше, чем через полсрока.
 
-import { разборХода } from './carryover.js?v=23.90.54-species.2';
-import { моментСцены } from './intimacy.js?v=23.90.54-species.2';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.54-species.2';
-import { namesLikelySame } from '../names.js?v=23.90.54-species.2';
-import { flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.54-species.2';
-import { ДЕНЬ, срокМс, видИзПоля, событияПоля, видыИзНастроек, УСЛОВИЯ_ВИДА } from '../species.js?v=23.90.54-species.2';
+import { разборХода } from './carryover.js?v=23.90.54-species.3';
+import { моментСцены } from './intimacy.js?v=23.90.54-species.3';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.54-species.3';
+import { namesLikelySame } from '../names.js?v=23.90.54-species.3';
+import { flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.54-species.3';
+import { ДЕНЬ, срокМс, видИзПоля, событияПоля, видыИзНастроек, УСЛОВИЯ_ВИДА } from '../species.js?v=23.90.54-species.3';
 
 const огр = (x, a, b) => Math.max(a, Math.min(b, x));
 /** Доля 0–1 от строки: тот же ответ на ту же строку. */

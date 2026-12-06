@@ -676,7 +676,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.54-species.2**:
+Test branch `species` — **23.90.54-species.3**:
+
+- 🔌 "Same as the HUD" in "Who parses" no longer fails when the HUD model's profile was deleted from SillyTavern: the lore is parsed by the chat model.
 
 - 📖 "From lore" takes text from any SillyTavern lorebook (the "Take from" list), and a lorebook in "📥 From file" is no longer rejected. 🔌 "Who parses" and "Reply tokens" right in the window: by default the lore is parsed by the HUD model, not the main connection. Entries about the cycle and offspring from a long lorebook come first.
 

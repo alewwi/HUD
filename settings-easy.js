@@ -21,12 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.54-species.2';
-import { escapeHtml } from './utils.js?v=23.90.54-species.2';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.54-species.2';
-import { т } from './i18n.js?v=23.90.54-species.2';
-import { выборСводки } from './summary-fields.js?v=23.90.54-species.2';
-import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.54-species.2';
+import { settings, defaultSettings } from './settings.js?v=23.90.54-species.3';
+import { escapeHtml } from './utils.js?v=23.90.54-species.3';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.54-species.3';
+import { т } from './i18n.js?v=23.90.54-species.3';
+import { выборСводки } from './summary-fields.js?v=23.90.54-species.3';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.54-species.3';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,

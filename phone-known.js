@@ -12,10 +12,10 @@
 // Каждое имя предлагается не больше ПОКАЗОВ раз за чат (метаданные чата):
 // если модель решила, что человек владельцу не знаком, заметка не висит вечно.
 
-import { namesLikelySame, настоящееИмяКонтакта } from './names.js?v=23.90.54-species.2';
-import { имяБезПриставки } from './utils.js?v=23.90.54-species.2';
+import { namesLikelySame, настоящееИмяКонтакта } from './names.js?v=23.90.54-species.3';
+import { имяБезПриставки } from './utils.js?v=23.90.54-species.3';
 
-import { наСдвиг } from './chat-shift.js?v=23.90.54-species.2';
+import { наСдвиг } from './chat-shift.js?v=23.90.54-species.3';
 export const КЛЮЧ_МЕТЫ = 'hud_known_contacts';
 // Удалили сообщения выше (chat-shift.js): «at» — ответ, для которого имя
 // предложили; свайпы того же ответа показ не тратят. Номер — за сдвигом,

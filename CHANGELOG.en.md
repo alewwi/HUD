@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.54-species.3 — 2026-12-06
+
+### Fixed
+- "Parse with the model" with "Same as the HUD" no longer fails with "Connection not found" when the profile from "Which model writes the HUD" was deleted from SillyTavern: the lore is parsed by the chat model, as the "Who parses" list says.
+
 ## 23.90.54-species.2 — 2026-12-06
 
 ### Added

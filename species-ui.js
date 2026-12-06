@@ -13,12 +13,12 @@
 //   • «В файл» и «Из файла» — обмен анкетами: собрал вид — отдал другим.
 // Формат анкеты — species.js (нормализовать).
 
-import { settings } from './settings.js?v=23.90.54-species.2';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны } from './utils.js?v=23.90.54-species.2';
-import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА } from './species.js?v=23.90.54-species.2';
-import { превьюВида } from './render/species-block.js?v=23.90.54-species.2';
-import { подключитьСтили } from './css-loader.js?v=23.90.54-species.2';
-import { т } from './i18n.js?v=23.90.54-species.2';
+import { settings } from './settings.js?v=23.90.54-species.3';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны } from './utils.js?v=23.90.54-species.3';
+import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА } from './species.js?v=23.90.54-species.3';
+import { превьюВида } from './render/species-block.js?v=23.90.54-species.3';
+import { подключитьСтили } from './css-loader.js?v=23.90.54-species.3';
+import { т } from './i18n.js?v=23.90.54-species.3';
 
 let основа = null;
 const список = () => { if (!Array.isArray(settings.speciesProfiles)) settings.speciesProfiles = []; return settings.speciesProfiles; };
@@ -322,7 +322,7 @@ export function открытьОкно() {
     if (act === 'export') return выгрузить(с);
     if (act === 'lore') return панельЛора();
     if (act === 'delete' && с) {
-      const { уверены } = await import('./confirm-erase.js?v=23.90.54-species.2');
+      const { уверены } = await import('./confirm-erase.js?v=23.90.54-species.3');
       if (!await уверены({ что: с.name || 'этот вид', текст: 'Анкета пропадёт; у этого вида в карточках снова станет человеческая биология.' })) return;
       settings.speciesProfiles = список().filter(x => x !== с);
       показать(); сохранить(); return;
@@ -411,7 +411,8 @@ export function открытьОкно() {
     const заполнить = () => {
       профильСписок.innerHTML = опцииПодключений();
       профильСписок.value = выбранноеПодключение();
-      if (String(settings.speciesLoreProfile || 'hud') !== профильСписок.value) { settings.speciesLoreProfile = профильСписок.value; основа?.saveSettings?.(); }
+      // Пустой список (Connection Manager ещё не отдал профили) — настройку не трогаем.
+      if (профилиПодключений().length && String(settings.speciesLoreProfile || 'hud') !== профильСписок.value) { settings.speciesLoreProfile = профильСписок.value; основа?.saveSettings?.(); }
     };
     заполнить();
     профильСписок.addEventListener('change', () => { settings.speciesLoreProfile = профильСписок.value || 'hud'; основа?.saveSettings?.(); });
@@ -508,16 +509,21 @@ function профилиПодключений(ctx = window.SillyTavern?.getConte
 }
 
 /**
- * Куда идёт разбор: { профиль: id|'', имя, ошибка }. Профиль пропал из
- * Таверны — ошибка с подсказкой, а не тихий уход в модель чата.
+ * Куда идёт разбор: { профиль: id|'', имя, ошибка }.
+ * «Как у HUD»: профиля HUD нет (удалили) или нет Connection Manager — модель
+ * чата, как делает и сам HUD (settings-ui сбрасывает пропавший regenProfileId),
+ * и как написано в списке. Свой выбранный профиль пропал — ошибка с подсказкой,
+ * а не тихий уход в модель чата.
  */
 export function подключениеЛора(ctx, выбор = settings.speciesLoreProfile, профили = профилиПодключений(ctx)) {
   const в = String(выбор || 'hud');
   const id = в === 'hud' ? String(settings.regenProfileId || '') : в === 'chat' ? '' : в;
   if (!id) return { профиль: '', имя: '' };
   const п = (профили || []).find(x => x && String(x.id) === id);
-  if (!п) return { профиль: '', имя: '', ошибка: в === 'hud' ? 'Профиля из «Какая модель пишет HUD» больше нет в Таверне. Выберите подключение в «Кто разбирает».' : 'Выбранного подключения больше нет в Таверне. Выберите другое в «Кто разбирает».' };
-  if (typeof ctx?.ConnectionManagerRequestService?.sendRequest !== 'function') return { профиль: '', имя: '', ошибка: 'В этой Таверне нет Connection Manager — выберите «Модель чата».' };
+  const естьСлужба = typeof ctx?.ConnectionManagerRequestService?.sendRequest === 'function';
+  if (в === 'hud' && (!п || !естьСлужба)) return { профиль: '', имя: '' };
+  if (!п) return { профиль: '', имя: '', ошибка: 'Выбранного подключения больше нет в Таверне. Выберите другое в «Кто разбирает».' };
+  if (!естьСлужба) return { профиль: '', имя: '', ошибка: 'В этой Таверне нет Connection Manager — выберите «Модель чата».' };
   return { профиль: id, имя: п.name || id };
 }
 
@@ -639,7 +645,7 @@ async function загрузитьЛорбук(имя) {
 // Этот чат: поля карточек (в группе — участников) и все книги, которые HUD
 // читает для чата (книга чата и карточки, встроенные, глобальные, книги HUD).
 async function записиЧата() {
-  const { подтянутьЛор, записиЛора } = await import('./render/canon.js?v=23.90.54-species.2');
+  const { подтянутьЛор, записиЛора } = await import('./render/canon.js?v=23.90.54-species.3');
   try { await подтянутьЛор({ заново: true }); } catch (_) { /* без лорбуков — только карточки */ }
   const ctx = window.SillyTavern?.getContext?.();
   const карточки = Array.isArray(ctx?.characters) ? ctx.characters : [];
