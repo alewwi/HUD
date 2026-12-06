@@ -4,6 +4,17 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.57 — 2026-12-06
+
+### Improved
+- 💊 **The emergency pill now takes ovulation into account.** It used to cut the chance of conception to almost nothing on the first day, even on the day of ovulation. In real life the pill only delays ovulation: once it has started, there is nothing left to delay. Now the pill works as before well ahead of ovulation, is weaker a day or two before it, and hardly helps on the day itself or after (33% → 30%). The card explains why. Acts already counted do not change.
+- 💊 **The HUD better understands that the pill was taken after sex.** It used to look only at the scene clock; now it also uses the order of messages, so a lagging clock, a missing hour or a date in words no longer hides the pill. A pill taken before sex does not count. The remedy can be named earlier ("ran to the pharmacy for emergency contraception") and followed by a plain "swallowed the pill".
+- 💊 The pill is recognised in the present tense ("takes", "swallows") and in any word order ("oral emergency contraceptive").
+
+### Fixed
+- 💊 **Hidden and deleted messages no longer cancel the pill.** If the turn with the pill was hidden (`/hide`, MemoryBooks) or a message above it was deleted, the HUD could forget the pill and bring the full chance back.
+- 💊 **Fewer false "took it".** "Demanded that she take it", "would have taken", "lied that she took it", memories, "took a shower and hid the Plan B" and "took out the Plan B" no longer count as taking the pill.
+
 ## 23.90.56 — 2026-12-06
 
 ### Fixed

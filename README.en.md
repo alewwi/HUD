@@ -666,7 +666,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.56**:
+The latest version is **23.90.57**:
+
+- 💊 The emergency pill takes ovulation into account: it is weaker just before ovulation and hardly helps on the day itself. The HUD better understands that it was taken after sex and does not forget it when its message is hidden or another one above is deleted.
 
 - 🩸 The x-ray no longer mistakes someone else's blood (split knuckles, a bite, a cut) for blood inside, and its blood dictionary is bigger.
 
