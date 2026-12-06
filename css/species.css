@@ -221,6 +221,15 @@ body.no-blur .hud-modal.hud-species-modal { background-color: var(--hud-paper-2,
 .spe-tools { display: flex; flex-wrap: wrap; gap: 6px; }
 .spe-lore { display: grid; gap: 8px; padding: 10px; border-radius: 10px; background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 7%, transparent); border: 1px dashed color-mix(in srgb, var(--hud-accent, #8c5ad2) 40%, transparent); }
 .spe-lore[hidden] { display: none; }
+/* «Откуда взять»: этот чат или любой лорбук Таверны — во всю ширину, кнопки под ним. */
+.spe-lore-pick { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; min-width: 0; font-size: 13.5px; white-space: nowrap; }
+.spe-lore-pick select { flex: 1 1 auto; min-width: 0; max-width: none; margin: 0; padding-right: 20px; text-overflow: ellipsis; background-image: url('/img/down-arrow.svg'); background-repeat: no-repeat; background-position: right 6px center; background-size: 8px 5px; }
+/* «Кто разбирает» + ↻ в одну строку, ниже токены и «Разобрать моделью». */
+.spe-lore-conn { align-items: center; }
+.spe-lore-conn .spe-lore-pick { flex: 1 1 calc(100% - 46px); }
+.spe-lore-refresh { flex: none; min-width: 32px; min-height: 32px; }
+.spe-lore-tok { display: flex; align-items: center; gap: 8px; font-size: 13.5px; white-space: nowrap; }
+.spe-lore-tok input { width: 88px; margin: 0; font-variant-numeric: tabular-nums; }
 .spe-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 @media (min-width: 680px) {
   .spe-layout { grid-template-columns: 270px minmax(0, 1fr); align-items: start; }

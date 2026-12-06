@@ -13,12 +13,12 @@
 //   • «В файл» и «Из файла» — обмен анкетами: собрал вид — отдал другим.
 // Формат анкеты — species.js (нормализовать).
 
-import { settings } from './settings.js?v=23.90.54-species.1';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны } from './utils.js?v=23.90.54-species.1';
-import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА } from './species.js?v=23.90.54-species.1';
-import { превьюВида } from './render/species-block.js?v=23.90.54-species.1';
-import { подключитьСтили } from './css-loader.js?v=23.90.54-species.1';
-import { т } from './i18n.js?v=23.90.54-species.1';
+import { settings } from './settings.js?v=23.90.54-species.2';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны } from './utils.js?v=23.90.54-species.2';
+import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА } from './species.js?v=23.90.54-species.2';
+import { превьюВида } from './render/species-block.js?v=23.90.54-species.2';
+import { подключитьСтили } from './css-loader.js?v=23.90.54-species.2';
+import { т } from './i18n.js?v=23.90.54-species.2';
 
 let основа = null;
 const список = () => { if (!Array.isArray(settings.speciesProfiles)) settings.speciesProfiles = []; return settings.speciesProfiles; };
@@ -322,7 +322,7 @@ export function открытьОкно() {
     if (act === 'export') return выгрузить(с);
     if (act === 'lore') return панельЛора();
     if (act === 'delete' && с) {
-      const { уверены } = await import('./confirm-erase.js?v=23.90.54-species.1');
+      const { уверены } = await import('./confirm-erase.js?v=23.90.54-species.2');
       if (!await уверены({ что: с.name || 'этот вид', текст: 'Анкета пропадёт; у этого вида в карточках снова станет человеческая биология.' })) return;
       settings.speciesProfiles = список().filter(x => x !== с);
       показать(); сохранить(); return;
@@ -347,6 +347,17 @@ export function открытьОкно() {
     if (!файл) return;
     try {
       const данные = JSON.parse(await файл.text());
+      // Лорбук (или карточка с книгой) — не анкета: его текст идёт в «Из лора»,
+      // анкету из него собирает модель.
+      const книга = книгаИзФайла(данные);
+      if (книга) {
+        const итог = лорДляВида(записиИзКниги(книга));
+        if (!итог.текст) throw new Error('в лорбуке нет включённых записей с текстом');
+        const имя = файл.name.replace(/\.json$/i, '');
+        вставитьЛор(панельЛора(true), итог, имя);
+        основа?.showHudToast?.('info', 'Это лорбук, а не анкета', 'Его текст стоит в «Из лора». Нажмите «Разобрать моделью» — модель соберёт анкету вида.');
+        return;
+      }
       const виды = Array.isArray(данные?.profiles) ? данные.profiles : Array.isArray(данные) ? данные : [данные];
       const годные = виды.filter(в => в && typeof в === 'object' && (в.name || в.word));
       if (!годные.length) throw new Error('в файле нет анкет вида');
@@ -372,25 +383,62 @@ export function открытьОкно() {
   }
 
   // --- Из лора: модель раскладывает текст в анкету -------------------------------
-  function панельЛора() {
+  // открыть=true — только открыть (файл лорбука из «Из файла»), без закрытия повторным вызовом.
+  function панельЛора(открыть = false) {
     const п = $('.spe-lore');
-    if (!п.hidden) { п.hidden = true; return; }
+    if (!п.hidden) { if (!открыть) п.hidden = true; return п; }
     п.hidden = false;
     п.innerHTML = `<label class="spe-wide">Текст о биологии вида — вставьте лор или возьмите из карточки и лорбука
         <textarea class="text_pole spe-lore-text" rows="7" placeholder="Цикл, эструс, беременность, кладка, инкубация — всё, что есть в лоре"></textarea></label>
-      <div class="spe-tools">
-        <button type="button" class="hud-theme-act spe-lore-world">📖 Взять из карточки и лорбука</button>
+      <div class="spe-tools spe-lore-src">
+        <label class="spe-lore-pick">Откуда взять
+          <select class="text_pole spe-lore-book"><option value="">Карточка и лорбуки этого чата</option></select></label>
+        <button type="button" class="hud-theme-act spe-lore-world">📖 Взять текст</button>
+      </div>
+      <div class="spe-tools spe-lore-conn">
+        <label class="spe-lore-pick">Кто разбирает
+          <select class="text_pole spe-lore-profile"></select></label>
+        <button type="button" class="spe-mini spe-lore-refresh" title="Обновить список подключений" aria-label="Обновить список подключений">↻</button>
+        <label class="spe-lore-tok">Токенов ответа
+          <input type="number" class="text_pole spe-lore-tokens" min="256" max="16000" step="256" inputmode="numeric"></label>
         <button type="button" class="hud-theme-act spe-lore-go">✨ Разобрать моделью</button>
       </div>
       <div class="hud-modal-note spe-lore-state" hidden></div>`;
-    п.querySelector('.spe-lore-world').addEventListener('click', async () => {
+    // Подключение и токены для разбора — свои настройки окна, по умолчанию как у HUD.
+    const профильСписок = п.querySelector('.spe-lore-profile');
+    // Пропавший профиль: список встаёт на «Как у HUD» — и настройка следом, чтобы
+    // следующий разбор шёл туда, что видно в списке.
+    const заполнить = () => {
+      профильСписок.innerHTML = опцииПодключений();
+      профильСписок.value = выбранноеПодключение();
+      if (String(settings.speciesLoreProfile || 'hud') !== профильСписок.value) { settings.speciesLoreProfile = профильСписок.value; основа?.saveSettings?.(); }
+    };
+    заполнить();
+    профильСписок.addEventListener('change', () => { settings.speciesLoreProfile = профильСписок.value || 'hud'; основа?.saveSettings?.(); });
+    п.querySelector('.spe-lore-refresh').addEventListener('click', заполнить);
+    const токены = п.querySelector('.spe-lore-tokens');
+    токены.value = String(токеновЛора());
+    токены.addEventListener('change', () => { settings.speciesLoreMaxTokens = токеновЛора(токены.value); токены.value = String(settings.speciesLoreMaxTokens); основа?.saveSettings?.(); });
+    const выбор = п.querySelector('.spe-lore-book');
+    // Все лорбуки Таверны: книгу вида часто не подключают к чату — её выбирают здесь.
+    списокЛорбуков().then((имена) => {
+      if (!выбор.isConnected) return;
+      выбор.insertAdjacentHTML('beforeend', имена.map(н => `<option value="${escapeHtml(н)}">📖 ${escapeHtml(н)}</option>`).join(''));
+    });
+    п.querySelector('.spe-lore-world').addEventListener('click', async (e) => {
+      const кн = e.currentTarget;
+      const книга = выбор.value;
+      кн.disabled = true;
       try {
-        const { текстыМира } = await import('./render/canon.js?v=23.90.54-species.1');
-        const про = /цикл|эструс|течк|овуляц|менстру|беремен|вынаш|зачат|зароды|кладк|яйц|инкубац|вылуп|рожд|роды|потомств|размнож|cycle|estrus|heat|ovulat|menstru|pregnan|gestat|concept|embryo|clutch|egg|incubat|hatch|birth|offspring|breed/i;
-        const тексты = текстыМира().map(т => т.текст).filter(т => про.test(т));
-        п.querySelector('.spe-lore-text').value = тексты.join('\n\n').slice(0, 14000);
-        if (!тексты.length) основа?.showHudToast?.('warning', 'Ничего не нашлось', 'В карточке и лорбуке этого чата нет текста о цикле и беременности. Вставьте лор вручную.');
+        const записи = книга ? записиИзКниги(await загрузитьЛорбук(книга)) : await записиЧата();
+        const итог = лорДляВида(записи);
+        if (!итог.текст) {
+          основа?.showHudToast?.('warning', 'Ничего не нашлось', книга ? 'В этом лорбуке нет включённых записей с текстом.' : 'В карточке и лорбуках этого чата нет текста. Выберите лорбук в списке или вставьте лор вручную.');
+          return;
+        }
+        вставитьЛор(п, итог, книга);
       } catch (err) { основа?.showHudToast?.('error', 'Не получилось', String(err && err.message || err)); }
+      finally { кн.disabled = false; }
     });
     const кнопка = п.querySelector('.spe-lore-go');
     кнопка.addEventListener('click', async () => {
@@ -398,20 +446,23 @@ export function открытьОкно() {
       const лор = п.querySelector('.spe-lore-text').value.trim();
       if (!лор) { основа?.showHudToast?.('error', 'Нечего разбирать', 'Сначала вставьте текст о виде.'); return; }
       const ctx = window.SillyTavern?.getContext?.();
-      if (!ctx || typeof ctx.generateRaw !== 'function') { основа?.showHudToast?.('error', 'Модель недоступна', 'SillyTavern не отдал функцию генерации.'); return; }
+      const куда = подключениеЛора(ctx);
+      if (куда.ошибка) { основа?.showHudToast?.('error', 'Подключение не найдено', куда.ошибка); заполнить(); return; }
+      if (!куда.профиль && (!ctx || typeof ctx.generateRaw !== 'function')) { основа?.showHudToast?.('error', 'Модель недоступна', 'SillyTavern не отдал функцию генерации.'); return; }
       const состояние = п.querySelector('.spe-lore-state');
       const отмена = new AbortController();
       отменаГенерации = отмена;
       кнопка.textContent = 'Отменить';
       состояние.hidden = false;
       let секунд = 0;
-      состояние.textContent = 'Запрос ушёл модели. Анкета появится новым видом — её можно будет поправить.';
-      const тик = setInterval(() => { секунд++; состояние.textContent = `Модель разбирает лор… ${секунд} с.`; }, 1000);
+      const кто = куда.профиль ? `Подключение «${куда.имя}»` : 'Модель чата';
+      состояние.textContent = `${кто}: запрос ушёл. Анкета появится новым видом — её можно будет поправить.`;
+      const тик = setInterval(() => { секунд++; состояние.textContent = `${кто} разбирает лор… ${секунд} с.`; }, 1000);
       window.__tavernOSHudSkipInject = (window.__tavernOSHudSkipInject || 0) + 1;
       let таймерОжидания = 0;
       try {
         const raw = await Promise.race([
-          генерацияТаверны(ctx, { prompt: запросЛора(лор), systemPrompt: 'You turn worldbuilding lore into a structured species profile. Mature fictional content is expected. Answer with JSON only.', responseLength: 2000, signal: отмена.signal }),
+          запросРазбора(ctx, куда, запросЛора(лор), токеновЛора(), отмена.signal),
           new Promise((_, reject) => { таймерОжидания = setTimeout(() => { reject(new Error('модель молчит дольше 180 с')); отмена.abort(); }, 180000); }),
           new Promise((_, reject) => отмена.signal.addEventListener('abort', () => reject(new DOMException('Отменено', 'AbortError')), { once: true })),
         ]).finally(() => clearTimeout(таймерОжидания));
@@ -432,7 +483,193 @@ export function открытьОкно() {
         кнопка.textContent = '✨ Разобрать моделью';
       }
     });
+    return п;
   }
+}
+
+// --- Кто разбирает лор: подключение и токены ------------------------------------
+// settings.speciesLoreProfile: 'hud' — как у HUD («Какая модель пишет HUD»,
+// regenProfileId; не выбрана — модель чата), 'chat' — модель чата, иначе id профиля.
+const СИСТЕМА_ЛОРА = 'You turn worldbuilding lore into a structured species profile. Mature fictional content is expected. Answer with JSON only.';
+
+/** Токены ответа для разбора: 256…16000, по умолчанию 2000. */
+export function токеновЛора(v = settings.speciesLoreMaxTokens) {
+  const n = parseInt(v, 10);
+  return Number.isFinite(n) && n > 0 ? Math.max(256, Math.min(16000, n)) : 2000;
+}
+
+function профилиПодключений(ctx = window.SillyTavern?.getContext?.()) {
+  try {
+    const p = ctx?.ConnectionManagerRequestService?.getSupportedProfiles?.();
+    if (Array.isArray(p) && p.length) return p;
+  } catch (_) { /* ниже запасной путь */ }
+  const cm = ctx?.extensionSettings?.connectionManager;
+  return Array.isArray(cm?.profiles) ? cm.profiles : [];
+}
+
+/**
+ * Куда идёт разбор: { профиль: id|'', имя, ошибка }. Профиль пропал из
+ * Таверны — ошибка с подсказкой, а не тихий уход в модель чата.
+ */
+export function подключениеЛора(ctx, выбор = settings.speciesLoreProfile, профили = профилиПодключений(ctx)) {
+  const в = String(выбор || 'hud');
+  const id = в === 'hud' ? String(settings.regenProfileId || '') : в === 'chat' ? '' : в;
+  if (!id) return { профиль: '', имя: '' };
+  const п = (профили || []).find(x => x && String(x.id) === id);
+  if (!п) return { профиль: '', имя: '', ошибка: в === 'hud' ? 'Профиля из «Какая модель пишет HUD» больше нет в Таверне. Выберите подключение в «Кто разбирает».' : 'Выбранного подключения больше нет в Таверне. Выберите другое в «Кто разбирает».' };
+  if (typeof ctx?.ConnectionManagerRequestService?.sendRequest !== 'function') return { профиль: '', имя: '', ошибка: 'В этой Таверне нет Connection Manager — выберите «Модель чата».' };
+  return { профиль: id, имя: п.name || id };
+}
+
+function выбранноеПодключение() {
+  const в = String(settings.speciesLoreProfile || 'hud');
+  if (в === 'hud' || в === 'chat') return в;
+  return профилиПодключений().some(p => String(p.id) === в) ? в : 'hud';
+}
+
+function опцииПодключений() {
+  const профили = профилиПодключений();
+  const hudId = String(settings.regenProfileId || '');
+  const hudП = hudId && профили.find(p => String(p.id) === hudId);
+  const какHud = hudП ? `Как у HUD — ${hudП.name || hudП.id}` : 'Как у HUD — модель чата';
+  return `<option value="hud">${escapeHtml(какHud)}</option><option value="chat">Модель чата</option>`
+    + профили.map(p => `<option value="${escapeHtml(String(p.id))}">${escapeHtml(p.name || p.id)}</option>`).join('');
+}
+
+function запросРазбора(ctx, куда, prompt, токены, signal) {
+  if (куда.профиль) {
+    return ctx.ConnectionManagerRequestService.sendRequest(куда.профиль, [{ role: 'system', content: СИСТЕМА_ЛОРА }, { role: 'user', content: prompt }], токены,
+      { stream: false, extractData: true, includePreset: false, includeInstruct: true, signal });
+  }
+  return генерацияТаверны(ctx, { prompt, systemPrompt: СИСТЕМА_ЛОРА, responseLength: токены, signal });
+}
+
+// Ответ подключения бывает строкой или объектом { content, reasoning } (GLM,
+// DeepSeek кладут JSON в рассуждения) — берём текст, где есть «{».
+export function текстОтветаЛора(raw) {
+  if (typeof raw === 'string') return raw;
+  if (!raw || typeof raw !== 'object') return '';
+  const основной = typeof raw.content === 'string' ? raw.content
+    : Array.isArray(raw.content) ? raw.content.map(c => (c && c.text) || '').join('')
+      : (raw.text || raw.choices?.[0]?.message?.content || raw.choices?.[0]?.text || '');
+  if (String(основной).includes('{')) return String(основной);
+  const мысли = raw.reasoning || raw.reasoning_content || raw.choices?.[0]?.message?.reasoning_content || '';
+  return String(мысли).includes('{') ? String(мысли) : String(основной || '');
+}
+
+// --- Лор для анкеты: какие книги есть, записи книги, отбор текста -----------------
+// Записи книги Таверны (лорбук .json или встроенная книга карточки) → [{ название, текст }].
+// Выключенные и пустые записи не берём.
+export function записиИзКниги(данные) {
+  const e = данные && данные.entries;
+  const все = Array.isArray(e) ? e : (e && typeof e === 'object' ? Object.values(e) : []);
+  return все.filter(з => з && typeof з === 'object' && !з.disable && з.enabled !== false && String(з.content || '').trim())
+    .map(з => ({ название: String(з.comment || з.name || '').trim(), текст: String(з.content).trim() }));
+}
+
+// Это лорбук или карточка с книгой, а не анкета вида: у анкет нет entries.
+export function книгаИзФайла(данные) {
+  if (!данные || typeof данные !== 'object' || Array.isArray(данные) || данные.profiles || данные.tavernosSpecies) return null;
+  if (данные.entries && typeof данные.entries === 'object') return данные;
+  const к = данные.data && данные.data.character_book;
+  if (к && к.entries) return к;
+  return null;
+}
+
+// Слова о размножении: записи с ними идут модели первыми, остальной лор — пока есть место.
+const ПРО_РАЗМНОЖЕНИЕ = /цикл|эструс|течк|овуляц|менстру|беремен|вынаш|зачат|зароды|эмбрион|кладк|яйц|инкубац|вылуп|рожд|роды|родов|потомств|размнож|гнезд|детёныш|младен|cycle|estrus|oestrus|ovulat|menstru|pregnan|gestat|concept|fertil|embryo|clutch|\beggs?\b|incubat|hatch|birth|offspring|breed|reproduct|litter|nest|infant|newborn|mating/gi;
+const ПРЕДЕЛ_ЛОРА = 14000;
+
+/**
+ * Текст для «Разобрать моделью»: сначала записи о цикле и потомстве (больше
+ * совпадений — выше), потом остальные, пока влезает в предел; в тексте — в
+ * порядке книги, каждая с названием. → { текст, взято, всего }.
+ */
+export function лорДляВида(записи, предел = ПРЕДЕЛ_ЛОРА) {
+  // Одна и та же запись могла прийти дважды (книга карточки и она же лорбуком) — один раз.
+  const были = new Set();
+  const список = (Array.isArray(записи) ? записи : []).filter((з) => {
+    const т = з && String(з.текст || '').trim();
+    if (!т || были.has(т)) return false;
+    были.add(т); return true;
+  });
+  const счёт = (з) => (String(з.название || '').match(ПРО_РАЗМНОЖЕНИЕ) || []).length * 3 + (String(з.текст).match(ПРО_РАЗМНОЖЕНИЕ) || []).length;
+  const кусок = (з) => (з.название ? `## ${з.название}\n` : '') + String(з.текст).trim();
+  const порядок = список.map((з, i) => ({ i, с: счёт(з), т: кусок(з) })).sort((а, б) => б.с - а.с || а.i - б.i);
+  const взятые = [];
+  let длина = 0;
+  for (const з of порядок) {
+    const плюс = з.т.length + (взятые.length ? 2 : 0);
+    if (длина + плюс > предел) {
+      // Первая же запись больше предела — берём её начало, чтобы текст был.
+      if (!взятые.length) { взятые.push({ ...з, т: з.т.slice(0, предел) }); длина = предел; }
+      continue;
+    }
+    взятые.push(з); длина += плюс;
+  }
+  взятые.sort((а, б) => а.i - б.i);
+  return { текст: взятые.map(з => з.т).join('\n\n'), взято: взятые.length, всего: список.length };
+}
+
+// Имена всех лорбуков Таверны, по алфавиту.
+async function списокЛорбуков() {
+  let имена = [];
+  try { const wi = await import('/scripts/world-info.js'); if (Array.isArray(wi.world_names)) имена = wi.world_names.slice(); } catch (_) { /* старая Таверна — ниже запасной путь */ }
+  if (!имена.length) {
+    try {
+      const ctx = window.SillyTavern?.getContext?.();
+      const заголовки = typeof ctx?.getRequestHeaders === 'function' ? ctx.getRequestHeaders() : { 'Content-Type': 'application/json' };
+      const r = await fetch('/api/settings/get', { method: 'POST', headers: заголовки, body: '{}' });
+      const д = r.ok ? await r.json() : null;
+      if (Array.isArray(д?.world_names)) имена = д.world_names.slice();
+    } catch (_) { /* без списка — остаётся «этот чат» */ }
+  }
+  return [...new Set(имена.filter(н => typeof н === 'string' && н))].sort((а, б) => а.localeCompare(б));
+}
+
+async function загрузитьЛорбук(имя) {
+  const ctx = window.SillyTavern?.getContext?.();
+  try { if (typeof ctx?.loadWorldInfo === 'function') { const д = await ctx.loadWorldInfo(имя); if (д) return д; } } catch (_) { /* ниже — запрос напрямую */ }
+  const заголовки = typeof ctx?.getRequestHeaders === 'function' ? ctx.getRequestHeaders() : { 'Content-Type': 'application/json' };
+  const r = await fetch('/api/worldinfo/get', { method: 'POST', headers: заголовки, body: JSON.stringify({ name: имя }), cache: 'no-cache' });
+  if (!r.ok) throw new Error('Таверна не отдала лорбук «' + имя + '»');
+  return r.json();
+}
+
+// Этот чат: поля карточек (в группе — участников) и все книги, которые HUD
+// читает для чата (книга чата и карточки, встроенные, глобальные, книги HUD).
+async function записиЧата() {
+  const { подтянутьЛор, записиЛора } = await import('./render/canon.js?v=23.90.54-species.2');
+  try { await подтянутьЛор({ заново: true }); } catch (_) { /* без лорбуков — только карточки */ }
+  const ctx = window.SillyTavern?.getContext?.();
+  const карточки = Array.isArray(ctx?.characters) ? ctx.characters : [];
+  let свои = [];
+  try {
+    const г = ctx?.groupId != null && Array.isArray(ctx.groups) ? ctx.groups.find(x => x && String(x.id) === String(ctx.groupId)) : null;
+    свои = г && Array.isArray(г.members) ? карточки.filter(c => c && г.members.includes(c.avatar))
+      : (ctx?.characterId != null && карточки[ctx.characterId] ? [карточки[ctx.characterId]] : []);
+  } catch (_) { свои = []; }
+  const записи = [];
+  for (const c of свои) {
+    for (const к of ['description', 'personality', 'scenario']) {
+      const т = String((c.data && c.data[к]) || c[к] || '').trim();
+      if (т) записи.push({ название: '', текст: т });
+    }
+  }
+  for (const з of записиЛора()) записи.push({ название: з.название, текст: з.текст });
+  return записи;
+}
+
+// Текст в поле «Из лора» и строка, откуда он и сколько взято.
+// книга — имя лорбука или '' (карточка и лорбуки чата).
+function вставитьЛор(п, итог, книга) {
+  п.querySelector('.spe-lore-text').value = итог.текст;
+  const с = п.querySelector('.spe-lore-state');
+  с.hidden = false;
+  const откуда = книга ? `Из «${книга}»` : 'Из карточки и лорбуков чата';
+  с.textContent = итог.взято < итог.всего
+    ? `${откуда} взято записей: ${итог.взято} из ${итог.всего}. Сначала про цикл и потомство, остальное не влезло. Текст можно поправить, потом «Разобрать моделью».`
+    : `${откуда} взято записей: ${итог.взято}. Текст можно поправить, потом «Разобрать моделью».`;
 }
 
 /** Запрос модели: лор → анкета вида в формате species.js. */
@@ -478,7 +715,7 @@ ${лор.slice(0, 14000)}`;
 
 /** Ответ модели → сырая анкета (до нормализации) или null. */
 export function разобратьОтвет(raw) {
-  const s = String(raw ?? '').replace(/<think>[\s\S]*?<\/think>/gi, '');
+  const s = текстОтветаЛора(raw ?? '').replace(/<think>[\s\S]*?<\/think>/gi, '');
   const a = s.indexOf('{'), b = s.lastIndexOf('}');
   if (a < 0 || b <= a) return null;
   let о;

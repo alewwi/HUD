@@ -4,6 +4,18 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.54-species.2 — 2026-12-06
+
+### Added
+- 🧬 "From lore" in "Species biology": a "Take from" list with the card and lorebooks of this chat or any SillyTavern lorebook, even one not linked to the chat.
+- 🧬 "Who parses" and "Reply tokens" right in "From lore". By default the lore is parsed by the same model that writes the HUD ("Which model writes the HUD"); you can pick the chat model or any connection profile.
+
+### Fixed
+- The "Take from the card and lorebook" button failed at once and filled in nothing.
+- A lorebook picked in "📥 From file" is no longer rejected with "the file has no species profiles": its text goes into "From lore", and the model builds the profile.
+- From a long lorebook the entries about the cycle, pregnancy, laying and offspring are taken first, so they are no longer cut off at the text limit.
+- "Parse with the model" went to the chat's main connection instead of the HUD model; a reply with the JSON in the reasoning (GLM, DeepSeek) is parsed too.
+
 ## 23.90.54-species.1 — 2026-12-05
 
 ### Changed

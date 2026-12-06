@@ -361,6 +361,10 @@ export const defaultSettings = {
   // беременностью — фазы цикла, ранний эструс, пути вынашивания (живорождение,
   // кладка). Пусто — у всех человеческая биология, промт не меняется.
   speciesProfiles: [],
+  // «Из лора» в окне видов: кто разбирает лор в анкету — 'hud' (как у HUD,
+  // regenProfileId), 'chat' (модель чата) или id профиля подключения; токены ответа.
+  speciesLoreProfile: 'hud',
+  speciesLoreMaxTokens: 2000,
   underwearView: 'set',
   underwearVeil: true,
   enableLife: true,
