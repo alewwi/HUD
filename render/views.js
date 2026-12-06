@@ -7,18 +7,19 @@
 // старые сборщики, а здесь только новые. Данные те же, что у прежних видов,
 // — модель ничего нового не пишет. Оформление — css/views.css.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.57-species.1';
-import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки } from '../utils.js?v=23.90.57-species.1';
-import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.57-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.57-species.1';
-import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.90.57-species.1';
-import { settings } from '../settings.js?v=23.90.57-species.1';
-import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.90.57-species.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.57-species.1';
-import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.90.57-species.1';
-import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.90.57-species.1';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.90.57-species.1';
-import { разобратьМаску } from './notice-dice.js?v=23.90.57-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.90.58-species.1';
+import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки } from '../utils.js?v=23.90.58-species.1';
+import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.90.58-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.58-species.1';
+import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.90.58-species.1';
+import { settings } from '../settings.js?v=23.90.58-species.1';
+import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.90.58-species.1';
+import { точкиПоТексту } from './look.js?v=23.90.58-species.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.58-species.1';
+import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.90.58-species.1';
+import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.90.58-species.1';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.90.58-species.1';
+import { разобратьМаску } from './notice-dice.js?v=23.90.58-species.1';
 
 // Порядок — как строки идут в карточке (character.js → FIELD_ORDER, вкладка
 // «Память» — сверху вниз), чтобы в «Кастомизации» блоки шли так же.
@@ -611,11 +612,12 @@ const ОБЛАСТИ_ТЕЛА = [
 ];
 // Центр зоны на фигуре 90×190: спереди, иначе сзади. Стопы у пятен не
 // заведены — ставим под икрами.
-function центрЗоны(id) {
+function центрЗоны(id, имя = '') {
   const п = ПЯТНА[id];
-  if (id === 'feet') return [[38.5, 182], [51.5, 182]];
+  if (id === 'feet') return точкиПоТексту([[38.5, 182], [51.5, 182]], 'f', имя);
   if (!п) return null;
-  return (п.f || п.b).map(([x, y]) => [x, y]);
+  // «Левое плечо» — только левое.
+  return точкиПоТексту(п.f || п.b, п.f ? 'f' : 'b', имя).map(([x, y]) => [x, y]);
 }
 const ФИГУРА = '<circle cx="45" cy="16" r="11"/><path d="M45 28v4"/><rect x="26" y="34" width="38" height="60" rx="16"/><path d="M26 44 16 96M64 44l10 52"/><path d="M36 92l-2 90M54 92l2 90"/>';
 const СИЛУЭТ_МЯГКИЙ = '<ellipse cx="45" cy="16" rx="10" ry="12"/><rect x="40.5" y="26" width="9" height="10" rx="3"/><path d="M27 41q18-7 36 0 5 3 4 9-4 12-6 22-2 9 1 20-17 9-34 0 3-11 1-20-2-10-6-22-1-6 4-9Z"/><path d="M25 43q-8 2-9 14l-2.5 26q-.5 7 2 12h5.5q1-6 1.5-12l3-22Z"/><path d="M65 43q8 2 9 14l2.5 26q.5 7-2 12h-5.5q-1-6-1.5-12l-3-22Z"/><path d="M30 89q-1.5 22 1.5 43 1.5 8 1 16-1 17 2 32h8q.5-15 .7-32 .6-8 1-16l.8-32Z"/><path d="M60 89q1.5 22-1.5 43-1.5 8-1 16 1 17-2 32h-8q-.5-15-.7-32-.6-8-1-16l-.8-32Z"/>';
@@ -647,7 +649,7 @@ export function видКартыТела(value, вид) {
     по.forEach((з, i) => (i % 2 ? ряд.push(з) : ряд.unshift(з)));
     return `<div class="hud-v hud-v-bm is-words"><div class="hud-v-cloud">${ряд.map(з => `<span class="hud-v-word" style="--h:${жар(з.v)};--r:${((hudHashSeed(з.имя) % 7) - 3)}deg" title="${титул(з)}">${escapeHtml(з.имя)}<sup>${з.v}</sup>${з.трендТекст ? `<small>${escapeHtml(з.трендТекст)}</small>` : ''}</span>`).join('')}</div></div>`;
   }
-  const наФигуре = числовые.map(з => ({ з, точки: з.id ? центрЗоны(з.id) : null })).filter(x => x.точки);
+  const наФигуре = числовые.map(з => ({ з, точки: з.id ? центрЗоны(з.id, з.имя) : null })).filter(x => x.точки);
   if (вид === 'dots') {
     const id = новыйId('bm');
     const точки = наФигуре.map(({ з, точки }) => точки.map(([x, y]) => `<g class="spot" style="--h:${жар(з.v)}"><circle class="halo" cx="${x}" cy="${y}" r="${(4 + з.v * 0.9).toFixed(1)}" fill="url(#${id}h)"/><circle class="dot" cx="${x}" cy="${y}" r="${(1.6 + з.v * 0.25).toFixed(1)}"/><title>${титул(з)}</title></g>`).join('')).join('');

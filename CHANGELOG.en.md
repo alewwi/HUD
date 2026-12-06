@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.58-species.1 — 2026-12-06
+
+### Changed
+- The branch is updated to the main version 23.90.58: hair on the figure is as long as described (shoulders, waist, hips, knees), new options in "My look"; clothes and marks on the body map are drawn more accurately.
+
 ## 23.90.57-species.1 — 2026-12-06
 
 ### Changed
@@ -90,6 +95,20 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - Kicks come only for live-bearing species and follow the share of the species' term: a species with a short term feels them sooner, one with a long term later. Eggs inside don't kick.
   - Body cues of pregnancy follow that share too and stop once the eggs are laid.
   - Human week milestones ("first movements at week 18" and so on) are not suggested for such beings; the doctor visit reminder stays.
+
+## 23.90.58 — 2026-12-06
+
+### Improved
+- 💇 **Hair on the figure is as long as described.** Any long hair used to be drawn down to the shoulder blades, even when the text said "to the waist". Now the HUD understands how far it goes: chin, shoulders, shoulder blades, waist, hips, knees or the floor. It also knows "waist-length", "past her shoulders" and "60 cm". Ponytails and braids can be long too, for men as well. If three descriptions in a row give a different length (a haircut, hair grown out), the drawing changes at once.
+- 💇 **"My look" in customization:** "Length" now has "Chin-length", "Mid-back", "Waist-length", "Hip-length" and "Knee-length". Plain "Long" now takes the exact length from the description.
+- 👗 **Clothes on the body map are drawn more accurately.** The parser is rewritten: every item has its own colour and state. "A coat over a suit", "a white shirt and black trousers pulled down", "jacket, vest and tie taken off" no longer get mixed up. Skirts, dresses, coats and robes have hems. New: pajamas, jumpsuits, bodysuits, towels, military, school and medical uniforms, armour. A white shirt no longer shows through a dark jacket.
+- 💋 **Marks sit where they belong.** "Left shoulder" is on the left, "back of the thigh" is at the back, "knuckles" are on the hand rather than the whole arm. Neighbouring marks no longer overlap, and colourless icons are visible on dark.
+
+### Fixed
+- 💇 **A bun the text no longer mentions.** If hair is described anew without a bun ("thick hair down to the waist"), the figure no longer keeps the old hairstyle. Loose hair is noticed in the "Clothing" field too.
+- 💇 Short hair with a compound colour ("short platinum-white hair" in Russian) was not recognised as short. Gray eyes, a pink ribbon or a height of "185 cm" no longer affect hair colour and length.
+- 👗 An item in a pocket, on a chair or in the hallway is no longer drawn on the body. "Without a tie and slacks" does not take the slacks off. A soldier with only boots named is no longer drawn undressed.
+- 🧺 The wardrobe in "Daily life" does not record towels or items mentioned in passing, and counts an item once per turn.
 
 ## 23.90.57 — 2026-12-06
 

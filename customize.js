@@ -5,26 +5,26 @@
 // грузится через import() при первом открытии окна (загрузитьКастомизацию):
 // при старте ни окно, ни пример HUD не нужны.
 
-import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.90.57-species.1';
-import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.57-species.1';
-import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.90.57-species.1';
-import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.90.57-species.1';
-import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.90.57-species.1';
-import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.90.57-species.1';
-import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.90.57-species.1';
-import { makeFontOptions } from './fonts.js?v=23.90.57-species.1';
-import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.90.57-species.1';
-import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.90.57-species.1';
-import { порядокГрупп } from './tabs-order.js?v=23.90.57-species.1';
-import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.90.57-species.1';
-import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.90.57-species.1';
-import { hudБлоки } from './hud-block.js?v=23.90.57-species.1';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.57-species.1';
-import { новыеСверху } from './render/carryover.js?v=23.90.57-species.1';
-import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.90.57-species.1';
-import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.90.57-species.1';
-import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.90.57-species.1';
-import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.90.57-species.1';
+import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.90.58-species.1';
+import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.58-species.1';
+import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.90.58-species.1';
+import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.90.58-species.1';
+import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.90.58-species.1';
+import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.90.58-species.1';
+import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.90.58-species.1';
+import { makeFontOptions } from './fonts.js?v=23.90.58-species.1';
+import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.90.58-species.1';
+import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.90.58-species.1';
+import { порядокГрупп } from './tabs-order.js?v=23.90.58-species.1';
+import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.90.58-species.1';
+import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.90.58-species.1';
+import { hudБлоки } from './hud-block.js?v=23.90.58-species.1';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.58-species.1';
+import { новыеСверху } from './render/carryover.js?v=23.90.58-species.1';
+import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.90.58-species.1';
+import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.90.58-species.1';
+import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.90.58-species.1';
+import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.90.58-species.1';
 // Пример HUD на языке интерфейса: английский — в режиме ENG (i18n.js).
 // Язык из таблицы переводчика: английский пример с переведёнными кусками
 // (render/sample-translate.js), пересобирается при смене языка или файла.
@@ -37,16 +37,16 @@ const пример = () => {
   return примерТаблицы;
 };
 const текстПримера = (s) => (ключЯзыкаТаблицы() ? отобразитьСтроку(s, (к) => строкаТаблицы(к) || к) : s);
-import { задатьПримерСемьи } from './render/conception.js?v=23.90.57-species.1';
-import { задатьПримерЗаметок } from './turn-notes.js?v=23.90.57-species.1';
-import { задатьПримерМета } from './sample-meta.js?v=23.90.57-species.1';
-import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.90.57-species.1';
-import { привязатьИсторию } from './render/intimacy.js?v=23.90.57-species.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.57-species.1';
-import { собратьРисунок } from './render/lazy-svg.js?v=23.90.57-species.1';
-import { attachHelpMarks } from './help.js?v=23.90.57-species.1';
-import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.90.57-species.1';
-import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.90.57-species.1';
+import { задатьПримерСемьи } from './render/conception.js?v=23.90.58-species.1';
+import { задатьПримерЗаметок } from './turn-notes.js?v=23.90.58-species.1';
+import { задатьПримерМета } from './sample-meta.js?v=23.90.58-species.1';
+import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.90.58-species.1';
+import { привязатьИсторию } from './render/intimacy.js?v=23.90.58-species.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.58-species.1';
+import { собратьРисунок } from './render/lazy-svg.js?v=23.90.58-species.1';
+import { attachHelpMarks } from './help.js?v=23.90.58-species.1';
+import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.90.58-species.1';
+import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.90.58-species.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyCardUiState, applyThemeColors, getStContextSafe, lastLazyThunks, readCardUiState, renderHUD, saveSettings, РАЗДЕЛИТЕЛИ, РАМКИ_ПОРТРЕТА, УГЛЫ_ШАПКИ, видыМенялись, выбор, перерисоватьКарточкиЧата, путьУзла.
@@ -428,7 +428,7 @@ function обликИгрока() {
   return `<details class="hud-custom-sub hud-smooth"><summary>Мой облик (силуэт игрока)</summary><div class="hud-theme-grid">`
     + пункт('кожа', 'Тон кожи', [['', 'Из описания'], ['0', 'Очень светлый'], ['1', 'Светлый'], ['2', 'Оливковый'], ['3', 'Смуглый'], ['4', 'Тёмный'], ['5', 'Очень тёмный']], облик.кожа)
     + пункт('волосы', 'Волосы', [['', 'Из описания'], ['чёрные', 'Чёрные'], ['тёмные', 'Тёмные'], ['каштановые', 'Каштановые'], ['русые', 'Русые'], ['светлые', 'Светлые'], ['платиновые', 'Платиновые'], ['пепельные', 'Пепельные'], ['рыжие', 'Рыжие'], ['с проседью', 'С проседью'], ['седые', 'Седые'], ['розовые', 'Розовые'], ['синие', 'Синие'], ['зелёные', 'Зелёные'], ['фиолетовые', 'Фиолетовые']], облик.волосы)
-    + пункт('длина', 'Длина', [['', 'Из описания'], ['короткие', 'Короткие'], ['средние', 'До плеч'], ['длинные', 'Длинные'], ['нет', 'Без волос']], облик.длина)
+    + пункт('длина', 'Длина', [['', 'Из описания'], ['короткие', 'Короткие'], ['подбородок', 'До подбородка'], ['средние', 'До плеч'], ['длинные', 'Длинные'], ['спина', 'До лопаток'], ['пояс', 'До пояса'], ['бёдра', 'До бёдер'], ['колени', 'До колен'], ['нет', 'Без волос']], облик.длина)
     + пункт('вид', 'Причёска', [['', 'Из описания'], ['гладкие', 'Распущенные'], ['волны', 'Волны'], ['кудри', 'Кудри'], ['пучок', 'Пучок'], ['хвост', 'Хвост'], ['коса', 'Коса'], ['назад', 'Зачёсаны назад']], облик.вид)
     + пункт('сложение', 'Сложение', [['', 'Из описания'], ['хрупкое', 'Хрупкое'], ['среднее', 'Среднее'], ['крепкое', 'Крепкое'], ['пышное', 'Пышное']], облик.сложение)
     + `</div><div class="hud-theme-presets-note">Силуэт игрока виден в его вкладке во время близости, если «Силуэт карты тела» — «По внешности». Модель ничего нового не пишет.</div></details>`;
