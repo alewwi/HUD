@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.59-omega.1 — 2026-12-06
+
+### Changed
+- The branch is updated to the main version 23.90.59: the conception chance no longer drops when the emergency pill was only planned.
+
 ## 23.90.58-omega.1 — 2026-12-06
 
 ### Changed
@@ -61,6 +66,12 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 
 ### Fixed
 - 🍼 **Baby traits for a male omega.** The carrying parent used to be labelled "Mom" even when he was a male omega. Now the label follows their sex: a male omega is "Dad". If both parents are the same sex, a name stands next to it so two "Dads" don't get mixed up, and if the father is unknown, the carrying parent is marked "carrying". "fa: unknown", "неизвестно" or "?" is no longer taken for the father's name.
+
+## 23.90.59 — 2026-12-06
+
+### Fixed
+- 💊 **The conception chance no longer drops because of a pill someone only meant to take.** A mere mention of emergency contraception in Protection ("didn't let her go to the pharmacy", "thinking of buying it", "not needed") used to count as taken. Now only a pill actually taken lowers the chance.
+- 💊 "Decided to take the pill" no longer means it was taken, and "took him in" during sex next to a thought of the pill is no longer read as taking it.
 
 ## 23.90.58 — 2026-12-06
 
