@@ -5,23 +5,24 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.90.59';
-import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.59';
-import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.59';
-import { заметкаЗакреплённого } from './pinned-fields.js?v=23.90.59';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.59';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.59';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.59';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.59';
-import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.59';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.59';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.59';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.59';
-import { сводкаВыключена } from './summary-fields.js?v=23.90.59';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.59';
-import { getSafeUserName } from './utils.js?v=23.90.59';
-import { строкиПропусков } from './hud-check.js?v=23.90.59';
-import { безУбранного } from './cleared-fields.js?v=23.90.59';
+import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.90.60';
+import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.60';
+import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.60';
+import { заметкаЗакреплённого } from './pinned-fields.js?v=23.90.60';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.60';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.60';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.60';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.60';
+import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.60';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.60';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.60';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.60';
+import { сводкаВыключена } from './summary-fields.js?v=23.90.60';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.60';
+import { getSafeUserName } from './utils.js?v=23.90.60';
+import { строкиПропусков } from './hud-check.js?v=23.90.60';
+import { безУбранного } from './cleared-fields.js?v=23.90.60';
+import { запомнитьHUD } from './request-memory.js?v=23.90.60';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в
@@ -803,7 +804,8 @@ export async function handleHudRegenButton(regenBtn) {
               }));
             } catch (e) { console.warn('[TavernOS HUD] пропуски для перегенерации', e); }
           }
-          const strictBasePrompt = [основа.раскрытьИнструкцию(инструкция, соСнимком && объектСнимкаРеген ? строкаСнимка(объектСнимкаРеген, nsfwРеген, { толькоПометки: true, пометить: (к) => пометитьПамятьСнимка(к, chatData.slice(0, mesIdNum)) }) : ''), ...факты].join('\n');
+          const снимокРеген = соСнимком && объектСнимкаРеген ? строкаСнимка(объектСнимкаРеген, nsfwРеген, { толькоПометки: true, пометить: (к) => пометитьПамятьСнимка(к, chatData.slice(0, mesIdNum)) }) : '';
+          const strictBasePrompt = [основа.раскрытьИнструкцию(инструкция, снимокРеген), ...факты].join('\n');
 
           for (let i = startIndex; i <= mesIdNum; i++) {
           let msg = chatData[i];
@@ -972,6 +974,8 @@ export async function handleHudRegenButton(regenBtn) {
           основа.запомнитьВерсиюHUD(targetMessage, extractHudBlock(основа.текстСообщенияЧата(targetMessage)), 'до перегенерации');
           основа.updateMessageDataForCurrentSwipe(targetMessage, updatedFullText);
           отметитьГенерациюHUD(targetMessage);
+          // Этим запросом написан HUD — ассистенту, для «почему так» (request-memory.js).
+          if (settings.enableAssistant !== false && settings.assistantRequest !== false) { try { запомнитьHUD(targetMessage, { чат: '', цель: mesIdNum, тип: 'hud', тело: { messages: freshMessages }, части: [['facts', факты.join('\n')], ['snapshot', снимокРеген]] }); } catch (e) { console.warn('[TavernOS HUD] память запроса', e); } }
 
           const saveFn =
               (stContext && typeof stContext.saveChatConditional === 'function') ? stContext.saveChatConditional.bind(stContext) :

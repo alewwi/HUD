@@ -25,7 +25,7 @@ const узел = () => {
     querySelector: () => null, querySelectorAll: () => [],
   };
 };
-globalThis.document = { createElement: узел, querySelector: () => null, querySelectorAll: () => [], documentElement: узел() };
+globalThis.document = { createElement: узел, querySelector: () => null, querySelectorAll: () => [], documentElement: узел(), addEventListener() {} };
 globalThis.SillyTavern = { getContext: () => ({ chat: [], name1: 'Мари', name2: 'Дамиан' }) };
 for (const k of ['info', 'debug', 'warn']) console[k] = () => {};
 
@@ -3553,7 +3553,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     const подозрительные = Object.keys(Н.defaultSettings).filter(Ф.секретноеИмя);
     проверить('файл настроек: среди настроек HUD нет полей для ключей', подозрительные.length === 0, подозрительные.join());
     const целиком = Ф.собратьФайл(Н.defaultSettings, '1');
-    проверить('файл настроек: обычные настройки не теряются', целиком.removed.length === 0 && Object.keys(целиком.settings).length === Object.keys(Н.defaultSettings).filter(к => к !== 'savedAt' && к !== 'localOnly').length);
+    проверить('файл настроек: обычные настройки не теряются', целиком.removed.length === 0 && Object.keys(целиком.settings).length === Object.keys(Н.defaultSettings).filter(к => !['savedAt', 'localOnly', 'assistantSettingsLog', 'assistantPromptLog'].includes(к)).length);
     const КЛЮЧ = 'sk-or-v1-' + 'a1b2c3d4'.repeat(4);
     const опасные = Ф.собратьФайл({ era: 'modern', hudMaxTokens: 8192, tokenBudget: 'chip', secretsGrid: 'auto', memoryBooksLinkKey: 'hud-rule', apiKey: 'любое', proxy_password: 'x', вложенное: { authToken: 'y', можно: 1 },
       musicPrompt: 'мой ключ ' + КЛЮЧ, bgImage: 'https://site.test/a.png?token=abcdef123456', userImg: 'https://user:pass@site.test/a.png', список: ['ok', 'Bearer ' + 'a'.repeat(24)], картинка: 'data:image/png;base64,' + КЛЮЧ, пустойКлюч: '', apiKeyOld: '' }, '1');
@@ -5738,7 +5738,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     {
       const код = fs.readFileSync(path.join(КОРЕНЬ, 'index.js'), 'utf8');
       проверить('«Память обновлениями»: важное, секреты и ружья прошлых ходов не переписываем', /ПАМЯТЬ_ЦЕЛИКОМ = \['me\.fct', 'me\.sec', 'me\.gun'\]/.test(код) && /hudMemoryDelta !== false[^\n]*\n\s*return целиком \? цели\.filter/.test(код));
-      проверить('чистка прошлых ходов — одно сохранение чата в конце', /\{ безСохранения: true \}\);/.test(код) && /if \(сохранитьЧат && !безСохранения\)/.test(код));
+      проверить('чистка прошлых ходов — одно сохранение чата в конце', /\{ безСохранения: true, ассистент \}\);/.test(код) && /if \(сохранитьЧат && !безСохранения\)/.test(код));
     }
     // Прошлый ход: модель писала тот же контакт чуть иначе, воспоминание — другими словами, «Важное» — строкой.
     const прошлый = { cs: [{ N: 'Лена', Mm: 'Ссора в машине у старого моста; Ночь на крыше' }], me: { fct: 'Лена боится высоты; Мари учится в колледже' },

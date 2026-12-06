@@ -10,11 +10,11 @@
 // Толчок перерисовывает только свою строку: карточка не мигает, пока игрок
 // стучит по ладони. Остальное сохраняет данные и перерисовывает карточки.
 
-import { узнатьОтца, судьбаОтца, откатитьОтца, плодыОт } from './render/conception.js?v=23.90.59';
-import { толкнуть, подписьТолчков } from './render/pregnancy-plus.js?v=23.90.59';
-import { правкаИмени } from './render/pregnancy-plus.js?v=23.90.59';
-import { добавитьПодсказку, подсказки } from './turn-notes.js?v=23.90.59';
-import { английский } from './i18n.js?v=23.90.59';
+import { узнатьОтца, судьбаОтца, откатитьОтца, плодыОт } from './render/conception.js?v=23.90.60';
+import { толкнуть, подписьТолчков } from './render/pregnancy-plus.js?v=23.90.60';
+import { правкаИмени } from './render/pregnancy-plus.js?v=23.90.60';
+import { добавитьПодсказку, подсказки } from './turn-notes.js?v=23.90.60';
+import { английский } from './i18n.js?v=23.90.60';
 
 let связь = null;
 let подключено = false;

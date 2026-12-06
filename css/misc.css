@@ -2062,7 +2062,8 @@
 }
 .hud-ask-a p { margin: 0 0 6px; }
 .hud-ask-a p:last-child { margin-bottom: 0; }
-.hud-ask-a ul { margin: 0 0 6px; padding-left: 18px; }
+.hud-ask-a :is(ul, ol) { margin: 0 0 6px; padding-left: 18px; }
+.hud-ask-a ol { padding-left: 24px; list-style: decimal; }
 .hud-ask-a li { margin: 2px 0; }
 
 /* =========================================================================

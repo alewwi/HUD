@@ -479,11 +479,30 @@ export const defaultSettings = {
   assistantIncludeNote: true,
   assistantIncludeCard: true,
   assistantIncludePersona: true,
+  // Помнить запросы к модели, пока открыта вкладка: «почему так написано» — строкой из запроса.
+  assistantRequest: true,
   assistantLorebooks: [],
   assistantLoreAll: false,
   assistantProfileId: '',
   assistantMaxTokens: 1500,
-  assistantSystemPrompt: '',
+  assistantSystemPrompt: '', // свой промпт на все чаты; пусто — встроенный
+  assistantPromptLog: null,  // прежние промпты: { назад: [], вперёд: [] }
+  assistantSeeHidden: false, // видит и сообщения, скрытые /hide
+  assistantSeeSwipes: false, // видит все свайпы последнего сообщения
+  // Что ассистенту можно: читать ответы, которых он не видит, и править HUD.
+  // 'ask' — спрашивать каждый раз, 'allow' — без спроса, 'deny' — нельзя.
+  assistantReadOld: 'ask',
+  assistantEditHud: 'ask',
+  assistantSettings: 'ask',
+  // Сколько последних HUD видит ассистент: 'main' — как основная модель, число — своё.
+  assistantHuds: 'main',
+  assistantMsgFull: false,  // длинные сообщения целиком, а не первые 1500 знаков
+  assistantHistory: 10,     // сколько прошлых вопросов сессии он помнит
+  // Кнопка: 'both' — ❓ на карточке и плавающая, 'only' — только плавающая, 'off' — только ❓.
+  assistantFloat: 'both',
+  assistantFloatPos: null,  // место плавающей кнопки долями окна: { wide: { x, y }, narrow: { x, y } }
+  assistantWin: null,       // окно: { широкое, окошко (телефон): { x, y, w, h, прозрачно }, телефон: 'лист' | 'окно', низ: доля высоты листа }
+  assistantSettingsLog: [], // что ассистент поменял в настройках: чтобы откатить
   // Музыка сцены (render/music.js): подборка отдельным запросом, полоса над
   // вкладками. Выключена: запрос стоит денег, проверка ходит в iTunes.
   enableMusic: false,
