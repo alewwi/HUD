@@ -675,7 +675,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.57-omega.1**:
+Test branch `omegaverse` — **23.90.58-omega.1**:
 
 - 🍼 In baby traits a male omega who carries is now "Dad", not "Mom"; same-sex parents get their names next to the label; "fa: unknown" is no longer the father's name.
 
@@ -685,7 +685,9 @@ Test branch `omegaverse` — **23.90.57-omega.1**:
 
 - 🐺 Omegaverse: secondary sex (alpha, beta, omega and your own kinds), scent, bond and nest in the card; heat and rut with their own calendar and the "Fuse" block; everything editable in ✎ mode. How to install — see "Test branch: omegaverse".
 
-The main version is **23.90.57**:
+The main version is **23.90.58**:
+
+- 💇 Hair on the figure is as long as described (shoulders, waist, hips, knees), with new length options in "My look". 👗 Clothes on the body map are drawn more accurately: each item has its own colour and state, hems, pajamas, uniforms. 💋 Marks sit where they belong, left and right.
 
 - 💊 The emergency pill takes ovulation into account: it is weaker just before ovulation and hardly helps on the day itself. The HUD better understands that it was taken after sex and does not forget it when its message is hidden or another one above is deleted.
 

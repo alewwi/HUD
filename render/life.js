@@ -18,27 +18,27 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.57-omega.1';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.57-omega.1';
-import { тотЖеПоток } from '../story-time.js?v=23.90.57-omega.1';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.57-omega.1';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.57-omega.1';
-import { settings } from '../settings.js?v=23.90.57-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.57-omega.1';
-import { градусы } from '../units.js?v=23.90.57-omega.1';
-import { разобратьХод } from './carryover.js?v=23.90.57-omega.1';
-import { моментСцены } from './intimacy.js?v=23.90.57-omega.1';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.57-omega.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.57-omega.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.57-omega.1';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.57-omega.1';
-import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.57-omega.1';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.57-omega.1';
-import { английский } from '../i18n.js?v=23.90.57-omega.1';
-import { чейТелефон } from '../phone-owner.js?v=23.90.57-omega.1';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.57-omega.1';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.57-omega.1';
-import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.90.57-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.58-omega.1';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.58-omega.1';
+import { тотЖеПоток } from '../story-time.js?v=23.90.58-omega.1';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.58-omega.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.58-omega.1';
+import { settings } from '../settings.js?v=23.90.58-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.58-omega.1';
+import { градусы } from '../units.js?v=23.90.58-omega.1';
+import { разобратьХод } from './carryover.js?v=23.90.58-omega.1';
+import { моментСцены } from './intimacy.js?v=23.90.58-omega.1';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.58-omega.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.58-omega.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.58-omega.1';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.58-omega.1';
+import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.58-omega.1';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.58-omega.1';
+import { английский } from '../i18n.js?v=23.90.58-omega.1';
+import { чейТелефон } from '../phone-owner.js?v=23.90.58-omega.1';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.58-omega.1';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.58-omega.1';
+import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.90.58-omega.1';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -740,6 +740,9 @@ export function журналБыта(chat, конец = chat ? chat.length : 0, 
       let вещи = [];
       try { вещи = одеждаПодробно(одежда, полПерсонажа(поле(c, 'NSFW'), поле(c, 'Внешность'))); } catch (_) { вещи = []; }
       for (const в of вещи) {
+        // Полотенце — не вещь в шкафу; «поверх костюма», «без галстука» названы попутно,
+        // в косвенном падеже: подпись вышла бы корявой.
+        if (в.id === 'towel' || в.попутно) continue;
         // «босой», «без обуви» — это не вещь в шкафу.
         if (в.состояние === 'off' && (/^(?:бос|без |barefoot|bare |no |without )/i.test(String(в.текст || '').trim()) || в.имя === 'Верх')) continue;
         // Верх и низ одного купальника — одна вещь в шкафу: «Белое бикини», а
@@ -752,10 +755,12 @@ export function журналБыта(chat, конец = chat ? chat.length : 0, 
         if (!к || /^(?:грязь|кровь|пот|пятн\p{L}*|сажа|копоть|пыль|слюна|молоко|сперма|dirt|mud|blood|sweat|stains?|soot|dust|saliva|spit|milk|cum|semen)$/iu.test(к)) continue;
         const было = полка.get(к) || { вещь: подпись, вид: в.id, раз: 0, износ: 0, первый: t, основа: основаВещи(подпись, в.id), вХодах: new Set() };
         // «Надевали N раз» — отдельные выходы, а не ходы, в которые вещь просто на человеке.
-        if (!было.вХодах.has(ходыШкафа.get(имя).at(-2))) было.раз++;
+        // Пиджак и брюки одного костюма — одна подпись: за ход считаем один раз.
+        const ужеВХоде = было.вХодах.has(j);
+        if (!ужеВХоде && !было.вХодах.has(ходыШкафа.get(имя).at(-2))) было.раз++;
         было.t = t; было.вХодах.add(j); было.состояние = в.состояние; было.текст = в.текст; было.цвет = в.цвет; было.ткань = в.ткань;
         было.грязное = ГРЯЗНО.test(в.текст);
-        if (ИЗНОС.test(в.текст)) было.износ++;
+        if (!ужеВХоде && ИЗНОС.test(в.текст)) было.износ++;
         полка.set(к, было);
       }
     }
