@@ -12,10 +12,10 @@
 // Дальше она идёт только в следующий ответ — в снимке прошлого HUD и
 // заметкой «между ходами игрок писал…» (заметкаДляОтвета).
 
-import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.54';
-import { тотЖеСтрого, namesLikelySame, настоящееИмяКонтакта } from './names.js?v=23.90.54';
-import { имяБезПриставки } from './utils.js?v=23.90.54';
-import { подписьПеревода } from './render/msg-parts.js?v=23.90.54';
+import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.55';
+import { тотЖеСтрого, namesLikelySame, настоящееИмяКонтакта } from './names.js?v=23.90.55';
+import { имяБезПриставки } from './utils.js?v=23.90.55';
+import { подписьПеревода } from './render/msg-parts.js?v=23.90.55';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
@@ -704,7 +704,7 @@ export function вернутьПереписку(hud, записи, игрок) 
 // Строка, набранная чужой рукой: [BY: кто] (render/msg-parts.js).
 const ТЕГ_РУКИ = /\[(?:BY|ЧУЖАЯ РУКА)\s*:/i;
 /** Строка для промпта следующего ответа: игрок писал между ходами. '' — не писал. */
-export function заметкаДляОтвета(записи, { игрок = '{{user}}', персонаж = '{{char}}', двое = false } = {}) {
+export function заметкаДляОтвета(записи, { игрок = '{{user}}', персонаж = '{{char}}', двое = false, свой = (где) => где === 'phx' } = {}) {
   if (!Array.isArray(записи) || !записи.length) return '';
   // Чужая рука: переписка, где игрок писал с телефона владельца, — отдельной заметкой.
   const рукой = записи.filter(з => Array.isArray(з.строки) && з.строки.some(x => ТЕГ_РУКИ.test(String(x))));
@@ -715,12 +715,20 @@ export function заметкаДляОтвета(записи, { игрок = '{
     const тайно = `🤫 BETWEEN TURNS ${игрок} SECRETLY TEXTED FROM ${владелец}'S PHONE — the lines marked [BY: ${игрок}] were typed by ${игрок} and sent under ${владелец}'s name. The people in these chats believe it was ${владелец}; ${владелец} does not know unless they look at the phone or someone brings it up:\n`
       + рукой.map(з => `«${текст(з.чат)}»:\n${з.строки.slice(-24).join('\n')}`).join('\n\n')
       + `\nLet it play out where it matters — the answers, a misunderstanding, ${владелец} finding out later; never retell the texts and never repeat them as new messages.`;
-    return свои.length ? тайно + '\n\n' + заметкаДляОтвета(свои, { игрок, персонаж, двое }) : тайно;
+    return свои.length ? тайно + '\n\n' + заметкаДляОтвета(свои, { игрок, персонаж, двое, свой }) : тайно;
   }
   const куски = записи.map(з => `«${текст(з.чат)}»:\n${з.строки.slice(-24).join('\n')}`
     + (Array.isArray(з.разговоры) ? з.разговоры.map(р => `\nPhone call${р.итог ? ' — ' + р.итог : ''} (spoken, shortened):\n${р.реплики.join('\n')}`).join('') : ''));
   const звонили = записи.some(з => Array.isArray(з.разговоры) && з.разговоры.length || з.строки.some(x => /\[CALL:/i.test(x)));
-  return `📱 BETWEEN TURNS ${игрок} TEXTED${звонили ? ' and CALLED' : ''} by phone — this already happened, the people in these chats have read what is marked Read, and it is already in the phone in the last HUD:\n${куски.join('\n\n')}\nLet it shape this reply where it matters (what ${персонаж} and the others know, feel or do next); never retell the texts${звонили ? ' or the calls' : ''} and never repeat them as new messages.${записи.some(з => з.где === 'phx') ? `\nTexts left Unread or unanswered may get their answer now: add only the new lines to that same chat${двое ? ` — a chat between ${игрок} and ${персонаж} shows on both phones, so write it in one of them` : ''}.` : ''}`;
+  return `📱 BETWEEN TURNS ${игрок} TEXTED${звонили ? ' and CALLED' : ''} by phone — this already happened, the people in these chats have read what is marked Read, and it is already in the phone in the last HUD:\n${куски.join('\n\n')}\nLet it shape this reply where it matters (what ${персонаж} and the others know, feel or do next); never retell the texts${звонили ? ' or the calls' : ''} and never repeat them as new messages.`
+    // Игрок сам пишет в телефоне, а потом пересказывает это в сообщении («отбила
+    // подруге ответ, что всё в порядке»). Модель принимала пересказ за новый ответ
+    // и дописывала за игрока ещё одну строку — на неотвеченное «ты в порядке?».
+    + `\n${игрок}'s texts in these chats are exactly the lines from ${игрок} above — nothing more. When the story text mentions ${игрок} texting, replying or writing to someone here (even retold in other words), it means these lines already sent: do not add another message from ${игрок}. Only words the story quotes as a new message from ${игрок} may be added.`
+    // Ответы адресатов — только в переписке со своего телефона игрока (свой: 'phx'
+    // при «оба», 'cm' при «телефон игрока»); «не отвечать за игрока» — всегда.
+    + (записи.some(з => свой(з.где)) ? `\nTexts from ${игрок} left Unread or unanswered may get their answer now from the people they were sent to: add only those people's new lines to that same chat${двое ? ` — a chat between ${игрок} and ${персонаж} shows on both phones, so write it in one of them` : ''}.` : '')
+    + `\nMessages to ${игрок} that ${игрок} has not answered stay unanswered — never answer them for ${игрок}.`;
 }
 
 /* --- Одна переписка на двух телефонах --------------------------------------------- */
