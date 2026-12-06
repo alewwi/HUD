@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.59-species.1 — 2026-12-06
+
+### Changed
+- The branch is updated to the main version 23.90.59: the conception chance no longer drops when the emergency pill was only planned.
+
 ## 23.90.58-species.1 — 2026-12-06
 
 ### Changed
@@ -95,6 +100,12 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - Kicks come only for live-bearing species and follow the share of the species' term: a species with a short term feels them sooner, one with a long term later. Eggs inside don't kick.
   - Body cues of pregnancy follow that share too and stop once the eggs are laid.
   - Human week milestones ("first movements at week 18" and so on) are not suggested for such beings; the doctor visit reminder stays.
+
+## 23.90.59 — 2026-12-06
+
+### Fixed
+- 💊 **The conception chance no longer drops because of a pill someone only meant to take.** A mere mention of emergency contraception in Protection ("didn't let her go to the pharmacy", "thinking of buying it", "not needed") used to count as taken. Now only a pill actually taken lowers the chance.
+- 💊 "Decided to take the pill" no longer means it was taken, and "took him in" during sex next to a thought of the pill is no longer read as taking it.
 
 ## 23.90.58 — 2026-12-06
 
