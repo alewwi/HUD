@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.56-species.1 — 2026-12-06
+
+### Changed
+- The branch is updated to the main version 23.90.56: the x-ray no longer draws blood inside because of split knuckles, bites or phrases like "engorged with blood".
+
 ## 23.90.55-species.1 — 2026-12-06
 
 ### Changed
@@ -80,6 +85,12 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - Kicks come only for live-bearing species and follow the share of the species' term: a species with a short term feels them sooner, one with a long term later. Eggs inside don't kick.
   - Body cues of pregnancy follow that share too and stop once the eggs are laid.
   - Human week milestones ("first movements at week 18" and so on) are not suggested for such beings; the doctor visit reminder stays.
+
+## 23.90.56 — 2026-12-06
+
+### Fixed
+- 🩸 **The x-ray no longer mistakes someone else's blood for blood inside.** The word "blood" next to a body word used to be enough: knuckles split in a fight, a bite or a cut, and the x-ray drew blood at the entrance. Now the HUD checks what the word "blood" is closer to: the vagina, or a wound, hand, face or clothes. If the scene has a bleeding wound ("Health" and "Illnesses and injuries" count too), "blood on the thighs" or "on the sheets" with no other sign is taken as blood from that wound. Memories and other people's blood are not drawn either.
+- 📖 **A bigger blood dictionary.** "Engorged with blood", "a stimulant in the blood", "blood pounding in the temples", "blood-red", "smells of blood", "blood test", "drinks blood" and their Russian versions no longer count as a wound. Body words are no longer found inside other Russian words. First-time blood and direct words ("her vagina is bleeding") show as before.
 
 ## 23.90.55 — 2026-12-06
 
