@@ -19,9 +19,9 @@
 //     к вылуплению, окно температуры, когда она решает пол.
 // Анимации — через .hud-v: стоят, пока не навели мышь или не коснулись.
 
-import { escapeHtml } from '../utils.js?v=23.90.56-species.1';
-import { ДЕНЬ, срокМс, УСЛОВИЯ_ВИДА } from '../species.js?v=23.90.56-species.1';
-import { отрезкиЦикла, беременностьВида } from './species-calendar.js?v=23.90.56-species.1';
+import { escapeHtml } from '../utils.js?v=23.90.57-species.1';
+import { ДЕНЬ, срокМс, УСЛОВИЯ_ВИДА } from '../species.js?v=23.90.57-species.1';
+import { отрезкиЦикла, беременностьВида } from './species-calendar.js?v=23.90.57-species.1';
 
 const z = (n) => String(n).padStart(2, '0');
 const огр = (x, a, b) => Math.max(a, Math.min(b, x));

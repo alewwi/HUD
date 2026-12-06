@@ -676,7 +676,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.56-species.1**:
+Test branch `species` — **23.90.57-species.1**:
 
 - 🧬 "Wellbeing" in the species form: own signs for each cycle phase and each carrying stage (start, middle, end); the HUD hints them to the model only while that phase or stage is on. ✨ "Come up with the wellbeing": the model writes the signs from the form and your wishes, and you can correct and accept the draft. Phases with clear names and no signs of their own get human cycle hints, and there are none at rest.
 
@@ -690,7 +690,9 @@ Test branch `species` — **23.90.56-species.1**:
 
 - 🧬 Species biology: a species questionnaire with its own cycle, conception and ways of carrying (live birth, egg laying, incubation); the HUD keeps the calendar itself and draws it in the card instead of the human cycle and pregnancy. Every field of the questionnaire has a "?" with an explanation. How to install — see "Test branch: species biology".
 
-The main version is **23.90.56**:
+The main version is **23.90.57**:
+
+- 💊 The emergency pill takes ovulation into account: it is weaker just before ovulation and hardly helps on the day itself. The HUD better understands that it was taken after sex and does not forget it when its message is hidden or another one above is deleted.
 
 - 🩸 The x-ray no longer mistakes someone else's blood (split knuckles, a bite, a cut) for blood inside, and its blood dictionary is bigger.
 
