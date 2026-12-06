@@ -666,7 +666,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.58**:
+The latest version is **23.90.59**:
+
+- 💊 The conception chance no longer drops when the emergency pill was only planned: only a pill actually taken counts.
 
 - 💇 Hair on the figure is as long as described (shoulders, waist, hips, knees), with new length options in "My look". 👗 Clothes on the body map are drawn more accurately: each item has its own colour and state, hems, pajamas, uniforms. 💋 Marks sit where they belong, left and right.
 

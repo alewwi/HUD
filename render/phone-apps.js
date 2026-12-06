@@ -16,12 +16,12 @@
 // Схема города выводится из названий мест: одно и то же место всегда на
 // одной и той же точке. Это набросок, а не навигатор.
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.58';
-import { английский } from '../i18n.js?v=23.90.58';
-import { namesLikelySame, настоящееИмяКонтакта } from '../names.js?v=23.90.58';
-import { G_ICONS } from './icons.js?v=23.90.58';
-import { контактСНастоящимИменем, ложноеИмяHTML, меткаЛожногоИмени, имяКонтактаHTML, имяСЯрлыкомHTML, имяДляФото } from './phone-common.js?v=23.90.58';
-import { лицо } from './phone-extra.js?v=23.90.58';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.59';
+import { английский } from '../i18n.js?v=23.90.59';
+import { namesLikelySame, настоящееИмяКонтакта } from '../names.js?v=23.90.59';
+import { G_ICONS } from './icons.js?v=23.90.59';
+import { контактСНастоящимИменем, ложноеИмяHTML, меткаЛожногоИмени, имяКонтактаHTML, имяСЯрлыкомHTML, имяДляФото } from './phone-common.js?v=23.90.59';
+import { лицо } from './phone-extra.js?v=23.90.59';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));

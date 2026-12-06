@@ -7,13 +7,13 @@
 // сколько нужно в сутки, наполненность груди по времени с кормления.
 // Оформление — css/family.css.
 
-import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок } from '../utils.js?v=23.90.58';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.58';
-import { родыЧьи, словоПолов, деньРодов, дм } from './conception.js?v=23.90.58';
-import { подождатьДо, ДНЕЙ_ПОСЛЕ_РОДОВ } from './rest-hint.js?v=23.90.58';
-import { послеродовое, видКормления, часовМежду } from './fertility.js?v=23.90.58';
-import { видСемьи, видПослеродового } from './family-views.js?v=23.90.58';
-import { стариннаяЗабота } from '../era.js?v=23.90.58';
+import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок } from '../utils.js?v=23.90.59';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.59';
+import { родыЧьи, словоПолов, деньРодов, дм } from './conception.js?v=23.90.59';
+import { подождатьДо, ДНЕЙ_ПОСЛЕ_РОДОВ } from './rest-hint.js?v=23.90.59';
+import { послеродовое, видКормления, часовМежду } from './fertility.js?v=23.90.59';
+import { видСемьи, видПослеродового } from './family-views.js?v=23.90.59';
+import { стариннаяЗабота } from '../era.js?v=23.90.59';
 
 function метки(value) {
   const о = {};
