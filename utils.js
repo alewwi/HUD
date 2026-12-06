@@ -3,9 +3,9 @@
 // Мелкие утилиты, общие для всех доменов HUD (дневник, мир, сны, телефон,
 // граф отношений, память). Вынесено из index.js без изменения поведения.
 
-import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.90.59-species.1';
-import { МЕТКИ } from './codes.js?v=23.90.59-species.1';
-import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.90.59-species.1';
+import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.90.60-species.1';
+import { МЕТКИ } from './codes.js?v=23.90.60-species.1';
+import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.90.60-species.1';
 
 // Замеры по шагам для поиска узких мест: включаются только объектом
 // window.__hudProf = {} в консоли, копят { шаг: [мс, …] }. Без него — прямой вызов.
@@ -124,13 +124,14 @@ export function длинаОтветаТаверны(ctx = (() => { try { return
   return число(поле('amount_gen')) || число(ctx?.amount_gen) || число(ctx?.chatCompletionSettings?.openai_max_tokens);
 }
 
-export function генерацияТаверны(ctx, { prompt = '', systemPrompt = '', responseLength = null, signal = null } = {}) {
+// имена: false — Таверна не режет ответ на строке «Имя игрока:» (у ассистента это просто пункт списка).
+export function генерацияТаверны(ctx, { prompt = '', systemPrompt = '', responseLength = null, signal = null, имена = true } = {}) {
   const f = ctx && ctx.generateRaw;
   if (typeof f !== 'function') throw new Error('SillyTavern не отдал функцию генерации');
   if (signal) ждущиеОтмены.push(signal);
   const снять = () => { const i = ждущиеОтмены.indexOf(signal); if (i >= 0) ждущиеОтмены.splice(i, 1); };
   let ответ;
-  try { ответ = f.length >= 2 ? f.call(ctx, prompt, null, false, false, systemPrompt, responseLength) : f.call(ctx, { prompt, systemPrompt, responseLength }); }
+  try { ответ = f.length >= 2 ? f.call(ctx, prompt, null, false, false, systemPrompt, responseLength) : f.call(ctx, { prompt, systemPrompt, responseLength, ...(имена ? {} : { trimNames: false }) }); }
   catch (e) { снять(); throw e; }
   if (signal) Promise.resolve(ответ).then(снять, снять);
   return ответ;

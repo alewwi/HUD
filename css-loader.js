@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид } from './settings.js?v=23.90.59-species.1';
-import { естьПодМагию } from './era.js?v=23.90.59-species.1';
+import { settings, лёгкийВид } from './settings.js?v=23.90.60-species.1';
+import { естьПодМагию } from './era.js?v=23.90.60-species.1';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -36,6 +36,8 @@ export const ЧАСТИ = [
   ['diary-views', (s) => s.enableDiary !== false || s.enableIntercepts !== false],
   ['story-views'],
   ['guide'],
+  // Окно ассистента и «Спросить об этом» в ✎ (render/assistant.js).
+  ['assistant', (s) => s.enableAssistant !== false],
   ['extras'],
   // Свои статы (custom-stats.js) — только когда они заведены.
   ['custom-stats', (s) => s.customStatsOn !== false && Array.isArray(s.customStats) && s.customStats.length > 0],

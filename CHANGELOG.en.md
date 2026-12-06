@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.60-species.1 — 2026-12-06
+
+### Changed
+- The branch is updated to the main version 23.90.60: "Ask about the story" became the "Assistant" — it edits the HUD when asked, with undo, finds where a record came from and helps with settings; its own window, sessions, a prompt editor, "See hidden (/hide) messages" and "See the swipes of the last message". Details are in the 23.90.60 section below.
+
 ## 23.90.59-species.1 — 2026-12-06
 
 ### Changed
@@ -100,6 +105,26 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - Kicks come only for live-bearing species and follow the share of the species' term: a species with a short term feels them sooner, one with a long term later. Eggs inside don't kick.
   - Body cues of pregnancy follow that share too and stop once the eggs are laid.
   - Human week milestones ("first movements at week 18" and so on) are not suggested for such beings; the doctor visit reminder stays.
+
+## 23.90.60 — 2026-12-06
+
+### New
+- ❓ **"Ask about the story" is now the "Assistant".** It used to only answer questions. Now it sees the same HUD as you do, helps you edit it and explains where things came from. You can still discuss the story with it just like before. By default it changes nothing without your consent, and it writes nothing to the chat.
+- ✏️ **Edits the HUD when asked.** Say what is wrong and it offers a "before → after" card: accept, decline or accept them all. It can fill in what the model missed. Any edit can be undone, right away or later: they are kept in "Changes". A field the model keeps spoiling can be pinned 📌 right from the card.
+- 🔎 **Finds where a record came from.** The HUD searches the chat itself, hidden and unloaded replies included. It costs no tokens.
+- 🧾 **"Why did the reply turn out like this?"** The assistant shows the real line of the request to the model and says where it comes from: a HUD hint, a lorebook, the card or the preset. The HUD checks that the line really was in the request. Requests are remembered while the Tavern page is open.
+- 🔒 **Asks for permission.** To look at older replies or the whole request, the assistant asks for access and shows how many tokens it takes. Until you press "Allow" it sees nothing and no tokens are spent.
+- ⚙️ **Knows the HUD.** Ask "how do I turn this off?" and it checks the guide and the list of all settings, shows where the setting is and offers to change it.
+- 🗂 **Sessions.** Every chat has its own assistant, and inside a chat you can keep several conversations for different tasks. Any message can be copied, asked again, deleted or branched off.
+- 🖥 **A window over the chat.** Move it by the header, stretch it by the edges and corners, make its background see-through: the text and plates stay solid. On a phone it is a window or a bottom sheet. It opens from the ❓ button on the card, a floating button, or "Ask about this" in the ✎ window.
+- 📝 **Assistant prompt editor.** Write your own text instead of the built-in one, and if you don't like it, undo it or bring the built-in one back. Previous versions are kept. The prompt is one for all chats and sessions and changes only the assistant.
+- 🙈 **"See hidden (/hide) messages".** The assistant also reads hidden messages if they are among the latest ones. Off by default.
+- 🔀 **"See the swipes of the last message".** Hard to pick a variant? The assistant reads them all and helps. Off by default.
+- 🤝 Settings: ⚙ in the assistant window or "🤝 Helpers" in the HUD settings.
+
+### Fixed
+- ❓ A large HUD is no longer cut in the middle for the assistant, and it sees the latest messages in full.
+- ❓ On light themes the caption under the title and bold text in the assistant window were hard to read.
 
 ## 23.90.59 — 2026-12-06
 

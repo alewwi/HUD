@@ -10,17 +10,17 @@
 // Дерево глубокой настройки большое (две с половиной сотни галочек), поэтому
 // собирается при первом раскрытии, а не вместе со всеми настройками.
 
-import { settings } from './settings.js?v=23.90.59-species.1';
-import { escapeHtml, mapKey } from './utils.js?v=23.90.59-species.1';
-import { т, английский } from './i18n.js?v=23.90.59-species.1';
-import { уверены } from './confirm-erase.js?v=23.90.59-species.1';
-import { КАТАЛОГ, списокВыключенного, каталогДляНастроек, ЧИСЛА_ХОДА, сколькоЗаХод } from './deep-fields.js?v=23.90.59-species.1';
-import { КАТАЛОГ_СЖАТИЯ, ПУТИ_СЖАТИЯ, лимитПоля, подписьЛимита, очиститьЛимиты, МАКС_СЛОВ, МАКС_ПУНКТОВ } from './compact-fields.js?v=23.90.59-species.1';
-import { КАТАЛОГ_СВОДКИ, ОСНОВА_СВОДКИ, ПУТИ_СВОДКИ, выборСводки, выборСвой, имяПункта, пунктВыключен } from './summary-fields.js?v=23.90.59-species.1';
-import { hudБлоки } from './hud-block.js?v=23.90.59-species.1';
-import { карточкаСводки } from './render/summary-card.js?v=23.90.59-species.1';
-import { оценкаТокенов } from './token-budget.js?v=23.90.59-species.1';
-import { ВИДЫ_СТАТОВ, ЧЬИ_СТАТЫ, ВКЛАДКИ_ИСТОРИИ, ШАБЛОН_СВОИХ, ЗНАКИ_СТАТОВ, ЦВЕТА_СТАТОВ, СВОЙ_ЦВЕТ, цветСтата } from './custom-stats.js?v=23.90.59-species.1';
+import { settings } from './settings.js?v=23.90.60-species.1';
+import { escapeHtml, mapKey } from './utils.js?v=23.90.60-species.1';
+import { т, английский } from './i18n.js?v=23.90.60-species.1';
+import { уверены } from './confirm-erase.js?v=23.90.60-species.1';
+import { КАТАЛОГ, списокВыключенного, каталогДляНастроек, ЧИСЛА_ХОДА, сколькоЗаХод } from './deep-fields.js?v=23.90.60-species.1';
+import { КАТАЛОГ_СЖАТИЯ, ПУТИ_СЖАТИЯ, лимитПоля, подписьЛимита, очиститьЛимиты, МАКС_СЛОВ, МАКС_ПУНКТОВ } from './compact-fields.js?v=23.90.60-species.1';
+import { КАТАЛОГ_СВОДКИ, ОСНОВА_СВОДКИ, ПУТИ_СВОДКИ, выборСводки, выборСвой, имяПункта, пунктВыключен } from './summary-fields.js?v=23.90.60-species.1';
+import { hudБлоки } from './hud-block.js?v=23.90.60-species.1';
+import { карточкаСводки } from './render/summary-card.js?v=23.90.60-species.1';
+import { оценкаТокенов } from './token-budget.js?v=23.90.60-species.1';
+import { ВИДЫ_СТАТОВ, ЧЬИ_СТАТЫ, ВКЛАДКИ_ИСТОРИИ, ШАБЛОН_СВОИХ, ЗНАКИ_СТАТОВ, ЦВЕТА_СТАТОВ, СВОЙ_ЦВЕТ, цветСтата } from './custom-stats.js?v=23.90.60-species.1';
 
 // --- Глубокая настройка -------------------------------------------------------
 
@@ -295,7 +295,14 @@ function списокСтатов() {
 
 // --- Обработчики ----------------------------------------------------------------
 
+// Галочки внутри разделов собираются при первом раскрытии. Ассистенту
+// (assistant-settings.js) они нужны, даже если раздел ещё не раскрывали.
+let деревья = [];
+/** Собрать галочки всех разделов, которые ещё не раскрывали. */
+export function собратьДеревья() { деревья.forEach(f => f()); }
+
 export function подключитьРазделы(основа) {
+  деревья = [];
   // Карточки собираем заново не на каждую букву, а когда правка затихла.
   let таймер = 0;
   const перерисовать = () => { clearTimeout(таймер); таймер = setTimeout(() => { try { основа.перерисоватьКарточкиЧата(); } catch (_) { /* карточки догонят */ } }, 700); };
@@ -323,6 +330,7 @@ export function подключитьРазделы(основа) {
     // При каждом раскрытии — заново: приглушённые пункты зависят от других
     // настроек (блоки, близость, «все поля игрока»), их могли поменять.
     выборС.addEventListener('toggle', () => { if (выборС.open) собратьСв(); });
+    деревья.push(() => { if (!деревоСв.firstChild) деревоСв.innerHTML = деревоСводки(); });
     счётчикиСводки(выборС);
     деревоСв.addEventListener('change', (e) => {
       const г = e.target.closest('input[data-sum]');
@@ -350,6 +358,7 @@ export function подключитьРазделы(основа) {
   if (глубокая && дерево) {
     const собрать = () => { дерево.innerHTML = деревоГлубокой(); счётчики(глубокая); };
     глубокая.addEventListener('toggle', () => { if (глубокая.open && !дерево.firstChild) собрать(); });
+    деревья.push(() => { if (!дерево.firstChild) собрать(); });
     счётчики(глубокая);
     дерево.addEventListener('change', (e) => {
       const число = e.target.closest('input[data-per-turn]');
@@ -384,6 +393,7 @@ export function подключитьРазделы(основа) {
   if (сжатие && деревоС) {
     const собратьС = () => { деревоС.innerHTML = деревоСжатия(); счётчикиСжатия(); };
     сжатие.addEventListener('toggle', () => { if (сжатие.open && !деревоС.firstChild) собратьС(); });
+    деревья.push(() => { if (!деревоС.firstChild) собратьС(); });
     счётчикиСжатия();
     document.getElementById('hud-compact')?.addEventListener('change', (e) => { settings.hudCompact = e.target.checked; счётчикиСжатия(); основа.saveSettings(); });
     деревоС.addEventListener('change', (e) => {
