@@ -676,7 +676,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.54-species.4**:
+Test branch `species` — **23.90.55-species.1**:
 
 - 🧬 "Wellbeing" in the species form: own signs for each cycle phase and each carrying stage (start, middle, end); the HUD hints them to the model only while that phase or stage is on. ✨ "Come up with the wellbeing": the model writes the signs from the form and your wishes, and you can correct and accept the draft. Phases with clear names and no signs of their own get human cycle hints, and there are none at rest.
 
@@ -690,7 +690,9 @@ Test branch `species` — **23.90.54-species.4**:
 
 - 🧬 Species biology: a species questionnaire with its own cycle, conception and ways of carrying (live birth, egg laying, incubation); the HUD keeps the calendar itself and draws it in the card instead of the human cycle and pregnancy. Every field of the questionnaire has a "?" with an explanation. How to install — see "Test branch: species biology".
 
-The main version is **23.90.54**:
+The main version is **23.90.55**:
+
+- 🪜 "Allow" in trust stages updates the plate again and opens exactly one stage. ✎ A trust number you set yourself outranks an opened stage: the edit lowers the ceiling, and a drop from your edit is no longer a scar. 📱 A sent message no longer stays in the phone's input field, a long field on phones is no longer a circle, and the model no longer writes an extra phone reply for you.
 
 - ✍ You can always write from your own phone, even with "Writing as the player" off. 💬 "Write" on every contact opens an empty chat. 🔄 "Another reply" in phone chats, with cancel, and the previous reply is never lost. 📏 One phone height, longer content scrolls inside; set the height in the settings or in the phone itself. ⚡ Phone replies show up at once and the chat stays open. 🧩 "Fill in what was missed" works on swipes too.
 

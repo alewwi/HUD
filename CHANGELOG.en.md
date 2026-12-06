@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.55-species.1 — 2026-12-06
+
+### Changed
+- The branch is updated to main version 23.90.55: a trust number set in ✎ outranks an opened stage (the edit lowers the ceiling, and a drop from your edit is no longer a scar); "Allow" updates the plate again and opens exactly one stage; a sent message no longer stays in the phone's input field, a long field on phones is no longer a circle, and the model no longer writes an extra phone reply for you.
+
 ## 23.90.54-species.4 — 2026-12-06
 
 ### Added
@@ -75,6 +80,18 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - Kicks come only for live-bearing species and follow the share of the species' term: a species with a short term feels them sooner, one with a long term later. Eggs inside don't kick.
   - Body cues of pregnancy follow that share too and stop once the eggs are laid.
   - Human week milestones ("first movements at week 18" and so on) are not suggested for such beings; the doctor visit reminder stays.
+
+## 23.90.55 — 2026-12-06
+
+### Improved
+- ✎ **A trust number you set yourself now outranks an opened stage.** An edit used to only raise the ceiling: if you lowered trust (say, after "Allow" ran away to "Kindred"), the stages above stayed open and the model could climb again without asking. Now editing the latest card that has this pair (even if that person is no longer in recent scenes) sets the ceiling to your number's stage. "Restore", a swipe or deleting that turn bring the old ceiling back, and the model is no longer told you opened "Kindred". If you had already set a number before updating, it takes effect on its own. Another way: press the 🔒 lock on the pair and release it right away — the ceiling moves to the current number's stage.
+- 🩹 **An ✎ edit no longer creates a scar.** If you lowered trust by 15 or more, HUD used to record it as a wound on its own. Now a drop from your edit (and a reply the model wrote before you edited the previous turn) is just a shift. A scar stays if you wrote "!" in the reason or the turn already had one before the edit. Works with trust stages off too.
+
+### Fixed
+- 🪜 **"Allow" in trust stages updates the plate again and opens exactly one stage.** The plate used to stay on the old stage with the old number after a click, and on an older card the button never went away: every further click raised the ceiling one more stage, up to the very top. Now the plate shows the new stage and number at once, the button goes away on older cards too, and a repeat click opens nothing.
+- 📱 **A sent message no longer stays in the phone's input field.** Since 23.90.54 the card is rebuilt right while the message is saved, and it took the text back from the draft, so it reappeared in the field after sending. Now the field clears at once; if sending fails, both the text and the "Reply" quote come back, and anything you have started typing again is kept.
+- 📱 **A long message in the phone's input field no longer turns into a circle on phones.** On narrow screens the multi-line field got fully round edges and cut the text at the corners; now it is a frame with rounded corners, and a single line looks the same as before.
+- ✍ **The model no longer writes an extra phone reply for you.** If you texted from the phone and then retold it in your message ("told her I was fine"), the model took the retelling for a new reply and added another message from you — for example, to an unanswered "are you okay?". Now the HUD tells the model plainly: a retelling means the texts already sent, and messages you left unanswered are never answered for you. A new line from you appears only if the story quotes its words. Works in every "Whose phone" mode.
 
 ## 23.90.54 — 2026-12-05
 
