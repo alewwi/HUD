@@ -21,15 +21,16 @@
 // «После» в следующие ходы — пока nsfwPrompt не «никогда», как нейтральная
 // история близости в prompt.js.
 
-import { ручнойПол } from './manual-gender.js?v=23.90.54-species.3';
-import { settings } from './settings.js?v=23.90.54-species.3';
-import { полеВкл } from './deep-fields.js?v=23.90.54-species.3';
-import { flattenFieldValue } from './utils.js?v=23.90.54-species.3';
-import { namesLikelySame } from './names.js?v=23.90.54-species.3';
-import { старина } from './era.js?v=23.90.54-species.3';
-import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.54-species.3';
-import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.54-species.3';
-import { никтоНеЗнает } from './render/conception.js?v=23.90.54-species.3';
+import { ручнойПол } from './manual-gender.js?v=23.90.54-species.4';
+import { полЧеловека } from './cast.js?v=23.90.54-species.4';
+import { settings } from './settings.js?v=23.90.54-species.4';
+import { полеВкл } from './deep-fields.js?v=23.90.54-species.4';
+import { flattenFieldValue } from './utils.js?v=23.90.54-species.4';
+import { namesLikelySame } from './names.js?v=23.90.54-species.4';
+import { старина } from './era.js?v=23.90.54-species.4';
+import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.54-species.4';
+import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.54-species.4';
+import { никтоНеЗнает } from './render/conception.js?v=23.90.54-species.4';
 
 const стр = (v) => String(flattenFieldValue(v) ?? '').trim();
 const ЗАГЛУШКА = /^(?:[\d\s.,:;%\/—–-]|empty|none|null|нет|пусто|n\/a)*$/iu;
@@ -198,19 +199,35 @@ function состояние(з, игрок, имя, общее) {
   const берем = вручную !== 'm' && вкл('enablePregnancy') && пол('Prg') ? стр(з.Prg) : '';
   const pp = вручную !== 'm' && вкл('enablePregnancy') && пол('Pp') ? стр(з.Pp) : '';
   const ap = пол('Ap') ? стр(з.Ap) : '';
-  const фазаЦикла = цикл && пол('Mns.phs') ? текстМетки(цикл, 'phs').toLowerCase() : '';
+  let фазаЦикла = цикл && пол('Mns.phs') ? текстМетки(цикл, 'phs').toLowerCase() : '';
+  let деньЦикла = цикл && пол('Mns.cyd') ? метка(цикл, 'cyd') : null, длинаЦикла = цикл && пол('Mns.cyl') ? метка(цикл, 'cyl') : null;
+  // 🧬 Вид: срок, фаза цикла и этап вынашивания — по календарю анкеты.
   let видСрок = null;
-  try { видСрок = берем && typeof общее?.срокВида === 'function' ? общее.срокВида(з, игрок) : null; } catch (_) { видСрок = null; }
+  try { видСрок = typeof общее?.срокВида === 'function' ? общее.срокВида(з, игрок) : null; } catch (_) { видСрок = null; }
+  // Фаза вида: свои признаки из анкеты — своя примета (видФаза); без них
+  // фаза с понятным именем (фолликулярная, лютеиновая…), «кровь» или
+  // «плодная» берёт человеческие приметы цикла. День и длина — внутри фазы.
+  const фазаВида = вручную !== 'm' && вкл('enableMenstruation') && видСрок && видСрок.фаза ? видСрок.фаза : null;
+  // Цикл вида ведёт календарь: в покое, на паузе и в фазе без человеческого
+  // имени фаза из Mns модели («luteal» по привычке) подсказок не даёт.
+  if (видСрок && видСрок.циклВида) {
+    фазаЦикла = фазаВида ? фазаВида.человек : '';
+    деньЦикла = фазаВида ? фазаВида.день : null; длинаЦикла = фазаВида ? фазаВида.всего : null;
+  }
   const с = {
     з, игрок, имя, пол, общее,
     сытость: bs('sat'), энергия: bs('eng'), стресс: bs('str'),
     ph: пол('Ph') ? стр(з.Ph) : '', b: пол('B') ? стр(з.B) : '', h: пол('H') ? стр(з.H) : '', ill,
-    фазаЦикла, деньЦикла: цикл && пол('Mns.cyd') ? метка(цикл, 'cyd') : null, длинаЦикла: цикл && пол('Mns.cyl') ? метка(цикл, 'cyl') : null,
+    фазаЦикла, деньЦикла, длинаЦикла,
+    видФаза: фазаВида && фазаВида.строки.length ? фазаВида : null,
+    // Этап вынашивания вида со своими признаками: внутри — при известной
+    // беременности, в кладке (снаружи) — пока яйца греют.
+    видЭтап: вручную !== 'm' && вкл('enablePregnancy') && видСрок && видСрок.этап && видСрок.этап.строки.length ? видСрок.этап : null,
     // 🧬 Вид со своим сроком (render/species-facts.js): неделя — по доле его
     // вынашивания, а не wk модели; яйца в кладке — уже не беременность.
-    срок: видСрок ? видСрок.неделя ?? 0 : берем && пол('Prg.wk') ? метка(берем, 'wk') ?? 0 : 0,
-    срокСлово: видСрок && видСрок.неделя ? `${Math.min(100, Math.round((видСрок.неделя - 1) / 40 * 100))}% through the species' term` : '',
-    толчкиВида: видСрок ? !!видСрок.толчки : true,
+    срок: берем && видСрок ? видСрок.неделя ?? 0 : берем && пол('Prg.wk') ? метка(берем, 'wk') ?? 0 : 0,
+    срокСлово: берем && видСрок && видСрок.неделя ? `${Math.min(100, Math.round((видСрок.неделя - 1) / 40 * 100))}% through the species' term` : '',
+    толчкиВида: берем && видСрок ? !!видСрок.толчки : true,
     // Пока никто не знает, примет беременности быть не должно. Общий словарь
     // «никто» (пока никто, not yet, unknown, «-», никого…; «никто, кроме X» —
     // знают) — как у плашки беременности.
@@ -229,6 +246,15 @@ function состояние(з, игрок, имя, общее) {
   // «Mns: empty» у мужчины женщиной его не делает.
   с.жен = вручную ? вручную === 'f' : ЖЕН.test(ap) || (!МУЖ.test(ap) && (поСути(цикл) || поСути(берем)));
   с.муж = вручную ? вручную === 'm' : !с.жен && МУЖ.test(ap);
+  // Календарь вида пола не знает: мужчине фазы цикла и вынашивание не
+  // подсказываем. Пол — как у всего HUD (cast.js): метка в Ap, роль, родство
+  // в чужих «Отношениях», имя. Пол не понять — как карточка вида, подсказываем.
+  let неЖенВида = false;
+  if (видСрок && !с.жен) {
+    try { неЖенВида = с.муж || полЧеловека(з, { игрок, имя, люди: общее?.люди || [] }) === 'm'; } catch (_) { неЖенВида = с.муж; }
+  }
+  if (неЖенВида && видСрок && видСрок.циклВида) { с.видФаза = null; с.фазаЦикла = ''; с.деньЦикла = null; с.длинаЦикла = null; }
+  if (неЖенВида && видСрок) с.видЭтап = null;
   с.текст = [с.ph, с.h, ill].join(' ');
   с.вещества = веществаЧеловека(з, игрок);
   return с;
@@ -457,23 +483,34 @@ export const ПРИМЕТЫ = [
     return Math.max(поТемп, /жарко|душно|зной|вспотел|потеет|sweat|too hot|swelter/i.test(с.текст) ? 1 : 0);
   }, деталь: (с) => { const т = холодИЖара(с); return т ? `${т.t > 0 ? '+' : ''}${т.t}°C${т.внутри ? ' inside' : ''}` : ''; },
     прим: [['a sheen of sweat at the temples', 'fans themselves with whatever is at hand'], ['hair sticking to the neck', 'clothes clinging'], ['dizzy and slow in the heat', 'flushed, breathing hard']] },
-  // Цикл — все четыре фазы; лютеиновая перед месячными — ПМС.
-  { к: 'mens', что: 'period', где: ['calm', 'after'], сила: (с) => (/menstru|менстр|месячн/.test(с.фазаЦикла) ? (с.деньЦикла !== null && с.деньЦикла <= 2 ? 2 : 1) : 0),
+  // Цикл — все четыре фазы; лютеиновая перед месячными — ПМС. У фазы вида со
+  // своими признаками (видФаза) вместо них — примета spcyc ниже.
+  { к: 'mens', что: 'period', где: ['calm', 'after'], сила: (с) => (!с.видФаза && /menstru|менстр|месячн/.test(с.фазаЦикла) ? (с.деньЦикла !== null && с.деньЦикла <= 2 ? 2 : 1) : 0),
     прим: [['a hand pressed low on the belly for a moment', 'moves a little slower'], ['a cramp makes her go still for a breath', 'pale, cold hands']] },
-  { к: 'foll', что: 'follicular phase', где: ['calm'], пауза: 12, сила: (с) => (/follic|фоллик/.test(с.фазаЦикла) ? 1 : 0),
+  { к: 'foll', что: 'follicular phase', где: ['calm'], пауза: 12, сила: (с) => (!с.видФаза && /follic|фоллик/.test(с.фазаЦикла) ? 1 : 0),
     прим: [['a lighter step, more energy than usual', 'quicker to laugh']] },
-  { к: 'ovu', что: 'ovulation', где: ['calm'], пауза: 12, сила: (с) => (/ovul|овуля/.test(с.фазаЦикла) ? 1 : 0),
+  { к: 'ovu', что: 'ovulation', где: ['calm'], пауза: 12, сила: (с) => (!с.видФаза && /ovul|овуля/.test(с.фазаЦикла) ? 1 : 0),
     прим: [['more alive, notices faces and voices', 'skin more aware of every touch']] },
   { к: 'pms', что: 'luteal phase', где: ['calm'], сила: (с) => {
-    if (!/lute|лютеин|pms|пмс/.test(с.фазаЦикла)) return 0;
+    if (с.видФаза || !/lute|лютеин|pms|пмс/.test(с.фазаЦикла)) return 0;
     return с.деньЦикла !== null && с.длинаЦикла !== null && с.длинаЦикла - с.деньЦикла <= 5 ? 2 : 1;
   }, прим: [['tender breasts make her careful', 'clothes feel a little tight'], ['shorter patience than usual', 'a craving for something sweet', 'tears closer than usual']] },
+  // 🧬 Фаза цикла вида со своим самочувствием из анкеты: признак из списка по
+  // очереди ({like} — turn-notes.js), первые дни крови — сильнее.
+  { к: 'spcyc', что: 'their species cycle', где: ['calm', 'after'], пауза: 8, сила: (с) => (с.видФаза ? (с.видФаза.bleed && с.видФаза.день <= 2 ? 2 : 1) : 0),
+    строка: (с) => `the «${с.видФаза.name}» phase of their species (day ${с.видФаза.день} of about ${с.видФаза.всего}${с.видФаза.bleed ? ', bleeding' : ''}) — a sign their species has in it: «{like}»; show it in their own manner`,
+    прим: (с) => [с.видФаза?.строки?.length ? с.видФаза.строки : ['']] },
   // Беременность — своя группа cuep (у игрока cuepu): своя галка «Приметы
   // беременности» и свои глубокие значения. Семья preg: после любой приметы
   // беременности другая ждёт ту же паузу, что одна и та же примета, — иначе
   // срок, шевеления, схватки и тяга по очереди занимали бы каждую свободную
   // примету. Примеры — без клише «рука на животе» и без второго человека.
-  { к: 'preg', гр: 'cuep', семья: 'preg', что: 'pregnancy', где: ['calm', 'after'], сила: (с) => (с.срок >= 5 && с.знают ? 1 : 0), деталь: (с) => с.срокСлово || `week ${с.срок}`,
+  // 🧬 Этап вынашивания вида со своим самочувствием: внутри — вместо общей
+  // приметы срока (preg), в кладке — забота о яйцах. Признак по очереди.
+  { к: 'spstg', гр: 'cuep', семья: 'preg', что: 'their species pregnancy', где: ['calm', 'after'], сила: (с) => (с.видЭтап && (с.видЭтап.kind === 'incubate' || с.знают) ? 1 : 0),
+    строка: (с) => `${с.видЭтап.kind === 'incubate' ? 'the eggs incubating' : 'carrying'}, the «${с.видЭтап.name}» stage of their species (${{ early: 'its start', mid: 'its middle', late: 'its end' }[с.видЭтап.часть] || 'now'}) — a sign their species has now: «{like}»; show it in their own manner`,
+    прим: (с) => [с.видЭтап?.строки?.length ? с.видЭтап.строки : ['']] },
+  { к: 'preg', гр: 'cuep', семья: 'preg', что: 'pregnancy', где: ['calm', 'after'], сила: (с) => (с.срок >= 5 && с.знают && !(с.видЭтап && с.видЭтап.kind !== 'incubate') ? 1 : 0), деталь: (с) => с.срокСлово || `week ${с.срок}`,
     прим: (с) => (с.срок < 14 ? [['turns away from a smell that never bothered them before', 'a sudden queasy swallow, waits it out', 'needs to sit down halfway through the day']]
       : с.срок < 24 ? [['a waistband left undone under the shirt', 'a sharp twinge low in the side on standing up too fast', 'an ache low in the back']]
       : с.срок < 34 ? [['heartburn after eating, a sip of water to chase it', 'shifts again and again — no way to sit is comfortable', 'up in the night again and again']]
@@ -592,6 +629,10 @@ export const ПРИМЕТЫ = [
  */
 export function приметыЧеловека(з, игрок, имя, общее, можно = () => true) {
   const с = состояние(з, игрок, имя, общее);
+  // Свою примету вида выключили в глубоких настройках — возвращаются
+  // человеческие (фаза с понятным именем, общий срок беременности).
+  if (с.видФаза && !можно('cue', 'spcyc')) с.видФаза = null;
+  if (с.видЭтап && !можно('cuep', 'spstg')) с.видЭтап = null;
   с.интимВкл = !!общее.послеВкл && можно('cx', '');
   const вид =с.фаза === 2 ? 'sex' : с.фаза === 3 ? 'after' : общее.бой ? 'fight' : 'calm';
   const итог = [];
@@ -638,6 +679,8 @@ export function общееСцены(снимок, люди, { бой = false, n
     // Срок вида для примет беременности: (з, игрок) → { неделя, толчки } или null.
     // В main всегда null; функцию передаёт ветка species.
     срокВида,
+    // Все в кадре — для пола человека вида по «Отношениям» других (cast.js).
+    люди: люди.map(ч => ч && ч.з).filter(Boolean),
   };
 }
 

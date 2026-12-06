@@ -21,12 +21,12 @@
 //   • Беременность ставит цикл на паузу до родов или вылупления; после неё
 //     следующий эструс — не раньше, чем через полсрока.
 
-import { разборХода } from './carryover.js?v=23.90.54-species.3';
-import { моментСцены } from './intimacy.js?v=23.90.54-species.3';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.54-species.3';
-import { namesLikelySame } from '../names.js?v=23.90.54-species.3';
-import { flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.54-species.3';
-import { ДЕНЬ, срокМс, видИзПоля, событияПоля, видыИзНастроек, УСЛОВИЯ_ВИДА } from '../species.js?v=23.90.54-species.3';
+import { разборХода } from './carryover.js?v=23.90.54-species.4';
+import { моментСцены } from './intimacy.js?v=23.90.54-species.4';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.54-species.4';
+import { namesLikelySame } from '../names.js?v=23.90.54-species.4';
+import { flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.54-species.4';
+import { ДЕНЬ, срокМс, видИзПоля, событияПоля, видыИзНастроек, УСЛОВИЯ_ВИДА } from '../species.js?v=23.90.54-species.4';
 
 const огр = (x, a, b) => Math.max(a, Math.min(b, x));
 /** Доля 0–1 от строки: тот же ответ на ту же строку. */
@@ -115,7 +115,7 @@ export function отрезкиЦикла(в) {
   const сумма = ф.reduce((s, x) => s + x.мс, 0);
   const P = Math.max(срокМс(в.cycle.every) || сумма, сумма + ДЕНЬ);
   let о = 0;
-  const отрезки = ф.map(x => { const r = { key: x.key, name: x.name, fertile: x.fertile, bleed: x.bleed, с: о, по: о + x.мс }; о += x.мс; return r; });
+  const отрезки = ф.map(x => { const r = { key: x.key, name: x.name, fertile: x.fertile, bleed: x.bleed, feel: x.feel || '', с: о, по: о + x.мс }; о += x.мс; return r; });
   отрезки.push({ key: 'rest', name: 'Покой', rest: true, с: сумма, по: P });
   const плодная = отрезки.find(x => x.fertile);
   return { отрезки, P, сумма, плоднаяС: плодная ? плодная.с : 0, плоднаяПо: плодная ? плодная.по : 0, естьПлодная: !!плодная };

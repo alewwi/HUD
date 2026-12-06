@@ -13,12 +13,12 @@
 //   • «В файл» и «Из файла» — обмен анкетами: собрал вид — отдал другим.
 // Формат анкеты — species.js (нормализовать).
 
-import { settings } from './settings.js?v=23.90.54-species.3';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны } from './utils.js?v=23.90.54-species.3';
-import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА } from './species.js?v=23.90.54-species.3';
-import { превьюВида } from './render/species-block.js?v=23.90.54-species.3';
-import { подключитьСтили } from './css-loader.js?v=23.90.54-species.3';
-import { т } from './i18n.js?v=23.90.54-species.3';
+import { settings } from './settings.js?v=23.90.54-species.4';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны } from './utils.js?v=23.90.54-species.4';
+import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА, ЧАСТИ_ЭТАПА, строкиСамочувствия, человеческаяФаза } from './species.js?v=23.90.54-species.4';
+import { превьюВида } from './render/species-block.js?v=23.90.54-species.4';
+import { подключитьСтили } from './css-loader.js?v=23.90.54-species.4';
+import { т } from './i18n.js?v=23.90.54-species.4';
 
 let основа = null;
 const список = () => { if (!Array.isArray(settings.speciesProfiles)) settings.speciesProfiles = []; return settings.speciesProfiles; };
@@ -73,6 +73,8 @@ const ПОЯСНЕНИЯ = {
   paths: 'Путь — как растёт потомство: например, живорождение или кладка яиц. Если путей несколько, выберет сюжет, или вы сами в карточке.',
   stages: 'Этапы идут по порядку. «Внутри» — вынашивание в теле, «снаружи» — яйца в гнезде. Между ними HUD отметит кладку, в конце — роды или вылупление. «Температура → пол» — в этот этап пол малышей зависит от тепла.',
   notes: 'Всё остальное, что полезно знать модели: уход за потомством, обычаи, перемены в теле. Коротко.',
+  feel: 'Что вид чувствует в каждой фазе цикла и на каждом этапе вынашивания, по признаку на строку. Когда фаза или этап идут, HUD подсказывает модели по одному признаку за раз, как живые детали. Пусто — фазы с понятными названиями (фолликулярная, овуляция, лютеиновая, менструация, а также «кровь» и «плодная») и вынашивание внутри получают подсказки как у человека.',
+  feelNote: 'Что учесть модели, когда она придумывает самочувствие: пожелания, чего избегать. Сохраняется вместе с анкетой.',
 };
 const вопрос = (ключ) => `<button type="button" class="spe-q" data-q="${ключ}" aria-expanded="false" aria-controls="spe-h-${ключ}" aria-label="Что это" title="Что это">?</button>`;
 const пояснение = (ключ) => `<div class="spe-hint" id="spe-h-${ключ}"><div><p>${escapeHtml(ПОЯСНЕНИЯ[ключ] || '')}</p></div></div>`;
@@ -184,9 +186,112 @@ function анкета(с) {
       </div>`).join('') || '<div class="spe-note">Путей нет — беременность пойдёт одним этапом в 9 месяцев.</div>'}
       <div class="spe-lab spe-group-t"><span>Как читать этапы</span>${вопрос('stages')}</div>${пояснение('stages')}
       <button type="button" class="hud-theme-act" data-act="add-path">➕ Добавить путь</button>`, { ключ: 'paths' });
-  const ещё = раздел(5, 'Что ещё знать модели', 'Всё остальное — коротко.', `
+  const ещё = раздел(6, 'Что ещё знать модели', 'Всё остальное — коротко.', `
       <textarea class="text_pole" id="spe-i-notes" data-f="notes" rows="3" maxlength="600" placeholder="уход за потомством, формы тела, обычаи" aria-label="Что ещё знать модели">${escapeHtml(с.notes || '')}</textarea>`, { ключ: 'notes' });
-  return `<div class="spe-form">${кто}${цикл}${зачатие}${пути}${ещё}</div>`;
+  return `<div class="spe-form">${кто}${цикл}${зачатие}${пути}${разделСамочувствия(с, 5)}${ещё}</div>`;
+}
+
+/* --- Самочувствие: фазы и этапы, черновик модели ------------------------------------ */
+// Черновик «Придумать самочувствие» лежит в тех же фазах и этапах полем
+// feelDraft: перестановка фаз его не путает, нормализация его отбрасывает —
+// HUD подсказывает только принятое (feel).
+
+const ПУСТО_КАК_У_ЧЕЛОВЕКА = 'пусто — подсказки как у человека';
+const ПУСТО_БЕЗ_ПОДСКАЗОК = 'пусто — без подсказок';
+const единица = (u) => т((ЕДИНИЦЫ_ВИДА.find(([к]) => к === u) || [, ''])[1]);
+/** Части этапа из feel или feelDraft: { early, mid, late } строками. */
+function частиЧувств(ч) {
+  if (typeof ч === 'string') return { early: ч, mid: '', late: '' };
+  const о = ч && typeof ч === 'object' ? ч : {};
+  return { early: String(о.early ?? ''), mid: String(о.mid ?? ''), late: String(о.late ?? '') };
+}
+// Фазы, пути и этапы, которые видит HUD: нормализация берёт 8 фаз (у
+// выключенного цикла — ни одной), 4 пути и по 6 этапов.
+const фазыЧувств = (с) => (с?.cycle?.on !== false && Array.isArray(с?.cycle?.phases) ? с.cycle.phases.slice(0, 8) : []);
+const этапыЧувств = (п) => (п && Array.isArray(п.stages) ? п.stages.slice(0, 6) : []);
+const путиЧувств = (с) => (Array.isArray(с?.paths) ? с.paths.slice(0, 4) : []);
+const естьЧерновик = (с) => фазыЧувств(с).some(ф => ф && ф.feelDraft !== undefined)
+  || путиЧувств(с).some(п => этапыЧувств(п).some(э => э && э.feelDraft !== undefined));
+/** Признаки строками, целиком, пока влезают в предел поля (600 у фазы, 400 у части этапа). */
+const вПредел = (текст, предел) => { let итог = ''; for (const s of String(текст || '').split('\n')) { const след = итог ? итог + '\n' + s : s; if (след.length > предел) break; итог = след; } return итог; };
+// Что HUD подсказывает в пустой фазе или этапе.
+const пустоФазы = (ф) => (человеческаяФаза(ф || {}) ? ПУСТО_КАК_У_ЧЕЛОВЕКА : ПУСТО_БЕЗ_ПОДСКАЗОК);
+const пустоЭтапа = (э) => (э && э.kind === 'incubate' ? ПУСТО_БЕЗ_ПОДСКАЗОК : ПУСТО_КАК_У_ЧЕЛОВЕКА);
+
+// Свёрнутая строка: номер, имя, срок, точки по числу признаков, первый признак.
+function головаЧувств(id, номер, имя, срок, строки, пусто) {
+  return `<button type="button" class="spe-feel-head" aria-expanded="false" aria-controls="${id}">
+      <span class="spe-idx" aria-hidden="true">${номер}</span>
+      <span class="spe-feel-t"><span class="spe-feel-name">${escapeHtml(имя)}</span>
+        <span class="spe-feel-sub"><span>${escapeHtml(срок)}</span><span class="spe-feel-dots" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<i${i < строки.length ? ' class="is-on"' : ''}></i>`).join('')}</span><span class="spe-feel-n">${строки.length ? `${т('признаков')}: ${строки.length}` : ''}</span></span></span>
+      <span class="spe-feel-peek${строки.length ? '' : ' is-empty'}">${escapeHtml(строки[0] || т(пусто))}</span>
+      <span class="spe-feel-new">${т('новое')}</span>
+      <span class="spe-feel-chev" aria-hidden="true"></span>
+    </button>`;
+}
+function пунктФазы(ф, i) {
+  const черн = ф.feelDraft !== undefined;
+  const текстФ = String((черн ? ф.feelDraft : ф.feel) ?? '');
+  const имя = ф.name || 'Фаза ' + (i + 1);
+  const id = `spe-feel-ph${i}`;
+  return `<div class="spe-feel-item ${ф.bleed ? 'is-bleed' : ф.fertile ? 'is-fertile' : 'is-plain'}${черн && текстФ !== String(ф.feel ?? '') ? ' is-new' : ''}" data-feel-phase="${i}">
+      ${головаЧувств(id, i + 1, имя, `${ф.len?.n ?? 1} ${единица(ф.len?.unit || 'weeks')}`, строкиСамочувствия(текстФ), пустоФазы(ф))}
+      <div class="spe-feel-body" id="${id}"><div><div class="spe-feel-in">
+        <textarea class="text_pole" data-feel="feel" rows="4" maxlength="600" aria-label="${escapeHtml('Самочувствие: ' + имя)}" placeholder="признак на строку, например: днём клонит в сон">${escapeHtml(текстФ)}</textarea>
+      </div></div></div>
+    </div>`;
+}
+function пунктЭтапа(э, i, j) {
+  const черн = э.feelDraft !== undefined;
+  const ч = частиЧувств(черн ? э.feelDraft : э.feel);
+  const было = частиЧувств(э.feel);
+  const строки = ЧАСТИ_ЭТАПА.flatMap(([к]) => строкиСамочувствия(ч[к]));
+  const имя = э.name || 'Этап ' + (j + 1);
+  const id = `spe-feel-st${i}-${j}`;
+  const от = э.from?.n ?? 1, до = э.to?.n ?? от;
+  const срок = `${от === до ? от : от + '–' + до} ${единица(э.from?.unit || 'months')}`;
+  return `<div class="spe-feel-item ${э.kind === 'incubate' ? 'is-egg' : 'is-carry'}${черн && ЧАСТИ_ЭТАПА.some(([к]) => ч[к] !== было[к]) ? ' is-new' : ''}" data-feel-path="${i}" data-feel-stage="${j}">
+      ${головаЧувств(id, j + 1, имя, срок, строки, пустоЭтапа(э))}
+      <div class="spe-feel-body" id="${id}"><div><div class="spe-feel-in">
+        <div class="spe-feel-parts" role="tablist" aria-label="Часть этапа">${ЧАСТИ_ЭТАПА.map(([к, часть], x) => `<button type="button" role="tab" class="spe-feel-part${x === 0 ? ' is-on' : ''}${строкиСамочувствия(ч[к]).length ? ' is-full' : ''}" data-part="${к}" aria-selected="${x === 0}" aria-controls="${id}-${к}" tabindex="${x === 0 ? 0 : -1}"><span class="spe-feel-pdot" aria-hidden="true"></span>${часть}</button>`).join('')}</div>
+        ${ЧАСТИ_ЭТАПА.map(([к, часть], x) => `<textarea class="text_pole" id="${id}-${к}" role="tabpanel" data-feel="${к}" rows="4" maxlength="400" aria-label="${escapeHtml(`Самочувствие: ${имя}, ${часть}`)}" placeholder="${x === 0 ? 'признак на строку; заполните одно начало — оно на весь этап' : 'пусто — возьмёт соседнюю часть'}"${x ? ' hidden' : ''}>${escapeHtml(ч[к])}</textarea>`).join('')}
+      </div></div></div>
+    </div>`;
+}
+/** Списки фаз и этапов раздела — их перерисовывают правки цикла и путей. */
+function спискиЧувств(с) {
+  const фазы = фазыЧувств(с);
+  const пути = путиЧувств(с);
+  const сЭтапами = пути.filter(п => этапыЧувств(п).length);
+  return `${фазы.length ? `<div class="spe-group"><div class="spe-group-t">Фазы цикла</div><div class="spe-feel-list">${фазы.map((ф, i) => пунктФазы(ф || {}, i)).join('')}</div></div>` : ''}
+      ${пути.map((п, i) => (сЭтапами.includes(п) ? `<div class="spe-group"><div class="spe-group-t">${escapeHtml(п.name || 'Путь ' + (i + 1))}</div><div class="spe-feel-list">${этапыЧувств(п).map((э, j) => пунктЭтапа(э || {}, i, j)).join('')}</div></div>` : '')).join('')}
+      ${!фазы.length && !сЭтапами.length ? '<div class="spe-note">Фаз и этапов пока нет — сначала заполните цикл или пути вынашивания.</div>' : ''}`;
+}
+function разделСамочувствия(с, n) {
+  const черн = естьЧерновик(с);
+  return раздел(n, 'Самочувствие', 'Что вид чувствует в каждой фазе и на каждом этапе.', `
+      <div class="spe-feel-gen">
+        ${полеСверху('feelNote', 'Пожелания для модели', `<textarea class="text_pole" id="spe-i-feelNote" data-f="feelNote" rows="2" maxlength="400" placeholder="например: без тошноты; в эструсе — жар и беспокойство; в конце вынашивания тянет вить гнездо">${escapeHtml(с.feelNote || '')}</textarea>`)}
+        ${строкаПодключения('<button type="button" class="hud-theme-act spe-feel-go" data-act="feel-gen">✨ Придумать самочувствие</button>', 'Кто придумывает')}
+        <div class="hud-modal-note spe-feel-state" role="status" hidden></div>
+      </div>
+      <div class="spe-feel-draft" role="status"${черн ? '' : ' hidden'}>
+        <span>Модель предложила самочувствие — поправьте, если нужно, и примите. До «Принять» HUD его не подсказывает.</span>
+        <span class="spe-feel-draft-acts"><button type="button" class="hud-theme-act" data-act="feel-accept">✓ Принять</button><button type="button" class="hud-theme-act" data-act="feel-drop">✕ Отменить</button></span>
+      </div>
+      <div class="spe-feel-lists">${спискиЧувств(с)}</div>`, { ключ: 'feel' });
+}
+
+// Подключение и токены — общие для «Из лора» и «Придумать самочувствие».
+function строкаПодключения(кнопка = '', подпись = 'Кто разбирает') {
+  return `<div class="spe-tools spe-lore-conn">
+        <label class="spe-lore-pick">${подпись}
+          <select class="text_pole spe-lore-profile"></select></label>
+        <button type="button" class="spe-mini spe-lore-refresh" title="Обновить список подключений" aria-label="Обновить список подключений">↻</button>
+        <label class="spe-lore-tok">Токенов ответа
+          <input type="number" class="text_pole spe-lore-tokens" min="256" max="16000" step="256" inputmode="numeric"></label>
+        ${кнопка}
+      </div>`;
 }
 
 /* --- Окно ------------------------------------------------------------------------------ */
@@ -230,8 +335,10 @@ export function открытьОкно() {
     clearTimeout(таймер);
     таймер = setTimeout(() => { try { основа?.перерисоватьКарточкиЧата?.({ сохранитьВид: true }); } catch (_) { /* карточки догонят */ } }, 600);
   };
+  let отменаЧувств = null, строкаЧувств = '';
   const close = () => {
     if (отменаГенерации) отменаГенерации.abort();
+    if (отменаЧувств) отменаЧувств.abort();
     открыто = false; overlay.remove(); document.removeEventListener('keydown', поКлавише);
     clearTimeout(таймер);
     try { основа?.перерисоватьКарточкиЧата?.({ сохранитьВид: true }); } catch (_) { /* догонят */ }
@@ -257,7 +364,174 @@ export function открытьОкно() {
     вкладки();
     $('.spe-main').innerHTML = с.length ? `<div class="spe-layout"><div class="spe-preview" aria-label="Превью"></div>${анкета(с[выбран])}</div>` : '';
     превью();
+    // Подключение в «Самочувствии» и запрос, который ещё идёт.
+    const ген = $('.spe-feel-gen');
+    if (ген) {
+      подключитьВыбор(ген);
+      if (отменаЧувств) { кнопкаЧувств('Отменить'); if (строкаЧувств) состояниеЧувств(строкаЧувств); }
+    }
   };
+
+  // Выбор подключения и токенов: настройки общие, все такие списки окна заодно.
+  function подключитьВыбор(корень) {
+    const профильСписок = корень.querySelector('.spe-lore-profile');
+    const токены = корень.querySelector('.spe-lore-tokens');
+    if (!профильСписок || !токены) return () => {};
+    // Пропавший профиль: список встаёт на «Как у HUD» — и настройка следом, чтобы
+    // следующий запрос шёл туда, что видно в списке.
+    const заполнить = () => {
+      профильСписок.innerHTML = опцииПодключений();
+      профильСписок.value = выбранноеПодключение();
+      // Пустой список (Connection Manager ещё не отдал профили) — настройку не трогаем.
+      if (профилиПодключений().length && String(settings.speciesLoreProfile || 'hud') !== профильСписок.value) { settings.speciesLoreProfile = профильСписок.value; основа?.saveSettings?.(); }
+    };
+    заполнить();
+    профильСписок.addEventListener('change', () => {
+      settings.speciesLoreProfile = профильСписок.value || 'hud'; основа?.saveSettings?.();
+      overlay.querySelectorAll('.spe-lore-profile').forEach(s => { if (s !== профильСписок) s.value = профильСписок.value; });
+    });
+    корень.querySelector('.spe-lore-refresh')?.addEventListener('click', заполнить);
+    токены.value = String(токеновЛора());
+    токены.addEventListener('change', () => {
+      settings.speciesLoreMaxTokens = токеновЛора(токены.value); токены.value = String(settings.speciesLoreMaxTokens); основа?.saveSettings?.();
+      overlay.querySelectorAll('.spe-lore-tokens').forEach(t => { if (t !== токены) t.value = токены.value; });
+    });
+    return заполнить;
+  }
+
+  // --- Самочувствие: правка признаков, части этапа, черновик модели ----------------
+  const кнопкаЧувств = (t) => { const к = $('.spe-feel-go'); if (к) к.textContent = t; };
+  const состояниеЧувств = (текст) => { строкаЧувств = текст; const s = $('.spe-feel-state'); if (s) { s.hidden = !текст; s.textContent = текст; } };
+  const обновитьГолову = (пункт, строки, пусто) => {
+    пункт.querySelectorAll('.spe-feel-dots i').forEach((i, k) => i.classList.toggle('is-on', k < строки.length));
+    const n = пункт.querySelector('.spe-feel-n');
+    if (n) n.textContent = строки.length ? `${т('признаков')}: ${строки.length}` : '';
+    const p = пункт.querySelector('.spe-feel-peek');
+    if (p) { p.textContent = строки[0] || т(пусто); p.classList.toggle('is-empty', !строки.length); }
+  };
+  overlay.addEventListener('input', (e) => {
+    const поле = e.target;
+    if (!поле.matches || !поле.matches('textarea[data-feel]')) return;
+    const с = список()[выбран];
+    const пункт = поле.closest('.spe-feel-item');
+    if (!с || !пункт) return;
+    const v = поле.value;
+    let строки, пусто;
+    if (пункт.dataset.feelPhase !== undefined) {
+      const ф = с.cycle?.phases?.[+пункт.dataset.feelPhase];
+      if (!ф) return;
+      if (ф.feelDraft !== undefined) ф.feelDraft = v; else ф.feel = v;
+      строки = строкиСамочувствия(v); пусто = пустоФазы(ф);
+      пункт.classList.toggle('is-new', ф.feelDraft !== undefined && ф.feelDraft !== String(ф.feel ?? ''));
+    } else {
+      const э = с.paths?.[+пункт.dataset.feelPath]?.stages?.[+пункт.dataset.feelStage];
+      if (!э) return;
+      const черн = э.feelDraft !== undefined;
+      const ч = { ...частиЧувств(черн ? э.feelDraft : э.feel), [поле.dataset.feel]: v };
+      if (черн) э.feelDraft = ч; else э.feel = ч;
+      строки = ЧАСТИ_ЭТАПА.flatMap(([к]) => строкиСамочувствия(ч[к])); пусто = пустоЭтапа(э);
+      пункт.querySelector(`.spe-feel-part[data-part="${поле.dataset.feel}"]`)?.classList.toggle('is-full', строкиСамочувствия(v).length > 0);
+      const было = частиЧувств(э.feel);
+      пункт.classList.toggle('is-new', черн && ЧАСТИ_ЭТАПА.some(([к]) => ч[к] !== было[к]));
+    }
+    обновитьГолову(пункт, строки, пусто);
+    сохранить();
+  });
+  // Часть этапа: вкладка показывает своё поле.
+  const выбратьЧасть = (кн, фокус = false) => {
+    const пункт = кн.closest('.spe-feel-item');
+    пункт.querySelectorAll('.spe-feel-part').forEach(b => { const да = b === кн; b.classList.toggle('is-on', да); b.setAttribute('aria-selected', String(да)); b.tabIndex = да ? 0 : -1; });
+    пункт.querySelectorAll('textarea[data-feel]').forEach(t => { t.hidden = t.dataset.feel !== кн.dataset.part; });
+    if (фокус) кн.focus();
+  };
+  // Стрелки на вкладках частей — свои: в Таверне стрелки листают свайпы.
+  overlay.addEventListener('keydown', (e) => {
+    const кн = e.target.closest?.('.spe-feel-part');
+    if (!кн || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault(); e.stopPropagation();
+    const все = [...кн.parentElement.querySelectorAll('.spe-feel-part')];
+    const i = все.indexOf(кн);
+    const j = e.key === 'Home' ? 0 : e.key === 'End' ? все.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + все.length) % все.length;
+    выбратьЧасть(все[j], true);
+  }, true);
+  // «Принять» берёт только видимое (фазы включённого цикла, первые 8 фаз,
+  // 4 пути по 6 этапов); черновик остального просто пропадает.
+  const принятьЧувства = (с, принять) => {
+    const видно = new Set([...фазыЧувств(с), ...путиЧувств(с).flatMap(этапыЧувств)]);
+    const снять = (x) => { if (x && x.feelDraft !== undefined) { if (принять && видно.has(x)) x.feel = x.feelDraft; delete x.feelDraft; } };
+    (Array.isArray(с.cycle?.phases) ? с.cycle.phases : []).forEach(снять);
+    for (const п of Array.isArray(с.paths) ? с.paths : []) (п && Array.isArray(п.stages) ? п.stages : []).forEach(снять);
+  };
+  // Правки цикла и путей (имя, срок, «кровь», вкл/выкл) — списки раздела
+  // перерисовываются; раскрытые пункты остаются раскрытыми.
+  const перерисоватьЧувства = () => {
+    const с = список()[выбран], к = $('.spe-feel-lists');
+    if (!с || !к) return;
+    const ключ = (x) => (x.dataset.feelPhase !== undefined ? 'ф' + x.dataset.feelPhase : 'э' + x.dataset.feelPath + '-' + x.dataset.feelStage);
+    const откр = new Set([...к.querySelectorAll('.spe-feel-item.is-open')].map(ключ));
+    к.innerHTML = спискиЧувств(с);
+    к.querySelectorAll('.spe-feel-item').forEach(x => { if (откр.has(ключ(x))) { x.classList.add('is-open'); x.querySelector('.spe-feel-head')?.setAttribute('aria-expanded', 'true'); } });
+    const бар = $('.spe-feel-draft');
+    if (бар) бар.hidden = !естьЧерновик(с);
+  };
+  // «Придумать самочувствие»: модель пишет признаки по анкете и пожеланиям —
+  // они приходят черновиком в те же фазы и этапы.
+  async function придуматьЧувства() {
+    if (отменаЧувств) { отменаЧувств.abort(); return; }
+    const с = список()[выбран];
+    if (!с) return;
+    const в = нормализовать(с, выбран);
+    const фазы = в.cycle.on ? в.cycle.phases : [];
+    // Куда лягут признаки — по ссылкам на момент запроса: пока модель думает,
+    // фазы и этапы могут переставить, удалить или добавить.
+    const целиФаз = в.cycle.on ? фазыЧувств(с) : [];
+    const целиЭтапов = путиЧувств(с).map(этапыЧувств);
+    const сЭтапами = целиЭтапов.some(ст => ст.length);
+    if (!фазы.length && !сЭтапами) { основа?.showHudToast?.('warning', 'Нечего описывать', 'Сначала заполните фазы цикла или пути вынашивания.'); return; }
+    const ctx = window.SillyTavern?.getContext?.();
+    const куда = подключениеЛора(ctx);
+    if (куда.ошибка) { основа?.showHudToast?.('error', 'Подключение не найдено', куда.ошибка); return; }
+    if (!куда.профиль && (!ctx || typeof ctx.generateRaw !== 'function')) { основа?.showHudToast?.('error', 'Модель недоступна', 'SillyTavern не отдал функцию генерации.'); return; }
+    const отмена = new AbortController();
+    отменаЧувств = отмена;
+    кнопкаЧувств('Отменить');
+    const кто = куда.профиль ? `Подключение «${куда.имя}»` : 'Модель чата';
+    состояниеЧувств(`${кто}: запрос ушёл. Признаки придут черновиком — их можно будет поправить.`);
+    let секунд = 0;
+    const тик = setInterval(() => { секунд++; состояниеЧувств(`${кто} придумывает самочувствие… ${секунд} с.`); }, 1000);
+    window.__tavernOSHudSkipInject = (window.__tavernOSHudSkipInject || 0) + 1;
+    let таймерОжидания = 0;
+    try {
+      const raw = await Promise.race([
+        запросРазбора(ctx, куда, запросСамочувствия(в, String(с.feelNote || '')), токеновЛора(), отмена.signal, СИСТЕМА_ЧУВСТВ),
+        new Promise((_, reject) => { таймерОжидания = setTimeout(() => { reject(new Error('модель молчит дольше 180 с')); отмена.abort(); }, 180000); }),
+        new Promise((_, reject) => отмена.signal.addEventListener('abort', () => reject(new DOMException('Отменено', 'AbortError')), { once: true })),
+      ]).finally(() => clearTimeout(таймерОжидания));
+      const итог = разобратьСамочувствие(raw, в);
+      // Фазы выключенного цикла модели не уходили — и черновика у них нет.
+      const записи = [];
+      if (итог) {
+        итог.phases.forEach((t, i) => { const ф = целиФаз[i]; if (t && ф && typeof ф === 'object') записи.push([ф, вПредел(t, 600)]); });
+        итог.paths.forEach((ст, i) => ст.forEach((ч, j) => { const э = целиЭтапов[i]?.[j]; if (ч && э && typeof э === 'object') записи.push([э, { early: вПредел(ч.early, 400), mid: вПредел(ч.mid, 400), late: вПредел(ч.late, 400) }]); }));
+      }
+      if (!записи.length) throw new Error('модель ответила не списком признаков');
+      // Новый черновик заменяет прежний целиком — два запроса не смешиваются.
+      принятьЧувства(с, false);
+      for (const [x, ч] of записи) x.feelDraft = ч;
+      состояниеЧувств('');
+      const остался = список().includes(с);
+      if (список()[выбран] === с) показать();
+      сохранить();
+      if (остался) основа?.showHudToast?.('success', 'Самочувствие готово', список()[выбран] === с ? 'Это черновик: поправьте признаки и нажмите «Принять».' : `Черновик ждёт в анкете «${с.name || 'вида'}»: поправьте признаки и нажмите «Принять».`);
+    } catch (err) {
+      состояниеЧувств(err && err.name === 'AbortError' ? 'Отменено.' : 'Не получилось: ' + String(err && err.message || err));
+    } finally {
+      clearInterval(тик);
+      window.__tavernOSHudSkipInject = Math.max(0, (window.__tavernOSHudSkipInject || 1) - 1);
+      отменаЧувств = null;
+      кнопкаЧувств('✨ Придумать самочувствие');
+    }
+  }
   показать();
 
   // Правка поля: путь в data-f — «cycle.every.n», «litter.min».
@@ -271,7 +545,8 @@ export function открытьОкно() {
   const правка = (e) => {
     const поле = e.target;
     const с = список()[выбран];
-    if (!с || !поле.closest('.spe-form')) return;
+    // Поля без data-f (самочувствие, подключение) правятся своими обработчиками.
+    if (!с || !поле.closest('.spe-form') || (!поле.dataset.f && !поле.dataset.need)) return;
     if (поле.dataset.need) {
       const н = new Set(с.cycle?.early?.need || []);
       поле.checked ? н.add(поле.dataset.need) : н.delete(поле.dataset.need);
@@ -293,12 +568,14 @@ export function открытьОкно() {
       if (поле.dataset.f === 'conceive.when') { const у = поле.closest('.spe-try')?.querySelector('.spe-cond'); if (у) у.hidden = v !== 'cond'; }
       const сумма = поле.closest('[data-path]')?.querySelector('.spe-path-sum');
       if (сумма && п) сумма.textContent = итогПути(с.paths[+п.dataset.path]);
+      // Имя, срок, «кровь» и вкл/выкл цикла видны и в «Самочувствии».
+      if ((ф || п || поле.dataset.f === 'cycle.on') && e.type === 'change') перерисоватьЧувства();
     }
     превью();
     сохранить();
   };
   overlay.addEventListener('input', (e) => { if (e.target.matches('.spe-form input:not([type="checkbox"]), .spe-form textarea')) правка(e); });
-  overlay.addEventListener('change', (e) => { if (e.target.matches('.spe-form select, .spe-form input[type="checkbox"], .spe-form input[data-f="word"]')) правка(e); });
+  overlay.addEventListener('change', (e) => { if (e.target.matches('.spe-form select, .spe-form input[type="checkbox"], .spe-form input[data-f="word"], .spe-form [data-phase] input[data-f], .spe-form [data-path] input[data-f]')) правка(e); });
 
   overlay.addEventListener('click', async (e) => {
     // «?» — раскрыть или спрятать пояснение под полем.
@@ -312,6 +589,17 @@ export function открытьОкно() {
     }
     const вк = e.target.closest('[data-tab]');
     if (вк) { выбран = +вк.dataset.tab; показать(); return; }
+    // Строка фазы или этапа в «Самочувствии» — раскрыть или свернуть.
+    const гол = e.target.closest('.spe-feel-head');
+    if (гол) {
+      const пункт = гол.closest('.spe-feel-item');
+      const откр = !пункт.classList.contains('is-open');
+      пункт.classList.toggle('is-open', откр);
+      гол.setAttribute('aria-expanded', String(откр));
+      return;
+    }
+    const частьКн = e.target.closest('.spe-feel-part');
+    if (частьКн) { выбратьЧасть(частьКн); return; }
     const кн = e.target.closest('[data-act]');
     if (!кн) return;
     const act = кн.dataset.act;
@@ -322,12 +610,24 @@ export function открытьОкно() {
     if (act === 'export') return выгрузить(с);
     if (act === 'lore') return панельЛора();
     if (act === 'delete' && с) {
-      const { уверены } = await import('./confirm-erase.js?v=23.90.54-species.3');
+      const { уверены } = await import('./confirm-erase.js?v=23.90.54-species.4');
       if (!await уверены({ что: с.name || 'этот вид', текст: 'Анкета пропадёт; у этого вида в карточках снова станет человеческая биология.' })) return;
       settings.speciesProfiles = список().filter(x => x !== с);
       показать(); сохранить(); return;
     }
     if (!с) return;
+    if (act === 'feel-gen') return придуматьЧувства();
+    if (act === 'feel-accept') {
+      принятьЧувства(с, true); показать(); сохранить();
+      основа?.showHudToast?.('success', 'Самочувствие принято', 'HUD будет подсказывать эти признаки, когда фаза или этап идут.');
+      return;
+    }
+    if (act === 'feel-drop') {
+      const { уверены } = await import('./confirm-erase.js?v=23.90.54-species.4');
+      if (!await уверены({ что: 'черновик самочувствия', текст: 'Признаки, которые предложила модель, пропадут. Принятое раньше останется.' })) return;
+      принятьЧувства(с, false); показать(); сохранить();
+      return;
+    }
     const ф = кн.closest('[data-phase]'), п = кн.closest('[data-path]'), э = кн.closest('[data-stage]');
     if (act === 'add-phase') с.cycle.phases.push({ name: '', len: { n: 2, unit: 'weeks' }, fertile: false, bleed: false });
     else if (act === 'del-phase' && ф) с.cycle.phases.splice(+ф.dataset.phase, 1);
@@ -361,7 +661,12 @@ export function открытьОкно() {
       const виды = Array.isArray(данные?.profiles) ? данные.profiles : Array.isArray(данные) ? данные : [данные];
       const годные = виды.filter(в => в && typeof в === 'object' && (в.name || в.word));
       if (!годные.length) throw new Error('в файле нет анкет вида');
-      for (const в of годные) список().push({ ...в, id: 'spc' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) });
+      for (const в of годные) {
+        const новый = { ...в, id: 'spc' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) };
+        // Черновик самочувствия — только из «Придумать», не из файла.
+        принятьЧувства(новый, false);
+        список().push(новый);
+      }
       выбран = список().length - 1;
       показать(); сохранить();
       основа?.showHudToast?.('success', 'Вид добавлен', годные.map(в => в.name || в.word).join(', '));
@@ -395,31 +700,10 @@ export function открытьОкно() {
           <select class="text_pole spe-lore-book"><option value="">Карточка и лорбуки этого чата</option></select></label>
         <button type="button" class="hud-theme-act spe-lore-world">📖 Взять текст</button>
       </div>
-      <div class="spe-tools spe-lore-conn">
-        <label class="spe-lore-pick">Кто разбирает
-          <select class="text_pole spe-lore-profile"></select></label>
-        <button type="button" class="spe-mini spe-lore-refresh" title="Обновить список подключений" aria-label="Обновить список подключений">↻</button>
-        <label class="spe-lore-tok">Токенов ответа
-          <input type="number" class="text_pole spe-lore-tokens" min="256" max="16000" step="256" inputmode="numeric"></label>
-        <button type="button" class="hud-theme-act spe-lore-go">✨ Разобрать моделью</button>
-      </div>
+      ${строкаПодключения('<button type="button" class="hud-theme-act spe-lore-go">✨ Разобрать моделью</button>')}
       <div class="hud-modal-note spe-lore-state" hidden></div>`;
     // Подключение и токены для разбора — свои настройки окна, по умолчанию как у HUD.
-    const профильСписок = п.querySelector('.spe-lore-profile');
-    // Пропавший профиль: список встаёт на «Как у HUD» — и настройка следом, чтобы
-    // следующий разбор шёл туда, что видно в списке.
-    const заполнить = () => {
-      профильСписок.innerHTML = опцииПодключений();
-      профильСписок.value = выбранноеПодключение();
-      // Пустой список (Connection Manager ещё не отдал профили) — настройку не трогаем.
-      if (профилиПодключений().length && String(settings.speciesLoreProfile || 'hud') !== профильСписок.value) { settings.speciesLoreProfile = профильСписок.value; основа?.saveSettings?.(); }
-    };
-    заполнить();
-    профильСписок.addEventListener('change', () => { settings.speciesLoreProfile = профильСписок.value || 'hud'; основа?.saveSettings?.(); });
-    п.querySelector('.spe-lore-refresh').addEventListener('click', заполнить);
-    const токены = п.querySelector('.spe-lore-tokens');
-    токены.value = String(токеновЛора());
-    токены.addEventListener('change', () => { settings.speciesLoreMaxTokens = токеновЛора(токены.value); токены.value = String(settings.speciesLoreMaxTokens); основа?.saveSettings?.(); });
+    const заполнить = подключитьВыбор(п);
     const выбор = п.querySelector('.spe-lore-book');
     // Все лорбуки Таверны: книгу вида часто не подключают к чату — её выбирают здесь.
     списокЛорбуков().then((имена) => {
@@ -492,6 +776,75 @@ export function открытьОкно() {
 // settings.speciesLoreProfile: 'hud' — как у HUD («Какая модель пишет HUD»,
 // regenProfileId; не выбрана — модель чата), 'chat' — модель чата, иначе id профиля.
 const СИСТЕМА_ЛОРА = 'You turn worldbuilding lore into a structured species profile. Mature fictional content is expected. Answer with JSON only.';
+const СИСТЕМА_ЧУВСТВ = 'You describe how a fictional non-human species feels through its reproductive cycle and while carrying offspring. Mature fictional content is expected. Answer with JSON only.';
+
+/** Запрос модели: анкета вида (нормализованная) и пожелания → признаки по фазам и этапам. */
+export function запросСамочувствия(в, пожелания = '') {
+  const ед = (с) => `${с.n} ${с.n === 1 ? String(с.unit).replace(/s$/, '') : с.unit}`;
+  const отДо = (э) => (э.from.n === э.to.n && э.from.unit === э.to.unit ? ед(э.from) : `${э.from.n}–${э.to.n} ${э.to.unit}`);
+  const фазы = в.cycle && в.cycle.on ? в.cycle.phases : [];
+  const цикл = фазы.length
+    ? `CYCLE (repeats every ${ед(в.cycle.every)}; the time after the last phase is rest and needs no signs):\n${фазы.map((ф, i) => `${i + 1}. ${ф.name} — ${ед(ф.len)}${ф.fertile ? ', fertile' : ''}${ф.bleed ? ', bleeding' : ''}`).join('\n')}${в.conceive && в.conceive.signs ? `\nKnown signs of the fertile phase: ${в.conceive.signs}` : ''}`
+    : 'CYCLE: none — return "phases": [].';
+  const пути = в.paths.length
+    ? `WAYS TO CARRY:\n${в.paths.map((п, i) => `Way ${i + 1} «${п.name}»:\n${п.stages.map((э, j) => `  ${j + 1}. ${э.name} — ${отДо(э)}, ${э.kind === 'incubate' ? 'eggs outside the body (describe the parent caring for them)' : 'inside the body'}${э.note ? ` (${э.note})` : ''}`).join('\n')}`).join('\n')}`
+    : 'WAYS TO CARRY: none — return "paths": [].';
+  const о = [в.hint, в.notes].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+  const ж = String(пожелания || '').replace(/\s+/g, ' ').trim();
+  return `Describe how this species FEELS in each phase of its reproductive cycle and in each stage of carrying offspring. A story tracker will hint one of these signs to the storyteller at the right time.
+
+SPECIES: ${в.name}${в.word ? ` (${в.word})` : ''}${о ? `. ${о}` : ''}
+
+${цикл}
+
+${пути}
+${ж ? `\nWISHES OF THE PLAYER (follow them): ${ж}\n` : ''}
+Return ONLY one JSON object, no prose:
+{
+  "phases": [ ["sign", "sign", "sign"] ],
+  "paths": [ [ { "early": ["sign"], "mid": ["sign"], "late": ["sign"] } ] ]
+}
+- "phases": one array per cycle phase, in the order above (${фазы.length} in all).
+- "paths": one array per way to carry, in the order above; inside it one object per stage, in order; early / mid / late — the start, middle and end of that stage.
+- 3–5 signs per phase and per part of a stage. Each sign is short (under 12 words) and concrete: body sensations, appetite, sleep, mood, smell, behaviour — what the body feels or others can notice.
+- Follow the profile and the wishes; where they are silent, stay plausible for this species and close to familiar biology. No blushing clichés, no numbering, no emoji.
+- Write the signs in the language of the species and phase names above.`;
+}
+
+/**
+ * Ответ модели → { phases: [текст|''], paths: [[{ early, mid, late }|null]] }
+ * по порядку фаз и этапов анкеты в, или null. Признаки — по строке.
+ */
+export function разобратьСамочувствие(raw, в) {
+  const s = текстОтветаЛора(raw ?? '').replace(/<think>[\s\S]*?<\/think>/gi, '');
+  const a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if (a < 0 || b <= a || !в) return null;
+  let о;
+  try { о = JSON.parse(s.slice(a, b + 1)); } catch (_) {
+    try { о = JSON.parse(s.slice(a, b + 1).replace(/,\s*([}\]])/g, '$1')); } catch (__) { return null; }
+  }
+  if (!о || typeof о !== 'object') return null;
+  const вТекст = (x) => строкиСамочувствия((Array.isArray(x) ? x : typeof x === 'string' ? [x] : [])
+    .map(y => (typeof y === 'string' ? y : (y && typeof y === 'object' && (y.sign || y.text)) || '')).join('\n')).join('\n');
+  const фазыО = Array.isArray(о.phases) ? о.phases : [];
+  const phases = (в.cycle && в.cycle.on ? в.cycle.phases : []).map((ф, i) => {
+    const x = фазыО[i];
+    return вТекст(x && typeof x === 'object' && !Array.isArray(x) ? (x.signs || x.feel) : x);
+  });
+  const путиО = Array.isArray(о.paths) ? о.paths : [];
+  const paths = в.paths.map((п, i) => {
+    const ст = Array.isArray(путиО[i]) ? путиО[i] : Array.isArray(путиО[i]?.stages) ? путиО[i].stages : [];
+    return п.stages.map((э, j) => {
+      const x = ст[j];
+      const ч = x && typeof x === 'object' && !Array.isArray(x)
+        ? { early: вТекст(x.early), mid: вТекст(x.mid), late: вТекст(x.late) }
+        : { early: вТекст(x), mid: '', late: '' };
+      return ч.early || ч.mid || ч.late ? ч : null;
+    });
+  });
+  if (!phases.some(Boolean) && !paths.some(п => п.some(Boolean))) return null;
+  return { phases, paths };
+}
 
 /** Токены ответа для разбора: 256…16000, по умолчанию 2000. */
 export function токеновЛора(v = settings.speciesLoreMaxTokens) {
@@ -542,12 +895,12 @@ function опцииПодключений() {
     + профили.map(p => `<option value="${escapeHtml(String(p.id))}">${escapeHtml(p.name || p.id)}</option>`).join('');
 }
 
-function запросРазбора(ctx, куда, prompt, токены, signal) {
+function запросРазбора(ctx, куда, prompt, токены, signal, система = СИСТЕМА_ЛОРА) {
   if (куда.профиль) {
-    return ctx.ConnectionManagerRequestService.sendRequest(куда.профиль, [{ role: 'system', content: СИСТЕМА_ЛОРА }, { role: 'user', content: prompt }], токены,
+    return ctx.ConnectionManagerRequestService.sendRequest(куда.профиль, [{ role: 'system', content: система }, { role: 'user', content: prompt }], токены,
       { stream: false, extractData: true, includePreset: false, includeInstruct: true, signal });
   }
-  return генерацияТаверны(ctx, { prompt, systemPrompt: СИСТЕМА_ЛОРА, responseLength: токены, signal });
+  return генерацияТаверны(ctx, { prompt, systemPrompt: система, responseLength: токены, signal });
 }
 
 // Ответ подключения бывает строкой или объектом { content, reasoning } (GLM,
@@ -645,7 +998,7 @@ async function загрузитьЛорбук(имя) {
 // Этот чат: поля карточек (в группе — участников) и все книги, которые HUD
 // читает для чата (книга чата и карточки, встроенные, глобальные, книги HUD).
 async function записиЧата() {
-  const { подтянутьЛор, записиЛора } = await import('./render/canon.js?v=23.90.54-species.3');
+  const { подтянутьЛор, записиЛора } = await import('./render/canon.js?v=23.90.54-species.4');
   try { await подтянутьЛор({ заново: true }); } catch (_) { /* без лорбуков — только карточки */ }
   const ctx = window.SillyTavern?.getContext?.();
   const карточки = Array.isArray(ctx?.characters) ? ctx.characters : [];

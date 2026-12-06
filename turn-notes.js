@@ -21,36 +21,36 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.90.54-species.3';
-import { английский } from './i18n.js?v=23.90.54-species.3';
-import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.54-species.3';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.54-species.3';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.54-species.3';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.54-species.3';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.54-species.3';
-import { статусОбещания } from './hud-expand.js?v=23.90.54-species.3';
-import { полеВкл } from './deep-fields.js?v=23.90.54-species.3';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.54-species.3';
-import { namesLikelySame } from './names.js?v=23.90.54-species.3';
-import { датаИзТекста, дм } from './render/conception.js?v=23.90.54-species.3';
-import { срокВидаДляПримет } from './render/species-facts.js?v=23.90.54-species.3';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.54-species.3';
-import { разборХода } from './render/carryover.js?v=23.90.54-species.3';
-import { праздникиГода } from './render/holidays.js?v=23.90.54-species.3';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.54-species.3';
-import { заметкаМеста } from './render/place-lore.js?v=23.90.54-species.3';
-import { заметкаПоста } from './render/almanac.js?v=23.90.54-species.3';
-import { заметкаСил } from './render/powers.js?v=23.90.54-species.3';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.54-species.3';
-import { веществаЧеловека } from './body-cues.js?v=23.90.54-species.3';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.90.54-species.3';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.54-species.3';
-import { правкаПоля } from './player-edits.js?v=23.90.54-species.3';
+import { settings } from './settings.js?v=23.90.54-species.4';
+import { английский } from './i18n.js?v=23.90.54-species.4';
+import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.54-species.4';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.54-species.4';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.54-species.4';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.54-species.4';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.54-species.4';
+import { статусОбещания } from './hud-expand.js?v=23.90.54-species.4';
+import { полеВкл } from './deep-fields.js?v=23.90.54-species.4';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.54-species.4';
+import { namesLikelySame } from './names.js?v=23.90.54-species.4';
+import { датаИзТекста, дм } from './render/conception.js?v=23.90.54-species.4';
+import { срокВидаДляПримет } from './render/species-facts.js?v=23.90.54-species.4';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.54-species.4';
+import { разборХода } from './render/carryover.js?v=23.90.54-species.4';
+import { праздникиГода } from './render/holidays.js?v=23.90.54-species.4';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.54-species.4';
+import { заметкаМеста } from './render/place-lore.js?v=23.90.54-species.4';
+import { заметкаПоста } from './render/almanac.js?v=23.90.54-species.4';
+import { заметкаСил } from './render/powers.js?v=23.90.54-species.4';
+import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.54-species.4';
+import { веществаЧеловека } from './body-cues.js?v=23.90.54-species.4';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.90.54-species.4';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.54-species.4';
+import { правкаПоля } from './player-edits.js?v=23.90.54-species.4';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.54-species.3';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.54-species.3';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.54-species.3';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.54-species.3';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.54-species.4';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.54-species.4';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.54-species.4';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.54-species.4';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -1058,7 +1058,8 @@ function заметкаДеталей(х, снимок, цель, имяИгро
     х.детали[след] = { цель, показов, сила: п.сила, ...(п.семья ? { семья: п.семья } : {}), ...(п.шрам ? { текст: п.строка, стало: п.стало, с: п.с } : {}) };
     if (п.шрам) х.детали['@шрам'] = { цель };
     // Своя строка без примера (боль раны): модель придумывает реакцию сама.
-    строки.push(безПриставок(п.строка ? `${имя} — ${п.строка}` : `${имя} — ${п.что}${п.деталь ? ` (${п.деталь})` : ''}, ${СИЛА[п.сила]} (like: ${п.примеры[показов % п.примеры.length]})`));
+    // {like} в своей строке — признак из списка по очереди (самочувствие вида).
+    строки.push(безПриставок(п.строка ? `${имя} — ${п.строка.split('{like}').join(String(п.примеры[показов % п.примеры.length] ?? ''))}` :`${имя} — ${п.что}${п.деталь ? ` (${п.деталь})` : ''}, ${СИЛА[п.сила]} (like: ${п.примеры[показов % п.примеры.length]})`));
     после ||= п.после;
   }
   // Правило вещества тоже считается приметой хода: после него — пауза ритма.

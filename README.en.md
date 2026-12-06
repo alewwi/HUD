@@ -676,7 +676,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.54-species.3**:
+Test branch `species` — **23.90.54-species.4**:
+
+- 🧬 "Wellbeing" in the species form: own signs for each cycle phase and each carrying stage (start, middle, end); the HUD hints them to the model only while that phase or stage is on. ✨ "Come up with the wellbeing": the model writes the signs from the form and your wishes, and you can correct and accept the draft. Phases with clear names and no signs of their own get human cycle hints, and there are none at rest.
 
 - 🔌 "Same as the HUD" in "Who parses" no longer fails when the HUD model's profile was deleted from SillyTavern: the lore is parsed by the chat model.
 

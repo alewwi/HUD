@@ -4,6 +4,20 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.54-species.4 — 2026-12-06
+
+### Added
+- 🧬 A "Wellbeing" section in the species form: each cycle phase and each carrying stage has its own signs, one per line. A stage has three parts: start, middle and end; fill in only the start and it covers the whole stage. The HUD hints these signs to the model in living details, one at a time, and only while that phase or stage is on.
+- ✨ "Come up with the wellbeing": the model writes the signs from the form and your wishes. They arrive as a draft marked "new"; you can correct them, then "Accept" or "Cancel". Until the draft is accepted, the HUD does not hint it. Who writes it and how many tokens is the same choice as in "From lore".
+- New lines in Deep settings → Living details: "species cycle phases" and "species carrying stages".
+
+### Changed
+- A phase with a clear name (menstruation, follicular, ovulation, luteal, PMS) or with the "bleeding" box and no signs of its own gets the usual human cycle hints.
+- The species cycle follows the form's calendar: at rest and on pause the model no longer gets human cycle hints, even if it wrote "luteal" itself. Male members of a species get no cycle or carrying hints.
+
+### Fixed
+- Cycle hints from living details did not work for creatures from "Species biology".
+
 ## 23.90.54-species.3 — 2026-12-06
 
 ### Fixed

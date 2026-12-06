@@ -14,15 +14,15 @@
 //     напишет его в bnm.
 // Только когда в сюжете о беременности уже знают: тайну заметки не выдают.
 
-import { settings } from '../settings.js?v=23.90.54-species.3';
-import { полеВкл } from '../deep-fields.js?v=23.90.54-species.3';
-import { flattenFieldValue } from '../utils.js?v=23.90.54-species.3';
-import { namesLikelySame } from '../names.js?v=23.90.54-species.3';
-import { стариннаяЗабота } from '../era.js?v=23.90.54-species.3';
-import { началоСрока, никтоНеЗнает, датаИзТекста, дм } from './conception.js?v=23.90.54-species.3';
-import { выбранныеИмена } from './pregnancy-plus.js?v=23.90.54-species.3';
-import { ручнойПол } from '../manual-gender.js?v=23.90.54-species.3';
-import { видВСнимке } from '../species.js?v=23.90.54-species.3';
+import { settings } from '../settings.js?v=23.90.54-species.4';
+import { полеВкл } from '../deep-fields.js?v=23.90.54-species.4';
+import { flattenFieldValue } from '../utils.js?v=23.90.54-species.4';
+import { namesLikelySame } from '../names.js?v=23.90.54-species.4';
+import { стариннаяЗабота } from '../era.js?v=23.90.54-species.4';
+import { началоСрока, никтоНеЗнает, датаИзТекста, дм } from './conception.js?v=23.90.54-species.4';
+import { выбранныеИмена } from './pregnancy-plus.js?v=23.90.54-species.4';
+import { ручнойПол } from '../manual-gender.js?v=23.90.54-species.4';
+import { видВСнимке } from '../species.js?v=23.90.54-species.4';
 
 const ДЕНЬ = 864e5;
 const нота = (путь) => полеВкл(settings, 'nt.prg.' + путь);

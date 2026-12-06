@@ -23,7 +23,7 @@
 // settings.speciesProfiles = [профиль], формат — нормализовать() ниже. Тот же
 // формат — в файле для обмена (species-ui.js) и в ответе модели «из лора».
 
-import { settings } from './settings.js?v=23.90.54-species.3';
+import { settings } from './settings.js?v=23.90.54-species.4';
 
 export const ДЕНЬ = 864e5;
 export const МС_ЕДИНИЦЫ = { days: ДЕНЬ, weeks: 7 * ДЕНЬ, months: 30.44 * ДЕНЬ, years: 365.25 * ДЕНЬ };
@@ -81,6 +81,8 @@ export function нормализовать(п, номер = 0) {
     len: срок(ф && ф.len, 1, 'weeks'),
     fertile: !!(ф && ф.fertile),
     bleed: !!(ф && ф.bleed),
+    // Самочувствие в эту фазу: признак на строку (живые детали, body-cues.js).
+    feel: текст(ф && ф.feel, 600),
   }));
   const пути = (Array.isArray(в.paths) ? в.paths : []).slice(0, 4).map((пу, i) => {
     const этапы = (Array.isArray(пу && пу.stages) ? пу.stages : []).slice(0, 6).map((э, j) => {
@@ -93,6 +95,7 @@ export function нормализовать(п, номер = 0) {
         kind: э && э.kind === 'incubate' ? 'incubate' : 'carry',
         temp: !!(э && э.temp),
         note: строка(э && э.note, 160),
+        feel: чувстваЭтапа(э && э.feel),
       };
     });
     if (!этапы.length) этапы.push({ name: 'Вынашивание', from: { n: 9, unit: 'months' }, to: { n: 9, unit: 'months' }, kind: 'carry', temp: false, note: '' });
@@ -139,7 +142,49 @@ export function нормализовать(п, номер = 0) {
     },
     paths: пути,
     notes: текст(в.notes, 600),
+    // Пожелания к «Придумать самочувствие» — чтобы повторный запрос шёл с ними же.
+    feelNote: текст(в.feelNote, 400),
   };
+}
+
+// --- Самочувствие по фазам и этапам ------------------------------------------------
+// Фаза — один текст, этап — три части: начало, середина, конец (длинное
+// вынашивание одной строкой не описать). Признак — строка текста.
+
+export const ЧАСТИ_ЭТАПА = [['early', 'начало'], ['mid', 'середина'], ['late', 'конец']];
+/** feel этапа в рабочем виде: { early, mid, late }. Строка — на весь этап (в начало). */
+function чувстваЭтапа(ч) {
+  if (typeof ч === 'string') return { early: текст(ч, 400), mid: '', late: '' };
+  const о = ч && typeof ч === 'object' ? ч : {};
+  return { early: текст(о.early, 400), mid: текст(о.mid, 400), late: текст(о.late, 400) };
+}
+/** Признаки из текста: по строке (или через «;»), не больше 8, каждый до 140 знаков. */
+export function строкиСамочувствия(s) {
+  return String(s ?? '').split(/\r?\n|;/).map(x => x.replace(/^\s*(?:[-–—•*·]|\d{1,2}[.)])\s*/, '').replace(/\s+/g, ' ').trim().slice(0, 140)).filter(Boolean).slice(0, 8);
+}
+/** Какая часть этапа идёт: доля 0…1 → 'early' | 'mid' | 'late'. */
+export const частьЭтапа = (доля) => (доля < 1 / 3 ? 'early' : доля < 2 / 3 ? 'mid' : 'late');
+/**
+ * Признаки этапа на долю его срока. Пустая часть берёт соседнюю: заполнили
+ * одно «начало» — оно на весь этап.
+ */
+export function признакиЭтапа(feel, доля) {
+  const ч = чувстваЭтапа(feel);
+  const к = частьЭтапа(Number.isFinite(доля) ? доля : 0);
+  const порядок = к === 'early' ? ['early', 'mid', 'late'] : к === 'mid' ? ['mid', 'early', 'late'] : ['late', 'mid', 'early'];
+  for (const п of порядок) { const с = строкиСамочувствия(ч[п]); if (с.length) return с; }
+  return [];
+}
+/** Человеческая фаза по фазе вида — для подсказок, когда своего самочувствия нет. */
+export function человеческаяФаза(ф) {
+  if (!ф || ф.rest) return '';
+  const и = String(ф.name || '').toLowerCase();
+  if (ф.bleed || /menstru|менстр|месячн/.test(и)) return 'menstrual';
+  if (/follic|фоллик/.test(и)) return 'follicular';
+  if (/ovul|овуля/.test(и)) return 'ovulation';
+  if (/lute|лютеин|pms|пмс/.test(и)) return 'luteal';
+  if (ф.fertile) return 'ovulation';
+  return '';
 }
 
 /** Пустая анкета — с понятным примером внутри, чтобы было видно, что куда. */

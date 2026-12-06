@@ -406,6 +406,89 @@ body.no-blur .hud-modal.hud-species-modal { background-color: var(--hud-paper-2,
   .spe-row-len, .spe-row-ticks { order: 2; }
 }
 
+/* 🧬 Самочувствие: фаза или этап — свёрнутая строка (номер, имя, срок, точки по
+   числу признаков, первый признак); нажатие плавно раскрывает поле. Цвет —
+   по сути: плодная, кровь, внутри, яйца. У этапа три части — вкладки
+   «начало · середина · конец», точка вкладки залита, когда часть заполнена. */
+.spe-feel-gen { display: grid; gap: 10px; min-width: 0; }
+.spe-feel-list { display: grid; gap: 6px; }
+.spe-feel-item {
+  --feel: var(--spe-acc); min-width: 0; border-radius: 10px;
+  background: color-mix(in srgb, currentColor 3.5%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+  transition: border-color .2s;
+}
+.spe-feel-item.is-fertile { --feel: #e0809c; }
+.spe-feel-item.is-bleed { --feel: #d8545a; }
+.spe-feel-item.is-carry { --feel: #ee9a52; }
+.spe-feel-item.is-egg { --feel: #5fbfae; }
+.spe-feel-head {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; box-sizing: border-box; margin: 0; padding: 8px 10px;
+  font: inherit; color: inherit; text-align: start; cursor: pointer; background: none; border: 0; border-radius: 10px;
+  transition: background-color .15s;
+}
+.spe-feel-head:focus-visible { outline: 2px solid var(--feel); outline-offset: -2px; }
+.spe-feel-head:active .spe-idx { scale: .96; }
+.spe-feel-head .spe-idx { background: color-mix(in srgb, var(--feel) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--feel) 45%, transparent); }
+.spe-feel-t { flex: 0 1 auto; min-width: 0; display: grid; gap: 1px; }
+.spe-feel-name { font-size: 14px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.spe-feel-sub { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; font-size: 12px; line-height: 1.4; opacity: .8; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.spe-feel-dots { display: inline-flex; gap: 2px; }
+.spe-feel-dots i { width: 5px; height: 5px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--feel) 60%, transparent); transition: background-color .2s; }
+.spe-feel-dots i.is-on { background: var(--feel); box-shadow: none; }
+.spe-feel-peek { flex: 1 1 0; min-width: 0; font-size: 13px; line-height: 1.4; opacity: .82; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: end; }
+/* Пусто — курсивом, а не бледностью: подпись говорит, что подскажет HUD (≥4,5:1). */
+.spe-feel-peek.is-empty { opacity: .74; font-style: italic; }
+.spe-feel-new {
+  display: none; flex: none; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 700; line-height: 1.5;
+  color: color-mix(in srgb, var(--feel) 50%, var(--ink-hi, #fff)); background: color-mix(in srgb, var(--feel) 18%, transparent);
+}
+:root:is(.hud-scheme-light, .hud-tavern-light) .spe-feel-new { color: color-mix(in srgb, var(--feel) 42%, #000); }
+.spe-feel-item.is-new { border-color: color-mix(in srgb, var(--feel) 55%, transparent); }
+.spe-feel-item.is-new .spe-feel-new { display: inline-block; }
+.spe-feel-chev {
+  flex: none; width: 7px; height: 7px; margin: 0 3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; opacity: .6;
+  transform: translateY(-2px) rotate(45deg); transition: transform .24s cubic-bezier(.2, 0, 0, 1);
+}
+.spe-feel-item.is-open .spe-feel-chev { transform: translateY(1px) rotate(225deg); }
+.spe-feel-body { display: grid; grid-template-rows: 0fr; min-width: 0; transition: grid-template-rows .24s cubic-bezier(.2, 0, 0, 1); }
+.spe-feel-body > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s linear .24s; }
+.spe-feel-item.is-open .spe-feel-body { grid-template-rows: 1fr; }
+.spe-feel-item.is-open .spe-feel-body > div { visibility: visible; transition-delay: 0s; }
+.spe-feel-in { display: grid; gap: 8px; padding: 0 10px 10px; }
+.spe-feel-in textarea { width: 100%; max-width: none; }
+.spe-feel-in textarea[hidden] { display: none !important; }
+.spe-feel-parts { display: flex; gap: 2px; padding: 2px; border-radius: 999px; background: color-mix(in srgb, currentColor 6%, transparent); }
+.spe-feel-part {
+  flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; margin: 0; padding: 3px 8px;
+  font: inherit; font-size: 12.5px; font-weight: 600; color: inherit; white-space: nowrap; cursor: pointer;
+  background: transparent; border: 0; border-radius: 999px; transition: background-color .15s;
+}
+.spe-feel-part.is-on { background: color-mix(in srgb, var(--feel) 24%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--feel) 50%, transparent); }
+.spe-feel-part:active { scale: .96; }
+.spe-feel-part:focus-visible { outline: 2px solid var(--feel); outline-offset: 1px; }
+.spe-feel-pdot { flex: none; width: 6px; height: 6px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--feel); }
+.spe-feel-part.is-full .spe-feel-pdot { background: var(--feel); box-shadow: none; }
+.spe-feel-draft {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px; border-radius: 10px; font-size: 13.5px; line-height: 1.5;
+  background: color-mix(in srgb, var(--spe-acc) 9%, transparent); border: 1px dashed color-mix(in srgb, var(--spe-acc) 50%, transparent);
+}
+.spe-feel-draft[hidden] { display: none; }
+.spe-feel-draft > span:first-child { flex: 1 1 220px; min-width: 0; }
+.spe-feel-draft-acts { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+@media (hover: hover) and (pointer: fine) {
+  .spe-feel-head:hover { background: color-mix(in srgb, currentColor 4%, transparent); }
+  .spe-feel-part:not(.is-on):hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .spe-feel-body, .spe-feel-body > div, .spe-feel-chev, .spe-feel-dots i { transition: none; } }
+/* Узко: первый признак — второй строкой под именем, на всю ширину. */
+@media (max-width: 520px) {
+  .spe-feel-head { flex-wrap: wrap; row-gap: 4px; }
+  .spe-feel-t { flex: 1 1 0; }
+  .spe-feel-peek { order: 9; flex: 1 1 100%; padding-left: 32px; text-align: start; }
+  .spe-feel-part { padding: 3px 4px; gap: 4px; font-size: 12px; }
+}
+
 /* Кубик зачатия внутри вида: метка плодной фазы у заголовка — своя, не из
    omegaverse.css (он грузится только с омегаверсом). Точка вместо огонька. */
 .hud-spc .hud-conception.is-heat { --cyc-heat: var(--spc-hot); }

@@ -1390,6 +1390,25 @@ export const СЛОВАРЬ_EN = {
   "В карточке и лорбуке этого чата нет текста о цикле и беременности. Вставьте лор вручную": "The card and lorebook of this chat have no text about the cycle and pregnancy. Paste the lore by hand",
   "Нечего разбирать": "Nothing to parse", "Сначала вставьте текст о виде": "Paste text about the species first",     "Запрос ушёл модели. Анкета появится новым видом — её можно будет поправить": "The request went to the model. The profile will appear as a new species, and you can correct it",
   "модель ответила не анкетой": "the model did not answer with a profile", "модель молчит дольше 180 с": "the model has been silent for over 180 s",
+  // 🧬 Самочувствие вида: фазы, этапы, «Придумать самочувствие»
+  "Что вид чувствует в каждой фазе и на каждом этапе": "What the species feels in each phase and at each stage",
+  "Что вид чувствует в каждой фазе цикла и на каждом этапе вынашивания, по признаку на строку. Когда фаза или этап идут, HUD подсказывает модели по одному признаку за раз, как живые детали. Пусто — фазы с понятными названиями (фолликулярная, овуляция, лютеиновая, менструация, а также «кровь» и «плодная») и вынашивание внутри получают подсказки как у человека": "What the species feels in each phase of the cycle and at each stage of carrying, one sign per line. While a phase or stage lasts, the HUD hints the model one sign at a time, like living details. Empty: phases with clear names (follicular, ovulation, luteal, menstruation, plus “bleeding” and “fertile”) and carrying inside get the same hints as a human",
+  "Что учесть модели, когда она придумывает самочувствие: пожелания, чего избегать. Сохраняется вместе с анкетой": "What the model should keep in mind when it comes up with the wellbeing: wishes, what to avoid. Saved with the profile",
+  "Пожелания для модели": "Wishes for the model", "Кто придумывает": "Who writes it", "Придумать самочувствие": "Come up with the wellbeing",
+  "например: без тошноты; в эструсе — жар и беспокойство; в конце вынашивания тянет вить гнездо": "for example: no nausea; in estrus, fever and restlessness; at the end of carrying, the urge to build a nest",
+  "Модель предложила самочувствие — поправьте, если нужно, и примите. До «Принять» HUD его не подсказывает": "The model suggested the wellbeing. Correct it if needed and accept it. Until “Accept”, the HUD does not hint it",
+  "Фаз и этапов пока нет — сначала заполните цикл или пути вынашивания": "No phases or stages yet: fill in the cycle or the ways to carry first",
+  "признаков": "signs", "новое": "new", "пусто — подсказки как у человека": "empty: hints as for a human", "пусто — без подсказок": "empty: no hints",
+  "Часть этапа": "Part of the stage", "середина": "middle", "конец": "end",
+  "признак на строку, например: днём клонит в сон": "one sign per line, for example: sleepy during the day",
+  "признак на строку; заполните одно начало — оно на весь этап": "one sign per line; fill in only the start and it covers the whole stage",
+  "пусто — возьмёт соседнюю часть": "empty: takes the neighbouring part",
+  "Нечего описывать": "Nothing to describe", "Сначала заполните фазы цикла или пути вынашивания": "Fill in the cycle phases or the ways to carry first",
+  "Самочувствие готово": "Wellbeing ready", "Это черновик: поправьте признаки и нажмите «Принять»": "This is a draft: correct the signs and press “Accept”",
+  "Самочувствие принято": "Wellbeing accepted", "HUD будет подсказывать эти признаки, когда фаза или этап идут": "The HUD will hint these signs while the phase or stage lasts",
+  "черновик самочувствия": "the wellbeing draft", "Признаки, которые предложила модель, пропадут. Принятое раньше останется": "The signs the model suggested will be gone. What you accepted before stays",
+  "модель ответила не списком признаков": "the model did not answer with a list of signs",
+  "фазы цикла вида": "species cycle phases", "этапы вынашивания вида": "species carrying stages",
   "Анкета готова": "Profile ready", "Проверьте её: сроки, фазы и пути — модель могла ошибиться": "Check it: durations, phases and ways; the model could be wrong",
   // 🧬 Зачатие по желанию: анкета, карточка, кубик
   "Признаки плодной фазы — модель узнает их, только пока она идёт": "Signs of the fertile phase: the model learns them only while it lasts",
@@ -9246,6 +9265,15 @@ export const ШАБЛОНЫ_EN = [
   ["^Из «(.+)» взято записей: (\\d+)\\. Текст можно поправить, потом «Разобрать моделью»\\.$", "Taken from «$1»: $2 entries. You can edit the text, then «Parse with the model»."],
   ["^Из карточки и лорбуков чата взято записей: (\\d+) из (\\d+)\\. Сначала про цикл и потомство, остальное не влезло\\. Текст можно поправить, потом «Разобрать моделью»\\.$", "Taken from the card and chat lorebooks: $1 of $2 entries. Cycle and offspring first, the rest did not fit. You can edit the text, then «Parse with the model»."],
   ["^Из карточки и лорбуков чата взято записей: (\\d+)\\. Текст можно поправить, потом «Разобрать моделью»\\.$", "Taken from the card and chat lorebooks: $1 entries. You can edit the text, then «Parse with the model»."],
+  // 🧬 Самочувствие вида
+  ["^Модель чата: запрос ушёл\\. Признаки придут черновиком — их можно будет поправить\\.$", "The chat model: the request is sent. The signs will arrive as a draft, and you can correct them."],
+  ["^Подключение «(.+)»: запрос ушёл\\. Признаки придут черновиком — их можно будет поправить\\.$", "Connection «$1»: the request is sent. The signs will arrive as a draft, and you can correct them."],
+  ["^Модель чата придумывает самочувствие… (\\d+) с\\.$", "The chat model is writing the wellbeing… $1 s"],
+  ["^Подключение «(.+)» придумывает самочувствие… (\\d+) с\\.$", "Connection «$1» is writing the wellbeing… $2 s"],
+  ["^Самочувствие: (.+), начало$", "Wellbeing: $1, start"], ["^Самочувствие: (.+), середина$", "Wellbeing: $1, middle"], ["^Самочувствие: (.+), конец$", "Wellbeing: $1, end"],
+  ["^Самочувствие: (.+)$", "Wellbeing: $1"],
+  ["^Фаза (\\d+)$", "Phase $1"], ["^Этап (\\d+)$", "Stage $1"], ["^Путь (\\d+)$", "Way $1"],
+  ["^Черновик ждёт в анкете «(.+)»: поправьте признаки и нажмите «Принять»\\.$", "The draft is waiting in the «$1» form: correct the signs and press “Accept”."],
 ];
 
 // Знаки зодиака — отдельно, по месту: в общем словаре «Близнецы» — дети, «Весы» — вид дуэли.
