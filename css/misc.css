@@ -1951,7 +1951,8 @@
 .hud-heat-svg .z-heat.is-peak { stroke-width: .9; }
 @media (hover: hover) and (pointer: fine) { .hud-heat-svg .z-heat:hover { stroke-width: 1.2; } }
 .hud-heat-svg .z-mark circle { fill: #16161d; stroke: rgba(255,255,255,.6); stroke-width: .6; }
-.hud-heat-svg .z-mark text { text-anchor: middle; dominant-baseline: central; }
+/* Значки без своего цвета («•», «〰», перо тату) — светлые: чёрные на чёрном не видны. */
+.hud-heat-svg .z-mark text { text-anchor: middle; dominant-baseline: central; fill: #f4e6ee; }
 .hud-heat-svg .z-side { text-anchor: middle; }
 .hud-heat-scale { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--hud-text-muted, #898781); }
 .hud-heat-scale i { flex: 1; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--heat) 16%, transparent), var(--heat)); }
@@ -7861,6 +7862,8 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-heat-svg.bs-line .z-hair.is-back { opacity: .92; }
 .hud-heat-svg.bs-line .z-hair-strands path { stroke: color-mix(in oklch, var(--hair, #8a6a9a) 40%, #fff); stroke-opacity: .42; }
 .hud-heat-svg.bs-line .z-garment .body { fill-opacity: .5; stroke: color-mix(in srgb, var(--cl, #8a8f9c) 55%, #fff); stroke-width: .7; filter: none; }
+/* Верхняя вещь плотная: под чёрным пиджаком не просвечивает белая рубашка. */
+.hud-heat-svg.bs-line .z-garment.is-over:not(.t-sheer, .t-lace) .body { fill-opacity: .84; }
 .hud-heat-svg.bs-line .z-detail path { stroke: color-mix(in srgb, var(--heat, #e0507a) 30%, rgba(255,255,255,.2)); stroke-opacity: .6; }
 .hud-heat-svg.bs-line .z-anat { filter: none; }
 .hud-heat-svg.bs-line .z-anat path { stroke: color-mix(in srgb, var(--heat, #e0507a) 55%, #fff); stroke-opacity: .6; }
