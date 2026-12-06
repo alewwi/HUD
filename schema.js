@@ -7,12 +7,12 @@
 // Правила видимости UI намеренно не трогаются: пустые NSFW-значения
 // остаются скрываемыми.
 
-import { settings } from './settings.js?v=23.90.55';
-import { mapKey } from './utils.js?v=23.90.55';
-import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.55';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.55';
-import { сценаПоРусски } from './scene-ru.js?v=23.90.55';
-import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.55';
+import { settings } from './settings.js?v=23.90.56';
+import { mapKey } from './utils.js?v=23.90.56';
+import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.56';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.56';
+import { сценаПоРусски } from './scene-ru.js?v=23.90.56';
+import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.56';
 
 // Fixed schema defaults. This repairs omitted non-NSFW keys after generation.
 // UI visibility rules are intentionally left intact: empty NSFW values remain hideable.

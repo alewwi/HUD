@@ -666,7 +666,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.55**:
+The latest version is **23.90.56**:
+
+- 🩸 The x-ray no longer mistakes someone else's blood (split knuckles, a bite, a cut) for blood inside, and its blood dictionary is bigger.
 
 - 🪜 "Allow" in trust stages updates the plate again and opens exactly one stage. ✎ A trust number you set yourself outranks an opened stage: the edit lowers the ceiling, and a drop from your edit is no longer a scar. 📱 A sent message no longer stays in the phone's input field, a long field on phones is no longer a circle, and the model no longer writes an extra phone reply for you.
 
