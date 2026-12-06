@@ -13,12 +13,12 @@
 //   • «В файл» и «Из файла» — обмен анкетами: собрал вид — отдал другим.
 // Формат анкеты — species.js (нормализовать).
 
-import { settings } from './settings.js?v=23.90.60-species.1';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны } from './utils.js?v=23.90.60-species.1';
-import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА, ЧАСТИ_ЭТАПА, строкиСамочувствия, человеческаяФаза } from './species.js?v=23.90.60-species.1';
-import { превьюВида } from './render/species-block.js?v=23.90.60-species.1';
-import { подключитьСтили } from './css-loader.js?v=23.90.60-species.1';
-import { т } from './i18n.js?v=23.90.60-species.1';
+import { settings } from './settings.js?v=23.90.61-species.1';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны } from './utils.js?v=23.90.61-species.1';
+import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА, ЧАСТИ_ЭТАПА, строкиСамочувствия, человеческаяФаза } from './species.js?v=23.90.61-species.1';
+import { превьюВида } from './render/species-block.js?v=23.90.61-species.1';
+import { подключитьСтили } from './css-loader.js?v=23.90.61-species.1';
+import { т } from './i18n.js?v=23.90.61-species.1';
 
 let основа = null;
 const список = () => { if (!Array.isArray(settings.speciesProfiles)) settings.speciesProfiles = []; return settings.speciesProfiles; };
@@ -610,7 +610,7 @@ export function открытьОкно() {
     if (act === 'export') return выгрузить(с);
     if (act === 'lore') return панельЛора();
     if (act === 'delete' && с) {
-      const { уверены } = await import('./confirm-erase.js?v=23.90.60-species.1');
+      const { уверены } = await import('./confirm-erase.js?v=23.90.61-species.1');
       if (!await уверены({ что: с.name || 'этот вид', текст: 'Анкета пропадёт; у этого вида в карточках снова станет человеческая биология.' })) return;
       settings.speciesProfiles = список().filter(x => x !== с);
       показать(); сохранить(); return;
@@ -623,7 +623,7 @@ export function открытьОкно() {
       return;
     }
     if (act === 'feel-drop') {
-      const { уверены } = await import('./confirm-erase.js?v=23.90.60-species.1');
+      const { уверены } = await import('./confirm-erase.js?v=23.90.61-species.1');
       if (!await уверены({ что: 'черновик самочувствия', текст: 'Признаки, которые предложила модель, пропадут. Принятое раньше останется.' })) return;
       принятьЧувства(с, false); показать(); сохранить();
       return;
@@ -998,7 +998,7 @@ async function загрузитьЛорбук(имя) {
 // Этот чат: поля карточек (в группе — участников) и все книги, которые HUD
 // читает для чата (книга чата и карточки, встроенные, глобальные, книги HUD).
 async function записиЧата() {
-  const { подтянутьЛор, записиЛора } = await import('./render/canon.js?v=23.90.60-species.1');
+  const { подтянутьЛор, записиЛора } = await import('./render/canon.js?v=23.90.61-species.1');
   try { await подтянутьЛор({ заново: true }); } catch (_) { /* без лорбуков — только карточки */ }
   const ctx = window.SillyTavern?.getContext?.();
   const карточки = Array.isArray(ctx?.characters) ? ctx.characters : [];

@@ -4,12 +4,12 @@
 // спрашивает, что ему можно) и «Сессии» (разговоры этого чата).
 // Те же настройки есть на экране настроек HUD — поля там обновляются следом.
 
-import { settings } from '../settings.js?v=23.90.60-species.1';
-import { т, английский } from '../i18n.js?v=23.90.60-species.1';
-import { коротко } from '../token-budget.js?v=23.90.60-species.1';
-import { сессииЧата, вписатьСессию, удалитьСессию, новаяСессия } from '../assistant-log.js?v=23.90.60-species.1';
-import { эл, чужой, кнопка, значком, право, ПРАВА } from './assistant-parts.js?v=23.90.60-species.1';
-import { редакторПромпта } from './assistant-prompt-edit.js?v=23.90.60-species.1';
+import { settings } from '../settings.js?v=23.90.61-species.1';
+import { т, английский } from '../i18n.js?v=23.90.61-species.1';
+import { коротко } from '../token-budget.js?v=23.90.61-species.1';
+import { сессииЧата, вписатьСессию, удалитьСессию, новаяСессия } from '../assistant-log.js?v=23.90.61-species.1';
+import { эл, чужой, кнопка, значком, право, ПРАВА } from './assistant-parts.js?v=23.90.61-species.1';
+import { редакторПромпта } from './assistant-prompt-edit.js?v=23.90.61-species.1';
 
 export const HUD_НЕ_БОЛЬШЕ = 100;
 const СООБЩЕНИЙ = 200;

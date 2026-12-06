@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.61-species.1 — 2026-12-07
+
+### Changed
+- The branch is updated to the main version 23.90.61: you can edit your own message to the assistant with a pencil, and a long question is no longer cut. Details are in the 23.90.61 section below.
+
 ## 23.90.60-species.1 — 2026-12-06
 
 ### Changed
@@ -105,6 +110,14 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - Kicks come only for live-bearing species and follow the share of the species' term: a species with a short term feels them sooner, one with a long term later. Eggs inside don't kick.
   - Body cues of pregnancy follow that share too and stop once the eggs are laid.
   - Human week milestones ("first movements at week 18" and so on) are not suggested for such beings; the doctor visit reminder stays.
+
+## 23.90.61 — 2026-12-07
+
+### New
+- ✏️ **You can edit your own message to the assistant.** There is a pencil under it in the assistant window: the text is edited right in place. "Save and ask" makes the assistant answer again, now to the corrected text, and the messages below stay. "Just save" changes only your text. If the new answer does not arrive, the previous one stays.
+
+### Fixed
+- ❓ A long question to the assistant is no longer cut after 4,000 characters: up to 12,000 now fit.
 
 ## 23.90.60 — 2026-12-06
 

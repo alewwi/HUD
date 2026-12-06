@@ -10,10 +10,10 @@
 // ничего не меняется. У правки обязательно прежний текст: не совпал с тем, что
 // стоит в HUD, — правка не предлагается. Разрешение даёт только игрок кнопкой.
 
-import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.90.60-species.1';
-import { namesLikelySame } from './names.js?v=23.90.60-species.1';
-import { МЕТКИ, стадияБолезни } from './codes.js?v=23.90.60-species.1';
-import { новоеМесто, видПункта } from './assistant-fill.js?v=23.90.60-species.1';
+import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.90.61-species.1';
+import { namesLikelySame } from './names.js?v=23.90.61-species.1';
+import { МЕТКИ, стадияБолезни } from './codes.js?v=23.90.61-species.1';
+import { новоеМесто, видПункта } from './assistant-fill.js?v=23.90.61-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const копия = (v) => JSON.parse(JSON.stringify(v));
