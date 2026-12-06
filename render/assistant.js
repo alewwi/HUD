@@ -20,24 +20,24 @@
 // (window.__tavernOSHudOwn): перехват запросов в index.js пропускает его как есть,
 // не путая с ответом модели, который в эту минуту может писаться в чат.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.60-omega.1';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.60-omega.1';
-import { settings } from '../settings.js?v=23.90.60-omega.1';
-import { заменитьHudБлоки } from '../hud-block.js?v=23.90.60-omega.1';
-import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.90.60-omega.1';
-import { промптСейчас } from './assistant-prompt-edit.js?v=23.90.60-omega.1';
-import { английский, т, тМодели } from '../i18n.js?v=23.90.60-omega.1';
-import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.60-omega.1';
-import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.90.60-omega.1';
-import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, веткаСессии, сессииЧата, отпечаток, новыйId, ОТВЕТ_НЕ_ДЛИННЕЕ } from '../assistant-log.js?v=23.90.60-omega.1';
-import { основы, совпало } from '../assistant-trace.js?v=23.90.60-omega.1';
-import * as Ядро from '../assistant-core.js?v=23.90.60-omega.1';
-import * as Настройки from '../assistant-settings.js?v=23.90.60-omega.1';
-import * as Запрос from '../assistant-request.js?v=23.90.60-omega.1';
-import { проПропуски } from '../assistant-fill.js?v=23.90.60-omega.1';
-import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.90.60-omega.1';
-import { меню, листСессий, имяСессии, сколькоHUD } from './assistant-menu.js?v=23.90.60-omega.1';
-import { эл, чужой, кнопка, значком, ЗНАЧКИ, право } from './assistant-parts.js?v=23.90.60-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.90.61-omega.1';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.61-omega.1';
+import { settings } from '../settings.js?v=23.90.61-omega.1';
+import { заменитьHudБлоки } from '../hud-block.js?v=23.90.61-omega.1';
+import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.90.61-omega.1';
+import { промптСейчас } from './assistant-prompt-edit.js?v=23.90.61-omega.1';
+import { английский, т, тМодели } from '../i18n.js?v=23.90.61-omega.1';
+import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.61-omega.1';
+import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.90.61-omega.1';
+import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, ОТВЕТ_НЕ_ДЛИННЕЕ, ВОПРОС_НЕ_ДЛИННЕЕ } from '../assistant-log.js?v=23.90.61-omega.1';
+import { основы, совпало } from '../assistant-trace.js?v=23.90.61-omega.1';
+import * as Ядро from '../assistant-core.js?v=23.90.61-omega.1';
+import * as Настройки from '../assistant-settings.js?v=23.90.61-omega.1';
+import * as Запрос from '../assistant-request.js?v=23.90.61-omega.1';
+import { проПропуски } from '../assistant-fill.js?v=23.90.61-omega.1';
+import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.90.61-omega.1';
+import { меню, листСессий, имяСессии, сколькоHUD } from './assistant-menu.js?v=23.90.61-omega.1';
+import { эл, чужой, кнопка, значком, ЗНАЧКИ, право } from './assistant-parts.js?v=23.90.61-omega.1';
 
 const ЖДЁМ_МС = 180000;
 
@@ -365,7 +365,7 @@ function показать() {
   const кМесту = () => { if (Р && Р.тема) вниз(); else кПоследнему(); };
   if (!было) кМесту();
   // На телефоне клавиатура закрыла бы пол-окна: поле в фокусе только у мыши.
-  setTimeout(() => { кМесту(); if (мышь() && Р) W.поле.focus({ preventScroll: true }); }, 30);
+  setTimeout(() => { кМесту(); if (мышь() && Р) (Р.правка()?.поле || W.поле).focus({ preventScroll: true }); }, 30);
   оповестить();
 }
 // Запрос не отменяем: ответ придёт и в закрытое окно.
@@ -396,8 +396,10 @@ function приСменеЧата() {
   // Тот же чат, перечитанный с диска: память теперь другой объект.
   опора = null;
   for (const [id, р] of [...листы]) { if (р.занято) р.перечитать(); else листы.delete(id); }
-  const нынешняя = Р.сессия;
+  const нынешняя = Р.сессия, правка = Р.правка(), пишут = !!правка && правка.форма.contains(document.activeElement);
   открытьСессию(сессияПоId(Ядро.мета(), нынешняя.id) || нынешняя, { тихо: true });
+  // Недописанная правка своего сообщения — туда же, где была.
+  if (правка && правка.х.dataset.id && !Р.правка()) Р.править(Р.лист.querySelector(`.hud-as-turn[data-id="${правка.х.dataset.id}"]`), правка.поле.value, пишут);
 }
 function открытьСессию(сессия, { тихо = false } = {}) {
   if (Р && !тихо) Р.черновик = W.поле.value;
@@ -446,6 +448,7 @@ const вниз = () => { if (W) { W.тело.scrollTop = W.тело.scrollHeight
 /** К последнему сообщению. Длинное — с его начала, чтобы читать, а не отматывать. */
 function кПоследнему() {
   if (!W || W.окно.hidden) return;
+  if (Р && Р.правка()) { кПравке(); return; }
   W.тело.scrollTop = W.тело.scrollHeight;
   const у = Р && [...Р.лист.querySelectorAll('.hud-ask-q, .hud-ask-a')].filter(x => !x.hidden).at(-1);
   const выше = у ? у.getBoundingClientRect().top - W.тело.getBoundingClientRect().top - 8 : 0;
@@ -465,6 +468,16 @@ function весть(текст = '', подпись = '', действие = nul
   if (!W) return;
   W.весть.replaceChildren(...(текст ? [эл('span', '', текст), кнопка('hud-as-link', подпись, () => { весть(); действие(); }),
     (() => { const x = кнопка('hud-as-about-x', '✕', () => весть()); x.title = т('Скрыть'); x.setAttribute('aria-label', x.title); return x; })()] : []));
+}
+/** Правят своё сообщение — оно на виду: и над экранной клавиатурой, и в низком окне. */
+function кПравке() {
+  const п = Р && Р.правка();
+  if (!п) return;
+  const т0 = W.тело.getBoundingClientRect(), р0 = п.форма.getBoundingClientRect();
+  if (р0.bottom > т0.bottom - 8) W.тело.scrollTop += р0.bottom - т0.bottom + 8;
+  const выше = п.форма.getBoundingClientRect().top - т0.top - 8;
+  if (выше < 0) W.тело.scrollTop += выше;
+  запомнитьПрокрутку();
 }
 const невыбирать = () => { if (Р && Р.выбор) Р.выбирать(null); };
 // Нажатая кнопка исчезла — фокус остаётся в окне: Escape и Tab работают дальше.
@@ -774,10 +787,11 @@ function новыйЛист(сессия) {
 
   const жив = () => листы.get(р.сессия.id) === р && ключЧата() === мойЧат;
   const виден = () => Р === р && открыто();
-  const моёВниз = () => { if (Р === р) вниз(); };
+  const моёВниз = () => { if (Р === р && !р.правка()) вниз(); };
   р.отменить = () => { отмена?.abort(); };
   р.перечитать = () => { р.сессия = сессияПоId(Ядро.мета(), р.сессия.id) || р.сессия; };
   р.взятьТему = (о) => {
+    if (о) р.неПравить();
     р.тема = о;
     темаСледы = null;
     if (Р === р) { показатьТему(); показатьФишки(); }
@@ -798,7 +812,7 @@ function новыйЛист(сессия) {
   const вопросХода = (х) => (х.dataset.id ? записьХода(х)?.q : х.__в?.q) || '';
   const ходПоследний = (х) => [...лист.querySelectorAll('.hud-as-turn')].at(-1) === х;
 
-  /* Кнопки под сообщением: копировать, заново, ветка, удалить. */
+  /* Кнопки под сообщением: копировать, поправить своё, заново, ветка, удалить. */
   function кнопкиПод(х, часть) {
     const ряд = эл('div', 'hud-as-tools is-' + часть);
     const текст = () => (часть === 'q' ? вопросХода(х) : записьХода(х)?.a || '');
@@ -810,6 +824,7 @@ function новыйЛист(сессия) {
       setTimeout(() => { к.innerHTML = ЗНАЧКИ.копия; к.classList.remove('is-done'); к.title = т('Копировать'); к.setAttribute('aria-label', к.title); }, 1600);
     });
     ряд.append(копия);
+    if (часть === 'q') ряд.append(значком('hud-as-tool is-edit', 'перо', 'Изменить сообщение', () => р.править(х)));
     if (вопросХода(х)) ряд.append(значком('hud-as-tool is-again', 'заново', часть === 'q' ? 'Ответить на это заново' : 'Другой ответ', () => р.заново(х)));
     if (записьХода(х)) ряд.append(значком('hud-as-tool is-branch', 'ветка', 'Новая ветка отсюда', () => ветка(х, часть)));
     ряд.append(значком('hud-as-tool is-trash', 'корзина', 'Удалить', () => {
@@ -824,7 +839,7 @@ function новыйЛист(сессия) {
   function последнее() {
     лист.querySelectorAll('.hud-as-tools.is-last').forEach(у => у.classList.remove('is-last'));
     if (!р.занято) [...лист.querySelectorAll('.hud-as-tools')].filter(у => !у.hidden).at(-1)?.classList.add('is-last');
-    лист.querySelectorAll('.hud-as-tool:is(.is-again, .is-trash)').forEach(к => { к.disabled = р.занято; });
+    лист.querySelectorAll('.hud-as-tool:is(.is-edit, .is-again, .is-trash)').forEach(к => { к.disabled = р.занято; });
   }
   const показатьКнопки = (у) => {
     const ряд = у ? у.parentElement.querySelector(':scope > .hud-as-tools.' + (у.classList.contains('hud-ask-q') ? 'is-q' : 'is-a')) : null;
@@ -832,6 +847,88 @@ function новыйЛист(сессия) {
     const былВнизу = W.внизу;
     ряд?.classList.toggle('is-shown');
     if (былВнизу) вниз();
+  };
+
+  /* Правка своего сообщения: пузырь становится полем. Бросили, не нажав «Отмена», —
+     набранное ждёт у этого сообщения, пока лист открыт. */
+  let правка = null; // { х, форма, поле }
+  р.правка = () => (правка && лист.contains(правка.форма) ? правка : null);
+  р.неПравить = (забыть = false) => {
+    const п = р.правка();
+    правка = null;
+    if (!п) return;
+    п.х.__недописано = забыть ? null : п.поле.value;
+    п.форма.remove();
+    пузырьВопроса(п.х).forEach(у => { у.hidden = false; });
+    последнее();
+    вернутьФокус();
+  };
+  const пузырьВопроса = (х) => [...х.querySelectorAll(':scope > .hud-ask-q, :scope > .hud-as-tools.is-q')];
+  р.править = (х, набрано = null, фокус = true) => {
+    const был = х ? вопросХода(х) : '';
+    if (!был || р.занято || р.выбор || !жив()) return;
+    р.неПравить();
+    const форма = эл('div', 'hud-as-edit'), лунка = эл('div', 'hud-as-edit-bubble'), поле = эл('textarea', 'hud-as-edit-text'), низ = эл('div', 'hud-as-acts');
+    Object.assign(поле, { rows: 1, value: набрано ?? х.__недописано ?? был });
+    if (записьХода(х)) поле.maxLength = ВОПРОС_НЕ_ДЛИННЕЕ;
+    поле.setAttribute('aria-label', т('Текст сообщения'));
+    поле.setAttribute('data-i18n-skip', ''); поле.dir = 'auto';
+    const отвечено = !!записьХода(х)?.a;
+    const спросить = кнопка('hud-as-btn is-main', отвечено ? 'Сохранить и спросить' : 'Спросить', () => принять(true));
+    const только = записьХода(х) ? кнопка('hud-as-btn', 'Только сохранить', () => принять(false)) : null;
+    const отказ = () => { р.неПравить(true); if (мышь()) х.querySelector(':scope > .is-q > .is-edit')?.focus({ preventScroll: true }); };
+    низ.append(спросить, ...(только ? [только] : []), кнопка('hud-as-btn', 'Отмена', отказ));
+    лунка.append(поле);
+    форма.append(лунка, низ);
+    // Высоту держит CSS по этому тексту: запись в style на каждую букву в длинном чате тормозит.
+    const набрали = () => {
+      лунка.dataset.text = поле.value;
+      спросить.disabled = !поле.value.trim();
+      if (только) только.disabled = спросить.disabled;
+    };
+    // Выше видимого поле не растёт: под ним ещё кнопки.
+    const уместить = () => {
+      const h = Math.min(240, Math.max(66, W.тело.clientHeight - 130)) + 'px';
+      if (форма.style.getPropertyValue('--as-edit-h') === h) return;
+      форма.style.setProperty('--as-edit-h', h);
+      if (поле.selectionEnd >= поле.value.length) поле.scrollTop = поле.scrollHeight;
+    };
+    async function принять(заново) {
+      const текст = поле.value.trim();
+      if (!текст || р.занято || !жив() || р.правка()?.форма !== форма) return;
+      const з = записьХода(х);
+      const иной = з ? !!исправитьВопрос(р.сессия, з.id, текст) : !!х.__в && х.__в.q !== текст;
+      // Отменённый вопрос лежит и в поле внизу: поправили здесь — там он уже лишний.
+      if (!з && х.__в) { if (Р === р && W.поле.value === х.__в.q) { W.поле.value = ''; расти(); } х.__в.q = текст; }
+      if (иной) х.querySelector(':scope > .hud-ask-q').innerHTML = вАбзацы(вопросХода(х));
+      // Карточка доступа под ним ещё ждёт ответа: спросит уже исправленное.
+      if (текущий && текущий.куда === х) текущий.q = вопросХода(х);
+      р.неПравить(true);
+      if (иной && з) хранить();
+      // Безымянная сессия зовётся по первому вопросу.
+      if (Р === р) обновить();
+      if (заново) await р.заново(х);
+    }
+    поле.addEventListener('input', () => { набрали(); if (виден()) кПравке(); });
+    поле.addEventListener('keydown', (e) => {
+      // Клавиши поля — полю, как у поля внизу: Ctrl+Enter у Таверны перегенерирует ответ.
+      if (e.key !== 'Escape') e.stopPropagation();
+      if (e.key !== 'Enter' || e.isComposing || e.shiftKey || !(e.ctrlKey || e.metaKey || мышь())) return;
+      e.preventDefault();
+      void принять(true);
+    });
+    const [пузырь, ряд] = пузырьВопроса(х);
+    пузырь.hidden = true;
+    if (ряд) { ряд.hidden = true; ряд.classList.remove('is-shown'); }
+    пузырь.before(форма);
+    правка = { х, форма, поле, отказ, уместить };
+    набрали(); уместить();
+    последнее();
+    if (!фокус || !виден()) return;
+    поле.focus({ preventScroll: true });
+    поле.setSelectionRange(поле.value.length, поле.value.length);
+    поле.scrollTop = поле.scrollHeight;
+    кПравке();
   };
 
   /* Запись разговора — на экран, на место своего хода. */
@@ -852,6 +949,7 @@ function новыйЛист(сессия) {
   }
   // После удаления и «Вернуть»: перерисовать только то, что поменялось.
   function сверитьХоды(было) {
+    р.неПравить();
     const прежде = new Map(было.map(з => [з.id, з]));
     const ходы = new Map([...лист.querySelectorAll('.hud-as-turn[data-id]')].map(х => [х.dataset.id, х]));
     let за = null;
@@ -891,6 +989,7 @@ function новыйЛист(сессия) {
   const всеКлючи = () => р.сессия.разговор.flatMap(з => [...(з.q ? [з.id + ':q'] : []), ...(з.a ? [з.id + ':a'] : [])]);
   р.выбирать = (начало) => {
     if (начало && (р.занято || !жив())) return;
+    if (начало) р.неПравить();
     р.выбор = начало ? { якорь: начало, отмечено: new Set([начало]) } : null;
     лист.classList.toggle('is-picking', !!р.выбор);
     for (const у of лист.querySelectorAll('.hud-as-turn > *, .hud-ask-log > :not(.hud-as-turn)')) {
@@ -1339,6 +1438,7 @@ function новыйЛист(сессия) {
 
   async function запросить(в) {
     const ctx = таверна();
+    р.неПравить();
     р.занято = true;
     const запрос = new AbortController();
     отмена = запрос;
@@ -1598,8 +1698,9 @@ function создатьОкно() {
   document.addEventListener('keydown', (e) => {
     if (окно.hidden || !окно.contains(e.target)) return;
     if (e.key === 'Escape') {
+      if (e.isComposing) return;
       e.preventDefault(); e.stopPropagation();
-      if (панельОткрыта) { const к = { меню: W.меню, сессии: W.сессииК, изменения: W.журнал }[панельОткрыта]; закрытьПанель(); к?.focus({ preventScroll: true }); } else if (Р && Р.выбор) Р.выбирать(null); else спрятать();
+      if (панельОткрыта) { const к = { меню: W.меню, сессии: W.сессииК, изменения: W.журнал }[панельОткрыта]; закрытьПанель(); к?.focus({ preventScroll: true }); } else if (Р && Р.выбор) Р.выбирать(null); else if (Р && Р.правка()?.форма.contains(e.target)) Р.правка().отказ(); else спрятать();
       return;
     }
     // Стрелки вне полей Таверна понимает как свайп ответа под окном.
@@ -1610,7 +1711,7 @@ function создатьОкно() {
 
   W.тело.addEventListener('scroll', запомнитьПрокрутку, { passive: true });
   // Окно растянули, выросло поле ввода, закрыли настройки — последнее сообщение не уезжает.
-  new ResizeObserver(() => { if (!W.тело.clientHeight) return; if (W.внизу) вниз(); else if (W.уПоследнего) кПоследнему(); }).observe(W.тело);
+  new ResizeObserver(() => { if (!W.тело.clientHeight) return; const п = Р && Р.правка(); if (п) п.уместить(); if (п && п.форма.contains(document.activeElement)) кПравке(); else if (W.внизу) вниз(); else if (W.уПоследнего) кПоследнему(); }).observe(W.тело);
   двигать();
   window.addEventListener('resize', разместить, { passive: true });
   window.visualViewport?.addEventListener('resize', разместить, { passive: true });

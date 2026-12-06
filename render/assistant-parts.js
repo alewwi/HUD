@@ -3,8 +3,8 @@
 // Мелочи окна ассистента: значки, узлы, права. Общие у самого окна
 // (render/assistant.js) и его панелей (render/assistant-menu.js).
 
-import { settings } from '../settings.js?v=23.90.60-omega.1';
-import { т } from '../i18n.js?v=23.90.60-omega.1';
+import { settings } from '../settings.js?v=23.90.61-omega.1';
+import { т } from '../i18n.js?v=23.90.61-omega.1';
 
 export const ПРАВА = [['ask', 'спрашивать'], ['allow', 'разрешать'], ['deny', 'нельзя']];
 export const право = (ключ) => (['ask', 'allow', 'deny'].includes(settings[ключ]) ? settings[ключ] : 'ask');
@@ -28,6 +28,7 @@ export const ЗНАЧКИ = {
   стоп: SVG('<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/>', 22),
   // Кнопки под сообщением: подвижная часть — .hud-as-mv.
   копия: SVG('<path d="M15.5 8.5V5.6A1.6 1.6 0 0 0 13.9 4H5.6A1.6 1.6 0 0 0 4 5.6v8.3a1.6 1.6 0 0 0 1.6 1.6h2.9"/><rect class="hud-as-mv" x="8.5" y="8.5" width="11.5" height="11.5" rx="1.6"/>', 17),
+  перо: SVG('<g class="hud-as-mv"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/></g>', 17),
   заново: SVG('<g class="hud-as-mv"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4"/><path d="M19.8 3.4v4.2h-4.2"/></g>', 17),
   ветка: SVG('<path d="M7 8.2v7.6"/><path class="hud-as-mv" d="M7 13.5c0-2.6 10-1.4 10-5.3" pathLength="1"/><circle cx="7" cy="5.8" r="2.3"/><circle cx="7" cy="18.2" r="2.3"/><circle cx="17" cy="5.8" r="2.3"/>', 17),
   корзина: SVG('<path class="hud-as-mv" d="M4.5 7h15M9.5 7V4.6h5V7"/><path d="M6.5 7l.8 12.2h9.4L17.5 7M10.3 10.8v5M13.7 10.8v5"/>', 17),

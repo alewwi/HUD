@@ -8,14 +8,14 @@
 // Связь с index.js — объект `с` (связьАссистента): сам модуль к чату и HUD
 // напрямую не ходит.
 
-import { взять, положить, удалитьПоПути, блокЛиста, подписьКлюча, пусто } from './block-edit.js?v=23.90.60-omega.1';
-import { строкиHUD, уместить, проверитьПравку, найтиПуть, словами, норма } from './assistant-actions.js?v=23.90.60-omega.1';
-import { схемаHUD, блокПропусков } from './assistant-fill.js?v=23.90.60-omega.1';
-import { найтиВЧате, главное, основы, совпало } from './assistant-trace.js?v=23.90.60-omega.1';
-import { разница, вернутьШаги, отпечаток, найтиСообщение, память, записатьВЖурнал, одно, плоскиеПометки, расставитьПометки } from './assistant-log.js?v=23.90.60-omega.1';
-import { hudБлоки, заменитьHudБлоки } from './hud-block.js?v=23.90.60-omega.1';
-import { namesLikelySame } from './names.js?v=23.90.60-omega.1';
-import { английский, т, тМодели } from './i18n.js?v=23.90.60-omega.1';
+import { взять, положить, удалитьПоПути, блокЛиста, подписьКлюча, пусто } from './block-edit.js?v=23.90.61-omega.1';
+import { строкиHUD, уместить, проверитьПравку, найтиПуть, словами, норма } from './assistant-actions.js?v=23.90.61-omega.1';
+import { схемаHUD, блокПропусков } from './assistant-fill.js?v=23.90.61-omega.1';
+import { найтиВЧате, главное, основы, совпало } from './assistant-trace.js?v=23.90.61-omega.1';
+import { разница, вернутьШаги, отпечаток, найтиСообщение, память, записатьВЖурнал, одно, плоскиеПометки, расставитьПометки } from './assistant-log.js?v=23.90.61-omega.1';
+import { hudБлоки, заменитьHudБлоки } from './hud-block.js?v=23.90.61-omega.1';
+import { namesLikelySame } from './names.js?v=23.90.61-omega.1';
+import { английский, т, тМодели } from './i18n.js?v=23.90.61-omega.1';
 
 const копия = (v) => JSON.parse(JSON.stringify(v));
 // Полный HUD бывает и 30–90 тысяч знаков: что не влезло, отбирается по вопросу.

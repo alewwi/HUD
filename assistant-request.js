@@ -8,14 +8,14 @@
 // Строку, на которую сослалась модель, HUD сверяет с настоящим запросом: нет её
 // там — игрок её не увидит.
 
-import { строкиHUD, уместить, поЧеловечески } from './assistant-actions.js?v=23.90.60-omega.1';
-import { основы, совпало } from './assistant-trace.js?v=23.90.60-omega.1';
-import { найтиЦитату, найтиВЗапросе, источник, наборы, вырезка } from './request-memory.js?v=23.90.60-omega.1';
-import { оценкаТокенов } from './token-budget.js?v=23.90.60-omega.1';
-import { подписьКлюча } from './block-edit.js?v=23.90.60-omega.1';
-import { МЕТКИ } from './codes.js?v=23.90.60-omega.1';
-import { КАТАЛОГ } from './deep-fields.js?v=23.90.60-omega.1';
-import { т } from './i18n.js?v=23.90.60-omega.1';
+import { строкиHUD, уместить, поЧеловечески } from './assistant-actions.js?v=23.90.61-omega.1';
+import { основы, совпало } from './assistant-trace.js?v=23.90.61-omega.1';
+import { найтиЦитату, найтиВЗапросе, источник, наборы, вырезка } from './request-memory.js?v=23.90.61-omega.1';
+import { оценкаТокенов } from './token-budget.js?v=23.90.61-omega.1';
+import { подписьКлюча } from './block-edit.js?v=23.90.61-omega.1';
+import { МЕТКИ } from './codes.js?v=23.90.61-omega.1';
+import { КАТАЛОГ } from './deep-fields.js?v=23.90.61-omega.1';
+import { т } from './i18n.js?v=23.90.61-omega.1';
 
 const ПРЕДЕЛ_ЧАСТИ = 6000;
 const ПРЕДЕЛ_СНИМКА = 9000;

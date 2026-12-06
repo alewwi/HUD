@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.61-omega.1 — 2026-12-07
+
+### Changed
+- The branch is updated to the main version 23.90.61: you can edit your own message to the assistant with a pencil, and a long question is no longer cut. Details are in the 23.90.61 section below.
+
 ## 23.90.60-omega.1 — 2026-12-06
 
 ### Changed
@@ -71,6 +76,14 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 
 ### Fixed
 - 🍼 **Baby traits for a male omega.** The carrying parent used to be labelled "Mom" even when he was a male omega. Now the label follows their sex: a male omega is "Dad". If both parents are the same sex, a name stands next to it so two "Dads" don't get mixed up, and if the father is unknown, the carrying parent is marked "carrying". "fa: unknown", "неизвестно" or "?" is no longer taken for the father's name.
+
+## 23.90.61 — 2026-12-07
+
+### New
+- ✏️ **You can edit your own message to the assistant.** There is a pencil under it in the assistant window: the text is edited right in place. "Save and ask" makes the assistant answer again, now to the corrected text, and the messages below stay. "Just save" changes only your text. If the new answer does not arrive, the previous one stays.
+
+### Fixed
+- ❓ A long question to the assistant is no longer cut after 4,000 characters: up to 12,000 now fit.
 
 ## 23.90.60 — 2026-12-06
 
