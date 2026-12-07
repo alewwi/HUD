@@ -8,19 +8,13 @@
 // Строку, на которую сослалась модель, HUD сверяет с настоящим запросом: нет её
 // там — игрок её не увидит.
 
-import { строкиHUD, уместить, поЧеловечески } from './assistant-actions.js?v=23.90.61-omega.1';
-import { основы, совпало } from './assistant-trace.js?v=23.90.61-omega.1';
-import { найтиЦитату, найтиВЗапросе, источник, наборы, вырезка } from './request-memory.js?v=23.90.61-omega.1';
-import { оценкаТокенов } from './token-budget.js?v=23.90.61-omega.1';
-import { подписьКлюча } from './block-edit.js?v=23.90.61-omega.1';
-import { МЕТКИ } from './codes.js?v=23.90.61-omega.1';
-import { КАТАЛОГ } from './deep-fields.js?v=23.90.61-omega.1';
-import { т } from './i18n.js?v=23.90.61-omega.1';
-
-const ПРЕДЕЛ_ЧАСТИ = 6000;
-const ПРЕДЕЛ_СНИМКА = 9000;
-const ПРЕДЕЛ_СТРОК = 9000;
-const ПРЕДЕЛ_ВСЕГО = 600000;
+import { строкиHUD, поЧеловечески } from './assistant-actions.js?v=23.90.62-omega.1';
+import { найтиЦитату, найтиВЗапросе, источник, наборы, вырезка } from './request-memory.js?v=23.90.62-omega.1';
+import { оценкаТокенов } from './token-budget.js?v=23.90.62-omega.1';
+import { подписьКлюча } from './block-edit.js?v=23.90.62-omega.1';
+import { МЕТКИ } from './codes.js?v=23.90.62-omega.1';
+import { КАТАЛОГ } from './deep-fields.js?v=23.90.62-omega.1';
+import { т } from './i18n.js?v=23.90.62-omega.1';
 
 // Что добавил HUD: как это назвать модели и игроку.
 const ЧАСТИ = {
@@ -81,14 +75,11 @@ export function причинаСловами(п, номерСейчас = (j) =>
 
 /* --- Что видит ассистент сразу ------------------------------------------------------ */
 
-// Снимок прошлого HUD — строками, сначала про вопрос.
-function строкиСнимка(текст, вопрос) {
+// Снимок прошлого HUD — строками.
+function строкиСнимка(текст) {
   const s = String(текст || '');
-  let строки = null;
   const конец = s.lastIndexOf('}');
-  try { строки = строкиHUD(JSON.parse(s.slice(0, конец + 1)), { подпись: () => '' }).concat(s.slice(конец + 1).trim() ? [s.slice(конец + 1).trim()] : []); } catch (_) { строки = s.split('\n'); }
-  const о = основы(вопрос, 12);
-  return уместить(строки, ПРЕДЕЛ_СНИМКА, о.length ? (x) => совпало(x, о) : null);
+  try { return строкиHUD(JSON.parse(s.slice(0, конец + 1)), { подпись: () => '' }).concat(s.slice(конец + 1).trim() ? [s.slice(конец + 1).trim()] : []).join('\n'); } catch (_) { return s; }
 }
 
 /** Блок <story_request> для ассистента; '' — сказать нечего. */
@@ -102,14 +93,14 @@ export function блокЗапроса(п, { вопрос = '', другие = [
   п.ответ.forEach((з, i) => {
     const чей = i ? ' — when the reply was continued' : '';
     const свои = з.части.filter(([к]) => к !== 'snapshot');
-    for (const [к, текст] of свои) раздел((ЧАСТИ[к] || [к])[0] + чей, обрезать(текст, ПРЕДЕЛ_ЧАСТИ));
+    for (const [к, текст] of свои) раздел((ЧАСТИ[к] || [к])[0] + чей, текст);
     if (!свои.length) раздел('hints of the HUD for this one reply' + чей, 'none: the HUD asked for nothing special here');
     раздел('why the HUD chose these living details', з.причины.map(причинаМодели).join('\n'));
     const снимок = подробно && !i ? з.части.find(([к]) => к === 'snapshot') : null;
-    if (снимок) раздел('the previous HUD, as the model saw it', строкиСнимка(снимок[1], вопрос));
+    if (снимок) раздел('the previous HUD, as the model saw it', строкиСнимка(снимок[1]));
   });
   if (п.hud) {
-    for (const [к, текст] of п.hud.части) if (к !== 'snapshot') раздел('the HUD of this message was written by a separate request; hints in it', обрезать(текст, ПРЕДЕЛ_ЧАСТИ));
+    for (const [к, текст] of п.hud.части) if (к !== 'snapshot') раздел('the HUD of this message was written by a separate request; hints in it', текст);
     if (!п.ответ.length) раздел('about the reply itself', 'the request for its text was not kept, only the one for its HUD');
   }
   const размер = все(п).reduce((n, з) => n + объём(з), 0);
@@ -129,13 +120,9 @@ const откудаМодели = (и) => ({ hud: `HUD: ${(ЧАСТИ[и.имя] 
 export function строкиПро(п, что, источники, предел = 12) {
   return все(п).flatMap(з => найтиВЗапросе(з, что, предел).map(н => ({ ...н, кратко: вырезка(н.текст, наборы(что), 220), вид: з.вид, откуда: источник(з, н.текст.replace(/^…|…$/g, ''), н.часть, источники) }))).slice(0, предел);
 }
-export const текстСтрок = (п, строки) => `<request_lines answer="${п.номер}">\n${уместить(строки.map(с => `[${с.вид === 'hud' ? 'request for the HUD, ' : ''}${откудаМодели(с.откуда)}] ${с.текст}`), ПРЕДЕЛ_СТРОК)}\n</request_lines>`;
+export const текстСтрок = (п, строки) => `<request_lines answer="${п.номер}">\n${строки.map(с => `[${с.вид === 'hud' ? 'request for the HUD, ' : ''}${откудаМодели(с.откуда)}] ${с.текст}`).join('\n')}\n</request_lines>`;
 /** Запрос целиком. */
-export function весьЗапрос(п) {
-  let запас = ПРЕДЕЛ_ВСЕГО;
-  const части = все(п).map(з => `<request answer="${п.номер}" for="${з.вид === 'hud' ? 'HUD' : 'reply'}">\n${з.куски.map(к => { const s = обрезать(к.текст, Math.max(0, запас)); запас -= s.length; return `<part role="${к.роль}">\n${s}\n</part>`; }).join('\n')}\n</request>`);
-  return части.join('\n');
-}
+export const весьЗапрос = (п) => все(п).map(з => `<request answer="${п.номер}" for="${з.вид === 'hud' ? 'HUD' : 'reply'}">\n${з.куски.map(к => `<part role="${к.роль}">\n${к.текст}\n</part>`).join('\n')}\n</request>`).join('\n');
 
 // Макрос, который что-то записывает: {{setvar}}, {{incvar}}, {{.x = 1}}. Выполненный
 // ради ассистента, он поменял бы следующий запрос самой истории.

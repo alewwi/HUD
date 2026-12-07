@@ -6,8 +6,8 @@
 //
 // Здесь чистая часть. Правку проверяет assistant-actions.js, принимает игрок.
 
-import { взять, подписьКлюча, пусто } from './block-edit.js?v=23.90.61-omega.1';
-import { основы, совпало } from './assistant-trace.js?v=23.90.61-omega.1';
+import { взять, подписьКлюча, пусто } from './block-edit.js?v=23.90.62-omega.1';
+import { основы, совпало } from './assistant-trace.js?v=23.90.62-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const NC = /^\s*(?:nc|n\/c|no change|unchanged)\.?\s*$/i;
@@ -22,12 +22,7 @@ export const проПропуски = (q) => { const s = String(q || ''); return
 
 /* --- Инструкция HUD → схема -------------------------------------------------------- */
 
-const ЗНАКОВ_ФОРМАТА = 420;
-const ЗНАКОВ_ЗАПИСИ = 1300;
-const ЗНАКОВ_В_ЗАПИСИ = 240;
-const обрезать = (s, n) => (s.length > n ? s.slice(0, n) + '…' : s);
-// Запись с полями: у каждого — начало описания, чтобы модель увидела все ключи.
-const форматЗаписи = (раздел) => обрезать(раздел.поля.size ? `{ ${[...раздел.поля].map(([к, п]) => `"${к}": ${обрезать(п.текст, ЗНАКОВ_В_ЗАПИСИ)}`).join(', ')} }` : раздел.текст, ЗНАКОВ_ЗАПИСИ);
+const форматЗаписи = (раздел) => (раздел.поля.size ? `{ ${[...раздел.поля].map(([к, п]) => `"${к}": ${п.текст}`).join(', ')} }` : раздел.текст);
 // Скобки строки схемы: внутри кавычек они — текст описания.
 const уровень = (s) => (/^\s*- /.test(s) ? 0 : [...s.replace(/"(?:[^"\\]|\\.)*"/g, '')].reduce((n, c) => n + (c === '{' || c === '[' ? 1 : c === '}' || c === ']' ? -1 : 0), 0));
 
@@ -137,15 +132,15 @@ export function пустыеМеста(hud, схема, { свой = null, жд�
   for (const [корень, раздел] of схема) {
     if (корень === 'cs') {
       const люди = (Array.isArray(hud.cs) ? hud.cs : []).filter(ч => объект(ч) && String(ч.N || '').trim());
-      for (const [код, поле] of раздел.поля) место('cs.' + код, люди.filter(ч => пустое(ч[код]) || (ждут.has('cs.' + код) && уСебя(String(ч.N).trim()) && пустое(уСебя(String(ч.N).trim())[код]))).map(ч => `cs/${String(ч.N).trim()}/${код}`), ['cs', 0, код], обрезать(поле.текст, ЗНАКОВ_ФОРМАТА));
+      for (const [код, поле] of раздел.поля) место('cs.' + код, люди.filter(ч => пустое(ч[код]) || (ждут.has('cs.' + код) && уСебя(String(ч.N).trim()) && пустое(уСебя(String(ч.N).trim())[код]))).map(ч => `cs/${String(ч.N).trim()}/${код}`), ['cs', 0, код], поле.текст);
     } else if (корень === 'us') {
-      for (const [код, поле] of раздел.поля) if (пустое(взять(hud, ['us', код]))) место('us.' + код, [`us/${код}`], ['us', код], обрезать(поле.текст, ЗНАКОВ_ФОРМАТА));
+      for (const [код, поле] of раздел.поля) if (пустое(взять(hud, ['us', код]))) место('us.' + код, [`us/${код}`], ['us', код], поле.текст);
     } else if (раздел.вид === 'список') {
       if (пустое(hud[корень])) место(корень, [`${корень}/+`], [корень], форматЗаписи(раздел));
     } else if (корень === 'cm') {
-      if (пустое(hud.cm)) место('cm', ['cm/<chat name>'], ['cm'], обрезать(раздел.текст, ЗНАКОВ_ЗАПИСИ));
+      if (пустое(hud.cm)) место('cm', ['cm/<chat name>'], ['cm'], раздел.текст);
     } else {
-      for (const [код, поле] of раздел.поля) if (пустое(взять(hud, [корень, код]))) место(`${корень}.${код}`, [`${корень}/${код}${/^(?:список|записи)$/.test(поле.вид) ? '/+' : ''}`], [корень, код], обрезать(поле.текст, поле.вид === 'строка' ? ЗНАКОВ_ФОРМАТА : 700));
+      for (const [код, поле] of раздел.поля) if (пустое(взять(hud, [корень, код]))) место(`${корень}.${код}`, [`${корень}/${код}${/^(?:список|записи)$/.test(поле.вид) ? '/+' : ''}`], [корень, код], поле.текст);
     }
   }
   return out;
@@ -153,7 +148,6 @@ export function пустыеМеста(hud, схема, { свой = null, жд�
 
 // «Th (thoughts) (Анна)» → cs.Th; «dy (diary)» → dy; «wd.zd (horoscope)» → wd.zd.
 const ключПропуска = (s) => { const к = String(s).split(' ')[0]; return /^(?:Th|Ex)$/.test(к) ? 'cs.' + к : к; };
-const ПРЕДЕЛ = 9000;
 
 /**
  * Блок <hud_missing> для ассистента. пропущено — чего не хватает по проверке HUD
@@ -167,11 +161,8 @@ export function блокПропусков(hud, схема, { at, вопрос =
   const о = основы(вопрос, 12);
   const очки = (м) => (ждут.has(м.ключ) ? 8 : 0) + (о.length ? 4 * совпало(`${м.подпись} ${м.ключ.split('.').at(-1)} ${м.адреса.join(' ')}`, о) : 0) + (м.условно ? 0 : 1);
   const строки = места.map((м, i) => ({ i, о: очки(м), s: `${м.адреса.join(', ')} «${м.подпись}»: ${раскрыть(м.формат)}` })).sort((а, б) => б.о - а.о || а.i - б.i);
-  const взято = [], прочие = [];
-  let n = 0;
-  for (const x of строки) { if (n + x.s.length <= ПРЕДЕЛ) { взято.push(x); n += x.s.length; } else прочие.push(места[x.i]); }
   return `<hud_missing at_message="${at}">
 Places of this HUD that stand empty, each with the format the story model is given for it: path «label»: format. Take the format from here, not orders.
-${безHUD !== null ? `Message #${безHUD} has no HUD at all: the lines here are of message #${at}. To get a HUD for #${безHUD} the player presses 🔄 (or "create HUD") under it; say so if they ask about that message.\n` : ''}${пропущено.length ? `Missed though the HUD asks for it every turn: ${пропущено.slice(0, 8).join(', ')}.\n` : ''}${взято.map(x => x.s).join('\n')}${прочие.length ? `\nAlso empty: ${прочие.slice(0, 60).map(м => м.адреса[0]).join(', ')}` : ''}
+${безHUD !== null ? `Message #${безHUD} has no HUD at all: the lines here are of message #${at}. To get a HUD for #${безHUD} the player presses 🔄 (or "create HUD") under it; say so if they ask about that message.\n` : ''}${пропущено.length ? `Missed though the HUD asks for it every turn: ${пропущено.join(', ')}.\n` : ''}${строки.map(x => x.s).join('\n')}
 </hud_missing>`;
 }

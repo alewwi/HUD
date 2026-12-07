@@ -12,10 +12,10 @@
 // Дальше она идёт только в следующий ответ — в снимке прошлого HUD и
 // заметкой «между ходами игрок писал…» (заметкаДляОтвета).
 
-import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.61-omega.1';
-import { тотЖеСтрого, namesLikelySame, настоящееИмяКонтакта } from './names.js?v=23.90.61-omega.1';
-import { имяБезПриставки } from './utils.js?v=23.90.61-omega.1';
-import { подписьПеревода } from './render/msg-parts.js?v=23.90.61-omega.1';
+import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.62-omega.1';
+import { тотЖеСтрого, namesLikelySame, настоящееИмяКонтакта } from './names.js?v=23.90.62-omega.1';
+import { имяБезПриставки } from './utils.js?v=23.90.62-omega.1';
+import { подписьПеревода } from './render/msg-parts.js?v=23.90.62-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
@@ -623,6 +623,74 @@ export function запомнитьПереписку(message, { чат, где, 
   }
 }
 
+/* --- «Ответ потом»: игрок остановил ответ в этом чате ------------------------------ */
+//
+// Игрок пишет, а ответить сейчас некому: собеседник в душе, спит, за рулём.
+// Пометка позже — в записи чата этого свайпа (hud_user_chat): новые сообщения
+// уходят без ответа, пока игрок сам его не попросит. Новый ход — новая запись,
+// и пометки в ней нет; модель узнаёт о ней из заметки следующему ответу.
+
+/** В этом чате этого свайпа ответа пока не ждут. */
+export function ответОтложен(message, { чат, где }) {
+  const все = message && объект(message.extra) && Array.isArray(message.extra.hud_user_chat) ? message.extra.hud_user_chat : [];
+  return все.some(з => з && з.позже === true && з.чат === чат && з.где === где);
+}
+/** То же по номеру сообщения — для отрисовки карточки. */
+export function ответОтложенНомера(номер, где, чат) {
+  if (!Number.isInteger(номер)) return false;
+  try { return ответОтложен(globalThis.SillyTavern?.getContext?.()?.chat?.[номер], { чат, где }); } catch (_) { return false; }
+}
+/**
+ * Ответ отложили в прошлом ходе, новый ход его не принёс: чат всё ещё кончается
+ * непрочитанными строками игрока. «Получить ответ» тогда есть и здесь — но новые
+ * сообщения уже отвечаются сами. имена — как игрок подписан в этом чате.
+ */
+export function ждётСПрошлых(номер, где, чат, строки, имена) {
+  if (!Number.isInteger(номер) || !Array.isArray(строки)) return false;
+  let ждёт = false;
+  for (let i = строки.length - 1; i >= 0 && !ждёт && этоИгрок(сторонаСтроки(строки[i]).от, имена); i--) ждёт = /\|\s*unread\s*$/i.test(String(строки[i]));
+  if (!ждёт) return false;
+  try {
+    const все = globalThis.SillyTavern?.getContext?.()?.chat;
+    for (let j = номер, ходов = 0; j >= 0 && ходов < 12; j--) {
+      const м = все?.[j];
+      if (!м || м.is_user || м.is_system) continue;
+      ходов++;
+      const з = (Array.isArray(м.extra?.hud_user_chat) ? м.extra.hud_user_chat : []).find(x => x && x.где === где && (x.чат === чат || тотЖеСтрого(x.чат, чат)));
+      if (з) return з.позже === true;
+    }
+  } catch (_) { /* нет контекста */ }
+  return false;
+}
+/** Поставить или снять «ответ потом». → true, если поменялось. */
+export function отложитьОтвет(message, { чат, где }, да = true) {
+  if (!message || ответОтложен(message, { чат, где }) === да) return false;
+  if (!объект(message.extra)) message.extra = {};
+  let все = Array.isArray(message.extra.hud_user_chat) ? message.extra.hud_user_chat : [];
+  const запись = все.find(з => з && з.чат === чат && з.где === где);
+  if (запись) { if (да) запись.позже = true; else delete запись.позже; }
+  else if (да) все = [...все, { чат, где, строки: [], позже: true }].slice(-12);
+  // Пометку сняли, а сообщений так и не было — пустая запись не нужна.
+  все = все.filter(з => !з || з.позже || !Array.isArray(з.строки) || з.строки.length);
+  if (все.length) message.extra.hud_user_chat = все; else delete message.extra.hud_user_chat;
+  const свайп = Array.isArray(message.swipe_info) && Number.isInteger(message.swipe_id) ? message.swipe_info[message.swipe_id] : null;
+  if (объект(свайп)) {
+    if (!объект(свайп.extra)) свайп.extra = {};
+    if (все.length) свайп.extra.hud_user_chat = все; else delete свайп.extra.hud_user_chat;
+  }
+  return true;
+}
+const ЧАСИКИ = '<svg class="hud-uc-later-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="hud-uc-later-hand" d="M12 12V7"/><path d="M12 12l3.2 2"/></svg>';
+/** Строка над полем ввода, пока ответ отложен (раньше — в прошлом ходе: новым сообщениям уже ответят). */
+export function строкаОтложено(раньше = false) {
+  return ЧАСИКИ + '<span class="hud-uc-status-text">' + (раньше ? 'Не прочитано' : 'Ответ потом') + '</span><button type="button" class="hud-uc-retry" data-uc="reply-now" title="Попросить ответ на отправленные сообщения">Получить ответ</button>';
+}
+/** Выключатель «Ответ потом» в листе «+». */
+export function выключательОтложено(да) {
+  return '<button type="button" class="hud-uc-later" role="switch" aria-checked="' + (да ? 'true' : 'false') + '" data-uc="later">' + ЧАСИКИ
+    + '<span class="hud-uc-later-text"><b>Ответ потом</b><small>Сообщение уйдёт, но сейчас вам не ответят</small></span><i class="hud-uc-later-sw" aria-hidden="true"></i></button>';
+}
+
 /** Переписка игрока, записанная в этом свайпе: [{ чат, где, строки }]. */
 export function перепискаСвайпа(message) {
   const з = message && объект(message.extra) && Array.isArray(message.extra.hud_user_chat) ? message.extra.hud_user_chat : [];
@@ -667,7 +735,7 @@ export function поправитьЗаписьПереписки(message, до, 
       строки.push(s);
     }
     return { ...запись, строки };
-  }).filter(запись => !запись || !Array.isArray(запись.строки) || запись.строки.length);
+  }).filter(запись => !запись || запись.позже || !Array.isArray(запись.строки) || запись.строки.length);
   if (!было) return false;
   message.extra.hud_user_chat = новые;
   const свайп = Array.isArray(message.swipe_info) && Number.isInteger(message.swipe_id) ? message.swipe_info[message.swipe_id] : null;
@@ -701,6 +769,12 @@ export function вернутьПереписку(hud, записи, игрок) 
   return вернули;
 }
 
+// «Ответ потом»: чаты, где непрочитанное игрока никто ещё не видел.
+const неВидели = (з, игрок) => з.позже === true && з.строки.some(x => /\|\s*unread\s*$/i.test(String(x)) && (ТЕГ_РУКИ.test(String(x)) || этоИгрок(сторонаСтроки(x).от, игрок)));
+const строкаНеВидели = (записи, игрок) => {
+  const чаты = записи.filter(з => неВидели(з, игрок)).map(з => `«${текст(з.чат)}»`);
+  return чаты.length ? `\nNOT SEEN YET — ${чаты.join(', ')}: nobody answers there for now (busy, asleep, away from the phone). ${игрок}'s lines marked Unread have not been seen: whoever they were sent to does not know about them, so do not let them react and do not write an answer — unless this reply itself brings that person to their phone; then they may read and answer in that chat.` : '';
+};
 // Строка, набранная чужой рукой: [BY: кто] (render/msg-parts.js).
 const ТЕГ_РУКИ = /\[(?:BY|ЧУЖАЯ РУКА)\s*:/i;
 /** Строка для промпта следующего ответа: игрок писал между ходами. '' — не писал. */
@@ -714,7 +788,7 @@ export function заметкаДляОтвета(записи, { игрок = '{
     const владелец = сторонаСтроки(String(первая).replace(/\[(?:BY|ЧУЖАЯ РУКА)\s*:[^\]]*\]\s*/gi, '')).от || персонаж;
     const тайно = `🤫 BETWEEN TURNS ${игрок} SECRETLY TEXTED FROM ${владелец}'S PHONE — the lines marked [BY: ${игрок}] were typed by ${игрок} and sent under ${владелец}'s name. The people in these chats believe it was ${владелец}; ${владелец} does not know unless they look at the phone or someone brings it up:\n`
       + рукой.map(з => `«${текст(з.чат)}»:\n${з.строки.slice(-24).join('\n')}`).join('\n\n')
-      + `\nLet it play out where it matters — the answers, a misunderstanding, ${владелец} finding out later; never retell the texts and never repeat them as new messages.`;
+      + `\nLet it play out where it matters — the answers, a misunderstanding, ${владелец} finding out later; never retell the texts and never repeat them as new messages.` + строкаНеВидели(рукой, игрок);
     return свои.length ? тайно + '\n\n' + заметкаДляОтвета(свои, { игрок, персонаж, двое, свой }) : тайно;
   }
   const куски = записи.map(з => `«${текст(з.чат)}»:\n${з.строки.slice(-24).join('\n')}`
@@ -727,7 +801,8 @@ export function заметкаДляОтвета(записи, { игрок = '{
     + `\n${игрок}'s texts in these chats are exactly the lines from ${игрок} above — nothing more. When the story text mentions ${игрок} texting, replying or writing to someone here (even retold in other words), it means these lines already sent: do not add another message from ${игрок}. Only words the story quotes as a new message from ${игрок} may be added.`
     // Ответы адресатов — только в переписке со своего телефона игрока (свой: 'phx'
     // при «оба», 'cm' при «телефон игрока»); «не отвечать за игрока» — всегда.
-    + (записи.some(з => свой(з.где)) ? `\nTexts from ${игрок} left Unread or unanswered may get their answer now from the people they were sent to: add only those people's new lines to that same chat${двое ? ` — a chat between ${игрок} and ${персонаж} shows on both phones, so write it in one of them` : ''}.` : '')
+    + строкаНеВидели(записи, игрок)
+    + (записи.some(з => свой(з.где) && !неВидели(з, игрок)) ? `\n${записи.some(з => неВидели(з, игрок)) ? 'In the other chats, texts' : 'Texts'} from ${игрок} left Unread or unanswered may get their answer now from the people they were sent to: add only those people's new lines to that same chat${двое ? ` — a chat between ${игрок} and ${персонаж} shows on both phones, so write it in one of them` : ''}.` : '')
     + `\nMessages to ${игрок} that ${игрок} has not answered stay unanswered — never answer them for ${игрок}.`;
 }
 
@@ -805,6 +880,22 @@ export function переименоватьСтороны(s, замена) {
 }
 
 /**
+ * Это персонаж — с приставкой карточки («THE WARDENS  Felix Rothwell»), без неё или другим письмом
+ * («Феликс»). Похожесть имён — только между кириллицей и латиницей, и фамилии, если есть у обоих,
+ * тоже должны сойтись: «Феликс Дэй» и «Феликс Старший» — другие люди, их чаты к персонажу не идут.
+ */
+function этоВладелец(имя, персонаж, игрок) {
+  const и = имяБезПриставки(текст(имя)), п = имяБезПриставки(текст(персонаж));
+  if (!и || !п || этоИгрок(и, игрок)) return false;
+  if (тотЖеСтрого(и, п)) return true;
+  if (/[а-яё]/i.test(и) === /[а-яё]/i.test(п) || !namesLikelySame(и, п)) return false;
+  const слова = (s) => s.split(/\s+/).filter(Boolean);
+  const си = слова(и), сп = слова(п);
+  if (си.length < 2 || сп.length < 2) return true;
+  return си.length === сп.length && namesLikelySame(си[си.length - 1], сп[сп.length - 1]);
+}
+
+/**
  * Данные хода (после разбора и переноса) → те же, но личная переписка игрока
  * с персонажем одинакова на обоих телефонах. игрок — имя игрока, персонаж —
  * владелец основного телефона. Данные не меняются: копия, если есть что свести.
@@ -815,9 +906,15 @@ export function зеркалоДвухТелефонов(data, { игрок, п�
   const чаты1 = объект(data.chatsMap) ? data.chatsMap : {}, чаты2 = объект(тел2.chatsMap) ? тел2.chatsMap : {};
   const контакты1 = (data.phone && Array.isArray(data.phone.contacts)) ? data.phone.contacts : [];
   const контакты2 = (тел2.phone && Array.isArray(тел2.phone.contacts)) ? тел2.phone.contacts : [];
+  // Владельца зовут без приставки карточки, а модель подписывает его строки с ней
+  // («THE WARDENS  Felix Rothwell»). Это один человек: иначе личный чат с игроком
+  // в его телефоне считался группой «игрок + он сам» и вставал вторым чатом у игрока.
+  const этоОн = (имя) => этоВладелец(имя, персонаж, игрок);
+  const поЗаписи1 = настоящееПоЗаписи(контакты1);
+  const настоящее1 = (имя) => { const и = поЗаписи1(имя); return этоОн(и) ? персонаж : и; };
   // Как игрок записан у персонажа («Вера») и персонаж у игрока («Олег»).
   const игрокВ1 = именаИгрока(игрок, контакты1);
-  const записьПерсонажа = контакты2.find(c => объект(c) && текст(c.name ?? c.n) && тотЖеСтрого(настоящееИмяКонтакта(c) || текст(c.name ?? c.n), персонаж));
+  const записьПерсонажа = контакты2.find(c => объект(c) && текст(c.name ?? c.n) && этоОн(настоящееИмяКонтакта(c) || текст(c.name ?? c.n)));
   const настоящее2 = (имя) => {
     const c = контакты2.find(c => объект(c) && текст(c.name ?? c.n).toLowerCase() === текст(имя).toLowerCase() && настоящееИмяКонтакта(c));
     return c ? настоящееИмяКонтакта(c) : имя;
@@ -827,16 +924,16 @@ export function зеркалоДвухТелефонов(data, { игрок, п�
     if (!объект(чаты2[к])) return false;
     const люди = собеседникиЧата(к, с(чаты2[к]), игрок, настоящее2);
     // Чат мог завестись под именем карточки с приставкой («THE WARDENS  Felix Rothwell»).
-    return люди.length === 1 && тотЖеСтрого(имяБезПриставки(люди[0]), имяБезПриставки(персонаж));
+    return люди.length === 1 && этоОн(люди[0]);
   });
   const ключ1 = Object.keys(чаты1).find(к => {
     if (!объект(чаты1[к])) return false;
-    const люди = собеседникиЧата(к, с(чаты1[к]), персонаж);
+    const люди = собеседникиЧата(к, с(чаты1[к]), персонаж, настоящее1);
     return люди.length === 1 && этоИгрок(люди[0], игрокВ1);
   });
   const лично = ключ1 || ключ2 ? личнаяПереписка() : { чаты1, чаты2 };
   // Группы, где есть оба, — тоже на обоих телефонах.
-  const итог = зеркалоГрупп(лично.чаты1, лично.чаты2, { игрок, персонаж, настоящее1: настоящееПоЗаписи(контакты1), настоящее2 });
+  const итог = зеркалоГрупп(лично.чаты1, лично.чаты2, { игрок, персонаж, настоящее1, настоящее2 });
   if (итог.чаты1 === чаты1 && итог.чаты2 === чаты2) return data;
   return {
     ...data,
@@ -852,7 +949,7 @@ export function зеркалоДвухТелефонов(data, { игрок, п�
   // записан «Котёнок», у игрока персонаж — «Котик». Чужое прозвище другой
   // телефон не знает: личный чат считался там группой «Котик, Котёнок».
   const прозвищаИгрока = игрокВ1.filter(и => !этоИгрок(и, игрок));
-  const прозвищаПерсонажа = контакты2.filter(c => объект(c) && тотЖеСтрого(настоящееИмяКонтакта(c), персонаж)).map(c => текст(c.name ?? c.n)).filter(и => и && !тотЖеСтрого(и, персонаж));
+  const прозвищаПерсонажа = контакты2.filter(c => объект(c) && этоОн(настоящееИмяКонтакта(c))).map(c => текст(c.name ?? c.n)).filter(и => и && !тотЖеСтрого(и, персонаж));
   const вТелефон2 = (s) => переименоватьСтороны(строкаСДругойСтороны(s), и => (прозвищаИгрока.some(п => п.toLowerCase() === и.toLowerCase()) ? игрок : ''));
   const вТелефон1 = (s) => переименоватьСтороны(строкаСДругойСтороны(s), и => (прозвищаПерсонажа.some(п => п.toLowerCase() === и.toLowerCase()) ? персонаж : ''));
   const все1 = свестиПереписки(ms1, ms2.map(вТелефон1), имена);
@@ -881,7 +978,7 @@ const настоящееПоЗаписи = (контакты) => (имя) => {
  * Звонок в группе общий — его сторона не переворачивается.
  */
 function зеркалоГрупп(чаты1, чаты2, { игрок, персонаж, настоящее1, настоящее2 }) {
-  const этоПерсонаж = (и) => тотЖеСтрого(имяБезПриставки(текст(и)), имяБезПриставки(персонаж));
+  const этоПерсонаж = (и) => этоВладелец(и, персонаж, игрок);
   const найти = (чаты, владелец, другой, настоящее) => Object.keys(чаты).filter(к => объект(чаты[к])).map(к => ({
     ключ: к, люди: собеседникиЧата(к, { pp: чаты[к].participants, ms: чаты[к].messages }, владелец, настоящее),
   })).filter(г => г.люди.length > 1 && г.люди.some(другой));

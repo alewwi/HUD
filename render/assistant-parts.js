@@ -3,10 +3,18 @@
 // Мелочи окна ассистента: значки, узлы, права. Общие у самого окна
 // (render/assistant.js) и его панелей (render/assistant-menu.js).
 
-import { settings } from '../settings.js?v=23.90.61-omega.1';
-import { т } from '../i18n.js?v=23.90.61-omega.1';
+import { settings } from '../settings.js?v=23.90.62-omega.1';
+import { т } from '../i18n.js?v=23.90.62-omega.1';
 
 export const ПРАВА = [['ask', 'спрашивать'], ['allow', 'разрешать'], ['deny', 'нельзя']];
+export const легкоЧитать = () => settings.assistantEasyRead === 'on' || (settings.assistantEasyRead !== 'off' && settings.settingsEasyRead === true);
+/** Сколько минут ждать ответа модели: своё число или как у HUD. Без предела у HUD — здесь всё равно предел. */
+export const ЖДАТЬ_НЕ_БОЛЬШЕ = 30;
+export function сколькоЖдать() {
+  const своё = Number(settings.assistantWait), какHUD = Number(settings.hudRegenTimeout ?? 6);
+  return Math.min(ЖДАТЬ_НЕ_БОЛЬШЕ, своё > 0 ? своё : какHUD > 0 ? какHUD : ЖДАТЬ_НЕ_БОЛЬШЕ);
+}
+export const размерТекста = () => (['l', 'xl'].includes(settings.assistantTextSize) ? settings.assistantTextSize : 'm');
 export const право = (ключ) => (['ask', 'allow', 'deny'].includes(settings[ключ]) ? settings[ключ] : 'ask');
 
 const SVG = (тело, размер = 20) => `<svg viewBox="0 0 24 24" width="${размер}" height="${размер}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${тело}</svg>`;
@@ -34,6 +42,24 @@ export const ЗНАЧКИ = {
   корзина: SVG('<path class="hud-as-mv" d="M4.5 7h15M9.5 7V4.6h5V7"/><path d="M6.5 7l.8 12.2h9.4L17.5 7M10.3 10.8v5M13.7 10.8v5"/>', 17),
   влево: SVG('<path class="hud-as-mv" d="M14.5 6l-6 6 6 6"/>', 18),
   вправо: SVG('<path class="hud-as-mv" d="M9.5 6l6 6-6 6"/>', 18),
+  // Продолжить: строки и стрелка дальше.
+  дальше: SVG('<path d="M4 6.5h16M4 12h10M4 17.5h4"/><path class="hud-as-mv" d="M11.5 17.5h8M16.5 14.5l3 3-3 3"/>', 17),
+  // Раскрытая книга: правый лист переворачивается.
+  лорбук: SVG('<path d="M12 6.4C10 4.9 7 4.5 4 4.9v13.6c3-.4 6 0 8 1.5"/><path class="hud-as-mv is-page" d="M12 6.4c2-1.5 5-1.9 8-1.5v13.6c-3-.4-6 0-8 1.5z"/>'),
+  // Узелок на память: бант.
+  память: SVG('<g class="hud-as-mv is-bow"><path d="M12 10.5C10 6 3.5 5 3.5 9.2S9.6 13.6 12 10.5zM12 10.5c2-4.5 8.5-5.5 8.5-1.3s-6.1 4.4-8.5 1.3z"/><path d="M11 12.2 7.8 20M13 12.2l3.2 7.8"/></g>'),
+  скрепка: SVG('<path class="hud-as-mv is-clip" d="M20 11.2l-8.3 8.3a5 5 0 0 1-7.1-7.1L13.2 3.9a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.5a1.7 1.7 0 0 1-2.4-2.4l7.7-7.6"/>', 22),
+  файл: SVG('<path d="M6 3.5h7.5L18.5 8.5v12H6z"/><path d="M13.2 3.8v5h5M9 13h6M9 16.5h4"/>'),
+  поиск: SVG('<circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l5.3 5.3"/>', 18),
+  плюс: SVG('<path d="M12 5v14M5 12h14"/>', 18),
+  вверх: SVG('<path class="hud-as-mv" d="M6 14.5l6-6 6 6"/>', 18),
+  вниз: SVG('<path class="hud-as-mv" d="M6 9.5l6 6 6-6"/>', 18),
+  // Закладки настроек.
+  видит: SVG('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle class="hud-as-mv is-eye" cx="12" cy="12" r="2.8" fill="currentColor"/>'),
+  модель: SVG('<rect x="6" y="6" width="12" height="12" rx="2.6"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/><path class="hud-as-mv is-core" d="M12 8.8c.35 2.2 1 2.85 3.2 3.2-2.2.35-2.85 1-3.2 3.2-.35-2.2-1-2.85-3.2-3.2 2.2-.35 2.85-1 3.2-3.2z" fill="currentColor" stroke="none"/>'),
+  права: SVG('<g class="hud-as-mv is-key"><circle cx="7.8" cy="15.8" r="3.9"/><path d="M10.7 13 19.5 4.2M16.3 7.4l2.9 2.9M13.4 10.3l1.9 1.9"/></g>'),
+  кнопки: SVG('<rect x="3.5" y="4.5" width="13" height="6.2" rx="3.1"/><rect class="hud-as-mv is-chip" x="7.5" y="13.3" width="13" height="6.2" rx="3.1" fill="currentColor"/>'),
+  окно: SVG('<rect x="3.5" y="4.5" width="17" height="15" rx="2.6"/><path d="M3.5 9.2h17"/><path class="hud-as-mv is-corner" d="M17.5 13.2v3.3h-3.3"/>'),
   галочка: SVG('<path d="M5 12.8l4.6 4.6L19.5 7"/>', 17),
   карандаш: SVG('<path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/>', 18),
   // Плавающая кнопка: искра ассистента внутри реплики (саму реплику рисует CSS).
@@ -51,3 +77,78 @@ export const значком = (класс, рисунок, название, д�
   к.title = т(название); к.setAttribute('aria-label', т(название));
   return к;
 };
+// Опасная кнопка: первое нажатие переспрашивает, второе делает.
+export function наверняка(класс, текст, переспросить, действие) {
+  return кнопка(класс, текст, (к) => {
+    if (!к.dataset.sure) { к.dataset.sure = '1'; к.textContent = т(переспросить); setTimeout(() => { delete к.dataset.sure; к.textContent = т(текст); }, 4000); return; }
+    действие();
+  });
+}
+
+// Лента в одну строку: пальцем, колесом, мышью и стрелками по краям. → обновить края.
+export function листание(ряд, лента) {
+  const края = () => {
+    const запас = лента.scrollWidth - лента.clientWidth;
+    ряд.classList.toggle('has-prev', запас > 2 && лента.scrollLeft > 2);
+    ряд.classList.toggle('has-next', запас > 2 && лента.scrollLeft < запас - 2);
+  };
+  const плавно = () => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  for (const [класс, куда] of [['is-prev', -1], ['is-next', 1]]) ряд.querySelector('.' + класс).addEventListener('click', (e) => { e.stopPropagation(); лента.scrollBy({ left: куда * Math.max(120, лента.clientWidth * 0.75), behavior: плавно() }); });
+  лента.addEventListener('scroll', края, { passive: true });
+  лента.addEventListener('wheel', (e) => {
+    const шаг = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY * (e.deltaMode === 1 ? 24 : 1) : 0;
+    const было = лента.scrollLeft;
+    if (шаг) лента.scrollLeft += шаг;
+    if (лента.scrollLeft !== было) e.preventDefault();
+  }, { passive: false });
+  // Мышью — потянуть; отпустили после рывка — это не нажатие на подсказку.
+  let тянем = null, сдвинули = false;
+  лента.addEventListener('pointerdown', (e) => { сдвинули = false; if (e.pointerType === 'mouse' && e.button === 0 && лента.scrollWidth > лента.clientWidth) тянем = { x: e.clientX, от: лента.scrollLeft }; });
+  лента.addEventListener('pointermove', (e) => {
+    if (!тянем) return;
+    if (!(e.buttons & 1)) { тянем = null; return; } // Кнопку отпустили за окном.
+    const dx = e.clientX - тянем.x;
+    if (!сдвинули && Math.abs(dx) < 5) return;
+    if (!сдвинули) { сдвинули = true; try { лента.setPointerCapture(e.pointerId); } catch (_) { /* без захвата */ } }
+    лента.scrollLeft = тянем.от - dx;
+  });
+  for (const конец of ['pointerup', 'pointercancel', 'lostpointercapture']) лента.addEventListener(конец, () => { тянем = null; setTimeout(() => { сдвинули = false; }, 0); });
+  лента.addEventListener('click', (e) => { if (сдвинули) { e.preventDefault(); e.stopPropagation(); } сдвинули = false; }, true);
+  лента.addEventListener('dragstart', (e) => e.preventDefault());
+  new ResizeObserver(края).observe(лента);
+  return края;
+}
+
+/** Лента со стрелками по краям. → { ряд, лента }; оживляет её листание(). */
+export function лентой(классРяда, классЛенты) {
+  const ряд = эл('div', 'hud-as-strip ' + классРяда), лента = эл('div', классЛенты);
+  const край = (класс, знак, имя) => { const к = эл('button', 'hud-as-strip-b ' + класс); к.type = 'button'; к.tabIndex = -1; к.innerHTML = ЗНАЧКИ[знак]; к.title = т(имя); к.setAttribute('aria-label', к.title); return к; };
+  ряд.append(край('is-prev', 'влево', 'Листать назад'), лента, край('is-next', 'вправо', 'Листать вперёд'));
+  return { ряд, лента };
+}
+
+/* Рисунки режимов: заливка — тот же цвет вполсилы (.f), подвижное — .hud-as-mv. */
+const РИС = (тело) => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${тело}</svg>`;
+const РИСУНКИ = {
+  // Две реплики.
+  talk: РИС('<path class="f" d="M4 8.5A3.5 3.5 0 0 1 7.5 5h10A3.5 3.5 0 0 1 21 8.5v5a3.5 3.5 0 0 1-3.5 3.5H11l-4.5 4v-4.2A3.5 3.5 0 0 1 4 13.5z"/><path class="hud-as-mv is-pop" d="M24.5 12.5a3.5 3.5 0 0 1 3.5 3.5v4a3.5 3.5 0 0 1-2.5 3.350V27l-4-3.5H17a3.5 3.5 0 0 1-3.2-2.100"/><path d="M9 11h7"/>'),
+  // Лист с отмеченными строками.
+  hud: РИС('<rect class="f" x="5" y="4" width="22" height="24" rx="4"/><path d="M16 11.5h6M16 20.5h6"/><path class="hud-as-mv is-mark" d="M9 11.5l1.8 1.8 3-3.6M9 20.5l1.8 1.8 3-3.6" pathLength="1"/>'),
+  // Перо ведёт волну.
+  style: РИС('<path class="hud-as-mv is-wave" d="M4 26.5c3-3 5 2 8 0s4-2 6 0 5 1.5 9-1" pathLength="1"/><path class="f hud-as-mv is-pen" d="M26.5 3.5C17 4.5 11 11 9.5 21.5 18 20.5 25 15 26.5 3.5z"/><path class="hud-as-mv is-pen" d="M9.5 21.5 19 11"/>'),
+  // Дорога расходится: звезда на одной из развилок.
+  plot: РИС('<path d="M6 28c0-7 4-8.5 8-10.5S21 12 21 8.5"/><path d="M14 17.5c3 1.3 8 1 11.5 5"/><circle class="f" cx="6.5" cy="26.5" r="2.6"/><circle class="f" cx="26" cy="23.5" r="2.6"/><path class="f hud-as-mv is-star" d="M21 2.5l1.5 3.2 3.5.4-2.6 2.400.7 3.5-3.100-1.8-3.100 1.8.7-3.5L16 6.100l3.5-.4z"/>'),
+  // Человек, которого ещё нет: плюс у плеча.
+  npc: РИС('<circle class="f" cx="13" cy="10.5" r="5.5"/><path class="f" d="M3.5 27c.6-6 4.6-8.8 9.5-8.8 3 0 5.700 1 7.5 3.2"/><path class="hud-as-mv is-plus" d="M25 19.5v9M20.5 24h9"/>'),
+  // Кубики: верхний ставят на место.
+  build: РИС('<rect class="f is-b1" x="3.5" y="17" width="11.5" height="11.5" rx="2.6"/><rect class="f is-b2" x="17" y="17" width="11.5" height="11.5" rx="2.6"/><g class="hud-as-mv is-block"><rect class="f is-b3" x="10.2" y="3.5" width="11.5" height="11.5" rx="2.6"/></g>'),
+  // Раскрытая книга.
+  lore: РИС('<path class="f" d="M16 8C13 5.8 8.5 5.2 4 5.8v18.700c4.5-.6 9 0 12 2.2"/><path class="f hud-as-mv is-page" d="M16 8c3-2.2 7.5-2.8 12-2.2v18.700c-4.5-.6-9 0-12 2.2z"/>'),
+  // Лупа.
+  find: РИС('<g class="hud-as-mv is-look"><circle class="f" cx="13.5" cy="13.5" r="8.5"/><path d="M20 20l8 8"/><path d="M11.3 11.5a2.400 2.400 0 1 1 3.5 2.100c-.9.5-1.3.9-1.3 1.700M13.5 18.3v.1"/></g>'),
+  // Реплика в кавычках.
+  lines: РИС('<path class="f" d="M4 9a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9l-6 5v-5H8a4 4 0 0 1-4-4z"/><path class="hud-as-mv is-pop" d="M14 10l-3.5 3.5L14 17M21 10l-3.5 3.5L21 17"/>'),
+  // Рычажки.
+  set: РИС('<path d="M9 4v24M23 4v24"/><circle class="f is-solid hud-as-mv is-up" cx="9" cy="20" r="4"/><circle class="f is-solid hud-as-mv is-down" cx="23" cy="11.5" r="4"/>'),
+};
+export const рисунок = (ключ) => РИСУНКИ[ключ] || РИСУНКИ.talk;

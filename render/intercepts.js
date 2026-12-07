@@ -3,20 +3,20 @@
 // Домен «Перехваты»: чужие переписки, которые видит игрок.
 // Вынесено из index.js без изменения поведения.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.61-omega.1';
-import { escapeHtml, defeatWI, hudHasMeaningfulValue, sanitizeText, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.61-omega.1';
-import { фотоПоИмени } from '../avatars.js?v=23.90.61-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.90.62-omega.1';
+import { escapeHtml, defeatWI, hudHasMeaningfulValue, sanitizeText, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.62-omega.1';
+import { фотоПоИмени } from '../avatars.js?v=23.90.62-omega.1';
 // Снимки, ролики, голосовые и звонки собирает тот же код, что и в личном
 // телефоне. Своя копия разбора здесь означала бы, что новый формат от модели
 // в одном мессенджере работает, а в другом остаётся сырым тегом в тексте.
-import { собратьЛенту, моментПоследнего, тотЖеВПереписке, разобратьСообщение, непрочитанные, полеВремени } from './msg-feed.js?v=23.90.61-omega.1';
-import { видБлока } from './views.js?v=23.90.61-omega.1';
-import { видПерехватов, строкаПротокола } from './views-diary.js?v=23.90.61-omega.1';
-import { settings } from '../settings.js?v=23.90.61-omega.1';
-import { getSafeUserName } from '../utils.js?v=23.90.61-omega.1';
-import { G_ICONS } from './icons.js?v=23.90.61-omega.1';
-import { перехватИгрока } from '../user-chat.js?v=23.90.61-omega.1';
-import { строкаВводаИгрока } from './messenger.js?v=23.90.61-omega.1';
+import { собратьЛенту, моментПоследнего, тотЖеВПереписке, разобратьСообщение, непрочитанные, полеВремени } from './msg-feed.js?v=23.90.62-omega.1';
+import { видБлока } from './views.js?v=23.90.62-omega.1';
+import { видПерехватов, строкаПротокола } from './views-diary.js?v=23.90.62-omega.1';
+import { settings } from '../settings.js?v=23.90.62-omega.1';
+import { getSafeUserName } from '../utils.js?v=23.90.62-omega.1';
+import { G_ICONS } from './icons.js?v=23.90.62-omega.1';
+import { перехватИгрока } from '../user-chat.js?v=23.90.62-omega.1';
+import { строкаВводаИгрока } from './messenger.js?v=23.90.62-omega.1';
 
 // Переписка игрока с другим человеком (user-chat-ui.js): лежит в перехватах
 // как телефон того, кому игрок пишет, — с полем ввода вместо «только чтение».
@@ -119,7 +119,7 @@ export function перепискаДляВида(intercept) {
   return { цель, чат, состав: interceptParticipants(intercept), строки };
 }
 
-export function buildInterceptsHTML(interceptsData, uid, isChecked, sceneDate) {
+export function buildInterceptsHTML(interceptsData, uid, isChecked, sceneDate, номер = null) {
   let html = `<div class="hud-tab-content ${isChecked ? 'active' : ''}" id="content-${uid}"><div class="hud-phone-mockup intercept-mode">`;
   if (!interceptsData || interceptsData.length === 0) {
     return html + `<div class="hud-phone-empty"><div class="hud-phone-empty-icon">📡</div><div>Нет перехватов</div><small>В текущем повествовании нет доступных скрытых разговоров.</small></div></div></div>`;
@@ -132,15 +132,15 @@ export function buildInterceptsHTML(interceptsData, uid, isChecked, sceneDate) {
     const свои = interceptsData.filter(своя);
     const свой = чужие.length ? видПерехватов(чужие.slice().sort((a, b) => моментПоследнего(b && b.messages, sceneDate) - моментПоследнего(a && a.messages, sceneDate)).map(перепискаДляВида), вид, uid) : '';
     if (свой || !чужие.length) {
-      const телефон = свои.length ? `<div class="hud-phone-mockup intercept-mode hud-uc-own">${макетПерехватов(свои, uid, sceneDate)}</div>` : (кнопкаНаписать() ? `<div class="hud-uc-own-empty">${кнопкаНаписать()}</div>` : '');
+      const телефон = свои.length ? `<div class="hud-phone-mockup intercept-mode hud-uc-own">${макетПерехватов(свои, uid, sceneDate, номер)}</div>` : (кнопкаНаписать() ? `<div class="hud-uc-own-empty">${кнопкаНаписать()}</div>` : '');
       return `<div class="hud-tab-content ${isChecked ? 'active' : ''}" id="content-${uid}">${свой ? `<div class="hud-intercepts-alt">${свой}</div>` : ''}${телефон}</div>`;
     }
   }
-  return html + макетПерехватов(interceptsData, uid, sceneDate) + `</div></div>`;
+  return html + макетПерехватов(interceptsData, uid, sceneDate, номер) + `</div></div>`;
 }
 
 // Классический макет: вкладки по перепискам и телефон с лентой.
-function макетПерехватов(interceptsData, uid, sceneDate) {
+function макетПерехватов(interceptsData, uid, sceneDate, номер = null) {
   let chatTabsHeader = `<div class="hud-phone-subtabs">`;
   let chatBodies = ``;
 
@@ -188,7 +188,7 @@ function макетПерехватов(interceptsData, uid, sceneDate) {
     // копия разбора означала бы, что половина этого в перехватах не работает
     // — так и было до 22.99.92.
     chatBodies += собратьЛенту(intercept.messages, { owner: targetName, сцена: sceneDate, лицо: interceptFace }).html;
-    if (свой) { chatBodies += `</div>${строкаВводаИгрока({ где: 'tp', чат: targetName })}</div>`; return; }
+    if (свой) { chatBodies += `</div>${строкаВводаИгрока({ где: 'tp', чат: targetName, номер, строки: intercept.messages })}</div>`; return; }
     chatBodies += `</div><div class="hud-phone-input-bar hud-intercept-input"><span class="hud-phone-attach hud-intercept-icon">⚠</span><div class="hud-phone-inputfield placeholder hud-intercept-icon">ДОСТУП ЗАКРЫТ — ТОЛЬКО ЧТЕНИЕ</div></div></div>`;
   });
   return chatTabsHeader + кнопкаНаписать() + `</div>` + chatBodies;

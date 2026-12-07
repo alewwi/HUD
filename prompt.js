@@ -10,36 +10,36 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.61-omega.1';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.61-omega.1';
-import { связьPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.61-omega.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.61-omega.1';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.61-omega.1';
+import { settings } from './settings.js?v=23.90.62-omega.1';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.62-omega.1';
+import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.62-omega.1';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.62-omega.1';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.62-omega.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.61-omega.1';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.61-omega.1';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.61-omega.1';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.61-omega.1';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.61-omega.1';
-import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.90.61-omega.1';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.90.61-omega.1';
-import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.90.61-omega.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.61-omega.1';
-import { возрастТочно } from './render/babies.js?v=23.90.61-omega.1';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.61-omega.1';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.61-omega.1';
-import { сжатьСхему } from './compact-fields.js?v=23.90.61-omega.1';
-import { короткийПромпт } from './prompt-short.js?v=23.90.61-omega.1';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.61-omega.1';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.61-omega.1';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.61-omega.1';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.61-omega.1';
-import { полДляМодели } from './manual-gender.js?v=23.90.61-omega.1';
-import { правилоСостава } from './cast.js?v=23.90.61-omega.1';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.61-omega.1';
-import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.61-omega.1';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.61-omega.1';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.61-omega.1';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.62-omega.1';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.62-omega.1';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.62-omega.1';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.62-omega.1';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.62-omega.1';
+import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.90.62-omega.1';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.90.62-omega.1';
+import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.90.62-omega.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.62-omega.1';
+import { возрастТочно } from './render/babies.js?v=23.90.62-omega.1';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.62-omega.1';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.62-omega.1';
+import { сжатьСхему } from './compact-fields.js?v=23.90.62-omega.1';
+import { короткийПромпт } from './prompt-short.js?v=23.90.62-omega.1';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.62-omega.1';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.62-omega.1';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.62-omega.1';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.62-omega.1';
+import { полДляМодели } from './manual-gender.js?v=23.90.62-omega.1';
+import { правилоСостава } from './cast.js?v=23.90.62-omega.1';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.62-omega.1';
+import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.62-omega.1';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.62-omega.1';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.62-omega.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -153,8 +153,10 @@ export function buildDynamicPrompt({ nsfw = true, режим = 'reply', бой =
   // модель их не пишет. Они и так в чате, в метках Phone-ST.
   const изPhoneST = телефон && телефонИгрокаИзPhoneST();
   const кошелёкИзPhoneST = изPhoneST && !!кошелёкPhoneST();
-  const правилоPhoneST = телефон && связьPhoneST()
-    ? `\n- 📲 PHONE-ST: {{user}}'s SMS live in the story as hidden <!--tel:…--> tags written by another extension; they are the truth about what was texted.${изPhoneST ? ` HUD takes {{user}}'s chats${кошелёкИзPhoneST ? ' and wallet' : ''} from Phone-ST — never write them yourself.` : ''}${чейТелефон() !== 'user' ? " When {{char}} is one side of such an exchange, {{char}}'s cm chat with {{user}} holds the same messages, word for word and in the same order; never invent SMS between {{user}} and {{char}} that the tags don't show." : ''}`
+  // Правило — и при выключенной связи: метки в чате есть всё равно, и без него
+  // модель переписывала чужие СМС {{user}} в телефон {{char}} (phone-foreign.js).
+  const правилоPhoneST = телефон && (связьPhoneST() || нитиPhoneST().length)
+    ? `\n- 📲 PHONE-ST: {{user}}'s SMS live in the story as hidden <!--tel:…--> tags written by another extension; they are the truth about what was texted.${изPhoneST ? ` HUD takes {{user}}'s chats${кошелёкИзPhoneST ? ' and wallet' : ''} from Phone-ST — never write them yourself.` : ''}${чейТелефон() !== 'user' ? " When {{char}} is one side of such an exchange, {{char}}'s cm chat with {{user}} holds the same messages, word for word and in the same order; never invent SMS between {{user}} and {{char}} that the tags don't show. Every other exchange in the tags — {{user}} with anyone else — is private on {{user}}'s own phone: {{char}} never received it and doesn't know it until the story shows {{user}} telling or showing it; never copy its messages, notifications or {{user}}'s own contact labels into {{char}}'s cm or phn." : ''}`
     : '';
   const перехваты = !средневековье && !!settings.enableIntercepts;
   const шкатулка = средневековье && settings.enableCasket !== false;
@@ -454,7 +456,7 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
   "inv": ["[only on a turn someone in the story invites {{user}} somewhere: who | what | date and time]"],` : ''}
   "sec": [
    {
-    "f": "[fact: the secret itself, stated plainly]",
+    "f": "[fact: the secret itself, stated plainly and true on any later day: no 'today', 'now', 'tomorrow' — name the date if it matters]",
     "lv": "[level: low | medium | high | critical — how damaging it would be if it came out]",
     "stt": "[status: unknown | suspected | partial | known — how far it has already spread]",
     "knw": [{"n": "[name of someone who knows]", "src": "[source: how they learned it — required for every knower]"}],

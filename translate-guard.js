@@ -16,7 +16,7 @@
 //    сервисом на тот же язык, только для показа. Логика HUD читает
 //    оригинал, как и модель.
 
-import { hudБлоки } from './hud-block.js?v=23.90.61-omega.1';
+import { hudБлоки } from './hud-block.js?v=23.90.62-omega.1';
 
 const ПУТЬ = /\/api\/translate\/(google|bing|lingva|deeplx|libre|deepl|onering|yandex)(?:[/?#]|$)/;
 let сырой = null;
@@ -130,6 +130,24 @@ export function починитьПереведённое(показ, исход�
   const от = началоПереведённогоБлока(показ);
   if (от < 0) return null;
   return показ.slice(0, от).replace(/\s+$/, '') + '\n\n' + исходный.slice(блоки[0].index);
+}
+
+/**
+ * extra.display_text — правда перевод, а не копия ответа? Его пишет не только
+ * перевод: ExtBlocks держит там «ответ + свои блоки», и после правки сообщения
+ * копия отстаёт от него. Раньше HUD принимал её за перевод, и карточка уходила
+ * переводчику, хотя перевод никто не просил. Проза та же хотя бы наполовину —
+ * это копия.
+ */
+export function этоПеревод(показ, mes) {
+  if (typeof показ !== 'string' || !показ || typeof mes !== 'string') return false;
+  const блоки = hudБлоки(mes);
+  let проза = mes;
+  for (const б of блоки) проза = проза.replace(б.full, () => '\n');
+  const строки = проза.split(/\n+/).map(s => s.trim()).filter(s => s.length >= 12 && /\p{L}{3}/u.test(s));
+  // Прозы нет, один HUD: переведённый блок сам не читается.
+  if (!строки.length) return блоки.length > 0 && !hudБлоки(показ).length;
+  return строки.filter(s => показ.includes(s)).length / строки.length < .5;
 }
 
 // --- 1. Защита -------------------------------------------------------------
@@ -331,9 +349,15 @@ export function вернутьОригиналКарточек() {
   переведённые.clear();
 }
 // Сообщение показано переводом Таверны: этот ответ переведён на язык ts.
+const проверенные = new WeakMap();   // сообщение → [показ, оригинал, перевод ли]
 function переведено(m, ts) {
   if (!m || m.is_user || !m.extra || typeof m.extra.display_text !== 'string' || !m.extra.display_text) return false;
-  return m.extra.hud_tr === ts.target_language || ts.auto_mode === 'responses' || ts.auto_mode === 'both';
+  if (m.extra.hud_tr !== ts.target_language && ts.auto_mode !== 'responses' && ts.auto_mode !== 'both') return false;
+  const было = проверенные.get(m);
+  if (было && было[0] === m.extra.display_text && было[1] === m.mes) return было[2];
+  const да = этоПеревод(m.extra.display_text, String(m.mes ?? ''));
+  проверенные.set(m, [m.extra.display_text, m.mes, да]);
+  return да;
 }
 
 let идёт = false, ещё = false;
@@ -345,6 +369,9 @@ async function пройти(дайКонтекст) {
     const ctx = дайКонтекст();
     const ts = ctx && ctx.extensionSettings && ctx.extensionSettings.translate;
     if (!ts || !ts.provider || !ts.target_language || !Array.isArray(ctx.chat)) return;
+    // Перевод чата в Таверне выключен — карточки наружу не отправляем.
+    const выкл = ctx.extensionSettings.disabledExtensions;
+    if (Array.isArray(выкл) && выкл.includes('translate')) { if (переведённые.size) вернутьОригиналКарточек(); return; }
     const ключЯзыка = ts.provider + '|' + ts.target_language + '|';
     const к = прочитатьКэш();
     const ждут = new Map();   // строка → [[узел, исходный]]

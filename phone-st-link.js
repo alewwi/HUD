@@ -15,9 +15,9 @@
 // связи нет, HUD ведёт телефон и кошелёк сам, как без него.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.61-omega.1';
-import { собратьСообщение } from './block-edit.js?v=23.90.61-omega.1';
-import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.90.61-omega.1';
+import { settings } from './settings.js?v=23.90.62-omega.1';
+import { собратьСообщение } from './block-edit.js?v=23.90.62-omega.1';
+import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.90.62-omega.1';
 
 let модуль = null;     // state.js Phone-ST
 let поиск = null;      // промис поиска (один на сессию)
@@ -58,6 +58,26 @@ export function найтиPhoneST() {
 
 /** Для тестов (tests/phone-st.mjs): подставить модуль Phone-ST или убрать (null). */
 export function задатьМодульPhoneST(мод) { модуль = мод || null; поиск = Promise.resolve(модуль); }
+
+/**
+ * Все переписки {{user}} в Phone-ST, как их видит он сам, — чтобы модель не
+ * приписала их телефону персонажа (phone-foreign.js). Настройка связи тут ни
+ * при чём. Список общий на все карточки: помним секунду.
+ */
+const БЕЗ_НИТЕЙ = [];
+let кэшНитей = { когда: 0, мета: null, длина: 0, мод: null, нити: БЕЗ_НИТЕЙ };
+export function нитиPhoneST() {
+  if (!модуль) return БЕЗ_НИТЕЙ;
+  // Чат узнаём по его данным: сам массив сообщений у Таверны один на все чаты.
+  const м = мета();
+  if (!м) return БЕЗ_НИТЕЙ;
+  const длина = контекст()?.chat?.length || 0, сейчас = Date.now();
+  if (кэшНитей.мета === м && кэшНитей.длина === длина && кэшНитей.мод === модуль && сейчас - кэшНитей.когда < 1000) return кэшНитей.нити;
+  let нити = БЕЗ_НИТЕЙ;
+  try { const с = модуль.getThreadList(); if (Array.isArray(с)) нити = [...с]; } catch (_) { нити = БЕЗ_НИТЕЙ; }
+  кэшНитей = { когда: сейчас, мета: м, длина, мод: модуль, нити };
+  return нити;
+}
 
 /** Phone-ST найден и связь включена (настройка «Брать из Phone-ST»). */
 export const phoneSTЕсть = () => !!модуль;
