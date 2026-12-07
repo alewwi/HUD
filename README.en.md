@@ -605,11 +605,13 @@ Settings are grouped — expand the one you need. Below is the essential part of
 
 **❓ Settings inside the Assistant's window** (⚙ in the window) — seven coloured tabs: "Sees", "Lorebooks", "Memory", "Model", "Rights", "Buttons", "View".
 
+**❓ Assistant: window colours** (⚙ in the window → "View") — "By mode": "Story", "Detective" and the others each have their own colour; "Like the HUD theme": the whole window in one colour, your theme's accent.
+
 **❓ Assistant: large text and "Easy reading"** (⚙ in the window → "View") — three text sizes and a mode for those who find solid text hard to read (dyslexia): a plain font, more air between letters and lines, no italics, the paragraph under the mouse or finger is highlighted.
 
 **❓ Assistant modes** — tap the name in the window's header: "Chat", "HUD edits", "Writing style" (formerly "Editor"), "Story", "NPC" and "Builder". A mode is what the assistant looks at first; you can ask anything and edit the HUD in any of them. In the "Builder" tick several skills at once: besides the ready modes there are "Lorebooks", "Detective" (loose ends and mismatches), "My lines" and "HUD settings". Give a name right away or later with the pencil by the session; skills are changed there too. Without a name the session is called after its mode.
 
-**❓ The Assistant and lorebooks** — just ask: "invent an NPC and write it to a lorebook", "write this secret down", "fix the entry about the tavern", "start a new lorebook", "delete the entry". It shows a card with what was and what will be; the text and keys can be edited before writing. A whole lorebook is deleted only after a second tap. Undo is in "Changes" (the clock in the window's header). Ask every time, write right away or never: ⚙ → "Rights".
+**❓ The Assistant and lorebooks** — just ask: "invent an NPC and write it to a lorebook", "write this secret down", "fix the entry about the tavern", "start a new lorebook", "delete the entry". It shows a card with what was and what will be; the lorebook, text and keys can be changed before writing. "Fine settings" on the card: the entry's place in the request, depth, order, secondary keys, chance and the outlet macro; the model changes them when you ask, on its own or never: ⚙ → "Lorebooks". The same tab has which lorebooks it reads and "Also take the ones that are on in this chat". A whole lorebook is deleted only after a second tap. Undo is in "Changes" (the clock in the window's header). Ask every time, write right away or never: ⚙ → "Rights".
 
 **❓ The Assistant's memory** — say "remember that…", or it offers by itself. The memory lives in the assistant's settings, one for all chats: neither the story model nor the lorebooks see it. Look, edit, forget: ⚙ → "Memory".
 
@@ -686,7 +688,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.62**:
+The latest version is **23.90.63**:
+
+- 🎨 The Assistant's window colours: by mode or like the HUD theme. 📚 "Fine settings" of a lorebook entry right on the card (place, depth, order, chance, secondary keys, the outlet macro), and the lorebook is chosen there too. 📖 The Assistant can read the lorebooks that are on in the chat by itself.
 
 - ❓ The assistant no longer cuts or loses anything, writes to lorebooks (with undo), understands pictures and files and remembers important things between chats. Modes and the "Builder", answer variants, "Continue", streaming, "Easy reading". 📱 A reply on the phone can be stopped ("Stop", "Reply later"), and the player's private Phone-ST texts no longer reach the character's phone. 🛡 Reputation: recent first. 🩻 More accurate X-ray.
 

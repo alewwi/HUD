@@ -12,9 +12,9 @@
 //    переноса. Новые записи получают время своего, нового хода.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { hudHashSeed } from '../utils.js?v=23.90.62';
+import { hudHashSeed } from '../utils.js?v=23.90.63';
 
-import { наСдвиг } from '../chat-shift.js?v=23.90.62';
+import { наСдвиг } from '../chat-shift.js?v=23.90.63';
 const КЛЮЧ_ХРАНИЛИЩА = 'tavernosHudRumorTimes';
 // Удалили сообщения выше (chat-shift.js): номер хода записи — за своим
 // сообщением. Запись, впервые появившаяся в удалённом ходе, забывается: при

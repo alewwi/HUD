@@ -573,7 +573,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 /* --- Лорбук и память: ключи, под ними лист записи --- */
 .hud-as-card.is-лорбук { --as-c: var(--as-lore); }
 .hud-as-card.is-память { --as-c: var(--as-mem); }
-.hud-as-card :is(select, input[type="text"], textarea) { box-sizing: border-box; width: 100%; max-width: none; min-height: 40px; margin: 0; padding: 8px 10px; border: 1px solid var(--as-line); border-radius: 10px; font: inherit; font-size: 13px; line-height: 1.5; color: inherit; background-color: var(--as-field); color-scheme: dark; }
+.hud-as-card :is(select, input[type="text"], input[type="number"], textarea) { box-sizing: border-box; width: 100%; max-width: none; min-height: 40px; margin: 0; padding: 8px 10px; border: 1px solid var(--as-line); border-radius: 10px; font: inherit; font-size: 13px; line-height: 1.5; color: inherit; background-color: var(--as-field); color-scheme: dark; }
 .hud-as-card textarea { resize: vertical; overscroll-behavior: contain; }
 .hud-as-card select { padding-inline-end: 28px; text-overflow: ellipsis; }
 .hud-as-card option { color: #e6e6ee; background: #1b1b24; }
@@ -587,6 +587,29 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-keys li { min-width: 0; max-width: 100%; margin: 0; padding: 3px 10px; border-radius: 9px; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; background: color-mix(in srgb, var(--as-c, var(--as-lore)) 22%, transparent); }
 .hud-as-keys li > del { color: var(--as-old); }
 .hud-as-keys li > ins { color: var(--as-new); font-weight: 600; text-decoration: none; }
+/* Куда писать и тонкие настройки. */
+.hud-as-card > .hud-as-to { grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 4px 10px; margin: 0 0 8px; }
+.hud-as-win:is(.is-narrow, .is-slim) .hud-as-card > .hud-as-to { grid-template-columns: minmax(0, 1fr); }
+.hud-as-fine { margin-top: 8px; }
+.hud-as .hud-as-fine-go { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; margin: 0; padding: 4px 6px 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12.5px; text-align: start; cursor: pointer; }
+.hud-as .hud-as-fine-go::after { content: ''; flex: none; width: 7px; height: 7px; margin: -4px 4px 0 2px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); opacity: .7; transition: transform .18s ease-out; }
+.hud-as .hud-as-fine-go[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+.hud-as-fine-ico { display: grid; flex: none; color: var(--kd, inherit); }
+.hud-as-fine-ico svg { width: 17px; height: 17px; }
+.hud-as-fine-go > b { min-width: 18px; padding: 0 5px; border-radius: 9px; font-size: 11.5px; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; color: var(--as-on); background: var(--kd); }
+.hud-as-fine-go > b:empty { display: none; }
+.hud-as .hud-as-fine-in { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding-inline: 2px; }
+.hud-as-fine-in .hud-as-field { margin: 0; }
+.hud-as-fine-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 10px; }
+.hud-as-win.is-slim .hud-as-fine-pair { grid-template-columns: minmax(0, 1fr); }
+.hud-as .hud-as-fine-in small.hud-as-note { margin: -4px 0 0; font-size: 12px; opacity: .78; }
+.hud-as-win.is-sheer .hud-as-fine-in .hud-as-note { padding: 0; background: none !important; }
+.hud-as-fine-macro { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.hud-as .hud-as-fine-macro code { flex: 1 1 auto; min-width: 0; padding: 6px 10px; border-radius: 8px; font-size: 12.5px; overflow-wrap: anywhere; white-space: normal; color: inherit; background: var(--as-field); user-select: all; }
+.hud-as-card input[type="number"] { font-variant-numeric: tabular-nums; }
+.hud-modal.hud-as.hud-as-win.is-touch .hud-as-fine-go { min-height: 44px; }
+@media (hover: hover) and (pointer: fine) { .hud-as .hud-as-fine-go:hover { text-decoration: underline; text-underline-offset: 3px; } }
+@media (prefers-reduced-motion: reduce) { .hud-as .hud-as-fine-go::after { transition: none; } }
 .hud-as-leaf { padding: 10px 12px; border-radius: 10px; background: var(--as-field); }
 .hud-as .hud-as-keys + .hud-as-path { margin: 4px 0 6px; }
 .hud-as-leaf > span { opacity: 1; }
@@ -678,7 +701,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win.is-touch .hud-as-seg label { min-height: 44px; }
 .hud-as-win.is-slim .hud-as-seg { grid-template-columns: 1.2fr 1.1fr .8fr; }
 .hud-as-win.is-slim .hud-as-seg label { padding-inline: 0; font-size: 11.5px; }
-.hud-as-win.is-narrow :is(.hud-as-card select, .hud-as-card input[type="text"], .hud-as-card textarea) { min-height: 44px; font-size: 16px; }
+.hud-as-win.is-narrow :is(.hud-as-card select, .hud-as-card input[type="text"], .hud-as-card input[type="number"], .hud-as-card textarea) { min-height: 44px; font-size: 16px; }
 
 /* --- Сессии: поиск и удаление --- */
 .hud-as .hud-as-btn.is-go { color: #fff; border-color: transparent; background: #b3273f; }
@@ -938,6 +961,21 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-card[data-state="отклонено"] { --kd: color-mix(in srgb, var(--hud-text, #e6e6ee) 45%, var(--hud-paper-2, #1b1a20)); }
 .hud-modal.hud-as.hud-as-win.is-sheer :is(.hud-as-card, .hud-ask-a, .hud-as-try) { background-color: color-mix(in srgb, var(--kd, var(--md)) 10%, var(--as-plate)) !important; }
 
+/* --- Цвета «Как тема HUD»: вместо цветов режимов, карточек и закладок — акцент темы ---
+   Тон акцента тот же, светлота — чтобы читался мелкий текст и буквы на заливке (--as-on). */
+.hud-modal.hud-as.hud-as-win.is-plain {
+  --as-own: var(--hud-accent, #8c5ad2);
+  --as-see: var(--as-own); --as-lore: var(--as-own); --as-mem: var(--as-own); --as-model: var(--as-own); --as-right: var(--as-own);
+  --as-quick: var(--as-own); --as-place: var(--as-own); --as-find: var(--as-own); --as-lines: var(--as-own); --as-set: var(--as-own);
+}
+@supports (color: oklch(from red l c h)) {
+  .hud-modal.hud-as.hud-as-win.is-plain { --as-own: oklch(from var(--hud-accent, #8c5ad2) clamp(.74, l, .92) c h / 1); }
+  :root:is(.hud-scheme-light, .hud-kinds-light) .hud-modal.hud-as.hud-as-win.is-plain { --as-own: oklch(from var(--hud-accent, #8c5ad2) clamp(.28, l, .43) c h / 1); }
+}
+.hud-as-win.is-plain:not(.is-sheer) .hud-as-bar { border-bottom-color: var(--hud-border, rgba(255, 255, 255, .1)); background: none; }
+.hud-as-win.is-plain .hud-ask-a:not(.is-error) { border-color: var(--hud-border, rgba(255, 255, 255, .1)); background: color-mix(in srgb, var(--hud-text, #e6e6ee) 6%, var(--hud-paper-2, #1b1a20)); }
+.hud-modal.hud-as.hud-as-win.is-plain.is-sheer .hud-ask-a { background-color: var(--as-plate) !important; }
+
 /* --- Размер текста и лёгкое чтение --- */
 .hud-as-win[data-size="l"] :is(.hud-ask-log, .hud-as-hero, .hud-as-panel) { zoom: 1.14; }
 .hud-as-win[data-size="xl"] :is(.hud-ask-log, .hud-as-hero, .hud-as-panel) { zoom: 1.3; }
@@ -962,9 +1000,10 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win.is-easy .hud-ask-a :is(p, li) { border-radius: 6px; }
 .hud-as-win.is-easy .hud-ask-a :is(p, li).is-reading { background: color-mix(in srgb, var(--md) 22%, transparent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--md) 22%, transparent); }
 @media (hover: hover) and (pointer: fine) { .hud-as-win.is-easy .hud-ask-a :is(p, li):hover { background: color-mix(in srgb, var(--md) 22%, transparent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--md) 22%, transparent); } }
-.hud-as-seg.is-size label { --seg: var(--tab); }
+.hud-as-seg.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hud-as-seg:is(.is-size, .is-two) label { --seg: var(--tab); }
 .hud-as-seg.is-size label:nth-child(1) { font-size: 13px; } .hud-as-seg.is-size label:nth-child(2) { font-size: 15px; } .hud-as-seg.is-size label:nth-child(3) { font-size: 17px; }
-.hud-as-win.is-slim .hud-as-seg.is-size { grid-template-columns: minmax(0, 1fr); }
+.hud-as-win.is-slim .hud-as-seg:is(.is-size, .is-two) { grid-template-columns: minmax(0, 1fr); }
 
 /* Телефон и узкое окно */
 .hud-as-win.is-narrow .hud-as-modes { margin-inline: -14px; }

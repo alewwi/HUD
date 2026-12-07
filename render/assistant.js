@@ -20,33 +20,34 @@
 // (window.__tavernOSHudOwn): перехват запросов в index.js пропускает его как есть,
 // не путая с ответом модели, который в эту минуту может писаться в чат.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.62';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.62';
-import { settings } from '../settings.js?v=23.90.62';
-import { заменитьHudБлоки } from '../hud-block.js?v=23.90.62';
-import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.90.62';
-import { промптСейчас } from './assistant-prompt-edit.js?v=23.90.62';
-import { английский, т, тМодели } from '../i18n.js?v=23.90.62';
-import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.62';
-import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.90.62';
-import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.90.62';
-import { основы, совпало } from '../assistant-trace.js?v=23.90.62';
-import * as Ядро from '../assistant-core.js?v=23.90.62';
-import * as Запас from '../assistant-keep.js?v=23.90.62';
-import * as Настройки from '../assistant-settings.js?v=23.90.62';
-import * as Запрос from '../assistant-request.js?v=23.90.62';
-import * as Лор from '../assistant-lore.js?v=23.90.62';
-import * as Память from '../assistant-memory.js?v=23.90.62';
-import * as Файлы from '../assistant-files.js?v=23.90.62';
-import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.90.62';
-import { участникиГруппы } from '../group-cards.js?v=23.90.62';
-import { проПропуски } from '../assistant-fill.js?v=23.90.62';
-import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.90.62';
-import { меню, сколькоHUD } from './assistant-menu.js?v=23.90.62';
-import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.90.62';
-import * as Режимы from '../assistant-modes.js?v=23.90.62';
-import { картаЛорбука, картаПамяти, отличиеЛора } from './assistant-cards.js?v=23.90.62';
-import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.90.62';
+import { имяДляВкладки } from '../utils.js?v=23.90.63';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.63';
+import { settings } from '../settings.js?v=23.90.63';
+import { заменитьHudБлоки } from '../hud-block.js?v=23.90.63';
+import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.90.63';
+import { промптСейчас } from './assistant-prompt-edit.js?v=23.90.63';
+import { английский, т, тМодели } from '../i18n.js?v=23.90.63';
+import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.63';
+import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.90.63';
+import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.90.63';
+import { основы, совпало } from '../assistant-trace.js?v=23.90.63';
+import * as Ядро from '../assistant-core.js?v=23.90.63';
+import * as Запас from '../assistant-keep.js?v=23.90.63';
+import * as Настройки from '../assistant-settings.js?v=23.90.63';
+import * as Запрос from '../assistant-request.js?v=23.90.63';
+import * as Лор from '../assistant-lore.js?v=23.90.63';
+import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.90.63';
+import * as Память from '../assistant-memory.js?v=23.90.63';
+import * as Файлы from '../assistant-files.js?v=23.90.63';
+import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.90.63';
+import { участникиГруппы } from '../group-cards.js?v=23.90.63';
+import { проПропуски } from '../assistant-fill.js?v=23.90.63';
+import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.90.63';
+import { меню, сколькоHUD } from './assistant-menu.js?v=23.90.63';
+import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.90.63';
+import * as Режимы from '../assistant-modes.js?v=23.90.63';
+import { картаЛорбука, картаПамяти, отличиеЛора } from './assistant-cards.js?v=23.90.63';
+import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.90.63';
 
 export { ПРОМПТ_АССИСТЕНТА };
 
@@ -141,7 +142,7 @@ const прошлыеВопросы = (history, сколько) => (скольк�
   .map(h => [h.q && `Q: ${h.q}`, h.a && `A: ${h.a}`, h.a && h.cards && `[${h.cards}]`].filter(Boolean).join('\n')).filter(Boolean).join('\n\n');
 
 // Запись целиком: «сделай её постарше» — про ту, что предложена выше.
-const лорСловами = (к) => `lorebook «${к.книга}», ${{ добавить: 'new entry', правка: 'changed entry', удалить: 'delete entry', книга: 'new lorebook', удалитьКнигу: 'delete the lorebook' }[к.действие]}${к.стало || к.было ? ` «${(к.стало || к.было).заголовок}»` : ''}${к.стало ? ` (keys: ${к.стало.ключи.join(', ')}):\n${к.стало.текст}\n` : ''}`;
+const лорСловами = (к) => `lorebook «${к.книга}», ${{ добавить: 'new entry', правка: 'changed entry', удалить: 'delete entry', книга: 'new lorebook', удалитьКнигу: 'delete the lorebook' }[к.действие]}${к.стало || к.было ? ` «${(к.стало || к.было).заголовок}»` : ''}${к.стало ? ` (keys: ${к.стало.ключи.join(', ')}${к.тонко ? ';' + тонкоСловами(к.тонко) : ''}):\n${к.стало.текст}\n` : ''}`;
 // Чем кончились карточки ответа: «ту правку, что я отклонила» модель поймёт и потом.
 function итогКарт(з) {
   const карты = (Array.isArray(з.карты) ? з.карты : []).filter(к => к && (к.тип === 'настройка' ? к.н : к.тип === 'лорбук' || к.тип === 'память' || к.заголовок));
@@ -159,7 +160,7 @@ export function buildAssistantPrompt({ question, hudLines, hudAt, hudHistory, me
   for (const к of cards || []) блоки.push(`<character_card name="${атрибут(к.name)}">\n${к.text}\n</character_card>`);
   if (persona) блоки.push(`<user_persona name="${атрибут(userName)}">\n${persona}\n</user_persona>`);
   if (note) блоки.push(`<authors_note>\n${note}\n</authors_note>`);
-  for (const книга of lore || []) if (книга.entries.length) блоки.push(`<lorebook name="${атрибут(книга.name)}">\n${книга.entries.map((e, i) => (typeof e === 'string' ? `Entry ${i + 1}:\n${e}` : Лор.записьДляМодели(e))).join('\n\n')}\n</lorebook>`);
+  for (const книга of lore || []) if (книга.entries.length) блоки.push(`<lorebook name="${атрибут(книга.name)}"${книга.часть ? ' part="yes"' : ''}>\n${книга.entries.map((e, i) => (typeof e === 'string' ? `Entry ${i + 1}:\n${e}` : Лор.записьДляМодели(e))).join('\n\n')}\n</lorebook>`);
   if (loreNames && loreNames.length) блоки.push(`<lorebook_names>\nOther lorebooks the player has, closed to you:\n${loreNames.map(атрибут).join('\n')}\n</lorebook_names>`);
   блоки.push(messages && messages.length
     ? `<recent_story>\n${messages.some(m => m.hidden) ? 'Messages with hidden="yes" are hidden from the storytelling model: it does not remember them, you do.\n' : ''}${messages.map(m => `<msg index="${m.index ?? '?'}" role="${m.role || 'assistant'}" name="${атрибут(m.name)}"${m.hidden ? ' hidden="yes"' : ''}>\n${m.text}\n</msg>`).join('\n')}\n</recent_story>`
@@ -522,6 +523,7 @@ function обновить() {
   W.окно.dataset.mode = режим;
   if (W.лицо.dataset.mode !== режим) { const новое = лицо(режим); W.лицо.replaceWith(новое); W.лицо = новое; }
   W.окно.classList.toggle('is-easy', легкоЧитать());
+  W.окно.classList.toggle('is-plain', цветаТемы());
   W.окно.dataset.size = размерТекста();
   W.сессииК.disabled = W.меню.disabled = !Р;
   W.поле.disabled = W.скрепка.disabled = !Р;
@@ -776,7 +778,8 @@ function панель(какая, кн, содержимое) {
 const контекстМодели = (ctx) => Number(ctx?.mainApi === 'openai' ? ctx.chatCompletionSettings?.openai_max_context : ctx?.maxContext) || 0;
 const открытьМеню = (вкладка = '') => панель('меню', W.меню, () => меню({
   вкладка, кто: () => Память.ктоСейчас(таверна()), фишки: показатьФишки,
-  сохранить: запомнить, профили: () => (typeof О.профили === 'function' ? О.профили() : []), книги: () => О.книги(),
+  сохранить: запомнить, профили: () => (typeof О.профили === 'function' ? О.профили() : []), книги: () => О.книги(), включены: () => Лор.включённыеКниги(),
+  карточки: () => { for (const р of листы.values()) for (const п of р.карты()) if (п.к.тип === 'лорбук') п.нарисовать(); },
   вОсновных: () => О.связь.вОсновных(), сводки: () => О.связь.сводки(), кнопка: () => О.кнопка?.(),
   посчитать: async () => {
     const з = await собратьЗапрос(Р, вопросик(''));
@@ -965,8 +968,15 @@ async function собратьЗапрос(р, в, requestId = '') {
   // Выбранные лорбуки — целиком; «только подходящие» — по ключам в вопросе и в сцене, как у Таверны.
   const книги = Array.isArray(settings.assistantLorebooks) ? settings.assistantLorebooks : [];
   let записи = [];
-  if (книги.length && typeof О.лорбуки === 'function') {
-    try { записи = await О.лорбуки(книги, [в.q, ...реплики.map(m => m.text)].join('\n'), settings.assistantLoreKeys !== true); }
+  if (typeof О.лорбуки === 'function') {
+    try {
+      const сцена = [в.q, ...реплики.map(m => m.text)].join('\n');
+      // Открытая на этот вопрос книга уйдёт целиком: кусок её по ключам — лишний.
+      const выбранные = settings.assistantLoreKeys === true ? книги.filter(x => !в.книги?.has(x)) : книги;
+      if (выбранные.length) записи = await О.лорбуки(выбранные, сцена, settings.assistantLoreKeys !== true);
+      // Включённые в чате — по ключам, как у модели истории. Открытые на этот вопрос уже целиком.
+      if (settings.assistantLoreActive === true) записи.push(...await О.лорбуки((await Лор.включённыеКниги()).filter(x => !книги.includes(x) && !в.книги?.has(x)), сцена, false));
+    }
     catch (e) { console.warn('[TavernOS HUD] Лорбуки для ассистента не загрузились:', e); }
   }
   // Имена остальных книг: без них не поправить ту, что не выбрана.
@@ -1253,7 +1263,7 @@ function новыйЛист(сессия) {
     кПравке();
   };
 
-  const дляКарты = { карточка, строкаИтога, отличие: отличиеНаКарточке, отката, поЖурналу, хранить, книги: () => О.книги(), сделать: (...а) => сделать(...а), обновитьВсе: () => обновитьВсе(), запомнить, соседи: () => р.карты() };
+  const дляКарты = { скопировать, карточка, строкаИтога, отличие: отличиеНаКарточке, отката, поЖурналу, хранить, книги: () => О.книги(), сделать: (...а) => сделать(...а), обновитьВсе: () => обновитьВсе(), запомнить, соседи: () => р.карты() };
 
   function спроситьСнова(х) {
     const у = эл('div', 'hud-as-acts hud-as-retry');
