@@ -3,8 +3,8 @@
 // Мелочи окна ассистента: значки, узлы, права. Общие у самого окна
 // (render/assistant.js) и его панелей (render/assistant-menu.js).
 
-import { settings } from '../settings.js?v=23.90.62-omega.1';
-import { т } from '../i18n.js?v=23.90.62-omega.1';
+import { settings } from '../settings.js?v=23.90.63-omega.1';
+import { т } from '../i18n.js?v=23.90.63-omega.1';
 
 export const ПРАВА = [['ask', 'спрашивать'], ['allow', 'разрешать'], ['deny', 'нельзя']];
 export const легкоЧитать = () => settings.assistantEasyRead === 'on' || (settings.assistantEasyRead !== 'off' && settings.settingsEasyRead === true);
@@ -15,6 +15,7 @@ export function сколькоЖдать() {
   return Math.min(ЖДАТЬ_НЕ_БОЛЬШЕ, своё > 0 ? своё : какHUD > 0 ? какHUD : ЖДАТЬ_НЕ_БОЛЬШЕ);
 }
 export const размерТекста = () => (['l', 'xl'].includes(settings.assistantTextSize) ? settings.assistantTextSize : 'm');
+export const цветаТемы = () => settings.assistantColors === 'theme';
 export const право = (ключ) => (['ask', 'allow', 'deny'].includes(settings[ключ]) ? settings[ключ] : 'ask');
 
 const SVG = (тело, размер = 20) => `<svg viewBox="0 0 24 24" width="${размер}" height="${размер}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${тело}</svg>`;

@@ -929,6 +929,63 @@ console.log('\nЛорбуки');
   await Л.откатить(к);
   проверить('книга вернулась, копия убрана', книги.Город?.entries[0]?.content === 'Игрок поправил сам.' && !файлы[к.копия]);
 
+  // Тонкие настройки записи.
+  const Т = await модуль('assistant-lore-fine.js');
+  settings.assistantLoreFine = 'ask';
+  проверить('обычные — какими запись создаёт HUD', Т.одинаковы(Т.тонкости((await модуль('lore.js')).buildLoreEntry(0, 0, [], 'а', 'а')), Т.ОБЫЧНЫЕ));
+  const прочли = просьба('<lorebook_change action="add" book="Город" title="Т" place="depth" depth="2" role="user" order="150" chance="40%" second_keys="ночь, дождь" logic="none">\nт\n</lorebook_change>');
+  проверить('тонкие настройки из тега', равно(прочли.тонко, { место: 4, роль: 1, логика: 2, глубина: 2, порядок: 150, шанс: 40, ещё: ['ночь', 'дождь'] }), прочли.тонко);
+  проверить('мусор в них не проходит', равно(просьба('<lorebook_change action="add" title="Т" place="везде" depth="рядом" order="" chance="900">\nт\n</lorebook_change>').тонко, { шанс: 100 }));
+  проверить('глубина и макрос сами говорят, куда', Т.изАтрибутов({ depth: '1' }, Л.ключи).место === 4 && равно(Т.изАтрибутов({ outlet: '{{outlet::слухи: город}}' }, Л.ключи), { макрос: 'слухи город', место: 7 }), Т.изАтрибутов({ outlet: '{{outlet::слухи: город}}' }, Л.ключи));
+  const тд = await Л.применить(await Л.карта(прочли, имена()));
+  const зт = () => книги.Город.entries[тд.uid];
+  проверить('новая запись — с ними', зт().position === 4 && зт().depth === 2 && зт().role === 1 && зт().order === 150 && зт().probability === 40 && зт().useProbability === true && зт().selective === true && зт().selectiveLogic === 2 && равно(зт().keysecondary, ['ночь', 'дождь']), зт());
+  проверить('модель видит, какие они', /place="depth" depth="2" role="user" order="150" second_keys="ночь, дождь" logic="none" chance="40"/.test(Л.записьДляМодели(зт())), Л.записьДляМодели(зт()));
+  await Л.откатить(тд);
+  проверить('откат убирает и её', !зт());
+
+  // Чужая запись: незнакомые поля, выключенный шанс.
+  книги.Город.entries[0] = { uid: 0, comment: 'Пристань', key: ['пристань'], content: 'а', constant: false, position: 0, order: 7, probability: 30, useProbability: false, role: null, group: 'порт', sticky: 3 };
+  const до = копия(книги.Город.entries[0]);
+  const пт = await Л.карта(просьба('<lorebook_change action="edit" book="Город" uid="0" place="outlet" outlet="порт"/>'), имена());
+  проверить('правка одних настроек — тоже правка', пт.тонко?.место === 7 && пт.тонко.порядок === 7 && равно(пт.было, пт.стало), пт);
+  const жт = await Л.применить(пт);
+  проверить('меняется только названное', равно(книги.Город.entries[0], { ...до, addMemo: true, position: 7, outletName: 'порт' }), книги.Город.entries[0]);
+  await Л.откатить(жт);
+  проверить('откат возвращает до знака', равно(книги.Город.entries[0], { ...до, addMemo: true }), книги.Город.entries[0]);
+  const жт2 = await Л.применить(await Л.карта(просьба('<lorebook_change action="edit" book="Город" uid="0" order="50"/>'), имена()));
+  книги.Город.entries[0].order = 60;
+  беда = '';
+  try { await Л.откатить(жт2); } catch (e) { беда = e.message; }
+  проверить('порядок, который игрок сменил сам, откат не трогает', /затёр бы новое/.test(беда) && книги.Город.entries[0].order === 60, беда);
+  const ст = await Л.карта(просьба('<lorebook_change action="edit" book="Город" uid="0" order="70"/>'), имена());
+  книги.Город.entries[0].order = 61;
+  беда = '';
+  try { await Л.применить(ст); } catch (e) { беда = e.message; }
+  проверить('и старая карточка — тоже', /с тех пор поправили/.test(беда) && книги.Город.entries[0].order === 61, беда);
+  беда = '';
+  try { await Л.применить({ ...ст, тонкоБыло: Т.тонкости(книги.Город.entries[0]), тонко: { ...Т.тонкости(книги.Город.entries[0]), место: 7, макрос: '' } }); } catch (e) { беда = e.message; }
+  проверить('макрос без имени не записывается', /имя макроса/.test(беда), беда);
+  проверить('то же самое — не правка', (await Л.карта(просьба('<lorebook_change action="edit" book="Город" uid="0" order="61"/>'), имена())).нельзя === 'то');
+  проверить('настройки записи, которой нет', await Л.тонкостиЗаписи('Город', 99) === null && await Л.тонкостиЗаписи('Нет', 0) === null && (await Л.тонкостиЗаписи('Город', 0)).порядок === 61);
+  settings.assistantLoreFine = 'off';
+  проверить('«не нужны» — модель о них не знает и не меняет', равно(просьба('<lorebook_change action="add" title="Т" order="5">\nт\n</lorebook_change>').тонко, {}) && !/second_keys/.test(Л.ПРАВИЛА_ЛОРА(true)) && !/order=/.test(Л.записьДляМодели(книги.Город.entries[0])));
+  settings.assistantLoreFine = 'auto';
+  проверить('«сама» и «по просьбе» — разные правила', /Choose them yourself/.test(Л.ПРАВИЛА_ЛОРА(true)) && (settings.assistantLoreFine = 'ask', /only when the player asks/.test(Л.ПРАВИЛА_ЛОРА(true))));
+
+  // Включённые в Таверне лорбуки.
+  for (const и of ['Чата', 'Перс', 'Персона', 'Участник']) книги[и] = { entries: {} };
+  Object.assign(ctx, { characterId: 0, characters: [{ avatar: 'v.png', data: { extensions: { world: 'Перс' } } }, { avatar: 'g.png', data: { extensions: { world: 'Участник' } } }], powerUserSettings: { persona_description_lorebook: 'Персона' } });
+  мета.world_info = 'Чата';
+  проверить('включённые: чата, персонажа, персоны', равно(await Л.включённыеКниги(), ['Чата', 'Перс', 'Персона']), await Л.включённыеКниги());
+  Object.assign(ctx, { groupId: 5, groups: [{ id: '5', members: ['g.png', 'v.png', 'нет.png'], disabled_members: ['v.png'] }] });
+  мета.world_info = 'Удалённая';
+  проверить('в группе — участников, без удалённых книг', равно(await Л.включённыеКниги(), ['Участник', 'Персона']), await Л.включённыеКниги());
+  Object.assign(ctx, { groupId: null, groups: [], characterId: undefined, characters: [], powerUserSettings: undefined });
+  delete мета.world_info;
+  проверить('нет ни чата, ни персонажа', равно(await Л.включённыеКниги(), []));
+  for (const и of ['Чата', 'Перс', 'Персона', 'Участник']) delete книги[и];
+
   const нельзя = async (x) => (await Л.карта(просьба(x), имена())).нельзя;
   проверить('чего нет — то не предлагаем', await нельзя('<lorebook_change action="edit" book="Нет" uid="1">а</lorebook_change>') === 'нетКниги' && await нельзя('<lorebook_change action="edit" book="Город" uid="9">а</lorebook_change>') === 'нетЗаписи' && await нельзя('<lorebook_change action="add" book="Город" title="А"></lorebook_change>') === 'пусто' && await нельзя('<lorebook_change action="new_book" book="Город"/>') === 'то' && await нельзя('<lorebook_change action="delete_book"/>') === 'книга');
   globalThis.fetch = прежнийFetch;
@@ -1082,6 +1139,24 @@ console.log('\nЧерновики и ответы в закрытый чат');
   З.положитьЧерновик('z', '', 'x'); З.отправить({ чат: 'z', сессия: { id: 's' } });
   проверить('места нет — не падает', З.черновик('z') === '');
   if (было) Object.defineProperty(globalThis, 'localStorage', было); else delete globalThis.localStorage;
+}
+
+console.log('\nЦвета окна: как тема HUD');
+{
+  const css = fs.readFileSync(new URL('../css/assistant.css', import.meta.url), 'utf8');
+  const { settings } = await модуль('settings.js'), Ч = await модуль('render/assistant-parts.js');
+  const было = settings.assistantColors;
+  проверить('обычно — по режимам', было === 'mode' && !Ч.цветаТемы());
+  settings.assistantColors = 'theme';
+  проверить('выбрали тему', Ч.цветаТемы());
+  settings.assistantColors = undefined;
+  проверить('пустая настройка — по режимам', !Ч.цветаТемы());
+  settings.assistantColors = было;
+  // Новый режим или закладка со своим цветом не должны остаться цветными.
+  const свои = new Set([...css.matchAll(/--(?:md|kd|tab): var\((--as-[a-z]+)\)/g)].map(x => x[1]));
+  const блок = css.match(/\.is-plain \{[^}]*--as-own:[^}]*\}/)[0];
+  const забытые = [...свои].filter(п => !блок.includes(п + ': var(--as-own)'));
+  проверить('цвет темы у всех режимов, карточек и закладок', свои.size >= 10 && !забытые.length, забытые.join(' '));
 }
 
 console.log(`\nпроверок: ${всего}, провалов: ${провалы.length}`);

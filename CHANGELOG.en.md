@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.63-omega.1 — 2026-12-07
+
+### Changed
+- The branch is updated to the main version 23.90.63: the Assistant's window in the HUD theme's colours, "Fine settings" of a lorebook entry and the choice of lorebook on the card, the Assistant can read the lorebooks that are on in the chat. Details are in the 23.90.63 section below.
+
 ## 23.90.62-omega.1 — 2026-12-07
 
 ### Changed
@@ -81,6 +86,20 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 
 ### Fixed
 - 🍼 **Baby traits for a male omega.** The carrying parent used to be labelled "Mom" even when he was a male omega. Now the label follows their sex: a male omega is "Dad". If both parents are the same sex, a name stands next to it so two "Dads" don't get mixed up, and if the father is unknown, the carrying parent is marked "carrying". "fa: unknown", "неизвестно" or "?" is no longer taken for the father's name.
+
+## 23.90.63 — 2026-12-07
+
+### New
+- 🎨 **The Assistant's window colours.** Don't like blue answers in "Story" and other colours in the other modes? ⚙ in the Assistant's window → "View" → "Window colours" → "Like the HUD theme": answers are back on the usual background, and the header, cards and tabs take your theme's main colour. By default nothing changes: "By mode".
+- 📚 **"Fine settings" of a lorebook entry.** A button on the card the Assistant shows: the entry's place in the request, depth and on whose behalf, order, chance to trigger, secondary keys and the outlet macro. Undo brings them back too. Whether the model changes them is up to you: ⚙ → "Lorebooks" → "Fine settings of an entry": "when I ask", "the model decides" or "not needed".
+- 📖 **"Also take the ones that are on in this chat".** The Assistant reads the lorebooks that are on in the Tavern: the global ones and the chat's, the character's and the persona's. Only the entries that fit the question and the scene. Off by default: ⚙ → "Lorebooks".
+
+### Improved
+- 📚 Which lorebook a new entry goes to is shown and changed right on the card. The list used to hide under "Edit".
+- 📚 When the Assistant sees only a part of a lorebook, it knows that and can ask to see the rest.
+
+### Fixed
+- 📚 With "Only entries that match the question", a lorebook opened to the Assistant for one question was sent to the model twice: whole and once more in part.
 
 ## 23.90.62 — 2026-12-07
 

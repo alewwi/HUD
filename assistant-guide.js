@@ -8,9 +8,9 @@
 //
 // Подбирает места сам HUD, без модели. К вопросам о сюжете не прикладывается.
 
-import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.90.62-omega.1';
-import { TAB_HELP, TERM_HELP } from './help.js?v=23.90.62-omega.1';
-import { английский, т } from './i18n.js?v=23.90.62-omega.1';
+import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.90.63-omega.1';
+import { TAB_HELP, TERM_HELP } from './help.js?v=23.90.63-omega.1';
+import { английский, т } from './i18n.js?v=23.90.63-omega.1';
 
 /* --- О HUD ли вопрос ------------------------------------------------------------- */
 

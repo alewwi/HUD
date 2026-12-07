@@ -31,11 +31,11 @@
 // Модель узнаёт календарь скрытыми фактами (скрытыеФактыЖара, prompt.js), а
 // кубик зачатия — шанс от течки (шансЖара, render/intimacy.js).
 
-import { settings } from '../settings.js?v=23.90.62-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.62-omega.1';
-import { текстыМира } from './canon.js?v=23.90.62-omega.1';
-import { примерМета } from '../sample-meta.js?v=23.90.62-omega.1';
-import { getSafeUserName } from '../utils.js?v=23.90.62-omega.1';
+import { settings } from '../settings.js?v=23.90.63-omega.1';
+import { namesLikelySame } from '../names.js?v=23.90.63-omega.1';
+import { текстыМира } from './canon.js?v=23.90.63-omega.1';
+import { примерМета } from '../sample-meta.js?v=23.90.63-omega.1';
+import { getSafeUserName } from '../utils.js?v=23.90.63-omega.1';
 
 // Имя игрока для поиска в bd: N из снимка, иначе имя персоны.
 const имяИгрока = (us) => String((us && us.N) || '').trim() || getSafeUserName();
