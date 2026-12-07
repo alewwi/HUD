@@ -491,6 +491,8 @@ export const defaultSettings = {
   assistantRequest: true,
   assistantLorebooks: [],
   assistantLoreKeys: false, // лорбуки — только подходящими записями, а не целиком
+  assistantLoreActive: false, // и те, что включены в Таверне для этого чата: из них — подходящие записи
+  assistantLoreFine: 'ask', // место, порядок, шанс и прочее у записи: 'ask' — по просьбе | 'auto' — модель сама | 'off'
   assistantProfileId: '',
   assistantMaxTokens: 1500,
   assistantWait: 0,          // сколько минут ждать ответа: 0 — как у HUD (hudRegenTimeout), не больше 30
@@ -510,6 +512,7 @@ export const defaultSettings = {
   assistantStream: false,      // ответ печатается на глазах
   assistantEasyRead: 'auto',   // лёгкое чтение: 'on' | 'off' | 'auto' — как на экране настроек
   assistantTextSize: 'm',      // текст в окне: 'm' | 'l' | 'xl'
+  assistantColors: 'mode',     // цвета окна: 'mode' — у каждого режима свой, 'theme' — акцент темы HUD
   assistantQuick: [],          // свои быстрые вопросы: { id, имя, текст, сразу }
   // Сколько последних HUD видит ассистент: 'main' — как основная модель, число — своё.
   assistantHuds: 'main',
