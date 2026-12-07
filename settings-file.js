@@ -10,7 +10,7 @@ export const МЕТКА_ФАЙЛА = 'tavernos-hud-settings';
 // картинок считает отправка на сервер.
 // keyTimes — часы синхронизации этого браузера: чужие из файла выигрывали бы
 // каждую будущую сверку. hudFirstRun — свой первый запуск.
-const СЛУЖЕБНЫЕ = new Set(['savedAt', 'localOnly', 'keyTimes', 'hudFirstRun', 'assistantSettingsLog', 'assistantPromptLog']);
+const СЛУЖЕБНЫЕ = new Set(['savedAt', 'localOnly', 'keyTimes', 'hudFirstRun', 'assistantSettingsLog', 'assistantPromptLog', 'assistantMemory']);
 const ЗАПРЕТНЫЕ = new Set(['__proto__', 'prototype', 'constructor']);
 // Вид, который живёт вне настроек: граница окна кастомизации, свёрнутая сцена,
 // виджеты архива.

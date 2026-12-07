@@ -41,7 +41,7 @@ TavernOS asks the model to send a `[HUD] … [/HUD]` block with every reply — 
 - **🗑 Remove plates** — turns on delete mode: tap a plate and confirm. This removes a wrong entry without touching the rest.
 - **Open in the side panel** — this turn's HUD in the side panel.
 - **Turn summary** — old messages show a short summary instead of the full HUD; tap it to open the full one. If the HUD was offloaded to a file, the button brings it back into the message.
-- **❓ Assistant** — answers about the story and the HUD, finds where a record came from, explains why a reply turned out like this, suggests a fix or fills in what was missed. It changes nothing without your consent; nothing goes into the chat.
+- **❓ Assistant** — answers about the story and the HUD, finds where a record came from, explains why a reply turned out like this, suggests a fix or fills in what was missed. It can invent an NPC and write it to a lorebook, look at your picture or file, and remember what you ask it to. It changes nothing without your consent; nothing goes into the chat.
 - **One-time hints** — plates you can tap so that a single request goes to the model with the next reply. It goes with the next reply: a swipe of the reply where you tapped does not get it, swipes of the next one do.
 
 ### Building up

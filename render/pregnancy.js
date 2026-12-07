@@ -9,18 +9,18 @@
 // силуэт живота и советы по триместру. Для этого модели не нужно писать ни
 // одного лишнего слова.
 
-import { escapeHtml, applyTooltips, перевестиМетку } from '../utils.js?v=23.90.61-species.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.61-species.1';
-import { блокПлодов } from './fetus.js?v=23.90.61-species.1';
-import { началоСрока, закрывшаяПотеря, потеряЧья, родыПозже, частичнаяПотеря, исходУгрозы, осмотрыБеременности, видПотери, отцовство, плодыОт, запомнитьСрокИгрока, границаБеременности, дм as деньМесяц } from './conception.js?v=23.90.61-species.1';
-import { блокОтца, блокТолчков, лентаЗнающих, блокИмён } from './pregnancy-plus.js?v=23.90.61-species.1';
-import { блокПотери, блокЧастичнойПотери, блокУгрозы, блокОсмотров, кнопкаПотери, кнопкаОтменыПотери } from './pregnancy-loss.js?v=23.90.61-species.1';
-import { видБлока } from './views.js?v=23.90.61-species.1';
-import { спор, спрашивать, решениеСпора } from '../disputes.js?v=23.90.61-species.1';
-import { видБеременности } from './views-story.js?v=23.90.61-species.1';
-import { старина, стариннаяЗабота } from '../era.js?v=23.90.61-species.1';
-import { последняяПравка, правленаМетка, текстЗаписи, меткаИз } from '../player-edits.js?v=23.90.61-species.1';
-import { времяХода } from '../story-time.js?v=23.90.61-species.1';
+import { escapeHtml, applyTooltips, перевестиМетку } from '../utils.js?v=23.90.62-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.62-species.1';
+import { блокПлодов } from './fetus.js?v=23.90.62-species.1';
+import { началоСрока, закрывшаяПотеря, потеряЧья, родыПозже, частичнаяПотеря, исходУгрозы, осмотрыБеременности, видПотери, отцовство, плодыОт, запомнитьСрокИгрока, границаБеременности, дм as деньМесяц } from './conception.js?v=23.90.62-species.1';
+import { блокОтца, блокТолчков, лентаЗнающих, блокИмён } from './pregnancy-plus.js?v=23.90.62-species.1';
+import { блокПотери, блокЧастичнойПотери, блокУгрозы, блокОсмотров, кнопкаПотери, кнопкаОтменыПотери } from './pregnancy-loss.js?v=23.90.62-species.1';
+import { видБлока } from './views.js?v=23.90.62-species.1';
+import { спор, спрашивать, решениеСпора } from '../disputes.js?v=23.90.62-species.1';
+import { видБеременности } from './views-story.js?v=23.90.62-species.1';
+import { старина, стариннаяЗабота } from '../era.js?v=23.90.62-species.1';
+import { последняяПравка, правленаМетка, текстЗаписи, меткаИз } from '../player-edits.js?v=23.90.62-species.1';
+import { времяХода } from '../story-time.js?v=23.90.62-species.1';
 
 // Размер малыша по неделям: сравнение, рост (до 20-й недели — от темени до
 // копчика, дальше — во весь рост) и вес. Средние значения, у живого

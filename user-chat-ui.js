@@ -11,29 +11,30 @@
 //
 // Грузится при первом касании поля или кнопки (index.js, загрузитьПереписку).
 
-import { settings } from './settings.js?v=23.90.61-species.1';
-import { полеВкл } from './deep-fields.js?v=23.90.61-species.1';
-import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.61-species.1';
-import { escapeHtml, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.61-species.1';
-import { G_ICONS } from './render/icons.js?v=23.90.61-species.1';
-import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.61-species.1';
-import { настоящееИмяКонтакта } from './names.js?v=23.90.61-species.1';
-import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.90.61-species.1';
-import { разобратьСообщение } from './render/msg-feed.js?v=23.90.61-species.1';
-import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.61-species.1';
-import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.61-species.1';
-import { английский, языкЗначенийМодели } from './i18n.js?v=23.90.61-species.1';
-import { фотоПоИмени } from './avatars.js?v=23.90.61-species.1';
+import { settings } from './settings.js?v=23.90.62-species.1';
+import { полеВкл } from './deep-fields.js?v=23.90.62-species.1';
+import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.62-species.1';
+import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени } from './utils.js?v=23.90.62-species.1';
+import { G_ICONS } from './render/icons.js?v=23.90.62-species.1';
+import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.62-species.1';
+import { настоящееИмяКонтакта } from './names.js?v=23.90.62-species.1';
+import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.90.62-species.1';
+import { разобратьСообщение } from './render/msg-feed.js?v=23.90.62-species.1';
+import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.62-species.1';
+import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.62-species.1';
+import { английский, языкЗначенийМодели } from './i18n.js?v=23.90.62-species.1';
+import { фотоПоИмени } from './avatars.js?v=23.90.62-species.1';
 import {
   этоИгрок, чатСИгроком, перехватИгрока, времяОтправки, строкаИгрока, найтиПереписку, дописатьВПереписку,
   удалитьСтрокуИгрока, промптОтвета, разобратьОтвет, применитьЗвонок, запомнитьПереписку,
   ключЧерновика, черновикИгрока, запомнитьЧерновик, сторонаСтроки, собеседникиЧата,
   имяФайлаСнимка, новыеСнимки, вписатьОписанияСнимков, именаИгрока,
+  ответОтложен, отложитьОтвет, строкаОтложено, выключательОтложено,
   номерЗвонка, длительностьЗвонка, строкаЗвонка, промптЗвонка, разобратьЗвонок, разобратьЗвонокСТемой, запомнитьЗвонок, найтиЗвонок,
-} from './user-chat.js?v=23.90.61-species.1';
+} from './user-chat.js?v=23.90.62-species.1';
 
-import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.90.61-species.1';
-import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.90.61-species.1';
+import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.90.62-species.1';
+import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.90.62-species.1';
 
 // Всё нужное из index.js (геттеры — значения живые): showHudToast,
 // последнийHUD, hudНомера, разборНомера, записатьПереписку, идётОтвет,
@@ -229,6 +230,8 @@ try {
   const c = основа && основа.getStContextSafe ? основа.getStContextSafe() : globalThis.SillyTavern?.getContext?.();
   const т = c?.eventTypes || c?.event_types || {};
   for (const имя of ['MESSAGE_SWIPED', 'MESSAGE_DELETED', 'MESSAGE_SENT']) if (т[имя]) c.eventSource.on(т[имя], () => убратьВсеЧерновые());
+  // «Ответ потом» — своё у каждого хода и свайпа; карточка собирается чуть позже события.
+  for (const имя of ['MESSAGE_SWIPED', 'MESSAGE_DELETED', 'CHARACTER_MESSAGE_RENDERED', 'CHAT_CHANGED']) if (т[имя]) c.eventSource.on(т[имя], () => { setTimeout(() => { try { обновитьСтроки(); } catch (_) { /* карточки ещё нет */ } }, 900); });
 } catch (_) { /* без уборки */ }
 function показатьЦитату(бар, место) {
   const ц = цитаты.get(ключЧерновика(место.где, подписьЧата(место)));
@@ -331,7 +334,9 @@ async function отправить(узел, место, сообщения) {
   const ок = await записатьСтрокиИгрока(узел, место, сообщения);
   if (!ок) return false;
   const ключ = ключМеста(номер, место);
-  запланироватьОтвет(ключ, номер, { ...место, тело: null });
+  // «Ответ потом»: сообщение ушло, отвечать на него сейчас некому.
+  if (отложено(номер, место)) обновитьСтроки();
+  else запланироватьОтвет(ключ, номер, { ...место, тело: null });
   void вернутьЧат(номер, место, { поле: печатал });
   return true;
 }
@@ -359,6 +364,72 @@ function запланироватьОтвет(ключ, номер, место, 
   ждут.set(ключ, з);
   обновитьСтроки();
   следитьЗаСтроками();
+}
+
+/* «Стоп» и «Ответ потом»: собеседник сейчас ответить не может (user-chat.js). */
+const меткаЧата = (место) => ({ чат: подписьЧата(место), где: место.где });
+const отложено = (номер, место) => ответОтложен(основа.getStContextSafe()?.chat?.[номер], меткаЧата(место));
+function отметитьОтложено(номер, место, да) {
+  const ctx = основа.getStContextSafe();
+  if (!отложитьОтвет(ctx?.chat?.[номер], меткаЧата(место), да)) return;
+  // Пока Таверна пишет свой ответ, чат не сохраняем: она сделает это сама в конце.
+  if (основа.идётОтвет()) return;
+  const сохранить = typeof ctx.saveChatConditional === 'function' ? ctx.saveChatConditional : ctx.saveChat;
+  if (typeof сохранить === 'function') Promise.resolve(сохранить.call(ctx)).catch(e => console.warn('[TavernOS HUD] переписка: чат не сохранён', e));
+}
+/** Забыть ожидание и оборвать запрос. Сначала забыть: оборванный ответ тогда молча уходит. */
+function снятьОжидание(ключ) {
+  const з = ждут.get(ключ);
+  if (!з) return null;
+  ждут.delete(ключ);
+  clearTimeout(з.таймер);
+  if (з.отмена) з.отмена.abort();
+  return з;
+}
+/** «Стоп» у строки «печатает…»: ответа не будет, пока игрок сам его не попросит. */
+function остановитьОтвет(узел) {
+  const тело = узел.closest('.hud-phone-subbody[data-user-chat]');
+  const место = тело && местоУзла(тело);
+  const номер = номерУзла(тело);
+  if (!место || номер === null) return;
+  // Ответ успел прийти, пока тянулись к кнопке, — останавливать нечего.
+  if (!снятьОжидание(ключМеста(номер, место))) return;
+  отметитьОтложено(номер, место, true);
+  обновитьСтроки();
+}
+/** «Получить ответ» и выключатель «Ответ потом» в листе «+». → true, если сделано. */
+function ответПотом(узел, да) {
+  const тело = узел.closest('.hud-phone-subbody[data-user-chat]');
+  const место = тело && местоУзла(тело);
+  const номер = номерУзла(тело);
+  if (!место || номер === null || !можноПисать(номер, узел, место)) return false;
+  const ключ = ключМеста(номер, место);
+  if (да) снятьОжидание(ключ);
+  отметитьОтложено(номер, место, да);
+  // Сняли — на непрочитанные отвечают сразу; нет таких — запрос не уйдёт (запроситьОтвет).
+  if (!да && !ждут.has(ключ)) void попроситьОтвет(ключ, номер, место);
+  обновитьСтроки();
+  return true;
+}
+/**
+ * Попросить ответ на уже отправленное. Строки могли остаться в HUD прошлых ходов (карточка
+ * показывает их переносом) — тогда сначала вписываем их в этот: запрос и ответ живут в нём.
+ */
+async function попроситьОтвет(ключ, номер, место) {
+  const hud = основа.hudНомера(номер);
+  const найдено = hud && найтиПереписку(hud, место);
+  if (!(найдено && найдено.ms.length)) {
+    const прежние = прежниеСтроки(номер, место);
+    if (!hud || !прежние.length) return;
+    const данные = основа.разборНомера(номер);
+    const владелец = место.где === 'tp' ? '' : владелецТелефона(hud, место.где, данные);
+    const pp = (место.где === 'phx' ? данные?.phone2 : данные)?.chatsMap?.[место.ключ]?.participants;
+    try {
+      await основа.записатьПереписку(номер, (h) => { дописатьВПереписку(h, pp && место.где !== 'tp' ? { ...место, pp } : место, [], { прежние, владелец, игрок: отКого(место) }); }, место.тело);
+    } catch (e) { тост('error', 'Ответ не пришёл', String((e && e.message) || e)); return; }
+    void вернутьЧат(номер, место);
+  }
+  if (!ждут.has(ключ)) запланироватьОтвет(ключ, номер, { ...место, тело: null }, { пауза: 250 });
 }
 
 /** Текст карточки и персоны — по настройкам контекста. */
@@ -493,6 +564,8 @@ async function запроситьОтвет(ключ) {
 
   try {
     const рег = await основа.загрузитьПерегенерацию();
+    // «Стоп» нажали, пока собирали запрос, — не отправляем его вовсе.
+    if (з.отмена.signal.aborted || ждут.get(ключ) !== з) return;
     const лимит = Math.max(256, Math.min(16000, parseInt(settings.userChatMaxTokens ?? 2048, 10) || 2048));
     const пусто = (data, извлечь) => { try { return !разобратьОтвет(рег.текстОтвета(data, извлечь), { игрок: имена }).строки.length; } catch (_) { return true; } };
     // Предел ожидания — тот же, что у перегенерации HUD: сколько модель может молчать.
@@ -559,9 +632,11 @@ async function запроситьОтвет(ключ) {
       if (!н) throw new Error('переписка пропала из HUD — ответ не вписан');
       // Перегенерация: прежний ответ уходит только сейчас, когда новый уже есть.
       if (перег) {
+        const потом = ответОтложен(message, меткаЧата(место));
         н.запись.ms = полноеДо(н.запись.ms, перег);
         поставитьЗаписьПереписки(message, место, записьБезОтвета(записьПереписки(message, место), перег));
         забытьОтвет(message, место);
+        отложитьОтвет(message, меткаЧата(место), потом);
       }
       // Как было до ответа — для «Другой ответ» (перегенерация).
       const до = Array.isArray(н.запись.ms) ? н.запись.ms.map(String) : [];
@@ -587,6 +662,7 @@ async function запроситьОтвет(ключ) {
 
 /** Строка «печатает…» или «не дошло · повторить» над полем ввода. */
 function обновитьСтроки() {
+  const последний = основа.последнийHUD();
   document.querySelectorAll('.hud-uc-status').forEach(у => {
     if (у.dataset.ucReveal) return; // идёт показ ответа по одному
     const тело = у.closest('.hud-phone-subbody');
@@ -597,13 +673,33 @@ function обновитьСтроки() {
     const з = найден && найден.чат === чатТаверны() && найден.сообщение === основа.getStContextSafe()?.chat?.[номер] && найден.свайп === свайпНомера(номер) ? найден : null;
     // «Другой ответ» печатается: прежний ответ на экране прячется (в HUD он цел до записи нового).
     спрятатьПрежний(тело, з && з.перегенерация && з.сост !== 'error' ? з.перегенерация.ответ.length : 0);
-    if (!з || з.сост === 'wait') { у.hidden = true; у.innerHTML = ''; return; }
-    у.hidden = false;
+    const потом = !з && место && номер !== null && номер === последний && отложено(номер, место);
+    const раньше = !з && !потом && номер === последний && !!у.dataset.ucUnread;
+    у.classList.toggle('is-later', !!(потом || раньше));
+    // Последний HUD — не всегда последнее сообщение (ниже — ответ без HUD или слова игрока).
+    у.classList.toggle('is-live', !!(потом || раньше));
+    if (потом || раньше) { вписатьСтроку(у, строкаОтложено(раньше)); return; }
+    if (!з || (з.сост === 'wait' && з.перегенерация)) { у.hidden = true; у.innerHTML = ''; return; }
     const отмена = з.перегенерация ? `<button type="button" class="hud-uc-retry hud-uc-regen-undo" data-uc="regen-cancel" title="Вернуть прежний ответ">Отменить</button>` : '';
-    у.innerHTML = з.сост === 'typing'
-      ? `<span class="hud-ask-typing"><i></i><i></i><i></i></span><span>${escapeHtml(з.кто ? имяБезПриставки(з.кто) + ' печатает…' : 'Печатают…')}</span>${отмена}`
-      : `<span>Ответ не пришёл</span><button type="button" class="hud-uc-retry" data-uc="retry">Повторить</button>${отмена}`;
+    const стоп = отмена || КНОПКА_СТОП;
+    вписатьСтроку(у, з.сост === 'wait'
+      ? `<span class="hud-uc-status-text">Ждём ответ</span>${стоп}`
+      : з.сост === 'typing'
+      ? `<span class="hud-ask-typing"><i></i><i></i><i></i></span><span class="hud-uc-status-text">${escapeHtml(з.кто ? имяБезПриставки(з.кто) + ' печатает…' : 'Печатают…')}</span>${стоп}`
+      : `<span class="hud-uc-status-text">Ответ не пришёл</span><button type="button" class="hud-uc-retry" data-uc="retry">Повторить</button>${отмена || '<button type="button" class="hud-uc-retry hud-uc-regen-undo" data-uc="reply-stop" title="Не отвечать сейчас: сообщение останется непрочитанным">Потом</button>'}`);
   });
+}
+const КНОПКА_СТОП = '<button type="button" class="hud-uc-retry hud-uc-stop" data-uc="reply-stop" title="Не отвечать сейчас: сообщение останется непрочитанным"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="hud-uc-stop-ring" cx="12" cy="12" r="9.5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/></svg><span>Стоп</span></button>';
+/**
+ * Строка переписывается, только если поменялась: её обновляют раз в секунду, и
+ * новая кнопка под пальцем съедала нажатие. Пустую (показ по одному её чистит) — всегда.
+ */
+const вписано = new WeakMap();
+function вписатьСтроку(у, html) {
+  у.hidden = false;
+  if (вписано.get(у) === html && у.firstChild) return;
+  у.innerHTML = html;
+  вписано.set(у, html);
 }
 
 /* --- Карточка перерисовалась: вернуть открытый чат ----------------------------------- */
@@ -843,6 +939,7 @@ async function показатьПоОдному(тело, сколько, кто
   for (const р of ряды.slice(1)) {
     if (!р.isConnected) return;
     статус.hidden = false;
+    вписано.delete(статус);
     статус.innerHTML = `<span class="hud-ask-typing"><i></i><i></i><i></i></span><span>${escapeHtml(кто ? имяБезПриставки(кто) + ' печатает…' : 'Печатают…')}</span>`;
     // Дольше печатать длинное: около 40 мс на знак, от 0,7 до 2,4 с.
     const длина = (р.querySelector('.hud-msg-text, .hud-voice-text')?.textContent || '').length;
@@ -908,7 +1005,7 @@ function открытьВложения(бар) {
   const группа = !!место.тело.dataset.chatGroup || место.тело.querySelector('.hud-phone-chat-area.is-group');
   const кнопки = ВИДЫ.filter(([в]) => (в !== 'poll' || группа) && ((в !== 'call' && в !== 'transfer') || !группа) && (в !== 'transfer' || полеВкл(settings, 'ui.xfer.kind'))).map(([в, ико, подпись]) =>
     `<button type="button" class="hud-uc-kind" data-uc="kind" data-kind="${в}"><span>${G_ICONS[ико] || ''}</span><small>${подпись}</small></button>`).join('');
-  лист(место.тело, `<div class="hud-uc-sheet-title">Отправить</div><div class="hud-uc-kinds">${кнопки}</div>`);
+  лист(место.тело, `<div class="hud-uc-sheet-title">Отправить</div><div class="hud-uc-kinds">${кнопки}</div>${выключательОтложено(отложено(номерУзла(бар), место))}`);
 }
 
 function формаВида(узел, вид) {
@@ -1096,7 +1193,7 @@ function открытьНовый(кнопка) {
   if (!место) return;
   const куда = (к) => своё ? 'в «Сообщения» вашего телефона' : к.куда === 'cm' ? 'в «Сообщения» — телефон персонажа' : 'в «Перехваты» — телефон этого человека';
   const ряды = список.map(к => `<button type="button" class="hud-uc-who" data-uc="pick" data-name="${escapeHtml(к.имя)}" data-where="${к.куда}">
-      <span class="hud-uc-who-ava" data-ava-auto="1" data-ava-name="${escapeHtml(к.имя)}">${escapeHtml(к.имя.slice(0, 1).toUpperCase())}</span>
+      <span class="hud-uc-who-ava" data-ava-auto="1" data-ava-name="${escapeHtml(к.имя)}">${escapeHtml(инициалыИмени(к.имя, 1))}</span>
       <span class="hud-uc-who-meta"><b>${escapeHtml(имяБезПриставки(к.имя))}</b><small>${куда(к)}</small></span></button>`).join('');
   const другое = своё || settings.enableIntercepts !== false;
   const л = лист(место, `<div class="hud-uc-sheet-title">${G_ICONS.pen} Кому написать</div>
@@ -1271,7 +1368,7 @@ function переслать(пузырь) {
   if (!тело || !можноПисать(номер, тело)) return;
   const здесь = местоУзла(тело);
   const куда = перепискиИгрока(номер);
-  const ряды = куда.map((к, i) => `<button type="button" class="hud-uc-who" data-uc="fwd-to" data-i="${i}"><span class="hud-uc-who-ava">${escapeHtml(к.имя.slice(0, 1).toUpperCase())}</span><span class="hud-uc-who-meta"><b>${escapeHtml(имяБезПриставки(к.имя))}</b><small>${к.подпись}${здесь && тотЖеМесто(к.место, здесь) ? ' · этот чат' : ''}</small></span></button>`).join('');
+  const ряды = куда.map((к, i) => `<button type="button" class="hud-uc-who" data-uc="fwd-to" data-i="${i}"><span class="hud-uc-who-ava">${escapeHtml(инициалыИмени(к.имя, 1))}</span><span class="hud-uc-who-meta"><b>${escapeHtml(имяБезПриставки(к.имя))}</b><small>${к.подпись}${здесь && тотЖеМесто(к.место, здесь) ? ' · этот чат' : ''}</small></span></button>`).join('');
   const л = лист(тело, `<div class="hud-uc-sheet-title">${G_ICONS.forward} Переслать</div><div class="hud-uc-who-list">${ряды || '<p class="hud-uc-sheet-note">Других переписок нет.</p>'}</div>`);
   л.__пересылка = { от: ктоПузыря(пузырь), текст: текстПузыря(пузырь), куда, тело };
 }
@@ -1401,7 +1498,7 @@ export function собратьЭкранЗвонка(з, { восстановл�
   if (фото) э.style.setProperty('--uc-ava', `url("${фото.replace(/["\\\n]/g, encodeURIComponent)}")`);
   э.innerHTML = `<div class="hud-uc-call-bg${фото ? ' has-img' : ''}" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="hud-uc-call-top">
-      <div class="hud-uc-call-halo"><span class="hud-uc-call-ripple"></span><span class="hud-uc-call-ripple"></span><span class="hud-uc-call-ripple"></span><span class="hud-uc-call-ava${фото ? ' has-img' : ''}">${фото ? '' : escapeHtml(имя.slice(0, 1).toUpperCase())}</span></div>
+      <div class="hud-uc-call-halo"><span class="hud-uc-call-ripple"></span><span class="hud-uc-call-ripple"></span><span class="hud-uc-call-ripple"></span><span class="hud-uc-call-ava${фото ? ' has-img' : ''}">${фото ? '' : escapeHtml(инициалыИмени(имя, 1))}</span></div>
       <b class="hud-uc-call-name" data-i18n-skip>${escapeHtml(имя)}</b>
       <small class="hud-uc-call-state"></small>
       <span class="hud-uc-call-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -1781,6 +1878,16 @@ export function нажатие(узел) {
       const место = тело && местоУзла(тело);
       const номер = номерУзла(узел);
       if (место && номер !== null && можноПисать(номер, узел, место)) запланироватьОтвет(ключМеста(номер, место), номер, { ...место, тело: null }, { повтор: true });
+      return;
+    }
+    case 'reply-stop': остановитьОтвет(узел); return;
+    case 'reply-now': ответПотом(узел, false); return;
+    case 'later': {
+      const да = узел.getAttribute('aria-checked') !== 'true';
+      if (!ответПотом(узел, да)) return;
+      узел.setAttribute('aria-checked', String(да));
+      // Видно, как щёлкнул выключатель, — и лист уходит: дальше строка над полем.
+      setTimeout(() => убратьЛист(узел.closest('.hud-uc-sheet')), 260);
       return;
     }
     case 'reply': case 'forward': case 'delete': {

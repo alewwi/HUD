@@ -412,7 +412,7 @@ This part of the instruction is the largest, so by default it goes to the model 
 | 🩺 **Completeness check** | After a reply, the HUD is checked for required fields. An incomplete one can be completed by regeneration, or you can just get a warning. There's also a check for contradictions with daily life. |
 | 🧩 **Fill in what was skipped** | If the previous HUD missed something required, a short request to include it now rides along with the regular request. It's not a separate generation. |
 | 🎯 **Boosts** | If the model in this chat regularly leaves thoughts, the diary or the horoscope empty, a short reminder is added to the instruction. Counted separately for each model. |
-| ❓ **Assistant** | A window for questions to an assistant: why a character behaves like this, what they hide, where a HUD record came from. It suggests HUD fixes (before → after), and any of them can be undone. On request it fills in what the model missed. Asked why a reply turned out like this, it shows the real line of the request to the model. To look at older replies or the whole request it asks for permission. It answers from the HUD, recent messages, author's notes, the card, the persona and lorebooks — whatever you choose. It explains how the HUD works, using the guide and the list of all settings, finds the one you need and offers to change it. Every chat has its own sessions; any message can be copied, asked again, deleted or branched off, and your own can be edited. Nothing is written to the chat. |
+| ❓ **Assistant** | A window for questions to an assistant: why a character behaves like this, what they hide, where a HUD record came from. It suggests HUD fixes (before → after), and any of them can be undone. On request it fills in what the model missed. Asked why a reply turned out like this, it shows the real line of the request to the model. To look at older replies or the whole request it asks for permission. It answers from the HUD, recent messages, author's notes, the card, the persona and lorebooks — whatever you choose. It explains how the HUD works, using the guide and the list of all settings, finds the one you need and offers to change it. Every chat has its own sessions; any message can be copied, asked again, deleted or branched off, and your own can be edited. An answer has variants (‹ 1/2 ›), a broken-off one can be continued, and it can appear as it is typed. It writes to lorebooks: new entries, edits, whole lorebooks — with a card and an undo. It looks at pictures and files and remembers important things between chats. Nothing is written to the chat. |
 | 🎵 **Scene music** | A "now playing" strip above the tabs: a soundtrack for the moment and the music the characters hear. Picked by a separate small request from the HUD scene, again only when the scene changes or on a button; "Soundtrack" and "In the scene" can also be picked separately. Tracks are checked by search in turn — iTunes, NetEase, QQ Music, until the first hit; made-up ones are marked. The ▶ button plays a track right in the Tavern: a 30-second iTunes clip or, optionally, the full track — from YouTube via Invidious mirrors, via an unofficial NetEase service, or via MoodTube; the next one starts by itself. Volume, track count and a wish for the playlist ("music for running") are right in the open playlist. There are also links to Yandex Music, Spotify, YouTube and SoundCloud, and the MoodTube queue. A track's ♡ "like" and ⊘ "don't suggest" are your taste: the model leans toward what you liked and never suggests what you banned. Song language; a meme soundtrack (one-off button, in a funny scene, or always). Radio in the scene: the model names the station genre and a live broadcast plays — Radio Record (117 genre stations, for Russia and Russian genres) or world stations from the radio-browser catalog. A floating "now playing" icon while the music's card is out of view. Scene background in full: a queue of full free tracks matching the scene's mood with no model request — Fonau (a Russian library, search in Russian), Audius, Incompetech (catalog built in), in the Middle Ages Wikimedia Commons; it follows a song's clip right away. The playlist is stored in the turn and in the chronicle; the archive has a "Soundtrack" tab with chapters by day. The character's phone has a "Music" app: what they listen to now, named playlists (a separate request from the card, lorebooks and latest messages; "More" adds without repeats) and their own "Liked" — it goes only into their requests. Off by default. |
 | 📚 **Save to Lorebook** | A secret or fact from the HUD becomes a lorebook entry with one button — you can let the model write it from the scene context. |
 | 🗄 **HUD archive** | A summary of the whole chat history: secrets, Chekhov's guns, relationships, timeline, past pregnancies, statistics and a dashboard — how everything changed and how many days passed. With JSON export. |
@@ -611,7 +611,27 @@ Settings are grouped — expand the one you need. Below is the essential part of
 
 **🖼️ Character avatars** (🎨 Look and language) — your own image for a name (or several spellings of one name), pinned player and character avatars.
 
-**❓ Assistant** (🤝 Helpers) — a window over the chat: move it by the header, stretch it by any edge or corner, make the background of the window and the floating button see-through (⚙ inside the window → "Window"); it opens from the ❓ button on the card, a floating button, or "Ask about this" in the ✎ window. Settings: whether it may read older replies and edit the HUD, what it sees (how many messages, hidden (/hide) messages, swipes of the last one, the HUD, the request to the model, author's notes, the card, the persona, lorebooks), profile, reply limit. "Assistant prompt" is an editor with undo: your own text instead of the built-in one, one for all chats and sessions.
+**❓ Assistant** (🤝 Helpers) — a window over the chat: move it by the header, stretch it by any edge or corner, make the background of the window and the floating button see-through (⚙ inside the window → "View"); it opens from the ❓ button on the card, a floating button, or "Ask about this" in the ✎ window. Settings: whether it may read older replies, edit the HUD, change lorebooks and write to its own memory, what it sees (how many messages, hidden (/hide) messages, swipes of the last one, the HUD, the request to the model, author's notes, the card, the persona, lorebooks), profile, reply limit. "Assistant prompt" is an editor with undo: your own text instead of the built-in one, one for all chats and sessions.
+
+**❓ Settings inside the Assistant's window** (⚙ in the window) — seven coloured tabs: "Sees", "Lorebooks", "Memory", "Model", "Rights", "Buttons", "View".
+
+**❓ Assistant: large text and "Easy reading"** (⚙ in the window → "View") — three text sizes and a mode for those who find solid text hard to read (dyslexia): a plain font, more air between letters and lines, no italics, the paragraph under the mouse or finger is highlighted.
+
+**❓ Assistant modes** — tap the name in the window's header: "Chat", "HUD edits", "Writing style" (formerly "Editor"), "Story", "NPC" and "Builder". A mode is what the assistant looks at first; you can ask anything and edit the HUD in any of them. In the "Builder" tick several skills at once: besides the ready modes there are "Lorebooks", "Detective" (loose ends and mismatches), "My lines" and "HUD settings". Give a name right away or later with the pencil by the session; skills are changed there too. Without a name the session is called after its mode.
+
+**❓ The Assistant and lorebooks** — just ask: "invent an NPC and write it to a lorebook", "write this secret down", "fix the entry about the tavern", "start a new lorebook", "delete the entry". It shows a card with what was and what will be; the text and keys can be edited before writing. A whole lorebook is deleted only after a second tap. Undo is in "Changes" (the clock in the window's header). Ask every time, write right away or never: ⚙ → "Rights".
+
+**❓ The Assistant's memory** — say "remember that…", or it offers by itself. The memory lives in the assistant's settings, one for all chats: neither the story model nor the lorebooks see it. Look, edit, forget: ⚙ → "Memory".
+
+**❓ Assistant: pictures and files** — the paperclip by the input, Ctrl+V or drag and drop into the window. Only a model that can see pictures will see them. Files: text, PDF and other documents.
+
+**❓ Assistant: answer variants** — the round arrow under an answer asks for another variant, ‹ › flip through them. "Continue" finishes a broken-off answer. "Streaming" (⚙ → "Model") shows the answer as it is typed; you can stop it midway. "Wait for a reply, minutes" (same place) is for slow models: 0 — as long as the HUD waits, or your own number up to 30 minutes.
+
+**❓ Assistant: nothing gets lost** — your question is saved at once, and an unfinished one waits in the box. You can go to another chat while it thinks: you get a notice, and the answer waits in its own chat. If the page was reloaded before it answered, there is “Ask again” under the question.
+
+**❓ Assistant: quick questions** — your own buttons above the input: the plus at the end of the row or ⚙ → "Buttons".
+
+**❓ Assistant sessions** — tap the name in the window's header: every session shows its last message; search this chat's conversations, delete one session or all of them. A deleted one is erased from the chat file for good, with its pictures and files.
 
 **🎵 Scene music** (🤝 Helpers) — on/off and auto-refresh when the scene changes, profile, strip style, medieval music, the built-in player and sound source, checking tracks by search, how long to wait for a playlist, reply limit, your own prompt and context for picking.
 
@@ -676,7 +696,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.61-species.1**:
+Test branch `species` — **23.90.62-species.1**:
 
 - 🧬 "Wellbeing" in the species form: own signs for each cycle phase and each carrying stage (start, middle, end); the HUD hints them to the model only while that phase or stage is on. ✨ "Come up with the wellbeing": the model writes the signs from the form and your wishes, and you can correct and accept the draft. Phases with clear names and no signs of their own get human cycle hints, and there are none at rest.
 
@@ -690,7 +710,9 @@ Test branch `species` — **23.90.61-species.1**:
 
 - 🧬 Species biology: a species questionnaire with its own cycle, conception and ways of carrying (live birth, egg laying, incubation); the HUD keeps the calendar itself and draws it in the card instead of the human cycle and pregnancy. Every field of the questionnaire has a "?" with an explanation. How to install — see "Test branch: species biology".
 
-The main version is **23.90.61**:
+The main version is **23.90.62**:
+
+- ❓ The assistant no longer cuts or loses anything, writes to lorebooks (with undo), understands pictures and files and remembers important things between chats. Modes and the "Builder", answer variants, "Continue", streaming, "Easy reading". 📱 A reply on the phone can be stopped ("Stop", "Reply later"), and the player's private Phone-ST texts no longer reach the character's phone. 🛡 Reputation: recent first. 🩻 More accurate X-ray.
 
 - ✏️ You can edit your own message to the assistant: the pencil under it, then a new answer or just save.
 
