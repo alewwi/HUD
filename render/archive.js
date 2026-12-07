@@ -6,20 +6,20 @@
 // Отчёт приходит готовым объектом, поэтому окно одинаково рисует и свежий
 // расчёт, и поднятый из кэша.
 
-import { escapeHtml, guardTouchSwipe, имяБезПриставки } from '../utils.js?v=23.90.61';
-import { английский } from '../i18n.js?v=23.90.61';
-import { settings } from '../settings.js?v=23.90.61';
-import { задатьЕдиницы, htmlВФормате } from '../units.js?v=23.90.61';
-import { вкладкаКалендаря, вкладкаАтласа, вкладкаКартыОтношений } from './archive-maps.js?v=23.90.61';
-import { кривыеДоверияHTML } from './archive-trust.js?v=23.90.61';
-import { выбраннаяЛетопись, выбранныйЧат, свойФайлЛетописи, списокЛетописей, совпаденийСЧатом, выбратьЛетопись, чатыПерсонажа, чатыПерсонажаСразу, летописьИзЧата } from '../chronicle-store.js?v=23.90.61';
-import { analyzeChat, getChatMessages, readCache, writeCache, parseSceneDate } from '../history-analyzer.js?v=23.90.61';
-import { ссылкиТрека } from './music.js?v=23.90.61';
-import { историяБеременностей, ВИДЫ_ПОТЕРИ, дм, журналБеременностей, осложненияБеременности, открытыеЗачатия, датаИзТекста } from './conception.js?v=23.90.61';
-import { сдвигиЧата, чистаяПричина } from '../turn-notes.js?v=23.90.61';
-import { ико } from './view-icons.js?v=23.90.61';
-import { namesLikelySame } from '../names.js?v=23.90.61';
-import { старина, стариннаяЗабота } from '../era.js?v=23.90.61';
+import { escapeHtml, guardTouchSwipe, имяБезПриставки } from '../utils.js?v=23.90.62';
+import { английский } from '../i18n.js?v=23.90.62';
+import { settings } from '../settings.js?v=23.90.62';
+import { задатьЕдиницы, htmlВФормате } from '../units.js?v=23.90.62';
+import { вкладкаКалендаря, вкладкаАтласа, вкладкаКартыОтношений } from './archive-maps.js?v=23.90.62';
+import { кривыеДоверияHTML } from './archive-trust.js?v=23.90.62';
+import { выбраннаяЛетопись, выбранныйЧат, свойФайлЛетописи, списокЛетописей, совпаденийСЧатом, выбратьЛетопись, чатыПерсонажа, чатыПерсонажаСразу, летописьИзЧата } from '../chronicle-store.js?v=23.90.62';
+import { analyzeChat, getChatMessages, readCache, writeCache, parseSceneDate } from '../history-analyzer.js?v=23.90.62';
+import { ссылкиТрека } from './music.js?v=23.90.62';
+import { историяБеременностей, ВИДЫ_ПОТЕРИ, дм, журналБеременностей, осложненияБеременности, открытыеЗачатия, датаИзТекста } from './conception.js?v=23.90.62';
+import { сдвигиЧата, чистаяПричина } from '../turn-notes.js?v=23.90.62';
+import { ико } from './view-icons.js?v=23.90.62';
+import { namesLikelySame } from '../names.js?v=23.90.62';
+import { старина, стариннаяЗабота } from '../era.js?v=23.90.62';
 
 let окноОткрыто = false;
 // Дата и время ходов открытого отчёта (history-analyzer.js → moments).
@@ -326,7 +326,7 @@ export function вкладкаРепутации(отчёт, поиск) {
     const сдвиги = л.changes.slice().reverse();
     const лишние = сдвиги.slice(СТРОК_ОТНОШЕНИЙ);
     const итог = (л.now ?? л.start) - л.start;
-    return { куда: итог > 0 ? 'up' : итог < 0 ? 'down' : '', ключ: л.lastSeen ?? л.firstSeen, с: л.firstSeen, html: `<div class="hud-arc-card"><div class="hud-arc-card-head"><i class="hud-arc-medal">${значок('shield')}</i><b>${escapeHtml(л.name)}</b>${л.target ? `<span class="hud-arc-tag">→&nbsp;${escapeHtml(имяБезПриставки(л.target))}</span>` : ''}</div>`
+    return { куда: итог > 0 ? 'up' : итог < 0 ? 'down' : '', ключ: л.touched ?? л.changes.at(-1)?.at ?? л.firstSeen, с: л.firstSeen, html: `<div class="hud-arc-card"><div class="hud-arc-card-head"><i class="hud-arc-medal">${значок('shield')}</i><b>${escapeHtml(л.name)}</b>${л.target ? `<span class="hud-arc-tag">→&nbsp;${escapeHtml(имяБезПриставки(л.target))}</span>` : ''}</div>`
       + график
       + `<div class="hud-arc-row"><label>сейчас</label><div class="hud-arc-path"><b>${сЗнаком(л.now ?? л.start)}</b>${л.attitude ? ' · ' + escapeHtml(л.attitude) : ''}</div></div>`
       + (л.changes.length ? `<div class="hud-arc-row"><label>путь</label><div class="hud-arc-path">${путь}</div></div>` : '')

@@ -50,11 +50,14 @@
 
 /* --- «печатает…», черновик владельца, цитата --------------------------------- */
 .hud-uc-status {
-  flex: 0 0 auto; display: flex; align-items: center; gap: 7px;
-  padding: 4px 14px 2px; font-size: .74em; color: rgba(226,232,240,.7);
+  flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px;
+  padding: 4px 14px 5px; font-size: .74em; color: rgba(226,232,240,.7);
 }
 .hud-uc-status[hidden] { display: none; }
 .hud-uc-status .hud-ask-typing i { width: 5px; height: 5px; }
+/* Не хватило ширины — кнопка уходит на вторую строку; имя режется, только если не влезло и само. */
+.hud-uc-status-text { flex: 0 1 auto; min-width: 0; max-width: calc(100% - 34px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-uc-status > button { flex: 0 0 auto; min-height: 26px; white-space: nowrap; }
 .hud-uc-retry {
   margin-left: auto; padding: 2px 10px; border-radius: 10px; cursor: pointer;
   border: 1px solid color-mix(in srgb, var(--hud-accent, #8c5ad2) 60%, transparent);
@@ -540,6 +543,61 @@
 .hud-uc-regen-undo { margin-left: 6px; }
 .hud-uc-status .hud-uc-retry + .hud-uc-regen-undo { margin-left: 6px; }
 .hud-uc-status > span + .hud-uc-regen-undo { margin-left: auto; }
+
+/* --- «Стоп» и «Ответ потом» (user-chat-ui.js) ----------------------------------- */
+.hud-uc-stop { display: inline-flex; align-items: center; gap: 5px; padding-inline: 5px 10px; border-radius: 13px; }
+.hud-uc-stop svg { width: 17px; height: 17px; flex: 0 0 auto; fill: currentColor; }
+/* Кольцо бежит вокруг квадрата, пока мышь над кнопкой; ушла — замирает, где была. */
+.hud-uc-stop-ring {
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 42 18; opacity: .75;
+  transform-origin: 12px 12px; animation: hud-uc-stop-run 1.4s linear infinite; animation-play-state: paused;
+}
+@keyframes hud-uc-stop-run { to { transform: rotate(360deg); } }
+/* Старый ход: ответ уже не попросить — строки нет. */
+#chat .mes:not(.last_mes) .hud-uc-status.is-later:not(.is-live) { display: none; }
+.hud-uc-later-ico { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: var(--hud-accent, #8c5ad2); stroke-width: 1.8; stroke-linecap: round; }
+.hud-uc-later-hand { transform-origin: 12px 12px; animation: hud-uc-stop-run 2.4s linear infinite; animation-play-state: paused; }
+.hud-uc-later {
+  flex: 0 0 auto; height: auto; display: flex; align-items: center; gap: 9px; width: 100%; min-width: 0; min-height: 40px; box-sizing: border-box; text-align: start;
+  margin-top: 3px; padding: 7px 9px; border-radius: 11px; cursor: pointer; font: inherit; color: #e2e8f0;
+  border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.04);
+  transition-property: background-color, border-color; transition-duration: 150ms; transition-timing-function: ease-out;
+}
+.hud-uc-later .hud-uc-later-ico { width: 19px; height: 19px; }
+.hud-uc-later-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.hud-uc-later-text b { font-weight: 600; line-height: 1.25; }
+.hud-uc-later .hud-uc-later-text small { font-size: .85em; line-height: 1.3; opacity: 1; color: rgba(226,232,240,.72); }
+.hud-uc-later-sw {
+  position: relative; flex: 0 0 auto; width: 32px; height: 18px; border-radius: 9px; background: rgba(255,255,255,.2);
+  transition: background-color 150ms ease-out;
+}
+.hud-uc-later-sw::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff;
+  transition: transform 150ms ease-out;
+}
+.hud-uc-later[aria-checked="true"] { border-color: color-mix(in srgb, var(--hud-accent, #8c5ad2) 60%, transparent); background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 16%, transparent); }
+.hud-uc-later[aria-checked="true"] .hud-uc-later-sw { background: var(--hud-accent, #8c5ad2); }
+.hud-uc-later[aria-checked="true"] .hud-uc-later-sw::after { transform: translateX(14px); }
+.hud-uc-later:focus-visible, .hud-uc-status > button:focus-visible { outline: 2px solid var(--hud-accent, #8c5ad2); outline-offset: 2px; }
+.hud-uc-status > button:active { scale: .96; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-uc-stop:hover .hud-uc-stop-ring,
+  .hud-uc-status.is-later:hover .hud-uc-later-hand,
+  .hud-uc-later:hover .hud-uc-later-hand { animation-play-state: running !important; }
+  .hud-uc-status > button:hover { background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 34%, transparent); }
+  .hud-uc-later:hover { background: rgba(255,255,255,.08); }
+}
+@media (max-width: 480px) {
+  .hud-uc-status { padding-inline: 9px; }
+  .hud-uc-later { gap: 6px; padding-inline: 8px; }
+  .hud-uc-later .hud-uc-later-text small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hud-uc-stop-ring, .hud-uc-later-hand { animation: none; } }
+/* Светлый телефон: строка над полем, её кнопки и «+» — тёмными. */
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-emulator :is(.hud-uc-status, .hud-uc-attach):where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-phone-emulator :is(.hud-uc-status, .hud-uc-attach) { color: #43343d; }
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-emulator .hud-uc-status .hud-uc-retry:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-phone-emulator .hud-uc-status .hud-uc-retry { color: #2f2229; }
 /* Пока печатается другой ответ: прежний спрятан (в HUD он цел), кнопки «Другой ответ» нет. */
 .hud-phone-chat-area > .hud-uc-regen-old,
 .hud-phone-subbody.hud-uc-regen-wait .hud-uc-regen-row { display: none !important; }

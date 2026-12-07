@@ -372,6 +372,12 @@ const A = await модуль('render/archive.js');
   проверить('архив: без сдвигов — одна строка «впервые», без изменений', стража && !стража.changes.length && стража.firstSeen === 2);
   const html = A.вкладкаРепутации(о, '');
   проверить('вкладка «Репутация»: путь +10 → +25 → +15 и сдвиги со знаком', html.includes('+10 → +25 → +15') && html.includes('сорвала заказ') && />−10</.test(html) && />\+15</.test(html) && html.includes('−5'), html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 300));
+  проверить('вкладка «Репутация»: сверху — кто менялся последним', html.indexOf('стекольщ') < html.indexOf('Речная') && гильдия.touched === 6 && стража.touched === 2, гильдия.touched + '/' + стража.touched);
+  {
+    const старый = { ...о, reputation: о.reputation.map(({ touched, ...л }) => л).reverse() };
+    const h2 = A.вкладкаРепутации(старый, '');
+    проверить('и у отчёта, посчитанного раньше', h2.indexOf('стекольщ') < h2.indexOf('Речная'));
+  }
   const сРостом = { ...о, reputation: [...о.reputation, { name: 'Мельники', target: '{{user}}', firstSeen: 4, lastSeen: 6, start: 20, now: 0, changes: [{ from: 20, to: 0, why: 'сорванный заказ', at: 6 }] }] };
   const сФильтром = A.вкладкаРепутации(сРостом, '');
   проверить('вкладка «Репутация»: фильтр «Выросли» и «Упали» по итогу отрезка', /data-arc-filter="reputation:up"/.test(сФильтром) && /data-arc-filter="reputation:down"/.test(сФильтром), сФильтром.slice(0, 300));

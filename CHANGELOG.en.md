@@ -4,6 +4,36 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.62 — 2026-12-07
+
+### New
+- 📚 **The assistant writes to lorebooks.** Ask it to add a character, a place or a secret and it shows a card with the new entry: you can fix the text and the keys before saving. It can edit entries ("before → after") and delete them, create a new lorebook (it joins the chat right away) and delete a whole one, but only after a second press. Everything can be undone in "Changes", and undo does not touch what you edited yourself afterwards. If the assistant cannot see a lorebook it needs, it asks you to show it and says how many tokens that takes. Permissions: ⚙ → "Rights".
+- 🧩 **Assistant modes.** Coloured tiles when you create a session: "Chat", "HUD edits", "Writing style", "Story", "NPC" and "Builder", which puts several skills into one session and lets you add your own words. You can name a session yourself. An empty conversation shows what the mode can do and where to start.
+- 🔀 **Answer variants ‹ 1/2 ›.** Ask again and the previous answer stays, along with its cards. You can delete one variant or all of them.
+- ➡️ **"Continue"** finishes an answer that broke off halfway.
+- ⌨️ **Streaming:** the assistant's answer is typed out before your eyes, and "Stop" keeps what is already written. Off by default: ⚙ → "The model". "Wait for a reply, minutes" for slow models is there too, up to 30.
+- 📎 **Pictures and files for the assistant:** with the paperclip, Ctrl+V or by dragging. It understands text, PDF and documents.
+- 🎗 **Assistant memory between chats.** It offers to remember what will be useful later, or remembers when asked: for all chats or for one character only. It is kept by the assistant, and the story model does not see it.
+- 🔎 **Small things in the assistant window:** search through conversations, your own quick question buttons, deleting one session or all of them, coloured settings tabs. ⚙ → "View" has three text sizes and "Easy reading" for those who find solid text hard to read.
+- ⏹ **You can stop a reply on the phone.** While it says "Waiting for a reply" or "typing…" there is a "Stop" next to it: the request is cancelled, your message stays unread, and nobody answers until you press "Get a reply". To choose this in advance: "+" → "Reply later". The model knows the messages have not been seen yet.
+
+### Improved
+- ❓ **The assistant no longer cuts anything.** The HUD, messages, the card (in a group, everyone's cards), the persona, author's notes, the chosen lorebooks and the past conversation are sent whole. You can give it the whole chat, both messages and replies with the HUD. To save tokens, turn on "From lorebooks: only matching entries".
+- ❓ **Questions and answers do not get lost.** A question is saved right away: an error or a page reload does not erase it, and "Ask again" appears under it. You can go to another chat while the assistant is thinking: the answer arrives in its own chat. Unfinished text stays too.
+- 🛡 **"Factions and reputation": recent first.** The groups whose attitude changed last (a shift, a new reason, your ✎ edit) are on top, older ones below. The list used to go by the size of the number. Same in the archive.
+- 🩻 **More accurate X-ray.** The mouth is no longer drawn as the vagina, one penis has one place, and oral sex that is already over is not drawn. The character's X-ray also reads the player's "NSFW (User)": wetness, a hand at the base, tightness. Depth comes from the text: "halfway", "a third", "two thirds".
+
+### Fixed
+- 📱 The player's private texts from the Phone-ST extension no longer show up on the character's phone. They share only their chat with each other; the character does not know the rest until told or shown.
+- 📱 "��" was shown instead of an emoji at the start of a contact's name.
+- 📱 The character's private chat with the player showed up as a second chat on the player's phone when the model signs the character together with the card's title.
+- 📱 With two phones, the player's floating phone fell back to the lock screen after a message or a reply.
+- 📱 Buttons above the phone's input ("Retry") sometimes missed a press, and on a light phone theme they and "+" were almost invisible.
+- 🌐 After a message was edited, the HUD could take another extension's copy of the reply for a translation and send the card's text to the translator (usually Google): the card turned English. Now only what was really translated gets translated, and with Chat Translation off the cards go nowhere.
+- 🩻 "Without a pause" and "without stopping" no longer mean "frozen", "holds roughly" is not rough thrusting, "in the tight canal" is not anal.
+- 🛡 With more than 24 groups in reputation, the one whose attitude had just changed could drop off the list.
+- ❓ "Allow" in the assistant's permissions skipped some cards when an answer had several kinds of them.
+
 ## 23.90.61 — 2026-12-07
 
 ### New

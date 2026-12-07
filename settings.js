@@ -482,9 +482,10 @@ export const defaultSettings = {
   // Помнить запросы к модели, пока открыта вкладка: «почему так написано» — строкой из запроса.
   assistantRequest: true,
   assistantLorebooks: [],
-  assistantLoreAll: false,
+  assistantLoreKeys: false, // лорбуки — только подходящими записями, а не целиком
   assistantProfileId: '',
   assistantMaxTokens: 1500,
+  assistantWait: 0,          // сколько минут ждать ответа: 0 — как у HUD (hudRegenTimeout), не больше 30
   assistantSystemPrompt: '', // свой промпт на все чаты; пусто — встроенный
   assistantPromptLog: null,  // прежние промпты: { назад: [], вперёд: [] }
   assistantSeeHidden: false, // видит и сообщения, скрытые /hide
@@ -494,9 +495,16 @@ export const defaultSettings = {
   assistantReadOld: 'ask',
   assistantEditHud: 'ask',
   assistantSettings: 'ask',
+  assistantLore: 'ask',        // создавать, править и удалять записи лорбуков и сами лорбуки
+  assistantMemoryWrite: 'ask', // записывать в свою память
+  assistantMemoryOn: true,
+  assistantMemory: [],         // что ассистент помнит между чатами: { id, текст, где: '' — везде, иначе ключ персонажа, имя, когда }
+  assistantStream: false,      // ответ печатается на глазах
+  assistantEasyRead: 'auto',   // лёгкое чтение: 'on' | 'off' | 'auto' — как на экране настроек
+  assistantTextSize: 'm',      // текст в окне: 'm' | 'l' | 'xl'
+  assistantQuick: [],          // свои быстрые вопросы: { id, имя, текст, сразу }
   // Сколько последних HUD видит ассистент: 'main' — как основная модель, число — своё.
   assistantHuds: 'main',
-  assistantMsgFull: false,  // длинные сообщения целиком, а не первые 1500 знаков
   assistantHistory: 10,     // сколько прошлых вопросов сессии он помнит
   // Кнопка: 'both' — ❓ на карточке и плавающая, 'only' — только плавающая, 'off' — только ❓.
   assistantFloat: 'both',

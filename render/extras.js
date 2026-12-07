@@ -4,15 +4,15 @@
 // поворот сюжета, спутник карточкой и тамагочи. Всё здесь — чистые функции
 // «данные → разметка»; оформление живёт в css/extras.css.
 
-import { escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.90.61';
-import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.90.61';
-import { settings } from '../settings.js?v=23.90.61';
-import { аватаркаПоИмени } from './views.js?v=23.90.61';
-import { магияВМире } from '../era.js?v=23.90.61';
-import { кодЯзыка } from '../i18n.js?v=23.90.61';
-import { реальныйПортрет } from './pet-real.js?v=23.90.61';
-import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.90.61';
-import { правкиСвайпа, текстЗаписи } from '../player-edits.js?v=23.90.61';
+import { escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.90.62';
+import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.90.62';
+import { settings } from '../settings.js?v=23.90.62';
+import { аватаркаПоИмени } from './views.js?v=23.90.62';
+import { магияВМире } from '../era.js?v=23.90.62';
+import { кодЯзыка } from '../i18n.js?v=23.90.62';
+import { реальныйПортрет } from './pet-real.js?v=23.90.62';
+import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.90.62';
+import { правкиСвайпа, текстЗаписи } from '../player-edits.js?v=23.90.62';
 
 // Умения спутника — не больше четырёх: модель копит их ходами, и в карточке
 // выстраивалась стена пилюль. Короткие (до шести слов) — вперёд, в порядке
