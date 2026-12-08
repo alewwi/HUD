@@ -4,14 +4,14 @@
 // лорбуки, память, модель, права, быстрые вопросы, вид). Те же настройки есть на экране
 // настроек HUD — поля там обновляются следом. «Сессии» — в assistant-sessions.js.
 
-import { settings } from '../settings.js?v=23.90.64';
-import { т } from '../i18n.js?v=23.90.64';
-import { коротко } from '../token-budget.js?v=23.90.64';
-import { РАЗГОВОР_НЕ_БОЛЬШЕ, новыйId } from '../assistant-log.js?v=23.90.64';
-import * as Память from '../assistant-memory.js?v=23.90.64';
-import { режимТонкостей } from '../assistant-lore-fine.js?v=23.90.64';
-import { эл, чужой, кнопка, значком, наверняка, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, право, ПРАВА, ЗНАЧКИ } from './assistant-parts.js?v=23.90.64';
-import { редакторПромпта } from './assistant-prompt-edit.js?v=23.90.64';
+import { settings } from '../settings.js?v=23.90.65';
+import { т } from '../i18n.js?v=23.90.65';
+import { коротко } from '../token-budget.js?v=23.90.65';
+import { РАЗГОВОР_НЕ_БОЛЬШЕ, новыйId } from '../assistant-log.js?v=23.90.65';
+import * as Память from '../assistant-memory.js?v=23.90.65';
+import { режимТонкостей } from '../assistant-lore-fine.js?v=23.90.65';
+import { эл, чужой, кнопка, значком, наверняка, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, право, ПРАВА, ЗНАЧКИ } from './assistant-parts.js?v=23.90.65';
+import { редакторПромпта } from './assistant-prompt-edit.js?v=23.90.65';
 
 // Хоть весь чат: сколько давать ассистенту, решает игрок.
 const СКОЛЬКО_УГОДНО = 99999;

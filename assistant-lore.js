@@ -9,12 +9,12 @@
 // Пишем через модуль World Info самой Таверны: у неё свой кэш книг, и запись мимо него
 // пропала бы при её следующем сохранении. Что записалось, перечитываем с сервера.
 
-import { settings } from './settings.js?v=23.90.64';
-import { т } from './i18n.js?v=23.90.64';
-import { getWorldInfoModule } from './lore-dialog.js?v=23.90.64';
-import { buildLoreEntry } from './lore.js?v=23.90.64';
-import { записатьВЖурнал, строкой, новыйId } from './assistant-log.js?v=23.90.64';
-import * as Тонко from './assistant-lore-fine.js?v=23.90.64';
+import { settings } from './settings.js?v=23.90.65';
+import { т } from './i18n.js?v=23.90.65';
+import { getWorldInfoModule } from './lore-dialog.js?v=23.90.65';
+import { buildLoreEntry } from './lore.js?v=23.90.65';
+import { записатьВЖурнал, строкой, новыйId } from './assistant-log.js?v=23.90.65';
+import * as Тонко from './assistant-lore-fine.js?v=23.90.65';
 
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const копия = (v) => JSON.parse(JSON.stringify(v));
@@ -28,6 +28,7 @@ export function подключить(связь) { с = связь; }
 
 const ДЕЙСТВИЯ = { add: 'добавить', new: 'добавить', create: 'добавить', edit: 'правка', change: 'правка', update: 'правка', delete: 'удалить', remove: 'удалить', new_book: 'книга', create_book: 'книга', delete_book: 'удалитьКнигу', remove_book: 'удалитьКнигу' };
 const СУЩНОСТИ = { quot: '"', apos: "'", lt: '<', gt: '>', amp: '&', '#39': "'", '#34': '"' };
+const МЕСТО = '\uE0F2';      // где стояло изменение: такого знака в ответах нет
 const раскодировать = (s) => String(s).replace(/&(quot|apos|lt|gt|amp|#39|#34);/g, (_, к) => СУЩНОСТИ[к]);
 
 /** «Мари, Marie, /мари(на)?/i» → ключи. Запятая внутри /…/ ключ не делит. */
@@ -47,7 +48,7 @@ export function разобратьЛор(ответ) {
     const a = {};
     for (const m of атрибуты.matchAll(/([a-z_]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|“([^”]*)”)/gi)) a[m[1].toLowerCase()] = раскодировать(m[2] ?? m[3] ?? m[4] ?? '').trim();
     // Конца нет — ответ оборвался на лимите: половину записи не предлагаем.
-    if (!целиком.endsWith('/>') && !/<\/lorebook_change\s*>$/i.test(целиком) && где + целиком.length >= s.length) { обрывок = целиком; return ''; }
+    if (!целиком.endsWith('/>') && !/<\/lorebook_change\s*>$/i.test(целиком) && где + целиком.length >= s.length) { обрывок = целиком; return МЕСТО; }
     const действие = ДЕЙСТВИЯ[String(a.action || '').toLowerCase().replace(/[\s-]+/g, '_')] || (a.uid ? 'правка' : 'добавить');
     const замены = [...тело.matchAll(/<replace>([\s\S]*?)<\/replace>/gi)].map(m => ({ old: внутри('old', m[1]) ?? '', new: (внутри('new', m[1]) ?? '').trim() })).filter(з => з.old.trim());
     просьбы.push({
@@ -56,9 +57,10 @@ export function разобратьЛор(ответ) {
       тонко: Тонко.режимТонкостей() === 'off' ? {} : Тонко.изАтрибутов(a, ключи),
       текст: замены.length ? '' : тело.replace(/^\s*\n|\s+$/g, ''), замены, почему: a.why || '',
     });
-    return '';
+    return МЕСТО;
   });
-  return { текст: без.replace(/```[a-z]*\s*```/gi, '').replace(/\n{3,}/g, '\n\n').trim(), просьбы, обрывок };
+  // Рамку кода убираем, только если в ней были одни изменения: две рамки подряд — это два кода.
+  return { текст: без.replace(/```[a-z]*\s*\uE0F2[\s\uE0F2]*(?:```|$)/gi, '').replace(/\uE0F2/g, '').replace(/\n{3,}/g, '\n\n').trim(), просьбы, обрывок };
 }
 
 /* --- Записи книги --------------------------------------------------------------------------- */

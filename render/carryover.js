@@ -14,33 +14,33 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.64';
-import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.90.64';
-import { normalizeJSONData } from '../schema.js?v=23.90.64';
-import { settings } from '../settings.js?v=23.90.64';
-import { статусРужья } from '../codes.js?v=23.90.64';
-import { extractHudBlock } from '../hud-block.js?v=23.90.64';
-import { развернутьHUD } from '../offload.js?v=23.90.64';
-import { namesLikelySame } from '../names.js?v=23.90.64';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.64';
-import { readParsed, writeParsed } from '../store.js?v=23.90.64';
-import { разобратьПричину, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.90.64';
-import { ключСлуха } from './rumor-times.js?v=23.90.64';
-import { применитьСтупени, ступениВкл, дополнитьШаги, сдвигОтПравки } from './trust-stages.js?v=23.90.64';
-import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.90.64';
-import { родствоИз } from './family-tree.js?v=23.90.64';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.64';
-import { сPhoneST } from '../phone-st-link.js?v=23.90.64';
-import { телефоныБезЧужого } from '../phone-foreign.js?v=23.90.64';
-import { полеВкл } from '../deep-fields.js?v=23.90.64';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.64';
-import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.64';
-import { подписьПеревода } from './msg-parts.js?v=23.90.64';
-import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.64';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.64';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.65';
+import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.90.65';
+import { normalizeJSONData } from '../schema.js?v=23.90.65';
+import { settings } from '../settings.js?v=23.90.65';
+import { статусРужья } from '../codes.js?v=23.90.65';
+import { extractHudBlock } from '../hud-block.js?v=23.90.65';
+import { развернутьHUD } from '../offload.js?v=23.90.65';
+import { namesLikelySame } from '../names.js?v=23.90.65';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.65';
+import { readParsed, writeParsed } from '../store.js?v=23.90.65';
+import { разобратьПричину, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.90.65';
+import { ключСлуха } from './rumor-times.js?v=23.90.65';
+import { применитьСтупени, ступениВкл, дополнитьШаги, сдвигОтПравки } from './trust-stages.js?v=23.90.65';
+import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.90.65';
+import { родствоИз } from './family-tree.js?v=23.90.65';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.65';
+import { сPhoneST } from '../phone-st-link.js?v=23.90.65';
+import { телефоныБезЧужого } from '../phone-foreign.js?v=23.90.65';
+import { полеВкл } from '../deep-fields.js?v=23.90.65';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.65';
+import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.65';
+import { подписьПеревода } from './msg-parts.js?v=23.90.65';
+import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.65';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.65';
 // Правка игрока в ✎ главнее склейки ходов (player-edits.js).
-import { правкиПрефикса } from '../player-edits.js?v=23.90.64';
-import { убранноеИзЗаживления } from '../turn-notes.js?v=23.90.64';
+import { правкиПрефикса } from '../player-edits.js?v=23.90.65';
+import { убранноеИзЗаживления } from '../turn-notes.js?v=23.90.65';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
@@ -785,7 +785,7 @@ export function новыеСверху(data) {
 }
 // Возраст: HUD показывает то, что написала модель; расхождение с датой рождения
 // спрашивает у игрока карточка персонажа (age-check.js).
-export { возрастКДате } from '../age-check.js?v=23.90.64';
+export { возрастКДате } from '../age-check.js?v=23.90.65';
 // Переводы из переписки — сразу в кошельке (render/wallet-transfers.js), на обоих
 // телефонах: после зеркала переписка у каждого своя. Перевод «подтверждён»,
 // если модель записала такую же операцию в каком-то ходе с этим переводом:

@@ -4,6 +4,19 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.65 — 2026-12-08
+
+### New
+- ❓ **Code in the Assistant's answers is readable now.** It used to sit in the text as bare symbols.
+  - A HUD field is a tag with a name, for example "Scene · Weather". Tap it to see the code itself on the back.
+  - A setting's name is highlighted. Tap it to open that setting.
+  - A bit of code is a coloured chip. Tap it to copy.
+  - Code of several lines is a separate sheet with colours and the buttons "Copy" and "Show all".
+  - References to a source are quieter than the text. Tap "message #12" and the chat scrolls to it.
+
+### Fixed
+- ❓ Opening the Assistant for the first time no longer freezes the page in a big chat.
+
 ## 23.90.64 — 2026-12-08
 
 ### New

@@ -688,7 +688,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.64**:
+The latest version is **23.90.65**:
+
+- ❓ Code in the Assistant's answers is readable now: field tags, chips, a setting opens with a tap. Opening the window for the first time no longer freezes the page.
 
 - 🎨 A theme file takes the HUD's whole look: colors, decorations, block views, tabs, the phone — everything except your own images. If each chat has its own look, it goes only to the chat where you installed it. ⟲ "Reset block views" resets just the views, the theme stays.
 

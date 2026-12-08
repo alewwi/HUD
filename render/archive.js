@@ -6,20 +6,20 @@
 // Отчёт приходит готовым объектом, поэтому окно одинаково рисует и свежий
 // расчёт, и поднятый из кэша.
 
-import { escapeHtml, guardTouchSwipe, имяБезПриставки } from '../utils.js?v=23.90.64';
-import { английский } from '../i18n.js?v=23.90.64';
-import { settings } from '../settings.js?v=23.90.64';
-import { задатьЕдиницы, htmlВФормате } from '../units.js?v=23.90.64';
-import { вкладкаКалендаря, вкладкаАтласа, вкладкаКартыОтношений } from './archive-maps.js?v=23.90.64';
-import { кривыеДоверияHTML } from './archive-trust.js?v=23.90.64';
-import { выбраннаяЛетопись, выбранныйЧат, свойФайлЛетописи, списокЛетописей, совпаденийСЧатом, выбратьЛетопись, чатыПерсонажа, чатыПерсонажаСразу, летописьИзЧата } from '../chronicle-store.js?v=23.90.64';
-import { analyzeChat, getChatMessages, readCache, writeCache, parseSceneDate } from '../history-analyzer.js?v=23.90.64';
-import { ссылкиТрека } from './music.js?v=23.90.64';
-import { историяБеременностей, ВИДЫ_ПОТЕРИ, дм, журналБеременностей, осложненияБеременности, открытыеЗачатия, датаИзТекста } from './conception.js?v=23.90.64';
-import { сдвигиЧата, чистаяПричина } from '../turn-notes.js?v=23.90.64';
-import { ико } from './view-icons.js?v=23.90.64';
-import { namesLikelySame } from '../names.js?v=23.90.64';
-import { старина, стариннаяЗабота } from '../era.js?v=23.90.64';
+import { escapeHtml, guardTouchSwipe, имяБезПриставки } from '../utils.js?v=23.90.65';
+import { английский } from '../i18n.js?v=23.90.65';
+import { settings } from '../settings.js?v=23.90.65';
+import { задатьЕдиницы, htmlВФормате } from '../units.js?v=23.90.65';
+import { вкладкаКалендаря, вкладкаАтласа, вкладкаКартыОтношений } from './archive-maps.js?v=23.90.65';
+import { кривыеДоверияHTML } from './archive-trust.js?v=23.90.65';
+import { выбраннаяЛетопись, выбранныйЧат, свойФайлЛетописи, списокЛетописей, совпаденийСЧатом, выбратьЛетопись, чатыПерсонажа, чатыПерсонажаСразу, летописьИзЧата } from '../chronicle-store.js?v=23.90.65';
+import { analyzeChat, getChatMessages, readCache, writeCache, parseSceneDate } from '../history-analyzer.js?v=23.90.65';
+import { ссылкиТрека } from './music.js?v=23.90.65';
+import { историяБеременностей, ВИДЫ_ПОТЕРИ, дм, журналБеременностей, осложненияБеременности, открытыеЗачатия, датаИзТекста } from './conception.js?v=23.90.65';
+import { сдвигиЧата, чистаяПричина } from '../turn-notes.js?v=23.90.65';
+import { ико } from './view-icons.js?v=23.90.65';
+import { namesLikelySame } from '../names.js?v=23.90.65';
+import { старина, стариннаяЗабота } from '../era.js?v=23.90.65';
 
 let окноОткрыто = false;
 // Дата и время ходов открытого отчёта (history-analyzer.js → moments).
