@@ -14,7 +14,7 @@
 // кто: 'user' / '@user' — игрок, 'char:Имя' или просто имя — человек из cs;
 // код: поле человека ('Prg', 'Bs'…) или путь раздела корня ('sc.Dt').
 
-import { namesLikelySame } from './names.js?v=23.90.65-omega.4';
+import { namesLikelySame } from './names.js?v=23.90.66-omega.1';
 
 const КЛЮЧ = 'tavernosHudEdits';
 export const ИГРОК = '@user';

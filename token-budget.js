@@ -11,10 +11,10 @@
 // (index.js → загрузитьПромпт), и статический импорт здесь тянул бы его при
 // старте. Сборщик приходит параметром.
 
-import { settings } from './settings.js?v=23.90.65-omega.4';
-import { омегаверсВкл, мужчиныНосят, безОмегаверса } from './omega-chat.js?v=23.90.65-omega.4';
-import { английский, англ } from './i18n.js?v=23.90.65-omega.4';
-import { extractHudBlock } from './hud-block.js?v=23.90.65-omega.4';
+import { settings } from './settings.js?v=23.90.66-omega.1';
+import { омегаверсВкл, мужчиныНосят, безОмегаверса } from './omega-chat.js?v=23.90.66-omega.1';
+import { английский, англ } from './i18n.js?v=23.90.66-omega.1';
+import { extractHudBlock } from './hud-block.js?v=23.90.66-omega.1';
 
 // Раздел = подпись + флаг, выключение которого убирает его из инструкции.
 // «Близость» и «Бой» — не флаги, а состояние сцены (hud-snapshot.js решает

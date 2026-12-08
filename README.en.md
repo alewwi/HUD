@@ -636,7 +636,7 @@ Settings are grouped — expand the one you need. Below is the essential part of
 
 **🎵 Scene music** (🤝 Helpers) — on/off and auto-refresh when the scene changes, profile, strip style, medieval music, the built-in player and sound source, checking tracks by search, how long to wait for a playlist, reply limit, your own prompt and context for picking.
 
-**🐢 If the Tavern lags** — lighter old cards, lazy tabs, speeding up two SillyTavern rules; for chats over 200 messages — Performance Mode and virtualization; a card limit. *🗜 Unload the chat* — full HUDs of old turns into separate SillyTavern files with turn summaries in their place; «↩ Restore all» puts them back.
+**🐢 If the Tavern lags** — 🧊 no-effects mode for weak computers, lighter old cards, lazy tabs, speeding up two SillyTavern rules; for chats over 200 messages — Performance Mode and virtualization; a card limit. *🗜 Unload the chat* — full HUDs of old turns into separate SillyTavern files with turn summaries in their place; «↩ Restore all» puts them back.
 
 **🗄 Archive cache** (🧳 Save and move) — "Clear cache": removes saved archive reports and reaction marks; settings, themes and avatars stay.
 
@@ -697,7 +697,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.65-omega.4**:
+Test branch `omegaverse` — **23.90.66-omega.1**:
 
 - 🎲 Conception dice for men without the omegaverse: the percentage, a test and all the modifiers omegas have. The "Men can get pregnant" checkbox now says when you need it.
 
@@ -713,7 +713,9 @@ Test branch `omegaverse` — **23.90.65-omega.4**:
 
 - 🐺 Omegaverse: secondary sex (alpha, beta, omega and your own kinds), scent, bond and nest in the card; heat and rut with their own calendar and the "Fuse" block; everything editable in ✎ mode. How to install — see "Test branch: omegaverse".
 
-The main version is **23.90.65**:
+The main version is **23.90.66**:
+
+- 🧊 "No-effects mode" for weak computers: no animations or glass, so the Tavern doesn't lag. It turns itself on when the browser draws without a graphics card or the device can't keep up.
 
 - ❓ Code in the Assistant's answers is readable now: field tags, chips, a setting opens with a tap. Opening the window for the first time no longer freezes the page.
 

@@ -17,12 +17,12 @@
 // — Омегаверс и виды: картинки блоков и выбор кнопками вместо списков.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.65-omega.4';
-import { омегаверсВкл } from './omega-chat.js?v=23.90.65-omega.4';
-import { escapeHtml } from './utils.js?v=23.90.65-omega.4';
-import { т, английский } from './i18n.js?v=23.90.65-omega.4';
-import { коротко } from './token-budget.js?v=23.90.65-omega.4';
-import { разобратьЦвет, яркость } from './contrast.js?v=23.90.65-omega.4';
+import { settings } from './settings.js?v=23.90.66-omega.1';
+import { омегаверсВкл } from './omega-chat.js?v=23.90.66-omega.1';
+import { escapeHtml } from './utils.js?v=23.90.66-omega.1';
+import { т, английский } from './i18n.js?v=23.90.66-omega.1';
+import { коротко } from './token-budget.js?v=23.90.66-omega.1';
+import { разобратьЦвет, яркость } from './contrast.js?v=23.90.66-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const тэ = (s) => э(т(s));
@@ -239,7 +239,7 @@ export const ПОВОДЫ = [
   { слова: ['пропал', 'не появ', 'исчез', 'обрез', 'пуст', 'нет hud', 'не приш', 'оборвал', 'неполн', 'missing', 'empty', 'cut off', 'no hud'], про: 'про проверку ответа',
     ids: ['hud-stream-rescue', 'hud-retry-double', 'hud-complete-check', 'hud-appear', 'hud-every', 'hud-max-tokens'] },
   { слова: ['тормоз', 'лаг', 'виснет', 'зависа', 'медлен', 'долго откры', 'подвиса', 'lag', 'freez', 'slow'], про: 'про скорость Таверны',
-    ids: ['hud-lazy-tabs', 'hud-lighten-old', 'hud-performance-mode', 'hud-card-limit', 'hud-cards-full', 'hud-lite-mode', 'hud-fix-st-css', 'hud-offload-run'] },
+    ids: ['hud-lazy-tabs', 'hud-lighten-old', 'hud-performance-mode', 'hud-card-limit', 'hud-cards-full', 'hud-lite-mode', 'hud-no-fx', 'hud-fix-st-css', 'hud-offload-run'] },
   { слова: ['длинн', 'слишком много', 'огромн', 'too long', 'too big'], про: 'про размер HUD',
     ids: ['hud-away-short', 'hud-cast-mode', 'hud-enable-world', 'hud-enable-phone'] },
 ];

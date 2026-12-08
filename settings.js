@@ -30,6 +30,10 @@ export const defaultSettings = {
   // теней-ореолов в карточках. auto — на сенсорных экранах (телефон,
   // планшет), on — всегда, off — никогда.
   liteMode: 'auto',
+  // Режим без эффектов (no-fx.js, css/no-fx.css) — для слабых компьютеров: ни
+  // анимаций, ни стекла. auto — сам, когда браузер рисует без видеокарты или не
+  // успевает за анимациями; on — включён, off — выключен.
+  noFx: 'auto',
   // Приложения телефона по отдельности. Выключенное не просится у модели и
   // не показывается на домашнем экране.
   phoneAppMessages: true,
@@ -913,8 +917,27 @@ function createDefaultSettings() {
   return JSON.parse(JSON.stringify(defaultSettings));
 }
 
+// Тянет ли машина эффекты (no-fx.js): '' — да, 'gpu' — браузер рисует без
+// видеокарты, 'slow' — не успевает. Прошлый вывод помним, чтобы при запуске
+// карточки сразу встали спокойными, а не замирали на глазах.
+export const КЛЮЧ_ЖЕЛЕЗА = 'hud_slow_machine';
+export const ЖЕЛЕЗО = { почему: (() => { try { const п = globalThis.localStorage?.getItem(КЛЮЧ_ЖЕЛЕЗА); return п === 'gpu' || п === 'slow' ? п : ''; } catch (_) { return ''; } })() };
+/** Включён ли режим без эффектов. */
+export function безЭффектов(s = settings) {
+  const р = s && s.noFx;
+  if (р === 'on') return true;
+  if (р === 'off') return false;
+  return !!ЖЕЛЕЗО.почему;
+}
+/** Не двигать: так просит система или включён режим без эффектов. */
+export function меньшеДвижения() {
+  if (безЭффектов()) return true;
+  try { return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; }
+}
+
 /** Включён ли лёгкий вид: «на телефоне» — по грубому указателю (палец). */
 export function лёгкийВид(s = settings) {
+  if (безЭффектов(s)) return true;
   const р = s && s.liteMode;
   if (р === 'on') return true;
   if (р === 'off') return false;

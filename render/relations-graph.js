@@ -7,16 +7,16 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.65-omega.4';
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.65-omega.4';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.65-omega.4';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.65-omega.4';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.65-omega.4';
-import { settings } from '../settings.js?v=23.90.65-omega.4';
-import { ответыПроДядей } from './family-asks.js?v=23.90.65-omega.4';
-import { законностьДляДрева } from './medieval-life.js?v=23.90.65-omega.4';
-import { нормаИмени } from '../archive-names.js?v=23.90.65-omega.4';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.90.65-omega.4';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.66-omega.1';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.66-omega.1';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.66-omega.1';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.66-omega.1';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.66-omega.1';
+import { settings } from '../settings.js?v=23.90.66-omega.1';
+import { ответыПроДядей } from './family-asks.js?v=23.90.66-omega.1';
+import { законностьДляДрева } from './medieval-life.js?v=23.90.66-omega.1';
+import { нормаИмени } from '../archive-names.js?v=23.90.66-omega.1';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.90.66-omega.1';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';

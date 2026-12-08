@@ -18,9 +18,9 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид } from './settings.js?v=23.90.65-omega.4';
-import { естьПодМагию } from './era.js?v=23.90.65-omega.4';
-import { омегаверсВкл } from './omega-chat.js?v=23.90.65-omega.4';
+import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.90.66-omega.1';
+import { естьПодМагию } from './era.js?v=23.90.66-omega.1';
+import { омегаверсВкл } from './omega-chat.js?v=23.90.66-omega.1';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -86,6 +86,8 @@ export const ЧАСТИ = [
   ['sidebar', (s) => !!s.hudSidebar && s.hudSidebar !== 'off'],
   // Плавающий телефон (phone-float.js) — только когда кнопка включена.
   ['phone-float', (s) => s.phoneFloat === 'both' || s.phoneFloat === 'only'],
+  // Режим без эффектов (settings.noFx): карточки стоят неподвижно.
+  ['no-fx', (s) => безЭффектов(s)],
   // Платформа: color-scheme, accent-color, вырез экрана, движение в ::before/::after.
   ['platform'],
 ];

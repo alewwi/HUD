@@ -9,9 +9,9 @@
 // свайпы и удаления сообщений его не снимают. Значение — в кодах HUD, как в
 // окне правки (✎). Снимается переключателем в том же окне или нажатием на 📌.
 
-import { namesLikelySame } from './names.js?v=23.90.65-omega.4';
-import { ИГРОК } from './cleared-fields.js?v=23.90.65-omega.4';
-import { омегаверсВкл } from './omega-chat.js?v=23.90.65-omega.4';
+import { namesLikelySame } from './names.js?v=23.90.66-omega.1';
+import { ИГРОК } from './cleared-fields.js?v=23.90.66-omega.1';
+import { омегаверсВкл } from './omega-chat.js?v=23.90.66-omega.1';
 
 const КЛЮЧ = 'tavernosHudPins';
 // Булавка — одна на окно правки и карточку: контур, закреплено — залита (CSS).
