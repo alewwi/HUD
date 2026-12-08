@@ -18,9 +18,9 @@
 // Ключи в vars — те же, что в settings.js. Незнакомые ключи не пишем: их
 // applyThemeColors() всё равно не читает.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.63-omega.1';
-import { последнийСтильHUD } from './css-loader.js?v=23.90.63-omega.1';
-import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.63-omega.1';
+import { settings, defaultSettings } from './settings.js?v=23.90.65-omega.1';
+import { последнийСтильHUD } from './css-loader.js?v=23.90.65-omega.1';
+import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.65-omega.1';
 
 const HUD_THEMES = [
   {
@@ -851,7 +851,10 @@ export const ЛИЧНЫЕ_КЛЮЧИ = ['bgOpacity', 'bgScale', 'bgOffsetY', 'ph
   'sceneTextColor', 'sceneDarkness', 'fontSizeClock', 'fontSizeMain', 'fontSizeHeaders', 'fontSizeDiary', 'phoneThemeAuto', 'glowSize', 'glowBreath', 'glowMobile', 'phoneGlow',
   'avatarFrameColor', 'avatarScale', 'avatarOffsetX', 'avatarOffsetY', 'cardRadius', 'cardBorderColor', 'phoneBubbleRadius'].filter(k => !THEME_KEYS.includes(k));
 export const КЛЮЧИ_ВИДА = [...THEME_KEYS, ...ЛИЧНЫЕ_КЛЮЧИ];
-
+// Кадр своих картинок — прозрачность и сдвиг картинки фона, масштаб и сдвиг
+// портрета: они подогнаны под картинку игрока, тема о них ничего не знает.
+// В файл темы (theme-file.js) не едут: портреты получателя уехали бы вбок.
+export const КАДР_СВОИХ_КАРТИНОК = ['bgOpacity', 'bgScale', 'bgOffsetY', 'avatarScale', 'avatarOffsetX', 'avatarOffsetY'];
 // Реестр вместе с сохранённой пользователем темой, если она есть. «Как в
 // Таверне» (tavern-theme.js) сюда не входит: её значения снимаются с
 // SillyTavern замером стилей, и делать его на каждый getTheme дорого — она
@@ -914,60 +917,6 @@ export function presetRowHTML(activeId) {
   return visibleThemes().map(btn).join('') +
     `<button type="button" class="hud-theme-preset reset${activeId ? '' : ' active'}" data-theme-preset=""` +
     ` title="Вернуть стандартные цвета TavernOS"><span>\u21BA</span><small>Сброс</small></button>`;
-}
-
-// Тема как файл: снимок текущих значений и разбор чужого файла. Формат
-// простой и читаемый — его можно править руками и переслать кому угодно.
-export function themeSnapshot(label) {
-  const vars = {};
-  for (const k of КЛЮЧИ_ВИДА) if (settings[k] !== undefined) vars[k] = settings[k];
-  return {
-    format: 'tavernos-theme', version: 1,
-    label: String(label || 'Своя тема'),
-    icon: (settings.customTheme && settings.customTheme.icon) || '\u2605',
-    vars,
-  };
-}
-
-// Разбор входящего файла. Чужому файлу не доверяем: берём только знакомые
-// ключи и только простые значения — строку или число. Иначе тема стала бы
-// способом протащить в настройки что угодно.
-// Значение поля из чужого файла темы — строго по типу поля. Файлы тем
-// пересылают друг другу, а значения потом встают в разметку «Кастомизации» и
-// в CSS: строка вида «"><img onerror=…>» в цвете исполнила бы скрипт.
-// Цвет — только #hex (или пусто, где пусто значит «цвет темы»), шрифт — без
-// скобок, точек с запятой и угловых скобок, перечисление — короткое слово.
-const ЦВЕТ = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
-const ШРИФТ = /^[\p{L}\p{N}\s'",.-]{1,80}$/u;
-const СЛОВО = /^[a-z0-9-]{1,24}$/i;
-function значениеИзФайла(ключ, v) {
-  const исх = defaultSettings[ключ];
-  // Скругление: пусто — как у темы, иначе число (ползунок пишет его строкой).
-  if (ключ === 'cardRadius') return v === '' ? '' : (typeof v === 'number' || /^[0-9]{1,2}$/.test(String(v))) && Number(v) >= 0 && Number(v) <= 40 ? Number(v) : undefined;
-  if (typeof исх === 'number') return typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= 10000 ? v : undefined;
-  if (typeof исх === 'boolean') return typeof v === 'boolean' ? v : undefined;
-  if (typeof v !== 'string') return undefined;
-  if (/^font|Font$/.test(ключ)) return ШРИФТ.test(v) ? v : undefined;
-  if (ЦВЕТ.test(String(исх)) || /Color$|Accent$|Bg$|BgStart$|BgEnd$|^msgOut(Start|End)$/.test(ключ)) return v === '' || ЦВЕТ.test(v) ? v : undefined;
-  return СЛОВО.test(v) ? v : undefined;
-}
-
-export function parseThemeFile(text) {
-  let данные;
-  try { данные = JSON.parse(String(text || '')); } catch (_) { return null; }
-  if (!данные || typeof данные !== 'object') return null;
-  const источник = данные.vars && typeof данные.vars === 'object' ? данные.vars : данные;
-  const vars = {};
-  for (const k of КЛЮЧИ_ВИДА) {
-    const v = значениеИзФайла(k, источник[k]);
-    if (v !== undefined) vars[k] = v;
-  }
-  if (!Object.keys(vars).length) return null;
-  return {
-    label: typeof данные.label === 'string' ? данные.label.slice(0, 40) : 'Тема из файла',
-    icon: (() => { const з = typeof данные.icon === 'string' ? данные.icon.replace(/[<>&"'`]/g, '').trim() : ''; return з ? з.slice(0, 4) : '★'; })(),
-    vars,
-  };
 }
 
 // Правила тем живут не в style.css, а в css/themes/<id>.css: грузится только

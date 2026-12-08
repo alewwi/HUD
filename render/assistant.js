@@ -20,34 +20,35 @@
 // (window.__tavernOSHudOwn): перехват запросов в index.js пропускает его как есть,
 // не путая с ответом модели, который в эту минуту может писаться в чат.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.63-omega.1';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.63-omega.1';
-import { settings } from '../settings.js?v=23.90.63-omega.1';
-import { заменитьHudБлоки } from '../hud-block.js?v=23.90.63-omega.1';
-import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.90.63-omega.1';
-import { промптСейчас } from './assistant-prompt-edit.js?v=23.90.63-omega.1';
-import { английский, т, тМодели } from '../i18n.js?v=23.90.63-omega.1';
-import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.63-omega.1';
-import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.90.63-omega.1';
-import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.90.63-omega.1';
-import { основы, совпало } from '../assistant-trace.js?v=23.90.63-omega.1';
-import * as Ядро from '../assistant-core.js?v=23.90.63-omega.1';
-import * as Запас from '../assistant-keep.js?v=23.90.63-omega.1';
-import * as Настройки from '../assistant-settings.js?v=23.90.63-omega.1';
-import * as Запрос from '../assistant-request.js?v=23.90.63-omega.1';
-import * as Лор from '../assistant-lore.js?v=23.90.63-omega.1';
-import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.90.63-omega.1';
-import * as Память from '../assistant-memory.js?v=23.90.63-omega.1';
-import * as Файлы from '../assistant-files.js?v=23.90.63-omega.1';
-import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.90.63-omega.1';
-import { участникиГруппы } from '../group-cards.js?v=23.90.63-omega.1';
-import { проПропуски } from '../assistant-fill.js?v=23.90.63-omega.1';
-import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.90.63-omega.1';
-import { меню, сколькоHUD } from './assistant-menu.js?v=23.90.63-omega.1';
-import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.90.63-omega.1';
-import * as Режимы from '../assistant-modes.js?v=23.90.63-omega.1';
-import { картаЛорбука, картаПамяти, отличиеЛора } from './assistant-cards.js?v=23.90.63-omega.1';
-import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.90.63-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.90.65-omega.1';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.65-omega.1';
+import { settings } from '../settings.js?v=23.90.65-omega.1';
+import { заменитьHudБлоки } from '../hud-block.js?v=23.90.65-omega.1';
+import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.90.65-omega.1';
+import { промптСейчас } from './assistant-prompt-edit.js?v=23.90.65-omega.1';
+import { английский, т, тМодели } from '../i18n.js?v=23.90.65-omega.1';
+import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.65-omega.1';
+import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.90.65-omega.1';
+import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.90.65-omega.1';
+import { основы, совпало } from '../assistant-trace.js?v=23.90.65-omega.1';
+import * as Ядро from '../assistant-core.js?v=23.90.65-omega.1';
+import * as Запас from '../assistant-keep.js?v=23.90.65-omega.1';
+import * as Настройки from '../assistant-settings.js?v=23.90.65-omega.1';
+import * as Запрос from '../assistant-request.js?v=23.90.65-omega.1';
+import * as Лор from '../assistant-lore.js?v=23.90.65-omega.1';
+import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.90.65-omega.1';
+import * as Память from '../assistant-memory.js?v=23.90.65-omega.1';
+import * as Файлы from '../assistant-files.js?v=23.90.65-omega.1';
+import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.90.65-omega.1';
+import { участникиГруппы } from '../group-cards.js?v=23.90.65-omega.1';
+import { проПропуски } from '../assistant-fill.js?v=23.90.65-omega.1';
+import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.90.65-omega.1';
+import { меню, сколькоHUD } from './assistant-menu.js?v=23.90.65-omega.1';
+import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.90.65-omega.1';
+import * as Режимы from '../assistant-modes.js?v=23.90.65-omega.1';
+import { картаЛорбука, картаПамяти, отличиеЛора } from './assistant-cards.js?v=23.90.65-omega.1';
+import * as Код from './assistant-code.js?v=23.90.65-omega.1';
+import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.90.65-omega.1';
 
 export { ПРОМПТ_АССИСТЕНТА };
 
@@ -214,13 +215,27 @@ function вопросыПоИменам(hud) {
   return out.slice(0, 5);
 }
 
-// Ответ с простой разметкой: абзацы, списки, жирный и курсив. Текст сначала
-// экранируется целиком — разметка ставится только поверх безопасной строки.
-const строчная = (s) => s.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>');
+// Ответ с простой разметкой: абзацы, списки, жирный, курсив и код (assistant-code.js).
+// Строка сначала экранируется целиком — разметка ставится только поверх безопасной.
+const строчная = (сырая) => {
+  const { текст, вернуть } = Код.вынестиКод(сырая);
+  return вернуть(escapeHtml(текст).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>'));
+};
 export function разметкаОтвета(текст) {
   let html = '', список = '';
   const конец = () => { if (список) html += `</${список}>`; список = ''; };
-  for (const строка of escapeHtml(String(текст || '')).split('\n')) {
+  const строки = String(текст || '').split('\n');
+  for (let i = 0; i < строки.length; i++) {
+    const строка = строки[i], рамка = Код.рамка(строка);
+    if (рамка) {
+      const до = Код.конецРамки(строки, i), внутри = строки.slice(i + 1, до);
+      конец();
+      const одна = !строки.slice(0, i).join('').trim() && !строки.slice(до + 1).join('').trim();
+      if (Код.обёртка(внутри, рамка.язык, одна)) { if (до < строки.length) строки[до] = ''; continue; }
+      if (до < строки.length || Код.незакрытая(внутри, рамка)) { html += Код.распечатка(внутри, рамка.язык, рамка.подпись); i = до; }
+      else if (рамка.подпись) html += `<p>${строчная(рамка.язык + ' ' + рамка.подпись)}</p>`;
+      continue;
+    }
     const пункт = строка.match(/^\s*(?:[-*•]|(\d{1,3})[.)])\s+(.*)$/);
     if (пункт) {
       const тег = пункт[1] ? 'ol' : 'ul';
@@ -229,8 +244,8 @@ export function разметкаОтвета(текст) {
       continue;
     }
     конец();
-    // Черта и рамка кода — разметка, а не текст.
-    if (!строка.trim() || /^\s*(?:-{3,}|\*{3,}|_{3,}|```[\w-]*)\s*$/.test(строка)) continue;
+    // Черта — разметка, а не текст.
+    if (!строка.trim() || /^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(строка)) continue;
     const глава = строка.match(/^\s*#{1,6}\s+(.*)$/);
     html += глава ? `<p><b>${строчная(глава[1].replace(/\*\*/g, ''))}</b></p>` : `<p>${строчная(строка)}</p>`;
   }
@@ -369,10 +384,13 @@ export function закрыть() { if (W) { for (const р of [...вдали.valu
 
 function показать() {
   const было = открыто();
+  // Сначала место и размер, потом показ: иначе страница раскладывается дважды.
+  разместить(true);
   W.окно.hidden = false;
   новых = 0;
   if (!было) W.откуда = document.activeElement;
-  разместить();
+  // Черновик вписан, пока окно было спрятано: высоту поля тогда не измерить.
+  if (!было && W.поле.value) расти();
   обновить();
   const кМесту = () => { if (Р && Р.тема) вниз(); else кПоследнему(); };
   if (!было) кМесту();
@@ -825,6 +843,22 @@ const открытьСессии = () => панель('сессии', W.сесс
 function показатьНастройку(н) {
   if (узко()) спрятать();
   Promise.resolve(О.связь.показатьНастройку(н)).catch(e => console.warn('[TavernOS HUD] показать настройку', e));
+}
+
+/** Сообщение чата, на которое сослался ответ. */
+function кСообщению(j) {
+  if (!таверна()?.chat?.[j]) return false;
+  if (узко()) спрятать();
+  О.связь.перейти(j);
+  return true;
+}
+/** Настройку назвали в ответе словами: есть такая — показать её. */
+async function настройкаПоИмени(имя) {
+  const ровно = (s) => норма(s).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const надо = ровно(String(имя).split(/[›→>]/).at(-1));
+  const н = надо ? (await Настройки.каталог()).find(x => ровно(x.подпись) === надо) : null;
+  if (н) показатьНастройку(н);
+  return !!н;
 }
 
 /* --- Изменения --- */
@@ -2309,6 +2343,7 @@ function создатьОкно() {
     if (абзац && абзац !== был) абзац.classList.add('is-reading');
   });
   W.тело.addEventListener('scroll', запомнитьПрокрутку, { passive: true });
+  Код.слушать(W.тело, { занято: () => !!Р?.выбор, скопировать, настройка: настройкаПоИмени, перейти: кСообщению });
   // Окно растянули, выросло поле ввода, закрыли настройки — последнее сообщение не уезжает.
   new ResizeObserver(() => { if (!W.тело.clientHeight) return; const п = Р && Р.правка(); if (п) п.уместить(); if (п && п.форма.contains(document.activeElement)) кПравке(); else if (W.внизу) вниз(); else if (W.уПоследнего) кПоследнему(); }).observe(W.тело);
   двигать();
@@ -2360,8 +2395,8 @@ function просветить(v) {
   W.окно.style.setProperty('--as-solid', String(1 - v / 100));
 }
 
-function разместить() {
-  if (!W || W.окно.hidden) return;
+function разместить(заранее = false) {
+  if (!W || (W.окно.hidden && заранее !== true)) return;
   const о = W.окно, телефон = узко(), лист = листом(), г = границы();
   о.classList.toggle('is-narrow', телефон);
   о.classList.toggle('is-sheet', лист);

@@ -16,32 +16,34 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.63-omega.1';
-import { уверены } from './confirm-erase.js?v=23.90.63-omega.1';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.63-omega.1';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.90.63-omega.1';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.63-omega.1';
-import { прикрытьСырой } from './raw-guard.js?v=23.90.63-omega.1';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.63-omega.1';
-import { кнопкиПузыря } from './render/messenger.js?v=23.90.63-omega.1';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.63-omega.1';
-import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.63-omega.1';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, ЛИЧНЫЕ_КЛЮЧИ, themeSnapshot, parseThemeFile, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.63-omega.1';
-import { settings, defaultSettings, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.63-omega.1';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.63-omega.1';
-import { полныйПорядок } from './tabs-order.js?v=23.90.63-omega.1';
-import { getWorldVotes } from './render/world.js?v=23.90.63-omega.1';
-import { действиеМира } from './render/world-views.js?v=23.90.63-omega.1';
-import { действиеМузыки } from './render/music.js?v=23.90.63-omega.1';
-import { раскрытьПорцию } from './render/long-list.js?v=23.90.63-omega.1';
-import { прогретьИсторию } from './render/carryover.js?v=23.90.63-omega.1';
-import { подключитьПалитру } from './color-picker.js?v=23.90.63-omega.1';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.63-omega.1';
-import { замер } from './utils.js?v=23.90.63-omega.1';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.63-omega.1';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.63-omega.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.63-omega.1';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.63-omega.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.65-omega.1';
+import { уверены } from './confirm-erase.js?v=23.90.65-omega.1';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.65-omega.1';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.90.65-omega.1';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.65-omega.1';
+import { прикрытьСырой } from './raw-guard.js?v=23.90.65-omega.1';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.65-omega.1';
+import { кнопкиПузыря } from './render/messenger.js?v=23.90.65-omega.1';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.65-omega.1';
+import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.65-omega.1';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.65-omega.1';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.90.65-omega.1';
+import { общееДляЧата } from './chat-looks.js?v=23.90.65-omega.1';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.65-omega.1';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.65-omega.1';
+import { полныйПорядок } from './tabs-order.js?v=23.90.65-omega.1';
+import { getWorldVotes } from './render/world.js?v=23.90.65-omega.1';
+import { действиеМира } from './render/world-views.js?v=23.90.65-omega.1';
+import { действиеМузыки } from './render/music.js?v=23.90.65-omega.1';
+import { раскрытьПорцию } from './render/long-list.js?v=23.90.65-omega.1';
+import { прогретьИсторию } from './render/carryover.js?v=23.90.65-omega.1';
+import { подключитьПалитру } from './color-picker.js?v=23.90.65-omega.1';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.65-omega.1';
+import { замер } from './utils.js?v=23.90.65-omega.1';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.65-omega.1';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.65-omega.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.65-omega.1';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.65-omega.1';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -263,16 +265,17 @@ const историяВида = [];
 // «Шаг вперёд»: то, что отменили «Шагом назад». Новая правка его обнуляет.
 const впередВида = [];
 let последнийКлюч = '', последнийМомент = 0;
-function снимокВида() {
+function снимокВида(ещё = []) {
   const о = { themePreset: settings.themePreset || '', themePalette: settings.themePalette || '' };
   // «Как в Таверне»: без прошлого замера вернувшиеся цвета сошли бы за правки
   // руками, и за Таверной она бы больше не следила.
-  for (const k of ['tavernThemeVars', 'tavernBefore']) о[k] = settings[k] ? structuredClone(settings[k]) : null;
+  for (const k of ['tavernThemeVars', 'tavernBefore', 'themeBefore', 'themeBase']) о[k] = settings[k] ? structuredClone(settings[k]) : null;
   КЛЮЧИ_ВИДА.forEach(k => { о[k] = settings[k]; });
   // «Вернуть тему» меняет и оформление — «Шаг назад» возвращает и его.
   Object.keys(оформлениеТемы()).forEach(k => { о[k] = settings[k]; });
   // «Сброс» меняет весь вид — и виды блоков, и картинки по одной: их тоже в шаг.
-  ключиСброса().forEach(k => { if (!(k in о)) о[k] = settings[k] === undefined ? undefined : structuredClone(settings[k]); });
+  // Запас «Минимализма» — от того же вида; тема из файла — ещё и вкладки, телефон, подписи.
+  [...ключиСброса(), 'minimalBackup', ...ещё].forEach(k => { if (!(k in о)) о[k] = settings[k] === undefined ? undefined : structuredClone(settings[k]); });
   return о;
 }
 // Что возвращает «Сброс»: весь вид из Кастомизации. Поведение окна и
@@ -289,18 +292,23 @@ export function ключиСброса() {
 // и влечение под циклом — не вид: они в основных настройках, сброс их не трогает. Полноту проверяет tests/unit.mjs.
 export const КЛЮЧИ_ПАНЕЛИ = ['pillColors', 'pillIcons', 'pillStyle', 'cornerShape', 'iconStyle', 'sceneCredits', 'moonPhase', 'subtextVeil', 'diaryMoodHand', 'diaryVeil', 'lightFollowsTime', 'autoAccentText',
   'silhouetteLook', 'silhouetteStyle', 'silhouetteOutlines', 'bodyDiaryHand', 'cardSignature', 'bgDragon', 'cycleView', 'underwearView'];
-function запомнитьШаг(ключ = '') {
+function запомнитьШаг(ключ = '', ещё = []) {
   const сейчас = Date.now();
   if (ключ && ключ === последнийКлюч && сейчас - последнийМомент < 1500) { последнийМомент = сейчас; return; }
   последнийКлюч = ключ; последнийМомент = сейчас;
-  историяВида.push(снимокВида());
+  историяВида.push(снимокВида(ещё));
   if (историяВида.length > 60) историяВида.shift();
   впередВида.length = 0;
 }
+/** Открыли другой чат со своим оформлением: шаги прошлого — не его. */
+export function забытьШагиВида() { историяВида.length = 0; впередВида.length = 0; последнийКлюч = ''; }
 // Шаг назад или вперёд: значения снимка — в настройки. Ключ, которого тогда
 // не было (вид блока «как по умолчанию»), снова убираем.
 function вернутьСнимок(шаг) {
-  for (const [k, зн] of Object.entries(шаг)) { if (зн === undefined) delete settings[k]; else settings[k] = зн; }
+  for (const [k, зн] of Object.entries(шаг)) {
+    if (k === 'правкиСвоей') { if (зн) (settings.themeEdits ||= {}).custom = зн; else if (settings.themeEdits) delete settings.themeEdits.custom; }
+    else if (зн === undefined) delete settings[k]; else settings[k] = зн;
+  }
   // «Как в Таверне» после шага сверяется с Таверной заново: тема могла смениться.
   сброситьСлежку();
 }
@@ -310,17 +318,33 @@ function запомнитьЗамерТаверны(тема) {
 }
 // Значения темы «как задумано»: заводские для всех ключей вида и сама тема
 // поверх — без пользовательских правок.
-// Кадр своих картинок — прозрачность и сдвиг картинки фона, масштаб и сдвиг
-// портрета: они подогнаны под картинку игрока, тема о них ничего не знает.
-// «Вернуть тему» их не трогает: заводские 80% проявляли размытую картинку
-// фона на всю карточку, и тема окрашивалась в её цвет.
-const КАДР_СВОИХ_КАРТИНОК = ['bgOpacity', 'bgScale', 'bgOffsetY', 'avatarScale', 'avatarOffsetX', 'avatarOffsetY'];
+// Кадр своих картинок (themes.js) «Вернуть тему» не трогает: заводские 80%
+// проявляли размытую картинку фона на всю карточку, и тема окрашивалась в её цвет.
+const копияЗначения = (v) => (v && typeof v === 'object' ? structuredClone(v) : v);
+const своёИзФайла = () => (settings.customTheme && settings.customTheme.file && settings.customTheme.vars) || null;
+// Чем распоряжается тема: у темы из файла — всем видом, у остальных — цветами и ползунками.
+const ключиТемы = (id) => (id === 'custom' && своёИзФайла() ? [...new Set([...КЛЮЧИ_ВИДА, ...Object.keys(своёИзФайла())])] : КЛЮЧИ_ВИДА);
+// Ушли с темы из файла — вернулся вид до неё (theme-file.js).
+const уйтиСТемы = () => вернутьВидДоТемы(общееДляЧата);
+const правкиСвоей = () => копияЗначения((settings.themeEdits && settings.themeEdits.custom) || null);
+// Тема из файла или новая «Своя» на месте прежней: «Шаг назад» вернёт весь вид и её.
+function шагСоСвоей() {
+  запомнитьШаг('', КЛЮЧИ_ФАЙЛА);
+  Object.assign(историяВида[историяВида.length - 1], { customTheme: копияЗначения(settings.customTheme) ?? null, правкиСвоей: правкиСвоей() });
+}
+// «Своя» встала: облик той готовой темы, с которой она снята.
+function основаСвоей() {
+  const т = settings.themePreset === 'custom' && settings.customTheme;
+  settings.themeBase = т && т.base ? { id: т.base, pal: т.pal || '' } : null;
+}
 // Личные ключи (рамка портрета, размеры шрифтов, блюр телефона…) темы не
 // задают, и при смене темы сами не сбрасываются. Но «Запомнить правки» хранит
 // их по теме — и такая правка прошлой темы оставалась хвостом в новой: рамка
 // портрета от «Ведьмы» в «Каваи». Снимаем то, что пришло из правок прошлой
 // темы и с тех пор не трогалось; кадр своих картинок остаётся.
 function снятьЛичныеПравки(id, пал) {
+  // У темы из файла своё возвращает уйтиСТемы.
+  if (id === 'custom' && своёИзФайла()) return;
   // Личные ключи из самой темы — у «Как в Таверне» (шрифт, скругления) и углы с
   // рамкой у «Своей»: у готовых тем они свои, и чужие перебили бы их.
   const изСвоей = id === 'custom' && settings.customTheme && settings.customTheme.vars ? settings.customTheme.vars : {};
@@ -537,13 +561,14 @@ export function initGlobalEvents(ctx) {
         // Храним только то, что реально отличается от самой темы: так
         // сохранённое остаётся правкой, а не полной копией.
         const base = исходнаяТема(id);
-        const diff = {};
-        КЛЮЧИ_ВИДА.forEach(k => {
+        const diff = {}, прежняя = id === 'custom' && settings.themeBefore ? { ...видДоТемы(ключиТемы(id)), ...themeVars(id) } : null;
+        ключиТемы(id).forEach(k => {
           if (settings[k] === undefined) return;
-          if (String(settings[k]) !== String(base[k])) diff[k] = settings[k];
+          if (!значенияРавны(settings[k], base[k])) diff[k] = копияЗначения(settings[k]);
         });
         if (!settings.themeEdits || typeof settings.themeEdits !== 'object') settings.themeEdits = {};
         settings.themeEdits[ключПравок(id, settings.themePalette)] = diff;
+        if (прежняя) записатьВидДоТемы(ключиТемы(id), прежняя);
         saveSettings();
         showHudToast('success', 'Правки запомнены',
           Object.keys(diff).length + ' изменённых полей сохранено для этой темы.');
@@ -557,7 +582,10 @@ export function initGlobalEvents(ctx) {
         // Цвета и ползунки — как задумано темой, оформление — по теме.
         const исходная = исходнаяТема(id);
         КАДР_СВОИХ_КАРТИНОК.forEach(k => { delete исходная[k]; });
-        Object.assign(settings, исходная, оформлениеТемы());
+        // У темы из файла оформление своё — оно главнее «Авто».
+        Object.assign(settings, оформлениеТемы(), structuredClone(исходная));
+        if (id === 'custom' && settings.themeBefore) записатьВидДоТемы(ключиТемы(id), {});
+        основаСвоей();
         запомнитьЗамерТаверны(getTheme(id));
         saveSettings(); applyThemeColors(); syncThemeInputs(); redrawPalettes();
         document.dispatchEvent(new CustomEvent('hud-theme-changed', { detail: { разметка: true } }));
@@ -565,9 +593,28 @@ export function initGlobalEvents(ctx) {
         return;
       }
 
+      // Одни виды блоков — к заводским: тема, цвета, украшения и рисунки остаются.
+      if (act === 'views') {
+        запомнитьШаг('', Object.keys(видыПоУмолчанию()));
+        Object.assign(settings, видыПоУмолчанию());
+        saveSettings(); applyThemeColors(); syncThemeInputs(); обличьяВПоля();
+        document.dispatchEvent(new CustomEvent('hud-theme-changed', { detail: { разметка: true } }));
+        showHudToast('success', 'Виды блоков — по умолчанию', 'Тема, цвета и украшения остались как были. «↶ Шаг назад» вернёт ваши виды.');
+        return;
+      }
+
       if (act === 'mine') {
-        settings.customTheme = { label: 'Своя', icon: '★', vars: snapshot() };
+        // Облик готовой темы, с которой сняли «Свою», остаётся: раньше её украшения
+        // и рисунки пропадали в ту же секунду. Тема из файла хранит весь вид.
+        const изФайла = id === 'custom' && !!(своёИзФайла() || settings.themeBefore);
+        шагСоСвоей();
+        const прежняя = изФайла ? { ...видДоТемы(КЛЮЧИ_ФАЙЛА), ...themeVars(id) } : null;
+        settings.customTheme = { label: 'Своя', icon: '★', ...основаВида(), ...(изФайла ? { file: true, vars: снимокТемы().vars } : { vars: snapshot() }) };
+        // Правки прежней «Своей» уже внутри новой.
+        if (settings.themeEdits) delete settings.themeEdits.custom;
         settings.themePreset = 'custom'; settings.themePalette = '';
+        основаСвоей();
+        if (прежняя) записатьВидДоТемы(Object.keys(settings.customTheme.vars), прежняя);
         saveSettings(); applyThemeColors(); redrawPresets();
         showHudToast('success', 'Своя тема сохранена', 'Теперь она стоит в ряду рядом с готовыми.');
         return;
@@ -597,18 +644,33 @@ export function initGlobalEvents(ctx) {
         поле.addEventListener('change', async () => {
           const файл = поле.files && поле.files[0];
           if (!файл) return;
+          let шагов = -1;
           try {
             const тема = parseThemeFile(await файл.text());
             if (!тема) { showHudToast('error', 'Не похоже на тему', 'В файле не нашлось ни одного знакомого поля.'); return; }
-            запомнитьШаг();
-            settings.customTheme = { label: тема.label, icon: тема.icon, vars: тема.vars };
+            шагСоСвоей();
+            шагов = историяВида.length;
+            уйтиСТемы();
+            снятьЛичныеПравки(settings.themePreset || '', settings.themePalette);
+            const прежде = видДоТемы(Object.keys(тема.vars));
+            settings.customTheme = { label: тема.label, icon: тема.icon, base: тема.base, pal: тема.pal, file: true, vars: тема.vars };
+            THEME_KEYS.forEach(k => { if (defaultSettings[k] !== undefined) settings[k] = defaultSettings[k]; });
             settings.themePreset = 'custom'; settings.themePalette = '';
             if (settings.themeEdits) delete settings.themeEdits.custom;
-            Object.assign(settings, тема.vars);
-            saveSettings(); applyThemeColors(); redrawPresets(); syncThemeInputs();
-            showHudToast('success', 'Тема загружена', тема.label + ' — ' + Object.keys(тема.vars).length + ' полей.');
+            Object.assign(settings, structuredClone(тема.vars));
+            settings.minimalBackup = null;
+            основаСвоей();
+            записатьВидДоТемы(Object.keys(тема.vars), прежде);
+            applyThemeColors(); saveSettings(); redrawPresets(); syncThemeInputs(); обличьяВПоля();
+            document.dispatchEvent(new CustomEvent('hud-theme-changed', { detail: { разметка: true, настройки: true } }));
+            showHudToast('success', 'Тема загружена', тема.label + ' — ' + Object.keys(тема.vars).length + ' полей. «↶ Шаг назад» вернёт как было.');
           } catch (err) {
             console.error('[TavernOS HUD] Тема не прочиталась:', err);
+            // Не встала — вид остаётся прежним, а не наполовину новым.
+            if (шагов > 0 && историяВида.length === шагов) {
+              вернутьСнимок(историяВида.pop());
+              try { saveSettings(); applyThemeColors(); } catch (е) { console.error('[TavernOS HUD] вид не вернулся:', е); }
+            }
             showHudToast('error', 'Файл не прочитался', 'Подробности в консоли.');
           }
         });
@@ -625,10 +687,13 @@ export function initGlobalEvents(ctx) {
           showHudToast('error', назад ? 'Отменять нечего' : 'Возвращать нечего', назад ? 'С начала сеанса правок вида не было.' : '«Шаг вперёд» возвращает то, что отменил «Шаг назад».');
           return;
         }
-        куда.push(снимокВида());
+        const файл = 'customTheme' in шаг;
+        const обратно = снимокВида(Object.keys(шаг).filter(k => k !== 'правкиСвоей'));
+        if (файл) обратно.правкиСвоей = правкиСвоей();
+        куда.push(обратно);
         вернутьСнимок(шаг);
-        saveSettings(); applyThemeColors(); redrawPresets(); syncThemeInputs();
-        document.dispatchEvent(new CustomEvent('hud-theme-changed', { detail: { разметка: true } }));
+        saveSettings(); applyThemeColors(); redrawPresets(); syncThemeInputs(); обличьяВПоля();
+        document.dispatchEvent(new CustomEvent('hud-theme-changed', { detail: { разметка: true, настройки: файл } }));
         showHudToast('success', назад ? 'Шаг назад' : 'Шаг вперёд', назад
           ? (историяВида.length ? 'Можно отменить ещё ' + историяВида.length + '.' : 'Это была первая правка сеанса.')
           : (впередВида.length ? 'Можно вернуть ещё ' + впередВида.length + '.' : 'Всё отменённое возвращено.'));
@@ -637,10 +702,13 @@ export function initGlobalEvents(ctx) {
 
       if (act === 'forget') {
         if (!await уверены({ что: (settings.customTheme && settings.customTheme.label) || '', текст: 'Своя тема исчезнет из ряда тем вместе с её цветами и правками.' })) return;
+        шагСоСвоей();
+        // Стояла тема из файла — возвращается свой вид; цвета остаются.
+        if (settings.themePreset === 'custom') { уйтиСТемы(); settings.themePreset = ''; settings.themeBase = null; }
         settings.customTheme = null;
         if (settings.themeEdits) delete settings.themeEdits.custom;
-        if (settings.themePreset === 'custom') settings.themePreset = '';
-        saveSettings(); applyThemeColors(); redrawPresets();
+        saveSettings(); applyThemeColors(); redrawPresets(); syncThemeInputs(); обличьяВПоля();
+        document.dispatchEvent(new CustomEvent('hud-theme-changed', { detail: { разметка: true, настройки: true } }));
         showHudToast('success', 'Своя тема удалена', 'Ряд тем вернулся к готовым.');
         return;
       }
@@ -685,9 +753,14 @@ export function initGlobalEvents(ctx) {
       // вернёт «Шаг назад», — молча они не пропадают.
       const прошлая = settings.themePreset || '';
       const незапомнено = прошлая && прошлая !== id && getTheme(прошлая)
-        && КЛЮЧИ_ВИДА.some(k => settings[k] !== undefined && String(settings[k]) !== String((themeVars(прошлая, settings.themePalette) || {})[k] ?? defaultSettings[k]));
-      запомнитьШаг();
+        && ключиТемы(прошлая).some(k => settings[k] !== undefined && !значенияРавны(settings[k], (themeVars(прошлая, settings.themePalette) || {})[k] ?? defaultSettings[k]));
+      // На тему из файла или с неё: меняются и виды блоков, и вкладки, и телефон.
+      const изФайла = id === 'custom' && !!своёИзФайла();
+      const весьВид = id !== прошлая && (изФайла || !!settings.themeBefore);
+      if (весьВид) шагСоСвоей(); else запомнитьШаг();
+      if (id !== прошлая) уйтиСТемы();
       снятьЛичныеПравки(прошлая, settings.themePalette);
+      const прежде = изФайла ? (id !== прошлая ? видДоТемы(Object.keys(themeVars(id))) : {}) : null;
       if (theme && theme.tavern && прошлая !== ID_ТАВЕРНЫ) settings.tavernBefore = Object.fromEntries(ЛИЧНЫЕ_КЛЮЧИ.filter(k => k in theme.vars).map(k => [k, settings[k]]));
       // Сначала возвращаем заводские значения всех ключей, которые вообще
       // трогают темы: иначе прошлая тема оставила бы после себя хвосты —
@@ -699,10 +772,12 @@ export function initGlobalEvents(ctx) {
       // блоков — их не трогает ни одна тема. «Шаг назад» вернёт всё.
       if (!id) for (const k of ключиСброса()) { if (defaultSettings[k] !== undefined) settings[k] = structuredClone(defaultSettings[k]); else delete settings[k]; }
       // Значения темы вместе с правками пользователя поверх неё.
-      if (theme) Object.assign(settings, themeVars(id));
+      if (theme) Object.assign(settings, structuredClone(themeVars(id)));
       запомнитьЗамерТаверны(theme);
       settings.themePreset = theme ? theme.id : '';
       settings.themePalette = '';
+      основаСвоей();
+      if (прежде) { if (id !== прошлая) settings.minimalBackup = null; записатьВидДоТемы(Object.keys(themeVars(id)), прежде); }
       saveSettings();
       // Растворение при смене темы (настройка themeSwitchFade): снимок всей
       // страницы плавно сменяется новым за ~0,2 с. Без API или при «уменьшить
@@ -719,12 +794,12 @@ export function initGlobalEvents(ctx) {
           redrawPalettes();
           // Украшения на «Авто» с разметкой по теме пересобирает index.js;
           // после сброса — всегда: могли поменяться виды блоков.
-          document.dispatchEvent(new CustomEvent('hud-theme-changed', id ? undefined : { detail: { разметка: true } }));
+          document.dispatchEvent(new CustomEvent('hud-theme-changed', id && !весьВид ? undefined : { detail: { разметка: true, настройки: весьВид } }));
         });
       };
-      готовностьТемы(settings.themePreset).then(включить, включить);
+      готовностьТемы(темаВида()).then(включить, включить);
 
-      syncThemeInputs();
+      syncThemeInputs(); if (весьВид) обличьяВПоля();
       document.querySelectorAll('.hud-theme-preset').forEach(b => {
         b.classList.toggle('active', (b.dataset.themePreset || '') === settings.themePreset);
       });
@@ -1375,6 +1450,14 @@ export function initGlobalEvents(ctx) {
       }
     });
     document.querySelectorAll('.hud-phone-theme-auto').forEach(c => { if (!c.closest('.hud-pset[data-look-own]')) c.checked = settings.phoneThemeAuto !== false; });
+  }
+
+  // «Обличье эпохи» — не data-key: подтягиваем отдельно.
+  function обличьяВПоля() {
+    document.querySelectorAll('.hud-era-look-input').forEach(поле => {
+      const к = поле.dataset.eraLook;
+      поле.value = settings.eraModern?.[к] ? 'modern' : settings.eraMagic?.[к] && поле.querySelector('option[value="magic"]') ? 'magic' : 'era';
+    });
   }
 
   // Ряд пресетов пересобираем, когда появляется или исчезает своя тема.

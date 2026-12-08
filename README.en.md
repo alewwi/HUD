@@ -697,7 +697,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.63-omega.1**:
+Test branch `omegaverse` — **23.90.65-omega.1**:
 
 - 🍼 In baby traits a male omega who carries is now "Dad", not "Mom"; same-sex parents get their names next to the label; "fa: unknown" is no longer the father's name.
 
@@ -707,7 +707,11 @@ Test branch `omegaverse` — **23.90.63-omega.1**:
 
 - 🐺 Omegaverse: secondary sex (alpha, beta, omega and your own kinds), scent, bond and nest in the card; heat and rut with their own calendar and the "Fuse" block; everything editable in ✎ mode. How to install — see "Test branch: omegaverse".
 
-The main version is **23.90.63**:
+The main version is **23.90.65**:
+
+- ❓ Code in the Assistant's answers is readable now: field tags, chips, a setting opens with a tap. Opening the window for the first time no longer freezes the page.
+
+- 🎨 A theme file takes the HUD's whole look: colors, decorations, block views, tabs, the phone — everything except your own images. If each chat has its own look, it goes only to the chat where you installed it. ⟲ "Reset block views" resets just the views, the theme stays.
 
 - 🎨 The Assistant's window colours: by mode or like the HUD theme. 📚 "Fine settings" of a lorebook entry right on the card (place, depth, order, chance, secondary keys, the outlet macro), and the lorebook is chosen there too. 📖 The Assistant can read the lorebooks that are on in the chat by itself.
 
