@@ -6,9 +6,9 @@
 // прежний, его рисуют сами блоки; здесь только новые. Данные те же —
 // модель ничего нового не пишет. Оформление — css/views-plus.css.
 
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.90.65';
-import { лицоЧеловека as лицо } from './views.js?v=23.90.65';
-import { ико } from './view-icons.js?v=23.90.65';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.90.66';
+import { лицоЧеловека as лицо } from './views.js?v=23.90.66';
+import { ико } from './view-icons.js?v=23.90.66';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));

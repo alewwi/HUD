@@ -16,34 +16,34 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.65';
-import { уверены } from './confirm-erase.js?v=23.90.65';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.65';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.90.65';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.65';
-import { прикрытьСырой } from './raw-guard.js?v=23.90.65';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.65';
-import { кнопкиПузыря } from './render/messenger.js?v=23.90.65';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.65';
-import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.65';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.65';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.90.65';
-import { общееДляЧата } from './chat-looks.js?v=23.90.65';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.65';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.65';
-import { полныйПорядок } from './tabs-order.js?v=23.90.65';
-import { getWorldVotes } from './render/world.js?v=23.90.65';
-import { действиеМира } from './render/world-views.js?v=23.90.65';
-import { действиеМузыки } from './render/music.js?v=23.90.65';
-import { раскрытьПорцию } from './render/long-list.js?v=23.90.65';
-import { прогретьИсторию } from './render/carryover.js?v=23.90.65';
-import { подключитьПалитру } from './color-picker.js?v=23.90.65';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.65';
-import { замер } from './utils.js?v=23.90.65';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.65';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.65';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.65';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.65';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.66';
+import { уверены } from './confirm-erase.js?v=23.90.66';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.66';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.90.66';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.66';
+import { прикрытьСырой } from './raw-guard.js?v=23.90.66';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.66';
+import { кнопкиПузыря } from './render/messenger.js?v=23.90.66';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.66';
+import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.66';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.66';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.90.66';
+import { общееДляЧата } from './chat-looks.js?v=23.90.66';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.90.66';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.66';
+import { полныйПорядок } from './tabs-order.js?v=23.90.66';
+import { getWorldVotes } from './render/world.js?v=23.90.66';
+import { действиеМира } from './render/world-views.js?v=23.90.66';
+import { действиеМузыки } from './render/music.js?v=23.90.66';
+import { раскрытьПорцию } from './render/long-list.js?v=23.90.66';
+import { прогретьИсторию } from './render/carryover.js?v=23.90.66';
+import { подключитьПалитру } from './color-picker.js?v=23.90.66';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.66';
+import { замер } from './utils.js?v=23.90.66';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.66';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.66';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.66';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.66';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -2159,7 +2159,7 @@ const ЛЁГКИЕ_ЧАСТИ = ':scope > .hud-theme-panel, :scope > .hud-os-wra
 let сменаТемыНомер = 0;
 export function плавнаяСменаТемы(применить) {
   const можно = settings.themeSwitchFade === 'on' && typeof document.startViewTransition === 'function'
-    && !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    && !меньшеДвижения();
   if (!можно) { применить(); return; }
   try { document.startViewTransition(применить); } catch (_) { применить(); }
 }
@@ -2637,7 +2637,7 @@ function раскрытьСписок(с, кнопка, открыть) {
     // Свернули длинный список — кнопка не должна остаться за краем экрана.
     else if (typeof кнопка.scrollIntoView === 'function' && кнопка.getBoundingClientRect().top < 0) кнопка.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
-  const тихо = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const тихо = меньшеДвижения();
   if (тихо) { с.classList.toggle('is-cap-open', открыть); с.style.maxHeight = открыть ? 'none' : (с.dataset.capH || ''); вКонце(); return; }
   const от = с.getBoundingClientRect().height;
   с.classList.add('is-cap-anim');
@@ -2666,7 +2666,7 @@ document.addEventListener('click', (e) => {
 // --- Плавно, как разделы «Кастомизации» ---------------------------------------
 // Смена вкладки: высота тела вкладок едет от прежней к новой, новое
 // содержимое проявляется. Без движения — если система просит меньше анимаций.
-const тише = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const тише = меньшеДвижения;
 export function плавнаяСменаВкладки(тело, было, панель) {
   if (!тело || тише() || typeof тело.animate !== 'function') return;
   if (тело.__hudAnim) тело.__hudAnim.cancel();
@@ -3171,7 +3171,7 @@ document.addEventListener('click', (e) => {
   const заголовок = e.target.closest && e.target.closest('details.hud-smooth > summary');
   if (!заголовок) return;
   const раздел = заголовок.parentElement;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || typeof раздел.animate !== 'function') return;
+  if (меньшеДвижения() || typeof раздел.animate !== 'function') return;
   e.preventDefault();
   if (раздел.__hudAnim) раздел.__hudAnim.cancel();
   const открыть = !раздел.open;

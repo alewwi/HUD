@@ -13,11 +13,11 @@
 // Сомнение — в пользу показа: спрятать своё хуже, чем оставить чужое.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { чейТелефон, имяИгрока, владелецИгрок, владелецТелефона } from './phone-owner.js?v=23.90.65';
-import { нитиPhoneST } from './phone-st-link.js?v=23.90.65';
-import { namesLikelySame, тотЖеСтрого } from './names.js?v=23.90.65';
-import { имяБезПриставки, разобратьАдресСообщения } from './utils.js?v=23.90.65';
-import { именаИгрока } from './user-chat.js?v=23.90.65';
+import { чейТелефон, имяИгрока, владелецИгрок, владелецТелефона } from './phone-owner.js?v=23.90.66';
+import { нитиPhoneST } from './phone-st-link.js?v=23.90.66';
+import { namesLikelySame, тотЖеСтрого } from './names.js?v=23.90.66';
+import { имяБезПриставки, разобратьАдресСообщения } from './utils.js?v=23.90.66';
+import { именаИгрока } from './user-chat.js?v=23.90.66';
 
 const объект = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const пусто = (v) => !v || /^(?:empty|none|null|нет|-|—)$/i.test(String(v).trim());

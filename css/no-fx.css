@@ -1,0 +1,35 @@
+/* =========================================================================
+   Режим без эффектов (settings.noFx, класс :root.hud-no-fx, no-fx.js)
+   -------------------------------------------------------------------------
+   Для компьютеров, где браузер рисует без видеокарты или не успевает. Стекло
+   и крупные размытия снимает css/lite.css, неподвижные кадры блоков берутся из
+   правил «система просит меньше движения» (их включает no-fx.js). Здесь —
+   остальное движение: оно сразу доигрывает до конца, а слои, заготовленные под
+   него (will-change), браузер больше не держит.
+
+   Обычный filter не трогаем: размытием спрятаны сны и секреты.
+   Файл грузится, только когда режим включён (css-loader.js).
+   ========================================================================= */
+
+:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float),
+:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float)::before,
+:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float)::after,
+:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float) *,
+:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float) *::before,
+:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float) *::after {
+  animation-duration: .001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  animation-play-state: running !important;
+  transition-duration: .001ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+  will-change: auto !important;
+}
+
+/* Полоса трека — не украшение: она показывает, сколько осталось играть. */
+:root.hud-no-fx :is(.hud-music, .hud-mphone, .hud-music-float):is(.is-playing, .is-paused) :is(.hud-music-prog b, .hud-mphone-bar i, .hud-mf-prog b) {
+  animation-duration: var(--mu-dur, 30s) !important;
+  animation-delay: var(--mu-at, 0s) !important;
+}
+:root.hud-no-fx :is(.hud-music, .hud-mphone, .hud-music-float).is-paused :is(.hud-music-prog b, .hud-mphone-bar i, .hud-mf-prog b) { animation-play-state: paused !important; }

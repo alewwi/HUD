@@ -4,6 +4,13 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.66 — 2026-12-08
+
+### New
+- 🧊 **No-effects mode for weak computers.** If an open HUD card makes the whole Tavern lag (typing, menus, scrolling), this mode takes the extra load off: cards stay still, with no animations, glass or smooth transitions. Colors, drawings and block views stay. Settings → "If the Tavern lags" → "No-effects mode".
+  - "Auto" is the default. The mode turns itself on when the browser draws without a graphics card or the device can't keep up with the animations. The HUD tells you once, and the line under the setting shows whether the mode is on and why.
+  - "Turn on" and "Turn off" are there if you want to decide yourself. Each device has its own choice: your laptop doesn't change your phone.
+
 ## 23.90.65 — 2026-12-08
 
 ### New

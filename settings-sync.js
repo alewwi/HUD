@@ -27,7 +27,8 @@
 export const ФАЙЛ = 'tavernOS-hud-sync.json';
 // Служебное: не сливается по ключам.
 // hudFirstRun — значения первого запуска ещё не сверены с другими устройствами.
-const СЛУЖЕБНЫЕ = new Set(['savedAt', 'keyTimes', 'localOnly', 'hudFirstRun']);
+// noFx — режим без эффектов: слабый ноутбук не должен останавливать анимации на телефоне.
+const СЛУЖЕБНЫЕ = new Set(['savedAt', 'keyTimes', 'localOnly', 'hudFirstRun', 'noFx']);
 // Сливаются по чатам, а не целиком.
 const ПО_ЧАТАМ = new Set(['chatLooks', 'chatLooksGone']);
 
@@ -127,6 +128,8 @@ export function приЗагрузке(локальные, сервер, иск�
     отправить ||= ушло.length > 0 || !выбранные.savedAt;
   }
   delete выбранные.localOnly;
+  // Новое устройство решает само: в копии с сервера — выбор другого.
+  if (!локальные) delete выбранные.noFx;
   return { выбранные, отправить };
 }
 
