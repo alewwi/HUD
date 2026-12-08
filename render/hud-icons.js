@@ -15,9 +15,9 @@
 //    меняются: SVG вписан в 1em и встаёт туда же, где стоял символ;
 //  · значок декоративный (aria-hidden), смысл несёт текст рядом.
 
-import { settings, темаВида } from '../settings.js?v=23.90.65-omega.3';
-import { ИКОНКИ } from './view-icons.js?v=23.90.65-omega.3';
-import { ЕЩЁ, ЕЩЁ_ЭМОДЗИ } from './icon-paths.js?v=23.90.65-omega.3';
+import { settings, темаВида } from '../settings.js?v=23.90.65-omega.4';
+import { ИКОНКИ } from './view-icons.js?v=23.90.65-omega.4';
+import { ЕЩЁ, ЕЩЁ_ЭМОДЗИ } from './icon-paths.js?v=23.90.65-omega.4';
 
 // Рисунки, которых не было в view-icons.js. Квадрат 24×24, обводка.
 const ДОП = {

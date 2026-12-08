@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.65-omega.3**:
+Test branch `omegaverse` — **23.90.65-omega.4**:
+
+- 🎲 Conception dice for men without the omegaverse: the percentage, a test and all the modifiers omegas have. The "Men can get pregnant" checkbox now says when you need it.
 
 - 💬 The omegaverse can be switched on or off separately for each chat. The new "Men can get pregnant" checkbox works without the omegaverse or heat and has its own choice per chat too.
 

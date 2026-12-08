@@ -4,6 +4,18 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.65-omega.4 — 2026-12-08
+
+### Added
+- 🎲 **Conception dice for men without the omegaverse.** Until now, with "Men can get pregnant" on, conception was up to the story alone. Now after intimacy a man's card, the player's included, has a "Conception" row: the percentage, "why", a test and "Change fate". Unprotected, it is 20% per act. Protection, the pill, rounds, health, the "Conception chance" setting and your own percentage in ✎ work just as for omegas. In a pair of men the dice go to the one who received: the HUD reads it from "Last sex", and if the text does not make it clear, both get the dice. With a woman, she is the one who conceives.
+
+### Changed
+- 🤰 The "Men can get pregnant" checkbox now says right away when you need it: omegaverse on — you don't, male omegas get pregnant anyway; no omegaverse but men get pregnant — turn it on.
+
+### Fixed
+- 🐺 For a male omega, anal sex written next to oral no longer counts as intimacy "without penetration" with a 0% chance, and finishing inside him no longer counts as withdrawal.
+- 🌐 In the English interface the "why" breakdown showed the protection's name in Russian.
+
 ## 23.90.65-omega.3 — 2026-12-08
 
 ### Added

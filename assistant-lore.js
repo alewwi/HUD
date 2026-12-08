@@ -9,12 +9,12 @@
 // Пишем через модуль World Info самой Таверны: у неё свой кэш книг, и запись мимо него
 // пропала бы при её следующем сохранении. Что записалось, перечитываем с сервера.
 
-import { settings } from './settings.js?v=23.90.65-omega.3';
-import { т } from './i18n.js?v=23.90.65-omega.3';
-import { getWorldInfoModule } from './lore-dialog.js?v=23.90.65-omega.3';
-import { buildLoreEntry } from './lore.js?v=23.90.65-omega.3';
-import { записатьВЖурнал, строкой, новыйId } from './assistant-log.js?v=23.90.65-omega.3';
-import * as Тонко from './assistant-lore-fine.js?v=23.90.65-omega.3';
+import { settings } from './settings.js?v=23.90.65-omega.4';
+import { т } from './i18n.js?v=23.90.65-omega.4';
+import { getWorldInfoModule } from './lore-dialog.js?v=23.90.65-omega.4';
+import { buildLoreEntry } from './lore.js?v=23.90.65-omega.4';
+import { записатьВЖурнал, строкой, новыйId } from './assistant-log.js?v=23.90.65-omega.4';
+import * as Тонко from './assistant-lore-fine.js?v=23.90.65-omega.4';
 
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const копия = (v) => JSON.parse(JSON.stringify(v));

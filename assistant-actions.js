@@ -10,12 +10,12 @@
 // ничего не меняется. У правки обязательно прежний текст: не совпал с тем, что
 // стоит в HUD, — правка не предлагается. Разрешение даёт только игрок кнопкой.
 
-import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.90.65-omega.3';
-import { namesLikelySame } from './names.js?v=23.90.65-omega.3';
-import { МЕТКИ, стадияБолезни } from './codes.js?v=23.90.65-omega.3';
-import { новоеМесто, видПункта } from './assistant-fill.js?v=23.90.65-omega.3';
-import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.90.65-omega.3';
-import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.90.65-omega.3';
+import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.90.65-omega.4';
+import { namesLikelySame } from './names.js?v=23.90.65-omega.4';
+import { МЕТКИ, стадияБолезни } from './codes.js?v=23.90.65-omega.4';
+import { новоеМесто, видПункта } from './assistant-fill.js?v=23.90.65-omega.4';
+import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.90.65-omega.4';
+import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.90.65-omega.4';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const копия = (v) => JSON.parse(JSON.stringify(v));
