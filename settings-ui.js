@@ -5,44 +5,45 @@
 // грузится через import() в конце запуска (загрузитьПанельНастроек): для
 // первой отрисовки чата она не нужна.
 
-import { показатьЧтоНового } from './whats-new.js?v=23.90.65-species.1';
-import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.65-species.1';
-import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.90.65-species.1';
-import { показатьГайд } from './guide.js?v=23.90.65-species.1';
-import { settings, defaultSettings } from './settings.js?v=23.90.65-species.1';
-import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.65-species.1';
-import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.65-species.1';
-import { видБлока } from './render/views.js?v=23.90.65-species.1';
-import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.65-species.1';
-import { escapeHtml } from './utils.js?v=23.90.65-species.1';
-import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.65-species.1';
-import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.65-species.1';
-import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.65-species.1';
-import { разметкаВидов, подключитьВиды } from './species-ui.js?v=23.90.65-species.1';
-import { убратьМетку } from './hud-erase.js?v=23.90.65-species.1';
-import { убратьЛетопись } from './chronicle-store.js?v=23.90.65-species.1';
-import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.65-species.1';
+import { показатьЧтоНового } from './whats-new.js?v=23.90.66-species.1';
+import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.66-species.1';
+import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.90.66-species.1';
+import { показатьГайд } from './guide.js?v=23.90.66-species.1';
+import { settings, defaultSettings, безЭффектов, ЖЕЛЕЗО } from './settings.js?v=23.90.66-species.1';
+import { присмотретьсяЗаново } from './no-fx.js?v=23.90.66-species.1';
+import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.66-species.1';
+import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.66-species.1';
+import { видБлока } from './render/views.js?v=23.90.66-species.1';
+import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.66-species.1';
+import { escapeHtml } from './utils.js?v=23.90.66-species.1';
+import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.66-species.1';
+import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.66-species.1';
+import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.66-species.1';
+import { разметкаВидов, подключитьВиды } from './species-ui.js?v=23.90.66-species.1';
+import { убратьМетку } from './hud-erase.js?v=23.90.66-species.1';
+import { убратьЛетопись } from './chronicle-store.js?v=23.90.66-species.1';
+import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.66-species.1';
 
 // Пункты меню языка: русский, английский, собранные из таблиц и свой файл.
 const optionЯзыков = () => языкиМеню().map(я => `<option value="${escapeHtml(я.code)}" ${кодЯзыка() === я.code ? 'selected' : ''}>${escapeHtml(я.name)}</option>`).join('');
-import { уверены } from './confirm-erase.js?v=23.90.65-species.1';
-import { редакторПромпта } from './render/assistant-prompt-edit.js?v=23.90.65-species.1';
-import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.65-species.1';
-import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.65-species.1';
-import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.65-species.1';
-import { clearReactions, вернутьКарточку } from './events.js?v=23.90.65-species.1';
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.65-species.1';
-import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.65-species.1';
-import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.65-species.1';
-import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.90.65-species.1';
-import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.65-species.1';
-import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.65-species.1';
-import { меткаШапки } from './render/topbar-icons.js?v=23.90.65-species.1';
-import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.65-species.1';
-import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.65-species.1';
-import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.90.65-species.1';
-import { перевестиДружелюбие } from './settings-friendly.js?v=23.90.65-species.1';
-import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.90.65-species.1';
+import { уверены } from './confirm-erase.js?v=23.90.66-species.1';
+import { редакторПромпта } from './render/assistant-prompt-edit.js?v=23.90.66-species.1';
+import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.66-species.1';
+import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.66-species.1';
+import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.66-species.1';
+import { clearReactions, вернутьКарточку } from './events.js?v=23.90.66-species.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.66-species.1';
+import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.66-species.1';
+import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.66-species.1';
+import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.90.66-species.1';
+import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.66-species.1';
+import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.66-species.1';
+import { меткаШапки } from './render/topbar-icons.js?v=23.90.66-species.1';
+import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.66-species.1';
+import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.66-species.1';
+import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.90.66-species.1';
+import { перевестиДружелюбие } from './settings-friendly.js?v=23.90.66-species.1';
+import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.90.66-species.1';
 
 /** Свой телефон или переписка от лица игрока: настройкам ответов в переписке есть что настраивать. */
 const ответыИгрока = () => settings.userChat !== false || settings.phoneOwner === 'user' || settings.phoneOwner === 'both';
@@ -51,6 +52,15 @@ const ответыИгрока = () => settings.userChat !== false || settings.p
 // applyThemeColors, cachedChatContainer, enforceCardLimit, getAvailableHudLorebooks, getStContextSafe, hudVersionLabel, processAllMessages, restoreEvictedCard, safeProcessMessage, saveSettings, setupPerformanceObserver, showHudToast, updatePerformanceMode, запланироватьОблегчение, наЭкране, открытьКастомизацию, списокПрофилей.
 let основа = null;
 export function подключить(связь) { основа = связь; }
+
+// Строка под «Режимом без эффектов»: что решил «авто» на этом устройстве.
+function сейчасБезЭффектов() {
+  if ((settings.noFx || 'auto') !== 'auto') return '';
+  if (!безЭффектов()) return 'сейчас выключен: устройство справляется';
+  return ЖЕЛЕЗО.почему === 'gpu' ? 'сейчас включён: браузер рисует без видеокарты' : 'сейчас включён: устройство не успевает за анимациями';
+}
+function отразитьБезЭффектов() { const у = document.getElementById('hud-no-fx-now'); if (у) у.textContent = сейчасБезЭффектов(); }
+if (typeof document !== 'undefined') document.addEventListener?.('hud-no-fx', отразитьБезЭффектов);
 
 export function addSettingsUI() {
   if (document.getElementById('hud-settings-wrapper')) return;
@@ -644,6 +654,7 @@ export function addSettingsUI() {
       ${группа('🐢 Если Таверна тормозит', `
         ${галка('hud-lighten-old', settings.lightenOldCards !== false, '🪶 Облегчать старые свёрнутые карточки', 'У старой свёрнутой карточки в странице остаётся только заголовок. Панель темы и содержимое откладываются и возвращаются при первом касании карточки. Заметно легче в длинных чатах, особенно на телефоне.')}
         <label class="hud-set-check" title="Без матового стекла и размытых обоев в карточках, телефоне и окнах: их браузер перерисовывает при каждой прокрутке, и на телефоне это главные рывки. Цвета, рисунки и виды блоков остаются.">📱 Лёгкий вид: <select id="hud-lite-mode" class="hud-set-num" style="width:auto">${[['auto', 'на телефоне'], ['on', 'всегда'], ['off', 'никогда']].map(([к, п]) => `<option value="${к}"${(settings.liteMode || 'auto') === к ? ' selected' : ''}>${п}</option>`).join('')}</select></label>
+        <label class="hud-set-check" title="Для слабых компьютеров: карточки стоят неподвижно, без анимаций, стекла и плавных переходов. Цвета, рисунки и виды блоков остаются. Авто — включается сам, если браузер рисует без видеокарты или не успевает за анимациями. У каждого устройства свой выбор.">🧊 Режим без эффектов: <select id="hud-no-fx" class="hud-set-num" style="width:auto">${[['auto', 'авто'], ['on', 'включить'], ['off', 'выключить']].map(([к, п]) => `<option value="${к}"${(settings.noFx || 'auto') === к ? ' selected' : ''}>${п}</option>`).join('')}</select><small id="hud-no-fx-now" class="hud-no-fx-now">${сейчасБезЭффектов()}</small></label>
         <label class="hud-set-check" title="Столько последних карточек собирается целиком сразу при открытии чата. У более старых собирается только полоса заголовка (время, погода, дата), а вся карточка — в тот момент, когда вы её раскрываете. Чем меньше число, тем быстрее открывается длинный чат. Работает вместе с «Облегчать старые свёрнутые карточки».">🪶 Сразу собирать последних карточек: ${число('hud-cards-full', 1, 2000, settings.cardsBuiltFull || 5, 64)} шт.</label>
         ${галка('hud-lazy-tabs', settings.lazyTabs !== false, '🗂️ Собирать вкладку, только когда её открыли', 'Собирается только открытая вкладка. Остальные (Телефон, Память, Мир и так далее) строятся в тот момент, когда вы на них переключаетесь, и дальше остаются готовыми. Заметно легче на карточках с большим HUD.')}
         ${галка('hud-fix-st-css', settings.fixStSlowCss !== false, '🧹 Ускорить стили Таверны', 'В стилях самой Таверны есть два правила, из-за которых любое изменение оформления внутри чата заставляет браузер перепроверять всю страницу — около десятой доли секунды на каждое переключение вкладки, раскрытие и анимацию. HUD подменяет их равноценными дешёвыми: вид не меняется. Выключите, если заметите что-то странное в виде чата «Документ» или в настройках Text Completion.')}
@@ -884,7 +895,7 @@ export function addSettingsUI() {
     const новая = document.getElementById('hud-settings-wrapper');
     if (новая && родитель) { родитель.insertBefore(новая, сосед); новая.open = открыта; }
     основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
-    import('./render/music.js?v=23.90.65-species.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
+    import('./render/music.js?v=23.90.66-species.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
     основа.showHudToast('success', 'Настройки загружены', 'Всё уже применилось.');
   });
 
@@ -1338,7 +1349,7 @@ export function addSettingsUI() {
     // за собой окно и вёрстку отчёта. Версию пишем литералом — её
     // подменяет bump-version.cjs, как и во всех остальных импортах.
     try {
-      const mod = await import('./render/archive.js?v=23.90.65-species.1');
+      const mod = await import('./render/archive.js?v=23.90.66-species.1');
       mod.openArchiveDialog();
     } catch (e) {
       console.error('[TavernOS HUD] Архив не открылся:', e);
@@ -1463,6 +1474,13 @@ export function addSettingsUI() {
     settings.liteMode = e.target.value;
     основа.saveSettings(); // подключает и css/lite.css, если он стал нужен
     основа.applyThemeColors();
+  });
+  document.getElementById('hud-no-fx')?.addEventListener('change', (e) => {
+    settings.noFx = e.target.value;
+    if (settings.noFx === 'auto') присмотретьсяЗаново();
+    основа.saveSettings(); // подключает css/no-fx.css и css/lite.css
+    основа.applyThemeColors();
+    отразитьБезЭффектов();
   });
   document.getElementById('hud-hide-old-cards').addEventListener('change', (e) => {
     settings.hideOldCards = e.target.checked;
@@ -1692,7 +1710,7 @@ export function addSettingsUI() {
   [['hud-music-enable', 'enableMusic'], ['hud-music-auto', 'musicAuto'], ['hud-music-verify', 'musicVerify'], ['hud-music-line', 'musicSceneLine'], ['hud-music-player', 'musicPlayer']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.65-species.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
+      import('./render/music.js?v=23.90.66-species.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
     });
   });
   document.getElementById('hud-music-profile').addEventListener('change', (e) => { settings.musicProfileId = e.target.value || ''; основа.saveSettings(); });
@@ -1727,20 +1745,20 @@ export function addSettingsUI() {
     ['hud-music-free-fonau', 'musicFreeFonau'], ['hud-music-free-audius', 'musicFreeAudius'], ['hud-music-free-incompetech', 'musicFreeIncompetech'], ['hud-music-free-commons', 'musicFreeCommons']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.65-species.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
+      import('./render/music.js?v=23.90.66-species.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
     });
   });
   [['hud-music-liked-clear', 'musicLiked'], ['hud-music-banned-clear', 'musicBanned']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('click', async () => {
       if ((settings[ключ] || []).length && !await уверены({ текст: ключ === 'musicLiked' ? 'Весь список понравившихся треков очистится.' : 'Весь список запрещённых треков очистится.', кнопка: 'Очистить' })) return;
       settings[ключ] = []; основа.saveSettings(); вкусМузыки();
-      import('./render/music.js?v=23.90.65-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      import('./render/music.js?v=23.90.66-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
   [['hud-music-medieval', 'musicMedieval'], ['hud-music-style', 'musicStyle'], ['hud-music-source', 'musicSource']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.value; основа.saveSettings();
-      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.65-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.66-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
 

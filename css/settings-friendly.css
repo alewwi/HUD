@@ -234,3 +234,6 @@
   :is(.hud-sw, .hud-sw::after, .hud-shot img, .hud-set-more::before, .hud-set-toast, .hud-set-chipbtn, .hud-fix-btn) { transition: none !important; }
   .hud-meter-coin.is-new { animation: none !important; }
 }
+/* «Режим без эффектов»: что решил «авто» — своей строкой под выбором. */
+.hud-set-check > .hud-no-fx-now { flex: 1 1 100%; min-width: 0; font-size: 12px; line-height: 1.4; opacity: .72; }
+.hud-no-fx-now:empty { display: none; }

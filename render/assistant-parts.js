@@ -3,8 +3,8 @@
 // Мелочи окна ассистента: значки, узлы, права. Общие у самого окна
 // (render/assistant.js) и его панелей (render/assistant-menu.js).
 
-import { settings } from '../settings.js?v=23.90.65-species.1';
-import { т } from '../i18n.js?v=23.90.65-species.1';
+import { settings, меньшеДвижения } from '../settings.js?v=23.90.66-species.1';
+import { т } from '../i18n.js?v=23.90.66-species.1';
 
 export const ПРАВА = [['ask', 'спрашивать'], ['allow', 'разрешать'], ['deny', 'нельзя']];
 export const легкоЧитать = () => settings.assistantEasyRead === 'on' || (settings.assistantEasyRead !== 'off' && settings.settingsEasyRead === true);
@@ -93,7 +93,7 @@ export function листание(ряд, лента) {
     ряд.classList.toggle('has-prev', запас > 2 && лента.scrollLeft > 2);
     ряд.classList.toggle('has-next', запас > 2 && лента.scrollLeft < запас - 2);
   };
-  const плавно = () => (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  const плавно = () => (меньшеДвижения() ? 'auto' : 'smooth');
   for (const [класс, куда] of [['is-prev', -1], ['is-next', 1]]) ряд.querySelector('.' + класс).addEventListener('click', (e) => { e.stopPropagation(); лента.scrollBy({ left: куда * Math.max(120, лента.clientWidth * 0.75), behavior: плавно() }); });
   лента.addEventListener('scroll', края, { passive: true });
   лента.addEventListener('wheel', (e) => {

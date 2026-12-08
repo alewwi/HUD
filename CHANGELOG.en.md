@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.66-species.1 — 2026-12-08
+
+### Changed
+- The branch is updated to the main version 23.90.66: no-effects mode for weak computers. Details are in the 23.90.66 section below.
+
 ## 23.90.65-species.1 — 2026-12-08
 
 ### Changed
@@ -125,6 +130,13 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
   - Kicks come only for live-bearing species and follow the share of the species' term: a species with a short term feels them sooner, one with a long term later. Eggs inside don't kick.
   - Body cues of pregnancy follow that share too and stop once the eggs are laid.
   - Human week milestones ("first movements at week 18" and so on) are not suggested for such beings; the doctor visit reminder stays.
+
+## 23.90.66 — 2026-12-08
+
+### New
+- 🧊 **No-effects mode for weak computers.** If an open HUD card makes the whole Tavern lag (typing, menus, scrolling), this mode takes the extra load off: cards stay still, with no animations, glass or smooth transitions. Colors, drawings and block views stay. Settings → "If the Tavern lags" → "No-effects mode".
+  - "Auto" is the default. The mode turns itself on when the browser draws without a graphics card or the device can't keep up with the animations. The HUD tells you once, and the line under the setting shows whether the mode is on and why.
+  - "Turn on" and "Turn off" are there if you want to decide yourself. Each device has its own choice: your laptop doesn't change your phone.
 
 ## 23.90.65 — 2026-12-08
 

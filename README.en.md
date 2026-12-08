@@ -637,7 +637,7 @@ Settings are grouped — expand the one you need. Below is the essential part of
 
 **🎵 Scene music** (🤝 Helpers) — on/off and auto-refresh when the scene changes, profile, strip style, medieval music, the built-in player and sound source, checking tracks by search, how long to wait for a playlist, reply limit, your own prompt and context for picking.
 
-**🐢 If the Tavern lags** — lighter old cards, lazy tabs, speeding up two SillyTavern rules; for chats over 200 messages — Performance Mode and virtualization; a card limit. *🗜 Unload the chat* — full HUDs of old turns into separate SillyTavern files with turn summaries in their place; «↩ Restore all» puts them back.
+**🐢 If the Tavern lags** — 🧊 no-effects mode for weak computers, lighter old cards, lazy tabs, speeding up two SillyTavern rules; for chats over 200 messages — Performance Mode and virtualization; a card limit. *🗜 Unload the chat* — full HUDs of old turns into separate SillyTavern files with turn summaries in their place; «↩ Restore all» puts them back.
 
 **🗄 Archive cache** (🧳 Save and move) — "Clear cache": removes saved archive reports and reaction marks; settings, themes and avatars stay.
 
@@ -698,7 +698,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.65-species.1**:
+Test branch `species` — **23.90.66-species.1**:
 
 - 🧬 "Wellbeing" in the species form: own signs for each cycle phase and each carrying stage (start, middle, end); the HUD hints them to the model only while that phase or stage is on. ✨ "Come up with the wellbeing": the model writes the signs from the form and your wishes, and you can correct and accept the draft. Phases with clear names and no signs of their own get human cycle hints, and there are none at rest.
 
@@ -712,7 +712,9 @@ Test branch `species` — **23.90.65-species.1**:
 
 - 🧬 Species biology: a species questionnaire with its own cycle, conception and ways of carrying (live birth, egg laying, incubation); the HUD keeps the calendar itself and draws it in the card instead of the human cycle and pregnancy. Every field of the questionnaire has a "?" with an explanation. How to install — see "Test branch: species biology".
 
-The main version is **23.90.65**:
+The main version is **23.90.66**:
+
+- 🧊 "No-effects mode" for weak computers: no animations or glass, so the Tavern doesn't lag. It turns itself on when the browser draws without a graphics card or the device can't keep up.
 
 - ❓ Code in the Assistant's answers is readable now: field tags, chips, a setting opens with a tap. Opening the window for the first time no longer freezes the page.
 
