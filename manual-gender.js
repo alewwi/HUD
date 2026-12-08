@@ -1,12 +1,26 @@
 /* TavernOS HUD © 2026 alewwi · AGPL-3.0 */
 const поля = new Set(['Prg', 'Mns', 'Pp', 'Беременность', 'Цикл', 'Послеродовое']);
 const симптомы = /беременн|менстру|послеродов|после родов|овуляц|токсикоз|лактаци|месячны|pregnan|postpartum|after childbirth|menstrua|ovulat|morning sickness|lactat|breastfeed/iu;
+// 🐺 У омеги-мужчины ручной мужской пол убирает только месячные: ребёнка он носит.
+const поляЦикла = new Set(['Mns', 'Цикл']);
+const симптомыЦикла = /менстру|овуляц|месячны|menstrua|ovulat/iu;
 const клинические = new Set(['Ph', 'H', 'Ill', 'B', 'Физиология', 'Здоровье', 'Болезни и травмы', 'Тело']);
 const контекст = () => globalThis.SillyTavern?.getContext?.();
 const metadata = () => контекст()?.chatMetadata || контекст()?.chat_metadata;
 
 export function ручнойПол(кто, м = metadata()) {
   return м?.tavernosHudGender?.[кто] || '';
+}
+// Омега ли это (cast.js, только при включённом омегаверсе). кто — 'user' или
+// 'char:Имя'; о — его карточка из HUD, если она под рукой.
+let спроситьОмегу = null;
+export function подключитьОмегу(f) { спроситьОмегу = f; }
+export function омегаНосит(кто, о = null) {
+  try { return !!(спроситьОмегу && спроситьОмегу(кто, о)); } catch (_) { return false; }
+}
+/** Вручную отмечен мужчиной и выносить не может: беременности у него нет. */
+export function неНосит(кто, о = null) {
+  return ручнойПол(кто) === 'm' && !омегаНосит(кто, о);
 }
 export function записатьПол(кто, пол, м) {
   if (!м || !(кто === 'user' || /^char:.+/u.test(кто))) throw new Error('Не удалось определить карточку в чате');
@@ -22,23 +36,26 @@ export function записатьПол(кто, пол, м) {
 export function полДляМодели() {
   return Object.entries(metadata()?.tavernosHudGender || {}).map(([кто, пол]) =>
     (кто === 'user' ? '{{user}} (us)' : JSON.stringify(кто.slice(5))) + (пол === 'm'
-      ? ' is male. Omit Mns, Prg and Pp for him. ' + (кто === 'user' ? 'In UW, use his own anatomy and omit ch.' : 'In W, omit ch and vaginal lb.')
+      ? (омегаНосит(кто) ? ' is male and an omega: he has no periods — omit Mns for him — but he can carry a child, so keep Prg and Pp for him as usual whenever they apply. ' : ' is male. Omit Mns, Prg and Pp for him. ') + (кто === 'user' ? 'In UW, use his own anatomy and omit ch.' : 'In W, omit ch and vaginal lb.')
       : ' is female.')).join('\n');
 }
 
 // Only edit the selected owner's record. Unrelated clauses in health fields survive.
-export function очиститьКарточку(о, кто, убранное) {
+export function очиститьКарточку(о, кто, убранное, омега = омегаНосит(кто, о)) {
   if (!о || typeof о !== 'object') return false;
+  const лишние = омега ? поляЦикла : поля, приметы = омега ? симптомыЦикла : симптомы;
   let изменено = false;
   for (const [поле, значение] of Object.entries(о)) {
     let осталось;
-    if (!поля.has(поле)) {
+    if (!лишние.has(поле)) {
+      // Беременность и послеродовое омеги — его настоящие поля: слов в них не трогаем.
+      if (поля.has(поле)) continue;
       if (['N', 'Имя'].includes(поле)) continue;
       if (Array.isArray(значение)) {
         const части = значение.flatMap(элемент => {
           if (typeof элемент !== 'string') return [элемент];
           const запись = { [поле]: элемент };
-          очиститьКарточку(запись, кто);
+          очиститьКарточку(запись, кто, undefined, омега);
           return поле in запись ? [запись[поле]] : [];
         });
         if (части.length === значение.length && части.every((v, i) => v === значение[i])) continue;
@@ -51,7 +68,8 @@ export function очиститьКарточку(о, кто, убранное) {
       if (typeof значение !== 'string') continue;
       const части = значение.split(/;\s*|(?<=[.!?])\s+/u);
       const оставить = части.filter(часть => {
-        if (клинические.has(поле) && симптомы.test(часть)) return false;
+        if (клинические.has(поле) && приметы.test(часть)) return false;
+        if (омега) return true;
         return !свойФакт(часть, кто, контекст()?.name1) &&
           !/(?:^|[«“"])\s*(?:я\s+беремен(?:на|ен)|I(?: am|['’]m) pregnant)(?!\p{L})/iu.test(часть);
       });
@@ -120,6 +138,7 @@ export function применитьРучнойПол(hud) {
     const карточки = кто === 'user' ? [hud.us] : персонажи.filter(о => 'char:' + String(о?.N || '').trim() === кто);
     if (карточки.length > 1) continue;
     if (очиститьКарточку(карточки[0], кто)) изменено = true;
+    if (омегаНосит(кто, карточки[0])) continue;
     const игрок = контекст()?.name1;
     if (кто === 'user' && персонажи.some(о => String(о?.N || '').trim() === игрок)) continue;
     if (очиститьПамять(hud.me, кто, игрок)) изменено = true;

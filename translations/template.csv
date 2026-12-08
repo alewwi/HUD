@@ -342,6 +342,7 @@ Reply limit in the chat. Reasoning models need more,,Лимит ответа в 
 Correct character sex,,Уточнить пол персонажа,text,
 The model added this block and the HUD displayed it. Which sex should the HUD remember for this character?,,"Модель добавила этот блок, и HUD показал его в карточке. Какой пол запомнить для этого персонажа?",text,
 "remember this character as male and remove his cycle, pregnancy and postpartum records from the HUD, archive and model prompts",,"запомнить мужской пол и убрать цикл, беременность и послеродовые записи этого персонажа из HUD, архива и подсказок модели",text,
+remember this character as male and remove only the periods. This is an omega: pregnancy and postpartum records stay,,запомнить мужской пол и убрать только месячные. Это омега: беременность и записи после родов останутся,text,
 remember this character as female and keep the records,,запомнить женский пол и сохранить записи,text,
 Undo either choice using ↶ in the HUD header,,Оба решения можно отменить через ↶ в шапке HUD,text,
 Choice saved. Use ↶ to undo it,,Выбор сохранён. Отменить его можно через ↶,text,

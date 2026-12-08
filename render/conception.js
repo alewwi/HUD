@@ -17,16 +17,16 @@
 // переформулировка давала бы новый бросок — лишний шанс. Поэтому ключ —
 // время близости и партнёр, а первый бросок по этому ключу запоминается.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.65-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.65-omega.1';
-import { settings } from '../settings.js?v=23.90.65-omega.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.65-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.65-omega.1';
-import { ручнойПол } from '../manual-gender.js?v=23.90.65-omega.1';
-import { безМатки, омегаБезМесячных } from '../cast.js?v=23.90.65-omega.1';
-import { наСдвиг } from '../chat-shift.js?v=23.90.65-omega.1';
-import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.90.65-omega.1';
-import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.90.65-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.65-omega.2';
+import { namesLikelySame } from '../names.js?v=23.90.65-omega.2';
+import { settings } from '../settings.js?v=23.90.65-omega.2';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.65-omega.2';
+import { полеВкл } from '../deep-fields.js?v=23.90.65-omega.2';
+import { ручнойПол, неНосит } from '../manual-gender.js?v=23.90.65-omega.2';
+import { безМатки, омегаБезМесячных } from '../cast.js?v=23.90.65-omega.2';
+import { наСдвиг } from '../chat-shift.js?v=23.90.65-omega.2';
+import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.90.65-omega.2';
+import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.90.65-omega.2';
 
 const КЛЮЧ = 'tavernosHudConception';
 const РАЗДЕЛЫ_ПЛЮС = ['отцы', 'толчки', 'знают', 'имена'];
@@ -495,7 +495,7 @@ function пересчитатьТаблетки(х, кто, доля) {
 // ход — номер сообщения карточки, где близость записана в «Последнем сексе»
 // (не подставлена из прошлого): его ответ становится якорем броска.
 export function исходЗачатия(кто, риск, секс, { новый = true, обновлять = true, защитаОкончания = null, таблетки = null, ход = null } = {}) {
-  if (ручнойПол(кто) === 'm') return { кто, ключ: '', беременна: false, когда: '', этаБлизость: null, проверено: false, судьба: false, можноСудьбу: false };
+  if (неНосит(кто)) return { кто, ключ: '', беременна: false, когда: '', этаБлизость: null, проверено: false, судьба: false, можноСудьбу: false };
   const х = хранилище();
   кто = своёИмя(х, кто);
   const был = String(секс || '').trim() && !/^(empty|none|нет|не было)$/i.test(String(секс).trim());
@@ -807,7 +807,7 @@ export function скрытыеФактыЗачатия(сценаMs = null, сн
   const строки = [];
   // Мужчина не беременеет: запись, заведённая на него до починки пола, модели не уходит.
   const мужчина = (кто) => {
-    if (ручнойПол(кто)) return ручнойПол(кто) === 'm';
+    if (ручнойПол(кто)) return неНосит(кто);
     if (!снимок || typeof снимок !== 'object' || !кто) return false;
     const люди = [...(Array.isArray(снимок.cs) ? снимок.cs : []), ...(снимок.us && typeof снимок.us === 'object' ? [снимок.us] : [])];
     const з = кто === 'user' ? снимок.us : человекСнимка(снимок, String(кто).replace(/^char:/, ''));
@@ -937,7 +937,7 @@ export function скрытыеФактыЗачатия(сценаMs = null, сн
     // Близости до потери: про цикл после неё уже сказано выше.
     const потеря = потеряЧья(кто);
     if (потеря && (датаКубика === null || потеря.дата === null || датаКубика <= потеря.дата)) continue;
-    строки.push(`${имя(кто)} is NOT pregnant${при(когда)}: if anyone worries, the period comes on time and a test is negative.`);
+    строки.push(`${имя(кто)} is NOT pregnant${при(когда)}: if anyone worries, ${безМесячных(кто) ? 'the next heat comes as usual' : 'the period comes on time'} and a test is negative.`);
   }
   // Число и пол малышей — если игрок не выключил это в настройках.
   if (settings.babyFactsToModel !== 'off') {
@@ -1037,7 +1037,7 @@ export function типИзСюжета(текст) {
   return null;
 }
 export function плодыОт(кто, { вСюжете = false, изСюжета = '' } = {}) {
-  if (ручнойПол(кто) === 'm') return null;
+  if (неНосит(кто)) return null;
   const х = хранилище();
   if (!х || !кто) return null;
   кто = своёИмя(х, кто);
@@ -1395,7 +1395,7 @@ export function закрывшаяПотеря(кто, сценаMs = null, не
   return Number.isFinite(неделя) && сценаMs - неделя * 7 * ДЕНЬ_МС > п.дата ? null : п;
 }
 export function зарегистрироватьПотерю(кто, { когда = '', дата = null, вид = '', неделя = null, отец = '', вручную = false, часть = 0, текст: подробности = '', знают = '' } = {}) {
-  if (ручнойПол(кто) === 'm') return false;
+  if (неНосит(кто)) return false;
   const х = хранилище();
   if (!х || !кто) return false;
   кто = своёИмя(х, кто);
@@ -1546,7 +1546,7 @@ export function шансПотери(неделя, текст = '', потерь
 // без неё или переписали — а позже её нигде не было — эпизода больше нет:
 // модель не слышит «не выживет» о том, чего в сюжете не случилось.
 export function исходУгрозы(кто, { неделя = null, сценаMs = null, текст = '', ход = null } = {}) {
-  if (ручнойПол(кто) === 'm') return null;
+  if (неНосит(кто)) return null;
   const х = хранилище();
   if (!х || !кто) return null;
   кто = своёИмя(х, кто);
@@ -1705,7 +1705,7 @@ export function отцовство(кто, ход = null) {
   return о;
 }
 function конвертОтца(кто) {
-  if (ручнойПол(кто) === 'm') return null;
+  if (неНосит(кто)) return null;
   const х = хранилище();
   if (!х || !кто) return null;
   кто = своёИмя(х, кто);
@@ -1803,7 +1803,7 @@ function фактыОтцовства(х, имя, мужчина, прг = () =>
 
 /** Раздел «плюс» беременности (толчки, знают, имена — render/pregnancy-plus.js). */
 export function плюсБеременности(раздел, кто) {
-  if (!РАЗДЕЛЫ_ПЛЮС.includes(раздел) || ручнойПол(кто) === 'm') return null;
+  if (!РАЗДЕЛЫ_ПЛЮС.includes(раздел) || неНосит(кто)) return null;
   const х = хранилище();
   if (!х || !кто) return null;
   const к = своёИмя(х, кто);
@@ -1891,7 +1891,7 @@ export function режимРаскрытия() {
 }
 const выбрать = (ключ, список) => список[Math.floor(кубик(ключ) * список.length) % список.length];
 export function осмотрыБеременности(кто, { неделя = null, ход = null } = {}) {
-  if (ручнойПол(кто) === 'm') return [];
+  if (неНосит(кто)) return [];
   const х = хранилище();
   const режим = режимРаскрытия();
   if (!х || !кто || режим === 'medieval' || !Number.isFinite(неделя)) return [];
@@ -2020,7 +2020,7 @@ export function историяБеременностей() {
 // удалили или листнули — сверитьРодыПоЧату отменяет роды и возвращает её.
 // Кнопка «Роды состоялись» хода не передаёт: её отметка стоит, пока её не снимут.
 export function зарегистрироватьРоды(кто, { когда = '', дата = null, отец = '', знают = '', ход = null } = {}) {
-  if (ручнойПол(кто) === 'm') return false;
+  if (неНосит(кто)) return false;
   const х = хранилище();
   if (!х || !кто) return false;
   кто = своёИмя(х, кто);
@@ -2141,7 +2141,7 @@ export function деньРожденияМалыша(имя, предложен�
  * запомненной — значит, новая беременность: якорь ставим заново.
  */
 export function началоСрока(кто, { неделя = null, роды = null, сценаMs = null } = {}) {
-  if (ручнойПол(кто) === 'm') return null;
+  if (неНосит(кто)) return null;
   const х = хранилище();
   if (!х || !кто || !Number.isFinite(сценаMs)) return null;
   кто = своёИмя(х, кто);

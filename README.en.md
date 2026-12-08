@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.65-omega.1**:
+Test branch `omegaverse` — **23.90.65-omega.2**:
+
+- 🤰 A male omega's pregnancy no longer hides among the secrets, "Male" removes only the periods of an omega, and a pregnant omega has no "Conception risk".
 
 - 🍼 In baby traits a male omega who carries is now "Dad", not "Mom"; same-sex parents get their names next to the label; "fa: unknown" is no longer the father's name.
 

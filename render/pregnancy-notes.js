@@ -14,14 +14,14 @@
 //     напишет его в bnm.
 // Только когда в сюжете о беременности уже знают: тайну заметки не выдают.
 
-import { settings } from '../settings.js?v=23.90.65-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.65-omega.1';
-import { flattenFieldValue } from '../utils.js?v=23.90.65-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.65-omega.1';
-import { стариннаяЗабота } from '../era.js?v=23.90.65-omega.1';
-import { началоСрока, никтоНеЗнает, датаИзТекста, дм } from './conception.js?v=23.90.65-omega.1';
-import { выбранныеИмена } from './pregnancy-plus.js?v=23.90.65-omega.1';
-import { ручнойПол } from '../manual-gender.js?v=23.90.65-omega.1';
+import { settings } from '../settings.js?v=23.90.65-omega.2';
+import { полеВкл } from '../deep-fields.js?v=23.90.65-omega.2';
+import { flattenFieldValue } from '../utils.js?v=23.90.65-omega.2';
+import { namesLikelySame } from '../names.js?v=23.90.65-omega.2';
+import { стариннаяЗабота } from '../era.js?v=23.90.65-omega.2';
+import { началоСрока, никтоНеЗнает, датаИзТекста, дм } from './conception.js?v=23.90.65-omega.2';
+import { выбранныеИмена } from './pregnancy-plus.js?v=23.90.65-omega.2';
+import { неНосит } from '../manual-gender.js?v=23.90.65-omega.2';
 
 const ДЕНЬ = 864e5;
 const нота = (путь) => полеВкл(settings, 'nt.prg.' + путь);
@@ -74,7 +74,7 @@ export function заметкаБеременности({ снимок, сцен�
     // Тайна сюжета: пока никто не знает, ни вехи, ни визиты, ни имена.
     if (никтоНеЗнает(ч.prg)) continue;
     // Мужчина по ручной отметке — Prg у него ошибка модели, как и в conception.js.
-    if (ручнойПол(ч.кто) === 'm') continue;
+    if (неНосит(ч.кто)) continue;
     const wk = parseInt(текстМетки(ч.prg, 'wk'), 10);
     let lmp = null;
     try { lmp = началоСрока(ч.кто, { неделя: Number.isFinite(wk) ? wk : null, сценаMs: сцена }); } catch (_) { lmp = null; }

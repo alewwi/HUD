@@ -21,15 +21,15 @@
 // «После» в следующие ходы — пока nsfwPrompt не «никогда», как нейтральная
 // история близости в prompt.js.
 
-import { ручнойПол } from './manual-gender.js?v=23.90.65-omega.1';
-import { settings } from './settings.js?v=23.90.65-omega.1';
-import { полеВкл } from './deep-fields.js?v=23.90.65-omega.1';
-import { flattenFieldValue } from './utils.js?v=23.90.65-omega.1';
-import { namesLikelySame } from './names.js?v=23.90.65-omega.1';
-import { старина } from './era.js?v=23.90.65-omega.1';
-import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.65-omega.1';
-import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.65-omega.1';
-import { никтоНеЗнает } from './render/conception.js?v=23.90.65-omega.1';
+import { ручнойПол, омегаНосит } from './manual-gender.js?v=23.90.65-omega.2';
+import { settings } from './settings.js?v=23.90.65-omega.2';
+import { полеВкл } from './deep-fields.js?v=23.90.65-omega.2';
+import { flattenFieldValue } from './utils.js?v=23.90.65-omega.2';
+import { namesLikelySame } from './names.js?v=23.90.65-omega.2';
+import { старина } from './era.js?v=23.90.65-omega.2';
+import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.65-omega.2';
+import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.65-omega.2';
+import { никтоНеЗнает } from './render/conception.js?v=23.90.65-omega.2';
 
 const стр = (v) => String(flattenFieldValue(v) ?? '').trim();
 const ЗАГЛУШКА = /^(?:[\d\s.,:;%\/—–-]|empty|none|null|нет|пусто|n\/a)*$/iu;
@@ -195,8 +195,10 @@ function состояние(з, игрок, имя, общее) {
   // «👬 Мужские пары» — игрок мужчина: женских примет у него нет.
   const вручную = ручнойПол(игрок ? 'user' : 'char:' + String(з.N || имя).trim()) || (игрок && settings.malePairs === true ? 'm' : '');
   const цикл = вручную !== 'm' && вкл('enableMenstruation') && пол('Mns') ? стр(з.Mns) : '';
-  const берем = вручную !== 'm' && вкл('enablePregnancy') && пол('Prg') ? стр(з.Prg) : '';
-  const pp = вручную !== 'm' && вкл('enablePregnancy') && пол('Pp') ? стр(з.Pp) : '';
+  // 🐺 Омега-мужчина носит ребёнка и кормит: приметы беременности и «После родов» ему положены.
+  const носит = вручную !== 'm' || омегаНосит(игрок ? 'user' : 'char:' + String(з.N || имя).trim(), з);
+  const берем = носит && вкл('enablePregnancy') && пол('Prg') ? стр(з.Prg) : '';
+  const pp = носит && вкл('enablePregnancy') && пол('Pp') ? стр(з.Pp) : '';
   const ap = пол('Ap') ? стр(з.Ap) : '';
   const фазаЦикла = цикл && пол('Mns.phs') ? текстМетки(цикл, 'phs').toLowerCase() : '';
   let видСрок = null;

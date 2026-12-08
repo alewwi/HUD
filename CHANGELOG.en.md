@@ -4,6 +4,14 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.65-omega.2 — 2026-12-08
+
+### Fixed
+- 🤰 **A male omega's pregnancy no longer hides among the secrets.** The model now keeps it in the card even while nobody in the story knows. Before, the HUD's rules said men never get pregnant, so the model could write it only as a secret.
+- 👤 **"Male" removes only the periods of an omega.** The pregnancy and the records after birth stay. Before, choosing the male sex by hand erased them too.
+- 🎲 **A pregnant omega has no "Conception risk".** The HUD no longer shows the chance or rolls the dice for new intimacy while the pregnancy lasts.
+- ✨ Living details about pregnancy and the time after birth also work for an omega player with "Male pairs" on.
+
 ## 23.90.65-omega.1 — 2026-12-08
 
 ### Changed

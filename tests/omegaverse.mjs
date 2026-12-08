@@ -701,7 +701,7 @@ const ДЕНЬ = 864e5, ЧАС = 3600e3, МЕС = 30.44 * ДЕНЬ;
   Ж.состояниеЖара('char:Ира', { вторичный: 'omega', T: T0, ht: 'heat, day 1' });
   const бер = Ж.состояниеЖара('char:Ира', { вторичный: 'omega', T: T0 + 70 * ДЕНЬ, пауза: 'pregnant' });
   проверить('беременность: течки нет — фаза pregnant, без даты', бер.фаза === 'pregnant' && бер.след === null && х.люди['char:Ира'].пауза === 'pregnant');
-  проверить('беременность: шанс от течки — не «в течку»', Ж.шансЖара(бер).шанс === .04);
+  проверить('беременность: шанса зачатия от течки нет', Ж.шансЖара(бер) === null);
   const после = Ж.состояниеЖара('char:Ира', { вторичный: 'omega', T: T0 + 300 * ДЕНЬ, пауза: 'postpartum' });
   проверить('после родов: тоже пауза', после.фаза === 'postpartum');
   const снова = Ж.состояниеЖара('char:Ира', { вторичный: 'omega', T: T0 + 360 * ДЕНЬ });
@@ -835,6 +835,27 @@ const ДЕНЬ = 864e5, ЧАС = 3600e3, МЕС = 30.44 * ДЕНЬ;
   const почему = I.почемуРиск(р);
   проверить('зачатие: «почему» про течку, без дня цикла', почему.includes('Идёт течка') && !почему.includes('День цикла'), почему.slice(0, 400));
   проверить('зачатие: без течки блок омеги пуст', I.buildOmegaConception({}) === '');
+}
+
+// Отзыв тестера (08.12.2026): у беременного омеги под «течки нет до родов» висел
+// «Риск зачатия 4%», и HUD бросал кубик на новую близость.
+{
+  проверить('беременность: шанса от течки нет', Ж.шансЖара({ вид: 'heat', фаза: 'pregnant' }) === null && Ж.шансЖара({ вид: 'heat', фаза: 'postpartum' }) !== null);
+  const былоST = globalThis.SillyTavern;
+  const былоОкно = globalThis.window.SillyTavern;
+  for (const omegaCarry of ['women', 'classic']) {
+    const мета = {};
+    globalThis.SillyTavern = globalThis.window.SillyTavern = { getContext: () => ({ chat: [], chatMetadata: мета, chat_metadata: мета, name1: 'Лука', name2: 'Тимур', chatId: 'риск-' + omegaCarry, saveMetadataDebounced() {} }) };
+    const карточка = (ещё) => с({ omegaverse: true, omegaCarry, malePairs: false, enablePregnancy: true }, () => Ч.строкиКарточки({ 'Имя': 'Тимур', 'Пол': 'м', 'Внешность': 'М, 178 см',
+      'Вторичный пол': 'ss: omega; sc: мёд', 'Последний секс': '12.04.2027, 09:00; pr: Лука; en: внутрь', __датаСцены: 'пн, 12.04.2027', __времяСцены: '10:00', ...ещё }, 'Тимур', 'u1'));
+    const бросков = () => Object.keys(мета.tavernosHudConception?.броски || {}).length;
+    const бер = карточка({ 'Беременность': 'wk: 6; knw: nobody' });
+    проверить(`беременный омега (${omegaCarry}): течка на паузе, риска зачатия и кубика нет`, бер.includes('is-paused is-pregnant') && !бер.includes('hud-conception') && бросков() === 0, бер.slice(0, 300));
+    const нет = карточка({});
+    проверить(`  не беременный (${omegaCarry}): риск и кубик, как раньше`, нет.includes('hud-conception') && бросков() === 1, нет.slice(0, 300));
+  }
+  globalThis.SillyTavern = былоST;
+  globalThis.window.SillyTavern = былоОкно;
 }
 
 // Инструкция: режим и ht.
@@ -1106,6 +1127,86 @@ const ДЕНЬ = 864e5, ЧАС = 3600e3, МЕС = 30.44 * ДЕНЬ;
     const en = fs.readFileSync(ROOT + 'i18n-en.js', 'utf8');
     проверить('перевод: подписи примет, «Истинная», «без пары», «раньше: истинная пара»', ['чужой запах (омегаверс)', 'истинная пара (омегаверс)', 'разлука пары (омегаверс)', '"Истинная"', '"без пары"', '"раньше: истинная пара"'].every(s => en.includes(s)));
   }
+}
+
+// --- Омега-мужчина, отмеченный мужчиной вручную (отзыв тестера, 08.12.2026) -------
+// Ручной мужской пол (✎ «Пол», окошко «Уточнить пол») убирал у него
+// беременность, и модель слышала «Omit Prg»: оставалась одна течка.
+{
+  const Г = await м('manual-gender.js');
+  const былоST = globalThis.SillyTavern;
+  const мета = {}, чат = [];
+  globalThis.SillyTavern = { getContext: () => ({ chat: чат, chatMetadata: мета, name1: 'Эмиль', name2: 'Сорен', chatId: 'ручной-пол' }) };
+  const игрок = (ещё = {}) => ({ 'Пол': 'м', 'Внешность': 'М, 178 см', 'Вторичный пол': 'ss: omega; sc: мёд', 'Беременность': 'wk: 5; knw: nobody', 'Послеродовое': 'bf: breast', 'Цикл': 'cyd: 3', 'Физиология': 'токсикоз; ждёт месячные', ...ещё });
+  const показ = (u) => К.составДляПоказа({ characters: [], user: u }).user;
+  for (const omegaCarry of ['women', 'classic']) for (const malePairs of [false, true]) {
+    мета.tavernosHudGender = { user: 'm' };
+    с({ omegaverse: true, omegaCarry, malePairs }, () => {
+      const u = показ(игрок());
+      проверить(`ручной «м», омега (${omegaCarry}${malePairs ? ', мужские пары' : ''}): беременность и послеродовое на месте, цикла нет`, 'Беременность' in u && 'Послеродовое' in u && !('Цикл' in u), Object.keys(u).join());
+      проверить('  приметы беременности остались, слова о месячных ушли', /токсикоз/.test(u['Физиология']) && !/месячны/.test(u['Физиология']), u['Физиология']);
+      проверить('  выносить может', К.безМатки(игрок(), { игрок: true }) === false && Г.неНосит('user', игрок()) === false);
+      const сн = { cs: [], us: { sx: 'м', Ov: 'ss: omega', Prg: 'wk: 5', Mns: 'cyd: 3' } };
+      Г.применитьРучнойПол(сн); К.составСнимка(сн);
+      проверить('  снимок для модели: Prg есть, Mns нет', сн.us.Prg === 'wk: 5' && !('Mns' in сн.us), JSON.stringify(сн));
+      проверить('  модели: Prg ведём, Mns нет', /\{\{user\}\} \(us\) is male and an omega/.test(Г.полДляМодели()) && !/Omit Mns, Prg/.test(Г.полДляМодели()), Г.полДляМодели());
+    });
+  }
+  с({ omegaverse: true, omegaCarry: 'women', malePairs: false }, () => {
+    const hud = { cs: [], us: { Ov: 'ss: omega', Prg: 'wk: 5' }, me: { sec: ['Эмиль беременен', 'Сорен должен денег'] } };
+    Г.применитьРучнойПол(hud);
+    проверить('ручной «м», омега: секрет о беременности не стирается', hud.me.sec.length === 2, JSON.stringify(hud.me));
+    const а = показ(игрок({ 'Вторичный пол': 'ss: alpha' }));
+    проверить('ручной «м», альфа: беременности нет, как раньше', !('Беременность' in а) && !('Цикл' in а) && !('Послеродовое' in а));
+  });
+  // Ov пропал на ход: карточку ещё не рисовали — решает последний HUD чата.
+  globalThis.SillyTavern = { getContext: () => ({ chat: чат, chatMetadata: мета, name1: 'Эмиль', name2: 'Сорен', chatId: 'ручной-пол-2' }) };
+  const блок = (us, cs = []) => ({ is_user: false, mes: 'Текст.\n[HUD]\n' + JSON.stringify({ cs, us }) + '\n[/HUD]' });
+  чат.push(блок({ Ov: 'ss: omega; sc: мёд' }, [{ N: 'Тимур', Ov: 'ss: omega' }]), { is_user: true, mes: 'ок' }, блок({ A: '20' }, [{ N: 'Тимур', A: '30' }]));
+  мета.tavernosHudGender = { user: 'm', 'char:Тимур': 'm' };
+  с({ omegaverse: true, omegaCarry: 'women', malePairs: false }, () => {
+    проверить('Ov пропал: омегу помнит чат (игрок)', Г.омегаНосит('user') && !Г.неНосит('user'));
+    проверить('Ov пропал: омегу помнит чат (персонаж)', Г.омегаНосит('char:Тимур') && !Г.омегаНосит('char:Кто-то'));
+    чат[2] = блок({ Ov: 'empty' });
+    проверить('Ov пуст в последнем HUD — уже не омега', !Г.омегаНосит('user'));
+    чат[2] = блок({ Ov: 'ss: alpha' });
+    const до = Г.омегаНосит('user');
+    чат[2] = блок({ Ov: 'ss: omega' });
+    проверить('Ov сменили (та же длина сообщения) — видно сразу', до === false && Г.омегаНосит('user') === true);
+    чат[2] = { is_user: false, mes: '[HUD]\n{"us": {"Ov": сломано\n[/HUD]' };
+    проверить('сломанный HUD — берём прошлый, без ошибки', Г.омегаНосит('user') === true);
+  });
+  с({ omegaverse: false }, () => {
+    проверить('омегаверс выключен: ручной «м» убирает всё, как раньше', !('Беременность' in показ(игрок())) && Г.неНосит('user') && /Omit Mns, Prg and Pp/.test(Г.полДляМодели()));
+  });
+  // Снимок без имени игрока: Ov забыт на ход, мужские пары.
+  мета.tavernosHudGender = {};
+  чат.length = 0; чат.push(блок({ Ov: 'ss: omega' }), блок({ Prg: 'wk: 6' }));
+  globalThis.SillyTavern = { getContext: () => ({ chat: чат, chatMetadata: мета, name1: 'Эмиль', name2: 'Сорен', chatId: 'ручной-пол-3' }) };
+  с({ omegaverse: true, malePairs: true }, () => {
+    const сн = { cs: [], us: { sx: 'м', Prg: 'wk: 6' } };
+    К.составСнимка(сн);
+    проверить('мужские пары, Ov забыт на ход: Prg игрока-омеги в снимке остаётся', сн.us.Prg === 'wk: 6', JSON.stringify(сн));
+  });
+  // Мужчина только по имени: месячных у омеги тоже нет.
+  с({ omegaverse: true, omegaCarry: 'women' }, () => {
+    const о = К.составДляПоказа({ characters: [{ 'Имя': 'Тимур', 'Вторичный пол': 'ss: omega', 'Цикл': 'cyd: 3', 'Беременность': 'wk: 4' }], user: null }).characters[0];
+    проверить('омега, мужчина лишь по имени: цикла нет, беременность есть', !('Цикл' in о) && 'Беременность' in о, Object.keys(о).join());
+    const ж = К.составДляПоказа({ characters: [{ 'Имя': 'Зоя', 'Вторичный пол': 'ss: omega', 'Внешность': 'Ж, 165 см', 'Цикл': 'cyd: 3' }], user: null }).characters[0];
+    проверить('омега-женщина: цикл на месте', 'Цикл' in ж);
+  });
+  globalThis.SillyTavern = былоST;
+  // Инструкция: запрета «никогда у мужчины» рядом с омегаверсом нет.
+  for (const omegaCarry of ['women', 'classic']) {
+    const пр = собрать({ omegaverse: true, omegaCarry, enablePregnancy: true, malePairs: false });
+    проверить(`инструкция (${omegaCarry}): у мужчины-омеги Prg ведём и втайне`, !пр.includes('Never on a man') && пр.includes('A man gets it only if he is an omega') && пр.includes('never replaces Prg'));
+    проверить(`инструкция (${omegaCarry}): Mns не у омеги`, пр.includes(omegaCarry === 'classic' ? ', and never for an omega. ' : 'never for a male omega, though he can carry'));
+  }
+  const без = собрать({ omegaverse: false, enablePregnancy: true });
+  проверить('инструкция без омегаверса — прежними словами', без.includes('Never on a man: her husband, partner or the father gets no Prg — he is named in fa. \'wk:') && без.includes('not even she; cnd') && без.includes('who can have a cycle or a pregnancy') && !/omega/i.test(без));
+  // Живые детали: беременный омега-мужчина.
+  const cue = fs.readFileSync(ROOT + 'body-cues.js', 'utf8');
+  проверить('живые детали спрашивают, носит ли омега', /const носит = вручную !== 'm' \|\| омегаНосит/.test(cue));
 }
 
 console.log(`\nпроверок: ${проб}, провалов: ${провалов}`);

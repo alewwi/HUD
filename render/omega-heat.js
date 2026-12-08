@@ -31,11 +31,11 @@
 // Модель узнаёт календарь скрытыми фактами (скрытыеФактыЖара, prompt.js), а
 // кубик зачатия — шанс от течки (шансЖара, render/intimacy.js).
 
-import { settings } from '../settings.js?v=23.90.65-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.65-omega.1';
-import { текстыМира } from './canon.js?v=23.90.65-omega.1';
-import { примерМета } from '../sample-meta.js?v=23.90.65-omega.1';
-import { getSafeUserName } from '../utils.js?v=23.90.65-omega.1';
+import { settings } from '../settings.js?v=23.90.65-omega.2';
+import { namesLikelySame } from '../names.js?v=23.90.65-omega.2';
+import { текстыМира } from './canon.js?v=23.90.65-omega.2';
+import { примерМета } from '../sample-meta.js?v=23.90.65-omega.2';
+import { getSafeUserName } from '../utils.js?v=23.90.65-omega.2';
 
 // Имя игрока для поиска в bd: N из снимка, иначе имя персоны.
 const имяИгрока = (us) => String((us && us.N) || '').trim() || getSafeUserName();
@@ -1010,6 +1010,9 @@ export function истинныеДруг(ovА, имяА, ovБ, имяБ) {
 export const ШАНС_В_ТЕЧКУ = 0.6, ШАНС_ПЕРЕД_ТЕЧКОЙ = 0.2, ШАНС_ВНЕ_ТЕЧКИ = 0.04;
 export function шансЖара(с) {
   if (!с || с.вид !== 'heat') return null;
+  // Уже беременность: второй раз не забеременеть — ни риска, ни кубика, как у
+  // женского цикла на паузе (циклНаПаузе, render/character.js).
+  if (с.фаза === 'pregnant') return null;
   if (с.фаза === 'active') return { шанс: ШАНС_В_ТЕЧКУ, имя: 'течка', фаза: 'active' };
   if (с.фаза === 'pre') return { шанс: ШАНС_ПЕРЕД_ТЕЧКОЙ, имя: 'перед течкой', фаза: 'pre' };
   return { шанс: ШАНС_ВНЕ_ТЕЧКИ, имя: с.подавители ? 'на подавителях' : 'вне течки', фаза: с.фаза };
