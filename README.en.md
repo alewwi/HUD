@@ -698,7 +698,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.63-species.1**:
+Test branch `species` — **23.90.65-species.1**:
 
 - 🧬 "Wellbeing" in the species form: own signs for each cycle phase and each carrying stage (start, middle, end); the HUD hints them to the model only while that phase or stage is on. ✨ "Come up with the wellbeing": the model writes the signs from the form and your wishes, and you can correct and accept the draft. Phases with clear names and no signs of their own get human cycle hints, and there are none at rest.
 
@@ -712,7 +712,11 @@ Test branch `species` — **23.90.63-species.1**:
 
 - 🧬 Species biology: a species questionnaire with its own cycle, conception and ways of carrying (live birth, egg laying, incubation); the HUD keeps the calendar itself and draws it in the card instead of the human cycle and pregnancy. Every field of the questionnaire has a "?" with an explanation. How to install — see "Test branch: species biology".
 
-The main version is **23.90.63**:
+The main version is **23.90.65**:
+
+- ❓ Code in the Assistant's answers is readable now: field tags, chips, a setting opens with a tap. Opening the window for the first time no longer freezes the page.
+
+- 🎨 A theme file takes the HUD's whole look: colors, decorations, block views, tabs, the phone — everything except your own images. If each chat has its own look, it goes only to the chat where you installed it. ⟲ "Reset block views" resets just the views, the theme stays.
 
 - 🎨 The Assistant's window colours: by mode or like the HUD theme. 📚 "Fine settings" of a lorebook entry right on the card (place, depth, order, chance, secondary keys, the outlet macro), and the lorebook is chosen there too. 📖 The Assistant can read the lorebooks that are on in the chat by itself.
 

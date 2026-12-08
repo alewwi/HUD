@@ -1020,3 +1020,76 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as .hud-as-menu > .hud-as-note { opacity: .82; }
 .hud-modal.hud-as.hud-as-win.is-sheer .hud-as-menu .hud-as-search input[type="search"] { background: none !important; }
 .hud-modal.hud-as.hud-as-win.is-touch :is(.hud-as-try, .hud-as-card .hud-as-btn, .hud-as-make .hud-as-btn, .hud-as-ses-edit .hud-as-btn, .hud-as-field input) { min-height: 44px; }
+
+/* --- Код в ответах (assistant-code.js) ---
+   Бирка — поле HUD: лицо с названием, на обороте код. Маркер — название словами. Плашка —
+   кусочек кода. Распечатка — код на несколько строк: лента с перфорацией, строки через одну. */
+.hud-as-win .hud-ask-a { --cd: var(--md); --cd-paper: color-mix(in srgb, var(--cd) 13%, var(--hud-paper-2, #1b1a20)); --cd-ink: var(--hud-text, #fff); }
+.hud-as-win .hud-ask-a :is(.hud-as-code, .hud-as-print) { -webkit-tap-highlight-color: transparent; }
+.hud-as-win .hud-ask-a .hud-as-code { cursor: pointer; border-radius: 6px; }
+.hud-as-win .hud-ask-a .hud-as-code:focus-visible { outline: 2px solid var(--cd); outline-offset: 2px; }
+.hud-as-win .hud-ask-a :is(.hud-as-code.is-chip, .hud-as-code.is-chip span, .hud-as-tag-b, .hud-as-print:not(.is-text) .hud-as-print-in, .hud-as-print:not(.is-text) .hud-as-print-in span) { font-family: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace; letter-spacing: 0; word-spacing: 0; }
+
+/* Плашка */
+.hud-as-win .hud-ask-a .hud-as-code.is-chip { padding: .1em .42em .14em; font-size: .9em; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; color: inherit; background: var(--cd-paper); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cd) 30%, transparent); }
+.hud-as-win .hud-ask-a .hud-as-code.is-ok { background-color: color-mix(in srgb, var(--as-new) 24%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 0 0 1px var(--as-new); }
+.hud-as-win .hud-ask-a .hud-as-code.is-no { box-shadow: inset 0 0 0 1px var(--as-old); }
+.hud-as-win .hud-ask-a .hud-as-c-k { color: color-mix(in srgb, var(--cd) 66%, var(--cd-ink)); }
+.hud-as-win .hud-ask-a .hud-as-c-s { color: color-mix(in srgb, var(--as-new) 72%, var(--cd-ink)); }
+.hud-as-win .hud-ask-a .hud-as-c-n { color: color-mix(in srgb, var(--as-lore) 55%, var(--cd-ink)); }
+.hud-as-win .hud-ask-a .hud-as-c-t { color: color-mix(in srgb, var(--as-see) 62%, var(--cd-ink)); }
+
+/* Маркер */
+.hud-as-win .hud-ask-a .hud-as-code.is-mark { padding: 0 .18em; border-radius: 3px; font-weight: 600; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(color-mix(in srgb, var(--cd) 34%, transparent) 0 0) 0 94% / 100% 34% no-repeat; transition: background-size .18s ease; }
+.hud-as-win .hud-ask-a .hud-as-code.is-mark:is(.is-ok, .is-busy) { background-size: 100% 100%; }
+.hud-as-win .hud-ask-a .hud-as-code.is-mark.is-ok { background: linear-gradient(color-mix(in srgb, var(--as-new) 30%, transparent) 0 0) 0 94% / 100% 100% no-repeat; box-shadow: none; }
+
+/* Сноска: откуда это. Сообщение в ней открывается. */
+.hud-as-win .hud-ask-a .hud-as-src { font-size: .9em; color: color-mix(in srgb, var(--hud-text, #e6e6ee) 88%, var(--hud-paper-2, #1b1a20)); overflow-wrap: anywhere; }
+.hud-as-win .hud-ask-a .hud-as-code.is-go { border-radius: 3px; white-space: nowrap; color: color-mix(in srgb, var(--as-see) 66%, var(--cd-ink)); text-decoration: underline dotted 1.5px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); }
+.hud-as-win .hud-ask-a .hud-as-code.is-go::after { content: '\2197\FE0E'; margin-inline-start: .15em; font-size: .85em; display: inline-block; text-decoration: none; animation: hud-as-off 1s ease-in-out infinite paused; }
+.hud-as-win .hud-ask-a .hud-as-code.is-go:is(.is-ok, .is-no) { background: none; box-shadow: none; }
+.hud-as-win .hud-ask-a .hud-as-code.is-go.is-no { color: var(--as-old); text-decoration-style: wavy; }
+@keyframes hud-as-off { 0%, 100% { transform: none; } 50% { transform: translate(2px, -2px); } }
+
+/* Бирка: качается на своей дырочке, по нажатию переворачивается */
+.hud-as-win .hud-ask-a .hud-as-code.is-tag { --hole: .58em; position: relative; display: inline-grid; max-width: 100%; box-sizing: border-box; vertical-align: baseline; margin: .06em 0; font-size: .93em; line-height: 1.35; font-weight: 600; transform-style: preserve-3d; transform-origin: var(--hole) 50%; transform: perspective(340px) rotateX(0deg); transition: transform .42s cubic-bezier(.3, .7, .2, 1); animation: hud-as-sway 1.5s ease-in-out infinite paused; }
+.hud-as-win .hud-ask-a .hud-as-code.is-tag.is-turned { transform: perspective(340px) rotateX(180deg); }
+.hud-as-win .hud-ask-a :is(.hud-as-tag-a, .hud-as-tag-b) { grid-area: 1 / 1; display: block; min-width: 0; padding: .14em .6em .16em 1.36em; border-radius: 1em .42em .42em 1em; overflow-wrap: anywhere; color: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: radial-gradient(circle at var(--hole) 50%, var(--hud-paper-2, #1b1a20) 0 .17em, color-mix(in srgb, var(--cd) 85%, transparent) .2em .27em, transparent .31em) color-mix(in srgb, var(--cd) 24%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cd) 42%, transparent); }
+.hud-as-win .hud-ask-a .hud-as-tag-b { transform: rotateX(180deg); font-weight: 400; background-color: var(--cd-paper); }
+@keyframes hud-as-sway { 0%, 100% { rotate: 0deg; } 28% { rotate: 2.4deg; } 72% { rotate: -2.4deg; } }
+
+/* Распечатка */
+.hud-as-win .hud-ask-a .hud-as-print { margin: 4px 0 9px; border-radius: 11px; overflow: hidden; background: var(--cd-paper); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cd) 30%, transparent); }
+.hud-as-win .hud-ask-a .hud-as-print:last-child { margin-bottom: 2px; }
+.hud-as-win .hud-ask-a .hud-as-print-head { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 4px 0 14px; background: color-mix(in srgb, var(--cd) 15%, transparent); }
+.hud-as-win .hud-ask-a .hud-as-print-head b { flex: 1 1 auto; min-width: 0; font-size: 11.5px; line-height: 1.3; overflow-wrap: anywhere; }
+.hud-as-win .hud-ask-a .hud-as-print-in { --row: 1.6em; position: relative; box-sizing: border-box; padding: 5px 0; font-size: 12px; line-height: var(--row); overflow: hidden; }
+.hud-as-win .hud-ask-a .hud-as-print.is-text .hud-as-print-in { font-size: inherit; }
+.hud-as-win .hud-ask-a .hud-as-print-l { padding: 0 20px; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+/* Не влезло в строку — продолжение с отступом. */
+.hud-as-win .hud-ask-a .hud-as-print:not(.is-text) .hud-as-print-l { padding-inline-start: calc(20px + 2ch); text-indent: -2ch; }
+.hud-as-win .hud-ask-a .hud-as-print:not(.is-text) .hud-as-print-l:nth-child(even) { background: color-mix(in srgb, var(--cd) 5%, transparent); }
+.hud-as-win .hud-ask-a .hud-as-print-in::before, .hud-as-win .hud-ask-a .hud-as-print-in::after { content: ''; position: absolute; top: -16px; bottom: 0; width: 8px; pointer-events: none; background: radial-gradient(circle, color-mix(in srgb, var(--cd) 48%, transparent) 0 2.1px, transparent 2.6px) 50% 0 / 8px 16px repeat-y; animation: hud-as-paper 1.1s linear infinite paused; }
+.hud-as-win .hud-ask-a .hud-as-print-in::before { left: 5px; }
+.hud-as-win .hud-ask-a .hud-as-print-in::after { right: 5px; }
+@keyframes hud-as-paper { to { transform: translateY(16px); } }
+.hud-as-win .hud-ask-a .hud-as-print.is-long:not(.is-open) .hud-as-print-in { max-height: calc(var(--row) * 9); -webkit-mask: linear-gradient(#000 calc(100% - 3.4em), rgba(0, 0, 0, .12)); mask: linear-gradient(#000 calc(100% - 3.4em), rgba(0, 0, 0, .12)); }
+.hud-as-win .hud-ask-a .hud-as-print-more { display: block; width: 100%; min-height: 34px; margin: 0; padding: 4px 14px; border: 0; border-radius: 0; font: inherit; font-size: 12px; font-weight: 600; text-align: center; color: color-mix(in srgb, var(--cd) 60%, var(--cd-ink)); background: color-mix(in srgb, var(--cd) 8%, transparent); cursor: pointer; }
+.hud-as-win.is-touch .hud-ask-a .hud-as-print-more { min-height: 44px; }
+.hud-as-win .hud-ask-a .hud-as-print-more:focus-visible { outline: 2px solid var(--cd); outline-offset: -2px; }
+.hud-as-win .hud-ask-a .hud-as-code:is(.is-chip, .is-mark):active { opacity: .8; }
+.hud-as-win .hud-ask-a .hud-as-print.is-live :is(.hud-as-print-in)::before, .hud-as-win .hud-ask-a .hud-as-print.is-live :is(.hud-as-print-in)::after { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-as-win .hud-ask-a .hud-as-code.is-chip:not(.is-ok, .is-no):hover { background: color-mix(in srgb, var(--cd) 22%, var(--hud-paper-2, #1b1a20)); }
+  .hud-as-win .hud-ask-a .hud-as-code.is-mark:hover { background-size: 100% 100%; }
+  .hud-as-win .hud-ask-a .hud-as-code.is-tag:hover { animation-play-state: running; }
+  .hud-as-win .hud-ask-a .hud-as-code.is-go:hover { text-decoration-style: solid; }
+  .hud-as-win .hud-ask-a .hud-as-code.is-go:hover::after { animation-play-state: running; }
+  .hud-as-win .hud-ask-a .hud-as-print:hover .hud-as-print-in::before, .hud-as-win .hud-ask-a .hud-as-print:hover .hud-as-print-in::after { animation-play-state: running; }
+  .hud-as-win .hud-ask-a .hud-as-print-more:hover { background: color-mix(in srgb, var(--cd) 20%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .hud-as-win .hud-ask-a .hud-as-code.is-tag { transition: none; animation: none; } .hud-as-win .hud-ask-a .hud-as-code.is-go::after { animation: none; } .hud-as-win .hud-ask-a .hud-as-print-in::before, .hud-as-win .hud-ask-a .hud-as-print-in::after { animation: none; } }
+/* Отмечают на удаление: нажимается сообщение, а не код в нём. */
+.hud-as-win .hud-ask-log.is-picking :is(.hud-as-code, .hud-as-print-copy, .hud-as-print-more) { pointer-events: none; }

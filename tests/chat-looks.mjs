@@ -140,6 +140,55 @@ settings.tabHidden = ['phone']; settings.minimalBackup = { pillIcons: 'on' }; с
 чат = Т; имя = 'Тая'; В.видЧатаПриСмене();
 проверить('и возвращаются в своём', (settings.tabHidden || []).includes('phone') && settings.minimalBackup?.pillIcons === 'on');
 
+// --- Тема из файла — только в том чате, где её поставили --------------------------------
+{
+  const Ф = await м('theme-file.js');
+  const поставить = (vars) => { const п = Ф.видДоТемы(Object.keys(vars)); settings.customTheme = { label: 'Т', base: 'witch', file: true, vars }; Object.assign(settings, structuredClone(vars)); settings.themePreset = 'custom'; settings.themeBase = { id: 'witch', pal: '' }; settings.minimalBackup = null; Ф.записатьВидДоТемы(Object.keys(vars), п); сохранить(); };
+  const снять = (id) => { Ф.вернутьВидДоТемы(В.общееДляЧата); settings.themePreset = id; settings.themeBase = null; сохранить(); };
+  const в = (id) => { чат = id; имя = id.split(' ')[0]; В.видЧатаПриСмене(); };
+  const снимок = () => JSON.stringify(Object.fromEntries(В.КЛЮЧИ_ВИДА_ЧАТА(true).map(k => [k, settings[k] ?? null])));
+  const ПЕР = 'Перл - 1', ВТО = 'Вторая - 1', СВО = 'Своя - 1';
+  settings.themePreset = 'noir'; delete settings.weightView; delete settings.ageView; settings.showHints = true; settings.phoneDock = ['calls']; чат = ''; В.видЧатаПриСмене(); settings.themePreset = 'noir'; delete settings.weightView; settings.showHints = true; settings.phoneDock = ['calls']; сохранить(); В.сделатьОбщим();
+  в(СВО); settings.themePreset = 'vamp'; сохранить(); const своя = снимок();
+  в(ВТО); const вторая = снимок();
+  в(ПЕР);
+  const ТЕМА = { weightView: 'silhouette', showHints: false, phoneDock: ['messages'], phoneWidgets: null, phoneHeight: 700, accentColor: '#d9a6b8', tabHidden: ['dreams'], iconSet: 'svg' };
+  поставить(ТЕМА);
+  const сТемой = снимок();
+  в(ВТО); проверить('тема из файла: чат без своего вида не изменился ни в чём', снимок() === вторая, снимок());
+  в(СВО); проверить('тема из файла: чат со своим видом не изменился ни в чём', снимок() === своя);
+  чат = ''; В.видЧатаПриСмене(); проверить('тема из файла: стартовый экран прежний', settings.showHints === true && settings.themePreset === 'noir' && settings.weightView !== 'silhouette');
+  в(ПЕР); проверить('тема из файла: в своём чате она на месте целиком', снимок() === сТемой);
+  // Общая настройка, поменянная в другом чате, — для всех, кроме чата с темой.
+  в(ВТО); settings.phoneDock = ['camera']; сохранить();
+  проверить('подсказки и телефон, как раньше, общие: своего вида чату не заводят', !settings.chatLooks[ВТО]);
+  в(СВО); проверить('правка телефона в одном чате видна и в другом', settings.phoneDock[0] === 'camera');
+  в(ПЕР); проверить('но не в чате с темой из файла', settings.phoneDock[0] === 'messages');
+  settings.phoneHeight = 640; сохранить(); в(ВТО); проверить('правка в чате с темой наружу не выходит', settings.phoneHeight !== 640);
+  // Перезагрузка страницы в чате с темой: модуль с нуля, настройки с диска.
+  в(ПЕР);
+  const сДиска = JSON.parse(JSON.stringify(settings));
+  for (const k of Object.keys(settings)) delete settings[k];
+  Object.assign(settings, сДиска);
+  const В2 = await import('file:///' + path.join(КОРЕНЬ, 'chat-looks.js').replace(/\\/g, '/') + '?v=' + ВЕРСИЯ + '&2');
+  В2.подключитьВидЧатов({ saveSettings: () => В2.запомнитьВидЧата() });
+  В2.видЧатаПриСмене();
+  проверить('перезагрузка: тема в своём чате', settings.weightView === 'silhouette' && settings.phoneDock[0] === 'messages' && settings.phoneHeight === 640);
+  чат = ВТО; имя = 'Вторая'; В2.видЧатаПриСмене();
+  проверить('перезагрузка: в другой чат ничего не перешло', settings.weightView !== 'silhouette' && settings.phoneDock[0] === 'camera' && settings.phoneHeight !== 640 && settings.showHints === true && settings.themePreset === 'noir');
+  // Ушли с темы — чат снова как все.
+  в(ПЕР); снять('vamp');
+  проверить('ушли с темы: общее — как у всех, вид свой', settings.phoneDock[0] === 'camera' && settings.showHints === true && settings.weightView !== 'silhouette' && settings.phoneHeight !== 640);
+  // Тему сделали общей: чат со своим видом её не получает.
+  в(ПЕР); поставить(ТЕМА); В.сделатьОбщим();
+  в(ВТО); проверить('«Сделать общим»: чат без своего вида получает тему целиком', settings.weightView === 'silhouette' && settings.phoneDock[0] === 'messages');
+  в(СВО); проверить('«Сделать общим»: чат со своим видом — нет', settings.weightView !== 'silhouette' && settings.phoneDock[0] === 'camera' && settings.showHints === true);
+  // Старый вид чата, записанный до этой версии: видов блоков в нём нет.
+  settings.chatLooks['Старый - 1'] = { name: 'Старый', at: Date.now(), vars: { themePreset: 'ocean' } };
+  settings.lookCommon = { themePreset: 'noir' };
+  в(ПЕР); в('Старый - 1'); проверить('старый вид чата: виды блоков прошлого чата не переезжают', settings.themePreset === 'ocean' && settings.weightView === undefined && settings.phoneDock[0] !== 'messages');
+}
+
 // Выключено — оформление одно.
 settings.lookPerChat = false;
 чат = 'Тео - 2026-11-03@09h00m';

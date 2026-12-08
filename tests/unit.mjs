@@ -6829,8 +6829,9 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     проверить('рамка сообщений, нарисованная темой, — свечение и рамки HUD', ст.glowColor === '#ff3232' && /^#[0-9a-f]{6}$/.test(ст.cardBorderColor));
     const наБелом = Кн.наложить({ ...Кн.разобратьЦвет(ст.cardBgStart), a: ст.cardBgAlpha / 100 }, { r: 255, g: 255, b: 255, a: 1 });
     проверить('стекло поверх белых обоев — текст всё равно читается', Кн.контраст(ст.textColor, наБелом) >= 4.5, String(ст.cardBgAlpha));
-    const файл = Тм.parseThemeFile(JSON.stringify({ vars: { cardRadius: 15, cardBorderColor: '#aabbcc' } }));
-    проверить('файл темы: скругление и рамка доезжают, мусор — нет', файл.vars.cardRadius === 15 && файл.vars.cardBorderColor === '#aabbcc' && Тм.parseThemeFile(JSON.stringify({ vars: { cardRadius: '9px;x', cardBorderColor: 'red;' } })) === null);
+    const Тф = await модуль('theme-file.js');
+    const файл = Тф.parseThemeFile(JSON.stringify({ vars: { cardRadius: 15, cardBorderColor: '#aabbcc' } }));
+    проверить('файл темы: скругление и рамка доезжают, мусор — нет', файл.vars.cardRadius === 15 && файл.vars.cardBorderColor === '#aabbcc' && Тф.parseThemeFile(JSON.stringify({ vars: { cardRadius: '9px;x', cardBorderColor: 'red;' } })) === null);
     const серая = { ...тёмная, quote: 'rgb(170, 170, 170)', underline: 'rgb(224, 224, 224)', border: 'rgba(120, 120, 120, 1)', em: 'rgb(120, 120, 120)' };
     const { vars: v } = Тт.темаИзЗамера(серая);
     проверить('серая тема остаётся серой: акцент — цвет цитат', v.accentColor === '#aaaaaa');
@@ -6879,7 +6880,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     const ев = fs.readFileSync(path.join(КОРЕНЬ, 'events.js'), 'utf8'), кс = fs.readFileSync(path.join(КОРЕНЬ, 'customize.js'), 'utf8');
     проверить('«Шаг вперёд» рядом с «Шагом назад», новая правка его обнуляет', кс.includes('data-theme-act="redo"') && ев.includes("act === 'redo'") && ев.includes('впередВида.length = 0'));
     проверить('кнопка «Как в Таверне» стоит под рядом тем', кс.indexOf('hud-theme-tavern-row') > кс.indexOf('hud-theme-presets-row'));
-    проверить('уход с «Как в Таверне» возвращает свои размеры, шаг помнит замер', ев.includes('settings.tavernBefore[k]') && ев.includes("['tavernThemeVars', 'tavernBefore']"));
+    проверить('уход с «Как в Таверне» возвращает свои размеры, шаг помнит замер', ев.includes('settings.tavernBefore[k]') && ев.includes("['tavernThemeVars', 'tavernBefore', 'themeBefore', 'themeBase']"));
   }
 }
 

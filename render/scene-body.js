@@ -11,9 +11,9 @@
 // Отметки на силуэте + x-ray в разрезе (ниже по файлу).
 // Чистые функции без DOM; встраивает buildHeatMap (render/intimacy.js).
 
-import { безВещи, ЛЕЖИТ_ОТДЕЛЬНО, БЕЗ_ВЕРХА } from './body-layers.js?v=23.90.63-species.1';
-import { ДЛИННЫЙ_ВЕРХ } from './body-art.js?v=23.90.63-species.1';
-import { settings } from '../settings.js?v=23.90.63-species.1';
+import { безВещи, ЛЕЖИТ_ОТДЕЛЬНО, БЕЗ_ВЕРХА } from './body-layers.js?v=23.90.65-species.1';
+import { ДЛИННЫЙ_ВЕРХ } from './body-art.js?v=23.90.65-species.1';
+import { settings } from '../settings.js?v=23.90.65-species.1';
 
 const текст = (v) => String(v ?? '').trim();
 const слово = (s) => new RegExp('(?<![\\p{L}])(?:' + s + ')', 'iu');
@@ -1191,7 +1191,7 @@ export function блокТемпа(т, тело = {}) {
    кости, органы, каналы, инструмент и ход в такт темпу. Здесь только
    делегирование — сюда приходят из intimacy.js (карта тела) и отсюда же
    берёт картинку блок темпа. */
-import { xrayПенетрации, длинаУзора, темпСнаружи } from './xray.js?v=23.90.63-species.1';
+import { xrayПенетрации, длинаУзора, темпСнаружи } from './xray.js?v=23.90.65-species.1';
 export { xrayПенетрации };
 
 /* =========================================================================

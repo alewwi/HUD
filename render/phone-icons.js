@@ -14,10 +14,10 @@
 // фон. Кожа на портретах остаётся живой. Только свой набор в своей теме с
 // родными цветами показывается как нарисован.
 
-import { settings } from '../settings.js?v=23.90.63-species.1';
-import { эпоха, явнаяМагия } from '../era.js?v=23.90.63-species.1';
-import { видБлока } from './views.js?v=23.90.63-species.1';
-import { getTheme } from '../themes.js?v=23.90.63-species.1';
+import { settings, темаВида } from '../settings.js?v=23.90.65-species.1';
+import { эпоха, явнаяМагия } from '../era.js?v=23.90.65-species.1';
+import { видБлока } from './views.js?v=23.90.65-species.1';
+import { getTheme } from '../themes.js?v=23.90.65-species.1';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const НАБОРЫ = ['kawaii', 'academia', 'vamp', 'cyberpunk', 'noir', 'medieval', 'fantasy', 'mafia', 'web1', 'cottage', 'ice', 'ocean', 'steampunk', 'dieselpunk', 'solarpunk', 'biopunk', 'spaceopera', 'japan', 'egypt', 'western', 'pirate', 'witch', 'voodoo', 'spacehorror', 'darkroom', 'teaparty', 'bujo'];
@@ -37,7 +37,7 @@ export function наборТелефона() {
   const вид = видБлока('phoneIconsView');
   if (вид === 'plain') return '';
   // Современное фэнтези с явной магией на «Авто» — набор «Фэнтези», если у темы набор не колдовской сам.
-  const имя = вид === 'auto' ? (эпоха() === 'fantasy-modern' && явнаяМагия() && !ЧАРОДЕЙСКИЕ.includes(settings.themePreset) ? 'fantasy' : settings.themePreset) : вид;
+  const имя = вид === 'auto' ? (эпоха() === 'fantasy-modern' && явнаяМагия() && !ЧАРОДЕЙСКИЕ.includes(темаВида()) ? 'fantasy' : темаВида()) : вид;
   return НАБОРЫ.includes(имя) ? имя : '';
 }
 
@@ -192,7 +192,7 @@ const то = (a, b) => String(a || '').toLowerCase() === String(b || '').toLower
 function подготовить(имя) {
   const набор = загружено.get(имя);
   const ц = цветаТемы();
-  const своя = имя === settings.themePreset;
+  const своя = имя === темаВида();
   const ключ = [ц.акцент, ц.фон1, ц.фон2, своя].join('|');
   const было = раскрашено.get(имя);
   if (было && было.ключ === ключ) return было;
