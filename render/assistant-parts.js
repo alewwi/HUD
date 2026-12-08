@@ -3,8 +3,8 @@
 // Мелочи окна ассистента: значки, узлы, права. Общие у самого окна
 // (render/assistant.js) и его панелей (render/assistant-menu.js).
 
-import { settings } from '../settings.js?v=23.90.65-omega.2';
-import { т } from '../i18n.js?v=23.90.65-omega.2';
+import { settings } from '../settings.js?v=23.90.65-omega.3';
+import { т } from '../i18n.js?v=23.90.65-omega.3';
 
 export const ПРАВА = [['ask', 'спрашивать'], ['allow', 'разрешать'], ['deny', 'нельзя']];
 export const легкоЧитать = () => settings.assistantEasyRead === 'on' || (settings.assistantEasyRead !== 'off' && settings.settingsEasyRead === true);

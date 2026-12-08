@@ -12,31 +12,32 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.90.65-omega.2';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.65-omega.2';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.65-omega.2';
-import { безЧужихПереписок } from './phone-foreign.js?v=23.90.65-omega.2';
+import { settings } from './settings.js?v=23.90.65-omega.3';
+import { омегаверсВкл, мужчиныНосят } from './omega-chat.js?v=23.90.65-omega.3';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.65-omega.3';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.65-omega.3';
+import { безЧужихПереписок } from './phone-foreign.js?v=23.90.65-omega.3';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.90.65-omega.2';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.65-omega.2';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.65-omega.2';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.65-omega.2';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.90.65-omega.2';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.65-omega.2';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.65-omega.2';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.65-omega.2';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.65-omega.2';
-import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.65-omega.2';
-import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.65-omega.2';
-import { убранноеИзЗаживления } from './turn-notes.js?v=23.90.65-omega.2';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.65-omega.2';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.90.65-omega.2';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.65-omega.2';
+import { тМодели as т } from './i18n.js?v=23.90.65-omega.3';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.65-omega.3';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.65-omega.3';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.65-omega.3';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.90.65-omega.3';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.65-omega.3';
+import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.65-omega.3';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.65-omega.3';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.65-omega.3';
+import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.65-omega.3';
+import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.65-omega.3';
+import { убранноеИзЗаживления } from './turn-notes.js?v=23.90.65-omega.3';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.65-omega.3';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.90.65-omega.3';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.65-omega.3';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.90.65-omega.2';
-import { составСнимка } from './cast.js?v=23.90.65-omega.2';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.90.65-omega.2';
-import { желаниеВТексте } from './body-cues.js?v=23.90.65-omega.2';
+import { применитьРучнойПол } from './manual-gender.js?v=23.90.65-omega.3';
+import { составСнимка } from './cast.js?v=23.90.65-omega.3';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.90.65-omega.3';
+import { желаниеВТексте } from './body-cues.js?v=23.90.65-omega.3';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -396,14 +397,15 @@ export function собратьСнимок(текстБлока) {
   безПотерянной(к.us, 'user');
   if (выкл('enableMenstruation')) поПерсонажам(['Mns']);
   // Омегаверс выключен — старый вторичный пол модели не показываем, иначе она пишет его дальше.
-  if (settings.omegaverse !== true) поПерсонажам(['Ov']);
+  if (!омегаверсВкл()) поПерсонажам(['Ov']);
   // «👬 Мужские пары»: у игрока в снимке нет женской анатомии — цикла,
   // беременности, послеродового, груди и влаги в UW, иначе модель перепишет
   // их из старого хода. Без настройки нет ануса (as:) — ни у кого.
   const безМеток = (v, коды) => typeof v === 'string' ? v.split(';').filter(ч => !new RegExp(`^\\s*(?:${коды})\\s*:`, 'i').test(ч)).join(';').trim() : v;
   if (settings.malePairs === true) {
-    // 🐺 Омегаверс: беременность и послеродовое игрока-омеги остаются (cast.js решает, омега ли он).
-    if (объект(к.us)) { убрать(к.us, settings.omegaverse === true ? ['Mns'] : ['Mns', 'Prg', 'Pp']); if ('UW' in к.us) к.us.UW = безМеток(к.us.UW, 'lb|ch'); if ('sx' in к.us) к.us.sx = 'м'; }
+    // 🐺 Омегаверс: беременность и послеродовое игрока-омеги остаются (cast.js решает, омега ли он);
+    // 🤰 мужчины могут беременеть — тоже.
+    if (объект(к.us)) { убрать(к.us, омегаверсВкл() || мужчиныНосят() ? ['Mns'] : ['Mns', 'Prg', 'Pp']); if ('UW' in к.us) к.us.UW = безМеток(к.us.UW, 'lb|ch'); if ('sx' in к.us) к.us.sx = 'м'; }
   } else {
     (Array.isArray(к.cs) ? к.cs : []).forEach(c => { if (объект(c) && 'W' in c) c.W = безМеток(c.W, 'as'); });
     if (объект(к.us) && 'UW' in к.us) к.us.UW = безМеток(к.us.UW, 'as');

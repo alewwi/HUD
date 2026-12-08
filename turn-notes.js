@@ -21,38 +21,39 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.90.65-omega.2';
-import { английский } from './i18n.js?v=23.90.65-omega.2';
-import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.65-omega.2';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.65-omega.2';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.65-omega.2';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.65-omega.2';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.65-omega.2';
-import { истокПриметы } from './cue-sources.js?v=23.90.65-omega.2';
-import { статусОбещания } from './hud-expand.js?v=23.90.65-omega.2';
-import { полеВкл } from './deep-fields.js?v=23.90.65-omega.2';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.65-omega.2';
-import { namesLikelySame } from './names.js?v=23.90.65-omega.2';
-import { датаИзТекста, дм } from './render/conception.js?v=23.90.65-omega.2';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.65-omega.2';
-import { разборХода } from './render/carryover.js?v=23.90.65-omega.2';
-import { праздникиГода } from './render/holidays.js?v=23.90.65-omega.2';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.65-omega.2';
-import { заметкаМеста } from './render/place-lore.js?v=23.90.65-omega.2';
-import { заметкаПоста } from './render/almanac.js?v=23.90.65-omega.2';
-import { заметкаСил } from './render/powers.js?v=23.90.65-omega.2';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.65-omega.2';
-import { веществаЧеловека } from './body-cues.js?v=23.90.65-omega.2';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD, несовершеннолетний, партнёрБлизости } from './body-cues.js?v=23.90.65-omega.2';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.90.65-omega.2';
-import { истинныеДруг, параПоМетке } from './render/omega-heat.js?v=23.90.65-omega.2';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.65-omega.2';
-import { правкаПоля } from './player-edits.js?v=23.90.65-omega.2';
+import { settings } from './settings.js?v=23.90.65-omega.3';
+import { омегаверсВкл } from './omega-chat.js?v=23.90.65-omega.3';
+import { английский } from './i18n.js?v=23.90.65-omega.3';
+import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.65-omega.3';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.65-omega.3';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.65-omega.3';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.65-omega.3';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.65-omega.3';
+import { истокПриметы } from './cue-sources.js?v=23.90.65-omega.3';
+import { статусОбещания } from './hud-expand.js?v=23.90.65-omega.3';
+import { полеВкл } from './deep-fields.js?v=23.90.65-omega.3';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.65-omega.3';
+import { namesLikelySame } from './names.js?v=23.90.65-omega.3';
+import { датаИзТекста, дм } from './render/conception.js?v=23.90.65-omega.3';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.65-omega.3';
+import { разборХода } from './render/carryover.js?v=23.90.65-omega.3';
+import { праздникиГода } from './render/holidays.js?v=23.90.65-omega.3';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.65-omega.3';
+import { заметкаМеста } from './render/place-lore.js?v=23.90.65-omega.3';
+import { заметкаПоста } from './render/almanac.js?v=23.90.65-omega.3';
+import { заметкаСил } from './render/powers.js?v=23.90.65-omega.3';
+import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.65-omega.3';
+import { веществаЧеловека } from './body-cues.js?v=23.90.65-omega.3';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD, несовершеннолетний, партнёрБлизости } from './body-cues.js?v=23.90.65-omega.3';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.90.65-omega.3';
+import { истинныеДруг, параПоМетке } from './render/omega-heat.js?v=23.90.65-omega.3';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.65-omega.3';
+import { правкаПоля } from './player-edits.js?v=23.90.65-omega.3';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.65-omega.2';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.65-omega.2';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.65-omega.2';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.65-omega.2';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.65-omega.3';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.65-omega.3';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.65-omega.3';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.65-omega.3';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -1074,7 +1075,7 @@ function заметкаДеталей(х, снимок, цель, имяИгро
   };
   const тугостьУ = (с) => { const п = пары.find(п => п.чей === с.имя); return п ? ощущения.get(п).тугость : null; };
   // 🐺 Омегаверс: чужой запах, истинная пара, разлука связанной пары (омегаСцены выше).
-  const омега = settings.omegaverse === true ? омегаСцены(х, люди, снимок, цель, чат) : null;
+  const омега = омегаверсВкл() ? омегаСцены(х, люди, снимок, цель, чат) : null;
   const общее = общееСцены(снимок, люди, { бой, nsfw, недавноБыло, размер, тугостьУ, омега,
     первый: (с) => х.детали[`${с.имя}|@первый`] || null, первыйБыл: (с) => х.детали[`${с.имя}|@первыйБыл`] || null });
   // Откат после стимулятора: 2 — первые ответы после выведения (или откат уже

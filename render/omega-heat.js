@@ -31,11 +31,12 @@
 // Модель узнаёт календарь скрытыми фактами (скрытыеФактыЖара, prompt.js), а
 // кубик зачатия — шанс от течки (шансЖара, render/intimacy.js).
 
-import { settings } from '../settings.js?v=23.90.65-omega.2';
-import { namesLikelySame } from '../names.js?v=23.90.65-omega.2';
-import { текстыМира } from './canon.js?v=23.90.65-omega.2';
-import { примерМета } from '../sample-meta.js?v=23.90.65-omega.2';
-import { getSafeUserName } from '../utils.js?v=23.90.65-omega.2';
+import { settings } from '../settings.js?v=23.90.65-omega.3';
+import { омегаверсВкл } from '../omega-chat.js?v=23.90.65-omega.3';
+import { namesLikelySame } from '../names.js?v=23.90.65-omega.3';
+import { текстыМира } from './canon.js?v=23.90.65-omega.3';
+import { примерМета } from '../sample-meta.js?v=23.90.65-omega.3';
+import { getSafeUserName } from '../utils.js?v=23.90.65-omega.3';
 
 // Имя игрока для поиска в bd: N из снимка, иначе имя персоны.
 const имяИгрока = (us) => String((us && us.N) || '').trim() || getSafeUserName();
@@ -1064,7 +1065,7 @@ const частьОв = (ov, код) => (String(ov || '').match(new RegExp(`(?:^|
  * видВторичного — разбор ss из Ov (render/omegaverse.js).
  */
 export function скрытыеФактыЖара(снимок, T, видВторичного, источник = '') {
-  if (settings.omegaverse !== true || !снимок || typeof снимок !== 'object' || !Number.isFinite(T)) return '';
+  if (!омегаверсВкл() || !снимок || typeof снимок !== 'object' || !Number.isFinite(T)) return '';
   const люди = [
     ...(Array.isArray(снимок.cs) ? снимок.cs : []).filter(c => c && typeof c === 'object').map(c => ({ кто: 'char:' + String(c.N || '').trim(), имя: String(c.N || '').trim(), ov: c.Ov, bs: c.Bs, пауза: паузаИз(c.Prg, c.Pp) })),
     ...(снимок.us && typeof снимок.us === 'object' ? [{ кто: 'user', имя: '{{user}}', ключ: имяИгрока(снимок.us), ov: снимок.us.Ov, bs: снимок.us.Bs, пауза: паузаИз(снимок.us.Prg, снимок.us.Pp) }] : []),

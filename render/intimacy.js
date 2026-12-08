@@ -13,30 +13,30 @@
 // карточки ненадёжны — у неё content-visibility, и браузер может не
 // двигать их время.
 
-import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.65-omega.2';
-import { namesLikelySame } from '../names.js?v=23.90.65-omega.2';
-import { разобратьХод } from './carryover.js?v=23.90.65-omega.2';
-import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.90.65-omega.2';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.65-omega.2';
-import { исходЗачатия, датаИзТекста, недавняяБлизость, близостьЧерезПолночь, датаБлизостиПоСцене, деньОтОвуляции, ЖИЗНЕСПОСОБНЫЙ_ЦИКЛ } from './conception.js?v=23.90.65-omega.2';
-import { таблеткиПосле, запомненнаяТаблетка, доляТаблетки, видСредства, имяСредства, моментБлизости, длинаЧата, средствоПринято } from './morning-pill.js?v=23.90.65-omega.2';
-import { блокПлодов } from './fetus.js?v=23.90.65-omega.2';
-import { кровотечение } from './fertility.js?v=23.90.65-omega.2';
-import { settings } from '../settings.js?v=23.90.65-omega.2';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези } from '../era.js?v=23.90.65-omega.2';
-import { английский, т as тЯз } from '../i18n.js?v=23.90.65-omega.2';
-import { имяЗначка, значкиВключены } from './hud-icons.js?v=23.90.65-omega.2';
-import { полЧеловека, безМатки } from '../cast.js?v=23.90.65-omega.2';
-import { одеждаПодробно, слойОдежды, темпИзТекста, темпыПроникновений, оральноСейчас, оральноЕй, доляДлины, ктоВедётРтом, движениеГоловы, рукаУОснования, блокТемпа, позаТела, проникновенияИзТекста, меткиПроникновения, строкиПроникновения, членИзТекста, членИзКанона, семяИзТекста, влагаИзТекста, тугостьИзТекста, финалСцены, вышелИзТекста, снаружиИзТекста, движениеИзОргазма } from './scene-body.js?v=23.90.65-omega.2';
-import { ощущенияИзТекста } from './body-layers.js?v=23.90.65-omega.2';
-import { полосаВлечения } from './cycle-libido.js?v=23.90.65-omega.2';
-import { срокСловами } from './omega-heat.js?v=23.90.65-omega.2';
-import { формаСвоихДат } from './heat-block.js?v=23.90.65-omega.2';
-import { обликИзТекстов, естьОблик, причёска, волосыСзади, лицо, точкиПоТексту, масштабСложения, масштабРоста, стильОблика, меткиОтметин, нуженКонтур } from './look.js?v=23.90.65-omega.2';
-import { канонОблика, полИзКанона, подтянутьЛор } from './canon.js?v=23.90.65-omega.2';
-import { силуэтТела, силуэтБезРук, силуэтРук, крайТела, открытоеТело, очертанияТела, defsОбъёма, слоиОбъёма, кромка, параметрыФигуры, деталиФигуры, кФигуре, грудьФигуры } from './body-art.js?v=23.90.65-omega.2';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.65-omega.2';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.90.65-omega.2';
+import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.65-omega.3';
+import { namesLikelySame } from '../names.js?v=23.90.65-omega.3';
+import { разобратьХод } from './carryover.js?v=23.90.65-omega.3';
+import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.90.65-omega.3';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.65-omega.3';
+import { исходЗачатия, датаИзТекста, недавняяБлизость, близостьЧерезПолночь, датаБлизостиПоСцене, деньОтОвуляции, ЖИЗНЕСПОСОБНЫЙ_ЦИКЛ } from './conception.js?v=23.90.65-omega.3';
+import { таблеткиПосле, запомненнаяТаблетка, доляТаблетки, видСредства, имяСредства, моментБлизости, длинаЧата, средствоПринято } from './morning-pill.js?v=23.90.65-omega.3';
+import { блокПлодов } from './fetus.js?v=23.90.65-omega.3';
+import { кровотечение } from './fertility.js?v=23.90.65-omega.3';
+import { settings } from '../settings.js?v=23.90.65-omega.3';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези } from '../era.js?v=23.90.65-omega.3';
+import { английский, т as тЯз } from '../i18n.js?v=23.90.65-omega.3';
+import { имяЗначка, значкиВключены } from './hud-icons.js?v=23.90.65-omega.3';
+import { полЧеловека, безМатки } from '../cast.js?v=23.90.65-omega.3';
+import { одеждаПодробно, слойОдежды, темпИзТекста, темпыПроникновений, оральноСейчас, оральноЕй, доляДлины, ктоВедётРтом, движениеГоловы, рукаУОснования, блокТемпа, позаТела, проникновенияИзТекста, меткиПроникновения, строкиПроникновения, членИзТекста, членИзКанона, семяИзТекста, влагаИзТекста, тугостьИзТекста, финалСцены, вышелИзТекста, снаружиИзТекста, движениеИзОргазма } from './scene-body.js?v=23.90.65-omega.3';
+import { ощущенияИзТекста } from './body-layers.js?v=23.90.65-omega.3';
+import { полосаВлечения } from './cycle-libido.js?v=23.90.65-omega.3';
+import { срокСловами } from './omega-heat.js?v=23.90.65-omega.3';
+import { формаСвоихДат } from './heat-block.js?v=23.90.65-omega.3';
+import { обликИзТекстов, естьОблик, причёска, волосыСзади, лицо, точкиПоТексту, масштабСложения, масштабРоста, стильОблика, меткиОтметин, нуженКонтур } from './look.js?v=23.90.65-omega.3';
+import { канонОблика, полИзКанона, подтянутьЛор } from './canon.js?v=23.90.65-omega.3';
+import { силуэтТела, силуэтБезРук, силуэтРук, крайТела, открытоеТело, очертанияТела, defsОбъёма, слоиОбъёма, кромка, параметрыФигуры, деталиФигуры, кФигуре, грудьФигуры } from './body-art.js?v=23.90.65-omega.3';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.65-omega.3';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.90.65-omega.3';
 
 const пусто = (v) => { const s = String(v ?? '').trim(); return !s || /^(empty|none|null|нет|пусто)$/i.test(s); };
 const число = (s) => { const m = String(s ?? '').replace(/(\d),(\d)/g, '$1.$2').match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : NaN; };

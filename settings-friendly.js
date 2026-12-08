@@ -17,11 +17,12 @@
 // — Омегаверс и виды: картинки блоков и выбор кнопками вместо списков.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.65-omega.2';
-import { escapeHtml } from './utils.js?v=23.90.65-omega.2';
-import { т, английский } from './i18n.js?v=23.90.65-omega.2';
-import { коротко } from './token-budget.js?v=23.90.65-omega.2';
-import { разобратьЦвет, яркость } from './contrast.js?v=23.90.65-omega.2';
+import { settings } from './settings.js?v=23.90.65-omega.3';
+import { омегаверсВкл } from './omega-chat.js?v=23.90.65-omega.3';
+import { escapeHtml } from './utils.js?v=23.90.65-omega.3';
+import { т, английский } from './i18n.js?v=23.90.65-omega.3';
+import { коротко } from './token-budget.js?v=23.90.65-omega.3';
+import { разобратьЦвет, яркость } from './contrast.js?v=23.90.65-omega.3';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const тэ = (s) => э(т(s));
@@ -500,13 +501,16 @@ const ВЫБОРЫ_ОМЕГИ = {
   'hud-omega-world': [['card', 'Как в карточке', 'HUD ничего не добавляет: правила берутся из карточки и лорбука.'], ['equal', 'На равных', 'Омеги живут как все: учатся, работают, решают сами.'],
     ['protected', 'Под опекой', 'Омег берегут и сопровождают. Забота, но и контроль.'], ['unequal', 'Меньше прав', 'Омегам многое нельзя без разрешения альфы или семьи.']],
   'hud-omega-carry': [['women', 'Женщины и омеги', 'Женщины беременеют как обычно, плюс омеги любого пола.'], ['classic', 'Классика', 'Омеги любого пола, иногда беты-женщины. У альф-женщин нет цикла.']],
+  // Свой выбор чата (omega-chat.js): поверх общей галки.
+  'hud-chat-omega': [['auto', 'Как везде', 'Этот чат слушается общей галки.'], ['on', 'Включён', 'Только в этом чате. В остальных — как стоит галка.'], ['off', 'Выключен', 'Только в этом чате. В остальных — как стоит галка.']],
+  'hud-chat-men': [['auto', 'Как везде', 'Этот чат слушается общей галки.'], ['on', 'Могут', 'Только в этом чате. В остальных — как стоит галка.'], ['off', 'Не могут', 'Только в этом чате. В остальных — как стоит галка.']],
   // Не омегаверс, но тот же выбор из трёх кнопок («💊 Тело и здоровье»).
   'hud-conception-pace': [['rare', 'Реже', 'Вдвое реже, чем в жизни.'], ['real', 'Как в жизни', 'По настоящим данным о днях цикла и защите.'], ['often', 'Чаще', 'Вдвое чаще, чем в жизни.']],
 };
 function разметитьВетки() {
   const омега = поле('hud-omegaverse')?.closest('label');
   if (омега && !корень.querySelector('#hud-omega-thumbs')) {
-    омега.insertAdjacentHTML('afterend', `<div class="hud-thumbs" id="hud-omega-thumbs" data-guide-skip${поле('hud-omegaverse').checked ? '' : ' hidden'}>`
+    омега.insertAdjacentHTML('afterend', `<div class="hud-thumbs" id="hud-omega-thumbs" data-guide-skip${поле('hud-omegaverse').checked || омегаверсВкл() ? '' : ' hidden'}>`
       + [['omega-alpha', 'Альфа: знак и запах'], ['omega-omega', 'Омега: блокатор, гнездо'], ['omega-heat', 'Течка и гон по дням']].map(([img, под]) => `<div class="hud-thumb">${картинка(img, под)}<small>${тэ(под)}</small></div>`).join('') + '</div>');
   }
   for (const [id, варианты] of Object.entries(ВЫБОРЫ_ОМЕГИ)) {
@@ -535,7 +539,7 @@ function обновитьВыборыВеток() {
   }
   const омега = поле('hud-omegaverse');
   const кадры = корень.querySelector('#hud-omega-thumbs');
-  if (омега && кадры && кадры.hidden !== !омега.checked) кадры.hidden = !омега.checked;
+  if (омега && кадры) { const нет = !омега.checked && !омегаверсВкл(); if (кадры.hidden !== нет) кадры.hidden = нет; }
 }
 
 // Копия открытого чата перед удалением HUD: файл .jsonl, как его хранит Таверна.

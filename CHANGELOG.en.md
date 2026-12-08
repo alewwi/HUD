@@ -4,6 +4,12 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.65-omega.3 — 2026-12-08
+
+### Added
+- 💬 **The omegaverse can be different in each chat.** In the settings, under "Characters", the "Omegaverse" checkbox now has an "Omegaverse in this chat" row: "Same as everywhere", "On" or "Off". One roleplay can be omegaverse and another can have ordinary people, with no need to flip the checkbox back and forth. The choice is stored in the chat itself: it travels with it to your phone and into its branches.
+- 🤰 **Men can get pregnant without the omegaverse.** A new checkbox in the same place, for worlds where men carry children too: mermen, magic, alien races. A man's card tracks his pregnancy and the time after birth, with no periods, no heat, no alphas or omegas. The model takes the details from the card and lorebook; conception is up to the story, the HUD rolls no dice for men. Next to it is the same choice for a single chat. Off by default.
+
 ## 23.90.65-omega.2 — 2026-12-08
 
 ### Fixed

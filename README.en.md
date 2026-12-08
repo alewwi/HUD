@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.65-omega.2**:
+Test branch `omegaverse` — **23.90.65-omega.3**:
+
+- 💬 The omegaverse can be switched on or off separately for each chat. The new "Men can get pregnant" checkbox works without the omegaverse or heat and has its own choice per chat too.
 
 - 🤰 A male omega's pregnancy no longer hides among the secrets, "Male" removes only the periods of an omega, and a pregnant omega has no "Conception risk".
 

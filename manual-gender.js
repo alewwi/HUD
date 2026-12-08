@@ -1,4 +1,5 @@
 /* TavernOS HUD © 2026 alewwi · AGPL-3.0 */
+import { мужчиныНосят } from './omega-chat.js?v=23.90.65-omega.3';
 const поля = new Set(['Prg', 'Mns', 'Pp', 'Беременность', 'Цикл', 'Послеродовое']);
 const симптомы = /беременн|менстру|послеродов|после родов|овуляц|токсикоз|лактаци|месячны|pregnan|postpartum|after childbirth|menstrua|ovulat|morning sickness|lactat|breastfeed/iu;
 // 🐺 У омеги-мужчины ручной мужской пол убирает только месячные: ребёнка он носит.
@@ -11,8 +12,9 @@ const metadata = () => контекст()?.chatMetadata || контекст()?.c
 export function ручнойПол(кто, м = metadata()) {
   return м?.tavernosHudGender?.[кто] || '';
 }
-// Омега ли это (cast.js, только при включённом омегаверсе). кто — 'user' или
-// 'char:Имя'; о — его карточка из HUD, если она под рукой.
+// Может ли он выносить (cast.js): омега при включённом омегаверсе или любой
+// мужчина при «Мужчины могут беременеть». кто — 'user' или 'char:Имя';
+// о — его карточка из HUD, если она под рукой.
 let спроситьОмегу = null;
 export function подключитьОмегу(f) { спроситьОмегу = f; }
 export function омегаНосит(кто, о = null) {
@@ -36,7 +38,7 @@ export function записатьПол(кто, пол, м) {
 export function полДляМодели() {
   return Object.entries(metadata()?.tavernosHudGender || {}).map(([кто, пол]) =>
     (кто === 'user' ? '{{user}} (us)' : JSON.stringify(кто.slice(5))) + (пол === 'm'
-      ? (омегаНосит(кто) ? ' is male and an omega: he has no periods — omit Mns for him — but he can carry a child, so keep Prg and Pp for him as usual whenever they apply. ' : ' is male. Omit Mns, Prg and Pp for him. ') + (кто === 'user' ? 'In UW, use his own anatomy and omit ch.' : 'In W, omit ch and vaginal lb.')
+      ? (омегаНосит(кто) ? (мужчиныНосят() ? ' is male, and in this story men can carry: he has no periods' : ' is male and an omega: he has no periods') + ' — omit Mns for him — but he can carry a child, so keep Prg and Pp for him as usual whenever they apply. ' : ' is male. Omit Mns, Prg and Pp for him. ') + (кто === 'user' ? 'In UW, use his own anatomy and omit ch.' : 'In W, omit ch and vaginal lb.')
       : ' is female.')).join('\n');
 }
 

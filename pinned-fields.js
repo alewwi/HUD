@@ -9,9 +9,9 @@
 // свайпы и удаления сообщений его не снимают. Значение — в кодах HUD, как в
 // окне правки (✎). Снимается переключателем в том же окне или нажатием на 📌.
 
-import { namesLikelySame } from './names.js?v=23.90.65-omega.2';
-import { ИГРОК } from './cleared-fields.js?v=23.90.65-omega.2';
-import { settings } from './settings.js?v=23.90.65-omega.2';
+import { namesLikelySame } from './names.js?v=23.90.65-omega.3';
+import { ИГРОК } from './cleared-fields.js?v=23.90.65-omega.3';
+import { омегаверсВкл } from './omega-chat.js?v=23.90.65-omega.3';
 
 const КЛЮЧ = 'tavernosHudPins';
 // Булавка — одна на окно правки и карточку: контур, закреплено — залита (CSS).
@@ -114,7 +114,7 @@ export function применитьЗакреплённое(hud, мета) {
   let было = false;
   for (const з of закрепы(мета)) {
     // Омегаверс выключен — Ov не показывается и не пишется: закреп ждёт, ход не трогаем.
-    if (з.код === 'Ov' && settings.omegaverse !== true) continue;
+    if (з.код === 'Ov' && !омегаверсВкл()) continue;
     const узлы = з.кто === ИГРОК ? (объект(hud.us) ? [hud.us] : []) : люди(hud).filter(c => объект(c) && c.N && тотЖе(String(c.N), з.кто));
     for (const у of узлы) {
       const стало = з.код === 'Ov' ? слитьOv(у[з.код], з.значение) : з.значение;
@@ -132,7 +132,7 @@ export function заметкаЗакреплённого(мета, игрок = 
   if (!все.length) return '';
   const чей = (з) => (з.кто === ИГРОК ? (игрок || 'the player') : з.кто);
   // Ov без омегаверса модели не нужен: поля нет в промпте.
-  const ov = все.filter(з => з.код === 'Ov' && settings.omegaverse === true && Object.keys(закреплённоеOv(з.значение)).length);
+  const ov = все.filter(з => з.код === 'Ov' && омегаверсВкл() && Object.keys(закреплённоеOv(з.значение)).length);
   const целиком = все.filter(з => з.код !== 'Ov');
   if (!целиком.length && !ov.length) return '';
   const подпись = (з) => `"${з.код}" (${НАЗВАНИЯ[з.код]}) of ${чей(з)}`;

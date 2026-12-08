@@ -13,8 +13,9 @@
 // календарь течки и гона (render/omega-heat.js) и кто может выносить (cast.js).
 // settings.omegaKinds = [{ id, name, word, glyph, base, hint, color }].
 
-import { settings } from './settings.js?v=23.90.65-omega.2';
-import { escapeHtml } from './utils.js?v=23.90.65-omega.2';
+import { settings } from './settings.js?v=23.90.65-omega.3';
+import { омегаверсВкл } from './omega-chat.js?v=23.90.65-omega.3';
+import { escapeHtml } from './utils.js?v=23.90.65-omega.3';
 
 export const БАЗЫ_ВТОРИЧНОГО = [
   ['omega', 'как омега — течка, может выносить'],
@@ -130,7 +131,7 @@ function список() {
 
 /** Блок в настройках омегаверса: список своих вторичных полов и «Добавить». */
 export function разметкаСвоихВторичных() {
-  return `<details class="hud-set-group hud-set-sub hud-okd" id="hud-omega-kinds-row"${settings.omegaverse === true ? '' : ' hidden'}>
+  return `<details class="hud-set-group hud-set-sub hud-okd" id="hud-omega-kinds-row"${settings.omegaverse === true || омегаверсВкл() ? '' : ' hidden'}>
       <summary>🧬 Свои вторичные полы</summary>
       <div class="hud-set-body">
         <div class="hud-set-note">Кроме альфы, беты и омеги: гамма, энигма — что угодно из вашего мира. Модель узнает о нём и будет писать его в карточке, а HUD покажет печать с вашим названием и знаком. «Как устроен» решает, будет ли течка или гон и может ли выносить ребёнка.</div>
@@ -181,7 +182,7 @@ export function подключитьСвоиВторичные(основа) {
     const в = список().find(x => x && x.id === ред.dataset.id);
     const имя = в ? String(в.name || в.word || '').trim() : '';
     // Окно подтверждения — только из настроек: распознаванию (карточки, тесты) оно не нужно.
-    const { уверены } = await import('./confirm-erase.js?v=23.90.65-omega.2');
+    const { уверены } = await import('./confirm-erase.js?v=23.90.65-omega.3');
     if (имя && !await уверены({ что: имя, текст: 'Модель перестанет о нём знать, а в карточках он станет просто словом без печати и без течки или гона.' })) return;
     settings.omegaKinds = список().filter(x => x && x.id !== ред.dataset.id);
     показать();

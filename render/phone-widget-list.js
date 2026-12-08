@@ -4,7 +4,8 @@
 // Отдельно от самих виджетов (render/phone-widgets.js): этот список нужен и
 // «Настройкам» телефона, а им незачем тянуть погоду, музыку и переписки.
 
-import { settings } from '../settings.js?v=23.90.65-omega.2';
+import { settings } from '../settings.js?v=23.90.65-omega.3';
+import { омегаверсВкл } from '../omega-chat.js?v=23.90.65-omega.3';
 
 // --- Виды и раскладка --------------------------------------------------------
 // [вид, название, приложение, ключ включения приложения]
@@ -55,7 +56,7 @@ export function виджетДоступен(k, s = settings) {
   if (!з) return false;
   if (k === 'photo') return true;
   // Течка — только с омегаверсом; без «Здоровья» виджет есть, но никуда не ведёт.
-  if (k === 'heat') return s.omegaverse === true;
+  if (k === 'heat') return s === settings ? омегаверсВкл() : s.omegaverse === true;
   if (s[з[3]] === false) return false;
   if (k === 'music') return s.enableMusic === true;
   return true;

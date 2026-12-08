@@ -26,17 +26,17 @@
 // (номер и свайп). Ни одного живого — акт не в счёт, и заражения от него тоже;
 // вернул свайп — вернулись и они.
 
-import { settings } from '../settings.js?v=23.90.65-omega.2';
-import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.65-omega.2';
-import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.90.65-omega.2';
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.65-omega.2';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.65-omega.2';
-import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.90.65-omega.2';
-import { английский, языкЗначенийМодели } from '../i18n.js?v=23.90.65-omega.2';
-import { безМатки } from '../cast.js?v=23.90.65-omega.2';
-import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.90.65-omega.2';
-import { дм } from './conception.js?v=23.90.65-omega.2';
-import { убралИгрок } from '../player-edits.js?v=23.90.65-omega.2';
+import { settings } from '../settings.js?v=23.90.65-omega.3';
+import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.65-omega.3';
+import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.90.65-omega.3';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.65-omega.3';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.65-omega.3';
+import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.90.65-omega.3';
+import { английский, языкЗначенийМодели } from '../i18n.js?v=23.90.65-omega.3';
+import { безМатки } from '../cast.js?v=23.90.65-omega.3';
+import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.90.65-omega.3';
+import { дм } from './conception.js?v=23.90.65-omega.3';
+import { убралИгрок } from '../player-edits.js?v=23.90.65-omega.3';
 
 const КЛЮЧ = 'tavernosHudSti';
 const Д = 864e5;
@@ -247,7 +247,7 @@ function постояннаяПара(а, б) {
 }
 function безМаткиЧеловека(п, люди) {
   if (!п || !п.данные) return null;
-  try { return !!безМатки(п.данные, п.кто === 'user' ? { игрок: true, люди: люди.map(л => л.данные) } : { люди: люди.map(л => л.данные) }); } catch (_) { return null; }
+  try { return !!безМатки(п.данные, п.кто === 'user' ? { игрок: true, анатомия: true, люди: люди.map(л => л.данные) } : { анатомия: true, люди: люди.map(л => л.данные) }); } catch (_) { return null; }
 }
 
 /* --- Близость: вид и барьер ----------------------------------------------------------------- */

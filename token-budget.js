@@ -11,9 +11,10 @@
 // (index.js → загрузитьПромпт), и статический импорт здесь тянул бы его при
 // старте. Сборщик приходит параметром.
 
-import { settings } from './settings.js?v=23.90.65-omega.2';
-import { английский, англ } from './i18n.js?v=23.90.65-omega.2';
-import { extractHudBlock } from './hud-block.js?v=23.90.65-omega.2';
+import { settings } from './settings.js?v=23.90.65-omega.3';
+import { омегаверсВкл, мужчиныНосят, безОмегаверса } from './omega-chat.js?v=23.90.65-omega.3';
+import { английский, англ } from './i18n.js?v=23.90.65-omega.3';
+import { extractHudBlock } from './hud-block.js?v=23.90.65-omega.3';
 
 // Раздел = подпись + флаг, выключение которого убирает его из инструкции.
 // «Близость» и «Бой» — не флаги, а состояние сцены (hud-snapshot.js решает
@@ -103,11 +104,17 @@ export function бюджетИнструкции(собрать, { nsfw = false,
       цена = токены(с) - токены(без);
       if (!сейчасВкл) когда = р.когда;
     } else {
-      if (!(р.ключ in settings) || settings[р.ключ] === false) continue;
-      const было = settings[р.ключ];
       let без;
-      settings[р.ключ] = false;
-      try { без = собрать({ nsfw, бой }); } finally { settings[р.ключ] = было; }
+      // Омегаверс бывает свой у чата (omega-chat.js): спрашиваем не галку.
+      if (р.ключ === 'omegaverse') {
+        if (!омегаверсВкл()) continue;
+        без = безОмегаверса(() => собрать({ nsfw, бой }));
+      } else {
+        if (!(р.ключ in settings) || settings[р.ключ] === false) continue;
+        const было = settings[р.ключ];
+        settings[р.ключ] = false;
+        try { без = собрать({ nsfw, бой }); } finally { settings[р.ключ] = было; }
+      }
       цена = всего - токены(без);
     }
     if (цена > 0) разделы.push({ имя: р.имя, ключ: р.ключ, опция: р.опция, цена, когда, выкл: р.выкл || [р.ключ, false] });
@@ -122,7 +129,7 @@ export function бюджетИнструкции(собрать, { nsfw = false,
 // рендер карточки их делать незачем).
 export function подписьБюджета(доп = {}) {
   const ключи = РАЗДЕЛЫ.map(р => р.ключ).filter(Boolean).concat(['era', 'nsfwPrompt', 'enableCombat', 'hudFillGaps', 'hudAdaptPrompt', 'phoneAppMessages', 'phoneAppContacts', 'phoneAppGallery', 'phoneAppNotes', 'phoneAppMaps', 'phoneAppSearch', 'phoneAppWallet', 'phoneAppCalendar', 'phoneAppHealth', 'hudOneLine', 'hudPromptShort', 'hudCompact', 'compactOff', 'compactLimits']);
-  return JSON.stringify([ключи.map(к => settings[к]), доп]);
+  return JSON.stringify([ключи.map(к => settings[к]), омегаверсВкл(), мужчиныНосят(), доп]);
 }
 
 // Ответ HUD — фактическая длина блока [HUD] в последних ответах, медианой:

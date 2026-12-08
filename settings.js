@@ -372,6 +372,9 @@ export const defaultSettings = {
   omegaCarry: 'women',
   omegaHeatEvery: 0,
   omegaHeatUnit: 'months',
+  // 🤰 Выносить ребёнка могут и мужчины, без омегаверса: ни течки, ни
+  // вторичного пола. И это, и омегаверс чат может выбрать себе сам (omega-chat.js).
+  menCarry: false,
   // Свои вторичные полы кроме альфы, беты и омеги (omega-kinds.js):
   // [{ id, name, word, glyph, base: omega|alpha|beta, hint, color }].
   omegaKinds: [],

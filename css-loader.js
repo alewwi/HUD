@@ -18,8 +18,9 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид } from './settings.js?v=23.90.65-omega.2';
-import { естьПодМагию } from './era.js?v=23.90.65-omega.2';
+import { settings, лёгкийВид } from './settings.js?v=23.90.65-omega.3';
+import { естьПодМагию } from './era.js?v=23.90.65-omega.3';
+import { омегаверсВкл } from './omega-chat.js?v=23.90.65-omega.3';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -50,11 +51,11 @@ export const ЧАСТИ = [
   ['xray', (s) => s.enableTempo !== false],
   ['scene-clock', (s) => s.enableSceneClock !== false],
   // Полоса влечения стоит и под циклом, и в блоке течки омегаверса (render/heat-block.js).
-  ['cycle-libido', (s) => s.enableMenstruation !== false || s.omegaverse === true],
+  ['cycle-libido', (s) => s.enableMenstruation !== false || s.omegaverse === true || омегаверсВкл()],
   ['secrets-grid', (s) => s.enableMemory !== false && s.secretsGrid !== 'off'],
   ['life', (s) => s.enableLife !== false],
   ['underwear', (s) => s.enableUnderwear !== false],
-  ['omegaverse', (s) => s.omegaverse === true],
+  ['omegaverse', (s) => s.omegaverse === true || омегаверсВкл()],
   ['duel', (s) => s.enableVerbalDuel !== false],
   ['combat', (s) => s.enableCombat !== false],
   // Виды блоков в обличье эпохи (render/era-medieval.js) — только в средневековье
