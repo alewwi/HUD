@@ -4,6 +4,23 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.64 — 2026-12-08
+
+### New
+- 🎨 **A theme file takes the whole look.** Customization → "⭳ Theme file" now saves everything: colors, fonts, decorations and pictures, block views, tabs, the phone, hints and sizes. It used to carry only colors and sliders, so the theme looked different for whoever installed it. Only your own images and their framing, the era and the model request settings stay out of the file. Old theme files install as before; to share your theme in full, save the file again.
+- ↩ **Leaving someone else's theme is easy.** "↶ Step back" brings everything back at once. And if you pick another theme later, your block views, tabs and phone return by themselves; what you changed by hand stays.
+- ⟲ **"Reset block views".** Resets only the block views. The theme, colors, decorations and pictures stay. The button is next to "Restore theme" and at the bottom of the block views section.
+
+### Improved
+- 💬 With "Each chat has its own look", a theme from a file goes only to the chat where you installed it, together with its phone and hints.
+- ★ "Save my theme" keeps the decorations and pictures of the ready-made theme you made it from. They used to vanish at once. And "Step back" undoes it.
+
+### Fixed
+- Block views of one chat no longer move to another chat where that view was never chosen.
+- "⟲ Default" resets the views of all blocks: it used to skip some.
+- "Step back" no longer brings the previous chat's look into the open one.
+- A broken theme file can't break the HUD: if something goes wrong, the look stays as it was.
+
 ## 23.90.63 — 2026-12-07
 
 ### New

@@ -21,15 +21,15 @@
 // «После» в следующие ходы — пока nsfwPrompt не «никогда», как нейтральная
 // история близости в prompt.js.
 
-import { ручнойПол } from './manual-gender.js?v=23.90.63';
-import { settings } from './settings.js?v=23.90.63';
-import { полеВкл } from './deep-fields.js?v=23.90.63';
-import { flattenFieldValue } from './utils.js?v=23.90.63';
-import { namesLikelySame } from './names.js?v=23.90.63';
-import { старина } from './era.js?v=23.90.63';
-import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.63';
-import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.63';
-import { никтоНеЗнает } from './render/conception.js?v=23.90.63';
+import { ручнойПол } from './manual-gender.js?v=23.90.64';
+import { settings } from './settings.js?v=23.90.64';
+import { полеВкл } from './deep-fields.js?v=23.90.64';
+import { flattenFieldValue } from './utils.js?v=23.90.64';
+import { namesLikelySame } from './names.js?v=23.90.64';
+import { старина } from './era.js?v=23.90.64';
+import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.90.64';
+import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.90.64';
+import { никтоНеЗнает } from './render/conception.js?v=23.90.64';
 
 const стр = (v) => String(flattenFieldValue(v) ?? '').trim();
 const ЗАГЛУШКА = /^(?:[\d\s.,:;%\/—–-]|empty|none|null|нет|пусто|n\/a)*$/iu;

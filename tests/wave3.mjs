@@ -721,7 +721,7 @@ settings.tempoView = 'xray';
 {
   // Файл темы пересылают друг другу: значение поля не должно закрыть атрибут
   // value="…" в «Кастомизации» и дописать разметку.
-  const TH = await модуль('themes.js');
+  const TH = await модуль('theme-file.js');
   const вредная = TH.parseThemeFile(JSON.stringify({ label: 'x', icon: '<img>', vars: { accentColor: '"><img src=x onerror=alert(1)>', cardBgStart: '#112233', fontMain: "x;}body{", fontHeaders: "'Lora', serif", glassType: 'liquid"><b>', glowAlpha: 30, phoneThemeAuto: false } }));
   проверить('тема из файла: цвет с разметкой отвергнут, обычный принят', вредная && !('accentColor' in вредная.vars) && вредная.vars.cardBgStart === '#112233' && вредная.vars.glowAlpha === 30 && вредная.vars.phoneThemeAuto === false);
   проверить('тема из файла: шрифт и перечисление со скобками отвергнуты, обычный шрифт принят', вредная && !('fontMain' in вредная.vars) && !('glassType' in вредная.vars) && вредная.vars.fontHeaders === "'Lora', serif");

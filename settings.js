@@ -776,6 +776,11 @@ export const defaultSettings = {
   tavernThemeVars: null,
   // Свои размеры шрифта, углы и рамка до «Как в Таверне» — вернутся при уходе с неё.
   tavernBefore: null,
+  // Свой вид, каким он был до темы из файла (theme-file.js): уходя с неё, возвращаем.
+  // { ключ: [что поставила тема, что стояло до неё] }
+  themeBefore: null,
+  // Готовая тема, с которой снята «Своя»: { id, pal } — её облик на карточке.
+  themeBase: null,
   // Цвет рамок карточки. Пусто — как у темы.
   cardBorderColor: '',
   bgImage: '',
@@ -964,11 +969,15 @@ const КАРТИНКИ_УКРАШЕНИЙ = {
   hangPendant: { on: 'off' }, bgDragon: { on: 'off' },
   groupDividers: { butterfly: 'line', mountain: 'line', ripple: 'line', medallion: 'line' },
 };
+/** Чей облик на карточке: у «Своей», снятой с готовой темы, — той готовой. */
+export const темаВида = (s = settings) => (s.themePreset === 'custom' ? (s.themeBase && s.themeBase.id) || 'custom' : s.themePreset || '');
+/** И её палитра: темы меняют по ней не одни цвета. */
+export const палитраВида = (s = settings) => (s.themePreset === 'custom' ? (s.themeBase && s.themeBase.pal) || '' : s.themePalette || '');
 export function настройка(ключ) {
   const v = settings[ключ];
   if (v !== 'auto') return v;
   if (ВСЕМ_ТЕМАМ[ключ]) return ВСЕМ_ТЕМАМ[ключ];
-  const тема = settings.themePreset || '';
+  const тема = темаВида();
   const правило = ПО_ТЕМЕ[ключ];
   const итог = typeof правило === 'string' ? (правило.split(' ').includes(тема) ? 'on' : 'off')
     : (правило && правило[тема]) || (ключ in ВЫКЛЮЧЕНО ? ВЫКЛЮЧЕНО[ключ] : 'off');
@@ -1017,7 +1026,7 @@ export function сценаВМесте(место, значение = 'auto') {
   const из = (выбор, поТеме) => {
     const руками = выбор.startsWith('img:');
     const id = руками ? выбор.slice(4) : выбор;
-    const м = СЦЕНЫ_МЕСТА[id];
+    const м = Object.hasOwn(СЦЕНЫ_МЕСТА, id) && СЦЕНЫ_МЕСТА[id];
     if (!м) return null;
     const картинки = руками || (поТеме && СЦЕНЫ_КАРТИНКИ.includes(id) && settings.noImages !== 'on');
     return (картинки ? м[1] : м[0]).includes(место) ? { id, img: картинки } : null;

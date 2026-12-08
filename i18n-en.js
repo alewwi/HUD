@@ -1480,6 +1480,11 @@ export const СЛОВАРЬ_EN = {
   "Сохранить свою тему": "Save my theme",
   "⭳ Файл темы": "⭳ Theme file",
   "⭱ Из файла": "⭱ From file",
+  "⟲ Сбросить виды блоков": "⟲ Reset block views",
+  "Вернуть к исходному только виды блоков. Тема, цвета, украшения и рисунки не меняются": "Reset only the block views. The theme, colors, decorations and pictures stay as they are",
+  "Весь вид одним файлом: цвета, украшения, виды блоков, вкладки и телефон — всё, кроме ваших картинок. Файл можно переслать": "The whole look in one file: colors, decorations, block views, tabs and the phone — everything except your pictures. You can send the file to others",
+  "Виды блоков — по умолчанию": "Block views are back to default",
+  "Тема, цвета и украшения остались как были. «↶ Шаг назад» вернёт ваши виды.": "The theme, colors and decorations are unchanged. “↶ Step back” brings your views back.",
   "Система цветов": "Color system",
   "Основной": "Primary",
   "Поверхность": "Surface",
@@ -8637,6 +8642,10 @@ export const СЛОВАРЬ_EN = {
 };
 
 export const ШАБЛОНЫ_EN = [
+  ["^Можно отменить ещё (\\d+)\\.$","You can undo $1 more."],
+  ["^Можно вернуть ещё (\\d+)\\.$","You can bring back $1 more."],
+  // Файл темы
+  ["^(.+) — (\\d+) полей\\. «↶ Шаг назад» вернёт как было\\.$","$1 — $2 settings. “↶ Step back” brings the old look back."],
   // Ассистент
   ["^Принять все: (\\d+)$", "Accept all: $1"],
   ["^Думаю… (\\d+) с$", "Thinking… $1 s"],

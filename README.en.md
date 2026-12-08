@@ -688,7 +688,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.63**:
+The latest version is **23.90.64**:
+
+- 🎨 A theme file takes the HUD's whole look: colors, decorations, block views, tabs, the phone — everything except your own images. If each chat has its own look, it goes only to the chat where you installed it. ⟲ "Reset block views" resets just the views, the theme stays.
 
 - 🎨 The Assistant's window colours: by mode or like the HUD theme. 📚 "Fine settings" of a lorebook entry right on the card (place, depth, order, chance, secondary keys, the outlet macro), and the lorebook is chosen there too. 📖 The Assistant can read the lorebooks that are on in the chat by itself.
 

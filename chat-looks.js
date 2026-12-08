@@ -21,41 +21,58 @@
 //   chatLooks остаётся списком для «Взять в этот чат»;
 // — вид в settings всегда чей-то: чатВида. Сохранение, пришедшее, когда
 //   чат уже сменился, а его вид ещё не лёг, не пишет прежний вид в новый чат.
+// — ОБЩИЕ_КЛЮЧИ (подсказки, высоты, раскладка телефона) у всех чатов одни,
+//   они лежат в lookCommon. Но тема из файла ставит и их, и только в свой чат:
+//   пока она там стоит, чат держит их сами (themeBefore, «закреплено»).
 //
 // Картинка фона в снимок не входит: она тяжёлая (до 3 МБ) и общая.
 
-import { settings, defaultSettings, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.63';
-import { КЛЮЧИ_ВИДА } from './themes.js?v=23.90.63';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.63';
-import { КЛЮЧИ_ПАНЕЛИ } from './events.js?v=23.90.63';
-import { escapeHtml } from './utils.js?v=23.90.63';
-import { база, присутствиеМагии, магияВМире, видМагииВМире, технологии } from './era.js?v=23.90.63';
+import { settings, defaultSettings, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.64';
+import { КЛЮЧИ_ВИДА } from './themes.js?v=23.90.64';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.64';
+import { КЛЮЧИ_ПАНЕЛИ, забытьШагиВида } from './events.js?v=23.90.64';
+import { ОБЩИЕ_КЛЮЧИ } from './theme-file.js?v=23.90.64';
+import { escapeHtml } from './utils.js?v=23.90.64';
+import { база, присутствиеМагии, магияВМире, видМагииВМире, технологии } from './era.js?v=23.90.64';
 
 // Эпоха — тоже вид истории: в средневековом чате нет телефона.
 const ЭПОХА = ['era', 'fantasyMagic', 'magicPresence', 'techLevel', 'modernComms', 'eraModern', 'eraMagic'];
-const ЕЩЁ = ['themePreset', 'themePalette', 'tavernThemeVars', 'tavernBefore', 'iconSet', 'glassType', 'themeScene', 'noImages', 'headerOrnament', 'avatarDeco', 'avatarShape', 'sceneHidden', 'petPortrait',
+const ЕЩЁ = ['themePreset', 'themePalette', 'tavernThemeVars', 'tavernBefore', 'themeBefore', 'themeBase', 'iconSet', 'glassType', 'themeScene', 'noImages', 'headerOrnament', 'avatarDeco', 'avatarShape', 'sceneHidden', 'petPortrait',
   // Вкладки (Кастомизация → Вкладки): порядок, закреплённые, скрытые.
   'tabOrder', 'tabPinned', 'tabHidden',
   // Что стояло до «Минимализма»: снять его в чате — вернуть вид этого чата.
   'minimalBackup'];
-// Ключи, которых может не быть вовсе: нет в виде чата — нет и в настройках.
-const МОЖЕТ_НЕ_БЫТЬ = new Set(['minimalBackup']);
 // Не вид или не для снимка: картинки тяжёлые, остальное — поведение окна.
 const НЕ_В_СНИМОК = new Set(['bgImage', 'customDetailMode', 'customClickNav', 'tokenBudget', 'containerQueries', 'startingStyle', 'themeSwitchFade', 'secretsAutoRaise']);
 
 let ключи = null;
-/** Ключи, которые чат помнит сам. Список собирается один раз. */
-export function КЛЮЧИ_ВИДА_ЧАТА() {
+/** Ключи, которые чат помнит сам (сОбщими — и те, что бывают его под темой из файла). Список собирается один раз. */
+export function КЛЮЧИ_ВИДА_ЧАТА(сОбщими = false) {
   if (!ключи) ключи = [...new Set([...ЭПОХА, ...ЕЩЁ, ...КЛЮЧИ_ВИДА, ...КЛЮЧИ_АВТО, ...Object.values(КЛЮЧИ_МЕСТ), ...ВИДЫ_БЛОКОВ.map(б => б.ключ), ...КЛЮЧИ_ПАНЕЛИ])]
     .filter(k => k && !НЕ_В_СНИМОК.has(k));
-  return ключи;
+  return сОбщими ? [...ключи, ...ОБЩИЕ_КЛЮЧИ] : ключи;
 }
+// Вид блока, который не выбирали, — первый в списке («как было»). В снимке он
+// назван прямо: иначе чат без него взял бы вид блока у общего оформления.
+const ПЕРВЫЙ_ВИД = new Map(ВИДЫ_БЛОКОВ.filter(б => б.ключ !== 'bodyMapView').map(б => [б.ключ, Object.keys(б.виды)[0]]));
+/** Общий ключ держит этот чат: на нём тема из файла. */
+const закреплён = (к, вид = settings) => Array.isArray(вид.themeBefore && вид.themeBefore[к]);
 
 const копия = (v) => (v && typeof v === 'object' ? structuredClone(v) : v);
 /** Снимок текущего вида: только заданные значения. */
 export function снимокВидаЧата() {
   const о = {};
-  for (const k of КЛЮЧИ_ВИДА_ЧАТА()) if (settings[k] !== undefined) о[k] = копия(settings[k]);
+  for (const k of КЛЮЧИ_ВИДА_ЧАТА()) {
+    if (settings[k] !== undefined) о[k] = копия(settings[k]);
+    else if (ПЕРВЫЙ_ВИД.has(k)) о[k] = ПЕРВЫЙ_ВИД.get(k);
+  }
+  for (const k of ОБЩИЕ_КЛЮЧИ) if (закреплён(k) && settings[k] !== undefined) о[k] = копия(settings[k]);
+  return о;
+}
+/** Снимок для общего вида: в нём и общие ключи. */
+function снимокОбщего() {
+  const о = снимокВидаЧата();
+  for (const k of ОБЩИЕ_КЛЮЧИ) if (settings[k] !== undefined) о[k] = копия(settings[k]);
   return о;
 }
 
@@ -82,14 +99,50 @@ let последний = '';   // снимок вида, который уже �
 let начато = false;
 let чатВида = null;   // чей вид сейчас в settings: id чата, '' — общий, null — ещё ничей
 
+// --- Общие ключи ------------------------------------------------------------------
+const общиеБыло = new Map();   // какими их положили: отличие — правка игрока
+/** Значение у всех чатов. Общий вид сам под темой из файла — то, что было до неё. */
+function общееЗначение(к) {
+  const общий = settings.lookCommon;
+  if (!общий || typeof общий !== 'object') return undefined;
+  const до = закреплён(к, общий) ? общий.themeBefore[к] : null;
+  return до ? (до.length > 1 ? до[1] : defaultSettings[к]) : общий[к];
+}
+/** Для «Кастомизации»: каким ключ станет, когда чат снимет тему из файла. */
+export const общееДляЧата = (к) => (включено() ? общееЗначение(к) : undefined);
+function записатьОбщее(к, v) {
+  const общий = settings.lookCommon;
+  if (!общий || typeof общий !== 'object') return;
+  if (закреплён(к, общий)) общий.themeBefore[к] = [общий.themeBefore[к][0], ...(v === undefined ? [] : [копия(v)])];
+  else if (v !== undefined) общий[к] = копия(v);
+}
+/** Запомнить общие ключи; правка — игрока, значит она для всех чатов. */
+function запомнитьОбщие(правка) {
+  for (const к of ОБЩИЕ_КЛЮЧИ) {
+    if (закреплён(к)) continue;
+    const j = JSON.stringify(settings[к] ?? null);
+    if (правка && (!включено() || (общиеБыло.has(к) && общиеБыло.get(к) !== j))) записатьОбщее(к, settings[к]);
+    общиеБыло.set(к, j);
+  }
+}
+
 /** Первый запуск: нынешний вид — общий, от него и считаем изменения. */
 function начать() {
   if (начато) return;
   начато = true;
-  if (!settings.lookCommon || typeof settings.lookCommon !== 'object') settings.lookCommon = снимокВидаЧата();
+  if (!settings.lookCommon || typeof settings.lookCommon !== 'object') settings.lookCommon = снимокОбщего();
   // Ключи, которых общий вид ещё не знал (появились в новых версиях), — какие
-  // есть сейчас. Иначе смена чата сбрасывала бы их к заводским.
-  for (const k of КЛЮЧИ_ВИДА_ЧАТА()) if (!(k in settings.lookCommon) && settings[k] !== undefined) settings.lookCommon[k] = копия(settings[k]);
+  // есть сейчас. Иначе смена чата сбрасывала бы их к заводским. Но не те, что
+  // уже выбрал какой-то чат: это его вид (вид блока, которого в общем не
+  // выбирали), и в настройках он лежит потому, что тот чат открыт.
+  const своё = Object.values(виды()).map(в => (в && в.vars) || {});
+  for (const k of КЛЮЧИ_ВИДА_ЧАТА()) if (!(k in settings.lookCommon) && settings[k] !== undefined && !своё.some(в => k in в)) settings.lookCommon[k] = копия(settings[k]);
+  for (const k of ОБЩИЕ_КЛЮЧИ) {
+    if (k in settings.lookCommon) continue;
+    const до = закреплён(k) ? settings.themeBefore[k][1] : settings[k];
+    if (до !== undefined) settings.lookCommon[k] = копия(до);
+  }
+  запомнитьОбщие(false);
   последний = JSON.stringify(снимокВидаЧата());
 }
 
@@ -146,18 +199,19 @@ function запомнитьЗаЧатом(id, vars) {
 
 /** Из saveSettings: вид поменялся — запомнить его за открытым чатом (или общим). */
 export function запомнитьВидЧата() {
-  if (!включено()) return;
+  if (!включено()) { запомнитьОбщие(true); return; }
   начать();
   const id = idЧата();
   // Чат уже другой, а вид в настройках — прежнего (или ещё ничей): сначала
   // положить вид этого чата. Иначе прежний вид записался бы за новым чатом.
   // Пока чат грузится — ждём CHAT_CHANGED, ничего не пишем.
   if (чатВида !== id) { if (!id || чатГотов(контекст())) видЧатаПриСмене(); return; }
+  запомнитьОбщие(true);
   const снимок = снимокВидаЧата();
   const json = JSON.stringify(снимок);
   if (json === последний) return;
   последний = json;
-  if (!id) { settings.lookCommon = снимок; return; }
+  if (!id) { settings.lookCommon = снимокОбщего(); return; }
   const новый = !виды()[id];
   запомнитьЗаЧатом(id, снимок);
   if (новый) связь.showHudToast('info', 'Оформление этого чата', 'HUD запомнил вид для этой истории. Другие чаты остались как были. Сделать вид общим — в настройках, «Оформление по чатам».');
@@ -165,12 +219,21 @@ export function запомнитьВидЧата() {
 
 /** Положить вид в настройки: чего в нём нет — из общего, потом заводское. */
 function положить(vars) {
-  const общий = settings.lookCommon || {};
+  const общий = settings.lookCommon || {}, доТемы = settings.themeBefore;
+  for (const k of ОБЩИЕ_КЛЮЧИ) {
+    let v = vars && (vars === общий || закреплён(k, vars)) ? vars[k] : undefined;
+    if (v === undefined) v = общееЗначение(k);
+    // Общий вид этого ключа не знает: остаётся как есть — но не от темы прошлого чата.
+    if (v === undefined && Array.isArray(доТемы && доТемы[k])) v = доТемы[k].length > 1 ? доТемы[k][1] : defaultSettings[k];
+    if (v !== undefined) settings[k] = копия(v);
+  }
   for (const k of КЛЮЧИ_ВИДА_ЧАТА()) {
     if (vars && k in vars) settings[k] = копия(vars[k]);
     else if (k in общий) settings[k] = копия(общий[k]);
     else if (defaultSettings[k] !== undefined) settings[k] = копия(defaultSettings[k]);
-    else if (МОЖЕТ_НЕ_БЫТЬ.has(k)) delete settings[k];
+    // Заводского нет (вид блока, запас «Минимализма») и в виде чата нет — нет и в
+    // настройках: иначе сюда переезжал бы вид прошлого чата.
+    else delete settings[k];
   }
   // «Как в Таверне»: в записанном виде — цвета темы, какой Таверна была тогда.
   // Сразу ставим нынешние, иначе чат мигал бы старыми и записывал их заново.
@@ -183,18 +246,23 @@ export function видБезПравки() {
   if (начато && чатВида === idЧата()) последний = JSON.stringify(снимокВидаЧата());
 }
 
+// Переменились подсказки, телефон, высоты: обновить и панель настроек, и окна.
+const общиеРазные = (до, после) => { const а = JSON.parse(до), б = JSON.parse(после); return ОБЩИЕ_КЛЮЧИ.some(к => JSON.stringify(а[к]) !== JSON.stringify(б[к])); };
 /** Применить вид без записи его куда-либо: тема, стили, карточки, поля настроек. */
 function применить(vars, { тихо = false } = {}) {
-  const до = JSON.stringify(снимокВидаЧата());
+  const до = JSON.stringify(снимокОбщего());
   положить(vars);
-  const после = JSON.stringify(снимокВидаЧата());
-  последний = после;
+  const после = JSON.stringify(снимокОбщего());
+  последний = JSON.stringify(снимокВидаЧата());
+  запомнитьОбщие(false);
+  // «Шаг назад» из прошлого чата вернул бы сюда его вид.
+  if (чатВида !== null && чатВида !== idЧата()) забытьШагиВида();
   чатВида = idЧата();
   if (до === после) return false;
   связь.saveSettings?.();
   try { связь.applyThemeColors(); } catch (e) { console.warn('[TavernOS HUD] вид чата', e); }
   синхронизироватьПоля();
-  связь.перерисовать();
+  связь.перерисовать(общиеРазные(до, после));
   if (!тихо) обновитьПанель();
   return true;
 }
@@ -234,7 +302,7 @@ function синхронизироватьПоля() {
 /** Нынешний вид — общий для всех чатов без своего. */
 export function сделатьОбщим() {
   начать();
-  settings.lookCommon = снимокВидаЧата();
+  settings.lookCommon = снимокОбщего();
   связь.saveSettings?.();
   связь.showHudToast('success', 'Общее оформление', 'Этот вид получат все чаты, у которых нет своего.');
   обновитьПанель();
@@ -256,7 +324,7 @@ export function взятьВид(откуда) {
   if (!источник) return;
   применить(источник, { тихо: true });
   if (id) запомнитьЗаЧатом(id, снимокВидаЧата());
-  else settings.lookCommon = снимокВидаЧата();
+  else settings.lookCommon = снимокОбщего();
   последний = JSON.stringify(снимокВидаЧата());
   связь.saveSettings?.();
   связь.showHudToast('success', 'Оформление перенесено', откуда === 'common' ? 'Чат получил общий вид.' : `Вид из чата «${виды()[откуда]?.name || ''}».`);

@@ -162,7 +162,7 @@ const инд = fs.readFileSync(path.join(КОРЕНЬ, 'index.js'), 'utf8');
 const сохр = инд.slice(инд.indexOf('  function saveSettings() {'), инд.indexOf('\n  }\n', инд.indexOf('  function saveSettings() {')));
 проверить('код: saveSettings отмечает правки и шлёт через синхронизацию', сохр.includes('отметитьИзменения(settings, прошлыеКлючи)') && сохр.includes('синхронизироватьПозже()'));
 проверить('код: после загрузки запоминаются значения', /запомнитьКлючи\(settings, прошлыеКлючи\);\s*\n\s*applyThemeColors\(\); обновитьПалитруГрупп\(\)/.test(инд));
-проверить('код: вид открытого чата исключён при своём оформлении у чатов', инд.includes("settings.lookPerChat !== false ? new Set(КЛЮЧИ_ВИДА_ЧАТА())"));
+проверить('код: вид открытого чата исключён при своём оформлении у чатов', инд.includes("settings.lookPerChat !== false ? new Set(КЛЮЧИ_ВИДА_ЧАТА(true))"));
 проверить('файл: имя годится для user/files Таверны', /^[a-zA-Z0-9_\-.]+\.json$/.test(С.ФАЙЛ));
 const en = fs.readFileSync(path.join(КОРЕНЬ, 'i18n-en.js'), 'utf8');
 проверить('английский: уведомление переведено', ['Настройки с другого устройства', 'Подтянуты изменения, сделанные на другом устройстве или в другой вкладке.'].every(с => en.includes(JSON.stringify(с) + ':')));

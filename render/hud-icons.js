@@ -15,9 +15,9 @@
 //    меняются: SVG вписан в 1em и встаёт туда же, где стоял символ;
 //  · значок декоративный (aria-hidden), смысл несёт текст рядом.
 
-import { settings } from '../settings.js?v=23.90.63';
-import { ИКОНКИ } from './view-icons.js?v=23.90.63';
-import { ЕЩЁ, ЕЩЁ_ЭМОДЗИ } from './icon-paths.js?v=23.90.63';
+import { settings, темаВида } from '../settings.js?v=23.90.64';
+import { ИКОНКИ } from './view-icons.js?v=23.90.64';
+import { ЕЩЁ, ЕЩЁ_ЭМОДЗИ } from './icon-paths.js?v=23.90.64';
 
 // Рисунки, которых не было в view-icons.js. Квадрат 24×24, обводка.
 const ДОП = {
@@ -97,7 +97,7 @@ export const СТИЛИ_ЗНАЧКОВ = ['line', 'duotone', 'pixel', 'ink', 'ro
 export function стильЗначков(s = settings) {
   const выбран = s.iconStyle;
   if (СТИЛИ_ЗНАЧКОВ.includes(выбран)) return выбран;
-  return СТИЛЬ_ТЕМЫ[s.themePreset] || 'line';
+  return СТИЛЬ_ТЕМЫ[темаВида(s)] || 'line';
 }
 
 /** Разметка спрайта: <symbol> на каждый рисунок набора. */

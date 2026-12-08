@@ -5,26 +5,26 @@
 // грузится через import() при первом открытии окна (загрузитьКастомизацию):
 // при старте ни окно, ни пример HUD не нужны.
 
-import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.90.63';
-import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.63';
-import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.90.63';
-import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.90.63';
-import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.90.63';
-import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.90.63';
-import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.90.63';
-import { makeFontOptions } from './fonts.js?v=23.90.63';
-import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.90.63';
-import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.90.63';
-import { порядокГрупп } from './tabs-order.js?v=23.90.63';
-import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.90.63';
-import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.90.63';
-import { hudБлоки } from './hud-block.js?v=23.90.63';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.63';
-import { новыеСверху } from './render/carryover.js?v=23.90.63';
-import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.90.63';
-import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.90.63';
-import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.90.63';
-import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.90.63';
+import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.90.64';
+import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.64';
+import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.90.64';
+import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.90.64';
+import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.90.64';
+import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.90.64';
+import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.90.64';
+import { makeFontOptions } from './fonts.js?v=23.90.64';
+import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.90.64';
+import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.90.64';
+import { порядокГрупп } from './tabs-order.js?v=23.90.64';
+import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.90.64';
+import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.90.64';
+import { hudБлоки } from './hud-block.js?v=23.90.64';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.64';
+import { новыеСверху } from './render/carryover.js?v=23.90.64';
+import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.90.64';
+import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.90.64';
+import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.90.64';
+import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.90.64';
 // Пример HUD на языке интерфейса: английский — в режиме ENG (i18n.js).
 // Язык из таблицы переводчика: английский пример с переведёнными кусками
 // (render/sample-translate.js), пересобирается при смене языка или файла.
@@ -37,16 +37,16 @@ const пример = () => {
   return примерТаблицы;
 };
 const текстПримера = (s) => (ключЯзыкаТаблицы() ? отобразитьСтроку(s, (к) => строкаТаблицы(к) || к) : s);
-import { задатьПримерСемьи } from './render/conception.js?v=23.90.63';
-import { задатьПримерЗаметок } from './turn-notes.js?v=23.90.63';
-import { задатьПримерМета } from './sample-meta.js?v=23.90.63';
-import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.90.63';
-import { привязатьИсторию } from './render/intimacy.js?v=23.90.63';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.63';
-import { собратьРисунок } from './render/lazy-svg.js?v=23.90.63';
-import { attachHelpMarks } from './help.js?v=23.90.63';
-import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.90.63';
-import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.90.63';
+import { задатьПримерСемьи } from './render/conception.js?v=23.90.64';
+import { задатьПримерЗаметок } from './turn-notes.js?v=23.90.64';
+import { задатьПримерМета } from './sample-meta.js?v=23.90.64';
+import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.90.64';
+import { привязатьИсторию } from './render/intimacy.js?v=23.90.64';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.64';
+import { собратьРисунок } from './render/lazy-svg.js?v=23.90.64';
+import { attachHelpMarks } from './help.js?v=23.90.64';
+import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.90.64';
+import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.90.64';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyCardUiState, applyThemeColors, getStContextSafe, lastLazyThunks, readCardUiState, renderHUD, saveSettings, РАЗДЕЛИТЕЛИ, РАМКИ_ПОРТРЕТА, УГЛЫ_ШАПКИ, видыМенялись, выбор, перерисоватьКарточкиЧата, путьУзла.
@@ -91,9 +91,10 @@ export function разметкаПанелиТемы() {
             <button type="button" class="hud-theme-act" data-theme-act="undo" title="Отменить последнюю правку: ползунок, цвет, смену темы или откат">↶ Шаг назад</button>
             <button type="button" class="hud-theme-act" data-theme-act="redo" title="Вернуть то, что отменил «Шаг назад»">↷ Шаг вперёд</button>
             <button type="button" class="hud-theme-act" data-theme-act="revert" title="Вернуть теме её исходные значения">↺ Вернуть тему</button>
+            <button type="button" class="hud-theme-act" data-theme-act="views" title="Вернуть к исходному только виды блоков. Тема, цвета, украшения и рисунки не меняются">⟲ Сбросить виды блоков</button>
             <button type="button" class="hud-theme-act own" data-theme-act="mine" title="Сохранить текущие настройки отдельной темой «Своя»">★ Сохранить свою тему</button>
             ${s.customTheme ? '<button type="button" class="hud-theme-act danger" data-theme-act="forget" title="Удалить сохранённую свою тему">✕ Удалить свою</button>' : ''}
-            <button type="button" class="hud-theme-act" data-theme-act="export" title="Сохранить текущую тему в файл — его можно переслать">⭳ Файл темы</button>
+            <button type="button" class="hud-theme-act" data-theme-act="export" title="Весь вид одним файлом: цвета, украшения, виды блоков, вкладки и телефон — всё, кроме ваших картинок. Файл можно переслать">⭳ Файл темы</button>
             <button type="button" class="hud-theme-act" data-theme-act="import" title="Загрузить тему из файла">⭱ Из файла</button>
           </div>
         </div>
@@ -239,7 +240,7 @@ export function разметкаПанелиТемы() {
             + (б.ключ === 'bodyMapView' ? пунктыСилуэта() : '')
             + (б.ключ === 'bodyDiaryView' ? основа.выбор('bodyDiaryHand', 'Почерк тела', 'Запись дневника тела меняет вид по накалу сцены: на пике — крупнее и рваный ритм, после — ровно и мельче', [['off', 'Нет'], ['on', 'Да']]) : '')).join('')
           + `</div>${группа === 'Близость' ? обликИгрока() : ''}</details>`).join('')}
-          <div class="hud-theme-row hud-custom-minimal"><button type="button" class="hud-theme-act hud-custom-minimal-btn" title="Один цвет, без значков, одинаковое оформление — и без украшений из тем: рамок, картинок, разделителей, бумаги, печати, эффектов имени, мелочей, особых галочек. Рисунки темы остаются — значками, без картинок">◻ Минимализм</button><button type="button" class="hud-theme-act hud-custom-rich-btn" title="Вернуть всё, как было до «Минимализма»: цвета по смыслу, значки, оформление полей и украшения — и виды блоков по умолчанию">✦ Как было</button><button type="button" class="hud-theme-act hud-custom-auto-btn" title="Все украшения из тем — рамка, углы, разделители, бумага, имя, мелочи — на «Авто»: у каждой темы свои">✦ Всё по теме</button><button type="button" class="hud-theme-act hud-custom-default-btn" title="Всё оформление — как задумано с самого начала, по умолчанию: виды блоков, украшения и рисунки темы. Тема, цвета и основные настройки не меняются">⟲ Дефолт</button></div>
+          <div class="hud-theme-row hud-custom-minimal"><button type="button" class="hud-theme-act hud-custom-minimal-btn" title="Один цвет, без значков, одинаковое оформление — и без украшений из тем: рамок, картинок, разделителей, бумаги, печати, эффектов имени, мелочей, особых галочек. Рисунки темы остаются — значками, без картинок">◻ Минимализм</button><button type="button" class="hud-theme-act hud-custom-rich-btn" title="Вернуть всё, как было до «Минимализма»: цвета по смыслу, значки, оформление полей и украшения — и виды блоков по умолчанию">✦ Как было</button><button type="button" class="hud-theme-act hud-custom-auto-btn" title="Все украшения из тем — рамка, углы, разделители, бумага, имя, мелочи — на «Авто»: у каждой темы свои">✦ Всё по теме</button><button type="button" class="hud-theme-act hud-custom-default-btn" title="Всё оформление — как задумано с самого начала, по умолчанию: виды блоков, украшения и рисунки темы. Тема, цвета и основные настройки не меняются">⟲ Дефолт</button><button type="button" class="hud-theme-act" data-theme-act="views" title="Вернуть к исходному только виды блоков. Тема, цвета, украшения и рисунки не меняются">⟲ Сбросить виды блоков</button></div>
           <div class="hud-theme-presets-note">Вид блока цикла и секций у персонажей и у игрока. Справа видно сразу; карточки в чате перерисуются, когда закроешь окно.</div>
         </details>
         <details data-sec="bars" class="hud-smooth"><summary>🗂️ Полоса сверху и вкладки</summary>
@@ -1091,6 +1092,8 @@ export function открытьКастомизацию() {
         const сп = окно.querySelector('.hud-ct-list'); if (сп) сп.innerHTML = списокВкладок();
       }).catch(err => { if (тело) тело.textContent = 'Не посчиталось: ' + (err && err.message || err); });
     }, true);
+    // Тема из файла меняет и вкладки: старый список записал бы прежний порядок.
+    document.addEventListener('hud-theme-changed', (e) => { const сп = e.detail && e.detail.настройки && окно.querySelector('.hud-ct-list'); if (сп) сп.innerHTML = списокВкладок(); });
     // Значки контраста: пересчёт после того, как общий обработчик полей
     // (events.js, на body — он срабатывает позже окна) записал значение.
     let значкиЖдут = 0;
@@ -1143,7 +1146,8 @@ export function открытьКастомизацию() {
         const ключи = new Set([...Object.keys(МИНИМАЛИЗМ), ...Object.keys(видыБлоков),
           ...[...окно.querySelectorAll('details[data-sec="views"] [data-key]')].map(п => п.dataset.key)]);
         delete settings.minimalBackup;
-        return Object.fromEntries([...ключи].filter(к => defaultSettings[к] !== undefined).map(к => [к, defaultSettings[к]]));
+        // У большинства видов блоков заводского значения нет: раньше «Дефолт» их пропускал.
+        return Object.fromEntries([...ключи].map(к => [к, видыБлоков[к] ?? defaultSettings[к]]).filter(([, v]) => v !== undefined));
       })() : null;
       const набор = минимализм ? { ...МИНИМАЛИЗМ }
         : поУмолчанию ? поУмолчанию
