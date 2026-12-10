@@ -62,6 +62,7 @@ let разборНачат = 0;
 let прогретыйЧат = '';
 let ожиданиеПрогрева = null;
 let аватаркиМенялись = false;
+let таймерАватарок = 0;
 const РАЗБОР_ТИШИНА = 120;
 const РАЗБОР_ПОТОЛОК = 600;
 
@@ -1925,6 +1926,7 @@ export function initObserver(ctx, chatContainer) {
     // смысла, а отложенный разбор дёрнул бы отсоединённые узлы.
     отменитьРазбор();
   }
+  if (таймерАватарок) { clearTimeout(таймерАватарок); таймерАватарок = 0; }
 
   observer = new MutationObserver((mutations) => замер('наблюдатель', () => {
     const touchedMessages = new Set();
@@ -2042,10 +2044,10 @@ export function initObserver(ctx, chatContainer) {
 
   // Замен аватарок обычно несколько подряд (у каждого сообщения своя) —
   // обновляем один раз, когда они закончились.
-  let таймерАватарок = 0;
   function аватаркаЗаменена() {
     clearTimeout(таймерАватарок);
     таймерАватарок = setTimeout(() => {
+      таймерАватарок = 0;
       invalidateAvatarCache();
       refreshAvatarFaces(chatContainer);
     }, 300);
