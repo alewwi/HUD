@@ -698,7 +698,12 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.66-species.1**:
+Test branch `species` — **23.90.66-species.2**
+
+- 🧬 Turn off species profiles for the current chat under Body and health. Other chats keep their settings, and the profiles remain available.
+- 🖼️ Click the pencil in the HUD header and select a portrait, including an empty one. Choose a file, paste an image or use a direct link, then move and zoom the image before saving. Portraits apply across chats. The Assistant can now find this setting.
+- 🔔 Click the bell to open and highlight a pending question. Click again to move to the next one.
+- 💬 More details now opens the right explanation, including in search results.
 
 - 🧬 "Wellbeing" in the species form: own signs for each cycle phase and each carrying stage (start, middle, end); the HUD hints them to the model only while that phase or stage is on. ✨ "Come up with the wellbeing": the model writes the signs from the form and your wishes, and you can correct and accept the draft. Phases with clear names and no signs of their own get human cycle hints, and there are none at rest.
 

@@ -23,7 +23,8 @@
 // settings.speciesProfiles = [профиль], формат — нормализовать() ниже. Тот же
 // формат — в файле для обмена (species-ui.js) и в ответе модели «из лора».
 
-import { settings } from './settings.js?v=23.90.66-species.1';
+import { режимВидов } from './species-chat.js?v=23.90.66-species.2';
+import { settings } from './settings.js?v=23.90.66-species.2';
 
 export const ДЕНЬ = 864e5;
 export const МС_ЕДИНИЦЫ = { days: ДЕНЬ, weeks: 7 * ДЕНЬ, months: 30.44 * ДЕНЬ, years: 365.25 * ДЕНЬ };
@@ -213,6 +214,7 @@ export function новыйВид() {
 let кэш = { отпечаток: null, список: [] };
 /** Виды из настроек в рабочем виде, без пустых и повторов слова. */
 export function видыИзНастроек() {
+  if (режимВидов() === 'off') return [];
   const сырые = Array.isArray(settings.speciesProfiles) ? settings.speciesProfiles : [];
   let отп = '';
   try { отп = JSON.stringify(сырые); } catch (_) { отп = String(сырые.length); }

@@ -4,6 +4,13 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.66-species.2 — 2026-12-10
+
+- 🧬 Turn off species profiles for the current chat under Body and health. Other chats keep their settings, and the profiles remain available.
+- 🖼️ Click the pencil in the HUD header and select a portrait, including an empty one. Choose a file, paste an image or use a direct link, then move and zoom the image before saving. Portraits apply across chats. The Assistant can now find this setting.
+- 🔔 Click the bell to open and highlight a pending question. Click again to move to the next one.
+- 💬 More details now opens the right explanation, including in search results.
+
 ## 23.90.66-species.1 — 2026-12-08
 
 ### Changed

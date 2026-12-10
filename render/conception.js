@@ -17,17 +17,17 @@
 // переформулировка давала бы новый бросок — лишний шанс. Поэтому ключ —
 // время близости и партнёр, а первый бросок по этому ключу запоминается.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.66-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.66-species.1';
-import { settings } from '../settings.js?v=23.90.66-species.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.66-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.66-species.1';
-import { ручнойПол } from '../manual-gender.js?v=23.90.66-species.1';
-import { безМатки } from '../cast.js?v=23.90.66-species.1';
-import { видВСнимке, событияПоля } from '../species.js?v=23.90.66-species.1';
-import { наСдвиг } from '../chat-shift.js?v=23.90.66-species.1';
-import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.90.66-species.1';
-import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.90.66-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.66-species.2';
+import { namesLikelySame } from '../names.js?v=23.90.66-species.2';
+import { settings } from '../settings.js?v=23.90.66-species.2';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.66-species.2';
+import { полеВкл } from '../deep-fields.js?v=23.90.66-species.2';
+import { ручнойПол } from '../manual-gender.js?v=23.90.66-species.2';
+import { безМатки } from '../cast.js?v=23.90.66-species.2';
+import { видВСнимке, событияПоля } from '../species.js?v=23.90.66-species.2';
+import { наСдвиг } from '../chat-shift.js?v=23.90.66-species.2';
+import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.90.66-species.2';
+import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.90.66-species.2';
 
 const КЛЮЧ = 'tavernosHudConception';
 const РАЗДЕЛЫ_ПЛЮС = ['отцы', 'толчки', 'знают', 'имена'];

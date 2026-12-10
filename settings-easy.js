@@ -21,12 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.66-species.1';
-import { escapeHtml } from './utils.js?v=23.90.66-species.1';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.66-species.1';
-import { т } from './i18n.js?v=23.90.66-species.1';
-import { выборСводки } from './summary-fields.js?v=23.90.66-species.1';
-import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.66-species.1';
+import { settings, defaultSettings } from './settings.js?v=23.90.66-species.2';
+import { escapeHtml } from './utils.js?v=23.90.66-species.2';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.66-species.2';
+import { т } from './i18n.js?v=23.90.66-species.2';
+import { выборСводки } from './summary-fields.js?v=23.90.66-species.2';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.66-species.2';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -513,20 +513,24 @@ function разметитьПояснения(корень) {
     пункт.insertAdjacentHTML('beforeend', '<button type="button" class="hud-set-q" aria-expanded="false" aria-label="Что это" title="Что это">?</button>');
   }
 }
+let номерПояснения = 0;
 function переключитьПояснение(кнопка) {
   const пункт = кнопка.closest('.hud-set-check');
   if (!пункт) return;
-  let текст = пункт.nextElementSibling;
-  if (!текст || !текст.classList.contains('hud-set-hint')) {
+  const id = кнопка.getAttribute('aria-controls');
+  let текст = id && document.getElementById(id);
+  if (!текст || !текст.classList.contains('hud-set-explanation')) {
     текст = document.createElement('div');
-    текст.className = 'hud-set-hint';
+    текст.className = 'hud-set-hint hud-set-explanation';
+    текст.id = 'hud-set-explanation-' + ++номерПояснения;
+    кнопка.setAttribute('aria-controls', текст.id);
     текст.hidden = true;
     // «Подробнее» (settings-friendly.js): остаток пояснения или ответы на три
     // вопроса. Иначе — пояснение из title: так оно уже на языке интерфейса.
     if (!заполнитьПодробно(кнопка, текст)) текст.textContent = пункт.getAttribute('title') || '';
     if (пункт.classList.contains('hud-set-dep')) текст.classList.add('hud-set-dep');
-    пункт.after(текст);
   }
+  if (пункт.nextElementSibling !== текст) пункт.after(текст);
   текст.hidden = !текст.hidden;
   кнопка.setAttribute('aria-expanded', String(!текст.hidden));
   кнопка.classList.toggle('is-open', !текст.hidden);
@@ -534,7 +538,7 @@ function переключитьПояснение(кнопка) {
 }
 
 // --- Поиск ------------------------------------------------------------------------------------
-const ПУНКТЫ = 'label.hud-set-check, div.hud-set-check, .hud-set-apps > label, .hud-set-apps > button, .hud-qs-row, .hud-set-tools > button';
+const ПУНКТЫ = 'label.hud-set-check, div.hud-set-check, .hud-set-apps > label, .hud-set-apps > button, .hud-qs-row, .hud-set-tools > button, #hud-ava-add';
 const норм = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
 // Окончание длинного слова не важно: «копия чата» находит «копию чата».
 const безОкончания = (с) => (с.length >= 5 ? с.replace(/[аяоеёиыуюйь]+$/u, '') : с);

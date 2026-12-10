@@ -5,45 +5,48 @@
 // грузится через import() в конце запуска (загрузитьПанельНастроек): для
 // первой отрисовки чата она не нужна.
 
-import { показатьЧтоНового } from './whats-new.js?v=23.90.66-species.1';
-import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.66-species.1';
-import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.90.66-species.1';
-import { показатьГайд } from './guide.js?v=23.90.66-species.1';
-import { settings, defaultSettings, безЭффектов, ЖЕЛЕЗО } from './settings.js?v=23.90.66-species.1';
-import { присмотретьсяЗаново } from './no-fx.js?v=23.90.66-species.1';
-import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.66-species.1';
-import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.66-species.1';
-import { видБлока } from './render/views.js?v=23.90.66-species.1';
-import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.66-species.1';
-import { escapeHtml } from './utils.js?v=23.90.66-species.1';
-import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.66-species.1';
-import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.66-species.1';
-import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.66-species.1';
-import { разметкаВидов, подключитьВиды } from './species-ui.js?v=23.90.66-species.1';
-import { убратьМетку } from './hud-erase.js?v=23.90.66-species.1';
-import { убратьЛетопись } from './chronicle-store.js?v=23.90.66-species.1';
-import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.66-species.1';
+import { показатьЧтоНового } from './whats-new.js?v=23.90.66-species.2';
+import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.66-species.2';
+import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.90.66-species.2';
+import { показатьГайд } from './guide.js?v=23.90.66-species.2';
+import { settings, defaultSettings, безЭффектов, ЖЕЛЕЗО } from './settings.js?v=23.90.66-species.2';
+import { присмотретьсяЗаново } from './no-fx.js?v=23.90.66-species.2';
+import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.66-species.2';
+import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.66-species.2';
+import { видБлока } from './render/views.js?v=23.90.66-species.2';
+import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.66-species.2';
+import { escapeHtml } from './utils.js?v=23.90.66-species.2';
+import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.66-species.2';
+import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки } from './offload.js?v=23.90.66-species.2';
+import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.66-species.2';
+import { обновитьДружелюбие } from './settings-friendly.js?v=23.90.66-species.2';
+import { режимВидов, задатьРежимВидов } from './species-chat.js?v=23.90.66-species.2';
+import { разметкаВидов, подключитьВиды } from './species-ui.js?v=23.90.66-species.2';
+import { убратьМетку } from './hud-erase.js?v=23.90.66-species.2';
+import { убратьЛетопись } from './chronicle-store.js?v=23.90.66-species.2';
+import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.66-species.2';
 
 // Пункты меню языка: русский, английский, собранные из таблиц и свой файл.
 const optionЯзыков = () => языкиМеню().map(я => `<option value="${escapeHtml(я.code)}" ${кодЯзыка() === я.code ? 'selected' : ''}>${escapeHtml(я.name)}</option>`).join('');
-import { уверены } from './confirm-erase.js?v=23.90.66-species.1';
-import { редакторПромпта } from './render/assistant-prompt-edit.js?v=23.90.66-species.1';
-import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.66-species.1';
-import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.66-species.1';
-import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.66-species.1';
-import { clearReactions, вернутьКарточку } from './events.js?v=23.90.66-species.1';
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.66-species.1';
-import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.66-species.1';
-import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.66-species.1';
-import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.90.66-species.1';
-import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.66-species.1';
-import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.66-species.1';
-import { меткаШапки } from './render/topbar-icons.js?v=23.90.66-species.1';
-import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.66-species.1';
-import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.66-species.1';
-import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.90.66-species.1';
-import { перевестиДружелюбие } from './settings-friendly.js?v=23.90.66-species.1';
-import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.90.66-species.1';
+import { уверены } from './confirm-erase.js?v=23.90.66-species.2';
+import { редакторПромпта } from './render/assistant-prompt-edit.js?v=23.90.66-species.2';
+import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.66-species.2';
+import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.66-species.2';
+import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.66-species.2';
+import { clearReactions, вернутьКарточку } from './events.js?v=23.90.66-species.2';
+import { выбратьАватарку } from './avatar-crop.js?v=23.90.66-species.2';
+import { invalidateAvatarCache, refreshAvatarFaces, назначитьПортрет } from './avatars.js?v=23.90.66-species.2';
+import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.66-species.2';
+import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.66-species.2';
+import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.90.66-species.2';
+import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.66-species.2';
+import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.66-species.2';
+import { меткаШапки } from './render/topbar-icons.js?v=23.90.66-species.2';
+import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.66-species.2';
+import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.66-species.2';
+import { разметкаВерха, разметкаБыстрогоСтарта, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.90.66-species.2';
+import { перевестиДружелюбие } from './settings-friendly.js?v=23.90.66-species.2';
+import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.90.66-species.2';
 
 /** Свой телефон или переписка от лица игрока: настройкам ответов в переписке есть что настраивать. */
 const ответыИгрока = () => settings.userChat !== false || settings.phoneOwner === 'user' || settings.phoneOwner === 'both';
@@ -286,6 +289,7 @@ export function addSettingsUI() {
           ${галка('hud-enable-loss', settings.enablePregnancyLoss !== false, '💔 Выкидыш и аборт','Кнопка и метка потери: HUD закрывает беременность и ведёт восстановление')}
           ${галка('hud-enable-babies', settings.enableBabies !== false, '🍼 Роды и малыши', 'Вкладка «Детская»: вехи развития, нормы ухода и карточка каждого малыша — и рождённого в сюжете, и того, кто был до его начала. После родов промт (инструкция модели) беременности уходит, вместо него — послеродовой период (кормление, молоко).')}
           ${разметкаВидов()}
+          <label class="hud-set-check" title="Отключите профили видов только для этого чата. Настройки видов сохранятся и продолжат работать в других чатах.">💬 Биология видов в этом чате: <select class="hud-set-select" id="hud-chat-species"><option value="auto">как везде</option><option value="off"${режимВидов() === 'off' ? ' selected' : ''}>выключена</option></select></label>
           <label class="hud-set-check" title="Когда ребёнок старше — он уходит из «Детской» в обычные карточки персонажей, с тем же промтом (инструкцией модели)">🎓 Из «Детской» в карточки с ${число('hud-baby-years', 1, 12, Math.max(1, Number(settings.babyGraduateYears) || 3), 52)} лет</label>
           <label class="hud-set-check" title="Ребёнок мог родиться до начала истории или быть приёмным. «Сама» — HUD открывает «Детскую», если малыш младше порога есть в последнем HUD или его называют карточка, персона или последние сообщения. «Всегда» — если HUD его не узнаёт: раздел уходит модели каждый ход, это около 900 токенов запроса.">🧸 Открывать «Детскую»: <select id="hud-babies-open" class="hud-set-select">${[['auto', 'сама: после родов или если есть малыш'], ['births', 'только после родов в сюжете'], ['always', 'всегда']].map(([к, п]) => `<option value="${к}"${(settings.babiesOpen || 'auto') === к ? ' selected' : ''}>${п}</option>`).join('')}</select></label>
           <label class="hud-set-check" title="Число малышей и их пол (кубик или «изменить судьбу»): скрытым фактом для модели или только для тебя">👶 Число и пол малышей → модели: <select id="hud-baby-facts" class="hud-set-select"><option value="hidden"${settings.babyFactsToModel !== 'off' ? ' selected' : ''}>скрытым фактом</option><option value="off"${settings.babyFactsToModel === 'off' ? ' selected' : ''}>не отправлять — только для меня</option></select></label>
@@ -470,13 +474,12 @@ export function addSettingsUI() {
         ${подгруппа('🖼️ Аватарки персонажей', `
           <div data-guide-note style="font-size:12px; opacity:.78;">Одна картинка — на любое число имён: впишите их через запятую, вместе с английским написанием. Аватарка встанет всюду, где сейчас кружок с инициалами: блок персонажей, чаты телефона, перехваты. Заодно HUD запомнит, что это один человек: перечисленные вместе написания сливаются в графе отношений, в шапках чатов и при выборе стороны сообщений, а имена из разных списков считаются разными людьми.</div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <button type="button" id="hud-ava-add" title="Выбрать картинку и вписать имена, у кого она будет аватаркой" style="cursor:pointer;">➕ Добавить изображение</button>
+            <button type="button" id="hud-ava-add" title="Аватарки персонажей. Включите карандаш в шапке HUD и нажмите на портрет персонажа. Здесь можно добавить картинку и указать имена вручную." style="cursor:pointer;">➕ Добавить изображение</button>
             <span id="hud-ava-status" style="font-size:11px; opacity:.75;"></span>
           </div>
           <div id="hud-ava-list" class="hud-ava-list"></div>
           <div data-guide-note style="font-size:12px; opacity:.78; margin-top:2px;">Закреплённые аватарки — страховка на случай, когда картинка из чата достаётся не тому: если у {{char}} указаны имена, никто, кроме них, его фото уже не получит.</div>
           <div id="hud-ava-pinned" class="hud-ava-list"></div>
-          <input type="file" id="hud-ava-file" accept="image/*" style="display:none">
         `)}
       `, '', 'Тема, шрифт, английский интерфейс')}
 
@@ -744,6 +747,21 @@ export function addSettingsUI() {
   // Глубокая настройка и свои статы (settings-deep.js).
   подключитьРазделы(основа);
   подключитьВиды(основа);
+  const видыЧата = wrapper.querySelector('#hud-chat-species');
+  const сверитьВиды = () => {
+    видыЧата.value = режимВидов();
+    обновитьДружелюбие();
+  };
+  видыЧата.addEventListener('change', () => {
+    if (!задатьРежимВидов(видыЧата.value)) {
+      сверитьВиды();
+      основа.showHudToast('info', 'Чат не открыт', 'Откройте чат, для которого это нужно.');
+      return;
+    }
+    сверитьВиды();
+    основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
+  });
+  document.addEventListener('hud-species-chat', сверитьВиды);
   // Быстрый старт, пояснения по нажатию, поиск, «Основные / Все», зависимые и цены блоков.
   подключитьЛёгкость(wrapper, основа);
 
@@ -895,7 +913,7 @@ export function addSettingsUI() {
     const новая = document.getElementById('hud-settings-wrapper');
     if (новая && родитель) { родитель.insertBefore(новая, сосед); новая.open = открыта; }
     основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
-    import('./render/music.js?v=23.90.66-species.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
+    import('./render/music.js?v=23.90.66-species.2').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
     основа.showHudToast('success', 'Настройки загружены', 'Всё уже применилось.');
   });
 
@@ -972,41 +990,6 @@ export function addSettingsUI() {
   });
 
   // --- Ручные аватарки ---------------------------------------------------
-  // Картинку ужимаем до квадрата 128px и кладём как JPEG data-URL. Настройки
-  // SillyTavern хранятся одним JSON-файлом, поэтому оригинал на несколько
-  // мегабайт туда класть нельзя — а для кружка аватарки 128px хватает с
-  // запасом (выходит около 6-10 КБ на картинку).
-  function hudShrinkImage(file, max = 128) {
-    return new Promise((resolve, reject) => {
-      if (!file || !/^image\//.test(file.type)) return reject(new Error('Это не изображение'));
-      if (file.size > 8 * 1024 * 1024) return reject(new Error('Файл больше 8 МБ'));
-      const fr = new FileReader();
-      fr.onerror = () => reject(new Error('Не удалось прочитать файл'));
-      fr.onload = () => {
-        const img = new Image();
-        img.onerror = () => reject(new Error('Не удалось открыть картинку'));
-        img.onload = () => {
-          try {
-            const side = Math.min(img.width, img.height);
-            const sx = (img.width - side) / 2, sy = (img.height - side) / 2;
-            const c = document.createElement('canvas');
-            c.width = c.height = max;
-            c.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, max, max);
-            // WebP при том же качестве весит примерно на треть меньше
-            // JPEG, а настройки SillyTavern — один общий JSON-файл, и
-            // каждая аватарка лежит в нём как data-URL. Если браузер WebP
-            // не умеет, toDataURL молча отдаёт PNG — это видно по началу
-            // строки, и тогда откатываемся на JPEG.
-            const webp = c.toDataURL('image/webp', 0.82);
-            resolve(webp.startsWith('data:image/webp') ? webp : c.toDataURL('image/jpeg', 0.82));
-          } catch (err) { reject(new Error('Не удалось обработать картинку')); }
-        };
-        img.src = fr.result;
-      };
-      fr.readAsDataURL(file);
-    });
-  }
-
   // Аватарки участвуют в уже отрисованных HUD, поэтому после правки
   // сбрасываем кэш и просим перерисовать блоки заново.
   function refreshHudAvatars() {
@@ -1046,43 +1029,23 @@ export function addSettingsUI() {
     pinned.innerHTML = avaRow(null, 'char') + avaRow(null, 'user');
   }
 
-  // Какую запись сейчас правим: null — создаём новую.
-  let avaTarget = null;
-  const avaFile = document.getElementById('hud-ava-file');
-  const avaStatus = document.getElementById('hud-ava-status');
-  const avaSay = (msg) => { if (avaStatus) avaStatus.textContent = msg || ''; };
-
-  if (avaFile) {
-    document.getElementById('hud-ava-add').addEventListener('click', () => {
-      avaTarget = { mode: 'new' };
-      avaFile.value = ''; avaFile.click();
-    });
-
-    avaFile.addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !avaTarget) return;
-      avaSay('Обрабатываю…');
-      try {
-        const dataUrl = await hudShrinkImage(file);
-        if (avaTarget.mode === 'new') {
-          if (!Array.isArray(settings.avatarOverrides)) settings.avatarOverrides = [];
-          settings.avatarOverrides.push({ id: 'ava' + Date.now().toString(36), img: dataUrl, names: '' });
-        } else if (avaTarget.role === 'char') settings.avatarCharImg = dataUrl;
-        else if (avaTarget.role === 'user') settings.avatarUserImg = dataUrl;
-        else {
-          const row = (settings.avatarOverrides || []).find(r => r.id === avaTarget.id);
-          if (row) row.img = dataUrl;
-        }
-        основа.saveSettings(); renderAvatarRows(); refreshHudAvatars();
-        avaSay('Готово, ' + Math.round(dataUrl.length / 1024) + ' КБ');
-      } catch (err) {
-        avaSay('');
-        основа.showHudToast('error', 'Картинка не подошла', err.message || 'Не удалось обработать файл.');
-      }
-      avaTarget = null;
-    });
+  // Изменения через карандаш сразу видны и в открытых настройках.
+  document.getElementById('hud-ava-list')?.addEventListener('hud-avatars-changed', renderAvatarRows);
+  const avaSay = msg => { const status = document.getElementById('hud-ava-status'); if (status) status.textContent = msg; };
+  async function выбратьФото(role, id) {
+    const row = (settings.avatarOverrides || []).find(r => r.id === id);
+    const img = await выбратьАватарку('', role === 'char' ? settings.avatarCharImg : role === 'user' ? settings.avatarUserImg : row?.img);
+    if (!img) return;
+    if (!role && !id) {
+      if (!Array.isArray(settings.avatarOverrides)) settings.avatarOverrides = [];
+      settings.avatarOverrides.push({ id: 'ava' + Date.now().toString(36), img, names: '' });
+    } else if (role === 'char') settings.avatarCharImg = img;
+    else if (role === 'user') settings.avatarUserImg = img;
+    else if (row) row.img = img;
+    основа.saveSettings(); renderAvatarRows(); refreshHudAvatars();
+    avaSay('Готово, ' + Math.round(img.length / 1024) + ' КБ');
   }
-
+  document.getElementById('hud-ava-add')?.addEventListener('click', () => выбратьФото());
   const avaHost = document.getElementById('hud-settings-wrapper');
   if (avaHost) {
     avaHost.addEventListener('click', async (e) => {
@@ -1090,8 +1053,7 @@ export function addSettingsUI() {
       if (!row) return;
       const role = row.dataset.avaRole, id = row.dataset.avaId;
       if (e.target.closest('.hud-ava-replace')) {
-        avaTarget = { mode: 'edit', role, id };
-        avaFile.value = ''; avaFile.click();
+        await выбратьФото(role, id);
         return;
       }
       if (e.target.closest('.hud-ava-del')) {
@@ -1349,7 +1311,7 @@ export function addSettingsUI() {
     // за собой окно и вёрстку отчёта. Версию пишем литералом — её
     // подменяет bump-version.cjs, как и во всех остальных импортах.
     try {
-      const mod = await import('./render/archive.js?v=23.90.66-species.1');
+      const mod = await import('./render/archive.js?v=23.90.66-species.2');
       mod.openArchiveDialog();
     } catch (e) {
       console.error('[TavernOS HUD] Архив не открылся:', e);
@@ -1710,7 +1672,7 @@ export function addSettingsUI() {
   [['hud-music-enable', 'enableMusic'], ['hud-music-auto', 'musicAuto'], ['hud-music-verify', 'musicVerify'], ['hud-music-line', 'musicSceneLine'], ['hud-music-player', 'musicPlayer']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.66-species.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
+      import('./render/music.js?v=23.90.66-species.2').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
     });
   });
   document.getElementById('hud-music-profile').addEventListener('change', (e) => { settings.musicProfileId = e.target.value || ''; основа.saveSettings(); });
@@ -1745,20 +1707,20 @@ export function addSettingsUI() {
     ['hud-music-free-fonau', 'musicFreeFonau'], ['hud-music-free-audius', 'musicFreeAudius'], ['hud-music-free-incompetech', 'musicFreeIncompetech'], ['hud-music-free-commons', 'musicFreeCommons']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.66-species.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
+      import('./render/music.js?v=23.90.66-species.2').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
     });
   });
   [['hud-music-liked-clear', 'musicLiked'], ['hud-music-banned-clear', 'musicBanned']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('click', async () => {
       if ((settings[ключ] || []).length && !await уверены({ текст: ключ === 'musicLiked' ? 'Весь список понравившихся треков очистится.' : 'Весь список запрещённых треков очистится.', кнопка: 'Очистить' })) return;
       settings[ключ] = []; основа.saveSettings(); вкусМузыки();
-      import('./render/music.js?v=23.90.66-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      import('./render/music.js?v=23.90.66-species.2').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
   [['hud-music-medieval', 'musicMedieval'], ['hud-music-style', 'musicStyle'], ['hud-music-source', 'musicSource']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.value; основа.saveSettings();
-      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.66-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.66-species.2').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
 
@@ -1948,4 +1910,14 @@ function пунктыЗППП() {
             <select id="hud-sti-mode" class="hud-theme-select-input">${вариант('off', 'Выключено', режим)}${вариант('basic', 'Средний: новый партнёр и известные болезни', режим)}${вариант('full', 'Полный: носители, цепочка, хронические', режим)}</select></label>
           <label class="hud-set-check" title="Как часто инфекция встречается: у новой пары («Средний») или среди людей («Полный»)"><span>🎲 Как часто ЗППП</span>
             <select id="hud-sti-chance" class="hud-theme-select-input">${вариант('rare', 'Редко', частота)}${вариант('real', 'Как в жизни', частота)}${вариант('often', 'Часто', частота)}</select></label>`;
+}
+
+export async function сменитьПортрет(имя, игрок, src) {
+  const img = await выбратьАватарку(имя, src);
+  if (!img) return;
+  назначитьПортрет(имя, игрок, img);
+  основа.saveSettings();
+  document.getElementById('hud-ava-list')?.dispatchEvent(new Event('hud-avatars-changed'));
+  refreshAvatarFaces();
+  основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
 }

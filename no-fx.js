@@ -18,7 +18,7 @@
 // Размытие, которое прячет текст (сны, секреты), не трогаем: оно не украшение.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, ЖЕЛЕЗО, КЛЮЧ_ЖЕЛЕЗА, безЭффектов } from './settings.js?v=23.90.66-species.1';
+import { settings, ЖЕЛЕЗО, КЛЮЧ_ЖЕЛЕЗА, безЭффектов } from './settings.js?v=23.90.66-species.2';
 
 const КЛЮЧ_СЕАНСА = 'hud_gpu_checked';
 const КЛЮЧ_СКАЗАНО = 'hud_no_fx_told';

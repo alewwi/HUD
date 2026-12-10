@@ -8,13 +8,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки } from '../utils.js?v=23.90.66-species.1';
-import { settings } from '../settings.js?v=23.90.66-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.66-species.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.66-species.1';
-import { запущенноеУ, срокиНитей, добавитьПодсказку, отметкаПоследствия, отметитьПоследствие } from '../turn-notes.js?v=23.90.66-species.1';
-import { раскрывашка } from './fold.js?v=23.90.66-species.1';
-import { срокНити, частиНити, моментСцены, текущийХодСроков, ключСрока } from './thread-due.js?v=23.90.66-species.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки } from '../utils.js?v=23.90.66-species.2';
+import { settings } from '../settings.js?v=23.90.66-species.2';
+import { namesLikelySame } from '../names.js?v=23.90.66-species.2';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.66-species.2';
+import { запущенноеУ, срокиНитей, добавитьПодсказку, отметкаПоследствия, отметитьПоследствие } from '../turn-notes.js?v=23.90.66-species.2';
+import { раскрывашка } from './fold.js?v=23.90.66-species.2';
+import { срокНити, частиНити, моментСцены, текущийХодСроков, ключСрока } from './thread-due.js?v=23.90.66-species.2';
 
 const ДЕНЬ = 864e5;
 // Пороги: «накопленное», а не плохой час.
