@@ -8687,27 +8687,25 @@ function applyThemeColors() {
     };
     for (const тип of ['click', 'pointerup', 'keydown']) document.addEventListener(тип, телефон, true);
   }
+  // Делегированный обработчик переживает пересборку или копирование сообщения:
+  // при cloneNode слушатели узла теряются, а data-hudClickBound копируется.
+  {
+    const hudRegen = (e) => {
+      const кнопка = e.target && e.target.closest ? e.target.closest('.hud-regen-btn:not(.hud-phone-regen)') : null;
+      if (!кнопка || кнопка.closest('.hud-theme-preview, .hud-custom-preview-body')) return;
+      if (e.type === 'pointerup' && e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+      e.preventDefault(); e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      void handleHudRegenButton(кнопка);
+    };
+    for (const тип of ['click', 'pointerup', 'keydown']) document.addEventListener(тип, hudRegen, true);
+  }
   function bindHudRegenButton(regenBtn) {
     if (!regenBtn || regenBtn.classList.contains('hud-phone-regen')) return;
-    if (regenBtn.dataset.hudClickBound === 'true') return;
-    regenBtn.dataset.hudClickBound = 'true';
     // Соседняя кнопка «❓» живёт в той же панели и собирается вместе с ней.
     const спросить = regenBtn.parentElement && regenBtn.parentElement.querySelector('.hud-ask-btn');
     if (спросить) bindHudAskButton(спросить);
-
-    const invoke = (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-      void handleHudRegenButton(regenBtn);
-    };
-
-    // Direct listener remains useful when ST does not intercept the event.
-    regenBtn.addEventListener('click', invoke, true);
-    regenBtn.addEventListener('pointerup', (e) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      invoke(e);
-    }, true);
   }
 
 
