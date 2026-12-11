@@ -736,6 +736,8 @@ export const defaultSettings = {
   // него — через regenProfileId (если выбран). Историю ведёт одна модель
   // (часто локальная), HUD — другая. Включается вместо autoInject.
   hudSeparate: false,
+  // Выборочная выжимка HUD для модели, которая пишет только историю.
+  hudStoryContextFields: ['sc.Dt', 'sc.T', 'sc.Wt', 'sc.At', 'sc.Md', 'cs.L', 'cs.B', 'cs.H', 'cs.G', 'cs.Rl', 'us.L', 'us.B', 'us.G'],
   // «HUD раз в N ответов» (hud-every.js): 1 — в каждом ответе. Иначе HUD
   // вместе с ответом или отдельным запросом пишется в каждом N-м ответе, а
   // между ними — как по кнопке «➕ Создать HUD».
