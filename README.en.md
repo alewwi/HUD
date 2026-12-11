@@ -688,7 +688,11 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.66**:
+The latest version is **23.90.67**
+
+- In edit mode, click a portrait or an empty avatar. Choose a file, paste an image or load an image URL, then adjust the crop and zoom before saving. The Assistant can find the avatar setting.
+- Click the bell to open the card and highlight a pending question. Click again to move to the next question.
+- More details opens the explanation for the selected setting, including in search results.
 
 - 🧊 "No-effects mode" for weak computers: no animations or glass, so the Tavern doesn't lag. It turns itself on when the browser draws without a graphics card or the device can't keep up.
 

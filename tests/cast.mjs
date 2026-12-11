@@ -307,6 +307,18 @@ const пр = fs.readFileSync(path.join(КОРЕНЬ, 'prompt.js'), 'utf8');
   const N = await м('names.js'), U = await м('utils.js'), A = await м('avatars.js');
   const R = await м('render/relations-graph.js'), T = await м('render/phone-common.js');
   const F = await м('render/conception.js');
+  {
+    const до = Object.fromEntries(['avatarOverrides', 'avatarCharNames', 'avatarCharImg', 'avatarUserNames', 'avatarUserImg'].map(k => [k, settings[k]]));
+    try {
+      Object.assign(settings, { avatarOverrides: [], avatarCharNames: 'Вера Грей, Псевдоним-А', avatarCharImg: 'old', avatarUserNames: '', avatarUserImg: 'player' });
+      A.назначитьПортрет('Вера Тестова', false, 'new');
+      проверить('карандаш не заменяет закреплённый портрет тёзки', A.overrideAvatarUrl('Вера Грей') === 'old' && A.overrideAvatarUrl('Вера Тестова') === 'new' && A.overrideAvatarUrl('Вера Примерова') === null);
+      A.назначитьПортрет('Псевдоним-А', false, 'updated');
+      проверить('правка псевдонима сохраняет привязку и соседнюю запись', A.overrideAvatarUrl('Вера Грей') === 'updated' && A.overrideAvatarUrl('Вера Тестова') === 'new' && settings.avatarUserImg === 'player');
+      A.назначитьПортрет('Вера Тестова', false, 'second');
+      проверить('вторая правка обновляет ту же запись', settings.avatarOverrides.length === 1 && A.overrideAvatarUrl('Вера Тестова') === 'second');
+    } finally { Object.assign(settings, до); A.invalidateAvatarCache(); }
+  }
   const фамилии = ['Ким', 'Ли', 'Пак', 'Чхве', 'Кан', 'Мин', 'Чон', 'Юн', 'Хан', 'Хван', 'Со', 'О', 'Им', 'Шин', 'Квон', 'Нам', 'Ан'];
   const люди = фамилии.flatMap(ф => ['Минсу', 'Минсук'].map(и => ф + ' ' + и));
   for (const имя of люди) {

@@ -10,10 +10,10 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.66';
-import { settings } from './settings.js?v=23.90.66';
-import { getSafeUserName } from './utils.js?v=23.90.66';
-import { namesLikelySame } from './names.js?v=23.90.66';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.67';
+import { settings } from './settings.js?v=23.90.67';
+import { getSafeUserName } from './utils.js?v=23.90.67';
+import { namesLikelySame } from './names.js?v=23.90.67';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.
@@ -42,13 +42,13 @@ function namesOf(raw) {
   return String(raw || '').split(/[,;\n]/).map(normName).filter(Boolean);
 }
 
-// Совпадением считаем полное равенство ИЛИ равенство по первому слову:
+// Краткое имя может заменить полное. Две разные фамилии при одном имени не склеиваем:
 // в чатах персонаж встречается и полным именем, и одним лишь именем.
 function nameMatches(target, list) {
   const t = normName(target);
   if (!t) return false;
   const tFirst = t.split(' ')[0];
-  return list.some(nm => (нужноПолноеИмя(t) || нужноПолноеИмя(nm)) ? namesLikelySame(nm, t) : nm === t || nm.split(' ')[0] === tFirst);
+  return list.some(nm => (нужноПолноеИмя(t) || нужноПолноеИмя(nm)) ? namesLikelySame(nm, t) : nm === t || ((!nm.includes(' ') || !t.includes(' ')) && nm.split(' ')[0] === tFirst));
 }
 
 // Имя закреплено за {{char}}? Тогда никакой другой персонаж не должен
@@ -68,10 +68,24 @@ function isPinnedUserName(name) {
   return list.length > 0 && nameMatches(name, list);
 }
 
+export function назначитьПортрет(name, user, img) {
+  if (user) settings.avatarUserImg = img;
+  else if (isPinnedCharName(name)) settings.avatarCharImg = img;
+  else {
+    if (!Array.isArray(settings.avatarOverrides)) settings.avatarOverrides = [];
+    const row = settings.avatarOverrides.find(r => r && namesOf(r.names).includes(normName(name)));
+    if (row) row.img = img;
+    else settings.avatarOverrides.unshift({ id: 'ava' + Date.now().toString(36), names: name, img });
+  }
+  invalidateAvatarCache();
+}
+
 export function overrideAvatarUrl(name) {
   if (settings.avatarUserImg && isPinnedUserName(name)) return settings.avatarUserImg;
   if (settings.avatarCharImg && isPinnedCharName(name)) return settings.avatarCharImg;
   const list = Array.isArray(settings.avatarOverrides) ? settings.avatarOverrides : [];
+  const exact = list.find(entry => entry?.img && namesOf(entry.names).includes(normName(name)));
+  if (exact) return exact.img;
   for (const entry of list) {
     if (!entry || !entry.img) continue;
     if (nameMatches(name, namesOf(entry.names))) return entry.img;

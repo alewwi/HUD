@@ -7,9 +7,9 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.66';
-import { namesLikelySame } from '../names.js?v=23.90.66';
-import { раскрывашка } from './fold.js?v=23.90.66';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.67';
+import { namesLikelySame } from '../names.js?v=23.90.67';
+import { раскрывашка } from './fold.js?v=23.90.67';
 
 // Метка отражённой ставки: её написали в карточке соперника.
 const ЗЕРКАЛО = '⇄ ';

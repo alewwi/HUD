@@ -26,17 +26,17 @@
 // (номер и свайп). Ни одного живого — акт не в счёт, и заражения от него тоже;
 // вернул свайп — вернулись и они.
 
-import { settings } from '../settings.js?v=23.90.66';
-import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.66';
-import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.90.66';
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.66';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.66';
-import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.90.66';
-import { английский, языкЗначенийМодели } from '../i18n.js?v=23.90.66';
-import { безМатки } from '../cast.js?v=23.90.66';
-import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.90.66';
-import { дм } from './conception.js?v=23.90.66';
-import { убралИгрок } from '../player-edits.js?v=23.90.66';
+import { settings } from '../settings.js?v=23.90.67';
+import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.67';
+import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.90.67';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.67';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.67';
+import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.90.67';
+import { английский, языкЗначенийМодели } from '../i18n.js?v=23.90.67';
+import { безМатки } from '../cast.js?v=23.90.67';
+import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.90.67';
+import { дм } from './conception.js?v=23.90.67';
+import { убралИгрок } from '../player-edits.js?v=23.90.67';
 
 const КЛЮЧ = 'tavernosHudSti';
 const Д = 864e5;
