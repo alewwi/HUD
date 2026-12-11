@@ -1707,14 +1707,16 @@ let последняяСборкаHUD = 0;
           if (!инжект) {
             const чатТаверны = window.SillyTavern?.getContext?.()?.chat;
             const заметка = Array.isArray(чатТаверны) ? заметкаПереписки(чатТаверны, effectiveGenType || 'normal') : '';
+            const контекстHUD = Array.isArray(чатТаверны) ? контекстHUDДляИстории(чатТаверны, effectiveGenType || 'normal') : '';
             частиHUD.push(['texts', заметка]);
-            if (заметка && Array.isArray(parsedBody.messages) && parsedBody.messages.length) {
+            const дополнение = [заметка, контекстHUD].filter(Boolean).join('\n\n');
+            if (дополнение && Array.isArray(parsedBody.messages) && parsedBody.messages.length) {
               const посл = parsedBody.messages.length - 1;
               const ответПоследним = /^(?:assistant|model)$/i.test(String(parsedBody.messages[посл]?.role || ''));
-              parsedBody.messages.splice(ответПоследним ? посл : посл + 1, 0, { role: 'system', content: заметка });
+              parsedBody.messages.splice(ответПоследним ? посл : посл + 1, 0, { role: 'system', content: дополнение });
               modified = true;
-            } else if (заметка && typeof parsedBody.prompt === 'string') {
-              parsedBody.prompt = вставитьПередОтветом(parsedBody.prompt, заметка);
+            } else if (дополнение && typeof parsedBody.prompt === 'string') {
+              parsedBody.prompt = вставитьПередОтветом(parsedBody.prompt, дополнение);
               modified = true;
             }
           }
@@ -6670,6 +6672,51 @@ function applyThemeColors() {
     } catch (e) { console.warn('[TavernOS HUD] заметка о переписке', e); }
     return '';
   }
+  // Только отмеченные сюжетные поля прошлого HUD для модели истории. Полный
+  // HUD остаётся отдельному профилю; приватные разделы сюда не входят.
+  function контекстHUDДляИстории(чат, тип) {
+    const выбранные = new Set(Array.isArray(settings.hudStoryContextFields) ? settings.hudStoryContextFields : defaultSettings.hudStoryContextFields);
+    if (!выбранные.size || !Array.isArray(чат)) return '';
+    try {
+      const ctx = getStContextSafe();
+      const снимок = последнийСнимокОбъект(тип);
+      if (!снимок) return '';
+      const конец = цельХода(чат, типЦели(тип));
+      const тексты = последниеТекстыЧата(чат, конец);
+      const json = строкаСнимка(снимок, решитьNSFW(снимок, тексты), { тексты, главный: ctx?.name2 });
+      const данные = json ? JSON.parse(json) : null;
+      if (!данные || typeof данные !== 'object') return '';
+      const подписи = {
+        'sc.Dt': 'дата', 'sc.T': 'время', 'sc.Wt': 'погода', 'sc.At': 'атмосфера', 'sc.Md': 'настроение сцены',
+        'cs.L': 'место', 'cs.B': 'состояние', 'cs.H': 'здоровье', 'cs.G': 'цели', 'cs.Rl': 'отношения', 'cs.Th': 'мысли', 'cs.Ex': 'ожидание и реальность',
+        'us.L': 'место', 'us.B': 'состояние', 'us.H': 'здоровье', 'us.G': 'цели', 'us.Rl': 'отношения',
+      };
+      const значение = (v) => {
+        if (v === null || v === undefined || v === '' || v === 'empty' || v === 'nc') return '';
+        if (Array.isArray(v)) return v.map(значение).filter(Boolean).join('; ');
+        if (typeof v === 'object') return Object.entries(v).map(([k, x]) => { const t = значение(x); return t ? `${k}: ${t}` : ''; }).filter(Boolean).join('; ');
+        return String(v).trim();
+      };
+      const строки = [];
+      const sc = данные.sc && typeof данные.sc === 'object' ? данные.sc : {};
+      const сцена = Object.keys(подписи).filter(k => k.startsWith('sc.') && выбранные.has(k))
+        .map(k => { const v = значение(sc[k.slice(3)]); return v ? `${подписи[k]}: ${v}` : ''; }).filter(Boolean);
+      if (сцена.length) строки.push('Сцена — ' + сцена.join('; '));
+      const поляПерсонажей = Object.keys(подписи).filter(k => k.startsWith('cs.') && выбранные.has(k));
+      for (const персонаж of Array.isArray(данные.cs) ? данные.cs : []) {
+        if (!персонаж || typeof персонаж !== 'object') continue;
+        const имя = значение(персонаж.N);
+        const поля = поляПерсонажей.map(k => { const v = значение(персонаж[k.slice(3)]); return v ? `${подписи[k]}: ${v}` : ''; }).filter(Boolean);
+        if (имя && поля.length) строки.push(`${имя} — ${поля.join('; ')}`);
+      }
+      const игрок = данные.us && typeof данные.us === 'object' ? данные.us : {};
+      const поляИгрока = Object.keys(подписи).filter(k => k.startsWith('us.') && выбранные.has(k))
+        .map(k => { const v = значение(игрок[k.slice(3)]); return v ? `${подписи[k]}: ${v}` : ''; }).filter(Boolean);
+      if (поляИгрока.length) строки.push('Игрок — ' + поляИгрока.join('; '));
+      return строки.length ? '[Короткий сюжетный контекст из HUD; используй как факты, не выводи отдельным списком]\n' + строки.join('\n') : '';
+    } catch (e) { console.warn('[TavernOS HUD] контекст HUD для истории', e); return ''; }
+  }
+
   /**
    * Знакомые из лорбуков, которых нет в контактах телефона (phone-known.js).
    * Контакты — из HUD перед целью хода (с переносом из прошлых ходов); цельЯвно —
