@@ -17,12 +17,12 @@
 // — Омегаверс и виды: картинки блоков и выбор кнопками вместо списков.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.66-omega.1';
-import { омегаверсВкл } from './omega-chat.js?v=23.90.66-omega.1';
-import { escapeHtml } from './utils.js?v=23.90.66-omega.1';
-import { т, английский } from './i18n.js?v=23.90.66-omega.1';
-import { коротко } from './token-budget.js?v=23.90.66-omega.1';
-import { разобратьЦвет, яркость } from './contrast.js?v=23.90.66-omega.1';
+import { settings } from './settings.js?v=23.90.67-omega.1';
+import { омегаверсВкл } from './omega-chat.js?v=23.90.67-omega.1';
+import { escapeHtml } from './utils.js?v=23.90.67-omega.1';
+import { т, английский } from './i18n.js?v=23.90.67-omega.1';
+import { коротко } from './token-budget.js?v=23.90.67-omega.1';
+import { разобратьЦвет, яркость } from './contrast.js?v=23.90.67-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const тэ = (s) => э(т(s));
@@ -337,12 +337,13 @@ export function заполнитьПодробно(кнопка, текстУз�
   const ключ = Object.entries(ЦЕНА_ПО_ПОЛЮ).find(([, п]) => п === (id || кнопка.closest('.hud-set-check')?.querySelector('input, select')?.id))?.[0];
   if (id && ФАКТЫ[id]?.факты) текстУзел.innerHTML = фактыHTML(ФАКТЫ[id].факты, ключ ? ценаКлюча(ключ) : 0);
   else текстУзел.textContent = кнопка.dataset.more || '';
-  return true;
+  return !!текстУзел.textContent.trim();
 }
 /** Подпись кнопки «Подробнее» ↔ «Свернуть». */
 export function подписатьПодробно(кнопка, открыто) {
   if (!кнопка.classList.contains('hud-set-more')) return;
   кнопка.textContent = т(открыто ? 'Свернуть' : 'Подробнее');
+  кнопка.setAttribute('aria-label', кнопка.textContent);
 }
 // Ключ цены → поле (settings-easy.js отдаёт свою таблицу при подключении).
 let ЦЕНА_ПО_ПОЛЮ = {};
@@ -607,8 +608,9 @@ export function перевестиДружелюбие() {
     кнопка.setAttribute('aria-expanded', 'false');
     кнопка.classList.remove('is-open');
     подписатьПодробно(кнопка, false);
-    const текст = пункт.nextElementSibling;
-    if (текст?.matches('.hud-set-hint:not(.hud-set-warn):not(.hud-set-soft)')) текст.remove();
+    const idТекста = кнопка.getAttribute('aria-controls');
+    if (idТекста) document.getElementById(idТекста)?.remove();
+    кнопка.removeAttribute('aria-controls');
   }
   корень.querySelectorAll('.hud-dots[data-tok]').forEach(д => { д.outerHTML = точки(+д.dataset.tok); });
   корень.querySelectorAll('.hud-shot img[data-shot]').forEach(к => { const адрес = адресКартинки(к.dataset.shot); if (к.src !== адрес) к.src = адрес; });

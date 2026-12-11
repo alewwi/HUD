@@ -6,8 +6,8 @@
 //
 // Здесь чистая часть. Правку проверяет assistant-actions.js, принимает игрок.
 
-import { взять, подписьКлюча, пусто } from './block-edit.js?v=23.90.66-omega.1';
-import { основы, совпало } from './assistant-trace.js?v=23.90.66-omega.1';
+import { взять, подписьКлюча, пусто } from './block-edit.js?v=23.90.67-omega.1';
+import { основы, совпало } from './assistant-trace.js?v=23.90.67-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const NC = /^\s*(?:nc|n\/c|no change|unchanged)\.?\s*$/i;

@@ -4,6 +4,12 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.67-omega.1 — 2026-12-11
+
+- In edit mode, click a portrait or an empty avatar. Choose a file, paste an image or load an image URL, then adjust the crop and zoom before saving. The Assistant can find the avatar setting.
+- Click the bell to open the card and highlight a pending question. Click again to move to the next question.
+- More details opens the explanation for the selected setting, including in search results.
+
 ## 23.90.66-omega.1 — 2026-12-08
 
 ### Changed
@@ -122,6 +128,12 @@ All notable changes to TavernOS HUD, newest first, starting from version 23.88.7
 
 ### Fixed
 - 🍼 **Baby traits for a male omega.** The carrying parent used to be labelled "Mom" even when he was a male omega. Now the label follows their sex: a male omega is "Dad". If both parents are the same sex, a name stands next to it so two "Dads" don't get mixed up, and if the father is unknown, the carrying parent is marked "carrying". "fa: unknown", "неизвестно" or "?" is no longer taken for the father's name.
+
+## 23.90.67 — 2026-12-11
+
+- In edit mode, click a portrait or an empty avatar. Choose a file, paste an image or load an image URL, then adjust the crop and zoom before saving. The Assistant can find the avatar setting.
+- Click the bell to open the card and highlight a pending question. Click again to move to the next question.
+- More details opens the explanation for the selected setting, including in search results.
 
 ## 23.90.66 — 2026-12-08
 

@@ -697,7 +697,11 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.66-omega.1**:
+Test branch `omegaverse` — **23.90.67-omega.1**
+
+- In edit mode, click a portrait or an empty avatar. Choose a file, paste an image or load an image URL, then adjust the crop and zoom before saving. The Assistant can find the avatar setting.
+- Click the bell to open the card and highlight a pending question. Click again to move to the next question.
+- More details opens the explanation for the selected setting, including in search results.
 
 - 🎲 Conception dice for men without the omegaverse: the percentage, a test and all the modifiers omegas have. The "Men can get pregnant" checkbox now says when you need it.
 
@@ -713,7 +717,11 @@ Test branch `omegaverse` — **23.90.66-omega.1**:
 
 - 🐺 Omegaverse: secondary sex (alpha, beta, omega and your own kinds), scent, bond and nest in the card; heat and rut with their own calendar and the "Fuse" block; everything editable in ✎ mode. How to install — see "Test branch: omegaverse".
 
-The main version is **23.90.66**:
+The main version is **23.90.67**
+
+- In edit mode, click a portrait or an empty avatar. Choose a file, paste an image or load an image URL, then adjust the crop and zoom before saving. The Assistant can find the avatar setting.
+- Click the bell to open the card and highlight a pending question. Click again to move to the next question.
+- More details opens the explanation for the selected setting, including in search results.
 
 - 🧊 "No-effects mode" for weak computers: no animations or glass, so the Tavern doesn't lag. It turns itself on when the browser draws without a graphics card or the device can't keep up.
 

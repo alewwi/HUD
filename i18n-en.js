@@ -6,6 +6,16 @@
 // Шаблоны — для строк с числами и вставками («3 трека», «с хода 5»).
 
 export const СЛОВАРЬ_EN = {
+  "Аватарка изменится во всех чатах HUD": "The avatar will change across all HUD chats",
+  "Отключить профили только здесь": "Disable profiles here only",
+  "Аватарки персонажей. Включите карандаш в шапке HUD и нажмите на портрет персонажа. Здесь можно добавить картинку и указать имена вручную": "Character avatars. Click the pencil in the HUD header, then the character portrait. Here you can add a picture and enter names manually",
+  "Аватарка HUD": "HUD avatar",
+  "Из буфера": "Paste image",
+  "По ссылке": "Load URL",
+  "Ссылка на картинку": "Image URL",
+  "Масштаб": "Zoom",
+  "Перетащите картинку или используйте стрелки": "Drag the image or use the arrow keys",
+  "Не удалось открыть изображение. Выберите файл до 8 МБ или вставьте картинку в окно": "Could not open the image. Choose a file up to 8 MB or paste an image into the dialog",
   // ЗППП (render/sti.js, настройки)
   // Виды анализа на ЗППП (render/sti-views.js)
   "Бланк": "Slip",

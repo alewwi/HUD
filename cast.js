@@ -23,17 +23,17 @@
 //    интерсекс-тела — исключение: там решает модель. «🤰 Мужчины могут
 //    беременеть» (omega-chat.js) — тоже: лишний у мужчины только цикл.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.66-omega.1';
-import { ручнойПол, очиститьКарточку, подключитьОмегу, неНосит } from './manual-gender.js?v=23.90.66-omega.1';
-import { settings } from './settings.js?v=23.90.66-omega.1';
-import { омегаверсВкл, мужчиныНосят } from './omega-chat.js?v=23.90.66-omega.1';
-import { namesLikelySame, normalizeNameText, запомнитьРазныхЛюдей } from './names.js?v=23.90.66-omega.1';
-import { полПерсонажа, МЕТКА_ПОЛА } from './render/scene-body.js?v=23.90.66-omega.1';
-import { текущаяГруппа } from './group-cards.js?v=23.90.66-omega.1';
-import { имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.66-omega.1';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.90.66-omega.1';
-import { убраноВХоде, ИГРОК } from './cleared-fields.js?v=23.90.66-omega.1';
-import { hudБлоки } from './hud-block.js?v=23.90.66-omega.1';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.67-omega.1';
+import { ручнойПол, очиститьКарточку, подключитьОмегу, неНосит } from './manual-gender.js?v=23.90.67-omega.1';
+import { settings } from './settings.js?v=23.90.67-omega.1';
+import { омегаверсВкл, мужчиныНосят } from './omega-chat.js?v=23.90.67-omega.1';
+import { namesLikelySame, normalizeNameText, запомнитьРазныхЛюдей } from './names.js?v=23.90.67-omega.1';
+import { полПерсонажа, МЕТКА_ПОЛА } from './render/scene-body.js?v=23.90.67-omega.1';
+import { текущаяГруппа } from './group-cards.js?v=23.90.67-omega.1';
+import { имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.67-omega.1';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.90.67-omega.1';
+import { убраноВХоде, ИГРОК } from './cleared-fields.js?v=23.90.67-omega.1';
+import { hudБлоки } from './hud-block.js?v=23.90.67-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const строка = (v) => {

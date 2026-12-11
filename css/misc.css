@@ -8090,7 +8090,7 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
   font-variant-numeric: tabular-nums; vertical-align: middle;
   color: #fff; background: #d0313a; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25);
 }
-.hud-os-attn { gap: 3px; height: 18px; padding: 0 6px; margin: 0; flex: none; pointer-events: none; }
+.hud-os-attn { gap: 3px; height: 18px; padding: 0 6px; margin: 0; flex: none; pointer-events: auto; cursor: pointer; border: 0; }
 .hud-os-attn svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .hud-side-jump > .hud-tab-attn { flex: none; overflow: visible; color: #fff; font-weight: 700; }
 /* Пульсирует только под курсором (вкладка, шапка) или по касанию (fx-tap, events.js);
@@ -8343,7 +8343,7 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
 .hud-set-dep-off .hud-set-q { pointer-events: auto; }
 #hud-settings-wrapper.hud-set-simple:not(.hud-set-searching) .hud-set-adv:not(.hud-set-reveal) { display: none !important; }
 #hud-settings-wrapper.hud-set-searching .hud-set-miss { display: none !important; }
-#hud-settings-wrapper.hud-set-searching :is(.hud-set-note, [data-guide-note], .hud-set-hint):not(.hud-qs-row *) { display: none; }
+#hud-settings-wrapper.hud-set-searching :is(.hud-set-note, [data-guide-note], .hud-set-hint):not(.hud-qs-row *):not(.hud-set-hit + .hud-set-explanation) { display: none; }
 .hud-set-flash { outline: 2px solid var(--hud-accent, #d9a64a); outline-offset: 2px; border-radius: 4px; transition: outline-color .4s; }
 
 /* --- Кастомизация для новичка (customize-easy.js): поиск и «?» у рядов --- */
@@ -8503,3 +8503,27 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
 @media (prefers-reduced-motion: reduce) {
   .hud-be-pin-ico .hud-pin-svg, .hud-os-card .hud-pin-mark .hud-pin-svg { animation: none; }
 }
+
+.hud-os-card .hud-attn-focus, .hud-os-attn:focus-visible {
+  outline: 3px solid #f34c62 !important; outline-offset: 3px;
+  box-shadow: 0 0 0 7px rgba(243,76,98,.21) !important;
+}
+.hud-os-card.hud-edit-mode .hud-header .hud-ava-in > :is(.hud-avatar,.hud-avatar-placeholder) {
+  cursor: pointer; pointer-events: auto; outline: 2px dashed var(--hud-accent, #da9c44); outline-offset: 3px;
+}
+
+dialog.hud-avatar-crop {
+  width: min(360px, 94vw); max-height: 92dvh; overflow: auto; box-sizing: border-box;
+  padding: 18px; border: 1px solid #766a84; border-radius: 18px; margin: auto;
+  background: #201d28; color: #fff; box-shadow: 0 18px 65px #0008; overflow-wrap: anywhere;
+}
+.hud-avatar-crop::backdrop { background: #090711aa; }
+.hud-avatar-crop :is(div,label) { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.hud-avatar-crop :is(button,input) { flex: 1; min-width: 0; font: inherit; }
+.hud-avatar-crop :is(button,input[type=url]) { border-radius: 9px; background: #373240; color: white; border: 1px solid #665e73; padding: 9px; }
+.hud-avatar-crop button { cursor: pointer; }
+.hud-avatar-crop button:disabled { opacity: .5; }
+.hud-avatar-crop div:last-child button:last-child { background: #784569; }
+.hud-avatar-crop small { display: block; margin: 10px 0; color: #e4d9ef; }
+.hud-avatar-crop canvas { width: 100%; display: block; touch-action: none; cursor: move; border-radius: 50%; outline: 1px solid #eee9; }
+.hud-avatar-crop [hidden] { display: none !important; }
