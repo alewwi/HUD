@@ -115,6 +115,7 @@ import { TAB_HELP, findTermHelp, buildHintHTML, attachHelpMarks, removeHelpMarks
 import { getChatMessages, parseSceneDate } from './history-analyzer.js?v=23.90.66-species.2';
 import { сводкиВместоМеток, МЕТКА_HUD, подключитьMemoryBooks } from './memorybooks-link.js?v=23.90.66-species.2';
 import { телоБезHUD, extractHudBlock, hudOpenRe, hudCloseRe, последнийHudБлок, меткаСДанными, естьHudБлок, hudБлоки, маскаРассуждений, ТЕГИ_РАССУЖДЕНИЙ, заменитьHudБлоки, похожНаДанные, естьЗаглушкаHUD, заглушкиВСводки, заглушкиHUD, блокКакБыл } from './hud-block.js?v=23.90.66-species.2';
+import { убратьHUDИзКонтекстаИстории, ПОЛЯ_КОНТЕКСТА_ПО_УМОЛЧАНИЮ } from './history-context.js?v=23.90.66-species.3';
 import { подключитьРазгрузку, развернутьHUD, подгрузитьЧат } from './offload.js?v=23.90.66-species.2';
 import { развернутьКраткое, блокHUD as блокРазвёрнутогоHUD, МИР_ДНЯ, ПАМЯТЬ_ОБНОВЛЕНИЯМИ, NC, ОСТАЛАСЬ_ЧАСТЬ_NC } from './hud-expand.js?v=23.90.66-species.2';
 import { полеВкл, перенестиПриметыБеременности } from './deep-fields.js?v=23.90.66-species.2';
@@ -314,7 +315,15 @@ let последняяСборкаHUD = 0;
     if (!Array.isArray(chat) || !chat.length) return;
     const тихий = HUD_BLOCKED_GEN_TYPES.includes(type);
     const api = getStContextSafe()?.mainApi;
-    if (settings.hudCacheStable && api && api !== 'openai' && !тихий) return;
+    const стабильныйПолныйHUD = settings.hudCacheStable && api && api !== 'openai' && !тихий && settings.autoInject;
+    const HUDВЗапросе = стабильныйПолныйHUD || (!тихий && settings.autoInject && hudВЭтомХоду(type));
+    if (!тихий && !HUDВЗапросе) {
+      // coreChat даёт копии сообщений до расчёта окна контекста: убираем HUD
+      // ещё до обрезки истории, чтобы он не вытеснял прозу из запроса.
+      for (const m of chat) if (m && typeof m.mes === 'string') m.mes = убратьHUDИзКонтекстаИстории(m.mes);
+      return;
+    }
+    if (стабильныйПолныйHUD) return;
     const найдено = [];
     chat.forEach((m, i) => {
       if (!m || typeof m.mes !== 'string' || !m.mes.includes('[')) return;
@@ -1424,7 +1433,7 @@ let последняяСборкаHUD = 0;
 
           // Text completion cache mode. Exit before summaries, snapshots and
           // adaptive additions: the previously sent history must stay intact.
-          if (settings.hudCacheStable && typeof parsedBody.prompt === 'string' && !Array.isArray(parsedBody.messages)) {
+          if (settings.hudCacheStable && settings.autoInject && typeof parsedBody.prompt === 'string' && !Array.isArray(parsedBody.messages)) {
             запросТаверны = { токены: оценкаТокенов(parsedBody.prompt), t: Date.now() };
             кэшБюджета = null;
             // Инструкция уже в промпте: её поставила сама Таверна как вставку
@@ -1701,6 +1710,20 @@ let последняяСборкаHUD = 0;
             modified = true;
           }
           } // инжект
+
+          // В отдельном режиме основная модель не должна получить ни полный
+          // HUD из последних ходов, ни старые [HUD_SUMMARY]. Ей ниже добавится
+          // только выбранная выжимка; речь и остальная история остаются.
+          if (!инжект) {
+            const очистить = (т) => { const новый = убратьHUDИзКонтекстаИстории(т); if (новый !== т) modified = true; return новый; };
+            if (Array.isArray(parsedBody.messages)) for (const m of parsedBody.messages) {
+              if (!m) continue;
+              if (typeof m.content === 'string') m.content = очистить(m.content);
+              else if (Array.isArray(m.content)) for (const ч of m.content) if (ч && typeof ч.text === 'string') ч.text = очистить(ч.text);
+            }
+            if (typeof parsedBody.prompt === 'string') parsedBody.prompt = очистить(parsedBody.prompt);
+          }
+
 
           // HUD отдельным запросом или вручную: инструкции в ответе нет, но проза
           // всё равно должна знать, что игрок переписывался между ходами.
@@ -6675,7 +6698,7 @@ function applyThemeColors() {
   // Только отмеченные сюжетные поля прошлого HUD для модели истории. Полный
   // HUD остаётся отдельному профилю; приватные разделы сюда не входят.
   function контекстHUDДляИстории(чат, тип) {
-    const выбранные = new Set(Array.isArray(settings.hudStoryContextFields) ? settings.hudStoryContextFields : defaultSettings.hudStoryContextFields);
+    const выбранные = new Set(Array.isArray(settings.hudStoryContextFields) ? settings.hudStoryContextFields : (defaultSettings.hudStoryContextFields || ПОЛЯ_КОНТЕКСТА_ПО_УМОЛЧАНИЮ));
     if (!выбранные.size || !Array.isArray(чат)) return '';
     try {
       const ctx = getStContextSafe();
@@ -8926,7 +8949,7 @@ function applyThemeColors() {
   // Панель расширения в «Расширениях» Таверны (settings-ui.js). Она нужна не
   // для первой отрисовки чата — грузится после запуска.
   let загрузитьПанельНастроекОбещание = null;
-  const загрузитьПанельНастроек = () => (загрузитьПанельНастроекОбещание ||= import('./settings-ui.js?v=23.90.66-species.2').then(м => { м.подключить(связьНастроек); return м; }));
+  const загрузитьПанельНастроек = () => (загрузитьПанельНастроекОбещание ||= import('./settings-ui.js?v=23.90.66-species.3').then(м => { м.подключить(связьНастроек); return м; }));
   const связьНастроек = {
     перечитатьНастройки: () => loadSettings(),
     get applyThemeColors() { return applyThemeColors; },
