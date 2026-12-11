@@ -48,6 +48,12 @@ import { разметкаВерха, разметкаБыстрогоСтарт�
 import { перевестиДружелюбие } from './settings-friendly.js?v=23.90.66-species.2';
 import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.90.66-species.2';
 
+const ПОЛЯ_КОНТЕКСТА_ИСТОРИИ = [
+  ['sc.Dt', 'Дата'], ['sc.T', 'Время'], ['sc.Wt', 'Погода'], ['sc.At', 'Атмосфера'], ['sc.Md', 'Настроение сцены'],
+  ['cs.L', 'Где персонажи'], ['cs.B', 'Состояние персонажей'], ['cs.H', 'Здоровье персонажей'], ['cs.G', 'Цели персонажей'], ['cs.Rl', 'Отношения персонажей'], ['cs.Th', 'Мысли персонажей'], ['cs.Ex', 'Ожидание и реальность'],
+  ['us.L', 'Где игрок'], ['us.B', 'Состояние игрока'], ['us.H', 'Здоровье игрока'], ['us.G', 'Цели игрока'], ['us.Rl', 'Отношения игрока'],
+];
+
 /** Свой телефон или переписка от лица игрока: настройкам ответов в переписке есть что настраивать. */
 const ответыИгрока = () => settings.userChat !== false || settings.phoneOwner === 'user' || settings.phoneOwner === 'both';
 
@@ -503,6 +509,11 @@ export function addSettingsUI() {
 
       ${группа('🔧 Если HUD не появляется', `
         <label class="hud-set-check" title="Вместе с ответом — модель пишет HUD в том же ответе, что и историю: проще всего и без лишних запросов. Отдельным запросом — после каждого ответа HUD пишется вторым запросом; модель для него выбирается в «Быстром старте», в «Какая модель пишет HUD». Только по кнопке — ответы приходят без HUD, а под каждым кнопка «➕ Создать HUD».">🔌 Когда пишется HUD: <select id="hud-appear" class="hud-theme-select-input"><option value="with"${settings.autoInject ? ' selected' : ''}>Вместе с ответом персонажа</option><option value="after"${!settings.autoInject && settings.hudSeparate ? ' selected' : ''}>Отдельным запросом после ответа</option><option value="button"${!settings.autoInject && !settings.hudSeparate ? ' selected' : ''}>Только по кнопке «➕ Создать HUD»</option></select></label>
+<details style="margin:8px 0 10px"><summary style="cursor:pointer">🧭 Какие сведения из HUD получает модель истории</summary>
+          <div style="font-size:12px;opacity:.78;margin:6px 0">Действует, когда этот ответ идёт без HUD: при режимах «Отдельным запросом» и «Только по кнопке», а также в пропущенных ответах при настройке «Каждый N-й». В основной запрос попадут только отмеченные поля прошлого HUD; полную схему получает выбранный профиль HUD. Имя персонажа добавляется автоматически. Секреты, дневники, телефоны и близость сюда не входят.</div>
+          <div id="hud-story-context-fields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 10px">${ПОЛЯ_КОНТЕКСТА_ИСТОРИИ.map(([код, имя]) => `<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" data-hud-story-field="${код}"${(Array.isArray(settings.hudStoryContextFields) ? settings.hudStoryContextFields : defaultSettings.hudStoryContextFields).includes(код) ? ' checked' : ''}>${имя}</label>`).join('')}</div>
+        </details>
+
         <label class="hud-set-check" id="hud-every-row" title="HUD пишется не в каждом ответе персонажа, а в каждом N-м — экономит токены и запросы. Работает и вместе с ответом, и отдельным запросом, как выбрано выше. Между ними ответы приходят без HUD, как в режиме «только по кнопке»: под ними кнопка «➕ Создать HUD», а карточка остаётся от прошлого HUD, поэтому HUD отстаёт от истории на несколько ответов. Свайп и перегенерация считают так же, а HUD, созданный кнопкой, начинает счёт заново. В режиме кэша KoboldCpp не действует: там HUD в каждом ответе."${settings.autoInject || settings.hudSeparate ? '' : ' style="display:none"'}>🔁 Как часто: <select id="hud-every" class="hud-theme-select-input">${[['1', 'Каждый ответ персонажа'], ['2', 'Каждый 2-й ответ персонажа'], ['3', 'Каждый 3-й ответ персонажа'], ['4', 'Каждый 4-й ответ персонажа'], ['5', 'Каждый 5-й ответ персонажа'], ['6', 'Каждый 6-й ответ персонажа'], ['8', 'Каждый 8-й ответ персонажа'], ['10', 'Каждый 10-й ответ персонажа']].map(([n, т]) => `<option value="${n}"${String(settings.hudEvery || 1) === n ? ' selected' : ''}>${т}</option>`).join('')}</select></label>
         <div hidden>${галка('hud-auto-inject', settings.autoInject, '🔌 HUD вместе с ответом персонажа', 'Включено — схема HUD уходит в каждый запрос, и основная модель пишет HUD вместе с ответом. Выключено — ответы приходят без HUD, а под каждым появляется кнопка «➕ Создать HUD»: HUD пишется отдельным запросом, только когда нажмёте, — можно другим, более дешёвым профилем подключения (Если HUD не появляется → Пересоздание HUD).')}${галка('hud-separate', settings.hudSeparate && !settings.autoInject, '➕ HUD отдельным запросом после ответа', 'После каждого ответа персонажа HUD сам создаётся отдельным запросом — через профиль ниже, если он выбран, иначе основной моделью. Историю может вести одна модель (например, локальная), а HUD — другая. Вместо «HUD вместе с ответом персонажа»: включая одно, выключаете другое.')}</div>
         ${подгруппа('🩺 Проверка ответа', `
@@ -1115,6 +1126,11 @@ export function addSettingsUI() {
   const строкаЧастоты = document.getElementById('hud-every-row');
   const показатьЧастоту = () => { if (строкаЧастоты) строкаЧастоты.style.display = settings.autoInject || settings.hudSeparate ? '' : 'none'; };
   document.getElementById('hud-every')?.addEventListener('change', (e) => { settings.hudEvery = parseInt(e.target.value, 10) || 1; основа.saveSettings(); });
+  document.getElementById('hud-story-context-fields')?.addEventListener('change', (e) => {
+    if (!e.target.closest('[data-hud-story-field]')) return;
+    settings.hudStoryContextFields = [...document.querySelectorAll('#hud-story-context-fields [data-hud-story-field]:checked')].map(x => x.dataset.hudStoryField);
+    основа.saveSettings();
+  });
   document.getElementById('hud-auto-inject')?.addEventListener('change', показатьЧастоту);
   отдельно?.addEventListener('change', показатьЧастоту);
   const разделБлоков = document.getElementById('hud-enable-phone').closest('.hud-set-group:not(.hud-set-sub)');
