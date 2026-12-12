@@ -29,6 +29,15 @@ const свойТекст = (el) => [...el.childNodes].filter(n => n.nodeType ===
 export function auditCard(card) {
   const out = [];
   const cr = card.getBoundingClientRect();
+  // Сразу после перехода к вопросу. Не вызываем click/scrollIntoView:
+  // автоматическая прокрутка тестового браузера скрывает уход шапки за экран.
+  const вопрос = card.querySelector('.hud-attn-focus');
+  const звонок = card.querySelector(':scope > .hud-os-topbar .hud-os-attn');
+  if (вопрос && звонок) {
+    const r = звонок.getBoundingClientRect();
+    const hit = card.ownerDocument.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    if (!звонок.contains(hit)) out.push(['колокольчик недоступен', имя(звонок), Math.round(r.top), 'после перехода к вопросу']);
+  }
   const all = [...card.querySelectorAll('*')].filter(el => !(el.closest('svg') && el.tagName !== 'svg'));
   const vis = new Map();
   const V = (el) => { if (!vis.has(el)) vis.set(el, видим(el, card)); return vis.get(el); };

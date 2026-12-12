@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.70 — 2026-12-12
+
+- Generate a photo from its description in an existing message on any HUD phone with Phone-ST Ness Fork. Shared conversations show the same image on both phones, including after regeneration.
+- The TavernOS header stays in reach while you review pending questions. Tap the bell again to jump to the next one.
+
 ## 23.90.69 — 2026-12-12
 
 - Search and the assistant now cover nested settings and customization. Search by avatar name and reassign names to new pictures.
