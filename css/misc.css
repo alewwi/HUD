@@ -65,6 +65,21 @@
 .hud-msg-media { cursor: pointer; }
 .hud-msg-media:focus-visible { outline: 2px solid var(--hud-accent, #8c5ad2); outline-offset: 2px; border-radius: 10px; }
 @media (hover: hover) and (pointer: fine) { .hud-msg-media:hover .hud-msg-photo-frame { filter: brightness(1.12); } }
+[data-uc="shot-options"] { display: block; font: inherit; padding: 5px 8px; background: transparent; color: inherit; border: 0; cursor: pointer; margin-top: 4px; }
+[data-uc="shot-options"]::before { content: '▸ '; }
+[data-uc="shot-options"][aria-expanded="true"]::before { content: '▾ '; }
+.hud-shot-options:not([hidden]) { display: grid; width: 100%; min-width: 0; gap: 8px; padding: 8px; border: 1px solid #9996; border-radius: 10px; box-sizing: border-box; font-size: 13px; }
+.hud-shot-options :is(input:not([type=checkbox]),textarea,button) { width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid #9997; padding: 7px; color: inherit; background: #8882; border-radius: 8px; font: inherit; white-space: normal; }
+.hud-shot-options input[type=checkbox] { margin: 0 6px; float: left; width: 16px; height: 16px; }
+.hud-shot-review[open] { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin:auto; padding:18px; width:min(560px,94vw); max-height:90dvh; overflow:auto; box-sizing:border-box; background:var(--SmartThemeBlurTintColor,#222); color:var(--SmartThemeBodyColor,#eee); border:1px solid #9997; border-radius:16px; backdrop-filter:blur(24px); }
+.hud-shot-review::backdrop { background:#0009; }
+.hud-shot-review :is(strong,small,textarea) { grid-column:1/-1; }
+.hud-shot-review textarea { width:100%; min-height:38dvh; font:inherit; font-size:16px; padding:10px; resize:vertical; }
+.hud-shot-review button { width:100%; min-height:42px; border:1px solid #9997; border-radius:10px; background:#9992; color:inherit; cursor:pointer; }
+.hud-shot-review button:last-child { background:#4773ab; color:white; }
+.hud-shot-options button:disabled, .hud-shot-review button:disabled { opacity:.5; cursor:default; }
+.hud-shot-options img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.hud-shot-options [hidden], .hud-shot-options[hidden] { display: none !important; }
 .hud-message-photo-action { margin: 5px 0; max-width: 100%; overflow-wrap: anywhere; }
 .hud-message-photo-action button {
   display: block; max-width: 100%; min-height: 34px; padding: 5px 12px;

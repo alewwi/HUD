@@ -234,6 +234,7 @@ settings.phoneOwner = 'both';
 const второйТел = M.buildMessengerHTML({ Дача: группаБезСостава }, 'phone2-test', 'Вера', '');
 проверить('второй телефон игрока: группа с полем ввода', второйТел.includes('hud-uc-input') && второйТел.includes('data-chat-group="1"'));
 const основнойТел = M.buildMessengerHTML({ Лида: { messages: ['Лида -> Олег: привет'] } }, 'phone-test', 'Олег', '');
+проверить('фото · группа и личная переписка NPC без адресата-игрока', !второйТел.includes('data-shot-player-chat') && !основнойТел.includes('data-shot-player-chat'));
 проверить('оба телефона: на основном чужой чат доступен только для чтения', !основнойТел.includes('hud-uc-input'));
 settings.userChat = false;
 // Её решение (05.12.2026): «Переписка от лица игрока» — про телефон персонажа; в своём писать можно всегда.
@@ -241,6 +242,7 @@ settings.userChat = false;
 settings.userChat = true;
 settings.phoneOwner = 'user';
 const свойТел = M.buildMessengerHTML({ 'Олег': { owner: 'Вера', messages: ['Олег -> Вера: ты где? | 9:00 | Unread'] } }, 'phone-t', 'Вера', '');
+проверить('фото · личная переписка с игроком', свойТел.includes('data-shot-player-chat="1"'));
 проверить('свой телефон: поле ввода и в чате, где игрок ещё не писал', свойТел.includes('data-user-chat="1"') && свойТел.includes('hud-uc-input'));
 const чатПодПсевдонимом = { owner: 'Вера', messages: ['Котик -> Вера: привет', 'Вера -> Олег: привет', 'Олег -> Вера: как дела?'] };
 const сПсевдонимом = M.buildMessengerHTML({ Котик: чатПодПсевдонимом }, 'phone-test', 'Вера', '', [{ name: 'Котик', realName: 'Олег' }]);

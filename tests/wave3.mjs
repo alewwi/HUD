@@ -1212,7 +1212,7 @@ settings.tempoView = 'xray';
     проверить('MemoryBooks: выключение убирает правило и отметку, чужие отметки сдвигаются на место', ext2.regex.length === 1 && ext2.regex[0].id === 'b' && JSON.stringify(ext2.STMemoryBooks.moduleSettings.selectedRegexOutgoing) === '["idx:0"]');
     {
       // Настройки — каждая в своём разделе: блок по смыслу, «… в промпте» — у своей функции.
-      const су = css('settings-ui.js');
+      const су = css('settings-ui.js').replace(/\r\n/g, '\n');
       const разметка = су.slice(су.indexOf('wrapper.innerHTML'), су.indexOf('container.appendChild(wrapper)'));
       const раздел = (заголовок) => { const i = разметка.indexOf(заголовок); let глубина = 0, j = i; for (; j < разметка.length; j++) { if (разметка.startsWith('`)}', j) || разметка.startsWith("`, '", j)) { if (--глубина === 0) break; } else if (разметка.startsWith(", `\n", j)) глубина++; } return разметка.slice(i, j); };
       const где = { "('🔞 Близость'": ['hud-enable-intimacy-extras', 'hud-nsfw-prompt', 'hud-enable-tempo', 'hud-enable-sceneclock', 'hud-enable-underwear'],

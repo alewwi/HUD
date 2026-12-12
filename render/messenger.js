@@ -6,20 +6,20 @@
 // Вынесено из phone.js: тот разросся до девятисот строк и держал в себе
 // разом мессенджер, кошелёк, календарь и сборку самого аппарата.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText, адресДляCss } from '../utils.js?v=23.90.70-omega.1';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.70-omega.1';
-import { G_ICONS } from './icons.js?v=23.90.70-omega.1';
-import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.70-omega.1';
-import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.90.70-omega.1';
-import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.70-omega.1';
-import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.70-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.70-omega.1';
-import { settings } from '../settings.js?v=23.90.70-omega.1';
-import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.70-omega.1';
-import { фотоПоИмени } from '../avatars.js?v=23.90.70-omega.1';
-import { чатСИгроком, ключЧерновика, адресФотоЗеркала, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата, ответОтложенНомера, ждётСПрошлых, строкаОтложено } from '../user-chat.js?v=23.90.70-omega.1';
-import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.70-omega.1';
-import { игрокДержит, рукаВкл } from '../phone-hand.js?v=23.90.70-omega.1';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText, адресДляCss } from '../utils.js?v=23.90.71-omega.1';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.71-omega.1';
+import { G_ICONS } from './icons.js?v=23.90.71-omega.1';
+import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.71-omega.1';
+import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.90.71-omega.1';
+import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.71-omega.1';
+import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.71-omega.1';
+import { namesLikelySame } from '../names.js?v=23.90.71-omega.1';
+import { settings } from '../settings.js?v=23.90.71-omega.1';
+import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.71-omega.1';
+import { фотоПоИмени } from '../avatars.js?v=23.90.71-omega.1';
+import { чатСИгроком, ключЧерновика, адресФотоЗеркала, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата, ответОтложенНомера, ждётСПрошлых, строкаОтложено } from '../user-chat.js?v=23.90.71-omega.1';
+import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.71-omega.1';
+import { игрокДержит, рукаВкл } from '../phone-hand.js?v=23.90.71-omega.1';
 
 /**
  * Строка ввода чата с игроком (user-chat-ui.js): лицо игрока, «+», поле
@@ -173,7 +173,8 @@ export function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, ко�
     // Свой телефон по «Чей телефон» — всегда: «Переписка от лица игрока» включает только телефон
     // персонажа и перехваты. Так же решают заметка следующему ответу и загрузка стилей.
     const пишетСам = телефонИгрокаЗдесь(телефонЧата);
-    const сИгроком = пишетСам || (settings.userChat !== false && (свойТелефон || чатСИгроком(rawChatName, { pp: chatObj.participants, ms: chatObj.messages }, именаИгрокаЗдесь)));
+    const участникИгрок = (свойТелефон || чатСИгроком(rawChatName, { pp: chatObj.participants, ms: chatObj.messages }, именаИгрокаЗдесь));
+    const сИгроком = пишетСам || (settings.userChat !== false && участникИгрок);
     // Чужая рука: игрок пишет здесь от имени владельца — «свои» строки этого чата — владельца.
     const рукой = рукойИгрока && !сИгроком && !свойТелефон;
     // Игрок, записанный по фамилии («Грей»), подписывает свои строки именем
@@ -257,7 +258,9 @@ export function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, ко�
     const строкаВСети = !isGroupChat && лента.вСети && !лента.блокировка ? `<span class="hud-phone-online">в сети: ${escapeHtml(лента.вСети)}</span>` : '';
     const ключФона = ключФонаЧата(displayChatName);
 
-    chatBodies += `<div class="hud-phone-subbody" id="subchat-${uid}-${idx}" data-chat-key="${escapeHtml(rawChatName)}" data-read-owner="${escapeHtml(activeOwner)}"${isGroup ? ' data-chat-group="1"' : ''}${сИгроком ? ` data-user-chat="1"${пишетСам ? ' data-uc-own="1"' : ''} data-uc-names="${escapeHtml(JSON.stringify(именаИгрокаЗдесь))}"` : рукой ? ` data-user-chat="1" data-uc-hand="${escapeHtml(activeOwner)}" data-uc-names="${escapeHtml(JSON.stringify([activeOwner]))}"` : ''}>
+    // Для Phone-ST MMS означает именно «персонаж отправил игроку».
+    const диалогИгрока = !isGroupChat && участникИгрок;
+    chatBodies += `<div class="hud-phone-subbody"${диалогИгрока ? ' data-shot-player-chat="1"' : ''} id="subchat-${uid}-${idx}" data-chat-key="${escapeHtml(rawChatName)}" data-read-owner="${escapeHtml(activeOwner)}"${isGroup ? ' data-chat-group="1"' : ''}${сИгроком ? ` data-user-chat="1"${пишетСам ? ' data-uc-own="1"' : ''} data-uc-names="${escapeHtml(JSON.stringify(именаИгрокаЗдесь))}"` : рукой ? ` data-user-chat="1" data-uc-hand="${escapeHtml(activeOwner)}" data-uc-names="${escapeHtml(JSON.stringify([activeOwner]))}"` : ''}>
       <div class="hud-phone-header"><span class="hud-phone-back">⟨</span>${avaFace(имяДляФото(displayChatName, личность), 'hud-phone-head-ava', `linear-gradient(150deg, ${avaColor}, rgba(0,0,0,.55))`, '', displayChatName)}<div class="hud-phone-title-group" ${chatObj.participants ? 'style="cursor:pointer;" title="Нажми, чтобы увидеть участников"' : ''}><span class="hud-phone-name">${имяКонтактаHTML(displayChatName, личность)}${chatObj.participants ? ' <span style="font-size:0.8em; opacity:0.7;">▾</span>' : ''}</span>${строкаВСети}${личность && личность.ложное ? ложноеИмяHTML(личность) : ''}${chatObj.participants ? `<div class="hud-phone-participants-list">${G_ICONS.people} Участники: ${участникиHTML(chatObj.participants, контакты)}</div>` : ''}</div><span class="hud-phone-options" data-chat-bg="${ключФона}" role="button" tabindex="0" aria-label="Фон этого чата" title="Фон этого чата">⋮</span></div>
       <div class="hud-phone-chat-area${isGroupChat ? ' is-group' : ''}" data-bgk="${ключФона}">`;
 		
