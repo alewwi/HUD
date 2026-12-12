@@ -4,6 +4,10 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.73-species.1 — 2026-12-13
+
+- The gallery and conversations only show image generation and photo details when a compatible Phone-ST Ness Fork is enabled. You can still upload your own photos and view saved images.
+
 ## 23.90.72-species.1 — 2026-12-13
 
 - Use the pencil and tap a portrait to enter names and nicknames separated by commas. The card name stays linked. The editor and Avatars settings share the same photo and names for the player and characters.

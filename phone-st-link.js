@@ -15,15 +15,19 @@
 // связи нет, HUD ведёт телефон и кошелёк сам, как без него.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.72-species.1';
-import { собратьСообщение } from './block-edit.js?v=23.90.72-species.1';
-import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.90.72-species.1';
+import { settings } from './settings.js?v=23.90.73-species.1';
+import { собратьСообщение } from './block-edit.js?v=23.90.73-species.1';
+import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.90.73-species.1';
 
 let модуль = null;     // state.js Phone-ST
 let папкаPhoneST = '';
 let поиск = null;      // промис поиска (один на сессию)
 
 const контекст = () => { try { return globalThis.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
+// Обычный Phone-ST тоже умеет показывать ленту, но не заменяет Ness Fork.
+export function этоNessFork(имя, manifest) {
+  return /(?:^|[^a-z])ness(?:[^a-z]|$)/i.test([имя, manifest?.display_name, manifest?.author, manifest?.version].join(' '));
+}
 function мета() {
   const м = контекст()?.chatMetadata;
   return м && м.glassphone && typeof м.glassphone === 'object' && !Array.isArray(м.glassphone) ? м.glassphone : null;
@@ -44,19 +48,19 @@ export function найтиPhoneST() {
         if (!String(имя).startsWith('third-party/') || выкл.includes(имя)) continue;
         let м = null;
         try { м = typeof ext.getExtensionManifest === 'function' ? ext.getExtensionManifest(имя) : null; } catch (_) { м = null; }
-        const похоже = (м && м.author === 'Delidgi1') || /glass\s*phone|phone[-_ ]?st/i.test(`${имя} ${(м && м.display_name) || ''}`);
+        const форк = этоNessFork(имя, м);
+        const похоже = /Delidgi1|glass\s*phone|phone[-_ ]?st|телефон.*ness/i.test(`${имя} ${м?.display_name || ''} ${м?.author || ''}`);
         if (!похоже) continue;
         try {
           const мод = await import(`/scripts/extensions/${имя}/state.js`);
           if (мод && мод.EXT_NAME === 'glassphone' && typeof мод.getThreadList === 'function') {
-            папкаPhoneST = имя;
-            модуль = мод;
-            return мод;
+            модуль ??= мод;
+            if (форк) { папкаPhoneST = имя; break; }
           }
         } catch (_) { /* не тот или не загрузился */ }
       }
     } catch (_) { /* старая Таверна без extensions.js — связи нет */ }
-    return null;
+    return модуль;
   })();
   return поиск;
 }
@@ -71,6 +75,12 @@ export async function генераторPhoneST() {
     const api = await import(`/scripts/extensions/${папкаPhoneST}/social.js`);
     return typeof api.generatePostImage === 'function' ? api : null;
   } catch { return null; }
+}
+
+// Класс работает и для уже открытых карточек, и для новых. Никаких запросов к модели.
+export async function обновитьКнопкиФото() {
+  const api = await генераторPhoneST();
+  document.documentElement.classList.toggle('hud-phone-image-gen', !!api);
 }
 
 /**

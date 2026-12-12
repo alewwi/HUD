@@ -54,7 +54,20 @@ const фейк = {
 ] } } };
 
 // --- Без Phone-ST — как было -------------------------------------------------
+проверить('Ness Fork в стандартной папке', L.этоNessFork('third-party/Phone-ST-Ness-Fork-main'));
+проверить('Ness Fork после переименования папки', L.этоNessFork('third-party/phone', { display_name: 'Телефон — Ness Fork' }));
+проверить('обычный Phone-ST не открывает генерацию', !L.этоNessFork('third-party/Phone-ST', { author: 'Delidgi1' }));
 L.задатьМодульPhoneST(null);
+{
+  const classes = document.documentElement.classList;
+  const toggle = classes.toggle;
+  let visible = true;
+  try {
+    classes.toggle = (key, on) => { if (key === 'hud-phone-image-gen') visible = on; };
+    await L.обновитьКнопкиФото();
+    проверить('без форка генерация скрыта', visible === false);
+  } finally { classes.toggle = toggle; }
+}
 settings.phoneOwner = 'user';
 const безСвязи = await промпт({ nsfw: false });
 проверить('без Phone-ST: правила 📲 нет, переписки и кошелёк {{user}} модель пишет', !безСвязи.includes('PHONE-ST') && безСвязи.includes('\n "cm": {') && безСвязи.includes('"wl": {'));
