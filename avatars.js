@@ -10,10 +10,10 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.71';
-import { settings } from './settings.js?v=23.90.71';
-import { getSafeUserName } from './utils.js?v=23.90.71';
-import { namesLikelySame } from './names.js?v=23.90.71';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.72';
+import { settings } from './settings.js?v=23.90.72';
+import { getSafeUserName } from './utils.js?v=23.90.72';
+import { namesLikelySame } from './names.js?v=23.90.72';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.
@@ -85,14 +85,47 @@ export function закрепитьИмена(entry) {
   return changed;
 }
 
-export function назначитьПортрет(name, user, img) {
-  if (user) settings.avatarUserImg = img;
-  else if (isPinnedCharName(name)) settings.avatarCharImg = img;
-  else {
+function строкаПортрета(name) {
+  const rows = Array.isArray(settings.avatarOverrides) ? settings.avatarOverrides : [];
+  const exact = rows.find(r => r?.img && namesOf(r.names).includes(normName(name)));
+  if (exact) return exact;
+  // Короткое имя связываем с карточкой только при однозначном совпадении.
+  const matches = rows.filter(r => r?.img && nameMatches(name, namesOf(r.names)));
+  return matches.length === 1 ? matches[0] : null;
+}
+
+function сИменемКарточки(name, names) {
+  const parts = new Map();
+  for (const part of String(names || '').split(/[,;\n]/).concat(name)) {
+    const key = normName(part);
+    if (key && !parts.has(key)) parts.set(key, part.trim());
+  }
+  return [...parts.values()].join(', ');
+}
+
+export function данныеПортрета(name, user) {
+  const role = user ? 'User' : isPinnedCharName(name) ? 'Char' : '';
+  const row = role ? null : строкаПортрета(name);
+  const names = role ? settings['avatar' + role + 'Names'] : row?.names;
+  const img = role ? settings['avatar' + role + 'Img'] : row?.img;
+  return { names: сИменемКарточки(name, names), img };
+}
+
+export function назначитьПортрет(name, user, img, names) {
+  const role = user ? 'User' : isPinnedCharName(name) ? 'Char' : '';
+  if (role) {
+    settings['avatar' + role + 'Img'] = img;
+    if (names !== undefined) settings['avatar' + role + 'Names'] = сИменемКарточки(name, names);
+  } else {
     if (!Array.isArray(settings.avatarOverrides)) settings.avatarOverrides = [];
-    const row = settings.avatarOverrides.find(r => r && namesOf(r.names).includes(normName(name)));
-    if (row) { row.img = img; закрепитьИмена(row); }
-    else settings.avatarOverrides.unshift({ id: 'ava' + Date.now().toString(36), names: name, img });
+    let row = строкаПортрета(name);
+    if (!row) {
+      row = { id: 'ava' + Date.now().toString(36) };
+      settings.avatarOverrides.unshift(row);
+    }
+    row.img = img;
+    row.names = сИменемКарточки(name, names ?? row.names);
+    закрепитьИмена(row);
   }
   invalidateAvatarCache();
 }
@@ -100,14 +133,7 @@ export function назначитьПортрет(name, user, img) {
 export function overrideAvatarUrl(name) {
   if (settings.avatarUserImg && isPinnedUserName(name)) return settings.avatarUserImg;
   if (settings.avatarCharImg && isPinnedCharName(name)) return settings.avatarCharImg;
-  const list = Array.isArray(settings.avatarOverrides) ? settings.avatarOverrides : [];
-  const exact = list.find(entry => entry?.img && namesOf(entry.names).includes(normName(name)));
-  if (exact) return exact.img;
-  for (const entry of list) {
-    if (!entry || !entry.img) continue;
-    if (nameMatches(name, namesOf(entry.names))) return entry.img;
-  }
-  return null;
+  return строкаПортрета(name)?.img || null;
 }
 
 // Слова имени без регистра, ё/е, знаков препинания и лишних пробелов.
@@ -220,24 +246,29 @@ function адресМиниатюры(file) {
 // именно поэтому картинки менялись только после перезагрузки страницы.
 // Поэтому правим сами кружки: у каждого есть data-ava-name с именем и
 // data-ava-bg с исходной заливкой, так что вернуть всё назад тоже можно.
-function swapBigAvatar(el, name, url) {
+function swapBigAvatar(el, url) {
   const isImg = el.tagName === 'IMG';
+  function replace(next) {
+    for (const key of ['avaName', 'avaRole', 'avaAuto', 'avaPrimary']) {
+      if (key in el.dataset) next.dataset[key] = el.dataset[key];
+    }
+    el.replaceWith(next);
+  }
   if (url) {
     if (isImg) { el.src = url; el.dataset.avaManual = '1'; return; }
     const img = document.createElement('img');
     img.className = el.className.replace('hud-avatar-placeholder', 'hud-avatar');
     img.src = url; img.alt = 'avatar';
-    img.dataset.avaName = name; img.dataset.avaManual = '1';
-    el.replaceWith(img);
+    img.dataset.avaManual = '1';
+    replace(img);
     return;
   }
   // Ручную картинку убрали — возвращаем заглушку с инициалом.
-  if (isImg && el.dataset.avaManual === '1') {
+  if (isImg && (el.dataset.avaManual === '1' || el.hasAttribute('data-ava-auto') || el.dataset.avaRole === 'user')) {
     const ph = document.createElement('div');
     ph.className = el.className.replace('hud-avatar', 'hud-avatar-placeholder');
-    ph.dataset.avaName = name;
     ph.textContent = '👤';
-    el.replaceWith(ph);
+    replace(ph);
   }
 }
 
@@ -258,7 +289,7 @@ export function refreshAvatarFaces(root) {
     }
     if (el.tagName === 'IMG' || el.classList.contains('hud-avatar-placeholder')) {
       if (el.tagName === 'IMG' && url && el.getAttribute('src') === url) return;
-      swapBigAvatar(el, name, url);
+      swapBigAvatar(el, url);
       return;
     }
     if (url) {

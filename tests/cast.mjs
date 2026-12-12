@@ -317,6 +317,25 @@ const пр = fs.readFileSync(path.join(КОРЕНЬ, 'prompt.js'), 'utf8');
       проверить('правка псевдонима сохраняет привязку и соседнюю запись', A.overrideAvatarUrl('Вера Грей') === 'updated' && A.overrideAvatarUrl('Вера Тестова') === 'new' && settings.avatarUserImg === 'player');
       A.назначитьПортрет('Вера Тестова', false, 'second');
       проверить('вторая правка обновляет ту же запись', settings.avatarOverrides.length === 1 && A.overrideAvatarUrl('Вера Тестова') === 'second');
+      A.назначитьПортрет('Вера Тестова', false, 'second', ' Лиса, лиса; Fox ');
+      проверить('карандаш сохраняет имя карточки и имена в переписке', A.фотоПоИмени('Лиса') === 'second' && A.фотоПоИмени('Fox') === 'second' && A.фотоПоИмени('Вера Тестова') === 'second');
+      проверить('карандаш читает ту же строку по прозвищу', A.данныеПортрета('Лиса', false).names === 'Лиса, Fox, Вера Тестова' && settings.avatarOverrides.length === 1);
+      A.назначитьПортрет('Глеб', false, 'third', 'Fox');
+      проверить('переносится только указанное прозвище', A.фотоПоИмени('Fox') === 'third' && A.фотоПоИмени('Лиса') === 'second');
+      A.назначитьПортрет('Вера Грей', false, 'pinned', 'Псевдоним-А, Луна');
+      A.назначитьПортрет('Игрок', true, 'self', 'Солнце');
+      проверить('закреплённые имена и игрок остаются в основных строках', settings.avatarOverrides.length === 2 && A.фотоПоИмени('Луна') === 'pinned' && A.фотоПоИмени('Солнце') === 'self' && A.фотоПоИмени('Игрок') === 'self');
+      settings.avatarCharNames = "";
+      const vera = { id: 'vera', names: 'Вера, Лисичка', img: 'before' };
+      settings.avatarOverrides = [vera];
+      const current = A.данныеПортрета('Вера Грей', false);
+      проверить('карандаш находит строку настроек по короткому имени', current.img === 'before' && current.names === 'Вера, Лисичка, Вера Грей');
+      A.назначитьПортрет('Вера Грей', false, 'after', current.names);
+      проверить('смена фото обновляет ту же строку и переписку', settings.avatarOverrides.length === 1 && vera.img === 'after' && A.фотоПоИмени('Лисичка') === 'after');
+      vera.names = 'Вера Грей, Лиса';
+      settings.avatarOverrides.push({ names: 'Вера Белова', img: 'other' });
+      проверить('две Веры не делят фото по короткому имени', !A.overrideAvatarUrl('Вера') && !A.данныеПортрета('Вера', false).img && A.overrideAvatarUrl('Вера Белова') === 'other');
+      проверить('правка в настройках видна в карандаше', A.данныеПортрета('Вера Грей', false).names === 'Вера Грей, Лиса' && !A.overrideAvatarUrl('Лисичка'));
     } finally { Object.assign(settings, до); A.invalidateAvatarCache(); }
   }
   const фамилии = ['Ким', 'Ли', 'Пак', 'Чхве', 'Кан', 'Мин', 'Чон', 'Юн', 'Хан', 'Хван', 'Со', 'О', 'Им', 'Шин', 'Квон', 'Нам', 'Ан'];

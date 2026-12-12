@@ -1,7 +1,7 @@
-import { т } from './i18n.js?v=23.90.71';
+import { т } from './i18n.js?v=23.90.72';
 
 // До подтверждения исходник живёт только в диалоге. В настройки идёт квадрат 128 px.
-export function выбратьАватарку(имя = '', исходник = '') {
+export function выбратьАватарку(имя = '', исходник = '', portrait = null) {
   return new Promise(resolve => {
     const d = document.createElement('dialog');
     d.className = 'hud-avatar-crop';
@@ -15,6 +15,20 @@ export function выбратьАватарку(имя = '', исходник = '
     const input = q('[type=file]'), url = q('[type=url]'), zoom = q('[type=range]'), canvas = q('canvas'), status = q('small');
     q('strong').textContent = т('Аватарка HUD') + (имя ? ' · ' + имя : '');
     d.setAttribute('aria-label', q('strong').textContent);
+    const names = document.createElement('input');
+    if (portrait) {
+      const label = document.createElement('label');
+      label.className = 'hud-portrait-names';
+      label.textContent = т('Имена и прозвища через запятую');
+      names.type = 'text';
+      names.value = portrait.names;
+      names.placeholder = т('Мирон, Мир, Котик');
+      label.append(names);
+      q('strong').after(label);
+      const help = document.createElement('small');
+      help.textContent = т('Добавьте имя из переписки. Имя из карточки сохранится автоматически.');
+      label.after(help);
+    }
     if (имя) {
       const note = document.createElement('small');
       note.textContent = т('Аватарка изменится во всех чатах HUD.');
@@ -54,6 +68,7 @@ export function выбратьАватарку(имя = '', исходник = '
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(image, x - side / 2, y - side / 2, side, side, 0, 0, out.width, out.height);
     }
+    let original;
     async function open(source) {
       const token = ++serial;
       request?.abort();
@@ -73,6 +88,7 @@ export function выбратьАватарку(имя = '', исходник = '
         const decoded = await createImageBitmap(blob);
         if (token !== serial) { decoded.close(); return; }
         image?.close(); image = decoded;
+        original = source === portrait?.img;
         zoom.value = 1; x = image.width / 2; y = image.height / 2;
         draw(); status.textContent = hint; q('section').hidden = false; save.disabled = false;
       } catch {
@@ -110,10 +126,16 @@ export function выбратьАватарку(имя = '', исходник = '
     };
     cancel.onclick = () => d.close();
     save.onclick = () => {
+      if (portrait && original && Number(zoom.value) === 1 && image.width === image.height) {
+        result = { img: portrait.img, names: names.value };
+        d.close();
+        return;
+      }
       const out = document.createElement('canvas');
       out.width = out.height = 128; draw(out);
       result = out.toDataURL('image/webp', .82);
       if (!result.startsWith('data:image/webp')) result = out.toDataURL('image/jpeg', .82);
+      if (portrait) result = { img: result, names: names.value };
       d.close();
     };
     d.onclose = () => { ++serial; request?.abort(); image?.close(); d.remove(); resolve(result); };
