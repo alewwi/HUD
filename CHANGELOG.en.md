@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.72-species.1 — 2026-12-13
+
+- Use the pencil and tap a portrait to enter names and nicknames separated by commas. The card name stays linked. The editor and Avatars settings share the same photo and names for the player and characters.
+- Fixed duplicate entries when editing a short name and stale portraits after removing a photo.
+
 ## 23.90.71-species.1 — 2026-12-12
 
 - Open Photo details in the gallery or a conversation. Include the location, time and weather, use appearance and clothing from the HUD, or ask a vision model to describe an avatar. Clothing is specific to each photo.
