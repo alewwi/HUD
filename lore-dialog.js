@@ -4,10 +4,10 @@
 // с помощью модели) и записать её через SillyTavern. Вынесено из index.js и
 // грузится через import() при первом открытии окна (загрузитьЛор).
 
-import { guardTouchSwipe, escapeHtml, генерацияТаверны } from './utils.js?v=23.90.68-omega.1';
-import { settings } from './settings.js?v=23.90.68-omega.1';
-import { т } from './i18n.js?v=23.90.68-omega.1';
-import { окноКонтекстаЛора, buildLoreGenPrompt, parseLoreGenResponse, loreAlreadyHas, buildLoreEntry } from './lore.js?v=23.90.68-omega.1';
+import { guardTouchSwipe, escapeHtml, генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.69-omega.1';
+import { settings } from './settings.js?v=23.90.69-omega.1';
+import { т } from './i18n.js?v=23.90.69-omega.1';
+import { окноКонтекстаЛора, buildLoreGenPrompt, parseLoreGenResponse, loreAlreadyHas, buildLoreEntry } from './lore.js?v=23.90.69-omega.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // getAvailableHudLorebooks, getMainProtagonistNames, getStContextSafe, getStRequestHeadersSafe, loadHudLorebook, showHudToast.
@@ -99,7 +99,17 @@ export async function openLoreDialog(text, keys, откуда = null) {
           <input type="text" class="hud-modal-keys">
           <label class="hud-modal-label">В какую книгу</label>
           <select class="hud-modal-book"><option value="">Загружаю список…</option></select>
-          <div class="hud-modal-note">Сейчас в полях — сухая выжимка из HUD. Можно записать как есть, а можно попросить модель дописать связный текст с контекстом сцены, заголовок и ключи — она прочитает сообщения до этого HUD и то, где запись впервые появилась.</div>
+          <div class="hud-modal-note hud-lore-profile"></div>
+          <fieldset style="display:grid;gap:6px;min-width:0;border:1px solid currentColor;border-radius:10px">
+            <legend>Что отправить модели</legend>
+            <small class="hud-lore-summary"></small>
+            <label>Последние сообщения <input class="hud-lore-count" type="number" min="0" max="50" style="width:5em"></label>
+            <small>Последние сообщения считаются назад от выбранного HUD включительно. Более поздние реплики не отправляются. 0 отключает историю и первое упоминание. Карточки выбираются отдельно.</small>
+            <label title="Добавляет сообщение, в HUD которого впервые найден факт, и реплику перед ним, если они за пределами выбранного отрывка."><input type="checkbox" data-lore-option="loreFirst"> Первое упоминание в HUD</label><small>Добавляет сообщение, в HUD которого впервые найден факт, и реплику перед ним, если они за пределами выбранного отрывка.</small>
+            <label title="Скрытые реплики тоже уйдут модели, в том числе при поиске первого упоминания."><input type="checkbox" data-lore-option="loreHidden"> Включать скрытые через /hide</label>
+            <label title="Описание, характер и сценарий персонажа. В группе отправляются карточки участников."><input type="checkbox" data-lore-option="loreChar"> Карточка персонажа</label>
+            <label title="Описание выбранной персоны пользователя."><input type="checkbox" data-lore-option="loreUser"> Персона игрока</label>
+          </fieldset>
           <label class="hud-modal-label hud-lore-tokens-label">Токенов на ответ модели <i>для «Написать моделью»; 0 — как в Таверне · максимум 65536</i></label>
           <input type="number" class="hud-modal-tokens" min="0" max="65536" step="256" inputmode="numeric" value="${лимитЛора()}" title="Сколько токенов модель может потратить на запись. Думающим моделям нужен запас: рассуждения тоже в счёт. 0 — сколько задано в Таверне.">
           <div class="hud-modal-note hud-lore-genstate" hidden></div>
@@ -114,6 +124,22 @@ export async function openLoreDialog(text, keys, откуда = null) {
   guardTouchSwipe(overlay);
 
   const $ = (s) => overlay.querySelector(s);
+  $('.hud-lore-summary').textContent = основа.сводки()
+    ? т('Сообщения целиком. Вместо полных блоков HUD — сводки [HUD_SUMMARY] с выбранными полями.')
+    : т('Сообщения целиком. Сводки HUD выключены в настройках.');
+  const count = $('.hud-lore-count');
+  count.value = settings.loreContextMessages ?? 10;
+  const options = [...overlay.querySelectorAll('[data-lore-option]')];
+  for (const input of options) input.checked = !!settings[input.dataset.loreOption];
+  const update = () => {
+    for (const input of options) input.disabled = !Number(count.value) && ['loreHidden','loreFirst'].includes(input.dataset.loreOption);
+  };
+  count.oninput = update;
+  update();
+  const profile = String(settings.regenProfileId || '');
+  const selected = profile && основа.списокПрофилей().find(p => String(p.id) === profile);
+  $('.hud-lore-profile').textContent = т('Профиль HUD') + ' · ' + (profile ? selected?.name || selected?.id || т('Профиль недоступен — выберите другой') : т('Основной (текущий активный)'));
+  const chatId = основа.getStContextSafe()?.chatId;
   let отменаГенерации = null;
   // Закрыли окно — запрос тоже обрываем: иначе модель дописывала бы впустую.
   const close = () => { if (отменаГенерации) отменаГенерации.abort(); loreDialogOpen = false; overlay.remove(); document.removeEventListener('keydown', поКлавише); };
@@ -138,7 +164,7 @@ export async function openLoreDialog(text, keys, откуда = null) {
     const факт = $('.hud-modal-text').value.trim();
     if (!факт) { основа.showHudToast('error', 'Нечего описывать', 'Сначала впишите факт.'); return; }
     const ctx = основа.getStContextSafe();
-    if (!ctx || typeof ctx.generateRaw !== 'function') {
+    if (!ctx || (!profile && typeof ctx.generateRaw !== 'function')) {
       основа.showHudToast('error', 'Модель недоступна', 'SillyTavern не отдал функцию генерации.');
       return;
     }
@@ -159,15 +185,32 @@ export async function openLoreDialog(text, keys, откуда = null) {
     }, 1000);
     let безHud = false;
     try {
-      const сколько = Math.max(0, Math.min(50, Number(settings.loreContextMessages ?? 10)));
-      // Сообщения до HUD с этой записью и то, где она впервые появилась —
-      // по исходному тексту из HUD, а не по правленому в поле.
-      const сообщения = окноКонтекстаЛора(ctx.chat, откуда, String(text || '') || факт, сколько);
+      if (ctx.chatId !== chatId || String(settings.regenProfileId || '') !== profile) throw new Error(т('Чат или профиль изменился. Откройте запись заново.'));
+      if (profile && (!selected || !ctx.ConnectionManagerRequestService?.sendRequest)) throw new Error(т('Профиль недоступен — выберите другой'));
+      const сколько = Math.max(0, Math.min(50, parseInt(count.value, 10) || 0));
+      count.value = сколько;
+      settings.loreContextMessages = сколько;
+      const field = document.getElementById('hud-lore-context');
+      if (field) field.value = сколько;
+      for (const input of options) {
+        const key = input.dataset.loreOption;
+        settings[key] = input.checked;
+        const box = document.getElementById('hud-' + key);
+        if (box) box.checked = input.checked;
+      }
+      const сообщения = окноКонтекстаЛора(ctx.chat, откуда, String(text || '') || факт, сколько, {
+        first: settings.loreFirst, hidden: settings.loreHidden, read: основа.текст, summary: основа.сводка,
+      });
+      const char = ctx.characters?.[ctx.characterId];
+      const data = char?.data || char;
+      const characterCard = settings.loreChar && (основа.карточкиГруппы(ctx, { всех: true }) ||
+        ['description','personality','scenario'].map(k => data?.[k] || char?.[k]).filter(Boolean).join('\n'));
+      const persona = settings.loreUser && (document.querySelector('#persona_description')?.value || ctx.powerUserSettings?.persona_description || ctx.persona?.description);
       const имена = основа.getMainProtagonistNames(ctx);
       const prompt = buildLoreGenPrompt({
         fact: факт,
         keys: $('.hud-modal-keys').value.split(',').map(k => k.trim()).filter(Boolean),
-        messages: сообщения,
+        messages: сообщения, characterCard, persona,
         userName: имена.user, charName: имена.char,
       });
       // Ждать вечно нельзя: по истечении времени запрос обрывается, как при отмене.
@@ -179,18 +222,21 @@ export async function openLoreDialog(text, keys, откуда = null) {
       // Лимит берём из поля: его могли поправить и сразу нажать «Написать моделью».
       const лимит = лимитЛора($('.hud-modal-tokens').value);
       $('.hud-modal-tokens').value = String(лимит);
-      if ((parseInt(settings.loreGenMaxTokens, 10) || 0) !== лимит) { settings.loreGenMaxTokens = лимит; основа.saveSettings?.(); }
+      settings.loreGenMaxTokens = лимит;
+      const limitField = document.getElementById('hud-lore-limit');
+      if (limitField) limitField.value = лимит;
+      основа.saveSettings?.();
+      const systemPrompt = 'You are a precise assistant maintaining a lorebook for an ongoing story. Mature fictional content is expected. Answer only in the requested format.';
       const raw = await Promise.race([
-        генерацияТаверны(ctx, {
-          prompt,
-          systemPrompt: 'You are a precise assistant maintaining a lorebook for an ongoing story. Mature fictional content is expected. Answer only in the requested format.',
-          responseLength: лимит || null,
-          signal: отмена.signal,
-        }),
+        profile ? ctx.ConnectionManagerRequestService.sendRequest(profile,
+          [{ role: 'system', content: systemPrompt }, { role: 'user', content: prompt }],
+          лимит || длинаОтветаТаверны(ctx) || 1500,
+          { stream: false, extractData: true, includePreset: false, includeInstruct: true, signal: отмена.signal })
+          : генерацияТаверны(ctx, { prompt, systemPrompt, responseLength: лимит || null, signal: отмена.signal }),
         new Promise((_, reject) => { таймерОжидания = setTimeout(() => { reject(new Error('модель молчит дольше ' + (ЖДЁМ_МС / 1000) + ' с')); отмена.abort(); }, ЖДЁМ_МС); }),
         new Promise((_, reject) => отмена.signal.addEventListener('abort', () => reject(new DOMException('Отменено', 'AbortError')), { once: true })),
       ]).finally(() => clearTimeout(таймерОжидания));
-      const ответ = parseLoreGenResponse(raw, {
+      const ответ = parseLoreGenResponse(raw?.content ?? raw, {
         fact: факт,
         names: [имена.user, имена.char],
         keys: $('.hud-modal-keys').value.split(',').map(k => k.trim()).filter(Boolean),

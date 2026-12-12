@@ -20,35 +20,35 @@
 // (window.__tavernOSHudOwn): перехват запросов в index.js пропускает его как есть,
 // не путая с ответом модели, который в эту минуту может писаться в чат.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.68-omega.1';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.68-omega.1';
-import { settings } from '../settings.js?v=23.90.68-omega.1';
-import { заменитьHudБлоки } from '../hud-block.js?v=23.90.68-omega.1';
-import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.90.68-omega.1';
-import { промптСейчас } from './assistant-prompt-edit.js?v=23.90.68-omega.1';
-import { английский, т, тМодели } from '../i18n.js?v=23.90.68-omega.1';
-import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.68-omega.1';
-import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.90.68-omega.1';
-import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.90.68-omega.1';
-import { основы, совпало } from '../assistant-trace.js?v=23.90.68-omega.1';
-import * as Ядро from '../assistant-core.js?v=23.90.68-omega.1';
-import * as Запас from '../assistant-keep.js?v=23.90.68-omega.1';
-import * as Настройки from '../assistant-settings.js?v=23.90.68-omega.1';
-import * as Запрос from '../assistant-request.js?v=23.90.68-omega.1';
-import * as Лор from '../assistant-lore.js?v=23.90.68-omega.1';
-import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.90.68-omega.1';
-import * as Память from '../assistant-memory.js?v=23.90.68-omega.1';
-import * as Файлы from '../assistant-files.js?v=23.90.68-omega.1';
-import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.90.68-omega.1';
-import { участникиГруппы } from '../group-cards.js?v=23.90.68-omega.1';
-import { проПропуски } from '../assistant-fill.js?v=23.90.68-omega.1';
-import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.90.68-omega.1';
-import { меню, сколькоHUD } from './assistant-menu.js?v=23.90.68-omega.1';
-import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.90.68-omega.1';
-import * as Режимы from '../assistant-modes.js?v=23.90.68-omega.1';
-import { картаЛорбука, картаПамяти, отличиеЛора } from './assistant-cards.js?v=23.90.68-omega.1';
-import * as Код from './assistant-code.js?v=23.90.68-omega.1';
-import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.90.68-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.90.69-omega.1';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.69-omega.1';
+import { settings } from '../settings.js?v=23.90.69-omega.1';
+import { заменитьHudБлоки } from '../hud-block.js?v=23.90.69-omega.1';
+import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.90.69-omega.1';
+import { промптСейчас } from './assistant-prompt-edit.js?v=23.90.69-omega.1';
+import { английский, т, тМодели } from '../i18n.js?v=23.90.69-omega.1';
+import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.69-omega.1';
+import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.90.69-omega.1';
+import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.90.69-omega.1';
+import { основы, совпало } from '../assistant-trace.js?v=23.90.69-omega.1';
+import * as Ядро from '../assistant-core.js?v=23.90.69-omega.1';
+import * as Запас from '../assistant-keep.js?v=23.90.69-omega.1';
+import * as Настройки from '../assistant-settings.js?v=23.90.69-omega.1';
+import * as Запрос from '../assistant-request.js?v=23.90.69-omega.1';
+import * as Лор from '../assistant-lore.js?v=23.90.69-omega.1';
+import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.90.69-omega.1';
+import * as Память from '../assistant-memory.js?v=23.90.69-omega.1';
+import * as Файлы from '../assistant-files.js?v=23.90.69-omega.1';
+import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.90.69-omega.1';
+import { участникиГруппы } from '../group-cards.js?v=23.90.69-omega.1';
+import { проПропуски } from '../assistant-fill.js?v=23.90.69-omega.1';
+import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.90.69-omega.1';
+import { меню, сколькоHUD } from './assistant-menu.js?v=23.90.69-omega.1';
+import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.90.69-omega.1';
+import * as Режимы from '../assistant-modes.js?v=23.90.69-omega.1';
+import { картаЛорбука, картаПамяти, отличиеЛора } from './assistant-cards.js?v=23.90.69-omega.1';
+import * as Код from './assistant-code.js?v=23.90.69-omega.1';
+import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.90.69-omega.1';
 
 export { ПРОМПТ_АССИСТЕНТА };
 
@@ -855,8 +855,12 @@ function кСообщению(j) {
 /** Настройку назвали в ответе словами: есть такая — показать её. */
 async function настройкаПоИмени(имя) {
   const ровно = (s) => норма(s).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const надо = ровно(String(имя).split(/[›→>]/).at(-1));
-  const н = надо ? (await Настройки.каталог()).find(x => ровно(x.подпись) === надо) : null;
+  const путь = String(имя).split(/[›→>]/).map(ровно).filter(Boolean);
+  const надо = путь.pop();
+  const каталог = надо ? await Настройки.каталог() : [];
+  const совпали = каталог.filter(x => ровно(x.подпись) === надо);
+  const н = каталог.find(x => x.id === имя) ||
+    совпали.find(x => путь.every(шаг => x.раздел.some(р => ровно(р).includes(шаг)))) || совпали[0];
   if (н) показатьНастройку(н);
   return !!н;
 }

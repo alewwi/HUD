@@ -1,5 +1,5 @@
 /* TavernOS HUD © 2026 alewwi · AGPL-3.0 */
-import { мужчиныНосят } from './omega-chat.js?v=23.90.68-omega.1';
+import { мужчиныНосят } from './omega-chat.js?v=23.90.69-omega.1';
 const поля = new Set(['Prg', 'Mns', 'Pp', 'Беременность', 'Цикл', 'Послеродовое']);
 const симптомы = /беременн|менстру|послеродов|после родов|овуляц|токсикоз|лактаци|месячны|pregnan|postpartum|after childbirth|menstrua|ovulat|morning sickness|lactat|breastfeed/iu;
 // 🐺 У омеги-мужчины ручной мужской пол убирает только месячные: ребёнка он носит.

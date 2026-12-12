@@ -11,10 +11,10 @@
 // зачатия», тест и судьба. Здесь — то, чего у омег нет: шанс без течки и кто
 // из пары вообще мог забеременеть.
 
-import { полЧеловека } from '../cast.js?v=23.90.68-omega.1';
-import { getSafeUserName } from '../utils.js?v=23.90.68-omega.1';
-import { namesLikelySame, упомянутВТексте, именаИзPr } from '../names.js?v=23.90.68-omega.1';
-import { текстАкта } from './intimacy.js?v=23.90.68-omega.1';
+import { полЧеловека } from '../cast.js?v=23.90.69-omega.1';
+import { getSafeUserName } from '../utils.js?v=23.90.69-omega.1';
+import { namesLikelySame, упомянутВТексте, именаИзPr } from '../names.js?v=23.90.69-omega.1';
+import { текстАкта } from './intimacy.js?v=23.90.69-omega.1';
 
 // Ни цикла, ни течки: день на день похож, шанс один и тот же. Середина
 // омегаверса (60% в течку, 20% перед ней, 4% вне её).

@@ -11,12 +11,12 @@
 // разгрузка чата, тексты инструкций, файлы и сам ассистент — даже если модель
 // попросит.
 
-import { settings } from './settings.js?v=23.90.68-omega.1';
-import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.90.68-omega.1';
-import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.90.68-omega.1';
-import { повод } from './settings-friendly.js?v=23.90.68-omega.1';
-import { собратьДеревья } from './settings-deep.js?v=23.90.68-omega.1';
-import { т } from './i18n.js?v=23.90.68-omega.1';
+import { settings } from './settings.js?v=23.90.69-omega.1';
+import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.90.69-omega.1';
+import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.90.69-omega.1';
+import { повод } from './settings-friendly.js?v=23.90.69-omega.1';
+import { собратьДеревья } from './settings-deep.js?v=23.90.69-omega.1';
+import { т } from './i18n.js?v=23.90.69-omega.1';
 
 let с = null;
 /** связь: видЧата(ключи), применитьВид(), обновитьПанель(), сохранить(), разметкаВида() → Promise<html>, мета(), сохранитьПамять(). */
@@ -49,7 +49,7 @@ const ГАЛКА = () => [['on', т('включено')], ['off', т('выклю
 /* --- Что настраивается ---------------------------------------------------------- */
 
 // Поля без своего id узнаются по метке: [метка, приставка имени].
-const ПО_МЕТКЕ = [['data-phone-app-key', 'app'], ['data-phone-ava-key', 'app'], ['data-uc-set', 'chat'], ['data-cue-rate', 'cue'], ['data-deep', 'field'], ['data-per-turn', 'num'], ['data-squeeze', 'short'], ['data-sum', 'summary']];
+const ПО_МЕТКЕ = [['data-phone-app-key', 'app'], ['data-phone-ava-key', 'app'], ['data-uc-set', 'chat'], ['data-cue-rate', 'cue'], ['data-deep', 'field'], ['data-per-turn', 'num'], ['data-squeeze', 'short'], ['data-sum', 'summary'], ['data-hud-story-field', 'story']];
 // Спрятанное — не той эпохи или выключенного раздела: игроку не показать и не
 // поменять, но знать о нём надо. Когда оно появится — словами для модели.
 function когдаВидно(короб) {
@@ -58,29 +58,45 @@ function когдаВидно(короб) {
   if (/omega/.test(короб.id)) return 'shown only when the omegaverse is on';
   return 'hidden now: shown after the setting it belongs to is switched on';
 }
-function изПанели(корень) {
+// У повторяющихся полей нет id. Даём им локальный адрес, не передавая
+// ассистенту значения полей, названия файлов или пользовательские промпты.
+const названияПолей = {
+  'hud-ava-names': 'Аватарки · имя персонажа', 'hud-ava-replace': 'Аватарки · заменить и обрезать фото',
+  'hud-ava-del': 'Аватарки · убрать фото', 'hud-tst-set-min': 'Ступени доверия · порог',
+  'hud-tst-set-name': 'Ступени доверия · название', 'hud-tst-set-del': 'Ступени доверия · удалить',
+  'hud-cst-prompt': 'Свой промпт', 'hud-chatlook-from': 'Скопировать оформление из чата',
+  'hud-ask-lorebooks': 'Лорбуки ассистента', 'hud-music-lorebooks': 'Лорбуки для музыки',
+  'hud-music-prompt': 'Промпт музыки', 'hud-lorebooks': 'Лорбуки для HUD',
+  'hud-qs-profile': 'Профиль подключения HUD', 'hud-easy-read': 'Удобное чтение',
+};
+let следующийАдрес = 0;
+export function изПанели(корень, элементы) {
   const out = [];
   for (const поле of корень.querySelectorAll('input, select, textarea, button')) {
     const [метка, приставка] = ПО_МЕТКЕ.find(([м]) => поле.hasAttribute(м)) || ['', ''];
-    const id = поле.id || (метка ? приставка + ':' + поле.getAttribute(метка) : '');
-    if (!id || поле.closest('.hud-set-top, [data-qs-row], .hud-fix') || поле.matches('#hud-set-search, .hud-set-q')) continue;
-    if (поле.hidden) continue;
+    if (поле.matches('#hud-set-search, .hud-set-q, [type=hidden], [type=file]') || поле.closest('[data-search-results],.hud-set-explanation')) continue;
+    const адрес = поле.id || (метка ? приставка + ':' + поле.getAttribute(метка) : '');
+    if (!адрес) поле.dataset.settingAddress ||= String(++следующийАдрес);
+    const id = адрес || 'control:' + поле.dataset.settingAddress;
+    элементы?.set(id, поле);
     const короб = поле.closest('[hidden]');
     const скрыто = короб ? когдаВидно(короб) : '';
-    // Спрятанная кнопка или текст — служебные, говорить не о чем.
-    if (скрыто && !(поле.type === 'checkbox' || поле.tagName === 'SELECT' || поле.type === 'number')) continue;
-    const дом = поле.closest('label') || поле.closest('.hud-set-check') || поле;
-    // Поле без подписи: его содержимое — не название.
-    const имя = поле.tagName === 'BUTTON' ? чисто(поле.textContent) : дом === поле ? чисто(поле.getAttribute('aria-label') || поле.getAttribute('title')).slice(0, 80) : подпись(дом);
-    if (!имя) continue;
-    const нельзя = скрыто || ТОЛЬКО_ПОКАЗАТЬ.test(id);
+    const дом = поле.closest('label, .hud-set-check') || поле;
+    const путь = раздел(поле, корень);
+    const ключ = [поле.id, ...поле.classList].find(k => Object.hasOwn(названияПолей, k));
+    const описание = чисто(поле.getAttribute('aria-label') || поле.getAttribute('title'));
+    const базовое = поле.tagName === 'BUTTON' ? чисто(поле.textContent) : дом === поле ? описание.slice(0, 80) : подпись(дом);
+    const ряд = поле.closest('.hud-tst-set-row, .hud-ava-row');
+    const номер = ряд?.dataset.avaRole === 'char' ? ' · {{char}}' : ряд?.dataset.avaRole === 'user' ? ' · {{user}}' : ряд ? ' №' + (1 + Array.prototype.indexOf.call(ряд.parentElement.children, ряд)) : '';
+    const имя = (т(названияПолей[ключ] || '') || базовое || описание || поле.placeholder || путь.at(-1) || id) + номер;
+    const нельзя = /^hud-lore(Hidden|Char|User|First)$/.test(id) || скрыто || !адрес || !базовое || приставка === 'story' || поле.closest('.hud-set-top, [data-qs-row], .hud-fix') || ТОЛЬКО_ПОКАЗАТЬ.test(id);
     const тип = нельзя ? 'ссылка'
       : поле.type === 'checkbox' ? 'галка'
       : поле.tagName === 'SELECT' && !поле.multiple ? 'список'
       : поле.type === 'number' || поле.type === 'range' ? 'число' : 'ссылка';
     out.push({
-      id, где: 'панель', тип, подпись: имя, раздел: раздел(поле, корень), пояснение: чисто(дом.getAttribute('title') || поле.getAttribute('title')),
-      селектор: поле.id ? '#' + CSS.escape(поле.id) : `[${метка}="${CSS.escape(поле.getAttribute(метка))}"]`,
+      id, где: 'панель', тип, подпись: имя, раздел: путь, пояснение: чисто(дом.getAttribute('title') || поле.getAttribute('title')),
+      селектор: поле.id ? '#' + CSS.escape(поле.id) : !метка ? '[data-setting-address="' + поле.dataset.settingAddress + '"]' : `[${метка}="${CSS.escape(поле.getAttribute(метка))}"]`,
       ...(скрыто ? { скрыто } : {}),
       ...(метка === 'data-squeeze' || метка === 'data-sum' ? { мелочь: true } : {}),
       варианты: тип === 'галка' ? ГАЛКА() : тип === 'список' ? варианты(поле) : [],
@@ -93,27 +109,45 @@ function изПанели(корень) {
 const число = (v) => (v === '' || v === null || v === undefined || !Number.isFinite(Number(v)) ? null : Number(v));
 
 // Окно «Кастомизация» собирается при открытии — читаем его разметку, не открывая.
-function изКастомизации(html) {
+export function изКастомизации(html) {
   const лист = document.createElement('template');
   лист.innerHTML = html;
   const корень = лист.content;
   const out = [], были = new Set();
   const темы = [...корень.querySelectorAll('.hud-theme-preset[data-theme-preset]')].map(к => [к.dataset.themePreset, чисто([...к.childNodes].map(n => т(чисто(n.textContent))).join(' '))]).filter(([id]) => id);
   if (темы.length) out.push({ id: 'look:themePreset', где: 'вид', ключ: 'themePreset', тип: 'тема', подпись: т('Готовая тема'), раздел: [т('Кастомизация')], пояснение: т('Цвета, шрифты и украшения сразу'), варианты: темы, сейчас: String(settings.themePreset || '') });
-  for (const поле of корень.querySelectorAll('select[data-key], input[data-key]')) {
+  for (const поле of корень.querySelectorAll('[data-key]')) {
     const ключ = поле.dataset.key;
-    if (были.has(ключ) || поле.closest('[data-look-own]')) continue;
+    if (!ключ || были.has(ключ)) continue;
     const ряд = поле.closest('.hud-theme-row, .hud-role, label');
     const имя = т(подпись(ряд?.querySelector('label') || ряд?.querySelector('span') || ряд));
-    if (!имя) continue;
-    const тип = поле.matches('.hud-theme-select-input') ? 'список' : поле.matches('.hud-theme-range-input') ? 'число' : поле.matches('.hud-theme-color-input') ? 'цвет' : 'ссылка';
+    const тип = !имя || поле.closest('[data-look-own]') ? 'ссылка' : поле.matches('select.hud-theme-select-input') ? 'список' : поле.matches('.hud-theme-range-input') ? 'число' : поле.matches('.hud-theme-color-input') ? 'цвет' : 'ссылка';
     были.add(ключ);
     out.push({
-      id: 'look:' + ключ, где: 'вид', ключ, тип, подпись: имя, раздел: [т('Кастомизация'), ...раздел(поле, null).map(р => т(р))], пояснение: т(чисто(ряд?.getAttribute('title'))),
+      id: 'look:' + ключ, где: 'вид', ключ, тип, подпись: имя || ключ, раздел: [т('Кастомизация'), ...раздел(поле, null).map(р => т(р))], пояснение: т(чисто(ряд?.getAttribute('title'))),
       варианты: тип === 'список' ? варианты(поле).map(([v, п]) => [v, т(п)]) : [],
       ...(тип === 'число' ? { мин: число(поле.min), макс: число(поле.max) } : {}),
       заводское: поле.value, сейчас: тип === 'ссылка' ? '' : String(settings[ключ] ?? поле.value),
     });
+  }
+  // Кнопки оформления и отдельные параметры телефона и игрока без data-key.
+  // Это только переходы: кнопка перехода не выполняет действие в настройках.
+  const прочие = 'button:not([data-theme-preset]),input:not([type=file],[type=search]),select,textarea';
+  for (const поле of корень.querySelectorAll(прочие)) {
+    if (поле.dataset.key || поле.matches('.hud-custom-search')) continue;
+    const attr = ['data-theme-act','data-look','data-auto-key','data-img-key','data-theme-pack','data-ct'].find(k => поле.hasAttribute(k));
+    const класс = [...поле.classList].findLast(k => k.startsWith('hud-'));
+    const tab = поле.closest('.hud-ct-row')?.dataset.id;
+    const селектор = (tab ? '.hud-ct-row[data-id="' + CSS.escape(tab) + '"] ' : '') +
+      (класс ? '.' + CSS.escape(класс) : поле.localName) +
+      (attr ? '[' + attr + '="' + CSS.escape(поле.getAttribute(attr)) + '"]' : '');
+    const индекс = [...корень.querySelectorAll(селектор)].indexOf(поле);
+    const ключ = [tab, класс || поле.localName, attr, attr && поле.getAttribute(attr), индекс].filter(Boolean).join('-');
+    const ряд = поле.closest('.hud-theme-row, .hud-pset-row, label');
+    const имя = [подпись(ряд?.querySelector('label') || ряд), поле.getAttribute('aria-label') || поле.title || подпись(поле)].filter(Boolean).join(' · ');
+    out.push({ id: 'look-action:' + ключ, где: 'вид', ключ, тип: 'ссылка', селектор, индекс,
+      подпись: т(имя || ключ), раздел: [т('Кастомизация'), ...раздел(поле, null).map(р => т(р))],
+      пояснение: т(поле.title || ряд?.title || ''), варианты: поле.tagName === 'SELECT' ? варианты(поле) : [], сейчас: '' });
   }
   return out;
 }
@@ -156,6 +190,7 @@ export function подходящие(список, запрос, предел = 
   const лечат = new Set(повод(запрос)?.ids || []);
   if (/аватар|портрет|avatar|portrait/i.test(запрос) && !/узк|переписк|мессендж|телефон/i.test(запрос)) лечат.add('hud-ava-add');
   if (/(?:^|[^а-яё])(?:тем[аеуы]|темой|стиль|оформлени[ея])(?![а-яё])|theme/i.test(запрос)) лечат.add('look:themePreset');
+  const точно = чисто(запрос).toLowerCase();
   const тексты = список.map(н => ({ н, имя: словаТекста(н.подпись), место: словаТекста(н.раздел.join(' ')), прочее: словаТекста(н.пояснение + ' ' + н.варианты.map(в => в[1]).join(' ')) }));
   const где = осн.map(о => тексты.map(х => (естьКлюч(х.имя, о) ? 4 : естьКлюч(х.место, о) ? 2 : естьКлюч(х.прочее, о) ? 1 : 0)));
   // Неясно, о настройках ли речь, — тогда только если настройка так и называется.
@@ -164,7 +199,7 @@ export function подходящие(список, запрос, предел = 
   const вес = где.map(ряд => { const n = ряд.filter(Boolean).length; return n ? Math.log(1 + список.length / n) : 0; });
   return тексты.map(({ н }, j) => ({
     ...н,
-    очки: осн.reduce((сумма, _, i) => сумма + вес[i] * где[i][j], 0) * (н.мелочь ? 0.5 : н.скрыто ? 0.8 : 1) + (лечат.has(н.id) ? 20 : 0),
+    очки: (точно && [н.id, н.подпись].some(v => чисто(v).toLowerCase() === точно) ? 100 : 0) + осн.reduce((сумма, _, i) => сумма + вес[i] * где[i][j], 0) * (н.мелочь ? 0.5 : н.скрыто ? 0.8 : 1) + (лечат.has(н.id) ? 20 : 0),
   })).sort((а, б) => б.очки - а.очки).filter((н, _, все) => н.очки > 0 && н.очки >= все[0].очки * 0.2).slice(0, предел);
 }
 

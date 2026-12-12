@@ -7488,6 +7488,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-trust-why .down::before { content: "▼ "; font-size: 8px; color: #e08a8a; }
 .hud-trust-scar { position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; padding: 4px 5px 5px 10px; border-radius: 9px;
   background: linear-gradient(100deg, color-mix(in srgb, #d6a8c0 17%, transparent), color-mix(in srgb, #d6a8c0 5%, transparent)); border: 1px solid color-mix(in srgb, #d6a8c0 30%, transparent); }
+.hud-trust-scar-reason, .hud-vp-seam > p { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .hud-trust-scar::after { content: ''; position: absolute; left: 8px; right: 26px; bottom: 2px; height: 3px; opacity: .7;
   background: repeating-linear-gradient(100deg, transparent 0 4px, #d6a8c0 4px 5px, transparent 5px 9px); }
 .hud-trust-scar > .hud-scar-acts > button:not(.hud-scar-forgive) { all: unset; cursor: pointer; flex: none; width: 17px; height: 17px; line-height: 17px; text-align: center; border-radius: 50%; opacity: .7; }
@@ -8530,3 +8531,13 @@ dialog.hud-avatar-crop {
 .hud-avatar-crop small { display: block; margin: 10px 0; color: #e4d9ef; }
 .hud-avatar-crop canvas { width: 100%; display: block; touch-action: none; cursor: move; border-radius: 50%; outline: 1px solid #eee9; }
 .hud-avatar-crop [hidden] { display: none !important; }
+
+#hud-settings-wrapper [data-search-results]:not(:empty) {
+  display: grid; gap: 5px; max-height: 38vh; overflow: auto; overscroll-behavior: contain;
+}
+#hud-settings-wrapper .hud-search-link {
+  text-align: start; white-space: normal; overflow-wrap: anywhere; font: inherit;
+  background: transparent; color: inherit; cursor: pointer; padding: 8px;
+  border: 1px solid var(--hud-border, #8885); border-radius: 8px;
+}
+#hud-settings-wrapper .hud-search-link:focus-visible { border-color: var(--hud-accent, currentColor); }

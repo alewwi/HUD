@@ -119,7 +119,7 @@ settings.phoneHeight = 0;
 проверить('ползунок пишет на отпускании, а тянется вживую; «Стандартная» снимает переменную сама',
   /if \(цель\.dataset\.psetHeight\) \{ записатьВысоту\(цель, false\); return true; \}/.test(psSrc)
   && /if \(цель\.dataset\.psetHeight\) \{ записатьВысоту\(цель, true\); return true; \}/.test(psSrc)
-  && /function высотаЗаписана\(\) \{\n  if \(typeof document !== 'undefined'\) применитьВысотуТелефона\(document\.documentElement\);/.test(psSrc));
+  && /function высотаЗаписана\(\) \{\r?\n  if \(typeof document !== 'undefined'\) применитьВысотуТелефона\(document\.documentElement\);/.test(psSrc));
 проверить('режим высоты берётся из метки в стилях; в руке и у кнопочного — пояснение, без ползунка',
   /getPropertyValue\('--hud-ph-mode'\)/.test(psSrc) && /р === 'float'\) return '<p class="hud-pset-hint">/.test(psSrc) && /р === 'keypad'\) return '<p class="hud-pset-hint">/.test(psSrc)
   && /--hud-ph-mode: pc;/.test(base));
