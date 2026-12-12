@@ -910,6 +910,7 @@ console.log('\nЛорбуки');
   проверить('кусок находится с другими кавычками и «е»', !!Л.найтиКусок('Её «дом»  стоит', 'Ее "дом" стоит') && !!Л.найтиКусок('Дом {{user}} у реки', 'дом Глеб у реки', { user: 'Глеб' }) && Л.найтиКусок('а', 'б') === null);
 
   // Таверна понарошку: книги в памяти.
+  let сохраненийКниги = 0;
   const книги = { Город: { entries: { 0: { uid: 0, comment: 'Пристань', key: ['пристань'], content: 'Старая пристань открыта.', constant: false } } } };
   const файлы = {};
   const мета = {};
@@ -917,7 +918,7 @@ console.log('\nЛорбуки');
   const прежнийFetch = globalThis.fetch;
   globalThis.fetch = async (u, о) => {
     const b = о && о.body ? JSON.parse(о.body) : {};
-    if (/worldinfo\/edit/.test(u)) { книги[b.name] = копия(b.data); return { ok: true, json: async () => ({}) }; }
+    if (/worldinfo\/edit/.test(u)) { сохраненийКниги++; книги[b.name] = копия(b.data); return { ok: true, json: async () => ({}) }; }
     if (/worldinfo\/delete/.test(u)) { delete книги[b.name]; return { ok: true, json: async () => ({}) }; }
     if (файлы[u]) return { ok: true, json: async () => копия(файлы[u]) };
     throw new Error('нет ' + u);
@@ -1021,6 +1022,18 @@ console.log('\nЛорбуки');
 
   const нельзя = async (x) => (await Л.карта(просьба(x), имена())).нельзя;
   проверить('чего нет — то не предлагаем', await нельзя('<lorebook_change action="edit" book="Нет" uid="1">а</lorebook_change>') === 'нетКниги' && await нельзя('<lorebook_change action="edit" book="Город" uid="9">а</lorebook_change>') === 'нетЗаписи' && await нельзя('<lorebook_change action="add" book="Город" title="А"></lorebook_change>') === 'пусто' && await нельзя('<lorebook_change action="new_book" book="Город"/>') === 'то' && await нельзя('<lorebook_change action="delete_book"/>') === 'книга');
+  const создать = i => Л.карта(просьба('<lorebook_change action="add" book="Река" title="Порт ' + i + '">Описание ' + i + '</lorebook_change>'), имена());
+  сохраненийКниги = 0;
+  const добавлены = await Л.применитьПачку(await Promise.all([0, 1, 2].map(создать)));
+  проверить('принять все · новая книга сохраняется один раз', сохраненийКниги === 1 && Object.keys(книги.Река.entries).length === 3 && добавлены.every(x => x.журнал));
+  const пачка = await Promise.all([0, 1].map(i => Л.карта(просьба('<lorebook_change action="edit" book="Река" uid="' + i + '">Маяк</lorebook_change>'), имена())));
+  книги.Река.entries[1].content = 'Вручную';
+  пачка.push(await создать(3));
+  const итоги = await Л.применитьПачку(пачка);
+  проверить('принять все · конфликт не затирает ручную правку', итоги[1].ошибка && книги.Река.entries[1].content === 'Вручную');
+  проверить('принять все · правка и добавление вместе', сохраненийКниги === 2 && книги.Река.entries[0].content === 'Маяк' && книги.Река.entries[3].content === 'Описание 3');
+  await Л.откатить(итоги[0].запись);
+  проверить('принять все · отдельный откат', книги.Река.entries[0].content === 'Описание 0' && книги.Река.entries[3].content === 'Описание 3');
   globalThis.fetch = прежнийFetch;
   settings.assistantLorebooks = [];
 }

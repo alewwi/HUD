@@ -5,11 +5,11 @@
 // текст можно поправить прямо здесь. Что и куда записать — assistant-lore.js и
 // assistant-memory.js; тонкие настройки записи — assistant-lore-fine.js.
 
-import { т } from '../i18n.js?v=23.90.70-species.1';
-import * as Лор from '../assistant-lore.js?v=23.90.70-species.1';
-import * as Тонко from '../assistant-lore-fine.js?v=23.90.70-species.1';
-import * as Память from '../assistant-memory.js?v=23.90.70-species.1';
-import { эл, чужой, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.90.70-species.1';
+import { т } from '../i18n.js?v=23.90.71-species.1';
+import * as Лор from '../assistant-lore.js?v=23.90.71-species.1';
+import * as Тонко from '../assistant-lore-fine.js?v=23.90.71-species.1';
+import * as Память from '../assistant-memory.js?v=23.90.71-species.1';
+import { эл, чужой, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.90.71-species.1';
 
 /* --- Чем один текст отличается от другого -------------------------------------------------------- */
 
@@ -296,7 +296,7 @@ export function картаЛорбука(к, куда, и) {
     for (const п of и.соседи()) if (п.к !== к && п.к.тип === 'лорбук' && п.к.книга === к.книга && п.к.новая) { п.к.новая = false; п.нарисовать(); }
   };
   нарисовать();
-  у.__правка = { у, к, принять, нарисовать };
+  у.__правка = { у, к, принять, нарисовать, подключать: () => !!(галка?.checked && к.новая) };
   куда.append(у);
   return у;
 }

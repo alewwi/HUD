@@ -12,11 +12,11 @@
 // оказываются рядом вчерашнее «22:30» и сегодняшнее «08:30», и без подписи
 // «Вчера» это читается как один разговор подряд.
 
-import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.90.70-species.1';
-import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.90.70-species.1';
-import { avaFace } from './phone-common.js?v=23.90.70-species.1';
-import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.90.70-species.1';
-import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.90.70-species.1';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.90.71-species.1';
+import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.90.71-species.1';
+import { avaFace } from './phone-common.js?v=23.90.71-species.1';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.90.71-species.1';
+import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.90.71-species.1';
 
 // Один человек в переписке под разными подписями: «Грей» и «Профессор Грей»,
 // «Butler» и «Private Butler», «Damian» и «THE LANTERNS Damian Hartley».
@@ -444,7 +444,7 @@ export function собратьЛенту(messages, { переписка = null, 
       const есть = typeof файл === 'string' && /^hud-photo-[\w-]+\.jpg$/i.test(файл);
       действиеФото = `<div class="hud-message-photo-action" data-shot-key="${ключ}" data-shot-author="${escapeHtml(автор)}">
         <button type="button" data-uc="generate-sent-photo" data-phone-generate>${есть ? 'Сгенерировать заново' : 'Сгенерировать'}</button>
-        <small role="status" data-phone-gen-status></small></div>`;
+        <button type="button" data-uc="shot-options" aria-expanded="false">Детали кадра</button><small role="status" data-phone-gen-status></small></div>`;
       return есть ? файл : '';
     };
     const внутри = buildBubbleInner(текст, { владелец: owner, снимок });
