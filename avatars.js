@@ -10,10 +10,10 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.68';
-import { settings } from './settings.js?v=23.90.68';
-import { getSafeUserName } from './utils.js?v=23.90.68';
-import { namesLikelySame } from './names.js?v=23.90.68';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.69';
+import { settings } from './settings.js?v=23.90.69';
+import { getSafeUserName } from './utils.js?v=23.90.69';
+import { namesLikelySame } from './names.js?v=23.90.69';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.
@@ -68,13 +68,30 @@ function isPinnedUserName(name) {
   return list.length > 0 && nameMatches(name, list);
 }
 
+// При подтверждении имени переносим только совпавшие псевдонимы.
+// Старое фото и прочие имена остаются в списке для повторного использования.
+export function закрепитьИмена(entry) {
+  const chosen = new Set(namesOf(entry.names));
+  if (!chosen.size) return false;
+  let changed = false;
+  for (const other of settings.avatarOverrides || []) {
+    if (other === entry || !other?.names) continue;
+    const parts = other.names.split(/[,;\n]/);
+    const keep = parts.filter(n => !chosen.has(normName(n)));
+    if (keep.length === parts.length) continue;
+    other.names = keep.map(n => n.trim()).filter(Boolean).join(', ');
+    changed = true;
+  }
+  return changed;
+}
+
 export function назначитьПортрет(name, user, img) {
   if (user) settings.avatarUserImg = img;
   else if (isPinnedCharName(name)) settings.avatarCharImg = img;
   else {
     if (!Array.isArray(settings.avatarOverrides)) settings.avatarOverrides = [];
     const row = settings.avatarOverrides.find(r => r && namesOf(r.names).includes(normName(name)));
-    if (row) row.img = img;
+    if (row) { row.img = img; закрепитьИмена(row); }
     else settings.avatarOverrides.unshift({ id: 'ava' + Date.now().toString(36), names: name, img });
   }
   invalidateAvatarCache();

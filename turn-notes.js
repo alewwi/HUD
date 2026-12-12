@@ -21,36 +21,36 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.90.68';
-import { английский } from './i18n.js?v=23.90.68';
-import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.68';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.68';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.68';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.68';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.68';
-import { истокПриметы } from './cue-sources.js?v=23.90.68';
-import { статусОбещания } from './hud-expand.js?v=23.90.68';
-import { полеВкл } from './deep-fields.js?v=23.90.68';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.68';
-import { namesLikelySame } from './names.js?v=23.90.68';
-import { датаИзТекста, дм } from './render/conception.js?v=23.90.68';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.68';
-import { разборХода } from './render/carryover.js?v=23.90.68';
-import { праздникиГода } from './render/holidays.js?v=23.90.68';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.68';
-import { заметкаМеста } from './render/place-lore.js?v=23.90.68';
-import { заметкаПоста } from './render/almanac.js?v=23.90.68';
-import { заметкаСил } from './render/powers.js?v=23.90.68';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.68';
-import { веществаЧеловека } from './body-cues.js?v=23.90.68';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.90.68';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.68';
-import { правкаПоля } from './player-edits.js?v=23.90.68';
+import { settings } from './settings.js?v=23.90.69';
+import { английский } from './i18n.js?v=23.90.69';
+import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.69';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.69';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.69';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.69';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.69';
+import { истокПриметы } from './cue-sources.js?v=23.90.69';
+import { статусОбещания } from './hud-expand.js?v=23.90.69';
+import { полеВкл } from './deep-fields.js?v=23.90.69';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.69';
+import { namesLikelySame } from './names.js?v=23.90.69';
+import { датаИзТекста, дм } from './render/conception.js?v=23.90.69';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.69';
+import { разборХода } from './render/carryover.js?v=23.90.69';
+import { праздникиГода } from './render/holidays.js?v=23.90.69';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.69';
+import { заметкаМеста } from './render/place-lore.js?v=23.90.69';
+import { заметкаПоста } from './render/almanac.js?v=23.90.69';
+import { заметкаСил } from './render/powers.js?v=23.90.69';
+import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.69';
+import { веществаЧеловека } from './body-cues.js?v=23.90.69';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.90.69';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.69';
+import { правкаПоля } from './player-edits.js?v=23.90.69';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.68';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.68';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.68';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.68';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.69';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.69';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.69';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.69';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -332,7 +332,7 @@ export const чистаяПричина = (т) => String(т ?? '').trim().replac
 export function разобратьПричину(сырое) {
   const s = String(сырое ?? '');
   // Только скобки после числа: «Мари (жена): 82» — не причина.
-  const m = s.match(/\d\s*\(\s*(!?)\s*([^()]{2,160})\)/);
+  const m = s.match(/\d\s*\(\s*(!?)\s*([^()]{2,})\)/);
   return { почему: m ? чистаяПричина(m[2]) : '', рана: !!(m && m[1]) };
 }
 /** Доверие без причин: для шкал и для снимка модели. */
@@ -367,8 +367,14 @@ export function сверитьСдвиг({ кто, кому, индекс, d, б
   // новыми (их держится немного), а тот же спад не должен стать шрамом задним числом.
   const отИгрока = рукой || !!(есть && есть.рукой && есть.d === d && есть.стало === стало);
   const шрам = рана || (d <= -ПОРОГ_ШРАМА && (!отИгрока || !!(есть && есть.шрам)));
+  // Повторный рендер того же хода не отменяет правку игрока.
+  // Если свайп меняет событие, показываем его собственную причину.
+  if (есть && 'исходнаяПричина' in есть) {
+    if (шрам && есть.d === d && есть.стало === стало && есть.исходнаяПричина === почему) почему = есть.почему;
+    else delete есть.исходнаяПричина;
+  }
   if (есть && есть.d === d && есть.почему === почему && есть.шрам === шрам && !!есть.рукой === отИгрока && есть.сырое === (Number.isFinite(сырое) && сырое !== стало ? сырое : undefined)) return;
-  const запись = { id: `${индекс}|${чисто(кто)}|${чисто(кому)}`, кто: чисто(кто), кому: чисто(кому), индекс, d, было, стало, ...(Number.isFinite(сырое) && сырое !== стало ? { сырое } : {}), почему: String(почему).slice(0, 160), шрам, ...(отИгрока ? { рукой: true } : {}) };
+  const запись = { id: `${индекс}|${чисто(кто)}|${чисто(кому)}`, кто: чисто(кто), кому: чисто(кому), индекс, d, было, стало, ...(Number.isFinite(сырое) && сырое !== стало ? { сырое } : {}), почему: String(почему), шрам, ...(отИгрока ? { рукой: true } : {}) };
   if (есть) { Object.assign(есть, запись); if (!('сырое' in запись)) delete есть.сырое; if (!отИгрока) delete есть.рукой; } else х.сдвиги.push(запись);
   if (х.сдвиги.length > ПРЕДЕЛ_СДВИГОВ) х.сдвиги.splice(0, х.сдвиги.length - ПРЕДЕЛ_СДВИГОВ);
   сохранить();
@@ -416,8 +422,11 @@ export function правитьШрам(id, почему) {
   const х = хранилище();
   const з = х && х.сдвиги.find(е => е.id === id);
   if (!з) return false;
-  const текст = String(почему ?? '').replace(/\s+/g, ' ').trim().slice(0, 200);
-  for (const е of х.сдвиги) if (е.шрам && е.кто === з.кто && е.кому === з.кому) е.почему = текст;
+  const текст = String(почему ?? '').replace(/\s+/g, ' ').trim();
+  for (const е of х.сдвиги) if (е.шрам && е.кто === з.кто && е.кому === з.кому) {
+    е.исходнаяПричина ??= е.почему || '';
+    е.почему = текст;
+  }
   сохранить();
   return true;
 }
@@ -530,7 +539,7 @@ export function разобратьЗаживление(значение, пус�
     if (!m) continue;
     if (ЗАЖИЛО.test(m[2])) { if (пустые) записи.push({ кому: m[1].trim(), текст: '', пусто: true, зажило: true }); continue; }
     if (ПУСТО_ЗАЖИВЛЕНИЕ.test(m[2])) { if (пустые) записи.push({ кому: m[1].trim(), текст: '', пусто: true }); continue; }
-    записи.push({ кому: m[1].trim(), текст: m[2].slice(0, 200) });
+    записи.push({ кому: m[1].trim(), текст: m[2] });
   }
   return записи;
 }
@@ -1019,8 +1028,7 @@ function заметкаДеталей(х, снимок, цель, имяИгро
   const шрамыУ = (имя) => шрамы.filter(е => namesLikelySame(е.кто, имя)).map(е => {
     const кому = имяБезПриставки(е.кому) || е.кому;
     const почему = String(е.почему || '').trim();
-    const коротко = почему.length > 80 ? почему.slice(0, 80).replace(/\s+\S*$/u, '') : почему;
-    const строка = `show ${имя}'s reaction to the trust wound from ${кому} (${коротко ? `«${коротко}», ` : ''}trust fell from ${е.было} to ${е.стало}) in ${имя}'s own character; kind words alone do not erase it`;
+    const строка = `show ${имя}'s reaction to the trust wound from ${кому} (${почему ? `«${почему}», ` : ''}trust fell from ${е.было} to ${е.стало}) in ${имя}'s own character; kind words alone do not erase it`;
     const был = х.детали[`${имя}|trust.scar:${чисто(е.кому)}`];
     // Сразу — только новая, ещё не показанная рана или доверие упало ниже, чем
     // при прошлом показе. Модель повторяет ту же «!» в следующих ответах (и

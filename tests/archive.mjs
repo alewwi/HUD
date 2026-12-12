@@ -160,7 +160,7 @@ const A = await модуль('render/archive.js');
   проверить('метка генерации HUD — у сообщения и в swipe_info текущего свайпа', m.extra.hud_gens.join() === '111,222' && m.swipe_info[1].extra.hud_gens.join() === '111,222' && !m.swipe_info[0].extra);
   for (let i = 0; i < 60; i++) R.отметитьГенерациюHUD(m, i);
   проверить('метка генерации HUD — не больше 50 на свайп', m.extra.hud_gens.length === S.ГЕНЕРАЦИЙ_HUD_НА_СВАЙП && m.extra.hud_gens[49] === 59);
-  проверить('регенерация ставит метку после вставки HUD', /updateMessageDataForCurrentSwipe\(targetMessage, updatedFullText\);\n\s+отметитьГенерациюHUD\(targetMessage\);/.test(fs.readFileSync(path.join(КОРЕНЬ, 'regen.js'), 'utf8')));
+  проверить('регенерация ставит метку после вставки HUD', /updateMessageDataForCurrentSwipe\(targetMessage, updatedFullText\);\r?\n\s+отметитьГенерациюHUD\(targetMessage\);/.test(fs.readFileSync(path.join(КОРЕНЬ, 'regen.js'), 'utf8')));
 
   // Серии: 3 дня подряд неделю назад — лучшая, вчера и сегодня — текущая.
   const деньНазад = (n, час = 20) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(час, 0, 0, 0); return d.getTime(); };

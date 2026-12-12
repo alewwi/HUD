@@ -6,8 +6,8 @@
 // какие ключи активации у неё будут и как выглядит запись в формате World Info.
 // Сеть и диалог выбора книги живут в index.js: там есть контекст SillyTavern.
 
-import { escapeHtml } from './utils.js?v=23.90.68';
-import { английский } from './i18n.js?v=23.90.68';
+import { escapeHtml } from './utils.js?v=23.90.69';
+import { английский } from './i18n.js?v=23.90.69';
 
 // Уже виденные записи за эту сессию. Карточки отрисовываются сверху вниз,
 // поэтому первая встреча текста и есть его появление в истории. Ключ —
@@ -26,8 +26,8 @@ export function isNewLoreItem(text) {
   return true;
 }
 
-import { namePhoneticLatin, формыИмени } from './names.js?v=23.90.68';
-import { заменитьHudБлоки, hudБлоки } from './hud-block.js?v=23.90.68';
+import { namePhoneticLatin, формыИмени } from './names.js?v=23.90.69';
+import { заменитьHudБлоки, hudБлоки } from './hud-block.js?v=23.90.69';
 
 // Служебные слова, которые в ключи активации не годятся: они встречаются
 // в каждом втором сообщении и запись срабатывала бы постоянно.
@@ -159,48 +159,65 @@ export function stripHudBlock(text) {
 // пометка { пропуск: n }. сколько — длина хвоста (настройка loreContextMessages);
 // 0 — без контекста. До — индекс в chat; неизвестен — конец чата.
 const ровно = (t) => String(t || '').toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, '');
-export function окноКонтекстаЛора(chat, до, факт, сколько = 10) {
+export function окноКонтекстаЛора(chat, до, факт, сколько = 10, { first = true, hidden = false, read = m => m?.mes, summary } = {}) {
   const все = Array.isArray(chat) ? chat : [];
   if (!все.length || !(сколько > 0)) return [];
   const конец = Number.isInteger(до) && до >= 0 && до < все.length ? до : все.length - 1;
-  const начало = Math.max(0, конец - сколько + 1);
-  // Первое появление: HUD-блок, в котором есть начало факта. Сравниваем без
-  // пробелов, кавычек и регистра — в JSON блока кавычки экранированы.
-  const образец = ровно(факт).slice(0, 48);
-  let первое = -1;
-  if (образец.length >= 8) {
-    for (let i = 0; i < начало; i++) {
-      const текст = String(все[i] && все[i].mes || '');
-      if (!текст.includes('[HUD')) continue;
-      if (hudБлоки(текст).some(б => ровно(б.inner).includes(образец))) { первое = i; break; }
-    }
+  // /hide в Таверне помечает обычную реплику как is_system.
+  // Служебные сообщения Таверны с extra.type не включаем даже по запросу.
+  function взять(i) {
+    const m = все[i];
+    if (!m || (m.is_system && (!hidden || (m.extra?.type && m.extra.type !== 'narrator') || (!m.is_user && /^(?:SillyTavern(?: System)?|System)$/i.test(m.name || ''))))) return null;
+    // Служебные данные не отсылаем даже при ошибке разбора.
+    const text = заменитьHudБлоки(read(m), б => {
+      if (!summary) return '';
+      try { return '\n' + (summary(б.full) || '') + '\n'; }
+      catch { return ''; }
+    }).trim();
+    return text ? { name: String(m.name || ''), text } : null;
   }
-  const взять = (i) => ({ name: String(все[i] && все[i].name || ''), text: stripHudBlock(String(все[i] && все[i].mes || '')) });
   const хвост = [];
-  for (let i = начало; i <= конец; i++) if (!(все[i] && все[i].is_system)) хвост.push(взять(i));
-  if (первое < 0) return хвост.filter(m => m.text);
-  const голова = [];
-  for (let i = Math.max(0, первое - 1); i <= первое; i++) голова.push(взять(i));
-  const пропущено = начало - первое - 1;
-  return [...голова.filter(m => m.text), ...(пропущено > 0 ? [{ пропуск: пропущено }] : []), ...хвост.filter(m => m.text)];
+  let начало = конец + 1;
+  while (начало > 0 && хвост.length < сколько) {
+    const m = взять(--начало);
+    if (m) хвост.unshift(m);
+  }
+  const образец = ровно(факт);
+  if (!first || !образец) return хвост;
+  for (let i = 0; i <= начало && i <= конец; i++) {
+    const текст = String(все[i] && read(все[i]) || '');
+    if (!/\[HUD/i.test(текст)) continue;
+    // Короткие названия ищем как отдельные значения, длинные — целиком,
+    // чтобы не перепутать два события с одинаковым началом.
+    const найдено = hudБлоки(текст).some(б => образец.length < 8
+      ? б.inner.split('"').some((s, j) => j % 2 && ровно(s) === образец)
+      : ровно(б.inner).includes(образец));
+    if (!найдено) continue;
+    const m = взять(i);
+    if (!m) continue;
+    const голова = [взять(i - 1), i < начало ? m : null].filter(Boolean);
+    const пропуск = начало - i - 1;
+    return [...голова, ...(пропуск > 0 ? [{ пропуск }] : []), ...хвост];
+  }
+  return хвост;
 }
 
 // Запрос к модели. Пишем по-английски: инструкции модели держатся лучше, а
 // язык самой записи задаём отдельным требованием — по языку истории.
-export function buildLoreGenPrompt({ fact, keys, messages, userName, charName }) {
+export function buildLoreGenPrompt({ fact, keys, messages, userName, charName, characterCard, persona }) {
   // Сообщения приходят из чата как есть — с разметкой, картинками и кнопками
   // интерфейса. Модели нужна проза: теги режем, пробелы схлопываем.
   // Рассуждения модели (<plan>, <think>) — не история: вырезаем целиком.
   const проза = (t) => String(t || '')
     .replace(/<(script|style|think|thinking|plan|reasoning)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(/<\/?[a-z][^>]*>/gi, ' ')
     .replace(/&nbsp;/gi, ' ')
     .replace(/[ \t]+/g, ' ')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 
   const контекст = (Array.isArray(messages) ? messages : [])
-    .map(m => m && m.пропуск ? { пропуск: m.пропуск } : { name: m.name || '?', text: проза(m.text).slice(0, 900) })
+    .map(m => m && m.пропуск ? { пропуск: m.пропуск } : { name: m.name || '?', text: проза(m.text) })
     .filter(m => m.пропуск || m.text)
     .map(m => m.пропуск ? `[… ${m.пропуск} messages skipped …]` : `${m.name}: ${m.text}`)
     .join('\n\n');
@@ -212,7 +229,9 @@ export function buildLoreGenPrompt({ fact, keys, messages, userName, charName })
     'FACT TO RECORD (this is the point of the entry, do not contradict it):\n' + String(fact || '').trim(),
     keys && keys.length ? 'PEOPLE INVOLVED (context only — do NOT use them as keys): ' + keys.join(', ') : '',
     userName || charName ? `PROTAGONISTS: user = ${userName || '?'}, character = ${charName || '?'}` : '',
-    контекст ? 'STORY AROUND THE FACT (oldest first; the last message is the moment the fact was saved — nothing after it has happened yet):\n' + контекст : '',
+    characterCard ? 'CHARACTER CARD (background only):\n' + characterCard : '',
+    persona ? 'USER PERSONA (background only):\n' + persona : '',
+    контекст ? 'STORY AROUND THE FACT (oldest first; up to the selected HUD, no later events):\n' + контекст : '',
     [
       'Answer with ONE JSON object and nothing else — no prose, no code fence:',
       '{',

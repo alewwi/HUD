@@ -4,6 +4,12 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.69 — 2026-12-12
+
+- Search and the assistant now cover nested settings and customization. Search by avatar name and reassign names to new pictures.
+- Lorebook generation uses the HUD connection profile. Choose the message count, first mention, hidden messages, character card and player persona. Messages are no longer clipped at 900 characters. HUD blocks are replaced with summaries when enabled.
+- Trust wounds retain long reasons and healing conditions. Manual edits survive redraws.
+
 ## 23.90.68 — 2026-12-12
 
 - Generate gallery photos and message attachments on player and character phones with Phone-ST Ness Fork. Preview the attachment before sending.

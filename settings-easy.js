@@ -21,12 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.68';
-import { escapeHtml } from './utils.js?v=23.90.68';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.68';
-import { т } from './i18n.js?v=23.90.68';
-import { выборСводки } from './summary-fields.js?v=23.90.68';
-import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.68';
+import { settings, defaultSettings } from './settings.js?v=23.90.69';
+import { escapeHtml } from './utils.js?v=23.90.69';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.69';
+import { т } from './i18n.js?v=23.90.69';
+import { выборСводки } from './summary-fields.js?v=23.90.69';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.69';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -542,7 +542,46 @@ const ПУНКТЫ = 'label.hud-set-check, div.hud-set-check, .hud-set-apps > la
 const норм = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
 // Окончание длинного слова не важно: «копия чата» находит «копию чата».
 const безОкончания = (с) => (с.length >= 5 ? с.replace(/[аяоеёиыуюйь]+$/u, '') : с);
+// Тот же каталог, что и у ассистента. Дополнительные совпадения — ссылки,
+// а не копии полей: при переходе раскрывается настоящая настройка.
+const переходы = new WeakMap();
+async function ещёСовпадения(корень, слова, список, итог, найдено) {
+  const связь = переходы.get(корень);
+  if (!связь) return;
+  const [кат, деревья] = await Promise.all([import('./assistant-settings.js?v=23.90.69'), import('./settings-deep.js?v=23.90.69')]);
+  if (!список.isConnected) return;
+  деревья.собратьДеревья();
+  const элементы = new Map();
+  const поля = кат.изПанели(корень, элементы);
+  // Сохраняем разметку лишь на время одного поиска, чтобы изменения
+  // настроек и языка сразу учитывались при следующем запросе.
+  if (связь.разметкаВида) поля.push(...кат.изКастомизации(await связь.разметкаВида()));
+  if (!список.isConnected) return;
+  const fragment = document.createDocumentFragment();
+  for (const н of поля) {
+    const поле = элементы.get(н.id);
+    if (поле?.closest('.hud-set-hit') && !поле.closest('[hidden]')) continue;
+    const местное = поле?.matches('.hud-ava-names,.hud-tst-set-name') ? поле.value : '';
+    const имя = норм([н.подпись, местное].join(' '));
+    const текст = норм([имя, ...н.раздел, н.пояснение, н.id, ...н.варианты.map(v => v[1]), поле?.getAttribute('placeholder'), поле?.getAttribute('title')].join(' '));
+    if (!слова.every(с => текст.includes(с))) continue;
+    const к = document.createElement('button');
+    к.type = 'button';
+    к.className = 'hud-search-link';
+    к.textContent = [...н.раздел, н.подпись, местное].filter(Boolean).join(' › ');
+    if (н.скрыто) к.textContent += ' · ' + т('Зависит от выбранного режима');
+    к.onclick = () => связь.показатьНастройку(н);
+    if (слова.every(с => имя.includes(с))) fragment.prepend(к);
+    else fragment.append(к);
+  }
+  const count = fragment.childElementCount;
+  if (count) {
+    список.append(fragment);
+    итог.textContent = т('Найдено') + ': ' + (найдено + count);
+  }
+}
 function искать(корень, запрос) {
+  корень.querySelector('[data-search-results]')?.remove();
   const слова = норм(запрос).trim().split(' ').filter(Boolean).map(безОкончания);
   const группы = [...корень.querySelectorAll('details.hud-set-group')];
   const итог = корень.querySelector('.hud-set-found');
@@ -577,7 +616,13 @@ function искать(корень, запрос) {
   }
   if (итог) итог.textContent = жалоба && лечат.size
     ? `«${запрос.trim()}» — ${т('это ' + жалоба.про)}. ${т('Вот что поможет')}: ${найдено}`
-    : найдено ? `${т('Найдено')}: ${найдено}` : т('Ничего не нашлось');
+    : найдено ? т('Найдено') + ': ' + найдено : т('Ничего не нашлось');
+  if (итог && переходы.has(корень)) {
+    const список = document.createElement('div');
+    список.dataset.searchResults = '';
+    корень.querySelector('.hud-set-top').after(список);
+    ещёСовпадения(корень, слова, список, итог, найдено).catch(e => console.warn('[HUD] Поиск настроек', e));
+  }
 }
 
 // --- Цена блоков в токенах ---------------------------------------------------------------------
@@ -662,11 +707,27 @@ function показатьЦены(корень, цены) {
 
 // --- Показать настройку ------------------------------------------------------------------------
 export function показатьНастройку(корень, id) {
-  const поле = корень.querySelector('#' + id);
+  const поле = typeof id === 'string' ? корень.querySelector('#' + CSS.escape(id)) : id;
+  const поиск = корень.querySelector('#hud-set-search');
+  if (поиск?.value) { поиск.value = ''; искать(корень, ''); }
   if (!поле) return;
   корень.open = true;
   for (let д = поле.closest('details'); д; д = д.parentElement?.closest('details')) { д.open = true; д.classList.add('hud-set-reveal'); }
-  const место = местоПоля(поле);
+  let место = местоПоля(поле);
+  // Не переключаем эпоху, режим и прочие зависимости за игрока.
+  if (поле.closest('[hidden]')) {
+    const скрыто = поле.closest('[hidden]');
+    const зависимость = скрыто.matches('.hud-era-block') ? '#hud-era' :
+      скрыто.matches('.hud-era-magic,.hud-era-powers') ? '#hud-era-magic' :
+      скрыто.id.includes('phone-float') ? '#hud-phone-float' :
+      скрыто.id.includes('sidebar') ? '#hud-sidebar' :
+      скрыто.id.includes('music-lang') ? '#hud-music-lang' :
+      скрыто.id.includes('cast-extra') ? '#hud-cast-mode' : '';
+    const цель = зависимость && корень.querySelector(зависимость);
+    if (цель && !цель.closest('[hidden]')) return показатьНастройку(корень, цель);
+    while (место.closest('[hidden]')) место = место.closest('[hidden]').parentElement;
+    место = место.closest('details')?.querySelector('summary') || место;
+  }
   место.classList.add('hud-set-reveal', 'hud-set-flash');
   setTimeout(() => место.classList.remove('hud-set-flash'), 1600);
   место.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -693,6 +754,7 @@ function поставитьВид(корень, вид) {
 export function подключитьЛёгкость(корень, основа) {
   if (!корень || корень.dataset.easy) return;
   корень.dataset.easy = '1';
+  if (основа?.показатьНастройку) переходы.set(корень, основа);
   разметитьПояснения(корень);
   // Строки «что вы увидите», точки, плитки, «Что-то не так?», словарик (settings-friendly.js).
   // Уровень из «Что-то не так?» ставится как из быстрого старта и отменяется снимком.
