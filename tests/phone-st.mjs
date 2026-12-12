@@ -201,13 +201,33 @@ for (const имя of ['🔥 Тимур с танцев', '❤️ Мама', '�
   проверить('невидимый знак не ломает «' + имя + '»', г.isWellFormed() && г.replace(/\u200B/g, '') === имя && г.includes('\u200B') && !/^[^\u200B]*\u200B[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\u{1F1E6}-\u{1F1FF}]/u.test(г), JSON.stringify(г));
 }
 
-const { создатьФото } = await м('phone-image-gen.js');
+const { создатьФото, параметрыКадра, обликКадра } = await м('phone-image-gen.js');
+{
+  const данные = { user: { Ap: 'Кудри', C: 'Пальто' }, characters: [
+    { Имя: 'Вера Лис', Внешность: 'Веснушки', Одежда: 'Шарф' }, { Имя: 'Вера Орлова', C: 'Платье' }] };
+  проверить('облик игрока', обликКадра(данные, 'Игрок', 'Игрок').лицо === 'Кудри');
+  проверить('внешность и одежда конкретного NPC', обликКадра(данные, 'Вера Лис', 'Игрок').одежда === 'Шарф');
+  проверить('не подменять однофамильцев', !обликКадра(данные, 'Вера', 'Игрок').одежда);
+  const кадр = параметрыКадра({ описание: 'Портрет', автор: 'Лев', имя: 'Вера', одежда: 'Шарф', окружение: 'Улица' });
+  проверить('одежда без внешности сохраняет героя', !кадр.blog && кадр.imgDesc.includes('Вера: Clothing: Шарф'));
+}
+{
+  const кадр = { описание: 'Лес', автор: 'Глеб', сообщение: true };
+  проверить('NPC между собой · нет получателя-игрока', параметрыКадра(кадр).mms === false);
+  проверить('игрок получает личное фото', параметрыКадра({ ...кадр, адресатИгрок: true }).mms);
+  проверить('игрок отправляет фото', !параметрыКадра({ ...кадр, адресатИгрок: true, игрок: true }).mms);
+  const фон = параметрыКадра({ ...кадр, окружение: 'Сумерки', имя: 'Вера' });
+  проверить('пейзаж без лишнего имени', фон.blog && фон.framing && фон.imgDesc === 'Лес\nSurroundings: Сумерки');
+  const портрет = параметрыКадра({ ...кадр, имя: 'Вера', внешность: 'blue eyes', окружение: 'Сумерки' });
+  проверить('теги идут вместе с окружением', !портрет.blog && портрет.imgDesc === 'Лес\nSurroundings: Сумерки\nВера: blue eyes');
+}
 {
   const параметры = { автор: 'Вера', описание: 'Лес', игрок: true, сообщение: true };
   for (const [случай, api, причина] of [
     ['без форка', null, 'Phone-ST'],
     ['без подключения', { isImageGenAvailable: () => false }, 'Phone-ST'],
-    ['от провайдера пришёл текст', { generatePostImage: () => 'data:text/plain,error' }, 'изображение'],
+    ['старый Phone-ST не отправляет русский текст', { generatePostImage: () => { throw new Error('запрос ушёл'); } }, 'Обновите'],
+    ['от провайдера пришёл текст', { supportsHudEnglishPrompt: true, generatePostImage: () => 'data:text/plain,error' }, 'изображение'],
   ]) {
     const итог = await создатьФото(параметры, () => {}, new AbortController().signal, () => api).catch(e => e);
     проверить('генерация: ' + случай, итог instanceof Error && итог.message.includes(причина));
@@ -218,7 +238,8 @@ for (const сообщение of [false, true]) {
     const автор = игрок ? 'Вера' : 'Глеб';
     const описание = 'Кот у окна';
     let post, app;
-    const api = { generatePostImage(p, status, key, options) {
+    const api = { supportsHudEnglishPrompt: true, generatePostImage(p, status, key, options) {
+      if (!options.hudEnglishPrompt) throw new Error('пропущен перевод');
       post = p;
       app = options.phoneApp;
       return 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
@@ -232,7 +253,7 @@ for (const сообщение of [false, true]) {
 {
   const ctl = new AbortController();
   let запрос, отменён;
-  const api = { generatePostImage(p, status, key) { запрос = key; ctl.abort(); return ''; }, cancelImageGen(key) { отменён = key; } };
+  const api = { supportsHudEnglishPrompt: true, generatePostImage(p, status, key) { запрос = key; ctl.abort(); return ''; }, cancelImageGen(key) { отменён = key; } };
   const ошибка = await создатьФото({ автор: 'Вера', описание: 'Лес', игрок: true, сообщение: true }, () => {}, ctl.signal, () => api).catch(e => e);
   проверить('закрытие черновика отменяет его запрос', ошибка.name === 'AbortError' && запрос && запрос === отменён);
 }

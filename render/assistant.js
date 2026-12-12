@@ -20,35 +20,35 @@
 // (window.__tavernOSHudOwn): перехват запросов в index.js пропускает его как есть,
 // не путая с ответом модели, который в эту минуту может писаться в чат.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.70';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.70';
-import { settings } from '../settings.js?v=23.90.70';
-import { заменитьHudБлоки } from '../hud-block.js?v=23.90.70';
-import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.90.70';
-import { промптСейчас } from './assistant-prompt-edit.js?v=23.90.70';
-import { английский, т, тМодели } from '../i18n.js?v=23.90.70';
-import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.70';
-import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.90.70';
-import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.90.70';
-import { основы, совпало } from '../assistant-trace.js?v=23.90.70';
-import * as Ядро from '../assistant-core.js?v=23.90.70';
-import * as Запас from '../assistant-keep.js?v=23.90.70';
-import * as Настройки from '../assistant-settings.js?v=23.90.70';
-import * as Запрос from '../assistant-request.js?v=23.90.70';
-import * as Лор from '../assistant-lore.js?v=23.90.70';
-import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.90.70';
-import * as Память from '../assistant-memory.js?v=23.90.70';
-import * as Файлы from '../assistant-files.js?v=23.90.70';
-import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.90.70';
-import { участникиГруппы } from '../group-cards.js?v=23.90.70';
-import { проПропуски } from '../assistant-fill.js?v=23.90.70';
-import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.90.70';
-import { меню, сколькоHUD } from './assistant-menu.js?v=23.90.70';
-import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.90.70';
-import * as Режимы from '../assistant-modes.js?v=23.90.70';
-import { картаЛорбука, картаПамяти, отличиеЛора } from './assistant-cards.js?v=23.90.70';
-import * as Код from './assistant-code.js?v=23.90.70';
-import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.90.70';
+import { имяДляВкладки } from '../utils.js?v=23.90.71';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.71';
+import { settings } from '../settings.js?v=23.90.71';
+import { заменитьHudБлоки } from '../hud-block.js?v=23.90.71';
+import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.90.71';
+import { промптСейчас } from './assistant-prompt-edit.js?v=23.90.71';
+import { английский, т, тМодели } from '../i18n.js?v=23.90.71';
+import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.71';
+import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.90.71';
+import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.90.71';
+import { основы, совпало } from '../assistant-trace.js?v=23.90.71';
+import * as Ядро from '../assistant-core.js?v=23.90.71';
+import * as Запас from '../assistant-keep.js?v=23.90.71';
+import * as Настройки from '../assistant-settings.js?v=23.90.71';
+import * as Запрос from '../assistant-request.js?v=23.90.71';
+import * as Лор from '../assistant-lore.js?v=23.90.71';
+import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.90.71';
+import * as Память from '../assistant-memory.js?v=23.90.71';
+import * as Файлы from '../assistant-files.js?v=23.90.71';
+import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.90.71';
+import { участникиГруппы } from '../group-cards.js?v=23.90.71';
+import { проПропуски } from '../assistant-fill.js?v=23.90.71';
+import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.90.71';
+import { меню, сколькоHUD } from './assistant-menu.js?v=23.90.71';
+import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.90.71';
+import * as Режимы from '../assistant-modes.js?v=23.90.71';
+import { картаЛорбука, картаПамяти, отличиеЛора } from './assistant-cards.js?v=23.90.71';
+import * as Код from './assistant-code.js?v=23.90.71';
+import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.90.71';
 
 export { ПРОМПТ_АССИСТЕНТА };
 
@@ -1530,14 +1530,78 @@ function новыйЛист(сессия) {
       обновитьЖурнал(); обновитьВсе(); вернутьФокус();
     }
   }
-  // «Принять все» — у последней пачки правок HUD, пока ждут хотя бы две. Настройки — по одной.
+  // Одна кнопка на ответ. Старые предложения не должны приниматься вместе с новыми.
+  let пакет = false;
   function обновитьВсе() {
-    лист.querySelector('.hud-as-all')?.remove();
-    const ждут = р.карты().filter(п => !п.у.hidden && п.к.статус === 'ждёт' && п.к.тип !== 'настройка' && п.к.действие !== 'удалитьКнигу');
-    if (ждут.length < 2) return;
-    const ряд = эл('div', 'hud-as-all');
-    ряд.append(кнопка('hud-as-btn is-main', `Принять все: ${ждут.length}`, async (к) => { к.disabled = true; for (const п of ждут) await п.принять(); обновитьВсе(); }));
-    лист.append(ряд);
+    if (пакет) return;
+    лист.querySelectorAll('.hud-as-all').forEach(у => у.remove());
+    const группы = new Map();
+    for (const п of р.карты()) {
+      if (п.у.hidden || п.к.статус !== 'ждёт' || п.к.тип === 'настройка' || п.к.действие === 'удалитьКнигу') continue;
+      const ход = п.у.closest('.hud-as-turn') || лист;
+      if (!группы.has(ход)) группы.set(ход, []);
+      группы.get(ход).push(п);
+    }
+    for (const [ход, ждут] of группы) {
+      if (ждут.length < 2) continue;
+      const ряд = эл('div', 'hud-as-all');
+      ряд.append(кнопка('hud-as-btn is-main', `Принять все: ${ждут.length}`, async кн => {
+        if (пакет || правится || !жив()) return;
+        пакет = true;
+        кн.disabled = true;
+        кн.textContent = т('Сохраняю…');
+        const книги = new Map();
+        const остальные = [];
+        for (const п of ждут) {
+          if (п.к.тип !== 'лорбук' || !['добавить','правка','книга'].includes(п.к.действие)) {
+            остальные.push(п);
+            continue;
+          }
+          if (!книги.has(п.к.книга)) книги.set(п.к.книга, []);
+          книги.get(п.к.книга).push(п);
+        }
+        const мета = Ядро.мета();
+        const блокировка = ждут.filter(п => !п.у.inert);
+        блокировка.forEach(п => { п.у.inert = true; });
+        try {
+          правится = true;
+          for (const группа of книги.values()) {
+            if (!жив()) break;
+            let итоги;
+            try {
+              const куда = группа.some(п => п.подключать()) ? Лор.кудаПодключить() : '';
+              итоги = await Лор.применитьПачку(группа.map(п => п.к), { куда });
+            } catch (e) { итоги = группа.map(() => ({ ошибка: e.message || String(e) })); }
+            группа.forEach(({ у, к, нарисовать }, i) => {
+              const итог = итоги[i];
+              if (итог.ошибка) { строкаИтога(у, итог.ошибка, 'is-bad'); return; }
+              к.статус = 'принято';
+              к.журнал = итог.журнал;
+              к.новая = false;
+              у.querySelector('.hud-as-state.is-bad')?.remove();
+              нарисовать();
+            });
+            if (жив()) { хранить(); запомнить(); }
+            else if (мета?.[КЛЮЧ_АССИСТЕНТА]) отложено.set(мойЧат, мета[КЛЮЧ_АССИСТЕНТА]);
+          }
+          правится = false;
+          for (const п of остальные) {
+            if (!жив()) break;
+            await п.принять();
+          }
+        } finally {
+          правится = пакет = false;
+          блокировка.forEach(п => { п.у.inert = false; });
+          обновитьВсе();
+          if (жив()) {
+            обновитьЖурнал();
+            const сбой = ждут.find(п => п.к.статус === 'ждёт');
+            if (сбой) сбой.у.scrollIntoView({ block: 'center' });
+          }
+        }
+      }));
+      ход.append(ряд);
+    }
   }
 
   /* Настройка: сейчас → станет, «Показать, где это». */

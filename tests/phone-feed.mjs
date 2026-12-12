@@ -30,6 +30,15 @@ let всего = 0, провалов = 0;
 const проверить = (что, ок, подробно = '') => { всего++; if (!ок) { провалов++; console.log('✗', что, String(подробно).slice(0, 400)); } else console.log('✓', что); };
 
 const { settings } = await модуль('settings.js');
+const { buildInterceptsHTML } = await модуль('render/intercepts.js');
+for (const группа of [false, true]) {
+  const диалог = { target: 'Глеб', chatName: группа ? 'Друзья' : 'Вера',
+    messages: ['Вера -> ' + (группа ? 'Друзья' : 'Глеб') + ': [PHOTO: лес у озера] | 12:00 | Read'] };
+  if (группа) диалог.participants = ['Глеб', 'Вера', 'Олег'];
+  const html = buildInterceptsHTML([диалог], 'tp-test', true, '12.12.2026');
+  проверить('Перехват · фото без назначения игрока и без запуска генерации · ' + диалог.chatName,
+    html.includes('лес у озера') && !/data-shot-player-chat|data-phone-generate|data-uc="generate-sent-photo"/.test(html));
+}
 settings.language = 'ru';
 const F = await модуль('render/msg-feed.js');
 const CO = await модуль('render/carryover.js');

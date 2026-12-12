@@ -7,12 +7,12 @@
 // Здесь же — «⟲ Виды блоков»: заводские виды, без цветов и украшений.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings, настройка, темаВида, палитраВида, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.70';
-import { КЛЮЧИ_ВИДА, THEME_KEYS, КАДР_СВОИХ_КАРТИНОК, HUD_THEME_IDS, палитрыТемы } from './themes.js?v=23.90.70';
-import { ВИДЫ_БЛОКОВ, видБлока } from './render/views.js?v=23.90.70';
-import { ВКЛАДКИ } from './tabs-order.js?v=23.90.70';
-import { виджетыНастроек } from './render/phone-widget-list.js?v=23.90.70';
-import { ОБЛИЧЬЯ } from './era.js?v=23.90.70';
+import { settings, defaultSettings, настройка, темаВида, палитраВида, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.71';
+import { КЛЮЧИ_ВИДА, THEME_KEYS, КАДР_СВОИХ_КАРТИНОК, HUD_THEME_IDS, палитрыТемы } from './themes.js?v=23.90.71';
+import { ВИДЫ_БЛОКОВ, видБлока } from './render/views.js?v=23.90.71';
+import { ВКЛАДКИ } from './tabs-order.js?v=23.90.71';
+import { виджетыНастроек } from './render/phone-widget-list.js?v=23.90.71';
+import { ОБЛИЧЬЯ } from './era.js?v=23.90.71';
 
 const видПоКлючу = (к) => ВИДЫ_БЛОКОВ.find(б => б.ключ === к);
 

@@ -11,20 +11,20 @@
 //
 // Грузится при первом касании поля или кнопки (index.js, загрузитьПереписку).
 
-import { settings } from './settings.js?v=23.90.70';
-import { полеВкл } from './deep-fields.js?v=23.90.70';
-import { создатьФотоВФорме } from './phone-image-gen.js?v=23.90.70';
-import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.70';
-import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени } from './utils.js?v=23.90.70';
-import { G_ICONS } from './render/icons.js?v=23.90.70';
-import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.70';
-import { настоящееИмяКонтакта } from './names.js?v=23.90.70';
-import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.90.70';
-import { разобратьСообщение } from './render/msg-feed.js?v=23.90.70';
-import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.70';
-import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.70';
-import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.90.70';
-import { фотоПоИмени } from './avatars.js?v=23.90.70';
+import { settings } from './settings.js?v=23.90.71';
+import { полеВкл } from './deep-fields.js?v=23.90.71';
+import { создатьФотоВФорме, показатьДеталиКадра } from './phone-image-gen.js?v=23.90.71';
+import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.71';
+import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени } from './utils.js?v=23.90.71';
+import { G_ICONS } from './render/icons.js?v=23.90.71';
+import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.71';
+import { настоящееИмяКонтакта } from './names.js?v=23.90.71';
+import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.90.71';
+import { разобратьСообщение } from './render/msg-feed.js?v=23.90.71';
+import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.71';
+import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.71';
+import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.90.71';
+import { фотоПоИмени } from './avatars.js?v=23.90.71';
 import {
   этоИгрок, чатСИгроком, перехватИгрока, времяОтправки, строкаИгрока, найтиПереписку, дописатьВПереписку,
   удалитьСтрокуИгрока, промптОтвета, разобратьОтвет, применитьЗвонок, запомнитьПереписку,
@@ -32,10 +32,10 @@ import {
   имяФайлаСнимка, новыеСнимки, вписатьОписанияСнимков, именаИгрока,
   ответОтложен, отложитьОтвет, строкаОтложено, выключательОтложено,
   номерЗвонка, длительностьЗвонка, строкаЗвонка, промптЗвонка, разобратьЗвонок, разобратьЗвонокСТемой, запомнитьЗвонок, найтиЗвонок,
-} from './user-chat.js?v=23.90.70';
+} from './user-chat.js?v=23.90.71';
 
-import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.90.70';
-import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.90.70';
+import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.90.71';
+import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.90.71';
 
 // Всё нужное из index.js (геттеры — значения живые): showHudToast,
 // последнийHUD, hudНомера, разборНомера, записатьПереписку, идётОтвет,
@@ -1022,7 +1022,7 @@ function формаВида(узел, вид) {
       </div>
       <label>Что на снимке<textarea class="hud-uc-f" data-f="что" rows="2" placeholder="Селфи у окна"></textarea></label>
       <button type="button" class="hud-uc-pick-btn" data-phone-generate>Сгенерировать</button>
-      <small role="status" data-phone-gen-status></small>
+      <button type="button" data-uc="shot-options" aria-expanded="false">Детали кадра</button><small role="status" data-phone-gen-status></small>
       <div class="hud-uc-mode" data-mode="file" hidden>
         <label class="hud-uc-pick"><input type="file" class="hud-uc-file" accept="image/png,image/jpeg,image/webp,image/gif"><span class="hud-uc-pick-btn">${G_ICONS.image}<span>Выбрать картинку</span></span></label>
         <div class="hud-uc-preview" hidden><img alt=""></div>
@@ -1912,6 +1912,7 @@ export function нажатие(узел) {
   const что = узел.dataset.uc;
   const бар = узел.closest('.hud-phone-input-bar[data-uc-bar]');
   switch (что) {
+    case 'shot-options': return показатьДеталиКадра(узел, отКого(местоУзла(узел)), основа.разборНомера(номерУзла(узел)), игрок());
     case 'generate-sent-photo': return фотоИзПереписки(узел);
     case 'field': if (можноПисать(номерУзла(узел), узел)) { открытьПоле(бар); показатьЦитату(бар, местоУзла(бар)); } return;
     case 'send': {

@@ -4,6 +4,13 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.71 — 2026-12-12
+
+- Open Photo details in the gallery or a conversation. Include the location, time and weather, use appearance and clothing from the HUD, or ask a vision model to describe an avatar. Clothing is specific to each photo.
+- The updated Phone-ST prepares English prompts or tags for HUD photos. Enable prompt review to make changes before rendering. Empty prompts and Cyrillic text stop image generation. Text and vision requests may incur separate charges. Install the [Phone-ST update](integrations/phone-st/README.md) separately.
+- Photos in NPC conversations and group chats no longer assume the player is the recipient.
+- Accept all applies to one assistant response. Edits and additions to a lorebook share a single save. Conflicts with manual edits appear on the affected card. Each accepted change can be undone separately.
+
 ## 23.90.70 — 2026-12-12
 
 - Generate a photo from its description in an existing message on any HUD phone with Phone-ST Ness Fork. Shared conversations show the same image on both phones, including after regeneration.

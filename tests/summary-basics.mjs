@@ -110,7 +110,7 @@ const проверить = (что, ок, подробно = '') => { всего
 // --- Сама сводка из index.js (функция вырезается из текста файла) -------------
 {
   const SF = await import('file:///' + ROOT + 'summary-fields.js?v=' + v);
-  const код = fs.readFileSync(ROOT + 'index.js', 'utf8');
+  const код = fs.readFileSync(ROOT + 'index.js', 'utf8').replace(/\r\n/g, '\n');
   const начало = код.indexOf('  function собратьСводкуHUD(');
   const тело = код.slice(начало, код.indexOf('\n  }\n', начало) + 4);
   const ходы = {

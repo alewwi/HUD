@@ -5,24 +5,24 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.90.70';
-import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.70';
-import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.70';
-import { заметкаЗакреплённого } from './pinned-fields.js?v=23.90.70';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.70';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.70';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.70';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.70';
-import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.70';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.70';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.70';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.70';
-import { сводкаВыключена } from './summary-fields.js?v=23.90.70';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.70';
-import { getSafeUserName } from './utils.js?v=23.90.70';
-import { строкиПропусков } from './hud-check.js?v=23.90.70';
-import { безУбранного } from './cleared-fields.js?v=23.90.70';
-import { запомнитьHUD } from './request-memory.js?v=23.90.70';
+import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.90.71';
+import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.71';
+import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.71';
+import { заметкаЗакреплённого } from './pinned-fields.js?v=23.90.71';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.71';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.71';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.71';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.71';
+import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.71';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.71';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.71';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.71';
+import { сводкаВыключена } from './summary-fields.js?v=23.90.71';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.71';
+import { getSafeUserName } from './utils.js?v=23.90.71';
+import { строкиПропусков } from './hud-check.js?v=23.90.71';
+import { безУбранного } from './cleared-fields.js?v=23.90.71';
+import { запомнитьHUD } from './request-memory.js?v=23.90.71';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в

@@ -19,10 +19,10 @@
 // картинок (names.js: алиасыИмени). Чего нет ни в карточке, ни в лорбуках —
 // берётся из истории чата.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.70';
-import { settings } from '../settings.js?v=23.90.70';
-import { namesLikelySame, алиасыИмени } from '../names.js?v=23.90.70';
-import { имяБезПриставки } from '../utils.js?v=23.90.70';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.71';
+import { settings } from '../settings.js?v=23.90.71';
+import { namesLikelySame, алиасыИмени } from '../names.js?v=23.90.71';
+import { имяБезПриставки } from '../utils.js?v=23.90.71';
 
 const контекст = () => { try { return window.SillyTavern && window.SillyTavern.getContext && window.SillyTavern.getContext(); } catch (_) { return null; } };
 const чистоеИмя = (н) => имяБезПриставки(String(н || '')).trim();

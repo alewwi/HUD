@@ -10,10 +10,10 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.70';
-import { settings } from './settings.js?v=23.90.70';
-import { getSafeUserName } from './utils.js?v=23.90.70';
-import { namesLikelySame } from './names.js?v=23.90.70';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.71';
+import { settings } from './settings.js?v=23.90.71';
+import { getSafeUserName } from './utils.js?v=23.90.71';
+import { namesLikelySame } from './names.js?v=23.90.71';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.

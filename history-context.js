@@ -2,7 +2,7 @@
 // Контекст HUD для модели истории. Полный блок остаётся сценарию HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { hudБлоки, заменитьHudБлоки } from './hud-block.js?v=23.90.70';
+import { hudБлоки, заменитьHudБлоки } from './hud-block.js?v=23.90.71';
 
 export const ПОЛЯ_КОНТЕКСТА_ПО_УМОЛЧАНИЮ = ['sc.Dt', 'sc.T', 'sc.Wt', 'sc.At', 'sc.Md', 'cs.L', 'cs.B', 'cs.H', 'cs.G', 'cs.Rl', 'us.L', 'us.B', 'us.G'];
 
