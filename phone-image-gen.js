@@ -1,6 +1,6 @@
 // TavernOS HUD © 2026 alewwi — GNU AGPL-3.0, see LICENSE and NOTICE.md.
-import { генераторPhoneST } from './phone-st-link.js?v=23.90.68-species.1';
-import { т } from './i18n.js?v=23.90.68-species.1';
+import { генераторPhoneST } from './phone-st-link.js?v=23.90.69-species.1';
+import { т } from './i18n.js?v=23.90.69-species.1';
 
 export async function создатьФото({ описание, автор, игрок, сообщение }, статус, signal, загрузить = генераторPhoneST) {
   if (!описание.trim()) throw new Error(т('Опишите, что должно быть на снимке'));

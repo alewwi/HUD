@@ -731,6 +731,10 @@ export const defaultSettings = {
   // Сколько последних сообщений уходит модели, когда она пишет запись
   // лорбука по кнопке «Написать моделью». 0 — вообще без контекста сцены.
   loreContextMessages: 10,
+  loreFirst: true,
+  loreHidden: false,
+  loreChar: false,
+  loreUser: false,
   regenProfileId: '',
   // HUD пишет не основная модель в ответе, а отдельный запрос сразу после
   // него — через regenProfileId (если выбран). Историю ведёт одна модель
