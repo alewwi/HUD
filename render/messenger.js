@@ -6,20 +6,20 @@
 // Вынесено из phone.js: тот разросся до девятисот строк и держал в себе
 // разом мессенджер, кошелёк, календарь и сборку самого аппарата.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText, адресДляCss } from '../utils.js?v=23.90.69-species.1';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.69-species.1';
-import { G_ICONS } from './icons.js?v=23.90.69-species.1';
-import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.69-species.1';
-import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.90.69-species.1';
-import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.69-species.1';
-import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.69-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.69-species.1';
-import { settings } from '../settings.js?v=23.90.69-species.1';
-import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.69-species.1';
-import { фотоПоИмени } from '../avatars.js?v=23.90.69-species.1';
-import { чатСИгроком, ключЧерновика, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата, ответОтложенНомера, ждётСПрошлых, строкаОтложено } from '../user-chat.js?v=23.90.69-species.1';
-import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.69-species.1';
-import { игрокДержит, рукаВкл } from '../phone-hand.js?v=23.90.69-species.1';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText, адресДляCss } from '../utils.js?v=23.90.70-species.1';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.70-species.1';
+import { G_ICONS } from './icons.js?v=23.90.70-species.1';
+import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.70-species.1';
+import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.90.70-species.1';
+import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.70-species.1';
+import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.70-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.70-species.1';
+import { settings } from '../settings.js?v=23.90.70-species.1';
+import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.70-species.1';
+import { фотоПоИмени } from '../avatars.js?v=23.90.70-species.1';
+import { чатСИгроком, ключЧерновика, адресФотоЗеркала, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата, ответОтложенНомера, ждётСПрошлых, строкаОтложено } from '../user-chat.js?v=23.90.70-species.1';
+import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.70-species.1';
+import { игрокДержит, рукаВкл } from '../phone-hand.js?v=23.90.70-species.1';
 
 /**
  * Строка ввода чата с игроком (user-chat-ui.js): лицо игрока, «+», поле
@@ -252,7 +252,8 @@ export function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, ко�
     </button>`;
 
     // Лента нужна раньше шапки: «в сети» считается из неё.
-    const лента = собратьЛенту(chatObj.messages, { owner: activeOwner, сцена: sceneDate, черновикВПоле: true, блокВПоле: true, цветаИмён: isGroupChat, имяНаЭкране: (кто) => (контактСНастоящимИменем(контакты, кто) || { сохранён: кто }).сохранён, личность: (кто) => контактСНастоящимИменем(контакты, кто) });
+    const лента = собратьЛенту(chatObj.messages, { переписка: [activeOwner, rawChatName],
+      зеркало: адресФотоЗеркала(chatObj.messages), owner: activeOwner, сцена: sceneDate, черновикВПоле: true, блокВПоле: true, цветаИмён: isGroupChat, имяНаЭкране: (кто) => (контактСНастоящимИменем(контакты, кто) || { сохранён: кто }).сохранён, личность: (кто) => контактСНастоящимИменем(контакты, кто) });
     const строкаВСети = !isGroupChat && лента.вСети && !лента.блокировка ? `<span class="hud-phone-online">в сети: ${escapeHtml(лента.вСети)}</span>` : '';
     const ключФона = ключФонаЧата(displayChatName);
 

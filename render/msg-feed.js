@@ -12,11 +12,11 @@
 // оказываются рядом вчерашнее «22:30» и сегодняшнее «08:30», и без подписи
 // «Вчера» это читается как один разговор подряд.
 
-import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.90.69-species.1';
-import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.90.69-species.1';
-import { avaFace } from './phone-common.js?v=23.90.69-species.1';
-import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.90.69-species.1';
-import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.90.69-species.1';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.90.70-species.1';
+import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.90.70-species.1';
+import { avaFace } from './phone-common.js?v=23.90.70-species.1';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.90.70-species.1';
+import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.90.70-species.1';
 
 // Один человек в переписке под разными подписями: «Грей» и «Профессор Грей»,
 // «Butler» и «Private Butler», «Damian» и «THE LANTERNS Damian Hartley».
@@ -357,7 +357,7 @@ const ЦВЕТА_ИМЁН = ['#5fb8ff', '#8fd18a', '#c59bff', '#ffb36b', '#55d6c
  * цветаИмён — у каждого участника группы свой цвет имени.
  * Возвращает { html, draft, блокировка, вСети }.
  */
-export function собратьЛенту(messages, { owner = '', сцена = '', лицо = null, черновикВПоле = false, блокВПоле = false, имяНаЭкране = null, личность = null, цветаИмён = false } = {}) {
+export function собратьЛенту(messages, { переписка = null, зеркало = null, owner = '', сцена = '', лицо = null, черновикВПоле = false, блокВПоле = false, имяНаЭкране = null, личность = null, цветаИмён = false } = {}) {
   const строки = Array.isArray(messages) ? messages : [];
   const дни = дниСообщений(строки, сцена);
   const кружокПоИмени = лицо || ((имя, фото = имя) => avaFace(фото, 'hud-msg-avatar', 'rgba(255,255,255,0.1)', '', имя));
@@ -370,6 +370,7 @@ export function собратьЛенту(messages, { owner = '', сцена = ''
   };
   const кружок = (подпись, кто) => { const л = ярлык(кто); return л && !лицо ? кружокПоИмени(подпись, л.настоящее) : кружокПоИмени(подпись); };
   const имяОтправителя = (подпись, кто) => { const л = ярлык(кто); return л ? `<span class="hud-nick-name" title="${escapeHtml(л.настоящее)}">${escapeHtml(подпись)}</span>` : escapeHtml(подпись); };
+  const повторыФото = new Map();
   let html = '', draft = '', прошлыйДень = '', блокировка = null, вСети = '';
   // Чат продолжился после блокировки — значит, она уже не действует.
   let последняяНастоящая = -1;
@@ -429,7 +430,24 @@ export function собратьЛенту(messages, { owner = '', сцена = ''
     const звонок = buildCallRow(текст, { sender: подпись, time: время, outgoing: исходящее });
     if (звонок) { html += звонок.replace(/^(\s*<\w+)/, начало => `${начало} ${адресПравки}`); return; }
 
-    const внутри = buildBubbleInner(текст, { владелец: owner });
+    // Сохраняем только имя файла в метаданных чата. Перехваты, черновики
+    // и фотографии с настоящим вложением оставляем как есть.
+    let действиеФото = '';
+    const снимок = переписка == null || черновик ? null : () => {
+      const автор = исходящее ? owner : ярлык(кто)?.настоящее || кто;
+      const адрес = зеркало ? зеркало(raw) : JSON.stringify([переписка, автор, время, текст]);
+      const номер = повторыФото.get(адрес) || 0;
+      повторыФото.set(адрес, номер + 1);
+      const ключ = msgKey(адрес) + '-' + msgKey([...адрес].reverse().join('')) + '-' + номер;
+      const ctx = globalThis.SillyTavern?.getContext?.();
+      const файл = (ctx?.chatMetadata ?? ctx?.chat_metadata)?.tavernosMessagePhotos?.[ключ];
+      const есть = typeof файл === 'string' && /^hud-photo-[\w-]+\.jpg$/i.test(файл);
+      действиеФото = `<div class="hud-message-photo-action" data-shot-key="${ключ}" data-shot-author="${escapeHtml(автор)}">
+        <button type="button" data-uc="generate-sent-photo" data-phone-generate>${есть ? 'Сгенерировать заново' : 'Сгенерировать'}</button>
+        <small role="status" data-phone-gen-status></small></div>`;
+      return есть ? файл : '';
+    };
+    const внутри = buildBubbleInner(текст, { владелец: owner, снимок });
     const мета = (время || отметка(статус, исходящее, непроч.has(i)))
       ? `<div class="hud-msg-meta" style="display: flex; justify-content: flex-end; align-items: center; gap: 4px; font-size: 0.75em; opacity: 0.6; margin-top: 4px;"><span class="hud-msg-time">${escapeHtml(время)}</span>${отметка(статус, исходящее, непроч.has(i))}</div>`
       : '';
@@ -442,6 +460,7 @@ export function собратьЛенту(messages, { owner = '', сцена = ''
           ${внутри}
           ${мета}
         </div>
+        ${действиеФото}
       </div>
     </div>`;
   });
