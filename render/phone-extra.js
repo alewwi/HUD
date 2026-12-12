@@ -8,20 +8,20 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.66-species.2';
-import { владелецИгрок } from '../phone-owner.js?v=23.90.66-species.2';
-import { английский } from '../i18n.js?v=23.90.66-species.2';
-import { градусы, ДЛИТ } from '../units.js?v=23.90.66-species.2';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.66-species.2';
-import { G_ICONS } from './icons.js?v=23.90.66-species.2';
-import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.66-species.2';
-import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.90.66-species.2';
-import { parseMsgParties } from './phone-common.js?v=23.90.66-species.2';
-import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху } from './msg-feed.js?v=23.90.66-species.2';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.66-species.2';
-import { namesLikelySame } from '../names.js?v=23.90.66-species.2';
-import { зоныКарты } from './intimacy.js?v=23.90.66-species.2';
-import { сводкаБолезней } from './character.js?v=23.90.66-species.2';
+import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.68-species.1';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.68-species.1';
+import { английский } from '../i18n.js?v=23.90.68-species.1';
+import { градусы, ДЛИТ } from '../units.js?v=23.90.68-species.1';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.68-species.1';
+import { G_ICONS } from './icons.js?v=23.90.68-species.1';
+import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.68-species.1';
+import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.90.68-species.1';
+import { parseMsgParties } from './phone-common.js?v=23.90.68-species.1';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху } from './msg-feed.js?v=23.90.68-species.1';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.68-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.68-species.1';
+import { зоныКарты } from './intimacy.js?v=23.90.68-species.1';
+import { сводкаБолезней } from './character.js?v=23.90.68-species.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -629,7 +629,8 @@ export function buildGalleryApp(gallery, сцена = '') {
         <b>${defeatWI(escapeHtml(название))}</b>
         ${текст(p.desc) ? `<p>${defeatWI(escapeHtml(текст(p.desc)))}</p>` : ''}
         ${текст(p.meta) ? `<em>${И.info}<span>${defeatWI(escapeHtml(текст(p.meta)))}</span></em>` : ''}
-        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn" data-pgl-photo>${G_ICONS.image}<span>Своё фото</span></button><button type="button" class="hud-pgl-btn is-clear" data-pgl-clear>Убрать фото</button></div>
+        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn" data-pgl-photo>${G_ICONS.image}<span>Своё фото</span></button><button type="button" class="hud-pgl-btn" data-phone-generate="${escapeHtml([текст(p.title), текст(p.desc)].filter(Boolean).join('. '))}">Сгенерировать</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-clear>Убрать фото</button></div>
+        <small role="status" data-phone-gen-status></small>
       </div>
     </details>`;
   }).join('');

@@ -8087,6 +8087,9 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
   color: #fff; background: #d0313a; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25);
 }
 .hud-os-attn { gap: 3px; height: 18px; padding: 0 6px; margin: 0; flex: none; pointer-events: auto; cursor: pointer; border: 0; }
+@media (pointer: coarse) {
+  .hud-os-attn { min-width: 32px; min-height: 28px; touch-action: manipulation; }
+}
 .hud-os-attn svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .hud-side-jump > .hud-tab-attn { flex: none; overflow: visible; color: #fff; font-weight: 700; }
 /* Пульсирует только под курсором (вкладка, шапка) или по касанию (fx-tap, events.js);

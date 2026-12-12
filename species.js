@@ -23,8 +23,8 @@
 // settings.speciesProfiles = [профиль], формат — нормализовать() ниже. Тот же
 // формат — в файле для обмена (species-ui.js) и в ответе модели «из лора».
 
-import { режимВидов } from './species-chat.js?v=23.90.66-species.2';
-import { settings } from './settings.js?v=23.90.66-species.2';
+import { режимВидов } from './species-chat.js?v=23.90.68-species.1';
+import { settings } from './settings.js?v=23.90.68-species.1';
 
 export const ДЕНЬ = 864e5;
 export const МС_ЕДИНИЦЫ = { days: ДЕНЬ, weeks: 7 * ДЕНЬ, months: 30.44 * ДЕНЬ, years: 365.25 * ДЕНЬ };

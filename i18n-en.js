@@ -6,6 +6,12 @@
 // Шаблоны — для строк с числами и вставками («3 трека», «с хода 5»).
 
 export const СЛОВАРЬ_EN = {
+  "Опишите, что должно быть на снимке": "Describe what you want in the photo",
+  "Для генерации фото включите Phone-ST Ness Fork": "Enable Phone-ST Ness Fork to generate photos",
+  "Настройте генерацию изображений в Phone-ST": "Set up image generation in Phone-ST",
+  "Генератор не вернул изображение": "The generator did not return an image",
+  "Не удалось загрузить снимок": "Could not load the photo",
+  "Генерирую фото": "Generating photo",
   "Аватарка изменится во всех чатах HUD": "The avatar will change across all HUD chats",
   "Биология видов в этом чате": "Species biology in this chat",
   "Отключите профили видов только для этого чата. Настройки видов сохранятся и продолжат работать в других чатах": "Disable species profiles for this chat only. Your profiles will remain available in other chats",

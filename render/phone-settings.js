@@ -11,16 +11,18 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.66-species.2';
-import { полеВкл } from '../deep-fields.js?v=23.90.66-species.2';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.66-species.2';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.66-species.2';
-import { т, английский } from '../i18n.js?v=23.90.66-species.2';
-import { G_ICONS } from './icons.js?v=23.90.66-species.2';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.66-species.2';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.66-species.2';
-import { makeFontOptions } from '../fonts.js?v=23.90.66-species.2';
-import { яркость } from '../contrast.js?v=23.90.66-species.2';
+import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.68-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.68-species.1';
+import { создатьФотоВФорме } from '../phone-image-gen.js?v=23.90.68-species.1';
+import { этоИгрок } from '../user-chat.js?v=23.90.68-species.1';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.68-species.1';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.68-species.1';
+import { т, английский } from '../i18n.js?v=23.90.68-species.1';
+import { G_ICONS } from './icons.js?v=23.90.68-species.1';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.68-species.1';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.68-species.1';
+import { makeFontOptions } from '../fonts.js?v=23.90.68-species.1';
+import { яркость } from '../contrast.js?v=23.90.68-species.1';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -1156,10 +1158,11 @@ export function фотоВиджета(ключ, { убрать = false, гот�
 }
 /** Своё фото для снимка «Галереи»: выбрать файл, сжать, положить к обоям владельца (gl). */
 const ФОТО_ГАЛЕРЕИ = 30;
-function фотоГалереи(ключ, к, убрать = false) {
+function фотоГалереи(ключ, к, убрать = false, генерация = null) {
   const ctx = контекст(), мета = метаЧата(ctx);
   if (!мета || !КЛЮЧ.test(String(ключ)) || !КЛЮЧ.test(String(к))) return;
   const записать = (img) => {
+    if (метаЧата() !== мета) return;
     if (!мета[ПОЛЕ_ОБОЕВ] || typeof мета[ПОЛЕ_ОБОЕВ] !== 'object') мета[ПОЛЕ_ОБОЕВ] = {};
     const все = мета[ПОЛЕ_ОБОЕВ];
     if (!все[ключ] || typeof все[ключ] !== 'object') все[ключ] = {};
@@ -1175,6 +1178,13 @@ function фотоГалереи(ключ, к, убрать = false) {
     сохранитьМету(ctx);
   };
   if (убрать) return записать('');
+  if (генерация) {
+    const { пункт, автор, описание } = генерация;
+    return создатьФотоВФорме(пункт, { автор, описание, игрок: этоИгрок(автор, ctx.name1), сообщение: false }, async файл => {
+      const img = await сжатьСнимок(файл, 480);
+      if (пункт.isConnected && снимокИли(img)) записать(img);
+    });
+  }
   const поле = document.createElement('input');
   поле.type = 'file'; поле.accept = 'image/*';
   поле.onchange = () => {
@@ -1186,12 +1196,16 @@ function фотоГалереи(ключ, к, убрать = false) {
   поле.click();
 }
 function кликПоГалерее(e) {
-  const кнопка = e.target.closest('.hud-pgl-item [data-pgl-photo], .hud-pgl-item [data-pgl-clear]');
+  const кнопка = e.target.closest('.hud-pgl-item [data-pgl-photo], .hud-pgl-item [data-pgl-clear], .hud-pgl-item [data-phone-generate]');
   if (!кнопка) return false;
   e.preventDefault();
   const пункт = кнопка.closest('.hud-pgl-item'), корпус = кнопка.closest('.hud-phone-emulator[data-wall-k]');
   if (!пункт || !корпус) return true;
-  фотоГалереи(корпус.dataset.wallK, пункт.dataset.pglK, кнопка.hasAttribute('data-pgl-clear'));
+  if (пункт.querySelector('[data-phone-generate]')?.disabled) return true;
+  const генерация = кнопка.hasAttribute('data-phone-generate') ? {
+    пункт, автор: корпус.dataset.phoneOwner || '', описание: кнопка.dataset.phoneGenerate,
+  } : null;
+  void фотоГалереи(корпус.dataset.wallK, пункт.dataset.pglK, кнопка.hasAttribute('data-pgl-clear'), генерация);
   return true;
 }
 const обоиВладельца = (ключ) => { const з = (((метаЧата() || {})[ПОЛЕ_ОБОЕВ] || {})[ключ]); return з && typeof з === 'object' ? з : {}; };
@@ -1321,7 +1335,7 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.66-species.2');
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.68-species.1');
     if (добавитьПодсказку('wallpaper', английский() ? `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${имяФона(что)}` : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после)) document.dispatchEvent(new CustomEvent('hud:hints'));
   } catch (e) { console.warn('[TavernOS HUD] обои: заметка модели', e); }
 }
