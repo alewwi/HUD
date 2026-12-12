@@ -58,10 +58,31 @@ check('quiet generations get no prefix', префикс().value === '');
 await send({ prompt: history }, 'impersonate');
 check('impersonate gets no prefix', префикс().value === '');
 settings.autoInject = false;
-const выкл = await send({ prompt: history });
-check('injection off: no prefix, full HUD history intact', префикс().value === '' && выкл.prompt === history);
+const проза = history.replace(hud, '');
+const поляИстории = settings.hudStoryContextFields;
+for (const отдельно of [false, true]) {
+  settings.hudSeparate = отдельно;
+  const выкл = await send({ prompt: history.replace(hud, hud + '[HUD_SUMMARY]private[/HUD_SUMMARY]') });
+  check('story keeps prose without HUD markup or prefix (separate=' + отдельно + ')',
+    префикс().value === '' && выкл.prompt === проза);
+  const блок = '[HUD]{"cs":[{"N":"Вера","L":"Маяк","Ap":"Янтарные глаза"}]}[/HUD]';
+  чат.push({ mes: блок }, { is_user: true, mes: 'Дальше' });
+  settings.hudStoryContextFields = ['cs.L'];
+  const сКонтекстом = await send({ prompt: history.replace(hud, блок) });
+  check('story receives only selected location, saved card stays complete (separate=' + отдельно + ')',
+    сКонтекстом.prompt.includes('Маяк') && !сКонтекстом.prompt.includes('Янтарные глаза') &&
+    !сКонтекстом.prompt.includes('[HUD]') && чат[0].mes === блок);
+  чат.length = 0;
+}
+settings.hudStoryContextFields = поляИстории;
+settings.hudSeparate = false;
 settings.autoInject = true;
 ctx.mainApi = 'openai';
+const сохранённое = { mes: 'Она открыла дверь.\n' + hud };
+const копия = { ...сохранённое };
+await window.tavernOSGenerateInterceptor([копия], 8192, () => {}, 'normal');
+check('snapshot extracted before the context budget, original chat preserved',
+  копия.mes === 'Она открыла дверь.' && сохранённое.mes.endsWith(hud));
 const messages = [{ role: 'user', content: 'Hello' }];
 const chatOut = await send({ messages }, 'normal', '/api/backends/chat-completions/generate');
 check('chat completion: no prefix, normal end injection', префикс().value === '' && chatOut.messages[0].content === 'Hello' && chatOut.messages.at(-1).content.includes('<hud_instructions>'));

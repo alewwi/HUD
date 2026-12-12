@@ -6,6 +6,12 @@
 // Шаблоны — для строк с числами и вставками («3 трека», «с хода 5»).
 
 export const СЛОВАРЬ_EN = {
+  "Опишите, что должно быть на снимке": "Describe what you want in the photo",
+  "Для генерации фото включите Phone-ST Ness Fork": "Enable Phone-ST Ness Fork to generate photos",
+  "Настройте генерацию изображений в Phone-ST": "Set up image generation in Phone-ST",
+  "Генератор не вернул изображение": "The generator did not return an image",
+  "Не удалось загрузить снимок": "Could not load the photo",
+  "Генерирую фото": "Generating photo",
   "Аватарка изменится во всех чатах HUD": "The avatar will change across all HUD chats",
   "Отключить профили только здесь": "Disable profiles here only",
   "Аватарки персонажей. Включите карандаш в шапке HUD и нажмите на портрет персонажа. Здесь можно добавить картинку и указать имена вручную": "Character avatars. Click the pencil in the HUD header, then the character portrait. Here you can add a picture and enter names manually",
