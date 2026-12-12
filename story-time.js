@@ -24,12 +24,12 @@
 //
 // Ручные отметки — в метаданных чата: hud_flashback = { [номер]: 'past' | 'present' }.
 
-import { parseSceneDate } from './history-analyzer.js?v=23.90.72';
-import { разборХода } from './render/carryover.js?v=23.90.72';
-import { extractHudBlock } from './hud-block.js?v=23.90.72';
-import { развернутьHUD } from './offload.js?v=23.90.72';
-import { наСдвиг, наСдвигСвайпов } from './chat-shift.js?v=23.90.72';
-import { правкиПрефикса, текстЗаписи } from './player-edits.js?v=23.90.72';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.73';
+import { разборХода } from './render/carryover.js?v=23.90.73';
+import { extractHudBlock } from './hud-block.js?v=23.90.73';
+import { развернутьHUD } from './offload.js?v=23.90.73';
+import { наСдвиг, наСдвигСвайпов } from './chat-shift.js?v=23.90.73';
+import { правкиПрефикса, текстЗаписи } from './player-edits.js?v=23.90.73';
 
 const ПОЛЕ = 'hud_flashback';
 const ЧАС = 3600e3;

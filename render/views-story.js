@@ -17,12 +17,12 @@
 // Конечный вид рисуется сразу: анимации HUD держит на паузе, пока на вид не
 // навели мышь или не нажали (css/views.css), — петли и на паузе законченны.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.72';
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.72';
-import { лицоЧеловека as лицо } from './views.js?v=23.90.72';
-import { normalizeDiaryMood } from './diary.js?v=23.90.72';
-import { relationVisualMeta, classifyRelationVisual, parseRelationList } from './relations-graph.js?v=23.90.72';
-import { namesLikelySame } from '../names.js?v=23.90.72';
+import { имяДляВкладки } from '../utils.js?v=23.90.73';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.73';
+import { лицоЧеловека as лицо } from './views.js?v=23.90.73';
+import { normalizeDiaryMood } from './diary.js?v=23.90.73';
+import { relationVisualMeta, classifyRelationVisual, parseRelationList } from './relations-graph.js?v=23.90.73';
+import { namesLikelySame } from '../names.js?v=23.90.73';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const ф = (n) => Number(n).toFixed(1);
