@@ -4,6 +4,12 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.68 — 2026-12-12
+
+- Generate gallery photos and message attachments on player and character phones with Phone-ST Ness Fork. Preview the attachment before sending.
+- The bell cycles through pending decisions, including trust stages. Tapping a character name switches tabs.
+- Fixed HUD history processing before context budgeting. Select the HUD fields sent to the separate story model.
+
 ## 23.90.67 — 2026-12-11
 
 - In edit mode, click a portrait or an empty avatar. Choose a file, paste an image or load an image URL, then adjust the crop and zoom before saving. The Assistant can find the avatar setting.

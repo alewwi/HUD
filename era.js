@@ -38,7 +38,7 @@
 // мир современный, но люди пишут друг другу письма (письма вместо телефона или
 // вместе с ним).
 
-import { settings } from './settings.js?v=23.90.67';
+import { settings } from './settings.js?v=23.90.68';
 
 export const ЭПОХИ = ['modern', 'fantasy-modern', 'medieval', 'fantasy-medieval'];
 // mixed — и то и другое: люди учатся заклинаниям (школы, руны, порталы),

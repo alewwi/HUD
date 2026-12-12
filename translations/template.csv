@@ -1,5 +1,11 @@
 ﻿english,translation,context,kind,notes
 @language,,"Name of your language as shown in the language menu, e.g. 中文 or Español",name,
+Describe what you want in the photo,,"Опишите, что должно быть на снимке",text,
+Enable Phone-ST Ness Fork to generate photos,,Для генерации фото включите Phone-ST Ness Fork,text,
+Set up image generation in Phone-ST,,Настройте генерацию изображений в Phone-ST,text,
+The generator did not return an image,,Генератор не вернул изображение,text,
+Could not load the photo,,Не удалось загрузить снимок,text,
+Generating photo,,Генерирую фото,text,
 The avatar will change across all HUD chats,,Аватарка изменится во всех чатах HUD,text,
 Disable profiles here only,,Отключить профили только здесь,text,
 "Character avatars. Click the pencil in the HUD header, then the character portrait. Here you can add a picture and enter names manually",,Аватарки персонажей. Включите карандаш в шапке HUD и нажмите на портрет персонажа. Здесь можно добавить картинку и указать имена вручную,text,

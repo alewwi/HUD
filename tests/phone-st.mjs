@@ -201,6 +201,41 @@ for (const имя of ['🔥 Тимур с танцев', '❤️ Мама', '�
   проверить('невидимый знак не ломает «' + имя + '»', г.isWellFormed() && г.replace(/\u200B/g, '') === имя && г.includes('\u200B') && !/^[^\u200B]*\u200B[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\u{1F1E6}-\u{1F1FF}]/u.test(г), JSON.stringify(г));
 }
 
+const { создатьФото } = await м('phone-image-gen.js');
+{
+  const параметры = { автор: 'Вера', описание: 'Лес', игрок: true, сообщение: true };
+  for (const [случай, api, причина] of [
+    ['без форка', null, 'Phone-ST'],
+    ['без подключения', { isImageGenAvailable: () => false }, 'Phone-ST'],
+    ['от провайдера пришёл текст', { generatePostImage: () => 'data:text/plain,error' }, 'изображение'],
+  ]) {
+    const итог = await создатьФото(параметры, () => {}, new AbortController().signal, () => api).catch(e => e);
+    проверить('генерация: ' + случай, итог instanceof Error && итог.message.includes(причина));
+  }
+}
+for (const сообщение of [false, true]) {
+  for (const игрок of [false, true]) {
+    const автор = игрок ? 'Вера' : 'Глеб';
+    const описание = 'Кот у окна';
+    let post, app;
+    const api = { generatePostImage(p, status, key, options) {
+      post = p;
+      app = options.phoneApp;
+      return 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+    } };
+    const файл = await создатьФото({ автор, описание, сообщение, игрок }, () => {}, new AbortController().signal, () => api);
+    проверить(`генерация · ${сообщение ? 'сообщение' : 'галерея'} · ${автор}`,
+      файл.type === 'image/gif' && файл.size > 0 && post.imgDesc === описание && post.author === автор &&
+      post.ak === (игрок ? 'user' : 'contact:глеб') && app === (сообщение ? 'list' : 'gallery'));
+  }
+}
+{
+  const ctl = new AbortController();
+  let запрос, отменён;
+  const api = { generatePostImage(p, status, key) { запрос = key; ctl.abort(); return ''; }, cancelImageGen(key) { отменён = key; } };
+  const ошибка = await создатьФото({ автор: 'Вера', описание: 'Лес', игрок: true, сообщение: true }, () => {}, ctl.signal, () => api).catch(e => e);
+  проверить('закрытие черновика отменяет его запрос', ошибка.name === 'AbortError' && запрос && запрос === отменён);
+}
 L.задатьМодульPhoneST(null);
 settings.phoneOwner = 'char';
 console.log(`\nпроверок: ${проб}, провалов: ${провалов}`);

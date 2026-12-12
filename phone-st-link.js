@@ -15,11 +15,12 @@
 // связи нет, HUD ведёт телефон и кошелёк сам, как без него.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.67';
-import { собратьСообщение } from './block-edit.js?v=23.90.67';
-import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.90.67';
+import { settings } from './settings.js?v=23.90.68';
+import { собратьСообщение } from './block-edit.js?v=23.90.68';
+import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.90.68';
 
 let модуль = null;     // state.js Phone-ST
+let папкаPhoneST = '';
 let поиск = null;      // промис поиска (один на сессию)
 
 const контекст = () => { try { return globalThis.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
@@ -47,7 +48,11 @@ export function найтиPhoneST() {
         if (!похоже) continue;
         try {
           const мод = await import(`/scripts/extensions/${имя}/state.js`);
-          if (мод && мод.EXT_NAME === 'glassphone' && typeof мод.getThreadList === 'function') { модуль = мод; return мод; }
+          if (мод && мод.EXT_NAME === 'glassphone' && typeof мод.getThreadList === 'function') {
+            папкаPhoneST = имя;
+            модуль = мод;
+            return мод;
+          }
         } catch (_) { /* не тот или не загрузился */ }
       }
     } catch (_) { /* старая Таверна без extensions.js — связи нет */ }
@@ -57,7 +62,16 @@ export function найтиPhoneST() {
 }
 
 /** Для тестов (tests/phone-st.mjs): подставить модуль Phone-ST или убрать (null). */
-export function задатьМодульPhoneST(мод) { модуль = мод || null; поиск = Promise.resolve(модуль); }
+export function задатьМодульPhoneST(мод) { модуль = мод || null; папкаPhoneST = ''; поиск = Promise.resolve(модуль); }
+
+export async function генераторPhoneST() {
+  await найтиPhoneST();
+  if (!папкаPhoneST) return null;
+  try {
+    const api = await import(`/scripts/extensions/${папкаPhoneST}/social.js`);
+    return typeof api.generatePostImage === 'function' ? api : null;
+  } catch { return null; }
+}
 
 /**
  * Все переписки {{user}} в Phone-ST, как их видит он сам, — чтобы модель не
