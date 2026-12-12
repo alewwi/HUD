@@ -65,6 +65,14 @@
 .hud-msg-media { cursor: pointer; }
 .hud-msg-media:focus-visible { outline: 2px solid var(--hud-accent, #8c5ad2); outline-offset: 2px; border-radius: 10px; }
 @media (hover: hover) and (pointer: fine) { .hud-msg-media:hover .hud-msg-photo-frame { filter: brightness(1.12); } }
+.hud-message-photo-action { margin: 5px 0; max-width: 100%; overflow-wrap: anywhere; }
+.hud-message-photo-action button {
+  display: block; max-width: 100%; min-height: 34px; padding: 5px 12px;
+  border-radius: 16px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  background: color-mix(in srgb, var(--hud-accent) 16%, transparent);
+  font: inherit; font-size: .9em; color: inherit; white-space: normal; cursor: pointer;
+}
+.hud-message-photo-action button:disabled { opacity: .6; cursor: progress; }
 .hud-msg-photo-frame { position: relative; transition: filter .15s ease; }
 /* Настоящий снимок (отправлен из галереи игрока, user-chat-ui.js): картинка
    вместо плитки. Не загрузилась — events.js убирает её, и плитка возвращается. */
@@ -8508,6 +8516,23 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
   .hud-be-pin-ico .hud-pin-svg, .hud-os-card .hud-pin-mark .hud-pin-svg { animation: none; }
 }
 
+/* При переходе к вопросу прокручиваются и вкладка, и чат. overflow:hidden
+   у карточки перехватывает sticky и позволяет scrollIntoView сдвинуть
+   саму рамку. clip оставляет скругление, а шапку привязывает к чату.
+   Только пока карточка открыта и в ней есть вопросы. */
+@supports (overflow: clip) {
+  .hud-os-card:has(> .hud-toggle-input:checked ~ .hud-os-topbar .hud-os-attn) {
+    overflow: clip !important;
+  }
+  .hud-os-card > .hud-toggle-input:checked ~ .hud-os-topbar:has(.hud-os-attn) {
+    position: sticky !important;
+    top: 0;
+    z-index: 5;
+    /* Под закреплённой шапкой движется текст. Фон карточки бывает
+       градиентом, поэтому берём именно цвет шапки без прозрачности. */
+    background-color: rgb(from var(--hud-header-bg) r g b / 1) !important;
+  }
+}
 .hud-os-card .hud-attn-focus, .hud-os-attn:focus-visible {
   outline: 3px solid #f34c62 !important; outline-offset: 3px;
   box-shadow: 0 0 0 7px rgba(243,76,98,.21) !important;

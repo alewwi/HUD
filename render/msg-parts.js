@@ -7,11 +7,11 @@
 // жил в phone.js, и в перехватах теги оставались сырым текстом посреди
 // сообщения просто потому, что до них не доходили руки.
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.69-omega.1';
-import { ДЛИТ } from '../units.js?v=23.90.69-omega.1';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.69-omega.1';
-import { G_ICONS } from './icons.js?v=23.90.69-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.69-omega.1';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.70-omega.1';
+import { ДЛИТ } from '../units.js?v=23.90.70-omega.1';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.70-omega.1';
+import { G_ICONS } from './icons.js?v=23.90.70-omega.1';
+import { namesLikelySame } from '../names.js?v=23.90.70-omega.1';
 
 // Звонок: [CALL: исходящий, принят, 4:12]. Порядок слов внутри не важен —
 // разбираем по смыслу, а не по позиции: модели путают порядок постоянно.
@@ -280,7 +280,7 @@ export function msgKey(rawMessage) {
 // Один сборщик на оба мессенджера — личный телефон и перехваты. Раньше разбор
 // жил прямо в цикле телефона, и в перехватах снимки с роликами оставались
 // сырым тегом [PHOTO: ...] посреди текста.
-export function buildBubbleInner(rawMessage, { владелец = '' } = {}) {
+export function buildBubbleInner(rawMessage, { владелец = '', снимок = null } = {}) {
   let message = String(rawMessage || '');
 
   // Подпись «вместо владельца» — самой первой: она про всё сообщение. Сам
@@ -345,6 +345,7 @@ export function buildBubbleInner(rawMessage, { владелец = '' } = {}) {
   const цвет = (seed) => HUD_AVATAR_COLORS[hudHashSeed(seed) % HUD_AVATAR_COLORS.length];
 
   if (photo) {
+    if (снимок && photo.desc && !photo.file) photo.file = снимок(photo.desc);
     // Настоящая картинка — поверх плитки; не загрузилась — остаётся плитка.
     const картинка = photo.file ? `<img class="hud-msg-photo-img" src="${escapeHtml(путьСнимка(photo.file))}" alt="${escapeHtml(photo.desc || 'Фото')}" loading="lazy" decoding="async">` : '';
     return шапка + `<div class="hud-msg-photo hud-msg-media${photo.file ? ' has-img' : ''}" role="button" tabindex="0" data-media="photo"

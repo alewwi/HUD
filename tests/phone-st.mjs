@@ -236,6 +236,36 @@ for (const сообщение of [false, true]) {
   const ошибка = await создатьФото({ автор: 'Вера', описание: 'Лес', игрок: true, сообщение: true }, () => {}, ctl.signal, () => api).catch(e => e);
   проверить('закрытие черновика отменяет его запрос', ошибка.name === 'AbortError' && запрос && запрос === отменён);
 }
+{
+  const { собратьЛенту } = await м('render/msg-feed.js');
+  const { зеркалоДвухТелефонов, адресФотоЗеркала } = await м('user-chat.js');
+  const фото = 'Глеб -> Вера: [PHOTO: Парк] | 12:00 | Read';
+  const лента = (owner, строки, переписка = ['Вера', 'Глеб']) => собратьЛенту(строки, { owner, переписка }).html;
+  const ключ = html => html.match(/data-shot-key="([^"]+)"/)?.[1];
+  const пара = лента('Вера', [фото, фото]);
+  const к = ключ(пара);
+  проверить('повтор фотографии — отдельное сообщение', !!к && new Set([...пара.matchAll(/data-shot-key="([^"]+)"/g)].map(m => m[1])).size === 2);
+  проверить('у снимка отправитель, а не владелец телефона', пара.includes('data-shot-author="Глеб"'));
+  проверить('в перехватах нет кнопки генерации', !ключ(собратьЛенту([фото], { owner: 'Вера' }).html));
+  проверить('вложение и видео не заменяем', !ключ(лента('Вера', [фото.replace('Парк','Парк (file: hud-photo-test.jpg)'), фото.replace('PHOTO','VIDEO')])));
+  контекст.chatMetadata.tavernosMessagePhotos = { [к]: 'hud-photo-test.jpg' };
+  const данные = зеркалоДвухТелефонов({
+    chatsMap: { Вера: { messages: [фото] }, Дача: { participants: 'Вера, Глеб, Лида', messages: ['Лида -> Дача: [PHOTO: Кот] | 12:03 | Read'] } },
+    phone2: { chatsMap: { Друзья: { participants: 'Вера, Глеб, Лида', messages: ['Лида -> Друзья: [PHOTO: Кот] | 12:05 | Sent'] } } },
+  }, { игрок: 'Вера', персонаж: 'Глеб' });
+  const показать = (owner, чаты, переписка) => {
+    const строки = чаты[переписка].messages;
+    return собратьЛенту(строки, { owner, переписка, зеркало: адресФотоЗеркала(строки) }).html;
+  };
+  for (const [а, б] of [['Вера','Глеб'], ['Дача','Друзья']]) {
+    const общий = ключ(показать('Глеб', данные.chatsMap, а));
+    контекст.chatMetadata.tavernosMessagePhotos[общий] = 'hud-photo-mirror.jpg';
+    проверить('общий файл на обоих телефонах — ' + а + ' / ' + б, !!общий && показать('Вера', данные.phone2.chatsMap, б).includes('/user/files/hud-photo-mirror.jpg'));
+    delete контекст.chatMetadata.tavernosMessagePhotos[общий];
+  }
+  проверить('другая беседа не наследует снимок', !лента('Вера', [фото], ['group','Вера','Работа']).includes('hud-photo-test.jpg'));
+  delete контекст.chatMetadata.tavernosMessagePhotos;
+}
 L.задатьМодульPhoneST(null);
 settings.phoneOwner = 'char';
 console.log(`\nпроверок: ${проб}, провалов: ${провалов}`);
