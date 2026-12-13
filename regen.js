@@ -5,24 +5,25 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.90.74-omega.1';
-import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.74-omega.1';
-import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.74-omega.1';
-import { заметкаЗакреплённого } from './pinned-fields.js?v=23.90.74-omega.1';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.74-omega.1';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.74-omega.1';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.74-omega.1';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.74-omega.1';
-import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.74-omega.1';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.74-omega.1';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.74-omega.1';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.74-omega.1';
-import { сводкаВыключена } from './summary-fields.js?v=23.90.74-omega.1';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.74-omega.1';
-import { getSafeUserName } from './utils.js?v=23.90.74-omega.1';
-import { строкиПропусков } from './hud-check.js?v=23.90.74-omega.1';
-import { безУбранного } from './cleared-fields.js?v=23.90.74-omega.1';
-import { запомнитьHUD } from './request-memory.js?v=23.90.74-omega.1';
+import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.90.75-omega.1';
+import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.90.75-omega.1';
+import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.75-omega.1';
+import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.75-omega.1';
+import { заметкаЗакреплённого } from './pinned-fields.js?v=23.90.75-omega.1';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.75-omega.1';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.75-omega.1';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.75-omega.1';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.75-omega.1';
+import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.75-omega.1';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.75-omega.1';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.75-omega.1';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.75-omega.1';
+import { сводкаВыключена } from './summary-fields.js?v=23.90.75-omega.1';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.75-omega.1';
+import { getSafeUserName } from './utils.js?v=23.90.75-omega.1';
+import { строкиПропусков } from './hud-check.js?v=23.90.75-omega.1';
+import { безУбранного } from './cleared-fields.js?v=23.90.75-omega.1';
+import { запомнитьHUD } from './request-memory.js?v=23.90.75-omega.1';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в
@@ -156,7 +157,9 @@ export function поляПодключения(s) {
 // кандидатов», «запрос заблокирован»). Раньше такой ответ уходил в разбор как
 // текст и кончался «Не удалось найти HUD в ответе ИИ».
 export function текстОтвета(data, извлечь = null) {
-  if (typeof data === 'string') return data;
+  if (typeof data === 'string') { if (!data.trim()) throw new Error(explanation('empty')); return data; }
+  const stop = finishOf(data);
+  if (stop === 'blocked' || stop === 'context') throw new Error(explanation(stop));
   const обрыв = обрывПоЛимиту(data);
   if (data && typeof data === 'object' && data.error) {
     const e = data.error;
@@ -178,14 +181,18 @@ export function текстОтвета(data, извлечь = null) {
   if (typeof t !== 'string' || /^["'`\s]*$/.test(t)) {
     // Рассуждающие модели (GLM, DeepSeek, Gemini thinking) тратят лимит ответа
     // на рассуждения — и до текста дело не доходит.
-    if (обрыв) throw new Error(ОБРЫВ_РАССУЖДЕНИЯ);
-    throw new Error('модель вернула пустой ответ — возможно, его отфильтровал провайдер');
+    if (обрыв) {
+      const r = diagnosis(data);
+      throw new Error(r.thoughts ? ОБРЫВ_РАССУЖДЕНИЯ : explanation('limit'));
+    }
+    if (diagnosis(data).thoughts) throw new Error(explanation('thoughts'));
+    throw new Error(explanation('empty'));
   }
   return t;
 }
 
-const ОБРЫВ_РАССУЖДЕНИЯ = 'модель потратила весь лимит токенов HUD на рассуждения; подними «Длина ответа HUD» в настройках или выключи рассуждения';
-export const ОБРЫВ_ДО_HUD = 'ответ оборвался по лимиту токенов раньше, чем модель дописала HUD; подними «Длина ответа HUD» в настройках';
+const ОБРЫВ_РАССУЖДЕНИЯ = 'достигнут лимит ответа. Получены данные о затратах на рассуждения, но нет текста HUD';
+export const ОБРЫВ_ДО_HUD = 'Провайдер сообщил о лимите ответа до завершения HUD.';
 /**
  * Ответ оборвался по лимиту, и целого блока HUD в нём нет: весь лимит ушёл на
  * рассуждения или HUD не дописан. Сам HUD — около 7 тыс. токенов, и
@@ -195,7 +202,14 @@ export function нуженЛимитБольше(data, извлечь = null) {
   if (!обрывПоЛимиту(data)) return false;
   let текст = '';
   try { текст = текстОтвета(data, извлечь); } catch (_) { текст = ''; }
-  return !hudБлоки(текст).some(б => hudCloseRe().test(б.full));
+  if (закрытыйHUD(текст)) return false;
+  if (текст.trim() && !/^[\"'\x60\s]*$/.test(текст) && !/\[HUD\]|^\s*(?:\x60{3}(?:json)?\s*)?\{/i.test(текст)) return false;
+  // Даже при length не платим за повтор, если готовый JSON уже пригоден.
+  try {
+    const raw = текст.replace(/^\s*(?:\[HUD\]\s*)?(?:\x60{3}(?:json)?\s*)?/i, '').replace(/\x60{3}\s*$/, '');
+    if (естьОсноваHUD(JSON.parse(raw))) return false;
+  } catch { /* обрыв посередине JSON */ }
+  return true;
 }
 /** Лимит для повтора, когда рассуждения съели весь прежний. */
 export const лимитПовтора = (лимит) => Math.min(HUD_RETRY_TOKENS_CAP, лимит * 2);
@@ -208,10 +222,7 @@ export function естьОсноваHUD(р) {
 }
 /** Ответ оборвался по лимиту токенов: OpenAI-формат, Claude, Gemini. */
 export function обрывПоЛимиту(data) {
-  if (!data || typeof data !== 'object') return false;
-  const ch = Array.isArray(data.choices) ? data.choices[0] : null;
-  const причина = String((ch && ch.finish_reason) || data.stop_reason || (data.candidates && data.candidates[0] && data.candidates[0].finishReason) || '').toLowerCase();
-  return причина === 'length' || причина === 'max_tokens';
+  return finishOf(data) === 'limit';
 }
 
 // --- Ответ потоком -------------------------------------------------------------
@@ -261,16 +272,21 @@ export async function прочитатьПоток(ответ, { живой = ()
   if (!ответ.body || typeof ответ.body.getReader !== 'function') return ответ.json();
   const читатель = ответ.body.getReader(), декодер = new TextDecoder();
   let хвост = '', сырое = '', событий = 0, текст = '', мыслей = 0, причина = '', ошибка = null, конец = false;
+  const hudUsage = {};
+  let model;
   const событие = (строка) => {
     const данные = строка.trim();
     if (!данные) return;
     событий++;
     if (данные === '[DONE]') { конец = true; return; }
     let d; try { d = JSON.parse(данные); } catch (_) { return; }
+    Object.assign(hudUsage, usageOf(d));
+    model ||= d.model || d.modelVersion || d.message?.model;
     const к = кусокПотока(d);
+    if (finishOf(d) === 'blocked') причина = 'blocked';
     if (к.ошибка) { ошибка = к.ошибка; конец = true; return; }
     текст += к.текст; мыслей += к.мысли.length;
-    if (к.причина) причина = к.причина;
+    if (к.причина && причина !== 'blocked') причина = к.причина;
     if (d.type === 'message_stop' || d.type === 'message-end') конец = true;
   };
   // Строки «data:» до пустой строки — одно событие.
@@ -293,35 +309,36 @@ export async function прочитатьПоток(ответ, { живой = ()
     if (done || конец) break;
   }
   if (конец) { try { читатель.cancel().catch(() => {}); } catch (_) { /* уже закрыт */ } }
-  if (ошибка) return { error: ошибка };
+  if (ошибка) return { error: ошибка, hudUsage, model };
   // Не поток: провайдер ответил обычным JSON — ответом или ошибкой.
   if (!событий) { try { return JSON.parse(сырое); } catch (_) { return { choices: [{ message: { content: '' }, finish_reason: '' }] }; } }
   // Поток кончился без слова о конце, и HUD не дописан — это обрыв связи.
-  if (!конец && !причина && текст.trim() && !закрытыйHUD(текст)) throw new Error(ОБРЫВ_СВЯЗИ);
-  return { choices: [{ message: { content: текст, reasoning_content: мыслей ? '…' : '' }, finish_reason: причина.toLowerCase() === 'max_tokens' ? 'length' : причина.toLowerCase() }] };
+  if (!конец && !причина && (текст.trim() || мыслей) && !закрытыйHUD(текст)) throw new Error(ОБРЫВ_СВЯЗИ);
+  return { hudUsage, model, choices: [{ message: { content: текст, reasoning_content: мыслей ? '…' : '' }, finish_reason: причина.toLowerCase() === 'max_tokens' ? 'length' : причина.toLowerCase() }] };
 }
 
-/**
- * Поток профиля Connection Manager — генератор { text, state }. Причины конца в
- * нём нет: HUD, оборванный на полуслове (или одни рассуждения), считаем обрывом
- * по лимиту.
- */
+// Connection Manager часто не передаёт причину. Не восстанавливаем её по пунктуации.
 export async function собратьПоток(генератор, { живой = () => {}, ход = () => {} } = {}) {
-  let текст = '', мыслей = 0;
+  let текст = '', мыслей = 0, причина = '', model;
+  const hudUsage = {};
   for await (const к of генератор) {
     живой();
     if (к && typeof к.text === 'string') текст = к.text;
-    мыслей = String((к && к.state && к.state.reasoning) || '').length;
+    if (к?.error) return { error: к.error, hudUsage, model };
+    мыслей = Math.max(мыслей, String(к?.state?.reasoning || '').length);
+    Object.assign(hudUsage, usageOf(к?.state), usageOf(к));
+    model ||= к?.model || к?.state?.model;
+    const reason = к?.finish_reason || к?.finishReason || к?.state?.finish_reason || к?.state?.finishReason || к?.stop_reason;
+    if (finishOf(к) === 'blocked' || finishOf(к?.state) === 'blocked') причина = 'blocked';
+    else if (reason && причина !== 'blocked') причина = String(reason);
     ход({ текст: текст.length, мысли: мыслей });
   }
-  if (!текст.trim() && !мыслей) return { choices: [{ message: { content: '' }, finish_reason: '' }] };
-  const оборван = текст.trim() ? !закрытыйHUD(текст) && !/[}`\]]\s*$/.test(текст) : мыслей > 0;
-  return { choices: [{ message: { content: текст, reasoning_content: мыслей ? '…' : '' }, finish_reason: оборван ? 'length' : 'stop' }] };
+  return { hudUsage, model, choices: [{ message: { content: текст, reasoning_content: мыслей ? '…' : '' }, finish_reason: причина }] };
 }
-/** Пустой ответ без ошибки: поток провайдеру не дался — есть смысл спросить без него. */
+/** Пустой ответ сам по себе не подтверждает отсутствие поддержки потока. */
 export const пустойПоток = (data) => !!data && !data.error && Array.isArray(data.choices) && !!data.choices[0] && !!data.choices[0].message
   && !String(data.choices[0].message.content || '').trim() && !data.choices[0].message.reasoning_content && !data.choices[0].finish_reason;
-const ПРО_ПОТОК = /stream/i;
+const ПРО_ПОТОК = /(?:unsupported|does not support|not support(?:ed)?|cannot use|unknown (?:parameter|field)).{0,45}\bstream(?:ing)?\b|\bstream(?:ing)?\b.{0,45}(?:not supported|unsupported|not available|must be false|disabled)/i;
 
 /**
  * «Меньше рассуждений» (hudRegenReasoning: 'low'): HUD — заполнение полей, долгих
@@ -348,7 +365,7 @@ export function текстОшибки(err) {
  * повторЕсли(data, извлечь) — ответ оборвался и стоит повторить с вдвое большим лимитом.
  * → { текст, оборвался, символов }
  */
-export async function запросКМодели({ stContext, сообщения, лимит, отмена, живой = () => {}, ход = () => {}, повторЕсли = нуженЛимитБольше, профиль = settings.regenProfileId }) {
+export async function запросКМодели({ stContext, сообщения, лимит, отмена, живой = () => {}, ход = () => {}, повторЕсли = нуженЛимитБольше, профиль = settings.regenProfileId, отчёт = {} }) {
   const freshMessages = сообщения;
   const hudMaxTokens = лимит;
   const отменено = () => отмена.signal.aborted;
@@ -525,6 +542,13 @@ export async function запросКМодели({ stContext, сообщения
   };
   console.info('[TavernOS HUD] Регенерация: что уходит на провайдер', hudPayloadStats);
 
+  Object.assign(отчёт, { model: черезПрофиль ? selectedProfile?.model : черезТаверну ? null : requestModel,
+    count: freshMessages.length, chars: hudPromptChars, limit: hudMaxTokens, attempts: 0 });
+  const получено = data => {
+    const meta = diagnosis(data);
+    Object.assign(отчёт, meta, { received: true, finish: meta.finish || отчёт.finish, thoughts: meta.thoughts || отчёт.thoughts });
+    return data;
+  };
   const извлечь = typeof stContext?.extractMessageFromData === 'function' ? stContext.extractMessageFromData : null;
   // Профиль и прямой запрос — одной функцией от лимита: её можно повторить.
   let запросить = null;
@@ -535,39 +559,74 @@ export async function запросКМодели({ stContext, сообщения
       // Completion profile (a local model) ST formats the messages with the
       // profile's instruct template; without it they were glued into plain
       // text with no roles. Chat Completion ignores the flag.
-      const черезСлужбу = (лимит, потоком) => служба.sendRequest(
+      let метаданные;
+      const черезСлужбу = (лимит, потоком) => {
+        метаданные = null;
+        отчёт.finish = '';
+        profileRequests.set(отмена.signal, res => {
+          отчёт.http = res.status;
+          // Connection Manager возвращает только текст и мысли. Читаем копию
+          // параллельно, оставляя только признаки остановки и счётчики.
+          метаданные = прочитатьПоток(res).then(d => {
+            const meta = diagnosis(d);
+            return { ...meta, usage: usageOf(d), unsupported: finishOf(d) === 'api' && ПРО_ПОТОК.test(String(d?.error?.message || d?.error)) };
+          }).catch(e => ({ finish: failureCode(e) }));
+        });
+        отчёт.attempts++;
+        return служба.sendRequest(
           профиль,
           freshMessages,
           лимит,
           { stream: потоком, includePreset: false, includeInstruct: true, extractData: false, signal: отмена.signal },
           меньше ? { reasoning_effort: меньшеРассуждений(hudSource) ?? 'low' } : {}
-      );
+        );
+      };
+      async function служебные() {
+        if (!метаданные) return null;
+        // Не задерживаем готовый ответ, если провайдер держит поток открытым.
+        const meta = await Promise.race([метаданные, new Promise(resolve => setTimeout(resolve, 500, null))]);
+        if (meta) Object.assign(отчёт, meta);
+        return meta;
+      }
       запросить = async (лимит) => {
           try {
-              // Ошибку провайдера в потоке Таверна отдаёт без текста, а кто-то
-              // потоком не умеет вовсе: тогда тот же запрос одним куском.
+              // Повтор без потока допустим только при явной ошибке поддержки stream.
               try {
                   const поток = await черезСлужбу(лимит, true);
                   const data = typeof поток === 'function' ? await собратьПоток(поток(), { живой, ход }) : поток;
-                  if (!пустойПоток(data)) return data;
+                  const meta = await служебные();
+                  if (meta && data && typeof data === 'object') {
+                    data.hudUsage = { ...usageOf(data), ...meta.usage };
+                    if (meta.model) data.model = meta.model;
+                    if (data.choices?.[0] && meta.finish && meta.finish !== 'api') {
+                      data.choices[0].finish_reason = ({ limit: 'length', context: 'context_length_exceeded' })[meta.finish] || meta.finish;
+                    }
+                  }
+                  if (!data?.error || finishOf(data) !== 'api' || !ПРО_ПОТОК.test(String(data.error.message || data.error))) return data;
               } catch (e) {
-                  if (отменено() || (e && e.name === 'AbortError')) throw e;
+                  const meta = await служебные();
+                  if (отменено() || e?.name === 'AbortError' || failureCode(текстОшибки(e)) || ['blocked', 'context', 'connection', 'timeout'].includes(meta?.finish)
+                      || (!meta?.unsupported && !ПРО_ПОТОК.test(текстОшибки(e)))) throw e;
                   console.warn('[TavernOS HUD] профиль: поток не вышел, без него', e);
               }
               живой();
-              return await черезСлужбу(лимит, false);
+              const обычный = await черезСлужбу(лимит, false);
+              await служебные();
+              return обычный;
           } catch (e) {
               if (отменено() || (e && e.name === 'AbortError')) throw e;
+              await служебные();
               throw new Error('профиль подключения — ' + текстОшибки(e));
-          }
+          } finally { profileRequests.delete(отмена.signal); }
       };
   } else if (черезТаверну) {
       // Сигнал обрывает сам запрос (utils.js, перехват в index.js).
       const ответ = генерацияТаверны(stContext, { prompt: freshMessages, responseLength: hudMaxTokens, signal: отмена.signal });
-      aiText = текстОтвета(await new Promise((готово, сбой) => {
+      отчёт.attempts++;
+      aiText = текстОтвета(получено(await new Promise((готово, сбой) => {
           ответ.then(готово, сбой);
           отмена.signal.addEventListener('abort', () => сбой(new DOMException('Отменено', 'AbortError')), { once: true });
-      }));
+      })));
   } else {
       // Перехват узнаёт этот запрос по <hud_instructions> в теле и
       // пропускает — глобальный флаг здесь больше не нужен.
@@ -576,40 +635,44 @@ export async function запросКМодели({ stContext, сообщения
           else hudRequestBody.max_tokens = лимит;
           const отправить = () => fetch(requestUrl, { method: 'POST', headers: requestHeaders, cache: 'no-cache', body: JSON.stringify(hudRequestBody), signal: отмена.signal });
           for (;;) {
+              отчёт.attempts++;
               const res = await отправить();
+              отчёт.http = res.status;
               живой();
               if (!res.ok) {
                   const apiError = await основа.readHudApiError(res);
                   // Модель потоком не отвечает — тем же запросом одним куском.
-                  if (hudRequestBody.stream && ПРО_ПОТОК.test(String(apiError.message || ''))) { hudRequestBody.stream = false; continue; }
+                  отчёт.finish = failureCode(apiError);
+                  if (hudRequestBody.stream && !отчёт.finish && [400, 422, 501].includes(res.status) && ПРО_ПОТОК.test(String(apiError.message || ''))) { hudRequestBody.stream = false; continue; }
                   throw new Error(`API Error ${apiError.status}: ${пояснитьОшибку(apiError, hudSource)}`);
               }
               if (!hudRequestBody.stream) return res.json();
               const data = await прочитатьПоток(res, { живой, ход });
               const сказано = data && data.error ? String(data.error.message || data.error) : '';
-              if (пустойПоток(data) || (сказано && ПРО_ПОТОК.test(сказано))) { hudRequestBody.stream = false; живой(); continue; }
+              if (сказано && finishOf(data) === 'api' && ПРО_ПОТОК.test(сказано)) { hudRequestBody.stream = false; живой(); continue; }
               return data;
           }
       };
   }
   if (запросить) {
-      let data = await запросить(hudMaxTokens);
+      let data = получено(await запросить(hudMaxTokens));
       // Ответ оборвался раньше конца HUD (чаще всего рассуждающая модель —
       // DeepSeek, GLM — потратила лимит на рассуждения): один повтор с
       // вдвое большим лимитом. Только по галке «Повтор с удвоенным лимитом»:
       // второй запрос — снова деньги.
-      if (settings.hudRetryDouble === true && повторЕсли(data, извлечь) && hudMaxTokens < HUD_RETRY_TOKENS_CAP && !отменено()) {
+      if (settings.hudRetryDouble === true && повторЕсли(data, извлечь) && !отчёт.light && обрывПоЛимиту(data) && hudMaxTokens < HUD_RETRY_TOKENS_CAP && !отменено()) {
           const больше = лимитПовтора(hudMaxTokens);
           основа.showHudToast('info', 'HUD', 'Ответ оборвался по лимиту токенов — повторяю с удвоенным лимитом.');
           живой();
-          data = await запросить(больше);
+          Object.assign(отчёт, { limit: больше, finish: '', received: false, input: undefined, output: undefined, total: undefined, reasoning: undefined, thoughts: false, http: undefined, text: 0 });
+          data = получено(await запросить(больше));
       }
       оборвался = обрывПоЛимиту(data);
       aiText = текстОтвета(data, извлечь);
   }
   return { текст: aiText, оборвался, символов: hudPromptChars };
 }
-export async function handleHudRegenButton(regenBtn) {
+export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
   if (!regenBtn) return;
   if (regenBtn.classList.contains('hud-spinning')) {
     // Повторное нажатие отменяет. Одно касание мышью приходит дважды
@@ -670,6 +733,8 @@ export async function handleHudRegenButton(regenBtn) {
       }
       // Ход генерации в уведомлении: думает модель или уже пишет и сколько идёт.
       const началось = Date.now();
+      const отчёт = { light };
+      let ошибкаHUD = null;
       let этап = 'Жду ответа модели', написано = 0;
       const ход = ({ текст, мысли }) => { написано = текст; этап = текст ? 'Модель пишет HUD' : мысли ? 'Модель думает' : этап; };
       const показатьХод = () => {
@@ -723,6 +788,19 @@ export async function handleHudRegenButton(regenBtn) {
           const ключЧата = () => { try { return String(stContext?.getCurrentChatId?.() ?? ''); } catch (_) { return ''; } };
           const чатВНачале = ключЧата();
           const свайпВНачале = targetMessage.swipe_id;
+          const valid = () => ключЧата() === чатВНачале && chatData[mesIdNum] === targetMessage && targetMessage.swipe_id === свайпВНачале;
+          if (!телефон) {
+            const before = основа.текстСообщенияЧата(targetMessage);
+            ошибкаHUD = () => showProblem({
+              chat: chatData, mes: mesEl, report: отчёт,
+              valid: () => valid() && основа.текстСообщенияЧата(targetMessage) === before,
+              retry: light || отчёт.code === 'blocked' ? null : () => {
+                if (!valid() || !mesEl?.isConnected || mesEl.getAttribute('mesid') !== mesId) return;
+                const btn = mesEl.querySelector('.hud-regen-btn:not(.hud-phone-regen), .hud-create-btn');
+                if (btn && !btn.classList.contains('hud-spinning')) void handleHudRegenButton(btn, { light: true });
+              },
+            });
+          }
 
           let freshMessages = [];
           // Only real chat-history messages are eligible for HUD summarization.
@@ -736,7 +814,7 @@ export async function handleHudRegenButton(regenBtn) {
           const keepN = Number.isFinite(parsedKeep) && parsedKeep > 0
               ? Math.min(parsedKeep, 50)
               : (defaultSettings.regenContextMessages || 6);
-          const startIndex = Math.max(0, mesIdNum - keepN + 1);
+          const startIndex = Math.max(0, mesIdNum - (light ? Math.min(2, keepN) : keepN) + 1);
 
           // Роли — как у самой Таверны: user / assistant. Для Gemini и Claude
           // сервер ST переводит их сам (src/prompt-converters.js), и только для
@@ -813,6 +891,7 @@ export async function handleHudRegenButton(regenBtn) {
           let role = regenRoleForBackend(msg.is_user ? 'user' : 'assistant');
           let content = msg.swipes && msg.swipes[msg.swipe_id] !== undefined ? msg.swipes[msg.swipe_id] : msg.mes;
           
+          if (light && i !== mesIdNum) content = заменитьHudБлоки(content, '').trim();
           if (i === mesIdNum) {
               // У текущего сообщения вырезаем старый HUD полностью, так как будем генерировать новый
               content = заменитьHudБлоки(content, '').trim();
@@ -836,7 +915,7 @@ export async function handleHudRegenButton(regenBtn) {
       }
 
       const loreScanText = freshMessages.map(m => typeof m.content === 'string' ? m.content : '').join('\n');
-      const hudExternalContext = await основа.buildHudLoreContext(loreScanText);
+      const hudExternalContext = light ? '' : await основа.buildHudLoreContext(loreScanText);
       const strictPrompt = strictBasePrompt + hudExternalContext;
       let strictPromptMessage = null;
       for (let i = freshMessages.length - 1; i >= 0; i--) {
@@ -909,8 +988,10 @@ export async function handleHudRegenButton(regenBtn) {
       // Сверху без потолка: сколько поставили, столько и просим.
       const hudMaxTokens = Math.max(256, (лимитЧисло > 0 ? лимитЧисло : лимитКакВТаверне ? длинаОтветаТаверны(stContext) : 0) || 8192);
 
-      const { текст: присланоМоделью, оборвался: обрывОтвета, символов: hudPromptChars } = await запросКМодели({ stContext, сообщения: freshMessages, лимит: hudMaxTokens, отмена, живой, ход });
+      const { текст: присланоМоделью, оборвался: обрывОтвета, символов: hudPromptChars } = await запросКМодели({ stContext, сообщения: freshMessages, лимит: hudMaxTokens, отмена, живой, ход, отчёт });
       aiText = присланоМоделью;
+      отчёт.text = aiText.trim().length;
+      отчёт.started = /\[HUD\]|"sc"\s*:|"cs"\s*:/i.test(aiText);
       оборвался = обрывОтвета;
 
           if (отменено()) throw new DOMException('Отменено', 'AbortError');
@@ -959,6 +1040,7 @@ export async function handleHudRegenButton(regenBtn) {
           if (chatData[mesIdNum] !== targetMessage || targetMessage.swipe_id !== свайпВНачале || ключЧата() !== чатВНачале) {
               throw new Error('пока HUD генерировался, сообщение сменилось: другой свайп, другой чат или его удалили — HUD не вставлен');
           }
+          ошибкаHUD = null; // Дальше ошибки записи и отрисовки, ответ модели уже разобран.
           newHudText = сПерепискойИгрока(newHudText, targetMessage);
           // Текст — нынешний: правка сообщения за время ожидания не теряется.
           const текущийТекст = основа.текстСообщенияЧата(targetMessage);
@@ -974,6 +1056,7 @@ export async function handleHudRegenButton(regenBtn) {
           основа.запомнитьВерсиюHUD(targetMessage, extractHudBlock(основа.текстСообщенияЧата(targetMessage)), 'до перегенерации');
           основа.updateMessageDataForCurrentSwipe(targetMessage, updatedFullText);
           отметитьГенерациюHUD(targetMessage);
+          clearProblem(chatData, mesEl);
           // Этим запросом написан HUD — ассистенту, для «почему так» (request-memory.js).
           if (settings.enableAssistant !== false && settings.assistantRequest !== false) { try { запомнитьHUD(targetMessage, { чат: '', цель: mesIdNum, тип: 'hud', тело: { messages: freshMessages }, части: [['facts', факты.join('\n')], ['snapshot', снимокРеген]] }); } catch (e) { console.warn('[TavernOS HUD] память запроса', e); } }
 
@@ -1007,7 +1090,13 @@ export async function handleHudRegenButton(regenBtn) {
               loadingToast.classList.add('hide');
               setTimeout(() => loadingToast.remove(), 400);
           }
-          if (вышлоВремя) основа.showHudToast('error', 'Нет ответа', `Провайдер не ответил за ${пределМин} мин — HUD не записан. Рассуждающие модели думают долго: увеличь «Ждать ответа» или поставь «Рассуждения: поменьше» (Если HUD не появляется → Пересоздание HUD).`);
+          if (ошибкаHUD && отчёт.attempts && (вышлоВремя || (!отменено() && err?.name !== 'AbortError'))) {
+            отчёт.text ??= написано;
+            отчёт.code = вышлоВремя ? 'timeout' : reasonFor(отчёт, err);
+            ошибкаHUD();
+            основа.showHudToast('error', 'HUD', explanation(отчёт.code));
+          }
+          else if (вышлоВремя) основа.showHudToast('error', 'Нет ответа', `Провайдер не ответил за ${пределМин} мин — HUD не записан. Рассуждающие модели думают долго: увеличь «Ждать ответа» или поставь «Рассуждения: поменьше» (Если HUD не появляется → Пересоздание HUD).`);
           else if (отменено() || (err && err.name === 'AbortError')) основа.showHudToast('success', 'Отменено', телефон ? 'Генерация телефона остановлена, сообщение не изменилось.' : 'Генерация HUD остановлена, сообщение не изменилось.');
           else {
             // У телефона свой лимит — и совет поднимать его, а не лимит HUD.

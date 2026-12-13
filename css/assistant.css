@@ -78,7 +78,8 @@
 .hud-as-win.is-sheer .hud-as-grip::after { opacity: .95; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .6)); }
 .hud-modal.hud-as-win.is-sheer .hud-as-bar::before { background: var(--as-plate-2); box-shadow: 0 0 3px rgba(0, 0, 0, .5); }
 /* Пальцу нужно больше: углы и низ шире, у бока — только край. */
-.hud-as-win.is-narrow .hud-as-grip:is(.is-se, .is-sw) { width: 40px; height: 36px; }
+.hud-as-win.is-narrow .hud-as-grip:is(.is-se, .is-sw) { width: 40px; height: 36px; clip-path: polygon(100% 0,100% 100%,0 100%,0 65%,65% 65%,65% 0); }
+.hud-as-win.is-narrow .hud-as-grip.is-sw { clip-path: polygon(0 0,35% 0,35% 65%,100% 65%,100% 100%,0 100%); }
 .hud-as-win.is-narrow .hud-as-grip:is(.is-e, .is-w) { width: 14px; bottom: 30px; }
 .hud-as-win.is-narrow .hud-as-grip.is-s { left: 35px; right: 35px; height: 16px; }
 .hud-as-win.is-narrow .hud-as-grip.is-sw::after { border-left-color: currentColor; border-bottom-color: currentColor; }
