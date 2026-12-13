@@ -1,5 +1,5 @@
 // Файлы принадлежат текущему пользователю Таверны. Имя не раскрывает бота или персону.
-import { ФАЙЛ, синхронизировать } from './settings-sync.js?v=23.90.74';
+import { ФАЙЛ, синхронизировать } from './settings-sync.js?v=23.90.75';
 
 const folder = 'TavernOS-HUD-avatars';
 const prefix = '/user/images/' + folder + '/';

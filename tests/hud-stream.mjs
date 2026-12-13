@@ -71,7 +71,7 @@ const текст = (д) => R.текстОтвета(д);
   проверить('весь лимит ушёл на рассуждения — повтор с большим лимитом', R.нуженЛимитБольше(л) && !R.пустойПоток(л));
   const п = await R.прочитатьПоток(ответ(sse({ choices: [{ delta: {} }] }, '[DONE]')));
   const ф = await R.прочитатьПоток(ответ(sse({ choices: [{ delta: {}, finish_reason: 'content_filter' }] }, '[DONE]')));
-  проверить('пусто и без причины — спросить без потока; отфильтровано — нет', R.пустойПоток(п) && !R.пустойПоток(ф));
+  проверить('отличает пустой ответ от фильтра', R.пустойПоток(п) && !R.пустойПоток(ф));
 }
 {
   // Профиль Connection Manager: генератор { text, state }.
@@ -79,8 +79,12 @@ const текст = (д) => R.текстОтвета(д);
   let живых = 0;
   const д = await R.собратьПоток(ген({ text: '[HUD]', state: { reasoning: 'а' } }, { text: HUD, state: { reasoning: 'аб' } }), { живой: () => живых++ });
   проверить('профиль: текст последнего куска, жив на каждом', текст(д) === HUD && живых === 2 && !R.обрывПоЛимиту(д));
-  проверить('профиль: оборван на полуслове или одни рассуждения — лимит', R.обрывПоЛимиту(await R.собратьПоток(ген({ text: '[HUD]\n```json\n{"sc":{"T":"10' }))) && R.обрывПоЛимиту(await R.собратьПоток(ген({ text: '', state: { reasoning: 'ооо' } }))));
-  проверить('профиль: ничего не пришло (ошибка в потоке) — без потока', R.пустойПоток(await R.собратьПоток(ген())) && R.пустойПоток(await R.собратьПоток(ген({ text: '', state: {} }))));
+  for (const text of ['[HUD]{"sc":{"T":"10', 'Не могу выполнить этот запрос.', 'Ответ без разметки.', '']) {
+    const data = await R.собратьПоток(ген({ text, state: { reasoning: 'мысли' } }));
+    проверить('профиль без причины остановки не запускает повтор ' + text, !R.обрывПоЛимиту(data) && !R.нуженЛимитБольше(data));
+  }
+  проверить('профиль с явной причиной сохраняет лимит', R.обрывПоЛимиту(await R.собратьПоток(ген({ text: '[HUD]', state: { finish_reason: 'length' } }))));
+  проверить('профиль: пустой ответ не подменяет причину', R.пустойПоток(await R.собратьПоток(ген())) && R.пустойПоток(await R.собратьПоток(ген({ text: '', state: {} }))));
 }
 {
   const код = fs.readFileSync(path.join(КОРЕНЬ, 'regen.js'), 'utf8');
@@ -91,6 +95,29 @@ const текст = (д) => R.текстОтвета(д);
   const S = await import('file:///' + path.join(КОРЕНЬ, 'settings.js').replace(/\\/g, '/') + '?v=' + ВЕРСИЯ);
   const ui = fs.readFileSync(path.join(КОРЕНЬ, 'settings-ui.js'), 'utf8');
   проверить('рассуждения: по умолчанию как в Таверне, выбор в панели сохраняется', S.defaultSettings.hudRegenReasoning === 'same' && ui.includes('id="hud-regen-reasoning"') && /getElementById\('hud-regen-reasoning'\)\?\.addEventListener\('change'.*saveSettings\(\)/.test(ui));
+}
+
+{
+  const D = await import('file:///' + path.join(КОРЕНЬ, 'hud-diagnostics.js').replace(/\\/g, '/') + '?v=' + ВЕРСИЯ);
+  const stream = await R.прочитатьПоток(ответ(sse(
+    { model:'private', choices:[{delta:{content:'Нет'}}] },
+    { choices:[{finish_reason:'stop',delta:{}}] },
+    { choices:[],usage:{prompt_tokens:20,completion_tokens:5,total_tokens:25} }, '[DONE]')));
+  const meta = D.diagnosis(stream);
+  проверить('счётчики отдельным событием после stop', meta.total === 25 && meta.output === 5 && meta.input === 20 && meta.model === 'private' && meta.finish === 'stop');
+  проверить('отказ словами без разметки не означает блокировку', D.reasonFor({...meta,text:3}) === 'missing');
+  проверить('отказ провайдера важнее length', !R.нуженЛимитБольше({choices:[{message:{refusal:'no'},finish_reason:'length'}]}));
+  проверить('нет повтора для обычного текста даже при length', !R.нуженЛимитБольше({choices:[{message:{content:'Не могу выполнить запрос'},finish_reason:'length'}]}));
+  проверить('Gemini блокировка', D.finishOf({promptFeedback:{blockReason:'SAFETY'}}) === 'blocked');
+  проверить('контекст, обрыв и повреждённый блок различаются', D.failureCode({code:'context_length_exceeded'}) === 'context' && D.reasonFor({},Error('Failed to fetch')) === 'connection' && D.reasonFor({text:10,started:true}) === 'partial');
+  проверить('мысли сами по себе не означают исчерпанный лимит', D.reasonFor({thoughts:true}) === 'thoughts' && D.reasonFor({finish:'limit',reasoning:5,output:5}) === 'thinking');
+  const report = {...meta,code:'missing',input:'private',error:'private',request:'private',model:'private'};
+  проверить('отчёт не раскрывает текст и модель', !D.safeReport(report).includes('private'));
+  const chat = [];
+  D.showProblem({chat,report,valid:()=>true});
+  проверить('ассистент видит отчёт только в нужном чате', D.forAssistant({chat},'ошибка HUD') && !D.forAssistant({chat:[]},'HUD') && !D.forAssistant({chat},'привет'));
+  D.clearProblem(chat);
+  проверить('после успеха отчёт удаляется', !D.forAssistant({chat},'HUD'));
 }
 
 console.log(`\nпроверок: ${всего}, провалов: ${провалов}`);
