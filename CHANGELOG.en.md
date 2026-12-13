@@ -4,6 +4,12 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.75-species.1 — 2026-12-14
+
+- Separate HUD generation now reports the cause of failures and available usage counts. Copy a redacted report for support or ask the assistant about the last failure in this chat.
+- Retry with the current scene and up to one prior message, without extra cards or lorebooks. Automatic limit doubling requires opt-in and a confirmed output limit.
+- On narrow screens the assistant resize handle no longer covers the center of the send button.
+
 ## 23.90.74-species.1 — 2026-12-13
 
 - HUD uses the active SillyTavern persona’s photo again. Each character and group has a separate avatar list. Custom player portraits follow the selected persona for that character. You can copy the previous shared list in Avatars.
