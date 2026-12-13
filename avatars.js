@@ -10,10 +10,10 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.73';
-import { settings } from './settings.js?v=23.90.73';
-import { getSafeUserName } from './utils.js?v=23.90.73';
-import { namesLikelySame } from './names.js?v=23.90.73';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.74';
+import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.90.74';
+import { getSafeUserName } from './utils.js?v=23.90.74';
+import { namesLikelySame } from './names.js?v=23.90.74';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.
@@ -54,17 +54,17 @@ function nameMatches(target, list) {
 // Имя закреплено за {{char}}? Тогда никакой другой персонаж не должен
 // получить его фото — и наоборот.
 function isPinnedCharName(name) {
-  const list = namesOf(settings.avatarCharNames);
+  const list = namesOf(наборАватарок().avatarCharNames);
   return list.length > 0 && nameMatches(name, list);
 }
 
 function hasPinnedCharNames() {
-  return namesOf(settings.avatarCharNames).length > 0;
+  return namesOf(наборАватарок().avatarCharNames).length > 0;
 }
 
 // URL вручную назначенной аватарки или null.
 function isPinnedUserName(name) {
-  const list = namesOf(settings.avatarUserNames);
+  const list = namesOf(наборАватарок().avatarUserNames);
   return list.length > 0 && nameMatches(name, list);
 }
 
@@ -74,7 +74,7 @@ export function закрепитьИмена(entry) {
   const chosen = new Set(namesOf(entry.names));
   if (!chosen.size) return false;
   let changed = false;
-  for (const other of settings.avatarOverrides || []) {
+  for (const other of наборАватарок().avatarOverrides || []) {
     if (other === entry || !other?.names) continue;
     const parts = other.names.split(/[,;\n]/);
     const keep = parts.filter(n => !chosen.has(normName(n)));
@@ -82,11 +82,12 @@ export function закрепитьИмена(entry) {
     other.names = keep.map(n => n.trim()).filter(Boolean).join(', ');
     changed = true;
   }
+  if (changed) наборАватарок().отметитьNPC?.();
   return changed;
 }
 
 function строкаПортрета(name) {
-  const rows = Array.isArray(settings.avatarOverrides) ? settings.avatarOverrides : [];
+  const rows = Array.isArray(наборАватарок().avatarOverrides) ? наборАватарок().avatarOverrides : [];
   const exact = rows.find(r => r?.img && namesOf(r.names).includes(normName(name)));
   if (exact) return exact;
   // Короткое имя связываем с карточкой только при однозначном совпадении.
@@ -106,23 +107,24 @@ function сИменемКарточки(name, names) {
 export function данныеПортрета(name, user) {
   const role = user ? 'User' : isPinnedCharName(name) ? 'Char' : '';
   const row = role ? null : строкаПортрета(name);
-  const names = role ? settings['avatar' + role + 'Names'] : row?.names;
-  const img = role ? settings['avatar' + role + 'Img'] : row?.img;
+  const names = role ? наборАватарок()['avatar' + role + 'Names'] : row?.names;
+  const img = role ? наборАватарок()['avatar' + role + 'Img'] : row?.img;
   return { names: сИменемКарточки(name, names), img };
 }
 
 export function назначитьПортрет(name, user, img, names) {
   const role = user ? 'User' : isPinnedCharName(name) ? 'Char' : '';
   if (role) {
-    settings['avatar' + role + 'Img'] = img;
-    if (names !== undefined) settings['avatar' + role + 'Names'] = сИменемКарточки(name, names);
+    наборАватарок()['avatar' + role + 'Img'] = img;
+    if (names !== undefined) наборАватарок()['avatar' + role + 'Names'] = сИменемКарточки(name, names);
   } else {
-    if (!Array.isArray(settings.avatarOverrides)) settings.avatarOverrides = [];
+    if (!Array.isArray(наборАватарок().avatarOverrides)) наборАватарок().avatarOverrides = [];
     let row = строкаПортрета(name);
     if (!row) {
       row = { id: 'ava' + Date.now().toString(36) };
-      settings.avatarOverrides.unshift(row);
+      наборАватарок().avatarOverrides = [row, ...наборАватарок().avatarOverrides];
     }
+    наборАватарок().отметитьNPC?.();
     row.img = img;
     row.names = сИменемКарточки(name, names ?? row.names);
     закрепитьИмена(row);
@@ -130,9 +132,9 @@ export function назначитьПортрет(name, user, img, names) {
   invalidateAvatarCache();
 }
 
-export function overrideAvatarUrl(name) {
-  if (settings.avatarUserImg && isPinnedUserName(name)) return settings.avatarUserImg;
-  if (settings.avatarCharImg && isPinnedCharName(name)) return settings.avatarCharImg;
+export function overrideAvatarUrl(name, персонаж = false) {
+  if (!персонаж && наборАватарок().avatarUserImg && isPinnedUserName(name)) return наборАватарок().avatarUserImg;
+  if (наборАватарок().avatarCharImg && isPinnedCharName(name)) return наборАватарок().avatarCharImg;
   return строкаПортрета(name)?.img || null;
 }
 
@@ -152,6 +154,26 @@ function контекстST() {
     if (ctx) return ctx;
   } catch (_) {}
   return null;
+}
+let персоныST;
+function файлПерсоны(ctx) {
+  return персоныST?.user_avatar || ctx?.userAvatar || ctx?.user_avatar || window.user_avatar;
+}
+let составГруппы;
+export function сменаПортретов() {
+  const ctx = контекстST();
+  const смена = выбратьНаборАватарок(ctx, файлПерсоны(ctx));
+  const состав = ctx?.groupId == null ? '' : JSON.stringify(ctx.groups?.find(g => String(g.id) === String(ctx.groupId))?.members);
+  const изменился = состав !== составГруппы;
+  составГруппы = состав;
+  invalidateAvatarCache();
+  if (смена) document.getElementById('hud-ava-list')?.dispatchEvent(new Event('hud-avatars-changed'));
+  return смена || изменился;
+}
+export async function подключитьПортреты() {
+  сменаПортретов();
+  try { персоныST = await import('/scripts/personas.js'); } catch { /* старые сборки */ }
+  return сменаПортретов();
 }
 function карточкиST() {
   const ctx = контекстST();
@@ -182,10 +204,28 @@ function resolveAvatarUrl(characterName, isPrimary) {
     const там = new Set(словаИмени(другое));
     return слова.every(w => там.has(w));
   };
+  const ctx = контекстST();
+  const группа = ctx?.groupId != null && ctx.groupId !== '';
+  const текущая = !группа && карточкиST()?.[номерКарточкиST()];
+  // Для одинаковых имён важен файл открытой карточки, а не порядок в библиотеке.
+  if (текущая?.avatar && текущая.avatar !== 'none' &&
+      (всеСловаЕсть(текущая.name) || (isPrimary && !нужноПолноеИмя(characterName) &&
+      (!hasPinnedCharNames() || isPinnedCharName(characterName))))) {
+    const file = текущая.avatar;
+    return /^(https?:|data:|\/)/.test(file) ? { url: file, thumbUrl: file } : адресМиниатюры(file);
+  }
+  // В группе совпадение с последним автором ненадёжно, если есть тёзки.
+  const участники = группа && ctx.groups?.find(g => String(g.id) === String(ctx.groupId))?.members;
+  if (Array.isArray(участники)) {
+    const подходят = (карточкиST() || []).filter(c => c?.avatar && участники.includes(c.avatar) && всеСловаЕсть(c.name));
+    if (подходят.length > 1) return null;
+    if (подходят.length === 1) return адресМиниатюры(подходят[0].avatar);
+  }
   if (searchName) {
-      const allMes = Array.from(document.querySelectorAll('.mes'));
+      const allMes = Array.from(document.querySelectorAll('#chat .mes'));
       for (let i = allMes.length - 1; i >= 0; i--) {
           const mes = allMes[i];
+          if (mes.getAttribute('is_user') === 'true' || mes.getAttribute('is_system') === 'true') continue;
           if (всеСловаЕсть(имяАвтора(mes))) {
               const img = mes.querySelector('.avatar img, .avatar_img');
               if (img) {
@@ -195,30 +235,7 @@ function resolveAvatarUrl(characterName, isPrimary) {
           }
       }
   }
-  // Если имена {{char}} закреплены вручную, а спрашивают не о нём —
-  // фолбэк «взять аватарку из последнего сообщения бота» пропускаем: именно
-  // он и приклеивал фото персонажа первому попавшемуся NPC.
-  if (isPrimary && hasPinnedCharNames() && !isPinnedCharName(characterName)) return null;
-  if (isPrimary && !нужноПолноеИмя(characterName)) {
-      const botMsgs = Array.from(document.querySelectorAll('.mes:not([is_user="true"]):not([is_system="true"]) .avatar img'));
-      if (botMsgs.length > 0) {
-          const lastBotMsg = botMsgs[botMsgs.length - 1];
-          if (lastBotMsg && lastBotMsg.src && !lastBotMsg.src.includes('undefined') && !lastBotMsg.src.includes('none')) return { url: lastBotMsg.src, thumbUrl: lastBotMsg.src };
-      }
-  }
-  const карточки = карточкиST();
-  if (!карточки) return null;
-  const целое = словаИмени(characterName).join(' ');
-  let char = карточки.find(c => c.name && словаИмени(c.name).join(' ') === целое);
-  if (!char && целое && !нужноПолноеИмя(characterName)) char = карточки.find(c => c.name && словаИмени(c.name).join(' ').includes(целое));
-  if (!char) char = карточки.find(c => c.name && всеСловаЕсть(c.name));
-  const номер = номерКарточкиST();
-  if (!char && isPrimary && !нужноПолноеИмя(characterName) && номер !== undefined && номер !== null) char = карточки[номер];
-  if (!char || !char.avatar || char.avatar === 'none') return null;
-
-  let file = char.avatar;
-  if (file.startsWith('http') || file.startsWith('data:')) return { url: file, thumbUrl: file };
-  return адресМиниатюры(file);
+  return null;
 }
 
 // Адрес миниатюры зависит только от имени файла, а спрашивают его на
@@ -276,16 +293,31 @@ export function refreshAvatarFaces(root) {
   const scope = root || document;
   scope.querySelectorAll('[data-ava-name]').forEach(el => {
     const name = el.getAttribute('data-ava-name') || '';
+    if (el.classList.contains('hud-perc-face')) {
+      const src = getAvatarUrl(name, el.getAttribute('data-ava-primary') === '1', true)?.url;
+      const old = el.querySelector('img');
+      if (src && old?.getAttribute('src') === src) return;
+      old?.remove();
+      el.classList.toggle('has-img', !!src);
+      if (src) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.loading = 'lazy';
+        img.onerror = () => { if (img.parentNode === el) { el.classList.remove('has-img'); img.remove(); } };
+        img.src = src;
+        el.append(img);
+      }
+      return;
+    }
     let url = el.getAttribute('data-ava-role') === 'user'
-      ? (settings.avatarUserImg || getUserAvatarUrl())
-      : overrideAvatarUrl(name);
+      ? (наборАватарок().avatarUserImg || getUserAvatarUrl())
+      : el.hasAttribute('data-ava-primary') ? getAvatarUrl(name, el.getAttribute('data-ava-primary') === '1', true)?.url : overrideAvatarUrl(name);
     // Аватарка, которую HUD нашёл в Таверне сам (карточка персонажа,
     // собеседник в журнале звонков), тоже обновляется: картинку персонажа
     // могли поменять, пока карточка висит в чате.
-    if (!url && el.hasAttribute('data-ava-auto')) {
+    if (!url && el.hasAttribute('data-ava-auto') && !el.hasAttribute('data-ava-primary')) {
       // Как при отрисовке (фотоПоИмени): иначе у игрока здесь фото пропадало.
-      if (el.getAttribute('data-ava-primary') === '1') { const найдено = getAvatarUrl(name, true); url = найдено && найдено.url; }
-      else url = фотоПоИмени(name);
+      url = фотоПоИмени(name);
     }
     if (el.tagName === 'IMG' || el.classList.contains('hud-avatar-placeholder')) {
       if (el.tagName === 'IMG' && url && el.getAttribute('src') === url) return;
@@ -304,10 +336,10 @@ export function refreshAvatarFaces(root) {
   });
 }
 
-export function getAvatarUrl(characterName, isPrimary = false) {
+export function getAvatarUrl(characterName, isPrimary = false, персонаж = isPrimary) {
   // Ручная аватарка идёт раньше кэша: её меняют в настройках, и результат
   // должен быть виден сразу, без перерисовки всего чата.
-  const manual = overrideAvatarUrl(characterName);
+  const manual = overrideAvatarUrl(characterName, персонаж);
   if (manual) return { url: manual, thumbUrl: manual };
   const searchName = (characterName || '').toLowerCase().trim();
   const cacheKey = searchName + '::' + (isPrimary ? '1' : '0');
@@ -319,10 +351,15 @@ export function getAvatarUrl(characterName, isPrimary = false) {
 
 export function getUserAvatarUrl() {
   // Закреплённая вручную аватарка игрока перекрывает автоопределение.
-  if (settings.avatarUserImg) return settings.avatarUserImg;
+  if (наборАватарок().avatarUserImg) return наборАватарок().avatarUserImg;
   const годный = (src) => src && !src.includes('undefined') && !/(^|\/)none$/.test(src) ? src : null;
   const изУзла = (el) => el && годный(el.src || (el.style && el.style.backgroundImage ? el.style.backgroundImage.replace(/url\(['"]?|['"]?\)/g, '') : ''));
   try {
+      const активная = файлПерсоны(контекстST());
+      if (активная && активная !== 'none') {
+        if (/^(https?:|data:|\/)/.test(активная)) return активная;
+        return '/thumbnail?type=persona&file=' + encodeURIComponent(активная);
+      }
       // 1. Выбранная персона в панели Таверны — самое точное, но разметка
       //    панели меняется от версии к версии.
       for (const sel of ['#user_avatar_block .avatar.selected img', '#user_avatar_block .avatar_img.selected', '.selected_avatar img', '#avatar_img_me']) {

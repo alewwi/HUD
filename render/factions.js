@@ -9,14 +9,14 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.90.73';
-import { settings } from '../settings.js?v=23.90.73';
-import { namesLikelySame } from '../names.js?v=23.90.73';
-import { раскрывашка } from './fold.js?v=23.90.73';
-import { видМираСтарины } from './medieval-views.js?v=23.90.73';
-import { видБлока } from './views.js?v=23.90.73';
-import { подЗамками, замокСтроки, кнопкаЗамка } from './faction-locks.js?v=23.90.73';
-import { безЛюдей } from '../faction-groups.js?v=23.90.73';
+import { escapeHtml } from '../utils.js?v=23.90.74';
+import { settings } from '../settings.js?v=23.90.74';
+import { namesLikelySame } from '../names.js?v=23.90.74';
+import { раскрывашка } from './fold.js?v=23.90.74';
+import { видМираСтарины } from './medieval-views.js?v=23.90.74';
+import { видБлока } from './views.js?v=23.90.74';
+import { подЗамками, замокСтроки, кнопкаЗамка } from './faction-locks.js?v=23.90.74';
+import { безЛюдей } from '../faction-groups.js?v=23.90.74';
 
 /** «Гильдия | Лилиан | 80 | уважают | за что» → { кто, к, число, как, почему }. */
 export function разобратьФракцию(строка) {
@@ -280,12 +280,12 @@ function видГруппы(список, вид, uid, цель, имяЦели)
  * номер хода, замки — свои замки примера (render/faction-locks.js); люди — имена
  * из HUD: строка про персонажа не показывается.
  */
-export function блокФракций(строки, { игрок = '', персонаж = '', история = [], полная = null, uid = 'rep', индекс = Infinity, замки = null, люди = [] } = {}) {
+export function блокФракций(строки, { доОкна = null, игрок = '', персонаж = '', история = [], полная = null, uid = 'rep', индекс = Infinity, замки = null, люди = [] } = {}) {
   const режим = settings.factions || 'user';
   if (режим === 'off') return '';
   const ход = Number.isFinite(индекс) ? индекс : Infinity;
   // Персонаж — не фракция (faction-groups.js): люди — имена из HUD.
-  const фракции = безЛюдей(подЗамками(Array.isArray(строки) ? строки : [], ход, замки), люди).map(с => {
+  let фракции = безЛюдей(подЗамками(Array.isArray(строки) ? строки : [], ход, замки), люди).map(с => {
     const ф = разобратьФракцию(с);
     if (!ф) return null;
     const замок = замокСтроки(с, ход, замки);
@@ -294,7 +294,12 @@ export function блокФракций(строки, { игрок = '', перс
   if (!фракции.length) return '';
   const сдвиги = сдвигиФракций(история, игрок, персонаж, режим);
   // Сверху — кто менялся последним; в один ход — у кого число больше.
-  const когда = свежестьФракций([...(Array.isArray(полная) ? полная : история), { строки: фракции.map(ф => ф.строка) }], игрок, персонаж, режим);
+  // Старый HUD хранит полный список даже при переносе без изменений.
+  // Срез перед окном нужен только для сравнения, в подробности он не попадает.
+  const ходы = Array.isArray(полная) ? полная : история;
+  const когда = свежестьФракций([...(доОкна ? [доОкна] : []), ...ходы, { строки: фракции.map(ф => ф.строка) }], игрок, персонаж, режим);
+  if (доОкна) фракции = фракции.filter(ф => когда(ф) > 0);
+  if (!фракции.length) return '';
   const свежесть = new Map(фракции.map(ф => [ф, когда(ф)]));
   const поСвежести = (а, б) => свежесть.get(б) - свежесть.get(а) || (б.число ?? -999) - (а.число ?? -999);
   const вид = ВИДЫ_ФРАКЦИЙ.includes(settings.factionsView) ? settings.factionsView : 'classic';

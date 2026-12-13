@@ -17,6 +17,18 @@ const С = await import('file:///' + path.join(КОРЕНЬ, 'settings-sync.js')
 let всего = 0, провалов = 0;
 const проверить = (что, ок, подробно = '') => { всего++; if (!ок) { провалов++; console.log('✗', что, подробно); } else console.log('✓', что); };
 
+{
+  const a = { avatarProfiles: { bot: { at: 10, avatarCharImg: 'a' }, user: { at: 8, avatarUserImg: 'old' } }, keyTimes: { avatarProfiles: 25 } };
+  const b = { avatarProfiles: { bot: { at: 9, avatarCharImg: 'old' }, user: { at: 12, avatarUserImg: '' }, other: { at: 15, avatarOverrides: [] } }, keyTimes: { avatarProfiles: 15 } };
+  const r = С.слить(a, b);
+  проверить('аватарки разных ботов объединяются', a.avatarProfiles.other.at === 15 && a.avatarProfiles.bot.avatarCharImg === 'a');
+  проверить('удаление портрета персоны учитывается даже при более старом общем времени', a.avatarProfiles.user.avatarUserImg === '');
+  проверить('вкладка с собственными и чужими правками и принимает, и отдаёт', r.пришло.includes('avatarProfiles') && r.ушло.includes('avatarProfiles'));
+  С.слить(b, a);
+  const repeat = С.слить(a, b);
+  проверить('нет бесконечной пересылки аватарок', !repeat.пришло.length && !repeat.ушло.length);
+}
+
 // Два устройства с одинаковыми настройками.
 const база = () => ({ savedAt: 100, theme: 'noir', prompt: 'A', limit: 5, list: [1, 2], chatLooks: {}, chatLooksGone: {} });
 const пк = база(), тел = база();

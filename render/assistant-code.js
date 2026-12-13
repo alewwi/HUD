@@ -11,11 +11,11 @@
 //
 // Ссылка на источник (`(сообщение #214; HUD: Флаги)`) — сноска: тише текста, сообщение в ней открывается.
 
-import { escapeHtml } from '../utils.js?v=23.90.73';
-import { подписьКлюча, заголовокБлока } from '../block-edit.js?v=23.90.73';
-import { т } from '../i18n.js?v=23.90.73';
-import { меньшеДвижения } from '../settings.js?v=23.90.73';
-import { ЗНАЧКИ } from './assistant-parts.js?v=23.90.73';
+import { escapeHtml } from '../utils.js?v=23.90.74';
+import { подписьКлюча, заголовокБлока } from '../block-edit.js?v=23.90.74';
+import { т } from '../i18n.js?v=23.90.74';
+import { меньшеДвижения } from '../settings.js?v=23.90.74';
+import { ЗНАЧКИ } from './assistant-parts.js?v=23.90.74';
 
 const СТРОК_СРАЗУ = 10;     // длиннее — распечатка свёрнута
 const ЛЮДИ = new Set(['cs', 'bb']);
