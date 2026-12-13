@@ -1,6 +1,7 @@
-import { т } from './i18n.js?v=23.90.73-omega.1';
+import { сохранитьФото } from './avatar-storage.js?v=23.90.74-omega.1';
+import { т } from './i18n.js?v=23.90.74-omega.1';
 
-// До подтверждения исходник живёт только в диалоге. В настройки идёт квадрат 128 px.
+// До подтверждения исходник живёт только в диалоге. Новые портреты сохраняем квадратом 256 px.
 export function выбратьАватарку(имя = '', исходник = '', portrait = null) {
   return new Promise(resolve => {
     const d = document.createElement('dialog');
@@ -31,7 +32,7 @@ export function выбратьАватарку(имя = '', исходник = '
     }
     if (имя) {
       const note = document.createElement('small');
-      note.textContent = т('Аватарка изменится во всех чатах HUD.');
+      note.textContent = т('Портрет персонажа привязан к боту, портрет игрока — к его текущей персоне у этого бота.');
       q('strong').after(note);
     }
     file.textContent = т('Из файла'); paste.textContent = т('Из буфера');
@@ -79,7 +80,7 @@ export function выбратьАватарку(имя = '', исходник = '
         let blob = await source;
         if (token !== serial) return;
         if (typeof blob === 'string') {
-          const u = new URL(blob);
+          const u = new URL(blob, location.href);
           if (!['https:', 'http:'].includes(u.protocol) && !blob.startsWith('data:image/')) throw Error();
           const timer = setTimeout(() => controller.abort(), 20000);
           try { blob = await download(u, controller.signal); } finally { clearTimeout(timer); }
@@ -125,17 +126,24 @@ export function выбратьАватарку(имя = '', исходник = '
       if (dir) { e.preventDefault(); x += dir[0]*side/40; y += dir[1]*side/40; draw(); }
     };
     cancel.onclick = () => d.close();
-    save.onclick = () => {
-      if (portrait && original && Number(zoom.value) === 1 && image.width === image.height) {
-        result = { img: portrait.img, names: names.value };
-        d.close();
-        return;
+    save.onclick = async () => {
+      const token = ++serial;
+      let src = portrait?.img;
+      if (!original || Number(zoom.value) !== 1 || image.width !== image.height) {
+        const out = document.createElement('canvas');
+        out.width = out.height = 256; draw(out);
+        src = out.toDataURL('image/webp', .82);
+        if (!src.startsWith('data:image/webp')) src = out.toDataURL('image/jpeg', .82);
       }
-      const out = document.createElement('canvas');
-      out.width = out.height = 128; draw(out);
-      result = out.toDataURL('image/webp', .82);
-      if (!result.startsWith('data:image/webp')) result = out.toDataURL('image/jpeg', .82);
-      if (portrait) result = { img: result, names: names.value };
+      // Не закрываем диалог до проверки файла. Отмена во время загрузки
+      // не должна менять портрет или восстанавливать удалённую запись.
+      for (const el of [file, input, paste, url, load, zoom, names, save]) el.disabled = true;
+      d.onpaste = null;
+      canvas.onpointerdown = canvas.onpointermove = canvas.onkeydown = null;
+      status.textContent = т('Сохраняю аватарку…');
+      const img = await сохранитьФото(src);
+      if (!d.open || token !== serial) return;
+      result = portrait ? { img, names: names.value } : img;
       d.close();
     };
     d.onclose = () => { ++serial; request?.abort(); image?.close(); d.remove(); resolve(result); };

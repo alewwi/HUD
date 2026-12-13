@@ -98,6 +98,26 @@ export function слить(свои, чужие, { исключить = null, с
       if (tу > tч) ушло.push(k);
       continue;
     }
+    // Каждый бот и каждая персона имеют свой набор. Удаление фото оставляет
+    // запись с пустым полем и новой меткой, поэтому оно тоже синхронизируется.
+    if (k === 'avatarProfiles' && у && ч) {
+      const мои = объект(свои[k]), их = объект(чужие[k]);
+      const итог = { ...мои };
+      let взять = false, отдать = false;
+      for (const id of new Set([...Object.keys(мои), ...Object.keys(их)])) {
+        const a = мои[id], b = их[id];
+        if (отпечаток(a) === отпечаток(b)) continue;
+        const ta = Number(a?.at) || 0, tb = Number(b?.at) || 0;
+        if (!a || (b && (tb > ta || (ta === tb && (tч > tу || (tч === tу && чужиеПозже)))))) {
+          Object.defineProperty(итог, id, { value: копия(b), enumerable: true, writable: true, configurable: true });
+          взять = true;
+        } else отдать = true;
+      }
+      if (взять) { свои[k] = итог; пришло.push(k); }
+      if (отдать || tу > tч) ушло.push(k);
+      тС[k] = Math.max(tу, tч);
+      continue;
+    }
     if (tч === tу && своиПриРавных && своиПриРавных.has(k)) continue;
     // Ключ пропал у них — удаляем, только если его там убрали позже нашей правки.
     const ихВерх = tч > tу || (tч === tу && чужиеПозже && ч);
@@ -165,7 +185,7 @@ export function синхронизировать() {
   if (!связь) return Promise.resolve();
   if (идёт) { ещё = true; return идёт; }
   последняя = Date.now();
-  идёт = (async () => {
+  const обмен = async () => {
     let чужие;
     try { чужие = await прочитать(); } catch (e) {
       // Файла не достать (старая Таверна, нет связи) — как раньше: копия в settings.json.
@@ -188,7 +208,10 @@ export function синхронизировать() {
       try { await записать(данные); } catch (e) { console.warn('[TavernOS HUD] синхронизация настроек: файл не записан', e); }
       try { связь.наСервер(связь.копия()); } catch (_) { /* в другой раз */ }
     }
-  })().finally(() => { идёт = null; if (ещё) { ещё = false; запланировать(300); } });
+  };
+  // Вкладки одного браузера читают и записывают общий файл по очереди.
+  const locks = globalThis.navigator?.locks;
+  идёт = (locks ? locks.request('tavernos-hud-settings', обмен) : обмен()).finally(() => { идёт = null; if (ещё) { ещё = false; запланировать(300); } });
   return идёт;
 }
 

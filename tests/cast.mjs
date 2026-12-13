@@ -433,5 +433,37 @@ const пр = fs.readFileSync(path.join(КОРЕНЬ, 'prompt.js'), 'utf8');
   // Кубик: ровно 0% — порог 0, малый настоящий шанс не исчезает.
   проверить('порог кубика: 0 → 0, 0,3% → 1, 33% → 33', F.порогКубика(0) === 0 && F.порогКубика(0.003) === 1 && F.порогКубика(0.33) === 33 && F.порогКубика(NaN) === 0);
 }
+{
+  const A = await м('avatars.js');
+  ctx = { ...ctx, groupId: null, characters: ['a.png','b.png'].map(avatar => ({ name: 'Иван', avatar })), characterId: 0, name2: 'Иван', userAvatar: 'u1.png' };
+  A.сменаПортретов();
+  const доЧтения = JSON.stringify(settings.avatarProfiles);
+  A.getUserAvatarUrl();
+  A.getAvatarUrl('Иван', true);
+  проверить('просмотр не помечает наборы изменёнными', JSON.stringify(settings.avatarProfiles) === доЧтения);
+  A.назначитьПортрет('Котик', false, '/cat.png', 'Котик, Барсик');
+  A.назначитьПортрет(ctx.name1, true, '/my.png', 'Иван');
+  проверить('явная роль бота важнее псевдонима игрока', A.getAvatarUrl('Иван', true)?.url.includes('a.png') && A.overrideAvatarUrl('Иван') === '/my.png');
+  settings.avatarProfiles = JSON.parse(JSON.stringify(settings.avatarProfiles));
+  ctx.userAvatar = 'u2.png';
+  A.сменаПортретов();
+  проверить('другая персона с тем же именем получает своё фото', A.getUserAvatarUrl()?.includes('u2.png') && A.overrideAvatarUrl('Котик') === '/cat.png');
+  ctx.characterId = 1;
+  ctx.userAvatar = 'u1.png';
+  A.сменаПортретов();
+  проверить('одноимённый бот не наследует портреты и псевдонимы', !A.overrideAvatarUrl('Котик') && !A.overrideAvatarUrl('Барсик') && A.getAvatarUrl('Иван', true)?.url.includes('b.png') && A.getUserAvatarUrl()?.includes('u1.png'));
+  ctx.characterId = 0;
+  ctx.chatId = 'other';
+  ctx.groups = [{ id: 'g', members: ['a.png','b.png'] }];
+  ctx.groupId = 'g';
+  A.сменаПортретов();
+  проверить('в группе для тёзок нет случайного фото', !A.getAvatarUrl('Иван', true) && !A.overrideAvatarUrl('Котик'));
+  ctx.groups[0].members.shift();
+  A.сменаПортретов();
+  проверить('группа учитывает только участников', A.getAvatarUrl('Иван', true)?.url.includes('b.png'));
+  ctx.groupId = null;
+  A.сменаПортретов();
+  проверить('возврат к боту и персоне в другом чате', A.overrideAvatarUrl('Барсик') === '/cat.png' && A.getUserAvatarUrl() === '/my.png');
+}
 console.log(`\nпроверок: ${всего}, провалов: ${провалов}`);
 process.exitCode = провалов ? 1 : 0;
