@@ -4,6 +4,12 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.74-species.1 — 2026-12-13
+
+- HUD uses the active SillyTavern persona’s photo again. Each character and group has a separate avatar list. Custom player portraits follow the selected persona for that character. You can copy the previous shared list in Avatars.
+- Custom portraits move to the TavernOS-HUD-avatars folder on your SillyTavern server. Identical files share one copy. New portraits are saved at 256 × 256. Check avatar storage shows how much space you can reclaim and asks before deleting files.
+- World shows factions whose reputation appeared or changed in the last 50 messages up to and including the selected turn. The archive keeps the full history.
+
 ## 23.90.73-species.1 — 2026-12-13
 
 - The gallery and conversations only show image generation and photo details when a compatible Phone-ST Ness Fork is enabled. You can still upload your own photos and view saved images.

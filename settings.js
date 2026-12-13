@@ -780,6 +780,7 @@ export const defaultSettings = {
   // avatarChar* и avatarUser* — страховка: SillyTavern отдаёт аватарку
   // персонажа по последнему сообщению бота, и если первым в блоке оказался
   // NPC, ему доставалось фото {{char}}. Закреплённые имена это исключают.
+  avatarProfiles: {},
   avatarOverrides: [],
   avatarCharImg: '', avatarCharNames: '',
   avatarUserImg: '', avatarUserNames: '',
@@ -956,6 +957,52 @@ export function hexToRgba(hex, alpha) {
 // Присваивать `settings = ...` нельзя — импортированная привязка только на чтение.
 // Меняй поля (`settings.foo = ...`) или Object.assign(settings, ...).
 export const settings = createDefaultSettings();
+
+// Файл карточки устойчив к переименованию и сортировке. В группе один набор NPC.
+// До подключения Таверны (в том числе в воркере) передаются обычные поля.
+let ботАватарок = '', персонаАватарок = '', текущийНабор;
+export function выбратьНаборАватарок(ctx, файл) {
+  const c = ctx?.characters?.[ctx.characterId];
+  const бот = ctx?.groupId != null && ctx.groupId !== '' ? ['group', ctx.groupId]
+    : c?.avatar && c.avatar !== 'none' ? ['bot', c.avatar]
+    : ['chat', ctx?.chatId || ctx?.name2 || ''];
+  const ключ = JSON.stringify(бот);
+  const персона = JSON.stringify([...бот, файл || ctx?.name1 || '']);
+  const смена = ключ !== ботАватарок || персона !== персонаАватарок;
+  ботАватарок = ключ;
+  персонаАватарок = персона;
+  return смена;
+}
+
+// Чтение карточки не должно менять отпечаток настроек при синхронизации.
+const пустыеПортреты = Object.freeze([]);
+export function наборАватарок() {
+  if (!ботАватарок) return settings;
+  const наборы = settings.avatarProfiles ??= {};
+  const ключ = ботАватарок, персона = персонаАватарок;
+  if (текущийНабор?.наборы === наборы && текущийНабор.персона === персона) return текущийНабор;
+  // Метка только на ручной правке. Фоновая замена data URL на ссылку
+  // не должна побеждать более новую правку с другого устройства.
+  const правка = id => {
+    const запись = наборы[id] ??= {};
+    запись.at = Math.max(Date.now(), (Number(запись.at) || 0) + 1);
+    return запись;
+  };
+  const бот = () => правка(ключ);
+  const игрок = () => правка(персона);
+  return текущийНабор = { наборы, ключ, персона, отметитьNPC: бот,
+    get avatarOverrides() { return наборы[ключ]?.avatarOverrides ?? пустыеПортреты; },
+    set avatarOverrides(v) { бот().avatarOverrides = v; },
+    get avatarCharImg() { return наборы[ключ]?.avatarCharImg || ''; },
+    set avatarCharImg(v) { бот().avatarCharImg = v; },
+    get avatarCharNames() { return наборы[ключ]?.avatarCharNames || ''; },
+    set avatarCharNames(v) { бот().avatarCharNames = v; },
+    get avatarUserImg() { return наборы[персона]?.avatarUserImg || ''; },
+    set avatarUserImg(v) { игрок().avatarUserImg = v; },
+    get avatarUserNames() { return наборы[персона]?.avatarUserNames || ''; },
+    set avatarUserNames(v) { игрок().avatarUserNames = v; },
+  };
+}
 
 // «Авто (по теме)» у украшений из тем (Кастомизация → Вид блоков): значение
 // берётся по выбранной теме. Тема не в списке — украшение выключено.

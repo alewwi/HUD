@@ -10,8 +10,8 @@
 // "Майкл Смит", "Michael Smith" и т.п. Граф сначала собирает все реальные
 // имена, затем пытается сопоставить каждую ссылку с уже существующим узлом,
 // и только после этого создаёт новый узел.
-import { известнаяФамилия, нужноПолноеИмя, иероглифыИКана, разборВосточногоИмени, ОБЩИЕ_СЛОВА, словоИмени } from './korean-names.js?v=23.90.73-species.1';
-import { settings } from './settings.js?v=23.90.73-species.1';
+import { известнаяФамилия, нужноПолноеИмя, иероглифыИКана, разборВосточногоИмени, ОБЩИЕ_СЛОВА, словоИмени } from './korean-names.js?v=23.90.74-species.1';
+import { наборАватарок } from './settings.js?v=23.90.74-species.1';
 
 export function normalizeNameText(name) {
   return String(name ?? '')
@@ -121,8 +121,9 @@ function nameVariants(name) {
 // Списки читаются заново, только когда настройки изменились.
 let подписьСписков = null, спискиАватарок = [];
 function группыАватарок() {
-  const сырые = [settings.avatarCharNames, settings.avatarUserNames]
-    .concat((Array.isArray(settings.avatarOverrides) ? settings.avatarOverrides : []).map(з => з && з.names));
+  const портреты = наборАватарок();
+  const сырые = [портреты.avatarCharNames, портреты.avatarUserNames]
+    .concat((Array.isArray(портреты.avatarOverrides) ? портреты.avatarOverrides : []).map(з => з && з.names));
   const подпись = JSON.stringify(сырые);
   if (подпись !== подписьСписков) {
     подписьСписков = подпись;
@@ -148,12 +149,13 @@ const памятьСравнений = new Map();
 const ПРЕДЕЛ_ПАМЯТИ = 20000;
 let былиСписки = null;
 function сверитьСписки() {
+  const портреты = наборАватарок();
   try {
-    const о = Array.isArray(settings.avatarOverrides) ? settings.avatarOverrides : [];
+    const о = Array.isArray(портреты.avatarOverrides) ? портреты.avatarOverrides : [];
     const б = былиСписки;
-    const те = б && б.ch === settings.avatarCharNames && б.us === settings.avatarUserNames && б.n === о.length && о.every((з, i) => (з && з.names) === б.имена[i]);
+    const те = б && б.ch === портреты.avatarCharNames && б.us === портреты.avatarUserNames && б.n === о.length && о.every((з, i) => (з && з.names) === б.имена[i]);
     if (те) return;
-    былиСписки = { ch: settings.avatarCharNames, us: settings.avatarUserNames, n: о.length, имена: о.map(з => з && з.names) };
+    былиСписки = { ch: портреты.avatarCharNames, us: портреты.avatarUserNames, n: о.length, имена: о.map(з => з && з.names) };
     группыАватарок();
   } catch (_) { /* без настроек — как раньше */ }
 }
