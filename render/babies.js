@@ -15,14 +15,14 @@
 // Оформление — детское: у девочек бантики и куколки, у мальчиков машинки и
 // динозавры (css/family.css).
 
-import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.75';
-import { английский } from '../i18n.js?v=23.90.75';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.75';
-import { settings } from '../settings.js?v=23.90.75';
-import { роды, деньРодов, малышиБезРодов, деньРожденияМалыша, поправитьДатуРодов, дм, спорВозраста, забытьСпорВозраста, решитьСпорВозраста } from './conception.js?v=23.90.75';
-import { часовМежду } from './fertility.js?v=23.90.75';
-import { buildCharacterHTML } from './character.js?v=23.90.75';
-import { видСемьи, видТрекера, видУхода, подсказкаВехи } from './family-views.js?v=23.90.75';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.76';
+import { английский } from '../i18n.js?v=23.90.76';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.76';
+import { settings } from '../settings.js?v=23.90.76';
+import { роды, деньРодов, малышиБезРодов, деньРожденияМалыша, поправитьДатуРодов, дм, спорВозраста, забытьСпорВозраста, решитьСпорВозраста } from './conception.js?v=23.90.76';
+import { часовМежду } from './fertility.js?v=23.90.76';
+import { buildCharacterHTML } from './character.js?v=23.90.76';
+import { видСемьи, видТрекера, видУхода, подсказкаВехи } from './family-views.js?v=23.90.76';
 
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто)$/i.test(String(v).trim());
 const текст = (о, к) => снятьЗаглушки(flattenFieldValue(о && о[к]));
@@ -509,7 +509,7 @@ export function buildBabiesHTML(babies, uid, active, сцена = {}) {
   }).join('');
 
   const вкладки = малыши.length > 1
-    ? `<div class="hud-kid-tabs" role="tablist">${малыши.map((р, i) => `<button type="button" class="hud-kid-tab is-${р.вид}${i === 0 ? ' is-on' : ''}" data-kid="${i}" role="tab">${escapeHtml(р.имя)}${р.спор ? '<i class="ask" title="Возраст не сходится">?</i>' : ''}</button>`).join('')}</div>` : '';
+    ? `<div class="hud-kid-tabs" role="tablist">${малыши.map((р, i) => `<button type="button" class="hud-kid-tab is-${р.вид}${i === 0 ? ' is-on' : ''}" data-kid="${i}" role="tab"><span>${escapeHtml(р.имя)}</span>${р.спор ? '<i class="ask" title="Возраст не сходится">?</i>' : ''}</button>`).join('')}</div>` : '';
   const ушли = выросли.length ? `<p class="hud-kid-grown">${выросли.map(р => `${escapeHtml(р.имя)} уже ${возрастСловами(р.д)}`).join(', ')} — дальше в карточках персонажей.</p>` : '';
 
   return `<div class="hud-tab-content ${active ? 'active' : ''}" id="content-${uid}"><div class="hud-kids">`

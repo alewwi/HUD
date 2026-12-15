@@ -10,33 +10,33 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.75';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.75';
-import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.75';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.75';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.75';
+import { settings } from './settings.js?v=23.90.76';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.76';
+import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.76';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.76';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.76';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.75';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.75';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.75';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.75';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.75';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.75';
-import { возрастТочно } from './render/babies.js?v=23.90.75';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.75';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.75';
-import { сжатьСхему } from './compact-fields.js?v=23.90.75';
-import { короткийПромпт } from './prompt-short.js?v=23.90.75';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.75';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.75';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.75';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.75';
-import { полДляМодели } from './manual-gender.js?v=23.90.75';
-import { правилоСостава } from './cast.js?v=23.90.75';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.75';
-import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.75';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.75';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.75';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.76';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.76';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.76';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.76';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.76';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.76';
+import { возрастТочно } from './render/babies.js?v=23.90.76';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.76';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.76';
+import { сжатьСхему } from './compact-fields.js?v=23.90.76';
+import { короткийПромпт } from './prompt-short.js?v=23.90.76';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.76';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.76';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.76';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.76';
+import { полДляМодели } from './manual-gender.js?v=23.90.76';
+import { правилоСостава } from './cast.js?v=23.90.76';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.76';
+import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.76';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.76';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.76';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.

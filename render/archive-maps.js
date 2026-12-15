@@ -11,13 +11,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.90.75';
-import { ико } from './view-icons.js?v=23.90.75';
-import { normalizeDiaryMood, ТЕМЫ_ДНЕВНИКА } from './diary.js?v=23.90.75';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.75';
-import { английский } from '../i18n.js?v=23.90.75';
+import { escapeHtml } from '../utils.js?v=23.90.76';
+import { ико } from './view-icons.js?v=23.90.76';
+import { normalizeDiaryMood, ТЕМЫ_ДНЕВНИКА } from './diary.js?v=23.90.76';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.76';
+import { английский } from '../i18n.js?v=23.90.76';
 // Порции и «Ещё» — общие с остальными вкладками (цикл импорта: зовутся только при показе).
-import { порцией } from './archive.js?v=23.90.75';
+import { порцией } from './archive.js?v=23.90.76';
 // Подписи «Где кто живёт» — сразу на языке интерфейса (языки из таблиц — английские).
 const L = (ru, en) => (английский() ? en : ru);
 

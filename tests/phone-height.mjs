@@ -116,6 +116,36 @@ const разметка2 = пс.разметкаНастроек(null);
 проверить('своя высота выше конца ползунка — ползунок раздвигается, сброс доступен',
   /data-pset-height="pc" min="360" max="1100" step="10" value="1100"/.test(разметка2) && /data-pset-height-reset="pc">/.test(разметка2));
 settings.phoneHeight = 0;
+{
+  const { следитьЗаЭкраномТелефона } = await import('file:///' + ROOT + 'render/phone-home-edit.js?v=' + версия);
+  const вызовы = [], цели = new Set();
+  globalThis.ResizeObserver = class {
+    constructor(fn) { вызовы.push(fn); }
+    observe(el) { цели.add(el); }
+    unobserve(el) { цели.delete(el); }
+  };
+  let замеры = 0, приложение = null;
+  const аппарат = { querySelector: () => приложение };
+  const экран = { isConnected: true, clientWidth: 0, clientHeight: 466,
+    closest: s => s === '.hud-phone-unlocked' ? аппарат : null,
+    getClientRects: () => [{}], querySelectorAll() { замеры++; return []; } };
+  const карта = { querySelectorAll: () => [экран] };
+  следитьЗаЭкраномТелефона(карта);
+  следитьЗаЭкраномТелефона(карта);
+  вызовы[0]();
+  проверить('скрытый экран ждёт размера и наблюдается один раз', вызовы.length === 1 && цели.has(экран) && !замеры);
+  экран.clientWidth = 227;
+  вызовы[0]();
+  проверить('разблокировка запускает раскладку без касания', замеры === 1);
+  приложение = {};
+  экран.clientWidth = 300;
+  вызовы[0]();
+  проверить('при изменении ширины в приложении ждём возврата домой', замеры === 1 && цели.has(приложение));
+  приложение = null;
+  вызовы[0]();
+  проверить('возврат домой запускает расчёт и снимает наблюдение с приложения', замеры === 2 && цели.size === 1);
+  delete globalThis.ResizeObserver;
+}
 проверить('ползунок пишет на отпускании, а тянется вживую; «Стандартная» снимает переменную сама',
   /if \(цель\.dataset\.psetHeight\) \{ записатьВысоту\(цель, false\); return true; \}/.test(psSrc)
   && /if \(цель\.dataset\.psetHeight\) \{ записатьВысоту\(цель, true\); return true; \}/.test(psSrc)
