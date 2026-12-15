@@ -6,6 +6,22 @@
 // Шаблоны — для строк с числами и вставками («3 трека», «с хода 5»).
 
 export const СЛОВАРЬ_EN = {
+  "Семейное дерево": "Family tree",
+  "Создать семейное дерево": "Create a family tree",
+  "Редактировать дерево": "Edit family tree",
+  "Добавить связь": "Add relationship",
+  "Новое имя": "New name",
+  "Изменить": "Edit",
+  "Применить и продолжить": "Apply and continue",
+  "Удалены до ручного добавления": "Removed until added manually",
+  "Введите оба имени.": "Enter both names.",
+  "Выберите двух разных людей.": "Choose two different people.",
+  "Выберите родство.": "Select a relationship.",
+  "Такая пара уже есть. Измените существующую связь.": "This pair already exists. Edit the existing relationship.",
+  "Так человек станет собственным предком.": "This would make a person their own ancestor.",
+  "Выберите человека и укажите, кем он приходится другому. После сохранения HUD не вернёт удалённые связи в этом чате.": "Choose a person and their relationship to someone else. Once saved, deleted relationships stay removed in this chat.",
+  "Чат или дерево изменились. Откройте редактор заново.": "The chat or tree changed. Reopen the editor.",
+  "брат или сестра": "sibling",
   "Провайдер сообщил о блокировке или отказе. Повышать лимит из-за этого не нужно.": "The provider reported a block or refusal. Raising the limit will not help.",
   "Запрос не поместился в контекст модели. Сократите историю и дополнительные материалы.": "The request exceeded the context window. Reduce history and extra materials.",
   "Провайдер сообщил о достижении лимита ответа.": "The provider reported that the output limit was reached.",

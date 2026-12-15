@@ -7,16 +7,16 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.77-omega.1';
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.77-omega.1';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.77-omega.1';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.77-omega.1';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.77-omega.1';
-import { settings } from '../settings.js?v=23.90.77-omega.1';
-import { ответыПроДядей } from './family-asks.js?v=23.90.77-omega.1';
-import { законностьДляДрева } from './medieval-life.js?v=23.90.77-omega.1';
-import { нормаИмени } from '../archive-names.js?v=23.90.77-omega.1';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.90.77-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.78-omega.1';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.78-omega.1';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.78-omega.1';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.78-omega.1';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.78-omega.1';
+import { settings } from '../settings.js?v=23.90.78-omega.1';
+import { ответыПроДядей, правкиДерева } from './family-asks.js?v=23.90.78-omega.1';
+import { законностьДляДрева } from './medieval-life.js?v=23.90.78-omega.1';
+import { нормаИмени } from '../archive-names.js?v=23.90.78-omega.1';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.90.78-omega.1';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';
@@ -233,8 +233,16 @@ function collectRelationGraph(hudData) {
   return { nodes, edges };
 }
 
+export function создатьДерево(hudData) {
+  if (settings.enableFamilyTree === false) return '';
+  const имена = [getSafeUserName(), ...(hudData?.characters || []).map(c => c?.Имя || c?.N || c?.name)].filter(Boolean);
+  const данные = { узлы: имена.map((имя, i) => [i, имя]), связи: [], люди: [], правки: [] };
+  return `<button type="button" class="hud-be-btn hud-fe-create" data-edit-tree data-family-edit="${encodeURIComponent(JSON.stringify(данные))}">✎ Создать семейное дерево</button>`;
+}
+
 export function hudHasRelations(hudData) {
   if (!hudData) return false;
+  if (settings.enableFamilyTree !== false && правкиДерева().люди.length) return true;
   if (parseRelationList(hudRelField(hudData.user)).length) return true;
   return (hudData.characters || []).some(c => parseRelationList(hudRelField(c)).length);
 }
@@ -618,7 +626,7 @@ function сценаСемьи(семья, рисовать) {
   return `<div class="hud-family-stage${своё ? ' is-own' : ''}"><div class="hud-fam-zoom" role="group" aria-label="Масштаб дерева">`
     + `<button type="button" class="hud-fam-zoom-btn" data-fam-zoom="out" aria-label="Мельче">−</button>`
     + (своё ? '' : `<button type="button" class="hud-fam-zoom-btn is-fit" data-fam-zoom="fit" aria-label="Показать всё дерево"><span class="to-all">Всё дерево</span><span class="to-normal">Обычный размер</span></button>`)
-    + `<button type="button" class="hud-fam-zoom-btn" data-fam-zoom="in" aria-label="Крупнее">+</button></div>`
+    + `<button type="button" class="hud-fam-zoom-btn" data-fam-zoom="in" aria-label="Крупнее">+</button><button type="button" class="hud-fam-zoom-btn" data-edit-tree aria-label="Редактировать дерево">✎</button></div>`
     + (семья.вопросы || []).map(вопросПроДядю).join('')
     + (своё ? `<div class="hud-fam-scroll hud-fam-own">${своё}</div></div>` : `<div class="hud-fam-scroll">${семья.svg}</div></div>`);
 }
@@ -755,7 +763,8 @@ function словоСвязи(подпись, приставка = '') {
 
 export function buildRelGraphHTML(hudData, uid, дайХоды = null, опции = {}) {
   const { nodes, edges } = collectRelationGraph(hudData || {});
-  if (nodes.length < 2 && !edges.length) return '';
+  const правки = settings.enableFamilyTree !== false ? правкиДерева() : null;
+  if (nodes.length < 2 && !edges.length && !правки?.люди.length) return '';
   const { родня, вид: видСвязи } = видыСвязей(nodes, edges, дайХоды, hudData);
 
   // Круг: каждый на своём месте, сверху — игрок. Порядок подбирает
@@ -850,16 +859,19 @@ export function buildRelGraphHTML(hudData, uid, дайХоды = null, опци�
   // Генеалогическое дерево — второй вид того же графа. Появляется, только
   // когда в «Отношениях» нашлось родство.
   let семья = null;
+  const редактор = {};
   if (settings.enableFamilyTree !== false) {
-    try { семья = buildFamilyTree(родня.nodes, родня.edges, markerBase, { дяди: ответыПроДядей(), законность: законностьДляДрева(hudData, getSafeUserName()) }); }
+    try { семья = buildFamilyTree(родня.nodes, родня.edges, markerBase, { дяди: ответыПроДядей(), правки, редактор, законность: законностьДляДрева(hudData, getSafeUserName()) }); }
     catch (err) { console.warn('[TavernOS HUD] Family tree render failed:', err); семья = null; }
   }
 
   // Свой вид графа (Гербы, Рассадка, Гобелен, Матрица): та же рамка, что у
   // прежнего, — «Связи / Семья», в карточке — невысокое окошко, по нажатию —
   // большое окно с масштабом и перетаскиванием. Легенда и строки связей — у вида.
+  const атрибут = редактор.узлы ? ' data-family-edit="' + encodeURIComponent(JSON.stringify(редактор)) + '"' : '';
+  const создать = атрибут && !семья ? '<button type="button" class="hud-be-btn hud-fe-create" data-edit-tree>✎ Создать семейное дерево</button>' : '';
   if (опции.свой) {
-    return `<div class="hud-row full-width"><div class="hud-rel-shell"><div class="hud-rel-graph is-own" data-rel-graph-id="${graphId}">`
+    return `<div class="hud-row full-width"><div class="hud-rel-shell"><div class="hud-rel-graph is-own" data-rel-graph-id="${graphId}"${атрибут}>${создать}`
       + `<div class="hud-rel-toolbar"><div class="hud-rel-heading"><span class="hud-rel-heading-icon">🕸</span><div><strong>Граф отношений</strong><small>${nodes.length} персонажей · ${edges.length} связей</small></div></div>`
       + кнопкиВида(семья)
       + `<button class="hud-rel-graph-close" type="button" aria-label="Закрыть граф отношений">✕</button></div>`
@@ -870,10 +882,10 @@ export function buildRelGraphHTML(hudData, uid, дайХоды = null, опци�
 
   // Наконечник — только у связи с одной стороны: у взаимной направление не
   // важно, а две стрелки на линии только шумели. В единицах графа, не толщины.
-  let svg = `<div class="hud-rel-graph is-v2" data-rel-graph-id="${graphId}" title="Нажмите на персонажа или связь для подробностей">
+  let svg = `<div class="hud-rel-graph is-v2" data-rel-graph-id="${graphId}"${атрибут} title="Нажмите на персонажа или связь для подробностей">
     <div class="hud-rel-toolbar">
       <div class="hud-rel-heading"><span class="hud-rel-heading-icon">🕸</span><div><strong>Граф отношений</strong><small>${nodes.length} персонажей · ${edges.length} связей</small></div></div>
-      ${кнопкиВида(семья)}
+      ${создать}${кнопкиВида(семья)}
       <button class="hud-rel-graph-close" type="button" aria-label="Закрыть граф отношений">✕</button>
     </div>
     <div class="hud-rel-stage">

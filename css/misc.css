@@ -8587,3 +8587,16 @@ dialog.hud-avatar-crop {
   border: 1px solid var(--hud-border, #8885); border-radius: 8px;
 }
 #hud-settings-wrapper .hud-search-link:focus-visible { border-color: var(--hud-accent, currentColor); }
+
+/* Правки в «Память → Семья» */
+.hud-os-card:not(.hud-edit-mode) .hud-fe-create { display: none !important; }
+.hud-fe, .hud-fe-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.hud-fe-field { gap: 4px; font-weight: 600; }
+.hud-fe .hud-be-input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 40px; }
+.hud-fe [hidden], .hud-fe-error:empty { display: none !important; }
+.hud-fe-error { color: #e96c76; }
+.hud-fe-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); padding-top: 10px; }
+.hud-fe-row strong { grid-column: 1 / -1; }
+.hud-fe .hud-be-btn { min-height: 38px; white-space: normal; }
+.hud-fe-row button:last-child { color: #dc7382; }
+.hud-rel-graph.is-expanded .hud-fam-node:not(.is-unknown), .hud-edit-mode .hud-family-stage [data-gn] { cursor: pointer; }

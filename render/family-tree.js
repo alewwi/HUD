@@ -8,10 +8,10 @@
 // Модуль не знает про граф отношений: получает готовые узлы и рёбра и отдаёт
 // SVG. Так нет круговой зависимости с relations-graph.js.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.77-omega.1';
-import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.90.77-omega.1';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.77-omega.1';
-import { найтиПоИмени } from '../names.js?v=23.90.77-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.78-omega.1';
+import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.90.78-omega.1';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.78-omega.1';
+import { найтиПоИмени } from '../names.js?v=23.90.78-omega.1';
 
 // Кем «кому» приходится тому, у кого записано отношение. Ищем только в
 // первых словах: дальше идёт чувство, где «любит как сына» или «брат по
@@ -25,9 +25,9 @@ const РОДСТВО = [
   ['grandchild', /^(?:внук|внучка|правнук|правнучка|grandson|granddaughter|grandchild)$/],
   // Приёмные (foster, adopted, опекун, воспитанник) — семья, но не кровь:
   // родствоВНачале помечает их «приёмный», и в древе связь пунктирная.
-  ['parent', /^(?:отец|папа|мать|мама|отчим|мачеха|приемный отец|приемная мать|приемный папа|приемная мама|приемный родитель|опекун|опекунша|father|mother|dad|mom|parent|step[- ]?(?:father|mother|dad|mom|parent)|(?:foster|adoptive|adopted)[- ]?(?:father|mother|dad|mom|parent))$/],
+  ['parent', /^(?:отец|папа|мать|мама|родитель|отчим|мачеха|приемный отец|приемная мать|приемный папа|приемная мама|приемный родитель|опекун|опекунша|father|mother|dad|mom|parent|step[- ]?(?:father|mother|dad|mom|parent)|(?:foster|adoptive|adopted)[- ]?(?:father|mother|dad|mom|parent))$/],
   ['child', /^(?:сын|сынок|дочь|дочка|пасынок|падчерица|приемный сын|приемная дочь|приемный ребенок|воспитанник|воспитанница|son|daughter|child|step[- ]?(?:son|daughter|child|kid)|(?:foster|adopted|adoptive)[- ]?(?:son|daughter|child|kid))$/],
-  ['sibling', /^(?:брат|сестра|сводный брат|сводная сестра|единокровный брат|единокровная сестра|приемный брат|приемная сестра|близнец|близняшка|брат-близнец|сестра-близнец|брат близнец|сестра близнец|brother|sister|twin|twin brother|twin sister|sibling|half[- ]?(?:brother|sister|sibling)|step[- ]?(?:brother|sister|sibling)|(?:foster|adopted|adoptive)[- ]?(?:brother|sister|sibling))$/],
+  ['sibling', /^(?:брат|сестра|брат или сестра|сводный брат|сводная сестра|единокровный брат|единокровная сестра|приемный брат|приемная сестра|близнец|близняшка|брат-близнец|сестра-близнец|брат близнец|сестра близнец|brother|sister|twin|twin brother|twin sister|sibling|half[- ]?(?:brother|sister|sibling)|step[- ]?(?:brother|sister|sibling)|(?:foster|adopted|adoptive)[- ]?(?:brother|sister|sibling))$/],
   ['uncle', /^(?:дядя|тетя|uncle|aunt)$/],
   ['nephew', /^(?:племянник|племянница|nephew|niece)$/],
   ['cousin', /^(?:кузен|кузина|двоюродный брат|двоюродная сестра|cousin)$/],
@@ -256,6 +256,45 @@ function помаркаЗаконности(статус, x, y) {
 
 export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
   const люди = new Map((nodes || []).map(n => [n.id, { ...n }]));
+  // Идентификаторы графа меняются от хода к ходу. Храним имена, а запрет
+  // проверяем по обоим направлениям уже после разрешения имён.
+  const ред = опции.редактор;
+  const ключ = (a, b) => JSON.stringify([a, b].sort());
+  const решения = new Map(), оставлены = new Set(), имена = new Map();
+  const норм = s => String(s).trim().toLowerCase().replace(/ё/g, 'е');
+  const исходные = new Map(люди);
+  const найти = имя => {
+    if (имена.has(имя)) return имена.get(имя);
+    const точно = [...исходные.values()].find(ч => норм(ч.name) === норм(имя));
+    // Разные полные имена с одинаковым первым именем не склеиваем.
+    const короткие = /\s/.test(имя) ? new Map([...исходные].filter(([, ч]) => !/\s/.test(ч.name))) : исходные;
+    let id = точно?.id || узелПоИмени(короткие, имя);
+    if (id && оставлены.has(id)) id = null;
+    if (!id) {
+      id = 'manual-' + люди.size;
+      люди.set(id, { id, name: имя });
+    }
+    имена.set(имя, id);
+    оставлены.add(id);
+    return id;
+  };
+  for (const имя of опции.правки?.люди || []) найти(имя);
+  for (const { кто, кому, роль } of опции.правки?.связи || []) {
+    const from = найти(кому), to = найти(кто);
+    if (from !== to) решения.set(ключ(from, to), { from, to, label: роль, вручную: true });
+  }
+  const имяУзла = id => люди.get(id).name;
+  const связь = (a, b, роль) => ({ кто: имяУзла(a), кому: имяУзла(b), роль });
+  const показаны = new Map();
+  const показать = (a, b, роль) => {
+    if (ред && !люди.get(a).virtual && !люди.get(b).virtual && !показаны.has(ключ(a, b)))
+      показаны.set(ключ(a, b), связь(a, b, роль));
+  };
+  if (ред) Object.assign(ред, {
+    узлы: [...люди].map(([id, ч]) => [id, ч.name]), связи: [], люди: [...оставлены].map(имяУзла),
+    правки: [...решения.values()].map(e => связь(e.to, e.from, e.label)),
+  });
+  const можно = (a, b) => !решения.size || !решения.has(ключ(a, b));
   const родители = new Map();     // ребёнок → Set(родителей)
   const супруги = new Map();      // id → Map(id → бывший ли)
   const братья = new Map();       // id → Set
@@ -285,14 +324,23 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
     люди.set(id, { id, name: '?', virtual: true, hidden: !!скрытый });
     return id;
   };
-  const родитель = (р, д) => { if (р && д && р !== д) набор(родители, д).add(р); };
-  const брак = (a, b, бывший) => {
-    if (!a || !b || a === b) return;
+  const родитель = (р, д, явно = false) => {
+    if (!р || !д || р === д || (!явно && !можно(р, д))) return;
+    if (решения.size) {
+      // Распространение через братьев тоже не должно замыкать поколения.
+      const выше = new Set([р]);
+      for (const id of выше) for (const p of родители.get(id) || []) выше.add(p);
+      if (выше.has(д)) return;
+    }
+    набор(родители, д).add(р);
+  };
+  const брак = (a, b, бывший, явно = false) => {
+    if (!a || !b || a === b || (!явно && !можно(a, b))) return;
     if (!супруги.has(a)) супруги.set(a, new Map());
     if (!супруги.has(b)) супруги.set(b, new Map());
     супруги.get(a).set(b, бывший); супруги.get(b).set(a, бывший);
   };
-  const родня = (a, b) => { if (a && b && a !== b) { набор(братья, a).add(b); набор(братья, b).add(a); } };
+  const родня = (a, b, явно = false) => { if (a && b && a !== b && (явно || можно(a, b))) { набор(братья, a).add(b); набор(братья, b).add(a); } };
   const детиИз = (id) => [...родители.entries()].filter(([, s]) => s.has(id)).map(([д]) => д);
   const первыйРодитель = (id) => {
     // Кровные родители — первыми: дед — отец родного, а не приёмного родителя.
@@ -303,7 +351,7 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
   const отложенные = [];
   let найдено = 0;
   const чужиеБлизнецы = ложныеБлизнецы(edges);
-  for (const e of edges || []) {
+  for (const e of [...решения.values(), ...(edges || [])]) {
     if (чужиеБлизнецы.has(e)) continue;
     const р = родствоСвязи(e);
     if (!р || !люди.has(e.from) || !люди.has(e.to) || e.from === e.to) continue;
@@ -316,6 +364,8 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
       if (!чей) continue;
       кто = чей;
     }
+    if (!e.вручную && решения.has(ключ(кто, кому))) continue;
+    показать(кому, кто, e.вручную ? e.label : р.слово);
     найдено++;
     { const g = полПоСлову(р.слово); if (g && !пол.has(кому)) пол.set(кому, g); }
     // «Дядя», «тётя», «племянник» — часто просто обращение детей к другу
@@ -325,16 +375,16 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
     // игрока «не родня».
     if (р.тип !== 'uncle' && р.тип !== 'nephew') записатьСлово(кто, кому, р.слово);
     switch (р.тип) {
-      case 'parent': родитель(кому, кто); if (р.приёмный) приёмные.add(пара(кому, кто)); break;
-      case 'child': родитель(кто, кому); if (р.приёмный) приёмные.add(пара(кто, кому)); break;
-      case 'spouse': брак(кто, кому, false); break;
-      case 'exSpouse': брак(кто, кому, true); break;
-      case 'sibling': родня(кто, кому); if (р.приёмный) { приёмныеБратья.add(пара(кто, кому)); приёмныеБратья.add(пара(кому, кто)); } break;
+      case 'parent': родитель(кому, кто, true); if (р.приёмный) приёмные.add(пара(кому, кто)); break;
+      case 'child': родитель(кто, кому, true); if (р.приёмный) приёмные.add(пара(кто, кому)); break;
+      case 'spouse': брак(кто, кому, false, true); break;
+      case 'exSpouse': брак(кто, кому, true, true); break;
+      case 'sibling': родня(кто, кому, true); if (р.приёмный) { приёмныеБратья.add(пара(кто, кому)); приёмныеБратья.add(пара(кому, кто)); } break;
       case 'cousin': кузены.push([кто, кому]); break;
-      default: отложенные.push([р.тип, кто, кому, String(e.label || ''), р.слово]);
+      default: отложенные.push([р.тип, кто, кому, String(e.label || ''), р.слово, e.вручную]);
     }
   }
-  if (!найдено) return null;
+  if (!найдено && !оставлены.size) return null;
 
   // Игрок уже ответил, чей брат «дядя», — вписываем навсегда, даже когда
   // модель о нём больше не пишет.
@@ -411,14 +461,19 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
   const вопросы = [];
 
   // Дальнее родство достраиваем через ближнее; неизвестное звено — узел «?».
-  for (const [тип, кто, кому, ярлык, слово] of отложенные) {
+  for (const [тип, кто, кому, ярлык, слово, вручную] of отложенные) {
     if (тип === 'grandparent') {
       let мост = первыйРодитель(кто);
+      if (вручную && родители.get(кто)?.size > 1)
+        мост = [...родители.get(кто)].find(p => родители.get(p)?.has(кому));
+      if (мост && !можно(кому, мост) && !родители.get(мост)?.has(кому)) мост = null;
       if (!мост) { мост = новыйНеизвестный(); родитель(мост, кто); }
       родитель(кому, мост);
     } else if (тип === 'grandchild') {
       const дети = детиИз(кто);
       let мост = дети.find(c => !детиИз(c).length) || дети[0];
+      if (вручную && дети.length > 1) мост = дети.find(c => родители.get(кому)?.has(c));
+      if (мост && !можно(мост, кому) && !родители.get(кому)?.has(мост)) мост = null;
       if (!мост) { мост = новыйНеизвестный(); родитель(кто, мост); }
       родитель(мост, кому);
     } else if (тип === 'uncle' || тип === 'nephew') {
@@ -427,6 +482,15 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
       const егоРодители = [...(родители.get(ребёнок) || [])];
       // Ответ игрока — про него или его близнеца: «родня» подтверждает слово,
       // «не родня» убирает его отовсюду.
+      if (вручную) {
+        if (!егоРодители.some(p => сБратьями(дядя).has(p))) {
+          const мост = новыйНеизвестный();
+          родитель(мост, ребёнок);
+          родня(мост, дядя);
+        }
+        записатьСлово(кто, кому, слово);
+        continue;
+      }
       const ответ = ответПро(дядя);
       if (ответ) { if (ответ.родня) записатьСлово(кто, кому, слово); continue; }
       const его = сБратьями(дядя);
@@ -482,7 +546,7 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
   // Бывшие без общего ребёнка — не семья: связь убираем, и человек, с которым
   // больше ничего не связывает, из дерева уходит.
   for (const [a, партнёры] of [...супруги]) for (const [b, бывший] of [...партнёры]) {
-    if (!бывший) continue;
+    if (!бывший || решения.has(ключ(a, b))) continue;
     const их = детиИз(a);
     if (детиИз(b).some(д => их.includes(д))) continue;
     партнёры.delete(b);
@@ -511,7 +575,14 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
     кузены.forEach(([a, b]) => { if (a === id) out.push([b, 0]); if (b === id) out.push([a, 0]); });
     return out;
   };
-  const порядок = [...люди.keys()].filter(связан).sort((a, b) => {
+  if (ред) {
+    for (const [д, набор] of родители) for (const р of набор) показать(р, д, словоПоРоли('parent', пол.get(р)) || 'родитель');
+    for (const [a, набор] of братья) for (const b of набор) показать(a, b, 'брат или сестра');
+    for (const [a, набор] of супруги) for (const b of набор.keys()) показать(a, b, словоПоРоли('spouse', пол.get(a)) || 'супруг');
+    ред.связи = [...показаны.values()];
+    ред.люди = [...люди.keys()].filter(id => !люди.get(id).virtual && (связан(id) || оставлены.has(id))).map(имяУзла);
+  }
+  const порядок = [...люди.keys()].filter(id => связан(id) || оставлены.has(id)).sort((a, b) => {
     const ва = люди.get(a), вб = люди.get(b);
     return (вб.isUser - ва.isUser) || (вб.isPrimary - ва.isPrimary);
   });
