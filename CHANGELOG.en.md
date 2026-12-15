@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.76-omega.1 — 2026-12-15
+
+- The nursery header now grows with its text. The question mark stays beside multiline names, age comparisons and buttons line up, and photo captions get more room at larger font sizes.
+- Character and player phones now arrange apps into pages when unlocked, on returning home and when resized, without waiting for another tap.
+
 ## 23.90.75-omega.1 — 2026-12-14
 
 - Separate HUD generation now reports the cause of failures and available usage counts. Copy a redacted report for support or ask the assistant about the last failure in this chat.
