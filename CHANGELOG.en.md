@@ -4,6 +4,10 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.77-omega.1 — 2026-12-15
+
+- Fixed repeated age questions for twins in the nursery. After you accept the model’s date, checking older messages no longer changes the shared birthday or duplicates the birth record. A new discrepancy for one child still gets its own question.
+
 ## 23.90.76-omega.1 — 2026-12-15
 
 - The nursery header now grows with its text. The question mark stays beside multiline names, age comparisons and buttons line up, and photo captions get more room at larger font sizes.
