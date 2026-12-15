@@ -4,6 +4,10 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.78-species.1 — 2026-12-15
+
+- In Memory → Family, tap ✎ or select a person in the expanded tree to add a relative, correct a relationship or remove it. Edits stay in this chat. Deleted relationships stay removed until you add them back manually.
+
 ## 23.90.77-species.1 — 2026-12-15
 
 - Fixed repeated age questions for twins in the nursery. After you accept the model’s date, checking older messages no longer changes the shared birthday or duplicates the birth record. A new discrepancy for one child still gets its own question.
