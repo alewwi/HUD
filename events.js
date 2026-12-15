@@ -16,35 +16,35 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.76';
-import { уверены } from './confirm-erase.js?v=23.90.76';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.76';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.90.76';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.76';
-import { прикрытьСырой } from './raw-guard.js?v=23.90.76';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.76';
-import { кнопкиПузыря } from './render/messenger.js?v=23.90.76';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.76';
-import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.76';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.76';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.90.76';
-import { общееДляЧата } from './chat-looks.js?v=23.90.76';
-import { полеВкл } from './deep-fields.js?v=23.90.76';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.90.76';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.76';
-import { полныйПорядок } from './tabs-order.js?v=23.90.76';
-import { getWorldVotes } from './render/world.js?v=23.90.76';
-import { действиеМира } from './render/world-views.js?v=23.90.76';
-import { действиеМузыки } from './render/music.js?v=23.90.76';
-import { раскрытьПорцию } from './render/long-list.js?v=23.90.76';
-import { прогретьИсторию } from './render/carryover.js?v=23.90.76';
-import { подключитьПалитру } from './color-picker.js?v=23.90.76';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.76';
-import { замер } from './utils.js?v=23.90.76';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.76';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.76';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.76';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.76';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.77';
+import { уверены } from './confirm-erase.js?v=23.90.77';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.77';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.90.77';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.77';
+import { прикрытьСырой } from './raw-guard.js?v=23.90.77';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.77';
+import { кнопкиПузыря } from './render/messenger.js?v=23.90.77';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.77';
+import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.77';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.77';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.90.77';
+import { общееДляЧата } from './chat-looks.js?v=23.90.77';
+import { полеВкл } from './deep-fields.js?v=23.90.77';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.90.77';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.77';
+import { полныйПорядок } from './tabs-order.js?v=23.90.77';
+import { getWorldVotes } from './render/world.js?v=23.90.77';
+import { действиеМира } from './render/world-views.js?v=23.90.77';
+import { действиеМузыки } from './render/music.js?v=23.90.77';
+import { раскрытьПорцию } from './render/long-list.js?v=23.90.77';
+import { прогретьИсторию } from './render/carryover.js?v=23.90.77';
+import { подключитьПалитру } from './color-picker.js?v=23.90.77';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.77';
+import { замер } from './utils.js?v=23.90.77';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.77';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.77';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.77';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.77';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;

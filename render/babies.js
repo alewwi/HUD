@@ -15,14 +15,14 @@
 // Оформление — детское: у девочек бантики и куколки, у мальчиков машинки и
 // динозавры (css/family.css).
 
-import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.76';
-import { английский } from '../i18n.js?v=23.90.76';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.76';
-import { settings } from '../settings.js?v=23.90.76';
-import { роды, деньРодов, малышиБезРодов, деньРожденияМалыша, поправитьДатуРодов, дм, спорВозраста, забытьСпорВозраста, решитьСпорВозраста } from './conception.js?v=23.90.76';
-import { часовМежду } from './fertility.js?v=23.90.76';
-import { buildCharacterHTML } from './character.js?v=23.90.76';
-import { видСемьи, видТрекера, видУхода, подсказкаВехи } from './family-views.js?v=23.90.76';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.90.77';
+import { английский } from '../i18n.js?v=23.90.77';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.77';
+import { settings } from '../settings.js?v=23.90.77';
+import { роды, деньРодов, малышиБезРодов, деньРожденияМалыша, поправитьДатуРодов, дм, спорВозраста, забытьСпорВозраста, решитьСпорВозраста } from './conception.js?v=23.90.77';
+import { часовМежду } from './fertility.js?v=23.90.77';
+import { buildCharacterHTML } from './character.js?v=23.90.77';
+import { видСемьи, видТрекера, видУхода, подсказкаВехи } from './family-views.js?v=23.90.77';
 
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто)$/i.test(String(v).trim());
 const текст = (о, к) => снятьЗаглушки(flattenFieldValue(о && о[к]));
@@ -320,7 +320,7 @@ export function возрастДней(о, сценаMs, записи, i) {
     // не двигаем: там чаще ошибается модель.
     const рожд = деньРожденияИзТекста(текст(о, 'Возраст'));
     const поСловам = рожд !== null && рожд <= сценаMs ? Math.round((сценаMs - рожд) / 864e5) : сТекста;
-    if (поСловам !== null && д <= 2 && поСловам >= д + 60) {
+    if (!запись.исходныеРоды && поСловам !== null && д <= 2 && поСловам >= д + 60) {
       const новая = сценаMs - поСловам * 864e5;
       поправитьДатуРодов(запись, новая);
       return { д: поСловам, запись: { ...запись, когда: дм(новая), дата: новая }, точно: false };

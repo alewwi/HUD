@@ -12,10 +12,10 @@
 // Дальше она идёт только в следующий ответ — в снимке прошлого HUD и
 // заметкой «между ходами игрок писал…» (заметкаДляОтвета).
 
-import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.76';
-import { тотЖеСтрого, namesLikelySame, настоящееИмяКонтакта } from './names.js?v=23.90.76';
-import { имяБезПриставки } from './utils.js?v=23.90.76';
-import { подписьПеревода } from './render/msg-parts.js?v=23.90.76';
+import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.90.77';
+import { тотЖеСтрого, namesLikelySame, настоящееИмяКонтакта } from './names.js?v=23.90.77';
+import { имяБезПриставки } from './utils.js?v=23.90.77';
+import { подписьПеревода } from './render/msg-parts.js?v=23.90.77';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
