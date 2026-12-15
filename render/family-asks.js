@@ -47,3 +47,29 @@ export function забытьПроДядю(имя) {
   сохранить();
   return true;
 }
+
+export function правкиДерева() {
+  const ctx = контекстST();
+  return (ctx?.chatMetadata || ctx?.chat_metadata)?.[КЛЮЧ]?.дерево || { люди: [], связи: [] };
+}
+
+// Не даём открытому окну перенести правку в другой чат.
+export function записьДерева() {
+  const ctx = контекстST(), id = ctx?.getCurrentChatId?.();
+  const мета = ctx?.chatMetadata || ctx?.chat_metadata;
+  const было = JSON.stringify(правкиДерева());
+  return async дерево => {
+    const сейчас = контекстST();
+    if (!мета || мета !== (сейчас?.chatMetadata || сейчас?.chat_metadata) ||
+        id !== сейчас?.getCurrentChatId?.() || было !== JSON.stringify(правкиДерева()))
+      throw Error('Чат или дерево изменились. Откройте редактор заново.');
+    const х = хранилище(), прежнее = х.дерево;
+    х.дерево = дерево;
+    try {
+      await (сейчас.saveMetadata || сейчас.saveMetadataDebounced).call(сейчас);
+    } catch (err) {
+      if (х.дерево === дерево) х.дерево = прежнее;
+      throw err;
+    }
+  };
+}
