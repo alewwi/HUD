@@ -16,35 +16,35 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.83';
-import { уверены } from './confirm-erase.js?v=23.90.83';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.83';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.90.83';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.83';
-import { прикрытьСырой } from './raw-guard.js?v=23.90.83';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.83';
-import { кнопкиПузыря } from './render/messenger.js?v=23.90.83';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.83';
-import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.83';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.83';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.90.83';
-import { общееДляЧата } from './chat-looks.js?v=23.90.83';
-import { полеВкл } from './deep-fields.js?v=23.90.83';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.90.83';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.83';
-import { полныйПорядок } from './tabs-order.js?v=23.90.83';
-import { getWorldVotes } from './render/world.js?v=23.90.83';
-import { действиеМира } from './render/world-views.js?v=23.90.83';
-import { действиеМузыки } from './render/music.js?v=23.90.83';
-import { раскрытьПорцию } from './render/long-list.js?v=23.90.83';
-import { прогретьИсторию } from './render/carryover.js?v=23.90.83';
-import { подключитьПалитру } from './color-picker.js?v=23.90.83';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.83';
-import { замер } from './utils.js?v=23.90.83';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.83';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.83';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.83';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.83';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.84';
+import { уверены } from './confirm-erase.js?v=23.90.84';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.84';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.90.84';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.84';
+import { прикрытьСырой } from './raw-guard.js?v=23.90.84';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.84';
+import { кнопкиПузыря } from './render/messenger.js?v=23.90.84';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.84';
+import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.90.84';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.84';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.90.84';
+import { общееДляЧата } from './chat-looks.js?v=23.90.84';
+import { полеВкл } from './deep-fields.js?v=23.90.84';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.90.84';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.84';
+import { полныйПорядок } from './tabs-order.js?v=23.90.84';
+import { getWorldVotes } from './render/world.js?v=23.90.84';
+import { действиеМира } from './render/world-views.js?v=23.90.84';
+import { действиеМузыки } from './render/music.js?v=23.90.84';
+import { раскрытьПорцию } from './render/long-list.js?v=23.90.84';
+import { прогретьИсторию } from './render/carryover.js?v=23.90.84';
+import { подключитьПалитру } from './color-picker.js?v=23.90.84';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.84';
+import { замер } from './utils.js?v=23.90.84';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.84';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.84';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.84';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.84';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -432,6 +432,12 @@ export function initGlobalEvents(ctx) {
     // Календарь телефона (render/calendar.js): день, месяц, фишки календарей.
     if (обработатьКликКалендаря(e)) return;
     if (кликТелефона(e)) return;
+    // Складной раздел сводки (одежда, мысли, секреты…) — раскрыть текст целиком
+    // или свернуть. Выделение текста мышью раздел не дёргает.
+    const разделСводки = e.target.closest('.hud-sum-sec.can-fold');
+    if (разделСводки && (e.target.closest('.hud-sum-sec-head') || !String(window.getSelection?.() || ''))) {
+      e.preventDefault(); переключитьРаздел(разделСводки); return;
+    }
     // Сводка хода в тексте (render/summary-card.js) — раскрыть полный HUD сообщения.
     const сводкаХода = e.target.closest('.hud-sum.can-open');
     if (сводкаХода) { e.preventDefault(); открытьПолныйHUD(сводкаХода); return; }
@@ -1581,6 +1587,10 @@ export function initGlobalEvents(ctx) {
   // Клавиатура: Enter или пробел на сводке хода раскрывают полный HUD.
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    // Кнопка раздела сводки нажимается сама (click); раздел без метки — здесь.
+    if (e.target.closest && e.target.closest('button.hud-sum-sec-head')) return;
+    const раздел = e.target.closest && e.target.closest('.hud-sum-sec.can-fold[role="button"]');
+    if (раздел) { e.preventDefault(); переключитьРаздел(раздел); return; }
     const сводка = e.target.closest && e.target.closest('.hud-sum.can-open');
     if (!сводка) return;
     e.preventDefault();
@@ -2474,6 +2484,13 @@ function пометитьДвижение(e) {
   }
 }
 document.addEventListener('pointerover', пометитьДвижение, { passive: true });
+// Разделы сводки хода живут в тексте сообщения, вне карточки: касание
+// включает покачивание значка раздела, следующее — замораживает (css/misc.css).
+document.addEventListener('pointerup', (e) => {
+  if (e.pointerType === 'mouse') return;
+  const раздел = e.target.closest && e.target.closest('.hud-sum-sec');
+  if (раздел) раздел.classList.toggle('fx-tap');
+}, { passive: true });
 // Строки телефона, у которых fx-tap — не движение, а «раскрыть»: полный текст,
 // подсветка (css/phone-apps.css). Их и мышью открывают щелчком, как раньше.
 const РАСКРЫВАЮТСЯ_ЩЕЛЧКОМ = '.hud-pc-row, .hud-ps-row, .hud-pcl-call';

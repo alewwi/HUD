@@ -688,7 +688,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.83**
+The latest version is **23.90.84**
+
+- Turn summary: everything below the "Event" as plates with icons, model codes as words, and "No omniscience" items no longer fall apart into "Who is where".
 
 - "Offload chat" also moves the previous HUD versions behind "↶" into files: a long chat gets noticeably lighter, and offloading itself is faster and no longer reloads the chat.
 
