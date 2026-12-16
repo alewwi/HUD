@@ -4,6 +4,16 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.82 — 2026-12-16
+
+- New block in Memory: "🧱 Misunderstandings". One event that two people understood differently, and a wall of silence between them. The plate shows both people, the event and the stage: Building up → Strained → On the edge → Blew up → Ready to talk → Cleared up. Tap the plate to open both versions: who is right, who is wrong, what each feels and why they keep quiet. The truth hides under "Peek", and the bottom line says who knows both sides. The wall animates only on hover or tap.
+- Buttons on the latest card: "Let them talk" (the model brings them together in the next reply) and "Already talked" (the wall falls, the stage becomes Cleared up, and "Bring back" undoes it). The buttons work in the "HUD on the side" panel too.
+- Who decides when they make up: Settings → "🧩 What the HUD will show" → "🧠 Memory and plot" → "🧱 Misunderstandings" and "🗝 Who decides when it clears up: the model on its own / only together with me". In the second mode the model takes the quarrel up to "Ready to talk" and waits for the "Allow it to clear up" button. In the Regular and Full HUD the block is on by default.
+- Editing a misunderstanding with ✎ opens its own window without codes: the stage and "is right" are picked from pills, and people can be added and removed.
+- A "?" next to the Misunderstandings row and a Guide section.
+- The numbered bead tiles for "1) …; 2) …" options are gone from card fields (role, goals, flags, status and others): these fields look as they did before 23.90.81 again, following their own rules and chosen views. Numbered options stay in "Where it may lead" in the plot twist.
+- Goals: when three goal tiles sit in one row of a wide strip, the third one is no longer clipped at the edge.
+
 ## 23.90.81 — 2026-12-16
 
 - Numbered options “1) …; 2) …” in any card field (goals, role and others) now show as separate tiles with a numbered bead instead of one line with “1)” in the text. Works without “;” between items too (“1) … 2) …”). On hover or tap the bead lights up and a thread runs down from it.

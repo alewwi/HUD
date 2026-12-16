@@ -194,6 +194,10 @@ export const defaultSettings = {
   // Кубик «Заметили ли» бросается и за игрока, если он в том же помещении.
   noticeDiceUser: false,
   promisesList: true,
+  // Недопонимания (misunderstandings.js): список в «Памяти» и кто решает развязку —
+  // 'model' (модель сама) или 'together' (только вместе с игроком).
+  misList: true,
+  misResolve: 'model',
   // Пари между персонажами (поле Bt): ставка видна в карточках обоих.
   betsList: true,
   // Последствия накопленного (render/consequences.js): недосып, голод, стресс,

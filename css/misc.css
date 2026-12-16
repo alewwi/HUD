@@ -795,49 +795,6 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
   border: 1px solid rgba(255,255,255,.10);
 }
 
-/* --- Варианты «1) …; 2) …» ----------------------------------------------
-   Номер — бусина у начала плашки, от неё вниз уходит нить: варианты читаются
-   как нанизанные по порядку, а не как «1)» в начале строки. Под курсором
-   (на телефоне — касанием) нить дотягивается до низа плашки и обратно,
-   бусина загорается цветом акцента. В покое нить короткая и неподвижна. */
-/* Отступ под бусину сильнее своих отступов полей (цели, воспоминания…). */
-.hud-detail-pill.is-numbered, .hud-os-card .hud-row .hud-detail-pill.is-numbered { position: relative; padding-inline-start: 36px; }
-.hud-pill-n {
-  position: absolute; inset-inline-start: 9px; top: 7px; z-index: 1;
-  display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
-  font: 700 .76em/1 var(--hud-font-main, inherit); font-variant-numeric: tabular-nums;
-  color: var(--кромка, var(--hud-accent, #b48cff));
-  background: color-mix(in srgb, var(--кромка, var(--hud-accent, #b48cff)) 14%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--кромка, var(--hud-accent, #b48cff)) 50%, transparent), 0 1px 2px rgba(0, 0, 0, .35);
-  transition-property: background-color, color, box-shadow; transition-duration: .3s; transition-timing-function: ease-out;
-}
-.hud-pill-thread {
-  position: absolute; inset-inline-start: 18.5px; top: 29px; bottom: 7px; width: 1px;
-  background: linear-gradient(color-mix(in srgb, var(--кромка, var(--hud-accent, #b48cff)) 65%, transparent), transparent);
-  transform-origin: 50% 0; transform: scaleY(.3);
-  animation: hud-pill-thread 1.6s ease-in-out infinite alternate paused;
-  pointer-events: none;
-}
-@keyframes hud-pill-thread { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
-/* Карточки целей — с язычком-меткой сверху и своим отступом: бусина ниже. */
-.hud-row.f-goals .hud-detail-pill.is-numbered .hud-pill-n { top: 11px; }
-.hud-row.f-goals .hud-detail-pill.is-numbered .hud-pill-thread { top: 33px; }
-.hud-detail-pill.is-numbered.fx-tap .hud-pill-thread { animation-play-state: running; }
-.hud-detail-pill.is-numbered.fx-tap .hud-pill-n {
-  color: #17120c; background: var(--кромка, var(--hud-accent, #b48cff));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--кромка, var(--hud-accent, #b48cff)) 22%, transparent);
-}
-@media (hover: hover) and (pointer: fine) {
-  .hud-detail-pill.is-numbered:hover .hud-pill-thread { animation-play-state: running; }
-  .hud-detail-pill.is-numbered:hover .hud-pill-n {
-    color: #17120c; background: var(--кромка, var(--hud-accent, #b48cff));
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--кромка, var(--hud-accent, #b48cff)) 22%, transparent);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hud-pill-thread { animation: none; transform: none; }
-}
-
 /* --- Общий язык семейства ------------------------------------------------
    Скругление и отклик на наведение были у каждого вида свои. Смысловые
    отличия остаются, случайные — уходят. */
@@ -5053,6 +5010,9 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: 12px; line-
    Сейчас — ближе к краю, скоро и потом — лесенкой вглубь; «потом» с
    пунктиром: оно ещё не решено. */
 .hud-row.f-goals .hud-vertical-container { gap: 15px; padding-top: 10px; max-height: 250px; }
+/* Ровный ряд из трёх в ленте вбок (is-fit, css/compact.css) считает зазор
+   в 10px, а у целей он 15px: третья плашка обрезалась на 10px. */
+.hud-os-card .hud-row.f-goals .is-capped-x.is-fit > * { flex-basis: max(125px, (100% - 30px) / 3) !important; max-width: max(125px, (100% - 30px) / 3) !important; }
 .hud-row.f-goals .hud-detail-pill {
   overflow: visible; box-shadow: none;
   border-radius: 3px 10px 10px 10px;

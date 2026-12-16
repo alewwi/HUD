@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.90.81';
-import { естьПодМагию } from './era.js?v=23.90.81';
+import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.90.82';
+import { естьПодМагию } from './era.js?v=23.90.82';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -51,6 +51,7 @@ export const ЧАСТИ = [
   ['scene-clock', (s) => s.enableSceneClock !== false],
   ['cycle-libido', (s) => s.enableMenstruation !== false],
   ['secrets-grid', (s) => s.enableMemory !== false && s.secretsGrid !== 'off'],
+  ['misunderstandings', (s) => s.enableMemory !== false && s.misList !== false],
   ['life', (s) => s.enableLife !== false],
   ['underwear', (s) => s.enableUnderwear !== false],
   ['duel', (s) => s.enableVerbalDuel !== false],

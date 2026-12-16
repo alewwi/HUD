@@ -51,6 +51,14 @@ When something piles up over several days — lack of sleep, hunger, stress thro
 - **Guns.** A gun due "15.06" does not go off on the 15th itself, only from the next day. If the model has already marked it fired or removed it, the plate disappears at once.
 - Turned on and off by **🌊 Consequences** in "🧩 What the HUD will show".
 
+### Misunderstandings
+One event that two people read differently and keep silent about: each has their own version, true or false. In the "Memory" tab it is a plate with a brick wall between their faces, and the further it has gone, the higher the wall: building up, strained, on the edge, blew up (there was a fight, but the truth was still not said), ready to talk, cleared up.
+- **Tap the plate** to open both versions: who is right, who is wrong, what each feels and why they stay silent. The truth is hidden: **"Peek"** reveals it. If someone knows both sides, they are shown too.
+- **"Let them talk"**: the model brings them together in the next reply so that the truth comes out. **"Already talked"**: clear it at once, without a scene; the wall crumbles, and the model learns about it with the next reply. Both buttons can be undone until the reply comes.
+- The buttons are only on the latest reply; older cards are history.
+- **🗝 Who decides when it clears up** in "Memory and plot": "the model on its own" means the characters talk it out when the story gets there; "only together with me" means the model takes it as far as "Ready to talk" and waits for your **"Allow it to clear up"** or "Let them talk".
+- Turned on and off by the **🧱 Misunderstandings** checkbox in the same place. A plate can be erased with 🗑 and sent as a one-time hint.
+
 ### Holidays
 - The phone calendar shows the holidays of your era and, with **✨ World holidays** on, the world's own holidays from the fandom or the lorebook: the model finds them or makes them up.
 - Tap **"How it is celebrated"** on a holiday and the model comes up with a custom, a place and an event you can bring into the story.
@@ -105,7 +113,7 @@ The model writes one block per reply:
 - `sc` — scene: time `T`, date `Dt`, place `L`, weather `Wt`, atmosphere `At`, mood `Md`, plot twist `Tw`.
 - `cs` — characters as a list; each has a name `N` and the fields below.
 - `us` — your character (if the player block is on).
-- `me` — memory: the day's events, mood, routes, facts, secrets, Chekhov's guns, invitations, the turn's chores.
+- `me` — memory: the day's events, mood, routes, facts, secrets, misunderstandings, Chekhov's guns, invitations, the turn's chores.
 - `phn` and `cm` — the character's phone and chats; `tp` — intercepts.
 - `sm`, `lt`, `ov` — medieval: casket, letters, overheard talk.
 - `dy` and `bd` — diary and body diary; `dr` — dreams.

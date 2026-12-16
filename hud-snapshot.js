@@ -12,31 +12,31 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.90.81';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.81';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.81';
-import { безЧужихПереписок } from './phone-foreign.js?v=23.90.81';
+import { settings } from './settings.js?v=23.90.82';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.82';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.82';
+import { безЧужихПереписок } from './phone-foreign.js?v=23.90.82';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.90.81';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.81';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.81';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.81';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.90.81';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.81';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.81';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.81';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.81';
-import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.81';
-import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.81';
-import { убранноеИзЗаживления } from './turn-notes.js?v=23.90.81';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.81';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.90.81';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.81';
+import { тМодели as т } from './i18n.js?v=23.90.82';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.82';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.82';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.82';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.90.82';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.82';
+import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.82';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.82';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.82';
+import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.82';
+import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.82';
+import { убранноеИзЗаживления } from './turn-notes.js?v=23.90.82';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.82';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.90.82';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.82';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.90.81';
-import { составСнимка } from './cast.js?v=23.90.81';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.90.81';
-import { желаниеВТексте } from './body-cues.js?v=23.90.81';
+import { применитьРучнойПол } from './manual-gender.js?v=23.90.82';
+import { составСнимка } from './cast.js?v=23.90.82';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.90.82';
+import { желаниеВТексте } from './body-cues.js?v=23.90.82';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -881,6 +881,7 @@ export function легендаСнимка(строка) {
         const ключи = [...new Set(секреты.flatMap(x => Object.keys(x)))];
         внутри += `; sec items: ${ключи.map(k => `${k} ${ПОЯСНЕНИЯ[k] || (НАЗВАНИЯ_КОДОВ.секрет[k] ? т(НАЗВАНИЯ_КОДОВ.секрет[k]) : k)}`).join(', ')}`;
       }
+      if ((Array.isArray(знач.mis) ? знач.mis : []).some(объект)) внутри += '; mis items: ev event, tr truth, v views (n name, b belief, ok right, fl feeling, why silent because), st stage, brg knows both sides, how how it cleared';
     } else if (код === 'wd') внутри = подразделы(знач, НАЗВАНИЯ_КОДОВ.мир);
     else if (код === 'phn') внутри = подразделы(знач, НАЗВАНИЯ_КОДОВ.телефон);
     части.push(внутри ? `${код} ${раздел} (${внутри})` : `${код} ${раздел}`);

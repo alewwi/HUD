@@ -7,11 +7,11 @@
 // Пустая строка в настройках — встроенный промпт: обновление HUD приносит новый.
 // Прежние сохранённые тексты лежат в assistantPromptLog: { назад, вперёд }.
 
-import { settings } from '../settings.js?v=23.90.81';
-import { т, английский } from '../i18n.js?v=23.90.81';
-import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.81';
-import { промптАссистента, встроенныйПромптАссистента } from './assistant-prompt.js?v=23.90.81';
-import { эл, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.90.81';
+import { settings } from '../settings.js?v=23.90.82';
+import { т, английский } from '../i18n.js?v=23.90.82';
+import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.82';
+import { промптАссистента, встроенныйПромптАссистента } from './assistant-prompt.js?v=23.90.82';
+import { эл, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.90.82';
 
 const ПРЕЖНИХ = 10;
 export const ЗНАКОВ_ПРОМПТА = 100000;

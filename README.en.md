@@ -688,7 +688,10 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.81**
+The latest version is **23.90.82**
+
+- New "🧱 Misunderstandings" block in Memory: an event two people understood differently, both versions, quarrel stages and the "Let them talk" / "Already talked" buttons.
+- Numbered option tiles are gone from card fields and stay in "Where it may lead".
 
 - Numbered options “1) …; 2) …” in the card show as separate numbered tiles.
 - Nursery name tabs stay pinned while you scroll.
