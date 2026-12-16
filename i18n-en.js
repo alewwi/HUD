@@ -4094,6 +4094,8 @@ export const СЛОВАРЬ_EN = {
   "вернуть полный HUD": "bring back the full HUD",
   "HUD не нашёлся": "HUD not found",
   "Этого блока нет в файле разгрузки — осталась сводка": "This block is not in the unload file — the summary stays",
+  "Версия не нашлась": "Version not found",
+  "Этой версии HUD нет в файле разгрузки — сообщение не тронуто": "This HUD version is not in the unload file — the message is untouched",
   "Полный HUD снова в сообщении. Старые карточки скрыты настройкой «🙈 Прятать старые карточки совсем», поэтому на экране его не видно": "The full HUD is back in the message. Old cards are hidden by «🙈 Hide old cards completely», so it isn't shown on screen",
   "чат не открыт": "no chat open",
   "чат сменился": "the chat changed",

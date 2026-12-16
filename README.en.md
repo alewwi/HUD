@@ -688,7 +688,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.82**
+The latest version is **23.90.83**
+
+- "Offload chat" also moves the previous HUD versions behind "↶" into files: a long chat gets noticeably lighter, and offloading itself is faster and no longer reloads the chat.
 
 - New "🧱 Misunderstandings" block in Memory: an event two people understood differently, both versions, quarrel stages and the "Let them talk" / "Already talked" buttons.
 - Numbered option tiles are gone from card fields and stay in "Where it may lead".
