@@ -697,7 +697,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.79-omega.1**
+Test branch `omegaverse` — **23.90.80-omega.1**
 
 - In edit mode, click a portrait or an empty avatar. Choose a file, paste an image or load an image URL, then adjust the crop and zoom before saving. The Assistant can find the avatar setting.
 - Click the bell to open the card and highlight a pending question. Click again to move to the next question.
