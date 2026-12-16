@@ -8,14 +8,14 @@
 // Связь с index.js — объект `с` (связьАссистента): сам модуль к чату и HUD
 // напрямую не ходит.
 
-import { взять, положить, удалитьПоПути, блокЛиста, подписьКлюча, пусто } from './block-edit.js?v=23.90.79-species.1';
-import { строкиHUD, проверитьПравку, найтиПуть, словами, норма } from './assistant-actions.js?v=23.90.79-species.1';
-import { схемаHUD, блокПропусков } from './assistant-fill.js?v=23.90.79-species.1';
-import { найтиВЧате, главное } from './assistant-trace.js?v=23.90.79-species.1';
-import { разница, вернутьШаги, отпечаток, найтиСообщение, память, записатьВЖурнал, одно, плоскиеПометки, расставитьПометки } from './assistant-log.js?v=23.90.79-species.1';
-import { hudБлоки, заменитьHudБлоки } from './hud-block.js?v=23.90.79-species.1';
-import { namesLikelySame } from './names.js?v=23.90.79-species.1';
-import { английский, т, тМодели } from './i18n.js?v=23.90.79-species.1';
+import { взять, положить, удалитьПоПути, блокЛиста, подписьКлюча, пусто } from './block-edit.js?v=23.90.80-species.1';
+import { строкиHUD, проверитьПравку, найтиПуть, словами, норма } from './assistant-actions.js?v=23.90.80-species.1';
+import { схемаHUD, блокПропусков } from './assistant-fill.js?v=23.90.80-species.1';
+import { найтиВЧате, главное } from './assistant-trace.js?v=23.90.80-species.1';
+import { разница, вернутьШаги, отпечаток, найтиСообщение, память, записатьВЖурнал, одно, плоскиеПометки, расставитьПометки } from './assistant-log.js?v=23.90.80-species.1';
+import { hudБлоки, заменитьHudБлоки } from './hud-block.js?v=23.90.80-species.1';
+import { namesLikelySame } from './names.js?v=23.90.80-species.1';
+import { английский, т, тМодели } from './i18n.js?v=23.90.80-species.1';
 
 const копия = (v) => JSON.parse(JSON.stringify(v));
 // Разделы, где HUD подставляет записи из прошлых ходов целыми пунктами.
@@ -221,6 +221,10 @@ export function какиеЦеликом(ходы, номера, ч, преде�
     все.add(х.j);
   }
   return [...все].sort((а, б) => а - б).slice(-предел);
+}
+/** Номера ходов для подписи: без повторов и по порядку чата (№0, №1, №2…). */
+export function номераПоПорядку(номера) {
+  return [...new Set(номера)].sort((а, б) => а - б);
 }
 /** Ходы целиком: текст и весь HUD. */
 export function открытьЦеликом(номера) {
