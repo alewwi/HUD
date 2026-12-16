@@ -1,5 +1,5 @@
-import { сохранитьФото } from './avatar-storage.js?v=23.90.78';
-import { т } from './i18n.js?v=23.90.78';
+import { сохранитьФото } from './avatar-storage.js?v=23.90.79';
+import { т } from './i18n.js?v=23.90.79';
 
 // До подтверждения исходник живёт только в диалоге. Новые портреты сохраняем квадратом 256 px.
 export function выбратьАватарку(имя = '', исходник = '', portrait = null) {
@@ -70,7 +70,13 @@ export function выбратьАватарку(имя = '', исходник = '
       ctx.drawImage(image, x - side / 2, y - side / 2, side, side, 0, 0, out.width, out.height);
     }
     let original;
-    async function open(source) {
+    // Чужой сайт без разрешения CORS не отдаёт картинку браузеру, а буфер обмена
+    // по HTTP (телефон в домашней сети) закрыт. Обычный совет про 8 МБ тут не поможет.
+    const СОВЕТ = {
+      ссылка: () => т('Сайт не даёт браузеру скачать эту картинку. Сохраните её на устройство и нажмите «Из файла» или скопируйте картинку и вставьте в это окно.'),
+      буфер: () => т('Не удалось взять картинку из буфера. Вставьте её в это окно: Ctrl+V, а на телефоне — долгое нажатие на поле ссылки и «Вставить».'),
+    };
+    async function open(source, откуда) {
       const token = ++serial;
       request?.abort();
       const controller = request = new AbortController();
@@ -95,22 +101,26 @@ export function выбратьАватарку(имя = '', исходник = '
       } catch {
         if (token !== serial) return;
         save.disabled = !image; q('section').hidden = !image;
-        status.textContent = т('Не удалось открыть изображение. Выберите файл до 8 МБ или вставьте картинку в окно.');
+        status.textContent = СОВЕТ[откуда]?.() || т('Не удалось открыть изображение. Выберите файл до 8 МБ или вставьте картинку в окно.');
       }
     }
     file.onclick = () => { input.value = ''; input.click(); };
     input.onchange = () => { if (input.files[0]) open(input.files[0]); };
-    paste.onclick = () => open((async () => {
-      for (const item of await navigator.clipboard.read()) {
-        const type = item.types.find(t => t.startsWith('image/'));
-        if (type) return item.getType(type);
-      }
-    })());
+    paste.onclick = () => {
+      // По HTTP navigator.clipboard нет совсем: сразу подсказываем, как вставить.
+      if (!navigator.clipboard?.read) { status.textContent = СОВЕТ.буфер(); return; }
+      open((async () => {
+        for (const item of await navigator.clipboard.read()) {
+          const type = item.types.find(t => t.startsWith('image/'));
+          if (type) return item.getType(type);
+        }
+      })(), 'буфер');
+    };
     d.onpaste = e => {
       const f = Array.from(e.clipboardData.files).find(f => f.type.startsWith('image/'));
       if (f) { e.preventDefault(); e.stopPropagation(); open(f); }
     };
-    load.onclick = () => open(url.value.trim());
+    load.onclick = () => open(url.value.trim(), 'ссылка');
     url.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); load.click(); } };
     zoom.oninput = () => draw();
     canvas.onpointerdown = e => { canvas.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY]; };

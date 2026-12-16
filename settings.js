@@ -117,6 +117,8 @@ export const defaultSettings = {
   themeEdits: {},
   // Тема, собранная пользователем целиком: { label, icon, vars }.
   customTheme: null,
+  // Тема из файла, загруженная в чате: часть вида этого чата (chat-looks.js), «★» в его ряду тем.
+  customThemeFile: null,
   autoInject: true,
 
   showComments: true,
@@ -907,7 +909,22 @@ function createDefaultSettings() {
 // видеокарты, 'slow' — не успевает. Прошлый вывод помним, чтобы при запуске
 // карточки сразу встали спокойными, а не замирали на глазах.
 export const КЛЮЧ_ЖЕЛЕЗА = 'hud_slow_machine';
-export const ЖЕЛЕЗО = { почему: (() => { try { const п = globalThis.localStorage?.getItem(КЛЮЧ_ЖЕЛЕЗА); return п === 'gpu' || п === 'slow' ? п : ''; } catch (_) { return ''; } })() };
+// «Не успевает» — вывод на время: разовая нагрузка (обновление системы, игра в фоне)
+// не должна выключить эффекты навсегда. Через три дня присматриваемся заново.
+// Видеокарту ('gpu') сверяет каждый сеанс, ей срок не нужен.
+export const КЛЮЧ_ЖЕЛЕЗА_КОГДА = 'hud_slow_machine_at';
+export const СРОК_НЕ_УСПЕВАЕТ = 3 * 24 * 60 * 60 * 1000;
+/** Прошлый вывод о машине с учётом срока. Старое «не успевает» без даты тоже забываем. */
+export function прочестьЖелезо(склад = globalThis.localStorage, сейчас = Date.now()) {
+  try {
+    const п = склад?.getItem(КЛЮЧ_ЖЕЛЕЗА);
+    if (п === 'gpu') return п;
+    if (п !== 'slow') return '';
+    const когда = Number(склад.getItem(КЛЮЧ_ЖЕЛЕЗА_КОГДА));
+    return когда > 0 && когда <= сейчас && сейчас - когда < СРОК_НЕ_УСПЕВАЕТ ? п : '';
+  } catch (_) { return ''; }
+}
+export const ЖЕЛЕЗО = { почему: прочестьЖелезо() };
 /** Включён ли режим без эффектов. */
 export function безЭффектов(s = settings) {
   const р = s && s.noFx;
@@ -968,6 +985,28 @@ export function выбратьНаборАватарок(ctx, файл) {
 
 // Чтение карточки не должно менять отпечаток настроек при синхронизации.
 const пустыеПортреты = Object.freeze([]);
+// Портреты до 23.90.74 лежат в общих полях настроек. Пока у бота или персоны
+// нет своего значения поля, показываем общее. При первой правке набор сначала
+// получает копию общих полей, чтобы правка одного фото не прятала остальные.
+const ПОЛЯ_NPC = ['avatarOverrides', 'avatarCharImg', 'avatarCharNames'];
+const ПОЛЯ_ИГРОКА = ['avatarUserImg', 'avatarUserNames'];
+// Общая строка → её копия в наборе: правка по старой ссылке попадёт в копию.
+const копииСтрок = new WeakMap();
+const общиеСтроки = () => Array.isArray(settings.avatarOverrides) ? settings.avatarOverrides : пустыеПортреты;
+const общаяСтрока = поле => typeof settings[поле] === 'string' ? settings[поле] : '';
+function засеять(запись, поля) {
+  for (const поле of поля) {
+    if (запись[поле] !== undefined && запись[поле] !== null) continue;
+    if (поле !== 'avatarOverrides') { запись[поле] = общаяСтрока(поле); continue; }
+    запись[поле] = общиеСтроки().map(r => {
+      if (!r || typeof r !== 'object') return r;
+      const копия = { ...r };
+      копииСтрок.set(r, копия);
+      return копия;
+    });
+  }
+  return запись;
+}
 export function наборАватарок() {
   if (!ботАватарок) return settings;
   const наборы = settings.avatarProfiles ??= {};
@@ -975,23 +1014,41 @@ export function наборАватарок() {
   if (текущийНабор?.наборы === наборы && текущийНабор.персона === персона) return текущийНабор;
   // Метка только на ручной правке. Фоновая замена data URL на ссылку
   // не должна побеждать более новую правку с другого устройства.
-  const правка = id => {
-    const запись = наборы[id] ??= {};
+  const правка = (id, поля) => {
+    const запись = засеять(наборы[id] ??= {}, поля);
     запись.at = Math.max(Date.now(), (Number(запись.at) || 0) + 1);
     return запись;
   };
-  const бот = () => правка(ключ);
-  const игрок = () => правка(персона);
-  return текущийНабор = { наборы, ключ, персона, отметитьNPC: бот,
-    get avatarOverrides() { return наборы[ключ]?.avatarOverrides ?? пустыеПортреты; },
-    set avatarOverrides(v) { бот().avatarOverrides = v; },
-    get avatarCharImg() { return наборы[ключ]?.avatarCharImg || ''; },
+  const бот = () => правка(ключ, ПОЛЯ_NPC);
+  const игрок = () => правка(персона, ПОЛЯ_ИГРОКА);
+  // Строку из списка (в том числе общую) превращаем в строку этого набора.
+  const своя = r => {
+    const строки = бот().avatarOverrides;
+    if (!Array.isArray(строки) || строки.includes(r)) return r;
+    const копия = копииСтрок.get(r);
+    if (копия && строки.includes(копия)) return копия;
+    return (r?.id && общиеСтроки().includes(r) && строки.find(x => x?.id === r.id)) || r;
+  };
+  const строка = (id, поле) => {
+    const v = наборы[id]?.[поле];
+    return typeof v === 'string' ? v : общаяСтрока(поле);
+  };
+  return текущийНабор = { наборы, ключ, персона, отметитьNPC: бот, своя,
+    get avatarOverrides() { const v = наборы[ключ]?.avatarOverrides; return Array.isArray(v) ? v : общиеСтроки(); },
+    set avatarOverrides(v) {
+      const запись = бот(), было = запись.avatarOverrides;
+      запись.avatarOverrides = Array.isArray(v) ? v.map(r => {
+        const копия = r && копииСтрок.get(r);
+        return копия && Array.isArray(было) && было.includes(копия) ? копия : r;
+      }) : v;
+    },
+    get avatarCharImg() { return строка(ключ, 'avatarCharImg'); },
     set avatarCharImg(v) { бот().avatarCharImg = v; },
-    get avatarCharNames() { return наборы[ключ]?.avatarCharNames || ''; },
+    get avatarCharNames() { return строка(ключ, 'avatarCharNames'); },
     set avatarCharNames(v) { бот().avatarCharNames = v; },
-    get avatarUserImg() { return наборы[персона]?.avatarUserImg || ''; },
+    get avatarUserImg() { return строка(персона, 'avatarUserImg'); },
     set avatarUserImg(v) { игрок().avatarUserImg = v; },
-    get avatarUserNames() { return наборы[персона]?.avatarUserNames || ''; },
+    get avatarUserNames() { return строка(персона, 'avatarUserNames'); },
     set avatarUserNames(v) { игрок().avatarUserNames = v; },
   };
 }

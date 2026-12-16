@@ -688,7 +688,12 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.67**
+The latest version is **23.90.79**
+
+- The Assistant opens old turns whole, not in fragments: every turn it found and the player's message before each. When it sees only an excerpt, it knows and asks to open the turn whole.
+- Fewer freezes in long chats: the HUD card is no longer rebuilt for no reason.
+- Key thoughts no longer arrive as bare emoji: each thought gets an emoji and a few words.
+- Fixes for the family tree, twin birthdays, avatars, per-chat theme files, Phone-ST photos and model requests. Details in [CHANGELOG.en.md](CHANGELOG.en.md).
 
 - In edit mode, click a portrait or an empty avatar. Choose a file, paste an image or load an image URL, then adjust the crop and zoom before saving. The Assistant can find the avatar setting.
 - Click the bell to open the card and highlight a pending question. Click again to move to the next question.

@@ -11,18 +11,18 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.78';
-import { полеВкл } from '../deep-fields.js?v=23.90.78';
-import { создатьФотоВФорме } from '../phone-image-gen.js?v=23.90.78';
-import { этоИгрок } from '../user-chat.js?v=23.90.78';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.78';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.78';
-import { т, английский } from '../i18n.js?v=23.90.78';
-import { G_ICONS } from './icons.js?v=23.90.78';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.78';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.78';
-import { makeFontOptions } from '../fonts.js?v=23.90.78';
-import { яркость } from '../contrast.js?v=23.90.78';
+import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.79';
+import { полеВкл } from '../deep-fields.js?v=23.90.79';
+import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.90.79';
+import { этоИгрок } from '../user-chat.js?v=23.90.79';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.79';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.79';
+import { т, английский } from '../i18n.js?v=23.90.79';
+import { G_ICONS } from './icons.js?v=23.90.79';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.79';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.79';
+import { makeFontOptions } from '../fonts.js?v=23.90.79';
+import { яркость } from '../contrast.js?v=23.90.79';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -954,6 +954,10 @@ export const ключФонаЧата = (имя) => hudHashSeed(String(имя ||
 // кусок CSS в селектор.
 const СНИМОК = /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/;
 const снимокИли = (img) => { const s = String(img || ''); return s.length < 4e6 && СНИМОК.test(s) ? s : ''; };
+// Сгенерированные фото «Галереи» лежат файлами (phone-image-gen.js): в чате
+// только путь к нашему же hud-photo-*, без кавычек и скобок — в url() безопасно.
+const ФАЙЛ_ГАЛЕРЕИ = /^\/user\/files\/hud-photo-[A-Za-z0-9_-]+\.(?:jpe?g|png|webp)$/;
+export const файлГалереи = (img) => { const s = String(img || ''); return ФАЙЛ_ГАЛЕРЕИ.test(s) ? s : ''; };
 const КЛЮЧ = /^[a-z0-9]{1,16}$/;
 export const правилоФона = (ключ, запись) => {
   if (!КЛЮЧ.test(String(ключ))) return '';
@@ -1034,7 +1038,7 @@ export const правилоОбоев = (ключ, обои) => {
   // абстракции, пятна и боке прячем, блик при наведении остаётся.
   const галерея = обои.gl && typeof обои.gl === 'object' ? обои.gl : {};
   for (const [к, img] of Object.entries(галерея)) {
-    const s = КЛЮЧ.test(к) && снимокИли(img);
+    const s = КЛЮЧ.test(к) && (снимокИли(img) || файлГалереи(img));
     if (!s) continue;
     const пункт = `${корпус} .hud-pgl-item[data-pgl-k="${к}"]`;
     фото += `${пункт} .hud-pgl-ph.hud-pgl-art{background:url("${s}") center / cover !important;}`
@@ -1180,9 +1184,16 @@ function фотоГалереи(ключ, к, убрать = false, генера
   if (убрать) return записать('');
   if (генерация) {
     const { пункт, автор, описание } = генерация;
+    // Карточку могли перерисовать, пока шла генерация: снимок всё равно
+    // записываем (записать() сверяет чат), новая карточка покажет его сама.
+    // Сгенерированное фото — файлом в user/files, в чате только путь. Не
+    // сохранился файл — кладём, как раньше, уменьшенный снимок: он уже оплачен.
     return создатьФотоВФорме(пункт, { автор, описание, игрок: этоИгрок(автор, ctx.name1), сообщение: false }, async файл => {
-      const img = await сжатьСнимок(файл, 480);
-      if (пункт.isConnected && снимокИли(img)) записать(img);
+      const img = await сжатьСнимок(файл, 720);
+      if (!снимокИли(img) || метаЧата() !== мета) return;
+      let путь = '';
+      try { путь = файлГалереи(await сохранитьФотоФайлом(img)); } catch (_) { путь = ''; }
+      записать(путь || await сжатьСнимок(файл, 480));
     });
   }
   const поле = document.createElement('input');
@@ -1335,7 +1346,7 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.78');
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.79');
     if (добавитьПодсказку('wallpaper', английский() ? `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${имяФона(что)}` : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после)) document.dispatchEvent(new CustomEvent('hud:hints'));
   } catch (e) { console.warn('[TavernOS HUD] обои: заметка модели', e); }
 }

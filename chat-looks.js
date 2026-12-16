@@ -27,13 +27,13 @@
 //
 // Картинка фона в снимок не входит: она тяжёлая (до 3 МБ) и общая.
 
-import { settings, defaultSettings, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.78';
-import { КЛЮЧИ_ВИДА } from './themes.js?v=23.90.78';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.78';
-import { КЛЮЧИ_ПАНЕЛИ, забытьШагиВида } from './events.js?v=23.90.78';
-import { ОБЩИЕ_КЛЮЧИ } from './theme-file.js?v=23.90.78';
-import { escapeHtml } from './utils.js?v=23.90.78';
-import { база, присутствиеМагии, магияВМире, видМагииВМире, технологии } from './era.js?v=23.90.78';
+import { settings, defaultSettings, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.79';
+import { КЛЮЧИ_ВИДА } from './themes.js?v=23.90.79';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.79';
+import { КЛЮЧИ_ПАНЕЛИ, забытьШагиВида } from './events.js?v=23.90.79';
+import { ОБЩИЕ_КЛЮЧИ } from './theme-file.js?v=23.90.79';
+import { escapeHtml } from './utils.js?v=23.90.79';
+import { база, присутствиеМагии, магияВМире, видМагииВМире, технологии } from './era.js?v=23.90.79';
 
 // Эпоха — тоже вид истории: в средневековом чате нет телефона.
 const ЭПОХА = ['era', 'fantasyMagic', 'magicPresence', 'techLevel', 'modernComms', 'eraModern', 'eraMagic'];
@@ -41,7 +41,9 @@ const ЕЩЁ = ['themePreset', 'themePalette', 'tavernThemeVars', 'tavernBefore'
   // Вкладки (Кастомизация → Вкладки): порядок, закреплённые, скрытые.
   'tabOrder', 'tabPinned', 'tabHidden',
   // Что стояло до «Минимализма»: снять его в чате — вернуть вид этого чата.
-  'minimalBackup'];
+  'minimalBackup',
+  // Тема из файла, загруженная в этом чате: «★» его ряда тем. Своя тема игрока (customTheme) — общая.
+  'customThemeFile'];
 // Не вид или не для снимка: картинки тяжёлые, остальное — поведение окна.
 const НЕ_В_СНИМОК = new Set(['bgImage', 'customDetailMode', 'customClickNav', 'tokenBudget', 'containerQueries', 'startingStyle', 'themeSwitchFade', 'secretsAutoRaise']);
 

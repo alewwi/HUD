@@ -10,10 +10,10 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.78';
-import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.90.78';
-import { getSafeUserName } from './utils.js?v=23.90.78';
-import { namesLikelySame } from './names.js?v=23.90.78';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.79';
+import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.90.79';
+import { getSafeUserName } from './utils.js?v=23.90.79';
+import { namesLikelySame } from './names.js?v=23.90.79';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.
@@ -74,22 +74,26 @@ export function закрепитьИмена(entry) {
   const chosen = new Set(namesOf(entry.names));
   if (!chosen.size) return false;
   let changed = false;
-  for (const other of наборАватарок().avatarOverrides || []) {
+  const набор = наборАватарок();
+  for (const other of набор.avatarOverrides || []) {
     if (other === entry || !other?.names) continue;
     const parts = other.names.split(/[,;\n]/);
     const keep = parts.filter(n => !chosen.has(normName(n)));
     if (keep.length === parts.length) continue;
-    other.names = keep.map(n => n.trim()).filter(Boolean).join(', ');
+    // Общая строка старых версий правится в копии этого набора.
+    (набор.своя ? набор.своя(other) : other).names = keep.map(n => n.trim()).filter(Boolean).join(', ');
     changed = true;
   }
-  if (changed) наборАватарок().отметитьNPC?.();
+  if (changed) набор.отметитьNPC?.();
   return changed;
 }
 
-function строкаПортрета(name) {
+// Карандаш (точно=true) берёт только строку с этим же именем: «Вера» не должна
+// открывать и перезаписывать строку «Вера Грей». Нечёткое совпадение — для показа.
+function строкаПортрета(name, точно = false) {
   const rows = Array.isArray(наборАватарок().avatarOverrides) ? наборАватарок().avatarOverrides : [];
   const exact = rows.find(r => r?.img && namesOf(r.names).includes(normName(name)));
-  if (exact) return exact;
+  if (exact || точно) return exact || null;
   // Короткое имя связываем с карточкой только при однозначном совпадении.
   const matches = rows.filter(r => r?.img && nameMatches(name, namesOf(r.names)));
   return matches.length === 1 ? matches[0] : null;
@@ -106,7 +110,7 @@ function сИменемКарточки(name, names) {
 
 export function данныеПортрета(name, user) {
   const role = user ? 'User' : isPinnedCharName(name) ? 'Char' : '';
-  const row = role ? null : строкаПортрета(name);
+  const row = role ? null : строкаПортрета(name, true);
   const names = role ? наборАватарок()['avatar' + role + 'Names'] : row?.names;
   const img = role ? наборАватарок()['avatar' + role + 'Img'] : row?.img;
   return { names: сИменемКарточки(name, names), img };
@@ -119,12 +123,13 @@ export function назначитьПортрет(name, user, img, names) {
     if (names !== undefined) наборАватарок()['avatar' + role + 'Names'] = сИменемКарточки(name, names);
   } else {
     if (!Array.isArray(наборАватарок().avatarOverrides)) наборАватарок().avatarOverrides = [];
-    let row = строкаПортрета(name);
+    let row = строкаПортрета(name, true);
     if (!row) {
       row = { id: 'ava' + Date.now().toString(36) };
       наборАватарок().avatarOverrides = [row, ...наборАватарок().avatarOverrides];
     }
     наборАватарок().отметитьNPC?.();
+    row = наборАватарок().своя?.(row) || row;
     row.img = img;
     row.names = сИменемКарточки(name, names ?? row.names);
     закрепитьИмена(row);

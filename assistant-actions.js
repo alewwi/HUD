@@ -10,12 +10,12 @@
 // ничего не меняется. У правки обязательно прежний текст: не совпал с тем, что
 // стоит в HUD, — правка не предлагается. Разрешение даёт только игрок кнопкой.
 
-import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.90.78';
-import { namesLikelySame } from './names.js?v=23.90.78';
-import { МЕТКИ, стадияБолезни } from './codes.js?v=23.90.78';
-import { новоеМесто, видПункта } from './assistant-fill.js?v=23.90.78';
-import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.90.78';
-import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.90.78';
+import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.90.79';
+import { namesLikelySame } from './names.js?v=23.90.79';
+import { МЕТКИ, стадияБолезни } from './codes.js?v=23.90.79';
+import { новоеМесто, видПункта } from './assistant-fill.js?v=23.90.79';
+import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.90.79';
+import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.90.79';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const копия = (v) => JSON.parse(JSON.stringify(v));
@@ -438,6 +438,7 @@ ${дописать ? `- The player asks to fill in, complete or add what the HUD
 ` : ''}${читать ? `open — older turns are hidden from you: you see the current HUD and the last messages only. If the answer is in an older turn (where something came from, when it first appeared, what was said back then), ask to open it.
 - "find": 1–4 key words in the language of the HUD; the HUD finds the turns itself. "who": whose record it is, if known. Or "msgs":[numbers] when you know the message numbers.
 - The player decides. Until then say what you can and that you would need to look. Do not ask again for what is already in <opened_turns> or was refused.
+- When the player asks you to check, look up or re-read the messages, or says you made something up, ask to open the turns: never fill the gap from the HUD or the lorebook and present it as what happened. For a scene that spans several turns, give all their numbers in "msgs", the player's turns too.
 ` : ''}${настройки ? `settings — when the player asks how to turn something in the HUD on or off, change how it looks or works, or wants something to stop coming back because a HUD feature keeps producing it.
 - "id": copied from <hud_settings>. "to": one of the values listed there; "on"/"off" for switches, a number for number fields, "#rrggbb" for colors. A setting marked "only show": leave "to" out.
 - If none in <hud_settings> fits, give {"find":"2–4 key words in the player's interface language"} instead of "id" and "to": the HUD finds the setting itself. Never invent ids or settings.

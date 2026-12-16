@@ -329,9 +329,11 @@ const пр = fs.readFileSync(path.join(КОРЕНЬ, 'prompt.js'), 'utf8');
       const vera = { id: 'vera', names: 'Вера, Лисичка', img: 'before' };
       settings.avatarOverrides = [vera];
       const current = A.данныеПортрета('Вера Грей', false);
-      проверить('карандаш находит строку настроек по короткому имени', current.img === 'before' && current.names === 'Вера, Лисичка, Вера Грей');
+      // Карандаш берёт только точное имя: строка «Вера» не перезаписывается фото «Веры Грей».
+      проверить('карандаш на полном имени не открывает строку короткого', !current.img && current.names === 'Вера Грей' && A.overrideAvatarUrl('Вера Грей') === 'before');
       A.назначитьПортрет('Вера Грей', false, 'after', current.names);
-      проверить('смена фото обновляет ту же строку и переписку', settings.avatarOverrides.length === 1 && vera.img === 'after' && A.фотоПоИмени('Лисичка') === 'after');
+      проверить('полное имя получает свою строку, короткое остаётся при старом фото', settings.avatarOverrides.length === 2 && vera.img === 'before' && vera.names === 'Вера, Лисичка' && A.overrideAvatarUrl('Вера Грей') === 'after' && A.фотоПоИмени('Лисичка') === 'before');
+      settings.avatarOverrides = [vera];
       vera.names = 'Вера Грей, Лиса';
       settings.avatarOverrides.push({ names: 'Вера Белова', img: 'other' });
       проверить('две Веры не делят фото по короткому имени', !A.overrideAvatarUrl('Вера') && !A.данныеПортрета('Вера', false).img && A.overrideAvatarUrl('Вера Белова') === 'other');

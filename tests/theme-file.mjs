@@ -36,11 +36,12 @@ const файл = (vars, ещё = {}) => Ф.parseThemeFile(JSON.stringify({ forma
 {
   const панель = текст('customize.js');
   const ключи = [...new Set([...панель.matchAll(/(?:основа\.выбор\('|data-key=")([A-Za-z]+)/g)].map(x => x[1]))];
-  const неВид = new Set(['bgImage', 'customDetailMode', 'bgOpacity', 'bgScale', 'bgOffsetY', 'avatarScale', 'avatarOffsetX', 'avatarOffsetY']);
+  // Поведение окна (бюджет, контейнеры, анимация появления и смены темы) — не вид.
+  const неВид = new Set(['bgImage', 'customDetailMode', 'bgOpacity', 'bgScale', 'bgOffsetY', 'avatarScale', 'avatarOffsetX', 'avatarOffsetY', 'tokenBudget', 'containerQueries', 'startingStyle', 'themeSwitchFade']);
   const мимо = [...ключи, ...КЛЮЧИ_ПАНЕЛИ, ...КЛЮЧИ_ПРЕСЕТА, ...ВИДЫ_БЛОКОВ.map(б => б.ключ)].filter(к => !Ф.КЛЮЧИ_ФАЙЛА.includes(к) && !неВид.has(к));
   проверить('каждая настройка окна «Кастомизация» едет в файле темы', ключи.length > 80 && !мимо.length, мимо.join(', '));
   // Вид чата — тот же вид: сверяем и с его списком. Не едут эпоха и выбор темы.
-  const неТема = new Set([...неВид, 'era', 'fantasyMagic', 'magicPresence', 'techLevel', 'modernComms', 'themePreset', 'themePalette', 'tavernThemeVars', 'tavernBefore', 'themeBefore', 'themeBase', 'minimalBackup']);
+  const неТема = new Set([...неВид, 'era', 'fantasyMagic', 'magicPresence', 'techLevel', 'modernComms', 'themePreset', 'themePalette', 'tavernThemeVars', 'tavernBefore', 'themeBefore', 'themeBase', 'minimalBackup', 'customThemeFile']);
   const мимоЧата = КЛЮЧИ_ВИДА_ЧАТА().filter(к => !Ф.КЛЮЧИ_ФАЙЛА.includes(к) && !неТема.has(к));
   проверить('всё, что чат помнит как вид, едет в файле темы', !мимоЧата.length, мимоЧата.join(', '));
   const лишнее = Ф.КЛЮЧИ_ФАЙЛА.filter(к => /^enable|Prompt|ProfileId|Tokens|Lorebook|^era$|Img$|^bgImage$|^avatarOverrides|^userLook|^customStats|^chatLooks/i.test(к));
@@ -83,8 +84,35 @@ const файл = (vars, ещё = {}) => Ф.parseThemeFile(JSON.stringify({ forma
   const в = файл({ accentColor: '#112233', weightView: зло, ageView: 'constructor', sectionSkin: зло, iconSet: зло, tabOrder: [зло, 'phone', 7], tabHidden: 'phone', phoneHomeOrder: [зло, 'w:next'], phoneWidgets: [{ k: зло, s: зло }],
     sceneHidden: [зло], eraModern: { [зло]: true, body: 'да' }, glowAlpha: '1e9999', moonPhase: 'x', phoneLockColor: зло, showHints: 'нет', memoryMaxHeight: 9e9, nsfwPrompt: 'always', enablePhone: false, themePreset: 'witch',
     customTheme: {}, chatLooks: {}, bgImage: 'http://x/y.png' }, { base: зло }).vars;
-  проверить('чужой файл: разметка, чужие id и лишние поля не проходят', ['weightView', 'ageView', 'sectionSkin', 'iconSet', 'tabHidden', 'glowAlpha', 'moonPhase', 'phoneLockColor', 'showHints', 'memoryMaxHeight', 'nsfwPrompt', 'enablePhone', 'themePreset', 'customTheme', 'chatLooks', 'bgImage'].every(к => !(к in в))
-      && !JSON.stringify(в).includes('<') && равны(в.tabOrder, ['phone']) && равны(в.phoneHomeOrder, ['w:next']), JSON.stringify(в));
+  проверить('чужой файл: разметка, чужие id и лишние поля не проходят', ['weightView', 'ageView', 'sectionSkin', 'iconSet', 'tabHidden', 'glowAlpha', 'moonPhase', 'phoneLockColor', 'showHints', 'nsfwPrompt', 'enablePhone', 'themePreset', 'customTheme', 'chatLooks', 'bgImage'].every(к => !(к in в))
+      && в.memoryMaxHeight === 1500 && !JSON.stringify(в).includes('<') && равны(в.tabOrder, ['phone']) && равны(в.phoneHomeOrder, ['w:next']), JSON.stringify(в));
+  {
+    // Числа — в пределах ползунков и полей настроек.
+    const ч = файл({ accentColor: '#112233', cardBgAlpha: 900, phoneBlur: -5, phoneHeight: 5000, tabMaxHeight: 50, memoryMaxHeight: 0, fontSizeMain: 99, phoneLockScale: 10 }).vars;
+    проверить('чужой файл: числа зажаты в пределы ползунков', ч.cardBgAlpha === 100 && ч.phoneBlur === 0 && ч.phoneHeight === 1200 && ч.tabMaxHeight === 200 && ч.memoryMaxHeight === 0 && ч.fontSizeMain === 22 && ч.phoneLockScale === 60, JSON.stringify(ч));
+    // Таблица пределов совпадает с самими ползунками.
+    const исходники = ['customize.js', 'render/phone-settings.js'].map(текст).join('\n');
+    const разные = [];
+    for (const м2 of исходники.matchAll(/<input[^>]*data-key="([A-Za-z0-9]+)"[^>]*min="(-?[0-9.]+)"[^>]*max="(-?[0-9.]+)"/g)) {
+      const п = Ф.ПРЕДЕЛЫ_ЧИСЕЛ[м2[1]];
+      if (п && (п[0] !== Number(м2[2]) || п[1] !== Number(м2[3]))) разные.push(м2[1]);
+    }
+    for (const м2 of исходники.matchAll(/ползунок\('([A-Za-z0-9]+)', (-?[0-9.]+), (-?[0-9.]+)/g)) {
+      const п = Ф.ПРЕДЕЛЫ_ЧИСЕЛ[м2[1]];
+      if (п && (п[0] !== Number(м2[2]) || п[1] !== Number(м2[3]))) разные.push(м2[1]);
+    }
+    const безПредела = Ф.КЛЮЧИ_ФАЙЛА.filter(к => typeof defaultSettings[к] === 'number' && !Ф.ПРЕДЕЛЫ_ЧИСЕЛ[к]);
+    проверить('пределы чисел файла — как у ползунков, и есть у каждого числа', !разные.length && !безПредела.length, [...разные, ...безПредела].join(', '));
+    const п = файл({ accentColor: '#112233', tokenBudget: 1, containerQueries: false, startingStyle: false, themeSwitchFade: false }).vars;
+    проверить('поведение окна из файла не ставится и в файл не едет', ['tokenBudget', 'containerQueries', 'startingStyle', 'themeSwitchFade'].every(к => !(к in п) && !Ф.КЛЮЧИ_ФАЙЛА.includes(к)));
+    const былаКарта = settings.enableHeatMap;
+    settings.enableHeatMap = false;
+    const выкл = Ф.видыПоУмолчанию().bodyMapView;
+    settings.enableHeatMap = true;
+    const вкл = Ф.видыПоУмолчанию().bodyMapView;
+    settings.enableHeatMap = былаКарта;
+    проверить('«Виды блоков»: карта тела без тепловой — список', выкл === 'list' && вкл !== 'list');
+  }
   проверить('основа — только готовая тема HUD', файл({ accentColor: '#112233' }, { base: зло }).base === '' && файл({ accentColor: '#112233' }, { base: 'vamp' }).base === 'vamp');
   проверить('не тема — null', Ф.parseThemeFile('') === null && Ф.parseThemeFile('[]') === null && Ф.parseThemeFile('{"vars":{"x":1}}') === null && Ф.parseThemeFile('null') === null);
   проверить('прототип не читается и не портится', Ф.parseThemeFile('{"vars":{"__proto__":{"accentColor":"#000000"}}}') === null && ({}).accentColor === undefined);

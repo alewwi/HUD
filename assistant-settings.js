@@ -11,12 +11,12 @@
 // разгрузка чата, тексты инструкций, файлы и сам ассистент — даже если модель
 // попросит.
 
-import { settings } from './settings.js?v=23.90.78';
-import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.90.78';
-import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.90.78';
-import { повод } from './settings-friendly.js?v=23.90.78';
-import { собратьДеревья } from './settings-deep.js?v=23.90.78';
-import { т } from './i18n.js?v=23.90.78';
+import { settings } from './settings.js?v=23.90.79';
+import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.90.79';
+import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.90.79';
+import { повод } from './settings-friendly.js?v=23.90.79';
+import { собратьДеревья } from './settings-deep.js?v=23.90.79';
+import { т } from './i18n.js?v=23.90.79';
 
 let с = null;
 /** связь: видЧата(ключи), применитьВид(), обновитьПанель(), сохранить(), разметкаВида() → Promise<html>, мета(), сохранитьПамять(). */
@@ -245,7 +245,7 @@ export const словамиЗначение = (н, v) => н.варианты.fin
 /* --- Поменять и вернуть ---------------------------------------------------------------- */
 
 // Служебное и тяжёлое: к «было → стало» не относится.
-const НЕ_СМОТРИМ = /^(?:assistant|chatLooks|lookCommon|savedAt|keyTimes|localOnly|bgImage$|banner\w+Img$|customTheme$|hudFirstRun)/;
+const НЕ_СМОТРИМ = /^(?:assistant|chatLooks|lookCommon|savedAt|keyTimes|localOnly|bgImage$|banner\w+Img$|customTheme$|customThemeFile$|hudFirstRun)/;
 function снимок() {
   const о = {};
   for (const к of Object.keys(settings)) {
