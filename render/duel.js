@@ -12,12 +12,12 @@
 //   всплыло       — запись памяти (таймлайн, важное), с которой совпадает
 //                   суть спора: «это про тот вечер 12-го».
 
-import { имяДляВкладки } from '../utils.js?v=23.90.79';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.79';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.90.79';
-import { settings } from '../settings.js?v=23.90.79';
-import { getAvatarUrl } from '../avatars.js?v=23.90.79';
-import { ико, медаль } from './view-icons.js?v=23.90.79';
+import { имяДляВкладки } from '../utils.js?v=23.90.80';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.80';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.90.80';
+import { settings } from '../settings.js?v=23.90.80';
+import { getAvatarUrl } from '../avatars.js?v=23.90.80';
+import { ико, медаль } from './view-icons.js?v=23.90.80';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const поле = (о, имя) => {

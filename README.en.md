@@ -688,7 +688,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.79**
+The latest version is **23.90.80**
+
+- The Assistant shows opened turn numbers in order: #0, #1, #2…
 
 - The Assistant opens old turns whole, not in fragments: every turn it found and the player's message before each. When it sees only an excerpt, it knows and asks to open the turn whole.
 - Fewer freezes in long chats: the HUD card is no longer rebuilt for no reason.

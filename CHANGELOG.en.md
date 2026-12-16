@@ -4,6 +4,10 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.80 — 2026-12-16
+
+- The Assistant lists opened turns in chat order: “Shown for this question: #0, #1, #2…” instead of the old jumble (#0, #2, #4, #1, #3). The “Whole replies” button lists them in order too, without repeats.
+
 ## 23.90.79 — 2026-12-16
 
 - The Assistant no longer sees old turns in fragments. “Whole answers” opens every turn it found (up to the last 10) together with the player's message before each one, not just the first. When a turn is shown as an excerpt, the Assistant knows it and asks to open it whole instead of guessing. When asked to look through the messages, or told it made something up, it asks to open the turns first.

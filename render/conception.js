@@ -17,16 +17,16 @@
 // переформулировка давала бы новый бросок — лишний шанс. Поэтому ключ —
 // время близости и партнёр, а первый бросок по этому ключу запоминается.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.79';
-import { namesLikelySame } from '../names.js?v=23.90.79';
-import { settings } from '../settings.js?v=23.90.79';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.79';
-import { полеВкл } from '../deep-fields.js?v=23.90.79';
-import { ручнойПол } from '../manual-gender.js?v=23.90.79';
-import { безМатки } from '../cast.js?v=23.90.79';
-import { наСдвиг } from '../chat-shift.js?v=23.90.79';
-import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.90.79';
-import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.90.79';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.80';
+import { namesLikelySame } from '../names.js?v=23.90.80';
+import { settings } from '../settings.js?v=23.90.80';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.80';
+import { полеВкл } from '../deep-fields.js?v=23.90.80';
+import { ручнойПол } from '../manual-gender.js?v=23.90.80';
+import { безМатки } from '../cast.js?v=23.90.80';
+import { наСдвиг } from '../chat-shift.js?v=23.90.80';
+import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.90.80';
+import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.90.80';
 
 const КЛЮЧ = 'tavernosHudConception';
 const РАЗДЕЛЫ_ПЛЮС = ['отцы', 'толчки', 'знают', 'имена'];

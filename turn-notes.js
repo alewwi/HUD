@@ -21,36 +21,36 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.90.79';
-import { английский } from './i18n.js?v=23.90.79';
-import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.79';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.79';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.79';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.79';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.79';
-import { истокПриметы } from './cue-sources.js?v=23.90.79';
-import { статусОбещания } from './hud-expand.js?v=23.90.79';
-import { полеВкл } from './deep-fields.js?v=23.90.79';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.79';
-import { namesLikelySame } from './names.js?v=23.90.79';
-import { датаИзТекста, дм } from './render/conception.js?v=23.90.79';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.79';
-import { разборХода } from './render/carryover.js?v=23.90.79';
-import { праздникиГода } from './render/holidays.js?v=23.90.79';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.79';
-import { заметкаМеста } from './render/place-lore.js?v=23.90.79';
-import { заметкаПоста } from './render/almanac.js?v=23.90.79';
-import { заметкаСил } from './render/powers.js?v=23.90.79';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.79';
-import { веществаЧеловека } from './body-cues.js?v=23.90.79';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.90.79';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.79';
-import { правкаПоля } from './player-edits.js?v=23.90.79';
+import { settings } from './settings.js?v=23.90.80';
+import { английский } from './i18n.js?v=23.90.80';
+import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.80';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.80';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.80';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.80';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.80';
+import { истокПриметы } from './cue-sources.js?v=23.90.80';
+import { статусОбещания } from './hud-expand.js?v=23.90.80';
+import { полеВкл } from './deep-fields.js?v=23.90.80';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.80';
+import { namesLikelySame } from './names.js?v=23.90.80';
+import { датаИзТекста, дм } from './render/conception.js?v=23.90.80';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.80';
+import { разборХода } from './render/carryover.js?v=23.90.80';
+import { праздникиГода } from './render/holidays.js?v=23.90.80';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.80';
+import { заметкаМеста } from './render/place-lore.js?v=23.90.80';
+import { заметкаПоста } from './render/almanac.js?v=23.90.80';
+import { заметкаСил } from './render/powers.js?v=23.90.80';
+import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.80';
+import { веществаЧеловека } from './body-cues.js?v=23.90.80';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.90.80';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.80';
+import { правкаПоля } from './player-edits.js?v=23.90.80';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.79';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.79';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.79';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.79';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.80';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.80';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.80';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.80';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;

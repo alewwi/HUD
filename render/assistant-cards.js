@@ -5,11 +5,11 @@
 // текст можно поправить прямо здесь. Что и куда записать — assistant-lore.js и
 // assistant-memory.js; тонкие настройки записи — assistant-lore-fine.js.
 
-import { т } from '../i18n.js?v=23.90.79';
-import * as Лор from '../assistant-lore.js?v=23.90.79';
-import * as Тонко from '../assistant-lore-fine.js?v=23.90.79';
-import * as Память from '../assistant-memory.js?v=23.90.79';
-import { эл, чужой, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.90.79';
+import { т } from '../i18n.js?v=23.90.80';
+import * as Лор from '../assistant-lore.js?v=23.90.80';
+import * as Тонко from '../assistant-lore-fine.js?v=23.90.80';
+import * as Память from '../assistant-memory.js?v=23.90.80';
+import { эл, чужой, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.90.80';
 
 /* --- Чем один текст отличается от другого -------------------------------------------------------- */
 
