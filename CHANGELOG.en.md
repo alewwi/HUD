@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.83-species.1 — 2026-12-16
+
+- "Offload chat" now also moves the previous HUD versions behind the "↶" button of old turns into files. Each version used to stay in the chat as a whole HUD, in two copies at that, and in a long chat that was a quarter of the file. On a 494-message test chat the file after offloading weighs 46 MB instead of 60 (75 before offloading). Versions are not lost: "bring back the full HUD" on a turn summary brings them back too, "Return HUD to chat" brings everything back at once, and "↶" fetches a version from the file by itself.
+- "Offload chat" is faster: block files are written at once instead of one by one, and the chronicle is gathered without idle pauses before offloading. After offloading and after "Return HUD to chat" the chat is no longer reloaded as a whole: only the changed messages are redrawn and the feed stays in place. On the same chat this takes about 4.5 seconds instead of 7.
+
 ## 23.90.82-species.1 — 2026-12-16
 
 - New block in Memory: "🧱 Misunderstandings". One event that two people understood differently, and a wall of silence between them. The plate shows both people, the event and the stage: Building up → Strained → On the edge → Blew up → Ready to talk → Cleared up. Tap the plate to open both versions: who is right, who is wrong, what each feels and why they keep quiet. The truth hides under "Peek", and the bottom line says who knows both sides. The wall animates only on hover or tap.

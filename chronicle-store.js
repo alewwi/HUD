@@ -13,12 +13,12 @@
 // Пополняется сама: при открытии чата — фоном, по кусочку, все HUD, которых в
 // летописи ещё нет; после каждого ответа, свайпа и правки — последние ходы.
 
-import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.90.82-species.1';
-import { extractHudBlock } from './hud-block.js?v=23.90.82-species.1';
-import { развернутьHUD } from './offload.js?v=23.90.82-species.1';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.82-species.1';
-import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.82-species.1';
-import { времяОтправки } from './chat-stats.js?v=23.90.82-species.1';
+import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.90.83-species.1';
+import { extractHudBlock } from './hud-block.js?v=23.90.83-species.1';
+import { развернутьHUD } from './offload.js?v=23.90.83-species.1';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.83-species.1';
+import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.83-species.1';
+import { времяОтправки } from './chat-stats.js?v=23.90.83-species.1';
 
 const кэш = new Map();   // имя файла → { хранилище: { [КЛЮЧ_ЛЕТОПИСИ]: … }, карта, загрузка, таймер }
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
@@ -554,13 +554,15 @@ export function выжимкаСообщения(m) {
  * Пополнить летопись из чата: сообщения с HUD, которых в ней нет (или все с
  * индекса от). Разбор по кусочку в простое — длинный чат не держит ленту.
  */
-export async function пополнитьЛетопись({ от = 0, все = false } = {}) {
+export async function пополнитьЛетопись({ от = 0, все = false, сразу = false } = {}) {
   const c = ctx();
   const чат = c?.chat;
   const имя = свойФайлЛетописи(c);
   if (!Array.isArray(чат) || !имя) return;
   const карта = (await запись(имя).загрузка).карта;
-  const ждать = () => new Promise(r => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 50)));
+  // Фоном — паузы на простое страницы, чтобы не дёргать ленту. сразу — человек
+  // ждёт результата (кнопка «Разгрузить»): паузы только тянули бы время.
+  const ждать = сразу ? () => Promise.resolve() : () => new Promise(r => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 50)));
   const новые = new Map();
   for (let i = Math.max(0, от); i < чат.length; i++) {
     const m = чат[i];
