@@ -11,11 +11,11 @@
 //
 // Ссылка на источник (`(сообщение #214; HUD: Флаги)`) — сноска: тише текста, сообщение в ней открывается.
 
-import { escapeHtml } from '../utils.js?v=23.90.78-omega.1';
-import { подписьКлюча, заголовокБлока } from '../block-edit.js?v=23.90.78-omega.1';
-import { т } from '../i18n.js?v=23.90.78-omega.1';
-import { меньшеДвижения } from '../settings.js?v=23.90.78-omega.1';
-import { ЗНАЧКИ } from './assistant-parts.js?v=23.90.78-omega.1';
+import { escapeHtml } from '../utils.js?v=23.90.79-omega.1';
+import { подписьКлюча, заголовокБлока } from '../block-edit.js?v=23.90.79-omega.1';
+import { т } from '../i18n.js?v=23.90.79-omega.1';
+import { меньшеДвижения } from '../settings.js?v=23.90.79-omega.1';
+import { ЗНАЧКИ } from './assistant-parts.js?v=23.90.79-omega.1';
 
 const СТРОК_СРАЗУ = 10;     // длиннее — распечатка свёрнута
 const ЛЮДИ = new Set(['cs', 'bb']);
@@ -79,7 +79,7 @@ const нажать = (класс, подсказка, html, код) => `<span cl
 
 const бирка = (код, имя) => нажать('is-tag', т('Поле HUD: нажмите — покажет код'), `<span class="hud-as-tag-a">${escapeHtml(имя)}</span><span class="hud-as-tag-b" aria-hidden="true">${escapeHtml(код)}</span>`, код);
 
-const СООБЩЕНИЕ = /^(?:(?:сообщени[а-яё]*|ход[а-яё]*|ответ[а-яё]*|запрос[а-яё]*|messages?|turn|reply|request)\s*#\s*(\d+)(?![\d/])|#([1-9]\d{0,4})$)/i;
+const СООБЩЕНИЕ = /^(?:(?:сообщени[а-яё]*|ход[а-яё]*|ответ[а-яё]*|запрос[а-яё]*|messages?|turn|reply|request)\s*#\s*(\d+)(?![\d/])|#(0|[1-9]\d{0,4})$)/i;
 const ИСТОЧНИК = /^(?:HUD|лорбук[а-яё]*|lorebooks?)\s*:/i;
 const ИСТОЧНИК_В_СКОБКАХ = /^(?:HUD|лорбук|lorebook|карт|card|персон|persona|запрос|request|предположени|догадк|guess|профил|заметк|note)/i;
 /** Ссылка на источник; '' — это не она. */
@@ -125,13 +125,14 @@ export function вынестиКод(строка) {
 const ЯЗЫКИ = { json: 'JSON', js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', css: 'CSS', html: 'HTML', xml: 'XML', md: 'Markdown', markdown: 'Markdown', yaml: 'YAML', yml: 'YAML', py: 'Python', python: 'Python', regex: 'RegExp', sh: 'Shell', bash: 'Shell' };
 const ТЕКСТ = /^(?:te?xt|plain|plaintext|md|markdown)?$/i;
 // Черновик реплики, запись в лорбук — это текст, и шрифт у него обычный.
-const похожеНаКод = (s) => /[{};]\s*$|^\s*[[{<]|=>|<\/|^\s*(?:const|let|function|import|def|class|#include)\b|^\s*[\w-]+\s*:\s*\S+;/m.test(s);
+// Только [ \t]: \s по строкам сразу на длинных пробелах проверял бы каждую позицию заново (поток печатается кусками).
+const похожеНаКод = (s) => /[{};][ \t]*$|^[ \t]*[[{<]|=>|<\/|^[ \t]*(?:const|let|function|import|def|class|#include)\b|^[ \t]*[\w-]+[ \t]*:[ \t]*[^\s;]+;/m.test(s);
 
 /** Код на несколько строк. */
 export function распечатка(сырые, язык = '', подпись = '') {
   // Код внутри списка сдвинут весь целиком.
   const сдвиг = Math.min(...сырые.filter(с => с.trim()).map(с => с.match(/^ */)[0].length));
-  const код = сырые.map(с => с.slice(Number.isFinite(сдвиг) ? Math.min(сдвиг, с.match(/^ */)[0].length) : 0)).join('\n').replace(/^\n+|\s+$/g, '');
+  const код = сырые.map(с => с.slice(Number.isFinite(сдвиг) ? Math.min(сдвиг, с.match(/^ */)[0].length) : 0)).join('\n').replace(/^\n+/, '').trimEnd();
   if (!код) return '';
   const л = код.split('\n');
   const текст = ТЕКСТ.test(язык) && !похожеНаКод(код);
@@ -143,7 +144,14 @@ export function распечатка(сырые, язык = '', подпись =
 }
 
 /** Рамка кода: { знак, язык, подпись } у начала, null — не она. */
-export const рамка = (строка) => { const м = String(строка).match(/^\s*(`{3,}|~{3,})\s*(?:([\p{L}\w+#.-]+)([^`]*))?$/u); return м ? { знак: м[1][0], длина: м[1].length, язык: м[2] || '', подпись: (м[3] || '').trim() } : null; };
+// Язык и подпись разбираем по шагам: одно выражение на «язык + подпись» перебирало все границы между ними.
+export const рамка = (строка) => {
+  const м = /^\s*(`{3,}|~{3,})([^`]*)$/.exec(String(строка));
+  if (!м) return null;
+  const хвост = м[2].trimStart(), язык = /^[\p{L}\w+#.-]+/u.exec(хвост)?.[0] || '';
+  if (хвост && !язык) return null;
+  return { знак: м[1][0], длина: м[1].length, язык, подпись: хвост.slice(язык.length).trim() };
+};
 /** Где рамка, открытая строкой i, закрывается. В завёрнутом ответе могут быть свои рамки. */
 export function конецРамки(строки, i) {
   const от = рамка(строки[i]), внутриЕсть = /^(?:md|markdown)$/i.test(от.язык);
@@ -191,7 +199,7 @@ export function слушать(корень, связь) {
       setTimeout(() => { у.innerHTML = ЗНАЧКИ.копия; у.classList.remove('is-done'); }, 1600);
       return;
     }
-    if (у.matches('.is-go')) { if (!связь.перейти(Number(у.dataset.mes))) отметить(у, false); return; }
+    if (у.matches('.is-go')) { if (!(await связь.перейти(Number(у.dataset.mes)))) отметить(у, false); return; }
     if (у.matches('.is-tag')) {
       const оборот = у.classList.toggle('is-turned');
       у.querySelector('.hud-as-tag-a').setAttribute('aria-hidden', String(оборот));
@@ -201,10 +209,14 @@ export function слушать(корень, связь) {
     if (у.matches('.is-mark')) {
       if (у.classList.contains('is-busy')) return;
       у.classList.add('is-busy');
+      // Копируем сразу, ещё внутри нажатия: после ожидания Safari на iPhone в буфер уже не пускает.
+      const копия = связь.скопировать(у.dataset.code);
       let нашлась = false;
       try { нашлась = await связь.настройка(у.dataset.code); } catch (e) { console.warn('[TavernOS HUD] настройка из ответа ассистента', e); }
       у.classList.remove('is-busy');
-      if (нашлась) return;
+      const вышло = await копия;
+      if (!нашлась) отметить(у, вышло);
+      return;
     }
     отметить(у, await связь.скопировать(у.dataset.code));
   }

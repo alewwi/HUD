@@ -18,9 +18,9 @@
 // Ключи в vars — те же, что в settings.js. Незнакомые ключи не пишем: их
 // applyThemeColors() всё равно не читает.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.78-omega.1';
-import { последнийСтильHUD } from './css-loader.js?v=23.90.78-omega.1';
-import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.78-omega.1';
+import { settings, defaultSettings } from './settings.js?v=23.90.79-omega.1';
+import { последнийСтильHUD } from './css-loader.js?v=23.90.79-omega.1';
+import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.90.79-omega.1';
 
 const HUD_THEMES = [
   {
@@ -821,7 +821,11 @@ export function развернутьПалитру(тема, п) {
   }, з);
   return v;
 }
-export function ключПравок(id, пал) { return пал ? id + '@' + пал : id; }
+export function ключПравок(id, пал) { const к = id === 'custom' && темаИзФайлаЧата() ? 'custom-file' : id; return пал ? к + '@' + пал : к; }
+// «★ Своя» этого чата. Тема из файла ложится в вид чата (customThemeFile, chat-looks.js),
+// а своя тема игрока (customTheme) одна на все чаты: загрузка файла в одном чате её не трогает.
+export const темаИзФайлаЧата = () => (settings.customThemeFile && typeof settings.customThemeFile === 'object' && settings.customThemeFile.vars && typeof settings.customThemeFile.vars === 'object' ? settings.customThemeFile : null);
+export const темаЗвезды = () => темаИзФайлаЧата() || settings.customTheme || null;
 
 
 // Наборы тем. Пользователь может спрятать целые категории, чтобы ряд
@@ -861,7 +865,7 @@ export const КАДР_СВОИХ_КАРТИНОК = ['bgOpacity', 'bgScale', 'bg
 // отдельной кнопкой, и getTheme('tavern') меряет только её.
 function allThemes() {
   const list = HUD_THEMES.slice();
-  const own = settings.customTheme;
+  const own = темаЗвезды();
   if (own && own.vars && Object.keys(own.vars).length) {
     list.push({
       id: 'custom', label: own.label || 'Своя', icon: own.icon || '\u2605',

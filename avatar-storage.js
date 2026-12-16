@@ -1,5 +1,5 @@
 // Файлы принадлежат текущему пользователю Таверны. Имя не раскрывает бота или персону.
-import { ФАЙЛ, синхронизировать } from './settings-sync.js?v=23.90.78-omega.1';
+import { ФАЙЛ, синхронизировать } from './settings-sync.js?v=23.90.79-omega.1';
 
 const folder = 'TavernOS-HUD-avatars';
 const prefix = '/user/images/' + folder + '/';
@@ -103,8 +103,65 @@ export async function перенестиФото(settings, save) {
   return failed;
 }
 
+// Файл настроек переносят на другую Таверну, где папки с портретами нет.
+// Ссылки на свои файлы заменяем картинками внутри копии (data URL); при загрузке
+// файла перенестиФото снова сохранит их файлами. Возвращает число неудач.
+const типы = { png: 'image/png', webp: 'image/webp', jpg: 'image/jpeg', gif: 'image/gif' };
+export async function встроитьФото(copy, limit = 8 * 1024 * 1024) {
+  const ready = new Map();
+  let failed = 0;
+  for (const [obj, key] of Array.from(slots(copy))) {
+    const src = obj[key];
+    if (typeof src !== 'string' || embedded.test(src)) continue;
+    let path;
+    try { path = new URL(src, location.href).pathname; } catch { continue; }
+    const name = path.startsWith(prefix) ? path.slice(prefix.length) : '';
+    if (!owned.test(name)) continue;
+    if (!ready.has(name)) {
+      ready.set(name, (async () => {
+        const bytes = await request(prefix + name);
+        if (!bytes.length || bytes.length > limit) throw Error('Avatar size');
+        let text = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+        return 'data:' + типы[name.split('.').pop()] + ';base64,' + btoa(text);
+      })().catch(() => null));
+    }
+    const data = await ready.get(name);
+    if (data) obj[key] = data; else failed++;
+  }
+  return failed;
+}
+
+// Набор бота привязан к файлу карточки. Таверна при переименовании меняет файл,
+// и портреты переезжают к новому ключу вместе с наборами персон этого бота.
+// Уже существующий набор под новым ключом не затираем.
+export function перенестиНаборыБота(settings, старый, новый) {
+  const наборы = settings?.avatarProfiles;
+  if (!наборы || typeof наборы !== 'object' || !старый || !новый || старый === новый) return 0;
+  let перенесено = 0;
+  for (const ключ of Object.keys(наборы)) {
+    let части;
+    try { части = JSON.parse(ключ); } catch { continue; }
+    if (!Array.isArray(части) || части[0] !== 'bot' || части[1] !== старый) continue;
+    const новыйКлюч = JSON.stringify(['bot', новый, ...части.slice(2)]);
+    if (новыйКлюч in наборы) continue;
+    const запись = наборы[ключ];
+    if (запись && typeof запись === 'object') запись.at = Math.max(Date.now(), (Number(запись.at) || 0) + 1);
+    наборы[новыйКлюч] = запись;
+    delete наборы[ключ];
+    перенесено++;
+  }
+  return перенесено;
+}
+
 let retry, running;
 export function подключитьХранилищеФото(settings, save) {
+  try {
+    const ctx = context(), события = ctx?.eventTypes || ctx?.event_types;
+    if (события?.CHARACTER_RENAMED) ctx.eventSource?.on?.(события.CHARACTER_RENAMED, (старый, новый) => {
+      if (перенестиНаборыБота(settings, старый, новый)) save();
+    });
+  } catch { /* старые сборки без событий */ }
   const run = () => {
     if (running) return schedule(1500);
     running = перенестиФото(settings, save).catch(() => true).then(failed => {

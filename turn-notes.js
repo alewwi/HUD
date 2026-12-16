@@ -21,39 +21,39 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.90.78-omega.1';
-import { омегаверсВкл } from './omega-chat.js?v=23.90.78-omega.1';
-import { английский } from './i18n.js?v=23.90.78-omega.1';
-import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.78-omega.1';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.78-omega.1';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.78-omega.1';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.78-omega.1';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.78-omega.1';
-import { истокПриметы } from './cue-sources.js?v=23.90.78-omega.1';
-import { статусОбещания } from './hud-expand.js?v=23.90.78-omega.1';
-import { полеВкл } from './deep-fields.js?v=23.90.78-omega.1';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.78-omega.1';
-import { namesLikelySame } from './names.js?v=23.90.78-omega.1';
-import { датаИзТекста, дм } from './render/conception.js?v=23.90.78-omega.1';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.78-omega.1';
-import { разборХода } from './render/carryover.js?v=23.90.78-omega.1';
-import { праздникиГода } from './render/holidays.js?v=23.90.78-omega.1';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.78-omega.1';
-import { заметкаМеста } from './render/place-lore.js?v=23.90.78-omega.1';
-import { заметкаПоста } from './render/almanac.js?v=23.90.78-omega.1';
-import { заметкаСил } from './render/powers.js?v=23.90.78-omega.1';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.78-omega.1';
-import { веществаЧеловека } from './body-cues.js?v=23.90.78-omega.1';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD, несовершеннолетний, партнёрБлизости } from './body-cues.js?v=23.90.78-omega.1';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.90.78-omega.1';
-import { истинныеДруг, параПоМетке } from './render/omega-heat.js?v=23.90.78-omega.1';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.78-omega.1';
-import { правкаПоля } from './player-edits.js?v=23.90.78-omega.1';
+import { settings } from './settings.js?v=23.90.79-omega.1';
+import { омегаверсВкл } from './omega-chat.js?v=23.90.79-omega.1';
+import { английский } from './i18n.js?v=23.90.79-omega.1';
+import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.79-omega.1';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.79-omega.1';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.79-omega.1';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.79-omega.1';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.79-omega.1';
+import { истокПриметы } from './cue-sources.js?v=23.90.79-omega.1';
+import { статусОбещания } from './hud-expand.js?v=23.90.79-omega.1';
+import { полеВкл } from './deep-fields.js?v=23.90.79-omega.1';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.79-omega.1';
+import { namesLikelySame } from './names.js?v=23.90.79-omega.1';
+import { датаИзТекста, дм } from './render/conception.js?v=23.90.79-omega.1';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.79-omega.1';
+import { разборХода } from './render/carryover.js?v=23.90.79-omega.1';
+import { праздникиГода } from './render/holidays.js?v=23.90.79-omega.1';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.79-omega.1';
+import { заметкаМеста } from './render/place-lore.js?v=23.90.79-omega.1';
+import { заметкаПоста } from './render/almanac.js?v=23.90.79-omega.1';
+import { заметкаСил } from './render/powers.js?v=23.90.79-omega.1';
+import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.79-omega.1';
+import { веществаЧеловека } from './body-cues.js?v=23.90.79-omega.1';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD, несовершеннолетний, партнёрБлизости } from './body-cues.js?v=23.90.79-omega.1';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.90.79-omega.1';
+import { истинныеДруг, параПоМетке } from './render/omega-heat.js?v=23.90.79-omega.1';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.79-omega.1';
+import { правкаПоля } from './player-edits.js?v=23.90.79-omega.1';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.78-omega.1';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.78-omega.1';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.78-omega.1';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.78-omega.1';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.79-omega.1';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.79-omega.1';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.79-omega.1';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.79-omega.1';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -331,6 +331,15 @@ const чисто = (имя) => String(имя || '').trim();
 // «+15, встал на защиту» → «встал на защиту»; «-5 за упрёк» → «за упрёк»: число
 // модель пишет и в причину, а запятая после него оставалась началом строки.
 export const чистаяПричина = (т) => String(т ?? '').trim().replace(/^[+\-−–]?\s*\d+\s*/u, '').replace(/^[\s,;:.·—–-]+/u, '').trim();
+// Причина шрама в заметке модели — не длиннее ПРИЧИНА_ДЛЯ_МОДЕЛИ знаков, по
+// границе слова. На экране и в истории причина остаётся целиком. Предел
+// щедрый: обычная длинная причина доходит целиком (23.90.69), а сбойный
+// поток текста модели не уходит в запрос каждый ход.
+export const ПРИЧИНА_ДЛЯ_МОДЕЛИ = 1000;
+export const причинаДляМодели = (т) => {
+  const s = String(т ?? '').replace(/\s+/g, ' ').trim();
+  return s.length > ПРИЧИНА_ДЛЯ_МОДЕЛИ ? s.slice(0, ПРИЧИНА_ДЛЯ_МОДЕЛИ).replace(/\s+\S*$/u, '') + '…' : s;
+};
 /** «82 (спасла ему жизнь)», «40 (!ударила при всех)» → { число, почему, рана }. */
 export function разобратьПричину(сырое) {
   const s = String(сырое ?? '');
@@ -597,7 +606,7 @@ function заметкаОтношений(х, снимок, чат, цель, и
   const сказать = (п) => п.сообщить || (Number.isInteger(п.сообщено) && п.сообщено <= цель && !ответБыл(п.сообщено));
   for (const п of нота('scar') || заживлениеВкл() ? х.прощения.filter(п => п.от === 'player' && сказать(п) && найти(п.кто)) : []) {
     const кто = имяБезПриставки(п.кто) || п.кто, кому = имяБезПриставки(п.кому) || п.кому;
-    строки.push(`${кто}'s trust wound from ${кому}${п.почему ? ` («${п.почему}»)` : ''} has healed: it no longer shapes how ${кто} treats ${кому}; drop the "!" mark of it from ${кто}'s Tr${заживлениеВкл() ? ` and the entry from ${кто}'s TrH` : ''}.`);
+    строки.push(`${кто}'s trust wound from ${кому}${п.почему ? ` («${причинаДляМодели(п.почему)}»)` : ''} has healed: it no longer shapes how ${кто} treats ${кому}; drop the "!" mark of it from ${кто}'s Tr${заживлениеВкл() ? ` and the entry from ${кто}'s TrH` : ''}.`);
     if (п.сообщить) { delete п.сообщить; п.сообщено = цель; сохранить(); }
   }
   // Напоминание о живом шраме — в живых деталях (заметкаДеталей → шрамы):
@@ -615,13 +624,13 @@ function заметкаОтношений(х, снимок, чат, цель, и
   for (const з of заживлениеВкл() ? живыеШрамы(уровень, цель).filter(е => найти(е.кто) && вHUD(е.кому) && безЗаживления(е)).slice(-2) : []) {
     // Имя карточки с приставкой («THE LANTERNS  Имя») — само имя: так его и запишут в TrH.
     const кто = имяБезПриставки(з.кто) || з.кто, кому = имяБезПриставки(з.кому) || з.кому;
-    const текст = `${кто} carries a trust wound from ${кому}${з.почему ? ` («${з.почему}»)` : ''}: add to ${кто}'s TrH what it would take for it to heal, in ${кто}'s own character.`;
+    const текст = `${кто} carries a trust wound from ${кому}${з.почему ? ` («${причинаДляМодели(з.почему)}»)` : ''}: add to ${кто}'s TrH what it would take for it to heal, in ${кто}'s own character.`;
     if (пораНапомнить(х, чат, цель, `зажило|${з.кто}|${з.кому}`, текст, РАЗ_ШРАМА)) строки.push(текст);
   }
   // Обиду простили — «ещё под впечатлением» от неё модели больше не говорим.
   const прощено = (е) => е.d < 0 && х.прощения.some(п => закрывает(п, е, цель, чат));
   for (const з of нота('after') ? сдвиги.filter(е => Math.abs(е.d) >= ПОРОГ_ИНЕРЦИИ && длина - е.индекс <= ХОДОВ_ИНЕРЦИИ && найти(е.кто) && вHUD(е.кому) && !прощено(е)).slice(-2) : []) {
-    const текст = `${з.кто} is still under the impression of what happened with ${з.кому}${з.почему ? ` (${з.почему})` : ''}: it colours the next few moments.`;
+    const текст = `${з.кто} is still under the impression of what happened with ${з.кому}${з.почему ? ` (${причинаДляМодели(з.почему)})` : ''}: it colours the next few moments.`;
     if (пораНапомнить(х, чат, цель, `след|${з.id}`, текст)) строки.push(текст);
   }
   // Соперник: тот, кого игрок сам называет соперником, сблизился с кем-то.
@@ -1123,7 +1132,7 @@ function заметкаДеталей(х, снимок, цель, имяИгро
   const шрамНедавно = !!х.детали['@шрам'] && х.детали['@шрам'].цель < цель && ответовМежду(чат, х.детали['@шрам'].цель, цель) < ч.pause;
   const шрамыУ = (имя) => шрамы.filter(е => namesLikelySame(е.кто, имя)).map(е => {
     const кому = имяБезПриставки(е.кому) || е.кому;
-    const почему = String(е.почему || '').trim();
+    const почему = причинаДляМодели(е.почему);
     const строка = `show ${имя}'s reaction to the trust wound from ${кому} (${почему ? `«${почему}», ` : ''}trust fell from ${е.было} to ${е.стало}) in ${имя}'s own character; kind words alone do not erase it`;
     const был = х.детали[`${имя}|trust.scar:${чисто(е.кому)}`];
     // Сразу — только новая, ещё не показанная рана или доверие упало ниже, чем

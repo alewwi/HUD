@@ -16,35 +16,35 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.78-omega.1';
-import { уверены } from './confirm-erase.js?v=23.90.78-omega.1';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.78-omega.1';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.90.78-omega.1';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.78-omega.1';
-import { прикрытьСырой } from './raw-guard.js?v=23.90.78-omega.1';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.78-omega.1';
-import { кнопкиПузыря } from './render/messenger.js?v=23.90.78-omega.1';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.78-omega.1';
-import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.78-omega.1';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.78-omega.1';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.90.78-omega.1';
-import { общееДляЧата } from './chat-looks.js?v=23.90.78-omega.1';
-import { полеВкл } from './deep-fields.js?v=23.90.78-omega.1';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.90.78-omega.1';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.78-omega.1';
-import { полныйПорядок } from './tabs-order.js?v=23.90.78-omega.1';
-import { getWorldVotes } from './render/world.js?v=23.90.78-omega.1';
-import { действиеМира } from './render/world-views.js?v=23.90.78-omega.1';
-import { действиеМузыки } from './render/music.js?v=23.90.78-omega.1';
-import { раскрытьПорцию } from './render/long-list.js?v=23.90.78-omega.1';
-import { прогретьИсторию } from './render/carryover.js?v=23.90.78-omega.1';
-import { подключитьПалитру } from './color-picker.js?v=23.90.78-omega.1';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.78-omega.1';
-import { замер } from './utils.js?v=23.90.78-omega.1';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.78-omega.1';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.78-omega.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.78-omega.1';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.78-omega.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.79-omega.1';
+import { уверены } from './confirm-erase.js?v=23.90.79-omega.1';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.79-omega.1';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.90.79-omega.1';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.79-omega.1';
+import { прикрытьСырой } from './raw-guard.js?v=23.90.79-omega.1';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.79-omega.1';
+import { кнопкиПузыря } from './render/messenger.js?v=23.90.79-omega.1';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.79-omega.1';
+import { открытьПолныйHUD } from './render/summary-card.js?v=23.90.79-omega.1';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.79-omega.1';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.90.79-omega.1';
+import { общееДляЧата } from './chat-looks.js?v=23.90.79-omega.1';
+import { полеВкл } from './deep-fields.js?v=23.90.79-omega.1';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.90.79-omega.1';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.79-omega.1';
+import { полныйПорядок } from './tabs-order.js?v=23.90.79-omega.1';
+import { getWorldVotes } from './render/world.js?v=23.90.79-omega.1';
+import { действиеМира } from './render/world-views.js?v=23.90.79-omega.1';
+import { действиеМузыки } from './render/music.js?v=23.90.79-omega.1';
+import { раскрытьПорцию } from './render/long-list.js?v=23.90.79-omega.1';
+import { прогретьИсторию } from './render/carryover.js?v=23.90.79-omega.1';
+import { подключитьПалитру } from './color-picker.js?v=23.90.79-omega.1';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.79-omega.1';
+import { замер } from './utils.js?v=23.90.79-omega.1';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.79-omega.1';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.79-omega.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.79-omega.1';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.79-omega.1';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -62,6 +62,7 @@ let разборНачат = 0;
 let прогретыйЧат = '';
 let ожиданиеПрогрева = null;
 let аватаркиМенялись = false;
+let таймерАватарок = 0;
 const РАЗБОР_ТИШИНА = 120;
 const РАЗБОР_ПОТОЛОК = 600;
 
@@ -307,7 +308,8 @@ export function забытьШагиВида() { историяВида.length =
 // не было (вид блока «как по умолчанию»), снова убираем.
 function вернутьСнимок(шаг) {
   for (const [k, зн] of Object.entries(шаг)) {
-    if (k === 'правкиСвоей') { if (зн) (settings.themeEdits ||= {}).custom = зн; else if (settings.themeEdits) delete settings.themeEdits.custom; }
+    // Правки «★» этого чата: своей темы или темы из файла (ключ — по уже вернувшейся теме).
+    if (k === 'правкиСвоей') { const к = ключПравок('custom', ''); if (зн) (settings.themeEdits ||= {})[к] = зн; else if (settings.themeEdits) delete settings.themeEdits[к]; }
     else if (зн === undefined) delete settings[k]; else settings[k] = зн;
   }
   // «Как в Таверне» после шага сверяется с Таверной заново: тема могла смениться.
@@ -322,20 +324,22 @@ function запомнитьЗамерТаверны(тема) {
 // Кадр своих картинок (themes.js) «Вернуть тему» не трогает: заводские 80%
 // проявляли размытую картинку фона на всю карточку, и тема окрашивалась в её цвет.
 const копияЗначения = (v) => (v && typeof v === 'object' ? structuredClone(v) : v);
-const своёИзФайла = () => (settings.customTheme && settings.customTheme.file && settings.customTheme.vars) || null;
+// «★» этого чата: тема из файла, загруженная в нём, иначе своя тема игрока (themes.js, темаЗвезды).
+const своёИзФайла = () => { const т = темаЗвезды(); return (т && т.file && т.vars) || null; };
 // Чем распоряжается тема: у темы из файла — всем видом, у остальных — цветами и ползунками.
 const ключиТемы = (id) => (id === 'custom' && своёИзФайла() ? [...new Set([...КЛЮЧИ_ВИДА, ...Object.keys(своёИзФайла())])] : КЛЮЧИ_ВИДА);
 // Ушли с темы из файла — вернулся вид до неё (theme-file.js).
 const уйтиСТемы = () => вернутьВидДоТемы(общееДляЧата);
-const правкиСвоей = () => копияЗначения((settings.themeEdits && settings.themeEdits.custom) || null);
+const правкиСвоей = () => копияЗначения((settings.themeEdits && settings.themeEdits[ключПравок('custom', '')]) || null);
 // Тема из файла или новая «Своя» на месте прежней: «Шаг назад» вернёт весь вид и её.
 function шагСоСвоей() {
   запомнитьШаг('', КЛЮЧИ_ФАЙЛА);
-  Object.assign(историяВида[историяВида.length - 1], { customTheme: копияЗначения(settings.customTheme) ?? null, правкиСвоей: правкиСвоей() });
+  // Сначала темы, потом правки: ключ правок зависит от того, стоит ли тема из файла.
+  Object.assign(историяВида[историяВида.length - 1], { customTheme: копияЗначения(settings.customTheme) ?? null, customThemeFile: копияЗначения(settings.customThemeFile) ?? null, правкиСвоей: правкиСвоей() });
 }
 // «Своя» встала: облик той готовой темы, с которой она снята.
 function основаСвоей() {
-  const т = settings.themePreset === 'custom' && settings.customTheme;
+  const т = settings.themePreset === 'custom' && темаЗвезды();
   settings.themeBase = т && т.base ? { id: т.base, pal: т.pal || '' } : null;
 }
 // Личные ключи (рамка портрета, размеры шрифтов, блюр телефона…) темы не
@@ -348,7 +352,7 @@ function снятьЛичныеПравки(id, пал) {
   if (id === 'custom' && своёИзФайла()) return;
   // Личные ключи из самой темы — у «Как в Таверне» (шрифт, скругления) и углы с
   // рамкой у «Своей»: у готовых тем они свои, и чужие перебили бы их.
-  const изСвоей = id === 'custom' && settings.customTheme && settings.customTheme.vars ? settings.customTheme.vars : {};
+  const изСвоей = id === 'custom' && темаЗвезды()?.vars ? темаЗвезды().vars : {};
   const свои = id === ID_ТАВЕРНЫ && settings.tavernThemeVars && typeof settings.tavernThemeVars === 'object' ? settings.tavernThemeVars
     : Object.fromEntries(['cardRadius', 'cardBorderColor'].filter(k => k in изСвоей).map(k => [k, изСвоей[k]]));
   const правки = { ...свои, ...((id && settings.themeEdits && settings.themeEdits[ключПравок(id, пал || '')]) || {}) };
@@ -611,8 +615,10 @@ export function initGlobalEvents(ctx) {
         шагСоСвоей();
         const прежняя = изФайла ? { ...видДоТемы(КЛЮЧИ_ФАЙЛА), ...themeVars(id) } : null;
         settings.customTheme = { label: 'Своя', icon: '★', ...основаВида(), ...(изФайла ? { file: true, vars: снимокТемы().vars } : { vars: snapshot() }) };
-        // Правки прежней «Своей» уже внутри новой.
-        if (settings.themeEdits) delete settings.themeEdits.custom;
+        // Правки прежней «Своей» (и темы из файла этого чата) уже внутри новой.
+        if (settings.themeEdits) { delete settings.themeEdits[ключПравок('custom', '')]; delete settings.themeEdits.custom; }
+        // Сохранили — «★» этого чата теперь своя тема, а не файл.
+        settings.customThemeFile = null;
         settings.themePreset = 'custom'; settings.themePalette = '';
         основаСвоей();
         if (прежняя) записатьВидДоТемы(Object.keys(settings.customTheme.vars), прежняя);
@@ -645,6 +651,8 @@ export function initGlobalEvents(ctx) {
         поле.addEventListener('change', async () => {
           const файл = поле.files && поле.files[0];
           if (!файл) return;
+          // Файл темы — несколько килобайт. Огромный (не тот файл) не читаем: вкладка зависла бы.
+          if (файл.size > 5 * 1024 * 1024) { showHudToast('error', 'Не похоже на тему', 'Файл больше 5 МБ — файл темы весит несколько килобайт.'); return; }
           let шагов = -1;
           try {
             const тема = parseThemeFile(await файл.text());
@@ -654,10 +662,12 @@ export function initGlobalEvents(ctx) {
             уйтиСТемы();
             снятьЛичныеПравки(settings.themePreset || '', settings.themePalette);
             const прежде = видДоТемы(Object.keys(тема.vars));
-            settings.customTheme = { label: тема.label, icon: тема.icon, base: тема.base, pal: тема.pal, file: true, vars: тема.vars };
+            // Тема из файла — вид этого чата: своя тема игрока (customTheme, общая для всех чатов) остаётся.
+            settings.customThemeFile = { label: тема.label, icon: тема.icon, base: тема.base, pal: тема.pal, file: true, vars: тема.vars };
             THEME_KEYS.forEach(k => { if (defaultSettings[k] !== undefined) settings[k] = defaultSettings[k]; });
             settings.themePreset = 'custom'; settings.themePalette = '';
-            if (settings.themeEdits) delete settings.themeEdits.custom;
+            // Правки прошлой темы из файла к новой не относятся; правки своей темы — её, их не трогаем.
+            if (settings.themeEdits) delete settings.themeEdits[ключПравок('custom', '')];
             Object.assign(settings, structuredClone(тема.vars));
             settings.minimalBackup = null;
             основаСвоей();
@@ -702,12 +712,14 @@ export function initGlobalEvents(ctx) {
       }
 
       if (act === 'forget') {
-        if (!await уверены({ что: (settings.customTheme && settings.customTheme.label) || '', текст: 'Своя тема исчезнет из ряда тем вместе с её цветами и правками.' })) return;
+        if (!await уверены({ что: (темаЗвезды() && темаЗвезды().label) || '', текст: 'Своя тема исчезнет из ряда тем вместе с её цветами и правками.' })) return;
         шагСоСвоей();
         // Стояла тема из файла — возвращается свой вид; цвета остаются.
         if (settings.themePreset === 'custom') { уйтиСТемы(); settings.themePreset = ''; settings.themeBase = null; }
-        settings.customTheme = null;
-        if (settings.themeEdits) delete settings.themeEdits.custom;
+        if (settings.themeEdits) delete settings.themeEdits[ключПравок('custom', '')];
+        // В чате с темой из файла «✕» убирает её; своя тема игрока остаётся для других чатов и встаёт в «★».
+        if (темаИзФайлаЧата()) settings.customThemeFile = null;
+        else settings.customTheme = null;
         saveSettings(); applyThemeColors(); redrawPresets(); syncThemeInputs(); обличьяВПоля();
         document.dispatchEvent(new CustomEvent('hud-theme-changed', { detail: { разметка: true, настройки: true } }));
         showHudToast('success', 'Своя тема удалена', 'Ряд тем вернулся к готовым.');
@@ -1495,10 +1507,10 @@ export function initGlobalEvents(ctx) {
     redrawPalettes();
     document.querySelectorAll('.hud-theme-acts').forEach(box => {
       const has = box.querySelector('[data-theme-act="forget"]');
-      if (settings.customTheme && !has) {
+      if (темаЗвезды() && !has) {
         box.insertAdjacentHTML('beforeend',
           '<button type="button" class="hud-theme-act danger" data-theme-act="forget" title="Удалить сохранённую свою тему">✕ Удалить свою</button>');
-      } else if (!settings.customTheme && has) has.remove();
+      } else if (!темаЗвезды() && has) has.remove();
     });
     syncThemeInputs();
   }
@@ -1916,6 +1928,55 @@ export function clearReactions() {
   document.querySelectorAll('.hud-msg-reactions').forEach(п => п.remove());
 }
 
+// Чужие расширения вешают на сообщение свои значки, пометки и кнопки — в шапку,
+// в ряд кнопок, рядом с текстом. Полный разбор из-за них — сериализация всего
+// сообщения с карточкой, а наш разбор будил их наблюдатели в ответ (пинг-понг).
+// Пропускаем запись, только если она точно не про нас: цель вне текста
+// сообщения и вне аватарки, все узлы — элементы без сообщений, текста,
+// узлов HUD, аватарок и без слова HUD внутри. Перерисовка сообщения Таверной
+// меняет .mes_text — такие записи сюда не попадают.
+const УЗЛЫ_НАШИ = '.mes, .mes_block, .mes_text, [class*="hud-"], .avatar, .avatar img, .avatar_img';
+function чужаяМелочь(mutation) {
+  if (mutation.type !== 'childList') return false;
+  const цель = mutation.target;
+  if (!цель || цель.nodeType !== 1 || !цель.closest) return false;
+  if (!цель.closest('.mes') || цель.closest('.mes_text, .avatar')) return false;
+  // Узлы HUD между целью и сообщением (у самого .mes классы hud-perf-* свои).
+  for (let н = цель; н && !н.classList?.contains('mes'); н = н.parentElement) {
+    if (String(н.getAttribute?.('class') || '').includes('hud-')) return false;
+  }
+  const узлы = [...mutation.addedNodes, ...mutation.removedNodes];
+  if (!узлы.length) return false;
+  for (const у of узлы) {
+    if (у.nodeType !== 1) return false;
+    if (у.matches(УЗЛЫ_НАШИ) || у.querySelector(УЗЛЫ_НАШИ)) return false;
+    if (/HUD/i.test(у.textContent || '')) return false;
+  }
+  return true;
+}
+
+// Отпечаток сообщения для наблюдателя: номер, свайп, текст в чате (длина и
+// хэш), показанный перевод, сама карточка (тот же узел) и грубый вид текста
+// в DOM. Пустая строка — карточки нет, разбирать обязательно.
+const номераКарточек = new WeakMap();
+let следующийНомерКарточки = 0;
+function отпечатокДляНаблюдателя(mes, чат) {
+  if (!Array.isArray(чат) || !mes.classList?.contains('mes') || mes.dataset.hudEvicted) return '';
+  const текст = mes.querySelector('.mes_text');
+  const карта = текст && текст.querySelector('.hud-os-card');
+  if (!карта) return '';
+  const id = mes.getAttribute('mesid');
+  const м = чат[Number(id)];
+  if (!м || typeof м !== 'object') return '';
+  const s = String(м.mes ?? '');
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  const показ = м.extra && typeof м.extra.display_text === 'string' ? м.extra.display_text.length : -1;
+  let номер = номераКарточек.get(карта);
+  if (!номер) { номер = ++следующийНомерКарточки; номераКарточек.set(карта, номер); }
+  return [id, м.swipe_id, s.length, h >>> 0, показ, номер, текст.childNodes.length, (текст.textContent || '').length].join('|');
+}
+
 export function initObserver(ctx, chatContainer) {
   const { safeProcessMessage, isPerformanceModeActive, refreshPerformanceMessageClasses,
           schedulePerformanceRefresh, getPerformanceObserver, вернутьЖивуюСразу } = ctx;
@@ -1925,6 +1986,7 @@ export function initObserver(ctx, chatContainer) {
     // смысла, а отложенный разбор дёрнул бы отсоединённые узлы.
     отменитьРазбор();
   }
+  if (таймерАватарок) { clearTimeout(таймерАватарок); таймерАватарок = 0; }
 
   observer = new MutationObserver((mutations) => замер('наблюдатель', () => {
     const touchedMessages = new Set();
@@ -1946,6 +2008,8 @@ export function initObserver(ctx, chatContainer) {
       // сломанных карточек.
       const цель = mutation.target.nodeType === 1 ? mutation.target : mutation.target.parentElement;
       if (цель && цель.closest?.('.hud-os-card, .hud-reaction-palette')) continue;
+      // Чужие значки и кнопки на сообщении вне его текста — разбирать нечего.
+      if (чужаяМелочь(mutation)) continue;
       // Изменился текст внутри сообщения.
       if (mutation.type === 'characterData') {
         const mes = mutation.target.parentElement?.closest?.('.mes');
@@ -2017,6 +2081,9 @@ export function initObserver(ctx, chatContainer) {
       if (аватаркиМенялись) { invalidateAvatarCache(); аватаркиМенялись = false; }
 
       const performanceActive = isPerformanceModeActive(chatContainer);
+      // Контекст берём после ожидания прогрева: за это время мог смениться чат.
+      let чатСейчас = null;
+      try { чатСейчас = window.SillyTavern?.getContext?.()?.chat || null; } catch (_) { чатСейчас = null; }
       let кусок = performance.now();
       for (const mes of пачка) {
         if (!mes.isConnected) continue;
@@ -2024,6 +2091,10 @@ export function initObserver(ctx, chatContainer) {
         // внутреннюю мутацию. IntersectionObserver обработает их, когда они приблизятся к экрану.
         if (performanceActive && mes.classList.contains('hud-perf-older') && !mes.classList.contains('hud-perf-visible')) continue;
         if (отложитьПечатаемое(mes)) continue;
+        // Сообщение то же, карточка та же — полный проход вышел бы сразу.
+        const отпечаток = отпечатокДляНаблюдателя(mes, чатСейчас);
+        if (отпечаток && mes.__hudObsSig === отпечаток) continue;
+        mes.__hudObsSig = отпечаток;
         safeProcessMessage(mes);
         if (performance.now() - кусок > РАЗБОР_КУСОК) { await new Promise(r => setTimeout(r)); кусок = performance.now(); }
       }
@@ -2042,10 +2113,10 @@ export function initObserver(ctx, chatContainer) {
 
   // Замен аватарок обычно несколько подряд (у каждого сообщения своя) —
   // обновляем один раз, когда они закончились.
-  let таймерАватарок = 0;
   function аватаркаЗаменена() {
     clearTimeout(таймерАватарок);
     таймерАватарок = setTimeout(() => {
+      таймерАватарок = 0;
       invalidateAvatarCache();
       refreshAvatarFaces(chatContainer);
     }, 300);

@@ -239,7 +239,7 @@ const { создатьФото, параметрыКадра, обликКадр
   for (const [случай, api, причина] of [
     ['без форка', null, 'Phone-ST'],
     ['без подключения', { isImageGenAvailable: () => false }, 'Phone-ST'],
-    ['старый Phone-ST не отправляет русский текст', { generatePostImage: () => { throw new Error('запрос ушёл'); } }, 'Обновите'],
+    ['старый Phone-ST не отправляет русский текст', { generatePostImage: () => { throw new Error('запрос ушёл'); } }, 'патч'],
     ['от провайдера пришёл текст', { supportsHudEnglishPrompt: true, generatePostImage: () => 'data:text/plain,error' }, 'изображение'],
   ]) {
     const итог = await создатьФото(параметры, () => {}, new AbortController().signal, () => api).catch(e => e);
@@ -282,6 +282,9 @@ for (const сообщение of [false, true]) {
   проверить('у снимка отправитель, а не владелец телефона', пара.includes('data-shot-author="Глеб"'));
   проверить('в перехватах нет кнопки генерации', !ключ(собратьЛенту([фото], { owner: 'Вера' }).html));
   проверить('вложение и видео не заменяем', !ключ(лента('Вера', [фото.replace('Парк','Парк (file: hud-photo-test.jpg)'), фото.replace('PHOTO','VIDEO')])));
+  контекст.chatMetadata.tavernosMessagePhotos = { [к]: 'hud-photo-anim.gif' };
+  const гиф = лента('Вера', [фото]);
+  проверить('GIF-снимок виден, кнопка зовёт «заново», а не к первой генерации', гиф.includes('/user/files/hud-photo-anim.gif') && гиф.includes('Сгенерировать заново'));
   контекст.chatMetadata.tavernosMessagePhotos = { [к]: 'hud-photo-test.jpg' };
   const данные = зеркалоДвухТелефонов({
     chatsMap: { Вера: { messages: [фото] }, Дача: { participants: 'Вера, Глеб, Лида', messages: ['Лида -> Дача: [PHOTO: Кот] | 12:03 | Read'] } },
@@ -299,6 +302,104 @@ for (const сообщение of [false, true]) {
   }
   проверить('другая беседа не наследует снимок', !лента('Вера', [фото], ['group','Вера','Работа']).includes('hud-photo-test.jpg'));
   delete контекст.chatMetadata.tavernosMessagePhotos;
+}
+// --- Генерация в форме: перерисовка, смена чата, старые браузеры, патч ----------
+{
+  const PG = await м('phone-image-gen.js');
+  const параметры = { автор: 'Вера', описание: 'Лес', игрок: true, сообщение: true };
+  const GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
+  const такт = () => new Promise(r => setTimeout(r, 5));
+  const наблюдатели = [];
+  const былНаблюдатель = globalThis.MutationObserver;
+  globalThis.MutationObserver = class { constructor(f) { this.f = f; } observe() { наблюдатели.push(this); } disconnect() { const i = наблюдатели.indexOf(this); if (i >= 0) наблюдатели.splice(i, 1); } };
+  const перерисовка = () => [...наблюдатели].forEach(н => н.f([]));
+  const форма = (ключ) => {
+    const кнопка = { disabled: false }, статус = { textContent: '' };
+    return { isConnected: true, dataset: { shotKey: ключ }, кнопка, статус, matches: s => s === '.hud-message-photo-action',
+      querySelector: s => (s === '[data-phone-generate]' ? кнопка : s === '[data-phone-gen-status]' ? статус : null), closest: () => null };
+  };
+  // Phone-ST сам отклоняет запрос, когда его отменили (cancelImageGen).
+  const подставной = () => {
+    const api = { вызовов: 0, отменён: '', supportsHudEnglishPrompt: true,
+      generatePostImage() { api.вызовов++; return new Promise((ок, сбой) => { api.отпустить = ок; api.сбой = сбой; }); },
+      cancelImageGen(k) { api.отменён = k; api.сбой?.(new Error('cancelled')); } };
+    return api;
+  };
+  const искать = document.querySelector;
+  try {
+    const api = подставной();
+    const старая = форма('aa1-bb2-0'), новая = форма('aa1-bb2-0'), третья = форма('aa1-bb2-0');
+    document.querySelector = s => (s === '.hud-message-photo-action[data-shot-key="aa1-bb2-0"]' ? новая : null);
+    let принято = null;
+    const идёт = PG.создатьФотоВФорме(старая, параметры, async (ф, где) => { принято = { ф, где }; }, () => api);
+    await такт();
+    старая.isConnected = false;
+    перерисовка();
+    проверить('перерисовка: новая форма заблокирована и видит ход', новая.кнопка.disabled && новая.статус.textContent.length > 0);
+    проверить('перерисовка: форма с тем же ключом знает, что фото идёт', PG.фотоИдёт(третья));
+    await PG.создатьФотоВФорме(третья, параметры, () => {}, () => api);
+    проверить('перерисовка: второй платный запрос не уходит', api.вызовов === 1);
+    api.отпустить(GIF);
+    await идёт;
+    проверить('перерисовка не отменяет генерацию, снимок доходит до новой формы', принято?.ф?.size > 0 && принято.где === новая && !api.отменён);
+    проверить('после снимка новая форма снова доступна', !новая.кнопка.disabled && новая.статус.textContent === '' && !PG.фотоИдёт(новая));
+
+    const api2 = подставной();
+    let принято2 = false;
+    const идёт2 = PG.создатьФотоВФорме(форма('cc1-dd2-0'), параметры, async () => { принято2 = true; }, () => api2);
+    await такт();
+    const было = контекст.chatMetadata;
+    контекст.chatMetadata = {};
+    перерисовка();
+    await идёт2;
+    контекст.chatMetadata = было;
+    проверить('смена чата отменяет генерацию', api2.отменён.startsWith('hud-photo-') && !принято2);
+
+    const api3 = подставной();
+    const ф3 = форма('ee1-ff2-0');
+    const идёт3 = PG.создатьФотоВФорме(ф3, параметры, async () => {}, () => api3);
+    await такт();
+    ф3.__отменитьФото();
+    await идёт3;
+    проверить('явная отмена формы отменяет генерацию', !!api3.отменён && !ф3.__отменитьФото);
+  } finally {
+    document.querySelector = искать;
+    globalThis.MutationObserver = былНаблюдатель;
+  }
+
+  const пункт = { dataset: { pglK: 'k1' }, matches: s => s === '.hud-pgl-item', closest: () => ({ dataset: { wallK: 'w1' } }) };
+  проверить('адрес пункта галереи', PG.адресФормы(пункт) === '.hud-phone-emulator[data-wall-k="w1"] .hud-pgl-item[data-pgl-k="k1"]');
+  проверить('чужие знаки в ключе — без адреса', PG.адресФормы({ ...пункт, dataset: { pglK: 'a"]' } }) === '');
+
+  const any = AbortSignal.any;
+  try {
+    AbortSignal.any = undefined;
+    const а = new AbortController(), б = new AbortController();
+    const с = PG.любойСигнал([а.signal, б.signal]);
+    б.abort('стоп');
+    проверить('без AbortSignal.any сигналы связаны вручную', AbortSignal.any === undefined && с.aborted && с.reason === 'стоп');
+    const у = new AbortController();
+    у.abort();
+    проверить('без AbortSignal.any: уже отменённый сигнал', PG.любойСигнал([у.signal, а.signal]).aborted);
+  } finally { AbortSignal.any = any; }
+
+  проверить('кириллица стиля пользователя в промпте допустима', !PG.новаяКириллица('cat at window\n[STYLE: акварель]', '[STYLE: акварель]\n\ncat'));
+  проверить('новая кириллица в промпте — нет', PG.новаяКириллица('кот at window', 'cat at window'));
+
+  let окон = 0;
+  const создать = document.createElement;
+  try {
+    document.createElement = t => { if (t === 'dialog') окон++; return создать(t); };
+    const ошибка = await PG.создатьФото({ ...параметры, просмотр: true }, () => {}, new AbortController().signal, () => ({ generatePostImage: () => { throw new Error('ушёл'); } })).catch(e => e);
+    проверить('без патча: отказ до окна проверки и до запроса', ошибка instanceof Error && ошибка.message.includes('патч') && !окон);
+  } finally { document.createElement = создать; }
+
+  let тело = null;
+  const путь = await PG.сохранитьФотоФайлом('data:image/webp;base64,UklGRg==', async (url, o) => { тело = JSON.parse(o.body); return { ok: url === '/api/files/upload', status: 200 }; });
+  проверить('снимок галереи — файлом в user/files', /^\/user\/files\/hud-photo-[a-z0-9]+-[a-z0-9]+\.webp$/.test(путь) && путь.endsWith('/' + тело.name) && тело.data === 'UklGRg==');
+  const PS = await м('render/phone-settings.js');
+  const css = PS.правилоОбоев('abc', { gl: { k1: путь, k2: '/user/files/hud-photo-a.webp");}*{x:url("', k3: 'data:image/jpeg;base64,AAAA' } });
+  проверить('галерея: файл и старый base64 показываются, чужой путь — нет', css.includes(`url("${путь}")`) && css.includes('data:image/jpeg;base64,AAAA') && !css.includes('k2'));
 }
 L.задатьМодульPhoneST(null);
 settings.phoneOwner = 'char';

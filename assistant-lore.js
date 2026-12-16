@@ -9,12 +9,12 @@
 // Пишем через модуль World Info самой Таверны: у неё свой кэш книг, и запись мимо него
 // пропала бы при её следующем сохранении. Что записалось, перечитываем с сервера.
 
-import { settings } from './settings.js?v=23.90.78-omega.1';
-import { т } from './i18n.js?v=23.90.78-omega.1';
-import { getWorldInfoModule } from './lore-dialog.js?v=23.90.78-omega.1';
-import { buildLoreEntry } from './lore.js?v=23.90.78-omega.1';
-import { записатьВЖурнал, строкой, новыйId } from './assistant-log.js?v=23.90.78-omega.1';
-import * as Тонко from './assistant-lore-fine.js?v=23.90.78-omega.1';
+import { settings } from './settings.js?v=23.90.79-omega.1';
+import { т } from './i18n.js?v=23.90.79-omega.1';
+import { getWorldInfoModule } from './lore-dialog.js?v=23.90.79-omega.1';
+import { buildLoreEntry } from './lore.js?v=23.90.79-omega.1';
+import { записатьВЖурнал, строкой, новыйId } from './assistant-log.js?v=23.90.79-omega.1';
+import * as Тонко from './assistant-lore-fine.js?v=23.90.79-omega.1';
 
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const копия = (v) => JSON.parse(JSON.stringify(v));
@@ -60,7 +60,30 @@ export function разобратьЛор(ответ) {
     return МЕСТО;
   });
   // Рамку кода убираем, только если в ней были одни изменения: две рамки подряд — это два кода.
-  return { текст: без.replace(/```[a-z]*\s*\uE0F2[\s\uE0F2]*(?:```|$)/gi, '').replace(/\uE0F2/g, '').replace(/\n{3,}/g, '\n\n').trim(), просьбы, обрывок };
+  return { текст: безПустыхРамок(без).replace(/\uE0F2/g, '').replace(/\n{3,}/g, '\n\n').trim(), просьбы, обрывок };
+}
+
+/** Убрать рамки кода, в которых остались одни места изменений. Идём по строкам: рамку соседнего кода не трогаем. */
+function безПустыхРамок(текст) {
+  const строки = текст.split('\n');
+  const итог = [];
+  const чисто = (s) => s.split(МЕСТО).join('');
+  const пустая = (s) => s.includes(МЕСТО) && !чисто(s).trim();
+  for (let i = 0; i < строки.length; i++) {
+    const с = строки[i];
+    // Рамка в одну строку: ```xml<место>```
+    if (с.includes(МЕСТО) && /^[ \t]*```[\w+#.-]*[ \t]*```[ \t]*$/.test(чисто(с))) { итог.push(''); continue; }
+    const откр = /^[ \t]*```[\w+#.-]*([^`]*)$/.exec(с);
+    if (!откр) { итог.push(с); continue; }
+    let j = i + 1;
+    while (j < строки.length && !/^[ \t]*```[ \t]*$/.test(чисто(строки[j]))) j++;
+    const конец = Math.min(j, строки.length - 1);
+    const тело = [откр[1], ...строки.slice(i + 1, j), j < строки.length ? строки[j].replace(/```[ \t]*$/, '') : ''].join('\n');
+    if (пустая(тело)) итог.push('');
+    else итог.push(...строки.slice(i, конец + 1));
+    i = конец;
+  }
+  return итог.join('\n');
 }
 
 /* --- Записи книги --------------------------------------------------------------------------- */
@@ -156,8 +179,14 @@ export async function карта(п, имена) {
 
 /** Тонкие настройки записи, какие они сейчас. null — записи нет. */
 export async function тонкостиЗаписи(имя, uid) {
-  const книга = await прочитать(имя), ключ = книга ? ключЗаписи(книга, uid) : null;
-  return ключ === null ? null : Тонко.тонкости(книга.entries[ключ]);
+  return (await тонкостиИлиПочему(имя, uid)).тонко || null;
+}
+/** То же, но с причиной: { тонко } или { нет: 'книга' — лорбук не прочитался, 'запись' — записи в нём нет }. */
+export async function тонкостиИлиПочему(имя, uid) {
+  const книга = await прочитать(имя);
+  if (!книга) return { нет: 'книга' };
+  const ключ = ключЗаписи(книга, uid);
+  return ключ === null ? { нет: 'запись' } : { тонко: Тонко.тонкости(книга.entries[ключ]) };
 }
 
 /** Лорбуки, включённые в Таверне для этого чата: их читает и модель истории. */

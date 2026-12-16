@@ -14,33 +14,33 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.78-omega.1';
-import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.90.78-omega.1';
-import { normalizeJSONData } from '../schema.js?v=23.90.78-omega.1';
-import { наборАватарок, settings } from '../settings.js?v=23.90.78-omega.1';
-import { статусРужья } from '../codes.js?v=23.90.78-omega.1';
-import { extractHudBlock } from '../hud-block.js?v=23.90.78-omega.1';
-import { развернутьHUD } from '../offload.js?v=23.90.78-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.78-omega.1';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.78-omega.1';
-import { readParsed, writeParsed } from '../store.js?v=23.90.78-omega.1';
-import { разобратьПричину, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.90.78-omega.1';
-import { ключСлуха } from './rumor-times.js?v=23.90.78-omega.1';
-import { применитьСтупени, ступениВкл, дополнитьШаги, сдвигОтПравки } from './trust-stages.js?v=23.90.78-omega.1';
-import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.90.78-omega.1';
-import { родствоИз } from './family-tree.js?v=23.90.78-omega.1';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.78-omega.1';
-import { сPhoneST } from '../phone-st-link.js?v=23.90.78-omega.1';
-import { телефоныБезЧужого } from '../phone-foreign.js?v=23.90.78-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.78-omega.1';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.78-omega.1';
-import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.78-omega.1';
-import { подписьПеревода } from './msg-parts.js?v=23.90.78-omega.1';
-import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.78-omega.1';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.78-omega.1';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.79-omega.1';
+import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.90.79-omega.1';
+import { normalizeJSONData } from '../schema.js?v=23.90.79-omega.1';
+import { наборАватарок, settings } from '../settings.js?v=23.90.79-omega.1';
+import { статусРужья } from '../codes.js?v=23.90.79-omega.1';
+import { extractHudBlock } from '../hud-block.js?v=23.90.79-omega.1';
+import { развернутьHUD } from '../offload.js?v=23.90.79-omega.1';
+import { namesLikelySame } from '../names.js?v=23.90.79-omega.1';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.90.79-omega.1';
+import { readParsed, writeParsed } from '../store.js?v=23.90.79-omega.1';
+import { разобратьПричину, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.90.79-omega.1';
+import { ключСлуха } from './rumor-times.js?v=23.90.79-omega.1';
+import { применитьСтупени, ступениВкл, дополнитьШаги, сдвигОтПравки } from './trust-stages.js?v=23.90.79-omega.1';
+import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.90.79-omega.1';
+import { родствоИз } from './family-tree.js?v=23.90.79-omega.1';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.90.79-omega.1';
+import { сPhoneST } from '../phone-st-link.js?v=23.90.79-omega.1';
+import { телефоныБезЧужого } from '../phone-foreign.js?v=23.90.79-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.79-omega.1';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.90.79-omega.1';
+import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.90.79-omega.1';
+import { подписьПеревода } from './msg-parts.js?v=23.90.79-omega.1';
+import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.90.79-omega.1';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.90.79-omega.1';
 // Правка игрока в ✎ главнее склейки ходов (player-edits.js).
-import { правкиПрефикса } from '../player-edits.js?v=23.90.78-omega.1';
-import { убранноеИзЗаживления } from '../turn-notes.js?v=23.90.78-omega.1';
+import { правкиПрефикса } from '../player-edits.js?v=23.90.79-omega.1';
+import { убранноеИзЗаживления } from '../turn-notes.js?v=23.90.79-omega.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
@@ -197,6 +197,13 @@ export { разобратьХод as разборХода };
 
 let поток = null, потокСломан = false, номерЗадания = 0;
 const ждут = new Map();
+function завершитьЗаданияПотока(ошибка) {
+  ждут.forEach((запись) => {
+    clearTimeout(запись.таймер);
+    запись.готово({ ошибка });
+  });
+  ждут.clear();
+}
 
 function взятьПоток() {
   if (поток || потокСломан) return поток;
@@ -204,16 +211,15 @@ function взятьПоток() {
     поток = new Worker(new URL('../parse-worker.js' + ВЕРСИЯ_РАЗБОРА, import.meta.url), { type: 'module' });
     поток.onmessage = (e) => {
       const ответ = e.data || {};
-      const ждёт = ждут.get(ответ.id);
-      if (ждёт) { ждут.delete(ответ.id); ждёт(ответ); }
+      const запись = ждут.get(ответ.id);
+      if (запись) { clearTimeout(запись.таймер); ждут.delete(ответ.id); запись.готово(ответ); }
     };
     поток.onerror = (e) => {
       console.debug('[TavernOS HUD] фоновый разбор недоступен:', e && e.message);
       потокСломан = true;
       try { поток.terminate(); } catch (_) {}
       поток = null;
-      ждут.forEach(ждёт => ждёт({ ошибка: 'поток' }));
-      ждут.clear();
+      завершитьЗаданияПотока('поток');
     };
   } catch (_) { потокСломан = true; поток = null; }
   return поток;
@@ -224,9 +230,19 @@ function разобратьВПотоке(тексты, сырой = false) {
   if (!п) return Promise.resolve(null);
   const id = ++номерЗадания;
   return new Promise((готово) => {
-    ждут.set(id, готово);
-    setTimeout(() => { if (ждут.delete(id)) готово({ ошибка: 'тишина' }); }, 20000);
-    п.postMessage({ id, настройки: настройкиРазбора(), имена: именаТаверны(), тексты, сырой });
+    const запись = { готово, таймер: 0 };
+    ждут.set(id, запись);
+    запись.таймер = setTimeout(() => {
+      if (ждут.get(id) !== запись) return;
+      ждут.delete(id);
+      готово({ ошибка: 'тишина' });
+    }, 20000);
+    try { п.postMessage({ id, настройки: настройкиРазбора(), имена: именаТаверны(), тексты, сырой }); }
+    catch (_) {
+      clearTimeout(запись.таймер);
+      ждут.delete(id);
+      готово({ ошибка: 'поток' });
+    }
   });
 }
 
@@ -786,7 +802,7 @@ export function новыеСверху(data) {
 }
 // Возраст: HUD показывает то, что написала модель; расхождение с датой рождения
 // спрашивает у игрока карточка персонажа (age-check.js).
-export { возрастКДате } from '../age-check.js?v=23.90.78-omega.1';
+export { возрастКДате } from '../age-check.js?v=23.90.79-omega.1';
 // Переводы из переписки — сразу в кошельке (render/wallet-transfers.js), на обоих
 // телефонах: после зеркала переписка у каждого своя. Перевод «подтверждён»,
 // если модель записала такую же операцию в каком-то ходе с этим переводом:

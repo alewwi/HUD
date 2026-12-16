@@ -204,6 +204,31 @@ const html = В.разметкаВидаЧатов();
 settings.chatLooks['x'] = { name: '<img src=x onerror=1>', at: 1, vars: {} };
 проверить('панель: имя чата экранировано', !В.разметкаВидаЧатов().includes('<img'));
 
+// --- «★»: тема из файла — вид чата, своя тема игрока — общая ---------------------------
+{
+  const Т = await м('themes.js');
+  const А2 = 'Звезда - 1', Б2 = 'Свет - 1';
+  const в = (id) => { чат = id; имя = id.split(' ')[0]; В.видЧатаПриСмене(); };
+  const МОЯ = { label: 'Своя', icon: '★', vars: { accentColor: '#101010' } };
+  settings.customTheme = structuredClone(МОЯ); settings.customThemeFile = null;
+  в(Б2); settings.themePreset = 'custom'; сохранить();
+  в(А2);
+  // Так кладёт файл «⭱ Из файла» (events.js): в вид этого чата, своя тема не трогается.
+  settings.customThemeFile = { label: 'Файл', icon: '✿', file: true, vars: { accentColor: '#202020', showHints: false, phoneHeight: 700 } };
+  settings.themePreset = 'custom'; сохранить();
+  проверить('★: загрузка в чате А не меняет свою тему игрока', JSON.stringify(settings.customTheme) === JSON.stringify(МОЯ) && Т.темаЗвезды().label === 'Файл' && Т.getTheme('custom').vars.accentColor === '#202020');
+  проверить('★: тема из файла записана в вид чата А', settings.chatLooks[А2]?.vars?.customThemeFile?.label === 'Файл');
+  в(Б2);
+  проверить('★: в чате Б «★» — своя тема игрока, файла там нет', !settings.customThemeFile && Т.темаЗвезды().label === 'Своя' && Т.getTheme('custom').vars.accentColor === '#101010' && !('showHints' in Т.getTheme('custom').vars));
+  проверить('★: правки «Своей» и темы из файла — отдельно', Т.ключПравок('custom', '') === 'custom');
+  в(А2);
+  проверить('★: вернулись в А — тема из файла на месте', Т.темаЗвезды().label === 'Файл' && Т.ключПравок('custom', '') === 'custom-file');
+  const соб = fs.readFileSync(path.join(КОРЕНЬ, 'events.js'), 'utf8');
+  const загрузка = соб.slice(соб.indexOf("if (act === 'import')"), соб.indexOf("if (act === 'undo'"));
+  проверить('код: «Из файла» пишет в customThemeFile, а не в customTheme', загрузка.includes('settings.customThemeFile = {') && !/settings\.customTheme\s*=/.test(загрузка) && /файл\.size > 5 \* 1024 \* 1024/.test(загрузка));
+  settings.customThemeFile = null; settings.customTheme = null; settings.themePreset = 'noir'; сохранить();
+}
+
 // Связка в коде.
 const инд = fs.readFileSync(path.join(КОРЕНЬ, 'index.js'), 'utf8');
 const сохр = инд.slice(инд.indexOf('  function saveSettings() {'), инд.indexOf('отправитьНаСервер();', инд.indexOf('  function saveSettings() {')));

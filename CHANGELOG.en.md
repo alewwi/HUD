@@ -4,6 +4,19 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.79-omega.1 — 2026-12-16
+
+- The Assistant no longer sees old turns in fragments. “Whole answers” opens every turn it found (up to the last 10) together with the player's message before each one, not just the first. When a turn is shown as an excerpt, the Assistant knows it and asks to open it whole instead of guessing. When asked to look through the messages, or told it made something up, it asks to open the turns first.
+- Fewer freezes in long chats. The HUD card is no longer rebuilt for no reason when other extensions change something in a message. Hints, disputes and theme colours are not redrawn when nothing changed. Trust no longer saves the chat on every redraw.
+- Key thoughts no longer arrive as bare emoji. The prompt now asks for an emoji plus a few words in every key thought and baby impression. If the model still writes emoji only, the HUD treats the field as missing: it regenerates the HUD or warns (per the completeness check setting) and reminds the model on the next turn. Empty rows with a lone emoji are no longer drawn.
+- Family tree: a deleted relationship no longer comes back from an old card snapshot, “Create tree” no longer wipes earlier edits, pet forms of a name are recognised as the same person, and a manually added person can be removed. Tapping a person outside edit mode only highlights them.
+- Twins: a confirmed birth date repeated on another day no longer creates a second birth. If the age could not be corrected, the HUD says so.
+- Avatars: the old shared portraits show for every bot again and are copied into the bot's set on the first edit. The pencil changes a portrait only for an exact name match. Renaming a character moves its set along. The settings file carries the pictures again. Clear messages when a site blocks downloading a picture or the clipboard can't be read.
+- A theme file applies only to the chat where it was opened and no longer overwrites your “★ Own” theme. Numbers from the file stay within the sliders' limits; files over 5 MB are not read.
+- Phone-ST photos: redrawing the card no longer cancels a generation that is already paid for, and a second run during generation is blocked. Without the HUD patch for Phone-ST, the message appears before the request, not after. Gallery photos are stored as files, not inside the chat. The patch is updated (version +hud.english.2).
+- Model requests: a cut-off [HUD_SUMMARY] no longer removes chat history, “HUD every N turns” with “Together with the reply” no longer breaks the cache, and regenerating through a profile compresses old HUDs into summaries again. If the HUD profile was deleted, the request goes through the regular connection with a warning. In English chats the story model gets the HUD context in English.
+- Small fixes: jumping to a message from the Assistant's answer checks that the message exists; code in answers no longer runs together or hangs the page; lorebook “Fine settings” show the chance the way SillyTavern does; in no-effects mode the track progress bar moves again, and “device can't keep up” turns the mode on for 3 days; the “What HUD details the story model receives” section is translated into English.
+
 ## 23.90.78-omega.1 — 2026-12-15
 
 - In Memory → Family, tap ✎ or select a person in the expanded tree to add a relative, correct a relationship or remove it. Edits stay in this chat. Deleted relationships stay removed until you add them back manually.
