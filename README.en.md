@@ -698,7 +698,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.83-species.1**
+Test branch `species` — **23.90.84-species.1**
+
+- Turn summary: everything below the "Event" as plates with icons, model codes as words, and "No omniscience" items no longer fall apart into "Who is where".
 
 - 🧬 Turn off species profiles for the current chat under Body and health. Other chats keep their settings, and the profiles remain available.
 - 🖼️ Click the pencil in the HUD header and select a portrait, including an empty one. Choose a file, paste an image or use a direct link, then move and zoom the image before saving. Portraits apply across chats. The Assistant can now find this setting.
