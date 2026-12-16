@@ -290,6 +290,14 @@ export const ПРИМЕР_HUD = {
       { f: 'Mark asked Oleg to look into Artyom', lv: 'medium', stt: 'partial', knw: [{ n: 'Oleg', src: 'Mark himself' }], hd: ['Lilian Grey', 'Artyom Wolf'] },
       { f: 'Eleanor once ran away from home for love', lv: 'critical', stt: 'unknown', knw: [{ n: 'Eleanor Grey', src: 'herself' }], hd: ['Lilian Grey', 'Mark Grey', 'Anna Grey'] },
     ],
+    mis: [
+      { ev: 'Anna skipped the dinner Eleanor had cooked for her arrival', tr: '?', st: 'tense',
+        v: [{ n: 'Eleanor Grey', b: 'Anna doesn\'t need her family anymore', ok: '?', fl: 'quiet hurt', why: 'doesn\'t want to look like a clingy mother' },
+          { n: 'Anna Grey', b: 'It was an ordinary dinner, nobody was really waiting for her', ok: '?', fl: 'puzzled', why: 'doesn\'t notice anything is wrong' }] },
+      { ev: 'Mark saw Lilian getting into a stranger\'s car late in the evening', tr: 'Artyom drove her home from the workshop: she stayed late over a present for her father', st: 'edge', brg: 'Anna Grey',
+        v: [{ n: 'Mark Grey', b: 'His sister lies about the workshop and secretly sees someone', ok: 'f', fl: 'jealousy, hurt', why: 'pride: he won\'t be the first to question his grown sister' },
+          { n: 'Lilian Grey', b: 'Her brother is cold because he disapproves of her work', ok: 'f', fl: 'confusion, hurt', why: 'afraid any talk will lead to Artyom' }] },
+    ],
   },
 
   cm: {

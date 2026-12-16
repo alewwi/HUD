@@ -32,7 +32,7 @@ const КОРЕНЬ = {
   ep: 'epoch',
   ph: 'phone', chats: 'chatsMap', taps: 'intercepts', bdiary: 'bodyDiary',
 };
-const ПАМЯТЬ = { lg: 'timeline', md: 'mood', rt: 'route', fct: 'important', sec: 'secrets', gun: 'guns', prm: 'promises', hk: 'household', fc: 'important', sc: 'secrets', log: 'timeline', facts: 'important' };
+const ПАМЯТЬ = { lg: 'timeline', md: 'mood', rt: 'route', fct: 'important', sec: 'secrets', gun: 'guns', prm: 'promises', hk: 'household', mis: 'misunderstandings', fc: 'important', sc: 'secrets', log: 'timeline', facts: 'important' };
 // us — тот же юзер, что и в корне; chr, а не c: иначе совпадало с полем C (одежда).
 const ДВОЕ = { us: 'user', chr: 'char', u: 'user', c: 'char' };
 const НАСТРОЕНИЕ = { nw: 'current', hs: 'history', now: 'current', hist: 'history' };
@@ -149,6 +149,14 @@ export function безNCвПамяти(п) {
     }
   }
   for (const к of ['important', 'guns', 'promises', 'timeline']) if (Array.isArray(п[к])) п[к] = п[к].filter(x => !ncЛи(x) && !(typeof x === 'string' && ncЛи(x.split('|')[0])));
+  // Недопонимания: «nc» вместо события — не пункт; в полях и версиях людей — пусто.
+  if (Array.isArray(п.misunderstandings)) {
+    п.misunderstandings = п.misunderstandings.filter(x => объект(x) && !ncЛи(String(x.ev ?? x.event ?? '')));
+    for (const x of п.misunderstandings) {
+      for (const [ключ, v] of Object.entries(x)) if (ncЛи(v)) delete x[ключ];
+      if (Array.isArray(x.v)) x.v = x.v.filter(в => объект(в) && !ncЛи(String(в.n ?? в.name ?? ''))).map(в => Object.fromEntries(Object.entries(в).filter(([, y]) => !ncЛи(y))));
+    }
+  }
 }
 
 export function развернутьКоды(к) {

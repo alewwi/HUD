@@ -8,13 +8,13 @@
 // Строку, на которую сослалась модель, HUD сверяет с настоящим запросом: нет её
 // там — игрок её не увидит.
 
-import { строкиHUD, поЧеловечески } from './assistant-actions.js?v=23.90.81-omega.1';
-import { найтиЦитату, найтиВЗапросе, источник, наборы, вырезка } from './request-memory.js?v=23.90.81-omega.1';
-import { оценкаТокенов } from './token-budget.js?v=23.90.81-omega.1';
-import { подписьКлюча } from './block-edit.js?v=23.90.81-omega.1';
-import { МЕТКИ } from './codes.js?v=23.90.81-omega.1';
-import { КАТАЛОГ } from './deep-fields.js?v=23.90.81-omega.1';
-import { т } from './i18n.js?v=23.90.81-omega.1';
+import { строкиHUD, поЧеловечески } from './assistant-actions.js?v=23.90.82-omega.1';
+import { найтиЦитату, найтиВЗапросе, источник, наборы, вырезка } from './request-memory.js?v=23.90.82-omega.1';
+import { оценкаТокенов } from './token-budget.js?v=23.90.82-omega.1';
+import { подписьКлюча } from './block-edit.js?v=23.90.82-omega.1';
+import { МЕТКИ } from './codes.js?v=23.90.82-omega.1';
+import { КАТАЛОГ } from './deep-fields.js?v=23.90.82-omega.1';
+import { т } from './i18n.js?v=23.90.82-omega.1';
 
 // Что добавил HUD: как это назвать модели и игроку.
 const ЧАСТИ = {
@@ -24,6 +24,7 @@ const ЧАСТИ = {
   texts: ['what the player wrote on the phone between turns', 'Переписка игрока'],
   removed: ['what the player removed from the HUD', 'Убрано игроком из HUD'],
   pinned: ['what the player pinned', 'Закреплено игроком'],
+  misunderstandings: ['what the player decided about misunderstandings', 'Решения игрока о недопониманиях'],
   snapshot: ['the previous HUD', 'HUD прошлого ответа'],
 };
 // «Почему она злится» — о сюжете; о запросе — «почему ответ вышел таким», «что было в промпте».

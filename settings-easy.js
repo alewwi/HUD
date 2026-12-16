@@ -21,12 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.81-omega.1';
-import { escapeHtml } from './utils.js?v=23.90.81-omega.1';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.81-omega.1';
-import { т } from './i18n.js?v=23.90.81-omega.1';
-import { выборСводки } from './summary-fields.js?v=23.90.81-omega.1';
-import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.81-omega.1';
+import { settings, defaultSettings } from './settings.js?v=23.90.82-omega.1';
+import { escapeHtml } from './utils.js?v=23.90.82-omega.1';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.82-omega.1';
+import { т } from './i18n.js?v=23.90.82-omega.1';
+import { выборСводки } from './summary-fields.js?v=23.90.82-omega.1';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.82-omega.1';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -41,7 +41,7 @@ export const РАЗМЕР_HUD = [
   ['enableMemory', 'hud-enable-memory', true, true, true], ['knowledgeLine', 'hud-knowledge-line', false, true, true],
   ['enableGuns', 'hud-enable-guns', true, true, true], ['enableDeadlines', 'hud-enable-deadlines', false, true, true], ['promisesList', 'hud-promises', true, true, true],
   ['enableTwists', 'hud-enable-twists', false, true, true], ['enableFamilyTree', 'hud-enable-familytree', false, true, true], ['enableInvitations', 'hud-enable-invites', false, true, true],
-  ['betsList', 'hud-bets', false, false, true], ['consequences', 'hud-consequences', false, true, true],
+  ['betsList', 'hud-bets', false, false, true], ['consequences', 'hud-consequences', false, true, true], ['misList', 'hud-mis-list', false, true, true],
   // Персонажи и доверие
   ['castMode', 'hud-cast-mode', 'main', 'all', 'all'], ['enableUserBlock', 'hud-enable-user', true, true, true], ['userAllFields', 'hud-user-all-fields', false, false, true],
   ['enablePerception', 'hud-enable-perception', false, true, true], ['enableCompanions', 'hud-enable-companions', false, true, true],
@@ -310,6 +310,7 @@ export function первыйЗапуск(s = settings) {
 export const ЗАВИСИМЫЕ = [
   ['hud-secrets-grid', 'hud-enable-memory', 1], ['hud-secrets-raise', 'hud-enable-memory', 1], ['hud-enable-guns', 'hud-enable-memory', 1],
   ['hud-enable-deadlines', 'hud-enable-guns', 1], ['hud-promises', 'hud-enable-memory', 1],
+  ['hud-mis-list', 'hud-enable-memory', 1], ['hud-mis-resolve', 'hud-mis-list', 1],
   ['hud-family-depth', 'hud-enable-familytree', 1],
   ['hud-user-all-fields', 'hud-enable-user', 1],
   ['hud-cycle-libido', 'hud-enable-menstruation', 1],
@@ -550,7 +551,7 @@ const переходы = new WeakMap();
 async function ещёСовпадения(корень, слова, список, итог, найдено) {
   const связь = переходы.get(корень);
   if (!связь) return;
-  const [кат, деревья] = await Promise.all([import('./assistant-settings.js?v=23.90.81-omega.1'), import('./settings-deep.js?v=23.90.81-omega.1')]);
+  const [кат, деревья] = await Promise.all([import('./assistant-settings.js?v=23.90.82-omega.1'), import('./settings-deep.js?v=23.90.82-omega.1')]);
   if (!список.isConnected) return;
   деревья.собратьДеревья();
   const элементы = new Map();

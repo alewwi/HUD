@@ -18,9 +18,9 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.90.81-omega.1';
-import { естьПодМагию } from './era.js?v=23.90.81-omega.1';
-import { омегаверсВкл } from './omega-chat.js?v=23.90.81-omega.1';
+import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.90.82-omega.1';
+import { естьПодМагию } from './era.js?v=23.90.82-omega.1';
+import { омегаверсВкл } from './omega-chat.js?v=23.90.82-omega.1';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -53,6 +53,7 @@ export const ЧАСТИ = [
   // Полоса влечения стоит и под циклом, и в блоке течки омегаверса (render/heat-block.js).
   ['cycle-libido', (s) => s.enableMenstruation !== false || s.omegaverse === true || омегаверсВкл()],
   ['secrets-grid', (s) => s.enableMemory !== false && s.secretsGrid !== 'off'],
+  ['misunderstandings', (s) => s.enableMemory !== false && s.misList !== false],
   ['life', (s) => s.enableLife !== false],
   ['underwear', (s) => s.enableUnderwear !== false],
   ['omegaverse', (s) => s.omegaverse === true || омегаверсВкл()],

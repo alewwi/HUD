@@ -58,7 +58,8 @@ export function пометкаЗнания(путь) {
   if (['Th', 'K', 'Ex', 'D'].includes(поле) && ['cs', 'us', 'bb', 'pet'].includes(раздел)) return ТОЛЬКО_САМ;
   if (['dy.tx', 'dy.ab', 'bd.tx', 'dr.tx'].includes(путь)) return ТОЛЬКО_САМ;
   if (путь === 'mw.tx' || путь === 'mw.kn') return НЕ_В_СЦЕНЕ;
-  if (путь === 'me.sec') return ПОСВЯЩЁННЫЕ;
+  // Недопонимание: версию каждого знает только он сам — другой её не слышал.
+  if (путь === 'me.sec' || путь === 'me.mis') return ПОСВЯЩЁННЫЕ;
   return '';
 }
 

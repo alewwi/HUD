@@ -13,12 +13,12 @@
 // попадают — hud-expand.js снимает их, если модель всё-таки их переписала.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { разобратьХод } from './render/carryover.js?v=23.90.81-omega.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.81-omega.1';
-import { времяХода } from './story-time.js?v=23.90.81-omega.1';
-import { чистыйСписокПамяти, безМетки, безДавности } from './hud-expand.js?v=23.90.81-omega.1';
+import { разобратьХод } from './render/carryover.js?v=23.90.82-omega.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.82-omega.1';
+import { времяХода } from './story-time.js?v=23.90.82-omega.1';
+import { чистыйСписокПамяти, безМетки, безДавности } from './hud-expand.js?v=23.90.82-omega.1';
 
-export { МЕТКА_ЗАПИСИ, безМетки, безДавности } from './hud-expand.js?v=23.90.81-omega.1';
+export { МЕТКА_ЗАПИСИ, безМетки, безДавности } from './hud-expand.js?v=23.90.82-omega.1';
 
 const ДЕНЬ = 864e5;
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -61,6 +61,7 @@ function пунктыХода(m) {
       prm: (пам.promises || []).map(текстОбещания),
       gun: (пам.guns || []).map(текстРужья),
       sec: (пам.secrets || []).map(s => String((s && s.fact) || '')),
+      mis: (пам.misunderstandings || []).map(x => String((x && (x.ev ?? x.event)) || '')),
       mm: (d.characters || []).flatMap(c => String((c && c['Общие воспоминания']) || '').split(';')) };
   }
   изХода.set(m, { длина: текст.length, хвост: текст.slice(-64), пункты });
@@ -73,7 +74,7 @@ function пунктыХода(m) {
 // один раз, у старого чата без журнала. Сохраняет журнал обычное сохранение
 // чата после ответа: отдельной записи огромного файла чата не нужно.
 const КЛЮЧ_ЖУРНАЛА = 'tavernosHudFirstSeen';
-const ВИДЫ = ['fct', 'prm', 'gun', 'sec', 'mm'];
+const ВИДЫ = ['fct', 'prm', 'gun', 'sec', 'mis', 'mm'];
 const ПРЕДЕЛ_ЖУРНАЛА = 800;
 function метаЧата() {
   try { const ctx = window.SillyTavern && window.SillyTavern.getContext && window.SillyTavern.getContext(); const м = ctx && (ctx.chatMetadata || ctx.chat_metadata); return м && typeof м === 'object' ? м : null; } catch (_) { return null; }
@@ -82,7 +83,9 @@ function первыеДаты(chat) {
   const мета = метаЧата();
   let ж = мета && мета[КЛЮЧ_ЖУРНАЛА];
   const новый = !ж || typeof ж !== 'object' || ж.v !== 1;
-  if (новый) ж = { v: 1, fct: {}, prm: {}, gun: {}, sec: {}, mm: {} };
+  if (новый) ж = { v: 1, fct: {}, prm: {}, gun: {}, sec: {}, mis: {}, mm: {} };
+  // Журнал, заведённый до недопониманий, — без их раздела: дописываем.
+  for (const вид of ВИДЫ) if (!объект(ж[вид])) ж[вид] = {};
   for (let i = новый ? Math.max(0, chat.length - ГЛУБИНА) : Math.max(0, chat.length - 6); i < chat.length; i++) {
     const m = chat[i];
     if (!m || m.is_user || m.is_system) continue;
@@ -173,7 +176,7 @@ export function пометитьПамятьСнимка(снимок, chat) {
   if (me) {
     // Нумеруем те же записи, к которым развернутьПоле применит правку: без
     // обломков и «nc»-пунктов (старый ход с неразвёрнутым «nc»).
-    for (const к of ['fct', 'prm', 'gun', 'sec']) if (Array.isArray(me[к])) me[к] = чистыйСписокПамяти(к, me[к]);
+    for (const к of ['fct', 'prm', 'gun', 'sec', 'mis']) if (Array.isArray(me[к])) me[к] = чистыйСписокПамяти(к, me[к]);
     if (Array.isArray(me.fct)) me.fct = me.fct.map((s, i) => typeof s === 'string' ? метка('f' + (i + 1), давность(даты && даты.fct, s)) + безМетки(s) : s);
     if (Array.isArray(me.prm)) me.prm = me.prm.map((s, i) => typeof s === 'string' ? метка('p' + (i + 1), давность(даты && даты.prm, текстОбещания(безМетки(s)))) + безМетки(s) : s);
     if (Array.isArray(me.gun)) me.gun = me.gun.map((s, i) => typeof s === 'string' ? метка('g' + (i + 1), давность(даты && даты.gun, текстРужья(безМетки(s)))) + безМетки(s) : s);
@@ -181,6 +184,12 @@ export function пометитьПамятьСнимка(снимок, chat) {
       if (!объект(s)) return s;
       const сколько = давность(даты && даты.sec, s.f);
       return { ...s, id: 's' + (i + 1), ...(сколько ? { age: сколько } : {}) };
+    });
+    // Недопонимания — так же: номер «u2» и с каких пор тянется.
+    if (Array.isArray(me.mis)) me.mis = me.mis.map((x, i) => {
+      if (!объект(x)) return x;
+      const сколько = давность(даты && даты.mis, x.ev);
+      return { ...x, id: 'u' + (i + 1), ...(сколько ? { age: сколько } : {}) };
     });
   }
   if (даты && сейчас !== null && сейчас !== undefined) for (const c of Array.isArray(снимок.cs) ? снимок.cs : []) {
