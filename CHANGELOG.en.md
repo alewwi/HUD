@@ -4,6 +4,13 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.81-omega.1 — 2026-12-16
+
+- Numbered options “1) …; 2) …” in any card field (goals, role and others) now show as separate tiles with a numbered bead instead of one line with “1)” in the text. Works without “;” between items too (“1) … 2) …”). On hover or tap the bead lights up and a thread runs down from it.
+- Nursery: the children’s name tabs now stay pinned at the top while you scroll, like the regular card tabs, in a single row (swipe sideways if they don’t fit). Switching to another child while scrolled down opens that child’s card from the top.
+- Plot twist: “Where it may lead” splits into options again when the model wraps the whole list in quotes: «1) …; 2) …; 3) …». Such a list used to show as one paragraph.
+- The body map no longer draws a ponytail on shapeshifter characters: “the base of his tail” or “the vertebrae of his tail” in the Body field is an animal tail, not hair. A ponytail is still recognised from hair wording (“hair pulled into a ponytail”, “high ponytail”).
+
 ## 23.90.80-omega.1 — 2026-12-16
 
 - The Assistant lists opened turns in chat order: “Shown for this question: #0, #1, #2…” instead of the old jumble (#0, #2, #4, #1, #3). The “Whole replies” button lists them in order too, without repeats.

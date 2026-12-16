@@ -3,9 +3,9 @@
 // Мелкие утилиты, общие для всех доменов HUD (дневник, мир, сны, телефон,
 // граф отношений, память). Вынесено из index.js без изменения поведения.
 
-import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.90.80-omega.1';
-import { МЕТКИ } from './codes.js?v=23.90.80-omega.1';
-import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.90.80-omega.1';
+import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.90.81-omega.1';
+import { МЕТКИ } from './codes.js?v=23.90.81-omega.1';
+import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.90.81-omega.1';
 
 // Замеры по шагам для поиска узких мест: включаются только объектом
 // window.__hudProf = {} в консоли, копят { шаг: [мс, …] }. Без него — прямой вызов.
@@ -396,15 +396,43 @@ export function разбитьСписок(текст) {
   return String(текст ?? '').split(/[;\uFF1B\u061B\n]+/);
 }
 
+// Варианты с номерами: «1) уехать; 2) остаться; 3) ждать» — и без «;»:
+// «1) уехать 2) остаться». Номера идут подряд с единицы, пунктов не меньше
+// двух — иначе это не список («в 2) пункте», «дозировка 1) утром»).
+// Принимаем «1)», «(1)» и «1.» в начале пункта; «1.5 кг» — не номер.
+// → [{ n, text }] или null.
+export function номерныеПункты(текст) {
+    const т = String(текст ?? '').trim();
+    if (!/^\(?1[).]/.test(т)) return null;
+    const метка = /(^|[;；؛\n]\s*|\s)\(?(\d{1,2})(?:\)|\.(?=\s+\D))\s*/g;
+    const найдено = [];
+    let м, ждём = 1;
+    while ((м = метка.exec(т))) {
+        if (Number(м[2]) !== ждём) continue;
+        найдено.push({ n: ждём, с: м.index + м[1].length, текст: м.index + м[0].length });
+        ждём++;
+    }
+    if (найдено.length < 2) return null;
+    const пункты = найдено.map((н, i) => ({
+        n: н.n,
+        text: т.slice(н.текст, i + 1 < найдено.length ? найдено[i + 1].с : т.length).trim().replace(/[;；؛,]+$/, '').trim(),
+    }));
+    return пункты.every(п => п.text) ? пункты : null;
+}
+
 export function buildPillList(value, pillClass, forceSeparate = false, вид = '', лицоПоИмени = null) {
     const raw = flattenFieldValue(value);
+    // Варианты с номерами — каждый своей плашкой с бусиной-номером, даже
+    // если внутри пункта несколько предложений; метку («Цель: …») внутри
+    // пункта разбирает обычный путь ниже.
+    const номера = номерныеПункты(raw);
     // Явный разделитель — воля автора: каждый кусок становится отдельной
     // пилюлей, даже если метку в нём распознать не удалось. Кроме обычной
     // «;» ловим её полноширинный и арабский варианты: модель иногда
     // отдаёт именно их, и текст склеивался в одну длинную пилюлю.
     // Разбиение по «. » — эвристика для сплошного текста, и только там
     // куски можно склеивать обратно в одно предложение.
-    const explicit = EXPLICIT_SPLIT_RE.test(raw);
+    const explicit = !!номера || EXPLICIT_SPLIT_RE.test(raw);
     // Явного разделителя может не быть: модель перечисляет пункты через
     // запятую («Sensitivity: 8, Readiness: high, ...»), и вся строка
     // склеивалась в одну длинную пилюлю — так вело себя поле
@@ -413,11 +441,12 @@ export function buildPillList(value, pillClass, forceSeparate = false, вид = 
     // разделены автором по смыслу, поэтому склеивать их обратно нельзя.
     const byLabel = explicit ? null : splitByLabels(raw);
     const separated = explicit || !!byLabel;
-    const rawChunks = (explicit ? разбитьСписок(raw) : (byLabel || raw.split('. ')))
+    const rawChunks = (номера ? номера.map(п => п.text) : explicit ? разбитьСписок(raw) : (byLabel || raw.split('. ')))
         .map(i => i.trim()).filter(i => i);
 
     const items = [];
-    for (const chunk of rawChunks) {
+    for (const [ci, chunk] of rawChunks.entries()) {
+        const n = номера ? номера[ci].n : 0;
         const match = chunk.match(PILL_LABEL_RE);
         // В «Отношениях» метка — это имя: переводить его как код нельзя,
         // человек по имени Date остался бы «Датой».
@@ -429,7 +458,7 @@ export function buildPillList(value, pillClass, forceSeparate = false, вид = 
             const text = повтор && повтор[0].length < String(match[3]).length ? String(match[3]).slice(повтор[0].length) : match[3];
             // Тире отбивается пробелом с двух сторон: было «ПОЛГОДА— никого».
             const sep = /^\s*[—–]\s*$/.test(match[2]) ? ' ' + match[2].trim() : match[2];
-            items.push({ label, sep, text });
+            items.push({ label, sep, text, n });
         }
         else if (items.length > 0 && items[items.length - 1].label && /(?:kink|fetish|nogo|noturn)-pill/.test(pillClass)
             && chunk.split(/\s+/).length <= 4 && !/[.!?…]$/.test(chunk)) {
@@ -438,11 +467,11 @@ export function buildPillList(value, pillClass, forceSeparate = false, вид = 
             // стоял отдельной непонятной плиткой; возвращаем его на место.
             items[items.length - 1].text += ', ' + chunk;
         }
-        else if (items.length > 0 && !forceSeparate && !separated) {
+        else if (items.length > 0 && !forceSeparate && !separated && !номера) {
             // Продолжение предыдущего предложения — дописываем в ту же пилюлю.
             items[items.length - 1].text += '. ' + chunk;
         }
-        else { items.push({ label: '', sep: '', text: chunk }); }
+        else { items.push({ label: '', sep: '', text: chunk, n }); }
     }
     return items.map(item => {
         let классы = pillClass;
@@ -516,7 +545,11 @@ export function buildPillList(value, pillClass, forceSeparate = false, вид = 
             полоса = `<i class="hud-pill-meter" style="--доля:${Math.min(100, Number(д[1]))}%" aria-hidden="true"></i>`;
         }
         const атрибутСтиля = стиль ? ` style="${стиль}"` : '';
-        return `<div class="${классы}"${атрибутСтиля}>${передМеткой}${labelHtml}${текст}${хвостКол}${полоса}</div>`;
+        // Номер варианта — бусиной у начала плашки (css/misc.css, «Варианты»).
+        if (item.n) классы += ' is-numbered';
+        // Нить — свой элемент: ::before у плашки многие поля гасят (цели, флаги).
+        const бусина = item.n ? `<b class="hud-pill-n">${item.n}</b><i class="hud-pill-thread" aria-hidden="true"></i>` : '';
+        return `<div class="${классы}"${атрибутСтиля}>${бусина}${передМеткой}${labelHtml}${текст}${хвостКол}${полоса}</div>`;
     }).join('');
 }
 

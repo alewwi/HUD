@@ -4,15 +4,15 @@
 // поворот сюжета, спутник карточкой и тамагочи. Всё здесь — чистые функции
 // «данные → разметка»; оформление живёт в css/extras.css.
 
-import { escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.90.80-omega.1';
-import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.90.80-omega.1';
-import { settings } from '../settings.js?v=23.90.80-omega.1';
-import { аватаркаПоИмени } from './views.js?v=23.90.80-omega.1';
-import { магияВМире } from '../era.js?v=23.90.80-omega.1';
-import { кодЯзыка } from '../i18n.js?v=23.90.80-omega.1';
-import { реальныйПортрет } from './pet-real.js?v=23.90.80-omega.1';
-import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.90.80-omega.1';
-import { правкиСвайпа, текстЗаписи } from '../player-edits.js?v=23.90.80-omega.1';
+import { escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.90.81-omega.1';
+import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.90.81-omega.1';
+import { settings } from '../settings.js?v=23.90.81-omega.1';
+import { аватаркаПоИмени } from './views.js?v=23.90.81-omega.1';
+import { магияВМире } from '../era.js?v=23.90.81-omega.1';
+import { кодЯзыка } from '../i18n.js?v=23.90.81-omega.1';
+import { реальныйПортрет } from './pet-real.js?v=23.90.81-omega.1';
+import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.90.81-omega.1';
+import { правкиСвайпа, текстЗаписи } from '../player-edits.js?v=23.90.81-omega.1';
 
 // Умения спутника — не больше четырёх: модель копит их ходами, и в карточке
 // выстраивалась стена пилюль. Короткие (до шести слов) — вперёд, в порядке
@@ -295,7 +295,10 @@ export function разобратьПоворот(value) {
  * Простое «или» внутри фразы («в Эдинбург или в Мэн») — не развилка.
  */
 export function направленияПоворота(текст) {
-  const s = String(текст || '').replace(/\s+/g, ' ').trim();
+  // Весь список модель иногда берёт в кавычки: «1) …; 2) …; 3) …» — «« перед
+  // единицей прятал номер, и направления сливались в один абзац.
+  let s = String(текст || '').replace(/\s+/g, ' ').trim();
+  if (/^[«"“„]\s*\(?1[).]/.test(s)) s = s.replace(/^[«"“„]\s*/, '').replace(/\s*[»"”][\s.;]*$/, '').trim();
   if (!s) return [];
   const чистить = (x) => x.replace(/^[\s;,.—–-]+|[\s;,—–-]+$/g, '').trim();
   let части;
