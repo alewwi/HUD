@@ -4538,7 +4538,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     проверить('правка «Чтобы зажило»: healed этого хода остаётся healed, из прошлого не переносится', /е\.зажило \? 'healed' : е\.пусто \? '—'/.test(и) && /!\(е\.зажило && изПрошлого\)/.test(и));
     проверить('снимок: прощение модели из свайпаемого ответа не съедает TrH', /шрамыЧеловека\(имя, c\.Tr, доСнимка\(\)\)/.test(fs.readFileSync(path.join(КОРЕНЬ, 'hud-snapshot.js'), 'utf8')));
   }
-  проверить('прощение: 🕊 спрашивает и прощает, в режиме ✎ не открывает правку', /async function спроситьПроПрощение[\s\S]{0,900}await уверены[\s\S]{0,400}простьШрам\(/.test(fs.readFileSync(path.join(КОРЕНЬ, 'index.js'), 'utf8')) && /\[data-hud-pin\], \[data-hud-scar\], \[data-hud-scar-forgive\]'\)\) return;/.test(fs.readFileSync(path.join(КОРЕНЬ, 'index.js'), 'utf8')));
+  проверить('прощение: 🕊 спрашивает и прощает, в режиме ✎ не открывает правку', /async function спроситьПроПрощение[\s\S]{0,900}await уверены[\s\S]{0,400}простьШрам\(/.test(fs.readFileSync(path.join(КОРЕНЬ, 'index.js'), 'utf8')) && /\[data-hud-pin\], \[data-hud-scar\], \[data-hud-scar-forgive\](?:, \[data-hud-mis\])?'\)\) return;/.test(fs.readFileSync(path.join(КОРЕНЬ, 'index.js'), 'utf8')));
   проверить('значок: число не входит в надпись вкладки', /querySelector\('\.hud-tab-attn'\)[\s\S]{0,120}replace\(значок\.textContent, ''\)/.test(fs.readFileSync(path.join(КОРЕНЬ, 'index.js'), 'utf8')));
   {
     const Ф = (имя) => fs.readFileSync(path.join(КОРЕНЬ, имя), 'utf8');
@@ -5802,7 +5802,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     проверить('воспоминание убирается и там, где имя записано полнее', БЕ.убратьПеренесённое(иначе, [{ кто: 'Лена', убрать: ['Ссора в машине у моста'] }]) && иначе.cs[0].Mm === 'Ночь на крыше', JSON.stringify(иначе));
     {
       const код = fs.readFileSync(path.join(КОРЕНЬ, 'index.js'), 'utf8');
-      проверить('«Память обновлениями»: важное, секреты и ружья прошлых ходов не переписываем', /ПАМЯТЬ_ЦЕЛИКОМ = \['me\.fct', 'me\.sec', 'me\.gun'\]/.test(код) && /hudMemoryDelta !== false[^\n]*\n\s*return целиком \? цели\.filter/.test(код));
+      проверить('«Память обновлениями»: важное, секреты и ружья прошлых ходов не переписываем', /ПАМЯТЬ_ЦЕЛИКОМ = \['me\.fct', 'me\.sec', 'me\.gun', 'me\.mis'\]/.test(код) && /hudMemoryDelta !== false[^\n]*\n\s*return целиком \? цели\.filter/.test(код));
       проверить('чистка прошлых ходов — одно сохранение чата в конце', /\{ безСохранения: true, ассистент \}\);/.test(код) && /if \(сохранитьЧат && !безСохранения\)/.test(код));
     }
     // Прошлый ход: модель писала тот же контакт чуть иначе, воспоминание — другими словами, «Важное» — строкой.

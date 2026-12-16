@@ -21,37 +21,37 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.90.81-species.1';
-import { английский } from './i18n.js?v=23.90.81-species.1';
-import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.81-species.1';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.81-species.1';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.81-species.1';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.81-species.1';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.81-species.1';
-import { истокПриметы } from './cue-sources.js?v=23.90.81-species.1';
-import { статусОбещания } from './hud-expand.js?v=23.90.81-species.1';
-import { полеВкл } from './deep-fields.js?v=23.90.81-species.1';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.81-species.1';
-import { namesLikelySame } from './names.js?v=23.90.81-species.1';
-import { датаИзТекста, дм } from './render/conception.js?v=23.90.81-species.1';
-import { срокВидаДляПримет } from './render/species-facts.js?v=23.90.81-species.1';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.81-species.1';
-import { разборХода } from './render/carryover.js?v=23.90.81-species.1';
-import { праздникиГода } from './render/holidays.js?v=23.90.81-species.1';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.81-species.1';
-import { заметкаМеста } from './render/place-lore.js?v=23.90.81-species.1';
-import { заметкаПоста } from './render/almanac.js?v=23.90.81-species.1';
-import { заметкаСил } from './render/powers.js?v=23.90.81-species.1';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.81-species.1';
-import { веществаЧеловека } from './body-cues.js?v=23.90.81-species.1';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.90.81-species.1';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.81-species.1';
-import { правкаПоля } from './player-edits.js?v=23.90.81-species.1';
+import { settings } from './settings.js?v=23.90.82-species.1';
+import { английский } from './i18n.js?v=23.90.82-species.1';
+import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.82-species.1';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.82-species.1';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.82-species.1';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.82-species.1';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.82-species.1';
+import { истокПриметы } from './cue-sources.js?v=23.90.82-species.1';
+import { статусОбещания } from './hud-expand.js?v=23.90.82-species.1';
+import { полеВкл } from './deep-fields.js?v=23.90.82-species.1';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.82-species.1';
+import { namesLikelySame } from './names.js?v=23.90.82-species.1';
+import { датаИзТекста, дм } from './render/conception.js?v=23.90.82-species.1';
+import { срокВидаДляПримет } from './render/species-facts.js?v=23.90.82-species.1';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.82-species.1';
+import { разборХода } from './render/carryover.js?v=23.90.82-species.1';
+import { праздникиГода } from './render/holidays.js?v=23.90.82-species.1';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.82-species.1';
+import { заметкаМеста } from './render/place-lore.js?v=23.90.82-species.1';
+import { заметкаПоста } from './render/almanac.js?v=23.90.82-species.1';
+import { заметкаСил } from './render/powers.js?v=23.90.82-species.1';
+import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.82-species.1';
+import { веществаЧеловека } from './body-cues.js?v=23.90.82-species.1';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.90.82-species.1';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.82-species.1';
+import { правкаПоля } from './player-edits.js?v=23.90.82-species.1';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.81-species.1';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.81-species.1';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.81-species.1';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.81-species.1';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.82-species.1';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.82-species.1';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.82-species.1';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.82-species.1';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -220,6 +220,8 @@ const ПОДСКАЗКИ = {
   guns: (т) => `Bring this open thread forward now: «${т}».`,
   important: (т) => `Let this matter in the scene: «${т}».`,
   secrets: (т) => `Let someone begin to suspect this, without revealing it outright: «${т}».`,
+  // Недопонимание (misunderstandings.js): напомнить, не развязывая.
+  misunderstandings: (т) => `Let this unspoken misunderstanding show in the scene — in a look, a cold word, a sore spot touched — without anyone explaining it yet: «${т}».`,
   // Слух остаётся слухом: выбор игрока не делает его правдой мира.
   rumor: (т) => `Let the characters run into this rumor — overheard, retold, read somewhere: «${т}». It stays a rumor: it may be true, false or half-true, and the player picking it does NOT make it true. Do not confirm or refute it unless the story itself gets there.`,
   news: (т) => `This news reaches the people in the scene: «${т}».`,

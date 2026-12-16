@@ -17,9 +17,9 @@
 // в кодах (hud-snapshot.js, HUDвКодах).
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { namesLikelySame } from './names.js?v=23.90.81-species.1';
-import { блокКакБыл } from './hud-block.js?v=23.90.81-species.1';
-import { людиHUD, безЛюдей, строкаИгрока, группыОтИгрока } from './faction-groups.js?v=23.90.81-species.1';
+import { namesLikelySame } from './names.js?v=23.90.82-species.1';
+import { блокКакБыл } from './hud-block.js?v=23.90.82-species.1';
+import { людиHUD, безЛюдей, строкаИгрока, группыОтИгрока } from './faction-groups.js?v=23.90.82-species.1';
 
 export const NC = /^\s*(?:nc|n\/c|no change|unchanged)\s*\.?\s*$/i;
 export const ПОЛЯ_NC = ['Ap', 'C', 'Kn', 'Ft', 'NG', 'SxL'];
@@ -30,11 +30,14 @@ export const ПОЛЯ_NC = ['Ap', 'C', 'Kn', 'Ft', 'NG', 'SxL'];
 export const ПОЛЯ_NC_МОДЕЛИ = ['Ap', 'C', 'Kn', 'Ft', 'NG', 'SxL', 'H', 'St', 'I', 'Mrk', 'Ill', 'R', 'G', 'Rl', 'Mm', 'Tr', 'Fr', 'X', 'Ln', 'Fl'];
 // Репутация (wd.rep) — не «мир дня», а обновления: см. развернутьРепутацию.
 export const МИР_ДНЯ = ['nws', 'rm', 'fc', 'zd', 'fate', 'eco', 'afs', 'cty', 'ad'];
-export const ПАМЯТЬ_ОБНОВЛЕНИЯМИ = ['fct', 'prm', 'gun', 'sec', 'lg'];
+export const ПАМЯТЬ_ОБНОВЛЕНИЯМИ = ['fct', 'prm', 'gun', 'sec', 'mis', 'lg'];
 
 // Сколько держим в развёрнутом списке: модель пишет только новое, и без
 // предела список рос бы с каждым ходом — а с ним снимок для модели.
-const ПРЕДЕЛ = { fct: 25, prm: 20, gun: 20, sec: 25, lg: 5 };
+const ПРЕДЕЛ = { fct: 25, prm: 20, gun: 20, sec: 25, mis: 12, lg: 5 };
+// Пункты-объекты: у секрета текст в f, у недопонимания (me.mis) — событие в ev.
+const ПОЛЕ_ТЕКСТА = { sec: 'f', mis: 'ev' };
+const объектный = (поле) => Object.hasOwn(ПОЛЕ_ТЕКСТА, поле);
 
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const ПУСТО = /^\s*(?:empty|none|null|нет|пусто)?\s*$/i;
@@ -538,9 +541,9 @@ function подряд(короче, длиннее) {
   return i === а.length;
 }
 const УБРАТЬ = /^\s*[-−–]\s+/;
-const текстПункта = (поле, x) => поле === 'sec' ? (объект(x) ? String(x.f ?? '') : String(x ?? '')) : поле === 'gun' ? String(x ?? '').split('|')[0] : поле === 'prm' ? String(x ?? '').split('|').slice(0, 2).join(' ') : String(x ?? '');
+const текстПункта = (поле, x) => объектный(поле) ? (объект(x) ? String(x[ПОЛЕ_ТЕКСТА[поле]] ?? '') : String(x ?? '')) : поле === 'gun' ? String(x ?? '').split('|')[0] : поле === 'prm' ? String(x ?? '').split('|').slice(0, 2).join(' ') : String(x ?? '');
 const безМинуса = (поле, x) => {
-  if (поле === 'sec' && объект(x)) return { ...x, f: String(x.f ?? '').replace(УБРАТЬ, '') };
+  if (объектный(поле) && объект(x)) { const т = ПОЛЕ_ТЕКСТА[поле]; return { ...x, [т]: String(x[т] ?? '').replace(УБРАТЬ, '') }; }
   return typeof x === 'string' ? x.replace(УБРАТЬ, '') : x;
 };
 // Пункт из одного статуса или прочерка: «fired», «kept», «-». Это не запись,
@@ -578,33 +581,33 @@ const деньСцены = (h) => нормаТекста(h && объект(h.sc)
 // Давность модель переписывает и по-своему: «[3d ago]», «[2w ago]», «[long ago]» —
 // это тоже пометка, а не текст воспоминания.
 const ДАВНОСТЬ = String.raw`(?:today|yesterday|long ago|a year ago|\d+ (?:days?|weeks?|months?|years?) ago|\d+\s?(?:d|w|wk|mo|m|y|yr|h)\.?\s?ago)`;
-export const МЕТКА_ЗАПИСИ = new RegExp(String.raw`^\s*\[\s*([fgsp]\d{1,3})?\s*(?:·\s*)?${ДАВНОСТЬ}?\s*\]\s*`, 'i');
+export const МЕТКА_ЗАПИСИ = new RegExp(String.raw`^\s*\[\s*([fgspu]\d{1,3})?\s*(?:·\s*)?${ДАВНОСТЬ}?\s*\]\s*`, 'i');
 const ДАВНОСТЬ_ЭПИЗОДА = new RegExp(String.raw`(^|;\s*)\[${ДАВНОСТЬ}\]\s*`, 'gi');
 export const безМетки = (s) => typeof s === 'string' ? s.replace(МЕТКА_ЗАПИСИ, '') : s;
 export const безДавности = (s) => typeof s === 'string' ? s.replace(ДАВНОСТЬ_ЭПИЗОДА, '$1') : s;
 /** «[f3] …», «- [f3]», секрет с "id": "s3" → индекс 2 в прошлом списке; иначе -1. */
 function индексПоНомеру(поле, x) {
-  const буква = поле === 'fct' ? 'f' : поле === 'gun' ? 'g' : поле === 'sec' ? 's' : поле === 'prm' ? 'p' : '';
+  const буква = поле === 'fct' ? 'f' : поле === 'gun' ? 'g' : поле === 'sec' ? 's' : поле === 'prm' ? 'p' : поле === 'mis' ? 'u' : '';
   if (!буква) return -1;
-  // Только «[f3]» в скобках (и id секрета «s3»): «F1 race is on Sunday» — новый
-  // факт, а не правка факта №1.
-  const м = поле === 'sec' && объект(x) && new RegExp(`^\\s*${буква}(\\d{1,3})\\s*$`, 'i').exec(String(x.id ?? ''))
-    || String(поле === 'sec' && объект(x) ? x.f ?? '' : x ?? '').match(new RegExp(`^\\s*(?:[-−–]\\s*)?\\[\\s*${буква}(\\d{1,3})\\b`, 'i'));
+  // Только «[f3]» в скобках (и id секрета «s3», недопонимания «u3»): «F1 race
+  // is on Sunday» — новый факт, а не правка факта №1.
+  const м = объектный(поле) && объект(x) && new RegExp(`^\\s*${буква}(\\d{1,3})\\s*$`, 'i').exec(String(x.id ?? ''))
+    || String(объектный(поле) && объект(x) ? x[ПОЛЕ_ТЕКСТА[поле]] ?? '' : x ?? '').match(new RegExp(`^\\s*(?:[-−–]\\s*)?\\[\\s*${буква}(\\d{1,3})\\b`, 'i'));
   return м ? +м[1] - 1 : -1;
 }
 function чистыйПункт(поле, x) {
-  if (поле === 'sec' && объект(x)) { const { id, age, ...прочее } = x; return { ...прочее, f: безМетки(String(прочее.f ?? '')) }; }
+  if (объектный(поле) && объект(x)) { const { id, age, ...прочее } = x; const т = ПОЛЕ_ТЕКСТА[поле]; return { ...прочее, [т]: безМетки(String(прочее[т] ?? '')) }; }
   return безМетки(x);
 }
 // Модель переписала пометки и без «памяти обновлениями» — снимаем везде.
 function снятьПометки(hud) {
   let было = false;
   const me = объект(hud.me) ? hud.me : null;
-  if (me) for (const к of ['fct', 'prm', 'gun', 'sec']) {
+  if (me) for (const к of ['fct', 'prm', 'gun', 'sec', 'mis']) {
     if (!Array.isArray(me[к])) continue;
     // «- [f3]» без прошлого списка (первый ход, память не обновлениями)
     // убирать нечего — пустая команда, а не пункт.
-    const чисто = me[к].filter(x => !/^\s*[-−–]\s*\[\s*[fgsp]\d{1,3}[^\]]*\]\s*$/i.test(к === 'sec' && объект(x) ? String(x.f ?? '') : String(x ?? ''))).map(x => чистыйПункт(к, x));
+    const чисто = me[к].filter(x => !/^\s*[-−–]\s*\[\s*[fgspu]\d{1,3}[^\]]*\]\s*$/i.test(текстПункта(к, x))).map(x => чистыйПункт(к, x));
     if (JSON.stringify(чисто) !== JSON.stringify(me[к])) { me[к] = чисто; было = true; }
   }
   for (const c of люди(hud)) if (объект(c) && typeof c.Mm === 'string') { const м = безДавности(c.Mm); if (м !== c.Mm) { c.Mm = м; было = true; } }
@@ -616,7 +619,7 @@ function снятьПометки(hud) {
 // «nc» — сам текст, уходит; «nc» в остальных полях секрета и частях «|» — пусто.
 function безNCвСтаром(поле, x) {
   if (NC.test(текстПункта(поле, x).replace(МЕТКА_ЗАПИСИ, ''))) return undefined;
-  if (поле === 'sec' && объект(x)) {
+  if (объектный(поле) && объект(x)) {
     const о = {};
     for (const [к, v] of Object.entries(x)) {
       if (этоNC(v)) continue;
@@ -632,6 +635,32 @@ function безNCвСтаром(поле, x) {
 export function чистыйСписокПамяти(поле, список) {
   return Array.isArray(список) ? безОбломков(список).map(x => безNCвСтаром(поле, x)).filter(x => x !== undefined) : список;
 }
+const развязано = (x) => объект(x) && /^\s*(?:clear|cleared|resolved|done\b|развязан)/i.test(String(x.st ?? x.stage ?? ''));
+const пустоеЗначение = (v) => v === undefined || v === null || (typeof v === 'string' && (!v.trim() || NC.test(v))) || (Array.isArray(v) && !v.length);
+/** Прежнее недопонимание + изменения хода: поля поверх, версии людей — по имени. */
+function слитьНедопонимание(старый, новый) {
+  const итог = копия(старый);
+  // Само событие не меняется: по его тексту кнопки игрока узнают пункт
+  // (misunderstandings.js), пересказ другими словами их бы потерял.
+  const событие = String(итог.ev ?? '').trim();
+  for (const [к, v] of Object.entries(новый)) {
+    if (к === 'v' || пустоеЗначение(v)) continue;
+    if (к === 'ev' && событие) continue;
+    итог[к] = копия(v);
+  }
+  if (Array.isArray(новый.v)) {
+    const люди = Array.isArray(итог.v) ? итог.v : [];
+    for (const в of новый.v) {
+      if (!объект(в)) continue;
+      const имя = String(в.n ?? в.name ?? '').trim();
+      const где = имя ? люди.findIndex(x => объект(x) && namesLikelySame(String(x.n ?? x.name ?? ''), имя)) : -1;
+      if (где < 0) { if (имя) люди.push(копия(в)); continue; }
+      for (const [к, x] of Object.entries(в)) if (!пустоеЗначение(x)) люди[где][к] = копия(x);
+    }
+    итог.v = люди;
+  }
+  return итог;
+}
 function развернутьПоле(поле, новое, старое, { новыйДень }) {
   const итог = (поле === 'lg' && новыйДень) ? [] : чистыйСписокПамяти(поле, списком(старое)).map(копия);
   // Номера — по прошлому списку, каким его видела модель; до правок этого хода.
@@ -645,6 +674,13 @@ function развернутьПоле(поле, новое, старое, { но
     const поИд = номер >= 0 && поНомеру[номер] !== undefined ? итог.indexOf(поНомеру[номер]) : -1;
     const i = поИд >= 0 ? поИд : итог.findIndex(x => тотЖеПункт(текстПункта(поле, x), текстПункта(поле, пункт)));
     if (убрать) { if (i >= 0) итог.splice(i, 1); continue; }
+    // Недопонимание: модель пишет только изменившееся — «{"id": "u2", "st": "edge"}».
+    // Новое ложится поверх прежнего, версии людей — по имени.
+    if (поле === 'mis' && объект(пункт)) {
+      if (i >= 0 && объект(итог[i])) { итог[i] = слитьНедопонимание(итог[i], пункт); тронуто.add(итог[i]); }
+      else if (String(пункт.ev ?? '').trim()) { const к = копия(пункт); итог.push(к); тронуто.add(к); }
+      continue;
+    }
     // «[g1] fired», «[p2] kept», «[f3] -»: по номеру пришёл только статус или прочерк.
     if (typeof пункт === 'string' && ТОЛЬКО_СТАТУС.test(пункт)) {
       const статус = пункт.trim();
@@ -670,7 +706,9 @@ function развернутьПоле(поле, новое, старое, { но
     else { const к = копия(пункт); итог.push(к); тронуто.add(к); }
   }
   // Сработавшее ружьё живёт один ход, как и раньше: в следующем его уже нет.
-  let out = поле === 'gun' ? итог.filter(x => тронуто.has(x) || !сработало(x)) : поле === 'prm' ? итог.filter(x => тронуто.has(x) || !решено(x)) : итог;
+  // Развязанное недопонимание — тоже один ход.
+  let out = поле === 'gun' ? итог.filter(x => тронуто.has(x) || !сработало(x)) : поле === 'prm' ? итог.filter(x => тронуто.has(x) || !решено(x))
+    : поле === 'mis' ? итог.filter(x => тронуто.has(x) || !развязано(x)) : итог;
   if (поле === 'lg') out = out.map((x, i) => [x, i]).sort((а, б) => (время(а[0]) - время(б[0])) || (а[1] - б[1])).map(([x]) => x);
   return out.slice(-ПРЕДЕЛ[поле]);
 }

@@ -10,35 +10,35 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.81-species.1';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.81-species.1';
-import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.81-species.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.81-species.1';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.81-species.1';
+import { settings } from './settings.js?v=23.90.82-species.1';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.82-species.1';
+import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.82-species.1';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.82-species.1';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.82-species.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.81-species.1';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.81-species.1';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.81-species.1';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.81-species.1';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.81-species.1';
-import { правилоВидов, полеВидаДляМодели, естьВиды as естьВидыВНастройках } from './species.js?v=23.90.81-species.1';
-import { скрытыеФактыВидов } from './render/species-facts.js?v=23.90.81-species.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.81-species.1';
-import { возрастТочно } from './render/babies.js?v=23.90.81-species.1';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.81-species.1';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.81-species.1';
-import { сжатьСхему } from './compact-fields.js?v=23.90.81-species.1';
-import { короткийПромпт } from './prompt-short.js?v=23.90.81-species.1';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.81-species.1';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.81-species.1';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.81-species.1';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.81-species.1';
-import { полДляМодели } from './manual-gender.js?v=23.90.81-species.1';
-import { правилоСостава } from './cast.js?v=23.90.81-species.1';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.81-species.1';
-import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.81-species.1';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.81-species.1';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.81-species.1';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.82-species.1';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.82-species.1';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.82-species.1';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.82-species.1';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.82-species.1';
+import { правилоВидов, полеВидаДляМодели, естьВиды as естьВидыВНастройках } from './species.js?v=23.90.82-species.1';
+import { скрытыеФактыВидов } from './render/species-facts.js?v=23.90.82-species.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.82-species.1';
+import { возрастТочно } from './render/babies.js?v=23.90.82-species.1';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.82-species.1';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.82-species.1';
+import { сжатьСхему } from './compact-fields.js?v=23.90.82-species.1';
+import { короткийПромпт } from './prompt-short.js?v=23.90.82-species.1';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.82-species.1';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.82-species.1';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.82-species.1';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.82-species.1';
+import { полДляМодели } from './manual-gender.js?v=23.90.82-species.1';
+import { правилоСостава } from './cast.js?v=23.90.82-species.1';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.82-species.1';
+import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.82-species.1';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.82-species.1';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.82-species.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -119,6 +119,9 @@ export function buildDynamicPrompt({ nsfw = true, режим = 'reply', бой =
   const город = !!settings.enableWorld && settings.enableCity !== false;
   const гороскоп = !!settings.enableWorld && settings.enableHoroscope !== false;
   const ружья = !!settings.enableMemory && settings.enableGuns !== false;
+  // Недопонимания (misunderstandings.js): своя галка и галка поля в «Глубокой настройке».
+  const недопонимания = !!settings.enableMemory && settings.misList !== false && полеВкл(settings, 'me.mis');
+  const вместеСоМной = settings.misResolve === 'together';
   // Быт (render/life.js): один необязательный код памяти — только в ходы с бытом.
   const быт = !!settings.enableMemory && settings.enableLife !== false;
   const спутники = settings.enableCompanions !== false;
@@ -255,7 +258,7 @@ export function buildDynamicPrompt({ nsfw = true, режим = 'reply', бой =
   const фракции = !!settings.enableWorld && (settings.factions || 'user') !== 'off';
   const целиФракций = settings.factions === 'both' ? '{{user}} or {{char}} — a separate row for each' : settings.factions === 'char' ? '{{char}}' : '{{user}}';
   const ключиМира = settings.enableWorld && settings.hudWorldDaily !== false ? ['nws', 'rm', 'fc', ...(гороскоп ? ['zd', 'fate'] : []), ...(экономика ? ['eco'] : []), ...(афиша ? ['afs'] : []), ...(город ? ['cty'] : []), 'ad'] : [];
-  const ключиПамяти = settings.enableMemory && settings.hudMemoryDelta !== false ? ['fct', ...(settings.promisesList === false ? [] : ['prm']), ...(ружья ? ['gun'] : []), 'sec', 'lg'] : [];
+  const ключиПамяти = settings.enableMemory && settings.hudMemoryDelta !== false ? ['fct', ...(settings.promisesList === false ? [] : ['prm']), ...(ружья ? ['gun'] : []), 'sec', ...(недопонимания ? ['mis'] : []), 'lg'] : [];
   // Что не изменилось, модель пишет коротко — и ничто ниже не должно требовать
   // «всё целиком каждый ход»: раньше такие строки перевешивали, и модель не
   // писала «nc» вовсе, а память переписывала списком.
@@ -268,7 +271,7 @@ export function buildDynamicPrompt({ nsfw = true, режим = 'reply', бой =
     + (ключиМира.length ? `
 - 🗞️ WORLD ONCE A DAY: in "wd" write ${списокКодов(ключиМира)} only in the first HUD of a new in-story day or when something in them really changes; otherwise leave those keys out — the HUD keeps the last ones.${settings.showComments ? ' "com" is written every turn.' : ''}` : '')
     + (ключиПамяти.length ? `
-- 🧠 MEMORY AS UPDATES: in "me" write ${списокКодов(ключиПамяти)} with only what is new or changed this turn — never list again an item from the last HUD that did not change: the HUD keeps the rest by itself. To change an item, write it again starting with its id from the last HUD — '[f2] new text' (a secret — the same "id"); to remove one, write '- [f2]'. New items get no id. Nothing new — []. "lg" starts over on a new day.` : '')
+- 🧠 MEMORY AS UPDATES: in "me" write ${списокКодов(ключиПамяти)} with only what is new or changed this turn — never list again an item from the last HUD that did not change: the HUD keeps the rest by itself. To change an item, write it again starting with its id from the last HUD — '[f2] new text' (a secret — the same "id"${ключиПамяти.includes('mis') ? '; a misunderstanding — its "id" and only the keys that changed, like {"id": "u2", "st": "edge"}' : ''}); to remove one, write '- [f2]'. New items get no id. Nothing new — []. "lg" starts over on a new day.` : '')
     // Репутация — только сдвиги и новые группы; прежние строки HUD дополняет сам (hud-expand.js).
     + (фракции ? `
 - 🏛️ REPUTATION AS UPDATES: in "wd"."rep" write only the rows of groups whose standing changed this turn and of groups that matter for the first time — never repeat a row from the last HUD that did not change: the HUD keeps the rest by itself. Nothing changed — "rep": []. A row is always a group of people — a university, a workplace, a country, a city, a clan, a family as a whole — never a single character and never a few people by name: how one person regards someone is their trust and relations. No members' names in brackets.` : '');
@@ -277,7 +280,7 @@ export function buildDynamicPrompt({ nsfw = true, режим = 'reply', бой =
   // не действует, иначе модель дописывала и переписывала прошлое ради числа.
   // Ключевые мысли, новости, слухи и комментарии сюда не входят.
   const ТОЧНЫЕ = ['Mm', 'Ln', 'Fl', 'S', 'I', болезни && 'Ill', следы && 'Mrk', settings.betsList !== false && 'Bt',
-    ...(settings.enableMemory ? ['lg', 'rt', 'fct', settings.promisesList !== false && 'prm', ружья && 'gun', 'sec'] : []),
+    ...(settings.enableMemory ? ['lg', 'rt', 'fct', settings.promisesList !== false && 'prm', ружья && 'gun', 'sec', недопонимания && 'mis'] : []),
     (кошелёк || (шкатулка && settings.castAppPurse !== false)) && 'trx', ((телефон && settings.phoneAppCalendar !== false) || (шкатулка && settings.castAppCalendar !== false)) && 'cl'].filter(Boolean);
   const списокБезКавычек = (к) => к.join(', ').replace(/, ([^,]*)$/, ' and $1');
 
@@ -448,7 +451,18 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
     "wrg": "[OPTIONAL — only if someone was deliberately misled: '<name>: what they believe instead of the truth'; separate by ;]"
    }
   ]
-  - One object per secret, as many as the story holds; knw and hd take as many names as apply. Once a secret becomes known to everyone, DELETE the object instead of keeping it.
+  - One object per secret, as many as the story holds; knw and hd take as many names as apply. Once a secret becomes known to everyone, DELETE the object instead of keeping it.${недопонимания ? `
+  "mis": [
+   {
+    "ev": "[the event itself, told neutrally as it really looked to everyone, true on any later day, e.g. '[name] saw [name] hugging a stranger outside the café']",
+    "tr": "[the truth behind it, ONLY if the story has already shown it to the reader; '?' while it has not]",
+    "v": [{"n": "[name]", "b": "[what this person believes it means, in their own words]", "ok": "[t — their belief is true | f — it is wrong | ? — unclear]", "fl": "[what they feel about it]", "why": "[why they stay silent instead of asking or explaining: pride, fear, hurt, not wanting to look weak or jealous…]"}],
+    "st": "[${вместеСоМной ? 'brew | tense | edge | broke | ready | clear' : 'brew | tense | edge | broke | clear'}]",
+    "brg": "[OPTIONAL — someone who knows both sides and could explain it]",
+    "how": "[only with clear: how it cleared up, a few words]"
+   }
+  ]
+  - misunderstandings: one object per event that two (or more) people read differently and do not talk out — nobody lies on purpose (a deliberate lie is a secret with wrg). Only from what really happened in the story; never invent one to fill the list. Each person acts ONLY on their own belief b and does not know the other's version unless the story told them. st: brew — a quiet hurt builds; tense — coldness, distance, barbs; edge — about to burst; broke — an open fight happened, but the truth was NOT said, so each is surer of their own version; ${вместеСоМной ? "ready — the scene is ripe for them to talk it out; clear — they truly talked it out or the truth came out. THE PLAYER DECIDES when it clears: never write clear yourself unless the HUD note says the player allowed it — when the moment is ripe, write ready and keep them silent." : 'clear — they truly talked it out in this reply or the truth came out and was accepted. Never clear it by itself, by forgetting, or after a fight alone.'} When one person learns the truth, set their ok to t and keep the object until both know. A cleared object stays one turn, then is dropped.` : ''}
  }`;
   }
 
@@ -767,7 +781,7 @@ ${блокПисем(true)}`;
   // нет. Переносы строк снаружи {{if}}: движок ST срезает края содержимого.
   // Канон — только для ответа: при перегенерации прозы нет, есть только HUD.
   const канон = режим === 'regen' ? '' : `
-It is also canon for the prose of your reply: do not contradict it — what people wear, their injuries and health, who is where, relationships, who knows which secret (people in hd do NOT know it and must not act on it), open threads in gun.${антивсезнание(settings) ? закулисьеСнимка() : ''}`;
+It is also canon for the prose of your reply: do not contradict it — what people wear, their injuries and health, who is where, relationships, who knows which secret (people in hd do NOT know it and must not act on it), open threads in gun${недопонимания ? ', misunderstandings in mis (each person keeps acting on their own belief b — no one suddenly understands, forgives or explains without a scene that earns it)' : ''}.${антивсезнание(settings) ? закулисьеСнимка() : ''}`;
   p += `\n\n{{if hudLast}}## 📸 LAST HUD — the state before ${чего}
 To save space, empty fields are left out, and the texts written fresh every turn (Th, K, Ex, D, diary, dreams, horoscope, comments) are cut down to "<new this turn>". That mark means the opposite of optional: the field is REQUIRED in your HUD, written anew and in full in the schema's format. The schema above, not this copy, decides which fields you write.${settings.enableDiary && (авторов !== 1 || (интим && авторовТела !== 1)) ? ` One mark in ${[авторов !== 1 ? '"dy"' : '', интим && авторовТела !== 1 ? '"bd"' : ''].filter(Boolean).join(' or ')} stands for all of this turn's entries there, not for a single one.` : ''} Memory items here start with [id · age]: the age is how long ago it first came up in story time, so never call older things "yesterday"; never copy the [ … ] part into your HUD.
 Codes: {{hudLastKeys}}

@@ -7,12 +7,12 @@
 // Правила видимости UI намеренно не трогаются: пустые NSFW-значения
 // остаются скрываемыми.
 
-import { settings } from './settings.js?v=23.90.81-species.1';
-import { mapKey } from './utils.js?v=23.90.81-species.1';
-import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.81-species.1';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.81-species.1';
-import { сценаПоРусски } from './scene-ru.js?v=23.90.81-species.1';
-import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.81-species.1';
+import { settings } from './settings.js?v=23.90.82-species.1';
+import { mapKey } from './utils.js?v=23.90.82-species.1';
+import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.82-species.1';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.82-species.1';
+import { сценаПоРусски } from './scene-ru.js?v=23.90.82-species.1';
+import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.82-species.1';
 
 // Fixed schema defaults. This repairs omitted non-NSFW keys after generation.
 // UI visibility rules are intentionally left intact: empty NSFW values remain hideable.
@@ -64,6 +64,7 @@ function fillMemoryFields(obj, defaults) {
       else if (n === 'guns' || n === 'ружья' || n === 'ружья чехова') canonicalKey = 'guns';
       else if (n === 'promises' || n === 'обещания') canonicalKey = 'promises';
       else if (n === 'household' || n === 'быт') canonicalKey = 'household';
+      else if (n === 'misunderstandings' || n === 'недопонимания') canonicalKey = 'misunderstandings';
       if (!(canonicalKey in out) || key === canonicalKey) out[canonicalKey] = value;
     }
   }
@@ -422,6 +423,11 @@ export function normalizeJSONData(parsed) {
               const hiddenUniq = hidden.filter(n => { const x = n.toLowerCase(); if (видели.has(x)) return false; видели.add(x); return true; });
               return { fact: toStr(s.fact), level: уровеньСекрета(toStr(s.level || 'medium')).toLowerCase(), status, knows: knowsUniq, hidden: hiddenUniq };
           }).filter(s => s && valid(s.fact));
+      }
+      // Недопонимания (me.mis): пункты как написала модель, короткими ключами;
+      // разбор и проверка — misunderstandings.js (разобратьСписок), при показе.
+      if (Array.isArray(parsed.memory.misunderstandings)) {
+          memoryParsed.misunderstandings = parsed.memory.misunderstandings.filter(x => x && typeof x === 'object' && !Array.isArray(x));
       }
   }
 
