@@ -8,13 +8,13 @@
 // Строку, на которую сослалась модель, HUD сверяет с настоящим запросом: нет её
 // там — игрок её не увидит.
 
-import { строкиHUD, поЧеловечески } from './assistant-actions.js?v=23.90.80';
-import { найтиЦитату, найтиВЗапросе, источник, наборы, вырезка } from './request-memory.js?v=23.90.80';
-import { оценкаТокенов } from './token-budget.js?v=23.90.80';
-import { подписьКлюча } from './block-edit.js?v=23.90.80';
-import { МЕТКИ } from './codes.js?v=23.90.80';
-import { КАТАЛОГ } from './deep-fields.js?v=23.90.80';
-import { т } from './i18n.js?v=23.90.80';
+import { строкиHUD, поЧеловечески } from './assistant-actions.js?v=23.90.81';
+import { найтиЦитату, найтиВЗапросе, источник, наборы, вырезка } from './request-memory.js?v=23.90.81';
+import { оценкаТокенов } from './token-budget.js?v=23.90.81';
+import { подписьКлюча } from './block-edit.js?v=23.90.81';
+import { МЕТКИ } from './codes.js?v=23.90.81';
+import { КАТАЛОГ } from './deep-fields.js?v=23.90.81';
+import { т } from './i18n.js?v=23.90.81';
 
 // Что добавил HUD: как это назвать модели и игроку.
 const ЧАСТИ = {

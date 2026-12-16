@@ -7,16 +7,16 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.80';
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.80';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.80';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.80';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.80';
-import { settings } from '../settings.js?v=23.90.80';
-import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.90.80';
-import { законностьДляДрева } from './medieval-life.js?v=23.90.80';
-import { нормаИмени } from '../archive-names.js?v=23.90.80';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.90.80';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.81';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.81';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.81';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.81';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.81';
+import { settings } from '../settings.js?v=23.90.81';
+import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.90.81';
+import { законностьДляДрева } from './medieval-life.js?v=23.90.81';
+import { нормаИмени } from '../archive-names.js?v=23.90.81';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.90.81';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';

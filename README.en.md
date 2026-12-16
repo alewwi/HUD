@@ -688,7 +688,11 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.80**
+The latest version is **23.90.81**
+
+- Numbered options “1) …; 2) …” in the card show as separate numbered tiles.
+- Nursery name tabs stay pinned while you scroll.
+- Fixes for quoted plot-twist options and a ponytail drawn on shapeshifters in the body map.
 
 - The Assistant shows opened turn numbers in order: #0, #1, #2…
 

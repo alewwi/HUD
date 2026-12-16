@@ -20,12 +20,12 @@
 // около половины, после 72 часов почти не работает; улипристал (ЭллаОне) и
 // малые дозы мифепристона (Гинепристон, Жененале) держатся до 120 часов.
 
-import { getChatMessages } from '../history-analyzer.js?v=23.90.80';
-import { разборХода } from './carryover.js?v=23.90.80';
-import { моментСцены } from './thread-due.js?v=23.90.80';
-import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.90.80';
-import { namesLikelySame } from '../names.js?v=23.90.80';
-import { датаИзТекста } from './conception.js?v=23.90.80';
+import { getChatMessages } from '../history-analyzer.js?v=23.90.81';
+import { разборХода } from './carryover.js?v=23.90.81';
+import { моментСцены } from './thread-due.js?v=23.90.81';
+import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.90.81';
+import { namesLikelySame } from '../names.js?v=23.90.81';
+import { датаИзТекста } from './conception.js?v=23.90.81';
 
 const ЧАС = 3600e3;
 // Дальше 120 часов таблетка уже ни при чём.
