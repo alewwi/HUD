@@ -32,15 +32,15 @@
 // Здесь — логика. Кнопки и окно подтверждения — index.js, разметка кнопки —
 // render/erase-button.js.
 
-import { ручнойПол, записатьПол, очиститьКарточку, очиститьПамять, вернутьПамять, омегаНосит } from './manual-gender.js?v=23.90.82-omega.1';
-import { hudБлоки, заглушкиHUD, развернутьЗаглушки, заглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.82-omega.1';
-import { HUDвКодах } from './hud-snapshot.js?v=23.90.82-omega.1';
-import { namesLikelySame } from './names.js?v=23.90.82-omega.1';
-import { ячейки, подготовитьВыгруженные, подгрузитьЧат, развернутьHUD, ключБлока } from './offload.js?v=23.90.82-omega.1';
-import { ключСекрета, правки, снятьПравку } from './snapshot-edits.js?v=23.90.82-omega.1';
-import { ключСообщения } from './chronicle.js?v=23.90.82-omega.1';
-import { стеретьВЛетописи, выжимкиЛетописи, пополнитьЛетопись, сохранитьЛетописьСейчас } from './chronicle-store.js?v=23.90.82-omega.1';
-import { стеретьБеременность, снимокБеременности, вернутьБеременность } from './render/conception.js?v=23.90.82-omega.1';
+import { ручнойПол, записатьПол, очиститьКарточку, очиститьПамять, вернутьПамять, омегаНосит } from './manual-gender.js?v=23.90.83-omega.1';
+import { hudБлоки, заглушкиHUD, развернутьЗаглушки, заглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.83-omega.1';
+import { HUDвКодах } from './hud-snapshot.js?v=23.90.83-omega.1';
+import { namesLikelySame } from './names.js?v=23.90.83-omega.1';
+import { ячейки, подготовитьВыгруженные, подгрузитьЧат, развернутьHUD, ключБлока } from './offload.js?v=23.90.83-omega.1';
+import { ключСекрета, правки, снятьПравку } from './snapshot-edits.js?v=23.90.83-omega.1';
+import { ключСообщения } from './chronicle.js?v=23.90.83-omega.1';
+import { стеретьВЛетописи, выжимкиЛетописи, пополнитьЛетопись, сохранитьЛетописьСейчас } from './chronicle-store.js?v=23.90.83-omega.1';
+import { стеретьБеременность, снимокБеременности, вернутьБеременность } from './render/conception.js?v=23.90.83-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
@@ -405,7 +405,9 @@ export async function планСтирания(чат, цель, заменаМ�
       if (я.активная && итог.убранное.length && запомнитьУбранное) запомнитьУбранное(номер, итог.убранное);
     }
     for (const [i, в] of версии(m).entries()) {
-      const { стало } = очистить(в.hud);
+      // Версия, унесённая «Разгрузить чат», — метка, как в ячейках: её блок
+      // чистится в файле, а метка меняется на метку очищенного.
+      const стало = заменаМеток(очистить(в.hud).стало);
       if (стало !== в.hud) {
         ячейкаИзменена?.(m, номер, 'version:' + (в.when || i), в.hud, стало);
         план.push({ номер, поставить: () => { в.hud = стало; } });
@@ -672,7 +674,7 @@ async function откатить(c, запись) {
       const стало = вернутьМетку(вернуть(было));
       if (стало !== было) я.поставить(стало);
     }
-    for (const в of версии(m)) в.hud = вернуть(в.hud);
+    for (const в of версии(m)) в.hud = вернутьМетку(вернуть(в.hud));
   }
   вставитьУбранное(c.chat, запись);
   if (запись.снимок) вернутьБеременность(запись.снимок);
