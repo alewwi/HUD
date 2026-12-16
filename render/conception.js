@@ -17,17 +17,17 @@
 // переформулировка давала бы новый бросок — лишний шанс. Поэтому ключ —
 // время близости и партнёр, а первый бросок по этому ключу запоминается.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.78-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.78-species.1';
-import { settings } from '../settings.js?v=23.90.78-species.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.78-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.78-species.1';
-import { ручнойПол } from '../manual-gender.js?v=23.90.78-species.1';
-import { безМатки } from '../cast.js?v=23.90.78-species.1';
-import { видВСнимке, событияПоля } from '../species.js?v=23.90.78-species.1';
-import { наСдвиг } from '../chat-shift.js?v=23.90.78-species.1';
-import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.90.78-species.1';
-import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.90.78-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.79-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.79-species.1';
+import { settings } from '../settings.js?v=23.90.79-species.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.79-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.79-species.1';
+import { ручнойПол } from '../manual-gender.js?v=23.90.79-species.1';
+import { безМатки } from '../cast.js?v=23.90.79-species.1';
+import { видВСнимке, событияПоля } from '../species.js?v=23.90.79-species.1';
+import { наСдвиг } from '../chat-shift.js?v=23.90.79-species.1';
+import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.90.79-species.1';
+import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.90.79-species.1';
 
 const КЛЮЧ = 'tavernosHudConception';
 const РАЗДЕЛЫ_ПЛЮС = ['отцы', 'толчки', 'знают', 'имена'];
@@ -2035,12 +2035,17 @@ export function зарегистрироватьРоды(кто, { когда = 
   кто = своёИмя(х, кто);
   const я = якорьХода(ход);
   // После ручной поправки прежний HUD по-прежнему содержит исходную дату.
-  const таЖеДата = р => р && (р.когда === когда || (Number.isFinite(дата) && р.дата === дата));
+  const текстРодов = т => String(т || '').slice(0, 80).trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
+  const мойТекст = текстРодов(когда);
+  const тотЖеТекст = р => !!р && текстРодов(р.когда) === мойТекст;
+  const таЖеДата = р => р && (тотЖеТекст(р) || (Number.isFinite(дата) && р.дата === дата));
   const уже = х.роды.find(р => {
     if (р.кто !== кто || р.закрыто) return false;
     const исходные = р.исходныеРоды;
     if (исходные && Number.isFinite(дата) && Number.isFinite(исходные.дата)) {
-      return дата === р.дата || дата === исходные.дата;
+      // Модель повторила тот же brn позже или в свайпе: та же отметка —
+      // те же роды, даже если дату сцены она прочла уже по-другому.
+      return дата === р.дата || дата === исходные.дата || (!!мойТекст && (тотЖеТекст(р) || тотЖеТекст(исходные)));
     }
     return таЖеДата(р) || таЖеДата(исходные);
   });

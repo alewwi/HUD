@@ -8,14 +8,14 @@
 // Связь с index.js — объект `с` (связьАссистента): сам модуль к чату и HUD
 // напрямую не ходит.
 
-import { взять, положить, удалитьПоПути, блокЛиста, подписьКлюча, пусто } from './block-edit.js?v=23.90.78-species.1';
-import { строкиHUD, проверитьПравку, найтиПуть, словами, норма } from './assistant-actions.js?v=23.90.78-species.1';
-import { схемаHUD, блокПропусков } from './assistant-fill.js?v=23.90.78-species.1';
-import { найтиВЧате, главное } from './assistant-trace.js?v=23.90.78-species.1';
-import { разница, вернутьШаги, отпечаток, найтиСообщение, память, записатьВЖурнал, одно, плоскиеПометки, расставитьПометки } from './assistant-log.js?v=23.90.78-species.1';
-import { hudБлоки, заменитьHudБлоки } from './hud-block.js?v=23.90.78-species.1';
-import { namesLikelySame } from './names.js?v=23.90.78-species.1';
-import { английский, т, тМодели } from './i18n.js?v=23.90.78-species.1';
+import { взять, положить, удалитьПоПути, блокЛиста, подписьКлюча, пусто } from './block-edit.js?v=23.90.79-species.1';
+import { строкиHUD, проверитьПравку, найтиПуть, словами, норма } from './assistant-actions.js?v=23.90.79-species.1';
+import { схемаHUD, блокПропусков } from './assistant-fill.js?v=23.90.79-species.1';
+import { найтиВЧате, главное } from './assistant-trace.js?v=23.90.79-species.1';
+import { разница, вернутьШаги, отпечаток, найтиСообщение, память, записатьВЖурнал, одно, плоскиеПометки, расставитьПометки } from './assistant-log.js?v=23.90.79-species.1';
+import { hudБлоки, заменитьHudБлоки } from './hud-block.js?v=23.90.79-species.1';
+import { namesLikelySame } from './names.js?v=23.90.79-species.1';
+import { английский, т, тМодели } from './i18n.js?v=23.90.79-species.1';
 
 const копия = (v) => JSON.parse(JSON.stringify(v));
 // Разделы, где HUD подставляет записи из прошлых ходов целыми пунктами.
@@ -204,9 +204,23 @@ export function открытьТолько(ходы) {
     const рассказ = х.проза || (i === 0 && м ? проза(с.текст(м)) : '');
     const h = с.hudНомера(х.j, { скрытые: true });
     const строки = х.записи.map(з => `HUD ${h ? строкиHUD(h, { подпись: подписьДляМодели, только: (п) => п.every((к, i) => i >= з.путь.length || з.путь[i] === к) }).join(' / ') : з.текст}`);
-    return `<turn index="${х.j}" by="${м && м.is_user ? 'player' : 'story'}">\n${[...строки, ...(рассказ ? ['Text: ' + рассказ] : [])].join('\n')}\n</turn>`;
+    // Вырезка, а не весь ход: модель должна это знать, иначе примет обрывок за целый текст.
+    return `<turn index="${х.j}" by="${м && м.is_user ? 'player' : 'story'}" part="excerpt">\n${[...строки, ...(рассказ ? ['Text: ' + рассказ] : [])].join('\n')}\n</turn>`;
   });
   return части.join('\n');
+}
+/**
+ * Какие ходы открыть целиком. Номера от модели — как есть. Иначе все найденные
+ * ходы и реплика игрока перед каждым (не больше предела, свежие важнее).
+ */
+export function какиеЦеликом(ходы, номера, ч, предел = 10) {
+  if (номера && номера.length) return номера;
+  const все = new Set();
+  for (const х of ходы) {
+    if (х.j > 0 && ч[х.j - 1]?.is_user) все.add(х.j - 1);
+    все.add(х.j);
+  }
+  return [...все].sort((а, б) => а - б).slice(-предел);
 }
 /** Ходы целиком: текст и весь HUD. */
 export function открытьЦеликом(номера) {

@@ -8,10 +8,10 @@
 // Модуль не знает про граф отношений: получает готовые узлы и рёбра и отдаёт
 // SVG. Так нет круговой зависимости с relations-graph.js.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.78-species.1';
-import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.90.78-species.1';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.78-species.1';
-import { найтиПоИмени } from '../names.js?v=23.90.78-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.79-species.1';
+import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.90.79-species.1';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.79-species.1';
+import { найтиПоИмени } from '../names.js?v=23.90.79-species.1';
 
 // Кем «кому» приходится тому, у кого записано отношение. Ищем только в
 // первых словах: дальше идёт чувство, где «любит как сына» или «брат по
@@ -230,6 +230,21 @@ function узелПоИмени(люди, имя, кромеId) {
   return i >= 0 ? список[i].id : null;
 }
 
+// «Машенька» и «Маша», «Олечка» и «Оля», «Катюша» и «Катя»: ласковая форма
+// от той же основы. Фамилии, если есть у обоих, должны совпасть.
+const основаЛасковой = (слово) => (слово.match(/^(.{2,}?)(?:еньк|оньк|ечк|очк|ушк|юшк|ульк|уськ|юськ|уш|юш|уль|ул|ус|юс)[аяеиоуы]?$/) || [])[1] || '';
+export function ласковоеИмя(а, б) {
+  const части = (x) => String(x || '').trim().toLowerCase().replace(/ё/g, 'е').split(/\s+/);
+  const [пА, ...рА] = части(а), [пБ, ...рБ] = части(б);
+  if (!пА || !пБ || пА === пБ) return false;
+  if (рА.length && рБ.length && рА.join(' ') !== рБ.join(' ')) return false;
+  const от = (x, y) => {
+    const о = основаЛасковой(x);
+    return !!о && !основаЛасковой(y) && y.startsWith(о) && /^[ьй]?[аяеиоу]?$/.test(y.slice(о.length));
+  };
+  return от(пА, пБ) || от(пБ, пА);
+}
+
 // Приставка карточки («НАЗВАНИЕ  Имя Фамилия») — не имя: подпись выходила «отец · THE».
 const имяКарточки = (имя) => имяБезПриставки(String(имя || '')) || String(имя || '');
 const первоеСлово = (имя) => имяКарточки(имя).split(/\s+/)[0];
@@ -262,27 +277,42 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
   const ключ = (a, b) => JSON.stringify([a, b].sort());
   const решения = new Map(), оставлены = new Set(), имена = new Map();
   const норм = s => String(s).trim().toLowerCase().replace(/ё/g, 'е');
-  const исходные = new Map(люди);
-  const найти = имя => {
+  // Сохранённое имя → человек графа. Узел создаём только для ручной связи:
+  // имя, которого больше нигде нет («Мальчик (сын Иры)» после имени Лев,
+  // прежняя персона), призрака не рисует, а «Маша» при «Маша Орлова» —
+  // тот же человек, а не второй узел.
+  const ручные = new Set(), псевдонимы = {};
+  const найти = (имя, создать) => {
     if (имена.has(имя)) return имена.get(имя);
-    const точно = [...исходные.values()].find(ч => норм(ч.name) === норм(имя));
+    const все = [...люди.values()].filter(ч => !ч.virtual);
+    const точно = все.find(ч => норм(ч.name) === норм(имя));
     // Разные полные имена с одинаковым первым именем не склеиваем.
-    const короткие = /\s/.test(имя) ? new Map([...исходные].filter(([, ч]) => !/\s/.test(ч.name))) : исходные;
+    const короткие = new Map(все.filter(ч => !/\s/.test(имя) || !/\s/.test(ч.name)).map(ч => [ч.id, ч]));
     let id = точно?.id || узелПоИмени(короткие, имя);
-    if (id && оставлены.has(id)) id = null;
     if (!id) {
-      id = 'manual-' + люди.size;
-      люди.set(id, { id, name: имя });
+      const ласковые = все.filter(ч => ласковоеИмя(имя, ч.name));
+      if (ласковые.length === 1) id = ласковые[0].id;
     }
+    if (!id && создать) {
+      id = 'manual-' + люди.size;
+      люди.set(id, { id, name: String(имя).trim() });
+      ручные.add(id);
+    }
+    if (!id) return null;
+    if (норм(люди.get(id).name) !== норм(имя)) псевдонимы[имя] = люди.get(id).name;
     имена.set(имя, id);
-    оставлены.add(id);
     return id;
   };
-  for (const имя of опции.правки?.люди || []) найти(имя);
-  for (const { кто, кому, роль } of опции.правки?.связи || []) {
-    const from = найти(кому), to = найти(кто);
-    if (from !== to) решения.set(ключ(from, to), { from, to, label: роль, вручную: true });
+  for (const с of опции.правки?.связи || []) {
+    if (!с || !с.кто || !с.кому) continue;
+    const from = найти(с.кому, !!с.роль), to = найти(с.кто, !!с.роль);
+    if (!from || !to || from === to) continue;
+    оставлены.add(from).add(to);
+    решения.set(ключ(from, to), { from, to, label: с.роль, вручную: true });
   }
+  // Храним только добавленных вручную: кто есть в графе, тот и так в нём.
+  const своиЛюди = [...new Set((опции.правки?.люди || []).map(имя => найти(имя, false))
+    .filter(id => id && ручные.has(id)))].map(id => люди.get(id).name);
   const имяУзла = id => люди.get(id).name;
   const связь = (a, b, роль) => ({ кто: имяУзла(a), кому: имяУзла(b), роль });
   const показаны = new Map();
@@ -291,8 +321,10 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
       показаны.set(ключ(a, b), связь(a, b, роль));
   };
   if (ред) Object.assign(ред, {
-    узлы: [...люди].map(([id, ч]) => [id, ч.name]), связи: [], люди: [...оставлены].map(имяУзла),
-    правки: [...решения.values()].map(e => связь(e.to, e.from, e.label)),
+    узлы: [...люди].map(([id, ч]) => [id, ч.name]), связи: [], люди: своиЛюди, псевдонимы,
+    // Решения игрока — как записаны: запрет не переезжает на другого человека.
+    правки: (опции.правки?.связи || []).filter(с => с && с.кто && с.кому)
+      .map(({ кто, кому, роль }) => ({ кто, кому, роль: роль || '' })),
   });
   const можно = (a, b) => !решения.size || !решения.has(ключ(a, b));
   const родители = new Map();     // ребёнок → Set(родителей)
@@ -580,7 +612,6 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
     for (const [a, набор] of братья) for (const b of набор) показать(a, b, 'брат или сестра');
     for (const [a, набор] of супруги) for (const b of набор.keys()) показать(a, b, словоПоРоли('spouse', пол.get(a)) || 'супруг');
     ред.связи = [...показаны.values()];
-    ред.люди = [...люди.keys()].filter(id => !люди.get(id).virtual && (связан(id) || оставлены.has(id))).map(имяУзла);
   }
   const порядок = [...люди.keys()].filter(id => связан(id) || оставлены.has(id)).sort((a, b) => {
     const ва = люди.get(a), вб = люди.get(b);

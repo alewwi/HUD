@@ -698,7 +698,7 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.66-species.2**
+Test branch `species` — **23.90.79-species.1**
 
 - 🧬 Turn off species profiles for the current chat under Body and health. Other chats keep their settings, and the profiles remain available.
 - 🖼️ Click the pencil in the HUD header and select a portrait, including an empty one. Choose a file, paste an image or use a direct link, then move and zoom the image before saving. Portraits apply across chats. The Assistant can now find this setting.

@@ -60,7 +60,7 @@ index e9916c9..1c5336a 100644
    "css": "style.css",
    "author": "Delidgi1; модификация Ness",
 -  "version": "2.60.0-ness.42",
-+  "version": "2.60.0-ness.42+hud.english.1",
++  "version": "2.60.0-ness.42+hud.english.2",
    "homePage": "",
    "source": "",
    "auto_update": false
@@ -86,7 +86,7 @@ index bcc1d94..b8294de 100644
          const tags = String(raw || '')
              .replace(/<!--[\s\S]*?-->/g, '')
              .replace(/^[^:]*tags?:\s*/i, '')
-@@ -3472,6 +3472,23 @@ export async function previewPhoneWardrobe(post){
+@@ -3472,6 +3472,32 @@ export async function previewPhoneWardrobe(post){
   return bridge.previewWardrobe(phoneWardrobeRequest(post));
  }
 
@@ -97,6 +97,15 @@ index bcc1d94..b8294de 100644
 +    const value = String(text ?? '').trim();
 +    if (!/[a-z]/i.test(value) || /\p{Script=Cyrillic}/u.test(value) || /^(?:error\b|\[?object Object|undefined|null$|I (?:cannot|can't|am unable)|\{|"error")/i.test(value))
 +        throw new Error('Не удалось подготовить английский промпт. Проверьте текстовую модель и настройки блока. Запрос картинки не отправлен.');
++    return value;
++}
++// The final text may keep the user's own style or library words; only new text must be English.
++function checkedReviewedPhotoText(text, original) {
++    const value = String(text ?? '').trim();
++    const words = source => String(source ?? '').match(/\p{Script=Cyrillic}+/gu) || [];
++    const own = new Set(words(original));
++    if (!/[a-z]/i.test(value) || words(value).some(word => !own.has(word)))
++        throw new Error('Проверенный промпт должен быть на английском, кроме вашего стиля и библиотеки. Запрос картинки не отправлен.');
 +    return value;
 +}
 +
@@ -110,7 +119,7 @@ index bcc1d94..b8294de 100644
  export function generatePostImage(post, onStatus = null, cancelKey = null, options = {}) {
      const owner=getMeta(), activityVersion=getSettings().phoneActivityVersion;
      const app=options.phoneApp || post.phoneApp || (post.kind==='avatar'?null:post.stream?'twitch':phonePlatformApp(post.kind || 'ig'));
-@@ -3520,6 +3537,13 @@ async function _generatePostImage(post, onStatus = null, signal = null, cancelKe
+@@ -3520,6 +3546,13 @@ async function _generatePostImage(post, onStatus = null, signal = null, cancelKe
      const sourceSettings=structuredClone(nvSettings||imgBucket()||{}),phoneProfile=_imgProfile(st.imageGenProfileId);
      if(phoneProfile)for(const [key,value]of Object.entries(phoneProfile))if(key!=='id'&&key!=='name'&&key in sourceSettings)sourceSettings[key]=value;
      const useModel=effectiveModel(sourceSettings);if(useModel)sourceSettings.model=useModel;
@@ -119,12 +128,12 @@ index bcc1d94..b8294de 100644
 +    const review = hud ? async (text, abort) => {
 +        const result = options.reviewImagePrompt ? await options.reviewImagePrompt(text, abort) : text;
 +        if (getMeta() !== owner || signal?.aborted) throw new ImageGenCancelled();
-+        return checkedPhotoText(result);
++        return checkedReviewedPhotoText(result, text);
 +    } : options.reviewImagePrompt;
      const shopBooru=isShop&&(st.imgTagMode||sourceSettings.apiType==='novelai'||/novelai|nai-diffusion/i.test(useModel));
      const personaAvatarId=String(post.personaAvatarId||user_avatar||'');
      const personaTags=isShop&&post.tryOn?personaImageTags(sourceSettings,personaAvatarId,post.author||getUserName()):'';
-@@ -3573,6 +3597,10 @@ async function _generatePostImage(post, onStatus = null, signal = null, cancelKe
+@@ -3573,6 +3606,10 @@ async function _generatePostImage(post, onStatus = null, signal = null, cancelKe
          : { hints: '', presetTags: [], lorebookDescriptions: [], references: null };
      if(contactSubjects.length){
          imageContext.references=contactReferenceMatches(imageContext.references,contactSubjects);
@@ -135,7 +144,7 @@ index bcc1d94..b8294de 100644
          const hints=contactReferenceHints(contactSubjects);if(hints)imageContext.hints=[imageContext.hints,hints].filter(Boolean).join('\n');
          imageContext.lorebookDescriptions.push(...contactSubjects.map(item=>contactBooru&&item.tags?item.tags:item.appearance||item.tags).filter(Boolean));
      }
-@@ -3580,7 +3608,7 @@ async function _generatePostImage(post, onStatus = null, signal = null, cancelKe
+@@ -3580,7 +3617,7 @@ async function _generatePostImage(post, onStatus = null, signal = null, cancelKe
      let prompt;
      let externalInstruction = null;
      if (getMeta() !== owner || signal?.aborted) throw new ImageGenCancelled();
@@ -144,7 +153,7 @@ index bcc1d94..b8294de 100644
      if (cached) {
          prompt = cached.prompt;
          externalInstruction = cached.instruction ? { ...cached.instruction } : null;
-@@ -3588,34 +3616,43 @@ async function _generatePostImage(post, onStatus = null, signal = null, cancelKe
+@@ -3588,34 +3625,43 @@ async function _generatePostImage(post, onStatus = null, signal = null, cancelKe
      } else {
      if (blockKey) {
          const framing = post.framing || (post.kind === 'of' ? st.imgPromptOf : st.imgPromptIg) || '';
@@ -188,14 +197,14 @@ index bcc1d94..b8294de 100644
 -    if (details.length&&!shopBooru) prompt += '\n\n' + details.join('\n');
 +    if (hud) {
 +        // Localized hints have already been provided to the text model.
++        // Only the HUD prompt is checked; the block style belongs to the user.
 +        prompt = checkedPhotoText(prompt);
-+        if (typeof externalInstruction?.style === 'string' && /\p{Script=Cyrillic}/u.test(externalInstruction.style)) checkedPhotoText(externalInstruction.style);
 +    }
 +    if (details.length&&!shopBooru&&!hud) prompt += '\n\n' + details.join('\n');
      if(shopBooru){
          if(externalInstruction){const tags=await sceneToBooruTags({...post,imgDesc:post.imgDesc+'\nImage instructions: '+prompt},{anonymous,imageContext:imageContext.hints});prompt=tags;}
          prompt=shopBooruPrompt(prompt,post,personaTags);logOk('Danbooru товара',prompt);
-@@ -3628,7 +3665,7 @@ async function _generatePostImage(post, onStatus = null, signal = null, cancelKe
+@@ -3628,7 +3674,7 @@ async function _generatePostImage(post, onStatus = null, signal = null, cancelKe
 
      // Встроенный драйвер (форки без экспортов)
      if (mod.builtin) {
@@ -204,7 +213,7 @@ index bcc1d94..b8294de 100644
      }
 
      // Settings belong to this request; never overwrite the image extension's state.
-@@ -3676,7 +3713,7 @@ async function _generatePostImage(post, onStatus = null, signal = null, cancelKe
+@@ -3676,7 +3722,7 @@ async function _generatePostImage(post, onStatus = null, signal = null, cancelKe
 
      try {
          // style = null → расширение подставит СВОЙ активный стиль (resolveEffectiveStyle)
@@ -213,7 +222,7 @@ index bcc1d94..b8294de 100644
          if(getMeta()!==owner)throw new ImageGenCancelled();
          if (signal?.aborted) throw new ImageGenCancelled();
          if (!dataUrl || typeof dataUrl !== 'string') throw new Error('Пустой результат генерации');
-@@ -3797,7 +3834,7 @@ async function _fetchB64(url) {
+@@ -3797,7 +3843,7 @@ async function _fetchB64(url) {
      } catch (e) { return null; }
  }
 
@@ -222,7 +231,7 @@ index bcc1d94..b8294de 100644
      const owner=getMeta(),check=()=>{if(getMeta()!==owner||signal?.aborted)throw new ImageGenCancelled();};
      const cfgBase = imgBucket() || {};
      const st = getSettings();
-@@ -3826,7 +3863,7 @@ async function _generateViaBuiltin(post, { prompt, wantChar, isUserPost, onStatu
+@@ -3826,7 +3872,7 @@ async function _generateViaBuiltin(post, { prompt, wantChar, isUserPost, onStatu
      // наш гейт wantChar/isUserPost уже отфильтровал, кому реф положен)
      const refs = [];
      for(const reference of contactReferences){const image=await _fetchB64(reference.src);check();if(image)refs.push(image);}
@@ -231,7 +240,7 @@ index bcc1d94..b8294de 100644
      try {
          const ctx = SillyTavern.getContext();
          if (wantChar) {
-@@ -3844,9 +3881,10 @@ async function _generateViaBuiltin(post, { prompt, wantChar, isUserPost, onStatu
+@@ -3844,9 +3890,10 @@ async function _generateViaBuiltin(post, { prompt, wantChar, isUserPost, onStatu
      } catch (e) { /* без рефов */ }
      check();
      if (refs.length > 0) {

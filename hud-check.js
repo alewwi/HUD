@@ -9,11 +9,12 @@
 // честно бывает 'empty', комментариев может не быть вовсе. Ложная тревога
 // здесь стоит лишнего запроса к модели, поэтому лучше промолчать.
 
-import { settings } from './settings.js?v=23.90.78-species.1';
-import { extractHudBlock } from './hud-block.js?v=23.90.78-species.1';
-import { HUDвКодах, непусто } from './hud-snapshot.js?v=23.90.78-species.1';
-import { противоречияБыта } from './render/life.js?v=23.90.78-species.1';
-import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.90.78-species.1';
+import { settings } from './settings.js?v=23.90.79-species.1';
+import { extractHudBlock } from './hud-block.js?v=23.90.79-species.1';
+import { HUDвКодах, непусто } from './hud-snapshot.js?v=23.90.79-species.1';
+import { противоречияБыта } from './render/life.js?v=23.90.79-species.1';
+import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.90.79-species.1';
+import { естьСлова } from './utils.js?v=23.90.79-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const МЕТКА = /<\s*new this turn\b[^>]*>/i;
@@ -24,6 +25,15 @@ function заполнено(v) {
   if (объект(v)) return Object.values(v).some(заполнено);
   return непусто(v) && !МЕТКА.test(String(v));
 }
+
+// Ключевые мысли из одних эмодзи: поле не пустое, а мыслей в нём нет. Пустое
+// или выключенное K не в счёт — его модель просто не пишет, и это не ошибка.
+function безСлов(v) {
+  if (!заполнено(v)) return false;
+  const пункты = (Array.isArray(v) ? v.map(String) : String(v).split(/[;\n]/)).map(s => s.trim()).filter(Boolean);
+  return пункты.length > 0 && !пункты.some(естьСлова);
+}
+const БЕЗ_СЛОВ_ДЛЯ_МОДЕЛИ = 'K (key thoughts: each item is an emoji followed by words, not an emoji alone)';
 
 /**
  * Чего не хватает в HUD сообщения. Пустой список — HUD полный.
@@ -53,6 +63,11 @@ export function чегоНеХватает(текстСообщения, { дл�
     // это короткая форма, Ex у неё не пропуск.
     const внеСцены = !заполнено(c.C) && !заполнено(c.K) && !заполнено(c.Ln);
     if (!заполнено(c.Ex) && !внеСцены) нет.push(м('ожидание и реальность', 'Ex (expectation vs reality)', имя));
+    if (безСлов(c.K)) нет.push(м('ключевые мысли — одни эмодзи', БЕЗ_СЛОВ_ДЛЯ_МОДЕЛИ, имя));
+  });
+  if (объект(к.us) && безСлов(к.us.K)) нет.push(м('ключевые мысли — одни эмодзи', БЕЗ_СЛОВ_ДЛЯ_МОДЕЛИ, дляМодели ? 'user' : 'игрок'));
+  (Array.isArray(к.bb) ? к.bb : []).filter(объект).forEach(б => {
+    if (безСлов(б.K)) нет.push(м('впечатления — одни эмодзи', БЕЗ_СЛОВ_ДЛЯ_МОДЕЛИ, непусто(б.N) ? String(б.N) : м('малыш', 'baby')));
   });
   // Дневник пишут присутствующие. Никого в cs нет — {{char}} вне сцены, и
   // писать от его имени промт запрещает: пустой дневник тогда честный.

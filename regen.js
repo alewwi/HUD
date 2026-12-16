@@ -5,25 +5,25 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.90.78-species.1';
-import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.90.78-species.1';
-import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.78-species.1';
-import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.78-species.1';
-import { заметкаЗакреплённого } from './pinned-fields.js?v=23.90.78-species.1';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.78-species.1';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.78-species.1';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.78-species.1';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.78-species.1';
-import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.78-species.1';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.78-species.1';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.78-species.1';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.78-species.1';
-import { сводкаВыключена } from './summary-fields.js?v=23.90.78-species.1';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.78-species.1';
-import { getSafeUserName } from './utils.js?v=23.90.78-species.1';
-import { строкиПропусков } from './hud-check.js?v=23.90.78-species.1';
-import { безУбранного } from './cleared-fields.js?v=23.90.78-species.1';
-import { запомнитьHUD } from './request-memory.js?v=23.90.78-species.1';
+import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.90.79-species.1';
+import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.90.79-species.1';
+import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.90.79-species.1';
+import { собратьСнимок, решитьNSFW, решитьБой, последниеТекстыЧата, строкаСнимка, HUDвКодах } from './hud-snapshot.js?v=23.90.79-species.1';
+import { заметкаЗакреплённого } from './pinned-fields.js?v=23.90.79-species.1';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.79-species.1';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.90.79-species.1';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.90.79-species.1';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.90.79-species.1';
+import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.79-species.1';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.90.79-species.1';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.90.79-species.1';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.90.79-species.1';
+import { сводкаВыключена } from './summary-fields.js?v=23.90.79-species.1';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.90.79-species.1';
+import { getSafeUserName } from './utils.js?v=23.90.79-species.1';
+import { строкиПропусков } from './hud-check.js?v=23.90.79-species.1';
+import { безУбранного } from './cleared-fields.js?v=23.90.79-species.1';
+import { запомнитьHUD } from './request-memory.js?v=23.90.79-species.1';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в
@@ -357,6 +357,26 @@ export function текстОшибки(err) {
   return причина && !своё.includes(причина) ? `${своё}: ${причина}` : своё;
 }
 
+// О пропавшем профиле предупреждаем один раз на профиль, а не на каждый запрос.
+const пропавшиеПрофили = new Set();
+/**
+ * Профиль HUD, если он есть в Connection Manager; удалённый — пусто (обычное
+ * подключение) и одно предупреждение. Список профилей ещё не загружен —
+ * профиль оставляем как есть: судить пока не по чему.
+ */
+export function живойПрофильHUD(stContext, профиль) {
+  const id = String(профиль || '');
+  if (!id) return '';
+  const cm = stContext?.extensionSettings?.connectionManager;
+  if (!cm || !Array.isArray(cm.profiles)) return id;
+  if (cm.profiles.some(p => p && String(p.id) === id)) { пропавшиеПрофили.delete(id); return id; }
+  if (!пропавшиеПрофили.has(id)) {
+    пропавшиеПрофили.add(id);
+    try { основа?.showHudToast?.('warning', 'HUD', 'Профиль HUD не найден в Connection Manager — запрос идёт через обычное подключение. Выберите профиль заново в настройках.'); } catch (_) { /* без уведомления */ }
+  }
+  return '';
+}
+
 /**
  * Запрос к модели мимо пресета Таверны: те же источник, модель, прокси и
  * профиль подключения, что у перегенерации HUD. Перегенерация, телефон и
@@ -452,6 +472,10 @@ export async function запросКМодели({ stContext, сообщения
       } catch (_) { return null; }
   }
 
+  // Профиль удалили в Connection Manager — идём обычным подключением, а не
+  // падаем на каждом запросе. Настройка остаётся: профиль вернётся, если
+  // Connection Manager просто загрузился позже.
+  профиль = живойПрофильHUD(stContext, профиль);
   const selectedProfile = getHudConnectionProfile(профиль);
   const тотЖеИсточник = !reqBody.chat_completion_source || reqBody.chat_completion_source === currentSource;
   const requestModel = String(selectedProfile?.model || живаяМодель || (тотЖеИсточник ? reqBody?.model : '') || currentModel || '');

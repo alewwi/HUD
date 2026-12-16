@@ -11,20 +11,20 @@
 //
 // Грузится при первом касании поля или кнопки (index.js, загрузитьПереписку).
 
-import { settings } from './settings.js?v=23.90.78-species.1';
-import { полеВкл } from './deep-fields.js?v=23.90.78-species.1';
-import { создатьФотоВФорме, показатьДеталиКадра } from './phone-image-gen.js?v=23.90.78-species.1';
-import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.78-species.1';
-import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени } from './utils.js?v=23.90.78-species.1';
-import { G_ICONS } from './render/icons.js?v=23.90.78-species.1';
-import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.78-species.1';
-import { настоящееИмяКонтакта } from './names.js?v=23.90.78-species.1';
-import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.90.78-species.1';
-import { разобратьСообщение } from './render/msg-feed.js?v=23.90.78-species.1';
-import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.78-species.1';
-import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.78-species.1';
-import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.90.78-species.1';
-import { фотоПоИмени } from './avatars.js?v=23.90.78-species.1';
+import { settings } from './settings.js?v=23.90.79-species.1';
+import { полеВкл } from './deep-fields.js?v=23.90.79-species.1';
+import { создатьФотоВФорме, показатьДеталиКадра } from './phone-image-gen.js?v=23.90.79-species.1';
+import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.79-species.1';
+import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени } from './utils.js?v=23.90.79-species.1';
+import { G_ICONS } from './render/icons.js?v=23.90.79-species.1';
+import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.79-species.1';
+import { настоящееИмяКонтакта } from './names.js?v=23.90.79-species.1';
+import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.90.79-species.1';
+import { разобратьСообщение } from './render/msg-feed.js?v=23.90.79-species.1';
+import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.79-species.1';
+import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.79-species.1';
+import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.90.79-species.1';
+import { фотоПоИмени } from './avatars.js?v=23.90.79-species.1';
 import {
   этоИгрок, чатСИгроком, перехватИгрока, времяОтправки, строкаИгрока, найтиПереписку, дописатьВПереписку,
   удалитьСтрокуИгрока, промптОтвета, разобратьОтвет, применитьЗвонок, запомнитьПереписку,
@@ -32,10 +32,10 @@ import {
   имяФайлаСнимка, новыеСнимки, вписатьОписанияСнимков, именаИгрока,
   ответОтложен, отложитьОтвет, строкаОтложено, выключательОтложено,
   номерЗвонка, длительностьЗвонка, строкаЗвонка, промптЗвонка, разобратьЗвонок, разобратьЗвонокСТемой, запомнитьЗвонок, найтиЗвонок,
-} from './user-chat.js?v=23.90.78-species.1';
+} from './user-chat.js?v=23.90.79-species.1';
 
-import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.90.78-species.1';
-import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.90.78-species.1';
+import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.90.79-species.1';
+import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.90.79-species.1';
 
 // Всё нужное из index.js (геттеры — значения живые): showHudToast,
 // последнийHUD, hudНомера, разборНомера, записатьПереписку, идётОтвет,
@@ -963,10 +963,13 @@ function собеседникТела(место) {
 
 /* --- «+»: голосовое, фото, видео, звонок, опрос --------------------------------------- */
 
-function закрытьЛисты(корень = document) { корень.querySelectorAll('.hud-uc-sheet').forEach(л => л.remove()); }
+// Закрыть лист своими руками — значит отменить и генерацию фото в нём.
+// Перерисовка карточки лист убирает без этого: тогда генерация доходит до конца.
+function закрытьЛисты(корень = document) { корень.querySelectorAll('.hud-uc-sheet').forEach(л => { л.__отменитьФото?.(); л.remove(); }); }
 /** Лист уходит плавно (кнопка «Отмена», тап мимо, звонок поверх). */
 function убратьЛист(л, мс = 220) {
   if (!л || л.classList.contains('is-closing')) return;
+  л.__отменитьФото?.();
   л.classList.add('is-closing');
   setTimeout(() => л.remove(), мс);
 }
@@ -1042,6 +1045,11 @@ function формаВида(узел, вид) {
     л.dataset.mode = 'desc';
     const файл = л.querySelector('.hud-uc-file');
     файл.addEventListener('change', (e) => { л.__сжатие = выбранаКартинка(л, e.target.files && e.target.files[0]); });
+    const ждёт = готовыйСнимок;
+    if (ждёт && ждёт.мета === метаСейчас() && ждёт.автор === отКого(место)) {
+      готовыйСнимок = null;
+      л.__сжатие = подставитьСнимок(л, ждёт.снимок, ждёт.описание);
+    }
     л.querySelector('[data-phone-generate]').addEventListener('click', async () => {
       const автор = отКого(место);
       const описание = л.querySelector('[data-f="что"]').value.trim() || л.querySelector('[data-f="кто"]').value.trim();
@@ -1050,11 +1058,13 @@ function формаВида(узел, вид) {
       файл.disabled = отправить.disabled = true;
       try {
         await создатьФотоВФорме(л, { автор, описание, игрок: этоИгрок(автор, игрок()), сообщение: true }, async снимок => {
-          await л.__сжатие;
-          if (!await выбранаКартинка(л, снимок)) return;
-          режимФото(л.querySelector('[data-uc="photo-mode"][data-mode="file"]'));
-          const подпись = л.querySelector('[data-f="кто"]');
-          if (!подпись.value.trim()) подпись.value = описание;
+          // Лист пропал с перерисовкой карточки: оплаченный снимок ждёт следующий лист «Фото».
+          if (!л.isConnected) {
+            готовыйСнимок = { мета: метаСейчас(), автор, снимок, описание };
+            тост('info', 'Фото', 'Снимок готов. Откройте «+» → «Фото» — он подставится сам.');
+            return;
+          }
+          await подставитьСнимок(л, снимок, описание);
         });
       } finally { файл.disabled = отправить.disabled = false; }
     });
@@ -1075,10 +1085,12 @@ const blobВBase64 = (blob) => new Promise((готово, сбой) => {
  * 1280 px JPEG: модели этого хватает, а запрос и файл чата не раздуваются.
  * GIF до 3 МБ оставляем как есть — иначе мем теряет анимацию.
  */
-async function сжатьКартинку(файл) {
+// Сгенерированный снимок (анимация = false) всегда уходит в JPEG: анимации в
+// нём нет, а GIF от генератора весил бы до 3 МБ.
+async function сжатьКартинку(файл, { анимация = true } = {}) {
   if (!файл || !/^image\//.test(файл.type)) throw new Error('это не картинка');
   if (файл.size > 25 * 1024 * 1024) throw new Error('картинка больше 25 МБ');
-  if (файл.type === 'image/gif' && файл.size <= 3 * 1024 * 1024) {
+  if (анимация && файл.type === 'image/gif' && файл.size <= 3 * 1024 * 1024) {
     return { base64: await blobВBase64(файл), расширение: 'gif', тип: 'image/gif' };
   }
   const адрес = URL.createObjectURL(файл);
@@ -1096,10 +1108,21 @@ async function сжатьКартинку(файл) {
     return { base64: await blobВBase64(blob), расширение: 'jpg', тип: 'image/jpeg' };
   } finally { URL.revokeObjectURL(адрес); }
 }
-async function выбранаКартинка(л, файл) {
+// Сгенерированный снимок для черновика, чей лист перерисовка убрала до конца генерации.
+let готовыйСнимок = null;
+const метаСейчас = () => { const ctx = основа.getStContextSafe(); return (ctx?.chatMetadata ?? ctx?.chat_metadata) || null; };
+async function подставитьСнимок(л, снимок, описание) {
+  await л.__сжатие;
+  if (!await выбранаКартинка(л, снимок, { анимация: false })) return false;
+  режимФото(л.querySelector('[data-uc="photo-mode"][data-mode="file"]'));
+  const подпись = л.querySelector('[data-f="кто"]');
+  if (подпись && !подпись.value.trim()) подпись.value = описание;
+  return true;
+}
+async function выбранаКартинка(л, файл, настройки) {
   if (!л || !файл) return;
   try {
-    const к = await сжатьКартинку(файл);
+    const к = await сжатьКартинку(файл, настройки);
     л.__снимок = к;
     const просмотр = л.querySelector('.hud-uc-preview');
     if (просмотр) { просмотр.hidden = false; просмотр.querySelector('img').src = `data:${к.тип};base64,${к.base64}`; }
@@ -1130,14 +1153,16 @@ async function фотоИзПереписки(кнопка) {
   if (!мета || !плитка || !форма.isConnected || !/^[a-z0-9]+-[a-z0-9]+-\d+$/.test(ключ) || вРаботеФото.has(ключ)) return;
   const автор = форма.dataset.shotAuthor;
   const описание = плитка.dataset.mediaDesc;
+  // Перерисованная карточка (новое сообщение, свайп) снимок не теряет: он
+  // ложится в метаданные по ключу и в любую форму с тем же ключом. Важен только чат.
   const актуально = () => {
     const сейчас = основа.getStContextSafe();
-    return форма.isConnected && (сейчас?.chatMetadata ?? сейчас?.chat_metadata) === мета;
+    return (сейчас?.chatMetadata ?? сейчас?.chat_metadata) === мета;
   };
   вРаботеФото.add(ключ);
   try {
     await создатьФотоВФорме(форма, { автор, описание, игрок: этоИгрок(автор, игрок()), сообщение: true }, async файл => {
-      const сжатое = await сжатьКартинку(файл);
+      const сжатое = await сжатьКартинку(файл, { анимация: false });
       if (!актуально()) return;
       const имя = await загрузитьСнимок(сжатое);
       if (!актуально()) return;

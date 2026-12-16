@@ -398,6 +398,16 @@ console.log('\nЗапрос');
 {
   const п = R.buildAssistantPrompt({ question: 'Откуда рана?', hudLines: 'cs/Вера/H: порез', hudAt: 5, messages: [], history: [], about: { path: 'cs/Вера/H', label: 'Здоровье', text: 'порез' }, opened: '<turn index="1">x</turn>', refused: 'no', previous: 'раньше' });
   проверить('в запросе всё, что открыто', ['<hud_lines at_message="5">', '<opened_turns>', '<closed_turns>', '<about path="cs/Вера/H"', '<your_answer_so_far>', '<question>'].every(x => п.includes(x)));
+  проверить('целый ход — без пометки о вырезке', !п.includes('part="excerpt" holds only'));
+  const вырезка = R.buildAssistantPrompt({ question: 'в', hudLines: '', hudAt: null, messages: [], history: [], opened: '<turn index="3" by="story" part="excerpt">\nText: абзац\n</turn>' });
+  проверить('вырезка — модель знает, что это не весь ход', вырезка.includes('part="excerpt" holds only the lines that matched') && вырезка.includes('"msgs"'));
+  {
+    const ч = [{ is_user: true }, { is_user: false }, { is_user: true }, { is_user: false }, { is_user: false }, { is_user: true }, { is_user: false }];
+    const найдено = [{ j: 1 }, { j: 3 }, { j: 4 }, { j: 6 }];
+    проверить('целиком — все найденные и реплики игрока перед ними', C.какиеЦеликом(найдено, [], ч).join() === '0,1,2,3,4,5,6');
+    проверить('целиком — номера модели как есть', C.какиеЦеликом(найдено, [9, 2], ч).join() === '9,2');
+    проверить('целиком — не больше предела, свежие', C.какиеЦеликом(найдено, [], ч, 3).join() === '4,5,6');
+  }
   const без = R.buildAssistantPrompt({ question: 'в', hudLines: '', hudAt: null, messages: [], history: [] });
   проверить('не открыто — не попало', !/opened_turns|hud_lines|<about|closed_turns|so_far/.test(без));
   проверить('скрытые сообщения в реплики не идут', R.последниеСообщения([{ mes: 'а', is_user: true }, { mes: 'тайна', is_system: true }, { mes: 'б' }], 2, 10).map(m => m.text).join() === 'а,б');
@@ -767,6 +777,24 @@ console.log('\nСюжет и HUD');
       return Л.разобратьЛор(два).текст === два && (м(Л.разобратьЛор(два).текст).match(/hud-as-print"/g) || []).length === 2
         && Л.разобратьЛор('Вот.\n```xml\n' + тег + '\n' + тег + '\n```\nВсё.').текст === 'Вот.\n\nВсё.' && Л.разобратьЛор('А ' + тег + ' б').текст === 'А  б';
     })()));
+    проверить('сноска: #0 — тоже ссылка на сообщение', /data-mes="0"/.test(м('`#0`')) && !/data-mes/.test(м('`#01`')));
+    {
+      // Длинные пробелы печатаются кусками, и разбор идёт на каждый кусок: он должен быть линейным.
+      const t0 = Date.now();
+      Код.распечатка(['a' + ' '.repeat(60000) + 'b', ' '.repeat(60000)], 'text');
+      Код.распечатка(['\n'.repeat(30000) + ';' + ' \n'.repeat(30000) + 'x'], '');
+      const р = Код.рамка('```' + 'a'.repeat(60000) + '`');
+      проверить('код: длинные пробелы и длинная подпись рамки не тормозят', Date.now() - t0 < 1500 && р === null && Код.рамка('```js a.js').подпись === 'a.js' && Код.рамка('~~~ (x)') === null && Код.рамка('  ````').длина === 4, Date.now() - t0);
+    }
+    проверить('код: изменение лорбука между рамками и после рамки не съедает соседние рамки', (await (async () => {
+      const Л = await модуль('assistant-lore.js');
+      const тег = '<lorebook_change action="add" book="К" title="Т" keys="т">Текст</lorebook_change>';
+      const между = Л.разобратьЛор('Example:\n```json\n{"a":1}\n```\n' + тег + '\n```js\nx();\n```').текст;
+      const после = Л.разобратьЛор('Draft:\n```\nHello there\n```\n' + тег).текст;
+      return между === 'Example:\n```json\n{"a":1}\n```\n\n```js\nx();\n```' && после === 'Draft:\n```\nHello there\n```'
+        && Л.разобратьЛор('```xml\n' + тег + '\n```').текст === '' && Л.разобратьЛор('```xml' + тег + '```').текст === ''
+        && Л.разобратьЛор('Вот:\n```xml\n' + тег).текст === 'Вот:';
+    })()));
     проверить('сноска: просто слова в скобках и карты — не она', !/hud-as-src/.test(м('`карта памяти` `(и так)` `f(x, y)` `запрос`')));
     проверить('код: имя человека не переводится, встроенное имя поля не роняет', Код.названиеАдреса('cm/V. Grey, M.D.') === 'Переписка · V. Grey, M.D.' && Код.названиеАдреса('me/constructor') === '');
     проверить('код: тройные кавычки в строке, рамка с подписью и в списке', !м('```x=1;```').includes('`') && /JavaScript · a\.js/.test(м('```js a.js\nx();\n```')) && /data-code="a\(\);\n {2}b\(\);"/.test(м('1. раз\n   ```js\n   a();\n     b();\n   ```')));
@@ -1002,6 +1030,14 @@ console.log('\nЛорбуки');
   проверить('макрос без имени не записывается', /имя макроса/.test(беда), беда);
   проверить('то же самое — не правка', (await Л.карта(просьба('<lorebook_change action="edit" book="Город" uid="0" order="61"/>'), имена())).нельзя === 'то');
   проверить('настройки записи, которой нет', await Л.тонкостиЗаписи('Город', 99) === null && await Л.тонкостиЗаписи('Нет', 0) === null && (await Л.тонкостиЗаписи('Город', 0)).порядок === 61);
+  проверить('удалённая запись и непрочитанный лорбук — разные причины', (await Л.тонкостиИлиПочему('Город', 99)).нет === 'запись' && (await Л.тонкостиИлиПочему('Нет', 0)).нет === 'книга');
+  проверить('шанс без useProbability — 100%, как у Таверны', Т.тонкости({ probability: 30 }).шанс === 100 && Т.тонкости({ probability: 30, useProbability: true }).шанс === 30);
+  {
+    // Роль, глубину, макрос и логику запись получит и там, где место или ключи их не включают — карточка их показывает.
+    const р = Т.разницаСловами(Т.ОБЫЧНЫЕ, { ...Т.ОБЫЧНЫЕ, роль: 2, глубина: 7, макрос: 'порт', логика: 3 }).map(x => x[0]);
+    проверить('тонкие: скрытые изменения тоже на карточке', ['На какой глубине', 'От чьего имени', 'Имя макроса', 'Кроме обычного ключа, должно встретиться'].every(и => р.includes(и)), р);
+    проверить('тонкие: видимое не повторяется', Т.разницаСловами(Т.ОБЫЧНЫЕ, { ...Т.ОБЫЧНЫЕ, место: 4, роль: 2 }).length === 1);
+  }
   settings.assistantLoreFine = 'off';
   проверить('«не нужны» — модель о них не знает и не меняет', равно(просьба('<lorebook_change action="add" title="Т" order="5">\nт\n</lorebook_change>').тонко, {}) && !/second_keys/.test(Л.ПРАВИЛА_ЛОРА(true)) && !/order=/.test(Л.записьДляМодели(книги.Город.entries[0])));
   settings.assistantLoreFine = 'auto';
@@ -1203,6 +1239,21 @@ console.log('\nЦвета окна: как тема HUD');
   const блок = css.match(/\.is-plain \{[^}]*--as-own:[^}]*\}/)[0];
   const забытые = [...свои].filter(п => !блок.includes(п + ': var(--as-own)'));
   проверить('цвет темы у всех режимов, карточек и закладок', свои.size >= 10 && !забытые.length, забытые.join(' '));
+}
+
+// «❓» и переход к сообщению в index.js.
+{
+  const инд = fs.readFileSync(path.join(КОРЕНЬ, 'index.js'), 'utf8');
+  const вопрос = инд.slice(инд.indexOf('const спросить = (e) => {'), инд.indexOf("for (const тип of ['click', 'keydown']) document.addEventListener(тип, спросить, true);"));
+  проверить('«❓»: один слушатель на документе, без пометок на кнопке', !/bindHudAskButton|hudClickBound = 'true'/.test(инд) && вопрос.length > 50 && вопрос.includes(".closest('.hud-ask-btn')")
+    && вопрос.includes('.hud-theme-preview, .hud-custom-preview-body') && вопрос.includes(".closest('.mes, .hud-side-mes')") && /'Enter'/.test(вопрос));
+  const обнов = инд.slice(инд.indexOf('const hudRegen = (e) => {'), инд.indexOf('document.addEventListener(тип, hudRegen, true)'));
+  проверить('«Обновить HUD»: только кнопки у сообщения или боковой карточки', обнов.includes(":not(.hud-phone-regen)") && обнов.includes("!кнопка.closest('.mes, .hud-side-mes')"));
+  const к = инд.slice(инд.indexOf('перейти: async (j) => {'), инд.indexOf('const загрузитьАссистента'));
+  проверить('переход к сообщению ждёт /chat-jump и проверяет, что сообщение на странице', /await ctx\.executeSlashCommandsWithOptions\('\/chat-jump ' \+ j\)/.test(к) && /if \(!mes\) return false;/.test(к) && /return true;/.test(к));
+  const а = fs.readFileSync(path.join(КОРЕНЬ, 'render/assistant.js'), 'utf8');
+  const кс = а.slice(а.indexOf('async function кСообщению(j)'), а.indexOf('/** Настройку назвали в ответе словами'));
+  проверить('ассистент прячется только после удачного перехода, иначе — сообщение', кс.indexOf('await О.связь.перейти(j)') > 0 && кс.indexOf('спрятать()') > кс.indexOf('if (!вышло)') && кс.includes('Сообщение не найдено'));
 }
 
 console.log(`\nпроверок: ${всего}, провалов: ${провалы.length}`);

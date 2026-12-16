@@ -310,7 +310,9 @@ button.hud-music-play svg { width: 13px; height: 13px; }
 }
 .hud-music :is(.hud-music-bar, .hud-music-tt, .hud-music-btn, .hud-music-svc, .hud-music-act):focus-visible { outline: 2px solid var(--mu); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
-  .hud-music, .hud-music * { animation: none !important; transition: none !important; }
+  .hud-music, .hud-music * { transition: none !important; }
+  /* Полоса трека — не украшение, а сколько осталось играть: её ход не снимаем (и в режиме без эффектов тоже). */
+  .hud-music, .hud-music :not(.hud-music-prog > b) { animation: none !important; }
 }
 .hud-historical .hud-music.is-empty { display: none; }
 

@@ -24,12 +24,12 @@
 //
 // Ручные отметки — в метаданных чата: hud_flashback = { [номер]: 'past' | 'present' }.
 
-import { parseSceneDate } from './history-analyzer.js?v=23.90.78-species.1';
-import { разборХода } from './render/carryover.js?v=23.90.78-species.1';
-import { extractHudBlock } from './hud-block.js?v=23.90.78-species.1';
-import { развернутьHUD } from './offload.js?v=23.90.78-species.1';
-import { наСдвиг, наСдвигСвайпов } from './chat-shift.js?v=23.90.78-species.1';
-import { правкиПрефикса, текстЗаписи } from './player-edits.js?v=23.90.78-species.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.79-species.1';
+import { разборХода } from './render/carryover.js?v=23.90.79-species.1';
+import { extractHudBlock } from './hud-block.js?v=23.90.79-species.1';
+import { развернутьHUD } from './offload.js?v=23.90.79-species.1';
+import { наСдвиг, наСдвигСвайпов } from './chat-shift.js?v=23.90.79-species.1';
+import { правкиПрефикса, текстЗаписи } from './player-edits.js?v=23.90.79-species.1';
 
 const ПОЛЕ = 'hud_flashback';
 const ЧАС = 3600e3;
@@ -37,7 +37,22 @@ const СУТКИ = 24 * ЧАС;
 /** Насколько ход может отстать от «сейчас» и остаться настоящим: утро после ночи, вчерашний вечер. */
 export const ПОРОГ_ПРОШЛОГО = 2 * СУТКИ;
 
-const контекст = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
+// getContext Таверны каждый раз собирает большой объект, а прошлоеЛи зовут
+// в циклах по ходам (перенос, ступени доверия). Один контекст на кусок
+// синхронной работы: до ближайшей микрозадачи — чат за это время не сменится.
+let памятьКонтекста = null, памятьЖива = false, памятьИсточник = null;
+const контекст = () => {
+  const ист = (typeof window !== 'undefined' && window.SillyTavern) || null;
+  if (памятьЖива && памятьИсточник === ист) return памятьКонтекста;
+  let ctx = null;
+  try { ctx = ист?.getContext?.() || null; } catch (_) { ctx = null; }
+  памятьКонтекста = ctx; памятьИсточник = ист;
+  if (!памятьЖива && typeof queueMicrotask === 'function') {
+    памятьЖива = true;
+    queueMicrotask(() => { памятьЖива = false; памятьКонтекста = null; памятьИсточник = null; });
+  }
+  return ctx;
+};
 const метаЧата = (ctx = контекст()) => (ctx && (ctx.chatMetadata || ctx.chat_metadata)) || null;
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 // Удалили сообщения выше (chat-shift.js): старые отметки по номеру — за своим

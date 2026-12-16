@@ -7,16 +7,16 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.78-species.1';
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.78-species.1';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.78-species.1';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.78-species.1';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.78-species.1';
-import { settings } from '../settings.js?v=23.90.78-species.1';
-import { ответыПроДядей, правкиДерева } from './family-asks.js?v=23.90.78-species.1';
-import { законностьДляДрева } from './medieval-life.js?v=23.90.78-species.1';
-import { нормаИмени } from '../archive-names.js?v=23.90.78-species.1';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.90.78-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.79-species.1';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.90.79-species.1';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.79-species.1';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.90.79-species.1';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.90.79-species.1';
+import { settings } from '../settings.js?v=23.90.79-species.1';
+import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.90.79-species.1';
+import { законностьДляДрева } from './medieval-life.js?v=23.90.79-species.1';
+import { нормаИмени } from '../archive-names.js?v=23.90.79-species.1';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.90.79-species.1';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';
@@ -236,13 +236,17 @@ function collectRelationGraph(hudData) {
 export function создатьДерево(hudData) {
   if (settings.enableFamilyTree === false) return '';
   const имена = [getSafeUserName(), ...(hudData?.characters || []).map(c => c?.Имя || c?.N || c?.name)].filter(Boolean);
-  const данные = { узлы: имена.map((имя, i) => [i, имя]), связи: [], люди: [], правки: [] };
-  return `<button type="button" class="hud-be-btn hud-fe-create" data-edit-tree data-family-edit="${encodeURIComponent(JSON.stringify(данные))}">✎ Создать семейное дерево</button>`;
+  // Правки и люди редактор берёт из метаданных чата при открытии: прежние
+  // запреты и ручные связи не теряются. Здесь — только расстановка узлов.
+  const сохранено = правкиДерева();
+  const данные = { узлы: имена.map((имя, i) => [i, имя]), связи: [], люди: сохранено.люди, правки: сохранено.связи };
+  return `<button type="button" class="hud-be-btn hud-fe-create" data-edit-tree data-family-edit="${encodeURIComponent(JSON.stringify(данные))}">${надписьВхода()}</button>`;
 }
+const надписьВхода = () => деревоПравили() ? '✎ Семейное дерево' : '✎ Создать семейное дерево';
 
 export function hudHasRelations(hudData) {
   if (!hudData) return false;
-  if (settings.enableFamilyTree !== false && правкиДерева().люди.length) return true;
+  if (settings.enableFamilyTree !== false && естьРучныеСвязи()) return true;
   if (parseRelationList(hudRelField(hudData.user)).length) return true;
   return (hudData.characters || []).some(c => parseRelationList(hudRelField(c)).length);
 }
@@ -764,7 +768,7 @@ function словоСвязи(подпись, приставка = '') {
 export function buildRelGraphHTML(hudData, uid, дайХоды = null, опции = {}) {
   const { nodes, edges } = collectRelationGraph(hudData || {});
   const правки = settings.enableFamilyTree !== false ? правкиДерева() : null;
-  if (nodes.length < 2 && !edges.length && !правки?.люди.length) return '';
+  if (nodes.length < 2 && !edges.length && !(правки && естьРучныеСвязи())) return '';
   const { родня, вид: видСвязи } = видыСвязей(nodes, edges, дайХоды, hudData);
 
   // Круг: каждый на своём месте, сверху — игрок. Порядок подбирает
@@ -869,7 +873,7 @@ export function buildRelGraphHTML(hudData, uid, дайХоды = null, опци�
   // прежнего, — «Связи / Семья», в карточке — невысокое окошко, по нажатию —
   // большое окно с масштабом и перетаскиванием. Легенда и строки связей — у вида.
   const атрибут = редактор.узлы ? ' data-family-edit="' + encodeURIComponent(JSON.stringify(редактор)) + '"' : '';
-  const создать = атрибут && !семья ? '<button type="button" class="hud-be-btn hud-fe-create" data-edit-tree>✎ Создать семейное дерево</button>' : '';
+  const создать = атрибут && !семья ? '<button type="button" class="hud-be-btn hud-fe-create" data-edit-tree>' + надписьВхода() + '</button>' : '';
   if (опции.свой) {
     return `<div class="hud-row full-width"><div class="hud-rel-shell"><div class="hud-rel-graph is-own" data-rel-graph-id="${graphId}"${атрибут}>${создать}`
       + `<div class="hud-rel-toolbar"><div class="hud-rel-heading"><span class="hud-rel-heading-icon">🕸</span><div><strong>Граф отношений</strong><small>${nodes.length} персонажей · ${edges.length} связей</small></div></div>`

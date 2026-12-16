@@ -1,4 +1,4 @@
-import { forAssistant } from '../hud-diagnostics.js?v=23.90.78-species.1';
+import { forAssistant } from '../hud-diagnostics.js?v=23.90.79-species.1';
 // hud-manager/render/assistant.js
 //
 // «Ассистент»: помощник к истории и HUD прямо из карточки.
@@ -21,35 +21,35 @@ import { forAssistant } from '../hud-diagnostics.js?v=23.90.78-species.1';
 // (window.__tavernOSHudOwn): перехват запросов в index.js пропускает его как есть,
 // не путая с ответом модели, который в эту минуту может писаться в чат.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.78-species.1';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.78-species.1';
-import { settings } from '../settings.js?v=23.90.78-species.1';
-import { заменитьHudБлоки } from '../hud-block.js?v=23.90.78-species.1';
-import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.90.78-species.1';
-import { промптСейчас } from './assistant-prompt-edit.js?v=23.90.78-species.1';
-import { английский, т, тМодели } from '../i18n.js?v=23.90.78-species.1';
-import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.78-species.1';
-import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.90.78-species.1';
-import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.90.78-species.1';
-import { основы, совпало } from '../assistant-trace.js?v=23.90.78-species.1';
-import * as Ядро from '../assistant-core.js?v=23.90.78-species.1';
-import * as Запас from '../assistant-keep.js?v=23.90.78-species.1';
-import * as Настройки from '../assistant-settings.js?v=23.90.78-species.1';
-import * as Запрос from '../assistant-request.js?v=23.90.78-species.1';
-import * as Лор from '../assistant-lore.js?v=23.90.78-species.1';
-import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.90.78-species.1';
-import * as Память from '../assistant-memory.js?v=23.90.78-species.1';
-import * as Файлы from '../assistant-files.js?v=23.90.78-species.1';
-import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.90.78-species.1';
-import { участникиГруппы } from '../group-cards.js?v=23.90.78-species.1';
-import { проПропуски } from '../assistant-fill.js?v=23.90.78-species.1';
-import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.90.78-species.1';
-import { меню, сколькоHUD } from './assistant-menu.js?v=23.90.78-species.1';
-import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.90.78-species.1';
-import * as Режимы from '../assistant-modes.js?v=23.90.78-species.1';
-import { картаЛорбука, картаПамяти, отличиеЛора } from './assistant-cards.js?v=23.90.78-species.1';
-import * as Код from './assistant-code.js?v=23.90.78-species.1';
-import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.90.78-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.90.79-species.1';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.79-species.1';
+import { settings } from '../settings.js?v=23.90.79-species.1';
+import { заменитьHudБлоки } from '../hud-block.js?v=23.90.79-species.1';
+import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.90.79-species.1';
+import { промптСейчас } from './assistant-prompt-edit.js?v=23.90.79-species.1';
+import { английский, т, тМодели } from '../i18n.js?v=23.90.79-species.1';
+import { оценкаТокенов, коротко } from '../token-budget.js?v=23.90.79-species.1';
+import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.90.79-species.1';
+import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.90.79-species.1';
+import { основы, совпало } from '../assistant-trace.js?v=23.90.79-species.1';
+import * as Ядро from '../assistant-core.js?v=23.90.79-species.1';
+import * as Запас from '../assistant-keep.js?v=23.90.79-species.1';
+import * as Настройки from '../assistant-settings.js?v=23.90.79-species.1';
+import * as Запрос from '../assistant-request.js?v=23.90.79-species.1';
+import * as Лор from '../assistant-lore.js?v=23.90.79-species.1';
+import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.90.79-species.1';
+import * as Память from '../assistant-memory.js?v=23.90.79-species.1';
+import * as Файлы from '../assistant-files.js?v=23.90.79-species.1';
+import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.90.79-species.1';
+import { участникиГруппы } from '../group-cards.js?v=23.90.79-species.1';
+import { проПропуски } from '../assistant-fill.js?v=23.90.79-species.1';
+import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.90.79-species.1';
+import { меню, сколькоHUD } from './assistant-menu.js?v=23.90.79-species.1';
+import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.90.79-species.1';
+import * as Режимы from '../assistant-modes.js?v=23.90.79-species.1';
+import { картаЛорбука, картаПамяти, отличиеЛора } from './assistant-cards.js?v=23.90.79-species.1';
+import * as Код from './assistant-code.js?v=23.90.79-species.1';
+import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.90.79-species.1';
 
 export { ПРОМПТ_АССИСТЕНТА };
 
@@ -170,7 +170,7 @@ export function buildAssistantPrompt({ question, hudLines, hudAt, hudHistory, me
   if (swipes) блоки.push(блокСвайпов(swipes, messages));
   if (missing) блоки.push(missing);
   if (storyRequest) блоки.push(storyRequest);
-  if (opened) блоки.push(`<opened_turns>\nThe player let you see this for this question:\n${opened}\n</opened_turns>`);
+  if (opened) блоки.push(`<opened_turns>\nThe player let you see this for this question:\n${opened}${/part="excerpt"/.test(opened) ? '\nA turn with part="excerpt" holds only the lines that matched, not the whole turn. If you need the rest, ask for those turns whole with "msgs" instead of guessing what they said.' : ''}\n</opened_turns>`);
   if (refused) блоки.push(`<closed_turns>\n${refused}\n</closed_turns>`);
   if (about) блоки.push(`<about path="${атрибут(about.path)}" label="${атрибут(about.label)}">\nThe question is about this HUD record:\n${about.text}\n</about>`);
   if (guide) блоки.push(guide);
@@ -283,6 +283,8 @@ async function отправить(ctx, systemPrompt, prompt, профили, sig
 /* --- Окно ------------------------------------------------------------------------ */
 
 const ДОП_ЗАПРОСОВ = 3;
+// Сколько ходов открывать целиком за раз: в длинных RP ход — десятки тысяч знаков.
+const ЦЕЛЫХ_ХОДОВ = 10;
 // Таверна пишет память чата через секунду; закрыли чат раньше — запись отменяется.
 const ЗАПИСЬ_МС = 2500;
 const СТРАНИЦА = новыйId() + Math.random().toString(36).slice(2, 8);
@@ -847,10 +849,17 @@ function показатьНастройку(н) {
 }
 
 /** Сообщение чата, на которое сослался ответ. */
-function кСообщению(j) {
-  if (!таверна()?.chat?.[j]) return false;
+// Окно на телефоне прячем только после того, как переход удался: иначе игрок теряет и ответ, и сообщение.
+async function кСообщению(j) {
+  let вышло = false;
+  if (таверна()?.chat?.[j]) {
+    try { вышло = (await О.связь.перейти(j)) !== false; } catch (e) { console.warn('[TavernOS HUD] переход к сообщению', e); }
+  }
+  if (!вышло) {
+    О.сказать?.('warning', т('Сообщение не найдено'), т('Сообщения #{n} в чате нет: его могли удалить, и номера сдвинулись.').replace('{n}', j));
+    return false;
+  }
   if (узко()) спрятать();
-  О.связь.перейти(j);
   return true;
 }
 /** Настройку назвали в ответе словами: есть такая — показать её. */
@@ -1697,7 +1706,7 @@ function новыйЛист(сессия) {
       const спрятан = х.j !== сейчас && Ядро.почемуСкрыт(х.j);
       if (спрятан) верх.append(эл('small', '', т(спрятан)));
       кн.append(верх, чужой('span', 'hud-as-step-text', х.записи.length ? проЭто(х.записи[0].текст, что) : х.проза));
-      кн.addEventListener('click', (e) => { e.stopPropagation(); if (узко()) спрятать(); О.связь.перейти(х.j); });
+      кн.addEventListener('click', (e) => { e.stopPropagation(); void кСообщению(х.j); });
       li.append(кн);
       ряды.append(li);
     });
@@ -1747,8 +1756,13 @@ function новыйЛист(сессия) {
       return;
     }
     const только = ходы.length ? Ядро.открытьТолько(ходы) : '';
-    const целиком = номера.length ? номера : [ходы[0].j];
+    // «Целиком» — все найденные главные ходы и реплика игрока перед каждым,
+    // а не только первый: иначе модель видит один ход, а остальные обрывками.
+    const целиком = Ядро.какиеЦеликом(ходы, номера, таверна()?.chat || [], ЦЕЛЫХ_ХОДОВ);
     const всё = Ядро.открытьЦеликом(целиком);
+    // Вырезки нужны только тем ходам, что целиком не открыты.
+    const вырезки = ходы.filter(х => !целиком.includes(х.j));
+    const иВырезки = вырезки.length ? Ядро.открытьТолько(вырезки) + '\n' : '';
     if (ходы.length) {
       у.append(эл('p', 'hud-as-count', `${т('Нашлось в ответах')}: ${н.всего}`), рядыСледов(ходы, номер(), о2.find));
     }
@@ -1756,7 +1770,7 @@ function новыйЛист(сессия) {
     const показано = (какие) => ({ итог: `${т('Показано на этот вопрос')}: №${какие.join(', №')}`, после: () => какие.forEach(j => в.ходы.add(j)) });
     await спроситьДоступ(в, у, [
       ...(только ? [{ подпись: 'Только про это', текст: только, ...показано(номераХодов) }] : []),
-      { подпись: `${т(целиком.length > 1 ? 'Ответы целиком' : 'Весь ответ')} №${целиком.join(', №')}`, текст: только ? только + '\n' + всё : всё, ...показано([...new Set([...номераХодов, ...целиком])]) },
+      { подпись: `${т(целиком.length > 1 ? 'Ответы целиком' : 'Весь ответ')} №${целиком.join(', №')}`, текст: иВырезки + всё, ...показано([...new Set([...номераХодов, ...целиком])]) },
     ], { показано: 'Старые ответы показаны', отклонено: 'Отклонено: старых ответов ассистент не видел', сменился: 'Вопрос сменился — старые ответы не показаны', модели: `The player did not open older turns (${о2.find || номера.join(', ')}).` });
   }
   // Кнопки доступа с ценой: до нажатия модель ничего не получает.

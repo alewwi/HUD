@@ -7,12 +7,12 @@
 // Здесь же — «⟲ Виды блоков»: заводские виды, без цветов и украшений.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings, настройка, темаВида, палитраВида, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.78-species.1';
-import { КЛЮЧИ_ВИДА, THEME_KEYS, КАДР_СВОИХ_КАРТИНОК, HUD_THEME_IDS, палитрыТемы } from './themes.js?v=23.90.78-species.1';
-import { ВИДЫ_БЛОКОВ, видБлока } from './render/views.js?v=23.90.78-species.1';
-import { ВКЛАДКИ } from './tabs-order.js?v=23.90.78-species.1';
-import { виджетыНастроек } from './render/phone-widget-list.js?v=23.90.78-species.1';
-import { ОБЛИЧЬЯ } from './era.js?v=23.90.78-species.1';
+import { settings, defaultSettings, настройка, темаВида, палитраВида, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.90.79-species.1';
+import { КЛЮЧИ_ВИДА, THEME_KEYS, КАДР_СВОИХ_КАРТИНОК, HUD_THEME_IDS, палитрыТемы } from './themes.js?v=23.90.79-species.1';
+import { ВИДЫ_БЛОКОВ, видБлока } from './render/views.js?v=23.90.79-species.1';
+import { ВКЛАДКИ } from './tabs-order.js?v=23.90.79-species.1';
+import { виджетыНастроек } from './render/phone-widget-list.js?v=23.90.79-species.1';
+import { ОБЛИЧЬЯ } from './era.js?v=23.90.79-species.1';
 
 const видПоКлючу = (к) => ВИДЫ_БЛОКОВ.find(б => б.ключ === к);
 
@@ -23,8 +23,9 @@ const ОБЛИЧЬЕ_ЭПОХИ = ['eraModern', 'eraMagic'];
 const АВТО = [...КЛЮЧИ_АВТО, 'bgDragon'];
 const УКРАШЕНИЯ = [...АВТО, ...Object.values(КЛЮЧИ_МЕСТ), 'headerOrnament', 'avatarDeco', 'avatarShape', 'noImages', 'pillColors', 'pillIcons', 'pillStyle', 'cornerShape',
   'iconStyle', 'iconSet', 'glassType', 'petPortrait', 'lightFollowsTime', 'autoAccentText', 'sceneCredits', 'moonPhase', 'subtextVeil', 'diaryVeil', 'diaryMoodHand', 'underwearVeil'];
-// Полоса, подписи, размеры.
-const КАРТОЧКА = ['tokenBudget', 'containerQueries', 'startingStyle', 'themeSwitchFade', 'showHints', 'summaryCards', 'memoryMaxHeight', 'tabMaxHeight', 'assistantColors', 'assistantTextSize', 'musicStyle'];
+// Полоса, подписи, размеры. Поведение окна (tokenBudget, containerQueries, startingStyle,
+// themeSwitchFade) — не вид: из файла не берём и в файл не кладём (как НЕ_В_СНИМОК в chat-looks.js).
+const КАРТОЧКА = ['showHints', 'summaryCards', 'memoryMaxHeight', 'tabMaxHeight', 'assistantColors', 'assistantTextSize', 'musicStyle'];
 const ВКЛАДОК = ['tabOrder', 'tabPinned', 'tabHidden'];
 const ТЕЛЕФОН = ['phoneIconRadius', 'phoneFrameColor', 'phoneScreenGlow', 'msgInBg', 'msgInAlpha', 'msgOutStart', 'msgOutEnd', 'msgOutAlpha',
   'phoneBubbleStyle', 'phoneLockScale', 'phoneLockWeight', 'phoneLockColor', 'phoneLockDate', 'phoneHomeOrder', 'phoneDock', 'phoneWidgets', 'phoneHeight', 'phoneHeightNarrow',
@@ -80,7 +81,8 @@ export function вернутьВидДоТемы(общее = () => undefined) {
 /** Заводские виды блоков: где своего заводского нет — первый в списке («как было»). */
 export function видыПоУмолчанию() {
   return Object.fromEntries([
-    ...ВИДЫ_БЛОКОВ.map(б => [б.ключ, defaultSettings[б.ключ] ?? Object.keys(б.виды)[0]]),
+    // Карта тела без «тепловой карты» — список (как у views.js при enableHeatMap === false).
+    ...ВИДЫ_БЛОКОВ.map(б => [б.ключ, б.ключ === 'bodyMapView' && settings.enableHeatMap === false && Object.hasOwn(б.виды, 'list') ? 'list' : defaultSettings[б.ключ] ?? Object.keys(б.виды)[0]]),
     ...[...У_ВИДОВ, ...ОБЛИЧЬЕ_ЭПОХИ].filter(к => defaultSettings[к] !== undefined).map(к => [к, копия(defaultSettings[к])]),
   ]);
 }
@@ -117,7 +119,7 @@ export function themeSnapshot(label) {
   return {
     format: 'tavernos-theme', version: 2,
     label: String(label || 'Своя тема'),
-    icon: (settings.customTheme && settings.customTheme.icon) || '★',
+    icon: (settings.customThemeFile && settings.customThemeFile.icon) || (settings.customTheme && settings.customTheme.icon) || '★',
     ...(base ? { base } : {}),
     ...(pal ? { palette: pal } : {}),
     vars,
@@ -139,6 +141,18 @@ const ДОПУСТИМО_ПУСТО = new Set([...УКРАШЕНИЯ, 'phoneLock
 // «constructor», «toString» есть у любого объекта: таблицы видов и рисунков
 // отдали бы по такому слову функцию, и HUD не собрался бы.
 const служебное = (v) => typeof v === 'string' && v.split(':').some(x => x in Object.prototype);
+// Пределы чисел — как у ползунков Кастомизации (customize.js, render/phone-settings.js) и полей
+// настроек (settings-ui.js). [мин, макс, 0 можно — «без предела» у высот]. Сверяет tests/theme-file.mjs.
+const ДО_100 = [0, 100], ДО_30 = [0, 30];
+export const ПРЕДЕЛЫ_ЧИСЕЛ = {
+  glowAlpha: [0, 150], glowSize: [0, 250], sceneDarkness: [0, 150],
+  cardBgAlpha: ДО_100, infoBlockBgAlpha: ДО_100, memoryBgAlpha: ДО_100, memoryGlowAlpha: ДО_100, topBarAlpha: ДО_100, tabsAlpha: ДО_100, phoneBgAlpha: ДО_100,
+  phoneScreenGlow: ДО_100, msgInAlpha: ДО_100, msgOutAlpha: ДО_100, weatherBgAlpha: ДО_100, sceneOverlayAlpha: ДО_100, dramaBgAlpha: ДО_100, interceptBgAlpha: ДО_100, nsfwBgAlpha: ДО_100,
+  memoryBlur: ДО_30, weatherBlur: ДО_30, backdropBlur: ДО_30, phoneBlur: ДО_30,
+  phoneBubbleRadius: [2, 24], phoneIconRadius: [6, 26], phoneFontSize: [10, 20], phoneNotifAlpha: [40, 100], phoneNotifMax: [1, 5], phoneLockScale: [60, 140],
+  fontSizeClock: [20, 60], fontSizeMain: [10, 22], fontSizeHeaders: [10, 20], fontSizeDiary: [12, 30],
+  memoryMaxHeight: [200, 1500, true], tabMaxHeight: [200, 1500, true], phoneHeight: [360, 1200, true], phoneHeightNarrow: [360, 1200, true],
+};
 const список = (v, годится) => (Array.isArray(v) ? [...new Set(v.filter(x => typeof x === 'string' && !служебное(x) && годится(x)))].slice(0, 200) : undefined);
 
 function значениеИзФайла(ключ, сырое) {
@@ -153,7 +167,14 @@ function значениеИзФайла(ключ, сырое) {
   if (ОБЛИЧЬЕ_ЭПОХИ.includes(ключ)) return v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(ОБЛИЧЬЯ.filter(о => v[о.ключ] === true).map(о => [о.ключ, true])) : undefined;
   // Скругление: пусто — как у темы, иначе число (ползунок пишет его строкой).
   if (ключ === 'cardRadius') return v === '' ? '' : (typeof v === 'number' || /^[0-9]{1,2}$/.test(String(v))) && Number(v) >= 0 && Number(v) <= 40 ? Number(v) : undefined;
-  if (typeof исх === 'number') return typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= 10000 ? v : undefined;
+  if (typeof исх === 'number') {
+    if (typeof v !== 'number' || !Number.isFinite(v)) return undefined;
+    // Число — в те же пределы, что у ползунка или поля настроек: 900 у прозрачности не пройдёт.
+    const п = ПРЕДЕЛЫ_ЧИСЕЛ[ключ];
+    if (!п) return Math.abs(v) <= 10000 ? v : undefined;
+    const [мин, макс, нольМожно] = п;
+    return нольМожно && v <= 0 ? 0 : Math.max(мин, Math.min(макс, нольМожно ? Math.round(v) : v));
+  }
   if (typeof исх === 'boolean') return typeof v === 'boolean' ? v : v === 'true' ? true : v === 'false' ? false : undefined;
   if (typeof v !== 'string') return undefined;
   if (/^font|Font$/.test(ключ)) return ШРИФТ.test(v) ? v : undefined;

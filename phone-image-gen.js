@@ -1,10 +1,11 @@
 // TavernOS HUD © 2026 alewwi — GNU AGPL-3.0, see LICENSE and NOTICE.md.
-import { генераторPhoneST } from './phone-st-link.js?v=23.90.78-species.1';
-import { т } from './i18n.js?v=23.90.78-species.1';
+import { генераторPhoneST, обновитьКнопкиФото, нуженПатчPhoneST } from './phone-st-link.js?v=23.90.79-species.1';
+import { т } from './i18n.js?v=23.90.79-species.1';
 
-import { namesLikelySame } from './names.js?v=23.90.78-species.1';
-import { flattenFieldValue, снятьЗаглушки } from './utils.js?v=23.90.78-species.1';
-import { фотоПоИмени } from './avatars.js?v=23.90.78-species.1';
+import { namesLikelySame } from './names.js?v=23.90.79-species.1';
+import { flattenFieldValue, снятьЗаглушки } from './utils.js?v=23.90.79-species.1';
+import { фотоПоИмени } from './avatars.js?v=23.90.79-species.1';
+import { имяФайлаСнимка } from './user-chat.js?v=23.90.79-species.1';
 
 // Снимок получает только явно выбранные детали, без истории чата.
 export function параметрыКадра({ описание, автор, игрок, сообщение, адресатИгрок = false, окружение = '', имя = '', внешность = '', одежда = '' }) {
@@ -24,6 +25,26 @@ const метаФото = () => {
   const ctx = globalThis.SillyTavern?.getContext?.();
   return ctx?.chatMetadata ?? ctx?.chat_metadata;
 };
+
+// AbortSignal.any есть не везде (Chrome < 116, iOS < 17.4, Firefox < 124):
+// там сигналы связываем сами.
+export function любойСигнал(сигналы) {
+  if (typeof AbortSignal.any === 'function') return AbortSignal.any(сигналы);
+  const связь = new AbortController();
+  for (const с of сигналы) {
+    if (с.aborted) { связь.abort(с.reason); break; }
+    с.addEventListener('abort', () => связь.abort(с.reason), { once: true });
+  }
+  return связь.signal;
+}
+
+// Кириллица в проверенном промпте допустима только та, что уже была в нём:
+// стиль Phone-ST и библиотека SP Imagen — тексты самой пользовательницы.
+const словаКириллицы = текст => String(текст ?? '').match(/\p{Script=Cyrillic}+/gu) || [];
+export function новаяКириллица(текст, исходный) {
+  const свои = new Set(словаКириллицы(исходный));
+  return словаКириллицы(текст).some(слово => !свои.has(слово));
+}
 
 // Поле показываем на границе Phone-ST и провайдера, один раз до повторных попыток.
 function правкаПромпта(текст, signal, исходный = false) {
@@ -51,7 +72,8 @@ function правкаПромпта(текст, signal, исходный = false
     const предупреждение = добавить('small', 'Введите промпт на английском языке без кириллицы.');
     поле.before(предупреждение);
     поле.oninput = () => {
-      const ошибка = !исходный && (!/[a-z]/i.test(поле.value) || /\p{Script=Cyrillic}/u.test(поле.value));
+      // Форк без патча HUD не переводит описание: там кириллица не нужна вовсе.
+      const ошибка = !/[a-z]/i.test(поле.value) || новаяКириллица(поле.value, исходный ? '' : текст);
       предупреждение.hidden = !ошибка;
       готово.disabled = ошибка || !поле.value.trim();
     };
@@ -143,6 +165,15 @@ export function показатьДеталиКадра(кнопка, отпра�
   const заметка = document.createElement('small');
   заметка.textContent = т('Если внешность и одежда пусты, имя не добавляется. Для NovelAI можно вписать теги через запятую.');
   блок.append(заметка);
+  // Форк проверяем заново при каждом открытии: его могли выключить или пропатчить.
+  const безПатча = document.createElement('small');
+  безПатча.hidden = true;
+  блок.prepend(безПатча);
+  void обновитьКнопкиФото().then(api => {
+    if (!нуженПатчPhoneST(api)) return;
+    безПатча.textContent = т('Phone-ST без патча HUD: пишите описание и детали кадра по-английски. Патч лежит в папке integrations/phone-st.');
+    безПатча.hidden = false;
+  }).catch(() => {});
   const ключ = () => 'name:' + имя.value.trim().toLowerCase();
   const фото = document.createElement('img');
   фото.alt = т('Аватарка HUD');
@@ -204,12 +235,17 @@ export function показатьДеталиКадра(кнопка, отпра�
   };
 }
 
+const текстПатча = () => т('Для описания на русском нужен патч HUD для Phone-ST (integrations/phone-st). Генерация не запускалась.');
+
 export async function создатьФото(параметры, статус, signal, загрузить = генераторPhoneST) {
   const { описание, сообщение } = параметры;
   if (!описание.trim()) throw new Error(т('Опишите, что должно быть на снимке'));
   const api = await загрузить();
   if (!api) throw new Error(т('Для генерации фото включите Phone-ST Ness Fork'));
   if (api.isImageGenAvailable && !await api.isImageGenAvailable()) throw new Error(т('Настройте генерацию изображений в Phone-ST'));
+  // Без патча русское описание форк не примет: говорим сразу, до окна проверки
+  // и до любых платных запросов.
+  if (!api.supportsHudEnglishPrompt && /\p{Script=Cyrillic}/u.test(параметрыКадра(параметры).imgDesc)) throw new Error(текстПатча());
   signal.throwIfAborted();
   const ключ = 'hud-photo-' + (globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2));
   const отменить = () => api.cancelImageGen?.(ключ);
@@ -219,10 +255,10 @@ export async function создатьФото(параметры, статус, s
     const options = { hudEnglishPrompt: true, phoneApp: сообщение ? 'list' : 'gallery' };
     if (параметры.просмотр) {
       if (api.supportsPromptReview) options.reviewImagePrompt = (prompt, abort) =>
-        правкаПромпта(prompt, abort ? AbortSignal.any([signal, abort]) : signal);
+        правкаПромпта(prompt, abort ? любойСигнал([signal, abort]) : signal);
       else post.imgDesc = await правкаПромпта(post.imgDesc, signal, true);
     }
-    if (!api.supportsHudEnglishPrompt && /\p{Script=Cyrillic}/u.test(post.imgDesc)) throw new Error(т('Обновите Phone-ST для перевода описания в английский промпт. Генерация остановлена.'));
+    if (!api.supportsHudEnglishPrompt && /\p{Script=Cyrillic}/u.test(post.imgDesc)) throw new Error(текстПатча());
     signal.throwIfAborted();
     const src = await api.generatePostImage(post, статус, ключ, options);
     signal.throwIfAborted();
@@ -235,32 +271,90 @@ export async function создатьФото(параметры, статус, s
   } finally { signal.removeEventListener('abort', отменить); }
 }
 
-// Один запрос на карточку или черновик. Закрытие формы отменяет запрос в Phone-ST.
-export async function создатьФотоВФорме(форма, параметры, принять) {
+// Готовый снимок (data:-адрес) — в файлы Таверны (user/files), как фото из
+// переписки. В метаданных чата остаётся короткий путь, а не мегабайты base64.
+const ДАННЫЕ_СНИМКА = /^data:image\/(jpeg|webp|png);base64,([A-Za-z0-9+/=]+)$/;
+export async function сохранитьФотоФайлом(адресДанных, загрузка = fetch) {
+  const м = ДАННЫЕ_СНИМКА.exec(String(адресДанных || ''));
+  if (!м) throw new Error(т('Генератор не вернул изображение'));
+  const ctx = globalThis.SillyTavern?.getContext?.();
+  const заголовки = typeof ctx?.getRequestHeaders === 'function' ? ctx.getRequestHeaders() : { 'Content-Type': 'application/json' };
+  const имя = имяФайлаСнимка(м[1]);
+  const ответ = await загрузка('/api/files/upload', { method: 'POST', headers: заголовки, body: JSON.stringify({ name: имя, data: м[2] }) });
+  if (!ответ.ok) throw new Error(т('Не удалось сохранить снимок') + ' (' + ответ.status + ')');
+  return '/user/files/' + имя;
+}
+
+// Адрес формы, по которому её находит и перерисованная карточка: снимок из
+// переписки — по ключу снимка, фото «Галереи» — по владельцу и пункту.
+// У черновика («+» → «Фото») адреса нет: он живёт, пока открыт лист.
+const ЗНАКИ_КЛЮЧА = /^[\w-]{1,80}$/;
+export function адресФормы(форма) {
+  const снимок = форма?.matches?.('.hud-message-photo-action') && форма.dataset.shotKey;
+  if (снимок && ЗНАКИ_КЛЮЧА.test(снимок)) return `.hud-message-photo-action[data-shot-key="${снимок}"]`;
+  const пункт = форма?.matches?.('.hud-pgl-item') && форма.dataset.pglK;
+  const владелец = пункт && форма.closest('.hud-phone-emulator[data-wall-k]')?.dataset.wallK;
+  if (владелец && ЗНАКИ_КЛЮЧА.test(пункт) && ЗНАКИ_КЛЮЧА.test(владелец)) return `.hud-phone-emulator[data-wall-k="${владелец}"] .hud-pgl-item[data-pgl-k="${пункт}"]`;
+  return '';
+}
+// Идущие генерации по адресу формы: перерисованная форма не запускает вторую, платную.
+const идутФото = new Map();
+export const фотоИдёт = (форма) => { const а = адресФормы(форма); return !!а && идутФото.has(а); };
+
+// Один запрос на карточку или черновик. Перерисовка HUD (новое сообщение,
+// свайп, настройки) генерацию не отменяет: снимок оплачен, принять() кладёт
+// его в хранилище по адресу снимка, а новая форма показывает ход и итог.
+// Отменяют только смена чата и «Отмена» в окне проверки промпта.
+// принять(файл, форма) — форма сейчас на экране или null.
+export async function создатьФотоВФорме(форма, параметры, принять, загрузить = генераторPhoneST) {
   const кнопка = форма.querySelector('[data-phone-generate]');
-  if (кнопка.disabled) return;
-  const статус = форма.querySelector('[data-phone-gen-status]');
+  const адрес = адресФормы(форма);
+  if (!кнопка || кнопка.disabled || (адрес && идутФото.has(адрес))) return;
   const блок = форма.querySelector('.hud-shot-options');
   if (блок?.querySelector('textarea:disabled')) return;
   const выбор = блок?.выбор?.() || {};
   const адресатИгрок = !!форма.closest('[data-shot-player-chat="1"]');
   const контроллер = new AbortController();
   const чат = метаФото();
-  const доступна = () => форма.isConnected && чат === метаФото();
-  const наблюдение = new MutationObserver(() => { if (!доступна()) контроллер.abort(); });
+  const тотЖеЧат = () => чат === метаФото();
+  let узел = форма;
+  const текущая = () => {
+    if (!узел.isConnected && адрес) узел = document.querySelector(адрес) || узел;
+    return узел.isConnected && тотЖеЧат() ? узел : null;
+  };
+  const ход = { статус: т('Генерирую фото…'), идёт: true };
+  const показать = () => {
+    const ф = текущая();
+    if (!ф) return;
+    const к = ф.querySelector('[data-phone-generate]');
+    if (к) к.disabled = ход.идёт;
+    const с = ф.querySelector('[data-phone-gen-status]');
+    if (с && с.textContent !== ход.статус) с.textContent = ход.статус;
+  };
+  if (адрес) идутФото.set(адрес, ход);
+  // Явная отмена хозяином формы (лист черновика закрыли «Отменой» или тапом мимо).
+  форма.__отменитьФото = () => контроллер.abort();
+  const наблюдение = new MutationObserver(() => {
+    if (!тотЖеЧат()) контроллер.abort();
+    else if (!узел.isConnected) показать();
+  });
   наблюдение.observe(document.body, { childList: true, subtree: true });
-  кнопка.disabled = true;
-  статус.textContent = т('Генерирую фото…');
+  показать();
   try {
     const файл = await создатьФото({ ...параметры, ...выбор, адресатИгрок }, текст => {
-      if (доступна() && typeof текст === 'string') статус.textContent = текст;
-    }, контроллер.signal);
-    if (доступна()) { блок?.запомнить?.(выбор); await принять(файл); }
-    статус.textContent = '';
+      if (typeof текст === 'string') { ход.статус = текст; показать(); }
+    }, контроллер.signal, загрузить);
+    if (!тотЖеЧат()) return;
+    блок?.запомнить?.(выбор);
+    ход.статус = '';
+    await принять(файл, текущая());
   } catch (e) {
-    if (доступна()) статус.textContent = String(e?.message || e);
+    ход.статус = String(e?.message || e);
   } finally {
     наблюдение.disconnect();
-    кнопка.disabled = false;
+    delete форма.__отменитьФото;
+    if (адрес) идутФото.delete(адрес);
+    ход.идёт = false;
+    if (тотЖеЧат()) показать();
   }
 }

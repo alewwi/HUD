@@ -4,10 +4,10 @@
 // с помощью модели) и записать её через SillyTavern. Вынесено из index.js и
 // грузится через import() при первом открытии окна (загрузитьЛор).
 
-import { guardTouchSwipe, escapeHtml, генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.78-species.1';
-import { settings } from './settings.js?v=23.90.78-species.1';
-import { т } from './i18n.js?v=23.90.78-species.1';
-import { окноКонтекстаЛора, buildLoreGenPrompt, parseLoreGenResponse, loreAlreadyHas, buildLoreEntry } from './lore.js?v=23.90.78-species.1';
+import { guardTouchSwipe, escapeHtml, генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.90.79-species.1';
+import { settings } from './settings.js?v=23.90.79-species.1';
+import { т } from './i18n.js?v=23.90.79-species.1';
+import { окноКонтекстаЛора, buildLoreGenPrompt, parseLoreGenResponse, loreAlreadyHas, buildLoreEntry } from './lore.js?v=23.90.79-species.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // getAvailableHudLorebooks, getMainProtagonistNames, getStContextSafe, getStRequestHeadersSafe, loadHudLorebook, showHudToast.
@@ -138,7 +138,13 @@ export async function openLoreDialog(text, keys, откуда = null) {
   update();
   const profile = String(settings.regenProfileId || '');
   const selected = profile && основа.списокПрофилей().find(p => String(p.id) === profile);
-  $('.hud-lore-profile').textContent = т('Профиль HUD') + ' · ' + (profile ? selected?.name || selected?.id || т('Профиль недоступен — выберите другой') : т('Основной (текущий активный)'));
+  // Профиль удалили в Connection Manager (список загружен, а его там нет) —
+  // пишем через обычное подключение, как перегенерация HUD (regen.js).
+  const профилиCM = основа.getStContextSafe()?.extensionSettings?.connectionManager?.profiles;
+  const профильУдалён = !!profile && Array.isArray(профилиCM) && !профилиCM.some(p => p && String(p.id) === profile);
+  const профильЗапроса = профильУдалён ? '' : profile;
+  $('.hud-lore-profile').textContent = т('Профиль HUD') + ' · ' + (профильУдалён ? т('Профиль HUD не найден — запрос идёт через обычное подключение')
+    : profile ? selected?.name || selected?.id || т('Профиль недоступен — выберите другой') : т('Основной (текущий активный)'));
   const chatId = основа.getStContextSafe()?.chatId;
   let отменаГенерации = null;
   // Закрыли окно — запрос тоже обрываем: иначе модель дописывала бы впустую.
@@ -164,7 +170,7 @@ export async function openLoreDialog(text, keys, откуда = null) {
     const факт = $('.hud-modal-text').value.trim();
     if (!факт) { основа.showHudToast('error', 'Нечего описывать', 'Сначала впишите факт.'); return; }
     const ctx = основа.getStContextSafe();
-    if (!ctx || (!profile && typeof ctx.generateRaw !== 'function')) {
+    if (!ctx || (!профильЗапроса && typeof ctx.generateRaw !== 'function')) {
       основа.showHudToast('error', 'Модель недоступна', 'SillyTavern не отдал функцию генерации.');
       return;
     }
@@ -186,7 +192,7 @@ export async function openLoreDialog(text, keys, откуда = null) {
     let безHud = false;
     try {
       if (ctx.chatId !== chatId || String(settings.regenProfileId || '') !== profile) throw new Error(т('Чат или профиль изменился. Откройте запись заново.'));
-      if (profile && (!selected || !ctx.ConnectionManagerRequestService?.sendRequest)) throw new Error(т('Профиль недоступен — выберите другой'));
+      if (профильЗапроса && (!selected || !ctx.ConnectionManagerRequestService?.sendRequest)) throw new Error(т('Профиль недоступен — выберите другой'));
       const сколько = Math.max(0, Math.min(50, parseInt(count.value, 10) || 0));
       count.value = сколько;
       settings.loreContextMessages = сколько;
@@ -228,7 +234,7 @@ export async function openLoreDialog(text, keys, откуда = null) {
       основа.saveSettings?.();
       const systemPrompt = 'You are a precise assistant maintaining a lorebook for an ongoing story. Mature fictional content is expected. Answer only in the requested format.';
       const raw = await Promise.race([
-        profile ? ctx.ConnectionManagerRequestService.sendRequest(profile,
+        профильЗапроса ? ctx.ConnectionManagerRequestService.sendRequest(профильЗапроса,
           [{ role: 'system', content: systemPrompt }, { role: 'user', content: prompt }],
           лимит || длинаОтветаТаверны(ctx) || 1500,
           { stream: false, extractData: true, includePreset: false, includeInstruct: true, signal: отмена.signal })
