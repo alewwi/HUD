@@ -8037,9 +8037,90 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-sum-where { font-size: .9em; opacity: .72; }
 .hud-sum-where.is-head { opacity: .85; font-weight: 600; }
 .hud-sum-who small { margin-left: 5px; opacity: .65; }
-.hud-sum-line { display: flex; gap: 8px; }
-.hud-sum-line i { flex: none; min-width: 5.6em; padding-top: .2em; font-size: .72em; font-style: normal; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
-.hud-sum-line.is-event span { font-style: italic; }
+/* Разделы под событием: новое, одежда, выбранные пункты (возраст, мысли,
+   секреты…). Каждый — плашка на своей подложке: круглый значок по смыслу,
+   метка акцентом (как «Событие»), под ней строки. У людей — акцентная
+   черта слева, как в «кто где». Длинные строки — в одну строку с затуханием
+   к краю; нажатие раскрывает раздел целиком (плавно) и сворачивает.
+   Короткие значения людей и короткие списки — плашками в ряд. */
+.hud-sum-sec {
+  display: flex; flex-direction: column; gap: 5px; min-width: 0;
+  padding: 7px 10px 8px; border-radius: 10px;
+  background: color-mix(in srgb, currentColor 4.5%, transparent);
+}
+.hud-sum-sec + .hud-sum-sec { margin-top: -2px; }
+.hud-sum-sec.is-open { background: color-mix(in srgb, currentColor 7%, transparent); }
+.hud-sum-sec-head { display: flex; align-items: center; gap: 7px; min-width: 0; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.3; text-align: start; }
+.hud-sum-sec-ico { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); background: color-mix(in srgb, var(--hud-accent, #d96a8a) 16%, transparent); }
+.hud-sum-sec-ico .hud-v-ico { width: 12px; height: 12px; vertical-align: 0; stroke-width: 1.9; transform-origin: 50% 60%; }
+/* Название и пометка: не влезли рядом — пометка уходит строкой ниже;
+   название переносится только по словам. */
+.hud-sum-sec-title { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
+.hud-sum-sec-name { flex: 0 1 auto; font-size: .72em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); }
+.hud-sum-sec-note { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .78em; opacity: .55; }
+.hud-sum-chev { flex: none; display: inline-grid; width: .9em; height: .9em; margin-inline-start: auto; opacity: .5; transform: rotate(90deg); }
+.hud-sum-chev svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hud-sum-sec.is-open .hud-sum-chev { transform: rotate(-90deg); }
+button.hud-sum-sec-head { border-radius: 6px; cursor: pointer; }
+/* Раздел, где всё влезло: кнопка выключена, стрелки нет (следитьЗаСводкой). */
+button.hud-sum-sec-head:disabled { cursor: inherit; opacity: 1; color: inherit; }
+.hud-sum-sec.may-fold:not(.can-fold) .hud-sum-chev { display: none; }
+:is(button.hud-sum-sec-head, .hud-sum-sec[role="button"]):focus-visible { outline: 2px solid var(--hud-accent, #d96a8a); outline-offset: 2px; }
+.hud-sum-sec.can-fold .hud-sum-rows { cursor: pointer; }
+.hud-sum .hud-sum-rows, .hud-sum .hud-sum-ledger { list-style: none; margin: 0; padding: 0; }
+.hud-sum-rows { display: flex; flex-direction: column; gap: 3px; }
+.hud-sum-rows li {
+  position: relative; min-width: 0; max-height: 1.45em; overflow: hidden; white-space: nowrap; line-height: 1.45;
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 2.2em); mask-image: linear-gradient(to left, transparent, #000 2.2em);
+}
+.hud-sum-rows li b { font-weight: 650; }
+.hud-sum-rows li > span { opacity: .74; }
+.hud-sum-rows li.is-named { padding-inline-start: 8px; border-inline-start: 2px solid color-mix(in srgb, var(--hud-accent, #d96a8a) 45%, transparent); }
+.hud-sum-rows li.is-plain { padding-inline-start: 11px; }
+.hud-sum-rows li.is-plain::before { content: ''; position: absolute; inset-inline-start: 1px; top: .6em; width: 4px; height: 4px; border-radius: 50%; background: var(--hud-accent, #d96a8a); opacity: .75; }
+.hud-sum-rows li.is-plain > span, .hud-sum-rows li.has-time > span { opacity: .86; }
+.hud-sum-rows li.is-solo { padding-inline-start: 0; }
+.hud-sum-rows li.is-solo::before { content: none; }
+/* Коды модели в значениях: метка кода мелко, статус — плашкой. */
+.hud-sum-code { font-size: .82em; font-weight: 700; letter-spacing: .02em; opacity: .62; }
+.hud-sum-tag { display: inline-block; padding: 0 6px; border-radius: var(--hud-r-chip, 999px); font-size: .8em; font-weight: 600; line-height: 1.5; white-space: nowrap; vertical-align: .06em; color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); background: color-mix(in srgb, var(--hud-accent, #d96a8a) 14%, transparent); }
+/* Время — своим столбиком: раскрытый текст переносится под текст, а не под время. */
+.hud-sum-rows li.has-time { display: flex; align-items: baseline; gap: 4px; }
+.hud-sum-rows li.has-time > span { min-width: 0; }
+.hud-sum-rows li.has-time time { flex: none; display: inline-block; min-width: 2.9em; padding: 0 5px; margin-inline-end: 2px; border-radius: 5px; text-align: center; font-size: .84em; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); background: color-mix(in srgb, var(--hud-accent, #d96a8a) 12%, transparent); }
+.hud-sum-sec.is-open .hud-sum-rows { gap: 5px; }
+.hud-sum-sec.is-open .hud-sum-rows li { max-height: max-content; white-space: normal; -webkit-mask-image: none; mask-image: none; }
+/* Плашки в ряд: «Вера 28 08.01.2000», «Мама», «Анна». */
+.hud-sum .hud-sum-ledger, .hud-sum .hud-sum-inline { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.hud-sum-ledger li, .hud-sum-inline li { max-width: 100%; min-width: 0; padding: 1px 9px; border-radius: min(var(--hud-r-chip, 999px), 10px); line-height: 1.5; background: color-mix(in srgb, currentColor 7%, transparent); }
+/* Не влезло в строку (узкая карточка) — значение переносится под имя внутри плашки. */
+.hud-sum-ledger li { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
+.hud-sum-inline li { display: block; overflow-wrap: anywhere; }
+.hud-sum-inline li > :not(.hud-sum-tag) { opacity: .9; }
+.hud-sum-k { flex: 0 1 auto; min-width: 2.5em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: .82; }
+.hud-sum-v { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.hud-sum-v b { font-weight: 700; color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); }
+.hud-sum-v small { margin-inline-start: 5px; font-size: .84em; opacity: .58; }
+/* Значок раздела покачивается, пока раздел под мышью или включён касанием
+   (fx-tap, events.js); остановленный — замирает, где был. */
+@keyframes hud-sum-ico-sway { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hud-sum-sec-ico .hud-v-ico { animation: hud-sum-ico-sway 1.6s ease-in-out infinite; animation-play-state: paused; }
+  .hud-sum-sec.fx-tap .hud-sum-sec-ico .hud-v-ico { animation-play-state: running; }
+  .hud-sum-sec, .hud-sum-sec-ico { transition: background-color .15s ease; }
+  .hud-sum-sec-name, .hud-sum-chev { transition: opacity .15s ease, color .15s ease, transform .24s cubic-bezier(0.2, 0, 0, 1); }
+  /* Раскрытие — высота плавно; при сворачивании перенос строк и затухание
+     возвращаются, когда высота уже сжалась (иначе текст прыгнул бы в строку). */
+  .hud-sum-rows li { interpolate-size: allow-keywords; transition: max-height .3s cubic-bezier(0.2, 0, 0, 1), white-space 0s linear .3s, -webkit-mask-image 0s linear .3s, mask-image 0s linear .3s; transition-behavior: allow-discrete; }
+  .hud-sum-sec.is-open .hud-sum-rows li { transition-delay: 0s; }
+}
+.hud-sum-sec.fx-tap .hud-sum-sec-ico { background: color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  .hud-sum-sec:hover .hud-sum-sec-ico { background: color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, transparent); }
+  .hud-sum-sec:hover .hud-sum-sec-ico .hud-v-ico { animation-play-state: running; }
+  .hud-sum-sec.can-fold:hover { background: color-mix(in srgb, currentColor 7%, transparent); }
+  .hud-sum-sec.can-fold:hover .hud-sum-chev { opacity: 1; color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); }
+}
 .hud-sum-open { align-self: flex-end; display: inline-flex; align-items: center; gap: 2px; font-size: .8em; font-weight: 600; color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); }
 .hud-sum-open svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .hud-sum.can-open { cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
@@ -8054,12 +8135,10 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
 }
 @media (max-width: 600px) {
   .hud-sum-people { grid-template-columns: 1fr; }
-  .hud-sum-line { flex-direction: column; gap: 1px; }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
   .hud-sum-people { grid-template-columns: 1fr; }
-  .hud-sum-line { flex-direction: column; gap: 1px; }
 } }
 /* cq ↑ */
 /* Событие хода в сводке — блок со значком-искрой: «Событие · 16:32 · 25.10»

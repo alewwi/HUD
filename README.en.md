@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.83-omega.1**
+Test branch `omegaverse` — **23.90.84-omega.1**
+
+- Turn summary: everything below the "Event" as plates with icons, model codes as words, and "No omniscience" items no longer fall apart into "Who is where".
 
 - In edit mode, click a portrait or an empty avatar. Choose a file, paste an image or load an image URL, then adjust the crop and zoom before saving. The Assistant can find the avatar setting.
 - Click the bell to open the card and highlight a pending question. Click again to move to the next question.

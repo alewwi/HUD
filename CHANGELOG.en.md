@@ -4,6 +4,14 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.84-omega.1 — 2026-12-16
+
+- Turn summary [HUD_SUMMARY]: everything below the "Event" now looks like the top of the card. Each section (clothing, new, thoughts, secrets, age and everything picked in the summary contents) sits on its own plate with a round icon that fits it: a head for thoughts, a hanger for clothing, a lock for secrets. The section title is in the accent colour like the "Event", and people get a line on the left like in "Who is where". Short values (age, mood, contacts) stand as chips in a row, and times in the day log as small chips. The icon sways on hover or tap.
+- Long lines in a section stay on one line and fade at the edge. Tapping the section smoothly opens the whole text and closes it again. The "expand" arrow shows up only when a line really doesn't fit, narrow phone screens included.
+- Model codes in the summary show as words: "eng: 35 · phs: ovulation" → "Energy 35 · Phase [ovulation]". Statuses get a small chip, and household, weather forecast, events, city services and horoscope use plain words. This is only the look: the summary line itself and what goes to the model don't change.
+- Fixed: with "No omniscience" on, items marked "(backstage: only they know)" or "(the scene doesn't know)" were not recognised and fell apart into "Who is where". These are thoughts, key thoughts, subtext, expectation and reality, diaries, dreams, "Meanwhile" and "Who knows what off-screen". Each now has its own section.
+- Fixed: a rate like "97,2 ₽" in the summary was split into "97" and "2 ₽".
+
 ## 23.90.83-omega.1 — 2026-12-16
 
 - "Offload chat" now also moves the previous HUD versions behind the "↶" button of old turns into files. Each version used to stay in the chat as a whole HUD, in two copies at that, and in a long chat that was a quarter of the file. On a 494-message test chat the file after offloading weighs 46 MB instead of 60 (75 before offloading). Versions are not lost: "bring back the full HUD" on a turn summary brings them back too, "Return HUD to chat" brings everything back at once, and "↶" fetches a version from the file by itself.
