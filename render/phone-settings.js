@@ -11,18 +11,18 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.91';
-import { полеВкл } from '../deep-fields.js?v=23.90.91';
-import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.90.91';
-import { этоИгрок } from '../user-chat.js?v=23.90.91';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.91';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.91';
-import { т, английский } from '../i18n.js?v=23.90.91';
-import { G_ICONS } from './icons.js?v=23.90.91';
-import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.90.91';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.91';
-import { makeFontOptions } from '../fonts.js?v=23.90.91';
-import { яркость } from '../contrast.js?v=23.90.91';
+import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.92';
+import { полеВкл } from '../deep-fields.js?v=23.90.92';
+import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.90.92';
+import { этоИгрок } from '../user-chat.js?v=23.90.92';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.92';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.92';
+import { т, английский } from '../i18n.js?v=23.90.92';
+import { G_ICONS } from './icons.js?v=23.90.92';
+import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.90.92';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.92';
+import { makeFontOptions } from '../fonts.js?v=23.90.92';
+import { яркость } from '../contrast.js?v=23.90.92';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -1425,7 +1425,7 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.91');
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.92');
     // Плашка игрока — на его языке, модели — по-английски (как весь промпт).
     const дляМодели = `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${(ИМЕНА_ФОНОВ[что] || ИМЕНА_ФОНОВ.night)[1]}`;
     if (добавитьПодсказку('wallpaper', английский() ? дляМодели : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после, дляМодели)) document.dispatchEvent(new CustomEvent('hud:hints'));

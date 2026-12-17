@@ -688,7 +688,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.91**
+The latest version is **23.90.92**
+
+- On the way, Food, Shop and Home are always in the character's phone, and lorebooks reach the model again in holidays, places, storefronts and music.
 
 - HUD as the Phone-ST (Ness Fork) screen: the fork's chats, notifications and bank live in the HUD phone, and its apps sit in a "Phone-ST" folder on the home screen.
 

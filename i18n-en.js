@@ -9179,6 +9179,8 @@ export const СЛОВАРЬ_EN = {
   "Заказов": "Orders",
   "Потрачено": "Spent",
   "История пуста": "No history yet",
+  "Заказов еды пока нет": "No food orders yet",
+  "Покупок пока нет": "No purchases yet",
   "от 5 мин": "from 5 min",
   "еда, вещи": "food, items",
   "Службы": "Services",

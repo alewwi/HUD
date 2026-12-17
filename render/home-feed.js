@@ -11,16 +11,16 @@
 //     «жильё уже записано — hm не повторяй».
 // Расчёт — home-logic.js, вид — home.js.
 
-import { разборХода } from './carryover.js?v=23.90.91';
-import { namesLikelySame } from '../names.js?v=23.90.91';
-import { развернутьHUD } from '../offload.js?v=23.90.91';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.90.91';
-import { владелецИгрок } from '../phone-owner.js?v=23.90.91';
-import { settings } from '../settings.js?v=23.90.91';
-import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.90.91';
-import { ходыКошелька } from './bank-feed.js?v=23.90.91';
-import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.90.91';
-import { разобратьДом, сводкаДома, напоминанияДома, ВИДЫ } from './home-logic.js?v=23.90.91';
+import { разборХода } from './carryover.js?v=23.90.92';
+import { namesLikelySame } from '../names.js?v=23.90.92';
+import { развернутьHUD } from '../offload.js?v=23.90.92';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.90.92';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.92';
+import { settings } from '../settings.js?v=23.90.92';
+import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.90.92';
+import { ходыКошелька } from './bank-feed.js?v=23.90.92';
+import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.90.92';
+import { разобратьДом, сводкаДома, напоминанияДома, ВИДЫ } from './home-logic.js?v=23.90.92';
 
 const ДЕНЬ = 864e5;
 const ГЛУБИНА = 300;

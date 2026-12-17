@@ -4,6 +4,13 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.92 — 2026-12-18
+
+- The character's phone now always has On the way, Food, Shop and Home, like Health. Until the model writes anything there, they are empty: "Nothing on the way right now", "No food orders yet", "No purchases yet", "No home on file yet". Before, the character had none of these apps until the model wrote an order or a home for them.
+- Food and Shop in the character's phone show only the character's own orders: no storefront, cart or order buttons. An order can be opened and viewed, and the back arrow returns to the same app.
+- Fixed: since 23.90.62 the World holidays window, holiday Preparation, the holiday window from the calendar, Local rules and power, Build storefront and Build catalog in Food and Shop, and Music sent the model "[object Object]" instead of lorebook entries, so the model never saw the lorebook. Now the entry text is sent. The Assistant, HUD regeneration, phone replies and Canon were not affected.
+- Fixed: in Shop, the pickup point and parcel locker labels were in English in the Russian interface when the scene is outside Russia. The same went for nearby shop items ("Medicine", "Bouquet", "Groceries").
+
 ## 23.90.91 — 2026-12-17
 
 - HUD can now fully replace the Phone-ST (Ness Fork) phone, while the fork stays on and works as the engine: it writes messages, runs the bank and prompts the model. Its chats, notifications, "typing…" and bank show in your character's phone in HUD, and the fork's own phone and its button are hidden. Messages from the HUD input go through the fork, and the fork replies. A chat opened in HUD is read in the fork too. Tapping a notification opens that chat. The setting is "📲 Phone-ST phone — in HUD only" in the phone settings. It shows only when Phone-ST with the engine is installed, and HUD turns it on by itself the first time it finds the fork. If you turn it off, it stays off. Needs a fresh Phone-ST Ness Fork (from 17.12).
