@@ -11,20 +11,20 @@
 //
 // Грузится при первом касании поля или кнопки (index.js, загрузитьПереписку).
 
-import { settings } from './settings.js?v=23.90.90';
-import { полеВкл } from './deep-fields.js?v=23.90.90';
-import { создатьФотоВФорме, показатьДеталиКадра } from './phone-image-gen.js?v=23.90.90';
-import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.90';
-import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени } from './utils.js?v=23.90.90';
-import { G_ICONS } from './render/icons.js?v=23.90.90';
-import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.90';
-import { настоящееИмяКонтакта } from './names.js?v=23.90.90';
-import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.90.90';
-import { разобратьСообщение } from './render/msg-feed.js?v=23.90.90';
-import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.90';
-import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.90';
-import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.90.90';
-import { фотоПоИмени } from './avatars.js?v=23.90.90';
+import { settings } from './settings.js?v=23.90.91';
+import { полеВкл } from './deep-fields.js?v=23.90.91';
+import { создатьФотоВФорме, показатьДеталиКадра } from './phone-image-gen.js?v=23.90.91';
+import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.90.91';
+import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени } from './utils.js?v=23.90.91';
+import { G_ICONS } from './render/icons.js?v=23.90.91';
+import { контактСНастоящимИменем } from './render/phone-common.js?v=23.90.91';
+import { настоящееИмяКонтакта } from './names.js?v=23.90.91';
+import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.90.91';
+import { разобратьСообщение } from './render/msg-feed.js?v=23.90.91';
+import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.90.91';
+import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.90.91';
+import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.90.91';
+import { фотоПоИмени } from './avatars.js?v=23.90.91';
 import {
   этоИгрок, чатСИгроком, перехватИгрока, времяОтправки, строкаИгрока, найтиПереписку, дописатьВПереписку,
   удалитьСтрокуИгрока, промптОтвета, разобратьОтвет, применитьЗвонок, запомнитьПереписку,
@@ -32,16 +32,19 @@ import {
   имяФайлаСнимка, новыеСнимки, вписатьОписанияСнимков, именаИгрока,
   ответОтложен, отложитьОтвет, строкаОтложено, выключательОтложено,
   номерЗвонка, длительностьЗвонка, строкаЗвонка, промптЗвонка, разобратьЗвонок, разобратьЗвонокСТемой, запомнитьЗвонок, найтиЗвонок,
-} from './user-chat.js?v=23.90.90';
+} from './user-chat.js?v=23.90.91';
 
-import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.90.90';
-import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.90.90';
+import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.90.91';
+import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.90.91';
+import { пишемЧерезPhoneST, отправитьВPhoneST, печатаетPhoneST } from './phone-st-link.js?v=23.90.91';
 
 // Всё нужное из index.js (геттеры — значения живые): showHudToast,
 // последнийHUD, hudНомера, разборНомера, записатьПереписку, идётОтвет,
 // загрузитьПерегенерацию, buildHudLoreContext, getStContextSafe, текстСообщенияЧата.
 let основа = null;
 export function подключить(связь) { основа = связь; }
+/** «печатает…» в переписках Phone-ST: форк начал или кончил ответ (phone-st-link.js через index.js). */
+export function обновитьСтрокиPhoneST() { try { обновитьСтроки(); } catch (_) { /* карточки ещё нет */ } }
 
 const тост = (вид, заголовок, текст) => { try { основа.showHudToast(вид, заголовок, текст); } catch (_) { /* без уведомления */ } };
 const игрок = () => getSafeUserName();
@@ -64,7 +67,7 @@ function местоУзла(узел) {
   const тело = узел && узел.closest ? узел.closest('.hud-phone-subbody[data-user-chat]') : null;
   if (!тело) return null;
   if (тело.dataset.ucWhere === 'tp') return { где: 'tp', цель: тело.dataset.ucTarget || '', чат: тело.dataset.ucChat || '', тело, игрок: игрок() };
-  return { где: телефонУзла(тело), ключ: тело.dataset.chatKey || '', тело, игрок: игрок(), рука: тело.dataset.ucHand || '', имена: (() => { try { return JSON.parse(тело.dataset.ucNames || '[]'); } catch (_) { return []; } })() };
+  return { где: телефонУзла(тело), ключ: тело.dataset.chatKey || '', тело, игрок: игрок(), рука: тело.dataset.ucHand || '', gp: тело.dataset.gpKey || '', имена: (() => { try { return JSON.parse(тело.dataset.ucNames || '[]'); } catch (_) { return []; } })() };
 }
 // Чужая рука (phone-hand.js): строки уходят от владельца телефона, набрала их игрок.
 const отКого = (место) => (место && место.рука) || игрок();
@@ -330,6 +333,7 @@ async function отправитьТекст(бар) {
 
 /** Записать и через паузу попросить ответ. Карточка перерисуется — восстанавливаем чат. */
 async function отправить(узел, место, сообщения) {
+  if (черезPhoneST(место)) return отправитьЧерезPhoneST(узел, место, сообщения);
   const номер = номерУзла(узел);
   const печатал = !!(полеИз(узел.closest('.hud-phone-subbody')?.querySelector('.hud-phone-input-bar') || null));
   const ок = await записатьСтрокиИгрока(узел, место, сообщения);
@@ -340,6 +344,32 @@ async function отправить(узел, место, сообщения) {
   else запланироватьОтвет(ключ, номер, { ...место, тело: null });
   void вернутьЧат(номер, место, { поле: печатал });
   return true;
+}
+
+/*
+ * Переписка из Phone-ST при движке форка (phone-st-link.js): сообщение уходит
+ * через форк, как из его поля ввода, — SMS в чате, ответ генерирует он же.
+ * HUD-блок не меняется: карточка перерисуется по событию форка. Форк умеет
+ * текст и голосовые; остальное «+» в такой переписке не шлёт.
+ */
+const черезPhoneST = (место) => !!(место && место.gp && место.где !== 'tp' && !место.рука && пишемЧерезPhoneST());
+const МОЖНО_В_PHONE_ST = new Set(['text', 'voice', 'transfer']);
+async function отправитьЧерезPhoneST(узел, место, сообщения) {
+  const номер = номерУзла(узел);
+  if (основа.идётОтвет()) { тост('info', 'Переписка', 'Дождитесь конца ответа модели.'); return false; }
+  if (номер === null || номер !== основа.последнийHUD()) { тост('info', 'Переписка', 'Писать можно только в последнем HUD.'); return false; }
+  const м = сообщения[0] || {};
+  const текст = String(м.текст || '').trim();
+  if (сообщения.length !== 1 || м.файл || м.что || м.опрос || м.переслано || !текст || (м.вид && !МОЖНО_В_PHONE_ST.has(м.вид))) {
+    тост('info', 'Phone-ST', 'В переписки Phone-ST отсюда уходят текст и голосовые.');
+    return false;
+  }
+  const итог = await отправитьВPhoneST(место.gp, текст, { голос: м.вид === 'voice' });
+  // failed — сообщение уже в чате, не пришёл только ответ (об этом скажет сам форк):
+  // текст в поле не возвращаем, иначе он ушёл бы второй раз.
+  if (итог && (итог.ok || итог.reason === 'failed')) return true;
+  тост('info', 'Phone-ST', итог && итог.reason === 'busy' ? 'Телефон ещё ждёт прошлый ответ.' : 'Phone-ST сейчас не принимает сообщения.');
+  return false;
 }
 
 /* --- Ответ модели ------------------------------------------------------------------- */
@@ -669,6 +699,15 @@ function обновитьСтроки() {
     const тело = у.closest('.hud-phone-subbody');
     const номер = номерУзла(у);
     const место = тело && местоУзла(тело);
+    // Переписка Phone-ST: отвечает форк, и «печатает…» — его.
+    if (черезPhoneST(место)) {
+      // Имя переписки в HUD — имя контакта в форке; в группе — «Печатают…».
+      const кто = тело.hasAttribute('data-chat-group') ? '' : место.ключ;
+      if (печатаетPhoneST() === место.gp) вписатьСтроку(у, `<span class="hud-ask-typing"><i></i><i></i><i></i></span><span class="hud-uc-status-text">${escapeHtml(кто ? имяБезПриставки(кто) + ' печатает…' : 'Печатают…')}</span>`);
+      else { у.hidden = true; у.innerHTML = ''; }
+      у.classList.remove('is-later', 'is-live');
+      return;
+    }
     const найден = место && номер !== null ? ждут.get(ключМеста(номер, место)) : null;
     // Ожидание из другого чата или свайпа с тем же номером — не про этот экран.
     const з = найден && найден.чат === чатТаверны() && найден.сообщение === основа.getStContextSafe()?.chat?.[номер] && найден.свайп === свайпНомера(номер) ? найден : null;
@@ -1199,6 +1238,7 @@ async function отправитьВид(кнопка) {
   const л = кнопка.closest('.hud-uc-sheet');
   if (!место || !л) return;
   const вид = кнопка.dataset.kind;
+  if (черезPhoneST(место) && !МОЖНО_В_PHONE_ST.has(вид)) { тост('info', 'Phone-ST', 'В переписки Phone-ST отсюда уходят текст и голосовые.'); return; }
   const з = {};
   л.querySelectorAll('.hud-uc-f').forEach(п => { з[п.dataset.f] = String(п.value || '').trim(); });
   const м = { вид };

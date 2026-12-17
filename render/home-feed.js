@@ -11,15 +11,16 @@
 //     «жильё уже записано — hm не повторяй».
 // Расчёт — home-logic.js, вид — home.js.
 
-import { разборХода } from './carryover.js?v=23.90.90';
-import { namesLikelySame } from '../names.js?v=23.90.90';
-import { развернутьHUD } from '../offload.js?v=23.90.90';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.90.90';
-import { владелецИгрок } from '../phone-owner.js?v=23.90.90';
-import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.90.90';
-import { ходыКошелька } from './bank-feed.js?v=23.90.90';
-import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.90.90';
-import { разобратьДом, сводкаДома, напоминанияДома, ВИДЫ } from './home-logic.js?v=23.90.90';
+import { разборХода } from './carryover.js?v=23.90.91';
+import { namesLikelySame } from '../names.js?v=23.90.91';
+import { развернутьHUD } from '../offload.js?v=23.90.91';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.90.91';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.91';
+import { settings } from '../settings.js?v=23.90.91';
+import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.90.91';
+import { ходыКошелька } from './bank-feed.js?v=23.90.91';
+import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.90.91';
+import { разобратьДом, сводкаДома, напоминанияДома, ВИДЫ } from './home-logic.js?v=23.90.91';
 
 const ДЕНЬ = 864e5;
 const ГЛУБИНА = 300;
@@ -277,6 +278,175 @@ export function напоминанияДомов(чат, цель) {
     return итог;
   }
   return [];
+}
+
+// --- Счета «Дома» в банке Phone-ST -----------------------------------------
+// Кошелёк игрока ведёт Phone-ST: модель операций не пишет, игрок платит сам в
+// банке телефона. Чтобы не вбивать квитанцию руками, каждый счёт месяца HUD
+// кладёт в банк форка разовым платежом — как «Добавить платёж» там: название —
+// поставщик, сумма — к оплате, дата — срок (в срок форк скажет «Пора
+// оплатить»). «Внести платёж» в форке даёт операцию с тем же названием —
+// «Дом» узнаёт её и закрывает счёт. Наши платежи помечены полем hudHome.
+const МЕТКА_PHONE_ST = 'hudHome';
+const КЛЮЧ_ВЫСТАВЛЕНЫ = 'tavernosHudHomeBills';
+const КОД_ВАЛЮТЫ = {
+  '₽': 'RUB', 'руб': 'RUB', 'р': 'RUB', '$': 'USD', '€': 'EUR', '£': 'GBP', '¥': 'JPY', '₸': 'KZT',
+  '₴': 'UAH', 'br': 'BYN', '₺': 'TRY', '₹': 'INR', '₩': 'KRW', 'a$': 'AUD', 'c$': 'CAD', 'chf': 'CHF',
+};
+const кодВалюты = (в) => { const s = текст(в).toLowerCase().replace(/\.$/, ''); return КОД_ВАЛЮТЫ[s] || s.toUpperCase(); };
+const датаISO = (t) => new Date(t).toISOString().slice(0, 10);
+const банкPhoneST = () => {
+  try {
+    const б = globalThis.SillyTavern?.getContext?.()?.chatMetadata?.glassphone?.bank;
+    return б && typeof б === 'object' && !Array.isArray(б) ? б : null;
+  } catch (_) { return null; }
+};
+
+function связьБанка(д) {
+  if (!д || !д.св) return null;
+  let кош = null;
+  try { кош = телефонИгрокаИзPhoneST() ? кошелёкPhoneST() : null; } catch (_) { кош = null; }
+  const б = кош && банкPhoneST();
+  return б ? { б, банк: текст(кош.currency), совпала: !!д.валюта && кодВалюты(д.валюта) === кодВалюты(кош.currency) } : null;
+}
+
+/**
+ * Для экрана «Дома» на телефоне игрока: null — связи с банком форка нет;
+ * { валюта: true } — счета уходят в банк телефона; { валюта: false, банк } —
+ * банк в другой валюте, счета туда не кладём (доллары стали бы рублями).
+ */
+export function банкДомаPhoneST(д) {
+  const с = связьБанка(д);
+  return с ? { валюта: с.совпала, банк: с.банк } : null;
+}
+
+/**
+ * Свести счета «Дома» (д — из домТелефона, телефон игрока, последний ход) с
+ * разовыми платежами банка Phone-ST. Отдаёт то же, что банкДомаPhoneST, и
+ * для валюты true — счётов: сколько наших неоплаченных в банке.
+ */
+export function счетаДомаВPhoneST(д) {
+  const с = связьБанка(д);
+  if (!с || !с.совпала) return с ? { валюта: false, банк: с.банк } : null;
+  const б = с.б;
+  if (!Array.isArray(б.recurring)) б.recurring = [];
+  // Какие счета HUD уже выставлял — в своих метаданных чата: счёт, который
+  // игрок сам удалил в банке телефона, второй раз не появится.
+  let мета = null;
+  try { мета = globalThis.SillyTavern?.getContext?.()?.chatMetadata || null; } catch (_) { мета = null; }
+  const выставлены = мета && Array.isArray(мета[КЛЮЧ_ВЫСТАВЛЕНЫ]) ? мета[КЛЮЧ_ВЫСТАВЛЕНЫ] : [];
+  if (мета && !Array.isArray(мета[КЛЮЧ_ВЫСТАВЛЕНЫ])) мета[КЛЮЧ_ВЫСТАВЛЕНЫ] = выставлены;
+  if (свестиСчетаPhoneST(б.recurring, д.св, выставлены)) {
+    try { const ctx = globalThis.SillyTavern?.getContext?.(); (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) { /* сохранится со следующей записью чата */ }
+  }
+  return { валюта: true, банк: с.банк, счетов: б.recurring.filter(x => x && x[МЕТКА_PHONE_ST] && !x.paidAt).length };
+}
+
+/**
+ * Само сведение: recurring — массив платежей банка форка (меняется на месте),
+ * св — сводка «Дома», выставлены — ключи счетов, которые HUD уже клал в банк
+ * (меняется на месте). true — что-то поменяли. В названии счёта — месяц
+ * («Harbor Gas · 11.2026»): оплата старого долга не закроет счёт этого
+ * месяца (home-logic.js очкиОплаты).
+ */
+export function свестиСчетаPhoneST(recurring, св, выставлены = []) {
+  if (!Array.isArray(recurring) || !св || !Array.isArray(выставлены)) return false;
+  const б = { recurring };
+  const сейчас = св.сейчас;
+  const мНач = Date.UTC(new Date(сейчас).getUTCFullYear(), new Date(сейчас).getUTCMonth(), 1);
+  const нужные = new Map();
+  for (const к of св.конверты) {
+    if (!['wait', 'today', 'late', 'part'].includes(к.статус)) continue;
+    const сумма = Math.round((к.статус === 'part' ? к.остаток : к.сумма) * 100) / 100;
+    if (!(сумма > 0)) continue;
+    const дата = датаISO(к.срок);
+    const месяц = `${дата.slice(5, 7)}.${дата.slice(0, 4)}`;
+    нужные.set(к.ключ + '|' + дата.slice(0, 7), { name: `${текст(к.ti).slice(0, 30) || 'ЖКХ'} · ${месяц}`, amount: сумма, date: дата, day: Number(дата.slice(8)) });
+  }
+  let менял = false;
+  const запомнить = (ключ) => { if (!выставлены.includes(ключ)) { выставлены.push(ключ); менял = true; } };
+  const забыть = (ключ) => { const i = выставлены.indexOf(ключ); if (i >= 0) { выставлены.splice(i, 1); менял = true; } };
+  for (const р of б.recurring.filter(x => x && typeof x === 'object' && x[МЕТКА_PHONE_ST])) {
+    const н = нужные.get(р[МЕТКА_PHONE_ST]);
+    const оплачен = !!р.paidAt;
+    запомнить(р[МЕТКА_PHONE_ST]);
+    if (н) {
+      нужные.delete(р[МЕТКА_PHONE_ST]);
+      // Тариф или жильё поправили — неоплаченный счёт следует за «Домом».
+      if (!оплачен && (р.amount !== н.amount || р.name !== н.name || р.date !== н.date)) { Object.assign(р, н); менял = true; }
+      continue;
+    }
+    // Счёта этого месяца больше нет (оплачен иначе, жильё сменилось, свайп) —
+    // неоплаченный убираем. Долг прошлых месяцев остаётся в банке, пока его
+    // не оплатят; оплаченные храним три месяца.
+    const месяцСчёта = Date.parse(р.date || '');
+    const убрать = оплачен ? месяцСчёта < мНач - 92 * ДЕНЬ : !(месяцСчёта < мНач);
+    // Убрали сами — забываем: вернётся счёт (свайп назад) — выставим снова.
+    if (убрать) { б.recurring.splice(б.recurring.indexOf(р), 1); забыть(р[МЕТКА_PHONE_ST]); менял = true; }
+  }
+  for (const [ключ, н] of нужные) {
+    // Выставляли, а в банке его нет — игрок удалил сам: не навязываем.
+    if (выставлены.includes(ключ)) continue;
+    б.recurring.push({ id: 'hudhome-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), ...н, repeat: 'once', category: 'жильё', lastPaidMonth: null, [МЕТКА_PHONE_ST]: ключ });
+    запомнить(ключ);
+    менял = true;
+  }
+  // Память о старых месяцах не копится: держим последние 120 ключей.
+  if (выставлены.length > 120) { выставлены.splice(0, выставлены.length - 120); менял = true; }
+  return менял;
+}
+
+/**
+ * «Дом» телефона игрока в последнем ходе с HUD — для синхронизации с банком
+ * Phone-ST. Кошелёк — как на экране: из Phone-ST (там видны оплаты игрока).
+ */
+export function домИгрокаСейчас(чат) {
+  if (!Array.isArray(чат)) return null;
+  for (let j = чат.length - 1, n = 0; j >= 0 && n < 30; j--) {
+    const m = чат[j];
+    if (!m || m.is_user) continue;
+    n++;
+    let d = null;
+    try { d = разборХода(m); } catch (_) { d = null; }
+    if (!d) continue;
+    // Свой телефон игрока; если модель его не пишет (его ведёт Phone-ST) —
+    // пустой: жильё «Дом» найдёт в ходах раньше.
+    const т = телефоныХода(d).find(x => владелецИгрок(текст(x.owner) || '{{user}}')) || { owner: '{{user}}' };
+    // Целиком, как на экране последней карточки (сPhoneST): оплата в форке
+    // бывает и после последнего ответа модели.
+    let кош = null;
+    try { кош = кошелёкPhoneST(); } catch (_) { кош = null; }
+    return домТелефона(чат, j, кош ? { ...т, wallet: кош } : т, текст(т.owner) || '{{user}}', d.scene && d.scene['Дата']);
+  }
+  return null;
+}
+
+// Синхронизация — по событиям чата, а не при отрисовке: вкладку телефона HUD
+// собирает только по первому нажатию, а счёт должен прийти в форк сразу.
+let таймерСчетов = 0;
+export function синхронизироватьСчетаPhoneST() {
+  try {
+    if (settings.enablePhone === false || settings.phoneAppHome === false) return null;
+    return счетаДомаВPhoneST(домИгрокаСейчас(globalThis.SillyTavern?.getContext?.()?.chat));
+  } catch (e) { console.warn('[TavernOS HUD] счета «Дома» в Phone-ST:', e); return null; }
+}
+function позжеСчета(мс = 400) {
+  clearTimeout(таймерСчетов);
+  таймерСчетов = setTimeout(синхронизироватьСчетаPhoneST, мс);
+}
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function' && !globalThis.__hudHomeBillsReady) {
+  globalThis.__hudHomeBillsReady = true;
+  const подписаться = () => {
+    const ctx = globalThis.SillyTavern?.getContext?.();
+    const es = ctx?.eventSource, et = ctx?.eventTypes || ctx?.event_types;
+    if (!es || !et) return false;
+    for (const имя of ['CHARACTER_MESSAGE_RENDERED', 'MESSAGE_SWIPED', 'MESSAGE_EDITED', 'MESSAGE_DELETED', 'MESSAGE_UPDATED']) if (et[имя]) es.on(et[имя], () => позжеСчета());
+    // Phone-ST находится не сразу после открытия чата — вторая попытка позже.
+    if (et.CHAT_CHANGED) es.on(et.CHAT_CHANGED, () => { позжеСчета(1500); setTimeout(() => позжеСчета(), 5000); });
+    позжеСчета(3000);
+    return true;
+  };
+  if (!подписаться()) setTimeout(подписаться, 2000);
 }
 
 export { ВИДЫ };

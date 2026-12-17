@@ -688,7 +688,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.90**
+The latest version is **23.90.91**
+
+- HUD as the Phone-ST (Ness Fork) screen: the fork's chats, notifications and bank live in the HUD phone, and its apps sit in a "Phone-ST" folder on the home screen.
 
 - Home phone app: the home, its meters and utility bills, which HUD works out itself. The prompt for the model is now fully English with the Russian interface too.
 

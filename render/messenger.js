@@ -6,27 +6,28 @@
 // Вынесено из phone.js: тот разросся до девятисот строк и держал в себе
 // разом мессенджер, кошелёк, календарь и сборку самого аппарата.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText, адресДляCss } from '../utils.js?v=23.90.90';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.90';
-import { G_ICONS } from './icons.js?v=23.90.90';
-import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.90';
-import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.90.90';
-import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.90';
-import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.90';
-import { namesLikelySame } from '../names.js?v=23.90.90';
-import { settings } from '../settings.js?v=23.90.90';
-import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.90';
-import { фотоПоИмени } from '../avatars.js?v=23.90.90';
-import { чатСИгроком, ключЧерновика, адресФотоЗеркала, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата, ответОтложенНомера, ждётСПрошлых, строкаОтложено } from '../user-chat.js?v=23.90.90';
-import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.90';
-import { игрокДержит, рукаВкл } from '../phone-hand.js?v=23.90.90';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText, адресДляCss } from '../utils.js?v=23.90.91';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.91';
+import { G_ICONS } from './icons.js?v=23.90.91';
+import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.90.91';
+import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.90.91';
+import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.90.91';
+import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.90.91';
+import { namesLikelySame } from '../names.js?v=23.90.91';
+import { settings } from '../settings.js?v=23.90.91';
+import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.90.91';
+import { фотоПоИмени } from '../avatars.js?v=23.90.91';
+import { чатСИгроком, ключЧерновика, адресФотоЗеркала, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата, ответОтложенНомера, ждётСПрошлых, строкаОтложено } from '../user-chat.js?v=23.90.91';
+import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.91';
+import { игрокДержит, рукаВкл } from '../phone-hand.js?v=23.90.91';
+import { пишемЧерезPhoneST, печатаетPhoneST } from '../phone-st-link.js?v=23.90.91';
 
 /**
  * Строка ввода чата с игроком (user-chat-ui.js): лицо игрока, «+», поле
  * «Написать как …» и отправка. Пузыри игрока — слева: экран читает владелец.
  * Черновик владельца (модель: он недописал игроку) — строкой над полем.
  */
-export function строкаВводаИгрока({ где, чат, черновикВладельца = '', владелец = '', рука = '', номер = null, строки = null, имена = null }) {
+export function строкаВводаИгрока({ где, чат, черновикВладельца = '', владелец = '', рука = '', номер = null, строки = null, имена = null, phoneST = false, печатает = null }) {
   // Чужая рука: пишет игрок, но от имени владельца телефона — его лицо и подпись.
   const игрок = рука || getSafeUserName();
   const фото = адресДляCss(фотоПоИмени(игрок));
@@ -34,9 +35,16 @@ export function строкаВводаИгрока({ где, чат, черно�
   const черн = черновикИгрока(ключЧерновика(где, чат));
   const кто = escapeHtml(имяБезПриставки(игрок));
   // «Ответ потом» видно и сразу после перезагрузки, пока user-chat-ui.js не загружен.
-  const потом = ответОтложенНомера(номер, где, чат);
-  const раньше = !рука && ждётСПрошлых(номер, где, чат, строки, имена || [игрок]);
-  return '<div class="hud-uc-status' + (потом || раньше ? ' is-later' : '') + '"' + (раньше ? ' data-uc-unread="1"' : '') + (потом || раньше ? '>' + строкаОтложено(!потом) : ' hidden>') + '</div>'
+  // Переписка Phone-ST при движке форка: отвечает форк, «ответа потом» у неё нет.
+  const потом = !phoneST && ответОтложенНомера(номер, где, чат);
+  const раньше = !phoneST && !рука && ждётСПрошлых(номер, где, чат, строки, имена || [игрок]);
+  // Форк пишет ответ в эту переписку: «печатает…» сразу в разметке — карточку
+  // пересобирают и посреди ответа (прокрутка, перерисовка), строка не должна мигать.
+  // печатает — имя собеседника, '' — группа («Печатают…»), null — никто.
+  const статус = phoneST && печатает !== null
+    ? '<div class="hud-uc-status"><span class="hud-ask-typing"><i></i><i></i><i></i></span><span class="hud-uc-status-text">' + escapeHtml(печатает ? имяБезПриставки(печатает) + ' печатает…' : 'Печатают…') + '</span></div>'
+    : '<div class="hud-uc-status' + (потом || раньше ? ' is-later' : '') + '"' + (раньше ? ' data-uc-unread="1"' : '') + (потом || раньше ? '>' + строкаОтложено(!потом) : ' hidden>') + '</div>';
+  return статус
     + (рука ? '<div class="hud-uc-hand-note">✋ Пишете с телефона ' + кто + ' — от имени владельца</div>' : '')
     + (черновикВладельца ? '<div class="hud-uc-owner-draft">✎ ' + escapeHtml(имяБезПриставки(владелец)) + ' · не отправлено: «' + defeatWI(escapeHtml(черновикВладельца)) + '»</div>' : '')
     + '<div class="hud-phone-input-bar is-user-chat' + (черн ? ' has-text' : '') + '" data-uc-bar="1">'
@@ -84,6 +92,8 @@ export function кнопкиПузыря(пузырь) {
   const телоЧата = пузырь.closest('.hud-phone-subbody[data-user-chat]');
   // Свой телефон игрока работает и без «Переписки от лица игрока» — она про телефон персонажа.
   if (!телоЧата || (settings.userChat === false && !телоЧата.hasAttribute('data-uc-own'))) return '';
+  // Переписка Phone-ST при движке форка: её строки живут в форке, правят их там.
+  if (телоЧата.hasAttribute('data-gp-key') && пишемЧерезPhoneST()) return '';
   const кто = (пузырь.closest('.hud-msg-content')?.querySelector('.hud-msg-sender')?.textContent || '').trim();
   let имена = [getSafeUserName()];
   try { const из = JSON.parse(пузырь.closest('.hud-phone-subbody[data-user-chat]').dataset.ucNames || '[]'); if (Array.isArray(из) && из.length) имена = из; } catch (_) { /* только имя персоны */ }
@@ -260,7 +270,7 @@ export function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, ко�
 
     // Для Phone-ST MMS означает именно «персонаж отправил игроку».
     const диалогИгрока = !isGroupChat && участникИгрок;
-    chatBodies += `<div class="hud-phone-subbody"${диалогИгрока ? ' data-shot-player-chat="1"' : ''} id="subchat-${uid}-${idx}" data-chat-key="${escapeHtml(rawChatName)}" data-read-owner="${escapeHtml(activeOwner)}"${isGroup ? ' data-chat-group="1"' : ''}${сИгроком ? ` data-user-chat="1"${пишетСам ? ' data-uc-own="1"' : ''} data-uc-names="${escapeHtml(JSON.stringify(именаИгрокаЗдесь))}"` : рукой ? ` data-user-chat="1" data-uc-hand="${escapeHtml(activeOwner)}" data-uc-names="${escapeHtml(JSON.stringify([activeOwner]))}"` : ''}>
+    chatBodies += `<div class="hud-phone-subbody"${диалогИгрока ? ' data-shot-player-chat="1"' : ''} id="subchat-${uid}-${idx}" data-chat-key="${escapeHtml(rawChatName)}"${chatObj.gpKey ? ` data-gp-key="${escapeHtml(chatObj.gpKey)}"` : ''} data-read-owner="${escapeHtml(activeOwner)}"${isGroup ? ' data-chat-group="1"' : ''}${сИгроком ? ` data-user-chat="1"${пишетСам ? ' data-uc-own="1"' : ''} data-uc-names="${escapeHtml(JSON.stringify(именаИгрокаЗдесь))}"` : рукой ? ` data-user-chat="1" data-uc-hand="${escapeHtml(activeOwner)}" data-uc-names="${escapeHtml(JSON.stringify([activeOwner]))}"` : ''}>
       <div class="hud-phone-header"><span class="hud-phone-back">⟨</span>${avaFace(имяДляФото(displayChatName, личность), 'hud-phone-head-ava', `linear-gradient(150deg, ${avaColor}, rgba(0,0,0,.55))`, '', displayChatName)}<div class="hud-phone-title-group" ${chatObj.participants ? 'style="cursor:pointer;" title="Нажми, чтобы увидеть участников"' : ''}><span class="hud-phone-name">${имяКонтактаHTML(displayChatName, личность)}${chatObj.participants ? ' <span style="font-size:0.8em; opacity:0.7;">▾</span>' : ''}</span>${строкаВСети}${личность && личность.ложное ? ложноеИмяHTML(личность) : ''}${chatObj.participants ? `<div class="hud-phone-participants-list">${G_ICONS.people} Участники: ${участникиHTML(chatObj.participants, контакты)}</div>` : ''}</div><span class="hud-phone-options" data-chat-bg="${ключФона}" role="button" tabindex="0" aria-label="Фон этого чата" title="Фон этого чата">⋮</span></div>
       <div class="hud-phone-chat-area${isGroupChat ? ' is-group' : ''}" data-bgk="${ключФона}">`;
 		
@@ -275,7 +285,7 @@ export function buildMessengerHTML(chatsMap, uid, mainCharName, sceneDate, ко�
       chatBodies += `<div class="hud-uc-regen-row"><button type="button" class="hud-uc-regen" data-uc="regen" title="Попросить другой ответ. Пока он печатается, его можно отменить — вернётся прежний">${ЗНАЧОК_ЗАНОВО}<span>Другой ответ</span></button></div>`;
     }
     if (лента.блокировка) chatBodies += `</div><div class="hud-phone-input-bar is-blocked">${заКадромHTML(лента.блокировка, лента.блокировка.время)}</div></div>`;
-    else if (сИгроком) chatBodies += `</div>${строкаВводаИгрока({ где: телефонЧата, чат: rawChatName, черновикВладельца: activeDraft, владелец: activeOwner, номер, строки: ms, имена: именаИгрокаЗдесь })}</div>`;
+    else if (сИгроком) chatBodies += `</div>${строкаВводаИгрока({ где: телефонЧата, чат: rawChatName, черновикВладельца: activeDraft, владелец: activeOwner, номер, строки: ms, имена: именаИгрокаЗдесь, phoneST: !!chatObj.gpKey && пишемЧерезPhoneST(), печатает: chatObj.gpKey && печатаетPhoneST() === chatObj.gpKey ? (isGroup ? '' : rawChatName) : null })}</div>`;
     else if (рукой) chatBodies += `</div>${строкаВводаИгрока({ где: телефонЧата, чат: rawChatName, черновикВладельца: activeDraft, владелец: activeOwner, рука: activeOwner, номер })}</div>`;
     else chatBodies += `</div><div class="hud-phone-input-bar"><span class="hud-phone-attach">+</span><div class="hud-phone-inputfield ${activeDraft ? 'draft-active' : 'placeholder'}">${activeDraft ? escapeHtml(activeDraft) : 'Сообщение...'}</div><span class="hud-phone-send disabled">↑</span></div></div>`;
   });

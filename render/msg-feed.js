@@ -12,11 +12,11 @@
 // оказываются рядом вчерашнее «22:30» и сегодняшнее «08:30», и без подписи
 // «Вчера» это читается как один разговор подряд.
 
-import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.90.90';
-import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.90.90';
-import { avaFace } from './phone-common.js?v=23.90.90';
-import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.90.90';
-import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.90.90';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.90.91';
+import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.90.91';
+import { avaFace } from './phone-common.js?v=23.90.91';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.90.91';
+import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.90.91';
 
 // Один человек в переписке под разными подписями: «Грей» и «Профессор Грей»,
 // «Butler» и «Private Butler», «Damian» и «THE LANTERNS Damian Hartley».

@@ -8,13 +8,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки } from '../utils.js?v=23.90.90';
-import { settings } from '../settings.js?v=23.90.90';
-import { namesLikelySame } from '../names.js?v=23.90.90';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.90';
-import { запущенноеУ, срокиНитей, добавитьПодсказку, отметкаПоследствия, отметитьПоследствие } from '../turn-notes.js?v=23.90.90';
-import { раскрывашка } from './fold.js?v=23.90.90';
-import { срокНити, частиНити, моментСцены, текущийХодСроков, ключСрока } from './thread-due.js?v=23.90.90';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки } from '../utils.js?v=23.90.91';
+import { settings } from '../settings.js?v=23.90.91';
+import { namesLikelySame } from '../names.js?v=23.90.91';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.91';
+import { запущенноеУ, срокиНитей, добавитьПодсказку, отметкаПоследствия, отметитьПоследствие } from '../turn-notes.js?v=23.90.91';
+import { раскрывашка } from './fold.js?v=23.90.91';
+import { срокНити, частиНити, моментСцены, текущийХодСроков, ключСрока } from './thread-due.js?v=23.90.91';
 
 const ДЕНЬ = 864e5;
 // Пороги: «накопленное», а не плохой час.
