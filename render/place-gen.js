@@ -12,14 +12,15 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.90.92-omega.1';
-import { settings } from '../settings.js?v=23.90.92-omega.1';
-import { т } from '../i18n.js?v=23.90.92-omega.1';
-import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.90.92-omega.1';
-import { связьПраздников } from './holiday-lore.js?v=23.90.92-omega.1';
-import { отправить, текстОтвета, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, ЛОР_СИМВОЛОВ, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.90.92-omega.1';
-import { историяДляПраздника } from './holiday-day.js?v=23.90.92-omega.1';
-import { частиАдреса, разобратьМесто, сохранитьМесто, местаЧата } from './place-lore.js?v=23.90.92-omega.1';
+import { escapeHtml } from '../utils.js?v=23.90.93-omega.1';
+import { лорТекстом } from './lore-share.js?v=23.90.93-omega.1';
+import { settings } from '../settings.js?v=23.90.93-omega.1';
+import { т } from '../i18n.js?v=23.90.93-omega.1';
+import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.90.93-omega.1';
+import { связьПраздников } from './holiday-lore.js?v=23.90.93-omega.1';
+import { отправить, текстОтвета, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.90.93-omega.1';
+import { историяДляПраздника } from './holiday-day.js?v=23.90.93-omega.1';
+import { частиАдреса, разобратьМесто, сохранитьМесто, местаЧата } from './place-lore.js?v=23.90.93-omega.1';
 
 function контекст() { try { return globalThis.SillyTavern?.getContext?.() || null; } catch (_) { return null; } }
 function сохранитьНастройки() { try { связьПраздников().сохранить?.(); } catch (_) { /* не критично */ } }
@@ -179,7 +180,7 @@ export async function открытьПравилаМеста({ адрес = '', 
         const имена = [...окно.querySelectorAll('.hud-holgen-book input:checked')].map(и => и.value);
         const записи = имена.length && с.лорбуки ? await с.лорбуки(имена, '', true) : [];
         signal.throwIfAborted();
-        лор = записи.map(к => `## ${к.name}\n${к.entries.join('\n\n')}`).join('\n\n').slice(0, ЛОР_СИМВОЛОВ);
+        лор = лорТекстом(записи);
       }
       const { system, user } = промптМеста({
         место, адрес, карточка: карта ? `${карта.name}\n${карта.text}` : '', персона, лор, история, дата, время,

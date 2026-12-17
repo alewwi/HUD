@@ -411,6 +411,27 @@ const лоно = { sc: { Dt: '01.03.2027' }, cs: [
 }
 
 {
+  // Выключенные записи в канон не идут: disable и disabled у книг Таверны, enabled: false у книги карточки.
+  const C = await м('render/canon.js');
+  const было = globalThis.SillyTavern.getContext;
+  const ctx = { ...контекст, chatMetadata: { world_info: 'Книга2' }, getCurrentChatId: () => 'Выкл',
+    characters: [{ name: 'Глеб', data: { description: 'Глеб — высокий брюнет.', character_book: { entries: [
+      { keys: ['Глеб'], content: 'Глеб носит очки.', enabled: true },
+      { keys: ['Глеб'], content: 'Глеб носит шляпу-котелок.', enabled: false }] } } }],
+    eventSource: { on() {} }, eventTypes: {},
+    loadWorldInfo: async () => ({ entries: {
+      1: { key: ['Глеб'], content: 'Глеб водит мотоцикл.' },
+      2: { key: ['Глеб'], content: 'Глеб боится собак.', disable: true },
+      3: { key: ['Глеб'], content: 'Глеб играет на тубе.', disabled: true },
+      4: { key: ['Глеб'], content: 'Глеб пишет левой рукой.', enabled: false } } }) };
+  globalThis.SillyTavern.getContext = () => ctx;
+  await C.подтянутьЛор({ заново: true });
+  const канон = C.канонОблика('Глеб').join('\n');
+  проверить('канон: включённые записи есть, выключенные — нет', /очки/.test(канон) && /мотоцикл/.test(канон) && !/котелок|собак|тубе|левой/.test(канон), канон);
+  globalThis.SillyTavern.getContext = было;
+}
+
+{
   // Ревизия: закрытая сцена в режимах без заметки хода — только её круг.
   const чат = новыйЧат();
   чат.push({ is_user: true, mes: 'ход' });

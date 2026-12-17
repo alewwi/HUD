@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.92-omega.1**
+Test branch `omegaverse` — **23.90.93-omega.1**
+
+- Lorebooks in holidays, places, storefronts and music go to the model whole: every selected book, with no limit.
 
 - On the way, Food, Shop and Home are always in the character's phone, and lorebooks reach the model again in holidays, places, storefronts and music.
 

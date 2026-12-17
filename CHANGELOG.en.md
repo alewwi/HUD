@@ -4,6 +4,13 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.93-omega.1 — 2026-12-18
+
+- Fixed: the World holidays window, holiday Preparation, the holiday window from the calendar, Local rules and power, and Build storefront and Build catalog in Food and Shop cut lorebooks at 40 thousand characters. A big first book took the whole limit, and the second selected book never reached the model. Now every enabled entry of the selected books goes whole, with no limit. Big books make the request longer: if the model complains about the length, untick the extra books in the window.
+- Fixed: Music took no more than 5000 characters from lorebooks, and if the first entry was longer, no lorebook went at all. Now every enabled entry goes whole.
+- Fixed: disabled entries of a book built into a character card got into the character descriptions HUD takes from cards and lorebooks (looks, phone contacts). Now disabled entries stay out.
+- Fixed: the taxi map in On the way showed Russian street names (Nevsky Ave) even when the scene was in another country. Now it shows ordinary street names of an English-speaking city, in the interface language.
+
 ## 23.90.92-omega.1 — 2026-12-18
 
 - The character's phone now always has On the way, Food, Shop and Home, like Health. Until the model writes anything there, they are empty: "Nothing on the way right now", "No food orders yet", "No purchases yet", "No home on file yet". Before, the character had none of these apps until the model wrote an order or a home for them.
