@@ -83,7 +83,12 @@ const полный = M.промптМузыки({ сцена, части: ['soun
 const простой = M.промптМузыки({ сцена: { ...сцена, эра: 'medieval' }, части: ['soundtrack', 'scene'] });
 проверить('запрос: без радио и мемов — как раньше', !/"radio"/.test(простой.system) && !/MEME/.test(простой.system) && !/LANGUAGE/.test(простой.system));
 const сТелефоном = M.промптМузыки({ сцена, части: ['soundtrack', 'scene', 'phone'], телефон: { владелец: 'Damian', о: '', прежние: [], вкус: вкусТелефона } });
-проверить('запрос: у телефона свой вкус', /- phone: Tracks marked as liked in Damian's phone/.test(сТелефоном.system));
+{
+  const сЛором = M.промптМузыки({ сцена, части: ['soundtrack', 'scene'], контекст: { лор: [{ name: 'Мир', entries: [{ uid: 1, content: 'В баре играет\nджаз-бэнд.' }, { uid: 2, content: '' }] }] } });
+  const весь = сЛором.system + '\n' + сЛором.user;
+  проверить('запрос: лорбук — текстом записей, без «[object Object]»', /- В баре играет джаз-бэнд\./.test(весь) && !/object Object/.test(весь), весь.slice(-400));
+}
+проверить('запрос: у телефона свой вкус',/- phone: Tracks marked as liked in Damian's phone/.test(сТелефоном.system));
 
 // --- Разбор -------------------------------------------------------------------------
 const ответ = M.разобратьОтвет('{"label":"бар","soundtrack":[{"artist":"A","title":"B"}],"scene":{"source":"радио в баре","radio":"russian pop!!","country":"ru","tracks":[]}}');

@@ -124,7 +124,8 @@ const тел = PH.buildPhoneTabsHTML({}, 'phone-z', true, 'Вера', { owner: '
 проверить('свой телефон: «В пути», «Еда», «Товары» на рабочем столе', ['trips', 'food', 'goods'].every(a => тел.includes(`data-phone-app="${a}"`)));
 settings.phoneOwner = 'char';
 const телП = PH.buildPhoneTabsHTML({}, 'phone-y', true, 'Глеб', { owner: 'Глеб', wallet: {} }, '17.12.2026', '20:40', [], { mesId: 3 });
-проверить('телефон персонажа без его заказов — без «Еды» и «Товаров»', !телП.includes('data-phone-app="food"') && !телП.includes('data-phone-app="goods"'));
+проверить('телефон персонажа: «В пути», «Еда», «Товары», «Дом» есть и без его заказов', ['trips', 'food', 'goods', 'home'].every(a => телП.includes(`data-phone-app="${a}"`)));
+проверить('телефон персонажа без записей — внутри пусто, без витрины и кнопок заказа', /Заказов еды пока нет/.test(телП) && /Покупок пока нет/.test(телП) && /Сейчас ничего не едет/.test(телП) && /Жильё пока не записано/.test(телП) && !/c-regen|Витрину соберёт|Каталог соберёт|data-act="newform"|data-act="c-quick"/.test(телП));
 settings.phoneOwner = былВладелец;
 
 // --- Этап Б: заказы модели (phn.or) ------------------------------------------------
@@ -148,6 +149,8 @@ settings.phoneOwner = былВладелец;
   const пГлеб = (mesId, T) => ({ mesId, live: true, own: false, ownerName: 'Глеб', userName: 'Вера', people: [{ n: 'Вера', place: '' }], sceneDate: '17.12.2026', sceneTime: T, weather: 'ясно', balance: NaN, currency: '₽' });
   const э1 = D.приложениеДоставки('trips', 'phone-g', пГлеб(1, '20:05'));
   проверить('Б: в телефоне Глеба — его такси и вызов полиции, неизвестный вид пропущен', /Яндекс Go/.test(э1) && /Полиция|102/.test(э1) && !/Луна/.test(э1), э1.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 900));
+  const еГ = D.приложениеДоставки('food', 'phone-g', пГлеб(1, '20:05')), тГ = D.приложениеДоставки('goods', 'phone-g', пГлеб(1, '20:05'));
+  проверить('Б: «Еда» Глеба — его заказ, без витрины; «Товары» — пусто', /пионов/.test(еГ) && /data-back="eat"/.test(еГ) && !/c-regen|Витрину соберёт|Заказов еды пока нет/.test(еГ) && /Покупок пока нет/.test(тГ), еГ.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 300));
   проверить('Б: метаданные чата заказами модели не засоряются', !(контекст.chatMetadata.tavernosHudDelivery && контекст.chatMetadata.tavernosHudDelivery.orders.length));
   const пВера = (mesId, T) => ({ mesId, live: true, own: true, ownerName: 'Вера', userName: 'Вера', people: [{ n: 'Глеб', place: '' }], sceneDate: '17.12.2026', sceneTime: T, weather: 'ясно', balance: 1000, currency: '₽' });
   const вРано = D.приложениеДоставки('trips', 'phone-v', пВера(1, '20:05'));
