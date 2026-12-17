@@ -1,0 +1,113 @@
+/* TavernOS HUD — папка «Phone-ST» в телефоне игрока (phone-st-apps.js):
+   приложения форка и окно, в котором работает его экран. Внутри окна всё
+   рисует Phone-ST своими стилями; здесь — папка, значки и рамка окна. */
+
+/* Значок папки: стеклянный квадрат, внутри до девяти «окошек» в цветах форка */
+.hud-phone-app > span:has(> .hud-gp-folder) { padding: 0; }
+.hud-gp-folder {
+  display: grid;
+  grid-template-columns: repeat(3, 10px);
+  grid-auto-rows: 10px;
+  gap: 3px;
+  place-content: center;
+  width: 100%;
+  height: 100%;
+}
+.hud-gp-folder > b {
+  border-radius: 3px;
+  background: var(--gp-c, #7d8592);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .25);
+}
+.hud-gp-title-ico {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 5px);
+  gap: 2px;
+  vertical-align: -1px;
+  margin-right: 2px;
+}
+.hud-gp-title-ico::before,
+.hud-gp-title-ico::after {
+  content: "";
+  grid-column: span 2;
+  height: 5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, currentColor 0 5px, transparent 5px 7px, currentColor 7px);
+  opacity: .8;
+}
+
+/* Открытая папка: сетка приложений */
+.hud-gp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  gap: 14px 6px;
+  padding: 4px 0 2px;
+}
+.hud-gp-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hud-gp-ico {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(160deg, color-mix(in oklab, var(--gp-c, #7d8592) 100%, #fff 18%), var(--gp-c, #7d8592) 60%, color-mix(in oklab, var(--gp-c, #7d8592) 100%, #000 22%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 3px 10px rgb(0 0 0 / .28);
+  transition: translate .15s ease, scale .12s ease, box-shadow .15s ease;
+}
+/* Значок — <i> Font Awesome; в сообщении Таверна красит <i> цветом курсива */
+.hud-gp-ico > i { color: #fff; font-size: 19px; font-style: normal; text-shadow: 0 1px 2px rgb(0 0 0 / .25); }
+.hud-gp-app small {
+  max-width: 100%;
+  font-size: 10.5px;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: .9;
+}
+.hud-gp-app:active .hud-gp-ico { scale: .96; }
+.hud-gp-app:focus-visible { outline: none; }
+.hud-gp-app:focus-visible .hud-gp-ico { outline: 2px solid var(--hud-accent, #c31f38); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-gp-app:hover .hud-gp-ico { translate: 0 -2px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 6px 14px rgb(0 0 0 / .32); }
+}
+.hud-gp-apps > .hud-gp-note {
+  margin: 16px 2px 0;
+  font-size: 11px;
+  line-height: 1.45;
+  opacity: .6;
+  text-wrap: pretty;
+}
+
+/* Окно приложения: экран форка от края до края, до полоски «домой».
+   Своей строки «‹ Phone-ST» в окне нет: назад ведёт стрелка самого
+   приложения (с его главного экрана — в папку), одна стрелка вместо двух. */
+.hud-phone-app-view.is-gp-window.active { display: flex; flex-direction: column; padding-bottom: 46px; }
+.hud-phone-app-view.is-gp-window > .hud-phone-app-title { display: none; }
+.hud-gp-window {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-inline: calc(var(--hud-av-px, 12px) * -1);
+  overflow: hidden;
+}
+.hud-gp-window[hidden] { display: none; }
+.hud-gp-host { position: absolute; inset: 0; overflow: hidden; }
+/* Узкое окно: экран форка в своей ширине, уменьшенный масштабом (phone-st-apps.js) */
+.hud-gp-host.is-zoomed > #gp-phone.gp-mounted {
+  zoom: var(--hud-gp-z, 1);
+  width: var(--hud-gp-w, 100%) !important;
+  height: var(--hud-gp-h, 100%) !important;
+}

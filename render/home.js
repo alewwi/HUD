@@ -2,9 +2,9 @@
 // счётчики-барабаны, конверты счетов и годовой перерасчёт. Логика —
 // home-logic.js, данные из чата — home-feed.js, стиль — css/home.css.
 // Подписи по-русски, английский — словарь i18n-en.js.
-import { ВИДЫ } from './home-logic.js?v=23.90.90-omega.1';
-import { escapeHtml } from '../utils.js?v=23.90.90-omega.1';
-import { язык } from '../i18n.js?v=23.90.90-omega.1';
+import { ВИДЫ } from './home-logic.js?v=23.90.91-omega.1';
+import { escapeHtml } from '../utils.js?v=23.90.91-omega.1';
+import { язык } from '../i18n.js?v=23.90.91-omega.1';
 
 const esc = (s) => escapeHtml(String(s ?? ''));
 const МЕС = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
@@ -63,6 +63,7 @@ const P = {
   wash: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6.5h2"/>',
   ac: '<rect x="3.5" y="5" width="17" height="7" rx="2"/><path d="M7 15.5c0 1.6-1 2-1 3.5M12 15.5v4M17 15.5c0 1.6 1 2 1 3.5"/>',
   key: '<circle cx="8" cy="12" r="3.6"/><path d="M11.6 12H20.5M17 12v3M20 12v2.2"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.3h3"/>',
 };
 const ико = (имя, класс = '') => `<svg class="hud-home-ico ${класс}" viewBox="0 0 24 24" aria-hidden="true">${P[имя] || P.house}</svg>`;
 
@@ -211,8 +212,11 @@ function перерасчёт(п, валюта, i) {
   </section>`;
 }
 
-/** Весь экран «Дом». место: { ad, город, площадь }. */
-export function приложениеДома(св, валюта, место = {}) {
+/**
+ * Весь экран «Дом». место: { ad, город, площадь }. банк — связь с банком
+ * Phone-ST на телефоне игрока (home-feed.js банкДомаPhoneST) или null.
+ */
+export function приложениеДома(св, валюта, место = {}, банк = null) {
   if (!св) return `<div class="hud-home is-empty">${ико('house', 'is-house')}<p>Жильё пока не записано.</p><small>Когда в истории появится дом или квартира, модель запишет, кто там живёт и какие счета приходят, а HUD будет считать расход и сроки.</small></div>`;
   const аренда = св.вАренде.length ? `<p class="hud-home-rent">${ико('key')}<span><span>В аренде:</span> ${перечень(св.вАренде.map(в => ВИДЫ[в].коротко), ', ')}</span></p>` : '';
   return `<div class="hud-home">
@@ -220,8 +224,17 @@ export function приложениеДома(св, валюта, место = {}
     ${св.перерасчёты.map((п, i) => перерасчёт(п, валюта, i)).join('')}
     ${счётчики(св, валюта)}
     <section class="hud-home-sec"><h4 class="hud-home-cap"><span>Счета</span><small>${св.конверты.filter(к => к.статус === 'late' || к.статус === 'part').length ? 'есть долг' : 'откройте конверт'}</small></h4>
-      <div class="hud-home-envs">${св.конверты.map((к, i) => конверт(к, валюта, i)).join('')}</div>${аренда}</section>
+      <div class="hud-home-envs">${св.конверты.map((к, i) => конверт(к, валюта, i)).join('')}</div>${аренда}${строкаБанка(банк, валюта)}</section>
   </div>`;
+}
+
+// Кошелёк игрока ведёт Phone-ST: счета месяца уходят туда разовыми платежами.
+function строкаБанка(банк, валюта) {
+  if (!банк) return '';
+  const т = банк.валюта
+    ? 'Счета приходят в банк телефона Phone-ST — платите там'
+    : `Банк Phone-ST в ${банк.банк || '?'}, а счета в ${валюта || '?'}: смените валюту банка, и счета будут приходить туда`;
+  return `<p class="hud-home-rent hud-home-bank${банк.валюта ? '' : ' is-off'}">${ико('phone')}<span>${esc(т)}</span></p>`;
 }
 
 // Касание на телефоне включает анимацию хозяина, следующее — выключает.

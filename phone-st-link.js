@@ -15,9 +15,10 @@
 // связи нет, HUD ведёт телефон и кошелёк сам, как без него.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.90-omega.1';
-import { собратьСообщение } from './block-edit.js?v=23.90.90-omega.1';
-import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.90.90-omega.1';
+import { settings } from './settings.js?v=23.90.91-omega.1';
+import { собратьСообщение } from './block-edit.js?v=23.90.91-omega.1';
+import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.90.91-omega.1';
+import { естьТелефоны } from './era.js?v=23.90.91-omega.1';
 
 let модуль = null;     // state.js Phone-ST
 let папкаPhoneST = '';
@@ -129,6 +130,157 @@ export const связьPhoneST = () => !!модуль && settings.phoneSTLink !=
 /** Телефон {{user}} по настройке «Чей телефон» есть — ему и достаются данные Phone-ST. */
 export const телефонИгрокаИзPhoneST = () => связьPhoneST() && чейТелефон() !== 'char';
 
+/* --- Движок Ness Fork: телефон без своего экрана ------------------------------------ */
+// Форк с engine-api.js даёт window.glassPhoneEngine: сам генерирует, хранит и
+// подсказывает модели, а показать себя может чужим экраном. HUD подключается
+// экраном, только когда в HUD есть телефон игрока (связь включена, «Чей
+// телефон» — не только персонажа): иначе форк спрятал бы свой телефон, а
+// показать его было бы негде. Прячет ли форк свой экран — решает игрок
+// (настройка форка externalScreen, она же переключатель в HUD).
+export function движокPhoneST() {
+  const д = globalThis.glassPhoneEngine;
+  return д && typeof д === 'object' && Number(д.apiVersion) >= 1 && typeof д.sendSms === 'function' && typeof д.on === 'function' ? д : null;
+}
+const ЭКРАН_HUD = { id: 'tavernos-hud', name: 'TavernOS HUD' };
+let подключён = null, отписки = [], печатает = null, связьЭкрана = null, таймерПерерисовки = 0;
+/** Ключ переписки Phone-ST, где сейчас «печатают» (ответ генерирует форк), или null. */
+export const печатаетPhoneST = () => (подключён ? печатает : null);
+/** Свой экран форка спрятан: телефон игрока показывает только HUD. */
+export function экранPhoneSTвHUD() {
+  const д = движокPhoneST();
+  try { return !!д && подключён === д && д.externalScreenActive() === true; } catch (_) { return false; }
+}
+/** Переписку пишем через форк: тот же путь, что у его поля ввода (SMS, ответ, инструкция модели). */
+export const пишемЧерезPhoneST = () => !!движокPhoneST() && подключён === движокPhoneST() && телефонИгрокаИзPhoneST();
+
+function отключитьЭкран() {
+  for (const off of отписки) { try { off(); } catch (_) { /* уже отписан */ } }
+  отписки = [];
+  try { подключён?.detachScreen(ЭКРАН_HUD.id); } catch (_) { /* форк выгружен */ }
+  подключён = null; печатает = null;
+}
+
+function перерисоватьПозже() {
+  clearTimeout(таймерПерерисовки);
+  таймерПерерисовки = setTimeout(async () => {
+    try { await связьЭкрана?.перерисовать?.(); } catch (e) { console.warn('[TavernOS HUD] Phone-ST: перерисовка', e); }
+    // Новая карточка рисуется без «печатает…» — возвращаем строку, пока форк пишет ответ.
+    if (печатает) строкиПечатает();
+  }, 200);
+}
+function строкиПечатает() {
+  try { связьЭкрана?.строки?.(); } catch (_) { /* строка обновится с карточкой */ }
+  setTimeout(() => { if (печатает) { try { связьЭкрана?.строки?.(); } catch (_) { /* то же */ } } }, 300);
+}
+
+// Уведомление форка — тостом HUD. Нажатие ведёт в переписку или к действию форка (звонок).
+function уведомить(д, с) {
+  const текст = String(с?.text || '').trim();
+  if (!текст || !связьЭкрана?.тост) return;
+  const i = текст.indexOf(': ');
+  const [заголовок, суть] = i > 0 && i < 42 ? [текст.slice(0, i), текст.slice(i + 2)] : ['Телефон', текст];
+  const тост = связьЭкрана.тост(с.threadKey && !с.action ? 'message' : 'info', заголовок, суть);
+  if (!тост || !(с.threadKey || с.action)) return;
+  тост.classList.add('is-action');
+  тост.setAttribute?.('role', 'button');
+  тост.setAttribute?.('tabindex', '0');
+  const нажать = () => {
+    if (с.action) д.runNotice(с.id);
+    else открытьИзPhoneST(с.threadKey);
+    тост.remove();
+  };
+  тост.addEventListener('click', нажать, { once: true });
+  тост.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); нажать(); } });
+}
+
+function открытьИзPhoneST(ключ, app = null) {
+  const д = движокPhoneST();
+  // Звонков и части приложений в HUD нет — их показывает сам форк.
+  if (ключ && String(ключ).startsWith('call:')) { д?.openOwnScreen(ключ); return; }
+  // Приложение форка (уведомление Instagram, кнопка «открыть телефон» уже в
+  // приложении): без пары в HUD — окно в папке Phone-ST; с парой (заметки,
+  // календарь…) данных форка в HUD пока нет — его свой экран.
+  const приложение = !ключ && app && !['list', 'home', 'lock'].includes(String(app)) ? String(app) : null;
+  if (приложение && !связьЭкрана?.вПапке?.(приложение)) { д?.openOwnScreen(null); return; }
+  let открыт = false;
+  try { открыт = связьЭкрана?.открыть?.(ключ || null, приложение) === true; } catch (_) { открыт = false; }
+  if (!открыт) д?.openOwnScreen(ключ || null);
+}
+
+/** Подключиться экраном к движку форка или отключиться — по настройкам и наличию движка. */
+export function сверитьЭкранPhoneST() {
+  const д = движокPhoneST();
+  // Телефон HUD выключен или эпоха без телефонов — экран остаётся у форка:
+  // иначе он спрятал бы свою кнопку, а показать его было бы негде.
+  const нужен = !!д && телефонИгрокаИзPhoneST() && settings.enablePhone !== false && естьТелефоны();
+  обновитьГалкуЭкрана();
+  if (подключён && (подключён !== д || !нужен)) { отключитьЭкран(); перерисоватьПозже(); }
+  if (!нужен || подключён === д) return;
+  try { д.attachScreen(ЭКРАН_HUD); } catch (e) { console.warn('[TavernOS HUD] Phone-ST: экран не подключился', e); return; }
+  подключён = д;
+  отписки = [
+    д.on('changed', перерисоватьПозже),
+    д.on('typing', (с) => { печатает = с && с.key ? String(с.key) : null; строкиПечатает(); }),
+    д.on('notify', (с) => уведомить(д, с)),
+    д.on('open', (с) => открытьИзPhoneST(с && с.threadKey, с && с.app)),
+    д.on('screen', перерисоватьПозже),
+  ];
+  // Окно приложений (phone-st-apps.js): внутри нажали «домой» — назад к папке.
+  // Старый движок без окна события не знает — подписка просто молчит.
+  отписки.push(д.on('home', () => { try { связьЭкрана?.домой?.(); } catch (_) { /* окно уже закрыто */ } }));
+  включитьЭкранОднажды(д);
+  перерисоватьПозже();
+}
+
+// HUD нашёл форк впервые — сам прячет его экран: телефон игрока один, в HUD.
+// Только один раз: выключили галку потом — так и остаётся.
+function включитьЭкранОднажды(д) {
+  if (settings.phoneSTScreenAuto) return;
+  try { if (д.externalScreen() !== true) д.setExternalScreen(true); } catch (_) { return; /* старый форк без настройки */ }
+  settings.phoneSTScreenAuto = true;
+  try { контекст()?.saveSettingsDebounced?.(); } catch (_) { /* сохранится со следующей настройкой */ }
+}
+
+/**
+ * index.js: { перерисовать, тост(вид, заголовок, текст) → элемент, открыть(ключ, приложение) → true,
+ * строки() — обновить строки «печатает…», последнийСHud() — номер последнего HUD,
+ * вПапке(приложение) — есть ли оно в папке Phone-ST, домой() — закрыть окно приложения }.
+ */
+export function подключитьЭкранPhoneST(связь) {
+  связьЭкрана = связь || null;
+  if (typeof document !== 'undefined') document.addEventListener('glassphone:ready', () => сверитьЭкранPhoneST());
+  сверитьЭкранPhoneST();
+}
+
+/** Отправить SMS из HUD через форк. → { ok, reason } */
+export async function отправитьВPhoneST(ключ, текст, { голос = false } = {}) {
+  const д = движокPhoneST();
+  if (!д || подключён !== д) return { ok: false, reason: 'engine' };
+  try { return (await д.sendSms(ключ, текст, { voice: голос })) || { ok: false, reason: 'failed' }; } catch (e) { return { ok: false, reason: String((e && e.message) || e) }; }
+}
+
+/** Игрок открыл переписку в HUD — она прочитана и в форке (счётчики, «прочитано»). */
+export function прочитаноВPhoneST(ключ) {
+  const д = движокPhoneST();
+  if (!ключ || !д || подключён !== д) return;
+  try { д.markRead(ключ); } catch (_) { /* прочитанное останется до следующего раза */ }
+}
+
+/** Переключатель «Экран Phone-ST — в HUD» (настройка самого форка). null — движка нет. */
+// Галка в настройках HUD рисуется один раз, а форк мог появиться позже или
+// поменять настройку сам (своя панель, первое включение) — держим её в ногу.
+function обновитьГалкуЭкрана() {
+  if (typeof document === 'undefined') return;
+  const ряд = document.getElementById('hud-phone-st-screen-row');
+  if (!ряд) return;
+  const з = экранВHUDНастройка();
+  ряд.hidden = з === null;
+  const галка = document.getElementById('hud-phone-st-screen');
+  if (галка && з !== null && document.activeElement !== галка) галка.checked = з;
+}
+export function экранВHUDНастройка() { const д = движокPhoneST(); try { return д ? д.externalScreen() === true : null; } catch (_) { return null; } }
+export function задатьЭкранВHUD(да) { const д = движокPhoneST(); try { д?.setExternalScreen(да === true); } catch (_) { /* старый форк */ } перерисоватьПозже(); }
+
 const время2 = (n) => String(n).padStart(2, '0');
 const деньКлюч = (д) => `${д.getFullYear()}-${д.getMonth()}-${д.getDate()}`;
 function времяСтроки(д, база) {
@@ -201,7 +353,8 @@ export function перепискиPhoneST(доХода = Infinity) {
       }));
     }
     const участники = т.isGroup ? [игрок, ...(Array.isArray(т.members) ? т.members : [])].filter((x, i, все) => x && все.indexOf(x) === i) : [];
-    чаты[имя] = { owner: игрок, participants: участники.length >= 3 ? участники.join('; ') : '', messages: строки };
+    // gpKey — ключ переписки в форке: по нему HUD пишет в неё через движок (messenger.js, user-chat-ui.js).
+    чаты[имя] = { owner: игрок, participants: участники.length >= 3 ? участники.join('; ') : '', messages: строки, gpKey: String(т.key || '') };
   }
   return чаты;
 }
@@ -304,15 +457,24 @@ export function отпечатокPhoneST() {
  * кошелёк HUD для {{user}} заменяются данными Phone-ST; остальное (контакты,
  * галерея, заметки) остаётся из HUD. Ход не меняется: копия.
  */
+const УРОВНИ = new Set(['broke', 'tight', 'avg', 'comfy', 'rich', 'tycoon']);
 export function сPhoneST(data, доХода = Infinity) {
   if (!data || typeof data !== 'object' || !телефонИгрокаИзPhoneST()) return data;
+  // Последний HUD показывает и написанное после него: SMS игрока и ответы на
+  // них форк кладёт в чат следующими сообщениями, без HUD.
+  let последний = null;
+  try { последний = связьЭкрана?.последнийСHud?.() ?? null; } catch (_) { последний = null; }
+  if (Number.isFinite(доХода) && Number.isInteger(последний) && доХода >= последний) доХода = Infinity;
   const чаты = перепискиPhoneST(доХода);
   const кошелёк = кошелёкPhoneST(доХода);
   if (!чаты && !кошелёк) return data;
   const игрок = имяИгрока() || '{{user}}';
+  // Уровня достатка у Phone-ST нет — берём с плашки работы {{user}} (us.Lv).
+  const уровень = String((data.user && (data.user['Достаток'] ?? data.user.Lv)) || '').trim().toLowerCase();
+  const сУровнем = кошелёк && УРОВНИ.has(уровень) ? { ...кошелёк, level: уровень } : кошелёк;
   const вставить = (тел) => {
     const phone = { ...((тел && тел.phone) || {}), owner: игрок };
-    if (кошелёк) phone.wallet = кошелёк;
+    if (сУровнем) phone.wallet = сУровнем;
     return { chatsMap: чаты || (тел && тел.chatsMap) || {}, phone };
   };
   if (чейТелефон() === 'user') {

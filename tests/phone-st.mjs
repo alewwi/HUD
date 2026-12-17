@@ -78,6 +78,17 @@ L.задатьМодульPhoneST(фейк);
 const pUser = await промпт({ nsfw: false });
 проверить('«юзера» + Phone-ST: модель не пишет переписки и кошелёк {{user}}, правило 📲 это говорит',
   !pUser.includes('\n "cm": {') && !pUser.includes('"wl": {') && pUser.includes("📲 PHONE-ST") && pUser.includes("HUD takes {{user}}'s chats and wallet from Phone-ST") && !pUser.includes('word for word'));
+// Плашка работы {{user}}: при её телефоне с кошельком — Wk и Lv в "us"
+const частьUs = (p) => { const н = p.indexOf('"us": {'); return н < 0 ? '' : p.slice(н, p.indexOf('\n }', н)); };
+проверить('«юзера» без Phone-ST: у {{user}} работа и достаток, доходы кошелька идут за работой',
+  /"Wk": /.test(частьUs(безСвязи)) && /"Lv": /.test(частьUs(безСвязи)) && частьUs(безСвязи).includes("inc of {{user}}'s wallet follows it"), частьUs(безСвязи).slice(0, 300));
+проверить('«юзера» + Phone-ST: работа и достаток есть, деньги — в Phone-ST',
+  /"Wk": /.test(частьUs(pUser)) && /"Lv": /.test(частьUs(pUser)) && частьUs(pUser).includes("money itself is kept in Phone-ST") && !частьUs(pUser).includes('inc of'));
+{
+  const уровень = (д) => (L.сPhoneST({ chatsMap: {}, phone: {}, user: д }).phone.wallet || {}).level;
+  проверить('банк Phone-ST: уровень карты — с плашки {{user}} (Достаток)', уровень({ 'Достаток': 'Comfy' }) === 'comfy' && уровень({ Lv: 'rich' }) === 'rich');
+  проверить('банк Phone-ST: непонятный или пустой достаток — уровень не ставится', уровень({ 'Достаток': 'богато' }) === undefined && уровень({}) === undefined);
+}
 const ход3 = C.mergeCarryOver(данные(3), сообщение(3));
 const лиза = ход3.chatsMap['Лиза'];
 проверить('«юзера»: переписка Phone-ST в телефоне {{user}}, владелец — Вера', лиза && лиза.owner === 'Вера' && лиза.messages.length === 3 && Object.keys(ход3.chatsMap).join() === 'Лиза', JSON.stringify(ход3.chatsMap));
