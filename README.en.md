@@ -698,7 +698,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.92-species.1**
+Test branch `species` — **23.90.93-species.1**
+
+- Lorebooks in holidays, places, storefronts and music go to the model whole: every selected book, with no limit.
 
 - On the way, Food, Shop and Home are always in the character's phone, and lorebooks reach the model again in holidays, places, storefronts and music.
 
