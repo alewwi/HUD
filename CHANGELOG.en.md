@@ -4,6 +4,10 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.94-species.1 — 2026-12-18
+
+- Home in chats started before it: the model wrote the home down only "when the home matters", so in a long older chat it could never do it and the app stayed empty. Now, when a phone has no home on file yet, HUD asks the model once to write it from what the story already shows. A swipe of that reply sends the request again; in worlds without utility bills the model just skips it.
+
 ## 23.90.93-species.1 — 2026-12-18
 
 - Fixed: the World holidays window, holiday Preparation, the holiday window from the calendar, Local rules and power, and Build storefront and Build catalog in Food and Shop cut lorebooks at 40 thousand characters. A big first book took the whole limit, and the second selected book never reached the model. Now every enabled entry of the selected books goes whole, with no limit. Big books make the request longer: if the model complains about the length, untick the extra books in the window.

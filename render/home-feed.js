@@ -11,16 +11,16 @@
 //     «жильё уже записано — hm не повторяй».
 // Расчёт — home-logic.js, вид — home.js.
 
-import { разборХода } from './carryover.js?v=23.90.93-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.93-species.1';
-import { развернутьHUD } from '../offload.js?v=23.90.93-species.1';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.90.93-species.1';
-import { владелецИгрок } from '../phone-owner.js?v=23.90.93-species.1';
-import { settings } from '../settings.js?v=23.90.93-species.1';
-import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.90.93-species.1';
-import { ходыКошелька } from './bank-feed.js?v=23.90.93-species.1';
-import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.90.93-species.1';
-import { разобратьДом, сводкаДома, напоминанияДома, ВИДЫ } from './home-logic.js?v=23.90.93-species.1';
+import { разборХода } from './carryover.js?v=23.90.94-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.94-species.1';
+import { развернутьHUD } from '../offload.js?v=23.90.94-species.1';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.90.94-species.1';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.94-species.1';
+import { settings } from '../settings.js?v=23.90.94-species.1';
+import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.90.94-species.1';
+import { ходыКошелька } from './bank-feed.js?v=23.90.94-species.1';
+import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.90.94-species.1';
+import { разобратьДом, сводкаДома, напоминанияДома, ВИДЫ } from './home-logic.js?v=23.90.94-species.1';
 
 const ДЕНЬ = 864e5;
 const ГЛУБИНА = 300;
@@ -244,10 +244,32 @@ export function домТелефона(чат, mesId, телефон, владе
 
 const деньгиМодели = (n, валюта) => (Math.round(n * 100) / 100).toFixed(Math.abs(n) >= 1000 ? 0 : 2) + (валюта ? ' ' + валюта : '');
 
+// Старый чат, начатый до «Дома»: жильё модель пишет «когда дом станет важен»
+// и может так и не написать. Просим один раз на владельца телефона — в
+// метаданных чата номер хода, куда ушла просьба. Тот же ход (свайп) и ход
+// раньше записанного (сообщения удалили) получают её снова; мир без счетов
+// не слышит её каждый ход.
+const КЛЮЧ_СПРОСИЛИ = 'tavernosHudHomeAsked';
+function спроситьЖильё(владелец, цель) {
+  let мета = null;
+  try { мета = globalThis.SillyTavern?.getContext?.()?.chatMetadata || null; } catch (_) { мета = null; }
+  if (!мета) return true;
+  const к = текст(владелец).toLowerCase() || '{{char}}';
+  const все = мета[КЛЮЧ_СПРОСИЛИ] && typeof мета[КЛЮЧ_СПРОСИЛИ] === 'object' && !Array.isArray(мета[КЛЮЧ_СПРОСИЛИ]) ? мета[КЛЮЧ_СПРОСИЛИ] : {};
+  const был = Object.keys(все).find(x => x === к || namesLikelySame(x, к));
+  if (был !== undefined && Number.isInteger(все[был]) && все[был] < цель) return false;
+  if (был !== undefined && был !== к) delete все[был];
+  все[к] = цель;
+  мета[КЛЮЧ_СПРОСИЛИ] = все;
+  try { const ctx = globalThis.SillyTavern?.getContext?.(); (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) { /* сохранится со следующей записью чата */ }
+  return true;
+}
+
 /**
  * Напоминания модели к ответу на месте цель: по последнему HUD до цели —
  * каждый телефон с жильём. Первая строка о телефоне — что жильё уже
- * записано и повторять hm не нужно.
+ * записано и повторять hm не нужно. Телефон без жилья — разовая просьба
+ * записать hm (спроситьЖильё).
  */
 export function напоминанияДомов(чат, цель) {
   if (!Array.isArray(чат)) return [];
@@ -264,8 +286,13 @@ export function напоминанияДомов(чат, цель) {
       const владелец = текст(т.owner);
       const жильё = последнееЖильё(чат, j, владелец, т);
       const дом = жильё && разобратьДом(жильё.hm);
-      if (!дом) continue;
       const кто = владелец ? `${владелец}'s home` : 'Home';
+      if (!дом) {
+        // Пустой телефон разбор собирает и без phn — просим только у живого.
+        const живой = владелец || Object.values(т).some(x => Array.isArray(x) ? x.length : x && typeof x === 'object');
+        if (живой && спроситьЖильё(владелец, цель)) итог.push(`${кто} is not on file yet. If the owner has a home of their own that gets utility bills, write hm once in this reply from what the story already shows — where it is, who lives there, which providers bill it; then HUD keeps it. If homes get no such bills here, leave hm out. This reminder is sent once`);
+        continue;
+      }
       const услуги = дом.услуги.map(у => у.вид).filter((в, i, все) => все.indexOf(в) === i);
       итог.push(`${кто} is on file (${текст(жильё.hm.ad) || дом.тип}, ${дом.люди} living there; ${услуги.join(', ')}): HUD keeps it — write hm again only if something changes (a move, a flatmate, a new provider or tariff)`);
       const д = домТелефона(чат, j, т, владелец, дата);
