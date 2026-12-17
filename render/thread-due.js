@@ -17,13 +17,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { датаИзТекста, дм } from './conception.js?v=23.90.85';
-import { parseSceneDate, getChatMessages } from '../history-analyzer.js?v=23.90.85';
-import { разборХода } from './carryover.js?v=23.90.85';
-import { тотЖеПоток } from '../story-time.js?v=23.90.85';
-import { namesLikelySame } from '../names.js?v=23.90.85';
-import { имяБезПриставки } from '../utils.js?v=23.90.85';
-import { правкиПрефикса } from '../player-edits.js?v=23.90.85';
+import { датаИзТекста, дм } from './conception.js?v=23.90.86';
+import { parseSceneDate, getChatMessages } from '../history-analyzer.js?v=23.90.86';
+import { разборХода } from './carryover.js?v=23.90.86';
+import { тотЖеПоток } from '../story-time.js?v=23.90.86';
+import { namesLikelySame } from '../names.js?v=23.90.86';
+import { имяБезПриставки } from '../utils.js?v=23.90.86';
+import { правкиПрефикса } from '../player-edits.js?v=23.90.86';
 
 const МИНУТА = 6e4, ЧАС = 36e5, ДЕНЬ = 864e5;
 // Запас: точное время — два часа сцены; день без часа — до шести утра

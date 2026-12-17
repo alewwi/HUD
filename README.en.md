@@ -688,7 +688,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.85**
+The latest version is **23.90.86**
+
+- Banner and business card without blur: the picture comes from the original, scaled to the card and light for phones; works with AvatarDeblur, and the avatar fills the strip with transparent wallpaper.
 
 - The "Did anyone notice?" roll understands "(100% noticed by …)", and 100% and 0% are no longer cut to 95% and 5%.
 
