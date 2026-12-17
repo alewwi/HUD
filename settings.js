@@ -50,6 +50,11 @@ export const defaultSettings = {
   phoneAppHealth: true,
   phoneAppMusic: true,
   phoneAppRumors: true,
+  // «В пути», «Еда», «Товары» (render/delivery.js): заказы игрока со своего
+  // телефона; в промт не идут — модель узнаёт о заказе заметкой.
+  phoneAppTrips: true,
+  phoneAppFood: true,
+  phoneAppGoods: true,
   phoneAppSettings: true,
   // Значки приложений: auto — набор темы, plain — обычные, иначе имя набора.
   phoneIconsView: 'auto',
@@ -303,6 +308,8 @@ export const defaultSettings = {
   holidayDayMaxTokens: 3000,
   holidayPrepMaxTokens: 3000,
   placeGenMaxTokens: 3000,
+  // Окно «Собрать витрину» в «Еде» и «Товарах» (render/delivery-gen.js).
+  shopGenMaxTokens: 4000,
   // «Запомнить в лорбук» → «Написать моделью»; 0 — длина ответа из Таверны.
   loreGenMaxTokens: 0,
   // Пожелание к генерации праздников мира: «праздники, связанные с семьёй» (render/holiday-gen.js).

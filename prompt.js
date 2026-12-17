@@ -10,33 +10,33 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.86';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.86';
-import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.86';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.86';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.86';
+import { settings } from './settings.js?v=23.90.87';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.87';
+import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.87';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.87';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.87';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.86';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.86';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.86';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.86';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.86';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.86';
-import { возрастТочно } from './render/babies.js?v=23.90.86';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.86';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.86';
-import { сжатьСхему } from './compact-fields.js?v=23.90.86';
-import { короткийПромпт } from './prompt-short.js?v=23.90.86';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.86';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.86';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.86';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.86';
-import { полДляМодели } from './manual-gender.js?v=23.90.86';
-import { правилоСостава } from './cast.js?v=23.90.86';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.86';
-import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.86';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.86';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.86';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.87';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.87';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.87';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.87';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.87';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.87';
+import { возрастТочно } from './render/babies.js?v=23.90.87';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.87';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.87';
+import { сжатьСхему } from './compact-fields.js?v=23.90.87';
+import { короткийПромпт } from './prompt-short.js?v=23.90.87';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.87';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.87';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.87';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.87';
+import { полДляМодели } from './manual-gender.js?v=23.90.87';
+import { правилоСостава } from './cast.js?v=23.90.87';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.87';
+import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.87';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.87';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.87';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -334,7 +334,8 @@ ${правилоТелефонаИгрока}${правилоPhoneST}
    "A": "[age: years and date of birth as DD.MM.YYYY, e.g. '24, 03.11.2000']",
    "C": "[clothing: what they are wearing right now, head to toe, including its state — wet, torn, half-unbuttoned]",
    "Ap": "[appearance, the LASTING look in the same words every turn: 'М' or 'Ж' and a comma — always, never skipped: it decides who can have a cycle or a pregnancy — then height in cm; build (shoulders, waist, hips, chest, muscle); hair (colour, length, how worn); eyes; skin tone; permanent marks and where — tattoos, scars, piercings, freckles, glasses. NOT mood, expression, gaze, pose or what they hold (that is B). Take it from the character card and the story; a detail neither of them gives may be filled in once, and from then on it never changes. Change only when the look changes: haircut, new scar, weight]",
-   "R": "[role: occupation and position in the story — who they are to the others]",${промптБрака('char')}
+   "R": "[role: occupation and position in the story — who they are to the others]",${промптБрака('char')}${кошелёк ? `
+   "Wk": "[OPTIONAL job or source of income, short: 'Бариста, кофейня «Зерно»', 'Владелец сети отелей'; omit if none]", "Lv": "[OPTIONAL means, one code as the phone wallet's lv: broke | tight | avg | comfy | rich | tycoon]",` : ''}
    "B": "[body and mind: the STATE this person is in right now, in a phrase or two — tired, tense, tipsy, calm, shaken, drained but alert. A state, not an action: no retelling of what they did or are doing, no place, no objects, no who-did-what to whom. Wrong: 'locked the door and stands before her with a belt'. Right: 'composed, rage on a short leash'. Asleep or unconscious is a state too]",
    "H": "[health: ${болезни ? 'overall physical state in a phrase — pain, stamina, how they hold up; specific illnesses and injuries go to Ill, never its codes here' : 'wounds, pain, illness, stamina'}. 'empty' when all is well.]",${болезни ? `
    "Ill": "[illnesses, injuries, traumas, ONLY if any. One group per condition, separated by |: 'nm: diagnosis or wound; sg: fresh, worsening, stable, healing, chronic or healed; rc: recovery 0-100%; sy: symptoms now; trt: treatment; zn: body zone of a wound — голова, грудь, спина, левое плечо, правое бедро…${промптРан()}'. Track each until it heals, updating sg, rc and sy with story time; a scratch gone by tomorrow stays in H. The SAME name every turn, ONE field only${следы ? (интим ? ' — marks left by intimacy (hickeys, bites, scratches, soreness) go to Mrk unless they become a real injury, and nothing is in both Ill and Mrk' : ' — marks that simply fade (bruises, grazes, redness) go to Mrk, and nothing is in both Ill and Mrk') : ''}]",` : ''}${беременностьВПромпт ? `
@@ -495,8 +496,11 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
     // Кошелёк {{user}} из Phone-ST: у основного телефона {{user}} его не просим.
     if (кошелёк && !(телефонИгрока && кошелёкИзPhoneST)) ph.push(`
    "wl": {
-    "bl": "[balance of the phone owner: a plain number, no currency sign, e.g. '18400'. Set the start once, fitting the setting and the owner's station; then it changes ONLY through trx: previous balance + every amount listed this turn. No money moved → same balance, empty trx. Never reset or round it]",
+    "bl": "[balance of the phone owner: a plain number, no currency sign, e.g. '18400'. Set the start once, fitting the setting and the owner's station; then it changes ONLY through trx: previous balance + every amount listed this turn, each operation counted once — never list an earlier turn's operation again. No money moved → same balance, empty trx. Never reset or round it. You are the owner's bank: HUD never adds or takes money by itself, so money the owner earns arrives only when you write it. Regular income the story gives the owner — salary, stipend, pension, allowance, pay for a finished job — is a '+' line on its day, even when that day passes off-screen or in a time skip; keep the same pay day and amount each time. A fixed bill the story has set up (rent, a loan payment) works the same way]",
     "cu": "[currency: whatever the setting uses — ₽, \$, €, кредиты, эдди, крышки. Same one every turn.]",
+    "lv": "[the owner's means, one code: broke | tight | avg | comfy | rich | tycoon. It sets what spending is normal for them: a tycoon buys a crocodile-leather bag without blinking, someone living tight counts every coffee. Fit prices and purchases to it and to the world economy. Change it only when the story changes their fortune]",
+    "inc": [{"ti": "[a regular source of the owner's money, short: 'Бариста, кофейня «Зерно»', 'Стипендия', 'Дивиденды'. Write inc and bil once, from the character card, lorebooks and story, like holidays in the calendar, then repeat them unchanged every turn; change them only when the story changes the job or the bill. On every pay day and due day add the matching trx line yourself, even when the day passes off-screen. No regular income (jobless, a child on pocket money given at random) → inc []. Fired, quit, retired → drop that entry from inc (and Wk) from that turn; a final payout is one '+' trx line. A raise → the new am from the next pay day. One-off money — bonus, holiday pay, severance, a gift, a refund, a side job — is only a '+' trx line ('Премия', 'Отпускные'), never an inc entry]", "am": "[signed amount of one payment: '+10500']", "dd": "[pay days: days of the month '5, 20', 'last', or a weekday 'fri']"}],
+    "bil": [{"ti": "[a fixed bill the story set up: 'Аренда комнаты', 'Кредит за машину', 'Налог самозанятой'; [] if none]", "am": "[signed: '-9000']", "dd": "[due day: '10', 'last' or a weekday 'fri']", "kd": "[OPTIONAL: tax — only for taxes]"}],
     "trx": [
      {"ti": "[title as a bank prints it — 'Кофейня на углу', 'Перевод от [имя]', 'Аренда'; one object per transaction that actually happened — never invent spending. Only the owner's own money: when someone else pays the bill, treats them or buys them a gift, the owner's balance does not move and there is no line for it; money handed to the owner is a '+' line]", "am": "[amount: a signed number, no currency sign — '-450', '+12000']", "tm": "[time: 'Сегодня, 14:30', 'Вчера', '12.10']", "nte": "[OPTIONAL note: one short line]"}
     ]
@@ -506,6 +510,13 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
     if (settings.phoneAppCalendar !== false) ph.push(`
    "cl": [
     {"dt": "[date: '16.01' or '16.01.2025', the same date system as sc.Dt; one object per entry, as many as there are; an event only if someone clearly promised or agreed to it, never a passing mood or your own plot idea]", "ti": "[title: e.g. 'День рождения [имя]', 'Совет директоров', 'Фестиваль огней']", "kd": "[kind: birthday | holiday | event]", "tm": "[OPTIONAL time: HH:MM]", "st": "[OPTIONAL: done | cancelled | moved — only when the story itself finished, called off or rescheduled this entry; time passing closes nothing, and an open entry has no st. A moved entry keeps its title and takes the new date in dt, never a second entry]", "wa": "[OPTIONAL, only with moved: the old date]"}
+   ]`);
+    // Заказы «В пути» (render/delivery.js): модель пишет заказ только в ходе,
+    // где его сделали; время подачи и приезда HUD считает сам.
+    if (settings.phoneAppTrips !== false) ph.push(`
+   "or": [
+    {"kd": "[ONLY in the turn the owner orders or calls something from THIS phone — a ride, a delivery, an online order or an emergency service; one object per order; never repeat an earlier turn's order. kind: taxi | food | parcel | police | ambulance | fire | tow — food is any courier delivery (a restaurant, groceries, flowers), parcel an online order picked up later]", "sv": "[service as its app is called: 'Uber', 'Bolt', 'Delivery Club', 'Ozon'; empty for an emergency call]", "fr": "[from: pickup point, restaurant or shop]", "to": "[to: destination]", "ti": "[what: dishes or items, or the reason for a call — one short line]", "fo": "[OPTIONAL for whom: the recipient's name when it is for someone else]", "sp": "[OPTIONAL 1 — a secret surprise: the recipient only sees 'a courier is on the way']", "am": "[OPTIONAL price: a plain number, only if the story names it — HUD prices the rest]", "tm": "[time ordered: HH:MM]", "st": "[OPTIONAL — only to change an order placed earlier, written again with the same kd and ti: cancelled | done | false (a false emergency call)]", "fn": "[OPTIONAL with st false: the fine, a plain number]"},
+    "HUD works out pickup and arrival from traffic, weather and holidays: follow its times from the PHONE APPS note; the spending itself still goes into wl trx"
    ]`);
     // Сообщения — такой же модуль, как остальные: выключены, значит и
     // переписок у модели не просим.
@@ -567,7 +578,7 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
    ]`);
     if (settings.castAppPurse !== false) sm.push(`
    "wl": {
-    "bl": "[balance: the coins in the purse by denomination, e.g. '3 зол, 14 сер, 27 мед' (gold, silver, copper) or the setting's own coins. Invent it once to fit the owner's station; after that it changes ONLY through trx. Never reset it]",
+    "bl": "[balance: the coins in the purse by denomination, e.g. '3 зол, 14 сер, 27 мед' (gold, silver, copper) or the setting's own coins. Invent it once to fit the owner's station; after that it changes ONLY through trx, each payment counted once. Never reset it. You keep this purse's ledger: no coin comes or goes unless you write it, so regular pay the story gives the owner — wages, a lord's stipend, rents, dues — is a '+' line on its day, even when that day passes off-screen]",
     "cu": "[currency: the realm's coinage — 'кроны', 'флорины', 'денье'. Same every turn]",
     "trx": [
      {"ti": "[what the coins went on or came from, as a steward would write in a ledger — 'Постой в «Хромом гусе»', 'Жалованье от лорда', 'Подкуп стражника'; only coins that really changed hands]", "am": "[amount, signed, with denomination — '-2 сер', '+1 зол']", "tm": "[when: 'Сегодня, к обедне', 'Вчера']", "nte": "[OPTIONAL note]"}

@@ -688,7 +688,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.86**
+The latest version is **23.90.87**
+
+- Three new phone apps — "On the way" (taxi, courier, parcels, services), "Food" and "Shop" — HUD works out time and price itself, and the model can order too. A notification shade like on a real phone, and icons for the new apps in all 27 theme sets. The "Wallet" is now a bank: card, payments, spending, income and pay days on their dates; the Phone-ST link is faster.
 
 - Banner and business card without blur: the picture comes from the original, scaled to the card and light for phones; works with AvatarDeblur, and the avatar fills the strip with transparent wallpaper.
 

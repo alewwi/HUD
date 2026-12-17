@@ -12,31 +12,31 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.90.86';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.86';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.86';
-import { безЧужихПереписок } from './phone-foreign.js?v=23.90.86';
+import { settings } from './settings.js?v=23.90.87';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.87';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.87';
+import { безЧужихПереписок } from './phone-foreign.js?v=23.90.87';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.90.86';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.86';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.86';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.86';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.90.86';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.86';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.86';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.86';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.86';
-import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.86';
-import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.86';
-import { убранноеИзЗаживления } from './turn-notes.js?v=23.90.86';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.86';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.90.86';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.86';
+import { тМодели as т } from './i18n.js?v=23.90.87';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.87';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.87';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.87';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.90.87';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.87';
+import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.87';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.87';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.87';
+import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.87';
+import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.87';
+import { убранноеИзЗаживления } from './turn-notes.js?v=23.90.87';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.87';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.90.87';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.87';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.90.86';
-import { составСнимка } from './cast.js?v=23.90.86';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.90.86';
-import { желаниеВТексте } from './body-cues.js?v=23.90.86';
+import { применитьРучнойПол } from './manual-gender.js?v=23.90.87';
+import { составСнимка } from './cast.js?v=23.90.87';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.90.87';
+import { желаниеВТексте } from './body-cues.js?v=23.90.87';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -285,6 +285,11 @@ export function собратьСнимок(текстБлока) {
   if (!settings.enablePhone) { delete к.cm; delete к.phn; }
   else if (выкл('phoneAppMessages')) delete к.cm;
   if (к.phn && typeof к.phn === 'object' && выкл('phoneAppHealth')) delete к.phn.hl;
+  // Заказы (or) — только того хода, где их сделали: из снимка модель
+  // переписывала бы их в каждый ответ. Идущие заказы она видит заметкой
+  // «В пути» (render/delivery.js).
+  if (объект(к.phn)) delete к.phn.or;
+  if (объект(к.phx) && объект(к.phx.phn)) delete к.phx.phn.or;
   if (!settings.enableIntercepts) delete к.tp;
   // Перехваты — модели только последнее сообщение каждой переписки. Целиком
   // она переписывала их из снимка слово в слово, ход за ходом, без единой
