@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.84-omega.1**
+Test branch `omegaverse` — **23.90.85-omega.1**
+
+- 🐺 An omega's conception risk now looks at the partner: none after intimacy with a woman or when a male omega was on top. The "Did anyone notice?" roll understands "(100% noticed by …)", and 100% and 0% are no longer cut.
 
 - Turn summary: everything below the "Event" as plates with icons, model codes as words, and "No omniscience" items no longer fall apart into "Who is where".
 

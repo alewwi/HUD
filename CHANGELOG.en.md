@@ -4,6 +4,12 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.85-omega.1 — 2026-12-17
+
+- 🐺 Fixed: an omega's conception risk ignored who the intimacy was with and showed up after any of it. Now only a man, of any secondary sex, can get an omega pregnant. After intimacy with a woman (an alpha woman too), or when a male omega was the one on top, there is neither the "Conception risk" plate nor a hidden roll. When the record doesn't make the partner clear, the risk shows as before: a spare plate is better than a missed pregnancy. An earlier intimacy that could lead to conception keeps its own test.
+- Fixed: the "Did anyone notice?" roll missed the chance when the model wrote it in brackets together with words, like "(100% noticed by Gleb)". The roll then fell back to 35% and often said "didn't notice". Now the chance is found.
+- Fixed: 100% and 0% written outright in "Social exposure" now mean exactly "noticed" and "didn't notice". They used to be cut to 95% and 5%, so even "100%" now and then missed.
+
 ## 23.90.84-omega.1 — 2026-12-16
 
 - Turn summary [HUD_SUMMARY]: everything below the "Event" now looks like the top of the card. Each section (clothing, new, thoughts, secrets, age and everything picked in the summary contents) sits on its own plate with a round icon that fits it: a head for thoughts, a hanger for clothing, a lock for secrets. The section title is in the accent colour like the "Event", and people get a line on the left like in "Who is where". Short values (age, mood, contacts) stand as chips in a row, and times in the day log as small chips. The icon sways on hover or tap.

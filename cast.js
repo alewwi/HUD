@@ -23,17 +23,17 @@
 //    интерсекс-тела — исключение: там решает модель. «🤰 Мужчины могут
 //    беременеть» (omega-chat.js) — тоже: лишний у мужчины только цикл.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.84-omega.1';
-import { ручнойПол, очиститьКарточку, подключитьОмегу, неНосит } from './manual-gender.js?v=23.90.84-omega.1';
-import { settings } from './settings.js?v=23.90.84-omega.1';
-import { омегаверсВкл, мужчиныНосят } from './omega-chat.js?v=23.90.84-omega.1';
-import { namesLikelySame, normalizeNameText, запомнитьРазныхЛюдей } from './names.js?v=23.90.84-omega.1';
-import { полПерсонажа, МЕТКА_ПОЛА } from './render/scene-body.js?v=23.90.84-omega.1';
-import { текущаяГруппа } from './group-cards.js?v=23.90.84-omega.1';
-import { имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.84-omega.1';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.90.84-omega.1';
-import { убраноВХоде, ИГРОК } from './cleared-fields.js?v=23.90.84-omega.1';
-import { hudБлоки } from './hud-block.js?v=23.90.84-omega.1';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.85-omega.1';
+import { ручнойПол, очиститьКарточку, подключитьОмегу, неНосит } from './manual-gender.js?v=23.90.85-omega.1';
+import { settings } from './settings.js?v=23.90.85-omega.1';
+import { омегаверсВкл, мужчиныНосят } from './omega-chat.js?v=23.90.85-omega.1';
+import { namesLikelySame, normalizeNameText, запомнитьРазныхЛюдей } from './names.js?v=23.90.85-omega.1';
+import { полПерсонажа, МЕТКА_ПОЛА } from './render/scene-body.js?v=23.90.85-omega.1';
+import { текущаяГруппа } from './group-cards.js?v=23.90.85-omega.1';
+import { имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.85-omega.1';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.90.85-omega.1';
+import { убраноВХоде, ИГРОК } from './cleared-fields.js?v=23.90.85-omega.1';
+import { hudБлоки } from './hud-block.js?v=23.90.85-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const строка = (v) => {
@@ -225,6 +225,8 @@ function разборПола(о, { люди = [], имя = '', игрок = fal
   return поИмени || поКарточке ? { пол: поИмени || поКарточке, сила: 1 } : нет;
 }
 export function полЧеловека(о, опции = {}) { return разборПола(о, опции).пол; }
+/** Пол и сила примет ({ пол, сила }): 1 — только имя или карточка (render/men-conception.js). */
+export function разборПолаЧеловека(о, опции = {}) { return разборПола(о, опции); }
 
 // 🐺 Омегаверс (settings.omegaverse): вторичный пол в поле Ov решает сам —
 // омега любого пола может выносить, у альфы и беты решает обычный пол. Иначе

@@ -9,51 +9,51 @@
 // и правилами вёрстки (полноширинные / драматические / обрезаемые ключи).
 // Вынесено из index.js без изменения поведения.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.84-omega.1';
-import { escapeHtml, defeatWI, applyTooltips, buildPillList, инициалыИмени, именаГруппы, getSafeUserName, mapKey, flattenFieldValue, перевестиМетку, снятьЗаглушки, разбитьСписок, имяБезПриставки, имяДляВкладки, естьСлова } from '../utils.js?v=23.90.84-omega.1';
-import { иконка } from './hud-icons.js?v=23.90.84-omega.1';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.90.84-omega.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.84-omega.1';
-import { разобратьСилуСтраха, страхиБезГолойСилы, стадияБолезни } from '../codes.js?v=23.90.84-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.85-omega.1';
+import { escapeHtml, defeatWI, applyTooltips, buildPillList, инициалыИмени, именаГруппы, getSafeUserName, mapKey, flattenFieldValue, перевестиМетку, снятьЗаглушки, разбитьСписок, имяБезПриставки, имяДляВкладки, естьСлова } from '../utils.js?v=23.90.85-omega.1';
+import { иконка } from './hud-icons.js?v=23.90.85-omega.1';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.90.85-omega.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.85-omega.1';
+import { разобратьСилуСтраха, страхиБезГолойСилы, стадияБолезни } from '../codes.js?v=23.90.85-omega.1';
 import { buildSceneStrip, buildProtection, buildOrgasm, buildVitals, buildSounds, buildHeatMap, buildCycle, buildOmegaConception, близостьНазад, сексОчищенИгроком, СВЕЖАЯ_БЛИЗОСТЬ, трендПоРусски,
-  блокТемпаСцены, активныеСледы, карточкаСледа, группаНавсегда, разобратьСледы, видСледа, тотЖеВред, повязкаНаРане, тоЖеМесто, видПодШрамом, историяВладельца, моментВладельца, зонаПоСлову, циклСейчас, модификаторыФазы, рискЗачатия, почемуРиск } from './intimacy.js?v=23.90.84-omega.1';
-import { часыСцены } from './scene-clock.js?v=23.90.84-omega.1';
-import { полПерсонажа, проникновенияИзТекста } from './scene-body.js?v=23.90.84-omega.1';
-import { buildUnderwear } from './underwear.js?v=23.90.84-omega.1';
-import { buildOmegaverse } from './omegaverse.js?v=23.90.84-omega.1';
-import { buildHeatBlock } from './heat-block.js?v=23.90.84-omega.1';
-import { buildDuel } from './duel.js?v=23.90.84-omega.1';
-import { ЗНАЧОК_КОРЗИНЫ, кнопкаПодсказки } from './erase-button.js?v=23.90.84-omega.1';
-import { полЧеловека, вторичныйПол, омегаБезМесячных } from '../cast.js?v=23.90.84-omega.1';
-import { состояниеЖара, шансЖара, имяВСвязи, версияЖара, убратьХодЖара, стрессИз, рядомДля, задатьЖарПоДанным, истинныеДруг, параПоМетке } from './omega-heat.js?v=23.90.84-omega.1';
-import { неНосит } from '../manual-gender.js?v=23.90.84-omega.1';
-import { buildPregnancy } from './pregnancy.js?v=23.90.84-omega.1';
-import { мешаетБлизости, больноПриБлизости } from './rest-hint.js?v=23.90.84-omega.1';
-import { buildPostpartum } from './postpartum.js?v=23.90.84-omega.1';
-import { состояниеЗачатия, недавняяБлизость, родыЧьи, близостиБезЗачатия, попыткиЗачатия, зарегистрироватьРоды, родыНеВХоде, зарегистрироватьПотерю, закрывшаяПотеря, послеПотери, видПотери, словаПотери, частьПотери, датаИзТекста, дм as деньМесяц, датаЗачатия, чертыРодителей } from './conception.js?v=23.90.84-omega.1';
-import { блокЗППП } from './sti.js?v=23.90.84-omega.1';
-import { видАнализаЗППП } from './sti-views.js?v=23.90.84-omega.1';
+  блокТемпаСцены, активныеСледы, карточкаСледа, группаНавсегда, разобратьСледы, видСледа, тотЖеВред, повязкаНаРане, тоЖеМесто, видПодШрамом, историяВладельца, моментВладельца, зонаПоСлову, циклСейчас, модификаторыФазы, рискЗачатия, почемуРиск } from './intimacy.js?v=23.90.85-omega.1';
+import { часыСцены } from './scene-clock.js?v=23.90.85-omega.1';
+import { полПерсонажа, проникновенияИзТекста } from './scene-body.js?v=23.90.85-omega.1';
+import { buildUnderwear } from './underwear.js?v=23.90.85-omega.1';
+import { buildOmegaverse } from './omegaverse.js?v=23.90.85-omega.1';
+import { buildHeatBlock } from './heat-block.js?v=23.90.85-omega.1';
+import { buildDuel } from './duel.js?v=23.90.85-omega.1';
+import { ЗНАЧОК_КОРЗИНЫ, кнопкаПодсказки } from './erase-button.js?v=23.90.85-omega.1';
+import { полЧеловека, вторичныйПол, омегаБезМесячных } from '../cast.js?v=23.90.85-omega.1';
+import { состояниеЖара, шансЖара, имяВСвязи, версияЖара, убратьХодЖара, стрессИз, рядомДля, задатьЖарПоДанным, истинныеДруг, параПоМетке } from './omega-heat.js?v=23.90.85-omega.1';
+import { неНосит } from '../manual-gender.js?v=23.90.85-omega.1';
+import { buildPregnancy } from './pregnancy.js?v=23.90.85-omega.1';
+import { мешаетБлизости, больноПриБлизости } from './rest-hint.js?v=23.90.85-omega.1';
+import { buildPostpartum } from './postpartum.js?v=23.90.85-omega.1';
+import { состояниеЗачатия, недавняяБлизость, родыЧьи, близостиБезЗачатия, попыткиЗачатия, зарегистрироватьРоды, родыНеВХоде, зарегистрироватьПотерю, закрывшаяПотеря, послеПотери, видПотери, словаПотери, частьПотери, датаИзТекста, дм as деньМесяц, датаЗачатия, чертыРодителей } from './conception.js?v=23.90.85-omega.1';
+import { блокЗППП } from './sti.js?v=23.90.85-omega.1';
+import { видАнализаЗППП } from './sti-views.js?v=23.90.85-omega.1';
 // Результат анализа в виде из «Кастомизации» (stiView); бланк — классика sti.js.
 const видАнализа = (м) => видАнализаЗППП(м, видБлока('stiView'));
-import { блокПотери, кнопкаПотери } from './pregnancy-loss.js?v=23.90.84-omega.1';
-import { доверияБезПричин, чистаяПричина, шрамыЧеловека, заживлениеВкл, разобратьЗаживление, запущенноеУ, весЧеловека, сдвигВеса, срокСдвигаВеса, историяВеса } from '../turn-notes.js?v=23.90.84-omega.1';
-import { видШрамов, видНеЗнает, видВеса } from './views-plus.js?v=23.90.84-omega.1';
-import { видОтношений } from './views-story.js?v=23.90.84-omega.1';
-import { плодовитость, сбойЦикла, пытаются, послеродовое, видКормления, часовМежду } from './fertility.js?v=23.90.84-omega.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.84-omega.1';
-import { settings, настройка, темаВида } from '../settings.js?v=23.90.84-omega.1';
-import { омегаверсВкл, мужчиныНосят } from '../omega-chat.js?v=23.90.84-omega.1';
-import { течкаМужчины, могЗачать } from './men-conception.js?v=23.90.84-omega.1';
-import { спорВозрастаПерсонажа } from '../age-check.js?v=23.90.84-omega.1';
-import { т as тВ } from '../i18n.js?v=23.90.84-omega.1';
-import { старина, стариннаяЗабота } from '../era.js?v=23.90.84-omega.1';
-import { знакРода } from './heraldry.js?v=23.90.84-omega.1';
-import { бракВкл, раныВкл, тонРаны, каплаГумора } from './medieval-life.js?v=23.90.84-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.84-omega.1';
-import { namesLikelySame, упомянутВТексте, именаИзPr } from '../names.js?v=23.90.84-omega.1';
-import { ЗАКРЕПЛЯЕМЫЕ, БУЛАВКА_SVG, закреплённыеКоды } from '../pinned-fields.js?v=23.90.84-omega.1';
-import { ИГРОК as ЗАКРЕП_ИГРОК } from '../cleared-fields.js?v=23.90.84-omega.1';
-import { правкаПоля } from '../player-edits.js?v=23.90.84-omega.1';
+import { блокПотери, кнопкаПотери } from './pregnancy-loss.js?v=23.90.85-omega.1';
+import { доверияБезПричин, чистаяПричина, шрамыЧеловека, заживлениеВкл, разобратьЗаживление, запущенноеУ, весЧеловека, сдвигВеса, срокСдвигаВеса, историяВеса } from '../turn-notes.js?v=23.90.85-omega.1';
+import { видШрамов, видНеЗнает, видВеса } from './views-plus.js?v=23.90.85-omega.1';
+import { видОтношений } from './views-story.js?v=23.90.85-omega.1';
+import { плодовитость, сбойЦикла, пытаются, послеродовое, видКормления, часовМежду } from './fertility.js?v=23.90.85-omega.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.85-omega.1';
+import { settings, настройка, темаВида } from '../settings.js?v=23.90.85-omega.1';
+import { омегаверсВкл, мужчиныНосят } from '../omega-chat.js?v=23.90.85-omega.1';
+import { течкаМужчины, могЗачать, омегаМоглаЗачать } from './men-conception.js?v=23.90.85-omega.1';
+import { спорВозрастаПерсонажа } from '../age-check.js?v=23.90.85-omega.1';
+import { т as тВ } from '../i18n.js?v=23.90.85-omega.1';
+import { старина, стариннаяЗабота } from '../era.js?v=23.90.85-omega.1';
+import { знакРода } from './heraldry.js?v=23.90.85-omega.1';
+import { бракВкл, раныВкл, тонРаны, каплаГумора } from './medieval-life.js?v=23.90.85-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.85-omega.1';
+import { namesLikelySame, упомянутВТексте, именаИзPr } from '../names.js?v=23.90.85-omega.1';
+import { ЗАКРЕПЛЯЕМЫЕ, БУЛАВКА_SVG, закреплённыеКоды } from '../pinned-fields.js?v=23.90.85-omega.1';
+import { ИГРОК as ЗАКРЕП_ИГРОК } from '../cleared-fields.js?v=23.90.85-omega.1';
+import { правкаПоля } from '../player-edits.js?v=23.90.85-omega.1';
 
 // 📌 Строка закреплённого поля (pinned-fields.js): класс is-pinned и булавка
 // в начале строки. Нажатие на булавку снимает закреп (index.js, data-hud-pin).
@@ -73,21 +73,21 @@ function сБулавкой(кусок, ключ, кто, коды) {
   const хвост = с.slice(до + 1).replace(/^(\s*<span class="hud-key[^"]*"[^>]*>)/, (всё) => { вПодписи = true; return всё + булавка; });
   return с.slice(0, до) + (вПодписи ? хвост : булавка.replace('class="hud-pin-mark"', 'class="hud-pin-mark is-corner"') + хвост);
 }
-import { видСостоянияТела } from './extras.js?v=23.90.84-omega.1';
-import { видСпособностей, видЧар, ступеньОтдачи, лесенкаОтдачи, СТУПЕНИ_ОТДАЧИ, силыНаЭкране, имяЧар } from './powers.js?v=23.90.84-omega.1';
-import { видПоля, видТела, ВИД_ПОЛЯ, ШИРОКИЕ_ВИДЫ, разобратьРасписание, времяЦеликом, знакПоДатеРождения } from './views-fields.js?v=23.90.84-omega.1';
-import { parseRelationList } from './relations-graph.js?v=23.90.84-omega.1';
-import { раскладкаСтатов, пометитьСтроку } from '../custom-stats.js?v=23.90.84-omega.1';
-import { плашкаПоследствий } from './consequences.js?v=23.90.84-omega.1';
-import { карточкиПари } from './bets.js?v=23.90.84-omega.1';
-import { отложитьРисунок } from './lazy-svg.js?v=23.90.84-omega.1';
-import { обликИзТекстов, сУчётомРучного, естьОблик } from './look.js?v=23.90.84-omega.1';
-import { видБлока, видДоверия, видСтрахов, видОргазма, видРазоблачения, видКартыТела, видПоказателей, видИнвентаря, видВлечений, видВоспоминаний, видРевности } from './views.js?v=23.90.84-omega.1';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени, кнопкаТемпаБлока } from './trust-stages.js?v=23.90.84-omega.1';
-import { блокКубика } from './notice-dice.js?v=23.90.84-omega.1';
-import { девственность, несовершеннолетний, описаниеПерсоны } from '../body-cues.js?v=23.90.84-omega.1';
-import { девственностьВЗаметках, подсказки } from '../turn-notes.js?v=23.90.84-omega.1';
-import { безДавности } from '../hud-expand.js?v=23.90.84-omega.1';
+import { видСостоянияТела } from './extras.js?v=23.90.85-omega.1';
+import { видСпособностей, видЧар, ступеньОтдачи, лесенкаОтдачи, СТУПЕНИ_ОТДАЧИ, силыНаЭкране, имяЧар } from './powers.js?v=23.90.85-omega.1';
+import { видПоля, видТела, ВИД_ПОЛЯ, ШИРОКИЕ_ВИДЫ, разобратьРасписание, времяЦеликом, знакПоДатеРождения } from './views-fields.js?v=23.90.85-omega.1';
+import { parseRelationList } from './relations-graph.js?v=23.90.85-omega.1';
+import { раскладкаСтатов, пометитьСтроку } from '../custom-stats.js?v=23.90.85-omega.1';
+import { плашкаПоследствий } from './consequences.js?v=23.90.85-omega.1';
+import { карточкиПари } from './bets.js?v=23.90.85-omega.1';
+import { отложитьРисунок } from './lazy-svg.js?v=23.90.85-omega.1';
+import { обликИзТекстов, сУчётомРучного, естьОблик } from './look.js?v=23.90.85-omega.1';
+import { видБлока, видДоверия, видСтрахов, видОргазма, видРазоблачения, видКартыТела, видПоказателей, видИнвентаря, видВлечений, видВоспоминаний, видРевности } from './views.js?v=23.90.85-omega.1';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени, кнопкаТемпаБлока } from './trust-stages.js?v=23.90.85-omega.1';
+import { блокКубика } from './notice-dice.js?v=23.90.85-omega.1';
+import { девственность, несовершеннолетний, описаниеПерсоны } from '../body-cues.js?v=23.90.85-omega.1';
+import { девственностьВЗаметках, подсказки } from '../turn-notes.js?v=23.90.85-omega.1';
+import { безДавности } from '../hud-expand.js?v=23.90.85-omega.1';
 
 const FULL_WIDTH_KEYS = ['мысли', 'ключ', 'ожидание vs реальность', 'отношения', 'общие воспоминания', 'флаг-монитор', 'социальное разоблачение', 'детализация nsfw', 'отзыв о сексе', 'nsfw', 'сновидение', 'расписание', 'скрытый подтекст', 'последний секс', 'кинк', 'фетиш', 'никогда не сделает', 'не возбуждает', 'болезни и травмы', 'беременность',
   'цикл', 'защита', 'готовность к оргазму', 'жизненные показатели', 'звуки', 'следы на теле', 'состояние тела', 'способности', 'чары'];
@@ -588,12 +588,12 @@ function жарДляЦикла(данные, кто, игрок) {
 }
 // Строки омегаверса: плашка «Вторичный пол», под ней блок течки или гона
 // (render/heat-block.js) и кубик зачатия омеги без месячных.
-function строкиОмегаверса(value, данные, кто, { rowClass, значок, подпись, игрок, контекстЗач }) {
+function строкиОмегаверса(value, данные, кто, { rowClass, значок, подпись, игрок, контекстЗач, люди = [] }) {
   const ж = жарЧеловека(данные, кто);
   const о = buildOmegaverse(value, ж || {});
   if (!о) return '';
   const безМесячных = омегаБезМесячных(данные, игрок ? { игрок: true } : {});
-  const зач = settings.enablePregnancy !== false && безМесячных ? buildOmegaConception({ ...контекстЗач(), течка: течкаДляЗачатия(данные, кто) }) : '';
+  const зач = settings.enablePregnancy !== false && безМесячных ? buildOmegaConception({ ...зачатиеОмеги(контекстЗач(), данные, кто, люди, игрок), течка: течкаДляЗачатия(данные, кто) }) : '';
   const своимБлоком = ж && !жарНаЦикле(данные, ж.жар, игрок);
   let html = `<div class="${rowClass} full-width"><span class="hud-key">${значок}${escapeHtml(подпись)}:</span> ${о}${своимБлоком ? '' : зач}</div>`;
   if (своимБлоком) {
@@ -602,6 +602,25 @@ function строкиОмегаверса(value, данные, кто, { rowClas
     html += `<div class="${rowClass} full-width" data-k="вторичный пол"><span class="hud-key">${значокПоля(имя.toLowerCase())}${имя}:</span> ${buildHeatBlock(ж.жар, ж.T, { владелец: данные, кто })}${зач}</div>`;
   }
   return html;
+}
+// 🐺 Близость, от которой омега зачать не могла (с девушкой, сам был сверху), —
+// не в счёт: ни риска, ни кубика. Прошлая, где могла, остаётся со своим тестом
+// (как у мужчин без омегаверса, зачатиеМужчины ниже). безНедавней — запомненную
+// близость не подставлять: она та же самая.
+function зачатиеОмеги(контекст, данные, кто, люди, игрок) {
+  const { источникСекса, ...запись } = контекст || {};
+  if (!запись.секс) return запись;
+  const рядом = (Array.isArray(люди) ? люди : []).filter(л => л && л.данные && typeof л.данные === 'object');
+  const имя = игрок ? getSafeUserName() : String((данные && данные['Имя']) || '').trim();
+  const чей = рядом.find(л => л.данные === источникСекса);
+  let могла = true;
+  try { могла = омегаМоглаЗачать(запись.секс, { имя, чья: чей ? чей.имя : имя, данные, люди: рядом }); } catch (_) { могла = true; }
+  if (могла) return запись;
+  const пусто = { ...запись, секс: '', защита: '', раунды: 1, сценаБлизости: false, свойСекс: false };
+  if (сексОчищенИгроком(кто, данные)) return { ...пусто, безНедавней: true };
+  const прошлая = недавняяБлизость(кто, parseSceneDate(данные.__датаСцены), данные.__времяСцены, СВЕЖАЯ_БЛИЗОСТЬ);
+  if (!прошлая || близостьНазад(прошлая, данные.__датаСцены) === близостьНазад(запись.секс, данные.__датаСцены)) return { ...пусто, безНедавней: true };
+  return пусто;
 }
 // Шанс от течки для кубика зачатия (null — не омега или омегаверс выключен).
 function течкаДляЗачатия(данные, кто) {
@@ -1804,6 +1823,7 @@ export function buildUserHTML(userData, uid, isChecked, characters, свои = [
       // Омегаверс (render/omegaverse.js) — сразу после внешности, как у персонажей.
       // Течка или гон — своим блоком под плашкой; омега без месячных — с кубиком зачатия.
       if (омегаверсВкл()) rows += строкиОмегаверса(value, userData, 'user', { rowClass, значок, подпись: label, игрок: true,
+        люди: (Array.isArray(userData.__соседи) && userData.__соседи.length ? userData.__соседи : (Array.isArray(characters) ? characters : []).map(c => ({ имя: c && c['Имя'], данные: c }))).map(л => л && л.данные === userData ? { ...л, игрок: true } : л),
         контекстЗач: () => ({ ...контекстЗачатия(userData, characters, getSafeUserName()), ...плодовитостьЧеловека(userData, 'user', getSafeUserName(), characters), кто: 'user', сцена: userData && userData.__датаСцены, владелец: userData }) });
     } else if (label.toLowerCase() === 'цикл' && циклНаПаузе(userData, value, 'user')) {
       rows += `<div class="${rowClass} full-width"><span class="hud-key">${правкаПола('user', 'Менструальный цикл', значок)}:</span> ${циклНаПаузе(userData, value, 'user')}</div>`;
@@ -2015,6 +2035,7 @@ export function строкиКарточки(charData, charName, uid, свои =
       if (омегаверсВкл()) {
         const соседи = (Array.isArray(charData.__соседи) ? charData.__соседи : []).map(с => с.данные).filter(д => д && д !== charData);
         html += строкиОмегаверса(value, charData, владелец, { rowClass, значок: icon, подпись: key, игрок: false,
+          люди: (Array.isArray(charData.__соседи) ? charData.__соседи : []).map(л => л && л.данные && л.данные.__игрок ? { ...л, игрок: true } : л),
           контекстЗач: () => ({ ...контекстЗачатия(charData, соседи, charData['Имя']), ...плодовитостьЧеловека(charData, владелец, charData['Имя']), кто: владелец, сцена: charData.__датаСцены, владелец: charData }) });
       }
     } else if (lowerKey === 'бельё') {
