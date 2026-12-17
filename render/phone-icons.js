@@ -14,10 +14,10 @@
 // фон. Кожа на портретах остаётся живой. Только свой набор в своей теме с
 // родными цветами показывается как нарисован.
 
-import { settings, темаВида } from '../settings.js?v=23.90.87-omega.1';
-import { эпоха, явнаяМагия } from '../era.js?v=23.90.87-omega.1';
-import { видБлока } from './views.js?v=23.90.87-omega.1';
-import { getTheme } from '../themes.js?v=23.90.87-omega.1';
+import { settings, темаВида } from '../settings.js?v=23.90.88-omega.1';
+import { эпоха, явнаяМагия } from '../era.js?v=23.90.88-omega.1';
+import { видБлока } from './views.js?v=23.90.88-omega.1';
+import { getTheme } from '../themes.js?v=23.90.88-omega.1';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const НАБОРЫ = ['kawaii', 'academia', 'vamp', 'cyberpunk', 'noir', 'medieval', 'fantasy', 'mafia', 'web1', 'cottage', 'ice', 'ocean', 'steampunk', 'dieselpunk', 'solarpunk', 'biopunk', 'spaceopera', 'japan', 'egypt', 'western', 'pirate', 'witch', 'voodoo', 'spacehorror', 'darkroom', 'teaparty', 'bujo'];
@@ -237,7 +237,9 @@ export function обновитьЗначки() {
   // значок не трогаем: функция зовётся при каждой правке вида (applyThemeColors),
   // а замена разметки — пересчёт стилей и работа наблюдателей.
   // Нет значков на странице — набор и не раскрашиваем (это переписало бы стили).
-  const кнопки = document.querySelectorAll('.hud-phone-app[data-phone-app]');
+  // И образцы в настройках телефона (.hud-pprev, data-pi-app): раньше набор,
+  // который ещё ехал при выборе, в образце так и не появлялся.
+  const кнопки = document.querySelectorAll('.hud-phone-app[data-phone-app], .hud-pprev .hud-phone-app[data-pi-app]');
   if (!кнопки.length) return;
   const отпечаток = имя ? имя + '|' + подготовить(имя).ключ : '';
   for (const кнопка of кнопки) {
@@ -246,7 +248,7 @@ export function обновитьЗначки() {
     const был = место.querySelector(':scope > svg.hud-pi');
     if (!имя && !был) continue;
     if (имя && был && место.dataset.piKey === отпечаток) continue;
-    const новый = имя ? разметка(имя, кнопка.dataset.phoneApp) : '';
+    const новый = имя ? разметка(имя, кнопка.dataset.phoneApp || кнопка.dataset.piApp) : '';
     if (!новый) {
       // Обычный значок лежит рядом и только прячется, см. phone.js.
       if (был) был.remove();
