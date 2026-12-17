@@ -688,7 +688,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.93**
+The latest version is **23.90.94**
+
+- Home in older chats: HUD asks the model once to write the home down.
 
 - Lorebooks in holidays, places, storefronts and music go to the model whole: every selected book, with no limit.
 

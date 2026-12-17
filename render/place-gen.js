@@ -12,15 +12,15 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.90.93';
-import { лорТекстом } from './lore-share.js?v=23.90.93';
-import { settings } from '../settings.js?v=23.90.93';
-import { т } from '../i18n.js?v=23.90.93';
-import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.90.93';
-import { связьПраздников } from './holiday-lore.js?v=23.90.93';
-import { отправить, текстОтвета, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.90.93';
-import { историяДляПраздника } from './holiday-day.js?v=23.90.93';
-import { частиАдреса, разобратьМесто, сохранитьМесто, местаЧата } from './place-lore.js?v=23.90.93';
+import { escapeHtml } from '../utils.js?v=23.90.94';
+import { лорТекстом } from './lore-share.js?v=23.90.94';
+import { settings } from '../settings.js?v=23.90.94';
+import { т } from '../i18n.js?v=23.90.94';
+import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.90.94';
+import { связьПраздников } from './holiday-lore.js?v=23.90.94';
+import { отправить, текстОтвета, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.90.94';
+import { историяДляПраздника } from './holiday-day.js?v=23.90.94';
+import { частиАдреса, разобратьМесто, сохранитьМесто, местаЧата } from './place-lore.js?v=23.90.94';
 
 function контекст() { try { return globalThis.SillyTavern?.getContext?.() || null; } catch (_) { return null; } }
 function сохранитьНастройки() { try { связьПраздников().сохранить?.(); } catch (_) { /* не критично */ } }
