@@ -4,6 +4,13 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.88-species.1 — 2026-12-17
+
+- The floating phone (the "Phone" button over the chat) fits the window height right away. The unlocked phone used to be two frame widths taller than the locked one: after unlocking it grew past the window edge, and the window had to be scrolled a little.
+- The baby name strip in the Nursery is no longer a solid bar: at rest it is see-through, like the HUD tabs on top. When a long baby card scrolls under the names, the strip turns to frosted glass so text does not show through. If blur is off in SillyTavern, it goes solid at that moment.
+- Fixed: an icon set picked in the phone settings ("Icons") did not show up in the previews if it had not been opened before, so you had to leave the settings and come back. Now it appears in the previews by itself as soon as it loads.
+- Fixed: tapping a preview in the phone settings closed the settings and went to the home screen.
+
 ## 23.90.87-species.1 — 2026-12-17
 
 - Three new phone apps: "On the way", "Food" and "Shop". "On the way" covers taxis, couriers, parcels and emergency services (police, ambulance, fire brigade, tow truck). "Food" lists places nearby with menus, a cart and your own dishes. "Shop" has a catalogue, picks for the scene, favourites, sizes and colours, delivery to a pickup point, a parcel locker or by courier, and gift wrapping. Each one is switched on separately in the phone and HUD settings.

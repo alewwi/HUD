@@ -149,12 +149,15 @@
    иначе поле ввода внизу уходило бы за край видимой части. */
 .hud-pf { --hud-pf-ph: clamp(380px, calc(var(--hud-pf-h, 100dvh) - 92px), 800px); }
 .hud-pf .hud-pf-mes .hud-phone-shell { width: min(400px, 100%); }
-.hud-pf .hud-pf-mes .hud-phone-emulator,
+/* --hud-pf-ph — весь аппарат вместе с рамкой корпуса; экран (--hud-ph) — без
+   неё. Раньше экраном считался весь аппарат: заблокированный телефон был на
+   две рамки ниже разблокированного (после разблокировки «дорастал»), а
+   разблокированный вылезал за окно, и окно приходилось листать. */
 .hud-pf .hud-pf-mes .hud-phone-lockscreen,
-.hud-pf .hud-pf-mes .hud-phone-unlocked { min-height: var(--hud-pf-ph) !important; }
+.hud-pf .hud-pf-mes .hud-phone-unlocked { min-height: var(--hud-ph) !important; }
 /* Высоту в руке задаёт окно, а не настройка «Высота телефона»; главный экран
    и приложения — того же размера, длинное листается внутри (base.css, --hud-ph). */
-.hud-pf .hud-pf-mes .hud-phone-emulator { --hud-ph: var(--hud-pf-ph); --hud-ph-mode: float; }
+.hud-pf .hud-pf-mes .hud-phone-emulator { --hud-ph: calc(var(--hud-pf-ph) - 2 * var(--hud-phone-frame-w, 9px)); --hud-ph-mode: float; }
 /* Открыто приложение (чат, заметки) — аппарат не выше видимой части окна:
    лента листается внутри, строка ввода остаётся на экране, а не под
    клавиатурой. Экран аппарата — ровно --hud-ph, так что хватает поменять

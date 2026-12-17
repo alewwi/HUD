@@ -42,8 +42,14 @@ const низкий = (скины.match(/@container hud-lock \(max-height: 470px\
     '.hud-phone-lock-notifications { margin-top: 10px; }', '.hud-phone-lock-swipe { padding: 8px 0 2px; gap: 5px; }'].every(с => низкий.includes(с)));
 
 // --- Плавающий телефон ----------------------------------------------------------
-проверить('плавающий: высота — по окну (--hud-ph = --hud-pf-ph), настройка его не трогает',
-  float.includes('.hud-pf .hud-pf-mes .hud-phone-emulator { --hud-ph: var(--hud-pf-ph); --hud-ph-mode: float; }'));
+проверить('плавающий: высота — по окну (экран = --hud-pf-ph без двух рамок), настройка его не трогает',
+  float.includes('.hud-pf .hud-pf-mes .hud-phone-emulator { --hud-ph: calc(var(--hud-pf-ph) - 2 * var(--hud-phone-frame-w, 9px)); --hud-ph-mode: float; }'));
+// Раньше весь аппарат получал min-height экрана (--hud-pf-ph), а экран — тоже
+// --hud-pf-ph: заблокированный телефон был на две рамки ниже открытого, и
+// открытый вылезал за окно — окно приходилось листать.
+проверить('плавающий: аппарату не задают высоту экрана — заблокированный и открытый одной высоты, окно не листается',
+  !/\.hud-pf \.hud-pf-mes \.hud-phone-emulator\s*[,{][^}]*min-height/.test(float)
+  && float.includes('.hud-pf .hud-pf-mes .hud-phone-unlocked { min-height: var(--hud-ph) !important; }'));
 проверить('плавающий: у главного экрана нет !important-высоты, иначе он обрезался бы без прокрутки',
   !/\.hud-pf \.hud-pf-mes \.hud-phone-home-screen \{[^}]*min-height[^}]*!important/.test(float));
 проверить('плавающий: обёртку экрана с приложением больше не урезают (приложение = главный экран)',
