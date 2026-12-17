@@ -10,35 +10,35 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.90-species.1';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.90-species.1';
-import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.90-species.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.90-species.1';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.90-species.1';
+import { settings } from './settings.js?v=23.90.91-species.1';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.91-species.1';
+import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.91-species.1';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.91-species.1';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.91-species.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.90-species.1';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.90-species.1';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.90-species.1';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.90-species.1';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.90-species.1';
-import { правилоВидов, полеВидаДляМодели, естьВиды as естьВидыВНастройках } from './species.js?v=23.90.90-species.1';
-import { скрытыеФактыВидов } from './render/species-facts.js?v=23.90.90-species.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.90-species.1';
-import { возрастТочно } from './render/babies.js?v=23.90.90-species.1';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.90-species.1';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.90-species.1';
-import { сжатьСхему } from './compact-fields.js?v=23.90.90-species.1';
-import { короткийПромпт } from './prompt-short.js?v=23.90.90-species.1';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.90-species.1';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.90-species.1';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.90-species.1';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.90-species.1';
-import { полДляМодели } from './manual-gender.js?v=23.90.90-species.1';
-import { правилоСостава } from './cast.js?v=23.90.90-species.1';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.90-species.1';
-import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.90-species.1';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.90-species.1';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.90-species.1';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.91-species.1';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.91-species.1';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.91-species.1';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.91-species.1';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.91-species.1';
+import { правилоВидов, полеВидаДляМодели, естьВиды as естьВидыВНастройках } from './species.js?v=23.90.91-species.1';
+import { скрытыеФактыВидов } from './render/species-facts.js?v=23.90.91-species.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.91-species.1';
+import { возрастТочно } from './render/babies.js?v=23.90.91-species.1';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.91-species.1';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.91-species.1';
+import { сжатьСхему } from './compact-fields.js?v=23.90.91-species.1';
+import { короткийПромпт } from './prompt-short.js?v=23.90.91-species.1';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.91-species.1';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.91-species.1';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.91-species.1';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.91-species.1';
+import { полДляМодели } from './manual-gender.js?v=23.90.91-species.1';
+import { правилоСостава } from './cast.js?v=23.90.91-species.1';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.91-species.1';
+import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.91-species.1';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.91-species.1';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.91-species.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -400,7 +400,15 @@ ${темпВкл() ? `   "TrP": "[trust pace of this character: slow, normal or 
     // Остальные поля персонажей — и игроку: берём их прямо из готового шаблона
     // "cs", так условия (дуэль, близость, состояние тела…) совпадают сами.
     // Свои у игрока: возраст…отношения выше, близость — UW вместо W.
-    const УЖЕ_У_ИГРОКА = new Set(['N', 'sx', 'Sp', 'A', 'C', 'Ap', 'H', 'Ill', 'Prg', 'Pp', 'Mns', 'Ab', 'Ef', 'Rl', 'L', 'Mrk', 'W', 'Cst', 'Mrg', 'Lgt']);
+    // Работа и достаток (Wk, Lv) — свои строки ниже: в шаблоне "cs" они на одной
+    // строке, и копия брала бы только Wk.
+    const УЖЕ_У_ИГРОКА = new Set(['N', 'sx', 'Sp', 'A', 'C', 'Ap', 'H', 'Ill', 'Prg', 'Pp', 'Mns', 'Ab', 'Ef', 'Rl', 'L', 'Mrk', 'W', 'Cst', 'Mrg', 'Lgt', 'Wk', 'Lv']);
+    // Плашка работы {{user}} — когда в HUD есть телефон {{user}} с кошельком
+    // (или игроку нужны все поля персонажей): по ней модель ведёт доходы кошелька.
+    const работаИгрока = кошелёк && (телефонИгрока || телефонИгрокаВторой || settings.userAllFields === true);
+    const деньгиИгрокаВPhoneST = (телефонИгрока || телефонИгрокаВторой) && кошелёкИзPhoneST;
+    // Кошелёк {{user}} в HUD есть только с его телефоном (не в «все поля» при телефоне персонажа)
+    const кошелёкИгрокаВHUD = (телефонИгрока || телефонИгрокаВторой) && !кошелёкИзPhoneST;
     const шаблонПерсонажа = p.slice(p.lastIndexOf('"cs": ['));
     const прочиеИгрока = settings.userAllFields !== true ? '' : [...new Set([...шаблонПерсонажа.matchAll(/^   "([A-Za-z]+)": /gm)].map(м => м[1]))].filter(к => !УЖЕ_У_ИГРОКА.has(к))
       .map(к => `  "${к}": "[same field as for characters — same format and rules, about {{user}}]",
@@ -410,7 +418,8 @@ ${темпВкл() ? `   "TrP": "[trust pace of this character: slow, normal or 
   "sx": "[gender of {{user}} — same as for characters, ALWAYS: ${мужскиеПары ? "'м' — {{user}} is a man" : "'м' (мужчина) or 'ж' (женщина)"}]",${полеВидаДляМодели(true)}
   "A": "[age: years and date of birth as DD.MM.YYYY]",
   "C": "[clothing: what {{user}} is wearing right now and its state]",
-  "Ap": "[appearance of {{user}} — same rules and order as for characters: 'М' or 'Ж', height, build, hair, eyes, skin, permanent marks; no mood, expression, pose or what they hold]",${промптБрака('user')}
+  "Ap": "[appearance of {{user}} — same rules and order as for characters: 'М' or 'Ж', height, build, hair, eyes, skin, permanent marks; no mood, expression, pose or what they hold]",${промптБрака('user')}${работаИгрока ? `
+  "Wk": "[OPTIONAL {{user}}'s job or source of income — same as Wk for characters, from {{user}}'s persona and the story; omit if none.${деньгиИгрокаВPhoneST ? " {{user}}'s money itself is kept in Phone-ST" : кошелёкИгрокаВHUD ? " The inc of {{user}}'s wallet follows it: a new job, a firing or a quit changes both on the same turn" : ''}]", "Lv": "[OPTIONAL {{user}}'s means, one code: broke | tight | avg | comfy | rich | tycoon${кошелёкИгрокаВHUD ? " — the same as lv of {{user}}'s wallet" : ''}]",` : ''}
   "H": "[health: ${болезни ? 'overall physical state in a phrase; illnesses and injuries go to Ill, never repeated here' : 'physical state only — wounds, pain, illness, stamina'}]",${болезни ? `
   "Ill": "[illnesses and injuries of {{user}}, ONLY if any — same format and rules as for characters: groups by |, 'nm; sg; rc; sy; trt; zn${кодыРан()}'; the SAME name every turn, ONE field only${следы ? (интим ? ' — marks left by intimacy (hickeys, bites, scratches, soreness) go to Mrk unless they become a real injury, and nothing is in both Ill and Mrk' : ' — marks that simply fade (bruises, grazes, redness) go to Mrk, and nothing is in both Ill and Mrk') : ''}]",` : ''}${беременностьВПромпт && !мужскиеПары ? `
   "Prg": "[pregnancy of {{user}}, ONLY if pregnant — same format and rules as for characters: 'wk; due; fa; sy; knw; cnd; gnd; bnm; nmi; vis; crv; brn; lost']",` : ''}${послеродовоеВПромпт && !мужскиеПары ? `

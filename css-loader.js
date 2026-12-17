@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.90.90-species.1';
-import { естьПодМагию } from './era.js?v=23.90.90-species.1';
+import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.90.91-species.1';
+import { естьПодМагию } from './era.js?v=23.90.91-species.1';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -27,7 +27,7 @@ const МЕТКА = 'data-hud-css';
 // [файл, когда нужен]. Без условия — нужен всегда.
 export const ЧАСТИ = [
   // Токены — первыми: только объявления переменных, остальные части их читают.
-  ['tokens'], ['base'], ['themes'], ['misc'], ['settings-friendly'], ['phone-skins'], ['phone-widgets'], ['phone-apps'], ['phone-shade', (s) => s.enablePhone !== false], ['bank', (s) => s.enablePhone !== false && s.phoneAppWallet !== false], ['home', (s) => s.enablePhone !== false && s.phoneAppHome !== false], ['delivery', (s) => s.enablePhone !== false && [s.phoneAppTrips, s.phoneAppFood, s.phoneAppGoods].some(v => v !== false)],['user-chat', (s) => (s.userChat !== false && (s.enablePhone !== false || s.enableIntercepts !== false)) || ((s.phoneOwner === 'user' || s.phoneOwner === 'both') && s.enablePhone !== false)], ['views'], ['views-fields'], ['views-trio'], ['views-plus'], ['trust-stages'], ['notice-dice', (s) => s.noticeDice !== false], ['family'], ['family-views'],
+  ['tokens'], ['base'], ['themes'], ['misc'], ['settings-friendly'], ['phone-skins'], ['phone-widgets'], ['phone-apps'], ['phone-shade', (s) => s.enablePhone !== false], ['phone-st', (s) => s.enablePhone !== false && s.phoneSTLink !== false],['bank', (s) => s.enablePhone !== false && s.phoneAppWallet !== false], ['home', (s) => s.enablePhone !== false && s.phoneAppHome !== false], ['delivery', (s) => s.enablePhone !== false && [s.phoneAppTrips, s.phoneAppFood, s.phoneAppGoods].some(v => v !== false)],['user-chat', (s) => (s.userChat !== false && (s.enablePhone !== false || s.enableIntercepts !== false)) || ((s.phoneOwner === 'user' || s.phoneOwner === 'both') && s.enablePhone !== false)], ['views'], ['views-fields'], ['views-trio'], ['views-plus'], ['trust-stages'], ['notice-dice', (s) => s.noticeDice !== false], ['family'], ['family-views'],
   // Кто отец, толчки, кто знает, имена (render/pregnancy-plus.js).
   ['pregnancy-plus', (s) => s.enablePregnancy !== false],
   ['world-views', (s) => s.enableWorld !== false],

@@ -6576,6 +6576,11 @@ html.hud-custom-open body { overflow: hidden; }
 } }
 .hud-versions-pop button small { opacity: .65; font-size: 11px; }
 .hud-toast.loading, .hud-toast-cancel { pointer-events: auto; }
+/* Уведомление Phone-ST (phone-st-link.js): нажатие открывает переписку или звонок. */
+.hud-toast.is-action { pointer-events: auto; cursor: pointer; transition: border-color .15s ease, scale .12s ease; }
+.hud-toast.is-action:focus-visible { outline: 2px solid var(--hud-accent, #c31f38); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .hud-toast.is-action:hover { border-color: rgba(255, 255, 255, .3); } }
+.hud-toast.is-action:active { scale: .97; }
 .hud-toast-cancel {
   align-self: flex-start; margin-top: 4px; padding: 3px 12px; border-radius: var(--hud-r-chip); cursor: pointer; font: inherit; font-size: 12px;
   background: rgba(127, 127, 127, .18); color: inherit; border: 1px solid rgba(127, 127, 127, .4);

@@ -260,6 +260,7 @@ export const СЛОВАРЬ_EN = {
   "Описание выбранной персоны пользователя.": "Description of the selected user persona.",
   "Опишите, что должно быть на снимке": "Describe what you want in the photo",
   "Для генерации фото включите Phone-ST Ness Fork": "Enable Phone-ST Ness Fork to generate photos",
+  "Приложения телефона Phone-ST. Всё внутри делает сам Phone-ST, HUD только показывает.": "Apps of the Phone-ST phone. Phone-ST does everything inside them, HUD only shows them.",
   "Настройте генерацию изображений в Phone-ST": "Set up image generation in Phone-ST",
   "Генератор не вернул изображение": "The generator did not return an image",
   "Не удалось загрузить снимок": "Could not load the photo",
@@ -5734,7 +5735,13 @@ export const СЛОВАРЬ_EN = {
   "Магия и силы": "Magic and powers",
   "Шкатулка и жизнь эпохи": "Casket and life of the era",
   "Брать переписки и кошелёк из Phone-ST": "Take chats and wallet from Phone-ST",
-  "Если стоит расширение Phone-ST (телефон юзера — вашего персонажа): телефон юзера в HUD показывает его переписки и кошелёк, а «Быт» — его траты. Модель тогда их не пишет — запрос короче. При «персонажа» телефон персонажа повторяет SMS юзера с ним из Phone-ST. HUD в Phone-ST ничего не записывает. Без Phone-ST галка ни на что не влияет.": "If the Phone-ST extension (the user's phone) is installed: the user's phone in HUD shows its chats and wallet, and Daily life shows its spending. The model then doesn't write them — a shorter request. With “the character's”, the character's phone repeats the user's SMS with them from Phone-ST. HUD writes nothing into Phone-ST. Without Phone-ST this box does nothing.",
+  "Если стоит расширение Phone-ST (телефон юзера — вашего персонажа): телефон юзера в HUD показывает его переписки и кошелёк, а «Быт» — его траты. Модель тогда их не пишет — запрос короче. При «персонажа» телефон персонажа повторяет SMS юзера с ним из Phone-ST. Данные Phone-ST HUD не правит, а ваши сообщения в его переписки уходят через сам Phone-ST, если у него есть движок (Ness Fork). Без Phone-ST галка ни на что не влияет.": "If the Phone-ST extension (the user's phone) is installed: the user's phone in HUD shows its chats and wallet, and Daily life shows its spending. The model then doesn't write them — a shorter request. With “the character's”, the character's phone repeats the user's SMS with them from Phone-ST. HUD doesn't edit Phone-ST data; your messages to its chats go through Phone-ST itself if it has the engine (Ness Fork). Without Phone-ST this box does nothing.",
+  "📲 Телефон Phone-ST — только в HUD": "📲 Phone-ST phone — in HUD only",
+  "Кнопка и окно Phone-ST прячутся: его переписки, уведомления и «Телефон» из меню расширений открываются в HUD, а приложения — в папке «Phone-ST» на рабочем столе. Отвечает, считает деньги и подсказывает модели по-прежнему Phone-ST. Звонки открываются окном Phone-ST. HUD включает галку сам, когда впервые находит Phone-ST. Это настройка самого Phone-ST, она же есть в его панели. Работает при галке выше и телефоне юзера в HUD.": "Phone-ST's button and window hide: its chats, notifications and “Phone” from the extensions menu open in HUD, and its apps sit in the «Phone-ST» folder on the home screen. Phone-ST still replies, keeps the money and prompts the model. Calls open in Phone-ST's window. HUD turns this box on by itself the first time it finds Phone-ST. This is Phone-ST's own setting, also in its panel. Works with the box above on and the user's phone in HUD.",
+  "Phone-ST сейчас не принимает сообщения.": "Phone-ST isn't taking messages right now.",
+  "Телефон ещё ждёт прошлый ответ.": "The phone is still waiting for the previous reply.",
+  "В переписки Phone-ST отсюда уходят текст и голосовые.": "Only text and voice messages go to Phone-ST chats from here.",
+  "Писать можно только в последнем HUD.": "You can only write in the latest HUD.",
   "Чей телефон": "Whose phone",
   "персонажа": "the character's",
   "юзера": "the user's",
@@ -9983,6 +9990,7 @@ export const СЛОВАРЬ_EN = {
   "1 жилец": "1 resident",
   "Дом: жильё, счётчики и коммунальные счета — расход, сроки и перерасчёт считает HUD": "Home: the home, its meters and utility bills; HUD works out usage, due dates and the yearly settlement",
   "🏠 Дом": "🏠 Home",
+  "Счета приходят в банк телефона Phone-ST — платите там": "Bills arrive in the Phone-ST phone bank — pay them there",
   // --- /Дом ---
 };
 
@@ -11244,6 +11252,7 @@ export const ШАБЛОНЫ_EN = [
   ["^(Январь|Февраль|Март|Апрель|Май|Июнь|Июль|Август|Сентябрь|Октябрь|Ноябрь|Декабрь) (\\d{4}): насчитано$", "$1 $2: charged"],
   ["^при авансе (.+)$", "against an advance of $1"],
   ["^(январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь): (.+)$", "$1: $2"],
+  ["^Банк Phone-ST в (.+), а счета в (.+): смените валюту банка, и счета будут приходить туда$", "The Phone-ST bank is in $1 and the bills are in $2: switch the bank currency and bills will arrive there"],
   // --- /Дом ---
 ];
 

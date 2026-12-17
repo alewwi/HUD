@@ -199,6 +199,15 @@ const норм = (s) => текст(s).toLowerCase().replace(/ё/g, 'е');
 function очкиОплаты(оп, конверт) {
   const ti = норм(оп.ti);
   if (!ti) return 0;
+  // Счёт, выставленный в банк Phone-ST, несёт месяц («Harbor Gas · 11.2026»,
+  // home-feed.js): оплата долга за другой месяц этот счёт не закрывает.
+  const м = ti.match(/·\s*(\d{2})\.(\d{4})\s*$/);
+  if (м && Number.isFinite(конверт.срок)) {
+    const с = new Date(конверт.срок);
+    if (+м[1] !== с.getUTCMonth() + 1 || +м[2] !== с.getUTCFullYear()) return 0;
+    // Название — ровно наш счёт: узнаём и короткого поставщика («МТС»).
+    if (ti.slice(0, м.index).trim() === (норм(текст(конверт.ti).slice(0, 30)) || 'жкх')) return 4;
+  }
   const свои = норм(конверт.ti).split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 4);
   if (свои.some(w => ti.includes(w))) return 3;
   if (конверт.услуги.some(у => (СЛОВА[у.вид] || []).some(с => ti.includes(с)))) return 2;

@@ -162,6 +162,10 @@
 
 .hud-home-rent { display: flex; align-items: center; gap: 6px; margin: 2px 2px 0; font-size: 10.5px; color: var(--h-mute); }
 .hud-home-rent .hud-home-ico { width: 14px; height: 14px; }
+/* Счета уходят в банк Phone-ST (или почему нет): текст в две строки на узком телефоне. */
+.hud-home-bank { align-items: flex-start; line-height: 1.4; text-wrap: pretty; }
+.hud-home-bank .hud-home-ico { flex: 0 0 auto; margin-top: 1px; }
+.hud-home-bank.is-off .hud-home-ico { color: var(--h-wait); }
 
 /* --- Годовой перерасчёт: аванс линией, месяцы точками на ножках --- */
 .hud-home-settle { --st: var(--h-ok); display: flex; flex-direction: column; gap: 6px; padding: 11px 12px 10px; border-radius: 18px;
