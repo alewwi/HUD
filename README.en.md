@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.88-omega.1**
+Test branch `omegaverse` — **23.90.89-omega.1**
+
+- Each phone keeps its own icon set: "This one only" in the phone settings, so the character's phone can wear Vamp while yours wears another.
 
 - The floating phone fits the window height right away, with no scrolling; the Nursery name strip is see-through like the HUD tabs; a picked icon set shows in the phone settings previews right away.
 
