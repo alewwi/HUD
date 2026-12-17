@@ -238,19 +238,31 @@
 .hud-kid-chip .alerts i.is-late { background: color-mix(in srgb, #e04848 35%, transparent); }
 
 /* Вкладки по именам. Прилипают к верху детской, как шапка вкладок у обычной
-   карточки: листаешь длинную карточку малыша — имена остаются видны. Фон
-   сплошной (цвет шапки HUD без прозрачности): под полоской едет текст. */
+   карточки: листаешь длинную карточку малыша — имена остаются видны.
+   В покое полоска прозрачная, как вкладки HUD сверху (base.css,
+   .hud-tabs-header). Под неё уехала карточка (.is-stuck, index.js) — матовое
+   стекло цвета шапки HUD: текст под именами не читается насквозь. */
 .hud-kid-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 2px; }
 .hud-kids > .hud-kid-tabs { position: sticky; top: -4px; z-index: 5; margin: -6px -12px 0; padding: 8px 14px 0;
-  background-color: rgb(from var(--hud-header-bg, rgb(15, 15, 20)) r g b / 1);
+  background-color: rgba(0, 0, 0, .1);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--fam-ink, #fff) 14%, transparent);
+  transition: background-color .2s ease, box-shadow .2s ease; }
+.hud-theme-bujo .hud-kids > .hud-kid-tabs:not(.is-stuck), .hud-theme-teaparty .hud-kids > .hud-kid-tabs:not(.is-stuck) { background-color: transparent; }
+.hud-kids > .hud-kid-tabs.is-stuck {
+  background-color: rgb(from var(--hud-header-bg, rgb(15, 15, 20)) r g b / .74);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--fam-ink, #fff) 14%, transparent), 0 8px 10px -8px rgba(0, 0, 0, .55); }
-@supports not (color: rgb(from red r g b)) { .hud-kids > .hud-kid-tabs { background-color: #14131a; } }
+/* Размытие выключено (Таверна: body.no-blur) или его нет — сплошной цвет шапки. */
+body.no-blur .hud-kids > .hud-kid-tabs.is-stuck { background-color: rgb(from var(--hud-header-bg, rgb(15, 15, 20)) r g b / 1); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .hud-kids > .hud-kid-tabs.is-stuck { background-color: rgb(from var(--hud-header-bg, rgb(15, 15, 20)) r g b / 1); } }
+@supports not (color: rgb(from red r g b)) { .hud-kids > .hud-kid-tabs.is-stuck { background-color: #14131a; } }
 /* Одной строкой, как вкладки карточки: на телефоне две строки имён съедали
    четверть окна детской. Не влезли — листаются вбок. */
 .hud-kids > .hud-kid-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
 .hud-kids > .hud-kid-tabs::-webkit-scrollbar { display: none; }
 .hud-kids > .hud-kid-tabs > .hud-kid-tab { flex: none; max-width: 75%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-:root.hud-scheme-light .hud-kids > .hud-kid-tabs { box-shadow: 0 1px 0 rgba(0, 0, 0, .1), 0 8px 10px -8px rgba(0, 0, 0, .18); }
+:root.hud-scheme-light .hud-kids > .hud-kid-tabs { box-shadow: 0 1px 0 rgba(0, 0, 0, .1); }
+:root.hud-scheme-light .hud-kids > .hud-kid-tabs.is-stuck { box-shadow: 0 1px 0 rgba(0, 0, 0, .1), 0 8px 10px -8px rgba(0, 0, 0, .18); }
 .hud-kid-tab { --c: var(--fam-baby); min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; padding: 6px 16px; border-radius: 14px 14px 4px 4px; font: inherit; font-weight: 700; cursor: pointer; color: inherit;
   background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); border-bottom-width: 3px; transition: background .2s; }
 .hud-kid-tab.is-girl { --c: var(--fam-girl); } .hud-kid-tab.is-boy { --c: var(--fam-boy); }

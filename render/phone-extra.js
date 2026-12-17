@@ -8,20 +8,20 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.87';
-import { владелецИгрок } from '../phone-owner.js?v=23.90.87';
-import { английский } from '../i18n.js?v=23.90.87';
-import { градусы, ДЛИТ } from '../units.js?v=23.90.87';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.87';
-import { G_ICONS } from './icons.js?v=23.90.87';
-import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.87';
-import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.90.87';
-import { parseMsgParties } from './phone-common.js?v=23.90.87';
-import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху } from './msg-feed.js?v=23.90.87';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.87';
-import { namesLikelySame } from '../names.js?v=23.90.87';
-import { зоныКарты } from './intimacy.js?v=23.90.87';
-import { сводкаБолезней } from './character.js?v=23.90.87';
+import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.88';
+import { владелецИгрок } from '../phone-owner.js?v=23.90.88';
+import { английский } from '../i18n.js?v=23.90.88';
+import { градусы, ДЛИТ } from '../units.js?v=23.90.88';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.88';
+import { G_ICONS } from './icons.js?v=23.90.88';
+import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.88';
+import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.90.88';
+import { parseMsgParties } from './phone-common.js?v=23.90.88';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху } from './msg-feed.js?v=23.90.88';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.88';
+import { namesLikelySame } from '../names.js?v=23.90.88';
+import { зоныКарты } from './intimacy.js?v=23.90.88';
+import { сводкаБолезней } from './character.js?v=23.90.88';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));

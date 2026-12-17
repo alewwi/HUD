@@ -688,7 +688,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.87**
+The latest version is **23.90.88**
+
+- The floating phone fits the window height right away, with no scrolling; the Nursery name strip is see-through like the HUD tabs; a picked icon set shows in the phone settings previews right away.
 
 - Three new phone apps — "On the way" (taxi, courier, parcels, services), "Food" and "Shop" — HUD works out time and price itself, and the model can order too. A notification shade like on a real phone, and icons for the new apps in all 27 theme sets. The "Wallet" is now a bank: card, payments, spending, income and pay days on their dates; the Phone-ST link is faster.
 
