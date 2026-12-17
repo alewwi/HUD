@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.93-omega.1**
+Test branch `omegaverse` — **23.90.94-omega.1**
+
+- Home in older chats: HUD asks the model once to write the home down.
 
 - Lorebooks in holidays, places, storefronts and music go to the model whole: every selected book, with no limit.
 
