@@ -4,6 +4,13 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.86-omega.1 — 2026-12-17
+
+- The "Banner" and "Business card" headers are no longer blurry. HUD used to stretch the small 96×144 avatar copy that SillyTavern makes for its lists across the whole strip, and the picture went soft. Now the character and player banners, the business card strip and its portrait come from the original image. Small round avatars stay as they were.
+- Sharp but light. A card original is usually about 2 MB and 1200×1600, while the strip is only as wide as the card. HUD loads the original once, scales it down to the card width with the screen density in mind and shows that copy: it looks just as sharp, weighs tens of kilobytes and takes several times less memory, which shows on phones. The copy is made only once the picture appears on screen, so collapsed cards and closed tabs load nothing extra.
+- Works with the AvatarDeblur extension and similar ones that swap avatar thumbnails for originals. HUD used to put the thumbnail back after every such swap, so pictures loaded twice and round avatars could flicker. Now HUD knows the thumbnail and the original are the same picture.
+- Fixed: with SillyTavern's transparent wallpaper (the "no wallpaper" option) the business card strip stayed empty. Now the avatar fills the strip, as intended when there is no wallpaper.
+
 ## 23.90.85-omega.1 — 2026-12-17
 
 - 🐺 Fixed: an omega's conception risk ignored who the intimacy was with and showed up after any of it. Now only a man, of any secondary sex, can get an omega pregnant. After intimacy with a woman (an alpha woman too), or when a male omega was the one on top, there is neither the "Conception risk" plate nor a hidden roll. When the record doesn't make the partner clear, the risk shows as before: a spare plate is better than a missed pregnancy. An earlier intimacy that could lead to conception keeps its own test.

@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.85-omega.1**
+Test branch `omegaverse` — **23.90.86-omega.1**
+
+- Banner and business card without blur: the picture comes from the original, scaled to the card and light for phones; works with AvatarDeblur, and the avatar fills the strip with transparent wallpaper.
 
 - 🐺 An omega's conception risk now looks at the partner: none after intimacy with a woman or when a male omega was on top. The "Did anyone notice?" roll understands "(100% noticed by …)", and 100% and 0% are no longer cut.
 

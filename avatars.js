@@ -10,10 +10,10 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.85-omega.1';
-import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.90.85-omega.1';
-import { getSafeUserName } from './utils.js?v=23.90.85-omega.1';
-import { namesLikelySame } from './names.js?v=23.90.85-omega.1';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.86-omega.1';
+import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.90.86-omega.1';
+import { getSafeUserName } from './utils.js?v=23.90.86-omega.1';
+import { namesLikelySame } from './names.js?v=23.90.86-omega.1';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.
@@ -260,6 +260,231 @@ function адресМиниатюры(file) {
   return пара;
 }
 
+// Миниатюра Таверны (/thumbnail?type=avatar&file=…) — копия 96×144. Баннер и
+// визитка растягивают её на всю шапку, и картинка мылится, поэтому там нужен
+// оригинал. Папки — те, из которых сервер Таверны отдаёт оригиналы.
+const ПАПКИ_ОРИГИНАЛОВ = { avatar: 'characters', persona: 'User Avatars', bg: 'backgrounds' };
+const базаАдреса = () => {
+  try { if (typeof location !== 'undefined' && location.origin && location.origin !== 'null') return location.origin; } catch (_) { /* нет location */ }
+  return 'http://hud.local';
+};
+export function полнаяКартинка(url) {
+  const s = String(url || '');
+  if (!s.includes('/thumbnail')) return url;
+  try {
+    const u = new URL(s, базаАдреса());
+    if (!u.pathname.endsWith('/thumbnail')) return url;
+    const папка = ПАПКИ_ОРИГИНАЛОВ[u.searchParams.get('type')];
+    const файл = u.searchParams.get('file');
+    if (!папка || !файл) return url;
+    const путь = u.pathname.slice(0, -'/thumbnail'.length) + '/' + encodeURIComponent(папка) + '/' + encodeURIComponent(файл);
+    return /^[a-z][a-z0-9+.-]*:/i.test(s) ? u.origin + путь : путь;
+  } catch (_) { return url; }
+}
+
+// Одна ли это картинка: миниатюра и её оригинал, относительный и полный
+// адрес, %20 и пробел — одно и то же. Нужно для дружбы с расширениями вроде
+// AvatarDeblur: они меняют миниатюры на оригиналы прямо в разметке, и без
+// этой сверки HUD при каждом обновлении возвращал бы миниатюру обратно.
+function ключКартинки(url) {
+  const s = String(полнаяКартинка(url) || '');
+  // Лёгкая копия (blob:) — та же картинка, что её оригинал.
+  if (s.startsWith('blob:') && исходникЛёгкой.has(s)) return ключКартинки(исходникЛёгкой.get(s));
+  if (s.startsWith('data:') || s.startsWith('blob:')) return s;
+  try {
+    const u = new URL(s, базаАдреса());
+    u.searchParams.delete('t');
+    let путь = u.pathname;
+    try { путь = decodeURIComponent(путь); } catch (_) { /* битая кодировка — как есть */ }
+    return u.origin + путь + u.search;
+  } catch (_) { return s; }
+}
+export function однаКартинка(a, b) {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  return ключКартинки(a) === ключКартинки(b);
+}
+// Адрес из background-image: url("…") → …
+const адресИзФона = (фон) => { const m = String(фон || '').match(/url\((['"]?)(.*?)\1\)/); return m ? m[2] : ''; };
+
+// Лёгкие копии крупных картинок. Оригинал карточки обычно 1200×1600 и около
+// 2 МБ, а баннер на экране шириной в карточку (~370px, на телефоне ~215px),
+// портрет визитки — 78px. Браузер держал бы в памяти всю картинку
+// (1200×1600 — около 7,7 МБ) ради узкой полосы. Поэтому оригинал загружаем
+// один раз, уменьшаем до нужной ширины (с запасом на плотность экрана) и
+// показываем копию. Копии живут до перезагрузки страницы; ширины идут
+// ступенями, чтобы карточки одного размера делили одну копию.
+const ШАГИ_ЛЁГКИХ = [256, 480, 720, 960, 1280];
+const лёгкие = new Map();        // `${шаг}|${адрес}` → blob: копии или сам адрес, если уменьшать незачем
+const исходникЛёгкой = new Map(); // blob: → адрес оригинала (для однаКартинка)
+const заказыЛёгких = new Map();   // тот же ключ → Promise, пока копия готовится
+let слушаемПравки = false;
+export function шагЛёгкой(пикселей) {
+  const нужно = Math.ceil(Number(пикселей) || 0);
+  return ШАГИ_ЛЁГКИХ.find(ш => ш >= нужно) || ШАГИ_ЛЁГКИХ[ШАГИ_ЛЁГКИХ.length - 1];
+}
+const плотность = () => { try { return Math.max(1, Number(window.devicePixelRatio) || 1); } catch (_) { return 1; } };
+// Ступень для полосы шириной в карточку. Карточку ещё не вставили — берём
+// ширину уже стоящей карточки или ленты чата; ничего нет — 420px.
+// Замер заставляет браузер пересчитать вёрстку, а карточки в длинном чате
+// рисуются пачкой — меряем не чаще раза в 3 секунды.
+let замерБаннера = { шаг: 0, когда: 0 };
+export function шагБаннера() {
+  const сейчас = Date.now();
+  if (замерБаннера.шаг && сейчас - замерБаннера.когда < 3000) return замерБаннера.шаг;
+  let ширина = 0;
+  try {
+    const есть = document.querySelector('#chat .hud-os-card');
+    ширина = (есть && есть.getBoundingClientRect().width) || (document.querySelector('#chat .mes_text')?.getBoundingClientRect().width) || 0;
+  } catch (_) { ширина = 0; }
+  const шаг = шагЛёгкой((ширина || 420) * плотность() * 1.1);
+  // Без замера (карточек ещё нет) не запоминаем: следующая отрисовка померит.
+  if (ширина) замерБаннера = { шаг, когда: сейчас };
+  return шаг;
+}
+// Портрет визитки: 78px, в арке 78×100 — берём 100px.
+export const шагПортрета = () => шагЛёгкой(100 * плотность());
+// data: и blob: уже в памяти — уменьшать их незачем, а пометка с data:
+// продублировала бы в разметке всю картинку.
+export const облегчаемыйАдрес = (url) => { const s = String(url || ''); return !!s && !/^(data|blob):/i.test(s); };
+const можноОблегчить = (url) => облегчаемыйАдрес(url) && typeof Image === 'function' && typeof document !== 'undefined' && typeof document.createElement === 'function';
+export function готоваяЛёгкая(url, шаг) { return лёгкие.get(шаг + '|' + url) || ''; }
+export function сброситьЛёгкие() { лёгкие.clear(); }
+// Картинку персонажа или персоны могли заменить под тем же именем файла.
+function слушатьПравки() {
+  if (слушаемПравки) return;
+  const ctx = контекстST();
+  if (!ctx || !ctx.eventSource || !ctx.eventTypes) return;
+  слушаемПравки = true;
+  for (const имя of ['CHARACTER_EDITED', 'PERSONA_CHANGED']) if (ctx.eventTypes[имя]) ctx.eventSource.on(ctx.eventTypes[имя], сброситьЛёгкие);
+}
+async function уменьшить(img, ширина, высота) {
+  // createImageBitmap с resizeQuality: 'high' уменьшает чище, чем один drawImage.
+  let источник = img;
+  try { if (typeof createImageBitmap === 'function') источник = await createImageBitmap(img, { resizeWidth: ширина, resizeHeight: высота, resizeQuality: 'high' }); } catch (_) { источник = img; }
+  const холст = document.createElement('canvas');
+  холст.width = ширина; холст.height = высота;
+  const к = холст.getContext('2d');
+  к.imageSmoothingEnabled = true; к.imageSmoothingQuality = 'high';
+  к.drawImage(источник, 0, 0, ширина, высота);
+  if (источник !== img && источник.close) источник.close();
+  // WebP хранит прозрачность; браузер без WebP отдаст PNG — тоже годится.
+  const blob = await new Promise(r => холст.toBlob(r, 'image/webp', 0.9));
+  холст.width = холст.height = 0;
+  return blob;
+}
+export function заказатьЛёгкую(url, шаг) {
+  if (!можноОблегчить(url)) return Promise.resolve(url);
+  слушатьПравки();
+  const ключ = шаг + '|' + url;
+  if (лёгкие.has(ключ)) return Promise.resolve(лёгкие.get(ключ));
+  if (заказыЛёгких.has(ключ)) return заказыЛёгких.get(ключ);
+  const заказ = new Promise((готово) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = async () => {
+      let итог = url;
+      try {
+        const w = img.naturalWidth, h = img.naturalHeight;
+        // Уменьшать есть смысл, только если оригинал заметно шире нужного.
+        if (w > шаг * 1.15 && h > 0) {
+          const blob = await уменьшить(img, шаг, Math.max(1, Math.round(h * шаг / w)));
+          if (blob && blob.size) { итог = URL.createObjectURL(blob); исходникЛёгкой.set(итог, url); }
+        }
+      } catch (_) { итог = url; } // чужой адрес без CORS и т. п. — остаётся оригинал
+      лёгкие.set(ключ, итог);
+      заказыЛёгких.delete(ключ);
+      готово(итог);
+    };
+    // Ошибку не запоминаем: картинку могут вернуть, а onerror разметки сам возьмёт запасную.
+    img.onerror = () => { заказыЛёгких.delete(ключ); готово(url); };
+    img.src = url;
+  });
+  заказыЛёгких.set(ключ, заказ);
+  return заказ;
+}
+// Разметка помечает крупные картинки data-hud-light="шаг|адрес оригинала".
+// Копия готова — меняем у всех таких мест сразу.
+function поставитьЛёгкую(el) {
+  const ключ = el.getAttribute && el.getAttribute('data-hud-light');
+  const лёгкая = ключ && лёгкие.get(ключ);
+  if (!лёгкая) return;
+  const url = ключ.slice(ключ.indexOf('|') + 1);
+  if (лёгкая === url) return;
+  if (el.tagName === 'IMG') { if (el.getAttribute('src') !== лёгкая && однаКартинка(el.getAttribute('src'), url)) el.setAttribute('src', лёгкая); return; }
+  if (el.style && адресИзФона(el.style.backgroundImage) !== лёгкая && однаКартинка(адресИзФона(el.style.backgroundImage), url)) el.style.backgroundImage = `url("${лёгкая}")`;
+}
+// Копию заказываем, только когда картинка показалась на экране: свёрнутые
+// карточки и скрытые вкладки браузер и раньше не грузил (фон у скрытого
+// узла не скачивается), а в групповом чате иначе сразу скачались бы
+// оригиналы всех персонажей.
+const заказатьПоКлючу = (ключ) => {
+  const i = String(ключ || '').indexOf('|');
+  if (i > 0) облегчить(ключ.slice(i + 1), Number(ключ.slice(0, i)));
+};
+let показ = null;
+const подПоказом = new Set();
+function заметитьУзел(el) {
+  const ключ = el.getAttribute && el.getAttribute('data-hud-light');
+  if (!ключ) return;
+  if (лёгкие.has(ключ)) { поставитьЛёгкую(el); return; }
+  if (typeof IntersectionObserver !== 'function') { заказатьПоКлючу(ключ); return; }
+  if (!показ) {
+    показ = new IntersectionObserver((записи) => {
+      for (const з of записи) {
+        if (!з.isIntersecting) continue;
+        показ.unobserve(з.target); подПоказом.delete(з.target);
+        заказатьПоКлючу(з.target.getAttribute('data-hud-light'));
+      }
+    }, { rootMargin: '300px' });
+  }
+  // Узлы, которые убрали со страницы невидимыми, не дают события — чистим сами.
+  if (подПоказом.size > 200) for (const у of подПоказом) if (!у.isConnected) { показ.unobserve(у); подПоказом.delete(у); }
+  подПоказом.add(el);
+  показ.observe(el);
+}
+// Разметку HUD собирает строкой и вставляет потом, а вкладки — и вовсе по
+// нажатию. Следим за вставками в чат и в боковую панель HUD (sidebar.js,
+// #hud-side): готовая копия встаёт сразу, нет — ждём показа. Панель
+// появляется позже чата — её подхватит следующий вызов.
+const подСлежкой = new Set();
+let слежка = null;
+function следитьЗаВставками() {
+  if (typeof MutationObserver !== 'function' || typeof document === 'undefined' || !document.getElementById) return;
+  for (const id of ['chat', 'hud-side']) {
+    const корень = document.getElementById(id);
+    if (!корень || подСлежкой.has(корень)) continue;
+    if (!слежка) {
+      слежка = new MutationObserver((изменения) => {
+        for (const и of изменения) for (const узел of и.addedNodes) {
+          if (узел.nodeType !== 1) continue;
+          if (узел.hasAttribute('data-hud-light')) заметитьУзел(узел);
+          if (узел.firstElementChild) узел.querySelectorAll('[data-hud-light]').forEach(заметитьУзел);
+        }
+      });
+    }
+    подСлежкой.add(корень);
+    слежка.observe(корень, { childList: true, subtree: true });
+    // То, что успели вставить до начала слежки.
+    корень.querySelectorAll('[data-hud-light]').forEach(заметитьУзел);
+  }
+}
+export function облегчить(url, шаг) {
+  следитьЗаВставками();
+  return заказатьЛёгкую(url, шаг).then((лёгкая) => {
+    if (!лёгкая || лёгкая === url || typeof document === 'undefined' || !document.querySelectorAll) return;
+    const ключ = шаг + '|' + url;
+    document.querySelectorAll('[data-hud-light]').forEach((el) => { if (el.getAttribute('data-hud-light') === ключ) поставитьЛёгкую(el); });
+  });
+}
+// Для разметки: готовая копия, если есть, иначе оригинал. Копию закажет
+// слежка, когда узел с пометкой покажется на экране.
+export function крупнаяЛёгкая(url, шаг) {
+  if (!url) return '';
+  следитьЗаВставками();
+  return готоваяЛёгкая(url, шаг) || url;
+}
+
 
 // Обновление аватарок без перерисовки HUD.
 //
@@ -301,7 +526,7 @@ export function refreshAvatarFaces(root) {
     if (el.classList.contains('hud-perc-face')) {
       const src = getAvatarUrl(name, el.getAttribute('data-ava-primary') === '1', true)?.url;
       const old = el.querySelector('img');
-      if (src && old?.getAttribute('src') === src) return;
+      if (src && однаКартинка(old?.getAttribute('src'), src)) return;
       old?.remove();
       el.classList.toggle('has-img', !!src);
       if (src) {
@@ -325,13 +550,14 @@ export function refreshAvatarFaces(root) {
       url = фотоПоИмени(name);
     }
     if (el.tagName === 'IMG' || el.classList.contains('hud-avatar-placeholder')) {
-      if (el.tagName === 'IMG' && url && el.getAttribute('src') === url) return;
-      swapBigAvatar(el, url);
+      if (el.tagName === 'IMG' && url && однаКартинка(el.getAttribute('src'), url)) return;
+      // Портрет визитки крупный — ему оригинал, как при отрисовке (render/character.js).
+      swapBigAvatar(el, url && el.closest?.('.hud-header.is-visit') && облегчаемыйАдрес(полнаяКартинка(url)) ? крупнаяЛёгкая(полнаяКартинка(url), шагПортрета()) : url);
       return;
     }
     if (url) {
       el.classList.add('has-img');
-      el.style.backgroundImage = "url('" + url + "')";
+      if (!однаКартинка(адресИзФона(el.style.backgroundImage), url)) el.style.backgroundImage = "url('" + url + "')";
     } else {
       el.classList.remove('has-img');
       // Пустой data-ava-bg — заливку без картинки даёт CSS (кружки видов).
