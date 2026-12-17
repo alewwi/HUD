@@ -17,20 +17,20 @@
 // версии HUD, и сохраняется в файле чата. Запрос идёт с флагом
 // window.__tavernOSHudSkipInject: инструкция HUD в него не попадает.
 
-import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.91-species.1';
-import { settings, темаВида } from '../settings.js?v=23.90.91-species.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.91-species.1';
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.91-species.1';
-import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.91-species.1';
-import { hudHasCombat } from './combat.js?v=23.90.91-species.1';
-import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.91-species.1';
-import { английский } from '../i18n.js?v=23.90.91-species.1';
-import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.91-species.1';
-import { ключСообщения } from '../chronicle.js?v=23.90.91-species.1';
+import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.92-species.1';
+import { settings, темаВида } from '../settings.js?v=23.90.92-species.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.92-species.1';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.92-species.1';
+import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.92-species.1';
+import { hudHasCombat } from './combat.js?v=23.90.92-species.1';
+import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.92-species.1';
+import { английский } from '../i18n.js?v=23.90.92-species.1';
+import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.92-species.1';
+import { ключСообщения } from '../chronicle.js?v=23.90.92-species.1';
 import { норм, нормНазв, ключТрека, вСписке, переключить, безЗапрещённых, строкиВкуса, языкПесен, правилоЯзыка, мемныйРежим, правилоМемов,
-  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.91-species.1';
-import { станцииСцены } from './music-radio.js?v=23.90.91-species.1';
-import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.91-species.1';
+  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.92-species.1';
+import { станцииСцены } from './music-radio.js?v=23.90.92-species.1';
+import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.92-species.1';
 
 export { музыкаХода, норм, нормНазв };
 
@@ -203,7 +203,9 @@ function блокКонтекста(контекст) {
   const out = [];
   if (контекст.карточка) out.push('CHARACTER CARD (' + контекст.карточка.name + '):\n' + обрезать(контекст.карточка.text, 3000));
   if (контекст.персона) out.push('PLAYER PERSONA:\n' + обрезать(контекст.персона, 1200));
-  const лор = (контекст.лор || []).flatMap(к => (к.entries || []).map(е => '- ' + String(е).replace(/\s+/g, ' ').trim()));
+  // Записи приходят целиком (как ассистенту) — берём их текст, а не «[object Object]».
+  const лор = (контекст.лор || []).flatMap(к => (к.entries || []).map(е => String(typeof е === 'string' ? е : (е && е.content) || '').replace(/\s+/g, ' ').trim()))
+    .filter(Boolean).map(стр => '- ' + стр);
   if (лор.length) {
     let всего = 0;
     const взято = лор.filter(з => (всего += з.length) <= ПРЕДЕЛ_ЛОРА);
@@ -693,7 +695,7 @@ async function собратьКонтекстМузыки(ctx, chat, индек�
   let карточка = null, персона = '';
   if (нуженПомощник) {
     try {
-      const A = await import('./assistant.js?v=23.90.91-species.1');
+      const A = await import('./assistant.js?v=23.90.92-species.1');
       if (settings.musicIncludeCard === true) карточка = A.карточкаПерсонажа(ctx);
       if (settings.musicIncludePersona === true) персона = A.персонаИгрока(ctx);
     } catch (e) { console.warn('[TavernOS HUD] музыка: карточка и персона', e); }

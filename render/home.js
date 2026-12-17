@@ -2,9 +2,9 @@
 // счётчики-барабаны, конверты счетов и годовой перерасчёт. Логика —
 // home-logic.js, данные из чата — home-feed.js, стиль — css/home.css.
 // Подписи по-русски, английский — словарь i18n-en.js.
-import { ВИДЫ } from './home-logic.js?v=23.90.91-species.1';
-import { escapeHtml } from '../utils.js?v=23.90.91-species.1';
-import { язык } from '../i18n.js?v=23.90.91-species.1';
+import { ВИДЫ } from './home-logic.js?v=23.90.92-species.1';
+import { escapeHtml } from '../utils.js?v=23.90.92-species.1';
+import { язык } from '../i18n.js?v=23.90.92-species.1';
 
 const esc = (s) => escapeHtml(String(s ?? ''));
 const МЕС = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
