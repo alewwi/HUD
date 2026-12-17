@@ -7,12 +7,12 @@
 // Правила видимости UI намеренно не трогаются: пустые NSFW-значения
 // остаются скрываемыми.
 
-import { settings } from './settings.js?v=23.90.86-omega.1';
-import { mapKey } from './utils.js?v=23.90.86-omega.1';
-import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.86-omega.1';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.86-omega.1';
-import { сценаПоРусски } from './scene-ru.js?v=23.90.86-omega.1';
-import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.86-omega.1';
+import { settings } from './settings.js?v=23.90.87-omega.1';
+import { mapKey } from './utils.js?v=23.90.87-omega.1';
+import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.87-omega.1';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.87-omega.1';
+import { сценаПоРусски } from './scene-ru.js?v=23.90.87-omega.1';
+import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.87-omega.1';
 
 // Fixed schema defaults. This repairs omitted non-NSFW keys after generation.
 // UI visibility rules are intentionally left intact: empty NSFW values remain hideable.
@@ -466,13 +466,24 @@ export function normalizeJSONData(parsed) {
     search:   cleanArray(rawPhone.search),
     // Кошелёк: баланс и валюта строками, движения по счёту — списком.
     // Карты телефон рисует сам, модель их не выдумывает.
+    // Уровень достатка, доходы и счета (render/bank.js) — модель заводит их
+    // один раз и повторяет; банк считает по ним зарплаты и платежи месяца.
     wallet: (() => {
       const w = (rawPhone.wallet && typeof rawPhone.wallet === 'object' && !Array.isArray(rawPhone.wallet)) ? rawPhone.wallet : {};
       const tx = phoneSection(w.transactions, ['title', 'amount', 'time', 'note']);
       const balance = toStr(w.balance), currency = toStr(w.currency);
-      return (balance || currency || tx.length) ? { balance, currency, transactions: tx } : null;
+      const level = toStr(w.level).toLowerCase();
+      const income = phoneSection(w.income, ['title', 'amount', 'days']);
+      const bills = phoneSection(w.bills, ['title', 'amount', 'days', 'kind']);
+      // Пустой список, который модель написала сама («inc: []» — уволили,
+      // счёт закрыт), сохраняем: банк поймёт, что доходов больше нет.
+      // Пропущенный список и список из пустых заготовок ({ti:''}) — как
+      // пропущенный: план не трогаем.
+      return (balance || currency || tx.length) ? { balance, currency, transactions: tx, ...(level ? { level } : {}), ...(income.length || (Array.isArray(w.income) && !w.income.length) ? { income } : {}), ...(bills.length || (Array.isArray(w.bills) && !w.bills.length) ? { bills } : {}) } : null;
     })(),
     calendar: phoneSection(rawPhone.calendar, ['date', 'title', 'kind', 'time', 'status', 'movedFrom']).map(с => ({ ...с, kind: видСобытия(с.kind), status: статусСобытия(с.status) })),
+    // Заказы этого хода: такси, курьер, посылка, вызов службы (render/delivery.js).
+    orders: phoneSection(rawPhone.orders, ['kind', 'service', 'from', 'to', 'what', 'forWhom', 'surprise', 'price', 'time', 'status', 'fine']),
     // Здоровье: сон прошлой ночи, шаги за день, пульс сейчас — строками.
     health: (() => {
       const h = (rawPhone.health && typeof rawPhone.health === 'object' && !Array.isArray(rawPhone.health)) ? rawPhone.health : {};

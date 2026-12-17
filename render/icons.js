@@ -39,5 +39,9 @@ export const G_ICONS = {
   mask: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 8c3-1.6 6-2 10-2s7 .4 10 2c0 6-2.6 10-6 10-2 0-3-1.6-4-3-1 1.4-2 3-4 3-3.4 0-6-4-6-10zm5.2 2.6c-1.2 0-2.2.5-2.7 1.4.7 1 1.6 1.5 2.7 1.5s2-.5 2.7-1.5c-.5-.9-1.5-1.4-2.7-1.4zm9.6 0c-1.2 0-2.2.5-2.7 1.4.7 1 1.6 1.5 2.7 1.5s2-.5 2.7-1.5c-.5-.9-1.5-1.4-2.7-1.4z"/></svg>',
   block: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM6.9 8.3l8.8 8.8a6.5 6.5 0 0 1-8.8-8.8zm1.4-1.4a6.5 6.5 0 0 1 8.8 8.8z"/></svg>',
   pen: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.1-4.6L16.4 4.1a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.6 18.9z"/></svg>',
-  forward: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 5.4 20.4 11l-6.8 5.6v-3.2c-4.6 0-7.4 1.4-9.2 4.4.6-5.4 3.6-8.4 9.2-8.8z"/></svg>'
+  forward: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 5.4 20.4 11l-6.8 5.6v-3.2c-4.6 0-7.4 1.4-9.2 4.4.6-5.4 3.6-8.4 9.2-8.8z"/></svg>',
+  // «В пути», «Еда», «Товары» (render/delivery.js): маршрут с точками, миска, пакет.
+  route: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><path d="M18 9.6s3-2.8 3-5a3 3 0 0 0-6 0c0 2.2 3 5 3 5Z"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h3"/></svg>',
+  bowl: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 11.6h17.2a8.6 8.6 0 0 1-17.2 0Z"/><path d="M9 20.2h6"/><path d="M9.6 8.2c0-1.6 1.4-1.8 1.4-3.6M13.6 8.2c0-1.6 1.4-1.8 1.4-3.6"/></svg>',
+  bag: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2H6.2Z"/><path d="M9 10.4V6.6a3 3 0 0 1 6 0v3.8"/></svg>'
 };

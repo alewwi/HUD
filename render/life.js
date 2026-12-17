@@ -18,28 +18,28 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.86-omega.1';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.86-omega.1';
-import { тотЖеПоток } from '../story-time.js?v=23.90.86-omega.1';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.86-omega.1';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.86-omega.1';
-import { settings } from '../settings.js?v=23.90.86-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.86-omega.1';
-import { градусы } from '../units.js?v=23.90.86-omega.1';
-import { разобратьХод } from './carryover.js?v=23.90.86-omega.1';
-import { моментСцены } from './intimacy.js?v=23.90.86-omega.1';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.86-omega.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.86-omega.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.86-omega.1';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.86-omega.1';
-import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.86-omega.1';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.86-omega.1';
-import { английский } from '../i18n.js?v=23.90.86-omega.1';
-import { чейТелефон } from '../phone-owner.js?v=23.90.86-omega.1';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.86-omega.1';
-import { безЧужихПереписок } from '../phone-foreign.js?v=23.90.86-omega.1';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.86-omega.1';
-import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.90.86-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.87-omega.1';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.87-omega.1';
+import { тотЖеПоток } from '../story-time.js?v=23.90.87-omega.1';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.87-omega.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.87-omega.1';
+import { settings } from '../settings.js?v=23.90.87-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.87-omega.1';
+import { градусы } from '../units.js?v=23.90.87-omega.1';
+import { разобратьХод } from './carryover.js?v=23.90.87-omega.1';
+import { моментСцены } from './intimacy.js?v=23.90.87-omega.1';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.87-omega.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.87-omega.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.87-omega.1';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.87-omega.1';
+import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.87-omega.1';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.87-omega.1';
+import { английский } from '../i18n.js?v=23.90.87-omega.1';
+import { чейТелефон } from '../phone-owner.js?v=23.90.87-omega.1';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.87-omega.1';
+import { безЧужихПереписок } from '../phone-foreign.js?v=23.90.87-omega.1';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.87-omega.1';
+import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.90.87-omega.1';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -308,8 +308,24 @@ export function моментТранзакции(время, сутки, t) {
   if (!вчера && !дд && итог > t + Ч) итог -= СУТКИ;
   return { t: Math.min(итог, t + Ч), точно: true };
 }
-// Сумма транзакции: «-450», «−1 200 ₽», «+3000».
-const суммаТрх = (v) => { const м = String(v ?? '').replace(/\s/g, '').replace('−', '-').match(/[-+]?\d+(?:[.,]\d+)?/); return м ? parseFloat(м[0].replace(',', '.')) : null; };
+// Сумма транзакции: «-450», «−1 200 ₽», «+3000», «-$50», «$1,200», «1.500 €».
+// Так же, как банк (render/wallet-plan-logic.js, сумма): минус перед валютой
+// — расход (раньше «-$50» читалось как +50), тройки через запятую или точку
+// — разряды (раньше «$1,200» было 1,2).
+const суммаТрх = (v) => {
+  const s = String(v ?? '').replace(/[\s   ]/g, '').replace(/[−–—]/g, '-');
+  const м = s.match(/\d[\d.,]*/);
+  if (!м) return null;
+  const до = s.slice(0, м.index);
+  if (до.length > 4 || /\p{L}{3,}/u.test(до)) return null;
+  let ч = м[0].replace(/[.,]+$/, '');
+  const точка = ч.lastIndexOf('.'), запятая = ч.lastIndexOf(',');
+  if (точка >= 0 && запятая >= 0) { const д = Math.max(точка, запятая); ч = ч.slice(0, д).replace(/[.,]/g, '') + '.' + ч.slice(д + 1); }
+  else if (/^\d{1,3}(?:[.,]\d{3})+$/.test(ч)) ч = ч.replace(/[.,]/g, '');
+  else ч = ч.replace(',', '.');
+  const n = Number(ч);
+  return Number.isFinite(n) ? (до.includes('-') ? -n : n) : null;
+};
 // «slp: 4 ч 10 мин, легла в 03:20» или «04:30–07:00».
 // Несколько плохих ночей подряд: «1.5 ч; 5 ночей: 9 ч всего», «за 5 суток — не больше 9 часов».
 // Неделя бессонницы в пропуске времени иначе выпадала: долг сна считался по одной ночи.
@@ -1310,6 +1326,42 @@ export function темыБыта(тексты) {
   return ТЕМЫ.filter(([т, rx]) => rx.test(весь) || (ТЕМЫ_EN[т] && ТЕМЫ_EN[т].test(весь))).map(([т]) => т);
 }
 
+// Кошелёк ближайшего прошлого хода с балансом: { кош, d } или null.
+function кошелёкПрошлогоХода(chat, индекс) {
+  for (let j = индекс - 1, n = 0; j >= 0 && n < ГЛУБИНА; j--) {
+    const m = chat[j];
+    if (!m || m.is_user) continue;
+    n++;
+    let d = null;
+    try { d = разобратьХод(m); } catch (_) { d = null; }
+    const кош = d && ((d.phone && d.phone.wallet) || (d.satchel && d.satchel.wallet));
+    if (кош && !пусто(текст(кош.balance))) return { кош, d };
+  }
+  return null;
+}
+// Переводы хозяина телефона ([TRANSFER: …]), которых не было в переписке
+// прошлого хода: сумма со знаком (прислали — плюс, отправил — минус).
+function новыеПереводыХода(d, прошлый) {
+  const хозяин = текст(d && d.phone && d.phone.owner);
+  if (!хозяин || !d.chatsMap || typeof d.chatsMap !== 'object') return 0;
+  const строки = (х) => Object.values((х && х.chatsMap) || {}).flatMap(ч => (Array.isArray(ч && ч.messages) ? ч.messages : []));
+  const были = new Set(строки(прошлый).map(с => подписьПеревода(с, { сВременем: true })).filter(Boolean));
+  const учтены = new Set();
+  let итог = 0;
+  for (const строка of строки(d)) {
+    const п = разобратьПеревод(строка);
+    const адрес = п && String(строка).match(/^\s*([^:>|]+?)\s*->\s*([^:|]+?)\s*:/);
+    if (!адрес) continue;
+    const ключ = подписьПеревода(строка, { сВременем: true });
+    if (были.has(ключ) || учтены.has(ключ)) continue;
+    const платит = namesLikelySame(адрес[1], хозяин), получает = namesLikelySame(адрес[2], хозяин);
+    if (платит === получает) continue;
+    учтены.add(ключ);
+    итог += платит ? -п.сумма : п.сумма;
+  }
+  return Math.round(итог * 100) / 100;
+}
+
 /**
  * Противоречия хода с журналом (hud-check.js, settings.hudConsistencyCheck):
  * HUD посчитал «не ели 7 ч», а модель пишет сытость высокой и про еду ни
@@ -1354,15 +1406,39 @@ export function противоречияБыта(chat, индекс) {
   const кош = (d.phone && d.phone.wallet) || (d.satchel && d.satchel.wallet) || null;
   const сейчасБаланс = кош ? числоДенег(текст(кош.balance)) : NaN;
   const былБаланс = числоДенег(ж.деньги.баланс);
-  if (Number.isFinite(сейчасБаланс) && Number.isFinite(былБаланс) && Math.abs(сейчасБаланс - былБаланс) > Math.max(1, былБаланс * .01) && !кошелёкПравлен()) {
-    const трх = Array.isArray(кош.transactions) ? кош.transactions.map(x => суммаТрх(x && x.amount)).filter(x => x !== null) : [];
-    const новых = трх.filter(с => !ж.события.some(е => (е.вид === 'buy' || е.вид === 'income') && Math.abs(е.сумма - Math.abs(с)) < .01));
-    if (!новых.length) спросить({ ход: индекс, ключ: 'bal|' + ж.главный, подпись: `${былБаланс}>${сейчасБаланс}`, что: 'Баланс', кто: ж.главный,
+  if (Number.isFinite(сейчасБаланс) && Number.isFinite(былБаланс) && !кошелёкПравлен()) {
+    // Баланс должен сдвинуться ровно на операции хода. Модель пишет их по-разному:
+    // только новые (как велит промт) или новые вместе с прошлыми — годится и то,
+    // и другое. Перевод из переписки модель может учесть в балансе без строки
+    // в операциях (render/wallet-transfers.js) — это тоже не ошибка.
+    const прошлый = кошелёкПрошлогоХода(chat, индекс);
+    const ключОп = (x) => норм(x && x.title) + '|' + суммаТрх(x && x.amount);
+    const былиОп = new Set((прошлый && Array.isArray(прошлый.кош.transactions) ? прошлый.кош.transactions : []).map(ключОп));
+    const трх = (Array.isArray(кош.transactions) ? кош.transactions : []).filter(x => x && суммаТрх(x.amount) !== null);
+    const сумма = (список) => Math.round(список.reduce((s, x) => s + суммаТрх(x.amount), 0) * 100) / 100;
+    const все = сумма(трх), новые = сумма(трх.filter(x => !былиОп.has(ключОп(x))));
+    const переводы = новыеПереводыХода(d, прошлый && прошлый.d);
+    const сдвиг = Math.round((сейчасБаланс - былБаланс) * 100) / 100;
+    const допуск = Math.max(1, Math.abs(былБаланс) * 1e-4);
+    const сходится = [все, новые].some(с => [0, переводы].some(п => Math.abs(сдвиг - с - п) <= допуск));
+    const деньги = (n) => (n > 0 ? '+' : '') + n;
+    if (!сходится && !трх.length) спросить({ ход: индекс, ключ: 'bal|' + ж.главный, подпись: `${былБаланс}>${сейчасБаланс}`, что: 'Баланс', кто: ж.главный,
       модель: String(сейчасБаланс), hud: String(былБаланс),
       почему: 'Баланс в кошельке изменился, а операции, которая бы это объяснила, нет.',
       основа: { вид: 'число', подпись: 'Сколько на счету на самом деле' }, база: { сцена: t },
       сказатьHUD: `The wallet balance was ${былБаланс} and changed with no transaction — keep ${былБаланс} or add the transaction that explains the change.`,
       сказатьСвоё: 'The wallet balance is {v} — write it in the wallet.' }, `баланс ${былБаланс} → ${сейчасБаланс} без транзакций`);
+    else if (!сходится) {
+      // Операции есть, но баланс ушёл не на их сумму: −150 в списке, а списано
+      // 1500; или миллионы пришли без строки «+».
+      const надо = Math.round((былБаланс + новые) * 100) / 100;
+      спросить({ ход: индекс, ключ: 'bal|' + ж.главный, подпись: `${былБаланс}>${сейчасБаланс}`, что: 'Баланс', кто: ж.главный,
+        модель: String(сейчасБаланс), hud: String(надо),
+        почему: 'Баланс в кошельке сдвинулся не на ту сумму, что в операциях этого хода.',
+        основа: { вид: 'число', подпись: 'Сколько на счету на самом деле' }, база: { сцена: t },
+        сказатьHUD: `The wallet balance was ${былБаланс}; this turn's transactions add up to ${деньги(новые)}, so it should be ${надо}, not ${сейчасБаланс} — fix the balance or add the transaction that explains the difference.`,
+        сказатьСвоё: 'The wallet balance is {v} — write it in the wallet.' }, `баланс ${былБаланс} → ${сейчасБаланс}, а операции дают ${деньги(новые)}`);
+    }
   }
   for (const c of люди) {
     const bs = поле(c, 'Состояние тела');

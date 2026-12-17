@@ -15,9 +15,9 @@
 // связи нет, HUD ведёт телефон и кошелёк сам, как без него.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.86-omega.1';
-import { собратьСообщение } from './block-edit.js?v=23.90.86-omega.1';
-import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.90.86-omega.1';
+import { settings } from './settings.js?v=23.90.87-omega.1';
+import { собратьСообщение } from './block-edit.js?v=23.90.87-omega.1';
+import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.90.87-omega.1';
 
 let модуль = null;     // state.js Phone-ST
 let папкаPhoneST = '';
@@ -55,7 +55,7 @@ export function найтиPhoneST() {
           const мод = await import(`/scripts/extensions/${имя}/state.js`);
           if (мод && мод.EXT_NAME === 'glassphone' && typeof мод.getThreadList === 'function') {
             модуль ??= мод;
-            if (форк) { папкаPhoneST = имя; break; }
+            if (форк) { папкаPhoneST = имя; версияPhoneST = String(м?.version || ''); break; }
           }
         } catch (_) { /* не тот или не загрузился */ }
       }
@@ -86,6 +86,11 @@ export async function генераторPhoneST() {
 // описанию: кнопки остаются, но «Детали кадра» и ошибка до запроса говорят,
 // что нужен патч (phone-image-gen.js).
 export const нуженПатчPhoneST = (api) => !!api && !api.supportsHudEnglishPrompt;
+// Первый патч (+hud.english.1) тоже говорит supportsHudEnglishPrompt, но
+// отклоняет фото, если стиль Phone-ST или библиотека SP Imagen по-русски.
+// Отличаем по версии из manifest.json: нужен .2 (integrations/phone-st/README.md).
+let версияPhoneST = '';
+export const патчPhoneSTУстарел = (api) => !!api && !!api.supportsHudEnglishPrompt && /\+hud\.english\.1(?!\d)/.test(версияPhoneST);
 let кнопкиСледят = false;
 export async function обновитьКнопкиФото() {
   // Проверяем заново при каждой смене чата, а не один раз через 2 с после запуска.
@@ -150,11 +155,25 @@ export function перепискиPhoneST(доХода = Infinity) {
   const игрок = имяИгрока() || '{{user}}';
   const времена = временаPhoneST();
   const конец = Number.isFinite(доХода) ? доХода : времена.length - 1;
-  const база = времена[Math.max(0, Math.min(конец, времена.length - 1))];
+  // «Сейчас» для подписи времени: у Ness Fork нет getRpMessageTimes — берём
+  // самое позднее сюжетное время сообщений к этому ходу. Без него сообщение
+  // вчерашнего дня подписывалось только часами, как сегодняшнее.
+  let база = времена[Math.max(0, Math.min(конец, времена.length - 1))];
+  if (!(база instanceof Date)) {
+    let поздний = -Infinity;
+    for (const т of список) for (const м of (т && Array.isArray(т.messages) ? т.messages : [])) {
+      if (!м || (Number.isFinite(доХода) && Number(м.idx) > доХода)) continue;
+      const мс = м.time instanceof Date ? м.time.getTime() : (м.time ? new Date(м.time).getTime() : NaN);
+      if (Number.isFinite(мс) && мс > поздний) поздний = мс;
+    }
+    база = Number.isFinite(поздний) ? new Date(поздний) : undefined;
+  }
   const чаты = {};
   for (const т of список) {
     if (!т || typeof т !== 'object') continue;
-    const сообщения = (Array.isArray(т.messages) ? т.messages : []).filter(м => м && (!Number.isFinite(доХода) || !(Number(м.idx) > доХода)));
+    // События группы («добавил в чат», dir: 'system') — не сообщения: раньше
+    // они вставали входящими от имени группы.
+    const сообщения = (Array.isArray(т.messages) ? т.messages : []).filter(м => м && м.dir !== 'system' && !м.groupEvent && (!Number.isFinite(доХода) || !(Number(м.idx) > доХода)));
     if (!сообщения.length) continue;
     const имя = String(т.name || т.key || '').trim();
     if (!имя) continue;
@@ -232,7 +251,35 @@ export function кошелёкPhoneST(доХода = Infinity) {
     Object.defineProperty(о, '__id', { value: String(тх.id || ''), enumerable: false });
     операции.push(о);
   }
-  return { balance: String(Math.round(баланс * 100) / 100), currency: ВАЛЮТЫ[String(б.currency || '').toUpperCase()] || String(б.currency || ''), transactions: операции };
+  const итог = { balance: String(Math.round(баланс * 100) / 100), currency: ВАЛЮТЫ[String(б.currency || '').toUpperCase()] || String(б.currency || ''), transactions: операции };
+  const счета = счетаPhoneST(б);
+  if (счета.length) итог.bills = счета;
+  return итог;
+}
+
+/**
+ * Обязательные платежи и кредиты Phone-ST — счета плана банка HUD (render/bank.js):
+ * { title, amount: '-N', days: 'D', kind }. Модель при связи кошелёк не пишет,
+ * так что без этого экран «Платежи» был пуст. Разовые платежи (repeat: 'once')
+ * не берём: план HUD повторяется каждый месяц. Оплату банк узнаёт сам — по
+ * операции Phone-ST с тем же названием и суммой («Платёж · Кредит»).
+ */
+function счетаPhoneST(б) {
+  const итог = [];
+  const день = (v) => Math.max(1, Math.min(31, parseInt(v, 10) || 1));
+  for (const р of Array.isArray(б.recurring) ? б.recurring : []) {
+    if (!р || р.repeat === 'once' || !(Number(р.amount) > 0)) continue;
+    итог.push({ title: String(р.name || 'Платёж'), amount: '-' + Math.abs(Number(р.amount)), days: String(день(р.day)), kind: /налог|tax/i.test(String(р.category || '')) ? 'tax' : '' });
+  }
+  for (const к of Array.isArray(б.loans) ? б.loans : []) {
+    if (!к || к.paidOff || !(Number(к.remaining) > 0) || !(Number(к.monthly) > 0)) continue;
+    // Как loanPaymentAmount в Phone-ST: последний платёж — не больше остатка.
+    const платёж = Math.round(Math.min(Number(к.monthly), Number(к.remaining) * (1 + (Number(к.rate) || 0) / 12)) * 100) / 100;
+    итог.push({ title: String(к.name || 'Кредит'), amount: '-' + платёж, days: String(день(к.day)), kind: 'loan' });
+  }
+  // Метка источника (не в JSON): банк считает такие счета с начала месяца сцены.
+  for (const с of итог) Object.defineProperty(с, '__phoneST', { value: true, enumerable: false });
+  return итог;
 }
 
 /**
@@ -245,7 +292,10 @@ export function отпечатокPhoneST() {
   if (!м) return '';
   const б = м.bank && typeof м.bank === 'object' ? м.bank : {};
   const тх = Array.isArray(б.transactions) ? б.transactions : [];
-  try { return JSON.stringify([б.balance, б.currency, тх.length, тх[0] && тх[0].id, м.lastRead || {}, (м.names && Object.keys(м.names).length) || 0]); } catch (_) { return ''; }
+  // Платежи и кредиты — тоже: они идут в план банка HUD.
+  const платежи = (Array.isArray(б.recurring) ? б.recurring : []).map(р => р && [р.id, р.amount, р.day, р.repeat]);
+  const кредиты = (Array.isArray(б.loans) ? б.loans : []).map(к => к && [к.id, к.remaining, к.monthly, к.day, к.paidOff]);
+  try { return JSON.stringify([б.balance, б.currency, тх.length, тх[0] && тх[0].id, м.lastRead || {}, (м.names && Object.keys(м.names).length) || 0, платежи, кредиты]); } catch (_) { return ''; }
 }
 
 /**

@@ -6,33 +6,38 @@
 // Переписки живут в messenger.js, разбор тегов сообщения — в
 // msg-parts.js, значки — в icons.js, общая мелочь — в phone-common.js.
 
-import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.86-omega.1';
-import { форматВремени } from '../units.js?v=23.90.86-omega.1';
-import { английский } from '../i18n.js?v=23.90.86-omega.1';
-import { settings } from '../settings.js?v=23.90.86-omega.1';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.90.86-omega.1';
-import { G_ICONS } from './icons.js?v=23.90.86-omega.1';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.86-omega.1';
-import { раскладкаГлавного, атрибутыТелефона } from './phone-settings.js?v=23.90.86-omega.1';
-import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.90.86-omega.1';
-import './phone-home-edit.js?v=23.90.86-omega.1';
-import { buildMessengerHTML } from './messenger.js?v=23.90.86-omega.1';
-import { владелецИгрок, телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.86-omega.1';
-import { черновойЧат } from '../phone-draft-chat.js?v=23.90.86-omega.1';
-import { естьHudБлок } from '../hud-block.js?v=23.90.86-omega.1';
-import { рукаНомера } from '../phone-hand.js?v=23.90.86-omega.1';
-import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.86-omega.1';
-import { безШапокСообщения } from './msg-parts.js?v=23.90.86-omega.1';
-import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.90.86-omega.1';
-import { операцииСначалаНовые } from './wallet-transfers.js?v=23.90.86-omega.1';
-import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.90.86-omega.1';
-import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.90.86-omega.1';
-import { buildCalendarApp } from './calendar.js?v=23.90.86-omega.1';
-import { приложениеМузыки } from './music.js?v=23.90.86-omega.1';
-import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.90.86-omega.1';
+import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.87-omega.1';
+import { форматВремени } from '../units.js?v=23.90.87-omega.1';
+import { английский } from '../i18n.js?v=23.90.87-omega.1';
+import { settings } from '../settings.js?v=23.90.87-omega.1';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.90.87-omega.1';
+import { G_ICONS } from './icons.js?v=23.90.87-omega.1';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.87-omega.1';
+import { раскладкаГлавного, атрибутыТелефона, дизайнКарты } from './phone-settings.js?v=23.90.87-omega.1';
+import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.90.87-omega.1';
+import './phone-home-edit.js?v=23.90.87-omega.1';
+import { buildMessengerHTML } from './messenger.js?v=23.90.87-omega.1';
+import { владелецИгрок, телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.87-omega.1';
+import { черновойЧат } from '../phone-draft-chat.js?v=23.90.87-omega.1';
+import { естьHudБлок } from '../hud-block.js?v=23.90.87-omega.1';
+import { рукаНомера } from '../phone-hand.js?v=23.90.87-omega.1';
+import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.87-omega.1';
+import { безШапокСообщения } from './msg-parts.js?v=23.90.87-omega.1';
+import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.90.87-omega.1';
+import { операцииСначалаНовые, суммаОперации } from './wallet-transfers.js?v=23.90.87-omega.1';
+import { приложениеБанка, экранБанка } from './bank.js?v=23.90.87-omega.1';
+import { ходыКошелька } from './bank-feed.js?v=23.90.87-omega.1';
+import { приложениеДоставки, естьЗаказыДля, валютаКошелька, напоминанияДоставки, уведомленияВПути } from './delivery.js?v=23.90.87-omega.1';
+import { шторкаТелефона } from './phone-shade.js?v=23.90.87-omega.1';
+import { естьТелефоны } from '../era.js?v=23.90.87-omega.1';
+import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.90.87-omega.1';
+import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.90.87-omega.1';
+import { buildCalendarApp } from './calendar.js?v=23.90.87-omega.1';
+import { приложениеМузыки } from './music.js?v=23.90.87-omega.1';
+import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.90.87-omega.1';
 
 
-import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.90.86-omega.1';
+import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.90.87-omega.1';
 
 // Мессенджер как приложение телефона: возвращает только внутренности
 // (полоса чатов + тела переписок), без обёртки вкладки.
@@ -120,56 +125,24 @@ export function money(v) {
   return m[1] + groups + (m[3] ? m[3].replace(',', '.') : '');
 }
 
-function buildWalletApp(wallet, owner, sceneDate = '') {
+// «Кошелёк» — банк владельца (render/bank.js): карта по уровню достатка, баланс
+// с графиком по ходам, зарплаты и счета месяца, траты кругом по месяцам. Ходы —
+// прошлые кошельки этого владельца из чата (render/bank-feed.js). Своя картинка
+// на карте — у обоев владельца (ключ, render/phone-settings.js).
+function buildWalletApp(wallet, owner, sceneDate = '', mesId = null, ключ = '') {
   const w = wallet || {};
-  // Свежие операции сверху, по времени — то же правило, что у виджета кошелька.
   const tx = операцииСначалаНовые(w.transactions, sceneDate);
   if (!w.balance && !tx.length) return emptyApp(G_ICONS.card, 'Счёт пока не заведён');
-  const holder = cardHolder(owner);
-  const cards = walletCards(owner, w.currency).map(c => `
-    <div class="hud-wallet-card tone-${c.tone}">
-      ${c.system ? `<span class="hud-wallet-sys">${escapeHtml(c.system === 'МИР' && английский() ? 'MIR' : c.system)}</span>` : ''}
-      <span class="hud-wallet-chip"></span>
-      <span class="hud-wallet-num">•••• •••• •••• ${escapeHtml(c.last4)}</span>
-      <span class="hud-wallet-holder">${escapeHtml(holder)}</span>
-      <span class="hud-wallet-exp">${escapeHtml(c.expiry)}</span>
-    </div>`).join('');
-
-  const rows = tx.map(t => {
-    const amount = String(t.amount || '').trim();
-    const minus = /^-/.test(amount);
-    return `<div class="hud-wallet-tx ${minus ? 'is-out' : 'is-in'}">
-      <i class="hud-wallet-tx-ico" aria-hidden="true">${minus ? '↗' : '↙'}</i>
-      <span class="hud-wallet-tx-title">${defeatWI(escapeHtml(t.title || 'Операция'))}${t.note ? `<small>${escapeHtml(t.note)}</small>` : ''}</span>
-      <span class="hud-wallet-tx-side">
-        <b>${escapeHtml(money(amount))}</b>
-        ${t.time ? `<small>${escapeHtml(t.time)}</small>` : ''}
-      </span>
-    </div>`;
-  }).join('');
-
-  // «1,500» и «1.500» (три цифры после знака) — тысячи; «12,50» — копейки.
-  const число = (s) => { const ч = s.replace(/\s/g, ''); return /^\d{1,3}(?:[.,]\d{3})+$/.test(ч) ? +ч.replace(/[.,]/g, '') : parseFloat(ч.replace(',', '.')); };
-  const суммы = tx.reduce((a, t) => { const m = String(t.amount || '').replace(/[\s\u00A0]/g, '').replace('−', '-').match(/^([+-]?)(\d+(?:[.,]\d+)*)/); if (!m) return a; const v = число(m[2]); if (!Number.isFinite(v)) return a; if (m[1] === '-') a.out += v; else a.in += v; return a; }, { in: 0, out: 0 });
-  const итог = tx.length ? `<div class="hud-wallet-sum"><span class="is-out"><small>Списано</small><b>−${escapeHtml(money(String(Math.round(суммы.out))))}</b></span><span class="is-in"><small>Пришло</small><b>+${escapeHtml(money(String(Math.round(суммы.in))))}</b></span></div>` : '';
-  return `<div class="hud-wallet">
-    <div class="hud-wallet-balance">
-      <small>Баланс счёта</small>
-      <b>${escapeHtml(money(w.balance))}${w.currency ? ` <i>${escapeHtml(w.currency)}</i>` : ''}</b>
-      <em>${escapeHtml(holder)}</em>
-    </div>
-    ${итог}
-    <div class="hud-wallet-cards">${cards}</div>
-    ${rows ? `<div class="hud-wallet-tx-head">Операции</div><div class="hud-wallet-tx-list">${rows}</div>`
-            : '<div class="hud-wallet-tx-head">Операций пока не было</div>'}
-  </div>`;
+  const ходы = ходыКошелька(mesId, owner, w, sceneDate);
+  const владелец = имяБезПриставки(String(owner || '').replace(/\{\{[^}]*\}\}/g, ' ').trim());
+  return приложениеБанка(ходы, ходы.length - 1, владелец, экранБанка(владелец), { дизайн: ключ ? дизайнКарты(ключ) : null, держатель: cardHolder(owner) });
 }
 
 // --- Календарь ---------------------------------------------------------------
 // Живёт в render/calendar.js; отсюда его по-прежнему берёт альманах
 // (render/medieval.js).
-export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.90.86-omega.1';
-import { ближайшиеДела } from './calendar.js?v=23.90.86-omega.1';
+export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.90.87-omega.1';
+import { ближайшиеДела } from './calendar.js?v=23.90.87-omega.1';
 
 // Слухи города: то, что модель и так пишет в мир, — последние десять, свежие
 // сверху. Экран — анонимная лента соцсети. Два раздела вкладками
@@ -374,6 +347,9 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
   // от обратного (!== false), чтобы старые сохранённые настройки, где этих
   // ключей ещё нет, вели себя как «всё включено».
   const on = (key) => settings[key] !== false;
+  // Посылки из «Товаров» ждут в пункте выдачи — напоминание в календаре своего телефона.
+  const событияКалендаря = свойТелефон && on('phoneAppGoods') && Number.isInteger(доп.mesId)
+    ? [...(Array.isArray(phone.calendar) ? phone.calendar : []), ...напоминанияДоставки(доп.mesId)] : phone.calendar;
   // Переписка от лица игрока (user-chat-ui.js): карандаш «Новое сообщение».
   // В своём телефоне игрока — всегда: настройка только про телефон персонажа.
   const пишет = settings.userChat !== false || свойТелефон;
@@ -398,6 +374,8 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
     if (!имя || namesLikelySame(имя, владелец)) { const те = collectCounterparts(Array.isArray(c.messages) ? c.messages : [], владелец); имя = те.length === 1 ? те[0] : ''; }
     return имя ? { имя, цель: `subchat-${uid}-${idx}` } : null;
   }).filter(Boolean) : [];
+  // Заказы в пути для шторки уведомлений — их собирает приложение «В пути» ниже.
+  let заказыШторки = [];
   const apps = [
     on('phoneAppCalls') && { id: 'calls',    icon: G_ICONS.handset, label: 'Звонки', badge: пропущенных,
       body: экранЗвонков },
@@ -406,8 +384,8 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
     on('phoneAppMessages') && { id: 'messages', icon: G_ICONS.chat, label: 'Сообщения', badge: unread,
       body: messenger || (emptyApp(G_ICONS.chat, 'В текущем повествовании нет переписок') + (пишет ? `<button type="button" class="hud-uc-start" data-uc="new">${G_ICONS.pen}<span>${владелецИгрок(phoneOwner) ? 'Новое сообщение' : 'Написать · ' + escapeHtml(имяБезПриставки(phoneOwner))}</span></button>` : '')) },
     on('phoneAppContacts') && { id: 'contacts', icon: G_ICONS.person, label: 'Контакты',  body: buildContactsApp(phone.contacts, { владелец: имяБезПриставки(phoneOwner), чаты: чатыКонтактов, написать: свойТелефон && on('phoneAppMessages') }) },
-    on('phoneAppWallet') && { id: 'wallet',   icon: G_ICONS.card, label: 'Кошелёк',   body: buildWalletApp(phone.wallet, phoneOwner, sceneDate) },
-    on('phoneAppCalendar') && { id: 'calendar', icon: G_ICONS.cal, label: 'Календарь', body: buildCalendarApp(phone.calendar, дляКалендаря, sceneDate, phoneOwner) },
+    on('phoneAppWallet') && { id: 'wallet',   icon: G_ICONS.card, label: 'Кошелёк',   body: buildWalletApp(phone.wallet, phoneOwner, sceneDate, доп.mesId, ключОбоев(phoneOwner)) },
+    on('phoneAppCalendar') && { id: 'calendar', icon: G_ICONS.cal, label: 'Календарь', body: buildCalendarApp(событияКалендаря, дляКалендаря, sceneDate, phoneOwner) },
     on('phoneAppGallery') && { id: 'gallery',  icon: G_ICONS.image, label: 'Галерея',   body: buildGalleryApp(phone.gallery, sceneDate) },
     on('phoneAppNotes') && { id: 'notes',    icon: G_ICONS.note, label: 'Заметки',   body: buildNotesApp(phone.notes, sceneDate) },
     on('phoneAppMaps') && { id: 'maps',     icon: G_ICONS.map, label: 'Карты',     body: buildMapsApp(phone.maps, местоВладельца, uid) },
@@ -417,15 +395,43 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
     // «Музыка» (render/music.js) — что слушает владелец; подбирается вместе с
     // музыкой сцены, поэтому живёт, только пока та включена.
     settings.enableMusic === true && on('phoneAppMusic') && Number.isInteger(доп.mesId) && { id: 'music', icon: G_ICONS.music, label: 'Музыка', body: приложениеМузыки(доп.mesId, phoneOwner) },
+    // «В пути», «Еда», «Товары» (render/delivery.js): заказывать можно только со
+    // своего телефона; в телефоне персонажа «В пути» — если ему что-то везут.
+    ...приложенияДоставки(),
     on('phoneAppSettings') && { id: 'settings', icon: G_ICONS.gear, label: 'Настройки', body: '<div data-pset-host="1"></div>' },
   ].filter(Boolean);
+  function приложенияДоставки() {
+    if (settings.enablePhone === false || !естьТелефоны()) return [];
+    // Заказывать — только в последнем HUD: в старых карточках видно, как было тогда.
+    const последнийHud = (номер) => {
+      if (!Number.isInteger(номер)) return false;
+      try { const чат = globalThis.SillyTavern?.getContext?.()?.chat; return Array.isArray(чат) && !чат.slice(номер + 1).some(м => м && !м.is_user && !м.is_system && естьHudБлок(String(м.mes || ''))); } catch (_) { return false; }
+    };
+    const игрок = getSafeUserName();
+    const p = {
+      mesId: Number.isInteger(доп.mesId) ? доп.mesId : null, live: последнийHud(доп.mesId), own: свойТелефон, ownerName: phoneOwner,
+      userName: игрок, userPlace: доп.user ? String(доп.user['Место'] || '') : '',
+      people: люди.filter(c => c && c['Имя'] && !namesLikelySame(c['Имя'], игрок)).map(c => ({ n: имяБезПриставки(String(c['Имя'])), place: String(c['Место'] || '') })),
+      sceneDate, sceneTime, weather: доп.scene ? String(доп.scene['Погода'] || '') : '',
+      // Баланс до оплат в приложениях: их кошелёк уже показал (carryover.js), приложение прибавит само.
+      balance: (суммаОперации(phone.wallet && phone.wallet.balance) ?? NaN) - (Number(phone.wallet && phone.wallet.__доставкой) || 0), currency: валютаКошелька(phone.wallet),
+    };
+    const вид = [];
+    if (on('phoneAppTrips') && (свойТелефон || естьЗаказыДля(phoneOwner, доп.mesId))) {
+      вид.push({ id: 'trips', icon: G_ICONS.route, label: 'В пути', body: приложениеДоставки('trips', uid, p) });
+      заказыШторки = уведомленияВПути(p);
+    }
+    if (свойТелефон && on('phoneAppFood')) вид.push({ id: 'food', icon: G_ICONS.bowl, label: 'Еда', body: приложениеДоставки('food', uid, p) });
+    if (свойТелефон && on('phoneAppGoods')) вид.push({ id: 'goods', icon: G_ICONS.bag, label: 'Товары', body: приложениеДоставки('goods', uid, p) });
+    return вид;
+  }
 
   // Обычный значок остаётся в разметке: набор ложится поверх и может уехать.
   const сНабором = естьНабор();
   // Порядок плиток и док — настройки «Главный экран» (phone-settings.js).
   // Виджеты (render/phone-widgets.js) стоят в той же сетке и в том же порядке.
   // Ближайшие дела нужны и виджету, и экрану блокировки.
-  const дела = on('phoneAppCalendar') ? ближайшиеДела(phone.calendar, дляКалендаря, sceneDate, sceneTime, phoneOwner) : [];
+  const дела = on('phoneAppCalendar') ? ближайшиеДела(событияКалендаря, дляКалендаря, sceneDate, sceneTime, phoneOwner) : [];
   const виджеты = собратьВиджеты({ uid, владелец: phoneOwner, ключ: ключОбоев(phoneOwner), chatsMap, phone, scene: доп.scene, world: доп.world, место: местоВладельца,
     characters, user: доп.user, mesId: доп.mesId, sceneDate, дела });
   const раскладка = раскладкаГлавного([...виджеты.элементы, ...apps]);
@@ -528,6 +534,23 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
       <small></small>
     </div></div>`;
 
+  // Шторка уведомлений (render/phone-shade.js): все уведомления — в ней, на
+  // домашнем экране только значки в строке состояния. Стопку (notice) разметка
+  // сохраняет для кнопочного телефона: шторки у него нет (css/phone-shade.css).
+  const шторка = шторкаТелефона({
+    ключ: (String(uid).startsWith('phone2-') ? 'phx:' : 'cm:') + phoneOwner,
+    время: latestTime || '', дата: sceneDate || '',
+    настройки: on('phoneAppSettings'),
+    группы: [
+      { id: 'messages', label: 'Сообщения', icon: G_ICONS.chat, items: notifItems.map(n => ({
+        cls: 'hud-shade-msg', attrs: `data-chat-target="${n.target}" style="--nc:${HUD_AVATAR_COLORS[hudHashSeed(n.title) % HUD_AVATAR_COLORS.length]}"`, face: avaFace(n.title, 'hud-shade-ava', 'transparent'),
+        title: n.title, who: n.who, text: n.text || 'Новое сообщение', time: n.time })) },
+      { id: 'trips', label: 'В пути', icon: G_ICONS.route, items: заказыШторки.map(з => ({
+        cls: 'hud-shade-trip' + (з.gift ? ' is-gift' : ''), attrs: `data-order="${escapeHtml(з.id)}"${/^#[0-9a-f]{3,8}$/i.test(String(з.color || '')) ? ` style="--kc:${з.color}"` : ''}`,
+        face: `<span class="hud-shade-kind">${з.glyph}</span>`, title: з.title, text: з.text, time: з.time, eta: з.eta })) },
+    ],
+  });
+
   // Экран блокировки. Телефон открывается запертым: часы и дата по центру,
   // под ними те же уведомления, что и на домашнем экране, внизу — язычок
   // свайпа. Разблокировка живёт в events.js (жест тянут пальцем, поэтому
@@ -535,7 +558,7 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
   // Ближайшее дело: на домашнем экране ведёт в календарь, на блокировке — просто строка.
   const текстДела = (д) => `<b>${escapeHtml(д.когда)}</b><small>${defeatWI(escapeHtml(д.название))}</small>`;
   const строкаДела = дела.length ? `<div class="hud-phone-lock-next">${дела.map(д => `<span class="hud-phone-next">${ДЕЛО_ИКОНКА(д)}${текстДела(д)}</span>`).join('')}</div>` : '';
-  const statusGlyphs = '<span class="hud-phone-status-glyphs"><span class="hud-phone-sig"><i></i><i></i><i></i><i></i></span><span class="hud-phone-bat"></span></span>';
+  const statusGlyphs = '<span class="hud-phone-status-glyphs">' + шторка.глифы + '<span class="hud-phone-sig"><i></i><i></i><i></i><i></i></span><span class="hud-phone-bat"></span></span>';
   const lockDate = String(sceneDate || '').trim();
   const lockNotifs = shown.length
     ? shown.map(nn => `<div class="hud-phone-lock-notice${overrideAvatarUrl(nn.title) ? ' has-face' : ''}" data-chat-target="${nn.target}" role="button" tabindex="0">
@@ -567,18 +590,19 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
   return `<div class="hud-tab-content ${isChecked ? 'active' : ''}" id="content-${uid}"${атрибутыТелефона(ключОбоев(phoneOwner))}>
     <div class="hud-phone-shell">
       <span class="hud-phone-btn-side vol-up"></span><span class="hud-phone-btn-side vol-down"></span><span class="hud-phone-btn-side power"></span>
-    <div class="hud-phone-emulator" data-shot-scene="${escapeHtml([местоВладельца || доп.scene?.['Место'], sceneTime, доп.scene?.['Погода']].filter(v => typeof v === 'string' && v.trim() && !/^(empty|none|unknown)$/i.test(v)).join(' · '))}" data-phone-uid="${uid}" data-wall-k="${ключОбоев(phoneOwner)}" data-phone-owner="${escapeHtml(phoneOwner)}">
+    <div class="hud-phone-emulator${шторка.классы}"${шторка.стиль ? ` style="${шторка.стиль}"` : ''} data-shot-scene="${escapeHtml([местоВладельца || доп.scene?.['Место'], sceneTime, доп.scene?.['Погода']].filter(v => typeof v === 'string' && v.trim() && !/^(empty|none|unknown)$/i.test(v)).join(' · '))}" data-phone-uid="${uid}" data-wall-k="${ключОбоев(phoneOwner)}" data-phone-owner="${escapeHtml(phoneOwner)}">
       <span class="hud-phone-glass"></span>
       <span class="hud-phone-cracks" aria-hidden="true"></span>
       ${lockScreen}
       <div class="hud-phone-unlocked">
         <i class="hud-phone-wall" aria-hidden="true"></i>
-        <div class="hud-phone-top-status"><span>${escapeHtml(latestTime || "")}</span><span class="hud-phone-status-glyphs">${КНОПКА_РЕГЕНА}<span class="hud-phone-sig"><i></i><i></i><i></i><i></i></span><span class="hud-phone-bat"></span></span></div>
+        <div class="hud-phone-top-status"><span>${escapeHtml(latestTime || "")}${шторка.значки}</span><span class="hud-phone-status-glyphs">${КНОПКА_РЕГЕНА}${шторка.глифы}<span class="hud-phone-sig"><i></i><i></i><i></i><i></i></span><span class="hud-phone-bat"></span></span></div>
         <div class="hud-phone-home-wrap">
           <div class="hud-phone-home-screen">${ПОЛОСА_ПРАВКИ}${notice}<div class="hud-phone-app-grid">${grid}</div>${виджеты.пул}${док}</div>
           ${views}
         </div>
         <div class="hud-phone-bottom-bar"><button type="button" class="hud-phone-nav-btn is-back" data-nav="back" aria-label="Назад"></button><button class="hud-phone-home-btn" data-phone-home="${uid}"></button><button type="button" class="hud-phone-nav-btn is-recent" data-nav="home" aria-label="Домой"></button></div>
+        ${шторка.html}
       </div>
     </div>
     <div class="hud-phone-keys" aria-hidden="true">

@@ -1,0 +1,301 @@
+/* Шторка уведомлений телефона (render/phone-shade.js).
+   Домашний экран без стопки уведомлений: в строке состояния — значки
+   приложений, сама шторка съезжает сверху. Кнопочный телефон живёт по-старому:
+   стопка на экране, шторки нет.
+   Цвета шторки — переменными --sh-*: тёмный набор по умолчанию, светлый —
+   по теме самого телефона (data-hud-phone-tone на вкладке телефона, вне
+   вкладки — класс корня), как у приложений в css/phone-apps.css. Своя тёмная
+   тема телефона под светлым HUD оставляет шторку тёмной. */
+
+/* --- Домашний экран: стопки больше нет (кроме кнопочного) --- */
+.hud-phone-home-screen > :is(.hud-phone-notif-stack, .hud-phone-home-notice) { display: none; }
+[data-hud-phone="keypad"] .hud-phone-home-screen > .hud-phone-notif-stack { display: block; }
+[data-hud-phone="keypad"] .hud-phone-home-screen > .hud-phone-home-notice { display: flex; }
+[data-hud-phone="keypad"] .hud-phone-unlocked :is(.hud-shade, .hud-sb-notes) { display: none; }
+[data-hud-phone="keypad"] .hud-phone-unlocked > .hud-phone-top-status { cursor: auto; touch-action: auto; }
+
+/* --- Строка состояния: потянуть вниз --- */
+.hud-phone-unlocked > .hud-phone-top-status { cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.hud-phone-top-status > span:first-child { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.hud-phone-top-status .hud-sb-notes {
+  appearance: none; display: inline-flex; align-items: center; gap: 3px;
+  margin: 0; padding: 1px 3px; min-height: 14px;
+  border: 0; border-radius: 6px; background: none; box-shadow: none;
+  color: inherit; font: inherit; line-height: 1; cursor: pointer;
+}
+.hud-sb-notes :is(.hud-sb-note, .hud-sb-more) { display: inline-flex; font-style: normal; }
+.hud-sb-notes :is(.hud-sb-note, .hud-sb-more) svg { width: 10px; height: 10px; }
+.hud-sb-notes .hud-sb-more { opacity: .55; animation: hud-sb-nudge 1.4s ease-in-out infinite; animation-play-state: paused; }
+.hud-sb-notes:focus-visible { outline: 2px solid var(--hud-phone-accent, #e58a98); outline-offset: 1px; }
+@keyframes hud-sb-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+@media (hover: hover) and (pointer: fine) {
+  .hud-phone-unlocked > .hud-phone-top-status:hover .hud-sb-more { opacity: 1; animation-play-state: running; }
+}
+
+/* Значки плиток в строке состояния: Wi-Fi, без звука, авиарежим вместо сети. */
+.hud-sb-g { display: none; font-style: normal; }
+.hud-sb-g svg { width: 11px; height: 11px; }
+.shade-wifi .hud-sb-g.is-wifi, .shade-mute .hud-sb-g.is-mute, .shade-plane .hud-sb-g.is-plane { display: inline-flex; }
+.shade-plane .hud-phone-sig { display: none; }
+
+/* Общий рисунок значков шторки: линия цвета текста. */
+.hud-shade-svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hud-shade-svg.is-fill { fill: currentColor; stroke: none; }
+
+/* Яркость: тень поверх всего экрана, сквозь неё можно нажимать. */
+.hud-phone-emulator[style*="--hud-dim"] .hud-phone-unlocked::after {
+  content: ''; position: absolute; inset: 0; z-index: 60; pointer-events: none;
+  background: #000; opacity: var(--hud-dim, 0); border-radius: inherit;
+}
+
+/* --- Шторка --- */
+.hud-shade {
+  /* Тёмный набор: тёмное стекло, светлые буквы. */
+  --sh-ink: rgba(240, 238, 246, .96);
+  --sh-ink-2: rgba(226, 228, 238, .74);
+  --sh-ink-3: rgba(240, 238, 246, .58);
+  --sh-bg-1: rgba(16, 17, 25, .97);
+  --sh-bg-2: rgba(9, 10, 15, .96);
+  --sh-glow: 14%;
+  --sh-edge: rgba(255, 255, 255, .06);
+  --sh-drop: rgba(0, 0, 0, .55);
+  --sh-fill: rgba(255, 255, 255, .08);
+  --sh-fill-2: rgba(255, 255, 255, .14);
+  --sh-card: rgba(255, 255, 255, .065);
+  --sh-card-hover: rgba(255, 255, 255, .1);
+  --sh-card-ring: rgba(255, 255, 255, .07);
+  --sh-card-lift: none;
+  --sh-pack-1: rgba(255, 255, 255, .06);
+  --sh-pack-2: rgba(255, 255, 255, .035);
+  --sh-track: rgba(255, 255, 255, .14);
+  --sh-grip: rgba(255, 255, 255, .32);
+  --sh-grip-hover: rgba(255, 255, 255, .55);
+  /* Цветные плашки (включённая плитка, вид заказа): тон смешивается с подложкой
+     --sh-base, буквы — цвет, сдвинутый к полюсу --sh-pole на долю --sh-kp. */
+  --sh-base: #15161d;
+  --sh-pole: #fff;
+  --sh-kp: 60%;
+  --sh-on-p: 80%;
+  position: absolute; inset: 0; z-index: 50;
+  transform: translateY(var(--shade-y, -100%));
+  visibility: hidden; pointer-events: none;
+  transition: transform .34s cubic-bezier(.2, .9, .3, 1), visibility 0s linear .34s;
+}
+/* Светлый набор — только когда светлый сам телефон. */
+:root.hud-scheme-light:not(.hud-phone-dark) .hud-shade:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-shade {
+  --sh-ink: #17181f;
+  --sh-ink-2: rgba(23, 24, 31, .72);
+  --sh-ink-3: rgba(23, 24, 31, .66);
+  --sh-bg-1: rgba(250, 250, 252, .97);
+  --sh-bg-2: rgba(236, 237, 242, .97);
+  --sh-glow: 10%;
+  --sh-edge: rgba(255, 255, 255, .8);
+  --sh-drop: rgba(20, 20, 40, .22);
+  --sh-fill: rgba(23, 24, 31, .07);
+  --sh-fill-2: rgba(23, 24, 31, .12);
+  --sh-card: rgba(255, 255, 255, .86);
+  --sh-card-hover: #fff;
+  --sh-card-ring: rgba(23, 24, 31, .06);
+  --sh-card-lift: 0 1px 3px rgba(20, 20, 40, .08);
+  --sh-pack-1: rgba(255, 255, 255, .7);
+  --sh-pack-2: rgba(255, 255, 255, .45);
+  --sh-track: rgba(23, 24, 31, .14);
+  --sh-grip: rgba(23, 24, 31, .24);
+  --sh-grip-hover: rgba(23, 24, 31, .42);
+  --sh-base: #fff;
+  --sh-pole: #000;
+  --sh-kp: 50%;
+  --sh-on-p: 66%;
+}
+.hud-shade.is-open { --shade-y: 0px; }
+.hud-shade:is(.is-open, .is-dragging) { visibility: visible; pointer-events: auto; transition: transform .34s cubic-bezier(.2, .9, .3, 1); }
+.hud-shade.is-dragging { transition: none; }
+
+.hud-shade-sheet {
+  position: absolute; inset: 0; box-sizing: border-box;
+  display: flex; flex-direction: column;
+  padding: 26px 10px 0;
+  color: var(--sh-ink);
+  /* Сплошной запасной фон: если размытия нет, шторка всё равно читается. */
+  background:
+    radial-gradient(120% 50% at 50% 0%, color-mix(in srgb, var(--hud-phone-accent, #e58a98) var(--sh-glow), transparent), transparent 72%),
+    linear-gradient(180deg, var(--sh-bg-1), var(--sh-bg-2));
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 1px 0 var(--sh-edge) inset, 0 20px 40px var(--sh-drop);
+}
+
+.hud-shade-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 2px 4px 0; touch-action: none; cursor: grab; }
+.hud-shade-clock { display: flex; flex-direction: column; min-width: 0; }
+.hud-shade-clock b { font-size: 30px; line-height: 1; font-weight: 300; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud-shade-clock span { margin-top: 4px; font-size: 10.5px; color: var(--sh-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-shade-gear {
+  appearance: none; flex: 0 0 auto; display: grid; place-items: center;
+  width: 30px; height: 30px; margin: 0; padding: 0;
+  border: 0; border-radius: 50%; background: var(--sh-fill); color: inherit; cursor: pointer;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.hud-shade-gear svg { width: 15px; height: 15px; }
+
+/* Быстрые плитки */
+.hud-shade-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
+.hud-shade-tile {
+  appearance: none; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0;
+  margin: 0; padding: 2px 0; border: 0; background: none; box-shadow: none;
+  color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.hud-shade-tile > span {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--sh-fill); box-shadow: inset 0 0 0 1px var(--sh-card-ring);
+  transition: background-color .18s ease, color .18s ease, transform .15s ease;
+}
+.hud-shade-tile svg { width: 17px; height: 17px; }
+.hud-shade-tile small { max-width: 100%; font-size: 9.5px; color: var(--sh-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Включённая: тон акцента и его обводка — читается при любом акценте, на тёмной и на светлой шторке. */
+.hud-shade-tile.is-on > span {
+  color: color-mix(in srgb, var(--hud-phone-accent, #e58a98) var(--sh-on-p), var(--sh-pole));
+  background: color-mix(in srgb, var(--hud-phone-accent, #e58a98) 26%, var(--sh-base));
+  box-shadow: inset 0 0 0 1.5px var(--hud-phone-accent, #e58a98), 0 4px 14px color-mix(in srgb, var(--hud-phone-accent, #e58a98) 35%, transparent);
+}
+.hud-shade-tile.is-on small { color: var(--sh-ink); }
+.hud-shade-tile:active > span, .hud-shade-gear:active { transform: scale(.96); }
+
+/* Яркость */
+.hud-shade-bright {
+  display: flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 7px 10px;
+  border-radius: 14px; background: var(--sh-card); box-shadow: inset 0 0 0 1px var(--sh-card-ring), var(--sh-card-lift);
+}
+.hud-shade-bright > svg { flex: 0 0 auto; width: 14px; height: 14px; opacity: .75; }
+.hud-shade-bright input[type="range"] {
+  -webkit-appearance: none; appearance: none; flex: 1 1 auto; min-width: 0; height: 18px; margin: 0; padding: 0;
+  background: transparent; cursor: pointer; touch-action: pan-x;
+  /* У Таверны на всех ползунках затемнение, тень и плавная перекраска — здесь свой рисунок. */
+  border: 0; border-radius: 0; box-shadow: none; filter: none; transition: none;
+}
+.hud-shade .hud-shade-bright input[type="range"] { filter: none; } /* сильнее, чем input[type=range]:hover у Таверны */
+.hud-shade-bright input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--hud-phone-accent, #e58a98) var(--sh-v, 100%), var(--sh-track) var(--sh-v, 100%));
+}
+.hud-shade-bright input[type="range"]::-moz-range-track {
+  height: 5px; border-radius: 99px;
+  background: linear-gradient(90deg, var(--hud-phone-accent, #e58a98) var(--sh-v, 100%), var(--sh-track) var(--sh-v, 100%));
+}
+.hud-shade-bright input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 15px; height: 15px; margin-top: -5px; border: 0; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+}
+.hud-shade-bright input[type="range"]::-moz-range-thumb { width: 15px; height: 15px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
+.hud-shade-bright input[type="range"]:focus-visible { outline: 2px solid var(--hud-phone-accent, #e58a98); outline-offset: 3px; border-radius: 6px; }
+
+/* Уведомления: листаются, края мягко гаснут */
+.hud-shade-list {
+  flex: 1 1 auto; min-height: 0; margin-top: 12px; padding: 6px 0 10px;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 8px, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(180deg, transparent 0, #000 8px, #000 calc(100% - 14px), transparent);
+}
+.hud-shade-list::-webkit-scrollbar { width: 0; height: 0; }
+
+.hud-shade-group + .hud-shade-group { margin-top: 14px; }
+.hud-shade-gh {
+  display: flex; align-items: center; gap: 5px; min-height: 22px; padding: 0 4px 6px;
+  font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--sh-ink-3);
+}
+.hud-shade-gi { display: inline-flex; }
+.hud-shade-gi svg { width: 12px; height: 12px; }
+.hud-shade-gh b { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-shade-gh > em { font-style: normal; font-variant-numeric: tabular-nums; padding: 1px 6px; border-radius: 99px; background: var(--sh-fill); letter-spacing: 0; }
+.hud-shade-fold {
+  appearance: none; display: inline-flex; align-items: center; gap: 2px; margin: 0 0 0 auto; padding: 3px 3px 3px 6px;
+  border: 0; border-radius: 99px; background: var(--sh-fill); box-shadow: none;
+  color: inherit; font: inherit; letter-spacing: .02em; text-transform: none; white-space: nowrap; cursor: pointer;
+  transition: background-color .15s ease;
+}
+.hud-shade-fold svg { width: 12px; height: 12px; transition: transform .2s ease; }
+.hud-shade-fold .is-less { display: none; }
+.hud-shade-group:not(.is-folded) .hud-shade-fold .is-more { display: none; }
+.hud-shade-group:not(.is-folded) .hud-shade-fold .is-less { display: inline; }
+.hud-shade-group:not(.is-folded) .hud-shade-fold svg { transform: rotate(180deg); }
+
+.hud-shade-items { display: flex; flex-direction: column; gap: 6px; }
+.hud-shade-item {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 9px;
+  padding: 9px 10px; border-radius: 15px; cursor: pointer;
+  background: var(--sh-card); box-shadow: inset 0 0 0 1px var(--sh-card-ring), var(--sh-card-lift);
+  transition: background-color .15s ease, transform .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.hud-shade-item:active { transform: scale(.98); }
+.hud-shade-item:focus-visible, .hud-shade-tile:focus-visible > span, .hud-shade-gear:focus-visible, .hud-shade-fold:focus-visible, .hud-shade-grip:focus-visible {
+  outline: 2px solid var(--hud-phone-accent, #e58a98); outline-offset: 2px;
+}
+/* Свёрнутая пачка: видно два, под вторым — края остальных. */
+.hud-shade-group.is-folded .hud-shade-item:nth-child(n + 3) { display: none; }
+.hud-shade-group.is-folded .hud-shade-item:nth-child(2) {
+  margin-bottom: 8px;
+  box-shadow: inset 0 0 0 1px var(--sh-card-ring), 0 5px 0 -2px var(--sh-pack-1), 0 9px 0 -4px var(--sh-pack-2), var(--sh-card-lift);
+}
+.hud-shade-group:not(.is-folded) .hud-shade-item:nth-child(n + 3) { animation: hud-shade-in .26s cubic-bezier(.2, .9, .3, 1) backwards; }
+@keyframes hud-shade-in { from { opacity: 0; transform: translateY(-8px); } }
+
+.hud-shade-ava {
+  width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
+  /* Картинку аватарки ставит avaFace прямо в style (или none) — цвет буквы идёт фоном-цветом. */
+  background-color: color-mix(in srgb, var(--nc, #888) 72%, #000);
+  background-position: center; background-size: cover; background-repeat: no-repeat;
+  font-weight: 800; font-size: 12px; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--nc, #888) 28%, transparent), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+.hud-shade-ava.has-img { color: transparent; text-shadow: none; }
+.hud-shade-kind {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px;
+  color: color-mix(in srgb, var(--kc, var(--hud-phone-accent, #e58a98)) var(--sh-kp), var(--sh-pole));
+  background: color-mix(in srgb, var(--kc, var(--hud-phone-accent, #e58a98)) 20%, var(--sh-base));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc, var(--hud-phone-accent, #e58a98)) 35%, transparent);
+}
+.hud-shade-kind svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.hud-shade-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hud-shade-row { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.hud-shade-row b { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-shade-row b em { margin-left: 5px; font-style: normal; font-weight: 500; color: var(--sh-ink-2); }
+.hud-shade-row time { flex: 0 0 auto; font-size: 9.5px; color: var(--sh-ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud-shade-txt small {
+  font-size: 10.5px; line-height: 1.35; color: var(--sh-ink-2);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere;
+}
+.hud-shade-eta {
+  align-self: flex-start; margin-top: 4px; padding: 2px 7px; border-radius: 99px;
+  font-size: 9.5px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap;
+  color: color-mix(in srgb, var(--kc, var(--hud-phone-accent, #e58a98)) var(--sh-kp), var(--sh-pole));
+  background: color-mix(in srgb, var(--kc, var(--hud-phone-accent, #e58a98)) 16%, transparent);
+}
+
+.hud-shade-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 26px 12px; text-align: center; }
+.hud-shade-empty > svg { width: 26px; height: 26px; opacity: .45; margin-bottom: 4px; }
+.hud-shade-empty b { font-size: 12px; font-weight: 600; }
+.hud-shade-empty small { font-size: 10px; color: var(--sh-ink-3); text-wrap: balance; }
+
+/* Ручка внизу: потянуть вверх или нажать — шторка уедет */
+.hud-shade-grip {
+  appearance: none; flex: 0 0 auto; display: grid; place-items: center;
+  width: 100%; height: 28px; margin: 0; padding: 0;
+  border: 0; border-radius: 0 0 24px 24px; background: none; box-shadow: none;
+  cursor: grab; touch-action: none;
+}
+.hud-shade-grip i { width: 38px; height: 4px; border-radius: 99px; background: var(--sh-grip); transition: background-color .15s ease, width .2s ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  .hud-shade-item:hover { background: var(--sh-card-hover); }
+  .hud-shade-gear:hover, .hud-shade-fold:hover { background: var(--sh-fill-2); }
+  .hud-shade-tile:hover:not(.is-on) > span { background: var(--sh-fill-2); }
+  .hud-shade-grip:hover i { width: 48px; background: var(--sh-grip-hover); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-shade, .hud-shade:is(.is-open, .is-dragging) { transition: visibility 0s; }
+  .hud-shade-group:not(.is-folded) .hud-shade-item:nth-child(n + 3), .hud-sb-notes .hud-sb-more { animation: none; }
+}

@@ -45,6 +45,8 @@ const ТЕЛЕФОН = {
   pics: 'gallery', cal: 'calendar',
   // Чужая рука (phone-hand.js): у кого телефон, если не у владельца — «Вера; o».
   hd: 'holder',
+  // Заказы («В пути», render/delivery.js): такси, курьер, посылка, службы.
+  or: 'orders',
 };
 const ПОЛЯ_ТЕЛЕФОНА = {
   contacts: { n: 'name', nte: 'note', nt: 'note', rn: 'realName', wh: 'whoIs' },
@@ -52,6 +54,7 @@ const ПОЛЯ_ТЕЛЕФОНА = {
   notes: { ti: 'title', tm: 'time', tx: 'text', ftr: 'footer', ft: 'footer' },
   maps: { pl: 'place', nte: 'note', nt: 'note' },
   calendar: { dt: 'date', ti: 'title', kd: 'kind', tm: 'time', st: 'status', wa: 'movedFrom' },
+  orders: { kd: 'kind', sv: 'service', fr: 'from', to: 'to', ti: 'what', fo: 'forWhom', sp: 'surprise', am: 'price', tm: 'time', st: 'status', fn: 'fine' },
 };
 const ШКАТУЛКА = { ow: 'owner', cl: 'calendar', wl: 'wallet', nb: 'notes', mp: 'maps', doc: 'documents', kp: 'keepsakes' };
 const ПОЛЯ_ШКАТУЛКИ = {
@@ -62,7 +65,9 @@ const ПОЛЯ_ШКАТУЛКИ = {
 const ПИСЬМО = { fr: 'from', to: 'to', tm: 'time', st: 'status', sl: 'seal', via: 'via', tx: 'text', eta: 'eta' };
 const ПОДСЛУШАННОЕ = { kd: 'kind', wh: 'where', how: 'how', tm: 'time', fr: 'from', to: 'to', sl: 'seal', ms: 'lines' };
 const ЗДОРОВЬЕ_ТЕЛ = { sl: 'sleep', st: 'steps', hr: 'pulse' };
-const КОШЕЛЁК = { bl: 'balance', cu: 'currency', trx: 'transactions', tx: 'transactions', bal: 'balance', cur: 'currency' };
+const КОШЕЛЁК = { bl: 'balance', cu: 'currency', trx: 'transactions', lv: 'level', inc: 'income', bil: 'bills', tx: 'transactions', bal: 'balance', cur: 'currency' };
+// Доходы и счета кошелька (render/bank.js): источник, сумма, дни выплат, вид.
+const ВЫПЛАТА = { ti: 'title', am: 'amount', dd: 'days', kd: 'kind' };
 const ПЛАТЁЖ = { ti: 'title', am: 'amount', tm: 'time', nte: 'note', nt: 'note' };
 const ЗАПИСЬ = { au: 'author', tm: 'time', tx: 'text', ab: 'aboutUser', md: 'mood', about: 'aboutUser' };
 const СОН = { tx: 'text', mn: 'meaning' };
@@ -186,6 +191,8 @@ export function развернутьКоды(к) {
     if (объект(к.phone.wallet)) {
       переименовать(к.phone.wallet, КОШЕЛЁК);
       каждому(к.phone.wallet.transactions, ПЛАТЁЖ);
+      каждому(к.phone.wallet.income, ВЫПЛАТА);
+      каждому(к.phone.wallet.bills, ВЫПЛАТА);
     }
     if (объект(к.phone.health)) переименовать(к.phone.health, ЗДОРОВЬЕ_ТЕЛ);
   }
@@ -232,7 +239,7 @@ const обратный = (словарь) => {
 const В_КОД = {
   корень: обратный(КОРЕНЬ), память: обратный(ПАМЯТЬ), двое: обратный(ДВОЕ), настроение: обратный(НАСТРОЕНИЕ),
   секрет: обратный(СЕКРЕТ), знающий: обратный(ЗНАЮЩИЙ), переписка: обратный(ПЕРЕПИСКА), перехват: обратный(ПЕРЕХВАТ),
-  телефон: обратный(ТЕЛЕФОН), кошелёк: обратный(КОШЕЛЁК), здоровье: обратный(ЗДОРОВЬЕ_ТЕЛ), платёж: обратный(ПЛАТЁЖ), запись: обратный(ЗАПИСЬ),
+  телефон: обратный(ТЕЛЕФОН), кошелёк: обратный(КОШЕЛЁК), здоровье: обратный(ЗДОРОВЬЕ_ТЕЛ), платёж: обратный(ПЛАТЁЖ), выплата: обратный(ВЫПЛАТА), запись: обратный(ЗАПИСЬ),
   сон: обратный(СОН), мир: обратный(МИР), спутник: обратный(СПУТНИК),
   шкатулка: обратный(ШКАТУЛКА), письмо: обратный(ПИСЬМО), подслушанное: обратный(ПОДСЛУШАННОЕ),
   поляШкатулки: Object.fromEntries(Object.entries(ПОЛЯ_ШКАТУЛКИ).map(([раздел, с]) => [раздел, обратный(с)])),
@@ -263,6 +270,8 @@ export function свернутьКоды(к) {
     for (const [раздел, словарь] of Object.entries(В_КОД.поляТелефона)) каждому(к.phone[раздел], словарь);
     if (объект(к.phone.wallet)) {
       каждому(к.phone.wallet.transactions, В_КОД.платёж);
+      каждому(к.phone.wallet.income, В_КОД.выплата);
+      каждому(к.phone.wallet.bills, В_КОД.выплата);
       переименовать(к.phone.wallet, В_КОД.кошелёк);
     }
     if (объект(к.phone.health)) переименовать(к.phone.health, В_КОД.здоровье);
