@@ -18,6 +18,7 @@ import { ЕЩЁ } from './sets-more.mjs';
 import { ПОЛИРОВКА } from './sets-polish.mjs';
 import { ПРИЛОЖЕНИЯ, VAMP_СЛУХИ, VAMP_НАСТРОЙКИ } from './sets-apps.mjs';
 import { ДОСТАВКА, VAMP_В_ПУТИ, VAMP_ЕДА, VAMP_ТОВАРЫ } from './sets-delivery.mjs';
+import { ДОМ, VAMP_ДОМ } from './sets-home.mjs';
 
 const НАБОРЫ = { ...НАБОРЫ_А, ...НАБОРЫ_Б, ...НАБОРЫ_В, ...НАБОРЫ_Г };
 for (const [тема, иконки] of Object.entries(ПРАВКИ)) Object.assign(НАБОРЫ[тема].иконки, иконки);
@@ -26,6 +27,7 @@ for (const [тема, иконки] of Object.entries(ЕЩЁ)) Object.assign(Н�
 for (const [тема, иконки] of Object.entries(ПОЛИРОВКА)) Object.assign(НАБОРЫ[тема].иконки, иконки);
 for (const [тема, иконки] of Object.entries(ПРИЛОЖЕНИЯ)) Object.assign(НАБОРЫ[тема].иконки, иконки);
 for (const [тема, иконки] of Object.entries(ДОСТАВКА)) Object.assign(НАБОРЫ[тема].иконки, иконки);
+for (const [тема, иконки] of Object.entries(ДОМ)) Object.assign(НАБОРЫ[тема].иконки, иконки);
 const ЗДЕСЬ = path.dirname(fileURLToPath(import.meta.url));
 // Рамки рисунков из браузера (measure.mjs). HUD_RAW — сборка для самого обмера.
 const БЕЗ_ОБМЕРА = !!process.env.HUD_RAW;
@@ -704,7 +706,8 @@ const vampЗначок = (з, блик, капли) => ({ рамка: з.рам�
 ИКОНКИ.trips = vampЗначок(VAMP_В_ПУТИ, 'M32 58c2-12 10-20 20-22', [[52, 72, 7, 2.2], [60, 72, 11, 3], [68, 72, 6, 2]]);
 ИКОНКИ.food = vampЗначок(VAMP_ЕДА, 'M42 30c2 10 6 18 12 22', [[50, 66, 8, 2.4], [62, 92, 10, 3], [72, 66, 6, 2.2]]);
 ИКОНКИ.goods = vampЗначок(VAMP_ТОВАРЫ, 'M36 46c8-2 18-2 26 0', [[44, 96, 8, 2.4], [60, 98, 11, 3], [76, 96, 7, 2.2]]);
-const ПОРЯДОК = ['calls', 'weather', 'health', 'messages', 'contacts', 'wallet', 'calendar', 'gallery', 'notes', 'maps', 'search', 'music', 'rumors', 'settings', 'trips', 'food', 'goods'];
+ИКОНКИ.home = vampЗначок(VAMP_ДОМ, 'M34 60c2-6 6-10 10-12', [[40, 96, 8, 2.4], [80, 96, 7, 2.2]]);
+const ПОРЯДОК = ['calls', 'weather', 'health', 'messages', 'contacts', 'wallet', 'calendar', 'gallery', 'notes', 'maps', 'search', 'music', 'rumors', 'settings', 'trips', 'food', 'goods', 'home'];
 
 const CSS_СТЕНДА = `
 :root { color-scheme: dark; }

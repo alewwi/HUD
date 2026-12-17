@@ -10,37 +10,37 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.89-omega.1';
-import { омегаверсВкл, мужчиныНосят } from './omega-chat.js?v=23.90.89-omega.1';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.89-omega.1';
-import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.89-omega.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.89-omega.1';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.89-omega.1';
+import { settings } from './settings.js?v=23.90.90-omega.1';
+import { омегаверсВкл, мужчиныНосят } from './omega-chat.js?v=23.90.90-omega.1';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.90-omega.1';
+import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.90-omega.1';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.90-omega.1';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.90-omega.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.89-omega.1';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.89-omega.1';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.89-omega.1';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.89-omega.1';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.89-omega.1';
-import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.90.89-omega.1';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.90.89-omega.1';
-import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.90.89-omega.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.89-omega.1';
-import { возрастТочно } from './render/babies.js?v=23.90.89-omega.1';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.89-omega.1';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.89-omega.1';
-import { сжатьСхему } from './compact-fields.js?v=23.90.89-omega.1';
-import { короткийПромпт } from './prompt-short.js?v=23.90.89-omega.1';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.89-omega.1';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.89-omega.1';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.89-omega.1';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.89-omega.1';
-import { полДляМодели } from './manual-gender.js?v=23.90.89-omega.1';
-import { правилоСостава } from './cast.js?v=23.90.89-omega.1';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.89-omega.1';
-import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.89-omega.1';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.89-omega.1';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.89-omega.1';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.90-omega.1';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.90-omega.1';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.90-omega.1';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.90-omega.1';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.90-omega.1';
+import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.90.90-omega.1';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.90.90-omega.1';
+import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.90.90-omega.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.90-omega.1';
+import { возрастТочно } from './render/babies.js?v=23.90.90-omega.1';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.90-omega.1';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.90-omega.1';
+import { сжатьСхему } from './compact-fields.js?v=23.90.90-omega.1';
+import { короткийПромпт } from './prompt-short.js?v=23.90.90-omega.1';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.90-omega.1';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.90-omega.1';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.90-omega.1';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.90-omega.1';
+import { полДляМодели } from './manual-gender.js?v=23.90.90-omega.1';
+import { правилоСостава } from './cast.js?v=23.90.90-omega.1';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.90-omega.1';
+import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.90-omega.1';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.90-omega.1';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.90-omega.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -357,7 +357,7 @@ ${правилоТелефонаИгрока}${правилоPhoneST}
    "C": "[clothing: what they are wearing right now, head to toe, including its state — wet, torn, half-unbuttoned]",
    "Ap": "[appearance, the LASTING look in the same words every turn: 'М' or 'Ж' and a comma — always, never skipped: it decides who can have a cycle${неТолькоЖенщины ? '' : ' or a pregnancy'} — then height in cm; build (shoulders, waist, hips, chest, muscle); hair (colour, length, how worn); eyes; skin tone; permanent marks and where — tattoos, scars, piercings, freckles, glasses. NOT mood, expression, gaze, pose or what they hold (that is B). Take it from the character card and the story; a detail neither of them gives may be filled in once, and from then on it never changes. Change only when the look changes: haircut, new scar, weight]",
    "R": "[role: occupation and position in the story — who they are to the others]",${промптБрака('char')}${кошелёк ? `
-   "Wk": "[OPTIONAL job or source of income, short: 'Бариста, кофейня «Зерно»', 'Владелец сети отелей'; omit if none]", "Lv": "[OPTIONAL means, one code as the phone wallet's lv: broke | tight | avg | comfy | rich | tycoon]",` : ''}
+   "Wk": "[OPTIONAL job or source of income, short, in the story's language: 'Barista at The Sparrow café', 'Hotel chain owner'; omit if none]", "Lv": "[OPTIONAL means, one code as the phone wallet's lv: broke | tight | avg | comfy | rich | tycoon]",` : ''}
    "B": "[body and mind: the STATE this person is in right now, in a phrase or two — tired, tense, tipsy, calm, shaken, drained but alert. A state, not an action: no retelling of what they did or are doing, no place, no objects, no who-did-what to whom. Wrong: 'locked the door and stands before her with a belt'. Right: 'composed, rage on a short leash'. Asleep or unconscious is a state too]",
    "H": "[health: ${болезни ? 'overall physical state in a phrase — pain, stamina, how they hold up; specific illnesses and injuries go to Ill, never its codes here' : 'wounds, pain, illness, stamina'}. 'empty' when all is well.]",${болезни ? `
    "Ill": "[illnesses, injuries, traumas, ONLY if any. One group per condition, separated by |: 'nm: diagnosis or wound; sg: fresh, worsening, stable, healing, chronic or healed; rc: recovery 0-100%; sy: symptoms now; trt: treatment; zn: body zone of a wound — голова, грудь, спина, левое плечо, правое бедро…${промптРан()}'. Track each until it heals, updating sg, rc and sy with story time; a scratch gone by tomorrow stays in H. The SAME name every turn, ONE field only${следы ? (интим ? ' — marks left by intimacy (hickeys, bites, scratches, soreness) go to Mrk unless they become a real injury, and nothing is in both Ill and Mrk' : ' — marks that simply fade (bruises, grazes, redness) go to Mrk, and nothing is in both Ill and Mrk') : ''}]",` : ''}${беременностьВПромпт ? `
@@ -523,8 +523,8 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
     "bl": "[balance of the phone owner: a plain number, no currency sign, e.g. '18400'. Set the start once, fitting the setting and the owner's station; then it changes ONLY through trx: previous balance + every amount listed this turn, each operation counted once — never list an earlier turn's operation again. No money moved → same balance, empty trx. Never reset or round it. You are the owner's bank: HUD never adds or takes money by itself, so money the owner earns arrives only when you write it. Regular income the story gives the owner — salary, stipend, pension, allowance, pay for a finished job — is a '+' line on its day, even when that day passes off-screen or in a time skip; keep the same pay day and amount each time. A fixed bill the story has set up (rent, a loan payment) works the same way]",
     "cu": "[currency: whatever the setting uses — ₽, \$, €, кредиты, эдди, крышки. Same one every turn.]",
     "lv": "[the owner's means, one code: broke | tight | avg | comfy | rich | tycoon. It sets what spending is normal for them: a tycoon buys a crocodile-leather bag without blinking, someone living tight counts every coffee. Fit prices and purchases to it and to the world economy. Change it only when the story changes their fortune]",
-    "inc": [{"ti": "[a regular source of the owner's money, short: 'Бариста, кофейня «Зерно»', 'Стипендия', 'Дивиденды'. Write inc and bil once, from the character card, lorebooks and story, like holidays in the calendar, then repeat them unchanged every turn; change them only when the story changes the job or the bill. On every pay day and due day add the matching trx line yourself, even when the day passes off-screen. No regular income (jobless, a child on pocket money given at random) → inc []. Fired, quit, retired → drop that entry from inc (and Wk) from that turn; a final payout is one '+' trx line. A raise → the new am from the next pay day. One-off money — bonus, holiday pay, severance, a gift, a refund, a side job — is only a '+' trx line ('Премия', 'Отпускные'), never an inc entry]", "am": "[signed amount of one payment: '+10500']", "dd": "[pay days: days of the month '5, 20', 'last', or a weekday 'fri']"}],
-    "bil": [{"ti": "[a fixed bill the story set up: 'Аренда комнаты', 'Кредит за машину', 'Налог самозанятой'; [] if none]", "am": "[signed: '-9000']", "dd": "[due day: '10', 'last' or a weekday 'fri']", "kd": "[OPTIONAL: tax — only for taxes]"}],
+    "inc": [{"ti": "[a regular source of the owner's money, short, in the story's language like the trx titles: 'Barista at The Sparrow café', 'Stipend', 'Dividends'. Write inc and bil once, from the character card, lorebooks and story, like holidays in the calendar, then repeat them unchanged every turn; change them only when the story changes the job or the bill. On every pay day and due day add the matching trx line yourself, even when the day passes off-screen. No regular income (jobless, a child on pocket money given at random) → inc []. Fired, quit, retired → drop that entry from inc (and Wk) from that turn; a final payout is one '+' trx line. A raise → the new am from the next pay day. One-off money — bonus, holiday pay, severance, a gift, a refund, a side job — is only a '+' trx line ('Bonus', 'Holiday pay'), never an inc entry]", "am": "[signed amount of one payment: '+10500']", "dd": "[pay days: days of the month '5, 20', 'last', or a weekday 'fri']"}],
+    "bil": [{"ti": "[a fixed bill the story set up, in the story's language: 'Room rent', 'Car loan', 'Freelance tax'; [] if none]", "am": "[signed: '-9000']", "dd": "[due day: '10', 'last' or a weekday 'fri']", "kd": "[OPTIONAL: tax — only for taxes]"}],
     "trx": [
      {"ti": "[title as a bank prints it — 'Кофейня на углу', 'Перевод от [имя]', 'Аренда'; one object per transaction that actually happened — never invent spending. Only the owner's own money: when someone else pays the bill, treats them or buys them a gift, the owner's balance does not move and there is no line for it; money handed to the owner is a '+' line]", "am": "[amount: a signed number, no currency sign — '-450', '+12000']", "tm": "[time: 'Сегодня, 14:30', 'Вчера', '12.10']", "nte": "[OPTIONAL note: one short line]"}
     ]
@@ -542,6 +542,14 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
     {"kd": "[ONLY in the turn the owner orders or calls something from THIS phone — a ride, a delivery, an online order or an emergency service; one object per order; never repeat an earlier turn's order. kind: taxi | food | parcel | police | ambulance | fire | tow — food is any courier delivery (a restaurant, groceries, flowers), parcel an online order picked up later]", "sv": "[service as its app is called: 'Uber', 'Bolt', 'Delivery Club', 'Ozon'; empty for an emergency call]", "fr": "[from: pickup point, restaurant or shop]", "to": "[to: destination]", "ti": "[what: dishes or items, or the reason for a call — one short line]", "fo": "[OPTIONAL for whom: the recipient's name when it is for someone else]", "sp": "[OPTIONAL 1 — a secret surprise: the recipient only sees 'a courier is on the way']", "am": "[OPTIONAL price: a plain number, only if the story names it — HUD prices the rest]", "tm": "[time ordered: HH:MM]", "st": "[OPTIONAL — only to change an order placed earlier, written again with the same kd and ti: cancelled | done | false (a false emergency call)]", "fn": "[OPTIONAL with st false: the fine, a plain number]"},
     "HUD works out pickup and arrival from traffic, weather and holidays: follow its times from the PHONE APPS note; the spending itself still goes into wl trx"
    ]`);
+    // «Дом» (render/home-feed.js): жильё и коммунальные услуги владельца.
+    // Модель пишет его один раз; расход, счета, сроки и перерасчёт — HUD.
+    if (settings.phoneAppHome !== false) ph.push(`
+   "hm": {"tp": "[the owner's home and its utilities, written ONCE when the home first matters, then again only when something changes (a move, a new flatmate, a new provider or tariff) — HUD keeps the last one; the HOME note says when one is on file. Omit hm where homes get no utility bills (a world without them, a ship's cabin, a dorm with everything included). apt | house]", "pp": "[how many people live there: '2']", "ar": "[floor area as the country measures it: '54 m²', '720 sq ft']", "ad": "[what counts as home, in the story's language: 'Apartment on Beacon Street' — HUD compares it with the owner's place to know nights spent away]",
+    "sv": [
+     {"kd": "[one service, one object each, as it really works IN THIS COUNTRY, CITY AND TIME: power | gas | heat | water | hw (hot water) | sewer | trash | net | tv (licence fee) | tax (property tax) | fee (building upkeep)]", "ti": "[provider or bill name, in the story's language: 'Bay State Power', 'Utilities'; services with the same ti arrive on one bill]", "py": "[who pays: self | rent (included in the rent) | split:2 (shared by 2) | the name of whoever pays instead]", "bm": "[meter | flat | adv (monthly advance + yearly settlement) | area (by floor area)]", "tr": "[meter or area tariff in local units: '0.31/kWh', '2.10/therm', '38.5/m³', '33.6/m²']", "am": "[flat fee or advance per month: '-65']", "fx": "[OPTIONAL fixed monthly charge on top of the tariff: '10']", "dd": "[due day of the month: '22']", "st": "[adv only: month number of the yearly settlement: '3']"},
+     "HUD works out usage from showers, cooking, laundry, nights away and the weather, then the bills, due dates and the yearly settlement — never write amounts owed or usage. Utilities live here, not in wl bil. Paying one is an ordinary wl trx line with the provider's name ('Bay State Power', '-74.20'); overdue bills and settlements come in the HOME note, and how the provider reacts (a reminder, a late fee, a cut-off) is yours to decide"
+    ]}`);
     // Сообщения — такой же модуль, как остальные: выключены, значит и
     // переписок у модели не просим.
     if (переписки && !(телефонИгрока && изPhoneST)) p += `,

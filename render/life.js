@@ -18,28 +18,28 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.89-omega.1';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.89-omega.1';
-import { тотЖеПоток } from '../story-time.js?v=23.90.89-omega.1';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.89-omega.1';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.89-omega.1';
-import { settings } from '../settings.js?v=23.90.89-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.89-omega.1';
-import { градусы } from '../units.js?v=23.90.89-omega.1';
-import { разобратьХод } from './carryover.js?v=23.90.89-omega.1';
-import { моментСцены } from './intimacy.js?v=23.90.89-omega.1';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.89-omega.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.89-omega.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.89-omega.1';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.89-omega.1';
-import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.89-omega.1';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.89-omega.1';
-import { английский } from '../i18n.js?v=23.90.89-omega.1';
-import { чейТелефон } from '../phone-owner.js?v=23.90.89-omega.1';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.89-omega.1';
-import { безЧужихПереписок } from '../phone-foreign.js?v=23.90.89-omega.1';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.89-omega.1';
-import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.90.89-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.90-omega.1';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.90-omega.1';
+import { тотЖеПоток } from '../story-time.js?v=23.90.90-omega.1';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.90-omega.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.90-omega.1';
+import { settings } from '../settings.js?v=23.90.90-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.90-omega.1';
+import { градусы } from '../units.js?v=23.90.90-omega.1';
+import { разобратьХод } from './carryover.js?v=23.90.90-omega.1';
+import { моментСцены } from './intimacy.js?v=23.90.90-omega.1';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.90-omega.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.90-omega.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.90-omega.1';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.90-omega.1';
+import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.90-omega.1';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.90-omega.1';
+import { английский } from '../i18n.js?v=23.90.90-omega.1';
+import { чейТелефон } from '../phone-owner.js?v=23.90.90-omega.1';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.90-omega.1';
+import { безЧужихПереписок } from '../phone-foreign.js?v=23.90.90-omega.1';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.90-omega.1';
+import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.90.90-omega.1';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -1220,7 +1220,7 @@ export function пробелыБыта(ж) {
   const пункты = пустые.slice(-2).map(с => с.источник === 'sat'
     ? `${чм(с.t)} — satiety rose ${с.сытость[0]}→${с.сытость[1]}, no meal recorded`
     : `${чм(с.t)} «${коротко(с.что)}» — dish unknown`);
-  return `Backfill in lg, keeping the original time (it already happened): what exactly was eaten — ${пункты.join('; ')}. Format ${английский() ? "'HH:MM - ate <dish>'" : "'HH:MM - ели <блюдо>'"}.`;
+  return `Backfill in lg, keeping the original time (it already happened): what exactly was eaten — ${пункты.join('; ')}. Format 'HH:MM - ate <dish>'.`;
 }
 
 // Английский интерфейс — и итог для модели по-английски: модель пишет HUD

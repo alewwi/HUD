@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.89-omega.1**
+Test branch `omegaverse` — **23.90.90-omega.1**
+
+- Home phone app: the home, its meters and utility bills, which HUD works out itself. The prompt for the model is now fully English with the Russian interface too.
 
 - Each phone keeps its own icon set: "This one only" in the phone settings, so the character's phone can wear Vamp while yours wears another.
 

@@ -138,6 +138,11 @@
   transition: background-color .15s ease, transform .15s ease;
 }
 .hud-shade-gear svg { width: 15px; height: 15px; }
+/* Справа в шапке: настройки и «закрыть» — пара кнопке в строке состояния,
+   которую шторка накрывает. Стрелка вверх подталкивается при наведении. */
+.hud-shade-acts { flex: 0 0 auto; display: flex; gap: 6px; }
+.hud-shade-close svg { width: 16px; height: 16px; stroke-width: 2.1; animation: hud-shade-up 1.4s ease-in-out infinite; animation-play-state: paused; }
+@keyframes hud-shade-up { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 
 /* Быстрые плитки */
 .hud-shade-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
@@ -291,11 +296,12 @@
 @media (hover: hover) and (pointer: fine) {
   .hud-shade-item:hover { background: var(--sh-card-hover); }
   .hud-shade-gear:hover, .hud-shade-fold:hover { background: var(--sh-fill-2); }
+  .hud-shade-close:hover svg { animation-play-state: running; }
   .hud-shade-tile:hover:not(.is-on) > span { background: var(--sh-fill-2); }
   .hud-shade-grip:hover i { width: 48px; background: var(--sh-grip-hover); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hud-shade, .hud-shade:is(.is-open, .is-dragging) { transition: visibility 0s; }
-  .hud-shade-group:not(.is-folded) .hud-shade-item:nth-child(n + 3), .hud-sb-notes .hud-sb-more { animation: none; }
+  .hud-shade-group:not(.is-folded) .hud-shade-item:nth-child(n + 3), .hud-sb-notes .hud-sb-more, .hud-shade-close svg { animation: none; }
 }

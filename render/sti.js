@@ -26,17 +26,17 @@
 // (номер и свайп). Ни одного живого — акт не в счёт, и заражения от него тоже;
 // вернул свайп — вернулись и они.
 
-import { settings } from '../settings.js?v=23.90.89-omega.1';
-import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.89-omega.1';
-import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.90.89-omega.1';
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.89-omega.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.89-omega.1';
-import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.90.89-omega.1';
-import { английский, языкЗначенийМодели } from '../i18n.js?v=23.90.89-omega.1';
-import { безМатки } from '../cast.js?v=23.90.89-omega.1';
-import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.90.89-omega.1';
-import { дм } from './conception.js?v=23.90.89-omega.1';
-import { убралИгрок } from '../player-edits.js?v=23.90.89-omega.1';
+import { settings } from '../settings.js?v=23.90.90-omega.1';
+import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.90.90-omega.1';
+import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.90.90-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.90-omega.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.90.90-omega.1';
+import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.90.90-omega.1';
+import { английский, языкЗначенийМодели } from '../i18n.js?v=23.90.90-omega.1';
+import { безМатки } from '../cast.js?v=23.90.90-omega.1';
+import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.90.90-omega.1';
+import { дм } from './conception.js?v=23.90.90-omega.1';
+import { убралИгрок } from '../player-edits.js?v=23.90.90-omega.1';
 
 const КЛЮЧ = 'tavernosHudSti';
 const Д = 864e5;
@@ -53,7 +53,7 @@ export const ВИДЫ_ЗППП = {
     инкуб: [7, 21], симпт: { f: .3, m: .5 }, курс: 7, лечится: true,
     признаки: 'burning when peeing, unusual discharge, a dull ache low in the belly',
     лечение: { modern: 'antibiotics — doxycycline for 7 days or one dose of azithromycin; no sex until the course is over', old: 'there is no real cure here: herbal washes and rest; the signs may quiet down, but it stays' },
-    осложнение: { дней: 60, f: 'it has spread up into the womb and tubes — pelvic inflammation: low belly pain, fever, pain during sex, and her fertility may suffer. Write it in Ill as «воспаление малого таза»', m: 'it has spread to a testicle — it swells and aches (epididymitis)' },
+    осложнение: { дней: 60, f: 'it has spread up into the womb and tubes — pelvic inflammation: low belly pain, fever, pain during sex, and her fertility may suffer. Write it in Ill as «pelvic inflammation»', m: 'it has spread to a testicle — it swells and aches (epididymitis)' },
     передача: { v: .3, a: .3, o: .1 }, барьер: .1, вес: { modern: 35, old: 10 }, средний: true,
   },
   gonorrhea: {
@@ -62,7 +62,7 @@ export const ВИДЫ_ЗППП = {
     инкуб: [2, 7], симпт: { f: .5, m: .9 }, курс: 7, лечится: true,
     признаки: 'sharp burning when peeing and thick yellowish discharge; after oral sex — a sore throat',
     лечение: { modern: 'one antibiotic shot (ceftriaxone); no sex for 7 days', old: 'washes, herbs, a quack’s mercury; the burning may fade, but it stays' },
-    осложнение: { дней: 45, f: 'it has spread up into the womb and tubes — pelvic inflammation: low belly pain, fever, and her fertility may suffer. Write it in Ill as «воспаление малого таза»', m: 'it has spread to a testicle — it swells and aches (epididymitis)' },
+    осложнение: { дней: 45, f: 'it has spread up into the womb and tubes — pelvic inflammation: low belly pain, fever, and her fertility may suffer. Write it in Ill as «pelvic inflammation»', m: 'it has spread to a testicle — it swells and aches (epididymitis)' },
     передача: { v: .45, a: .45, o: .3 }, барьер: .1, вес: { modern: 15, old: 30 }, средний: true,
   },
   trichomoniasis: {

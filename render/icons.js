@@ -43,5 +43,7 @@ export const G_ICONS = {
   // «В пути», «Еда», «Товары» (render/delivery.js): маршрут с точками, миска, пакет.
   route: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><path d="M18 9.6s3-2.8 3-5a3 3 0 0 0-6 0c0 2.2 3 5 3 5Z"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h3"/></svg>',
   bowl: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 11.6h17.2a8.6 8.6 0 0 1-17.2 0Z"/><path d="M9 20.2h6"/><path d="M9.6 8.2c0-1.6 1.4-1.8 1.4-3.6M13.6 8.2c0-1.6 1.4-1.8 1.4-3.6"/></svg>',
-  bag: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2H6.2Z"/><path d="M9 10.4V6.6a3 3 0 0 1 6 0v3.8"/></svg>'
+  bag: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2H6.2Z"/><path d="M9 10.4V6.6a3 3 0 0 1 6 0v3.8"/></svg>',
+  // «Дом» (render/home.js): дом с окном-счётчиком.
+  house: '<svg class="hud-g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 11.2 12 4.2l8.4 7"/><path d="M5.8 9.6v10.2h12.4V9.6"/><path d="M10 19.8v-4.6h4v4.6"/><path d="M15.6 5.6V3.8h2v3.4"/></svg>'
 };

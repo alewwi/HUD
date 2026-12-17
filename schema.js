@@ -7,12 +7,12 @@
 // Правила видимости UI намеренно не трогаются: пустые NSFW-значения
 // остаются скрываемыми.
 
-import { settings } from './settings.js?v=23.90.89-omega.1';
-import { mapKey } from './utils.js?v=23.90.89-omega.1';
-import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.89-omega.1';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.89-omega.1';
-import { сценаПоРусски } from './scene-ru.js?v=23.90.89-omega.1';
-import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.89-omega.1';
+import { settings } from './settings.js?v=23.90.90-omega.1';
+import { mapKey } from './utils.js?v=23.90.90-omega.1';
+import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.90-omega.1';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.90-omega.1';
+import { сценаПоРусски } from './scene-ru.js?v=23.90.90-omega.1';
+import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.90-omega.1';
 
 // Fixed schema defaults. This repairs omitted non-NSFW keys after generation.
 // UI visibility rules are intentionally left intact: empty NSFW values remain hideable.
@@ -482,6 +482,15 @@ export function normalizeJSONData(parsed) {
       return (balance || currency || tx.length) ? { balance, currency, transactions: tx, ...(level ? { level } : {}), ...(income.length || (Array.isArray(w.income) && !w.income.length) ? { income } : {}), ...(bills.length || (Array.isArray(w.bills) && !w.bills.length) ? { bills } : {}) } : null;
     })(),
     calendar: phoneSection(rawPhone.calendar, ['date', 'title', 'kind', 'time', 'status', 'movedFrom']).map(с => ({ ...с, kind: видСобытия(с.kind), status: статусСобытия(с.status) })),
+    // Жильё владельца и его услуги («Дом», render/home-logic.js): модель пишет
+    // один раз и повторяет; расход, счета и сроки считает HUD. Коды — как у
+    // модели. Без услуг — нет и жилья.
+    home: (() => {
+      const h = (rawPhone.home && typeof rawPhone.home === 'object' && !Array.isArray(rawPhone.home)) ? rawPhone.home : null;
+      if (!h) return null;
+      const sv = phoneSection(h.sv, ['kd', 'ti', 'py', 'bm', 'tr', 'am', 'fx', 'dd', 'st']).filter(у => у.kd);
+      return sv.length ? { tp: toStr(h.tp), pp: toStr(h.pp), ar: toStr(h.ar), ad: toStr(h.ad), sv } : null;
+    })(),
     // Заказы этого хода: такси, курьер, посылка, вызов службы (render/delivery.js).
     orders: phoneSection(rawPhone.orders, ['kind', 'service', 'from', 'to', 'what', 'forWhom', 'surprise', 'price', 'time', 'status', 'fine']),
     // Здоровье: сон прошлой ночи, шаги за день, пульс сейчас — строками.

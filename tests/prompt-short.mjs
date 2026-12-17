@@ -123,5 +123,24 @@ for (const коротко of [false, true]) {
   }
 }
 
+// Русский интерфейс: вся инструкция по-английски, язык значений задаёт строка
+// LANG. Все блоки, четыре эпохи, телефон у каждого владельца, ответ и
+// перегенерация, полная и короткая — ни одной кириллической буквы.
+{
+  const было = { ...S.settings };
+  const булевы = Object.fromEntries(Object.keys(было).filter(к => typeof было[к] === 'boolean').map(к => [к, true]));
+  const остатки = [];
+  for (const era of ['modern', 'fantasy-modern', 'medieval', 'fantasy-medieval']) for (const phoneOwner of ['char', 'user', 'both']) {
+    Object.assign(S.settings, было, булевы, { language: 'ru', era, phoneOwner, nsfwPrompt: 'always', magicPresence: 'hidden', factions: 'both', sceneCutaways: 'no' });
+    for (const режим of ['reply', 'regen']) {
+      const p = P.buildDynamicPrompt({ режим, бой: true, nsfw: true });
+      for (const т of [p, К.короткийПромпт(p)]) { const м = т.match(/.{0,40}[Ѐ-ӿ].{0,40}/); if (м) остатки.push(`${era}/${phoneOwner}/${режим}: ${м[0]}`); }
+    }
+  }
+  Object.assign(S.settings, было);
+  проверить('русский интерфейс: промпт целиком английский, язык значений — Russian', !остатки.length && /LANG: write values in Russian/.test((Object.assign(S.settings, { language: 'ru' }), P.buildDynamicPrompt())), остатки.slice(0, 3).join(' | '));
+  Object.assign(S.settings, было);
+}
+
 console.log(`\nпроверок: ${проб}, провалов: ${провалов}`);
 if (провалов) process.exitCode = 1;

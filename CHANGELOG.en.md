@@ -4,6 +4,16 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.90-omega.1 — 2026-12-17
+
+- New phone app, Home: the place someone lives in, its meters and utility bills. The model writes the home down once: who lives there, the floor area, which services and at what rates. HUD works out the rest: usage from the weather, nights at home and away, showers, cooking and laundry, then the amounts, due dates, overdue bills and the yearly settlement. Payments come from the Wallet. It handles different countries: kWh, therms, Gcal, gallons and cubic metres, dollars, euros, roubles; a bill split with a flatmate, heating included in the rent, a monthly advance with a settlement. Medieval and fantasy stories are not asked for utilities. Home has its own icon in all 27 icon sets. Turn it on in the phone settings, in the app list: "🏠 Home".
+- Home reminds the model with a note on the turn: the home is already on file (no need to repeat it), which bills are overdue and whether a settlement has come. When Phone-ST keeps the wallet, the model does not write payments itself: the character pays in the phone's bank app.
+- With the Russian interface, everything HUD sends to the model is now in English. Russian bits used to slip into the prompt: the labels of the HUD summary ("место", "состояние"), trust stage names, the new wallpaper note, wallet job and bill examples, the music label example and others. The model still writes HUD values in the story's language. [HUD_SUMMARY] summaries are untouched.
+- The notification shade has a close button: an up arrow on the right of its header, next to the gear. The shade covers the button that opened it, so before you could only close it with the grip at the bottom, a swipe or the Esc key.
+- Fixed: after time skips (say 2024 → 2028 → 2030) the Wallet looked as if everything happened in one year, because history days had no year. Days outside the scene's current year now show it ("4 February 2028"). On the balance chart a dashed line with the year marks where the year changes. After a time skip the spending donut said "more than in September" while it compared with February 2028; it now names the real month and year.
+- Fixed: On the way, Food and Shop stayed dark on the light theme. Screens, cards, the map, the receipt and the badges over the map are light now, and light brand colours in text are darker so they stay readable. The courier call, the departure board and the parcel locker screen stay dark, as in real life.
+- Fixed: on a narrow phone screen the "+65,200 since 1 October" badge on the Wallet balance was cut off; it now wraps to the next line.
+
 ## 23.90.89-omega.1 — 2026-12-17
 
 - Each phone now keeps its own icon set. "App icons" used to be shared: if you picked, say, Vamp on the character's phone, the same set also went onto your phone, and the two could not look different. Now press "This one only" in the phone settings and pick a set: it stays on that phone in this chat, and the other phone keeps its own. "For everyone" brings back the shared set. The previews in the settings show that phone's own set.
