@@ -698,7 +698,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.84-species.1**
+Test branch `species` — **23.90.85-species.1**
+
+- The "Did anyone notice?" roll understands "(100% noticed by …)", and 100% and 0% are no longer cut to 95% and 5%.
 
 - Turn summary: everything below the "Event" as plates with icons, model codes as words, and "No omniscience" items no longer fall apart into "Who is where".
 

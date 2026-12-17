@@ -19,14 +19,14 @@
 // Хранилище — метаданные чата (tavernosHudNotice), бросок привязан к ходу
 // (mesid), свайпу и человеку. Бросок из старой сцены тоже идёт в ближайший ответ.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.84-species.1';
-import { settings } from '../settings.js?v=23.90.84-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.84-species.1';
-import { escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.90.84-species.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.84-species.1';
-import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.90.84-species.1';
-import { ико } from './view-icons.js?v=23.90.84-species.1';
-import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.90.84-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.90.85-species.1';
+import { settings } from '../settings.js?v=23.90.85-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.85-species.1';
+import { escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.90.85-species.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.85-species.1';
+import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.90.85-species.1';
+import { ико } from './view-icons.js?v=23.90.85-species.1';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.90.85-species.1';
 
 const КЛЮЧ = 'tavernosHudNotice';
 export const кубикВкл = () => settings.noticeDice !== false;
@@ -174,8 +174,9 @@ const ШАНС = {
   спередиЧисло: РХ(String.raw`^${СЛОВО_ШАНСА}?(\d{1,3})(?:\s+${ЗНАК}+\s*|${ЗНАК}+\s+|[${ДЛИННОЕ}:：|=→]+\s*|\s*${ЗНАК}*$)(?!\s*\d)([\s\S]*)$`),
   спередиНоль: РХ(String.raw`^(0)[${ДЕФИС}]+(?=\p{L})([\s\S]*)$`),
   сзадиСкобки: РХ(String.raw`^([\s\S]*?)\s*[(\[]\s*${СЛОВО_ШАНСА}?${СКОЛЬКО}\s*(?:(?:${ЗНАК}|[,;.])+\s*([^()\[\]]*?))?\s*[)\]]\s*[.;,!]?$`),
-  // «(шанс заметить: 80% для Анны)» — без знака, только со словом «шанс».
-  сзадиДля: РХ(String.raw`^([\s\S]*?)\s*[(\[]\s*${СЛОВО_ШАНСА}${СКОЛЬКО}\s+([^()\[\]]*?)\s*[)\]]\s*[.;,!]?$`),
+  // «(шанс заметить: 80% для Анны)», «(100% замечено Глебом)» — пояснение без знака.
+  // Прежде без слова «шанс» шанс не находился, и кубик брал запасные 35%.
+  сзадиДля: РХ(String.raw`^([\s\S]*?)\s*[(\[]\s*${СЛОВО_ШАНСА}?${СКОЛЬКО}\s+([^()\[\]]*?)\s*[)\]]\s*[.;,!]?$`),
   сзадиПояснение: РХ(String.raw`^([\s\S]*?)\s*[(\[]\s*([^()\[\]]*?)\s*(?:${ЗНАК}|[,;.])+\s*${СЛОВО_ШАНСА}?${СКОЛЬКО}\s*[)\]]\s*[.;,!]?$`),
   сзадиЧислоСкобки: РХ(String.raw`^([\s\S]*?)\s*[(\[]\s*(${СЛОВО_ШАНСА}?)(\d{1,3})\s*[)\]]\s*[.;,!]?$`),
   сзади: РХ(String.raw`^([\s\S]*?)\s*(?:${ЗНАК}|[,;.])+\s*${СЛОВО_ШАНСА}?${СКОЛЬКО}\s*\.?$`),
@@ -224,8 +225,10 @@ function доверие(наблюдатель, кому) {
   }
   return null;
 }
-/** Шанс заметить, 5…95. */
+/** Шанс заметить, 5…95. Модель прямо написала 100% или 0% — так и есть:
+ *  «100% замечено» иначе в одном броске из двадцати давало «не заметил». */
 export function шансЗаметить({ процент = null, стрессЧел = null, доверие: д = null } = {}) {
+  if (процент === 100 || процент === 0) return процент;
   let ш = Number.isFinite(процент) ? процент : 35;
   if (Number.isFinite(стрессЧел) && стрессЧел >= 80) ш += 10;
   if (Number.isFinite(д)) ш += д >= 60 ? 15 : д >= 30 ? 5 : 0;
