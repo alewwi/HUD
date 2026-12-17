@@ -11,18 +11,18 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.86-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.86-species.1';
-import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.90.86-species.1';
-import { этоИгрок } from '../user-chat.js?v=23.90.86-species.1';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.86-species.1';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.86-species.1';
-import { т, английский } from '../i18n.js?v=23.90.86-species.1';
-import { G_ICONS } from './icons.js?v=23.90.86-species.1';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.86-species.1';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.86-species.1';
-import { makeFontOptions } from '../fonts.js?v=23.90.86-species.1';
-import { яркость } from '../contrast.js?v=23.90.86-species.1';
+import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.87-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.87-species.1';
+import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.90.87-species.1';
+import { этоИгрок } from '../user-chat.js?v=23.90.87-species.1';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.87-species.1';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.87-species.1';
+import { т, английский } from '../i18n.js?v=23.90.87-species.1';
+import { G_ICONS } from './icons.js?v=23.90.87-species.1';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.87-species.1';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.87-species.1';
+import { makeFontOptions } from '../fonts.js?v=23.90.87-species.1';
+import { яркость } from '../contrast.js?v=23.90.87-species.1';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -100,7 +100,7 @@ const числоИли = (v, от, до, иначе) => { const ч = Number(v); 
 
 export const ПРИЛОЖЕНИЯ_ТЕЛЕФОНА = [['phoneAppCalls', 'Звонки'], ['phoneAppWeather', 'Погода'], ['phoneAppHealth', 'Здоровье'], ['phoneAppMessages', 'Сообщения'], ['phoneAppContacts', 'Контакты'],
   ['phoneAppWallet', 'Кошелёк'], ['phoneAppCalendar', 'Календарь'], ['phoneAppGallery', 'Галерея'], ['phoneAppNotes', 'Заметки'], ['phoneAppMaps', 'Карты'],
-  ['phoneAppSearch', 'Поиск'], ['phoneAppMusic', 'Музыка'], ['phoneAppRumors', 'Слухи']];
+  ['phoneAppSearch', 'Поиск'], ['phoneAppMusic', 'Музыка'], ['phoneAppRumors', 'Слухи'], ['phoneAppTrips', 'В пути'], ['phoneAppFood', 'Еда'], ['phoneAppGoods', 'Товары']];
 
 // Метка на корне — только если изменилась: запись того же значения будит
 // наблюдателей Таверны, а Кастомизация зовёт это на каждый шаг ползунка.
@@ -1046,6 +1046,8 @@ export const правилоОбоев = (ключ, обои) => {
       + `${пункт} .hud-pgl-art::after{background:none;box-shadow:none;}`
       + `${пункт} [data-pgl-clear]{display:inline-flex;}`;
   }
+  // Свой дизайн банковской карты (дизайнКарты) — тот же владелец.
+  фото += правилоКарты(корпус, обои.card);
   if (!блок && !дом) return фото;
   // Слой обоев главного экрана (z-index: -1) лежит в контексте корпуса, и
   // тёмное стекло корпуса (::after, css/base.css: затемнение .48–.72 и blur)
@@ -1160,6 +1162,62 @@ export function фотоВиджета(ключ, { убрать = false, гот�
   };
   поле.click();
 }
+// --- Свой дизайн банковской карты (render/bank.js) ------------------------------
+// Лежит у обоев владельца (card): картинка, кадр (x, y — положение в %) и
+// затемнение d (%). Логотип, чип, номер и имя банк рисует поверх.
+const числоКадра = (v, иначе) => числоИли(v, 0, 100, иначе);
+/** { есть, x, y, d } — для разметки карты и панели «Дизайн карты». */
+export function дизайнКарты(ключ) {
+  const з = КЛЮЧ.test(String(ключ)) ? обоиВладельца(ключ).card : null;
+  const есть = !!(з && typeof з === 'object' && снимокИли(з.img));
+  return { есть, x: есть ? числоКадра(з.x, 50) : 50, y: есть ? числоКадра(з.y, 50) : 50, d: есть ? числоИли(з.d, 0, 70, 20) : 20 };
+}
+/**
+ * Записать дизайн карты: { img?, x?, y?, d? } поверх прежнего; null — «как было».
+ * Новая картинка встаёт по центру, затемнение остаётся.
+ */
+export function записатьКарту(ключ, запись) {
+  const ctx = контекст(), мета = метаЧата(ctx);
+  if (!мета || !КЛЮЧ.test(String(ключ))) return false;
+  if (!мета[ПОЛЕ_ОБОЕВ] || typeof мета[ПОЛЕ_ОБОЕВ] !== 'object') мета[ПОЛЕ_ОБОЕВ] = {};
+  const все = мета[ПОЛЕ_ОБОЕВ];
+  if (!все[ключ] || typeof все[ключ] !== 'object') все[ключ] = {};
+  const было = все[ключ].card && typeof все[ключ].card === 'object' ? все[ключ].card : {};
+  if (запись === null) delete все[ключ].card;
+  else {
+    const img = запись.img !== undefined ? снимокИли(запись.img) : снимокИли(было.img);
+    if (!img) return false;
+    const новая = запись.img !== undefined && запись.img !== было.img;
+    все[ключ].card = {
+      img,
+      x: новая ? 50 : числоКадра(запись.x !== undefined ? запись.x : было.x, 50),
+      y: новая ? 50 : числоКадра(запись.y !== undefined ? запись.y : было.y, 50),
+      d: числоИли(запись.d !== undefined ? запись.d : было.d, 0, 70, 20),
+    };
+  }
+  if (!Object.keys(все[ключ]).length) delete все[ключ];
+  сохранитьМету(ctx);
+  return true;
+}
+/** Выбрать картинку для карты: файл → сжатый снимок → запись. готово(есть). */
+export function картинкаКарты(ключ, готово = () => {}) {
+  if (!КЛЮЧ.test(String(ключ))) return;
+  const поле = document.createElement('input');
+  поле.type = 'file'; поле.accept = 'image/*';
+  поле.onchange = () => {
+    const ф = поле.files && поле.files[0];
+    // Карта на телефоне не шире 320 px: 720 px хватает и плотному экрану.
+    if (ф) сжатьСнимок(ф, 720).then(img => готово(записатьКарту(ключ, { img }))).catch(() => готово(false));
+  };
+  поле.click();
+}
+// Стиль карты владельца: картинка и кадр — переменными, вид задаёт css/bank.css.
+const правилоКарты = (корпус, запись) => {
+  const img = запись && typeof запись === 'object' && снимокИли(запись.img);
+  if (!img) return '';
+  return `${корпус} .hud-bank-card{--art:url("${img}");--art-x:${числоКадра(запись.x, 50)}%;--art-y:${числоКадра(запись.y, 50)}%;--art-d:${числоИли(запись.d, 0, 70, 20) / 100};}`;
+};
+
 /** Своё фото для снимка «Галереи»: выбрать файл, сжать, положить к обоям владельца (gl). */
 const ФОТО_ГАЛЕРЕИ = 30;
 function фотоГалереи(ключ, к, убрать = false, генерация = null) {
@@ -1346,7 +1404,7 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.86-species.1');
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.87-species.1');
     if (добавитьПодсказку('wallpaper', английский() ? `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${имяФона(что)}` : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после)) document.dispatchEvent(new CustomEvent('hud:hints'));
   } catch (e) { console.warn('[TavernOS HUD] обои: заметка модели', e); }
 }

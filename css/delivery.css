@@ -1,0 +1,1487 @@
+/* «В пути», «Еда», «Товары» (render/delivery.js): маленькое приложение внутри
+   вида телефона. Всё под .hud-dlv, анимации — dl-*, класс .dfx вместо .fx
+   (у тем эпох есть свой глобальный .fx). Анимации идут только при наведении
+   мышью или по касанию (.dfx-run) и замирают там, где их остановили. */
+.hud-phone-app-view:is([data-phone-view="trips"],[data-phone-view="food"],[data-phone-view="goods"]){padding-left:0;padding-right:0;overflow:hidden}
+.hud-phone-app-view:is([data-phone-view="trips"],[data-phone-view="food"],[data-phone-view="goods"]).active{display:flex;flex-direction:column}
+.hud-phone-app-view:is([data-phone-view="trips"],[data-phone-view="food"],[data-phone-view="goods"]) > .hud-phone-app-title{padding-inline:var(--hud-av-px,12px);flex:none}
+/* Значки на рабочем столе: свой тон каждому, не как у соседей по сетке. */
+.hud-phone-app[data-phone-app="trips"] > span{background:linear-gradient(160deg,#ffd45c,#f0a02a);color:#2a1d05}
+.hud-phone-app[data-phone-app="food"]  > span{background:linear-gradient(160deg,#ff7f6e,#c83c4e)}
+.hud-phone-app[data-phone-app="goods"] > span{background:linear-gradient(160deg,#8f8cff,#4b47c9)}
+.hud-dlv{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;font-size:13px;line-height:1.35;text-align:start}
+/* Шапку с «назад» даёт телефон HUD: свои плавающие кнопки назад не нужны. */
+.hud-dlv .scr .fbtn[data-act="nav"]{display:none}
+.hud-dlv{
+  --acc:#de859f;--ink:rgba(255,255,255,.93);--mut:rgba(255,255,255,.56);--line:rgba(255,255,255,.08);
+  --card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.085);--surf:#0f1017;
+  --mp-road:#353a46;--mp-block:#23262e;--mp-park:#21382b;--mp-tree:#2c4d39;--mp-water:#1a3550;--mp-bank:#23415f;--mp-ave:#6a5a3c;--mp-ave-case:#2a2620;
+  --ease:cubic-bezier(.2,0,0,1);
+}
+.hud-dlv *{box-sizing:border-box}
+.hud-dlv button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.hud-dlv input{font:inherit;color:inherit}
+.hud-dlv :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hud-dlv .chip{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);transition:background .15s,border-color .15s,transform .15s;white-space:nowrap}
+.hud-dlv .chip:active{transform:scale(.96)}
+.hud-dlv .chip.on{border-color:var(--acc);background:rgba(222,133,159,.14);color:#f6c9d6}
+.hud-dlv .chip.go{border-color:rgba(222,133,159,.5)}
+.hud-dlv .scr{position:absolute;inset:0;background:linear-gradient(160deg,rgba(10,10,15,.94),rgba(19,19,27,.94));color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+.hud-dlv .body{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:0 12px 18px;position:relative}
+.hud-dlv .body::-webkit-scrollbar{width:0}
+.hud-dlv .hand{margin:2px 12px 6px;padding:5px 10px;border-radius:999px;font-size:11px;background:rgba(222,133,159,.16);color:#f3bccc;text-align:center;flex:none}
+.hud-dlv .hdr{display:flex;align-items:center;gap:8px;padding:4px 12px 10px;font-weight:650;font-size:16px;flex:none}
+.hud-dlv .hdr small{margin-left:auto;font-weight:400;font-size:11px;color:var(--mut)}
+.hud-dlv .back{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card);transition:transform .15s}
+.hud-dlv .back:active,.hud-dlv .fbtn:active{transform:scale(.96)}
+.hud-dlv .i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hud-dlv .tile{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;font-weight:800;font-size:12.5px;letter-spacing:-.4px;background:color-mix(in srgb,var(--kc) 20%,transparent);color:var(--kc)}
+.hud-dlv .tile.brand{background:var(--kc);color:var(--ink2,#fff)}
+.hud-dlv .tile .i{width:19px;height:19px}
+.hud-dlv .row{display:flex;align-items:center;gap:10px;min-width:0}
+.hud-dlv .tt{min-width:0;flex:1}
+.hud-dlv .tt b{display:block;font-size:13.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .tt small{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .eta{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--kc)}
+
+/* ---- Главный экран приложения ---- */
+.hud-dlv .bigtitle{display:flex;align-items:baseline;justify-content:space-between;padding:2px 2px 12px}
+.hud-dlv .bigtitle b{font-size:26px;font-weight:750;letter-spacing:-.6px;line-height:1.1}
+.hud-dlv .bigtitle small{font-size:11.5px;color:var(--mut)}
+.hud-dlv .qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.hud-dlv .qa button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;transition:background .15s,transform .15s}
+.hud-dlv .qa button:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.hud-dlv .qa button:hover{background:var(--card2)}}
+.hud-dlv .qa .c{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--kc) 22%,transparent);color:var(--kc)}
+.hud-dlv .qa b{font-size:12.5px;font-weight:650;line-height:1.15}
+.hud-dlv .qa small{display:block;font-size:10.5px;color:var(--mut);font-weight:400}
+.hud-dlv .tabs{display:flex;gap:4px;background:var(--card);border-radius:12px;padding:3px;margin:0 0 12px}
+.hud-dlv .tabs button{flex:1;padding:6px 0;border-radius:9px;font-size:12.5px;color:var(--mut);transition:background .15s,color .15s}
+.hud-dlv .tabs button.on{background:var(--card2);color:var(--ink);font-weight:650}
+.hud-dlv .ocard{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:10px;transition:background .15s,transform .15s}
+.hud-dlv .ocard:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.hud-dlv .ocard:hover{background:var(--card2)}}
+.hud-dlv .ocard .thumb{height:88px;position:relative;overflow:hidden}
+.hud-dlv .ocard .thumb svg{display:block;width:100%;height:100%}
+.hud-dlv .ocard .thumb::after{content:"";position:absolute;inset:auto 0 0 0;height:34px;background:linear-gradient(transparent,rgba(15,16,23,.9));pointer-events:none}
+.hud-dlv .ocard .ob{padding:2px 12px 11px;margin-top:-16px;position:relative}
+.hud-dlv .ocard .ob .tile{box-shadow:0 0 0 3px #15161e}
+.hud-dlv .ocard .meta{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.hud-dlv .pill{font-size:10.5px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--mut);white-space:nowrap}
+.hud-dlv .pill.k{background:color-mix(in srgb,var(--kc) 16%,transparent);color:var(--kc)}
+.hud-dlv .pill.pgift{background:rgba(222,133,159,.16);color:#f3bccc}
+.hud-dlv .dayh{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:14px 2px 4px}
+.hud-dlv .sumcard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:4px}
+.hud-dlv .sumcard div{padding:9px 10px;border-radius:14px;background:var(--card)}
+.hud-dlv .sumcard span{display:block;font-size:10.5px;color:var(--mut)}
+.hud-dlv .sumcard b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud-dlv .hrow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 4px;border-bottom:1px solid var(--line);transition:background .15s;border-radius:0}
+.hud-dlv .hrow:last-child{border-bottom:0}
+@media (hover:hover) and (pointer:fine){.hud-dlv button.hrow:hover{background:var(--card)}}
+.hud-dlv .hrow .amt{font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut)}
+.hud-dlv .empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:26px 10px 14px;color:var(--mut);font-size:12.5px}
+.hud-dlv .empty .i{width:34px;height:34px;stroke-width:1.3;opacity:.6}
+
+/* мини-маршрут (экран блокировки) */
+.hud-dlv .mini{display:block;width:100%;height:auto;margin-top:5px;overflow:visible}
+.hud-dlv .mini .trk{fill:none;stroke:rgba(255,255,255,.2);stroke-width:2;stroke-dasharray:3 5;stroke-linecap:round;animation:dl-dots 1.2s linear infinite;animation-play-state:paused}
+.hud-dlv .mini .dn{fill:none;stroke:var(--kc);stroke-width:2.6;stroke-linecap:round}
+.hud-dlv .mini .ends circle{fill:var(--surf);stroke:rgba(255,255,255,.45);stroke-width:1.5}
+.hud-dlv .mini .ends circle.b{fill:var(--kc);stroke:none}
+.hud-dlv .mini .dot .bg{fill:var(--kc);stroke:#12131a;stroke-width:2}
+.hud-dlv .mini .dot .ring{fill:none;stroke:var(--kc);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:dl-ring 1.4s var(--ease) infinite;animation-play-state:paused}
+.hud-dlv .mini .dot .ci{fill:none;stroke:var(--kink,#15161c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes dl-dots{to{stroke-dashoffset:-16}}
+@keyframes dl-ring{from{transform:scale(1);opacity:.7}to{transform:scale(2.4);opacity:0}}
+@keyframes dl-spin{to{transform:rotate(360deg)}}
+@keyframes dl-blink{0%,45%{opacity:1}50%,95%{opacity:.15}100%{opacity:1}}
+@media (hover:hover) and (pointer:fine){.hud-dlv .dfx:hover *,.hud-dlv .dfx:hover *::before,.hud-dlv .dfx:hover *::after{animation-play-state:running!important}}
+.hud-dlv .dfx.dfx-run *,.hud-dlv .dfx.dfx-run *::before,.hud-dlv .dfx.dfx-run *::after{animation-play-state:running!important}
+@media (prefers-reduced-motion:reduce){.hud-dlv .dfx *{animation:none!important}}
+
+/* ---- Карта ---- */
+.hud-dlv .road{fill:var(--mp-road)}.hud-dlv .b{fill:var(--mp-block)}.hud-dlv .p{fill:var(--mp-park)}.hud-dlv .t{fill:var(--mp-tree)}
+.hud-dlv .yard{fill:#24282a}.hud-dlv .bd{fill:#30343e}.hud-dlv .hs{fill:#343843}.hud-dlv .lot{fill:#1f2127}
+.hud-dlv .roof{fill:none;stroke:rgba(255,255,255,.07);stroke-width:1}
+.hud-dlv .fld{fill:#232a21}.hud-dlv .fu{fill:none;stroke:rgba(150,180,110,.13);stroke-width:1.3}
+.hud-dlv .sea{fill:var(--mp-water)}.hud-dlv .sand{fill:none;stroke:#4a4435;stroke-width:18;stroke-linejoin:round}
+.hud-dlv .pier{fill:#5a5246}
+.hud-dlv .pond{fill:var(--mp-water);stroke:var(--mp-bank);stroke-width:2}
+.hud-dlv .pth{fill:none;stroke:rgba(225,210,170,.25);stroke-width:1.6;stroke-dasharray:3 2.5}
+.hud-dlv .sq{fill:#3a3f4b}
+.hud-dlv .canal-b{fill:none;stroke:#4b4537;stroke-width:13}.hud-dlv .canal{fill:none;stroke:var(--mp-water);stroke-width:8}
+.hud-dlv .rail-b{fill:none;stroke:#2b2d33;stroke-width:10}.hud-dlv .rail{fill:none;stroke:#70757f;stroke-width:6;stroke-dasharray:1.3 3}
+.hud-dlv .hw-c{fill:none;stroke:var(--mp-ave-case);stroke-width:18}.hud-dlv .hw{fill:none;stroke:var(--mp-ave);stroke-width:13}
+.hud-dlv .hw-l{fill:none;stroke:rgba(255,240,200,.4);stroke-width:1;stroke-dasharray:6 5}
+.hud-dlv .ramp{fill:none;stroke:var(--mp-ave);stroke-width:5}
+.hud-dlv .track{fill:#5b3a31}
+.hud-dlv .stn{font:600 7.5px system-ui;fill:rgba(255,255,255,.45);paint-order:stroke;stroke:var(--mp-road);stroke-width:2.5;letter-spacing:.3px}
+.hud-dlv .dchip{position:absolute;left:12px;bottom:28px;z-index:1;font-size:10.5px;padding:3px 9px;border-radius:999px;background:rgba(10,11,16,.78);color:var(--mut);pointer-events:none}
+.hud-dlv .riv-b{fill:none;stroke:var(--mp-bank);stroke-width:20}.hud-dlv .riv{fill:none;stroke:var(--mp-water);stroke-width:15}
+.hud-dlv .ave-c{fill:none;stroke:var(--mp-ave-case);stroke-width:8}.hud-dlv .ave{fill:none;stroke:var(--mp-ave);stroke-width:5}
+.hud-dlv .rt-left{fill:none;stroke:var(--kc);stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 9;opacity:.85;animation:dl-dots2 1s linear infinite;animation-play-state:paused}
+.hud-dlv .rt-appr{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:.1 7;animation:dl-dots2 1s linear infinite;animation-play-state:paused}
+.hud-dlv .rt-done{fill:none;stroke:var(--kc);stroke-width:5.5;stroke-linecap:round}
+.hud-dlv .rt-glow{fill:none;stroke:var(--kc);stroke-width:12;stroke-linecap:round;opacity:.16}
+@keyframes dl-dots2{to{stroke-dashoffset:-18.2}}
+.hud-dlv .pa{fill:#0d0e14;stroke:#fff;stroke-width:2}.hud-dlv .pb{fill:var(--kc);stroke:#0d0e14;stroke-width:2}
+.hud-dlv .pl{font:700 8px system-ui;text-anchor:middle;dominant-baseline:central;fill:#fff}
+.hud-dlv .pb+.pl{fill:var(--kink,#14151b)}
+.hud-dlv .car .cb{fill:var(--kc);stroke:#0d0e14;stroke-width:3}
+.hud-dlv .car .ring{fill:none;stroke:var(--kc);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:dl-ring 1.5s var(--ease) infinite;animation-play-state:paused}
+.hud-dlv .car .ci{fill:none;stroke:var(--kink,#15161c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- Экран заказа ---- */
+.hud-dlv .oscr{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:-28px}
+.hud-dlv .hand+.oscr,.hud-dlv .hand+.fscr{margin-top:0}
+.hud-dlv .omap{position:relative;height:262px;flex:none;overflow:hidden}
+.hud-dlv .omap svg{display:block;width:100%;height:100%}
+.hud-dlv .omap::before{content:"";position:absolute;inset:0 0 auto 0;height:60px;background:linear-gradient(rgba(10,10,15,.75),transparent);pointer-events:none;z-index:1}
+.hud-dlv .fbtn{position:absolute;top:34px;left:12px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(15,16,23,.85);border:1px solid rgba(255,255,255,.12);transition:transform .15s}
+.hud-dlv .fchip{position:absolute;top:38px;right:12px;z-index:2;font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(15,16,23,.85);border:1px solid rgba(255,255,255,.12);color:var(--mut)}
+.hud-dlv .maphint{position:absolute;left:12px;bottom:30px;font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(10,11,16,.75);color:var(--mut);pointer-events:none;z-index:1}
+.hud-dlv .osheet{position:relative;margin-top:-22px;background:var(--surf);border-radius:22px 22px 0 0;border-top:1px solid var(--line);flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px 14px 20px;z-index:2}
+.hud-dlv .osheet::-webkit-scrollbar{width:0}
+.hud-dlv .grip{display:block;width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);margin:0 auto 10px}
+.hud-dlv .hl{display:flex;align-items:flex-start;gap:12px}
+.hud-dlv .hl .tt small{white-space:normal}
+.hud-dlv .hl .lbl2{font-size:11.5px;color:var(--mut);display:block}
+.hud-dlv .hl .bigv{display:block;font-size:27px;font-weight:750;letter-spacing:-.6px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink);margin:1px 0 2px}
+.hud-dlv .hl .bigv em{font-style:normal;color:var(--kc)}
+.hud-dlv .stops{display:flex;align-items:center;margin:12px 3px 0}
+.hud-dlv .stops .s{width:9px;height:9px;border-radius:50%;border:2px solid rgba(255,255,255,.22);flex:none}
+.hud-dlv .stops .s.done{background:var(--kc);border-color:var(--kc)}
+.hud-dlv .stops .s.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--kc) 28%,transparent)}
+.hud-dlv .stops .l{flex:1;height:0;border-top:2px dotted rgba(255,255,255,.18)}
+.hud-dlv .stops .l.done{border-top-style:solid;border-color:var(--kc)}
+.hud-dlv .stlbl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin:5px 0 0}
+.hud-dlv .stlbl b{color:var(--ink);font-weight:600}
+.hud-dlv .box{margin-top:12px;padding:12px;border-radius:16px;background:var(--card)}
+.hud-dlv .veh{display:flex;align-items:center;gap:12px}
+.hud-dlv .veh>.carart{width:clamp(84px,40%,118px)}
+.hud-dlv .carart{width:118px;height:auto;flex:none;overflow:visible}
+.hud-dlv .carart .bb{fill:#4d7cf7;animation:dl-blink .9s steps(1) infinite;animation-play-state:paused}
+.hud-dlv .carart .br{fill:#ff4d5e;animation:dl-blink .9s steps(1) infinite reverse;animation-play-state:paused}
+.hud-dlv .carart .ba{fill:#ffb020;animation:dl-blink .9s steps(1) infinite;animation-play-state:paused}
+.hud-dlv .carart .spk{transform-box:fill-box;transform-origin:center;animation:dl-spin .7s linear infinite;animation-play-state:paused}
+.hud-dlv .vehinfo{min-width:0;flex:1}
+.hud-dlv .vehinfo b{display:block;font-size:13px;font-weight:650}
+.hud-dlv .vehinfo small{display:block;font-size:11px;color:var(--mut);margin-bottom:5px}
+.hud-dlv .plate{display:inline-flex;align-items:stretch;font:700 11px/1 ui-monospace,Consolas,monospace;border:1.5px solid rgba(255,255,255,.8);border-radius:5px;overflow:hidden;white-space:nowrap}
+.hud-dlv .plate span{padding:4px 6px;letter-spacing:.5px}.hud-dlv .plate span+span{border-left:1.5px solid rgba(255,255,255,.8);font-size:8.5px;display:grid;place-items:center;padding:2px 4px}
+.hud-dlv .drv{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.hud-dlv .ava{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:color-mix(in srgb,var(--kc) 32%,#1b1c24);color:#fff;flex:none;position:relative}
+.hud-dlv .ava .rt{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;padding:1px 5px;border-radius:999px;background:#1d1e27;border:1px solid var(--line);color:#f2c94c;white-space:nowrap}
+.hud-dlv .mbtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card2);flex:none;transition:transform .15s,background .15s}
+.hud-dlv .mbtn:active{transform:scale(.96)}
+.hud-dlv .mbtn .i{width:17px;height:17px}
+.hud-dlv .rbtns{display:flex;justify-content:space-around;gap:6px;margin-top:14px}
+.hud-dlv .rb{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:var(--mut);min-width:56px;transition:transform .15s}
+.hud-dlv .rb:active{transform:scale(.96)}
+.hud-dlv .rb .c{width:46px;height:46px;border-radius:50%;background:var(--card2);display:grid;place-items:center;color:var(--ink);transition:background .15s}
+@media (hover:hover) and (pointer:fine){.hud-dlv .rb:hover .c{background:rgba(255,255,255,.13)}}
+.hud-dlv .rb.main{color:var(--ink)}
+.hud-dlv .rb.main .c{background:var(--kc);color:var(--kink,#16171d)}
+.hud-dlv .rb.warn .c{color:#ff8a8a}
+/* ---- Оформление под настоящие приложения (семейства) ---- */
+.hud-dlv .mbadge rect{fill:var(--kc)}.hud-dlv .mbadge text{font:800 9.5px system-ui;fill:var(--kink,#15161c);text-anchor:middle;font-variant-numeric:tabular-nums}
+.hud-dlv .sk-brand{display:flex;align-items:center;gap:8px;margin:0 0 10px;min-width:0}
+.hud-dlv .sk-brand .tile{width:24px;height:24px;border-radius:7px;font-size:9px}
+.hud-dlv .sk-brand .tile.brand.m3,.hud-dlv .sk-brand .tile.brand.m4{font-size:7px}
+.hud-dlv .sk-brand b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hud-dlv .sk-brand small{margin-left:auto;font-size:10.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hud-dlv .oscr .mbtn:active,.hud-dlv .oscr [data-act]:active{transform:scale(.96)}
+
+/* Такси, как Яндекс Go: «Через 5 мин приедет», номер крупно, ряд кнопок */
+.hud-dlv .go-head span{display:block;font-size:19px;line-height:1.2;font-weight:500;letter-spacing:-.3px;text-wrap:balance}
+.hud-dlv .go-head b{font-weight:800;color:var(--kc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud-dlv .go-head small{display:block;margin-top:3px;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .go-car{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px 12px;border-radius:18px;background:var(--card)}
+.hud-dlv .go-car>div{min-width:0}
+.hud-dlv .go-car small{display:block;margin-top:6px;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .go-car .carart{width:92px}
+.hud-dlv .go-plate{display:inline-flex;align-items:stretch;border:2px solid rgba(255,255,255,.85);border-radius:7px;overflow:hidden;font:800 15px/1 ui-monospace,Consolas,monospace;white-space:nowrap}
+.hud-dlv .go-plate b{padding:6px 7px;letter-spacing:1px;font-weight:800}
+.hud-dlv .go-plate i{font-style:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px 5px;border-left:2px solid rgba(255,255,255,.85);font-size:10px}
+.hud-dlv .go-plate em{font-style:normal;font-size:6.5px;letter-spacing:.5px;color:var(--mut)}
+.hud-dlv .go-wait{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11.5px;color:var(--mut)}
+.hud-dlv .go-wait .i{width:15px;height:15px;color:var(--kc);flex:none}.hud-dlv .go-wait b{color:var(--ink)}
+.hud-dlv .go-btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.hud-dlv .go-btns button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 2px 7px;border-radius:14px;background:var(--card);font-size:9.5px;color:var(--mut);transition:background .15s,transform .15s;min-width:0}
+.hud-dlv .go-btns span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--ink)}
+.hud-dlv .go-btns .i{width:16px;height:16px}
+@media (hover:hover) and (pointer:fine){.hud-dlv .go-btns button:hover{background:var(--card2)}}
+.hud-dlv .go-search{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;border-radius:16px;background:var(--card);font-size:12.5px}
+.hud-dlv .go-dots{display:flex;gap:4px}.hud-dlv .go-dots i{width:7px;height:7px;border-radius:50%;background:var(--kc);animation:dl-gohop .9s var(--ease) infinite;animation-play-state:paused}
+.hud-dlv .go-dots i:nth-child(2){animation-delay:.15s}.hud-dlv .go-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dl-gohop{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+
+/* Такси, как Uber: строго, крупно, PIN по цифрам, строка сообщения */
+.hud-dlv .sk-uber .osheet{border-radius:14px 14px 0 0}
+.hud-dlv .ub-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hud-dlv .ub-head b{font-size:17px;font-weight:750;letter-spacing:-.3px;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud-dlv .ub-head span{flex:none;font-size:12px;line-height:17px;font-weight:700;padding:4px 9px;border-radius:6px;background:var(--kc);color:var(--kink,#111);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud-dlv .ub-dots{display:flex;align-items:center;gap:3px;height:17px}
+.hud-dlv .ub-dots i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:dl-ubdots 1.2s ease-in-out infinite;animation-play-state:paused}
+.hud-dlv .ub-dots i:nth-child(2){animation-delay:-.8s}.hud-dlv .ub-dots i:nth-child(3){animation-delay:-.4s}
+@keyframes dl-ubdots{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hud-dlv .ub-dots i{animation:none}}
+.hud-dlv .ub-car{display:flex;align-items:center;gap:10px;margin-top:12px}
+.hud-dlv .ub-av{position:relative;flex:none;width:96px;height:48px}
+.hud-dlv .ub-av .ava{position:absolute;left:0;top:4px;width:40px;height:40px;z-index:1;box-shadow:0 0 0 3px var(--surf);border-radius:50%}
+.hud-dlv .ub-av .carart{position:absolute;right:-6px;top:6px;width:72px}
+.hud-dlv .ub-pl{min-width:0;flex:1;text-align:right}
+.hud-dlv .ub-pl b{display:block;font:800 16px/1.1 ui-monospace,Consolas,monospace;letter-spacing:.5px;white-space:nowrap}
+.hud-dlv .ub-pl small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .ub-pin{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--card);font-size:11.5px;color:var(--mut)}
+.hud-dlv .ub-pin b{display:flex;gap:3px}
+.hud-dlv .ub-pin i{font-style:normal;width:22px;height:28px;display:grid;place-items:center;border-radius:5px;background:var(--card2);color:var(--ink);font:800 15px ui-monospace,Consolas,monospace}
+.hud-dlv .ub-msg{display:flex;gap:8px;margin-top:10px}
+.hud-dlv .ub-msg button:first-child{flex:1;min-width:0;text-align:left;padding:0 14px;height:36px;border-radius:999px;background:var(--card);font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,transform .15s}
+@media (hover:hover) and (pointer:fine){.hud-dlv .ub-msg button:first-child:hover{background:var(--card2)}}
+.hud-dlv .ub-search{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;font-weight:600}
+.hud-dlv .ub-search i{flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--kc),transparent) 0 0/50% 100% no-repeat,var(--card2);animation:dl-ubscan 1.2s linear infinite;animation-play-state:paused}
+@keyframes dl-ubscan{from{background-position:-100% 0,0 0}to{background-position:200% 0,0 0}}
+.hud-dlv .ub-trip{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.hud-dlv .ub-trip span small{display:block;font-size:10px;font-weight:500;color:var(--mut)}
+.hud-dlv .ub-trip span:last-child{text-align:right}
+.hud-dlv .ub-trip i{flex:1;height:2px;background:var(--line);position:relative}
+.hud-dlv .ub-trip i::before,.hud-dlv .ub-trip i::after{content:"";position:absolute;top:-3px;width:8px;height:8px;background:var(--ink)}
+.hud-dlv .ub-trip i::before{left:0;border-radius:50%}.hud-dlv .ub-trip i::after{right:0}
+
+/* Конфетти (Самокат) */
+.hud-dlv .gr-cf{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hud-dlv .gr-cf .cf{transform-box:fill-box;transform-origin:center;animation:dl-grcf 2.4s ease-in-out infinite alternate;animation-play-state:paused}
+.hud-dlv .gr-cf .cf:nth-child(2n){animation-duration:3.1s}.hud-dlv .gr-cf .cf:nth-child(3n){animation-direction:alternate-reverse}
+@keyframes dl-grcf{to{transform:translateY(6px) rotate(40deg)}}
+/* Uber Eats: время прибытия огромными цифрами, 4 отрезка, карточка с заметкой «у двери» */
+.hud-dlv .ue-top small{display:block;font-size:12px;color:var(--mut)}
+.hud-dlv .ue-top b{display:block;font-size:42px;font-weight:800;letter-spacing:-1.5px;line-height:1.05;font-variant-numeric:tabular-nums}
+.hud-dlv .ue-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:12px}
+.hud-dlv .ue-seg i{height:5px;border-radius:1px;background:var(--card2);position:relative;overflow:hidden}
+.hud-dlv .ue-seg .on{background:var(--kc)}
+.hud-dlv .ue-seg .now::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:var(--kc);animation:dl-uescan 1.2s var(--ease) infinite alternate;animation-play-state:paused}
+@keyframes dl-uescan{to{transform:translateX(150%)}}
+.hud-dlv .ue-sub{margin-top:8px;font-size:12px;color:var(--mut);line-height:1.4}
+.hud-dlv .ue-card{margin-top:12px;border-radius:10px;background:var(--card);padding:0 12px}
+.hud-dlv .ue-who,.hud-dlv .ue-note{display:flex;align-items:center;gap:10px;padding:10px 0}
+.hud-dlv .ue-who+.ue-note{border-top:1px solid var(--line)}
+.hud-dlv .ue-who>span:nth-child(2),.hud-dlv .ue-note>span{min-width:0;flex:1}
+.hud-dlv .ue-who b,.hud-dlv .ue-note b{display:block;font-size:12.5px;font-weight:650}
+.hud-dlv .ue-who small,.hud-dlv .ue-note small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .ue-who .ava{width:34px;height:34px;border-radius:9px}
+.hud-dlv .ue-note>.i{width:18px;height:18px;flex:none;color:var(--kc)}
+
+/* DoorDash: «вилка» минут, ряд кружков-этапов, красная карточка курьера */
+.hud-dlv .dd-head b{display:block;font-size:20px;font-weight:800;letter-spacing:-.4px;line-height:1.2}
+.hud-dlv .dd-head span{display:block;margin-top:2px;font-size:13px;font-weight:700;color:var(--kc);font-variant-numeric:tabular-nums}
+.hud-dlv .dd-steps{display:flex;align-items:flex-start;margin-top:14px}
+.hud-dlv .dd-steps span{display:flex;flex-direction:column;align-items:center;gap:5px;width:38px;flex:none;font-size:10px;color:var(--mut);white-space:nowrap}
+.hud-dlv .dd-steps span i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--mut)}
+.hud-dlv .dd-steps .i{width:15px;height:15px}
+.hud-dlv .dd-steps .done i{background:color-mix(in srgb,var(--kc) 30%,var(--surf));color:var(--ink)}
+.hud-dlv .dd-steps .now{color:var(--ink);font-weight:650}
+.hud-dlv .dd-steps .now i{background:var(--kc);color:var(--kink,#111);animation:dl-ddpulse 1.4s ease-out infinite;animation-play-state:paused}
+@keyframes dl-ddpulse{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--kc) 60%,transparent)}to{box-shadow:0 0 0 9px transparent}}
+.hud-dlv .dd-steps em{flex:1;min-width:4px;height:2px;margin-top:14px;background:var(--card2)}
+.hud-dlv .dd-steps em.on{background:var(--kc)}
+.hud-dlv .dd-dasher{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--kc) 14%,var(--surf));border-left:3px solid var(--kc)}
+.hud-dlv .dd-dasher .tt{min-width:0;flex:1}
+.hud-dlv .dd-dasher b{display:block;font-size:13px}
+.hud-dlv .dd-dasher small{display:block;font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Glovo: минуты крупно и переписка с курьером пузырями */
+.hud-dlv .gl-head{display:flex;align-items:center;gap:10px}
+.hud-dlv .gl-head>b{font-size:48px;font-weight:900;line-height:.9;letter-spacing:-2px;color:var(--kc);font-variant-numeric:tabular-nums;flex:none}
+.hud-dlv .gl-head span{min-width:0}
+.hud-dlv .gl-head span b{display:block;font-size:14px;font-weight:700;line-height:1.2}
+.hud-dlv .gl-head small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .gl-chat{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.hud-dlv .gl-chat p{margin:0}
+.hud-dlv .gl-chat .sys{align-self:center;max-width:100%;font-size:10.5px;color:var(--mut);padding:3px 10px;border-radius:999px;background:var(--card);text-align:center}
+.hud-dlv .gl-chat .me{display:flex;align-items:flex-end;gap:6px;max-width:94%}
+.hud-dlv .gl-chat .ava{width:24px;height:24px;font-size:11px}
+.hud-dlv .gl-chat .bub{padding:7px 10px;border-radius:14px 14px 14px 4px;background:var(--card2);font-size:12px;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.hud-dlv .gl-chat time{display:block;margin-top:2px;font-size:9.5px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+.hud-dlv .gl-chat .typing .bub{display:flex;gap:3px;padding:10px 11px}
+.hud-dlv .gl-chat .typing i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:dl-gltyp 1s ease-in-out infinite;animation-play-state:paused}
+.hud-dlv .gl-chat .typing i:nth-child(2){animation-delay:.15s}.hud-dlv .gl-chat .typing i:nth-child(3){animation-delay:.3s}
+@keyframes dl-gltyp{0%,60%,100%{opacity:.35}30%{opacity:1;transform:translateY(-2px)}}
+.hud-dlv .gl-reply{display:block;width:100%;height:38px;margin-top:10px;padding:0 14px;border-radius:999px;border:1.5px solid var(--kc);font-size:12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,transform .15s}
+@media (hover:hover) and (pointer:fine){.hud-dlv .gl-reply:hover{background:var(--card)}}
+
+/* Wolt: большое кольцо по центру */
+.hud-dlv .wo-ring{position:relative;width:150px;height:150px;margin:2px auto 0}
+.hud-dlv .wo-ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.hud-dlv .wo-ring circle{fill:none;stroke-width:9}
+.hud-dlv .wo-ring .tr{stroke:var(--card2)}.hud-dlv .wo-ring .on{stroke:var(--kc);stroke-linecap:round}
+.hud-dlv .wo-ring .orb{transform-origin:60px 60px;animation:dl-spin 4s linear infinite;animation-play-state:paused}
+.hud-dlv .wo-ring .orb circle{fill:var(--ink);stroke:none}
+.hud-dlv .wo-ring>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hud-dlv .wo-ring>span b{font-size:42px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.hud-dlv .wo-ring>span small{margin-top:3px;font-size:10.5px;color:var(--mut)}
+.hud-dlv .wo-txt{margin-top:8px;text-align:center}
+.hud-dlv .wo-txt b{display:block;font-size:15px;font-weight:750}
+.hud-dlv .wo-txt small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .wo-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.hud-dlv .wo-btns button{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:10px;background:color-mix(in srgb,var(--kc) 16%,var(--surf));font-size:12px;font-weight:600;transition:background .15s,transform .15s}
+.hud-dlv .wo-btns .i{width:15px;height:15px}
+@media (hover:hover) and (pointer:fine){.hud-dlv .wo-btns button:hover{background:color-mix(in srgb,var(--kc) 26%,var(--surf))}}
+
+/* Deliveroo: «примерно N минут» и лента живых обновлений */
+.hud-dlv .dr-head{padding-top:10px;border-top:3px solid var(--kc)}
+.hud-dlv .dr-head small{display:block;font-size:11.5px;color:var(--mut)}
+.hud-dlv .dr-head b{display:block;font-size:26px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.hud-dlv .dr-feed{list-style:none;margin:10px 0 0;padding:0}
+.hud-dlv .dr-feed li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.hud-dlv .dr-feed time{font-size:11px;font-variant-numeric:tabular-nums}
+.hud-dlv .dr-feed .new{color:var(--ink);font-weight:650}
+.hud-dlv .dr-feed .new time{color:var(--kc)}
+.hud-dlv .dr-feed .new span::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--kc);vertical-align:1px;animation:dl-blink 1.2s steps(1) infinite;animation-play-state:paused}
+.hud-dlv .dr-feed small{display:block;font-size:10.5px;font-weight:400;color:var(--mut)}
+.hud-dlv .dr-rider{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--mut)}
+.hud-dlv .dr-rider>span{flex:1;min-width:0}.hud-dlv .dr-rider b{color:var(--ink)}
+
+/* Delivery Club: чек с зубчатым краем и печатью */
+.hud-dlv .dc-rcpt{position:relative;margin-bottom:8px;padding:14px 14px 16px;border-radius:4px 4px 0 0;background:#1b1d26;font-family:ui-monospace,Consolas,monospace}
+.hud-dlv .dc-rcpt::after{content:"";position:absolute;left:0;right:0;top:100%;height:6px;background:conic-gradient(from -45deg at 50% 100%,#1b1d26 90deg,transparent 0) 0 0/10px 6px repeat-x}
+.hud-dlv .dc-stamp{position:absolute;top:12px;right:10px;padding:4px 6px;border:2px solid var(--kc);border-radius:5px;color:var(--kc);font:800 10px/1 ui-monospace,Consolas,monospace;letter-spacing:1px;transform:rotate(-12deg);animation:dl-dcstamp 1.4s var(--ease) infinite;animation-play-state:paused}
+@keyframes dl-dcstamp{0%,70%,100%{transform:rotate(-12deg) scale(1)}80%{transform:rotate(-12deg) scale(1.18)}}
+.hud-dlv .dc-name{display:block;padding-right:76px;font-size:13px;overflow-wrap:anywhere}
+.hud-dlv .dc-no{display:block;margin-top:2px;font-size:10px;color:var(--mut)}
+.hud-dlv .dc-rows{display:flex;flex-direction:column;gap:4px;margin-top:10px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.2);font-size:11.5px;overflow-wrap:anywhere}
+.hud-dlv .dc-rows i{font-style:normal;margin-right:6px;color:var(--mut)}
+.hud-dlv .dc-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.2);font-size:12px}
+.hud-dlv .dc-total b{font-size:14px;font-variant-numeric:tabular-nums}
+.hud-dlv .dc-eta{display:block;margin-top:8px;font-size:10.5px;color:var(--mut)}
+.hud-dlv .dc-act,.hud-dlv .ku-call,.hud-dlv .vv-call{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--mut)}
+.hud-dlv .dc-act>span,.hud-dlv .ku-call>span,.hud-dlv .vv-call>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud-dlv .dc-act b,.hud-dlv .ku-call b,.hud-dlv .vv-call b{color:var(--ink);font-weight:650}
+
+/* Самокат: розовая карточка, огромные минуты, самокат на дорожке */
+.hud-dlv .sm-card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;padding:14px;border-radius:22px;background:color-mix(in srgb,var(--kc) 22%,var(--surf));overflow:hidden}
+.hud-dlv .sm-big{position:relative;display:flex;align-items:baseline;gap:2px}
+.hud-dlv .sm-big b{font-size:52px;font-weight:900;line-height:.9;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.hud-dlv .sm-big small{font-size:13px;font-weight:700}
+.hud-dlv .sm-txt{position:relative;min-width:0}
+.hud-dlv .sm-txt b{display:block;font-size:14px;font-weight:750;line-height:1.2}
+.hud-dlv .sm-txt small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .sm-road{position:relative;grid-column:1/-1;display:flex;align-items:center;gap:6px;height:26px;margin-top:12px}
+.hud-dlv .sm-road em{flex:1;border-top:2px dashed rgba(255,255,255,.3)}
+.hud-dlv .sm-road>i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(0,0,0,.28)}
+.hud-dlv .sm-road>i .i{width:13px;height:13px}
+.hud-dlv .sm-road .b{background:var(--kc);color:var(--kink,#111)}
+.hud-dlv .sm-sc{position:absolute;top:0;width:26px;height:18px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:dl-smbob .45s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes dl-smbob{to{transform:translateY(-2px)}}
+.hud-dlv .sm-cour{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--mut)}
+.hud-dlv .sm-cour>span{flex:1;min-width:0}
+
+/* Купер: окно доставки на шкале и замена товара */
+.hud-dlv .ku-slot{padding:12px;border-radius:14px;background:var(--card)}
+.hud-dlv .ku-slot small{display:block;font-size:10.5px;color:var(--mut)}
+.hud-dlv .ku-slot>b{display:block;margin:2px 0 16px;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.hud-dlv .ku-bar{position:relative;display:block;height:8px;border-radius:4px;background:var(--card2)}
+.hud-dlv .ku-bar .win{position:absolute;top:0;bottom:0;border-radius:4px;background:color-mix(in srgb,var(--kc) 55%,transparent)}
+.hud-dlv .ku-bar .now{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink)}
+.hud-dlv .ku-bar .now i{position:absolute;bottom:100%;left:50%;margin-bottom:1px;font-style:normal;font-size:9px;color:var(--mut);white-space:nowrap;transform:translateX(-50%)}
+.hud-dlv .ku-bar .eta{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--kc);box-shadow:0 0 0 3px var(--surf);animation:dl-ddpulse 1.4s ease-out infinite;animation-play-state:paused}
+.hud-dlv .ku-ax{display:flex;justify-content:space-between;margin-top:5px;font-size:9.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.hud-dlv .ku-stage{margin-top:12px}
+.hud-dlv .ku-stage b{display:block;font-size:14px;font-weight:700}
+.hud-dlv .ku-stage small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .ku-repl{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:10px 12px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--kc) 60%,transparent)}
+.hud-dlv .ku-repl b{display:block;font-size:12.5px;overflow-wrap:anywhere}
+.hud-dlv .ku-repl small{display:block;font-size:11px;color:var(--mut);line-height:1.35}
+.hud-dlv .ku-btns{display:flex;gap:6px}
+.hud-dlv .ku-btns .chip.on{background:var(--kc);border-color:var(--kc);color:var(--kink,#111);font-weight:650}
+.hud-dlv .ku-done{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.hud-dlv .ku-done .i{width:15px;height:15px;flex:none;color:var(--kc)}
+
+/* ВкусВилл: бумажный пакет наполняется, список с галочками */
+.hud-dlv .vv-wrap{display:flex;align-items:center;gap:12px}
+.hud-dlv .vv-bag{width:64px;height:74px;flex:none;transform-origin:50% 20%;animation:dl-vvsway 1.6s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes dl-vvsway{to{transform:rotate(5deg)}}
+.hud-dlv .vv-bag .bg{fill:#3a2e22}.hud-dlv .vv-bag .fl{fill:color-mix(in srgb,var(--kc) 70%,#3a2e22)}
+.hud-dlv .vv-bag .ln{fill:none;stroke:#a88a63;stroke-width:1.5}.hud-dlv .vv-bag .h{fill:none;stroke:#a88a63;stroke-width:3;stroke-linecap:round}
+.hud-dlv .vv-bag text{font:800 13px system-ui;fill:#fff;text-anchor:middle}
+.hud-dlv .vv-txt{min-width:0}
+.hud-dlv .vv-txt b{display:block;font-size:15px;font-weight:750}
+.hud-dlv .vv-txt small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .vv-list{display:flex;flex-direction:column;margin-top:10px}
+.hud-dlv .vv-list span{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.hud-dlv .vv-list i{width:18px;height:18px;flex:none;display:grid;place-items:center;border-radius:6px;border:1.5px solid rgba(255,255,255,.25)}
+.hud-dlv .vv-list .i{width:12px;height:12px}
+.hud-dlv .vv-list .ok{color:var(--ink)}
+.hud-dlv .vv-list .ok i{background:var(--kc);border-color:var(--kc);color:var(--kink,#111)}
+
+/* Яндекс Лавка: полукруглый спидометр и плитки товаров */
+.hud-dlv .lv-g{width:170px;margin:0 auto;text-align:center}
+.hud-dlv .lv-g svg{display:block;width:100%;height:auto}
+.hud-dlv .lv-g .tr,.hud-dlv .lv-g .on{fill:none;stroke-width:10;stroke-linecap:round}
+.hud-dlv .lv-g .tr{stroke:var(--card2)}.hud-dlv .lv-g .on{stroke:var(--kc)}
+.hud-dlv .lv-g .tk{stroke:rgba(255,255,255,.3);stroke-width:1.5}
+.hud-dlv .lv-g .nd{transform-box:view-box;transform-origin:80px 84px}
+.hud-dlv .lv-g .jig{transform-box:view-box;transform-origin:80px 84px;animation:dl-lvjig .5s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes dl-lvjig{to{transform:rotate(4deg)}}
+.hud-dlv .lv-g .jig path{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.hud-dlv .lv-g .jig circle{fill:var(--ink)}
+.hud-dlv .lv-v{display:block;margin-top:4px}
+.hud-dlv .lv-v b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.hud-dlv .lv-v small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .lv-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.hud-dlv .lv-tiles span{aspect-ratio:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--kc) 14%,var(--surf))}
+.hud-dlv .lv-tiles i{font-style:normal;font-size:18px;line-height:1}
+.hud-dlv .lv-tiles small{max-width:100%;font-size:9px;line-height:1.15;color:var(--mut);text-align:center;hyphens:auto;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hud-dlv .lv-cour{display:flex;align-items:center;gap:8px;margin-top:10px}
+.hud-dlv .lv-cour>span{flex:1;min-width:0}
+.hud-dlv .lv-cour b{display:block;font-size:12.5px}.hud-dlv .lv-cour small{display:block;font-size:11px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.hud-dlv .ue-seg .now::after,.hud-dlv .dd-steps .now i,.hud-dlv .gl-chat .typing i,.hud-dlv .wo-ring .orb,.hud-dlv .dr-feed .new span::before,.hud-dlv .dc-stamp,.hud-dlv .sm-sc,.hud-dlv .ku-bar .eta,.hud-dlv .vv-bag,.hud-dlv .lv-g .jig{animation:none}}
+
+/* Еда из ресторана, как Яндекс Еда: ресторан сверху, полоса готовности, состав */
+.hud-dlv .ea-rest{display:flex;align-items:center;gap:10px}
+.hud-dlv .ea-plate{width:52px;height:52px;flex:none}
+.hud-dlv .ea-plate .pl1{fill:var(--card2)}.hud-dlv .ea-plate .pl2{fill:rgba(255,255,255,.06)}
+.hud-dlv .ea-plate .ea-food{fill:var(--kc)}
+.hud-dlv .ea-plate .steam{fill:none;stroke:rgba(255,255,255,.4);stroke-width:2;stroke-linecap:round;stroke-dasharray:4 4;animation:dl-steam 1.4s linear infinite;animation-play-state:paused}
+@keyframes dl-steam{to{stroke-dashoffset:-16}}
+.hud-dlv .ea-rest .tt{min-width:0}
+.hud-dlv .ea-rest b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .ea-rest small{font-size:11px;color:var(--mut)}
+.hud-dlv .ea-stage{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:12px}
+.hud-dlv .ea-stage b{font-size:17px;font-weight:750;letter-spacing:-.3px;line-height:1.2;min-width:0}
+.hud-dlv .ea-stage span{flex:none;font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud-dlv .ea-bar{height:6px;border-radius:3px;background:var(--card2);margin-top:8px;overflow:hidden}
+.hud-dlv .ea-bar i{display:block;height:100%;border-radius:3px;background:var(--kc);transition:width .4s var(--ease)}
+.hud-dlv .ea-list{margin-top:12px;padding:10px 12px;border-radius:16px;background:var(--card)}
+.hud-dlv .ea-list b{display:block;font-size:12.5px;margin-bottom:4px}
+.hud-dlv .ea-list span{display:flex;align-items:center;gap:8px;font-size:12px;padding:5px 0;border-top:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.hud-dlv .ea-list span:first-of-type{border-top:0}
+.hud-dlv .ea-list i{font-style:normal;flex:none}
+.hud-dlv .ea-list .sum{font-weight:650}.hud-dlv .ea-list em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Маркетплейс, как Ozon / WB: пункт выдачи и статус, товар, QR-код */
+.hud-dlv .mk-band{padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--kc) 16%,var(--surf))}
+.hud-dlv .mk-band small{display:block;font-size:10.5px;color:var(--mut)}
+.hud-dlv .mk-band b{display:block;font-size:14px;font-weight:700;margin:2px 0 7px;overflow-wrap:anywhere}
+.hud-dlv .mk-st{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--card2);white-space:nowrap}
+.hud-dlv .mk-st.ok{background:#2f9e5a;color:#fff}.hud-dlv .mk-st.done{color:var(--mut)}
+.hud-dlv .mk-item{display:flex;align-items:center;gap:10px;margin-top:10px}
+.hud-dlv .mk-img{width:48px;height:56px;border-radius:12px;background:var(--card2);display:grid;place-items:center;flex:none;color:var(--kc)}
+.hud-dlv .mk-img .i{width:24px;height:24px}
+.hud-dlv .mk-item .tt{min-width:0}.hud-dlv .mk-item b{display:block;font-size:13px;font-weight:650;overflow-wrap:anywhere}.hud-dlv .mk-item small{font-size:11px;color:var(--mut)}
+.hud-dlv .mk-qr{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:16px;background:var(--card2)}
+.hud-dlv .qr{width:84px;height:84px;flex:none;fill:var(--ink);color:var(--ink);stroke-width:1}
+.hud-dlv .mk-qr span{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.hud-dlv .mk-qr small{font-size:10.5px;color:var(--mut);line-height:1.3}
+.hud-dlv .mk-qr b{font:800 24px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;font-variant-numeric:tabular-nums}
+.hud-dlv .mk-when{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--card);font-size:12px}
+.hud-dlv .mk-when .i{width:16px;height:16px;color:var(--kc);flex:none}
+
+/* Служба доставки, как СДЭК / Почта: трек-номер, путь по точкам, штрихкод и код */
+.hud-dlv .ps-track{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;padding:10px 12px;border-radius:16px;background:var(--card)}
+.hud-dlv .ps-track small{width:100%;font-size:10.5px;color:var(--mut)}
+.hud-dlv .ps-track b{font:800 15px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.5px;white-space:nowrap}
+.hud-dlv .ps-track .chip{margin-left:auto;font-size:10.5px;padding:3px 8px}
+.hud-dlv .ps-route{display:flex;flex-direction:column;margin:12px 0 0 4px}
+.hud-dlv .ps-route span{position:relative;display:block;padding:0 0 12px 20px;min-width:0}
+.hud-dlv .ps-route span:last-child{padding-bottom:0}
+.hud-dlv .ps-route i{position:absolute;left:0;top:3px;width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:var(--surf)}
+.hud-dlv .ps-route span:not(:last-child)::before{content:"";position:absolute;left:5px;top:15px;bottom:2px;border-left:2px dotted rgba(255,255,255,.18)}
+.hud-dlv .ps-route .on i{border-color:var(--kc);background:var(--kc)}
+.hud-dlv .ps-route .on:not(:last-child)::before{border-left-style:solid;border-color:var(--kc)}
+.hud-dlv .ps-route b{display:block;font-size:12.5px;font-weight:650;overflow-wrap:anywhere}
+.hud-dlv .ps-route small{font-size:10.5px;color:var(--mut)}
+.hud-dlv .ps-code{margin-top:12px;padding:12px;border-radius:16px;background:var(--card2)}
+.hud-dlv .ps-code>small{display:block;font-size:10.5px;color:var(--mut);margin-bottom:6px}
+.hud-dlv .ps-code .bars{display:block;width:100%;height:40px;color:var(--ink)}
+.hud-dlv .ps-code span{display:flex;align-items:center;gap:8px;margin-top:8px}
+.hud-dlv .ps-code span small{font-size:10.5px;color:var(--mut)}
+.hud-dlv .ps-code span b{margin-left:auto;font:800 22px/1 ui-monospace,Consolas,monospace;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.hud-dlv .ps-code .chip{font-size:10.5px;padding:3px 8px}
+@media (prefers-reduced-motion:reduce){.hud-dlv .go-dots i,.hud-dlv .ub-search i,.hud-dlv .gr-cf .cf,.hud-dlv .ea-plate .steam{animation:none}}
+
+/* ===== Такси, маркетплейсы и службы: у каждого своё ===== */
+.hud-dlv .sk-keep{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;color:var(--mut);line-height:1.35}
+.hud-dlv .sk-keep .i{width:14px;height:14px;flex:none}
+.hud-dlv .oscr .tt{min-width:0}
+
+/* Максим: шашечки, цвет машины, цена и способ оплаты */
+.hud-dlv .mx-check{height:12px;margin:-2px -14px 12px;background:repeating-conic-gradient(var(--kc) 0 25%,#15161c 0 50%) 0 0/12px 12px;animation:dl-mxroll 1s linear infinite;animation-play-state:paused}
+@keyframes dl-mxroll{to{background-position:24px 0}}
+.hud-dlv .mx-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.hud-dlv .mx-head b{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.hud-dlv .mx-head span{font-size:11.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hud-dlv .mx-car{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.hud-dlv .mx-sw{width:26px;height:26px;flex:none;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.hud-dlv .mx-car .tt{flex:1}
+.hud-dlv .mx-car b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .mx-car small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .mx-pl{flex:none;padding:4px 6px;border-radius:4px;background:var(--card2);font:800 12px ui-monospace,Consolas,monospace;white-space:nowrap}
+.hud-dlv .mx-pl small{display:inline;margin-left:3px;font-size:9px;color:var(--mut)}
+.hud-dlv .mx-price{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.hud-dlv .mx-price small{display:block;font-size:10.5px;color:var(--mut)}
+.hud-dlv .mx-price b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.hud-dlv .mx-pay{display:flex;padding:3px;border-radius:999px;background:var(--card)}
+.hud-dlv .mx-pay button{padding:6px 10px;border-radius:999px;font-size:11.5px;color:var(--mut);transition:background .15s,color .15s,transform .15s}
+.hud-dlv .mx-pay .on{background:var(--kc);color:var(--kink,#111);font-weight:650}
+.hud-dlv .mx-paid{font-size:11.5px;color:var(--mut)}
+
+/* Ситимобил: перекидные цифры и три показателя водителя */
+.hud-dlv .cm-flip{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 2px}
+.hud-dlv .cm-lbl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
+.hud-dlv .cm-dg{display:flex;align-items:flex-end;gap:5px}
+.hud-dlv .cm-dg i{position:relative;display:grid;place-items:center;width:44px;height:58px;border-radius:9px;background:linear-gradient(#262833 50%,#1e2029 50%);font-style:normal;box-shadow:0 2px 0 rgba(0,0,0,.45);overflow:hidden}
+.hud-dlv .cm-dg i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.65)}
+.hud-dlv .cm-dg i::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:#2c2e3a;transform-origin:bottom;opacity:0;animation:dl-cmflip 1.6s var(--ease) infinite;animation-play-state:paused}
+.hud-dlv .cm-dg i:nth-child(2)::before{animation-delay:.2s}
+@keyframes dl-cmflip{0%{opacity:0;transform:none}8%{opacity:.95}45%{opacity:.95;transform:rotateX(-90deg)}46%,100%{opacity:0;transform:none}}
+.hud-dlv .cm-dg b{font:800 38px/1 ui-monospace,Consolas,monospace;color:var(--kc)}
+.hud-dlv .cm-dg em{margin-left:2px;font-style:normal;font-size:12px;color:var(--mut)}
+.hud-dlv .cm-drv{display:flex;align-items:center;gap:10px;margin-top:12px}
+.hud-dlv .cm-drv .tt{flex:1}
+.hud-dlv .cm-drv b{display:block;font-size:13px}
+.hud-dlv .cm-drv small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .cm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;border-radius:12px;background:var(--card)}
+.hud-dlv .cm-stats span{padding:8px 4px;text-align:center}
+.hud-dlv .cm-stats span+span{border-left:1px solid var(--line)}
+.hud-dlv .cm-stats b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+.hud-dlv .cm-stats small{display:block;font-size:9.5px;color:var(--mut)}
+
+/* Bolt: цена под замком и переключатель «делиться поездкой» */
+.hud-dlv .bt-head{font-size:18px;font-weight:800;letter-spacing:-.3px;line-height:1.2}
+.hud-dlv .bt-lock{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--kc) 14%,var(--surf));border:1px solid color-mix(in srgb,var(--kc) 35%,transparent)}
+.hud-dlv .bt-ic{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--kc);color:var(--kink,#111)}
+.hud-dlv .bt-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.hud-dlv .bt-ic .sh{animation:dl-btlock 1.2s var(--ease) infinite;animation-play-state:paused}
+@keyframes dl-btlock{0%,60%,100%{transform:none}30%{transform:translateY(-2px)}}
+.hud-dlv .bt-lock .tt{flex:1}
+.hud-dlv .bt-lock small{display:block;font-size:10.5px;color:var(--mut)}
+.hud-dlv .bt-lock b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.hud-dlv .bt-lock em{font-style:normal;font-size:11px;color:var(--mut)}
+.hud-dlv .bt-car{margin-top:10px}
+.hud-dlv .bt-car b{display:block;font:800 15px ui-monospace,Consolas,monospace}
+.hud-dlv .bt-car small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .bt-share{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--card);text-align:left;transition:background .15s,transform .15s}
+.hud-dlv .bt-share .tt{flex:1}
+.hud-dlv .bt-share b{display:block;font-size:12.5px}
+.hud-dlv .bt-share small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .bt-share i{position:relative;width:38px;height:22px;flex:none;border-radius:999px;background:var(--card2);transition:background .2s}
+.hud-dlv .bt-share i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.hud-dlv .bt-share.on i{background:var(--kc)}.hud-dlv .bt-share.on i::after{transform:translateX(16px)}
+
+/* Lyft: цветной огонёк на панели и место посадки */
+.hud-dlv .lf-head small{display:block;font-size:12px;color:var(--mut)}
+.hud-dlv .lf-head b{display:block;font-size:30px;font-weight:800;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.hud-dlv .lf-beacon{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:18px;background:var(--card);overflow:hidden}
+.hud-dlv .lf-glow{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center}
+.hud-dlv .lf-glow i{width:22px;height:22px;border-radius:50%;background:var(--bc);box-shadow:0 0 14px 2px var(--bc)}
+.hud-dlv .lf-glow::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--bc);animation:dl-ring 1.4s var(--ease) infinite;animation-play-state:paused}
+.hud-dlv .lf-beacon b{display:block;font-size:13px}
+.hud-dlv .lf-beacon small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .lf-meet{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line)}
+.hud-dlv .lf-meet>.i{width:18px;height:18px;flex:none;color:var(--kc)}
+.hud-dlv .lf-meet .tt{flex:1}
+.hud-dlv .lf-meet small{display:block;font-size:10.5px;color:var(--mut)}
+.hud-dlv .lf-meet b{display:block;font-size:12.5px;overflow-wrap:anywhere}
+.hud-dlv .lf-meet em{font-style:normal;font-size:10.5px;color:var(--mut);white-space:nowrap}
+.hud-dlv .lf-drv{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px}
+.hud-dlv .lf-drv .tt{flex:1}
+.hud-dlv .lf-drv .ava{box-shadow:0 0 0 2px var(--kc)}
+
+/* Wildberries: огромный номер ячейки и примерка */
+.hud-dlv .wb-cell{padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--kc) 30%,var(--surf)),color-mix(in srgb,var(--kc) 8%,var(--surf)))}
+.hud-dlv .wb-cell small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .wb-cell>b{display:block;margin:2px 0;font-size:56px;font-weight:900;line-height:1;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.hud-dlv .wb-cell>span{display:block;font-size:12px}
+.hud-dlv .wb-cell .wb-code{display:flex;align-items:center;gap:6px;margin-top:8px;font:700 13px ui-monospace,Consolas,monospace}
+.hud-dlv .wb-item{display:flex;align-items:center;gap:10px;margin-top:10px}
+.hud-dlv .wb-ph{width:40px;height:52px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--card2);color:var(--kc)}
+.hud-dlv .wb-item b{display:block;font-size:13px;overflow-wrap:anywhere}.hud-dlv .wb-item small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .wb-try{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--card)}
+.hud-dlv .wb-try b{display:block;font-size:12.5px}.hud-dlv .wb-try small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .wb-try>span{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.hud-dlv .wb-try button{height:34px;border-radius:10px;background:var(--card2);font-size:12px;font-weight:600;transition:background .15s,transform .15s}
+.hud-dlv .wb-try .on{background:var(--kc);color:var(--kink,#111)}
+
+/* Яндекс Маркет: постамат, ваша дверца приоткрывается */
+.hud-dlv .ym-head b{display:block;font-size:17px;font-weight:750}
+.hud-dlv .ym-head small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .ym-lock{display:flex;gap:6px;margin-top:12px;padding:8px;border-radius:12px;background:#2a2c36}
+.hud-dlv .ym-doors{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;perspective:300px}
+.hud-dlv .ym-doors span{position:relative;height:26px;border-radius:3px;background:#3a3d4a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.hud-dlv .ym-doors span::after{content:"";position:absolute;right:4px;top:50%;width:2px;height:8px;margin-top:-4px;border-radius:1px;background:rgba(255,255,255,.25)}
+.hud-dlv .ym-doors .my{display:grid;place-items:center;background:var(--kc);transform-origin:left;animation:dl-ymdoor 1.4s var(--ease) infinite alternate;animation-play-state:paused}
+.hud-dlv .ym-doors .my b{font:800 9px ui-monospace,Consolas,monospace;color:var(--kink,#111)}
+@keyframes dl-ymdoor{to{transform:rotateY(-38deg)}}
+.hud-dlv .ym-scr{width:46px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:6px;background:#0b0c10;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.hud-dlv .ym-scr small{font-size:8.5px;color:var(--mut)}
+.hud-dlv .ym-scr i{font:700 11px ui-monospace,Consolas,monospace;font-style:normal;letter-spacing:1px;color:#7cf2a0}
+.hud-dlv .ym-pad{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;color:var(--mut)}
+
+/* AliExpress: дни в пути и дуга Китай → Россия */
+.hud-dlv .al-days{display:flex;align-items:center;gap:10px}
+.hud-dlv .al-days>b{font-size:48px;font-weight:900;line-height:.9;letter-spacing:-2px;color:var(--kc);font-variant-numeric:tabular-nums}
+.hud-dlv .al-days small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .al-days .tt b{display:block;font-size:14px;font-weight:700}
+.hud-dlv .al-arc{position:relative;margin-top:10px;padding-bottom:16px}
+.hud-dlv .al-arc svg{display:block;width:100%;height:auto;overflow:visible}
+.hud-dlv .al-arc .tr{fill:none;stroke:rgba(255,255,255,.2);stroke-width:2;stroke-dasharray:3 4}
+.hud-dlv .al-arc .on{fill:none;stroke:var(--kc);stroke-width:2.5;stroke-linecap:round}
+.hud-dlv .al-arc circle{fill:var(--ink)}
+.hud-dlv .al-arc .pl path{fill:var(--ink)}
+.hud-dlv .al-arc .pl{animation:dl-alpl .9s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes dl-alpl{to{transform:translateY(-2.5px)}}
+.hud-dlv .al-arc>span{position:absolute;bottom:0;font-size:10px;color:var(--mut)}
+.hud-dlv .al-l{left:0}.hud-dlv .al-r{right:0}.hud-dlv .al-c{left:50%;transform:translateX(-50%)}
+.hud-dlv .al-code{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.hud-dlv .al-code small{width:100%;font-size:11px;color:var(--mut)}
+.hud-dlv .al-code span{padding:4px 12px;border:1.5px dashed var(--kc);border-radius:8px;font:800 18px ui-monospace,Consolas,monospace;letter-spacing:6px}
+
+/* Amazon: день недели крупно и фото доставки полароидом */
+.hud-dlv .az-head b{display:block;font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.15;color:#5fcf86}
+.hud-dlv .az-head small{display:block;margin-top:2px;font-size:11px;color:var(--mut);overflow-wrap:anywhere}
+.hud-dlv .az-photo{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;text-align:left}
+.hud-dlv .az-pol{width:76px;flex:none;padding:5px 5px 14px;border-radius:2px;background:#30323b;box-shadow:0 4px 10px rgba(0,0,0,.45);transform:rotate(-4deg);transition:transform .3s var(--ease),width .3s var(--ease)}
+.hud-dlv .az-photo.open .az-pol{width:120px;transform:none}
+.hud-dlv .az-pol svg{display:block;width:100%}
+.hud-dlv .az-pol .wall{fill:#4a4237}.hud-dlv .az-pol .ledge{stroke:#2b251e;stroke-width:4}.hud-dlv .az-pol .box{fill:#b58a57}.hud-dlv .az-pol .tape{stroke:#8c6a42;stroke-width:3}.hud-dlv .az-pol .lbl{fill:#d8d2c6}
+.hud-dlv .az-cap b{display:block;font-size:12.5px}.hud-dlv .az-cap small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .az-code{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px 12px;border-radius:10px;border:1.5px dashed rgba(255,255,255,.25)}
+.hud-dlv .az-code small{display:block;font-size:10.5px;color:var(--mut)}
+.hud-dlv .az-code b{font:800 20px ui-monospace,Consolas,monospace;letter-spacing:3px}
+
+/* eBay: продавец с рейтингом и отзыв «+ / ○ / −» */
+.hud-dlv .eb-head b{display:block;font-size:18px;font-weight:800}
+.hud-dlv .eb-head small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .eb-seller{display:flex;align-items:center;gap:10px;margin-top:12px}
+.hud-dlv .eb-av{position:relative;width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;font-weight:800;color:#fff;isolation:isolate}
+.hud-dlv .eb-av::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:conic-gradient(#e53238 0 25%,#0064d2 0 50%,#f5af02 0 75%,#86b817 0);animation:dl-spin 3s linear infinite;animation-play-state:paused}
+.hud-dlv .eb-av::after{content:"";position:absolute;inset:3px;z-index:-1;border-radius:50%;background:var(--surf)}
+.hud-dlv .eb-seller b{display:block;font-size:13px}.hud-dlv .eb-seller small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .eb-item{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card);font-size:12.5px;font-weight:600;overflow-wrap:anywhere}
+.hud-dlv .eb-fb{margin-top:12px}
+.hud-dlv .eb-fb small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .eb-fb>span{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.hud-dlv .eb-fb button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:12px;background:var(--card);font-size:10px;color:var(--mut);transition:background .15s,transform .15s}
+.hud-dlv .eb-fb i{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;border:2px solid currentColor;font-style:normal}
+.hud-dlv .eb-fb i svg{width:12px;height:12px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.hud-dlv .eb-fb .pos i{color:#5fcf86}.hud-dlv .eb-fb .neu i{color:#c9ccd4}.hud-dlv .eb-fb .neg i{color:#ff7a7a}
+.hud-dlv .eb-fb .on{background:var(--card2);color:var(--ink)}
+.hud-dlv .eb-code{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--mut)}
+.hud-dlv .eb-code b{font:800 14px ui-monospace,Consolas,monospace;color:var(--ink)}
+
+/* Lamoda: бирка на верёвочке */
+.hud-dlv .lm-tag{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:dl-lmswing 2.4s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-lmswing{0%,100%{transform:none}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.hud-dlv .lm-str{width:2px;height:20px;background:linear-gradient(transparent,rgba(255,255,255,.5))}
+.hud-dlv .lm-card{position:relative;width:150px;padding:22px 14px 14px;background:#22242b;clip-path:polygon(20% 0,80% 0,100% 14%,100% 100%,0 100%,0 14%);text-align:center}
+.hud-dlv .lm-card .hole{position:absolute;top:8px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--surf);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.hud-dlv .lm-card small{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+.hud-dlv .lm-card b{display:block;margin:4px 0 6px;font-size:14px;overflow-wrap:anywhere}
+.hud-dlv .lm-sz{display:inline-block;padding:2px 8px;border:1.5px solid var(--ink);font:800 11px ui-monospace,Consolas,monospace}
+.hud-dlv .lm-card em{display:block;margin-top:6px;font-style:normal;font-size:15px;font-weight:800}
+.hud-dlv .lm-code{display:block;margin-top:8px;padding-top:6px;border-top:1px dashed rgba(255,255,255,.2);font:700 11px ui-monospace,Consolas,monospace;letter-spacing:1px}
+.hud-dlv .lm-st{margin-top:12px;text-align:center}
+.hud-dlv .lm-st b{display:block;font-size:14px}.hud-dlv .lm-st small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .lm-st .chip{margin-top:6px}
+
+/* Авито: безопасная сделка, монета денег на линии */
+.hud-dlv .av-head b{display:block;font-size:17px;font-weight:800}
+.hud-dlv .av-head small{display:block;font-size:11px;color:var(--mut);overflow-wrap:anywhere}
+.hud-dlv .av-flow{position:relative;display:flex;align-items:flex-start;margin-top:12px;padding-top:28px}
+.hud-dlv .av-flow .n{width:46px;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--mut)}
+.hud-dlv .av-flow .n i{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:var(--card2);color:var(--ink)}
+.hud-dlv .av-flow .n .i{width:18px;height:18px}
+.hud-dlv .av-flow .mid i{background:color-mix(in srgb,var(--kc) 28%,var(--surf))}
+.hud-dlv .av-flow em{flex:1;height:2px;margin-top:17px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 4px,transparent 4px 8px)}
+.hud-dlv .av-flow .coin{position:absolute;top:0;left:calc(23px + (100% - 46px) * var(--x) / 2);width:22px;height:22px;margin-left:-11px;display:grid;place-items:center;border-radius:50%;background:#f2c94c;color:#3a2a00;font-size:12px;font-weight:900;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2);animation:dl-avcoin .9s ease-in-out infinite alternate;animation-play-state:paused}
+.hud-dlv .av-flow .coin.ice{background:#9fd8ff;color:#0b2a40}
+@keyframes dl-avcoin{to{transform:translateY(-3px)}}
+.hud-dlv .av-note{margin:8px 0 0;font-size:11.5px;line-height:1.4;color:var(--mut)}
+.hud-dlv .av-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.hud-dlv .av-btns button{height:36px;border-radius:10px;background:var(--card2);font-size:12px;font-weight:600;transition:background .15s,transform .15s}
+.hud-dlv .av-btns .ok{background:var(--kc);color:var(--kink,#111)}
+.hud-dlv .av-code{display:flex;align-items:center;gap:8px;margin-top:10px;padding:6px 6px 6px 12px;border-radius:999px;background:var(--card)}
+.hud-dlv .av-code small{font-size:11px;color:var(--mut)}
+.hud-dlv .av-code b{margin-left:auto;font:800 15px ui-monospace,Consolas,monospace;letter-spacing:2px}
+
+/* Почта России: бланк извещения и круглый штемпель */
+.hud-dlv .pr-form{position:relative;padding:12px;border-radius:6px;border:1px solid rgba(255,255,255,.1);background:#1d2029 repeating-linear-gradient(0deg,transparent 0 21px,rgba(255,255,255,.03) 21px 22px)}
+.hud-dlv .pr-mark{position:absolute;top:4px;right:4px;width:58px;height:58px;transform:rotate(-14deg);animation:dl-prmark 1.1s var(--ease) infinite alternate;animation-play-state:paused}
+@keyframes dl-prmark{to{transform:rotate(-6deg) scale(1.06)}}
+.hud-dlv .pr-mark svg{display:block;width:100%;height:100%}
+.hud-dlv .pr-mark circle{fill:none;stroke:var(--kc);stroke-width:2}.hud-dlv .pr-mark circle+circle{stroke-width:1.2;stroke-dasharray:2 2}
+.hud-dlv .pr-mark text{font:700 9px ui-monospace,Consolas,monospace;fill:var(--kc);text-anchor:middle}.hud-dlv .pr-mark text.s{font-size:7px}
+.hud-dlv .pr-t{display:block;padding-right:62px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:2px}
+.hud-dlv .pr-sub{display:block;margin-top:2px;font-size:10.5px;color:var(--mut)}
+.hud-dlv .pr-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:14px}
+.hud-dlv .pr-f span{min-width:0;padding-bottom:3px;border-bottom:1px dotted rgba(255,255,255,.3)}
+.hud-dlv .pr-f span:first-child,.hud-dlv .pr-f .wide{grid-column:1/-1}
+.hud-dlv .pr-f .wide{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.hud-dlv .pr-f .wide small{width:100%}
+.hud-dlv .pr-f small{display:block;font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:var(--mut)}
+.hud-dlv .pr-f b{display:block;font:700 12px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+
+/* Boxberry: объёмная коробка с размерами */
+.hud-dlv .bb-wrap{display:flex;align-items:center;gap:12px}
+.hud-dlv .bb-cube{width:80px;flex:none}
+.hud-dlv .bb-cube svg{display:block;width:100%;overflow:visible}
+.hud-dlv .bb-cube .bx{animation:dl-bbfloat 1.1s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes dl-bbfloat{to{transform:translateY(-4px)}}
+.hud-dlv .bb-cube .t{fill:color-mix(in srgb,var(--kc) 75%,#fff)}.hud-dlv .bb-cube .l{fill:color-mix(in srgb,var(--kc) 80%,#000)}.hud-dlv .bb-cube .r{fill:color-mix(in srgb,var(--kc) 55%,#000)}.hud-dlv .bb-cube .tp{fill:rgba(255,255,255,.35)}
+.hud-dlv .bb-dim small{display:block;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
+.hud-dlv .bb-dim b{display:block;margin-bottom:6px;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.hud-dlv .bb-st{margin-top:12px}
+.hud-dlv .bb-st>b{display:block;font-size:14px}.hud-dlv .bb-st>small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .bb-st span{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--mut)}
+.hud-dlv .bb-st span b{font:800 14px ui-monospace,Consolas,monospace;color:var(--ink)}
+
+/* DHL: лента накладной и выбор, как получить */
+.hud-dlv .dh-band{padding:10px 12px;border-radius:4px;border-left:4px solid #d40511;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--kc) 22%,var(--surf)) 0 10px,color-mix(in srgb,var(--kc) 13%,var(--surf)) 10px 20px)}
+.hud-dlv .dh-band b{display:block;font-size:15px;font-weight:800}
+.hud-dlv .dh-band small{display:block;margin-top:2px;font:600 11px ui-monospace,Consolas,monospace;color:var(--mut)}
+.hud-dlv .dh-opts{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.hud-dlv .dh-opts button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px solid transparent;background:var(--card);text-align:left;transition:border-color .15s,background .15s,transform .15s}
+.hud-dlv .dh-opts i{position:relative;width:16px;height:16px;flex:none;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
+.hud-dlv .dh-opts .on{border-color:var(--kc);background:color-mix(in srgb,var(--kc) 8%,var(--surf))}
+.hud-dlv .dh-opts .on i{border-color:var(--kc)}.hud-dlv .dh-opts .on i::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--kc)}
+.hud-dlv .dh-opts b{display:block;font-size:12.5px}.hud-dlv .dh-opts small{display:block;font-size:10.5px;color:var(--mut)}
+.hud-dlv .dh-code{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--mut)}
+.hud-dlv .dh-code b{font:800 15px ui-monospace,Consolas,monospace;color:var(--ink)}
+
+/* FedEx: дата-обязательство и подпись от руки */
+.hud-dlv .fe-commit{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 8px;padding-bottom:10px;border-bottom:3px solid var(--kc)}
+.hud-dlv .fe-commit small{grid-column:1/-1;font-size:11px;color:var(--mut)}
+.hud-dlv .fe-commit b{font-size:20px;font-weight:800}
+.hud-dlv .fe-commit span{font-size:13px;font-weight:700;color:var(--kc);white-space:nowrap}
+.hud-dlv .fe-sig{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--card)}
+.hud-dlv .fe-sig small{display:block;font-size:10.5px;color:var(--mut)}
+.hud-dlv .fe-line{position:relative;display:block;height:44px;border-bottom:1.5px solid rgba(255,255,255,.35)}
+.hud-dlv .fe-line::before{content:"×";position:absolute;left:0;bottom:2px;font-size:14px;color:var(--mut)}
+.hud-dlv .fe-line svg{position:absolute;left:14px;bottom:2px;width:calc(100% - 14px);height:40px}
+.hud-dlv .fe-line .sg{fill:none;stroke:#8fb6ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;animation:dl-fesig 1.8s ease-in-out infinite;animation-delay:-1.79s;animation-play-state:paused}
+@keyframes dl-fesig{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hud-dlv .fe-sig em{display:block;margin-top:6px;font-style:normal;font-size:11px;color:var(--mut)}
+.hud-dlv .fe-sig .chip{margin-top:8px}
+.hud-dlv .fe-code{display:flex;align-items:center;gap:6px;margin-top:10px;font:700 12px ui-monospace,Consolas,monospace;color:var(--mut)}
+
+/* UPS: щит с номером и журнал сканирований */
+.hud-dlv .up-head{display:flex;align-items:center;gap:10px}
+.hud-dlv .up-sh{width:40px;height:46px;flex:none}
+.hud-dlv .up-sh path{fill:#3b2a1d;stroke:var(--kc);stroke-width:2;animation:dl-upglow 1.2s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes dl-upglow{to{stroke-width:3.5}}
+.hud-dlv .up-sh text{font:800 10px system-ui;fill:var(--kc);text-anchor:middle}
+.hud-dlv .up-head small{display:block;font-size:10.5px;color:var(--mut)}
+.hud-dlv .up-head b{display:block;font:800 13px ui-monospace,Consolas,monospace;letter-spacing:.5px;overflow-wrap:anywhere}
+.hud-dlv .up-log{width:100%;margin-top:12px;border-collapse:collapse;table-layout:fixed;font-size:10.5px}
+.hud-dlv .up-log th{padding:5px 4px;border-bottom:1.5px solid var(--kc);font-size:9.5px;font-weight:600;letter-spacing:.4px;text-align:left;text-transform:uppercase;color:var(--mut)}
+.hud-dlv .up-log td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mut);overflow-wrap:anywhere}
+.hud-dlv .up-log th:first-child{width:40px}
+.hud-dlv .up-log td:first-child{font-variant-numeric:tabular-nums}
+.hud-dlv .up-log tbody tr:first-child td{color:var(--ink);font-weight:650}
+.hud-dlv .up-code{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border-radius:6px;background:#3b2a1d;font-size:12px}
+.hud-dlv .up-code b{font:800 14px ui-monospace,Consolas,monospace}
+@media (prefers-reduced-motion:reduce){.hud-dlv .mx-check,.hud-dlv .cm-dg i::before,.hud-dlv .bt-ic .sh,.hud-dlv .lf-glow::before,.hud-dlv .ym-doors .my,.hud-dlv .al-arc .pl,.hud-dlv .eb-av::before,.hud-dlv .lm-tag,.hud-dlv .av-flow .coin,.hud-dlv .pr-mark,.hud-dlv .bb-cube .bx,.hud-dlv .fe-line .sg,.hud-dlv .up-sh path{animation:none}}
+
+/* ===== Живые детали внутри экранов: идут при наведении или касании, стоят там, где остановили ===== */
+/* Яндекс Go: блик пробегает по номеру машины */
+.hud-dlv .go-plate{position:relative}
+.hud-dlv .go-plate::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%);transform:translateX(-110%);animation:dl-gosheen 2.4s ease-in-out infinite;animation-play-state:paused;pointer-events:none}
+@keyframes dl-gosheen{45%,100%{transform:translateX(110%)}}
+/* Uber: цифры PIN по очереди подпрыгивают, точка едет от посадки к прибытию */
+.hud-dlv .ub-pin i{animation:dl-ubpin 1.6s ease-in-out infinite;animation-play-state:paused}
+.hud-dlv .ub-pin i:nth-child(2){animation-delay:.12s}.hud-dlv .ub-pin i:nth-child(3){animation-delay:.24s}.hud-dlv .ub-pin i:nth-child(4){animation-delay:.36s}
+@keyframes dl-ubpin{0%,40%,100%{transform:none}20%{transform:translateY(-3px)}}
+.hud-dlv .ub-trip i b{position:absolute;top:-2px;left:1px;width:6px;height:6px;border-radius:50%;background:var(--kc);box-shadow:0 0 6px var(--kc);animation:dl-ubtrip 2.6s linear infinite;animation-play-state:paused}
+@keyframes dl-ubtrip{to{left:calc(100% - 7px)}}
+/* Максим: блик бежит по кружку цвета машины, как по лаку */
+.hud-dlv .mx-sw{position:relative}
+.hud-dlv .mx-sw::after{content:"";position:absolute;inset:2px;border-radius:50%;background:radial-gradient(circle at 28% 28%,rgba(255,255,255,.6),transparent 48%);animation:dl-spin 2.2s linear infinite;animation-play-state:paused}
+/* Lyft: огонёк дышит, булавка посадки подпрыгивает */
+.hud-dlv .lf-glow i{animation:dl-lfbreath 1.4s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-lfbreath{50%{transform:scale(.82);box-shadow:0 0 22px 6px var(--bc)}}
+.hud-dlv .lf-meet>.i{animation:dl-lfpin 1.3s var(--ease) infinite;animation-play-state:paused}
+@keyframes dl-lfpin{0%,50%,100%{transform:none}25%{transform:translateY(-4px)}}
+/* Uber Eats: булавка «у двери» стучится */
+.hud-dlv .ue-note .i{transform-origin:50% 100%;animation:dl-ueknock 1.5s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-ueknock{0%,34%,100%{transform:none}8%{transform:rotate(-14deg)}16%{transform:rotate(11deg)}24%{transform:rotate(-6deg)}}
+/* Ozon: лазер сканирует QR, коробка товара покачивается */
+.hud-dlv .mk-scan{position:relative;display:block;flex:none;line-height:0;font-style:normal}
+.hud-dlv .mk-scan::after{content:"";position:absolute;left:-4px;right:-4px;top:0;height:2px;border-radius:2px;background:var(--kc);box-shadow:0 0 8px var(--kc);opacity:0;animation:dl-mkscan 1.8s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-mkscan{0%{top:0;opacity:0}12%,88%{opacity:1}100%{top:calc(100% - 2px);opacity:0}}
+.hud-dlv .mk-img .i{animation:dl-mkbox 1.6s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-mkbox{0%,100%{transform:none}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+/* Wildberries: пакет качается на крючке, номер ячейки бьётся, как пульс */
+.hud-dlv .wb-ph .i{transform-origin:50% 0;animation:dl-wbbag 1.4s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-wbbag{0%,100%{transform:none}25%{transform:rotate(9deg)}75%{transform:rotate(-9deg)}}
+.hud-dlv .wb-cell>b{transform-origin:0 70%;animation:dl-wbbeat 1.2s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-wbbeat{0%,40%,100%{transform:none}15%{transform:scale(1.05)}28%{transform:scale(.99)}}
+/* Яндекс Маркет: курсор мигает на экране постамата */
+.hud-dlv .ym-scr i::after{content:"";display:inline-block;width:1px;height:10px;margin-left:1px;vertical-align:-1px;background:currentColor;animation:dl-ymcur 1s steps(1) infinite;animation-play-state:paused}
+@keyframes dl-ymcur{50%{opacity:0}}
+/* AliExpress: точка «Россия» зовёт самолётик */
+.hud-dlv .al-arc circle:last-of-type{transform-box:fill-box;transform-origin:center;animation:dl-alpin 1.2s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-alpin{50%{transform:scale(1.6);fill:var(--kc)}}
+/* Amazon: фото «проявляется», как настоящий полароид */
+.hud-dlv .az-pol svg{animation:dl-azdev 2.6s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-azdev{0%,100%{filter:none}40%{filter:brightness(1.7) saturate(.15) contrast(.7)}}
+/* Авито: пунктир бежит от вас к продавцу */
+.hud-dlv .av-flow em{background-size:8px 2px;animation:dl-avdash .6s linear infinite;animation-play-state:paused}
+@keyframes dl-avdash{to{background-position:8px 0}}
+/* DHL: точка выбранного способа дышит */
+.hud-dlv .dh-opts .on i::after{animation:dl-dhdot 1.2s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-dhdot{50%{transform:scale(.55)}}
+/* FedEx: крестик на линии подписи зовёт расписаться */
+.hud-dlv .fe-line.wait::before{animation:dl-feblink 1s steps(1) infinite;animation-play-state:paused}
+@keyframes dl-feblink{50%{opacity:.15}}
+/* СДЭК: текущая точка маршрута подпрыгивает */
+.hud-dlv .ps-route .now i{animation:dl-psnow 1.2s var(--ease) infinite;animation-play-state:paused}
+@keyframes dl-psnow{0%,60%,100%{transform:none}30%{transform:scale(1.4)}}
+
+/* Вторая живая деталь тем, у кого была одна */
+/* Ситимобил: клетки показателей загораются по очереди */
+.hud-dlv .cm-stats span{animation:dl-cmcell 1.8s ease-in-out infinite;animation-play-state:paused}
+.hud-dlv .cm-stats span:nth-child(2){animation-delay:.3s}.hud-dlv .cm-stats span:nth-child(3){animation-delay:.6s}
+@keyframes dl-cmcell{0%,40%,100%{background:transparent}18%{background:color-mix(in srgb,var(--kc) 16%,transparent)}}
+/* Bolt: цена «проверяет замок» — дёргается и не сдвигается */
+.hud-dlv .bt-lock .tt b{animation:dl-btprice 1.6s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-btprice{0%,30%,100%{transform:none}8%{transform:translateX(3px)}16%{transform:translateX(-2px)}24%{transform:translateX(1px)}}
+/* Яндекс Еда: полоса готовности переливается полосками */
+.hud-dlv .ea-bar i{background:repeating-linear-gradient(-45deg,var(--kc) 0 6px,color-mix(in srgb,var(--kc) 70%,#fff) 6px 12px);background-size:17px 17px;animation:dl-eabar .7s linear infinite;animation-play-state:paused}
+@keyframes dl-eabar{to{background-position:17px 0}}
+/* Лавка: плитки товаров подпрыгивают волной */
+.hud-dlv .lv-tiles i{display:inline-block;animation:dl-lvtile 1.8s var(--ease) infinite;animation-play-state:paused}
+.hud-dlv .lv-tiles span:nth-child(2) i{animation-delay:.15s}.hud-dlv .lv-tiles span:nth-child(3) i{animation-delay:.3s}.hud-dlv .lv-tiles span:nth-child(4) i{animation-delay:.45s}.hud-dlv .lv-tiles span:nth-child(5) i{animation-delay:.6s}.hud-dlv .lv-tiles span:nth-child(6) i{animation-delay:.75s}
+@keyframes dl-lvtile{0%,30%,100%{transform:none}12%{transform:scale(1.25) rotate(-6deg)}}
+/* Купер: окно доставки светится */
+.hud-dlv .ku-bar .win{animation:dl-kuwin 1.6s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-kuwin{50%{opacity:.5;box-shadow:0 0 10px var(--kc)}}
+/* ВкусВилл: содержимое пакета колышется */
+.hud-dlv .vv-bag .fl{animation:dl-vvfill 1.3s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-vvfill{50%{transform:translateY(-2.5px)}}
+/* Delivery Club: чек «выползает» из кассы рывками */
+.hud-dlv .dc-rcpt{animation:dl-dcprint 1.6s steps(1) infinite;animation-play-state:paused}
+@keyframes dl-dcprint{0%,100%{transform:none}25%{transform:translateY(1px)}50%{transform:translateY(2px)}75%{transform:translateY(1px)}}
+/* DoorDash: красная кромка карточки курьера пульсирует */
+.hud-dlv .dd-dasher{animation:dl-ddbar 1.2s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-ddbar{50%{border-left-width:7px}}
+/* Glovo: большие минуты тикают */
+.hud-dlv .gl-head>b{transform-origin:50% 80%;animation:dl-gltick 1s var(--ease) infinite;animation-play-state:paused}
+@keyframes dl-gltick{0%,30%,100%{transform:none}10%{transform:scale(.92)}}
+/* Wolt: дуга кольца светится */
+.hud-dlv .wo-ring .on{animation:dl-woglow 1.6s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-woglow{50%{filter:drop-shadow(0 0 5px var(--kc))}}
+/* Deliveroo: новое обновление «вталкивается» в ленту */
+.hud-dlv .dr-feed li.new{animation:dl-drnew 1.6s var(--ease) infinite;animation-play-state:paused}
+@keyframes dl-drnew{0%,40%,100%{transform:none}15%{transform:translateX(4px)}}
+/* eBay: удар молотка по лоту */
+.hud-dlv .eb-item{animation:dl-ebgavel 1.5s ease-out infinite;animation-play-state:paused}
+@keyframes dl-ebgavel{0%,100%{box-shadow:none}8%{box-shadow:inset 4px 0 0 var(--kc),0 0 0 2px color-mix(in srgb,var(--kc) 30%,transparent)}40%{box-shadow:inset 4px 0 0 transparent}}
+/* Lamoda: бирка с размером переворачивается */
+.hud-dlv .lm-sz{animation:dl-lmsz 2.4s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-lmsz{0%,40%{transform:none}70%,100%{transform:rotateY(360deg)}}
+/* Почта России: заголовок бланка «выдыхает» */
+.hud-dlv .pr-t{animation:dl-prt 2s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-prt{50%{letter-spacing:3px}}
+/* Boxberry: лента скотча бликует */
+.hud-dlv .bb-cube .tp{animation:dl-bbtape 1.4s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-bbtape{50%{fill:rgba(255,255,255,.7)}}
+/* UPS: свежая строка журнала сканируется */
+.hud-dlv .up-log tbody tr:first-child td{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--kc) 24%,transparent),transparent) no-repeat;background-size:45% 100%;background-position:-80% 0;animation:dl-upscan 1.8s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-upscan{70%,100%{background-position:180% 0}}
+/* Amazon: коробка на фото «приземляется» на полку */
+.hud-dlv .az-pol .box,.hud-dlv .az-pol .tape,.hud-dlv .az-pol .lbl{animation:dl-azbox 1.6s var(--ease) infinite;animation-play-state:paused}
+@keyframes dl-azbox{0%,45%,100%{transform:none}20%{transform:translateY(-6px)}32%{transform:translateY(1px)}}
+/* СДЭК: ещё не пройденные точки маршрута мерцают «в ожидании» */
+.hud-dlv .ps-route span:not(.on) b{animation:dl-pswait 1.8s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-pswait{50%{opacity:.45}}
+/* DHL: «экспресс» в заголовке накладной наклоняется на скорости */
+.hud-dlv .dh-band b{display:inline-block;transform-origin:0 100%;animation:dl-dhfast 1.4s var(--ease) infinite;animation-play-state:paused}
+@keyframes dl-dhfast{0%,50%,100%{transform:none}20%{transform:translateX(3px) skewX(-12deg)}}
+@media (prefers-reduced-motion:reduce){.hud-dlv .az-pol .box,.hud-dlv .az-pol .tape,.hud-dlv .az-pol .lbl,.hud-dlv .ps-route span:not(.on) b,.hud-dlv .dh-band b{animation:none}}
+@media (prefers-reduced-motion:reduce){.hud-dlv .cm-stats span,.hud-dlv .bt-lock .tt b,.hud-dlv .ea-bar i,.hud-dlv .lv-tiles i,.hud-dlv .ku-bar .win,.hud-dlv .vv-bag .fl,.hud-dlv .dc-rcpt,.hud-dlv .dd-dasher,.hud-dlv .gl-head>b,.hud-dlv .wo-ring .on,.hud-dlv .dr-feed li.new,.hud-dlv .eb-item,.hud-dlv .lm-sz,.hud-dlv .pr-t,.hud-dlv .bb-cube .tp,.hud-dlv .up-log tbody tr:first-child td{animation:none}}
+
+/* ===== Пилюли: нажали — каждая один раз отыгрывает своё ===== */
+.hud-dlv .here{display:inline-block;position:relative}
+@media (hover:hover) and (pointer:fine){.hud-dlv :is(.pill,.wp,.here,.mk-st,.gl-chat .sys,.ava .rt,.fchip,.ub-head span){cursor:pointer}}
+.hud-dlv :is(.pill,.wp,.here,.mk-st,.gl-chat .sys,.ava .rt,.fchip,.ub-head span){-webkit-tap-highlight-color:transparent;user-select:none}
+.hud-dlv .pp[data-pp="rain"]{animation:dl-pp-rain .55s var(--ease)}
+@keyframes dl-pp-rain{30%{translate:0 4px;scale:1.06 .9}60%{translate:0 -1px;scale:.97 1.04}}
+.hud-dlv .pp[data-pp="snow"]{animation:dl-pp-snow 1s ease-in-out}
+@keyframes dl-pp-snow{25%{translate:-3px 2px;rotate:-3deg}50%{translate:3px 4px;rotate:3deg}75%{translate:-1px 2px;rotate:-1deg}}
+.hud-dlv .pp[data-pp="ice"]{animation:dl-pp-ice .7s var(--ease)}
+@keyframes dl-pp-ice{35%{translate:7px 0;rotate:5deg}60%{translate:-2px 0;rotate:-2deg}}
+.hud-dlv .pp[data-pp="rush"]{animation:dl-pp-rush .8s steps(1)}
+@keyframes dl-pp-rush{20%{translate:3px 0}45%{translate:3px 0}55%{translate:7px 0}80%{translate:7px 0}}
+.hud-dlv .pp[data-pp="night"]{animation:dl-pp-night .8s ease-in-out}
+@keyframes dl-pp-night{40%{filter:brightness(.35)}70%{filter:brightness(1.4)}}
+.hud-dlv .pp[data-pp="party"]{animation:dl-pp-party .7s var(--ease)}
+@keyframes dl-pp-party{50%{scale:1.15}to{rotate:360deg}}
+.hud-dlv .pp[data-pp="late"]{animation:dl-pp-late .5s linear}
+@keyframes dl-pp-late{15%{translate:-3px 0}30%{translate:3px 0}45%{translate:-3px 0}60%{translate:2px 0}75%{translate:-1px 0}}
+.hud-dlv .pp[data-pp="free"]{animation:dl-pp-free .6s ease-out}
+@keyframes dl-pp-free{30%{scale:1.08;box-shadow:0 0 0 3px rgba(67,181,107,.35)}100%{box-shadow:0 0 0 8px rgba(67,181,107,0)}}
+.hud-dlv .pp[data-pp="surge"]{animation:dl-pp-surge .55s var(--ease)}
+@keyframes dl-pp-surge{40%{translate:0 -6px;scale:1.12}70%{translate:0 1px}}
+.hud-dlv .pp[data-pp="jelly"]{animation:dl-pp-jelly .5s var(--ease)}
+@keyframes dl-pp-jelly{30%{scale:1.15 .85}50%{scale:.9 1.1}70%{scale:1.04 .97}}
+.hud-dlv .pp[data-pp="gift"]{animation:dl-pp-gift .6s ease-in-out}
+@keyframes dl-pp-gift{15%{rotate:-8deg;scale:1.08}35%{rotate:7deg}55%{rotate:-5deg}75%{rotate:3deg}}
+.hud-dlv .pp[data-pp="flash"]{animation:dl-pp-flash .5s var(--ease)}
+@keyframes dl-pp-flash{35%{scale:1.08;filter:brightness(1.7)}}
+.hud-dlv .pp[data-pp="nudge"]{animation:dl-pp-nudge .45s var(--ease)}
+@keyframes dl-pp-nudge{40%{translate:4px 0}}
+.hud-dlv .pp[data-pp="ping"]::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:dl-pp-ping .7s ease-out}
+@keyframes dl-pp-ping{from{box-shadow:0 0 0 0 rgba(156,194,255,.7)}to{box-shadow:0 0 0 9px rgba(156,194,255,0)}}
+.hud-dlv .pp[data-pp="ping"]{animation:dl-pp-pingb .7s var(--ease)}
+@keyframes dl-pp-pingb{25%{scale:1.1}}
+.hud-dlv .pp[data-pp="stamp"]{animation:dl-pp-stamp .45s var(--ease)}
+@keyframes dl-pp-stamp{0%{scale:1.3;rotate:-4deg;opacity:.6}55%{scale:.94;rotate:0deg;opacity:1}}
+.hud-dlv .pp[data-pp="flip"]{animation:dl-pp-flip .6s var(--ease)}
+@keyframes dl-pp-flip{to{rotate:x 360deg}}
+.hud-dlv .pp[data-pp="star"]{animation:dl-pp-star .6s var(--ease)}
+@keyframes dl-pp-star{40%{translate:0 -4px}to{rotate:y 360deg}}
+.hud-dlv .pp[data-pp="nod"]{animation:dl-pp-nod .55s ease-in-out}
+@keyframes dl-pp-nod{25%{translate:0 -3px}50%{translate:0 0}75%{translate:0 -2px}}
+.hud-dlv .pp[data-pp="tick"]{animation:dl-pp-tick .4s var(--ease)}
+@keyframes dl-pp-tick{40%{scale:1.14}}
+@media (prefers-reduced-motion:reduce){.hud-dlv .pp[data-pp],.hud-dlv .pp[data-pp]::after{animation:dl-pp-calm .35s ease-out!important}}
+@keyframes dl-pp-calm{50%{opacity:.5}}
+
+/* ===== Отклик на нажатие: один раз, сразу после касания ===== */
+@keyframes dl-justpop{0%{transform:scale(.96)}55%{transform:scale(1.05)}100%{transform:none}}
+@keyframes dl-stagein{from{opacity:0;transform:translateY(5px)}}
+@keyframes dl-codein{from{opacity:0;filter:blur(4px)}}
+.hud-dlv .scr .just{animation:dl-justpop .32s var(--ease)}
+.hud-dlv .bt-share.just i::after{animation:dl-btknob .36s var(--ease)}
+@keyframes dl-btknob{40%{scale:1.4 .85}}
+.hud-dlv .eb-fb .just i{animation:dl-ebspin .5s var(--ease)}
+@keyframes dl-ebspin{from{transform:rotate(-200deg) scale(.4)}}
+.hud-dlv .dh-opts .just i::after{animation:dl-dhin .3s var(--ease)}
+@keyframes dl-dhin{from{transform:scale(0)}}
+.hud-dlv .mx-pay .just{animation:dl-justpop .32s var(--ease)}
+.hud-dlv .scr[data-just="sign"] .fe-line .sg{animation:dl-fedraw 1.1s ease-out both;animation-play-state:running}
+@keyframes dl-fedraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hud-dlv .scr[data-just="escrow"] .av-flow .coin{animation:dl-avmove .9s var(--ease) both;animation-play-state:running}
+@keyframes dl-avmove{from{left:calc(23px + (100% - 46px) / 2)}}
+.hud-dlv .scr[data-just="escrow"] .av-flow .coin.ice{animation:dl-avfreeze .6s var(--ease) both;animation-play-state:running}
+@keyframes dl-avfreeze{0%{background:#f2c94c;color:#3a2a00}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:none}}
+.hud-dlv .scr[data-just="photo"] .az-photo.open .az-pol{animation:dl-azopen .35s var(--ease)}
+@keyframes dl-azopen{from{width:76px;transform:rotate(-4deg)}}
+.hud-dlv .scr[data-just="photo"] .az-photo:not(.open) .az-pol{animation:dl-azclose .35s var(--ease)}
+@keyframes dl-azclose{from{width:120px;transform:none}}
+.hud-dlv .scr[data-just="code"] :is(.wb-code,.ym-scr i,.al-code span,.az-code b,.eb-code b,.lm-code,.av-code b,.pr-f .wide b,.bb-st span b,.dh-code b,.fe-code,.up-code b,.mk-qr b,.ps-code b){animation:dl-codein .45s var(--ease) both}
+.hud-dlv .scr[data-just="pickup"] :is(.wb-cell,.ym-head b,.al-days .tt b,.az-head b,.eb-head b,.lm-st b,.av-head b,.pr-sub,.bb-st>b,.dh-band b,.fe-commit,.up-log tbody tr:first-child,.mk-st,.ps-route .now){animation:dl-stagein .4s var(--ease) both}
+.hud-dlv .scr[data-just="board"] :is(.go-head,.ub-head,.mx-head,.cm-flip,.bt-head,.lf-head){animation:dl-stagein .4s var(--ease) both}
+.hud-dlv .scr[data-just="shareon"] .bt-share small,.hud-dlv .scr[data-just="fb"] .eb-fb>small,.hud-dlv .scr[data-just="repl"] .ku-done,.hud-dlv .scr[data-just="wbtry"] .wb-try>small{animation:dl-stagein .35s var(--ease) both}
+@media (prefers-reduced-motion:reduce){
+  .hud-dlv .go-plate::after,.hud-dlv .ub-pin i,.hud-dlv .ub-trip i b,.hud-dlv .mx-sw::after,.hud-dlv .lf-glow i,.hud-dlv .lf-meet>.i,.hud-dlv .ue-note .i,.hud-dlv .mk-scan::after,.hud-dlv .mk-img .i,.hud-dlv .wb-ph .i,.hud-dlv .wb-cell>b,.hud-dlv .ym-scr i::after,.hud-dlv .al-arc circle:last-of-type,.hud-dlv .az-pol svg,.hud-dlv .av-flow em,.hud-dlv .dh-opts .on i::after,.hud-dlv .fe-line.wait::before,.hud-dlv .ps-route .now i{animation:none}
+  .hud-dlv .scr .just,.hud-dlv .scr .just *,.hud-dlv .scr .just::after,.hud-dlv .scr .just i::after,.hud-dlv .scr[data-just] *{animation:none!important}
+}
+
+.hud-dlv .ab{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:10px;align-items:center}
+.hud-dlv .ab .m{width:10px;height:10px;border-radius:50%;border:2.5px solid rgba(255,255,255,.7);justify-self:center}
+.hud-dlv .ab .m.b{border-radius:3px;background:var(--kc);border-color:var(--kc)}
+.hud-dlv .ab .v{width:0;height:14px;border-left:2px dotted rgba(255,255,255,.25);justify-self:center;margin:2px 0}
+.hud-dlv .ab b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.hud-dlv .ab small{font-size:11px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .info{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--card);font-size:12px;line-height:1.45;display:flex;gap:10px;align-items:flex-start}
+.hud-dlv .info .i{margin-top:1px;color:var(--kc)}
+.hud-dlv .info b{font-weight:650}
+.hud-dlv .info.alert{background:rgba(229,83,94,.12);color:#ffb3b9}.hud-dlv .info.alert .i{color:#ff8a8a}
+.hud-dlv .info.pink{background:rgba(222,133,159,.12);color:#f6d0db}.hud-dlv .info.pink .i{color:var(--acc)}
+.hud-dlv .why{display:flex;flex-wrap:wrap;gap:4px}
+.hud-dlv .wp{font-size:10.5px;padding:2px 8px;border-radius:999px;background:rgba(242,201,76,.14);color:#f2d27a;white-space:nowrap}
+.hud-dlv .wp.ok{background:rgba(67,181,107,.15);color:#8fd9a8}
+.hud-dlv .wp.surge{background:rgba(240,145,58,.16);color:#ffbf86}
+.hud-dlv .more{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin:12px 0 0;padding:7px;font-size:11.5px;color:var(--mut);border-radius:10px;transition:background .15s}
+@media (hover:hover) and (pointer:fine){.hud-dlv .more:hover{background:var(--card)}}
+.hud-dlv .more .i{width:14px;height:14px;transition:transform .25s var(--ease)}
+.hud-dlv .more.open .i{transform:rotate(180deg)}
+.hud-dlv .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+.hud-dlv .fold.open{grid-template-rows:1fr}
+.hud-dlv .fold>div{overflow:hidden}
+.hud-dlv .tl{list-style:none;margin:6px 0 10px;padding:0 0 0 4px}
+.hud-dlv .tl li{position:relative;padding:0 0 9px 16px;font-size:12px;display:flex;gap:8px}
+.hud-dlv .tl li::before{content:"";position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:50%;background:var(--kc)}
+.hud-dlv .tl li::after{content:"";position:absolute;left:3px;top:13px;bottom:0;border-left:1px dotted rgba(255,255,255,.25)}
+.hud-dlv .tl li:last-child::after{display:none}
+.hud-dlv .tl li.future::before{background:none;border:1.5px solid rgba(255,255,255,.3);width:4px;height:4px}
+.hud-dlv .tl li.future{color:var(--mut)}
+.hud-dlv .tl time{font-variant-numeric:tabular-nums;min-width:46px;color:var(--mut)}
+.hud-dlv .pricerow{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:9px 12px;border-radius:12px;background:var(--card);margin-bottom:8px}
+.hud-dlv .pricerow b{font-variant-numeric:tabular-nums}
+.hud-dlv .rate{margin-top:12px;padding:14px 12px;border-radius:16px;background:var(--card);text-align:center}
+.hud-dlv .rate>b{font-size:14px}
+.hud-dlv .stars{display:flex;justify-content:center;gap:4px;margin:8px 0}
+.hud-dlv .stars button{width:34px;height:34px;display:grid;place-items:center;color:rgba(255,255,255,.22);transition:color .15s,transform .15s}
+.hud-dlv .stars button.on{color:#f2c94c}
+.hud-dlv .stars button:active{transform:scale(.88)}
+.hud-dlv .stars .i{width:26px;height:26px;fill:currentColor;stroke:none}
+.hud-dlv .tips{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:6px 0 12px}
+.hud-dlv .fab{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:12px;border-radius:15px;background:var(--acc);color:#2a0f18;font-weight:700;font-size:13.5px;transition:transform .15s,filter .15s}
+.hud-dlv .fab:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.hud-dlv .fab:hover{filter:brightness(1.08)}}
+.hud-dlv .fab.k{background:var(--kc);color:var(--kink,#15161c)}
+.hud-dlv .fab.sos{background:#e5535e;color:#fff}
+
+/* посылка */
+.hud-dlv .parcelart{width:84px;height:auto;flex:none}
+.hud-dlv .shelf{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0 0}
+.hud-dlv .cell{position:relative;height:38px;border-radius:9px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums;line-height:1.1}
+.hud-dlv .cell small{font-size:9px;font-weight:500;opacity:.75}
+.hud-dlv .cell.gone{background:color-mix(in srgb,var(--kc) 18%,transparent);border-color:transparent;color:rgba(255,255,255,.55)}
+.hud-dlv .cell.today{background:var(--kc);border-color:var(--kc);color:var(--kink,#16171d)}
+.hud-dlv .cell.today small{opacity:.8}
+.hud-dlv .cell.last{border:1px dashed rgba(229,83,94,.85);color:#ffb3b9}
+.hud-dlv .cell.last::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:#e5535e}
+.hud-dlv .cell.today.last{background:#e5535e;border:1px solid #e5535e;color:#fff}
+.hud-dlv .cell.today.last::after{background:#fff}
+.hud-dlv .shleg{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:10.5px;color:var(--mut)}
+.hud-dlv .shleg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.hud-dlv .shleg i{width:9px;height:9px;border-radius:3px;flex:none}
+.hud-dlv .shleg .lt{background:var(--kc)}.hud-dlv .shleg .ll{border:1px dashed #e5535e;position:relative}
+.hud-dlv .shleg .ll::after{content:"";position:absolute;top:1px;right:1px;width:3px;height:3px;border-radius:50%;background:#e5535e}
+.hud-dlv .shleg .lg{background:color-mix(in srgb,var(--kc) 18%,transparent)}
+.hud-dlv .svcrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.hud-dlv .sv{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:var(--card);border:1.5px solid transparent;font-size:12px;text-align:left;min-width:0;transition:border-color .15s,transform .15s}
+.hud-dlv .sv:active{transform:scale(.96)}
+.hud-dlv .sv.on{border-color:var(--kc);background:color-mix(in srgb,var(--kc) 9%,transparent)}
+.hud-dlv .sv span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .tile.sm{width:24px;height:24px;border-radius:7px;font-size:9.5px}
+.hud-dlv .tile.sm .i{width:14px;height:14px}
+.hud-dlv .tile.sm.m3,.hud-dlv .tile.sm.m4{font-size:7.5px}
+.hud-dlv .tile.brand{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.hud-dlv .tile.brand.m3{font-size:10.5px;letter-spacing:-.5px}
+.hud-dlv .tile.brand.m4{font-size:9.5px;letter-spacing:-.6px}
+.hud-dlv .ticket{display:block;width:100%;text-align:left;margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--card2);position:relative;transition:transform .15s}
+.hud-dlv .ticket:active{transform:scale(.98)}
+.hud-dlv .ticket::before,.hud-dlv .ticket::after{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--surf)}
+.hud-dlv .ticket::before{left:-7px}.hud-dlv .ticket::after{right:-7px}
+.hud-dlv .ticket small{display:block;font-size:10.5px;color:var(--mut)}
+.hud-dlv .ticket .dg{display:block;font:700 24px/1.2 ui-monospace,Consolas,monospace;letter-spacing:6px;font-variant-numeric:tabular-nums;margin:2px 0 8px}
+.hud-dlv .bars{display:block;width:100%;height:34px;opacity:.85;transition:opacity .2s}
+.hud-dlv .ticket.hide .bars{opacity:.15}
+.hud-dlv .ticket .tap{position:absolute;right:12px;top:12px;font-size:10.5px;color:var(--mut)}
+
+/* подарок */
+.hud-dlv .gift{display:block;margin-top:12px;width:100%;padding:16px;border-radius:18px;background:linear-gradient(160deg,rgba(222,133,159,.22),rgba(222,133,159,.05));border:1px solid rgba(222,133,159,.35);text-align:center}
+.hud-dlv .gift .bow{display:block;width:52px;height:52px;margin:0 auto 8px;color:var(--acc);transition:transform .45s var(--ease),opacity .3s}
+.hud-dlv .gift .bow .i{width:52px;height:52px;stroke-width:1.3}
+.hud-dlv .gift .reveal{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.hud-dlv .gift .reveal>div{overflow:hidden}
+.hud-dlv .gift.open .bow{transform:translateY(-4px) scale(.75);opacity:.55}
+.hud-dlv .gift.open .reveal{grid-template-rows:1fr}
+.hud-dlv .gift b{display:block;font-size:15px}
+.hud-dlv .gift small{display:block;font-size:11.5px;color:var(--mut)}
+
+/* штраф */
+.hud-dlv .fine{position:relative;margin-top:12px;padding:12px 13px;border-radius:14px;background:#1a1b23;border:1px solid rgba(229,83,94,.35);overflow:hidden}
+.hud-dlv .fine::before,.hud-dlv .fine::after{content:"";position:absolute;top:30px;width:14px;height:14px;border-radius:50%;background:var(--surf);border:1px solid rgba(229,83,94,.35)}
+.hud-dlv .fine::before{left:-8px}.hud-dlv .fine::after{right:-8px}
+.hud-dlv .fine .top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#ff9aa2;padding-bottom:8px;border-bottom:1px dashed rgba(255,255,255,.16);margin-bottom:10px}
+.hud-dlv .fine .top span:last-child{font-family:ui-monospace,Consolas,monospace;letter-spacing:0;text-transform:none;color:var(--mut)}
+.hud-dlv .fine b{display:block;font-size:13px}
+.hud-dlv .fine small{display:block;font-size:11px;color:var(--mut)}
+.hud-dlv .fine .sum{font-size:23px;font-weight:750;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.hud-dlv .fine .pay{margin-top:10px;width:100%;padding:10px;border-radius:12px;background:#e5535e;color:#fff;font-weight:650;font-size:12.5px;transition:transform .15s}
+.hud-dlv .fine .pay:active{transform:scale(.96)}
+.hud-dlv .stamp{position:absolute;right:12px;top:42px;transform:rotate(-14deg);border:2.5px solid #43b56b;color:#43b56b;font:800 12px/1 system-ui;letter-spacing:.12em;padding:6px 8px;border-radius:6px;opacity:.9}
+
+/* ---- Форма заказа ---- */
+.hud-dlv .fscr{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:-28px}
+.hud-dlv .fmap{position:relative;height:178px;flex:none;overflow:hidden}
+.hud-dlv .fmap svg{display:block;width:100%;height:100%}
+.hud-dlv .fmap::before{content:"";position:absolute;inset:0 0 auto 0;height:60px;background:linear-gradient(rgba(10,10,15,.75),transparent);pointer-events:none;z-index:1}
+.hud-dlv .fsheet{position:relative;margin-top:-20px;background:var(--surf);border-radius:22px 22px 0 0;border-top:1px solid var(--line);flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px 12px 0;z-index:2}
+.hud-dlv .fsheet::-webkit-scrollbar{width:0}
+.hud-dlv .seg{display:flex;gap:4px;background:var(--card);border-radius:13px;padding:3px;margin-bottom:12px}
+.hud-dlv .seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 0;border-radius:10px;font-size:12px;color:var(--mut);transition:background .15s,color .15s}
+.hud-dlv .seg button .i{width:15px;height:15px}
+.hud-dlv .seg button.on{background:var(--card2);color:var(--ink);font-weight:650}
+.hud-dlv .rcard{border-radius:16px;background:var(--card);padding:2px 12px}
+.hud-dlv .rrow{display:flex;align-items:center;gap:10px;min-height:50px}
+.hud-dlv .rrow+.rrow{border-top:1px solid var(--line)}
+.hud-dlv .rrow .m{width:11px;height:11px;border-radius:50%;border:2.5px solid rgba(255,255,255,.7);flex:none}
+.hud-dlv .rrow .m.b{border-radius:3px;background:var(--kc);border-color:var(--kc)}
+.hud-dlv .rin{flex:1;min-width:0;display:flex;flex-direction:column}
+.hud-dlv .rin small{font-size:10.5px;color:var(--mut)}
+.hud-dlv .rin input{width:100%;background:none;border:0;outline:0;font-size:14px;font-weight:600;padding:1px 0;text-overflow:ellipsis}
+.hud-dlv .rin input::placeholder{color:rgba(255,255,255,.38);font-weight:500}
+.hud-dlv .rrow.focus .m{box-shadow:0 0 0 4px color-mix(in srgb,var(--kc) 28%,transparent)}
+.hud-dlv .here{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(77,148,255,.16);color:#9cc2ff;white-space:nowrap}
+.hud-dlv .clr{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);flex:none}
+.hud-dlv .clr .i{width:13px;height:13px}
+.hud-dlv .sugh{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:12px 4px 2px}
+.hud-dlv .sg{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:7px 4px;border-radius:12px;transition:background .15s}
+@media (hover:hover) and (pointer:fine){.hud-dlv .sg:hover{background:var(--card)}}
+.hud-dlv .sg .sic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--sc) 18%,transparent);color:var(--sc)}
+.hud-dlv .sg .sic .i{width:17px;height:17px}
+.hud-dlv .sg .tt small{white-space:nowrap}
+.hud-dlv .sg .nb{font-size:10.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hud-dlv .flbl{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:14px 4px 6px}
+.hud-dlv .field{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--card)}
+.hud-dlv .field .i{color:var(--mut)}
+.hud-dlv .field input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:13.5px}
+.hud-dlv .field input::placeholder{color:rgba(255,255,255,.38)}
+.hud-dlv .field:focus-within{box-shadow:0 0 0 1.5px var(--acc)}
+.hud-dlv .tariffs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.hud-dlv .tf{display:flex;flex-direction:column;align-items:flex-start;padding:8px 8px 9px;border-radius:14px;background:var(--card);border:1.5px solid transparent;text-align:left;transition:border-color .15s,background .15s,transform .15s;min-width:0}
+.hud-dlv .tf:active{transform:scale(.96)}
+.hud-dlv .tf.on{border-color:var(--kc);background:color-mix(in srgb,var(--kc) 9%,transparent)}
+.hud-dlv .tf .carart{width:100%;margin:-2px 0 2px}
+.hud-dlv .tf b{font-size:12px;font-weight:650}
+.hud-dlv .tf .pr{font-size:13.5px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud-dlv .tf small{font-size:10px;color:var(--mut);white-space:nowrap}
+.hud-dlv .rcp{display:flex;gap:8px}
+.hud-dlv .rcp button{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--card);border:1.5px solid transparent;font-size:12.5px;transition:border-color .15s}
+.hud-dlv .rcp button.on{border-color:var(--acc)}
+.hud-dlv .rcp .ava{width:26px;height:26px;font-size:11px}
+.hud-dlv .sw{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:8px;padding:10px 12px;border-radius:14px;background:rgba(222,133,159,.1);font-size:12.5px}
+.hud-dlv .sw .tg{width:36px;height:21px;border-radius:999px;background:rgba(255,255,255,.18);position:relative;flex:none;transition:background .2s}
+.hud-dlv .sw .tg::after{content:"";position:absolute;top:2.5px;left:2.5px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.hud-dlv .sw.on .tg{background:var(--acc)}.hud-dlv .sw.on .tg::after{transform:translateX(15px)}
+.hud-dlv .sw small{display:block;color:var(--mut);font-size:11px}
+.hud-dlv .svcgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hud-dlv .svt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:11px;border-radius:16px;background:color-mix(in srgb,var(--kc) 11%,transparent);border:1.5px solid transparent;text-align:left;transition:border-color .15s,transform .15s}
+.hud-dlv .svt:active{transform:scale(.96)}
+.hud-dlv .svt.on{border-color:var(--kc)}
+.hud-dlv .svt .top{display:flex;justify-content:space-between;width:100%;align-items:center}
+.hud-dlv .svt .c{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--kc) 22%,transparent);color:var(--kc)}
+.hud-dlv .svt .num{font-size:18px;font-weight:800;color:var(--kc);font-variant-numeric:tabular-nums}
+.hud-dlv .svt b{font-size:12.5px;font-weight:650}
+.hud-dlv .warnline{font-size:11px;color:#ffb3b9;margin:10px 4px 0;line-height:1.4}
+.hud-dlv .cta{position:sticky;bottom:0;margin:4px -12px 0;padding:20px 12px 14px;background:linear-gradient(rgba(15,16,23,0),var(--surf) 16px);display:flex;flex-direction:column;gap:8px}
+.hud-dlv .ctasum{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.hud-dlv .ctasum .why{justify-content:flex-start}
+
+/* ---- Блокировка и главный ---- */
+.hud-dlv .lock{display:flex;flex-direction:column;align-items:center;padding:4px 12px 14px;height:100%;cursor:pointer}
+.hud-dlv .ltime{margin-top:44px;font-size:64px;line-height:.95;font-weight:300;letter-spacing:-3px;color:#fff;font-variant-numeric:tabular-nums}
+.hud-dlv .ldate{margin-top:6px;font-size:14px;color:rgba(255,255,255,.8)}
+.hud-dlv .lstack{width:100%;margin-top:26px;display:flex;flex-direction:column;gap:8px}
+.hud-dlv .live{width:100%;text-align:left;padding:10px 12px 8px;border-radius:20px;background:rgba(18,20,28,.86);border:1px solid rgba(255,255,255,.12);cursor:pointer;transition:transform .15s}
+.hud-dlv .live:active{transform:scale(.96)}
+.hud-dlv .note{width:100%;text-align:left;padding:9px 12px;border-radius:15px;background:rgba(15,18,25,.6);border:1px solid rgba(255,255,255,.1)}
+.hud-dlv .note span{display:flex;justify-content:space-between;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.hud-dlv .note b{display:block;font-size:12.5px;margin-top:2px}
+.hud-dlv .note small{display:block;font-size:11.5px;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .unl{margin-top:auto;font-size:11px;color:var(--mut)}
+.hud-dlv .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px;margin-top:14px}
+.hud-dlv .app{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:rgba(255,255,255,.85);position:relative;transition:transform .15s}
+.hud-dlv .app:active{transform:scale(.96)}
+.hud-dlv .app .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--bg);color:#fff}
+.hud-dlv .app .ic .i{width:24px;height:24px}
+/* ===== «Еда» и «Товары» ===== */
+.hud-dlv .capp{display:flex;flex-direction:column;flex:1;min-height:0;position:relative}
+.hud-dlv .capp .body{padding-bottom:86px}
+.hud-dlv .capp .chip.on{border-color:var(--kc);background:color-mix(in srgb,var(--kc) 16%,transparent);color:var(--ink)}
+.hud-dlv .ctop{display:flex;align-items:center;gap:8px;padding:2px 12px 10px}
+.hud-dlv .ctop b{font-size:26px;font-weight:750;letter-spacing:-.6px;line-height:1.1}
+.hud-dlv .addrchip{margin-left:auto;display:flex;align-items:center;gap:5px;min-width:0;max-width:62%;font-size:11.5px;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);transition:transform .15s,background .15s}
+.hud-dlv .addrchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .addrchip .i{width:13px;height:13px;flex:none;color:var(--kc)}
+.hud-dlv .addrchip:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.hud-dlv .addrchip:hover{background:var(--card2)}}
+.hud-dlv .cact{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-bottom:10px;padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--kc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--kc) 35%,transparent)}
+.hud-dlv .cq{display:flex;align-items:center;gap:8px;padding:9px 8px 9px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:border-color .15s}
+.hud-dlv .cq:focus-within{border-color:color-mix(in srgb,var(--kc) 60%,transparent)}
+.hud-dlv .cq input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:13px}
+.hud-dlv .cq input::placeholder{color:rgba(255,255,255,.38)}
+.hud-dlv .cq>.i{width:16px;height:16px;color:var(--kc);flex:none}
+.hud-dlv .csug{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px 8px 8px;border-radius:14px;background:var(--card2);animation:dl-stagein .25s var(--ease)}
+.hud-dlv .csug .tt b{white-space:normal}
+.hud-dlv .art{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--dc,#888) 24%,transparent),transparent 72%)}
+.hud-dlv .art .dart{width:84%;height:auto}
+.hud-dlv .art.xs{width:38px;height:38px;border-radius:10px}
+.hud-dlv .csrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:6px;padding:7px 10px 7px 8px;border-radius:14px;background:var(--card);transition:background .15s}
+@media (hover:hover) and (pointer:fine){.hud-dlv .csrow:hover{background:var(--card2)}}
+.hud-dlv .csrow .i.fl{width:15px;height:15px;transform:scaleX(-1);color:var(--mut);flex:none}
+.hud-dlv .cnone{font-size:11.5px;color:var(--mut);margin:8px 4px 0;line-height:1.45}
+.hud-dlv .cnote{font-size:11px;color:var(--mut);margin:12px 4px 0;line-height:1.45}
+.hud-dlv .addb{display:flex;align-items:center;gap:4px;padding:5px 6px 5px 9px;border-radius:999px;background:color-mix(in srgb,var(--kc) 18%,transparent);color:var(--ink);font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;transition:transform .15s,background .15s}
+.hud-dlv .addb .i{width:15px;height:15px;color:var(--kc);stroke-width:2.2}
+.hud-dlv .addb.sm{padding:5px}
+.hud-dlv .addb:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.hud-dlv .addb:hover{background:color-mix(in srgb,var(--kc) 30%,transparent)}}
+.hud-dlv .stp{display:inline-flex;align-items:center;border-radius:999px;background:var(--kc);color:var(--kink);flex:none}
+.hud-dlv .stp button{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;transition:transform .12s}
+.hud-dlv .stp button:active{transform:scale(.88)}
+.hud-dlv .stp .i{width:14px;height:14px;stroke-width:2.4}
+.hud-dlv .stp b{min-width:16px;text-align:center;font-size:12.5px;font-variant-numeric:tabular-nums}
+.hud-dlv .cchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -12px 0;padding:0 12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 16px),transparent)}
+.hud-dlv .cchips.wrap{flex-wrap:wrap;overflow:visible;margin:0;padding:0;-webkit-mask-image:none}
+.hud-dlv .cfoot{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:14px 2px 0;font-size:11px;color:var(--mut)}
+.hud-dlv .cfoot button{flex:none;font-size:11.5px;color:var(--kc);padding:4px 8px;border-radius:999px;background:color-mix(in srgb,var(--kc) 12%,transparent)}
+/* Запрос к модели: что HUD отправил и три шага */
+.hud-dlv .cgen{margin-top:12px;padding:12px;border-radius:18px;background:var(--card);border:1px dashed rgba(255,255,255,.16);animation:dl-stagein .3s var(--ease)}
+.hud-dlv .cgen>b{display:block;font-size:13.5px}
+.hud-dlv .cgen>small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.hud-dlv .cgen .sent{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.hud-dlv .cgen .sent span{font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--mut)}
+.hud-dlv .cgen ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--mut)}
+.hud-dlv .cgen li{display:flex;align-items:center;gap:8px}
+.hud-dlv .cgen li i{width:17px;height:17px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);flex:none;display:grid;place-items:center}
+.hud-dlv .cgen li i .i{width:11px;height:11px;stroke-width:3;color:var(--kink)}
+.hud-dlv .cgen li.done{color:var(--ink)}
+.hud-dlv .cgen li.done i{background:var(--kc);border-color:var(--kc);animation:dl-justpop .3s var(--ease)}
+.hud-dlv .skel{height:96px;margin-top:10px;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden;position:relative}
+.hud-dlv .skel>i{position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 14px,rgba(255,255,255,.04) 14px 28px)}
+.hud-dlv .skel.grid{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:none;border:0}
+.hud-dlv .skel.grid i{height:150px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+/* Витрина заведения: навес в полоску, вывеска и окошко с блюдами */
+.hud-dlv .store{display:block;width:100%;text-align:left;margin-top:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .15s,background .15s}
+.hud-dlv .store:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.hud-dlv .store:hover{background:var(--card2)}}
+.hud-dlv .awn{display:block;height:18px;position:relative;background:repeating-linear-gradient(90deg,var(--rc) 0 14px,color-mix(in srgb,var(--rc) 22%,#f4ede2) 14px 28px);transform-origin:50% 0;animation:dl-awn 2.2s ease-in-out infinite;animation-play-state:paused}
+.hud-dlv .awn::after{content:"";position:absolute;left:0;right:0;top:100%;height:6px;background:radial-gradient(circle at 7px 0,var(--rc) 6.2px,transparent 6.8px) 0 0/28px 6px repeat-x,radial-gradient(circle at 21px 0,color-mix(in srgb,var(--rc) 22%,#f4ede2) 6.2px,transparent 6.8px) 0 0/28px 6px repeat-x}
+@keyframes dl-awn{0%,100%{transform:perspective(300px) rotateX(0)}50%{transform:perspective(300px) rotateX(-22deg)}}
+.hud-dlv .store.shut .awn{height:7px;filter:grayscale(1) brightness(.55)}
+.hud-dlv .store.shut .awn::after{display:none}
+.hud-dlv .store.shut .slogo,.hud-dlv .store.shut .swin{filter:grayscale(.85);opacity:.6}
+.hud-dlv .sbx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;padding:14px 12px 12px}
+.hud-dlv .slogo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--rc);color:var(--rk);flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.hud-dlv .slogo.sm{width:30px;height:30px;border-radius:10px;font-size:14px}
+.hud-dlv .sn{min-width:0}
+.hud-dlv .sn b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .sn small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .smeta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;margin-top:9px;font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.hud-dlv .smeta>span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.hud-dlv .smeta .i{width:12px;height:12px}
+.hud-dlv .smeta b{color:var(--ink);font-weight:650}
+.hud-dlv .smeta span:first-child .i{color:#f2c94c;fill:#f2c94c}
+.hud-dlv .smeta .inc{color:var(--rc);font-weight:650}
+.hud-dlv .sstate{grid-column:1/-1;display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;color:#ff9d8a}
+.hud-dlv .sstate.soon{color:#f2c94c}
+.hud-dlv .sstate .i{width:13px;height:13px;flex:none}
+.hud-dlv .swin{grid-column:1/-1;display:flex;align-items:center;gap:4px;margin-top:10px;padding:6px 10px 6px 6px;border-radius:12px;background:rgba(0,0,0,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 8px 14px rgba(0,0,0,.25)}
+.hud-dlv .swin .dart{width:40px;height:40px;flex:none;animation:dl-bob 1.8s ease-in-out infinite;animation-play-state:paused}
+.hud-dlv .swin .dart:nth-child(2){animation-delay:-.6s}.hud-dlv .swin .dart:nth-child(3){animation-delay:-1.2s}
+@keyframes dl-bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.hud-dlv .swin small{margin-left:auto;font-size:11px;color:var(--mut);white-space:nowrap}
+/* Страница заведения */
+.hud-dlv .mhero{margin:0 -12px;padding:0 12px 4px;background:linear-gradient(color-mix(in srgb,var(--rc) 10%,transparent),transparent)}
+.hud-dlv .mhero .awn{margin:0 -12px;height:22px}
+.hud-dlv .msign{display:flex;align-items:center;gap:10px;padding:18px 0 0}
+.hud-dlv .msign .sn b{font-size:18px;letter-spacing:-.3px}
+.hud-dlv .mmeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.hud-dlv .mmeta span{padding:7px 8px;border-radius:12px;background:var(--card);min-width:0}
+.hud-dlv .mmeta b{display:flex;align-items:center;gap:3px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud-dlv .mmeta b .i{width:12px;height:12px;color:#f2c94c;fill:#f2c94c}
+.hud-dlv .mfree{display:flex;align-items:center;gap:6px;margin:8px 2px 0;font-size:11.5px;color:var(--mut)}
+.hud-dlv .mfree .i{width:14px;height:14px;color:var(--kc);flex:none}
+.hud-dlv .mmeta small{display:block;font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .dgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.hud-dlv .dish{display:flex;flex-direction:column;text-align:left;padding:6px 6px 8px;border-radius:16px;background:var(--card);border:1px solid var(--line);position:relative;min-width:0;transition:border-color .2s}
+.hud-dlv .dish.on{border-color:color-mix(in srgb,var(--kc) 55%,transparent)}
+.hud-dlv .dopen{display:flex;flex-direction:column;text-align:left;min-width:0;border-radius:12px}
+.hud-dlv .dish .art{width:100%;height:auto;aspect-ratio:1.15;border-radius:12px}
+.hud-dlv .dish .art .dart{width:66%;transition:scale .25s var(--ease)}
+.hud-dlv .dish b{font-size:12.5px;font-weight:600;line-height:1.25;margin:6px 2px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;overflow-wrap:break-word}
+.hud-dlv .dish small{font-size:11px;color:var(--mut);margin:2px 2px 0}
+.hud-dlv .dish .pr{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:auto;padding:8px 2px 0}
+.hud-dlv .dish .price{font-size:12.5px;font-weight:650;font-variant-numeric:tabular-nums}
+.hud-dlv .dish .inc{font-size:11.5px;color:var(--kc);font-weight:650}
+.hud-dlv .hit{position:absolute;top:10px;left:10px;z-index:1;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:6px;background:var(--kc);color:var(--kink)}
+@media (hover:hover) and (pointer:fine){.hud-dlv .dopen:hover .art .dart{scale:1.06}}
+.hud-dlv .dmy{border-style:dashed;border-color:rgba(255,255,255,.18);align-items:stretch;transition:background .15s}
+.hud-dlv .dmy .art .dart{opacity:.85}
+@media (hover:hover) and (pointer:fine){.hud-dlv .dmy:hover{background:var(--card2)}}
+.hud-dlv .dart .stm{animation:dl-stm 1.8s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-stm{0%,100%{translate:0 0;opacity:.35}50%{translate:0 -2px;opacity:1}}
+.hud-dlv .dart .bub{animation:dl-bub 1.6s ease-in infinite;animation-play-state:paused}
+@keyframes dl-bub{from{translate:0 2px;opacity:.2}to{translate:0 -6px;opacity:.9}}
+.hud-dlv .dart .flm{transform-box:fill-box;transform-origin:50% 100%;animation:dl-flm .9s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes dl-flm{from{scale:1 1}to{scale:.88 1.12}}
+.hud-dlv .dart .lv{transform-box:fill-box;transform-origin:50% 100%;animation:dl-lv 2.4s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-lv{0%,100%{rotate:0deg}25%{rotate:-3deg}75%{rotate:3deg}}
+.hud-dlv .dart .hnd{transform-box:view-box;transform-origin:24px 24px;animation:dl-spin 4s linear infinite;animation-play-state:paused}
+.hud-dlv .dart.sw8{transform-origin:50% 4%;animation:dl-sw8 2.4s ease-in-out infinite;animation-play-state:paused}
+@keyframes dl-sw8{0%,100%{rotate:0deg}25%{rotate:-4deg}75%{rotate:4deg}}
+/* Корзина внизу экрана */
+.hud-dlv .cbar{position:absolute;left:10px;right:10px;bottom:12px;z-index:5;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;border-radius:16px;background:var(--kc);color:var(--kink);font-weight:700;font-size:13px;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .15s}
+.hud-dlv .cbar:active{transform:scale(.98)}
+.hud-dlv .cbar .n{min-width:26px;height:26px;padding:0 6px;border-radius:9px;background:rgba(0,0,0,.18);display:grid;place-items:center;font-size:12.5px;font-variant-numeric:tabular-nums}
+.hud-dlv .cbar .t{min-width:0;flex:1;line-height:1.2}
+.hud-dlv .cbar .t small{display:block;font-size:10.5px;font-weight:500;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-dlv .cbar .s{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud-dlv .scr:is([data-just="c-quick"],[data-just="c-add"],[data-just="c-myadd"],[data-just="c-swapyes"],[data-just="c-gadd"]) .cbar .n{animation:dl-justpop .35s var(--ease)}
+/* Карточка снизу */
+.hud-dlv .csbg{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;animation:dl-cfade .2s ease-out}
+.hud-dlv .csbg.mid{align-items:center;padding:16px}
+@keyframes dl-cfade{from{opacity:0}}
+.hud-dlv .csheet{width:100%;max-height:90%;overflow-y:auto;scrollbar-width:none;background:var(--surf);border-radius:22px 22px 0 0;border-top:1px solid var(--line);padding:8px 14px 14px;animation:dl-csup .28s var(--ease)}
+@keyframes dl-csup{from{translate:0 40px;opacity:.4}}
+.hud-dlv .csheet .big{display:grid;place-items:center;height:140px;border-radius:16px;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--dc) 26%,transparent),transparent 70%)}
+.hud-dlv .csheet .big .dart{width:112px;height:112px}
+.hud-dlv .scr[data-just="c-col"] .csheet .big .dart{animation:dl-justpop .35s var(--ease)}
+.hud-dlv .shd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:8px}
+.hud-dlv .shd b{font-size:17px;font-weight:700;letter-spacing:-.2px;line-height:1.25;min-width:0;overflow-wrap:break-word}
+.hud-dlv .shd span{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud-dlv .shs{display:flex;align-items:center;gap:3px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:2px}
+.hud-dlv .shs .i{width:11px;height:11px;color:#f2c94c;fill:#f2c94c}
+.hud-dlv .optg{margin-top:12px}
+.hud-dlv .optg>small{display:block;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:0 2px 6px}
+.hud-dlv .opts{display:flex;flex-wrap:wrap;gap:6px}
+.hud-dlv .opts button{padding:7px 11px;border-radius:12px;background:var(--card);border:1.5px solid transparent;font-size:12px;transition:border-color .15s,background .15s,transform .12s}
+.hud-dlv .opts button:active{transform:scale(.95)}
+.hud-dlv .opts button.on{border-color:var(--kc);background:color-mix(in srgb,var(--kc) 16%,transparent)}
+.hud-dlv .opts button em{font-style:normal;color:var(--mut);margin-left:5px;font-variant-numeric:tabular-nums}
+.hud-dlv .opts.sw button{padding:4px;border-radius:50%}
+.hud-dlv .opts.sw i{display:block;width:24px;height:24px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.hud-dlv .shcta{display:flex;align-items:center;gap:8px;margin-top:14px}
+.hud-dlv .shcta .fab{flex:1;min-width:0}
+.hud-dlv .fab[disabled]{opacity:.45;cursor:default}
+.hud-dlv .csheet .field{margin-top:12px}
+.hud-dlv .cdlg{width:100%;padding:16px;border-radius:20px;background:var(--surf);border:1px solid var(--line);animation:dl-justpop .3s var(--ease)}
+.hud-dlv .cdlg b{display:block;font-size:15px}
+.hud-dlv .cdlg small{display:block;font-size:12px;color:var(--mut);margin-top:4px;line-height:1.45}
+.hud-dlv .cdlg .row2{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.hud-dlv .cdlg .chip{padding:10px;border-radius:14px;text-align:center}
+/* «Товары»: витрина как в приложении. Градиенты — только подборка, картинки товаров и большая картинка в карточке */
+.hud-dlv .crail{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:14px -12px 0;padding:2px 8px}
+.hud-dlv .cc{flex:none;width:62px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0;border-radius:14px;transition:transform .15s}
+.hud-dlv .cc:active{transform:scale(.96)}
+.hud-dlv .cci{position:relative;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--dc) 18%,var(--card));box-shadow:0 0 0 1.5px transparent;transition:box-shadow .2s}
+.hud-dlv .cci .dart{width:34px;height:34px;transition:translate .25s var(--ease)}
+.hud-dlv .cci>.i{width:22px;height:22px;color:var(--kc)}
+.hud-dlv .cci em{position:absolute;top:-2px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--kc);color:var(--kink);font-size:10px;font-weight:700;line-height:17px;font-style:normal;text-align:center;font-variant-numeric:tabular-nums}
+.hud-dlv .cc small{font-size:10.5px;line-height:1.2;color:var(--mut);text-align:center;max-width:60px}
+.hud-dlv .cc.on .cci{box-shadow:0 0 0 2px var(--kc)}
+.hud-dlv .cc.on small{color:var(--ink);font-weight:600}
+@media (hover:hover) and (pointer:fine){.hud-dlv .cc:hover .cci .dart{translate:0 -2px}}
+.hud-dlv .scr[data-just="c-cat"] .cc.on .cci{animation:dl-justpop .35s var(--ease)}
+.hud-dlv .scr[data-just="c-cat"] .pgrid .pcard,.hud-dlv .scr[data-just="c-sort"] .pgrid .pcard{animation:dl-stagein .3s var(--ease) both}
+.hud-dlv .scr[data-just="c-cat"] .pgrid .pcard:nth-child(2),.hud-dlv .scr[data-just="c-sort"] .pgrid .pcard:nth-child(2){animation-delay:.04s}
+.hud-dlv .scr[data-just="c-cat"] .pgrid .pcard:nth-child(n+3),.hud-dlv .scr[data-just="c-sort"] .pgrid .pcard:nth-child(n+3){animation-delay:.08s}
+.hud-dlv .pbanner{display:flex;align-items:center;gap:6px;width:100%;text-align:left;margin-top:12px;padding:14px 8px 14px 14px;border-radius:20px;background:linear-gradient(135deg,#7b62e8,#463796);color:#fff;transition:transform .15s,box-shadow .2s}
+.hud-dlv .pbanner:active{transform:scale(.98)}
+.hud-dlv .pbanner.on{box-shadow:0 0 0 2px #cfc4ff}
+.hud-dlv .pbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hud-dlv .pbt small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.78}
+.hud-dlv .pbt b{font-size:16px;line-height:1.2;font-weight:750;text-wrap:balance}
+.hud-dlv .pbt em{font-style:normal;font-size:11.5px;opacity:.82;line-height:1.3}
+.hud-dlv .pbgo{display:inline-flex;align-items:center;gap:3px;align-self:flex-start;margin-top:9px;padding:5px 8px 5px 10px;border-radius:999px;background:rgba(255,255,255,.18);font-size:11.5px;font-weight:650;white-space:nowrap}
+.hud-dlv .pbgo .i{width:12px;height:12px;transform:scaleX(-1)}
+.hud-dlv .pba{position:relative;width:86px;height:84px;flex:none}
+.hud-dlv .pba .dart{position:absolute;width:46px;height:46px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:dl-bob 1.8s ease-in-out infinite;animation-play-state:paused}
+.hud-dlv .pba .dart:nth-child(1){left:0;top:2px;rotate:-10deg}
+.hud-dlv .pba .dart:nth-child(2){right:0;top:0;rotate:8deg;animation-delay:-.6s}
+.hud-dlv .pba .dart:nth-child(3){left:20px;bottom:0;animation-delay:-1.2s}
+.hud-dlv .phead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 2px 0}
+.hud-dlv .phead b{font-size:17px;font-weight:750;letter-spacing:-.2px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud-dlv .phead small{font-size:11.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hud-dlv .gd .cchips{-webkit-mask-image:none;mask-image:none}
+.hud-dlv .cchips.sorts{margin-top:8px}
+.hud-dlv .pcard{display:flex;flex-direction:column;position:relative;min-width:0;padding:4px 4px 8px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:border-color .2s}
+.hud-dlv .pcard.on{border-color:color-mix(in srgb,var(--kc) 55%,transparent)}
+.hud-dlv .pcard .dopen{position:relative;display:block}
+.hud-dlv .pcard .art{width:100%;height:auto;aspect-ratio:1;border-radius:12px;background:radial-gradient(circle at 50% 44%,color-mix(in srgb,var(--dc) 32%,transparent),transparent 72%)}
+.hud-dlv .pcard .art .dart{width:64%;transition:scale .25s var(--ease)}
+@media (hover:hover) and (pointer:fine){.hud-dlv .pcard .dopen:hover .art .dart{scale:1.06}}
+.hud-dlv .sale,.hud-dlv .pcard .hit{position:absolute;left:6px;bottom:6px;top:auto;padding:2px 6px;border-radius:7px;font-size:10px;font-weight:750;font-variant-numeric:tabular-nums}
+.hud-dlv .sale{background:#e0503a;color:#fff}
+.hud-dlv .fav{position:absolute;top:8px;right:8px;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(15,16,23,.6);color:rgba(255,255,255,.82);transition:color .15s,transform .15s}
+.hud-dlv .fav .i{width:16px;height:16px}
+.hud-dlv .fav.on{color:#ff6b8a}
+.hud-dlv .fav.on .i{fill:currentColor}
+.hud-dlv .fav:active{transform:scale(.9)}
+.hud-dlv .scr[data-just="c-fav"] .fav.just .i{animation:dl-justpop .4s var(--ease)}
+.hud-dlv .pp{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 5px;margin:8px 4px 0;font-variant-numeric:tabular-nums}
+.hud-dlv .pp b{font-size:14.5px;font-weight:750}
+.hud-dlv .pp s{font-size:11px;color:var(--mut)}
+.hud-dlv .pn{font-size:12px;line-height:1.3;margin:2px 4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;overflow-wrap:break-word}
+.hud-dlv .prt{display:flex;align-items:center;gap:3px;margin:4px 4px 0;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud-dlv .prt .i{width:11px;height:11px;color:#f2c94c;fill:#f2c94c;flex:none}
+.hud-dlv .prt i{font-style:normal;color:var(--mut)}
+.hud-dlv .sws{display:flex;gap:4px;margin:6px 4px 0}
+.hud-dlv .sws i{width:11px;height:11px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.hud-dlv .pfoot{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:auto;padding:8px 0 0 4px}
+.hud-dlv .pw{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--kc);white-space:nowrap;min-width:0;overflow:hidden}
+.hud-dlv .pw .i{width:13px;height:13px;flex:none}
+.hud-dlv .pbtn{display:flex;align-items:center;gap:4px;flex:none}
+.hud-dlv .pbtn .inc{font-size:11.5px;color:var(--kc);font-weight:650;font-variant-numeric:tabular-nums}
+.hud-dlv .pbtn .addb.sm{padding:6px}
+.hud-dlv .pbtn .stp button{width:26px;height:26px}
+.hud-dlv .csheet .big{position:relative}
+.hud-dlv .csheet .big .fav{top:10px;right:10px}
+.hud-dlv .shp{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:10px;font-variant-numeric:tabular-nums}
+.hud-dlv .shp b{font-size:20px;font-weight:750}
+.hud-dlv .shp s{color:var(--mut);font-size:12.5px}
+.hud-dlv .shp em{font-style:normal;font-size:11px;font-weight:750;padding:2px 6px;border-radius:7px;background:#e0503a;color:#fff}
+.hud-dlv .shwhen{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--card);font-size:12px;line-height:1.35}
+.hud-dlv .shwhen .i{width:16px;height:16px;color:var(--kc);flex:none}
+.hud-dlv .skel.rail{height:auto;display:flex;gap:12px;background:none;border:0;overflow:hidden}
+.hud-dlv .skel.rail>i{position:static;flex:none;width:50px;height:50px;border-radius:50%;background:var(--card);border:1px solid var(--line)}
+.hud-dlv .skel.ban{height:112px}
+/* Корзина */
+.hud-dlv .crest{display:flex;align-items:center;gap:10px;padding:8px 2px 12px}
+.hud-dlv .ccrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.hud-dlv .ccrow .tt b{white-space:normal;font-size:13px;line-height:1.3}
+.hud-dlv .ccrow .tt small{white-space:normal;line-height:1.35}
+.hud-dlv .ccrow .tt em{display:block;font-style:normal;font-size:12.5px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
+.hud-dlv .cmore{display:flex;align-items:center;gap:6px;margin-top:4px;padding:8px 2px;font-size:12.5px;color:var(--kc)}
+.hud-dlv .cmore .i{width:15px;height:15px}
+.hud-dlv .chint{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:10px 12px;border-radius:14px;background:rgba(242,201,76,.1);font-size:12px;line-height:1.4}
+.hud-dlv .chint>.i{width:16px;height:16px;color:#f2c94c;flex:none}
+.hud-dlv .chint>span{flex:1;min-width:150px}
+.hud-dlv .chint.soft{background:var(--card)}
+.hud-dlv .chint .chip{white-space:normal;text-align:left}
+.hud-dlv .crow2{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:6px 6px 6px 12px;border-radius:14px;background:var(--card);font-size:12.5px}
+.hud-dlv .cpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.hud-dlv .cpick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px;border-radius:14px;background:var(--card);border:1.5px solid transparent;text-align:left;transition:border-color .15s}
+.hud-dlv .cpick button.on{border-color:var(--kc)}
+.hud-dlv .cpick b{font-size:12.5px;line-height:1.25}
+.hud-dlv .cpick small{font-size:10.5px;color:var(--mut);line-height:1.3}
+.hud-dlv .cpick em{font-style:normal;font-size:11.5px;color:var(--kc);font-weight:600}
+.hud-dlv .capp .sv.on{border-color:var(--kc)}
+.hud-dlv .csum{margin-top:14px;padding:12px;border-radius:16px;background:var(--card);font-size:12.5px;font-variant-numeric:tabular-nums}
+.hud-dlv .csum>div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;color:var(--mut)}
+.hud-dlv .csum .tot{color:var(--ink);padding-top:8px;margin-top:6px;border-top:1px dashed rgba(255,255,255,.14);font-size:14px}
+.hud-dlv .csum .tot b{font-size:16px}
+.hud-dlv .csum .cwal{align-items:center;gap:6px;margin-top:6px;font-size:11.5px}
+.hud-dlv .csum .cwal .i{width:14px;height:14px;flex:none;color:#7aa8ff}
+.hud-dlv .csum .cwal span:nth-child(2){flex:1}
+.hud-dlv .csum>small{display:block;font-size:11px;color:var(--mut);margin-top:6px;line-height:1.4}
+.hud-dlv .ccta{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:20px 12px 14px;background:linear-gradient(rgba(15,16,23,0),#111219 18px)}
+/* В «Товарах» градиенты только у трёх главных: лифт, картинки товаров, большая картинка в карточке */
+.hud-dlv .gd .csug .art,.hud-dlv .gd .csrow .art,.hud-dlv .gd .ccrow .art{background:color-mix(in srgb,var(--dc,#8d939d) 16%,transparent)}
+.hud-dlv .gd .ccta{background:#111219;border-top:1px solid var(--line);padding-top:12px}
+.hud-dlv .gd .skel>i{background:rgba(255,255,255,.06)}
+.hud-dlv .capp .sw{background:color-mix(in srgb,var(--kc) 10%,transparent)}
+.hud-dlv .capp .sw.on .tg{background:var(--kc)}
+.hud-dlv .capp .rcp button.on{border-color:var(--kc)}
+@media (prefers-reduced-motion:reduce){.hud-dlv .awn,.hud-dlv .swin .dart,.hud-dlv .dart .stm,.hud-dlv .dart .bub,.hud-dlv .dart .flm,.hud-dlv .dart .lv,.hud-dlv .dart .hnd,.hud-dlv .dart.sw8,.hud-dlv .pba .dart{animation:none}.hud-dlv .csbg,.hud-dlv .csheet,.hud-dlv .cgen,.hud-dlv .csug,.hud-dlv .cdlg{animation:dl-cfade .2s ease-out}}
+.hud-dlv .badge{position:absolute;top:-4px;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5535e;color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.hud-dlv .callov{position:absolute;inset:0;z-index:5;background:linear-gradient(170deg,#1b1d28,#0b0c12);display:flex;flex-direction:column;align-items:center;padding:70px 20px 40px;text-align:center}
+.hud-dlv .callov .ava{width:84px;height:84px;font-size:30px;margin-bottom:14px}
+.hud-dlv .callov b{font-size:22px;font-weight:600}
+.hud-dlv .callov small{color:var(--mut);font-size:13px;margin-top:4px}
+.hud-dlv .callov .btns{margin-top:auto;display:flex;gap:56px}
+.hud-dlv .callov .btns button{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;transition:transform .15s}
+.hud-dlv .callov .btns button:active{transform:scale(.96)}
+.hud-dlv .callov .no{background:#e5535e}.hud-dlv .callov .yes{background:#43b56b}
+.hud-dlv .callov .btns .i{width:26px;height:26px;color:#fff}
+.hud-dlv .callov .no .i{transform:rotate(135deg)}
+.hud-dlv .wbal{padding:14px;border-radius:16px;background:linear-gradient(150deg,rgba(222,133,159,.28),rgba(77,148,255,.14));margin-bottom:4px}
+.hud-dlv .wbal small{display:block;font-size:11px;color:rgba(255,255,255,.7)}
+.hud-dlv .wbal b{font-size:26px;font-variant-numeric:tabular-nums}
+.hud-dlv .sec{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:12px 2px 6px}
+.hud-dlv .plus{color:#8fd9a8!important}.hud-dlv .minus{color:var(--ink)!important}
+/* Окно «Собрать витрину / каталог» (render/delivery-gen.js): основа — окно праздников. */
+.hud-shopgen-scene{display:flex;flex-wrap:wrap;gap:6px}
+.hud-shopgen-scene span{max-width:100%;padding:3px 10px;border-radius:999px;font-size:12px;line-height:1.35;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);overflow-wrap:anywhere}
+.hud-shopgen .hud-holgen-list.hud-shopgen-list > li{grid-template-columns:auto minmax(0,1fr) auto}
+.hud-shopgen-art{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--dc,#888) 20%,rgba(0,0,0,.25));border:1px solid color-mix(in srgb,var(--dc,#888) 30%,transparent)}
+.hud-shopgen-art svg{width:34px;height:34px;display:block}
+.hud-shopgen-list{max-height:min(46vh,420px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+/* Название приложения уже в шапке телефона HUD: на главном экране «Еды» и
+   «Товаров» остаётся только адрес — во всю ширину, без обрезки. */
+.hud-dlv .ctop:has(> .addrchip) > b{display:none}
+.hud-dlv .ctop:has(> .addrchip) .addrchip{margin-left:0;max-width:100%}
+/* Узкая карточка телефона (~215px): заголовок подборки мельче, слова не рвутся посередине. */
+.hud-dlv{container-type:inline-size}
+@container (max-width: 260px){
+  .hud-dlv .pbt b{font-size:14px;hyphens:auto}
+}
+/* Штраф в чужом телефоне или в старой карточке: оплатить нельзя — только отметка. */
+.hud-dlv .fine .due{display:inline-block;margin-top:10px;padding:4px 9px;border-radius:999px;border:1px dashed rgba(229,83,94,.5);color:#ff9aa2;font-size:11px;font-weight:650;letter-spacing:.04em}

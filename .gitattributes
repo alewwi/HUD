@@ -1,0 +1,2 @@
+# Patches for other extensions are applied with git apply: keep LF on Windows checkouts too.
+*.patch -text

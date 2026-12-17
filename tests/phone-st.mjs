@@ -401,6 +401,47 @@ for (const сообщение of [false, true]) {
   const css = PS.правилоОбоев('abc', { gl: { k1: путь, k2: '/user/files/hud-photo-a.webp");}*{x:url("', k3: 'data:image/jpeg;base64,AAAA' } });
   проверить('галерея: файл и старый base64 показываются, чужой путь — нет', css.includes(`url("${путь}")`) && css.includes('data:image/jpeg;base64,AAAA') && !css.includes('k2'));
 }
+// --- Ness Fork 2.60.0-ness.42: без getRpMessageTimes, с платежами и кредитами ---
+{
+  const BF = await м('render/bank-feed.js');
+  const мета = контекст.chatMetadata;
+  const ness = { ...фейк, getRpMessageTimes: undefined, getThreadList: () => [
+    { key: 'лиза', name: 'Лиза', isGroup: false, members: [], unread: 0, messages: [
+      { dir: 'in', from: 'Лиза', text: 'Вчерашнее', idx: 1, time: new Date(2030, 1, 28, 22, 10) },
+      { dir: 'in', from: 'Лиза', text: 'Сегодня', idx: 3, time: T(20, 55) },
+    ] },
+    { key: 'group:кафе', name: 'Кафе', isGroup: true, members: ['Лиза', 'Глеб'], unread: 0, messages: [
+      { dir: 'system', groupEvent: { id: 'e1' }, text: 'Лиза добавила Глеба', idx: 1, eventId: 'e1' },
+      { dir: 'in', from: 'Лиза', text: 'Всем привет', idx: 3, time: T(20, 50) },
+    ] },
+  ] };
+  контекст.chatMetadata = { glassphone: { lastRead: {}, bank: { balance: 5000, currency: 'RUB',
+    recurring: [{ id: 'r1', name: 'Интернет', amount: 600, repeat: 'monthly', day: 12, category: 'связь' }, { id: 'r2', name: 'Билеты', amount: 3000, repeat: 'once', date: '2030-03-20' }],
+    loans: [{ id: 'l1', name: 'Кредит на ноутбук', monthly: 4200, remaining: 30000, rate: 0.18, day: 25, paidOff: false }, { id: 'l2', name: 'Старый', monthly: 1000, remaining: 0, paidOff: true, day: 3 }],
+    transactions: [
+      { id: 't2', amount: -450, label: 'Кофейня', category: 'еда', time: T(21, 5).getTime() },
+      { id: 't1', amount: 2000, label: 'Перевод от мамы', category: 'доход', time: T(19, 10).getTime() },
+    ] } } };
+  L.задатьМодульPhoneST(ness);
+  settings.phoneOwner = 'user';
+  const чаты = L.перепискиPhoneST();
+  проверить('Ness Fork: сообщение прошлого дня подписано датой, а не одними часами', JSON.stringify(чаты['Лиза'].messages).includes('28.02, 22:10'), JSON.stringify(чаты['Лиза'].messages));
+  проверить('Ness Fork: событие группы — не сообщение', чаты['Кафе'].messages.length === 1 && !JSON.stringify(чаты['Кафе']).includes('добавила'), JSON.stringify(чаты['Кафе']));
+  const кош = L.кошелёкPhoneST();
+  проверить('платежи и кредит Phone-ST — счета плана банка (разовый и закрытый — нет)', JSON.stringify(кош.bills) === JSON.stringify([{ title: 'Интернет', amount: '-600', days: '12', kind: '' }, { title: 'Кредит на ноутбук', amount: '-4200', days: '25', kind: 'loan' }]), JSON.stringify(кош.bills));
+  проверить('счета Phone-ST не уходят в JSON для модели (снимок их снимает вместе с wl)', !Object.keys(кош).includes('income'));
+  const ходы = BF.ходыКошелька(3, 'Вера', кош, 'Пт, 01.03.2030', чат);
+  const перевод = ходы.find(х => (х.wl.trx || []).some(о => о.ti === 'Перевод от мамы'));
+  проверить('операции Phone-ST разложены по своим ходам, план — в последнем', ходы.length >= 2 && перевод && перевод !== ходы[ходы.length - 1] && ходы[ходы.length - 1].wl.trx.every(о => о.ti !== 'Перевод от мамы') && ходы[ходы.length - 1].wl.bil.length === 2, JSON.stringify(ходы));
+  const LG = await м('render/wallet-plan-logic.js');
+  const ходы15 = BF.ходыКошелька(3, 'Вера', кош, 'Пт, 15.03.2030', чат);
+  const св = LG.сверка(ходы15);
+  const инет = св.выплаты.find(в => в.пункт.ti === 'Интернет');
+  проверить('счёт Phone-ST за 12-е не оплачен к 15-му — просрочен, как в напоминаниях телефона', инет && инет.статус === 'late' && св.выплаты.every(в => new Date(в.t).getUTCMonth() === 2), JSON.stringify(св.выплаты.map(в => [в.пункт.ti, new Date(в.t).toISOString().slice(0, 10), в.статус])));
+  const PL = await м('phone-st-link.js');
+  проверить('патч +hud.english.1 узнаём как устаревший', typeof PL.патчPhoneSTУстарел === 'function' && !PL.патчPhoneSTУстарел({ supportsHudEnglishPrompt: true }));
+  контекст.chatMetadata = мета;
+}
 L.задатьМодульPhoneST(null);
 settings.phoneOwner = 'char';
 console.log(`\nпроверок: ${проб}, провалов: ${провалов}`);

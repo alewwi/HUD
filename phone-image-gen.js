@@ -1,11 +1,11 @@
 // TavernOS HUD © 2026 alewwi — GNU AGPL-3.0, see LICENSE and NOTICE.md.
-import { генераторPhoneST, обновитьКнопкиФото, нуженПатчPhoneST } from './phone-st-link.js?v=23.90.86-species.1';
-import { т } from './i18n.js?v=23.90.86-species.1';
+import { генераторPhoneST, обновитьКнопкиФото, нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.90.87-species.1';
+import { т } from './i18n.js?v=23.90.87-species.1';
 
-import { namesLikelySame } from './names.js?v=23.90.86-species.1';
-import { flattenFieldValue, снятьЗаглушки } from './utils.js?v=23.90.86-species.1';
-import { фотоПоИмени } from './avatars.js?v=23.90.86-species.1';
-import { имяФайлаСнимка } from './user-chat.js?v=23.90.86-species.1';
+import { namesLikelySame } from './names.js?v=23.90.87-species.1';
+import { flattenFieldValue, снятьЗаглушки } from './utils.js?v=23.90.87-species.1';
+import { фотоПоИмени } from './avatars.js?v=23.90.87-species.1';
+import { имяФайлаСнимка } from './user-chat.js?v=23.90.87-species.1';
 
 // Снимок получает только явно выбранные детали, без истории чата.
 export function параметрыКадра({ описание, автор, игрок, сообщение, адресатИгрок = false, окружение = '', имя = '', внешность = '', одежда = '' }) {
@@ -170,6 +170,11 @@ export function показатьДеталиКадра(кнопка, отпра�
   безПатча.hidden = true;
   блок.prepend(безПатча);
   void обновитьКнопкиФото().then(api => {
+    if (патчPhoneSTУстарел(api)) {
+      безПатча.textContent = т('В Phone-ST старый патч HUD (+hud.english.1): фото не пройдут, если стиль Phone-ST написан по-русски. Новый патч и как его поставить — в папке integrations/phone-st.');
+      безПатча.hidden = false;
+      return;
+    }
     if (!нуженПатчPhoneST(api)) return;
     безПатча.textContent = т('Phone-ST без патча HUD: пишите описание и детали кадра по-английски. Патч лежит в папке integrations/phone-st.');
     безПатча.hidden = false;
