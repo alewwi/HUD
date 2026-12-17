@@ -1,11 +1,11 @@
 // TavernOS HUD © 2026 alewwi — GNU AGPL-3.0, see LICENSE and NOTICE.md.
-import { генераторPhoneST, обновитьКнопкиФото, нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.90.88';
-import { т } from './i18n.js?v=23.90.88';
+import { генераторPhoneST, обновитьКнопкиФото, нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.90.89';
+import { т } from './i18n.js?v=23.90.89';
 
-import { namesLikelySame } from './names.js?v=23.90.88';
-import { flattenFieldValue, снятьЗаглушки } from './utils.js?v=23.90.88';
-import { фотоПоИмени } from './avatars.js?v=23.90.88';
-import { имяФайлаСнимка } from './user-chat.js?v=23.90.88';
+import { namesLikelySame } from './names.js?v=23.90.89';
+import { flattenFieldValue, снятьЗаглушки } from './utils.js?v=23.90.89';
+import { фотоПоИмени } from './avatars.js?v=23.90.89';
+import { имяФайлаСнимка } from './user-chat.js?v=23.90.89';
 
 // Снимок получает только явно выбранные детали, без истории чата.
 export function параметрыКадра({ описание, автор, игрок, сообщение, адресатИгрок = false, окружение = '', имя = '', внешность = '', одежда = '' }) {

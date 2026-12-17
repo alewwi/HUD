@@ -35,7 +35,9 @@ const г = await м('render/phone-extra.js');
   const ч = н.чистыйВид({ phoneDevice: 'android', phoneAccent: '#112233', phoneGlow: 'off', phoneIconsView: 'x', enablePhone: false, phoneFont: 'a;}</style>', phoneThemeAuto: 'yes' });
   проверить('свой вид берёт только ключи вида', ч.phoneDevice === 'android' && ч.phoneAccent === '#112233' && !('phoneGlow' in ч) && !('phoneIconsView' in ч) && !('enablePhone' in ч) && !('phoneFont' in ч), JSON.stringify(ч));
   проверить('наследование темы — только настоящее true', ч.phoneThemeAuto === false && н.чистыйВид({ phoneThemeAuto: true }).phoneThemeAuto === true);
-  проверить('свечение и набор значков остаются общими', !н.КЛЮЧИ_ВИДА.includes('phoneGlow') && !н.КЛЮЧИ_ВИДА.includes('phoneIconsView') && н.КЛЮЧИ_ВИДА.includes('phoneDevice') && н.КЛЮЧИ_ВИДА.includes('phoneBubbleStyle'));
+  // Набор значков — свой у каждого телефона (Vamp на одном не ставится другому); свечение — общее.
+  проверить('свечение общее, набор значков — свой', !н.КЛЮЧИ_ВИДА.includes('phoneGlow') && н.КЛЮЧИ_ВИДА.includes('phoneIconsView') && н.КЛЮЧИ_ВИДА.includes('phoneDevice') && н.КЛЮЧИ_ВИДА.includes('phoneBubbleStyle'));
+  проверить('свой набор значков — только из списка наборов', н.чистыйВид({ phoneIconsView: 'vamp' }).phoneIconsView === 'vamp' && !('phoneIconsView' in н.чистыйВид({ phoneIconsView: 'x' })) && !('phoneIconsView' in н.чистыйВид({ phoneIconsView: 'constructor' })));
 }
 
 // --- Метки на вкладке телефона ----------------------------------------------------

@@ -14,10 +14,10 @@
 // фон. Кожа на портретах остаётся живой. Только свой набор в своей теме с
 // родными цветами показывается как нарисован.
 
-import { settings, темаВида } from '../settings.js?v=23.90.88';
-import { эпоха, явнаяМагия } from '../era.js?v=23.90.88';
-import { видБлока } from './views.js?v=23.90.88';
-import { getTheme } from '../themes.js?v=23.90.88';
+import { settings, темаВида } from '../settings.js?v=23.90.89';
+import { эпоха, явнаяМагия } from '../era.js?v=23.90.89';
+import { видБлока } from './views.js?v=23.90.89';
+import { getTheme } from '../themes.js?v=23.90.89';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const НАБОРЫ = ['kawaii', 'academia', 'vamp', 'cyberpunk', 'noir', 'medieval', 'fantasy', 'mafia', 'web1', 'cottage', 'ice', 'ocean', 'steampunk', 'dieselpunk', 'solarpunk', 'biopunk', 'spaceopera', 'japan', 'egypt', 'western', 'pirate', 'witch', 'voodoo', 'spacehorror', 'darkroom', 'teaparty', 'bujo'];
@@ -32,9 +32,12 @@ const едет = new Map();        // имя → Promise
 let общееГотово = null;
 let стилиОбщие = '';
 
-/** Какой набор сейчас нужен: имя или '' — обычные значки. */
-export function наборТелефона() {
-  const вид = видБлока('phoneIconsView');
+/**
+ * Какой набор сейчас нужен: имя или '' — обычные значки. свой — набор
+ * телефона со своим видом («Только этот», render/phone-settings.js); без него — общий.
+ */
+export function наборТелефона(свой) {
+  const вид = видБлока('phoneIconsView', свой || undefined);
   if (вид === 'plain') return '';
   // Современное фэнтези с явной магией на «Авто» — набор «Фэнтези», если у темы набор не колдовской сам.
   const имя = вид === 'auto' ? (эпоха() === 'fantasy-modern' && явнаяМагия() && !ЧАРОДЕЙСКИЕ.includes(темаВида()) ? 'fantasy' : темаВида()) : вид;
@@ -220,29 +223,34 @@ function разметка(имя, id) {
   return `<svg class="hud-pi fam-${н.сем} th-${имя}${р.светлая ? ' is-light' : ''}${р.наТеме ? ' on-theme' : ''} i-${id}" viewBox="0 0 120 120" aria-hidden="true">${тело}</svg>`;
 }
 
-/** Значок приложения. плоский — обычный значок: он же, пока набор не приехал. */
-export function значокПриложения(id, плоский) {
-  const имя = наборТелефона();
+/** Значок приложения. плоский — обычный значок: он же, пока набор не приехал. свой — как у наборТелефона. */
+export function значокПриложения(id, плоский, свой) {
+  const имя = наборТелефона(свой);
   if (!имя) return плоский;
   if (!загружено.has(имя)) { загрузить(имя); return плоский; }
   return разметка(имя, id) || плоский;
 }
-export const естьНабор = () => { const имя = наборТелефона(); return !!имя && загружено.has(имя); };
+export const естьНабор = (свой) => { const имя = наборТелефона(свой); return !!имя && загружено.has(имя); };
+// Свой набор телефона — на его вкладке (data-pi-view, атрибутыТелефона в phone-settings.js).
+const свойУзла = (узел) => { const в = узел.closest && узел.closest('[data-pi-view]'); return в ? в.dataset.piView : undefined; };
 
 /** Поменялась тема или набор: значки на экране — на нужные, без пересборки карточек. */
 export function обновитьЗначки() {
-  const имя = наборТелефона();
-  if (имя && !загружено.has(имя)) { загрузить(имя); return; }
   // Отпечаток нарисованного: набор и цвета, которыми он раскрашен. Тот же —
   // значок не трогаем: функция зовётся при каждой правке вида (applyThemeColors),
   // а замена разметки — пересчёт стилей и работа наблюдателей.
   // Нет значков на странице — набор и не раскрашиваем (это переписало бы стили).
   // И образцы в настройках телефона (.hud-pprev, data-pi-app): раньше набор,
   // который ещё ехал при выборе, в образце так и не появлялся.
+  // Набор у каждого телефона может быть свой: считаем его по кнопке.
   const кнопки = document.querySelectorAll('.hud-phone-app[data-phone-app], .hud-pprev .hud-phone-app[data-pi-app]');
   if (!кнопки.length) return;
-  const отпечаток = имя ? имя + '|' + подготовить(имя).ключ : '';
+  const отпечатки = new Map();
   for (const кнопка of кнопки) {
+    const имя = наборТелефона(свойУзла(кнопка));
+    if (имя && !загружено.has(имя)) { загрузить(имя); continue; }
+    if (!отпечатки.has(имя)) отпечатки.set(имя, имя ? имя + '|' + подготовить(имя).ключ : '');
+    const отпечаток = отпечатки.get(имя);
     const место = кнопка.querySelector(':scope > span');
     if (!место) continue;
     const был = место.querySelector(':scope > svg.hud-pi');

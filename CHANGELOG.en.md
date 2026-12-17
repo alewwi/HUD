@@ -4,6 +4,10 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.89 — 2026-12-17
+
+- Each phone now keeps its own icon set. "App icons" used to be shared: if you picked, say, Vamp on the character's phone, the same set also went onto your phone, and the two could not look different. Now press "This one only" in the phone settings and pick a set: it stays on that phone in this chat, and the other phone keeps its own. "For everyone" brings back the shared set. The previews in the settings show that phone's own set.
+
 ## 23.90.88 — 2026-12-17
 
 - The floating phone (the "Phone" button over the chat) fits the window height right away. The unlocked phone used to be two frame widths taller than the locked one: after unlocking it grew past the window edge, and the window had to be scrolled a little.
