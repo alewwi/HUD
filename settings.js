@@ -55,6 +55,8 @@ export const defaultSettings = {
   phoneAppTrips: true,
   phoneAppFood: true,
   phoneAppGoods: true,
+  // «Дом» (render/home.js): жильё и коммунальные счета владельца телефона.
+  phoneAppHome: true,
   phoneAppSettings: true,
   // Значки приложений: auto — набор темы, plain — обычные, иначе имя набора.
   phoneIconsView: 'auto',

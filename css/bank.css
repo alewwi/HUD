@@ -369,7 +369,8 @@
 
 /* --- Баланс и график --- */
 .hud-bank-balance { display: flex; flex-direction: column; gap: 2px; padding: 11px 12px 9px; border-radius: 20px; }
-.hud-bank-balance-top { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+/* На телефоне «+65 200 с 1 октября» не влезала рядом с «Баланс» и обрезалась — переносится. */
+.hud-bank-balance-top { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 8px; }
 .hud-bank-balance-top small { font-size: 10.5px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
 .hud-bank-trend { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px 2px 5px; border-radius: 999px; font-size: 10.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums;
   color: var(--in); background: color-mix(in srgb, var(--in) 14%, transparent); }
@@ -387,6 +388,9 @@
 .hud-bank-dot.is-last::after { content: ''; position: absolute; inset: 8px; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0; animation: hud-bank-pulse 1.8s ease-out infinite paused; }
 .hud-bank-dot.is-picked::before { inset: 6px; }
 .hud-bank-say.is-spark { margin: 2px 0 0; }
+/* Смена года на графике (таймскип): пунктир через весь график и год сверху. */
+.hud-bank-spark-yr { position: absolute; left: var(--x); top: -6px; bottom: 0; width: 0; padding-left: 3px; border-left: 1px dashed color-mix(in srgb, currentColor 45%, transparent);
+  font: 600 9px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .02em; white-space: nowrap; color: color-mix(in srgb, currentColor 80%, transparent); pointer-events: none; }
 
 /* --- Разделы --- */
 .hud-bank-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }

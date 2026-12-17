@@ -9,14 +9,14 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.90.89';
-import { settings } from '../settings.js?v=23.90.89';
-import { namesLikelySame } from '../names.js?v=23.90.89';
-import { раскрывашка } from './fold.js?v=23.90.89';
-import { видМираСтарины } from './medieval-views.js?v=23.90.89';
-import { видБлока } from './views.js?v=23.90.89';
-import { подЗамками, замокСтроки, кнопкаЗамка } from './faction-locks.js?v=23.90.89';
-import { безЛюдей } from '../faction-groups.js?v=23.90.89';
+import { escapeHtml } from '../utils.js?v=23.90.90';
+import { settings } from '../settings.js?v=23.90.90';
+import { namesLikelySame } from '../names.js?v=23.90.90';
+import { раскрывашка } from './fold.js?v=23.90.90';
+import { видМираСтарины } from './medieval-views.js?v=23.90.90';
+import { видБлока } from './views.js?v=23.90.90';
+import { подЗамками, замокСтроки, кнопкаЗамка } from './faction-locks.js?v=23.90.90';
+import { безЛюдей } from '../faction-groups.js?v=23.90.90';
 
 /** «Гильдия | Лилиан | 80 | уважают | за что» → { кто, к, число, как, почему }. */
 export function разобратьФракцию(строка) {
