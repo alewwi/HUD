@@ -15,14 +15,15 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.90.92';
-import { settings } from '../settings.js?v=23.90.92';
-import { т } from '../i18n.js?v=23.90.92';
-import { текстБезHUD } from '../hud-block.js?v=23.90.92';
-import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.90.92';
-import { связьПраздников, деталиПраздника, сохранитьДеталиПраздника, деталиСтрокой, забытьДеталиПраздника, ключПраздника } from './holiday-lore.js?v=23.90.92';
-import { отправить, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, ЛОР_СИМВОЛОВ, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.90.92';
-import { добавитьПодсказку, подсказки } from '../turn-notes.js?v=23.90.92';
+import { escapeHtml } from '../utils.js?v=23.90.93';
+import { лорТекстом } from './lore-share.js?v=23.90.93';
+import { settings } from '../settings.js?v=23.90.93';
+import { т } from '../i18n.js?v=23.90.93';
+import { текстБезHUD } from '../hud-block.js?v=23.90.93';
+import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.90.93';
+import { связьПраздников, деталиПраздника, сохранитьДеталиПраздника, деталиСтрокой, забытьДеталиПраздника, ключПраздника } from './holiday-lore.js?v=23.90.93';
+import { отправить, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.90.93';
+import { добавитьПодсказку, подсказки } from '../turn-notes.js?v=23.90.93';
 
 const СООБЩЕНИЙ_ПО_УМОЛЧАНИЮ = 6;
 const СИМВОЛОВ_СООБЩЕНИЯ = 1500;
@@ -250,7 +251,7 @@ async function собратьОкно({ имя = '', модели = '', о = '',
         const имена = [...окно.querySelectorAll('.hud-holgen-book input:checked')].map(и => и.value);
         const записи = имена.length && с.лорбуки ? await с.лорбуки(имена, '', true) : [];
         signal.throwIfAborted();
-        лор = записи.map(к => `## ${к.name}\n${к.entries.join('\n\n')}`).join('\n\n').slice(0, ЛОР_СИМВОЛОВ);
+        лор = лорТекстом(записи);
       }
       const { system, user } = промптКакПразднуют({
         имя: модели || имя, дата, о, карточка: карта ? `${карта.name}\n${карта.text}` : '', персона, лор, история, сцена, эпоха: эпохаПраздников(),

@@ -12,16 +12,16 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.92';
-import { settings } from '../settings.js?v=23.90.92';
-import { старина, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, магияВМире, технологии } from '../era.js?v=23.90.92';
-import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.90.92';
-import { связьПраздников, разобратьПраздники, нормализоватьПраздник, праздникиМира, добавитьПраздникиМира, убратьПраздникМира, скрытыеПраздникиЭпохи, скрытьПраздникЭпохи } from './holiday-lore.js?v=23.90.92';
-import { праздникиГода } from './holidays.js?v=23.90.92';
-import { т, английский, языкЗначенийМодели } from '../i18n.js?v=23.90.92';
+import { escapeHtml, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.93';
+import { лорТекстом } from './lore-share.js?v=23.90.93';
+import { settings } from '../settings.js?v=23.90.93';
+import { старина, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, магияВМире, технологии } from '../era.js?v=23.90.93';
+import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.90.93';
+import { связьПраздников, разобратьПраздники, нормализоватьПраздник, праздникиМира, добавитьПраздникиМира, убратьПраздникМира, скрытыеПраздникиЭпохи, скрытьПраздникЭпохи } from './holiday-lore.js?v=23.90.93';
+import { праздникиГода } from './holidays.js?v=23.90.93';
+import { т, английский, языкЗначенийМодели } from '../i18n.js?v=23.90.93';
 
 export const ЖДЁМ_МС = 180000;
-export const ЛОР_СИМВОЛОВ = 40000;
 
 function контекст() { try { return globalThis.SillyTavern?.getContext?.() || null; } catch (_) { return null; } }
 function сохранитьНастройки() { try { связьПраздников().сохранить?.(); } catch (_) { /* не критично */ } }
@@ -418,7 +418,7 @@ export async function открытьГенераторПраздников({ д�
         const имена = [...окно.querySelectorAll('.hud-holgen-book input:checked')].map(и => и.value);
         const записи = имена.length && с.лорбуки ? await с.лорбуки(имена, '', true) : [];
         signal.throwIfAborted();
-        лор = записи.map(к => `## ${к.name}\n${к.entries.join('\n\n')}`).join('\n\n').slice(0, ЛОР_СИМВОЛОВ);
+        лор = лорТекстом(записи);
       }
       const { system, user } = (режим === 'fairs' ? промптЯрмарок : промптПраздников)({
         карточка: карта ? `${карта.name}\n${карта.text}` : '', персона, лор, дата,

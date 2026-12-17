@@ -19,10 +19,10 @@
 // картинок (names.js: алиасыИмени). Чего нет ни в карточке, ни в лорбуках —
 // берётся из истории чата.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.92';
-import { settings } from '../settings.js?v=23.90.92';
-import { namesLikelySame, алиасыИмени } from '../names.js?v=23.90.92';
-import { имяБезПриставки } from '../utils.js?v=23.90.92';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.90.93';
+import { settings } from '../settings.js?v=23.90.93';
+import { namesLikelySame, алиасыИмени } from '../names.js?v=23.90.93';
+import { имяБезПриставки } from '../utils.js?v=23.90.93';
 
 const контекст = () => { try { return window.SillyTavern && window.SillyTavern.getContext && window.SillyTavern.getContext(); } catch (_) { return null; } };
 const чистоеИмя = (н) => имяБезПриставки(String(н || '')).trim();
@@ -112,7 +112,8 @@ let лорНомер = 0;          // номер последней начато
 const записиКниги = (данные) => {
   const e = данные && данные.entries;
   const все = Array.isArray(e) ? e : (e && typeof e === 'object' ? Object.values(e) : []);
-  return все.filter(з => з && !з.disable && String(з.content || '').trim()).map(з => ({
+  // Выключенные записи модели не идут: у книг Таверны это disable, у встроенных в карточку — enabled: false.
+  return все.filter(з => з && з.disable !== true && з.disabled !== true && з.enabled !== false && String(з.content || '').trim()).map(з => ({
     ключи: [...(Array.isArray(з.key) ? з.key : (Array.isArray(з.keys) ? з.keys : [])), ...(Array.isArray(з.keysecondary) ? з.keysecondary : (Array.isArray(з.secondary_keys) ? з.secondary_keys : []))].map(String),
     название: String(з.comment || з.name || ''),
     текст: String(з.content || ''),

@@ -17,20 +17,21 @@
 // версии HUD, и сохраняется в файле чата. Запрос идёт с флагом
 // window.__tavernOSHudSkipInject: инструкция HUD в него не попадает.
 
-import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.92';
-import { settings, темаВида } from '../settings.js?v=23.90.92';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.92';
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.92';
-import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.92';
-import { hudHasCombat } from './combat.js?v=23.90.92';
-import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.92';
-import { английский } from '../i18n.js?v=23.90.92';
-import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.92';
-import { ключСообщения } from '../chronicle.js?v=23.90.92';
+import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.93';
+import { settings, темаВида } from '../settings.js?v=23.90.93';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.93';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.93';
+import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.93';
+import { hudHasCombat } from './combat.js?v=23.90.93';
+import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.93';
+import { английский } from '../i18n.js?v=23.90.93';
+import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.93';
+import { ключСообщения } from '../chronicle.js?v=23.90.93';
 import { норм, нормНазв, ключТрека, вСписке, переключить, безЗапрещённых, строкиВкуса, языкПесен, правилоЯзыка, мемныйРежим, правилоМемов,
-  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.92';
-import { станцииСцены } from './music-radio.js?v=23.90.92';
-import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.92';
+  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.93';
+import { станцииСцены } from './music-radio.js?v=23.90.93';
+import { записиКниг } from './lore-share.js?v=23.90.93';
+import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.93';
 
 export { музыкаХода, норм, нормНазв };
 
@@ -197,20 +198,16 @@ export const ПРАВИЛА_МУЗЫКИ = [
 ].join('\n');
 
 // Контекст истории для запроса: последние сообщения, карточка, персона, лорбуки.
-const ПРЕДЕЛ_СООБЩЕНИЯ = 1500, ПРЕДЕЛ_ИСТОРИИ = 9000, ПРЕДЕЛ_ЛОРА = 5000;
+const ПРЕДЕЛ_СООБЩЕНИЯ = 1500, ПРЕДЕЛ_ИСТОРИИ = 9000;
 function блокКонтекста(контекст) {
   if (!контекст) return [];
   const out = [];
   if (контекст.карточка) out.push('CHARACTER CARD (' + контекст.карточка.name + '):\n' + обрезать(контекст.карточка.text, 3000));
   if (контекст.персона) out.push('PLAYER PERSONA:\n' + обрезать(контекст.персона, 1200));
   // Записи приходят целиком (как ассистенту) — берём их текст, а не «[object Object]».
-  const лор = (контекст.лор || []).flatMap(к => (к.entries || []).map(е => String(typeof е === 'string' ? е : (е && е.content) || '').replace(/\s+/g, ' ').trim()))
-    .filter(Boolean).map(стр => '- ' + стр);
-  if (лор.length) {
-    let всего = 0;
-    const взято = лор.filter(з => (всего += з.length) <= ПРЕДЕЛ_ЛОРА);
-    out.push('LORE:\n' + взято.join('\n'));
-  }
+  // Все включённые записи выбранных книг, без предела: строка на запись.
+  const лор = записиКниг(контекст.лор).flatMap(к => к.entries).map(стр => '- ' + стр.replace(/\s+/g, ' '));
+  if (лор.length) out.push('LORE:\n' + лор.join('\n'));
   return out;
 }
 
@@ -695,7 +692,7 @@ async function собратьКонтекстМузыки(ctx, chat, индек�
   let карточка = null, персона = '';
   if (нуженПомощник) {
     try {
-      const A = await import('./assistant.js?v=23.90.92');
+      const A = await import('./assistant.js?v=23.90.93');
       if (settings.musicIncludeCard === true) карточка = A.карточкаПерсонажа(ctx);
       if (settings.musicIncludePersona === true) персона = A.персонаИгрока(ctx);
     } catch (e) { console.warn('[TavernOS HUD] музыка: карточка и персона', e); }

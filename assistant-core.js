@@ -8,14 +8,14 @@
 // Связь с index.js — объект `с` (связьАссистента): сам модуль к чату и HUD
 // напрямую не ходит.
 
-import { взять, положить, удалитьПоПути, блокЛиста, подписьКлюча, пусто } from './block-edit.js?v=23.90.92';
-import { строкиHUD, проверитьПравку, найтиПуть, словами, норма } from './assistant-actions.js?v=23.90.92';
-import { схемаHUD, блокПропусков } from './assistant-fill.js?v=23.90.92';
-import { найтиВЧате, главное } from './assistant-trace.js?v=23.90.92';
-import { разница, вернутьШаги, отпечаток, найтиСообщение, память, записатьВЖурнал, одно, плоскиеПометки, расставитьПометки } from './assistant-log.js?v=23.90.92';
-import { hudБлоки, заменитьHudБлоки } from './hud-block.js?v=23.90.92';
-import { namesLikelySame } from './names.js?v=23.90.92';
-import { английский, т, тМодели } from './i18n.js?v=23.90.92';
+import { взять, положить, удалитьПоПути, блокЛиста, подписьКлюча, пусто } from './block-edit.js?v=23.90.93';
+import { строкиHUD, проверитьПравку, найтиПуть, словами, норма } from './assistant-actions.js?v=23.90.93';
+import { схемаHUD, блокПропусков } from './assistant-fill.js?v=23.90.93';
+import { найтиВЧате, главное } from './assistant-trace.js?v=23.90.93';
+import { разница, вернутьШаги, отпечаток, найтиСообщение, память, записатьВЖурнал, одно, плоскиеПометки, расставитьПометки } from './assistant-log.js?v=23.90.93';
+import { hudБлоки, заменитьHudБлоки } from './hud-block.js?v=23.90.93';
+import { namesLikelySame } from './names.js?v=23.90.93';
+import { английский, т, тМодели } from './i18n.js?v=23.90.93';
 
 const копия = (v) => JSON.parse(JSON.stringify(v));
 // Разделы, где HUD подставляет записи из прошлых ходов целыми пунктами.
