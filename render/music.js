@@ -17,20 +17,20 @@
 // версии HUD, и сохраняется в файле чата. Запрос идёт с флагом
 // window.__tavernOSHudSkipInject: инструкция HUD в него не попадает.
 
-import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.89-species.1';
-import { settings, темаВида } from '../settings.js?v=23.90.89-species.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.89-species.1';
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.89-species.1';
-import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.89-species.1';
-import { hudHasCombat } from './combat.js?v=23.90.89-species.1';
-import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.89-species.1';
-import { английский } from '../i18n.js?v=23.90.89-species.1';
-import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.89-species.1';
-import { ключСообщения } from '../chronicle.js?v=23.90.89-species.1';
+import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.90-species.1';
+import { settings, темаВида } from '../settings.js?v=23.90.90-species.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.90-species.1';
+import { parseHUDComplex } from '../hud-parser.js?v=23.90.90-species.1';
+import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.90-species.1';
+import { hudHasCombat } from './combat.js?v=23.90.90-species.1';
+import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.90-species.1';
+import { английский } from '../i18n.js?v=23.90.90-species.1';
+import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.90-species.1';
+import { ключСообщения } from '../chronicle.js?v=23.90.90-species.1';
 import { норм, нормНазв, ключТрека, вСписке, переключить, безЗапрещённых, строкиВкуса, языкПесен, правилоЯзыка, мемныйРежим, правилоМемов,
-  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.89-species.1';
-import { станцииСцены } from './music-radio.js?v=23.90.89-species.1';
-import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.89-species.1';
+  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.90-species.1';
+import { станцииСцены } from './music-radio.js?v=23.90.90-species.1';
+import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.90-species.1';
 
 export { музыкаХода, норм, нормНазв };
 
@@ -248,7 +248,7 @@ export function промптМузыки({ сцена, проза = '', преж
     нужно.has('phone') && '- phone: what ' + телефон.владелец + ' personally listens to on their own phone — 6 tracks, most recently played first. Their own taste by age, background, personality and state, not the scene score. Songs with vocals are fine.' + (телефон.прежние.length ? ' Keep most of their library from before and change 1-3 tracks to reflect the moment.' : ''),
     ...вкус.map(с => '- ' + с),
     ...(нужно.has('phone') && Array.isArray(телефон.вкус) ? телефон.вкус.map(с => '- phone: ' + с) : []),
-    '- label: 2-5 lowercase ' + язык + ' words naming the moment for the interface, e.g. ' + (английский() ? '"rainy night in the car"' : '"дождливая ночь в машине"') + '.',
+    '- label: 2-5 lowercase ' + язык + ' words naming the moment for the interface, e.g. ' + '"rainy night in the car"' + '.',
     нужно.has('soundtrack') && '- why: at most 8 ' + язык + ' words.',
     '- ' + эпоха,
     правилоЯзыка(языкПесни),
@@ -693,7 +693,7 @@ async function собратьКонтекстМузыки(ctx, chat, индек�
   let карточка = null, персона = '';
   if (нуженПомощник) {
     try {
-      const A = await import('./assistant.js?v=23.90.89-species.1');
+      const A = await import('./assistant.js?v=23.90.90-species.1');
       if (settings.musicIncludeCard === true) карточка = A.карточкаПерсонажа(ctx);
       if (settings.musicIncludePersona === true) персона = A.персонаИгрока(ctx);
     } catch (e) { console.warn('[TavernOS HUD] музыка: карточка и персона', e); }

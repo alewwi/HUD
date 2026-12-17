@@ -1485,3 +1485,115 @@
 }
 /* Штраф в чужом телефоне или в старой карточке: оплатить нельзя — только отметка. */
 .hud-dlv .fine .due{display:inline-block;margin-top:10px;padding:4px 9px;border-radius:999px;border:1px dashed rgba(229,83,94,.5);color:#ff9aa2;font-size:11px;font-weight:650;letter-spacing:.04em}
+
+/* ---- Светлая тема ----
+   Светлая схема Таверны без тёмного телефона или светлый тон телефона —
+   та же пара, что у банка и «Дома». Поверхности и текст — через переменные,
+   ниже — места, где тёмный цвет был прописан прямо. Вещи, которые и в жизни
+   тёмные (звонок курьера, перекидное табло, экран постамата), остаются
+   тёмными: внутри них переменные текста возвращены светлые. */
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv){
+  --ink:#2b2230;--mut:rgba(43,34,48,.62);--line:rgba(43,34,48,.11);
+  --card:rgba(43,34,48,.045);--card2:rgba(43,34,48,.085);--surf:#fbf9fb;
+  --mp-road:#ffffff;--mp-block:#e9e6ec;--mp-park:#d3e9d6;--mp-tree:#b3d6bb;--mp-water:#b8d6ee;--mp-bank:#9cc1e2;--mp-ave:#f2d8a2;--mp-ave-case:#d4b478;
+  --dl-tint:rgba(43,34,48,.16);--dl-tint2:rgba(43,34,48,.3);--dl-pink:#a83f62;--dl-red:#c0303f;--dl-gold:#a87400;
+}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(.callov,.cm-dg i,.ym-scr){
+  --ink:rgba(255,255,255,.93);--mut:rgba(255,255,255,.56);color:var(--ink)
+}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .scr){background:linear-gradient(160deg,#fdfbfd,#f3eff5)}
+/* розовый, красный и золотой текст — темнее, чтобы читался на светлом */
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .chip.on,.hand,.pill.pgift){color:var(--dl-pink)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .info.alert,.cell.last,.warnline,.fine .top,.fine .due,.rb.warn .c,.info.alert .i){color:var(--dl-red)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .ava .rt,.stars button.on,.sstate.soon,.chint>.i){color:var(--dl-gold)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .smeta span:first-child .i,.mmeta b .i,.shs .i,.prt .i){color:var(--dl-gold);fill:var(--dl-gold)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .plus{color:#1f8a4c!important}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .stars button){color:rgba(43,34,48,.22)}
+/* белые подложки и полупрозрачные белые линии — тёмные на светлом */
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .pill,.cgen .sent span,.clr,.gd .skel>i,.sw .tg){background:var(--card2)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .skel>i{background:repeating-linear-gradient(90deg,rgba(43,34,48,.07) 0 14px,rgba(43,34,48,.035) 14px 28px)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .grip{background:var(--dl-tint)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .stops .s,.vv-list i,.ps-route i,.dh-opts i,.cgen li i,.tl li.future::before){border-color:var(--dl-tint2)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .stops .l,.ps-route span:not(:last-child)::before,.ab .v,.tl li::after){border-color:var(--dl-tint)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .dc-rows,.dc-total,.lm-code,.fine .top,.csum .tot,.pr-f span,.az-code,.dmy,.cgen,.sm-road em){border-color:var(--dl-tint2)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .ab .m,.rrow .m,.fe-line){border-color:rgba(43,34,48,.55)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .plate,.plate span+span,.go-plate,.go-plate i){border-color:rgba(43,34,48,.8)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .rin input,.field input,.cq input)::placeholder{color:rgba(43,34,48,.42)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .mx-sw,.opts.sw i,.sws i){box-shadow:inset 0 0 0 1px rgba(43,34,48,.22)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .tile.brand{box-shadow:inset 0 0 0 1px rgba(43,34,48,.1)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .sm-road>i{background:rgba(43,34,48,.08)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .swin{background:rgba(43,34,48,.05);box-shadow:inset 0 0 0 1px rgba(43,34,48,.07),inset 0 6px 12px rgba(43,34,48,.06)}
+@media (hover:hover) and (pointer:fine){:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .rb:hover .c{background:var(--dl-tint)}}
+/* плашки поверх карты и картинок: светлое стекло */
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .fbtn,.fchip,.dchip,.maphint,.fav){background:rgba(255,255,255,.88);border-color:rgba(43,34,48,.12);color:var(--ink)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(.omap,.fmap)::before{background:linear-gradient(rgba(255,255,255,.7),transparent)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .ocard .thumb::after{background:linear-gradient(transparent,rgba(251,249,251,.85))}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .ocard .ob .tile{box-shadow:0 0 0 3px var(--surf)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(.cta,.ccta){background:linear-gradient(rgba(251,249,251,0),var(--surf) 18px)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .gd .ccta{background:var(--surf)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .csbg{background:rgba(43,34,48,.32)}
+/* карта: кварталы, поля, рельсы и подписи */
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .yard{fill:#e3e6df}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .bd{fill:#d8d4dd}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .hs{fill:#d2ced8}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .lot{fill:#eceaee}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .fld{fill:#dfe8d2}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .fu{stroke:rgba(90,120,60,.2)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .sq{fill:#cfcbd5}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .roof{stroke:rgba(43,34,48,.08)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .rail-b{stroke:#d2cfd7}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .rail{stroke:#8f8b98}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .stn{fill:rgba(43,34,48,.62)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(.mini .trk,.al-arc .tr){stroke:var(--dl-tint2)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .mini .ends circle{stroke:rgba(43,34,48,.45)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .mini .dot .bg{stroke:var(--surf)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .rt-appr{stroke:rgba(43,34,48,.5)}
+/* курьер, тарелки и прочие мелочи */
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .ava{background:color-mix(in srgb,var(--kc) 30%,#fff);color:var(--ink)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .ava .rt{background:#fff}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .callov .ava{color:#fff}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .ea-plate .pl2{fill:rgba(43,34,48,.06)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .ea-plate .steam{stroke:rgba(43,34,48,.3)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .lv-g .tk{stroke:var(--dl-tint2)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .av-flow em{background:repeating-linear-gradient(90deg,var(--dl-tint2) 0 4px,transparent 4px 8px)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .lm-str{background:linear-gradient(transparent,rgba(43,34,48,.45))}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .vv-bag .bg{fill:#e6d5bf}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .vv-bag .fl{fill:color-mix(in srgb,var(--kc) 70%,#e6d5bf)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .mx-check{background:repeating-conic-gradient(var(--kc) 0 25%,#fff 0 50%) 0 0/12px 12px}
+/* бумага: чек, бланк, бирка, полароид, квитанция, штраф — светлые */
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .dc-rcpt{background:#fff;box-shadow:0 1px 3px rgba(43,34,48,.08)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .dc-rcpt::after{background:conic-gradient(from -45deg at 50% 100%,#fff 90deg,transparent 0) 0 0/10px 6px repeat-x}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .pr-form{background:#fffdf6 repeating-linear-gradient(0deg,transparent 0 21px,rgba(43,34,48,.05) 21px 22px);border-color:rgba(43,34,48,.12)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .lm-card{background:#fff}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .lm-card .hole{box-shadow:inset 0 0 0 1.5px var(--dl-tint2)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .az-pol{background:#fff;box-shadow:0 4px 10px rgba(43,34,48,.18)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(.up-code,.up-sh path){background:#f3e5d3;fill:#f3e5d3}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .fine{background:#fff}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .ym-lock{background:#e4e1e8}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .ym-doors span:not(.my){background:#cfcbd6;box-shadow:inset 0 0 0 1px rgba(43,34,48,.06)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .ym-doors span::after{background:rgba(43,34,48,.3)}
+/* текст и значки цветом сервиса: жёлтый «Яндекса» и другие светлые на
+   светлом не читаются — темнее, тот же оттенок; заливки остаются яркими */
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
+  .tile:not(.brand),.eta,.qa .c,.pill.k,.hl .bigv em,.go-head b,.go-wait .i,.ue-note>.i,.dd-head span,.gl-head>b,.dc-stamp,.ku-done .i,.mk-img,.mk-when .i,.lf-meet>.i,.wb-ph,.al-days>b,.fe-commit span,.info .i,.svt .c,.svt .num,.addrchip .i,.cq>.i,.addb .i,.cfoot button,.mfree .i,.dish .inc,.cci>.i,.pw,.pbtn .inc,.shwhen .i,.cmore,.cpick em){color:color-mix(in srgb,var(--kc) 62%,#2b2230)}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .wp{color:#8a6400}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .wp.ok{color:#1f8a4c}
+:is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .wp.surge{color:#b4560e}
+/* окно «Собрать витрину» — по схеме Таверны, как окно праздников */
+:root.hud-scheme-light .hud-shopgen-scene span{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.12)}
+:root.hud-scheme-light .hud-shopgen-art{background:color-mix(in srgb,var(--dc,#888) 16%,rgba(255,255,255,.6))}

@@ -6,18 +6,21 @@
 // Сначала коротко, подробности по нажатию. Анимации — только при наведении
 // мышью или после касания (.fx-run), остановленные замирают на месте.
 
-import { сверка, доЗарплаты, весТраты, сумма, датаСцены, датыПункта, историяОпераций, тратыМесяца, уведомления, КАРТЫ, УРОВНИ } from './wallet-plan-logic.js?v=23.90.89-species.1';
-import { лентаМесяца, планМесяца, когдаСловами, деньги } from './wallet-plan.js?v=23.90.89-species.1';
-import { ико } from './bank-icons.js?v=23.90.89-species.1';
-import { escapeHtml } from '../utils.js?v=23.90.89-species.1';
-import { записатьКарту, картинкаКарты } from './phone-settings.js?v=23.90.89-species.1';
+import { сверка, доЗарплаты, весТраты, сумма, датаСцены, датыПункта, историяОпераций, тратыМесяца, уведомления, КАРТЫ, УРОВНИ } from './wallet-plan-logic.js?v=23.90.90-species.1';
+import { лентаМесяца, планМесяца, когдаСловами, деньги } from './wallet-plan.js?v=23.90.90-species.1';
+import { ико } from './bank-icons.js?v=23.90.90-species.1';
+import { escapeHtml } from '../utils.js?v=23.90.90-species.1';
+import { записатьКарту, картинкаКарты } from './phone-settings.js?v=23.90.90-species.1';
 
 const ДЕНЬ = 864e5;
 const МЕС_Р = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const МЕС_И = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
 const МЕС_К = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
 const склон = (n, [один, два, пять]) => { const m = Math.abs(n) % 100, k = m % 10; return m > 10 && m < 20 ? пять : k === 1 ? один : k >= 2 && k <= 4 ? два : пять; };
-const дата = (t) => { const d = new Date(t); return `${d.getUTCDate()} ${МЕС_Р[d.getUTCMonth()]}`; };
+// Год — когда он не год сцены: после таймскипа «13 ноября» 2024-го и 2028-го
+// иначе выглядят одним годом.
+const годИз = (t) => (Number.isFinite(t) ? new Date(t).getUTCFullYear() : null);
+const дата = (t, сейчас = null) => { const d = new Date(t); const г = годИз(сейчас); return `${d.getUTCDate()} ${МЕС_Р[d.getUTCMonth()]}${г !== null && г !== d.getUTCFullYear() ? ' ' + d.getUTCFullYear() : ''}`; };
 const дней = (n) => `${n} ${склон(n, ['день', 'дня', 'дней'])}`;
 const ПАССИВНЫЙ = /дивиденд|аренд|рент|пенси|стипенд|процент|алимент|пособ|dividend|rent|pension/i;
 
@@ -98,21 +101,33 @@ function рядБаланса(ходы, индекс) {
   });
   return ряд.slice(-12);
 }
-function графикБаланса(ряд, валюта) {
+function графикБаланса(ряд, валюта, сейчас = null) {
   if (ряд.length < 2) return '';
   const id = 'hbk' + (++номер);
   const мин = Math.min(...ряд.map(р => р.b)), макс = Math.max(...ряд.map(р => р.b));
   const размах = макс - мин || 1;
   const X = (i) => 4 + i / (ряд.length - 1) * 92, Y = (b) => 30 - (b - мин) / размах * 24;
   const линия = ряд.map((р, i) => `${X(i).toFixed(2)},${Y(р.b).toFixed(2)}`).join(' ');
-  const точки = ряд.map((р, i) => `<button type="button" class="hud-bank-dot${i === ряд.length - 1 ? ' is-last' : ''}" style="--x:${X(i).toFixed(2)}%;--y:${(Y(р.b) / 36 * 100).toFixed(2)}%" data-say="${escapeHtml(`${дата(р.t)} · ${деньги(р.b, валюта)}`)}" aria-label="${escapeHtml(`${дата(р.t)}: ${деньги(р.b, валюта)}`)}"></button>`).join('');
+  const точки = ряд.map((р, i) => `<button type="button" class="hud-bank-dot${i === ряд.length - 1 ? ' is-last' : ''}" style="--x:${X(i).toFixed(2)}%;--y:${(Y(р.b) / 36 * 100).toFixed(2)}%" data-say="${escapeHtml(`${дата(р.t, сейчас)} · ${деньги(р.b, валюта)}`)}" aria-label="${escapeHtml(`${дата(р.t)}: ${деньги(р.b, валюта)}`)}"></button>`).join('');
+  // Смена года между точками (таймскип) — тонкая черта с годом: точки стоят
+  // через равные шаги, и без неё 2024 и 2030 сливались в одну линию.
+  // На узкой карточке (~160px) полный год у соседней отметки налезал бы на
+  // прошлый: ближе 16% — коротко «’28», ближе 9% — только черта.
+  let прошлаяX = -100;
+  const годы = ряд.map((р, i) => {
+    if (!i || годИз(р.t) === годИз(ряд[i - 1].t)) return '';
+    const x = (X(i - 1) + X(i)) / 2, шаг = x - прошлаяX, г = годИз(р.t);
+    const подпись = шаг >= 16 ? String(г) : шаг >= 9 ? '’' + String(г % 100).padStart(2, '0') : '';
+    if (подпись) прошлаяX = x;
+    return `<span class="hud-bank-spark-yr" style="--x:${x.toFixed(2)}%" aria-hidden="true">${подпись}</span>`;
+  }).join('');
   return `<div class="hud-bank-spark">
     <svg viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true">
       <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
       <path d="M${X(0).toFixed(2)},36 L${линия.split(' ').join(' L')} L${X(ряд.length - 1).toFixed(2)},36 Z" fill="url(#${id})"/>
       <polyline points="${линия}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <polyline class="hud-bank-spark-run" points="${линия}" pathLength="100" vector-effect="non-scaling-stroke"/>
-    </svg>${точки}
+    </svg>${годы}${точки}
   </div>`;
 }
 
@@ -135,7 +150,7 @@ function историяПоДням(история, сейчас, план, ба
     дни.get(к).push(о);
   }
   return [...дни.entries()].map(([t, ops]) => {
-    const подпись = t === сейчас ? 'Сегодня' : t === сейчас - ДЕНЬ ? 'Вчера' : Number.isFinite(t) ? дата(t) : 'Раньше';
+    const подпись = t === сейчас ? 'Сегодня' : t === сейчас - ДЕНЬ ? 'Вчера' : Number.isFinite(t) ? дата(t, сейчас) : 'Раньше';
     const итог = ops.reduce((s, о) => s + о.n, 0);
     return `<section class="hud-bank-day"><p class="hud-bank-day-cap"><span>${подпись}</span><span class="${итог > 0 ? 'is-in' : ''}">${итог > 0 ? '+' : ''}${деньги(итог)}</span></p>
       <ul class="hud-bank-ops">${ops.map(о => строкаОперации(о, план, баланс)).join('')}</ul></section>`;
@@ -170,8 +185,12 @@ function панельМесяца(к, история, план, валюта, п
   let сравнение = '';
   if (прошлый && прошлый.всего && мес.всего) {
     const р = (мес.всего - прошлый.всего) / прошлый.всего;
-    сравнение = Math.abs(р) < 0.005 ? `<p class="hud-bank-vs">как в ${МЕС_П[(к + 11) % 12]}</p>`
-      : `<p class="hud-bank-vs ${р > 0 ? 'is-more' : 'is-less'}">${ико(р > 0 ? 'up' : 'down')}на ${Math.round(Math.abs(р) * 100)}% ${р > 0 ? 'больше' : 'меньше'}, чем в ${МЕС_П[(к + 11) % 12]}</p>`;
+    // Сравниваем с соседней страницей: после таймскипа это не прошлый месяц,
+    // а, например, октябрь 2025-го — его и называем, с годом, если год другой.
+    const кп = Number.isInteger(прошлый.к) ? прошлый.к : к - 1;
+    const с = МЕС_П[кп % 12] + (Math.floor(кп / 12) !== Math.floor(к / 12) ? ' ' + Math.floor(кп / 12) : '');
+    сравнение = Math.abs(р) < 0.005 ? `<p class="hud-bank-vs">как в ${с}</p>`
+      : `<p class="hud-bank-vs ${р > 0 ? 'is-more' : 'is-less'}">${ико(р > 0 ? 'up' : 'down')}на ${Math.round(Math.abs(р) * 100)}% ${р > 0 ? 'больше' : 'меньше'}, чем в ${с}</p>`;
   }
   const центр = { name: 'Потрачено', sum: деньги(мес.всего, валюта), pct: подпись };
   const строки = мес.группы.map(г => {
@@ -196,7 +215,7 @@ function экранТрат(история, сейчас, план, валюта
   if (!Number.isFinite(сейчас)) return '<p class="hud-bank-empty">Без даты сцены траты по месяцам не посчитать</p>';
   const текущий = ключМесяца(сейчас);
   const ключи = [...new Set(история.filter(о => Number.isFinite(о.t)).map(о => ключМесяца(о.t)).concat(текущий))].filter(к => к <= текущий).sort((a, b) => a - b).slice(-12);
-  const панели = ключи.map((к, i) => панельМесяца(к, история, план, валюта, i ? тратыМесяца(история, началоМесяца(ключи[i - 1])) : null, к === текущий)).join('');
+  const панели = ключи.map((к, i) => панельМесяца(к, история, план, валюта, i ? { ...тратыМесяца(история, началоМесяца(ключи[i - 1])), к: ключи[i - 1] } : null, к === текущий)).join('');
   const i = ключи.indexOf(текущий);
   return `<div class="hud-bank-months" data-i="${i}">
     <div class="hud-bank-mnav">
@@ -218,7 +237,7 @@ function письмоНалоговой(св, валюта) {
   return `<article class="hud-bank-letter">
     <span class="hud-bank-letter-seal" aria-hidden="true">${ико('tax')}</span>
     <p class="hud-bank-letter-from">Налоговая служба · уведомление</p>
-    <p class="hud-bank-letter-body">${escapeHtml(x.пункт.ti)} — <b>${деньги(x.пункт.сумма, валюта)}</b> — не уплачен до ${дата(x.t)}. За ${дней(д)} начислены пени: <b>${деньги(пени, валюта)}</b>.</p>
+    <p class="hud-bank-letter-body">${escapeHtml(x.пункт.ti)} — <b>${деньги(x.пункт.сумма, валюта)}</b> — не уплачен до ${дата(x.t, св.сейчас)}. За ${дней(д)} начислены пени: <b>${деньги(пени, валюта)}</b>.</p>
     <p class="hud-bank-letter-sign">Инспектор <i>подпись неразборчива</i></p>
     <em class="hud-bank-letter-stamp">Просрочено</em>
   </article>`;
@@ -344,7 +363,7 @@ export function приложениеБанка(ходы, индекс, влад�
     <div class="hud-bank-balance">
       <p class="hud-bank-balance-top"><small>Баланс</small>${сдвиг !== null && сдвиг !== 0 ? `<span class="hud-bank-trend ${сдвиг > 0 ? 'is-up' : 'is-down'}">${ико(сдвиг > 0 ? 'up' : 'down')}${сдвиг > 0 ? '+' : ''}${деньги(сдвиг)} с ${дата(от.t)}</span>` : ''}</p>
       <b class="hud-bank-sum">${баланс === null ? escapeHtml(wl.bl || '—') : деньги(баланс)}${валюта ? `<i>${escapeHtml(валюта)}</i>` : ''}</b>
-      ${графикБаланса(ряд, валюта)}
+      ${графикБаланса(ряд, валюта, св.сейчас)}
       <p class="hud-bank-say is-spark" aria-live="polite" data-idle="${escapeHtml(доЗп || 'Нажмите на точку графика')}">${escapeHtml(доЗп || 'Нажмите на точку графика')}</p>
     </div>
     <nav class="hud-bank-quick" aria-label="Разделы банка">

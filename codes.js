@@ -47,6 +47,9 @@ const ТЕЛЕФОН = {
   hd: 'holder',
   // Заказы («В пути», render/delivery.js): такси, курьер, посылка, службы.
   or: 'orders',
+  // Жильё и коммунальные услуги («Дом», render/home.js): внутри — короткие
+  // коды модели (tp, pp, ar, ad, sv), их читает home-logic.js как есть.
+  hm: 'home',
 };
 const ПОЛЯ_ТЕЛЕФОНА = {
   contacts: { n: 'name', nte: 'note', nt: 'note', rn: 'realName', wh: 'whoIs' },

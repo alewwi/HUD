@@ -11,18 +11,18 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.89-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.89-species.1';
-import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.90.89-species.1';
-import { этоИгрок } from '../user-chat.js?v=23.90.89-species.1';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.89-species.1';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.89-species.1';
-import { т, английский } from '../i18n.js?v=23.90.89-species.1';
-import { G_ICONS } from './icons.js?v=23.90.89-species.1';
-import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.90.89-species.1';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.89-species.1';
-import { makeFontOptions } from '../fonts.js?v=23.90.89-species.1';
-import { яркость } from '../contrast.js?v=23.90.89-species.1';
+import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.90.90-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.90-species.1';
+import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.90.90-species.1';
+import { этоИгрок } from '../user-chat.js?v=23.90.90-species.1';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.90-species.1';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.90.90-species.1';
+import { т, английский } from '../i18n.js?v=23.90.90-species.1';
+import { G_ICONS } from './icons.js?v=23.90.90-species.1';
+import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.90.90-species.1';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.90.90-species.1';
+import { makeFontOptions } from '../fonts.js?v=23.90.90-species.1';
+import { яркость } from '../contrast.js?v=23.90.90-species.1';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -100,7 +100,7 @@ const числоИли = (v, от, до, иначе) => { const ч = Number(v); 
 
 export const ПРИЛОЖЕНИЯ_ТЕЛЕФОНА = [['phoneAppCalls', 'Звонки'], ['phoneAppWeather', 'Погода'], ['phoneAppHealth', 'Здоровье'], ['phoneAppMessages', 'Сообщения'], ['phoneAppContacts', 'Контакты'],
   ['phoneAppWallet', 'Кошелёк'], ['phoneAppCalendar', 'Календарь'], ['phoneAppGallery', 'Галерея'], ['phoneAppNotes', 'Заметки'], ['phoneAppMaps', 'Карты'],
-  ['phoneAppSearch', 'Поиск'], ['phoneAppMusic', 'Музыка'], ['phoneAppRumors', 'Слухи'], ['phoneAppTrips', 'В пути'], ['phoneAppFood', 'Еда'], ['phoneAppGoods', 'Товары']];
+  ['phoneAppSearch', 'Поиск'], ['phoneAppMusic', 'Музыка'], ['phoneAppRumors', 'Слухи'], ['phoneAppTrips', 'В пути'], ['phoneAppFood', 'Еда'], ['phoneAppGoods', 'Товары'], ['phoneAppHome', 'Дом']];
 
 // Метка на корне — только если изменилась: запись того же значения будит
 // наблюдателей Таверны, а Кастомизация зовёт это на каждый шаг ползунка.
@@ -407,7 +407,7 @@ function записатьГлавный(набор, раздел) {
 // что и сам телефон: переменные темы и атрибуты вида лежат на корне страницы,
 // поэтому пример меняется без перерисовки (css/phone-skins.css, .hud-pprev).
 // Перерисовываются только значки (набор грузится отдельно) и раскладка.
-const ЗНАЧОК_ПРИМЕРА = { calls: 'handset', weather: 'weather', health: 'health', messages: 'chat', contacts: 'person', wallet: 'card', calendar: 'cal', gallery: 'image', notes: 'note', maps: 'map', search: 'glass', music: 'music', rumors: 'people', settings: 'gear' };
+const ЗНАЧОК_ПРИМЕРА = { calls: 'handset', weather: 'weather', health: 'health', messages: 'chat', contacts: 'person', wallet: 'card', calendar: 'cal', gallery: 'image', notes: 'note', maps: 'map', search: 'glass', music: 'music', rumors: 'people', settings: 'gear', trips: 'route', food: 'bowl', goods: 'bag', home: 'house' };
 const имяПриложения = (id) => (ПРИЛОЖЕНИЯ_ГЛАВНОГО.find(([к]) => к === id) || [])[1] || id;
 const плиткаПримера = (id) => {
   // Свой вид этого телефона — его набор (В — на время сборки, сВидом).
@@ -1425,8 +1425,10 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.89-species.1');
-    if (добавитьПодсказку('wallpaper', английский() ? `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${имяФона(что)}` : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после)) document.dispatchEvent(new CustomEvent('hud:hints'));
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.90.90-species.1');
+    // Плашка игрока — на его языке, модели — по-английски (как весь промпт).
+    const дляМодели = `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${(ИМЕНА_ФОНОВ[что] || ИМЕНА_ФОНОВ.night)[1]}`;
+    if (добавитьПодсказку('wallpaper', английский() ? дляМодели : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после, дляМодели)) document.dispatchEvent(new CustomEvent('hud:hints'));
   } catch (e) { console.warn('[TavernOS HUD] обои: заметка модели', e); }
 }
 function кликПоЛисту(e) {

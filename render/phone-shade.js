@@ -13,9 +13,9 @@
 // data-chat-target, что у строки списка чатов. Новые группы (кошелёк) —
 // просто ещё один элемент массива групп.
 
-import { escapeHtml, defeatWI } from '../utils.js?v=23.90.89-species.1';
-import { G_ICONS } from './icons.js?v=23.90.89-species.1';
-import { показатьЗаказ } from './delivery.js?v=23.90.89-species.1';
+import { escapeHtml, defeatWI } from '../utils.js?v=23.90.90-species.1';
+import { G_ICONS } from './icons.js?v=23.90.90-species.1';
+import { показатьЗаказ } from './delivery.js?v=23.90.90-species.1';
 
 const svg = (d, cls = '') => `<svg class="hud-shade-svg${cls}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ЗНАК = {
@@ -24,6 +24,8 @@ const ЗНАК = {
   plane: svg('<path d="M10.6 3.7a1.4 1.4 0 0 1 2.8 0V9l7.1 4.3v2l-7.1-2.3v4.8l2 1.6v1.8L12 20.3l-3.4.9v-1.8l2-1.6V13l-7.1 2.3v-2L10.6 9Z"/>', ' is-fill'),
   sun: svg('<circle cx="12" cy="12" r="3.6"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>'),
   chevron: svg('<path d="m7 10 5 5 5-5"/>'),
+  // Пара кнопке в строке состояния: та открывает (стрелка вниз), эта закрывает.
+  up: svg('<path d="m7 14 5-5 5 5"/>'),
   bell: svg('<path d="M6 17.5h12l-1.6-2.3V10.5a4.4 4.4 0 0 0-8.8 0v4.7Z"/><path d="M10.3 20.2a2 2 0 0 0 3.4 0"/>'),
 };
 const ПЛИТКИ = [['wifi', 'Wi-Fi'], ['mute', 'Без звука'], ['plane', 'Авиарежим']];
@@ -81,7 +83,10 @@ export function шторкаТелефона({ ключ = '', время = '', �
     <div class="hud-shade-sheet" role="dialog" aria-label="Уведомления">
       <div class="hud-shade-head" data-shade-drag>
         <div class="hud-shade-clock"><b>${текст(время)}</b><span>${текст(дата)}</span></div>
-        ${настройки ? `<button type="button" class="hud-shade-gear" data-shade-go="settings" aria-label="Настройки" title="Настройки">${G_ICONS.gear}</button>` : ''}
+        <span class="hud-shade-acts">
+          ${настройки ? `<button type="button" class="hud-shade-gear" data-shade-go="settings" aria-label="Настройки" title="Настройки">${G_ICONS.gear}</button>` : ''}
+          <button type="button" class="hud-shade-gear hud-shade-close" aria-label="Закрыть уведомления" title="Закрыть уведомления">${ЗНАК.up}</button>
+        </span>
       </div>
       <div class="hud-shade-tiles">${ПЛИТКИ.map(([к, имя]) => `<button type="button" class="hud-shade-tile${с[к] ? ' is-on' : ''}" data-shade-tile="${к}" aria-pressed="${с[к]}"><span>${ЗНАК[к]}</span><small>${имя}</small></button>`).join('')}</div>
       <label class="hud-shade-bright">${ЗНАК.sun}<input type="range" min="${ЯРКОСТЬ_МИН}" max="100" step="5" value="${с.bright}" aria-label="Яркость" style="--sh-v:${Math.round((с.bright - ЯРКОСТЬ_МИН) / (100 - ЯРКОСТЬ_МИН) * 100)}%"></label>
@@ -155,7 +160,7 @@ function тянуть(e) {
   const шт = шторкаУ(строка || ручка);
   if (!шт || getComputedStyle(шт).display === 'none') return;
   if (строка && (шт.classList.contains('is-open') || e.target.closest(СВОИ))) return;
-  if (ручка && (!шт.classList.contains('is-open') || e.target.closest('.hud-shade-gear'))) return;
+  if (ручка && (!шт.classList.contains('is-open') || e.target.closest('.hud-shade-acts'))) return;
   const откр = !строка, начало = e.clientY, когда = Date.now(), высота = шт.offsetHeight || 1;
   let dy = 0, тянем = false;
   const ход = (ev) => {
@@ -199,7 +204,7 @@ function нажатие(e) {
   }
   const шт = t.closest('.hud-shade');
   if (!шт) return;
-  if (t.closest('.hud-shade-grip')) { открыть(шт, false); return; }
+  if (t.closest('.hud-shade-grip, .hud-shade-close')) { открыть(шт, false); return; }
   const плитка = t.closest('[data-shade-tile]');
   if (плитка) {
     const с = состояние(шт.dataset.shadeKey || ''), к = плитка.dataset.shadeTile;

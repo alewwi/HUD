@@ -24,14 +24,14 @@
 // к кому», потолок и номер хода, с которого он действует. Старые ходы до
 // этого номера рисуются как модель их написала.
 
-import { settings } from '../settings.js?v=23.90.89-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.89-species.1';
-import { escapeHtml, flattenFieldValue, именаГруппы, getSafeUserName } from '../utils.js?v=23.90.89-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.89-species.1';
-import { английский, тМодели } from '../i18n.js?v=23.90.89-species.1';
-import { ико } from './view-icons.js?v=23.90.89-species.1';
-import { прошлоеЛи, идётФлешбэк, картаВремени } from '../story-time.js?v=23.90.89-species.1';
-import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.90.89-species.1';
+import { settings } from '../settings.js?v=23.90.90-species.1';
+import { namesLikelySame } from '../names.js?v=23.90.90-species.1';
+import { escapeHtml, flattenFieldValue, именаГруппы, getSafeUserName } from '../utils.js?v=23.90.90-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.90.90-species.1';
+import { английский, тМодели } from '../i18n.js?v=23.90.90-species.1';
+import { ико } from './view-icons.js?v=23.90.90-species.1';
+import { прошлоеЛи, идётФлешбэк, картаВремени } from '../story-time.js?v=23.90.90-species.1';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.90.90-species.1';
 
 const КЛЮЧ = 'tavernosHudTrust';
 
@@ -190,7 +190,9 @@ export const имяСтупени = (с) => !с ? '' : с.name;
 /** Имя в редакторе своих ступеней: заводские — на языке интерфейса (английские — прямо). */
 export const имяВРедакторе = (с) => !с ? '' : (с.en && английский() ? с.en : с.name);
 /** Имя для модели: заводские — на языке значений модели. */
-const имяДляМодели = (с) => !с ? '' : (с.en && английский() ? с.en : тМодели(с.name));
+// Модели — английское имя ступени при любом языке (весь промпт английский);
+// своя ступень игрока без перевода — как написана.
+const имяДляМодели = (с) => !с ? '' : (с.en ? с.en : тМодели(с.name));
 export function ступеньДля(v, список = ступени()) {
   if (!Number.isFinite(v)) return null;
   return список.find(с => v >= с.min && v <= с.max) || (v < список[0].min ? список[0] : список[список.length - 1]);

@@ -16,38 +16,39 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.89-species.1';
-import { уверены } from './confirm-erase.js?v=23.90.89-species.1';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.89-species.1';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.90.89-species.1';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.89-species.1';
-import { прикрытьСырой } from './raw-guard.js?v=23.90.89-species.1';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.89-species.1';
-import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.90.89-species.1';
-import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.90.89-species.1';
-import { кнопкиПузыря } from './render/messenger.js?v=23.90.89-species.1';
-import { пересчитатьШторку } from './render/phone-shade.js?v=23.90.89-species.1';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.89-species.1';
-import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.90.89-species.1';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.89-species.1';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.90.89-species.1';
-import { общееДляЧата } from './chat-looks.js?v=23.90.89-species.1';
-import { полеВкл } from './deep-fields.js?v=23.90.89-species.1';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.90.89-species.1';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.89-species.1';
-import { полныйПорядок } from './tabs-order.js?v=23.90.89-species.1';
-import { getWorldVotes } from './render/world.js?v=23.90.89-species.1';
-import { действиеМира } from './render/world-views.js?v=23.90.89-species.1';
-import { действиеМузыки } from './render/music.js?v=23.90.89-species.1';
-import { раскрытьПорцию } from './render/long-list.js?v=23.90.89-species.1';
-import { прогретьИсторию } from './render/carryover.js?v=23.90.89-species.1';
-import { подключитьПалитру } from './color-picker.js?v=23.90.89-species.1';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.89-species.1';
-import { замер } from './utils.js?v=23.90.89-species.1';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.89-species.1';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.89-species.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.90.89-species.1';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.89-species.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.90.90-species.1';
+import { уверены } from './confirm-erase.js?v=23.90.90-species.1';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.90.90-species.1';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.90.90-species.1';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.90.90-species.1';
+import { прикрытьСырой } from './raw-guard.js?v=23.90.90-species.1';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.90.90-species.1';
+import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.90.90-species.1';
+import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.90.90-species.1';
+import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.90.90-species.1';
+import { кнопкиПузыря } from './render/messenger.js?v=23.90.90-species.1';
+import { пересчитатьШторку } from './render/phone-shade.js?v=23.90.90-species.1';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.90.90-species.1';
+import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.90.90-species.1';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.90.90-species.1';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.90.90-species.1';
+import { общееДляЧата } from './chat-looks.js?v=23.90.90-species.1';
+import { полеВкл } from './deep-fields.js?v=23.90.90-species.1';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.90.90-species.1';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.90.90-species.1';
+import { полныйПорядок } from './tabs-order.js?v=23.90.90-species.1';
+import { getWorldVotes } from './render/world.js?v=23.90.90-species.1';
+import { действиеМира } from './render/world-views.js?v=23.90.90-species.1';
+import { действиеМузыки } from './render/music.js?v=23.90.90-species.1';
+import { раскрытьПорцию } from './render/long-list.js?v=23.90.90-species.1';
+import { прогретьИсторию } from './render/carryover.js?v=23.90.90-species.1';
+import { подключитьПалитру } from './color-picker.js?v=23.90.90-species.1';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.90.90-species.1';
+import { замер } from './utils.js?v=23.90.90-species.1';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.90.90-species.1';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.90.90-species.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.90.90-species.1';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.90.90-species.1';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -443,6 +444,8 @@ export function initGlobalEvents(ctx) {
     // Банк и план месяца в «Кошельке» (render/bank.js, render/wallet-plan.js).
     нажатиеВКошельке(e);
     if (нажатиеВБанке(e)) return;
+    // «Дом» (render/home.js): счётчик → почему столько, конверт, месяц перерасчёта.
+    if (нажатиеВДоме(e)) return;
     // Складной раздел сводки (одежда, мысли, секреты…) — раскрыть текст целиком
     // или свернуть. Выделение текста мышью раздел не дёргает.
     const разделСводки = e.target.closest('.hud-sum-sec.can-fold');
@@ -2177,6 +2180,9 @@ document.addEventListener('keydown', (e) => {
   e.preventDefault();
   праздник.click();
 });
+
+// Месяц годового перерасчёта в «Доме» (render/home.js) — role="button" в SVG.
+document.addEventListener('keydown', клавишаВДоме);
 
 // Плитка вложения объявлена role="button" — значит обязана открываться и
 // с клавиатуры, иначе роль обещает то, чего нет.

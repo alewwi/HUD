@@ -21,38 +21,39 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.90.89-species.1';
-import { английский } from './i18n.js?v=23.90.89-species.1';
-import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.89-species.1';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.89-species.1';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.89-species.1';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.89-species.1';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.89-species.1';
-import { истокПриметы } from './cue-sources.js?v=23.90.89-species.1';
-import { статусОбещания } from './hud-expand.js?v=23.90.89-species.1';
-import { полеВкл } from './deep-fields.js?v=23.90.89-species.1';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.89-species.1';
-import { namesLikelySame } from './names.js?v=23.90.89-species.1';
-import { датаИзТекста, дм } from './render/conception.js?v=23.90.89-species.1';
-import { срокВидаДляПримет } from './render/species-facts.js?v=23.90.89-species.1';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.89-species.1';
-import { разборХода } from './render/carryover.js?v=23.90.89-species.1';
-import { напоминанияКошельков } from './render/bank-feed.js?v=23.90.89-species.1';
-import { праздникиГода } from './render/holidays.js?v=23.90.89-species.1';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.89-species.1';
-import { заметкаМеста } from './render/place-lore.js?v=23.90.89-species.1';
-import { заметкаПоста } from './render/almanac.js?v=23.90.89-species.1';
-import { заметкаСил } from './render/powers.js?v=23.90.89-species.1';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.89-species.1';
-import { веществаЧеловека } from './body-cues.js?v=23.90.89-species.1';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.90.89-species.1';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.89-species.1';
-import { правкаПоля } from './player-edits.js?v=23.90.89-species.1';
+import { settings } from './settings.js?v=23.90.90-species.1';
+import { английский } from './i18n.js?v=23.90.90-species.1';
+import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.90-species.1';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.90-species.1';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.90-species.1';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.90-species.1';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.90-species.1';
+import { истокПриметы } from './cue-sources.js?v=23.90.90-species.1';
+import { статусОбещания } from './hud-expand.js?v=23.90.90-species.1';
+import { полеВкл } from './deep-fields.js?v=23.90.90-species.1';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.90-species.1';
+import { namesLikelySame } from './names.js?v=23.90.90-species.1';
+import { датаИзТекста, дм } from './render/conception.js?v=23.90.90-species.1';
+import { срокВидаДляПримет } from './render/species-facts.js?v=23.90.90-species.1';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.90-species.1';
+import { разборХода } from './render/carryover.js?v=23.90.90-species.1';
+import { напоминанияКошельков } from './render/bank-feed.js?v=23.90.90-species.1';
+import { напоминанияДомов } from './render/home-feed.js?v=23.90.90-species.1';
+import { праздникиГода } from './render/holidays.js?v=23.90.90-species.1';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.90-species.1';
+import { заметкаМеста } from './render/place-lore.js?v=23.90.90-species.1';
+import { заметкаПоста } from './render/almanac.js?v=23.90.90-species.1';
+import { заметкаСил } from './render/powers.js?v=23.90.90-species.1';
+import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.90-species.1';
+import { веществаЧеловека } from './body-cues.js?v=23.90.90-species.1';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.90.90-species.1';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.90-species.1';
+import { правкаПоля } from './player-edits.js?v=23.90.90-species.1';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.89-species.1';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.89-species.1';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.89-species.1';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.89-species.1';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.90-species.1';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.90-species.1';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.90-species.1';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.90-species.1';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -1855,7 +1856,7 @@ function заметкаЗнаний(х, снимок, чат, цель, игро
 // стороны тоже: из вражды в неприязнь одной болтовнёй не выйти.
 function заметкаЗамков(х, снимок, чат, цель, игрок = '') {
   if (settings.trustLocks === false) return [];
-  const ЗАМКИ = ступени().filter(с => с.min > -100).map(с => [с.min, с.en && английский() ? с.en : с.name]);
+  const ЗАМКИ = ступени().filter(с => с.min > -100).map(с => [с.min, с.en || с.name]);
   // У потолка, который игрок ещё не открыл, и у замка — своя заметка (заметкиСтупеней).
   const своя = [...(снимок?.__ступени?.потолки || []), ...(снимок?.__ступени?.замки || [])];
   const занято = (кто, к) => своя.some(п => namesLikelySame(п.кто, кто) && namesLikelySame(п.к, к));
@@ -1980,6 +1981,12 @@ export function заметкиХода({ чат, снимок: весьСним�
     let к = [];
     try { к = напоминанияКошельков(чат, цель); } catch (_) { к = []; }
     if (к.length) части.push(`## 💳 WALLET — pay days and bills that passed without a transaction\n- ${к.join('\n- ')}`);
+  }
+  // «Дом» (render/home-feed.js): жильё уже записано — hm не повторять; долги и перерасчёт.
+  if (!флешбэк && settings.enablePhone && вкл('phoneAppHome')) {
+    let д = [];
+    try { д = напоминанияДомов(чат, цель); } catch (_) { д = []; }
+    if (д.length) части.push(`## 🏠 HOME — utilities HUD tracks\n- ${д.join('\n- ')}`);
   }
   const строки = заметкиКубика(чат, цель);
   if (снимок && флешбэк) {
