@@ -10,12 +10,12 @@
 // ничего не меняется. У правки обязательно прежний текст: не совпал с тем, что
 // стоит в HUD, — правка не предлагается. Разрешение даёт только игрок кнопкой.
 
-import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.90.95';
-import { namesLikelySame } from './names.js?v=23.90.95';
-import { МЕТКИ, стадияБолезни } from './codes.js?v=23.90.95';
-import { новоеМесто, видПункта } from './assistant-fill.js?v=23.90.95';
-import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.90.95';
-import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.90.95';
+import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.90.96';
+import { namesLikelySame } from './names.js?v=23.90.96';
+import { МЕТКИ, стадияБолезни } from './codes.js?v=23.90.96';
+import { новоеМесто, видПункта } from './assistant-fill.js?v=23.90.96';
+import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.90.96';
+import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.90.96';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const копия = (v) => JSON.parse(JSON.stringify(v));
