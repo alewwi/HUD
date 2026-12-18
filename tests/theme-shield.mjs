@@ -18,7 +18,7 @@ function проверить(имя, ок, подробно) {
   if (ок) console.log('  ✓ ' + имя);
   else { провалов++; console.log('  ✗ ' + имя + (подробно !== undefined ? ' → ' + JSON.stringify(подробно) : '')); }
 }
-const НЕ = ':not(:where(' + З.ОБЛАСТЬ_HUD + ', :is(' + З.ОБЛАСТЬ_HUD + ') *))';
+const НЕ = ':not(:is(' + З.ОБЛАСТЬ_HUD + '), :is(' + З.ОБЛАСТЬ_HUD + ') *)';
 
 // Голые теги в сообщении — мимо HUD.
 проверить('.mes_text b', З.заслонитьСелектор('.mes_text b') === '.mes_text b' + НЕ, З.заслонитьСелектор('.mes_text b'));
@@ -51,34 +51,41 @@ const п = З.заслонитьПравило('.mes_text strong, .mes_text b, .
 проверить('правило без тегов — null', З.заслонитьПравило('.menu_button, #chat .mes') === null);
 
 // Плашка модели в сообщении: Таверна ставит перед её правилами .mes_text.
-const сброс = З.заслонитьПравило('.mes_text *, .mes_text ::before, .mes_text *::after');
-проверить('сброс отступов из сообщения — мимо HUD', сброс === '.mes_text *' + НЕ + ', .mes_text ' + НЕ + '::before, .mes_text *' + НЕ + '::after', сброс);
-проверить('свои классы плашки не трогаем', З.заслонитьПравило('.mes_text .custom-box') === null);
+// Вес правил плашки не меняется (:where), а у темы — прежний, с :is: иначе
+// значки уведомлений Таверны ложатся плиткой.
+const ТИХО = ':not(:where(' + З.ОБЛАСТЬ_HUD + ', :is(' + З.ОБЛАСТЬ_HUD + ') *))';
+const сброс = З.заслонитьПравило('.mes_text *, .mes_text ::before, .mes_text *::after', true);
+проверить('сброс отступов из сообщения — мимо HUD', сброс === '.mes_text *' + ТИХО + ', .mes_text ' + ТИХО + '::before, .mes_text *' + ТИХО + '::after', сброс);
+проверить('свои классы плашки не трогаем', З.заслонитьПравило('.mes_text .custom-box', true) === null);
+проверить('уведомления темы — с прежним весом', З.заслонитьПравило('#toast-container > div') === '#toast-container > div' + НЕ);
+проверить('голый ::before в теме — как раньше', З.заслонитьСелектор('.mes_text ::before') === null);
 
 // Живой путь на подставном документе: лист сообщения, новый лист после перерисовки, выключение.
 {
   const { settings } = await import('file:///' + ROOT + 'settings.js?v=' + v);
   const лист = (...с) => ({ cssRules: с.map(selectorText => ({ selectorText, style: {} })) });
   const стили = [{ sheet: лист('.mes_text *', '.mes_text .custom-box') }];
+  const тема = { sheet: лист('#toast-container > div') };
   let вЧате = null, отключено = 0;
   const чат = { getElementsByTagName: () => стили };
   globalThis.MutationObserver = class { constructor(f) { this.f = f; } observe(эл) { if (эл === чат) вЧате = this.f; } disconnect() { отключено++; } };
-  globalThis.document = { head: {}, getElementById: (id) => (id === 'chat' ? чат : null) };
+  globalThis.document = { head: {}, getElementById: (id) => (id === 'chat' ? чат : id === 'custom-style' ? тема : null) };
   const где = (i) => стили[i].sheet.cssRules.map(п => п.selectorText);
   settings.shieldThemeCss = true;
   З.применитьЗаслонкуТемы();
-  проверить('стиль сообщения заслонён', где(0)[0] === '.mes_text *' + НЕ && где(0)[1] === '.mes_text .custom-box', где(0));
+  проверить('лист темы — прежним способом', тема.sheet.cssRules[0].selectorText === '#toast-container > div' + НЕ);
+  проверить('стиль сообщения заслонён', где(0)[0] === '.mes_text *' + ТИХО && где(0)[1] === '.mes_text .custom-box', где(0));
   стили.push({ sheet: лист('.mes_text div') });
   вЧате();
-  проверить('новое сообщение — тоже', где(1)[0] === '.mes_text div' + НЕ, где(1));
+  проверить('новое сообщение — тоже', где(1)[0] === '.mes_text div' + ТИХО, где(1));
   вЧате();
-  проверить('второй проход ничего не дублирует', где(0)[0] === '.mes_text *' + НЕ);
+  проверить('второй проход ничего не дублирует', где(0)[0] === '.mes_text *' + ТИХО);
   settings.shieldThemeCss = false;
   З.применитьЗаслонкуТемы();
   проверить('выключили — всё как было', где(0)[0] === '.mes_text *' && где(1)[0] === '.mes_text div' && отключено > 0, [где(0), где(1)]);
   settings.shieldThemeCss = true;
   З.применитьЗаслонкуТемы();
-  проверить('включили снова', где(0)[0] === '.mes_text *' + НЕ);
+  проверить('включили снова', где(0)[0] === '.mes_text *' + ТИХО);
 }
 
 console.log(`\nпроверок: ${проб}, провалов: ${провалов}`);
