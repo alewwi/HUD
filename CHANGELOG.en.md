@@ -4,6 +4,10 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.98-species.1 — 2026-12-18
+
+- Fixed: HUD cards got squeezed across the whole chat — no paddings, tabs stuck together — when the model put an HTML panel into a reply and the panel's styles zeroed every padding. Such styles now affect only the message text and the panel itself. This works together with the “🛡️ The Tavern theme doesn't repaint the HUD” setting, which is on by default.
+
 ## 23.90.97-species.1 — 2026-12-18
 
 - New: “🎛 Sections when needed”. The detailed rules for pregnancy, pets, arguments, the horoscope, the home, income and the cycle go to the model in full only when they are needed: when they are in the last HUD, on the card or in the latest messages. In other turns a short line or nothing replaces them, so the request gets shorter. The blocks on the card stay. It is on from the start and can be turned off in “Cheaper and faster”.

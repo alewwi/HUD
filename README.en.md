@@ -698,7 +698,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.97-species.1**
+Test branch `species` — **23.90.98-species.1**
+
+- HTML panels in model replies no longer squeeze the HUD card.
 
 - Shorter requests: detailed rules go to the model only when needed, and it does not rewrite what has not changed. All memories on the card can be edited in one window.
 
