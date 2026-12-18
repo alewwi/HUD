@@ -688,7 +688,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-The latest version is **23.90.98**
+The latest version is **23.90.99**
+
+- Tavern notification icons are no longer tiled over the text.
 
 - HTML panels in model replies no longer squeeze the HUD card.
 

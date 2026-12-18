@@ -11,27 +11,27 @@
 // упрощённый парсер здесь был бы третьим по счёту и разошёлся бы с ними на
 // первой же правке схемы.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.90.98';
-import { ручнойПол, полДляМодели } from './manual-gender.js?v=23.90.98';
-import { parseHUDComplex } from './hud-parser.js?v=23.90.98';
-import { normalizeJSONData } from './schema.js?v=23.90.98';
-import { parseRelationList, задатьРодныхТёзок } from './render/relations-graph.js?v=23.90.98';
-import { сборщикКривых, ключКривых } from './trust-curves.js?v=23.90.98';
-import { времяХода, картаВремени, подписьПрошлого, датаХода, ПОРОГ_ПРОШЛОГО } from './story-time.js?v=23.90.98';
-import { nameLettersOnly, namePhoneticLatin, namesLikelySame } from './names.js?v=23.90.98';
-import { hudFilled, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.98';
-import { createDashboard, времяОтправки } from './chat-stats.js?v=23.90.98';
-import { settings } from './settings.js?v=23.90.98';
-import { статусРужья } from './codes.js?v=23.90.98';
-import { readEntry, writeEntry, clearAll, usage } from './store.js?v=23.90.98';
-import { историяБеременностей } from './render/conception.js?v=23.90.98';
-import { выжимкаHUD, ключСообщения, датаИзТегов } from './chronicle.js?v=23.90.98';
-import { летописьЧата, летописьЕсли, дописатьВЛетопись, удалённыеЧата, меткаУдалённых } from './chronicle-store.js?v=23.90.98';
-import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.98';
-import { создатьКарты } from './history-maps.js?v=23.90.98';
-import { разобратьФракцию } from './render/factions.js?v=23.90.98';
-import { подЗамками } from './render/faction-locks.js?v=23.90.98';
-import { людиHUD, безЛюдей, этоЧеловек } from './faction-groups.js?v=23.90.98';
+import { нужноПолноеИмя } from './korean-names.js?v=23.90.99';
+import { ручнойПол, полДляМодели } from './manual-gender.js?v=23.90.99';
+import { parseHUDComplex } from './hud-parser.js?v=23.90.99';
+import { normalizeJSONData } from './schema.js?v=23.90.99';
+import { parseRelationList, задатьРодныхТёзок } from './render/relations-graph.js?v=23.90.99';
+import { сборщикКривых, ключКривых } from './trust-curves.js?v=23.90.99';
+import { времяХода, картаВремени, подписьПрошлого, датаХода, ПОРОГ_ПРОШЛОГО } from './story-time.js?v=23.90.99';
+import { nameLettersOnly, namePhoneticLatin, namesLikelySame } from './names.js?v=23.90.99';
+import { hudFilled, getSafeUserName, имяБезПриставки } from './utils.js?v=23.90.99';
+import { createDashboard, времяОтправки } from './chat-stats.js?v=23.90.99';
+import { settings } from './settings.js?v=23.90.99';
+import { статусРужья } from './codes.js?v=23.90.99';
+import { readEntry, writeEntry, clearAll, usage } from './store.js?v=23.90.99';
+import { историяБеременностей } from './render/conception.js?v=23.90.99';
+import { выжимкаHUD, ключСообщения, датаИзТегов } from './chronicle.js?v=23.90.99';
+import { летописьЧата, летописьЕсли, дописатьВЛетопись, удалённыеЧата, меткаУдалённых } from './chronicle-store.js?v=23.90.99';
+import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.90.99';
+import { создатьКарты } from './history-maps.js?v=23.90.99';
+import { разобратьФракцию } from './render/factions.js?v=23.90.99';
+import { подЗамками } from './render/faction-locks.js?v=23.90.99';
+import { людиHUD, безЛюдей, этоЧеловек } from './faction-groups.js?v=23.90.99';
 
 // --- Мелкие помощники --------------------------------------------------------
 
@@ -137,13 +137,13 @@ const чистоеИмя = (имя) => имяБезПриставки(текст
 // Извлечение блока [HUD] из текста сообщения. Тот же набор написаний, что и в
 // index.js: модель иногда шлёт < > вместо скобок, а ST успевает заэкранировать.
 // Поиск блока — общий, в hud-block.js. Экспорт оставлен: его берут отсюда.
-import { extractHudBlock } from './hud-block.js?v=23.90.98';
-import { единыеИмена, нормаИмени } from './archive-names.js?v=23.90.98';
-import { родствоИз } from './render/family-tree.js?v=23.90.98';
-import { видПогоды } from './render/summary-card.js?v=23.90.98';
+import { extractHudBlock } from './hud-block.js?v=23.90.99';
+import { единыеИмена, нормаИмени } from './archive-names.js?v=23.90.99';
+import { родствоИз } from './render/family-tree.js?v=23.90.99';
+import { видПогоды } from './render/summary-card.js?v=23.90.99';
 const ВИДЫ_ПОГОДЫ = { 'weather-storm': 'гроза', 'weather-hail': 'град', 'weather-snow': 'снег', 'weather-rain': 'дождь', 'weather-fog': 'туман', 'weather-wind': 'ветер', 'weather-cloudy': 'облачно', 'weather-clear': 'ясно' };
 const ЯСНО = /ясн|солн|безоблач|чист\S* неб|clear|sunny|cloudless/i;
-import { развернутьHUD, подгрузитьЧат } from './offload.js?v=23.90.98';
+import { развернутьHUD, подгрузитьЧат } from './offload.js?v=23.90.99';
 export { extractHudBlock };
 
 // Массив сообщений текущего чата.
