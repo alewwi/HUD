@@ -7,12 +7,12 @@
 // Правила видимости UI намеренно не трогаются: пустые NSFW-значения
 // остаются скрываемыми.
 
-import { settings } from './settings.js?v=23.90.99-species.1';
-import { mapKey } from './utils.js?v=23.90.99-species.1';
-import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.99-species.1';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.99-species.1';
-import { сценаПоРусски } from './scene-ru.js?v=23.90.99-species.1';
-import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.99-species.1';
+import { settings } from './settings.js?v=23.90.100-species.1';
+import { mapKey } from './utils.js?v=23.90.100-species.1';
+import { mergeCharacterRecords } from './render/relations-graph.js?v=23.90.100-species.1';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.100-species.1';
+import { сценаПоРусски } from './scene-ru.js?v=23.90.100-species.1';
+import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.90.100-species.1';
 
 // Fixed schema defaults. This repairs omitted non-NSFW keys after generation.
 // UI visibility rules are intentionally left intact: empty NSFW values remain hideable.
@@ -491,7 +491,7 @@ export function normalizeJSONData(parsed) {
       return sv.length ? { tp: toStr(h.tp), pp: toStr(h.pp), ar: toStr(h.ar), ad: toStr(h.ad), sv } : null;
     })(),
     // Заказы этого хода: такси, курьер, посылка, вызов службы (render/delivery.js).
-    orders: phoneSection(rawPhone.orders, ['kind', 'service', 'from', 'to', 'what', 'forWhom', 'surprise', 'price', 'time', 'status', 'fine']),
+    orders: phoneSection(rawPhone.orders, ['kind', 'service', 'from', 'to', 'what', 'forWhom', 'surprise', 'price', 'time', 'status', 'fine', 'note']),
     // Здоровье: сон прошлой ночи, шаги за день, пульс сейчас — строками.
     health: (() => {
       const h = (rawPhone.health && typeof rawPhone.health === 'object' && !Array.isArray(rawPhone.health)) ? rawPhone.health : {};

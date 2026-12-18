@@ -4,7 +4,7 @@
    мышью или по касанию (.dfx-run) и замирают там, где их остановили. */
 .hud-phone-app-view:is([data-phone-view="trips"],[data-phone-view="food"],[data-phone-view="goods"]){padding-left:0;padding-right:0;overflow:hidden}
 .hud-phone-app-view:is([data-phone-view="trips"],[data-phone-view="food"],[data-phone-view="goods"]).active{display:flex;flex-direction:column}
-.hud-phone-app-view:is([data-phone-view="trips"],[data-phone-view="food"],[data-phone-view="goods"]) > .hud-phone-app-title{padding-inline:var(--hud-av-px,12px);flex:none}
+.hud-phone-app-view:is([data-phone-view="trips"],[data-phone-view="food"],[data-phone-view="goods"]) > .hud-phone-app-title{padding-inline:var(--hud-av-px,12px);margin-inline:0;flex:none}
 /* Значки на рабочем столе: свой тон каждому, не как у соседей по сетке. */
 .hud-phone-app[data-phone-app="trips"] > span{background:linear-gradient(160deg,#ffd45c,#f0a02a);color:#2a1d05}
 .hud-phone-app[data-phone-app="food"]  > span{background:linear-gradient(160deg,#ff7f6e,#c83c4e)}
@@ -134,13 +134,35 @@
 /* ---- Экран заказа ---- */
 .hud-dlv .oscr{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:-28px}
 .hud-dlv .hand+.oscr,.hud-dlv .hand+.fscr{margin-top:0}
-.hud-dlv .omap{position:relative;height:262px;flex:none;overflow:hidden}
-.hud-dlv .omap svg{display:block;width:100%;height:100%}
+/* Лист тянется поверх карты: высоту карты держит --mh, сам рисунок не сжимается. */
+.hud-dlv .oscr{--full:262px;--min:54px;--mh:var(--full)}
+.hud-dlv .fscr{--full:178px;--min:52px;--mh:var(--full)}
+.hud-dlv .hand+.oscr{--min:26px}.hud-dlv .hand+.fscr{--min:24px}
+.hud-dlv :is(.oscr,.fscr).up{--mh:var(--min)}
+.hud-dlv .omap{position:relative;height:var(--mh);flex:none;overflow:hidden;transition:height .3s var(--ease)}
+.hud-dlv .omap>svg{display:block;width:100%;height:var(--full)}
+.hud-dlv .drag :is(.omap,.fmap){transition:none}
+.hud-dlv :is(.maphint,.dchip,.fchip){transition:opacity .15s}
+.hud-dlv .up :is(.maphint,.dchip,.fchip){opacity:0}
+.hud-dlv .hgrip{position:sticky;top:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:calc(100% + 28px);min-height:40px;margin:0 -14px 2px;padding:6px 14px;background:var(--surf);border-radius:inherit;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.hud-dlv .fsheet .hgrip{width:calc(100% + 24px);margin-inline:-12px}
+.hud-dlv .hgrip .grip{margin:0;transition:background .15s,width .25s var(--ease)}
+.hud-dlv .hg-t{display:flex;align-items:center;gap:3px;font-size:11px;line-height:1.2;font-weight:600;color:var(--mut);white-space:nowrap}
+.hud-dlv .hg-t .i{width:13px;height:13px;rotate:180deg;transition:rotate .25s var(--ease)}
+.hud-dlv .hg-b,.hud-dlv .up .hg-a{display:none}
+.hud-dlv .up .hg-b{display:inline}
+.hud-dlv .up .hg-t .i{rotate:0deg}
+.hud-dlv .drag .hgrip{cursor:grabbing}
+.hud-dlv .hgrip:active .grip,.hud-dlv .drag .grip{background:var(--kc);width:48px}
+.hud-dlv .hgrip:focus-visible{outline-offset:-3px}
+.hud-dlv .hgrip+*{margin-top:0}
+@media (hover:hover) and (pointer:fine){.hud-dlv .hgrip:hover .grip{background:var(--kc);width:48px}.hud-dlv .hgrip:hover .hg-t{color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.hud-dlv :is(.omap,.fmap,.hgrip .grip,.hg-t .i){transition:none}}
 .hud-dlv .omap::before{content:"";position:absolute;inset:0 0 auto 0;height:60px;background:linear-gradient(rgba(10,10,15,.75),transparent);pointer-events:none;z-index:1}
 .hud-dlv .fbtn{position:absolute;top:34px;left:12px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(15,16,23,.85);border:1px solid rgba(255,255,255,.12);transition:transform .15s}
 .hud-dlv .fchip{position:absolute;top:38px;right:12px;z-index:2;font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(15,16,23,.85);border:1px solid rgba(255,255,255,.12);color:var(--mut)}
 .hud-dlv .maphint{position:absolute;left:12px;bottom:30px;font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(10,11,16,.75);color:var(--mut);pointer-events:none;z-index:1}
-.hud-dlv .osheet{position:relative;margin-top:-22px;background:var(--surf);border-radius:22px 22px 0 0;border-top:1px solid var(--line);flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px 14px 20px;z-index:2}
+.hud-dlv .osheet{position:relative;margin-top:-22px;background:var(--surf);border-radius:22px 22px 0 0;border-top:1px solid var(--line);flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0 14px 20px;z-index:2}
 .hud-dlv .osheet::-webkit-scrollbar{width:0}
 .hud-dlv .grip{display:block;width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);margin:0 auto 10px}
 .hud-dlv .hl{display:flex;align-items:flex-start;gap:12px}
@@ -1087,12 +1109,41 @@
 .hud-dlv .fine .pay:active{transform:scale(.96)}
 .hud-dlv .stamp{position:absolute;right:12px;top:42px;transform:rotate(-14deg);border:2.5px solid #43b56b;color:#43b56b;font:800 12px/1 system-ui;letter-spacing:.12em;padding:6px 8px;border-radius:6px;opacity:.9}
 
+/* ---- Состав заказа ---- */
+.hud-dlv .oi-h{display:flex;align-items:center;gap:7px;font-size:12.5px}
+.hud-dlv .oi-h .i{width:16px;height:16px;color:var(--kc)}
+.hud-dlv .oi-h b{font-weight:650}
+.hud-dlv .oi-h small{margin-inline-start:auto;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.hud-dlv .oitems ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.hud-dlv .oitems li{display:flex;align-items:center;gap:10px;min-width:0;margin:0}
+.hud-dlv .oi-n{flex:1;min-width:0;font-size:12.5px;line-height:1.4;overflow-wrap:anywhere;text-wrap:pretty}
+.hud-dlv .oitems em{flex:none;font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut)}
+.hud-dlv .oi-more{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:40px;margin-top:4px;font-size:11.5px;color:var(--mut);border-radius:10px;transition:background .15s,transform .15s}
+.hud-dlv .oi-more:active{transform:scale(.96)}
+.hud-dlv .oi-more .i{width:14px;height:14px;transition:transform .25s var(--ease)}
+.hud-dlv .oi-more.open .i{transform:rotate(180deg)}
+@media (hover:hover) and (pointer:fine){.hud-dlv .oi-more:hover{background:var(--card2);color:var(--ink)}}
+.hud-dlv .oi-sum{display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--mut)}
+.hud-dlv .oi-sum b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---- Заметка к заказу: листок с отогнутым уголком ---- */
+.hud-dlv .onote{--fold:16px;position:relative;margin-top:12px;padding:10px 12px 12px;border-radius:4px 0 14px 14px;background:color-mix(in srgb,var(--kc) 13%,var(--surf));clip-path:polygon(0 0,calc(100% - var(--fold)) 0,100% var(--fold),100% 100%,0 100%)}
+.hud-dlv .onote::after{content:"";position:absolute;top:0;right:0;width:var(--fold);height:var(--fold);background:color-mix(in srgb,var(--kc) 42%,var(--surf));border-end-start-radius:5px}
+.hud-dlv .on-h{display:flex;align-items:center;gap:7px;padding-inline-end:14px;font-size:12.5px}
+.hud-dlv .on-h b{font-weight:650}
+.hud-dlv .on-h .i{width:16px;height:16px;color:var(--kc);transform-origin:15% 85%;animation:dl-write 1.1s ease-in-out infinite;animation-play-state:paused}
+.hud-dlv .onote p{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty}
+.hud-dlv .onote p+p{padding-top:6px;border-top:1px dashed var(--line)}
+@keyframes dl-write{0%,100%{transform:none}25%{transform:translate(1.5px,-1px) rotate(7deg)}50%{transform:translate(3px,0) rotate(-3deg)}75%{transform:translate(1px,1px) rotate(5deg)}}
+.hud-dlv .pill.pnote{display:inline-flex;align-items:center;gap:3px}
+.hud-dlv .pill.pnote .i{width:11px;height:11px}
+
 /* ---- Форма заказа ---- */
 .hud-dlv .fscr{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:-28px}
-.hud-dlv .fmap{position:relative;height:178px;flex:none;overflow:hidden}
-.hud-dlv .fmap svg{display:block;width:100%;height:100%}
+.hud-dlv .fmap{position:relative;height:var(--mh);flex:none;overflow:hidden;transition:height .3s var(--ease)}
+.hud-dlv .fmap>svg{display:block;width:100%;height:var(--full)}
 .hud-dlv .fmap::before{content:"";position:absolute;inset:0 0 auto 0;height:60px;background:linear-gradient(rgba(10,10,15,.75),transparent);pointer-events:none;z-index:1}
-.hud-dlv .fsheet{position:relative;margin-top:-20px;background:var(--surf);border-radius:22px 22px 0 0;border-top:1px solid var(--line);flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:8px 12px 0;z-index:2}
+.hud-dlv .fsheet{position:relative;margin-top:-20px;background:var(--surf);border-radius:22px 22px 0 0;border-top:1px solid var(--line);flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0 12px;z-index:2}
 .hud-dlv .fsheet::-webkit-scrollbar{width:0}
 .hud-dlv .seg{display:flex;gap:4px;background:var(--card);border-radius:13px;padding:3px;margin-bottom:12px}
 .hud-dlv .seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 0;border-radius:10px;font-size:12px;color:var(--mut);transition:background .15s,color .15s}
@@ -1590,7 +1641,7 @@
 /* текст и значки цветом сервиса: жёлтый «Яндекса» и другие светлые на
    светлом не читаются — темнее, тот же оттенок; заливки остаются яркими */
 :is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) :is(
-  .tile:not(.brand),.eta,.qa .c,.pill.k,.hl .bigv em,.go-head b,.go-wait .i,.ue-note>.i,.dd-head span,.gl-head>b,.dc-stamp,.ku-done .i,.mk-img,.mk-when .i,.lf-meet>.i,.wb-ph,.al-days>b,.fe-commit span,.info .i,.svt .c,.svt .num,.addrchip .i,.cq>.i,.addb .i,.cfoot button,.mfree .i,.dish .inc,.cci>.i,.pw,.pbtn .inc,.shwhen .i,.cmore,.cpick em){color:color-mix(in srgb,var(--kc) 62%,#2b2230)}
+  .tile:not(.brand),.eta,.qa .c,.pill.k,.hl .bigv em,.go-head b,.go-wait .i,.ue-note>.i,.oi-h .i,.on-h .i,.dd-head span,.gl-head>b,.dc-stamp,.ku-done .i,.mk-img,.mk-when .i,.lf-meet>.i,.wb-ph,.al-days>b,.fe-commit span,.info .i,.svt .c,.svt .num,.addrchip .i,.cq>.i,.addb .i,.cfoot button,.mfree .i,.dish .inc,.cci>.i,.pw,.pbtn .inc,.shwhen .i,.cmore,.cpick em){color:color-mix(in srgb,var(--kc) 62%,#2b2230)}
 :is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .wp{color:#8a6400}
 :is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .wp.ok{color:#1f8a4c}
 :is(:root.hud-scheme-light:not(.hud-phone-dark) .hud-dlv:where(:not([data-hud-phone-tone] *)),:root.hud-scheme-light:not(.hud-phone-tone-x) [data-hud-phone-tone="light"] .hud-dlv) .wp.surge{color:#b4560e}
