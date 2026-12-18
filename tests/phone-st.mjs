@@ -410,7 +410,7 @@ for (const сообщение of [false, true]) {
   проверить('снимок галереи — файлом в user/files', /^\/user\/files\/hud-photo-[a-z0-9]+-[a-z0-9]+\.webp$/.test(путь) && путь.endsWith('/' + тело.name) && тело.data === 'UklGRg==');
   const PS = await м('render/phone-settings.js');
   const css = PS.правилоОбоев('abc', { gl: { k1: путь, k2: '/user/files/hud-photo-a.webp");}*{x:url("', k3: 'data:image/jpeg;base64,AAAA' } });
-  проверить('галерея: файл и старый base64 показываются, чужой путь — нет', css.includes(`url("${путь}")`) && css.includes('data:image/jpeg;base64,AAAA') && !css.includes('k2'));
+  проверить('галерея: файл и старый base64 показываются, чужой путь — нет', css.includes(`url("${путь}")`) && css.includes('data:image/jpeg;base64,AAAA') && !css.replaceAll(путь, '').includes('k2'));
 }
 // --- Ness Fork 2.60.0-ness.42: без getRpMessageTimes, с платежами и кредитами ---
 {

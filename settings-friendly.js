@@ -17,11 +17,11 @@
 // — Омегаверс и виды: картинки блоков и выбор кнопками вместо списков.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.96-species.1';
-import { escapeHtml } from './utils.js?v=23.90.96-species.1';
-import { т, английский } from './i18n.js?v=23.90.96-species.1';
-import { коротко } from './token-budget.js?v=23.90.96-species.1';
-import { разобратьЦвет, яркость } from './contrast.js?v=23.90.96-species.1';
+import { settings } from './settings.js?v=23.90.97-species.1';
+import { escapeHtml } from './utils.js?v=23.90.97-species.1';
+import { т, английский } from './i18n.js?v=23.90.97-species.1';
+import { коротко } from './token-budget.js?v=23.90.97-species.1';
+import { разобратьЦвет, яркость } from './contrast.js?v=23.90.97-species.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const тэ = (s) => э(т(s));
@@ -224,9 +224,9 @@ export const ПОВОДЫ = [
   { слова: ['подключ', 'профил', 'думалк', 'другая модел', 'другую модел', 'модель для hud', 'модель hud', 'connection', 'profile', 'other model', 'different model'], про: 'про модель, которая пишет HUD',
     ids: ['hud-qs-profile', 'hud-appear', 'hud-regen-profile', 'hud-regen-reasoning'] },
   { слова: ['дорог', 'деньг', 'цена', 'цену', 'токен', 'эконом', 'дешев', 'expens', 'cost', 'token', 'cheap'], про: 'про цену',
-    ids: ['hud-prompt-short', 'hud-world-daily', 'hud-one-line', 'hud-no-change', 'hud-memory-delta', 'hud-keep-count', 'hud-away-short', 'hud-prompt-cache', 'hud-every'] },
+    ids: ['hud-prompt-short', 'hud-auto-sections', 'hud-world-daily', 'hud-one-line', 'hud-no-change', 'hud-memory-delta', 'hud-keep-count', 'hud-away-short', 'hud-prompt-cache', 'hud-every'] },
   { слова: ['долго отвеча', 'медленно отвеча', 'долго дума', 'slow repl', 'slow answer'], про: 'про скорость ответа',
-    ids: ['hud-prompt-short', 'hud-one-line', 'hud-regen-reasoning', 'hud-regen-timeout'] },
+    ids: ['hud-prompt-short', 'hud-auto-sections', 'hud-one-line', 'hud-regen-reasoning', 'hud-regen-timeout'] },
   { слова: ['забыва', 'помнит', 'не помн', 'путает', 'путаетс', 'forget', 'forgot', 'remember'], про: 'про память ИИ',
     ids: ['hud-snapshot', 'hud-summary-cut', 'hud-keep-count', 'hud-enable-memory', 'hud-memory-delta', 'hud-carry-over'] },
   { слова: ['пропал', 'не появ', 'исчез', 'обрез', 'пуст', 'нет hud', 'не приш', 'оборвал', 'неполн', 'missing', 'empty', 'cut off', 'no hud'], про: 'про проверку ответа',

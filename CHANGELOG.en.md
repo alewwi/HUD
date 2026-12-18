@@ -4,6 +4,19 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.97-species.1 — 2026-12-18
+
+- New: “🎛 Sections when needed”. The detailed rules for pregnancy, pets, arguments, the horoscope, the home, income and the cycle go to the model in full only when they are needed: when they are in the last HUD, on the card or in the latest messages. In other turns a short line or nothing replaces them, so the request gets shorter. The blocks on the card stay. It is on from the start and can be turned off in “Cheaper and faster”.
+- The model rewrites less: if only one part of a field has changed, it marks the rest briefly and HUD puts the earlier text back by itself. Promises and guns are closed with a short mark, and wallet income and bills are written once.
+- The short instruction is now even shorter.
+- “Who's off-scene — briefly” now also works with only two or three characters and in a separate HUD build. If a person is called by a pet name (“Катя” for “Екатерина”), HUD understands it and counts them as in the scene.
+- Shared memories: the model sees the last three, while the card keeps and shows more, up to eight. The edit window opens everything on the card, and what you delete is removed from earlier replies too.
+- “💾 Cheaper with caching providers” is reworked: the constant part of the instruction stands at the very start of the request and stays the same from turn to turn, while everything that changes goes to the end. The setting is experimental and off. It helps when replies follow one another.
+- Fixed: “Who's off-scene — briefly” hardly ever worked: HUD also looked for names in the previous HUD block, where everyone is named.
+- Fixed: HUD sometimes took a short record of a person outside the scene for an incomplete one and sent an extra request to rebuild the block.
+- Fixed: the rules for the model contradicted each other: “never skip a field” and “do not write the income again”.
+- In this branch the pregnancy section also turns on when the scene speaks of a clutch, eggs, pups or cubs, not only of a child.
+
 ## 23.90.96-species.1 — 2026-12-18
 
 - Settings no longer open all at once. Open a group and you see the main things, while the rest sits in folded sections: unfold the one you need. For example, Phone has separate sections for someone else’s phone, avatars in chats, home debts and Phone-ST. All long groups work this way.

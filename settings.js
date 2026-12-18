@@ -641,6 +641,9 @@ export const defaultSettings = {
   hudPromptCache: false,
   // Те же правила инструкции меньшими словами (prompt-short.js). По умолчанию — прежний текст.
   hudPromptShort: false,
+  // Разделы по необходимости (auto-sections.js): беременность, питомцы, спор,
+  // дом, доходы, цикл — целиком, когда они нужны сцене; false — всегда целиком.
+  hudAutoSections: true,
   // Снимок последнего HUD в конце инструкции: модель обновляет его, а не
   // собирает мир заново. Считается одним из развёрнутых HUD (hudsToKeep).
   hudSnapshot: true,

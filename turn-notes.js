@@ -21,39 +21,39 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.90.96-species.1';
-import { английский } from './i18n.js?v=23.90.96-species.1';
-import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.96-species.1';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.96-species.1';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.96-species.1';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.96-species.1';
-import { заметкиКубика } from './render/notice-dice.js?v=23.90.96-species.1';
-import { истокПриметы } from './cue-sources.js?v=23.90.96-species.1';
-import { статусОбещания } from './hud-expand.js?v=23.90.96-species.1';
-import { полеВкл } from './deep-fields.js?v=23.90.96-species.1';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.96-species.1';
-import { namesLikelySame } from './names.js?v=23.90.96-species.1';
-import { датаИзТекста, дм } from './render/conception.js?v=23.90.96-species.1';
-import { срокВидаДляПримет } from './render/species-facts.js?v=23.90.96-species.1';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.96-species.1';
-import { разборХода } from './render/carryover.js?v=23.90.96-species.1';
-import { напоминанияКошельков } from './render/bank-feed.js?v=23.90.96-species.1';
-import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.90.96-species.1';
-import { праздникиГода } from './render/holidays.js?v=23.90.96-species.1';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.96-species.1';
-import { заметкаМеста } from './render/place-lore.js?v=23.90.96-species.1';
-import { заметкаПоста } from './render/almanac.js?v=23.90.96-species.1';
-import { заметкаСил } from './render/powers.js?v=23.90.96-species.1';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.96-species.1';
-import { веществаЧеловека } from './body-cues.js?v=23.90.96-species.1';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.90.96-species.1';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.96-species.1';
-import { правкаПоля } from './player-edits.js?v=23.90.96-species.1';
+import { settings } from './settings.js?v=23.90.97-species.1';
+import { английский } from './i18n.js?v=23.90.97-species.1';
+import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.90.97-species.1';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.90.97-species.1';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.90.97-species.1';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.90.97-species.1';
+import { заметкиКубика } from './render/notice-dice.js?v=23.90.97-species.1';
+import { истокПриметы } from './cue-sources.js?v=23.90.97-species.1';
+import { статусОбещания } from './hud-expand.js?v=23.90.97-species.1';
+import { полеВкл } from './deep-fields.js?v=23.90.97-species.1';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.90.97-species.1';
+import { namesLikelySame } from './names.js?v=23.90.97-species.1';
+import { датаИзТекста, дм } from './render/conception.js?v=23.90.97-species.1';
+import { срокВидаДляПримет } from './render/species-facts.js?v=23.90.97-species.1';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.90.97-species.1';
+import { разборХода } from './render/carryover.js?v=23.90.97-species.1';
+import { напоминанияКошельков } from './render/bank-feed.js?v=23.90.97-species.1';
+import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.90.97-species.1';
+import { праздникиГода } from './render/holidays.js?v=23.90.97-species.1';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.90.97-species.1';
+import { заметкаМеста } from './render/place-lore.js?v=23.90.97-species.1';
+import { заметкаПоста } from './render/almanac.js?v=23.90.97-species.1';
+import { заметкаСил } from './render/powers.js?v=23.90.97-species.1';
+import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.90.97-species.1';
+import { веществаЧеловека } from './body-cues.js?v=23.90.97-species.1';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.90.97-species.1';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.90.97-species.1';
+import { правкаПоля } from './player-edits.js?v=23.90.97-species.1';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.96-species.1';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.96-species.1';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.96-species.1';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.96-species.1';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.90.97-species.1';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.90.97-species.1';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.90.97-species.1';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.90.97-species.1';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -1609,7 +1609,7 @@ function заметкаВеса(х, снимок, цель, сцена, имяИ
       const хвост = [нота('wg.kc') ? '~<average daily intake> kcal' : '', нота('wg.act') ? '<activity: low, normal or high>' : ''].filter(Boolean).map(x => '; ' + x).join('');
       const просьбаНовых = новые ? ` For ${новые}: "${нота('wg.h') ? '<height> cm; ' : ''}<weight, one decimal, like 48.6> kg${хвост}".` : '';
       const просьбаОбновить = обновить ? ` Update ${обновить}: did the weight go up, go down or stay as before? Staying as before is normal and fine: then write "same${хвост}". If it changed: "up; <new weight, one decimal> kg${хвост}" or "down; <new weight, one decimal> kg${хвост}".` : '';
-      текст = `ONLY THIS TURN: add to the root of your HUD JSON "wg": {"<name>": "<value>"}.${просьбаНовых}${просьбаОбновить} Base it on the body they have and what they ate and did lately. A body changes slowly: about 0.1 kg a day, 0.15 at most; real starvation (eating under half the need) also drains water and glycogen — up to about 1 kg at once and 0.35 kg a day; otherwise water moves it only by 0.2-0.3. Only after childbirth, amputation or major surgery may it jump: then end that line with "; sudden". Never write wg on other turns.`;
+      текст = `Add to the root of your HUD JSON "wg": {"<name>": "<value>"}.${просьбаНовых}${просьбаОбновить} Base it on the body they have and what they ate and did lately. A body changes slowly: about 0.1 kg a day, 0.15 at most; real starvation (eating under half the need) also drains water and glycogen — up to about 1 kg at once and 0.35 kg a day; otherwise water moves it only by 0.2-0.3. Only after childbirth, amputation or major surgery may it jump: then end that line with "; sudden".`;
     }
   }
   х.разовые.вес = { цель, текст };
