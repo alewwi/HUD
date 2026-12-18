@@ -57,6 +57,10 @@ export const defaultSettings = {
   phoneAppGoods: true,
   // «Дом» (render/home.js): жильё и коммунальные счета владельца телефона.
   phoneAppHome: true,
+  // Отключения за долги (render/home-debt.js): неоплаченные интернет, свет, газ и
+  // горячую воду отключают. Темп: life — сроки как в жизни, fast — побыстрее.
+  homeCutoffs: true,
+  homeCutoffTempo: 'life',
   phoneAppSettings: true,
   // Значки приложений: auto — набор темы, plain — обычные, иначе имя набора.
   phoneIconsView: 'auto',

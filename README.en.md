@@ -698,7 +698,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `species` — **23.90.94-species.1**
+Test branch `species` — **23.90.95-species.1**
+
+- Cut-offs for debts in Home: unpaid internet, power, gas or hot water gets a warning, is cut off and comes back once paid.
 
 - Home in older chats: HUD asks the model once to write the home down.
 

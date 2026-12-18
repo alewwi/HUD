@@ -4,6 +4,19 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.95-species.1 — 2026-12-18
+
+- New: cut-offs for debts in Home. If nobody in the story pays for internet, power, gas or hot water, a warning with a date comes first, then the service is cut off, and it comes back the same day the whole debt is paid. Before, an overdue bill led to nothing.
+- Home now has a breaker panel: you can see what works, what is about to be cut off and what is already gone, how much is owed and to whom. The debt is paid right there with the Pay button, and the money leaves the wallet. A line in the notification shade reminds you about a cut-off too. With the Phone-ST bank, bills are paid there.
+- The model knows what is missing at home and does not switch the lights back on by itself. A living detail shows how the character reacts, in their own character: once right after the cut-off, then only now and then. You can turn it off in the living details, item “Home: cut off for debts”.
+- Setting: Phone → “Cut-offs for debts in Home”. There are two tempos: “As in real life” (internet 30 days after the due date, the rest after 60, the default) and “Faster” (7 and 14 days) for stories where time moves slowly. In chats already under way, debts are counted from this update on.
+- Fixed: unpaid bills vanished from Home on the first day of a new month. Now they add up as debt.
+- Fixed: purchases with a similar word (a shop, a transfer, petrol) closed the gas, water and power bills. HUD now recognises a payment by the company, the service and the amount.
+- Fixed: the wallet read amounts such as “1,250.00” and “12.500” as 1.25 and 12.5.
+- Fixed: a service the model wrote down twice doubled the bill, and an office with a similar address counted as home.
+- Fixed: the chat jumped when HUD redrew its cards, and an empty gap could stay under a card.
+- Home is worked out faster in long chats.
+
 ## 23.90.94-species.1 — 2026-12-18
 
 - Home in chats started before it: the model wrote the home down only "when the home matters", so in a long older chat it could never do it and the app stayed empty. Now, when a phone has no home on file yet, HUD asks the model once to write it from what the story already shows. A swipe of that reply sends the request again; in worlds without utility bills the model just skips it.
