@@ -320,6 +320,47 @@ body.no-blur .hud-kids > .hud-kid-tabs.is-stuck { background-color: rgb(from var
 .hud-kid-care .m.is-next i { display: grid; color: var(--c); }
 .hud-kid-care .m.is-next .hud-kid-toy { width: 18px; height: 18px; }
 .hud-kid-care .m.is-next b { font-weight: 600; font-size: .82em; opacity: .8; margin-left: 4px; }
+.hud-kid-care .m.is-next.is-open b { opacity: 1; color: color-mix(in srgb, var(--c) 55%, currentColor); }
+/* Вехи из сюжета: строка с последней, внутри — листки с датой и словами. */
+.hud-kid-care .ms-book { border-radius: 12px; background: color-mix(in srgb, var(--c) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent); }
+.hud-kid-care .kc-view + .ms-book { margin-top: 10px; }
+.hud-kid-care .ms-book > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 9px 30px 9px 12px; position: relative; list-style: none; cursor: pointer; border-radius: 12px; font-size: .88em; }
+.hud-kid-care .ms-book > summary::-webkit-details-marker { display: none; }
+.hud-kid-care .ms-book > summary::after { content: ''; position: absolute; right: 13px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border: solid var(--c); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .2s, translate .2s; }
+.hud-kid-care .ms-book[open] > summary::after { rotate: 225deg; translate: 0 4px; }
+.hud-kid-care .ms-book > summary:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.hud-kid-care .ms-book > summary .mb-k { font-size: .86em; color: color-mix(in srgb, currentColor 88%, transparent); }
+.hud-kid-care .ms-book > summary b { overflow-wrap: anywhere; }
+.hud-kid-care .ms-book small { font-size: .84em; font-variant-numeric: tabular-nums; opacity: 1; color: color-mix(in srgb, currentColor 88%, transparent); white-space: nowrap; }
+.hud-kid-care .ms-book ol { list-style: none; margin: 0; padding: 4px 12px 12px; display: grid; gap: 10px; container-type: inline-size; }
+.hud-kid-care .ms-book li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; margin: 0; }
+.hud-kid-care .mb-leaf { display: grid; justify-items: center; min-width: 46px; padding: 6px 5px 4px; border-radius: 4px 4px 7px 7px; line-height: 1.15; text-align: center;
+  background: var(--fam-paper); color: var(--fam-ink); border-top: 5px solid var(--c); box-shadow: 0 2px 5px -2px rgba(0,0,0,.5); font-variant-numeric: tabular-nums; }
+.hud-kid-care .mb-leaf b { font-size: .92em; white-space: nowrap; }
+.hud-kid-care .mb-leaf small { font-size: .7em; }
+.hud-kid-care .ms-book li div { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: .88em; }
+.hud-kid-care .ms-book li p { flex: 1 0 100%; margin: 2px 0 0; line-height: 1.45; overflow-wrap: anywhere; text-wrap: pretty; }
+/* Узкая карточка: слова — под листком во всю ширину, чтобы не рвались по букве. */
+@container (max-width: 190px) {
+  .hud-kid-care .ms-book li { gap: 0 10px; align-items: center; }
+  .hud-kid-care .ms-book li div { display: contents; }
+  .hud-kid-care .ms-book li div > * { grid-column: 2; font-size: .88em; }
+  .hud-kid-care .ms-book li .mb-leaf { grid-row: 1 / span 2; }
+  .hud-kid-care .ms-book li .mb-leaf > * { grid-column: 1; }
+  .hud-kid-care .ms-book li div > b:first-child:not(:has(+ small)) { grid-row: 1 / span 2; }
+  .hud-kid-care .ms-book li div > p { grid-column: 1 / -1; margin-top: 5px; }
+}
+:root.hud-scheme-light .hud-kid-care .mb-leaf { color: color-mix(in srgb, var(--fam-ink) 62%, #000); }
+:root.hud-scheme-light .hud-kid-care .ks-slot b.when { color: color-mix(in srgb, var(--fam-ink) 70%, #000); }
+@media (pointer: coarse) { .hud-kid-care .ms-book > summary { min-height: 44px; align-items: center; } }
+@media (hover: hover) and (pointer: fine) { .hud-kid-care .ms-book > summary:hover { background: color-mix(in srgb, var(--c) 12%, transparent); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hud-kid-care .ms-book[open] li { animation: hud-mb-in .25s ease-out backwards; }
+  .hud-kid-care .ms-book[open] li:nth-child(2) { animation-delay: .05s; }
+  .hud-kid-care .ms-book[open] li:nth-child(n + 3) { animation-delay: .1s; }
+}
+@media (prefers-reduced-motion: reduce) { .hud-kid-care .ms-book > summary::after { transition: none; } }
+@keyframes hud-mb-in { from { opacity: .5; translate: 0 -6px; } }
 .hud-kid-care .m.is-later { opacity: .5; border: 1px dashed color-mix(in srgb, currentColor 30%, transparent); }
 .hud-kid-care .ms-count { display: block; margin-top: 4px; font-size: .72em; opacity: .7; }
 .hud-kid-care .norms { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 6px; }

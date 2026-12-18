@@ -17,9 +17,9 @@
 // в кодах (hud-snapshot.js, HUDвКодах).
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { namesLikelySame } from './names.js?v=23.90.100-species.1';
-import { блокКакБыл } from './hud-block.js?v=23.90.100-species.1';
-import { людиHUD, безЛюдей, строкаИгрока, группыОтИгрока } from './faction-groups.js?v=23.90.100-species.1';
+import { namesLikelySame } from './names.js?v=23.91.0-species.1';
+import { блокКакБыл } from './hud-block.js?v=23.91.0-species.1';
+import { людиHUD, безЛюдей, строкаИгрока, группыОтИгрока } from './faction-groups.js?v=23.91.0-species.1';
 
 export const NC = /^\s*(?:nc(?:\s*\((?:no change|unchanged)\))?|n\/c|no change|unchanged)\s*\.?\s*$/i;
 export const ПОЛЯ_NC = ['Ap', 'C', 'Kn', 'Ft', 'NG', 'SxL'];
@@ -360,7 +360,7 @@ function развернутьNC(з, прошлые, кто) {
 const малыши = (h) => (h && Array.isArray(h.bb) ? h.bb : []);
 function развернутьМалыша(м, прошлые) {
   const имя = String(м.N);
-  return развернутьУзел(м, прошлые.map(h => малыши(h).find(c => объект(c) && c.N && namesLikelySame(String(c.N), имя))), { постоянные: ПОЛЯ_NC, мимо: ['N'], люди: true });
+  return развернутьУзел(м, прошлые.map(h => малыши(h).find(c => объект(c) && c.N && namesLikelySame(String(c.N), имя))), { постоянные: ПОЛЯ_NC, мимо: ['N', 'Ms'], люди: true });
 }
 
 // --- Мир дня ----------------------------------------------------------------------

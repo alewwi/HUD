@@ -11,12 +11,12 @@
 // разгрузка чата, тексты инструкций, файлы и сам ассистент — даже если модель
 // попросит.
 
-import { settings } from './settings.js?v=23.90.100-species.1';
-import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.90.100-species.1';
-import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.90.100-species.1';
-import { повод } from './settings-friendly.js?v=23.90.100-species.1';
-import { собратьДеревья } from './settings-deep.js?v=23.90.100-species.1';
-import { т } from './i18n.js?v=23.90.100-species.1';
+import { settings } from './settings.js?v=23.91.0-species.1';
+import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.91.0-species.1';
+import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.91.0-species.1';
+import { повод } from './settings-friendly.js?v=23.91.0-species.1';
+import { собратьДеревья } from './settings-deep.js?v=23.91.0-species.1';
+import { т } from './i18n.js?v=23.91.0-species.1';
 
 let с = null;
 /** связь: видЧата(ключи), применитьВид(), обновитьПанель(), сохранить(), разметкаВида() → Promise<html>, мета(), сохранитьПамять(). */
@@ -67,7 +67,7 @@ const названияПолей = {
   'hud-ava-del': 'Аватарки · убрать фото', 'hud-tst-set-min': 'Ступени доверия · порог',
   'hud-tst-set-name': 'Ступени доверия · название', 'hud-tst-set-del': 'Ступени доверия · удалить',
   'hud-cst-prompt': 'Свой промпт', 'hud-chatlook-from': 'Скопировать оформление из чата',
-  'hud-ask-lorebooks': 'Лорбуки ассистента', 'hud-music-lorebooks': 'Лорбуки для музыки',
+  'hud-ask-lorebooks': 'Лорбуки ассистента', 'hud-music-lorebooks': 'Лорбуки для музыки', 'hud-photo-lorebooks': 'Лорбуки для фото',
   'hud-music-prompt': 'Промпт музыки', 'hud-lorebooks': 'Лорбуки для HUD',
   'hud-qs-profile': 'Профиль подключения HUD', 'hud-easy-read': 'Удобное чтение',
 };

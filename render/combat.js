@@ -19,13 +19,14 @@
 // цветом силуэта: это другая величина. Отходняк после адреналина считает HUD
 // по времени сюжета, а не модель.
 
-import { имяДляВкладки } from '../utils.js?v=23.90.100-species.1';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.100-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.100-species.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.100-species.1';
-import { медаль } from './view-icons.js?v=23.90.100-species.1';
-import { видБлока } from './views.js?v=23.90.100-species.1';
-import { видБоя } from './views-story.js?v=23.90.100-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.0-species.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.0-species.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.0-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.0-species.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.0-species.1';
+import { медаль } from './view-icons.js?v=23.91.0-species.1';
+import { видБлока } from './views.js?v=23.91.0-species.1';
+import { видБоя } from './views-story.js?v=23.91.0-species.1';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const пусто = (s) => !s || /^(empty|none|нет|—|-|null)$/i.test(String(s).trim());
@@ -233,10 +234,11 @@ export function buildCombatHTML(cb, data, uid, active, время = {}) {
   // Строка боя: этап и очередь, действующий — первым.
   // Значки этапов — линейные (view-icons.js), цвет этапа — акцентом карточки.
   const ИКОНКА_ЭТАПА = { threat: 'alert', fight: 'swords', pause: 'pause', chase: 'run', over: 'check' };
-  const строка = `<div class="hud-cb-line">${этап ? `<span class="hud-cb-stage is-${этап[0]}">${медаль(ИКОНКА_ЭТАПА[этап[0]] || 'swords')}<span><small>сейчас</small>${этап[2]}</span></span>` : ''}`
+  const строка = `<div class="hud-cb-line">${этап ? `<span class="hud-cb-stage is-${этап[0]}" data-edit="cb/st">${медаль(ИКОНКА_ЭТАПА[этап[0]] || 'swords')}<span><small>сейчас</small>${этап[2]}</span></span>` : ''}`
     + (очередь.length ? `<span class="hud-cb-queue" aria-label="Очередь">${очередь.map((к, i) => `<span class="${i === 0 ? 'is-now' : ''}">${i === 0 ? '▶ ' : ''}${escapeHtml(к)}</span>`).join('<i aria-hidden="true">›</i>')}</span>` : '') + `</div>`;
   const список = участники.map(п => `<li class="s-${п.сторона} st-${п.состояние}">${лицо(п.имя)}<b>${escapeHtml(имяКоротко(п.имя))}</b><small>${{ ally: 'свой', enemy: 'враг', neutral: 'нейтрал' }[п.сторона]} · ${{ close: 'вплотную', step: 'шаг', room: 'через комнату', far: 'далеко' }[п.дист]}${п.вРуках ? ' · ' + escapeHtml(п.вРуках) : ''}</small><em>${п.состояниеСлово}</em></li>`).join('');
   const схема = участники.length ? `<div class="hud-cb-map">${кольца(участники)}<ul class="hud-cb-people">${список}</ul></div>` : '';
+  const чьё = (кто, код) => гдеПравка('cs', кто === 'Вы' ? getSafeUserName() : кто, код);
   // Силуэт с ранами — у каждого, у кого раны.
   const поЛюдям = [...new Set(раны.map(р => р.кто))];
   const силуэты = поЛюдям.map(кто => {
@@ -246,14 +248,14 @@ export function buildCombatHTML(cb, data, uid, active, время = {}) {
     // Прогноз заживления (render/life-combat.js) — по прошлым ходам.
     const прогноз = (р) => (Array.isArray(время.заживление) ? время.заживление : []).find(з => з.кто === р.кто && String(з.nm).toLowerCase() === String(р.что).toLowerCase());
     const подписи = мои.map(р => `<li class="t${р.тяжесть}"><i aria-hidden="true">${р.знак}</i>${escapeHtml(р.что)}${р.зона ? `<small>${escapeHtml(р.зона)}</small>` : ''}${прогноз(р) ? `<small class="hud-cb-heal">${escapeHtml(прогноз(р).текст)}</small>` : ''}${р.обездвижено ? '<small>обездвижено</small>' : ''}</li>`).join('');
-    return `<div class="hud-cb-body"><b>${escapeHtml(кто)}</b><div class="hud-cb-body-row"><svg class="hud-cb-sil" viewBox="0 0 60 132" aria-hidden="true"><path class="sil" d="${СИЛУЭТ}"/>${метки}</svg><ul>${подписи}</ul></div>`
+    return `<div class="hud-cb-body"${чьё(кто, 'Ill')}><b>${escapeHtml(кто)}</b><div class="hud-cb-body-row"><svg class="hud-cb-sil" viewBox="0 0 60 132" aria-hidden="true"><path class="sil" d="${СИЛУЭТ}"/>${метки}</svg><ul>${подписи}</ul></div>`
       + (кровь ? `<div class="hud-cb-blood" aria-label="Кровопотеря"><span>Кровопотеря</span><i class="b${кровь}" style="--b:${кровь / 3}"></i><small>${кровь >= 3 ? 'опасная' : 'есть'}</small></div>` : '') + `</div>`;
   }).join('');
   // Оружие: заряд точками, «спрятано» — перечёркнутым глазом.
   const стволы = оружие.map(о => {
     const точек = о.из || (о.заряд !== null ? Math.max(о.заряд, Math.min(12, о.заряд)) : 0);
     const заряд = о.заряд !== null ? `<span class="hud-cb-ammo" aria-label="Заряд ${о.заряд}${о.из ? ' из ' + о.из : ''}">${Array.from({ length: Math.min(12, точек) }, (_, i) => `<i class="${i < о.заряд ? 'on' : ''}"></i>`).join('')}</span>` : '';
-    return `<div class="hud-cb-weapon${о.спрятано ? ' is-hidden' : ''}"><b>${escapeHtml(о.что)}</b><small>${escapeHtml(о.кто)}${о.состояние ? ' · ' + escapeHtml(о.состояние) : ''}</small>${заряд}${о.спрятано ? '<span class="hud-cb-hidden" title="Спрятано"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20L20 4"/></svg>спрятано</span>' : ''}</div>`;
+    return `<div class="hud-cb-weapon${о.спрятано ? ' is-hidden' : ''}"${чьё(о.кто, 'I')}><b>${escapeHtml(о.что)}</b><small>${escapeHtml(о.кто)}${о.состояние ? ' · ' + escapeHtml(о.состояние) : ''}</small>${заряд}${о.спрятано ? '<span class="hud-cb-hidden" title="Спрятано"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20L20 4"/></svg>спрятано</span>' : ''}</div>`;
   }).join('');
   // Адреналин и отходняк.
   const конченоМин = этап && этап[0] === 'over' ? время.конченоМинут : null;
@@ -270,7 +272,8 @@ export function buildCombatHTML(cb, data, uid, active, время = {}) {
   const укрытия = пусто(cb.cv) ? '' : `<ul class="hud-cb-cover">${String(cb.cv).split(';').map(x => x.trim()).filter(Boolean).map(x => { const [что, ...как] = x.split(/[:：]/); return `<li><b>${escapeHtml(что.trim())}</b>${как.length ? `<small>${escapeHtml(как.join(':').trim())}</small>` : ''}</li>`; }).join('')}</ul>`;
   const погоняHtml = погоня ? `<div class="hud-cb-chase">${погоня.дистанция !== null ? `<div class="hud-cb-track" aria-label="Дистанция ${погоня.дистанция} из 100"><span>догнали</span><i class="hud-cb-runner" style="left:${погоня.дистанция}%"></i>${(время.событияПогони || []).map(е => `<i class="hud-cb-evt" style="left:${е.д}%" title="${escapeHtml(е.текст)}"></i>`).join('')}<span>оторвались</span></div>` : ''}`
     + `<p>${погоня.куда ? `Куда: ${escapeHtml(погоня.куда)}` : ''}${погоня.мешает ? ` · мешает: ${escapeHtml(погоня.мешает)}` : ''}${погоня.событие ? ` · ${escapeHtml(погоня.событие)}` : ''}</p></div>` : '';
-  const раздел = (з, т, тело) => тело ? `<section class="hud-v-card hud-cb-sec"><div class="hud-v-head"><b>${медаль(з)}${т}</b></div>${тело}</section>` : '';
+  const В_HUD = { run: 'ch', target: 'pt', bolt: 'ad', head: 'nv', shield: 'cv' };
+  const раздел = (з, т, тело) => тело ? `<section class="hud-v-card hud-cb-sec"${В_HUD[з] ? гдеПравка('cb', В_HUD[з]) : ''}><div class="hud-v-head"><b>${медаль(з)}${т}</b></div>${тело}</section>` : '';
   // Новый вид показывает людей, ход и погоню по-своему; остальное прежнего
   // вида — раны с зонами и кровопотерей, заряд оружия, «боль придёт позже» и
   // откат, выдержка, укрытия — идёт под ним сразу, как в «Кольцах», без

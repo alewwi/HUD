@@ -12,11 +12,12 @@
 // оказываются рядом вчерашнее «22:30» и сегодняшнее «08:30», и без подписи
 // «Вчера» это читается как один разговор подряд.
 
-import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.90.100-species.1';
-import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.90.100-species.1';
-import { avaFace } from './phone-common.js?v=23.90.100-species.1';
-import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.90.100-species.1';
-import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.90.100-species.1';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.0-species.1';
+import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.0-species.1';
+import { avaFace } from './phone-common.js?v=23.91.0-species.1';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.0-species.1';
+import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.0-species.1';
+import { первыйВид } from '../photo-album.js?v=23.91.0-species.1';
 
 // Один человек в переписке под разными подписями: «Грей» и «Профессор Грей»,
 // «Butler» и «Private Butler», «Damian» и «THE LANTERNS Damian Hartley».
@@ -344,6 +345,26 @@ function отметка(статус, исходящее, непрочитано
 const ЦВЕТА_ИМЁН = ['#5fb8ff', '#8fd18a', '#c59bff', '#ffb36b', '#55d6c2', '#f07a7a', '#d8c25a', '#ff8fb8'];
 
 /**
+ * Фото поправили (photo-edits.js), а прошлый ход ещё приносит его прежний вид: это одно
+ * сообщение, второй пузырь с той же картинкой не нужен. Номера строк, которые не показываем.
+ */
+function прежниеВиды(строки) {
+  const лишние = new Set(), ctx = globalThis.SillyTavern?.getContext?.(), мета = ctx?.chatMetadata ?? ctx?.chat_metadata;
+  if (!мета?.tavernosPhotoEdits) return лишние;
+  const виды = строки.map(s => { const р = разобратьСообщение(s); return { ...р, был: первыйВид(р, мета) }; });
+  const след = (кто, в) => JSON.stringify([кто, в.время, в.текст]);
+  const показан = new Map();
+  виды.forEach((в, i) => {
+    if (!в.был || в.был.повтор) return;
+    const к = след(в.кто, в.был);
+    if (показан.has(к)) лишние.add(показан.get(к)); // правили дважды в разных ходах: новее — ниже
+    показан.set(к, i);
+  });
+  виды.forEach((в, i) => { if (!в.был && показан.has(след(в.кто, в))) лишние.add(i); });
+  return лишние;
+}
+
+/**
  * Лента сообщений одной переписки.
  * messages — строки от модели; owner — чьи сообщения считаем исходящими;
  * сцена — дата сцены (для «Сегодня» и «Вчера»); лицо — сборщик кружка
@@ -370,7 +391,7 @@ export function собратьЛенту(messages, { переписка = null, 
   };
   const кружок = (подпись, кто) => { const л = ярлык(кто); return л && !лицо ? кружокПоИмени(подпись, л.настоящее) : кружокПоИмени(подпись); };
   const имяОтправителя = (подпись, кто) => { const л = ярлык(кто); return л ? `<span class="hud-nick-name" title="${escapeHtml(л.настоящее)}">${escapeHtml(подпись)}</span>` : escapeHtml(подпись); };
-  const повторыФото = new Map();
+  const повторыФото = new Map(), прежние = переписка == null ? new Set() : прежниеВиды(строки);
   let html = '', draft = '', прошлыйДень = '', блокировка = null, вСети = '';
   // Чат продолжился после блокировки — значит, она уже не действует.
   let последняяНастоящая = -1;
@@ -380,7 +401,7 @@ export function собратьЛенту(messages, { переписка = null, 
   const ответ = последнийОтвет(строки, owner);
   const непроч = new Set(непрочитанные(строки, owner));
   строки.forEach((raw, i) => {
-    if (!String(raw || '').trim()) return;
+    if (!String(raw || '').trim() || прежние.has(i)) return;
     const разобрано = разобратьСообщение(raw);
     const { текст, время, статус, удалено, черновик } = разобрано;
     // Тег без отправителя: писали с телефона владельца.
@@ -432,22 +453,36 @@ export function собратьЛенту(messages, { переписка = null, 
 
     // Сохраняем только имя файла в метаданных чата. Перехваты, черновики
     // и фотографии с настоящим вложением оставляем как есть.
-    let действиеФото = '';
-    const снимок = переписка == null || черновик ? null : () => {
+    const снимок = переписка == null || черновик ? null : (_описание, подписьФото = '') => {
       const автор = исходящее ? owner : ярлык(кто)?.настоящее || кто;
-      const адрес = зеркало ? зеркало(raw) : JSON.stringify([переписка, автор, время, текст]);
-      const номер = повторыФото.get(адрес) || 0;
-      повторыФото.set(адрес, номер + 1);
-      const ключ = msgKey(адрес) + '-' + msgKey([...адрес].reverse().join('')) + '-' + номер;
-      const ctx = globalThis.SillyTavern?.getContext?.();
-      const файл = (ctx?.chatMetadata ?? ctx?.chat_metadata)?.tavernosMessagePhotos?.[ключ];
+      const ctx = globalThis.SillyTavern?.getContext?.(), метаЧата = ctx?.chatMetadata ?? ctx?.chat_metadata;
+      const файлы = метаЧата?.tavernosMessagePhotos;
+      const ключПоАдресу = (адрес, ещё = true) => {
+        const номер = ещё ? повторыФото.get(адрес) || 0 : 0;
+        if (ещё) повторыФото.set(адрес, номер + 1);
+        return msgKey(адрес) + '-' + msgKey([...адрес].reverse().join('')) + '-' + номер;
+      };
+      let ключ = ключПоАдресу(зеркало ? зеркало(raw) : JSON.stringify([переписка, автор, время, текст]));
+      // Сообщение поправили (photo-edits.js): снимок — тот же, что был до правки. Рядом
+      // может стоять и прежний вид из соседнего хода — это один снимок, а не второй такой же.
+      const был = первыйВид({ время, текст }, метаЧата);
+      if (был) {
+        const прежний = ключПоАдресу(зеркало ? зеркало(String(raw).replace(текст, () => был.текст)) : JSON.stringify([переписка, автор, был.время, был.текст]), был.повтор);
+        if (файлы?.[прежний] || !файлы?.[ключ]) ключ = прежний;
+      }
+      const файл = файлы?.[ключ];
       // Те же расширения, что у ссылок (file: …) в msg-parts.js: снимок, сохранённый
       // как GIF или WebP, тоже виден, а не зовёт к новой платной генерации.
       const есть = typeof файл === 'string' && /^hud-photo-[\w-]+\.(?:jpe?g|png|webp|gif)$/i.test(файл);
-      действиеФото = `<div class="hud-message-photo-action" data-shot-key="${ключ}" data-shot-author="${escapeHtml(автор)}">
-        <button type="button" data-uc="generate-sent-photo" data-phone-generate>${есть ? 'Сгенерировать заново' : 'Сгенерировать'}</button>
-        <button type="button" data-uc="shot-options" aria-expanded="false">Детали кадра</button><small role="status" data-phone-gen-status></small></div>`;
-      return есть ? файл : '';
+      // Кнопки лежат на самой плитке; когда снимок готов, их прячет «⋯» в углу (css/misc.css).
+      const кнопки = `<div class="hud-message-photo-action" data-shot-key="${ключ}" data-shot-author="${escapeHtml(автор)}" data-shot-from="${исходящее ? '' : escapeHtml(подпись)}" data-shot-time="${escapeHtml(проставитьДень('|' + полеВремени(raw), сцена).slice(1))}" data-shot-cap="${escapeHtml(подписьФото)}">
+        <button type="button" class="hud-shot-more" data-uc="shot-menu" aria-expanded="false" aria-label="Кнопки снимка" title="Кнопки снимка"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg></button>
+        <div class="hud-shot-btns">
+          <button type="button" class="hud-shot-go" data-uc="generate-sent-photo" data-phone-generate><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5l1.9 5.6 5.6 1.9-5.6 1.9L10 18.5l-1.9-5.6L2.5 11l5.6-1.9Z"/><path d="M18.5 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z"/></svg><span>${есть ? 'Сгенерировать заново' : 'Сгенерировать'}</span></button>
+          <button type="button" data-uc="shot-options" aria-haspopup="dialog">Детали кадра</button>
+          <button type="button" data-uc="shot-to-gallery" title="Сохранить снимок в «Галерее» этого телефона" hidden>В галерею</button>
+        </div><small role="status" data-phone-gen-status></small></div>`;
+      return { файл: есть ? файл : '', кнопки };
     };
     const внутри = buildBubbleInner(текст, { владелец: owner, снимок });
     const мета = (время || отметка(статус, исходящее, непроч.has(i)))
@@ -462,7 +497,6 @@ export function собратьЛенту(messages, { переписка = null, 
           ${внутри}
           ${мета}
         </div>
-        ${действиеФото}
       </div>
     </div>`;
   });

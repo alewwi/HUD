@@ -8,18 +8,18 @@
 // Здесь — чистая часть: какое поле у строки, что показать в окошке и как
 // подменить значение в объекте HUD. Кнопки и запись в чат — index.js.
 
-import { mapKey } from './utils.js?v=23.90.100-species.1';
-import { КАТАЛОГ } from './deep-fields.js?v=23.90.100-species.1';
-import { namesLikelySame } from './names.js?v=23.90.100-species.1';
+import { mapKey } from './utils.js?v=23.91.0-species.1';
+import { КАТАЛОГ } from './deep-fields.js?v=23.91.0-species.1';
+import { namesLikelySame } from './names.js?v=23.91.0-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const поляРаздела = (код) => (КАТАЛОГ.find(р => р.код === код) || { группы: [] }).группы.flatMap(г => г.поля.map(п => п[0]));
 
-/** Код поля по data-k строки (имя поля в нижнем регистре); '' — не наше поле. */
+/** Код поля по data-k строки (имя поля в нижнем регистре); '' — не наше поле. кто: 'user', 'baby' или имя. */
 export function кодПоля(кто, метка) {
   const м = String(метка || '').trim().toLowerCase();
   if (!м) return '';
-  return поляРаздела(кто === 'user' ? 'us' : 'cs').find(к => mapKey(к).toLowerCase() === м || к.toLowerCase() === м) || '';
+  return [...поляРаздела(кто === 'user' ? 'us' : 'cs'), ...(кто === 'baby' ? поляРаздела('bb') : [])].find(к => mapKey(к).toLowerCase() === м || к.toLowerCase() === м) || '';
 }
 
 /** Значение поля текстом для окошка: список — через «; », объект — «метка: значение; …». */

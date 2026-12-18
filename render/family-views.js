@@ -10,8 +10,9 @@
 // сверх прежнего. Оформление — css/family-views.css; движение — только под
 // курсором или после касания.
 
-import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.90.100-species.1';
-import { settings } from '../settings.js?v=23.90.100-species.1';
+import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.0-species.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.0-species.1';
+import { settings } from '../settings.js?v=23.91.0-species.1';
 
 // Выбранный вид семейного блока. Список видов — в views.js (ВИДЫ_БЛОКОВ);
 // здесь только проверка по своему списку, чтобы не тянуть views.js по кругу
@@ -259,24 +260,50 @@ export function видТрекера(вид, дети) {
 
 // Значки вех — эмодзи не новее 12-й версии (Windows 10).
 const ЗНАЧКИ_ВЕХ = { smile: '😊', head: '💪', laugh: '😂', roll: '🔄', sit: '🧸', tooth: '🦷', crawl: '🐛', stand: '🦵', babble: '💬', steps: '👣', words: '🗣', run: '🏃', phrase: '💭', potty: '🚽', talk: '📢' };
-const вСрок = (дней) => дней < 14 ? `${дней} дн.` : дней < 60 ? `${Math.round(дней / 7)} нед.` : дней < 365 ? `${Math.round(дней / 30.4)} мес.` : `${String(Math.round(дней / 36.5) / 10).replace('.', ',')} г.`;
+const вСрок = (дней) => дней < 14 ? `${дней} дн.` : дней < 60 ? `${Math.round(дней / 7)} нед.` : дней < 365 ? `${Math.round(дней / 30.4)} мес.` : ((л) => `${String(л).replace('.', ',')} ${л === 1 ? 'год' : 'года'}`)(Math.round(дней / 36.5) / 10);
 // Что всплывает по нажатию на веху: когда было или когда ждать.
-export const подсказкаВехи = (в, д) => в.день <= д ? `${в.имя} — в ~${вСрок(в.день)}` : `${в.имя} — обычно в ~${вСрок(в.день)}, через ~${вСрок(в.день - д)}`;
-const нуждыHTML = (д) => д.нужды.length ? `<div class="kc-needs">${д.нужды.map(([тон, з, т]) => `<span class="need is-${тон}"><i aria-hidden="true">${з}</i>${escapeHtml(т)}</span>`).join('')}</div>` : '';
-const нормыHTML = (д) => `<ul class="kc-norms">${д.нормы.map(([з, к, т]) => `<li><i aria-hidden="true">${з}</i><b>${к}</b><span>${escapeHtml(т)}</span></li>`).join('')}</ul>`;
+// Веха из сюжета — с настоящей датой и словами модели (render/milestones.js).
+const деньВехи = (ms) => { const t = new Date(ms), дв = (n) => String(n).padStart(2, '0'); return [`${дв(t.getUTCDate())}.${дв(t.getUTCMonth() + 1)}`, String(t.getUTCFullYear())]; };
+const когдаВеха = (ф) => Number.isFinite(ф.дата) ? деньВехи(ф.дата).join('.') : `в ${вСрок(Math.max(1, ф.д || 0))}`;
+export function подсказкаВехи(в, д) {
+  if (в.факт) return `${в.имя} — ${когдаВеха(в.факт)}${в.факт.закадром ? ', за кадром' : ''}${в.факт.слова ? `: ${в.факт.слова}` : ''}`;
+  if (в.сост === 'off') return `${в.имя} — за кадром, в ~${вСрок(в.день)}`;
+  if (в.сделано) return `${в.имя} — в ~${вСрок(в.день)}`;
+  if (в.сост === 'open') return `${в.имя} — со дня на день, момент выберет сюжет`;
+  return `${в.имя} — обычно в ~${вСрок(в.день)}, через ~${вСрок(Math.max(1, в.день - д))}`;
+}
+/** Чего ждать следующим: сначала то, что может случиться со дня на день. */
+export const ближайшаяВеха = (вехи) => вехи.find(в => !в.сделано && в.сост === 'open') || вехи.find(в => !в.сделано) || null;
+const ждать = (в, д) => в.сост === 'open' ? 'со дня на день' : `через ~${вСрок(Math.max(1, в.день - д))}`;
+
+/**
+ * Память о вехах, которые случились в сюжете: свёрнуто — последняя, по нажатию
+ * — все, с листком даты и словами о том, где это было и кто видел.
+ */
+/** Карандашу: чья это веха и какая (edit-target.js, milestone-form.js). */
+export const правкаВехи = (имя, в) => в ? гдеПравка('bb', имя, 'Ms') + ` data-edit-at="${escapeHtml(в.ключ)}"${в.факт ? ` data-edit-word="${escapeHtml(в.факт.слова || '')}"` : ''}` : '';
+export function памятныеВехи(вехи, чей = '') {
+  const были = вехи.filter(в => в.факт).sort((а, б) => (б.факт.д || 0) - (а.факт.д || 0) || (б.факт.дата ?? 0) - (а.факт.дата ?? 0));
+  if (!были.length) return '';
+  const листок = (ф) => { const [а, б] = Number.isFinite(ф.дата) ? деньВехи(ф.дата) : [вСрок(Math.max(1, ф.д || 0)), '']; return `<span class="mb-leaf"><b>${а}</b>${б ? `<small>${б}</small>` : ''}</span>`; };
+  return `<details class="ms-book"${чей ? гдеПравка('bb', чей, 'Ms') : ''}><summary><span class="mb-k">Из сюжета</span><b>${escapeHtml(были[0].имя)}</b><small>${когдаВеха(были[0].факт)}</small></summary><ol>`
+    + были.map(({ ключ, имя, факт: ф }) => `<li${чей ? правкаВехи(чей, { ключ, факт: ф }) : ''}>${листок(ф)}<div><b>${escapeHtml(имя)}</b>${ф.закадром ? '<small>за кадром</small>' : ''}${ф.слова ? `<p>${escapeHtml(ф.слова)}</p>` : ''}</div></li>`).join('') + `</ol></details>`;
+}
+const нуждыHTML = (д) => д.нужды.length ? `<div class="kc-needs"${гдеПравка('bb', д.имя, 'Nds')}>${д.нужды.map(([тон, з, т]) => `<span class="need is-${тон}"><i aria-hidden="true">${з}</i>${escapeHtml(т)}</span>`).join('')}</div>` : '';
+const нормыHTML = (д) => `<ul class="kc-norms" data-edit-no="norms">${д.нормы.map(([з, к, т]) => `<li><i aria-hidden="true">${з}</i><b>${к}</b><span>${escapeHtml(т)}</span></li>`).join('')}</ul>`;
 
 // Альбом наклеек: пройденные вехи — глянцевые наклейки, ближайшая — пустое
 // место с пунктиром и сроком, дальние — бледные контуры.
 function наклейки(д) {
   const r = генератор('st|' + д.имя);
-  const след = д.вехи.find(в => в.день > д.д);
-  const сделано = д.вехи.filter(в => в.день <= д.д).length;
-  return `<div class="kc-view kc-stickers">${нуждыHTML(д)}<div class="ks-album"><div class="ks-head"><b>Альбом вех</b><small>${сделано} из ${д.вехи.length} наклеек</small></div><div class="ks-grid" lang="ru">`
+  const след = ближайшаяВеха(д.вехи);
+  const сделано = д.вехи.filter(в => в.сделано).length;
+  return `<div class="kc-view kc-stickers">${нуждыHTML(д)}<div class="ks-album"><div class="ks-head"${гдеПравка('bb', д.имя, 'Ms')}><b>Альбом вех</b><small>${сделано} из ${д.вехи.length} наклеек</small></div><div class="ks-grid" lang="ru">`
     + д.вехи.map(в => {
-      const сост = в.день <= д.д ? 'is-done' : в === след ? 'is-next' : 'is-later';
-      return `<span class="ks-slot ${сост}" style="--tilt:${ф((r() - .5) * 14)}deg" data-fam-tip="${escapeHtml(подсказкаВехи(в, д.д))}">`
+      const сост = в.сделано ? 'is-done' : в === след || в.сост === 'open' ? 'is-next' : 'is-later';
+      return `<span class="ks-slot ${сост}${в.сост === 'off' || в.сост === 'heard' ? ' is-off' : ''}"${правкаВехи(д.имя, в)} style="--tilt:${ф((r() - .5) * 14)}deg" data-fam-tip="${escapeHtml(подсказкаВехи(в, д.д))}">`
         + `<i class="ks-sticker" aria-hidden="true">${сост === 'is-later' ? '?' : ЗНАЧКИ_ВЕХ[в.ключ] || '★'}</i><small>${escapeHtml(в.имя)}</small>`
-        + (сост === 'is-next' ? `<b>через ~${вСрок(в.день - д.д)}</b>` : сост === 'is-later' ? `<b>~${вСрок(в.день)}</b>` : '') + `</span>`;
+        + (сост === 'is-next' ? `<b>${ждать(в, д.д)}</b>` : сост === 'is-later' ? `<b>~${вСрок(в.день)}</b>` : в.факт ? `<b class="when">${Number.isFinite(в.факт.дата) ? деньВехи(в.факт.дата)[0] : когдаВеха(в.факт)}</b>` : '') + `</span>`;
     }).join('') + `</div></div>${нормыHTML(д)}</div>`;
 }
 
@@ -307,7 +334,7 @@ function сутки(д) {
     ел !== null && ['🍼', 'ел', чч(ел)], следЕда !== null && ['⏳', 'следующее кормление', `≈ ${чч(следЕда)}`],
     сон !== null && [д.спит ? '😴' : '☀', д.спит ? 'уснул' : 'проснулся', чч(сон)], пг !== null && ['🧷', 'подгузник', чч(пг)],
   ].filter(Boolean);
-  return `<div class="kc-view kc-clock"><div class="kk-top"><svg class="kk-dial" viewBox="0 0 120 120" aria-hidden="true">`
+  return `<div class="kc-view kc-clock"><div class="kk-top"${гдеПравка('bb', д.имя, 'Nds')}><svg class="kk-dial" viewBox="0 0 120 120" aria-hidden="true">`
     + `<circle class="face" cx="60" cy="60" r="56"/><path class="night" d="M60 60L${ф(н1x)} ${ф(н1y)}A50 50 0 0 1 ${ф(н2x)} ${ф(н2y)}Z"/>`
     + `<g class="ticks">${деления}</g><g class="nums">${цифры}</g>`
     + (ел !== null && следЕда !== null ? (() => { const [ax, ay] = точка(ел, 22), [bx, by] = точка(следЕда, 22); return `<path class="gap" d="M${ф(ax)} ${ф(ay)}A22 22 0 ${д.интервал > 12 ? 1 : 0} 1 ${ф(bx)} ${ф(by)}"/>`; })() : '')
@@ -319,16 +346,16 @@ function сутки(д) {
 
 // Настольная игра: вехи — клетки змейкой, фишка-малыш стоит на ближайшей.
 function настолка(д) {
-  const след = д.вехи.find(в => в.день > д.д);
+  const след = ближайшаяВеха(д.вехи);
   const всего = д.вехи.length;
   const клетки = д.вехи.map((в, k) => {
     const ряд = Math.floor(k / 5), кол = ряд % 2 ? 5 - (k % 5) : (k % 5) + 1;
-    const сост = в.день <= д.д ? 'is-done' : в === след ? 'is-next' : '';
-    return `<span class="kb-cell ${сост}" style="grid-row:${ряд + 1};grid-column:${кол}" data-fam-tip="${escapeHtml(подсказкаВехи(в, д.д))}"><small>${k + 1}</small><i aria-hidden="true">${ЗНАЧКИ_ВЕХ[в.ключ] || '★'}</i>`
+    const сост = в.сделано ? 'is-done' : в === след ? 'is-next' : '';
+    return `<span class="kb-cell ${сост}"${правкаВехи(д.имя, в)} style="grid-row:${ряд + 1};grid-column:${кол}" data-fam-tip="${escapeHtml(подсказкаВехи(в, д.д))}"><small>${k + 1}</small><i aria-hidden="true">${ЗНАЧКИ_ВЕХ[в.ключ] || '★'}</i>`
       + (сост === 'is-next' ? `<b class="token" aria-hidden="true">${иконка(д.игрушка)}</b>` : '') + `</span>`;
   }).join('');
   return `<div class="kc-view kc-board">${нуждыHTML(д)}<div class="kb-board" style="--rows:${Math.ceil(всего / 5)}"><span class="kb-start">старт</span>${клетки}<span class="kb-finish">🎓</span></div>`
-    + (след ? `<p class="kb-now">ход: <b>${escapeHtml(след.имя)}</b> — через ~${вСрок(след.день - д.д)}</p>` : `<p class="kb-now">все клетки пройдены 🎉</p>`)
+    + (след ? `<p class="kb-now"${правкаВехи(д.имя, след)}>ход: <b>${escapeHtml(след.имя)}</b> — ${ждать(след, д.д)}</p>` : `<p class="kb-now"${гдеПравка('bb', д.имя, 'Ms')}>все клетки пройдены 🎉</p>`)
     + `${нормыHTML(д)}</div>`;
 }
 

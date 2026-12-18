@@ -14,16 +14,17 @@
 // обработчик кликов (events.js). Своего состояния у календаря нет: всё в
 // классах и data-атрибутах разметки.
 
-import { escapeHtml, defeatWI, имяБезПриставки } from '../utils.js?v=23.90.100-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.100-species.1';
-import { G_ICONS } from './icons.js?v=23.90.100-species.1';
-import { праздникиГода } from './holidays.js?v=23.90.100-species.1';
-import { праздникиМираГода, скрытыеПраздникиЭпохи, деталиПраздника, ярмаркиЧата } from './holiday-lore.js?v=23.90.100-species.1';
-import { срокиНитей } from '../turn-notes.js?v=23.90.100-species.1';
-import { срокиСПравкой } from './thread-due.js?v=23.90.100-species.1';
-import { святцыВкл, постыГода, святыеГода, частиСегодня } from './almanac.js?v=23.90.100-species.1';
-import { православныйМир } from './holidays.js?v=23.90.100-species.1';
-import { settings } from '../settings.js?v=23.90.100-species.1';
+import { escapeHtml, defeatWI, имяБезПриставки } from '../utils.js?v=23.91.0-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.0-species.1';
+import { G_ICONS } from './icons.js?v=23.91.0-species.1';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.0-species.1';
+import { праздникиГода } from './holidays.js?v=23.91.0-species.1';
+import { праздникиМираГода, скрытыеПраздникиЭпохи, деталиПраздника, ярмаркиЧата } from './holiday-lore.js?v=23.91.0-species.1';
+import { срокиНитей } from '../turn-notes.js?v=23.91.0-species.1';
+import { срокиСПравкой } from './thread-due.js?v=23.91.0-species.1';
+import { святцыВкл, постыГода, святыеГода, частиСегодня } from './almanac.js?v=23.91.0-species.1';
+import { православныйМир } from './holidays.js?v=23.91.0-species.1';
+import { settings } from '../settings.js?v=23.91.0-species.1';
 
 const МЕСЯЦЫ_РОД = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const МЕСЯЦЫ = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
@@ -210,7 +211,7 @@ export function buildCalendarApp(events, characters, sceneDate, владелец
     const статус = ['done', 'cancelled', 'moved'].includes(e.status) ? e.status : '';
     const год = dm.y || (сегодня ? сегодня.y : new Date().getFullYear());
     const было = статус === 'moved' ? parseDayMonth(e.movedFrom) : null;
-    const запись = { время: время ? `${время[1].padStart(2, '0')}:${время[2]}` : '', до: '', часть: '', порядок: время ? время[0] : '', название: String(e.title || '').trim() || 'Событие', тип, кал: к.id, кто: '' };
+    const запись = { время: время ? `${время[1].padStart(2, '0')}:${время[2]}` : '', до: '', часть: '', порядок: время ? время[0] : '', название: String(e.title || '').trim() || 'Событие', тип, кал: к.id, кто: '', правка: гдеПункт('phn/cl', e.title) };
     if (тип === 'holiday' && String(e.title || '').trim()) запись.праздник = { имя: String(e.title).trim(), модели: String(e.title).trim(), о: '', откуда: 'из календаря', год: dm.y || null };
     список.push({ ...запись, день: { d: dm.d, mo: dm.mo, y: год }, статус, сДаты: было ? короткаяДата(было) : '' });
     // На старый день — след: «перенесено на 20.10».
@@ -251,7 +252,7 @@ export function buildCalendarApp(events, characters, sceneDate, владелец
   // Ружья последнего хода игрок поправил ✎ — сроки по правке, а не с прошлой отправки.
   if (сегодня) for (const н of (settings.enableDeadlines !== false ? срокиСПравкой(срокиНитей()) : срокиНитей())) {
     const д = new Date(н.дата), к = календарь('own', 'Мой', 'var(--hud-cal-own)');
-    список.push({ день: { d: д.getUTCDate(), mo: д.getUTCMonth() + 1, y: д.getUTCFullYear() }, время: '', до: '', часть: '', порядок: '', название: н.завязка, тип: 'event', кал: к.id, кто: '' });
+    список.push({ день: { d: д.getUTCDate(), mo: д.getUTCMonth() + 1, y: д.getUTCFullYear() }, время: '', до: '', часть: '', порядок: '', название: н.завязка, тип: 'event', кал: к.id, кто: '', правка: гдеПункт('me/gun', н.завязка) });
   }
   // Праздник, который модель уже записала в календарь, HUD своим списком не
   // повторяет: «Хэллоуин» 31.10 — одна строка, а не две.
@@ -280,7 +281,7 @@ export function buildCalendarApp(events, characters, sceneDate, владелец
     const пункты = разобратьРасписание(сырое, сегодня);
     if (!пункты.length) return;
     const к = свой ? календарь('own', 'Мой', 'var(--hud-cal-own)') : календарь('p:' + имя, кратко(имя) || 'Без имени', палитра[цвет++ % палитра.length]);
-    пункты.forEach(п => список.push({ ...п, тип: 'plan', кал: к.id, кто: свой ? '' : кратко(имя) }));
+    пункты.forEach(п => список.push({ ...п, тип: 'plan', кал: к.id, кто: свой ? '' : кратко(имя), правка: гдеПравка('cs', имя, 'S') }));
   });
 
   const основа = сегодня || список[0]?.день || (можноГенерировать ? { d: сейчас.getDate(), mo: сейчас.getMonth() + 1, y: годКалендаря } : null);
@@ -350,7 +351,7 @@ export function buildCalendarApp(events, characters, sceneDate, владелец
     const праздник = п ? ` data-hol-name="${escapeHtml(п.имя)}" data-hol-model="${escapeHtml(п.модели || п.имя)}" data-hol-about="${escapeHtml(п.о || '')}" data-hol-date="${дата}" data-hol-from="${escapeHtml(п.откуда || '')}"${п.год ? ` data-hol-year="${п.год}"` : ''} role="button" tabindex="0" title="Нажмите: модель придумает, как этот праздник празднуют — обычай, место и событие"` : '';
     const готово = п && деталиПраздника(п.имя, дата);
     const ярлык = п ? `<span class="hud-cal-hol-go${готово ? ' is-ready' : ''}">${готово ? '✓ Как празднуют' : '✨ Как празднуют'}</span>` : '';
-    return `<li class="hud-cal-ev ${цветКал(e.кал)} t-${e.тип}${e.время || e.часть ? '' : ' is-allday'}${просрочено ? ' is-overdue' : ''}${e.статус ? ' is-' + e.статус : ''}${п ? ' is-hol' : ''}"${праздник}><span class="hud-cal-ev-time">${когда}</span><span class="hud-cal-ev-body"><span class="hud-cal-ev-title">${defeatWI(escapeHtml(e.название))}</span>${статус ? `<span class="hud-cal-state">${escapeHtml(статус)}</span>` : ''}${кто}${ярлык}</span></li>`;
+    return `<li class="hud-cal-ev ${цветКал(e.кал)} t-${e.тип}${e.время || e.часть ? '' : ' is-allday'}${просрочено ? ' is-overdue' : ''}${e.статус ? ' is-' + e.статус : ''}${п ? ' is-hol' : ''}"${e.правка || ''}${праздник}><span class="hud-cal-ev-time">${когда}</span><span class="hud-cal-ev-body"><span class="hud-cal-ev-title">${defeatWI(escapeHtml(e.название))}</span>${статус ? `<span class="hud-cal-state">${escapeHtml(статус)}</span>` : ''}${кто}${ярлык}</span></li>`;
   };
   const дниHTML = [...поДням.entries()].map(([к, дела]) => `<ul class="hud-cal-dayev" data-for="${к}"${к === ключСегодня ? '' : ' hidden'}>${дела.map(делоHTML).join('')}</ul>`).join('');
   const сч = счётчикДо(0);
@@ -360,7 +361,7 @@ export function buildCalendarApp(events, characters, sceneDate, владелец
   const скоро = [...поДням.entries()].map(([к, дела]) => [к, дела.filter(e => !закрыто(e) && e.кал !== 'saints')]).filter(([к, дела]) => к > ключСегодня && дела.length).sort(([a], [b]) => a.localeCompare(b)).slice(0, 6).map(([к, дела]) => {
     const о = изКлюча(к), р = разницаДней(сегодняДень, о);
     const когда = р === 0 ? 'Сегодня' : р === 1 ? 'Завтра' : `${о.d} ${МЕСЯЦЫ_РОД[о.mo - 1]}`;
-    return `<button type="button" class="hud-cal-soon-day" data-date="${к}"><span class="hud-cal-soon-when">${когда}<small>${р > 1 ? escapeHtml(счётчикДо(р).главное.toLowerCase()) : ДНИ[вДату(о).getDay()].toLowerCase()}</small></span><span class="hud-cal-soon-list">${дела.slice(0, 3).map(e => `<span class="hud-cal-soon-item ${цветКал(e.кал)}">${e.время ? `<b>${escapeHtml(e.время)}</b> ` : ''}${defeatWI(escapeHtml(e.название))}${e.кто ? ` <em>· ${defeatWI(escapeHtml(e.кто))}</em>` : ''}</span>`).join('')}${дела.length > 3 ? `<span class="hud-cal-soon-more">ещё ${дела.length - 3}</span>` : ''}</span></button>`;
+    return `<button type="button" class="hud-cal-soon-day" data-date="${к}"><span class="hud-cal-soon-when">${когда}<small>${р > 1 ? escapeHtml(счётчикДо(р).главное.toLowerCase()) : ДНИ[вДату(о).getDay()].toLowerCase()}</small></span><span class="hud-cal-soon-list">${дела.slice(0, 3).map(e => `<span class="hud-cal-soon-item ${цветКал(e.кал)}"${e.правка || ''}>${e.время ? `<b>${escapeHtml(e.время)}</b> ` : ''}${defeatWI(escapeHtml(e.название))}${e.кто ? ` <em>· ${defeatWI(escapeHtml(e.кто))}</em>` : ''}</span>`).join('')}${дела.length > 3 ? `<span class="hud-cal-soon-more">ещё ${дела.length - 3}</span>` : ''}</span></button>`;
   }).join('');
 
   // Кнопка «Праздники мира» (render/holiday-gen.js) — маленькая, в конце ряда календарей.
@@ -463,7 +464,7 @@ export function обработатьКликКалендаря(e) {
   if (праздник) {
     e.preventDefault();
     const д = праздник.dataset;
-    import('./holiday-day.js?v=23.90.100-species.1').then(м => м.открытьПраздник({ имя: д.holName, модели: д.holModel, о: д.holAbout, дата: д.holDate, откуда: д.holFrom, год: +д.holYear || null, сцена: кал.dataset.scene || '', предпросмотр: !!кал.closest('.hud-custom-preview-body, .hud-custom-preview') }))
+    import('./holiday-day.js?v=23.91.0-species.1').then(м => м.открытьПраздник({ имя: д.holName, модели: д.holModel, о: д.holAbout, дата: д.holDate, откуда: д.holFrom, год: +д.holYear || null, сцена: кал.dataset.scene || '', предпросмотр: !!кал.closest('.hud-custom-preview-body, .hud-custom-preview') }))
       .catch(err => console.error('[TavernOS HUD] окно праздника не загрузилось:', err));
     return true;
   }
@@ -471,7 +472,7 @@ export function обработатьКликКалендаря(e) {
   const генератор = e.target.closest('.hud-cal-gen');
   if (генератор) {
     e.preventDefault();
-    import('./holiday-gen.js?v=23.90.100-species.1').then(м => м.открытьГенераторПраздников({ дата: кал.dataset.scene || '', год: parseDayMonth(кал.dataset.scene)?.y }))
+    import('./holiday-gen.js?v=23.91.0-species.1').then(м => м.открытьГенераторПраздников({ дата: кал.dataset.scene || '', год: parseDayMonth(кал.dataset.scene)?.y }))
       .catch(err => console.error('[TavernOS HUD] окно праздников не загрузилось:', err));
     return true;
   }

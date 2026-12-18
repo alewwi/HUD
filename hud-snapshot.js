@@ -12,32 +12,32 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { режимВидов } from './species-chat.js?v=23.90.100-species.1';
-import { settings } from './settings.js?v=23.90.100-species.1';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.100-species.1';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.100-species.1';
-import { безЧужихПереписок } from './phone-foreign.js?v=23.90.100-species.1';
+import { режимВидов } from './species-chat.js?v=23.91.0-species.1';
+import { settings } from './settings.js?v=23.91.0-species.1';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.91.0-species.1';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.0-species.1';
+import { безЧужихПереписок } from './phone-foreign.js?v=23.91.0-species.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.90.100-species.1';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.100-species.1';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.100-species.1';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.100-species.1';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.90.100-species.1';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.100-species.1';
-import { упомянутВТексте, названЛасково, namesLikelySame } from './names.js?v=23.90.100-species.1';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.100-species.1';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.100-species.1';
-import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.100-species.1';
-import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.100-species.1';
-import { убранноеИзЗаживления } from './turn-notes.js?v=23.90.100-species.1';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.100-species.1';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.90.100-species.1';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.100-species.1';
+import { тМодели as т } from './i18n.js?v=23.91.0-species.1';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.91.0-species.1';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.91.0-species.1';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.91.0-species.1';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.91.0-species.1';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.91.0-species.1';
+import { упомянутВТексте, названЛасково, namesLikelySame } from './names.js?v=23.91.0-species.1';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.91.0-species.1';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.91.0-species.1';
+import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.91.0-species.1';
+import { заживлениеИзПрошлого } from './render/carryover.js?v=23.91.0-species.1';
+import { убранноеИзЗаживления } from './turn-notes.js?v=23.91.0-species.1';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.91.0-species.1';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.91.0-species.1';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.91.0-species.1';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.90.100-species.1';
-import { составСнимка } from './cast.js?v=23.90.100-species.1';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.90.100-species.1';
-import { желаниеВТексте } from './body-cues.js?v=23.90.100-species.1';
+import { применитьРучнойПол } from './manual-gender.js?v=23.91.0-species.1';
+import { составСнимка } from './cast.js?v=23.91.0-species.1';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.91.0-species.1';
+import { желаниеВТексте } from './body-cues.js?v=23.91.0-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -63,7 +63,7 @@ const КОДЫ_ИГРОКА = вКоды(ПОЛЯ_ИГРОКА);
 // Малыши (bb): поля персонажа плюс свои — пол и нужды. Без них ход, где
 // малыш записан длинными ключами («Имя», «Одежда»…), не находил ребёнка по N:
 // «nc» в одежде, внешности, здоровье, вещах, отношениях и доверии оставался.
-const КОДЫ_МАЛЫША = вКоды([...ПОЛЯ_ПЕРСОНАЖА, 'sx', 'Nds']);
+const КОДЫ_МАЛЫША = вКоды([...ПОЛЯ_ПЕРСОНАЖА, 'sx', 'Nds', 'Ms']);
 
 function свернутьПоля(о, карта) {
   const out = {};
@@ -185,6 +185,8 @@ const началоМеста = (v) => {
   return части.length >= 3 ? части.slice(0, -1).slice(0, 3) : части;
 };
 const однаСцена = (а, б) => а.length > 0 && б.length > 0 && а.slice(0, Math.min(а.length, б.length)).every((ч, i) => ч === б[i]);
+/** В одном ли месте двое — по их «L». */
+export const вместеПоМесту = (а, б) => однаСцена(началоМеста(а), началоМеста(б));
 // Проза сообщения: без HUD и без размышлений модели.
 const безСлужебного = (т) => заменитьHudБлоки(String(т || ''), ' ').replace(РАССУЖДЕНИЯ, ' ');
 /**
@@ -285,7 +287,9 @@ export function собратьСнимок(текстБлока) {
   // Метка — только тем малышам, у кого поле было: младенцу без мыслей она
   // просила бы их выдумать.
   const свежиеМалыша = (Array.isArray(к.bb) ? к.bb : []).map(м => (объект(м) ? СВЕЖИЕ_МАЛЫША.filter(k => непусто(м[k])) : []));
-  (Array.isArray(к.bb) ? к.bb : []).forEach(м => убрать(м, СВЕЖИЕ_МАЛЫША));
+  // Отметка вехи (Ms) — только в том ответе, где веха случилась: из снимка модель
+  // переписывала бы её каждый ход. Что малыш уже умеет, скажут заметки хода.
+  (Array.isArray(к.bb) ? к.bb : []).forEach(м => { убрать(м, СВЕЖИЕ_МАЛЫША); if (объект(м)) delete м.Ms; });
 
   // Выключенное в настройках модели не показываем: иначе она перепишет его в ответ.
   const выкл = (ключ) => settings[ключ] === false;

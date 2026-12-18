@@ -6,30 +6,31 @@
 // Вкладка памяти встраивает граф отношений, поэтому модуль зависит от
 // ./relations-graph.js.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.90.100-species.1';
-import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.90.100-species.1';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.90.100-species.1';
-import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.90.100-species.1';
-import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.90.100-species.1';
-import { отложитьРисунок } from './lazy-svg.js?v=23.90.100-species.1';
-import { длинныйСписок } from './long-list.js?v=23.90.100-species.1';
-import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.90.100-species.1';
-import { общиеМеста } from './route-places.js?v=23.90.100-species.1';
-import { статусРужья } from '../codes.js?v=23.90.100-species.1';
-import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.90.100-species.1';
-import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.90.100-species.1';
-import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.90.100-species.1';
-import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.90.100-species.1';
-import { дм } from './conception.js?v=23.90.100-species.1';
-import { settings } from '../settings.js?v=23.90.100-species.1';
-import { статусОбещания } from '../hud-expand.js?v=23.90.100-species.1';
-import { getAvatarUrl } from '../avatars.js?v=23.90.100-species.1';
-import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.90.100-species.1';
-import { видМираСтарины } from './medieval-views.js?v=23.90.100-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.100-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.100-species.1';
-import { блокНедопониманий } from './misunderstandings.js?v=23.90.100-species.1';
-import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.90.100-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.0-species.1';
+import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.0-species.1';
+import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.0-species.1';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.0-species.1';
+import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.0-species.1';
+import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.0-species.1';
+import { отложитьРисунок } from './lazy-svg.js?v=23.91.0-species.1';
+import { длинныйСписок } from './long-list.js?v=23.91.0-species.1';
+import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.0-species.1';
+import { общиеМеста } from './route-places.js?v=23.91.0-species.1';
+import { статусРужья } from '../codes.js?v=23.91.0-species.1';
+import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.0-species.1';
+import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.0-species.1';
+import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.0-species.1';
+import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.0-species.1';
+import { дм } from './conception.js?v=23.91.0-species.1';
+import { settings } from '../settings.js?v=23.91.0-species.1';
+import { статусОбещания } from '../hud-expand.js?v=23.91.0-species.1';
+import { getAvatarUrl } from '../avatars.js?v=23.91.0-species.1';
+import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.0-species.1';
+import { видМираСтарины } from './medieval-views.js?v=23.91.0-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.0-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.0-species.1';
+import { блокНедопониманий } from './misunderstandings.js?v=23.91.0-species.1';
+import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.0-species.1';
 
 function parseRoutePoint(item) {
   // Модель иногда ставит дату перед временем («09.11, 22:15») — дату отбрасываем.
@@ -116,8 +117,8 @@ function блокПриглашений() {
   const все = приглашенияБезОтвета();
   if (!все.length) return '';
   const свой = видПриглашений(все, видБлока('invitesView'));
-  if (свой) return `<div class="hud-row full-width"><span class="hud-key">✉️ Приглашения:</span> ${свой}</div>`;
-  return `<div class="hud-row full-width"><span class="hud-key">✉️ Приглашения:</span> ${все.map(п => `<div class="hud-invite"><div><b>${escapeHtml(п.кто)}</b><small>${escapeHtml(п.что)}</small>${п.когда ? `<span class="hud-invite-when">${escapeHtml(п.когда)}</span>` : ''}</div>`
+  if (свой) return `<div class="hud-row full-width" data-edit="me/inv"><span class="hud-key">✉️ Приглашения:</span> ${свой}</div>`;
+  return `<div class="hud-row full-width" data-edit="me/inv"><span class="hud-key">✉️ Приглашения:</span> ${все.map(п => `<div class="hud-invite"><div><b>${escapeHtml(п.кто)}</b><small>${escapeHtml(п.что)}</small>${п.когда ? `<span class="hud-invite-when">${escapeHtml(п.когда)}</span>` : ''}</div>`
     + `<button type="button" class="hud-fetus-btn is-on" data-hud-invite="${escapeHtml(п.id)}" data-val="yes">Принять</button><button type="button" class="hud-fetus-btn" data-hud-invite="${escapeHtml(п.id)}" data-val="no">Отклонить</button></div>`).join('')}</div>`;
 }
 /** Сколько вопросов к игроку лежит в Памяти: приглашения и «всплыло в споре». */
@@ -184,7 +185,7 @@ export function блокТемВременем(hudData, вМире = false) {
     if (видТем === 'medieval' || видТем === 'enchanted') {
       const сц = (hudData && hudData.scene) || {};
       const лист = видМираСтарины('meanwhile', видТем, тем, 'Тем временем', { время: сц['Время'] || '', дата: сц['Дата'] || '' });
-      if (лист) return лист.replace('hud-world-section hud-mv-section', `hud-world-section hud-mv-section${вМире ? ' hud-world-section-mw' : ''}`);
+      if (лист) return сПравкой(лист.replace('hud-world-section hud-mv-section', `hud-world-section hud-mv-section${вМире ? ' hud-world-section-mw' : ''}`), 'mw');
     }
     const свой = видТемВременем(тем, видТем);
     const карточки = свой ? '' : тем.map(т => `<div class="hud-v-card hud-mw-card">`
@@ -194,7 +195,7 @@ export function блокТемВременем(hudData, вМире = false) {
     out += `<div class="hud-row full-width"><details class="hud-mw hud-smooth"><summary><span class="hud-key">🕰 Тем временем:</span> <small class="hud-mw-names">${тем.map(т => escapeHtml(т.имя)).join(', ')}</small></summary>${свой || `<div class="hud-v hud-mw-list">${карточки}</div>`}</details></div>`;
   }
   if (вМире && out) out = out.replace('<div class="hud-row full-width"><details class="hud-mw hud-smooth">', '<div class="hud-world-section hud-world-section-mw"><details class="hud-mw hud-smooth is-world">').replace('<summary><span class="hud-key">🕰 Тем временем:</span>', '<summary><span class="hud-world-title">🕰 Тем временем</span>');
-  return out;
+  return out ? сПравкой(out, 'mw') : out;
 }
 
 export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {}) {
@@ -232,7 +233,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
   // 1. ТАЙМЛАЙН (Вертикальная линия)
   try {
   const свойТаймлайн = Array.isArray(memoryData.timeline) && memoryData.timeline.length > 0 && видБлока('timelineView') !== 'classic' ? видТаймлайна(memoryData.timeline, видБлока('timelineView')) : '';
-  if (свойТаймлайн) html += `<div class="hud-row full-width"><span class="hud-key">⏳ Таймлайн:</span> ${свойТаймлайн}</div>`;
+  if (свойТаймлайн) html += `<div class="hud-row full-width" data-edit="me/lg"><span class="hud-key">⏳ Таймлайн:</span> ${свойТаймлайн}</div>`;
   else if (Array.isArray(memoryData.timeline) && memoryData.timeline.length > 0) {
     const пункты = memoryData.timeline.map(item => {
       let text = String(item).trim().replace(/\.$/, '');
@@ -241,7 +242,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
           ? `<div class="hud-timeline-item"><div class="hud-timeline-time">${escapeHtml(timeMatch[1])}</div><div class="hud-timeline-content">${applyTooltips(timeMatch[2])}</div></div>`
           : `<div class="hud-timeline-item"><div class="hud-timeline-content">${applyTooltips(text)}</div></div>`;
     });
-    html += `<div class="hud-row full-width"><span class="hud-key">⏳ Таймлайн:</span> ${длинныйСписок(пункты, 'hud-timeline-container', 'ранние события')}</div>`;
+    html += `<div class="hud-row full-width" data-edit="me/lg"><span class="hud-key">⏳ Таймлайн:</span> ${длинныйСписок(пункты, 'hud-timeline-container', 'ранние события')}</div>`;
   }
   } catch (e) { console.warn('[TavernOS HUD] Memory timeline render failed:', e); }
 
@@ -268,7 +269,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
     if (memoryData.route.char?.length > 0) {
       routeHtml += buildRouteHTML(memoryData.route.char, charLabel, точкиГероя);
     }
-    html += `<div class="hud-row full-width"><span class="hud-key">🗺️ Мини-карта маршрутов:</span> ${routeHtml}</div>`;
+    html += `<div class="hud-row full-width" data-edit="me/rt"><span class="hud-key">🗺️ Мини-карта маршрутов:</span> ${routeHtml}</div>`;
   }
 
   // 3. ЭМОЦИИ (Горизонтальные чипы с прокруткой)
@@ -291,7 +292,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
     ], видБлока('moodView')) : '';
     if (!moodHtml) moodHtml += buildMoodHTML(memoryData.mood.user?.history, memoryData.mood.user?.current, getSafeUserName());
     if (!moodHtml.includes('hud-em ')) moodHtml += buildMoodHTML(memoryData.mood.char?.history, memoryData.mood.char?.current, charLabel);
-    html += `<div class="hud-row full-width" style="overflow:hidden;"><span class="hud-key">🎭 Эмоции:</span> ${moodHtml}</div>`;
+    html += `<div class="hud-row full-width" data-edit="me/md" style="overflow:hidden;"><span class="hud-key">🎭 Эмоции:</span> ${moodHtml}</div>`;
   }
 
   html += блокПриглашений();
@@ -304,7 +305,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
     const давнее = пункты.length > СВЕЖИХ_ФАКТОВ ? пункты.splice(СВЕЖИХ_ФАКТОВ) : [];
     const важное = пункты.map(п => `<div class="hud-detail-pill drama-alert hud-lore-item${п.isNew ? ' is-new' : ''}">` +
       `<span class="hud-lore-text">${escapeHtml(п.текст)}</span>` + п.кнопка + `</div>`);
-    html += `<div class="hud-row full-width"><span class="hud-key">❗ Важное:${кнопкаПодсказки('important', [...пункты, ...давнее].map(п => п.текст))}${кнопкаУдаления('important', [...пункты, ...давнее].map(п => п.текст))}</span> ${видВажного(пункты, видБлока('importantView')) || длинныйСписок(важное, 'hud-vertical-container', 'ранние')}${блокДавнего(давнее)}</div>`;
+    html += `<div class="hud-row full-width" data-edit="me/fct"><span class="hud-key">❗ Важное:${кнопкаПодсказки('important', [...пункты, ...давнее].map(п => п.текст))}${кнопкаУдаления('important', [...пункты, ...давнее].map(п => п.текст))}</span> ${видВажного(пункты, видБлока('importantView')) || длинныйСписок(важное, 'hud-vertical-container', 'ранние')}${блокДавнего(давнее)}</div>`;
   }
   if (Array.isArray(memoryData.recently_learned) && memoryData.recently_learned.length > 0) {
     html += `<div class="hud-row full-width"><span class="hud-key">💡 Недавно узнали:</span> <div class="hud-vertical-container">${buildPillList(memoryData.recently_learned.join('; '), 'hud-detail-pill')}</div></div>`;
@@ -317,7 +318,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
   const пунктыРужей = (Array.isArray(memoryData.guns) ? memoryData.guns : []).map(строка => String(строка).split('|')[0]);
   const удалитьРужья = кнопкаПодсказки('guns', пунктыРужей) + кнопкаУдаления('guns', пунктыРужей);
   const ружьяИначе = Array.isArray(memoryData.guns) && memoryData.guns.length ? видРужей(memoryData.guns, видБлока('gunsView')) : '';
-  if (ружьяИначе) html += `<div class="hud-row full-width"><span class="hud-key">🔫 Ружья Чехова:${удалитьРужья}</span> ${ружьяИначе}</div>`;
+  if (ружьяИначе) html += `<div class="hud-row full-width" data-edit="me/gun"><span class="hud-key">🔫 Ружья Чехова:${удалитьРужья}</span> ${ружьяИначе}</div>`;
   else if (Array.isArray(memoryData.guns) && memoryData.guns.length > 0) {
     const ружья = memoryData.guns.map(строка => {
       const [завязка = '', кто = '', статусСырой = ''] = String(строка).split('|').map(s => s.trim());
@@ -334,7 +335,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
         + `<em class="hud-gun-status">${escapeHtml(с.текст)}</em>`
         + loreButtonHTML(запись, ключи, новое) + `</div>`;
     }).filter(Boolean).join('');
-    if (ружья) html += `<div class="hud-row full-width"><span class="hud-key">🔫 Ружья Чехова:${удалитьРужья}</span> <div class="hud-guns">${ружья}</div></div>`;
+    if (ружья) html += `<div class="hud-row full-width" data-edit="me/gun"><span class="hud-key">🔫 Ружья Чехова:${удалитьРужья}</span> <div class="hud-guns">${ружья}</div></div>`;
   }
 
   // Обещания: «кто → кому | что | срок | open / kept / broken». Срок прошёл, а
@@ -362,7 +363,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
         + `<div class="hud-promise-tags">${безСрока ? '' : `<span class="hud-promise-due"><i aria-hidden="true">📅</i>${escapeHtml(срок)}</span>`}<span class="hud-promise-state">${слово}</span></div></div></div>`;
     }).filter(Boolean).join('');
     const свои = обещания ? видОбещаний(разобранные, видБлока('promisesView')) : '';
-    if (обещания) html += `<div class="hud-row full-width"><span class="hud-key">🤝 Обещания:</span> ${свои || `<div class="hud-v hud-promises">${обещания}</div>`}</div>`;
+    if (обещания) html += `<div class="hud-row full-width" data-edit="me/prm"><span class="hud-key">🤝 Обещания:</span> ${свои || `<div class="hud-v hud-promises">${обещания}</div>`}</div>`;
   }
 
   if (!extra.темВременемВМире) html += блокТемВременем(hudData);
@@ -391,11 +392,11 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
   };
   // Сетка «кто что знает» — над любым видом секретов (render/secrets-grid.js).
   const сетка = сеткаСекретов(memoryData.secrets, hudData);
-  if (сетка) html += `<div class="hud-row full-width"><span class="hud-key">🗝 Кто что знает:</span> ${сетка}</div>`;
+  if (сетка) html += `<div class="hud-row full-width" data-edit="me/sec"><span class="hud-key">🗝 Кто что знает:</span> ${сетка}</div>`;
   const пунктыСекретов = (Array.isArray(memoryData.secrets) ? memoryData.secrets : []).map(с => с && с.fact);
   const удалитьСекреты = кнопкаПодсказки('secrets', пунктыСекретов) + кнопкаУдаления('secrets', пунктыСекретов);
   const секретыИначе = Array.isArray(memoryData.secrets) && memoryData.secrets.length ? видСекретов(memoryData.secrets, видБлока('secretsView'), memoryData.secrets.map(кнопкаСекрета)) : '';
-  if (секретыИначе) html += `<div class="hud-row full-width"><span class="hud-key">🤫 Зашифрованные данные:${удалитьСекреты}</span> ${секретыИначе}</div>`;
+  if (секретыИначе) html += `<div class="hud-row full-width" data-edit="me/sec"><span class="hud-key">🤫 Зашифрованные данные:${удалитьСекреты}</span> ${секретыИначе}</div>`;
   else if (Array.isArray(memoryData.secrets) && memoryData.secrets.length > 0) {
     let secHtml = memoryData.secrets.map(s => {
        let lvlStr = String(s.level || '').toLowerCase();
@@ -440,7 +441,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
            : '';
 
        return `
-       <details class="hud-secret-details">
+       <details class="hud-secret-details"${гдеПункт('me/sec', s.fact)}>
           <summary class="hud-secret-summary ${lvlClass}">
               <div class="hud-secret-header">
                   <span class="hud-secret-lvl"><span class="hud-secret-lock"><span class="lck">🔒</span><span class="unl">🔓</span></span> ${lvlText}</span>
@@ -467,7 +468,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
           </div>
        </details>`;
     }).join('');
-    html += `<div class="hud-row full-width"><span class="hud-key">🤫 Зашифрованные данные:${удалитьСекреты}</span> <div class="hud-vertical-container" style="max-height: none;">${secHtml}</div></div>`;
+    html += `<div class="hud-row full-width" data-edit="me/sec"><span class="hud-key">🤫 Зашифрованные данные:${удалитьСекреты}</span> <div class="hud-vertical-container" style="max-height: none;">${secHtml}</div></div>`;
   }
 
   // Недопонимания: «Стена молчания» (render/misunderstandings.js).
@@ -476,7 +477,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
       const стены = блокНедопониманий(memoryData.misunderstandings, { ход: Number.isInteger(extra.ход) ? extra.ход : -1, последний: !!extra.последнийХод, uid });
       if (стены) {
         const пункты = недопониманияСписком(memoryData.misunderstandings).map(п => п.ev);
-        html += `<div class="hud-row full-width hud-mis-row"><span class="hud-key">🧱 Недопонимания:${кнопкаПодсказки('misunderstandings', пункты) + кнопкаУдаления('misunderstandings', пункты)}</span> ${стены}</div>`;
+        html += `<div class="hud-row full-width hud-mis-row" data-edit="me/mis"><span class="hud-key">🧱 Недопонимания:${кнопкаПодсказки('misunderstandings', пункты) + кнопкаУдаления('misunderstandings', пункты)}</span> ${стены}</div>`;
       }
     } catch (e) { console.warn('[TavernOS HUD] недопонимания', e); }
   }

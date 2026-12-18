@@ -6,9 +6,10 @@
 // Анимации — только при наведении мышью или после касания (.fx-run),
 // остановленные замирают на месте: animation-play-state.
 
-import { доЗарплаты, уровень, датаСцены, категория, датыПункта, разВМесяц } from './wallet-plan-logic.js?v=23.90.100-species.1';
-import { ико } from './bank-icons.js?v=23.90.100-species.1';
-import { escapeHtml } from '../utils.js?v=23.90.100-species.1';
+import { доЗарплаты, уровень, датаСцены, категория, датыПункта, разВМесяц } from './wallet-plan-logic.js?v=23.91.0-species.1';
+import { ико } from './bank-icons.js?v=23.91.0-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.0-species.1';
+import { гдеПункт } from '../edit-mark.js?v=23.91.0-species.1';
 
 const МЕСЯЦЫ = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const МЕСЯЦ_ИМ = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
@@ -145,7 +146,7 @@ export function планМесяца(св, валюта = '') {
     const с = статусПункта(пункт);
     const знак = пункт.вид === 'inc' ? '+' : '−';
     const н = номерПункта(св, пункт);
-    return `<li class="hud-wplan-item is-${пункт.вид}" data-item="${н}">
+    return `<li class="hud-wplan-item is-${пункт.вид}" data-item="${н}"${гдеПункт(пункт.вид === 'inc' ? 'phn/wl/inc' : 'phn/wl/bil', пункт.ti)}>
       <button type="button" class="hud-wplan-line" aria-expanded="false">
         <span class="hud-wplan-ico is-${пункт.вид === 'inc' ? 'in' : видПункта(пункт)}" aria-hidden="true">${значокПункта(пункт)}</span>
         <span class="hud-wplan-what">${escapeHtml(пункт.ti)}<small>${escapeHtml(когдаСловами(пункт.дни))}</small>${с.т ? `<em class="hud-wplan-stamp is-${с.к}">${escapeHtml(с.т)}</em>` : ''}</span>

@@ -273,6 +273,9 @@
 .hud-kid-care .ks-slot small { font-size: .66em; line-height: 1.2; }
 .hud-kid-care .ks-slot.is-later small { color: color-mix(in srgb, currentColor 55%, transparent); }
 .hud-kid-care .ks-slot b { font-size: .62em; font-weight: 700; color: color-mix(in srgb, var(--c) 55%, currentColor); }
+/* Дата из сюжета — подписана под наклейкой; случившееся за кадром — бледнее. */
+.hud-kid-care .ks-slot b.when { font: 700 .78em var(--fam-hand); font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--c) 45%, var(--fam-ink)); }
+.hud-kid-care .ks-slot.is-done.is-off .ks-sticker { filter: saturate(.45) brightness(.92); }
 .hud-kid-care .ks-slot.is-later b { color: color-mix(in srgb, currentColor 50%, transparent); font-weight: 500; }
 
 /* --- Сутки на циферблате --- */

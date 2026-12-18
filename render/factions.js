@@ -9,14 +9,15 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.90.100-species.1';
-import { settings } from '../settings.js?v=23.90.100-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.100-species.1';
-import { раскрывашка } from './fold.js?v=23.90.100-species.1';
-import { видМираСтарины } from './medieval-views.js?v=23.90.100-species.1';
-import { видБлока } from './views.js?v=23.90.100-species.1';
-import { подЗамками, замокСтроки, кнопкаЗамка } from './faction-locks.js?v=23.90.100-species.1';
-import { безЛюдей } from '../faction-groups.js?v=23.90.100-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.0-species.1';
+import { сПравкой } from '../edit-mark.js?v=23.91.0-species.1';
+import { settings } from '../settings.js?v=23.91.0-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.0-species.1';
+import { раскрывашка } from './fold.js?v=23.91.0-species.1';
+import { видМираСтарины } from './medieval-views.js?v=23.91.0-species.1';
+import { видБлока } from './views.js?v=23.91.0-species.1';
+import { подЗамками, замокСтроки, кнопкаЗамка } from './faction-locks.js?v=23.91.0-species.1';
+import { безЛюдей } from '../faction-groups.js?v=23.91.0-species.1';
 
 /** «Гильдия | Лилиан | 80 | уважают | за что» → { кто, к, число, как, почему }. */
 export function разобратьФракцию(строка) {
@@ -310,16 +311,16 @@ export function блокФракций(строки, { доОкна = null, иг
     // «Как менялось» — в подробности плашки, как у остальных видов.
     const сИсторией = [...фракции].sort(поСвежести).map(ф => ({ ...ф, история: какМенялось(сдвиги.get(цельСтроки(ф, игрок, персонаж, режим) + '|' + ключ(ф))) }));
     const лист = видМираСтарины('factions', видСтарины, сИсторией, 'Фракции и репутация');
-    if (лист) return лист;
+    if (лист) return сПравкой(лист, 'wd', 'rep');
   }
   const группа = (цель) => видГруппы(фракции.filter(ф => цельСтроки(ф, игрок, персонаж, режим) === цель)
     .sort(поСвежести)
     .map(ф => ({ ф, сдвиги: сдвиги.get(цель + '|' + ключ(ф)) })), вид, uid, цель, цель === 'char' ? (персонаж || 'персонаж') : (игрок || 'игрок'));
   const заголовок = '<div class="hud-world-title">🛡 Фракции и репутация</div>';
-  if (режим !== 'both') return `<div class="hud-world-section hud-rep is-${вид}">${заголовок}<div class="hud-rep-list"${вид === 'classic' ? ' data-hud-list="rep"' : ''}>${группа(режим === 'char' ? 'char' : 'user')}</div></div>`;
+  if (режим !== 'both') return `<div class="hud-world-section hud-rep is-${вид}" data-edit="wd/rep">${заголовок}<div class="hud-rep-list"${вид === 'classic' ? ' data-hud-list="rep"' : ''}>${группа(режим === 'char' ? 'char' : 'user')}</div></div>`;
   const кИгроку = группа('user'), кПерсонажу = группа('char');
   const имя = (s, запас) => escapeHtml(String(s || запас));
-  return `<div class="hud-world-section hud-rep is-two is-${вид}">${заголовок}`
+  return `<div class="hud-world-section hud-rep is-two is-${вид}" data-edit="wd/rep">${заголовок}`
     + `<input type="radio" class="hud-rep-r u" name="${uid}-rep" id="${uid}-rep-u" checked hidden><input type="radio" class="hud-rep-r c" name="${uid}-rep" id="${uid}-rep-c" hidden>`
     + `<div class="hud-rep-tabs" role="tablist"><label for="${uid}-rep-u" role="tab">К игроку · ${имя(игрок, 'игрок')}</label><label for="${uid}-rep-c" role="tab">К персонажу · ${имя(персонаж, 'персонаж')}</label></div>`
     + `<div class="hud-rep-list pane-u"${вид === 'classic' ? ' data-hud-list="rep-u"' : ''}>${кИгроку || '<p class="hud-rep-empty">Пока никто не определился.</p>'}</div>`

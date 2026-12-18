@@ -198,7 +198,7 @@ const злаяВалюта = B.приложениеБанка([{ dt: '01.06.2028
 проверить('валюта: разметка из cu не попадает в банк', !/<img/i.test(злаяВалюта) && !злаяВалюта.includes('onerror=alert(1)>'));
 const заготовка = S.normalizeJSONData(C.развернутьКоды({ phn: { wl: { bl: '10', inc: [{ ti: '', am: '', dd: '' }] } } })).phone.wallet;
 проверить('схема: пустая заготовка дохода — не «уволили», план не трогаем', !('income' in заготовка), JSON.stringify(заготовка));
-const строкиПлана = банк.match(/<li class="hud-wplan-item[^"]*" data-item="(\d+)">/g) || [];
+const строкиПлана = банк.match(/<li class="hud-wplan-item[^"]*" data-item="(\d+)"[^>]*>/g) || [];
 проверить('план: строки — кнопки с раскрытием, подробности скрыты', строкиПлана.length === 3 && (банк.match(/class="hud-wplan-line" aria-expanded="false"/g) || []).length === 3 && (банк.match(/class="hud-wplan-more" hidden/g) || []).length === 3, строкиПлана.join());
 проверить('план: булавки ленты помечены номером своей строки', /hud-wplan-pin is-inc[^>]*data-item="0"/.test(банк) && /hud-wplan-pin is-bil[^>]*data-item="1"/.test(банк) && /hud-wplan-pin is-tax[^>]*data-item="2"/.test(банк));
 проверить('план: в подробностях даты выплат со статусом, в месяц, доля и следующий раз', банк.includes('hud-wplan-date is-ok') && банк.includes('hud-wplan-date is-late') && пр(банк).includes('<small>В месяц</small><b>+42 000 ₽</b>') && банк.includes('<small>От дохода</small><b>21%</b>') && банк.includes('Следующий раз'));

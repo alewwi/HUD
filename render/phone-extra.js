@@ -8,20 +8,22 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.90.100-species.1';
-import { владелецИгрок } from '../phone-owner.js?v=23.90.100-species.1';
-import { английский } from '../i18n.js?v=23.90.100-species.1';
-import { градусы, ДЛИТ } from '../units.js?v=23.90.100-species.1';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.100-species.1';
-import { G_ICONS } from './icons.js?v=23.90.100-species.1';
-import { parseCall, безШапокСообщения } from './msg-parts.js?v=23.90.100-species.1';
-import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.90.100-species.1';
-import { parseMsgParties } from './phone-common.js?v=23.90.100-species.1';
-import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху } from './msg-feed.js?v=23.90.100-species.1';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.90.100-species.1';
-import { namesLikelySame } from '../names.js?v=23.90.100-species.1';
-import { зоныКарты } from './intimacy.js?v=23.90.100-species.1';
-import { сводкаБолезней } from './character.js?v=23.90.100-species.1';
+import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.0-species.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.0-species.1';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.0-species.1';
+import { т, английский } from '../i18n.js?v=23.91.0-species.1';
+import { градусы, ДЛИТ } from '../units.js?v=23.91.0-species.1';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.0-species.1';
+import { G_ICONS } from './icons.js?v=23.91.0-species.1';
+import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.0-species.1';
+import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.0-species.1';
+import { parseMsgParties } from './phone-common.js?v=23.91.0-species.1';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.0-species.1';
+import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.0-species.1';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.0-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.0-species.1';
+import { зоныКарты } from './intimacy.js?v=23.91.0-species.1';
+import { сводкаБолезней } from './character.js?v=23.91.0-species.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -181,18 +183,18 @@ export function buildWeatherApp(scene, world, место) {
   const время = (текст(sc['Время']).match(/\b\d{1,2}:\d{2}\b/) || [''])[0];
   const дата = пусто(sc['Дата']) ? '' : текст(sc['Дата']);
 
-  const строкиПрогноза = прогноз.map(r => {
+  const строкиПрогноза = прогноз.map((r, место) => {
     const f = parseForecastRow(r);
     const look = forecastLook(f.weather + ' ' + f.note);
-    return { f, look, t: parseTempC(f.temp) };
+    return { f, look, место, t: parseTempC(f.temp) };
   });
   // Размах дня — для «Макс./Мин.» и полосок: сейчас плюс все времена суток.
   const все = [п.градусы, ...строкиПрогноза.map(r => r.t)].filter(t => t !== null && Number.isFinite(t));
   const lo = все.length ? Math.min(...все) : null, hi = все.length ? Math.max(...все) : null;
 
-  const сейчас = строка ? `<div class="hud-pwx-hero sky-${вид.icon}${ночью ? ' is-night' : ''}">
+  const сейчас = строка ? `<div class="hud-pwx-hero sky-${вид.icon}${ночью ? ' is-night' : ''}" data-edit="sc/Wt">
       ${небо(вид.icon, ночью, hudHashSeed(где + строка))}
-      <div class="hud-pwx-place">${где ? `${И.pin}<span data-i18n-skip>${defeatWI(escapeHtml(где))}</span>` : '<span>Сейчас</span>'}</div>
+      <div class="hud-pwx-place" data-edit="sc/Wt" data-edit-also="cs|us|sc">${где ? `${И.pin}<span data-i18n-skip>${defeatWI(escapeHtml(где))}</span>` : '<span>Сейчас</span>'}</div>
       <div class="hud-pwx-temp">${п.градусы === null ? '—' : escapeHtml(знак(п.градусы))}</div>
       <div class="hud-pwx-cond"><span class="hud-pwx-ci w-${ночью && вид.icon === 'clear' ? 'moon' : вид.icon}">${значок}</span><span>${escapeHtml(п.главное || вид.label || строка)}</span></div>
       ${lo !== null && hi !== lo ? `<div class="hud-pwx-hl"><span>Макс.: ${escapeHtml(знак(hi))}</span><span>Мин.: ${escapeHtml(знак(lo))}</span></div>` : ''}
@@ -201,13 +203,13 @@ export function buildWeatherApp(scene, world, место) {
 
   // Времена суток — как список дней в погоде телефона: значок, полоска размаха
   // с точкой этого времени и температура справа; описание — второй строкой.
-  const строки = строкиПрогноза.map(({ f, look, t }) => {
+  const строки = строкиПрогноза.map(({ f, look, место, t }) => {
     const ночьРяда = /ночь|ночью|night/i.test(f.period) && look.icon === 'clear';
     const доля = t === null || lo === null || hi === lo ? null : (t - lo) / (hi - lo);
     const полоска = t === null || lo === null ? '<span class="hud-pwx-bar is-empty"></span>'
       : `<span class="hud-pwx-bar" style="--c1:${цветТепла(lo)};--c2:${цветТепла(hi)};--x:${доля === null ? '.5' : доля.toFixed(3)}"><i></i></span>`;
     const описание = [f.weather || look.label, f.note].filter(Boolean);
-    return `<div class="hud-pwx-row">
+    return `<div class="hud-pwx-row"${гдеПравка('wd', 'fc', место)}>
       <span class="hud-pwx-p"><b>${escapeHtml(f.period || '—')}</b>${описание.length ? `<small>${описание.map(escapeHtml).join(' · ')}</small>` : ''}</span>
       <span class="hud-pwx-ri w-${ночьРяда ? 'moon' : look.icon}">${ночьРяда ? ЛУНА : W_ICONS[look.icon]}</span>
       ${полоска}
@@ -219,7 +221,7 @@ export function buildWeatherApp(scene, world, место) {
   // Подробности сейчас — плитками, как «Ветер» и «Влажность» в погоде телефона.
   const плитки = п.подробности.map(x => {
     const тип = ПЛИТКИ_ПОГОДЫ.find(([rx]) => rx.test(x));
-    return `<div class="hud-pwx-tile">${тип ? `<div class="hud-pwx-h">${тип[2]}<span>${тип[1]}</span></div>` : `<div class="hud-pwx-h">${И.info}<span>Подробности</span></div>`}<b>${escapeHtml(x)}</b></div>`;
+    return `<div class="hud-pwx-tile" data-edit="sc/Wt">${тип ? `<div class="hud-pwx-h">${тип[2]}<span>${тип[1]}</span></div>` : `<div class="hud-pwx-h">${И.info}<span>Подробности</span></div>`}<b>${escapeHtml(x)}</b></div>`;
   }).join('');
 
   return `<div class="hud-pwx">${сейчас}${карточкаПрогноза}${плитки ? `<div class="hud-pwx-tiles">${плитки}</div>` : ''}</div>`;
@@ -260,6 +262,8 @@ function разобратьЗвонок(запись, владелец, сцен
     кто: текст(кто) || 'Неизвестный', dir, outcome: call.outcome, dur: call.dur, заметка, часы,
     деньКлюч: день.ключ || '', деньПодпись: день.подпись || '',
     момент: моментПоследнего([запись.строка], сцена),
+    // Карандашу: та же строка переписки (edit-target.js).
+    правка: гдеПравка('cm', запись.чат, 'ms') + ` data-edit-find="${escapeHtml([call.tag, часы, заметка].filter(Boolean).join('|'))}"`,
   };
 }
 
@@ -316,7 +320,7 @@ export function buildCallsApp(chatsMap, журнал, владелец, сцен
       const исход = ИСХОД[з.outcome];
       const подпись = [исход ? `${вид}, ${исход}` : вид, з.outcome === 'answered' && з.dur ? ДЛИТ + з.dur : ''].filter(Boolean).join(' · ');
       const личность = контактСНастоящимИменем(контакты, з.кто);
-      return `<div class="hud-pcl-call is-${з.outcome} dir-${з.dir} kind-${видЗвонка(з)}">
+      return `<div class="hud-pcl-call is-${з.outcome} dir-${з.dir} kind-${видЗвонка(з)}"${з.правка}>
       ${лицо(имяДляФото(личность ? личность.сохранён : з.кто, личность), 'hud-pcl-ava', личность ? личность.сохранён : з.кто)}
       <span class="hud-pcl-txt">
         <b>${имяКонтактаHTML(личность ? личность.сохранён : з.кто, личность)}${з.раз > 1 ? ` <em>(${з.раз})</em>` : ''}</b>${личность && личность.ложное ? ложноеИмяHTML(личность) : ''}
@@ -604,25 +608,103 @@ function снимок(p, класс) {
 // Снимок без названия и подписи держится за время.
 export const ключСнимка = (p) => hudHashSeed(String(текст(p && p.title) || текст(p && p.desc) || ('t:' + текст(p && p.time))).trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 120)).toString(36);
 
-export function buildGalleryApp(gallery, сцена = '') {
+const сколькоФото = (n) => (английский() ? `${n} ${n === 1 ? 'photo' : 'photos'}` : `${n} фото`);
+const ПУСТАЯ_ГАЛЕРЕЯ = () => пустойЭкран(G_ICONS.image, 'В галерее пока пусто');
+const оболочкаГалереи = (плитки, n, сцена) => `<div class="hud-pgl" data-pgl-scene="${escapeHtml(текст(сцена))}">
+    <div class="hud-pgl-top"><b>Недавние</b><span data-i18n-skip>${сколькоФото(n)}</span></div>
+    <div class="hud-pgl-grid">${плитки}</div>
+  </div>`;
+
+// Снимок из альбома (photo-album.js) — сгенерированная картинка, которую HUD
+// сохранил в этом телефоне: что на снимке и внизу — от кого. Подпись сообщения
+// не пишем (решение Саши): она видна в переписке и здесь нужна, только если описания нет.
+function плиткаАльбома(с) {
+  const путь = escapeHtml(путьСнимка(с.файл));
+  const текст = с.описание || с.подпись, имя = текст || т('Фото');
+  const есть = (v) => defeatWI(escapeHtml(v));
+  return `<details class="hud-pgl-item is-saved" data-edit-no="album" data-pgl-id="${escapeHtml(с.id)}" data-pgl-file="${escapeHtml(с.файл)}" data-pgl-time="${escapeHtml(с.время)}">
+      <summary title="${escapeHtml(имя)}" aria-label="${escapeHtml(имя)}" data-i18n-skip><span class="hud-pgl-ph hud-pgl-art has-img">${КАРТИНКА_СНИМКА}<img class="hud-pgl-img" src="${путь}" alt="" loading="lazy" decoding="async"></span></summary>
+      <div class="hud-pgl-info">
+        ${с.время ? `<time>${escapeHtml(с.время)}</time>` : ''}
+        ${текст ? `<p data-i18n-skip>${есть(текст)}</p>` : ''}
+        ${с.от ? `<div class="hud-pgl-from">${G_ICONS.person}<span>От</span><b data-i18n-skip>${есть(с.от)}</b></div>` : ''}
+        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn hud-msg-media" data-media="photo" data-media-src="${путь}" data-media-desc="${escapeHtml(текст)}" data-media-from="${escapeHtml(с.от)}" data-media-time="${escapeHtml(с.время)}">Открыть целиком</button><button type="button" class="hud-pgl-btn is-del" data-pgl-del>Убрать из галереи</button></div>
+      </div>
+    </details>`;
+}
+
+/** Альбом изменился: показать его в уже нарисованных телефонах, не перерисовывая карточку. */
+export function обновитьГалереи(корень = document) {
+  const телефоны = корень.matches?.('.hud-phone-emulator') ? [корень] : корень.querySelectorAll('.hud-phone-emulator[data-phone-owner]');
+  for (const телефон of телефоны) {
+    const экран = телефон.querySelector('[data-phone-view="gallery"]');
+    if (!экран) continue;
+    const модели = [...экран.querySelectorAll('.hud-pgl-item:not(.is-saved)')], прежние = [...экран.querySelectorAll('.hud-pgl-item.is-saved')];
+    const занятые = new Set(модели.map(п => 'g-' + п.dataset.pglK));
+    const снимки = снимкиАльбома(телефон.dataset.phoneOwner).filter(с => !занятые.has(с.id));
+    const след = (список) => список.map(x => JSON.stringify(x)).sort().join();
+    if (след(снимки.map(с => [с.id, с.файл])) === след(прежние.map(п => [п.dataset.pglId, п.dataset.pglFile]))) continue;
+    const открыты = new Set(прежние.filter(п => п.open).map(п => п.dataset.pglId));
+    const короб = document.createElement('template');
+    короб.innerHTML = снимки.map(плиткаАльбома).join('');
+    const плитки = [...короб.content.children, ...модели];
+    for (const п of плитки) if (открыты.has(п.dataset.pglId)) п.open = true;
+    const была = экран.querySelector('.hud-pgl, .hud-phone-empty-app');
+    const сцена = экран.querySelector('.hud-pgl')?.dataset.pglScene || '';
+    const новая = document.createElement('template');
+    новая.innerHTML = плитки.length ? оболочкаГалереи('', плитки.length, сцена) : ПУСТАЯ_ГАЛЕРЕЯ();
+    новая.content.querySelector('.hud-pgl-grid')?.append(...поВремениСверху(плитки, п => п.dataset.pglTime || '', сцена));
+    if (была) была.replaceWith(новая.content); else экран.append(новая.content);
+  }
+}
+
+// Раскрытый снимок встаёт под заголовок приложения: в своих пропорциях он высокий,
+// и без этого подпись и «От» остались бы за нижним краем экрана.
+// Только после нажатия: снимок, который снова открыла сама перерисовка, экран не двигает.
+let нажатыйСнимок = null;
+globalThis.document?.addEventListener?.('click', (e) => { нажатыйСнимок = e.target?.closest?.('.hud-pgl-item.is-saved > summary')?.parentElement || null; }, true);
+globalThis.document?.addEventListener?.('toggle', (e) => {
+  const пункт = e.target;
+  if (!пункт || пункт !== нажатыйСнимок || !пункт.matches('.hud-pgl-item.is-saved[open]')) return;
+  нажатыйСнимок = null;
+  const экран = пункт.closest('.hud-phone-app-view');
+  const верх = экран?.querySelector('.hud-phone-app-title')?.getBoundingClientRect().bottom;
+  if (верх === undefined) return;
+  const плавно = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  экран.scrollBy({ top: пункт.getBoundingClientRect().top - верх - 4, behavior: плавно ? 'smooth' : 'auto' });
+}, true);
+
+export function buildGalleryApp(gallery, сцена = '', владелец = null) {
   // Сначала свежие снимки, ниже — старые.
-  const снимки = поВремениСверху((Array.isArray(gallery) ? gallery : []).filter(p => p && typeof p === 'object'), p => текст(p.time), сцена);
-  if (!снимки.length) return пустойЭкран(G_ICONS.image, 'В галерее пока пусто');
-  const n = снимки.length;
-  const итог = английский() ? `${n} ${n === 1 ? 'photo' : 'photos'}` : `${n} фото`;
+  const все = (Array.isArray(gallery) ? gallery : []).filter(p => p && typeof p === 'object');
+  // Название поправили (photo-edits.js), а прошлый ход ещё приносит снимок под старым:
+  // это он же, вторая плитка не нужна. Другой снимок с таким названием узнаём по времени и описанию.
+  const первый = new Map(все.map(p => [p, перваяПлитка(ключСнимка(p))]));
+  const правлен = (p) => первый.get(p) !== ключСнимка(p);
+  const прежний = (p) => !правлен(p) && все.some(н => правлен(н) && первый.get(н) === первый.get(p)
+    && ((!!текст(н.time) && текст(н.time) === текст(p.time)) || (!!текст(н.desc) && текст(н.desc) === текст(p.desc))));
+  const снимки = поВремениСверху(все.filter(p => !прежний(p)), p => текст(p.time), сцена);
   // Два снимка с одним названием — разные ключи. Номер повтора считаем от
   // старых: новый снимок встаёт сверху, и своё фото не перепрыгивает на него.
   const занятые = new Map();
   const ключи = new Map();
-  for (let i = снимки.length - 1; i >= 0; i--) {
-    const основа = ключСнимка(снимки[i]), повтор = занятые.get(основа) || 0;
-    занятые.set(основа, повтор + 1);
-    ключи.set(снимки[i], повтор ? (основа + повтор).slice(0, 16) : основа);
+  // Поправленный снимок держит свой прежний ключ — раньше тёзки.
+  const отСтарых = снимки.slice().reverse();
+  for (const p of [...отСтарых.filter(правлен), ...отСтарых.filter(p => !правлен(p))]) {
+    const первая = первый.get(p), повтор = занятые.get(первая) || 0;
+    занятые.set(первая, повтор + 1);
+    ключи.set(p, повтор ? (первая + повтор).slice(0, 16) : первая);
   }
-  const плитки = снимки.map(p => {
+  // Снимок самой галереи, который модель ещё помнит, показывает её же плитка.
+  const свои = new Set([...ключи.values()].map(к => 'g-' + к));
+  const альбом = (владелец === null ? [] : снимкиАльбома(владелец)).filter(с => !свои.has(с.id));
+  const n = снимки.length + альбом.length;
+  if (!n) return ПУСТАЯ_ГАЛЕРЕЯ();
+  const плитки = поВремениСверху([...альбом.map(с => ({ с, time: с.время })), ...снимки], p => текст(p.time), сцена).map(p => {
+    if (p.с) return плиткаАльбома(p.с);
     const название = текст(p.title) || 'Без названия';
     const к = ключи.get(p);
-    return `<details class="hud-pgl-item" data-pgl-k="${к}">
+    return `<details class="hud-pgl-item" data-pgl-k="${к}" data-pgl-time="${escapeHtml(проставитьДень('|' + текст(p.time), сцена).slice(1))}">
       <summary title="${escapeHtml(название)}">${снимок(p, 'hud-pgl-ph')}</summary>
       <div class="hud-pgl-info">
         ${текст(p.time) ? `<time>${escapeHtml(текст(p.time))}</time>` : ''}
@@ -630,14 +712,11 @@ export function buildGalleryApp(gallery, сцена = '') {
         ${текст(p.desc) ? `<p>${defeatWI(escapeHtml(текст(p.desc)))}</p>` : ''}
         ${текст(p.meta) ? `<em>${И.info}<span>${defeatWI(escapeHtml(текст(p.meta)))}</span></em>` : ''}
         <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn" data-pgl-photo>${G_ICONS.image}<span>Своё фото</span></button><button type="button" class="hud-pgl-btn" data-phone-generate="${escapeHtml([текст(p.title), текст(p.desc)].filter(Boolean).join('. '))}">Сгенерировать</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-clear>Убрать фото</button></div>
-        <button type="button" data-uc="shot-options" aria-expanded="false">Детали кадра</button><small role="status" data-phone-gen-status></small>
+        <button type="button" data-uc="shot-options" aria-haspopup="dialog">Детали кадра</button><small role="status" data-phone-gen-status></small>
       </div>
     </details>`;
   }).join('');
-  return `<div class="hud-pgl">
-    <div class="hud-pgl-top"><b>Недавние</b><span data-i18n-skip>${итог}</span></div>
-    <div class="hud-pgl-grid">${плитки}</div>
-  </div>`;
+  return оболочкаГалереи(плитки, n, сцена);
 }
 
 // --- Заметки -----------------------------------------------------------------

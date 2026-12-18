@@ -16,12 +16,13 @@
 // Схема города выводится из названий мест: одно и то же место всегда на
 // одной и той же точке. Это набросок, а не навигатор.
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.100-species.1';
-import { английский } from '../i18n.js?v=23.90.100-species.1';
-import { namesLikelySame, настоящееИмяКонтакта } from '../names.js?v=23.90.100-species.1';
-import { G_ICONS } from './icons.js?v=23.90.100-species.1';
-import { контактСНастоящимИменем, ложноеИмяHTML, меткаЛожногоИмени, имяКонтактаHTML, имяСЯрлыкомHTML, имяДляФото } from './phone-common.js?v=23.90.100-species.1';
-import { лицо } from './phone-extra.js?v=23.90.100-species.1';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.0-species.1';
+import { английский } from '../i18n.js?v=23.91.0-species.1';
+import { namesLikelySame, настоящееИмяКонтакта } from '../names.js?v=23.91.0-species.1';
+import { G_ICONS } from './icons.js?v=23.91.0-species.1';
+import { контактСНастоящимИменем, ложноеИмяHTML, меткаЛожногоИмени, имяКонтактаHTML, имяСЯрлыкомHTML, имяДляФото } from './phone-common.js?v=23.91.0-species.1';
+import { лицо } from './phone-extra.js?v=23.91.0-species.1';
+import { гдеПункт } from '../edit-mark.js?v=23.91.0-species.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -102,7 +103,7 @@ export function buildContactsApp(contacts, { владелец = '', чаты = [
     const заметка = л.заметка ? `<span class="hud-pc-sub hud-pc-note">${escapeHtml(л.заметка)}</span>` : '';
     const чат = л.чат ? `<button type="button" class="hud-pc-go hud-pc-msg" data-chat-target="${escapeHtml(л.чат)}" title="Написать">${И.chat}</button>`
       : написать ? `<button type="button" class="hud-pc-go" data-uc="contact-new" data-name="${escapeHtml(л.имя)}" title="Написать" aria-label="Написать">${И.chat}</button>` : '';
-    return `<div class="hud-pc-row${б ? ' is-first' : ''}"><span class="hud-pc-l" data-i18n-skip>${escapeHtml(б)}</span>${лицо(имяДляФото(л.имя, л.личность), 'hud-pc-ava', л.имя)}<span class="hud-pc-txt"><b data-i18n-skip>${ложное ? меткаЛожногоИмени() : ''}${имяКонтактаHTML(л.имя, л.личность)}</b>${полное}${заметка}${ложное ? ложноеИмяHTML(л.личность) : ''}</span>${чат}</div>`;
+    return `<div class="hud-pc-row${б ? ' is-first' : ''}"${гдеПункт('phn/ct', л.имя)}><span class="hud-pc-l" data-i18n-skip>${escapeHtml(б)}</span>${лицо(имяДляФото(л.имя, л.личность), 'hud-pc-ava', л.имя)}<span class="hud-pc-txt"><b data-i18n-skip>${ложное ? меткаЛожногоИмени() : ''}${имяКонтактаHTML(л.имя, л.личность)}</b>${полное}${заметка}${ложное ? ложноеИмяHTML(л.личность) : ''}</span>${чат}</div>`;
   };
 
   // По алфавиту, как в любой адресной книге; «#» — в конце.

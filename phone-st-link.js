@@ -15,10 +15,10 @@
 // связи нет, HUD ведёт телефон и кошелёк сам, как без него.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.90.100-species.1';
-import { собратьСообщение } from './block-edit.js?v=23.90.100-species.1';
-import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.90.100-species.1';
-import { естьТелефоны } from './era.js?v=23.90.100-species.1';
+import { settings } from './settings.js?v=23.91.0-species.1';
+import { собратьСообщение } from './block-edit.js?v=23.91.0-species.1';
+import { чейТелефон, имяИгрока } from './phone-owner.js?v=23.91.0-species.1';
+import { естьТелефоны } from './era.js?v=23.91.0-species.1';
 
 let модуль = null;     // state.js Phone-ST
 let папкаPhoneST = '';
@@ -82,27 +82,16 @@ export async function генераторPhoneST() {
   } catch { return null; }
 }
 
-// Класс работает и для уже открытых карточек, и для новых. Никаких запросов к модели.
+// Кнопки «Сгенерировать» открывает обновитьКнопкиФото из photo-engine.js.
 // Без патча HUD (integrations/phone-st) форк рисует только по английскому
 // описанию: кнопки остаются, но «Детали кадра» и ошибка до запроса говорят,
 // что нужен патч (phone-image-gen.js).
-export const нуженПатчPhoneST = (api) => !!api && !api.supportsHudEnglishPrompt;
+export const нуженПатчPhoneST = (api) => !!api && !api.hudEngine && !api.supportsHudEnglishPrompt;
 // Первый патч (+hud.english.1) тоже говорит supportsHudEnglishPrompt, но
 // отклоняет фото, если стиль Phone-ST или библиотека SP Imagen по-русски.
 // Отличаем по версии из manifest.json: нужен .2 (integrations/phone-st/README.md).
 let версияPhoneST = '';
-export const патчPhoneSTУстарел = (api) => !!api && !!api.supportsHudEnglishPrompt && /\+hud\.english\.1(?!\d)/.test(версияPhoneST);
-let кнопкиСледят = false;
-export async function обновитьКнопкиФото() {
-  // Проверяем заново при каждой смене чата, а не один раз через 2 с после запуска.
-  if (!кнопкиСледят) {
-    const ctx = контекст(), тип = ctx?.eventTypes?.CHAT_CHANGED ?? ctx?.event_types?.CHAT_CHANGED;
-    if (тип && typeof ctx.eventSource?.on === 'function') { кнопкиСледят = true; ctx.eventSource.on(тип, () => void обновитьКнопкиФото()); }
-  }
-  const api = await генераторPhoneST();
-  document.documentElement.classList.toggle('hud-phone-image-gen', !!api);
-  return api;
-}
+export const патчPhoneSTУстарел = (api) => !!api && !api.hudEngine && !!api.supportsHudEnglishPrompt && /\+hud\.english\.1(?!\d)/.test(версияPhoneST);
 
 /**
  * Все переписки {{user}} в Phone-ST, как их видит он сам, — чтобы модель не
