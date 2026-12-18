@@ -21,12 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.95-omega.1';
-import { escapeHtml } from './utils.js?v=23.90.95-omega.1';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.95-omega.1';
-import { т } from './i18n.js?v=23.90.95-omega.1';
-import { выборСводки } from './summary-fields.js?v=23.90.95-omega.1';
-import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.95-omega.1';
+import { settings, defaultSettings } from './settings.js?v=23.90.96-omega.1';
+import { escapeHtml } from './utils.js?v=23.90.96-omega.1';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.96-omega.1';
+import { т } from './i18n.js?v=23.90.96-omega.1';
+import { выборСводки } from './summary-fields.js?v=23.90.96-omega.1';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.96-omega.1';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -221,9 +221,13 @@ export function обновитьМодель(корень = typeof document !== 
   if (кнопка) кнопка.hidden = !(естьПрофили && как === 'with');
 }
 
-/** Ряды быстрого старта (кроме мира: его поля — в settings-ui.js). */
+/** Четыре вопроса быстрого старта (мир — в settings-ui.js). */
 export function разметкаБыстрогоСтарта() {
-  return ряд('level') + ряд('adult') + ряд('model') + ряд('appear') + рядМодели()
+  return ряд('level') + ряд('adult') + ряд('model') + ряд('appear');
+}
+/** Раздел «Кто пишет HUD»: профиль и совет про KoboldCpp. */
+export function разметкаМодели() {
+  return рядМодели()
     + `<div class="hud-set-note">KoboldCpp или другой Text Completion с кэшем контекста: включите ещё «Быстрее на KoboldCpp». <button type="button" class="hud-qs-go" data-qs-go="hud-cache-stable" title="Показать эту настройку">Показать</button></div>`;
 }
 
@@ -551,7 +555,7 @@ const переходы = new WeakMap();
 async function ещёСовпадения(корень, слова, список, итог, найдено) {
   const связь = переходы.get(корень);
   if (!связь) return;
-  const [кат, деревья] = await Promise.all([import('./assistant-settings.js?v=23.90.95-omega.1'), import('./settings-deep.js?v=23.90.95-omega.1')]);
+  const [кат, деревья] = await Promise.all([import('./assistant-settings.js?v=23.90.96-omega.1'), import('./settings-deep.js?v=23.90.96-omega.1')]);
   if (!список.isConnected) return;
   деревья.собратьДеревья();
   const элементы = new Map();
@@ -587,26 +591,30 @@ function искать(корень, запрос) {
   корень.querySelector('[data-search-results]')?.remove();
   const слова = норм(запрос).trim().split(' ').filter(Boolean).map(безОкончания);
   const группы = [...корень.querySelectorAll('details.hud-set-group')];
+  // Мелкие складки внутри пунктов («Своя частота»): найденное в них тоже должно быть видно.
+  const складки = [...корень.querySelectorAll('details:not(.hud-set-group)')];
   const итог = корень.querySelector('.hud-set-found');
   if (!слова.length) {
     корень.classList.remove('hud-set-searching');
     корень.querySelectorAll('.hud-set-miss, .hud-set-hit').forEach(э => э.classList.remove('hud-set-miss', 'hud-set-hit'));
-    группы.forEach(д => { if (д.dataset.wasOpen !== undefined) { д.open = д.dataset.wasOpen === '1'; delete д.dataset.wasOpen; } });
+    [...группы, ...складки].forEach(д => { if (д.dataset.wasOpen !== undefined) { д.open = д.dataset.wasOpen === '1'; delete д.dataset.wasOpen; } });
     if (итог) итог.textContent = '';
     return;
   }
-  if (!корень.classList.contains('hud-set-searching')) группы.forEach(д => { д.dataset.wasOpen = д.open ? '1' : '0'; });
+  if (!корень.classList.contains('hud-set-searching')) [...группы, ...складки].forEach(д => { д.dataset.wasOpen = д.open ? '1' : '0'; });
   корень.classList.add('hud-set-searching');
   let найдено = 0;
   // Жалоба («дорого», «тормозит», «забывает») находит и настройки, которые её лечат.
   const жалоба = повод(запрос);
   const пунктПоля = (п) => п && (п.matches(ПУНКТЫ) ? п : п.closest(ПУНКТЫ));
   const лечат = new Set((жалоба?.ids || []).map(id => пунктПоля(корень.querySelector('#' + id))).filter(Boolean));
+  // Раздел нашёлся по названию («праздники») — внутри него видно всё, а не пустота.
+  const разделы = new Set([...корень.querySelectorAll('.hud-set-sec')].filter(р => { const имя = норм(р.querySelector(':scope > summary > .hud-set-sec-name')?.textContent); return слова.every(с => имя.includes(с)); }));
   for (const пункт of корень.querySelectorAll(ПУНКТЫ)) {
     // Скрытое (старые галки под списком, ряды чужого режима) не находится и не считается.
     if (пункт.closest('.hud-set-top') || пункт.closest('[hidden]')) { пункт.classList.remove('hud-set-hit'); пункт.classList.add('hud-set-miss'); continue; }
     const текст = норм(пункт.textContent + ' ' + (пункт.getAttribute('title') || '') + ' ' + [...пункт.querySelectorAll('option')].map(о => о.textContent).join(' '));
-    const есть = слова.every(с => текст.includes(с)) || лечат.has(пункт);
+    const есть = слова.every(с => текст.includes(с)) || лечат.has(пункт) || (разделы.size > 0 && разделы.has(пункт.closest('.hud-set-sec')));
     пункт.classList.toggle('hud-set-hit', есть);
     пункт.classList.toggle('hud-set-miss', !есть);
     if (есть) найдено++;
@@ -617,6 +625,7 @@ function искать(корень, запрос) {
     д.classList.toggle('hud-set-miss', !есть);
     if (есть) д.open = true;
   }
+  for (const д of складки) if (д.querySelector('.hud-set-hit')) д.open = true;
   if (итог) итог.textContent = жалоба && лечат.size
     ? `«${запрос.trim()}» — ${т('это ' + жалоба.про)}. ${т('Вот что поможет')}: ${найдено}`
     : найдено ? т('Найдено') + ': ' + найдено : т('Ничего не нашлось');
@@ -731,6 +740,8 @@ export function показатьНастройку(корень, id) {
     while (место.closest('[hidden]')) место = место.closest('[hidden]').parentElement;
     место = место.closest('details')?.querySelector('summary') || место;
   }
+  // Тонким может быть не сам пункт, а его строка: в «Основных» показать и её.
+  for (let т = место.closest('.hud-set-adv'); т; т = т.parentElement?.closest('.hud-set-adv')) т.classList.add('hud-set-reveal');
   место.classList.add('hud-set-reveal', 'hud-set-flash');
   setTimeout(() => место.classList.remove('hud-set-flash'), 1600);
   место.scrollIntoView({ block: 'center', behavior: 'smooth' });

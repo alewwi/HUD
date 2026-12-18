@@ -11,12 +11,12 @@
 // разгрузка чата, тексты инструкций, файлы и сам ассистент — даже если модель
 // попросит.
 
-import { settings } from './settings.js?v=23.90.95-omega.1';
-import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.90.95-omega.1';
-import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.90.95-omega.1';
-import { повод } from './settings-friendly.js?v=23.90.95-omega.1';
-import { собратьДеревья } from './settings-deep.js?v=23.90.95-omega.1';
-import { т } from './i18n.js?v=23.90.95-omega.1';
+import { settings } from './settings.js?v=23.90.96-omega.1';
+import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.90.96-omega.1';
+import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.90.96-omega.1';
+import { повод } from './settings-friendly.js?v=23.90.96-omega.1';
+import { собратьДеревья } from './settings-deep.js?v=23.90.96-omega.1';
+import { т } from './i18n.js?v=23.90.96-omega.1';
 
 let с = null;
 /** связь: видЧата(ключи), применитьВид(), обновитьПанель(), сохранить(), разметкаВида() → Promise<html>, мета(), сохранитьПамять(). */
@@ -30,6 +30,8 @@ const ЛИШНЕЕ = 'select, input, textarea, button, small, .hud-set-hint, .hu
 function подпись(узел) {
   if (!узел) return '';
   const к = узел.cloneNode(true);
+  // Слово из словарика — кнопка, но часть названия: «🔗 Подключение», а не «🔗».
+  к.querySelectorAll('.hud-term').forEach(у => у.replaceWith(у.textContent));
   к.querySelectorAll(ЛИШНЕЕ).forEach(у => у.remove());
   return чисто(к.textContent).replace(/\s*\([^()]*\s\)/g, '').replace(/\s*[:：]\s*(?:шт|с|сек)?[^\p{L}\p{N}]*$/u, '');
 }
@@ -74,7 +76,8 @@ export function изПанели(корень, элементы) {
   const out = [];
   for (const поле of корень.querySelectorAll('input, select, textarea, button')) {
     const [метка, приставка] = ПО_МЕТКЕ.find(([м]) => поле.hasAttribute(м)) || ['', ''];
-    if (поле.matches('#hud-set-search, .hud-set-q, [type=hidden], [type=file]') || поле.closest('[data-search-results],.hud-set-explanation')) continue;
+    // «?», слова словарика и лупа у картинки — не настройки.
+    if (поле.matches('#hud-set-search, .hud-set-q, .hud-term, .hud-shot, [type=hidden], [type=file]') || поле.closest('[data-search-results],.hud-set-explanation')) continue;
     const адрес = поле.id || (метка ? приставка + ':' + поле.getAttribute(метка) : '');
     if (!адрес) поле.dataset.settingAddress ||= String(++следующийАдрес);
     const id = адрес || 'control:' + поле.dataset.settingAddress;
@@ -85,7 +88,7 @@ export function изПанели(корень, элементы) {
     const путь = раздел(поле, корень);
     const ключ = [поле.id, ...поле.classList].find(k => Object.hasOwn(названияПолей, k));
     const описание = чисто(поле.getAttribute('aria-label') || поле.getAttribute('title'));
-    const базовое = поле.tagName === 'BUTTON' ? чисто(поле.textContent) : дом === поле ? описание.slice(0, 80) : подпись(дом);
+    const базовое = поле.tagName === 'BUTTON' ? (/[0-9a-zа-яё]/i.test(поле.textContent) ? чисто(поле.textContent) : описание.slice(0, 80) || чисто(поле.textContent)) : дом === поле ? описание.slice(0, 80) : подпись(дом);
     const ряд = поле.closest('.hud-tst-set-row, .hud-ava-row');
     const номер = ряд?.dataset.avaRole === 'char' ? ' · {{char}}' : ряд?.dataset.avaRole === 'user' ? ' · {{user}}' : ряд ? ' №' + (1 + Array.prototype.indexOf.call(ряд.parentElement.children, ряд)) : '';
     const имя = (т(названияПолей[ключ] || '') || базовое || описание || поле.placeholder || путь.at(-1) || id) + номер;

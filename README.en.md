@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.95-omega.1**
+Test branch `omegaverse` — **23.90.96-omega.1**
+
+- Settings in sections: a group shows the main things, the rest is folded, with the current state on the right.
 
 - Cut-offs for debts in Home: unpaid internet, power, gas or hot water gets a warning, is cut off and comes back once paid.
 
