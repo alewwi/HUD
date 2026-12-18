@@ -43,7 +43,7 @@ export const ПОРЯДОК_ОТВЕТА = ' Write the reply first, as if the HU
 
 /** К снимку прошлого HUD: для прозы это закулисье. */
 export function закулисьеСнимка() {
-  return '\nFor the prose this copy is backstage: all of it keeps the story consistent, while each character acts on what they could know.';
+  return '\nFor the prose this copy is backstage: all of it keeps the story consistent.';
 }
 
 // Пометки у личных пунктов сводки. Метки русские — переводит т() сводки.

@@ -566,7 +566,7 @@ All settings are in the **📊 TavernOS** block in "Extensions" and in the "Cust
 | 🧩 What the HUD will show | Switch tiles for the main blocks, and below them every block by topic: magic, phone or casket, memory and plot, characters, body and health, daily life, intimacy, combat, diary, dreams and world. Each block shows dots ●●○ for what it costs in the request. "🔬 Fine tuning" turns off single fields. |
 | 📊 Your own stats | Master switch; the list of stats: name, meaning, view, icon, colour, whose, tab and place; the shared prompt with a "Restore the default text" button. |
 | 🎨 Look and language | Language; where the HUD is (in messages, on the side and in messages, only on the side); icon set; question-mark hints; HUD summaries as a card; 🖌 look per chat; lists from past turns; 🖼️ character avatars. |
-| 💰 Cheaper and faster | Short instruction, HUD on one line, "don't rewrite what hasn't changed", world once per story day, memory: only new, remind the model of the last HUD, how many past HUDs the AI sees in full, who's off-scene — briefly. |
+| 💰 Cheaper and faster | Short instruction, sections when needed, HUD on one line, "don't rewrite what hasn't changed", world once per story day, memory: only new, remind the model of the last HUD, how many past HUDs the AI sees in full, who's off-scene — briefly. |
 | 🔧 If the HUD doesn’t appear | How the HUD appears (with the reply or as a separate request); 🩺 reply check: incomplete HUD, "Recover the HUD from the stream", contradictions with daily life, "Fill in what was skipped"; 🔄 re-creating the HUD: connection, how many messages to send, HUD and phone reply length, how long to wait. |
 | 🤝 Helpers | ❓ the assistant and 🎵 scene music: connection, reply length, what they see, your own prompt; music also has the player, sources and scene background. |
 | 🐢 If the Tavern lags | Lighter old cards, lazy tabs, faster SillyTavern styles; for long chats — long-chat mode and virtualization; 🗜 unload the chat and bring it all back; card limit. |
@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.96-omega.1**
+Test branch `omegaverse` — **23.90.97-omega.1**
+
+- Shorter requests: detailed rules go to the model only when needed, and it does not rewrite what has not changed. All memories on the card can be edited in one window.
 
 - Settings in sections: a group shows the main things, the rest is folded, with the current state on the right.
 

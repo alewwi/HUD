@@ -184,7 +184,7 @@ const хвост = без.slice(без.lastIndexOf('[/HUD]'));
 const слова2 = [...new Set((хвост.match(слова) || []).map(x => x.toLowerCase()))];
 проверить('хвост инструкции вне сцены (факты зачатия) без интимных слов', !слова2.length, слова2.join(' ') + ' :: ' + хвост.slice(0, 300));
 // Новые блоки: состояние тела, поворот сюжета, потребности спутника.
-Object.assign(S.settings, { enableBodyState: true, enableTwists: true, enableCompanions: true });
+Object.assign(S.settings, { enableBodyState: true, enableTwists: true, enableCompanions: true, hudAutoSections: false });
 const новое = await globalThis.__prompt({ nsfw: false });
 проверить('состояние тела (Bs) и поворот (Tw) в схеме', /"Bs": "\[body state/.test(новое) && /"Tw": "\[plot twist, ONLY/.test(новое) && /"lv": "\[OPTIONAL needs/.test(новое));
 Object.assign(S.settings, { enableBodyState: false, enableTwists: false });

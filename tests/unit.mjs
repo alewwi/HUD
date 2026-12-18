@@ -796,10 +796,10 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     проверить('nc у вернувшегося: в ближних ходах только короткие — ищем глубже; нет нигде — пусто, не nc', б.cs[0].I === 'ключ: в кармане' && глубоко === 1 && (() => { const в = пришёл(); Р.развернутьКраткое(в, [коротко], { глубже: () => [коротко] }); return !JSON.stringify(в).includes('"nc"'); })(), JSON.stringify(б.cs[0]));
     const код = fs.readFileSync(path.join(КОРЕНЬ, 'index.js'), 'utf8'), реген = fs.readFileSync(path.join(КОРЕНЬ, 'regen.js'), 'utf8');
     проверить('развёрнутое сообщение второй раз память не склеивает: убранное не возвращается', код.includes('толькоNC: !!(message.extra && message.extra.hud_raw)') && код.includes('...(толькоNC ? {} : опцииРазворота(Number(id)))'));
-    проверить('реген: у записей памяти в снимке те же номера, что в обычном ответе', реген.includes('толькоПометки: true, пометить: (к) => пометитьПамятьСнимка(к, chatData.slice(0, mesIdNum))'));
+    проверить('реген: у записей памяти в снимке те же номера, что в обычном ответе', реген.includes('короткие, пометить: (к) => пометитьПамятьСнимка(к, chatData.slice(0, mesIdNum))'));
     const СнП = await модуль('hud-snapshot.js'), МАП = await модуль('memory-age.js');
     const строкаР = СнП.строкаСнимка({ sc: сц, cs: [{ N: 'А', L: 'дом' }, { N: 'Б', L: 'порт, склад, угол', Ap: 'Ж' }, { N: 'В', L: 'лес, поляна, пень', Ap: 'М' }, { N: 'Г', L: 'мост, опора, низ', Ap: 'М' }], me: { fct: ['Ключ у Анны'] } }, false, { толькоПометки: true, пометить: (к) => МАП.пометитьПамятьСнимка(к, null) });
-    проверить('реген: номера стоят, персонажи вне сцены не сокращаются', строкаР.includes('[f1] Ключ у Анны') && (строкаР.match(/"Ap"/g) || []).length === 3, строкаР);
+    проверить('«только телефон»: номера стоят, персонажи вне сцены не сокращаются', строкаР.includes('[f1] Ключ у Анны') && (строкаР.match(/"Ap"/g) || []).length === 3, строкаР);
   }
   const полный = { me: { fct: ['Леонард мёртв', 'Кольцо у Мари'] } };
   проверить('модель переписала всё целиком — ничего не задвоилось', !Р.развернутьКраткое(полный, [прошлый], { мир: [], память: ['fct'] }) && полный.me.fct.length === 2);
@@ -889,7 +889,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     проверить('отмена: любой из двух сигналов обрывает запрос', вместе.aborted);
     проверить('отмена: без второго сигнала — первый', Ут.соединитьСигналы(null, а.signal) === а.signal);
   }
-  проверить('промт: nc разрешён и в здоровье, статусе, инвентаре, следах, болезнях и медленных полях — только без изменений', /Ap, C, Kn, Ft, NG, SxL, H, St, I, Mrk, Ill, R, G, Rl, Mm, Tr, Fr, X, Ln and Fl write just "nc"/.test(с) && /Any real change/.test(с) && /Copying an unchanged field out in full is a mistake/.test(с));
+  проверить('промт: nc разрешён и в здоровье, статусе, инвентаре, следах, болезнях и медленных полях — только без изменений', /Ap, C, Kn, Ft, NG, SxL, H, St, I, Mrk, Ill, R, G, Rl, Mm, Tr, Fr, X, Ln, Fl, S and Mns write just "nc"/.test(с) && /Any real change/.test(с) && /Copying an unchanged field out in full is a mistake/.test(с));
   // Ничто не должно перевешивать краткость: с «пиши всё целиком каждый ход» модель не писала «nc» вовсе.
   проверить('промт: нет требований писать HUD целиком при краткости', !с.includes('If unsure, write it in full') && с.includes('When repeating an unchanged field in full, copy its previous wording.') && с.includes('is not a dropped field') && с.includes('never list again an item from the last HUD'));
   {
@@ -3962,7 +3962,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
       }
     } finally { вернуть(); }
   }
-  проверить('просьба про вес уходит', /"wg"/.test(заметка) && /ONLY THIS TURN/.test(заметка));
+  проверить('просьба про вес уходит', /"wg"/.test(заметка) && !/ONLY THIS TURN|on other turns/.test(заметка));
   проверить('просроченная нить просит развязки', /deadline of this thread passed \(20\.02\)/.test(заметка), заметка);
   проверить('нить разбирается', N.разобратьНить('Долг | Нолан | open | 20.02.2027 | main').вид === 'main' && N.срокиНитей().length === 1);
   проверить('свайп повторяет те же заметки', N.заметкиХода({ чат: чат, снимок, тип: 'normal' }) === заметка);
@@ -5565,7 +5565,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
   проверить('гайд: служебные кнопки панели («?», «Подробнее», картинка, переключатель) — не пункты', /\[data-guide-skip\], \.hud-set-q, \.hud-set-more, \.hud-shot, \.hud-sw'\)\) continue;/.test(fs.readFileSync(path.join(КОРЕНЬ, 'guide.js'), 'utf8')));
   {
     // Гайд берёт пояснение из title: пункт без него в гайде — голое название.
-    const панель = fs.readFileSync(path.join(КОРЕНЬ, 'settings-ui.js'), 'utf8').split('\n').slice(55, 535);
+    const панель = fs.readFileSync(path.join(КОРЕНЬ, 'settings-ui.js'), 'utf8').split('\n').slice(55, 620);
     const голые = панель.filter(l => /галка\('[^']+',[^']*?'(?:[^'\\]|\\.)*'\s*\)/.test(l)
       || /<label(?![^>]*title=)[^>]*>/.test(l) || /<button(?![^>]*title=)[^>]*>/.test(l));
     проверить('гайд: у каждого пункта настроек есть пояснение', голые.length === 0, голые.map(l => l.trim().slice(0, 80)).join(' | '));
