@@ -4,9 +4,14 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.98 — 2026-12-18
+
+- Fixed: HUD cards got squeezed across the whole chat — no paddings, tabs stuck together — when the model put an HTML panel into a reply and the panel's styles zeroed every padding. Such styles now affect only the message text and the panel itself. This works together with the “🛡️ The Tavern theme doesn't repaint the HUD” setting, which is on by default.
+- Fixed: the icon of the “Sections when needed” setting showed as an empty square on Windows 10.
+
 ## 23.90.97 — 2026-12-18
 
-- New: “🪄 Sections when needed”. The detailed rules for pregnancy, pets, arguments, the horoscope, the home, income and the cycle go to the model in full only when they are needed: when they are in the last HUD, on the card or in the latest messages. In other turns a short line or nothing replaces them, so the request gets shorter. The blocks on the card stay. It is on from the start and can be turned off in “Cheaper and faster”.
+- New: “🎛 Sections when needed”. The detailed rules for pregnancy, pets, arguments, the horoscope, the home, income and the cycle go to the model in full only when they are needed: when they are in the last HUD, on the card or in the latest messages. In other turns a short line or nothing replaces them, so the request gets shorter. The blocks on the card stay. It is on from the start and can be turned off in “Cheaper and faster”.
 - The model rewrites less: if only one part of a field has changed, it marks the rest briefly and HUD puts the earlier text back by itself. Promises and guns are closed with a short mark, and wallet income and bills are written once.
 - The short instruction is now even shorter.
 - “Who's off-scene — briefly” now also works with only two or three characters and in a separate HUD build. If a person is called by a pet name (“Катя” for “Екатерина”), HUD understands it and counts them as in the scene.

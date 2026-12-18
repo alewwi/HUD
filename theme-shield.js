@@ -15,18 +15,25 @@
 // пусть выглядят по теме. Не трогаются и правила, где назван HUD, — их игрок
 // писал для HUD нарочно.
 //
+// То же — со стилями внутри самих сообщений. Модель или регулярка пишет в ответ
+// свою HTML-плашку, а в ней `* { margin: 0; padding: 0 }`. Таверна превращает это
+// в `.mes_text * { … }`, и отступы пропадали у карточек HUD во ВСЁМ чате: шапка
+// вплотную к краю, вкладки слиплись. Такие <style> в #chat проходим так же.
+//
 // Меняется только CSSOM листа (selectorText), текст <style> остаётся прежним;
 // когда Таверна ставит другую тему, лист пересоздаётся, и мы проходим его снова.
 // Настройка shieldThemeCss (по умолчанию включена); выключение возвращает всё.
 
-import { settings } from './settings.js?v=23.90.97';
+import { settings } from './settings.js?v=23.90.98';
 
 /** Где живёт HUD: карточка в чате, плавающий телефон, боковая панель. */
 export const ОБЛАСТЬ_HUD = '.hud-os-card, .hud-pf, #hud-side';
 // Мимо и самих корней HUD: `.mes_text div` попадал в карточку (она тоже div),
 // и с весом id из :not() его !important было уже не перебить — так тема
 // растягивала текст HUD по ширине.
-const ИСКЛЮЧЕНИЕ = `:not(:is(${ОБЛАСТЬ_HUD}), :is(${ОБЛАСТЬ_HUD}) *)`;
+// :where — чтобы вес правила остался прежним: с весом id из списка `* { padding: 0 }`
+// перебил бы собственные отступы той же плашки.
+const ИСКЛЮЧЕНИЕ = `:not(:where(${ОБЛАСТЬ_HUD}, :is(${ОБЛАСТЬ_HUD}) *))`;
 const СТАРЫЕ_ПСЕВДОЭЛЕМЕНТЫ = [':before', ':after', ':first-line', ':first-letter'];
 const НЕ_ТРОГАТЬ_ТЕГИ = new Set(['html', 'body', 'head']);
 
@@ -91,7 +98,8 @@ export function заслонитьСелектор(селектор) {
   const звено = s.slice(н);
   const п = началоПсевдоэлемента(звено);
   const основа = звено.slice(0, п);
-  if (!основа || естьКлассИлиId(основа)) return null;
+  // Голый ::before после пробела — это *::before, он достаёт и HUD; одиночный ::selection не трогаем.
+  if ((!основа && !н) || естьКлассИлиId(основа)) return null;
   if (основа.toLowerCase().startsWith(':root')) return null;
   const тег = (основа.match(/^[a-z][a-z0-9-]*/i) || [''])[0].toLowerCase();
   if (НЕ_ТРОГАТЬ_ТЕГИ.has(тег)) return null;
@@ -123,23 +131,66 @@ function вернутьВсё() {
   лист = null;
 }
 
-function пройтиЛист() {
-  const эл = document.getElementById('custom-style');
-  const sheet = эл && эл.sheet;
-  if (!sheet) { лист = null; заслонено = []; return; }
-  if (sheet === лист) return;
-  лист = sheet;
-  заслонено = [];
+// Правила одного листа → [правило, прежний selectorText] для тех, что теперь обходят HUD.
+function заслонитьЛист(sheet) {
+  const итог = [];
   let правила;
-  try { правила = sheet.cssRules; } catch (_) { return; }
+  try { правила = sheet.cssRules; } catch (_) { return итог; }
   обойти(правила, (п) => {
     const н = заслонитьПравило(п.selectorText);
     if (!н) return;
     const было = п.selectorText;
     try { п.selectorText = н; } catch (_) { return; }
     // Браузер молча не принимает селектор, которого не понимает, — тогда правило как было.
-    if (п.selectorText !== было) заслонено.push([п, было]);
+    if (п.selectorText !== было) итог.push([п, было]);
   });
+  return итог;
+}
+
+function пройтиЛист() {
+  const эл = document.getElementById('custom-style');
+  const sheet = эл && эл.sheet;
+  if (!sheet) { лист = null; заслонено = []; return; }
+  if (sheet === лист) return;
+  лист = sheet;
+  заслонено = заслонитьЛист(sheet);
+}
+
+// --- <style> внутри сообщений ---
+let чатНаблюдаем = null, наблюдательЧата = null, стилиЧата = null;
+let листыЧата = new WeakMap();   // пройденный лист → что в нём заменено
+
+// Перерисовка сообщения создаёт новый <style> с новым листом; пройденные пропускаем.
+function пройтиСообщения() {
+  for (const эл of стилиЧата || []) {
+    const sheet = эл.sheet;
+    if (sheet && !листыЧата.has(sheet)) листыЧата.set(sheet, заслонитьЛист(sheet));
+  }
+}
+
+function снятьССообщений() {
+  наблюдательЧата?.disconnect(); наблюдательЧата = null;
+  for (const эл of стилиЧата || []) {
+    for (const [п, было] of листыЧата.get(эл.sheet) || []) { try { п.selectorText = было; } catch (_) { /* лист уже заменён */ } }
+  }
+  листыЧата = new WeakMap();
+  чатНаблюдаем = null; стилиЧата = null;
+}
+
+function следитьЗаСообщениями() {
+  const чат = document.getElementById('chat');
+  if (чат !== чатНаблюдаем) {
+    наблюдательЧата?.disconnect(); наблюдательЧата = null;
+    чатНаблюдаем = чат;
+    // Живая коллекция: сама пополняется, проверка на каждую правку чата почти бесплатна.
+    стилиЧата = чат ? чат.getElementsByTagName('style') : null;
+    if (чат) {
+      // Срабатывает до отрисовки кадра, сжатая карточка не мелькает.
+      наблюдательЧата = new MutationObserver(() => { if (стилиЧата && стилиЧата.length) { try { пройтиСообщения(); } catch (e) { console.warn('[TavernOS HUD] стили в сообщении', e); } } });
+      наблюдательЧата.observe(чат, { childList: true, subtree: true });
+    }
+  }
+  пройтиСообщения();
 }
 
 function следитьЗаСтилем() {
@@ -160,8 +211,10 @@ export function применитьЗаслонкуТемы() {
       наблюдательСтиля?.disconnect(); наблюдательСтиля = null; стильНаблюдаем = null;
       наблюдательГоловы?.disconnect(); наблюдательГоловы = null;
       вернутьВсё();
+      снятьССообщений();
       return;
     }
+    следитьЗаСообщениями();
     следитьЗаСтилем();
     пройтиЛист();
     // Таверна создаёт <style id="custom-style"> при первой теме — может и после HUD.
