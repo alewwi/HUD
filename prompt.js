@@ -10,37 +10,37 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.94-omega.1';
-import { омегаверсВкл, мужчиныНосят } from './omega-chat.js?v=23.90.94-omega.1';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.94-omega.1';
-import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.94-omega.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.94-omega.1';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.94-omega.1';
+import { settings } from './settings.js?v=23.90.95-omega.1';
+import { омегаверсВкл, мужчиныНосят } from './omega-chat.js?v=23.90.95-omega.1';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.95-omega.1';
+import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.95-omega.1';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.95-omega.1';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.95-omega.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.94-omega.1';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.94-omega.1';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.94-omega.1';
-import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.94-omega.1';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.94-omega.1';
-import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.90.94-omega.1';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.90.94-omega.1';
-import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.90.94-omega.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.94-omega.1';
-import { возрастТочно } from './render/babies.js?v=23.90.94-omega.1';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.94-omega.1';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.94-omega.1';
-import { сжатьСхему } from './compact-fields.js?v=23.90.94-omega.1';
-import { короткийПромпт } from './prompt-short.js?v=23.90.94-omega.1';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.94-omega.1';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.94-omega.1';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.94-omega.1';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.94-omega.1';
-import { полДляМодели } from './manual-gender.js?v=23.90.94-omega.1';
-import { правилоСостава } from './cast.js?v=23.90.94-omega.1';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.94-omega.1';
-import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.94-omega.1';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.94-omega.1';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.94-omega.1';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.95-omega.1';
+import { промптНаАнглийском } from './prompt-en.js?v=23.90.95-omega.1';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.95-omega.1';
+import { роды, естьЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.95-omega.1';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.95-omega.1';
+import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.90.95-omega.1';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.90.95-omega.1';
+import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.90.95-omega.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.90.95-omega.1';
+import { возрастТочно } from './render/babies.js?v=23.90.95-omega.1';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.95-omega.1';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.95-omega.1';
+import { сжатьСхему } from './compact-fields.js?v=23.90.95-omega.1';
+import { короткийПромпт } from './prompt-short.js?v=23.90.95-omega.1';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.95-omega.1';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.95-omega.1';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.95-omega.1';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.95-omega.1';
+import { полДляМодели } from './manual-gender.js?v=23.90.95-omega.1';
+import { правилоСостава } from './cast.js?v=23.90.95-omega.1';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.95-omega.1';
+import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.95-omega.1';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.95-omega.1';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.95-omega.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // последнийСнимокОбъект, сверитьРоды.
@@ -556,8 +556,15 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
     if (settings.phoneAppHome !== false) ph.push(`
    "hm": {"tp": "[the owner's home and its utilities, written ONCE when the home first matters, then again only when something changes (a move, a new flatmate, a new provider or tariff) — HUD keeps the last one; the HOME note says when one is on file. Omit hm where homes get no utility bills (a world without them, a ship's cabin, a dorm with everything included). apt | house]", "pp": "[how many people live there: '2']", "ar": "[floor area as the country measures it: '54 m²', '720 sq ft']", "ad": "[what counts as home, in the story's language: 'Apartment on Beacon Street' — HUD compares it with the owner's place to know nights spent away]",
     "sv": [
-     {"kd": "[one service, one object each, as it really works IN THIS COUNTRY, CITY AND TIME: power | gas | heat | water | hw (hot water) | sewer | trash | net | tv (licence fee) | tax (property tax) | fee (building upkeep)]", "ti": "[provider or bill name, in the story's language: 'Bay State Power', 'Utilities'; services with the same ti arrive on one bill]", "py": "[who pays: self | rent (included in the rent) | split:2 (shared by 2) | the name of whoever pays instead]", "bm": "[meter | flat | adv (monthly advance + yearly settlement) | area (by floor area)]", "tr": "[meter or area tariff in local units: '0.31/kWh', '2.10/therm', '38.5/m³', '33.6/m²']", "am": "[flat fee or advance per month: '-65']", "fx": "[OPTIONAL fixed monthly charge on top of the tariff: '10']", "dd": "[due day of the month: '22']", "st": "[adv only: month number of the yearly settlement: '3']"},
-     "HUD works out usage from showers, cooking, laundry, nights away and the weather, then the bills, due dates and the yearly settlement — never write amounts owed or usage. Utilities live here, not in wl bil. Paying one is an ordinary wl trx line with the provider's name ('Bay State Power', '-74.20'); overdue bills and settlements come in the HOME note, and how the provider reacts (a reminder, a late fee, a cut-off) is yours to decide"
+     {"kd": "[one service, one object each, as it really works IN THIS COUNTRY, CITY AND TIME: power | gas | heat | water | hw (hot water) | sewer | trash | net | tv (licence fee) | tax (property tax) | fee (building upkeep)]", "ti": "[provider or bill name, in the story's language: 'Bay State Power', 'Utilities'; services with the same ti arrive on one bill]", "py": "[who pays: self | rent (included in the rent) | split:2 (shared by 2) | the name of whoever pays instead]", "bm": "[meter | flat | adv (monthly advance + yearly settlement) | area (by floor area)]", "tr": "[meter or area tariff in local units: '0.31/kWh', '2.10/therm', '38.5/m³', '33.6/m²']", "am": "[flat fee or advance per month: '-65']", "fx": "[OPTIONAL fixed monthly charge on top of the tariff: '10']", "dd": "[due day of the month: '22']", "st": "[adv only: month number of the yearly settlement: '3']"${settings.homeCutoffs !== false ? `, "co": "[only for power, gas, hw, water and net the owner pays: how many days after the due date an unpaid service is really cut off in this country: '45'; never — where the law forbids it]"` : ''}},
+     "HUD works out usage from showers, cooking, laundry, nights away and the weather, then the bills, due dates and the yearly settlement — never write amounts owed or usage. Utilities live here, not in wl bil. Paying one is an ordinary wl trx line with the provider's name ('Bay State Power', '-74.20'); overdue bills and settlements come in the HOME note, ${settings.homeCutoffs !== false ? 'HUD also decides when an unpaid service is cut off and when it comes back, and says so there — never cut or restore one yourself; reminders, calls and late fees from the provider are yours' : 'and how the provider reacts (a reminder, a late fee, a cut-off) is yours to decide'}"
+    ]}`);
+    // Уже записан — коротко: формат на случай переезда посреди ответа, без пояснений.
+    else if (settings.phoneAppHome !== false) ph.push(`
+   "hm": {"tp": "[leave the whole hm key out while the HOME note says the home is on file; ONLY when something in it changes (a move, a flatmate, a new provider or tariff) write it whole again. apt | house]", "pp": "[how many people live there]", "ar": "[floor area: '54 m²', '720 sq ft']", "ad": "[what counts as home: 'Apartment on Beacon Street']",
+    "sv": [
+     {"kd": "[power | gas | heat | water | hw | sewer | trash | net | tv | tax | fee]", "ti": "[provider or bill name]", "py": "[self | rent | split:2 | a name]", "bm": "[meter | flat | adv | area]", "tr": "[tariff: '0.31/kWh']", "am": "[flat fee or advance per month: '-65']", "fx": "[OPTIONAL fixed monthly charge]", "dd": "[due day of the month]", "st": "[adv only: settlement month]"${settings.homeCutoffs !== false ? `, "co": "[only for power, gas, hw, water and net the owner pays: how many days after the due date an unpaid service is really cut off in this country: '45'; never — where the law forbids it]"` : ''}},
+     "Never write amounts owed or usage: HUD works them out. Paying a utility bill is an ordinary wl trx line with the provider's name; overdue bills come in the HOME note, ${settings.homeCutoffs !== false ? 'HUD also decides when an unpaid service is cut off and when it comes back, and says so there — never cut or restore one yourself; reminders, calls and late fees from the provider are yours' : 'and how the provider reacts (a reminder, a late fee, a cut-off) is yours to decide'}"
     ]}`);
     // Сообщения — такой же модуль, как остальные: выключены, значит и
     // переписок у модели не просим.

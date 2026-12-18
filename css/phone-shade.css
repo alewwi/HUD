@@ -261,6 +261,8 @@
   background: color-mix(in srgb, var(--kc, var(--hud-phone-accent, #e58a98)) 20%, var(--sh-base));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc, var(--hud-phone-accent, #e58a98)) 35%, transparent);
 }
+/* «Дом»: отключили — красный, отключат — жёлтый, включили — зелёный. */
+.hud-shade-home.is-cut { --kc: #e2586e; } .hud-shade-home.is-warn { --kc: #d99a2b; } .hud-shade-home.is-back { --kc: #3fae74; }
 .hud-shade-kind svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .hud-shade-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }

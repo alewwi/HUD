@@ -8,13 +8,13 @@
 // Строку, на которую сослалась модель, HUD сверяет с настоящим запросом: нет её
 // там — игрок её не увидит.
 
-import { строкиHUD, поЧеловечески } from './assistant-actions.js?v=23.90.94-omega.1';
-import { найтиЦитату, найтиВЗапросе, источник, наборы, вырезка } from './request-memory.js?v=23.90.94-omega.1';
-import { оценкаТокенов } from './token-budget.js?v=23.90.94-omega.1';
-import { подписьКлюча } from './block-edit.js?v=23.90.94-omega.1';
-import { МЕТКИ } from './codes.js?v=23.90.94-omega.1';
-import { КАТАЛОГ } from './deep-fields.js?v=23.90.94-omega.1';
-import { т } from './i18n.js?v=23.90.94-omega.1';
+import { строкиHUD, поЧеловечески } from './assistant-actions.js?v=23.90.95-omega.1';
+import { найтиЦитату, найтиВЗапросе, источник, наборы, вырезка } from './request-memory.js?v=23.90.95-omega.1';
+import { оценкаТокенов } from './token-budget.js?v=23.90.95-omega.1';
+import { подписьКлюча } from './block-edit.js?v=23.90.95-omega.1';
+import { МЕТКИ } from './codes.js?v=23.90.95-omega.1';
+import { КАТАЛОГ } from './deep-fields.js?v=23.90.95-omega.1';
+import { т } from './i18n.js?v=23.90.95-omega.1';
 
 // Что добавил HUD: как это назвать модели и игроку.
 const ЧАСТИ = {
@@ -44,6 +44,7 @@ function названиеДетали(к, гр) {
     const раздел = КАТАЛОГ.find(р => р.код === 'nt' && р.имя === 'Живые детали') || КАТАЛОГ.find(р => р.код === 'nt');
     for (const г of раздел ? раздел.группы : []) for (const [код, , под] of г.поля) for (const [к1, имя] of Array.isArray(под) ? под : []) { названия.set(код + '.' + к1, имя); if (!названия.has(к1)) названия.set(к1, имя); }
     названия.set('scar', 'рана доверия');
+    названия.set('out', 'дома отключили за долги');
   }
   return названия.get(гр + '.' + к) || названия.get(к) || к;
 }
@@ -53,10 +54,11 @@ const КАК = {
   сильнее: ['it got stronger than last time', 'Стало сильнее, чем в прошлый раз.'],
   близость: ['an intimate scene is going on', 'Идёт сцена близости.'],
   рана: ['a fresh wound to trust', 'Рана доверия свежая.'],
+  отключили: ['the service has just been cut off at home for an unpaid bill', 'Дома только что отключили за долг.'],
   вещество: ['a substance is at work', 'Действует вещество.'],
 };
 const СИЛЫ = ['', 'слегка', 'сильно', 'очень сильно'];
-const имяПоля = (поле) => подписьКлюча(поле.includes('/') ? поле.split('/') : ['cs', 0, поле]) || поле;
+const имяПоля = (поле) => (поле === 'Дом' ? 'Дом' : '') || подписьКлюча(поле.includes('/') ? поле.split('/') : ['cs', 0, поле]) || поле;
 
 /** Причина — модели, одной строкой. */
 export function причинаМодели(п) {
