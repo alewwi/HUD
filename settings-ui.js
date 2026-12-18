@@ -5,50 +5,51 @@
 // грузится через import() в конце запуска (загрузитьПанельНастроек): для
 // первой отрисовки чата она не нужна.
 
-import { показатьЧтоНового } from './whats-new.js?v=23.90.100';
-import { разметкаРаздела, подключитьРазделыПанели } from './settings-sections.js?v=23.90.100';
-import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.90.100';
-import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.90.100';
-import { разметкаОтключений, привязатьОтключения } from './home-cutoffs-settings.js?v=23.90.100';
-import { показатьГайд } from './guide.js?v=23.90.100';
-import { наборАватарок, settings, defaultSettings, безЭффектов, ЖЕЛЕЗО } from './settings.js?v=23.90.100';
-import { экранВHUDНастройка, задатьЭкранВHUD, сверитьЭкранPhoneST } from './phone-st-link.js?v=23.90.100';
-import { присмотретьсяЗаново } from './no-fx.js?v=23.90.100';
-import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.90.100';
-import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.90.100';
-import { видБлока } from './render/views.js?v=23.90.100';
-import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.90.100';
-import { escapeHtml } from './utils.js?v=23.90.100';
-import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.90.100';
-import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки, перерисоватьСообщения } from './offload.js?v=23.90.100';
-import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.90.100';
-import { убратьМетку } from './hud-erase.js?v=23.90.100';
-import { убратьЛетопись } from './chronicle-store.js?v=23.90.100';
-import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.90.100';
+import { показатьЧтоНового } from './whats-new.js?v=23.91.0';
+import { разметкаРаздела, подключитьРазделыПанели } from './settings-sections.js?v=23.91.0';
+import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.91.0';
+import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.91.0';
+import { разметкаОтключений, привязатьОтключения } from './home-cutoffs-settings.js?v=23.91.0';
+import { показатьГайд } from './guide.js?v=23.91.0';
+import { наборАватарок, settings, defaultSettings, безЭффектов, ЖЕЛЕЗО } from './settings.js?v=23.91.0';
+import { экранВHUDНастройка, задатьЭкранВHUD, сверитьЭкранPhoneST } from './phone-st-link.js?v=23.91.0';
+import { режимФото, ктоРисует, найденныеРасширения, обновитьКнопкиФото, весКонтекста } from './photo-engine.js?v=23.91.0';
+import { присмотретьсяЗаново } from './no-fx.js?v=23.91.0';
+import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.91.0';
+import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.91.0';
+import { видБлока } from './render/views.js?v=23.91.0';
+import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.91.0';
+import { escapeHtml } from './utils.js?v=23.91.0';
+import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.91.0';
+import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки, перерисоватьСообщения } from './offload.js?v=23.91.0';
+import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.91.0';
+import { убратьМетку } from './hud-erase.js?v=23.91.0';
+import { убратьЛетопись } from './chronicle-store.js?v=23.91.0';
+import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.91.0';
 
 // Пункты меню языка: русский, английский, собранные из таблиц и свой файл.
 const optionЯзыков = () => языкиМеню().map(я => `<option value="${escapeHtml(я.code)}" ${кодЯзыка() === я.code ? 'selected' : ''}>${escapeHtml(я.name)}</option>`).join('');
-import { уверены } from './confirm-erase.js?v=23.90.100';
-import { редакторПромпта } from './render/assistant-prompt-edit.js?v=23.90.100';
-import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.90.100';
-import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.90.100';
-import { cacheUsage, clearCache } from './history-analyzer.js?v=23.90.100';
-import { clearReactions, вернутьКарточку } from './events.js?v=23.90.100';
-import { проверитьФайлыФото, очиститьФото, встроитьФото } from './avatar-storage.js?v=23.90.100';
-import { выбратьАватарку } from './avatar-crop.js?v=23.90.100';
-import { invalidateAvatarCache, refreshAvatarFaces, назначитьПортрет, данныеПортрета, закрепитьИмена } from './avatars.js?v=23.90.100';
-import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.90.100';
-import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.90.100';
-import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.90.100';
-import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.90.100';
-import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.90.100';
-import { меткаШапки } from './render/topbar-icons.js?v=23.90.100';
-import { обновитьПереводКарточек } from './translate-guard.js?v=23.90.100';
-import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.90.100';
-import { разметкаВерха, разметкаБыстрогоСтарта, разметкаМодели, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.90.100';
-import { перевестиДружелюбие } from './settings-friendly.js?v=23.90.100';
-import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.90.100';
-import { ПОЛЯ_КОНТЕКСТА_ПО_УМОЛЧАНИЮ } from './history-context.js?v=23.90.100';
+import { уверены } from './confirm-erase.js?v=23.91.0';
+import { редакторПромпта } from './render/assistant-prompt-edit.js?v=23.91.0';
+import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.91.0';
+import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.91.0';
+import { cacheUsage, clearCache } from './history-analyzer.js?v=23.91.0';
+import { clearReactions, вернутьКарточку } from './events.js?v=23.91.0';
+import { проверитьФайлыФото, очиститьФото, встроитьФото } from './avatar-storage.js?v=23.91.0';
+import { выбратьАватарку } from './avatar-crop.js?v=23.91.0';
+import { invalidateAvatarCache, refreshAvatarFaces, назначитьПортрет, данныеПортрета, закрепитьИмена } from './avatars.js?v=23.91.0';
+import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.91.0';
+import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.91.0';
+import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.91.0';
+import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.91.0';
+import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.91.0';
+import { меткаШапки } from './render/topbar-icons.js?v=23.91.0';
+import { обновитьПереводКарточек } from './translate-guard.js?v=23.91.0';
+import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.91.0';
+import { разметкаВерха, разметкаБыстрогоСтарта, разметкаМодели, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.91.0';
+import { перевестиДружелюбие } from './settings-friendly.js?v=23.91.0';
+import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.91.0';
+import { ПОЛЯ_КОНТЕКСТА_ПО_УМОЛЧАНИЮ } from './history-context.js?v=23.91.0';
 
 const ПОЛЯ_КОНТЕКСТА_ИСТОРИИ = [
   ['sc.Dt', 'Дата'], ['sc.T', 'Время'], ['sc.Wt', 'Погода'], ['sc.At', 'Атмосфера'], ['sc.Md', 'Настроение сцены'],
@@ -263,6 +264,29 @@ export function addSettingsUI() {
           ${раздел('🔌 Долги за дом', 'Отключат ли интернет, свет и воду, если не платить', `
           ${разметкаОтключений()}
           `, 'hud-home-cutoffs')}
+          ${раздел('🎨 Генерация фото', 'Чем рисовать снимки в чатах и «Галерее»', `
+          <label class="hud-set-check" title="Кнопка «Сгенерировать» у фото в чатах телефона и в «Галерее». HUD сам готовит английский промпт по описанию снимка, а рисует выбранный генератор со своими моделью, ключом и стилем. «Авто» берёт то, что настроено: сначала расширение для картинок, затем Image Generation Таверны, затем Phone-ST. Лица с аватарок передают расширения и Phone-ST, генератор Таверны рисует только по тексту.">🎨 Чем рисовать фото: <select id="hud-photo-drawer" class="hud-set-num" style="width:auto">${[['auto', 'авто'], ['ext', 'расширением для картинок'], ['tavern', 'генератором Таверны'], ['fork', 'через Phone-ST'], ...(режимФото().startsWith('ext:') ? [[режимФото(), escapeHtml(режимФото().slice(16))]] : [])].map(([к, п]) => `<option value="${к}"${режимФото() === к ? ' selected' : ''}>${п}</option>`).join('')}</select></label>
+          <div class="hud-set-hint" id="hud-photo-drawer-now" role="status" hidden></div>
+          <div class="hud-set-hint" id="hud-photo-drawer-found" style="white-space:pre-line" hidden></div>
+          ${галка('hud-photo-outfit', settings.photoOutfit !== false, '👕 Одевать как в карточке', 'Во что персонаж одет в карточке HUD, в том он и на новом фото. Работает с любым генератором, кроме Phone-ST. Если одежда есть в описании снимка или фото старое, карточку HUD не берёт. На документах, УЗИ, еде и видах людей не рисует.')}
+          ${раздел('✍️ Кто пишет промпт', 'Модель, токены и что она видит, кроме снимка', `
+          ${заметка('Перед рисованием текстовая модель превращает описание снимка в английский промпт. Здесь — какая модель это делает и что ей показать. На Phone-ST не влияет: он пишет промпт сам.')}
+          <label class="hud-set-check" title="Через какой профиль подключения писать промпт для фото. Хватит дешёвой быстрой модели. Этой же моделью HUD описывает лицо по аватарке в «Деталях кадра» — для этого она должна видеть картинки.">🔗 Подключение:
+            <select id="hud-photo-profile" style="flex:1; min-width:0; background: rgba(0,0,0,0.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px;"><option value="">Та же модель, что у HUD</option></select>
+          </label>
+          <label class="hud-set-check" title="Сколько токенов модель может потратить на ответ. Сам промпт короткий, запас нужен думающим моделям: рассуждения тоже считаются. Не меньше 1024. 0 — длина ответа из настроек Таверны.">📏 Лимит ответа: ${число('hud-photo-tokens', 0, 65536, settings.photoMaxTokens ?? 4096, 76, 512)} токенов <small class="hud-set-max">0 — как в Таверне · максимум 65536</small></label>
+          ${галка('hud-photo-card', settings.photoIncludeCard === true, '🎭 Карточка персонажа', 'Описание, характер и сценарий целиком: модель узнает внешность и мир. В группе — карточки всех участников.')}
+          ${галка('hud-photo-persona', settings.photoIncludePersona === true, '👤 Персона игрока', 'Описание вашей персоны целиком — для фото, где есть вы.')}
+          ${заметка('📚 Лорбуки для фото — свои, отдельно от музыки и ассистента. Уходят только включённые записи, каждая целиком. Несколько книг на компьютере выбирают с Ctrl.')}
+          <select id="hud-photo-lorebooks" aria-label="Лорбуки для фото" multiple size="4" style="width:100%; min-height:80px; background:rgba(0,0,0,.3); border:1px solid var(--hud-border); color:#fff; padding:4px; border-radius:5px;"></select>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button type="button" id="hud-photo-refresh" title="Заново прочитать списки лорбуков и профилей Таверны" class="hud-theme-act">🔄 Обновить списки</button>
+            <span id="hud-photo-lorebooks-status" style="font-size:11px; opacity:.75;"></span>
+          </div>
+          ${галка('hud-photo-lore-all', settings.photoLoreAll === true, '📚 Все записи выбранных лорбуков', 'Выключено — только записи, чьи ключи есть в описании снимка, в именах или в двух последних сообщениях чата, и постоянные записи.')}
+          <div class="hud-set-hint" id="hud-photo-context-size" role="status" hidden></div>
+          `)}
+          `, 'hud-photo-drawer')}
           ${раздел('🔗 Расширение Phone-ST', 'Брать из него переписки и кошелёк', `
           ${галка('hud-phone-st-link', settings.phoneSTLink !== false, '🔗 Брать переписки и кошелёк из Phone-ST', 'Если стоит расширение Phone-ST (телефон юзера — вашего персонажа): телефон юзера в HUD показывает его переписки и кошелёк, а «Быт» — его траты. Модель тогда их не пишет — запрос короче. При «персонажа» телефон персонажа повторяет SMS юзера с ним из Phone-ST. Данные Phone-ST HUD не правит, а ваши сообщения в его переписки уходят через сам Phone-ST, если у него есть движок (Ness Fork). Без Phone-ST галка ни на что не влияет.')}
           <div id="hud-phone-st-screen-row" ${экранВHUDНастройка() === null ? 'hidden' : ''}>${галка('hud-phone-st-screen', экранВHUDНастройка() === true, '📲 Телефон Phone-ST — только в HUD', 'Кнопка и окно Phone-ST прячутся: его переписки, уведомления и «Телефон» из меню расширений открываются в HUD, а приложения — в папке «Phone-ST» на рабочем столе. Отвечает, считает деньги и подсказывает модели по-прежнему Phone-ST. Звонки открываются окном Phone-ST. HUD включает галку сам, когда впервые находит Phone-ST. Это настройка самого Phone-ST, она же есть в его панели. Работает при галке выше и телефоне юзера в HUD.')}</div>
@@ -331,6 +355,7 @@ export function addSettingsUI() {
           ${разметкаЧастоты()}
           ${галка('hud-cues-player', settings.bodyCuesPlayer !== false, '🙋 Живые детали и про игрока', 'Выключено — приметы тела и напоминания «столько-то дней без еды и сна» уходят модели только про персонажей. Своего героя вы ведёте сами, и модель не пишет за него, как у него урчит живот или ноет рана. На карточке всё видно по-прежнему.')}
           ${галка('hud-preg-cues', settings.pregnancyCues !== false, '👶 Приметы беременности', 'Живые детали по сроку: тошнота, растущий живот, изжога, отёки, шевеления малыша, тренировочные схватки, гнездование, тяга к еде. Только когда о беременности уже знают, и не чаще одной приметы беременности за паузу. Каждую можно выключить отдельно: «Глубокая настройка» → «Живые детали» → «Беременность».')}
+          ${галка('hud-kid-cues', settings.kidCues !== false, '🍼 Малыш в живых деталях', 'Пока малыш в сцене: веха со дня на день (первые шаги, первое слово), новое умение, голод, сон, зубки, колики, подгузник — и недосып родителей. Не чаще одной приметы малыша за паузу; в бою и в близости молчат. Каждую можно выключить отдельно: «Глубокая настройка» → «Живые детали» → «Малыш».')}
           `, 'hud-enable-cues')}
           ${раздел('🌸 Цикл и зачатие', 'Дни цикла, влечение и шанс забеременеть', `
           ${галка('hud-enable-menstruation', settings.enableMenstruation !== false, '🌸 Цикл', 'День цикла, фаза, ожидаемые месячные, окно ПМС и задержка — кольцом, с советами по фазе. Только у тех, у кого есть матка, в том числе у игрока.')}
@@ -1026,7 +1051,7 @@ export function addSettingsUI() {
     const новая = document.getElementById('hud-settings-wrapper');
     if (новая && родитель) { родитель.insertBefore(новая, сосед); новая.open = открыта; }
     основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
-    import('./render/music.js?v=23.90.100').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
+    import('./render/music.js?v=23.91.0').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
     основа.showHudToast('success', 'Настройки загружены', 'Всё уже применилось.');
   });
 
@@ -1420,7 +1445,7 @@ export function addSettingsUI() {
   document.getElementById('hud-factions')?.addEventListener('change', (e) => { settings.factions = e.target.value; основа.saveSettings(); основа.перерисоватьКарточкиЧата({ сохранитьВид: true }); });
   [['hud-enable-exams', 'enablePregnancyExams'], ['hud-enable-threat', 'enableThreatDice'], ['hud-enable-loss', 'enablePregnancyLoss'], ['hud-enable-rest', 'enableRestHints'], ['hud-enable-attn', 'enableAttnBadges'], ['hud-enable-hints', 'enableHintButtons'], ['hud-enable-invites', 'enableInvitations'], ['hud-enable-deadlines', 'enableDeadlines'],
    ['hud-enable-era-holidays', 'enableEraHolidays'], ['hud-holiday-gen', 'holidayGen'], ['hud-enable-fairs', 'enableFairs'], ['hud-place-lore', 'placeLore'], ['hud-place-lore-note', 'placeLoreReminder'], ['hud-med-almanac', 'medievalAlmanac'], ['hud-med-care', 'medievalCare'], ['hud-med-oaths', 'medievalOaths'], ['hud-med-fast-note', 'medievalFastNote'], ['hud-heraldry', 'heraldry'], ['hud-initials', 'initials'], ['hud-med-honour', 'medHonour'], ['hud-med-news', 'medNews'], ['hud-med-charters', 'medCharters'], ['hud-med-supplies', 'medSupplies'], ['hud-med-faith', 'medFaith'], ['hud-med-faith-personal', 'medFaithPersonal'], ['hud-med-church', 'medChurch'], ['hud-med-witch', 'medWitch'], ['hud-med-marriage', 'medMarriage'], ['hud-med-humours', 'medHumours'], ['hud-med-wounds', 'medWounds'], ['hud-med-household', 'medHousehold'], ['hud-med-law', 'medLaw'], ['hud-enable-scars', 'enableScars'], ['hud-scar-heal', 'scarHeal'],['hud-notice-dice', 'noticeDice'], ['hud-notice-dice-user', 'noticeDiceUser'], ['hud-knowledge-line', 'knowledgeLine'], ['hud-trust-locks', 'trustLocks'], ['hud-promises', 'promisesList'], ['hud-mis-list', 'misList'], ['hud-bets', 'betsList'], ['hud-consequences', 'consequences'], ['hud-meanwhile', 'meanwhile'], ['hud-chat-translation', 'chatTranslation'], ['hud-table-lang-values', 'tableLangValues'], ['hud-enable-cues', 'enableBodyCues'], ['hud-enable-neglect', 'enableNeglect'], ['hud-enable-weight', 'enableWeight'], ['hud-preg-serious', 'pregnancySerious'], ['hud-enable-guns', 'enableGuns'], ['hud-enable-illness', 'enableIllness'], ['hud-enable-pregnancy', 'enablePregnancy'], ['hud-enable-babies', 'enableBabies'],
-   ['hud-cues-player', 'bodyCuesPlayer'], ['hud-preg-cues', 'pregnancyCues'], ['hud-enable-intimacy-cues', 'enableIntimacyCues'], ['hud-first-time', 'firstTimeCues'], ['hud-enable-companions', 'enableCompanions'], ['hud-enable-bodystate', 'enableBodyState'], ['hud-enable-twists', 'enableTwists'], ['hud-enable-perception', 'enablePerception'], ['hud-enable-familytree', 'enableFamilyTree'], ['hud-enable-assistant', 'enableAssistant'],
+   ['hud-cues-player', 'bodyCuesPlayer'], ['hud-preg-cues', 'pregnancyCues'], ['hud-kid-cues', 'kidCues'], ['hud-enable-intimacy-cues', 'enableIntimacyCues'], ['hud-first-time', 'firstTimeCues'], ['hud-enable-companions', 'enableCompanions'], ['hud-enable-bodystate', 'enableBodyState'], ['hud-enable-twists', 'enableTwists'], ['hud-enable-perception', 'enablePerception'], ['hud-enable-familytree', 'enableFamilyTree'], ['hud-enable-assistant', 'enableAssistant'],
    ['hud-enable-menstruation', 'enableMenstruation'], ['hud-enable-sceneclock', 'enableSceneClock'], ['hud-enable-tempo', 'enableTempo'], ['hud-enable-underwear', 'enableUnderwear'], ['hud-male-pairs', 'malePairs'], ['hud-enable-duel', 'enableVerbalDuel'], ['hud-enable-combat', 'enableCombat'], ['hud-enable-life', 'enableLife'], ['hud-enable-intimacy-extras', 'enableIntimacyExtras'], 
    ['hud-enable-economy', 'enableEconomy'], ['hud-enable-events', 'enableEvents'], ['hud-enable-city', 'enableCity'], ['hud-enable-horoscope', 'enableHoroscope'],
    ['hud-anti-omni', 'antiOmniscience'], ['hud-cache-stable', 'hudCacheStable'],['hud-stream-rescue', 'hudStreamRescue'], ['hud-date-prep', 'datePrep'], ['hud-no-change', 'hudNoChange'], ['hud-one-line', 'hudOneLine'], ['hud-world-daily', 'hudWorldDaily'], ['hud-memory-delta', 'hudMemoryDelta'], ['hud-prompt-cache', 'hudPromptCache'], ['hud-prompt-short', 'hudPromptShort'], ['hud-auto-sections', 'hudAutoSections'], ['hud-prompt-separate', 'hudPromptSeparate'], ['hud-snapshot', 'hudSnapshot'], ['hud-summary-cut', 'hudSummaryCut'], ['hud-away-short', 'hudAwayShort'], ['hud-away-fill', 'awayFillFromPast'], ['hud-consistency-check', 'hudConsistencyCheck'], ['hud-ask-contradictions', 'askContradictions'], ['hud-fill-gaps', 'hudFillGaps'], ['hud-adapt-prompt', 'hudAdaptPrompt']].forEach(([id, ключ]) => {
@@ -1484,7 +1509,7 @@ export function addSettingsUI() {
     // за собой окно и вёрстку отчёта. Версию пишем литералом — её
     // подменяет bump-version.cjs, как и во всех остальных импортах.
     try {
-      const mod = await import('./render/archive.js?v=23.90.100');
+      const mod = await import('./render/archive.js?v=23.91.0');
       mod.openArchiveDialog();
     } catch (e) {
       console.error('[TavernOS HUD] Архив не открылся:', e);
@@ -1573,6 +1598,56 @@ export function addSettingsUI() {
     основа.saveSettings();
     основа.сверитьТелефон?.();
   });
+  // Чем рисовать фото: кто нашёлся, узнаём, когда раздел открыли, — расширения
+  // к этому времени загружены. Запросов к моделям тут нет.
+  const чемРисовать = document.getElementById('hud-photo-drawer');
+  if (чемРисовать) {
+    const показатьРисовальщика = async () => {
+      const строка = document.getElementById('hud-photo-drawer-now'), режим = settings.photoDrawer;
+      const [{ готов, текст }, найдены] = await Promise.all([ктоРисует(), найденныеРасширения()]);
+      if (!строка || режим !== settings.photoDrawer) return;
+      строка.textContent = текст;
+      строка.hidden = !текст;
+      строка.classList.toggle('hud-set-warn', !готов);
+      // Что HUD видит среди расширений: сразу ясно, нашёл ли он нужное.
+      const список = document.getElementById('hud-photo-drawer-found');
+      if (список) {
+        список.textContent = найдены.length ? т('Расширения для картинок, которые видит HUD') + ':\n' + найдены.map(р => `${р.готов ? '✓' : '○'} ${р.имя} — ${р.готов ? т('настроено') : р.почему}`).join('\n') : '';
+        список.hidden = !найдены.length;
+      }
+      // Несколько сразу — можно выбрать одно. Выбранное раньше остаётся в списке, даже если его выключили.
+      const выбор = режимФото();
+      чемРисовать.querySelectorAll('option[value^="ext:"]').forEach(о => { if (о.value !== выбор) о.remove(); });
+      for (const р of найдены) {
+        let о = [...чемРисовать.options].find(x => x.value === р.режим);
+        if (!о && найдены.length > 1) { о = document.createElement('option'); о.value = р.режим; чемРисовать.append(о); }
+        if (о) о.textContent = р.имя;
+      }
+      чемРисовать.value = выбор;
+    };
+    чемРисовать.addEventListener('change', () => {
+      settings.photoDrawer = чемРисовать.value;
+      settings.photoDrawer = режимФото();
+      основа.saveSettings();
+      void показатьРисовальщика();
+      void обновитьКнопкиФото();
+    });
+    document.getElementById('hud-photo-outfit')?.addEventListener('change', (e) => { settings.photoOutfit = e.target.checked; основа.saveSettings(); });
+    чемРисовать.closest('details')?.addEventListener('toggle', (e) => { if (e.target.open) void показатьРисовальщика(); });
+  }
+  // Кто пишет промпт для фото (photo-context.js): профиль, токены, карточка, персона, лорбуки.
+  for (const [id, ключ] of [['hud-photo-card', 'photoIncludeCard'], ['hud-photo-persona', 'photoIncludePersona'], ['hud-photo-lore-all', 'photoLoreAll']]) {
+    document.getElementById(id)?.addEventListener('change', (e) => { settings[ключ] = e.target.checked; основа.saveSettings(); void показатьВесФото(); });
+  }
+  document.getElementById('hud-photo-profile')?.addEventListener('change', (e) => { settings.photoProfileId = e.target.value || ''; основа.saveSettings(); });
+  document.getElementById('hud-photo-lorebooks')?.addEventListener('change', (e) => {
+    settings.photoLorebooks = Array.from(e.target.selectedOptions).map(o => o.value);
+    основа.saveSettings(); статусЛорбуковФото(); void показатьВесФото();
+  });
+  document.getElementById('hud-photo-refresh')?.addEventListener('click', () => { заполнитьПрофильФото(); void заполнитьЛорбукиФото().then(показатьВесФото); });
+  заполнитьПрофильФото();
+  void заполнитьЛорбукиФото();
+  document.getElementById('hud-photo-profile')?.closest('details')?.addEventListener('toggle', (e) => { if (e.target.open) void показатьВесФото(); });
   // Аватарки в чатах на узких экранах: классы на корне, без перерисовки карточек.
   const галкаАватарок = document.getElementById('hud-phone-chat-avatars');
   if (галкаАватарок) галкаАватарок.addEventListener('change', (e) => {
@@ -1684,6 +1759,7 @@ export function addSettingsUI() {
   полеЛимита('hud-max-tokens', 'hudMaxTokens', 256, Number.MAX_SAFE_INTEGER);
   полеЛимита('hud-phone-max-tokens', 'phoneMaxTokens', 256, Number.MAX_SAFE_INTEGER);
   полеЛимита('hud-music-tokens', 'musicMaxTokens', 2048, 65536);
+  полеЛимита('hud-photo-tokens', 'photoMaxTokens', 1024, 65536);
   полеЛимита('hud-ask-tokens', 'assistantMaxTokens', 256, 16000);
   полеЛимита('hud-ask-wait', 'assistantWait', 1, 30);
   document.getElementById('hud-retry-double')?.addEventListener('change', (e) => { settings.hudRetryDouble = e.target.checked === true; основа.saveSettings(); });
@@ -1862,7 +1938,7 @@ export function addSettingsUI() {
   [['hud-music-enable', 'enableMusic'], ['hud-music-auto', 'musicAuto'], ['hud-music-verify', 'musicVerify'], ['hud-music-line', 'musicSceneLine'], ['hud-music-player', 'musicPlayer']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.100').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
+      import('./render/music.js?v=23.91.0').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
     });
   });
   document.getElementById('hud-music-profile').addEventListener('change', (e) => { settings.musicProfileId = e.target.value || ''; основа.saveSettings(); });
@@ -1897,20 +1973,20 @@ export function addSettingsUI() {
     ['hud-music-free-fonau', 'musicFreeFonau'], ['hud-music-free-audius', 'musicFreeAudius'], ['hud-music-free-incompetech', 'musicFreeIncompetech'], ['hud-music-free-commons', 'musicFreeCommons']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.90.100').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
+      import('./render/music.js?v=23.91.0').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
     });
   });
   [['hud-music-liked-clear', 'musicLiked'], ['hud-music-banned-clear', 'musicBanned']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('click', async () => {
       if ((settings[ключ] || []).length && !await уверены({ текст: ключ === 'musicLiked' ? 'Весь список понравившихся треков очистится.' : 'Весь список запрещённых треков очистится.', кнопка: 'Очистить' })) return;
       settings[ключ] = []; основа.saveSettings(); вкусМузыки();
-      import('./render/music.js?v=23.90.100').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      import('./render/music.js?v=23.91.0').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
   [['hud-music-medieval', 'musicMedieval'], ['hud-music-style', 'musicStyle'], ['hud-music-source', 'musicSource']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.value; основа.saveSettings();
-      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.90.100').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.91.0').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
 
@@ -2018,15 +2094,57 @@ function статусЛорбуковМузыки() {
   метка.textContent = n ? `Выбрано: ${n}` : 'Не выбрано';
 }
 
+// Фото: профиль и лорбуки для модели, которая пишет промпт картинки.
+function заполнитьПрофильФото() {
+  const профиль = document.getElementById('hud-photo-profile');
+  if (!профиль) return;
+  const профили = основа.списокПрофилей(), было = String(settings.photoProfileId || '');
+  профиль.replaceChildren(new Option(т('Та же модель, что у HUD'), ''), ...профили.map(p => new Option(p.name || p.id, p.id)));
+  // Удалённый профиль виден, а не подменён молча: промпт пока пишет модель HUD.
+  if (было && !профили.some(p => String(p.id) === было)) профиль.add(new Option(т('Профиль недоступен — пишет модель HUD'), было));
+  профиль.value = было;
+}
+async function заполнитьЛорбукиФото() {
+  const книги = document.getElementById('hud-photo-lorebooks');
+  if (!книги) return;
+  let имена = [];
+  try { имена = await основа.getAvailableHudLorebooks(); } catch (_) { имена = []; }
+  // Выбор перечитываем после ожидания: за это время его могли поменять.
+  const было = new Set(Array.isArray(settings.photoLorebooks) ? settings.photoLorebooks : []);
+  книги.replaceChildren(...имена.map(n => new Option(n, n, false, было.has(n))));
+  // Список мог не загрузиться — тогда выбор не трогаем.
+  if (имена.length) {
+    const стало = имена.filter(n => было.has(n));
+    if (стало.length !== было.size) { settings.photoLorebooks = стало; основа.saveSettings(); }
+  }
+  статусЛорбуковФото();
+}
+function статусЛорбуковФото() {
+  const метка = document.getElementById('hud-photo-lorebooks-status');
+  const n = Array.isArray(settings.photoLorebooks) ? settings.photoLorebooks.length : 0;
+  if (метка) метка.textContent = n ? `Выбрано: ${n}` : 'Не выбрано';
+}
+// Предела у справки нет, поэтому её размер видно сразу.
+let замерФото = 0;
+async function показатьВесФото() {
+  const строка = document.getElementById('hud-photo-context-size');
+  if (!строка) return;
+  const мой = ++замерФото;
+  const n = await весКонтекста().catch(() => 0);
+  if (мой !== замерФото) return;
+  строка.hidden = !n;
+  строка.textContent = n ? `${т('К каждому запросу добавится примерно токенов')}: ${n.toLocaleString(английский() ? 'en-US' : 'ru-RU')}` : '';
+}
+
 // Профиль создали, изменили, удалили или переключили в Connection Manager:
-// все три списка (перегенерация, ассистент, музыка) обновляются сами.
+// все списки (перегенерация, ассистент, музыка, фото) обновляются сами.
 let следимЗаПрофилями = false;
 function следитьЗаПрофилями() {
   const ctx = основа.getStContextSafe();
   const es = ctx && ctx.eventSource, et = ctx && ctx.event_types;
   if (следимЗаПрофилями || !es || !et) return;
   следимЗаПрофилями = true;
-  const обновить = () => { populateRegenProfileSelect(); populateAssistantSelects(); };
+  const обновить = () => { populateRegenProfileSelect(); populateAssistantSelects(); заполнитьПрофильФото(); };
   for (const имя of ['CONNECTION_PROFILE_LOADED', 'CONNECTION_PROFILE_CREATED', 'CONNECTION_PROFILE_UPDATED', 'CONNECTION_PROFILE_DELETED']) if (et[имя]) es.on(et[имя], обновить);
 }
 

@@ -6,40 +6,40 @@
 // Переписки живут в messenger.js, разбор тегов сообщения — в
 // msg-parts.js, значки — в icons.js, общая мелочь — в phone-common.js.
 
-import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.90.100';
-import { форматВремени } from '../units.js?v=23.90.100';
-import { английский } from '../i18n.js?v=23.90.100';
-import { settings } from '../settings.js?v=23.90.100';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.90.100';
-import { G_ICONS } from './icons.js?v=23.90.100';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.90.100';
-import { раскладкаГлавного, атрибутыТелефона, дизайнКарты, видВладельца } from './phone-settings.js?v=23.90.100';
-import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.90.100';
-import './phone-home-edit.js?v=23.90.100';
-import { buildMessengerHTML } from './messenger.js?v=23.90.100';
-import { владелецИгрок, телефонИгрокаЗдесь } from '../phone-owner.js?v=23.90.100';
-import { черновойЧат } from '../phone-draft-chat.js?v=23.90.100';
-import { естьHudБлок } from '../hud-block.js?v=23.90.100';
-import { рукаНомера } from '../phone-hand.js?v=23.90.100';
-import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.90.100';
-import { безШапокСообщения } from './msg-parts.js?v=23.90.100';
-import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.90.100';
-import { операцииСначалаНовые, суммаОперации } from './wallet-transfers.js?v=23.90.100';
-import { приложениеБанка, экранБанка } from './bank.js?v=23.90.100';
-import { ходыКошелька } from './bank-feed.js?v=23.90.100';
-import { домТелефона, банкДомаPhoneST, оплатаДома } from './home-feed.js?v=23.90.100';
-import { приложениеДома, шторкаДома } from './home.js?v=23.90.100';
-import { приложениеДоставки, валютаКошелька, напоминанияДоставки, уведомленияВПути } from './delivery.js?v=23.90.100';
-import { шторкаТелефона } from './phone-shade.js?v=23.90.100';
-import { естьТелефоны } from '../era.js?v=23.90.100';
-import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.90.100';
-import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.90.100';
-import { buildCalendarApp } from './calendar.js?v=23.90.100';
-import { приложениеМузыки } from './music.js?v=23.90.100';
-import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.90.100';
+import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.0';
+import { форматВремени } from '../units.js?v=23.91.0';
+import { английский } from '../i18n.js?v=23.91.0';
+import { settings } from '../settings.js?v=23.91.0';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.91.0';
+import { G_ICONS } from './icons.js?v=23.91.0';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.91.0';
+import { раскладкаГлавного, атрибутыТелефона, дизайнКарты, видВладельца } from './phone-settings.js?v=23.91.0';
+import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.91.0';
+import './phone-home-edit.js?v=23.91.0';
+import { buildMessengerHTML } from './messenger.js?v=23.91.0';
+import { владелецИгрок, телефонИгрокаЗдесь } from '../phone-owner.js?v=23.91.0';
+import { черновойЧат } from '../phone-draft-chat.js?v=23.91.0';
+import { естьHudБлок } from '../hud-block.js?v=23.91.0';
+import { рукаНомера } from '../phone-hand.js?v=23.91.0';
+import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.91.0';
+import { безШапокСообщения } from './msg-parts.js?v=23.91.0';
+import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.91.0';
+import { операцииСначалаНовые, суммаОперации } from './wallet-transfers.js?v=23.91.0';
+import { приложениеБанка, экранБанка } from './bank.js?v=23.91.0';
+import { ходыКошелька } from './bank-feed.js?v=23.91.0';
+import { домТелефона, банкДомаPhoneST, оплатаДома } from './home-feed.js?v=23.91.0';
+import { приложениеДома, шторкаДома } from './home.js?v=23.91.0';
+import { приложениеДоставки, валютаКошелька, напоминанияДоставки, уведомленияВПути } from './delivery.js?v=23.91.0';
+import { шторкаТелефона } from './phone-shade.js?v=23.91.0';
+import { естьТелефоны } from '../era.js?v=23.91.0';
+import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.91.0';
+import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.91.0';
+import { buildCalendarApp } from './calendar.js?v=23.91.0';
+import { приложениеМузыки } from './music.js?v=23.91.0';
+import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.91.0';
 
 
-import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.90.100';
+import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.91.0';
 
 // Мессенджер как приложение телефона: возвращает только внутренности
 // (полоса чатов + тела переписок), без обёртки вкладки.
@@ -143,9 +143,9 @@ function buildWalletApp(wallet, owner, sceneDate = '', mesId = null, ключ = 
 // --- Календарь ---------------------------------------------------------------
 // Живёт в render/calendar.js; отсюда его по-прежнему берёт альманах
 // (render/medieval.js).
-export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.90.100';
-import { ближайшиеДела } from './calendar.js?v=23.90.100';
-import { папкаPhoneST } from '../phone-st-apps.js?v=23.90.100';
+export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.91.0';
+import { ближайшиеДела } from './calendar.js?v=23.91.0';
+import { папкаPhoneST } from '../phone-st-apps.js?v=23.91.0';
 
 // Слухи города: то, что модель и так пишет в мир, — последние десять, свежие
 // сверху. Экран — анонимная лента соцсети. Два раздела вкладками
@@ -392,7 +392,7 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
     // пустым, с объяснением; на телефоне персонажа тоже, как «Здоровье».
     ...приложениеДомаТелефона(),
     on('phoneAppCalendar') && { id: 'calendar', icon: G_ICONS.cal, label: 'Календарь', body: buildCalendarApp(событияКалендаря, дляКалендаря, sceneDate, phoneOwner) },
-    on('phoneAppGallery') && { id: 'gallery',  icon: G_ICONS.image, label: 'Галерея',   body: buildGalleryApp(phone.gallery, sceneDate) },
+    on('phoneAppGallery') && { id: 'gallery',  icon: G_ICONS.image, label: 'Галерея',   body: buildGalleryApp(phone.gallery, sceneDate, phoneOwner) },
     on('phoneAppNotes') && { id: 'notes',    icon: G_ICONS.note, label: 'Заметки',   body: buildNotesApp(phone.notes, sceneDate) },
     on('phoneAppMaps') && { id: 'maps',     icon: G_ICONS.map, label: 'Карты',     body: buildMapsApp(phone.maps, местоВладельца, uid) },
     on('phoneAppSearch') && { id: 'search',   icon: G_ICONS.glass, label: 'Поиск',     body: buildSearchApp(phone.search) },
@@ -476,8 +476,12 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
   const grid = раскладка.сетка.map(плитка).join('');
   const док = раскладка.док.length ? `<div class="hud-phone-dock" style="--dock-n:${раскладка.док.length}">${раскладка.док.map(плитка).join('')}</div>` : '';
 
-  const views = apps.map(a => `<div class="hud-phone-app-view" data-phone-view="${a.id}" data-phone-uid="${uid}">
-    <div class="hud-phone-app-title"><span class="hud-phone-back" role="button" tabindex="0" aria-label="Назад" title="Назад">⟨</span>${a.titleIcon || a.icon} ${escapeHtml(a.label)}<span class="hud-phone-app-owner">${escapeHtml(имяБезПриставки(phoneOwner))}</span>${a.id === 'messages' && пишет ? `<span class="hud-uc-new" data-uc="new" role="button" tabindex="0" aria-label="Новое сообщение" title="Новое сообщение">${G_ICONS.pen}</span>` : ''}</div>
+  // Экран приложения — его раздел в HUD: карандаш ищет нажатое в нём, а не во всём телефоне (edit-target.js).
+  const РАЗДЕЛ_ПРИЛОЖЕНИЯ = { contacts: 'phn/ct', wallet: 'phn/wl', gallery: 'phn/gl', notes: 'phn/nb', maps: 'phn/mp', search: 'phn/sq', calendar: 'phn/cl', health: 'phn/hl',
+    weather: 'wd/fc', rumors: 'wd/rm', home: 'phn/hm', trips: 'phn/or', calls: 'cm', messages: 'cm' };
+  const НЕ_ПИШЕТ_МОДЕЛЬ = { food: 'shop', goods: 'shop', music: 'music' };
+  const views = apps.map(a => `<div class="hud-phone-app-view" data-phone-view="${a.id}" data-phone-uid="${uid}"${РАЗДЕЛ_ПРИЛОЖЕНИЯ[a.id] ? ` data-edit="${РАЗДЕЛ_ПРИЛОЖЕНИЯ[a.id]}"` : НЕ_ПИШЕТ_МОДЕЛЬ[a.id] ? ` data-edit-no="${НЕ_ПИШЕТ_МОДЕЛЬ[a.id]}"` : ''}>
+    <div class="hud-phone-app-title"><span class="hud-phone-back" role="button" tabindex="0" aria-label="Назад" title="Назад">⟨</span>${a.titleIcon || a.icon} ${escapeHtml(a.label)}<span class="hud-phone-app-owner" data-edit="phn/ow">${escapeHtml(имяБезПриставки(phoneOwner))}</span>${a.id === 'messages' && пишет ? `<span class="hud-uc-new" data-uc="new" role="button" tabindex="0" aria-label="Новое сообщение" title="Новое сообщение">${G_ICONS.pen}</span>` : ''}</div>
     ${a.body}
   </div>`).join('');
 
@@ -667,8 +671,9 @@ export function openPhoneMediaViewer(tile) {
   // Отправителя и время берём из пузыря рядом: в описании их нет, а понять,
   // чей это кадр и когда он пришёл, обычно важнее самого описания.
   const пузырь = tile.closest('.hud-msg-content');
-  const отправитель = пузырь ? (пузырь.querySelector('.hud-msg-sender') || {}).textContent || '' : '';
-  const время = пузырь ? (пузырь.querySelector('.hud-msg-time') || {}).textContent || '' : '';
+  // Снимок из «Галереи» несёт их на себе.
+  const отправитель = пузырь ? (пузырь.querySelector('.hud-msg-sender') || {}).textContent || '' : tile.dataset.mediaFrom || '';
+  const время = пузырь ? (пузырь.querySelector('.hud-msg-time') || {}).textContent || '' : tile.dataset.mediaTime || '';
 
   const overlay = document.createElement('div');
   overlay.className = 'hud-modal-overlay hud-media-overlay';

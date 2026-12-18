@@ -4,11 +4,12 @@
 // каждого своё настроение, состояние, рацион и привязанность к хозяину.
 // Вкладка появляется, только когда в HUD есть хоть один спутник.
 
-import { escapeHtml, applyTooltips, hudHasMeaningfulValue } from '../utils.js?v=23.90.100';
-import { видБлока, видПривязанности } from './views.js?v=23.90.100';
-import { карточкаСпутника, тамагочи, лучшиеУмения, видПоляСпутника, родПортрета } from './extras.js?v=23.90.100';
-import { внешностьСпутника } from './pet-looks.js?v=23.90.100';
-import { блокРанСпутника } from './pet-wounds.js?v=23.90.100';
+import { escapeHtml, applyTooltips, hudHasMeaningfulValue } from '../utils.js?v=23.91.0';
+import { гдеПравка, сПравкой } from '../edit-mark.js?v=23.91.0';
+import { видБлока, видПривязанности } from './views.js?v=23.91.0';
+import { карточкаСпутника, тамагочи, лучшиеУмения, видПоляСпутника, родПортрета } from './extras.js?v=23.91.0';
+import { внешностьСпутника } from './pet-looks.js?v=23.91.0';
+import { блокРанСпутника } from './pet-wounds.js?v=23.91.0';
 
 // Значок по виду. Частное раньше общего: «ворон-фамильяр» — птица, а не дух.
 const ВИДЫ = [
@@ -52,12 +53,12 @@ export function buildCompanionsHTML(list, uid, isChecked, extra = {}) {
     // Привязанность — в выбранном виде («Вид блоков → Привязанность»), как и прежде.
     const видСвязи = связь !== null ? видПривязанности(связь, видБлока('bondView')) : '';
     const связьHTML = связь === null ? '' : видСвязи
-      || `<div class="hud-pet-bond" title="Привязанность ${Math.round(связь)} из 100"><span>привязанность</span><i><i style="width:${связь}%"></i></i><em>${Math.round(связь)}</em></div>`;
-    if (вид === 'tama') return тамагочи(p, связь, видСвязи);
+      || `<div class="hud-pet-bond"${гдеПравка('pet', p.name, 'bnd')} title="Привязанность ${Math.round(связь)} из 100"><span>привязанность</span><i><i style="width:${связь}%"></i></i><em>${Math.round(связь)}</em></div>`;
+    if (вид === 'tama') return сПравкой(тамагочи(p, связь, видСвязи), 'pet', p.name);
     // Окрас и глаза: названное в этом ходе или запомненное раньше (render/pet-looks.js);
     // помним при любом виде, чтобы карточка знала их и после смены вида.
     const внешность = внешностьСпутника(p, extra && extra.номер);
-    if (вид === 'card') return карточкаСпутника(p, значокВида(p.species, p.name), связь, связьHTML, внешность);
+    if (вид === 'card') return сПравкой(карточкаСпутника(p, значокВида(p.species, p.name), связь, связьHTML, внешность), 'pet', p.name);
     const строка = (значок, подпись, текст) => есть(текст)
       ? `<div class="hud-pet-row"><span>${значок} ${escapeHtml(подпись)}</span><p>${applyTooltips(String(текст))}</p></div>`
       : '';
@@ -65,19 +66,19 @@ export function buildCompanionsHTML(list, uid, isChecked, extra = {}) {
       ? лучшиеУмения(p.skills)
         .map(s => `<span class="hud-pet-skill">${escapeHtml(s)}</span>`).join('')
       : '';
-    return `<div class="hud-pet">`
+    return `<div class="hud-pet"${гдеПравка('pet', p.name)}>`
       + `<div class="hud-pet-head"><span class="hud-pet-ava" aria-hidden="true">${значокВида(p.species, p.name)}</span>`
       + `<div class="hud-pet-title"><b>${escapeHtml(p.name)}</b>${есть(p.species) ? `<small>${escapeHtml(p.species)}</small>` : ''}</div>`
       + (есть(p.mood) ? `<em class="hud-pet-mood">${escapeHtml(p.mood)}</em>` : '')
       + `</div>`
-      + (есть(p.owner) ? `<div class="hud-pet-owner">хозяин: <b>${escapeHtml(p.owner)}</b></div>` : '')
+      + (есть(p.owner) ? `<div class="hud-pet-owner"${гдеПравка('pet', p.name, 'ow')}>хозяин: <b>${escapeHtml(p.owner)}</b></div>` : '')
       + строка('🎂', 'Возраст', p.age)
       + строка('💭', 'Хочет', p.wants)
       + строка('🍬', 'Любимое лакомство', p.treat)
       + (связь !== null && видПривязанности(связь, видБлока('bondView'))
         ? видПривязанности(связь, видБлока('bondView'))
         : связь !== null
-        ? `<div class="hud-pet-bond" title="Привязанность ${Math.round(связь)} из 100"><span>привязанность</span><i><i style="width:${связь}%"></i></i><em>${Math.round(связь)}</em></div>`
+        ? `<div class="hud-pet-bond"${гдеПравка('pet', p.name, 'bnd')} title="Привязанность ${Math.round(связь)} из 100"><span>привязанность</span><i><i style="width:${связь}%"></i></i><em>${Math.round(связь)}</em></div>`
         : '')
       + строка('🩺', 'Состояние', p.condition)
       // Раны и шрамы — списком, как в карточке персонажа (render/pet-wounds.js).

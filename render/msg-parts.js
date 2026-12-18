@@ -7,11 +7,11 @@
 // жил в phone.js, и в перехватах теги оставались сырым текстом посреди
 // сообщения просто потому, что до них не доходили руки.
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.90.100';
-import { ДЛИТ } from '../units.js?v=23.90.100';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.100';
-import { G_ICONS } from './icons.js?v=23.90.100';
-import { namesLikelySame } from '../names.js?v=23.90.100';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.0';
+import { ДЛИТ } from '../units.js?v=23.91.0';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.0';
+import { G_ICONS } from './icons.js?v=23.91.0';
+import { namesLikelySame } from '../names.js?v=23.91.0';
 
 // Звонок: [CALL: исходящий, принят, 4:12]. Порядок слов внутри не важен —
 // разбираем по смыслу, а не по позиции: модели путают порядок постоянно.
@@ -345,16 +345,18 @@ export function buildBubbleInner(rawMessage, { владелец = '', снимо
   const цвет = (seed) => HUD_AVATAR_COLORS[hudHashSeed(seed) % HUD_AVATAR_COLORS.length];
 
   if (photo) {
-    if (снимок && photo.desc && !photo.file) photo.file = снимок(photo.desc);
+    // Переписка даёт свой снимок и кнопки к нему: они лежат на плитке, но не внутри неё — плитка сама кнопка.
+    const свой = снимок && photo.desc && !photo.file ? снимок(photo.desc, message) : null;
+    if (свой) photo.file = свой.файл;
     // Настоящая картинка — поверх плитки; не загрузилась — остаётся плитка.
     const картинка = photo.file ? `<img class="hud-msg-photo-img" src="${escapeHtml(путьСнимка(photo.file))}" alt="${escapeHtml(photo.desc || 'Фото')}" loading="lazy" decoding="async">` : '';
-    return шапка + `<div class="hud-msg-photo hud-msg-media${photo.file ? ' has-img' : ''}" role="button" tabindex="0" data-media="photo"
+    return шапка + `${свой ? '<div class="hud-msg-shot">' : ''}<div class="hud-msg-photo hud-msg-media${photo.file ? ' has-img' : ''}" role="button" tabindex="0" data-media="photo"
               data-media-desc="${escapeHtml(photo.desc)}"${photo.file ? ` data-media-src="${escapeHtml(путьСнимка(photo.file))}"` : ''}
               title="${photo.file ? 'Открыть снимок' : 'Открыть описание снимка'}"
               style="--shot: ${цвет(photo.desc || 'photo')}">
            <span class="hud-msg-photo-frame">${G_ICONS.image}</span>${картинка}
            ${photo.desc ? `<span class="hud-msg-photo-cap">${defeatWI(escapeHtml(photo.desc))}</span>` : ''}
-         </div>${подпись}`;
+         </div>${свой ? свой.кнопки + '</div>' : ''}${подпись}`;
   }
   if (video) {
     return шапка + `<div class="hud-msg-photo hud-msg-video hud-msg-media" role="button" tabindex="0" data-media="video"

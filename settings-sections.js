@@ -9,7 +9,7 @@
 // гайд видят его как любую другую группу.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { т } from './i18n.js?v=23.90.100';
+import { т } from './i18n.js?v=23.91.0';
 
 /**
  * Разметка раздела. главная — id галки, по которой видно, включён ли раздел;

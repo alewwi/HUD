@@ -17,21 +17,21 @@
 // версии HUD, и сохраняется в файле чата. Запрос идёт с флагом
 // window.__tavernOSHudSkipInject: инструкция HUD в него не попадает.
 
-import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.90.100';
-import { settings, темаВида } from '../settings.js?v=23.90.100';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.100';
-import { parseHUDComplex } from '../hud-parser.js?v=23.90.100';
-import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.90.100';
-import { hudHasCombat } from './combat.js?v=23.90.100';
-import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.90.100';
-import { английский } from '../i18n.js?v=23.90.100';
-import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.90.100';
-import { ключСообщения } from '../chronicle.js?v=23.90.100';
+import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.91.0';
+import { settings, темаВида } from '../settings.js?v=23.91.0';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.0';
+import { parseHUDComplex } from '../hud-parser.js?v=23.91.0';
+import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.91.0';
+import { hudHasCombat } from './combat.js?v=23.91.0';
+import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.91.0';
+import { английский } from '../i18n.js?v=23.91.0';
+import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.91.0';
+import { ключСообщения } from '../chronicle.js?v=23.91.0';
 import { норм, нормНазв, ключТрека, вСписке, переключить, безЗапрещённых, строкиВкуса, языкПесен, правилоЯзыка, мемныйРежим, правилоМемов,
-  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.90.100';
-import { станцииСцены } from './music-radio.js?v=23.90.100';
-import { записиКниг } from './lore-share.js?v=23.90.100';
-import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.90.100';
+  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.91.0';
+import { станцииСцены } from './music-radio.js?v=23.91.0';
+import { записиКниг } from './lore-share.js?v=23.91.0';
+import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.91.0';
 
 export { музыкаХода, норм, нормНазв };
 
@@ -692,7 +692,7 @@ async function собратьКонтекстМузыки(ctx, chat, индек�
   let карточка = null, персона = '';
   if (нуженПомощник) {
     try {
-      const A = await import('./assistant.js?v=23.90.100');
+      const A = await import('./assistant.js?v=23.91.0');
       if (settings.musicIncludeCard === true) карточка = A.карточкаПерсонажа(ctx);
       if (settings.musicIncludePersona === true) персона = A.персонаИгрока(ctx);
     } catch (e) { console.warn('[TavernOS HUD] музыка: карточка и персона', e); }
@@ -2067,7 +2067,7 @@ export function приложениеМузыки(индекс, владелец 
 
   const вкладка = (v, подпись, n) => `<button type="button" role="tab" class="hud-mphone-tab${вид === v || (v === 'lists' && вид === 'list') ? ' is-on' : ''}" aria-selected="${вид === v || (v === 'lists' && вид === 'list')}" data-mu="mview" data-v="${v}">${подпись}${n ? `<i>${n}</i>` : ''}</button>`;
   const вкладки = `<div class="hud-mphone-tabs" role="tablist" aria-label="Музыка">${вкладка('recent', 'Недавно')}${вкладка('lists', 'Плейлисты', плейлисты.length)}${вкладка('liked', 'Нравится', лайки.length)}</div>`;
-  const обёртка = (html) => `<div class="hud-mphone${классИгры(i, true)}" data-mesid="${i}" data-owner="${ктоHtml}" data-view="${вид}">${вкладки}${html}</div>`;
+  const обёртка = (html) => `<div class="hud-mphone${классИгры(i, true)}" data-mesid="${i}" data-owner="${ктоHtml}" data-view="${вид}" data-edit-no="music">${вкладки}${html}</div>`;
   const лайкнут = (тр) => вСписке(лайки, тр);
 
   // --- Плейлисты ---

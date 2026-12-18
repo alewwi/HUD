@@ -17,16 +17,16 @@
 // переформулировка давала бы новый бросок — лишний шанс. Поэтому ключ —
 // время близости и партнёр, а первый бросок по этому ключу запоминается.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.100';
-import { namesLikelySame } from '../names.js?v=23.90.100';
-import { settings } from '../settings.js?v=23.90.100';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.100';
-import { полеВкл } from '../deep-fields.js?v=23.90.100';
-import { ручнойПол } from '../manual-gender.js?v=23.90.100';
-import { безМатки } from '../cast.js?v=23.90.100';
-import { наСдвиг } from '../chat-shift.js?v=23.90.100';
-import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.90.100';
-import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.90.100';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.0';
+import { namesLikelySame } from '../names.js?v=23.91.0';
+import { settings } from '../settings.js?v=23.91.0';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.0';
+import { полеВкл } from '../deep-fields.js?v=23.91.0';
+import { ручнойПол } from '../manual-gender.js?v=23.91.0';
+import { безМатки } from '../cast.js?v=23.91.0';
+import { наСдвиг } from '../chat-shift.js?v=23.91.0';
+import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.91.0';
+import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.91.0';
 
 const КЛЮЧ = 'tavernosHudConception';
 const РАЗДЕЛЫ_ПЛЮС = ['отцы', 'толчки', 'знают', 'имена'];
@@ -2097,8 +2097,28 @@ export function сверитьСЧатом() {
   try { if (сверитьРодыПоЧату()) было = true; } catch (_) {}
   try { if (сверитьЗачатия()) было = true; } catch (_) {}
   try { if (сверитьПотери()) было = true; } catch (_) {}
+  try { if (сверитьВехи()) было = true; } catch (_) {}
   return было;
 }
+// Вехи малышей (render/milestones.js): отметка «Ms» держится на ответах, где её
+// записали. Ответа больше нет — веха снова впереди; вернули свайп — вернулась.
+function сверитьВехи() {
+  const х = хранилище();
+  if (!х || примерСемьи || !х.вехи || !живыеЯкоря()) return false;
+  let было = false;
+  for (const з of Object.values(х.вехи)) for (const список of Object.values((з && з.факты) || {})) {
+    for (const ф of Array.isArray(список) ? список : []) {
+      const нет = !жива(ф);
+      if (!!ф.нет === нет) continue;
+      if (нет) ф.нет = true; else delete ф.нет;
+      было = true;
+    }
+  }
+  if (было) сохранить();
+  return было;
+}
+/** Метаданные семьи и якоря ходов — для учёта вех (render/milestones.js). */
+export function базаСемьи() { return { х: хранилище(), сохранить, якорьХода, жива, пример: !!примерСемьи }; }
 /* --- Даты ---------------------------------------------------------------------
    Своя разборка даты (без history-analyzer — тот тянет схему по кругу):
    «11.10.2024», «2024-10-11», «11.10» (год — из сцены). */
