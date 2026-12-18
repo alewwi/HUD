@@ -17,10 +17,10 @@
 // HUD (и свайпе), где его сделали; модель узнаёт о нём заметкой в следующий
 // ответ и дальше пишет hd сама.
 
-import { settings } from './settings.js?v=23.90.94';
-import { namesLikelySame } from './names.js?v=23.90.94';
-import { наСдвиг, наСдвигСвайпов, новыйСвайп } from './chat-shift.js?v=23.90.94';
-import { правкаПоля } from './player-edits.js?v=23.90.94';
+import { settings } from './settings.js?v=23.90.95';
+import { namesLikelySame } from './names.js?v=23.90.95';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from './chat-shift.js?v=23.90.95';
+import { правкаПоля } from './player-edits.js?v=23.90.95';
 
 const ПОЛЕ = 'hud_phone_hand';
 export const СПОСОБЫ = {

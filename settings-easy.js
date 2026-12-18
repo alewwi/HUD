@@ -21,12 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.90.94';
-import { escapeHtml } from './utils.js?v=23.90.94';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.94';
-import { т } from './i18n.js?v=23.90.94';
-import { выборСводки } from './summary-fields.js?v=23.90.94';
-import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.94';
+import { settings, defaultSettings } from './settings.js?v=23.90.95';
+import { escapeHtml } from './utils.js?v=23.90.95';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.90.95';
+import { т } from './i18n.js?v=23.90.95';
+import { выборСводки } from './summary-fields.js?v=23.90.95';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.90.95';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -320,7 +320,7 @@ export const ЗАВИСИМЫЕ = [
   ['hud-life-to-model', 'hud-enable-life', 1], ['hud-sleep-norm', 'hud-enable-life', 1], ['hud-consistency-check', 'hud-enable-life', 0],
   ['hud-combat-prompt', 'hud-enable-combat', 1],
   // Телефон выключен — его настройки приглушены (экраны — рядом, ЗАВИСИМЫЕ_РЯДЫ).
-  ...['hud-phone-owner', 'hud-phone-away', 'hud-phone-st-link', 'hud-phone-float', 'hud-phone-chat-avatars', 'hud-user-chat'].map(id => [id, 'hud-enable-phone', 0]),
+  ...['hud-phone-owner', 'hud-phone-away', 'hud-phone-st-link', 'hud-phone-float', 'hud-phone-chat-avatars', 'hud-user-chat', 'hud-home-cutoffs'].map(id => [id, 'hud-enable-phone', 0]),
   ['hud-enable-economy', 'hud-enable-world', 1], ['hud-enable-events', 'hud-enable-world', 1], ['hud-factions', 'hud-enable-world', 1],
   ['hud-enable-city', 'hud-enable-world', 1], ['hud-enable-horoscope', 'hud-enable-world', 1],
   ['hud-holiday-reminder', 'hud-holiday-gen', 1],
@@ -551,7 +551,7 @@ const переходы = new WeakMap();
 async function ещёСовпадения(корень, слова, список, итог, найдено) {
   const связь = переходы.get(корень);
   if (!связь) return;
-  const [кат, деревья] = await Promise.all([import('./assistant-settings.js?v=23.90.94'), import('./settings-deep.js?v=23.90.94')]);
+  const [кат, деревья] = await Promise.all([import('./assistant-settings.js?v=23.90.95'), import('./settings-deep.js?v=23.90.95')]);
   if (!список.isConnected) return;
   деревья.собратьДеревья();
   const элементы = new Map();

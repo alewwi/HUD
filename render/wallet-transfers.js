@@ -12,9 +12,9 @@
 // операцию (тот же знак и сумма), HUD показывает её сам и поправляет баланс.
 // Только на экране: текст сообщений и снимок для модели не меняются.
 
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.94';
-import { namesLikelySame, именемОт } from '../names.js?v=23.90.94';
-import { поВремениСверху } from './msg-feed.js?v=23.90.94';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.95';
+import { namesLikelySame, именемОт } from '../names.js?v=23.90.95';
+import { поВремениСверху } from './msg-feed.js?v=23.90.95';
 
 const текст = (v) => String(v ?? '').trim();
 
@@ -33,9 +33,14 @@ const ПУСТО = /^(?:|empty|none|null|unknown)$/i;
 /** «-1 500», «+12000», «−450 ₽» → число со знаком или null. */
 export function суммаОперации(v) {
   const s = текст(v).replace(/[\s  ]/g, '').replace(/[−–—]/g, '-');
-  const м = s.match(/^([+-]?)(\d+(?:[.,]\d+)?)/);
+  const м = s.match(/^([+-]?)(\d[\d.,]*)/);
   if (!м) return null;
-  const n = Number(м[2].replace(',', '.'));
+  // «1,250.00» и «12.500» — разряды, а не доли: иначе на счету был бы один доллар.
+  let ч = м[2].replace(/[.,]+$/, '');
+  const т = ч.lastIndexOf('.'), з = ч.lastIndexOf(',');
+  if (т >= 0 && з >= 0) { const д = Math.max(т, з); ч = ч.slice(0, д).replace(/[.,]/g, '') + '.' + ч.slice(д + 1); }
+  else if (/^[1-9]\d{0,2}(?:[.,]\d{3})+$/.test(ч)) ч = ч.replace(/[.,]/g, '');
+  const n = Number(ч.replace(',', '.'));
   return Number.isFinite(n) ? (м[1] === '-' ? -n : n) : null;
 }
 
