@@ -12,31 +12,31 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.90.96';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.96';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.96';
-import { безЧужихПереписок } from './phone-foreign.js?v=23.90.96';
+import { settings } from './settings.js?v=23.90.97';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.90.97';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.97';
+import { безЧужихПереписок } from './phone-foreign.js?v=23.90.97';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.90.96';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.96';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.96';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.96';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.90.96';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.96';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.90.96';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.96';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.96';
-import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.96';
-import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.96';
-import { убранноеИзЗаживления } from './turn-notes.js?v=23.90.96';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.96';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.90.96';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.96';
+import { тМодели as т } from './i18n.js?v=23.90.97';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.90.97';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.90.97';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.90.97';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.90.97';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.90.97';
+import { упомянутВТексте, названЛасково, namesLikelySame } from './names.js?v=23.90.97';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.90.97';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.90.97';
+import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.90.97';
+import { заживлениеИзПрошлого } from './render/carryover.js?v=23.90.97';
+import { убранноеИзЗаживления } from './turn-notes.js?v=23.90.97';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.90.97';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.90.97';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.90.97';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.90.96';
-import { составСнимка } from './cast.js?v=23.90.96';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.90.96';
-import { желаниеВТексте } from './body-cues.js?v=23.90.96';
+import { применитьРучнойПол } from './manual-gender.js?v=23.90.97';
+import { составСнимка } from './cast.js?v=23.90.97';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.90.97';
+import { желаниеВТексте } from './body-cues.js?v=23.90.97';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -184,16 +184,20 @@ const началоМеста = (v) => {
   return части.length >= 3 ? части.slice(0, -1).slice(0, 3) : части;
 };
 const однаСцена = (а, б) => а.length > 0 && б.length > 0 && а.slice(0, Math.min(а.length, б.length)).every((ч, i) => ч === б[i]);
+// Проза сообщения: без HUD и без размышлений модели.
+const безСлужебного = (т) => заменитьHudБлоки(String(т || ''), ' ').replace(РАССУЖДЕНИЯ, ' ');
 /**
  * Кто из персонажей снимка вне сцены: не главный персонаж карточки, не назван
  * в последних сообщениях, не там же, где {{user}} или главный, не в близости.
- * При трёх персонажах и меньше — никто: короче почти не станет.
+ * Имена ищем в самой прозе: в блоке [HUD] прошлого ответа названы все, и с ним
+ * «назван» был каждый — вне сцены не оказывался никто. Когда не известно ни
+ * место {{user}}, ни место главного, сравнивать не с чем — тоже никто.
  */
 export function внеСцены(снимок, { тексты = [], главный = '' } = {}) {
   if (!объект(снимок) || settings.hudAwayShort === false) return [];
   const cs = (Array.isArray(снимок.cs) ? снимок.cs : []).filter(c => объект(c) && c.N);
-  if (cs.length <= 3) return [];
-  const текст = (Array.isArray(тексты) ? тексты : [тексты]).join('\n');
+  if (cs.length < 2) return [];
+  const текст = (Array.isArray(тексты) ? тексты : [тексты]).map(т => безСлужебного(т)).join('\n');
   const имяГлавного = имяБезПриставки(String(главный || ''));
   // Имена — без приставки карточки («THE LANTERNS  Damian Hartley»): иначе
   // сравнивалось бы первое слово, «THE».
@@ -201,12 +205,14 @@ export function внеСцены(снимок, { тексты = [], главны
   const этоГлавный = (c) => имяГлавного && (упомянутВТексте(имяГлавного, имя(c)) || упомянутВТексте(имя(c), имяГлавного));
   const места = [началоМеста(объект(снимок.us) && снимок.us.L)];
   cs.filter(этоГлавный).forEach(c => места.push(началоМеста(c.L)));
+  if (!места.some(м => м.length)) return [];
   return cs.filter(c => {
     if (этоГлавный(c)) return false;
     if (упомянутВТексте(текст, имя(c))) return false;
     const м = началоМеста(c.L);
     if (!м.length || места.some(о => однаСцена(о, м))) return false;
     if (ИДЁТ_СЦЕНА.some(k => поСути(c[k]))) return false;
+    if (названЛасково(текст, имя(c))) return false;
     return true;
   }).map(c => String(c.N));
 }
@@ -630,6 +636,9 @@ export function решитьNSFW(снимок, тексты) {
   return близостьВСнимке(снимок) || словаБлизости(тексты);
 }
 
+/** Близость и бой для «основы» кэша (prompt-cache.js): решают только настройки, не сцена. */
+export const основаПоНастройкам = () => ({ nsfw: settings.nsfwPrompt === 'always', бой: settings.enableCombat !== false && settings.combatPrompt === 'always' });
+
 /* Бой в промте — только когда он нужен (combatPrompt: 'auto'): в прошлом HUD
    бой не кончился, или в последних сообщениях опасность — выстрел, нож,
    драка, погоня, — или свежая рана. В мирных ходах блок не стоит ничего. */
@@ -847,7 +856,7 @@ const НАЗВАНИЯ_ПОЛЕЙ = {
   T: 'time', Wt: 'weather', Dt: 'date', At: 'atmosphere', Md: 'mood',
   N: 'name', A: 'age', C: 'clothing', Ap: 'appearance', R: 'role', B: 'body and mind', H: 'health', Ill: 'illnesses and injuries',
   Prg: 'pregnancy', Mns: 'cycle', Ph: 'physiology', L: 'location', Th: 'thought', K: 'key thoughts', Ex: 'expectation vs reality',
-  D: 'hidden subtext', I: 'inventory', G: 'goals', S: 'schedule', Rl: 'relationships', Mm: 'memories', Fl: 'flags', Bt: 'bets', Jl: 'jealousy',
+  D: 'hidden subtext', I: 'inventory', G: 'goals', S: 'schedule', Rl: 'relationships', get Mm() { return settings.carryOver === false || !(Number(settings.carryTurns ?? 20) > 0) ? 'memories' : 'memories (the latest; HUD keeps the earlier ones)'; }, Fl: 'flags', Bt: 'bets', Jl: 'jealousy',
   St: 'status', Eo: 'exposure', X: 'conflict', Ln: 'lines', Tr: 'trust', TrP: 'trust pace', TrH: 'what heals a trust wound', Fr: 'fears', Mrk: 'body marks',
   SxL: 'last encounter', SxC: 'sex count', SxR: 'sex regularity', SxV: 'sex review', SS: 'scene phase', Pos: 'position', Rnd: 'round',
   Dur: 'duration', Prt: 'protection', Org: 'orgasm readiness', Vit: 'vitals', Snd: 'sounds', BM: 'body map', W: 'intimate state',
