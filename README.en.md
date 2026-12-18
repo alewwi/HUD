@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.99-omega.1**
+Test branch `omegaverse` — **23.90.100-omega.1**
+
+- On the way: the order note and its items as separate cards, and the order sheet can be pulled up over the map. Water bills and order addresses are fixed.
 
 - Tavern notification icons are no longer tiled over the text.
 

@@ -4,6 +4,19 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.100-omega.1 — 2026-12-18
+
+- New: “Order note” as a separate card in the On the way app. If the model wrote what to pass on to the courier, the driver or the service (“staff entrance, leave with security”), you see it in the order, and the order has a “note” label in the list. For a surprise order only the person who ordered it sees the note.
+- New: “Order items” as a separate card. Every item has its own line with a picture and quantity, and a long list folds.
+- New: the sheet of an order, a ride or a call can be pulled up. It covers the map and shows everything at once. To go back, pull it down or tap “To the map”. Handy on a narrow phone screen.
+- New: a “Note for the courier” field in the courier form. What you write there goes both into the order and into the note for the model.
+- Fixed: a rate like 0.014 per gallon was read as 14, so the water bill in Home grew to tens of thousands. Small rates are no longer rounded to cents on screen.
+- Fixed: a purchase made today with a time (“19:45”) was listed under “Yesterday” in the Wallet.
+- Fixed: after a reply was edited or swiped, On the way could keep showing the old order if the new text had the same length.
+- Fixed: a second order to the same address and two similar orders in one reply merged into one. And an order that the model copies from reply to reply no longer turns into a new one.
+- Fixed: a long list of order items was cut off, and commas inside brackets split the names.
+- Fixed: if an address goes from the country down to the house (“USA, state, city, street, house”), the order was on its way “to the country”. Now the street and the house are shown.
+
 ## 23.90.99-omega.1 — 2026-12-18
 
 - Fixed: in 23.90.98, with some Tavern themes, notification icons were tiled across the whole background and made the text hard to read.

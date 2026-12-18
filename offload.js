@@ -26,9 +26,9 @@
 // Файлы: user/files/hud-offload-<персонаж>-<0…f>.json, 16 кусков по первой
 // цифре ключа: при возврате одного хода читается одна шестнадцатая.
 
-import { hudБлоки, extractHudBlock, заглушкиHUD, заглушкаHUD, развернутьЗаглушки, естьЗаглушкаHUD } from './hud-block.js?v=23.90.99-omega.1';
+import { hudБлоки, extractHudBlock, заглушкиHUD, заглушкаHUD, развернутьЗаглушки, естьЗаглушкаHUD } from './hud-block.js?v=23.90.100-omega.1';
 
-import { settings } from './settings.js?v=23.90.99-omega.1';
+import { settings } from './settings.js?v=23.90.100-omega.1';
 
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
 
@@ -107,6 +107,9 @@ async function записатьКусок(имя, д) {
   const r = await fetch('/api/files/upload', { method: 'POST', headers: заголовки, body: JSON.stringify({ name: имя, data: вBase64(JSON.stringify(д)) }) });
   if (!r.ok) throw new Error('файл ' + имя + ' не записался: HTTP ' + r.status);
 }
+
+/** Сколько блоков уже загружено: кэшам разборов — метка «пора перечитать». */
+export const загруженоБлоков = () => блоки.size;
 
 /** Текст с метками разгрузки → с полными блоками там, где они загружены. */
 export function развернутьHUD(текст) {
@@ -311,8 +314,8 @@ export async function разгрузитьЧат({ оставить = ОСТАВ
 
   // 1. Летопись — до разгрузки: архив по истории берёт из неё ходы, если
   //    файла с блоками почему-то не окажется.
-  const Л = await import('./chronicle-store.js?v=23.90.99-omega.1');
-  const { ключСообщения } = await import('./chronicle.js?v=23.90.99-omega.1');
+  const Л = await import('./chronicle-store.js?v=23.90.100-omega.1');
+  const { ключСообщения } = await import('./chronicle.js?v=23.90.100-omega.1');
   await Л.пополнитьЛетопись({ все: true, сразу: true });
   if (!(await Л.сохранитьЛетописьСейчас())) throw new Error('летопись не сохранилась');
   const летопись = await Л.летописьЧата();

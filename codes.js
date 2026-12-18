@@ -57,7 +57,7 @@ const ПОЛЯ_ТЕЛЕФОНА = {
   notes: { ti: 'title', tm: 'time', tx: 'text', ftr: 'footer', ft: 'footer' },
   maps: { pl: 'place', nte: 'note', nt: 'note' },
   calendar: { dt: 'date', ti: 'title', kd: 'kind', tm: 'time', st: 'status', wa: 'movedFrom' },
-  orders: { kd: 'kind', sv: 'service', fr: 'from', to: 'to', ti: 'what', fo: 'forWhom', sp: 'surprise', am: 'price', tm: 'time', st: 'status', fn: 'fine' },
+  orders: { kd: 'kind', sv: 'service', fr: 'from', to: 'to', ti: 'what', fo: 'forWhom', sp: 'surprise', am: 'price', tm: 'time', st: 'status', fn: 'fine', nt: 'note', nte: 'note' },
 };
 const ШКАТУЛКА = { ow: 'owner', cl: 'calendar', wl: 'wallet', nb: 'notes', mp: 'maps', doc: 'documents', kp: 'keepsakes' };
 const ПОЛЯ_ШКАТУЛКИ = {
