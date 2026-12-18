@@ -6,9 +6,9 @@
 // lv, inc, bil, trx } }. Последний ход — кошелёк этого HUD как его показывает
 // телефон (с переводами и оплатами доставки).
 
-import { разборХода } from './carryover.js?v=23.90.99';
-import { namesLikelySame } from '../names.js?v=23.90.99';
-import { сверка, напоминания, датаСцены as датаСценыЧислом } from './wallet-plan-logic.js?v=23.90.99';
+import { разборХода } from './carryover.js?v=23.90.100';
+import { namesLikelySame } from '../names.js?v=23.90.100';
+import { сверка, напоминания, датаСцены as датаСценыЧислом } from './wallet-plan-logic.js?v=23.90.100';
 
 const ГЛУБИНА = 300;
 const список = (v) => (Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : []);
@@ -60,7 +60,7 @@ export function ходыКошелька(mesId, владелец, кошелёк
     const w = d && кошелёкХода(d, владелец);
     const дата = d && d.scene && d.scene['Дата'];
     if (!w || !дата) continue;
-    ходы.push({ dt: строка(дата), wl: кодыКошелька(w), j });
+    ходы.push({ dt: строка(дата), hm: строка(d.scene['Время']), wl: кодыКошелька(w), j });
   }
   ходы.reverse();
   // Кошелёк из Phone-ST (phone-st-link.js): все операции приходят разом, у
@@ -102,7 +102,9 @@ export function ходыКошелька(mesId, владелец, кошелёк
     const д = new Date(t), начало = `01.${String(д.getUTCMonth() + 1).padStart(2, '0')}.${д.getUTCFullYear()}`;
     итог = { ...итог, bills: итог.bills.map(п => (п.__phoneST ? { ...п, since: начало } : п)) };
   }
-  ходы.push({ dt: строка(датаСцены), wl: кодыКошелька(итог) });
+  let hm = '';
+  try { const d = Number.isInteger(mesId) && чат[mesId] ? разборХода(чат[mesId]) : null; hm = строка(d && d.scene && d.scene['Время']); } catch (_) { /* без времени — по дню */ }
+  ходы.push({ dt: строка(датаСцены), hm, wl: кодыКошелька(итог) });
   return ходы;
 }
 

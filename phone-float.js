@@ -15,10 +15,10 @@
 // Собирается только открытое окно; закрытое держит одну кнопку и значок
 // непрочитанных.
 
-import { settings } from './settings.js?v=23.90.99';
-import { телефонИгрокаВторым, телефонВОтсутствие, второйПоНастройке, владелецТелефона } from './phone-owner.js?v=23.90.99';
-import { непрочитанные } from './render/msg-feed.js?v=23.90.99';
-import { namesLikelySame } from './names.js?v=23.90.99';
+import { settings } from './settings.js?v=23.90.100';
+import { телефонИгрокаВторым, телефонВОтсутствие, второйПоНастройке, владелецТелефона } from './phone-owner.js?v=23.90.100';
+import { непрочитанные } from './render/msg-feed.js?v=23.90.100';
+import { namesLikelySame } from './names.js?v=23.90.100';
 
 // Из index.js (геттеры — значения живые): getStContextSafe, saveSettings,
 // readCardUiState, applyCardUiState, собратьКарточкуПанели,

@@ -2,10 +2,10 @@
 // счётчики-барабаны, конверты счетов и годовой перерасчёт. Логика —
 // home-logic.js, данные из чата — home-feed.js, стиль — css/home.css.
 // Подписи по-русски, английский — словарь i18n-en.js.
-import { ВИДЫ } from './home-logic.js?v=23.90.99';
-import { щиток, отключено, безЧегоДома, кнопкаОплаты, нажалиРубильник, уведомленияДома } from './home-panel.js?v=23.90.99';
-import { escapeHtml } from '../utils.js?v=23.90.99';
-import { язык } from '../i18n.js?v=23.90.99';
+import { ВИДЫ } from './home-logic.js?v=23.90.100';
+import { щиток, отключено, безЧегоДома, кнопкаОплаты, нажалиРубильник, уведомленияДома } from './home-panel.js?v=23.90.100';
+import { escapeHtml } from '../utils.js?v=23.90.100';
+import { язык } from '../i18n.js?v=23.90.100';
 
 const esc = (s) => escapeHtml(String(s ?? ''));
 const МЕС = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
@@ -27,10 +27,12 @@ const ВАЛЮТЫ = {
 const СИМВОЛЫ = { '$': 'USD', 'us$': 'USD', 'usd': 'USD', 'a$': 'AUD', 'aud': 'AUD', 'c$': 'CAD', 'cad': 'CAD', '€': 'EUR', 'eur': 'EUR',
   '₽': 'RUB', 'руб': 'RUB', 'руб.': 'RUB', 'р.': 'RUB', 'rub': 'RUB', '£': 'GBP', 'gbp': 'GBP', '¥': 'JPY', 'jpy': 'JPY', 'иен': 'JPY' };
 /** Деньги в валюте кошелька: «$84.69», «5 445 ₽», «84,69 €», «120.50 кредитов». */
-export function деньги(n, валюта) {
+export function деньги(n, валюта, тариф = false) {
   const код = ВАЛЮТЫ[валюта] ? валюта : СИМВОЛЫ[String(валюта || '').trim().toLowerCase()];
   const в = ВАЛЮТЫ[код] || { до: '', после: валюта ? ' ' + String(валюта).trim() : '' };
   const англ = в.до && !в.после;
+  // Тариф вроде $0.014 за галлон до сотых не округляем: иначе «3 923 × $0.01» не сходится с итогом.
+  if (тариф && n > 0 && n < 1) return в.до + n.toLocaleString(англ ? 'en-US' : 'ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + в.после;
   const s = Math.abs(n).toLocaleString(англ ? 'en-US' : 'ru-RU', (в.целые || Math.abs(n) >= 10000) && Math.abs(n) >= 100
     ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return (n < 0 ? '−' : '') + в.до + s + в.после;
@@ -174,7 +176,7 @@ function конверт(к, валюта, i, св, оплата) {
   const штамп = старый ? деньМес(старый.срок) : к.статус === 'ok' && к.оплаты.length ? деньМес(к.оплаты[к.оплаты.length - 1].t)
     : к.статус === 'other' ? '' : деньМес(к.срок);
   const строки = к.строки.map(s => `<li><span>${esc(s.что)}${s.кол !== undefined && s.у && s.у.способ !== 'area'
-    ? `<small>${числоРу(s.кол, s.кол < 20 ? 1 : 0)} ${esc(s.ед)} × ${esc(деньги(s.цена, валюта))}${s.фикс ? ` + ${esc(деньги(s.фикс, валюта))} абон.` : ''}</small>`
+    ? `<small>${числоРу(s.кол, s.кол < 20 ? 1 : 0)} ${esc(s.ед)} × ${esc(деньги(s.цена, валюта, true))}${s.фикс ? ` + ${esc(деньги(s.фикс, валюта))} абон.` : ''}</small>`
     : s.виды ? `<small>${перечень(s.виды, ', ')}</small>`
     : s.подпись ? `<small>${esc(s.подпись)}</small>` : ''}</span><b>${s.сумма ? esc(деньги(s.сумма, валюта)) : '—'}</b></li>`).join('');
   const оплаты = к.оплаты.map(о => `<li class="is-paid"><span>Оплата ${деньМес(о.t)}<small>${esc(о.ti)}</small></span><b>${esc(деньги(о.n, валюта))}</b></li>`).join('');

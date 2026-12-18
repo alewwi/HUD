@@ -10,16 +10,16 @@
 // голосового, переключили на обычное и обратно — она на месте. В строку
 // уходит только то, что относится к выбранному виду.
 
-import { т } from './i18n.js?v=23.90.99';
+import { т } from './i18n.js?v=23.90.100';
 import {
   формаЗначения, подписьКлюча, разобратьМетки, собратьМетки, разобратьСписок, собратьСписок, разобратьЧасти, собратьЧасти,
   разобратьДоверие, собратьДоверие, разобратьСообщениеПравки, собратьСообщение, ВИДЫ_СООБЩЕНИЯ, СТАТУСЫ_СООБЩЕНИЯ, пусто,
-} from './block-edit.js?v=23.90.99';
-import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.90.99';
-import { перевестиМетку } from './utils.js?v=23.90.99';
-import { магияВМире } from './era.js?v=23.90.99';
-import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.90.99';
-import { кодСтадии } from './misunderstandings.js?v=23.90.99';
+} from './block-edit.js?v=23.90.100';
+import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.90.100';
+import { перевестиМетку } from './utils.js?v=23.90.100';
+import { магияВМире } from './era.js?v=23.90.100';
+import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.90.100';
+import { кодСтадии } from './misunderstandings.js?v=23.90.100';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const эл = (тег, класс = '', текст = '') => {
