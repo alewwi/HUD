@@ -1130,7 +1130,7 @@ settings.tempoView = 'xray';
       Нст.defaultSettings.hudRetryDouble === false && рег.includes('if (settings.hudRetryDouble === true && повторЕсли(data, извлечь)')
       && настрUI.includes("галка('hud-retry-double', settings.hudRetryDouble === true,") && настрUI.includes('settings.hudRetryDouble = e.target.checked === true')
       // В «Быстром старте» — виден и в «Основных»; в «Перегенерации HUD» — ссылка на неё.
-      && /\$\{разметкаБыстрогоСтарта\(\)\}\s*\$\{галка\('hud-retry-double'/.test(настрUI) && настрUI.includes('data-qs-go="hud-retry-double"'));
+      && /\$\{разметкаМодели\(\)\}\s*\$\{галка\('hud-retry-double'/.test(настрUI) && настрUI.includes('data-qs-go="hud-retry-double"'));
     проверить('реген: штрафы за повторы — 0, профиль отдаёт сырой ответ', рег.includes("['frequency_penalty', 'presence_penalty'].forEach") && рег.includes('extractData: false'));
     const Сн = await модуль('hud-snapshot.js');
     const сПоворотом = '[HUD]\n```json\n{"sc":{"T":"10:00","Tw":"ttl: Дым; hap: она вышла из дыма"}}\n```\n[/HUD]';

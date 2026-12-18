@@ -11,10 +11,10 @@
 //     настройки» (код и название) и словарь вопросиков (что это).
 // Слева оглавление по разделам, сверху поиск по всему тексту.
 
-import { английский, т } from './i18n.js?v=23.90.95-species.1';
-import { escapeHtml } from './utils.js?v=23.90.95-species.1';
-import { TAB_HELP, findTermHelp } from './help.js?v=23.90.95-species.1';
-import { КАТАЛОГ } from './deep-fields.js?v=23.90.95-species.1';
+import { английский, т } from './i18n.js?v=23.90.96-species.1';
+import { escapeHtml } from './utils.js?v=23.90.96-species.1';
+import { TAB_HELP, findTermHelp } from './help.js?v=23.90.96-species.1';
+import { КАТАЛОГ } from './deep-fields.js?v=23.90.96-species.1';
 
 let открыто = false;
 const э = (s) => escapeHtml(String(s ?? ''));
@@ -97,8 +97,6 @@ function пунктыУровня(корень) {
       // Служебные кнопки панели («?», «Подробнее», картинка, переключатель плитки) — не настройки.
       if (ребёнок.hidden || ребёнок.matches('.hud-ava-list, [data-guide-skip], .hud-set-q, .hud-set-more, .hud-shot, .hud-sw')) continue;
       if (ребёнок.matches('details.hud-set-group')) { out.push(группаНастроек(ребёнок)); continue; }
-      // Подзаголовок внутри подгруппы («Владелец», «Экраны») — и в гайде подзаголовок.
-      if (ребёнок.matches('.hud-set-subhead')) { const т = чисто(ребёнок.textContent); if (т) out.push(`<li class="hud-guide-subhead">${э(т)}</li>`); continue; }
       if (ребёнок.matches('label.hud-set-check, label')) { out.push(пунктНастройки(ребёнок)); continue; }
       if (ребёнок.matches('button, .menu_button, .hud-set-tool-btn')) { const имя = подписьЭлемента(ребёнок); if (имя) out.push(`<li><b>${э(имя)}</b>${ребёнок.title ? ` — ${э(чисто(ребёнок.title))}` : ''}</li>`); continue; }
       if (ребёнок.matches('.hud-set-note, [data-guide-note]')) { const т = чисто(ребёнок.textContent); if (т) out.push(`<li class="hud-guide-note">${э(т)}</li>`); continue; }

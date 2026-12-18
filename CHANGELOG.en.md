@@ -4,6 +4,16 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.96-species.1 — 2026-12-18
+
+- Settings no longer open all at once. Open a group and you see the main things, while the rest sits in folded sections: unfold the one you need. For example, Phone has separate sections for someone else’s phone, avatars in chats, home debts and Phone-ST. All long groups work this way.
+- A folded section shows its current state on the right: “on”, “off” or the chosen option, such as “What world · Modern”. No need to unfold it just to check.
+- Quick start is half as long: the world, the choice of model and “Something wrong?” are folded into their own sections, and the four questions stay in view.
+- Settings search unfolds the section where it found a match and puts everything back afterwards. Searching for a section name (“holidays”) shows everything inside it.
+- Fixed: search found the custom frequency fields in the living details but left them inside a closed fold.
+- Fixed: jumping from search to “Load a translation” in the basic view showed nothing.
+- Fixed: the “Connection” lists and icon-only buttons had no name for the assistant, so it could not refer to them.
+
 ## 23.90.95-species.1 — 2026-12-18
 
 - New: cut-offs for debts in Home. If nobody in the story pays for internet, power, gas or hot water, a warning with a date comes first, then the service is cut off, and it comes back the same day the whole debt is paid. Before, an overdue bill led to nothing.
