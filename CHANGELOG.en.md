@@ -4,6 +4,10 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.90.99-omega.1 — 2026-12-18
+
+- Fixed: in 23.90.98, with some Tavern themes, notification icons were tiled across the whole background and made the text hard to read.
+
 ## 23.90.98-omega.1 — 2026-12-18
 
 - Fixed: HUD cards got squeezed across the whole chat — no paddings, tabs stuck together — when the model put an HTML panel into a reply and the panel's styles zeroed every padding. Such styles now affect only the message text and the panel itself. This works together with the “🛡️ The Tavern theme doesn't repaint the HUD” setting, which is on by default.

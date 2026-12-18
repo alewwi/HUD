@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.98-omega.1**
+Test branch `omegaverse` — **23.90.99-omega.1**
+
+- Tavern notification icons are no longer tiled over the text.
 
 - HTML panels in model replies no longer squeeze the HUD card.
 

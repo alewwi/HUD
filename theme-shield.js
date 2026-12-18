@@ -24,16 +24,20 @@
 // когда Таверна ставит другую тему, лист пересоздаётся, и мы проходим его снова.
 // Настройка shieldThemeCss (по умолчанию включена); выключение возвращает всё.
 
-import { settings } from './settings.js?v=23.90.98-omega.1';
+import { settings } from './settings.js?v=23.90.99-omega.1';
 
 /** Где живёт HUD: карточка в чате, плавающий телефон, боковая панель. */
 export const ОБЛАСТЬ_HUD = '.hud-os-card, .hud-pf, #hud-side';
 // Мимо и самих корней HUD: `.mes_text div` попадал в карточку (она тоже div),
 // и с весом id из :not() его !important было уже не перебить — так тема
 // растягивала текст HUD по ширине.
-// :where — чтобы вес правила остался прежним: с весом id из списка `* { padding: 0 }`
-// перебил бы собственные отступы той же плашки.
-const ИСКЛЮЧЕНИЕ = `:not(:where(${ОБЛАСТЬ_HUD}, :is(${ОБЛАСТЬ_HUD}) *))`;
+const ИСКЛЮЧЕНИЕ = `:not(:is(${ОБЛАСТЬ_HUD}), :is(${ОБЛАСТЬ_HUD}) *)`;
+// Для <style> внутри сообщений — :where, вес правила остаётся прежним: с весом id
+// из списка `* { padding: 0 }` перебил бы собственные отступы той же плашки.
+// Теме — только прежний вариант: на его вес уже опирается вид тем. В 23.90.98 он
+// сменился на :where, и `#toast-container > div { background: … !important }`
+// перестал перебивать значок уведомления — тот лёг плиткой по всему фону.
+const ТИХОЕ_ИСКЛЮЧЕНИЕ = `:not(:where(${ОБЛАСТЬ_HUD}, :is(${ОБЛАСТЬ_HUD}) *))`;
 const СТАРЫЕ_ПСЕВДОЭЛЕМЕНТЫ = [':before', ':after', ':first-line', ':first-letter'];
 const НЕ_ТРОГАТЬ_ТЕГИ = new Set(['html', 'body', 'head']);
 
@@ -90,26 +94,27 @@ function естьКлассИлиId(звено) {
 /**
  * Один селектор темы → тот же, но мимо HUD; null — если трогать не нужно.
  * `.mes_text b` → `.mes_text b:not(:is(.hud-os-card, …) *)`.
+ * вСообщении — правило из <style> самого сообщения: вес не меняется.
  */
-export function заслонитьСелектор(селектор) {
+export function заслонитьСелектор(селектор, вСообщении = false) {
   const s = String(селектор || '').trim();
-  if (!s || /hud/i.test(s) || s.includes('&') || s.includes(ИСКЛЮЧЕНИЕ)) return null;
+  if (!s || /hud/i.test(s) || s.includes('&')) return null;
   const н = началоПоследнегоЗвена(s);
   const звено = s.slice(н);
   const п = началоПсевдоэлемента(звено);
   const основа = звено.slice(0, п);
   // Голый ::before после пробела — это *::before, он достаёт и HUD; одиночный ::selection не трогаем.
-  if ((!основа && !н) || естьКлассИлиId(основа)) return null;
+  if ((!основа && !(вСообщении && н)) || естьКлассИлиId(основа)) return null;
   if (основа.toLowerCase().startsWith(':root')) return null;
   const тег = (основа.match(/^[a-z][a-z0-9-]*/i) || [''])[0].toLowerCase();
   if (НЕ_ТРОГАТЬ_ТЕГИ.has(тег)) return null;
-  return s.slice(0, н) + основа + ИСКЛЮЧЕНИЕ + звено.slice(п);
+  return s.slice(0, н) + основа + (вСообщении ? ТИХОЕ_ИСКЛЮЧЕНИЕ : ИСКЛЮЧЕНИЕ) + звено.slice(п);
 }
 
 /** Весь selectorText правила → новый текст или null, если ничего не меняется. */
-export function заслонитьПравило(текст) {
+export function заслонитьПравило(текст, вСообщении = false) {
   let менялось = false;
-  const части = разбитьСелекторы(текст).map(ч => { const н = заслонитьСелектор(ч); if (н) { менялось = true; return н; } return ч; });
+  const части = разбитьСелекторы(текст).map(ч => { const н = заслонитьСелектор(ч, вСообщении); if (н) { менялось = true; return н; } return ч; });
   return менялось ? части.join(', ') : null;
 }
 
@@ -132,12 +137,12 @@ function вернутьВсё() {
 }
 
 // Правила одного листа → [правило, прежний selectorText] для тех, что теперь обходят HUD.
-function заслонитьЛист(sheet) {
+function заслонитьЛист(sheet, вСообщении = false) {
   const итог = [];
   let правила;
   try { правила = sheet.cssRules; } catch (_) { return итог; }
   обойти(правила, (п) => {
-    const н = заслонитьПравило(п.selectorText);
+    const н = заслонитьПравило(п.selectorText, вСообщении);
     if (!н) return;
     const было = п.selectorText;
     try { п.selectorText = н; } catch (_) { return; }
@@ -164,7 +169,7 @@ let листыЧата = new WeakMap();   // пройденный лист → �
 function пройтиСообщения() {
   for (const эл of стилиЧата || []) {
     const sheet = эл.sheet;
-    if (sheet && !листыЧата.has(sheet)) листыЧата.set(sheet, заслонитьЛист(sheet));
+    if (sheet && !листыЧата.has(sheet)) листыЧата.set(sheet, заслонитьЛист(sheet, true));
   }
 }
 
