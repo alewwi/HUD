@@ -153,6 +153,19 @@ export const defaultSettings = {
   // широкого экрана: { wide: {x, y}, narrow: {x, y} }; null — у правого края.
   phoneFloat: 'off',
   phoneFloatPos: null,
+  // Чем рисовать фото в телефоне (photo-engine.js): 'auto' — что настроено
+  // (расширение, Таверна, Phone-ST), 'ext' | 'tavern' | 'fork' — только этим.
+  photoDrawer: 'auto',
+  // Людей на новых фото одевать как в карточке HUD, если одежда подходит к снимку.
+  photoOutfit: true,
+  // Кто пишет промпт для фото и что он видит (photo-context.js). Профиль пуст — тот же,
+  // что у HUD; токены 0 — длина ответа из Таверны. Справка уходит целиком, без обрезки.
+  photoProfileId: '',
+  photoMaxTokens: 4096,
+  photoIncludeCard: false,
+  photoIncludePersona: false,
+  photoLorebooks: [],
+  photoLoreAll: false,
   enableIntercepts: true,
   enableDiary: true,
   // Сколько за ход (Глубокая настройка → Сколько за ход, deep-fields.js):
@@ -254,6 +267,9 @@ export const defaultSettings = {
   // Приметы беременности в живых деталях (body-cues.js, группа cuep и живот
   // в близости). Выключено — ни одной, остальные живые детали как были.
   pregnancyCues: true,
+  // Малыш в живых деталях (kid-notes.js, группы cuk и cuku): вехи, голод, сон,
+  // зубки, колики и недосып родителей.
+  kidCues: true,
   // Живые детали близости (body-cues.js, группа cx): желание, оргазм, долгая
   // сцена, после — только когда часть про близость уходит модели.
   enableIntimacyCues: true,

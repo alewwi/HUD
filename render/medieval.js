@@ -12,16 +12,17 @@
 // Переключение разделов шкатулки — на радиокнопках и CSS, без скриптов:
 // карточка HUD перерисовывается целиком, и состояние не нужно восстанавливать.
 
-import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue } from '../utils.js?v=23.90.100-omega.1';
-import { английский } from '../i18n.js?v=23.90.100-omega.1';
-import { settings } from '../settings.js?v=23.90.100-omega.1';
-import { явнаяМагия, приземлённое } from '../era.js?v=23.90.100-omega.1';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.100-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.100-omega.1';
-import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.90.100-omega.1';
-import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.90.100-omega.1';
-import { видБлока } from './views.js?v=23.90.100-omega.1';
-import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.90.100-omega.1';
+import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue } from '../utils.js?v=23.91.0-omega.1';
+import { английский } from '../i18n.js?v=23.91.0-omega.1';
+import { settings } from '../settings.js?v=23.91.0-omega.1';
+import { явнаяМагия, приземлённое } from '../era.js?v=23.91.0-omega.1';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.0-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.0-omega.1';
+import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.91.0-omega.1';
+import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.91.0-omega.1';
+import { видБлока } from './views.js?v=23.91.0-omega.1';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.0-omega.1';
+import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.91.0-omega.1';
 
 const т = (v) => defeatWI(escapeHtml(String(v ?? '')));
 
@@ -80,7 +81,7 @@ function buildLetters(letters, owner) {
     прошлыйГерб = воск.герб;
     // Адресат во входящем нужен, только если письмо не самому владельцу.
     const чужойАдресат = !исходящее && l.to && !(owner && namesLikelySame(l.to, owner)) ? l.to : '';
-    return `<details class="hud-letter st-${с.ключ} ${исходящее ? 'is-out' : 'is-in'}${воск.класс}"${воск.атр}${запечатано ? '' : ' open'}>
+    return `<details${гдеПункт('lt', [l.from, l.to, l.time].filter(Boolean).join('|'))} class="hud-letter st-${с.ключ} ${исходящее ? 'is-out' : 'is-in'}${воск.класс}"${воск.атр}${запечатано ? '' : ' open'}>
       <summary class="hud-letter-head">
         ${печать(цвет, первая(l.from), запечатано ? 'is-whole' : 'is-broken')}
         <span class="hud-letter-who">
@@ -291,6 +292,8 @@ function buildKeeps(keeps) {
 }
 
 // --- Виды разделов (render/medieval-views.js) ---------------------------------------
+// Где разделы шкатулки лежат в HUD — для карандаша (edit-target.js).
+const РАЗДЕЛ_В_HUD = { letters: ['lt'], almanac: ['sm', 'cl'], purse: ['sm', 'wl'], notes: ['sm', 'nb'], map: ['sm', 'mp'], docs: ['sm', 'doc'], keeps: ['sm', 'kp'] };
 const КЛЮЧ_ВИДА_РАЗДЕЛА = { almanac: 'casketAlmanacView', notes: 'casketNotesView', letters: 'casketLettersView', docs: 'casketDocsView', keeps: 'casketKeepsView' };
 function лунаСцены(sceneDate) {
   const дм = parseDayMonth(sceneDate);
@@ -354,7 +357,7 @@ export function buildCasketHTML(satchel, letters, uid, isChecked, fallbackOwner,
     });
     if (свой) р.body = свой;
   }
-  const виды = разделы.map(р => `<section class="hud-cask-view" data-cask-view="${р.id}">${р.body}</section>`).join('');
+  const виды = разделы.map(р => `<section class="hud-cask-view" data-cask-view="${р.id}"${гдеПравка(...РАЗДЕЛ_В_HUD[р.id])}>${р.body}</section>`).join('');
   return `<div class="hud-tab-content ${isChecked ? 'active' : ''}" id="content-${uid}">
     <div class="hud-cask${чары ? ' is-arcane' : ''}${земля ? ' is-grounded' : ''}${толькоПисьма ? ' is-letters' : ''}">
       ${радио}
@@ -387,6 +390,9 @@ export function hudHasMeaningfulOverheard(items) {
   return Array.isArray(items) && items.some(i => i && ((i.lines || []).some(hudHasMeaningfulValue) || hudHasMeaningfulValue(i.where)));
 }
 
+// Слова, по которым карандаш узнаёт подслушанное: где и первая реплика.
+const приметы = (o) => [o.where, String((o.lines || [])[0] ?? '').replace(/^[^:]{1,40}:\s*/, '')].map(x => String(x ?? '').replace(/\|/g, ' ').slice(0, 60)).filter(Boolean).join('|');
+
 export function buildOverheardHTML(items, uid, isChecked) {
   const список = Array.isArray(items) ? items : [];
   const карточки = список.map(o => {
@@ -398,7 +404,7 @@ export function buildOverheardHTML(items, uid, isChecked) {
       ${o.how ? `<em>${т(o.how)}</em>` : ''}
     </div>`;
     if (письмо) {
-      return `<article class="hud-ov hud-ov-letter">${шапка}
+      return `<article class="hud-ov hud-ov-letter"${гдеПункт('ov', приметы(o))}>${шапка}
         <div class="hud-ov-sheet">
           ${печать(цветВоска(o.seal, o.from), первая(o.from), 'is-broken is-lifted')}
           <div class="hud-ov-route">${o.from ? `От ${т(o.from)}` : ''}${o.to ? ` — к ${т(o.to)}` : ''}${o.seal ? `<small>${т(o.seal)}</small>` : ''}</div>
@@ -411,7 +417,7 @@ export function buildOverheardHTML(items, uid, isChecked) {
       const цвет = HUD_AVATAR_COLORS[hudHashSeed(р.кто || '?') % HUD_AVATAR_COLORS.length];
       return `<div class="hud-ov-line" style="--who:${цвет}">${р.кто ? `<b>${т(р.кто)}</b>` : ''}<span>${р.html}</span></div>`;
     }).join('');
-    return `<article class="hud-ov hud-ov-talk">${шапка}<div class="hud-ov-script">${реплики}</div></article>`;
+    return `<article class="hud-ov hud-ov-talk"${гдеПункт('ov', приметы(o))}>${шапка}<div class="hud-ov-script">${реплики}</div></article>`;
   }).join('');
   return `<div class="hud-tab-content ${isChecked ? 'active' : ''}" id="content-${uid}">
     <div class="hud-overheard">${карточки || пусто('👂', 'Никто ни о чём не шептался')}</div>

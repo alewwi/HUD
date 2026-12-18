@@ -4,15 +4,16 @@
 // поворот сюжета, спутник карточкой и тамагочи. Всё здесь — чистые функции
 // «данные → разметка»; оформление живёт в css/extras.css.
 
-import { escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.90.100-omega.1';
-import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.90.100-omega.1';
-import { settings } from '../settings.js?v=23.90.100-omega.1';
-import { аватаркаПоИмени } from './views.js?v=23.90.100-omega.1';
-import { магияВМире } from '../era.js?v=23.90.100-omega.1';
-import { кодЯзыка } from '../i18n.js?v=23.90.100-omega.1';
-import { реальныйПортрет } from './pet-real.js?v=23.90.100-omega.1';
-import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.90.100-omega.1';
-import { правкиСвайпа, текстЗаписи } from '../player-edits.js?v=23.90.100-omega.1';
+import { escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.91.0-omega.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.0-omega.1';
+import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.91.0-omega.1';
+import { settings } from '../settings.js?v=23.91.0-omega.1';
+import { аватаркаПоИмени } from './views.js?v=23.91.0-omega.1';
+import { магияВМире } from '../era.js?v=23.91.0-omega.1';
+import { кодЯзыка } from '../i18n.js?v=23.91.0-omega.1';
+import { реальныйПортрет } from './pet-real.js?v=23.91.0-omega.1';
+import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.91.0-omega.1';
+import { правкиСвайпа, текстЗаписи } from '../player-edits.js?v=23.91.0-omega.1';
 
 // Умения спутника — не больше четырёх: модель копит их ходами, и в карточке
 // выстраивалась стена пилюль. Короткие (до шести слов) — вперёд, в порядке
@@ -730,7 +731,10 @@ export function карточкаСпутника(p, значок, связь, с
   const узор = окрас.узор || (УЗОР_ВИДА.find(([rx]) => rx.test(String(p.species || ''))) || [])[1] || '';
   const глаза = внешность && Array.isArray(внешность.глаза) ? внешность.глаза : null;
   const стиль = `--fur:${мех};--fur2:${мех2}` + (глаза ? `;--eye:${глаза[0]};--eye2:${глаза[1] || глаза[0]}` : '');
-  const плитка = (к, подпись, текст, класс = '') => есть(текст) ? `<div class="hud-pet2-tile${класс}"><span>${ик(к)}${подпись}</span><p>${escapeHtml(String(текст))}</p></div>` : '';
+  // Карандашу: каждая плитка — своё поле спутника (edit-target.js).
+  const куда = (код) => гдеПравка('pet', p.name, код);
+  const ПОЛЕ_ПЛИТКИ = { cond: 'cnd', food: 'fd', wish: 'wnt', candy: 'trt', smile: 'md' };
+  const плитка = (к, подпись, текст, класс = '') => есть(текст) ? `<div class="hud-pet2-tile${класс}"${!/is-own/.test(класс) && ПОЛЕ_ПЛИТКИ[к] ? куда(ПОЛЕ_ПЛИТКИ[к]) : ''}><span>${ик(к)}${подпись}</span><p>${escapeHtml(String(текст))}</p></div>` : '';
   // Настроение видно на плашке сверху; целиком — плиткой, если там не уместилось.
   const плитки = плитка('cond', 'Состояние', p.condition) + плитка('food', механизм ? 'Питание' : 'Рацион', p.diet)
     + плитка('wish', 'Хочет', p.wants, ' is-wish') + плитка('candy', 'Любимое лакомство', p.treat, ' is-treat')
@@ -739,28 +743,28 @@ export function карточкаСпутника(p, значок, связь, с
   // Рана или болезнь из списка ран главнее слов состояния: «здоров» при свежем укусе — неправда.
   const поРанам = состояниеПоРанам(p, механизм);
   const здор = поРанам ? ['bad', поРанам.слово, поРанам.кто] : здоровье(p.condition, механизм), корм = механизм ? '' : времяКорма(p.diet);
-  const значки = (есть(p.age) ? `<span class="chip age" title="Возраст">${ик('cake')}<span data-i18n-skip>${escapeHtml(String(p.age))}</span></span>` : '')
-    + (здор ? `<span class="chip h-${здор[0]}"${здор[2] ? ` title="${escapeHtml(здор[2])}"` : ''}>${ик(здор[0] === 'ok' ? 'shield' : 'cond')}${здор[1]}</span>` : '')
-    + (корм ? `<span class="chip fed" title="Когда ел">${ик('food')}ел в ${escapeHtml(корм.replace('.', ':'))}</span>` : '');
+  const значки = (есть(p.age) ? `<span class="chip age"${куда('ag')} title="Возраст">${ик('cake')}<span data-i18n-skip>${escapeHtml(String(p.age))}</span></span>` : '')
+    + (здор ? `<span${куда(поРанам ? 'inj' : 'cnd')} class="chip h-${здор[0]}"${здор[2] ? ` title="${escapeHtml(здор[2])}"` : ''}>${ик(здор[0] === 'ok' ? 'shield' : 'cond')}${здор[1]}</span>` : '')
+    + (корм ? `<span class="chip fed"${куда('fd')} title="Когда ел">${ик('food')}ел в ${escapeHtml(корм.replace('.', ':'))}</span>` : '');
   // Духу и фамильяру сытость и чистота ни к чему — только силы и настроение.
   const нужды = потребностиСпутника(p, механизм).filter(н => род !== 'spirit' || н.к === 'energy' || н.к === 'mood');
-  const шкалы = `<div class="hud-pet2-needs">${нужды.map(н => `<div class="nd" style="--c:${н.c}" title="${н.имя}: ${н.n} из 5">${ик(н.ик)}<span>${н.имя}</span><b><i style="width:${н.n * 20}%"></i></b></div>`).join('')}</div>`;
+  const шкалы = `<div class="hud-pet2-needs"${куда('lv')}>${нужды.map(н => `<div class="nd" style="--c:${н.c}" title="${н.имя}: ${н.n} из 5">${ик(н.ик)}<span>${н.имя}</span><b><i style="width:${н.n * 20}%"></i></b></div>`).join('')}</div>`;
   const след = СЛЕДЫ[СЛЕД_РОДА[род] || 'paw'];
   const тропа = `<div class="hud-pet2-trail" aria-hidden="true">${Array.from({ length: 6 }, (_, i) => `<svg class="pr" viewBox="0 0 12 11" style="--i:${i}">${след}</svg>`).join('')}</div>`;
   // Цвет карточки — цвет темы (css/extras.css, --p); окрас и глаза — у портрета.
   return `<div class="hud-pet2 k-${род}${глаза ? ' has-eyes' : ''}" style="${стиль}"><div class="hud-pet2-band"><i class="pat" aria-hidden="true"></i></div>`
     + `<div class="hud-pet2-top"><div class="hud-pet2-ava">${settings.petPortrait === 'real' ? реальныйПортрет(род, p.species, узор, 'pc' + (++номерПортрета)) : портретСпутника(род, p.species, узор)}</div>`
-    + `<div class="hud-pet2-nm"><b>${escapeHtml(p.name)}</b>${есть(p.species) ? `<small>${escapeHtml(p.species)}</small>` : ''}</div>${есть(p.mood) ? `<span class="hud-pet2-mood" title="${escapeHtml(String(p.mood))}">${escapeHtml(p.mood)}</span>` : ''}</div>`
+    + `<div class="hud-pet2-nm"><b>${escapeHtml(p.name)}</b>${есть(p.species) ? `<small${куда('sp')}>${escapeHtml(p.species)}</small>` : ''}</div>${есть(p.mood) ? `<span class="hud-pet2-mood"${куда('md')} title="${escapeHtml(String(p.mood))}">${escapeHtml(p.mood)}</span>` : ''}</div>`
     + (значки ? `<div class="hud-pet2-chips">${значки}</div>` : '')
-    + (есть(p.owner) ? `<div class="hud-pet2-own">${лицоХозяина(имяХозяина(p.owner))}<span>хозяин: <b>${escapeHtml(p.owner)}</b></span></div>` : '')
-    + (связьHTML ? `<div class="hud-pet2-bondrow">${связьHTML}</div>` : '')
+    + (есть(p.owner) ? `<div class="hud-pet2-own"${куда('ow')}>${лицоХозяина(имяХозяина(p.owner))}<span>хозяин: <b>${escapeHtml(p.owner)}</b></span></div>` : '')
+    + (связьHTML ? `<div class="hud-pet2-bondrow"${куда('bnd')}>${связьHTML}</div>` : '')
     + шкалы
     + (плитки ? `<div class="hud-pet2-tiles">${плитки}</div>` : '')
     + блокРанСпутника(p, механизм)
-    + (есть(p.note) ? `<div class="hud-pet2-now">${ик('note')}<span>Сейчас: ${escapeHtml(String(p.note))}</span></div>` : '')
+    + (есть(p.note) ? `<div class="hud-pet2-now"${куда('nte')}>${ик('note')}<span>Сейчас: ${escapeHtml(String(p.note))}</span></div>` : '')
     // Свои поля (груз, силы, рана верхового…) — такими же плитками, как состояние и рацион.
     + (Array.isArray(p.extra) && p.extra.length ? `<div class="hud-pet2-tiles is-extra">${p.extra.map(д => { const в = видПоляСпутника(д.key); return плитка(в.ик, escapeHtml(д.key), д.value, ' is-own' + в.класс); }).join('')}</div>` : '')
-    + (умения.length ? `<div class="hud-pet2-skills">${умения.map(у => `<span>${escapeHtml(у)}</span>`).join('')}</div>` : '')
+    + (умения.length ? `<div class="hud-pet2-skills"${куда('skl')}>${умения.map(у => `<span>${escapeHtml(у)}</span>`).join('')}</div>` : '')
     + тропа + `</div>`;
 }
 let тамId = 0;
@@ -791,6 +795,6 @@ export function тамагочи(p, связь, связьHTML = '') {
   const раны = блокРанСпутника(p, !!тип.mech);
   const низ = (сведения || умения.length || раны) ? `<div class="hud-tama-info">${сведения}${раны}${умения.length ? `<div class="hud-tama-skills">${умения.map(у => `<i>${escapeHtml(у)}</i>`).join('')}</div>` : ''}</div>` : '';
   return `<div class="hud-tama">${dev}<div class="hud-tama-stats"><b>${escapeHtml(p.name)}</b>${есть(p.species) ? `<small>${escapeHtml(p.species)}</small>` : ''}`
-    + статы.map(s => `<div class="hud-tama-st" style="--c:${s.c}">${ик(s.ик, s.c)}<span>${s.имя}</span><span class="hud-tama-px">${Array.from({ length: 5 }, (_, i) => `<i${i < s.n ? '' : ' class="off"'}></i>`).join('')}</span></div>`).join('')
+    + статы.map(s => `<div class="hud-tama-st"${гдеПравка('pet', p.name, 'lv')} style="--c:${s.c}">${ик(s.ик, s.c)}<span>${s.имя}</span><span class="hud-tama-px">${Array.from({ length: 5 }, (_, i) => `<i${i < s.n ? '' : ' class="off"'}></i>`).join('')}</span></div>`).join('')
     + (связьHTML || '') + (реплика ? `<div class="hud-tama-say">${escapeHtml(реплика)}</div>` : '') + `</div>${низ}</div>`;
 }

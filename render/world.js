@@ -7,14 +7,15 @@
 // settings.showComments напрямую из замыкания index.js. Теперь флаг
 // приходит четвёртым аргументом — модуль не знает про глобальные настройки.
 
-import { кнопкаПодсказки } from './erase-button.js?v=23.90.100-omega.1';
-import { escapeHtml, hudHashSeed, commentInitials, hudHasMeaningfulValue } from '../utils.js?v=23.90.100-omega.1';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.90.100-omega.1';
-import { buildEconomyHTML, buildEventsHTML, buildCityHTML, разборЭкономики, разборАфиши, разборГорода } from './world-city.js?v=23.90.100-omega.1';
-import { видБлока } from './views.js?v=23.90.100-omega.1';
-import { settings } from '../settings.js?v=23.90.100-omega.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.100-omega.1';
-import { разобратьВесть } from './medieval-life.js?v=23.90.100-omega.1';
+import { кнопкаПодсказки } from './erase-button.js?v=23.91.0-omega.1';
+import { escapeHtml, hudHashSeed, commentInitials, hudHasMeaningfulValue } from '../utils.js?v=23.91.0-omega.1';
+import { сПравкой, гдеПравка } from '../edit-mark.js?v=23.91.0-omega.1';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.0-omega.1';
+import { buildEconomyHTML, buildEventsHTML, buildCityHTML, разборЭкономики, разборАфиши, разборГорода } from './world-city.js?v=23.91.0-omega.1';
+import { видБлока } from './views.js?v=23.91.0-omega.1';
+import { settings } from '../settings.js?v=23.91.0-omega.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.0-omega.1';
+import { разобратьВесть } from './medieval-life.js?v=23.91.0-omega.1';
 
 // Заголовки разделов «Мира» по эпохе: в средневековье нет «новостей»,
 // «афиши» и «комментариев Сети» — есть глашатай, ярмарки и пересуды.
@@ -30,19 +31,22 @@ const СРЕДНЕВЕКОВЬЕ = {
   '💬 Комментарии Сети': '💬 Пересуды',
 };
 const З = (заголовок) => (старина() && СРЕДНЕВЕКОВЬЕ[заголовок]) || заголовок;
-import { знакЗодиака } from '../i18n.js?v=23.90.100-omega.1';
-import { видНовостей, видСлухов, видЭкономики, видГорода, видПрогноза, видГороскопа, видАфиши, видОбъявлений, видКомментариев } from './world-views.js?v=23.90.100-omega.1';
+import { знакЗодиака } from '../i18n.js?v=23.91.0-omega.1';
+import { видНовостей, видСлухов, видЭкономики, видГорода, видПрогноза, видГороскопа, видАфиши, видОбъявлений, видКомментариев } from './world-views.js?v=23.91.0-omega.1';
 
 // Вид блока «Мира» из «Кастомизации»: новый — если выбран и собрался,
 // иначе прежний (render/world-views.js).
+const РАЗДЕЛ_ВИДА = { newsView: 'nws', rumorsView: 'rm', economyView: 'eco', cityView: 'cty', forecastView: 'fc', horoscopeView: 'zd', eventsView: 'afs', adsView: 'ad', commentsView: 'com' };
 function вМире(ключ, новый, прежний) {
+  // Блок говорит карандашу, какой это раздел «Мира» (edit-target.js).
+  const готово = (html) => сПравкой(html, 'wd', РАЗДЕЛ_ВИДА[ключ]);
   // Неоновая доска объявлений в средневековье — доска трактира с листками.
   const вид = ключ === 'adsView' && старина() && (видБлока(ключ) || 'classic') === 'classic' ? 'tavern' : видБлока(ключ);
   if (вид && вид !== 'classic') {
     const html = новый(вид);
-    if (html) return html;
+    if (html) return готово(html);
   }
-  return прежний();
+  return готово(прежний());
 }
 
 // --- Прогноз погоды -------------------------------------------------------
@@ -237,11 +241,11 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
   }
 
   if (worldData.forecast && worldData.forecast.length > 0) {
-    const ячейки = worldData.forecast.map(row => {
+    const ячейки = worldData.forecast.map((row, место) => {
       const f = parseForecastRow(row);
       const look = forecastLook(f.weather + ' ' + f.note);
       const t = parseTempC(f.temp);
-      return { ...f, icon: look.icon, label: look.label, t, warmth: tempWarmth(t) };
+      return { ...f, место, icon: look.icon, label: look.label, t, warmth: tempWarmth(t) };
     });
     html += вМире('forecastView', вид => видПрогноза(ячейки, вид, З('🌦️ Прогноз погоды'), W_ICONS), () => {
       let h = `<div class="hud-world-section hud-world-section-forecast" title="Нажмите для анимации"><div class="hud-world-title">${З('🌦️ Прогноз погоды')}</div><div class="hud-forecast-row">`;
@@ -251,7 +255,7 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
         // data-w говорит CSS, какую погоду разыгрывать в ячейке, а --t
         // задаёт цвет шкалы под числом. Оба эффекта спят до касания.
         const styleAttr = f.warmth === null ? '' : ` style="--t:${f.warmth.toFixed(2)}"`;
-        h += `<div class="hud-forecast-cell" data-w="${f.icon}"${styleAttr}>
+        h += `<div class="hud-forecast-cell" data-w="${f.icon}"${styleAttr}${гдеПравка('wd', 'fc', f.место)}>
         ${f.period ? `<span class="hud-forecast-period">${escapeHtml(f.period)}</span>` : ''}
         <span class="hud-forecast-icon w-${f.icon}">${W_ICONS[f.icon]}</span>
         ${f.temp ? `<span class="hud-forecast-temp">${escapeHtml(f.temp)}</span><span class="hud-fc-bar" aria-hidden="true"></span>` : ''}
@@ -267,10 +271,10 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
   // Гороскоп — следом за прогнозом, тоже перед объявлениями.
   if ((worldData.horoscope && worldData.horoscope.length > 0) ||
       (worldData.prediction && worldData.prediction.length > 0)) {
-    const знаки = (worldData.horoscope || []).map(row => {
+    const знаки = (worldData.horoscope || []).map((row, место) => {
       const h = parseHoroscopeRow(row);
       // Имя знака — на языке интерфейса (код «ge» раскрывается в «Близнецы»).
-      return { ...h, sign: знакЗодиака(h.sign), glyph: zodiacGlyph(h.sign), toneLabel: TONE_LABEL[h.tone], index: zodiacIndex(h.sign) };
+      return { ...h, место, sign: знакЗодиака(h.sign), glyph: zodiacGlyph(h.sign), toneLabel: TONE_LABEL[h.tone], index: zodiacIndex(h.sign) };
     });
     html += вМире('horoscopeView', вид => видГороскопа(знаки, worldData.prediction, вид, З('🔮 Гороскоп на день')), () => {
       let h = `<div class="hud-world-section hud-world-section-horo" title="Нажмите для анимации">
@@ -279,7 +283,7 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
       if (знаки.length) {
         h += `<div class="hud-horo-grid">`;
         знаки.forEach(з => {
-          h += `<div class="hud-horo-card tone-${з.tone}">
+          h += `<div class="hud-horo-card tone-${з.tone}"${гдеПравка('wd', 'zd', з.место)}>
           <span class="hud-horo-sign"><i>${з.glyph}</i>${escapeHtml(з.sign)}</span>
           <span class="hud-horo-text">${escapeHtml(з.text)}</span>
           <span class="hud-horo-tone">${з.toneLabel}</span>
@@ -288,7 +292,7 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
         h += `</div>`;
       }
       if (worldData.prediction && worldData.prediction.length > 0) {
-        h += `<div class="hud-horo-prediction"><span class="hud-horo-orb" aria-hidden="true"></span><span class="hud-horo-prediction-label">Предсказание дня</span>` +
+        h += `<div class="hud-horo-prediction" data-edit="wd/fate"><span class="hud-horo-orb" aria-hidden="true"></span><span class="hud-horo-prediction-label">Предсказание дня</span>` +
           worldData.prediction.map(p => `<p>${escapeHtml(p)}</p>`).join('') + `</div>`;
       }
       return h + `<div class="hud-horo-disclaimer">Развлечения ради. Звёзды ни за что не отвечают.</div></div>`;
@@ -318,7 +322,7 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
   if (headlineTitles.length > 0) {
     const seq = headlineTitles.map(t => `<span class="hud-breaking-item">${escapeHtml(t)}</span>`).join('<span class="hud-breaking-dot">◆</span>');
     const loop = `<span class="hud-breaking-seq">${seq}<span class="hud-breaking-dot">◆</span></span>`;
-    html += `<div class="hud-breaking-news" aria-hidden="true"><span class="hud-breaking-label">${старина() ? '📯 ВНЕМЛИТЕ' : '📺 СРОЧНО'}</span><div class="hud-breaking-track"><div class="hud-breaking-marquee">${loop}${loop}</div></div></div>`;
+    html += `<div class="hud-breaking-news" data-edit="wd/nws" aria-hidden="true"><span class="hud-breaking-label">${старина() ? '📯 ВНЕМЛИТЕ' : '📺 СРОЧНО'}</span><div class="hud-breaking-track"><div class="hud-breaking-marquee">${loop}${loop}</div></div></div>`;
   }
   return html + `</div></div>`;
 }

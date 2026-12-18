@@ -10,11 +10,12 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, getSafeUserName } from '../utils.js?v=23.90.100-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.100-omega.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.100-omega.1';
-import { разобратьСписок, стена as номерСтены, ключСобытия, действиеНаХоде, вместе, записатьДействие, снятьДействие } from '../misunderstandings.js?v=23.90.100-omega.1';
-import { т } from '../i18n.js?v=23.90.100-omega.1';
+import { escapeHtml, getSafeUserName } from '../utils.js?v=23.91.0-omega.1';
+import { гдеПункт } from '../edit-mark.js?v=23.91.0-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.0-omega.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.0-omega.1';
+import { разобратьСписок, стена as номерСтены, ключСобытия, действиеНаХоде, вместе, записатьДействие, снятьДействие } from '../misunderstandings.js?v=23.91.0-omega.1';
+import { т } from '../i18n.js?v=23.91.0-omega.1';
 
 const экр = (s) => escapeHtml(String(s ?? ''));
 
@@ -172,7 +173,7 @@ export function плашкаНедопонимания(п, { ход = -1, пос
 
   const когда = развязано && игрокРазвязал ? 'отметили вы' : '';
   const подпись = п.v.length > 2 ? `<small class="hud-mis-more-people"><span>и ещё</span> ${прочие.map(в => экр(в.n)).join(', ')}</small>` : '';
-  return `<article class="hud-mis${развязано ? ' is-resolved' : ''}${стадия === 'ready' ? ' is-ready' : ''}" data-st="${номер}" data-mis-k="${экр(ключ)}">
+  return `<article class="hud-mis${развязано ? ' is-resolved' : ''}${стадия === 'ready' ? ' is-ready' : ''}" data-st="${номер}" data-mis-k="${экр(ключ)}"${гдеПункт('me/mis', п.ev)}>
   <div class="hud-mis-head" role="button" tabindex="0" aria-expanded="false" aria-controls="${ид}">
     <div class="hud-mis-scene">
       <div class="hud-mis-person is-a">${лицо(а.n)}<b title="${экр(а.n)}">${экр(а.n)}</b><small title="${экр(перваяЭмоция(а))}">${экр(перваяЭмоция(а))}</small></div>

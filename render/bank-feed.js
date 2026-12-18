@@ -6,9 +6,9 @@
 // lv, inc, bil, trx } }. Последний ход — кошелёк этого HUD как его показывает
 // телефон (с переводами и оплатами доставки).
 
-import { разборХода } from './carryover.js?v=23.90.100-omega.1';
-import { namesLikelySame } from '../names.js?v=23.90.100-omega.1';
-import { сверка, напоминания, датаСцены as датаСценыЧислом } from './wallet-plan-logic.js?v=23.90.100-omega.1';
+import { разборХода } from './carryover.js?v=23.91.0-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.0-omega.1';
+import { сверка, напоминания, датаСцены as датаСценыЧислом } from './wallet-plan-logic.js?v=23.91.0-omega.1';
 
 const ГЛУБИНА = 300;
 const список = (v) => (Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : []);
@@ -23,7 +23,7 @@ const строка = (v) => (v == null ? '' : String(v));
 export function кодыКошелька(w) {
   if (!w || typeof w !== 'object') return {};
   const wl = { bl: строка(w.balance), cu: строка(w.currency), lv: строка(w.level),
-    trx: список(w.transactions).map(т => ({ ti: строка(т.title), am: строка(т.amount), tm: строка(т.time), nte: строка(т.note) })) };
+    trx: список(w.transactions).map(т => ({ ti: строка(т.title), am: строка(т.amount), tm: строка(т.time), nte: строка(т.note), ...(т.__phoneST || Number.isInteger(т.__ход) ? { phst: true } : {}) })) };
   const inc = список(w.income).map(п => ({ ti: строка(п.title), am: строка(п.amount), dd: строка(п.days) }));
   const bil = список(w.bills).map(п => ({ ti: строка(п.title), am: строка(п.amount), dd: строка(п.days), kd: строка(п.kind), ...(п.since ? { sn: строка(п.since) } : {}) }));
   if (inc.length || Array.isArray(w.income)) wl.inc = inc;

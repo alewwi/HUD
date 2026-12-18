@@ -6,11 +6,12 @@
 // Сначала коротко, подробности по нажатию. Анимации — только при наведении
 // мышью или после касания (.fx-run), остановленные замирают на месте.
 
-import { сверка, доЗарплаты, весТраты, сумма, датаСцены, датыПункта, историяОпераций, тратыМесяца, уведомления, КАРТЫ, УРОВНИ } from './wallet-plan-logic.js?v=23.90.100-omega.1';
-import { лентаМесяца, планМесяца, когдаСловами, деньги } from './wallet-plan.js?v=23.90.100-omega.1';
-import { ико } from './bank-icons.js?v=23.90.100-omega.1';
-import { escapeHtml } from '../utils.js?v=23.90.100-omega.1';
-import { записатьКарту, картинкаКарты } from './phone-settings.js?v=23.90.100-omega.1';
+import { сверка, доЗарплаты, весТраты, сумма, датаСцены, датыПункта, историяОпераций, тратыМесяца, уведомления, КАРТЫ, УРОВНИ } from './wallet-plan-logic.js?v=23.91.0-omega.1';
+import { лентаМесяца, планМесяца, когдаСловами, деньги } from './wallet-plan.js?v=23.91.0-omega.1';
+import { ико } from './bank-icons.js?v=23.91.0-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.0-omega.1';
+import { гдеПункт } from '../edit-mark.js?v=23.91.0-omega.1';
+import { записатьКарту, картинкаКарты } from './phone-settings.js?v=23.91.0-omega.1';
 
 const ДЕНЬ = 864e5;
 const МЕС_Р = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -136,7 +137,7 @@ const плитка = (к, имя) => `<span class="hud-bank-tileico is-${к}" ar
 function строкаОперации(о, план, баланс) {
   const вес = о.n < 0 ? весТраты(о.n, план, баланс) : '';
   const доля = /состояни/.test(вес);
-  return `<li class="hud-bank-op">
+  return `<li class="hud-bank-op"${о.phst ? ' data-edit-no="phonest"' : гдеПункт('phn/wl/trx', [о.ti, о.am, о.nte].filter(Boolean).join('|'), о.ход)}>
     ${плитка(о.кат.к, о.кат.к === 'in' ? (ПАССИВНЫЙ.test(о.ti) ? 'coin' : 'in') : о.кат.к)}
     <span class="hud-bank-op-what"><b>${escapeHtml(о.ti)}</b><small>${escapeHtml(о.кат.имя)}${о.nte ? ' · ' + escapeHtml(о.nte) : ''}</small>${вес ? `<span class="hud-bank-weight">${ико(доля ? 'pie' : 'clock')}${escapeHtml(вес)}</span>` : ''}</span>
     <span class="hud-bank-op-sum ${о.n > 0 ? 'is-in' : ''}">${о.n > 0 ? '+' : ''}${деньги(о.n)}</span>
@@ -303,7 +304,7 @@ function листок(п, св, валюта) {
   const нет = св.выплаты.find(в => в.пункт === п && в.статус === 'late');
   const пассив = ПАССИВНЫЙ.test(п.ti);
   const штрих = Array.from({ length: 28 }, (_, i) => (хеш(п.ti + i) % 3) + 1).map(w => `<i style="--w:${w}px"></i>`).join('');
-  return `<article class="hud-bank-slip${нет ? ' is-late' : ''}">
+  return `<article class="hud-bank-slip${нет ? ' is-late' : ''}"${гдеПункт('phn/wl/inc', п.ti)}>
     <p class="hud-bank-slip-head"><span>${пассив ? 'Поступление' : 'Расчётный листок'}</span><span class="hud-bank-slip-coin" aria-hidden="true">${ико('coin')}</span></p>
     <p class="hud-bank-slip-title">${escapeHtml(п.ti)}</p>
     <p class="hud-bank-slip-sum">+${деньги(п.сумма, валюта)}</p>
@@ -335,7 +336,7 @@ export function приложениеБанка(ходы, индекс, влад�
   const мат = КАРТЫ[lv].мат;
   // Вся история один раз: и траты месяца на главной, и экран «Траты» считают по
   // ней (последних 60 операций на месяц может не хватить), список — первые 60.
-  const всяИстория = историяОпераций(ходы, индекс, 2000);
+  const всяИстория = историяОпераций(ходы, индекс, 2000).map(о => ({ ...о, ход: ходы[о.j] && ходы[о.j].j })); // ход — номер ответа, для карандаша
   const история = всяИстория.slice(0, 60);
   const увед = уведомления(св, валюта);
   const след = доЗарплаты(св);
@@ -354,7 +355,7 @@ export function приложениеБанка(ходы, индекс, влад�
 
   const скоро = св.выплаты.filter(в => в.статус !== 'ok').slice(0, 3).map(в => {
     const п = в.пункт, дд = new Date(в.t);
-    return `<li class="hud-bank-soon is-${п.вид} is-${в.статус}"><span class="hud-bank-soon-top">${МЕС_К[дд.getUTCMonth()]}</span><b>${дд.getUTCDate()}</b><span class="hud-bank-soon-ti">${escapeHtml(п.ti)}</span><em>${п.вид === 'inc' ? '+' : '−'}${деньги(п.сумма)}</em></li>`;
+    return `<li class="hud-bank-soon is-${п.вид} is-${в.статус}"${гдеПункт(п.вид === 'inc' ? 'phn/wl/inc' : 'phn/wl/bil', п.ti)}><span class="hud-bank-soon-top">${МЕС_К[дд.getUTCMonth()]}</span><b>${дд.getUTCDate()}</b><span class="hud-bank-soon-ti">${escapeHtml(п.ti)}</span><em>${п.вид === 'inc' ? '+' : '−'}${деньги(п.сумма)}</em></li>`;
   }).join('');
 
   const главная = `<section class="hud-bank-screen is-home" data-screen="home">

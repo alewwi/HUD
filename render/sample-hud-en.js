@@ -566,6 +566,17 @@ export const ПРИМЕР_СЕМЬИ = () => ({
     { кто: 'char:Anna Grey', когда: '12.08.2023, 05:40', дата: null, отец: 'Mark Grey', тип: 'fraternal', полы: ['f', 'm'], число: 2 },
     { кто: 'char:Kira Lis', когда: '07.09.2024, 04:15', дата: null, отец: 'Dan Lis', тип: 'one', полы: ['f'], число: 1 },
   ],
+  // Milestones that happened in the story (render/milestones.js): the twins have dates and words.
+  вехи: {
+    'eva': { имя: 'Eva', семя: 'Eva', рожд: Д(2023, 8, 12), с: 432, факты: {
+      steps: [{ дата: Д(2024, 8, 20), д: 374, слова: 'in the kitchen, from Mom to Dad — three steps and a plop' }],
+      words: [{ дата: Д(2024, 9, 14), д: 399, слова: '“ducky”, pointing at the duck in the bath; Mom and Leo heard it' }],
+    } },
+    'leo': { имя: 'Leo', семя: 'Leo', рожд: Д(2023, 8, 12), с: 432, факты: {
+      tooth: [{ дата: Д(2024, 3, 2), д: 203, слова: 'found by Grandma Eleanor with a spoon', закадром: true }],
+      steps: [{ дата: Д(2024, 9, 8), д: 393, слова: 'chasing Eva down the hallway, only Dad saw it' }],
+    } },
+  },
 });
 
 /** Sample chat data (sample-meta.js): a world feast with «How it is marked», fairs,

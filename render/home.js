@@ -2,10 +2,11 @@
 // счётчики-барабаны, конверты счетов и годовой перерасчёт. Логика —
 // home-logic.js, данные из чата — home-feed.js, стиль — css/home.css.
 // Подписи по-русски, английский — словарь i18n-en.js.
-import { ВИДЫ } from './home-logic.js?v=23.90.100-omega.1';
-import { щиток, отключено, безЧегоДома, кнопкаОплаты, нажалиРубильник, уведомленияДома } from './home-panel.js?v=23.90.100-omega.1';
-import { escapeHtml } from '../utils.js?v=23.90.100-omega.1';
-import { язык } from '../i18n.js?v=23.90.100-omega.1';
+import { ВИДЫ } from './home-logic.js?v=23.91.0-omega.1';
+import { щиток, отключено, безЧегоДома, кнопкаОплаты, нажалиРубильник, уведомленияДома } from './home-panel.js?v=23.91.0-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.0-omega.1';
+import { гдеПункт } from '../edit-mark.js?v=23.91.0-omega.1';
+import { язык } from '../i18n.js?v=23.91.0-omega.1';
 
 const esc = (s) => escapeHtml(String(s ?? ''));
 const МЕС = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
@@ -134,7 +135,7 @@ function счётчики(св, валюта) {
     if (п.жара && м.у.вид === 'power') ряд.push(['ac', 'Кондиционер', п.жара + ' дн.']);
     if (п.вне) ряд.push(['bag', 'Вне дома', п.вне + ' дн.']);
     const цена = м.у.цена ? м.прогноз * м.у.цена + м.у.фикс : 0;
-    return `<div class="hud-home-why k-${м.у.вид}" id="hud-home-why-${i}" data-home-why="${i}" hidden>
+    return `<div class="hud-home-why k-${м.у.вид}" ${гдеПункт('phn/hm/sv', [м.у.вид, м.у.ti].filter(Boolean).join('|')).trim()} id="hud-home-why-${i}" data-home-why="${i}" hidden>
       <div class="hud-home-why-cap">${ико(в.ико, 'k-ico')}<b>${esc(в.имя)}</b><span>с 1 ${МЕС_Р[ммм(св.месяц.от).getUTCMonth()]}, ${п.дней} дн.</span></div>
       ${ряд.length ? `<ul class="hud-home-tally">${ряд.map(([и, что, сколько]) => `<li>${ико(и)}<span>${что}</span><b>${сколько}</b></li>`).join('')}</ul>` : '<p class="hud-home-quiet">Пока ничего особенного: обычные дни.</p>'}
       <p class="hud-home-fore"><span>К концу месяца ≈</span> <b>${числоРу(м.прогноз, м.знаков)} <span>${esc(м.ед)}</span></b>${цена ? ` <span>· примерно</span> <b>${esc(деньги(цена * (м.у.кто.доля || 1), валюта))}</b>${м.у.кто.род === 'split' ? ' <span>ваша часть</span>' : ''}` : ''}</p>
@@ -181,7 +182,7 @@ function конверт(к, валюта, i, св, оплата) {
     : s.подпись ? `<small>${esc(s.подпись)}</small>` : ''}</span><b>${s.сумма ? esc(деньги(s.сумма, валюта)) : '—'}</b></li>`).join('');
   const оплаты = к.оплаты.map(о => `<li class="is-paid"><span>Оплата ${деньМес(о.t)}<small>${esc(о.ti)}</small></span><b>${esc(деньги(о.n, валюта))}</b></li>`).join('');
   const былые = прежние.map(п => `<li class="${неОплачен(п) ? 'is-debt' : 'is-paid'}"><span><span>Счёт ${заМесяц(п.период.от)}</span>${неОплачен(п) ? `<small>срок был ${деньМес(п.срок)}</small>` : п.оплаты.length ? `<small>Оплата ${деньМес(п.оплаты[п.оплаты.length - 1].t)}</small>` : ''}</span><b>${esc(деньги(неОплачен(п) ? п.остаток : п.сумма, валюта))}</b></li>`).join('');
-  return `<article class="hud-home-env is-${статус} k-${главная.вид}">
+  return `<article class="hud-home-env is-${статус} k-${главная.вид}" ${гдеПункт('phn/hm/sv', [к.услуги[0].вид, к.услуги[0].ti].filter(Boolean).join('|')).trim()}>
     <button type="button" class="hud-home-env-face" data-home-env="${i}" aria-expanded="false" aria-controls="hud-home-letter-${i}">
       <span class="hud-home-flap" aria-hidden="true"></span>
       <span class="hud-home-env-from">${ико(вид.ико, 'k-ico')}<span><b>${esc(к.ti)}</b><small>${что} · <span>${esc(период)}</span></small></span></span>
@@ -245,7 +246,7 @@ function перерасчёт(п, валюта, i) {
  * игрока в последнем ответе и без банка Phone-ST), иначе null.
  */
 export function приложениеДома(св, валюта, место = {}, банк = null, оплата = null) {
-  if (!св) return `<div class="hud-home is-empty">${ико('house', 'is-house')}<p>Жильё пока не записано.</p><small>Когда в истории появится дом или квартира, модель запишет, кто там живёт и какие счета приходят, а HUD будет считать расход и сроки.</small></div>`;
+  if (!св) return `<div class="hud-home is-empty" data-edit="phn/hm">${ико('house', 'is-house')}<p>Жильё пока не записано.</p><small>Когда в истории появится дом или квартира, модель запишет, кто там живёт и какие счета приходят, а HUD будет считать расход и сроки.</small></div>`;
   // Долги поставщика лежат в одном конверте с его счётом этого месяца, иначе
   // три просрочки — это три конверта подряд. Поставщика больше нет — сами по себе.
   const долги = (св.долги || []).map(изКниги);
@@ -256,7 +257,7 @@ export function приложениеДома(св, валюта, место = {}
   // Где платить, если кошелёк ведёт Phone-ST: в щитке, когда отключают, иначе внизу.
   const банкСтрокой = строкаБанка(банк, валюта);
   const панель = щиток(св, валюта, { деньги, дата: деньМес, ико, оплата, банк: банкСтрокой });
-  return `<div class="hud-home">
+  return `<div class="hud-home" data-edit="phn/hm">
     ${шапка(св, св.дом, валюта, место)}
     ${панель}
     ${св.перерасчёты.map((п, i) => перерасчёт(п, валюта, i)).join('')}

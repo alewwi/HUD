@@ -697,7 +697,9 @@ Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last
 
 ## Changelog
 
-Test branch `omegaverse` — **23.90.100-omega.1**
+Test branch `omegaverse` — **23.91.0-omega.1**
+
+- Phone photos are drawn without the Phone-ST fork: by an image extension or SillyTavern’s own generator. Baby milestones happen in the story, and the pencil edits almost everything, including the new phone apps.
 
 - On the way: the order note and its items as separate cards, and the order sheet can be pulled up over the map. Water bills and order addresses are fixed.
 

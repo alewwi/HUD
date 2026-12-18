@@ -4,6 +4,22 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.0-omega.1 — 2026-12-19
+
+- New: photos in phone chats and in the Gallery are drawn without the Phone-ST fork. An installed image extension, SillyTavern’s own generator or the fork will do. Choose in the settings: “🎨 Photo generation” → “Draw photos with”; the extensions HUD has found are listed there too.
+- New: an empty photo has the “Generate” and “Photo details” buttons, and the details open in a separate window. On a finished picture the buttons are hidden under “⋯” and do not cover it.
+- New: “Who writes the prompt” in the same settings. You can choose the connection profile, the number of tokens and what the model sees: the character card, your persona, lorebooks. If the name of the image model is known, the prompt adapts to it: tags for NovelAI.
+- New: “Dress as in the card” — in a new photo the character wears the same clothes as in the HUD. If there are no people in the shot, names and looks are not sent.
+- New: finished photos stay in the Gallery of the phone’s owner, with a note on who sent them. Remove a picture or bring it back with “⋯”.
+- New: baby milestones happen in the story. HUD tells the model that the time has come (first tooth, first word, first steps), and the model picks the moment. The Nursery has a new “From the story” block: the real date and how it happened. Before, milestones were only counted from the age, and the model did not know about them.
+- New: the narrator knows what the baby can already do and what it cannot do yet. After a big time skip it gets one line on what the baby learned off-screen.
+- New: “Baby” in living details: hunger, sleep, teething, colic, diaper, a new skill, the parents’ lack of sleep. Not in fights or intimate scenes. Turn it off in “Living details” → “🍼 Baby in living details”.
+- New: the pencil edits almost everything, including Home, On the way, the Wallet, the Nursery and milestones. Where there is nothing to edit (music, album pictures, norms for the age, catalogues), HUD explains why.
+- New: if the model repeated the same transaction or milestone in nearby replies, an edit fixes all the repeats. Deleting warns you that the entry will go from there too.
+- Fixed: a photo no longer disappears when you edit its description with the pencil, in SillyTavern itself or with another extension. The new description is used when you tap “Generate again”.
+- Fixed: the pencil could open the wrong entry when several were identical, or fail to find an order after messages above it were deleted.
+- Fixed: in the English interface milestone ages are given in years, not with the letter “g”.
+
 ## 23.90.100-omega.1 — 2026-12-18
 
 - New: “Order note” as a separate card in the On the way app. If the model wrote what to pass on to the courier, the driver or the service (“staff entrance, leave with security”), you see it in the order, and the order has a “note” label in the list. For a surprise order only the person who ordered it sees the note.

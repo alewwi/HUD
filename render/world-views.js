@@ -14,10 +14,10 @@
 // пустить эфир, оторвать листок, поставить галочку, лайкнуть. Отметки живут
 // в памяти страницы (как голоса в новостях) и переживают перерисовку карточки.
 
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.90.100-omega.1';
-import { ико, ИКОНКИ } from './view-icons.js?v=23.90.100-omega.1';
-import { знакЗодиака } from '../i18n.js?v=23.90.100-omega.1';
-import { видМираСтарины } from './medieval-views.js?v=23.90.100-omega.1';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.0-omega.1';
+import { ико, ИКОНКИ } from './view-icons.js?v=23.91.0-omega.1';
+import { знакЗодиака } from '../i18n.js?v=23.91.0-omega.1';
+import { видМираСтарины } from './medieval-views.js?v=23.91.0-omega.1';
 // Заголовок без значка и разметки — для видов старины.
 const безЗначка = (з) => String(з || '').replace(/<[^>]*>/g, '').replace(/^[^\p{L}]+/u, '').trim();
 const старинный = (вид) => вид === 'medieval' || вид === 'enchanted';
@@ -290,7 +290,7 @@ const ГЛИФЫ = ['♈︎', '♉︎', '♊︎', '♋︎', '♌︎', '♍︎', 
 const СТИХИИ = [['fire', 'Огонь', 'flame'], ['earth', 'Земля', 'leaf'], ['air', 'Воздух', 'wind'], ['water', 'Вода', 'drop']];
 const стихия = (з) => з.index >= 0 ? СТИХИИ[з.index % 4] : null;
 const имяЗнака = (з) => з.index >= 0 ? знакЗодиака(ЗНАКИ_РУ[з.index]) : з.sign;
-const предсказание = (п) => п.length ? `<blockquote class="fate"><i class="orb" aria-hidden="true"></i><small>Предсказание дня</small>${п.map(с => `<p>${т(с)}</p>`).join('')}</blockquote>` : '';
+const предсказание = (п) => п.length ? `<blockquote class="fate" data-edit="wd/fate"><i class="orb" aria-hidden="true"></i><small>Предсказание дня</small>${п.map(с => `<p>${т(с)}</p>`).join('')}</blockquote>` : '';
 export function видГороскопа(знаки, предсказания, вид, заголовок) {
   const все = Array.isArray(знаки) ? знаки : [];
   const пр = (Array.isArray(предсказания) ? предсказания : []).filter(Boolean);

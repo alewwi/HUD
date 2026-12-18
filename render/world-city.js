@@ -5,9 +5,10 @@
 // Оформление — в духе остальной вкладки, газетной полосы: биржевая сводка,
 // театральные билеты, сводка происшествий.
 
-import { escapeHtml, applyTooltips } from '../utils.js?v=23.90.100-omega.1';
-import { settings } from '../settings.js?v=23.90.100-omega.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.90.100-omega.1';
+import { escapeHtml, applyTooltips } from '../utils.js?v=23.91.0-omega.1';
+import { гдеПункт } from '../edit-mark.js?v=23.91.0-omega.1';
+import { settings } from '../settings.js?v=23.91.0-omega.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.0-omega.1';
 // В средневековье — свои заголовки и без «ADMIT ONE» на билетах.
 const средневековье = () => старина();
 
@@ -90,7 +91,7 @@ export function buildEventsHTML(rows) {
   if (!Array.isArray(rows) || !rows.length) return '';
   const карточки = разборАфиши(rows).map(({ ключ, значок, подпись, название, где }) => {
     // Билет: корешок с видом события, линия отрыва, основная часть.
-    return `<div class="hud-afisha-card is-${ключ}"><div class="hud-afisha-stub"><i aria-hidden="true">${значок}</i><span class="hud-afisha-kind">${escapeHtml(подпись)}</span></div>`
+    return `<div class="hud-afisha-card is-${ключ}"${гдеПункт('wd/afs', название)}><div class="hud-afisha-stub"><i aria-hidden="true">${значок}</i><span class="hud-afisha-kind">${escapeHtml(подпись)}</span></div>`
       + `<div class="hud-afisha-main" data-ico="${значок}"><b class="hud-afisha-title">${escapeHtml(название)}</b>${где ? `<span class="hud-afisha-when">${escapeHtml(где)}</span>` : ''}${средневековье() ? '' : '<span class="hud-afisha-admit" aria-hidden="true">ADMIT ONE</span>'}</div></div>`;
   }).join('');
   return `<div class="hud-world-section hud-world-section-afisha"><div class="hud-world-title">${средневековье() ? '🎪 Празднества и ярмарки' : '🎭 Афиша'}</div><div class="hud-afisha-grid">${карточки}</div></div>`;

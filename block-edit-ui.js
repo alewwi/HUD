@@ -10,20 +10,21 @@
 // голосового, переключили на обычное и обратно — она на месте. В строку
 // уходит только то, что относится к выбранному виду.
 
-import { т } from './i18n.js?v=23.90.100-omega.1';
+import { т } from './i18n.js?v=23.91.0-omega.1';
 import {
   формаЗначения, подписьКлюча, разобратьМетки, собратьМетки, разобратьСписок, собратьСписок, разобратьЧасти, собратьЧасти,
   разобратьДоверие, собратьДоверие, разобратьСообщениеПравки, собратьСообщение, ВИДЫ_СООБЩЕНИЯ, СТАТУСЫ_СООБЩЕНИЯ, пусто,
-} from './block-edit.js?v=23.90.100-omega.1';
-import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.90.100-omega.1';
-import { перевестиМетку } from './utils.js?v=23.90.100-omega.1';
-import { магияВМире } from './era.js?v=23.90.100-omega.1';
-import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.90.100-omega.1';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.90.100-omega.1';
-import { кодСтадии } from './misunderstandings.js?v=23.90.100-omega.1';
+} from './block-edit.js?v=23.91.0-omega.1';
+import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.91.0-omega.1';
+import { перевестиМетку } from './utils.js?v=23.91.0-omega.1';
+import { магияВМире } from './era.js?v=23.91.0-omega.1';
+import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.91.0-omega.1';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.91.0-omega.1';
+import { кодСтадии } from './misunderstandings.js?v=23.91.0-omega.1';
+import { ВИДЫ as УСЛУГИ_ДОМА } from './render/home-logic.js?v=23.91.0-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
-const эл = (тег, класс = '', текст = '') => {
+export const эл = (тег, класс = '', текст = '') => {
   const у = document.createElement(тег);
   if (класс) у.className = класс;
   if (текст) у.textContent = текст;
@@ -31,7 +32,7 @@ const эл = (тег, класс = '', текст = '') => {
 };
 const безПустого = (v) => (пусто(v) ? '' : String(v ?? ''));
 
-function поле(значение, { длинный = false, подсказка = '' } = {}) {
+export function поле(значение, { длинный = false, подсказка = '' } = {}) {
   const у = длинный ? эл('textarea', 'hud-be-input') : эл('input', 'hud-be-input');
   if (!длинный) у.type = 'text';
   у.value = безПустого(значение);
@@ -51,7 +52,7 @@ function строкаПоля(подпись, узел, класс = '') {
   р.append(эл('span', 'hud-be-label', т(подпись)), узел);
   return р;
 }
-const кнопка = (текст, класс, действие) => {
+export const кнопка = (текст, класс, действие) => {
   const к = эл('button', класс, т(текст));
   к.type = 'button';
   к.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); действие(e); });
@@ -387,7 +388,8 @@ function частьСообщения(значение, путь) {
 
 // Поля, которых у пункта может не быть, но они бывают: окно показывает только
 // записанное моделью, и «Настоящее имя» у контакта «Папа» было не вписать.
-const ДОП_ПОЛЯ = { 'phn.ct': ['n', 'rn', 'nte'] };
+const УСЛУГА = ['kd', 'ti', 'py', 'bm', 'tr', 'am', 'fx', 'dd', 'st', 'co'];
+const ДОП_ПОЛЯ = { 'phn.ct': ['n', 'rn', 'nte'], 'phn.hm': ['tp', 'pp', 'ar', 'ad'], 'hm.sv': УСЛУГА, 'phn.or': ['sv', 'fr', 'to', 'ti', 'nt', 'am', 'tm', 'st'], 'wl.bil': ['ti', 'am', 'dd'], 'wl.inc': ['ti', 'am', 'dd'] };
 const допПоля = (путь) => ДОП_ПОЛЯ[путь.filter(x => typeof x === 'string').slice(-2).join('.')] || [];
 // Поля, которые стоят всегда и сразу под другим, даже пустые (пустое не
 // записывается): «Кто это» под именем контакта — «Любимая» → её имя.
@@ -446,6 +448,20 @@ const грифКод = (v) => { const s = String(v ?? '').toLowerCase(); return 
 // «unknown» содержит «known»: его — первым.
 const огласкаКод = (v) => { const s = String(v ?? '').toLowerCase(); return /unknown|неизвест|не раскр/.test(s) ? 'unknown' : /suspect|подозр/.test(s) ? 'suspected' : /part|частич/.test(s) ? 'partial' : /known|извест/.test(s) ? 'known' : ''; };
 
+// Коды, из которых модель выбирает один: в окне — кнопками со словами.
+const ВЫБОРЫ = {
+  'hm.tp': [['apt', 'Квартира'], ['house', 'Дом']],
+  'sv.kd': Object.entries(УСЛУГИ_ДОМА).map(([к, в]) => [к, в.имя]),
+  'sv.bm': [['meter', 'По счётчику'], ['flat', 'Всегда одна сумма'], ['adv', 'Аванс и перерасчёт раз в год'], ['area', 'По площади']],
+  'or.kd': [['taxi', 'Такси'], ['food', 'Курьер'], ['parcel', 'Посылка'], ['police', 'Полиция'], ['ambulance', 'Скорая'], ['fire', 'Пожарные'], ['tow', 'Эвакуатор']],
+  'or.st': [['', 'Идёт сам'], ['cancelled', 'Отменён'], ['done', 'Завершён'], ['false', 'Ложный вызов']],
+};
+const выборПути = (путь) => ВЫБОРЫ[путь.filter(x => typeof x === 'string').slice(-2).join('.')];
+function частьВыбор(значение, варианты) {
+  const было = безПустого(значение).trim().toLowerCase();
+  let код = было;
+  return { узел: плашкиВыбора(варианты, было, (к) => { код = к; }), взять: () => (код === было ? значение : код || 'empty') };
+}
 function плашкиВыбора(варианты, выбрано, при) {
   const ряд = эл('div', 'hud-be-pills');
   ряд.setAttribute('role', 'radiogroup');
@@ -684,8 +700,16 @@ function частьЗаписи(значение, путь) {
   return { узел, взять: () => ряды.map(ч => ч.взять()).filter(v => v !== 'empty') };
 }
 
-/** Часть формы для значения по пути: { узел, взять() }. */
-export function часть(путь, значение) {
+// Поля со своей формой из других модулей: код поля малыша → (значение) => { узел, взять }.
+export const СВОИ_ФОРМЫ = new Map();
+
+/** Часть формы для значения по пути: { узел, взять() }. обычная — без своей формы поля. */
+export function часть(путь, значение, { обычная = false } = {}) {
+  const своя = !обычная && путь[0] === 'bb' && СВОИ_ФОРМЫ.get(путь.at(-1));
+  if (своя) return своя(значение);
+  // Незнакомое слово модели остаётся простым полем: его не теряем.
+  const выбор = путь[0] === 'phn' || путь[1] === 'phn' ? выборПути(путь) : null;
+  if (выбор && (пусто(значение) || выбор.some(([к]) => к === String(значение).trim().toLowerCase()))) return частьВыбор(значение, выбор);
   const ф = формаЗначения(путь, значение);
   switch (ф.вид) {
     case 'метки': return частьМетки(значение, ф);
@@ -819,13 +843,17 @@ export function открытьОкноПравки({ заголовок, поя�
     // Своя строка над кнопками, со словами и именем пункта: что именно удалится.
     const к = кнопка('🗑 Удалить целиком', 'hud-be-drop hud-be-whole', async () => {
       // В вопросе — сам пункт («Нолан Рейес»), а не только «Контакты · №6».
-      if (!подтвердить(чтоУдаляем ? `${заголовок} · «${чтоУдаляем}»` : заголовок, изменено() ? т('Несохранённые изменения будут сброшены.') : '', true)) return;
+      if (!подтвердить(чтоУдаляем ? `${т(заголовок)} · «${чтоУдаляем}»` : т(заголовок), изменено() ? т('Несохранённые изменения будут сброшены.') : '', true)) return;
       занято(true);
       try { await удалить(); закрыть(); } catch (err) { ошибка(err); }
     });
     const что = чтоУдаляем || String(заголовок).split(' · ').slice(-2).join(' · ');
-    if (что) к.append(Object.assign(эл('span', 'hud-be-whole-name', '«' + что + '»'), { dir: 'auto' }));
-    к.title = к.ariaLabel = т('Удалить') + ' · ' + заголовок + (чтоУдаляем ? ` · «${чтоУдаляем}»` : '');
+    if (что) {
+      const имя = Object.assign(эл('span', 'hud-be-whole-name', '«' + что + '»'), { dir: 'auto' });
+      if (чтоУдаляем) имя.dataset.i18nSkip = ''; // слова модели, а не подпись HUD
+      к.append(имя);
+    }
+    к.title = к.ariaLabel = т('Удалить') + ' · ' + т(заголовок) + (чтоУдаляем ? ` · «${чтоУдаляем}»` : '');
     низ.append(к);
   }
   тело.addEventListener('hud-remove-item', async e => {
@@ -879,7 +907,11 @@ export function открытьОкноПравки({ заголовок, поя�
   обновить();
   document.body.append(фон);
   открытое = { фон, закрыть };
-  requestAnimationFrame(() => окно.querySelector('input, textarea')?.focus({ preventScroll: true }));
+  requestAnimationFrame(() => {
+    // Форма сама знает, какую строку открыли (веха), — окно прокручено к ней.
+    if (ч.фокус) { ч.фокус.focus({ preventScroll: true }); ч.фокус.scrollIntoView({ block: 'center' }); return; }
+    окно.querySelector('input, textarea')?.focus({ preventScroll: true });
+  });
   return { закрыть };
 }
 

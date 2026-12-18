@@ -18,28 +18,29 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.90.100-omega.1';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.90.100-omega.1';
-import { тотЖеПоток } from '../story-time.js?v=23.90.100-omega.1';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.90.100-omega.1';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.90.100-omega.1';
-import { settings } from '../settings.js?v=23.90.100-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.90.100-omega.1';
-import { градусы } from '../units.js?v=23.90.100-omega.1';
-import { разобратьХод } from './carryover.js?v=23.90.100-omega.1';
-import { моментСцены } from './intimacy.js?v=23.90.100-omega.1';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.90.100-omega.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.90.100-omega.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.90.100-omega.1';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.90.100-omega.1';
-import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.90.100-omega.1';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.90.100-omega.1';
-import { английский } from '../i18n.js?v=23.90.100-omega.1';
-import { чейТелефон } from '../phone-owner.js?v=23.90.100-omega.1';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.90.100-omega.1';
-import { безЧужихПереписок } from '../phone-foreign.js?v=23.90.100-omega.1';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.90.100-omega.1';
-import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.90.100-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.0-omega.1';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.0-omega.1';
+import { тотЖеПоток } from '../story-time.js?v=23.91.0-omega.1';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.0-omega.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.0-omega.1';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.0-omega.1';
+import { settings } from '../settings.js?v=23.91.0-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.0-omega.1';
+import { градусы } from '../units.js?v=23.91.0-omega.1';
+import { разобратьХод } from './carryover.js?v=23.91.0-omega.1';
+import { моментСцены } from './intimacy.js?v=23.91.0-omega.1';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.0-omega.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.0-omega.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.0-omega.1';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.0-omega.1';
+import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.91.0-omega.1';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.91.0-omega.1';
+import { английский } from '../i18n.js?v=23.91.0-omega.1';
+import { чейТелефон } from '../phone-owner.js?v=23.91.0-omega.1';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.0-omega.1';
+import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.0-omega.1';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.0-omega.1';
+import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.0-omega.1';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -1536,12 +1537,15 @@ function местоВШапке(ж) {
 const кратко = (т, n) => (т.length <= n ? т : т.slice(0, n + 1).replace(/\s+\S*$/, '').replace(/[\s,.;:·—-]+$/, '') + '…');
 
 /** Шапка вкладки: лицо, имя, день и место; под ней — сводка кольцами или полосками. */
+// Карандашу: поле человека («Вы» — игрок) и раздел с поиском по словам (edit-target.js).
+const правкаЧеловека = (имя, код) => гдеПравка('cs', имя === 'Вы' ? getSafeUserName() : имя, код);
+const правкаБыта = ' data-edit="life" data-edit-also="me/hk|me/lg"';
 function сводкаБыта(ж) {
   const вид = видБыта('lifeGaugeView', ВИДЫ_СВОДКИ);
   const д = new Date(ж.сейчас);
   const шапка = `<div class="hud-life-hero-head">${ж.главный ? лицоБыта(ж.главный) : ''}<span><b>${escapeHtml(ж.главный || 'Быт')}</b>`
     + `<small>${английский() ? `${ДНИ_EN[д.getUTCDay()]}, ${МЕСЯЦЫ_EN[д.getUTCMonth()]} ${д.getUTCDate()}` : `${ДЕНЬ_НЕДЕЛИ[д.getUTCDay()]}, ${д.getUTCDate()} ${МЕСЯЦЫ[д.getUTCMonth()]}`} · ${чм(ж.сейчас)}${местоВШапке(ж)}</small></span></div>`;
-  if (вид === 'off') return `<div class="hud-v-card hud-life-hero is-plain">${шапка}</div>`;
+  if (вид === 'off') return `<div class="hud-v-card hud-life-hero is-plain" data-edit="life">${шапка}</div>`;
   const т = ж.тело || {};
   const ночь = ночьГлавного(ж);
   const пункты = [
@@ -1556,12 +1560,12 @@ function сводкаБыта(ж) {
     if (вид === 'bars') return `<div class="hud-life-gauge ${кл}" style="${цветТона(кл)}" title="${escapeHtml(п.имя + ': ' + п.под)}">${подпись}<span class="hud-v-mini-bar"><i style="width:${Math.max(3, п.v)}%"></i></span><b class="hud-v-num">${escapeHtml(String(п.текст))}</b></div>`;
     return `<div class="hud-life-gauge ${кл}" style="${цветТона(кл)}" title="${escapeHtml(п.имя + ': ' + п.под)}"><span class="hud-v-ring" style="--p:${п.v};--size:64px"><span class="hud-v-ring-face">${escapeHtml(String(п.текст))}</span></span>${подпись}</div>`;
   };
-  return `<div class="hud-v-card hud-life-hero">${шапка}${пункты.length ? `<div class="hud-life-gauges is-${вид}">${пункты.map(плитка).join('')}</div>` : ''}</div>`;
+  return `<div class="hud-v-card hud-life-hero" data-edit="life">${шапка}${пункты.length ? `<div class="hud-life-gauges is-${вид}">${пункты.map(плитка).join('')}</div>` : ''}</div>`;
 }
 
 /** Таймеры «сколько прошло»: плитка с медальоном и пятью делениями «как давно». */
 function таймерыБыта(ж) {
-  return `<div class="hud-life-timers">${ТАЙМЕРЫ.map(([вид, слово, срок]) => {
+  return `<div class="hud-life-timers" data-edit="life">${ТАЙМЕРЫ.map(([вид, слово, срок]) => {
     const с = ж.последнее(вид);
     const доля = с ? Math.min(1, (ж.сейчас - с.t) / срок) : 0;
     // Рана, с которой мыться нельзя (life-combat.js), — таймер не ругается, а объясняет.
@@ -1710,7 +1714,7 @@ function гардеробБыта(ж) {
     } else {
       тело = `<div class="hud-life-items">${вещи.map(в => `<span class="hud-life-item${классы(в)}"${цвет(в)} title="${escapeHtml(подсказка(в))}"><s></s>${значок(в)}<span><b>${escapeHtml(в.вещь)}</b>${метки(в).length ? `<small>${метки(в).join(' · ')}</small>` : ''}</span></span>`).join('')}</div>`;
     }
-    return `<div class="hud-life-wardrobe"><div class="hud-life-wardrobe-head">${шапка}</div>${тело}</div>`;
+    return `<div class="hud-life-wardrobe"${правкаЧеловека(г.имя, 'C')}><div class="hud-life-wardrobe-head">${шапка}</div>${тело}</div>`;
   }).join('');
   const погода = ж.неПоПогоде.length ? `<p class="hud-life-alert is-cold">${ико('thermo')}<span>${ж.неПоПогоде.map(н => `<span class="hud-life-who"><b>${escapeHtml(н.кто)}</b> — ${текстБыта(н.что)}</span>`).join('')}</span></p>` : '';
   // Подсказка вместо упрёка: что надеть по погоде; «нечего» — находка для сюжета.
@@ -1764,14 +1768,14 @@ function послеСхватки(ж) {
     const прогноз = Number.isFinite(р.прогноз) ? `<path class="fc" d="M${x(посл.t).toFixed(1)} ${y(посл.rc).toFixed(1)} L${x(р.прогноз).toFixed(1)} ${y(100).toFixed(1)}"/>` : '';
     return `<svg class="hud-life-heal" viewBox="0 0 120 38" aria-hidden="true"><path class="base" d="M4 34H116"/>${прогноз}<path class="ln" d="${путь}"/>${т.map(п => `<circle cx="${x(п.t).toFixed(1)}" cy="${y(п.rc).toFixed(1)}" r="2"/>`).join('')}</svg>`;
   };
-  const раны = б.раны.slice(0, 6).map(р => `<li class="hud-life-wound">${медаль('dagger')}<span><b>${escapeHtml(р.nm)}</b><small>${escapeHtml([р.кто, р.zn || р.зона, р.день + '-й день', р.rc !== null ? р.rc + '%' : ''].filter(Boolean).join(' · '))}</small>`
+  const раны = б.раны.slice(0, 6).map(р => `<li class="hud-life-wound"${правкаЧеловека(р.кто, 'Ill')}>${медаль('dagger')}<span><b>${escapeHtml(р.nm)}</b><small>${escapeHtml([р.кто, р.zn || р.зона, р.день + '-й день', р.rc !== null ? р.rc + '%' : ''].filter(Boolean).join(' · '))}</small>`
     + (р.прогноз ? `<small class="hud-life-heal-when">${escapeHtml(когдаЗаживёт(р.прогноз, ж.сейчас))}</small>` : '')
     + (р.мешает.length ? пилюлиБыта(р.мешает.map(м => 'мешает: ' + м)) : '') + `</span>${кривая(р)}</li>`).join('');
   const журнал = б.журнал.slice(0, 5).map(с => `<li>${ико('swords')}<span><time>${escapeHtml(сколькоПрошло(с.t, ж.сейчас))}</time> ${escapeHtml([с.где, с.враги.length ? 'против ' + с.враги.join(', ') : '', с.выведено ? `выведено из строя: ${с.выведено}` : '', с.кончилось].filter(Boolean).join(' · '))}`
     + (с.раны.length ? пилюлиБыта(с.раны) : '') + `</span></li>`).join('');
   // Схватка давно, а рана свежая и не из боя (порез осколком) — «После схватки» сбивало с толку.
   const итог = б.итогСхваток.всего ? `схваток ${б.итогСхваток.всего}${б.итогСхваток.выведено ? ' · врагов выведено из строя ' + б.итогСхваток.выведено : ''}` : '';
-  return `<section class="hud-v-card hud-life-sec hud-life-aftermath"><div class="hud-v-head"><b>${медаль('shield')}${б.журнал.length && ж.сейчас - б.журнал[0].t < 2 * СУТКИ ? 'После схватки' : 'Раны и схватки'}</b>${итог ? `<span>${итог}</span>` : ''}</div>`
+  return `<section class="hud-v-card hud-life-sec hud-life-aftermath"${правкаБыта}><div class="hud-v-head"><b>${медаль('shield')}${б.журнал.length && ж.сейчас - б.журнал[0].t < 2 * СУТКИ ? 'После схватки' : 'Раны и схватки'}</b>${итог ? `<span>${итог}</span>` : ''}</div>`
     + тревоги.join('') + (раны ? `<ul class="hud-life-wounds">${раны}</ul>` : '') + (журнал ? `<span class="hud-life-sub">${ико('swords')}Журнал схваток</span><ul class="hud-life-fights">${журнал}</ul>` : '') + `</section>`;
 }
 
@@ -1791,7 +1795,7 @@ function весБыта() {
     const имт = з.рост ? Math.round(з.вес / (з.рост / 100) ** 2 * 10) / 10 : null;
     // По-русски дробь через запятую: «54,2 кг», а не «54.2 кг».
     const дробь = (n) => (английский() ? String(n) : String(n).replace('.', ','));
-    return `<li><div class="top"><b>${escapeHtml(имя)}</b><span class="kg">${дробь(з.вес)} <small>кг</small></span>${кнопкаСнять(имя)}</div>`
+    return `<li${гдеПравка('wg', имя)}><div class="top"><b>${escapeHtml(имя)}</b><span class="kg">${дробь(з.вес)} <small>кг</small></span>${кнопкаСнять(имя)}</div>`
       + `<div class="meta">${з.рост ? `<small>${з.рост} см</small>` : ''}${имт ? `<small>ИМТ ${дробь(имт)}</small>` : ''}${сдвиг ? `<em class="${сдвиг > 0 ? 'up' : 'down'}">${сдвиг > 0 ? '+' : ''}${дробь(сдвиг)} кг${срокСдвигаВеса(з)}</em>` : ''}</div>`
       + криваяВеса(историяВеса(з))
       + (норма && з.ккал ? `<i class="kcal" aria-hidden="true"><b style="width:${Math.min(100, Math.round(з.ккал / норма * 100))}%"></b></i>` : '')
@@ -1823,7 +1827,7 @@ export function сутьПоломки(что) {
 
 export function buildLifeHTML(ж, uid, active) {
   if (!ж) return '';
-  const раздел = (ик, заголовок, тело, доп = '') => тело ? `<section class="hud-v-card hud-life-sec"><div class="hud-v-head"><b>${медаль(ик)}${заголовок}</b>${доп ? `<span>${доп}</span>` : ''}</div>${тело}</section>` : '';
+  const раздел = (ик, заголовок, тело, доп = '', куда = правкаБыта) => тело ? `<section class="hud-v-card hud-life-sec"${куда}><div class="hud-v-head"><b>${медаль(ик)}${заголовок}</b>${доп ? `<span>${доп}</span>` : ''}</div>${тело}</section>` : '';
   // Голод: причина и следствие.
   const г = ж.голод;
   const голод = г ? `<p class="hud-life-alert">${ико('alert')}<span><b>Сытость ${г.sat}</b>${г.часов !== null ? ` — последний раз ели ${Math.round(г.часов)} ч назад` : ' — когда ели, в истории нет'}${г.силыБыло !== null && г.силы !== null && г.силыБыло - г.силы >= 10 ? `; силы упали с ${г.силыБыло} до ${г.силы}` : ''}</span></p>` : '';
@@ -1837,7 +1841,7 @@ export function buildLifeHTML(ж, uid, active) {
     return `<div class="hud-life-sleep"><div class="hud-life-sleep-head">${лицоБыта(с.имя)}<b>${escapeHtml(с.имя)}</b>${долг}${кнопкаСнять(с.имя)}</div><div class="hud-life-nights" style="--norm:${(ж.норма / 12).toFixed(2)}">${полосы}</div></div>`;
   }).join('');
   const ночиСнов = ж.сныНочей.filter(с => !ж.сон.some(x => x.ночи.some(н => н.сутки === с.сутки && н.сон)));
-  const сны = ночиСнов.length ? `<ul class="hud-life-dreams">${ночиСнов.map(с => `<li>${ико('moonstar')}<time>${дм(с.сутки)}</time><span>${escapeHtml(с.текст.length > 90 ? с.текст.slice(0, 90) + '…' : с.текст)}</span></li>`).join('')}</ul>` : '';
+  const сны = ночиСнов.length ? `<ul class="hud-life-dreams">${ночиСнов.map(с => `<li${гдеПункт('dr', с.текст.slice(0, 60))}>${ико('moonstar')}<time>${дм(с.сутки)}</time><span>${escapeHtml(с.текст.length > 90 ? с.текст.slice(0, 90) + '…' : с.текст)}</span></li>`).join('')}</ul>` : '';
   // Дом.
   const д = ж.дом;
   const строкаДома = (ик, кл, подпись, текст) => `<li class="${кл}">${ико(ик)}<span><small>${подпись}</small>${текст}</span></li>`;
@@ -1856,7 +1860,7 @@ export function buildLifeHTML(ж, uid, active) {
     + (весБыта() ? раздел('fork', 'Вес', весБыта()) : '')
     + раздел('bed', 'Сон', сон + сны, норма)
     + раздел('hanger', 'Гардероб', гардеробБыта(ж))
-    + раздел('wallet', 'Деньги', деньгиБыта(ж))
+    + раздел('wallet', 'Деньги', деньгиБыта(ж), '', ' data-edit="phn/wl" data-edit-also="me/hk|me/lg|phn/hm"')
     + раздел('house', 'Дом', дом)
     + раздел('trash', 'Не считаются', снятыеБыта())
     + `</div></div>`;

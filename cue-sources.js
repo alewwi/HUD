@@ -12,6 +12,7 @@ const ПОЛЯ = {
   stim: ['Ill'], crash: ['Ill'], aphro: ['Ill'], cold: ['@Wt', 'L', 'C'], heat: ['@Wt', 'L', 'C'],
   mens: ['Mns'], foll: ['Mns'], ovu: ['Mns'], pms: ['Mns'], period: ['Mns'],
   preg: ['Prg.wk'], kick: ['Prg.wk'], bhx: ['Prg.wk'], nest: ['Prg.wk'], belly: ['Prg.wk'], crave: ['Prg.crv'],
+  ms: ['A'], skill: ['A'], hungry: ['Nds.fed'], sleepy: ['Nds.slp'], dpr: ['Nds.dpr'], teeth: ['A', 'H'], colic: ['A', 'H'], night: ['A', 'Nds.slp'],
   milk: ['Pp'], marks: ['Mrk'], adren: ['@ad'], ovscent: ['Ov'], ovmate: ['Ov'], ovapart: ['Ov'],
   desire: ['Ph'], fetish: ['Ft'], kink: ['Kn'], first: ['SxC'], firstafter: ['SxC'], org: ['Org'], size: ['W', 'UW'], long: ['Dur', 'Rnd'], after: ['ND'],
 };

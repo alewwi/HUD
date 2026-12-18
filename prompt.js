@@ -10,38 +10,39 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.90.100-omega.1';
-import { омегаверсВкл, мужчиныНосят } from './omega-chat.js?v=23.90.100-omega.1';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.90.100-omega.1';
-import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.90.100-omega.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.90.100-omega.1';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.90.100-omega.1';
+import { settings } from './settings.js?v=23.91.0-omega.1';
+import { омегаверсВкл, мужчиныНосят } from './omega-chat.js?v=23.91.0-omega.1';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.91.0-omega.1';
+import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.0-omega.1';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.91.0-omega.1';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.91.0-omega.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.90.100-omega.1';
-import { промптНаАнглийском } from './prompt-en.js?v=23.90.100-omega.1';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.90.100-omega.1';
-import { роды, естьЗачатия, открытыеЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.90.100-omega.1';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.90.100-omega.1';
-import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.90.100-omega.1';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.90.100-omega.1';
-import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.90.100-omega.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.90.100-omega.1';
-import { возрастТочно } from './render/babies.js?v=23.90.100-omega.1';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.90.100-omega.1';
-import { нужныеРазделы, ОСНОВА_РАЗДЕЛОВ } from './auto-sections.js?v=23.90.100-omega.1';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.90.100-omega.1';
-import { сжатьСхему } from './compact-fields.js?v=23.90.100-omega.1';
-import { короткийПромпт } from './prompt-short.js?v=23.90.100-omega.1';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.90.100-omega.1';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.90.100-omega.1';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.90.100-omega.1';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.90.100-omega.1';
-import { полДляМодели } from './manual-gender.js?v=23.90.100-omega.1';
-import { правилоСостава, безМатки } from './cast.js?v=23.90.100-omega.1';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.90.100-omega.1';
-import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.90.100-omega.1';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.90.100-omega.1';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.90.100-omega.1';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.91.0-omega.1';
+import { промптНаАнглийском } from './prompt-en.js?v=23.91.0-omega.1';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.91.0-omega.1';
+import { роды, естьЗачатия, открытыеЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.91.0-omega.1';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.91.0-omega.1';
+import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.91.0-omega.1';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.91.0-omega.1';
+import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.91.0-omega.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.0-omega.1';
+import { возрастТочно } from './render/babies.js?v=23.91.0-omega.1';
+import { вехиСюжета } from './render/milestones.js?v=23.91.0-omega.1';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.91.0-omega.1';
+import { нужныеРазделы, ОСНОВА_РАЗДЕЛОВ } from './auto-sections.js?v=23.91.0-omega.1';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.91.0-omega.1';
+import { сжатьСхему } from './compact-fields.js?v=23.91.0-omega.1';
+import { короткийПромпт } from './prompt-short.js?v=23.91.0-omega.1';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.91.0-omega.1';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.91.0-omega.1';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.91.0-omega.1';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.91.0-omega.1';
+import { полДляМодели } from './manual-gender.js?v=23.91.0-omega.1';
+import { правилоСостава, безМатки } from './cast.js?v=23.91.0-omega.1';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.91.0-omega.1';
+import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.91.0-omega.1';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.91.0-omega.1';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.91.0-omega.1';
 
 // Формат цикла: у персонажей, а когда среди них одни мужчины — у игрока.
 const ЦИКЛ_ПРАВИЛА = `'cyd: cycle day, a number; cyl: cycle length, days; phs: menstrual, follicular, ovulation, luteal or late; nxt: next period date; pms: PMS window, dates; dly: days late, 0 if none; rsn: reason for a delay — stress, illness, contraception, pregnancy; empty if none'. Moves with story days: the day grows, the phase follows, the period comes on time unless something delays it. From a known pregnancy (Prg) until the period returns after birth — only 'phs: paused', no day count or delay`;
@@ -799,7 +800,7 @@ ${целиком.питомцы ? ` "pet": [
     var возрастМалышей = (поправки.length ? `CORRECTION: ${поправки.join('; ')} — write exactly this age. ` : '') + (точные.length ? `exact, the HUD counts it from the birth date: ${точные.join('; ')} (on the scene date of the last HUD; add the days that pass). Never invent another age or birthday` : "days, weeks or months since birth, e.g. '12 дней', '3 месяца'");
     p += `,
  "bb": [
-  {"N": "[the child's name — one object per child younger than ${Math.max(1, Number(settings.babyGraduateYears) || 3)} years, born in the story or before it, own or adopted; such a child is never in cs — if the last HUD has one there, move them here in full; [] when there is no such child; older children go to cs as regular characters]", "sx": "[boy or girl]", "A": "[age: ${возрастМалышей}]", "C": "[what the child is wearing or wrapped in right now]", "Ap": "[appearance: size, hair, eyes, skin, marks — a baby's look changes month to month]", "R": "[who the child is to the family, e.g. 'дочь Веры и Глеба']",${промптБрака('baby')} "B": "[body and mood right now in a phrase — sleepy, fussy, calm, giggling, teething]",${состояниеТела ? ` "Bs": "[the baby's body state, numbers 0-100 each followed by a word: 'eng: energy; awk: alertness — drops toward the next nap; sat: satiety — 100 right after feeding, falls until the next one; str: fussiness — crying, colic, teething raise it; slp: last night's sleep — hours and how many wakings']",` : ''} "H": "[health in a phrase]", "Ill": "[illnesses, ONLY if any — same format as for characters]", "Mrk": "[visible marks, ONLY if any — rash, bruise, scratch, birthmark]", "Nds": "[needs: 'fed: time of the last feeding HH:MM and what — breast, ${заботаСтарины ? 'wet nurse, gruel' : 'bottle, purée'}; slp: asleep or awake and since when HH:MM; dpr: time of the last diaper change HH:MM']", "L": "[where the child is right now and with whom]", "Th": "[the baby's thought right now, in the baby's own voice and simple world. A newborn feels rather than thinks: warmth, hunger, mother's heartbeat, light and sounds. An older baby thinks in short, funny, childlike phrases. 1-2 sentences, first person, no adult vocabulary]", "K": "[what occupies the child right now — impressions; at least 2; each item is an emoji followed by a few words, never an emoji alone; separate by ;]", "I": "[the child's things nearby — toys, ${заботаСтарины ? 'rag teat, swaddling' : 'pacifier, blanket'} — each '<item>: <state>'; separate by ;]", "S": "[the child's routine ahead — feeding, nap, bath, walk, ${заботаСтарины ? 'midwife' : 'doctor'} — each '<time> - <event>'; separate by ;]", "Rl": "[how the child reacts to each person — calms with whom, smiles at whom; '<name>: <reaction>'; separate by ;]", "Tr": "[attachment 0-100 to each person: '<name>: <0-100>'; separate by ;]", "Fr": "[fears, ONLY if any — loud noises, strangers, the dark: '<what>: <low | moderate | high | panic>']", "Ln": "[ONLY once the child really speaks — words or short phrases they say, in «», separated by ;. Omit before that]"}
+  {"N": "[the child's name — one object per child younger than ${Math.max(1, Number(settings.babyGraduateYears) || 3)} years, born in the story or before it, own or adopted; such a child is never in cs — if the last HUD has one there, move them here in full; [] when there is no such child; older children go to cs as regular characters]", "sx": "[boy or girl]", "A": "[age: ${возрастМалышей}]", "C": "[what the child is wearing or wrapped in right now]", "Ap": "[appearance: size, hair, eyes, skin, marks — a baby's look changes month to month]", "R": "[who the child is to the family, e.g. 'дочь Веры и Глеба']",${промптБрака('baby')} "B": "[body and mood right now in a phrase — sleepy, fussy, calm, giggling, teething]",${состояниеТела ? ` "Bs": "[the baby's body state, numbers 0-100 each followed by a word: 'eng: energy; awk: alertness — drops toward the next nap; sat: satiety — 100 right after feeding, falls until the next one; str: fussiness — crying, colic, teething raise it; slp: last night's sleep — hours and how many wakings']",` : ''} "H": "[health in a phrase]", "Ill": "[illnesses, ONLY if any — same format as for characters]", "Mrk": "[visible marks, ONLY if any — rash, bruise, scratch, birthmark]", "Nds": "[needs: 'fed: time of the last feeding HH:MM and what — breast, ${заботаСтарины ? 'wet nurse, gruel' : 'bottle, purée'}; slp: asleep or awake and since when HH:MM; dpr: time of the last diaper change HH:MM']",${вехиСюжета() ? ` "Ms": "[milestone — ONLY in the reply where the child really does it for the first time, or someone tells about it; leave the key out of every other reply: '<code>: where and who saw it, a few words'; several separated by ;. Codes: smile, head (holds the head up), laugh, roll, sit, tooth (first tooth), crawl, stand, babble (ma-ma), steps (first steps), words (first words), run, phrase (two words together), potty, talk (sentences). Happened off-screen and is only told — '<code>: off-screen, who saw it']",` : ''} "L": "[where the child is right now and with whom]", "Th": "[the baby's thought right now, in the baby's own voice and simple world. A newborn feels rather than thinks: warmth, hunger, mother's heartbeat, light and sounds. An older baby thinks in short, funny, childlike phrases. 1-2 sentences, first person, no adult vocabulary]", "K": "[what occupies the child right now — impressions; at least 2; each item is an emoji followed by a few words, never an emoji alone; separate by ;]", "I": "[the child's things nearby — toys, ${заботаСтарины ? 'rag teat, swaddling' : 'pacifier, blanket'} — each '<item>: <state>'; separate by ;]", "S": "[the child's routine ahead — feeding, nap, bath, walk, ${заботаСтарины ? 'midwife' : 'doctor'} — each '<time> - <event>'; separate by ;]", "Rl": "[how the child reacts to each person — calms with whom, smiles at whom; '<name>: <reaction>'; separate by ;]", "Tr": "[attachment 0-100 to each person: '<name>: <0-100>'; separate by ;]", "Fr": "[fears, ONLY if any — loud noises, strangers, the dark: '<what>: <low | moderate | high | panic>']", "Ln": "[ONLY once the child really speaks — words or short phrases they say, in «», separated by ;. Omit before that]"}
  ]`;
   }
 
