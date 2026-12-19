@@ -5,51 +5,51 @@
 // грузится через import() в конце запуска (загрузитьПанельНастроек): для
 // первой отрисовки чата она не нужна.
 
-import { показатьЧтоНового } from './whats-new.js?v=23.91.0';
-import { разметкаРаздела, подключитьРазделыПанели } from './settings-sections.js?v=23.91.0';
-import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.91.0';
-import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.91.0';
-import { разметкаОтключений, привязатьОтключения } from './home-cutoffs-settings.js?v=23.91.0';
-import { показатьГайд } from './guide.js?v=23.91.0';
-import { наборАватарок, settings, defaultSettings, безЭффектов, ЖЕЛЕЗО } from './settings.js?v=23.91.0';
-import { экранВHUDНастройка, задатьЭкранВHUD, сверитьЭкранPhoneST } from './phone-st-link.js?v=23.91.0';
-import { режимФото, ктоРисует, найденныеРасширения, обновитьКнопкиФото, весКонтекста } from './photo-engine.js?v=23.91.0';
-import { присмотретьсяЗаново } from './no-fx.js?v=23.91.0';
-import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.91.0';
-import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.91.0';
-import { видБлока } from './render/views.js?v=23.91.0';
-import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.91.0';
-import { escapeHtml } from './utils.js?v=23.91.0';
-import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.91.0';
-import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки, перерисоватьСообщения } from './offload.js?v=23.91.0';
-import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.91.0';
-import { убратьМетку } from './hud-erase.js?v=23.91.0';
-import { убратьЛетопись } from './chronicle-store.js?v=23.91.0';
-import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.91.0';
+import { показатьЧтоНового } from './whats-new.js?v=23.91.1';
+import { разметкаРаздела, подключитьРазделыПанели } from './settings-sections.js?v=23.91.1';
+import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.91.1';
+import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.91.1';
+import { разметкаОтключений, привязатьОтключения } from './home-cutoffs-settings.js?v=23.91.1';
+import { показатьГайд } from './guide.js?v=23.91.1';
+import { наборАватарок, settings, defaultSettings, безЭффектов, ЖЕЛЕЗО } from './settings.js?v=23.91.1';
+import { экранВHUDНастройка, задатьЭкранВHUD, сверитьЭкранPhoneST } from './phone-st-link.js?v=23.91.1';
+import { режимФото, ктоРисует, найденныеРасширения, обновитьКнопкиФото, весКонтекста } from './photo-engine.js?v=23.91.1';
+import { присмотретьсяЗаново } from './no-fx.js?v=23.91.1';
+import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.91.1';
+import { собратьФайл, разобратьФайл, применитьНастройки } from './settings-file.js?v=23.91.1';
+import { видБлока } from './render/views.js?v=23.91.1';
+import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.91.1';
+import { escapeHtml } from './utils.js?v=23.91.1';
+import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.91.1';
+import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки, перерисоватьСообщения } from './offload.js?v=23.91.1';
+import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.91.1';
+import { убратьМетку } from './hud-erase.js?v=23.91.1';
+import { убратьЛетопись } from './chronicle-store.js?v=23.91.1';
+import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.91.1';
 
 // Пункты меню языка: русский, английский, собранные из таблиц и свой файл.
 const optionЯзыков = () => языкиМеню().map(я => `<option value="${escapeHtml(я.code)}" ${кодЯзыка() === я.code ? 'selected' : ''}>${escapeHtml(я.name)}</option>`).join('');
-import { уверены } from './confirm-erase.js?v=23.91.0';
-import { редакторПромпта } from './render/assistant-prompt-edit.js?v=23.91.0';
-import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.91.0';
-import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.91.0';
-import { cacheUsage, clearCache } from './history-analyzer.js?v=23.91.0';
-import { clearReactions, вернутьКарточку } from './events.js?v=23.91.0';
-import { проверитьФайлыФото, очиститьФото, встроитьФото } from './avatar-storage.js?v=23.91.0';
-import { выбратьАватарку } from './avatar-crop.js?v=23.91.0';
-import { invalidateAvatarCache, refreshAvatarFaces, назначитьПортрет, данныеПортрета, закрепитьИмена } from './avatars.js?v=23.91.0';
-import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.91.0';
-import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.91.0';
-import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.91.0';
-import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.91.0';
-import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.91.0';
-import { меткаШапки } from './render/topbar-icons.js?v=23.91.0';
-import { обновитьПереводКарточек } from './translate-guard.js?v=23.91.0';
-import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.91.0';
-import { разметкаВерха, разметкаБыстрогоСтарта, разметкаМодели, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.91.0';
-import { перевестиДружелюбие } from './settings-friendly.js?v=23.91.0';
-import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.91.0';
-import { ПОЛЯ_КОНТЕКСТА_ПО_УМОЛЧАНИЮ } from './history-context.js?v=23.91.0';
+import { уверены } from './confirm-erase.js?v=23.91.1';
+import { редакторПромпта } from './render/assistant-prompt-edit.js?v=23.91.1';
+import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.91.1';
+import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.91.1';
+import { cacheUsage, clearCache } from './history-analyzer.js?v=23.91.1';
+import { clearReactions, вернутьКарточку } from './events.js?v=23.91.1';
+import { проверитьФайлыФото, очиститьФото, встроитьФото } from './avatar-storage.js?v=23.91.1';
+import { выбратьАватарку } from './avatar-crop.js?v=23.91.1';
+import { invalidateAvatarCache, refreshAvatarFaces, назначитьПортрет, данныеПортрета, закрепитьИмена } from './avatars.js?v=23.91.1';
+import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.91.1';
+import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.91.1';
+import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.91.1';
+import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.91.1';
+import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.91.1';
+import { меткаШапки } from './render/topbar-icons.js?v=23.91.1';
+import { обновитьПереводКарточек } from './translate-guard.js?v=23.91.1';
+import { разметкаВидаЧатов, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.91.1';
+import { разметкаВерха, разметкаБыстрогоСтарта, разметкаМодели, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.91.1';
+import { перевестиДружелюбие } from './settings-friendly.js?v=23.91.1';
+import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.91.1';
+import { ПОЛЯ_КОНТЕКСТА_ПО_УМОЛЧАНИЮ } from './history-context.js?v=23.91.1';
 
 const ПОЛЯ_КОНТЕКСТА_ИСТОРИИ = [
   ['sc.Dt', 'Дата'], ['sc.T', 'Время'], ['sc.Wt', 'Погода'], ['sc.At', 'Атмосфера'], ['sc.Md', 'Настроение сцены'],
@@ -576,6 +576,9 @@ export function addSettingsUI() {
         <div class="hud-chatlook-box">${разметкаВидаЧатов()}</div>
       `)}
         ${подгруппа('🧷 Списки из прошлых ходов', `
+          <div class="hud-set-apps">
+            <button type="button" id="hud-memory-back" class="hud-theme-act" title="Найти в прошлых ходах, и в спрятанных тоже, секреты, важное и обещания, которых нет в последнем HUD. Вы отметите, что вернуть. Без запроса к модели">🧵 Вернуть память из прошлых ходов</button>
+          </div>
           ${галка('hud-carry-over', settings.carryOver !== false, '🧷 Держать списки из прошлых ходов', 'Переписки, секреты, важное, заметки, календарь и новости из прошлых ходов остаются на экране, даже если модель перестала их повторять. Работает только на отрисовке: в запрос к модели не уходит ни одного лишнего символа.')}
           <div class="hud-set-apps">
             <label title="Сколько предыдущих ходов просматривать. За столько же ходов фракции показывают «Как менялось»; вся история репутации — в архиве. Больше — дольше собирается карточка.">Ходов назад: ${число('hud-carry-turns', 0, 200, settings.carryTurns)}</label>
@@ -944,6 +947,7 @@ export function addSettingsUI() {
     метаРазгрузки.textContent = части.join(' · ');
   };
   метаРазгрузки?.closest('details')?.addEventListener('toggle', (e) => { if (e.currentTarget.open) показатьРазгрузку(); });
+  document.getElementById('hud-memory-back').addEventListener('click', (e) => { void основа.вернутьПамять(e.currentTarget); });
   document.getElementById('hud-offload-run').addEventListener('click', async (e) => {
     const кнопка = e.currentTarget;
     const ctx = window.SillyTavern?.getContext?.();
@@ -1051,7 +1055,7 @@ export function addSettingsUI() {
     const новая = document.getElementById('hud-settings-wrapper');
     if (новая && родитель) { родитель.insertBefore(новая, сосед); новая.open = открыта; }
     основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
-    import('./render/music.js?v=23.91.0').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
+    import('./render/music.js?v=23.91.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
     основа.showHudToast('success', 'Настройки загружены', 'Всё уже применилось.');
   });
 
@@ -1509,7 +1513,7 @@ export function addSettingsUI() {
     // за собой окно и вёрстку отчёта. Версию пишем литералом — её
     // подменяет bump-version.cjs, как и во всех остальных импортах.
     try {
-      const mod = await import('./render/archive.js?v=23.91.0');
+      const mod = await import('./render/archive.js?v=23.91.1');
       mod.openArchiveDialog();
     } catch (e) {
       console.error('[TavernOS HUD] Архив не открылся:', e);
@@ -1938,7 +1942,7 @@ export function addSettingsUI() {
   [['hud-music-enable', 'enableMusic'], ['hud-music-auto', 'musicAuto'], ['hud-music-verify', 'musicVerify'], ['hud-music-line', 'musicSceneLine'], ['hud-music-player', 'musicPlayer']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.91.0').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
+      import('./render/music.js?v=23.91.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
     });
   });
   document.getElementById('hud-music-profile').addEventListener('change', (e) => { settings.musicProfileId = e.target.value || ''; основа.saveSettings(); });
@@ -1973,20 +1977,20 @@ export function addSettingsUI() {
     ['hud-music-free-fonau', 'musicFreeFonau'], ['hud-music-free-audius', 'musicFreeAudius'], ['hud-music-free-incompetech', 'musicFreeIncompetech'], ['hud-music-free-commons', 'musicFreeCommons']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.91.0').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
+      import('./render/music.js?v=23.91.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
     });
   });
   [['hud-music-liked-clear', 'musicLiked'], ['hud-music-banned-clear', 'musicBanned']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('click', async () => {
       if ((settings[ключ] || []).length && !await уверены({ текст: ключ === 'musicLiked' ? 'Весь список понравившихся треков очистится.' : 'Весь список запрещённых треков очистится.', кнопка: 'Очистить' })) return;
       settings[ключ] = []; основа.saveSettings(); вкусМузыки();
-      import('./render/music.js?v=23.91.0').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      import('./render/music.js?v=23.91.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
   [['hud-music-medieval', 'musicMedieval'], ['hud-music-style', 'musicStyle'], ['hud-music-source', 'musicSource']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.value; основа.saveSettings();
-      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.91.0').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.91.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
 

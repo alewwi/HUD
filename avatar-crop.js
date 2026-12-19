@@ -1,5 +1,5 @@
-import { сохранитьФото } from './avatar-storage.js?v=23.91.0';
-import { т } from './i18n.js?v=23.91.0';
+import { сохранитьФото } from './avatar-storage.js?v=23.91.1';
+import { т } from './i18n.js?v=23.91.1';
 
 // До подтверждения исходник живёт только в диалоге. Новые портреты сохраняем квадратом 256 px.
 export function выбратьАватарку(имя = '', исходник = '', portrait = null) {

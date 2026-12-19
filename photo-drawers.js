@@ -13,11 +13,11 @@
 // Рисовальщик: { вид: 'ext' | 'tavern', имя, готов, почему, генератор, формат, нарисовать(заказ) → адрес }
 // генератор — сервис и модель картинок, как их назвать текстовой модели; формат — чем писать ей промпт (photo-prompt.js).
 // Заказ: { промпт, снимок, лица, имена, signal, статус, проверить(текст) → текст }.
-import { т } from './i18n.js?v=23.91.0';
-import { namesLikelySame } from './names.js?v=23.91.0';
-import { фотоПоИмени, getUserAvatarUrl, полнаяКартинка } from './avatars.js?v=23.91.0';
-import { имяИгрока } from './phone-owner.js?v=23.91.0';
-import { подГенератор, латиницей, назван, лишнийЧеловек } from './photo-prompt.js?v=23.91.0';
+import { т } from './i18n.js?v=23.91.1';
+import { namesLikelySame } from './names.js?v=23.91.1';
+import { фотоПоИмени, getUserAvatarUrl, полнаяКартинка } from './avatars.js?v=23.91.1';
+import { имяИгрока } from './phone-owner.js?v=23.91.1';
+import { подГенератор, латиницей, назван, лишнийЧеловек } from './photo-prompt.js?v=23.91.1';
 
 const строка = v => String(v ?? '').trim();
 // Имя сервиса называем, только когда оно что-то говорит о модели: «openai» в расширениях — любой похожий адрес.

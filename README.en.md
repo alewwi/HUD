@@ -751,7 +751,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.0**
+The latest version is **23.91.1**
+
+- Lost secrets, important facts and promises can be brought back from past turns with the “🧵 Bring back memory” button, without a model request. If all past turns are hidden, the model still remembers the latest HUD.
 
 - Phone photos are drawn without the Phone-ST fork: by an image extension or SillyTavern’s own generator. Baby milestones happen in the story, and the pencil edits almost everything, including the new phone apps.
 
