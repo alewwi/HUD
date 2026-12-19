@@ -12,11 +12,11 @@
 // раннюю отметку. Поправили запись в одном ответе — прежняя вылезла бы из
 // соседнего второй строкой. Поэтому та же правка идёт и в её повторы.
 
-import { взять } from './block-edit.js?v=23.91.3';
-import { путьЧеловека } from './edit-target.js?v=23.91.3';
-import { повторыОперации } from './render/wallet-plan-logic.js?v=23.91.3';
-import { разобратьВехи } from './render/milestones.js?v=23.91.3';
-import { собратьВехи } from './milestone-form.js?v=23.91.3';
+import { взять } from './block-edit.js?v=23.91.4';
+import { путьЧеловека } from './edit-target.js?v=23.91.4';
+import { повторыОперации } from './render/wallet-plan-logic.js?v=23.91.4';
+import { разобратьВехи } from './render/milestones.js?v=23.91.4';
+import { собратьВехи } from './milestone-form.js?v=23.91.4';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const та = (а, б) => JSON.stringify(а) === JSON.stringify(б);

@@ -537,7 +537,7 @@ export const defaultSettings = {
   // Что ассистенту можно: читать ответы, которых он не видит, и править HUD.
   // 'ask' — спрашивать каждый раз, 'allow' — без спроса, 'deny' — нельзя.
   assistantReadOld: 'ask',
-  assistantEditHud: 'ask',
+  assistantEditHud: 'ask', assistantEditMessages: 'ask',
   assistantSettings: 'ask',
   assistantLore: 'ask',        // создавать, править и удалять записи лорбуков и сами лорбуки
   assistantMemoryWrite: 'ask', // записывать в свою память

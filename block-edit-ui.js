@@ -10,17 +10,17 @@
 // голосового, переключили на обычное и обратно — она на месте. В строку
 // уходит только то, что относится к выбранному виду.
 
-import { т } from './i18n.js?v=23.91.3';
+import { т } from './i18n.js?v=23.91.4';
 import {
   формаЗначения, подписьКлюча, разобратьМетки, собратьМетки, разобратьСписок, собратьСписок, разобратьЧасти, собратьЧасти,
   разобратьДоверие, собратьДоверие, разобратьСообщениеПравки, собратьСообщение, ВИДЫ_СООБЩЕНИЯ, СТАТУСЫ_СООБЩЕНИЯ, пусто,
-} from './block-edit.js?v=23.91.3';
-import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.91.3';
-import { перевестиМетку } from './utils.js?v=23.91.3';
-import { магияВМире } from './era.js?v=23.91.3';
-import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.91.3';
-import { кодСтадии } from './misunderstandings.js?v=23.91.3';
-import { ВИДЫ as УСЛУГИ_ДОМА } from './render/home-logic.js?v=23.91.3';
+} from './block-edit.js?v=23.91.4';
+import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.91.4';
+import { перевестиМетку } from './utils.js?v=23.91.4';
+import { магияВМире } from './era.js?v=23.91.4';
+import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.91.4';
+import { кодСтадии } from './misunderstandings.js?v=23.91.4';
+import { ВИДЫ as УСЛУГИ_ДОМА } from './render/home-logic.js?v=23.91.4';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 export const эл = (тег, класс = '', текст = '') => {

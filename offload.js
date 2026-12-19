@@ -26,9 +26,10 @@
 // Файлы: user/files/hud-offload-<персонаж>-<0…f>.json, 16 кусков по первой
 // цифре ключа: при возврате одного хода читается одна шестнадцатая.
 
-import { hudБлоки, extractHudBlock, заглушкиHUD, заглушкаHUD, развернутьЗаглушки, естьЗаглушкаHUD } from './hud-block.js?v=23.91.3';
+import { hudБлоки, extractHudBlock, заглушкиHUD, заглушкаHUD, развернутьЗаглушки, естьЗаглушкаHUD } from './hud-block.js?v=23.91.4';
 
-import { settings } from './settings.js?v=23.91.3';
+import { settings } from './settings.js?v=23.91.4';
+import { сохранитьЧат } from './chat-save.js?v=23.91.4';
 
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
 
@@ -314,8 +315,8 @@ export async function разгрузитьЧат({ оставить = ОСТАВ
 
   // 1. Летопись — до разгрузки: архив по истории берёт из неё ходы, если
   //    файла с блоками почему-то не окажется.
-  const Л = await import('./chronicle-store.js?v=23.91.3');
-  const { ключСообщения } = await import('./chronicle.js?v=23.91.3');
+  const Л = await import('./chronicle-store.js?v=23.91.4');
+  const { ключСообщения } = await import('./chronicle.js?v=23.91.4');
   await Л.пополнитьЛетопись({ все: true, сразу: true });
   if (!(await Л.сохранитьЛетописьСейчас())) throw new Error('летопись не сохранилась');
   const летопись = await Л.летописьЧата();
@@ -347,10 +348,6 @@ export async function разгрузитьЧат({ оставить = ОСТАВ
   return { сообщений: тронутые.size, блоков, байт, номера: [...тронутые] };
 }
 
-async function сохранитьЧат(c) {
-  if (typeof c.saveChatConditional === 'function') await c.saveChatConditional();
-  else if (typeof c.saveChat === 'function') await c.saveChat();
-}
 
 // --- Вернуть ----------------------------------------------------------------------
 /** Метки сообщения → полные блоки. Возвращает { вернуто, нет }. Блоки уже загружены. */

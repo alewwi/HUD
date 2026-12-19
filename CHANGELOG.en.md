@@ -4,6 +4,14 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.4 — 2026-12-20
+
+- New: the assistant edits chat messages. Just ask: replace a word, rewrite a reply, add to it, cut a paragraph, change a name in the whole chat, insert a line, hide messages from the model or delete them. First it shows a “was → now” card with the buttons “Edit”, “Show in the chat” and “No thanks”; nothing in the chat changes without you. The HUD inside a message, the summaries, the model’s reasoning and pictures stay in place, and so do the dialogue colours and italics around the edit.
+- Any such edit can be rolled back, on the card or in “Changes”. Deleted messages come back together with what HUD remembered from them: trust, rumours, dates. The “Edit chat messages” right is in the assistant window, ⚙ → “Rights”: ask, allow or never. Deleting always waits for your tap.
+- Faster: “Accept all” and “Roll back” in the assistant. The chat used to be saved and redrawn after every edit, now once for all of them. In a chat with 526 messages four HUD edits took 9 seconds, now 1–2.
+- Faster: the page with HUD in long chats. Two style rules, for “Maps” in the phone and for “Day” in “Daily life”, made the browser check the whole page again on every change. Everything looks the same.
+- Fixed: in a big chat a HUD edit could stay unsaved if SillyTavern was already writing the chat at that second. The edit was on the screen but disappeared after a reload. Now HUD waits for that write to finish and saves right after it.
+
 ## 23.91.3 — 2026-12-19
 
 - New: the assistant helps with pictures. It sees the photos in the phone, in the Gallery and in messages, and what is filled in in “Photo details”, and suggests the people in the shot, looks, clothes, surroundings, wishes or a ready prompt. The suggestion comes as a card with the buttons “Fill in”, “Edit”, “Generate” and “Roll back”. You can show it a finished picture and ask for a fix. Open it with “Ask the assistant” in “Photo details” and in the prompt review window, or with the “Images” mode.

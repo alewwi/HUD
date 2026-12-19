@@ -5,28 +5,29 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.3';
-import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.91.3';
-import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.3';
-import { собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.3';
-import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.3';
-import { заметкиКубика } from './render/notice-dice.js?v=23.91.3';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.3';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.3';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.3';
-import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.91.3';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.3';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.3';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.3';
-import { сводкаВыключена } from './summary-fields.js?v=23.91.3';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.3';
-import { getSafeUserName } from './utils.js?v=23.91.3';
-import { строкиПропусков } from './hud-check.js?v=23.91.3';
-import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.3';
-import { безУбранного } from './cleared-fields.js?v=23.91.3';
-import { последнийСHUD } from './last-hud.js?v=23.91.3';
-import { запомнитьHUD } from './request-memory.js?v=23.91.3';
-import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.3';
+import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.4';
+import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.91.4';
+import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.4';
+import { собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.4';
+import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.4';
+import { заметкиКубика } from './render/notice-dice.js?v=23.91.4';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.4';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.4';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.4';
+import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.91.4';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.4';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.4';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.4';
+import { сводкаВыключена } from './summary-fields.js?v=23.91.4';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.4';
+import { getSafeUserName } from './utils.js?v=23.91.4';
+import { строкиПропусков } from './hud-check.js?v=23.91.4';
+import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.4';
+import { безУбранного } from './cleared-fields.js?v=23.91.4';
+import { последнийСHUD } from './last-hud.js?v=23.91.4';
+import { запомнитьHUD } from './request-memory.js?v=23.91.4';
+import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.4';
+import { сохранитьЧат } from './chat-save.js?v=23.91.4';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в
@@ -1062,9 +1063,7 @@ export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
             показатьБлок(mesIdNum, новый);
             if (loadingToast) { loadingToast.classList.add('hide'); setTimeout(() => loadingToast.remove(), 400); }
             основа.showHudToast('success', 'Телефон обновлён', 'Телефон вшит в HUD, остальное не тронуто. Прежний телефон — в «↶» на карточке.');
-            const сохранить = (stContext && typeof stContext.saveChatConditional === 'function') ? stContext.saveChatConditional.bind(stContext)
-              : (stContext && typeof stContext.saveChat === 'function') ? stContext.saveChat.bind(stContext) : null;
-            if (сохранить) Promise.resolve(сохранить()).catch(e => основа.showHudToast('error', 'Не сохранено', 'Телефон показан, но не записан: ' + e.message));
+            сохранитьЧат(stContext).catch(e => основа.showHudToast('error', 'Не сохранено', 'Телефон показан, но не записан: ' + e.message));
             return;
           }
           let newHudText;
@@ -1111,8 +1110,7 @@ export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
           if (settings.enableAssistant !== false && settings.assistantRequest !== false) { try { запомнитьHUD(targetMessage, { чат: '', цель: mesIdNum, тип: 'hud', тело: { messages: freshMessages }, части: [['facts', факты.join('\n')], ['snapshot', снимокРеген]] }); } catch (e) { console.warn('[TavernOS HUD] память запроса', e); } }
 
           const saveFn =
-              (stContext && typeof stContext.saveChatConditional === 'function') ? stContext.saveChatConditional.bind(stContext) :
-              (stContext && typeof stContext.saveChat === 'function') ? stContext.saveChat.bind(stContext) :
+              (stContext && (typeof stContext.saveChatConditional === 'function' || typeof stContext.saveChat === 'function')) ? () => сохранитьЧат(stContext) :
               (typeof saveChatConditional === 'function') ? saveChatConditional :
               (typeof window.saveChatConditional === 'function') ? window.saveChatConditional :
               (typeof window.saveChat === 'function') ? window.saveChat : null;

@@ -18,29 +18,29 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.3';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.3';
-import { тотЖеПоток } from '../story-time.js?v=23.91.3';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.3';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.3';
-import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.3';
-import { settings } from '../settings.js?v=23.91.3';
-import { полеВкл } from '../deep-fields.js?v=23.91.3';
-import { градусы } from '../units.js?v=23.91.3';
-import { разобратьХод } from './carryover.js?v=23.91.3';
-import { моментСцены } from './intimacy.js?v=23.91.3';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.3';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.3';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.3';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.3';
-import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.91.3';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.91.3';
-import { английский } from '../i18n.js?v=23.91.3';
-import { чейТелефон } from '../phone-owner.js?v=23.91.3';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.3';
-import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.3';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.3';
-import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.3';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.4';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.4';
+import { тотЖеПоток } from '../story-time.js?v=23.91.4';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.4';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.4';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.4';
+import { settings } from '../settings.js?v=23.91.4';
+import { полеВкл } from '../deep-fields.js?v=23.91.4';
+import { градусы } from '../units.js?v=23.91.4';
+import { разобратьХод } from './carryover.js?v=23.91.4';
+import { моментСцены } from './intimacy.js?v=23.91.4';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.4';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.4';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.4';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.4';
+import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.91.4';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.91.4';
+import { английский } from '../i18n.js?v=23.91.4';
+import { чейТелефон } from '../phone-owner.js?v=23.91.4';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.4';
+import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.4';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.4';
+import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.4';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -1827,7 +1827,7 @@ export function сутьПоломки(что) {
 
 export function buildLifeHTML(ж, uid, active) {
   if (!ж) return '';
-  const раздел = (ик, заголовок, тело, доп = '', куда = правкаБыта) => тело ? `<section class="hud-v-card hud-life-sec"${куда}><div class="hud-v-head"><b>${медаль(ик)}${заголовок}</b>${доп ? `<span>${доп}</span>` : ''}</div>${тело}</section>` : '';
+  const раздел = (ик, заголовок, тело, доп = '', куда = правкаБыта) => тело ? `<section class="hud-v-card hud-life-sec"${куда}><div class="hud-v-head"><b>${медаль(ик)}${заголовок}</b>${доп ? `<span${заголовок === 'Сутки' ? ' class="hud-life-day-when"' : ''}>${доп}</span>` : ''}</div>${тело}</section>` : '';
   // Голод: причина и следствие.
   const г = ж.голод;
   const голод = г ? `<p class="hud-life-alert">${ико('alert')}<span><b>Сытость ${г.sat}</b>${г.часов !== null ? ` — последний раз ели ${Math.round(г.часов)} ч назад` : ' — когда ели, в истории нет'}${г.силыБыло !== null && г.силы !== null && г.силыБыло - г.силы >= 10 ? `; силы упали с ${г.силыБыло} до ${г.силы}` : ''}</span></p>` : '';
