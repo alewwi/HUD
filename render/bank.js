@@ -28,7 +28,7 @@ const ПАССИВНЫЙ = /дивиденд|аренд|рент|пенси|ст
 function хеш(s) { let h = 2166136261; for (const ч of String(s)) { h ^= ч.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function картаВладельца(владелец) {
   const h = хеш(владелец || 'owner');
-  return { last4: String(1000 + (h % 9000)), срок: String(1 + (h >> 8) % 12).padStart(2, '0') + '/' + String(29 + (h >> 12) % 5) };
+  return { last4: String(1000 + (h % 9000)), срок: String(1 + (h >>> 8) % 12).padStart(2, '0') + '/' + String(29 + (h >>> 12) % 5) };
 }
 const инициалы = (имя) => String(имя || '?').trim().split(/\s+/).slice(0, 2).map(с => с[0]).join('').toUpperCase();
 let номер = 0; // для id градиентов: на странице может быть несколько банков
