@@ -32,15 +32,16 @@
 // Здесь — логика. Кнопки и окно подтверждения — index.js, разметка кнопки —
 // render/erase-button.js.
 
-import { ручнойПол, записатьПол, очиститьКарточку, очиститьПамять, вернутьПамять, омегаНосит } from './manual-gender.js?v=23.91.3-omega.1';
-import { hudБлоки, заглушкиHUD, развернутьЗаглушки, заглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.3-omega.1';
-import { HUDвКодах } from './hud-snapshot.js?v=23.91.3-omega.1';
-import { namesLikelySame } from './names.js?v=23.91.3-omega.1';
-import { ячейки, подготовитьВыгруженные, подгрузитьЧат, развернутьHUD, ключБлока } from './offload.js?v=23.91.3-omega.1';
-import { ключСекрета, правки, снятьПравку } from './snapshot-edits.js?v=23.91.3-omega.1';
-import { ключСообщения } from './chronicle.js?v=23.91.3-omega.1';
-import { стеретьВЛетописи, выжимкиЛетописи, пополнитьЛетопись, сохранитьЛетописьСейчас } from './chronicle-store.js?v=23.91.3-omega.1';
-import { стеретьБеременность, снимокБеременности, вернутьБеременность } from './render/conception.js?v=23.91.3-omega.1';
+import { ручнойПол, записатьПол, очиститьКарточку, очиститьПамять, вернутьПамять, омегаНосит } from './manual-gender.js?v=23.91.4-omega.1';
+import { hudБлоки, заглушкиHUD, развернутьЗаглушки, заглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.4-omega.1';
+import { HUDвКодах } from './hud-snapshot.js?v=23.91.4-omega.1';
+import { namesLikelySame } from './names.js?v=23.91.4-omega.1';
+import { ячейки, подготовитьВыгруженные, подгрузитьЧат, развернутьHUD, ключБлока } from './offload.js?v=23.91.4-omega.1';
+import { ключСекрета, правки, снятьПравку } from './snapshot-edits.js?v=23.91.4-omega.1';
+import { ключСообщения } from './chronicle.js?v=23.91.4-omega.1';
+import { стеретьВЛетописи, выжимкиЛетописи, пополнитьЛетопись, сохранитьЛетописьСейчас } from './chronicle-store.js?v=23.91.4-omega.1';
+import { стеретьБеременность, снимокБеременности, вернутьБеременность } from './render/conception.js?v=23.91.4-omega.1';
+import { сохранитьЧат } from './chat-save.js?v=23.91.4-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
@@ -490,10 +491,6 @@ const метаданные = (c = ctx()) => (c && (c.chatMetadata || c.chat_meta
 export function журналУдалений(c = ctx()) {
   const м = метаданные(c);
   return м && Array.isArray(м[КЛЮЧ_ЖУРНАЛА]) ? м[КЛЮЧ_ЖУРНАЛА] : [];
-}
-async function сохранитьЧат(c) {
-  if (typeof c.saveChatConditional === 'function') await c.saveChatConditional();
-  else if (typeof c.saveChat === 'function') await c.saveChat();
 }
 
 // Значения повторяются из хода в ход: храним один раз, а у сообщения — номера.

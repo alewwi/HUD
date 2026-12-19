@@ -9,12 +9,12 @@
 // Пишем через модуль World Info самой Таверны: у неё свой кэш книг, и запись мимо него
 // пропала бы при её следующем сохранении. Что записалось, перечитываем с сервера.
 
-import { settings } from './settings.js?v=23.91.3-omega.1';
-import { т } from './i18n.js?v=23.91.3-omega.1';
-import { getWorldInfoModule } from './lore-dialog.js?v=23.91.3-omega.1';
-import { buildLoreEntry } from './lore.js?v=23.91.3-omega.1';
-import { записатьВЖурнал, строкой, новыйId } from './assistant-log.js?v=23.91.3-omega.1';
-import * as Тонко from './assistant-lore-fine.js?v=23.91.3-omega.1';
+import { settings } from './settings.js?v=23.91.4-omega.1';
+import { т } from './i18n.js?v=23.91.4-omega.1';
+import { getWorldInfoModule } from './lore-dialog.js?v=23.91.4-omega.1';
+import { buildLoreEntry } from './lore.js?v=23.91.4-omega.1';
+import { записатьВЖурнал, строкой, новыйId } from './assistant-log.js?v=23.91.4-omega.1';
+import * as Тонко from './assistant-lore-fine.js?v=23.91.4-omega.1';
 
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const копия = (v) => JSON.parse(JSON.stringify(v));
@@ -28,8 +28,14 @@ export function подключить(связь) { с = связь; }
 
 const ДЕЙСТВИЯ = { add: 'добавить', new: 'добавить', create: 'добавить', edit: 'правка', change: 'правка', update: 'правка', delete: 'удалить', remove: 'удалить', new_book: 'книга', create_book: 'книга', delete_book: 'удалитьКнигу', remove_book: 'удалитьКнигу' };
 const СУЩНОСТИ = { quot: '"', apos: "'", lt: '<', gt: '>', amp: '&', '#39': "'", '#34': '"' };
-const МЕСТО = '\uE0F2';      // где стояло изменение: такого знака в ответах нет
+export const МЕСТО = '\uE0F2';      // где стояло изменение: такого знака в ответах нет
 const раскодировать = (s) => String(s).replace(/&(quot|apos|lt|gt|amp|#39|#34);/g, (_, к) => СУЩНОСТИ[к]);
+/** Атрибуты тега изменения: { имя: значение }. */
+export function атрибутыТега(строка) {
+  const a = {};
+  for (const m of String(строка || '').matchAll(/([a-z_]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|“([^”]*)”)/gi)) a[m[1].toLowerCase()] = раскодировать(m[2] ?? m[3] ?? m[4] ?? '').trim();
+  return a;
+}
 
 /** «Мари, Marie, /мари(на)?/i» → ключи. Запятая внутри /…/ ключ не делит. */
 export function ключи(v) {
@@ -45,8 +51,7 @@ export function разобратьЛор(ответ) {
   let обрывок = '';
   const внутри = (тег, тело) => new RegExp(`<${тег}>([\\s\\S]*?)</${тег}>`, 'i').exec(тело)?.[1];
   const без = s.replace(/<lorebook_change\b([^>]*?)(?:\/>|>([\s\S]*?)(?:<\/lorebook_change\s*>|(?=<lorebook_change\b)|$))/gi, (целиком, атрибуты, тело = '', где) => {
-    const a = {};
-    for (const m of атрибуты.matchAll(/([a-z_]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|“([^”]*)”)/gi)) a[m[1].toLowerCase()] = раскодировать(m[2] ?? m[3] ?? m[4] ?? '').trim();
+    const a = атрибутыТега(атрибуты);
     // Конца нет — ответ оборвался на лимите: половину записи не предлагаем.
     if (!целиком.endsWith('/>') && !/<\/lorebook_change\s*>$/i.test(целиком) && где + целиком.length >= s.length) { обрывок = целиком; return МЕСТО; }
     const действие = ДЕЙСТВИЯ[String(a.action || '').toLowerCase().replace(/[\s-]+/g, '_')] || (a.uid ? 'правка' : 'добавить');
@@ -64,7 +69,7 @@ export function разобратьЛор(ответ) {
 }
 
 /** Убрать рамки кода, в которых остались одни места изменений. Идём по строкам: рамку соседнего кода не трогаем. */
-function безПустыхРамок(текст) {
+export function безПустыхРамок(текст) {
   const строки = текст.split('\n');
   const итог = [];
   const чисто = (s) => s.split(МЕСТО).join('');

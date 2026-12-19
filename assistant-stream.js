@@ -138,7 +138,7 @@ async function прочитатьПоток(ответ, поток) {
 export function написано(текст) {
   let карточки = false;
   const s = String(текст || '')
-    .replace(/```[ \t]*assistant[-_ ]?actions?[^\n]*(?:\n[\s\S]*?)?(?:```|$)|<assistant[-_]actions?>[\s\S]*?(?:<\/assistant[-_]actions?>|$)|<lorebook_change\b[\s\S]*?(?:<\/lorebook_change\s*>|$)/gi, () => { карточки = true; return ''; })
+    .replace(/```[ \t]*assistant[-_ ]?actions?[^\n]*(?:\n[\s\S]*?)?(?:```|$)|<assistant[-_]actions?>[\s\S]*?(?:<\/assistant[-_]actions?>|$)|<(lorebook|message)_change\b[\s\S]*?(?:<\/\1_change\s*>|$)/gi, () => { карточки = true; return ''; })
     // Начало чего-то такого: ещё буква — и станет ясно.
     .replace(/(^|\n)[ \t]*`{1,3}[ \t]*[\w-]{0,18}$/, '$1')
     .replace(/<\/?[a-z_-]{0,18}$/i, '');

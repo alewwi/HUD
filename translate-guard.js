@@ -16,7 +16,8 @@
 //    сервисом на тот же язык, только для показа. Логика HUD читает
 //    оригинал, как и модель.
 
-import { hudБлоки } from './hud-block.js?v=23.91.3-omega.1';
+import { hudБлоки } from './hud-block.js?v=23.91.4-omega.1';
+import { сохранитьЧат } from './chat-save.js?v=23.91.4-omega.1';
 
 const ПУТЬ = /\/api\/translate\/(google|bing|lingva|deeplx|libre|deepl|onering|yandex)(?:[/?#]|$)/;
 let сырой = null;
@@ -507,7 +508,7 @@ export function подружитьСExtBlocks(дайКонтекст) {
             if (включено()) {
               let вернули = 0;
               чат.forEach((m, i) => { if (вернутьПослеExtBlocks(ctx, i, m, было[i])) вернули++; });
-              if (вернули && typeof ctx.saveChat === 'function') await ctx.saveChat();
+              if (вернули) await сохранитьЧат(ctx);
             }
           } catch (e) { console.warn('[TavernOS HUD] перевод после ExtBlocks', e); }
           return итог;

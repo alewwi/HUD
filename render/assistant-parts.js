@@ -3,8 +3,8 @@
 // Мелочи окна ассистента: значки, узлы, права. Общие у самого окна
 // (render/assistant.js) и его панелей (render/assistant-menu.js).
 
-import { settings, меньшеДвижения } from '../settings.js?v=23.91.3-omega.1';
-import { т } from '../i18n.js?v=23.91.3-omega.1';
+import { settings, меньшеДвижения } from '../settings.js?v=23.91.4-omega.1';
+import { т } from '../i18n.js?v=23.91.4-omega.1';
 
 export const ПРАВА = [['ask', 'спрашивать'], ['allow', 'разрешать'], ['deny', 'нельзя']];
 export const легкоЧитать = () => settings.assistantEasyRead === 'on' || (settings.assistantEasyRead !== 'off' && settings.settingsEasyRead === true);
@@ -51,6 +51,8 @@ export const ЗНАЧКИ = {
   память: SVG('<g class="hud-as-mv is-bow"><path d="M12 10.5C10 6 3.5 5 3.5 9.2S9.6 13.6 12 10.5zM12 10.5c2-4.5 8.5-5.5 8.5-1.3s-6.1 4.4-8.5 1.3z"/><path d="M11 12.2 7.8 20M13 12.2l3.2 7.8"/></g>'),
   // Камера: лепестки диафрагмы поворачиваются.
   фото: SVG('<path d="M4 8h3.600L9 5.500h6L16.400 8H20a1 1 0 0 1 1 1v9.500a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.500" r="4"/><path class="hud-as-mv is-iris" d="M12 9.500l1.700 3.200M16 13.500l-3.600.100M12 17.500l-1.700-3.200M8 13.500l3.600-.1"/>'),
+  // Реплика в чате: вторую строку пишут заново.
+  сообщение: SVG('<path d="M5.500 4h13A2.500 2.500 0 0 1 21 6.500v8a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 3.600V17h-1A2.500 2.500 0 0 1 3 14.500v-8A2.500 2.500 0 0 1 5.500 4z"/><path d="M7.500 8.500h6"/><path class="hud-as-mv is-said" d="M7.500 12.500h9" pathLength="1"/>'),
   скрепка: SVG('<path class="hud-as-mv is-clip" d="M20 11.2l-8.3 8.3a5 5 0 0 1-7.1-7.1L13.2 3.9a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.5a1.7 1.7 0 0 1-2.4-2.4l7.7-7.6"/>', 22),
   файл: SVG('<path d="M6 3.5h7.5L18.5 8.5v12H6z"/><path d="M13.2 3.8v5h5M9 13h6M9 16.5h4"/>'),
   поиск: SVG('<circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l5.3 5.3"/>', 18),
