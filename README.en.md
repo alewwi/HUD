@@ -751,7 +751,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.1**
+The latest version is **23.91.2**
+
+- Conversations with the assistant are also kept in a backup copy: if they disappear from the chat file, HUD brings them back by itself.
 
 - Lost secrets, important facts and promises can be brought back from past turns with the “🧵 Bring back memory” button, without a model request. If all past turns are hidden, the model still remembers the latest HUD.
 

@@ -4,6 +4,12 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.2 — 2026-12-19
+
+- New: a backup copy of your conversations with the assistant. They are stored in the chat file and could be lost completely: after OVERWRITE in the “Chat integrity check failed” window, or when a tab left open for a long time saved the chat. Now every chat has a separate copy in SillyTavern’s files. If sessions are missing from the chat, HUD brings them back when you open the chat or the assistant window, and shows a notification.
+- The copy is made when you open a chat with the new version. It cannot bring back conversations lost before the update. There is nothing to set up.
+- Sessions and questions you deleted do not come back from the copy. If you rename a chat or a character, the copy moves along with the chat, and if you delete the chat, the copy is deleted too.
+
 ## 23.91.1 — 2026-12-19
 
 - New: the “🧵 Bring back memory from past turns” button. HUD looks through the whole chat, hidden and offloaded turns included, and finds secrets, important facts and open promises that are missing from the latest HUD. You tick what to bring back. No model request is needed, and you can undo it. The button is in the Memory tab of the latest reply and in the settings, next to offloading the chat.
