@@ -13,6 +13,10 @@
 //   --png — снимки в PNG вместо WebP (WebP в разы легче, GitHub его показывает)
 //   ST=http://127.0.0.1:8000/  BROWSER=путь\к\chrome.exe
 //
+// Приложения телефона («Дом», «В пути», «Еда», «Товары») снимаются с выдуманной
+// истории docs-phone-data.mjs: она кладётся в память открытой страницы, чат и
+// настройки на диске не меняются.
+//
 // Музыка снимается со стенда tests/tools/music-stand.html (готовый плейлист).
 import fs from 'node:fs';
 import os from 'node:os';
@@ -20,6 +24,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { историяТелефона } from './docs-phone-data.mjs';
 
 const ТУТ = path.dirname(fileURLToPath(import.meta.url));
 const КОРЕНЬ = path.resolve(ТУТ, '..', '..');
@@ -44,7 +49,7 @@ const ждать = (мс) => new Promise(r => setTimeout(r, мс));
 const СНИМКИ = [
   { имя: 'overview', вкладка: ['Элеонора', 'Eleanor'], сцена: 'open', высота: 938 },
   { имя: 'character', вкладка: ['Элеонора', 'Eleanor'], сцена: 'compact', высота: 1877 },
-  { имя: 'phone', вкладка: ['Телефон', 'Phone'], сцена: 'compact', телефон: true },
+  { имя: 'phone', вкладка: ['Телефон', 'Phone'], телефон: true, элемент: '.hud-phone-emulator' },
   { имя: 'intercepts', вкладка: ['Перехваты', 'Intercepts'], сцена: 'compact' },
   { имя: 'memory', вкладка: ['Память', 'Memory'], сцена: 'compact' },
   { имя: 'life', вкладка: ['Быт', 'Daily life'], сцена: 'compact' },
@@ -63,10 +68,9 @@ const СНИМКИ = [
   { имя: 'view-goals-road', вкладка: ['Лилиан', 'Lilian'], поле: ['Цели', 'Goals'], вид: ['goalsView', 'road'] },
   { имя: 'view-memories-polaroid', вкладка: ['Элеонора', 'Eleanor'], поле: ['Общие воспоминания', 'Shared memories'], вид: ['memoriesView', 'polaroid'] },
   { имя: 'view-secrets-vault', вкладка: ['Память', 'Memory'], поле: ['Зашифрованные данные', 'Encrypted data'], вид: ['secretsView', 'vault'] },
+  { имя: 'misunderstandings', вкладка: ['Память', 'Memory'], элемент: '.hud-mis-row' },
   { имя: 'view-route-tickets', вкладка: ['Память', 'Memory'], поле: ['Мини-карта маршрутов', 'Маршрут', 'Route'], вид: ['routeView', 'tickets'] },
   { имя: 'dreams-open', вкладка: ['Сны', 'Dreams'], сцена: 'compact', шаги: `for (const з of т.querySelectorAll('.hud-dream-entry')) for (let i = 0; i < 3; i++) { з.click(); await __shots.ждать(250); } await __shots.ждать(1200);`, элемент: '.hud-tab-content.active' },
-  { имя: 'phone-home', вкладка: ['Телефон', 'Phone'], шаги: `т.querySelector('.hud-phone-emulator').classList.add('unlocked'); await __shots.ждать(900);`, элемент: '.hud-phone-emulator' },
-  { имя: 'phone-wallet', вкладка: ['Телефон', 'Phone'], шаги: `т.querySelector('.hud-phone-emulator').classList.add('unlocked'); т.querySelector('[data-phone-app="wallet"]').click(); await __shots.ждать(900);`, элемент: '.hud-phone-emulator' },
   { имя: 'phone-calendar', вкладка: ['Телефон', 'Phone'], шаги: `т.querySelector('.hud-phone-emulator').classList.add('unlocked'); т.querySelector('[data-phone-app="calendar"]').click(); await __shots.ждать(900);`, элемент: '.hud-phone-emulator' },
   { имя: 'phone-health', вкладка: ['Телефон', 'Phone'], шаги: `т.querySelector('.hud-phone-emulator').classList.add('unlocked'); т.querySelector('[data-phone-app="health"]').click(); await __shots.ждать(900);`, элемент: '.hud-phone-emulator' },
   { имя: 'phone-maps', вкладка: ['Телефон', 'Phone'], шаги: `т.querySelector('.hud-phone-emulator').classList.add('unlocked'); т.querySelector('[data-phone-app="maps"]').click(); await __shots.ждать(900);`, элемент: '.hud-phone-emulator' },
@@ -224,7 +228,7 @@ window.__shots = {
     const т = this.тело();
     await (new Function('т', '__shots', 'return (async () => { ' + код + ' })()'))(т, this);
   },
-  копия(язык, поле, элемент) {
+  копия(язык, поле, элемент, лишнее) {
     document.getElementById('hud-shot')?.remove();
     const исходник = this.тело().querySelector('.hud-os-card');
     const обёртка = document.createElement('div');
@@ -235,8 +239,13 @@ window.__shots = {
     // Высоту карточке ставит анимация смены вкладки — у копии её не будет.
     к.style.removeProperty('height');
     к.style.removeProperty('min-height');
+    if (лишнее) к.querySelectorAll(лишнее).forEach(э => э.remove());
+    к.querySelectorAll('.hud-fetus-traits:not([open]) .pane').forEach(э => э.remove());
     обёртка.appendChild(к);
     document.body.appendChild(обёртка);
+    // Страницы рабочего стола телефона: та же страница, что и у оригинала.
+    const стр = исходник.querySelectorAll('.hud-phone-pages'), стрК = к.querySelectorAll('.hud-phone-pages');
+    стр.forEach((э, i) => { if (э.scrollLeft && стрК[i]) { стрК[i].style.scrollBehavior = 'auto'; стрК[i].scrollLeft = э.scrollLeft; } });
     // content-visibility: auto (быстрые карточки в чате) рисует копию по
     // заглушке высотой 480 px — для снимка всё содержимое настоящее.
     [к, ...к.querySelectorAll('*')].forEach(э => { if (getComputedStyle(э).contentVisibility === 'auto') { э.style.setProperty('content-visibility', 'visible', 'important'); э.style.setProperty('contain-intrinsic-size', 'none', 'important'); } });
@@ -268,6 +277,7 @@ window.__shots = {
       // «Подробнее» в поле — раскрыто, как на русских снимках.
       цель.querySelectorAll('details').forEach(d => { d.open = true; });
     }
+    window.__цельСнимка = цель;
     const r = цель.getBoundingClientRect();
     // Русский текст, оставшийся в кадре (для английских снимков — сигнал, что словарь неполон).
     const русское = []; const w = document.createTreeWalker(цель, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const t = n.nodeValue.trim(); if (/[а-яё]/i.test(t) && n.parentElement.getClientRects().length && n.parentElement.getBoundingClientRect().top < r.top + 1950) русское.push(t.slice(0, 80)); }
@@ -298,6 +308,118 @@ async function музыка() {
     await снять(файл, клип);
     console.log('✓', path.relative(КОРЕНЬ, файл), Math.round(клип.width) + '×' + Math.round(клип.height));
   }
+}
+
+// Приложения телефона из выдуманного чата: сообщения и витрины — только в памяти
+// страницы (запросы на запись в Таверну заглушены в main).
+const приложение = (id, дальше = '') => `т.querySelector('.hud-phone-emulator').classList.add('unlocked'); т.querySelector('[data-phone-app="${id}"]').click(); await __shots.ждать(1200); ${дальше}`;
+const ТЕЛЕФОН = [
+  { имя: 'phone-home', шаги: "т.querySelector('.hud-phone-emulator').classList.add('unlocked'); await __shots.ждать(900);" },
+  { имя: 'phone-home-2', шаги: "т.querySelector('.hud-phone-emulator').classList.add('unlocked'); await __shots.ждать(900); т.querySelector('.hud-phone-page-dots [data-pw-page=\"1\"]').click(); await __shots.ждать(1200);" },
+  { имя: 'phone-wallet', шаги: приложение('wallet') },
+  { имя: 'phone-house', шаги: приложение('home') },
+  { имя: 'phone-trips', шаги: приложение('trips') },
+  { имя: 'phone-order-map', шаги: приложение('trips', "const з = [...т.querySelectorAll('.hud-dlv[data-dlv=\"trips\"] [data-act=\"open\"]')].find(x => /Пельмен|Dumpling/.test(x.textContent)); if (з) з.click(); await __shots.ждать(900);") },
+  { имя: 'phone-order', шаги: приложение('trips', "const з = [...т.querySelectorAll('.hud-dlv[data-dlv=\"trips\"] [data-act=\"open\"]')].find(x => /Пельмен|Dumpling/.test(x.textContent)); if (з) з.click(); await __shots.ждать(900); т.querySelector('.hud-dlv[data-dlv=\"trips\"] [data-act=\"sheet\"]').click(); await __shots.ждать(900);") },
+  { имя: 'phone-food', шаги: приложение('food') },
+  { имя: 'phone-goods', шаги: приложение('goods') },
+];
+// Копия ещё раскладывается (картинки, шрифты, замеры видов) — место цели меряем
+// перед самым снимком, иначе кадр уезжает.
+const место = () => выполнить(`const r = window.__цельСнимка.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height };`);
+async function телефон() {
+  const снимки = ТЕЛЕФОН.filter(с => !ТОЛЬКО || ТОЛЬКО.has(с.имя));
+  if (!снимки.length) return;
+  const и = историяТелефона(ЯЗЫК);
+  await выполнить(`localStorage.setItem('hud_settings', JSON.stringify({ language: '${ЯЗЫК}', sceneMigration: 1, era: 'modern', phoneOwner: 'user', lastSeenVersion: '${ВЕРСИЯ}', savedAt: 9e15 })); return true;`);
+  await cdp('Page.navigate', { url: ST });
+  await ждать(1500);
+  await дождаться(`document.getElementById('hud-open-custom')`, 60000);
+  await ждать(2000);
+  await выполнить(ВСТРАНИЦЕ);
+  await выполнить(`
+    const и = ${JSON.stringify(и)};
+    const исходный = SillyTavern.getContext;
+    const Д = await import('/scripts/extensions/third-party/HUD/render/delivery.js?v=${ВЕРСИЯ}');
+    const at = Date.UTC(2024, 11, 17, 19, 30);
+    const мета = { tavernosHudDelivery: { cat: {
+      food: { ...Д.разобратьВитрину('food', и.еда, { рубли: и.рубли }), at },
+      goods: { ...Д.разобратьВитрину('goods', и.товары, { рубли: и.рубли }), at },
+    } } };
+    SillyTavern.getContext = () => ({ ...исходный(), name1: и.игрок, characters: [], characterId: undefined, chatMetadata: мета, chat_metadata: мета });
+    __shots.тело = () => [...document.querySelectorAll('#chat .mes')].pop();
+    // Перерисовать чат и развернуть карточку последнего ответа.
+    __shots.чат = async () => {
+      const ctx = исходный();
+      ctx.chat.splice(0, ctx.chat.length, ...и.чат);
+      await ctx.clearChat(); await ctx.printMessages();
+      for (let i = 0; i < 80 && !__shots.тело()?.querySelector('.hud-os-card'); i++) await __shots.ждать(250);
+      await __shots.ждать(600);
+      const к = __shots.тело().querySelector('.hud-os-card');
+      const видно = () => [...__shots.тело().querySelectorAll('.hud-tab')].some(t => t.getClientRects().length);
+      const свёртка = к.querySelector(':scope > .hud-toggle-input'); if (свёртка && !свёртка.checked) свёртка.click();
+      for (let i = 0; i < 40 && !видно(); i++) await __shots.ждать(250);
+      await __shots.ждать(600);
+    };
+    return true;`);
+  for (const с of снимки) {
+    await выполнить(`await __shots.чат(); await __shots.вкладка(${JSON.stringify(и.телефон)}); await __shots.шаги(${JSON.stringify(с.шаги)}); return true;`);
+    const клип = await выполнить(`return __shots.копия(${JSON.stringify(ЯЗЫК)}, null, '.hud-phone-emulator');`);
+    await ждать(700);
+    Object.assign(клип, await место());
+    const файл = path.join(ВЫХОД, с.имя + '.' + ФОРМАТ);
+    await снять(файл, клип);
+    console.log('✓', path.relative(КОРЕНЬ, файл), Math.round(клип.width) + '×' + Math.round(клип.height));
+    if (ЯЗЫК === 'en' && клип.русское && клип.русское.length) console.log('    русское в кадре:', клип.русское.join(' | '));
+  }
+}
+
+// Окно «Праздники мира»: ответ модели подставной, запросов к модели нет.
+const НАЙДЕННЫЕ = ЯЗЫК === 'en' ? [
+  { date: '21.09', name: 'Night of Lanterns', about: 'Paper lanterns go down the river for those who did not return from the sea.', yearly: true },
+  { date: '14.02', name: 'First Ice Fair', about: 'Merchants pitch their tents on the frozen river.', yearly: true },
+  { date: '02.11', name: 'Day of the Silent Bell', about: 'The bell tower stays silent all day.', yearly: true },
+  { date: '30.01.2025', name: 'Opening of the Moon Bridge', about: 'The bridge is opened once, at midnight.', yearly: false },
+] : [
+  { date: '21.09', name: 'Ночь Фонарей', about: 'По реке пускают бумажные фонари в память о тех, кто не вернулся с моря.', yearly: true },
+  { date: '14.02', name: 'Ярмарка Первого Льда', about: 'Торговцы ставят палатки прямо на замёрзшей реке.', yearly: true },
+  { date: '02.11', name: 'День Тихого Колокола', about: 'Колокольня молчит весь день.', yearly: true },
+  { date: '30.01.2025', name: 'Открытие Лунного Моста', about: 'Мост открывают один раз, в полночь.', yearly: false },
+];
+async function праздники() {
+  if (!ТОЛЬКО || ТОЛЬКО.has('holidays-prep')) {
+    const клип = await выполнить(`return __shots.копия(${JSON.stringify(ЯЗЫК)}, null, '.hud-holprep:has(.hud-holprep-ask)');`);
+    await ждать(900);
+    Object.assign(клип, await место());
+    const файл = path.join(ВЫХОД, 'holidays-prep.' + ФОРМАТ);
+    await снять(файл, клип);
+    console.log('✓', path.relative(КОРЕНЬ, файл), Math.round(клип.width) + '×' + Math.round(клип.height));
+  }
+  if (ТОЛЬКО && !ТОЛЬКО.has('holidays-gen')) return;
+  const клип = await выполнить(`
+    document.getElementById('hud-shot')?.remove();
+    const прежний = SillyTavern.getContext;
+    const ответ = ${JSON.stringify(JSON.stringify(НАЙДЕННЫЕ))};
+    SillyTavern.getContext = () => ({ ...прежний(), generateRaw: async () => ответ });
+    const Г = await import('/scripts/extensions/third-party/HUD/render/holiday-gen.js?v=${ВЕРСИЯ}');
+    await Г.открытьГенераторПраздников({});
+    const окно = document.querySelector('.hud-holgen');
+    окно.closest('.hud-modal-overlay').style.setProperty('z-index', '2147483647', 'important');
+    [окно, ...окно.querySelectorAll('*')].forEach(э => { if (/auto|scroll/.test(getComputedStyle(э).overflowY) && !э.matches('textarea, select')) { э.style.setProperty('max-height', 'none', 'important'); } });
+    окно.querySelectorAll('details').forEach(d => { d.open = false; });
+    const лор = окно.querySelector('.hud-holgen-toggle[data-src="holidayUseLore"]');
+    if (лор && лор.getAttribute('aria-pressed') === 'true') лор.click();
+    окно.querySelector('.hud-holgen-run').click();
+    for (let i = 0; i < 40 && !окно.querySelector('.hud-holgen-add'); i++) await __shots.ждать(250);
+    окно.querySelectorAll('.hud-holgen-x')[1].click();
+    document.activeElement?.blur?.();
+    await __shots.ждать(1500);
+    const r = окно.getBoundingClientRect();
+    return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height, текст: окно.innerText.slice(0, 900) };`);
+  const файл = path.join(ВЫХОД, 'holidays-gen.' + ФОРМАТ);
+  await снять(файл, клип);
+  console.log('✓', path.relative(КОРЕНЬ, файл), Math.round(клип.width) + '×' + Math.round(клип.height));
+  if (ЯЗЫК === 'en' && /[а-яё]/i.test(клип.текст)) console.log('    русское в кадре:', клип.текст.split('\n').filter(с => /[а-яё]/i.test(с)).join(' | '));
 }
 
 async function main() {
@@ -361,8 +483,9 @@ async function main() {
     if (с.телефон) await выполнить(`await __shots.телефон(); return true;`);
     if (с.шаги) await выполнить(`await __shots.шаги(${JSON.stringify(с.шаги)}); return true;`);
     await ждать(500);
-    const клип = await выполнить(`return __shots.копия(${JSON.stringify(ЯЗЫК)}, ${JSON.stringify(с.поле ? с.поле : null)}, ${JSON.stringify(с.элемент || null)});`);
-    await ждать(700);
+    const клип = await выполнить(`return __shots.копия(${JSON.stringify(ЯЗЫК)}, ${JSON.stringify(с.поле ? с.поле : null)}, ${JSON.stringify(с.элемент || null)}, ${JSON.stringify(с.сцена === 'compact' ? '.hud-holprep, .hud-twist' : '.hud-holprep')});`);
+    await ждать(900);
+    Object.assign(клип, await место());
     клип.height = Math.min(клип.height, с.высота || 1950);
     const файл = path.join(ВЫХОД, с.имя + '.' + ФОРМАТ);
     await снять(файл, клип);
@@ -371,6 +494,8 @@ async function main() {
     if (с.тема) await выполнить(`await __shots.тема('default').catch(() => {}); return true;`).catch(() => {});
     if (с.вид) await выполнить(`await __shots.вид(${JSON.stringify(с.вид[0])}, ${JSON.stringify(прежнийВид)}); return true;`);
   }
+  if (ЭПОХА === 'modern' && (!ТОЛЬКО || ТОЛЬКО.has('holidays-gen') || ТОЛЬКО.has('holidays-prep'))) await праздники();
+  if (ЭПОХА === 'modern') await телефон();
   if (ЭПОХА === 'modern' && (!ТОЛЬКО || МУЗЫКА.some(м => ТОЛЬКО.has(м.имя)))) await музыка();
 }
 try { await main(); }
