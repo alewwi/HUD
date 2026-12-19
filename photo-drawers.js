@@ -13,11 +13,11 @@
 // Рисовальщик: { вид: 'ext' | 'tavern', имя, готов, почему, генератор, формат, нарисовать(заказ) → адрес }
 // генератор — сервис и модель картинок, как их назвать текстовой модели; формат — чем писать ей промпт (photo-prompt.js).
 // Заказ: { промпт, снимок, лица, имена, signal, статус, проверить(текст) → текст }.
-import { т } from './i18n.js?v=23.91.2';
-import { namesLikelySame } from './names.js?v=23.91.2';
-import { фотоПоИмени, getUserAvatarUrl, полнаяКартинка } from './avatars.js?v=23.91.2';
-import { имяИгрока } from './phone-owner.js?v=23.91.2';
-import { подГенератор, латиницей, назван, лишнийЧеловек } from './photo-prompt.js?v=23.91.2';
+import { т } from './i18n.js?v=23.91.3';
+import { namesLikelySame } from './names.js?v=23.91.3';
+import { фотоПоИмени, getUserAvatarUrl, полнаяКартинка } from './avatars.js?v=23.91.3';
+import { имяИгрока } from './phone-owner.js?v=23.91.3';
+import { подГенератор, латиницей, назван, лишнийЧеловек } from './photo-prompt.js?v=23.91.3';
 
 const строка = v => String(v ?? '').trim();
 // Имя сервиса называем, только когда оно что-то говорит о модели: «openai» в расширениях — любой похожий адрес.
@@ -194,11 +194,14 @@ async function рисовальщикМодулей({ папка, названи
   };
 }
 
+/** Люди без карточки в Таверне: отправитель или вписанный и остальные названные. */
+const контакты = лица => [лица.контакт, ...(лица.прочие || [])].filter(Boolean);
+
 /** « People in the picture: Gleb Grey.» — кого HUD видит в кадре, а промпт не назвал. */
 export function подписьЛюдей(промпт, лица) {
   const слова = s => ` ${s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
   const есть = слова(промпт);
-  const люди = [лица.карточка, лица.игрок ? имяИгрока() : '', лица.контакт].map(латиницей)
+  const люди = [лица.карточка, лица.игрок ? имяИгрока() : '', ...контакты(лица)].map(латиницей)
     .filter((и, i, все) => и && !есть.includes(слова(и)) && все.indexOf(и) === i);
   return люди.length ? `${/[.!?]\s*$/.test(промпт) ? '' : '.'} ${люди.length > 1 ? 'People' : 'Person'} in the picture: ${люди.join(', ')}.` : '';
 }
@@ -227,10 +230,11 @@ async function черезПровайдера({ s, провайдер, пров�
   try { люди = [...(parser?.getMatchedAdditionalReferences?.(имена) || [])].filter(р => !лишнийЧеловек(р?.name, лица)); } catch (_) { люди = []; }
   const видели = new Set();
   люди = люди.filter(р => { const к = JSON.stringify([р?.name, р?.imagePath]); if (!р || видели.has(к)) return false; видели.add(к); return true; });
-  if (сРефами && лица.контакт && !люди.some(р => р.imagePath && namesLikelySame(строка(р.name), лица.контакт))) {
-    const фото = await картинкаДанными(лицоКонтакта(лица.контакт), signal);
-    const имя = латиницей(лица.контакт) || 'the main person';
-    if (фото) люди.unshift({ id: 'tavernos-contact', name: имя, description: `${имя}: keep this face and hair`, imagePath: фото, priority: 100 });
+  for (const [i, кто] of (сРефами ? контакты(лица) : []).entries()) {
+    if (люди.some(р => р.imagePath && namesLikelySame(строка(р.name), кто))) continue;
+    const фото = await картинкаДанными(лицоКонтакта(кто), signal);
+    const имя = латиницей(кто) || (i ? 'another person' : 'the main person');
+    if (фото) люди.unshift({ id: 'tavernos-contact' + (i || ''), name: имя, description: `${имя}: keep this face and hair`, imagePath: фото, priority: 100 - i });
   }
   if (typeof parser?.filterPromptReferences === 'function') { try { люди = parser.filterPromptReferences(люди, сРефами); } catch (_) { /* как есть */ } }
   let рефы = [];
@@ -382,7 +386,9 @@ async function собратьЛица(подкл, { лица, имена }, sign
     псевдонимы.forEach(и => естьРеф.add(и));
     список.push([файлРефа(р), '', латиницей(псевдонимы[0]) || 'this person']);
   }
-  if (лица.контакт && ![...естьРеф].some(и => namesLikelySame(и, лица.контакт))) список.push(['', лицоКонтакта(лица.контакт), латиницей(лица.контакт) || 'the main person']);
+  for (const [i, кто] of контакты(лица).entries()) {
+    if (![...естьРеф].some(и => namesLikelySame(и, кто))) список.push(['', лицоКонтакта(кто), латиницей(кто) || (i ? 'another person' : 'the main person')]);
+  }
   const итог = [];
   for (const [первый, запасной, подпись] of список) {
     if (итог.length >= 4) break;

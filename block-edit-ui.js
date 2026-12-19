@@ -10,17 +10,17 @@
 // голосового, переключили на обычное и обратно — она на месте. В строку
 // уходит только то, что относится к выбранному виду.
 
-import { т } from './i18n.js?v=23.91.2';
+import { т } from './i18n.js?v=23.91.3';
 import {
   формаЗначения, подписьКлюча, разобратьМетки, собратьМетки, разобратьСписок, собратьСписок, разобратьЧасти, собратьЧасти,
   разобратьДоверие, собратьДоверие, разобратьСообщениеПравки, собратьСообщение, ВИДЫ_СООБЩЕНИЯ, СТАТУСЫ_СООБЩЕНИЯ, пусто,
-} from './block-edit.js?v=23.91.2';
-import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.91.2';
-import { перевестиМетку } from './utils.js?v=23.91.2';
-import { магияВМире } from './era.js?v=23.91.2';
-import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.91.2';
-import { кодСтадии } from './misunderstandings.js?v=23.91.2';
-import { ВИДЫ as УСЛУГИ_ДОМА } from './render/home-logic.js?v=23.91.2';
+} from './block-edit.js?v=23.91.3';
+import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.91.3';
+import { перевестиМетку } from './utils.js?v=23.91.3';
+import { магияВМире } from './era.js?v=23.91.3';
+import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.91.3';
+import { кодСтадии } from './misunderstandings.js?v=23.91.3';
+import { ВИДЫ as УСЛУГИ_ДОМА } from './render/home-logic.js?v=23.91.3';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 export const эл = (тег, класс = '', текст = '') => {
@@ -682,6 +682,16 @@ export function часть(путь, значение, { обычная = false 
 
 let открытое = null;
 export const окноПравкиОткрыто = () => !!открытое;
+/**
+ * Ассистент собрался править HUD, а в открытом окне — прежнее значение: «Сохранить» вернуло бы его.
+ * Нетронутое окно закрываем; тронутое — его дело решать игроку. → true, если оно мешает.
+ */
+export function окноПравкиМешает() {
+  if (!открытое?.фон.isConnected || открытое.фон.classList.contains('is-pick')) return false;
+  if (открытое.изменено()) return true;
+  открытое.закрыть();
+  return false;
+}
 
 /**
  * заголовок — плашка сверху; путь и значение — что правим; соседи —
@@ -717,11 +727,8 @@ export function открытьОкноПравки({ заголовок, поя�
   }
   // «Спросить об этом»: ассистент сразу знает, о каком блоке речь.
   if (спросить) {
-    const к = кнопка('❓ Спросить об этом', 'hud-be-ask', () => {
-      if (изменено() && !window.confirm(т('Закрыть без сохранения?'))) return;
-      закрыть();
-      спросить();
-    });
+    // Ассистент открывается поверх: окно и набранное в нём остаются.
+    const к = кнопка('❓ Спросить об этом', 'hud-be-ask', () => спросить());
     к.title = т('Ассистент найдёт, откуда эта запись, и предложит исправить');
     шапка.append(к);
   }
@@ -843,6 +850,10 @@ export function открытьОкноПравки({ заголовок, поя�
     try { закрыто?.(); } catch (_) { /* окно уже закрыто */ }
   }
   function клавиши(e) {
+    // Чат сменили — окно убрали со страницы без нас: Escape больше не наш.
+    if (!фон.isConnected) { document.removeEventListener('keydown', клавиши, true); return; }
+    // Пишут ассистенту, открытому поверх окна: Ctrl+Enter там — не «Сохранить».
+    if (e.target?.closest?.('.hud-as-win, .hud-as-view')) return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); закрыть(); }
     else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); сохранитьК.click(); }
   }
@@ -857,7 +868,7 @@ export function открытьОкноПравки({ заголовок, поя�
   тело.addEventListener('click', () => setTimeout(обновить, 0), true);
   обновить();
   document.body.append(фон);
-  открытое = { фон, закрыть };
+  открытое = { фон, закрыть, изменено };
   requestAnimationFrame(() => {
     // Форма сама знает, какую строку открыли (веха), — окно прокручено к ней.
     if (ч.фокус) { ч.фокус.focus({ preventScroll: true }); ч.фокус.scrollIntoView({ block: 'center' }); return; }

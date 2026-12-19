@@ -9,17 +9,17 @@
 // Правит кто угодно: карандаш HUD или Таверны, другое расширение, команда. Другой
 // ответ модели (свайп, перегенерация) — не правка: там другие снимки.
 
-import { hudБлоки } from './hud-block.js?v=23.91.2';
-import { parseHUDComplex } from './hud-parser.js?v=23.91.2';
-import { разобратьСообщение } from './render/msg-feed.js?v=23.91.2';
-import { ключСнимка } from './render/phone-extra.js?v=23.91.2';
-import { запомнитьВид, запомнитьПлитку } from './photo-album.js?v=23.91.2';
+import { hudБлоки } from './hud-block.js?v=23.91.3';
+import { parseHUDComplex } from './hud-parser.js?v=23.91.3';
+import { разобратьСообщение } from './render/msg-feed.js?v=23.91.3';
+import { ключСнимка } from './render/phone-extra.js?v=23.91.3';
+import { запомнитьВид, запомнитьПлитку } from './photo-album.js?v=23.91.3';
 
 const СНИМОК = /\[(?:PHOTO|ФОТО|IMG|СНИМОК)\s*:?\s*[^\]]+\]/i;
 const список = (x) => (Array.isArray(x) ? x : []);
 
 /** Снимки хода: в переписках — { чат, кто, время, текст }, в «Галерее» — { чат, ключ, время, подпись }. */
-function снимкиХода(блоки) {
+export function снимкиХода(блоки) {
   const фото = [], плитки = [];
   for (const { inner } of блоки) {
     let данные = null;
@@ -59,7 +59,7 @@ function свести(было, стало, тотЖе, правила) {
 }
 
 const слова = (т) => new Set(String(т).toLowerCase().replace(/\[(?:photo|фото|img|снимок)/g, ' ').match(/[\p{L}\p{N}]{3,}/gu) || []);
-const похоже = (а, б) => { const В = слова(б); return [...слова(а)].some(с => В.has(с)); };
+export const похоже = (а, б) => { const В = слова(б); return [...слова(а)].some(с => В.has(с)); };
 
 /**
  * Какой снимок каким стал: { фото: [[было, стало]], плитки: [[было, стало]] }.

@@ -4,6 +4,22 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.3 — 2026-12-19
+
+- New: the assistant helps with pictures. It sees the photos in the phone, in the Gallery and in messages, and what is filled in in “Photo details”, and suggests the people in the shot, looks, clothes, surroundings, wishes or a ready prompt. The suggestion comes as a card with the buttons “Fill in”, “Edit”, “Generate” and “Roll back”. You can show it a finished picture and ask for a fix. Open it with “Ask the assistant” in “Photo details” and in the prompt review window, or with the “Images” mode.
+- New: the assistant opens on top of HUD windows — photo details, prompt review, the pencil editor, holidays, places, the guide. You no longer have to close the window. On a computer the window moves aside and stays next to it; on a phone the one you opened last is on top. “❓ Ask about this” no longer closes the editor either.
+- New: a photo shows the people named in its description, not the owner of the phone. You can pick up to six. Looks, clothes and surroundings come from the turn when the photo was taken, even if the story has long moved on.
+- The connection profile, token limit and context for the prompt are now in “Photo details” instead of the HUD settings.
+- New: a backup copy of everything HUD keeps in the chat: the look and wallpapers of the phones, pencil edits, trust, family, pets, holidays, notes. If the chat file gets overwritten, HUD brings the records back when you open the chat and shows a notification. What you removed yourself does not come back. The copy is made the first time you open a chat with the new version; it cannot bring back anything lost earlier.
+- New: earlier HUD settings can be restored by date. A snapshot is taken once a day and before every load of other settings, and the last seven are kept. Where: “Save and move” → “Settings to a file” → “↺ Restore earlier…”.
+- Fixed: when HUD is written by a separate request or by a button, stars ✨, corrections ⚖, replies to invitations, forgiving a scar and the misunderstanding buttons never reached the model, and the “will go to the model” note stayed forever. Now they get there. The same in the KoboldCpp cache mode, where messages and orders were lost too.
+- Fixed: a request to the model was lost if the reply failed or you stopped it and then wrote one more message, if the last reply was hidden (/hide), and after “Regenerate” in a group chat. After “Regenerate” in a regular chat it could be sent twice.
+- Fixed: a reply written anew in place of an old one sometimes kept an incomplete HUD or had none at all.
+- Fixed: if HUD is written once every few replies, “already talked” and “let them talk” wait for a reply with HUD instead of disappearing.
+- Fixed: paying a bill in “Home” did not reach the model when “On the way”, “Food” and “Shop” were turned off.
+- Fixed: “Load from file” lost some sliders — blur, avatar size, glow.
+- Fixed: a long chat sometimes opened at the very beginning after a page load; the Escape key stopped working after switching chats with the editor open; the assistant’s fields were dark grey in light themes.
+
 ## 23.91.2 — 2026-12-19
 
 - New: a backup copy of your conversations with the assistant. They are stored in the chat file and could be lost completely: after OVERWRITE in the “Chat integrity check failed” window, or when a tab left open for a long time saved the chat. Now every chat has a separate copy in SillyTavern’s files. If sessions are missing from the chat, HUD brings them back when you open the chat or the assistant window, and shows a notification.

@@ -132,11 +132,15 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 @media (hover: hover) and (pointer: fine) { .hud-message-photo-action .hud-shot-more:hover { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hud-shot-btns, .hud-message-photo-action button { transition: none; } .hud-shot-go path { animation: none; } }
 
-/* Детали кадра — окно поверх Таверны (phone-image-gen.js). */
-.hud-shot-dlg { margin: auto; padding: 0; width: min(520px, 94vw); max-height: 88dvh; box-sizing: border-box; overflow: hidden; border: 1px solid #9995; border-radius: 18px; color: var(--SmartThemeBodyColor, #eee); background: linear-gradient(var(--SmartThemeBlurTintColor, #222), var(--SmartThemeBlurTintColor, #222)) #1b1b20; box-shadow: 0 18px 60px rgba(0, 0, 0, .5); font-size: 14px; line-height: 1.4; }
+/* Окна картинок — поверх Таверны, но под ассистентом (photo-window.js). Размер слоя — от
+   экрана, а не inset: 0: на телефоне у html Таверны есть transform. Отступы слоя — место,
+   которое занял ассистент. */
+.hud-shot-over { position: fixed; top: 0; left: 0; z-index: 29900; width: 100vw; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; overflow: hidden; background: #0009; transition: padding .18s ease; }
+.hud-shot-over > * { outline: 0; }
+@media (prefers-reduced-motion: reduce) { .hud-shot-over { transition: none; } }
+/* Детали кадра (phone-image-gen.js) */
+.hud-shot-dlg { display: flex; flex-direction: column; margin: auto; padding: 0; width: min(520px, 94%); max-height: min(88vh, 96%); box-sizing: border-box; overflow: hidden; border: 1px solid #9995; border-radius: 18px; color: var(--SmartThemeBodyColor, #eee); background: linear-gradient(var(--SmartThemeBlurTintColor, #222), var(--SmartThemeBlurTintColor, #222)) #1b1b20; box-shadow: 0 18px 60px rgba(0, 0, 0, .5); font-size: 14px; line-height: 1.4; }
 :root.hud-scheme-light .hud-shot-dlg { background-color: #f4f1ee; }
-.hud-shot-dlg[open] { display: flex; flex-direction: column; }
-.hud-shot-dlg::backdrop { background: #0009; }
 .hud-shot-dlg [hidden] { display: none !important; }
 .hud-shot-dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 10px 10px 18px; font-size: 16px; }
 .hud-shot-options { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 22px; padding: 2px 18px 18px; }
@@ -150,31 +154,89 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-shot-options label { display: grid; gap: 5px; margin: 0; min-width: 0; font-weight: 400; }
 .hud-shot-options label.is-check { grid-template-columns: 20px minmax(0, 1fr); gap: 9px; align-items: start; min-height: 24px; cursor: pointer; }
 .hud-shot-options input[type="checkbox"] { width: 18px; height: 18px; margin: 1px 0 0; }
-.hud-shot-options :is(input:not([type="checkbox"]), textarea) { width: 100%; min-width: 0; box-sizing: border-box; margin: 0; padding: 9px 11px; border: 1px solid #9997; border-radius: 10px; background: #8882; color: inherit; font: inherit; font-size: 16px; line-height: 1.4; }
+.hud-shot-options :is(input:not([type="checkbox"]), textarea, select) { width: 100%; min-width: 0; box-sizing: border-box; margin: 0; padding: 9px 11px; border: 1px solid #9997; border-radius: 10px; background: #8882; color: inherit; font: inherit; font-size: 16px; line-height: 1.4; }
 .hud-shot-options textarea { min-height: 62px; resize: vertical; }
 .hud-shot-options ::placeholder { color: inherit; opacity: .62; }
-.hud-shot-dlg-who { display: flex; align-items: end; gap: 12px; }
-.hud-shot-dlg-who label { flex: 1; }
-.hud-shot-dlg-who img { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
 .hud-shot-dlg-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .hud-shot-dlg button { min-height: 40px; margin: 0; padding: 7px 14px; border: 1px solid #9997; border-radius: 10px; background: #9992; color: inherit; font: inherit; line-height: 1.25; cursor: pointer; transition: scale .15s ease, background-color .15s ease; }
 .hud-shot-dlg button:active { scale: .96; }
 .hud-shot-dlg button:disabled { opacity: .5; cursor: default; scale: none; }
-.hud-shot-dlg :is(button, input, textarea):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.hud-shot-dlg :is(button, input, textarea, select, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .hud-shot-dlg .hud-shot-dlg-x { width: 40px; padding: 0; border-color: transparent; background: transparent; font-size: 22px; line-height: 1; }
+.hud-shot-dlg-auto { font-size: 13.5px; text-wrap: pretty; }
+.hud-shot-dlg-people button { min-height: 36px; padding: 5px 13px; border-radius: 18px; }
+.hud-shot-dlg-people button[aria-pressed="true"] { border-color: #6f9bd3; background: #3f6ba3; color: #fff; }
+.hud-shot-cast-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 36px; }
+.hud-shot-dlg .hud-shot-cast-auto { min-height: 36px; padding: 5px 10px; border-color: transparent; background: transparent; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.hud-shot-cast-add { display: flex; gap: 8px; }
+.hud-shot-cast-add input { flex: 1; }
+.hud-shot-cast-add button { flex: none; }
+/* Строка человека: коротко, что о нём уйдёт; поля — по нажатию */
+.hud-shot-persons { display: grid; min-width: 0; border: 1px solid #9995; border-radius: 12px; background: #8881; }
+.hud-shot-person { min-width: 0; }
+.hud-shot-person + .hud-shot-person { border-top: 1px solid #9994; }
+.hud-shot-person > summary { gap: 10px; min-height: 56px; padding: 7px 12px 7px 10px; }
+.hud-shot-person > summary > div { flex: 1; display: grid; gap: 1px; min-width: 0; }
+.hud-shot-person summary b { font-weight: 600; overflow-wrap: anywhere; }
+.hud-shot-options .hud-shot-person summary small { text-align: start; white-space: normal; }
+.hud-shot-person summary :is(img, i) { flex: none; width: 40px; height: 40px; border-radius: 50%; }
+.hud-shot-person summary img { object-fit: cover; }
+.hud-shot-person summary i { display: grid; place-items: center; background: #9994; font-style: normal; font-weight: 600; }
+.hud-shot-person-body { display: grid; gap: 10px; padding: 4px 12px 14px; }
+/* «Кто пишет промпт»: свёрнуто — одной строкой, какая модель и сколько токенов */
+.hud-shot-opts { min-width: 0; border: 1px solid #9995; border-radius: 12px; background: #8881; }
+.hud-shot-options summary { display: flex; align-items: center; gap: 4px 10px; min-height: 44px; box-sizing: border-box; cursor: pointer; list-style: none; border-radius: 10px; }
+.hud-shot-options summary::-webkit-details-marker { display: none; }
+.hud-shot-options summary::after { content: ''; flex: none; width: 7px; height: 7px; margin-inline: 4px 3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -2px; transition: rotate .15s ease, translate .15s ease; }
+.hud-shot-options details[open] > summary::after { rotate: 225deg; translate: 0 2px; }
+.hud-shot-options summary span { flex: none; font-weight: 600; }
+.hud-shot-options summary small { flex: 1 1 0; overflow: hidden; text-align: end; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hud-shot-opts > summary { padding: 6px 12px; }
+.hud-shot-opts-body { display: grid; gap: 12px; padding: 2px 12px 14px; }
+.hud-shot-opts-sees { display: grid; gap: 10px; min-width: 0; padding-top: 4px; }
+.hud-shot-books { min-width: 0; }
+.hud-shot-books > :not(summary) { margin-top: 10px; }
+.hud-shot-books > small { display: block; }
+.hud-shot-books-list { display: grid; gap: 2px; max-height: 210px; overflow-y: auto; overscroll-behavior: contain; padding: 4px 10px; border-radius: 10px; background: #8882; }
+.hud-shot-options .hud-shot-books-list label { align-items: center; min-height: 36px; overflow-wrap: anywhere; }
+.hud-shot-options .hud-shot-opts select { appearance: none; min-height: 42px; padding-inline-end: 34px; text-overflow: ellipsis; }
+/* Стрелка — на подписи, а не фоном списка: темы Таверны фон полей перекрывают с !important */
+.hud-shot-options label:has(> select) { position: relative; }
+.hud-shot-options label:has(> select)::after { content: ''; position: absolute; inset-inline-end: 16px; bottom: 19px; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; pointer-events: none; }
+.hud-shot-options option { background: #1f1f25; color: #eee; }
+:root.hud-scheme-light .hud-shot-options option { background: #fff; color: #222; }
+@media (max-width: 430px) { .hud-shot-opts > summary { flex-wrap: wrap; } .hud-shot-opts > summary span { flex: 1 1 auto; } .hud-shot-opts > summary small { order: 3; flex: 1 0 100%; text-align: start; } }
 .hud-shot-dlg-foot { display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 12px 18px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid #9994; }
 .hud-shot-dlg-foot small { flex: 1 0 100%; font-size: 12.5px; }
 .hud-shot-dlg-foot small:empty { display: none; }
 .hud-shot-dlg-foot button { flex: 1 1 130px; min-height: 44px; }
 .hud-shot-dlg-foot .is-main { border-color: transparent; background: #3f6ba3; color: #fff; font-weight: 600; }
-@media (hover: hover) and (pointer: fine) { .hud-shot-dlg button:not(:disabled):not(.is-main):hover { background: #9994; } .hud-shot-dlg-foot .is-main:not(:disabled):hover { background: #4a7ab8; } }
+/* Помощь ассистента: искры мерцают, пока над кнопкой мышь. */
+.hud-shot-help { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.hud-shot-help[hidden] { display: none; }
+.hud-shot-help svg { flex: none; }
+.hud-shot-help path { transform-box: fill-box; transform-origin: center; animation: hud-shot-spark 1.5s ease-in-out infinite paused; }
+.hud-shot-help path + path { animation-delay: .35s; }
+.hud-shot-dlg-head .hud-shot-help { margin-inline-start: auto; font-size: 13px; }
+.hud-shot-dlg-head strong { flex: none; }
+@media (max-width: 480px) { .hud-shot-dlg-head { gap: 6px; padding-inline: 16px 6px; } .hud-shot-dlg .hud-shot-help { padding-inline: 9px; } }
+@media (hover: hover) and (pointer: fine) { .hud-shot-help:hover path { animation-play-state: running; } }
+@media (prefers-reduced-motion: reduce) { .hud-shot-help path { animation: none; } }
+@media (hover: hover) and (pointer: fine) { .hud-shot-dlg button:not(:disabled):not(.is-main):not([aria-pressed="true"]):hover { background: #9994; } .hud-shot-dlg-foot .is-main:not(:disabled):hover { background: #4a7ab8; } }
 
-.hud-shot-review[open] { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin:auto; padding:18px; width:min(560px,94vw); max-height:90dvh; overflow:auto; box-sizing:border-box; background:var(--SmartThemeBlurTintColor,#222); color:var(--SmartThemeBodyColor,#eee); border:1px solid #9997; border-radius:16px; backdrop-filter:blur(24px); }
-.hud-shot-review::backdrop { background:#0009; }
-.hud-shot-review :is(strong,small,textarea) { grid-column:1/-1; }
+/* Ассистент на телефоне занял низ экрана: окну остаётся полоска, и она — под поля. */
+.hud-shot-over.is-tight .hud-shot-dlg-head { padding-block: 4px; }
+.hud-shot-over.is-tight .hud-shot-dlg-foot { padding-block: 6px; }
+.hud-shot-over.is-tight .hud-shot-dlg-foot button { padding: 4px 8px; line-height: 1.2; }
+.hud-shot-over.is-tight .hud-shot-review { gap: 8px; padding: 10px 14px; }
+/* Кнопка помощи при открытом ассистенте только отнимает место. */
+.hud-shot-over.is-tight.has-as .hud-shot-review > :is(.hud-shot-help, .is-about) { display: none; }
+.hud-shot-over.is-tight .hud-shot-review textarea { min-height: 84px; }
+.hud-shot-review { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin:auto; padding:18px; width:min(560px,94%); max-height:min(90vh,96%); overflow:auto; box-sizing:border-box; background:var(--SmartThemeBlurTintColor,#222); color:var(--SmartThemeBodyColor,#eee); border:1px solid #9997; border-radius:16px; backdrop-filter:blur(24px); }
+.hud-shot-review :is(strong,small,textarea,.hud-shot-help) { grid-column:1/-1; }
 .hud-shot-review textarea { width:100%; min-height:38dvh; font:inherit; font-size:16px; padding:10px; resize:vertical; }
 .hud-shot-review button { width:100%; min-height:42px; border:1px solid #9997; border-radius:10px; background:#9992; color:inherit; cursor:pointer; }
-.hud-shot-review button:last-child { background:#4773ab; color:white; }
+.hud-shot-review .is-main { border-color:transparent; background:#3f6ba3; color:#fff; font-weight:600; }
 .hud-shot-review button:disabled { opacity:.5; cursor:default; }
 .hud-msg-photo-frame { position: relative; transition: filter .15s ease; }
 /* Настоящий снимок (отправлен из галереи игрока, user-chat-ui.js): картинка
@@ -8325,6 +8387,15 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
 .hud-os-card .hud-erase-item { outline: 1.5px dashed #e0566b; outline-offset: -2px; cursor: pointer; }
 @media (hover: hover) and (pointer: fine) { .hud-os-card .hud-erase-item:hover { outline-style: solid; outline-width: 2px; } }
 .hud-erase-box { text-align: left; font-size: 14px; line-height: 1.4; min-width: 0; }
+/* «Вернуть прежние…»: снимки настроек по датам. */
+.hud-set-past { display: grid; gap: 6px; max-height: 50vh; overflow-y: auto; overscroll-behavior: contain; }
+.hud-set-past label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(127, 127, 127, .28); cursor: pointer; }
+.hud-set-past label:has(input:checked) { border-color: var(--hud-accent, currentColor); background: rgba(127, 127, 127, .14); }
+.hud-set-past label:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.hud-set-past input { flex: none; margin: 0; }
+.hud-set-past span { min-width: 0; }
+.hud-set-past b, .hud-set-past small { display: block; font-variant-numeric: tabular-nums; }
+.hud-set-past small { opacity: .72; }
 .hud-erase-box > b { display: block; font-size: 1.1em; margin-bottom: 6px; }
 .hud-erase-box > p { margin: 0 0 10px; opacity: .85; }
 .hud-erase-box > p.is-item { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; padding: 6px 8px; border-radius: 8px; background: rgba(127, 127, 127, .12); opacity: 1; overflow-wrap: anywhere; }
