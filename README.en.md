@@ -34,7 +34,7 @@ TavernOS takes care of it:
 - **Continuity without extra tokens.** Chats, secrets, notes and events carry over from past turns *on screen only* — not a single extra character goes to the model. Old HUDs in the history shrink into short summaries; the latest one goes to the model as a snapshot so it updates the world instead of inventing it anew.
 - **A second layer of the story.** Thoughts, subtext, "expectation vs reality", fears, intercepted chats of others, diaries, dreams — what isn't in the reply text itself.
 - **The HUD counts what the model doesn't need to.** How many hours since eating and sleeping, the sleep debt for the week, that it's time for a shower, whether the money will last, what a character missed on their schedule while busy. The model writes nothing extra for this.
-- **Beautiful.** 27 themes, 43 blocks with alternative views, weather and time of day in the background, avatars — a card you want to open, not a spreadsheet.
+- **Beautiful.** 27 themes, more than 80 blocks with alternative views, weather and time of day in the background, avatars — a card you want to open, not a spreadsheet.
 
 ---
 
@@ -58,6 +58,10 @@ Old cards collapse into a title strip and expand on tap — a long chat stays li
 Time, date, weather, place and atmosphere. The time of day is computed from the clock adjusted for the month (in winter the sun sets earlier), with festive decorations around New Year. The moon phase sits on a disc in the header.
 
 The scene background is a seasonal landscape that follows the time of day and the weather: sun and clouds by day, a sunset in the evening, the moon, stars and lights at night. In the medieval era, log houses, a castle, fishing nets and a wooden sled replace the signs of modern life.
+
+**Closed scene.** For a one-on-one talk you can close the scene: the model hears only about those who are in it, nobody new walks in, and holidays, deadlines and invitations wait until it ends. Close and open it by hand from the magic wand menu next to the input box; the setting is **🧩 What the HUD will show → 🚪 Closed scene**. There you also decide whether the model may cut away to other characters ("meanwhile, across town…").
+
+**How to show it.** The date and clock format, Celsius or Fahrenheit — **🎨 Look and language → 📅 Date, time, degrees**.
 
 **Modern**
 
@@ -106,16 +110,18 @@ A separate tab for everyone the model described in the turn:
 - **Inner life** — mood, thoughts, goals, schedule, fears, lines, hidden subtext, "expectation vs reality", the key point of the turn, flag monitor, jealousy, conflict depth, exposure risk.
 - **Relationships and trust** — toward each person on a −100 to 100 scale; trust shifts are visible from turn to turn.
 - **Trust stages** — the scale is split into stages from "Sworn enemies" to "Kindred": the stage name and a little ladder next to each person, in every trust view, with hostility below zero. Trust does not rise above the open stage until you press "Allow"; the lock fixes trust and the stage, and the model no longer changes them. Your own names and thresholds are in the settings.
-- **Relationship scars** — the model briefly writes why trust moved. A deep wound or a drop of 15 or more leaves a scar: the character remembers the hurt until trust returns. You can remove a scar with its cross, after an "Are you sure?" question: the model stops being reminded, and only a new fall in trust can bring it back. Reminders about scars and the neglected state go out once every three replies, and at once if something changes. After a big shift a character stays under the impression for a few turns, and if someone is named a rival, their gain costs the player.
+- **Trust pace** — everyone has their own: one opens up in an evening, another keeps their distance for weeks. On top of that you can set the temper of the whole story: "Slow burn", "Harsh" or "Stormy". "Cold start" keeps strangers from trusting at once, and "Streaks and cooling" speeds growth up while things go well and slows it down when the relationship is neglected. All of it is in **🧩 What the HUD will show → 👤 Characters → 📶 Trust**.
+- **Relationship scars** — the model briefly writes why trust moved. A deep wound or a drop of 15 or more leaves a scar: the character remembers the hurt until trust returns. Inside it says what it takes to heal. The 🕊 "Forgive" button closes the wound, and the cross removes the scar for good, after an "Are you sure?" question: the model stops being reminded, and only a new fall in trust can bring it back. After a big shift a character stays under the impression for a few turns, and if someone is named a rival, their gain costs the player.
 - **"Did anyone notice" dice** — under "Social exposure", a button: did anyone nearby notice the mask slipping. Until you press it, the dice is not rolled and nobody knows anything; the result stays under a haze, can be flipped for each person or cancelled, and the model learns it in the next reply.
 - **Body state** — energy, alertness, satiety, stress, sleep and plans for tomorrow.
 - **Weight and height** — a line on the card: weight, height, BMI and change. The model writes them once, then HUD asks to update them weekly in story time. If someone should not be counted, remove them in Daily life.
 - **Neglected state** — a plate when a person goes several days with almost no food, water or sleep. The model shows it in the story and in time records it as an illness, and undernourishment lowers the chance of conception and disturbs the cycle.
 - **Building up** — HUD sees where what has piled up is heading: a week of no sleep or food, stress through the roof, a negative balance, a Chekhov's gun past its deadline. A plate appears on the card: what is building up ("Anna snaps under too much stress", "a debt collector comes"), and on a tap, why and a "Suggest to the model" button. The idea goes to the model once, in the next reply; "No thanks" removes it for good.
 - **Bets** — who bet whom, on what and what is staked ("I'll put up my McLaren that…"). The model writes the bet on the card of whoever made it, and HUD shows it on both sides. You see who the bet is with and how it ended; what it is on and the stake slide out on a tap.
-- **Living details** — the model shows hunger, thirst, tiredness, stress, pain, cold and heat indoors, cycle phases, pregnancy and breastfeeding through small signs in the character's own manner instead of naming them: the strongest first, only what fits the scene, with pauses. A separate checkbox adds **living details in intimacy**: desire, the body close to orgasm, a long scene, "after".
+- **Living details** — the model shows hunger, thirst, tiredness, stress, pain, cold and heat indoors, cycle phases, pregnancy and breastfeeding through small signs in the character's own manner instead of naming them: the strongest first, only what fits the scene, with pauses. How often is up to you: rarer, normal, more often or your own number (**🧩 What the HUD will show → 💊 Body and health → 🌿 Living details**). A separate checkbox adds **living details in intimacy**: desire, the body close to orgasm, a long scene, "after".
 - **Illnesses and injuries** — stage, symptoms, treatment and a recovery bar; body marks with a healing timer.
 - **Shared memories** — accumulate across turns: the same memory reworded isn't duplicated.
+- **Editing with the pencil** — the ✎ button in the card header: tap any field, plate or phone message and fix it right there. Almost everything can be edited, and where there is nothing to edit, HUD explains why. 📌 pins a field: the model can no longer rewrite it.
 
 <details><summary>📷 The whole character tab</summary>
 
@@ -129,21 +135,47 @@ A separate tab for everyone the model described in the turn:
 
 ### 🙋 You
 
-The same set about your character — as the model sees them from outside: clothing, appearance, health, relationships, location. Plus a **"What they think of you"** summary: how each character feels about you and how much they trust you (computed from the cards, the model writes nothing extra).
+The same set about your character — as the model sees them from outside: clothing, appearance, health, relationships, work and means, location. If you want more, one checkbox ("🧾 All player fields, like characters") gives you the full set. Plus a **"What they think of you"** summary: how each character feels about you and how much they trust you (computed from the cards, the model writes nothing extra).
 
-### 📱 The character's phone
+### 📱 The phone
 
-A full smartphone with a lock screen and notifications: **messages** (photos, videos, voice messages with transcripts, calls, replies, deleted messages), **contacts, wallet** with transactions, **calendar, gallery, notes, maps, search, call log, weather, health**. Each app is turned on separately: an app that's off isn't requested from the model and takes no room in the request.
+A full smartphone: a lock screen, a notification shade, a home screen with pages, widgets and a dock. Whose phone it is, you decide: the character's, your own hero's, or both.
 
-<p align="center"><img src="docs/screens/en/phone.webp" alt="A chat in the character's phone" width="420"></p>
+There are eighteen apps inside, and each is turned on separately (**🧩 What the HUD will show → 📱 Phone → 📲 Screens**). An app that's off isn't requested from the model and takes no room in the request.
 
-<details><summary>📷 Phone apps: home screen, wallet, calendar, health, maps</summary>
+- **People** — messages (photos, videos, voice messages with transcripts, polls, replies, deleted messages), contacts, calls, gallery, rumors.
+- **Life** — calendar, notes, maps, search, weather, health, music.
+- **Money and delivery** — wallet, "On the way", "Food", "Shop", "Home".
 
 <table><tr>
-<td align="center"><img src="docs/screens/en/phone-home.webp" alt="Phone home screen" width="200"><br>Home screen</td>
-<td align="center"><img src="docs/screens/en/phone-wallet.webp" alt="Wallet" width="200"><br>Wallet</td>
-<td align="center"><img src="docs/screens/en/phone-calendar.webp" alt="Calendar" width="200"><br>Calendar</td>
+<td align="center"><img src="docs/screens/en/phone-home.webp" alt="Phone home screen with widgets" width="260"><br>Home screen</td>
+<td align="center"><img src="docs/screens/en/phone.webp" alt="A chat in the character's phone" width="260"><br>Messages</td>
+<td align="center"><img src="docs/screens/en/phone-wallet.webp" alt="Wallet: card, spending and transactions" width="260"><br>Wallet</td>
 </tr><tr>
+<td align="center"><img src="docs/screens/en/phone-order-map.webp" alt="An order on the map: the courier is on the way" width="260"><br>"On the way": the order on the map</td>
+<td align="center"><img src="docs/screens/en/phone-order.webp" alt="The order sheet over the map: items and a note" width="260"><br>Order items and a note</td>
+<td align="center"><img src="docs/screens/en/phone-house.webp" alt="The Home app: meters and bills" width="260"><br>"Home"</td>
+</tr></table>
+
+- **You write yourself.** Answer in the chat as your hero: a text, a voice message, a photo, a poll, a reply to a message or a forward. The other side is played by the model in a separate short request, right in the phone, with no new message in the story chat. Don't like it? "Another reply".
+- **Calls.** "Call" — the model writes a short conversation at once. "Live call" — you speak yourself, line by line.
+- **Someone else's hand.** The owner fell asleep or left the phone on the table? Pick it up and write to their contacts in their name. They answer the owner and don't know it was you.
+- **Photos are really drawn.** The "Generate" button on a photo in a chat or in the Gallery builds a prompt from its description, and your image extension or SillyTavern's built-in generator draws it. You can dress the characters the way the card says and edit the prompt before sending.
+- **Wallet** — a bank with a card, payments, spending, income and a chart. A transfer also shows up in the chat itself.
+- **"On the way", "Food" and "Shop"** — taxis, couriers, parcels and emergency services on a live map. The model builds a menu and a catalog for the world of your story, and you order from your own phone. If an order has a note ("the buzzer is broken, call from the street"), it gets its own plate. The order sheet pulls up over the map and goes back down.
+- **"Home"** — the place, the meters and the utility bills. HUD counts the usage itself from the weather and from who stays the night. You can leave bills unpaid, but first come the warnings, then the power or the internet is cut off, and that gets into the story. Cut-offs are turned off in "🔌 Home debts".
+- **The look of the phone** — in its Settings app: wallpapers, 27 icon sets, themes, message bubbles, your own presets. A look can go to all phones at once or to this one only.
+- **The phone over the chat** — a floating button opens it in its own window, no need to expand the card.
+
+<details><summary>📷 More screens: second page, trips, food, shop, calendar, health, maps</summary>
+
+<table><tr>
+<td align="center"><img src="docs/screens/en/phone-home-2.webp" alt="The second page of the home screen" width="200"><br>Second page</td>
+<td align="center"><img src="docs/screens/en/phone-trips.webp" alt="A list of trips, deliveries and calls" width="200"><br>"On the way"</td>
+<td align="center"><img src="docs/screens/en/phone-food.webp" alt="Food: places nearby" width="200"><br>"Food"</td>
+<td align="center"><img src="docs/screens/en/phone-goods.webp" alt="Shop: the catalog" width="200"><br>"Shop"</td>
+</tr><tr>
+<td align="center"><img src="docs/screens/en/phone-calendar.webp" alt="Calendar" width="200"><br>Calendar</td>
 <td align="center"><img src="docs/screens/en/phone-health.webp" alt="Health" width="200"><br>Health</td>
 <td align="center"><img src="docs/screens/en/phone-maps.webp" alt="Maps" width="200"><br>Maps</td>
 <td></td>
@@ -153,17 +185,18 @@ A full smartphone with a lock screen and notifications: **messages** (photos, vi
 
 ### 📡 Intercepts
 
-Other people's chats and conversations your character shouldn't know about — a look over the author's shoulder. They appear only when the model itself decides to show what's behind the scenes.
+Other people's chats and conversations your character shouldn't know about — a look over the author's shoulder. They appear only when the model itself decides to show what's behind the scenes. From an intercepted chat you can open "💬 Chat" and write to that character yourself.
 
 <p align="center"><img src="docs/screens/en/intercepts.webp" alt="An intercepted chat" width="420"></p>
 
 ### 🗝️ Medieval: the casket and overheard talk
 
-For settings before phones, the smartphone is replaced by a **casket**: sealed letters (the seal breaks when opened), a church calendar with the moon phase, a purse with a ledger, quill notes, a map, charters and keepsakes. Intercepts are replaced by **overheard** talk: conversations through a wall and other people's letters opened in secret. The era is switched with one setting: **🧩 HUD blocks → Era, technology and magic**. Technology and magic are there too: hidden magic keeps the blocks as they are, open magic restyles them for fantasy (mana crystals or incense, a sorcerer's coffer, lanterns), and people who wield magic get mana, abilities with limits, backlash and timed spells.
+For settings before phones, the smartphone is replaced by a **casket**: sealed letters (the seal breaks when opened), a church calendar with the moon phase, a purse with a ledger, quill notes, a map, charters and keepsakes. Intercepts are replaced by **overheard** talk: conversations through a wall and other people's letters opened in secret. The era is chosen in **🚀 Quick start → 🌍 What world**, magic in **🧩 What the HUD will show → ✨ Magic and powers**. Hidden magic keeps the blocks as they are, open magic restyles them for fantasy (mana crystals or incense, a sorcerer's coffer, lanterns), and people who wield magic get mana, abilities with limits, backlash and timed spells.
 
 - **Period language** — labels and units fit the time: a saints' calendar instead of a calendar app, a purse with gold, silver and copper coins instead of a bank card, letters with wax seals instead of chats.
 - **Parchment with any theme** — the casket and overheard talk look like aged paper with wax seals in dark, light and custom themes alike.
 - **Inaudible** — what the character couldn't make out through the wall is blurred; tap it to see what was actually said.
+- **Life of the era** — oaths, faith and honour, a family crest, the household, supplies, fairs and fasts, the law, tidings and riders. Each is turned on separately: **🧩 What the HUD will show → 🗝️ Casket and life of the era**.
 - **Period music** — scene music can pick old music or a film-style soundtrack.
 
 <table><tr>
@@ -181,18 +214,22 @@ The tab where history accumulates instead of a snapshot:
 - **Timeline** and **important** — what happened and in what order.
 - **Secrets** — who hides what from whom, the danger and exposure level. A secret can be added to a lorebook with one button — then the model remembers it even without the HUD.
 - **Chekhov's guns** — open plot threads: promises, threats, hints, mysteries.
+- **Misunderstandings** — one event that two people read differently and keep silent about. There is a wall between them: it grows while the hurt builds up and falls when they talk it out. A tap shows both versions, and the truth hides behind "Peek". "Let them talk" asks the model to bring them together in the next reply. Who decides how it ends is up to you: the model alone or together with you.
+- **Promises** — who promised what to whom, kept it or broke it.
+- **Who does not know what** — a character's card shows which secrets they are unaware of, and the model is reminded not to let them slip.
 - **Long lists.** Up to three items stay as they are. With more, they scroll right on PC and down on phones: this covers character pills and block views. Paper sheets and axes that can't lie sideways (scroll, notebook) scroll down on PC too. On phones a finger carries through the whole turn: at the end of a list the swipe continues in the tab, then in the chat.
-- **Phone icons.** Every theme has its own set of twelve app icons. Pick one in Customize → Blocks: Phone: Auto by theme, Regular, or any other set; a set from another theme adapts to the theme colors, both the drawing and the tile.
+- **Phone icons.** Each of the 27 themes has its own icon set for all eighteen apps. Pick one in the phone's own settings or in Customization → 🧩 Block views → Blocks: Phone → App icons: Auto by theme, Regular, or any other set; a set from another theme adapts to the theme colors, both the drawing and the tile.
 - **Deleting items.** Important, Chekhov's guns and secrets have a trash icon in the header: it turns on delete mode, items get highlighted, and tapping one opens a window with every similar wording from the chat: only the checked ones are removed from the HUD of the whole chat. Message text and `[HUD_SUMMARY]` stay. Bring deleted items back with ↶ in the card header: the last 30 deletions are kept, in any order. The item also returns to blocks edited or regenerated after the deletion and to the latest HUD of the chat, so the model sees it again.
-- **One-time nudge.** A star button in a block header: tap a pill and it goes to the model in the next reply. HUD sends nothing by itself, the nudge simply joins the request. It works from an old card too, holds for one reply and all its swipes, and a new message clears it. The queue (up to three) shows above the input.
-- **Deadlines on threads.** A gun can have a date and a task kind: main, side, small. The deadline shows in the phone calendar, and an overdue thread asks for a resolution. Overdue calendar plans are marked too, and the model settles whether they happened or were missed.
+- **One-time nudge.** A star button in a block header: tap one or several pills (or "All") and they go to the model in the next reply. HUD sends nothing by itself, the nudge simply joins the request. It works from an old card too, holds for one reply and all its swipes, and a new message clears it. The queue (up to three) shows above the input.
+- **Deadlines on threads.** A gun can have a date and a task kind: main, side, small. The deadline shows in the phone calendar, and an overdue thread asks for a resolution. The card itself has "Let it go off" and "Already happened". Overdue calendar plans are marked too, and the model settles whether they happened or were missed.
 - **Earlier items.** Old Important items fold away, and the thirty newest stay in view.
 - **Answer badge.** When HUD is waiting for your decision, a red badge with a number appears on the tab: invitations and "came up in an argument" in Memory, a closed threat outcome and check-up for a pregnant character. The same number shows in the header of a collapsed card and on the stub when the side panel is closed. The badge goes away once you answer.
-- **Invitations.** When the model writes an invitation, HUD looks for your answer in your message. If it can't tell, it shows an Accept and Decline card. Promised and didn't come: the character is hurt.
+- **Invitations.** When the model writes an invitation, HUD looks for your answer in your message. If it can't tell, it shows an Accept and Decline card. Promised and didn't come: the character is hurt. Once you accept, HUD offers to get ready a few days ahead: what to wear, a gift, the way there, what to talk about.
 - **Emotions** — how the main characters' mood changed; **route** — where they've been during this stretch.
 - **Relationship graph** — a web of everyone's ties: romance, friendship, conflict, jealousy, fear, suspicion, family, parents and children, superiors, mentors, duty, the forbidden, accomplices, shared groups. Nodes with avatars; tapping a node or a link highlights its surroundings; the graph opens full screen.
 - **Family tree** — a second view of the same graph when the relationships include kinship. If the model calls someone an uncle or aunt and the HUD has no kinship with the parents, the tree asks whose sibling they are, or "not family", and remembers the answer.
 
+<p align="center"><img src="docs/screens/en/misunderstandings.webp" alt="A misunderstanding: a wall between two characters and two versions of the event" width="480"></p>
 <details><summary>📷 The Memory tab with the relationship graph</summary>
 
 <p align="center"><img src="docs/screens/en/memory.webp" alt="Memory tab: relationship graph, timeline, secrets" width="520"></p>
@@ -253,9 +290,9 @@ What the characters dreamed tonight — in images and hints, with an interpretat
 
 ### 🌸 Health and family
 
-For stories where the body and family matter — three linked blocks. Each is turned on separately in the "Characters" group and appears only for those it concerns.
+For stories where the body and family matter — three linked blocks. Each is turned on separately in **🧩 What the HUD will show → 💊 Body and health** and appears only for those it concerns.
 
-**Menstrual cycle.** A ring with the cycle day and current phase, the expected period, the PMS window, delays and cycle disruption from stress. Under the ring — tips for the phase and the conception chance with protection taken into account; you can "take a test" right from this block. A small "? why N%" button smoothly unfolds how the number was reached: the cycle day and where ovulation is, the chance for that day, what protection leaves, what else lowers it (breastfeeding, illness) and the result as a multiplication. The same breakdown sits in the scene modifiers — for your own chance and your partner's. The cycle is tracked for everyone who has one, including your character.
+**Menstrual cycle.** A ring with the cycle day and current phase, the expected period, the PMS window, delays and cycle disruption from stress. Under the ring — tips for the phase and the conception chance with protection taken into account; you can "take a test" right from this block. A small "? why N%" button smoothly unfolds how the number was reached: the cycle day and where ovulation is, the chance for that day, what protection leaves, what else lowers it (breastfeeding, illness) and the result as a multiplication. The same breakdown sits in the scene modifiers — for your own chance and your partner's. The cycle is tracked for everyone who has one, including your character. If your story needs another pace, one setting changes the chance: rarer, as in real life or more often.
 
 <details><summary>📷 The cycle card</summary>
 
@@ -285,7 +322,7 @@ For stories where the body and family matter — three linked blocks. Each is tu
 **Check-ups.** At weeks 12, 20 and 30 the dice decide what was found: complications and the baby's traits. You reveal the result and can change fate, and the model learns only what you revealed. Serious findings have their own checkbox. Disclosure depends on the era: in the Middle Ages there are no check-ups, and nobody knows anything before the birth. The event log is in the archive and downloads as a file.
 
 **Birth and the "Nursery".** After the "The birth happened" button, pregnancy is replaced by the postpartum period: recovery and feeding. A **"Nursery"** tab appears with a card for each baby:
-- **developmental milestones** on an age scale: what the baby can already do, what's about to appear, what comes later;
+- **developmental milestones** on an age scale: what the baby can already do, what's about to appear, what comes later. Milestones happen in the story itself: the first smile or the first step is remembered with its date and the words from the scene;
 - **care norms by age:** feeding, sleep, diapers, teeth;
 - **timers:** when to feed, how long they've slept, when the diaper was changed;
 - **like the grown-ups:** state, health, thoughts, favorite things, schedule, relationships and trust toward adults, fears and first words.
@@ -300,7 +337,9 @@ When a child grows up (by default at three), they move from the "Nursery" to reg
 
 ### 🌍 World
 
-A summary for today: news, rumors, ads, the weather forecast, a horoscope, online comments, exchange rates and prices, events (cinema, theater, concerts), city services (traffic, transport, incidents). The world deliberately doesn't carry over from past turns so news from different days doesn't mix.
+A summary for today: news, rumors, ads, the weather forecast, a horoscope, online comments, exchange rates and prices, events (cinema, theater, concerts), city services (traffic, transport, incidents). The world deliberately doesn't carry over from past turns so news from different days doesn't mix. To save tokens, it can be updated once per story day.
+
+**Meanwhile.** One or two important people off-screen: where they are, what they're doing and thinking, what they don't know and what they suspect. The model continues their previous entry, so life behind the scenes moves on too.
 
 **Online comments** come from ordinary people of this world under their nicknames: a city forum, a chat, the darknet. They know only what is public or leaked, can be wrong, and never address the reader.
 
@@ -308,7 +347,7 @@ A summary for today: news, rumors, ads, the weather forecast, a horoscope, onlin
 
 **Holidays of the era.** Holidays follow the era, place and faith: Russia, Europe with each country's own day, the USA, the Middle Ages. They show in the phone calendar, a light background appears in the scene a few days ahead, and a short recap follows the next day. In a fantasy world you can turn them off in the settings.
 
-**World holidays.** A "✦ Holidays" button in the phone calendar: the model finds the fandom's holidays or invents its own from the lorebook, persona and card — you choose the sources, the connection profile and how many holidays (or "as many as it finds"). For a known universe it takes canon first, and where canon is thin, invents holidays that fit it, with nods to the lore; for an original one it works from its materials. The list shows dates and names: leave out what you don't want with a cross, and the rest goes into the calendar in its own colour. HUD reminds the model of a holiday on the day itself or also two days before, and a week ahead (the number is a setting) offers you "Start getting ready?": a "yes" goes to the model once, with the next reply.
+**World holidays.** A "✦ Holidays" button in the phone calendar: the model finds the fandom's holidays or invents its own from the lorebook, persona and card — you choose the sources, the connection profile and how many holidays (or "as many as it finds"). For a known universe it takes canon first, and where canon is thin, invents holidays that fit it, with nods to the lore; for an original one it works from its materials. The list shows dates and names: leave out what you don't want with a cross, and the rest goes into the calendar in its own colour. HUD reminds the model of a holiday on the day itself or also two days before, and a week ahead (the number is a setting) offers you "Start getting ready?": get a to-do list and tick the steps off as the story goes, simply tell the model, or decline.
 
 <p align="center"><img src="docs/screens/en/holidays-gen.webp" alt="The World holidays window: context sources, profile, found holidays with crosses" width="460"></p>
 
@@ -324,7 +363,7 @@ A summary for today: news, rumors, ads, the weather forecast, a horoscope, onlin
 
 ### 🎵 Scene music
 
-A "now playing" strip above the tabs: a **soundtrack** for the moment, like in a movie, and music **in the scene** — what the characters themselves hear (a car radio, an orchestra at a ball). The playlist is picked by a separate small request from the HUD scene, again only when the scene changes or on a button; each part can be picked separately. Tracks are checked by search, and made-up ones are marked. The ▶ button plays right in the Tavern: a clip or a full track. Volume, the number of tracks and a wish ("music for running") live right in the playlist. Each track has ♡ "like" and ⊘ "don't suggest": the next playlists lean toward your taste. You can pick the song language and a meme soundtrack (by a button, or by itself in a funny scene). If a radio plays in the scene, "In the scene" turns on a live broadcast: Radio Record or world stations. "Scene background" plays full free tracks matching the scene's mood with no breaks — from the Russian Fonau library, Audius, Incompetech, and in the Middle Ages also Wikimedia Commons; it can take over right after a song's 30-second clip. While music plays and its card is out of view, a tiny translucent icon sits at the edge. The character's phone gets a "Music" app: what they listen to now, their named playlists (the model builds them from the card, lorebooks and latest messages; "More" adds without repeats) and their "Liked". The archive gets a "Soundtrack" by chapters. Off by default.
+A "now playing" strip above the tabs: a **soundtrack** for the moment, like in a movie, and music **in the scene** — what the characters themselves hear (a car radio, an orchestra at a ball). The playlist is picked by a separate small request from the HUD scene, again only when the scene changes or on a button; each part can be picked separately. Tracks are checked by search, and made-up ones are marked. The ▶ button plays right in the Tavern: a clip or a full track. Volume, the number of tracks and a wish ("music for running") live right in the playlist. Each track has ♡ "like" and ⊘ "don't suggest": the next playlists lean toward your taste. You can pick the song language and a meme soundtrack (by a button, or by itself in a funny scene). If a radio plays in the scene, "In the scene" turns on a live broadcast: Radio Record or world stations. "Scene background" plays full free tracks matching the scene's mood with no breaks — from the Russian Fonau library, Audius, Incompetech, and in the Middle Ages also Wikimedia Commons; it can take over right after a song's 30-second clip. While music plays and its card is out of view, a tiny translucent icon sits at the edge. The character's phone gets a "Music" app: what they listen to now, their named playlists (the model builds them from the card, lorebooks and latest messages; "More" adds without repeats) and their "Liked". The archive gets a "Music" tab with the soundtrack by chapters. Off by default.
 
 <p align="center"><img src="docs/screens/en/music.webp" alt="Scene music: soundtrack and in-scene music" width="520"></p>
 
@@ -336,7 +375,7 @@ A "now playing" strip above the tabs: a **soundtrack** for the moment, like in a
 
 ### 🐾 Companions
 
-Animals, familiars, drones: mood, condition, diet, attachment. Their own tab — only when there are companions.
+Animals, familiars, drones: mood, condition, diet, attachment. Their own tab — only when there are companions. Portraits are drawn, cute or realistic, as you like.
 
 <p align="center"><img src="docs/screens/en/companions.webp" alt="Companions tab" width="420"></p>
 
@@ -350,7 +389,7 @@ Missing something? Add it yourself: hunger, mana, standing at court, a bounty, r
 
 On the card a stat is a block in the theme's style. Choose its place in the settings ("after the Role field") or right on the card: press and hold the block and drag it. The shared custom-stats prompt can be rewritten completely, and one checkbox switches them all off while keeping the list. Each stat's name sits right in its owner's schema — a character's or the player's — so the model doesn't skip it.
 
-**Fine tuning.** In "HUD blocks" every section is split into groups, and any field — or even a single sub-label inside a field — can be switched off. Switched-off parts are cut cleanly out of the instruction: the model doesn't write them and no tokens are spent.
+**Fine tuning.** In the **🧩 What the HUD will show** group every section is split into groups, and any field — or even a single sub-label inside a field — can be switched off. Switched-off parts are cut cleanly out of the instruction: the model doesn't write them and no tokens are spent.
 
 Two sections are not about reply fields:
 - **Model notes** — what HUD adds for the model on a turn: scars, the impression after a trust shift, the rival, living details, the neglected state, the request to write the weight, holidays, deadlines and invitations. Single parts can be switched off inside, for example only the calories in the weight request.
@@ -364,15 +403,16 @@ A summary of the whole chat history, via the **🗄 HUD archive** button in the 
 - **Guns** — Chekhov's guns: which threads are still hanging, which fired and when; the thread history is under the card.
 - **Relationships** — how pairs changed: shifts in attitude and trust by turn.
 - **Trust** — on the same tab: a pair's chart, the reasons for shifts, and scars.
+- **Reputation** — how the attitude of groups and factions changed.
 - **Timeline** — scenes by story day: where, how many turns, how much time passed.
 - **Mood** — a calendar: everyone gets a grid of story days, each cell coloured by the mood that ruled that day (the mood tracker and diary entries). A "black week" after a fight shows at once.
-- **Places atlas** — every place of the chat: how many times people went there, who comes most, who lives there (spends the night) and who works there (a shift, a post, staff), the last visit.
-- **Relationship map** — a table of pairs: how many turns two people were in one place, whose trust is falling, who hasn't met in a while.
+- **Places** — every place of the chat: how many times people went there, who comes most, who lives there (spends the night) and who works there (a shift, a post, staff), the last visit.
+- **Who with whom** — a table of pairs: how many turns two people were in one place, whose trust is falling, who hasn't met in a while.
 - **Pregnancies** — every pregnancy of the chat by turns: from which week to which, dates, the father, who knows, the expected birth and the outcome (birth, miscarriage, abortion). It also shows how it went (with a history by turns), symptoms, check-ups, the threat of loss and complications. Check-ups and threat outcomes you have not opened stay hidden.
 
 Every turn number shows the scene date and time of that turn. Tabs show the number of records. The newest is on top; long lists are collapsed to 10 records with "More" and "Show all", and filters split records by status: revealed secrets, fired guns, ongoing pregnancies and so on.
-- **Soundtrack** — music chapters by day (if scene music is on).
-- **Statistics** and **Dashboard** — how many messages and days, who talks more, the model's reply length, repetition, dull zones, scene rhythm, dialogue vs description, who mentions whom. Dashboard widgets are picked with checkboxes.
+- **Music** — soundtrack chapters by day (if scene music is on).
+- **Statistics** and **Chat** — how many messages and days, who talks more, the model's reply length, repetition, dull zones, scene rhythm, dialogue vs description, who mentions whom. Dashboard widgets are picked with checkboxes.
 
 The archive also works for chats the HUD has been cleaned out of: the HUD keeps a **chronicle** — short summaries of every turn in a separate file on your SillyTavern. You can attach another chat's chronicle of the same character (say, an old copy) to your own — its turns fill the gaps without duplicates. One chat can be attached: the next one replaces the previous one. A branch of the open chat is already part of its chronicle, and HUD says so. The chosen chat is remembered and stays chosen the next time the archive opens, and if it got new messages, the archive reads it again before the analysis. There's search within the report and JSON export.
 
@@ -410,14 +450,17 @@ This part of the instruction is the largest, so by default it goes to the model 
 | ➕ **Create HUD** | A button on replies without a block — add a HUD to an existing message. |
 | ↶ **HUD versions** | The previous HUD isn't lost on regeneration — restore it with one button. |
 | 🩺 **Completeness check** | After a reply, the HUD is checked for required fields. An incomplete one can be completed by regeneration, or you can just get a warning. There's also a check for contradictions with daily life. |
-| 🧩 **Fill in what was skipped** | If the previous HUD missed something required, a short request to include it now rides along with the regular request. It's not a separate generation. |
-| 🎯 **Boosts** | If the model in this chat regularly leaves thoughts, the diary or the horoscope empty, a short reminder is added to the instruction. Counted separately for each model. |
+| ✎ **Editing in place** | The pencil in the card header: tap what the model got wrong and fix it. Works for almost everything, including the phone, "Home", the "Nursery" and milestones. 📌 pins a field so the model doesn't rewrite it. |
+| 🧩 **Fill in what was missed** | If the previous HUD missed something required, a short request to include it now rides along with the regular request. It's not a separate generation. |
+| 🎯 **Field reminders** | If the model in this chat regularly leaves thoughts, the diary or the horoscope empty, a short reminder is added to the instruction. Counted separately for each model. The setting is "Remind about fields the model skips". |
+| ↺ **HUD from the stream** | Sometimes the model does write the HUD, but a proxy or SillyTavern cuts it off on the way. "↺ Recover the HUD from the stream" takes the block from what managed to arrive. |
 | ❓ **Assistant** | A window for questions to an assistant: why a character behaves like this, what they hide, where a HUD record came from. It suggests HUD fixes (before → after), and any of them can be undone. On request it fills in what the model missed. Asked why a reply turned out like this, it shows the real line of the request to the model. To look at older replies or the whole request it asks for permission. It answers from the HUD, recent messages, author's notes, the card, the persona and lorebooks — whatever you choose. It explains how the HUD works, using the guide and the list of all settings, finds the one you need and offers to change it. Every chat has its own sessions; any message can be copied, asked again, deleted or branched off, and your own can be edited. An answer has variants (‹ 1/2 ›), a broken-off one can be continued, and it can appear as it is typed. It writes to lorebooks: new entries, edits, whole lorebooks — with a card and an undo. It looks at pictures and files and remembers important things between chats. Nothing is written to the chat. |
-| 🎵 **Scene music** | A "now playing" strip above the tabs: a soundtrack for the moment and the music the characters hear. Picked by a separate small request from the HUD scene, again only when the scene changes or on a button; "Soundtrack" and "In the scene" can also be picked separately. Tracks are checked by search in turn — iTunes, NetEase, QQ Music, until the first hit; made-up ones are marked. The ▶ button plays a track right in the Tavern: a 30-second iTunes clip or, optionally, the full track — from YouTube via Invidious mirrors, via an unofficial NetEase service, or via MoodTube; the next one starts by itself. Volume, track count and a wish for the playlist ("music for running") are right in the open playlist. There are also links to Yandex Music, Spotify, YouTube and SoundCloud, and the MoodTube queue. A track's ♡ "like" and ⊘ "don't suggest" are your taste: the model leans toward what you liked and never suggests what you banned. Song language; a meme soundtrack (one-off button, in a funny scene, or always). Radio in the scene: the model names the station genre and a live broadcast plays — Radio Record (117 genre stations, for Russia and Russian genres) or world stations from the radio-browser catalog. A floating "now playing" icon while the music's card is out of view. Scene background in full: a queue of full free tracks matching the scene's mood with no model request — Fonau (a Russian library, search in Russian), Audius, Incompetech (catalog built in), in the Middle Ages Wikimedia Commons; it follows a song's clip right away. The playlist is stored in the turn and in the chronicle; the archive has a "Soundtrack" tab with chapters by day. The character's phone has a "Music" app: what they listen to now, named playlists (a separate request from the card, lorebooks and latest messages; "More" adds without repeats) and their own "Liked" — it goes only into their requests. Off by default. |
+| 🎵 **Scene music** | A "now playing" strip above the tabs: a soundtrack for the moment and the music the characters hear. Picked by a separate small request from the HUD scene, again only when the scene changes or on a button; "Soundtrack" and "In the scene" can also be picked separately. Tracks are checked by search in turn — iTunes, NetEase, QQ Music, until the first hit; made-up ones are marked. The ▶ button plays a track right in the Tavern: a 30-second iTunes clip or, optionally, the full track — from YouTube via Invidious mirrors, via an unofficial NetEase service, or via MoodTube; the next one starts by itself. Volume, track count and a wish for the playlist ("music for running") are right in the open playlist. There are also links to Yandex Music, Spotify, YouTube and SoundCloud, and the MoodTube queue. A track's ♡ "like" and ⊘ "don't suggest" are your taste: the model leans toward what you liked and never suggests what you banned. Song language; a meme soundtrack (one-off button, in a funny scene, or always). Radio in the scene: the model names the station genre and a live broadcast plays — Radio Record (117 genre stations, for Russia and Russian genres) or world stations from the radio-browser catalog. A floating "now playing" icon while the music's card is out of view. Scene background in full: a queue of full free tracks matching the scene's mood with no model request — Fonau (a Russian library, search in Russian), Audius, Incompetech (catalog built in), in the Middle Ages Wikimedia Commons; it follows a song's clip right away. The playlist is stored in the turn and in the chronicle; the archive has a "Music" tab with chapters by day. The character's phone has a "Music" app: what they listen to now, named playlists (a separate request from the card, lorebooks and latest messages; "More" adds without repeats) and their own "Liked" — it goes only into their requests. Off by default. |
 | 📚 **Save to Lorebook** | A secret or fact from the HUD becomes a lorebook entry with one button — you can let the model write it from the scene context. |
 | 🗄 **HUD archive** | A summary of the whole chat history: secrets, Chekhov's guns, relationships, timeline, past pregnancies, statistics and a dashboard — how everything changed and how many days passed. With JSON export. |
 | 🗑 **Question before deleting** | Before deleting a scar, a custom stat, a theme, a picture, a person from Daily life and other important things, HUD asks "Are you sure?" and says whether it can be undone. |
 | ≈ **Token budget** | A "≈4.1k" chip in the card: how much the HUD instruction costs and what weighs how much in it. |
+| 📘 **Guide and "What's new"** | A guide to every block and setting right in the extension, and after an update, a window with what changed. |
 
 ---
 
@@ -426,10 +469,12 @@ This part of the instruction is the largest, so by default it goes to the model 
 The **🎨 Customization** window with a live preview:
 
 - **27 ready-made themes in 7 sets** — Kawaii, Dark Academia, Vamp, Cyberpunk, Noir, Middle Ages, Fantasy, Crime, Web 1.0, Cottagecore, Ice, Deep sea, Steampunk, Dieselpunk, Solarpunk, Biopunk, Space opera, Feudal Japan, Ancient Egypt, Western, Pirates, Witchcraft, Voodoo, Space horror, Darkroom, Tea Party, Bullet Journal. Light and dark; many themes have spare palettes — the same drawings in other colors.
-- **Your own theme** — palette, glow, glass (frosted, tinted, clear, pearl, liquid), fonts, blur, separate colors for memory, the phone, alerts and intercepts. A theme can be saved to a file and shared — when loading someone else's file, only known fields are taken and their values are checked.
-- **43 blocks with alternative views** — for example, trust as bars, hearts, a shield, a traffic light or orbits; fears as a list, thermometers, skulls, clouds or a radar; secrets as safes, folders, a web or envelopes; the route as a diagram, a strip, a map or tickets.
+- **Your own theme** — palette, glow, glass (frosted, tinted, clear, pearl, liquid), fonts, blur, separate colors for memory, the phone, alerts and intercepts. The theme file takes the whole look: colors, fonts, block views, decorations. You can share it — when loading someone else's file, only known fields are taken and their values are checked.
+- **More than 80 blocks with alternative views** — for example, trust as bars, hearts, a shield, a traffic light or orbits; fears as a list, thermometers, skulls, clouds or a radar; secrets as safes, folders, a web or envelopes; the route as a diagram, a strip, a map or tickets.
 - **Tab order** — arrange the card's tabs (characters, phone, memory, daily life, diary…) in any order right in the chat: press and hold a tab for half a second and drag it along the strip — with a finger or the mouse, it works on phones too (a short tap still opens the tab, and a swipe scrolls the strip). The same in Customization → 🗂 Tabs: by the ⠿ handle or with ↑ ↓ buttons. Any tab can be pinned first or hidden — a hidden block is still written and accumulates, and you can see what it costs in tokens.
-- **Avatars** — one image for any number of name spellings; names listed together count as one person in the graph, chats and intercepts. Photos show wherever there used to be initials: in intercepts, the phone, pets and other avatar circles.
+- **Avatars** — one image for any number of name spellings; names listed together count as one person in the graph, chats and intercepts. Photos show wherever there used to be initials: in intercepts, the phone, pets and other avatar circles. The pencil on a portrait changes the picture right in the card: a file, the clipboard or a link, with cropping. Avatars live on your SillyTavern server, so the phone sees them too.
+- **Its own look for every chat** — the era, theme, fonts and block views are remembered for each story separately and come back when you open it. Prompts and turned-on blocks are shared.
+- **The Tavern theme stays out of the way** — "🛡️ The Tavern theme doesn't repaint the HUD" leaves its rules to the message text, and the card draws itself.
 - **Banners, portrait frames, decorative details** — plasters, bows on tabs, wax seals, aged paper, hanko, drop caps and more, each separately.
 
 <table><tr>
@@ -470,6 +515,9 @@ A few alternative block views (switched in "Customization" → "Block views"):
 4. **Saving context.** In later requests, old HUDs in the history are replaced with short `[HUD_SUMMARY]` summaries, and the latest HUD goes to the model as a snapshot at the end of the instruction — the model updates it for the new reply.
 5. **Continuity.** Chats, secrets, notes, the calendar and calls are gathered from past turns right before drawing. This works on screen only: message text and the request to the model don't change.
 6. **Group chats.** In "swap" mode SillyTavern sends only the card of the character who is speaking. The HUD describes everyone, so the instruction also carries the cards of the other group members — looks and personality stay true to their cards. A HUD regeneration carries the cards of all members. With "Join character cards" SillyTavern sends them itself, and the HUD adds nothing.
+7. **Characters don't know too much.** The HUD sees everything, the characters don't: the model is reminded that other people's thoughts, secrets and intercepts are known only to the author. The rule is turned on in **💬 How the character writes**.
+
+**What it costs and how to make it cheaper.** Detailed rules for pregnancy, pets, arguments or the cycle go to the model only when they are needed ("🎛 Sections when needed"). The HUD can be written not in every reply but once every few ("🔁 How often"): the replies in between keep a "➕ Create HUD" button. Which HUD details reach the story model at all is set with checkboxes.
 
 ### Which requests get the HUD
 
@@ -490,18 +538,26 @@ What's more, in those other requests the `[HUD]` blocks are cut out of the histo
 
 ## Works great with
 
-- **[MoodTube](https://github.com/moonnsy/MoodTube)** — scene music plays full tracks right in the Tavern through MoodTube: the ▶ button with the "MoodTube" source, queue buttons in the playlist and in the archive soundtrack ("all to the MoodTube queue"). If MoodTube already tells the model its track, the HUD doesn't duplicate its own music line.
-- **[SillyTavern-MemoryBooks](https://github.com/aikohanasaki/SillyTavern-MemoryBooks)** — with **"📚 MemoryBooks: count the scene without the full HUD"** (the "Lorebooks" group), MemoryBooks doesn't get full HUD blocks: the HUD sets up a rule for it and puts a short summary in place of each block. The scene for a memory gets several times shorter, MemoryBooks doesn't reject it for size, and the memory still knows the date, the place and who was wearing what.
-- **SillyTavern chat translation** (the built-in Chat Translation extension) — with **"🛡 Protect HUD during chat translation"** (main settings, on by default) the HUD block is not sent for translation and does not get mangled, and the card of a translated reply is shown in the translation language by the same service. The model still gets the original. If **ExtBlocks** is installed, its blocks are added after the translation instead of wiping it.
+- **[MoodTube](https://github.com/moonnsy/MoodTube)** — scene music plays full tracks right in the Tavern through MoodTube: the ▶ button with the "MoodTube" source, queue buttons in the playlist and in the archive's "Music" tab ("all to the MoodTube queue"). If MoodTube already tells the model its track, the HUD doesn't duplicate its own music line.
+- **[SillyTavern-MemoryBooks](https://github.com/aikohanasaki/SillyTavern-MemoryBooks)** — with **"📚 MemoryBooks: count the scene without the full HUD"** (**🧳 Save and move**), MemoryBooks doesn't get full HUD blocks: the HUD sets up a rule for it and puts a short summary in place of each block. The scene for a memory gets several times shorter, MemoryBooks doesn't reject it for size, and the memory still knows the date, the place and who was wearing what.
+- **SillyTavern chat translation** (the built-in Chat Translation extension) — with **"🛡 Protect HUD during chat translation"** (**🎨 Look and language → 🛡️ Look and translation guard**, on by default) the HUD block is not sent for translation and does not get mangled, and the card of a translated reply is shown in the translation language by the same service. The model still gets the original. If **ExtBlocks** is installed, its blocks are added after the translation instead of wiping it.
+- **Phone-ST (Ness Fork)** — if this fork is installed, its chats, notifications and bank show up in the HUD phone, and its apps sit in a "Phone-ST" folder on the home screen. Without the fork the HUD phone works on its own.
+- **Image extensions** — photos in the phone are drawn by what you already have set up: a separate image generation extension or SillyTavern's built-in Image Generation.
 
 ---
 
 ## Security and privacy
 
-- **The HUD has no servers.** No accounts, analytics, telemetry or "cloud" — the extension sends nothing to anyone.
-- **Everything is stored only in your SillyTavern.** HUD blocks live inside your chat messages; the archive chronicle is a file on your own SillyTavern server (`user/files`); settings are in the browser (`localStorage`) with a copy in your SillyTavern extension settings (`settings.json`), the parse cache in the browser's IndexedDB.
+- **The HUD has no servers.** No accounts, analytics, telemetry or "cloud" — nothing comes to us.
+- **Everything is stored only in your SillyTavern.** HUD blocks live inside your chat messages; the archive chronicle, avatars and phone photos are files on your own SillyTavern server; settings are in the browser (`localStorage`) with a copy in your SillyTavern extension settings (`settings.json`), the parse cache in the browser's IndexedDB.
 - **The model sees only what goes through your API** in SillyTavern — the same channel as normal replies.
-- **The only exception is scene music, and only if you turn it on.** To find a track, the HUD sends the catalog (iTunes, optionally NetEase and QQ Music) **only the artist and track title** — no chat text, no character names. Full tracks, if you pick such a source, play from YouTube mirrors (Invidious) or through MoodTube. Radio in the scene asks the radio-browser.info catalog **only for the station genre and a country code**; the scene background asks Fonau, Audius and Wikimedia Commons **only for mood words** ("тревожная", "dark ambient"); streams play straight from the stations (Radio Record from its own server). With music off, not a single external request is made.
+- **What else goes online, and only if you turned it on or pressed it yourself:**
+  - *photo generation* — the photo's prompt (and with some extensions, faces from avatars) goes to the image service you chose;
+  - *describing an avatar for photos* — the picture is seen by the HUD model, if it can see pictures;
+  - *chat translation* — the card's text is translated by the same service as your messages;
+  - *a picture or avatar by link* — loaded from the site where it lives;
+  - *scene music* — see below.
+- **Scene music.** To find a track, the HUD sends the catalog (iTunes, optionally NetEase and QQ Music) **only the artist and track title** — no chat text, no character names. Full tracks, if you pick such a source, play from YouTube mirrors (Invidious) or through MoodTube. Radio in the scene asks the radio-browser.info catalog **only for the station genre and a country code**; the scene background asks Fonau, Audius and Wikimedia Commons **only for mood words** ("тревожная", "dark ambient"); streams play straight from the stations (Radio Record from its own server). With music off, not a single external request is made.
 - A theme can be loaded from someone else's file — only known fields are taken and their values are checked, so a file can't inject its own markup.
 
 ---
@@ -515,10 +571,11 @@ The extension is built for chats with hundreds of messages and for phones:
 - **Lighter old cards** — a collapsed card keeps only its title on the page; when a chat opens, only the last few are built in full.
 - **Virtualization** — in chats over 200 messages, cards far from the screen turn back into text and are rebuilt on scrolling.
 - **Card limit** — you can keep only the last N in memory.
+- **Lite look** — on phones the card draws itself without frosted glass and blur, so scrolling doesn't stutter. "🧊 No-effects mode" removes the rest on weak computers.
 - **Only on the side** — a single full card is built, in the side panel; messages get a small button instead of the card.
 - **Parse cache** in IndexedDB and a background worker for heavy history parsing.
 - **KoboldCpp context cache** — in Text Completion the HUD instruction is a regular SillyTavern extension prompt placed before the reply prefix: it counts toward the context budget and stays the same between turns, so KoboldCpp doesn't reprocess the whole chat on every reply. Requests with a negative prompt also get the instruction and no longer need a second repair request.
-- **🗜 Unload the chat** (🐢 If the Tavern lags) — full HUDs of old turns, inactive swipes and message copies move into SillyTavern files, and a turn summary stays in their place. SillyTavern rewrites the whole chat on every save, so a lighter file saves noticeably faster: a 111-reply chat went from 67 to 29 MB. The model sees the same summaries as before; daily life, the archive and lists from past turns read the full blocks from the file; «Restore all» brings the chat back byte for byte, and every summary has a «bring back the full HUD» button.
+- **🗜 Unload the chat** (🐢 If the Tavern lags) — full HUDs of old turns, inactive swipes and message copies move into SillyTavern files, and a turn summary stays in their place. Earlier HUD versions left by regenerations go there too. SillyTavern rewrites the whole chat on every save, so a lighter file saves noticeably faster: a 111-reply chat went from 67 to 29 MB. The model sees the same summaries as before; daily life, the archive and lists from past turns read the full blocks from the file; «Restore all» brings the chat back byte for byte, and every summary has a «bring back the full HUD» button.
 
 ---
 
@@ -528,7 +585,10 @@ The extension is built for chats with hundreds of messages and for phones:
    *Or manually:* put the extension folder into `data/<your-user>/extensions/HUD` (or `public/scripts/extensions/third-party/`) and reload the page.
 2. A **📊 TavernOS** block appears in **Extensions**.
 3. For the English interface, set **🌐 Язык / Language → ENG** at the very top of the block; the page reloads.
-4. Turn on **🔌 HUD in every reply** — then the main model writes the HUD along with each reply. If you don't want to spend every reply on it, leave it off: replies get a **➕ Create HUD** button, and the HUD is written by a separate request only when you press it — optionally with another, cheaper profile. With **➕ HUD as a separate request after the reply** (Generation → HUD regeneration) it is written that way by itself after every reply: one model, a local one for example, writes the story, another the HUD.
+4. Open **🚀 Quick start**: it has the world of the story, the HUD size (light, normal, full) and **🔌 How the HUD appears**:
+   - **With the reply** — the main model adds the HUD to every reply, with no extra requests;
+   - **Separately after the reply** — one model, a local one for example, runs the story, and another, cheaper one writes the HUD in a second request. Choose it in **✒️ Who writes the HUD → 🤖 Which model writes the HUD**;
+   - **Only by the button** — replies get a **➕ Create HUD** button, and the HUD appears when you press it.
 5. Send a message — a card appears under the reply.
 
 ### Test branch: species biology
@@ -541,14 +601,14 @@ The extension is built for chats with hundreds of messages and for phones:
 - **Going back** — the same button, choose `main`. Your settings and chats stay; messages written with species show species biology as a plain line with the `Sp` code.
 - Omegaverse is not in this branch: it lives in the `omegaverse` branch.
 
-Requires SillyTavern **1.12** or newer (tested on 1.18). The extension works with any API that supports Chat Completion or Text Completion. The HUD is generated by the same model that runs the story; regeneration and the assistant can go through a separate connection profile.
+Requires SillyTavern **1.12** or newer (tested on 1.18 and 1.19). The extension works with any API that supports Chat Completion or Text Completion. Regeneration, the assistant and music can go through a separate connection profile too.
 
 ### Tips to start
 
-- Start with a moderate set of modules and turn on the rest as needed: each module adds fields to the schema. How much each section weighs is shown in the token budget chip.
+- Start with the "Light" or "Normal" HUD and turn on the rest as needed: each block adds fields to the schema. How much each section weighs is shown in the token budget chip.
 - The whole phone is about 800 tokens per turn; turn off the apps you don't use.
-- **"HUD summary — how many HUDs the model sees in full" = 1** — the model sees only the snapshot of the latest HUD, the rest are compressed into summaries. This is the sweet spot of cost and quality.
-- Models with a large context and careful format following do well. If the model drops fields, turn on "Fill in what was skipped" and "Boosts".
+- **"💾 How many past HUDs the AI sees in full" = 1** (💰 Cheaper and faster → 📸 Past HUDs in the request) — the model sees only the snapshot of the latest HUD, the rest are compressed into summaries. This is the sweet spot of cost and quality.
+- Models with a large context and careful format following do well. If the model drops fields, turn on "Fill in what was missed" and "Remind about fields the model skips".
 
 ---
 
@@ -556,19 +616,21 @@ Requires SillyTavern **1.12** or newer (tested on 1.18). The extension works wit
 
 All settings are in the **📊 TavernOS** block in "Extensions" and in the "Customization" window.
 
-**🌐 Язык / Language** — the very first item, outside any group: RU or ENG. It changes the interface language (cards, windows, settings, notifications) and the language in which the model writes HUD values. The page reloads after you choose. Translation is a layer over the markup driven by a dictionary (`i18n.js`, `i18n-en.js`); character names and chat message text aren't translated.
+**How not to get lost in them.** Groups are collapsed, and so are the sections inside each: the right side says what is set now. Search understands both names and plain complaints ("slow", "expensive", "forgets"). The "Essentials / All" switch hides the fine settings, the ●●○ dots show what a block costs in the request, the "Glossary" explains the words, and "Easy reading" makes the text larger and airier.
+
+**🌐 Язык / Language** — the very first item, outside any group: RU or ENG. It changes the interface language (cards, windows, settings, notifications) and the language in which the model writes HUD values. The page reloads after you choose. Translation is a layer over the markup driven by a dictionary (`i18n.js`, `i18n-en.js`); character names and chat message text aren't translated. Need a third language? Export the table, translate it and press "📄 Load a translation (.csv)".
 
 **The same settings on every device.** HUD settings are kept both in the browser and in SillyTavern's extension settings, so a PC and a phone opening the same SillyTavern see the same thing: on load, the copy saved later wins. Backgrounds and banners uploaded as files stay on their own device — heavy images aren't sent to the server.
 
 | Section | What you configure |
 |---|---|
 | 🚀 Quick start | World, how much HUD (light, normal, full), 18+, what AI you use, how the HUD appears. Below them, "Something wrong?": tap what bothers you (too expensive, slow, forgets, misses the point, lags, HUD too big) and the HUD shows and turns on the right settings, with an "Undo" button. |
-| 💬 How the character writes | "Characters don’t know too much" and the other rules for the character's reply that the HUD adds to the instruction. |
-| 🧩 What the HUD will show | Switch tiles for the main blocks, and below them every block by topic: magic, phone or casket, memory and plot, characters, body and health, daily life, intimacy, combat, diary, dreams and world. Each block shows dots ●●○ for what it costs in the request. "🔬 Fine tuning" turns off single fields. |
+| 💬 How the character writes | "Characters don’t know too much", which HUD details reach the story model and the other rules for the character's reply. |
+| 🧩 What the HUD will show | Switch tiles for the main blocks, and below them every block by topic: closed scene, magic, phone or casket, memory and plot, characters, body and health, daily life, intimacy, combat, diary, dreams and world. Each block shows dots ●●○ for what it costs in the request. "🔬 Fine tuning" turns off single fields. |
 | 📊 Your own stats | Master switch; the list of stats: name, meaning, view, icon, colour, whose, tab and place; the shared prompt with a "Restore the default text" button. |
-| 🎨 Look and language | Language; where the HUD is (in messages, on the side and in messages, only on the side); icon set; question-mark hints; HUD summaries as a card; 🖌 look per chat; lists from past turns; 🖼️ character avatars. |
+| 🎨 Look and language | Language; where the HUD is (in messages, on the side and in messages, only on the side); date, time and degrees; protection from the Tavern theme; the height of tabs and the phone; icon set; question-mark hints; HUD summaries as a card; 🖌 look per chat; lists from past turns; 🖼️ character avatars. |
 | 💰 Cheaper and faster | Short instruction, sections when needed, HUD on one line, "don't rewrite what hasn't changed", world once per story day, memory: only new, remind the model of the last HUD, how many past HUDs the AI sees in full, who's off-scene — briefly. |
-| 🔧 If the HUD doesn’t appear | How the HUD appears (with the reply or as a separate request); 🩺 reply check: incomplete HUD, "Recover the HUD from the stream", contradictions with daily life, "Fill in what was skipped"; 🔄 re-creating the HUD: connection, how many messages to send, HUD and phone reply length, how long to wait. |
+| 🔧 If the HUD doesn’t appear | How the HUD appears (with the reply or as a separate request); 🩺 reply check: incomplete HUD, "Recover the HUD from the stream", contradictions with daily life, "Fill in what was missed"; 🔄 re-creating the HUD: connection, how many messages to send, HUD and phone reply length, how long to wait. |
 | 🤝 Helpers | ❓ the assistant and 🎵 scene music: connection, reply length, what they see, your own prompt; music also has the player, sources and scene background. |
 | 🐢 If the Tavern lags | Lighter old cards, lazy tabs, faster SillyTavern styles; for long chats — long-chat mode and virtualization; 🗜 unload the chat and bring it all back; card limit. |
 | 🧳 Save and move | MemoryBooks link, archive cache, 💾 settings file, 🚚 before removing the extension, and at the very end 🗑️ "Remove the HUD from this chat" — with a "💾 Save a copy of the chat" button next to it. |
@@ -581,9 +643,10 @@ Settings are grouped — expand the one you need. Below is the essential part of
 **🌐 Язык / Language** — the language of the interface and of the HUD values. The very first item.
 
 **🧩 What the HUD will show** — what goes into the card at all. Every block you turn off disappears both from the screen and from the model's instruction, so it saves tokens.
-- *Era, technology and magic* — the era "modern" (phone and intercepts) or "medieval" (casket and overheard talk); the level of technology; magic — none, hidden or open (fantasy), spells or innate powers; mana, abilities, backlash, spells, body and power. Phone apps and casket sections are turned on one by one.
-- *Memory and plot* — timeline, secrets, routes; Chekhov's guns; plot twist cards; the family tree and how many HUD messages to scan for it.
-- *Characters* — the player block, "What they think of you", companions, trust stages (with your permission or by themselves, own stages), the "Did anyone notice" dice.
+- *World and magic* — the era "modern" (phone and intercepts) or "medieval" (casket and overheard talk) is chosen in "Quick start"; here are the level of technology and magic — none, hidden or open (fantasy), spells or innate powers; mana, abilities, backlash, spells, body and power. Phone apps and casket sections are turned on one by one.
+- *Phone* — whose it is, which apps it has, writing as the player, someone else's hand, photo generation, home debts, the floating button.
+- *Memory and plot* — timeline, secrets, routes; Chekhov's guns; misunderstandings, promises; plot twist cards; the family tree and how many HUD messages to scan for it.
+- *Characters* — the player block, "What they think of you", companions, trust stages (with your permission or by themselves, own stages) and their pace, the "Did anyone notice" dice.
 - *Body and health* — illnesses and injuries, body state (energy, sleep, stress), the cycle, pregnancy, birth and the "Nursery". The number and sex of babies can go to the model as a hidden fact or not at all.
   Each new feature has its own checkbox here:
   - for the screen: question badges, one-time nudges, intimacy reminders;
@@ -598,14 +661,14 @@ Settings are grouped — expand the one you need. Below is the essential part of
 - *Diary, dreams and world* — diary, dreams, world, economy, events, city services, horoscope.
 
 **🔧 If the HUD doesn’t appear, 💰 Cheaper and faster, 🛠 For advanced users** — how the HUD goes to the model and how it's checked.
-- *HUD in every reply* — the main switch: on — the model writes the HUD in every reply; off — the HUD only via the “➕ Create HUD” button, as a separate request.
-- *Instruction as a separate message* — the schema goes as the last message after the preset and history. Turn it off if your backend doesn't accept a system message at the end.
-- *Snapshot of the latest HUD* — the model updates the previous HUD instead of rebuilding the world. Helps continuity a lot.
-- *HUD summary — how many HUDs the model sees in full* — for the rest, the history sent to the model has a short [HUD_SUMMARY] recap instead of the full HUD; the chat itself doesn't change. 1 is the sweet spot. *What goes into the summary* — date, time, weather, who is where, the event and what is new, plus any HUD data you choose.
-- *Reply check* — what to do with an incomplete HUD (warn or complete it), contradictions with daily life, "Fill in what was skipped", "Boosts".
-- *HUD regeneration* — connection profile (can be cheaper than the main one), how many messages to send, token limit.
+- *How the HUD appears* (🔧) — with the character's reply, in a separate request after it, or only via the “➕ Create HUD” button. Next to it, how often: in every reply or once every few.
+- *HUD instruction as a separate message* (🛠) — the schema goes as the last message after the preset and history. Turn it off if your backend doesn't accept a system message at the end.
+- *Remind the model of the last HUD* (💰) — the model updates the previous HUD instead of rebuilding the world. Helps continuity a lot.
+- *How many past HUDs the AI sees in full* (💰) — for the rest, the history sent to the model has a short [HUD_SUMMARY] recap instead of the full HUD; the chat itself doesn't change. 1 is the sweet spot. *What goes into the summary* — date, time, weather, who is where, the event and what is new, plus any HUD data you choose.
+- *Reply check* — what to do with an incomplete HUD (warn or complete it), contradictions with daily life, "Fill in what was missed", "Recover the HUD from the stream", reminders about skipped fields.
+- *🔄 Re-creating the HUD* (🔧) — connection (can be cheaper than the main one), how many messages to send, reply length, a retry with a doubled limit if the HUD was cut off.
 
-**📚 Lorebooks** (🛠 For advanced users) — which lorebooks to add to HUD regeneration; how many messages to send when saving to a lorebook; the MemoryBooks link.
+**📚 Lorebooks** (🛠 For advanced users) — which lorebooks to add to HUD regeneration; how many messages to send when saving to a lorebook. The MemoryBooks link is in "🧳 Save and move".
 
 **🎨 Look and language** — where the HUD is (in messages or in the side panel, see “🗂 HUD on the side”), question-mark hints, the icon set, `[HUD_SUMMARY]` lines shown as a card. *Lists from past turns* — how many turns to look back and how many items to keep on screen (on screen only, nothing goes to the request).
 
@@ -637,7 +700,7 @@ Settings are grouped — expand the one you need. Below is the essential part of
 
 **🎵 Scene music** (🤝 Helpers) — on/off and auto-refresh when the scene changes, profile, strip style, medieval music, the built-in player and sound source, checking tracks by search, how long to wait for a playlist, reply limit, your own prompt and context for picking.
 
-**🐢 If the Tavern lags** — 🧊 no-effects mode for weak computers, lighter old cards, lazy tabs, speeding up two SillyTavern rules; for chats over 200 messages — Performance Mode and virtualization; a card limit. *🗜 Unload the chat* — full HUDs of old turns into separate SillyTavern files with turn summaries in their place; «↩ Restore all» puts them back.
+**🐢 If the Tavern lags** — 🧊 no-effects mode for weak computers, lighter old cards, lazy tabs, speeding up two SillyTavern rules; for chats over 200 messages — "Long chat mode" and virtualization; a card limit. *🗜 Unload the chat* — full HUDs of old turns into separate SillyTavern files with turn summaries in their place; «↩ Restore all» puts them back.
 
 **🗄 Archive cache** (🧳 Save and move) — "Clear cache": removes saved archive reports and reaction marks; settings, themes and avatars stay.
 
@@ -645,7 +708,7 @@ Settings are grouped — expand the one you need. Below is the essential part of
 
 **🧳 Before removing the extension** — a button next to the section below. Puts offloaded HUDs back into the open chat and removes service files from disk: offload files and this chat's chronicle. The chat and its HUD stay intact. If other chats of the character are offloaded, HUD names them and keeps the offload files.
 
-**🗑️ Remove the HUD from this chat** — at the very end of the settings, in a red frame. Permanently removes the HUD from the open chat: `[HUD]` blocks in every message and swipe, saved HUD versions, music picks. Reply text, `[HUD_SUMMARY]` summaries and HUD mentions inside `<plan>` stay. Everything HUD remembered from those cards goes with them: the phone, the diary, relationships. A window with the number of messages and blocks comes first; it can't be undone, so save a copy of the chat first (chat menu → "Manage chat files" → export).
+**🗑️ Remove the HUD from this chat** — at the very end of the "🧳 Save and move" group, in a red frame. Permanently removes the HUD from the open chat: `[HUD]` blocks in every message and swipe, saved HUD versions, music picks. Reply text, `[HUD_SUMMARY]` summaries and HUD mentions inside `<plan>` stay. Everything HUD remembered from those cards goes with them: the phone, the diary, relationships. A window with the number of messages and blocks comes first; it can't be undone, so save a copy of the chat first with the **💾 Save a copy of the chat** button next to it.
 
 The look (themes, colors, fonts, the view of each block) is in the **🎨 Customization** window, the button at the top of the settings.
 
@@ -661,29 +724,29 @@ The look (themes, colors, fonts, the view of each block) is in the **🎨 Custom
 ## FAQ
 
 **Does the extension change my messages?**
-No. The `[HUD]` block stays in the reply text as is — the card is drawn over it. Carrying lists over from past turns works on screen only. Messages change only when you press HUD regeneration, "Create HUD" or restore a previous version yourself.
+No. The `[HUD]` block stays in the reply text as is — the card is drawn over it. Carrying lists over from past turns works on screen only. The HUD never rewrites the text of your story. Only the `[HUD]` block itself changes, and usually because you pressed something: regeneration, "Create HUD", editing with the pencil, writing in the phone, deleting a pill, unloading the chat. By itself the HUD adds a block only if you chose "Separately after the reply", or brings one back if it got lost on the way ("Recover the HUD from the stream").
 
 **How much does it cost in tokens?**
 It depends on the modules you turn on: the instruction is built for them, and the budget chip shows its weight by section. Old HUDs in the history shrink into short summaries, so the history doesn't bloat with every turn.
 
 **Where does the data go?**
-Nowhere but your API in SillyTavern. The HUD has no servers of its own; see "Security and privacy" for details.
+To your API in SillyTavern. The HUD has no servers of its own. Music, photo generation and translation use their own services only if you turned them on; see "Security and privacy" for details.
 
 **The model writes the HUD with errors.**
-The parser fixes typical breakage: a truncated reply, missing commas, quotes inside strings, YAML instead of JSON. If a block is incomplete, turn on the completeness check — the HUD will be completed by regeneration.
+The parser fixes typical breakage: a truncated reply, missing commas, quotes inside strings, YAML instead of JSON. If a block is incomplete, turn on the completeness check — the HUD will be completed by regeneration. If the whole block disappears, turn on "↺ Recover the HUD from the stream" (🔧 If the HUD doesn’t appear → 🩺 Reply check). And a small mistake is quicker to fix with the ✎ pencil.
 
 **Can I use it without adult content?**
 Yes. All such blocks can be turned off separately, and the corresponding part of the instruction can be turned off entirely — the model won't know about it.
 
 **How do I remove the HUD from a chat or uninstall the extension?**
-To remove only the extension, first press **🧳 Remove service files** at the end of the settings with the chat open: HUD returns to the messages, offload files and the chronicle leave the disk, and the chat stays whole. SillyTavern itself deletes only the extension folder. To remove HUD from a chat entirely:
-Open the chat, press **💾 Save a copy of the chat**, then **🗑️ Remove the HUD from this chat** at the end of the settings: blocks are cut out of every message and swipe, reply text stays. Do this in every chat where you no longer want the HUD, then remove the extension. To only hide the blocks without touching files, add a Regex extension rule with "Alter Chat Display" and "Alter Outgoing Prompt": `/\[HUD\](?:(?!\[HUD\])[\s\S])*?\[\/HUD\]/gi` with an empty replacement.
+To remove only the extension, first press **🧳 Remove service files** at the end of the "🧳 Save and move" group with the chat open: HUD returns to the messages, offload files and the chronicle leave the disk, and the chat stays whole. SillyTavern itself deletes only the extension folder. To remove HUD from a chat entirely:
+Open the chat, press **💾 Save a copy of the chat**, then **🗑️ Remove the HUD from this chat** there too: blocks are cut out of every message and swipe, reply text stays. Do this in every chat where you no longer want the HUD, then remove the extension. To only hide the blocks without touching files, add a Regex extension rule with "Alter Chat Display" and "Alter Outgoing Prompt": `/\[HUD\](?:(?!\[HUD\])[\s\S])*?\[\/HUD\]/gi` with an empty replacement.
 
 **The chat is open on two devices.**
 SillyTavern silently accepts a save of an old copy: the last save wins. So after a deletion or restore on another device, HUD offers to update the chat, and asks again before saving over it. HUD doesn't track text edits and new messages: for those it's still best to reload the page when switching devices.
 
 **What carries over to another device?**
-Everything lives on the SillyTavern server, so every device sees the same thing: chats, HUD, the deletion journal, settings, the chronicle. Only reactions and the parse cache stay in the browser. Moving to another server, a plain chat export doesn't take HUD files: first put offloaded HUDs back into the chat with **↩ Restore all** or **🧳 Remove service files**.
+Everything lives on the SillyTavern server, so every device sees the same thing: chats, HUD, the deletion journal, settings, the chronicle. Only reactions, the parse cache and a loaded translation file stay in the browser. Moving to another server, a plain chat export doesn't take HUD files: first put offloaded HUDs back into the chat with **↩ Restore all** or **🧳 Remove service files**.
 
 **Settings differ between my PC and phone.**
 Since version 23.88.7 HUD settings are stored in SillyTavern too, and the fresher copy wins on load. Change any setting on the device whose look you like — the other one picks it up after a page reload. Backgrounds and banners uploaded as files move only by hand.
@@ -692,7 +755,7 @@ Since version 23.88.7 HUD settings are stored in SillyTavern too, and the freshe
 Press the trash button next to their name in weight, sleep or wardrobe. The model stops counting their weight and sleep. Bring the person back at the bottom of Daily life, under Not counted.
 
 **It's slow in a long chat.**
-Turn on lazy tabs, lighter old cards and Performance Mode; lower "Build the last N cards at once" and set a card limit. If the chat itself is slow to save and open, press **🗜 Unload** (🐢 If the Tavern lags → 🗜 Unload the chat): the chat file gets several times lighter, and everything comes back with one button.
+Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern lags → 📜 Long chats); lower "Build the last N cards at once" and set a card limit. If the chat itself is slow to save and open, press **🗜 Unload** (🐢 If the Tavern lags → 🗜 Unload the chat): the chat file gets several times lighter, and everything comes back with one button.
 
 ---
 
