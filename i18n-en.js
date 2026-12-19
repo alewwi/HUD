@@ -6230,6 +6230,8 @@ export const СЛОВАРЬ_EN = {
   "Ответа нет: страницу закрыли или обновили раньше, чем он пришёл": "No answer: the page was closed or reloaded before it arrived",
   "Ассистент ответил": "The assistant has answered",
   "Ответ ждёт в том чате": "The answer is waiting in that chat",
+  "Разговоры с ассистентом вернулись": "Assistant conversations are back",
+  "В файле чата их не хватало — HUD взял их из своей запасной копии.": "They were missing from the chat file, so the HUD took them from its own backup copy.",
   "Ждать ответа, минут": "Wait for a reply, minutes",
   "0 — как у HUD · максимум 30": "0 — same as the HUD · 30 at most",
   "Сколько минут ждать ответа ассистента. Медленной или думающей модели нужно больше. Со стримингом отсчёт идёт, только пока модель молчит; без него — весь ответ. 0 — как у HUD: «Ждать ответа» в «Пересоздании HUD».": "How many minutes to wait for the assistant’s reply. A slow or thinking model needs more. With streaming only the model’s silence counts; without it, the whole reply. 0 — same as the HUD: “Wait for a reply” in “Re-creating the HUD”.",

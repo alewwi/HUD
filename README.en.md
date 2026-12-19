@@ -761,7 +761,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.1-species.1**
+Test branch `species` — **23.91.2-species.1**
+
+- Conversations with the assistant are also kept in a backup copy: if they disappear from the chat file, HUD brings them back by itself.
 
 - Lost secrets, important facts and promises can be brought back from past turns with the “🧵 Bring back memory” button, without a model request. If all past turns are hidden, the model still remembers the latest HUD.
 
