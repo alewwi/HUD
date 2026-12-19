@@ -8253,6 +8253,64 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
 .hud-sum-event-body p { margin: 0; font-size: 1.03em; font-style: italic; line-height: 1.45; }
 
 /* =========================================================================
+   ВЕРНУТЬ ПАМЯТЬ (memory-restore-ui.js): кнопка во вкладке и окно с нитью —
+   отмеченная запись сидит на узле, неотмеченная отошла от нити листком.
+   ========================================================================= */
+.hud-os-card .hud-memback { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 4px; min-width: 0; }
+.hud-os-card .hud-memback p { margin: 0; font-size: .95em; line-height: 1.45; }
+.hud-os-card .hud-memback-btn {
+  max-width: 100%; min-height: 36px; box-sizing: border-box; margin: 0; padding: 7px 12px; border-radius: 10px; font: inherit; font-size: .88em; line-height: 1.3; text-align: start; cursor: pointer;
+  color: inherit; background: color-mix(in srgb, currentColor 5%, transparent); border: 1px dashed color-mix(in srgb, currentColor 30%, transparent);
+  font-variant-numeric: tabular-nums; transition: border-color .15s ease, background-color .15s ease, scale .15s ease;
+}
+.hud-os-card .hud-memback.is-lost .hud-memback-btn { border: 1px solid var(--hud-accent, #d96a8a); font-weight: 700; }
+.hud-os-card .hud-memback-btn:active { scale: .96; }
+.hud-os-card .hud-memback-btn:disabled { opacity: .7; cursor: progress; }
+.hud-os-card .hud-memback-btn:focus-visible { outline: 2px solid var(--hud-accent-text, var(--hud-accent, #d96a8a)); outline-offset: 2px; }
+.hud-mr { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.hud-mr-kind { --mr-tone: var(--SmartThemeQuoteColor, #e0a050); min-width: 0; }
+.hud-mr-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 4px; }
+.hud-mr-title { margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+.hud-mr-count { font-size: 12px; opacity: .75; font-variant-numeric: tabular-nums; }
+.hud-mr-kind.is-over .hud-mr-count { opacity: 1; font-weight: 700; color: #ff9a9a; }
+:root.hud-scheme-light .hud-mr-kind.is-over .hud-mr-count { color: #a3222e; }
+.hud-mr-all { all: unset; cursor: pointer; margin-inline-start: auto; padding: 6px 2px; font-size: 12px; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
+.hud-mr-thread { position: relative; display: flex; flex-direction: column; gap: 8px; }
+.hud-mr-thread::before { content: ''; position: absolute; inset-inline-start: 9px; top: 12px; bottom: 12px; border-inline-start: 2px dashed color-mix(in srgb, var(--mr-tone) 55%, transparent); pointer-events: none; }
+.hud-mr-row { min-width: 0; }
+.hud-mr-pick { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: start; margin: 0; cursor: pointer; }
+.hud-mr .hud-mr-box {
+  appearance: none; -webkit-appearance: none; position: relative; z-index: 1; display: grid; place-items: center; width: 20px; height: 20px; margin: 8px 0 0; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 2px solid var(--mr-tone); background: #15131a; box-shadow: none; filter: none; transition: background-color .15s ease;
+}
+:root.hud-scheme-light .hud-mr .hud-mr-box { background: #f4f1ee; }
+.hud-mr .hud-mr-box::before { content: ''; position: static; width: 9px; height: 5px; margin: -2px 0 0; border: solid #1b1410; border-width: 0 0 2px 2px; border-radius: 0; background: none; box-shadow: none; clip-path: none; transform: rotate(-45deg); transform-origin: center; opacity: 0; transition: opacity .15s ease; }
+.hud-mr .hud-mr-box:checked { background: var(--mr-tone); }
+.hud-mr .hud-mr-box:checked::before { opacity: 1; transform: rotate(-45deg); }
+.hud-mr .hud-mr-box:focus-visible { outline: 2px solid var(--mr-tone); outline-offset: 2px; }
+.hud-mr-text {
+  display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 7px 11px 8px; border-radius: 10px;
+  background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 5%, transparent); opacity: .86; translate: 8px 0; margin-inline-end: 8px;
+  transition: translate .2s cubic-bezier(.2, 0, 0, 1), opacity .15s ease, background-color .15s ease;
+}
+.hud-mr-box:checked + .hud-mr-text { opacity: 1; translate: 0 0; background: color-mix(in srgb, var(--mr-tone) 13%, transparent); }
+.hud-mr-main { font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.hud-mr-main.is-veiled { filter: blur(6px); opacity: .8; user-select: none; -webkit-user-select: none; }
+.hud-mr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hud-mr-who { font-size: 12.5px; line-height: 1.35; overflow-wrap: anywhere; }
+.hud-mr-meta { font-size: 11.5px; line-height: 1.35; opacity: .85; font-variant-numeric: tabular-nums; }
+.hud-mr-more { margin: 2px 0 0 30px; padding-inline-start: 11px; font-size: 12.5px; }
+.hud-mr-more > summary { width: fit-content; padding: 5px 0; cursor: pointer; opacity: .8; }
+.hud-mr-more > summary:focus-visible, .hud-mr-all:focus-visible { outline: 2px solid var(--mr-tone); outline-offset: 2px; border-radius: 4px; }
+.hud-mr-know { margin: 0 0 4px; line-height: 1.4; overflow-wrap: anywhere; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-os-card .hud-memback-btn:not(:disabled):hover { border-color: var(--hud-accent, #d96a8a); background: color-mix(in srgb, currentColor 9%, transparent); }
+  .hud-mr-pick:hover .hud-mr-text { opacity: 1; }
+}
+@media (pointer: coarse) { .hud-mr-all, .hud-mr-more > summary { padding-block: 11px; } }
+@media (prefers-reduced-motion: reduce) { .hud-mr-text, .hud-os-card .hud-memback-btn { transition: none; } }
+
+/* =========================================================================
    УДАЛЕНИЕ ИЗ HUD (hud-erase.js): корзина в заголовке блока и окно выбора
    ========================================================================= */
 .hud-os-card .hud-erase-open {

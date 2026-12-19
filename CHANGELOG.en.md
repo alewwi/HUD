@@ -4,6 +4,15 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.1-omega.1 — 2026-12-19
+
+- New: the “🧵 Bring back memory from past turns” button. HUD looks through the whole chat, hidden and offloaded turns included, and finds secrets, important facts and open promises that are missing from the latest HUD. You tick what to bring back. No model request is needed, and you can undo it. The button is in the Memory tab of the latest reply and in the settings, next to offloading the chat.
+- New: in that window unrevealed secrets stay blurred until you choose to show them.
+- New: if memory disappeared completely from the latest reply but recent turns had it, the Memory tab stays in place and offers to bring it back.
+- Fixed: when all past turns were hidden (/hide), the model did not get the previous HUD and started memory from scratch. Now it gets the latest HUD both for a reply and when the block is regenerated.
+- Fixed: when the list of secrets was full, the oldest one was dropped even if it was still unrevealed. Now revealed ones go first, and up to 40 unrevealed ones are kept.
+- Fixed: in the pregnancy block of the English interface, the parents’ traits found by HUD were shown in Russian inside the input fields. They are now in English, and HUD understands “fair hair” and “dark hair” when you type them.
+
 ## 23.91.0-omega.1 — 2026-12-19
 
 - New: photos in phone chats and in the Gallery are drawn without the Phone-ST fork. An installed image extension, SillyTavern’s own generator or the fork will do. Choose in the settings: “🎨 Photo generation” → “Draw photos with”; the extensions HUD has found are listed there too.

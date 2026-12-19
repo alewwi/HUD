@@ -1,14 +1,14 @@
 // TavernOS HUD © 2026 alewwi — GNU AGPL-3.0, see LICENSE and NOTICE.md.
-import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.0-omega.1';
-import { settings } from './settings.js?v=23.91.0-omega.1';
-import { генераторФото, обновитьКнопкиФото, данныеКарточки, режимФото } from './photo-engine.js?v=23.91.0-omega.1';
-import { т } from './i18n.js?v=23.91.0-omega.1';
+import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.1-omega.1';
+import { settings } from './settings.js?v=23.91.1-omega.1';
+import { генераторФото, обновитьКнопкиФото, данныеКарточки, режимФото } from './photo-engine.js?v=23.91.1-omega.1';
+import { т } from './i18n.js?v=23.91.1-omega.1';
 
-import { имяИгрока } from './phone-owner.js?v=23.91.0-omega.1';
-import { namesLikelySame } from './names.js?v=23.91.0-omega.1';
-import { hudFilled, flattenFieldValue, снятьЗаглушки } from './utils.js?v=23.91.0-omega.1';
-import { фотоПоИмени } from './avatars.js?v=23.91.0-omega.1';
-import { имяФайлаСнимка } from './user-chat.js?v=23.91.0-omega.1';
+import { имяИгрока } from './phone-owner.js?v=23.91.1-omega.1';
+import { namesLikelySame } from './names.js?v=23.91.1-omega.1';
+import { hudFilled, flattenFieldValue, снятьЗаглушки } from './utils.js?v=23.91.1-omega.1';
+import { фотоПоИмени } from './avatars.js?v=23.91.1-omega.1';
+import { имяФайлаСнимка } from './user-chat.js?v=23.91.1-omega.1';
 
 // Снимок получает только явно выбранные детали, без истории чата.
 export function параметрыКадра({ описание, автор, игрок, сообщение, адресатИгрок = false, окружение = '', имя = '', внешность = '', одежда = '' }) {
