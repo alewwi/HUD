@@ -5,27 +5,28 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.0-species.1';
-import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.91.0-species.1';
-import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.0-species.1';
-import { собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.0-species.1';
-import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.0-species.1';
-import { заметкиКубика } from './render/notice-dice.js?v=23.91.0-species.1';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.0-species.1';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.0-species.1';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.0-species.1';
-import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.91.0-species.1';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.0-species.1';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.0-species.1';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.0-species.1';
-import { сводкаВыключена } from './summary-fields.js?v=23.91.0-species.1';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.0-species.1';
-import { getSafeUserName } from './utils.js?v=23.91.0-species.1';
-import { строкиПропусков } from './hud-check.js?v=23.91.0-species.1';
-import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.0-species.1';
-import { безУбранного } from './cleared-fields.js?v=23.91.0-species.1';
-import { запомнитьHUD } from './request-memory.js?v=23.91.0-species.1';
-import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.0-species.1';
+import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.1-species.1';
+import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.91.1-species.1';
+import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.1-species.1';
+import { собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.1-species.1';
+import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.1-species.1';
+import { заметкиКубика } from './render/notice-dice.js?v=23.91.1-species.1';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.1-species.1';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.1-species.1';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.1-species.1';
+import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.91.1-species.1';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.1-species.1';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.1-species.1';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.1-species.1';
+import { сводкаВыключена } from './summary-fields.js?v=23.91.1-species.1';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.1-species.1';
+import { getSafeUserName } from './utils.js?v=23.91.1-species.1';
+import { строкиПропусков } from './hud-check.js?v=23.91.1-species.1';
+import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.1-species.1';
+import { безУбранного } from './cleared-fields.js?v=23.91.1-species.1';
+import { последнийСHUD } from './last-hud.js?v=23.91.1-species.1';
+import { запомнитьHUD } from './request-memory.js?v=23.91.1-species.1';
+import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.1-species.1';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в
@@ -866,13 +867,9 @@ export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
           const развёрнутыхРеген = (() => { const n = parseInt(settings.hudsToKeep, 10); return isNaN(n) || n < 0 ? (defaultSettings.hudsToKeep ?? 1) : n; })();
           const соСнимком = settings.hudSnapshot !== false && развёрнутыхРеген > 0;
           if (соСнимком || (!телефон && (settings.trustLocks !== false || естьЗамкиФракций()))) {
-              for (let j = mesIdNum - 1; j >= 0 && !объектСнимкаРеген; j--) {
-                  const m = chatData[j];
-                  if (!m || m.is_user || m.is_system) continue;
-                  const текстХода = m.swipes && m.swipes[m.swipe_id] !== undefined ? m.swipes[m.swipe_id] : m.mes;
-                  const блок = extractHudBlock(String(текстХода || ''));
-                  if (блок) объектСнимкаРеген = собратьСнимок(блок);
-              }
+              // Все прошлые ходы спрятаны (/hide) — снимок из последнего спрятанного.
+              const последний = последнийСHUD(chatData, основа.блокСообщения, { до: mesIdNum });
+              if (последний) объектСнимкаРеген = собратьСнимок(последний.блок);
           }
           const nsfwРеген = решитьNSFW(объектСнимкаРеген, последниеТекстыЧата(chatData, mesIdNum + 1));
           const { buildDynamicPrompt, промптТелефона } = await основа.загрузитьПромпт();
@@ -895,12 +892,8 @@ export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
           if (!телефон && settings.hudFillGaps !== false) {
             try {
               let прошлыйТекст = '', прошлоеСообщение = null;
-              for (let j = mesIdNum - 1; j >= 0 && !прошлыйТекст; j--) {
-                const m = chatData[j];
-                if (!m || m.is_user || m.is_system) continue;
-                const блок = extractHudBlock(основа.текстСообщенияЧата(m));
-                if (блок) { прошлыйТекст = блок; прошлоеСообщение = m; }
-              }
+              const последний = последнийСHUD(chatData, основа.блокСообщения, { до: mesIdNum });
+              if (последний) { прошлыйТекст = последний.блок; прошлоеСообщение = chatData[последний.j]; }
               факты.push(...строкиПропусков({
                 прошлый: прошлыйТекст,
                 отвергнутый: основа.текстСообщенияЧата(targetMessage),

@@ -56,6 +56,7 @@ export const ЕЩЁ = {
   detective: 'M10 4a6 6 0 1 0 0 12a6 6 0 1 0 0-12Z M14.5 14.5l6 6 M7 8.5a3.5 3.5 0 0 1 3-2',
   dot: 'M12 6.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11Z',
   // Вещи, дом, город
+  spool: 'M6.5 4h11M6.5 20h11M8.5 4v16M15.5 4v16M8.5 9l7-2M8.5 13l7-2M8.5 17l7-2',
   safetypin: 'M6.5 20a2.5 2.5 0 1 1 1.8-4.3L18.5 5.5 M8.2 15.7 16.5 7.4 M16.3 5.7l1.7-1.7 2 2-1.7 1.7Z',
   cake: 'M5 20.5h14 M6 20.5v-6h12v6 M6 14.5c1.5 1.2 3 1.2 4 0 1 1.2 3 1.2 4 0 1 1.2 3 1.2 4 0 M9 14.5v-3 M12 14.5v-3 M15 14.5v-3 M9 9.5c-.6-.8-.6-1.6 0-2.4.6.8.6 1.6 0 2.4Z M12 9.5c-.6-.8-.6-1.6 0-2.4.6.8.6 1.6 0 2.4Z M15 9.5c-.6-.8-.6-1.6 0-2.4.6.8.6 1.6 0 2.4Z',
   teddy: 'M12 6a4 4 0 1 0 0 8a4 4 0 1 0 0-8Z M8.5 7.2a1.8 1.8 0 1 1 .5-3 M15.5 7.2a1.8 1.8 0 1 0-.5-3 M8 13.5c-2 1-3 3-3 5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2c0-2-1-4-3-5 M10.5 9.5h.01 M13.5 9.5h.01 M11 11.5h2',
@@ -132,7 +133,7 @@ export const ЕЩЁ_ЭМОДЗИ = {
   '📏': 'ruler', '🪜': 'ladder', '💡': 'bulb', '🕸': 'web', '🔫': 'gun', '🔒': 'lock', '🔐': 'lock', '🔓': 'unlock', '⚡': 'bolt',
   '✨': 'sparkle', '🎉': 'sparkle', '⚖': 'scales', '📊': 'chart', '💹': 'chart', '📈': 'chart',
   // Вещи, дом, город
-  '🧷': 'safetypin', '🎂': 'cake', '🧸': 'teddy', '🚽': 'toilet', '🎓': 'gradcap', '🏋': 'dumbbell', '📷': 'camera', '📞': 'handset',
+  '🧷': 'safetypin', '🧵': 'spool', '🎂': 'cake', '🧸': 'teddy', '🚽': 'toilet', '🎓': 'gradcap', '🏋': 'dumbbell', '📷': 'camera', '📞': 'handset',
   '☎': 'handset', '📰': 'news', '💼': 'briefcase', '🏛': 'columns', '🗺': 'map', '🗄': 'cabinet', '🥇': 'medal', '⛽': 'fuel',
   '🏟': 'stadium', '🚨': 'siren', '🫖': 'teapot', '🪶': 'feather', '🫧': 'bubbles', '📅': 'calendar', '📆': 'calendar', '🗓': 'calendar',
   '🖼': 'frame', '🎤': 'mic', '🎵': 'music', '🎶': 'music', '🎺': 'trumpet', '🎬': 'film', '🎪': 'tent', '🪩': 'ball', '🚗': 'car', '🚓': 'car',

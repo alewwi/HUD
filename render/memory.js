@@ -6,31 +6,31 @@
 // Вкладка памяти встраивает граф отношений, поэтому модуль зависит от
 // ./relations-graph.js.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.0-species.1';
-import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.0-species.1';
-import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.0-species.1';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.0-species.1';
-import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.0-species.1';
-import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.0-species.1';
-import { отложитьРисунок } from './lazy-svg.js?v=23.91.0-species.1';
-import { длинныйСписок } from './long-list.js?v=23.91.0-species.1';
-import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.0-species.1';
-import { общиеМеста } from './route-places.js?v=23.91.0-species.1';
-import { статусРужья } from '../codes.js?v=23.91.0-species.1';
-import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.0-species.1';
-import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.0-species.1';
-import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.0-species.1';
-import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.0-species.1';
-import { дм } from './conception.js?v=23.91.0-species.1';
-import { settings } from '../settings.js?v=23.91.0-species.1';
-import { статусОбещания } from '../hud-expand.js?v=23.91.0-species.1';
-import { getAvatarUrl } from '../avatars.js?v=23.91.0-species.1';
-import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.0-species.1';
-import { видМираСтарины } from './medieval-views.js?v=23.91.0-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.0-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.0-species.1';
-import { блокНедопониманий } from './misunderstandings.js?v=23.91.0-species.1';
-import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.0-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.1-species.1';
+import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.1-species.1';
+import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.1-species.1';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.1-species.1';
+import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.1-species.1';
+import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.1-species.1';
+import { отложитьРисунок } from './lazy-svg.js?v=23.91.1-species.1';
+import { длинныйСписок } from './long-list.js?v=23.91.1-species.1';
+import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.1-species.1';
+import { общиеМеста } from './route-places.js?v=23.91.1-species.1';
+import { статусРужья } from '../codes.js?v=23.91.1-species.1';
+import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.1-species.1';
+import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.1-species.1';
+import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.1-species.1';
+import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.1-species.1';
+import { дм } from './conception.js?v=23.91.1-species.1';
+import { settings } from '../settings.js?v=23.91.1-species.1';
+import { статусОбещания } from '../hud-expand.js?v=23.91.1-species.1';
+import { getAvatarUrl } from '../avatars.js?v=23.91.1-species.1';
+import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.1-species.1';
+import { видМираСтарины } from './medieval-views.js?v=23.91.1-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.1-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.1-species.1';
+import { блокНедопониманий } from './misunderstandings.js?v=23.91.1-species.1';
+import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.1-species.1';
 
 function parseRoutePoint(item) {
   // Модель иногда ставит дату перед временем («09.11, 22:15») — дату отбрасываем.
@@ -481,6 +481,12 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
       }
     } catch (e) { console.warn('[TavernOS HUD] недопонимания', e); }
   }
+
+  // «Вернуть память» (memory-restore.js) — у последнего ответа. Память пропала
+  // целиком — вместо пустой вкладки сказано, что случилось.
+  if (extra.последнийХод) html += `<div class="hud-memback${extra.памятьПропала ? ' is-lost' : ''}">`
+    + (extra.памятьПропала ? '<p>В этом HUD память пустая, а в прошлых ходах она была.</p>' : '')
+    + '<button type="button" class="hud-memback-btn" data-hud-memback title="Найти в прошлых ходах, и в спрятанных тоже, секреты, важное и обещания, которых нет в последнем HUD. Без запроса к модели"><span aria-hidden="true">🧵</span> <span data-memback-label>Вернуть память из прошлых ходов</span></button></div>';
 
   return html + `</div></div>`;
 }
