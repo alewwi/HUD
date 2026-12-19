@@ -5,28 +5,28 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.2-species.1';
-import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.91.2-species.1';
-import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.2-species.1';
-import { собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.2-species.1';
-import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.2-species.1';
-import { заметкиКубика } from './render/notice-dice.js?v=23.91.2-species.1';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.2-species.1';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.2-species.1';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.2-species.1';
-import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.91.2-species.1';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.2-species.1';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.2-species.1';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.2-species.1';
-import { сводкаВыключена } from './summary-fields.js?v=23.91.2-species.1';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.2-species.1';
-import { getSafeUserName } from './utils.js?v=23.91.2-species.1';
-import { строкиПропусков } from './hud-check.js?v=23.91.2-species.1';
-import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.2-species.1';
-import { безУбранного } from './cleared-fields.js?v=23.91.2-species.1';
-import { последнийСHUD } from './last-hud.js?v=23.91.2-species.1';
-import { запомнитьHUD } from './request-memory.js?v=23.91.2-species.1';
-import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.2-species.1';
+import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.3-species.1';
+import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.91.3-species.1';
+import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.3-species.1';
+import { собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.3-species.1';
+import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.3-species.1';
+import { заметкиКубика } from './render/notice-dice.js?v=23.91.3-species.1';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.3-species.1';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.3-species.1';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.3-species.1';
+import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.91.3-species.1';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.3-species.1';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.3-species.1';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.3-species.1';
+import { сводкаВыключена } from './summary-fields.js?v=23.91.3-species.1';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.3-species.1';
+import { getSafeUserName } from './utils.js?v=23.91.3-species.1';
+import { строкиПропусков } from './hud-check.js?v=23.91.3-species.1';
+import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.3-species.1';
+import { безУбранного } from './cleared-fields.js?v=23.91.3-species.1';
+import { последнийСHUD } from './last-hud.js?v=23.91.3-species.1';
+import { запомнитьHUD } from './request-memory.js?v=23.91.3-species.1';
+import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.3-species.1';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в
@@ -886,6 +886,12 @@ export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
           const факты = телефон ? [] : [...заметкиСтупеней(объектСнимкаРеген), ...заметкиЗамковФракций(объектСнимкаРеген), ...заметкиКубика(chatData, mesIdNum), ...(закреп ? [закреп] : [])];
           // Знакомые из лорбуков без контакта (phone-known.js) — и в перегенерации, и в «только телефоне».
           { let знакомые = ''; try { знакомые = typeof основа.заметкаКонтактов === 'function' ? основа.заметкаКонтактов(chatData, 'regenerate', mesIdNum) : ''; } catch (_) { знакомые = ''; } if (знакомые) факты.push(знакомые); }
+          // Что игрок попросил передать модели именно этому ответу (звёздочки, ⚖,
+          // недопонимания, телефон в руке): при отдельном HUD их получил рассказчик,
+          // а поля пишет эта модель — без них поправка до HUD не доходила.
+          if (!телефон && typeof основа.просьбыОтветаДляHUD === 'function') {
+            try { const просьбы = основа.просьбыОтветаДляHUD(chatData, mesIdNum, объектСнимкаРеген); if (просьбы) факты.push(просьбы); } catch (e) { console.warn('[TavernOS HUD] просьбы игрока для HUD', e); }
+          }
           // «Дописывать пропущенное» (hud-check.js): чего не было в HUD этого
           // ответа (досоздание после проверки полноты, 🔄) и в HUD прошлого хода
           // (HUD отдельным запросом) — модель старого блока не увидит, он вырезан.

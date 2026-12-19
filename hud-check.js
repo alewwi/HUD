@@ -9,12 +9,12 @@
 // честно бывает 'empty', комментариев может не быть вовсе. Ложная тревога
 // здесь стоит лишнего запроса к модели, поэтому лучше промолчать.
 
-import { settings } from './settings.js?v=23.91.2-species.1';
-import { extractHudBlock } from './hud-block.js?v=23.91.2-species.1';
-import { HUDвКодах, непусто, внеСцены as ктоВнеСцены } from './hud-snapshot.js?v=23.91.2-species.1';
-import { противоречияБыта } from './render/life.js?v=23.91.2-species.1';
-import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.91.2-species.1';
-import { естьСлова } from './utils.js?v=23.91.2-species.1';
+import { settings } from './settings.js?v=23.91.3-species.1';
+import { extractHudBlock } from './hud-block.js?v=23.91.3-species.1';
+import { HUDвКодах, непусто, внеСцены as ктоВнеСцены } from './hud-snapshot.js?v=23.91.3-species.1';
+import { противоречияБыта } from './render/life.js?v=23.91.3-species.1';
+import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.91.3-species.1';
+import { естьСлова } from './utils.js?v=23.91.3-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const МЕТКА = /<\s*new this turn\b[^>]*>/i;
@@ -164,6 +164,12 @@ export function проблемыОтвета(сообщения, id, текст�
 const ПРОВЕРЯЕМ = new Set(['normal', 'swipe', 'regenerate', 'continue', undefined, null, '']);
 
 /**
+ * Чем отличить ответ от другого на том же месте: «Перегенерировать» и удаление
+ * ставят новый ответ под прежний номер и свайп, а время генерации у него своё.
+ */
+export const отметкаОтвета = (m) => JSON.stringify([m?.gen_started ?? '', m?.send_date ?? '']);
+
+/**
  * Обработчик MESSAGE_RECEIVED. Зависимости приходят снаружи, чтобы проверку
  * можно было прогнать без SillyTavern и без настоящей генерации.
  *   чат()                 — массив сообщений чата;
@@ -197,7 +203,7 @@ export function создатьПроверкуПолноты({ чат, ключ�
       if (!нет.length) return 'полный';
 
       // Одна попытка на ответ: неполный результат перегенерации не зацикливаем.
-      const ключ = `${ключЧата()}|${id}|${m.swipe_id ?? 0}`;
+      const ключ = `${ключЧата()}|${id}|${m.swipe_id ?? 0}|${отметкаОтвета(m)}`;
       if (уже.has(ключ)) return 'уже чинили';
       уже.add(ключ);
 

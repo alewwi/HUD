@@ -12,12 +12,12 @@
 // оказываются рядом вчерашнее «22:30» и сегодняшнее «08:30», и без подписи
 // «Вчера» это читается как один разговор подряд.
 
-import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.2-species.1';
-import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.2-species.1';
-import { avaFace } from './phone-common.js?v=23.91.2-species.1';
-import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.2-species.1';
-import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.2-species.1';
-import { первыйВид } from '../photo-album.js?v=23.91.2-species.1';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.3-species.1';
+import { buildBubbleInner, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.3-species.1';
+import { avaFace } from './phone-common.js?v=23.91.3-species.1';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.3-species.1';
+import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.3-species.1';
+import { первыйВид } from '../photo-album.js?v=23.91.3-species.1';
 
 // Один человек в переписке под разными подписями: «Грей» и «Профессор Грей»,
 // «Butler» и «Private Butler», «Damian» и «THE LANTERNS Damian Hartley».
@@ -475,7 +475,7 @@ export function собратьЛенту(messages, { переписка = null, 
       // как GIF или WebP, тоже виден, а не зовёт к новой платной генерации.
       const есть = typeof файл === 'string' && /^hud-photo-[\w-]+\.(?:jpe?g|png|webp|gif)$/i.test(файл);
       // Кнопки лежат на самой плитке; когда снимок готов, их прячет «⋯» в углу (css/misc.css).
-      const кнопки = `<div class="hud-message-photo-action" data-shot-key="${ключ}" data-shot-author="${escapeHtml(автор)}" data-shot-from="${исходящее ? '' : escapeHtml(подпись)}" data-shot-time="${escapeHtml(проставитьДень('|' + полеВремени(raw), сцена).slice(1))}" data-shot-cap="${escapeHtml(подписьФото)}">
+      const кнопки = `<div class="hud-message-photo-action" data-shot-key="${ключ}" data-shot-author="${escapeHtml(автор)}" data-shot-from="${исходящее ? '' : escapeHtml(подпись)}" data-shot-time="${escapeHtml(проставитьДень('|' + полеВремени(raw), сцена).slice(1))}" data-shot-cap="${escapeHtml(подписьФото)}"${был ? ` data-shot-was="${escapeHtml(был.текст)}"` : ''}>
         <button type="button" class="hud-shot-more" data-uc="shot-menu" aria-expanded="false" aria-label="Кнопки снимка" title="Кнопки снимка"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg></button>
         <div class="hud-shot-btns">
           <button type="button" class="hud-shot-go" data-uc="generate-sent-photo" data-phone-generate><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5l1.9 5.6 5.6 1.9-5.6 1.9L10 18.5l-1.9-5.6L2.5 11l5.6-1.9Z"/><path d="M18.5 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z"/></svg><span>${есть ? 'Сгенерировать заново' : 'Сгенерировать'}</span></button>

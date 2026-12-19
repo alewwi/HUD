@@ -22,8 +22,9 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.91.2-species.1';
-import { наСдвиг } from './chat-shift.js?v=23.91.2-species.1';
+import { этоОтвет } from './reply-target.js?v=23.91.3-species.1';
+import { settings } from './settings.js?v=23.91.3-species.1';
+import { наСдвиг } from './chat-shift.js?v=23.91.3-species.1';
 
 export const КЛЮЧ_МЕТА = 'tavernosHudMis';
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -194,18 +195,20 @@ export function снятьДействие(ключ, вид) {
 /** Номера ответов модели в чате по возрастанию. */
 export function номераОтветов(чат) {
   const out = [];
-  if (Array.isArray(чат)) чат.forEach((m, i) => { if (m && !m.is_user && !m.is_system) out.push(i); });
+  if (Array.isArray(чат)) чат.forEach((m, i) => { if (этоОтвет(m)) out.push(i); });
   return out;
 }
 function чатСейчас() {
   try { const c = window.SillyTavern?.getContext?.(); return Array.isArray(c?.chat) ? c.chat : []; } catch (_) { return []; }
 }
-export function применитьКОтвету(hud, ход, ответы = номераОтветов(чатСейчас())) {
+export function применитьКОтвету(hud, ход, ответы = () => номераОтветов(чатСейчас())) {
   if (!включено() || !объект(hud) || !объект(hud.me) || !Array.isArray(hud.me.mis)) return false;
   let было = false;
   // «Уже поговорили» — только у первого ответа после кнопки (и его свайпов):
   // то же событие, вернувшееся в сюжет позже, — уже новое недопонимание.
-  const свежее = (з) => { if (!з) return false; const п = ответы.find(i => i > з.ход); return п === undefined || п >= ход; };
+  // Список ответов считаем, только когда кнопка была: на длинном чате это
+  // делалось бы для каждой карточки.
+  const свежее = (з) => { if (!з) return false; if (typeof ответы === 'function') ответы = ответы(); const п = ответы.find(i => i > з.ход); return п === undefined || п >= ход; };
   for (const x of hud.me.mis) {
     if (!объект(x)) continue;
     const ev = строка(взять(x, 'ev', 'event'));

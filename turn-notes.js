@@ -21,41 +21,42 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.91.2-species.1';
-import { английский } from './i18n.js?v=23.91.2-species.1';
-import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.91.2-species.1';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.91.2-species.1';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.91.2-species.1';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.91.2-species.1';
-import { заметкиКубика } from './render/notice-dice.js?v=23.91.2-species.1';
-import { истокПриметы } from './cue-sources.js?v=23.91.2-species.1';
-import { статусОбещания } from './hud-expand.js?v=23.91.2-species.1';
-import { полеВкл } from './deep-fields.js?v=23.91.2-species.1';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.91.2-species.1';
-import { namesLikelySame } from './names.js?v=23.91.2-species.1';
-import { датаИзТекста, дм } from './render/conception.js?v=23.91.2-species.1';
-import { срокВидаДляПримет } from './render/species-facts.js?v=23.91.2-species.1';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.91.2-species.1';
-import { разборХода } from './render/carryover.js?v=23.91.2-species.1';
-import { напоминанияКошельков } from './render/bank-feed.js?v=23.91.2-species.1';
-import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.91.2-species.1';
-import { праздникиГода } from './render/holidays.js?v=23.91.2-species.1';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.91.2-species.1';
-import { заметкаМеста } from './render/place-lore.js?v=23.91.2-species.1';
-import { заметкаПоста } from './render/almanac.js?v=23.91.2-species.1';
-import { заметкаСил } from './render/powers.js?v=23.91.2-species.1';
-import { спор, спрашивать, заметкаСпоров } from './disputes.js?v=23.91.2-species.1';
-import { веществаЧеловека } from './body-cues.js?v=23.91.2-species.1';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.91.2-species.1';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.91.2-species.1';
-import { правкаПоля } from './player-edits.js?v=23.91.2-species.1';
+import { settings } from './settings.js?v=23.91.3-species.1';
+import { английский } from './i18n.js?v=23.91.3-species.1';
+import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.91.3-species.1';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.91.3-species.1';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.91.3-species.1';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.91.3-species.1';
+import { заметкиКубика } from './render/notice-dice.js?v=23.91.3-species.1';
+import { истокПриметы } from './cue-sources.js?v=23.91.3-species.1';
+import { статусОбещания } from './hud-expand.js?v=23.91.3-species.1';
+import { полеВкл } from './deep-fields.js?v=23.91.3-species.1';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.91.3-species.1';
+import { namesLikelySame } from './names.js?v=23.91.3-species.1';
+import { датаИзТекста, дм } from './render/conception.js?v=23.91.3-species.1';
+import { срокВидаДляПримет } from './render/species-facts.js?v=23.91.3-species.1';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.91.3-species.1';
+import { разборХода } from './render/carryover.js?v=23.91.3-species.1';
+import { напоминанияКошельков } from './render/bank-feed.js?v=23.91.3-species.1';
+import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.91.3-species.1';
+import { праздникиГода } from './render/holidays.js?v=23.91.3-species.1';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.91.3-species.1';
+import { заметкаМеста } from './render/place-lore.js?v=23.91.3-species.1';
+import { заметкаПоста } from './render/almanac.js?v=23.91.3-species.1';
+import { заметкаСил } from './render/powers.js?v=23.91.3-species.1';
+import { спор, спрашивать, заметкаСпоров, поправкиОтвета } from './disputes.js?v=23.91.3-species.1';
+import { былОтвет, тотЖеКруг } from './reply-target.js?v=23.91.3-species.1';
+import { веществаЧеловека } from './body-cues.js?v=23.91.3-species.1';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.91.3-species.1';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.91.3-species.1';
+import { правкаПоля } from './player-edits.js?v=23.91.3-species.1';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.91.2-species.1';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.91.2-species.1';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.91.2-species.1';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.91.2-species.1';
-import { малышиСцены, приметыМалыша, приметыРодителя, строкаУмений, строкаЗаКадром } from './kid-notes.js?v=23.91.2-species.1';
-import { вехиСюжета } from './render/milestones.js?v=23.91.2-species.1';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.91.3-species.1';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.91.3-species.1';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.91.3-species.1';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.91.3-species.1';
+import { малышиСцены, приметыМалыша, приметыРодителя, строкаУмений, строкаЗаКадром } from './kid-notes.js?v=23.91.3-species.1';
+import { вехиСюжета } from './render/milestones.js?v=23.91.3-species.1';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -189,7 +190,9 @@ function пройтиЦели(х, куда) {
 }
 // Перед заметкой хода: записи с целью позже этой — от удалённых ходов
 // (свайп и продолжение пишут ту же цель, новый ответ — следующую).
-function забытьПозже(х, цель) { return !пример && пройтиЦели(х, (ц) => (ц > цель ? null : ц)); }
+// Цель раньше этой, а ответа с тех пор не было — генерация сорвалась и игрок
+// дописал реплику: сказанное не дошло, запись переходит к этому ответу.
+function сверитьЦели(х, цель, чат) { return !пример && пройтиЦели(х, (ц) => (ц > цель ? null : ц < цель && !былОтвет(чат, ц, цель) ? цель : ц)); }
 // После удаления: цель по якорю. Ответа этого хода больше нет — на его месте
 // реплика игрока или конец чата — записи уходят. Без якоря (старые записи) —
 // только номер за концом чата.
@@ -298,16 +301,17 @@ export function убратьПодсказку(id) {
 // Несколько плашек одной подсказкой (index.js): «все» — модель берёт одну или
 // несколько; выбранные игроком — каждую.
 const шапкаНабора = (п) => { const к = String(п.ключ || ''); if (к.startsWith('all|')) return 'Several at once — bring in one or more of them, whichever fit the scene: '; if (к.startsWith('pick|') && String(п.текст).includes('» · «')) return 'The player picked several — bring in each of them where it fits the scene: '; return ''; };
+const строкиПодсказок = (список) => список.map(п => шапкаНабора(п) + ПОДСКАЗКИ[п.вид](п.модели || п.текст));
 // Свайпы того же сообщения получают ту же подсказку; новое сообщение её снимает.
-function подсказкиХода(х, цель) {
+function подсказкиХода(х, цель, чат) {
   if (!вкл('enableHintButtons')) return '';
   // «Праздники мира» выключены — их подсказки подготовки не уходят и не копятся.
   // Обои: «Сказать собеседнику» выключили в глубокой настройке — заметка не уходит.
-  const живые = х.подсказки.filter(п => !(п.вид === 'wallpaper' && !полеВкл(settings, 'ui.hint.wall')) && !(п.вид === 'pregTell' && !полеВкл(settings, 'nt.prg.tell')) && (п.цель === null || п.цель === цель) && !(п.вид === 'holiday' && settings.holidayGen === false && !/^(?:fair|era)\|/.test(String(п.ключ || '')))
+  const живые = х.подсказки.filter(п => !(п.вид === 'wallpaper' && !полеВкл(settings, 'ui.hint.wall')) && !(п.вид === 'pregTell' && !полеВкл(settings, 'nt.prg.tell')) && (п.цель === null || п.цель === цель || тотЖеКруг(чат, п.цель, цель)) && !(п.вид === 'holiday' && settings.holidayGen === false && !/^(?:fair|era)\|/.test(String(п.ключ || '')))
     && !(п.вид === 'holidayDetails' && settings.holidayGen === false && settings.enableEraHolidays === false));
   // Свайп сообщения, из HUD которого подсказку отправили, — ещё не её ход: ждёт.
   const ждёт = (п) => п.цель === null && Number.isInteger(п.после) && цель <= п.после;
-  const идут = живые.filter(п => !ждёт(п));
+  const идут = живые.filter(п => !ждёт(п) && (п.цель === null || п.цель === цель));
   const менялось = живые.length !== х.подсказки.length || идут.some(п => п.цель === null);
   идут.forEach(п => { п.цель = цель; });
   х.подсказки = живые;
@@ -315,7 +319,7 @@ function подсказкиХода(х, цель) {
   if (!идут.length) return '';
   return `## 🎯 ONE-TIME NUDGE — from the player, for this reply only
 Work it in softly, the way this scene allows. Never force it, never mention this note.
-- ${идут.map(п => шапкаНабора(п) + ПОДСКАЗКИ[п.вид](п.модели || п.текст)).join('\n- ')}`;
+- ${строкиПодсказок(идут).join('\n- ')}`;
 }
 
 /* --- Последствия: предлагаются один раз ----------------------------------------- */
@@ -595,6 +599,22 @@ export function заживлениеДляСнимка(значение, шра�
   if (!Array.isArray(шрамы) || !шрамы.length) return '';
   return разобратьЗаживление(значение).filter(з => шрамы.some(ш => namesLikelySame(ш.кому, з.кому))).map(з => `${з.кому}: ${з.текст}`).join('; ');
 }
+// Игрок простил шрам (🕊): один раз сказать модели, что рана зажила, — иначе
+// она дальше ведёт обиду по памяти. Свайп этого ответа получает то же, а
+// оборванная генерация и лишняя реплика игрока строку не съедают (сверитьЦели).
+// уже — только то, что этому ответу уже сказано (отдельный запрос HUD).
+function заметкаПрощений(х, снимок, цель, уже = false) {
+  const люди = Array.isArray(снимок?.cs) ? снимок.cs : [];
+  const строки = [];
+  if (!нота('scar') && !заживлениеВкл()) return строки;
+  for (const п of х.прощения) {
+    if (п.от !== 'player' || !((п.сообщить && !уже) || п.сообщено === цель) || !люди.some(c => c && namesLikelySame(чисто(c.N), п.кто))) continue;
+    const кто = имяБезПриставки(п.кто) || п.кто, кому = имяБезПриставки(п.кому) || п.кому;
+    строки.push(`${кто}'s trust wound from ${кому}${п.почему ? ` («${причинаДляМодели(п.почему)}»)` : ''} has healed: it no longer shapes how ${кто} treats ${кому}; drop the "!" mark of it from ${кто}'s Tr${заживлениеВкл() ? ` and the entry from ${кто}'s TrH` : ''}.`);
+    if (п.сообщить && !уже) { delete п.сообщить; п.сообщено = цель; сохранить(); }
+  }
+  return строки;
+}
 function заметкаОтношений(х, снимок, чат, цель, имяИгрока) {
   const длина = чат.length;
   const люди = Array.isArray(снимок?.cs) ? снимок.cs : [];
@@ -605,17 +625,7 @@ function заметкаОтношений(х, снимок, чат, цель, и
   const уровень = (кто, кому) => { const c = найти(кто); return c ? доверие(c.Tr, кому) : null; };
   // Свайп переписывает ответ цель: то, что случилось в нём, ещё не случилось.
   const сдвиги = сдвигиЧата().filter(е => е.индекс < цель);
-  // Игрок простил шрам (🕊): один раз сказать модели, что рана зажила, — иначе
-  // она дальше ведёт обиду по памяти. Говорим, пока после первого раза не
-  // пришёл её ответ: свайп этого ответа получает то же, а оборванная генерация
-  // и лишняя реплика игрока до ответа строку не съедают.
-  const ответБыл = (от) => { for (let i = Math.max(0, от); i < цель && i < чат.length; i++) { const м = чат[i]; if (м && !м.is_user && !м.is_system) return true; } return false; };
-  const сказать = (п) => п.сообщить || (Number.isInteger(п.сообщено) && п.сообщено <= цель && !ответБыл(п.сообщено));
-  for (const п of нота('scar') || заживлениеВкл() ? х.прощения.filter(п => п.от === 'player' && сказать(п) && найти(п.кто)) : []) {
-    const кто = имяБезПриставки(п.кто) || п.кто, кому = имяБезПриставки(п.кому) || п.кому;
-    строки.push(`${кто}'s trust wound from ${кому}${п.почему ? ` («${причинаДляМодели(п.почему)}»)` : ''} has healed: it no longer shapes how ${кто} treats ${кому}; drop the "!" mark of it from ${кто}'s Tr${заживлениеВкл() ? ` and the entry from ${кто}'s TrH` : ''}.`);
-    if (п.сообщить) { delete п.сообщить; п.сообщено = цель; сохранить(); }
-  }
+  строки.push(...заметкаПрощений(х, снимок, цель));
   // Напоминание о живом шраме — в живых деталях (заметкаДеталей → шрамы):
   // без примеров, в общей частоте и одна примета за ход.
   // «Чтобы зажило»: шрам есть, а записи о нём в TrH нет — модель узнаёт, что её ждут.
@@ -1771,6 +1781,7 @@ export function ответитьНаПриглашение(id, ответ) {
   сохранить();
   return true;
 }
+const ответНаПриглашение = (п, имяИгрока) => `${имяИгрока} ${п.ответ === 'yes' ? 'accepted' : 'declined'} ${п.кто}'s invitation: ${п.что}.`;
 function заметкаПриглашений(х, цель, сцена, имяИгрока) {
   const строки = [];
   if (!приглашенияВкл()) return строки;
@@ -1778,7 +1789,7 @@ function заметкаПриглашений(х, цель, сцена, имяИ
     if (нота('inv.ans') && (п.сообщить || п.сообщено === цель)) {
       п.сообщить = false;
       п.сообщено = цель;
-      строки.push(`${имяИгрока} ${п.ответ === 'yes' ? 'accepted' : 'declined'} ${п.кто}'s invitation: ${п.что}.`);
+      строки.push(ответНаПриглашение(п, имяИгрока));
     }
     if (нота('inv.late') && п.ответ === 'yes' && Number.isFinite(п.дата) && Number.isFinite(сцена) && сцена > п.дата && (!п.проверено || п.проверено === цель)) {
       п.проверено = цель;
@@ -1973,7 +1984,7 @@ export function заметкаЖивыхДеталей({ чат, снимок = 
   if (!деталиВкл()) return '';
   const цель = цельХода(чат, тип);
   // Записи удалённых ходов (цель позже этой) — прочь, как в заметкиХода.
-  if (забытьПозже(х, цель)) сохранить();
+  if (сверитьЦели(х, цель, чат)) сохранить();
   запомнитьЯкорь(х, чат, цель);
   // Во флешбэке приметы настоящего молчат — как в заметкиХода.
   try { const в = времяХода(цель - 1, чат); if (в && в.прошлое) return ''; } catch (_) { /* без истории времени */ }
@@ -2002,7 +2013,7 @@ export function заметкаМалышей({ чат, снимок = null, ти
   const х = хранилище();
   if (!х || !Array.isArray(чат) || !снимок) return '';
   const цель = цельХода(чат, тип);
-  if (забытьПозже(х, цель)) сохранить();
+  if (сверитьЦели(х, цель, чат)) сохранить();
   try { const в = времяХода(цель - 1, чат); if (в && в.прошлое) return ''; } catch (_) { /* без истории времени */ }
   const строки = строкиМалышей(х, детиХода(снимок, чат, цель, имяИгрока || контекст()?.name1 || '', фокус), цель, { бой: опасно, сОтметкой });
   if (строки.length) сохранить();
@@ -2011,6 +2022,47 @@ export function заметкаМалышей({ чат, снимок = null, ти
 /** Нужны ли лорбуки живым деталям (размер из записи книги) — только тогда их ждать. */
 export const лорДляДеталей = () => вкл('enableIntimacyCues') && ((нота('cx') && нота('cx.size')) || (settings.bodyCuesPlayer !== false && нота('cxu') && нота('cxu.size')));
 
+const блокПоправок = (п) => (п.length ? `## ⚖️ CORRECTIONS FROM THE PLAYER — the player checked these, take them as true\n- ${п.join('\n- ')}` : '');
+/**
+ * Просьбы игрока к этому ответу, когда всех заметок хода (заметкиХода) в
+ * запросе нет: HUD пишется отдельным запросом или по кнопке (безHUD), либо
+ * инструкция стоит в начале промпта (кэш KoboldCpp). Звёздочки ✨, поправки ⚖,
+ * ответы на приглашения, прощение шрама; ещё — готовые блоки от index.js
+ * (недопонимания). Без них плашка «Уйдёт модели» висела, а модель молчала.
+ */
+export function просьбыИгрока({ чат, снимок = null, тип = 'normal', имяИгрока = '', закрыта = false, ещё = [], безHUD = false } = {}) {
+  if (тип === 'impersonate' || тип === 'quiet') return '';
+  const х = хранилище();
+  if (!х || !Array.isArray(чат)) return '';
+  const цель = цельХода(чат, тип);
+  const игрок = имяИгрока || контекст()?.name1 || '{{user}}';
+  сверитьЦели(х, цель, чат);
+  запомнитьЯкорь(х, чат, цель);
+  const строки = [];
+  if (снимок && вкл('enableScars')) строки.push(...заметкаПрощений(х, снимок, цель));
+  // Приглашения в закрытой сцене ждут её конца, как и в обычной заметке. Без
+  // даты сцены — только сами ответы игрока, без «обещала и не пришла».
+  if (!закрыта) строки.push(...заметкаПриглашений(х, цель, null, игрок));
+  const части = [подсказкиХода(х, цель, чат), блокПоправок(заметкаСпоров(цель, чат)), ...ещё, строки.length ? `## 📝 THIS TURN\n- ${строки.join('\n- ')}` : ''].filter(Boolean);
+  if (!части.length) return '';
+  сохранить();
+  if (безHUD) части.unshift('[The notes below are from the player, for this reply. The HUD is written separately: do not write a HUD block or its fields here; where a note mentions them, just play it in the story.]');
+  return части.join('\n\n');
+}
+/**
+ * То же — запросу, который пишет HUD к уже готовому ответу номер: только то,
+ * что этому ответу уже сказали. Ничего не отмечает и не тратит.
+ */
+export function просьбыДляHUD({ снимок = null, номер, имяИгрока = '', ещё = [] } = {}) {
+  const х = хранилище();
+  if (!х || !Number.isInteger(номер)) return '';
+  const строки = вкл('enableHintButtons') ? строкиПодсказок(х.подсказки.filter(п => п.цель === номер && ПОДСКАЗКИ[п.вид])) : [];
+  if (снимок && вкл('enableScars')) строки.push(...заметкаПрощений(х, снимок, номер, true));
+  if (приглашенияВкл() && нота('inv.ans')) строки.push(...х.приглашения.filter(п => п.сообщено === номер).map(п => ответНаПриглашение(п, имяИгрока || контекст()?.name1 || '{{user}}')));
+  const части = [строки.length ? '- ' + строки.join('\n- ') : '', блокПоправок(поправкиОтвета(номер)), ...ещё].filter(Boolean);
+  if (!части.length) return '';
+  return `## 🎯 THE PLAYER'S REQUESTS — this reply was already written with them in mind\nIn the HUD, record what they ask to record and what really happened in the text. Never add events the text does not have.\n${части.join('\n\n')}`;
+}
 export function заметкиХода({ чат, снимок: весьСнимок = null, тип = 'normal', имяИгрока = '', nsfw = false, опасно = false, фокус = null } = {}) {
   if (тип === 'impersonate' || тип === 'quiet') return '';
   const х = хранилище();
@@ -2019,7 +2071,7 @@ export function заметкиХода({ чат, снимок: весьСним�
   // Разовые напоминания, живые детали и повторы с целью позже этой — от
   // удалённых ходов: иначе напоминание молчало бы, пока чат не дорастёт до
   // старого номера, а устаревшая фаза близости давала ложное «после».
-  забытьПозже(х, цель);
+  сверитьЦели(х, цель, чат);
   запомнитьЯкорь(х, чат, цель);
   const сцена = датаИзТекста(весьСнимок?.sc?.Dt);
   const игрок = имяИгрока || контекст()?.name1 || '{{user}}';
@@ -2049,11 +2101,11 @@ export function заметкиХода({ чат, снимок: весьСним�
   // настоящего (сроки, праздники, вес, запущенное, серия доверия, ступени)
   // молчат; модели — что это прошлое и где остановилось настоящее.
   const флешбэк = (() => { try { const в = времяХода(цель - 1, чат); return в && в.прошлое ? в : null; } catch (_) { return null; } })();
-  const части = [подсказкиХода(х, цель)];
+  const части = [подсказкиХода(х, цель, чат)];
   if (флешбэк) части.push(заметкаФлешбэка(флешбэк, чат, цель));
   if (закрыта) части.push(заметкаЗакрытойСцены(фокус));
   // Ответы игрока на вопросы о противоречиях (disputes.js): «верно у HUD» и «своё» — поправка модели.
-  { const п = заметкаСпоров(цель); if (п.length) части.push(`## ⚖️ CORRECTIONS FROM THE PLAYER — the player checked these, take them as true\n- ${п.join('\n- ')}`); }
+  части.push(блокПоправок(заметкаСпоров(цель, чат)));
   // План кошелька (render/bank-feed.js): зарплата или счёт, чей день прошёл без операции.
   if (!флешбэк && settings.enablePhone && вкл('phoneAppWallet')) {
     let к = [];

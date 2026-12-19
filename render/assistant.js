@@ -1,4 +1,4 @@
-import { forAssistant } from '../hud-diagnostics.js?v=23.91.2-species.1';
+import { forAssistant } from '../hud-diagnostics.js?v=23.91.3-species.1';
 // hud-manager/render/assistant.js
 //
 // «Ассистент»: помощник к истории и HUD прямо из карточки.
@@ -21,36 +21,39 @@ import { forAssistant } from '../hud-diagnostics.js?v=23.91.2-species.1';
 // (window.__tavernOSHudOwn): перехват запросов в index.js пропускает его как есть,
 // не путая с ответом модели, который в эту минуту может писаться в чат.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.2-species.1';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.91.2-species.1';
-import { settings } from '../settings.js?v=23.91.2-species.1';
-import { заменитьHudБлоки } from '../hud-block.js?v=23.91.2-species.1';
-import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.91.2-species.1';
-import { промптСейчас } from './assistant-prompt-edit.js?v=23.91.2-species.1';
-import { английский, т, тМодели } from '../i18n.js?v=23.91.2-species.1';
-import { оценкаТокенов, коротко } from '../token-budget.js?v=23.91.2-species.1';
-import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.91.2-species.1';
-import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.91.2-species.1';
-import { основы, совпало } from '../assistant-trace.js?v=23.91.2-species.1';
-import * as Ядро from '../assistant-core.js?v=23.91.2-species.1';
-import * as Запас from '../assistant-keep.js?v=23.91.2-species.1';
-import * as Копия from '../assistant-backup.js?v=23.91.2-species.1';
-import * as Настройки from '../assistant-settings.js?v=23.91.2-species.1';
-import * as Запрос from '../assistant-request.js?v=23.91.2-species.1';
-import * as Лор from '../assistant-lore.js?v=23.91.2-species.1';
-import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.91.2-species.1';
-import * as Память from '../assistant-memory.js?v=23.91.2-species.1';
-import * as Файлы from '../assistant-files.js?v=23.91.2-species.1';
-import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.91.2-species.1';
-import { участникиГруппы } from '../group-cards.js?v=23.91.2-species.1';
-import { проПропуски } from '../assistant-fill.js?v=23.91.2-species.1';
-import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.91.2-species.1';
-import { меню, сколькоHUD } from './assistant-menu.js?v=23.91.2-species.1';
-import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.91.2-species.1';
-import * as Режимы from '../assistant-modes.js?v=23.91.2-species.1';
-import { картаЛорбука, картаПамяти, отличиеЛора } from './assistant-cards.js?v=23.91.2-species.1';
-import * as Код from './assistant-code.js?v=23.91.2-species.1';
-import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.91.2-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.3-species.1';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.91.3-species.1';
+import { settings } from '../settings.js?v=23.91.3-species.1';
+import { заменитьHudБлоки } from '../hud-block.js?v=23.91.3-species.1';
+import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.91.3-species.1';
+import { промптСейчас } from './assistant-prompt-edit.js?v=23.91.3-species.1';
+import { английский, т, тМодели } from '../i18n.js?v=23.91.3-species.1';
+import { оценкаТокенов, коротко } from '../token-budget.js?v=23.91.3-species.1';
+import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.91.3-species.1';
+import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.91.3-species.1';
+import { основы, совпало } from '../assistant-trace.js?v=23.91.3-species.1';
+import * as Ядро from '../assistant-core.js?v=23.91.3-species.1';
+import * as Запас from '../assistant-keep.js?v=23.91.3-species.1';
+import * as Копия from '../assistant-backup.js?v=23.91.3-species.1';
+import * as Настройки from '../assistant-settings.js?v=23.91.3-species.1';
+import * as Запрос from '../assistant-request.js?v=23.91.3-species.1';
+import * as Лор from '../assistant-lore.js?v=23.91.3-species.1';
+import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.91.3-species.1';
+import * as Память from '../assistant-memory.js?v=23.91.3-species.1';
+import * as Файлы from '../assistant-files.js?v=23.91.3-species.1';
+import * as Фото from '../assistant-photo.js?v=23.91.3-species.1';
+import { следитьЗаФото, проверкаСнимка } from '../phone-image-gen.js?v=23.91.3-species.1';
+import { снимокВОкне, фокусОкну, потесниться } from '../photo-window.js?v=23.91.3-species.1';
+import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.91.3-species.1';
+import { участникиГруппы } from '../group-cards.js?v=23.91.3-species.1';
+import { проПропуски } from '../assistant-fill.js?v=23.91.3-species.1';
+import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.91.3-species.1';
+import { меню, сколькоHUD } from './assistant-menu.js?v=23.91.3-species.1';
+import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.91.3-species.1';
+import * as Режимы from '../assistant-modes.js?v=23.91.3-species.1';
+import { картаЛорбука, картаПамяти, картаФото, отличиеЛора } from './assistant-cards.js?v=23.91.3-species.1';
+import * as Код from './assistant-code.js?v=23.91.3-species.1';
+import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.91.3-species.1';
 
 export { ПРОМПТ_АССИСТЕНТА };
 
@@ -150,11 +153,11 @@ const лорСловами = (к) => `lorebook «${к.книга}», ${{ доб�
 function итогКарт(з) {
   const карты = (Array.isArray(з.карты) ? з.карты : []).filter(к => к && (к.тип === 'настройка' ? к.н : к.тип === 'лорбук' || к.тип === 'память' || к.заголовок));
   if (!карты.length) return '';
-  const судьба = (к) => (к.статус === 'отклонено' ? 'declined' : к.статус !== 'принято' ? 'not decided yet' : поЖурналу(к.журнал)?.откачено ? 'accepted, then undone' : 'accepted');
-  return 'You offered: ' + карты.map(к => (к.тип === 'лорбук' ? лорСловами(к) : к.тип === 'память' ? `note for your memory «${к.стало || к.было}»` : к.тип === 'настройка' ? `setting «${к.н.подпись}»` : `HUD edit «${к.заголовок}» ${словами(к.было) || 'empty'} → ${к.вид === 'удалить' ? 'removed' : словами(к.стало)}`) + ': ' + судьба(к)).join('; ');
+  const судьба = (к) => (к.статус === 'отклонено' ? 'declined' : к.статус !== 'принято' ? 'not decided yet' : (к.откачено || поЖурналу(к.журнал)?.откачено) ? 'accepted, then undone' : 'accepted');
+  return 'You offered: ' + карты.map(к => (к.тип === 'лорбук' ? лорСловами(к) : к.тип === 'фото' ? Фото.словами(к) : к.тип === 'память' ? `note for your memory «${к.стало || к.было}»` : к.тип === 'настройка' ? `setting «${к.н.подпись}»` : `HUD edit «${к.заголовок}» ${словами(к.было) || 'empty'} → ${к.вид === 'удалить' ? 'removed' : словами(к.стало)}`) + ': ' + судьба(к)).join('; ');
 }
 
-export function buildAssistantPrompt({ question, hudLines, hudAt, hudHistory, messages, history, historyCount = 10, userName, charName, cards, persona, note, lore, about, opened, refused, previous, cut, task, settingsLines, settingsMap, guide, storyRequest, missing, swipes, memory, loreNames, files, requestId }) {
+export function buildAssistantPrompt({ question, hudLines, hudAt, hudHistory, messages, history, historyCount = 10, userName, charName, cards, persona, note, lore, about, opened, refused, previous, cut, task, settingsLines, settingsMap, guide, storyRequest, missing, swipes, memory, loreNames, files, photos, requestId }) {
   const блоки = [];
   блоки.push(`<story_roles>\nThe player's character ({{user}}): ${userName || 'the user'}. The main character ({{char}}): ${charName || 'the character'}.\n</story_roles>`);
   if (memory) блоки.push(memory);
@@ -174,6 +177,7 @@ export function buildAssistantPrompt({ question, hudLines, hudAt, hudHistory, me
   if (opened) блоки.push(`<opened_turns>\nThe player let you see this for this question:\n${opened}${/part="excerpt"/.test(opened) ? '\nA turn with part="excerpt" holds only the lines that matched, not the whole turn. If you need the rest, ask for those turns whole with "msgs" instead of guessing what they said.' : ''}\n</opened_turns>`);
   if (refused) блоки.push(`<closed_turns>\n${refused}\n</closed_turns>`);
   if (about) блоки.push(`<about path="${атрибут(about.path)}" label="${атрибут(about.label)}">\nThe question is about this HUD record:\n${about.text}\n</about>`);
+  if (photos) блоки.push(photos);
   if (guide) блоки.push(guide);
   if (settingsLines || settingsMap) блоки.push(`<hud_settings>\n${settingsMap ? `All sections of the HUD settings:\n${settingsMap}\n` : ''}${settingsLines ? `Settings of the HUD that may fit the question (not all of them): id «name» (where it is): value now; possible values.\n${settingsLines}\n` : ''}</hud_settings>`);
   if (task) блоки.push(`<session_task>\nWhat the player wants from you in this conversation. About form and focus it outweighs your general rules:\n${task}\n</session_task>`);
@@ -334,7 +338,7 @@ const запомнить = () => { try { О.сохранить?.(); } catch (e) 
 const поЖурналу = (id) => Ядро.поЖурналу(id) || Настройки.журнал().find(з => з.id === id) || null;
 
 /** Плавающей кнопке: открыто ли окно, думает ли ассистент, сколько ответов ждёт. */
-export const состояние = () => ({ открыто: открыто(), думает: [...листы.values()].some(р => р.занято), новых });
+export const состояние = () => ({ открыто: открыто() && !накрыт(), думает: [...листы.values()].some(р => р.занято), новых });
 export function следить(f) { слушатели.add(f); return () => слушатели.delete(f); }
 const оповестить = () => слушатели.forEach(f => { try { f(состояние()); } catch (_) { /* кнопка — не повод */ } });
 
@@ -347,6 +351,12 @@ function подключить(опции) {
   Лор.подключить({ контекст: таверна, заголовки: () => О.заголовки(), книги: () => О.книги(), книга: (имя) => О.книга(имя), мета: Ядро.мета, сохранитьПамять: хранить, выложить: Файлы.выложитьJSON, стереть: Файлы.стереть });
   if (W) return;
   создатьОкно();
+  следитьЗаОкнами();
+  // Ход генерации — на карточках этого снимка, в какой бы сессии они ни лежали.
+  следитьЗаФото((метка, ход) => {
+    for (const р of листы.values()) for (const п of р.карты()) if (п.к.тип === 'фото' && п.к.метка === метка) п.ход(ход);
+    if (!ход.идёт && Р?.тема?.фото === метка) setTimeout(() => { if (Р?.тема?.фото === метка) { Р.тема.картинка = Фото.картинкаСнимка(метка); показатьТему(); показатьФишки(); } }, 600);
+  });
   const ctx = таверна();
   const es = ctx?.eventSource, et = ctx?.event_types || ctx?.eventTypes || {};
   const на = (имя, f) => { try { if (et[имя]) es.on(et[имя], f); } catch (_) { /* старая Таверна */ } };
@@ -370,25 +380,49 @@ export function openAssistantDialog({ mesId = null, о = null, ...опции } =
   // Последний ход — без опоры: после свайпа и нового ответа окно смотрит уже на них.
   опора = м && mesId !== Ядро.номерHUD(null) ? м : null;
   if (Р && о && Array.isArray(о.путь)) Р.взятьТему(о);
+  if (Р && о && о.фото) { const снимок = Фото.тема(о.фото); if (снимок) Р.взятьТему(снимок); }
   показать();
 }
 /** Плавающая кнопка: открыть или закрыть. */
 export function переключитьАссистента(опции) {
   подключить(опции);
-  if (открыто()) { спрятать(); return; }
+  // Открыт, но его накрыло окно HUD: сначала поднять, а не прятать.
+  if (открыто() && !накрыт()) { спрятать(); return; }
   сверитьЧат();
   опора = null;
+  // Открыли поверх окна картинки — значит, о ней и спросят.
+  const снимок = Р && снимокВОкне();
+  if (снимок && Р.тема?.фото !== снимок) { const та = Фото.тема(снимок); if (та) Р.взятьТему(та); }
   показать();
 }
 
 /** Ассистента выключили в настройках. */
 export function закрыть() { if (W) { for (const р of [...вдали.values()].flat()) р.бросить(); вдали.clear(); for (const р of листы.values()) р.отменить(); спрятать(); } }
 
+// Окна HUD, которые лежат выше ассистента. Выше тот, кого открыли последним.
+const ЧУЖИЕ = '.hud-modal-overlay, .hud-be-overlay';
+const чужоеОкно = () => [...document.body.children].some(у => у.matches(ЧУЖИЕ));
+const накрыт = () => чужоеОкно() && !W.окно.classList.contains('is-over');
+// Окно HUD открыли при открытом ассистенте. Есть место сбоку — стоят рядом, и ассистент остаётся под рукой.
+// Нет (телефон) — новое окно сверху, а поднять ассистента можно плавающей кнопкой: она снова видна.
+function следитьЗаОкнами() {
+  new MutationObserver((записи) => {
+    if (!открыто()) return;
+    const наше = (у) => у.nodeType === 1 && у.matches(ЧУЖИЕ);
+    const новое = записи.some(з => [...з.addedNodes].some(у => наше(у) && у.isConnected));
+    if (!новое && !записи.some(з => [...з.removedNodes].some(наше))) return;
+    const рядом = потеснить();
+    if (новое) W.окно.classList.toggle('is-over', рядом); else if (!чужоеОкно()) W.окно.classList.remove('is-over');
+    оповестить();
+  }).observe(document.body, { childList: true });
+}
 function показать() {
   const было = открыто();
+  W.окно.classList.toggle('is-over', !!чужоеОкно());
   // Сначала место и размер, потом показ: иначе страница раскладывается дважды.
   разместить(true);
   W.окно.hidden = false;
+  потеснить();
   новых = 0;
   // Шапку чата могли стереть, пока он открыт (OVERWRITE).
   if (!было) void Копия.сверить().catch(() => {});
@@ -409,7 +443,8 @@ function спрятать() {
   невыбирать();
   W.окно.hidden = true;
   закрытьПанель();
-  if (внутри && W.откуда?.isConnected) W.откуда.focus?.({ preventScroll: true });
+  потеснить();
+  if (внутри) { if (W.откуда?.isConnected && W.откуда !== document.body) W.откуда.focus?.({ preventScroll: true }); else фокусОкну(); }
   оповестить();
 }
 
@@ -643,7 +678,9 @@ const естьПропуски = () => { try { const n = Ядро.номерHUD(
 function показатьФишки() {
   const свои = Р ? быстрые() : [];
   const пусто = !!Р && !Р.лист.querySelector('.hud-ask-q, .hud-ask-a');
-  const вопросы = !Р ? [] : Р.тема ? [['Откуда это взялось?'], ['Это неверно, исправь: '], ['Убери это из HUD'], ['Как это отключить?']]
+  const вопросы = !Р ? [] : Р.тема?.фото ? (проверкаСнимка(Р.тема.фото) ? [['Проверь этот промпт'], ['Исправь промпт: ']]
+    : Р.тема.картинка ? [['Исправь на картинке: '], ['Предложи другой ракурс и свет'], ['Напиши новый промпт']] : [['Предложи ракурс, свет и настроение'], ['Напиши готовый промпт'], ['Проверь, кто и во что одет'], ['Хочу, чтобы на снимке ']])
+    : Р.тема ? [['Откуда это взялось?'], ['Это неверно, исправь: '], ['Убери это из HUD'], ['Как это отключить?']]
     : пусто ? вопросыПоИменам((() => { try { const n = Ядро.номерHUD(номер()); return n >= 0 ? О.связь.hudНомера(n, { скрытые: true }) : null; } catch (_) { return null; } })()).slice(0, 4) : [];
   if (пусто && !(Р && Р.тема) && Запрос.естьЗапрос(запросЗа(номер()))) вопросы.splice(0, вопросы.length, ['Почему ответ вышел таким?'], ...вопросы.slice(0, 3));
   if (пусто && !(Р && Р.тема) && право('assistantEditHud') !== 'deny' && естьПропуски()) вопросы.splice(0, вопросы.length, ['Допиши в HUD то, что пропущено'], ...вопросы.slice(0, 3));
@@ -778,10 +815,30 @@ function полоска(узел, подпись, текст, название, 
   x.title = т(название); x.setAttribute('aria-label', x.title);
   узел.replaceChildren(эл('span', 'hud-as-about-label', т(подпись)), чужой('b', '', текст), x);
 }
+async function приложитьСнимок(путь, кн) {
+  кн.disabled = true;
+  try {
+    const r = await fetch(путь);
+    if (!r.ok) throw new Error(String(r.status));
+    const б = await r.blob();
+    await принятьФайлы([new File([б], 'photo.' + (/png|webp|gif/.exec(б.type)?.[0] || 'jpg'), { type: б.type || 'image/jpeg' })]);
+  } catch (e) { console.warn('[TavernOS HUD] картинка ассистенту', e); весть(т('Картинку не удалось прочитать.')); }
+  кн.disabled = false;
+}
 function показатьТему() {
   const n = номер();
   полоска(W.опора, 'Смотрит на ответ', n === null ? '' : `№${n}`, 'Смотреть на последний ответ', () => { опора = null; показатьТему(); показатьФишки(); W.поле.focus(); });
   полоска(W.тема, 'О чём', Р && Р.тема ? заголовокСловами(Р.тема.заголовок) : '', 'Спросить о другом', () => { Р.взятьТему(null); W.поле.focus(); });
+  // Нарисованное модель видит, только если игрок приложил картинку сам.
+  const снимок = (Р && Р.тема?.фото && Р.тема.картинка) || '';
+  W.тема.classList.toggle('is-shot', !!(Р && Р.тема?.фото));
+  if (снимок) {
+    const к = кнопка('hud-as-about-go', '', () => void приложитьСнимок(снимок, к));
+    к.innerHTML = ЗНАЧКИ.скрепка;
+    к.append(эл('span', '', т('Показать картинку')));
+    к.title = т('Приложить картинку к вопросу: модель должна уметь смотреть картинки');
+    W.тема.lastChild.before(к);
+  }
 }
 
 /* --- Панели: настройки, сессии, изменения --- */
@@ -934,7 +991,7 @@ async function отката(з, кн) {
 
 /* --- Карточки: общее --- */
 // Что это за карточка, если заголовок — имя записи.
-const ДЕЛО = { правка: 'Правка HUD', настройка: 'Настройка HUD' };
+const ДЕЛО = { правка: 'Правка HUD', настройка: 'Настройка HUD', фото: 'Детали кадра' };
 function карточка(вид, заголовок, своё = true) {
   const у = эл('article', `hud-as-card is-${вид}`);
   const шапка = эл('header', 'hud-as-card-head');
@@ -1054,11 +1111,19 @@ async function собратьЗапрос(р, в, requestId = '') {
   const точно = проHUD(в.q) || обоВсём(в.q) || Настройки.точноПроНастройки(в.q);
   if (настройки && !в.каталог && (точно || справка || Настройки.проНастройки(в.q))) в.каталог = await Настройки.каталог();
   let про = null;
-  if (в.тема) {
+  if (в.тема && Array.isArray(в.тема.путь)) {
     const h = О.связь.hudНомера(в.тема.at, { скрытые: true });
     про = { path: (обзор && в.тема.at === обзор.id ? '' : `#${в.тема.at}/`) + (h ? адресПути(h, в.тема.путь) : в.тема.путь.join('/')), label: в.тема.заголовок, text: словами(в.тема.значение) };
     в.ходы.add(в.тема.at);
   }
+  // Снимки — когда речь о них: окно снимка открыто перед игроком, в вопросе, в теме, в недавних предложениях или в умениях сессии.
+  const вОкне = снимокВОкне();
+  const меткиПрежние = [...new Set([вОкне, ...[...прежде.slice(-3), в.запись].flatMap(з => [з?.тема?.фото, ...(Array.isArray(з?.карты) ? з.карты : []).filter(к => к && к.тип === 'фото').map(к => к.метка)])].filter(Boolean))];
+  let снимки = null;
+  if (в.тема?.фото || меткиПрежние.length || Фото.проКартинку(в.q) || Режимы.умения(р.сессия).includes('pics')) {
+    try { снимки = await Фото.блокСнимков({ метка: в.тема?.фото || '', ещё: меткиПрежние }); } catch (e) { console.warn('[TavernOS HUD] снимки для ассистента', e); }
+  }
+  в.снимки = снимки ? снимки.метки : [];
   // Пока модель думает, чат может поменяться: правки — к тем ответам, что она видела.
   const помним = (j) => { const m = (ctx.chat || [])[j]; return m ? { от: отпечаток(m, j), свайп: m.swipe_id ?? 0 } : null; };
   в.опора = обзор ? помним(обзор.id) : null;
@@ -1075,16 +1140,16 @@ async function собратьЗапрос(р, в, requestId = '') {
     note: settings.assistantIncludeNote !== false ? заметкиАвтора(ctx) : '',
     lore: записи, loreNames: чужиеКниги, memory: помню.текст, files: вложено.текст, about: про, opened: в.открыто.filter(Boolean).join('\n'), refused: закрытые, previous: в.ответ, cut: в.продолжить,
     swipes: свайпыСейчас(), storyRequest: Запрос.блокЗапроса(запрос, { вопрос: в.q, другие: запрос ? Ядро.ответыСЗапросом(запрос.номер) : [] }),
-    missing: недостающее, task: Режимы.задачаСессии(р.сессия), settingsLines: в.каталог ? Настройки.дляМодели(Настройки.подходящие(в.каталог, проЧто, 18, { строго: !точно })) : '', settingsMap: в.каталог && обоВсём(в.q) ? Настройки.разделы(в.каталог) : '', guide: справка, requestId,
+    missing: недостающее, task: Режимы.задачаСессии(р.сессия), settingsLines: в.каталог ? Настройки.дляМодели(Настройки.подходящие(в.каталог, проЧто, 18, { строго: !точно })) : '', settingsMap: в.каталог && обоВсём(в.q) ? Настройки.разделы(в.каталог) : '', guide: справка, photos: снимки ? снимки.текст : '', requestId,
   });
   const сЗапросом = !!запрос && (в.запросы.some(Запрос.естьЗапрос) || (Запрос.проПричину(в.q) && Ядро.ответыСЗапросом(запрос.номер, 1).length > 0));
-  const правила = правилаДействий({ править, читать, настройки, запрос: сЗапросом, дописать: !!недостающее, лор, помнить: помнить && право('assistantMemoryWrite') !== 'deny' });
+  const правила = правилаДействий({ править, читать, настройки, запрос: сЗапросом, дописать: !!недостающее, лор, помнить: помнить && право('assistantMemoryWrite') !== 'deny', фото: в.снимки.length ? Фото.ПРАВИЛА_ФОТО : '' });
   // Пример ссылок в промпте по умолчанию — на языке интерфейса.
   const systemPrompt = промптСейчас().trim() + (settings.assistantRequest === false ? '' : forAssistant(ctx, в.q)) + (правила ? '\n\n' + правила : '');
   // Десяток дописанных полей или карточка НПС в обычные 1500 токенов не влезет.
   const лимит = лимитАссистента();
-  const длинно = !!недостающее || (лор && [в.q, Режимы.задачаСессии(р.сессия), прежде.at(-1)?.q].some(Лор.проЛорбук));
-  return { prompt, systemPrompt, править, читать, настройки, лор, запрос: сЗапросом, картинки: вложено.картинки, лимит: длинно && лимит ? Math.max(лимит, 4000) : лимит };
+  const длинно = !!недостающее || в.снимки.length > 0 || (лор && [в.q, Режимы.задачаСессии(р.сессия), прежде.at(-1)?.q].some(Лор.проЛорбук));
+  return { prompt, systemPrompt, править, читать, настройки, лор, запрос: сЗапросом, фото: в.снимки.length > 0, картинки: вложено.картинки, лимит: длинно && лимит ? Math.max(лимит, 4000) : лимит };
 }
 
 /* --- Лист одной сессии: разговор, карточки, запрос --- */
@@ -1136,7 +1201,8 @@ function новыйЛист(сессия) {
     р.тема = о;
     темаСледы = null;
     if (Р === р) { показатьТему(); показатьФишки(); }
-    if (о) void следыТемы().finally(() => { if (виден()) вниз(); });
+    if (о && о.фото) { if (виден()) вниз(); }
+    else if (о) void следыТемы().finally(() => { if (виден()) вниз(); });
   };
 
   const реплика = (класс, html, куда = лист) => {
@@ -1322,7 +1388,8 @@ function новыйЛист(сессия) {
     кПравке();
   };
 
-  const дляКарты = { скопировать, карточка, строкаИтога, отличие: отличиеНаКарточке, отката, поЖурналу, хранить, книги: () => О.книги(), сделать: (...а) => сделать(...а), обновитьВсе: () => обновитьВсе(), запомнить, соседи: () => р.карты() };
+  const дляКарты = { скопировать, карточка, строкаИтога, отличие: отличиеНаКарточке, отката, поЖурналу, хранить, книги: () => О.книги(), сделать: (...а) => сделать(...а), обновитьВсе: () => обновитьВсе(), запомнить, соседи: () => р.карты(),
+    спроситьОСнимке: (метка) => { const та = Фото.тема(метка); if (!та) return; р.взятьТему(та); W.поле.value = т('Исправь на картинке:') + ' '; расти(); W.поле.focus(); } };
 
   function спроситьСнова(х) {
     const у = эл('div', 'hud-as-acts hud-as-retry');
@@ -1340,6 +1407,7 @@ function новыйЛист(сессия) {
       if (к && к.тип === 'строка' && Array.isArray(к.строки)) { картаСтрок(к, х); continue; }
       if (к && к.тип === 'лорбук' && к.книга) { картаЛорбука(к, х, дляКарты); continue; }
       if (к && к.тип === 'память') { картаПамяти(к, х, дляКарты); continue; }
+      if (к && к.тип === 'фото' && к.стало) { картаФото(к, х, дляКарты); continue; }
       if (!к || !к.от) continue;
       const at = найтиСообщение(таверна()?.chat, к.от);
       // Ход удалён, а правку так и не приняли: предлагать её не к чему.
@@ -1558,7 +1626,7 @@ function новыйЛист(сессия) {
     лист.querySelectorAll('.hud-as-all').forEach(у => у.remove());
     const группы = new Map();
     for (const п of р.карты()) {
-      if (п.у.hidden || п.к.статус !== 'ждёт' || п.к.тип === 'настройка' || п.к.действие === 'удалитьКнигу') continue;
+      if (п.у.hidden || п.к.статус !== 'ждёт' || п.к.тип === 'настройка' || п.к.тип === 'фото' || п.к.действие === 'удалитьКнигу') continue;
       const ход = п.у.closest('.hud-as-turn') || лист;
       if (!группы.has(ход)) группы.set(ход, []);
       группы.get(ход).push(п);
@@ -2162,7 +2230,7 @@ function новыйЛист(сессия) {
       наполнить(в.куда, запись);
       if (виден()) W.тело.scrollTop = где;
     } else {
-    const текст = предложения.текст || т(предложения.лор.length ? 'Вот что можно записать в лорбук:' : предложения.обрывок ? 'Пишу запись в лорбук…' : предложения.память.length && !предложения.правки.length ? 'Могу это запомнить:' : предложения.правки.length ? 'Предлагаю поправить HUD:' : предложения.цитаты.length ? 'Вот что было в запросе:' : предложения.настройки.length ? 'Вот что можно поменять:' : 'Нужно заглянуть в старые ответы.');
+    const текст = предложения.текст || т(предложения.лор.length ? 'Вот что можно записать в лорбук:' : предложения.обрывок ? 'Пишу запись в лорбук…' : предложения.фото.length && !предложения.правки.length ? 'Вот что можно вписать в «Детали кадра»:' : предложения.память.length && !предложения.правки.length ? 'Могу это запомнить:' : предложения.правки.length ? 'Предлагаю поправить HUD:' : предложения.цитаты.length ? 'Вот что было в запросе:' : предложения.настройки.length ? 'Вот что можно поменять:' : 'Нужно заглянуть в старые ответы.');
     ожидание.className = 'hud-ask-a';
     ожидание.innerHTML = разметкаОтвета(текст);
     const снова = в.прежнее;
@@ -2188,7 +2256,7 @@ function новыйЛист(сессия) {
     }
     if (з.запрос && предложения.цитаты.length) { try { показатьСтроки(в, предложения.цитаты); } catch (e) { console.warn('[TavernOS HUD] строки запроса', e); } }
     if (з.править && предложения.правки.length) показатьПравки(в, предложения.правки);
-    if (предложения.сломано && (предложения.обрывок || з.править || з.читать || з.настройки)) в.куда.append(эл('p', 'hud-as-miss', т(предложения.обрывок ? 'Ответ оборвался посреди записи. «Продолжить» под ответом допишет её.' : 'Ответ оборвался, и часть предложений потерялась. Спросите ещё раз.')));
+    if (предложения.сломано && (предложения.обрывок || з.править || з.читать || з.настройки || з.фото)) в.куда.append(эл('p', 'hud-as-miss', т(предложения.обрывок ? 'Ответ оборвался посреди записи. «Продолжить» под ответом допишет её.' : 'Ответ оборвался, и часть предложений потерялась. Спросите ещё раз.')));
     else if (прервано) в.куда.append(эл('p', 'hud-as-miss hud-as-cut', `${т(прервано)} ${т('«Продолжить» под ответом допишет отсюда.')}`));
     хранить();
     if (!виден()) новых++;
@@ -2201,6 +2269,7 @@ function новыйЛист(сессия) {
     await в.сами;
     const кКарточкам = () => { хранить(); if (виден()) кОтвету(ожидание.isConnected ? ожидание : в.куда); };
     if (предложения.сЛором && предложения.лор.length) { await показатьЛор(в, предложения.лор); кКарточкам(); }
+    if (предложения.фото.length && в.снимки) { await показатьФото(в, предложения.фото); кКарточкам(); }
     if (предложения.память.length && settings.assistantMemoryOn !== false && право('assistantMemoryWrite') !== 'deny') { await показатьПамять(в, предложения.память); кКарточкам(); }
     if (предложения.настроить && предложения.настройки.length) { await показатьНастройки(в, предложения.настройки); кКарточкам(); }
     // Пока искали настройку, игрок спросил другое.
@@ -2255,6 +2324,7 @@ function новыйЛист(сессия) {
   };
   // О какой записи HUD спрашивали — чтобы «заново» спросило о ней же.
   function темаВЗапись(та) {
+    if (та && та.фото) return { тема: { фото: та.фото, заголовок: та.заголовок } };
     const m = та ? (таверна()?.chat || [])[та.at] : null;
     return m && словами(та.значение).length < 3000 ? { тема: { путь: та.путь, at: та.at, заголовок: та.заголовок, значение: та.значение, от: отпечаток(m, та.at) } } : {};
   }
@@ -2281,6 +2351,17 @@ function новыйЛист(сессия) {
     if (мимо.length) в.куда.append(эл('p', 'hud-as-miss', `${т('Не подошло записей лорбука')}: ${мимо.length}. ${т('Причина')}: ${[...new Set(мимо)].map(п => т(Лор.НЕЛЬЗЯ_ЛОР[п] || п)).join('; ')}.`));
     // Целую книгу без спроса не удаляем никогда.
     if (право('assistantLore') === 'allow') for (const у of узлы) if (у.__правка.к.действие !== 'удалитьКнигу') await у.__правка.принять();
+  }
+  async function показатьФото(в, просьбы) {
+    const карты = [], мимо = [];
+    for (const п of просьбы) {
+      let к;
+      try { к = await Фото.карта(п, в.снимки); } catch (e) { console.warn('[TavernOS HUD] снимок ассистента', e); к = { нельзя: 'экран' }; }
+      if (к.нельзя) мимо.push(к.нельзя); else карты.push(к);
+    }
+    if (!жив() || !записьВ(в)) return;
+    положить(в, карты, картаФото);
+    if (мимо.length) в.куда.append(эл('p', 'hud-as-miss', `${т('Не подошло предложений для снимка')}: ${мимо.length}. ${т('Причина')}: ${[...new Set(мимо)].map(п => т(Фото.НЕЛЬЗЯ_ФОТО[п])).join('; ')}.`));
   }
   async function показатьПамять(в, просьбы) {
     if (!записьВ(в)) return;
@@ -2418,8 +2499,9 @@ function создатьОкно() {
     e.preventDefault();
     if (!Р || !Р.занято) послать();
   });
-  // Окно не модальное: клавиши слушаем, только пока фокус в нём.
-  document.addEventListener('keydown', (e) => {
+  // Окно не модальное: клавиши слушаем, только пока фокус в нём. У window — раньше окон под
+  // ассистентом: их слушают у document, и Escape закрыл бы заодно и их.
+  window.addEventListener('keydown', (e) => {
     if (окно.hidden || !окно.contains(e.target)) return;
     if (e.key === 'Escape') {
       if (e.isComposing) return;
@@ -2493,8 +2575,15 @@ function просветить(v) {
   W.окно.style.setProperty('--as-solid', String(1 - v / 100));
 }
 
+// Окна картинок (photo-window.js) встают рядом с ассистентом, а не под него.
+const потеснить = () => потесниться(открыто() ? W.окно.getBoundingClientRect() : null);
+
 function разместить(заранее = false) {
   if (!W || (W.окно.hidden && заранее !== true)) return;
+  поместить();
+  потеснить();
+}
+function поместить() {
   const о = W.окно, телефон = узко(), лист = листом(), г = границы();
   о.classList.toggle('is-narrow', телефон);
   о.classList.toggle('is-sheet', лист);
@@ -2568,7 +2657,7 @@ function двигать() {
   }, () => {
     // Нажатие после перетаскивания — не «открыть сессии».
     setTimeout(() => { W.тянули = false; }, 50);
-    if (!листом()) { запомнитьОкно(); return; }
+    if (!листом()) { запомнитьОкно(); потеснить(); return; }
     const доля = W.окно.getBoundingClientRect().height / границы().высота;
     // Утянули в самый низ — закрыли.
     if (доля < 0.22) спрятать(); else запомнитьМесто({ низ: +между(доля > 0.93 ? 1 : доля, НИЗ.мин, 1).toFixed(3) });
