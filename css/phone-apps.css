@@ -215,7 +215,9 @@
    настоящих картах: касание места в списке видно на карте сразу. */
 .hud-phone-app-view[data-phone-view="maps"].active:has(> .hud-pm) { display: flex; flex-direction: column; }
 .hud-phone-app-view > .hud-pm { flex: 1 1 auto; min-height: 0; }
-.hud-phone-app-view:has(> .hud-pm) > :not(.hud-pm) { flex: none; }
+/* Без :has: «:has(…) > :not(…)» заставляет браузер на любую вставку в страницу (даже в окно ассистента)
+   сверять все её элементы — в длинном чате треть секунды каждый раз. */
+.hud-phone-app-view[data-phone-view="maps"] > :not(.hud-pm) { flex: none; }
 .hud-pm-canvas {
   position: relative; flex: 1 1 auto; min-height: 190px; border-radius: 18px 18px 0 0; overflow: hidden;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent);

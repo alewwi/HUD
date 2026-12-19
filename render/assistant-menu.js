@@ -4,14 +4,14 @@
 // лорбуки, память, модель, права, быстрые вопросы, вид). Те же настройки есть на экране
 // настроек HUD — поля там обновляются следом. «Сессии» — в assistant-sessions.js.
 
-import { settings } from '../settings.js?v=23.91.3-species.1';
-import { т } from '../i18n.js?v=23.91.3-species.1';
-import { коротко } from '../token-budget.js?v=23.91.3-species.1';
-import { РАЗГОВОР_НЕ_БОЛЬШЕ, новыйId } from '../assistant-log.js?v=23.91.3-species.1';
-import * as Память from '../assistant-memory.js?v=23.91.3-species.1';
-import { режимТонкостей } from '../assistant-lore-fine.js?v=23.91.3-species.1';
-import { эл, чужой, кнопка, значком, наверняка, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, право, ПРАВА, ЗНАЧКИ } from './assistant-parts.js?v=23.91.3-species.1';
-import { редакторПромпта } from './assistant-prompt-edit.js?v=23.91.3-species.1';
+import { settings } from '../settings.js?v=23.91.4-species.1';
+import { т } from '../i18n.js?v=23.91.4-species.1';
+import { коротко } from '../token-budget.js?v=23.91.4-species.1';
+import { РАЗГОВОР_НЕ_БОЛЬШЕ, новыйId } from '../assistant-log.js?v=23.91.4-species.1';
+import * as Память from '../assistant-memory.js?v=23.91.4-species.1';
+import { режимТонкостей } from '../assistant-lore-fine.js?v=23.91.4-species.1';
+import { эл, чужой, кнопка, значком, наверняка, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, право, ПРАВА, ЗНАЧКИ } from './assistant-parts.js?v=23.91.4-species.1';
+import { редакторПромпта } from './assistant-prompt-edit.js?v=23.91.4-species.1';
 
 // Хоть весь чат: сколько давать ассистенту, решает игрок.
 const СКОЛЬКО_УГОДНО = 99999;
@@ -274,6 +274,7 @@ export function меню(о) {
   /* Что можно */
   const права = () => [
     тройка('assistantEditHud', 'Править HUD', 'hud-ask-edit-hud'),
+    тройка('assistantEditMessages', 'Править сообщения чата', 'hud-ask-edit-messages', 'Исправлять, переписывать, дописывать, вставлять и скрывать. Удалить сообщение без вашего нажатия не сможет никогда.'),
     тройка('assistantLore', 'Менять лорбуки', 'hud-ask-lore', 'Создавать, править и удалять записи. Целый лорбук без вашего нажатия не удалит никогда.'),
     тройка('assistantMemoryWrite', 'Писать в свою память', 'hud-ask-memory-write'),
     тройка('assistantReadOld', 'Читать старые ответы и запрос', 'hud-ask-read-old'),

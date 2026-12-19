@@ -107,7 +107,7 @@
   .hud-life-day-evs.is-narrow { display: block; }
 }
 /* Совсем узко: «последние 24 часа» переносилось на две строки, а «Сутки» и так это говорят. */
-@container (max-width: 250px) { .hud-life-sec:has(> .hud-life-day) > .hud-v-head > span { display: none; } }
+@container (max-width: 250px) { .hud-v-head > .hud-life-day-when { display: none; } }
 .hud-life-day-ev.r1 { top: 26%; } .hud-life-day-ev.r2 { top: 74%; }
 /* Кольцо выбора: дышит, пока мышь над плашкой (ПК) или пока плашка выбрана касанием (телефон);
    остановилось — замирает там же. Без движения выбранную видно по кольцу и подсветке. */

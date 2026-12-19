@@ -18,29 +18,29 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.3-species.1';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.3-species.1';
-import { тотЖеПоток } from '../story-time.js?v=23.91.3-species.1';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.3-species.1';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.3-species.1';
-import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.3-species.1';
-import { settings } from '../settings.js?v=23.91.3-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.3-species.1';
-import { градусы } from '../units.js?v=23.91.3-species.1';
-import { разобратьХод } from './carryover.js?v=23.91.3-species.1';
-import { моментСцены } from './intimacy.js?v=23.91.3-species.1';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.3-species.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.3-species.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.3-species.1';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.3-species.1';
-import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.91.3-species.1';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.91.3-species.1';
-import { английский } from '../i18n.js?v=23.91.3-species.1';
-import { чейТелефон } from '../phone-owner.js?v=23.91.3-species.1';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.3-species.1';
-import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.3-species.1';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.3-species.1';
-import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.3-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.4-species.1';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.4-species.1';
+import { тотЖеПоток } from '../story-time.js?v=23.91.4-species.1';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.4-species.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.4-species.1';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.4-species.1';
+import { settings } from '../settings.js?v=23.91.4-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.4-species.1';
+import { градусы } from '../units.js?v=23.91.4-species.1';
+import { разобратьХод } from './carryover.js?v=23.91.4-species.1';
+import { моментСцены } from './intimacy.js?v=23.91.4-species.1';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.4-species.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.4-species.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.4-species.1';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.4-species.1';
+import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.91.4-species.1';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.91.4-species.1';
+import { английский } from '../i18n.js?v=23.91.4-species.1';
+import { чейТелефон } from '../phone-owner.js?v=23.91.4-species.1';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.4-species.1';
+import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.4-species.1';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.4-species.1';
+import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.4-species.1';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -1827,7 +1827,7 @@ export function сутьПоломки(что) {
 
 export function buildLifeHTML(ж, uid, active) {
   if (!ж) return '';
-  const раздел = (ик, заголовок, тело, доп = '', куда = правкаБыта) => тело ? `<section class="hud-v-card hud-life-sec"${куда}><div class="hud-v-head"><b>${медаль(ик)}${заголовок}</b>${доп ? `<span>${доп}</span>` : ''}</div>${тело}</section>` : '';
+  const раздел = (ик, заголовок, тело, доп = '', куда = правкаБыта) => тело ? `<section class="hud-v-card hud-life-sec"${куда}><div class="hud-v-head"><b>${медаль(ик)}${заголовок}</b>${доп ? `<span${заголовок === 'Сутки' ? ' class="hud-life-day-when"' : ''}>${доп}</span>` : ''}</div>${тело}</section>` : '';
   // Голод: причина и следствие.
   const г = ж.голод;
   const голод = г ? `<p class="hud-life-alert">${ико('alert')}<span><b>Сытость ${г.sat}</b>${г.часов !== null ? ` — последний раз ели ${Math.round(г.часов)} ч назад` : ' — когда ели, в истории нет'}${г.силыБыло !== null && г.силы !== null && г.силыБыло - г.силы >= 10 ? `; силы упали с ${г.силыБыло} до ${г.силы}` : ''}</span></p>` : '';

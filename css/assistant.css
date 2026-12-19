@@ -656,6 +656,23 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-card.is-live .is-iris { animation-play-state: running; }
 @media (prefers-reduced-motion: reduce) { .hud-as .hud-as-card .is-iris { animation: none; } .hud-as .hud-as-shot { transition: none; } }
 
+/* --- Правка сообщения: бумажка в форме реплики, хвостик со стороны говорящего --- */
+.hud-as-said { border-radius: 3px 14px 14px 14px; }
+.hud-as-said.is-mine { border-radius: 14px 3px 14px 14px; }
+.hud-as-more + .hud-as-said, .hud-as-said + .hud-as-said { margin-top: 8px; }
+.hud-as-said-list { display: grid; gap: 4px; }
+.hud-as-said-row { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 4px 8px; line-height: 1.5; overflow-wrap: anywhere; }
+.hud-as-said-row del { color: var(--as-old); text-decoration: line-through 1.5px; text-decoration-color: color-mix(in srgb, var(--as-old) 75%, transparent); }
+.hud-as .hud-as-num { display: inline-grid; place-items: center; min-width: 34px; min-height: 26px; margin: 0; padding: 0 7px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--kd, var(--as-lines)) 20%, transparent); color: inherit; font: inherit; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .15s ease-out, scale .15s ease-out; }
+.hud-as .hud-as-num:active { scale: .96; }
+.hud-modal.hud-as.hud-as-win.is-touch .hud-as-num { min-width: 44px; min-height: 44px; }
+.hud-as-win.is-touch .hud-as-said-row { align-items: center; }
+.hud-as .hud-as-card .is-said { stroke-dasharray: 1; animation: hud-as-said 1.5s ease-in-out infinite alternate paused; }
+@keyframes hud-as-said { from { stroke-dashoffset: 0; } to { stroke-dashoffset: .75; } }
+@media (hover: hover) and (pointer: fine) { .hud-as-card:hover .is-said { animation-play-state: running; } .hud-as .hud-as-num:hover { background: color-mix(in srgb, var(--kd, var(--as-lines)) 36%, transparent); } }
+.hud-as-card.is-live .is-said { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .hud-as .hud-as-card .is-said { animation: none; } .hud-as .hud-as-num { transition: none; } }
+
 /* --- Настройки: картотека с цветными закладками --- */
 .hud-as { --as-see: #7cc4f5; --as-lore: #f0b860; --as-mem: #f49ac1; --as-model: #bba6f8; --as-right: #8fdca8; --as-quick: #ffa488; --as-place: #74d6cf; --as-on: #15131b; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as { --as-see: #1463a0; --as-lore: #845506; --as-mem: #a32665; --as-model: #5a3fbd; --as-right: #1b6b3d; --as-quick: #a83f24; --as-place: #0c6764; --as-on: #fff; }
@@ -984,7 +1001,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 
 /* Карточки: у каждого дела свой цвет и подпись. */
 .hud-as-card { --kd: var(--as-model); font-size: 13px; line-height: 1.5; background: color-mix(in srgb, var(--kd) 9%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kd) 38%, transparent); }
-.hud-as-card.is-правка { --kd: var(--as-right); } .hud-as-card.is-лорбук { --kd: var(--as-lore); } .hud-as-card.is-память { --kd: var(--as-mem); } .hud-as-card.is-доступ { --kd: var(--as-quick); } .hud-as-card.is-след { --kd: var(--as-place); } .hud-as-card.is-строка { --kd: var(--as-see); } .hud-as-card.is-фото { --kd: var(--as-pics); }
+.hud-as-card.is-правка { --kd: var(--as-right); } .hud-as-card.is-лорбук { --kd: var(--as-lore); } .hud-as-card.is-память { --kd: var(--as-mem); } .hud-as-card.is-доступ { --kd: var(--as-quick); } .hud-as-card.is-след { --kd: var(--as-place); } .hud-as-card.is-строка { --kd: var(--as-see); } .hud-as-card.is-фото { --kd: var(--as-pics); } .hud-as-card.is-сообщение { --kd: var(--as-lines); }
 .hud-as-card-head { gap: 9px; }
 .hud-as-card-head > .hud-as-ico { width: 28px; height: 28px; border-radius: 9px; color: var(--as-on); background: var(--kd); }
 .hud-as-card-head > .hud-as-ico svg { width: 17px; height: 17px; }
