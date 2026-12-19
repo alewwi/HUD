@@ -12,6 +12,7 @@ export const МЕТКА_ФАЙЛА = 'tavernos-hud-settings';
 // каждую будущую сверку. hudFirstRun — свой первый запуск.
 // noFx — сила этого компьютера, а не вкус.
 const СЛУЖЕБНЫЕ = new Set(['savedAt', 'localOnly', 'keyTimes', 'hudFirstRun', 'noFx', 'assistantSettingsLog', 'assistantPromptLog', 'assistantMemory']);
+export const служебныйКлюч = (к) => СЛУЖЕБНЫЕ.has(к);
 const ЗАПРЕТНЫЕ = new Set(['__proto__', 'prototype', 'constructor']);
 // Вид, который живёт вне настроек: граница окна кастомизации, свёрнутая сцена,
 // виджеты архива.
@@ -85,8 +86,10 @@ export function разобратьФайл(текст, образец = {}) {
   const убрано = [];
   const чистые = вычистить(файл.settings, '', убрано);
   let пропущено = убрано.length;
-  for (const [к, з] of Object.entries(чистые)) {
+  for (const [к, сырое] of Object.entries(чистые)) {
     if (СЛУЖЕБНЫЕ.has(к)) continue;
+    // Ползунок панели кладёт значение строкой («100»): это то же число.
+    const з = typeof образец[к] === 'number' && typeof сырое === 'string' && /^-?\d+(?:\.\d+)?$/.test(сырое) ? Number(сырое) : сырое;
     // Тип — как у значения по умолчанию: строка вместо числа попадала прямо
     // в разметку панели (value="…"), «yes» вместо галочки, строка вместо
     // объекта вида роняла смену чата. У пустых по умолчанию — только объект

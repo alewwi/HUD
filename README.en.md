@@ -160,7 +160,7 @@ There are eighteen apps inside, and each is turned on separately (**🧩 What th
 - **You write yourself.** Answer in the chat as your hero: a text, a voice message, a photo, a poll, a reply to a message or a forward. The other side is played by the model in a separate short request, right in the phone, with no new message in the story chat. Don't like it? "Another reply".
 - **Calls.** "Call" — the model writes a short conversation at once. "Live call" — you speak yourself, line by line.
 - **Someone else's hand.** The owner fell asleep or left the phone on the table? Pick it up and write to their contacts in their name. They answer the owner and don't know it was you.
-- **Photos are really drawn.** The "Generate" button on a photo in a chat or in the Gallery builds a prompt from its description, and your image extension or SillyTavern's built-in generator draws it. You can dress the characters the way the card says and edit the prompt before sending.
+- **Photos are really drawn.** The "Generate" button on a photo in a chat or in the Gallery builds a prompt from its description, and your image extension or SillyTavern's built-in generator draws it. The photo shows the people named in its description (up to six), with their looks and clothes from the turn when it was taken. You can edit the prompt before sending — yourself or with the assistant.
 - **Wallet** — a bank with a card, payments, spending, income and a chart. A transfer also shows up in the chat itself.
 - **"On the way", "Food" and "Shop"** — taxis, couriers, parcels and emergency services on a live map. The model builds a menu and a catalog for the world of your story, and you order from your own phone. If an order has a note ("the buzzer is broken, call from the street"), it gets its own plate. The order sheet pulls up over the map and goes back down.
 - **"Home"** — the place, the meters and the utility bills. HUD counts the usage itself from the weather and from who stays the night. You can leave bills unpaid, but first come the warnings, then the power or the internet is cut off, and that gets into the story. Cut-offs are turned off in "🔌 Home debts".
@@ -689,6 +689,8 @@ Settings are grouped — expand the one you need. Below is the essential part of
 
 **❓ Assistant: pictures and files** — the paperclip by the input, Ctrl+V or drag and drop into the window. Only a model that can see pictures will see them. Files: text, PDF and other documents.
 
+**❓ Assistant: phone photos** — it sees photos from chats, the Gallery and messages and helps with the prompt: who is in the shot, looks, clothes, surroundings, wishes. It makes its suggestion as a card with the buttons "Fill in", "Edit", "Generate" and "Roll back". Open it with the "Ask the assistant" button in "Photo details" or in the prompt review window, or with the "Images" mode.
+
 **❓ Assistant: answer variants** — the round arrow under an answer asks for another variant, ‹ › flip through them. "Continue" finishes a broken-off answer. "Streaming" (⚙ → "Model") shows the answer as it is typed; you can stop it midway. "Wait for a reply, minutes" (same place) is for slow models: 0 — as long as the HUD waits, or your own number up to 30 minutes.
 
 **❓ Assistant: nothing gets lost** — your question is saved at once, and an unfinished one waits in the box. You can go to another chat while it thinks: you get a notice, and the answer waits in its own chat. If the page was reloaded before it answered, there is “Ask again” under the question.
@@ -704,6 +706,8 @@ Settings are grouped — expand the one you need. Below is the essential part of
 **🗄 Archive cache** (🧳 Save and move) — "Clear cache": removes saved archive reports and reaction marks; settings, themes and avatars stay.
 
 **💾 Settings file** — all HUD settings in one file: main settings, customization, your themes and stats, images. "Save to file" exports them, "Load from file" replaces the current ones and reloads the page. Chats and HUD records are not included. API keys and passwords stay out too: HUD does not store them, and if a key was pasted into a text field, that field is not saved.
+
+**↺ Restore earlier settings** — in the same place, under the settings file. Once a day HUD takes a snapshot of its general settings and keeps the last seven, plus one before every load of other settings. The window shows the date, the version and the number of differences. The look of separate chats does not change.
 
 **🧳 Before removing the extension** — a button next to the section below. Puts offloaded HUDs back into the open chat and removes service files from disk: offload files and this chat's chronicle. The chat and its HUD stay intact. If other chats of the character are offloaded, HUD names them and keeps the offload files.
 
@@ -760,7 +764,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `omegaverse` — **23.91.2-omega.1**
+Test branch `omegaverse` — **23.91.3-omega.1**
+
+- The assistant helps with photo prompts and opens on top of HUD windows. Photos show the people in the description, in the clothes of that turn. HUD records in the chat and the settings are also kept in a backup copy, and the player’s requests reach the model in every mode.
 
 - Conversations with the assistant are also kept in a backup copy: if they disappear from the chat file, HUD brings them back by itself.
 

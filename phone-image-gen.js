@@ -1,27 +1,41 @@
 // TavernOS HUD © 2026 alewwi — GNU AGPL-3.0, see LICENSE and NOTICE.md.
-import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.2-omega.1';
-import { settings } from './settings.js?v=23.91.2-omega.1';
-import { генераторФото, обновитьКнопкиФото, данныеКарточки, режимФото } from './photo-engine.js?v=23.91.2-omega.1';
-import { т } from './i18n.js?v=23.91.2-omega.1';
+import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.3-omega.1';
+import { settings } from './settings.js?v=23.91.3-omega.1';
+import { генераторФото, обновитьКнопкиФото, людиФото, ктоБудет, описаниеДляФорка, связьФото } from './photo-engine.js?v=23.91.3-omega.1';
+import { обликКадра, людиКарточки, окружениеХода } from './photo-origin.js?v=23.91.3-omega.1';
+import { естьЧеловек, тотЖе, сверкаИмён, годныйПромпт } from './photo-prompt.js?v=23.91.3-omega.1';
+import { разделЛюдей } from './photo-cast.js?v=23.91.3-omega.1';
+import { разделПромпта } from './photo-options.js?v=23.91.3-omega.1';
+import { окноПоверх } from './photo-window.js?v=23.91.3-omega.1';
+import { т } from './i18n.js?v=23.91.3-omega.1';
+import { имяИгрока } from './phone-owner.js?v=23.91.3-omega.1';
 
-import { имяИгрока } from './phone-owner.js?v=23.91.2-omega.1';
-import { namesLikelySame } from './names.js?v=23.91.2-omega.1';
-import { hudFilled, flattenFieldValue, снятьЗаглушки } from './utils.js?v=23.91.2-omega.1';
-import { фотоПоИмени } from './avatars.js?v=23.91.2-omega.1';
-import { имяФайлаСнимка } from './user-chat.js?v=23.91.2-omega.1';
+import { имяФайлаСнимка } from './user-chat.js?v=23.91.3-omega.1';
+
+export { обликКадра, людиКарточки };
 
 // Снимок получает только явно выбранные детали, без истории чата.
-export function параметрыКадра({ описание, автор, игрок, сообщение, адресатИгрок = false, окружение = '', имя = '', внешность = '', одежда = '' }) {
+export function параметрыКадра({ описание, автор, игрок, сообщение, адресатИгрок = false, окружение = '', имя = '', внешность = '', одежда = '', вКадре = [], только = false, люди = [], пожелания = '' }) {
   const детали = [описание.trim()];
   if (окружение.trim()) детали.push('Surroundings: ' + окружение.trim());
-  const облик = [внешность.trim(), одежда.trim() && 'Clothing: ' + одежда.trim()].filter(Boolean).join('; ');
-  if (облик) детали.push((имя.trim() || 'Subject') + ': ' + облик);
-  const фон = окружение.trim() && !облик;
+  // вКадре — кого выбрали в «Деталях кадра»: [{ имя, внешность, одежда }]; только — больше никого.
+  const ровно = v => String(v || '').trim();
+  const кто = (вКадре.length || только ? вКадре : [{ имя, внешность, одежда }])
+    .map(ч => ({ имя: ровно(ч.имя), облик: [ровно(ч.внешность), ровно(ч.одежда) && 'Clothing: ' + ровно(ч.одежда)].filter(Boolean).join('; ') })).filter(ч => ч.имя || ч.облик);
+  const имена = кто.map(ч => ч.имя).filter(Boolean), безОблика = кто.filter(ч => !ч.облик).map(ч => ч.имя);
+  if (только) детали.push(имена.length ? 'Only these people are in the photo: ' + имена.join(', ') : 'Nobody from the story is in the photo');
+  else if (безОблика.length) детали.push('In the picture: ' + безОблика.join(', '));
+  for (const ч of кто) if (ч.облик) детали.push((ч.имя || 'Subject') + ': ' + ч.облик);
+  // Вид места без людей. Назван человек — это снимок человека в этом месте.
+  const фон = окружение.trim() && !кто.length && !естьЧеловек(описание + '\n' + пожелания, люди.map(ч => ч.имя));
   return {
     kind: 'ig', author: автор, ak: игрок ? 'user' : 'contact:' + автор.trim().toLowerCase(),
     imgDesc: детали.join('\n'), mms: Boolean(сообщение && !игрок && адресатИгрок),
-    // Кого вписали в «Кто в кадре» вместе с внешностью — для референса лица (photo-engine.js).
-    ...(облик && имя.trim() ? { who: имя.trim() } : {}),
+    // Кого выбрали — для лиц и внешности (photo-prompt.js).
+    ...(имена.length ? { who: имена.length > 1 ? имена : имена[0] } : {}),
+    ...(только ? { only: true } : {}),
+    // Отдельно от описания: это указание, а не то, что снято (photo-prompt.js).
+    ...(ровно(пожелания) ? { wish: ровно(пожелания) } : {}),
     ...(фон ? { blog: true, framing: 'Photo of the surroundings, photographer behind the camera. Show only the described subjects' } : {}),
   };
 }
@@ -51,31 +65,48 @@ export function новаяКириллица(текст, исходный) {
   return словаКириллицы(текст).some(слово => !свои.has(слово));
 }
 
+/* Помощь ассистента: открыть его окно с этим снимком (index.js → render/assistant.js). */
+const ассистентЕсть = () => settings.enableAssistant !== false && typeof связьФото.ассистент === 'function';
+const ИСКРА = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M10.5 4.5c.8 4.6 2.6 6.4 7.2 7.2-4.6.8-6.4 2.6-7.2 7.2-.8-4.6-2.6-6.4-7.2-7.2 4.6-.8 6.4-2.6 7.2-7.2z"/><path d="M18.4 3.2c.35 1.9 1.1 2.65 3 3-1.9.35-2.65 1.1-3 3-.35-1.9-1.1-2.65-3-3 1.9-.35 2.65-1.1 3-3z"/></svg>';
+function кнопкаПомощи(куда, помочь) {
+  const к = document.createElement('button');
+  к.type = 'button';
+  к.className = 'hud-shot-help';
+  к.innerHTML = ИСКРА;
+  к.append(Object.assign(document.createElement('span'), { textContent: т('Помощь ассистента') }));
+  к.hidden = !ассистентЕсть();
+  к.onclick = помочь;
+  куда.append(к);
+  return к;
+}
+
+// Промпты, которые сейчас проверяют: адрес снимка → { текст, вписать(новый) }.
+const наПроверке = new Map();
+export const проверкаСнимка = метка => наПроверке.get(метка) || null;
+
 // Поле показываем перед самым запросом картинки, один раз до повторных попыток.
-function правкаПромпта(текст, signal, исходный = false) {
+function правкаПромпта(текст, signal, исходный = false, { метка = '', статус } = {}) {
   signal.throwIfAborted();
   return new Promise((resolve, reject) => {
-    const окно = document.createElement('dialog');
-    окно.className = 'hud-shot-review';
-    // Как и в «Деталях кадра»: клавиши до Таверны не доходят.
-    окно.addEventListener('keydown', (e) => e.stopPropagation());
+    const заголовок = исходный ? 'Описание до обработки в Phone-ST' : 'Промпт перед генерацией';
+    const окно = окноПоверх('hud-shot-review', т(заголовок), { метка: () => метка });
     const добавить = (tag, label) => {
       const el = document.createElement(tag);
       el.textContent = т(label);
       окно.append(el);
       return el;
     };
-    const заголовок = исходный ? 'Описание до обработки в Phone-ST' : 'Промпт перед генерацией';
-    окно.setAttribute('aria-label', т(заголовок));
     добавить('strong', заголовок);
-    добавить('small', исходный ? 'Эта версия Phone-ST не показывает готовый промпт. После подтверждения она дополнит описание.' : 'Проверьте текст. Настройки стиля и референсы могут передаваться отдельно.');
+    const пояснение = добавить('small', исходный ? 'Эта версия Phone-ST не показывает готовый промпт. После подтверждения она дополнит описание.' : 'Проверьте текст. Настройки стиля и референсы могут передаваться отдельно.');
+    if (!исходный) пояснение.className = 'is-about';
     const поле = добавить('textarea', '');
     поле.setAttribute('aria-label', т(заголовок));
     поле.value = текст;
+    if (метка && !исходный) кнопкаПомощи(окно, () => связьФото.ассистент({ метка }));
     const отмена = добавить('button', 'Отмена');
     const готово = добавить('button', 'Сгенерировать');
     отмена.type = готово.type = 'button';
-    готово.className = 'menu_button';
+    готово.className = 'is-main';
     const предупреждение = добавить('small', 'Введите промпт на английском языке без кириллицы.');
     поле.before(предупреждение);
     поле.oninput = () => {
@@ -87,40 +118,23 @@ function правкаПромпта(текст, signal, исходный = false
     поле.oninput();
     const закрыть = () => окно.close();
     отмена.onclick = закрыть;
-    готово.onclick = () => окно.close('ok');
+    готово.onclick = () => { статус?.(т('Генерирую фото…')); окно.close('ok'); };
+    const проверка = {
+      get текст() { return поле.value; },
+      вписать(новый) { поле.value = новый; поле.oninput(); поле.scrollTop = 0; },
+    };
     окно.onclose = () => {
       signal.removeEventListener('abort', закрыть);
-      окно.remove();
+      if (наПроверке.get(метка) === проверка) наПроверке.delete(метка);
       if (окно.returnValue === 'ok' && !signal.aborted) resolve(поле.value.trim());
       else reject(new DOMException(т('Генерация отменена'), 'AbortError'));
     };
-    document.body.append(окно);
-    try { окно.showModal(); } catch (e) { окно.remove(); reject(e); return; }
+    if (метка && !исходный) наПроверке.set(метка, проверка);
+    // Ход видно и на карточке ассистента: рисование ждёт не модель, а игрока.
+    статус?.(т('Промпт ждёт вашей проверки'));
+    окно.show(поле);
     signal.addEventListener('abort', закрыть, { once: true });
-    поле.focus();
   });
-}
-
-export function обликКадра(данные, имя, игрок) {
-  const люди = [...(данные?.characters || [])];
-  if (данные?.user && игрок) люди.push({ ...данные.user, Имя: игрок });
-  const ключ = s => String(s || '').trim().toLowerCase();
-  if (!ключ(имя)) return {};
-  let список = люди.filter(c => c?.Имя && ключ(c.Имя) === ключ(имя));
-  if (!список.length) список = люди.filter(c => c?.Имя && namesLikelySame(c.Имя, имя));
-  if (список.length !== 1) return {};
-  const c = список[0];
-  // «empty» схема ставит незаполненным полям: в промпт картинки такое слово не идёт.
-  const читать = v => { const текст = снятьЗаглушки(flattenFieldValue(v)).trim(); return hudFilled(текст) ? текст : ''; };
-  return { лицо: читать(c.Внешность ?? c.Ap), одежда: читать(c.Одежда ?? c.C) };
-}
-
-/** Кто как одет в этой карточке HUD — для «Одевать как в карточке» (photo-prompt.js). */
-export function людиКарточки(данные, игрок) {
-  const имена = [...new Set((данные?.characters || []).map(c => String(c?.Имя || '').trim()).filter(Boolean))].map(имя => [имя, false]);
-  if (данные?.user && игрок) имена.push([игрок, true]);
-  return имена.map(([имя, свой]) => ({ имя, игрок: свой || имя.toLowerCase() === String(игрок || '').trim().toLowerCase(), одежда: обликКадра(свой ? { user: данные.user } : { characters: данные.characters }, имя, игрок).одежда || '' }))
-    .filter(ч => ч.одежда);
 }
 
 // Детали кадра — своё окно, а не часть карточки: HUD перерисовывается, а
@@ -135,19 +149,44 @@ function местоДеталей(форма) {
   return [деталиЧатов.get(чат), адрес];
 }
 const деталиФормы = (форма) => { const [где, ключ] = местоДеталей(форма); return где.get(ключ); };
-
-export function показатьДеталиКадра(кнопка, отправитель, данные, игрок) {
-  const форма = кнопка.closest('.hud-message-photo-action, .hud-uc-sheet, .hud-pgl-item');
-  if (!форма || document.querySelector('dialog.hud-shot-dlg[open]')) return;
+function окноФормы(форма) {
   const [где, ключ] = местоДеталей(форма);
-  let окно = где.get(ключ);
-  if (!окно) где.set(ключ, окно = окноДеталей());
+  if (!где.has(ключ)) где.set(ключ, окноДеталей());
+  return где.get(ключ);
+}
+
+let открытыеДетали = null;
+let чатСлушаем = false;
+/** Чат сменился: окно о снимке прежнего чата закрываем. */
+function закрытьПриСменеЧата() {
+  const ctx = globalThis.SillyTavern?.getContext?.(), тип = ctx?.eventTypes?.CHAT_CHANGED ?? ctx?.event_types?.CHAT_CHANGED;
+  if (чатСлушаем || !тип || typeof ctx.eventSource?.on !== 'function') return;
+  чатСлушаем = true;
+  ctx.eventSource.on(тип, () => { if (открытыеДетали && !открытыеДетали.изЭтогоЧата()) открытыеДетали.close(); });
+}
+export function показатьДеталиКадра(кнопка, отправитель, игрок) {
+  const форма = кнопка.closest('.hud-message-photo-action, .hud-uc-sheet, .hud-pgl-item');
+  if (!форма) return;
+  закрытьПриСменеЧата();
+  const окно = окноФормы(форма);
+  // Другой снимок открывают карточкой ассистента: его окно встаёт вместо прежнего.
+  if (окно !== открытыеДетали) открытыеДетали?.close();
+  if (окно.open) { окно.show(); return; }
   const телефон = кнопка.closest('.hud-phone-emulator');
   окно.открыть({
-    форма, данные, игрок, кнопка,
+    форма, игрок, кнопка,
     автор: форма.dataset.shotAuthor || (форма.matches('.hud-pgl-item') ? телефон?.dataset.phoneOwner : отправитель) || '',
     место: телефон?.dataset.shotScene || '',
   });
+}
+
+/** Снимок формы для поиска хода, где он появился (photo-origin.js). Черновик снят сейчас. */
+function снимокФормы(форма) {
+  const описание = описаниеФормы(форма), д = форма.dataset;
+  if (форма.matches('.hud-uc-sheet')) return { вид: 'черновик', описание };
+  if (!форма.matches('.hud-pgl-item')) return { вид: 'сообщение', описание, время: д.shotTime || '', прежнее: д.shotWas || '' };
+  const второй = String(форма.closest('[data-phone-uid]')?.dataset.phoneUid || '').startsWith('phone2-');
+  return { вид: 'плитка', ключ: д.pglK || '', описание, время: д.pglTime || '', телефон: второй ? '2' : '1' };
 }
 
 /** Что нарисовано или будет нарисовано — чтобы в окне было видно, о каком снимке речь. */
@@ -159,10 +198,8 @@ function описаниеФормы(форма) {
 
 function окноДеталей() {
   const чат = метаФото();
-  let форма = null, данные = null, игрок = '', автоМесто = '';
-  const окно = document.createElement('dialog');
-  окно.className = 'hud-shot-dlg';
-  окно.setAttribute('aria-label', т('Детали кадра'));
+  let форма = null, игрок = '', автор = '', автоМесто = '';
+  const окно = окноПоверх('hud-shot-dlg', т('Детали кадра'), { мимо: true, метка: () => меткаФормы(формаСейчас()) });
   const сделать = (tag, куда, текст = '', класс = '') => {
     const el = document.createElement(tag);
     if (текст) el.textContent = т(текст);
@@ -173,6 +210,7 @@ function окноДеталей() {
   };
   const шапка = сделать('div', окно, '', 'hud-shot-dlg-head');
   сделать('strong', шапка, 'Детали кадра');
+  const помощь = кнопкаПомощи(шапка, () => { const метка = окно.метка(); if (метка) связьФото.ассистент({ метка }); else ходФото.textContent = т('Этого снимка сейчас нет на экране.'); });
   const крестик = сделать('button', шапка, '', 'hud-shot-dlg-x');
   крестик.textContent = '×';
   крестик.setAttribute('aria-label', т('Закрыть'));
@@ -192,32 +230,57 @@ function окноДеталей() {
     return el;
   };
 
-  // Человек
-  const человек = сделать('section', блок);
-  const строкаИмени = сделать('div', человек, '', 'hud-shot-dlg-who');
-  const фото = сделать('img', строкаИмени);
-  фото.alt = т('Аватарка HUD');
-  const имя = поле('input', 'Кто в кадре', строкаИмени);
-  const лицо = поле('textarea', 'Внешность или теги для генератора', человек);
-  const кнопкиЛица = сделать('div', человек, '', 'hud-shot-dlg-row');
-  const взятьЛицо = сделать('button', кнопкиЛица, 'Внешность из HUD');
-  const читать = сделать('button', кнопкиЛица, 'Описать аватарку');
-  const статус = сделать('small', человек);
-  статус.setAttribute('role', 'status');
-  const сохранить = поле('checkbox', 'Запомнить для этого имени в чате. Описание подставится при открытии деталей кадра.', человек);
-  const наряд = поле('textarea', 'Одежда на этом снимке', человек);
-  const взятьНаряд = сделать('button', сделать('div', человек, '', 'hud-shot-dlg-row'), 'Одежда из HUD');
-  сделать('small', человек, 'Если внешность и одежда пусты, имя не добавляется. Для NovelAI можно вписать теги через запятую.');
+  // Сверху и одной строкой: внизу длинного окна эти настройки не находили.
+  const ктоПишет = разделПромпта(блок, сделать, поле);
+
+  // Люди
+  const люди = разделЛюдей(блок, {
+    сделать, поле, чат, живо: () => метаФото() === чат, изменилось: () => окно.ход(),
+    угадать: люди => {
+      const описание = форма ? описаниеФормы(форма).trim() : '';
+      return описание ? ктоБудет(параметрыКадра({ описание, автор, игрок: тотЖе(автор, игрок), сообщение: !форма.matches('.hud-pgl-item'), адресатИгрок: !!форма.closest('[data-shot-player-chat="1"]'), люди }), люди) : null;
+    },
+  });
   // Место
   const место = сделать('section', блок);
-  const фон = поле('checkbox', 'Добавить окружение из этой карточки HUD', место);
+  const фон = поле('checkbox', 'Добавить место, время и погоду того же хода', место);
   const где = поле('textarea', 'Место, время и погода', место);
   где.parentElement.hidden = true;
   фон.onchange = () => { где.parentElement.hidden = !фон.checked; };
+  // Пожелания — указание текстовой модели, поэтому отдельно от описания снимка
+  const желания = сделать('section', блок);
+  const хочу = поле('textarea', 'Пожелания к кадру', желания);
+  хочу.placeholder = т('Например: снято снизу, тёплый вечерний свет, без улыбки');
+  сделать('small', желания, 'Ракурс, поза, свет, настроение, стиль или что исправить. Это важнее описания и карточки.');
   // Промпт и кто рисует
   const промпт = сделать('section', блок);
   const рисует = сделать('p', промпт, '', 'hud-shot-dlg-model');
   const формат = сделать('small', промпт);
+  // Свой промпт целиком: свёрнут, пока пуст
+  const свой = сделать('details', промпт, '', 'hud-shot-opts');
+  const верхСвоего = сделать('summary', свой);
+  сделать('span', верхСвоего, 'Готовый промпт');
+  const чейПромпт = сделать('small', верхСвоего);
+  const телоСвоего = сделать('div', свой, '', 'hud-shot-opts-body');
+  сделать('small', телоСвоего, 'Картинку нарисуют ровно по этому тексту, без запроса к текстовой модели. Людей, место и пожелания из этого окна HUD в него уже не добавит.');
+  const готовый = поле('textarea', 'Промпт на английском', телоСвоего);
+  готовый.rows = 5;
+  const неТот = сделать('small', телоСвоего, 'Нужен английский текст, без кириллицы.', 'hud-shot-dlg-warn');
+  const взятьПрошлый = сделать('button', сделать('div', телоСвоего, '', 'hud-shot-dlg-row'), 'Взять прошлый');
+  const прошлый = () => прошлыйПромпт(меткаФормы(формаСейчас() || форма)) || окно.прошлый || null;
+  готовый.oninput = () => {
+    const есть = готовый.value.trim();
+    чейПромпт.textContent = т(есть ? 'Рисуем по нему' : 'HUD составит сам');
+    неТот.hidden = годныйПромпт(есть);
+    взятьПрошлый.disabled = !прошлый() || прошлый().промпт === есть;
+    взятьПрошлый.title = прошлый() ? '' : т('Этот снимок ещё не рисовали');
+  };
+  взятьПрошлый.onclick = () => {
+    if (готовый.value.trim() && !confirm(т('Заменить содержимое поля прошлым промптом?'))) return;
+    готовый.value = прошлый().промпт;
+    готовый.oninput();
+    готовый.focus();
+  };
   const просмотр = поле('checkbox', 'Проверить промпт перед генерацией', промпт);
   сделать('small', промпт, 'Подготовка промпта может потребовать платного запроса к текстовой модели.');
 
@@ -227,63 +290,6 @@ function окноДеталей() {
   const готово = сделать('button', низ, 'Готово');
   const рисовать = сделать('button', низ, 'Сгенерировать', 'is-main');
 
-  const обликСейчас = () => обликКадра(данные, имя.value, игрок);
-  const взять = (кнопка, куда, ключ) => {
-    кнопка.onclick = () => {
-      const значение = обликСейчас()[ключ];
-      if (!значение) return;
-      if (куда.value.trim() && куда.value !== значение && !confirm(т('Заменить содержимое поля данными HUD?'))) return;
-      куда.value = значение;
-      куда.focus();
-    };
-  };
-  взять(взятьЛицо, лицо, 'лицо');
-  взять(взятьНаряд, наряд, 'одежда');
-  let читаем = false;
-  const доступное = () => {
-    const есть = обликСейчас();
-    взятьЛицо.disabled = читаем || !есть.лицо;
-    взятьНаряд.disabled = !есть.одежда;
-    const src = имя.value.trim() && фотоПоИмени(имя.value.trim());
-    фото.hidden = читать.hidden = !src;
-    if (src) { if (фото.getAttribute('src') !== src) фото.src = src; } else фото.removeAttribute('src');
-  };
-  const ключЛица = () => 'name:' + имя.value.trim().toLowerCase();
-  const сменитьИмя = () => {
-    наряд.value = '';
-    лицо.value = чат?.tavernosPhotoLooks?.[ключЛица()] || '';
-    сохранить.checked = !!лицо.value;
-    статус.textContent = '';
-    доступное();
-  };
-  имя.onchange = сменитьИмя;
-  читать.onclick = async () => {
-    if (!фото.complete || !фото.naturalWidth) { статус.textContent = т('Не удалось загрузить снимок'); return; }
-    if (!confirm(т('Отправить показанную аватарку модели, которая видит картинки? Запрос может быть платным. Проверьте описание перед генерацией.'))) return;
-    читаем = читать.disabled = имя.disabled = лицо.disabled = взятьЛицо.disabled = true;
-    окно.ход();
-    статус.textContent = т('Читаю аватарку…');
-    try {
-      const canvas = document.createElement('canvas');
-      const масштаб = Math.min(1, 512 / Math.max(фото.naturalWidth, фото.naturalHeight));
-      canvas.width = Math.max(1, Math.round(фото.naturalWidth * масштаб));
-      canvas.height = Math.max(1, Math.round(фото.naturalHeight * масштаб));
-      canvas.getContext('2d').drawImage(фото, 0, 0, canvas.width, canvas.height);
-      const api = await генераторФото();
-      if (метаФото() !== чат) return;
-      const текст = await api?.describeImage?.(canvas.toDataURL('image/jpeg', .9));
-      if (!текст?.trim()) throw new Error();
-      лицо.value = текст.trim();
-      статус.textContent = т('Оставьте только нужные черты внешности, уберите фон и одежду с аватарки.');
-    } catch {
-      статус.textContent = т('Не удалось описать аватарку: нужна модель, которая видит картинки. Черты можно вписать вручную.');
-    } finally {
-      читаем = читать.disabled = имя.disabled = лицо.disabled = false;
-      доступное();
-      окно.ход();
-    }
-  };
-
   // Форму могла заменить перерисовка HUD: ищем ту же по адресу.
   const формаСейчас = () => {
     if (форма?.isConnected) return форма;
@@ -291,23 +297,34 @@ function окноДеталей() {
     return (адрес && метаФото() === чат && document.querySelector(адрес)) || null;
   };
   /** Ход генерации этого снимка: пока рисуется, второй раз не запускаем. */
-  окно.ход = (ход = идутФото.get(адресФормы(форма))) => {
-    рисовать.disabled = читаем || !!ход?.идёт;
+  окно.ход = (ход = идутФото.get(меткаФормы(форма))) => {
+    рисовать.disabled = люди.читаем() || !!ход?.идёт;
     рисовать.textContent = формаСейчас()?.querySelector('[data-phone-generate]')?.textContent.trim() || т('Сгенерировать');
     ходФото.textContent = ход?.статус || '';
   };
-  окно.читаем = () => читаем;
-  окно.выбор = () => ({
-    просмотр: просмотр.checked, одежда: наряд.value.trim(), окружение: фон.checked ? где.value.trim() : '', имя: имя.value.trim(), внешность: лицо.value.trim(), сохранить: сохранить.checked,
-  });
-  окно.запомнить = ({ имя, внешность, сохранить }) => {
-    if (!чат || чат !== метаФото() || !имя || !сохранить) return;
-    const id = 'name:' + имя.toLowerCase();
-    чат.tavernosPhotoLooks ??= {};
-    if (внешность) чат.tavernosPhotoLooks[id] = внешность;
-    else delete чат.tavernosPhotoLooks[id];
-    const ctx = globalThis.SillyTavern.getContext();
-    ctx.saveMetadataDebounced?.();
+  окно.читаем = люди.читаем;
+  окно.изЭтогоЧата = () => метаФото() === чат;
+  окно.выбор = () => {
+    const текст = готовый.value.trim(), был = прошлый();
+    return { просмотр: просмотр.checked, окружение: фон.checked ? где.value.trim() : '', пожелания: хочу.value.trim(),
+      // Прошлый промпт или чуть поправленный: кто на снимке, уже известно.
+      готовый: текст ? { ...(был && почтиТот(был.промпт, текст) ? был : {}), промпт: текст } : null, ...люди.выбор() };
+  };
+  окно.запомнить = люди.запомнить;
+  /** Что сейчас в окне — для ассистента (assistant-photo.js). место — null, если его не добавляют. */
+  окно.состояние = () => ({ ...люди.состояние(), место: фон.checked ? где.value.trim() : null, пожелания: хочу.value.trim(), промпт: готовый.value.trim() });
+  /** Вписать за игрока: только названные поля. место: 'auto' — из хода снимка, null — не добавлять. */
+  окно.вписать = (з) => {
+    if (з.люди !== undefined || з.облики?.length) люди.вписать(з);
+    if (з.место !== undefined) {
+      фон.checked = !!з.место;
+      где.value = з.место && з.место !== 'auto' ? з.место : автоМесто;
+      фон.onchange();
+    }
+    if (з.пожелания !== undefined) хочу.value = з.пожелания;
+    if (з.промпт !== undefined) { готовый.value = з.промпт; свой.open = !!з.промпт; готовый.oninput(); }
+    // Окно открыто рядом с ассистентом: вписанное видно сразу.
+    if (окно.open) (з.промпт !== undefined ? свой : з.пожелания !== undefined ? желания : з.место !== undefined ? место : люди.раздел).scrollIntoView({ block: 'nearest' });
   };
 
   крестик.onclick = готово.onclick = () => окно.close();
@@ -317,35 +334,50 @@ function окноДеталей() {
     окно.close();
     пуск.click();
   };
-  // Нажатие мимо окна закрывает; выделение текста, которое закончилось снаружи, — нет.
-  let мимо = false;
-  окно.addEventListener('pointerdown', (e) => { мимо = e.target === окно; });
-  окно.addEventListener('click', (e) => { if (мимо && e.target === окно) окно.close(); });
-  // Клавиши до Таверны не доходят: стрелки листают у неё свайпы, Escape закрывает панели.
-  окно.addEventListener('keydown', (e) => e.stopPropagation());
-  окно.addEventListener('close', () => {
-    окно.remove();
+  окно.onclose = () => {
+    if (открытыеДетали === окно) открытыеДетали = null;
     const назад = формаСейчас()?.querySelector('[data-uc="shot-menu"][aria-expanded], [data-uc="shot-options"]');
     if (назад && document.activeElement === document.body) назад.focus({ preventScroll: true });
-  });
+  };
 
-  let первый = true;
+  // Место обновляем, пока его не правили руками.
+  const поставитьМесто = значение => {
+    if (где.value === автоМесто) где.value = значение;
+    автоМесто = значение;
+  };
+  const прочестьХод = async (место) => {
+    const моя = форма, снимок = снимокФормы(форма);
+    люди.очистить();
+    const итог = await людиФото(форма, снимок);
+    if (форма !== моя) return;
+    // Окружение — из того же хода, что и люди; не прочли его — из карточки на экране.
+    поставитьМесто(окружениеХода(итог.данные, { автор, игрок, время: снимок.время, описание: снимок.описание }) || место);
+    const сейчас = Number(форма.closest('.mes, .hud-side-mes')?.getAttribute('mesid'));
+    люди.наполнить({ данные: итог.данные, люди: итог.люди, игрок,
+      откуда: итог.ход >= 0 && итог.ход !== сейчас ? т('Внешность и одежда из хода') + ' #' + итог.ход + (итог.момент ? т(', когда сделан снимок') : '') + '.' : т('Внешность и одежда из этого хода.') });
+  };
+  /** Чей это снимок и что известно о его ходе. Ждать итога — когда нужны люди. */
+  окно.привязать = (открытие) => {
+    ({ форма, игрок, автор } = открытие);
+    return (окно.чтение = прочестьХод(открытие.место));
+  };
   окно.открыть = (открытие) => {
-    ({ форма, данные, игрок } = открытие);
+    const читаем = окно.привязать(открытие);
+    помощь.hidden = !ассистентЕсть();
+    готовый.oninput();
+    свой.open = !!готовый.value.trim();
     const описание = описаниеФормы(форма).trim();
     оСнимке.textContent = описание;
     оСнимке.hidden = !описание;
-    if (первый) { имя.value = открытие.автор; сменитьИмя(); первый = false; } else доступное();
-    // Место из карточки обновляем, пока его не правили руками.
-    if (где.value === автоМесто) где.value = открытие.место;
-    автоМесто = открытие.место;
-    // Пустое поле ничего не теряет: одежду из карточки HUD подставит сам (photo-engine.js).
-    наряд.placeholder = settings.photoOutfit !== false && режимФото() !== 'fork' ? т('Авто, из карточки') : '';
+    void читаем;
     окно.ход();
     // Кто рисует, проверяем заново при каждом открытии: расширение могли выключить, а форк — пропатчить.
     безПатча.hidden = true;
+    ктоПишет.показать(false);
     рисует.textContent = формат.textContent = '';
     void обновитьКнопкиФото().then(api => {
+      // Phone-ST пишет промпт сам, своей моделью.
+      ктоПишет.показать(!!api?.hudEngine);
       if (api?.hudEngine) {
         рисует.textContent = [т('Сейчас рисует') + ' ' + api.рисует, api.генератор].filter(Boolean).join(' · ');
         формат.textContent = т(api.самПишет ? 'SP Imagen сама перепишет промпт под свою модель.'
@@ -360,8 +392,8 @@ function окноДеталей() {
         : 'Phone-ST без патча HUD: пишите описание и детали кадра по-английски. Патч лежит в папке integrations/phone-st.');
       безПатча.hidden = false;
     }).catch(() => {});
-    document.body.append(окно);
-    окно.showModal();
+    открытыеДетали = окно;
+    окно.show();
     блок.scrollTop = 0;
   };
   return окно;
@@ -370,14 +402,15 @@ function окноДеталей() {
 const текстПатча = () => т('Для описания на русском нужен патч HUD для Phone-ST (integrations/phone-st). Генерация не запускалась.');
 
 export async function создатьФото(параметры, статус, signal, загрузить = генераторФото) {
-  const { описание, сообщение } = параметры;
-  if (!описание.trim()) throw new Error(т('Опишите, что должно быть на снимке'));
+  const { описание, сообщение, метка = '', отправлен } = параметры, готовый = параметры.готовый?.промпт ? параметры.готовый : null;
+  if (готовый && !годныйПромпт(готовый.промпт)) throw new Error(т('Готовый промпт в «Деталях кадра» должен быть на английском, без кириллицы.'));
+  if (!описание.trim() && !готовый) throw new Error(т('Опишите, что должно быть на снимке'));
   const api = await загрузить();
   if (!api) throw new Error(т('Для генерации фото нужно расширение для картинок, Image Generation Таверны или Phone-ST Ness Fork'));
   if (api.isImageGenAvailable && !await api.isImageGenAvailable()) throw new Error(api.почемуНельзя?.() || т('Настройте генерацию изображений в Phone-ST'));
   // Без патча русское описание форк не примет: говорим сразу, до окна проверки
   // и до любых платных запросов.
-  if (!api.supportsHudEnglishPrompt && /\p{Script=Cyrillic}/u.test(параметрыКадра(параметры).imgDesc)) throw new Error(текстПатча());
+  if (!api.supportsHudEnglishPrompt && !готовый && /\p{Script=Cyrillic}/u.test(параметрыКадра(параметры).imgDesc + (параметры.пожелания || ''))) throw new Error(текстПатча());
   signal.throwIfAborted();
   const ключ = 'hud-photo-' + (globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2));
   const отменить = () => api.cancelImageGen?.(ключ);
@@ -385,16 +418,33 @@ export async function создатьФото(параметры, статус, s
   try {
     const post = параметрыКадра(параметры);
     const options = { hudEnglishPrompt: true, phoneApp: сообщение ? 'list' : 'gallery' };
-    // Одежду вписали сами — карточка её не дополняет; имя стёрли — не знаем, чья она.
-    if (api.hudEngine) {
-      const вписана = String(параметры.одежда || '').trim(), чья = String(параметры.имя || '').trim().toLowerCase();
-      options.hudPeople = (параметры.люди || []).filter(ч => !вписана || (чья && ч.имя.toLowerCase() !== чья));
+    // Внешность или одежду вписали сами — карточка их не дополняет; имени нет — не знаем, чьи они.
+    const вписали = параметры.вКадре?.length || параметры.только ? параметры.вКадре || [] : [параметры];
+    const один = сверкаИмён((параметры.люди || []).map(ч => ч.имя));
+    const люди = (параметры.люди || []).map(ч => {
+      const в = вписали.find(в => !String(в.имя || '').trim() || один(в.имя, ч.имя));
+      if (!в) return ч;
+      const итог = { ...ч }, вписано = { облик: в.внешность, одежда: в.одежда };
+      for (const к in вписано) if (String(вписано[к] || '').trim()) delete итог[к];
+      return итог;
+    });
+    if (api.hudEngine) Object.assign(options, { hudPeople: люди, hudPromptSent: отправлен, ...(готовый ? { hudPrompt: готовый } : {}) });
+    else if (готовый && !api.supportsPromptReview) post.imgDesc = готовый.промпт;
+    else {
+      const облик = описаниеДляФорка(post, люди);
+      // Без патча форк русский текст не примет — тогда только описание снимка.
+      if (облик && (api.supportsHudEnglishPrompt || !/\p{Script=Cyrillic}/u.test(облик))) post.imgDesc += '\n' + облик;
+      if (post.wish) post.imgDesc += '\nWishes: ' + post.wish;
     }
-    if (параметры.просмотр) {
-      if (api.supportsPromptReview) options.reviewImagePrompt = (prompt, abort) =>
-        правкаПромпта(prompt, abort ? любойСигнал([signal, abort]) : signal);
-      else post.imgDesc = await правкаПромпта(post.imgDesc, signal, true);
-    }
+    const показать = (prompt, abort) => правкаПромпта(prompt, abort ? любойСигнал([signal, abort]) : signal, false, { метка, статус });
+    if (api.hudEngine) { if (параметры.просмотр) options.reviewImagePrompt = показать; }
+    // Phone-ST пишет промпт сам. Готовый встаёт на его место здесь; здесь же узнаём, что ушло рисовать.
+    else if (api.supportsPromptReview && (параметры.просмотр || готовый || отправлен)) options.reviewImagePrompt = async (prompt, abort) => {
+      const текст = готовый ? готовый.промпт : prompt, итог = параметры.просмотр ? await показать(текст, abort) : текст;
+      отправлен?.({ промпт: итог });
+      return итог;
+    };
+    else if (параметры.просмотр) post.imgDesc = await правкаПромпта(post.imgDesc, signal, true);
     if (!api.supportsHudEnglishPrompt && /\p{Script=Cyrillic}/u.test(post.imgDesc)) throw new Error(текстПатча());
     signal.throwIfAborted();
     const src = await api.generatePostImage(post, статус, ключ, options);
@@ -434,6 +484,30 @@ export function адресФормы(форма) {
   if (владелец && ЗНАКИ_КЛЮЧА.test(пункт) && ЗНАКИ_КЛЮЧА.test(владелец)) return `.hud-phone-emulator[data-wall-k="${владелец}"] .hud-pgl-item[data-pgl-k="${пункт}"]`;
   return '';
 }
+/** Имя снимка для ассистента: адрес, а у открытого черновика — 'draft'. */
+const меткаФормы = (форма) => адресФормы(форма) || (форма?.matches?.('.hud-uc-sheet') ? 'draft' : '');
+
+// Что ушло генератору в прошлый раз — в чате: поправить картинку можно и после перезагрузки.
+// Держим последние снимки, а не все: промпт длинный, а правят обычно свежее.
+const ПРОМПТОВ = 20;
+export function прошлыйПромпт(метка) {
+  const з = метаФото()?.tavernosPhotoPrompts?.[метка];
+  return з && typeof з.промпт === 'string' && з.промпт ? з : null;
+}
+function запомнитьПромпт(чат, метка, запись) {
+  if (!чат || метка === 'draft' || !метка) return;
+  const все = (чат.tavernosPhotoPrompts && typeof чат.tavernosPhotoPrompts === 'object') ? чат.tavernosPhotoPrompts : (чат.tavernosPhotoPrompts = {});
+  delete все[метка];
+  все[метка] = запись;
+  for (const к of Object.keys(все).slice(0, -ПРОМПТОВ)) delete все[к];
+  globalThis.SillyTavern?.getContext?.()?.saveMetadataDebounced?.();
+}
+/** Тот же промпт с правкой, а не другой: больше половины слов прежние. */
+function почтиТот(был, стал) {
+  const слова = т => new Set(т.toLowerCase().match(/[a-z]{3,}/g) || []), а = слова(был), б = слова(стал);
+  return [...а].filter(с => б.has(с)).length > Math.max(а.size, б.size) / 2;
+}
+
 // Идущие генерации по адресу формы: перерисованная форма не запускает вторую, платную.
 const идутФото = new Map();
 export const фотоИдёт = (форма) => { const а = адресФормы(форма); return !!а && идутФото.has(а); };
@@ -445,13 +519,12 @@ export const фотоИдёт = (форма) => { const а = адресФорм�
 // принять(файл, форма) — форма сейчас на экране или null.
 export async function создатьФотоВФорме(форма, параметры, принять, загрузить = генераторФото) {
   const кнопка = форма.querySelector('[data-phone-generate]');
-  const адрес = адресФормы(форма);
+  const адрес = адресФормы(форма), метка = меткаФормы(форма);
   if (!кнопка || кнопка.disabled || (адрес && идутФото.has(адрес))) return;
   const детали = деталиФормы(форма);
   if (детали?.читаем()) return;
   const выбор = детали?.выбор() || {};
   const адресатИгрок = !!форма.closest('[data-shot-player-chat="1"]');
-  const люди = людиКарточки(данныеКарточки(форма), имяИгрока());
   const контроллер = new AbortController();
   const чат = метаФото();
   const тотЖеЧат = () => чат === метаФото();
@@ -462,7 +535,7 @@ export async function создатьФотоВФорме(форма, парам�
   };
   const ход = { статус: т('Генерирую фото…'), идёт: true };
   const показать = () => {
-    if (тотЖеЧат()) деталиФормы(форма)?.ход(ход);
+    if (тотЖеЧат()) { деталиФормы(форма)?.ход(ход); for (const f of следят) f(метка, ход); }
     const ф = текущая();
     if (!ф) return;
     const к = ф.querySelector('[data-phone-generate]');
@@ -472,7 +545,7 @@ export async function создатьФотоВФорме(форма, парам�
     const с = ф.querySelector('[data-phone-gen-status]');
     if (с && с.textContent !== ход.статус) с.textContent = ход.статус;
   };
-  if (адрес) идутФото.set(адрес, ход);
+  if (метка) идутФото.set(метка, ход);
   // Явная отмена хозяином формы (лист черновика закрыли «Отменой» или тапом мимо).
   форма.__отменитьФото = () => контроллер.abort();
   const наблюдение = new MutationObserver(() => {
@@ -482,7 +555,15 @@ export async function создатьФотоВФорме(форма, парам�
   наблюдение.observe(document.body, { childList: true, subtree: true });
   показать();
   try {
-    const файл = await создатьФото({ люди, ...параметры, ...выбор, адресатИгрок }, текст => {
+    // Люди — из хода, где снимок появился, а не из последнего (photo-origin.js).
+    const { люди } = await людиФото(форма, снимокФормы(форма));
+    const отправлен = з => {
+      if (!тотЖеЧат()) return;
+      const окно = деталиФормы(форма);
+      if (окно) окно.прошлый = з;
+      запомнитьПромпт(чат, метка, з);
+    };
+    const файл = await создатьФото({ люди, ...параметры, ...выбор, адресатИгрок, метка, отправлен }, текст => {
       if (typeof текст === 'string') { ход.статус = текст; показать(); }
     }, контроллер.signal, загрузить);
     if (!тотЖеЧат()) return;
@@ -494,8 +575,81 @@ export async function создатьФотоВФорме(форма, парам�
   } finally {
     наблюдение.disconnect();
     delete форма.__отменитьФото;
-    if (адрес) идутФото.delete(адрес);
+    if (идутФото.get(метка) === ход) идутФото.delete(метка);
     ход.идёт = false;
     if (тотЖеЧат()) показать();
   }
+}
+
+/* --- Снимки на экране — ассистенту (assistant-photo.js) ------------------------------- */
+
+const следят = new Set();
+/** f(метка, { статус, идёт }) — ход генерации любого снимка. → снять. */
+export function следитьЗаФото(f) { следят.add(f); return () => следят.delete(f); }
+
+const ФОРМЫ = '.hud-message-photo-action, .hud-pgl-item:not(.is-saved), .hud-uc-sheet';
+const естьПуск = форма => !!форма.querySelector('[data-phone-generate]');
+/** Форма снимка по метке — в самой новой карточке. */
+export function найтиФорму(метка) {
+  if (метка === 'draft') return [...document.querySelectorAll('.hud-uc-sheet')].filter(естьПуск).at(-1) || null;
+  if (!/^\.hud-(?:message-photo-action|phone-emulator)\[[^\n]{1,260}$/.test(String(метка || ''))) return null;
+  const найти = () => [...document.querySelectorAll(метка)].at(-1) || null;
+  try { return найти() || (связьФото.телефоны?.(), найти()); } catch (_) { return null; }
+}
+const авторФормы = (форма) => форма.dataset.shotAuthor || (форма.matches('.hud-pgl-item') ? форма.closest('.hud-phone-emulator')?.dataset.phoneOwner : имяИгрока()) || '';
+/** Адрес нарисованной картинки: в сообщении — img, в «Галерее» — фон плитки (render/phone-settings.js). */
+function картинкаФормы(форма) {
+  if (форма.matches('.hud-message-photo-action')) {
+    const снимок = форма.parentElement?.querySelector('.hud-msg-photo');
+    // Адрес известен раньше, чем картинка загрузится.
+    return снимок?.querySelector('img')?.src || снимок?.dataset.mediaSrc || '';
+  }
+  if (форма.matches('.hud-uc-sheet')) return форма.querySelector('.hud-uc-preview:not([hidden]) img')?.src || '';
+  const плитка = форма.querySelector('.hud-pgl-ph');
+  return (плитка && /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(плитка).backgroundImage)?.[1]) || '';
+}
+/** Что за снимок: { метка, вид, описание, подпись, время, автор, владелец, картинка, идёт, статус }. */
+export function сведенияСнимка(форма) {
+  const с = снимокФормы(форма), метка = меткаФормы(форма), ход = идутФото.get(метка);
+  return { метка, вид: с.вид, описание: с.описание.trim(), подпись: форма.dataset.shotCap || '', время: с.время || '', автор: авторФормы(форма),
+    владелец: форма.closest('.hud-phone-emulator')?.dataset.phoneOwner || '', картинка: картинкаФормы(форма), идёт: !!ход?.идёт, статус: ход?.статус || форма.querySelector('[data-phone-gen-status]')?.textContent || '' };
+}
+/** Снимки, которые сейчас можно нарисовать: новые карточки — раньше, каждый снимок — один раз. */
+export function снимкиНаЭкране(сколько = 25) {
+  try { связьФото.телефоны?.(); } catch (e) { console.warn('[TavernOS HUD] вкладка телефона для ассистента', e); }
+  const были = new Set(), out = [];
+  const карточки = new Map();
+  for (const ф of document.querySelectorAll(ФОРМЫ)) {
+    const к = ф.closest('.mes, .hud-side-mes');
+    if (естьПуск(ф)) карточки.set(к, [...(карточки.get(к) || []), ф]);
+  }
+  for (const формы of [...карточки.values()].reverse()) {
+    // В переписке новое снизу, в «Галерее» — сверху.
+    for (const ф of [...формы.filter(ф => !ф.matches('.hud-pgl-item')).reverse(), ...формы.filter(ф => ф.matches('.hud-pgl-item'))]) {
+      const метка = меткаФормы(ф);
+      if (!метка || были.has(метка) || out.length >= сколько) continue;
+      были.add(метка);
+      out.push(ф);
+    }
+  }
+  return out;
+}
+/** Окно «Детали кадра» этого снимка с прочитанными людьми — не показывая его. null — снимка на экране нет. */
+export async function деталиСнимка(метка) {
+  const форма = найтиФорму(метка);
+  if (!форма) return null;
+  const окно = окноФормы(форма);
+  // Окно сейчас перед игроком и заполняется им: перечитывать людей у него под руками нельзя.
+  if (окно.open) await окно.чтение;
+  else await окно.привязать({ форма, игрок: имяИгрока(), автор: авторФормы(форма), место: форма.closest('.hud-phone-emulator')?.dataset.shotScene || '' });
+  return окно;
+}
+/** Окно этого снимка, если его уже открывали или заполняли; новое не создаёт. */
+export function деталиЕсли(метка) { const форма = найтиФорму(метка); return (форма && деталиФормы(форма)) || null; }
+/** Открыть «Детали кадра» / запустить рисование — теми же кнопками, что нажала бы она сама. */
+export function нажатьУСнимка(метка, что) {
+  const к = найтиФорму(метка)?.querySelector(что === 'детали' ? '[data-uc="shot-options"]' : '[data-phone-generate]');
+  if (!к || к.disabled) return false;
+  к.click();
+  return true;
 }

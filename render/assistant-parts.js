@@ -3,8 +3,8 @@
 // Мелочи окна ассистента: значки, узлы, права. Общие у самого окна
 // (render/assistant.js) и его панелей (render/assistant-menu.js).
 
-import { settings, меньшеДвижения } from '../settings.js?v=23.91.2-omega.1';
-import { т } from '../i18n.js?v=23.91.2-omega.1';
+import { settings, меньшеДвижения } from '../settings.js?v=23.91.3-omega.1';
+import { т } from '../i18n.js?v=23.91.3-omega.1';
 
 export const ПРАВА = [['ask', 'спрашивать'], ['allow', 'разрешать'], ['deny', 'нельзя']];
 export const легкоЧитать = () => settings.assistantEasyRead === 'on' || (settings.assistantEasyRead !== 'off' && settings.settingsEasyRead === true);
@@ -49,6 +49,8 @@ export const ЗНАЧКИ = {
   лорбук: SVG('<path d="M12 6.4C10 4.9 7 4.5 4 4.9v13.6c3-.4 6 0 8 1.5"/><path class="hud-as-mv is-page" d="M12 6.4c2-1.5 5-1.9 8-1.5v13.6c-3-.4-6 0-8 1.5z"/>'),
   // Узелок на память: бант.
   память: SVG('<g class="hud-as-mv is-bow"><path d="M12 10.5C10 6 3.5 5 3.5 9.2S9.6 13.6 12 10.5zM12 10.5c2-4.5 8.5-5.5 8.5-1.3s-6.1 4.4-8.5 1.3z"/><path d="M11 12.2 7.8 20M13 12.2l3.2 7.8"/></g>'),
+  // Камера: лепестки диафрагмы поворачиваются.
+  фото: SVG('<path d="M4 8h3.600L9 5.500h6L16.400 8H20a1 1 0 0 1 1 1v9.500a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.500" r="4"/><path class="hud-as-mv is-iris" d="M12 9.500l1.700 3.200M16 13.500l-3.600.100M12 17.500l-1.700-3.200M8 13.500l3.600-.1"/>'),
   скрепка: SVG('<path class="hud-as-mv is-clip" d="M20 11.2l-8.3 8.3a5 5 0 0 1-7.1-7.1L13.2 3.9a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.5a1.7 1.7 0 0 1-2.4-2.4l7.7-7.6"/>', 22),
   файл: SVG('<path d="M6 3.5h7.5L18.5 8.5v12H6z"/><path d="M13.2 3.8v5h5M9 13h6M9 16.5h4"/>'),
   поиск: SVG('<circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l5.3 5.3"/>', 18),
@@ -149,6 +151,8 @@ const РИСУНКИ = {
   find: РИС('<g class="hud-as-mv is-look"><circle class="f" cx="13.5" cy="13.5" r="8.5"/><path d="M20 20l8 8"/><path d="M11.3 11.5a2.400 2.400 0 1 1 3.5 2.100c-.9.5-1.3.9-1.3 1.700M13.5 18.3v.1"/></g>'),
   // Реплика в кавычках.
   lines: РИС('<path class="f" d="M4 9a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9l-6 5v-5H8a4 4 0 0 1-4-4z"/><path class="hud-as-mv is-pop" d="M14 10l-3.5 3.5L14 17M21 10l-3.5 3.5L21 17"/>'),
+  // Снимок в рамке: солнце поднимается над горами.
+  pics: РИС('<rect class="f" x="4" y="5.500" width="24" height="21" rx="4"/><circle class="hud-as-mv is-sun" cx="21.500" cy="12" r="2.400"/><path d="M4.500 23l7-7.500 5 5 3.500-3.500 7.500 6.500"/>'),
   // Рычажки.
   set: РИС('<path d="M9 4v24M23 4v24"/><circle class="f is-solid hud-as-mv is-up" cx="9" cy="20" r="4"/><circle class="f is-solid hud-as-mv is-down" cx="23" cy="11.5" r="4"/>'),
 };
