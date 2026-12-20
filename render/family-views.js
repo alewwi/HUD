@@ -10,9 +10,9 @@
 // сверх прежнего. Оформление — css/family-views.css; движение — только под
 // курсором или после касания.
 
-import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.4';
-import { гдеПравка } from '../edit-mark.js?v=23.91.4';
-import { settings } from '../settings.js?v=23.91.4';
+import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.5';
+import { гдеПравка } from '../edit-mark.js?v=23.91.5';
+import { settings } from '../settings.js?v=23.91.5';
 
 // Выбранный вид семейного блока. Список видов — в views.js (ВИДЫ_БЛОКОВ);
 // здесь только проверка по своему списку, чтобы не тянуть views.js по кругу
