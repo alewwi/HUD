@@ -377,6 +377,7 @@
 .hud-as-more { display: block; margin-top: 4px; padding: 5px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; opacity: .8; cursor: pointer; }
 .hud-as-miss { margin: 0 0 0 34px; font-size: 12px; line-height: 1.45; opacity: .75; }
 .hud-as-pin { display: flex; align-items: center; gap: 8px; min-height: 32px; margin-top: 8px; font-size: 12.5px; cursor: pointer; }
+.hud-as-pin + .hud-as-pin { margin-top: 0; }
 .hud-as-pin input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--hud-accent, #8c5ad2); }
 
 /* Настройка: сейчас → станет. */

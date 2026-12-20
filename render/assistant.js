@@ -1,4 +1,4 @@
-import { forAssistant } from '../hud-diagnostics.js?v=23.91.4-species.1';
+import { forAssistant } from '../hud-diagnostics.js?v=23.91.5-species.1';
 // hud-manager/render/assistant.js
 //
 // «Ассистент»: помощник к истории и HUD прямо из карточки.
@@ -21,40 +21,40 @@ import { forAssistant } from '../hud-diagnostics.js?v=23.91.4-species.1';
 // (window.__tavernOSHudOwn): перехват запросов в index.js пропускает его как есть,
 // не путая с ответом модели, который в эту минуту может писаться в чат.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.4-species.1';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.91.4-species.1';
-import { settings } from '../settings.js?v=23.91.4-species.1';
-import { заменитьHudБлоки } from '../hud-block.js?v=23.91.4-species.1';
-import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.91.4-species.1';
-import { промптСейчас } from './assistant-prompt-edit.js?v=23.91.4-species.1';
-import { английский, т, тМодели } from '../i18n.js?v=23.91.4-species.1';
-import { оценкаТокенов, коротко } from '../token-budget.js?v=23.91.4-species.1';
-import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.91.4-species.1';
-import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.91.4-species.1';
-import { основы, совпало } from '../assistant-trace.js?v=23.91.4-species.1';
-import * as Ядро from '../assistant-core.js?v=23.91.4-species.1';
-import * as Запас from '../assistant-keep.js?v=23.91.4-species.1';
-import * as Копия from '../assistant-backup.js?v=23.91.4-species.1';
-import * as Настройки from '../assistant-settings.js?v=23.91.4-species.1';
-import * as Запрос from '../assistant-request.js?v=23.91.4-species.1';
-import * as Лор from '../assistant-lore.js?v=23.91.4-species.1';
-import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.91.4-species.1';
-import * as Память from '../assistant-memory.js?v=23.91.4-species.1';
-import * as Чат from '../assistant-messages.js?v=23.91.4-species.1';
-import * as Файлы from '../assistant-files.js?v=23.91.4-species.1';
-import * as Фото from '../assistant-photo.js?v=23.91.4-species.1';
-import { следитьЗаФото, проверкаСнимка } from '../phone-image-gen.js?v=23.91.4-species.1';
-import { снимокВОкне, фокусОкну, потесниться } from '../photo-window.js?v=23.91.4-species.1';
-import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.91.4-species.1';
-import { участникиГруппы } from '../group-cards.js?v=23.91.4-species.1';
-import { проПропуски } from '../assistant-fill.js?v=23.91.4-species.1';
-import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.91.4-species.1';
-import { меню, сколькоHUD } from './assistant-menu.js?v=23.91.4-species.1';
-import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.91.4-species.1';
-import * as Режимы from '../assistant-modes.js?v=23.91.4-species.1';
-import { картаЛорбука, картаПамяти, картаФото, картаСообщения, отличиеЛора, отличиеСообщения } from './assistant-cards.js?v=23.91.4-species.1';
-import * as Код from './assistant-code.js?v=23.91.4-species.1';
-import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.91.4-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.5-species.1';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.91.5-species.1';
+import { settings } from '../settings.js?v=23.91.5-species.1';
+import { заменитьHudБлоки } from '../hud-block.js?v=23.91.5-species.1';
+import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.91.5-species.1';
+import { промптСейчас } from './assistant-prompt-edit.js?v=23.91.5-species.1';
+import { английский, т, тМодели } from '../i18n.js?v=23.91.5-species.1';
+import { оценкаТокенов, коротко } from '../token-budget.js?v=23.91.5-species.1';
+import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.91.5-species.1';
+import { запомнитьВопрос, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.91.5-species.1';
+import { основы, совпало } from '../assistant-trace.js?v=23.91.5-species.1';
+import * as Ядро from '../assistant-core.js?v=23.91.5-species.1';
+import * as Запас from '../assistant-keep.js?v=23.91.5-species.1';
+import * as Копия from '../assistant-backup.js?v=23.91.5-species.1';
+import * as Настройки from '../assistant-settings.js?v=23.91.5-species.1';
+import * as Запрос from '../assistant-request.js?v=23.91.5-species.1';
+import * as Лор from '../assistant-lore.js?v=23.91.5-species.1';
+import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.91.5-species.1';
+import * as Память from '../assistant-memory.js?v=23.91.5-species.1';
+import * as Чат from '../assistant-messages.js?v=23.91.5-species.1';
+import * as Файлы from '../assistant-files.js?v=23.91.5-species.1';
+import * as Фото from '../assistant-photo.js?v=23.91.5-species.1';
+import { следитьЗаФото, проверкаСнимка } from '../phone-image-gen.js?v=23.91.5-species.1';
+import { снимокВОкне, фокусОкну, потесниться } from '../photo-window.js?v=23.91.5-species.1';
+import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.91.5-species.1';
+import { участникиГруппы } from '../group-cards.js?v=23.91.5-species.1';
+import { проПропуски } from '../assistant-fill.js?v=23.91.5-species.1';
+import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.91.5-species.1';
+import { меню, сколькоHUD } from './assistant-menu.js?v=23.91.5-species.1';
+import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.91.5-species.1';
+import * as Режимы from '../assistant-modes.js?v=23.91.5-species.1';
+import { картаЛорбука, картаПамяти, картаФото, картаСообщения, отличиеЛора, отличиеСообщения } from './assistant-cards.js?v=23.91.5-species.1';
+import * as Код from './assistant-code.js?v=23.91.5-species.1';
+import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.91.5-species.1';
 
 export { ПРОМПТ_АССИСТЕНТА };
 
@@ -1585,10 +1585,19 @@ function новыйЛист(сессия) {
       л.append(булавка, эл('span', '', т('📌 Закрепить, чтобы модель не переписала')));
       у.append(л);
     }
+    // Тот же текст в прошлых ответах (edit-past.js): останется там — вернётся после «Перегенерировать».
+    let назад = null;
+    if (к.прошлые && к.прошлые.n && к.статус === 'ждёт') {
+      const л = эл('label', 'hud-as-pin hud-as-past');
+      назад = document.createElement('input'); назад.type = 'checkbox'; назад.checked = !!к.прошлые.вкл;
+      л.append(назад, эл('span', '', т(`Исправить и в прошлых ответах: ${к.прошлые.n}`)));
+      л.title = т('Тот же текст стоит и там. Останется — после «Перегенерировать» может вернуться.');
+      у.append(л);
+    }
     у.append(низ);
     const нарисовать = () => {
       у.dataset.state = к.статус;
-      у.querySelector('.hud-as-pin')?.toggleAttribute('hidden', к.статус !== 'ждёт');
+      у.querySelectorAll('.hud-as-pin').forEach(л => л.toggleAttribute('hidden', к.статус !== 'ждёт'));
       const з = к.журнал ? поЖурналу(к.журнал) : null;
       if (к.статус === 'ждёт') {
         низ.replaceChildren(кнопка('hud-as-btn is-main', к.вид === 'замена' && пустоБыло(к) ? 'Дописать' : { замена: 'Исправить', удалить: 'Убрать', добавить: 'Добавить' }[к.вид], () => принять()), кнопка('hud-as-btn', 'Не надо', () => { к.статус = 'отклонено'; хранить(); нарисовать(); обновитьВсе(); }));
@@ -1602,7 +1611,7 @@ function новыйЛист(сессия) {
         низ.append(кнопка('hud-as-btn is-undo', 'Откатить', (кн) => отката(з, кн)));
       } else строкаИтога(у, з ? 'Откачено: в HUD снова как было' : 'Исправлено, но запись об этом уже стёрлась: вернуть можно через «↶»');
     };
-    const принять = () => сделать(у, низ, к, () => Ядро.применить(к, { закреп: !!(булавка && булавка.checked) }), нарисовать);
+    const принять = () => сделать(у, низ, к, () => Ядро.применить(к, { закреп: !!(булавка && булавка.checked), ...(назад ? { прошлые: назад.checked } : {}) }), нарисовать);
     нарисовать();
     у.__правка = { у, к, принять, нарисовать };
     куда.append(у);

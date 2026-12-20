@@ -121,7 +121,7 @@ A separate tab for everyone the model described in the turn:
 - **Living details** — the model shows hunger, thirst, tiredness, stress, pain, cold and heat indoors, cycle phases, pregnancy and breastfeeding through small signs in the character's own manner instead of naming them: the strongest first, only what fits the scene, with pauses. How often is up to you: rarer, normal, more often or your own number (**🧩 What the HUD will show → 💊 Body and health → 🌿 Living details**). A separate checkbox adds **living details in intimacy**: desire, the body close to orgasm, a long scene, "after".
 - **Illnesses and injuries** — stage, symptoms, treatment and a recovery bar; body marks with a healing timer.
 - **Shared memories** — accumulate across turns: the same memory reworded isn't duplicated.
-- **Editing with the pencil** — the ✎ button in the card header: tap any field, plate or phone message and fix it right there. Almost everything can be edited, and where there is nothing to edit, HUD explains why. 📌 pins a field: the model can no longer rewrite it.
+- **Editing with the pencil** — the ✎ button in the card header: tap any field, plate or phone message and fix it right there. Almost everything can be edited, and where there is nothing to edit, HUD explains why. 📌 pins a field: the model can no longer rewrite it. "Fix it in earlier replies too" removes the same text from there as well, so "Regenerate" doesn't bring it back.
 
 <details><summary>📷 The whole character tab</summary>
 
@@ -767,7 +767,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.4-species.1**
+Test branch `species` — **23.91.5-species.1**
+
+- What you erase in HUD no longer comes back after “Regenerate”: an edit with ✎ or the assistant also goes into the earlier replies that have the same text.
 
 - The assistant edits chat messages: corrects a word, rewrites, extends, inserts, hides or deletes, with a card and an undo. “Accept all” and long chats are faster, and HUD edits in a big chat are no longer lost while saving.
 
