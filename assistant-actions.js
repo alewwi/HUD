@@ -10,13 +10,15 @@
 // ничего не меняется. У правки обязательно прежний текст: не совпал с тем, что
 // стоит в HUD, — правка не предлагается. Разрешение даёт только игрок кнопкой.
 
-import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.91.4-omega.1';
-import { namesLikelySame } from './names.js?v=23.91.4-omega.1';
-import { МЕТКИ, стадияБолезни } from './codes.js?v=23.91.4-omega.1';
-import { новоеМесто, видПункта } from './assistant-fill.js?v=23.91.4-omega.1';
-import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.91.4-omega.1';
-import { разобратьСообщения, ПРАВИЛА_СООБЩЕНИЙ } from './assistant-messages.js?v=23.91.4-omega.1';
-import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.91.4-omega.1';
+import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.91.5-omega.1';
+import { namesLikelySame } from './names.js?v=23.91.5-omega.1';
+import { МЕТКИ, стадияБолезни } from './codes.js?v=23.91.5-omega.1';
+import { новоеМесто, видПункта } from './assistant-fill.js?v=23.91.5-omega.1';
+import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.91.5-omega.1';
+import { разобратьСообщения, ПРАВИЛА_СООБЩЕНИЙ } from './assistant-messages.js?v=23.91.5-omega.1';
+import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.91.5-omega.1';
+import { местаКуска, прибрать } from './edit-past.js?v=23.91.5-omega.1';
+export { местаКуска };
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const копия = (v) => JSON.parse(JSON.stringify(v));
@@ -215,7 +217,7 @@ export function разобратьПредложения(ответ) {
   if (р.оборван) { const где = Object.keys(р.значение).at(-1); if (где === 'photo') фото = фото.slice(0, -1); else if (где === 'memory') память = память.slice(0, -1); else if (где === 'quotes') цитаты = цитаты.slice(0, -1); else if (где === 'settings') настройки = настройки.slice(0, -1); else if (где === 'edits') правки = правки.slice(0, -1); }
   итог.сломано = р.оборван || !!обрывок;
   итог.правки = правки.filter(п => объект(п) && typeof п.path === 'string' && Object.hasOwn(п, 'new'))
-    .map(п => ({ path: п.path, old: текстом(п.old), new: текстом(п.new), why: typeof п.why === 'string' ? п.why.trim().slice(0, 300) : '' }))
+    .map(п => ({ path: п.path, old: текстом(п.old), new: текстом(п.new), why: typeof п.why === 'string' ? п.why.trim().slice(0, 300) : '', ...(/^(?:true|false)$/i.test(String(п.past)) ? { past: /^true$/i.test(String(п.past)) } : {}) }))
     .slice(0, ПРАВОК_НЕ_БОЛЬШЕ);
   const коротко = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
   итог.настройки = настройки.filter(объект)
@@ -248,23 +250,7 @@ function* листья(v, путь = []) {
   else if (Array.isArray(v)) for (let i = 0; i < v.length; i++) yield* листья(v[i], [...путь, i]);
   else if (v && typeof v === 'object') for (const к of Object.keys(v)) yield* листья(v[к], [...путь, к]);
 }
-const экран = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-// Кусок текста с любыми пробелами и кавычками — где он стоит в строке.
-export function местаКуска(строка, кусок) {
-  const к = String(кусок).trim();
-  if (!к) return [];
-  const рисунок = экран(к).replace(/\s+/g, '\\s+').replace(/[«»“”„"]/g, '[«»“”„"]').replace(/[‘’`´']/g, "[‘’`´']").replace(/[–—−-]/g, '[–—−-]').replace(/[её]/gi, '[её]');
-  return [...String(строка).matchAll(new RegExp(рисунок, 'giu'))].map(m => ({ от: m.index, до: m.index + m[0].length }));
-}
 const МЕТКА = /^\s*([a-z][a-z0-9]{1,4})\s*:\s*([\s\S]*)$/;
-// После вырезанного куска: без пустых пунктов, меток без значения и висячих знаков.
-function прибрать(s) {
-  // Записи через «|» («nm: порез; … | nm: мигрень; …»): вырезанная уходит вместе с чертой. У «кто | что | срок» место пустой части важно — их не трогаем.
-  const записи = s.split('|');
-  if (записи.length > 1 && записи.every(з => !з.trim() || МЕТКА.test(з))) return записи.map(прибрать).filter(Boolean).join(' | ');
-  const пункты = s.split(';').map(x => x.replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').replace(/[ \t]+([,.])/g, '$1').replace(/,(?:\s*,)+/g, ',').replace(/^[\s,]+|[\s,]+$/g, '')).filter(x => x && !/^[\p{L}\p{N} _-]{1,30}:$/u.test(x));
-  return пункты.join('; ');
-}
 // Главное поле записи: без него запись теряет смысл и удаляется целиком.
 const ГЛАВНЫЕ = new Set(['f', 'tx', 'n', 'ti', 'N']);
 const главноеПоле = (запись, путь) => путь.length === 1 && (ГЛАВНЫЕ.has(путь[0]) || путь[0] === Object.keys(запись)[0]);
@@ -459,6 +445,9 @@ ${править ? `edits — when the player says something in the HUD is wrong
 - "new": what replaces "old". Empty string removes it. Keep the language, labels, codes and separators of the line.
 - "why": one short phrase in the player's language.
 - Change only what the player asked about. Never change names or ages.
+- The player wants something gone from the story ("remove it", "this never happened", "it keeps coming back") — one thing is usually written in several places: health, injuries, body marks, clothing, memories, facts, and the text of the messages. Go through all of <hud_lines> and offer an edit for EVERY place where it stands, each copied exactly; do not stop at explaining where it came from. If it also stands in the messages, say so${сообщения ? " and offer to cut it there too" : ""}.
+- "past": the same line is usually repeated in earlier replies, and after a regeneration it comes back from there. Add "past":true when the thing was wrong from the start or must not exist at all: the HUD then fixes the same text in the earlier replies too. Add "past":false when it was true before and has only changed now (healed, undressed, moved). No need to look at the earlier replies or to offer edits for them.
+- Body marks (Mrk) end with "| 5d" or "| 12h": that is how long the mark takes to fade, counted from the day it appeared. It never means "5 days ago". Where a date of getting it stands there instead, the mark is permanent.
 ${дописать ? `- The player asks to fill in, complete or add what the HUD lacks: take the place from <hud_missing>. "path" as it stands there, "old" empty, "new" in the format given there; where the format is {…}, "new" is a JSON object with those keys. One edit per record: several diary entries or news lines are several edits with the same "/+" path. A person missing from the HUD: path "cs/+", "new" — an object with "N" (the name) and the fields you know.
 - Write it the way the story model would: from the messages and the HUD, in the language of the other HUD values, with nothing that contradicts them and no new events. Asked for what is missing in general — first what was missed, then only what the messages really give; a place marked ONLY or OPTIONAL stays empty unless its condition holds. If something can only be made up, leave it and say so.
 - If that is all the player asked for, a line or two of text is enough: the edits themselves are shown to the player as cards.

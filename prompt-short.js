@@ -49,7 +49,7 @@ export const ЗАМЕНЫ_КОРОТКО = [
   ["  \"Mns\": \"[menstrual cycle of {{user}}, ONLY with a uterus — same format and rules as for characters: 'cyd; cyl; phs; nxt; pms; dly; rsn'; while pregnant and until the period returns — only 'phs: paused']\",",
    "  \"Mns\": \"[menstrual cycle of {{user}}, ONLY with a uterus — same format and rules as for characters]\","],
   // us.Mrk
-  ["  \"Mrk\": \"[visible body marks on {{user}} — same format and rules as for characters: '<what>: <where> — <how it looks and feels now> | <fade time: 12h, 3d>', and for scars, tattoos, piercings, birthmarks '| получен: <when>' instead of a fade time; the same mark keeps the same name every turn and is never also in Ill; 'empty' when there are none]\",",
+  ["  \"Mrk\": \"[visible body marks on {{user}} — same format and rules as for characters: '<what>: <where> — <how it looks and feels now> | <fades in: 12h, 3d>', and for scars, tattoos, piercings, birthmarks '| получен: <when>' instead of a fade time; the same mark keeps the same name every turn and is never also in Ill; 'empty' when there are none]\",",
    "  \"Mrk\": \"[visible body marks on {{user}} — same format and rules as for characters]\","],
   // UW коды
   ["Each 'code: value': 'ar: arousal and how it shows; ds: strength of desire and for what; rdy: how ready the body is, what's still missing; tch: where/how {{user}} touches and is touched now; rct: how the body reacts — flush, trembling, arching, clenching, goosebumps, sweat; fac: face, eyes, lips; pb: pubic hair — grooming, shape, feel; an: anatomy — shape, size, colour, how it changes with arousal (for a man FIRST the penis's exact erect length in cm and its thickness, the same every turn, e.g. 'член 19 см, толстый'); lb: wetness — where, how much, sound and feel; ch: breasts and nipples, only if {{user}} is a woman — shape, size, hardness, sensitivity; flu: wetness, sweat, saliva, semen — where and how much; vl: how loud the sounds of the act are and what they are",
@@ -101,8 +101,8 @@ export const ЗАМЕНЫ_КОРОТКО = [
    " That lift is borrowed: while it works, eng and awk stay up whatever the hour; when it wears off comes the crash — both drop hard, below where they were."],
   ["visible body marks and physical aftermath — bruises, scratches, grazes, redness, soreness — every turn from appearance until they fade in story time.",
    "visible body marks — bruises, scratches, grazes, redness, soreness — until they fade in story time."],
-  ["The fade time is set once and counted from sc.Dt and sc.T — keep both accurate; the look changes as it heals.",
-   "The fade time is set once; the look changes as it heals."],
+  ["The fade time is how long it takes to heal, never how long ago it appeared ('5d' is not \"5 days ago\"); it is set once and counted from sc.Dt and sc.T — keep both accurate; the look changes as it heals.",
+   "The fade time is how long it takes to heal, never how long ago it appeared; it is set once; the look changes as it heals."],
   // дневник, поворот, репутация, перехваты
   ["Read the entry and name its real tone, different authors and days feel different: 'anger' only for open rage; a quiet grudge is contempt, revenge or indifference; annoyance is irritation; worry is nervous or stress.",
    "Name the entry's real tone: 'anger' only for open rage; a quiet grudge is contempt or indifference; worry is nervous or stress."],

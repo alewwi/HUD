@@ -4,6 +4,14 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.5-omega.1 — 2026-12-20
+
+- Fixed: what you erased in HUD no longer comes back after “Regenerate” or a swipe. The edit used to stand only in the last reply, while the earlier ones kept the old text, and the model brought it back. Now the same edit also goes into the earlier replies that have this text: health, clothing, appearance, illnesses, body marks, relationships, belongings and other fields of a person.
+- New: the “Fix it in earlier replies too” switch in the ✎ window and on the assistant’s card. It shows how many replies have the same text. When you erase, it is on by itself; when you change the text, it is off, but you can turn it on. “Undo” and “Roll back” bring the earlier replies back too. One edit fixes up to 30 earlier replies.
+- The assistant cleans up fully: ask it to remove something, and it offers an edit for every place where it is written, not just one.
+- Fixed: the model and the assistant could read the time on a body mark (“5d”) as “5 days ago”. Now they are told plainly that it is how long the mark takes to heal.
+- Fixed: the ✎ window was hard to read with a dark SillyTavern theme and a light HUD theme, or the other way round. Its background now follows the colour of the text.
+
 ## 23.91.4-omega.1 — 2026-12-20
 
 - New: the assistant edits chat messages. Just ask: replace a word, rewrite a reply, add to it, cut a paragraph, change a name in the whole chat, insert a line, hide messages from the model or delete them. First it shows a “was → now” card with the buttons “Edit”, “Show in the chat” and “No thanks”; nothing in the chat changes without you. The HUD inside a message, the summaries, the model’s reasoning and pictures stay in place, and so do the dialogue colours and italics around the edit.

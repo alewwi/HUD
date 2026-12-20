@@ -10,39 +10,39 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.91.4-omega.1';
-import { омегаверсВкл, мужчиныНосят } from './omega-chat.js?v=23.91.4-omega.1';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.91.4-omega.1';
-import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.4-omega.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.91.4-omega.1';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.91.4-omega.1';
+import { settings } from './settings.js?v=23.91.5-omega.1';
+import { омегаверсВкл, мужчиныНосят } from './omega-chat.js?v=23.91.5-omega.1';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.91.5-omega.1';
+import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.5-omega.1';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.91.5-omega.1';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.91.5-omega.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.91.4-omega.1';
-import { промптНаАнглийском } from './prompt-en.js?v=23.91.4-omega.1';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.91.4-omega.1';
-import { роды, естьЗачатия, открытыеЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.91.4-omega.1';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.91.4-omega.1';
-import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.91.4-omega.1';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.91.4-omega.1';
-import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.91.4-omega.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.91.4-omega.1';
-import { возрастТочно } from './render/babies.js?v=23.91.4-omega.1';
-import { вехиСюжета } from './render/milestones.js?v=23.91.4-omega.1';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.91.4-omega.1';
-import { нужныеРазделы, ОСНОВА_РАЗДЕЛОВ } from './auto-sections.js?v=23.91.4-omega.1';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.91.4-omega.1';
-import { сжатьСхему } from './compact-fields.js?v=23.91.4-omega.1';
-import { короткийПромпт } from './prompt-short.js?v=23.91.4-omega.1';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.91.4-omega.1';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.91.4-omega.1';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.91.4-omega.1';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.91.4-omega.1';
-import { полДляМодели } from './manual-gender.js?v=23.91.4-omega.1';
-import { правилоСостава, безМатки } from './cast.js?v=23.91.4-omega.1';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.91.4-omega.1';
-import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.91.4-omega.1';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.91.4-omega.1';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.91.4-omega.1';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.91.5-omega.1';
+import { промптНаАнглийском } from './prompt-en.js?v=23.91.5-omega.1';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.91.5-omega.1';
+import { роды, естьЗачатия, открытыеЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.91.5-omega.1';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.91.5-omega.1';
+import { скрытыеФактыЖара } from './render/omega-heat.js?v=23.91.5-omega.1';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.91.5-omega.1';
+import { правилоСвоихВторичных, словаВторичныхДляМодели } from './omega-kinds.js?v=23.91.5-omega.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.5-omega.1';
+import { возрастТочно } from './render/babies.js?v=23.91.5-omega.1';
+import { вехиСюжета } from './render/milestones.js?v=23.91.5-omega.1';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.91.5-omega.1';
+import { нужныеРазделы, ОСНОВА_РАЗДЕЛОВ } from './auto-sections.js?v=23.91.5-omega.1';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.91.5-omega.1';
+import { сжатьСхему } from './compact-fields.js?v=23.91.5-omega.1';
+import { короткийПромпт } from './prompt-short.js?v=23.91.5-omega.1';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.91.5-omega.1';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.91.5-omega.1';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.91.5-omega.1';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.91.5-omega.1';
+import { полДляМодели } from './manual-gender.js?v=23.91.5-omega.1';
+import { правилоСостава, безМатки } from './cast.js?v=23.91.5-omega.1';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.91.5-omega.1';
+import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.91.5-omega.1';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.91.5-omega.1';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.91.5-omega.1';
 
 // Формат цикла: у персонажей, а когда среди них одни мужчины — у игрока.
 const ЦИКЛ_ПРАВИЛА = `'cyd: cycle day, a number; cyl: cycle length, days; phs: menstrual, follicular, ovulation, luteal or late; nxt: next period date; pms: PMS window, dates; dly: days late, 0 if none; rsn: reason for a delay — stress, illness, contraception, pregnancy; empty if none'. Moves with story days: the day grows, the phase follows, the period comes on time unless something delays it. From a known pregnancy (Prg) until the period returns after birth — only 'phs: paused', no day count or delay`;
@@ -438,7 +438,7 @@ ${бельё ? `   "Un": "[OPTIONAL, only when it matters in the scene — under
    "ND": "[after intimacy (phase 3 only) — 'empty' while the act is still going. 'se: how sensitive the body is now — what flinches, what still craves touch; bo: how the body feels after — weakness, trembling, heaviness, warmth, wetness, soreness${близость ? ' (lasting marks go to Mrk)' : ''}; r2: readiness for another round — how soon, what it would take; fe: feelings and thoughts after, 2-3 sentences${близость ? ' — emotions only' : ''}'. Separate by ;]",
    "AC": "[aftercare (phase 3 only): what this character needs now it's over — touch, water, silence, words, or nothing. 2-3 sentences: what exactly, from whom, why it matters now, what would hurt instead, e.g. 'Молча обнять и не говорить ни слова — любые слова разрушат ощущение сейчас']",
    "SxV": "[sex review (phase 3 only), once it has ended: 4-6 sentences in this character's own voice — what worked, what didn't, the best and most awkward moment, how body and heart felt, what to repeat or never again — ending with a rating like ★★★★☆]",` : ''}${следы ? `
-   "Mrk": "[visible body marks and physical aftermath — ${интим ? 'hickeys, bites, scratches, bruises, redness, soreness, heaviness' : 'bruises, scratches, grazes, redness, soreness'} — every turn from appearance until they fade in story time${интим ? ', whatever the intimacy phase' : ''}. Each '<what>: <where> — <how it looks/feels now> | <fade time from appearance: 12h, 3d>':${интим ? `'Засос: шея слева — наливается фиолетовым, ноет | 5d; Следы ногтей: спина — красные полосы | 2d'` : `'Синяк: левое предплечье — желтеет по краям, ноет при нажатии | 5d; Ссадины: костяшки правой руки — подсохли корочкой | 2d'`}. The fade time is set once and counted from sc.Dt and sc.T — keep both accurate; the look changes as it heals. Marks that never fade — scars, tattoos, piercings, birthmarks — have no fade time: write when they were obtained instead, '| получен: <date, age or event>' ('Шрам: левая бровь — тонкая белая полоса | получен: в 14 лет, драка'). Body only, no feelings. 'empty' when none; separate by ;]",` : ''}
+   "Mrk": "[visible body marks and physical aftermath — ${интим ? 'hickeys, bites, scratches, bruises, redness, soreness, heaviness' : 'bruises, scratches, grazes, redness, soreness'} — every turn from appearance until they fade in story time${интим ? ', whatever the intimacy phase' : ''}. Each '<what>: <where> — <how it looks/feels now> | <in how long it fades, from appearance: 12h, 3d>':${интим ? `'Засос: шея слева — наливается фиолетовым, ноет | 5d; Следы ногтей: спина — красные полосы | 2d'` : `'Синяк: левое предплечье — желтеет по краям, ноет при нажатии | 5d; Ссадины: костяшки правой руки — подсохли корочкой | 2d'`}. The fade time is how long it takes to heal, never how long ago it appeared ('5d' is not "5 days ago"); it is set once and counted from sc.Dt and sc.T — keep both accurate; the look changes as it heals. Marks that never fade — scars, tattoos, piercings, birthmarks — have no fade time: write when they were obtained instead, '| получен: <date, age or event>' ('Шрам: левая бровь — тонкая белая полоса | получен: в 14 лет, драка'). Body only, no feelings. 'empty' when none; separate by ;]",` : ''}
    "Tr": "[trust: how much this character trusts each other named character, ${settings.trustLocks === false ? "0-100, '<name>: <0-100>'" : "-100 to 100 — below 0 is hostility, -100 a sworn enemy, 0 a wary stranger, 100 trust with one's life; '<name>: <number>'"}: 'Вера: 82; Павел: 9'. One entry per person they know. Not the same as Rl — one can love and not trust.${темпВкл() ? ` Each character has their own trust pace in TrP — slow (wary, distrustful, proud, hurt), normal or fast (open, warm, trusting), from their card and lore. The HUD holds trust to that pace: a turn without a key event raises it by at most +${числаТемпа().slow.рост} slow, +${числаТемпа().normal.рост} normal, +${числаТемпа().fast.рост} fast; a key event (real help with nothing to gain, danger faced together, a secret shared, support in a weak moment, a sacrifice) — start its reason with ★, like '(★pulled her out of the fire)' — by up to +${числаТемпа().slow.событие}, +${числаТемпа().normal.событие} or +${числаТемпа().fast.событие}. Strangers who just met start no higher than ${числаТемпа().slow.старт}, ${числаТемпа().normal.старт} or ${числаТемпа().fast.старт}, unless they already knew each other — then ★ and how. Betrayal or a wound drops fast. Never move everyone by the same steps.` : ' Each character has their own pace, from their card and lore: a wary, distrustful, proud or hurt one gains slowly (+1–2 for a good moment), an open, warm one faster; a key event moves anyone more (+5–15), betrayal or a wound drops fast — never move everyone by the same steps.'} Another relationship scale in the context (bond, affinity, affection, slow-burn tiers) measures feeling, not trust: Tr does not have to match it, and a tier like ally, friend or companion does not by itself mean high trust — a wary character can stay low while feeling close.${settings.trustLocks === false ? '' : ` Stages, each from its number up: ${ступениДляПромпта()}. Trust crosses a stage line upward only on a turn with a key event (real help with nothing to gain, danger faced together, a secret shared, support in a weak moment, a sacrifice); talk alone stops just below it. Falling needs no event.${разрешениеНужно() ? ' The player opens each higher stage. An entry marked [held: <stage>] in the last HUD sits at the top of the stage the player has opened: keep that number and play the relation at that stage. Only on a turn whose key event earns the next stage, write one point above it — that asks the player, and the HUD holds the number until they agree.' : ''} An entry marked [locked: <stage>] in the last HUD is fixed by the player: write it exactly as it is.`}${settings.enableScars === false ? '' : " Only when a value moves by 5 or more THIS turn, add why in a few words in brackets: 'Вера: 82 (выручила, когда никто не пришёл)'; a deep wound starts with !: 'Вера: 40 (!накричала при всех)'."} Separate by ;]",
 ${темпВкл() ? `   "TrP": "[trust pace of this character: slow, normal or fast — from their card and lore, the same every turn]",
 ` : ''}${settings.enableScars !== false && settings.scarHeal === true ? `   "TrH": "[ONLY while this character carries a trust wound — a Tr reason that began with !, or a fall of 15 or more: '<name>: what it would take for that wound to heal', a few words, in this character's own character. While the wound is open: "nc" when nothing in it changed; rewrite it when the story changes what they need. Once that has really happened in the story, write '<name>: healed' once — the wound closes, the reminders about it stop. Separate by ;]",
@@ -481,7 +481,7 @@ ${темпВкл() ? `   "TrP": "[trust pace of this character: slow, normal or 
 ${дары ? `  "Ab": "[${ф('magic of {{user}}, ONLY if {{user}} wields it', 'abilities of {{user}}, ONLY with an innate gift', 'magic or innate powers of {{user}}, ONLY if {{user}} has them — learned spells for a human, innate powers for a magical creature or race')} — same format and rules as for characters: groups by |, 'nm; mst; cn; lim; cst']",
 ` : ''}${эффекты ? `  "Ef": "[${ф('spells and enchantments on {{user}} right now', 'lasting effects on {{user}} right now', 'spells, enchantments and lasting effects of innate powers on {{user}} right now')}, ONLY if any — same format as for characters: groups by |, 'nm; src; til; sy']",
 ` : ''}  "Rl": "[relationships: how {{user}} feels about EVERY other named person who matters now — same format and rules as for characters; bidirectional with their Rl; separate by ;]",
-${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{user}} — same format and rules as for characters: '<what>: <where> — <how it looks and feels now> | <fade time: 12h, 3d>', and for scars, tattoos, piercings, birthmarks '| получен: <when>' instead of a fade time; the same mark keeps the same name every turn and is never also in Ill; 'empty' when there are none]",
+${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{user}} — same format and rules as for characters: '<what>: <where> — <how it looks and feels now> | <fades in: 12h, 3d>', and for scars, tattoos, piercings, birthmarks '| получен: <when>' instead of a fade time; the same mark keeps the same name every turn and is never also in Ill; 'empty' when there are none]",
 ` : ''}${интим ? `  "UW": "[user intimacy (phase 2 ONLY) — same phases and the same full, vivid descriptions as for characters. Each 'code: value': 'ar: arousal and how it shows; ds: strength of desire and for what; rdy: how ready the body is, what's still missing; tch: where/how {{user}} touches and is touched now; rct: how the body reacts — flush, trembling, arching, clenching, goosebumps, sweat; fac: face, eyes, lips; pb: pubic hair — grooming, shape, feel; ${мужскиеПары ? "an: his anatomy — penis and balls: FIRST the penis's exact erect length in cm and its thickness, the same every turn, e.g. 'член 19 см, толстый'; then shape, colour, how they change with arousal; as: his anus — how tight or relaxed, stretched, wet, what it feels; " : "an: anatomy — shape, size, colour, how it changes with arousal (for a man FIRST the penis's exact erect length in cm and its thickness, the same every turn, e.g. 'член 19 см, толстый'); lb: wetness — where, how much, sound and feel; ch: breasts and nipples, only if {{user}} is a woman — shape, size, hardness, sensitivity; "}flu: wetness, sweat, saliva, semen — where and how much; vl: how loud the sounds of the act are and what they are${близость ? '' : '; mk: marks on skin; r2: readiness for the next round'}'. Skip a code only when it does not apply to this body. 'empty' when the scene ends; separate by ;]",
 ` : ''}  "L": "[location: the exact place {{user}} is right now]"${своиЧьи.has('user') ? полеСвоих('user') : ''}
  }`;

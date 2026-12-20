@@ -6539,7 +6539,7 @@ html.hud-custom-open body { overflow: hidden; }
 /* Цвет окна у тем полупрозрачный: под ним — своя плотная подложка, чат не просвечивает. */
 .hud-be-box { isolation: isolate; }
 .hud-be-box::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #15131a; }
-:root.hud-scheme-light .hud-be-box::before { background: #f4f1ee; }
+.hud-be-box.is-light::before { background: #f4f1ee; }
 .hud-be-box {
   position: relative; display: flex; flex-direction: column; width: min(580px, 100%); max-height: min(88vh, 100%); min-width: 0; box-sizing: border-box; overflow: hidden;
   color: var(--SmartThemeBodyColor, #e8e3ea); background: var(--SmartThemeBlurTintColor, #1d1a22);
@@ -6633,7 +6633,7 @@ html.hud-custom-open body { overflow: hidden; }
 .hud-be-chip { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; align-items: center; flex: 1 1 140px; max-width: 100%; }
 .hud-be-trust.is-wrong { grid-template-columns: minmax(0, 1fr) auto; }
 .hud-be-trust.is-wrong > .is-wide { grid-column: 1 / 2; }
-:root.hud-scheme-light .hud-be-drop { color: #8a1f28; }
+.hud-be-box.is-light .hud-be-drop { color: #8a1f28; }
 @media (hover: hover) and (pointer: fine) {
   .hud-be-drop:hover { background: rgba(200, 40, 50, .3); }
   .hud-be-clear:hover { background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 18%, transparent); }
@@ -6683,6 +6683,9 @@ html.hud-custom-open body { overflow: hidden; }
 .hud-be-overlay.is-hud-tone { --be-tone: var(--hud-accent, #de859f); }
 .hud-be-overlay.is-hud-tone .hud-be-plate { color: var(--hud-accent-text, var(--hud-accent, #de859f)); background: color-mix(in srgb, var(--be-tone) 16%, transparent); }
 .hud-be-overlay.is-hud-tone .hud-be-sub > .hud-be-label { color: var(--hud-accent-text, var(--hud-accent, #de859f)); }
+/* Окно темнее или светлее самого HUD (тёмная Таверна при светлом HUD и наоборот): акцент — к буквам окна, а не к карточке. */
+:root.hud-scheme-light .hud-be-overlay.is-hud-tone .hud-be-box:not(.is-light) :is(.hud-be-plate, .hud-be-sub > .hud-be-label),
+:root:not(.hud-scheme-light) .hud-be-overlay.is-hud-tone .hud-be-box.is-light :is(.hud-be-plate, .hud-be-sub > .hud-be-label) { color: color-mix(in srgb, var(--be-tone) 55%, var(--SmartThemeBodyColor, #e8e3ea)); }
 .hud-be-overlay.is-hud-tone :is(.hud-be-pill[aria-checked="true"], .hud-be-btn.is-main) {
   background: var(--be-tone); color: #1b1410; color: oklch(from var(--be-tone) clamp(0, (0.6 - l) * 1000, 1) 0 0);
 }
@@ -8827,6 +8830,14 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
 .hud-be-pin.is-on .hud-be-pin-knob::after { translate: 14px 0; background: #1b1410; }
 .hud-be-pin:active .hud-be-pin-ico { scale: .96; }
 
+/* «Исправить и в прошлых ответах» (edit-past.js): тот же переключатель. Включён —
+   прежний лист залит: правка идёт и туда. Стрелка тянется к нему, пока мышь над строкой. */
+.hud-be-pin[hidden] { display: none; }
+.hud-be-past-svg { display: block; overflow: visible; }
+.hud-be-past-svg .is-back { fill: currentColor; fill-opacity: 0; transition: fill-opacity .15s ease-out; }
+.hud-be-past.is-on .hud-be-past-svg .is-back { fill-opacity: .55; }
+.hud-be-past-svg .is-arrow { animation: hud-be-past-pull 1.3s cubic-bezier(0.2, 0, 0, 1) infinite paused; }
+@keyframes hud-be-past-pull { 0%, 100% { translate: 0 0; } 45% { translate: -2px 0; } }
 /* Булавка у строки: перед подписью поля, хит-зона 26px поверх иконки 13px. */
 .hud-os-card .hud-pin-mark {
   all: unset; box-sizing: border-box; position: relative; display: inline-grid; place-items: center; width: 17px; height: 17px; margin-inline-end: 4px;
@@ -8841,10 +8852,10 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
 .hud-os-card .hud-pin-mark.is-corner { position: absolute; top: 7px; inset-inline-end: 7px; margin: 0; }
 @media (hover: hover) and (pointer: fine) {
   .hud-be-pin:hover { border-color: color-mix(in srgb, var(--SmartThemeQuoteColor, #e0a050) 40%, var(--SmartThemeBorderColor, rgba(255, 255, 255, .14))); }
-  .hud-be-pin:hover .hud-be-pin-ico .hud-pin-svg, .hud-os-card .hud-pin-mark:hover .hud-pin-svg { animation-play-state: running; }
+  .hud-be-pin:hover .hud-be-pin-ico .hud-pin-svg, .hud-be-past:hover .hud-be-past-svg .is-arrow, .hud-os-card .hud-pin-mark:hover .hud-pin-svg { animation-play-state: running; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hud-be-pin-ico .hud-pin-svg, .hud-os-card .hud-pin-mark .hud-pin-svg { animation: none; }
+  .hud-be-pin-ico .hud-pin-svg, .hud-be-past-svg .is-arrow, .hud-os-card .hud-pin-mark .hud-pin-svg { animation: none; }
 }
 
 /* При переходе к вопросу прокручиваются и вкладка, и чат. overflow:hidden
