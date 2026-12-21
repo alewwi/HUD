@@ -6,11 +6,11 @@
 // или воспоминание, какие образы в нём — HUD выводит из текста сам.
 // Оформление новых видов — css/dream-views.css.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.5-species.1';
-import { гдеУпомянут } from '../names.js?v=23.91.5-species.1';
-import { settings } from '../settings.js?v=23.91.5-species.1';
-import { видБлока } from './views.js?v=23.91.5-species.1';
-import { ико } from './view-icons.js?v=23.91.5-species.1';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.6-species.1';
+import { гдеУпомянут, чейСонПоТексту } from '../names.js?v=23.91.6-species.1';
+import { settings } from '../settings.js?v=23.91.6-species.1';
+import { видБлока } from './views.js?v=23.91.6-species.1';
+import { ико } from './view-icons.js?v=23.91.6-species.1';
 
 function buildDreamBubblesHtml() {
   let bubbles = '';
@@ -213,14 +213,17 @@ export function разобратьСон(сон, люди = [], карточки
   const тип = этоКошмар(текст).кошмар || НАСИЛИЕ.test(текст) ? КОШМАР : эротика ? ЭРОТИКА : (ТИПЫ.find(т => т.rx.test(безОтрицаний)) || ПРОСТО_СОН);
   const образы = ОБРАЗЫ.map(о => { const m = текст.match(о.rx); return m ? { ...о, где: m.index } : null; })
     .filter(Boolean).sort((a, b) => a.где - b.где).slice(0, 3);
-  // Кому снится: первый из людей сцены, кто назван в тексте («Марку снится…»).
-  const кто = (Array.isArray(люди) ? люди : []).map(и => ({ и, где: позицияИмени(текст, и) })).filter(x => x.где >= 0).sort((a, b) => a.где - b.где)[0];
-  return { текст, смысл: значимо(сон && сон.meaning) ? пробелы(сон.meaning) : '', тип, образы, кто: кто ? имяБезПриставки(кто.и) : '' };
+  // Кому снится: сказано прямо («Марку снится…») — ему; иначе первый из людей
+  // сцены, кто назван в тексте.
+  // Приставка серии в имени карточки («THE LANTERNS  Damian Hartley») мешала узнать
+  // человека: сон Дамиана подписывался вторым, кто в нём назван.
+  const кто = чейСонПоТексту(текст, (Array.isArray(люди) ? люди : []).filter(Boolean).map(и => имяБезПриставки(String(и))));
+  return { текст, смысл: значимо(сон && сон.meaning) ? пробелы(сон.meaning) : '', тип, образы, кто };
 }
 function позицияИмени(текст, имя) {
   // Позицию даёт само сравнение имён: «Дамиан» в тексте и Damian Hartley в
   // списке — один человек; раньше транслит считался названным «в конце».
-  return гдеУпомянут(текст, имя);
+  return гдеУпомянут(текст, имяБезПриставки(String(имя || '')));
 }
 const значимо = (v) => { const s = String(v ?? '').trim().toLowerCase(); return !!s && s !== 'none' && s !== 'empty' && /\p{L}/u.test(s); };
 // U+2800 (пустой символ Брайля) и широкий пробел модели ставят вместо пробелов:

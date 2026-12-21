@@ -18,29 +18,29 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.5-species.1';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.5-species.1';
-import { тотЖеПоток } from '../story-time.js?v=23.91.5-species.1';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.5-species.1';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.5-species.1';
-import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.5-species.1';
-import { settings } from '../settings.js?v=23.91.5-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.5-species.1';
-import { градусы } from '../units.js?v=23.91.5-species.1';
-import { разобратьХод } from './carryover.js?v=23.91.5-species.1';
-import { моментСцены } from './intimacy.js?v=23.91.5-species.1';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.5-species.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.5-species.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.5-species.1';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.5-species.1';
-import { namesLikelySame, упомянутВТексте, именемОт } from '../names.js?v=23.91.5-species.1';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.91.5-species.1';
-import { английский } from '../i18n.js?v=23.91.5-species.1';
-import { чейТелефон } from '../phone-owner.js?v=23.91.5-species.1';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.5-species.1';
-import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.5-species.1';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.5-species.1';
-import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.5-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.6-species.1';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.6-species.1';
+import { тотЖеПоток } from '../story-time.js?v=23.91.6-species.1';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.6-species.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.6-species.1';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.6-species.1';
+import { settings } from '../settings.js?v=23.91.6-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.6-species.1';
+import { градусы } from '../units.js?v=23.91.6-species.1';
+import { разобратьХод } from './carryover.js?v=23.91.6-species.1';
+import { моментСцены } from './intimacy.js?v=23.91.6-species.1';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.6-species.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.6-species.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.6-species.1';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.6-species.1';
+import { namesLikelySame, упомянутВТексте, чейСонПоТексту, именемОт } from '../names.js?v=23.91.6-species.1';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.91.6-species.1';
+import { английский } from '../i18n.js?v=23.91.6-species.1';
+import { чейТелефон } from '../phone-owner.js?v=23.91.6-species.1';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.6-species.1';
+import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.6-species.1';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.6-species.1';
+import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.6-species.1';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -671,7 +671,7 @@ export function журналБыта(chat, конец = chat ? chat.length : 0, 
   const главныйЖурнала = (счётЛюдей.find(х => имяКарточки && namesLikelySame(х.имя, имяКарточки)) || [...счётЛюдей].sort((a, b) => b.ходов - a.ходов || b.первым - a.первым)[0])?.имя || '';
   let прошлаяСытость = null, чьяСытость = '', баланс = null, валюта = '';
   const цены = new Map();
-  const гигиена = [], силы = [], сны = new Map(), долги = new Map();
+  const гигиена = [], силы = [], сны = [], безНочей = new Set(), долги = new Map();
   // Бой → быт (life-combat.js): схватка оставляет запись, раны — точки заживления.
   const учётБоя = новыйУчётБоя();
   let последнийХод = null;
@@ -876,8 +876,10 @@ export function журналБыта(chat, конец = chat ? chat.length : 0, 
     // поздно вечером — про наступающую. Раньше сон в ходе 20:24 вешался на завтрашнюю ночь.
     for (const сн of Array.isArray(d.dreams) ? d.dreams : []) {
       const тх = текст(сн && сн.text);
-      if (тх) сны.set(new Date(t).getUTCHours() < 21 ? сутки : сутки + СУТКИ, тх);
+      if (тх) сны.push({ сутки: new Date(t).getUTCHours() < 21 ? сутки : сутки + СУТКИ, текст: тх, j });
     }
+    // Малыши и спутники тоже видят сны, а карточек и ночей в «Быте» у них нет.
+    for (const м of [...(Array.isArray(d.babies) ? d.babies : []).map(b => b && b['Имя']), ...(Array.isArray(d.companions) ? d.companions : []).map(p => p && p.name)]) if (м) безНочей.add(имяКоротко(м));
     // Долги и обязательства: флаги персонажей и долговые грамоты шкатулки.
     for (const c of люди) for (const ф of поле(c, 'Флаг-монитор').split(/[;\n]/).map(x => x.trim()).filter(Boolean)) {
       if (этоДолг(ф)) долги.set(норм(ф).slice(0, 60), { что: ф, кто: имяКоротко(c['Имя']), t, ...суммаИСрок(ф) });
@@ -1000,16 +1002,29 @@ export function журналБыта(chat, конец = chat ? chat.length : 0, 
     траты.push({ сутки: от, сумма: события.filter(с => с.вид === 'buy' && с.сумма && с.t >= от && с.t < от + СУТКИ).reduce((s, с) => s + с.сумма, 0) });
   }
   // Сны — метками на ночах того же журнала; ночь со сном, но без slp — тоже ночь.
-  // У сна нет автора. Чей он — по имени в тексте; не назван никто — того, кто
-  // в эту ночь спал один. Раньше сон вешался на ночь каждого, даже на «0 часов».
-  for (const [сутки, текст] of сны) {
+  // У сна нет автора. Чей он: сказано прямо («Маше снится…») — её; иначе первый,
+  // кто в сне назван; не назван никто — того, кто в эту ночь спал один. Сон
+  // малыша, спутника, игрока или того, чьей ночи в «Быте» нет, не достаётся
+  // единственному спавшему: он идёт отдельной строкой под ночами.
+  const знакомые = [...new Set([...сон.map(с => с.имя), ...счётЛюдей.map(х => х.имя), ...безНочей, имяИгрока])].filter(и => и && и !== 'Вы');
+  const чейСон = (сутки, текст) => {
     const спали = сон.filter(с => с.ночи.some(н => н.сутки === сутки && н.часов > 0));
-    const т = норм(текст);
-    const названные = спали.filter(с => { if (нужноПолноеИмя(с.имя)) return упомянутВТексте(текст, с.имя); const и = норм(имяКоротко(с.имя)).split(' ')[0]; return и.length >= 3 && т.includes(и.slice(0, Math.max(3, и.length - 1))); });
-    const чьи = названные.length ? названные : спали.length === 1 ? спали : [];
-    for (const с of чьи) for (const н of с.ночи) if (н.сутки === сутки) н.сон = текст;
+    const имя = чейСонПоТексту(текст, знакомые);
+    if (имя) return { имя, кто: спали.find(с => с.имя === имя) || спали.find(с => namesLikelySame(с.имя, имя)) || null };
+    return спали.length === 1 ? { кто: спали[0], имя: спали[0].имя } : { кто: null, имя: '' };
+  };
+  // Один сон модель повторяет из хода в ход своими словами: у каждого остаётся
+  // последний за ночь. Два сна одного хода — оба: раньше второй стирал первый.
+  const поНочам = new Map();
+  for (const { сутки, текст, j } of сны) {
+    const чей = чейСон(сутки, текст), к = сутки + '|' + чей.имя, было = поНочам.get(к);
+    if (было && было.j === j) { if (!было.тексты.includes(текст)) было.тексты.push(текст); } else поНочам.set(к, { сутки, j, кто: чей.кто, тексты: [текст] });
   }
-  const сныНочей = [...сны].filter(([сутки]) => сутки > сейчас - 7 * СУТКИ).map(([сутки, текст]) => ({ сутки, текст }));
+  const сныНочей = [];
+  for (const { сутки, кто, тексты } of поНочам.values()) {
+    if (кто) for (const н of кто.ночи) if (н.сутки === сутки) н.сон = тексты.join(' · ');
+    if (сутки > сейчас - 7 * СУТКИ) for (const текст of тексты) сныНочей.push({ сутки, текст, наНочи: !!кто });
+  }
   // Гигиена: «надо бы» растёт с часами после душа, жарой, близостью, нагрузкой.
   const душВсё = последнее('wash');
   // Душ до пропуска времени не в счёт: считаем от начала новой сцены.
@@ -1840,7 +1855,7 @@ export function buildLifeHTML(ж, uid, active) {
     const долг = с.долг >= 1 ? `<span class="hud-v-tag${с.долг >= 3 ? ' s5' : ''}">долг ${часы(с.долг)}</span>` : `<span class="hud-v-tag">высыпается</span>`;
     return `<div class="hud-life-sleep"><div class="hud-life-sleep-head">${лицоБыта(с.имя)}<b>${escapeHtml(с.имя)}</b>${долг}${кнопкаСнять(с.имя)}</div><div class="hud-life-nights" style="--norm:${(ж.норма / 12).toFixed(2)}">${полосы}</div></div>`;
   }).join('');
-  const ночиСнов = ж.сныНочей.filter(с => !ж.сон.some(x => x.ночи.some(н => н.сутки === с.сутки && н.сон)));
+  const ночиСнов = ж.сныНочей.filter(с => !с.наНочи);
   const сны = ночиСнов.length ? `<ul class="hud-life-dreams">${ночиСнов.map(с => `<li${гдеПункт('dr', с.текст.slice(0, 60))}>${ико('moonstar')}<time>${дм(с.сутки)}</time><span>${escapeHtml(с.текст.length > 90 ? с.текст.slice(0, 90) + '…' : с.текст)}</span></li>`).join('')}</ul>` : '';
   // Дом.
   const д = ж.дом;

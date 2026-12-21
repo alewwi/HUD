@@ -4,9 +4,9 @@
 // подключения, лимит ответа и что модель видит, кроме снимка. Настройки общие
 // для всех фото, читает их photo-context.js. Списки профилей и лорбуков и
 // сохранение отдаёт index.js (связьФото).
-import { т, английский } from './i18n.js?v=23.91.5-species.1';
-import { settings } from './settings.js?v=23.91.5-species.1';
-import { связьФото, весКонтекста } from './photo-engine.js?v=23.91.5-species.1';
+import { т, английский } from './i18n.js?v=23.91.6-species.1';
+import { settings } from './settings.js?v=23.91.6-species.1';
+import { связьФото, весКонтекста } from './photo-engine.js?v=23.91.6-species.1';
 
 const сохранить = () => { try { связьФото.saveSettings?.(); } catch (e) { console.warn('[TavernOS HUD] настройки фото:', e); } };
 const выбранныеКниги = () => (Array.isArray(settings.photoLorebooks) ? settings.photoLorebooks.filter(Boolean) : []);
