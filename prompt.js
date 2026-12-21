@@ -10,35 +10,35 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.91.5';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.91.5';
-import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.5';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.91.5';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.91.5';
+import { settings } from './settings.js?v=23.91.6';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.91.6';
+import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.6';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.91.6';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.91.6';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.91.5';
-import { промптНаАнглийском } from './prompt-en.js?v=23.91.5';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.91.5';
-import { роды, естьЗачатия, открытыеЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.91.5';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.91.5';
-import { parseSceneDate } from './history-analyzer.js?v=23.91.5';
-import { возрастТочно } from './render/babies.js?v=23.91.5';
-import { вехиСюжета } from './render/milestones.js?v=23.91.5';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.91.5';
-import { нужныеРазделы, ОСНОВА_РАЗДЕЛОВ } from './auto-sections.js?v=23.91.5';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.91.5';
-import { сжатьСхему } from './compact-fields.js?v=23.91.5';
-import { короткийПромпт } from './prompt-short.js?v=23.91.5';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.91.5';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.91.5';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.91.5';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.91.5';
-import { полДляМодели } from './manual-gender.js?v=23.91.5';
-import { правилоСостава, безМатки } from './cast.js?v=23.91.5';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.91.5';
-import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.91.5';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.91.5';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.91.5';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.91.6';
+import { промптНаАнглийском } from './prompt-en.js?v=23.91.6';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.91.6';
+import { роды, естьЗачатия, открытыеЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.91.6';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.91.6';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.6';
+import { возрастТочно } from './render/babies.js?v=23.91.6';
+import { вехиСюжета } from './render/milestones.js?v=23.91.6';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.91.6';
+import { нужныеРазделы, ОСНОВА_РАЗДЕЛОВ } from './auto-sections.js?v=23.91.6';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.91.6';
+import { сжатьСхему } from './compact-fields.js?v=23.91.6';
+import { короткийПромпт } from './prompt-short.js?v=23.91.6';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.91.6';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.91.6';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.91.6';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.91.6';
+import { полДляМодели } from './manual-gender.js?v=23.91.6';
+import { правилоСостава, безМатки } from './cast.js?v=23.91.6';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.91.6';
+import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.91.6';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.91.6';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.91.6';
 
 // Формат цикла: у персонажей, а когда среди них одни мужчины — у игрока.
 const ЦИКЛ_ПРАВИЛА = `'cyd: cycle day, a number; cyl: cycle length, days; phs: menstrual, follicular, ovulation, luteal or late; nxt: next period date; pms: PMS window, dates; dly: days late, 0 if none; rsn: reason for a delay — stress, illness, contraception, pregnancy; empty if none'. Moves with story days: the day grows, the phase follows, the period comes on time unless something delays it. From a known pregnancy (Prg) until the period returns after birth — only 'phs: paused', no day count or delay`;

@@ -9,11 +9,11 @@
 // Правит кто угодно: карандаш HUD или Таверны, другое расширение, команда. Другой
 // ответ модели (свайп, перегенерация) — не правка: там другие снимки.
 
-import { hudБлоки } from './hud-block.js?v=23.91.5';
-import { parseHUDComplex } from './hud-parser.js?v=23.91.5';
-import { разобратьСообщение } from './render/msg-feed.js?v=23.91.5';
-import { ключСнимка } from './render/phone-extra.js?v=23.91.5';
-import { запомнитьВид, запомнитьПлитку } from './photo-album.js?v=23.91.5';
+import { hudБлоки } from './hud-block.js?v=23.91.6';
+import { parseHUDComplex } from './hud-parser.js?v=23.91.6';
+import { разобратьСообщение } from './render/msg-feed.js?v=23.91.6';
+import { ключСнимка } from './render/phone-extra.js?v=23.91.6';
+import { запомнитьВид, запомнитьПлитку } from './photo-album.js?v=23.91.6';
 
 const СНИМОК = /\[(?:PHOTO|ФОТО|IMG|СНИМОК)\s*:?\s*[^\]]+\]/i;
 const список = (x) => (Array.isArray(x) ? x : []);

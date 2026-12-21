@@ -26,9 +26,9 @@
 //   data-edit-from="12"   — сначала искать в этом ответе (одинаковые траты разных дней);
 //   data-edit-no="norms"  — HUD считает это сам: карандаш объясняет, а не молчит.
 
-import { частьПути as часть } from './edit-mark.js?v=23.91.5';
-import { взять } from './block-edit.js?v=23.91.5';
-import { namesLikelySame } from './names.js?v=23.91.5';
+import { частьПути as часть } from './edit-mark.js?v=23.91.6';
+import { взять } from './block-edit.js?v=23.91.6';
+import { namesLikelySame } from './names.js?v=23.91.6';
 
 /** Узлы с подсказкой. */
 export const УЗЕЛ_ПОДСКАЗКИ = '[data-edit], [data-edit-no], [data-edit-order]';

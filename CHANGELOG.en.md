@@ -4,6 +4,13 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.6 — 2026-12-21
+
+- Fixed: the dream of a baby, a pet or your own character is no longer recorded in Daily life for the only adult who slept that night. Such a dream now has its own line below the nights.
+- Fixed: Daily life and the Dreams tab now decide whose dream it is in the same way. First they look at who is dreaming, and only then at who is named first in the dream. Russian names in other cases are recognised too.
+- Fixed: when a card has a series title in capitals before the name, the Dreams tab could sign the dream with another person’s name.
+- Fixed: when one turn had two dreams, Daily life showed only the last one. Now it shows both.
+
 ## 23.91.5 — 2026-12-20
 
 - Fixed: what you erased in HUD no longer comes back after “Regenerate” or a swipe. The edit used to stand only in the last reply, while the earlier ones kept the old text, and the model brought it back. Now the same edit also goes into the earlier replies that have this text: health, clothing, appearance, illnesses, body marks, relationships, belongings and other fields of a person.

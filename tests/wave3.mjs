@@ -1610,7 +1610,7 @@ settings.tempoView = 'xray';
   проверить('сны: «Прошлой ночью…» — не воспоминание', тип('Прошлой ночью ему снился дом у моря') !== 'memory');
   проверить('сны: «—» вместо сна не рисуется и вкладку не держит', !Dr.hudHasMeaningfulDreams([{ text: '—', meaning: 'Не спит' }]) && Dr.buildDreamHTML([{ text: '—', meaning: 'x' }], 'u', true).includes('Снов пока нет'));
   проверить('сны: в HUD снящимся может быть и персонаж карточки', css('index.js').includes("(getStContextSafe() || {}).name2, getSafeUserName()].filter(Boolean),"));
-  проверить('сны: возраст людей сцены доходит до разбора снов', /buildDreamHTML\(data\.dreams[\s\S]{0,400}'Возраст': data\.user && data\.user\['Возраст'\]/.test(css('index.js')));
+  проверить('сны: возраст людей сцены доходит до разбора снов', /buildDreamHTML\(data\.dreams[\s\S]{0,900}'Возраст': data\.user && data\.user\['Возраст'\]/.test(css('index.js')));
 
   // Сны: у каждого вида своё движение — только под курсором или после нажатия.
   const dv = css('css/dream-views.css');

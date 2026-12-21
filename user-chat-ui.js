@@ -11,22 +11,22 @@
 //
 // Грузится при первом касании поля или кнопки (index.js, загрузитьПереписку).
 
-import { settings } from './settings.js?v=23.91.5';
-import { полеВкл } from './deep-fields.js?v=23.91.5';
-import { создатьФотоВФорме, показатьДеталиКадра } from './phone-image-gen.js?v=23.91.5';
-import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.91.5';
-import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени } from './utils.js?v=23.91.5';
-import { G_ICONS } from './render/icons.js?v=23.91.5';
-import { контактСНастоящимИменем } from './render/phone-common.js?v=23.91.5';
-import { настоящееИмяКонтакта, namesLikelySame } from './names.js?v=23.91.5';
-import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.91.5';
-import { разобратьСообщение, проставитьДень } from './render/msg-feed.js?v=23.91.5';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.5';
-import { положитьВАльбом, естьВАльбоме, файлИзАдреса } from './photo-album.js?v=23.91.5';
-import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.91.5';
-import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.91.5';
-import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.91.5';
-import { фотоПоИмени } from './avatars.js?v=23.91.5';
+import { settings } from './settings.js?v=23.91.6';
+import { полеВкл } from './deep-fields.js?v=23.91.6';
+import { создатьФотоВФорме, показатьДеталиКадра } from './phone-image-gen.js?v=23.91.6';
+import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.91.6';
+import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени } from './utils.js?v=23.91.6';
+import { G_ICONS } from './render/icons.js?v=23.91.6';
+import { контактСНастоящимИменем } from './render/phone-common.js?v=23.91.6';
+import { настоящееИмяКонтакта, namesLikelySame } from './names.js?v=23.91.6';
+import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.91.6';
+import { разобратьСообщение, проставитьДень } from './render/msg-feed.js?v=23.91.6';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.6';
+import { положитьВАльбом, естьВАльбоме, файлИзАдреса } from './photo-album.js?v=23.91.6';
+import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.91.6';
+import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.91.6';
+import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.91.6';
+import { фотоПоИмени } from './avatars.js?v=23.91.6';
 import {
   этоИгрок, чатСИгроком, перехватИгрока, времяОтправки, строкаИгрока, найтиПереписку, дописатьВПереписку,
   удалитьСтрокуИгрока, промптОтвета, разобратьОтвет, применитьЗвонок, запомнитьПереписку,
@@ -34,12 +34,12 @@ import {
   имяФайлаСнимка, новыеСнимки, вписатьОписанияСнимков, именаИгрока,
   ответОтложен, отложитьОтвет, строкаОтложено, выключательОтложено,
   номерЗвонка, длительностьЗвонка, строкаЗвонка, промптЗвонка, разобратьЗвонок, разобратьЗвонокСТемой, запомнитьЗвонок, найтиЗвонок,
-} from './user-chat.js?v=23.91.5';
+} from './user-chat.js?v=23.91.6';
 
-import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.91.5';
-import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.91.5';
-import { пишемЧерезPhoneST, отправитьВPhoneST, печатаетPhoneST } from './phone-st-link.js?v=23.91.5';
-import { сохранитьЧат } from './chat-save.js?v=23.91.5';
+import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.91.6';
+import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.91.6';
+import { пишемЧерезPhoneST, отправитьВPhoneST, печатаетPhoneST } from './phone-st-link.js?v=23.91.6';
+import { сохранитьЧат } from './chat-save.js?v=23.91.6';
 
 // Всё нужное из index.js (геттеры — значения живые): showHudToast,
 // последнийHUD, hudНомера, разборНомера, записатьПереписку, идётОтвет,

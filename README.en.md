@@ -757,8 +757,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.5**
+The latest version is **23.91.6**
 
+- Dreams go to the one who dreams them: a baby’s dream is no longer given to the only adult who slept that night.
 - What you erase in HUD no longer comes back after “Regenerate”: an edit with ✎ or the assistant also goes into the earlier replies that have the same text.
 - The assistant edits chat messages: corrects a word, rewrites, extends, inserts, hides or deletes, with a card and an undo. “Accept all” and long chats are faster, and HUD edits in a big chat are no longer lost while saving.
 
