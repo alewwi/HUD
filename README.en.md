@@ -766,7 +766,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `omegaverse` — **23.91.5-omega.1**
+Test branch `omegaverse` — **23.91.6-omega.1**
+
+- Dreams go to the one who dreams them: a baby’s dream is no longer given to the only adult who slept that night.
 
 - What you erase in HUD no longer comes back after “Regenerate”: an edit with ✎ or the assistant also goes into the earlier replies that have the same text.
 
