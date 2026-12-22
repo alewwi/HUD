@@ -683,6 +683,37 @@
 .hud-iv-rl-tracks .is-del p { opacity: .65; text-decoration: line-through; text-decoration-color: rgba(255, 138, 122, .7); }
 .hud-iv-rl-tracks .is-draft p { font-style: italic; opacity: .85; }
 
+/* Снимок и ролик под строкой: описание уже в строке, поэтому подписи у плитки нет.
+   Нет ни картинки, ни того, кто её нарисует, — остаётся одна строка. */
+.hud-iv-shot { min-width: 0; max-width: 260px; margin: 6px 0 10px; text-shadow: none; }
+.hud-iv-shot .hud-msg-photo-cap { display: none; }
+.hud-iv-shot .hud-msg-photo { display: block; margin: 0; }
+.hud-iv-shot .hud-msg-video.has-img { display: grid; }
+html:not(.hud-phone-image-gen) .hud-iv-shot .hud-msg-photo:not(.has-img) { display: none; }
+/* Терминал: окно просмотра внутри консоли */
+.hud-iv-tm-body .hud-iv-shot :is(.hud-msg-photo-frame, .hud-msg-photo-img) { border-radius: 2px; box-shadow: 0 0 0 1px rgba(93, 255, 154, .5), 0 0 14px -4px rgba(93, 255, 154, .5); }
+.hud-iv-tm-body .hud-iv-shot .hud-msg-photo:not(.has-img) .hud-msg-photo-frame { background: repeating-linear-gradient(0deg, rgba(93, 255, 154, .07) 0 1px, transparent 1px 4px), #07130c; }
+.hud-iv-tm-body .hud-iv-shot .hud-message-photo-action .hud-shot-btns button { border-radius: 3px; border-color: rgba(93, 255, 154, .55); background: #0b1c12; color: #b9ffd2; }
+.hud-iv-tm-body .hud-iv-shot .hud-message-photo-action .hud-shot-btns .hud-shot-go { background: #5dff9a; border-color: #5dff9a; color: #03140b; }
+/* Стенограмма: отпечаток, приклеенный к листу */
+.hud-iv-st-lines .hud-iv-shot { position: relative; max-width: 230px; margin: 12px 4px 12px 2px; font-size: 15px; }
+.hud-iv-st-lines .hud-iv-shot .hud-msg-photo { padding: 6px; background: #f4f1e8; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .7), 0 0 0 1px rgba(0, 0, 0, .12); }
+.hud-iv-st-lines .hud-iv-shot :is(.hud-msg-photo-frame, .hud-msg-photo-img) { border-radius: 1px; box-shadow: none; }
+.hud-iv-st-lines .hud-iv-shot::before { content: ''; position: absolute; z-index: 1; inset-block-start: -7px; inset-inline-start: 50%; width: 52px; height: 14px; margin-inline-start: -26px; transform: rotate(-3deg); background: var(--st-tape); pointer-events: none; }
+/* Катушки: кадр на плёнке с перфорацией */
+.hud-iv-rl-tracks .hud-iv-shot { grid-column: 1 / -1; margin: 6px 0 2px; }
+.hud-iv-rl-tracks .hud-iv-shot .hud-msg-photo {
+  padding: 13px 0; border-radius: 4px; background: #0b0a09;
+  --perf: repeating-linear-gradient(90deg, #0000 0 4px, #cfc6b2 4px 10px, #0000 10px 14px);
+  background: var(--perf) 0 4px / 100% 5px no-repeat, var(--perf) 0 calc(100% - 4px) / 100% 5px no-repeat, #0b0a09;
+}
+.hud-iv-rl-tracks .hud-iv-shot :is(.hud-msg-photo-frame, .hud-msg-photo-img) { border-radius: 0; box-shadow: none; }
+.hud-iv-rl-tracks .hud-iv-shot .hud-message-photo-action:not(.is-open) .hud-shot-btns { inset-block-start: 13px; }
+.hud-iv-rl-tracks .hud-iv-shot .hud-message-photo-action .hud-shot-more, .hud-iv-rl-tracks .hud-iv-shot .hud-message-photo-action.is-busy [data-phone-gen-status] { inset-block-start: 20px; }
+.hud-iv-st-lines .hud-iv-shot .hud-message-photo-action:not(.is-open) .hud-shot-btns { inset-block-start: 6px; inset-inline: 6px; }
+.hud-iv-st-lines .hud-iv-shot .hud-message-photo-action .hud-shot-more { inset-block-start: 11px; inset-inline-end: 11px; }
+.hud-iv-rl-tracks .hud-iv-shot .hud-message-photo-action .hud-shot-go { background: #f2c14e; color: #1b1a17; }
+
 /* Свои приметы у тем, близких по цвету (как у прежнего листа): надлом двоится
    цветными краями, азарт бежит наклонно, крах осыпается книзу. */
 .hud-jv .hud-diary-mood-madness :is(.hud-jv-bk-text, .hud-jv-bl-text, .hud-jv-tp-text) { text-shadow: -1px 0 rgba(255, 60, 120, .55), 1px 0 rgba(60, 220, 255, .5); }

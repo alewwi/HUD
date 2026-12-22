@@ -36,8 +36,8 @@ for (const группа of [false, true]) {
     messages: ['Вера -> ' + (группа ? 'Друзья' : 'Глеб') + ': [PHOTO: лес у озера] | 12:00 | Read'] };
   if (группа) диалог.participants = ['Глеб', 'Вера', 'Олег'];
   const html = buildInterceptsHTML([диалог], 'tp-test', true, '12.12.2026');
-  проверить('Перехват · фото без назначения игрока и без запуска генерации · ' + диалог.chatName,
-    html.includes('лес у озера') && !/data-shot-player-chat|data-phone-generate|data-uc="generate-sent-photo"/.test(html));
+  проверить('Перехват · фото рисуется, но игроку не адресовано · ' + диалог.chatName,
+    html.includes('лес у озера') && /data-uc="generate-sent-photo" data-phone-generate/.test(html) && !/data-shot-player-chat/.test(html));
 }
 settings.language = 'ru';
 const F = await модуль('render/msg-feed.js');

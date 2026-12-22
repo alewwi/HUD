@@ -3,20 +3,21 @@
 // Домен «Перехваты»: чужие переписки, которые видит игрок.
 // Вынесено из index.js без изменения поведения.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.6-species.1';
-import { escapeHtml, defeatWI, hudHasMeaningfulValue, sanitizeText, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.6-species.1';
-import { фотоПоИмени } from '../avatars.js?v=23.91.6-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.7-species.1';
+import { escapeHtml, defeatWI, hudHasMeaningfulValue, sanitizeText, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.7-species.1';
+import { плиткаВложения, безШапокСообщения } from './msg-parts.js?v=23.91.7-species.1';
+import { фотоПоИмени } from '../avatars.js?v=23.91.7-species.1';
 // Снимки, ролики, голосовые и звонки собирает тот же код, что и в личном
 // телефоне. Своя копия разбора здесь означала бы, что новый формат от модели
 // в одном мессенджере работает, а в другом остаётся сырым тегом в тексте.
-import { собратьЛенту, моментПоследнего, тотЖеВПереписке, разобратьСообщение, непрочитанные, полеВремени } from './msg-feed.js?v=23.91.6-species.1';
-import { видБлока } from './views.js?v=23.91.6-species.1';
-import { видПерехватов, строкаПротокола } from './views-diary.js?v=23.91.6-species.1';
-import { settings } from '../settings.js?v=23.91.6-species.1';
-import { getSafeUserName } from '../utils.js?v=23.91.6-species.1';
-import { G_ICONS } from './icons.js?v=23.91.6-species.1';
-import { перехватИгрока } from '../user-chat.js?v=23.91.6-species.1';
-import { строкаВводаИгрока } from './messenger.js?v=23.91.6-species.1';
+import { собратьЛенту, снимкиЛенты, прежниеВиды, ПЕРЕХВАТ, моментПоследнего, тотЖеВПереписке, разобратьСообщение, непрочитанные, полеВремени } from './msg-feed.js?v=23.91.7-species.1';
+import { видБлока } from './views.js?v=23.91.7-species.1';
+import { видПерехватов, строкаПротокола } from './views-diary.js?v=23.91.7-species.1';
+import { settings } from '../settings.js?v=23.91.7-species.1';
+import { getSafeUserName } from '../utils.js?v=23.91.7-species.1';
+import { G_ICONS } from './icons.js?v=23.91.7-species.1';
+import { перехватИгрока } from '../user-chat.js?v=23.91.7-species.1';
+import { строкаВводаИгрока } from './messenger.js?v=23.91.7-species.1';
 
 // Переписка игрока с другим человеком (user-chat-ui.js): лежит в перехватах
 // как телефон того, кому игрок пишет, — с полем ввода вместо «только чтение».
@@ -41,6 +42,8 @@ function interceptFace(sender) {
 // Один человек под разными подписями — одно имя, самое полное («Декан» и
 // «Декан Торвальд» — Декан Торвальд). Адресат «-> All», «-> название группы» —
 // не участник: прежде он и был тем самым «третьим» в переписке двоих.
+// Звонок, опрос и перевод занимают сообщение целиком: снимка у них нет, как и в пузырях телефона.
+const БЕЗ_СНИМКА = /\[(?:CALL|ЗВОНОК|POLL|ОПРОС|TRANSFER|ПЕРЕВОД|MONEY)(?=[\s:_\]])/i;
 const ВСЕМ = /^(?:all|everyone|group|chat|все|всем|чат|группа|группе)$/i;
 export function interceptParticipants(intercept) {
   const чат = String((intercept && intercept.chatName) || '').trim().toLowerCase();
@@ -102,18 +105,23 @@ export function имяСобеседника(targetName, chatName) {
 // Звонок в протоколе — по-русски: «outgoing, missed» → «исходящий, пропущен».
 const ЗВОНОК = { outgoing: 'исходящий', incoming: 'входящий', missed: 'пропущен', answered: 'принят', declined: 'сброшен', rejected: 'сброшен', video: 'видео', audio: 'голосом' };
 // Переписка для видов (render/views-diary.js): строки — кто, кому, текст без тегов.
-export function перепискаДляВида(intercept) {
+// Снимок и ролик — той же плиткой с кнопками, что и в телефоне: вид ставит её под строку.
+export function перепискаДляВида(intercept, сцена = '') {
   const цель = sanitizeText((intercept && intercept.target) || 'Unknown').trim();
   const чат = имяСобеседника(цель, sanitizeText((intercept && intercept.chatName) || 'Chat').trim());
-  const строки = (Array.isArray(intercept && intercept.messages) ? intercept.messages : []).filter(hudHasMeaningfulValue).map(raw => {
+  const все = Array.isArray(intercept && intercept.messages) ? intercept.messages : [];
+  const прежние = прежниеВиды(все), снимки = снимкиЛенты({ переписка: ПЕРЕХВАТ, сцена });
+  const строки = все.filter((raw, i) => hudHasMeaningfulValue(raw) && !прежние.has(i)).map(raw => {
     const р = разобратьСообщение(raw);
     const адресат = (String(raw || '').split('|')[0].match(/^\s*[^:]+?\s*(?:->|→)\s*([^:]+?)\s*:/) || [])[1] || '';
     const кому = адресат && !ВСЕМ.test(адресат.trim()) && !тотЖеВПереписке(адресат, чат) ? адресат.trim() : '';
     const { текст, вложение } = строкаПротокола(р.текст);
+    const исходящее = тотЖеВПереписке(р.кто, цель);
+    const плитка = !БЕЗ_СНИМКА.test(р.текст) ? плиткаВложения(безШапокСообщения(р.текст), снимки(raw, р, { автор: исходящее ? цель : р.кто, от: исходящее ? '' : р.кто }), { от: р.кто, время: р.время }) : null;
     return {
       кто: р.кто === 'Unknown' ? '?' : р.кто, кому, время: р.время, статус: р.статус, удалено: р.удалено, черновик: р.черновик, вложение,
       текст: текст.replace(/⟨звонок([^⟩]*)⟩/g, (всё, хвост) => '⟨звонок' + хвост.replace(/[a-z]+/gi, w => ЗВОНОК[w.toLowerCase()] || w) + '⟩'),
-      исходящее: тотЖеВПереписке(р.кто, цель),
+      исходящее, плитка: плитка && /hud-msg-shot|has-img/.test(плитка.html) ? плитка.html : '', // «[PHOTO]» без слов — только строка
     };
   });
   return { цель, чат, состав: interceptParticipants(intercept), строки };
@@ -130,7 +138,7 @@ export function buildInterceptsHTML(interceptsData, uid, isChecked, sceneDate, �
     // Чужие переписки — в своём виде; переписки игрока — телефоном ниже: в них пишут.
     const чужие = interceptsData.filter(i => !своя(i));
     const свои = interceptsData.filter(своя);
-    const свой = чужие.length ? видПерехватов(чужие.slice().sort((a, b) => моментПоследнего(b && b.messages, sceneDate) - моментПоследнего(a && a.messages, sceneDate)).map(перепискаДляВида), вид, uid) : '';
+    const свой = чужие.length ? видПерехватов(чужие.slice().sort((a, b) => моментПоследнего(b && b.messages, sceneDate) - моментПоследнего(a && a.messages, sceneDate)).map(i => перепискаДляВида(i, sceneDate)), вид, uid) : '';
     if (свой || !чужие.length) {
       const телефон = свои.length ? `<div class="hud-phone-mockup intercept-mode hud-uc-own">${макетПерехватов(свои, uid, sceneDate, номер)}</div>` : (кнопкаНаписать() ? `<div class="hud-uc-own-empty">${кнопкаНаписать()}</div>` : '');
       return `<div class="hud-tab-content ${isChecked ? 'active' : ''}" id="content-${uid}">${свой ? `<div class="hud-intercepts-alt">${свой}</div>` : ''}${телефон}</div>`;
@@ -174,7 +182,7 @@ function макетПерехватов(interceptsData, uid, sceneDate, номе
 
     chatTabsHeader += `<button class="hud-phone-subtab intercept-tab ${idx === 0 ? 'active' : ''}" data-subtarget="subhack-${uid}-${idx}">${свой ? '💬' : '👁️'} ${defeatWI(escapeHtml(свой ? имяБезПриставки(targetName) : целей.get(ключЦели(intercept)) > 1 && chatName && chatName !== 'Chat' ? первое(targetName) + ' ↔ ' + первое(chatName) : имяБезПриставки(targetName)))} ${unreadCount > 0 ? `<span class="hud-unread-badge">${unreadCount}</span>` : ''}</button>`;
 
-    chatBodies += `<div class="hud-phone-subbody ${idx === 0 ? 'active' : ''}" id="subhack-${uid}-${idx}" data-edit-target="${escapeHtml(String(intercept.target || '').trim())}" data-edit-chat="${escapeHtml(String(intercept.chatName || '').trim())}"${свой ? ` data-user-chat="1" data-uc-where="tp" data-uc-target="${escapeHtml(targetName)}" data-uc-chat="${escapeHtml(sanitizeText(intercept.chatName || '').trim())}"` : ''}>
+    chatBodies += `<div class="hud-phone-subbody ${idx === 0 ? 'active' : ''}" id="subhack-${uid}-${idx}" data-edit-target="${escapeHtml(String(intercept.target || '').trim())}" data-edit-chat="${escapeHtml(String(intercept.chatName || '').trim())}"${свой ? ` data-user-chat="1"${состав.split(';').length > 2 ? '' : ' data-shot-player-chat="1"'} data-uc-where="tp" data-uc-target="${escapeHtml(targetName)}" data-uc-chat="${escapeHtml(sanitizeText(intercept.chatName || '').trim())}"` : ''}>
       <div class="hud-phone-statusbar"><span class="hud-phone-time">${escapeHtml(latestTime)}</span><span class="hud-phone-owner-label intercept-status">${свой ? `💬 ПЕРЕПИСКА (${escapeHtml(имяБезПриставки(targetName))})` : `📡 ПЕРЕХВАТ (${escapeHtml(имяБезПриставки(targetName))})`}</span><div class="hud-phone-status-icons"><span class="hud-intercept-icon">⚠</span></div></div>
       <div class="hud-phone-header hud-intercept-header">
         <span class="hud-phone-back hud-intercept-icon">⟨</span>
@@ -187,7 +195,7 @@ function макетПерехватов(interceptsData, uid, sceneDate, номе
     // черновики, удалённые, отметки о прочтении, звонки и вложения. Своя
     // копия разбора означала бы, что половина этого в перехватах не работает
     // — так и было до 22.99.92.
-    chatBodies += собратьЛенту(intercept.messages, { owner: targetName, сцена: sceneDate, лицо: interceptFace }).html;
+    chatBodies += собратьЛенту(intercept.messages, { переписка: ПЕРЕХВАТ, owner: targetName, сцена: sceneDate, лицо: interceptFace }).html;
     if (свой) { chatBodies += `</div>${строкаВводаИгрока({ где: 'tp', чат: targetName, номер, строки: intercept.messages })}</div>`; return; }
     chatBodies += `</div><div class="hud-phone-input-bar hud-intercept-input"><span class="hud-phone-attach hud-intercept-icon">⚠</span><div class="hud-phone-inputfield placeholder hud-intercept-icon">ДОСТУП ЗАКРЫТ — ТОЛЬКО ЧТЕНИЕ</div></div></div>`;
   });
