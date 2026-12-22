@@ -1120,3 +1120,144 @@
 .hud-wv.is-forum aside { background: color-mix(in srgb, var(--v-acc) 8%, transparent); border-color: var(--v-line); }
 .hud-wv.is-forum aside b { color: var(--v-acc); }
 .hud-wv.is-forum aside small, .hud-wv.is-forum .no { color: var(--v-ink-soft); }
+
+/* --- Прозрачность «Мира» ---------------------------------------------------
+   Подложка раздела. «Лунное стекло», «Стекло» и «Улики» красят плашки вкладок
+   сами и ползунок «Плашки» не слушают, а «Мир» брал его: при плотных плашках
+   все вкладки были стеклянными, «Мир» — глухим. Теперь фон тот же, что у
+   секций (extras.css): переменная доходит и до ячеек прогноза и гороскопа.
+   На тёмных темах под стеклом ещё лёгкое притемнение: в «Мире» много мелкого
+   цветного текста, без него он читался хуже, чем на других вкладках.
+   Газетные, оконные и картонные стили секций плотные по замыслу — и тут тоже. */
+:root.hud-skin-moonglass .hud-world-container { --hud-card-inner-bg: linear-gradient(145deg, color-mix(in srgb, var(--hud-mg, var(--hud-accent)) 22%, transparent), color-mix(in srgb, var(--hud-mg, var(--hud-accent)) 12%, rgba(0,0,0,.12))), linear-gradient(rgba(0,0,0,.22), rgba(0,0,0,.22)); }
+:root.hud-skin-glass .hud-world-container { --hud-card-inner-bg: linear-gradient(135deg, rgba(255,255,255,.10), color-mix(in srgb, var(--hud-accent) 10%, rgba(255,255,255,.03))), linear-gradient(rgba(0,0,0,.22), rgba(0,0,0,.22)); }
+:root.hud-skin-evidence .hud-world-container { --hud-card-inner-bg: linear-gradient(rgba(10,4,4,.5), rgba(10,4,4,.5)); }
+:root.hud-scheme-light.hud-skin-moonglass .hud-world-container { --hud-card-inner-bg: linear-gradient(145deg, rgba(255,255,255,.72), color-mix(in srgb, var(--hud-mg, var(--hud-accent)) 16%, rgba(255,255,255,.55))); }
+:root.hud-scheme-light.hud-skin-glass .hud-world-container { --hud-card-inner-bg: linear-gradient(135deg, rgba(255,255,255,.78), color-mix(in srgb, var(--hud-accent) 14%, rgba(255,255,255,.45))); }
+:root.hud-scheme-light.hud-skin-evidence .hud-world-container { --hud-card-inner-bg: linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.5)); }
+/* themes/light.css красит разделы «Мира» сплошной бумагой через !important —
+   при стеклянном стиле секций это единственные глухие плашки на светлой теме. */
+:root.hud-scheme-light:is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-os-card .hud-world-container .hud-world-section { background: var(--glass-sheen, none), var(--hud-card-inner-bg) !important; }
+
+/* Листы и корпуса внутри видов: газета, доска, тумба, эфир, приёмник, пейджер.
+   --wv-a — их плотность: растёт с ползунком «Плашки», но глухой не бывает и
+   совсем не пропадает. --wv-sky — у картинок неба: на них буквы, им плотнее.
+   Экранчик пейджера, шкала приёмника, пластинки и монеты — предметы, а не плашки. */
+.hud-world-container, .hud-wv { --wv-a: 58%; --wv-sky: 80%; }
+@supports (color: color-mix(in srgb, red calc(50% + 10% * .18), transparent)) {
+  .hud-world-container, .hud-wv { --wv-a: calc(50% + var(--hud-card-inner-alpha, 15%) * .18); }
+  :root:is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container { --hud-world-alpha: min(50%, var(--hud-card-inner-alpha, 50%)); }
+  :root:is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-mv { --mv-alpha: var(--hud-world-alpha); }
+}
+:root:is(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) :is(.hud-world-container, .hud-wv) { --wv-a: 100%; --wv-sky: 100%; }
+.hud-wv-news.is-front {
+  background: radial-gradient(120% 70% at 25% 0%, color-mix(in oklab, var(--hud-paper-ink) 9%, transparent), transparent 60%), radial-gradient(60% 40% at 90% 100%, rgba(150,110,50,.16), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--pp) var(--wv-a), transparent), color-mix(in srgb, var(--pp2) var(--wv-a), transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent), inset 0 0 36px rgba(120,90,40,.14);
+}
+.hud-wv.is-tv .screen { background: radial-gradient(90% 70% at 50% 15%, color-mix(in srgb, #1d5aa8 var(--wv-a), transparent), color-mix(in srgb, #0b1f45 var(--wv-a), transparent) 60%, color-mix(in srgb, #050b1c var(--wv-a), transparent)); }
+.hud-wv.is-tv .skyline { opacity: .6; }
+.hud-wv.is-tv .lower b { background: linear-gradient(90deg, color-mix(in srgb, var(--hud-paper) var(--wv-sky), transparent), color-mix(in srgb, color-mix(in oklab, #9fb0d0 var(--hud-paper-tint), var(--hud-paper-2)) var(--wv-sky), transparent)); }
+.hud-wv.is-radio .set { background: repeating-linear-gradient(92deg, rgba(0,0,0,.08) 0 2px, transparent 2px 9px), linear-gradient(180deg, color-mix(in srgb, #6b4126 var(--wv-a), transparent), color-mix(in srgb, #3b2314 var(--wv-a), transparent) 70%, color-mix(in srgb, #2a180d var(--wv-a), transparent)); }
+.hud-wv.is-pager .pgr { background: linear-gradient(160deg, color-mix(in srgb, #3b3f46 var(--wv-a), transparent), color-mix(in srgb, #1c1e22 var(--wv-a), transparent) 60%, color-mix(in srgb, #121315 var(--wv-a), transparent)); }
+.hud-wv.is-tearoff .post {
+  background: radial-gradient(40% 30% at 20% 30%, rgba(255,255,255,.08), transparent 70%), radial-gradient(35% 30% at 80% 70%, rgba(0,0,0,.12), transparent 70%), radial-gradient(rgba(0,0,0,.08) 1px, transparent 1.4px) 0 0 / 5px 5px, color-mix(in srgb, color-mix(in oklab, #8a8780 45%, var(--hud-paper-2)) var(--wv-a), transparent);
+}
+.hud-wv.is-tearoff .note, .hud-wv.is-tearoff .fringe span { background: color-mix(in srgb, var(--hud-paper) var(--wv-a), transparent); }
+.hud-wv.is-classified .paper { background: radial-gradient(color-mix(in oklab, var(--ink) 7%, transparent) 1px, transparent 1.3px) 0 0 / 3px 3px, linear-gradient(180deg, color-mix(in srgb, var(--hud-paper) var(--wv-a), transparent), color-mix(in srgb, var(--hud-paper-2) var(--wv-a), transparent)); }
+.hud-wv.is-column .drum { background: linear-gradient(90deg, color-mix(in srgb, #262626 var(--wv-a), transparent), color-mix(in srgb, #4f4f4f var(--wv-a), transparent) 28%, color-mix(in srgb, #5f5f5f var(--wv-a), transparent) 46%, color-mix(in srgb, #3f3f3f var(--wv-a), transparent) 72%, color-mix(in srgb, #1d1d1d var(--wv-a), transparent)); }
+.hud-wv.is-column .poster { background: color-mix(in srgb, color-mix(in oklab, #f2e6c8 var(--hud-paper-tint), var(--hud-paper)) var(--wv-a), transparent); }
+.hud-wv.is-column .p1 { background: color-mix(in srgb, color-mix(in oklab, #f6d64a var(--hud-paper-tint), var(--hud-paper)) var(--wv-a), transparent); }
+.hud-wv.is-column .p2 { background: color-mix(in srgb, color-mix(in oklab, #cfe0ea var(--hud-paper-tint), var(--hud-paper)) var(--wv-a), transparent); }
+.hud-wv.is-column .p3 { background: color-mix(in srgb, color-mix(in oklab, #f2b0a0 var(--hud-paper-tint), var(--hud-paper)) var(--wv-a), transparent); }
+.hud-wv.is-column .k-concert { background: color-mix(in srgb, color-mix(in oklab, #f6d64a var(--hud-paper-tint), var(--hud-paper)) var(--wv-a), transparent); }
+.hud-wv.is-column .k-theatre { background: color-mix(in srgb, color-mix(in oklab, #f3d0b6 var(--hud-paper-tint), var(--hud-paper)) var(--wv-a), transparent); }
+.hud-wv.is-column .k-festival { background: color-mix(in srgb, color-mix(in oklab, #cfe4ff var(--hud-paper-tint), var(--hud-paper)) var(--wv-a), transparent); }
+.hud-wv.is-column .k-exhibition, .hud-wv.is-column .k-sport { background: color-mix(in srgb, var(--hud-paper) var(--wv-a), transparent); }
+.hud-wv.is-column .k-cinema { background: color-mix(in srgb, #1c1c24 var(--wv-a), transparent); }
+.hud-wv.is-column .k-club { background: color-mix(in srgb, #160b29 var(--wv-a), transparent); }
+.hud-wv-fc .b-dawn { background: linear-gradient(180deg, color-mix(in srgb, #ff9f7a var(--wv-sky), transparent), color-mix(in srgb, #f7c99a var(--wv-sky), transparent) 55%, color-mix(in srgb, #ffe6bf var(--wv-sky), transparent)); }
+.hud-wv-fc .b-noon { background: linear-gradient(180deg, color-mix(in srgb, #2a7fd0 var(--wv-sky), transparent), color-mix(in srgb, #75bdf0 var(--wv-sky), transparent) 60%, color-mix(in srgb, #c3e6ff var(--wv-sky), transparent)); }
+.hud-wv-fc .b-dusk { background: linear-gradient(180deg, color-mix(in srgb, #43265f var(--wv-sky), transparent), color-mix(in srgb, #c45a78 var(--wv-sky), transparent) 60%, color-mix(in srgb, #f39b67 var(--wv-sky), transparent)); }
+.hud-wv-fc .b-night { background: radial-gradient(1px 1px at 20% 25%, #fff, transparent), radial-gradient(1px 1px at 70% 15%, #fff, transparent), radial-gradient(1.2px 1.2px at 45% 45%, #dfe6ff, transparent), radial-gradient(1px 1px at 85% 55%, #fff, transparent), linear-gradient(180deg, color-mix(in srgb, #060a20 var(--wv-sky), transparent), color-mix(in srgb, #17204b var(--wv-sky), transparent) 70%, color-mix(in srgb, #27336a var(--wv-sky), transparent)); }
+
+/* «Фракции» (Совет, Сад) и «Тем временем» (Камеры, Роман): листы те же, что в
+   story-layers.css и views-plus.css, но просвечивают. Только в «Мире»: в «Памяти»
+   «Тем временем» остаётся прежним. */
+:root:not(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-council { background: radial-gradient(70% 60% at 50% 70%, rgba(226,191,99,.12), transparent 70%), radial-gradient(120% 80% at 50% 0%, rgba(120,130,170,.14), transparent 60%), linear-gradient(180deg, color-mix(in srgb, #17161d var(--wv-a), transparent), color-mix(in srgb, #0f0e13 var(--wv-a), transparent)); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-council { background: radial-gradient(70% 60% at 50% 70%, rgba(168,129,31,.14), transparent 70%), linear-gradient(180deg, color-mix(in srgb, #fbf6ea var(--wv-a), transparent), color-mix(in srgb, #efe5cf var(--wv-a), transparent)); }
+:root:not(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-greenhouse { background:
+    linear-gradient(90deg, transparent calc(100% / 3 - 1px), rgba(190,230,210,.09) calc(100% / 3 - 1px) calc(100% / 3), transparent calc(100% / 3)) 0 0 / 100% 100%,
+    linear-gradient(0deg, transparent 49.6%, rgba(190,230,210,.07) 49.6% 50.4%, transparent 50.4%),
+    linear-gradient(115deg, transparent 30%, rgba(200,240,220,.05) 38%, transparent 46%),
+    radial-gradient(90% 60% at 50% 0%, rgba(110,180,150,.16), transparent 70%), linear-gradient(180deg, color-mix(in srgb, #0e1916 var(--wv-a), transparent), color-mix(in srgb, #0a1210 var(--wv-a), transparent)); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-greenhouse { background:
+    linear-gradient(90deg, transparent calc(100% / 3 - 1px), rgba(60,110,90,.12) calc(100% / 3 - 1px) calc(100% / 3), transparent calc(100% / 3)) 0 0 / 100% 100%,
+    linear-gradient(0deg, transparent 49.6%, rgba(60,110,90,.1) 49.6% 50.4%, transparent 50.4%),
+    linear-gradient(115deg, transparent 30%, rgba(255,255,255,.4) 38%, transparent 46%), linear-gradient(180deg, color-mix(in srgb, #eaf4ee var(--wv-a), transparent), color-mix(in srgb, #d9eadf var(--wv-a), transparent)); }
+.hud-world-container .hud-vp-cam-screen { background: radial-gradient(120% 90% at 50% 40%, color-mix(in srgb, #1d2a22 var(--wv-a), transparent), color-mix(in srgb, #070a08 var(--wv-a), transparent)); }
+:root:not(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-vp-novel { background: linear-gradient(90deg, rgba(0,0,0,.4), transparent 14px), radial-gradient(120% 90% at 70% 10%, color-mix(in srgb, #2c251e var(--wv-a), transparent), color-mix(in srgb, #221c16 var(--wv-a), transparent) 70%, color-mix(in srgb, #1b1612 var(--wv-a), transparent)); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-vp-novel { background: linear-gradient(90deg, rgba(0,0,0,.22), transparent 14px), radial-gradient(120% 90% at 70% 10%, color-mix(in srgb, #fbf6ea var(--wv-a), transparent), color-mix(in srgb, #efe5cf var(--wv-a), transparent) 70%, color-mix(in srgb, #e4d6b8 var(--wv-a), transparent)); }
+/* В старине под видами объявлений — дощатый щит (era-medieval.css, !important). */
+.hud-world-container.era-skin .hud-wv-ads { background: repeating-linear-gradient(0deg, transparent 0 36px, color-mix(in oklab, var(--e-wood-lo) 40%, transparent) 36px 38px), repeating-linear-gradient(90deg, transparent 0 9px, color-mix(in oklab, var(--e-wood-lo) 18%, transparent) 9px 10px, transparent 10px 23px), linear-gradient(color-mix(in srgb, var(--e-wood-hi) var(--wv-a), transparent), color-mix(in srgb, var(--e-wood) var(--wv-a), transparent) 50%, color-mix(in srgb, var(--e-wood-lo) var(--wv-a), transparent)) !important; }
+
+/* Ячейки прогноза и гороскопа лежат на подложке раздела: то же стекло второй раз
+   высветляло их до цвета букв. Внутри — затемнение (на светлой теме — осветление). */
+:root:is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :is(.hud-forecast-cell, .hud-horo-card) { --hud-card-inner-bg: linear-gradient(rgba(0,0,0,.3), rgba(0,0,0,.3)); }
+:root.hud-scheme-light:is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :is(.hud-forecast-cell, .hud-horo-card) { --hud-card-inner-bg: linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)); }
+
+/* Новости на тёмных темах были коричневыми: в лист «Первой полосы» подмешана охра,
+   корпус «Радио» деревянный. Теперь оба — ночной синий с каплей акцента темы:
+   розовая даёт сливовый, зелёная — хвойный, а с рыжим акцентом выходит графит,
+   не коричневый. На светлых темах бумага и дерево остались прежними. */
+:root:not(.hud-scheme-light) .hud-wv-news {
+  --wv-night: color-mix(in oklab, var(--hud-accent, #8c5ad2) 20%, #1b2138);
+  --wv-night-2: color-mix(in oklab, var(--hud-accent, #8c5ad2) 10%, #131829);
+}
+:root:not(.hud-scheme-light) .hud-wv-news.is-front {
+  --pp: var(--wv-night); --pp2: var(--wv-night-2); --soft: color-mix(in oklab, var(--ink) 86%, var(--wv-night));
+  background: radial-gradient(120% 70% at 25% 0%, color-mix(in oklab, var(--hud-accent) 14%, transparent), transparent 60%), linear-gradient(180deg, color-mix(in srgb, var(--pp) var(--wv-a), transparent), color-mix(in srgb, var(--pp2) var(--wv-a), transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent), inset 0 0 36px rgba(0,0,0,.18);
+}
+:root:not(.hud-scheme-light) .hud-wv.is-front .story .more { color: color-mix(in oklab, #ff8f7d 70%, var(--ink)); }
+:root:not(.hud-scheme-light) .hud-wv.is-front .lead p::first-letter { color: color-mix(in oklab, #ff8f7d 70%, var(--ink)); }
+:root:not(.hud-scheme-light) .hud-wv.is-radio .set { background: repeating-linear-gradient(92deg, rgba(255,255,255,.03) 0 2px, transparent 2px 9px), linear-gradient(180deg, color-mix(in srgb, color-mix(in oklab, var(--wv-night) 86%, #fff) var(--wv-a), transparent), color-mix(in srgb, var(--wv-night) var(--wv-a), transparent) 45%, color-mix(in srgb, var(--wv-night-2) var(--wv-a), transparent)); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), inset 0 -6px 12px rgba(0,0,0,.35); }
+:root:not(.hud-scheme-light) .hud-wv.is-radio .dial { background: radial-gradient(80% 120% at 50% 50%, var(--wv-night), #0a0d18); }
+:root:not(.hud-scheme-light) .hud-wv.is-radio .grille { background: radial-gradient(circle, rgba(0,0,0,.55) 1.4px, transparent 1.8px) 0 0 / 6px 6px, linear-gradient(color-mix(in oklab, var(--hud-accent) 40%, #9aa3ba), color-mix(in oklab, var(--hud-accent) 30%, #5d6680)); }
+:root:not(.hud-scheme-light) .hud-wv.is-radio .knob { background: conic-gradient(from 20deg, #171b2a, #6d7690, #171b2a, #4a5269, #171b2a); box-shadow: 0 2px 4px rgba(0,0,0,.6), inset 0 0 0 3px #0e111c; }
+:root:not(.hud-scheme-light) .hud-wv.is-radio .knob::after { background: #e6eaf5; }
+
+/* Сквозь стекло видны обои, поэтому мелкому тексту — плотнее цвет и тень под буквы. */
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-wv { --v-ink-soft: color-mix(in oklab, var(--hud-text, #eee) 88%, transparent); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-wv.is-forum :is(aside b, .foot, .foot *) { color: color-mix(in oklab, var(--v-acc) 40%, var(--hud-text, #eee)); }
+:root:not(.hud-scheme-light) :is(.hud-wv.is-front, .hud-wv.is-tearoff .note, .hud-wv.is-classified .paper, .hud-wv.is-column .poster) :is(b, p, h4, small, i, span, li) { text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+:root:not(.hud-scheme-light) :is(.hud-wv.is-tearoff .fringe span, .hud-wv.is-classified h5, .hud-wv.is-column .kind) { text-shadow: none; }
+:root:not(.hud-scheme-light) .hud-wv.is-tearoff .note b { color: color-mix(in oklab, #7fa6ff 60%, var(--hud-paper-ink)); }
+:root:not(.hud-scheme-light) .hud-wv.is-pager .brand { color: #cdd5de; }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-wv { --wv-row: rgba(0,0,0,.28); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-wv.is-radio .waves li, :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-wv.is-tv .rundown li:not(.is-now) { background: var(--wv-row); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-wv.is-tv .rundown li.is-now { background: color-mix(in srgb, #d3121b 22%, var(--wv-row)); }
+:where(:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence)) .hud-wv.is-radio .waves li:not(.is-on) { opacity: .92; }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-wv.is-radio .mhz { color: #ffe0a6; }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-wv.is-alert .sys { background: repeating-linear-gradient(-45deg, color-mix(in srgb, currentColor 6%, transparent) 0 8px, transparent 8px 16px), var(--wv-row); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) :is(.hud-wv.is-board .led, .hud-wv.is-dispatch .console, .hud-wv.is-marquee .sign, .hud-wv.is-stream .chat, .hud-wv.is-forum .post) { background: color-mix(in srgb, var(--v-acc) 14%, var(--wv-row)); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :is(.hud-horo-sign, .hud-horo-sign i, .hud-horo-prediction-label) { color: color-mix(in oklab, var(--hud-accent-text, var(--hud-accent)) 45%, var(--hud-text, #eee)); }
+:where(:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence)) .hud-wv.is-chain .hint { opacity: .85; }
+/* Цветные подписи (отношение, удача, ник, рубрика) на стекле сливались с обоями:
+   цвет тот же, но светлее. Смысл цвета сохраняется — красное остаётся красноватым. */
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-mw-know b { color: color-mix(in oklab, var(--kn) 45%, var(--hud-text, #eee)); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-rep em { color: var(--hud-text, #eee); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-rep-card .att { color: var(--hud-text, #eee); background: color-mix(in srgb, var(--rep) 30%, rgba(0,0,0,.5)); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :is(.hud-wv.is-wheel .list i, .hud-wv.is-gems small) { color: color-mix(in oklab, var(--tn) 45%, var(--hud-text, #eee)); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-wv.is-elements li > i { color: color-mix(in oklab, var(--e) 45%, var(--hud-text, #eee)); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-wv.is-stream .nick { color: color-mix(in oklab, var(--c, var(--v-acc)) 45%, var(--hud-text, #eee)); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :is(.hud-wv.is-board .nm, .hud-wv.is-dispatch .hd, .hud-wv.is-dispatch .ch, .hud-wv.is-marquee .now, .hud-wv.is-marquee .k, .hud-wv.is-vinyl .k) { color: color-mix(in oklab, var(--v-acc) 45%, var(--hud-text, #eee)); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :is(.hud-news-headline, .hud-comment-name) { color: color-mix(in oklab, var(--hud-accent) 45%, var(--hud-text, #eee)); }
+/* тег сюжета в «Телевизоре»: белое на светлом акценте не читалось. */
+@supports (color: oklch(from red l c h)) {
+  .hud-wv.is-tv .lower .tag { color: oklch(from var(--hud-accent, #c31f38) clamp(.16, calc((.66 - l) * 100), 1) 0 0); text-shadow: none !important; }
+}
+
+/* В старине весь «Мир» на паузе (.era * в era-medieval.css), а раскрытие
+   details.hud-smooth начинается с прозрачного кадра: «Тем временем» открывалось
+   пустым и оставалось пустым. Раскрытие — ответ на нажатие, его не держим. */
+.era details.hud-smooth[open] > :not(summary) { animation-play-state: running !important; }

@@ -766,7 +766,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `omegaverse` — **23.91.7-omega.1**
+Test branch `omegaverse` — **23.91.8-omega.1**
+
+- Panels on the World tab are see-through like on the other tabs, and the news on dark themes is no longer brown.
 
 - Photos can be generated in Intercepts too, in all four views. For a video, one frame is drawn.
 

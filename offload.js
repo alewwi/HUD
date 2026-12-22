@@ -26,10 +26,10 @@
 // Файлы: user/files/hud-offload-<персонаж>-<0…f>.json, 16 кусков по первой
 // цифре ключа: при возврате одного хода читается одна шестнадцатая.
 
-import { hudБлоки, extractHudBlock, заглушкиHUD, заглушкаHUD, развернутьЗаглушки, естьЗаглушкаHUD } from './hud-block.js?v=23.91.7-omega.1';
+import { hudБлоки, extractHudBlock, заглушкиHUD, заглушкаHUD, развернутьЗаглушки, естьЗаглушкаHUD } from './hud-block.js?v=23.91.8-omega.1';
 
-import { settings } from './settings.js?v=23.91.7-omega.1';
-import { сохранитьЧат } from './chat-save.js?v=23.91.7-omega.1';
+import { settings } from './settings.js?v=23.91.8-omega.1';
+import { сохранитьЧат } from './chat-save.js?v=23.91.8-omega.1';
 
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
 
@@ -315,8 +315,8 @@ export async function разгрузитьЧат({ оставить = ОСТАВ
 
   // 1. Летопись — до разгрузки: архив по истории берёт из неё ходы, если
   //    файла с блоками почему-то не окажется.
-  const Л = await import('./chronicle-store.js?v=23.91.7-omega.1');
-  const { ключСообщения } = await import('./chronicle.js?v=23.91.7-omega.1');
+  const Л = await import('./chronicle-store.js?v=23.91.8-omega.1');
+  const { ключСообщения } = await import('./chronicle.js?v=23.91.8-omega.1');
   await Л.пополнитьЛетопись({ все: true, сразу: true });
   if (!(await Л.сохранитьЛетописьСейчас())) throw new Error('летопись не сохранилась');
   const летопись = await Л.летописьЧата();
