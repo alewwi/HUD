@@ -3,8 +3,8 @@
 // «Оплатить» и уведомления для шторки телефона. Логика — home-debt.js и
 // home-logic.js, стиль — css/home.css. Подписи по-русски, английский —
 // словарь i18n-en.js: дата и деньги — своими узлами, чтобы он их находил.
-import { ВИДЫ } from './home-logic.js?v=23.91.6-omega.1';
-import { escapeHtml } from '../utils.js?v=23.91.6-omega.1';
+import { ВИДЫ } from './home-logic.js?v=23.91.7-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.7-omega.1';
 
 const esc = (s) => escapeHtml(String(s ?? ''));
 const ДЕНЬ = 864e5;

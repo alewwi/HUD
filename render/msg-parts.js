@@ -7,11 +7,11 @@
 // жил в phone.js, и в перехватах теги оставались сырым текстом посреди
 // сообщения просто потому, что до них не доходили руки.
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.6-omega.1';
-import { ДЛИТ } from '../units.js?v=23.91.6-omega.1';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.6-omega.1';
-import { G_ICONS } from './icons.js?v=23.91.6-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.6-omega.1';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.7-omega.1';
+import { ДЛИТ } from '../units.js?v=23.91.7-omega.1';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.7-omega.1';
+import { G_ICONS } from './icons.js?v=23.91.7-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.7-omega.1';
 
 // Звонок: [CALL: исходящий, принят, 4:12]. Порядок слов внутри не важен —
 // разбираем по смыслу, а не по позиции: модели путают порядок постоянно.
@@ -280,6 +280,40 @@ export function msgKey(rawMessage) {
 // Один сборщик на оба мессенджера — личный телефон и перехваты. Раньше разбор
 // жил прямо в цикле телефона, и в перехватах снимки с роликами оставались
 // сырым тегом [PHOTO: ...] посреди текста.
+/**
+ * Плитка снимка или ролика: { html, остаток } — остаток текста без тега. null — вложения нет.
+ * Картинку рисуем сами: пока её нет, плитка с подписью. Цвет выводим из подписи, чтобы
+ * разные снимки отличались друг от друга, а не выглядели одной заглушкой.
+ * снимок(описание, подпись) — { файл, кнопки }: своя картинка сообщения и кнопки к ней.
+ * сведения — { от, время } для просмотра там, где плитка лежит не в пузыре.
+ */
+export function плиткаВложения(message, снимок = null, сведения = null) {
+  const photo = parsePhoto(message);
+  // Ролик — то же самое плюс кнопка воспроизведения и длительность; картинка у него — кадр из ролика.
+  const медиа = photo || parseVideo(message);
+  if (!медиа) return null;
+  const ролик = !photo, остаток = String(message).replace(медиа.tag, '').trim();
+  const цвет = HUD_AVATAR_COLORS[hudHashSeed(медиа.desc || (ролик ? 'video' : 'photo')) % HUD_AVATAR_COLORS.length];
+  // Модель бывает пишет «[PHOTO] Мой кот»: что на снимке, сказано в подписи.
+  const описание = медиа.desc || остаток;
+  // Кнопки лежат на плитке, но не внутри неё — плитка сама кнопка.
+  const свой = снимок && описание && !медиа.file ? снимок(описание, медиа.desc ? остаток : '') : null;
+  const файл = свой ? свой.файл : медиа.file || '';
+  // Настоящая картинка — поверх плитки; не загрузилась — остаётся плитка.
+  const картинка = файл ? `<img class="hud-msg-photo-img" src="${escapeHtml(путьСнимка(файл))}" alt="${escapeHtml(описание || 'Фото')}" loading="lazy" decoding="async">` : '';
+  const кадр = ролик
+    ? `<span class="hud-msg-photo-frame"><span class="hud-msg-video-play" aria-hidden="true"></span>${медиа.dur ? `<span class="hud-msg-video-dur">${escapeHtml(медиа.dur)}</span>` : ''}</span>`
+    : `<span class="hud-msg-photo-frame">${G_ICONS.image}</span>`;
+  const html = `${свой ? '<div class="hud-msg-shot">' : ''}<div class="hud-msg-photo${ролик ? ' hud-msg-video' : ''} hud-msg-media${файл ? ' has-img' : ''}" role="button" tabindex="0" data-media="${ролик ? 'video' : 'photo'}"
+              data-media-desc="${escapeHtml(описание)}"${ролик ? ` data-media-dur="${escapeHtml(медиа.dur)}"` : ''}${файл ? ` data-media-src="${escapeHtml(путьСнимка(файл))}"` : ''}${сведения ? ` data-media-from="${escapeHtml(сведения.от || '')}" data-media-time="${escapeHtml(сведения.время || '')}"` : ''}
+              title="${ролик ? 'Открыть описание ролика' : файл ? 'Открыть снимок' : 'Открыть описание снимка'}"
+              style="--shot: ${цвет}">
+           ${кадр}${картинка}
+           ${медиа.desc ? `<span class="hud-msg-photo-cap">${defeatWI(escapeHtml(медиа.desc))}</span>` : ''}
+         </div>${свой ? свой.кнопки + '</div>' : ''}`;
+  return { html, остаток };
+}
+
 export function buildBubbleInner(rawMessage, { владелец = '', снимок = null } = {}) {
   let message = String(rawMessage || '');
 
@@ -331,45 +365,11 @@ export function buildBubbleInner(rawMessage, { владелец = '', снимо
     message = message.replace(voiceMatch[0], '').trim();
   }
 
-  // Снимок. Настоящей картинки у нас нет и быть не может — рисуем плитку с
-  // подписью. Цвет выводим из подписи, чтобы разные снимки отличались друг
-  // от друга, а не выглядели одной заглушкой.
-  const photo = parsePhoto(message);
-  if (photo) message = message.replace(photo.tag, '').trim();
-
-  // Ролик — то же самое плюс кнопка воспроизведения и длительность.
-  const video = !photo ? parseVideo(message) : null;
-  if (video) message = message.replace(video.tag, '').trim();
+  const вложение = плиткаВложения(message, снимок);
+  if (вложение) message = вложение.остаток;
 
   const подпись = message ? `<div class="hud-msg-text" style="word-break: break-word;">${escapeHtml(message)}</div>` : '';
-  const цвет = (seed) => HUD_AVATAR_COLORS[hudHashSeed(seed) % HUD_AVATAR_COLORS.length];
-
-  if (photo) {
-    // Переписка даёт свой снимок и кнопки к нему: они лежат на плитке, но не внутри неё — плитка сама кнопка.
-    const свой = снимок && photo.desc && !photo.file ? снимок(photo.desc, message) : null;
-    if (свой) photo.file = свой.файл;
-    // Настоящая картинка — поверх плитки; не загрузилась — остаётся плитка.
-    const картинка = photo.file ? `<img class="hud-msg-photo-img" src="${escapeHtml(путьСнимка(photo.file))}" alt="${escapeHtml(photo.desc || 'Фото')}" loading="lazy" decoding="async">` : '';
-    return шапка + `${свой ? '<div class="hud-msg-shot">' : ''}<div class="hud-msg-photo hud-msg-media${photo.file ? ' has-img' : ''}" role="button" tabindex="0" data-media="photo"
-              data-media-desc="${escapeHtml(photo.desc)}"${photo.file ? ` data-media-src="${escapeHtml(путьСнимка(photo.file))}"` : ''}
-              title="${photo.file ? 'Открыть снимок' : 'Открыть описание снимка'}"
-              style="--shot: ${цвет(photo.desc || 'photo')}">
-           <span class="hud-msg-photo-frame">${G_ICONS.image}</span>${картинка}
-           ${photo.desc ? `<span class="hud-msg-photo-cap">${defeatWI(escapeHtml(photo.desc))}</span>` : ''}
-         </div>${свой ? свой.кнопки + '</div>' : ''}${подпись}`;
-  }
-  if (video) {
-    return шапка + `<div class="hud-msg-photo hud-msg-video hud-msg-media" role="button" tabindex="0" data-media="video"
-              data-media-desc="${escapeHtml(video.desc)}" data-media-dur="${escapeHtml(video.dur)}"
-              title="Открыть описание ролика"
-              style="--shot: ${цвет(video.desc || 'video')}">
-           <span class="hud-msg-photo-frame">
-             <span class="hud-msg-video-play" aria-hidden="true"></span>
-             ${video.dur ? `<span class="hud-msg-video-dur">${escapeHtml(video.dur)}</span>` : ''}
-           </span>
-           ${video.desc ? `<span class="hud-msg-photo-cap">${defeatWI(escapeHtml(video.desc))}</span>` : ''}
-         </div>${подпись}`;
-  }
+  if (вложение) return шапка + вложение.html + подпись;
   if (isVoice) {
     // Вместо ровной черты — полоски, выведенные из самого текста: голосовые
     // перестают быть одинаковыми заглушками.

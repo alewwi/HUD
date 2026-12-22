@@ -1,21 +1,21 @@
 // TavernOS HUD © 2026 alewwi — GNU AGPL-3.0, see LICENSE and NOTICE.md.
-import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.6-omega.1';
-import { settings } from './settings.js?v=23.91.6-omega.1';
-import { генераторФото, обновитьКнопкиФото, людиФото, ктоБудет, описаниеДляФорка, связьФото } from './photo-engine.js?v=23.91.6-omega.1';
-import { обликКадра, людиКарточки, окружениеХода } from './photo-origin.js?v=23.91.6-omega.1';
-import { естьЧеловек, тотЖе, сверкаИмён, годныйПромпт } from './photo-prompt.js?v=23.91.6-omega.1';
-import { разделЛюдей } from './photo-cast.js?v=23.91.6-omega.1';
-import { разделПромпта } from './photo-options.js?v=23.91.6-omega.1';
-import { окноПоверх } from './photo-window.js?v=23.91.6-omega.1';
-import { т } from './i18n.js?v=23.91.6-omega.1';
-import { имяИгрока } from './phone-owner.js?v=23.91.6-omega.1';
+import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.7-omega.1';
+import { settings } from './settings.js?v=23.91.7-omega.1';
+import { генераторФото, обновитьКнопкиФото, людиФото, ктоБудет, описаниеДляФорка, связьФото } from './photo-engine.js?v=23.91.7-omega.1';
+import { обликКадра, людиКарточки, окружениеХода } from './photo-origin.js?v=23.91.7-omega.1';
+import { естьЧеловек, тотЖе, сверкаИмён, годныйПромпт } from './photo-prompt.js?v=23.91.7-omega.1';
+import { разделЛюдей } from './photo-cast.js?v=23.91.7-omega.1';
+import { разделПромпта } from './photo-options.js?v=23.91.7-omega.1';
+import { окноПоверх } from './photo-window.js?v=23.91.7-omega.1';
+import { т } from './i18n.js?v=23.91.7-omega.1';
+import { имяИгрока } from './phone-owner.js?v=23.91.7-omega.1';
 
-import { имяФайлаСнимка } from './user-chat.js?v=23.91.6-omega.1';
+import { имяФайлаСнимка } from './user-chat.js?v=23.91.7-omega.1';
 
 export { обликКадра, людиКарточки };
 
 // Снимок получает только явно выбранные детали, без истории чата.
-export function параметрыКадра({ описание, автор, игрок, сообщение, адресатИгрок = false, окружение = '', имя = '', внешность = '', одежда = '', вКадре = [], только = false, люди = [], пожелания = '' }) {
+export function параметрыКадра({ описание, автор, игрок, сообщение, видео = false, адресатИгрок = false, окружение = '', имя = '', внешность = '', одежда = '', вКадре = [], только = false, люди = [], пожелания = '' }) {
   const детали = [описание.trim()];
   if (окружение.trim()) детали.push('Surroundings: ' + окружение.trim());
   // вКадре — кого выбрали в «Деталях кадра»: [{ имя, внешность, одежда }]; только — больше никого.
@@ -36,6 +36,7 @@ export function параметрыКадра({ описание, автор, и�
     ...(только ? { only: true } : {}),
     // Отдельно от описания: это указание, а не то, что снято (photo-prompt.js).
     ...(ровно(пожелания) ? { wish: ровно(пожелания) } : {}),
+    ...(видео ? { framing: 'still frame from a phone video of the described moment, no player interface' } : {}),
     ...(фон ? { blog: true, framing: 'Photo of the surroundings, photographer behind the camera. Show only the described subjects' } : {}),
   };
 }
@@ -193,7 +194,7 @@ function снимокФормы(форма) {
 function описаниеФормы(форма) {
   if (форма.matches('.hud-uc-sheet')) return форма.querySelector('[data-f="что"]')?.value || '';
   if (форма.matches('.hud-pgl-item')) return форма.querySelector('[data-phone-generate]')?.dataset.phoneGenerate || '';
-  return форма.parentElement?.querySelector('.hud-msg-photo[data-media="photo"]')?.dataset.mediaDesc || '';
+  return форма.parentElement?.querySelector('.hud-msg-photo')?.dataset.mediaDesc || '';
 }
 
 function окноДеталей() {
@@ -608,11 +609,12 @@ function картинкаФормы(форма) {
   const плитка = форма.querySelector('.hud-pgl-ph');
   return (плитка && /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(плитка).backgroundImage)?.[1]) || '';
 }
-/** Что за снимок: { метка, вид, описание, подпись, время, автор, владелец, картинка, идёт, статус }. */
+/** Что за снимок: { метка, вид, описание, подпись, время, автор, владелец, перехват, видео, картинка, идёт, статус }. */
 export function сведенияСнимка(форма) {
   const с = снимокФормы(форма), метка = меткаФормы(форма), ход = идутФото.get(метка);
   return { метка, вид: с.вид, описание: с.описание.trim(), подпись: форма.dataset.shotCap || '', время: с.время || '', автор: авторФормы(форма),
-    владелец: форма.closest('.hud-phone-emulator')?.dataset.phoneOwner || '', картинка: картинкаФормы(форма), идёт: !!ход?.идёт, статус: ход?.статус || форма.querySelector('[data-phone-gen-status]')?.textContent || '' };
+    владелец: форма.closest('.hud-phone-emulator')?.dataset.phoneOwner || '',
+    перехват: !!форма.closest('[id^="content-intercept"]') && !форма.closest('[data-user-chat]'), видео: !!форма.parentElement?.querySelector('.hud-msg-video'), картинка: картинкаФормы(форма), идёт: !!ход?.идёт, статус: ход?.статус || форма.querySelector('[data-phone-gen-status]')?.textContent || '' };
 }
 /** Снимки, которые сейчас можно нарисовать: новые карточки — раньше, каждый снимок — один раз. */
 export function снимкиНаЭкране(сколько = 25) {
@@ -624,8 +626,9 @@ export function снимкиНаЭкране(сколько = 25) {
     if (естьПуск(ф)) карточки.set(к, [...(карточки.get(к) || []), ф]);
   }
   for (const формы of [...карточки.values()].reverse()) {
-    // В переписке новое снизу, в «Галерее» — сверху.
-    for (const ф of [...формы.filter(ф => !ф.matches('.hud-pgl-item')).reverse(), ...формы.filter(ф => ф.matches('.hud-pgl-item'))]) {
+    // В переписке новое снизу, в «Галерее» — сверху. Чужие переписки — после своих телефонов.
+    const чужая = ф => !!ф.closest('[id^="content-intercept"]'), плитка = ф => ф.matches('.hud-pgl-item');
+    for (const ф of [...формы.filter(ф => !плитка(ф) && !чужая(ф)).reverse(), ...формы.filter(плитка), ...формы.filter(ф => !плитка(ф) && чужая(ф)).reverse()]) {
       const метка = меткаФормы(ф);
       if (!метка || были.has(метка) || out.length >= сколько) continue;
       были.add(метка);

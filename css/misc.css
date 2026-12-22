@@ -77,8 +77,15 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
    готова — прячутся за «⋯» в углу. Плитка и сама кнопка (открывает описание),
    поэтому кнопки ей соседи, а не дети. */
 .hud-msg-shot { position: relative; min-width: 0; }
+/* «[PHOTO]» без единого слова: рисовать нечего, но плитка не сжимается в полоску. */
+.hud-msg-bubble > .hud-msg-photo:not(.has-img):not(:has(.hud-msg-photo-cap)) { min-width: 100px; }
+/* Короткое описание не сжимает пузырь: невидимая строка просит около 210px, а в узкой
+   карточке переносится и ничего не распирает. */
+.hud-msg-shot::before { content: '000 000 000 000 000 000 000 000 000'; display: block; height: 0; overflow: hidden; visibility: hidden; font: 10px/0 monospace; }
+/* В узкой карточке пузырь со снимком занимает всю ширину ленты, в широкой — как прочие. */
+.hud-os-card .hud-phone-chat-area .hud-msg-wrapper.has-shot { max-width: max(85%, min(100%, 260px)); }
 .hud-phone-image-gen .hud-msg-shot .hud-msg-photo:not(.has-img) .hud-msg-photo-frame { min-height: 132px; }
-.hud-phone-image-gen .hud-msg-shot .hud-msg-photo:not(.has-img):not(:has(+ .is-busy)) .hud-g-ico { opacity: 0; }
+.hud-phone-image-gen .hud-msg-shot .hud-msg-photo:not(.has-img):not(:has(+ .is-busy)) :is(.hud-g-ico, .hud-msg-video-play) { opacity: 0; }
 .hud-message-photo-action { display: block; max-width: 100%; overflow-wrap: anywhere; }
 .hud-shot-btns {
   position: absolute; inset-inline: 0; inset-block-start: 0; height: 132px; box-sizing: border-box; padding: 8px 4px;
@@ -97,6 +104,16 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-message-photo-action button:disabled { opacity: .55; cursor: progress; scale: none; }
 .hud-message-photo-action button[hidden] { display: none !important; }
 .hud-shot-go svg { flex: none; width: 15px; height: 15px; fill: currentColor; }
+/* Плитка уже 135px (телефон, чужое сообщение с кружком): слово на кнопке целиком. */
+.hud-message-photo-action:not(.is-open) .hud-shot-btns { container: hud-shot / inline-size; }
+@container hud-shot (max-width: 135px) {
+  .hud-os-card .hud-message-photo-action .hud-shot-btns button, .hud-message-photo-action .hud-shot-btns button { gap: 3px; padding-inline: 5px; font-size: 11.5px; letter-spacing: 0; }
+  .hud-shot-go svg { width: 12px; height: 12px; }
+}
+@container hud-shot (max-width: 114px) {
+  .hud-os-card .hud-message-photo-action .hud-shot-btns button, .hud-message-photo-action .hud-shot-btns button { padding-inline: 3px; font-size: 11px; }
+  .hud-shot-go svg { display: none; }
+}
 .hud-shot-go path { transform-box: fill-box; transform-origin: center; animation: hud-shot-spark 1.5s ease-in-out infinite paused; }
 .hud-shot-go path + path { animation-delay: .35s; }
 @keyframes hud-shot-spark { 0%, 100% { transform: none; } 45% { transform: scale(.5) rotate(45deg); } }
@@ -242,6 +259,9 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 /* Настоящий снимок (отправлен из галереи игрока, user-chat-ui.js): картинка
    вместо плитки. Не загрузилась — events.js убирает её, и плитка возвращается. */
 .hud-msg-photo.has-img .hud-msg-photo-frame { display: none; }
+/* У ролика картинка — кадр: треугольник, длительность и плёнка остаются поверх него. */
+.hud-msg-video.has-img { display: grid; }
+.hud-msg-video.has-img > :is(.hud-msg-photo-frame, .hud-msg-photo-img) { grid-area: 1 / 1; }
 .hud-msg-photo-img { display: block; width: 100%; max-height: 240px; object-fit: cover; border-radius: 10px; background: rgba(0,0,0,.25); box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
 .hud-media-art[hidden] { display: none; }
 .hud-media-art.has-img { min-height: 0; padding: 0; background: rgba(0,0,0,.85); }
@@ -276,6 +296,12 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
     repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0 6px, transparent 6px 14px) top / 100% 7px no-repeat,
     repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0 6px, transparent 6px 14px) bottom / 100% 7px no-repeat,
     linear-gradient(150deg, var(--shot, #4a5570), rgba(0, 0, 0, .6));
+}
+.hud-msg-video.has-img .hud-msg-photo-frame {
+  display: flex; z-index: 1; min-height: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0 6px, transparent 6px 14px) top / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, rgba(0,0,0,.55) 0 6px, transparent 6px 14px) bottom / 100% 7px no-repeat;
 }
 
 /* Окно с описанием вложения. */

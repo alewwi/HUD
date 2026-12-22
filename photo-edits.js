@@ -9,29 +9,31 @@
 // Правит кто угодно: карандаш HUD или Таверны, другое расширение, команда. Другой
 // ответ модели (свайп, перегенерация) — не правка: там другие снимки.
 
-import { hudБлоки } from './hud-block.js?v=23.91.6-omega.1';
-import { parseHUDComplex } from './hud-parser.js?v=23.91.6-omega.1';
-import { разобратьСообщение } from './render/msg-feed.js?v=23.91.6-omega.1';
-import { ключСнимка } from './render/phone-extra.js?v=23.91.6-omega.1';
-import { запомнитьВид, запомнитьПлитку } from './photo-album.js?v=23.91.6-omega.1';
+import { hudБлоки } from './hud-block.js?v=23.91.7-omega.1';
+import { parseHUDComplex } from './hud-parser.js?v=23.91.7-omega.1';
+import { разобратьСообщение } from './render/msg-feed.js?v=23.91.7-omega.1';
+import { ключСнимка } from './render/phone-extra.js?v=23.91.7-omega.1';
+import { запомнитьВид, запомнитьПлитку } from './photo-album.js?v=23.91.7-omega.1';
 
-const СНИМОК = /\[(?:PHOTO|ФОТО|IMG|СНИМОК)\s*:?\s*[^\]]+\]/i;
+const СНИМОК = /\[(?:PHOTO|ФОТО|IMG|СНИМОК|(?:VIDEO|ВИДЕО|VID|РОЛИК)[ _]?(?:\d{1,2}:\d{2})?)\s*:?\s*[^\]]*\]/i;
 const список = (x) => (Array.isArray(x) ? x : []);
 
-/** Снимки хода: в переписках — { чат, кто, время, текст }, в «Галерее» — { чат, ключ, время, подпись }. */
+/** Снимки хода: в переписках и перехватах — { чат, кто, время, текст }, в «Галерее» — { чат, ключ, время, подпись }. */
 export function снимкиХода(блоки) {
   const фото = [], плитки = [];
   for (const { inner } of блоки) {
     let данные = null;
     try { данные = parseHUDComplex(inner); } catch (_) { continue; }
-    for (const [чей, чаты, телефон] of [['1', данные?.chatsMap, данные?.phone], ['2', данные?.phone2?.chatsMap, данные?.phone2?.phone]]) {
-      for (const [имя, чат] of Object.entries(чаты && typeof чаты === 'object' ? чаты : {})) {
-        for (const строка of список(чат?.messages)) {
-          if (typeof строка !== 'string' || !СНИМОК.test(строка)) continue;
-          const { кто, время, текст } = разобратьСообщение(строка);
-          фото.push({ чат: чей + '|' + имя, кто, время, текст });
-        }
+    const сообщения = (чат, строки) => {
+      for (const строка of список(строки)) {
+        if (typeof строка !== 'string' || !СНИМОК.test(строка)) continue;
+        const { кто, время, текст } = разобратьСообщение(строка);
+        фото.push({ чат, кто, время, текст });
       }
+    };
+    for (const п of список(данные?.intercepts)) сообщения('tp|' + (п?.target ?? '') + '|' + (п?.chatName ?? ''), п?.messages);
+    for (const [чей, чаты, телефон] of [['1', данные?.chatsMap, данные?.phone], ['2', данные?.phone2?.chatsMap, данные?.phone2?.phone]]) {
+      for (const [имя, чат] of Object.entries(чаты && typeof чаты === 'object' ? чаты : {})) сообщения(чей + '|' + имя, чат?.messages);
       for (const п of список(телефон?.gallery)) {
         if (п && typeof п === 'object') плитки.push({ чат: чей, ключ: ключСнимка(п), время: String(п.time ?? ''), подпись: String(п.desc ?? '') });
       }
@@ -58,7 +60,7 @@ function свести(было, стало, тотЖе, правила) {
   return пары;
 }
 
-const слова = (т) => new Set(String(т).toLowerCase().replace(/\[(?:photo|фото|img|снимок)/g, ' ').match(/[\p{L}\p{N}]{3,}/gu) || []);
+const слова = (т) => new Set(String(т).toLowerCase().replace(/\[(?:photo|фото|img|снимок|video|видео|vid|ролик)/g, ' ').match(/[\p{L}\p{N}]{3,}/gu) || []);
 export const похоже = (а, б) => { const В = слова(б); return [...слова(а)].some(с => В.has(с)); };
 
 /**

@@ -9,9 +9,9 @@
 // «steps: дома, при папе; tooth: off-screen», а в окне — список вех словами:
 // отметили — вписали, как это было. Коды и «;» человек не видит.
 
-import { т } from './i18n.js?v=23.91.6-omega.1';
-import { ВЕХИ, разобратьВехи } from './render/milestones.js?v=23.91.6-omega.1';
-import { СВОИ_ФОРМЫ, часть, поле, эл, кнопка } from './block-edit-ui.js?v=23.91.6-omega.1';
+import { т } from './i18n.js?v=23.91.7-omega.1';
+import { ВЕХИ, разобратьВехи } from './render/milestones.js?v=23.91.7-omega.1';
+import { СВОИ_ФОРМЫ, часть, поле, эл, кнопка } from './block-edit-ui.js?v=23.91.7-omega.1';
 
 const КОДЫ = ВЕХИ.map(в => в[0]).join('|');
 const ДЛИНА = 150;

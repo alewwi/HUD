@@ -4,6 +4,16 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.7-omega.1 — 2026-12-22
+
+- New: photos can now be generated in Intercepts too — in all four views (Phone, Terminal, Transcript, Reels) and in your own chat if it is stored there. Before, the button was only in phone chats and in the Gallery. “Photo details”, “⋯” and the assistant work the same way, and the picture stays when you switch the view or edit the message.
+- New: videos in chats have the button as well. One frame is drawn, and the play sign and the length stay on top of it.
+- The “Generate” button now also appears where it was missing: on photos with a caption but no description, in deleted messages and in drafts.
+- The assistant sees photos from intercepts and video frames and knows that the chat belongs to other people.
+- Fixed: on a narrow card the word on the “Generate” button could be cut off.
+- Fixed: a photo in a deleted message had no time when opened.
+- Fixed: after you deleted the last reply, the previous HUD card stayed dimmed until you clicked it. Now it becomes the current one right away.
+
 ## 23.91.6-omega.1 — 2026-12-21
 
 - Fixed: the dream of a baby, a pet or your own character is no longer recorded in Daily life for the only adult who slept that night. Such a dream now has its own line below the nights.
