@@ -18,9 +18,9 @@
 // Анимации — только под мышью или после касания (общее правило .hud-v), кадр
 // до первого наведения полный.
 
-import { escapeHtml } from '../utils.js?v=23.91.6';
-import { дм } from './conception.js?v=23.91.6';
-import { ВИДЫ_ЗППП, подсказкаИмени } from './sti.js?v=23.91.6';
+import { escapeHtml } from '../utils.js?v=23.91.7';
+import { дм } from './conception.js?v=23.91.7';
+import { ВИДЫ_ЗППП, подсказкаИмени } from './sti.js?v=23.91.7';
 
 export const ВИДЫ_АНАЛИЗА = { slip: 'Бланк', micro: 'Под микроскопом', pcr: 'ПЦР-кривые', rx: 'Рецепт' };
 

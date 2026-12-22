@@ -160,7 +160,7 @@ There are eighteen apps inside, and each is turned on separately (**🧩 What th
 - **You write yourself.** Answer in the chat as your hero: a text, a voice message, a photo, a poll, a reply to a message or a forward. The other side is played by the model in a separate short request, right in the phone, with no new message in the story chat. Don't like it? "Another reply".
 - **Calls.** "Call" — the model writes a short conversation at once. "Live call" — you speak yourself, line by line.
 - **Someone else's hand.** The owner fell asleep or left the phone on the table? Pick it up and write to their contacts in their name. They answer the owner and don't know it was you.
-- **Photos are really drawn.** The "Generate" button on a photo in a chat or in the Gallery builds a prompt from its description, and your image extension or SillyTavern's built-in generator draws it. The photo shows the people named in its description (up to six), with their looks and clothes from the turn when it was taken. You can edit the prompt before sending — yourself or with the assistant.
+- **Photos are really drawn.** The "Generate" button on a photo in a chat, in Intercepts or in the Gallery builds a prompt from its description, and your image extension or SillyTavern's built-in generator draws it. The photo shows the people named in its description (up to six), with their looks and clothes from the turn when it was taken. For a video, one frame is drawn. You can edit the prompt before sending — yourself or with the assistant.
 - **Wallet** — a bank with a card, payments, spending, income and a chart. A transfer also shows up in the chat itself.
 - **"On the way", "Food" and "Shop"** — taxis, couriers, parcels and emergency services on a live map. The model builds a menu and a catalog for the world of your story, and you order from your own phone. If an order has a note ("the buzzer is broken, call from the street"), it gets its own plate. The order sheet pulls up over the map and goes back down.
 - **"Home"** — the place, the meters and the utility bills. HUD counts the usage itself from the weather and from who stays the night. You can leave bills unpaid, but first come the warnings, then the power or the internet is cut off, and that gets into the story. Cut-offs are turned off in "🔌 Home debts".
@@ -757,8 +757,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.6**
+The latest version is **23.91.7**
 
+- Photos can be generated in Intercepts too, in all four views. For a video, one frame is drawn.
 - Dreams go to the one who dreams them: a baby’s dream is no longer given to the only adult who slept that night.
 - What you erase in HUD no longer comes back after “Regenerate”: an edit with ✎ or the assistant also goes into the earlier replies that have the same text.
 - The assistant edits chat messages: corrects a word, rewrites, extends, inserts, hides or deletes, with a card and an undo. “Accept all” and long chats are faster, and HUD edits in a big chat are no longer lost while saving.

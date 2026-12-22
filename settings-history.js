@@ -8,8 +8,8 @@
 //
 // Ключей и паролей в снимке нет, как и в файле настроек (settings-file.js).
 
-import { собратьФайл } from './settings-file.js?v=23.91.6';
-import { прочитатьФайл, записатьФайл } from './chat-copy.js?v=23.91.6';
+import { собратьФайл } from './settings-file.js?v=23.91.7';
+import { прочитатьФайл, записатьФайл } from './chat-copy.js?v=23.91.7';
 
 export const ФАЙЛ = 'hud-settings-save.json';
 const СНИМКОВ = 7, ДЕНЬ_МС = 20 * 3600e3, ЧАС_МС = 3600e3;
