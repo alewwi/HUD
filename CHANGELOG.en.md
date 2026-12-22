@@ -4,6 +4,14 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.8-species.1 — 2026-12-23
+
+- Panels on the World tab are now see-through, like on the other tabs. Before, with the Moon glass, Glass and Evidence section styles the World sections could stay solid.
+- The sheets inside the views let the background through as well: the front page, TV, radio, pager, tear-off notes, classifieds, poster column, forecast sky, the council and the greenhouse for factions, the cameras and the novel in Meanwhile, and the notice board in the medieval era. How solid they are follows the panel opacity slider.
+- The main news on dark themes is no longer brown: the front page and the radio are now night blue with a hint of the theme accent.
+- Small and coloured labels on see-through World panels are lighter.
+- Fixed: in the medieval era Meanwhile opened empty — its text stayed invisible in every view.
+
 ## 23.91.7-species.1 — 2026-12-22
 
 - New: photos can now be generated in Intercepts too — in all four views (Phone, Terminal, Transcript, Reels) and in your own chat if it is stored there. Before, the button was only in phone chats and in the Gallery. “Photo details”, “⋯” and the assistant work the same way, and the picture stays when you switch the view or edit the message.
