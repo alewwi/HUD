@@ -8,22 +8,22 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.7';
-import { гдеПравка } from '../edit-mark.js?v=23.91.7';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.7';
-import { т, английский } from '../i18n.js?v=23.91.7';
-import { градусы, ДЛИТ } from '../units.js?v=23.91.7';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.7';
-import { G_ICONS } from './icons.js?v=23.91.7';
-import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.7';
-import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.7';
-import { parseMsgParties } from './phone-common.js?v=23.91.7';
-import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.7';
-import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.7';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.7';
-import { namesLikelySame } from '../names.js?v=23.91.7';
-import { зоныКарты } from './intimacy.js?v=23.91.7';
-import { сводкаБолезней } from './character.js?v=23.91.7';
+import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.8';
+import { гдеПравка } from '../edit-mark.js?v=23.91.8';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.8';
+import { т, английский } from '../i18n.js?v=23.91.8';
+import { градусы, ДЛИТ } from '../units.js?v=23.91.8';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.8';
+import { G_ICONS } from './icons.js?v=23.91.8';
+import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.8';
+import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.8';
+import { parseMsgParties } from './phone-common.js?v=23.91.8';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.8';
+import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.8';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.8';
+import { namesLikelySame } from '../names.js?v=23.91.8';
+import { зоныКарты } from './intimacy.js?v=23.91.8';
+import { сводкаБолезней } from './character.js?v=23.91.8';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));

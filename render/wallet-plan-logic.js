@@ -6,8 +6,8 @@
 // пришло ли / оплачено ли, сколько дней до зарплаты, «вес» покупки и
 // напоминания модели о пропущенном.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.7';
-import { моментТранзакции } from './life.js?v=23.91.7';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.8';
+import { моментТранзакции } from './life.js?v=23.91.8';
 
 const ДЕНЬ = 864e5;
 const текст = (v) => String(v ?? '').trim();

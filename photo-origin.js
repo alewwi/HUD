@@ -5,12 +5,12 @@
 // меняются. Здесь ищем ход, когда снимок сделали (photo-moment.js) или где он появился
 // впервые, и берём людей оттуда
 // (photo-engine.js → photo-prompt.js). Чтение чата отдаёт index.js.
-import { снимкиХода, похоже } from './photo-edits.js?v=23.91.7';
-import { перваяПлитка } from './photo-album.js?v=23.91.7';
-import { назван, тотЖе } from './photo-prompt.js?v=23.91.7';
-import { ходМомента, строкаХода, людиСтроки } from './photo-moment.js?v=23.91.7';
-import { namesLikelySame } from './names.js?v=23.91.7';
-import { hudFilled, flattenFieldValue, снятьЗаглушки, имяБезПриставки } from './utils.js?v=23.91.7';
+import { снимкиХода, похоже } from './photo-edits.js?v=23.91.8';
+import { перваяПлитка } from './photo-album.js?v=23.91.8';
+import { назван, тотЖе } from './photo-prompt.js?v=23.91.8';
+import { ходМомента, строкаХода, людиСтроки } from './photo-moment.js?v=23.91.8';
+import { namesLikelySame } from './names.js?v=23.91.8';
+import { hudFilled, flattenFieldValue, снятьЗаглушки, имяБезПриставки } from './utils.js?v=23.91.8';
 
 const строка = v => String(v ?? '').trim();
 const НЕВИДИМОЕ = /[\u200b-\u200f\u2060\ufeff\u00ad]/g;

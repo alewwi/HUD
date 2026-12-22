@@ -5,10 +5,10 @@
 // Оформление — в духе остальной вкладки, газетной полосы: биржевая сводка,
 // театральные билеты, сводка происшествий.
 
-import { escapeHtml, applyTooltips } from '../utils.js?v=23.91.7';
-import { гдеПункт } from '../edit-mark.js?v=23.91.7';
-import { settings } from '../settings.js?v=23.91.7';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.7';
+import { escapeHtml, applyTooltips } from '../utils.js?v=23.91.8';
+import { гдеПункт } from '../edit-mark.js?v=23.91.8';
+import { settings } from '../settings.js?v=23.91.8';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.8';
 // В средневековье — свои заголовки и без «ADMIT ONE» на билетах.
 const средневековье = () => старина();
 

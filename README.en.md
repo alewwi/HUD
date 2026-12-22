@@ -757,8 +757,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.7**
+The latest version is **23.91.8**
 
+- Panels on the World tab are see-through like on the other tabs, and the news on dark themes is no longer brown.
 - Photos can be generated in Intercepts too, in all four views. For a video, one frame is drawn.
 - Dreams go to the one who dreams them: a baby’s dream is no longer given to the only adult who slept that night.
 - What you erase in HUD no longer comes back after “Regenerate”: an edit with ✎ or the assistant also goes into the earlier replies that have the same text.

@@ -16,8 +16,8 @@
 //    сервисом на тот же язык, только для показа. Логика HUD читает
 //    оригинал, как и модель.
 
-import { hudБлоки } from './hud-block.js?v=23.91.7';
-import { сохранитьЧат } from './chat-save.js?v=23.91.7';
+import { hudБлоки } from './hud-block.js?v=23.91.8';
+import { сохранитьЧат } from './chat-save.js?v=23.91.8';
 
 const ПУТЬ = /\/api\/translate\/(google|bing|lingva|deeplx|libre|deepl|onering|yandex)(?:[/?#]|$)/;
 let сырой = null;
