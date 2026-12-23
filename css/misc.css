@@ -70,7 +70,7 @@ html:not(.hud-phone-image-gen) :is(.hud-pgl-item, .hud-uc-sheet, .hud-message-ph
   :is([data-phone-generate], [data-uc="shot-options"], [data-phone-gen-status]),
 html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !important; }
 [data-uc="shot-options"] { display: block; font: inherit; padding: 5px 8px; background: transparent; color: inherit; border: 0; cursor: pointer; margin-top: 4px; }
-.hud-uc-sheet :is([data-phone-generate], [data-uc="shot-options"]) { width: 100%; min-height: 42px; box-sizing: border-box; margin: 0; font-family: inherit; }
+.hud-uc-sheet :is([data-phone-generate], [data-phone-stop], [data-uc="shot-options"]) { width: 100%; min-height: 42px; box-sizing: border-box; margin: 0; font-family: inherit; }
 .hud-uc-sheet [data-uc="shot-options"] { border: 1px solid #9997; border-radius: 10px; }
 
 /* Кнопки снимка лежат на плитке. Пока картинки нет, они на виду; рисуется или
@@ -85,7 +85,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 /* В узкой карточке пузырь со снимком занимает всю ширину ленты, в широкой — как прочие. */
 .hud-os-card .hud-phone-chat-area .hud-msg-wrapper.has-shot { max-width: max(85%, min(100%, 260px)); }
 .hud-phone-image-gen .hud-msg-shot .hud-msg-photo:not(.has-img) .hud-msg-photo-frame { min-height: 132px; }
-.hud-phone-image-gen .hud-msg-shot .hud-msg-photo:not(.has-img):not(:has(+ .is-busy)) :is(.hud-g-ico, .hud-msg-video-play) { opacity: 0; }
+.hud-phone-image-gen .hud-msg-shot .hud-msg-photo:is(:not(.has-img), :has(+ .is-busy)) :is(.hud-g-ico, .hud-msg-video-play) { opacity: 0; }
 .hud-message-photo-action { display: block; max-width: 100%; overflow-wrap: anywhere; }
 .hud-shot-btns {
   position: absolute; inset-inline: 0; inset-block-start: 0; height: 132px; box-sizing: border-box; padding: 8px 4px;
@@ -147,6 +147,24 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
   background: rgba(12, 13, 18, .78); color: #fff; pointer-events: none;
 }
 @media (hover: hover) and (pointer: fine) { .hud-message-photo-action .hud-shot-more:hover { opacity: 1; } }
+/* «Стоп» (phone-image-gen.js) — на месте «Сгенерировать», пока снимок готовится. Ход
+   на плитке — целыми строками до 85px, при любом «Размере текста» до кнопки не дойдёт; целиком он в «Деталях кадра». */
+.hud-os-card .hud-message-photo-action .hud-shot-stop, .hud-message-photo-action .hud-shot-stop {
+  position: absolute; z-index: 1; inset-inline: 0; inset-block-start: 86px; width: max-content; max-width: calc(100% - 12px); margin-inline: auto; padding-inline: 9px 13px;
+  background: rgba(12, 13, 18, .78);
+}
+.hud-message-photo-action.is-open .hud-shot-stop { visibility: hidden; }
+.hud-message-photo-action.is-busy [data-phone-gen-status]:not(:empty) { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; max-height: 79px; max-height: calc(14px + round(down, 65px, 1.4em)); }
+:is(.hud-pgl-item, .hud-uc-sheet).is-busy [data-phone-generate] { display: none; }
+.hud-shot-stop svg { flex: none; width: 17px; height: 17px; fill: currentColor; }
+.hud-shot-stop-ring {
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 42 18; opacity: .75;
+  transform-origin: 12px 12px; animation: hud-shot-stop-run 1.4s linear infinite paused;
+}
+@keyframes hud-shot-stop-run { to { transform: rotate(360deg); } }
+.hud-msg-shot.fx-tap .hud-shot-stop-ring { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { :is(.hud-msg-shot, .hud-shot-stop):hover .hud-shot-stop-ring { animation-play-state: running; } }
+@media (prefers-reduced-motion: reduce) { .hud-shot-stop-ring { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .hud-shot-btns, .hud-message-photo-action button { transition: none; } .hud-shot-go path { animation: none; } }
 
 /* Окна картинок — поверх Таверны, но под ассистентом (photo-window.js). Размер слоя — от
@@ -1039,7 +1057,8 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.07),
     inset 0 -1px 0 rgba(0,0,0,.18),
-    0 1px 3px rgba(0,0,0,.28);
+    0 1px 3px rgba(0,0,0,.28),
+    var(--glass-chip);
 }
 
 /* Корешок: вертикальная полоса, гаснущая книзу. Цвет — из переменной, её
@@ -1241,15 +1260,16 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
     radial-gradient(circle 46px at 66% 92%, var(--nfx-12, rgba(255,120,175,.16)) 0, var(--nfx-13, rgba(255,120,175,0)) 100%),
     linear-gradient(115deg, rgba(255,255,255,0) 26%, rgba(255,255,255,.05) 44%, rgba(255,255,255,0) 60%),
     radial-gradient(130% 90% at 0% 0%, var(--nfx-14, rgba(226,92,150,.15)), var(--nfx-15, rgba(226,92,150,0)) 58%),
-    linear-gradient(180deg, rgba(255,255,255,.05) 0, var(--nfx-16, rgba(150,34,66,.13)) 34%, var(--nfx-17, rgba(96,20,44,.07)) 100%) !important;
-  background-size: 100% 1px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
-  background-position: top left, center, center, center, center, center, center, center, center !important;
+    linear-gradient(180deg, rgba(255,255,255,.05) 0, var(--nfx-16, rgba(150,34,66,.13)) 34%, var(--nfx-17, rgba(96,20,44,.07)) 100%),
+    var(--glass-sheen) !important;
+  background-size: 100% 1px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+  background-position: top left, center, center, center, center, center, center, center, center, center, center !important;
   background-repeat: no-repeat !important;
   box-shadow:
     inset 0 1px 0 rgba(255,225,238,.16),
     inset 10px 0 18px -14px var(--nfx-18, rgba(226,92,150,.55)),
     0 0 22px -10px var(--nfx-19, rgba(226,92,150,.5)),
-    0 4px 14px -6px rgba(0,0,0,.35) !important;
+    0 4px 14px -6px rgba(0,0,0,.35), var(--glass-plate) !important;
 }
 /* Переливающаяся кромка. Градиент лежит на слое поверх строки, а маска
    оставляет от него рамку толщиной в пиксель: так скругление строки
@@ -1270,7 +1290,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
       inset 0 1px 0 rgba(255,225,238,.22),
       inset 10px 0 18px -14px var(--nfx-23, rgba(226,92,150,.7)),
       0 0 28px -8px var(--nfx-24, rgba(226,92,150,.6)),
-      0 4px 16px -6px rgba(0,0,0,.4) !important;
+      0 4px 16px -6px rgba(0,0,0,.4), var(--glass-plate) !important;
   }
 }
 
@@ -1424,11 +1444,12 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
     radial-gradient(circle 46px at 66% 92%, var(--nfx-55, rgba(158,42,63,.05)) 0, var(--nfx-51, rgba(158,42,63,0)) 100%),
     linear-gradient(115deg, rgba(255,255,255,0) 26%, rgba(255,255,255,.45) 44%, rgba(255,255,255,0) 60%),
     radial-gradient(130% 90% at 0% 0%, var(--nfx-54, rgba(158,42,63,.07)), var(--nfx-51, rgba(158,42,63,0)) 60%),
-    linear-gradient(180deg, rgba(255,255,255,.35) 0, var(--nfx-55, rgba(158,42,63,.05)) 34%, var(--nfx-56, rgba(158,42,63,.02)) 100%) !important;
-  background-size: 100% 1px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
-  background-position: top left, center, center, center, center, center, center, center, center !important;
+    linear-gradient(180deg, rgba(255,255,255,.35) 0, var(--nfx-55, rgba(158,42,63,.05)) 34%, var(--nfx-56, rgba(158,42,63,.02)) 100%),
+    var(--glass-sheen) !important;
+  background-size: 100% 1px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+  background-position: top left, center, center, center, center, center, center, center, center, center, center !important;
   background-repeat: no-repeat !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 1px 3px rgba(40,30,20,.12) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 1px 3px rgba(40,30,20,.12), var(--glass-plate) !important;
 }
 
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-nsfw-pill, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-kink-pill, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-fetish-pill, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-nogo-pill, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-noturn-pill {
@@ -1684,7 +1705,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 
 /* Спутники */
 .hud-body.hud-pets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 10px; }
-.hud-pet { padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.045); border: 1px solid var(--hud-border, rgba(255,255,255,.12)); }
+.hud-pet { padding: 10px 12px; border-radius: 14px; background: var(--glass-sheen), rgba(255,255,255,.045); box-shadow: var(--glass-plate); border: 1px solid var(--hud-border, rgba(255,255,255,.12)); }
 .hud-pet-head { display: flex; gap: 10px; }
 .hud-pet-ava {
   width: 42px; height: 42px; border-radius: 50%;
@@ -2918,8 +2939,8 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: 12px; line-
    этому же движению — переход задан с !important, иначе старое
    «transition: all .2s» делало подъём рывком.
    ========================================================================= */
-.hud-world-container .hud-world-section { background: var(--hud-card-inner-bg, rgba(0,0,0,.15)); }
-.hud-world-container .hud-world-section-ads { background: rgba(10,10,18,.28); }
+.hud-world-container .hud-world-section { background: var(--glass-sheen), var(--hud-card-inner-bg, rgba(0,0,0,.15)); box-shadow: var(--glass-plate); }
+.hud-world-container .hud-world-section-ads { background: var(--glass-sheen), rgba(10,10,18,.28); }
 .hud-world-container .hud-ads-grid { background: radial-gradient(ellipse at center, rgba(20,10,40,.22), rgba(0,0,0,.14)); box-shadow: inset 0 0 18px rgba(0,0,0,.3); }
 .hud-world-container .hud-ad-card { background: rgba(0,0,0,.2); }
 .hud-world-container .hud-breaking-news { background: rgba(18,8,8,.3); }
@@ -6858,10 +6879,10 @@ html.hud-custom-open body { overflow: hidden; }
   --after: color-mix(in oklab, var(--hud-nsfw-border, #9e2a3f) 45%, #c79d92);
 }
 .hud-row.nsfw.is-scene-after {
-  background-image: linear-gradient(160deg, color-mix(in oklab, var(--after) 27%, transparent), color-mix(in oklab, var(--after) 9%, transparent) 72%) !important;
+  background-image: var(--glass-sheen), linear-gradient(160deg, color-mix(in oklab, var(--after) 27%, transparent), color-mix(in oklab, var(--after) 9%, transparent) 72%) !important;
   background-size: 100% 100% !important;
   border-left-color: color-mix(in oklab, var(--after) 75%, transparent) !important;
-  box-shadow: 0 10px 26px -14px color-mix(in oklab, var(--after) 65%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--after) 16%, transparent) !important;
+  box-shadow: 0 10px 26px -14px color-mix(in oklab, var(--after) 65%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--after) 16%, transparent), var(--glass-plate) !important;
   filter: saturate(.72);
 }
 .hud-row.nsfw.is-scene-after::before {
@@ -6992,9 +7013,6 @@ html.hud-custom-open body { overflow: hidden; }
   html:not(.hud-glow-mobile-full) .hud-scene-time-group, html:not(.hud-glow-mobile-full) .hud-weather-item, html:not(.hud-glow-mobile-full) .hud-mood-item, html:not(.hud-glow-mobile-full) .hud-scene-atm { box-shadow: inset 0 0 0 1px var(--hud-glow-soft) !important; }
 } }
 /* cq ↑ */
-
-/* Карточка в «жидком стекле» — там тень своя. */
-html .hud-glass-liquid .hud-os-card { box-shadow: var(--hud-glow-card), var(--glass-depth), inset 0 1px 0 var(--glass-rim); }
 
 /* Шапка карточки и полоса вкладок: светящаяся кромка снизу. */
 .hud-os-topbar { box-shadow: 0 1px 0 var(--hud-glow-soft), 0 calc(8px * var(--hud-glow-r)) calc(18px * var(--hud-glow-r) * var(--hud-glow-wide)) calc(-12px * var(--hud-glow-r)) var(--hud-glow); }
@@ -7270,7 +7288,8 @@ html:not(.hud-phone-noglow) body.noShadows .hud-phone-emulator .hud-pwx-temp { t
 .hud-state-plaque {
   grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 8px;
   border-radius: 12px; border: 1px solid color-mix(in srgb, var(--hud-accent, #c31f38) 45%, transparent);
-  background: linear-gradient(120deg, color-mix(in srgb, var(--hud-accent, #c31f38) 20%, transparent), color-mix(in srgb, var(--hud-accent, #c31f38) 6%, transparent));
+  box-shadow: var(--glass-plate);
+  background: var(--glass-sheen), linear-gradient(120deg, color-mix(in srgb, var(--hud-accent, #c31f38) 20%, transparent), color-mix(in srgb, var(--hud-accent, #c31f38) 6%, transparent));
 }
 .hud-state-plaque > i { font-style: normal; font-size: 20px; }
 /* Длинная причина и таймер: на узкой карточке таймер уходит вниз, а не сжимает текст. */
@@ -7587,7 +7606,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-scene-mods {
   gap: 6px; padding: 9px 10px 10px; border-radius: 14px;
   border: 1px solid color-mix(in srgb, var(--hud-accent, #c31f38) 18%, transparent);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--hud-accent, #c31f38) 9%, transparent), transparent 72%);
+  background: var(--glass-sheen), linear-gradient(135deg, color-mix(in srgb, var(--hud-accent, #c31f38) 9%, transparent), transparent 72%); box-shadow: var(--glass-plate);
 }
 .hud-scene-mods-title { display: flex; align-items: center; gap: 8px; margin-bottom: 1px; }
 .hud-scene-mods-title::after {
@@ -7635,7 +7654,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 /* Плашка-напоминание о беременности у {{user}} (до появления Prg). */
 .hud-state-plaque.is-preg {
   border-color: color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 50%, transparent);
-  background: linear-gradient(120deg, color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 20%, transparent), color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 5%, transparent));
+  background: var(--glass-sheen), linear-gradient(120deg, color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 20%, transparent), color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 5%, transparent));
 }
 .hud-state-plaque.is-preg .hud-state-timer { background: color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 28%, transparent); }
 
@@ -7714,7 +7733,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-trust-scar::after { content: ''; position: absolute; left: 8px; right: 26px; bottom: 2px; height: 3px; opacity: .7;
   background: repeating-linear-gradient(100deg, transparent 0 4px, #d6a8c0 4px 5px, transparent 5px 9px); }
 .hud-trust-scar > .hud-scar-acts > button:not(.hud-scar-forgive) { all: unset; cursor: pointer; flex: none; width: 17px; height: 17px; line-height: 17px; text-align: center; border-radius: 50%; opacity: .7; }
-.hud-state-plaque.is-neglect { flex-wrap: wrap; border-color: color-mix(in srgb, #c9a35a 45%, transparent); background: linear-gradient(120deg, color-mix(in srgb, #c9a35a 16%, transparent), color-mix(in srgb, #c9a35a 4%, transparent)); }
+.hud-state-plaque.is-neglect { flex-wrap: wrap; border-color: color-mix(in srgb, #c9a35a 45%, transparent); background: var(--glass-sheen), linear-gradient(120deg, color-mix(in srgb, #c9a35a 16%, transparent), color-mix(in srgb, #c9a35a 4%, transparent)); }
 .hud-state-plaque.is-neglect > i svg { width: 22px; height: 22px; fill: none; stroke: #c9a35a; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .hud-state-plaque.is-neglect .hud-neglect-days { flex-direction: row; flex-wrap: wrap; gap: 4px 6px; margin-top: 3px; }
 .hud-neglect-days em { font-style: normal; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, #c9a35a 20%, transparent); }
@@ -7795,6 +7814,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
   display: block; width: 100%; box-sizing: border-box; padding: 14px 15px 11px; border-radius: 18px;
   border-color: color-mix(in srgb, var(--loss-tint) 26%, transparent);
   background:
+    var(--glass-sheen),
     radial-gradient(150px 120px at 46px 44px, color-mix(in srgb, var(--loss-tint) 15%, transparent), transparent 75%),
     linear-gradient(155deg, color-mix(in srgb, var(--loss-tint) 9%, transparent), color-mix(in srgb, var(--hud-text-muted, #c3c2b7) 3%, transparent) 70%);
 }

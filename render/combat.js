@@ -19,14 +19,14 @@
 // цветом силуэта: это другая величина. Отходняк после адреналина считает HUD
 // по времени сюжета, а не модель.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.8-omega.1';
-import { гдеПравка } from '../edit-mark.js?v=23.91.8-omega.1';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.8-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.8-omega.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.8-omega.1';
-import { медаль } from './view-icons.js?v=23.91.8-omega.1';
-import { видБлока } from './views.js?v=23.91.8-omega.1';
-import { видБоя } from './views-story.js?v=23.91.8-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.9-omega.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.9-omega.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.9-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.9-omega.1';
+import { getAvatarUrl, getUserAvatarUrl, фотоSvg } from '../avatars.js?v=23.91.9-omega.1';
+import { медаль } from './view-icons.js?v=23.91.9-omega.1';
+import { видБлока } from './views.js?v=23.91.9-omega.1';
+import { видБоя } from './views-story.js?v=23.91.9-omega.1';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const пусто = (s) => !s || /^(empty|none|нет|—|-|null)$/i.test(String(s).trim());
@@ -197,11 +197,13 @@ function кольца(участники) {
       точки.push({ п, x: C + Math.cos(а) * R[п.дист], y: C + Math.sin(а) * R[п.дист] });
     });
   }
+  // Фото поверх букв; в центре без имени («Вы») — игрок.
+  const моё = фотоSvg(центр ? центр.имя : игрок, C, C, 11);
   const svg = `<svg class="hud-cb-rings" viewBox="0 0 224 224" role="img" aria-label="Кто на какой дистанции">`
     + Object.entries(R).reverse().map(([k, r]) => `<circle class="ring r-${k}" cx="${C}" cy="${C}" r="${r}"/>`).join('')
     + `<text class="ring-label" x="${C}" y="${C - R.close + 9}">вплотную</text><text class="ring-label" x="${C}" y="${C - R.step + 9}">шаг</text><text class="ring-label" x="${C}" y="${C - R.room + 9}">комната</text><text class="ring-label" x="${C}" y="${C - R.far + 9}">далеко</text>`
-    + `<circle class="me" cx="${C}" cy="${C}" r="9"/><text class="me-label" x="${C}" y="${C + 3.5}">${escapeHtml((центр ? имяКоротко(центр.имя) : 'Вы').slice(0, 1))}</text>`
-    + точки.map(({ п, x, y }) => `<g class="pt s-${п.сторона} st-${п.состояние}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8"/><text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}">${escapeHtml(имяКоротко(п.имя).slice(0, 2))}</text><title>${escapeHtml(п.текст)}</title></g>`).join('')
+    + `<circle class="me" cx="${C}" cy="${C}" r="${моё ? 12 : 9}"/>${моё || `<text class="me-label" x="${C}" y="${C + 3.5}">${escapeHtml((центр ? имяКоротко(центр.имя) : 'Вы').slice(0, 1))}</text>`}`
+    + точки.map(({ п, x, y }) => { const фото = фотоSvg(п.имя, x, y, 9); return `<g class="pt s-${п.сторона} st-${п.состояние}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${фото ? 10 : 8}"/>${фото || `<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}">${escapeHtml(имяКоротко(п.имя).slice(0, 2))}</text>`}<title>${escapeHtml(п.текст)}</title></g>`; }).join('')
     + `</svg>`;
   return svg;
 }

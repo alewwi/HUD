@@ -19,13 +19,14 @@
 // раздел «плюс»), каждая запись привязана к сроку (lmp): новая беременность
 // начинает с чистого листа.
 
-import { escapeHtml } from '../utils.js?v=23.91.8-omega.1';
-import { settings } from '../settings.js?v=23.91.8-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.8-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.8-omega.1';
-import { английский } from '../i18n.js?v=23.91.8-omega.1';
-import { стариннаяЗабота } from '../era.js?v=23.91.8-omega.1';
-import { отцовство, плюсБеременности, дм } from './conception.js?v=23.91.8-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.9-omega.1';
+import { кружокФото } from '../avatars.js?v=23.91.9-omega.1';
+import { settings } from '../settings.js?v=23.91.9-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.9-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.9-omega.1';
+import { английский } from '../i18n.js?v=23.91.9-omega.1';
+import { стариннаяЗабота } from '../era.js?v=23.91.9-omega.1';
+import { отцовство, плюсБеременности, дм } from './conception.js?v=23.91.9-omega.1';
 
 const ДЕНЬ = 864e5;
 const склон = (n, a, b, c) => { const k = Math.abs(n) % 100, d = k % 10; return k > 10 && k < 20 ? c : d === 1 ? a : d >= 2 && d <= 4 ? b : c; };
@@ -179,7 +180,7 @@ export function отметитьЗнающих(кто, knw, { ход = null, с�
   return Object.values(люди).filter(ч => !Number.isInteger(ход) || !Number.isInteger(ч.ход) || ч.ход <= ход)
     .sort((а, б) => (а.дата ?? Infinity) - (б.дата ?? Infinity) || (а.ход ?? 0) - (б.ход ?? 0));
 }
-const буква = (имя) => escapeHtml((String(имя).match(/\p{L}/u) || ['?'])[0].toUpperCase());
+const лицо = (имя) => кружокФото('i', '', имя, (String(имя).match(/\p{L}/u) || ['?'])[0].toUpperCase());
 
 export function лентаЗнающих(кто, knw, { ход = null, сценаMs = null, своё = '', рядом = [], отцы = [], позвали = [] } = {}) {
   if (!кто || !полеВкл(settings, 'ui.knw')) return '';
@@ -196,12 +197,12 @@ export function лентаЗнающих(кто, knw, { ход = null, сцен�
   }
   if (!знают.length && !ещё.length) return '';
   const к = escapeHtml(кто);
-  const узлы = знают.map((ч, i) => `<li class="is-knows" style="--i:${i}"><i aria-hidden="true" data-i18n-skip>${буква(ч.имя)}</i><span data-i18n-skip>${escapeHtml(ч.имя)}</span>${Number.isFinite(ч.дата) ? `<small>${дм(ч.дата).slice(0, 5)}</small>` : ''}</li>`).join('');
+  const узлы = знают.map((ч, i) => `<li class="is-knows" style="--i:${i}">${лицо(ч.имя)}<span data-i18n-skip>${escapeHtml(ч.имя)}</span>${Number.isFinite(ч.дата) ? `<small>${дм(ч.дата).slice(0, 5)}</small>` : ''}</li>`).join('');
   // Подсказка уже в очереди (ключ tell|кто|имя в нижнем регистре) — кнопка «узнает» и не нажимается.
   const ждётся = new Set((позвали || []).map(п => String(п).toLowerCase()));
   const ждут = ещё.map(и => {
     const уже = ждётся.has(и.toLowerCase());
-    return `<li class="is-next"><button type="button" data-hud-tell="${escapeHtml(и)}" data-kto="${к}"${уже ? ' class="is-sent" disabled' : ''} title="Попросить модель, чтобы этот человек узнал: догадается сам, услышит или ему скажут"><i aria-hidden="true" data-i18n-skip>${буква(и)}</i><span data-i18n-skip>${escapeHtml(и)}</span><small>${уже ? 'узнает' : 'пусть узнает'}</small></button></li>`;
+    return `<li class="is-next"><button type="button" data-hud-tell="${escapeHtml(и)}" data-kto="${к}"${уже ? ' class="is-sent" disabled' : ''} title="Попросить модель, чтобы этот человек узнал: догадается сам, услышит или ему скажут">${лицо(и)}<span data-i18n-skip>${escapeHtml(и)}</span><small>${уже ? 'узнает' : 'пусть узнает'}</small></button></li>`;
   }).join('');
   return `<div class="hud-knw" data-kto="${к}"><span class="hud-note-eye hud-section-title">Кто знает</span>`
     + `<ol class="hud-knw-line">${узлы || '<li class="is-none"><span>Пока никто</span></li>'}${ждут ? `<li class="hud-knw-gap" aria-hidden="true"></li>${ждут}` : ''}</ol></div>`;

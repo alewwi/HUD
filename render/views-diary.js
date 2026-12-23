@@ -17,11 +17,12 @@
 // Конечный вид рисуется сразу, без анимации появления: HUD держит анимации
 // на паузе, пока на вид не навели мышь или не нажали (css/views.css).
 
-import { имяДляВкладки } from '../utils.js?v=23.91.8-omega.1';
-import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.8-omega.1';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.8-omega.1';
-import { ико } from './view-icons.js?v=23.91.8-omega.1';
-import { градусы } from '../units.js?v=23.91.8-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.9-omega.1';
+import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.9-omega.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.9-omega.1';
+import { кружокФото } from '../avatars.js?v=23.91.9-omega.1';
+import { ико } from './view-icons.js?v=23.91.9-omega.1';
+import { градусы } from '../units.js?v=23.91.9-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -107,7 +108,7 @@ function дневникРазворот(записи, подпись) {
       + `<span class="hud-jv-bk-wm" aria-hidden="true">${ико(з.значок || 'heart')}</span>${приметыСтраницы(семья, r, з.ключ)}`
       + `<i class="hud-jv-bk-ribbon" aria-hidden="true"></i>`
       + `<header class="hud-jv-bk-head"><span class="mono" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="r1" cx="20" cy="20" r="18"/><circle class="r2" cx="20" cy="20" r="14.5"/>`
-      + `<path class="laurel" d="M8 26c2 4 6 7 10 8M32 26c-2 4-6 7-10 8M7 21c1 2 2 3 4 4M33 21c-1 2-2 3-4 4"/></svg><b>${э(моно)}</b></span>`
+      + `<path class="laurel" d="M8 26c2 4 6 7 10 8M32 26c-2 4-6 7-10 8M7 21c1 2 2 3 4 4M33 21c-1 2-2 3-4 4"/></svg>${кружокФото('b', '', з.автор || '', моно)}</span>`
       + `<div class="who">${з.автор ? `<b data-i18n-skip>${э(имя(з.автор))}</b>` : ''}<time data-i18n-skip>${э(з.время)}</time></div>`
       + (з.слово ? `<span class="mood">${ико(з.значок || 'heart')}${свои(з.слово)}</span>` : '') + `</header>`
       + `<div class="hud-jv-bk-text hud-jv-mtext" data-i18n-skip>${з.текст}</div>${уголок}`

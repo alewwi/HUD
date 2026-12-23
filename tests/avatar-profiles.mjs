@@ -145,5 +145,69 @@ A.назначитьПортрет('Вера', false, '/v-short2.png');
   проверить('недоступный файл считается и остаётся ссылкой', неудач === 1 && копия.avatarProfiles.k.avatarOverrides[0].img.startsWith(prefix));
 }
 
+// --- Двойная фамилия и дефисы: модель пишет неразрывный дефис или тире, человек — обычный ---
+{
+  наборАватарок().avatarOverrides = [{ id: 'd', names: 'Вера Озер-Линдт, Вера Озёр-Линдт', img: '/d.png' }, { id: 'e', names: "Ада О'Нил", img: '/e.png' }];
+  for (const [вид, имя] of [['обычный', 'Вера Озер-Линдт'], ['неразрывный', 'Вера Озер\u2011Линдт'], ['типографский', 'Вера Озер\u2010Линдт'], ['тире', 'Вера Озер\u2013Линдт'], ['неразрывный пробел', 'Вера\u00a0Озер-Линдт']]) {
+    проверить('двойная фамилия находит фото, знак: ' + вид, A.overrideAvatarUrl(имя) === '/d.png', имя);
+  }
+  проверить('апостроф любого вида', A.overrideAvatarUrl('Ада О\u2019Нил') === '/e.png');
+  проверить('другая двойная фамилия — чужое фото не берёт', A.overrideAvatarUrl('Вера Озер-Грант') === null);
+}
+
+// --- Настройки: после правки списка карточки перерисовываются (кружки без data-ava-name) ---
+{
+  const код = fs.readFileSync(path.join(КОРЕНЬ, 'settings-ui.js'), 'utf8').replace(/\r\n/g, '\n');
+  const тело = (код.match(/function refreshHudAvatars[\s\S]*?\n  \}\n/) || [''])[0];
+  проверить('правка аватарок в настройках перерисовывает карточки', /перерисоватьКарточкиЧата/.test(тело) && /setTimeout/.test(тело));
+  const голые = [...код.matchAll(/<button\b[^>]*>/g)].map(x => x[0]).filter(x => !/class=/.test(x));
+  проверить('у каждой кнопки настроек есть оформление HUD', голые.length === 0, голые.join(' ').slice(0, 200));
+}
+
+// --- Где рисуются инициалы, там и фото: блоки, их виды, приложения телефона ---
+{
+  наборАватарок().avatarOverrides = [{ id: 'v', names: 'Вера Озер', img: "/ve'ra.png" }];
+  const есть = A.кружокФото('i', 'кл', 'Вера Озер', 'ВО', '--а:1'), нет = A.кружокФото('i', 'кл', 'Ада Сомова', 'АС');
+  проверить('кружок с фото: картинка, пометка и имя для живой замены', /class="кл hud-ava-fill has-img"/.test(есть) && /data-ava-name="Вера Озер"/.test(есть) && /--а:1;background-image:url\('/.test(есть), есть);
+  проверить('апостроф в имени файла не рвёт стиль', есть.includes('ve%27ra.png'), есть);
+  проверить('без фото — только буквы', !нет.includes('has-img') && !нет.includes('url(') && нет.includes('>АС</i>'), нет);
+  проверить('фото в SVG есть только у того, у кого оно есть', /<image /.test(A.фотоSvg('Вера Озер', 5, 5, 4)) && A.фотоSvg('Ада Сомова', 5, 5, 4) === '');
+  const ид = [A.фотоSvg('Вера Озер', 5, 5, 4), A.фотоSvg('Вера Озер', 5, 5, 4)].map(s => s.match(/id="([^"]+)"/)[1]);
+  проверить('обрезка у каждого фото своя', ид[0] !== ид[1]);
+
+  const { buildDiaryHTML } = await м('render/diary.js'), { buildDreamHTML } = await м('render/dreams.js'), { buildWorldHTML } = await м('render/world.js');
+  const фото = (h) => (h.match(/ve(?:'|%27|&#39;)ra\.png/g) || []).length;
+  const запись = [{ author: 'Вера Озер', time: '10:00', mood: 'joy', text: 'Тихий день.' }];
+  for (const вид of ['classic', 'book', 'blog']) { settings.diaryView = вид; проверить('дневник, вид «' + вид + '»: фото автора', фото(buildDiaryHTML(запись, 'u', true)) > 0); }
+  for (const вид of ['clouds', 'night', 'catcher']) { settings.dreamsView = вид; проверить('сны, вид «' + вид + '»: фото спящего', фото(buildDreamHTML([{ text: 'Вере Озер снится море.' }], 'u', true, ['Вера Озер'])) > 0); }
+  for (const вид of ['classic', 'forum', 'threads']) { settings.commentsView = вид; проверить('комментарии, вид «' + вид + '»: фото знакомого', фото(buildWorldHTML({ comments: ['Вера Озер: привет', 'Прохожий: и вам'] }, 'u', true, true)) === 1); }
+
+  // Остальные места: буквы рисует только общий кружок (или фото рядом с буквой).
+  const исходник = (f) => fs.readFileSync(path.join(КОРЕНЬ, f), 'utf8');
+  for (const [что, файл, правило] of [
+    ['банк', 'render/bank.js', /кружокФото\('span', 'hud-bank-ava'/], ['доставка: себе', 'render/delivery.js', /кружокФото\('span', 'ava', W\.own/], ['доставка: людям сцены', 'render/delivery.js', /кружокФото\('span', 'ava', x\.n/],
+    ['архив доверия', 'render/archive-trust.js', /кружокФото\('i', 'hud-v-face', п\.a[\s\S]*кружокФото\('i', 'hud-v-face is-b', п\.b/], ['бой, кольца', 'render/combat.js', /фотоSvg\(центр[\s\S]*фотоSvg\(п\.имя/],
+    ['гербы', 'render/views-story.js', /фотоSvg\(nd\.name/], ['гобелен', 'render/views-story.js', /кружокФото\('span', 'ini', nd\.name/], ['матрица', 'render/views-story.js', /кружокФото\('span', 'ini', n\.name/],
+    ['голосовые', 'render/views-fields.js', /кружокФото\('span', 'ava', имя/], ['кто знает', 'render/pregnancy-plus.js', /кружокФото\('i', '', имя/], ['кубики', 'render/family-views.js', /фотоПоИмени\(р\.имя\)/],
+    ['переслать', 'user-chat-ui.js', /кружокФото\('span', 'hud-uc-who-ava'/], ['быт', 'render/life.js', /getUserAvatarUrl\(\) : фотоПоИмени\(имя\)/], ['тем временем', 'render/memory.js', /фотоПоИмени\(имя\)/],
+  ]) проверить('фото вместо букв: ' + что, правило.test(исходник(файл)));
+}
+
+// --- Картинку удалили с диска: возвращаются инициалы, а не пустой кружок ---
+{
+  const таймер = globalThis.setTimeout, пробы = [], события = [], отправка = document.dispatchEvent;
+  document.dispatchEvent = (e) => { события.push(e.type); return true; };
+  globalThis.setTimeout = (f) => { f(); return 0; };
+  globalThis.Image = class { set src(u) { пробы.push(u); if (u.includes('нет')) this.onerror(); } };
+  наборАватарок().avatarOverrides = [{ id: 'x', names: 'Вера Озер', img: '/нет.png' }, { id: 'y', names: 'Глеб Сом', img: '/да.png' }];
+  A.overrideAvatarUrl('Вера Озер');
+  проверить('битая картинка: фото считается отсутствующим после двух попыток', A.overrideAvatarUrl('Вера Озер') === null && пробы.filter(u => u === '/нет.png').length === 2, пробы.join());
+  проверить('битая картинка: в кружке буквы', A.кружокФото('i', 'к', 'Вера Озер', 'ВО').endsWith('>ВО</i>') && !A.кружокФото('i', 'к', 'Вера Озер', 'ВО').includes('has-img'));
+  проверить('битая картинка: карточки зовут перерисовать один раз', события.filter(т => т === 'hud-avatar-broken').length === 1, события.join());
+  A.overrideAvatarUrl('Глеб Сом'); A.overrideAvatarUrl('Глеб Сом');
+  проверить('живая картинка проверяется один раз и остаётся', A.overrideAvatarUrl('Глеб Сом') === '/да.png' && пробы.filter(u => u === '/да.png').length === 1);
+  globalThis.setTimeout = таймер; delete globalThis.Image; document.dispatchEvent = отправка;
+}
+
 console.log(`\nпроверок: ${всего}, провалов: ${провалов}`);
 process.exitCode = провалов ? 1 : 0;

@@ -395,7 +395,7 @@
 /* --- Стиль секций: двойная тонкая рамка («束素亭亭玉殿春») --------------- */
 :root.hud-skin-double .hud-os-card :is(.hud-body > .hud-row, .hud-body > .hud-key-block, .hud-twist), :root.hud-skin-double .hud-os-card :is(.hud-body > .hud-key-block, .hud-body > .hud-key-block, .hud-twist) {
   border: 1px solid color-mix(in srgb, var(--hud-accent) 55%, transparent) !important;
-  box-shadow: 0 0 0 2px transparent, 0 0 0 3px color-mix(in srgb, var(--hud-accent) 40%, transparent), 0 1px 5px rgba(0,0,0,.22) !important;
+  box-shadow: 0 0 0 2px transparent, 0 0 0 3px color-mix(in srgb, var(--hud-accent) 40%, transparent), 0 1px 5px rgba(0,0,0,.22), var(--glass-plate) !important;
   border-radius: 2px !important;
 }
 :root.hud-skin-double .hud-os-card .hud-body { gap: 12px !important; padding: 4px; }
@@ -404,8 +404,9 @@
 :root.hud-skin-notebook .hud-os-card .hud-body > .hud-row, :root.hud-skin-notebook .hud-os-card .hud-body > .hud-key-block {
   background-image:
     linear-gradient(color-mix(in srgb, var(--hud-accent) 14%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--hud-accent) 14%, transparent) 1px, transparent 1px) !important;
-  background-size: 16px 16px !important;
+    linear-gradient(90deg, color-mix(in srgb, var(--hud-accent) 14%, transparent) 1px, transparent 1px),
+    var(--glass-sheen) !important;
+  background-size: 16px 16px, 16px 16px, 100% 100%, 100% 100%, 100% 100% !important;
   border: 1.5px dashed color-mix(in srgb, var(--hud-accent) 55%, transparent) !important;
 }
 :root.hud-skin-notebook .hud-os-card .hud-header:not(.has-banner):not(.is-visit)::before {

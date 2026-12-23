@@ -1927,7 +1927,7 @@
 }
 .hud-row { 
     display: flex; flex-direction: column; padding: 10px 12px; line-height: 1.4; 
-    background: var(--hud-card-inner-bg); border: 1px solid var(--hud-border); border-radius: 8px; 
+    background: var(--glass-sheen, none), var(--hud-card-inner-bg); border: 1px solid var(--hud-border); border-radius: 8px; box-shadow: var(--glass-plate, none);
     align-items: flex-start; transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; 
     max-width: 100%; overflow-x: auto; overflow-y: hidden;
 }
@@ -1957,7 +1957,7 @@
 .hud-detail-pill { background: rgba(0, 0, 0, 0.2); border: 1px solid var(--hud-border); padding: 8px 12px; border-radius: 6px; font-size: 0.9em; color: var(--hud-text); line-height: 1.4; transition: all 0.2s ease; cursor: pointer; }
 
 /* Горизонтальный скролл для ключей */
-.hud-key-block { background: var(--hud-card-inner-bg); border-radius: 8px; padding: 10px 12px; margin: 0; display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--hud-border); grid-column: 1 / -1; transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; max-width: 100%; overflow-x: auto; }
+.hud-key-block { background: var(--glass-sheen, none), var(--hud-card-inner-bg); box-shadow: var(--glass-plate, none); border-radius: 8px; padding: 10px 12px; margin: 0; display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--hud-border); grid-column: 1 / -1; transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; max-width: 100%; overflow-x: auto; }
 .hud-key-block::-webkit-scrollbar { height: 4px; }
 .hud-key-block::-webkit-scrollbar-track { background: transparent; }
 .hud-key-block::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 2px; }
@@ -2186,6 +2186,11 @@
     border-radius: 4px; padding: 4px 6px; font-size: 0.68em; font-weight: 700; letter-spacing: 0.08em;
     box-shadow: 0 4px 10px rgba(0,0,0,0.18); font-family: 'Segoe UI', sans-serif;
     line-height: 1.1; z-index: 2;
+}
+/* С фото наклейка — маленький снимок под скотчем. */
+.hud-diary-sticker.has-img {
+    width: 32px; height: 38px; padding: 0; overflow: visible; font-size: 0; border: 3px solid #f4efe6; border-radius: 3px;
+    background-origin: padding-box !important;
 }
 .hud-diary-time { font-size: 0.8em; color: var(--hud-text-muted); margin-bottom: 6px; font-weight: bold; font-family: monospace; letter-spacing: 1px; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;}
 .hud-diary-author { font-size: 0.9em; color: var(--hud-accent-text, var(--hud-accent)); font-weight: bold; margin-bottom: 4px; letter-spacing: 0.2px; }
@@ -3186,6 +3191,14 @@
     text-shadow: 0 1px 2px rgba(0,0,0,0.45);
     box-shadow: 0 0 0 2px rgba(255,255,255,0.12);
 }
+/* Кружок человека (кружокФото в avatars.js): фото поверх букв. Размер, фон и
+   шрифт букв — у своего класса; здесь только само фото. Буквы остаются в
+   разметке: не откроется картинка — вернутся они. */
+.hud-ava-fill.has-img {
+    background-size: cover !important; background-position: center 22% !important; background-repeat: no-repeat !important;
+    background-clip: border-box !important; -webkit-background-clip: border-box !important;
+    color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none !important;
+}
 .hud-comment-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .hud-comment-name { font-style: normal; font-weight: 700; font-size: 0.82em; opacity: 0.85; letter-spacing: 0.02em; }
 .hud-comment-text { line-height: 1.4; }
@@ -3455,7 +3468,7 @@
     .phase-day.hud-scene-widget:hover .hud-fx-celestial { transform: scale(1.1) translateY(-4px); }
     .hud-scene-widget:hover .hud-fx-celestial { transform: scale(1.06) translateY(-4px); }
     .hud-tab:hover { background: rgba(255,255,255,0.08); color: var(--hud-text); box-shadow: inset 0 -2px 10px var(--hud-purple-glow); }
-    .hud-row:hover, .hud-key-block:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--hud-accent); box-shadow: 0 2px 8px var(--hud-purple-glow); }
+    .hud-row:hover, .hud-key-block:hover { background: var(--glass-sheen, none), rgba(255, 255, 255, 0.05); border-color: var(--hud-accent); box-shadow: var(--glass-plate, 0 0 0 0 transparent), 0 2px 8px var(--hud-purple-glow); }
     .hud-schedule-event:hover { border-color: var(--hud-accent); background: rgba(255,255,255,0.05); box-shadow: 0 2px 8px var(--hud-purple-glow); }
     .hud-detail-pill:hover { border-color: var(--hud-accent); box-shadow: 0 2px 8px var(--hud-purple-glow); background: rgba(255, 255, 255, 0.05); transform: translateX(2px); }
     .hud-key-item:hover { background: rgba(255, 255, 255, 0.05); box-shadow: 0 2px 8px var(--hud-purple-glow); }
@@ -3747,7 +3760,7 @@
 
 .hud-os-topbar:active { background: rgba(255, 255, 255, 0.05); filter: brightness(1.1); }
 .hud-tab:active { background: rgba(255,255,255,0.08); color: var(--hud-text); box-shadow: inset 0 -2px 10px var(--hud-purple-glow); }
-.hud-row:active, .hud-key-block:active { background: rgba(255, 255, 255, 0.05); border-color: var(--hud-accent); box-shadow: 0 2px 8px var(--hud-purple-glow); }
+.hud-row:active, .hud-key-block:active { background: var(--glass-sheen, none), rgba(255, 255, 255, 0.05); border-color: var(--hud-accent); box-shadow: var(--glass-plate, 0 0 0 0 transparent), 0 2px 8px var(--hud-purple-glow); }
 .hud-schedule-event:active { border-color: var(--hud-accent); background: rgba(255,255,255,0.05); box-shadow: 0 2px 8px var(--hud-purple-glow); }
 .hud-detail-pill:active { border-color: var(--hud-accent); box-shadow: 0 2px 8px var(--hud-purple-glow); background: rgba(255, 255, 255, 0.05); transform: translateX(2px); transition: 0.1s; }
 .hud-key-item:active { background: rgba(255, 255, 255, 0.05); box-shadow: 0 2px 8px var(--hud-purple-glow); transition: 0.1s; }
@@ -4642,10 +4655,11 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     overflow: hidden;
     border-radius: 18px;
     background:
+        var(--glass-sheen),
         radial-gradient(circle at 50% 25%, rgba(140,90,210,.12), transparent 42%),
         linear-gradient(145deg, rgba(8,10,18,.92), rgba(18,14,30,.86));
     border: 1px solid rgba(196,181,253,.20);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 16px 36px rgba(11,15,30,.22);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 16px 36px rgba(11,15,30,.22), var(--glass-plate);
 }
 .hud-rel-graph {
     position: relative;
@@ -4977,7 +4991,8 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
    Теперь маршрут разложен как схема линии метро — время, номер остановки,
    место, что там произошло, и перегон с длительностью между остановками. */
 .hud-route-map {
-  background: linear-gradient(165deg, rgba(12,18,28,.9), rgba(8,12,20,.9));
+  background: var(--glass-sheen), linear-gradient(165deg, rgba(12,18,28,.9), rgba(8,12,20,.9));
+  box-shadow: var(--glass-plate);
   border: 1px solid rgba(94,234,212,.16);
   border-radius: 14px;
   padding: 11px 13px 12px;

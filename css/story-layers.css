@@ -51,11 +51,11 @@
 .hud-conseq-list { display: flex; flex-direction: column; gap: 6px; }
 .hud-conseq-item {
   --fold-acc: var(--cq);
-  padding: 8px 10px; border-radius: 10px; background: rgba(0, 0, 0, .2);
+  padding: 8px 10px; border-radius: 10px; background: var(--glass-sheen, none), rgba(0, 0, 0, .2); box-shadow: var(--glass-plate, none);
   border: 1px solid color-mix(in srgb, var(--cq) 20%, transparent);
   transition: border-color .25s, background-color .25s;
 }
-.hud-conseq-item.is-open { border-color: color-mix(in srgb, var(--cq) 45%, transparent); background: color-mix(in srgb, var(--cq) 8%, rgba(0, 0, 0, .2)); }
+.hud-conseq-item.is-open { border-color: color-mix(in srgb, var(--cq) 45%, transparent); background: var(--glass-sheen, none), color-mix(in srgb, var(--cq) 8%, rgba(0, 0, 0, .2)); }
 .hud-conseq-item .what { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; font-weight: 650; text-align: left; }
 .hud-conseq-item .hud-fold-chev { color: var(--cq); }
 .hud-conseq-item .why { margin: 8px 0 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--cq) 45%, transparent); font-size: 12px; line-height: 1.4; opacity: .85; }
@@ -239,8 +239,8 @@
 
 /* Светлые темы: плашка «Назревает» темнее по тексту, клетки календаря с обводкой. */
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-conseq { border-color: rgba(200, 120, 20, .5); background: linear-gradient(120deg, rgba(240, 170, 60, .2), rgba(240, 170, 60, .07)); }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-conseq-item { background: rgba(255, 255, 255, .45); }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-conseq-item.is-open { background: rgba(240, 170, 60, .12); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-conseq-item { background: var(--glass-sheen, none), rgba(255, 255, 255, .45); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-conseq-item.is-open { background: var(--glass-sheen, none), rgba(240, 170, 60, .12); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-card .bar .mid { background: rgba(0, 0, 0, .35); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-shifts li { background: rgba(0, 0, 0, .05); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-card .hud-rep-shifts .path { color: color-mix(in srgb, var(--rep) 72%, #000); }

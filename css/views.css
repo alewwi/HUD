@@ -10,7 +10,7 @@
   --v-acc: var(--kind, var(--hud-accent, #c31f38));
   --v-line: color-mix(in srgb, var(--v-acc) 28%, transparent);
   --v-glow: color-mix(in srgb, var(--v-acc) 45%, transparent);
-  --v-surf: linear-gradient(160deg, color-mix(in srgb, var(--v-acc) 13%, rgba(255,255,255,.04)) 0%, color-mix(in srgb, var(--v-acc) 4%, rgba(0,0,0,.2)) 100%);
+  --v-surf: var(--glass-sheen, none), linear-gradient(160deg, color-mix(in srgb, var(--v-acc) 13%, rgba(255,255,255,.04)) 0%, color-mix(in srgb, var(--v-acc) 4%, rgba(0,0,0,.2)) 100%);
   --v-ink-soft: color-mix(in srgb, currentColor 62%, transparent);
   width: 100%; min-width: 0; box-sizing: border-box; font-variant-numeric: tabular-nums;
 }
@@ -22,11 +22,11 @@
 .hud-v-card {
   position: relative; min-width: 0; padding: 10px 12px; border-radius: 14px;
   background: var(--v-surf); border: 1px solid var(--v-line);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), inset 0 -10px 20px -14px rgba(0,0,0,.5), 0 8px 18px -12px rgba(0,0,0,.7);
+  box-shadow: var(--glass-plate), inset 0 -10px 20px -14px rgba(0,0,0,.5), 0 8px 18px -12px rgba(0,0,0,.7);
   transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .hud-v-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--v-acc) 50%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 12px 22px -12px var(--v-glow); }
+  .hud-v-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--v-acc) 50%, transparent); box-shadow: var(--glass-plate), 0 12px 22px -12px var(--v-glow); }
 }
 .hud-v-face {
   --тон: 0; flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center;

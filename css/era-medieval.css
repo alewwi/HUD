@@ -283,8 +283,8 @@
   background: var(--e-tex-noise), var(--e-sheet) !important;
   outline-color: color-mix(in oklab, var(--e-gold) 75%, transparent); box-shadow: 0 0 0 1.5px var(--e-gold), 0 0 10px color-mix(in oklab, var(--e-gold) 40%, transparent), 0 3px 5px rgba(0,0,0,.35) !important; }
 .hud-cask.era-skin .hud-cask-views { padding: 12px !important; border-radius: 4px 8px 5px 7px !important; border: 0 !important;
-  background: var(--e-tex-fibre), var(--e-tex-noise), var(--e-sheet) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--e-gold) 40%, transparent), inset 0 0 22px color-mix(in oklab, var(--ink) 18%, transparent), 0 2px 6px rgba(0,0,0,.4) !important; }
+  background: var(--glass-sheen, none), var(--e-tex-fibre), var(--e-tex-noise), var(--e-sheet) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--e-gold) 40%, transparent), inset 0 0 22px color-mix(in oklab, var(--ink) 18%, transparent), 0 2px 6px rgba(0,0,0,.4), var(--glass-plate, 0 0 0 0 transparent) !important; }
 
 /* ── Письма: сложенный лист со сгибами, линованный лист внутри ── */
 .era-skin .hud-letter { margin: 0 0 12px !important; border: 0 !important; border-radius: 3px !important; overflow: visible !important;
@@ -366,7 +366,7 @@
 .era-skin .hud-timeline-time, .era-skin .hud-route-time, .era-skin .hud-route-leg-time, .era-skin .hud-route-span { font-family: var(--fh) !important; color: var(--e-rubric) !important; letter-spacing: .04em; }
 .era-skin .hud-route-pin { border-color: var(--e-gold) !important; background: var(--parch) !important; box-shadow: 0 0 0 2px color-mix(in oklab, var(--e-gold) 35%, transparent) !important; }
 .era-skin .hud-route-leg-line { border-color: color-mix(in oklab, var(--e-gold) 70%, transparent) !important; border-style: dotted !important; }
-.hud-route-map.era-skin { background: var(--e-tex-noise), var(--e-sheet) !important; border: 0 !important; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--e-gold) 40%, transparent), inset 0 0 18px color-mix(in oklab, var(--ink) 14%, transparent) !important; }
+.hud-route-map.era-skin { background: var(--glass-sheen, none), var(--e-tex-noise), var(--e-sheet) !important; border: 0 !important; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--e-gold) 40%, transparent), inset 0 0 18px color-mix(in oklab, var(--ink) 14%, transparent), var(--glass-plate, 0 0 0 0 transparent) !important; }
 /* ── Письмо раскрывается плавно: лист выезжает по высоте, печать вздрагивает ── */
 .era-skin .hud-letter { interpolate-size: allow-keywords; }
 .era-skin .hud-letter::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .55s cubic-bezier(.3,.7,.2,1), opacity .4s ease, content-visibility .55s allow-discrete; }

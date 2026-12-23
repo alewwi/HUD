@@ -10,9 +10,10 @@
 // сверх прежнего. Оформление — css/family-views.css; движение — только под
 // курсором или после касания.
 
-import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.8-omega.1';
-import { гдеПравка } from '../edit-mark.js?v=23.91.8-omega.1';
-import { settings } from '../settings.js?v=23.91.8-omega.1';
+import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.9-omega.1';
+import { фотоПоИмени } from '../avatars.js?v=23.91.9-omega.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.9-omega.1';
+import { settings } from '../settings.js?v=23.91.9-omega.1';
 
 // Выбранный вид семейного блока. Список видов — в views.js (ВИДЫ_БЛОКОВ);
 // здесь только проверка по своему списку, чтобы не тянуть views.js по кругу
@@ -212,14 +213,16 @@ function полароиды(дети) {
     + `<b class="name">${escapeHtml(р.имя)}</b><small>${escapeHtml(р.возраст)}</small>${рожд(р) ? `<small class="born">🎂 ${рожд(р)}</small>` : ''}${тревоги(р)}`)).join('')}</div>`;
 }
 
-// Деревянные кубики: на передней грани буква имени, сбоку игрушка.
+// Деревянные кубики: на передней грани фото или буква имени, сбоку игрушка.
 function кубики(дети) {
   return `<div class="hud-kid-tracker hud-ktv is-blocks">${дети.map(р => {
     const буква = escapeHtml((р.имя.match(/[A-Za-zА-Яа-яЁё]/) || ['?'])[0].toUpperCase());
+    const фото = фотоПоИмени(р.имя);
     return кнопка(р, 'kb-item', `<svg class="cube" viewBox="0 0 72 72" aria-hidden="true">`
       + `<path class="top" d="M36 4 66 18 36 32 6 18Z"/><path class="left" d="M6 18 36 32V68L6 54Z"/><path class="right" d="M66 18 36 32V68L66 54Z"/>`
       + `<path class="edge" d="M36 4 66 18 36 32 6 18ZM36 32V68M6 18V54L36 68 66 54V18"/>`
-      + `<text class="letter" x="21" y="50" transform="skewY(25) translate(0 -10)">${буква}</text>`
+      + (фото ? `<image class="pic" href="${escapeHtml(фото)}" x="9" y="18.6" width="24" height="29.5" preserveAspectRatio="xMidYMin slice" transform="skewY(25)"/>`
+        : `<text class="letter" x="21" y="50" transform="skewY(25) translate(0 -10)">${буква}</text>`)
       + `<g transform="translate(43 30) skewY(-25) scale(.82)"><path class="toy" d="${р.игрушки[0][1]}"/></g>`
       + `<circle class="dot" cx="36" cy="18" r="2.4"/><circle class="dot" cx="26" cy="15" r="1.4"/><circle class="dot" cx="46" cy="21" r="1.4"/></svg>`
       + `<span class="who"><b>${escapeHtml(р.имя)}</b><small>${escapeHtml(р.возраст)}</small>${рожд(р) ? `<small class="born">🎂 ${рожд(р)}</small>` : ''}${р.след ? `<em>скоро: ${escapeHtml(р.след)}</em>` : ''}${тревоги(р)}</span>`);

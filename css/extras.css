@@ -71,8 +71,8 @@
    внутри строк --hud-accent подменён цветом группы, а стекло одно на всех. */
 :root.hud-skin-moonglass .hud-os-card { --hud-mg: var(--hud-accent); }
 :root.hud-skin-moonglass .hud-os-card .hud-body > .hud-row, :root.hud-skin-moonglass .hud-os-card .hud-body > .hud-key-block {
-  position: relative; overflow: visible; border-radius: 0 !important; background: linear-gradient(145deg, color-mix(in srgb, var(--hud-mg) 22%, transparent), color-mix(in srgb, var(--hud-mg) 12%, rgba(0,0,0,.12))) !important; border: 1px solid color-mix(in srgb, var(--hud-mg) 45%, rgba(255,255,255,.35)) !important;
-  outline: 1px solid color-mix(in srgb, var(--hud-mg) 30%, rgba(255,255,255,.12)); outline-offset: 4px; margin: 6px 5px 12px !important; box-shadow: 0 8px 26px rgba(0,0,0,.35), inset 0 0 30px color-mix(in srgb, var(--hud-mg) 14%, transparent), inset 0 1px 0 rgba(255,255,255,.2) !important; }
+  position: relative; overflow: visible; border-radius: 0 !important; background: var(--glass-sheen), linear-gradient(145deg, color-mix(in srgb, var(--hud-mg) 22%, transparent), color-mix(in srgb, var(--hud-mg) 12%, rgba(0,0,0,.12))) !important; border: 1px solid color-mix(in srgb, var(--hud-mg) 45%, rgba(255,255,255,.35)) !important;
+  outline: 1px solid color-mix(in srgb, var(--hud-mg) 30%, rgba(255,255,255,.12)); outline-offset: 4px; margin: 6px 5px 12px !important; box-shadow: var(--glass-plate), 0 8px 26px rgba(0,0,0,.35), inset 0 0 30px color-mix(in srgb, var(--hud-mg) 14%, transparent), inset 0 1px 0 rgba(255,255,255,.2) !important; }
 :root.hud-skin-moonglass .hud-os-card .hud-body > .hud-row::before, :root.hud-skin-moonglass .hud-os-card .hud-body > .hud-key-block::before {
   content: '☽' !important; display: block !important; position: absolute; left: 20px; right: 20px; top: -13px; height: 12px; line-height: 12px; text-align: center; font-size: 11px;
   color: color-mix(in srgb, var(--hud-mg) 55%, #fff); pointer-events: none; opacity: 1 !important; z-index: 1; background: none !important; border: none !important; }
@@ -82,7 +82,7 @@
   color: color-mix(in srgb, var(--hud-mg) 50%, #fff); text-shadow: 0 0 8px color-mix(in srgb, var(--hud-mg) 70%, transparent); pointer-events: none; background: none !important; opacity: 1 !important; transform: none !important; }
 :root.hud-skin-moonglass .hud-os-card .hud-title { letter-spacing: 4px !important; padding: 3px 12px; border-top: 1px solid color-mix(in srgb, var(--hud-mg) 55%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--hud-mg) 55%, transparent); width: fit-content; }
 :root.hud-skin-moonglass:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card .hud-body > .hud-row, :root.hud-skin-moonglass:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card .hud-body > .hud-key-block {
-  background: linear-gradient(145deg, rgba(255,255,255,.72), color-mix(in srgb, var(--hud-mg) 16%, rgba(255,255,255,.55))) !important; border-color: color-mix(in srgb, var(--hud-mg) 45%, transparent) !important; outline-color: color-mix(in srgb, var(--hud-mg) 25%, transparent); }
+  background: var(--glass-sheen), linear-gradient(145deg, rgba(255,255,255,.72), color-mix(in srgb, var(--hud-mg) 16%, rgba(255,255,255,.55))) !important; border-color: color-mix(in srgb, var(--hud-mg) 45%, transparent) !important; outline-color: color-mix(in srgb, var(--hud-mg) 25%, transparent); }
 
 /* --- «Призрачная буква» ---------------------------------------------------- */
 .hud-ghost-letter { display: none; }
@@ -176,24 +176,24 @@
 
 /* --- «Стекло» -------------------------------------------------------------- */
 :root.hud-skin-glass .hud-os-card .hud-body > .hud-row, :root.hud-skin-glass .hud-os-card .hud-body > .hud-key-block {
-  background: linear-gradient(135deg, rgba(255,255,255,.10), color-mix(in srgb, var(--hud-accent) 10%, rgba(255,255,255,.03))) !important; border: 1px solid color-mix(in srgb, var(--hud-accent) 40%, rgba(255,255,255,.4)) !important;
+  background: var(--glass-sheen), linear-gradient(135deg, rgba(255,255,255,.10), color-mix(in srgb, var(--hud-accent) 10%, rgba(255,255,255,.03))) !important; border: 1px solid color-mix(in srgb, var(--hud-accent) 40%, rgba(255,255,255,.4)) !important;
   outline: 1px solid rgba(255,255,255,.28); outline-offset: 2px; border-radius: 14px !important; margin: 3px 3px 8px;
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--hud-accent) 22%, transparent), inset 0 1px 1px rgba(255,255,255,.35) !important; }
+  box-shadow: var(--glass-plate), 0 6px 16px color-mix(in srgb, var(--hud-accent) 22%, transparent), inset 0 1px 1px rgba(255,255,255,.35) !important; }
 :root.hud-skin-glass:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card .hud-body > .hud-row, :root.hud-skin-glass:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card .hud-body > .hud-key-block {
-  background: linear-gradient(135deg, rgba(255,255,255,.78), color-mix(in srgb, var(--hud-accent) 14%, rgba(255,255,255,.45))) !important; outline-color: rgba(255,255,255,.9);
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--hud-accent) 30%, transparent), inset 0 2px 3px #fff !important; }
+  background: var(--glass-sheen), linear-gradient(135deg, rgba(255,255,255,.78), color-mix(in srgb, var(--hud-accent) 14%, rgba(255,255,255,.45))) !important; outline-color: rgba(255,255,255,.9);
+  box-shadow: var(--glass-plate), 0 6px 16px color-mix(in srgb, var(--hud-accent) 30%, transparent), inset 0 2px 3px #fff !important; }
 :root.hud-skin-glass .hud-os-card .hud-body > .hud-row > .hud-key, :root.hud-skin-glass .hud-os-card .hud-body > .hud-key-block > .hud-key {
   display: inline-block; padding: 3px 12px !important; margin-bottom: 8px; border-radius: var(--hud-r-chip) !important; border: 1px solid color-mix(in srgb, var(--hud-accent) 40%, rgba(255,255,255,.5));
   background: linear-gradient(180deg, rgba(255,255,255,.22), color-mix(in srgb, var(--hud-accent) 18%, transparent)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
-:root.hud-skin-glass .hud-os-card .hud-body > .hud-row .hud-detail-pill, :root.hud-skin-glass .hud-os-card .hud-body > .hud-row .hud-v-card, :root.hud-skin-glass .hud-os-card .hud-body > .hud-row .hud-v-chip, :root.hud-skin-glass .hud-os-card .hud-body > .hud-key-block .hud-detail-pill, :root.hud-skin-glass .hud-os-card .hud-body > .hud-key-block .hud-v-card, :root.hud-skin-glass .hud-os-card .hud-body > .hud-key-block .hud-v-chip { border-radius: 10px !important; border: 1px solid rgba(255,255,255,.4) !important; box-shadow: inset 0 1px 1px rgba(255,255,255,.3) !important; }
+:root.hud-skin-glass .hud-os-card .hud-body > .hud-row .hud-detail-pill, :root.hud-skin-glass .hud-os-card .hud-body > .hud-row .hud-v-card, :root.hud-skin-glass .hud-os-card .hud-body > .hud-row .hud-v-chip, :root.hud-skin-glass .hud-os-card .hud-body > .hud-key-block .hud-detail-pill, :root.hud-skin-glass .hud-os-card .hud-body > .hud-key-block .hud-v-card, :root.hud-skin-glass .hud-os-card .hud-body > .hud-key-block .hud-v-chip { border-radius: 10px !important; border: 1px solid rgba(255,255,255,.4) !important; box-shadow: var(--glass-chip), inset 0 1px 1px rgba(255,255,255,.3) !important; }
 
 /* --- «Улики» --------------------------------------------------------------- */
 :root.hud-skin-evidence .hud-os-card .hud-body { counter-reset: hud-ev; }
 :root.hud-skin-evidence .hud-os-card .hud-body > .hud-row, :root.hud-skin-evidence .hud-os-card .hud-body > .hud-key-block {
-  counter-increment: hud-ev; background: radial-gradient(circle, rgba(139,0,0,.18) 1px, transparent 1.5px) 0 0 / 18px 18px, rgba(10,4,4,.5) !important;
-  border: 3px double color-mix(in srgb, var(--hud-accent) 70%, #300) !important; border-radius: 4px !important; box-shadow: 0 4px 14px rgba(0,0,0,.5) !important; }
+  counter-increment: hud-ev; background: radial-gradient(circle, rgba(139,0,0,.18) 1px, transparent 1.5px) 0 0 / 18px 18px, var(--glass-sheen), rgba(10,4,4,.5) !important;
+  border: 3px double color-mix(in srgb, var(--hud-accent) 70%, #300) !important; border-radius: 4px !important; box-shadow: 0 4px 14px rgba(0,0,0,.5), var(--glass-plate) !important; }
 :root.hud-skin-evidence:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card .hud-body > .hud-row, :root.hud-skin-evidence:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card .hud-body > .hud-key-block {
-  background: radial-gradient(circle, rgba(139,0,0,.12) 1px, transparent 1.5px) 0 0 / 18px 18px, rgba(255,255,255,.5) !important; box-shadow: 0 3px 10px rgba(0,0,0,.12) !important; }
+  background: radial-gradient(circle, rgba(139,0,0,.12) 1px, transparent 1.5px) 0 0 / 18px 18px, var(--glass-sheen), rgba(255,255,255,.5) !important; box-shadow: 0 3px 10px rgba(0,0,0,.12), var(--glass-plate) !important; }
 :root.hud-skin-evidence .hud-os-card .hud-body > .hud-row > .hud-key::before, :root.hud-skin-evidence .hud-os-card .hud-body > .hud-key-block > .hud-key::before {
   content: counter(hud-ev) !important; display: inline-grid !important; place-items: end center; width: 22px; height: 20px; margin-right: 8px; padding-bottom: 1px; vertical-align: -3px;
   background: #e8c547 !important; color: #111 !important; font: 900 12px Arial, sans-serif !important; clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); position: static !important; opacity: 1 !important; }
@@ -390,8 +390,8 @@
    акцент — тревожное, приглушённый акцент — неясное.
    ========================================================================= */
 .hud-twist { --tw: color-mix(in srgb, var(--hud-accent) 70%, #8a8aa0); position: relative; margin: 10px 12px 4px; padding: 14px 16px 12px; border-radius: 14px; overflow: hidden; color: var(--x-ink);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--tw) 26%, var(--x-surf)), var(--x-surf2));
-  box-shadow: 0 12px 22px -12px rgba(0,0,0,.55), inset 0 0 0 1px color-mix(in srgb, var(--tw) 50%, transparent); }
+  background: var(--glass-sheen), linear-gradient(160deg, color-mix(in srgb, var(--tw) 26%, var(--x-surf)), var(--x-surf2));
+  box-shadow: var(--glass-plate), 0 12px 22px -12px rgba(0,0,0,.55), inset 0 0 0 1px color-mix(in srgb, var(--tw) 50%, transparent); }
 /* Хороший поворот — тот же акцент темы, только светлее (к цвету текста),
    плохой — акцент целиком, неясный — приглушённый. Своего золота нет: оно
    выходило оранжевой карточкой в любой теме, хоть зелёной, хоть красной. */
@@ -430,8 +430,8 @@
 .hud-body.hud-pets.hud-pets-tama { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)) !important; }
 /* Спутник — в цветах темы: раньше у кошки карточка всегда была рыжей. */
 .hud-pet2 { --p: var(--hud-accent, #e8883a); position: relative; border-radius: 18px; overflow: hidden; min-width: 0;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--p) 10%, rgba(255,255,255,.04)), color-mix(in srgb, var(--p) 4%, rgba(0,0,0,.28)));
-  border: 1px solid color-mix(in srgb, var(--p) 35%, transparent); box-shadow: 0 12px 22px -14px rgba(0,0,0,.8); }
+  background: var(--glass-sheen), linear-gradient(180deg, color-mix(in srgb, var(--p) 10%, rgba(255,255,255,.04)), color-mix(in srgb, var(--p) 4%, rgba(0,0,0,.28)));
+  border: 1px solid color-mix(in srgb, var(--p) 35%, transparent); box-shadow: 0 12px 22px -14px rgba(0,0,0,.8), var(--glass-plate); }
 .hud-pet2-band { height: 54px; background: radial-gradient(circle at 12px 12px, rgba(255,255,255,.14) 0 3px, transparent 3.5px) 0 0 / 26px 22px, linear-gradient(120deg, color-mix(in srgb, var(--p) 75%, #000), color-mix(in srgb, var(--p) 45%, var(--hud-accent))); }
 .hud-pet2-top { display: flex; align-items: flex-end; gap: 12px; margin: -28px 14px 0; }
 .hud-pet2-ava { width: 60px; height: 60px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 30px;
@@ -474,7 +474,7 @@
 .hud-pet2-pad { height: 12px; }
 
 .hud-tama { --p: var(--hud-accent, #e8883a); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px; border-radius: 18px; min-width: 0;
-  background: color-mix(in srgb, var(--p) 6%, rgba(0,0,0,.2)); border: 1px solid color-mix(in srgb, var(--p) 25%, transparent); }
+  background: var(--glass-sheen), color-mix(in srgb, var(--p) 6%, rgba(0,0,0,.2)); box-shadow: var(--glass-plate); border: 1px solid color-mix(in srgb, var(--p) 25%, transparent); }
 .hud-tama-dev { width: 118px; height: 136px; flex: none; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); overflow: visible; }
 .hud-tama-stats { min-width: 0; display: flex; flex-direction: column; gap: 5px; font-family: 'Courier New', monospace; }
 .hud-tama-stats > b { font-family: Georgia, serif; font-size: 1.05em; }
