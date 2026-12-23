@@ -7,19 +7,19 @@
 // старые сборщики, а здесь только новые. Данные те же, что у прежних видов,
 // — модель ничего нового не пишет. Оформление — css/views.css.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.8-species.1';
-import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки } from '../utils.js?v=23.91.8-species.1';
-import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.8-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.8-species.1';
-import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.8-species.1';
-import { settings } from '../settings.js?v=23.91.8-species.1';
-import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.8-species.1';
-import { точкиПоТексту } from './look.js?v=23.91.8-species.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.8-species.1';
-import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.8-species.1';
-import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.8-species.1';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.8-species.1';
-import { разобратьМаску } from './notice-dice.js?v=23.91.8-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.9-species.1';
+import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки, адресДляCss } from '../utils.js?v=23.91.9-species.1';
+import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.9-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.9-species.1';
+import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.9-species.1';
+import { settings } from '../settings.js?v=23.91.9-species.1';
+import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.9-species.1';
+import { точкиПоТексту } from './look.js?v=23.91.9-species.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.9-species.1';
+import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.9-species.1';
+import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.9-species.1';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.9-species.1';
+import { разобратьМаску } from './notice-dice.js?v=23.91.9-species.1';
 
 // Порядок — как строки идут в карточке (character.js → FIELD_ORDER, вкладка
 // «Память» — сверху вниз), чтобы в «Кастомизации» блоки шли так же.
@@ -197,7 +197,7 @@ function аватарка(имя) { return фотоПоИмени(имя); }
 // перерисовки; data-ava-bg пуст: без картинки заливку даёт CSS.
 function лицо(имя, класс = 'hud-v-face', текст = инициалы(имя)) {
   const url = аватарка(имя);
-  return `<i class="${класс}${url ? ' has-img' : ''}" data-ava-name="${escapeHtml(имя)}" data-ava-auto="1" data-ava-bg="" style="${тон(имя)}${url ? `;background-image:url('${escapeHtml(url)}')` : ''}" aria-hidden="true">${escapeHtml(текст)}</i>`;
+  return `<i class="${класс}${url ? ' has-img' : ''}" data-ava-name="${escapeHtml(имя)}" data-ava-auto="1" data-ava-bg="" style="${тон(имя)}${url ? `;background-image:url('${адресДляCss(url)}')` : ''}" aria-hidden="true">${escapeHtml(текст)}</i>`;
 }
 // Для блоков вне views.js (спутник, его хозяин): то же лицо и тот же поиск фото.
 export { лицо as лицоЧеловека, аватарка as аватаркаПоИмени };

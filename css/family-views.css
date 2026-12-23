@@ -205,9 +205,9 @@
 
 /* --- Деревянные кубики --- */
 .hud-ktv.is-blocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 10px; }
-.hud-ktv .kb-item { --c: var(--fam-baby); display: flex !important; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: color-mix(in srgb, var(--c) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent); transition: box-shadow .25s; }
+.hud-ktv .kb-item { --c: var(--fam-baby); display: flex !important; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--glass-sheen, none), color-mix(in srgb, var(--c) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent), var(--glass-plate, 0 0 0 0 transparent); transition: box-shadow .25s; }
 .hud-ktv .kb-item.is-girl { --c: var(--fam-girl); } .hud-ktv .kb-item.is-boy { --c: var(--fam-boy); }
-.hud-ktv .kb-item.is-on { box-shadow: inset 0 0 0 2px var(--c), 0 6px 14px -8px color-mix(in srgb, var(--c) 80%, transparent); }
+.hud-ktv .kb-item.is-on { box-shadow: inset 0 0 0 2px var(--c), 0 6px 14px -8px color-mix(in srgb, var(--c) 80%, transparent), var(--glass-plate, 0 0 0 0 transparent); }
 .hud-ktv .kb-item .cube { flex: none; width: 66px; height: 66px; overflow: visible; filter: drop-shadow(0 5px 4px rgba(0,0,0,.35)); transition: transform .3s; }
 .hud-ktv .cube .top { fill: color-mix(in srgb, var(--c) 55%, #fff); }
 .hud-ktv .cube .left { fill: var(--c); }
@@ -224,7 +224,7 @@
 /* --- Ростомер --- */
 .hud-ktv.is-growth { display: flex; flex-direction: column; gap: 4px; }
 .hud-ktv .kg-wall { position: relative; display: flex; gap: 8px; padding: 10px 10px 0; border-radius: 16px; overflow: hidden;
-  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--fam-acc) 5%, transparent) 0 18px, transparent 18px 36px), var(--fam-inset); box-shadow: inset 0 0 0 1px var(--fam-line); }
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--fam-acc) 5%, transparent) 0 18px, transparent 18px 36px), var(--glass-sheen, none), var(--fam-inset); box-shadow: inset 0 0 0 1px var(--fam-line), var(--glass-plate, 0 0 0 0 transparent); }
 .hud-ktv .kg-ruler { position: relative; flex: none; width: 38px; margin-bottom: 48px; border-radius: 6px 6px 0 0;
   background: repeating-linear-gradient(0deg, color-mix(in srgb, currentColor 35%, transparent) 0 1px, transparent 1px calc(100% / 12)), linear-gradient(90deg, color-mix(in srgb, var(--fam-baby) 55%, #e8c070), color-mix(in srgb, var(--fam-baby) 35%, #c89a4a)); }
 .hud-ktv .kg-ruler span { position: absolute; left: 0; right: 0; height: 0; border-top: 2px solid color-mix(in srgb, #3a2410 60%, transparent); }

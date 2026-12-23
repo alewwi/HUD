@@ -7,7 +7,8 @@
   --n-acc: var(--kind, var(--hud-accent, #c31f38));
   --n-line: color-mix(in srgb, var(--n-acc) 28%, transparent);
   margin-top: 8px; padding: 9px 10px; border-radius: 14px; box-sizing: border-box; min-width: 0;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--n-acc) 11%, rgba(255,255,255,.035)), color-mix(in srgb, var(--n-acc) 3%, rgba(0,0,0,.22)));
+  box-shadow: var(--glass-plate, none);
+  background: var(--glass-sheen, none), linear-gradient(160deg, color-mix(in srgb, var(--n-acc) 11%, rgba(255,255,255,.035)), color-mix(in srgb, var(--n-acc) 3%, rgba(0,0,0,.22)));
   border: 1px solid var(--n-line);
   font-variant-numeric: tabular-nums;
 }

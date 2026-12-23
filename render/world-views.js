@@ -14,10 +14,11 @@
 // пустить эфир, оторвать листок, поставить галочку, лайкнуть. Отметки живут
 // в памяти страницы (как голоса в новостях) и переживают перерисовку карточки.
 
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.8-species.1';
-import { ико, ИКОНКИ } from './view-icons.js?v=23.91.8-species.1';
-import { знакЗодиака } from '../i18n.js?v=23.91.8-species.1';
-import { видМираСтарины } from './medieval-views.js?v=23.91.8-species.1';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.9-species.1';
+import { кружокФото } from '../avatars.js?v=23.91.9-species.1';
+import { ико, ИКОНКИ } from './view-icons.js?v=23.91.9-species.1';
+import { знакЗодиака } from '../i18n.js?v=23.91.9-species.1';
+import { видМираСтарины } from './medieval-views.js?v=23.91.9-species.1';
 // Заголовок без значка и разметки — для видов старины.
 const безЗначка = (з) => String(з || '').replace(/<[^>]*>/g, '').replace(/^[^\p{L}]+/u, '').trim();
 const старинный = (вид) => вид === 'medieval' || вид === 'enchanted';
@@ -461,12 +462,12 @@ export function видКомментариев(комментарии, вид, �
   if (вид === 'forum') {
     // Форум: карточка участника и пост; нажатие на «+» прибавляет репутацию.
     return секция('cmt', заголовок, корень('cmt', вид,
-      все.map((к, i) => { const х = хэш(к.name); return `<article class="post"><aside><span class="ava" style="--c:${к.color}">${т(к.initials)}</span><b>${т(к.name).replace(/([_.])/g, '$1<wbr>')}</b><small>${ЗВАНИЯ[х % ЗВАНИЯ.length]}</small><span class="stars" aria-hidden="true">${ико('star').repeat(1 + х % 5)}</span><small>сообщений: ${12 + х % 3000}</small></aside><div class="body"><span class="no">#${i + 1}</span><p>${т(к.text)}</p><div class="foot">${счётчик('rep', к.name + к.text, х % 60, 'heart')}<span class="quote">${ико('reply')}цитировать</span></div></div></article>`; }).join('')));
+      все.map((к, i) => { const х = хэш(к.name); return `<article class="post"><aside>${кружокФото('span', 'ava', к.name, к.initials, `--c:${к.color}`)}<b>${т(к.name).replace(/([_.])/g, '$1<wbr>')}</b><small>${ЗВАНИЯ[х % ЗВАНИЯ.length]}</small><span class="stars" aria-hidden="true">${ико('star').repeat(1 + х % 5)}</span><small>сообщений: ${12 + х % 3000}</small></aside><div class="body"><span class="no">#${i + 1}</span><p>${т(к.text)}</p><div class="foot">${счётчик('rep', к.name + к.text, х % 60, 'heart')}<span class="quote">${ико('reply')}цитировать</span></div></div></article>`; }).join('')));
   }
   if (вид === 'threads') {
     // Ветка: аватары на нити, @ник, текст; лайк и репост нажимаются.
     return секция('cmt', заголовок, корень('cmt', вид,
-      все.map(к => { const х = хэш(к.text); return `<article class="th"><span class="ava" style="--c:${к.color}">${т(к.initials)}</span><div><b>@${т(к.name.replace(/\s+/g, '_'))}</b><p>${т(к.text)}</p><div class="acts"><span class="act">${ико('reply')}${1 + х % 40}</span>${счётчик('repost', к.text, х % 90, 'repost')}${счётчик('like', к.text, 5 + х % 2400, 'heart')}</div></div></article>`; }).join('')));
+      все.map(к => { const х = хэш(к.text); return `<article class="th">${кружокФото('span', 'ava', к.name, к.initials, `--c:${к.color}`)}<div><b>@${т(к.name.replace(/\s+/g, '_'))}</b><p>${т(к.text)}</p><div class="acts"><span class="act">${ико('reply')}${1 + х % 40}</span>${счётчик('repost', к.text, х % 90, 'repost')}${счётчик('like', к.text, 5 + х % 2400, 'heart')}</div></div></article>`; }).join('')));
   }
   return '';
 }

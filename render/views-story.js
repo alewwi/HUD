@@ -17,12 +17,13 @@
 // Конечный вид рисуется сразу: анимации HUD держит на паузе, пока на вид не
 // навели мышь или не нажали (css/views.css), — петли и на паузе законченны.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.8-species.1';
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.8-species.1';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.8-species.1';
-import { normalizeDiaryMood } from './diary.js?v=23.91.8-species.1';
-import { relationVisualMeta, classifyRelationVisual, parseRelationList } from './relations-graph.js?v=23.91.8-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.8-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.9-species.1';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.9-species.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.9-species.1';
+import { кружокФото, фотоSvg } from '../avatars.js?v=23.91.9-species.1';
+import { normalizeDiaryMood } from './diary.js?v=23.91.9-species.1';
+import { relationVisualMeta, classifyRelationVisual, parseRelationList } from './relations-graph.js?v=23.91.9-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.9-species.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const ф = (n) => Number(n).toFixed(1);
@@ -413,8 +414,10 @@ function графГербы(nodes, edges) {
     const дел = ДЕЛЕНИЯ[(h >>> 4) % ДЕЛЕНИЯ.length];
     const дел2 = { 'per-pale': '<path class="div" d="M30 4V66"/><path class="half" d="M30 4H54V36C54 50 44 60 30 66Z"/>', 'per-fess': '<path class="half" d="M6 34H54V36C54 50 44 60 30 66 16 60 6 50 6 36Z"/>', bend: '<path class="half" d="M6 4 54 52C49 58 40 63 30 66L6 40Z"/>', chevron: '<path class="half" d="M6 46 30 22 54 46V52L30 30 6 52Z"/>', cross: '<path class="half" d="M26 4h8v62h-8zM6 28h48v8H6z"/>' }[дел] || '';
     const верх = малый ? '' : nd.isUser ? '<path class="crown" d="M16 2 20 -8 25 0 30 -10 35 0 40 -8 44 2Z"/>' : nd.isPrimary ? '<path class="helm" d="M22 2C22-6 26-11 30-11S38-6 38 2ZM24-3h12"/>' : '';
-    return `<svg class="shield t-${тинк}${малый ? ' is-small' : ''}" viewBox="0 -14 60 82" aria-hidden="true">${верх}<path class="field" d="M6 4H54V36C54 50 44 60 30 66 16 60 6 50 6 36Z"/>${дел2}<path class="edge" d="M6 4H54V36C54 50 44 60 30 66 16 60 6 50 6 36Z"/>`
-      + `<text class="mono" data-i18n-skip x="30" y="40">${э(инициалыИмени(nd.name, 2) || '?')}</text></svg>`;
+    // Портрет — на поле щита, вензель остаётся тем, у кого фото нет.
+    const фото = фотоSvg(nd.name, 30, 35, 31, '<path d="M6 4H54V36C54 50 44 60 30 66 16 60 6 50 6 36Z"/>');
+    return `<svg class="shield t-${тинк}${малый ? ' is-small' : ''}${фото ? ' has-img' : ''}" viewBox="0 -14 60 82" aria-hidden="true">${верх}<path class="field" d="M6 4H54V36C54 50 44 60 30 66 16 60 6 50 6 36Z"/>${фото || дел2}<path class="edge" d="M6 4H54V36C54 50 44 60 30 66 16 60 6 50 6 36Z"/>`
+      + `${фото ? '' : `<text class="mono" data-i18n-skip x="30" y="40">${э(инициалыИмени(nd.name, 2) || '?')}</text>`}</svg>`;
   };
   const галерея = порядокЛюдей(nodes).map(nd => `<figure class="arms${nd.isUser ? ' is-user' : nd.isPrimary ? ' is-primary' : ''}"${человекАтр(nd.id)}>${щит(nd)}<figcaption data-i18n-skip>${э(первое(nd.name))}</figcaption></figure>`).join('');
   const девизы = пары.map((п, i) => { const А = поИд[п.a], Б = поИд[п.b]; if (!А || !Б) return '';
@@ -483,7 +486,7 @@ function графГобелен(nodes, edges) {
     return `<div class="weft g-${п.группа}${лишняя(i, пары.length)}"${связьАтр(п.a, п.b)} title="${э(п.подписи.map(e => e.label).join(' · '))}" style="grid-column:${a + 1} / ${b + 2};grid-row:${i + 1};--s:${b - a + 1};--i:${i}"><i class="knot l" aria-hidden="true"></i><i class="knot r" aria-hidden="true"></i></div>`
       + `<span class="wl g-${п.группа}${лишняя(i, пары.length)}"${связьАтр(п.a, п.b)} style="grid-row:${i + 1};--x:${ф(центр)}%">${коротко(п.подписи)}</span>`; }).join('');
   return `<div class="hud-v hud-gr hud-gr-loom${n >= 7 ? ' is-many' : ''}" style="--n:${n}"><div class="beam" aria-hidden="true"></div>`
-    + `<div class="spools">${люди.map(nd => `<span class="spool${nd.isUser ? ' is-user' : nd.isPrimary ? ' is-primary' : ''}"${человекАтр(nd.id)} title="${э(имя(nd.name))}"><i aria-hidden="true"></i><b data-i18n-skip><span class="full">${э(первое(nd.name))}</span><span class="ini">${э(инициалыИмени(имя(nd.name), 2))}</span></b></span>`).join('')}</div>`
+    + `<div class="spools">${люди.map(nd => `<span class="spool${nd.isUser ? ' is-user' : nd.isPrimary ? ' is-primary' : ''}"${человекАтр(nd.id)} title="${э(имя(nd.name))}"><i aria-hidden="true"></i><b data-i18n-skip><span class="full">${э(первое(nd.name))}</span>${кружокФото('span', 'ini', nd.name, инициалыИмени(имя(nd.name), 2))}</b></span>`).join('')}</div>`
     + `<div class="cloth">${ряды}</div><div class="fringe" aria-hidden="true"></div>${кнопкаСвязей(пары.length)}${легенда(edges, пары, поИд)}</div>`;
 }
 
@@ -494,7 +497,7 @@ function графМатрица(nodes, edges) {
   const люди = порядокЛюдей(nodes), поИд = Object.fromEntries(nodes.map(n => [n.id, n]));
   const пары = парыГрафа(edges), пара = (a, b) => пары.find(п => (п.a === a && п.b === b) || (п.a === b && п.b === a));
   const кор = (n) => инициалыИмени(имя(n.name), 2);
-  const шапка = `<tr><th></th>${люди.map(n => `<th scope="col" class="${n.isUser ? 'is-user' : n.isPrimary ? 'is-primary' : ''}"${человекАтр(n.id)} title="${э(имя(n.name))}"><span data-i18n-skip>${э(кор(n))}</span></th>`).join('')}</tr>`;
+  const шапка = `<tr><th></th>${люди.map(n => `<th scope="col" class="${n.isUser ? 'is-user' : n.isPrimary ? 'is-primary' : ''}"${человекАтр(n.id)} title="${э(имя(n.name))}">${кружокФото('span', 'ini', n.name, кор(n))}</th>`).join('')}</tr>`;
   const строки = люди.map((r, i) => `<tr><th scope="row" class="${r.isUser ? 'is-user' : r.isPrimary ? 'is-primary' : ''}"${человекАтр(r.id)}><span data-i18n-skip>${э(первое(r.name))}</span></th>`
     + люди.map((c, j) => { if (i === j) return '<td class="self"></td>'; const п = пара(r.id, c.id); if (!п) return '<td></td>';
       const подпись = п.подписи.map(e => `${первое(поИд[e.from]?.name)} → ${первое(поИд[e.to]?.name)}: ${e.label || ''}`).join('; ');

@@ -264,15 +264,22 @@
 :is(.hud-rl, .hud-gr) .g-power { --rc: #a3b1c9; --mt-a: #dcb88e; --mt-b: #7a5532; }
 :is(.hud-rl, .hud-gr) .g-debt { --rc: #f2c14e; --mt-a: #f7dc84; --mt-b: #9a7420; }
 :is(.hud-rl, .hud-gr) .g-plain { --rc: #9aa0ab; --mt-a: #cdc8c0; --mt-b: #6f6a62; }
-:root.hud-scheme-light :is(.hud-rl, .hud-gr) .g-love { --rc: #d23a6a; }
-:root.hud-scheme-light :is(.hud-rl, .hud-gr) .g-family { --rc: #2a8a3a; }
-:root.hud-scheme-light :is(.hud-rl, .hud-gr) .g-friend { --rc: #1f6ac0; }
-:root.hud-scheme-light :is(.hud-rl, .hud-gr) .g-mentor { --rc: #12867a; }
-:root.hud-scheme-light :is(.hud-rl, .hud-gr) .g-hostile { --rc: #c4241a; }
-:root.hud-scheme-light :is(.hud-rl, .hud-gr) .g-fear { --rc: #7a4ac4; }
-:root.hud-scheme-light :is(.hud-rl, .hud-gr) .g-power { --rc: #4a5a78; }
-:root.hud-scheme-light :is(.hud-rl, .hud-gr) .g-debt { --rc: #9a6a0a; }
-:root.hud-scheme-light :is(.hud-rl, .hud-gr) .g-plain { --rc: #5a606a; }
+:root.hud-scheme-light :is(.hud-rl, .hud-gr:not(.hud-rel-shell *)) .g-love { --rc: #d23a6a; }
+:root.hud-scheme-light :is(.hud-rl, .hud-gr:not(.hud-rel-shell *)) .g-family { --rc: #2a8a3a; }
+:root.hud-scheme-light :is(.hud-rl, .hud-gr:not(.hud-rel-shell *)) .g-friend { --rc: #1f6ac0; }
+:root.hud-scheme-light :is(.hud-rl, .hud-gr:not(.hud-rel-shell *)) .g-mentor { --rc: #12867a; }
+:root.hud-scheme-light :is(.hud-rl, .hud-gr:not(.hud-rel-shell *)) .g-hostile { --rc: #c4241a; }
+:root.hud-scheme-light :is(.hud-rl, .hud-gr:not(.hud-rel-shell *)) .g-fear { --rc: #7a4ac4; }
+:root.hud-scheme-light :is(.hud-rl, .hud-gr:not(.hud-rel-shell *)) .g-power { --rc: #4a5a78; }
+:root.hud-scheme-light :is(.hud-rl, .hud-gr:not(.hud-rel-shell *)) .g-debt { --rc: #9a6a0a; }
+:root.hud-scheme-light :is(.hud-rl, .hud-gr:not(.hud-rel-shell *)) .g-plain { --rc: #5a606a; }
+/* Граф лежит в тёмной рамке и на светлой теме (.hud-rel-shell), буквы там светлые.
+   Светлая бумага внутри давала серый лист с почти белыми именами: и лист, и
+   цвета связей здесь — как на тёмных темах. */
+:root.hud-scheme-light .hud-rel-shell .hud-gr {
+  --v-surf: var(--glass-sheen, none), linear-gradient(160deg, color-mix(in srgb, var(--v-acc) 13%, rgba(255, 255, 255, .04)) 0%, color-mix(in srgb, var(--v-acc) 4%, rgba(0, 0, 0, .2)) 100%);
+}
+:root.hud-scheme-light .hud-rel-shell .hud-gr .hud-gr-more { color: #ece6f6; border-color: rgba(255, 255, 255, .3); }
 
 /* ОТНОШЕНИЯ · МЕДАЛЬОНЫ — шкатулка с бархатом, цепочка */
 .hud-rl-locket { position: relative; grid-template-columns: repeat(auto-fill, minmax(min(100%, 92px), 1fr)); gap: 10px 8px; padding: 18px 8px 10px; border-radius: 14px; border: 1px solid var(--v-line);
@@ -357,7 +364,7 @@
   background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, #d6aa50 12%, transparent), transparent 60%), var(--v-surf); }
 .hud-gr-arms .roll { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-bottom: 1px solid rgba(214, 170, 80, .4); padding-bottom: 4px; }
 .hud-gr-arms .roll b { font: italic 900 1.1em Georgia, serif; letter-spacing: .06em; color: #d9b45a; }
-:root.hud-scheme-light .hud-gr-arms .roll b { color: #8a5a10; }
+:root.hud-scheme-light .hud-gr-arms:not(.hud-rel-shell *) .roll b { color: #8a5a10; }
 .hud-gr-arms .roll small { font: .7em Georgia, serif; opacity: .7; white-space: nowrap; }
 .hud-gr-arms .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 6px 4px; padding-top: 2px; }
 .hud-gr-arms .arms { display: grid; justify-items: center; gap: 2px; min-width: 0; }
@@ -776,6 +783,7 @@
 .hud-gr-matrix th { padding: 3px 4px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .75; color: inherit; background: none; border: 0; }
 .hud-gr-matrix thead th, .hud-gr-matrix tr:first-child th { font-family: 'JetBrains Mono', Consolas, monospace; font-size: .9em; text-align: center; }
 .hud-gr-matrix th[scope="row"] { text-align: right; }
+.hud-gr-matrix th .ini.has-img { display: inline-block; width: 20px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; font-size: 0; vertical-align: middle; box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent); }
 .hud-gr-matrix th[scope="col"] { padding: 3px 0; text-overflow: clip; letter-spacing: -.04em; }
 .hud-gr-matrix th.is-user { color: var(--hud-accent); opacity: 1; }
 .hud-gr-matrix td { height: 22px; padding: 0; text-align: center; background: transparent; border: 1px solid color-mix(in srgb, currentColor 9%, transparent); }
@@ -865,6 +873,9 @@
   .hud-gr-loom.is-many .spool .full { display: none; }
   .hud-gr-loom.is-many .spool .ini { display: inline; }
 }
+/* С фото вместо букв — кружок с лицом. */
+.hud-gr-loom.is-many .spool .ini.has-img { width: 20px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; font-size: 0; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--v-acc) 60%, transparent); }
+@container (max-width: 460px) { .hud-gr-loom.is-many .spool .ini.has-img { display: inline-block; vertical-align: top; } .hud-gr-loom.is-many .spool b:has(.ini.has-img) { width: 100%; text-align: center; } }
 .hud-gr-loom .wl.is-on { box-shadow: 0 0 0 1.5px #fff, 0 0 12px -2px var(--rc); }
 .hud-gr-loom .weft.is-on { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 0 0 1.5px rgba(255, 255, 255, .7), 0 0 12px -2px var(--rc); z-index: 1; }
 .hud-gr-loom .spool.is-on b { color: var(--v-acc); }

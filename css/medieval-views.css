@@ -17,8 +17,8 @@
     linear-gradient(140deg, var(--paper), var(--paper-edge) 205%);
   --serif: Georgia, 'Times New Roman', serif; }
 .hud-mv .m-sheet { container-type: inline-size; position: relative; isolation: isolate; padding: clamp(10px, 4%, 25px);
-  color: var(--ink); background: var(--vellum); overflow-wrap: anywhere; font: 16px/1.51 var(--serif);
-  border: 1px solid var(--paper-edge); box-shadow: 0 8px 20px #1c130d32; }
+  color: var(--ink); background: var(--glass-sheen, none), var(--vellum); overflow-wrap: anywhere; font: 16px/1.51 var(--serif);
+  border: 1px solid var(--paper-edge); box-shadow: 0 8px 20px #1c130d32, var(--glass-plate, 0 0 0 0 transparent); }
 .hud-mv .m-sheet::before, .hud-mv .m-sheet::after { content: ''; position: absolute; pointer-events: none; z-index: -1; }
 /* Таверна красит голый <small> цветом своей темы с прозрачностью .7, а <em>/<i>
    в сообщении — цветом курсива. На пергаменте это светлое на светлом: подписи
@@ -65,7 +65,7 @@
 .hud-mv .m-days .is-today { background: var(--rubric); color: #fff8e7; border-radius: 3px; }
 .hud-mv .m-days .has-event { box-shadow: inset 0 -2px var(--rubric); }
 .hud-mv .c-menologion { padding: clamp(15px, 5%, 28px);
-  background: repeating-linear-gradient(135deg, color-mix(in srgb, color-mix(in srgb, var(--gold), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 0 2px, color-mix(in srgb, color-mix(in srgb, var(--rubric), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 2px 5px) left / 6px 100% no-repeat, var(--vellum);
+  background: var(--glass-sheen, none), repeating-linear-gradient(135deg, color-mix(in srgb, color-mix(in srgb, var(--gold), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 0 2px, color-mix(in srgb, color-mix(in srgb, var(--rubric), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 2px 5px) left / 6px 100% no-repeat, var(--vellum);
   border: 4px double var(--rubric); }
 .hud-mv .c-month-mast { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 5px; align-items: center;
   text-align: center; padding-bottom: 8px; color: var(--rubric-ink, var(--rubric)); border-bottom: 3px double var(--rubric); }
@@ -78,7 +78,7 @@
 .hud-mv .c-menologion .m-date-list li, .hud-mv .c-lunar-wheel .m-date-list li { grid-template-columns: auto minmax(0, 1fr) auto; }
 .hud-mv .c-date-mark { color: var(--rubric-ink, var(--rubric)); }
 .hud-mv .c-parish-calendar { border: 1px solid var(--rubric); border-top: 6px solid var(--rubric);
-  background: repeating-linear-gradient(0deg, #79533318 0 1px, transparent 1px 25px), var(--vellum); }
+  background: var(--glass-sheen, none), repeating-linear-gradient(0deg, #79533318 0 1px, transparent 1px 25px), var(--vellum); }
 .hud-mv .c-parish-mast { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 3px double var(--rubric); color: var(--rubric-ink, var(--rubric)); }
 .hud-mv .c-bell { position: relative; flex: 0 0 39px; height: 48px; border-radius: 50% 50% 2px 2px; border: 3px double var(--gold);
   background: linear-gradient(160deg, var(--wax), #231925); }
@@ -86,7 +86,7 @@
 .hud-mv .c-bell i::after { content: ''; position: absolute; inset: auto 6px -4px; height: 5px; border-radius: 50%; background: var(--gold); }
 .hud-mv .c-parish-calendar footer { border-top: 1px solid var(--rubric); padding-top: 8px; color: var(--rubric-ink, var(--rubric)); font-style: italic; }
 .hud-mv .c-lunar-wheel { --rubric: var(--gold); border: 4px double var(--gold); color: #fff1dc; text-align: center;
-  background: radial-gradient(ellipse at 50% 22%, color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 65%, color-mix(in srgb, color-mix(in srgb, #292435, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), transparent 66%), color-mix(in srgb, color-mix(in srgb, #171621, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent); }
+  background: var(--glass-sheen, none), radial-gradient(ellipse at 50% 22%, color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 65%, color-mix(in srgb, color-mix(in srgb, #292435, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), transparent 66%), color-mix(in srgb, color-mix(in srgb, #171621, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent); }
 .hud-mv .c-lunar-wheel .m-date-list { text-align: start; border-top: 1px solid color-mix(in srgb,var(--gold) 55%, transparent); }
 .hud-mv .c-orrery { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; width: min(142px,100%); min-height: 136px; margin: 12px auto; }
 .hud-mv .c-orbit { position: absolute; inset: 0; border-radius: 50%; border: 4px double var(--gold); outline: 1px dotted var(--gold); outline-offset: 3px; opacity: .65; }
@@ -107,13 +107,13 @@
 .hud-mv .c-marginalia .m-drop::first-letter { padding-inline: 3px; border: 3px double var(--rubric); }
 .hud-mv .c-marginalia footer, .hud-mv .c-notebook-page footer, .hud-mv .c-loose-note footer { margin-top: 8px; font-size: .84em; font-style: italic; }
 .hud-mv .c-stitched-notebook { padding-inline-start: clamp(25px, 8cqi, 48px); border-radius: 3px 8px 8px 3px;
-  background: linear-gradient(90deg, color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 0 8px, #86472990 9px 11px, transparent 16px), var(--vellum);
-  box-shadow: 2px 3px 0 -1px var(--paper-edge), 4px 5px 0 -2px var(--rubric), 0 8px 20px #1c130d32; }
+  background: var(--glass-sheen, none), linear-gradient(90deg, color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 0 8px, #86472990 9px 11px, transparent 16px), var(--vellum);
+  box-shadow: 2px 3px 0 -1px var(--paper-edge), 4px 5px 0 -2px var(--rubric), 0 8px 20px #1c130d32, var(--glass-plate, 0 0 0 0 transparent); }
 .hud-mv .c-stitched-notebook::before { z-index: 0; inset: 10px auto 10px 4px; width: 15px; background: repeating-linear-gradient(-8deg, transparent 0 13px, var(--gold) 14px 16px, transparent 17px 27px); }
 .hud-mv .c-stitched-notebook header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: var(--rubric-ink, var(--rubric)); }
 .hud-mv .c-notebook-page { margin-top: 10px; padding: 5px 0 3px 8px; border-left: 1px solid var(--rubric); background: repeating-linear-gradient(0deg, #6540261b 0 1px, transparent 1px 24px); }
 .hud-mv .c-candle-note { color: #ffeed7; border: 1px solid var(--wax); padding-top: 14px;
-  background: radial-gradient(ellipse at 16% 0, color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 56%, color-mix(in srgb, color-mix(in srgb, #865731, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), transparent 72%),
+  background: var(--glass-sheen, none), radial-gradient(ellipse at 16% 0, color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 56%, color-mix(in srgb, color-mix(in srgb, #865731, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), transparent 72%),
     repeating-linear-gradient(12deg, #fff5c50f 0 1px, transparent 2px 5px), color-mix(in srgb, color-mix(in srgb, #231921, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent); }
 .hud-mv .c-candle-note header { display: flex; align-items: center; gap: 10px; color: var(--gold); margin-bottom: 10px; }
 .hud-mv .c-candle { position: relative; flex: 0 0 18px; height: 24px; margin-top: 14px; border-radius: 25% 22% 5% 5%;
@@ -130,7 +130,7 @@
 .hud-mv .c-letter[open] summary::after { content: '−'; }
 .hud-mv .c-letter-body { padding-top: 6px; margin-top: 8px; border-top: 1px solid color-mix(in srgb,currentColor 28%,transparent); }
 .hud-mv .c-letter-body small { margin-top: 3px; }
-.hud-mv .c-folded-letters { background: repeating-linear-gradient(30deg, #fff8d510 0 2px, transparent 2px 5px), color-mix(in srgb, color-mix(in srgb, var(--rubric), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent); color: var(--gold); border: 3px double var(--gold); }
+.hud-mv .c-folded-letters { background: var(--glass-sheen, none), repeating-linear-gradient(30deg, #fff8d510 0 2px, transparent 2px 5px), color-mix(in srgb, color-mix(in srgb, var(--rubric), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent); color: var(--gold); border: 3px double var(--gold); }
 .hud-mv .c-folded-letters .c-letter { padding: 10px; color: var(--ink); box-shadow: 1px 3px 5px #1e101b69;
   background: linear-gradient(147deg, transparent 58%, #89553833 59%, transparent 60%) top right / 55% 52px no-repeat,
     linear-gradient(213deg, transparent 58%, #89553833 59%, transparent 60%) top left / 55% 52px no-repeat, var(--vellum);
@@ -144,13 +144,13 @@
 .hud-mv .c-route { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 7px; }
 .hud-mv .c-route > span { color: var(--rubric-ink, var(--rubric)); }
 .hud-mv .c-mail-chest { border: 5px ridge var(--gold); border-radius: 18px 18px 2px 2px; color: #fff0db;
-  background: linear-gradient(125deg, color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 68%, color-mix(in srgb, color-mix(in srgb, #271924, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), color-mix(in srgb, color-mix(in srgb, #201620, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)); }
+  background: var(--glass-sheen, none), linear-gradient(125deg, color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 68%, color-mix(in srgb, color-mix(in srgb, #271924, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), color-mix(in srgb, color-mix(in srgb, #201620, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)); }
 .hud-mv .c-mail-chest header { display: flex; align-items: center; gap: 9px; color: var(--gold); }
 .hud-mv .c-mail-chest header > span { border: 1px solid var(--gold); padding-inline: 4px; }
 .hud-mv .c-mail-chest .c-letter { padding: 8px; border: 1px solid #efcca055; background: #130d18a0; box-shadow: inset 0 2px 5px #0008; }
 .hud-mv .c-letter-slot { display: flex; align-items: center; gap: 8px; padding-right: 11px; }
 .hud-mv .c-letter-slot > span:first-child { flex: none; align-self: stretch; display: grid; place-items: center; width: 25px; border-right: 1px solid #efcca055; color: var(--gold); }
-.hud-mv .c-sealed-charter { background: radial-gradient(ellipse at 50% 0,color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 76%, color-mix(in srgb, color-mix(in srgb, #33262f, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), color-mix(in srgb, color-mix(in srgb, #251a24, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)); border: 3px double var(--gold); color: var(--gold); }
+.hud-mv .c-sealed-charter { background: var(--glass-sheen, none), radial-gradient(ellipse at 50% 0,color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 76%, color-mix(in srgb, color-mix(in srgb, #33262f, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), color-mix(in srgb, color-mix(in srgb, #251a24, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)); border: 3px double var(--gold); color: var(--gold); }
 .hud-mv .c-sealed-charter > h3 { text-align: center; }
 .hud-mv .c-hanging { position: relative; padding: 12px; margin: 10px 0 28px; color: var(--ink); background: var(--vellum);
   outline: 3px double var(--rubric); outline-offset: -5px; box-shadow: 2px 3px 8px #0006; }
@@ -159,20 +159,20 @@
 .hud-mv .c-hanging > .m-seal { position: absolute; z-index: 1; bottom: -26px; left: 18px; }
 .hud-mv .c-hanging > .m-seal::before { content: ''; position: absolute; top: -14px; width: 5px; height: 16px;
   background: repeating-linear-gradient(-31deg,var(--wax) 0 2px,var(--gold) 2px 4px); border-radius: 2px; }
-.hud-mv .c-town-register { border-top: 7px solid var(--rubric); background: repeating-linear-gradient(0deg, #6c4b2715 0 1px, transparent 1px 25px), var(--vellum); }
+.hud-mv .c-town-register { border-top: 7px solid var(--rubric); background: var(--glass-sheen, none), repeating-linear-gradient(0deg, #6c4b2715 0 1px, transparent 1px 25px), var(--vellum); }
 .hud-mv .c-ledger-stamp { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--rubric-ink, var(--rubric)); border-bottom: 3px double var(--rubric); padding-bottom: 8px; }
 .hud-mv .c-ledger-stamp span { display: grid; place-items: center; width: 28px; height: 28px; border: 2px double var(--rubric); transform: rotate(-6deg); }
 .hud-mv .c-ledger-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(58px,27%); gap: 9px; padding-block: 8px; border-bottom: 1px solid var(--rubric); }
 .hud-mv .c-ledger-row footer { align-self: end; border-left: 1px solid var(--paper-edge); padding-left: 6px; font-size: .86em; }
 .hud-mv .c-ledger-row footer b { color: var(--rubric-ink, var(--rubric)); }
 .hud-mv .c-roller-scroll { border: 0; background: transparent; box-shadow: none; color: var(--shell-ink); }
-.hud-mv .c-rolled-doc { position: relative; padding: 15px 12px 13px; margin-top: 15px; color: var(--ink); background: var(--vellum); box-shadow: 1px 5px 9px #0005; }
+.hud-mv .c-rolled-doc { position: relative; padding: 15px 12px 13px; margin-top: 15px; color: var(--ink); background: var(--glass-sheen, none), var(--vellum); box-shadow: 1px 5px 9px #0005; }
 .hud-mv .c-rolled-doc::before, .hud-mv .c-rolled-doc::after { content: ''; position: absolute; inset-inline: -6px; height: 9px; border-radius: 9px;
   border-inline: 7px solid var(--rubric); background: linear-gradient(#2b1b25, var(--gold) 44%, var(--wax)); }
 .hud-mv .c-rolled-doc::before { top: -5px; }
 .hud-mv .c-rolled-doc::after { bottom: -5px; }
 .hud-mv .c-rolled-doc footer { display: flex; align-items: center; gap: 7px; margin-top: 9px; font-size: .82em; }
-.hud-mv .c-herbarium { border: 4px double var(--rubric); background: linear-gradient(90deg,color-mix(in srgb, color-mix(in srgb, var(--rubric), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 0 5px,color-mix(in srgb, color-mix(in srgb, var(--gold), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 6px 7px,transparent 8px),var(--vellum); }
+.hud-mv .c-herbarium { border: 4px double var(--rubric); background: var(--glass-sheen, none), linear-gradient(90deg,color-mix(in srgb, color-mix(in srgb, var(--rubric), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 0 5px,color-mix(in srgb, color-mix(in srgb, var(--gold), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 6px 7px,transparent 8px),var(--vellum); }
 .hud-mv .c-herbarium { display: grid; grid-template-columns: minmax(52px, 25%) minmax(0,1fr); gap: 10px; align-items: center; margin: 9px 0 0; }
 .hud-mv .c-herbarium > div { position: relative; padding: 8px 4px; border: 1px solid var(--paper-edge); color: var(--rubric-ink, var(--rubric)); }
 .hud-mv .c-herbarium > div::before, .hud-mv .c-herbarium > div::after { content:''; position: absolute; z-index: 1; width: 13px; height: 6px; background: #be995882; transform: rotate(-34deg); }
@@ -180,11 +180,11 @@
 .hud-mv .c-herbarium > div::after { right:-4px; bottom:2px; }
 .hud-mv .c-herbarium .m-botanical { border: 0; background: none; }
 .hud-mv .c-tied-tags { border: 2px solid var(--rubric); color: var(--gold);
-  background: repeating-linear-gradient(103deg,#fff5ca1a 0 1px,transparent 2px 6px), linear-gradient(155deg,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent),color-mix(in srgb, color-mix(in srgb, #322021, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)); }
+  background: var(--glass-sheen, none), repeating-linear-gradient(103deg,#fff5ca1a 0 1px,transparent 2px 6px), linear-gradient(155deg,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent),color-mix(in srgb, color-mix(in srgb, #322021, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)); }
 .hud-mv .c-tied-tag { position: relative; margin: 20px 4px 4px 9px; padding: 9px 12px 9px 23px; color: var(--ink); background: var(--vellum); box-shadow: 2px 4px 6px #0005; }
 .hud-mv .c-tied-tag::before { content: ''; position: absolute; width: 8px; height: 8px; border: 2px solid var(--rubric); border-radius: 50%; left: 7px; top: 14px; }
 .hud-mv .c-string { position: absolute; z-index: 1; width: 26px; height: 16px; border: 3px double var(--gold); border-radius: 50%; top: 4px; left: -12px; transform: rotate(32deg); }
-.hud-mv .c-memory-locket { border: 3px double var(--gold); color: #fff0dc; background: radial-gradient(ellipse at 20% 66%,color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 65%,color-mix(in srgb, color-mix(in srgb, #423043, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), transparent 65%),color-mix(in srgb, color-mix(in srgb, #211724, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent); }
+.hud-mv .c-memory-locket { border: 3px double var(--gold); color: #fff0dc; background: var(--glass-sheen, none), radial-gradient(ellipse at 20% 66%,color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 65%,color-mix(in srgb, color-mix(in srgb, #423043, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), transparent 65%),color-mix(in srgb, color-mix(in srgb, #211724, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent); }
 .hud-mv .c-memory-locket h3 { color: var(--gold); }
 .hud-mv .c-locket { display: grid; grid-template-columns: minmax(50px,30%) minmax(0,1fr); align-items: center; gap: 11px; margin: 14px 0 0; }
 .hud-mv .c-locket-lid { position: relative; border: 4px double var(--gold); border-radius: 49%; color: var(--gold); padding: 5px;
@@ -194,7 +194,7 @@
 .hud-mv .c-locket-lid .m-botanical { border-color: var(--gold); }
 .hud-mv .c-locket small { color: var(--gold); }
 .hud-mv .m-news { margin-block: 7px; border: 0;
-  box-shadow: inset 2px 0 9px #66401c45, inset -2px 0 9px #66401c45, 0 6px 14px #21130d50; }
+  box-shadow: inset 2px 0 9px #66401c45, inset -2px 0 9px #66401c45, 0 6px 14px #21130d50, var(--glass-plate, 0 0 0 0 transparent); }
 .hud-mv .m-news::before, .hud-mv .m-news::after { left: -4px; right: -4px; height: 13px; border-radius: 15px / 7px;
   background: linear-gradient(var(--paper-edge), var(--paper) 43%, var(--paper-edge) 70%, var(--rubric));
   border-inline: 6px solid var(--wax); box-shadow: 0 2px 4px #321d1755; }
@@ -219,14 +219,14 @@
 .hud-mv .m-scene + .m-scene { border-top: 1px solid var(--paper-edge); padding-top: 10px; }
 .hud-mv .m-scene small { color: var(--rubric-ink, var(--rubric)); }
 .hud-mv .m-city { border: 3px double var(--gold);
-  background: repeating-linear-gradient(178deg, #e9cba816 0 1px, transparent 2px 5px, #09040533 6px, transparent 8px),
+  background: var(--glass-sheen, none), repeating-linear-gradient(178deg, #e9cba816 0 1px, transparent 2px 5px, #09040533 6px, transparent 8px),
     repeating-linear-gradient(0deg, color-mix(in srgb, color-mix(in srgb, #432b2d, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 0 39px, color-mix(in srgb, color-mix(in srgb, #23191b, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 40px 43px, color-mix(in srgb, color-mix(in srgb, #593935, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 44px 83px); }
 .hud-mv .m-decree { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 9px;
   align-items: center; background: var(--vellum); border: 1px solid var(--paper-edge); box-shadow: 2px 3px 5px #170e1366; }
 .hud-mv .m-decree:nth-child(even) { margin-inline-start: 3%; }
 .hud-mv .m-decree:nth-child(odd) { margin-inline-end: 3%; }
 .hud-mv .m-comments { color: #fbead6; border: 1px solid var(--wax); border-radius: 44px 44px 5px 5px;
-  background: radial-gradient(ellipse at 50% 5%, color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 72%, color-mix(in srgb, color-mix(in srgb, #754d41, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), transparent 70%),
+  background: var(--glass-sheen, none), radial-gradient(ellipse at 50% 5%, color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 72%, color-mix(in srgb, color-mix(in srgb, #754d41, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), transparent 70%),
     repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 18px), color-mix(in srgb, color-mix(in srgb, #24191c, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent); }
 .hud-mv .m-voice { margin: 0; padding: 8px 11px 8px 26px; position: relative;
   border-left: 1px solid var(--gold); background: #100b1140; }
@@ -412,8 +412,8 @@
 }
 .hud-mv .m-meanwhile { padding: clamp(10px, 4cqi, 24px);
   border: 5px double var(--gold);
-  background: repeating-linear-gradient(110deg, transparent 0 3px, #0001 4px 5px), color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent);
-  box-shadow: inset 0 0 0 2px var(--ink-shade), inset 0 0 22px #160d19aa; }
+  background: var(--glass-sheen, none), repeating-linear-gradient(110deg, transparent 0 3px, #0001 4px 5px), color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent);
+  box-shadow: inset 0 0 0 2px var(--ink-shade), inset 0 0 22px #160d19aa, var(--glass-plate, 0 0 0 0 transparent); }
 .hud-mv .m-meanwhile .w-triptych { display: grid; grid-template-columns: 1fr; justify-items: center; gap: 6px;
   padding: 8px 3px 13px; color: var(--gold); text-align: center;
   background: radial-gradient(ellipse at bottom, #ffffff12, transparent 70%);
@@ -468,7 +468,7 @@
   --folio-green: color-mix(in srgb,#246551 80%,var(--hud-accent));
   --folio-red: color-mix(in srgb,#a63a4e 76%,var(--hud-accent));
   --brass: linear-gradient(112deg,#80552e,var(--gold) 27%,#fff0ba 39%,#97642f 49%,var(--gold) 68%,#6d492f); }
-.hud-mv .m-meanwhile { background: radial-gradient(ellipse at top left,#51767472,transparent 55%),linear-gradient(120deg,color-mix(in srgb, color-mix(in srgb, var(--folio-blue), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent),color-mix(in srgb, color-mix(in srgb, #172936, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 54%,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)); }
+.hud-mv .m-meanwhile { background: var(--glass-sheen, none), radial-gradient(ellipse at top left,#51767472,transparent 55%),linear-gradient(120deg,color-mix(in srgb, color-mix(in srgb, var(--folio-blue), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent),color-mix(in srgb, color-mix(in srgb, #172936, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 54%,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)); }
 .hud-mv .m-meanwhile .m-scene { background: linear-gradient(90deg,var(--folio-red) 0 3px,transparent 3px 5px,var(--gold) 5px 6px,transparent 6px),var(--vellum); padding: 9px 9px 9px 12px; }
 .hud-mv .m-meanwhile .m-scene:nth-child(even) { --folio-red: var(--folio-green); }
 .hud-mv .folio-painting { position: relative; display: grid; place-items: center; border: 3px double var(--gold); overflow: hidden; background: repeating-conic-gradient(from 45deg,var(--folio-blue) 0 25%,#223c48 0 50%) 0 0 / 12px 12px; }
@@ -491,7 +491,7 @@
 .hud-mv .c-psalter-margins .c-marginalia:nth-child(even) { border-color:var(--folio-red); }
 .hud-mv .c-stitched-notebook header { color: var(--folio-green-ink, var(--folio-green)); }
 .hud-mv .c-candle-note header { background: radial-gradient(ellipse at 15% 75%,#eba74766,transparent 64%); }
-.hud-mv .c-folded-letters { background: repeating-linear-gradient(45deg,transparent 0 4px,#ffdf9c0a 4px 5px),linear-gradient(120deg,color-mix(in srgb, color-mix(in srgb, var(--folio-red), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent),color-mix(in srgb, color-mix(in srgb, #512c42, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)); }
+.hud-mv .c-folded-letters { background: var(--glass-sheen, none), repeating-linear-gradient(45deg,transparent 0 4px,#ffdf9c0a 4px 5px),linear-gradient(120deg,color-mix(in srgb, color-mix(in srgb, var(--folio-red), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent),color-mix(in srgb, color-mix(in srgb, #512c42, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)); }
 .hud-mv .c-courier-book .c-route { color: var(--folio-blue-ink, var(--folio-blue)); }
 .hud-mv .c-mail-chest .c-mail-lock, .hud-mv .c-memory-locket .c-locket-lid { background-image: var(--brass); background-size: 180% 100%; }
 .hud-mv .c-town-register .c-ledger-stamp { color: var(--folio-green-ink, var(--folio-green)); }
@@ -567,7 +567,7 @@
 .hud-mv .silk-knot { width:26px; height:26px; background:linear-gradient(40deg,var(--wax),#e8ac94 49%,var(--folio-red) 54%); clip-path:polygon(0 14%,48% 42%,100% 8%,90% 82%,56% 57%,78% 100%,45% 75%,23% 100%,38% 60%,2% 83%); }
 .hud-mv .silk-packet[open] .silk-knot { transform:rotate(-24deg); }
 .hud-mv .silk-packet .c-letter-body { padding:10px; margin:0; border-top:1px dashed var(--rubric); }
-.hud-mv .c-town-register { background:repeating-linear-gradient(3deg,color-mix(in srgb, color-mix(in srgb, #34272b, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 0 4px,color-mix(in srgb, color-mix(in srgb, #473036, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 5px 6px,color-mix(in srgb, color-mix(in srgb, #392b31, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 7px 13px); border:4px double var(--gold); color:var(--gold); }
+.hud-mv .c-town-register { background: var(--glass-sheen, none), repeating-linear-gradient(3deg,color-mix(in srgb, color-mix(in srgb, #34272b, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 0 4px,color-mix(in srgb, color-mix(in srgb, #473036, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 5px 6px,color-mix(in srgb, color-mix(in srgb, #392b31, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 7px 13px); border:4px double var(--gold); color:var(--gold); }
 .hud-mv .archive-tube { margin:12px 0; }
 .hud-mv .archive-tube header { position:relative; padding:10px 17px; border-radius:10px; color:#fff1c9; background:linear-gradient(90deg,transparent 0 4px,var(--gold) 5px 7px,transparent 8px calc(100% - 8px),var(--gold) calc(100% - 7px) calc(100% - 5px),transparent calc(100% - 4px)),linear-gradient(var(--ink-shade),var(--folio-green) 30%,#538078 42%,var(--folio-green) 62%,var(--ink-shade)); box-shadow:0 3px 5px #211; }
 .hud-mv .tube-insert { margin:0 9px; padding:10px; color:var(--ink); background:var(--vellum); box-shadow:inset 0 5px 7px -5px #382127; }
@@ -599,8 +599,8 @@
   --deep:color-mix(in srgb,var(--hud-accent) 22%,#16142c);
   --silver:color-mix(in srgb,var(--gem) 36%,#f2dcab);
   padding:clamp(12px,4cqi,24px); color:#f3e9e2;
-  background:radial-gradient(ellipse at top right,color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--gem), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 26%,transparent),transparent 60%),color-mix(in srgb, color-mix(in srgb, var(--deep), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent);
-  border:3px double var(--silver); box-shadow:inset 0 0 24px #100e2190; }
+  background:var(--glass-sheen, none),radial-gradient(ellipse at top right,color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--gem), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 26%,transparent),transparent 60%),color-mix(in srgb, color-mix(in srgb, var(--deep), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent);
+  border:3px double var(--silver); box-shadow:inset 0 0 24px #100e2190, var(--glass-plate, 0 0 0 0 transparent); }
 .hud-mv .arc-sheet h3 { text-align:center;color:var(--silver);margin-bottom:12px;font-variant:small-caps }
 .hud-mv .arc-sheet article, .hud-mv .arc-sheet figure, .hud-mv .arc-sheet details, .hud-mv .arc-sheet blockquote { margin:12px 0 0; padding:12px; min-width:0; border-bottom:1px solid color-mix(in srgb,var(--silver) 38%,transparent); }
 .hud-mv .arc-sheet small, .hud-mv .arc-sheet footer, .hud-mv .arc-sheet cite { display:block;color:var(--silver);margin:4px 0 }
@@ -615,7 +615,7 @@
 .hud-mv .orbits i, .hud-mv .constellation i { width:114px;height:38px;border-radius:50% }
 .hud-mv .tide, .hud-mv .well { background:repeating-radial-gradient(ellipse at 50% 110%,#25485c 0 7%,var(--gem) 8%,#27425a 9% 14%);border-radius:65% 65% 15% 15% }
 .hud-mv .tide i, .hud-mv .well i { border-radius:50%;width:100px;height:22px;top:80% }
-.hud-mv .arc-roots { --gem:color-mix(in srgb,var(--hud-accent) 40%,#99c276);background:linear-gradient(104deg,color-mix(in srgb, color-mix(in srgb, #192d2a, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent),color-mix(in srgb, color-mix(in srgb, var(--deep), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)) }
+.hud-mv .arc-roots { --gem:color-mix(in srgb,var(--hud-accent) 40%,#99c276);background: var(--glass-sheen, none), linear-gradient(104deg,color-mix(in srgb, color-mix(in srgb, #192d2a, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent),color-mix(in srgb, color-mix(in srgb, var(--deep), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)) }
 .hud-mv .arc-roots article { display:flow-root;border-left:3px double var(--gem) }
 .hud-mv .roots, .hud-mv .basalt, .hud-mv .amber { float:left;width:56px;height:72px;margin:0 10px 4px 0 }
 .hud-mv .roots i { border-radius:90% 5% 80% 20%;width:22px;height:50px }
@@ -1111,8 +1111,7 @@
 .hud-mv .m-sheet h3 { text-wrap: balance; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv :is(.c-menologion, .c-psalter-margins, .c-herbarium).m-sheet {
   --rubric-ink: #683625;
-  background:
-    radial-gradient(ellipse at 50% 20%, #fff8dbad, transparent 65%),
+  background: var(--glass-sheen, none), radial-gradient(ellipse at 50% 20%, #fff8dbad, transparent 65%),
     repeating-linear-gradient(115deg, transparent 0 4px, #5c36160a 5px, transparent 7px),
     linear-gradient(145deg, var(--workshop-paper), #d7ad72);
   color: var(--workshop-ink);
@@ -1194,12 +1193,11 @@
   color: var(--foil);
   border: 4px double var(--foil);
   border-radius: 28px 28px 6px 6px;
-  background:
-    radial-gradient(ellipse at 50% 0, #c98a4c70, transparent 67%),
+  background: var(--glass-sheen, none), radial-gradient(ellipse at 50% 0, #c98a4c70, transparent 67%),
     repeating-linear-gradient(2deg, transparent 0 5px, #1f0e1460 6px, transparent 8px 12px),
     repeating-linear-gradient(0deg, transparent 0 63px, color-mix(in srgb, #140a10 var(--mv-alpha), transparent) 64px 66px),
     color-mix(in srgb, var(--leather) var(--mv-alpha), transparent);
-  box-shadow: inset 0 0 0 3px #140a11, inset 0 0 24px #150c10, 0 10px 28px #120b0e80;
+  box-shadow: inset 0 0 0 3px #140a11, inset 0 0 24px #150c10, 0 10px 28px #120b0e80, var(--glass-plate, 0 0 0 0 transparent);
 }
 .hud-mv .tavern-board-head {
   display: grid;
@@ -1568,7 +1566,7 @@
 .hud-mv :is(.m-sheet, .arc-sheet) .hud-cal .hud-cal-day.is-today b { color: color-mix(in srgb, var(--hud-accent) 30%, #ffe4bd) !important; font-weight: 700 !important; }
 .hud-mv :is(.m-sheet, .arc-sheet) .hud-cal .hud-cal-ev-time { color: color-mix(in srgb, var(--hud-accent) 26%, #ffdcab) !important; font-weight: 700; font-size: 13px; font-variant-numeric: lining-nums tabular-nums; }
 /* Ярлыки на шнурке: подложка темнее — у серого и бледного акцента воск выходил средним, и заголовок на телефоне тонул. */
-.hud-mv .c-tied-tags { background: repeating-linear-gradient(103deg, #fff5ca14 0 1px, transparent 2px 6px), linear-gradient(155deg, color-mix(in srgb, color-mix(in srgb, var(--wax) 58%, #1a1014) var(--mv-alpha), transparent), color-mix(in srgb, #241618 var(--mv-alpha), transparent)); }
+.hud-mv .c-tied-tags { background: var(--glass-sheen, none), repeating-linear-gradient(103deg, #fff5ca14 0 1px, transparent 2px 6px), linear-gradient(155deg, color-mix(in srgb, color-mix(in srgb, var(--wax) 58%, #1a1014) var(--mv-alpha), transparent), color-mix(in srgb, #241618 var(--mv-alpha), transparent)); }
 /* Чародейский календарь: стекло на тёмной основе, как у средневекового, — на светлом
    стекле прошедшие дни и «Праздники» терялись. Прошедшие дни — чуть светлее. */
 .hud-mv .arc-sheet .hud-cal { background: linear-gradient(155deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 18%, #161428) 80%, transparent), color-mix(in srgb, #100e1c 74%, transparent) 60%, color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 14%, #161428) 78%, transparent)); }

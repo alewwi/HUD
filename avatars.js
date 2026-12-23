@@ -10,10 +10,10 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.91.8-species.1';
-import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.91.8-species.1';
-import { getSafeUserName } from './utils.js?v=23.91.8-species.1';
-import { namesLikelySame } from './names.js?v=23.91.8-species.1';
+import { нужноПолноеИмя } from './korean-names.js?v=23.91.9-species.1';
+import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.91.9-species.1';
+import { getSafeUserName, escapeHtml, адресДляCss } from './utils.js?v=23.91.9-species.1';
+import { namesLikelySame } from './names.js?v=23.91.9-species.1';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.
@@ -33,9 +33,10 @@ export function invalidateAvatarCache() { avatarUrlCache = {}; кэшМиниа�
 
 // --- Ручные аватарки -------------------------------------------------------
 // Нормализация имени для сравнения: регистр, ё/е и лишние пробелы не должны
-// мешать совпадению «Дарен Ларош» и «эдгар  харгрейв».
+// мешать совпадению «Дарен Ларош» и «эдгар  харгрейв». Дефис и апостроф модель
+// пишет разными знаками, на вид одинаковыми, — приводим к одному (как names.js).
 function normName(s) {
-  return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+  return String(s || '').normalize('NFKC').toLowerCase().replace(/ё/g, 'е').replace(/[‐‑‒–—―−]/g, '-').replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').trim();
 }
 
 function namesOf(raw) {
@@ -117,6 +118,7 @@ export function данныеПортрета(name, user) {
 }
 
 export function назначитьПортрет(name, user, img, names) {
+  виденныеФото.delete(img); битыеФото.delete(img); // файл могли положить заново
   const role = user ? 'User' : isPinnedCharName(name) ? 'Char' : '';
   if (role) {
     наборАватарок()['avatar' + role + 'Img'] = img;
@@ -138,9 +140,36 @@ export function назначитьПортрет(name, user, img, names) {
 }
 
 export function overrideAvatarUrl(name, персонаж = false) {
-  if (!персонаж && наборАватарок().avatarUserImg && isPinnedUserName(name)) return наборАватарок().avatarUserImg;
-  if (наборАватарок().avatarCharImg && isPinnedCharName(name)) return наборАватарок().avatarCharImg;
-  return строкаПортрета(name)?.img || null;
+  if (!персонаж && живоеФото(наборАватарок().avatarUserImg) && isPinnedUserName(name)) return наборАватарок().avatarUserImg;
+  if (живоеФото(наборАватарок().avatarCharImg) && isPinnedCharName(name)) return наборАватарок().avatarCharImg;
+  return живоеФото(строкаПортрета(name)?.img) || null;
+}
+
+// Картинку, вписанную вручную, могли удалить с диска: кружок с фоном тогда
+// оставался пустым — ни фото, ни инициалов. Каждый адрес проверяем один раз
+// (картинка всё равно нужна на экране); не открылась дважды — фото нет, и
+// кружки возвращаются к карточке или к инициалам.
+const виденныеФото = new Set(), битыеФото = new Set();
+function живоеФото(url) {
+  if (!url || typeof Image !== 'function' || /^(data|blob):/i.test(url)) return url;
+  if (битыеФото.has(url)) return '';
+  if (!виденныеФото.has(url)) {
+    виденныеФото.add(url);
+    const проба = (ещё) => {
+      const img = new Image();
+      img.onerror = () => {
+        if (ещё) { setTimeout(() => проба(false), 3000); return; }
+        битыеФото.add(url);
+        invalidateAvatarCache();
+        try { refreshAvatarFaces(); } catch (_) { /* карточек на странице нет */ }
+        // Гербы, граф, бой и другие рисунки меняются только с самой карточкой (settings-ui.js).
+        document.dispatchEvent(new Event('hud-avatar-broken'));
+      };
+      img.src = url;
+    };
+    проба(true);
+  }
+  return url;
 }
 
 // Слова имени без регистра, ё/е, знаков препинания и лишних пробелов.
@@ -227,11 +256,14 @@ function resolveAvatarUrl(characterName, isPrimary) {
     if (подходят.length === 1) return адресМиниатюры(подходят[0].avatar);
   }
   if (searchName) {
+      // Авторов в чате единицы, а сообщений сотни: разбор имени — раз на автора.
+      const ответы = new Map();
+      const этотАвтор = (автор) => { if (!ответы.has(автор)) ответы.set(автор, всеСловаЕсть(автор)); return ответы.get(автор); };
       const allMes = Array.from(document.querySelectorAll('#chat .mes'));
       for (let i = allMes.length - 1; i >= 0; i--) {
           const mes = allMes[i];
           if (mes.getAttribute('is_user') === 'true' || mes.getAttribute('is_system') === 'true') continue;
-          if (всеСловаЕсть(имяАвтора(mes))) {
+          if (этотАвтор(имяАвтора(mes))) {
               const img = mes.querySelector('.avatar img, .avatar_img');
               if (img) {
                   const src = img.src || (img.style && img.style.backgroundImage ? img.style.backgroundImage.replace(/url\(['"]?|['"]?\)/g, '') : null);
@@ -547,7 +579,7 @@ export function refreshAvatarFaces(root) {
       return;
     }
     let url = el.getAttribute('data-ava-role') === 'user'
-      ? (наборАватарок().avatarUserImg || getUserAvatarUrl())
+      ? getUserAvatarUrl()
       : el.hasAttribute('data-ava-primary') ? getAvatarUrl(name, el.getAttribute('data-ava-primary') === '1', true)?.url : overrideAvatarUrl(name);
     // Аватарка, которую HUD нашёл в Таверне сам (карточка персонажа,
     // собеседник в журнале звонков), тоже обновляется: картинку персонажа
@@ -564,7 +596,7 @@ export function refreshAvatarFaces(root) {
     }
     if (url) {
       el.classList.add('has-img');
-      if (!однаКартинка(адресИзФона(el.style.backgroundImage), url)) el.style.backgroundImage = "url('" + url + "')";
+      if (!однаКартинка(адресИзФона(el.style.backgroundImage), url)) el.style.backgroundImage = "url('" + String(url).replace(/'/g, '%27') + "')";
     } else {
       el.classList.remove('has-img');
       // Пустой data-ava-bg — заливку без картинки даёт CSS (кружки видов).
@@ -589,7 +621,7 @@ export function getAvatarUrl(characterName, isPrimary = false, персонаж 
 
 export function getUserAvatarUrl() {
   // Закреплённая вручную аватарка игрока перекрывает автоопределение.
-  if (наборАватарок().avatarUserImg) return наборАватарок().avatarUserImg;
+  if (живоеФото(наборАватарок().avatarUserImg)) return наборАватарок().avatarUserImg;
   const годный = (src) => src && !src.includes('undefined') && !/(^|\/)none$/.test(src) ? src : null;
   const изУзла = (el) => el && годный(el.src || (el.style && el.style.backgroundImage ? el.style.backgroundImage.replace(/url\(['"]?|['"]?\)/g, '') : ''));
   try {
@@ -652,4 +684,25 @@ export function фотоПоИмени(имя) {
     if (!url) { const a = getAvatarUrl(имя, false); url = a && a.url; }
     return url || '';
   } catch (_) { return ''; }
+}
+
+/**
+ * Кружок человека: фото, а без него — буквы. Один на все блоки, где рисуют
+ * инициалы. Вид (размер, фон букв) — у своего класса; .hud-ava-fill (base.css)
+ * кладёт фото и прячет буквы. data-ava-* — чтобы refreshAvatarFaces менял
+ * картинку без перерисовки. тег — узел разметки, стиль — свои переменные.
+ */
+export function кружокФото(тег, класс, имя, буквы, стиль = '') {
+  const url = фотоПоИмени(имя);
+  const вид = [стиль, url ? `background-image:url('${адресДляCss(url)}')` : ''].filter(Boolean).join(';');
+  return `<${тег} class="${класс ? класс + ' ' : ''}hud-ava-fill${url ? ' has-img' : ''}" data-ava-name="${escapeHtml(имя)}" data-ava-auto="1" data-ava-bg=""${вид ? ` style="${вид}"` : ''} aria-hidden="true" data-i18n-skip>${escapeHtml(буквы)}</${тег}>`;
+}
+
+/** То же внутри SVG: фото по кругу поверх букв; нет фото — пустая строка. */
+let номерФото = 0;
+export function фотоSvg(имя, x, y, r, контур = '') {
+  const url = фотоПоИмени(имя);
+  if (!url) return '';
+  const id = 'hud-pic-' + (++номерФото), ф = (n) => +n.toFixed(1);
+  return `<clipPath id="${id}">${контур || `<circle cx="${ф(x)}" cy="${ф(y)}" r="${ф(r)}"/>`}</clipPath><image class="pic" href="${escapeHtml(url)}" x="${ф(x - r)}" y="${ф(y - r)}" width="${ф(r * 2)}" height="${ф(r * 2)}" preserveAspectRatio="xMidYMin slice" clip-path="url(#${id})"/>`;
 }
