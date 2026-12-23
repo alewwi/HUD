@@ -757,8 +757,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.11**
+The latest version is **23.91.12**
 
+- A stray backslash no longer loses the model’s replies in the phone, delivery, holidays, lorebook and assistant; a rare HUD reading error from 23.91.11 is fixed.
 - The HUD no longer disappears because of a stray backslash in the model’s reply (the “Bad escaped character” error).
 - A big check of Customization: fonts, text size, decorations and colors work in any theme and any block view, and switched-off blocks say where to switch them on.
 - You can stop a picture with the “Stop” button, photos replace initials in every block view, and “Glass” in Customization works again.

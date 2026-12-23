@@ -11,12 +11,12 @@
 // разгрузка чата, тексты инструкций, файлы и сам ассистент — даже если модель
 // попросит.
 
-import { settings } from './settings.js?v=23.91.11';
-import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.91.11';
-import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.91.11';
-import { повод } from './settings-friendly.js?v=23.91.11';
-import { собратьДеревья } from './settings-deep.js?v=23.91.11';
-import { т } from './i18n.js?v=23.91.11';
+import { settings } from './settings.js?v=23.91.12';
+import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.91.12';
+import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.91.12';
+import { повод } from './settings-friendly.js?v=23.91.12';
+import { собратьДеревья } from './settings-deep.js?v=23.91.12';
+import { т } from './i18n.js?v=23.91.12';
 
 let с = null;
 /** связь: видЧата(ключи), применитьВид(), обновитьПанель(), сохранить(), разметкаВида() → Promise<html>, мета(), сохранитьПамять(). */

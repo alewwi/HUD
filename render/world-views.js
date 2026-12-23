@@ -14,11 +14,11 @@
 // пустить эфир, оторвать листок, поставить галочку, лайкнуть. Отметки живут
 // в памяти страницы (как голоса в новостях) и переживают перерисовку карточки.
 
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.11';
-import { кружокФото } from '../avatars.js?v=23.91.11';
-import { ико, ИКОНКИ } from './view-icons.js?v=23.91.11';
-import { знакЗодиака } from '../i18n.js?v=23.91.11';
-import { видМираСтарины } from './medieval-views.js?v=23.91.11';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.12';
+import { кружокФото } from '../avatars.js?v=23.91.12';
+import { ико, ИКОНКИ } from './view-icons.js?v=23.91.12';
+import { знакЗодиака } from '../i18n.js?v=23.91.12';
+import { видМираСтарины } from './medieval-views.js?v=23.91.12';
 // Заголовок без значка и разметки — для видов старины.
 const безЗначка = (з) => String(з || '').replace(/<[^>]*>/g, '').replace(/^[^\p{L}]+/u, '').trim();
 const старинный = (вид) => вид === 'medieval' || вид === 'enchanted';

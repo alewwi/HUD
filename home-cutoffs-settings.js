@@ -9,8 +9,8 @@
 // объяснение, как это работает. Стоит под экранами телефона; «Дом» выключен —
 // настройки прячутся.
 
-import { settings } from './settings.js?v=23.91.11';
-import { ТЕМПЫ } from './render/home-debt.js?v=23.91.11';
+import { settings } from './settings.js?v=23.91.12';
+import { ТЕМПЫ } from './render/home-debt.js?v=23.91.12';
 
 // Строки готовые, а не собранные из чисел: так их целиком находит перевод.
 // Числа те же, что в ТЕМПЫ, — это проверяет tests/home-debt.mjs.

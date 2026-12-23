@@ -6,31 +6,31 @@
 // Вкладка памяти встраивает граф отношений, поэтому модуль зависит от
 // ./relations-graph.js.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.11';
-import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.11';
-import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.11';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.11';
-import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.11';
-import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.11';
-import { отложитьРисунок } from './lazy-svg.js?v=23.91.11';
-import { длинныйСписок } from './long-list.js?v=23.91.11';
-import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.11';
-import { общиеМеста } from './route-places.js?v=23.91.11';
-import { статусРужья } from '../codes.js?v=23.91.11';
-import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.11';
-import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.11';
-import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.11';
-import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.11';
-import { дм } from './conception.js?v=23.91.11';
-import { settings } from '../settings.js?v=23.91.11';
-import { статусОбещания } from '../hud-expand.js?v=23.91.11';
-import { фотоПоИмени } from '../avatars.js?v=23.91.11';
-import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.11';
-import { видМираСтарины } from './medieval-views.js?v=23.91.11';
-import { namesLikelySame } from '../names.js?v=23.91.11';
-import { полеВкл } from '../deep-fields.js?v=23.91.11';
-import { блокНедопониманий } from './misunderstandings.js?v=23.91.11';
-import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.11';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.12';
+import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.12';
+import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.12';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.12';
+import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.12';
+import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.12';
+import { отложитьРисунок } from './lazy-svg.js?v=23.91.12';
+import { длинныйСписок } from './long-list.js?v=23.91.12';
+import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.12';
+import { общиеМеста } from './route-places.js?v=23.91.12';
+import { статусРужья } from '../codes.js?v=23.91.12';
+import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.12';
+import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.12';
+import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.12';
+import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.12';
+import { дм } from './conception.js?v=23.91.12';
+import { settings } from '../settings.js?v=23.91.12';
+import { статусОбещания } from '../hud-expand.js?v=23.91.12';
+import { фотоПоИмени } from '../avatars.js?v=23.91.12';
+import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.12';
+import { видМираСтарины } from './medieval-views.js?v=23.91.12';
+import { namesLikelySame } from '../names.js?v=23.91.12';
+import { полеВкл } from '../deep-fields.js?v=23.91.12';
+import { блокНедопониманий } from './misunderstandings.js?v=23.91.12';
+import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.12';
 
 function parseRoutePoint(item) {
   // Модель иногда ставит дату перед временем («09.11, 22:15») — дату отбрасываем.

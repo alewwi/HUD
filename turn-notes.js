@@ -21,41 +21,41 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.91.11';
-import { английский } from './i18n.js?v=23.91.11';
-import { flattenFieldValue, имяБезПриставки } from './utils.js?v=23.91.11';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.91.11';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.91.11';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.91.11';
-import { заметкиКубика } from './render/notice-dice.js?v=23.91.11';
-import { истокПриметы } from './cue-sources.js?v=23.91.11';
-import { статусОбещания } from './hud-expand.js?v=23.91.11';
-import { полеВкл } from './deep-fields.js?v=23.91.11';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.91.11';
-import { namesLikelySame } from './names.js?v=23.91.11';
-import { датаИзТекста, дм } from './render/conception.js?v=23.91.11';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.91.11';
-import { разборХода } from './render/carryover.js?v=23.91.11';
-import { напоминанияКошельков } from './render/bank-feed.js?v=23.91.11';
-import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.91.11';
-import { праздникиГода } from './render/holidays.js?v=23.91.11';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.91.11';
-import { заметкаМеста } from './render/place-lore.js?v=23.91.11';
-import { заметкаПоста } from './render/almanac.js?v=23.91.11';
-import { заметкаСил } from './render/powers.js?v=23.91.11';
-import { спор, спрашивать, заметкаСпоров, поправкиОтвета } from './disputes.js?v=23.91.11';
-import { былОтвет, тотЖеКруг } from './reply-target.js?v=23.91.11';
-import { веществаЧеловека } from './body-cues.js?v=23.91.11';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.91.11';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.91.11';
-import { правкаПоля } from './player-edits.js?v=23.91.11';
+import { settings } from './settings.js?v=23.91.12';
+import { английский } from './i18n.js?v=23.91.12';
+import { flattenFieldValue, имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.12';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.91.12';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.91.12';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.91.12';
+import { заметкиКубика } from './render/notice-dice.js?v=23.91.12';
+import { истокПриметы } from './cue-sources.js?v=23.91.12';
+import { статусОбещания } from './hud-expand.js?v=23.91.12';
+import { полеВкл } from './deep-fields.js?v=23.91.12';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.91.12';
+import { namesLikelySame } from './names.js?v=23.91.12';
+import { датаИзТекста, дм } from './render/conception.js?v=23.91.12';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.91.12';
+import { разборХода } from './render/carryover.js?v=23.91.12';
+import { напоминанияКошельков } from './render/bank-feed.js?v=23.91.12';
+import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.91.12';
+import { праздникиГода } from './render/holidays.js?v=23.91.12';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.91.12';
+import { заметкаМеста } from './render/place-lore.js?v=23.91.12';
+import { заметкаПоста } from './render/almanac.js?v=23.91.12';
+import { заметкаСил } from './render/powers.js?v=23.91.12';
+import { спор, спрашивать, заметкаСпоров, поправкиОтвета } from './disputes.js?v=23.91.12';
+import { былОтвет, тотЖеКруг } from './reply-target.js?v=23.91.12';
+import { веществаЧеловека } from './body-cues.js?v=23.91.12';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.91.12';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.91.12';
+import { правкаПоля } from './player-edits.js?v=23.91.12';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.91.11';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.91.11';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.91.11';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.91.11';
-import { малышиСцены, приметыМалыша, приметыРодителя, строкаУмений, строкаЗаКадром } from './kid-notes.js?v=23.91.11';
-import { вехиСюжета } from './render/milestones.js?v=23.91.11';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.91.12';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.91.12';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.91.12';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.91.12';
+import { малышиСцены, приметыМалыша, приметыРодителя, строкаУмений, строкаЗаКадром } from './kid-notes.js?v=23.91.12';
+import { вехиСюжета } from './render/milestones.js?v=23.91.12';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -1404,7 +1404,7 @@ function весВОтвете(м, имя) {
   const найдено = м.mes.match(ВЕС_В_ТЕКСТЕ);
   if (!найдено) return null;
   try {
-    const пара = Object.entries(JSON.parse(найдено[1])).find(([к]) => namesLikelySame(чисто(к), имя));
+    const пара = Object.entries(JSON.parse(битыеСлэши(найдено[1]))).find(([к]) => namesLikelySame(чисто(к), имя));
     return пара ? String(пара[1] ?? '') : null;
   } catch (_) { return null; }
 }
@@ -1552,7 +1552,7 @@ export function собратьВес(чат, сцена = null) {
     const найдено = м.mes.match(ВЕС_В_ТЕКСТЕ);
     if (!найдено) continue;
     // Вес, который игрок вписал в ✎, — его: без предела «так быстро не бывает» и без спора.
-    try { for (const [имя, значение] of Object.entries(JSON.parse(найдено[1]))) было = записатьВес(х, чисто(имя), значение, сцена, i, !!(правкаПоля(i, '', 'wg.' + имя, чат) || правкаПоля(i, '', 'wg', чат))) || было; } catch (_) {}
+    try { for (const [имя, значение] of Object.entries(JSON.parse(битыеСлэши(найдено[1])))) было = записатьВес(х, чисто(имя), значение, сцена, i, !!(правкаПоля(i, '', 'wg.' + имя, чат) || правкаПоля(i, '', 'wg', чат))) || было; } catch (_) {}
   }
   if (было) сохранить();
 }
@@ -1670,7 +1670,7 @@ function приглашенияСообщения(м) {
   const найдено = м.mes.match(ПРИГЛАШЕНИЯ_В_ТЕКСТЕ);
   if (!найдено) return естьЗаглушкаHUD(м.mes) ? null : [];
   let список;
-  try { список = JSON.parse(найдено[1]); } catch (_) { return null; }
+  try { список = JSON.parse(битыеСлэши(найдено[1])); } catch (_) { return null; }
   return (Array.isArray(список) ? список : []).map(строка => {
     const [кто = '', что = '', когда = ''] = String(строка).split('|').map(s => s.trim());
     return кто && что ? { id: `${кто}|${что}`.toLowerCase().slice(0, 120), кто, что, когда } : null;

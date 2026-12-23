@@ -1,5 +1,5 @@
 // Only bounded codes and counters may enter the report. Never keep the response or request.
-import { т } from './i18n.js?v=23.91.11';
+import { т } from './i18n.js?v=23.91.12';
 
 // Только точное совпадение AbortSignal запроса HUD, без глобального "следующего запроса".
 export const profileRequests = new WeakMap();

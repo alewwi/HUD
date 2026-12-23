@@ -12,9 +12,9 @@
 // Здесь это по очереди чинится, кандидаты оцениваются и лучший отдаётся в
 // нормализацию схемы.
 
-import { normalizeJSONData } from './schema.js?v=23.91.11';
-import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.91.11';
-import { имяБезПриставки } from './utils.js?v=23.91.11';
+import { normalizeJSONData } from './schema.js?v=23.91.12';
+import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.91.12';
+import { имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.12';
 
 function decodeHighlightedHudHtml(input) {
   if (typeof input !== 'string') return '';
@@ -484,20 +484,6 @@ function пробелыМеждуТокенами(текст) {
   return out;
 }
 
-// Слэш перед знаком, который JSON не экранирует: «\_», «\*», «\'» (разметка), «C:\Games».
-// JSON.parse на нём останавливается («Bad escaped character»), и из-за одного знака
-// терялся весь HUD. Идём парами «слэш + знак», поэтому верные «\\», «\"», «\n» целы.
-// Перед знаком препинания слэш лишний, перед буквой или цифрой — часть текста.
-export function битыеСлэши(s) {
-  return s.replace(/\\(?:(["\\/bfnrt]|u[0-9a-fA-F]{4})|x([0-9a-fA-F]{2})|([\s\S])|$)/g, (всё, верный, hex, знак) => {
-    if (верный) return всё;
-    if (hex) return '\\u00' + hex;
-    if (знак === undefined) return '';
-    if (знак === '\n') return '\\n';
-    return /[\p{L}\p{N}]/u.test(знак) ? '\\\\' + знак : знак;
-  });
-}
-
 // Кавычки самого JSON со слэшем: «{\"sc\": …}» целиком или «"L": \"дома\",» и
 // «"L": "дома\",» местами. Только последней попыткой: в целом блоке так выглядит цитата.
 function кавычкиСоСлэшем(s) {
@@ -514,14 +500,21 @@ function кавычкиСоСлэшем(s) {
 // Порядок и тексты попыток те же, значит и результат тот же.
 function* попыткиРазбора(raw) {
   yield { text: raw, mode: 'direct' };
+  const исходный = raw;
   // Дальше чиним уже без битых слэшей: с ними не разберётся ни одна попытка.
   raw = битыеСлэши(raw);
   yield { text: raw, mode: 'bad-escapes' };
-  // «"L": "дома\",⏎ "Md": …» — слэш у закрывающей кавычки: переноса внутри строки JSON
-  // не бывает, значит строка здесь кончилась. Иначе два поля молча склеивались в одно.
-  raw = raw.replace(/(?<!\\)\\"(?=\s*,?[ \t]*\n\s*["}\]])/g, '"');
-  const controlSafe = repairHudJsonControlChars(raw);
+  let controlSafe = repairHudJsonControlChars(raw);
   yield { text: controlSafe, mode: 'control-chars' };
+  // «"L": "дома\",⏎ "Md": …» — слэш у закрывающей кавычки: иначе починка кавычек ниже
+  // молча склеит два поля в одно. Только если на следующей строке точно продолжается
+  // JSON: в самом тексте бывает «\"стоп\"⏎ и ушёл» (её читает попытка выше).
+  const закрытые = raw.replace(/(?<!\\)\\"(?=[ \t]*(?:,[ \t]*\n\s*(?:"[^"\\\n]*"\s*[:,\]]|[{[])|\n\s*[}\]]\s*(?:[,}\]]|$)))/g, '"');
+  if (закрытые !== raw) {
+    raw = закрытые;
+    controlSafe = repairHudJsonControlChars(raw);
+    yield { text: controlSafe, mode: 'closing-quotes' };
+  }
   const innerQuotes = repairHudJsonInnerQuotes(controlSafe);
   yield { text: innerQuotes, mode: 'inner-quotes' };
   yield { text: repairHudJsonSyntax(innerQuotes), mode: 'inner-quotes+syntax' };
@@ -549,6 +542,8 @@ function* попыткиРазбора(raw) {
   yield { text: repairCommonJsonDialect(raw), mode: 'dialect' };
   yield { text: repairCommonJsonDialect(truncated), mode: 'truncated+dialect' };
   yield { text: repairCommonJsonDialect(controlSafe), mode: 'control-chars+dialect' };
+  // «'О\'Нил'»: в одинарных кавычках слэш нужен, пока их не заменили на двойные.
+  if (исходный.includes('\\\'')) yield { text: битыеСлэши(repairCommonJsonDialect(исходный)), mode: 'dialect+bad-escapes' };
   const безСлэшей = кавычкиСоСлэшем(raw);
   if (безСлэшей !== raw) {
     const целые = repairHudJsonControlChars(безСлэшей);

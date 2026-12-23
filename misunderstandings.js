@@ -22,9 +22,9 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { этоОтвет } from './reply-target.js?v=23.91.11';
-import { settings } from './settings.js?v=23.91.11';
-import { наСдвиг } from './chat-shift.js?v=23.91.11';
+import { этоОтвет } from './reply-target.js?v=23.91.12';
+import { settings } from './settings.js?v=23.91.12';
+import { наСдвиг } from './chat-shift.js?v=23.91.12';
 
 export const КЛЮЧ_МЕТА = 'tavernosHudMis';
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
