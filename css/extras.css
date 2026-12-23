@@ -20,7 +20,7 @@
 .hud-theme-palette.active { border-color: var(--hud-accent); box-shadow: 0 0 0 1px var(--hud-accent) inset; background: rgba(255,255,255,.1); }
 .hud-palette-sw { display: flex; gap: 2px; }
 .hud-palette-sw i { width: 11px; height: 14px; border-radius: 3px; border: 1px solid rgba(255,255,255,.28); }
-.hud-theme-palette small { font-size: 9.5px; opacity: .85; white-space: nowrap; }
+.hud-theme-palette small { font-size: calc(9.5px * var(--hud-fs, 1)); opacity: .85; white-space: nowrap; }
 /* «Как в Таверне» (tavern-theme.js) — отдельной полосой под рядом тем:
    образцы цветов темы SillyTavern, название и что она делает. */
 .hud-theme-tavern-row { margin-top: 10px; }
@@ -28,8 +28,8 @@
   flex-direction: row; justify-content: flex-start; flex-wrap: wrap; gap: 4px 10px; width: 100%; box-sizing: border-box; text-align: left;
 }
 .hud-theme-preset.hud-theme-tavern .hud-palette-sw { font-size: 0; }
-.hud-theme-preset.hud-theme-tavern small { font-size: 11.5px; font-weight: 700; opacity: 1; }
-.hud-theme-preset.hud-theme-tavern .hud-theme-tavern-note { font-style: normal; font-size: 10px; opacity: .7; min-width: 0; overflow-wrap: anywhere; }
+.hud-theme-preset.hud-theme-tavern small { font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 700; opacity: 1; }
+.hud-theme-preset.hud-theme-tavern .hud-theme-tavern-note { font-style: normal; font-size: calc(10px * var(--hud-fs, 1)); opacity: .7; min-width: 0; overflow-wrap: anywhere; }
 
 /* --- Галочки настроек под тему ----------------------------------------------
    Выключено — пустая рамка, включено — знак темы в ней: звезда у Вампира,
@@ -48,7 +48,7 @@
   border-color: var(--cb-ink) !important; background: color-mix(in srgb, var(--cb-ink) 14%, transparent) !important;
 }
 
-:root:is(.hud-theme-vamp, .hud-theme-cottage) :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="checkbox"]::before { font-size: 12px; line-height: 1; color: var(--cb-ink); background: none !important; width: auto; height: auto; }
+:root:is(.hud-theme-vamp, .hud-theme-cottage) :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="checkbox"]::before { font-size: calc(12px * var(--hud-fs, 1)); line-height: 1; color: var(--cb-ink); background: none !important; width: auto; height: auto; }
 :root.hud-theme-vamp :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="checkbox"]:checked::before { content: '★' !important; text-shadow: 0 0 6px rgba(201,186,130,.6); }
 :root.hud-theme-cottage :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="checkbox"]:checked::before { content: '●' !important; }
 :root.hud-theme-ice :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="checkbox"]:checked::before { width: 9px; height: 9px; border-radius: 50%; transform: none !important; background: radial-gradient(circle, #e6f4ff, #6fa8d8) !important; box-shadow: 0 0 8px #9fd0ff !important; }
@@ -74,11 +74,11 @@
   position: relative; overflow: visible; border-radius: 0 !important; background: var(--glass-sheen), linear-gradient(145deg, color-mix(in srgb, var(--hud-mg) 22%, transparent), color-mix(in srgb, var(--hud-mg) 12%, rgba(0,0,0,.12))) !important; border: 1px solid color-mix(in srgb, var(--hud-mg) 45%, rgba(255,255,255,.35)) !important;
   outline: 1px solid color-mix(in srgb, var(--hud-mg) 30%, rgba(255,255,255,.12)); outline-offset: 4px; margin: 6px 5px 12px !important; box-shadow: var(--glass-plate), 0 8px 26px rgba(0,0,0,.35), inset 0 0 30px color-mix(in srgb, var(--hud-mg) 14%, transparent), inset 0 1px 0 rgba(255,255,255,.2) !important; }
 :root.hud-skin-moonglass .hud-os-card .hud-body > .hud-row::before, :root.hud-skin-moonglass .hud-os-card .hud-body > .hud-key-block::before {
-  content: '☽' !important; display: block !important; position: absolute; left: 20px; right: 20px; top: -13px; height: 12px; line-height: 12px; text-align: center; font-size: 11px;
+  content: '☽' !important; display: block !important; position: absolute; left: 20px; right: 20px; top: -13px; height: 12px; line-height: 12px; text-align: center; font-size: calc(11px * var(--hud-fs, 1));
   color: color-mix(in srgb, var(--hud-mg) 55%, #fff); pointer-events: none; opacity: 1 !important; z-index: 1; background: none !important; border: none !important; }
 :root.hud-skin-moonglass .hud-os-card .hud-body > .hud-row:first-child::before, :root.hud-skin-moonglass .hud-os-card .hud-body > .hud-key-block:first-child::before { display: none !important; }
 :root.hud-skin-moonglass .hud-os-card .hud-body > .hud-row::after, :root.hud-skin-moonglass .hud-os-card .hud-body > .hud-key-block::after {
-  content: '°˖ ⋆ ☾' !important; display: block !important; position: absolute; top: 5px; right: 12px; left: auto; bottom: auto; width: auto; height: auto; font-size: 11px; letter-spacing: 3px;
+  content: '°˖ ⋆ ☾' !important; display: block !important; position: absolute; top: 5px; right: 12px; left: auto; bottom: auto; width: auto; height: auto; font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: 3px;
   color: color-mix(in srgb, var(--hud-mg) 50%, #fff); text-shadow: 0 0 8px color-mix(in srgb, var(--hud-mg) 70%, transparent); pointer-events: none; background: none !important; opacity: 1 !important; transform: none !important; }
 :root.hud-skin-moonglass .hud-os-card .hud-title { letter-spacing: 4px !important; padding: 3px 12px; border-top: 1px solid color-mix(in srgb, var(--hud-mg) 55%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--hud-mg) 55%, transparent); width: fit-content; }
 :root.hud-skin-moonglass:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card .hud-body > .hud-row, :root.hud-skin-moonglass:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card .hud-body > .hud-key-block {
@@ -89,7 +89,7 @@
 :root.hud-skin-ghost .hud-os-card .hud-header { position: relative; overflow: hidden; }
 :root.hud-skin-ghost .hud-os-card .hud-ghost-letter {
   display: block; position: absolute; right: 4%; top: 50%; transform: translateY(-50%); pointer-events: none; z-index: 0;
-  font: italic 700 120px/1 Georgia, 'Times New Roman', serif; color: var(--hud-accent-text, var(--hud-accent)); opacity: .18; }
+  font: italic 700 calc(120px * var(--hud-fs, 1))/1 Georgia, 'Times New Roman', serif; color: var(--hud-accent-text, var(--hud-accent)); opacity: .18; }
 :root.hud-skin-ghost .hud-os-card .hud-header-info { position: relative; z-index: 1; }
 :root.hud-skin-ghost .hud-os-card .hud-header-text::after { content: var(--hud-dateline, ''); display: block; margin-top: 3px; font-size: .7em; letter-spacing: 3px; opacity: .75; }
 :root.hud-skin-ghost .hud-os-card .hud-body > .hud-row > .hud-key::before, :root.hud-skin-ghost .hud-os-card .hud-body > .hud-key-block > .hud-key::before { content: '✦ '; display: inline-block; margin-right: 2px; color: var(--hud-accent-text, var(--hud-accent)); }
@@ -130,7 +130,7 @@
   box-shadow: 1px 1px 0 #000 !important; padding: 2px 8px 10px !important; color: var(--w-ink); }
 :root.hud-skin-win95 .hud-os-card .hud-body > .hud-row > .hud-key, :root.hud-skin-win95 .hud-os-card .hud-body > .hud-key-block > .hud-key {
   display: flex !important; align-items: center; gap: 6px; align-self: stretch; margin: 0 -6px 8px !important; padding: 3px 60px 3px 7px !important; position: relative;
-  background: linear-gradient(90deg, var(--w-t1), var(--w-t2)) !important; color: var(--w-tink) !important; font: bold 12px Tahoma, 'MS Sans Serif', Verdana, sans-serif !important;
+  background: linear-gradient(90deg, var(--w-t1), var(--w-t2)) !important; color: var(--w-tink) !important; font: bold calc(12px * var(--hud-fs, 1)) Tahoma, 'MS Sans Serif', Verdana, sans-serif !important;
   text-transform: none !important; letter-spacing: 0 !important; border-radius: 0 !important; text-shadow: none !important; }
 :root.hud-skin-win95 .hud-os-card .hud-body > .hud-row > .hud-key::after, :root.hud-skin-win95 .hud-os-card .hud-body > .hud-key-block > .hud-key::after {
   content: '' !important; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 52px; height: 14px; background: var(--w-btns) no-repeat !important; display: block !important; opacity: 1 !important; }
@@ -172,7 +172,7 @@
 :root.hud-skin-bujo .hud-os-card .hud-body > .hud-row:nth-child(even) > .hud-key, :root.hud-skin-bujo .hud-os-card .hud-body > .hud-key-block:nth-child(even) > .hud-key { transform: rotate(1.4deg); }
 :root.hud-skin-bujo .hud-os-card .hud-body > .hud-row .hud-detail-pill, :root.hud-skin-bujo .hud-os-card .hud-body > .hud-row .hud-v-card, :root.hud-skin-bujo .hud-os-card .hud-body > .hud-row .hud-v-chip, :root.hud-skin-bujo .hud-os-card .hud-body > .hud-key-block .hud-detail-pill, :root.hud-skin-bujo .hud-os-card .hud-body > .hud-key-block .hud-v-card, :root.hud-skin-bujo .hud-os-card .hud-body > .hud-key-block .hud-v-chip { border-radius: 2px !important; border: 1px dashed color-mix(in srgb, var(--j-tape) 45%, transparent) !important; box-shadow: 2px 2px 0 rgba(0,0,0,.2) !important; }
 :root.hud-skin-bujo .hud-os-card .hud-header .hud-avatar, :root.hud-skin-bujo .hud-os-card .hud-header .hud-avatar-placeholder { border-radius: 0 !important; transform: rotate(-6deg); outline: 1.5px dashed var(--j-ink); outline-offset: 4px; margin: 6px 8px 6px 4px; }
-:root.hud-skin-bujo .hud-os-card .hud-header-text::after { content: var(--hud-dateline, ''); display: block; margin-top: 3px; font: italic 11px 'Courier New', monospace; opacity: .75; }
+:root.hud-skin-bujo .hud-os-card .hud-header-text::after { content: var(--hud-dateline, ''); display: block; margin-top: 3px; font: italic calc(11px * var(--hud-fs, 1)) 'Courier New', monospace; opacity: .75; }
 
 /* --- «Стекло» -------------------------------------------------------------- */
 :root.hud-skin-glass .hud-os-card .hud-body > .hud-row, :root.hud-skin-glass .hud-os-card .hud-body > .hud-key-block {
@@ -196,11 +196,11 @@
   background: radial-gradient(circle, rgba(139,0,0,.12) 1px, transparent 1.5px) 0 0 / 18px 18px, var(--glass-sheen), rgba(255,255,255,.5) !important; box-shadow: 0 3px 10px rgba(0,0,0,.12), var(--glass-plate) !important; }
 :root.hud-skin-evidence .hud-os-card .hud-body > .hud-row > .hud-key::before, :root.hud-skin-evidence .hud-os-card .hud-body > .hud-key-block > .hud-key::before {
   content: counter(hud-ev) !important; display: inline-grid !important; place-items: end center; width: 22px; height: 20px; margin-right: 8px; padding-bottom: 1px; vertical-align: -3px;
-  background: #e8c547 !important; color: #111 !important; font: 900 12px Arial, sans-serif !important; clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); position: static !important; opacity: 1 !important; }
+  background: #e8c547 !important; color: #111 !important; font: 900 calc(12px * var(--hud-fs, 1)) Arial, sans-serif !important; clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); position: static !important; opacity: 1 !important; }
 :root.hud-skin-evidence .hud-os-card .hud-header { position: relative; }
 :root.hud-skin-evidence .hud-os-card .hud-header::after {
   content: 'ДЕЛО · СЕКРЕТНО' !important; position: absolute; right: 14px; top: 8px; left: auto; bottom: auto; width: auto; height: auto; transform: rotate(-8deg); padding: 3px 10px; border: 2.5px solid #c0161b;
-  color: #c0161b; font: 900 12px 'Courier New', monospace; letter-spacing: .1em; opacity: .85; background: none !important; pointer-events: none; display: block !important; }
+  color: #c0161b; font: 900 calc(12px * var(--hud-fs, 1)) 'Courier New', monospace; letter-spacing: .1em; opacity: .85; background: none !important; pointer-events: none; display: block !important; }
 
 /* =========================================================================
    ШАПКА ПЕРСОНАЖА: арка и баннер
@@ -228,7 +228,7 @@
   background: rgba(20,16,36,.45); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(4px); white-space: nowrap; }
 .hud-header.has-banner .hud-banner:not([style]) { background: linear-gradient(135deg, color-mix(in srgb, var(--hud-accent) 60%, #000), var(--hud-accent)); }
 .hud-banner-name { position: absolute; top: 10px; left: 14px; padding: 3px 12px; border-radius: var(--hud-r-chip); font-size: .8em; font-weight: 700; color: #fff; background: rgba(20,16,36,.45); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(4px); }
-.hud-banner-vert { position: absolute; right: 12px; top: 10px; writing-mode: vertical-rl; font: 9px/1 Georgia, serif; letter-spacing: .3em; color: rgba(255,255,255,.75); text-shadow: 0 1px 3px rgba(0,0,0,.6); max-height: 90px; overflow: hidden; }
+.hud-banner-vert { position: absolute; right: 12px; top: 10px; writing-mode: vertical-rl; font: calc(9px * var(--hud-fs, 1))/1 Georgia, serif; letter-spacing: .3em; color: rgba(255,255,255,.75); text-shadow: 0 1px 3px rgba(0,0,0,.6); max-height: 90px; overflow: hidden; }
 .hud-header.has-banner .hud-header-info { margin-top: -34px; padding-left: 12px; position: relative; z-index: 2; align-items: flex-end; }
 .hud-header.has-banner .hud-header-info .hud-avatar, .hud-header.has-banner .hud-header-info .hud-avatar-placeholder { width: 60px; height: 60px; border-width: 3px; box-shadow: 0 4px 12px rgba(0,0,0,.45); }
 .hud-header.has-banner .hud-header-text { padding-bottom: 4px; }
@@ -289,7 +289,7 @@
 .hud-credits-cast span { width: 100%; font-size: .6em; letter-spacing: .3em; text-transform: uppercase; color: var(--x-ink-soft); }
 .hud-credits-cast b { font-weight: 400; font-size: .92em; color: var(--x-ink); }
 .hud-credits-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--x-line);
-  font: 10px 'Courier New', monospace; letter-spacing: .12em; color: var(--x-ink-soft); }
+  font: calc(10px * var(--hud-fs, 1)) 'Courier New', monospace; letter-spacing: .12em; color: var(--x-ink-soft); }
 .hud-credits-inv { background: var(--x-ink); color: var(--x-surf2); padding: 1px 7px; font-weight: 700; }
 .hud-credits-code { display: flex; gap: 2px; height: 16px; opacity: .6; }
 .hud-credits-code i { display: block; background: currentColor; }
@@ -382,7 +382,7 @@
 .hud-bs-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .hud-bs-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 4px 5px; border-radius: var(--hud-r-chip); font-size: .84em;
   background: linear-gradient(180deg, color-mix(in srgb, var(--c) 22%, rgba(255,255,255,.05)), color-mix(in srgb, var(--c) 10%, rgba(0,0,0,.15))); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
-.hud-bs-chip i { min-width: 21px; height: 21px; padding: 0 3px; border-radius: 99px; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; background: color-mix(in srgb, var(--c) 45%, #000); color: #fff; }
+.hud-bs-chip i { min-width: 21px; height: 21px; padding: 0 3px; border-radius: 99px; display: grid; place-items: center; font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 800; background: color-mix(in srgb, var(--c) 45%, #000); color: #fff; }
 .hud-bs-note { margin: 8px 0 0; font-size: .82em; opacity: .75; line-height: 1.45; }
 
 /* =========================================================================
@@ -434,7 +434,7 @@
   border: 1px solid color-mix(in srgb, var(--p) 35%, transparent); box-shadow: 0 12px 22px -14px rgba(0,0,0,.8), var(--glass-plate); }
 .hud-pet2-band { height: 54px; background: radial-gradient(circle at 12px 12px, rgba(255,255,255,.14) 0 3px, transparent 3.5px) 0 0 / 26px 22px, linear-gradient(120deg, color-mix(in srgb, var(--p) 75%, #000), color-mix(in srgb, var(--p) 45%, var(--hud-accent))); }
 .hud-pet2-top { display: flex; align-items: flex-end; gap: 12px; margin: -28px 14px 0; }
-.hud-pet2-ava { width: 60px; height: 60px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 30px;
+.hud-pet2-ava { width: 60px; height: 60px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: calc(30px * var(--hud-fs, 1));
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--p) 40%, #fff), color-mix(in srgb, var(--p) 70%, #000));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--p) 18%, var(--x-surf)), 0 0 0 5px color-mix(in srgb, var(--p) 60%, transparent), 0 6px 14px rgba(0,0,0,.45); }
 .hud-pet2-nm { flex: 1; min-width: 0; padding-bottom: 3px; }
@@ -443,7 +443,7 @@
 .hud-pet2-mood { position: absolute; top: 12px; right: 12px; margin: 0; padding: 3px 10px; color: #fff; backdrop-filter: blur(3px); border-radius: 99px; font-size: .72em; font-weight: 700; max-width: 62%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   background: color-mix(in srgb, var(--p) 45%, rgba(0,0,0,.35)); border: 1px solid color-mix(in srgb, var(--p) 45%, transparent); }
 .hud-pet2-own { display: flex; align-items: center; gap: 8px; margin: 10px 14px 0; font-size: .8em; opacity: .9; }
-.hud-pet2-own i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 8px; font-weight: 800; color: #fff; background: var(--hud-accent); flex: none; }
+.hud-pet2-own i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: calc(8px * var(--hud-fs, 1)); font-weight: 800; color: #fff; background: var(--hud-accent); flex: none; }
 .hud-pet2-own i.has-img { background-size: cover; background-position: center; color: transparent; }
 .hud-pet2-bondrow { margin: 10px 14px 0; }
 .hud-pet2-bondrow > .hud-pet-bond { margin-top: 0; }
@@ -564,7 +564,7 @@
    СДВИГИ ДОВЕРИЯ: видны при наведении или нажатии
    ========================================================================= */
 .hud-trust-deltas { display: flex; flex-wrap: wrap; gap: 5px; }
-.hud-trust-meta { max-height: 0; opacity: 0; overflow: hidden; margin-top: 0; font: 11px 'Courier New', monospace; transition: opacity .3s ease, margin-top .3s ease; }
+.hud-trust-meta { max-height: 0; opacity: 0; overflow: hidden; margin-top: 0; font: calc(11px * var(--hud-fs, 1)) 'Courier New', monospace; transition: opacity .3s ease, margin-top .3s ease; }
 /* Сдвиги раскрываются в самом низу строки: стояли перед «Шрамами доверия» и при
    раскрытии (наведение, касание) выталкивали вид из-под курсора и пальца. */
 .hud-row > .hud-trust-meta { order: 1; }
@@ -704,7 +704,7 @@
    fixed-блоков, и палитра уезжала за верхний край (как подложка графа связей). */
 .hud-cp { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; box-sizing: border-box; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(6, 5, 10, .45); }
 .hud-cp-panel { width: min(380px, 100%); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px;
-  border-radius: 16px; color: #eceaf2; font: 14px/1.35 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  border-radius: 16px; color: #eceaf2; font: calc(14px * var(--hud-fs, 1))/1.35 system-ui, -apple-system, 'Segoe UI', sans-serif;
   background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 10%, #16141c); border: 1px solid color-mix(in srgb, var(--hud-accent, #8c5ad2) 40%, transparent);
   box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.04) inset; }
 .hud-cp-head { display: flex; align-items: center; gap: 8px; }
@@ -714,7 +714,7 @@
 .hud-cp-now { border-radius: 0 8px 8px 0; }
 .hud-cp-preview { position: relative; max-height: 240px; overflow: hidden; border-radius: 12px; padding: 6px; pointer-events: none;
   background: repeating-conic-gradient(rgba(255,255,255,.04) 0 25%, transparent 0 50%) 0 0 / 14px 14px, #0e0d12; border: 1px dashed rgba(255,255,255,.14); }
-.hud-cp-preview::after { content: 'предпросмотр'; position: absolute; right: 8px; top: 6px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .45; }
+.hud-cp-preview::after { content: 'предпросмотр'; position: absolute; right: 8px; top: 6px; font-size: calc(10px * var(--hud-fs, 1)); letter-spacing: .12em; text-transform: uppercase; opacity: .45; }
 .hud-cp-preview .hud-cp-card { margin: 0 !important; width: 100%; max-width: none; }
 .hud-cp-empty { margin: 14px 8px; font-size: .86em; opacity: .7; text-align: center; }
 .hud-cp-strip { display: flex; flex-direction: column; gap: 4px; font-size: .78em; opacity: .95; }
@@ -728,7 +728,7 @@
 .hud-cp-strip input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: transparent; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.5); }
 .hud-cp-strip input:focus-visible { box-shadow: 0 0 0 2px var(--hud-accent, #8c5ad2); }
 .hud-cp-row { display: flex; align-items: flex-start; gap: 10px; }
-.hud-cp-hex { width: 86px; flex: none; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.35); color: inherit; font: 13px 'Courier New', monospace; text-transform: lowercase; }
+.hud-cp-hex { width: 86px; flex: none; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.35); color: inherit; font: calc(13px * var(--hud-fs, 1)) 'Courier New', monospace; text-transform: lowercase; }
 .hud-cp-sw { display: flex; flex-wrap: wrap; gap: 6px; }
 .hud-cp-sw button { width: 24px; height: 24px; padding: 0; border-radius: 7px; cursor: pointer; background: var(--c); border: 1px solid rgba(255,255,255,.25); box-shadow: inset 0 0 0 2px rgba(0,0,0,.18); }
 .hud-cp-sw button.is-theme { border-radius: 50%; border-color: rgba(255,255,255,.55); }

@@ -5,9 +5,9 @@
 
 /* --- Святцы: строка «Сегодня» и постные дни ---------------------------------- */
 .hud-cal-almanac { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; margin: 0 0 8px; padding: 6px 10px; border-radius: 10px;
-  font-size: 12px; line-height: 1.35; background: color-mix(in srgb, var(--hud-accent, #b98a4a) 10%, rgba(0, 0, 0, .22));
+  font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.35; background: color-mix(in srgb, var(--hud-accent, #b98a4a) 10%, rgba(0, 0, 0, .22));
   border: 1px solid color-mix(in srgb, var(--hud-accent, #b98a4a) 28%, transparent); }
-.hud-cal-almanac > b { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.hud-cal-almanac > b { font-size: calc(10.5px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
 .hud-cal-almanac > span { min-width: 0; overflow-wrap: anywhere; }
 .hud-cal-almanac > span + span::before { content: '·'; margin-right: 10px; opacity: .5; }
 /* Постный день — тихая штриховка, поверх неё точки дел и «сегодня» видны как прежде. */

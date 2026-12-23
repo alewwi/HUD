@@ -15,7 +15,7 @@
 // Все, кому надо знать, идёт ли омегаверс, спрашивают омегаверсВкл(), а не
 // settings.omegaverse: иначе чат со своим выбором жил бы по чужим правилам.
 
-import { settings } from './settings.js?v=23.91.9-omega.1';
+import { settings } from './settings.js?v=23.91.10-omega.1';
 
 const КЛЮЧ = 'tavernosHudOmega';
 const ПОЛЯ = new Set(['omega', 'men']);

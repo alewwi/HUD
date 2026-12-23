@@ -32,7 +32,7 @@
 .hud-uc-me {
   flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
-  font-size: 10px; font-style: normal; font-weight: 700; color: #fff;
+  font-size: calc(10px * var(--hud-fs, 1)); font-style: normal; font-weight: 700; color: #fff;
   background: linear-gradient(150deg, color-mix(in srgb, var(--hud-accent, #8c5ad2) 80%, #fff 0%), rgba(0,0,0,.55));
   background-size: cover; background-position: center;
   box-shadow: 0 0 0 1px rgba(255,255,255,.18);
@@ -110,7 +110,7 @@
   padding: 12px 12px 14px; border-radius: 16px 16px 0 0;
   background: linear-gradient(180deg, rgba(28,24,40,.97), rgba(14,12,22,.98));
   border-top: 1px solid color-mix(in srgb, var(--hud-accent, #8c5ad2) 40%, transparent);
-  box-shadow: 0 -8px 24px rgba(0,0,0,.45); color: #e2e8f0; font-size: 13px;
+  box-shadow: 0 -8px 24px rgba(0,0,0,.45); color: #e2e8f0; font-size: calc(13px * var(--hud-fs, 1));
   display: flex; flex-direction: column; gap: 9px;
   animation: hud-uc-up .18s ease both;
 }
@@ -181,7 +181,7 @@
 .hud-uc-actions button {
   display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0;
   padding: 3px 6px; border: 0; border-radius: 8px; background: transparent; cursor: pointer;
-  color: rgba(226,232,240,.85); font: inherit; font-size: 10px;
+  color: rgba(226,232,240,.85); font: inherit; font-size: calc(10px * var(--hud-fs, 1));
 }
 .hud-uc-actions button svg { width: 15px; height: 15px; color: var(--hud-accent, #8c5ad2); }
 .hud-uc-actions button[data-uc="delete"] svg { color: #f87171; }
@@ -210,7 +210,7 @@
   .hud-uc-new svg { width: 12px; height: 12px; }
   .hud-reaction-palette.has-uc { max-width: 150px; }
   .hud-uc-actions { gap: 0; }
-  .hud-uc-actions button { flex: 1 1 0; padding: 3px 2px; font-size: 9.5px; }
+  .hud-uc-actions button { flex: 1 1 0; padding: 3px 2px; font-size: calc(9.5px * var(--hud-fs, 1)); }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
@@ -231,7 +231,7 @@
   .hud-uc-new svg { width: 12px; height: 12px; }
   .hud-reaction-palette.has-uc { max-width: 150px; }
   .hud-uc-actions { gap: 0; }
-  .hud-uc-actions button { flex: 1 1 0; padding: 3px 2px; font-size: 9.5px; }
+  .hud-uc-actions button { flex: 1 1 0; padding: 3px 2px; font-size: calc(9.5px * var(--hud-fs, 1)); }
 } }
 /* cq ↑ */
 /* Палитра с кнопками высокая: в чате игрока раскрывается вниз — над первым
@@ -283,7 +283,7 @@
   position: absolute; inset: 0; z-index: 75; box-sizing: border-box; overflow: hidden; isolation: isolate;
   container-type: inline-size;
   display: flex; flex-direction: column; align-items: stretch; gap: 8px;
-  padding: 18px 10px 12px; color: #e8edf5; font-size: 13px; background: rgb(11, 10, 17);
+  padding: 18px 10px 12px; color: #e8edf5; font-size: calc(13px * var(--hud-fs, 1)); background: rgb(11, 10, 17);
 }
 /* Снизу у телефона полоса «домой» (.hud-phone-bottom-bar, ~47px, поверх приложения) — кнопки над ней. */
 .hud-phone-app-view > .hud-uc-call { padding-bottom: calc(var(--uc-bottom, 47px) + 10px); }
@@ -455,10 +455,10 @@
 }
 .hud-uc-tr-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px 6px; }
 .hud-uc-tr-head svg { width: 16px; height: 16px; color: var(--hud-accent, #8c5ad2); flex: 0 0 auto; }
-.hud-uc-tr-head b { font-size: 14px; overflow-wrap: anywhere; }
-.hud-uc-tr-head small { margin-left: auto; opacity: .6; font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.hud-uc-tr-sum { margin: 0 16px 6px; padding-left: 8px; border-left: 2px solid var(--hud-accent, #8c5ad2); font-size: 12px; opacity: .8; line-height: 1.4; }
-.hud-uc-tr-lines { display: flex; flex-direction: column; gap: 6px; padding: 6px 16px 4px; overflow-y: auto; min-height: 0; font-size: 13px; }
+.hud-uc-tr-head b { font-size: calc(14px * var(--hud-fs, 1)); overflow-wrap: anywhere; }
+.hud-uc-tr-head small { margin-left: auto; opacity: .6; font-size: calc(11px * var(--hud-fs, 1)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hud-uc-tr-sum { margin: 0 16px 6px; padding-left: 8px; border-left: 2px solid var(--hud-accent, #8c5ad2); font-size: calc(12px * var(--hud-fs, 1)); opacity: .8; line-height: 1.4; }
+.hud-uc-tr-lines { display: flex; flex-direction: column; gap: 6px; padding: 6px 16px 4px; overflow-y: auto; min-height: 0; font-size: calc(13px * var(--hud-fs, 1)); }
 /* Звонок: «Позвонить» и «Живой звонок» поровну, «Отмена» под ними. */
 .hud-uc-sheet-btns.is-call { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
 .hud-uc-sheet-btns.is-call .hud-uc-cancel { order: 3; grid-column: 1 / -1; justify-self: center; background: transparent; border-color: transparent; }
@@ -470,7 +470,7 @@
   position: absolute; top: 30px; left: 50%; z-index: 90; transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: 5px; max-width: calc(100% - 24px); box-sizing: border-box;
   padding: 4px 11px 4px 8px; border-radius: 999px; border: 0; cursor: pointer; margin: 0;
-  font: inherit; font-size: 11px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums;
+  font: inherit; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 600; color: #fff; font-variant-numeric: tabular-nums;
   background: linear-gradient(160deg, #34c26a, #1f9d52); box-shadow: 0 4px 14px rgba(31, 157, 82, .45);
   animation: hud-uc-pill-in .35s cubic-bezier(.22, .8, .24, 1) both, hud-uc-pill-glow 2s ease-in-out .35s infinite;
 }

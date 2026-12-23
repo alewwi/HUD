@@ -15,24 +15,24 @@
 @media (hover: hover) and (pointer: fine) { .hud-dream-container .hud-dream-entry:hover { background: color-mix(in srgb, var(--dt) 16%, transparent); box-shadow: 0 0 15px color-mix(in srgb, var(--dt) 20%, transparent); } }
 .hud-dream-entry .hud-dv-type { vertical-align: middle; color: color-mix(in srgb, var(--dt) 55%, var(--hud-text)); }
 :is(.hud-dv, .hud-dream-entry) .hud-v-ico { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.hud-dv-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+.hud-dv-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: calc(12.5px * var(--hud-fs, 1)); }
 .hud-dv-head > b { font-weight: 650; color: var(--hud-text, #e6e6ee); }
 .hud-dv-face {
   flex: none; width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center;
-  font: 700 10px/1 system-ui, sans-serif; font-style: normal; color: #fff;
+  font: 700 calc(10px * var(--hud-fs, 1))/1 system-ui, sans-serif; font-style: normal; color: #fff;
   background: hsl(calc(var(--hud-tone-base, 330) + var(--тон, 0)) 45% 42%);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--dt) 45%, transparent);
 }
 :is(em, i).hud-dv-face { color: #fff; } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-dv-type {
   display: inline-flex; align-items: center; gap: 4px; margin-left: auto; padding: 1px 8px; border-radius: var(--hud-r-chip);
-  font: 600 10.5px/1.6 system-ui, sans-serif; letter-spacing: .05em; text-transform: lowercase;
+  font: 600 calc(10.5px * var(--hud-fs, 1))/1.6 system-ui, sans-serif; letter-spacing: .05em; text-transform: lowercase;
   color: var(--dt); background: var(--dt-bg); border: 1px solid color-mix(in srgb, var(--dt) 40%, transparent);
 }
 .hud-dv-motifs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .hud-dv-motifs > span {
   display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 4px;
-  font: 500 10.5px/1.6 system-ui, sans-serif; color: color-mix(in srgb, var(--dt) 70%, var(--hud-text, #fff));
+  font: 500 calc(10.5px * var(--hud-fs, 1))/1.6 system-ui, sans-serif; color: color-mix(in srgb, var(--dt) 70%, var(--hud-text, #fff));
   background: color-mix(in srgb, var(--dt) 8%, transparent); border: 1px dashed color-mix(in srgb, var(--dt) 35%, transparent);
 }
 
@@ -51,29 +51,29 @@
 }
 .hud-dv-puff::before { left: 18%; width: 46px; height: 30px; }
 .hud-dv-puff::after { left: 46%; width: 60px; height: 36px; top: -16px; }
-.hud-dv-puff p { position: relative; z-index: 1; margin: 0; font: italic 14px/1.55 Georgia, serif; color: var(--hud-text, #ece8f4); }
+.hud-dv-puff p { position: relative; z-index: 1; margin: 0; font: italic calc(14px * var(--hud-fs, 1))/1.55 Georgia, serif; color: var(--hud-text, #ece8f4); }
 .hud-dv-dots { display: flex; gap: 5px; align-items: flex-end; margin-left: 22px; height: 14px; }
 .hud-dv-dots i { display: block; border-radius: 50%; background: color-mix(in srgb, var(--dt) 22%, rgba(255,255,255,.12)); border: 1px solid color-mix(in srgb, var(--dt) 26%, rgba(255,255,255,.1)); }
 .hud-dv-dots i:nth-child(1) { width: 10px; height: 10px; } .hud-dv-dots i:nth-child(2) { width: 7px; height: 7px; } .hud-dv-dots i:nth-child(3) { width: 4px; height: 4px; }
 .hud-dv-note {
   display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-radius: 4px; transform: rotate(-.4deg);
   background: color-mix(in srgb, var(--dt) 9%, rgba(0,0,0,.25)); border-left: 3px solid var(--dt);
-  font-size: 12.5px; line-height: 1.5; color: var(--hud-text, #e6e6ee);
+  font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.5; color: var(--hud-text, #e6e6ee);
 }
 .hud-dv-note .hud-v-ico { color: var(--dt); margin-top: 2px; }
-.hud-dv-note small { display: block; font: 700 9.5px/1.4 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--dt); }
+.hud-dv-note small { display: block; font: 700 calc(9.5px * var(--hud-fs, 1))/1.4 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--dt); }
 
 /* --- Сонник ------------------------------------------------------------------ */
 .hud-dv-book { gap: 0; padding: 4px 0; border-radius: 6px; background: linear-gradient(180deg, rgba(42,34,26,.55), rgba(26,21,17,.55)); border: 1px solid rgba(212,185,138,.22); }
 .hud-dv-entry { padding: 12px 16px 14px; }
 .hud-dv-entry + .hud-dv-entry { border-top: 1px solid rgba(212,185,138,.16); }
 .hud-dv-entry header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.hud-dv-word { display: inline-flex; align-items: center; gap: 6px; font: 700 15px/1.3 Georgia, serif; letter-spacing: .14em; text-transform: uppercase; color: var(--dt); }
-.hud-dv-meta { font: italic 11.5px/1.4 Georgia, serif; color: rgba(230,215,185,.6); }
-.hud-dv-see { margin-top: 3px; font: italic 11.5px/1.4 Georgia, serif; color: rgba(230,215,185,.55); }
+.hud-dv-word { display: inline-flex; align-items: center; gap: 6px; font: 700 calc(15px * var(--hud-fs, 1))/1.3 Georgia, serif; letter-spacing: .14em; text-transform: uppercase; color: var(--dt); }
+.hud-dv-meta { font: italic calc(11.5px * var(--hud-fs, 1))/1.4 Georgia, serif; color: rgba(230,215,185,.6); }
+.hud-dv-see { margin-top: 3px; font: italic calc(11.5px * var(--hud-fs, 1))/1.4 Georgia, serif; color: rgba(230,215,185,.55); }
 .hud-dv-see span { text-decoration: underline dotted; text-underline-offset: 2px; }
-.hud-dv-tale { margin: 8px 0 0; font: 14px/1.6 Georgia, serif; color: rgba(240,230,210,.92); text-indent: 1.2em; }
-.hud-dv-gloss { margin: 8px 0 0; font: 13px/1.55 Georgia, serif; color: rgba(240,230,210,.78); }
+.hud-dv-tale { margin: 8px 0 0; font: calc(14px * var(--hud-fs, 1))/1.6 Georgia, serif; color: rgba(240,230,210,.92); text-indent: 1.2em; }
+.hud-dv-gloss { margin: 8px 0 0; font: calc(13px * var(--hud-fs, 1))/1.55 Georgia, serif; color: rgba(240,230,210,.78); }
 .hud-dv-gloss b { font-variant: small-caps; color: var(--dt); letter-spacing: .04em; }
 .hud-dv-entry .hud-dv-word::first-letter { font-size: 1.25em; }
 
@@ -99,14 +99,14 @@
 }
 .hud-dv-sky .hud-dv-head { position: relative; padding-right: 40px; }
 .hud-dv-sky .hud-dv-type { margin-left: 0; }
-.hud-dv-sky .hud-dv-tale { position: relative; margin: 10px 0 0; font: italic 14px/1.55 Georgia, serif; color: #e7e9f6; }
+.hud-dv-sky .hud-dv-tale { position: relative; margin: 10px 0 0; font: italic calc(14px * var(--hud-fs, 1))/1.55 Georgia, serif; color: #e7e9f6; }
 .hud-dv-sky .hud-dv-motifs { position: relative; }
 .hud-dv-fog { position: relative; margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
-.hud-dv-fog small { display: inline-flex; align-items: center; gap: 4px; font: 700 9.5px/1.4 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--dt); }
-.hud-dv-fog p { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: #dfe2f2; filter: blur(5px); transition: filter .6s ease; }
+.hud-dv-fog small { display: inline-flex; align-items: center; gap: 4px; font: 700 calc(9.5px * var(--hud-fs, 1))/1.4 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--dt); }
+.hud-dv-fog p { margin: 4px 0 0; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5; color: #dfe2f2; filter: blur(5px); transition: filter .6s ease; }
 .hud-dv-fog-veil {
   position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit;
-  font: italic 12px/1.3 Georgia, serif; color: rgba(225,230,255,.75);
+  font: italic calc(12px * var(--hud-fs, 1))/1.3 Georgia, serif; color: rgba(225,230,255,.75);
   background: linear-gradient(90deg, rgba(160,170,220,.10), rgba(160,170,220,.18), rgba(160,170,220,.10));
   transition: opacity .6s ease;
 }
@@ -151,8 +151,8 @@
 .hud-dv-quill path:first-child { fill: color-mix(in srgb, var(--dt) 34%, #e9e2d4); stroke: rgba(50,35,30,.4); stroke-width: .6; opacity: .92; }
 .hud-dv-quill path:last-child { fill: none; stroke: rgba(40,30,30,.55); stroke-width: .8; stroke-linecap: round; }
 .hud-dv-catch .hud-dv-type { margin-left: 0; }
-.hud-dv-catch .hud-dv-tale { margin: 8px 0 0; text-indent: 0; font: italic 14px/1.55 Georgia, serif; color: var(--hud-text, #ece8f4); }
-.hud-dv-verdict { margin: 6px 0 0; font: 11.5px/1.4 system-ui, sans-serif; letter-spacing: .02em; color: color-mix(in srgb, var(--dt) 75%, var(--hud-text, #fff)); opacity: .85; }
+.hud-dv-catch .hud-dv-tale { margin: 8px 0 0; text-indent: 0; font: italic calc(14px * var(--hud-fs, 1))/1.55 Georgia, serif; color: var(--hud-text, #ece8f4); }
+.hud-dv-verdict { margin: 6px 0 0; font: calc(11.5px * var(--hud-fs, 1))/1.4 system-ui, sans-serif; letter-spacing: .02em; color: color-mix(in srgb, var(--dt) 75%, var(--hud-text, #fff)); opacity: .85; }
 .hud-dv-verdict::before { content: '— '; }
 .hud-dv-catch .hud-dv-motifs { clear: none; }
 .hud-dv-catch .hud-dv-note { margin-top: 10px; clear: both; }
@@ -251,10 +251,10 @@
 /* Просто сон — из облака всплывают сонные «z». */
 .hud-dv-cloud.t-dream .hud-dv-fx { overflow: visible; }
 .hud-dv-cloud.t-dream .hud-dv-fx::before, .hud-dv-cloud.t-dream .hud-dv-fx::after {
-  content: 'z'; right: 14%; top: 10px; font: italic 700 13px/1 Georgia, serif; color: var(--dt); opacity: .35;
+  content: 'z'; right: 14%; top: 10px; font: italic 700 calc(13px * var(--hud-fs, 1))/1 Georgia, serif; color: var(--dt); opacity: .35;
   animation: hud-dv-zz 2.8s ease-out infinite; animation-play-state: paused;
 }
-.hud-dv-cloud.t-dream .hud-dv-fx::after { content: 'Z'; right: 8%; font-size: 17px; animation-delay: -1.4s; }
+.hud-dv-cloud.t-dream .hud-dv-fx::after { content: 'Z'; right: 8%; font-size: calc(17px * var(--hud-fs, 1)); animation-delay: -1.4s; }
 @keyframes hud-dv-zz { 0% { translate: 0 8px; opacity: 0; } 25% { opacity: .9; } 100% { translate: 10px -22px; opacity: 0; } }
 
 .hud-dv-cloud.fx-active :is(.hud-dv-puff, .hud-dv-dots i), .hud-dv-cloud.fx-active .hud-dv-fx::before, .hud-dv-cloud.fx-active .hud-dv-fx::after { animation-play-state: running; }

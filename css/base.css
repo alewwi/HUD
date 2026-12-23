@@ -8,7 +8,7 @@
    Подключается из style.css через @import. Порядок подключения менять
    нельзя: каскад здесь держится на нём. */
 /* hud-manager/style.css (v19.33 - Mobile Safe Blur & Toast UI) */
-@import url('https://fonts.googleapis.com/css2?family=Alice&family=Amatic+SC&family=Bad+Script&family=Caveat&family=Comfortaa&family=Cormorant+Garamond&family=Eczar&family=Exo+2&family=Jura&family=Kelly+Slab&family=Kurale&family=Lora&family=Marck+Script&family=Montserrat&family=Neucha&family=Nunito&family=Open+Sans&family=Oswald&family=Pacifico&family=Pangolin&family=Philosopher&family=Playfair+Display&family=Press+Start+2P&family=Roboto&family=Rubik+Mono+One&family=Russo+One&family=Unbounded&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alice&family=Amatic+SC&family=Bad+Script&family=Caveat&family=Comfortaa&family=Cormorant+Garamond&family=Exo+2&family=Jura&family=Kelly+Slab&family=Kurale&family=Lora&family=Marck+Script&family=Montserrat&family=Neucha&family=Nunito&family=Open+Sans&family=Oswald&family=Pacifico&family=Pangolin&family=Philosopher&family=Playfair+Display&family=Press+Start+2P&family=Roboto&family=Rubik+Mono+One&family=Russo+One&family=Unbounded&family=Forum&family=Noto+Serif&family=PT+Mono&family=Ruslan+Display&family=Underdog&family=Yeseva+One&family=Yuji+Syuku&display=swap');
 :root {
     --hud-bg: rgba(15, 15, 20, 0.15); 
     --hud-header-bg: rgba(15, 15, 20, 0.25);
@@ -304,8 +304,8 @@
 .hud-toast.error .hud-toast-icon { color: #ff4d4d; }
 
 .hud-toast-content { display: flex; flex-direction: column; gap: 4px; }
-.hud-toast-title { font-weight: bold; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; }
-.hud-toast-msg { font-size: 13px; color: rgba(255,255,255,0.7); }
+.hud-toast-title { font-weight: bold; font-size: calc(14px * var(--hud-fs, 1)); letter-spacing: 0.5px; text-transform: uppercase; }
+.hud-toast-msg { font-size: calc(13px * var(--hud-fs, 1)); color: rgba(255,255,255,0.7); }
 
 @keyframes hud-spin { 100% { transform: rotate(360deg); } }
 /* Удаляем старые hud-toast-slide-in и hud-toast-slide-out и вставляем эти: */
@@ -1816,7 +1816,7 @@
   opacity: .4; cursor: help; flex: 0 0 auto;
   /* Своя точка отсчёта для кегля: у подписи поля и у вкладки он разный,
      а знак должен выглядеть одинаково и там, и там. */
-  font-size: 10px; line-height: 1; font-weight: 700;
+  font-size: calc(10px * var(--hud-fs, 1)); line-height: 1; font-weight: 700;
   transition: opacity .15s ease, background-color .15s ease, color .15s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -1849,12 +1849,12 @@
 }
 /* На узком экране знак чуть крупнее: иначе в кружке он почти не читается. */
 @media (max-width: 600px) {
-  .hud-help-mark { width: 16px; height: 16px; font-size: 11px; }
+  .hud-help-mark { width: 16px; height: 16px; font-size: calc(11px * var(--hud-fs, 1)); }
   .hud-help-mark::after { inset: -8px; }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
-  .hud-help-mark { width: 16px; height: 16px; font-size: 11px; }
+  .hud-help-mark { width: 16px; height: 16px; font-size: calc(11px * var(--hud-fs, 1)); }
   .hud-help-mark::after { inset: -8px; }
 } }
 /* cq ↑ */
@@ -1878,7 +1878,7 @@
 .hud-tab-hint[hidden], .hud-hint[hidden] { display: none; }
 .hud-tab-hint.is-open, .hud-hint.is-open { opacity: 1; }
 .hud-hint-inner {
-  padding: 10px 12px; font-size: 12.5px; line-height: 1.5;
+  padding: 10px 12px; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.5;
 }
 .hud-hint-title {
   font-weight: 700; color: var(--hud-accent-text, var(--hud-accent)); margin-bottom: 5px;
@@ -1902,7 +1902,7 @@
 
 .hud-header-info { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
 .hud-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--hud-accent); flex-shrink: 0; }
-.hud-avatar-placeholder { width: 48px; height: 48px; border-radius: 50%; background: var(--hud-card-inner-bg); display: flex; align-items: center; justify-content: center; font-size: 20px; border: 2px solid var(--hud-accent); flex-shrink: 0; }
+.hud-avatar-placeholder { width: 48px; height: 48px; border-radius: 50%; background: var(--hud-card-inner-bg); display: flex; align-items: center; justify-content: center; font-size: calc(20px * var(--hud-fs, 1)); border: 2px solid var(--hud-accent); flex-shrink: 0; }
 .hud-avatar-placeholder.hud-avatar-user { font-size: 0; }
 .hud-avatar-placeholder.hud-avatar-user::before {
     content: ''; width: 20px; height: 20px; border-radius: 50%; background: var(--hud-text-muted);
@@ -2743,7 +2743,7 @@
 .hud-diary-stamp {
     display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; vertical-align: 1px;
     padding: 1px 7px 1px 5px; border-radius: 3px; max-width: 62%;
-    font: 600 10px/1.5 system-ui, sans-serif; letter-spacing: .04em; text-transform: lowercase;
+    font: 600 calc(10px * var(--hud-fs, 1))/1.5 system-ui, sans-serif; letter-spacing: .04em; text-transform: lowercase;
     color: var(--dm); border: 1px solid color-mix(in srgb, var(--dm) 55%, transparent);
     background: color-mix(in srgb, var(--dm) 12%, transparent);
     transform: rotate(-1.5deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -3514,7 +3514,7 @@
     .hud-news-article .article-text.article-text-columns { column-count: 1; column-rule: none; }
     .hud-ads-grid { grid-template-columns: 1fr; }
     .hud-toast { min-width: auto; width: 90vw; }
-    #hud-keep-count, #hud-regen-context { font-size: 16px; }
+    #hud-keep-count, #hud-regen-context { font-size: calc(16px * var(--hud-fs, 1)); }
     
     .hud-scene-time-group, .hud-weather-item, .hud-mood-item, .hud-scene-atm {
         box-shadow: none;
@@ -3552,7 +3552,7 @@
     .hud-news-article .article-text.article-text-columns { column-count: 1; column-rule: none; }
     .hud-ads-grid { grid-template-columns: 1fr; }
     .hud-toast { min-width: auto; width: 90vw; }
-    #hud-keep-count, #hud-regen-context { font-size: 16px; }
+    #hud-keep-count, #hud-regen-context { font-size: calc(16px * var(--hud-fs, 1)); }
     
     .hud-scene-time-group, .hud-weather-item, .hud-mood-item, .hud-scene-atm {
         box-shadow: none;
@@ -4057,6 +4057,17 @@
    ========================================= */
 
 /* Применение шрифтов и размеров ко всем блокам */
+/* Множитель размера текста. Все размеры в px в стилях записаны как calc(Npx * var(--hud-fs, 1)):
+   в карточке его ведёт «Размер текста», в телефоне — его собственный размер, вне их он равен 1.
+   На рисунках (svg) — 1: подпись внутри рисунка не должна вылезать из него. */
+.hud-os-card { --hud-fs: var(--hud-textk-card, 1); }
+.hud-phone-emulator { --hud-fs: var(--hud-textk-phone, 1); }
+/* Размеры в em телефон брал у карточки: база своя, 14px как и была. */
+.hud-os-card .hud-phone-emulator { font-size: calc(14px * var(--hud-fs)); }
+:is(.hud-os-card, .hud-phone-emulator) svg { --hud-fs: 1; }
+:is(.hud-os-card, .hud-phone-emulator) {
+  --hud-fs-xs: calc(10px * var(--hud-fs)); --hud-fs-sm: calc(11px * var(--hud-fs)); --hud-fs-md: calc(12px * var(--hud-fs)); --hud-fs-lg: calc(13px * var(--hud-fs));
+}
 .hud-os-card { font-family: var(--hud-font-main) !important; font-size: var(--hud-font-size-main) !important; background: var(--hud-bg) !important; }
 .hud-title, .hud-key-label, .hud-pill-label, .hud-phone-name { font-family: var(--hud-font-headers) !important; font-size: var(--hud-font-size-headers) !important; }
 .hud-time-display { font-family: var(--hud-font-clock) !important; font-size: var(--hud-font-size-clock) !important; color: var(--hud-clock-color) !important; }
@@ -4398,16 +4409,16 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-phone-unlocked > .hud-phone-home-wrap > .hud-phone-home-screen::-webkit-scrollbar { width:0; height:0; }
 .hud-phone-lockscreen { display:flex; flex-direction:column; align-items:center; padding:18px 18px 30px; text-align:center; }
 .hud-phone-statusline,
-.hud-phone-top-status { display:flex; justify-content:space-between; width:100%; box-sizing:border-box; font-size:11px; color:rgba(255,255,255,.82); }
-.hud-phone-lock-time { margin-top:96px; font-size:72px; line-height:.95; font-weight:300; letter-spacing:-4px; color:#fff; text-shadow:0 4px 30px rgba(0,0,0,.4); }
-.hud-phone-lock-day { margin-top:8px; font-size:15px; color:rgba(255,255,255,.8); }
+.hud-phone-top-status { display:flex; justify-content:space-between; width:100%; box-sizing:border-box; font-size:calc(11px * var(--hud-fs, 1)); color:rgba(255,255,255,.82); }
+.hud-phone-lock-time { margin-top:96px; font-size:calc(72px * var(--hud-fs, 1)); line-height:.95; font-weight:300; letter-spacing:-4px; color:#fff; text-shadow:0 4px 30px rgba(0,0,0,.4); }
+.hud-phone-lock-day { margin-top:8px; font-size:calc(15px * var(--hud-fs, 1)); color:rgba(255,255,255,.8); }
 .hud-phone-lock-notifications { width:100%; margin-top:34px; display:flex; flex-direction:column; gap:8px; }
 .hud-phone-lock-notice { text-align:left; padding:10px 12px; border:1px solid rgba(255,255,255,.14); border-radius:15px; background:rgba(15,18,25,.46); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 8px 22px rgba(0,0,0,.22); }
 /* Только подпись приложения: аватарка — тоже span, и правило делало её бледной, мелкой и без центровки. */
-.hud-phone-lock-notice > span:not(.hud-phone-lock-face) { display:block; font-size:10px; text-transform:uppercase; opacity:.6; }
-.hud-phone-lock-notice b { display:block; font-size:12px; margin-top:2px; }
-.hud-phone-lock-notice small { display:block; font-size:11px; opacity:.8; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.hud-phone-lock-notice em { margin-top:-14px; font-size:9px; opacity:.5; font-style:normal; }
+.hud-phone-lock-notice > span:not(.hud-phone-lock-face) { display:block; font-size:calc(10px * var(--hud-fs, 1)); text-transform:uppercase; opacity:.6; }
+.hud-phone-lock-notice b { display:block; font-size:calc(12px * var(--hud-fs, 1)); margin-top:2px; }
+.hud-phone-lock-notice small { display:block; font-size:calc(11px * var(--hud-fs, 1)); opacity:.8; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hud-phone-lock-notice em { margin-top:-14px; font-size:calc(9px * var(--hud-fs, 1)); opacity:.5; font-style:normal; }
 
 .hud-phone-unlocked { display:none; flex-direction:column; }
 .hud-phone-emulator.unlocked .hud-phone-unlocked { display:flex; }
@@ -4437,7 +4448,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-phone-lock-notifications { flex:0 1 auto; min-height:0; overflow-y:auto; scrollbar-width:none; }
 .hud-phone-lock-notifications::-webkit-scrollbar { width:0; height:0; }
 .hud-phone-lock-notifications > * { flex-shrink:0; }
-.hud-phone-lock-empty { margin-top:10px; font-size:11px; opacity:.62; }
+.hud-phone-lock-empty { margin-top:10px; font-size:calc(11px * var(--hud-fs, 1)); opacity:.62; }
 /* Время в углу карточки. В прежней вёрстке оно было float-ом с отрицательным
    margin — при другом порядке элементов такой приём вылезает за карточку,
    поэтому ставим его абсолютно и освобождаем под него поле справа. */
@@ -4460,7 +4471,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   transform:rotate(45deg);
   animation:hud-lock-arrow 2.4s ease-in-out infinite;
 }
-.hud-phone-lock-hint { font-size:11px; opacity:.6; letter-spacing:.02em; }
+.hud-phone-lock-hint { font-size:calc(11px * var(--hud-fs, 1)); opacity:.6; letter-spacing:.02em; }
 .hud-phone-lock-bar { width:108px; height:4px; border-radius:4px; background:rgba(255,255,255,.5); }
 /* Стрелка ходит вверх по повёрнутой оси: после rotate(45deg) сдвиг
    (-3,-3) даёт ровно вертикальное движение вверх примерно на 4px. */
@@ -4476,17 +4487,17 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-phone-home-wrap { flex:1; min-height:0; overflow:hidden; position:relative; }
 .hud-phone-home-screen { min-height:540px; padding:22px 18px 70px; }
 .hud-phone-home-notice { display:flex; flex-direction:column; gap:7px; margin-bottom:18px; }
-.hud-phone-home-notice > div { display:grid; grid-template-columns:auto 1fr auto; gap:7px; align-items:center; padding:7px 9px; border-radius:13px; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.1); font-size:10px; }
+.hud-phone-home-notice > div { display:grid; grid-template-columns:auto 1fr auto; gap:7px; align-items:center; padding:7px 9px; border-radius:13px; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.1); font-size:calc(10px * var(--hud-fs, 1)); }
 .hud-phone-home-notice span { opacity:.7; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .hud-phone-home-notice small { opacity:.45; }
 .hud-phone-app-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px 12px; }
 .hud-phone-app { border:0; background:transparent; color:#fff; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; min-width:0; }
-.hud-phone-app > span { width:54px; height:54px; display:flex; align-items:center; justify-content:center; border-radius:16px; font-size:26px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+.hud-phone-app > span { width:54px; height:54px; display:flex; align-items:center; justify-content:center; border-radius:16px; font-size:calc(26px * var(--hud-fs, 1)); background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
 @media (hover: hover) and (pointer: fine) { .hud-phone-app:hover > span { transform:translateY(-2px) scale(1.04); background:rgba(255,255,255,.19); } }
-.hud-phone-app small { font-size:10px; opacity:.85; }
+.hud-phone-app small { font-size:calc(10px * var(--hud-fs, 1)); opacity:.85; }
 .hud-phone-app-view { display:none; position:absolute; inset:0; padding:10px 12px 55px; --hud-av-pt:10px; --hud-av-px:12px; overflow:auto; background:rgba(5,7,12,.48); }
 .hud-phone-app-view.active { display:block; }
-.hud-phone-app-title { font-weight:700; font-size:16px; padding:4px 2px 12px; }
+.hud-phone-app-title { font-weight:700; font-size:calc(16px * var(--hud-fs, 1)); padding:4px 2px 12px; }
 /* Нижняя панель обязана быть выше экрана приложения (z-index:40):
    home-wrap не создаёт своего контекста наложения, поэтому панель и
    экран конкурируют напрямую. При z-index:10 открытое приложение
@@ -4496,11 +4507,11 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-phone-chat-list { overflow-x:auto; padding-bottom:8px; margin-bottom:8px; }
 
 .hud-phone-section { margin-bottom:14px; }
-.hud-phone-section h4 { margin:4px 0 8px; font-size:11px; text-transform:uppercase; letter-spacing:.08em; opacity:.55; }
+.hud-phone-section h4 { margin:4px 0 8px; font-size:calc(11px * var(--hud-fs, 1)); text-transform:uppercase; letter-spacing:.08em; opacity:.55; }
 .hud-phone-contact, .hud-phone-search-row { display:flex; gap:9px; margin-bottom:6px; border:1px solid rgba(255,255,255,.08); border-radius:12px; }
 .hud-phone-contact>div, .hud-phone-search-row { min-width:0; flex:1; }
-.hud-phone-contact b { font-size:11px; }
-.hud-phone-search-row small { display:block; font-size:9px; opacity:.5; margin-top:2px; }
+.hud-phone-contact b { font-size:calc(11px * var(--hud-fs, 1)); }
+.hud-phone-search-row small { display:block; font-size:calc(9px * var(--hud-fs, 1)); opacity:.5; margin-top:2px; }
 
 .hud-phone-contacts { grid-template-columns:repeat(3,1fr); }
 .hud-phone-contact { margin:0; flex-direction:column; align-items:flex-start; }
@@ -4522,17 +4533,17 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 
 @media (max-width:600px) {
   .hud-phone-emulator { --hud-ph: var(--hud-phone-h-narrow, 520px); --hud-ph-mode: narrow; }
-  .hud-phone-lock-time { margin-top:72px; font-size:58px; }
+  .hud-phone-lock-time { margin-top:72px; font-size:calc(58px * var(--hud-fs, 1)); }
   .hud-phone-home-screen { min-height:490px; padding-left:12px; padding-right:12px; }
-  .hud-phone-app > span { width:48px; height:48px; font-size:23px; }
+  .hud-phone-app > span { width:48px; height:48px; font-size:calc(23px * var(--hud-fs, 1)); }
   .hud-phone-contacts { grid-template-columns:1fr; }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
   .hud-phone-emulator { --hud-ph: var(--hud-phone-h-narrow, 520px); --hud-ph-mode: narrow; }
-  .hud-phone-lock-time { margin-top:72px; font-size:58px; }
+  .hud-phone-lock-time { margin-top:72px; font-size:calc(58px * var(--hud-fs, 1)); }
   .hud-phone-home-screen { min-height:490px; padding-left:12px; padding-right:12px; }
-  .hud-phone-app > span { width:48px; height:48px; font-size:23px; }
+  .hud-phone-app > span { width:48px; height:48px; font-size:calc(23px * var(--hud-fs, 1)); }
   .hud-phone-contacts { grid-template-columns:1fr; }
 } }
 /* cq ↑ */
@@ -4701,12 +4712,12 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     background: rgba(140,90,210,.16);
     border: 1px solid rgba(196,181,253,.20);
     box-shadow: inset 0 0 14px rgba(140,90,210,.12), 0 0 18px rgba(140,90,210,.10);
-    font-size: 16px;
+    font-size: calc(16px * var(--hud-fs, 1));
 }
 .hud-rel-heading strong {
     display: block;
     color: #f7efff;
-    font-size: 12px;
+    font-size: calc(12px * var(--hud-fs, 1));
     line-height: 1.1;
     letter-spacing: .03em;
 }
@@ -4714,7 +4725,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     display: block;
     margin-top: 3px;
     color: rgba(226,232,240,.52);
-    font-size: 9px;
+    font-size: calc(9px * var(--hud-fs, 1));
     white-space: nowrap;
 }
 .hud-rel-graph-close {
@@ -4730,7 +4741,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     border-radius: 999px;
     background: rgba(15,23,42,.72);
     color: #f5d0fe;
-    font-size: 12px;
+    font-size: calc(12px * var(--hud-fs, 1));
     cursor: pointer;
     z-index: 20;
 }
@@ -4788,7 +4799,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-rel-edge.hud-rel-other { stroke: rgba(215,200,247,.68); }
 .hud-rel-edge-label {
     fill: rgba(242,236,255,.92);
-    font-size: 10px;
+    font-size: calc(10px * var(--hud-fs, 1));
     font-family: inherit;
     font-weight: 700;
     letter-spacing: .01em;
@@ -4838,9 +4849,9 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-rel-node.is-dimmed,
 .hud-rel-graph.is-focused .hud-rel-node:not(.is-focused):not(.is-active-line) { opacity: .17; }
 .hud-rel-node.is-active-line { opacity: .94; }
-.hud-rel-initials { fill: #fff; font-size: 14px; font-weight: 800; font-family: inherit; pointer-events: none; }
-.hud-rel-name { fill: #f5f1ff; font-size: 10px; font-weight: 700; font-family: inherit; pointer-events: none; }
-.hud-rel-role { fill: rgba(226,232,240,.48); font-size: 7px; font-weight: 700; letter-spacing: .12em; font-family: inherit; pointer-events: none; }
+.hud-rel-initials { fill: #fff; font-size: calc(14px * var(--hud-fs, 1)); font-weight: 800; font-family: inherit; pointer-events: none; }
+.hud-rel-name { fill: #f5f1ff; font-size: calc(10px * var(--hud-fs, 1)); font-weight: 700; font-family: inherit; pointer-events: none; }
+.hud-rel-role { fill: rgba(226,232,240,.48); font-size: calc(7px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .12em; font-family: inherit; pointer-events: none; }
 .hud-rel-node-pill { fill: rgba(9,11,19,.62); stroke: rgba(255,255,255,.07); pointer-events: none; }
 .hud-rel-ring { stroke: rgba(255,255,255,.52); stroke-width: 1.6; }
 .hud-rel-node.is-user .hud-rel-ring { stroke: rgba(255,255,255,.88); stroke-width: 2; }
@@ -4876,7 +4887,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     gap: 5px;
     color: rgba(226,232,240,.62);
     font: inherit;
-    font-size: 8px;
+    font-size: calc(8px * var(--hud-fs, 1));
     white-space: nowrap;
     padding: 4px 8px;
     border: 1px solid rgba(255,255,255,.07);
@@ -4916,7 +4927,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 }
 .hud-rel-inspector-main {
     color: #f8f2ff;
-    font-size: 9px;
+    font-size: calc(9px * var(--hud-fs, 1));
     font-weight: 800;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -4931,7 +4942,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-rel-inspector-sub {
     margin-top: 3px;
     color: rgba(226,232,240,.54);
-    font-size: 8px;
+    font-size: calc(8px * var(--hud-fs, 1));
     line-height: 1.4;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -4973,8 +4984,8 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     .hud-rel-inspector { min-height: 46px; }
     .hud-rel-inspector { display: block; }
     
-    .hud-rel-heading strong { font-size: 11px; }
-    .hud-rel-heading small { font-size: 8px; }
+    .hud-rel-heading strong { font-size: calc(11px * var(--hud-fs, 1)); }
+    .hud-rel-heading small { font-size: calc(8px * var(--hud-fs, 1)); }
     
     .hud-rel-graph.is-expanded .hud-rel-stage { min-height: 330px; }
 }
@@ -5023,7 +5034,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   box-shadow: 0 0 0 3px rgba(94,234,212,.10);
 }
 .hud-route-pin i {
-  font-style: normal; font-size: 9px; font-weight: 700; color: #99f6e4; line-height: 1;
+  font-style: normal; font-size: calc(9px * var(--hud-fs, 1)); font-weight: 700; color: #99f6e4; line-height: 1;
 }
 .hud-route-info { min-width: 0; }
 .hud-route-same { opacity: .55; font-weight: 400; }
@@ -6060,7 +6071,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     stroke-width: 16px;
 }
 .hud-rel-edge-label[data-rel-bidir="true"] {
-    font-size: 9px;
+    font-size: calc(9px * var(--hud-fs, 1));
 }
 
 /* The small circles attached to relation lines: lighter, smaller, and easier
@@ -6079,7 +6090,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     vector-effect: non-scaling-stroke;
 }
 .hud-rel-edge-badge text {
-    font-size: 6.5px;
+    font-size: calc(6.5px * var(--hud-fs, 1));
     dominant-baseline: central;
 }
 
@@ -6109,12 +6120,12 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
    графе и в строке под ним по нажатию; имена — крупнее, чтобы читались. */
 @media (max-width: 600px) {
     .hud-rel-graph:not(.is-expanded) .hud-rel-edge-label, .hud-rel-graph:not(.is-expanded) .hud-rel-role { display: none; }
-    .hud-rel-graph:not(.is-expanded) .hud-rel-name { font-size: 26px; }
+    .hud-rel-graph:not(.is-expanded) .hud-rel-name { font-size: calc(26px * var(--hud-fs, 1)); }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
     .hud-rel-graph:not(.is-expanded) .hud-rel-edge-label, .hud-rel-graph:not(.is-expanded) .hud-rel-role { display: none; }
-    .hud-rel-graph:not(.is-expanded) .hud-rel-name { font-size: 26px; }
+    .hud-rel-graph:not(.is-expanded) .hud-rel-name { font-size: calc(26px * var(--hud-fs, 1)); }
 } }
 /* cq ↑ */
 /* Средняя карточка (до ~760px): граф 1000px сжат вдвое, и подписи двух
@@ -6134,13 +6145,13 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
         height: min(52vh, 440px);
     }
     .hud-rel-edge-label[data-rel-bidir="true"] {
-        font-size: 8px;
+        font-size: calc(8px * var(--hud-fs, 1));
     }
     .hud-rel-edge-dot {
         r: 7px;
     }
     .hud-rel-edge-badge text {
-        font-size: 6px;
+        font-size: calc(6px * var(--hud-fs, 1));
     }
 }
 
@@ -6190,7 +6201,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     -webkit-overflow-scrolling: touch;
     padding-right: 6px;
     color: rgba(226,232,240,.78);
-    font-size: 12px;
+    font-size: calc(12px * var(--hud-fs, 1));
     line-height: 1.45;
 }
 .hud-memory-body.hud-memory-scroll > .hud-row { min-width: 0; width: 100%; }
@@ -6249,7 +6260,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 }
 
 .hud-phone-top-status { padding-top: 26px; letter-spacing: .02em; }
-.hud-phone-status-glyphs { display: inline-flex; align-items: center; font-size: 10px; }
+.hud-phone-status-glyphs { display: inline-flex; align-items: center; font-size: calc(10px * var(--hud-fs, 1)); }
 
 /* Иконки приложений: свой цвет каждому + отклик на нажатие. */
 .hud-phone-app > span {
@@ -6280,7 +6291,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   position: absolute; top: -5px; right: -5px;
   min-width: 18px; height: 18px; padding: 0 5px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 10px; font-style: normal; font-weight: 700;
+  font-size: calc(10px * var(--hud-fs, 1)); font-style: normal; font-weight: 700;
   border-radius: 999px; border: 2px solid rgba(10,10,14,.95);
   background: var(--hud-badge, #ff3b30); color: #fff;
 }
@@ -6335,13 +6346,13 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   width: 44px; height: 44px; flex: 0 0 44px;
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%;
-  font-weight: 800; font-size: 17px; color: #fff;
+  font-weight: 800; font-size: calc(17px * var(--hud-fs, 1)); color: #fff;
   text-shadow: 0 1px 3px rgba(0,0,0,.55);
   box-shadow: 0 4px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22);
 }
 .hud-phone-chat-group {
   position: absolute; right: -2px; bottom: -2px;
-  font-size: 9px; font-style: normal;
+  font-size: calc(9px * var(--hud-fs, 1)); font-style: normal;
   width: 17px; height: 17px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   background: rgba(12,12,18,.95);
@@ -6359,11 +6370,11 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 }
 
 .hud-phone-chat-side { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
-.hud-phone-chat-side em { font-style: normal; font-size: 10.5px; opacity: .5; }
+.hud-phone-chat-side em { font-style: normal; font-size: calc(10.5px * var(--hud-fs, 1)); opacity: .5; }
 .hud-phone-chat-side .hud-unread-badge {
   min-width: 19px; height: 19px; padding: 0 6px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 10.5px; font-style: normal; font-weight: 700;
+  font-size: calc(10.5px * var(--hud-fs, 1)); font-style: normal; font-weight: 700;
   border-radius: 999px; background: var(--hud-badge, #ff3b30); color: #fff;
   box-shadow: 0 2px 7px color-mix(in srgb, var(--hud-badge, #ff3b30) 55%, transparent);
 }
@@ -6376,7 +6387,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-phone-back {
   display: inline-flex; align-items: center; justify-content: center;
   width: 26px; height: 26px; border-radius: 50%;
-  cursor: pointer; font-size: 16px;
+  cursor: pointer; font-size: calc(16px * var(--hud-fs, 1));
   transition: background .15s ease, transform .12s ease;
 }
 @media (hover: hover) and (pointer: fine) { .hud-phone-back:hover { background: rgba(255,255,255,.1); } }
@@ -6388,7 +6399,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
    в верхней плашке телефона и спорил с владельцем открытого чата. */
 .hud-phone-app-owner {
   margin-left: auto;
-  font-size: 10.5px; font-weight: 500;
+  font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 500;
   color: rgba(226,232,240,.45);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 55%;
 }
@@ -6653,7 +6664,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 /* Запрос в поиске — целая мысль персонажа, и самое важное в нём обычно
    в конце. Многоточие съедало ровно её, поэтому показываем целиком. */
 .hud-g-query {
-  flex: 1; min-width: 0; font-size: 11px; line-height: 1.35;
+  flex: 1; min-width: 0; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35;
   white-space: normal; overflow-wrap: anywhere;
   color: rgba(232,236,244,.9);
 }
@@ -6673,7 +6684,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-google-bar {
   display: flex; align-items: center; gap: 10px;
 }
-.hud-g-hint { flex: 1; min-width: 0; font-size: 11px; opacity: .55; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-g-hint { flex: 1; min-width: 0; font-size: calc(11px * var(--hud-fs, 1)); opacity: .55; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-g-tools { display: flex; gap: 10px; flex: 0 0 auto; }
 .hud-g-history h4 { opacity: .55; font-weight: 600; letter-spacing: .3px; }
 .hud-phone-empty-icon .hud-g-ico { width: 26px; height: 26px; opacity: .4; }
@@ -6692,10 +6703,10 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   color: rgba(226,232,240,.42);
 }
 .hud-phone-empty-app .hud-phone-empty-icon {
-  font-size: 34px; opacity: .5;
+  font-size: calc(34px * var(--hud-fs, 1)); opacity: .5;
   filter: drop-shadow(0 4px 12px rgba(0,0,0,.5));
 }
-.hud-phone-empty-line { font-size: 12px; }
+.hud-phone-empty-line { font-size: calc(12px * var(--hud-fs, 1)); }
 
 /* Сводка на домашнем экране — карточка, а не строка. */
 .hud-phone-home-notice {
@@ -7383,7 +7394,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 }
 .hud-phone-notif-head {
   display: flex; align-items: center; justify-content: space-between;
-  font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase;
+  font-size: calc(10.5px * var(--hud-fs, 1)); letter-spacing: .04em; text-transform: uppercase;
   color: rgba(226,232,240,.5);
 }
 
@@ -7416,7 +7427,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   width: 34px; height: 34px; flex: 0 0 34px;
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%;
-  font-weight: 800; font-size: 14px; color: #fff;
+  font-weight: 800; font-size: calc(14px * var(--hud-fs, 1)); color: #fff;
   text-shadow: 0 1px 3px rgba(0,0,0,.6);
   box-shadow: 0 3px 9px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22);
 }
@@ -7428,19 +7439,19 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 }
 /* В групповом чате рядом с названием — кто именно написал. */
 .hud-phone-notif-body b em {
-  font-style: normal; font-weight: 500; font-size: 10.5px;
+  font-style: normal; font-weight: 500; font-size: calc(10.5px * var(--hud-fs, 1));
   color: rgba(226,232,240,.45);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .hud-phone-notif-body small {
-  font-size: 11.5px; line-height: 1.35;
+  font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   overflow: hidden;
 }
 .hud-phone-notif-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
-.hud-phone-notif-meta em { font-style: normal; font-size: 10px; opacity: .45; }
+.hud-phone-notif-meta em { font-style: normal; font-size: calc(10px * var(--hud-fs, 1)); opacity: .45; }
 .hud-phone-notif-more {
-  text-align: center; font-size: 10.5px;
+  text-align: center; font-size: calc(10.5px * var(--hud-fs, 1));
   color: rgba(226,232,240,.38);
 }
 
@@ -7620,7 +7631,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   content: 'нажми, чтобы раскрыть';
   display: block;
   text-align: center;
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--hud-fs, 1));
   letter-spacing: .03em;
   color: rgba(226,232,240,.3);
   padding-top: 7px;
@@ -7706,7 +7717,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 }
 
 /* Типографика: имя крупнее и белее, текст глуше, отправитель совсем тихо. */
-.hud-phone-notif-body b { font-size: 13px; letter-spacing: .005em; }
+.hud-phone-notif-body b { font-size: calc(13px * var(--hud-fs, 1)); letter-spacing: .005em; }
 .hud-phone-notif-body b em { opacity: .8; }
 .hud-phone-notif-body small { color: rgba(226,232,240,.66); }
 .hud-phone-notif-meta em { font-variant-numeric: tabular-nums; }
@@ -7889,9 +7900,9 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   /* Сетка приложений: три колонки вместо четырёх, иначе подписи ломаются
      на три строки («Соо/бще/ния»). Иконки и шрифт мельче. */
   .hud-phone-app-grid { grid-template-columns: repeat(3, 1fr); gap: 14px 8px; }
-  .hud-phone-app > span { width: 46px; height: 46px; font-size: 21px; border-radius: 13px; }
+  .hud-phone-app > span { width: 46px; height: 46px; font-size: calc(21px * var(--hud-fs, 1)); border-radius: 13px; }
   .hud-phone-app small {
-    font-size: 9.5px; line-height: 1.15;
+    font-size: calc(9.5px * var(--hud-fs, 1)); line-height: 1.15;
     max-width: 100%;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
@@ -7899,16 +7910,16 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 
   /* Уведомления: компактнее, чтобы влезали в узкий экран. */
   .hud-phone-notif { padding: 8px 9px 8px 11px; border-radius: 14px; gap: 8px; grid-template-columns: 30px minmax(0,1fr) auto; }
-  .hud-phone-notif-ava { width: 30px; height: 30px; flex: 0 0 30px; font-size: 12px; }
-  .hud-phone-notif-body b { font-size: 11.5px; }
-  .hud-phone-notif-body small { font-size: 10.5px; -webkit-line-clamp: 1; }
-  .hud-phone-notif-meta em { font-size: 9px; }
+  .hud-phone-notif-ava { width: 30px; height: 30px; flex: 0 0 30px; font-size: calc(12px * var(--hud-fs, 1)); }
+  .hud-phone-notif-body b { font-size: calc(11.5px * var(--hud-fs, 1)); }
+  .hud-phone-notif-body small { font-size: calc(10.5px * var(--hud-fs, 1)); -webkit-line-clamp: 1; }
+  .hud-phone-notif-meta em { font-size: calc(9px * var(--hud-fs, 1)); }
 
   /* Переписка: чуть плотнее поля, чтобы текст не жался в колонку. */
   .hud-phone-app-view { padding: 8px 8px 46px; --hud-av-pt: 8px; --hud-av-px: 8px; }
   
   .hud-phone-chat-row { grid-template-columns: 36px minmax(0,1fr) auto; gap: 8px; padding: 7px 6px; }
-  .hud-phone-chat-ava { width: 36px; height: 36px; flex: 0 0 36px; font-size: 15px; }
+  .hud-phone-chat-ava { width: 36px; height: 36px; flex: 0 0 36px; font-size: calc(15px * var(--hud-fs, 1)); }
 
   /* Контакты: две колонки вместо трёх. */
   .hud-phone-contacts { grid-template-columns: repeat(2, 1fr); }
@@ -7931,9 +7942,9 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   /* Сетка приложений: три колонки вместо четырёх, иначе подписи ломаются
      на три строки («Соо/бще/ния»). Иконки и шрифт мельче. */
   .hud-phone-app-grid { grid-template-columns: repeat(3, 1fr); gap: 14px 8px; }
-  .hud-phone-app > span { width: 46px; height: 46px; font-size: 21px; border-radius: 13px; }
+  .hud-phone-app > span { width: 46px; height: 46px; font-size: calc(21px * var(--hud-fs, 1)); border-radius: 13px; }
   .hud-phone-app small {
-    font-size: 9.5px; line-height: 1.15;
+    font-size: calc(9.5px * var(--hud-fs, 1)); line-height: 1.15;
     max-width: 100%;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
@@ -7941,16 +7952,16 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 
   /* Уведомления: компактнее, чтобы влезали в узкий экран. */
   .hud-phone-notif { padding: 8px 9px 8px 11px; border-radius: 14px; gap: 8px; grid-template-columns: 30px minmax(0,1fr) auto; }
-  .hud-phone-notif-ava { width: 30px; height: 30px; flex: 0 0 30px; font-size: 12px; }
-  .hud-phone-notif-body b { font-size: 11.5px; }
-  .hud-phone-notif-body small { font-size: 10.5px; -webkit-line-clamp: 1; }
-  .hud-phone-notif-meta em { font-size: 9px; }
+  .hud-phone-notif-ava { width: 30px; height: 30px; flex: 0 0 30px; font-size: calc(12px * var(--hud-fs, 1)); }
+  .hud-phone-notif-body b { font-size: calc(11.5px * var(--hud-fs, 1)); }
+  .hud-phone-notif-body small { font-size: calc(10.5px * var(--hud-fs, 1)); -webkit-line-clamp: 1; }
+  .hud-phone-notif-meta em { font-size: calc(9px * var(--hud-fs, 1)); }
 
   /* Переписка: чуть плотнее поля, чтобы текст не жался в колонку. */
   .hud-phone-app-view { padding: 8px 8px 46px; --hud-av-pt: 8px; --hud-av-px: 8px; }
   
   .hud-phone-chat-row { grid-template-columns: 36px minmax(0,1fr) auto; gap: 8px; padding: 7px 6px; }
-  .hud-phone-chat-ava { width: 36px; height: 36px; flex: 0 0 36px; font-size: 15px; }
+  .hud-phone-chat-ava { width: 36px; height: 36px; flex: 0 0 36px; font-size: calc(15px * var(--hud-fs, 1)); }
 
   /* Контакты: две колонки вместо трёх. */
   .hud-phone-contacts { grid-template-columns: repeat(2, 1fr); }
@@ -8015,11 +8026,11 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   .hud-phone-name {
     display: block; min-width: 0;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--hud-fs, 1));
   }
   .hud-phone-back, .hud-phone-options { flex: 0 0 auto; }
 
-  .hud-phone-app-title { gap: 6px; font-size: 14px; }
+  .hud-phone-app-title { gap: 6px; font-size: calc(14px * var(--hud-fs, 1)); }
   .hud-phone-app-title, .hud-phone-app-owner { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* Пузыри: на узком экране пусть занимают больше ширины, чтобы текст
@@ -8027,7 +8038,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   .hud-phone-app-view .hud-msg-wrapper { max-width: 100%; }
   .hud-phone-app-view .hud-msg-content { max-width: 100%; min-width: 0; }
   .hud-phone-app-view .hud-msg-bubble { padding: 7px 10px; }
-  .hud-phone-app-view .hud-msg-avatar { width: 22px; height: 22px; flex: 0 0 22px; font-size: 10px; }
+  .hud-phone-app-view .hud-msg-avatar { width: 22px; height: 22px; flex: 0 0 22px; font-size: calc(10px * var(--hud-fs, 1)); }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
@@ -8050,11 +8061,11 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   .hud-phone-name {
     display: block; min-width: 0;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--hud-fs, 1));
   }
   .hud-phone-back, .hud-phone-options { flex: 0 0 auto; }
 
-  .hud-phone-app-title { gap: 6px; font-size: 14px; }
+  .hud-phone-app-title { gap: 6px; font-size: calc(14px * var(--hud-fs, 1)); }
   .hud-phone-app-title, .hud-phone-app-owner { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* Пузыри: на узком экране пусть занимают больше ширины, чтобы текст
@@ -8062,7 +8073,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   .hud-phone-app-view .hud-msg-wrapper { max-width: 100%; }
   .hud-phone-app-view .hud-msg-content { max-width: 100%; min-width: 0; }
   .hud-phone-app-view .hud-msg-bubble { padding: 7px 10px; }
-  .hud-phone-app-view .hud-msg-avatar { width: 22px; height: 22px; flex: 0 0 22px; font-size: 10px; }
+  .hud-phone-app-view .hud-msg-avatar { width: 22px; height: 22px; flex: 0 0 22px; font-size: calc(10px * var(--hud-fs, 1)); }
 } }
 /* cq ↑ */
 
@@ -8722,11 +8733,12 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   border: 1px solid var(--hud-border); border-radius: 9px;
   transition: border-color .18s ease, background .18s ease, transform .18s ease;
 }
-.hud-theme-preset span { font-size: 17px; line-height: 1; }
-.hud-theme-preset small { font-size: 9.5px; opacity: .82; white-space: nowrap; }
+.hud-theme-preset span { font-size: calc(17px * var(--hud-fs, 1)); line-height: 1; }
+.hud-theme-preset small { font-size: calc(9.5px * var(--hud-fs, 1)); opacity: .82; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .hud-theme-preset:hover { background: rgba(255,255,255,.08); transform: translateY(-1px); } }
 .hud-theme-preset.active { border-color: var(--hud-accent); background: rgba(255,255,255,.1); box-shadow: 0 0 0 1px var(--hud-accent) inset; }
-.hud-theme-presets-note { margin-top: 8px; font-size: 10px; opacity: .6; line-height: 1.35; }
+.hud-custom-off { margin: -2px 0 4px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.4; opacity: .78; text-wrap: pretty; }
+.hud-theme-presets-note { margin-top: 8px; font-size: calc(10px * var(--hud-fs, 1)); opacity: .6; line-height: 1.35; }
 
 .hud-theme-kawaii .hud-key-item { border-left-color: #ff9fc9; }
 
@@ -8855,7 +8867,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   position: absolute; left: 10px; top: 11px;
   width: 28px; height: 28px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 700;
+  font-size: calc(11px * var(--hud-fs, 1)); font-weight: 700;
   border: 1px solid rgba(255,255,255,.16);
 }
 
@@ -8867,7 +8879,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   background: rgba(0,0,0,.2);
 }
 .hud-ava-tag {
-  flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: .02em;
+  flex: 0 0 auto; font-size: calc(10px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .02em;
   color: var(--hud-accent-text, var(--hud-accent)); min-width: 58px;
 }
 .hud-ava-thumb {
@@ -8876,20 +8888,20 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   border: 1px solid var(--hud-border);
   display: flex; align-items: center; justify-content: center;
 }
-.hud-ava-thumb.is-empty { background: rgba(255,255,255,.07); font-size: 14px; opacity: .5; }
+.hud-ava-thumb.is-empty { background: rgba(255,255,255,.07); font-size: calc(14px * var(--hud-fs, 1)); opacity: .5; }
 .hud-ava-names {
   flex: 1 1 auto; min-width: 0;
   background: rgba(0,0,0,.35); border: 1px solid var(--hud-border);
-  color: #fff; border-radius: 5px; padding: 4px 6px; font-size: 12px;
+  color: #fff; border-radius: 5px; padding: 4px 6px; font-size: calc(12px * var(--hud-fs, 1));
 }
 
 .hud-ava-btn {
   flex: 0 0 auto; cursor: pointer; background: rgba(255,255,255,.06);
   border: 1px solid var(--hud-border); border-radius: 5px;
-  padding: 3px 6px; font-size: 12px; line-height: 1;
+  padding: 3px 6px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1;
 }
 @media (hover: hover) and (pointer: fine) { .hud-ava-btn:hover { background: rgba(255,255,255,.14); } }
-.hud-ava-empty { font-size: 12px; opacity: .55; padding: 6px 2px; }
+.hud-ava-empty { font-size: calc(12px * var(--hud-fs, 1)); opacity: .55; padding: 6px 2px; }
 
 /* =========================================================================
    НАСТРОЙКИ РАСШИРЕНИЯ: СВОРАЧИВАЕМЫЕ РАЗДЕЛЫ
@@ -8900,7 +8912,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-set-group + .hud-set-group { margin-top: 6px; }
 .hud-set-group > summary {
   cursor: pointer; outline: none; list-style: none;
-  padding: 8px 10px; font-weight: 700; font-size: 13px;
+  padding: 8px 10px; font-weight: 700; font-size: calc(13px * var(--hud-fs, 1));
   color: var(--hud-accent-text, var(--hud-accent)); display: flex; align-items: center; gap: 6px;
   border-radius: 8px;
 }
@@ -9039,7 +9051,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   .hud-world-empty::after, :is(.hud-theme-kawaii, .hud-theme-academia, .hud-theme-vamp, .hud-theme-cyberpunk,
     .hud-theme-noir, .hud-theme-medieval, .hud-theme-mafia)
   .hud-diary-empty::after {
-  display: block; font-size: 13px; line-height: 1.5;
+  display: block; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5;
 }
 
 /* --- 2. Киберпанк: срезанные углы строк ---------------------------------
@@ -9296,7 +9308,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
    ========================================================================= */
 .hud-theme-acts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .hud-theme-act {
-  cursor: pointer; font-size: 10.5px; line-height: 1.2;
+  cursor: pointer; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.2;
   padding: 5px 9px; border-radius: 7px;
   background: rgba(0,0,0,.28); color: var(--hud-text);
   border: 1px solid var(--hud-border);
@@ -9309,7 +9321,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-bg-upload-btn, .hud-bg-clear-btn {
   cursor: pointer; border: 1px solid var(--hud-border); border-radius: 5px;
   background: rgba(255,255,255,.07); color: var(--hud-text);
-  padding: 2px 6px; font-size: 12px; line-height: 1.2;
+  padding: 2px 6px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.2;
 }
 @media (hover: hover) and (pointer: fine) { .hud-bg-upload-btn:hover, .hud-bg-clear-btn:hover { background: rgba(255,255,255,.16); } }
 
@@ -9501,19 +9513,19 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 
 /* Подписи: имя крупно и с тёмной обводкой, чтобы читалось поверх линий. */
 .hud-rel-graph.is-v2 .hud-rel-name {
-  font-size: 24px; font-weight: 700; fill: #f5f1ff;
+  font-size: calc(24px * var(--hud-fs, 1)); font-weight: 700; fill: #f5f1ff;
   paint-order: stroke; stroke: rgba(8,10,18,.92); stroke-width: 6px; stroke-linejoin: round;
 }
 /* Роль — плашка на нижнем краю кружка: тёмная, с рамкой цвета ободка. */
 .hud-rel-graph.is-v2 .hud-rel-badge { pointer-events: none; }
 .hud-rel-graph.is-v2 .hud-rel-badge rect { fill: rgba(10,12,20,.94); stroke: rgba(255,255,255,.85); stroke-width: 1.6; }
 .hud-rel-graph.is-v2 .hud-rel-badge .hud-rel-role {
-  font-size: 12.5px; font-weight: 800; letter-spacing: .1em; fill: #fff; stroke: none;
+  font-size: calc(12.5px * var(--hud-fs, 1)); font-weight: 800; letter-spacing: .1em; fill: #fff; stroke: none;
 }
 .hud-rel-graph.is-v2 .hud-rel-node.is-primary .hud-rel-badge rect { stroke: #f2c46b; }
 .hud-rel-graph.is-v2 .hud-rel-node.is-primary .hud-rel-badge .hud-rel-role { fill: #f2c46b; }
 .hud-rel-graph.is-v2 .hud-rel-word {
-  font-size: 19px; font-weight: 600; font-style: italic; fill: var(--rg); opacity: 0; pointer-events: none;
+  font-size: calc(19px * var(--hud-fs, 1)); font-weight: 600; font-style: italic; fill: var(--rg); opacity: 0; pointer-events: none;
   paint-order: stroke; stroke: rgba(8,10,18,.92); stroke-width: 5px; stroke-linejoin: round; user-select: none;
   transition: opacity .2s ease;
 }
@@ -9522,25 +9534,25 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
    списке под графом. В раскрытом окне — видны. */
 @media (max-width: 600px) {
   .hud-rel-graph.is-v2:not(.is-expanded) :is(.hud-rel-word, .hud-rel-badge) { display: none; }
-  .hud-rel-graph.is-v2:not(.is-expanded) .hud-rel-name { font-size: 34px; }
+  .hud-rel-graph.is-v2:not(.is-expanded) .hud-rel-name { font-size: calc(34px * var(--hud-fs, 1)); }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
   .hud-rel-graph.is-v2:not(.is-expanded) :is(.hud-rel-word, .hud-rel-badge) { display: none; }
-  .hud-rel-graph.is-v2:not(.is-expanded) .hud-rel-name { font-size: 34px; }
+  .hud-rel-graph.is-v2:not(.is-expanded) .hud-rel-name { font-size: calc(34px * var(--hud-fs, 1)); }
 } }
 /* cq ↑ */
 
 /* Низ: легенда цветов над строкой подробностей. */
 .hud-rel-graph.is-v2 .hud-rel-bottom { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .hud-rel-graph.is-v2 .hud-rel-legend { gap: 5px 6px; }
-.hud-rel-graph.is-v2 .hud-rel-legend-item { font-size: 10px; padding: 4px 9px 4px 7px; gap: 6px; color: rgba(236,230,246,.78); }
+.hud-rel-graph.is-v2 .hud-rel-legend-item { font-size: calc(10px * var(--hud-fs, 1)); padding: 4px 9px 4px 7px; gap: 6px; color: rgba(236,230,246,.78); }
 .hud-rel-graph.is-v2 .hud-rel-legend-dot {
   width: 14px; height: 4px; flex: 0 0 14px; border-radius: 2px; background: var(--rg); box-shadow: none;
 }
 .hud-rel-graph.is-v2 .hud-rel-key {
   display: inline-flex; align-items: center; gap: 5px; margin-left: 4px;
-  font-size: 9.5px; color: rgba(226,232,240,.62); white-space: nowrap;
+  font-size: calc(9.5px * var(--hud-fs, 1)); color: rgba(226,232,240,.62); white-space: nowrap;
 }
 .hud-rel-graph.is-v2 .hud-rel-key i { display: inline-block; width: 16px; border-radius: 2px; background: rgba(226,232,240,.7); position: relative; }
 .hud-rel-graph.is-v2 .hud-rel-key i.is-both { height: 3px; }
@@ -9551,11 +9563,11 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 }
 
 .hud-rel-graph.is-v2 .hud-rel-inspector { padding: 9px 11px; }
-.hud-rel-graph.is-v2 .hud-rel-inspector-main { font-size: 12px; line-height: 1.3; max-height: none; overflow: visible; }
+.hud-rel-graph.is-v2 .hud-rel-inspector-main { font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.3; max-height: none; overflow: visible; }
 .hud-rel-graph.is-v2 .hud-rel-inspector-main .hud-rel-arrow { color: rgba(226,232,240,.6); font-weight: 600; margin: 0 2px; }
 .hud-rel-graph.is-v2 .hud-rel-inspector-main .hud-rel-legend-dot { display: inline-block; vertical-align: middle; }
-.hud-rel-graph.is-v2 .hud-rel-count { font-size: 10.5px; font-weight: 600; color: rgba(226,232,240,.62); margin-left: 4px; }
-.hud-rel-graph.is-v2 .hud-rel-inspector-sub { font-size: 11px; line-height: 1.5; max-height: 16em; margin-top: 6px; color: rgba(236,230,246,.86); }
+.hud-rel-graph.is-v2 .hud-rel-count { font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 600; color: rgba(226,232,240,.62); margin-left: 4px; }
+.hud-rel-graph.is-v2 .hud-rel-inspector-sub { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.5; max-height: 16em; margin-top: 6px; color: rgba(236,230,246,.86); }
 .hud-rel-graph.is-v2 .hud-rel-ties { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .hud-rel-graph.is-v2 .hud-rel-ties li {
   display: grid; grid-template-columns: 4px minmax(0, 1fr); column-gap: 8px; row-gap: 1px; align-items: baseline;
@@ -9564,7 +9576,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-rel-graph.is-v2 .hud-rel-ties li > b { color: #f8f2ff; font-weight: 700; }
 .hud-rel-graph.is-v2 .hud-rel-ties li > span,
 .hud-rel-graph.is-v2 .hud-rel-ties li > small { grid-column: 2; overflow-wrap: anywhere; }
-.hud-rel-graph.is-v2 .hud-rel-ties li > small { font-size: 10px; color: rgba(226,232,240,.6); }
+.hud-rel-graph.is-v2 .hud-rel-ties li > small { font-size: calc(10px * var(--hud-fs, 1)); color: rgba(226,232,240,.6); }
 .hud-rel-graph.is-v2 .hud-rel-ties .hud-rel-short { color: #fff; font-weight: 700; }
 .hud-rel-graph.is-v2 .hud-rel-ties em { font-style: italic; color: rgba(226,232,240,.5); }
-.hud-rel-graph.is-v2 .hud-rel-note { margin: 7px 0 0; font-size: 10px; color: rgba(226,232,240,.55); }
+.hud-rel-graph.is-v2 .hud-rel-note { margin: 7px 0 0; font-size: calc(10px * var(--hud-fs, 1)); color: rgba(226,232,240,.55); }

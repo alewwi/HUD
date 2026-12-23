@@ -5,8 +5,8 @@
    ========================================================================= */
 :root.hud-lang-en .hud-phone-notif-stack::after { content: 'tap to expand'; }
 :root.hud-lang-en .hud-phone-notif-stack.is-open::after { content: 'tap a notification to open the chat'; }
-:root.hud-lang-en.hud-deco-stamp .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::after { content: 'POST\A✦ 1892 ✦'; }
-:root.hud-lang-en.hud-deco-archive .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::after { content: 'CASE № 17'; }
+:root.hud-lang-en.hud-deco-stamp .hud-os-card .hud-header.hud-header .hud-ava-wrap::after { content: 'POST\A✦ 1892 ✦'; }
+:root.hud-lang-en.hud-deco-archive .hud-os-card .hud-header.hud-header .hud-ava-wrap::after { content: 'CASE № 17'; }
 :root.hud-lang-en.hud-skin-notebook .hud-os-card .hud-header:not(.has-banner):not(.is-visit)::before { content: 'Character card ✿'; }
 :root.hud-lang-en.hud-skin-evidence .hud-os-card .hud-header::after { content: 'CASE · CLASSIFIED' !important; }
 :root.hud-lang-en .hud-cp-preview::after { content: 'preview'; }

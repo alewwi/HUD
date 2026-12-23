@@ -11,21 +11,21 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.91.9-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.9-omega.1';
-import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.91.9-omega.1';
-import { этоИгрок } from '../user-chat.js?v=23.91.9-omega.1';
-import { положитьВАльбом, убратьИзАльбома, файлИзАдреса } from '../photo-album.js?v=23.91.9-omega.1';
-import { обновитьГалереи } from './phone-extra.js?v=23.91.9-omega.1';
-import { уверены } from '../confirm-erase.js?v=23.91.9-omega.1';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.9-omega.1';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.91.9-omega.1';
-import { т, английский } from '../i18n.js?v=23.91.9-omega.1';
-import { G_ICONS } from './icons.js?v=23.91.9-omega.1';
-import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.91.9-omega.1';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.91.9-omega.1';
-import { makeFontOptions } from '../fonts.js?v=23.91.9-omega.1';
-import { яркость } from '../contrast.js?v=23.91.9-omega.1';
+import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.91.10-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.10-omega.1';
+import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.91.10-omega.1';
+import { этоИгрок } from '../user-chat.js?v=23.91.10-omega.1';
+import { положитьВАльбом, убратьИзАльбома, файлИзАдреса } from '../photo-album.js?v=23.91.10-omega.1';
+import { обновитьГалереи } from './phone-extra.js?v=23.91.10-omega.1';
+import { уверены } from '../confirm-erase.js?v=23.91.10-omega.1';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.10-omega.1';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.91.10-omega.1';
+import { т, английский } from '../i18n.js?v=23.91.10-omega.1';
+import { G_ICONS } from './icons.js?v=23.91.10-omega.1';
+import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.91.10-omega.1';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.91.10-omega.1';
+import { makeFontOptions, живойШрифт } from '../fonts.js?v=23.91.10-omega.1';
+import { яркость } from '../contrast.js?v=23.91.10-omega.1';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -224,6 +224,8 @@ function записатьВид(ключ, запись) {
   обновитьВиды();
   отметитьТелефоны();
 }
+// Во сколько раз выбранный размер текста крупнее обычного — множитель --hud-fs (css/base.css).
+export const доляРазмера = (px, обычный) => { const n = Number(px); return (Number.isFinite(n) && n > 0 ? Math.min(3, Math.max(0.5, n / обычный)) : 1).toFixed(3); };
 // Переменные цвета своего вида на вкладке телефона: те же, что index.js
 // (applyThemeColors) ставит на корень для общего вида.
 export const правилоВида = (ключ, запись) => {
@@ -239,7 +241,7 @@ export const правилоВида = (ключ, запись) => {
   const блюр = ч(нас.phoneBlur, 0, 60, 14);
   // Непарная кавычка или «/*» из чужого файла чата оборвали бы и правила
   // других владельцев. Парные одинарные — обычные ('Press Start 2P', cursive).
-  let шрифт = String(нас.phoneFont || 'inherit').replace(/[<>{};"\\/*]/g, '');
+  let шрифт = String(живойШрифт(нас.phoneFont || 'inherit')).replace(/[<>{};"\\/*]/g, '');
   if ((шрифт.match(/'/g) || []).length % 2) шрифт = шрифт.replace(/'/g, '');
   шрифт = шрифт.trim() || 'inherit';
   const размер = ч(нас.phoneFontSize, 8, 30, 13);
@@ -250,7 +252,7 @@ export const правилоВида = (ключ, запись) => {
     `--hud-phone-accent-text-user:${авто ? `var(--hud-accent-text, ${акцент})` : акцент}`,
     `--hud-phone-blur-user:${блюр}px`, `--hud-phone-blur:${блюр}px`,
     `--hud-phone-font-user:${шрифт}`, `--hud-phone-font:${шрифт}`,
-    `--hud-phone-font-size-user:${размер}px`, `--hud-phone-font-size:${размер}px`,
+    `--hud-phone-font-size-user:${размер}px`, `--hud-phone-font-size:${размер}px`, `--hud-textk-phone:${доляРазмера(размер, 13)}`,
     `--hud-lock-k:${ч(s.phoneLockScale, 60, 140, 100) / 100}`,
   ];
   if (s.phoneBubbleRadius !== undefined) п.push(`--hud-phone-radius:${ч(s.phoneBubbleRadius, 0, 40, 15)}px`, `--hud-phone-radius-user:${ч(s.phoneBubbleRadius, 0, 40, 15)}px`);
@@ -260,7 +262,10 @@ export const правилоВида = (ключ, запись) => {
   if (ЦВЕТ.test(String(s.phoneLockColor || ''))) п.push(`--hud-lock-ink:${s.phoneLockColor}`);
   if (ЦВЕТ.test(String(s.msgInBg || ''))) п.push(`--hud-msg-in:${hexToRgba(s.msgInBg, ч(s.msgInAlpha, 0, 100, 15))}`);
   if (ЦВЕТ.test(String(s.msgOutStart || '')) && ЦВЕТ.test(String(s.msgOutEnd || ''))) п.push(`--hud-msg-out-start:${s.msgOutStart}`, `--hud-msg-out-end:${hexToRgba(s.msgOutEnd, ч(s.msgOutAlpha, 0, 100, 80))}`);
-  return `.hud-tab-content.hud-tab-content[data-phone-k="${ключ}"]{${п.join(';')}}`;
+  // Свой шрифт этого телефона — и поверх шрифтов, записанных прямо в приложениях.
+  const место = `.hud-tab-content.hud-tab-content[data-phone-k="${ключ}"]`;
+  const вездеСвой = !авто && шрифт !== 'inherit' ? `:root ${место} .hud-phone-emulator.hud-phone-emulator.hud-phone-emulator *:not([class*="fa-"],.hud-ico,.hud-ico *){font-family:var(--hud-phone-font)!important}` : '';
+  return `${место}{${п.join(';')}}${вездеСвой}`;
 };
 // В каком телефоне нажали и свой ли у него вид.
 const ключТелефона = (узел) => (узел && узел.closest && (узел.closest('.hud-phone-emulator[data-wall-k]') || {}).dataset || {}).wallK || '';
@@ -732,6 +737,9 @@ export function изменениеНастроек(e) {
     обновитьПримеры(цель);
     return true;
   }
+  // Эти значения читает сборка телефона (число карточек, контраст значков), а не стили:
+  // показать их — перерисовкой при выходе из «Настроек». Записывает их общий обработчик.
+  if (['phoneNotifMax', 'phoneBgStart', 'phoneBgEnd', 'phoneAccent'].includes(цель.dataset.key) && цель.closest('.hud-phone-emulator')) { нужнаПерерисовка = true; return false; }
   if (цель.dataset.psetLock) { записатьЧасы(цель); return true; }
   if (цель.dataset.psetHeight) { записатьВысоту(цель, false); return true; }
   if (цель.dataset.wallDim !== undefined || цель.dataset.wallBlur !== undefined) { правкаОбоев(цель, true); return true; }
@@ -1451,7 +1459,7 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.91.9-omega.1');
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.91.10-omega.1');
     // Плашка игрока — на его языке, модели — по-английски (как весь промпт).
     const дляМодели = `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${(ИМЕНА_ФОНОВ[что] || ИМЕНА_ФОНОВ.night)[1]}`;
     if (добавитьПодсказку('wallpaper', английский() ? дляМодели : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после, дляМодели)) document.dispatchEvent(new CustomEvent('hud:hints'));

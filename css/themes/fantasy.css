@@ -52,7 +52,7 @@
 .hud-theme-fantasy .hud-world-empty::after { content: var(--th-empty-world, 'Записей пока нет.'); }
 .hud-theme-fantasy .hud-diary-empty::after { content: var(--th-empty-diary, 'Записей пока нет.'); }
 .hud-theme-fantasy :is(.hud-world-empty, .hud-diary-empty) { font-size: 0; }
-.hud-theme-fantasy :is(.hud-world-empty, .hud-diary-empty)::after { display: block; font-size: 13px; line-height: 1.5; }
+.hud-theme-fantasy :is(.hud-world-empty, .hud-diary-empty)::after { display: block; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5; }
 .hud-theme-fantasy {
   --th-empty-world: 'Вести ещё в пути — ворон не долетел.';
   --th-empty-diary: 'Свиток чист. Перо ждёт.';

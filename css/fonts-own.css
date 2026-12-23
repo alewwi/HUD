@@ -1,0 +1,66 @@
+/* css/fonts-own.css — выбранный шрифт доходит до каждого вида.
+   У видов блоков есть свои художественные шрифты (газета, досье, телеграмма),
+   записанные прямо в правилах, поэтому «Основной шрифт» и «Шрифт заголовков»
+   в них не попадали или попадали наполовину. Пока шрифт не выбран («Тема
+   Tavern» или родной шрифт темы HUD), виды остаются при своих. Выбрали —
+   классы на корне ставит index.js (fonts.js, свойШрифт), и шрифт работает
+   везде. Не трогаем только рисунки-буквы: Font Awesome и знаки зодиака. */
+
+/* --- Основной ------------------------------------------------------------- */
+html:root:root:root.hud-font-own-main :is(.hud-os-card, body > .hud-rel-graph) *:not(
+  [class*="fa-"], .hud-ico, .hud-ico *, .is-zodiac .g, .is-zodiac .glyph, .hud-wv-horo .list i, .hud-wv-horo li > i, .hud-wv-horo .gem text, .hud-wv-horo .gl, .hud-wv.is-wheel .ctr, .hud-stiv-rx-emblem, .era-birth .zod,
+  .hud-time-display, .hud-time-display *,
+  .hud-phone-emulator, .hud-phone-emulator *,
+  .hud-title, .hud-title *, .hud-key-label, .hud-key-label *, .hud-pill-label, .hud-pill-label *,
+  .hud-diary-text, .hud-diary-text *, .hud-diary-about-user, .hud-diary-about-user *, .hud-jv-mtext, .hud-jv-mtext *,
+  .hud-jv-sk-text, .hud-jv-sk-text *, .hud-jv-ks-text, .hud-jv-ks-text *, .hud-jv-ks-scrawl, .hud-jv-th-text, .hud-jv-th-text *,
+  .hud-rl-book .entry p, .hud-letter-sheet, .hud-letter-sheet *, .hud-quill-note p, .hud-ov-sheet p
+) { font-family: var(--hud-font-main) !important; }
+/* «Об игроке:» — подпись, а не строка дневника. */
+html:root:root:root.hud-font-own-main .hud-os-card .hud-diary-about-label { font-family: var(--hud-font-main) !important; }
+
+/* Буквица и даты, нарисованные стилями, — тем же шрифтом. Штампы и печати
+   («ДЕЛО № 17», «РАЗЫСКИВАЕТСЯ») — рисунки, их не трогаем. */
+html:root:root:root.hud-font-own-main .hud-os-card :is(.hud-news-article .article-text, .hud-row.ff-thoughts .hud-value, .hud-f-thoughts p, .hud-wv.is-front .lead p, .m-meanwhile .m-scene p)::first-letter,
+html:root:root:root.hud-font-own-main .hud-os-card .hud-header-text::after,
+html:root:root:root.hud-font-own-main .hud-os-card .hud-ava-wrap[data-name]::after,
+html:root:root:root.hud-font-own-main .hud-os-card .hud-cyc-strip .d.today::after { font-family: var(--hud-font-main) !important; }
+
+/* --- Заголовки: названия секций, полей, вкладок и рубрик в видах ----------- */
+html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+) { font-family: var(--hud-font-headers) !important; }
+html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :is(.hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-section-title, h3, h4, h5) *:not([class*="fa-"], .hud-ico, .hud-ico *) { font-family: var(--hud-font-headers) !important; }
+
+/* Размер заголовков: названия полей и вкладок стоят в долях основного текста,
+   поэтому ползунок двигал только плитки. --hud-head-k — его доля от обычных 13px. */
+:root.hud-size-own-head .hud-os-card .hud-key { font-size: calc(.78em * var(--hud-head-k, 1)); }
+:root.hud-size-own-head .hud-os-card .hud-tab { font-size: calc(.9em * var(--hud-head-k, 1)); }
+
+/* --- Дневник --------------------------------------------------------------
+   Очередь одна для всех видов: почерк настроения (если включён) → выбранный
+   шрифт дневника → родной шрифт вида. Размер — с ползунка «Размер дневника». */
+/* Письма и записи внутри секций: стили секций красили их своим шрифтом с !important. */
+html:root:root:root:is(.hud-font-own-main, .hud-font-own-diary) .hud-os-card :is(.hud-rl-book .entry p, .hud-letter-sheet, .hud-letter-sheet p, .hud-quill-note p, .hud-ov-sheet p) { font-family: var(--hud-font-diary) !important; }
+.hud-jv :is(.hud-jv-bl-text, .hud-jv-bl-hidden .txt) {
+  font-family: var(--hud-dm-font, var(--hud-font-diary-own, inherit));
+  font-size: calc(1.12em * var(--hud-dm-k, var(--hud-diary-own-k, .85)) * var(--hud-diary-k, 1));
+}
+.hud-jv :is(.hud-jv-tp-text, .hud-jv-tp-xx .txt) {
+  font-family: var(--hud-dm-font, var(--hud-font-diary-own, inherit));
+  font-size: calc(1.3em * var(--hud-dm-k, var(--hud-diary-own-k, .77)) * var(--hud-diary-k, 1));
+}
+.hud-jv .hud-jv-bk-text::first-letter { font-family: var(--hud-font-diary-own, Georgia, 'Times New Roman', serif); }
+.hud-jv .hud-jv-bk-text { font-size: calc(1.12em * var(--hud-dm-k, 1) * var(--hud-diary-k, 1)); line-height: max(24px, 1.2em); }
+.hud-jv .hud-jv-bk-fold .txt { font-size: calc(1.05em * var(--hud-dm-k, 1) * var(--hud-diary-k, 1)); }
+.hud-jv .hud-jv-sk-text { font-size: calc(1.08em * var(--hud-diary-k, 1)); }
+.hud-jv .hud-jv-ks-text { font-size: calc(1.1em * var(--hud-diary-k, 1)); }
+.hud-jv .hud-jv-ks-scrawl { font-size: calc(1.25em * var(--hud-diary-k, 1)); }
+.hud-jv .hud-jv-th-text { font-family: var(--hud-font-diary-own, inherit); font-size: calc(.93em * var(--hud-diary-k, 1)); }
+
+/* --- Телефон: и внутри карточки, и плавающий -------------------------------- */
+html:root:root:root.hud-font-own-phone .hud-phone-emulator.hud-phone-emulator.hud-phone-emulator.hud-phone-emulator *:not([class*="fa-"], .hud-ico, .hud-ico *) { font-family: var(--hud-phone-font) !important; }

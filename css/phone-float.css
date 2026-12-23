@@ -34,7 +34,7 @@
   position: absolute; top: -4px; right: -4px; min-width: 19px; height: 19px; padding: 0 5px; box-sizing: border-box;
   display: flex; align-items: center; justify-content: center;
   border-radius: 999px; border: 2px solid #111218; background: #e5484d; color: #fff;
-  font: 700 10px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums;
+  font: 700 calc(10px * var(--hud-fs, 1))/1 system-ui, -apple-system, 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums;
 }
 .hud-pf-badge[hidden] { display: none; }
 
@@ -77,7 +77,7 @@
   min-width: 0; flex: 0 1 auto; margin: 0; border: 0; border-radius: 999px;
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
   background: transparent; color: rgba(255, 255, 255, .7);
-  font: 600 12.5px/1.1 system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer;
+  font: 600 calc(12.5px * var(--hud-fs, 1))/1.1 system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer;
   transition: background .18s ease, color .18s ease;
 }
 .hud-pf-owner > svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
@@ -176,8 +176,8 @@
 .hud-pf-empty[hidden] { display: none; }
 .hud-pf-empty > svg { width: 42px; height: 42px; fill: none; stroke: color-mix(in srgb, var(--hud-accent, #de859f) 80%, #fff); stroke-width: 1.4; stroke-linecap: round; }
 .hud-pf-empty > svg circle { fill: currentColor; stroke: none; }
-.hud-pf-empty b { font-size: 14px; }
-.hud-pf-empty small { font-size: 12px; opacity: .7; line-height: 1.4; }
+.hud-pf-empty b { font-size: calc(14px * var(--hud-fs, 1)); }
+.hud-pf-empty small { font-size: calc(12px * var(--hud-fs, 1)); opacity: .7; line-height: 1.4; }
 
 /* Телефон: аппарат во всю ширину, поля тоньше. */
 @media (max-width: 600px) {

@@ -16,41 +16,42 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.9-omega.1';
-import { уверены } from './confirm-erase.js?v=23.91.9-omega.1';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.9-omega.1';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.91.9-omega.1';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.9-omega.1';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.9-omega.1';
-import { прикрытьСырой } from './raw-guard.js?v=23.91.9-omega.1';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.9-omega.1';
-import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.9-omega.1';
-import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.9-omega.1';
-import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.9-omega.1';
-import { кнопкиПузыря } from './render/messenger.js?v=23.91.9-omega.1';
-import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.9-omega.1';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.9-omega.1';
-import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.9-omega.1';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.9-omega.1';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.9-omega.1';
-import { общееДляЧата } from './chat-looks.js?v=23.91.9-omega.1';
-import { полеВкл } from './deep-fields.js?v=23.91.9-omega.1';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.9-omega.1';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.9-omega.1';
-import { полныйПорядок } from './tabs-order.js?v=23.91.9-omega.1';
-import { getWorldVotes } from './render/world.js?v=23.91.9-omega.1';
-import { действиеМира } from './render/world-views.js?v=23.91.9-omega.1';
-import { действиеМузыки } from './render/music.js?v=23.91.9-omega.1';
-import { раскрытьПорцию } from './render/long-list.js?v=23.91.9-omega.1';
-import { прогретьИсторию } from './render/carryover.js?v=23.91.9-omega.1';
-import { подключитьПалитру } from './color-picker.js?v=23.91.9-omega.1';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.9-omega.1';
-import { замер } from './utils.js?v=23.91.9-omega.1';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.9-omega.1';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.9-omega.1';
-import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.9-omega.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.9-omega.1';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.9-omega.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.10-omega.1';
+import { уверены } from './confirm-erase.js?v=23.91.10-omega.1';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.10-omega.1';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.91.10-omega.1';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.10-omega.1';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.10-omega.1';
+import { прикрытьСырой } from './raw-guard.js?v=23.91.10-omega.1';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.10-omega.1';
+import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.10-omega.1';
+import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.10-omega.1';
+import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.10-omega.1';
+import { кнопкиПузыря } from './render/messenger.js?v=23.91.10-omega.1';
+import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.10-omega.1';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.10-omega.1';
+import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.10-omega.1';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.10-omega.1';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.10-omega.1';
+import { общееДляЧата } from './chat-looks.js?v=23.91.10-omega.1';
+import { полеВкл } from './deep-fields.js?v=23.91.10-omega.1';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.10-omega.1';
+import { живойШрифт } from './fonts.js?v=23.91.10-omega.1';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.10-omega.1';
+import { полныйПорядок } from './tabs-order.js?v=23.91.10-omega.1';
+import { getWorldVotes } from './render/world.js?v=23.91.10-omega.1';
+import { действиеМира } from './render/world-views.js?v=23.91.10-omega.1';
+import { действиеМузыки } from './render/music.js?v=23.91.10-omega.1';
+import { раскрытьПорцию } from './render/long-list.js?v=23.91.10-omega.1';
+import { прогретьИсторию } from './render/carryover.js?v=23.91.10-omega.1';
+import { подключитьПалитру } from './color-picker.js?v=23.91.10-omega.1';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.10-omega.1';
+import { замер } from './utils.js?v=23.91.10-omega.1';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.10-omega.1';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.10-omega.1';
+import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.10-omega.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.10-omega.1';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.10-omega.1';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -298,8 +299,10 @@ export function ключиСброса() {
 // Ключи панели Кастомизации, которых нет в списках выше: панель собирается
 // лениво, и при закрытом окне её полей нет в документе. Сетка «кто что знает»
 // и влечение под циклом — не вид: они в основных настройках, сброс их не трогает. Полноту проверяет tests/unit.mjs.
-export const КЛЮЧИ_ПАНЕЛИ = ['pillColors', 'pillIcons', 'pillStyle', 'cornerShape', 'iconStyle', 'sceneCredits', 'moonPhase', 'subtextVeil', 'diaryMoodHand', 'diaryVeil', 'lightFollowsTime', 'autoAccentText',
-  'silhouetteLook', 'silhouetteStyle', 'silhouetteOutlines', 'bodyDiaryHand', 'cardSignature', 'bgDragon', 'cycleView', 'underwearView'];
+// Ползунки размытия → место в css/lite.css (settings.blurOwn).
+export const РАЗМЫТИЯ = { backdropBlur: 'card', weatherBlur: 'scene', memoryBlur: 'memory', phoneBlur: 'phone' };
+export const КЛЮЧИ_ПАНЕЛИ = ['pillColors', 'pillIcons', 'pillStyle', 'cornerShape', 'iconSet', 'iconStyle', 'sceneCredits', 'moonPhase', 'subtextVeil', 'diaryMoodHand', 'diaryVeil', 'lightFollowsTime', 'autoAccentText',
+  'silhouetteLook', 'silhouetteStyle', 'silhouetteOutlines', 'bodyDiaryHand', 'blurOwn', 'cardSignature', 'bgDragon', 'cycleView', 'underwearView'];
 function запомнитьШаг(ключ = '', ещё = []) {
   const сейчас = Date.now();
   if (ключ && ключ === последнийКлюч && сейчас - последнийМомент < 1500) { последнийМомент = сейчас; return; }
@@ -1501,6 +1504,8 @@ export function initGlobalEvents(ctx) {
       // Пустой цвет — «как в теме»: квадрат показывает цвет темы, а не чёрный.
       if (inp.type === 'color' && !settings[k]) { inp.value = settings.accentColor || '#8c5ad2'; return; }
       inp.value = String(k in телефон ? телефон[k] : settings[k]);
+      // Шрифта темы нет в списке — показываем его двойника (fonts.js), а не пустую строку.
+      if (inp.tagName === 'SELECT' && inp.selectedIndex < 0 && /font/i.test(k)) inp.value = String(живойШрифт(k in телефон ? телефон[k] : settings[k]));
       // Подпись-число стоит только за ползунком. За цветом идёт название роли
       // («Основной») или значок контраста — их не трогаем.
       const label = inp.type === 'range' ? inp.nextElementSibling : null;
@@ -1723,6 +1728,9 @@ export function initGlobalEvents(ctx) {
         }
         
         settings[varKey] = новоеЗначение;
+        // На телефоне (и при «Без размытия» в Таверне) размытие снято ради скорости, и ползунок ничего не менял:
+        // подвинули его сами — это место размывается (css/lite.css).
+        if (РАЗМЫТИЯ[varKey] && (document.documentElement.classList.contains('hud-lite') || document.body.classList.contains('no-blur')) && !(settings.blurOwn || {})[РАЗМЫТИЯ[varKey]]) settings.blurOwn = { ...(settings.blurOwn || {}), [РАЗМЫТИЯ[varKey]]: true };
 
         if (themeInput.matches(ПОЛЯ_ПОТОКОМ)) { применитьВидПозже(); сохранитьВидПозже(); }
         else {

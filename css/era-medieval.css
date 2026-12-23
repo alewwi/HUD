@@ -49,7 +49,7 @@
 }
 .era .orn::before, .era.orn::before { left: 4px; top: 4px; }
 .era .orn::after, .era.orn::after { right: 4px; bottom: 4px; transform: rotate(180deg); }
-.era .cap { font-family: var(--fh); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
+.era .cap { font-family: var(--fh); font-size: calc(10px * var(--hud-fs, 1)); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
 .era .rule { display: block; height: 9px; margin: 4px auto 2px; width: min(100%, 220px); color: var(--e-gold); }
 .era svg { overflow: visible; }
 
@@ -65,9 +65,9 @@
 .era-cand .is-red .flame { animation-duration: .7s; }
 @keyframes era-flick { 0% { transform: scale(1, 1) skewX(0); } 35% { transform: scale(.93, 1.08) skewX(4deg); } 70% { transform: scale(1.04, .96) skewX(-3deg); } 100% { transform: scale(.98, 1.03) skewX(1deg); } }
 @keyframes era-glow { from { opacity: .55; transform: scale(.94); } to { opacity: .85; transform: scale(1.05); } }
-.era-cand b { font-family: var(--fh); font-size: 19px; font-weight: 400; line-height: 1; margin-top: 2px; }
-.era-cand .nm { font-family: var(--fh); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
-.era-cand .st { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: 12.5px; color: var(--e-rubric); line-height: 1.15; }
+.era-cand b { font-family: var(--fh); font-size: calc(19px * var(--hud-fs, 1)); font-weight: 400; line-height: 1; margin-top: 2px; }
+.era-cand .nm { font-family: var(--fh); font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+.era-cand .st { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(12.5px * var(--hud-fs, 1)); color: var(--e-rubric); line-height: 1.15; }
 .era-cand .row4 { flex: 3 1 260px; min-width: 0; }
 .era-cand .side { flex: 1 1 170px; min-width: 0; display: grid; gap: 10px; align-content: center; }
 .era-cand .night { position: relative; display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 6px; overflow: hidden;
@@ -75,14 +75,14 @@
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--e-gold) 45%, transparent), inset 0 0 14px rgba(0,0,0,.45); }
 .era-cand .night::before { content: ''; position: absolute; inset: 0; background: radial-gradient(1px 1px at 70% 25%, #fff, transparent), radial-gradient(1px 1px at 85% 60%, #fff9, transparent), radial-gradient(1.2px 1.2px at 55% 75%, #fffa, transparent), radial-gradient(1px 1px at 92% 18%, #fff8, transparent); }
 .era-cand .night svg { width: 28px; height: 28px; }
-.era-cand .night b { display: block; font-family: var(--fh); font-weight: 400; font-size: 16px; line-height: 1.1; color: #fff4dc; }
-.era-cand .night span { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: 12.5px; color: color-mix(in oklab, #efe6cf 75%, transparent); }
-.era-cand .duty { position: relative; padding: 12px 12px 10px 14px; font-family: var(--fd); font-size: 12.5px; line-height: 1.3; transform: rotate(-1.2deg);
+.era-cand .night b { display: block; font-family: var(--fh); font-weight: 400; font-size: calc(16px * var(--hud-fs, 1)); line-height: 1.1; color: #fff4dc; }
+.era-cand .night span { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(12.5px * var(--hud-fs, 1)); color: color-mix(in oklab, #efe6cf 75%, transparent); }
+.era-cand .duty { position: relative; padding: 12px 12px 10px 14px; font-family: var(--fd); font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.3; transform: rotate(-1.2deg);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
 .era-cand .duty::before { content: ''; position: absolute; left: 50%; top: 4px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; z-index: 2;
   background: radial-gradient(circle at 35% 30%, #f3f3f3, #8a8a8a 45%, #2b2b2b); box-shadow: 1px 2px 2px rgba(0,0,0,.45); }
 .era-cand .duty::after { content: ''; position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; background: linear-gradient(135deg, color-mix(in oklab, var(--parch-2) 70%, #000) 50%, transparent 50%); }
-.era-cand .duty span { display: block; font-family: var(--fh); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--e-rubric); margin-bottom: 2px; }
+.era-cand .duty span { display: block; font-family: var(--fh); font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .16em; text-transform: uppercase; color: var(--e-rubric); margin-bottom: 2px; }
 
 /* ── Доверие: фонари ── */
 /* Колонка не уже 220px: иначе «присматривается» рвётся посреди слова. */
@@ -94,18 +94,18 @@
    фонаря (40px) имя ступени обрезалось до «РОДН…». */
 .era-lamp .p > .hud-tst { grid-column: 1 / -1; justify-self: start; margin-top: -4px; }
 .era-lamp .fl { transform-box: fill-box; transform-origin: 50% 100%; animation: era-flick 1.9s ease-in-out infinite alternate; }
-.era-lamp .who { display: block; overflow-wrap: normal; font-family: var(--fh); font-size: 15px; line-height: 1.15; }
-.era-lamp .lab { display: block; font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: 12.5px; color: var(--ink-soft); }
-.era-lamp .num { font-family: var(--fh); font-weight: 400; font-size: 21px; color: var(--ink); text-align: center; line-height: 1; }
-.era-lamp .num span { display: block; font-size: 8.5px; letter-spacing: .14em; color: var(--ink-soft); text-transform: uppercase; margin-top: 2px; }
+.era-lamp .who { display: block; overflow-wrap: normal; font-family: var(--fh); font-size: calc(15px * var(--hud-fs, 1)); line-height: 1.15; }
+.era-lamp .lab { display: block; font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(12.5px * var(--hud-fs, 1)); color: var(--ink-soft); }
+.era-lamp .num { font-family: var(--fh); font-weight: 400; font-size: calc(21px * var(--hud-fs, 1)); color: var(--ink); text-align: center; line-height: 1; }
+.era-lamp .num span { display: block; font-size: calc(8.5px * var(--hud-fs, 1)); letter-spacing: .14em; color: var(--ink-soft); text-transform: uppercase; margin-top: 2px; }
 
 /* ── Статус: лента с печатью ── */
 .era-seal { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; padding: 6px 0; }
 .era-seal > svg { width: 64px; height: 64px; z-index: 2; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
 .era-seal .band { position: relative; margin-left: -18px; padding: 10px 34px 10px 30px; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%); }
 .era-seal .band.sheet { box-shadow: inset 0 3px 0 -1px color-mix(in oklab, var(--e-gold) 60%, transparent), inset 0 -3px 0 -1px color-mix(in oklab, var(--e-gold) 60%, transparent), inset 0 0 18px color-mix(in oklab, var(--ink) 16%, transparent); }
-.era-seal .t { display: block; font-family: var(--fh); font-size: 19px; line-height: 1.15; }
-.era-seal .s { display: block; font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: 13.5px; color: var(--ink-soft); margin-top: 2px; }
+.era-seal .t { display: block; font-family: var(--fh); font-size: calc(19px * var(--hud-fs, 1)); line-height: 1.15; }
+.era-seal .s { display: block; font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(13.5px * var(--hud-fs, 1)); color: var(--ink-soft); margin-top: 2px; }
 
 /* ── Место: дорожный указатель ── */
 .era-post { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px 0; padding: 2px 0 8px; max-width: 520px; }
@@ -114,21 +114,21 @@
 .era-post .pole::before { content: ''; position: absolute; left: -3px; right: -3px; top: -6px; height: 7px; border-radius: 50% 50% 2px 2px; background: linear-gradient(90deg, var(--e-wood-lo), var(--e-wood-hi), var(--e-wood-lo)); }
 .era-post .pole::after { content: ''; position: absolute; left: -9px; right: -9px; bottom: -8px; height: 9px; border-radius: 50%;
   background: radial-gradient(4px 3px at 20% 50%, color-mix(in oklab, #6f8a3a 80%, var(--hud-accent)), transparent), radial-gradient(5px 4px at 75% 40%, color-mix(in oklab, #6f8a3a 70%, var(--hud-accent)), transparent), radial-gradient(closest-side, color-mix(in oklab, var(--ink) 25%, transparent), transparent); }
-.era-post .board { position: relative; margin-left: -12px; padding: 7px 26px 7px 18px; color: #fbf1da; font-size: 12.5px; line-height: 1.25; text-shadow: 0 -1px 0 rgba(0,0,0,.55), 0 1px 0 rgba(255,240,210,.18);
+.era-post .board { position: relative; margin-left: -12px; padding: 7px 26px 7px 18px; color: #fbf1da; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.25; text-shadow: 0 -1px 0 rgba(0,0,0,.55), 0 1px 0 rgba(255,240,210,.18);
   background: radial-gradient(3px 3px at 9px 50%, #d9d2c2, #3c3127 70%, transparent 75%), repeating-linear-gradient(177deg, transparent 0 4px, color-mix(in oklab, var(--e-wood-lo) 35%, transparent) 4px 5px, transparent 5px 11px), linear-gradient(180deg, var(--e-wood-hi), var(--e-wood) 55%, var(--e-wood-lo));
   box-shadow: 0 2px 3px rgba(0,0,0,.35); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
-.era-post .board.back { justify-self: start; padding: 6px 18px 6px 26px; font-size: 12px; opacity: .92; margin-left: -12px;
+.era-post .board.back { justify-self: start; padding: 6px 18px 6px 26px; font-size: calc(12px * var(--hud-fs, 1)); opacity: .92; margin-left: -12px;
   background: radial-gradient(3px 3px at calc(100% - 9px) 50%, #d9d2c2, #3c3127 70%, transparent 75%), repeating-linear-gradient(183deg, transparent 0 4px, color-mix(in oklab, var(--e-wood-lo) 35%, transparent) 4px 5px, transparent 5px 11px), linear-gradient(180deg, var(--e-wood-hi), var(--e-wood) 55%, var(--e-wood-lo));
   clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); transform: rotate(-2deg); }
-.era-post .board.here { justify-self: start; font-family: var(--fh); font-size: 15px; transform: rotate(1deg); }
-.era-post .board.here span { display: block; font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: 10.5px; letter-spacing: .12em; text-transform: lowercase; color: color-mix(in oklab, var(--e-gold-hi) 80%, #fff); }
+.era-post .board.here { justify-self: start; font-family: var(--fh); font-size: calc(15px * var(--hud-fs, 1)); transform: rotate(1deg); }
+.era-post .board.here span { display: block; font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(10.5px * var(--hud-fs, 1)); letter-spacing: .12em; text-transform: lowercase; color: color-mix(in oklab, var(--e-gold-hi) 80%, #fff); }
 
 /* ── Реплики: ленты ── */
 .era-band { display: grid; gap: 10px; padding: 2px 0; }
 .era-band .r { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 4px; }
-.era-band .medal { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--fh); font-size: 13px; color: var(--e-wax-hi); background: var(--e-wax) center / cover;
+.era-band .medal { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--fh); font-size: calc(13px * var(--hud-fs, 1)); color: var(--e-wax-hi); background: var(--e-wax) center / cover;
   box-shadow: 0 0 0 2px var(--e-gold), 0 0 0 3px var(--e-gold-lo), 0 2px 4px rgba(0,0,0,.4); }
-.era-band .scroll { position: relative; margin: 0 14px 0 16px; padding: 8px 14px; font-family: var(--fd); font-style: italic; font-size: 15px; line-height: 1.3; border-radius: 0; }
+.era-band .scroll { position: relative; margin: 0 14px 0 16px; padding: 8px 14px; font-family: var(--fd); font-style: italic; font-size: calc(15px * var(--hud-fs, 1)); line-height: 1.3; border-radius: 0; }
 .era-band .scroll::before, .era-band .scroll::after { content: ''; position: absolute; top: -4px; bottom: -4px; width: 12px; border-radius: 7px / 4px; z-index: 1;
   background: linear-gradient(90deg, color-mix(in oklab, var(--parch-2) 78%, #000) 0, color-mix(in oklab, var(--parch) 80%, #fff) 40%, var(--parch-2) 72%, color-mix(in oklab, var(--parch-2) 75%, #000)); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .era-band .scroll::before { left: -10px; } .era-band .scroll::after { right: -10px; }
@@ -141,12 +141,12 @@
 .era-hours .head .rule { flex: 1; width: auto; min-width: 0; margin: 0; }
 .era-hours .h { display: grid; grid-template-columns: 34px minmax(0, 1fr) 30px; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--e-line); }
 .era-hours .h:last-child { border-bottom: 0; }
-.era-hours .ini { position: relative; width: 34px; height: 34px; display: grid; place-items: center; font-family: var(--fh); font-size: 14px; color: var(--e-gold-hi);
+.era-hours .ini { position: relative; width: 34px; height: 34px; display: grid; place-items: center; font-family: var(--fh); font-size: calc(14px * var(--hud-fs, 1)); color: var(--e-gold-hi);
   background: radial-gradient(circle at 30% 25%, color-mix(in oklab, var(--hud-accent) 70%, #fff 10%), color-mix(in oklab, var(--hud-accent) 70%, #000 30%));
   box-shadow: inset 0 0 0 1.5px var(--e-gold), inset 0 0 0 3px color-mix(in oklab, var(--hud-accent) 60%, #000), inset 0 0 0 3.6px color-mix(in oklab, var(--e-gold) 60%, transparent), 0 1px 3px rgba(0,0,0,.35); text-shadow: 0 1px 1px rgba(0,0,0,.45); }
-.era-hours .ini i { position: absolute; left: -22px; top: 50%; transform: translateY(-50%); font-family: var(--fh); font-style: normal; font-size: 10px; color: var(--e-rubric); }
-.era-hours .what { font-family: var(--fh); font-size: 15.5px; line-height: 1.2; }
-.era-hours .what span { display: block; font-family: var(--hud-font-main, Georgia, serif); font-size: 12.5px; font-style: italic; color: var(--ink-soft); }
+.era-hours .ini i { position: absolute; left: -22px; top: 50%; transform: translateY(-50%); font-family: var(--fh); font-style: normal; font-size: calc(10px * var(--hud-fs, 1)); color: var(--e-rubric); }
+.era-hours .what { font-family: var(--fh); font-size: calc(15.5px * var(--hud-fs, 1)); line-height: 1.2; }
+.era-hours .what span { display: block; font-family: var(--hud-font-main, Georgia, serif); font-size: calc(12.5px * var(--hud-fs, 1)); font-style: italic; color: var(--ink-soft); }
 .era-hours .what span b { font-weight: 400; color: var(--e-rubric); }
 .era-hours .h > svg { width: 26px; height: 30px; justify-self: center; }
 
@@ -168,12 +168,12 @@
 .era-leech .leech-marks .lead { fill: none; stroke: var(--ink); stroke-opacity: .45; stroke-width: .55; }
 .era-leech .leech-marks .pin { fill: var(--e-rubric); }
 .era-leech .leech-marks .num circle { fill: var(--parch); stroke: var(--e-rubric); stroke-width: .9; }
-.era-leech .leech-marks .num text { font-family: var(--fh); font-size: 6.4px; fill: var(--e-rubric); }
+.era-leech .leech-marks .num text { font-family: var(--fh); font-size: calc(6.4px * var(--hud-fs, 1)); fill: var(--e-rubric); }
 .era-leech .leech-marks .num .thin { fill: none; stroke-width: .4; stroke-dasharray: .8 1.1; }
 .era-leech .leech-deco .cross { stroke: var(--e-gold); stroke-width: .9; stroke-linecap: round; }
 .era-leech .leech-deco .canon { stroke: var(--ink); stroke-opacity: .22; stroke-width: .45; stroke-dasharray: 1.2 1.8; }
 .era-leech .leech-deco .tick { stroke: var(--e-gold); stroke-width: .7; }
-.era-leech .humour text { font: italic 4.3px var(--fh, Georgia, serif); fill: var(--ink-soft); stroke: none; }
+.era-leech .humour text { font: italic calc(4.3px * var(--hud-fs, 1)) var(--fh, Georgia, serif); fill: var(--ink-soft); stroke: none; }
 .era-leech .humour .gloss { fill: #fff; opacity: .45; }
 .era-leech .leech-deco .leech path { fill: color-mix(in oklab, #3a2a22 75%, var(--ink)); stroke: color-mix(in oklab, #1c120c 80%, var(--ink)); stroke-width: .4; }
 .era-leech .leech-deco .leech .seg { fill: none; stroke: color-mix(in oklab, var(--parch) 50%, transparent); stroke-width: .4; }
@@ -184,30 +184,30 @@
 .era-leech .leech-deco .matula .shine { fill: none; stroke: #fff; stroke-opacity: .5; stroke-width: .8; stroke-linecap: round; }
 .era-leech .leech-fig .sore { fill: none; stroke: var(--e-rubric); stroke-width: .8; stroke-dasharray: 1.4 1.4; opacity: .8; }
 .era-leech ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.era-leech li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: baseline; gap: 6px; font-size: 13.5px; padding-bottom: 5px; border-bottom: 1px dotted var(--e-line); }
-.era-leech li > i { font-family: var(--fh); font-style: normal; font-size: 11px; color: var(--e-rubric); }
+.era-leech li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: baseline; gap: 6px; font-size: calc(13.5px * var(--hud-fs, 1)); padding-bottom: 5px; border-bottom: 1px dotted var(--e-line); }
+.era-leech li > i { font-family: var(--fh); font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); color: var(--e-rubric); }
 .era-leech .drops { display: inline-flex; gap: 2px; align-self: center; }
 .era-leech .drops svg { width: 7px; height: 10px; }
 
 /* ── Возраст: запись о рождении ── */
 .era-birth { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 4px 16px; padding: 14px 18px 18px; max-width: 460px; }
 .era-birth .top { grid-column: 1 / -1; text-align: center; }
-.era-birth .top b { display: block; font-family: var(--fh); font-weight: 400; font-size: 17px; letter-spacing: .04em; }
-.era-birth .oval { width: 66px; height: 84px; border-radius: 50%; background: color-mix(in oklab, var(--parch-2) 70%, #000) center 20% / cover; display: grid; place-items: center; font-family: var(--fh); font-size: 24px; color: var(--ink-soft);
+.era-birth .top b { display: block; font-family: var(--fh); font-weight: 400; font-size: calc(17px * var(--hud-fs, 1)); letter-spacing: .04em; }
+.era-birth .oval { width: 66px; height: 84px; border-radius: 50%; background: color-mix(in oklab, var(--parch-2) 70%, #000) center 20% / cover; display: grid; place-items: center; font-family: var(--fh); font-size: calc(24px * var(--hud-fs, 1)); color: var(--ink-soft);
   box-shadow: 0 0 0 2px var(--e-gold), 0 0 0 4px var(--parch), 0 0 0 5px color-mix(in oklab, var(--e-gold) 70%, transparent), 0 3px 8px rgba(0,0,0,.35); margin: 6px 0 0 2px; }
 .era-birth dl { margin: 4px 0 0; display: grid; gap: 7px; }
 .era-birth dl div { display: flex; align-items: baseline; gap: 6px; }
-.era-birth dt { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+.era-birth dt { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(13px * var(--hud-fs, 1)); color: var(--ink-soft); white-space: nowrap; }
 .era-birth dl div::after { content: ''; order: 1; flex: 1; min-width: 10px; border-bottom: 1px dotted color-mix(in oklab, var(--ink) 35%, transparent); transform: translateY(-3px); }
-.era-birth dd { order: 2; margin: 0; font-family: var(--fh); font-size: 15px; text-align: right; display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.era-birth dd { order: 2; margin: 0; font-family: var(--fh); font-size: calc(15px * var(--hud-fs, 1)); text-align: right; display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; }
 .era-birth .sign { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; margin-top: 8px; }
-.era-birth .sign > span { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: 11px; color: var(--ink-soft); }
+.era-birth .sign > span { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(11px * var(--hud-fs, 1)); color: var(--ink-soft); }
 .era-birth .sign > span:first-child svg { display: block; width: 92px; height: 22px; color: var(--ink); }
 .era-birth .seal { position: relative; width: 58px; height: 58px; margin: -18px -6px -14px 0; }
 .era-birth .seal svg { width: 58px; height: 58px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); position: relative; z-index: 1; }
 .era-birth .seal::before, .era-birth .seal::after { content: ''; position: absolute; top: 34px; width: 13px; height: 30px; background: linear-gradient(90deg, var(--e-wax-lo), var(--e-wax)); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
 .era-birth .seal::before { left: 14px; transform: rotate(14deg); } .era-birth .seal::after { left: 30px; transform: rotate(-12deg); }
-.era-birth .zod { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin: 0; flex: none; border-radius: 50%; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols', serif; font-size: 11px; line-height: 1; padding-top: 1px; box-sizing: border-box; color: var(--e-gold-lo); background: radial-gradient(circle at 35% 30%, var(--e-gold-hi), var(--e-gold)); }
+.era-birth .zod { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin: 0; flex: none; border-radius: 50%; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols', serif; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1; padding-top: 1px; box-sizing: border-box; color: var(--e-gold-lo); background: radial-gradient(circle at 35% 30%, var(--e-gold-hi), var(--e-gold)); }
 
 /* ── Воспоминания: миниатюры (только стили поверх тех же полароидов) ── */
 .era-mini .hud-v-polaroid { transform: none !important; border-radius: 52px 52px 5px 5px !important; padding: 9px 9px 10px !important; border: 3px solid transparent !important;
@@ -248,7 +248,7 @@
   -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .hud-cask.era-skin .hud-cask-lid { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 0 12px !important; margin: 0 0 12px !important; border: 0 !important; background: none !important;
   background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--e-gold) 70%, transparent) 20%, color-mix(in oklab, var(--e-gold) 70%, transparent) 80%, transparent) 0 100% / 100% 1px no-repeat !important; color: var(--hud-text); }
-.hud-cask.era-skin .hud-cask-lid b { font-family: var(--fh); font-size: 17px; letter-spacing: .16em; text-transform: uppercase; color: var(--hud-text) !important; text-shadow: 0 1px 0 color-mix(in oklab, var(--e-cwood) 60%, transparent); }
+.hud-cask.era-skin .hud-cask-lid b { font-family: var(--fh); font-size: calc(17px * var(--hud-fs, 1)); letter-spacing: .16em; text-transform: uppercase; color: var(--hud-text) !important; text-shadow: 0 1px 0 color-mix(in oklab, var(--e-cwood) 60%, transparent); }
 /* На тёмных темах заголовок крышки светлее: цвет текста темы бывает средним (голубоватым, серым). */
 :root:not(.hud-scheme-light) .hud-cask.era-skin .hud-cask-lid b { color: color-mix(in oklab, var(--hud-text, #e8dcc8) 55%, #fff) !important; }
 /* Имя владельца шкатулки: было 70% цвета текста да ещё .75 прозрачности (и бледность
@@ -261,7 +261,7 @@
   box-shadow: 0 1px 2px rgba(0,0,0,.5), inset 0 0 0 1px color-mix(in oklab, var(--e-gold-lo) 80%, #000) !important; }
 .hud-cask.era-skin .hud-cask-tabs { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 8px !important; width: 100%; box-sizing: border-box; padding: 0 4px !important; margin: 0 0 14px !important; }
 .hud-cask.era-skin .hud-cask-tab { flex: 0 0 calc((100% - 24.5px) / 4); min-width: 0; overflow: hidden; box-sizing: border-box; height: 34px; margin: 0 !important; padding: 0 8px !important; justify-content: center; gap: 6px;
-  position: relative; border: 0 !important; border-radius: 4px !important; clip-path: none !important; color: #f8e8c8 !important; font-family: var(--fh); font-size: 13px; white-space: nowrap; text-shadow: 0 1px 1px rgba(0,0,0,.55);
+  position: relative; border: 0 !important; border-radius: 4px !important; clip-path: none !important; color: #f8e8c8 !important; font-family: var(--fh); font-size: calc(13px * var(--hud-fs, 1)); white-space: nowrap; text-shadow: 0 1px 1px rgba(0,0,0,.55);
   background: radial-gradient(2px 2px at 6px 6px, var(--e-gold-hi), transparent), radial-gradient(2px 2px at calc(100% - 6px) 6px, var(--e-gold-hi), transparent), radial-gradient(2px 2px at 6px calc(100% - 6px), var(--e-gold-hi), transparent), radial-gradient(2px 2px at calc(100% - 6px) calc(100% - 6px), var(--e-gold-hi), transparent),
     var(--e-tex-noise), radial-gradient(130% 90% at 30% 15%, var(--e-leather-hi), var(--e-leather) 62%, color-mix(in oklab, var(--e-leather) 62%, #000)) !important;
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--e-leather) 55%, #000), inset 0 1px 0 color-mix(in oklab, #fff 18%, transparent), 0 2px 4px rgba(0,0,0,.35) !important;
@@ -292,19 +292,19 @@
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--e-gold) 30%, transparent), inset 0 0 16px color-mix(in oklab, var(--ink) 14%, transparent), 0 2px 5px rgba(0,0,0,.12) !important; }
 .era-skin .hud-letter-head { display: flex !important; align-items: center; gap: 12px; padding: 10px 12px !important; background: none !important; border: 0 !important; }
 .era-skin .hud-letter-head::before, .era-skin .hud-letter-head::after { display: none !important; }
-.era-skin .hud-letter-who b { font-family: var(--fh); font-size: 15px; font-weight: 400 !important; color: var(--ink) !important; }
+.era-skin .hud-letter-who b { font-family: var(--fh); font-size: calc(15px * var(--hud-fs, 1)); font-weight: 400 !important; color: var(--ink) !important; }
 .era-skin .hud-letter-who small, .era-skin .hud-letter-side small { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; color: color-mix(in oklab, var(--hud-text, #2a1d12) 82%, transparent) !important; }
 /* Письмо с восковой печатью (render/medieval-workshop.js): под шапкой место для
    печати на шнурке; вскрытое — без подсказки «нажмите, чтобы вскрыть». */
 .era-skin .hud-letter.wax-letter > .hud-letter-head { padding-bottom: 61px !important; }
 .era-skin .hud-letter.wax-broken .hud-letter-side::after { content: none !important; }
-.era-skin :is(i, em).hud-letter-st { font-family: var(--fh); font-style: normal; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--e-rubric) !important; }
+.era-skin :is(i, em).hud-letter-st { font-family: var(--fh); font-style: normal; font-size: calc(10px * var(--hud-fs, 1)); letter-spacing: .14em; text-transform: uppercase; color: var(--e-rubric) !important; }
 .era-skin .hud-letter-sheet { position: relative; margin: 0 10px 10px !important; padding: 10px 14px 10px 30px !important; border: 0 !important; border-radius: 2px !important; transform: rotate(-.4deg);
   background: linear-gradient(90deg, transparent 20px, color-mix(in oklab, var(--e-rubric) 45%, transparent) 20px 21px, transparent 21px), repeating-linear-gradient(180deg, transparent 0 23px, color-mix(in oklab, var(--ink) 12%, transparent) 23px 24px), var(--e-tex-noise), linear-gradient(color-mix(in oklab, color-mix(in oklab, var(--parch) 80%, #fff) 62%, transparent), color-mix(in oklab, var(--parch) 58%, transparent)) !important;
   box-shadow: 0 2px 5px rgba(0,0,0,.22), inset 0 0 12px color-mix(in oklab, var(--ink) 10%, transparent) !important; }
-.era-skin .hud-letter-sheet p { font-family: var(--fd); font-size: 15px; line-height: 24px !important; margin: 0 !important; color: var(--ink) !important; }
-.era-skin .hud-letter-sheet footer { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: 12px; color: var(--ink-soft) !important; text-align: right; margin-top: 4px; border: 0 !important; }
-.era-skin .hud-letter-opened { font-family: var(--fh); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--e-rubric) !important; background: none !important; border: 0 !important; padding: 0 0 2px !important; }
+.era-skin .hud-letter-sheet p { font-family: var(--fd); font-size: calc(15px * var(--hud-fs, 1)); line-height: 24px !important; margin: 0 !important; color: var(--ink) !important; }
+.era-skin .hud-letter-sheet footer { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(12px * var(--hud-fs, 1)); color: var(--ink-soft) !important; text-align: right; margin-top: 4px; border: 0 !important; }
+.era-skin .hud-letter-opened { font-family: var(--fh); font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .16em; text-transform: uppercase; color: var(--e-rubric) !important; background: none !important; border: 0 !important; padding: 0 0 2px !important; }
 
 /* ── Подслушанное: рваный лист, рубрики, имена красным ── */
 .hud-overheard.era-skin { display: grid; gap: 14px; background: none !important; }
@@ -316,20 +316,20 @@
 .era-skin .hud-ov::before { display: none !important; }
 .era-skin .hud-ov-head { display: flex !important; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-bottom: 8px !important; margin-bottom: 8px !important; border: 0 !important;
   background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--e-gold) 55%, transparent), transparent) 0 100% / 100% 1px no-repeat !important; }
-.era-skin .hud-ov-kind { font-family: var(--fh); font-size: 10px !important; letter-spacing: .18em; text-transform: uppercase; color: var(--e-rubric) !important; }
+.era-skin .hud-ov-kind { font-family: var(--fh); font-size: calc(10px * var(--hud-fs, 1)) !important; letter-spacing: .18em; text-transform: uppercase; color: var(--e-rubric) !important; }
 .era-skin .hud-ov-kind svg { color: var(--e-rubric); }
-.era-skin .hud-ov-head b { font-family: var(--fh); font-weight: 400 !important; font-size: 15.5px; color: var(--ink) !important; }
+.era-skin .hud-ov-head b { font-family: var(--fh); font-weight: 400 !important; font-size: calc(15.5px * var(--hud-fs, 1)); color: var(--ink) !important; }
 .era-skin .hud-ov-head small { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; color: var(--ink-soft) !important; }
 .era-skin :is(em, i).hud-ov-head, .era-skin .hud-ov-head em { flex-basis: 100%; font-family: var(--fd); color: var(--ink-soft) !important; }
 .era-skin .hud-ov-line { display: grid !important; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 5px 0 !important; border-bottom: 1px dotted color-mix(in oklab, var(--ink) 18%, transparent); }
 .era-skin .hud-ov-line:last-child { border-bottom: 0; }
-.era-skin .hud-ov-line > b { font-family: var(--fh); font-weight: 400 !important; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--e-rubric) !important; text-align: right; }
-.era-skin .hud-ov-line > span { font-family: var(--fd); font-size: 15px; color: var(--ink) !important; }
+.era-skin .hud-ov-line > b { font-family: var(--fh); font-weight: 400 !important; font-size: calc(12px * var(--hud-fs, 1)); letter-spacing: .1em; text-transform: uppercase; color: var(--e-rubric) !important; text-align: right; }
+.era-skin .hud-ov-line > span { font-family: var(--fd); font-size: calc(15px * var(--hud-fs, 1)); color: var(--ink) !important; }
 .era-skin .hud-ov-sheet { position: relative; padding: 4px 48px 4px 2px !important; background: none !important; border: 0 !important; box-shadow: none !important; }
 .era-skin .hud-ov-sheet .hud-seal.era-wax { position: absolute !important; right: 0; top: 0; transform: rotate(14deg); }
-.era-skin .hud-ov-route { font-family: var(--fh); font-size: 14px; color: var(--ink) !important; margin-bottom: 6px; }
-.era-skin .hud-ov-route small { display: block; font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: 12px; color: var(--ink-soft) !important; }
-.era-skin .hud-ov-sheet p { font-family: var(--fd); font-size: 15px; color: var(--ink) !important; margin: 0 0 4px !important; }
+.era-skin .hud-ov-route { font-family: var(--fh); font-size: calc(14px * var(--hud-fs, 1)); color: var(--ink) !important; margin-bottom: 6px; }
+.era-skin .hud-ov-route small { display: block; font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(12px * var(--hud-fs, 1)); color: var(--ink-soft) !important; }
+.era-skin .hud-ov-sheet p { font-family: var(--fd); font-size: calc(15px * var(--hud-fs, 1)); color: var(--ink) !important; margin: 0 0 4px !important; }
 
 /* ── Мир: заголовки чернилами, плашки служб, без пастельных полосок ── */
 .hud-world-container.era-skin { background: none !important; }
@@ -361,7 +361,7 @@
 
 /* ── Память: летопись на полосках пергамента ── */
 .hud-timeline-container.era-skin { background: none !important; }
-.era-skin .hud-timeline-content { border: 0 !important; border-radius: 2px 6px 3px 5px !important; color: var(--ink) !important; font-family: var(--fd) !important; font-size: 14px !important;
+.era-skin .hud-timeline-content { border: 0 !important; border-radius: 2px 6px 3px 5px !important; color: var(--ink) !important; font-family: var(--fd) !important; font-size: calc(14px * var(--hud-fs, 1)) !important;
   background: var(--e-tex-noise), var(--e-sheet) !important; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--e-gold) 30%, transparent), inset 0 0 10px color-mix(in oklab, var(--ink) 12%, transparent), 0 1px 3px rgba(0,0,0,.18) !important; }
 .era-skin .hud-timeline-time, .era-skin .hud-route-time, .era-skin .hud-route-leg-time, .era-skin .hud-route-span { font-family: var(--fh) !important; color: var(--e-rubric) !important; letter-spacing: .04em; }
 .era-skin .hud-route-pin { border-color: var(--e-gold) !important; background: var(--parch) !important; box-shadow: 0 0 0 2px color-mix(in oklab, var(--e-gold) 35%, transparent) !important; }
@@ -395,23 +395,23 @@
   background: radial-gradient(5px 5px at 50% 4px, #e8e2d6, #6b6257 55%, #2b261f 70%, transparent 74%),
     linear-gradient(to top right, transparent calc(50% - 1px), color-mix(in oklab, var(--e-wax) 75%, #3a1c10) calc(50% - 1px) calc(50% + .8px), transparent calc(50% + .8px)) 0 0 / 50% 100% no-repeat,
     linear-gradient(to top left, transparent calc(50% - 1px), color-mix(in oklab, var(--e-wax) 75%, #3a1c10) calc(50% - 1px) calc(50% + .8px), transparent calc(50% + .8px)) 100% 0 / 50% 100% no-repeat; }
-.era-skin .hud-almanac-moon { justify-content: flex-end !important; font-family: var(--hud-font-main, Georgia, serif); font-size: 12px; color: var(--ink-soft) !important; margin: -6px 0 2px !important; }
+.era-skin .hud-almanac-moon { justify-content: flex-end !important; font-family: var(--hud-font-main, Georgia, serif); font-size: calc(12px * var(--hud-fs, 1)); color: var(--ink-soft) !important; margin: -6px 0 2px !important; }
 .era-skin .hud-cal-bar { position: relative; justify-content: center; gap: 14px; padding: 6px 0 10px !important; margin-bottom: 4px;
   background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--e-gold) 70%, transparent) 15%, color-mix(in oklab, var(--e-gold) 70%, transparent) 85%, transparent) 0 100% / 100% 1px no-repeat !important; }
-.era-skin .hud-cal-head { font-family: var(--fh) !important; font-size: 24px !important; font-weight: 400 !important; letter-spacing: .04em; color: var(--ink) !important; border: 0 !important; text-decoration: none !important; }
+.era-skin .hud-cal-head { font-family: var(--fh) !important; font-size: calc(24px * var(--hud-fs, 1)) !important; font-weight: 400 !important; letter-spacing: .04em; color: var(--ink) !important; border: 0 !important; text-decoration: none !important; }
 .era-skin .hud-cal-head::first-letter { color: var(--e-rubric); font-size: 1.35em; }
-.era-skin .hud-cal-head small { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: 14px; color: var(--ink-soft) !important; }
+.era-skin .hud-cal-head small { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(14px * var(--hud-fs, 1)); color: var(--ink-soft) !important; }
 .era-skin .hud-cal-nav { width: 26px; height: 26px; border-radius: 50% !important; border: 1px solid color-mix(in oklab, var(--e-gold) 60%, transparent) !important; background: none !important; color: var(--e-rubric) !important; font-family: var(--fh); }
 .era-skin .hud-cal-nav:disabled { opacity: .3; }
 .era-skin .hud-cal-chip { border-radius: 2px !important; border: 0 !important; background: none !important; font-family: var(--hud-font-main, Georgia, serif); font-style: italic; color: var(--ink) !important; padding: 2px 6px !important; box-shadow: none !important; }
 .era-skin .hud-cal-chip i { width: 7px !important; height: 11px !important; border-radius: 0 !important; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
 .era-skin .hud-cal-chip[aria-pressed="false"] { opacity: .4; text-decoration: line-through; }
 .era-skin .hud-cal-week { opacity: 1 !important; }
-.era-skin .hud-cal-week span { opacity: 1 !important; font-family: var(--fh) !important; font-size: 10px !important; letter-spacing: .14em; color: var(--e-rubric) !important; text-transform: uppercase; }
+.era-skin .hud-cal-week span { opacity: 1 !important; font-family: var(--fh) !important; font-size: calc(10px * var(--hud-fs, 1)) !important; letter-spacing: .14em; color: var(--e-rubric) !important; text-transform: uppercase; }
 .era-skin .hud-cal-grid { gap: 0 !important; border-top: 1px solid color-mix(in oklab, var(--ink) 30%, transparent); border-left: 1px solid color-mix(in oklab, var(--ink) 30%, transparent); }
 .era-skin .hud-cal-day { position: relative; min-height: 38px; border-radius: 0 !important; border: 0 !important; border-right: 1px solid color-mix(in oklab, var(--ink) 30%, transparent) !important; border-bottom: 1px solid color-mix(in oklab, var(--ink) 30%, transparent) !important;
   background: none !important; box-shadow: none !important; color: var(--ink) !important; align-items: flex-start !important; justify-content: flex-start !important; padding: 3px 4px !important; }
-.era-skin .hud-cal-day b { font-family: var(--fh); font-weight: 400 !important; font-size: 14px; }
+.era-skin .hud-cal-day b { font-family: var(--fh); font-weight: 400 !important; font-size: calc(14px * var(--hud-fs, 1)); }
 .era-skin .hud-cal-day.is-weekend b { color: var(--e-rubric); }
 .era-skin .hud-cal-day.is-past b { opacity: .45; }
 .era-skin .hud-cal-day.is-past::after { content: ''; position: absolute; inset: 9px 8px; background: linear-gradient(to top right, transparent calc(50% - .6px), color-mix(in oklab, var(--ink) 28%, transparent) calc(50% - .6px) calc(50% + .6px), transparent calc(50% + .6px)); pointer-events: none; }
@@ -434,7 +434,7 @@
 .era-skin .hud-cal-sheet-date { font-family: var(--fh) !important; font-weight: 400 !important; color: var(--ink) !important; }
 .era-skin .hud-cal-count { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; color: var(--e-rubric) !important; background: none !important; border: 0 !important; }
 .era-skin .hud-cal-ev-time { font-family: var(--fh) !important; color: var(--e-rubric) !important; }
-.era-skin .hud-cal-ev-title { font-family: var(--fd); font-size: 14px; color: var(--ink) !important; }
+.era-skin .hud-cal-ev-title { font-family: var(--fd); font-size: calc(14px * var(--hud-fs, 1)); color: var(--ink) !important; }
 .era-skin .hud-cal-ev { border-color: color-mix(in oklab, var(--e-gold) 60%, transparent) !important; }
 .era-skin .hud-cal-soon { margin-top: 14px; padding-top: 10px; border-top: 1px dashed color-mix(in oklab, var(--ink) 25%, transparent); }
 .era-skin .hud-cal-soon-head { font-family: var(--fh) !important; letter-spacing: .2em; color: var(--e-rubric) !important; }
@@ -473,9 +473,9 @@
 @media (max-width: 600px) {
   .hud-cask.era-skin .hud-cask-tabs { gap: 6px !important; padding: 0 !important; }
   /* Узко: значок над подписью, подпись в две строки — «Saints' calendar» и «Памятки» в строку не влезали; счётчик — в углу. */
-  .hud-cask.era-skin .hud-cask-tab { flex-basis: calc((100% - 12.5px) / 3); flex-direction: column; height: auto; min-height: 40px; padding: 5px 2px !important; gap: 2px; font-size: 11.5px; line-height: 1.1; white-space: normal; text-align: center; }
+  .hud-cask.era-skin .hud-cask-tab { flex-basis: calc((100% - 12.5px) / 3); flex-direction: column; height: auto; min-height: 40px; padding: 5px 2px !important; gap: 2px; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.1; white-space: normal; text-align: center; }
   .hud-cask.era-skin .hud-cask-tab svg { width: 12px; height: 12px; }
-  .hud-cask.era-skin .hud-cask-badge { position: absolute; top: 3px; right: 3px; min-width: 14px; height: 14px; line-height: 14px; padding: 0 3px; font-size: 9.5px; }
+  .hud-cask.era-skin .hud-cask-badge { position: absolute; top: 3px; right: 3px; min-width: 14px; height: 14px; line-height: 14px; padding: 0 3px; font-size: calc(9.5px * var(--hud-fs, 1)); }
   .era-cand { padding: 12px 10px 10px; }
   .era-cand .row4::after { display: none; }
   .era-cand figure svg { width: 40px; height: 82px; }
@@ -483,13 +483,13 @@
   .era-leech { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px 10px; padding: 10px 10px; }
   .era-leech > svg { width: 150px; height: 148px; }
   .era-leech ol { justify-self: stretch; }
-  .era-leech li { font-size: 12.5px; }
+  .era-leech li { font-size: calc(12.5px * var(--hud-fs, 1)); }
   .era-hours { padding: 8px 10px 6px 26px; }
   .era-hours::before { left: 15px; }
   .era-hours .h { grid-template-columns: 30px minmax(0, 1fr) 22px; gap: 9px; }
-  .era-hours .ini { width: 30px; height: 30px; font-size: 12.5px; }
+  .era-hours .ini { width: 30px; height: 30px; font-size: calc(12.5px * var(--hud-fs, 1)); }
   .era-hours .ini i { left: -19px; }
-  .era-hours .what { font-size: 14px; }
+  .era-hours .what { font-size: calc(14px * var(--hud-fs, 1)); }
   .era-hours .h > svg { width: 20px; height: 24px; }
   .era-birth { grid-template-columns: 56px minmax(0, 1fr); gap: 4px 12px; padding: 12px 12px 16px; }
   .era-birth .oval { width: 54px; height: 70px; }
@@ -500,9 +500,9 @@
 @media (min-width: 601px) { @container hud (max-width: 470px) {
   .hud-cask.era-skin .hud-cask-tabs { gap: 6px !important; padding: 0 !important; }
   /* Узко: значок над подписью, подпись в две строки — «Saints' calendar» и «Памятки» в строку не влезали; счётчик — в углу. */
-  .hud-cask.era-skin .hud-cask-tab { flex-basis: calc((100% - 12.5px) / 3); flex-direction: column; height: auto; min-height: 40px; padding: 5px 2px !important; gap: 2px; font-size: 11.5px; line-height: 1.1; white-space: normal; text-align: center; }
+  .hud-cask.era-skin .hud-cask-tab { flex-basis: calc((100% - 12.5px) / 3); flex-direction: column; height: auto; min-height: 40px; padding: 5px 2px !important; gap: 2px; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.1; white-space: normal; text-align: center; }
   .hud-cask.era-skin .hud-cask-tab svg { width: 12px; height: 12px; }
-  .hud-cask.era-skin .hud-cask-badge { position: absolute; top: 3px; right: 3px; min-width: 14px; height: 14px; line-height: 14px; padding: 0 3px; font-size: 9.5px; }
+  .hud-cask.era-skin .hud-cask-badge { position: absolute; top: 3px; right: 3px; min-width: 14px; height: 14px; line-height: 14px; padding: 0 3px; font-size: calc(9.5px * var(--hud-fs, 1)); }
   .era-cand { padding: 12px 10px 10px; }
   .era-cand .row4::after { display: none; }
   .era-cand figure svg { width: 40px; height: 82px; }
@@ -510,13 +510,13 @@
   .era-leech { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px 10px; padding: 10px 10px; }
   .era-leech > svg { width: 150px; height: 148px; }
   .era-leech ol { justify-self: stretch; }
-  .era-leech li { font-size: 12.5px; }
+  .era-leech li { font-size: calc(12.5px * var(--hud-fs, 1)); }
   .era-hours { padding: 8px 10px 6px 26px; }
   .era-hours::before { left: 15px; }
   .era-hours .h { grid-template-columns: 30px minmax(0, 1fr) 22px; gap: 9px; }
-  .era-hours .ini { width: 30px; height: 30px; font-size: 12.5px; }
+  .era-hours .ini { width: 30px; height: 30px; font-size: calc(12.5px * var(--hud-fs, 1)); }
   .era-hours .ini i { left: -19px; }
-  .era-hours .what { font-size: 14px; }
+  .era-hours .what { font-size: calc(14px * var(--hud-fs, 1)); }
   .era-hours .h > svg { width: 20px; height: 24px; }
   .era-birth { grid-template-columns: 56px minmax(0, 1fr); gap: 4px 12px; padding: 12px 12px 16px; }
   .era-birth .oval { width: 54px; height: 70px; }
@@ -555,22 +555,22 @@
 .fx-coins { display: flex; align-items: flex-end; gap: 10px; }
 .fx-stack { display: grid; justify-items: center; gap: 1px; }
 .fx-stack svg { width: 44px; overflow: visible; filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
-.fx-stack b { font: 700 17px/1 var(--fh, Georgia, serif); color: var(--ink); }
-.fx-stack small { font: italic 11px/1.1 var(--hud-font-main, Georgia, serif); color: var(--ink-soft); }
+.fx-stack b { font: 700 calc(17px * var(--hud-fs, 1))/1 var(--fh, Georgia, serif); color: var(--ink); }
+.fx-stack small { font: italic calc(11px * var(--hud-fs, 1))/1.1 var(--hud-font-main, Georgia, serif); color: var(--ink-soft); }
 .fx-purse.is-arcane .fx-stack.m-gold svg { filter: drop-shadow(0 0 5px color-mix(in oklab, #ffd36a 45%, transparent)); }
 .fx-cur { text-align: center; }
-.fx-cur span { display: inline-block; position: relative; padding: 2px 18px; font: italic 12.5px/1.3 var(--fh, Georgia, serif); color: var(--parch, #efe2c4);
+.fx-cur span { display: inline-block; position: relative; padding: 2px 18px; font: italic calc(12.5px * var(--hud-fs, 1))/1.3 var(--fh, Georgia, serif); color: var(--parch, #efe2c4);
   background: linear-gradient(var(--e-rubric), color-mix(in oklab, var(--e-rubric) 70%, #000)); clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%, 8px 50%); }
 .fx-purse.is-arcane .fx-cur span { background: linear-gradient(color-mix(in oklab, var(--fx-arc) 60%, #2a1040), color-mix(in oklab, var(--fx-arc) 35%, #12061c)); color: #fff; }
 .fx-ledger { border-top: 1px solid color-mix(in oklab, var(--ink) 25%, transparent); padding-top: 8px; display: grid; gap: 2px; }
 .fx-led-title { text-align: center; color: var(--e-gold, #b08a4a); }
-.fx-led-title span { display: block; font: 400 13px/1.2 var(--fh, Georgia, serif); letter-spacing: .1em; font-variant: small-caps; color: var(--ink); }
+.fx-led-title span { display: block; font: 400 calc(13px * var(--hud-fs, 1))/1.2 var(--fh, Georgia, serif); letter-spacing: .1em; font-variant: small-caps; color: var(--ink); }
 .fx-led-title .rule { display: block; width: 60%; height: 8px; margin: 2px auto 4px; }
 .fx-led-row { display: grid; grid-template-columns: 16px auto minmax(12px, 1fr) auto; align-items: baseline; gap: 2px 6px; padding: 5px 0; border-bottom: 1px dotted color-mix(in oklab, var(--ink) 22%, transparent); }
 .fx-led-row .mark { align-self: center; display: grid; } .fx-led-row .mark svg { width: 14px; height: 14px; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .fx-led-row.is-in .mark svg { stroke: #6fbf73; } .fx-led-row.is-out .mark svg { stroke: var(--e-rubric); }
-.fx-led-row .what { font: 600 13.5px/1.25 var(--fh, Georgia, serif); color: var(--ink); } .fx-led-row .what small { display: block; font: italic 11.5px/1.2 var(--hud-font-main, Georgia, serif); color: var(--ink-soft); }
+.fx-led-row .what { font: 600 calc(13.5px * var(--hud-fs, 1))/1.25 var(--fh, Georgia, serif); color: var(--ink); } .fx-led-row .what small { display: block; font: italic calc(11.5px * var(--hud-fs, 1))/1.2 var(--hud-font-main, Georgia, serif); color: var(--ink-soft); }
 .fx-led-row .lead { border-bottom: 1px dotted color-mix(in oklab, var(--ink) 35%, transparent); transform: translateY(-4px); }
-.fx-led-row .sum { font: 700 14px/1 var(--fh, Georgia, serif); white-space: nowrap; } .fx-led-row.is-in .sum { color: #6fbf73; } .fx-led-row.is-out .sum { color: var(--e-rubric); }
-.fx-led-row .when { grid-column: 2 / -1; font: italic 11px/1.2 var(--hud-font-main, Georgia, serif); color: var(--ink-soft); }
+.fx-led-row .sum { font: 700 calc(14px * var(--hud-fs, 1))/1 var(--fh, Georgia, serif); white-space: nowrap; } .fx-led-row.is-in .sum { color: #6fbf73; } .fx-led-row.is-out .sum { color: var(--e-rubric); }
+.fx-led-row .when { grid-column: 2 / -1; font: italic calc(11px * var(--hud-fs, 1))/1.2 var(--hud-font-main, Georgia, serif); color: var(--ink-soft); }
 .fx-led-row.is-none { display: block; text-align: center; font-style: italic; color: var(--ink-soft); }
