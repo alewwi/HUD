@@ -767,7 +767,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.10-species.1**
+Test branch `species` — **23.91.11-species.1**
+
+- The HUD no longer disappears because of a stray backslash in the model’s reply (the “Bad escaped character” error).
 
 - A big check of Customization: fonts, text size, decorations and colors work in any theme and any block view, and switched-off blocks say where to switch them on.
 

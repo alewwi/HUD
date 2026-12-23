@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.11-species.1 — 2026-12-23
+
+- Fixed: the HUD no longer disappears because of a stray backslash in the model’s reply. Before, a single one broke the whole block with an error such as “Bad escaped character”. Now the block is read on the card, when you refresh the HUD and when you refresh the phone.
+- Fixed: if the model puts a backslash before a closing quote, neighboring fields no longer merge into one.
+
 ## 23.91.10-species.1 — 2026-12-23
 
 - A big check of Customization: settings no longer stay silent because of the theme, the chosen block view or another setting. Below is what did not work before.
