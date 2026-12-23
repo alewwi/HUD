@@ -757,8 +757,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.9**
+The latest version is **23.91.10**
 
+- A big check of Customization: fonts, text size, decorations and colors work in any theme and any block view, and switched-off blocks say where to switch them on.
 - You can stop a picture with the “Stop” button, photos replace initials in every block view, and “Glass” in Customization works again.
 - Panels on the World tab are see-through like on the other tabs, and the news on dark themes is no longer brown.
 - Photos can be generated in Intercepts too, in all four views. For a video, one frame is drawn.

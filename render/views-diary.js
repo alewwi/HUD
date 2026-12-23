@@ -17,12 +17,13 @@
 // Конечный вид рисуется сразу, без анимации появления: HUD держит анимации
 // на паузе, пока на вид не навели мышь или не нажали (css/views.css).
 
-import { имяДляВкладки } from '../utils.js?v=23.91.9';
-import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.9';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.9';
-import { кружокФото } from '../avatars.js?v=23.91.9';
-import { ико } from './view-icons.js?v=23.91.9';
-import { градусы } from '../units.js?v=23.91.9';
+import { settings } from '../settings.js?v=23.91.10';
+import { имяДляВкладки } from '../utils.js?v=23.91.10';
+import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.10';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.10';
+import { кружокФото } from '../avatars.js?v=23.91.10';
+import { ико } from './view-icons.js?v=23.91.10';
+import { градусы } from '../units.js?v=23.91.10';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -124,13 +125,13 @@ function дневникБлог(записи, подпись) {
   return `<div class="hud-v hud-jv hud-jv-blog">` + записи.map((з) => {
     const семья = семьяНастроения(з.ключ);
     const скрытый = з.оНей ? `<div class="hud-jv-bl-hidden hud-sv is-closed" role="button" tabindex="0" aria-expanded="false"><div class="bar">${ико('lock')}<b>скрытая запись</b><small>${escapeHtml(подпись.toLowerCase())}</small></div>`
-      + `<div class="txt" data-i18n-skip>${з.оНей}</div><span class="hint">нажми, чтобы показать</span></div>` : '';
+      + `<div class="txt hud-jv-mtext" data-i18n-skip>${з.оНей}</div><span class="hint">нажми, чтобы показать</span></div>` : '';
     return `<article class="hud-jv-bl-post hud-diary-mood-${з.ключ} is-m-${семья}" style="--jv-h:${оттенокНастроения(з.ключ)}">`
       + `<i class="hud-jv-bl-fx" aria-hidden="true">${Array.from({ length: 7 }, (_, k) => `<b style="--k:${k}"></b>`).join('')}</i>`
       + `<header class="hud-jv-bl-head"><span class="hud-jv-bl-ava">${з.автор ? лицо(з.автор) : `<i class="hud-v-face" aria-hidden="true">?</i>`}<span class="badge" aria-hidden="true">${ико(з.значок || 'heart')}</span></span>`
       + `<div class="who">${з.автор ? `<b data-i18n-skip>${э(имя(з.автор))}</b>` : '<b>Без имени</b>'}<small><time data-i18n-skip>${э(з.время)}</time></small></div>`
       + `<span class="priv">${ико('lock')}<span>только я</span></span></header>`
-      + `<div class="hud-jv-bl-text" data-i18n-skip>${з.текст}</div>${скрытый}`
+      + `<div class="hud-jv-bl-text hud-jv-mtext" data-i18n-skip>${з.текст}</div>${скрытый}`
       + `<dl class="hud-jv-bl-meta">${з.слово ? `<div><dt>настроение</dt><dd>${ико(з.значок || 'heart')}${свои(з.слово)}</dd></div>` : ''}`
       + `<div><dt>доступ</dt><dd>${ико('eye')}<span>никто, кроме автора</span></dd></div></dl>`
       + `<footer class="hud-jv-bl-foot"><span>${ико('heart')}0</span><span>${ико('speech')}<span>комментарии закрыты</span></span><i class="saved" aria-hidden="true"></i><small>черновик сохранён</small></footer></article>`;
@@ -146,7 +147,7 @@ function дневникМашинка(записи, подпись) {
     const семья = семьяНастроения(з.ключ);
     const r = сид(з.время + з.автор, i);
     const иксы = з.оНей ? `<div class="hud-jv-tp-xx hud-sv is-closed" role="button" tabindex="0" aria-expanded="false"><span class="lbl">P.S. ${escapeHtml(подпись.toLowerCase())}:</span>`
-      + `<span class="txt" data-i18n-skip>${з.оНей}</span><span class="hint">забито иксами — нажми</span></div>` : '';
+      + `<span class="txt hud-jv-mtext" data-i18n-skip>${з.оНей}</span><span class="hint">забито иксами — нажми</span></div>` : '';
     // Замазка корректора — на полях внизу листа, слов не закрывает.
     const приметы = семья === 'shame' ? [0, 1].map(k => `<i class="wo" style="--x:${Math.round(k ? 66 + r() * 12 : 8 + r() * 14)}%;--w:${Math.round(22 + r() * 18)}px" aria-hidden="true"></i>`).join('')
       : семья === 'anger' ? `<i class="holes" aria-hidden="true"></i>`
@@ -155,16 +156,18 @@ function дневникМашинка(записи, подпись) {
       + `<div class="hud-jv-tp-platen" aria-hidden="true"><i class="knob"></i><i class="roll"></i><i class="knob"></i><i class="bail"></i></div>`
       + `<div class="hud-jv-tp-paper">${приметы}<span class="hud-jv-tp-stamp" style="--sr:${ф(-18 + r() * 14)}deg" aria-hidden="true">${ико(з.значок || 'heart')}</span><p class="head" data-i18n-skip>${э(з.время)}${з.автор ? ` — ${э(имя(з.автор)).toUpperCase()}` : ''}</p>`
       + (з.слово ? `<p class="red">[<span>настроение</span>: ${свои(з.слово)}]</p>` : '')
-      + `<div class="hud-jv-tp-text" data-i18n-skip>${з.текст}<i class="caret" aria-hidden="true"></i></div>${иксы}</div></article>`;
+      + `<div class="hud-jv-tp-text hud-jv-mtext" data-i18n-skip>${з.текст}<i class="caret" aria-hidden="true"></i></div>${иксы}</div></article>`;
   }).join('') + `</div>`;
 }
 
 export function видДневника(записи, вид, подпись = 'Об игроке') {
   if (!Array.isArray(записи) || !записи.length) return '';
-  if (вид === 'book') return дневникРазворот(записи, подпись);
-  if (вид === 'blog') return дневникБлог(записи, подпись);
-  if (вид === 'type') return дневникМашинка(записи, подпись);
-  return '';
+  const собрать = { book: дневникРазворот, blog: дневникБлог, type: дневникМашинка }[вид];
+  if (!собрать) return '';
+  const html = собрать(записи, подпись);
+  // «Запись об игроке: Открыто» — и здесь видна сразу (слова записей экранированы,
+  // в разметку такой кусок из них не попадёт).
+  return settings.diaryVeil === false ? html.split('hud-sv is-closed" role="button" tabindex="0" aria-expanded="false"').join('hud-sv" role="button" tabindex="0" aria-expanded="true"') : html;
 }
 
 // ============================================================================

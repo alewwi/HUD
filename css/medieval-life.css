@@ -69,7 +69,7 @@
 :root.hud-scheme-light .hud-mlf-chip, :root.hud-scheme-light .hud-mlf-tag, :root.hud-scheme-light .hud-mlf-age, :root.hud-scheme-light .hud-mlf-steps > span { background-color: rgba(255,255,255,.5); }
 
 /* Законность ребёнка в древе (render/family-tree.js, render/views-story.js) — помарка под карточкой. */
-text.hud-fam-legit { font-size: 9px; font-style: italic; fill: #d9b871; pointer-events: auto; }
+text.hud-fam-legit { font-size: calc(9px * var(--hud-fs, 1)); font-style: italic; fill: #d9b871; pointer-events: auto; }
 text.hud-fam-legit.is-good { fill: #9fcf98; }
 text.hud-fam-legit.is-bad { fill: #e6877b; }
 /* В «Родословной книге» — цветом строки, только курсивом: страница бывает и светлой, и тёмной. */
@@ -105,7 +105,7 @@ small.hud-fam-legit { display: block; font-style: italic; font-size: .78em; colo
 
 
 /* Опасность раны в «Болезнях и травмах» (настройка «Раны без антисептиков»). */
-:is(em, i).hud-ill-danger { font-style: normal; font-size: 10.5px; font-weight: 700; padding: 1px 8px; border-radius: var(--hud-r-chip, 999px); border: 1px solid currentColor; letter-spacing: .03em; white-space: nowrap; color: #7fbf78; }
+:is(em, i).hud-ill-danger { font-style: normal; font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 700; padding: 1px 8px; border-radius: var(--hud-r-chip, 999px); border: 1px solid currentColor; letter-spacing: .03em; white-space: nowrap; color: #7fbf78; }
 :is(em, i).hud-ill-danger.is-mid { color: #e0b052; }
 :is(em, i).hud-ill-danger.is-bad { color: #e8695c; background: color-mix(in srgb, #e8695c 12%, transparent); }
 :root:is(.hud-scheme-light, .hud-kinds-light) :is(em, i).hud-ill-danger { color: #3f7d39; }

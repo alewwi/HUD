@@ -129,8 +129,8 @@
 
 .hud-shade-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 2px 4px 0; touch-action: none; cursor: grab; }
 .hud-shade-clock { display: flex; flex-direction: column; min-width: 0; }
-.hud-shade-clock b { font-size: 30px; line-height: 1; font-weight: 300; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.hud-shade-clock span { margin-top: 4px; font-size: 10.5px; color: var(--sh-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-shade-clock b { font-size: calc(30px * var(--hud-fs, 1)); line-height: 1; font-weight: 300; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud-shade-clock span { margin-top: 4px; font-size: calc(10.5px * var(--hud-fs, 1)); color: var(--sh-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-shade-gear {
   appearance: none; flex: 0 0 auto; display: grid; place-items: center;
   width: 30px; height: 30px; margin: 0; padding: 0;
@@ -157,7 +157,7 @@
   transition: background-color .18s ease, color .18s ease, transform .15s ease;
 }
 .hud-shade-tile svg { width: 17px; height: 17px; }
-.hud-shade-tile small { max-width: 100%; font-size: 9.5px; color: var(--sh-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-shade-tile small { max-width: 100%; font-size: calc(9.5px * var(--hud-fs, 1)); color: var(--sh-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Включённая: тон акцента и его обводка — читается при любом акценте, на тёмной и на светлой шторке. */
 .hud-shade-tile.is-on > span {
   color: color-mix(in srgb, var(--hud-phone-accent, #e58a98) var(--sh-on-p), var(--sh-pole));
@@ -207,7 +207,7 @@
 .hud-shade-group + .hud-shade-group { margin-top: 14px; }
 .hud-shade-gh {
   display: flex; align-items: center; gap: 5px; min-height: 22px; padding: 0 4px 6px;
-  font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--sh-ink-3);
+  font-size: calc(10px * var(--hud-fs, 1)); letter-spacing: .06em; text-transform: uppercase; color: var(--sh-ink-3);
 }
 .hud-shade-gi { display: inline-flex; }
 .hud-shade-gi svg { width: 12px; height: 12px; }
@@ -251,7 +251,7 @@
   /* Картинку аватарки ставит avaFace прямо в style (или none) — цвет буквы идёт фоном-цветом. */
   background-color: color-mix(in srgb, var(--nc, #888) 72%, #000);
   background-position: center; background-size: cover; background-repeat: no-repeat;
-  font-weight: 800; font-size: 12px; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+  font-weight: 800; font-size: calc(12px * var(--hud-fs, 1)); color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--nc, #888) 28%, transparent), inset 0 1px 0 rgba(255, 255, 255, .25);
 }
 .hud-shade-ava.has-img { color: transparent; text-shadow: none; }
@@ -267,24 +267,24 @@
 
 .hud-shade-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .hud-shade-row { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
-.hud-shade-row b { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-shade-row b { flex: 1 1 auto; min-width: 0; font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-shade-row b em { margin-left: 5px; font-style: normal; font-weight: 500; color: var(--sh-ink-2); }
-.hud-shade-row time { flex: 0 0 auto; font-size: 9.5px; color: var(--sh-ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud-shade-row time { flex: 0 0 auto; font-size: calc(9.5px * var(--hud-fs, 1)); color: var(--sh-ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hud-shade-txt small {
-  font-size: 10.5px; line-height: 1.35; color: var(--sh-ink-2);
+  font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.35; color: var(--sh-ink-2);
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere;
 }
 .hud-shade-eta {
   align-self: flex-start; margin-top: 4px; padding: 2px 7px; border-radius: 99px;
-  font-size: 9.5px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap;
+  font-size: calc(9.5px * var(--hud-fs, 1)); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap;
   color: color-mix(in srgb, var(--kc, var(--hud-phone-accent, #e58a98)) var(--sh-kp), var(--sh-pole));
   background: color-mix(in srgb, var(--kc, var(--hud-phone-accent, #e58a98)) 16%, transparent);
 }
 
 .hud-shade-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 26px 12px; text-align: center; }
 .hud-shade-empty > svg { width: 26px; height: 26px; opacity: .45; margin-bottom: 4px; }
-.hud-shade-empty b { font-size: 12px; font-weight: 600; }
-.hud-shade-empty small { font-size: 10px; color: var(--sh-ink-3); text-wrap: balance; }
+.hud-shade-empty b { font-size: calc(12px * var(--hud-fs, 1)); font-weight: 600; }
+.hud-shade-empty small { font-size: calc(10px * var(--hud-fs, 1)); color: var(--sh-ink-3); text-wrap: balance; }
 
 /* Ручка внизу: потянуть вверх или нажать — шторка уедет */
 .hud-shade-grip {

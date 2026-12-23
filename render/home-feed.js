@@ -13,22 +13,22 @@
 //     «жильё уже записано — hm не повторяй».
 // Расчёт — home-logic.js, вид — home.js.
 
-import { разборХода } from './carryover.js?v=23.91.9';
-import { namesLikelySame } from '../names.js?v=23.91.9';
-import { развернутьHUD } from '../offload.js?v=23.91.9';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.9';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.9';
-import { settings } from '../settings.js?v=23.91.9';
-import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.9';
-import { ходыКошелька } from './bank-feed.js?v=23.91.9';
-import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.9';
-import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.9';
-import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.9';
-import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.9';
-import { приОплатеДома } from './home.js?v=23.91.9';
-import { операция } from './home-panel.js?v=23.91.9';
-import { связьПраздников } from './holiday-lore.js?v=23.91.9';
-import { прошлоеЛи } from '../story-time.js?v=23.91.9';
+import { разборХода } from './carryover.js?v=23.91.10';
+import { namesLikelySame } from '../names.js?v=23.91.10';
+import { развернутьHUD } from '../offload.js?v=23.91.10';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.10';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.10';
+import { settings } from '../settings.js?v=23.91.10';
+import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.10';
+import { ходыКошелька } from './bank-feed.js?v=23.91.10';
+import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.10';
+import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.10';
+import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.10';
+import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.10';
+import { приОплатеДома } from './home.js?v=23.91.10';
+import { операция } from './home-panel.js?v=23.91.10';
+import { связьПраздников } from './holiday-lore.js?v=23.91.10';
+import { прошлоеЛи } from '../story-time.js?v=23.91.10';
 
 const ДЕНЬ = 864e5;
 const ГЛУБИНА = 300;

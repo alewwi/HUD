@@ -31,7 +31,7 @@
 .hud-tl-log .rose .needle { transform-origin: 50px 50px; animation: hud-tl-needle 5s ease-in-out infinite; }
 @keyframes hud-tl-needle { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(6deg); } }
 .hud-tl-log .rose .n { fill: #d23a2a; } .hud-tl-log .rose .s { fill: #e8e4d8; } .hud-tl-log .rose .hub { fill: var(--lg-brass); stroke: #1a120a; stroke-width: 1; }
-.hud-tl-log .rose text { fill: #f0d68a; font: 800 9px Georgia, serif; text-anchor: middle; }
+.hud-tl-log .rose text { fill: #f0d68a; font: 800 calc(9px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
 .hud-tl-log .title { display: grid; gap: 2px; min-width: 0; }
 .hud-tl-log .title small { font: 700 .62em Georgia, serif; letter-spacing: .22em; text-transform: uppercase; color: var(--lg-brass); }
 .hud-tl-log .title b { font: italic 700 1.05em Georgia, serif; }
@@ -65,7 +65,7 @@
 .hud-tl-st-svg .line { stroke: color-mix(in srgb, var(--ink) 45%, transparent); stroke-width: .8; }
 .hud-tl-st-svg :is(.bar, .end) { stroke: color-mix(in srgb, var(--ink) 60%, transparent); stroke-width: 1.2; }
 .hud-tl-st-svg .clef { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
-.hud-tl-st-svg .meter { fill: var(--ink); font: 900 15px Georgia, serif; text-anchor: middle; }
+.hud-tl-st-svg .meter { fill: var(--ink); font: 900 calc(15px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
 .hud-tl-st-svg .n ellipse { fill: var(--ink); }
 .hud-tl-st-svg .n :is(.stem, .ledger) { stroke: var(--ink); stroke-width: 1.2; }
 .hud-tl-st-svg .beam { stroke: var(--ink); stroke-width: 3.2; }
@@ -74,7 +74,7 @@
 .hud-tl-st-svg .n:last-of-type ellipse { fill: var(--acc); }
 .hud-tl-st-svg .n { animation: hud-tl-bob 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.2s); }
 @keyframes hud-tl-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
-.hud-tl-st-svg .num { fill: color-mix(in srgb, var(--ink) 60%, transparent); font: italic 700 7px Georgia, serif; text-anchor: middle; }
+.hud-tl-st-svg .num { fill: color-mix(in srgb, var(--ink) 60%, transparent); font: italic 700 calc(7px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
 .hud-tl-st-svg .play { fill: var(--acc); opacity: .45; animation: hud-tl-play 7s linear infinite; }
 @keyframes hud-tl-play { from { transform: translateX(0); } to { transform: translateX(228px); } }
 .hud-tl-st-list { display: grid; gap: 5px; margin-top: 4px; }
@@ -163,7 +163,7 @@
 .hud-em-pl-card .hole { fill: rgba(0, 0, 0, .55); stroke: #5c3c1c; stroke-width: 1.2; }
 .hud-em-pl-card .paint { fill: var(--dm, #888); stroke: color-mix(in srgb, var(--dm, #888) 60%, #000); stroke-width: .8; }
 .hud-em-pl-card .gloss { fill: rgba(255, 255, 255, .55); }
-.hud-em-pl-card .pn { fill: rgba(0, 0, 0, .55); font: 800 6px system-ui; text-anchor: middle; }
+.hud-em-pl-card .pn { fill: rgba(0, 0, 0, .55); font: 800 calc(6px * var(--hud-fs, 1)) system-ui; text-anchor: middle; }
 .hud-em-pl-card .brush { transform-origin: 58px 98px; animation: hud-em-paint 3.6s ease-in-out infinite; }
 @keyframes hud-em-paint { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
 .hud-em-pl-card .handle { stroke: #3a2414; stroke-width: 4.4; stroke-linecap: round; }
@@ -300,7 +300,7 @@
 .hud-rl-lk .crack { fill: none; stroke: #0b0b0d; stroke-width: 1.6; stroke-linejoin: round; }
 .hud-rl-lk .mint { fill: none; stroke: var(--mt-b); stroke-width: 1; stroke-dasharray: 2 2; }
 .hud-rl-lk .ph { position: absolute; left: 50%; top: 41px; transform: translate(-50%, -50%); }
-.hud-rl-lk .ph .hud-v-face { width: 28px; height: 28px; font-size: 9px; box-shadow: 0 0 0 1.5px var(--mt-b), 0 0 0 2.5px var(--mt-a), inset 0 0 6px rgba(0, 0, 0, .5); }
+.hud-rl-lk .ph .hud-v-face { width: 28px; height: 28px; font-size: calc(9px * var(--hud-fs, 1)); box-shadow: 0 0 0 1.5px var(--mt-b), 0 0 0 2.5px var(--mt-a), inset 0 0 6px rgba(0, 0, 0, .5); }
 .hud-rl-lk.g-love .ph { top: 38px; }
 .hud-rl-lk figcaption { display: grid; justify-items: center; gap: 1px; min-width: 0; max-width: 100%; }
 .hud-rl-lk figcaption b { max-width: 100%; font: 700 .9em Georgia, serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
@@ -376,7 +376,7 @@
 .hud-gr-arms :is(.t-or, .t-argent) .half { fill: color-mix(in srgb, var(--tk) 25%, #1f4fa8); }
 .hud-gr-arms .shield .div { stroke: #d9b45a; stroke-width: 1.4; }
 .hud-gr-arms .shield .edge { fill: none; stroke: #d9b45a; stroke-width: 2.4; }
-.hud-gr-arms .shield .mono { fill: #f6e4a6; font: 900 15px Georgia, serif; text-anchor: middle; paint-order: stroke; stroke: rgba(0, 0, 0, .6); stroke-width: 2.4px; }
+.hud-gr-arms .shield .mono { fill: #f6e4a6; font: 900 calc(15px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; paint-order: stroke; stroke: rgba(0, 0, 0, .6); stroke-width: 2.4px; }
 .hud-gr-arms .shield .crown { fill: #e2c04a; stroke: #7a5a10; stroke-width: 1; }
 .hud-gr-arms .shield .helm { fill: #b8bcc6; stroke: #4a4e58; stroke-width: 1; }
 .hud-gr-arms .t-gules { --tk: #b3202a; } .hud-gr-arms .t-azure { --tk: #1f4fa8; } .hud-gr-arms .t-vert { --tk: #2a7a3a; } .hud-gr-arms .t-purpure { --tk: #6a2a8a; }
@@ -448,7 +448,7 @@
 .hud-gr-table .rl.is-on { z-index: 2; }
 .hud-gr-table .card { fill: #2a2018; stroke: #c9a24e; stroke-width: .8; } .hud-gr-table .card-gold { fill: none; stroke: rgba(201, 162, 78, .5); stroke-width: .6; }
 :root.hud-scheme-light .hud-gr-table .card { fill: #f4ede0; stroke: #8a7a5a; }
-.hud-gr-table .nm { fill: #f2e2bc; font: italic 700 8px Georgia, serif; text-anchor: middle; }
+.hud-gr-table .nm { fill: #f2e2bc; font: italic 700 calc(8px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
 :root.hud-scheme-light .hud-gr-table .nm { fill: #2a2018; }
 
 /* ГРАФ · ГОБЕЛЕН — нити основы и тканые полосы связей */
@@ -523,7 +523,7 @@
 .hud-bt-fight .hp i:not(.lag)::after { content: ''; position: absolute; inset: 0 0 55% 0; background: rgba(255, 255, 255, .4); }
 .hud-bt-fight .sp i { background: linear-gradient(90deg, #4f7cff, #8fd0ff); }
 .hud-bt-fight .sp.is-super i { background: linear-gradient(90deg, #ff4fd8, #ffd166, #4fd1e8, #ff4fd8); background-size: 200% 100%; animation: hud-bt-super 1.2s linear infinite; }
-.hud-bt-fight .sp em { position: absolute; inset: 0; display: grid; place-items: center; font: 900 5px/1 system-ui; font-style: normal; letter-spacing: .3em; color: #fff; text-shadow: 0 0 3px #000; }
+.hud-bt-fight .sp em { position: absolute; inset: 0; display: grid; place-items: center; font: 900 calc(5px * var(--hud-fs, 1))/1 system-ui; font-style: normal; letter-spacing: .3em; color: #fff; text-shadow: 0 0 3px #000; }
 @keyframes hud-bt-super { to { background-position: 200% 0; } }
 .hud-bt-fight .info small { font-size: .68em; opacity: .8; }
 .hud-bt-fight .hits { display: flex; gap: 3px; font-style: normal; padding-left: 2px; }
@@ -556,13 +556,13 @@
 .hud-bt-tac .bg { fill: rgba(4, 14, 22, .5); } :root.hud-scheme-light .hud-bt-tac .bg { fill: rgba(255, 255, 255, .55); }
 .hud-bt-tac .grid { stroke: rgba(120, 180, 220, .13); stroke-width: .6; }
 :root.hud-scheme-light .hud-bt-tac .grid { stroke: rgba(40, 80, 110, .15); }
-.hud-bt-tac .crd { fill: rgba(140, 190, 225, .5); font: 700 5.5px 'JetBrains Mono', monospace; text-anchor: middle; }
+.hud-bt-tac .crd { fill: rgba(140, 190, 225, .5); font: 700 calc(5.5px * var(--hud-fs, 1)) 'JetBrains Mono', monospace; text-anchor: middle; }
 .hud-bt-tac .mid { stroke: rgba(255, 210, 120, .5); stroke-width: 1.2; stroke-dasharray: 4 4; }
 .hud-bt-tac .cover rect { fill: rgba(140, 160, 175, .35); stroke: #8aa0b0; stroke-width: 1; stroke-dasharray: 3 2; }
 .hud-bt-tac .tok .disc { stroke-width: 2; }
 .hud-bt-tac .s-ally .disc { fill: #1a5a8a; stroke: #6fb8ff; } .hud-bt-tac .s-enemy .disc { fill: #7a1a1a; stroke: #ff6a5a; } .hud-bt-tac .s-neutral .disc { fill: #4a4a52; stroke: #b8b8c2; }
 .hud-bt-tac .tok .mk { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
-.hud-bt-tac .tok text { fill: #e6f2fa; font: 700 6.5px 'JetBrains Mono', monospace; text-anchor: middle; paint-order: stroke; stroke: #0d1720; stroke-width: 2px; }
+.hud-bt-tac .tok text { fill: #e6f2fa; font: 700 calc(6.5px * var(--hud-fs, 1)) 'JetBrains Mono', monospace; text-anchor: middle; paint-order: stroke; stroke: #0d1720; stroke-width: 2px; }
 .hud-bt-tac .tok .wd { fill: #ff3b2a; stroke: #0d1720; stroke-width: 1; }
 .hud-bt-tac .tok .ko { stroke: #fff; stroke-width: 2; }
 .hud-bt-tac .st-out { opacity: .55; }
@@ -571,8 +571,8 @@
 @keyframes hud-bt-ping { 0% { transform: scale(.8); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
 .hud-bt-tac .compass circle { fill: rgba(13, 23, 32, .7); stroke: rgba(140, 190, 225, .5); stroke-width: 1; }
 .hud-bt-tac .compass path { fill: #8aa0b0; } .hud-bt-tac .compass .cn { fill: #ff6a5a; }
-.hud-bt-tac .compass text { fill: rgba(140, 190, 225, .85); font: 700 6px monospace; text-anchor: middle; }
-.hud-bt-tac .lbl { fill: rgba(200, 225, 240, .6); font: 700 7px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
+.hud-bt-tac .compass text { fill: rgba(140, 190, 225, .85); font: 700 calc(6px * var(--hud-fs, 1)) monospace; text-anchor: middle; }
+.hud-bt-tac .lbl { fill: rgba(200, 225, 240, .6); font: 700 calc(7px * var(--hud-fs, 1)) 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
 :root.hud-scheme-light .hud-bt-tac .lbl { fill: rgba(20, 40, 60, .6); }
 .hud-bt-tac .lbl.r { text-anchor: end; }
 .hud-bt-tac .covers { font-size: .76em; opacity: .85; }
@@ -599,7 +599,7 @@
 .hud-bt-chess .inlay { fill: none; stroke: #c9a24e; stroke-width: 1; }
 .hud-bt-chess .lt { fill: #b08a56; } .hud-bt-chess .dk { fill: #5a391c; }
 :root.hud-scheme-light .hud-bt-chess .lt { fill: #ecd6a8; } :root.hud-scheme-light .hud-bt-chess .dk { fill: #a87a48; }
-.hud-bt-chess .crd { fill: #c9a86a; font: italic 700 6px Georgia, serif; text-anchor: middle; }
+.hud-bt-chess .crd { fill: #c9a86a; font: italic 700 calc(6px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
 .hud-bt-chess .pc .shadow { fill: rgba(0, 0, 0, .35); }
 .hud-bt-chess .pc path { stroke-width: .9; stroke-linejoin: round; }
 .hud-bt-chess .pc.s-ally path { fill: #f6eedc; stroke: #2a1d10; } .hud-bt-chess .pc.s-enemy path { fill: #1e1814; stroke: #d9b45a; }
@@ -655,7 +655,7 @@
 @keyframes hud-pg-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
 .hud-pg-mobile .toy .felt { fill: hsl(calc(var(--i) * 38 + 330) 65% 72%); stroke: hsl(calc(var(--i) * 38 + 330) 45% 40%); stroke-width: .8; }
 .hud-pg-mobile .toy .stitch { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: .6; stroke-dasharray: 1.2 1.4; transform: scale(.8); }
-.hud-pg-mobile .toy .m { fill: rgba(240, 230, 210, .65); font: 700 5.5px system-ui; text-anchor: middle; }
+.hud-pg-mobile .toy .m { fill: rgba(240, 230, 210, .65); font: 700 calc(5.5px * var(--hud-fs, 1)) system-ui; text-anchor: middle; }
 :root.hud-scheme-light .hud-pg-mobile .toy .m { fill: rgba(40, 30, 20, .6); }
 .hud-pg-mobile .toy.todo .felt { fill: none; stroke: rgba(240, 230, 210, .45); stroke-dasharray: 2 2; }
 :root.hud-scheme-light .hud-pg-mobile .toy.todo .felt { stroke: rgba(60, 40, 50, .72); stroke-width: 1; }
@@ -820,8 +820,8 @@
 .hud-pg-week .fill { fill: none; stroke: var(--hud-accent); stroke-width: 2; stroke-linecap: round; }
 .hud-pg-week .ring path { stroke: color-mix(in srgb, currentColor 22%, transparent); stroke-width: 1; }
 .hud-pg-week .ring path.on { stroke: var(--hud-accent); }
-.hud-pg-week .ring text { fill: currentColor; text-anchor: middle; font: 600 20px Georgia, serif; }
-.hud-pg-week .ring text.u { font: 600 7px system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: .55; }
+.hud-pg-week .ring text { fill: currentColor; text-anchor: middle; font: 600 calc(20px * var(--hud-fs, 1)) Georgia, serif; }
+.hud-pg-week .ring text.u { font: 600 calc(7px * var(--hud-fs, 1)) system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: .55; }
 .hud-pg-week .meta { display: grid; gap: 3px; min-width: 0; }
 .hud-pg-week .meta em { font-style: normal; font-size: .74em; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
 .hud-pg-week .meta small { font-size: .84em; opacity: .75; }
@@ -1181,9 +1181,9 @@
   .hud-pg-sprout .can { display: none; }
   .hud-pg-sprout .pot-wrap { grid-template-columns: 60px 16px; justify-content: center; }
   .hud-pg-sprout .txt { grid-column: 1 / -1; align-self: stretch; }
-  .hud-gr-table .nm { font-size: 10px; }
+  .hud-gr-table .nm { font-size: calc(10px * var(--hud-fs, 1)); }
   .hud-bt-fight .top .round b { font-size: 1.05em; }
-  .hud-bt-tac .tok text { font-size: 10px; }
+  .hud-bt-tac .tok text { font-size: calc(10px * var(--hud-fs, 1)); }
   .hud-bt-tac .crd { display: none; }
   .hud-tl-log .cols { display: none; }
   .hud-tl-log .page { background: none; }
@@ -1211,9 +1211,9 @@
   .hud-pg-sprout .can { display: none; }
   .hud-pg-sprout .pot-wrap { grid-template-columns: 60px 16px; justify-content: center; }
   .hud-pg-sprout .txt { grid-column: 1 / -1; align-self: stretch; }
-  .hud-gr-table .nm { font-size: 10px; }
+  .hud-gr-table .nm { font-size: calc(10px * var(--hud-fs, 1)); }
   .hud-bt-fight .top .round b { font-size: 1.05em; }
-  .hud-bt-tac .tok text { font-size: 10px; }
+  .hud-bt-tac .tok text { font-size: calc(10px * var(--hud-fs, 1)); }
   .hud-bt-tac .crd { display: none; }
   .hud-tl-log .cols { display: none; }
   .hud-tl-log .page { background: none; }
@@ -1278,7 +1278,7 @@
 .hud-ft-crown .lv { stroke: rgba(16, 52, 16, .6); stroke-width: .7; }
 @keyframes hud-ftc-leaf { 50% { transform: rotate(14deg) scale(1.06); } }
 .hud-ft-crown .kin rect { fill: rgba(8, 20, 12, .9); stroke: #86cc80; stroke-width: 1; }
-.hud-ft-crown .kin text { fill: #dcf3cf; font: italic 700 9.5px Georgia, serif; text-anchor: middle; }
+.hud-ft-crown .kin text { fill: #dcf3cf; font: italic 700 calc(9.5px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
 .hud-ft-crown .kin.is-vine rect { stroke-dasharray: 2 2; }
 .hud-ft-crown .vow { fill: none; stroke: #e8c068; stroke-width: 3.6; stroke-dasharray: .1 6.5; stroke-linecap: round; }
 .hud-ft-crown .vow.is-ex { stroke: #8c8c94; stroke-width: 1.4; stroke-dasharray: 4 4; }
@@ -1292,11 +1292,11 @@
 .hud-ft-crown .halo { fill: rgba(255, 228, 150, .07); }
 .hud-ft-crown .crest { fill: #6cc068; stroke: #24521f; stroke-width: .8; }
 .hud-ft-crown .rim { fill: #1a120a; stroke: #d6ad52; stroke-width: 2.4; transition: stroke .2s; }
-.hud-ft-crown .ini { fill: #fff; font: 700 15px system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: rgba(0, 0, 0, .35); stroke-width: 2px; }
+.hud-ft-crown .ini { fill: #fff; font: 700 calc(15px * var(--hud-fs, 1)) system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: rgba(0, 0, 0, .35); stroke-width: 2px; }
 .hud-ft-crown .gloss { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 2.4; stroke-linecap: round; }
 .hud-ft-crown .plate { fill: rgba(16, 12, 8, .92); stroke: rgba(214, 173, 82, .6); stroke-width: 1; }
-.hud-ft-crown .nm { fill: #f6ead2; font: 700 11px Georgia, serif; text-anchor: middle; }
-.hud-ft-crown .rl { fill: #b9caa6; font: italic 9px Georgia, serif; text-anchor: middle; }
+.hud-ft-crown .nm { fill: #f6ead2; font: 700 calc(11px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
+.hud-ft-crown .rl { fill: #b9caa6; font: italic calc(9px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
 .hud-ft-crown .fruit.is-user .rim { stroke: var(--hud-accent, #b48cff); stroke-width: 3.2; }
 .hud-ft-crown .fruit.is-user .halo { fill: color-mix(in srgb, var(--hud-accent, #b48cff) 26%, transparent); }
 .hud-ft-crown .fruit.is-primary .rim { stroke: #ffd166; stroke-width: 3.2; }
@@ -1308,7 +1308,7 @@
 @keyframes hud-ftc-fly { 0%, 100% { transform: translate(0, 0); opacity: .15; } 50% { transform: translate(var(--fx, 10px), var(--fy, -20px)); opacity: 1; } }
 .hud-ft-crown .plaque rect { fill: #5a3a1e; stroke: #24160a; stroke-width: 1.5; }
 .hud-ft-crown .plaque .nail { stroke: #d6ad52; stroke-width: 4; stroke-linecap: round; }
-.hud-ft-crown .plaque text { fill: #f2dca2; font: italic 800 12px Georgia, serif; letter-spacing: .08em; text-anchor: middle; }
+.hud-ft-crown .plaque text { fill: #f2dca2; font: italic 800 calc(12px * var(--hud-fs, 1)) Georgia, serif; letter-spacing: .08em; text-anchor: middle; }
 /* Подсветка родни (events.js, фокусВидаГрафа). */
 .hud-ft-crown .fruit.is-on .rim { stroke: var(--v-acc, #ffd166); stroke-width: 3.4; }
 .hud-ft-crown .fruit.is-me .halo { fill: color-mix(in srgb, var(--v-acc, #ffd166) 34%, transparent); }
@@ -1326,7 +1326,7 @@
 :root.hud-scheme-light .hud-ft-crown .plate { fill: rgba(255, 252, 244, .95); stroke: rgba(150, 110, 40, .6); }
 :root.hud-scheme-light .hud-ft-crown .nm { fill: #2a1d10; } :root.hud-scheme-light .hud-ft-crown .rl { fill: #4a5a3a; }
 /* Законность ребёнка — на табличке плода, цветом подписи. */
-.hud-ft-crown text.hud-fam-legit { fill: #e3c98c; font: italic 8.5px Georgia, serif; }
+.hud-ft-crown text.hud-fam-legit { fill: #e3c98c; font: italic calc(8.5px * var(--hud-fs, 1)) Georgia, serif; }
 :root.hud-scheme-light .hud-ft-crown text.hud-fam-legit { fill: #6a4a12; }
 :root.hud-scheme-light .hud-ft-crown .kin rect { fill: rgba(255, 255, 255, .94); stroke: #4a8a46; } :root.hud-scheme-light .hud-ft-crown .kin text { fill: #24461f; }
 :root.hud-scheme-light .hud-ft-crown .vow { stroke: #b88a2a; } :root.hud-scheme-light .hud-ft-crown .fly { fill: #fff2a0; }

@@ -35,102 +35,106 @@
 
 /* =========================================================================
    РАМКИ ПОРТРЕТА
+   Работают в любой шапке, и в «Баннере» (.hud-header.hud-header — тот же вес,
+   что был у :not(.has-banner), поэтому порядок правил прежний).
    ========================================================================= */
-:root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-header-info { align-items: center !important; }
-:root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-header-text { position: relative; z-index: 4; }
-:root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap {
+:root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-header-info { align-items: center !important; }
+:root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-header-text { position: relative; z-index: 4; }
+:root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-ava-wrap {
   display: grid; place-items: center; position: relative; flex-shrink: 0; margin: 12px 14px 12px 8px;
 }
-:root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-ava-in { display: block; position: relative; line-height: 0; z-index: 1; }
-:root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar, :root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar-placeholder {
+:root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-ava-in { display: block; position: relative; line-height: 0; z-index: 1; }
+:root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar, :root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar-placeholder {
   width: 84px !important; height: 84px !important; margin: 0 !important; transform: none !important; outline: none !important;
   animation: none !important; -webkit-mask: none !important; mask: none !important;
 }
-:root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-avatar-placeholder { display: grid !important; place-items: center; font-size: 34px; }
-:root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco { display: block; position: absolute; pointer-events: none; }
-:root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::before,
-:root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::after { pointer-events: none; }
+:root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-avatar-placeholder { display: grid !important; place-items: center; font-size: calc(34px * var(--hud-fs, 1)); }
+:root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-ava-deco { display: block; position: absolute; pointer-events: none; }
+:root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-ava-wrap::before,
+:root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-ava-wrap::after { pointer-events: none; }
+/* «Баннер»: портрет в рамке заходит на картинку, имя остаётся под ней. */
+:root.hud-ava-framed.hud-ava-framed .hud-os-card .hud-header.has-banner .hud-header-info { align-items: flex-end !important; }
 @keyframes hud-deco-spin { to { rotate: 360deg; } }
 
 /* Полароид со скотчем («醉江南», «月_有关于你») */
-:root.hud-deco-polaroid .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap {
+:root.hud-deco-polaroid .hud-os-card .hud-header.hud-header .hud-ava-wrap {
   background: #fbf8f1; background: color-mix(in oklab, var(--hud-deco-c) 24%, #fbf8f1); padding: 7px 7px 26px; transform: rotate(-4deg); box-shadow: 0 8px 18px rgba(0,0,0,.45); transition: transform .3s;
 }
-@media (hover: hover) and (pointer: fine) { :root.hud-deco-polaroid .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap:hover { transform: none; } }
-:root.hud-deco-polaroid .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * { border-radius: 0 !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1) !important; }
-:root.hud-deco-polaroid .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::before {
+@media (hover: hover) and (pointer: fine) { :root.hud-deco-polaroid .hud-os-card .hud-header.hud-header .hud-ava-wrap:hover { transform: none; } }
+:root.hud-deco-polaroid .hud-os-card .hud-header.hud-header .hud-ava-in > * { border-radius: 0 !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1) !important; }
+:root.hud-deco-polaroid .hud-os-card .hud-header.hud-header .hud-ava-wrap::before {
   content: ''; position: absolute; top: -9px; left: 50%; width: 52px; height: 18px; translate: -50% 0; rotate: 3deg; z-index: 2; opacity: .9;
   background: repeating-linear-gradient(45deg, rgba(255,255,255,.35) 0 4px, transparent 4px 8px), color-mix(in srgb, var(--hud-deco-c) 45%, rgba(255,255,255,.6));
   box-shadow: 0 1px 2px rgba(0,0,0,.2);
 }
-:root.hud-deco-polaroid .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::after {
+:root.hud-deco-polaroid .hud-os-card .hud-header.hud-header .hud-ava-wrap::after {
   content: attr(data-name); position: absolute; bottom: 4px; left: 4px; right: 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   /* Подпись — веб-шрифтом с кириллицей: Segoe Script есть только на Windows. */
-  font: 15px/1 'Marck Script', 'Caveat', cursive; color: #4a4038;
+  font: calc(15px * var(--hud-fs, 1))/1 'Marck Script', 'Caveat', cursive; color: #4a4038;
 }
 
 /* Почтовая марка со штемпелем («桃色密信»). Бумага марки, полароида и
    архивного фото — светлая, но с оттенком цвета темы: белая рамка в тёмной
    золотой или зелёной теме выглядела чужой. */
-:root.hud-deco-stamp .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); margin-right: 60px; }
-:root.hud-deco-stamp .hud-os-card .hud-header:not(.has-banner) .hud-ava-in {
+:root.hud-deco-stamp .hud-os-card .hud-header.hud-header .hud-ava-wrap { filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); margin-right: 60px; }
+:root.hud-deco-stamp .hud-os-card .hud-header.hud-header .hud-ava-in {
   padding: 8px; background: #fbf6ea; background: color-mix(in oklab, var(--hud-deco-c) 26%, #fbf6ea);
   -webkit-mask: radial-gradient(circle closest-side, #0000 62%, #000 68%) -5px -5px / 10px 10px, linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px) no-repeat;
           mask: radial-gradient(circle closest-side, #0000 62%, #000 68%) -5px -5px / 10px 10px, linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px) no-repeat;
 }
-:root.hud-deco-stamp .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * { border-radius: 0 !important; border: 1px solid rgba(60,40,20,.25) !important; box-shadow: none !important; }
-:root.hud-deco-stamp .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::after {
+:root.hud-deco-stamp .hud-os-card .hud-header.hud-header .hud-ava-in > * { border-radius: 0 !important; border: 1px solid rgba(60,40,20,.25) !important; box-shadow: none !important; }
+:root.hud-deco-stamp .hud-os-card .hud-header.hud-header .hud-ava-wrap::after {
   content: 'ПОЧТА\A✦ 1892 ✦'; white-space: pre; position: absolute; right: -44px; top: -12px; width: 50px; height: 50px; border-radius: 50%; z-index: 3;
-  display: grid; place-items: center; text-align: center; font: 700 8px/1.25 Georgia, serif; letter-spacing: .06em;
+  display: grid; place-items: center; text-align: center; font: 700 calc(8px * var(--hud-fs, 1))/1.25 Georgia, serif; letter-spacing: .06em;
   color: color-mix(in srgb, var(--hud-deco-c) 80%, #2a1a10); border: 1.5px solid currentColor; box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px currentColor; opacity: .75; rotate: -14deg;
 }
-:root.hud-deco-stamp .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::before {
+:root.hud-deco-stamp .hud-os-card .hud-header.hud-header .hud-ava-wrap::before {
   content: ''; position: absolute; right: -74px; top: 4px; width: 34px; height: 20px; z-index: 3; rotate: -14deg; opacity: .6;
   background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--hud-deco-c) 80%, #2a1a10) 0 1.5px, transparent 1.5px 5px);
 }
 
 /* Архивное фото со скрепкой и биркой («临时档案») */
-:root.hud-deco-archive .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { rotate: 2deg; }
-:root.hud-deco-archive .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * {
+:root.hud-deco-archive .hud-os-card .hud-header.hud-header .hud-ava-wrap { rotate: 2deg; }
+:root.hud-deco-archive .hud-os-card .hud-header.hud-header .hud-ava-in > * {
   border-radius: 2px !important; border: 5px solid color-mix(in oklab, var(--hud-deco-c) 24%, #f2eee6) !important; box-shadow: 0 6px 14px rgba(0,0,0,.55) !important; filter: grayscale(.35) contrast(1.05);
 }
-:root.hud-deco-archive .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco {
+:root.hud-deco-archive .hud-os-card .hud-header.hud-header .hud-ava-deco {
   left: 8px; top: -26px; width: 24px; height: 56px; z-index: 3; rotate: -8deg;
   background: url('../img/deco/clip.webp') center / contain no-repeat; filter: drop-shadow(1px 2px 1px rgba(0,0,0,.45));
 }
-:root.hud-deco-archive .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::after {
+:root.hud-deco-archive .hud-os-card .hud-header.hud-header .hud-ava-wrap::after {
   content: 'ДЕЛО № 17'; position: absolute; right: -14px; bottom: -8px; z-index: 3; rotate: -6deg;
-  background: #f2eee6; color: #2b2622; font: 700 9px/1 'Courier New', monospace; padding: 4px 6px; box-shadow: 0 2px 4px rgba(0,0,0,.4);
+  background: #f2eee6; color: #2b2622; font: 700 calc(9px * var(--hud-fs, 1))/1 'Courier New', monospace; padding: 4px 6px; box-shadow: 0 2px 4px rgba(0,0,0,.4);
 }
 
 /* Зажим и звёздочка («桃色密信») */
-:root.hud-deco-clip .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin-top: 28px; }
-:root.hud-deco-clip .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * {
+:root.hud-deco-clip .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin-top: 28px; }
+:root.hud-deco-clip .hud-os-card .hud-header.hud-header .hud-ava-in > * {
   border-radius: 16px !important; border: 4px solid #fff !important; box-shadow: 0 0 0 2px var(--hud-deco-c), 0 6px 14px rgba(0,0,0,.25) !important;
 }
-:root.hud-deco-clip .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco { --deco-img: url('../img/deco/binder.webp'); top: -30px; left: 50%; width: 40px; height: 44px; translate: -50% 0; z-index: 3; }
-:root.hud-deco-clip .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::after {
+:root.hud-deco-clip .hud-os-card .hud-header.hud-header .hud-ava-deco { --deco-img: url('../img/deco/binder.webp'); top: -30px; left: 50%; width: 40px; height: 44px; translate: -50% 0; z-index: 3; }
+:root.hud-deco-clip .hud-os-card .hud-header.hud-header .hud-ava-wrap::after {
   content: ''; position: absolute; right: -12px; bottom: -10px; width: 30px; height: 30px; z-index: 3; rotate: 14deg;
   background: url('../img/deco/star.webp') center / contain no-repeat;
 }
 
 /* Венок из кораллов («蓝色海滩») */
-:root.hud-deco-wreath .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin: 26px 30px 26px 24px; }
-:root.hud-deco-wreath .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * { border-radius: 50% !important; border: 3px solid #fff !important; box-shadow: 0 4px 12px rgba(0,0,0,.3) !important; }
-:root.hud-deco-wreath .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco { --deco-img: url('../img/deco/wreath.webp'); inset: -28px; z-index: 2; }
+:root.hud-deco-wreath .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin: 26px 30px 26px 24px; }
+:root.hud-deco-wreath .hud-os-card .hud-header.hud-header .hud-ava-in > * { border-radius: 50% !important; border: 3px solid #fff !important; box-shadow: 0 4px 12px rgba(0,0,0,.3) !important; }
+:root.hud-deco-wreath .hud-os-card .hud-header.hud-header .hud-ava-deco { --deco-img: url('../img/deco/wreath.webp'); inset: -28px; z-index: 2; }
 
 /* Орбиты («бабочка — реверс»): задняя половина за портретом, передняя — перед */
-:root.hud-deco-orbit .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin: 12px 18px 12px 16px; }
-:root.hud-deco-orbit .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * { border-radius: 50% !important; border: 2px solid var(--hud-deco-c) !important; box-shadow: 0 0 16px var(--hud-deco-c) !important; }
-:root.hud-deco-orbit .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::before,
-:root.hud-deco-orbit .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco {
+:root.hud-deco-orbit .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin: 12px 18px 12px 16px; }
+:root.hud-deco-orbit .hud-os-card .hud-header.hud-header .hud-ava-in > * { border-radius: 50% !important; border: 2px solid var(--hud-deco-c) !important; box-shadow: 0 0 16px var(--hud-deco-c) !important; }
+:root.hud-deco-orbit .hud-os-card .hud-header.hud-header .hud-ava-wrap::before,
+:root.hud-deco-orbit .hud-os-card .hud-header.hud-header .hud-ava-deco {
   /* Внутренняя орбита (r = 31,6 % ширины картинки, центр — 53 % / 50 %) — прямо по краю портрета; в долях портрета — так же у визитки. */
   content: ''; position: absolute; left: 50%; top: 50%; width: 158%; height: 132%; translate: -53% -50%;
   background: color-mix(in srgb, var(--hud-deco-c) 55%, #fff);
   -webkit-mask: url('../img/deco/orbit.webp') center / contain no-repeat; mask: url('../img/deco/orbit.webp') center / contain no-repeat;
 }
-:root.hud-deco-orbit .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::before { z-index: 0; }
-:root.hud-deco-orbit .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco {
+:root.hud-deco-orbit .hud-os-card .hud-header.hud-header .hud-ava-wrap::before { z-index: 0; }
+:root.hud-deco-orbit .hud-os-card .hud-header.hud-header .hud-ava-deco {
   z-index: 2;
   -webkit-mask: url('../img/deco/orbit.webp') center / contain no-repeat, linear-gradient(to bottom, transparent 52%, #000 56%);
   -webkit-mask-composite: source-in;
@@ -139,64 +143,64 @@
 }
 
 /* Китайские окна: фигурное и восьмиугольное («醉江南») */
-:root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin: 30px 40px 30px 34px; }
-:root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar, :root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar-placeholder {
+:root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin: 30px 40px 30px 34px; }
+:root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar, :root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar-placeholder {
   width: 70px !important; height: 70px !important; border-radius: 50% !important; border: 3px solid #fff !important; box-shadow: 0 4px 12px rgba(0,0,0,.3) !important;
 }
-:root.hud-deco-octagon .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * { border-radius: 8px !important; }
-:root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco { inset: -34px; z-index: 0; }
-:root.hud-deco-lattice .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco { --deco-img: url('../img/deco/lattice.webp'); }
-:root.hud-deco-octagon .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco { --deco-img: url('../img/deco/octagon.webp'); }
+:root.hud-deco-octagon .hud-os-card .hud-header.hud-header .hud-ava-in > * { border-radius: 8px !important; }
+:root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header.hud-header .hud-ava-deco { inset: -34px; z-index: 0; }
+:root.hud-deco-lattice .hud-os-card .hud-header.hud-header .hud-ava-deco { --deco-img: url('../img/deco/lattice.webp'); }
+:root.hud-deco-octagon .hud-os-card .hud-header.hud-header .hud-ava-deco { --deco-img: url('../img/deco/octagon.webp'); }
 
 /* Кадр плёнки («movie frame», «片场小记») */
-:root.hud-deco-film .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { rotate: -3deg; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
-:root.hud-deco-film .hud-os-card .hud-header:not(.has-banner) .hud-ava-in {
+:root.hud-deco-film .hud-os-card .hud-header.hud-header .hud-ava-wrap { rotate: -3deg; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+:root.hud-deco-film .hud-os-card .hud-header.hud-header .hud-ava-in {
   padding: 14px 16px; background:
     repeating-linear-gradient(90deg, transparent 0 4px, #e6dfcf 4px 10px, transparent 10px 14px) left 0 top 4px / 100% 6px no-repeat,
     repeating-linear-gradient(90deg, transparent 0 4px, #e6dfcf 4px 10px, transparent 10px 14px) left 0 bottom 4px / 100% 6px no-repeat,
     linear-gradient(#4a4238, #4a4238) left 0 top 14px / 10px calc(100% - 28px) no-repeat,
     linear-gradient(#4a4238, #4a4238) right 0 top 14px / 10px calc(100% - 28px) no-repeat, #0e0d0c;
 }
-:root.hud-deco-film .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * { border-radius: 0 !important; border: 0 !important; box-shadow: none !important; filter: sepia(.4) contrast(1.08); }
-:root.hud-deco-film .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::after {
-  content: '400 ▸ 17A'; position: absolute; left: 20px; bottom: 0; z-index: 3; font: 700 7px/1 'Courier New', monospace; letter-spacing: .1em;
+:root.hud-deco-film .hud-os-card .hud-header.hud-header .hud-ava-in > * { border-radius: 0 !important; border: 0 !important; box-shadow: none !important; filter: sepia(.4) contrast(1.08); }
+:root.hud-deco-film .hud-os-card .hud-header.hud-header .hud-ava-wrap::after {
+  content: '400 ▸ 17A'; position: absolute; left: 20px; bottom: 0; z-index: 3; font: 700 calc(7px * var(--hud-fs, 1))/1 'Courier New', monospace; letter-spacing: .1em;
   color: color-mix(in srgb, var(--hud-deco-c) 60%, #e8a33c);
 }
 
 /* Двойное кольцо и вращающийся пунктир («My Melody») */
-:root.hud-deco-rings .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin: 20px 24px 20px 18px; }
-:root.hud-deco-rings .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * {
+:root.hud-deco-rings .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin: 20px 24px 20px 18px; }
+:root.hud-deco-rings .hud-os-card .hud-header.hud-header .hud-ava-in > * {
   border-radius: 50% !important; border: 3px solid #fff !important; box-shadow: 0 0 0 3px var(--hud-deco-c), 0 0 0 6px #fff, 0 4px 14px rgba(0,0,0,.25) !important;
 }
-:root.hud-deco-rings .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::before {
+:root.hud-deco-rings .hud-os-card .hud-header.hud-header .hud-ava-wrap::before {
   content: ''; position: absolute; inset: -14px; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--hud-deco-c) 65%, transparent);
   animation: hud-deco-spin 18s linear infinite;
 }
-:root.hud-deco-rings .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::after {
+:root.hud-deco-rings .hud-os-card .hud-header.hud-header .hud-ava-wrap::after {
   content: '♥'; position: absolute; right: -4px; bottom: -2px; z-index: 3; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--hud-deco-c); color: #fff; font: 13px/1 sans-serif; border: 2px solid #fff;
+  background: var(--hud-deco-c); color: #fff; font: calc(13px * var(--hud-fs, 1))/1 sans-serif; border: 2px solid #fff;
 }
 
 /* Стеклянная рамка «нулевых» (Frutiger Aero, «Loading·复古千禧») */
-:root.hud-deco-aero .hud-os-card .hud-header:not(.has-banner) .hud-ava-in {
+:root.hud-deco-aero .hud-os-card .hud-header.hud-header .hud-ava-in {
   padding: 6px; border-radius: 20px; border: 1px solid rgba(255,255,255,.95);
   background: linear-gradient(180deg, rgba(255,255,255,.92), color-mix(in srgb, var(--hud-deco-c) 25%, rgba(220,238,255,.7)) 50%, color-mix(in srgb, var(--hud-deco-c) 45%, rgba(130,195,255,.6)) 51%, rgba(215,242,255,.8));
   box-shadow: 0 5px 14px rgba(0,40,100,.3), inset 0 1px 0 #fff, inset 0 -2px 6px color-mix(in srgb, var(--hud-deco-c) 35%, transparent);
 }
-:root.hud-deco-aero .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * { border-radius: 14px !important; border: 1px solid rgba(0,40,100,.35) !important; box-shadow: none !important; }
-:root.hud-deco-aero .hud-os-card .hud-header:not(.has-banner) .hud-ava-in::after {
+:root.hud-deco-aero .hud-os-card .hud-header.hud-header .hud-ava-in > * { border-radius: 14px !important; border: 1px solid rgba(0,40,100,.35) !important; box-shadow: none !important; }
+:root.hud-deco-aero .hud-os-card .hud-header.hud-header .hud-ava-in::after {
   content: ''; position: absolute; left: 7px; right: 7px; top: 7px; height: 44%; border-radius: 13px 13px 50% 50% / 13px 13px 16px 16px;
   background: linear-gradient(rgba(255,255,255,.65), rgba(255,255,255,.06)); pointer-events: none;
 }
-:root.hud-deco-aero .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::after {
+:root.hud-deco-aero .hud-os-card .hud-header.hud-header .hud-ava-wrap::after {
   content: ''; position: absolute; right: -4px; bottom: -4px; z-index: 3; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff;
   background: radial-gradient(circle at 35% 30%, #d8ffc8, #3fcf3a 55%, #1d8a1a); box-shadow: 0 1px 3px rgba(0,0,0,.35);
 }
 
 /* Пластинка выглядывает из-за обложки («呱» — плеер) */
-:root.hud-deco-vinyl .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin-right: 66px; }
-:root.hud-deco-vinyl .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * { border-radius: 3px !important; border: 0 !important; box-shadow: 5px 0 12px rgba(0,0,0,.6) !important; }
-:root.hud-deco-vinyl .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::before {
+:root.hud-deco-vinyl .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin-right: 66px; }
+:root.hud-deco-vinyl .hud-os-card .hud-header.hud-header .hud-ava-in > * { border-radius: 3px !important; border: 0 !important; box-shadow: 5px 0 12px rgba(0,0,0,.6) !important; }
+:root.hud-deco-vinyl .hud-os-card .hud-header.hud-header .hud-ava-wrap::before {
   content: ''; position: absolute; left: 40px; top: 2px; width: 80px; height: 80px; border-radius: 50%; z-index: 0;
   background:
     conic-gradient(from 30deg, transparent 0 40deg, rgba(255,255,255,.22) 60deg, transparent 80deg 220deg, rgba(255,255,255,.18) 240deg, transparent 260deg),
@@ -207,23 +211,23 @@
 }
 
 /* Лунная дуга и отражение («Moon») */
-:root.hud-deco-moon .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin: 16px 22px 44px 16px; }
-:root.hud-deco-moon .hud-os-card .hud-header:not(.has-banner) .hud-ava-in { -webkit-box-reflect: below 6px linear-gradient(transparent 55%, rgba(0,0,0,.35)); }
-:root.hud-deco-moon .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * {
+:root.hud-deco-moon .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin: 16px 22px 44px 16px; }
+:root.hud-deco-moon .hud-os-card .hud-header.hud-header .hud-ava-in { -webkit-box-reflect: below 6px linear-gradient(transparent 55%, rgba(0,0,0,.35)); }
+:root.hud-deco-moon .hud-os-card .hud-header.hud-header .hud-ava-in > * {
   border-radius: 50% !important; border: 0 !important; box-shadow: 0 0 18px color-mix(in srgb, var(--hud-deco-c) 55%, transparent) !important;
 }
-:root.hud-deco-moon .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::before {
+:root.hud-deco-moon .hud-os-card .hud-header.hud-header .hud-ava-wrap::before {
   content: ''; position: absolute; left: -9px; top: -9px; width: 102px; height: 102px; border-radius: 50%; z-index: 2;
   background: conic-gradient(from 200deg, var(--hud-deco-c) 0 250deg, transparent 250deg);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
 }
-:root.hud-deco-moon .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::after {
-  content: '✦'; position: absolute; left: 76px; top: -8px; z-index: 3; color: var(--hud-deco-c); font-size: 14px; line-height: 1; text-shadow: 0 0 6px var(--hud-deco-c);
+:root.hud-deco-moon .hud-os-card .hud-header.hud-header .hud-ava-wrap::after {
+  content: '✦'; position: absolute; left: 76px; top: -8px; z-index: 3; color: var(--hud-deco-c); font-size: calc(14px * var(--hud-fs, 1)); line-height: 1; text-shadow: 0 0 6px var(--hud-deco-c);
 }
 
 /* Значок-молния в углу («仿Bilibili») — нарисован, цвета темы */
-:root.hud-deco-badge .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * { border-radius: 50% !important; border: 3px solid #fff !important; box-shadow: 0 0 0 2px var(--hud-deco-c) !important; }
-:root.hud-deco-badge .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap::after {
+:root.hud-deco-badge .hud-os-card .hud-header.hud-header .hud-ava-in > * { border-radius: 50% !important; border: 3px solid #fff !important; box-shadow: 0 0 0 2px var(--hud-deco-c) !important; }
+:root.hud-deco-badge .hud-os-card .hud-header.hud-header .hud-ava-wrap::after {
   content: ''; position: absolute; right: -2px; bottom: -2px; z-index: 3; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.4 2.6 5.8 13.4h5l-1.2 8 7.6-10.8h-5z' fill='%23fff'/%3E%3C/svg%3E") center / 15px no-repeat,
     radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--hud-deco-c) 60%, #fff), var(--hud-deco-c) 70%);
@@ -231,39 +235,39 @@
 }
 
 /* Веер за портретом («绣春刀») */
-:root.hud-deco-fan .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin: 30px 70px 14px 10px; }
-:root.hud-deco-fan .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * { border-radius: 50% !important; border: 2px solid var(--hud-deco-c) !important; box-shadow: 0 0 14px rgba(0,0,0,.6) !important; }
-:root.hud-deco-fan .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco { --deco-img: url('../img/deco/fan.webp'); left: 14px; top: -40px; width: 130px; height: 130px; rotate: 12deg; z-index: 0; }
+:root.hud-deco-fan .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin: 30px 70px 14px 10px; }
+:root.hud-deco-fan .hud-os-card .hud-header.hud-header .hud-ava-in > * { border-radius: 50% !important; border: 2px solid var(--hud-deco-c) !important; box-shadow: 0 0 14px rgba(0,0,0,.6) !important; }
+:root.hud-deco-fan .hud-os-card .hud-header.hud-header .hud-ava-deco { --deco-img: url('../img/deco/fan.webp'); left: 14px; top: -40px; width: 130px; height: 130px; rotate: 12deg; z-index: 0; }
 
 /* Портрет на лотосе («醉江南») */
-:root.hud-deco-lotus .hud-os-card .hud-header:not(.has-banner) .hud-header-info { margin-bottom: 44px !important; }
-:root.hud-deco-lotus .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin: 14px 26px 14px 22px; }
-:root.hud-deco-lotus .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * {
+:root.hud-deco-lotus .hud-os-card .hud-header.hud-header .hud-header-info { margin-bottom: 44px !important; }
+:root.hud-deco-lotus .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin: 14px 26px 14px 22px; }
+:root.hud-deco-lotus .hud-os-card .hud-header.hud-header .hud-ava-in > * {
   border-radius: 50% !important; border: 3px solid #fff !important; box-shadow: 0 0 16px color-mix(in srgb, var(--hud-deco-c) 60%, transparent) !important;
 }
-:root.hud-deco-lotus .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco { --deco-img: url('../img/deco/lotus.webp'); left: 50%; bottom: -40px; width: 124px; height: 78px; translate: -50% 0; z-index: 2; }
+:root.hud-deco-lotus .hud-os-card .hud-header.hud-header .hud-ava-deco { --deco-img: url('../img/deco/lotus.webp'); left: 50%; bottom: -40px; width: 124px; height: 78px; translate: -50% 0; z-index: 2; }
 
 /* Розы и клинок через угол портрета («绣春刀») */
-:root.hud-deco-roses .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin-right: 44px; }
-:root.hud-deco-roses .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > * { border-radius: 50% !important; border: 2px solid var(--hud-deco-c) !important; box-shadow: 0 0 14px rgba(0,0,0,.6) !important; }
-:root.hud-deco-roses .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco { --deco-img: url('../img/deco/roses.webp'); right: -34px; bottom: -22px; width: 84px; height: 84px; z-index: 3; }
+:root.hud-deco-roses .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin-right: 44px; }
+:root.hud-deco-roses .hud-os-card .hud-header.hud-header .hud-ava-in > * { border-radius: 50% !important; border: 2px solid var(--hud-deco-c) !important; box-shadow: 0 0 14px rgba(0,0,0,.6) !important; }
+:root.hud-deco-roses .hud-os-card .hud-header.hud-header .hud-ava-deco { --deco-img: url('../img/deco/roses.webp'); right: -34px; bottom: -22px; width: 84px; height: 84px; z-index: 3; }
 
 /* Веер и розы помнят арку «Вампира» (Форма портрета). */
-:root.hud-ava-arch:is(.hud-deco-fan, .hud-deco-roses) .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar, :root.hud-ava-arch:is(.hud-deco-fan, .hud-deco-roses) .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar-placeholder {
+:root.hud-ava-arch:is(.hud-deco-fan, .hud-deco-roses) .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar, :root.hud-ava-arch:is(.hud-deco-fan, .hud-deco-roses) .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar-placeholder {
   border-radius: 42px 42px 4px 4px !important; height: 100px !important;
 }
 
 /* На узком экране портрет в рамке чуть меньше. */
 @media (max-width: 600px) {
-  :root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar, :root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar-placeholder { width: 72px !important; height: 72px !important; }
-  :root.hud-ava-arch:is(.hud-deco-fan, .hud-deco-roses) .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar, :root.hud-ava-arch:is(.hud-deco-fan, .hud-deco-roses) .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar-placeholder { height: 88px !important; }
-  :root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar, :root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar-placeholder { width: 62px !important; height: 62px !important; }
+  :root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar, :root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar-placeholder { width: 72px !important; height: 72px !important; }
+  :root.hud-ava-arch:is(.hud-deco-fan, .hud-deco-roses) .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar, :root.hud-ava-arch:is(.hud-deco-fan, .hud-deco-roses) .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar-placeholder { height: 88px !important; }
+  :root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar, :root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar-placeholder { width: 62px !important; height: 62px !important; }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
-  :root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar, :root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar-placeholder { width: 72px !important; height: 72px !important; }
-  :root.hud-ava-arch:is(.hud-deco-fan, .hud-deco-roses) .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar, :root.hud-ava-arch:is(.hud-deco-fan, .hud-deco-roses) .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar-placeholder { height: 88px !important; }
-  :root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar, :root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header:not(.has-banner) .hud-ava-in > .hud-avatar-placeholder { width: 62px !important; height: 62px !important; }
+  :root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar, :root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar-placeholder { width: 72px !important; height: 72px !important; }
+  :root.hud-ava-arch:is(.hud-deco-fan, .hud-deco-roses) .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar, :root.hud-ava-arch:is(.hud-deco-fan, .hud-deco-roses) .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar-placeholder { height: 88px !important; }
+  :root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar, :root:is(.hud-deco-lattice, .hud-deco-octagon) .hud-os-card .hud-header.hud-header .hud-ava-in > .hud-avatar-placeholder { width: 62px !important; height: 62px !important; }
 } }
 /* cq ↑ */
 
@@ -315,9 +319,9 @@
   :root.hud-orn-on .hud-os-card .hud-header .hud-head-orn { width: 60px; height: 60px; top: -4px; right: 0; }
   :root.hud-orn-bridge .hud-os-card .hud-header .hud-head-orn { width: 84px; height: 40px; }
   :root.hud-orn-cat .hud-os-card .hud-header .hud-head-orn { width: 50px; height: 44px; }
-  :root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin-left: 4px; }
-  :root.hud-deco-roses .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin-right: 30px; }
-  :root.hud-deco-roses .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco { right: -26px; bottom: -18px; width: 66px; height: 66px; }
+  :root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin-left: 4px; }
+  :root.hud-deco-roses .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin-right: 30px; }
+  :root.hud-deco-roses .hud-os-card .hud-header.hud-header .hud-ava-deco { right: -26px; bottom: -18px; width: 66px; height: 66px; }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
@@ -325,9 +329,9 @@
   :root.hud-orn-on .hud-os-card .hud-header .hud-head-orn { width: 60px; height: 60px; top: -4px; right: 0; }
   :root.hud-orn-bridge .hud-os-card .hud-header .hud-head-orn { width: 84px; height: 40px; }
   :root.hud-orn-cat .hud-os-card .hud-header .hud-head-orn { width: 50px; height: 44px; }
-  :root.hud-ava-framed .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin-left: 4px; }
-  :root.hud-deco-roses .hud-os-card .hud-header:not(.has-banner) .hud-ava-wrap { margin-right: 30px; }
-  :root.hud-deco-roses .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco { right: -26px; bottom: -18px; width: 66px; height: 66px; }
+  :root.hud-ava-framed .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin-left: 4px; }
+  :root.hud-deco-roses .hud-os-card .hud-header.hud-header .hud-ava-wrap { margin-right: 30px; }
+  :root.hud-deco-roses .hud-os-card .hud-header.hud-header .hud-ava-deco { right: -26px; bottom: -18px; width: 66px; height: 66px; }
 } }
 /* cq ↑ */
 
@@ -449,11 +453,11 @@
 .hud-prof-namebar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .hud-os-card .hud-header.is-visit .hud-prof-namebar { justify-content: center; }
 .hud-prof-lv {
-  font: italic 900 10px/1 sans-serif; color: var(--hud-accent-text, var(--hud-accent)); border: 1px solid var(--hud-accent); padding: 2px 4px; border-radius: 4px; white-space: nowrap;
+  font: italic 900 calc(10px * var(--hud-fs, 1))/1 sans-serif; color: var(--hud-accent-text, var(--hud-accent)); border: 1px solid var(--hud-accent); padding: 2px 4px; border-radius: 4px; white-space: nowrap;
 }
 :is(em, i).hud-prof-lv { color: var(--hud-accent-text, var(--hud-accent)); } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-prof-pill {
-  font-style: normal; font-size: 10px; line-height: 1.1; color: #fff; background: color-mix(in srgb, var(--hud-accent) 72%, #000); padding: 3px 7px; border-radius: 4px; text-shadow: 0 1px 1px rgba(0,0,0,.3);
+  font-style: normal; font-size: calc(10px * var(--hud-fs, 1)); line-height: 1.1; color: #fff; background: color-mix(in srgb, var(--hud-accent) 72%, #000); padding: 3px 7px; border-radius: 4px; text-shadow: 0 1px 1px rgba(0,0,0,.3);
 }
 :is(em, i).hud-prof-pill { color: #fff; } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-prof-stats { display: flex; margin-top: 8px; width: 100%; max-width: 300px; }
@@ -482,35 +486,41 @@
 
 /* --- Скобки 「」 у мыслей и реплик («绣春刀») ---------------------------- */
 .hud-q-end { display: none; }
-:root.hud-brackets .hud-os-card .hud-row.f-thoughts .hud-value,
+:root.hud-brackets .hud-os-card .hud-row.ff-thoughts .hud-value,
 :root.hud-brackets .hud-os-card .hud-line-quote { font-style: normal !important; }
-:root.hud-brackets .hud-os-card .hud-row.f-thoughts .hud-value::before { content: '「'; margin-right: .15em; }
-:root.hud-brackets .hud-os-card .hud-row.f-thoughts .hud-value::after { content: '」'; margin-left: .15em; }
+:root.hud-brackets .hud-os-card .hud-row.ff-thoughts .hud-value::before { content: '「'; margin-right: .15em; }
+:root.hud-brackets .hud-os-card .hud-row.ff-thoughts .hud-value::after { content: '」'; margin-left: .15em; }
 :root.hud-brackets .hud-os-card .hud-line-quote::before { content: '「' !important; opacity: 1 !important; top: 1px !important; }
 :root.hud-brackets .hud-os-card .hud-q-end { display: inline; }
 :root.hud-brackets .hud-os-card .hud-q-end::before { content: '」'; margin-left: .15em; }
-:root.hud-brackets .hud-os-card .hud-row.f-thoughts .hud-value::before,
-:root.hud-brackets .hud-os-card .hud-row.f-thoughts .hud-value::after,
+:root.hud-brackets .hud-os-card .hud-row.ff-thoughts .hud-value::before,
+:root.hud-brackets .hud-os-card .hud-row.ff-thoughts .hud-value::after,
 :root.hud-brackets .hud-os-card .hud-line-quote::before,
 :root.hud-brackets .hud-os-card .hud-q-end::before {
   color: var(--hud-accent-text, var(--hud-accent)); font-size: 1.3em; font-weight: 700; font-style: normal;
 }
 
 /* --- Полосы старого экрана («First bite», q::after) -------------------- */
-:root.hud-crt .hud-os-card .hud-body > .hud-row.f-thoughts, :root.hud-crt .hud-os-card .hud-body > .hud-row.f-lines, :root.hud-crt .hud-os-card .hud-body > .hud-row.f-subtext {
+:root.hud-crt .hud-os-card .hud-body > .hud-row.ff-thoughts, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-lines, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-subtext {
   box-shadow: inset 0 0 22px color-mix(in srgb, var(--hud-accent) 40%, transparent) !important;
 }
 /* Строки развёртки — верхним слоем фона самой плашки: её ::before и ::after
    заняты налётом группы и значком. */
-:root.hud-crt .hud-os-card .hud-body > .hud-row.f-thoughts, :root.hud-crt .hud-os-card .hud-body > .hud-row.f-lines {
+:root.hud-crt .hud-os-card .hud-body > .hud-row.ff-thoughts, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-lines, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-subtext:not(:has(.hud-deep)) {
   background: repeating-linear-gradient(to bottom, transparent 0, color-mix(in srgb, var(--hud-accent) 22%, transparent) 1px, transparent 2px, transparent 4px) 0 0 / 100% 48px,
-    var(--hud-card-inner-bg) !important;
+    var(--hud-crt-paper, var(--hud-card-inner-bg)) !important;
   animation: hud-crt-scan 3s linear infinite;
 }
-:root.hud-crt .hud-os-card .hud-row.f-subtext .hud-deep::after {
+:root.hud-crt .hud-os-card .hud-row.ff-subtext .hud-deep::after {
   content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
   background-image: repeating-linear-gradient(to bottom, transparent 0, color-mix(in srgb, var(--hud-accent) 24%, transparent) 1px, transparent 2px, transparent 4px);
   background-size: 100% 48px; animation: hud-crt-scan 3s linear infinite;
+}
+/* «Этикетка» — буквы чёрные, под полосами остаётся её белая бумага. «Газета» —
+   бумага в ::before закрывает фон плашки, поэтому полосы лежат на самой бумаге. */
+:root.hud-crt.hud-skin-label .hud-os-card { --hud-crt-paper: linear-gradient(#fff, #fff); }
+:root.hud-crt.hud-skin-news .hud-os-card .hud-body > .hud-row:is(.ff-thoughts, .ff-lines, .ff-subtext)::before {
+  background: repeating-linear-gradient(to bottom, transparent 0, color-mix(in srgb, var(--hud-accent) 26%, transparent) 1px, transparent 2px, transparent 4px), var(--n-paper) !important;
 }
 @keyframes hud-crt-scan { from { background-position: 0 0, 0 0; } to { background-position: 0 48px, 0 0; } }
 
@@ -537,7 +547,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root.hud-name-outline .hud-os-card :is(.hud-header .hud-title, .hud-key-block > .hud-key-label), :root.hud-crt .hud-os-card .hud-body > .hud-row.f-thoughts, :root.hud-crt .hud-os-card .hud-body > .hud-row.f-lines, :root.hud-crt .hud-os-card .hud-deep::after { animation: none !important; }
+  :root.hud-name-outline .hud-os-card :is(.hud-header .hud-title, .hud-key-block > .hud-key-label), :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-thoughts, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-lines, :root.hud-crt .hud-os-card .hud-deep::after { animation: none !important; }
 }
 
 /* =========================================================================
@@ -548,17 +558,17 @@
    В цвет темы перекрашиваются только одноцветные: зажим, орбиты, сургуч,
    узоры разделителей, пластырь, бант, ноты, Сатурн. Венок, окна, веер,
    лотос, розы, арка и мостик остаются такими, какими их нарисовали. */
-:root:is(.hud-deco-wreath, .hud-deco-lattice, .hud-deco-octagon, .hud-deco-fan, .hud-deco-lotus, .hud-deco-roses) .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco,
+:root:is(.hud-deco-wreath, .hud-deco-lattice, .hud-deco-octagon, .hud-deco-fan, .hud-deco-lotus, .hud-deco-roses) .hud-os-card .hud-header.hud-header .hud-ava-deco,
 :root:is(.hud-orn-roses, .hud-orn-plum, .hud-orn-bridge) .hud-os-card .hud-header .hud-head-orn {
   background: var(--deco-img) center / contain no-repeat !important; -webkit-mask: none !important; mask: none !important;
 }
-:root:is(.hud-deco-wreath, .hud-deco-lattice, .hud-deco-octagon, .hud-deco-fan, .hud-deco-lotus, .hud-deco-roses) .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco::after,
+:root:is(.hud-deco-wreath, .hud-deco-lattice, .hud-deco-octagon, .hud-deco-fan, .hud-deco-lotus, .hud-deco-roses) .hud-os-card .hud-header.hud-header .hud-ava-deco::after,
 :root:is(.hud-orn-roses, .hud-orn-plum, .hud-orn-bridge) .hud-os-card .hud-header .hud-head-orn::after { content: none !important; }
 /* Тёмные розы на тёмных темах: светлый контур, чтобы не тонули в фоне. */
-:root:is(.hud-deco-roses, .hud-orn-roses):not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco, :root:is(.hud-deco-roses, .hud-orn-roses):not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-header .hud-head-orn {
+:root:is(.hud-deco-roses, .hud-orn-roses):not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-header.hud-header .hud-ava-deco, :root:is(.hud-deco-roses, .hud-orn-roses):not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-header .hud-head-orn {
   filter: drop-shadow(0 0 1px rgba(255, 236, 236, .75)) drop-shadow(0 0 5px rgba(255, 210, 210, .35)) !important;
 }
-:root.hud-deco-roses .hud-os-card .hud-header:not(.has-banner) .hud-ava-deco { rotate: 8deg; }
+:root.hud-deco-roses .hud-os-card .hud-header.hud-header .hud-ava-deco { rotate: 8deg; }
 
 /* --- Разделители видно на любой теме -------------------------------------
    Узор и подпись: на тёмных темах светлее, на светлых темнее, оттенок
@@ -599,12 +609,13 @@
   transition: rotate .8s ease;
 }
 :root.hud-orn-saturn .hud-os-card .hud-header .hud-head-orn::after { content: none !important; }
-:root.hud-orn-saturn .hud-os-card .hud-header:not(.has-banner):is(.fx-deco) .hud-head-orn { rotate: -8deg; }
-@media (hover: hover) and (pointer: fine) { :root.hud-orn-saturn .hud-os-card .hud-header:not(.has-banner):hover .hud-head-orn { rotate: -8deg; } }
+:root.hud-orn-saturn .hud-os-card .hud-header.hud-header:is(.fx-deco) .hud-head-orn { rotate: -8deg; }
+@media (hover: hover) and (pointer: fine) { :root.hud-orn-saturn .hud-os-card .hud-header.hud-header:hover .hud-head-orn { rotate: -8deg; } }
 
 /* --- Пластырь у «Здоровья» («吹雪 · 紫色») — цвета темы --------------------
    Сердечко вместо значка в углу, полоска пластыря в нижнем левом углу. */
-:root.hud-plaster .hud-os-card .hud-row.f-health::after {
+:root.hud-plaster.hud-plaster.hud-plaster .hud-os-card .hud-row.ff-health::after {
+  content: '' !important; display: block !important; position: absolute !important; transform: none !important; clip-path: none !important; border: 0 !important; pointer-events: none;
   inset: 0 !important; width: auto !important; height: auto !important; opacity: .95 !important;
   background: url('../img/deco/heart-plaster.webp') right 6px top 4px / 34px no-repeat, url('../img/deco/plaster.webp') left 2px bottom 2px / 34px no-repeat,
     var(--hud-accent) !important;
@@ -625,7 +636,7 @@
 /* --- Печать-ханко у имени («秦素») --------------------------------------- */
 .hud-hanko {
   display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; rotate: -6deg; border-radius: 4px;
-  font: 900 15px/1 'Yu Mincho', 'MS Mincho', Georgia, 'Times New Roman', serif; color: #fff8f0;
+  font: 900 calc(15px * var(--hud-fs, 1))/1 'Yu Mincho', 'MS Mincho', Georgia, 'Times New Roman', serif; color: #fff8f0;
   background: color-mix(in srgb, var(--hud-accent) 85%, #400);
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--hud-accent) 85%, #400), inset 0 0 0 3px rgba(255,248,240,.9), 0 1px 3px rgba(0,0,0,.3);
 }
@@ -633,7 +644,7 @@
 /* --- Имя столбиком у портрета («秦素») ------------------------------------ */
 .hud-vert-name {
   flex: none; writing-mode: vertical-rl; text-orientation: upright; max-height: 118px; overflow: hidden;
-  font: 700 12px/1 'Yu Mincho', Georgia, 'Times New Roman', serif; letter-spacing: .1em; color: var(--hud-accent-text, var(--hud-accent)); padding: 4px 3px;
+  font: 700 calc(12px * var(--hud-fs, 1))/1 'Yu Mincho', Georgia, 'Times New Roman', serif; letter-spacing: .1em; color: var(--hud-accent-text, var(--hud-accent)); padding: 4px 3px;
   border-left: 1px solid color-mix(in srgb, var(--hud-accent) 50%, transparent); border-right: 1px solid color-mix(in srgb, var(--hud-accent) 50%, transparent);
 }
 .hud-os-card .hud-header.is-visit .hud-vert-name { display: none; }
@@ -646,16 +657,18 @@
 .hud-os-card .hud-header.is-visit .hud-day { align-self: center; }
 
 /* --- Буквица у «Мыслей» («桃色密信») -------------------------------------
-   Со скобками 「」 буквица не ставится: первой буквой стала бы скобка. */
-:root.hud-drop-cap:not(.hud-brackets) .hud-os-card .hud-row.f-thoughts .hud-value { display: block; }
-:root.hud-drop-cap:not(.hud-brackets) .hud-os-card .hud-row.f-thoughts .hud-value::first-letter {
-  float: left; font: 400 2.6em/.9 Georgia, 'Times New Roman', serif; margin: 2px 8px 0 0; font-style: normal;
-  background: linear-gradient(135deg, var(--hud-accent), color-mix(in srgb, var(--hud-accent) 40%, #fff)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  text-shadow: none; /* тень Таверны просвечивает сквозь прозрачные буквы */
+   Со скобками 「」 открывающая скобка — в обтекании (float): браузер её пропускает,
+   и первой остаётся буква. Виды «Мыслей» — в конце файла. */
+:root.hud-drop-cap.hud-drop-cap .hud-os-card .hud-row.ff-thoughts .hud-value { display: block; }
+:root.hud-drop-cap .hud-os-card :is(.hud-row.ff-thoughts .hud-value, .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::first-letter {
+  float: left; font: 400 2.6em/.9 Georgia, 'Times New Roman', serif; margin: 2px 5px 0 0; font-style: normal;
+  color: var(--hud-accent-text, var(--hud-accent)); text-shadow: none;
 }
+:root.hud-drop-cap.hud-brackets .hud-os-card :is(.hud-row.ff-thoughts .hud-value, .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before { float: left; }
 
 /* --- Ноты у реплик («秦素-情诗») — цвета темы ---------------------------- */
-:root.hud-line-notes .hud-os-card .hud-row.f-lines::after {
+:root.hud-line-notes.hud-line-notes.hud-line-notes .hud-os-card .hud-row.ff-lines::after {
+  content: '' !important; display: block !important; position: absolute !important; left: auto !important; right: 8px !important; bottom: auto !important; transform: none !important; clip-path: none !important; border: 0 !important; pointer-events: none; z-index: 1;
   -webkit-mask: url('../img/deco/note.webp') center / contain no-repeat !important; mask: url('../img/deco/note.webp') center / contain no-repeat !important;
   background: var(--hud-accent) !important; opacity: .85 !important; width: 30px !important; height: 30px !important; top: 3px !important;
 }
@@ -680,16 +693,16 @@
 .hud-trust-up { display: none; }
 :root.hud-trust-hearts .hud-os-card .hud-row .hud-trust-up { display: block; position: absolute; right: 48px; top: 7px; z-index: 2; pointer-events: none; }
 .hud-trust-up b {
-  display: block; font: 700 11px/1 system-ui, sans-serif; white-space: nowrap; color: var(--hud-accent-text, var(--hud-accent)); padding: 3px 8px; border-radius: 99px;
+  display: block; font: 700 calc(11px * var(--hud-fs, 1))/1 system-ui, sans-serif; white-space: nowrap; color: var(--hud-accent-text, var(--hud-accent)); padding: 3px 8px; border-radius: 99px;
   background: color-mix(in srgb, var(--hud-accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--hud-accent) 35%, transparent);
 }
 .hud-trust-up i {
-  position: absolute; left: 12px; top: 2px; font-style: normal; font-size: 12px; line-height: 1; color: var(--hud-accent-text, var(--hud-accent)); opacity: 0;
+  position: absolute; left: 12px; top: 2px; font-style: normal; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1; color: var(--hud-accent-text, var(--hud-accent)); opacity: 0;
   text-shadow: 0 0 5px color-mix(in srgb, var(--hud-accent) 60%, transparent); animation: hud-heart-up 1.8s ease-out infinite;
 }
-.hud-trust-up i:nth-child(2) { left: 26px; font-size: 9px; animation-delay: .35s; --x: 6px; }
-.hud-trust-up i:nth-child(3) { left: 40px; font-size: 11px; animation-delay: .7s; --x: -4px; }
-.hud-trust-up i:nth-child(4) { left: 54px; font-size: 8px; animation-delay: 1.05s; --x: 5px; }
+.hud-trust-up i:nth-child(2) { left: 26px; font-size: calc(9px * var(--hud-fs, 1)); animation-delay: .35s; --x: 6px; }
+.hud-trust-up i:nth-child(3) { left: 40px; font-size: calc(11px * var(--hud-fs, 1)); animation-delay: .7s; --x: -4px; }
+.hud-trust-up i:nth-child(4) { left: 54px; font-size: calc(8px * var(--hud-fs, 1)); animation-delay: 1.05s; --x: 5px; }
 @keyframes hud-heart-up {
   0% { opacity: 0; transform: translate(0, 4px) scale(.6); }
   25% { opacity: 1; }
@@ -727,9 +740,9 @@
    по нажатию (events.js, fx-deco: нажал — ожили, нажал ещё — замерли),
    строки — под курсором или на пару секунд после касания (fx-tap).
    ========================================================================= */
-:root .hud-os-card .hud-header .hud-ava-wrap::before, :root:is(.hud-name-outline, .hud-name-sheen) .hud-os-card .hud-header .hud-title, :root.hud-name-outline .hud-os-card .hud-key-block > .hud-key-label, :root.hud-crt .hud-os-card .hud-body > .hud-row.f-thoughts, :root.hud-crt .hud-os-card .hud-body > .hud-row.f-lines, :root.hud-crt .hud-os-card .hud-row .hud-deep::after, :root .hud-os-card .hud-trust-up i, .hud-gen-ind i { animation-play-state: paused !important; }
-:root .hud-os-card .hud-header:is(.fx-deco) .hud-ava-wrap::before, :root:is(.hud-name-outline, .hud-name-sheen) .hud-os-card .hud-header:is(.fx-deco) .hud-title, :root.hud-name-outline .hud-os-card .hud-key-block:is(.fx-deco) > .hud-key-label, :root.hud-crt .hud-os-card .hud-body > .hud-row.f-thoughts:is(.fx-tap), :root.hud-crt .hud-os-card .hud-body > .hud-row.f-lines:is(.fx-tap), :root.hud-crt .hud-os-card .hud-row:is(.fx-tap) .hud-deep::after, :root .hud-os-card .hud-row:is(.fx-tap) .hud-trust-up i, .hud-gen-ind:is(.fx-deco) i { animation-play-state: running !important; }
-@media (hover: hover) and (pointer: fine) { :root .hud-os-card .hud-header:hover .hud-ava-wrap::before, :root:is(.hud-name-outline, .hud-name-sheen) .hud-os-card .hud-header:hover .hud-title, :root.hud-name-outline .hud-os-card .hud-key-block:hover > .hud-key-label, :root.hud-crt .hud-os-card .hud-body > .hud-row.f-thoughts:hover, :root.hud-crt .hud-os-card .hud-body > .hud-row.f-lines:hover, :root.hud-crt .hud-os-card .hud-row:hover .hud-deep::after, :root .hud-os-card .hud-row:hover .hud-trust-up i, .hud-gen-ind:hover i { animation-play-state: running !important; } }
+:root .hud-os-card .hud-header .hud-ava-wrap::before, :root:is(.hud-name-outline, .hud-name-sheen) .hud-os-card .hud-header .hud-title, :root.hud-name-outline .hud-os-card .hud-key-block > .hud-key-label, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-thoughts, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-lines, :root.hud-crt .hud-os-card .hud-row .hud-deep::after, :root .hud-os-card .hud-trust-up i, .hud-gen-ind i { animation-play-state: paused !important; }
+:root .hud-os-card .hud-header:is(.fx-deco) .hud-ava-wrap::before, :root:is(.hud-name-outline, .hud-name-sheen) .hud-os-card .hud-header:is(.fx-deco) .hud-title, :root.hud-name-outline .hud-os-card .hud-key-block:is(.fx-deco) > .hud-key-label, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-thoughts:is(.fx-tap), :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-lines:is(.fx-tap), :root.hud-crt .hud-os-card .hud-row:is(.fx-tap) .hud-deep::after, :root .hud-os-card .hud-row:is(.fx-tap) .hud-trust-up i, .hud-gen-ind:is(.fx-deco) i { animation-play-state: running !important; }
+@media (hover: hover) and (pointer: fine) { :root .hud-os-card .hud-header:hover .hud-ava-wrap::before, :root:is(.hud-name-outline, .hud-name-sheen) .hud-os-card .hud-header:hover .hud-title, :root.hud-name-outline .hud-os-card .hud-key-block:hover > .hud-key-label, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-thoughts:hover, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-lines:hover, :root.hud-crt .hud-os-card .hud-row:hover .hud-deep::after, :root .hud-os-card .hud-row:hover .hud-trust-up i, .hud-gen-ind:hover i { animation-play-state: running !important; } }
 /* «Дыхание» имени живёт своим выключателем (fx-breath) — его не трогаем. */
 :root.hud-glow-breath:is(.hud-name-outline, .hud-name-sheen) .hud-os-card .hud-header .hud-title.fx-breath { animation-play-state: running !important; }
 
@@ -769,19 +782,19 @@
 
 /* --- Подвеска на шнуре («Swallows»): качается под курсором или по нажатию - */
 .hud-pendant, .hud-label-badge, .hud-dragon { display: none; }
-:root.hud-hang-pendant .hud-os-card .hud-header:not(.has-banner) { position: relative; }
-:root.hud-hang-pendant .hud-os-card .hud-header:not(.has-banner) .hud-pendant {
+:root.hud-hang-pendant .hud-os-card .hud-header.hud-header { position: relative; }
+:root.hud-hang-pendant .hud-os-card .hud-header.hud-header .hud-pendant {
   display: block; position: absolute; right: 118px; top: -14px; width: 30px; height: 70px; z-index: 3; pointer-events: none; transform-origin: 50% 0;
   background: url('../img/deco/pendant.webp') center top / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(0,0,0,.28));
   animation: hud-pendant-swing 2.6s ease-in-out infinite; animation-play-state: paused;
 }
-:root.hud-hang-pendant:not(.hud-orn-on) .hud-os-card .hud-header:not(.has-banner) .hud-pendant { right: 22px; }
-:root.hud-hang-pendant .hud-os-card .hud-header:not(.has-banner):is(.fx-deco) .hud-pendant { animation-play-state: running; }
-@media (hover: hover) and (pointer: fine) { :root.hud-hang-pendant .hud-os-card .hud-header:not(.has-banner):hover .hud-pendant { animation-play-state: running; } }
+:root.hud-hang-pendant:not(.hud-orn-on) .hud-os-card .hud-header.hud-header .hud-pendant { right: 22px; }
+:root.hud-hang-pendant .hud-os-card .hud-header.hud-header:is(.fx-deco) .hud-pendant { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { :root.hud-hang-pendant .hud-os-card .hud-header.hud-header:hover .hud-pendant { animation-play-state: running; } }
 @keyframes hud-pendant-swing { 0%, 100% { rotate: 7deg; } 50% { rotate: -7deg; } }
-@media (max-width: 600px) { :root.hud-hang-pendant .hud-os-card .hud-header:not(.has-banner) .hud-pendant { right: 70px; width: 22px; height: 52px; } }
+@media (max-width: 600px) { :root.hud-hang-pendant .hud-os-card .hud-header.hud-header .hud-pendant { right: 70px; width: 22px; height: 52px; } }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
-@media (min-width: 601px) { @container hud (max-width: 470px) { :root.hud-hang-pendant .hud-os-card .hud-header:not(.has-banner) .hud-pendant { right: 70px; width: 22px; height: 52px; } } }
+@media (min-width: 601px) { @container hud (max-width: 470px) { :root.hud-hang-pendant .hud-os-card .hud-header.hud-header .hud-pendant { right: 70px; width: 22px; height: 52px; } } }
 /* cq ↑ */
 
 /* --- Имя «фольгой» («Purple moon»): золотое тиснение с оттенком темы ------ */
@@ -820,9 +833,9 @@
 :root.hud-skin-label .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) .hud-value, :root.hud-skin-label .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) .hud-key-item { color: #111 !important; }
 /* Свечение текста тёмных тем на белой этикетке размывало буквы. */
 :root.hud-skin-label .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) :is(.hud-value, .hud-key-item, p, span, b, small, em) { text-shadow: none !important; }
-:root.hud-skin-label .hud-os-card .hud-row.f-phys { overflow: visible !important; }
+:root.hud-skin-label .hud-os-card .hud-row.ff-phys { overflow: visible !important; }
 /* Ярлык и наклейка — картинки: при «Без картинок» (hud-skin-noimg) их нет. */
-:root.hud-skin-label:not(.hud-skin-noimg) .hud-os-card .hud-row.f-phys::after {
+:root.hud-skin-label:not(.hud-skin-noimg) .hud-os-card .hud-row.ff-phys::after {
   -webkit-mask: none !important; mask: none !important; background: #fff url('../img/deco/label-caution.webp') center / 92% no-repeat !important;
   width: 104px !important; height: 28px !important; opacity: 1 !important; top: -12px !important; right: 6px !important; rotate: 4deg; z-index: 3 !important; border: 1.5px solid #111;
 }
@@ -853,7 +866,7 @@
     .hud-theme-steampunk, .hud-theme-dieselpunk, .hud-theme-solarpunk, .hud-theme-biopunk, .hud-theme-spaceopera, .hud-theme-japan, .hud-theme-egypt,
     .hud-theme-western, .hud-theme-pirate, .hud-theme-witch, .hud-theme-voodoo, .hud-theme-spacehorror, .hud-theme-darkroom, .hud-theme-teaparty, .hud-theme-bujo) :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="checkbox"]::before {
   content: '' !important; display: block !important; width: auto !important; height: auto !important; background: none !important; border: none !important;
-  box-shadow: none !important; transform: none !important; clip-path: none !important; font: 12px/1 'Segoe UI Symbol', 'Segoe UI', sans-serif; color: var(--hud-accent-text, var(--hud-accent));
+  box-shadow: none !important; transform: none !important; clip-path: none !important; font: calc(12px * var(--hud-fs, 1))/1 'Segoe UI Symbol', 'Segoe UI', sans-serif; color: var(--hud-accent-text, var(--hud-accent));
 }
 /* Галка сворачивания карточки — служебная, в просмотре окна её не рисуем. */
 :root.hud-themed-controls.hud-themed-controls.hud-themed-controls :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input.hud-toggle-input[type="checkbox"] { display: none !important; }
@@ -927,4 +940,127 @@
   .hud-scene-widget:not(.is-compact) .hud-scene-top:has(> .hud-moonchip) > .hud-scene-time-group { grid-area: time; }
   .hud-scene-widget:not(.is-compact) .hud-scene-top:has(> .hud-moonchip) > .hud-moonchip { grid-area: moon; align-self: start; justify-self: start; }
   .hud-scene-widget:not(.is-compact) .hud-scene-top:has(> .hud-moonchip) > .hud-scene-weather-group { grid-area: weather; justify-self: stretch; }
+}
+
+/* =========================================================================
+   УКРАШЕНИЯ РАБОТАЮТ ПРИ ЛЮБЫХ СОСЕДНИХ НАСТРОЙКАХ
+   Выбор в «Кастомизации» должен быть виден в каждой теме, в каждом виде
+   блока и рядом с другими украшениями. Проверяет tests/customize-alive.mjs.
+   ========================================================================= */
+
+/* --- «Реплики» и «Мысли» в новых видах ------------------------------------
+   Текст фразы: «Цитаты» — blockquote, «Голосовые» — расшифровка .bub > p,
+   «Субтитры» — .subs span. Текст мысли: «Эхо», «Фонарь», «Стекло». */
+:root.hud-line-wave .hud-os-card .hud-f-lines :is(blockquote, .bub > p, .subs > p > span) {
+  text-decoration: underline wavy color-mix(in srgb, var(--hud-accent) 85%, #fff) 1.5px; text-underline-offset: 5px; text-decoration-skip-ink: none;
+}
+:root.hud-line-notes .hud-os-card .hud-f-lines :is(blockquote, .bub > p, .subs > p > span)::before { content: '♪ '; }
+:root.hud-brackets .hud-os-card :is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p)) { font-style: normal; }
+:root.hud-brackets .hud-os-card :is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before { content: '「'; margin-right: .15em; }
+:root.hud-brackets .hud-os-card :is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::after { content: '」'; margin-left: .15em; }
+:root.hud-brackets.hud-line-notes .hud-os-card .hud-f-lines :is(blockquote, .bub > p, .subs > p > span)::after { content: '」♪'; }
+:root:is(.hud-brackets, .hud-line-notes) .hud-os-card :is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::before,
+:root:is(.hud-brackets, .hud-line-notes) .hud-os-card :is(.hud-f-lines :is(blockquote, .bub > p, .subs > p > span), .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p))::after {
+  color: var(--hud-accent-text, var(--hud-accent)); font-weight: 700; font-style: normal;
+}
+:root.hud-drop-cap.hud-drop-cap .hud-os-card .hud-f-thoughts :is(.layers > p, .dark > p, .glass > p) { display: block; }
+
+/* Волна занимает место под строкой: строки длинной фразы расходятся, чтобы она не
+   задевала слова ниже. */
+:root.hud-line-wave.hud-line-wave .hud-os-card :is(.hud-row.ff-lines .hud-line-quote, .hud-f-lines :is(blockquote, .bub > p, .subs > p, .subs > p > span)) { line-height: 2; }
+
+/* Нотка у фразы и вместе со скобками 「」: место слева занято скобкой — нота за ней, справа. */
+:root.hud-line-notes.hud-brackets .hud-os-card .hud-q-end::after {
+  content: ''; display: inline-block; width: 12px; height: 14px; margin-left: 4px; vertical-align: -2px; opacity: .8; background: var(--hud-accent);
+  -webkit-mask: url('../img/deco/note2.webp') center / contain no-repeat; mask: url('../img/deco/note2.webp') center / contain no-repeat;
+}
+
+/* Полосы старого экрана поверх новых видов: у них свой рисунок, фон строки под ним не виден. */
+:root.hud-crt .hud-os-card :is(.hud-f-lines, .hud-f-thoughts, .hud-f-subtext) { position: relative; }
+:root.hud-crt .hud-os-card :is(.hud-f-lines, .hud-f-thoughts, .hud-f-subtext)::after {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+  background: repeating-linear-gradient(to bottom, transparent 0, color-mix(in srgb, var(--hud-accent) 24%, transparent) 1px, transparent 2px, transparent 4px) 0 0 / 100% 48px;
+  animation: hud-crt-scan 3s linear infinite; animation-play-state: paused;
+}
+:root.hud-crt .hud-os-card .hud-body > .hud-row.ff-subtext:not(.fx-tap) { animation-play-state: paused !important; }
+:root.hud-crt .hud-os-card .hud-row:is(.fx-tap) :is(.hud-f-lines, .hud-f-thoughts, .hud-f-subtext)::after { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) {
+  :root.hud-crt .hud-os-card .hud-row:hover :is(.hud-f-lines, .hud-f-thoughts, .hud-f-subtext)::after { animation-play-state: running; }
+  :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-subtext:hover { animation-play-state: running !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.hud-crt .hud-os-card :is(.hud-f-lines, .hud-f-thoughts, .hud-f-subtext)::after, :root.hud-crt .hud-os-card .hud-body > .hud-row.ff-subtext { animation: none !important; }
+}
+
+/* --- «Стикеры» на тёмных темах --------------------------------------------
+   Тот же крой, что у светлых (themes/light.css, extras.css): толстый контур,
+   твёрдая тень, ярлык. Бумага тёмная — светлых фонов на тёмной теме нет. */
+:root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card {
+  --st-base: color-mix(in srgb, var(--hud-card-solid, #17151b) 88%, #fff); --st-b: color-mix(in srgb, var(--hud-accent) 62%, #0c0a10);
+}
+:root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > :is(.hud-row, .hud-key-block)::before { display: none !important; }
+:root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light), .hud-line-notes, .hud-plaster) .hud-os-card .hud-body > .hud-row::after { display: none !important; }
+:root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > :is(.hud-row, .hud-key-block) {
+  border: 2px solid var(--st-b) !important; border-radius: 12px !important; box-shadow: 4px 4px 0 var(--st-b) !important; background-color: color-mix(in srgb, var(--hud-accent) 9%, var(--st-base)) !important; margin: 0 4px 4px 0;
+}
+:root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > .hud-row > .hud-key {
+  display: inline-block; padding: 3px 10px !important; margin: 0 0 8px; border: 2px solid var(--st-b); border-radius: 8px 8px 8px 0;
+  background: color-mix(in srgb, var(--hud-accent) 26%, var(--st-base)); box-shadow: 2px 2px 0 var(--st-b); text-shadow: none !important;
+}
+:root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-body > .hud-row :is(.hud-detail-pill, .hud-v-card, .hud-v-chip) {
+  border: 1.5px dashed var(--st-b) !important; box-shadow: 2px 2px 0 var(--st-b) !important; border-radius: 8px !important; background: color-mix(in srgb, var(--hud-accent) 5%, var(--st-base)) !important;
+}
+:root.hud-skin-stickers:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light)) .hud-os-card .hud-header { border-bottom: 2px dashed var(--st-b) !important; }
+
+/* --- Читаемые заголовки на светлых темах -----------------------------------
+   На тёмных тёмные подписи светлеют (правило выше), на светлых бледные темнеют.
+   Только когда выбрано «Да» руками: «Авто» оставляет светлые темы как есть. */
+:root.hud-light-heads-own:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card :is(.hud-row[class*=" kind-"]:not(.nsfw) > .hud-key, .hud-key-block[class*="kind-"] > .hud-key-label) {
+  color: oklch(from var(--kind-ink, var(--hud-accent)) min(l, .4) c h) !important;
+}
+
+/* --- Галочки и ползунки у «Своей», стандартной и «Как в Таверне» -----------
+   Своего знака у них нет: при выбранном руками «Да» — галочка и круглый
+   ползунок цвета акцента. */
+:root.hud-controls-plain :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="checkbox"]:not(.hud-toggle-input) {
+  appearance: none !important; -webkit-appearance: none !important; width: 16px !important; min-width: 16px; height: 16px !important; margin: 0 4px 0 0 !important;
+  display: inline-grid !important; place-items: center; background: transparent !important; cursor: pointer; flex: none; overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--hud-accent) 55%, transparent) !important; border-radius: 5px !important; box-shadow: none !important;
+}
+:root.hud-controls-plain :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="checkbox"]:not(.hud-toggle-input)::before {
+  content: '' !important; display: block !important; width: 8px !important; height: 8px !important; border-radius: 2px !important; background: transparent !important;
+  border: 0 !important; box-shadow: none !important; transform: none !important; clip-path: none !important;
+}
+:root.hud-controls-plain :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="checkbox"]:not(.hud-toggle-input):checked { border-color: var(--hud-accent) !important; background: color-mix(in srgb, var(--hud-accent) 14%, transparent) !important; }
+:root.hud-controls-plain :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="checkbox"]:not(.hud-toggle-input):checked::before { background: var(--hud-accent) !important; }
+:root.hud-controls-plain :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="checkbox"]:not(.hud-toggle-input):focus-visible { outline: 2px solid var(--hud-accent) !important; outline-offset: 2px; }
+:root.hud-controls-plain :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="range"] {
+  -webkit-appearance: none; appearance: none; background: transparent !important; height: 22px; cursor: pointer; accent-color: var(--hud-accent);
+}
+:root.hud-controls-plain :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--hud-accent) 45%, transparent); }
+:root.hud-controls-plain :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 16px; height: 16px; margin-top: -6.5px; border: 2px solid color-mix(in srgb, var(--hud-accent) 40%, #fff); border-radius: 50%; background: var(--hud-accent) !important; box-shadow: 0 1px 2px rgba(0,0,0,.4);
+}
+:root.hud-controls-plain :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="range"]::-moz-range-track { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--hud-accent) 45%, transparent); }
+:root.hud-controls-plain :is(#hud-settings-wrapper, .hud-custom-dialog, .hud-arc-modal) input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 2px solid color-mix(in srgb, var(--hud-accent) 40%, #fff); border-radius: 50%; background: var(--hud-accent) !important; }
+
+/* --- Цвета, которые записывались, но нигде не применялись ------------------
+   «Плотность 18+» (nsfwBgAlpha) — подложка строк близости под текстом, в слое
+   ::before: фон самой строки занимают стили секций и картинка сцены.
+   «Акцент» памяти (memoryAccent) — заголовки вкладки «Память»: у каждой темы он
+   свой; светлота держится читаемой, меняются тон и насыщенность. */
+:root:root:root .hud-os-card .hud-body .hud-row.nsfw::before {
+  content: '' !important; display: block !important; position: absolute !important; inset: 0 !important; z-index: -1 !important; opacity: 1 !important; pointer-events: none;
+  background: linear-gradient(var(--hud-nsfw-bg), var(--hud-nsfw-bg)), radial-gradient(80% 65% at 0% 115%, rgba(255,176,120,.12), rgba(255,176,120,0) 62%), radial-gradient(60% 55% at 100% 112%, rgba(170,110,230,.10), rgba(170,110,230,0) 60%) !important;
+}
+:root:root.hud-skin-news .hud-os-card .hud-body .hud-row.nsfw::before { background: linear-gradient(var(--hud-nsfw-bg), var(--hud-nsfw-bg)), var(--n-paper) !important; }
+
+/* Размытие, выставленное ползунком, главнее галочки Таверны «Без размытия»
+   (body.no-blur * сбрасывает его с !important). */
+:root.hud-blur-own-memory .hud-memory-body.hud-memory-scroll { -webkit-backdrop-filter: blur(var(--hud-memory-blur)) !important; backdrop-filter: blur(var(--hud-memory-blur)) !important; }
+:root.hud-blur-own-phone .hud-phone-emulator :is(.hud-phone-lock-notice, .hud-phone-app > span, .hud-phone-bottom-bar, .hud-phone-notif) { -webkit-backdrop-filter: blur(var(--hud-phone-blur)) !important; backdrop-filter: blur(var(--hud-phone-blur)) !important; }
+:root.hud-blur-own-scene :is(.hud-scene-time-group, .hud-weather-item, .hud-mood-item) { -webkit-backdrop-filter: blur(var(--hud-weather-blur, 6px)) !important; backdrop-filter: blur(var(--hud-weather-blur, 6px)) !important; }
+@supports (color: oklch(from red l c h)) {
+  :root .hud-os-card .hud-memory-body .hud-row > .hud-key { color: oklch(from var(--hud-memory-accent) max(l, .78) c h); }
+  :root.hud-scheme-light .hud-os-card .hud-memory-body .hud-row > .hud-key { color: oklch(from var(--hud-memory-accent) min(l, .42) c h); }
 }

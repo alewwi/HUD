@@ -85,7 +85,7 @@
 .hud-v-gaze .p { fill: #120608; }
 .hud-v-gaze.s1 { opacity: .35; } .hud-v-gaze.s2 { opacity: .55; } .hud-v-gaze.s3 { opacity: .75; }
 .hud-v-gaze.s5 .e { fill: color-mix(in srgb, var(--v-acc) 40%, #fff1b0); }
-.hud-v-gaze b { position: absolute; left: 50%; top: 100%; margin-top: 3px; transform: translateX(-50%); font-size: 9px; font-weight: 700; color: rgba(255,255,255,.35); }
+.hud-v-gaze b { position: absolute; left: 50%; top: 100%; margin-top: 3px; transform: translateX(-50%); font-size: calc(9px * var(--hud-fs, 1)); font-weight: 700; color: rgba(255,255,255,.35); }
 .hud-v-candle { position: absolute; left: 50%; bottom: 4px; width: 22px; height: 38px; margin-left: -11px; z-index: 2; overflow: visible; }
 .hud-v-candle .flame { fill: #ffb347; filter: drop-shadow(0 0 5px #ffb347) drop-shadow(0 0 12px #ff8a2a); transform-origin: 12px 17px; }
 .hud-v-candle .core { fill: #fff3c4; }

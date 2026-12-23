@@ -85,7 +85,7 @@
   content: '— XLVII —';
   left: 0; right: 0; bottom: 4px; top: auto;
   text-align: center;
-  font-size: 10px; letter-spacing: .18em;
+  font-size: calc(10px * var(--hud-fs, 1)); letter-spacing: .18em;
   color: rgba(201,162,39,.5);
   background: none;
 }

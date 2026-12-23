@@ -30,7 +30,7 @@
 .hud-fv-us .emb circle, .hud-fv-us .emb path:not(.limb) { fill: #dcdcdc; opacity: .88; }
 .hud-fv-us .emb .limb { fill: none; stroke: #dcdcdc; stroke-width: 2.4; stroke-linecap: round; opacity: .8; }
 .hud-fv-us .hb { fill: var(--c, #fff); opacity: .8; }
-.hud-fv-us .lbl { fill: rgba(255,255,255,.75); font: 700 9px ui-monospace, Consolas, monospace; }
+.hud-fv-us .lbl { fill: rgba(255,255,255,.75); font: 700 calc(9px * var(--hud-fs, 1)) ui-monospace, Consolas, monospace; }
 .hud-fv-us .scale path, .hud-fv-us .cross { stroke: rgba(255,255,255,.55); stroke-width: .8; fill: none; }
 .hud-fv-us .sweep { fill: rgba(255,255,255,.06); }
 .hud-fv-us .us-corner { position: absolute; font: 600 .62em/1.35 ui-monospace, Consolas, monospace; color: rgba(235,235,235,.82); letter-spacing: .04em; text-shadow: 0 0 4px #000; }
@@ -84,7 +84,7 @@
 .hud-fv-letter .lt-sign { text-align: right; margin-top: 6px !important; color: color-mix(in srgb, currentColor 75%, transparent); }
 .hud-fv-letter .lt-seal { position: absolute; left: 50%; bottom: -12px; width: 30px; height: 30px; margin-left: -15px; border-radius: 47% 53% 50% 50%;
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--fam-acc) 40%, #ff8a9a), color-mix(in srgb, var(--fam-acc) 70%, #6a0a1a)); box-shadow: 0 3px 5px rgba(0,0,0,.35), inset 0 0 0 3px color-mix(in srgb, #000 15%, transparent); }
-.hud-fv-letter .lt-seal::after { content: '♥'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: color-mix(in srgb, #fff 55%, transparent); }
+.hud-fv-letter .lt-seal::after { content: '♥'; position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(13px * var(--hud-fs, 1)); color: color-mix(in srgb, #fff 55%, transparent); }
 .hud-fv-letter > .acts { margin-top: 20px; }
 
 /* ===================== ПОСЛЕ РОДОВ ===================== */
@@ -121,8 +121,8 @@
 .hud-ppv-rings .is-rec { --rc: var(--fam-acc); }
 .hud-ppv-rings .is-milk { --rc: color-mix(in srgb, var(--fam-baby) 50%, #fff3dc); }
 .hud-ppv-rings .is-cyc { --rc: var(--fam-girl); }
-.hud-ppv-rings .num { fill: var(--fam-ink); font: 700 26px var(--hud-font-title, Georgia, serif); text-anchor: middle; }
-.hud-ppv-rings .cap { fill: currentColor; opacity: .7; font-size: 9px; text-anchor: middle; letter-spacing: .1em; text-transform: uppercase; }
+.hud-ppv-rings .num { fill: var(--fam-ink); font: 700 calc(26px * var(--hud-fs, 1)) var(--hud-font-title, Georgia, serif); text-anchor: middle; }
+.hud-ppv-rings .cap { fill: currentColor; opacity: .7; font-size: calc(9px * var(--hud-fs, 1)); text-anchor: middle; letter-spacing: .1em; text-transform: uppercase; }
 .hud-ppv-rings .pr-legend { flex: 1 1 170px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .hud-ppv-rings .pr-legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
 .hud-ppv-rings .pr-legend li > i { width: 10px; height: 10px; border-radius: 50%; background: var(--rc); box-shadow: 0 0 6px var(--rc); align-self: center; }
@@ -213,7 +213,7 @@
 .hud-ktv .cube .left { fill: var(--c); }
 .hud-ktv .cube .right { fill: color-mix(in srgb, var(--c) 70%, #000); }
 .hud-ktv .cube .edge { fill: none; stroke: color-mix(in srgb, var(--c) 40%, #3a2410); stroke-width: 1; stroke-linejoin: round; opacity: .7; }
-.hud-ktv .cube .letter { fill: #fff; font: 900 24px Georgia, serif; text-anchor: middle; paint-order: stroke; stroke: color-mix(in srgb, var(--c) 60%, #000); stroke-width: 1.2; }
+.hud-ktv .cube .letter { fill: #fff; font: 900 calc(24px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; paint-order: stroke; stroke: color-mix(in srgb, var(--c) 60%, #000); stroke-width: 1.2; }
 .hud-ktv .cube .toy { fill: color-mix(in srgb, #fff 25%, transparent); stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .hud-ktv .cube .dot { fill: color-mix(in srgb, var(--c) 40%, #fff); }
 .hud-ktv .kb-item .who { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
@@ -284,11 +284,11 @@
 .hud-kid-care .kk-dial .face { fill: var(--fam-paper); stroke: color-mix(in srgb, var(--c) 50%, transparent); stroke-width: 2; }
 .hud-kid-care .kk-dial .night { fill: color-mix(in srgb, var(--fam-boy) 22%, transparent); }
 .hud-kid-care .kk-dial .ticks path { stroke: color-mix(in srgb, currentColor 45%, transparent); stroke-width: 1; stroke-linecap: round; }
-.hud-kid-care .kk-dial .nums text { fill: color-mix(in srgb, currentColor 75%, transparent); font: 700 8px system-ui, sans-serif; text-anchor: middle; }
+.hud-kid-care .kk-dial .nums text { fill: color-mix(in srgb, currentColor 75%, transparent); font: 700 calc(8px * var(--hud-fs, 1)) system-ui, sans-serif; text-anchor: middle; }
 .hud-kid-care .kk-dial .gap { fill: none; stroke: var(--c); stroke-width: 3; stroke-dasharray: 2 3; stroke-linecap: round; opacity: .8; }
 .hud-kid-care .kk-dial .mk circle { fill: var(--fam-inset); stroke: var(--c); stroke-width: 1.2; }
 .hud-kid-care .kk-dial .mk.is-next circle { stroke-dasharray: 2 2; }
-.hud-kid-care .kk-dial .mk text { font-size: 8px; text-anchor: middle; }
+.hud-kid-care .kk-dial .mk text { font-size: calc(8px * var(--hud-fs, 1)); text-anchor: middle; }
 .hud-kid-care .kk-dial .hand { stroke: var(--fam-ink); stroke-width: 2.4; stroke-linecap: round; }
 .hud-kid-care .kk-dial .hub { fill: var(--c); stroke: var(--fam-ink); stroke-width: 1; }
 .hud-kid-care .kk-side { flex: 1 1 170px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -381,7 +381,7 @@
 .hud-kid-care .ks-slot small { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
 [data-fam-tip] { cursor: pointer; }
 /* Облачко по нажатию на веху или отметку (events.js). */
-.hud-fam-tip { position: absolute; z-index: 60; max-width: 230px; padding: 6px 10px; border-radius: 10px; font-size: 12px; line-height: 1.35; pointer-events: none;
+.hud-fam-tip { position: absolute; z-index: 60; max-width: 230px; padding: 6px 10px; border-radius: 10px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.35; pointer-events: none;
   color: var(--fam-ink); background: color-mix(in srgb, var(--fam-acc) 12%, var(--hud-card-bg, #1c1418)); box-shadow: 0 6px 16px -6px rgba(0,0,0,.6), inset 0 0 0 1px var(--fam-line);
   animation: hud-fam-tip-in .2s ease-out; }
 .hud-fam-tip::after { content: ''; position: absolute; left: calc(var(--arrow, 50%) - 5px); bottom: -5px; width: 10px; height: 10px; rotate: 45deg; background: inherit; box-shadow: inset -1px -1px 0 var(--fam-line); }

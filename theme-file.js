@@ -7,12 +7,12 @@
 // Здесь же — «⟲ Виды блоков»: заводские виды, без цветов и украшений.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings, настройка, темаВида, палитраВида, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.91.9';
-import { КЛЮЧИ_ВИДА, THEME_KEYS, КАДР_СВОИХ_КАРТИНОК, HUD_THEME_IDS, палитрыТемы } from './themes.js?v=23.91.9';
-import { ВИДЫ_БЛОКОВ, видБлока } from './render/views.js?v=23.91.9';
-import { ВКЛАДКИ } from './tabs-order.js?v=23.91.9';
-import { виджетыНастроек } from './render/phone-widget-list.js?v=23.91.9';
-import { ОБЛИЧЬЯ } from './era.js?v=23.91.9';
+import { settings, defaultSettings, настройка, темаВида, палитраВида, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.91.10';
+import { КЛЮЧИ_ВИДА, THEME_KEYS, КАДР_СВОИХ_КАРТИНОК, HUD_THEME_IDS, палитрыТемы } from './themes.js?v=23.91.10';
+import { ВИДЫ_БЛОКОВ, видБлока } from './render/views.js?v=23.91.10';
+import { ВКЛАДКИ } from './tabs-order.js?v=23.91.10';
+import { виджетыНастроек } from './render/phone-widget-list.js?v=23.91.10';
+import { ОБЛИЧЬЯ } from './era.js?v=23.91.10';
 
 const видПоКлючу = (к) => ВИДЫ_БЛОКОВ.find(б => б.ключ === к);
 
@@ -22,7 +22,7 @@ const ОБЛИЧЬЕ_ЭПОХИ = ['eraModern', 'eraMagic'];
 // Украшения и рисунки — половина вида темы, хотя это не цвета.
 const АВТО = [...КЛЮЧИ_АВТО, 'bgDragon'];
 const УКРАШЕНИЯ = [...АВТО, ...Object.values(КЛЮЧИ_МЕСТ), 'headerOrnament', 'avatarDeco', 'avatarShape', 'noImages', 'pillColors', 'pillIcons', 'pillStyle', 'cornerShape',
-  'iconStyle', 'iconSet', 'glassType', 'petPortrait', 'lightFollowsTime', 'autoAccentText', 'sceneCredits', 'moonPhase', 'subtextVeil', 'diaryVeil', 'diaryMoodHand', 'underwearVeil'];
+  'iconStyle', 'iconSet', 'blurOwn', 'glassType', 'petPortrait', 'lightFollowsTime', 'autoAccentText', 'sceneCredits', 'moonPhase', 'subtextVeil', 'diaryVeil', 'diaryMoodHand', 'underwearVeil'];
 // Полоса, подписи, размеры. Поведение окна (tokenBudget, containerQueries, startingStyle,
 // themeSwitchFade) — не вид: из файла не берём и в файл не кладём (как НЕ_В_СНИМОК в chat-looks.js).
 const КАРТОЧКА = ['showHints', 'summaryCards', 'memoryMaxHeight', 'tabMaxHeight', 'assistantColors', 'assistantTextSize', 'musicStyle'];
@@ -159,6 +159,7 @@ function значениеИзФайла(ключ, сырое) {
   if (сырое === undefined) return undefined;
   const исх = defaultSettings[ключ], v = числом(ключ, сырое);
   if (служебное(v)) return undefined;
+  if (ключ === 'blurOwn') return v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(['card', 'scene', 'memory', 'phone'].filter(к => v[к] === true).map(к => [к, true])) : undefined;
   const блок = видПоКлючу(ключ);
   if (блок) return typeof v === 'string' && Object.hasOwn(блок.виды, v) ? v : undefined;
   if (ВКЛАДОК.includes(ключ)) return список(v, x => ВКЛАДКИ.some(в => в.id === x));

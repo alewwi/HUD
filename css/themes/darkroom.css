@@ -32,7 +32,7 @@
     var(--dr-film) !important;
 }
 .hud-theme-darkroom .hud-tab { counter-increment: hud-frame; position: relative; background: transparent !important; border: 0 !important; border-left: 1px solid #2e262b !important; border-radius: 0 !important; box-shadow: none !important; }
-.hud-theme-darkroom .hud-tab::before { content: counter(hud-frame) 'A'; position: absolute; right: 3px; bottom: -2px; font: 8px/1 'Courier New', monospace; letter-spacing: .05em; color: var(--dr-pencil); opacity: .75; pointer-events: none; }
+.hud-theme-darkroom .hud-tab::before { content: counter(hud-frame) 'A'; position: absolute; right: 3px; bottom: -2px; font: calc(8px * var(--hud-fs, 1))/1 'Courier New', monospace; letter-spacing: .05em; color: var(--dr-pencil); opacity: .75; pointer-events: none; }
 .hud-theme-darkroom .hud-tab.active { color: var(--hud-text) !important; }
 .hud-theme-darkroom .hud-tab.active::after { content: ''; position: absolute; inset: 1px -3px 0; border: 2px solid var(--dr-pencil); border-radius: 48% 52% 45% 55% / 60% 50% 55% 45%; rotate: -2.5deg; opacity: .9; pointer-events: none; }
 :root.hud-tab-bow.hud-theme-darkroom .hud-os-card .hud-tabs-header .hud-tab.active::after { border: 0; }
@@ -54,7 +54,7 @@
 .hud-theme-darkroom .hud-tabs-body { position: relative; padding-bottom: 26px !important; }
 .hud-theme-darkroom .hud-tabs-body::before {
   content: 'TAVERNOS 400  ▸ ' var(--hud-dateline, '') '  ▸ 15A'; position: absolute; left: 10px; right: 10px; bottom: 4px; padding-bottom: 8px;
-  font: 10px/1 'Courier New', monospace; letter-spacing: .28em; color: var(--hud-text-muted); white-space: nowrap; overflow: hidden; pointer-events: none;
+  font: calc(10px * var(--hud-fs, 1))/1 'Courier New', monospace; letter-spacing: .28em; color: var(--hud-text-muted); white-space: nowrap; overflow: hidden; pointer-events: none;
   background: repeating-linear-gradient(90deg, #2e262b 0 7px, transparent 7px 17px) left bottom / 100% 5px no-repeat;
 }
 /* Значки темы: фотоаппарат, кассета, плёнка. */

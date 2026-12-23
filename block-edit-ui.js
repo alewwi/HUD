@@ -10,18 +10,18 @@
 // голосового, переключили на обычное и обратно — она на месте. В строку
 // уходит только то, что относится к выбранному виду.
 
-import { т } from './i18n.js?v=23.91.9';
+import { т } from './i18n.js?v=23.91.10';
 import {
   формаЗначения, подписьКлюча, разобратьМетки, собратьМетки, разобратьСписок, собратьСписок, разобратьЧасти, собратьЧасти,
   разобратьДоверие, собратьДоверие, разобратьСообщениеПравки, собратьСообщение, ВИДЫ_СООБЩЕНИЯ, СТАТУСЫ_СООБЩЕНИЯ, пусто,
-} from './block-edit.js?v=23.91.9';
-import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.91.9';
-import { перевестиМетку } from './utils.js?v=23.91.9';
-import { магияВМире } from './era.js?v=23.91.9';
-import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.91.9';
-import { яркость } from './contrast.js?v=23.91.9';
-import { кодСтадии } from './misunderstandings.js?v=23.91.9';
-import { ВИДЫ as УСЛУГИ_ДОМА } from './render/home-logic.js?v=23.91.9';
+} from './block-edit.js?v=23.91.10';
+import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.91.10';
+import { перевестиМетку } from './utils.js?v=23.91.10';
+import { магияВМире } from './era.js?v=23.91.10';
+import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.91.10';
+import { яркость } from './contrast.js?v=23.91.10';
+import { кодСтадии } from './misunderstandings.js?v=23.91.10';
+import { ВИДЫ as УСЛУГИ_ДОМА } from './render/home-logic.js?v=23.91.10';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 export const эл = (тег, класс = '', текст = '') => {

@@ -70,12 +70,12 @@ small.hud-stiv-note { color: var(--v-ink-soft); font-size: .88em; line-height: 1
   animation: hud-stiv-wiggle 2.6s ease-in-out calc(var(--i, 0) * -.9s) infinite alternate; }
 .hud-stiv-stage { transform-origin: 156px 96px; animation: hud-stiv-focus 5.5s ease-in-out infinite alternate; }
 .hud-stiv-reticle path { fill: none; stroke: rgba(70, 28, 58, .32); stroke-width: .7; }
-.hud-stiv-scale { fill: rgba(60, 22, 50, .72); font-size: 7px; font-weight: 600; }
+.hud-stiv-scale { fill: rgba(60, 22, 50, .72); font-size: calc(7px * var(--hud-fs, 1)); font-weight: 600; }
 .hud-stiv-micro .hud-stiv-glint { fill: none; stroke: rgba(255, 255, 255, .5); stroke-width: 3; stroke-linecap: round; }
 .hud-stiv-slide-glass { stroke: rgba(255, 255, 255, .45); stroke-width: 1; }
 .hud-stiv-slide-frost { fill: rgba(255, 255, 255, .62); }
-.hud-stiv-slide-text { fill: #4b3a42; font-size: 7.5px; font-weight: 700; letter-spacing: .04em; }
-.hud-stiv-slide-text.is-small { font-size: 6px; font-weight: 500; }
+.hud-stiv-slide-text { fill: #4b3a42; font-size: calc(7.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .04em; }
+.hud-stiv-slide-text.is-small { font-size: calc(6px * var(--hud-fs, 1)); font-weight: 500; }
 .hud-stiv-smear { fill: color-mix(in oklab, #d98ca0 80%, var(--v-acc)); fill-opacity: .6; stroke: rgba(160, 80, 104, .45); stroke-width: .7; }
 .hud-stiv-cover { fill: rgba(255, 255, 255, .07); stroke: rgba(255, 255, 255, .38); stroke-width: .8; }
 
@@ -104,8 +104,8 @@ small.hud-stiv-note { color: var(--v-ink-soft); font-size: .88em; line-height: 1
 .hud-stiv-axis { fill: none; stroke: currentColor; stroke-opacity: .35; stroke-width: 1; }
 .hud-stiv-threshold { stroke: color-mix(in oklab, var(--v-acc) 55%, currentColor); stroke-width: 1; stroke-dasharray: 4 3; opacity: .85; }
 .hud-stiv-thrchip rect { fill: color-mix(in oklab, var(--v-acc) 24%, transparent); }
-.hud-stiv-thrchip text { fill: color-mix(in oklab, var(--v-acc) 55%, currentColor); font-size: 6.5px; font-weight: 700; letter-spacing: .04em; }
-.hud-stiv-tick { fill: currentColor; opacity: .55; font-size: 7.5px; font-variant-numeric: tabular-nums; }
+.hud-stiv-thrchip text { fill: color-mix(in oklab, var(--v-acc) 55%, currentColor); font-size: calc(6.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .04em; }
+.hud-stiv-tick { fill: currentColor; opacity: .55; font-size: calc(7.5px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; }
 .hud-stiv-curve { fill: none; stroke: currentColor; stroke-opacity: .24; stroke-width: 1.2; stroke-linejoin: round; }
 .hud-stiv-pcr :is(.hud-stiv-trace, .hud-stiv-ctmark, li.is-pos) { --stiv-col: color-mix(in oklab, var(--v-acc) var(--stiv-p, 100%), var(--stiv-to, #fff)); }
 .hud-stiv-area-hi { stop-color: var(--v-acc); stop-opacity: .3; }
@@ -115,7 +115,7 @@ small.hud-stiv-note { color: var(--v-ink-soft); font-size: .88em; line-height: 1
 .hud-stiv-drop { stroke: var(--stiv-col); stroke-opacity: .55; stroke-width: .8; stroke-dasharray: 2 2; }
 .hud-stiv-ct { fill: var(--stiv-col); stroke: #15121a; stroke-width: 1.2; transform-box: fill-box; transform-origin: center;
   animation: hud-stiv-ping 1.8s ease-in-out calc(var(--i, 0) * -.45s) infinite alternate; }
-.hud-stiv-ctlabel { fill: var(--stiv-col); font-size: 7.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hud-stiv-ctlabel { fill: var(--stiv-col); font-size: calc(7.5px * var(--hud-fs, 1)); font-weight: 800; font-variant-numeric: tabular-nums; }
 .hud-stiv-scan rect { fill: color-mix(in oklab, var(--v-acc) 55%, #fff); opacity: .6; }
 .hud-stiv-scan .hud-stiv-scan-trail { opacity: .08; }
 .hud-stiv-scan { animation: hud-stiv-scan 3.6s linear infinite; }
@@ -179,10 +179,10 @@ small.hud-stiv-margin { grid-column: 2; font-family: Georgia, 'Times New Roman',
 .hud-stiv-stamp.is-pos { --stamp: color-mix(in oklab, var(--v-acc) 80%, var(--v-ink-paper)); }
 .hud-stiv-stamp-ring { fill: none; stroke: var(--stamp); stroke-width: 2.6; stroke-dasharray: 46 2 22 3 60 1.5 30 2.5 999; }
 .hud-stiv-stamp-ring.is-thin { stroke-width: 1; stroke-dasharray: none; }
-.hud-stiv-stamp-arc { fill: var(--stamp); font-size: 7.4px; font-weight: 700; letter-spacing: .1em; }
-.hud-stiv-stamp-word { fill: var(--stamp); font-size: 8px; font-weight: 800; letter-spacing: .06em; }
-.hud-stiv-stamp-word.is-big { font-size: 9px; }
-.hud-stiv-stamp-date { fill: var(--stamp); font-size: 6.5px; font-variant-numeric: tabular-nums; }
+.hud-stiv-stamp-arc { fill: var(--stamp); font-size: calc(7.4px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .1em; }
+.hud-stiv-stamp-word { fill: var(--stamp); font-size: calc(8px * var(--hud-fs, 1)); font-weight: 800; letter-spacing: .06em; }
+.hud-stiv-stamp-word.is-big { font-size: calc(9px * var(--hud-fs, 1)); }
+.hud-stiv-stamp-date { fill: var(--stamp); font-size: calc(6.5px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; }
 /* Записка лекаря: пергамент с потемневшими краями, сургуч на ленте. */
 .hud-stiv-rx.is-old {
   background:
@@ -197,7 +197,7 @@ small.hud-stiv-margin { grid-column: 2; font-family: Georgia, 'Times New Roman',
 .hud-stiv-ribbon { fill: color-mix(in oklab, var(--v-acc) 40%, #6b1720); stroke: rgba(0, 0, 0, .25); stroke-width: .6; }
 .hud-stiv-wax { fill: color-mix(in oklab, var(--v-acc) 38%, #8c1a1e); stroke: color-mix(in oklab, var(--v-acc) 30%, #3a080a); stroke-width: 1.2; }
 .hud-stiv-wax-ring { fill: none; stroke: color-mix(in oklab, var(--v-acc) 25%, #d77a6e); stroke-opacity: .7; stroke-width: 1.4; }
-.hud-stiv-wax-sign { fill: color-mix(in oklab, var(--v-acc) 25%, #f2b3a6); opacity: .85; font-size: 13px; }
+.hud-stiv-wax-sign { fill: color-mix(in oklab, var(--v-acc) 25%, #f2b3a6); opacity: .85; font-size: calc(13px * var(--hud-fs, 1)); }
 .hud-stiv-wax-shine { fill: none; stroke: rgba(255, 255, 255, .38); stroke-width: 2; stroke-linecap: round; }
 
 /* --- Старина: ступка аптекаря и вышитый рушник --------------------------------------------- */

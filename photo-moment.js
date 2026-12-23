@@ -7,7 +7,7 @@
 // самого HUD. В строке <time> многие пресеты пишут и людей: «Characters: 1Вера,
 // 28 лет, светлые волосы, серое пальто; идёт к морю. 2Глеб…» — это запас на случай,
 // когда HUD того хода прочитать нельзя или человека в нём не описали.
-import { parseSceneDate } from './history-analyzer.js?v=23.91.9';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.10';
 
 const строка = v => String(v ?? '').trim();
 const МИНУТА = 60000, ПОЛДНЯ = 12 * 60;

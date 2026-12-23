@@ -18,7 +18,7 @@
 .hud-duel-who.is-them { justify-content: flex-end; text-align: right; }
 .hud-duel-who > span { display: grid; min-width: 0; line-height: 1.15; }
 .hud-duel-who b { font-size: var(--hud-fs-lg); font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hud-duel-who em { font-size: 18px; }
+.hud-duel-who em { font-size: calc(18px * var(--hud-fs, 1)); }
 .hud-duel-who.is-me b, .hud-duel-who.is-me em { color: color-mix(in srgb, var(--me) 45%, var(--ink-hi, #fff)); }
 .hud-duel-who.is-them b, .hud-duel-who.is-them em { color: color-mix(in srgb, var(--them) 45%, var(--ink-hi, #fff)); }
 .hud-duel-who.is-lead { opacity: 1; }
@@ -39,7 +39,7 @@
 .hud-duel-mark { background: radial-gradient(circle at 35% 30%, #fff, #d9d2e0); box-shadow: 0 0 0 2px var(--heat), 0 0 12px var(--heat), 0 2px 4px rgba(0,0,0,.5); transition: left .5s cubic-bezier(.3,1.4,.5,1); }
 .hud-duel-mark::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 9px; transform: translateX(-50%); background: var(--heat); border-radius: 0 0 2px 2px; }
 .hud-duel-ghost { border: 1.5px dashed rgba(255,255,255,.55); background: transparent; }
-.hud-duel-shift, .hud-duel-tone { margin: 0; font-size: 11.5px; text-align: center; color: var(--v-ink-soft); }
+.hud-duel-shift, .hud-duel-tone { margin: 0; font-size: calc(11.5px * var(--hud-fs, 1)); text-align: center; color: var(--v-ink-soft); }
 .hud-duel-shift .is-me { color: color-mix(in srgb, var(--me) 45%, var(--ink-hi, #fff)); font-weight: 700; } .hud-duel-shift .is-them { color: color-mix(in srgb, var(--them) 45%, var(--ink-hi, #fff)); font-weight: 700; }
 
 /* Весы: латунь, чаши висят отвесно. */
@@ -51,8 +51,8 @@
 .hud-duel-scales .pivot { fill: #f2e2b6; stroke: #8f7444; stroke-width: .8; }
 .hud-duel-pan line { stroke: rgba(230,207,152,.75); stroke-width: .8; }
 .hud-duel-pan path { fill: color-mix(in srgb, var(--pan) 60%, #2a2030); stroke: color-mix(in srgb, var(--pan) 60%, #fff); stroke-width: 1; }
-.hud-duel-pan text { font-size: 7.5px; font-weight: 700; text-anchor: middle; fill: var(--hud-text, #e6e6ee); }
-.hud-duel-pan text.w { font-size: 7px; font-weight: 800; fill: #fff; }
+.hud-duel-pan text { font-size: calc(7.5px * var(--hud-fs, 1)); font-weight: 700; text-anchor: middle; fill: var(--hud-text, #e6e6ee); }
+.hud-duel-pan text.w { font-size: calc(7px * var(--hud-fs, 1)); font-weight: 800; fill: #fff; }
 .hud-duel-pan.is-me { --pan: var(--me); } .hud-duel-pan.is-them { --pan: var(--them); }
 
 /* График по ходам. */
@@ -72,7 +72,7 @@
 
 /* Градус: лесенка-термометр. */
 .hud-duel-heat { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; }
-.hud-duel-heat span { --h: #8f8a99; display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: var(--hud-r-md); font-size: 11.5px; color: color-mix(in srgb, var(--h) 55%, var(--ink-hi, #fff));
+.hud-duel-heat span { --h: #8f8a99; display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: var(--hud-r-md); font-size: calc(11.5px * var(--hud-fs, 1)); color: color-mix(in srgb, var(--h) 55%, var(--ink-hi, #fff));
   background: color-mix(in srgb, var(--h) 8%, transparent); opacity: .4; transition: opacity .3s ease; }
 .hud-duel-heat span.is-past { opacity: .75; }
 .hud-duel-heat span.is-now { opacity: 1; padding: 3px 11px; font-weight: 700; background: color-mix(in srgb, var(--h) 24%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--h) 60%, transparent), 0 0 12px -3px var(--h); }
@@ -103,7 +103,7 @@
 .hud-duel-past p { margin: 0; font-style: italic; }
 
 @container (max-width: 380px) {
-  .hud-duel-who em { font-size: 15px; }
+  .hud-duel-who em { font-size: calc(15px * var(--hud-fs, 1)); }
   .hud-duel-face { width: 30px; height: 30px; }
   .hud-duel-heat span:not(.is-now) { padding: 3px 5px; }
 }
@@ -114,7 +114,7 @@
   .hud-duel-who, .hud-duel-who.is-them { flex-direction: column; justify-content: flex-start; text-align: center; gap: 3px; }
   .hud-duel-who.is-them { flex-direction: column-reverse; justify-content: flex-end; }
   .hud-duel-who b { font-size: var(--hud-fs-sm); max-width: 100%; }
-  .hud-duel-who em { font-size: 14px; }
+  .hud-duel-who em { font-size: calc(14px * var(--hud-fs, 1)); }
   .hud-duel-face { width: 30px; height: 30px; }
   .hud-duel-vs-mid.hud-v-medal.is-lg { width: 32px; height: 32px; }
   .hud-duel-heat { gap: var(--hud-sp-1); }
@@ -135,7 +135,7 @@
    тёмные на любой теме; подписи вокруг — по теме.
    ========================================================================= */
 .hud-duel :is(.hud-clash-shards, .hud-clash-spectrum, .hud-stage-cues, .hud-stage-sway) > small { font-size: var(--hud-fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--v-ink-soft); }
-.hud-clash-say, .hud-stage-say { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 3px 5px; margin: 0; font-size: 12px; color: var(--v-ink-soft); }
+.hud-clash-say, .hud-stage-say { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 3px 5px; margin: 0; font-size: calc(12px * var(--hud-fs, 1)); color: var(--v-ink-soft); }
 .hud-clash-say b, .hud-stage-say b { font-weight: 750; color: var(--hud-text, #ece8f2); }
 .hud-stage-say em { font-style: normal; font-weight: 800; color: #e2bf63; }
 .hud-duel .g0 { --h: #7fc49a; } .hud-duel .g1 { --h: #8ab4e8; } .hud-duel .g2 { --h: #d6b94a; } .hud-duel .g3 { --h: #e0a458; } .hud-duel .g4 { --h: #e46a6a; } .hud-duel .g5 { --h: #ff4f6a; }
@@ -156,21 +156,21 @@
 .hud-clash-arena .spark { fill: #fff; } .hud-clash-arena .spark.s1 { fill: var(--heat); } .hud-clash-arena .spark.s2 { fill: color-mix(in srgb, var(--heat) 40%, #fff); }
 .hud-clash-arena .was { stroke: rgba(255,255,255,.45); stroke-width: 1; stroke-dasharray: 3 3; }
 .hud-clash-arena .push { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px rgba(0,0,0,.8)); }
-.hud-clash-arena .push-l { font-size: 9px; font-weight: 800; text-anchor: middle; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.6); stroke-width: 2px; }
+.hud-clash-arena .push-l { font-size: calc(9px * var(--hud-fs, 1)); font-weight: 800; text-anchor: middle; fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.6); stroke-width: 2px; }
 .hud-clash-arena .side { position: absolute; top: 52%; z-index: 1; display: grid; justify-items: center; gap: 1px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.85); transform: translate(-50%, -50%); }
 .hud-clash-arena .side.is-me { --s: var(--me); left: 14%; } .hud-clash-arena .side.is-them { --s: var(--them); left: 86%; }
 .hud-clash-arena .side .hud-duel-face { width: 40px; height: 40px; --v-acc: var(--s); box-shadow: 0 0 0 2px var(--s), 0 0 16px var(--s); }
 .hud-clash-arena .side.is-lead .hud-duel-face { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--s), 0 0 28px 6px var(--s); }
 .hud-clash-arena .side:not(.is-lead) { opacity: .85; }
-.hud-clash-arena .side b { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
-.hud-clash-arena .side em { font-style: normal; font-size: 18px; font-weight: 800; line-height: 1; color: #fff; }
+.hud-clash-arena .side b { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(12px * var(--hud-fs, 1)); }
+.hud-clash-arena .side em { font-style: normal; font-size: calc(18px * var(--hud-fs, 1)); font-weight: 800; line-height: 1; color: #fff; }
 .hud-clash-arena .tone { position: absolute; top: 7px; left: 50%; z-index: 1; display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; transform: translateX(-50%);
-  font-size: 10.5px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: color-mix(in srgb, var(--heat) 32%, rgba(10,8,20,.78));
+  font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: color-mix(in srgb, var(--heat) 32%, rgba(10,8,20,.78));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--heat) 60%, transparent), 0 0 14px -2px var(--heat); }
 .hud-clash-arena .tone .hud-v-ico { width: 12px; height: 12px; }
 .hud-clash-shards { display: grid; gap: 5px; }
 .hud-clash-shards ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
-.hud-clash-shards li { --s: #9a94a8; display: grid; grid-template-columns: 16px auto minmax(0, 1fr); align-items: center; gap: 7px; padding: 6px 10px; border-radius: 10px; font-size: 12px; line-height: 1.35;
+.hud-clash-shards li { --s: #9a94a8; display: grid; grid-template-columns: 16px auto minmax(0, 1fr); align-items: center; gap: 7px; padding: 6px 10px; border-radius: 10px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.35;
   background: linear-gradient(100deg, color-mix(in srgb, var(--s) 16%, transparent), rgba(255,255,255,.02) 70%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 28%, transparent); }
 .hud-clash-shards li.from-me { --s: var(--me); } .hud-clash-shards li.from-them { --s: var(--them); }
 .hud-clash-shards .shard { width: 16px; height: 16px; transform: rotate(-12deg); filter: drop-shadow(0 0 4px var(--s)); }
@@ -209,27 +209,27 @@
   clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); box-shadow: inset 0 2px 0 rgba(255,220,170,.25); }
 .hud-stage-box .plate { display: grid; justify-items: center; min-width: 0; max-width: 100%; padding: 2px 7px; border-radius: 2px; color: #2b1d08; line-height: 1.1;
   background: linear-gradient(180deg, #f2d98e, #b48a3c); box-shadow: inset 0 0 0 1px rgba(90,60,10,.6), 0 1px 2px rgba(0,0,0,.5); }
-.hud-stage-box .plate b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; }
-.hud-stage-box .plate em { font-style: normal; font-size: 13px; font-weight: 800; color: #2b1d08; }
+.hud-stage-box .plate b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(10.5px * var(--hud-fs, 1)); }
+.hud-stage-box .plate em { font-style: normal; font-size: calc(13px * var(--hud-fs, 1)); font-weight: 800; color: #2b1d08; }
 .hud-stage-box .meter { position: relative; z-index: 1; display: grid; justify-items: center; gap: 1px; padding-bottom: 8px; color: #f1e6d0; text-align: center; }
 .hud-stage-box .gauge { display: block; width: min(100%, 132px); overflow: visible; filter: drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
 .hud-stage-box .gauge .face { fill: #1c1512; stroke: #b48a3c; stroke-width: 1.4; }
 .hud-stage-box .gauge .arc { fill: none; stroke-width: 5; stroke-linecap: round; opacity: .85; }
 .hud-stage-box .gauge .arc.is-me { stroke: var(--me); } .hud-stage-box .gauge .arc.is-them { stroke: var(--them); }
 .hud-stage-box .gauge .tk { stroke: #eadcb8; stroke-width: .8; opacity: .75; }
-.hud-stage-box .gauge .end { font-size: 8px; font-weight: 800; text-anchor: middle; } .hud-stage-box .gauge .end.is-me { fill: var(--me); } .hud-stage-box .gauge .end.is-them { fill: var(--them); }
+.hud-stage-box .gauge .end { font-size: calc(8px * var(--hud-fs, 1)); font-weight: 800; text-anchor: middle; } .hud-stage-box .gauge .end.is-me { fill: var(--me); } .hud-stage-box .gauge .end.is-them { fill: var(--them); }
 .hud-stage-box .gauge .was { stroke: rgba(255,255,255,.35); stroke-width: 1; stroke-dasharray: 2 2; }
 .hud-stage-box .gauge .needle { stroke: #ff5a4a; stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 2px rgba(255,90,74,.8)); }
 .hud-stage-box .gauge .hub { fill: #d9b25a; stroke: #6a4e18; stroke-width: .8; }
-.hud-stage-box .meter small { font-size: 8.5px; letter-spacing: .18em; text-transform: uppercase; opacity: .7; }
-.hud-stage-box .meter b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.hud-stage-box .meter small { font-size: calc(8.5px * var(--hud-fs, 1)); letter-spacing: .18em; text-transform: uppercase; opacity: .7; }
+.hud-stage-box .meter b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(12px * var(--hud-fs, 1)); }
 .hud-stage-box .marquee { position: absolute; top: 26px; left: 50%; z-index: 3; display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 4px; transform: translateX(-50%);
-  font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: #2a1a08; background: linear-gradient(180deg, #f6dc8e, #c99a3c);
+  font-size: calc(10px * var(--hud-fs, 1)); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: #2a1a08; background: linear-gradient(180deg, #f6dc8e, #c99a3c);
   box-shadow: 0 0 0 1px #7a5a1c, 0 0 0 3px rgba(0,0,0,.35), 0 0 14px -2px var(--heat); }
 .hud-stage-box .marquee .hud-v-ico { width: 12px; height: 12px; }
 .hud-stage-cues { display: grid; gap: 5px; }
 .hud-stage-cues ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 7px; margin: 0; padding: 0; list-style: none; }
-.hud-stage-cues .cue { --s: #9a94a8; position: relative; display: grid; gap: 2px; padding: 7px 10px 8px 16px; border-radius: 4px; font-size: 11.5px; line-height: 1.38; color: #e9e3ef; transform: rotate(-.6deg);
+.hud-stage-cues .cue { --s: #9a94a8; position: relative; display: grid; gap: 2px; padding: 7px 10px 8px 16px; border-radius: 4px; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.38; color: #e9e3ef; transform: rotate(-.6deg);
   background: repeating-linear-gradient(180deg, transparent 0 15px, rgba(140,170,230,.12) 15px 16px), linear-gradient(180deg, #24202a, #1b1820);
   box-shadow: inset 3px 0 0 rgba(226,87,74,.55), inset 0 0 0 1px rgba(255,255,255,.07), 0 5px 9px -6px rgba(0,0,0,.8); }
 .hud-stage-cues .cue:nth-child(2n) { transform: rotate(.5deg); }
@@ -270,19 +270,19 @@
   .hud-clash-arena .side { top: 56%; }
   .hud-clash-arena .side.is-me { left: 24%; } .hud-clash-arena .side.is-them { left: 76%; }
   .hud-clash-arena .side .hud-duel-face { width: 30px; height: 30px; }
-  .hud-clash-arena .side b { max-width: 58px; font-size: 11px; }
-  .hud-clash-arena .side em { font-size: 15px; }
-  .hud-clash-arena .tone { font-size: 9.5px; padding: 1px 7px; }
+  .hud-clash-arena .side b { max-width: 58px; font-size: calc(11px * var(--hud-fs, 1)); }
+  .hud-clash-arena .side em { font-size: calc(15px * var(--hud-fs, 1)); }
+  .hud-clash-arena .tone { font-size: calc(9.5px * var(--hud-fs, 1)); padding: 1px 7px; }
   .hud-clash-spectrum, .hud-stage-sway { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .hud-stage-box { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 30px 12px 14px; min-height: 0; row-gap: 2px; }
   .hud-stage-box .meter { grid-column: 1 / -1; grid-row: 1; padding-bottom: 2px; }
   .hud-stage-box .gauge { width: 104px; }
   .hud-stage-box .podium .hud-duel-face { width: 32px; height: 32px; }
-  .hud-stage-box .marquee { top: 22px; font-size: 9px; }
+  .hud-stage-box .marquee { top: 22px; font-size: calc(9px * var(--hud-fs, 1)); }
   .hud-stage-box .curtain { width: 9%; }
   .hud-stage-box .desk { width: 100%; padding: 6px 3px 10px; }
   .hud-stage-box .plate { padding: 2px 4px; }
-  .hud-stage-box .plate b { font-size: 9.5px; }
+  .hud-stage-box .plate b { font-size: calc(9.5px * var(--hud-fs, 1)); }
   .hud-clash-shards li { grid-template-columns: 16px minmax(0, 1fr); row-gap: 3px; }
   .hud-clash-shards li > span { grid-column: 1 / -1; }
 }

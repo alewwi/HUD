@@ -10,7 +10,7 @@
    ========================================================================= */
 .hud-wv {
   container-type: inline-size;
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif; font-size: 13px; line-height: 1.45;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.45;
   color: var(--hud-text, #e6e6ee);
   --wv-luck: #e6b84d; --wv-bad: #e0564f; --wv-flat: #8f93c9;
 }
@@ -699,12 +699,12 @@
 .hud-wv.is-wheel .wheel svg { position: relative; width: min(260px, 100%); height: auto; overflow: visible; filter: drop-shadow(0 10px 18px rgba(0,0,0,.55)); }
 .hud-wv.is-wheel .rim { fill: #0f0c1d; stroke: rgba(217,180,90,.7); stroke-width: .7; }
 .hud-wv.is-wheel .ring-date { fill: #18142c; stroke: rgba(217,180,90,.3); stroke-width: .3; }
-.hud-wv.is-wheel .dt { font: 600 3px/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; fill: rgba(240,220,170,.85); }
+.hud-wv.is-wheel .dt { font: 600 calc(3px * var(--hud-fs, 1))/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; fill: rgba(240,220,170,.85); }
 .hud-wv.is-wheel .sec { fill: #1a1630; stroke: rgba(255,255,255,.14); stroke-width: .35; transition: opacity .3s, filter .2s; }
 .hud-wv.is-wheel .sec.t-luck { fill: color-mix(in srgb, var(--wv-luck) 52%, #1a1630); }
 .hud-wv.is-wheel .sec.t-bad { fill: color-mix(in srgb, var(--wv-bad) 50%, #1a1630); }
 .hud-wv.is-wheel .sec.t-flat { fill: color-mix(in srgb, var(--wv-flat) 34%, #1a1630); }
-.hud-wv.is-wheel .gl { font-size: 7.4px; text-anchor: middle; fill: #f6ebc9; }
+.hud-wv.is-wheel .gl { font-size: calc(7.4px * var(--hud-fs, 1)); text-anchor: middle; fill: #f6ebc9; }
 .hud-wv.is-wheel .gl.t-none { fill: rgba(246,235,201,.3); }
 .hud-wv.is-wheel .ticks { fill: none; stroke: rgba(217,180,90,.8); stroke-width: 1.2; stroke-dasharray: .25 2.358; }
 .hud-wv.is-wheel .el { stroke: rgba(0,0,0,.35); stroke-width: .2; opacity: .85; }
@@ -713,7 +713,7 @@
 .hud-wv.is-wheel .sunmoon { fill: #f1d27e; filter: drop-shadow(0 0 2px rgba(241,210,126,.8)); }
 .hud-wv.is-wheel .st { fill: #fff6d8; }
 .hud-wv.is-wheel .moon { transition: opacity .3s; }
-.hud-wv.is-wheel .ctr { font-size: 17px; text-anchor: middle; fill: #f6ebc9; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols', serif; filter: drop-shadow(0 0 3px rgba(246,235,201,.7)); }
+.hud-wv.is-wheel .ctr { font-size: calc(17px * var(--hud-fs, 1)); text-anchor: middle; fill: #f6ebc9; font-family: 'Segoe UI Symbol', 'Noto Sans Symbols', serif; filter: drop-shadow(0 0 3px rgba(246,235,201,.7)); }
 .hud-wv.is-wheel .sg { transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
 .hud-wv.is-wheel .sg.is-pick { transform: translate(var(--ox), var(--oy)); }
 .hud-wv.is-wheel.has-pick .sg:not(.is-pick) .sec { opacity: .45; }
@@ -752,7 +752,7 @@
 .hud-wv.is-gems .g1 { fill: color-mix(in srgb, var(--g) 45%, #fff); opacity: .85; }
 .hud-wv.is-gems .edge { fill: none; stroke: rgba(255,255,255,.5); stroke-width: .7; stroke-linejoin: round; }
 .hud-wv.is-gems .crack { fill: none; stroke: #120d0d; stroke-width: 1.2; stroke-linecap: round; }
-.hud-wv.is-gems .gem text { font-size: 11px; line-height: 1; text-anchor: middle; dominant-baseline: central; fill: rgba(255,255,255,.95); paint-order: stroke; stroke: rgba(0,0,0,.4); stroke-width: .8; }
+.hud-wv.is-gems .gem text { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1; text-anchor: middle; dominant-baseline: central; fill: rgba(255,255,255,.95); paint-order: stroke; stroke: rgba(0,0,0,.4); stroke-width: .8; }
 .hud-wv.is-gems .t-bad .gem { filter: saturate(.5) brightness(.8) drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
 .hud-wv.is-gems .halo { position: absolute; left: 1px; top: 14px; width: 52px; height: 52px; border-radius: 50%; opacity: 0; pointer-events: none; background: radial-gradient(circle, color-mix(in srgb, var(--g) 60%, transparent), transparent 70%); }
 .hud-wv.is-gems .glint { position: absolute; left: 38px; top: 18px; width: 10px; height: 10px; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); filter: drop-shadow(0 0 3px #fff); }

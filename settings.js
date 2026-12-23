@@ -740,6 +740,9 @@ export const defaultSettings = {
   hudSideFit: 'manual',
   hudSideEdge: 'right',
   iconStyle: 'auto',
+  // Какие размытия игрок выставил сам в лёгком виде (телефон): card, scene,
+  // memory, phone. Остальные там сняты ради плавной прокрутки (css/lite.css).
+  blurOwn: {},
   // Тень и блик карточки — от игрового времени сцены: 'off' | 'subtle' | 'full'.
   lightFollowsTime: 'off',
   // Силуэт карты тела: 'neutral' — как раньше, 'auto' — тон кожи, волосы,

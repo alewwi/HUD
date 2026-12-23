@@ -201,7 +201,7 @@
 
 /* Ирония: огромная закрывающая кавычка, которая подмигивает. */
 .hud-diary-mood-irony .hud-diary-fx::after {
-  content: '\201D'; right: 10px; bottom: -26px; font: 700 76px/1 Georgia, serif; color: rgba(224,137,90,.22);
+  content: '\201D'; right: 10px; bottom: -26px; font: 700 calc(76px * var(--hud-fs, 1))/1 Georgia, serif; color: rgba(224,137,90,.22);
   transform-origin: 50% 30%; animation: hud-dmf-wink 2.4s ease-in-out infinite; animation-play-state: paused;
 }
 @keyframes hud-dmf-wink { 0%, 70%, 100% { rotate: 0deg; } 80% { rotate: -14deg; } 90% { rotate: 6deg; } }
