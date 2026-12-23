@@ -4,6 +4,22 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.10-species.1 — 2026-12-23
+
+- A big check of Customization: settings no longer stay silent because of the theme, the chosen block view or another setting. Below is what did not work before.
+- New: if a block is switched off, a note under its view tells you where to switch it on. Before, you changed the view, nothing happened on the card, and the setting looked broken. For abilities and charms it says that an era with magic is needed.
+- Fixed: “Main font” and “Heading font” now reach every block view, era and theme. Before, views with their own font ignored them. Theme fonts without Cyrillic letters are replaced with similar ones that have them. Drawn stamps and seals keep their own font.
+- Fixed: text size changes the text in the whole card and the whole phone. Before, the slider moved only a small part of it.
+- Fixed: decorations of “Thoughts” and “Lines” — 「」 brackets, the drop cap, the wave, notes, old-screen stripes — show in every view of these blocks and together with each other. The wave no longer runs into the words on the next line.
+- Fixed: avatar frames and the pendant also work with the “Banner” header.
+- Fixed: blur sliders work on phones and with “No blur” in SillyTavern. Until you move a slider, blur on phones stays off for speed, as before.
+- Fixed: choosing an icon drawing switches drawings on instead of emoji by itself, and the icon set choice is now next to it.
+- Fixed: “Stickers” show on dark themes, lighter dark headings also work on light themes, themed checkboxes and sliders also work on the default theme, and time-of-day light is visible on a dark chat background.
+- Fixed: the 18+ density and the memory accent were saved but colored nothing. The alarm color, once you change it, applies to every view of “Conflict depth”.
+- Fixed: the opacity of the top bar works when the bar is pinned, and the scene tint no longer disappears in the evening and at night.
+- Fixed: “My look” works with any silhouette, an open entry about the player works in every diary view, and handwriting works in every body diary view.
+- Fixed: the number of notification cards and the phone colors change at once. The Customization sample now shows the token chip and the STI test.
+
 ## 23.91.9-species.1 — 2026-12-23
 
 - New: you can stop a picture while it is being generated. The “Stop” button takes the place of “Generate” in phone chats, Intercepts, the Gallery, the “+” → “Photo” sheet, “Photo details” and on the assistant’s card. The previous picture stays. If you stop while the prompt is being written, no picture is ordered; if it is already being drawn, the service may have charged you.

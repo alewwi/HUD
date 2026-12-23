@@ -13,28 +13,28 @@
 // карточки ненадёжны — у неё content-visibility, и браузер может не
 // двигать их время.
 
-import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.9-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.9-species.1';
-import { разобратьХод } from './carryover.js?v=23.91.9-species.1';
-import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.91.9-species.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.9-species.1';
-import { исходЗачатия, датаИзТекста, недавняяБлизость, близостьЧерезПолночь, датаБлизостиПоСцене, деньОтОвуляции, ЖИЗНЕСПОСОБНЫЙ_ЦИКЛ } from './conception.js?v=23.91.9-species.1';
-import { таблеткиПосле, запомненнаяТаблетка, доляТаблетки, видСредства, имяСредства, моментБлизости, длинаЧата, средствоПринято } from './morning-pill.js?v=23.91.9-species.1';
-import { блокПлодов } from './fetus.js?v=23.91.9-species.1';
-import { кровотечение } from './fertility.js?v=23.91.9-species.1';
-import { settings, меньшеДвижения } from '../settings.js?v=23.91.9-species.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези } from '../era.js?v=23.91.9-species.1';
-import { английский, т as тЯз } from '../i18n.js?v=23.91.9-species.1';
-import { имяЗначка, значкиВключены } from './hud-icons.js?v=23.91.9-species.1';
-import { полЧеловека, безМатки } from '../cast.js?v=23.91.9-species.1';
-import { одеждаПодробно, слойОдежды, темпИзТекста, темпыПроникновений, оральноСейчас, оральноЕй, доляДлины, ктоВедётРтом, движениеГоловы, рукаУОснования, блокТемпа, позаТела, проникновенияИзТекста, меткиПроникновения, строкиПроникновения, членИзТекста, членИзКанона, семяИзТекста, влагаИзТекста, тугостьИзТекста, финалСцены, вышелИзТекста, снаружиИзТекста, движениеИзОргазма } from './scene-body.js?v=23.91.9-species.1';
-import { ощущенияИзТекста } from './body-layers.js?v=23.91.9-species.1';
-import { полосаВлечения } from './cycle-libido.js?v=23.91.9-species.1';
-import { обликИзТекстов, естьОблик, причёска, волосыСзади, лицо, точкиПоТексту, масштабСложения, масштабРоста, стильОблика, меткиОтметин, нуженКонтур } from './look.js?v=23.91.9-species.1';
-import { канонОблика, полИзКанона, подтянутьЛор } from './canon.js?v=23.91.9-species.1';
-import { силуэтТела, силуэтБезРук, силуэтРук, крайТела, открытоеТело, очертанияТела, defsОбъёма, слоиОбъёма, кромка, параметрыФигуры, деталиФигуры, кФигуре, грудьФигуры } from './body-art.js?v=23.91.9-species.1';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.91.9-species.1';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.9-species.1';
+import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.10-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.10-species.1';
+import { разобратьХод } from './carryover.js?v=23.91.10-species.1';
+import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.91.10-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.10-species.1';
+import { исходЗачатия, датаИзТекста, недавняяБлизость, близостьЧерезПолночь, датаБлизостиПоСцене, деньОтОвуляции, ЖИЗНЕСПОСОБНЫЙ_ЦИКЛ } from './conception.js?v=23.91.10-species.1';
+import { таблеткиПосле, запомненнаяТаблетка, доляТаблетки, видСредства, имяСредства, моментБлизости, длинаЧата, средствоПринято } from './morning-pill.js?v=23.91.10-species.1';
+import { блокПлодов } from './fetus.js?v=23.91.10-species.1';
+import { кровотечение } from './fertility.js?v=23.91.10-species.1';
+import { settings, меньшеДвижения } from '../settings.js?v=23.91.10-species.1';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези } from '../era.js?v=23.91.10-species.1';
+import { английский, т as тЯз } from '../i18n.js?v=23.91.10-species.1';
+import { имяЗначка, значкиВключены } from './hud-icons.js?v=23.91.10-species.1';
+import { полЧеловека, безМатки } from '../cast.js?v=23.91.10-species.1';
+import { одеждаПодробно, слойОдежды, темпИзТекста, темпыПроникновений, оральноСейчас, оральноЕй, доляДлины, ктоВедётРтом, движениеГоловы, рукаУОснования, блокТемпа, позаТела, проникновенияИзТекста, меткиПроникновения, строкиПроникновения, членИзТекста, членИзКанона, семяИзТекста, влагаИзТекста, тугостьИзТекста, финалСцены, вышелИзТекста, снаружиИзТекста, движениеИзОргазма } from './scene-body.js?v=23.91.10-species.1';
+import { ощущенияИзТекста } from './body-layers.js?v=23.91.10-species.1';
+import { полосаВлечения } from './cycle-libido.js?v=23.91.10-species.1';
+import { обликИзТекстов, естьОблик, причёска, волосыСзади, лицо, точкиПоТексту, масштабСложения, масштабРоста, стильОблика, меткиОтметин, нуженКонтур } from './look.js?v=23.91.10-species.1';
+import { канонОблика, полИзКанона, подтянутьЛор } from './canon.js?v=23.91.10-species.1';
+import { силуэтТела, силуэтБезРук, силуэтРук, крайТела, открытоеТело, очертанияТела, defsОбъёма, слоиОбъёма, кромка, параметрыФигуры, деталиФигуры, кФигуре, грудьФигуры } from './body-art.js?v=23.91.10-species.1';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.91.10-species.1';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.10-species.1';
 
 const пусто = (v) => { const s = String(v ?? '').trim(); return !s || /^(empty|none|null|нет|пусто)$/i.test(s); };
 const число = (s) => { const m = String(s ?? '').replace(/(\d),(\d)/g, '$1.$2').match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : NaN; };
@@ -1006,7 +1006,7 @@ export function buildHeatMap(value, владелец, начальный = 'both
   // Фигура по описанию (плечи, талия, бёдра, грудь, рельеф) и живот по сроку
   // беременности — только «по внешности»; «нейтральный» — прежняя фигура пола.
   const недель = (() => { const т = поле(владелец, 'Беременность'); const м = т.match(/(?:wk|недел\p{L}*)\s*[:：]?\s*(\d{1,2})|(\d{1,2})\s*(?:нед|wk|weeks?)/iu); return м ? Number(м[1] || м[2]) : 0; })();
-  const фигура = settings.silhouetteLook === 'auto' ? параметрыФигуры(пол, облик, недель) : null;
+  const фигура = settings.silhouetteLook === 'auto' || опции.облик ? параметрыФигуры(пол, облик, недель) : null;
   const силуэт = силуэтТела(пол, фигура);
   const открыто = settings.silhouetteOutlines === 'off' ? null : открытоеТело(одежда);
   const текстыСцены = [поле(владелец, 'Поза'), поле(владелец, 'NSFW'), поле(владелец, 'NSFW (Юзер)')];

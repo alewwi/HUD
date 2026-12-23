@@ -159,11 +159,11 @@
 .xr-ruler-line { stroke: rgba(255,222,230,.4); stroke-width: .6; }
 .xr-tick { stroke: rgba(255,222,230,.45); stroke-width: .5; }
 .xr-tick.is-major { stroke: rgba(255,222,230,.8); stroke-width: .7; }
-.xr-num { fill: rgba(255,226,232,.7); font: 600 6px/1 ui-monospace, Consolas, monospace; text-anchor: middle; }
+.xr-num { fill: rgba(255,226,232,.7); font: 600 calc(6px * var(--hud-fs, 1))/1 ui-monospace, Consolas, monospace; text-anchor: middle; }
 .xr-target { stroke: #fff; stroke-opacity: .35; stroke-width: .6; stroke-dasharray: 2 2; }
-.xr-target-label { fill: #fff; fill-opacity: .85; font: 700 6.4px/1 ui-monospace, Consolas, monospace; }
+.xr-target-label { fill: #fff; fill-opacity: .85; font: 700 calc(6.4px * var(--hud-fs, 1))/1 ui-monospace, Consolas, monospace; }
 .xr-caret { fill: var(--pc); stroke: #fff; stroke-width: .5; filter: drop-shadow(0 0 2px var(--pc)); }
-.xr-end-label { fill: rgba(255,236,240,.62); font: 600 6px/1 system-ui, sans-serif; letter-spacing: .08em; text-anchor: middle; text-transform: uppercase; }
+.xr-end-label { fill: rgba(255,236,240,.62); font: 600 calc(6px * var(--hud-fs, 1))/1 system-ui, sans-serif; letter-spacing: .08em; text-anchor: middle; text-transform: uppercase; }
 
 /* --- Волна темпа --------------------------------------------------------- */
 .xr-wave { display: block; width: 100%; max-width: 480px; height: auto; }
@@ -724,9 +724,9 @@
 
 /* --- Телефон: подписи крупнее — картинка там ~0,8 от натуральной -------------- */
 @media (max-width: 560px) {
-  .xr-num { font-size: 8px; transform: translateY(.8px); }
-  .xr-target-label { font-size: 8.6px; }
-  .xr-end-label { font-size: 7.8px; }
+  .xr-num { font-size: calc(8px * var(--hud-fs, 1)); transform: translateY(.8px); }
+  .xr-target-label { font-size: calc(8.6px * var(--hud-fs, 1)); }
+  .xr-end-label { font-size: calc(7.8px * var(--hud-fs, 1)); }
   .xr-film { border-radius: 8px; }
 }
 

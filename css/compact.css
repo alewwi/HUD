@@ -123,7 +123,7 @@
   .hud-os-card :is(.hud-heat-cloth, .hud-heat-organ) { grid-template-columns: auto minmax(0, 1fr); }
   .hud-os-card :is(.hud-heat-cloth, .hud-heat-organ) > span { grid-column: 1 / -1; }
   /* Фазы цикла: «Фолликулярная» не влезала и рвалась на «…рна / я». */
-  .hud-os-card .hud-cycle-legend li { gap: 5px; font-size: 11px; }
+  .hud-os-card .hud-cycle-legend li { gap: 5px; font-size: calc(11px * var(--hud-fs, 1)); }
   /* Маршруты: колонки «время · номер · место» оставляли месту 71px —
      «кофемашин / ой)». Время — строкой над местом, колонка времени уходит. */
   .hud-os-card :is(.hud-route-stop, .hud-route-leg) { grid-template-columns: 18px minmax(0, 1fr); column-gap: 8px; row-gap: 0; }
@@ -134,7 +134,7 @@
   .hud-os-card .hud-route-leg > .hud-route-leg-time { grid-column: 2; }
   /* Заголовки «Мира» капсом с разрядкой 2px: «КОММЕНТАРИ / И» на 200px. */
   .hud-os-card .hud-world-title { letter-spacing: .5px; font-size: 1.05em; }
-  .hud-os-card .hud-afisha-title { font-size: 12.5px; }
+  .hud-os-card .hud-afisha-title { font-size: calc(12.5px * var(--hud-fs, 1)); }
   /* «ПЕРЕХВАТ (Ясмина Монтес-Харлоу)» с разрядкой 1px рвалось на «МОНТЕС- / ХАРЛОУ)»
      и наезжало на часы. Разрядка меньше, строки — ровными половинами. */
   .hud-os-card .intercept-status { letter-spacing: .3px; text-align: center; text-wrap: balance; line-height: 1.25; min-width: 0; }
@@ -267,15 +267,15 @@
   :root.hud-sh-vamp .hud-os-card .hud-header > .hud-scene-h::before { right: 29px; }
   :root.hud-sh-vamp .hud-os-card .hud-header > .hud-scene-h::after { right: 4px; }
   /* Нуар: штамп «СЕКРЕТНО» стоял в 140px от края — ровно на имени. В угол. */
-  :root.hud-sh-noir:not(.hud-sh-img) .hud-os-card .hud-header > .hud-scene-h::before { right: 4px; top: -8px; font-size: 9px; padding: 2px 6px; }
+  :root.hud-sh-noir:not(.hud-sh-img) .hud-os-card .hud-header > .hud-scene-h::before { right: 4px; top: -8px; font-size: calc(9px * var(--hud-fs, 1)); padding: 2px 6px; }
   /* Ярлык «ДЕЛО № 02» на шнурке ложился на имя; номер дела и так есть строкой под именем. */
   :root.hud-sh-noir .hud-os-card .hud-header > .hud-scene-h::after { display: none; }
   .hud-os-card .hud-prot-note { justify-self: stretch; text-align: left; }
   /* Билет афиши: корешок 62px оставлял названию ~70px — «Старинны / е».
      Корешок уже, вырезы билета — на новой линии отрыва. */
   .hud-os-card .hud-afisha-stub { width: 44px; padding: 6px 2px; }
-  .hud-os-card .hud-afisha-stub > i { font-size: 18px; }
-  .hud-os-card .hud-afisha-kind { font-size: 7.5px; letter-spacing: .04em; }
+  .hud-os-card .hud-afisha-stub > i { font-size: calc(18px * var(--hud-fs, 1)); }
+  .hud-os-card .hud-afisha-kind { font-size: calc(7.5px * var(--hud-fs, 1)); letter-spacing: .04em; }
   .hud-os-card .hud-afisha-main { padding: 8px 9px 18px; }
   .hud-os-card .hud-afisha-card {
     -webkit-mask: radial-gradient(circle 6px at 44px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 44px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
@@ -299,7 +299,7 @@
   .hud-os-card :is(.hud-heat-cloth, .hud-heat-organ) { grid-template-columns: auto minmax(0, 1fr); }
   .hud-os-card :is(.hud-heat-cloth, .hud-heat-organ) > span { grid-column: 1 / -1; }
   /* Фазы цикла: «Фолликулярная» не влезала и рвалась на «…рна / я». */
-  .hud-os-card .hud-cycle-legend li { gap: 5px; font-size: 11px; }
+  .hud-os-card .hud-cycle-legend li { gap: 5px; font-size: calc(11px * var(--hud-fs, 1)); }
   /* Маршруты: колонки «время · номер · место» оставляли месту 71px —
      «кофемашин / ой)». Время — строкой над местом, колонка времени уходит. */
   .hud-os-card :is(.hud-route-stop, .hud-route-leg) { grid-template-columns: 18px minmax(0, 1fr); column-gap: 8px; row-gap: 0; }
@@ -310,7 +310,7 @@
   .hud-os-card .hud-route-leg > .hud-route-leg-time { grid-column: 2; }
   /* Заголовки «Мира» капсом с разрядкой 2px: «КОММЕНТАРИ / И» на 200px. */
   .hud-os-card .hud-world-title { letter-spacing: .5px; font-size: 1.05em; }
-  .hud-os-card .hud-afisha-title { font-size: 12.5px; }
+  .hud-os-card .hud-afisha-title { font-size: calc(12.5px * var(--hud-fs, 1)); }
   /* «ПЕРЕХВАТ (Ясмина Монтес-Харлоу)» с разрядкой 1px рвалось на «МОНТЕС- / ХАРЛОУ)»
      и наезжало на часы. Разрядка меньше, строки — ровными половинами. */
   .hud-os-card .intercept-status { letter-spacing: .3px; text-align: center; text-wrap: balance; line-height: 1.25; min-width: 0; }
@@ -443,15 +443,15 @@
   :root.hud-sh-vamp .hud-os-card .hud-header > .hud-scene-h::before { right: 29px; }
   :root.hud-sh-vamp .hud-os-card .hud-header > .hud-scene-h::after { right: 4px; }
   /* Нуар: штамп «СЕКРЕТНО» стоял в 140px от края — ровно на имени. В угол. */
-  :root.hud-sh-noir:not(.hud-sh-img) .hud-os-card .hud-header > .hud-scene-h::before { right: 4px; top: -8px; font-size: 9px; padding: 2px 6px; }
+  :root.hud-sh-noir:not(.hud-sh-img) .hud-os-card .hud-header > .hud-scene-h::before { right: 4px; top: -8px; font-size: calc(9px * var(--hud-fs, 1)); padding: 2px 6px; }
   /* Ярлык «ДЕЛО № 02» на шнурке ложился на имя; номер дела и так есть строкой под именем. */
   :root.hud-sh-noir .hud-os-card .hud-header > .hud-scene-h::after { display: none; }
   .hud-os-card .hud-prot-note { justify-self: stretch; text-align: left; }
   /* Билет афиши: корешок 62px оставлял названию ~70px — «Старинны / е».
      Корешок уже, вырезы билета — на новой линии отрыва. */
   .hud-os-card .hud-afisha-stub { width: 44px; padding: 6px 2px; }
-  .hud-os-card .hud-afisha-stub > i { font-size: 18px; }
-  .hud-os-card .hud-afisha-kind { font-size: 7.5px; letter-spacing: .04em; }
+  .hud-os-card .hud-afisha-stub > i { font-size: calc(18px * var(--hud-fs, 1)); }
+  .hud-os-card .hud-afisha-kind { font-size: calc(7.5px * var(--hud-fs, 1)); letter-spacing: .04em; }
   .hud-os-card .hud-afisha-main { padding: 8px 9px 18px; }
   .hud-os-card .hud-afisha-card {
     -webkit-mask: radial-gradient(circle 6px at 44px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 44px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;

@@ -15,16 +15,16 @@
 .hud-cb-queue span { border-radius: var(--hud-r-pill); border: 1px solid rgba(255,255,255,.12); }
 .hud-cb-queue span.is-now { border-color: #f0c27a; background: rgba(240,194,122,.16); font-weight: 650; }
 .hud-cb-sec { display: grid; }
-.hud-cb-sec h4 { margin: 0; display: flex; align-items: center; gap: var(--hud-sp-3); font-size: 12.5px; font-weight: 650; }
+.hud-cb-sec h4 { margin: 0; display: flex; align-items: center; gap: var(--hud-sp-3); font-size: calc(12.5px * var(--hud-fs, 1)); font-weight: 650; }
 .hud-cb-sec h4 i { font-style: normal; }
 .hud-cb-map { display: grid; grid-template-columns: minmax(160px, 220px) minmax(0, 1fr); gap: var(--hud-sp-6); align-items: center; }
 @container (max-width: 460px) { .hud-cb-map { grid-template-columns: 1fr; } }
 .hud-cb-rings { width: 100%; height: auto; }
 .hud-cb-rings .ring { fill: none; stroke: rgba(255,255,255,.12); stroke-dasharray: 3 3; }
 .hud-cb-rings .ring.r-close { stroke: rgba(228,106,106,.35); }
-.hud-cb-rings .ring-label { font-size: 7px; fill: rgba(255,255,255,.35); text-anchor: middle; }
+.hud-cb-rings .ring-label { font-size: calc(7px * var(--hud-fs, 1)); fill: rgba(255,255,255,.35); text-anchor: middle; }
 .hud-cb-rings .me { fill: color-mix(in srgb, var(--hud-accent, #d96a8a) 70%, #fff); stroke: #fff; stroke-width: 1.2; }
-.hud-cb-rings .me-label, .hud-cb-rings .pt text { font-size: 7.5px; font-weight: 700; text-anchor: middle; fill: #fff; pointer-events: none; }
+.hud-cb-rings .me-label, .hud-cb-rings .pt text { font-size: calc(7.5px * var(--hud-fs, 1)); font-weight: 700; text-anchor: middle; fill: #fff; pointer-events: none; }
 .hud-cb-rings { overflow: visible; } /* кружок с фото у дальнего кольца чуть выходит за край */
 .hud-cb-rings image { pointer-events: none; }
 .hud-cb-rings .st-out image { opacity: .45; }
@@ -55,7 +55,7 @@
 .hud-cb-body li { display: flex; flex-wrap: wrap; gap: 5px; align-items: baseline; }
 .hud-cb-body li i { font-style: normal; color: #f07a7a; font-weight: 700; }
 .hud-cb-body li small { color: var(--hud-text-muted, #a8a5ad); font-size: var(--hud-fs-sm); }
-.hud-cb-blood { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto; gap: var(--hud-sp-4); align-items: center; font-size: 11.5px; color: var(--hud-text-muted, #a8a5ad); }
+.hud-cb-blood { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto; gap: var(--hud-sp-4); align-items: center; font-size: calc(11.5px * var(--hud-fs, 1)); color: var(--hud-text-muted, #a8a5ad); }
 .hud-cb-blood i { height: 6px; border-radius: var(--hud-r-pill); background: linear-gradient(90deg, #b21f2d calc(var(--b) * 100%), rgba(255,255,255,.08) 0); }
 .hud-cb-weapon { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--hud-sp-4); row-gap: 3px; padding: 6px 9px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); font-size: var(--hud-fs-md); }
 .hud-cb-weapon small { grid-column: 1 / -1; color: var(--hud-text-muted, #a8a5ad); font-size: var(--hud-fs-sm); }
@@ -72,7 +72,7 @@
 .hud-cb-later.is-crash { color: #8ab4e8; }
 .hud-cb-nerve { display: grid; grid-template-columns: clamp(48px, 30%, 80px) minmax(0, 1fr); gap: var(--hud-sp-4); align-items: center; font-size: var(--hud-fs-md); }
 .hud-cb-nerve > span { display: flex; gap: 3px; }
-.hud-cb-nerve i { flex: 1 1 0; min-width: 6px; height: 18px; background: rgba(255,255,255,.06); font-style: normal; font-size: 10.5px; display: grid; place-items: center; white-space: nowrap; }
+.hud-cb-nerve i { flex: 1 1 0; min-width: 6px; height: 18px; background: rgba(255,255,255,.06); font-style: normal; font-size: calc(10.5px * var(--hud-fs, 1)); display: grid; place-items: center; white-space: nowrap; }
 .hud-cb-nerve i.is-now { flex: 3 0 auto; padding: 0 5px; color: #fff; }
 /* На узкой карточке (телефон, ~215px) имя уступает место полосе, а слово
    выбранной клетки («действует») не вылезает на соседние: клетка не уже
@@ -83,7 +83,7 @@
 .hud-cb-cover { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: var(--hud-fs-md); }
 .hud-cb-cover small { color: var(--hud-text-muted, #a8a5ad); }
 .hud-cb-chase p { margin: 4px 0 0; font-size: var(--hud-fs-md); color: var(--hud-text-muted, #a8a5ad); }
-.hud-cb-track { position: relative; display: flex; justify-content: space-between; align-items: center; height: 26px; padding: 0 2px; font-size: 10.5px; color: var(--hud-text-muted, #a8a5ad);
+.hud-cb-track { position: relative; display: flex; justify-content: space-between; align-items: center; height: 26px; padding: 0 2px; font-size: calc(10.5px * var(--hud-fs, 1)); color: var(--hud-text-muted, #a8a5ad);
   background: linear-gradient(90deg, rgba(228,106,106,.25), rgba(255,255,255,.05) 50%, rgba(127,196,154,.25)); border-radius: var(--hud-r-pill); }
 .hud-cb-track span { padding: 0 8px; }
 .hud-cb-runner { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); background: #fff; box-shadow: 0 0 0 2px #c38ae8; }
@@ -100,7 +100,7 @@
   background: radial-gradient(120% 140% at 0% 50%, color-mix(in srgb, var(--v-acc) 30%, transparent), color-mix(in srgb, var(--v-acc) 8%, rgba(0,0,0,.2)));
   border: 1px solid color-mix(in srgb, var(--v-acc) 55%, transparent); box-shadow: 0 0 16px -6px var(--v-glow), inset 0 1px 0 rgba(255,255,255,.1); }
 .hud-cb-stage > span { display: grid; line-height: 1.1; }
-.hud-cb-stage small { font-size: 9px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.hud-cb-stage small { font-size: calc(9px * var(--hud-fs, 1)); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
 .hud-cb.is-fight .hud-cb-stage .hud-v-medal { animation: hud-cb-throb 1.6s ease-in-out infinite; }
 @keyframes hud-cb-throb { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--v-acc) 25%, transparent), 0 0 14px var(--v-glow); } }
 @media (prefers-reduced-motion: reduce) { .hud-cb.is-fight .hud-cb-stage .hud-v-medal { animation: none; } }

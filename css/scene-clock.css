@@ -3,7 +3,7 @@
    свой значок и слово, не только цвет. */
 .hud-sclock {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px;
-  font-size: 11.5px; line-height: 1.3;
+  font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.3;
 }
 .hud-sclock-dur { display: inline-flex; align-items: center; color: var(--hud-text-muted, #a8a5ad); }
 .hud-sclock-dur b { color: var(--hud-text, #e6e6ee); font-weight: 650; }
@@ -27,7 +27,7 @@
 .hud-sclock-face { width: 96px; height: 96px; }
 .hud-sclock-face .face { fill: color-mix(in srgb, var(--hud-accent, #d96a8a) 7%, rgba(255,255,255,.03)); stroke: rgba(255,255,255,.18); }
 .hud-sclock-face .ticks line { stroke: rgba(255,255,255,.4); stroke-width: 1; }
-.hud-sclock-face .nums text { font-size: 8px; fill: var(--hud-text-muted, #a8a5ad); text-anchor: middle; dominant-baseline: central; }
+.hud-sclock-face .nums text { font-size: calc(8px * var(--hud-fs, 1)); fill: var(--hud-text-muted, #a8a5ad); text-anchor: middle; dominant-baseline: central; }
 .hud-sclock-face .arc { fill: none; stroke: var(--hud-accent, #d96a8a); stroke-width: 5; stroke-linecap: round; opacity: .75; filter: drop-shadow(0 0 3px var(--hud-accent, #d96a8a)); }
 .hud-sclock-face circle.is-missed { fill: #e46a6a; } .hud-sclock-face circle.is-late { fill: #e0a458; } .hud-sclock-face circle.is-wait { fill: #8ab4e8; }
 .hud-sclock-face circle[class^="is-"] { stroke: var(--hud-bg, #1e1826); stroke-width: 1.2; cursor: help; }
@@ -35,7 +35,7 @@
 .hud-sclock-face line.m { stroke: var(--hud-text, #e6e6ee); stroke-width: 1.8; stroke-linecap: round; }
 .hud-sclock-face .hub { fill: var(--hud-accent, #d96a8a); }
 .hud-sclock-side { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; min-width: 0; }
-.hud-sclock-side > small { color: var(--hud-text-muted, #a8a5ad); font-size: 10.5px; margin-right: 4px; }
+.hud-sclock-side > small { color: var(--hud-text-muted, #a8a5ad); font-size: calc(10.5px * var(--hud-fs, 1)); margin-right: 4px; }
 
 /* Линия времени. */
 .hud-sclock.is-line { display: grid; gap: 4px; }
@@ -44,12 +44,12 @@
 .hud-sclock-run { position: absolute; left: 0; top: 50%; height: 4px; transform: translateY(-50%); border-radius: 4px;
   background: linear-gradient(90deg, color-mix(in srgb, var(--hud-accent, #d96a8a) 35%, transparent), var(--hud-accent, #d96a8a)); box-shadow: 0 0 6px var(--hud-accent, #d96a8a); }
 .hud-sclock-pin { --sc: #e0a458; position: absolute; top: 50%; transform: translate(-50%, -50%); display: grid; justify-items: center; cursor: help; }
-.hud-sclock-pin i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; background: var(--hud-bg, #1e1826); color: var(--sc); border: 1.5px solid var(--sc); }
-.hud-sclock-pin small { position: absolute; top: -15px; font-size: 9.5px; color: var(--sc); white-space: nowrap; }
+.hud-sclock-pin i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: calc(11px * var(--hud-fs, 1)); background: var(--hud-bg, #1e1826); color: var(--sc); border: 1.5px solid var(--sc); }
+.hud-sclock-pin small { position: absolute; top: -15px; font-size: calc(9.5px * var(--hud-fs, 1)); color: var(--sc); white-space: nowrap; }
 .hud-sclock-pin.is-missed { --sc: #e46a6a; } .hud-sclock-pin.is-wait { --sc: #8ab4e8; }
-.hud-sclock-end { position: absolute; bottom: -12px; font-size: 9.5px; color: var(--hud-text-muted, #a8a5ad); white-space: nowrap; }
+.hud-sclock-end { position: absolute; bottom: -12px; font-size: calc(9.5px * var(--hud-fs, 1)); color: var(--hud-text-muted, #a8a5ad); white-space: nowrap; }
 .hud-sclock-end.is-start { left: 0; } .hud-sclock-end.is-now { transform: translateX(-100%); color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); }
-.hud-sclock-notes { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; font-size: 11px; color: var(--hud-text-muted, #a8a5ad); }
+.hud-sclock-notes { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; font-size: calc(11px * var(--hud-fs, 1)); color: var(--hud-text-muted, #a8a5ad); }
 .hud-sclock-notes .is-missed { color: #f08a8a; } .hud-sclock-notes .is-late { color: #f0c27a; } .hud-sclock-notes .is-wait { color: #a8c8f0; }
 /* Значки — цветным шрифтом эмодзи: шрифт темы иначе подменяет их глифами. */
 .hud-sclock :is(.hud-sclock-dur i, .hud-sclock-chip i, .hud-sclock-pin i) { font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; }
@@ -57,10 +57,10 @@
 /* Оформление — языком видов блоков (css/views.css): медальон часов,
    линейные значки исходов, плашки со стеклом. */
 .hud-sclock .hud-v-ico { width: 13px; height: 13px; }
-.hud-sclock-dur { gap: 7px; font-size: 12px; }
+.hud-sclock-dur { gap: 7px; font-size: calc(12px * var(--hud-fs, 1)); }
 .hud-sclock-dur .hud-v-medal { width: 26px; height: 26px; }
 .hud-sclock-dur .hud-v-medal .hud-v-ico { width: 14px; height: 14px; }
-.hud-sclock-dur b { font-size: 13px; color: color-mix(in srgb, var(--v-acc) 35%, var(--ink-hi, #fff)); text-shadow: 0 0 10px var(--v-glow); }
+.hud-sclock-dur b { font-size: calc(13px * var(--hud-fs, 1)); color: color-mix(in srgb, var(--v-acc) 35%, var(--ink-hi, #fff)); text-shadow: 0 0 10px var(--v-glow); }
 .hud-sclock-chip { padding: 3px 11px 3px 4px; gap: 6px; box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
 .hud-sclock-chip > i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--sc) 55%, transparent), color-mix(in srgb, var(--sc) 18%, rgba(0,0,0,.3))); color: #fff; }

@@ -51,7 +51,7 @@
   content: '[ HOME ]   [ GUESTBOOK ]   [ LINKS ]        guest #001728';
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 0;
   padding: 4px 6px 3px; text-align: center;
-  font: 700 10px/1.2 'Courier New', monospace; letter-spacing: .05em;
+  font: 700 calc(10px * var(--hud-fs, 1))/1.2 'Courier New', monospace; letter-spacing: .05em;
   color: #0000cc; background: rgba(255,255,255,.72);
   border-top: 1px solid #808080;
   pointer-events: none;
@@ -65,7 +65,7 @@
   content: 'UNDER CONSTRUCTION';
   position: absolute; pointer-events: none; z-index: 3;
   right: 8px; top: 6px; padding: 2px 7px;
-  font: 700 9px/1.3 'Courier New', monospace; letter-spacing: .08em; color: #1a1a1a;
+  font: 700 calc(9px * var(--hud-fs, 1))/1.3 'Courier New', monospace; letter-spacing: .08em; color: #1a1a1a;
   background: repeating-linear-gradient(-45deg, #ffd400 0 7px, #1a1a1a 7px 14px);
   background-size: 200% 100%;
   text-shadow: 0 0 3px #ffd400, 0 0 4px #ffd400;

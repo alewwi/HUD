@@ -67,7 +67,7 @@
 .hud-jv-bk-head .mono .r2 { stroke-dasharray: 1.6 2.2; opacity: .8; }
 .hud-jv-bk-head .mono .laurel { stroke-width: 1.4; stroke-linecap: round; }
 .hud-jv-bk-head .mono b {
-  position: absolute; inset: 0; display: grid; place-items: center; font: 700 12px/1 Georgia, 'Times New Roman', serif; letter-spacing: .06em;
+  position: absolute; inset: 0; display: grid; place-items: center; font: 700 calc(12px * var(--hud-fs, 1))/1 Georgia, 'Times New Roman', serif; letter-spacing: .06em;
   background: linear-gradient(180deg, #f2d47c, #a87a22 70%); -webkit-background-clip: text; background-clip: text; color: transparent;
   text-shadow: none; /* тень Таверны просвечивает сквозь прозрачные буквы */
 }
@@ -383,7 +383,7 @@
 .hud-jv-tp-sheet.is-m-anger .hud-jv-tp-text { text-shadow: .8px 0 0 var(--tp-ink), -.4px .4px 0 color-mix(in srgb, var(--tp-ink) 50%, transparent), 0 0 1px var(--tp-ink); }
 .hud-jv-tp-sheet.is-m-anger .hud-jv-tp-paper .head { text-decoration: underline wavy var(--tp-red); text-underline-offset: 4px; }
 /* Томление: в углу листа карандашом — «не отправлено». */
-.hud-jv-tp-paper .unsent { position: absolute; right: 12px; bottom: 6px; z-index: 0; pointer-events: none; font: 400 12px/1 'Bad Script', 'Marck Script', cursive; font-style: normal;
+.hud-jv-tp-paper .unsent { position: absolute; right: 12px; bottom: 6px; z-index: 0; pointer-events: none; font: 400 calc(12px * var(--hud-fs, 1))/1 'Bad Script', 'Marck Script', cursive; font-style: normal;
   color: color-mix(in srgb, var(--tp-soft) 85%, var(--dm, #a99be6)); opacity: .8; transform: rotate(-4deg); }
 .hud-jv-tp-paper .unsent::before { content: ''; position: absolute; left: -4px; right: -4px; bottom: -3px; height: 1px; background: currentColor; opacity: .5; transform: rotate(1.5deg); }
 .hud-jv-tp-paper .holes { position: absolute; inset: 40px 10px 20px; z-index: -1; pointer-events: none;
@@ -698,7 +698,7 @@ html:not(.hud-phone-image-gen) .hud-iv-shot .hud-msg-photo:not(.has-img) { displ
 .hud-iv-tm-body .hud-iv-shot .hud-message-photo-action .hud-shot-btns button { border-radius: 3px; border-color: rgba(93, 255, 154, .55); background: #0b1c12; color: #b9ffd2; }
 .hud-iv-tm-body .hud-iv-shot .hud-message-photo-action .hud-shot-btns .hud-shot-go { background: #5dff9a; border-color: #5dff9a; color: #03140b; }
 /* Стенограмма: отпечаток, приклеенный к листу */
-.hud-iv-st-lines .hud-iv-shot { position: relative; max-width: 230px; margin: 12px 4px 12px 2px; font-size: 15px; }
+.hud-iv-st-lines .hud-iv-shot { position: relative; max-width: 230px; margin: 12px 4px 12px 2px; font-size: calc(15px * var(--hud-fs, 1)); }
 .hud-iv-st-lines .hud-iv-shot .hud-msg-photo { padding: 6px; background: #f4f1e8; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .7), 0 0 0 1px rgba(0, 0, 0, .12); }
 .hud-iv-st-lines .hud-iv-shot :is(.hud-msg-photo-frame, .hud-msg-photo-img) { border-radius: 1px; box-shadow: none; }
 .hud-iv-st-lines .hud-iv-shot::before { content: ''; position: absolute; z-index: 1; inset-block-start: -7px; inset-inline-start: 50%; width: 52px; height: 14px; margin-inline-start: -26px; transform: rotate(-3deg); background: var(--st-tape); pointer-events: none; }

@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.9-species.1';
-import { естьПодМагию } from './era.js?v=23.91.9-species.1';
+import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.10-species.1';
+import { естьПодМагию } from './era.js?v=23.91.10-species.1';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -87,6 +87,8 @@ export const ЧАСТИ = [
   ['phone-float', (s) => s.phoneFloat === 'both' || s.phoneFloat === 'only'],
   // Режим без эффектов (settings.noFx): карточки стоят неподвижно.
   ['no-fx', (s) => безЭффектов(s)],
+  // Выбранный шрифт — во всех видах, поверх их собственных (fonts.js).
+  ['fonts-own'],
   // Платформа: color-scheme, accent-color, вырез экрана, движение в ::before/::after.
   ['platform'],
 ];

@@ -47,7 +47,7 @@
 .hud-conseq.fx-tap .hud-conseq-ico::after { animation-play-state: running; }
 @media (hover: hover) and (pointer: fine) { .hud-conseq:hover .hud-conseq-ico::after { animation-play-state: running; } }
 .hud-conseq-top .hud-section-title { margin: 0; color: color-mix(in srgb, var(--cq) 78%, var(--ink-hi, #fff)); letter-spacing: .14em; }
-.hud-conseq-n { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; font-size: 11px; color: #2a1a04; background: var(--cq); }
+.hud-conseq-n { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; font-size: calc(11px * var(--hud-fs, 1)); color: #2a1a04; background: var(--cq); }
 .hud-conseq-list { display: flex; flex-direction: column; gap: 6px; }
 .hud-conseq-item {
   --fold-acc: var(--cq);
@@ -56,13 +56,13 @@
   transition: border-color .25s, background-color .25s;
 }
 .hud-conseq-item.is-open { border-color: color-mix(in srgb, var(--cq) 45%, transparent); background: var(--glass-sheen, none), color-mix(in srgb, var(--cq) 8%, rgba(0, 0, 0, .2)); }
-.hud-conseq-item .what { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; font-weight: 650; text-align: left; }
+.hud-conseq-item .what { flex: 1; min-width: 0; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.35; font-weight: 650; text-align: left; }
 .hud-conseq-item .hud-fold-chev { color: var(--cq); }
-.hud-conseq-item .why { margin: 8px 0 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--cq) 45%, transparent); font-size: 12px; line-height: 1.4; opacity: .85; }
-.hud-conseq-item .done { display: block; font-size: 12px; color: #7fd49a; }
+.hud-conseq-item .why { margin: 8px 0 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--cq) 45%, transparent); font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; opacity: .85; }
+.hud-conseq-item .done { display: block; font-size: calc(12px * var(--hud-fs, 1)); color: #7fd49a; }
 .hud-conseq-item .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
 .hud-conseq-item .acts button {
-  padding: 4px 11px; border-radius: 999px; font: inherit; font-size: 11.5px; white-space: nowrap; cursor: pointer; color: var(--hud-text, inherit);
+  padding: 4px 11px; border-radius: 999px; font: inherit; font-size: calc(11.5px * var(--hud-fs, 1)); white-space: nowrap; cursor: pointer; color: var(--hud-text, inherit);
   background: rgba(127, 127, 127, .12); border: 1px solid color-mix(in srgb, var(--cq) 40%, transparent); transition: background-color .2s;
 }
 .hud-conseq-item .acts button[data-hud-conseq="send"] { color: #2a1a04; font-weight: 650; border-color: transparent; background: linear-gradient(135deg, #ffd27a, var(--cq)); }
@@ -88,15 +88,15 @@
 :is(em, i).hud-bet-ico { color: var(--bet); } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-bet-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .hud-bet-ico svg circle { fill: currentColor; stroke: none; }
-.hud-bet .with { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.3; text-align: left; overflow-wrap: break-word; }
-.hud-bet .state { flex: none; font-style: normal; font-size: 10.5px; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--bet) 25%, transparent); }
+.hud-bet .with { flex: 1; min-width: 0; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.3; text-align: left; overflow-wrap: break-word; }
+.hud-bet .state { flex: none; font-style: normal; font-size: calc(10.5px * var(--hud-fs, 1)); padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--bet) 25%, transparent); }
 .hud-bet .hud-fold-chev { margin-left: 0; color: var(--bet); }
-.hud-bet .on, .hud-bet .stake { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 2px 8px; align-items: baseline; margin: 8px 0 0; font-size: 12.5px; line-height: 1.4; }
+.hud-bet .on, .hud-bet .stake { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 2px 8px; align-items: baseline; margin: 8px 0 0; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.4; }
 .hud-bet .stake { grid-template-columns: 18px 44px minmax(0, 1fr); }
-.hud-bet .on small, .hud-bet .stake small { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.hud-bet .on small, .hud-bet .stake small { font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
 .hud-bet .coin { display: grid; place-items: center; align-self: center; color: #e9be52; }
 .hud-bet .coin svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-.hud-bet .mirror { margin: 7px 0 0; font-size: 11px; font-style: italic; opacity: .55; }
+.hud-bet .mirror { margin: 7px 0 0; font-size: calc(11px * var(--hud-fs, 1)); font-style: italic; opacity: .55; }
 
 /* --- Фракции и репутация (render/factions.js) ------------------------------- */
 .hud-rep-list { display: flex; flex-direction: column; gap: 8px; }
@@ -119,12 +119,12 @@
 :is(em, i).hud-rep-ico { color: var(--rep); } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-rep-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
 .hud-rep-card .name { grid-area: name; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; min-width: 0; text-align: left; }
-.hud-rep-card .who { min-width: 0; max-width: 100%; font-size: 13.5px; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
-.hud-rep-card .att { font-style: normal; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--rep) 24%, transparent); }
-.hud-rep-card .step { white-space: nowrap; font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 6px; border-radius: 999px; }
+.hud-rep-card .who { min-width: 0; max-width: 100%; font-size: calc(13.5px * var(--hud-fs, 1)); line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
+.hud-rep-card .att { font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--rep) 24%, transparent); }
+.hud-rep-card .step { white-space: nowrap; font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 6px; border-radius: 999px; }
 .hud-rep-card .step.up { color: #4fbf7a; background: rgba(79, 191, 122, .14); }
 .hud-rep-card .step.down { color: #e05a50; background: rgba(224, 90, 80, .14); }
-.hud-rep-card .num { grid-area: num; justify-self: end; line-height: 1; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--rep); text-shadow: 0 0 12px color-mix(in srgb, var(--rep) 45%, transparent); }
+.hud-rep-card .num { grid-area: num; justify-self: end; line-height: 1; font-size: calc(15px * var(--hud-fs, 1)); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--rep); text-shadow: 0 0 12px color-mix(in srgb, var(--rep) 45%, transparent); }
 .hud-rep-card .hud-fold-chev { grid-area: chev; margin-left: 0; color: var(--rep); }
 .hud-rep-card .bar { grid-area: bar; position: relative; display: block; height: 7px; border-radius: 4px; overflow: hidden;
   background: linear-gradient(90deg, rgba(224, 90, 80, .14), rgba(127, 127, 127, .16) 50%, rgba(79, 191, 122, .14)); }
@@ -132,16 +132,16 @@
 .hud-rep-card .bar .fill { position: absolute; top: 0; bottom: 0; width: var(--w); box-shadow: 0 0 8px color-mix(in srgb, var(--rep) 70%, transparent); }
 .hud-rep-card .bar .fill.pos { left: 50%; border-radius: 0 4px 4px 0; background: linear-gradient(90deg, color-mix(in srgb, var(--rep) 65%, transparent), var(--rep)); }
 .hud-rep-card .bar .fill.neg { right: 50%; border-radius: 4px 0 0 4px; background: linear-gradient(270deg, color-mix(in srgb, var(--rep) 65%, transparent), var(--rep)); }
-.hud-rep-card .why { display: grid; gap: 2px; margin: 10px 0 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--rep) 50%, transparent); font-size: 12px; line-height: 1.4; }
-.hud-rep-card .why > small, .hud-rep-shifts > small { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.hud-rep-card .why { display: grid; gap: 2px; margin: 10px 0 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--rep) 50%, transparent); font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; }
+.hud-rep-card .why > small, .hud-rep-shifts > small { font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
 .hud-rep-shifts { margin: 9px 0 0; }
-.hud-rep-shifts ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; }
+.hud-rep-shifts ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: calc(11.5px * var(--hud-fs, 1)); }
 .hud-rep-shifts li { padding: 4px 8px; border-radius: 8px; background: rgba(127, 127, 127, .1); }
 .hud-rep-shifts li b { font-variant-numeric: tabular-nums; }
 .hud-rep-shifts li.up b { color: #4fbf7a; }
 .hud-rep-shifts li.down b { color: #e05a50; }
 .hud-rep-shifts li small { opacity: .6; }
-.hud-rep-empty { margin: 4px 0; font-size: 12px; opacity: .6; }
+.hud-rep-empty { margin: 4px 0; font-size: calc(12px * var(--hud-fs, 1)); opacity: .6; }
 /* Узкая карточка: у фракции без щита (цвет карточки и так говорит об отношении),
    у пари подписи над текстом. */
 @media (max-width: 600px) {
@@ -149,7 +149,7 @@
   .hud-rep-card > .hud-fold-head { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name chev" "bar num"; column-gap: 8px; }
   .hud-rep-card.is-static > .hud-fold-head { grid-template-areas: "name name" "bar num"; }
   .hud-rep-ico { display: none; }
-  .hud-rep-card .who { font-size: 13px; }
+  .hud-rep-card .who { font-size: calc(13px * var(--hud-fs, 1)); }
   .hud-bet .on, .hud-bet .stake { grid-template-columns: minmax(0, 1fr); }
   .hud-bet .stake { grid-template-columns: 18px minmax(0, 1fr); }
   .hud-bet .stake > span { grid-column: 1 / -1; }
@@ -160,7 +160,7 @@
   .hud-rep-card > .hud-fold-head { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name chev" "bar num"; column-gap: 8px; }
   .hud-rep-card.is-static > .hud-fold-head { grid-template-areas: "name name" "bar num"; }
   .hud-rep-ico { display: none; }
-  .hud-rep-card .who { font-size: 13px; }
+  .hud-rep-card .who { font-size: calc(13px * var(--hud-fs, 1)); }
   .hud-bet .on, .hud-bet .stake { grid-template-columns: minmax(0, 1fr); }
   .hud-bet .stake { grid-template-columns: 18px minmax(0, 1fr); }
   .hud-bet .stake > span { grid-column: 1 / -1; }
@@ -177,7 +177,7 @@
 .hud-rep-card .name { padding-right: 30px; }
 .hud-rep-card.is-locked { border-color: color-mix(in srgb, #e3b34e 62%, transparent); }
 .hud-rep-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
-.hud-rep-tabs label { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; cursor: pointer; border: 1px solid rgba(127, 127, 127, .35); }
+.hud-rep-tabs label { padding: 4px 10px; border-radius: 999px; font-size: calc(11.5px * var(--hud-fs, 1)); cursor: pointer; border: 1px solid rgba(127, 127, 127, .35); }
 .hud-rep.is-two .pane-c { display: none; }
 .hud-rep-r.c:checked ~ .pane-u { display: none; }
 .hud-rep-r.c:checked ~ .pane-c { display: flex; }
@@ -195,13 +195,13 @@
 
 /* --- Архив: календарь настроения -------------------------------------------- */
 .hud-arc-mood-row { display: grid; grid-template-columns: minmax(70px, 120px) 1fr; gap: 8px; align-items: center; margin: 6px 0; }
-.hud-arc-mood-row .who { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-arc-mood-row .who { font-size: calc(12px * var(--hud-fs, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-arc-mood-grid { display: flex; flex-wrap: wrap; gap: 3px; }
 .hud-arc-mood-grid .cell { width: 14px; height: 14px; border-radius: 3px; background: var(--dm, #9fb0c4); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); }
 /* Пропуск дольше недели — метка «N дн.» вместо ряда пустых клеток. */
-.hud-arc-mood-grid .cell-break { display: inline-flex; align-items: center; gap: 2px; height: 14px; padding: 0 5px; border-radius: 3px; font-size: 9px; line-height: 1; opacity: .7; background: rgba(127, 127, 127, .08); box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .2); }
+.hud-arc-mood-grid .cell-break { display: inline-flex; align-items: center; gap: 2px; height: 14px; padding: 0 5px; border-radius: 3px; font-size: calc(9px * var(--hud-fs, 1)); line-height: 1; opacity: .7; background: rgba(127, 127, 127, .08); box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .2); }
 .hud-arc-mood-grid .cell.is-gap { background: rgba(127, 127, 127, .12); box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .2); }
-.hud-arc-mood-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: 11px; opacity: .85; }
+.hud-arc-mood-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: calc(11px * var(--hud-fs, 1)); opacity: .85; }
 .hud-arc-mood-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .hud-arc-mood-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--dm); }
 
@@ -209,18 +209,18 @@
 .hud-arc-place { padding: 8px 0; border-top: 1px dashed rgba(127, 127, 127, .25); }
 .hud-arc-place:first-of-type { border-top: 0; }
 .hud-arc-place .top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.hud-arc-place .top b { font-size: 13px; }
-.hud-arc-place .visits { position: relative; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; }
+.hud-arc-place .top b { font-size: calc(13px * var(--hud-fs, 1)); }
+.hud-arc-place .visits { position: relative; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: calc(11.5px * var(--hud-fs, 1)); }
 .hud-arc-place .visits i { width: 60px; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--hud-accent, #c31f38) var(--arc-v), rgba(127, 127, 127, .2) var(--arc-v)); }
-.hud-arc-place .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: 11.5px; opacity: .8; }
+.hud-arc-place .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: calc(11.5px * var(--hud-fs, 1)); opacity: .8; }
 .hud-arc-place .meta span { display: inline-flex; align-items: center; gap: 4px; }
 .hud-arc-place .people { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
-.hud-arc-place .people span { padding: 1px 8px; border-radius: 999px; font-size: 11px; background: rgba(127, 127, 127, .14); }
+.hud-arc-place .people span { padding: 1px 8px; border-radius: 999px; font-size: calc(11px * var(--hud-fs, 1)); background: rgba(127, 127, 127, .14); }
 .hud-arc-place .people small { opacity: .6; }
 
 /* --- Архив: карта отношений ------------------------------------------------- */
 .hud-arc-heat-wrap { overflow-x: auto; margin: 6px 0 10px; }
-.hud-arc-heat { border-collapse: separate; border-spacing: 3px; font-size: 11px; }
+.hud-arc-heat { border-collapse: separate; border-spacing: 3px; font-size: calc(11px * var(--hud-fs, 1)); }
 .hud-arc-heat th { font-weight: 600; white-space: nowrap; padding: 2px 4px; text-align: right; }
 .hud-arc-heat thead th { height: 74px; vertical-align: bottom; text-align: left; }
 .hud-arc-heat thead th span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); max-height: 72px; overflow: hidden; text-overflow: ellipsis; }
@@ -232,7 +232,7 @@
 .hud-arc-heat td.none { background: rgba(127, 127, 127, .06); }
 .hud-arc-heat td.is-tense { box-shadow: inset 0 0 0 2px #e05a50; }
 .hud-arc-heat td.is-cold { opacity: .45; }
-.hud-arc-heat-list { margin-top: 8px; font-size: 12px; }
+.hud-arc-heat-list { margin-top: 8px; font-size: calc(12px * var(--hud-fs, 1)); }
 .hud-arc-heat-list b { display: inline-flex; align-items: center; gap: 5px; }
 .hud-arc-heat-list ul { margin: 4px 0 0; padding-left: 18px; }
 .hud-arc-heat-list small { opacity: .6; margin-left: 4px; }
@@ -250,7 +250,7 @@
    Кнопка в календаре, окно генератора и плашка «начать подготовку?». */
 .hud-cal .hud-cal-gen {
   display: inline-flex; align-items: center; gap: 4px; margin-left: auto; padding: 3px 9px 3px 7px; border-radius: var(--hud-r-chip, 999px);
-  font-size: 10.5px; font-weight: 600; line-height: 1.3; color: color-mix(in srgb, var(--hud-accent, #c59bff) 55%, #fff); opacity: .9;
+  font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.3; color: color-mix(in srgb, var(--hud-accent, #c59bff) 55%, #fff); opacity: .9;
   border: 1px dashed color-mix(in srgb, var(--hud-accent, #c59bff) 55%, transparent); transition: opacity .15s ease, background-color .15s ease;
 }
 .hud-cal .hud-cal-gen svg { width: 13px; height: 13px; fill: currentColor; }
@@ -266,44 +266,44 @@
   box-shadow: 0 0 16px color-mix(in srgb, var(--hg) 60%, transparent);
 }
 .hud-holgen-title { display: flex; flex-direction: column; }
-.hud-holgen-title small { margin-top: 2px; font-size: 11px; font-weight: 400; letter-spacing: 0; opacity: .6; }
-.hud-holgen .hud-modal-body { gap: 12px; font-size: 13px; }
-.hud-holgen-lbl { display: block; margin-bottom: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
+.hud-holgen-title small { margin-top: 2px; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 400; letter-spacing: 0; opacity: .6; }
+.hud-holgen .hud-modal-body { gap: 12px; font-size: calc(13px * var(--hud-fs, 1)); }
+.hud-holgen-lbl { display: block; margin-bottom: 6px; font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
 .hud-holgen-lbl small { margin-left: 6px; font-weight: 400; letter-spacing: 0; text-transform: none; opacity: .8; }
 .hud-holgen summary.hud-holgen-lbl { display: list-item; cursor: pointer; }
 .hud-holgen-src { display: flex; flex-wrap: wrap; gap: 6px; }
 .hud-holgen-toggle {
-  padding: 4px 11px; border-radius: 999px; font: inherit; font-size: 12px; cursor: pointer; color: inherit; opacity: .72;
+  padding: 4px 11px; border-radius: 999px; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); cursor: pointer; color: inherit; opacity: .72;
   border: 1px solid color-mix(in srgb, currentColor 22%, transparent); background: rgba(255, 255, 255, .04); transition: opacity .15s ease, background-color .15s ease;
 }
 .hud-holgen-toggle[aria-pressed="true"] { opacity: 1; border-color: color-mix(in srgb, var(--hg) 60%, transparent); background: color-mix(in srgb, var(--hg) 20%, transparent); }
 .hud-holgen-books { display: flex; flex-direction: column; gap: 2px; max-height: 150px; overflow: auto; margin-top: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(0, 0, 0, .2); }
-.hud-holgen-book { display: flex; align-items: center; gap: 7px; padding: 3px 2px; font-size: 12.5px; cursor: pointer; }
+.hud-holgen-book { display: flex; align-items: center; gap: 7px; padding: 3px 2px; font-size: calc(12.5px * var(--hud-fs, 1)); cursor: pointer; }
 .hud-holgen-book input { flex: none; margin: 0; accent-color: var(--hg); }
 .hud-holgen-book span { min-width: 0; overflow-wrap: anywhere; }
-.hud-holgen-book small { margin-left: auto; flex: none; font-size: 10.5px; opacity: .55; }
-.hud-holgen-note { margin: 0; font-size: 12px; opacity: .6; }
+.hud-holgen-book small { margin-left: auto; flex: none; font-size: calc(10.5px * var(--hud-fs, 1)); opacity: .55; }
+.hud-holgen-note { margin: 0; font-size: calc(12px * var(--hud-fs, 1)); opacity: .6; }
 .hud-holgen-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 /* Профиль, токены и «сколько» — в ряд: профилю шире, числам поуже. */
-.hud-holgen-tokens-max { margin-top: 3px; font-size: 11px; line-height: 1.3; opacity: .72; }
+.hud-holgen-tokens-max { margin-top: 3px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.3; opacity: .72; }
 .hud-holgen-row:where(.is-3) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); }
 .hud-holgen-field { display: flex; flex-direction: column; min-width: 0; }
 .hud-holgen-field :is(select, input, textarea) {
-  width: 100%; box-sizing: border-box; padding: 6px 9px; border-radius: 9px; font: inherit; font-size: 12.5px; color: inherit;
+  width: 100%; box-sizing: border-box; padding: 6px 9px; border-radius: 9px; font: inherit; font-size: calc(12.5px * var(--hud-fs, 1)); color: inherit;
   background: rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .14);
 }
 .hud-holgen-manual-form { display: grid; gap: 8px; }
 .hud-holgen-manual-form textarea { resize: vertical; }
 .hud-holgen-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .hud-holgen-run, .hud-holgen-add, .hud-holgen-manual-save {
-  padding: 7px 16px; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 700; color: #1a0f2a;
+  padding: 7px 16px; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-size: calc(12.5px * var(--hud-fs, 1)); font-weight: 700; color: #1a0f2a;
   /* Кнопка светлая при любом акценте: тёмные буквы на ней читаются и у тёмного акцента. */
   background: linear-gradient(135deg, color-mix(in srgb, var(--hg) 30%, #fff), color-mix(in srgb, var(--hg) 58%, #fff)); box-shadow: 0 4px 16px -8px var(--hg);
 }
 .hud-holgen.is-busy .hud-holgen-run { color: inherit; background: rgba(255, 255, 255, .1); box-shadow: none; }
 .hud-holgen-add { margin-top: 10px; }
 .hud-holgen-add:disabled { opacity: .45; cursor: default; }
-.hud-holgen-status { font-size: 12px; opacity: .75; }
+.hud-holgen-status { font-size: calc(12px * var(--hud-fs, 1)); opacity: .75; }
 .hud-holgen-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .hud-holgen-list li {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 8px 7px 7px; border-radius: 11px;
@@ -316,17 +316,17 @@
 .hud-holgen-list li.is-off { opacity: .45; filter: grayscale(.8); }
 .hud-holgen-list li.is-off .hud-holgen-name b { text-decoration: line-through; }
 .hud-holgen-date { display: grid; place-items: center; min-width: 52px; padding: 4px 6px; border-radius: 9px; text-align: center; background: color-mix(in srgb, var(--hg) 18%, transparent); }
-.hud-holgen-date b { font-size: 14px; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.hud-holgen-date small { font-size: 9.5px; opacity: .8; }
+.hud-holgen-date b { font-size: calc(14px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.hud-holgen-date small { font-size: calc(9.5px * var(--hud-fs, 1)); opacity: .8; }
 .hud-holgen-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.hud-holgen-name b { font-size: 13px; line-height: 1.3; overflow-wrap: break-word; }
-.hud-holgen-name small { font-size: 11.5px; line-height: 1.35; opacity: .82; }
+.hud-holgen-name b { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.3; overflow-wrap: break-word; }
+.hud-holgen-name small { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; opacity: .82; }
 /* Таверна красит голый <small> своим цветом (на светлом окне — светлым) с прозрачностью:
    дата «каждый год», описание праздника и подписи пропадали. Цвет — от текста окна. */
 .hud-holgen small { color: inherit; }
 .hud-holgen-x, .hud-holgen-del {
   flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .14); cursor: pointer;
-  font: inherit; font-size: 12px; color: inherit; background: rgba(255, 255, 255, .05); transition: background-color .15s ease;
+  font: inherit; font-size: calc(12px * var(--hud-fs, 1)); color: inherit; background: rgba(255, 255, 255, .05); transition: background-color .15s ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .hud-holgen-x:hover, .hud-holgen-del:hover { background: rgba(224, 90, 80, .25); }
@@ -353,16 +353,16 @@
 .hud-holprep-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .hud-holprep-ico svg .star { fill: currentColor; stroke: none; }
 .hud-holprep-what { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; text-align: left; }
-.hud-holprep-what b { font-size: 13px; line-height: 1.3; overflow-wrap: break-word; }
-.hud-holprep-what small { font-size: 11px; opacity: .78; }
+.hud-holprep-what b { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.3; overflow-wrap: break-word; }
+.hud-holprep-what small { font-size: calc(11px * var(--hud-fs, 1)); opacity: .78; }
 /* Голый <small> Таверна красит своим цветом с прозрачностью — на плашке он бледнел. */
 .hud-holprep small, .hud-holday small { color: inherit; }
 .hud-holprep-fold .hud-fold-chev { color: var(--hp); }
-.hud-holprep-about { margin: 8px 0 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--hp) 45%, transparent); font-size: 12px; line-height: 1.4; opacity: .85; }
-.hud-holprep-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 9px; font-size: 12px; }
+.hud-holprep-about { margin: 8px 0 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--hp) 45%, transparent); font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; opacity: .85; }
+.hud-holprep-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 9px; font-size: calc(12px * var(--hud-fs, 1)); }
 .hud-holprep-ask > span { margin-right: auto; opacity: .85; }
 .hud-holprep-ask button {
-  padding: 4px 11px; border-radius: 999px; font: inherit; font-size: 11.5px; white-space: nowrap; cursor: pointer; color: var(--hud-text, inherit);
+  padding: 4px 11px; border-radius: 999px; font: inherit; font-size: calc(11.5px * var(--hud-fs, 1)); white-space: nowrap; cursor: pointer; color: var(--hud-text, inherit);
   background: rgba(127, 127, 127, .12); border: 1px solid color-mix(in srgb, var(--hp) 40%, transparent);
 }
 .hud-holprep-ask button[data-hud-holprep="gen"] { color: #1a0f2a; font-weight: 650; border-color: transparent; background: linear-gradient(135deg, color-mix(in srgb, var(--hp) 30%, #fff), color-mix(in srgb, var(--hp) 58%, #fff)); }
@@ -387,7 +387,7 @@
 } }
 /* Сохранённая подготовка: «1. … 2. …» до самого дня. */
 .hud-holprep.is-saved { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--hp) 70%, #7fd49a); }
-.hud-holprep-steps { margin: 8px 0 0; padding-left: 22px; font-size: 12px; line-height: 1.45; }
+.hud-holprep-steps { margin: 8px 0 0; padding-left: 22px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.45; }
 .hud-holprep-steps li { margin: 2px 0; overflow-wrap: anywhere; }
 .hud-holprep-steps li::marker { color: var(--hp); font-weight: 700; }
 /* Шаг — кнопка: нажатие зачёркивает сделанное и возвращает обратно. */
@@ -397,9 +397,9 @@
 .hud-holprep-steps li.is-done button { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--hp) 80%, currentColor); opacity: .55; }
 .hud-holprep-steps li.is-done::marker { content: '✓  '; }
 @media (hover: hover) and (pointer: fine) { .hud-holprep-steps button:hover { background: color-mix(in srgb, var(--hp) 14%, transparent); } }
-.hud-holprep-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 8px; font-size: 11px; }
+.hud-holprep-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 8px; font-size: calc(11px * var(--hud-fs, 1)); }
 .hud-holprep-foot small { opacity: .65; min-width: 0; }
-.hud-holprep-drop { padding: 3px 10px; border-radius: 10px; font: inherit; font-size: 11px; cursor: pointer; color: var(--hud-text, inherit);
+.hud-holprep-drop { padding: 3px 10px; border-radius: 10px; font: inherit; font-size: calc(11px * var(--hud-fs, 1)); cursor: pointer; color: var(--hud-text, inherit);
   background: rgba(127, 127, 127, .1); border: 1px solid color-mix(in srgb, var(--hp) 30%, transparent); }
 .hud-holprep-drop.is-armed { background: color-mix(in srgb, #d65a4a 30%, transparent); font-weight: 650; }
 .hud-holprep.is-done { box-shadow: inset 3px 0 0 #7fd49a; }
@@ -410,14 +410,14 @@
 .hud-prepgen-books > summary { cursor: pointer; margin-top: 6px; }
 .hud-prepgen-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .hud-prepgen-again, .hud-prepgen-buttons button {
-  padding: 5px 12px; min-height: 30px; border-radius: 10px; font: inherit; font-size: 12px; cursor: pointer; color: var(--hud-text, inherit);
+  padding: 5px 12px; min-height: 30px; border-radius: 10px; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); cursor: pointer; color: var(--hud-text, inherit);
   background: rgba(127, 127, 127, .12); border: 1px solid color-mix(in srgb, var(--hg) 40%, transparent);
 }
 .hud-prepgen-steps { margin: 6px 0 10px; padding-left: 24px; display: grid; gap: 4px; }
 .hud-prepgen-steps li::marker { color: var(--hg); font-weight: 700; }
 .hud-prepgen-steps label { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; overflow-wrap: anywhere; }
 .hud-prepgen-steps input { margin-top: 3px; flex: none; }
-.hud-prepgen-what { display: grid; gap: 4px; font-size: 12.5px; }
+.hud-prepgen-what { display: grid; gap: 4px; font-size: calc(12.5px * var(--hud-fs, 1)); }
 .hud-prepgen-opt { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; }
 .hud-prepgen-opt input { margin-top: 2px; flex: none; }
 .hud-prepgen-buttons { display: flex; justify-content: flex-end; gap: 8px; }
@@ -434,7 +434,7 @@
 :is(.hud-rep-council, .hud-rep-garden) :is(.is-even, .is-none) { --rep: #9fb0c4; } :is(.hud-rep-council, .hud-rep-garden) .is-cold { --rep: #e0a050; }
 :is(.hud-rep-council, .hud-rep-garden) .is-bad { --rep: #e05a50; }
 .hud-rep.is-council .hud-rep-list, .hud-rep.is-garden .hud-rep-list { gap: 0; }
-:is(.hud-rep-legend, .hud-rep-garden) .step { white-space: nowrap; font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 6px; border-radius: 999px; }
+:is(.hud-rep-legend, .hud-rep-garden) .step { white-space: nowrap; font-size: calc(10px * var(--hud-fs, 1)); font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 6px; border-radius: 999px; }
 :is(.hud-rep-legend, .hud-rep-garden) .step.up { color: #6fd895; background: rgba(79, 191, 122, .16); }
 :is(.hud-rep-legend, .hud-rep-garden) .step.down { color: #ff7a6e; background: rgba(224, 90, 80, .16); }
 
@@ -449,26 +449,26 @@
 .hud-rep-hemi .zone { fill: none; stroke: var(--rep); stroke-width: 9; stroke-opacity: .55; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--rep) 60%, transparent)); }
 .hud-rep-hemi .chair { fill: var(--rep); opacity: .26; }
 .hud-rep-hemi .tick { stroke: #e2bf63; stroke-opacity: .55; stroke-width: .9; }
-.hud-rep-hemi .tick-l { font-size: 7px; text-anchor: middle; fill: #e8d6a6; fill-opacity: .75; font-variant-numeric: tabular-nums; }
-.hud-rep-hemi .side-l { font-size: 7px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; fill: var(--rep); }
+.hud-rep-hemi .tick-l { font-size: calc(7px * var(--hud-fs, 1)); text-anchor: middle; fill: #e8d6a6; fill-opacity: .75; font-variant-numeric: tabular-nums; }
+.hud-rep-hemi .side-l { font-size: calc(7px * var(--hud-fs, 1)); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; fill: var(--rep); }
 .hud-rep-hemi .side-l.is-good { text-anchor: end; }
 .hud-rep-hemi .ghost { fill: none; stroke: currentColor; stroke-opacity: .55; stroke-width: 1; stroke-dasharray: 2 2; }
 .hud-rep-hemi .trail { fill: none; stroke: #f2e2b6; stroke-opacity: .7; stroke-width: 1.3; stroke-dasharray: 3 2.4; }
 .hud-rep-hemi .arw { fill: #f2e2b6; fill-opacity: .85; }
 .hud-rep-hemi .seat circle { fill: color-mix(in srgb, var(--rep) 58%, #14110e); stroke: color-mix(in srgb, var(--rep) 70%, #fff); stroke-width: 1.4; filter: drop-shadow(0 0 5px var(--rep)); }
-.hud-rep-hemi .seat text { font-size: 9px; font-weight: 800; text-anchor: middle; fill: #fff; }
+.hud-rep-hemi .seat text { font-size: calc(9px * var(--hud-fs, 1)); font-weight: 800; text-anchor: middle; fill: #fff; }
 .hud-rep-hemi .podium { fill: rgba(226,191,99,.18); stroke: #e2bf63; stroke-opacity: .7; stroke-width: .9; }
-.hud-rep-hemi .podium-l { font-size: 7.5px; font-weight: 700; letter-spacing: .08em; text-anchor: middle; fill: #f2e2b6; }
+.hud-rep-hemi .podium-l { font-size: calc(7.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .08em; text-anchor: middle; fill: #f2e2b6; }
 .hud-rep-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 6px; }
 .hud-rep-legend li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; grid-template-areas: "no t n" "no why why"; column-gap: 8px; row-gap: 3px; align-items: center; color: #ece4d2;
   padding: 7px 10px 7px 8px; border-radius: 10px; background: linear-gradient(100deg, color-mix(in srgb, var(--rep) 16%, transparent), rgba(255,255,255,.02) 70%); box-shadow: inset 2px 0 0 var(--rep), inset 0 0 0 1px rgba(255,255,255,.05); }
-.hud-rep-legend .no { grid-area: no; align-self: start; display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; font-style: normal; font-size: 11px; font-weight: 800; color: #fff;
+.hud-rep-legend .no { grid-area: no; align-self: start; display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 800; color: #fff;
   background: color-mix(in srgb, var(--rep) 58%, #14110e); box-shadow: 0 0 0 1.5px var(--rep), 0 0 8px -1px var(--rep); }
 .hud-rep-legend .t { grid-area: t; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; min-width: 0; }
-.hud-rep-legend .t b { font-size: 12.5px; line-height: 1.25; overflow-wrap: anywhere; }
-.hud-rep-legend .t em { font-style: normal; font-size: 10.5px; padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, var(--rep) 24%, transparent); }
-.hud-rep-legend .n { grid-area: n; align-self: start; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--rep) 75%, #fff); }
-.hud-rep-legend .why { grid-area: why; font-size: 11px; line-height: 1.35; opacity: .78; }
+.hud-rep-legend .t b { font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.25; overflow-wrap: anywhere; }
+.hud-rep-legend .t em { font-style: normal; font-size: calc(10.5px * var(--hud-fs, 1)); padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, var(--rep) 24%, transparent); }
+.hud-rep-legend .n { grid-area: n; align-self: start; font-size: calc(14px * var(--hud-fs, 1)); font-weight: 800; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--rep) 75%, #fff); }
+.hud-rep-legend .why { grid-area: why; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35; opacity: .78; }
 /* «Как менялось» в «Зале совета» и «Оранжерее»: путь числа виден сразу,
    даты и причины — по нажатию (render/fold.js). */
 .hud-rep-legend > li { grid-template-areas: "no t n" "no why why" "no hist hist"; }
@@ -476,13 +476,13 @@
 .hud-rep-hist { width: 100%; min-width: 0; margin-top: 2px; }
 .hud-rep-hist > .hud-fold-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lbl lbl" "path chev"; gap: 1px 7px; padding: 4px 0 1px; text-align: left;
   border-top: 1px dashed color-mix(in srgb, var(--rep, currentColor) 35%, transparent); }
-.hud-rep-hist > .hud-fold-head small { grid-area: lbl; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; opacity: .6; }
-.hud-rep-plant .hud-rep-hist > .hud-fold-head small { font-size: 8.5px; letter-spacing: .02em; }
+.hud-rep-hist > .hud-fold-head small { grid-area: lbl; font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; opacity: .6; }
+.hud-rep-plant .hud-rep-hist > .hud-fold-head small { font-size: calc(8.5px * var(--hud-fs, 1)); letter-spacing: .02em; }
 .hud-rep-hist > .hud-fold-head .path { grid-area: path; }
-.hud-rep-hist .path, .hud-rep-shifts .path { min-width: 0; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: break-word; color: color-mix(in srgb, var(--rep, currentColor) 70%, #fff); }
+.hud-rep-hist .path, .hud-rep-shifts .path { min-width: 0; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: break-word; color: color-mix(in srgb, var(--rep, currentColor) 70%, #fff); }
 .hud-rep-shifts .path { margin: 3px 0 0; }
 .hud-rep-hist .hud-fold-chev { grid-area: chev; align-self: center; margin-left: 0; width: 14px; height: 14px; color: var(--rep, currentColor); }
-.hud-rep-hist ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 11px; text-align: left; }
+.hud-rep-hist ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: calc(11px * var(--hud-fs, 1)); text-align: left; }
 /* Строки внутри — не места легенды: правила .hud-rep-legend li их не касаются. */
 .hud-rep-legend .hud-rep-hist li, .hud-rep-hist li { display: block; padding: 3px 7px; border-radius: 7px; background: rgba(127, 127, 127, .12); box-shadow: none; }
 .hud-rep-hist li b { font-variant-numeric: tabular-nums; }
@@ -521,11 +521,11 @@
 .hud-rep-plant.is-bad .pot { fill: #8d5536; } .hud-rep-plant.is-bad .rim { fill: #9c6040; }
 .hud-rep-plant .stake { stroke: #c9b48a; stroke-width: 1; }
 .hud-rep-plant .rp-tag { fill: #efe6cf; stroke: color-mix(in srgb, var(--rep) 70%, #000); stroke-width: .8; }
-.hud-rep-plant .rp-tag-n { font-size: 6.2px; font-weight: 800; text-anchor: middle; fill: color-mix(in srgb, var(--rep) 55%, #000); font-variant-numeric: tabular-nums; }
+.hud-rep-plant .rp-tag-n { font-size: calc(6.2px * var(--hud-fs, 1)); font-weight: 800; text-anchor: middle; fill: color-mix(in srgb, var(--rep) 55%, #000); font-variant-numeric: tabular-nums; }
 .hud-rep-plant .t { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px 6px; min-width: 0; }
-.hud-rep-plant .t b { width: 100%; font-size: 12.5px; line-height: 1.25; overflow-wrap: anywhere; }
-.hud-rep-plant .t em { font-style: normal; font-size: 10.5px; line-height: 1.3; padding: 1px 8px; border-radius: 9px; color: color-mix(in srgb, var(--rep) 50%, #fff); background: color-mix(in srgb, var(--rep) 20%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rep) 35%, transparent); }
-.hud-rep-plant .why { font-size: 11px; line-height: 1.35; opacity: .78; }
+.hud-rep-plant .t b { width: 100%; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.25; overflow-wrap: anywhere; }
+.hud-rep-plant .t em { font-style: normal; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.3; padding: 1px 8px; border-radius: 9px; color: color-mix(in srgb, var(--rep) 50%, #fff); background: color-mix(in srgb, var(--rep) 20%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rep) 35%, transparent); }
+.hud-rep-plant .why { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35; opacity: .78; }
 /* Живое — под курсором или после касания карточки: растения качаются,
    путь сдвига в зале бежит. Пауза показывает тот же кадр. */
 @keyframes hud-rep-march { to { stroke-dashoffset: -10.8; } }
@@ -545,7 +545,7 @@
 /* Узкая карточка: оранжерея в два горшка в ряд. */
 @container (max-width: 300px) {
   .hud-rep-garden { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
-  .hud-rep-plant .t b { font-size: 11.5px; }
+  .hud-rep-plant .t b { font-size: calc(11.5px * var(--hud-fs, 1)); }
 }
 /* Светлая карточка: зал — светлый мрамор, оранжерея — день за стеклом. */
 :root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-good { --rep: #2f8a52; }
@@ -574,8 +574,8 @@
 :root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-legend, .hud-rep-garden) .step.down { color: #a3281f; }
 
 /* Подготовка «только у модели»: игроку — короткая строка с крестиком (render/holiday-lore.js). */
-.hud-holprep.is-model-only { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; font-size: 12px; }
+.hud-holprep.is-model-only { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; font-size: calc(12px * var(--hud-fs, 1)); }
 .hud-holprep-mo { flex: 1; min-width: 0; opacity: .8; overflow-wrap: anywhere; }
-.hud-holprep-kill { flex: none; width: 26px; height: 26px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 12px; color: var(--hud-text, inherit);
+.hud-holprep-kill { flex: none; width: 26px; height: 26px; border-radius: 8px; cursor: pointer; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); color: var(--hud-text, inherit);
   background: rgba(127, 127, 127, .1); border: 1px solid color-mix(in srgb, var(--hp) 30%, transparent); }
 @media (hover: hover) and (pointer: fine) { .hud-holprep-kill:hover { background: color-mix(in srgb, #d65a4a 30%, transparent); } }

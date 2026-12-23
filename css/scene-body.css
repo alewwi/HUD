@@ -40,7 +40,7 @@
 .hud-heat-svg .z-pen.p-toy { --pc: #9b7bff; }
 .hud-heat-svg .z-pen-core { fill: var(--pc); stroke: #fff; stroke-width: .5; filter: drop-shadow(0 0 2px var(--pc)); }
 .hud-heat-svg .z-pen-tag rect { fill: rgba(14, 10, 16, .82); stroke: var(--pc); stroke-width: .4; }
-.hud-heat-svg .z-pen-tag text { fill: #fff; font-size: 5.4px; font-weight: 700; letter-spacing: .02em; }
+.hud-heat-svg .z-pen-tag text { fill: #fff; font-size: calc(5.4px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .02em; }
 .hud-pen-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
 .hud-pen { --pc: var(--hud-nsfw-color, #d9548a); display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 7px; border-radius: var(--hud-r-chip); font-size: .84em;
   background: color-mix(in srgb, var(--pc) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc) 45%, transparent); }

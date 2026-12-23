@@ -100,8 +100,8 @@
 .hud-as-title { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; padding: 4px 8px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: start; cursor: inherit; }
 .hud-as-title:not(:disabled) { cursor: pointer; }
 .hud-as-names { min-width: 0; display: grid; }
-.hud-as .hud-as-names b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 1.35; color: inherit; }
-.hud-as .hud-as-names small { margin: 0; font-size: 11.5px; font-weight: 400; line-height: 1.3; color: inherit; opacity: .7; }
+.hud-as .hud-as-names b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(14px * var(--hud-fs, 1)); line-height: 1.35; color: inherit; }
+.hud-as .hud-as-names small { margin: 0; font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 400; line-height: 1.3; color: inherit; opacity: .7; }
 .hud-as-caret { flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); opacity: .7; }
 .hud-as-title[aria-expanded="true"] .hud-as-caret { margin-top: 4px; transform: rotate(-135deg); }
 .hud-as-title:disabled .hud-as-caret { visibility: hidden; }
@@ -110,7 +110,7 @@
 .hud-as-icon:active { transform: scale(.96); }
 .hud-as :is(.hud-as-icon, .hud-as-title)[aria-expanded="true"] { background-color: color-mix(in srgb, currentColor 11%, transparent); }
 @media (hover: hover) and (pointer: fine) { .hud-as :is(.hud-as-icon, .hud-as-title:not(:disabled)):hover { background-color: color-mix(in srgb, currentColor 9%, transparent); } .hud-as-icon:hover svg { opacity: 1; } }
-.hud-as .hud-as-journal-btn b { position: absolute; top: 2px; right: 0; min-width: 17px; padding: 0 4px; border-radius: 9px; box-sizing: border-box; font-size: 11px; line-height: 17px; text-align: center; color: #fff; background: var(--as-fill); font-variant-numeric: tabular-nums; }
+.hud-as .hud-as-journal-btn b { position: absolute; top: 2px; right: 0; min-width: 17px; padding: 0 4px; border-radius: 9px; box-sizing: border-box; font-size: calc(11px * var(--hud-fs, 1)); line-height: 17px; text-align: center; color: #fff; background: var(--as-fill); font-variant-numeric: tabular-nums; }
 /* Светящийся шар: дышит под мышью, в покое стоит. */
 .hud-as .hud-ask-orb { width: 28px; height: 28px; animation-play-state: paused; }
 @media (hover: hover) and (pointer: fine) { .hud-as .hud-as-bar:hover .hud-ask-orb { animation-play-state: running; } }
@@ -167,16 +167,16 @@
 /* Под полем лежит невидимая копия текста (data-text): по ней растёт высота. */
 .hud-as-edit-bubble { box-sizing: border-box; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); max-height: calc(var(--as-edit-h, 240px) + 8px); padding: 4px; border-radius: 16px 16px 4px 16px; color: #fff; background: var(--as-fill); overflow: hidden; }
 .hud-as-edit-bubble::after { content: attr(data-text) ' '; visibility: hidden; pointer-events: none; white-space: pre-wrap; }
-.hud-as-edit-bubble::after, .hud-modal.hud-as .hud-as-edit textarea.hud-as-edit-text { grid-area: 1 / 1; box-sizing: border-box; min-width: 0; min-height: 42px; margin: 0; padding: 9px 12px; border: 0; font: inherit; font-size: 13px; line-height: 1.5; letter-spacing: normal; overflow-wrap: anywhere; }
+.hud-as-edit-bubble::after, .hud-modal.hud-as .hud-as-edit textarea.hud-as-edit-text { grid-area: 1 / 1; box-sizing: border-box; min-width: 0; min-height: 42px; margin: 0; padding: 9px 12px; border: 0; font: inherit; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5; letter-spacing: normal; overflow-wrap: anywhere; }
 .hud-modal.hud-as .hud-as-edit textarea.hud-as-edit-text {
   display: block; width: 100%; max-width: none; height: 100%; max-height: none; resize: none; overflow: auto; overscroll-behavior: contain;
   border-radius: 12px 12px 2px 12px; outline: none; box-shadow: none; color: #fff; caret-color: #fff; background: rgba(0, 0, 0, .26);
 }
 .hud-modal.hud-as .hud-as-edit textarea.hud-as-edit-text:focus-visible { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .75); }
 .hud-as-edit .hud-as-acts { gap: 6px; margin-top: 0; }
-.hud-as-edit .hud-as-btn { flex: 1 1 auto; padding-inline: 10px; font-size: 12px; }
+.hud-as-edit .hud-as-btn { flex: 1 1 auto; padding-inline: 10px; font-size: calc(12px * var(--hud-fs, 1)); }
 .hud-as-win:is(.is-narrow, .is-slim) .hud-as-edit .hud-as-btn.is-main { flex-basis: 100%; }
-.hud-as-win.is-narrow .hud-as-edit-bubble::after, .hud-modal.hud-as.hud-as-win.is-narrow .hud-as-edit textarea.hud-as-edit-text { font-size: 16px; }
+.hud-as-win.is-narrow .hud-as-edit-bubble::after, .hud-modal.hud-as.hud-as-win.is-narrow .hud-as-edit textarea.hud-as-edit-text { font-size: calc(16px * var(--hud-fs, 1)); }
 .hud-as-win.is-touch:has(.hud-as-edit) .hud-as-compose { display: none; }
 
 /* Удаление: у каждого сообщения кружок, отмеченное гаснет и зачёркивается. */
@@ -187,7 +187,7 @@
 .hud-as .hud-ask-log.is-picking .hud-ask-q[role] { max-width: calc(94% - 34px); }
 .hud-as .hud-ask-log.is-picking :is(.hud-ask-q, .hud-ask-a)[role]::before {
   content: ''; position: absolute; left: -34px; top: 8px; bottom: auto; display: grid; place-items: center; width: 24px; height: 24px; box-sizing: border-box;
-  border: 2px solid color-mix(in srgb, var(--hud-text, #e6e6ee) 55%, transparent); border-radius: 50%; background: var(--hud-paper-2, #1b1a20); box-shadow: none; color: #fff; font-size: 13px; font-weight: 700; line-height: 1;
+  border: 2px solid color-mix(in srgb, var(--hud-text, #e6e6ee) 55%, transparent); border-radius: 50%; background: var(--hud-paper-2, #1b1a20); box-shadow: none; color: #fff; font-size: calc(13px * var(--hud-fs, 1)); font-weight: 700; line-height: 1;
 }
 .hud-as .hud-ask-log.is-picking .is-picked[role]::before { content: '✓'; border-color: transparent; background: #c22f4b; }
 .hud-as .hud-ask-log.is-picking .is-picked[role] { outline: 2px solid #c22f4b; outline-offset: 1px; }
@@ -195,14 +195,14 @@
 .hud-as .hud-ask-log.is-picking [role="checkbox"]:focus-visible { outline: 2px solid var(--hud-accent-text, var(--hud-accent, #8c5ad2)); outline-offset: 3px; }
 .hud-as-pick { flex: none; display: grid; gap: 8px; padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--hud-border, rgba(255, 255, 255, .12)); }
 .hud-as-pick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.hud-as-pick-say { flex: 1 1 9em; font-size: 13px; line-height: 1.35; }
+.hud-as-pick-say { flex: 1 1 9em; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.35; }
 .hud-as-pick .hud-as-btn[aria-pressed="true"] { border-color: var(--as-old); color: var(--as-old); }
 .hud-as-pick .hud-as-btn.is-go { flex: 1 1 auto; color: #fff; border-color: transparent; background: #b3273f !important; font-variant-numeric: tabular-nums; }
 .hud-modal.hud-as.hud-as-win.is-touch .hud-as-pick .hud-as-btn { min-height: 44px; }
 .hud-modal.hud-as.hud-as-win.is-touch .hud-as-more { min-height: 44px; margin-block: 0; }
-.hud-as-word { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-bottom: 8px; padding: 2px 6px 2px 12px; border-radius: 12px; font-size: 12.5px; line-height: 1.35; background: var(--as-sheet); box-shadow: inset 0 0 0 1px var(--as-line); }
+.hud-as-word { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-bottom: 8px; padding: 2px 6px 2px 12px; border-radius: 12px; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.35; background: var(--as-sheet); box-shadow: inset 0 0 0 1px var(--as-line); }
 .hud-as-word:empty { display: none; }
-.hud-as-word .hud-as-link { font-size: 12.5px; font-weight: 600; opacity: 1; }
+.hud-as-word .hud-as-link { font-size: calc(12.5px * var(--hud-fs, 1)); font-weight: 600; opacity: 1; }
 .hud-as-word .hud-as-about-x { margin-inline-start: auto; }
 .hud-modal.hud-as.hud-as-win.is-touch .hud-as-word :is(.hud-as-link, .hud-as-about-x) { min-width: 44px; min-height: 44px; }
 .hud-as-empty { margin: auto; padding: 20px; max-width: 30em; text-align: center; text-wrap: balance; opacity: .75; }
@@ -210,18 +210,18 @@
 
 /* --- Панели: сессии, настройки, изменения --- */
 .hud-as-panel { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; padding: 14px 16px 18px; }
-.hud-as-menu { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; font-size: 13px; line-height: 1.45; }
+.hud-as-menu { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.45; }
 .hud-as-set { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
-.hud-as .hud-as-set > h4 { margin: 0 0 2px; font-size: 14px; font-weight: 700; line-height: 1.3; color: inherit; text-align: start; }
+.hud-as .hud-as-set > h4 { margin: 0 0 2px; font-size: calc(14px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.3; color: inherit; text-align: start; }
 .hud-as-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 36px; margin: 0; cursor: pointer; }
 .hud-as-row > span:first-child { flex: 1 1 9em; min-width: 0; }
 .hud-as-rowbox { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .hud-as-pair { flex: 0 1 auto; display: flex; gap: 6px; min-width: 0; max-width: 100%; }
 .hud-as .hud-as-menu .hud-as-pair select { flex: 0 1 auto; min-width: 0; }
-.hud-as small.hud-as-note { display: block; font-size: 12px; line-height: 1.45; color: inherit; opacity: .72; text-wrap: pretty; }
+.hud-as small.hud-as-note { display: block; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.45; color: inherit; opacity: .72; text-wrap: pretty; }
 .hud-as-menu :is(select, input[type="number"], input[type="text"], input[type="search"], textarea) {
   box-sizing: border-box; width: auto; max-width: 100%; min-height: 36px; margin: 0; padding: 5px 10px; border-radius: 10px;
-  font: inherit; font-size: 13px; color: inherit; background-color: var(--as-field); border: 1px solid var(--as-line); color-scheme: dark;
+  font: inherit; font-size: calc(13px * var(--hud-fs, 1)); color: inherit; background-color: var(--as-field); border: 1px solid var(--as-line); color-scheme: dark;
 }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as-menu :is(select, input, textarea) { color-scheme: light; }
 .hud-as .hud-as-menu select { flex: 0 1 auto; min-width: 8em; max-width: min(17em, 100%); padding-inline-end: 28px; text-overflow: ellipsis; }
@@ -242,7 +242,7 @@
 .hud-as-books-in { display: grid; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--as-sheet); }
 .hud-as-books-list { max-height: 216px; overflow: auto; overscroll-behavior: contain; }
 .hud-as-menu .hud-as-find { width: 100%; }
-.hud-as-link { justify-self: start; min-height: 36px; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 13px; text-align: start; text-decoration: underline; text-underline-offset: 3px; opacity: .85; cursor: pointer; }
+.hud-as-link { justify-self: start; min-height: 36px; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; font-size: calc(13px * var(--hud-fs, 1)); text-align: start; text-decoration: underline; text-underline-offset: 3px; opacity: .85; cursor: pointer; }
 .hud-as-link[data-sure] { color: var(--as-old); opacity: 1; }
 .hud-as-price { position: sticky; bottom: -18px; margin: 0 -16px -8px; padding: 10px 16px; font-weight: 600; font-variant-numeric: tabular-nums; background: var(--hud-paper-2, #1b1a20); border-top: 1px solid var(--as-line); }
 .hud-as-price:empty { visibility: hidden; }
@@ -257,8 +257,8 @@
 .hud-as-prompt-ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: color-mix(in srgb, currentColor 10%, transparent); transition: background-color .2s ease, color .2s ease; }
 .hud-as-prompt.is-own .hud-as-prompt-ico { color: #fff; background: var(--as-fill); }
 .hud-as-prompt-name { flex: 1 1 auto; display: grid; gap: 1px; min-width: 0; }
-.hud-as-prompt.hud-as .hud-as-prompt-name b { font-size: 13.5px; font-weight: 600; line-height: 1.3; color: inherit; }
-.hud-as-prompt.hud-as .hud-as-prompt-name small { font-size: 12px; line-height: 1.35; color: inherit; opacity: .72; font-variant-numeric: tabular-nums; }
+.hud-as-prompt.hud-as .hud-as-prompt-name b { font-size: calc(13.5px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.3; color: inherit; }
+.hud-as-prompt.hud-as .hud-as-prompt-name small { font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.35; color: inherit; opacity: .72; font-variant-numeric: tabular-nums; }
 .hud-as-prompt.hud-as.is-dirty .hud-as-prompt-name small { opacity: 1; }
 .hud-as-prompt-caret { flex: none; width: 8px; height: 8px; margin-top: -4px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); opacity: .7; transition: transform .25s cubic-bezier(.2, 0, 0, 1), margin .25s cubic-bezier(.2, 0, 0, 1); }
 .hud-as-prompt.is-open .hud-as-prompt-caret { margin-top: 4px; transform: rotate(-135deg); }
@@ -271,12 +271,12 @@
   display: block; box-sizing: border-box; width: 100%; max-width: none; min-height: 120px; height: 300px; max-height: 70vh; margin: 0; padding: 12px 14px 12px 20px; resize: vertical;
   border: 0; border-block: 1px solid var(--as-line); border-radius: 0; outline: none; color: inherit; background-color: transparent;
   background-image: linear-gradient(var(--as-edge, color-mix(in srgb, currentColor 22%, transparent)) 0 0); background-size: 3px 100%; background-repeat: no-repeat; background-attachment: scroll;
-  font: 12.5px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; overscroll-behavior: contain;
+  font: calc(12.5px * var(--hud-fs, 1))/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; overscroll-behavior: contain;
 }
-.hud-as-win.is-narrow .hud-as-prompt.hud-as .hud-as-prompt-in .hud-as-prompt-text { height: 190px; font-size: 16px; line-height: 1.5; }
+.hud-as-win.is-narrow .hud-as-prompt.hud-as .hud-as-prompt-in .hud-as-prompt-text { height: 190px; font-size: calc(16px * var(--hud-fs, 1)); line-height: 1.5; }
 .hud-as-prompt.is-dirty { --as-edge: var(--hud-accent, #8c5ad2); }
 .hud-as-prompt.hud-as .hud-as-prompt-text:focus-visible { box-shadow: inset 0 0 0 2px var(--hud-accent-text, var(--hud-accent, #8c5ad2)); }
-.hud-as-prompt.hud-as small.hud-as-prompt-word { display: block; padding: 10px 14px 0; font-size: 12px; line-height: 1.4; color: inherit; opacity: .85; }
+.hud-as-prompt.hud-as small.hud-as-prompt-word { display: block; padding: 10px 14px 0; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; color: inherit; opacity: .85; }
 .hud-as-prompt.hud-as small.hud-as-prompt-word:empty { display: none; }
 .hud-as-prompt .hud-as-acts { margin: 0; padding: 12px; }
 .hud-as-prompt .hud-as-btn[hidden] { display: none; }
@@ -317,14 +317,14 @@
 }
 .hud-as .hud-ask-input:placeholder-shown { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hud-as-inrow { display: flex; align-items: flex-end; gap: 8px; }
-.hud-as .hud-as-inrow .hud-ask-input { flex: 1 1 auto; min-width: 0; min-height: 44px; max-height: 180px; margin: 0; padding: 11px 14px; border-radius: 22px; resize: none; font-size: 14px; line-height: 1.45; }
+.hud-as .hud-as-inrow .hud-ask-input { flex: 1 1 auto; min-width: 0; min-height: 44px; max-height: 180px; margin: 0; padding: 11px 14px; border-radius: 22px; resize: none; font-size: calc(14px * var(--hud-fs, 1)); line-height: 1.45; }
 .hud-ask-send { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 50%; color: #fff; background: var(--as-fill); cursor: pointer; transition: transform .12s ease-out, background-color .15s ease; }
 .hud-ask-send.is-stop { color: inherit; background: color-mix(in srgb, currentColor 14%, transparent); }
 .hud-ask-send:active { transform: scale(.96); }
 @media (hover: hover) and (pointer: fine) { .hud-ask-send:not(.is-stop):hover { background: color-mix(in srgb, var(--as-fill) 86%, #fff); } }
-.hud-as-hint { margin-top: 4px; padding-inline: 14px; font-size: 11.5px; line-height: 1.5; opacity: .65; font-variant-numeric: tabular-nums; }
+.hud-as-hint { margin-top: 4px; padding-inline: 14px; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.5; opacity: .65; font-variant-numeric: tabular-nums; }
 .hud-as-hint:has(.hud-ask-size:empty) { display: none; }
-.hud-as-about { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 5px 6px 5px 12px; border-radius: 12px; font-size: 12.5px; background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 16%, transparent); }
+.hud-as-about { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 5px 6px 5px 12px; border-radius: 12px; font-size: calc(12.5px * var(--hud-fs, 1)); background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 16%, transparent); }
 .hud-as-about-label { flex: none; opacity: .7; }
 .hud-as .hud-as-about b { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; color: inherit; }
 .hud-as-about-x { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; opacity: .75; }
@@ -333,12 +333,12 @@
 .hud-as-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .hud-as-acts:empty { display: none; }
 .hud-as-btn {
-  min-height: 36px; padding: 6px 14px; border-radius: 10px; font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.25; cursor: pointer;
+  min-height: 36px; padding: 6px 14px; border-radius: 10px; font: inherit; font-size: calc(12.5px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.25; cursor: pointer;
   color: inherit; background: color-mix(in srgb, currentColor 7%, transparent); border: 1px solid var(--as-line);
   transition: transform .12s ease-out, background-color .15s ease;
 }
 .hud-as-btn.is-main { color: #fff; border-color: transparent; background: var(--as-fill); }
-.hud-as .hud-as-btn small { margin-left: 4px; font-size: 11px; font-weight: 400; color: inherit; opacity: .85; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud-as .hud-as-btn small { margin-left: 4px; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 400; color: inherit; opacity: .85; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hud-as-btn:active:not(:disabled) { transform: scale(.96); }
 .hud-as-btn:disabled { opacity: .5; cursor: default; }
 @media (hover: hover) and (pointer: fine) {
@@ -349,16 +349,16 @@
 
 /* --- Карточки --- */
 .hud-as-card {
-  margin-left: 34px; padding: 12px 14px; border-radius: 16px; font-size: 13px; line-height: 1.5;
+  margin-left: 34px; padding: 12px 14px; border-radius: 16px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5;
   background: var(--as-sheet); box-shadow: inset 0 0 0 1px var(--as-line);
 }
 .hud-as-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.hud-as .hud-as-card-head b { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 13px; line-height: 1.35; color: inherit; text-wrap: pretty; }
-.hud-as .hud-as-card-head small { flex: none; font-size: 11.5px; color: inherit; opacity: .7; font-variant-numeric: tabular-nums; }
+.hud-as .hud-as-card-head b { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.35; color: inherit; text-wrap: pretty; }
+.hud-as .hud-as-card-head small { flex: none; font-size: calc(11.5px * var(--hud-fs, 1)); color: inherit; opacity: .7; font-variant-numeric: tabular-nums; }
 .hud-as-ico { flex: none; display: grid; place-items: center; width: 24px; height: 24px; color: var(--hud-accent-text, var(--hud-accent, #b48cf0)); }
 .hud-as-why { margin: 8px 0 0; opacity: .85; overflow-wrap: anywhere; text-wrap: pretty; }
 .hud-as-card-head + .hud-as-why { margin-top: 0; }
-.hud-as .hud-as-foot { display: block; margin-top: 10px; font-size: 11.5px; line-height: 1.45; color: inherit; opacity: .7; }
+.hud-as .hud-as-foot { display: block; margin-top: 10px; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.45; color: inherit; opacity: .7; }
 .hud-as-state { margin-top: 10px; font-weight: 600; overflow-wrap: anywhere; }
 .hud-as-state.is-ok { color: var(--as-new); }
 .hud-as-state.is-bad { color: var(--as-old); }
@@ -374,14 +374,14 @@
 .hud-as-diff del { color: var(--as-old); text-decoration: line-through 1.5px; text-decoration-color: color-mix(in srgb, var(--as-old) 75%, transparent); }
 .hud-as-diff ins { color: var(--as-new); font-weight: 600; text-decoration: underline 1.5px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--as-new) 55%, transparent); }
 .hud-as-card.is-правка[data-state="откачено"] .hud-as-diff { opacity: .6; }
-.hud-as-more { display: block; margin-top: 4px; padding: 5px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; opacity: .8; cursor: pointer; }
-.hud-as-miss { margin: 0 0 0 34px; font-size: 12px; line-height: 1.45; opacity: .75; }
-.hud-as-pin { display: flex; align-items: center; gap: 8px; min-height: 32px; margin-top: 8px; font-size: 12.5px; cursor: pointer; }
+.hud-as-more { display: block; margin-top: 4px; padding: 5px 0; border: 0; background: none; color: inherit; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); text-decoration: underline; text-underline-offset: 3px; opacity: .8; cursor: pointer; }
+.hud-as-miss { margin: 0 0 0 34px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.45; opacity: .75; }
+.hud-as-pin { display: flex; align-items: center; gap: 8px; min-height: 32px; margin-top: 8px; font-size: calc(12.5px * var(--hud-fs, 1)); cursor: pointer; }
 .hud-as-pin + .hud-as-pin { margin-top: 0; }
 .hud-as-pin input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--hud-accent, #8c5ad2); }
 
 /* Настройка: сейчас → станет. */
-.hud-as .hud-as-path { display: block; margin: -4px 0 8px; font-size: 12px; line-height: 1.4; color: inherit; opacity: .7; overflow-wrap: anywhere; }
+.hud-as .hud-as-path { display: block; margin: -4px 0 8px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; color: inherit; opacity: .7; overflow-wrap: anywhere; }
 .hud-as-swap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; overflow-wrap: anywhere; }
 .hud-as-swap .is-old { opacity: .7; }
 .hud-as-swap i { font-style: normal; opacity: .6; }
@@ -392,9 +392,9 @@
 .hud-as-tape { --as-tape: color-mix(in srgb, var(--hud-text, #e6e6ee) 9%, var(--hud-paper-2, #1b1a20)); list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
 .hud-as-count + .hud-as-tape { margin-top: 8px; }
 .hud-as-tape li { margin: 0; min-width: 0; }
-.hud-as .hud-as-tape-from { display: block; margin-bottom: 4px; font-size: 11.5px; line-height: 1.4; color: inherit; opacity: .75; overflow-wrap: anywhere; }
+.hud-as .hud-as-tape-from { display: block; margin-bottom: 4px; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.4; color: inherit; opacity: .75; overflow-wrap: anywhere; }
 .hud-as .hud-as-tape-text {
-  display: block; padding: 8px 18px; border-radius: 4px; quotes: none; font: 12.5px/1.55 ui-monospace, Consolas, 'Courier New', monospace; color: inherit; overflow-wrap: anywhere; white-space: pre-wrap;
+  display: block; padding: 8px 18px; border-radius: 4px; quotes: none; font: calc(12.5px * var(--hud-fs, 1))/1.55 ui-monospace, Consolas, 'Courier New', monospace; color: inherit; overflow-wrap: anywhere; white-space: pre-wrap;
   background: radial-gradient(circle 2.6px at 8px 7px, var(--hud-paper-2, #1b1a20) 96%, transparent) left 0 top 0 / 16px 14px repeat-y, radial-gradient(circle 2.6px at 8px 7px, var(--hud-paper-2, #1b1a20) 96%, transparent) right 0 top 0 / 16px 14px repeat-y, var(--as-tape);
   animation: hud-as-tape 1.2s linear infinite paused;
 }
@@ -406,10 +406,10 @@
 .hud-as-cause { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .22s ease-out, visibility 0s .22s; }
 .hud-as-cause.is-open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .22s ease-out; }
 .hud-as-cause > div { min-height: 0; overflow: hidden; }
-.hud-as-cause dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; }
+.hud-as-cause dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 6px 0 0; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.45; }
 .hud-as-cause dt { margin: 0; font-weight: 400; opacity: .75; }
 .hud-as-cause dd { margin: 0; overflow-wrap: anywhere; }
-.hud-as .hud-as-cause small { display: block; margin-top: 6px; font-size: 11.5px; color: inherit; opacity: .7; }
+.hud-as .hud-as-cause small { display: block; margin-top: 6px; font-size: calc(11.5px * var(--hud-fs, 1)); color: inherit; opacity: .7; }
 .hud-as-win:is(.is-narrow, .is-slim) .hud-as-cause dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
 .hud-as-win:is(.is-narrow, .is-slim) .hud-as-cause dd { margin-bottom: 5px; }
 /* Лента выезжает из щели. */
@@ -437,7 +437,7 @@
 .hud-as-card.is-live :is(.hud-as-feed, .hud-as-tape-text, .hud-as-pencil, .hud-as-line, .hud-as-shackle, .hud-as-step, .hud-as-knob) { animation-play-state: running; }
 
 /* --- Следы: ответы, где это записано --- */
-.hud-as-count { margin: 8px 0 0; font-size: 12px; opacity: .75; font-variant-numeric: tabular-nums; }
+.hud-as-count { margin: 8px 0 0; font-size: calc(12px * var(--hud-fs, 1)); opacity: .75; font-variant-numeric: tabular-nums; }
 .hud-as-trail { list-style: none; margin: 6px 0 0; padding: 0; }
 .hud-as-trail li { position: relative; margin: 0; padding-left: 20px; }
 /* Отпечатки подошв: левый, правый, левый… */
@@ -446,13 +446,13 @@
   background: var(--hud-accent, #b48cf0); transform: rotate(-10deg); opacity: .85;
 }
 .hud-as-trail li:nth-child(even)::before { left: 9px; transform: rotate(10deg); }
-.hud-as-step-row { display: block; width: 100%; margin: 0; padding: 7px 8px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; font-size: 12.5px; line-height: 1.45; text-align: start; cursor: pointer; transition: background-color .15s ease; }
+.hud-as-step-row { display: block; width: 100%; margin: 0; padding: 7px 8px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.45; text-align: start; cursor: pointer; transition: background-color .15s ease; }
 @media (hover: hover) and (pointer: fine) { .hud-as-step-row:hover { background-color: color-mix(in srgb, currentColor 8%, transparent); } }
 .hud-as-step-row:active { background-color: color-mix(in srgb, currentColor 12%, transparent); }
 .hud-as-step-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-variant-numeric: tabular-nums; }
 /* Строка открывает ответ в чате. */
 .hud-as-step-top::after { content: "→"; margin-inline-start: auto; opacity: .55; }
-.hud-as .hud-as-step-top :is(b, em, small) { font-size: 12px; font-style: normal; color: inherit; }
+.hud-as .hud-as-step-top :is(b, em, small) { font-size: calc(12px * var(--hud-fs, 1)); font-style: normal; color: inherit; }
 .hud-as .hud-as-step-top small { opacity: .65; }
 .hud-as-step-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; opacity: .85; }
 
@@ -461,13 +461,13 @@
 .hud-as-entry { min-width: 0; }
 .hud-as-entry-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; margin-bottom: 4px; }
 .hud-as .hud-as-entry-head b { color: inherit; overflow-wrap: anywhere; }
-.hud-as .hud-as-entry-head small { font-size: 11.5px; color: inherit; opacity: .7; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud-as .hud-as-entry-head small { font-size: calc(11.5px * var(--hud-fs, 1)); color: inherit; opacity: .7; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hud-as-entry .hud-as-btn { margin-top: 8px; }
 .hud-as-entry.is-back .hud-as-diff { opacity: .55; }
 .hud-as-entry .hud-as-state { margin-top: 4px; font-weight: 400; opacity: .8; }
 
 /* «Спросить об этом» в окне ✎. */
-.hud-be-ask { margin-inline-start: auto; min-height: 32px; padding: 4px 12px; border-radius: 10px; font: inherit; font-size: 12.5px; color: inherit; background: color-mix(in srgb, currentColor 7%, transparent); border: 1px solid color-mix(in srgb, currentColor 18%, transparent); cursor: pointer; transition: background-color .15s ease, transform .12s ease-out; }
+.hud-be-ask { margin-inline-start: auto; min-height: 32px; padding: 4px 12px; border-radius: 10px; font: inherit; font-size: calc(12.5px * var(--hud-fs, 1)); color: inherit; background: color-mix(in srgb, currentColor 7%, transparent); border: 1px solid color-mix(in srgb, currentColor 18%, transparent); cursor: pointer; transition: background-color .15s ease, transform .12s ease-out; }
 .hud-be-ask:active { transform: scale(.96); }
 .hud-be-ask:focus-visible { outline: 2px solid var(--hud-accent, #8c5ad2); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .hud-be-ask:hover { background-color: color-mix(in srgb, currentColor 14%, transparent); } }
@@ -512,11 +512,11 @@ body:has(> .hud-modal-overlay) > .hud-as-fab { z-index: 100010; }
 .hud-as-dots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: hud-as-step 1.2s ease-in-out infinite paused; }
 .hud-as-dots i:nth-child(2) { animation-delay: -.8s; }
 .hud-as-dots i:nth-child(3) { animation-delay: -.4s; }
-.hud-as-badge { position: absolute; top: -3px; right: -3px; min-width: 19px; padding: 0 5px; border-radius: 10px; box-sizing: border-box; font-size: 12px; font-weight: 700; line-height: 19px; text-align: center; color: #fff; background: #c22f4b; font-variant-numeric: tabular-nums; }
+.hud-as-badge { position: absolute; top: -3px; right: -3px; min-width: 19px; padding: 0 5px; border-radius: 10px; box-sizing: border-box; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 700; line-height: 19px; text-align: center; color: #fff; background: #c22f4b; font-variant-numeric: tabular-nums; }
 
 /* --- Варианты ответа, стриминг, поиск --- */
 .hud-as-pager { display: inline-flex; align-items: center; margin-inline-end: 4px; border-radius: 10px; background: color-mix(in srgb, currentColor 8%, transparent); }
-.hud-as .hud-as-pager b { min-width: 2.4em; font-size: 12px; font-weight: 600; text-align: center; color: inherit; font-variant-numeric: tabular-nums; }
+.hud-as .hud-as-pager b { min-width: 2.4em; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 600; text-align: center; color: inherit; font-variant-numeric: tabular-nums; }
 .hud-as-tools.has-pager { flex-wrap: wrap; opacity: 1; }
 .hud-as-win.is-sheer .hud-as-pager { background: var(--as-plate-2); }
 .hud-as-tool.is-more .hud-as-mv, .hud-as-tool.is-next .hud-as-mv { animation-name: hud-as-ahead; }
@@ -525,7 +525,7 @@ body:has(> .hud-modal-overlay) > .hud-as-fab { z-index: 100010; }
 @keyframes hud-as-back { 0%, 100% { transform: none; } 50% { transform: translateX(-2.5px); } }
 /* Пишет: у конца строки стоит курсор. */
 .hud-ask-a.is-typing > :last-child:not(ul, ol, .hud-as-soon)::after, .hud-ask-a.is-typing > :is(ul, ol):last-child > li:last-child::after { content: ''; display: inline-block; width: .5em; height: 1em; margin-inline-start: 3px; border-radius: 2px; vertical-align: -.12em; background: currentColor; color: var(--hud-accent-text, var(--hud-accent, #8c5ad2)); }
-.hud-ask-a .hud-as-soon { font-size: 12px; opacity: .75; }
+.hud-ask-a .hud-as-soon { font-size: calc(12px * var(--hud-fs, 1)); opacity: .75; }
 .hud-ask-log :is(.hud-ask-q, .hud-ask-a) { transition: outline-color .4s ease; outline: 3px solid transparent; outline-offset: 2px; }
 .hud-ask-log .is-found { outline-color: var(--as-lore); }
 
@@ -539,7 +539,7 @@ body:has(> .hud-modal-overlay) > .hud-as-fab { z-index: 100010; }
 .hud-as-draft { position: relative; display: flex; align-items: center; min-width: 0; max-width: 100%; border-radius: 12px; background: var(--as-sheet); box-shadow: inset 0 0 0 1px var(--as-line); }
 .hud-as-draft.is-pic > img { display: block; width: 64px; height: 64px; border-radius: 12px; object-fit: cover; outline: 1px solid rgba(255, 255, 255, .1); outline-offset: -1px; }
 .hud-as-draft.is-doc { max-width: 230px; padding: 8px 14px 8px 8px; }
-.hud-as-draft.is-read { padding: 10px 14px; font-size: 12.5px; }
+.hud-as-draft.is-read { padding: 10px 14px; font-size: calc(12.5px * var(--hud-fs, 1)); }
 .hud-as-draft-x { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 50%; color: #fff; background: #4a4652; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); cursor: pointer; }
 .hud-modal.hud-as.hud-as-win .hud-as-draft-x { min-width: 0; min-height: 0; }
 .hud-as-draft-x svg { width: 14px; height: 14px; stroke-width: 2.4; }
@@ -549,27 +549,27 @@ body:has(> .hud-modal-overlay) > .hud-as-fab { z-index: 100010; }
 .hud-as-doc { display: flex; align-items: center; gap: 8px; min-width: 0; text-align: start; }
 .hud-as-doc-ico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: color-mix(in srgb, currentColor 12%, transparent); }
 .hud-as-doc-name { display: grid; min-width: 0; }
-.hud-as .hud-as-doc-name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; line-height: 1.35; color: inherit; }
-.hud-as .hud-as-doc-name small { font-size: 11.5px; line-height: 1.3; color: inherit; opacity: .8; font-variant-numeric: tabular-nums; }
+.hud-as .hud-as-doc-name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.35; color: inherit; }
+.hud-as .hud-as-doc-name small { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.3; color: inherit; opacity: .8; font-variant-numeric: tabular-nums; }
 .hud-as-files { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; margin-bottom: 8px; }
 .hud-as-file { min-width: 0; max-width: 100%; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 10px; background: rgba(0, 0, 0, .22); color: inherit; font: inherit; cursor: pointer; overflow: hidden; transition: transform .12s ease-out; }
 .hud-as-file:active { transform: scale(.96); }
 .hud-as-file.is-pic > img { display: block; max-width: 100%; max-height: 190px; border-radius: 10px; outline: 1px solid rgba(255, 255, 255, .14); outline-offset: -1px; }
 .hud-as-file.is-doc { max-width: 240px; padding: 5px 12px 5px 5px; }
 .hud-as-files:has(> :nth-child(2)) .hud-as-file.is-pic > img { width: 108px; height: 108px; object-fit: cover; }
-.hud-as-gone { display: block; padding: 12px; font-size: 12px; }
+.hud-as-gone { display: block; padding: 12px; font-size: calc(12px * var(--hud-fs, 1)); }
 .hud-ask-log.is-picking .hud-as-files { pointer-events: none; }
-.hud-as-win.is-drop::after { content: attr(data-drop); position: absolute; inset: 8px; z-index: 5; display: grid; place-items: center; padding: 20px; border: 2px dashed var(--hud-accent-text, var(--hud-accent, #8c5ad2)); border-radius: 14px; font-size: 15px; font-weight: 600; text-align: center; background: color-mix(in srgb, var(--hud-paper-2, #1b1a20) 90%, transparent); pointer-events: none; }
+.hud-as-win.is-drop::after { content: attr(data-drop); position: absolute; inset: 8px; z-index: 5; display: grid; place-items: center; padding: 20px; border: 2px dashed var(--hud-accent-text, var(--hud-accent, #8c5ad2)); border-radius: 14px; font-size: calc(15px * var(--hud-fs, 1)); font-weight: 600; text-align: center; background: color-mix(in srgb, var(--hud-paper-2, #1b1a20) 90%, transparent); pointer-events: none; }
 dialog.hud-as-view { box-sizing: border-box; width: max-content; min-width: min(320px, 94vw); max-width: min(1100px, 94vw); max-height: 92vh; margin: auto; padding: 0; border: 1px solid var(--hud-border, rgba(255, 255, 255, .14)); border-radius: 18px; color: var(--hud-text, #e6e6ee); background: var(--hud-paper-2, #1b1a20); overflow: hidden; }
 dialog.hud-as-view[open] { display: flex; flex-direction: column; }
 dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-view > header { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; }
-.hud-as-view > header b { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; color: inherit; }
-.hud-as-view > header small { flex: none; font-size: 12px; color: inherit; opacity: .75; }
+.hud-as-view > header b { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(13.5px * var(--hud-fs, 1)); color: inherit; }
+.hud-as-view > header small { flex: none; font-size: calc(12px * var(--hud-fs, 1)); color: inherit; opacity: .75; }
 .hud-as-view > header .hud-as-icon { width: 44px; height: 44px; }
 .hud-as-view-in { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .hud-as-view-in > img { display: block; max-width: 100%; max-height: calc(92vh - 62px); margin: auto; }
-.hud-as-view-in > pre { margin: 0; padding: 6px 18px 20px; max-width: 72ch; font: 13px/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; color: inherit; background: none; border: 0; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.hud-as-view-in > pre { margin: 0; padding: 6px 18px 20px; max-width: 72ch; font: calc(13px * var(--hud-fs, 1))/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; color: inherit; background: none; border: 0; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 
 /* Свои быстрые вопросы — своим цветом. */
 .hud-ask-chip.is-own { border-color: color-mix(in srgb, var(--as-quick) 55%, transparent); background: color-mix(in srgb, var(--as-quick) 15%, transparent); }
@@ -581,7 +581,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 /* --- Лорбук и память: ключи, под ними лист записи --- */
 .hud-as-card.is-лорбук { --as-c: var(--as-lore); }
 .hud-as-card.is-память { --as-c: var(--as-mem); }
-.hud-as-card :is(select, input[type="text"], input[type="number"], textarea) { box-sizing: border-box; width: 100%; max-width: none; min-height: 40px; margin: 0; padding: 8px 10px; border: 1px solid var(--as-line); border-radius: 10px; font: inherit; font-size: 13px; line-height: 1.5; color: inherit; background-color: var(--as-field); color-scheme: dark; }
+.hud-as-card :is(select, input[type="text"], input[type="number"], textarea) { box-sizing: border-box; width: 100%; max-width: none; min-height: 40px; margin: 0; padding: 8px 10px; border: 1px solid var(--as-line); border-radius: 10px; font: inherit; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5; color: inherit; background-color: var(--as-field); color-scheme: dark; }
 /* Темы Таверны красят поля с !important, а щит темы (theme-shield.js) добавляет их правилам вес id. */
 .hud-as-card:not(#as#as) :is(select, input[type="text"], input[type="number"], textarea),
 .hud-as-menu:not(#as#as) .hud-as-field :is(input[type="text"], textarea) { color: inherit !important; background-color: var(--as-field) !important; }
@@ -592,32 +592,32 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as-card :is(select, input, textarea) { color-scheme: light; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as-card option { color: #1c1a22; background: #fff; }
 .hud-as-field { display: grid; gap: 3px; margin: 8px 0 0; cursor: pointer; }
-.hud-as .hud-as-field > small, .hud-as .hud-as-line-row > small { font-size: 12px; color: inherit; opacity: .75; }
+.hud-as .hud-as-field > small, .hud-as .hud-as-line-row > small { font-size: calc(12px * var(--hud-fs, 1)); color: inherit; opacity: .75; }
 .hud-as-form .hud-as-field:first-child { margin-top: 0; }
 .hud-as-line-row { display: grid; gap: 3px; margin-bottom: 8px; }
 .hud-as-keys { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; padding: 0; }
-.hud-as-keys li { min-width: 0; max-width: 100%; margin: 0; padding: 3px 10px; border-radius: 9px; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; background: color-mix(in srgb, var(--as-c, var(--as-lore)) 22%, transparent); }
+.hud-as-keys li { min-width: 0; max-width: 100%; margin: 0; padding: 3px 10px; border-radius: 9px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; overflow-wrap: anywhere; background: color-mix(in srgb, var(--as-c, var(--as-lore)) 22%, transparent); }
 .hud-as-keys li > del { color: var(--as-old); }
 .hud-as-keys li > ins { color: var(--as-new); font-weight: 600; text-decoration: none; }
 /* Куда писать и тонкие настройки. */
 .hud-as-card > .hud-as-to { grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 4px 10px; margin: 0 0 8px; }
 .hud-as-win:is(.is-narrow, .is-slim) .hud-as-card > .hud-as-to { grid-template-columns: minmax(0, 1fr); }
 .hud-as-fine { margin-top: 8px; }
-.hud-as .hud-as-fine-go { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; margin: 0; padding: 4px 6px 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12.5px; text-align: start; cursor: pointer; }
+.hud-as .hud-as-fine-go { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; margin: 0; padding: 4px 6px 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: calc(12.5px * var(--hud-fs, 1)); text-align: start; cursor: pointer; }
 .hud-as .hud-as-fine-go::after { content: ''; flex: none; width: 7px; height: 7px; margin: -4px 4px 0 2px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); opacity: .7; transition: transform .18s ease-out; }
 .hud-as .hud-as-fine-go[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
 .hud-as-fine-ico { display: grid; flex: none; color: var(--kd, inherit); }
 .hud-as-fine-ico svg { width: 17px; height: 17px; }
-.hud-as-fine-go > b { min-width: 18px; padding: 0 5px; border-radius: 9px; font-size: 11.5px; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; color: var(--as-on); background: var(--kd); }
+.hud-as-fine-go > b { min-width: 18px; padding: 0 5px; border-radius: 9px; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; color: var(--as-on); background: var(--kd); }
 .hud-as-fine-go > b:empty { display: none; }
 .hud-as .hud-as-fine-in { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding-inline: 2px; }
 .hud-as-fine-in .hud-as-field { margin: 0; }
 .hud-as-fine-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 10px; }
 .hud-as-win.is-slim .hud-as-fine-pair { grid-template-columns: minmax(0, 1fr); }
-.hud-as .hud-as-fine-in small.hud-as-note { margin: -4px 0 0; font-size: 12px; opacity: .78; }
+.hud-as .hud-as-fine-in small.hud-as-note { margin: -4px 0 0; font-size: calc(12px * var(--hud-fs, 1)); opacity: .78; }
 .hud-as-win.is-sheer .hud-as-fine-in .hud-as-note { padding: 0; background: none !important; }
 .hud-as-fine-macro { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-.hud-as .hud-as-fine-macro code { flex: 1 1 auto; min-width: 0; padding: 6px 10px; border-radius: 8px; font-size: 12.5px; overflow-wrap: anywhere; white-space: normal; color: inherit; background: var(--as-field); user-select: all; }
+.hud-as .hud-as-fine-macro code { flex: 1 1 auto; min-width: 0; padding: 6px 10px; border-radius: 8px; font-size: calc(12.5px * var(--hud-fs, 1)); overflow-wrap: anywhere; white-space: normal; color: inherit; background: var(--as-field); user-select: all; }
 .hud-as-card input[type="number"] { font-variant-numeric: tabular-nums; }
 .hud-modal.hud-as.hud-as-win.is-touch .hud-as-fine-go { min-height: 44px; }
 @media (hover: hover) and (pointer: fine) { .hud-as .hud-as-fine-go:hover { text-decoration: underline; text-underline-offset: 3px; } }
@@ -646,7 +646,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-card.is-фото .hud-as-line-row > small { font-weight: 600; opacity: .85; }
 .hud-as-card.is-фото .hud-as-line-row:last-child { margin-bottom: 0; }
 .hud-as-card.is-фото .hud-as-state.is-work::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-inline-end: 8px; border-radius: 50%; background: var(--kd); }
-.hud-as .hud-as-about .hud-as-about-go { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; margin: 0; padding: 4px 10px; border: 0; border-radius: 9px; background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 26%, transparent); color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
+.hud-as .hud-as-about .hud-as-about-go { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; margin: 0; padding: 4px 10px; border: 0; border-radius: 9px; background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 26%, transparent); color: inherit; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); cursor: pointer; }
 .hud-as-about-go svg { width: 15px; height: 15px; }
 .hud-as .hud-as-about.is-shot { flex-wrap: wrap; }
 .hud-as .hud-as-about.is-shot b { flex-basis: 120px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
@@ -664,7 +664,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-said-list { display: grid; gap: 4px; }
 .hud-as-said-row { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 4px 8px; line-height: 1.5; overflow-wrap: anywhere; }
 .hud-as-said-row del { color: var(--as-old); text-decoration: line-through 1.5px; text-decoration-color: color-mix(in srgb, var(--as-old) 75%, transparent); }
-.hud-as .hud-as-num { display: inline-grid; place-items: center; min-width: 34px; min-height: 26px; margin: 0; padding: 0 7px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--kd, var(--as-lines)) 20%, transparent); color: inherit; font: inherit; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .15s ease-out, scale .15s ease-out; }
+.hud-as .hud-as-num { display: inline-grid; place-items: center; min-width: 34px; min-height: 26px; margin: 0; padding: 0 7px; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--kd, var(--as-lines)) 20%, transparent); color: inherit; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .15s ease-out, scale .15s ease-out; }
 .hud-as .hud-as-num:active { scale: .96; }
 .hud-modal.hud-as.hud-as-win.is-touch .hud-as-num { min-width: 44px; min-height: 44px; }
 .hud-as-win.is-touch .hud-as-said-row { align-items: center; }
@@ -680,7 +680,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as [data-tab="видит"] { --tab: var(--as-see); } .hud-as [data-tab="лорбуки"] { --tab: var(--as-lore); } .hud-as [data-tab="память"] { --tab: var(--as-mem); } .hud-as [data-tab="модель"] { --tab: var(--as-model); } .hud-as [data-tab="права"] { --tab: var(--as-right); } .hud-as [data-tab="кнопки"] { --tab: var(--as-quick); } .hud-as [data-tab="окно"] { --tab: var(--as-place); }
 .hud-as-cards-menu { gap: 0; }
 .hud-as-tabs { position: sticky; top: -14px; z-index: 2; display: flex; gap: 3px; align-items: end; margin: -14px -16px 0; padding: 8px 12px 0; background: var(--hud-paper-2, #1b1a20); box-shadow: inset 0 -3px 0 var(--tab); }
-.hud-as-tab { flex: 1 1 auto; display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 0; min-height: 48px; margin: 0; padding: 5px 1px 8px; border: 0; border-radius: 11px 11px 0 0; font: inherit; font-size: 11px; line-height: 1.2; color: inherit; background: color-mix(in srgb, var(--tab) 13%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--tab) 45%, var(--hud-paper-2, #1b1a20)); cursor: pointer; }
+.hud-as-tab { flex: 1 1 auto; display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 0; min-height: 48px; margin: 0; padding: 5px 1px 8px; border: 0; border-radius: 11px 11px 0 0; font: inherit; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.2; color: inherit; background: color-mix(in srgb, var(--tab) 13%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--tab) 45%, var(--hud-paper-2, #1b1a20)); cursor: pointer; }
 .hud-as-tab-ico { display: grid; color: var(--tab); }
 .hud-as-tab-name { max-width: 100%; overflow: hidden; text-overflow: clip; white-space: nowrap; }
 .hud-as-tab[aria-selected="true"] { min-height: 54px; color: var(--as-on); font-weight: 600; background: var(--tab); box-shadow: none; }
@@ -699,17 +699,17 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
   .hud-as-tab:hover .hud-as-mv { animation-play-state: running; }
 }
 .hud-as-leafs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; padding: 16px 0 22px; }
-.hud-as .hud-as-leafs > h3 { margin: 0 0 -4px; padding: 0; border: 0; font-size: 16px; font-weight: 700; line-height: 1.3; text-align: start; color: var(--tab); background: none; text-transform: none; letter-spacing: 0; }
+.hud-as .hud-as-leafs > h3 { margin: 0 0 -4px; padding: 0; border: 0; font-size: calc(16px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.3; text-align: start; color: var(--tab); background: none; text-transform: none; letter-spacing: 0; }
 .hud-as .hud-as-leafs .hud-as-set { gap: 6px; padding-top: 4px; }
-.hud-as .hud-as-leafs .hud-as-set > h4 { font-size: 13.5px; }
+.hud-as .hud-as-leafs .hud-as-set > h4 { font-size: calc(13.5px * var(--hud-fs, 1)); }
 .hud-as-leafs :is(.hud-as-check input, input[type="range"]) { accent-color: var(--tab) !important; }
 .hud-as .hud-as-leafs .hud-as-books-in { max-height: none; }
 .hud-as-leafs .hud-as-books-list { max-height: min(300px, 42vh); }
 /* Права: три положения. */
 .hud-as-right { display: grid; gap: 5px; }
-.hud-as .hud-as-right > b { font-size: 13px; font-weight: 600; color: inherit; }
+.hud-as .hud-as-right > b { font-size: calc(13px * var(--hud-fs, 1)); font-weight: 600; color: inherit; }
 .hud-as-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; border-radius: 13px; background: var(--as-field); box-shadow: inset 0 0 0 1px var(--as-line); }
-.hud-as-seg label { position: relative; display: grid; place-items: center; min-height: 36px; margin: 0; padding: 2px; border-radius: 10px; font-size: 12.5px; line-height: 1.2; text-align: center; cursor: pointer; transition: background-color .15s ease; }
+.hud-as-seg label { position: relative; display: grid; place-items: center; min-height: 36px; margin: 0; padding: 2px; border-radius: 10px; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.2; text-align: center; cursor: pointer; transition: background-color .15s ease; }
 .hud-as-seg label.is-ask { --seg: var(--as-lore); } .hud-as-seg label.is-allow { --seg: var(--as-new); } .hud-as-seg label.is-deny { --seg: var(--as-old); }
 .hud-as .hud-as-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .hud-as-seg label:has(input:checked) { font-weight: 700; color: var(--as-on); background: var(--seg); }
@@ -723,8 +723,8 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-note-row.is-quick { grid-template-columns: minmax(0, 1fr) auto; }
 .hud-as-note-row.is-edit { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; }
 .hud-as-note-row.is-gone { grid-template-columns: auto 1fr; gap: 14px; background: none; }
-.hud-as-note-row p { margin: 0; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; white-space: pre-wrap; }
-.hud-as .hud-as-note-row small { display: block; font-size: 12px; line-height: 1.4; color: inherit; opacity: .78; overflow-wrap: anywhere; }
+.hud-as-note-row p { margin: 0; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.45; overflow-wrap: anywhere; white-space: pre-wrap; }
+.hud-as .hud-as-note-row small { display: block; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; color: inherit; opacity: .78; overflow-wrap: anywhere; }
 .hud-as-row-acts { display: flex; }
 .hud-as-note-row .hud-as-icon:disabled { opacity: .3; cursor: default; }
 .hud-as-win:is(.is-narrow, .is-slim) .hud-as-note-row.is-quick { grid-template-columns: minmax(0, 1fr); padding-right: 14px; }
@@ -745,14 +745,14 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win.is-sheer :is(.hud-as-drafts .hud-as-draft, .hud-as-search, .hud-as-hit, .hud-as-wipe) { background-color: var(--as-plate) !important; }
 .hud-as-win.is-sheer .hud-as-clip { box-shadow: none; }
 .hud-as-win.is-narrow .hud-as-tabs { top: -12px; gap: 2px; margin: -12px -14px 0; padding-inline: 5px; }
-.hud-as-win.is-narrow .hud-as-tab { font-size: 10.5px; }
+.hud-as-win.is-narrow .hud-as-tab { font-size: calc(10.5px * var(--hud-fs, 1)); }
 .hud-as-win.is-slim:not(.is-narrow) .hud-as-tab-name, .hud-as-win.is-slim .hud-as-tab-name { display: none; }
 .hud-modal.hud-as.hud-as-win.is-touch .hud-as-tab { min-height: 50px; }
 .hud-modal.hud-as.hud-as-win.is-touch .hud-as-tab[aria-selected="true"] { min-height: 56px; }
 .hud-as-win.is-touch .hud-as-seg label { min-height: 44px; }
 .hud-as-win.is-slim .hud-as-seg { grid-template-columns: 1.2fr 1.1fr .8fr; }
-.hud-as-win.is-slim .hud-as-seg label { padding-inline: 0; font-size: 11.5px; }
-.hud-as-win.is-narrow :is(.hud-as-card select, .hud-as-card input[type="text"], .hud-as-card input[type="number"], .hud-as-card textarea) { min-height: 44px; font-size: 16px; }
+.hud-as-win.is-slim .hud-as-seg label { padding-inline: 0; font-size: calc(11.5px * var(--hud-fs, 1)); }
+.hud-as-win.is-narrow :is(.hud-as-card select, .hud-as-card input[type="text"], .hud-as-card input[type="number"], .hud-as-card textarea) { min-height: 44px; font-size: calc(16px * var(--hud-fs, 1)); }
 
 /* --- Сессии: поиск и удаление --- */
 .hud-as .hud-as-btn.is-go { color: #fff; border-color: transparent; background: #b3273f; }
@@ -762,10 +762,10 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-search:focus-within { outline: 2px solid var(--hud-accent-text, var(--hud-accent, #8c5ad2)); outline-offset: 1px; }
 .hud-as-hits ul { list-style: none; display: grid; gap: 6px; margin: 8px 0 0; padding: 0; }
 .hud-as-hits li { margin: 0; }
-.hud-as-hit { display: grid; gap: 2px; width: 100%; min-height: 52px; margin: 0; padding: 8px 14px; border: 0; border-radius: 4px 16px 16px 16px; font: inherit; font-size: 13px; line-height: 1.45; text-align: start; color: inherit; background: var(--as-sheet); cursor: pointer; }
+.hud-as-hit { display: grid; gap: 2px; width: 100%; min-height: 52px; margin: 0; padding: 8px 14px; border: 0; border-radius: 4px 16px 16px 16px; font: inherit; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.45; text-align: start; color: inherit; background: var(--as-sheet); cursor: pointer; }
 .hud-as-hit.is-q { border-radius: 16px 4px 16px 16px; background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 20%, transparent); }
 .hud-as-hit > span { overflow-wrap: anywhere; }
-.hud-as .hud-as-hit small { font-size: 12px; color: inherit; opacity: .78; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-as .hud-as-hit small { font-size: calc(12px * var(--hud-fs, 1)); color: inherit; opacity: .78; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-as-hit mark { padding: 1px 3px; border-radius: 4px; font-weight: 700; color: var(--as-on); background: var(--as-lore); }
 @media (hover: hover) and (pointer: fine) { .hud-as-hit:hover { background-color: color-mix(in srgb, currentColor 12%, transparent); } }
 
@@ -781,7 +781,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win.is-narrow .hud-as-mid > .hud-modal-body { padding: 10px 12px; scrollbar-gutter: auto; }
 .hud-as-win.is-narrow .hud-as-panel { padding: 12px 14px 18px; }
 .hud-as-win.is-narrow .hud-as-price { margin-inline: -14px; padding-inline: 14px; }
-.hud-as-win.is-narrow :is(.hud-ask-input, .hud-as-menu input, .hud-as-menu select, .hud-as-menu textarea) { font-size: 16px; }
+.hud-as-win.is-narrow :is(.hud-ask-input, .hud-as-menu input, .hud-as-menu select, .hud-as-menu textarea) { font-size: calc(16px * var(--hud-fs, 1)); }
 .hud-modal.hud-as.hud-as-win.is-narrow :is(.hud-as-menu select, .hud-as-menu input:not([type="checkbox"]):not([type="range"]), .hud-as-row, .hud-as-check, .hud-as-books > summary, .hud-as-link) { min-height: 44px; }
 .hud-as-win.is-narrow .hud-as-icon { width: 44px; height: 44px; }
 /* Общее правило окон HUD на телефоне ужимает кнопки до 34px. */
@@ -864,8 +864,8 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as .hud-as-title > .hud-as-face { width: 30px; height: 30px; border-radius: 10px; color: var(--as-on); background: var(--md); }
 .hud-as .hud-as-title > .hud-as-face :is(.is-b1, .is-b2, .is-b3) { stroke: currentColor; fill: color-mix(in srgb, currentColor 30%, transparent); }
 .hud-as-title:not(:disabled) { background-color: color-mix(in srgb, var(--md) 12%, transparent); }
-.hud-as .hud-as-names b { font-size: 14px; }
-.hud-as .hud-as-names small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; color: var(--md); opacity: 1; }
+.hud-as .hud-as-names b { font-size: calc(14px * var(--hud-fs, 1)); }
+.hud-as .hud-as-names small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(11.5px * var(--hud-fs, 1)); color: var(--md); opacity: 1; }
 .hud-as-bar { gap: 6px; }
 .hud-as-gear { color: var(--as-model); }
 .hud-as-journal-btn { color: var(--as-new); }
@@ -873,7 +873,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 
 /* --- Сессии --- */
 .hud-as-sessions { gap: 8px; }
-.hud-as .hud-as-h { margin: 0; padding: 0; border: 0; font-size: 13.5px; font-weight: 700; line-height: 1.3; letter-spacing: 0; text-align: start; text-transform: none; color: inherit; background: none; }
+.hud-as .hud-as-h { margin: 0; padding: 0; border: 0; font-size: calc(13.5px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.3; letter-spacing: 0; text-align: start; text-transform: none; color: inherit; background: none; }
 .hud-as-ses + * { margin-top: 4px; }
 .hud-as-sessions > .hud-as-h:not(:first-child) { margin-top: 4px; }
 /* Плитки режимов в одну полоску; край тает там, где есть что листать. */
@@ -886,8 +886,8 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-mode .hud-as-face { width: 100%; height: 42px; margin-bottom: 5px; border-radius: 10px; background: color-mix(in srgb, var(--md) 22%, var(--hud-paper-2, #1b1a20)); }
 .hud-as-mode .hud-as-face svg { width: 27px; height: 27px; }
 .hud-as-mode > :is(b, small) { padding-inline: 4px; }
-.hud-as .hud-as-mode b { font-size: 13px; line-height: 1.3; color: inherit; }
-.hud-as .hud-as-mode small { font-size: 11.5px; line-height: 1.35; color: inherit; opacity: .85; text-wrap: pretty; }
+.hud-as .hud-as-mode b { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.3; color: inherit; }
+.hud-as .hud-as-mode small { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; color: inherit; opacity: .85; text-wrap: pretty; }
 .hud-as-mode:active { transform: scale(.96); }
 .hud-as-mode[aria-expanded="true"] { color: var(--as-on); background: var(--md); }
 .hud-as .hud-as-mode[aria-expanded="true"] small { opacity: 1; }
@@ -903,20 +903,20 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-make-box:empty { display: none; }
 .hud-as-make { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 12px; border-radius: 15px; background: color-mix(in srgb, var(--md) 10%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 0 0 1.5px var(--md); }
 .hud-as-make-head { display: grid; gap: 2px; }
-.hud-as .hud-as-make-head b { font-size: 14.5px; line-height: 1.3; color: var(--md); }
-.hud-as .hud-as-make-head small { font-size: 12.5px; line-height: 1.4; color: inherit; opacity: .9; }
+.hud-as .hud-as-make-head b { font-size: calc(14.5px * var(--hud-fs, 1)); line-height: 1.3; color: var(--md); }
+.hud-as .hud-as-make-head small { font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.4; color: inherit; opacity: .9; }
 .hud-as-can { list-style: none; display: grid; gap: 5px; margin: 0; padding: 0; }
-.hud-as-can li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: center; margin: 0; font-size: 13px; line-height: 1.4; }
+.hud-as-can li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: center; margin: 0; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.4; }
 .hud-as-can li > span:first-child { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: var(--as-on); background: var(--md); }
 .hud-as-can svg { width: 12px; height: 12px; stroke-width: 2.6; }
 .hud-as-make-go { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
 .hud-as-field { display: grid; gap: 4px; margin: 0; }
-.hud-as-field > span, .hud-as .hud-as-sub { font-size: 12.5px; font-weight: 600; line-height: 1.4; color: inherit; }
-.hud-as .hud-as-menu .hud-as-field :is(input, textarea) { width: 100%; max-width: none; min-height: 36px; font-size: 13px; line-height: 1.45; }
+.hud-as-field > span, .hud-as .hud-as-sub { font-size: calc(12.5px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.4; color: inherit; }
+.hud-as .hud-as-menu .hud-as-field :is(input, textarea) { width: 100%; max-width: none; min-height: 36px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.45; }
 .hud-as-field textarea { resize: vertical; }
-.hud-as :is(.hud-as-make, .hud-as-ses-edit) .hud-as-btn.is-main { min-height: 36px; padding-inline: 16px; border-radius: 11px; font-size: 13px; font-weight: 700; color: var(--as-on); background: var(--md); }
+.hud-as :is(.hud-as-make, .hud-as-ses-edit) .hud-as-btn.is-main { min-height: 36px; padding-inline: 16px; border-radius: 11px; font-size: calc(13px * var(--hud-fs, 1)); font-weight: 700; color: var(--as-on); background: var(--md); }
 @media (hover: hover) and (pointer: fine) { .hud-as :is(.hud-as-make, .hud-as-ses-edit) .hud-as-btn.is-main:hover { background: color-mix(in srgb, var(--md) 86%, var(--hud-text, #fff)); } }
-.hud-as .hud-as-make-sum { margin-top: -6px; font-size: 12px; font-weight: 600; color: inherit; }
+.hud-as .hud-as-make-sum { margin-top: -6px; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 600; color: inherit; }
 .hud-as .hud-as-make-sum:empty { display: none; }
 .hud-as .hud-as-make-sum.is-bad { color: var(--as-old); }
 /* Умения: плитка с галочкой. */
@@ -925,8 +925,8 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as .hud-as-skill input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
 .hud-as-skill .hud-as-face { width: 28px; height: 28px; border-radius: 9px; pointer-events: none; }
 .hud-as-skill-name { min-width: 0; display: grid; pointer-events: none; }
-.hud-as .hud-as-skill b { font-size: 12.5px; line-height: 1.3; color: inherit; overflow-wrap: anywhere; }
-.hud-as .hud-as-skill small { font-size: 11.5px; line-height: 1.3; color: inherit; opacity: .85; text-wrap: pretty; }
+.hud-as .hud-as-skill b { font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.3; color: inherit; overflow-wrap: anywhere; }
+.hud-as .hud-as-skill small { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.3; color: inherit; opacity: .85; text-wrap: pretty; }
 .hud-as-tick { position: absolute; top: -4px; right: -3px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; color: transparent; background: var(--hud-paper-2, #1b1a20); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--md) 60%, transparent); pointer-events: none; }
 .hud-as-tick svg { width: 11px; height: 11px; stroke-width: 3; }
 .hud-as-skill:has(input:checked) { background: color-mix(in srgb, var(--md) 26%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 0 0 2px var(--md); }
@@ -944,13 +944,13 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-ses-row.is-on > .hud-as-ses-open > .hud-as-face { color: var(--as-on); background: var(--md); }
 .hud-as-ses-row.is-on > .hud-as-ses-open > .hud-as-face :is(.is-b1, .is-b2, .is-b3) { stroke: currentColor; fill: color-mix(in srgb, currentColor 30%, transparent); }
 .hud-as-ses-text { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
-.hud-as .hud-as-ses-text > b { overflow-wrap: anywhere; font-size: 13.5px; line-height: 1.35; color: inherit; }
+.hud-as .hud-as-ses-text > b { overflow-wrap: anywhere; font-size: calc(13.5px * var(--hud-fs, 1)); line-height: 1.35; color: inherit; }
 .hud-as-ses-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
-.hud-as-ses-mode { font-size: 11.5px; font-weight: 700; line-height: 1.45; color: var(--md); }
-.hud-as .hud-as-ses-meta small { font-size: 11.5px; line-height: 1.45; color: inherit; opacity: .8; font-variant-numeric: tabular-nums; }
+.hud-as-ses-mode { font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.45; color: var(--md); }
+.hud-as .hud-as-ses-meta small { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.45; color: inherit; opacity: .8; font-variant-numeric: tabular-nums; }
 .hud-as-ses-skills { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0; }
 .hud-as-ses-skills .hud-as-face { width: 19px; height: 19px; border-radius: 6px; }
-.hud-as-ses-last { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 1px; font-size: 12.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.hud-as-ses-last { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 1px; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.45; overflow-wrap: anywhere; }
 .hud-as .hud-as-ses-last b { font-size: inherit; color: var(--md); }
 .hud-as .hud-as-ses-last.is-q b { color: var(--hud-accent-text, var(--hud-accent, #b48cf0)); }
 .hud-as-ses-row > .hud-as-icon { width: 32px; height: 32px; margin: 4px 0; border-radius: 10px; }
@@ -963,7 +963,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-ses-edit .hud-as-acts { margin-top: 0; justify-content: space-between; }
 .hud-as-ses-edit .hud-as-acts .hud-as-btn { min-height: 36px; }
 .hud-as-ses-sure { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 2px 10px 11px; }
-.hud-as-ses-sure > span { flex: 1 1 10em; font-size: 13px; font-weight: 600; }
+.hud-as-ses-sure > span { flex: 1 1 10em; font-size: calc(13px * var(--hud-fs, 1)); font-weight: 600; }
 .hud-modal.hud-as.hud-as-win.is-sheer :is(.hud-as-ses-row, .hud-as-make, .hud-as-mode[aria-expanded="false"]) { background-color: color-mix(in srgb, var(--md) 15%, var(--as-plate)) !important; }
 .hud-as-win.is-sheer .hud-as-h { justify-self: start; padding: 4px 12px; border-radius: 12px; background: var(--as-plate); }
 
@@ -974,20 +974,20 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-hero-head > .hud-as-face { width: 46px; height: 46px; border-radius: 15px; color: var(--as-on); background: var(--md); }
 .hud-as-hero-head > .hud-as-face :is(.is-b1, .is-b2, .is-b3) { stroke: currentColor; fill: color-mix(in srgb, currentColor 30%, transparent); }
 .hud-as-hero-head > div { min-width: 0; display: grid; gap: 2px; }
-.hud-as .hud-as-hero-head b { font-size: 16px; line-height: 1.25; color: inherit; }
-.hud-as .hud-as-hero-head small { font-size: 12.5px; line-height: 1.45; color: inherit; opacity: .85; text-wrap: pretty; }
+.hud-as .hud-as-hero-head b { font-size: calc(16px * var(--hud-fs, 1)); line-height: 1.25; color: inherit; }
+.hud-as .hud-as-hero-head small { font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.45; color: inherit; opacity: .85; text-wrap: pretty; }
 .hud-as-hero-skills { display: flex; flex-wrap: wrap; gap: 6px; }
-.hud-as-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px 2px 2px; border-radius: 9px; font-size: 12px; font-weight: 600; line-height: 1.3; background: color-mix(in srgb, var(--md) 20%, var(--hud-paper-2, #1b1a20)); }
+.hud-as-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px 2px 2px; border-radius: 9px; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.3; background: color-mix(in srgb, var(--md) 20%, var(--hud-paper-2, #1b1a20)); }
 .hud-as-tag .hud-as-face { width: 21px; height: 21px; border-radius: 7px; color: var(--as-on); background: var(--md); }
 .hud-as-tries { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
-.hud-as-try { display: flex; align-items: center; gap: 9px; min-height: 38px; margin: 0; padding: 4px 12px 4px 5px; border: 0; border-radius: 12px; font: inherit; font-size: 13px; line-height: 1.4; text-align: start; color: inherit; background: color-mix(in srgb, var(--md) 12%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md) 32%, transparent); cursor: pointer; transition: transform .12s ease-out; }
+.hud-as-try { display: flex; align-items: center; gap: 9px; min-height: 38px; margin: 0; padding: 4px 12px 4px 5px; border: 0; border-radius: 12px; font: inherit; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.4; text-align: start; color: inherit; background: color-mix(in srgb, var(--md) 12%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md) 32%, transparent); cursor: pointer; transition: transform .12s ease-out; }
 .hud-as-try .hud-as-face { width: 27px; height: 27px; border-radius: 8px; background: color-mix(in srgb, var(--md) 24%, var(--hud-paper-2, #1b1a20)); }
 .hud-as-try:active { transform: scale(.98); }
 @media (hover: hover) and (pointer: fine) { .hud-as-try:hover { background: color-mix(in srgb, var(--md) 22%, var(--hud-paper-2, #1b1a20)); } }
 .hud-as-win.is-sheer .hud-as-hero { padding: 14px; border-radius: 22px; background: var(--as-plate); }
 
 /* --- Разговор в цвете --- */
-.hud-as :is(.hud-ask-q, .hud-ask-a) { padding: 9px 12px; font-size: 13px; line-height: 1.5; }
+.hud-as :is(.hud-ask-q, .hud-ask-a) { padding: 9px 12px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5; }
 .hud-as .hud-ask-a:not(.is-error) { border-color: color-mix(in srgb, var(--md) 34%, transparent); background: color-mix(in srgb, var(--md) 9%, var(--hud-paper-2, #1b1a20)); box-shadow: none; }
 .hud-as .hud-ask-a::before { width: 26px; height: 26px; border-radius: 9px; left: -34px; color: var(--as-on); background: var(--md); box-shadow: none; }
 .hud-as .hud-ask-a:not(.is-wait) b { color: color-mix(in srgb, var(--md) 72%, var(--hud-text, #fff)); }
@@ -1001,15 +1001,15 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-tool svg { opacity: .9; }
 
 /* Карточки: у каждого дела свой цвет и подпись. */
-.hud-as-card { --kd: var(--as-model); font-size: 13px; line-height: 1.5; background: color-mix(in srgb, var(--kd) 9%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kd) 38%, transparent); }
+.hud-as-card { --kd: var(--as-model); font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5; background: color-mix(in srgb, var(--kd) 9%, var(--hud-paper-2, #1b1a20)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kd) 38%, transparent); }
 .hud-as-card.is-правка { --kd: var(--as-right); } .hud-as-card.is-лорбук { --kd: var(--as-lore); } .hud-as-card.is-память { --kd: var(--as-mem); } .hud-as-card.is-доступ { --kd: var(--as-quick); } .hud-as-card.is-след { --kd: var(--as-place); } .hud-as-card.is-строка { --kd: var(--as-see); } .hud-as-card.is-фото { --kd: var(--as-pics); } .hud-as-card.is-сообщение { --kd: var(--as-lines); }
 .hud-as-card-head { gap: 9px; }
 .hud-as-card-head > .hud-as-ico { width: 28px; height: 28px; border-radius: 9px; color: var(--as-on); background: var(--kd); }
 .hud-as-card-head > .hud-as-ico svg { width: 17px; height: 17px; }
 .hud-as-head-text { flex: 1 1 auto; min-width: 0; display: grid; }
-.hud-as .hud-as-card-head b { font-size: 13px; }
-.hud-as .hud-as-card-head .hud-as-kind { font-size: 11.5px; font-weight: 700; line-height: 1.35; color: var(--kd); opacity: 1; }
-.hud-as-card .hud-as-btn { min-height: 34px; padding-inline: 13px; border-radius: 10px; font-size: 12.5px; }
+.hud-as .hud-as-card-head b { font-size: calc(13px * var(--hud-fs, 1)); }
+.hud-as .hud-as-card-head .hud-as-kind { font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.35; color: var(--kd); opacity: 1; }
+.hud-as-card .hud-as-btn { min-height: 34px; padding-inline: 13px; border-radius: 10px; font-size: calc(12.5px * var(--hud-fs, 1)); }
 .hud-as-card .hud-as-btn.is-main:not(.is-danger) { color: var(--as-on); background: var(--kd); }
 @media (hover: hover) and (pointer: fine) { .hud-as-card .hud-as-btn.is-main:not(.is-danger, :disabled):hover { background: color-mix(in srgb, var(--kd) 86%, var(--hud-text, #fff)); } }
 .hud-as-card[data-state="отклонено"] { --kd: color-mix(in srgb, var(--hud-text, #e6e6ee) 45%, var(--hud-paper-2, #1b1a20)); }
@@ -1037,33 +1037,33 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 /* Кнопки под сообщением и так в палец: крупнее становится текст. */
 .hud-as-win[data-size="l"] .hud-as-tools { zoom: .88; }
 .hud-as-win[data-size="xl"] .hud-as-tools { zoom: .78; }
-.hud-as-win[data-size="l"] .hud-as-inrow .hud-ask-input { font-size: 16px; }
-.hud-as-win[data-size="xl"] .hud-as-inrow .hud-ask-input { font-size: 18px; }
-.hud-as-win[data-size="l"] .hud-ask-chip { font-size: 13.5px; }
-.hud-as-win[data-size="xl"] .hud-ask-chip { font-size: 15px; }
+.hud-as-win[data-size="l"] .hud-as-inrow .hud-ask-input { font-size: calc(16px * var(--hud-fs, 1)); }
+.hud-as-win[data-size="xl"] .hud-as-inrow .hud-ask-input { font-size: calc(18px * var(--hud-fs, 1)); }
+.hud-as-win[data-size="l"] .hud-ask-chip { font-size: calc(13.5px * var(--hud-fs, 1)); }
+.hud-as-win[data-size="xl"] .hud-ask-chip { font-size: calc(15px * var(--hud-fs, 1)); }
 /* Для тех, кому трудно читать сплошной текст: простой шрифт, воздух между
    буквами, словами и строками, без курсива; абзац под мышью подсвечен. */
 .hud-as-win.is-easy, .hud-as-win.is-easy :is(p, li, b, small, span, label, h3, h4, button, input, textarea, select, summary, mark, del, ins, dt, dd) { font-family: "Atkinson Hyperlegible", "Lexend", "OpenDyslexic", Verdana, "Noto Sans", sans-serif; letter-spacing: .025em; word-spacing: .14em; }
 .hud-as-win.is-easy :is(i, em, cite) { font-style: normal; font-weight: 700; }
-.hud-as-win.is-easy :is(.hud-ask-q, .hud-ask-a, .hud-as-card) { max-width: none; font-size: 14px; line-height: 1.85; }
+.hud-as-win.is-easy :is(.hud-ask-q, .hud-ask-a, .hud-as-card) { max-width: none; font-size: calc(14px * var(--hud-fs, 1)); line-height: 1.85; }
 .hud-as-win.is-easy .hud-as-diff { line-height: 1.85; }
 .hud-as-win.is-easy .hud-ask-a :is(p, ul, ol) { margin-bottom: 16px; max-width: 58ch; }
 .hud-as-win.is-easy .hud-ask-a li { margin: 10px 0; }
 .hud-as-win.is-easy :is(small, .hud-as-note, .hud-as-why, .hud-as-path, .hud-as-foot) { opacity: 1 !important; line-height: 1.65 !important; text-wrap: wrap; }
-.hud-as-win.is-easy :is(.hud-as-ses-last, .hud-as-can li, .hud-as-try) { font-size: 13.5px; line-height: 1.65; }
+.hud-as-win.is-easy :is(.hud-as-ses-last, .hud-as-can li, .hud-as-try) { font-size: calc(13.5px * var(--hud-fs, 1)); line-height: 1.65; }
 .hud-as-win.is-easy .hud-ask-a :is(p, li) { border-radius: 6px; }
 .hud-as-win.is-easy .hud-ask-a :is(p, li).is-reading { background: color-mix(in srgb, var(--md) 22%, transparent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--md) 22%, transparent); }
 @media (hover: hover) and (pointer: fine) { .hud-as-win.is-easy .hud-ask-a :is(p, li):hover { background: color-mix(in srgb, var(--md) 22%, transparent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--md) 22%, transparent); } }
 .hud-as-seg.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hud-as-seg:is(.is-size, .is-two) label { --seg: var(--tab); }
-.hud-as-seg.is-size label:nth-child(1) { font-size: 13px; } .hud-as-seg.is-size label:nth-child(2) { font-size: 15px; } .hud-as-seg.is-size label:nth-child(3) { font-size: 17px; }
+.hud-as-seg.is-size label:nth-child(1) { font-size: calc(13px * var(--hud-fs, 1)); } .hud-as-seg.is-size label:nth-child(2) { font-size: calc(15px * var(--hud-fs, 1)); } .hud-as-seg.is-size label:nth-child(3) { font-size: calc(17px * var(--hud-fs, 1)); }
 .hud-as-win.is-slim .hud-as-seg:is(.is-size, .is-two) { grid-template-columns: minmax(0, 1fr); }
 
 /* Телефон и узкое окно */
 .hud-as-win.is-narrow .hud-as-modes { margin-inline: -14px; }
 .hud-as-win.is-narrow .hud-as-modes-row { padding-inline: 14px; }
 .hud-as-win.is-narrow .hud-as-mode { width: 106px; }
-.hud-as-win.is-narrow :is(.hud-as-field input, .hud-as-field textarea) { font-size: 16px; }
+.hud-as-win.is-narrow :is(.hud-as-field input, .hud-as-field textarea) { font-size: calc(16px * var(--hud-fs, 1)); }
 .hud-as-win.is-slim .hud-as-make { padding: 14px 12px; }
 .hud-as-win.is-slim .hud-as-make-go { grid-template-columns: minmax(0, 1fr); }
 .hud-as-win.is-slim .hud-as-ses-open { gap: 10px; padding-left: 10px; }
@@ -1118,8 +1118,8 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win .hud-ask-a .hud-as-print { margin: 4px 0 9px; border-radius: 11px; overflow: hidden; background: var(--cd-paper); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cd) 30%, transparent); }
 .hud-as-win .hud-ask-a .hud-as-print:last-child { margin-bottom: 2px; }
 .hud-as-win .hud-ask-a .hud-as-print-head { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 4px 0 14px; background: color-mix(in srgb, var(--cd) 15%, transparent); }
-.hud-as-win .hud-ask-a .hud-as-print-head b { flex: 1 1 auto; min-width: 0; font-size: 11.5px; line-height: 1.3; overflow-wrap: anywhere; }
-.hud-as-win .hud-ask-a .hud-as-print-in { --row: 1.6em; position: relative; box-sizing: border-box; padding: 5px 0; font-size: 12px; line-height: var(--row); overflow: hidden; }
+.hud-as-win .hud-ask-a .hud-as-print-head b { flex: 1 1 auto; min-width: 0; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.3; overflow-wrap: anywhere; }
+.hud-as-win .hud-ask-a .hud-as-print-in { --row: 1.6em; position: relative; box-sizing: border-box; padding: 5px 0; font-size: calc(12px * var(--hud-fs, 1)); line-height: var(--row); overflow: hidden; }
 .hud-as-win .hud-ask-a .hud-as-print.is-text .hud-as-print-in { font-size: inherit; }
 .hud-as-win .hud-ask-a .hud-as-print-l { padding: 0 20px; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
 /* Не влезло в строку — продолжение с отступом. */
@@ -1130,7 +1130,7 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win .hud-ask-a .hud-as-print-in::after { right: 5px; }
 @keyframes hud-as-paper { to { transform: translateY(16px); } }
 .hud-as-win .hud-ask-a .hud-as-print.is-long:not(.is-open) .hud-as-print-in { max-height: calc(var(--row) * 9); -webkit-mask: linear-gradient(#000 calc(100% - 3.4em), rgba(0, 0, 0, .12)); mask: linear-gradient(#000 calc(100% - 3.4em), rgba(0, 0, 0, .12)); }
-.hud-as-win .hud-ask-a .hud-as-print-more { display: block; width: 100%; min-height: 34px; margin: 0; padding: 4px 14px; border: 0; border-radius: 0; font: inherit; font-size: 12px; font-weight: 600; text-align: center; color: color-mix(in srgb, var(--cd) 60%, var(--cd-ink)); background: color-mix(in srgb, var(--cd) 8%, transparent); cursor: pointer; }
+.hud-as-win .hud-ask-a .hud-as-print-more { display: block; width: 100%; min-height: 34px; margin: 0; padding: 4px 14px; border: 0; border-radius: 0; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 600; text-align: center; color: color-mix(in srgb, var(--cd) 60%, var(--cd-ink)); background: color-mix(in srgb, var(--cd) 8%, transparent); cursor: pointer; }
 .hud-as-win.is-touch .hud-ask-a .hud-as-print-more { min-height: 44px; }
 .hud-as-win .hud-ask-a .hud-as-print-more:focus-visible { outline: 2px solid var(--cd); outline-offset: -2px; }
 .hud-as-win .hud-ask-a .hud-as-code:is(.is-chip, .is-mark):active { opacity: .8; }

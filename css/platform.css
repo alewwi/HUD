@@ -88,16 +88,17 @@ html.hud-icons-svg .hud-vit.is-pulse::after { content: ''; display: inline-block
    низкое солнце даёт тень длиннее; ночью тень холоднее. Ореол свечения
    (--hud-glow-card) не трогаем: он исходит от самой карточки. Карточка без
    времени класса hud-lit не получает — вид прежний.
-   --light-k — сила света у темы: у плоских тем с жёсткими тенями как частью
-   рисунка (нуар, веб 1.0, киберпанк) свет выключен, чтобы рисунок не
-   «разъезжался». */
+   --light-k — сила света. Настройка по умолчанию выключена, поэтому выбранная
+   руками работает у каждой темы. Одной тени мало: на тёмном фоне чата её не
+   видно, поэтому край карточки со стороны светила ещё и светлеет — днём
+   тёплым, ночью холодным. */
 .hud-os-card.hud-lit {
   --light-k: 1;
   --hud-shadow: var(--hud-glow-card),
     calc(var(--light-dx, 0) * var(--light-k) * 14px) calc((8px + var(--light-dy, 1) * 6px * var(--light-k))) 32px
-    color-mix(in oklch, rgba(0, 0, 0, .18), rgb(40, 70, 140) calc(var(--light-night, 0) * var(--light-k) * 45%));
+    color-mix(in oklch, rgba(0, 0, 0, .18), rgb(40, 70, 140) calc(var(--light-night, 0) * var(--light-k) * 45%)),
+    inset calc(var(--light-dx, 0) * 26px) 3px 22px -8px color-mix(in srgb, color-mix(in srgb, #ffd79a, #9db8ff calc(var(--light-night, 0) * 100%)) calc(var(--light-glow, .5) * 100%), transparent);
 }
-:is(.hud-theme-noir, .hud-theme-web1, .hud-theme-cyberpunk) .hud-os-card.hud-lit { --light-k: 0; --hud-shadow: var(--hud-glow-card), 0 8px 32px rgba(0, 0, 0, .15); }
 
 /* Платформенные эффекты — каждый за своим выключателем (applyThemeColors
    ставит класс, только если браузер умеет).
@@ -118,6 +119,6 @@ html.hud-theme-fade::view-transition-new(root) { animation-duration: .22s; }
 /* 11.3 Скошенные и вогнутые углы — улучшение поверх скругления, только где
    браузер умеет (Chromium 139+); остальные видят прежние скругления. */
 @supports (corner-shape: bevel) {
-  html.hud-corner-shape:is(.hud-theme-cyberpunk, .hud-theme-dieselpunk, .hud-theme-steampunk, .hud-theme-spaceopera) :is(.hud-os-card, .hud-os-card .hud-tab, .hud-os-card .hud-key-item, .hud-os-card .hud-detail-pill) { corner-shape: bevel; }
-  html.hud-corner-shape:is(.hud-theme-medieval, .hud-theme-witch, .hud-theme-vamp) :is(.hud-os-card .hud-tab, .hud-os-card .hud-key-item, .hud-os-card .hud-detail-pill) { corner-shape: scoop; }
+  html.hud-corner-shape:not(.hud-theme-medieval, .hud-theme-witch, .hud-theme-vamp, .hud-theme-fantasy, .hud-theme-voodoo, .hud-theme-academia, .hud-theme-kawaii, .hud-theme-cottage, .hud-theme-teaparty) :is(.hud-os-card, .hud-os-card .hud-tab, .hud-os-card .hud-key-item, .hud-os-card .hud-detail-pill) { corner-shape: bevel; }
+  html.hud-corner-shape:is(.hud-theme-medieval, .hud-theme-witch, .hud-theme-vamp, .hud-theme-fantasy, .hud-theme-voodoo, .hud-theme-academia, .hud-theme-kawaii, .hud-theme-cottage, .hud-theme-teaparty) :is(.hud-os-card .hud-tab, .hud-os-card .hud-key-item, .hud-os-card .hud-detail-pill) { corner-shape: scoop; }
 }

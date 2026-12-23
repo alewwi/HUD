@@ -5,26 +5,28 @@
 // грузится через import() при первом открытии окна (загрузитьКастомизацию):
 // при старте ни окно, ни пример HUD не нужны.
 
-import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.9-species.1';
-import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.9-species.1';
-import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.9-species.1';
-import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.9-species.1';
-import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.9-species.1';
-import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.9-species.1';
-import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.9-species.1';
-import { makeFontOptions } from './fonts.js?v=23.91.9-species.1';
-import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.9-species.1';
-import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.9-species.1';
-import { порядокГрупп } from './tabs-order.js?v=23.91.9-species.1';
-import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.9-species.1';
-import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.9-species.1';
-import { hudБлоки } from './hud-block.js?v=23.91.9-species.1';
-import { parseHUDComplex } from './hud-parser.js?v=23.91.9-species.1';
-import { новыеСверху } from './render/carryover.js?v=23.91.9-species.1';
-import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.91.9-species.1';
-import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.91.9-species.1';
-import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.9-species.1';
-import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.9-species.1';
+import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.10-species.1';
+import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.10-species.1';
+import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.10-species.1';
+import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.10-species.1';
+import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.10-species.1';
+import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.10-species.1';
+import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.10-species.1';
+import { makeFontOptions } from './fonts.js?v=23.91.10-species.1';
+import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.10-species.1';
+import { пометкаВыключено } from './customize-off.js?v=23.91.10-species.1';
+import { задатьХранилищеЗППП } from './render/sti.js?v=23.91.10-species.1';
+import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.10-species.1';
+import { порядокГрупп } from './tabs-order.js?v=23.91.10-species.1';
+import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.10-species.1';
+import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.10-species.1';
+import { hudБлоки } from './hud-block.js?v=23.91.10-species.1';
+import { parseHUDComplex } from './hud-parser.js?v=23.91.10-species.1';
+import { новыеСверху } from './render/carryover.js?v=23.91.10-species.1';
+import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.91.10-species.1';
+import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.91.10-species.1';
+import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.10-species.1';
+import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.10-species.1';
 // Пример HUD на языке интерфейса: английский — в режиме ENG (i18n.js).
 // Язык из таблицы переводчика: английский пример с переведёнными кусками
 // (render/sample-translate.js), пересобирается при смене языка или файла.
@@ -37,16 +39,16 @@ const пример = () => {
   return примерТаблицы;
 };
 const текстПримера = (s) => (ключЯзыкаТаблицы() ? отобразитьСтроку(s, (к) => строкаТаблицы(к) || к) : s);
-import { задатьПримерСемьи } from './render/conception.js?v=23.91.9-species.1';
-import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.9-species.1';
-import { задатьПримерМета } from './sample-meta.js?v=23.91.9-species.1';
-import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.9-species.1';
-import { привязатьИсторию } from './render/intimacy.js?v=23.91.9-species.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.9-species.1';
-import { собратьРисунок } from './render/lazy-svg.js?v=23.91.9-species.1';
-import { attachHelpMarks } from './help.js?v=23.91.9-species.1';
-import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.9-species.1';
-import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.9-species.1';
+import { задатьПримерСемьи } from './render/conception.js?v=23.91.10-species.1';
+import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.10-species.1';
+import { задатьПримерМета } from './sample-meta.js?v=23.91.10-species.1';
+import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.10-species.1';
+import { привязатьИсторию } from './render/intimacy.js?v=23.91.10-species.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.10-species.1';
+import { собратьРисунок } from './render/lazy-svg.js?v=23.91.10-species.1';
+import { attachHelpMarks } from './help.js?v=23.91.10-species.1';
+import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.10-species.1';
+import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.10-species.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyCardUiState, applyThemeColors, getStContextSafe, lastLazyThunks, readCardUiState, renderHUD, saveSettings, РАЗДЕЛИТЕЛИ, РАМКИ_ПОРТРЕТА, УГЛЫ_ШАПКИ, видыМенялись, выбор, перерисоватьКарточкиЧата, путьУзла.
@@ -193,16 +195,16 @@ export function разметкаПанелиТемы() {
             <div class="hud-theme-row" title="«Своё у каждой» — у целей стрелки, у флагов вымпелы, у ключа загнутые углы, возраст крупной цифрой. «Одинаковое» — все секции и пилюли одним видом."><label>Оформление секций:</label>
               <select class="hud-theme-select-input hud-custom-rerender" data-key="pillStyle"><option value="fields"${s.pillStyle !== 'plain' ? ' selected' : ''}>Своё у каждой</option><option value="plain"${s.pillStyle === 'plain' ? ' selected' : ''}>Одинаковое</option></select>
             </div>
-            ${основа.выбор('sectionSkin', 'Стиль секций', 'Как выглядят рамки секций. «Стикеры» есть только на светлых темах: на тёмных они не включаются.', [['', 'Обычный'], ['stickers', 'Стикеры (светлые темы)'], ['moonglass', 'Лунное стекло'], ['ghost', 'Призрачная буква'], ['news', 'Газета'], ['win95', 'Окна 95'], ['mac', 'Ретро-Мак'], ['bujo', 'Бортовой журнал'], ['glass', 'Стекло'], ['evidence', 'Улики'], ['double', 'Двойная тонкая рамка'], ['notebook', 'Тетрадь в клетку'], ['label', 'Этикетка']])}
-            ${основа.выбор('cornerShape', 'Углы', 'Скошенные углы у «механических» тем и вогнутые у готических — где браузер умеет', [['off', 'Скруглённые'], ['on', 'По теме']])}
+            ${основа.выбор('sectionSkin', 'Стиль секций', 'Как выглядят рамки секций. Работают на любой теме.', [['', 'Обычный'], ['stickers', 'Стикеры'], ['moonglass', 'Лунное стекло'], ['ghost', 'Призрачная буква'], ['news', 'Газета'], ['win95', 'Окна 95'], ['mac', 'Ретро-Мак'], ['bujo', 'Бортовой журнал'], ['glass', 'Стекло'], ['evidence', 'Улики'], ['double', 'Двойная тонкая рамка'], ['notebook', 'Тетрадь в клетку'], ['label', 'Этикетка']])}
+            ${основа.выбор('cornerShape', 'Углы', 'Вогнутые углы у готических и уютных тем, скошенные у остальных. Нужен свежий Chrome или Edge (139+): в других браузерах углы остаются скруглёнными', [['off', 'Скруглённые'], ['on', 'По теме']])}
           </div></details>
           <details class="hud-custom-sub hud-smooth"><summary>Мысли и реплики</summary>
           <div class="hud-theme-grid">
             ${основа.выбор('thoughtBrackets', 'Скобки 「」', 'Мысли и реплики в угловых скобках цвета темы вместо курсива и «ёлочки».', [['off', 'Нет'], ['on', 'Да']])}
-            ${основа.выбор('dropCap', 'Буквица у мыслей', 'Первая буква «Мыслей» и «Ключевого» крупная, с переливом цвета темы; текст обтекает её.', [['off', 'Нет'], ['on', 'Да']])}
+            ${основа.выбор('dropCap', 'Буквица у мыслей', 'Первая буква «Мыслей» крупная, цвета темы; текст обтекает её.', [['off', 'Нет'], ['on', 'Да']])}
             ${основа.выбор('crtLines', 'Полосы старого экрана', 'Бегущие строки развёртки и подсветка изнутри на мыслях, репликах и подтексте.', [['off', 'Нет'], ['on', 'Да']])}
             ${основа.выбор('lineWave', 'Волна под репликами', 'Реплики подчёркнуты волнистой линией цвета темы, как маркером.', [['off', 'Нет'], ['on', 'Да']])}
-            ${основа.выбор('lineNotes', 'Ноты у реплик', 'Нота цвета темы в углу «Реплик» и маленькие нотки у каждой фразы (со скобками 「」 — только в углу).', [['off', 'Нет'], ['on', 'Да']])}
+            ${основа.выбор('lineNotes', 'Ноты у реплик', 'Нота цвета темы в углу «Реплик» и маленькие нотки у каждой фразы.', [['off', 'Нет'], ['on', 'Да']])}
           </div></details>
           <details class="hud-custom-sub hud-smooth"><summary>Бумага и печать</summary>
           <div class="hud-theme-grid">
@@ -222,7 +224,7 @@ export function разметкаПанелиТемы() {
           </div></details>
           <details class="hud-custom-sub hud-smooth"><summary>Интерфейс</summary>
           <div class="hud-theme-grid">
-            ${основа.выбор('lightHeadings', 'Светлее тёмные заголовки', 'На тёмных темах слишком тёмные названия секций поднимаются до читаемой яркости, остальные не меняются.', [['off', 'Нет'], ['on', 'Да']])}
+            ${основа.выбор('lightHeadings', 'Светлее тёмные заголовки', 'На тёмных темах слишком тёмные названия секций светлеют, на светлых слишком бледные темнеют. «Авто» светлые темы не трогает.', [['off', 'Нет'], ['on', 'Да']])}
             ${основа.выбор('themedControls', 'Галочки и ползунки по теме', 'В настройках и «Кастомизации» у каждой темы своя галочка (звёзды у Вампира, сердечки у Каваи, соты у Биопанка…) и свой ползунок.', [['on', 'Да'], ['off', 'Обычные']])}
             ${основа.выбор('themedScroll', 'Прокрутка и выделение', 'Ползунок прокрутки в карточке и выделенный текст — цветом темы.', [['on', 'Цвет темы'], ['off', 'Как в Таверне']])}
             ${основа.выбор('genIndicator', 'Плашка «модель пишет HUD»', 'Пока HUD перегенерируется, над карточкой — круги на воде, пластинка и секундомер. Двигаются под курсором или по нажатию.', [['off', 'Нет'], ['on', 'Да']])}
@@ -232,8 +234,8 @@ export function разметкаПанелиТемы() {
           // Цикл в карточке идёт сразу после тела — в «Теле и здоровье».
           + ВИДЫ_БЛОКОВ.filter(б => б.группа === группа && блокДоступен(б)).map((б, i, все) => `<div class="hud-theme-row"><label>${б.поле}:</label>`
             + `<select class="hud-theme-select-input hud-custom-rerender" data-key="${б.ключ}">${Object.entries(доступныеВиды(б)).map(([k, имя], i) => `<option value="${k}"${видБлока(б.ключ) === k ? ' selected' : ''}>${имя}${i || б.новый ? '' : ' (как было)'}</option>`).join('')}</select></div>`
-            + обличьеВида(б)
-            + (б.ключ === 'clothesView' ? основа.выбор('underwearView', 'Бельё', 'Комплект с силуэтами или слоем между кожей и одеждой (если бельё включено в настройках)', [['set', 'Комплект'], ['layer', 'Слоем']]) : '')
+            + пометкаВыключено(б.ключ, б.группа) + обличьеВида(б)
+            + (б.ключ === 'clothesView' ? основа.выбор('underwearView', 'Бельё', 'Комплект с силуэтами или слоем между кожей и одеждой (если бельё включено в настройках)', [['set', 'Комплект'], ['layer', 'Слоем']]) + пометкаВыключено('underwearView') : '')
             // Цикл в карточке идёт после беременности и «После родов» — последним в «Теле и здоровье».
             + (б.ключ === 'postpartumView' ? `<div class="hud-theme-row" title="Как выглядит цикл на карточке: кольцо, календарь или другой вид. Справа видно сразу."><label>Менструальный цикл:</label><select class="hud-theme-select-input hud-custom-rerender" data-key="cycleView">${Object.entries(ВИДЫ_ЦИКЛА).map(([k, имя]) => `<option value="${k}"${(s.cycleView || 'ring') === k ? ' selected' : ''}>${имя}</option>`).join('')}</select></div>` : '')
             // Силуэт карты тела — сразу за видом карты; почерк тела — у дневника тела.
@@ -269,7 +271,7 @@ export function разметкаПанелиТемы() {
             <div class="hud-theme-row" title="Цвет, в который фон карточки переходит к низу."><label>Фон карточки снизу:</label> <input type="color" class="hud-theme-color-input" data-key="cardBgEnd" value="${s.cardBgEnd}"></div>
 
             <!-- БЛОК БЛЮРА И ВСТРОЕННОГО "РЕДАКТОРА" ФОНА -->
-            <div class="hud-theme-row" title="Насколько размыто то, что видно сквозь полупрозрачный фон карточки."><label>Размытие за карточкой:</label> <div class="hud-theme-flex"><input type="range" class="hud-theme-range-input" data-key="backdropBlur" min="0" max="30" value="${s.backdropBlur}"> <span style="font-size:0.8em;opacity:0.7">${s.backdropBlur}px</span></div></div>
+            <div class="hud-theme-row" title="Насколько размыто то, что видно сквозь полупрозрачный фон карточки. На телефоне размытие выключено ради скорости: подвиньте ползунок, и оно включится."><label>Размытие за карточкой:</label> <div class="hud-theme-flex"><input type="range" class="hud-theme-range-input" data-key="backdropBlur" min="0" max="30" value="${s.backdropBlur}"> <span style="font-size:0.8em;opacity:0.7">${s.backdropBlur}px</span></div></div>
             <div class="hud-theme-row" title="Пусто — цвет темы. Свой цвет — нажмите на квадрат."><label>Рамка карточки:</label> <div class="hud-theme-flex"><input type="color" class="hud-theme-color-input" data-key="cardBorderColor" data-auto="accent" value="${s.cardBorderColor || s.accentColor || '#8c5ad2'}"><button type="button" class="hud-theme-auto-btn" data-auto-key="cardBorderColor" title="Вернуть цвет темы">как в теме</button></div></div>
             <div class="hud-theme-row" title="Насколько круглые углы у самой карточки. «Как в теме» — у каждой темы свои углы."><label>Скругление карточки:</label> <div class="hud-theme-flex"><input type="range" class="hud-theme-range-input" data-key="cardRadius" data-empty="12" min="0" max="24" value="${s.cardRadius === '' || s.cardRadius == null ? 12 : s.cardRadius}"> <span style="font-size:0.8em;opacity:0.7">${s.cardRadius === '' || s.cardRadius == null ? 'как в теме' : s.cardRadius + 'px'}</span><button type="button" class="hud-theme-auto-btn" data-auto-key="cardRadius" title="Вернуть скругление темы">как в теме</button></div></div>
             <div class="hud-theme-row" title="Насколько видна своя картинка фона: 0 — не видна, 100 — во всю силу."><label>Видимость картинки фона:</label> <div class="hud-theme-flex"><input type="range" class="hud-theme-range-input" data-key="bgOpacity" min="0" max="100" value="${s.bgOpacity}"> <span style="font-size:0.8em;opacity:0.7">${s.bgOpacity}%</span></div></div>
@@ -324,7 +326,7 @@ export function разметкаПанелиТемы() {
           <div class="hud-theme-grid">
             <div class="hud-theme-row" title="Фон вкладки «Память» идёт переходом: цвет сверху и его плотность."><label>Фон сверху:</label> <div class="hud-theme-flex"><input type="color" class="hud-theme-color-input" data-key="memoryBgStart" value="${s.memoryBgStart}"><input type="range" class="hud-theme-range-input" data-key="memoryBgAlpha" min="0" max="100" value="${s.memoryBgAlpha}"></div></div>
             <div class="hud-theme-row" title="Цвет, в который фон «Памяти» переходит к низу."><label>Фон снизу:</label> <input type="color" class="hud-theme-color-input" data-key="memoryBgEnd" value="${s.memoryBgEnd}"></div>
-            <div class="hud-theme-row" title="Цвет заголовков и рамок во вкладке «Память»."><label>Акцент:</label> <input type="color" class="hud-theme-color-input" data-key="memoryAccent" value="${s.memoryAccent}"></div>
+            <div class="hud-theme-row" title="Цвет заголовков и свечения вкладки «Память»."><label>Акцент:</label> <input type="color" class="hud-theme-color-input" data-key="memoryAccent" value="${s.memoryAccent}"></div>
             <div class="hud-theme-row" title="Сила ореола у блоков «Памяти»."><label>Свечение:</label> <div class="hud-theme-flex"><input type="range" class="hud-theme-range-input" data-key="memoryGlowAlpha" min="0" max="100" value="${s.memoryGlowAlpha}"></div></div>
             <div class="hud-theme-row" title="Насколько размыт фон под блоками «Памяти»."><label>Размытие:</label> <div class="hud-theme-flex"><input type="range" class="hud-theme-range-input" data-key="memoryBlur" min="0" max="30" value="${s.memoryBlur}"><span style="font-size:0.8em;opacity:0.7">${s.memoryBlur}px</span></div></div>
           </div>
@@ -367,9 +369,13 @@ export function разметкаПанелиТемы() {
 // тела — у карты тела («Блоки: Близость»), углы — у секций, свет — у сцены.
 // Группы «Блоки: …» — строки персонажа, затем вкладки в порядке игрока (tabs-order.js).
 const группыПоВкладкам = () => порядокГрупп([...new Set(ВИДЫ_БЛОКОВ.filter(блокДоступен).map(б => б.группа))], settings);
+// Ползунки и цвета применяются стилями на лету, но эти значения читает сама разметка
+// телефона (число уведомлений, контраст значков): без пересборки правка была не видна.
+const НУЖНА_СБОРКА = new Set(['phoneNotifMax', 'accentColor', 'cardBgStart', 'cardBgEnd', 'phoneBgStart', 'phoneBgEnd', 'phoneAccent']);
 const пунктыИнтерфейса = () => [
   основа.выбор('autoAccentText', 'Акцент как текст', 'Если акцент темы плохо читается на фоне карточки (контраст ниже 4,5:1), надписи акцентом чуть темнеют или светлеют. Выбранный цвет не меняется — значок у цвета показывает контраст', [['on', 'Подправлять'], ['off', 'Как выбрано']]),
-  основа.выбор('iconStyle', 'Рисунок значков', 'Как нарисованы значки-рисунки (эмодзи или рисунки — в настройках, «Вид и язык» → «Значки»); «по теме» — пиксель в киберпанке, тушь в нуаре и Японии, округлые в каваи', [['auto', 'По теме'], ['line', 'Линия'], ['duotone', 'Два тона'], ['pixel', 'Пиксель'], ['ink', 'Тушь'], ['rounded', 'Округлые']]),
+  основа.выбор('iconSet', 'Значки', 'Эмодзи или рисунки: только в свёрнутой шапке или по всей карточке', [['header', 'Рисунки в свёрнутой шапке'], ['emoji', 'Эмодзи везде'], ['svg', 'Рисунки везде']]),
+  основа.выбор('iconStyle', 'Рисунок значков', 'Как нарисованы значки. Выбрали рисунок — он включается по всей карточке вместо эмодзи; «по теме» — пиксель в киберпанке, тушь в нуаре и Японии, округлые в каваи', [['auto', 'По теме'], ['line', 'Линия'], ['duotone', 'Два тона'], ['pixel', 'Пиксель'], ['ink', 'Тушь'], ['rounded', 'Округлые']]),
   основа.выбор('containerQueries', 'Узкая карточка', 'Карточка подстраивается под свою ширину, а не только под ширину окна: в узкой колонке чата на большом мониторе выглядит как на телефоне', [['off', 'Как раньше'], ['on', 'По ширине карточки']]),
   основа.выбор('startingStyle', 'Проявление вкладок', 'Плавное проявление средствами браузера вместо анимации (новые Chrome и Edge)', [['off', 'Как раньше'], ['on', 'Новое']]),
   основа.выбор('themeSwitchFade', 'Смена темы', 'Плавное растворение страницы при смене темы', [['off', 'Сразу'], ['on', 'Растворением']]),
@@ -379,6 +385,7 @@ const пунктыСилуэта = () => [
   основа.выбор('silhouetteLook', 'Силуэт карты тела', 'Тон кожи, волосы, сложение и шрамы — из описания внешности; у игрока — ещё «Мой облик» ниже', [['neutral', 'Нейтральный'], ['auto', 'По внешности']]),
   основа.выбор('silhouetteStyle', 'Вид тела на карте', 'Контур — тёмное тело и светящаяся линия цвета темы; тепловизор — тепло растекается по тёмно-синему телу; мягкий объём — тон кожи из описания, тень и свет', [['line', 'Контур'], ['thermal', 'Тепловизор'], ['soft', 'Мягкий объём']]),
   основа.выбор('silhouetteOutlines', 'Очертания на силуэте', 'Только линии — изгиб груди, паховые линии — там, где одежды нет или она это место открывает', [['on', 'Показывать'], ['off', 'Не показывать']]),
+  `<p class="hud-custom-off"><span>Силуэт рисуется в видах карты «Спереди и сзади» и «Спереди» и у игрока, если выбран «Мой облик». Очертания видны там, где нет одежды.</span></p>`,
 ].join('');
 // «Мой облик» — поля одного объекта settings.userLook, под «Блоками: Близость».
 // Обличье эпохи: что эпоха переодела, поштучно — как в эпохе или как в
@@ -432,7 +439,7 @@ function обликИгрока() {
     + пункт('длина', 'Длина', [['', 'Из описания'], ['короткие', 'Короткие'], ['подбородок', 'До подбородка'], ['средние', 'До плеч'], ['длинные', 'Длинные'], ['спина', 'До лопаток'], ['пояс', 'До пояса'], ['бёдра', 'До бёдер'], ['колени', 'До колен'], ['нет', 'Без волос']], облик.длина)
     + пункт('вид', 'Причёска', [['', 'Из описания'], ['гладкие', 'Распущенные'], ['волны', 'Волны'], ['кудри', 'Кудри'], ['пучок', 'Пучок'], ['хвост', 'Хвост'], ['коса', 'Коса'], ['назад', 'Зачёсаны назад']], облик.вид)
     + пункт('сложение', 'Сложение', [['', 'Из описания'], ['хрупкое', 'Хрупкое'], ['среднее', 'Среднее'], ['крепкое', 'Крепкое'], ['пышное', 'Пышное']], облик.сложение)
-    + `</div><div class="hud-theme-presets-note">Силуэт игрока виден в его вкладке во время близости, если «Силуэт карты тела» — «По внешности». Модель ничего нового не пишет.</div></details>`;
+    + `</div><div class="hud-theme-presets-note">Силуэт игрока виден в его вкладке во время близости: если здесь что-то выбрано или «Силуэт карты тела» — «По внешности». Модель ничего нового не пишет.</div></details>`;
 }
 
 // Что показать справа — по очереди: последний HUD из чата, большой
@@ -489,6 +496,9 @@ function источникиПросмотра() {
   const сПлашкой = (данные) => {
     if (!данные) return данные;
     Object.defineProperty(данные, '__пример', { value: true, configurable: true });
+    // Доверие к игроку выросло за ход — чтобы «Сердечки у доверия» было на чём показать.
+    const первый = (данные.characters || [])[0];
+    if (первый && !первый.__сдвигиДоверия) Object.defineProperty(первый, '__сдвигиДоверия', { value: { [игрок]: { d: 3 } }, configurable: true });
     // Фракции примера — со своими выдуманными именами и прошлым ходом, а не с игроком
     // и персонажем из чата; строки — к кому велит настройка «Фракции».
     const ф = пример().ПРИМЕР_ФРАКЦИЙ;
@@ -639,6 +649,8 @@ export function собратьПросмотр(окно) {
     try {
       // У примера свои роды и беременность — до закрытия окна (conception.js).
       задатьПримерСемьи(источник.семья ? источник.семья() : null);
+      // Анализ на ЗППП — тоже свой: иначе близость из примера записалась бы в данные чата.
+      задатьХранилищеЗППП(источник.семья && пример().ПРИМЕР_ЗППП ? пример().ПРИМЕР_ЗППП() : null);
       // И свои данные чата: праздники, ярмарки, подготовка, правила места (sample-meta.js).
       задатьПримерМета(источник.мета ? источник.мета() : null);
       задатьПримерЗаметок(источник.семья && пример().ПРИМЕР_ЗАМЕТОК ? пример().ПРИМЕР_ЗАМЕТОК((() => { try { return getSafeUserName(); } catch (_) { return ''; } })()) : null);
@@ -956,6 +968,7 @@ export function закрытьКастомизацию() {
   // Сообщения за краем — снова как обычно, до перерисовки карточек чата ниже.
   убратьЧатЗаКраем();
   задатьПримерСемьи(null);
+  задатьХранилищеЗППП(null);
   задатьПримерКубика(null);
   задатьПримерЗаметок(null);
   задатьПримерМета(null);
@@ -1192,8 +1205,15 @@ export function открытьКастомизацию() {
       собратьПросмотр(окно);
     });
     окно.addEventListener('change', (e) => {
-      if (!e.target.closest('.hud-custom-rerender')) return;
+      if (!e.target.closest('.hud-custom-rerender') && !НУЖНА_СБОРКА.has(e.target.dataset && e.target.dataset.key)) return;
       основа.видыМенялись = true;
+      // Рисунок значков виден только у рисунков, а не у эмодзи: выбрали рисунок —
+      // включаем и сами рисунки. Вернуть эмодзи — строкой «Значки» рядом.
+      if (e.target.dataset.key === 'iconStyle' && e.target.value !== 'auto' && settings.iconSet !== 'svg') {
+        settings.iconSet = 'svg';
+        document.querySelectorAll('select[data-key="iconSet"]').forEach(п => { п.value = 'svg'; });
+        основа.applyThemeColors(); основа.saveSettings();
+      }
       собратьПросмотр(окно);
       // Плоское окно или «Подробно» — пересобираем саму панель.
       if (e.target.dataset.key === 'customDetailMode') {

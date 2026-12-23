@@ -17,7 +17,7 @@
     linear-gradient(140deg, var(--paper), var(--paper-edge) 205%);
   --serif: Georgia, 'Times New Roman', serif; }
 .hud-mv .m-sheet { container-type: inline-size; position: relative; isolation: isolate; padding: clamp(10px, 4%, 25px);
-  color: var(--ink); background: var(--glass-sheen, none), var(--vellum); overflow-wrap: anywhere; font: 16px/1.51 var(--serif);
+  color: var(--ink); background: var(--glass-sheen, none), var(--vellum); overflow-wrap: anywhere; font: calc(16px * var(--hud-fs, 1))/1.51 var(--serif);
   border: 1px solid var(--paper-edge); box-shadow: 0 8px 20px #1c130d32, var(--glass-plate, 0 0 0 0 transparent); }
 .hud-mv .m-sheet::before, .hud-mv .m-sheet::after { content: ''; position: absolute; pointer-events: none; z-index: -1; }
 /* Таверна красит голый <small> цветом своей темы с прозрачностью .7, а <em>/<i>
@@ -26,8 +26,8 @@
 .hud-mv small { color: inherit; opacity: 1; }
 .hud-mv :is(em, i) { color: inherit; }
 .hud-mv .m-sheet h3, .hud-mv .m-sheet h4, .hud-mv .m-sheet p, .hud-mv .m-sheet dl, .hud-mv .m-sheet dd { margin: 0; }
-.hud-mv .m-sheet h3 { font-size: clamp(20px, 7cqi, 35px); font-weight: 400; line-height: 1.1; }
-.hud-mv .m-sheet h4 { font-size: clamp(16px, 4.5cqi, 24px); line-height: 1.15; }
+.hud-mv .m-sheet h3 { font-size: calc(clamp(20px, 7cqi, 35px) * var(--hud-fs, 1)); font-weight: 400; line-height: 1.1; }
+.hud-mv .m-sheet h4 { font-size: calc(clamp(16px, 4.5cqi, 24px) * var(--hud-fs, 1)); line-height: 1.15; }
 .hud-mv .m-sheet p { margin-top: .36em; }
 .hud-mv .m-sheet small { display: block; font-size: .76em; line-height: 1.4; }
 .hud-mv .m-content { display: grid; gap: 10px; }
@@ -37,7 +37,7 @@
 .hud-mv .m-sheet dd { margin: 0; }
 .hud-mv .m-seal { display: grid; place-items: center; flex: 0 0 35px; width: 35px; aspect-ratio: 1; border-radius: 45% 52% 43% 50%;
   background: radial-gradient(circle at 32% 27%, color-mix(in srgb, var(--wax) 69%, white), var(--wax) 67%, #2f1524 98%);
-  color: #fff7e8; border: 1px solid var(--wax); box-shadow: inset 0 0 0 3px #ffe1b53b, 1px 3px 3px #2a1c1866; font-size: 18px; }
+  color: #fff7e8; border: 1px solid var(--wax); box-shadow: inset 0 0 0 3px #ffe1b53b, 1px 3px 3px #2a1c1866; font-size: calc(18px * var(--hud-fs, 1)); }
 .hud-mv .m-botanical { position: relative; display: grid; place-items: center; width: 100%; max-width: 88px;
   aspect-ratio: 4 / 5; margin: auto; border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
   border-radius: 50% 50% 46% 46%; background: radial-gradient(ellipse, color-mix(in srgb, var(--hud-accent) 20%, transparent), transparent 78%); }
@@ -58,7 +58,7 @@
     radial-gradient(circle at 59% 62%, #79553549, transparent 25%),
     radial-gradient(circle at 47% 47%, #fff0bd, var(--gold) 65%, var(--wax) 96%);
   box-shadow: 0 0 14px color-mix(in srgb, var(--gold) 58%, transparent), inset 0 0 5px #46372355; }
-.hud-mv .m-weekdays, .hud-mv .m-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: clamp(10px, 3cqi, 14px); }
+.hud-mv .m-weekdays, .hud-mv .m-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: calc(clamp(10px, 3cqi, 14px) * var(--hud-fs, 1)); }
 .hud-mv .m-weekdays { border-bottom: 1px solid var(--paper-edge); padding-bottom: 3px; }
 .hud-mv .m-days span { margin: 1px; padding: 1px 0; }
 .hud-mv .m-days span:first-child { grid-column: 2; }
@@ -90,7 +90,7 @@
 .hud-mv .c-lunar-wheel .m-date-list { text-align: start; border-top: 1px solid color-mix(in srgb,var(--gold) 55%, transparent); }
 .hud-mv .c-orrery { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; width: min(142px,100%); min-height: 136px; margin: 12px auto; }
 .hud-mv .c-orbit { position: absolute; inset: 0; border-radius: 50%; border: 4px double var(--gold); outline: 1px dotted var(--gold); outline-offset: 3px; opacity: .65; }
-.hud-mv .c-orbit::before, .hud-mv .c-orbit::after { content: '◆'; position: absolute; top: 50%; color: var(--gold); font-size: 9px; transform: translateY(-50%); }
+.hud-mv .c-orbit::before, .hud-mv .c-orbit::after { content: '◆'; position: absolute; top: 50%; color: var(--gold); font-size: calc(9px * var(--hud-fs, 1)); transform: translateY(-50%); }
 .hud-mv .c-orbit::before { left: 3px; }
 .hud-mv .c-orbit::after { right: 3px; }
 .hud-mv .c-psalter-margins { border: 4px double var(--rubric); }
@@ -126,7 +126,7 @@
 .hud-mv .c-letter { min-width: 0; margin-top: 9px; }
 .hud-mv .c-letter summary { position: relative; cursor: pointer; list-style: none; }
 .hud-mv .c-letter summary::-webkit-details-marker { display: none; }
-.hud-mv .c-letter summary::after { content: '+'; position: absolute; right: 0; top: 0; font-family: system-ui,sans-serif; font-size: 12px; line-height: 1.1; }
+.hud-mv .c-letter summary::after { content: '+'; position: absolute; right: 0; top: 0; font-family: system-ui,sans-serif; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.1; }
 .hud-mv .c-letter[open] summary::after { content: '−'; }
 .hud-mv .c-letter-body { padding-top: 6px; margin-top: 8px; border-top: 1px solid color-mix(in srgb,currentColor 28%,transparent); }
 .hud-mv .c-letter-body small { margin-top: 3px; }
@@ -136,7 +136,7 @@
     linear-gradient(213deg, transparent 58%, #89553833 59%, transparent 60%) top left / 55% 52px no-repeat, var(--vellum);
   border: 1px solid var(--paper-edge); }
 .hud-mv .c-folded-letters summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 13px; }
-.hud-mv .c-unsealed { color: var(--rubric-ink, var(--rubric)); font-size: 23px; }
+.hud-mv .c-unsealed { color: var(--rubric-ink, var(--rubric)); font-size: calc(23px * var(--hud-fs, 1)); }
 .hud-mv .c-courier-book { border-inline: 5px double var(--rubric); }
 .hud-mv .c-courier-book header { display: flex; gap: 8px; align-items: center; color: var(--rubric-ink, var(--rubric)); }
 .hud-mv .c-courier-book .c-letter { border-bottom: 1px dashed var(--rubric); padding: 4px 0 8px; }
@@ -210,7 +210,7 @@
 .hud-mv .m-banner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px; align-items: start;
   border-bottom: 1px solid #e8d6b44a; padding: 8px 0; }
 .hud-mv .m-banner h4 { color: var(--gold); }
-.hud-mv .m-shield { width: 36px; aspect-ratio: .84; display: grid; place-items: center; font-size: 21px;
+.hud-mv .m-shield { width: 36px; aspect-ratio: .84; display: grid; place-items: center; font-size: calc(21px * var(--hud-fs, 1));
   clip-path: polygon(0 0, 100% 0, 100% 65%, 85% 82%, 50% 100%, 15% 82%, 0 65%);
   color: #362119; background: linear-gradient(105deg, var(--gold) 50%, color-mix(in srgb, var(--gold) 58%, var(--wax)) 50%); }
 .hud-mv .m-score { font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--gold); color: var(--gold); }
@@ -230,13 +230,13 @@
     repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 18px), color-mix(in srgb, color-mix(in srgb, #24191c, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent); }
 .hud-mv .m-voice { margin: 0; padding: 8px 11px 8px 26px; position: relative;
   border-left: 1px solid var(--gold); background: #100b1140; }
-.hud-mv .m-voice::before { content: '«'; position: absolute; left: 7px; top: 3px; color: var(--gold); font-size: 22px; }
+.hud-mv .m-voice::before { content: '«'; position: absolute; left: 7px; top: 3px; color: var(--gold); font-size: calc(22px * var(--hud-fs, 1)); }
 .hud-mv .m-voice cite { display: block; color: var(--gold); font-size: .82em; margin-top: 5px; }
 .hud-mv .m-events .m-content { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .hud-mv .m-pennant { padding: 11px 8px 25px; text-align: center; color: #fff2dc; background: linear-gradient(140deg, var(--wax), #301f2a);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 12px), 0 100%);
   border: 2px solid var(--gold); box-shadow: inset 0 0 0 2px #f8d48949; }
-.hud-mv .m-pennant .m-mark { color: var(--gold); font-size: 23px; }
+.hud-mv .m-pennant .m-mark { color: var(--gold); font-size: calc(23px * var(--hud-fs, 1)); }
 .hud-mv .m-pennant small { margin-top: 5px; }
 .hud-mv .w-merlon, .hud-mv .w-herald, .hud-mv .w-triptych, .hud-mv .w-plaque, .hud-mv .w-hearth, .hud-mv .w-fair { margin-bottom: 12px; }
 .hud-mv .w-merlon { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px;
@@ -245,7 +245,7 @@
   background: repeating-linear-gradient(0deg,#f7e8c534 0 1px,transparent 1px 5px), var(--rubric);
   clip-path: polygon(0 0,23% 0,23% 22%,39% 22%,39% 0,61% 0,61% 22%,77% 22%,77% 0,100% 0,100% 38%,84% 46%,84% 100%,16% 100%,16% 46%,0 38%); }
 .hud-mv .w-herald { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 12px; color: var(--gold); border-bottom: 4px double var(--gold); padding-bottom: 9px; }
-.hud-mv .w-herald span { display: grid; place-items: center; width: 37px; aspect-ratio: .82; border: 1px solid var(--gold); font-size: 23px;
+.hud-mv .w-herald span { display: grid; place-items: center; width: 37px; aspect-ratio: .82; border: 1px solid var(--gold); font-size: calc(23px * var(--hud-fs, 1));
   background: linear-gradient(120deg,var(--wax) 45%,#241721 46%);
   clip-path: polygon(0 0,100% 0,100% 71%,50% 100%,0 71%); }
 .hud-mv .m-banner:nth-child(2) .m-shield { background: repeating-linear-gradient(135deg,var(--gold) 0 5px,var(--paper-edge) 5px 9px); }
@@ -272,7 +272,7 @@
   animation: hud-mv-banner-wind 4.6s ease-in-out infinite alternate; }
 .hud-mv .m-banner:nth-child(2) .w-armorial > i { animation-delay: -.8s; }
 .hud-mv .m-banner:nth-child(3) .w-armorial > i { animation-delay: -2.1s; }
-.hud-mv .w-armorial .m-shield { width: min(100%, 39px); font-size: clamp(13px, 5cqi, 24px); }
+.hud-mv .w-armorial .m-shield { width: min(100%, 39px); font-size: calc(clamp(13px, 5cqi, 24px) * var(--hud-fs, 1)); }
 .hud-mv .w-reputation { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; margin-top: 6px; }
 .hud-mv .w-balance { position: relative; height: 8px; border: 1px solid #e5c59270; border-radius: 4px; background: #160e18; }
 .hud-mv .w-balance::before { content: ''; position: absolute; z-index: 1; top: -3px; bottom: -3px; left: 50%; width: 1px; background: #f6e4b4; }
@@ -538,12 +538,12 @@
 .hud-mv .m-sheet .hud-cal [hidden] { display:none!important; }
 .hud-mv .chronicle-loom { display:flex; align-items:center; gap:6px; padding:4px 8px; color:var(--gold); background:linear-gradient(90deg,var(--folio-blue),var(--wax),var(--folio-blue)); border-block:3px double var(--gold); }
 .hud-mv .chronicle-loom i { flex:1; height:12px; background:repeating-linear-gradient(40deg,transparent 0 5px,var(--gold) 6px 7px,transparent 8px 12px),repeating-linear-gradient(-40deg,transparent 0 5px,#cd9182 6px 7px,transparent 8px 12px); }
-.hud-mv .chronicle-loom span { font:24px/1 Georgia; }
+.hud-mv .chronicle-loom span { font:calc(24px * var(--hud-fs, 1))/1 Georgia; }
 .hud-mv .fair-canopy { position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:flex-start; justify-content:space-between; height:84px; margin-top:8px; border:3px double var(--gold); background:radial-gradient(ellipse at bottom,#f8ce81,transparent 55%),linear-gradient(#493253,#ba7171); }
 .hud-mv .fair-canopy::before { content:''; position:absolute; inset:0 0 auto; height:33%; background:repeating-linear-gradient(96deg,var(--folio-red) 0 8%,var(--paper) 8% 16%); mask:radial-gradient(ellipse 50% 100% at top,#000 95%,transparent) 0 0 / 16% 100%; z-index:1; }
 .hud-mv .fair-canopy i { height:110%; width:31%; background:repeating-linear-gradient(76deg,var(--folio-green) 0 10%,#346f6a 15%,var(--folio-green) 22%); clip-path:polygon(0 0,100% 0,60% 37%,24% 64%,34% 100%,0 100%); }
 .hud-mv .fair-canopy i:last-child { transform:scaleX(-1); }
-.hud-mv .fair-canopy b { margin:auto; font:34px Georgia; color:#fff1bc; text-shadow:0 2px 3px #744381; transform-origin:50% -20px; }
+.hud-mv .fair-canopy b { margin:auto; font:calc(34px * var(--hud-fs, 1)) Georgia; color:#fff1bc; text-shadow:0 2px 3px #744381; transform-origin:50% -20px; }
 .hud-mv .stone-hearth { width:min(95%,320px); box-sizing:border-box; padding:12px 14px 6px; border-radius:48% 48% 6px 6px / 30% 30% 6px 6px; border:2px solid #795746; background:repeating-linear-gradient(0deg,transparent 0 9px,#46342e 10px 12px),repeating-linear-gradient(94deg,#a68a6b 0 18px,#665045 20px 22px,#8b705b 23px 36px); }
 .hud-mv .firebox { position:relative; overflow:hidden; height:84px; border-radius:50% 50% 2px 2px / 48% 48% 2px 2px; background:radial-gradient(ellipse at 50% 100%,#e76628,#732f20 32%,#291a21 67%); box-shadow:inset 0 3px 8px #140e12; }
 .hud-mv .coal-bed { position:absolute; inset:78% 17% 4%; border-radius:50%; background:radial-gradient(ellipse,#ffb15a 0 12%,#934022 38%,#352225 68%) 0 0 / 16px 8px; }
@@ -557,7 +557,7 @@
 .hud-mv .fire-sparks { position:absolute; left:48%; bottom:48%; width:2px; height:3px; border-radius:50%; background:#ffdc83; box-shadow:-13px 3px #ffc176,18px -9px #ffd684; }
 .hud-mv .c-psalter-margins .c-marginalia { padding:9px 4px; border-left:0; grid-template-columns:25px minmax(0,1fr); }
 .hud-mv .c-marginalia .psalter-vine { width:auto; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:space-around; background:repeating-linear-gradient(32deg,transparent 0 9px,#b78d5677 10px 11px,transparent 12px 22px),var(--folio-blue); border:3px double var(--gold); color:var(--gold); }
-.hud-mv .psalter-vine em { font:24px Georgia; }
+.hud-mv .psalter-vine em { font:calc(24px * var(--hud-fs, 1)) Georgia; }
 .hud-mv .c-psalter-margins .m-drop::first-letter { background:var(--folio-red); color:#ffe4a3; border-color:var(--gold); }
 .hud-mv .c-folded-letters .silk-head { color:var(--gold); border-bottom:3px double currentColor; padding-bottom:8px; }
 .hud-mv .silk-ribbon { padding:8px 3px 5px 12px; background:linear-gradient(90deg,transparent 13px,var(--gold) 14px,var(--folio-red) 16px 22px,var(--gold) 24px,transparent 25px); }
@@ -589,7 +589,7 @@
 .hud-mv [data-phase="вечер"] .valley-orb { transform:translateY(19px); }
 .hud-mv .castle-valley svg { width:100%; display:block; }
 .hud-mv .m-meanwhile .valley-head { display:block; padding:0; position:relative; overflow:hidden; border:3px double var(--gold); }
-.hud-mv .m-meanwhile .valley-head h3 { position:absolute; bottom:0; left:50%; transform:translateX(-50%); white-space:nowrap; background:linear-gradient(90deg,#192f37ec,#263d43fa,#192f37ec); color:var(--gold); padding:3px 14px; font-size:clamp(15px,4.2cqi,25px); border:1px solid var(--gold); border-bottom:0; }
+.hud-mv .m-meanwhile .valley-head h3 { position:absolute; bottom:0; left:50%; transform:translateX(-50%); white-space:nowrap; background:linear-gradient(90deg,#192f37ec,#263d43fa,#192f37ec); color:var(--gold); padding:3px 14px; font-size:calc(clamp(15px,4.2cqi,25px) * var(--hud-fs, 1)); border:1px solid var(--gold); border-bottom:0; }
 @media (prefers-reduced-motion:no-preference) {
   .hud-mv .valley-flag { transform-box:fill-box; transform-origin:left center; animation:hud-mv-banner-wind 3.4s ease-in-out infinite alternate; }
   .hud-mv .valley-cloud { animation:hud-mv-valley-clouds 18s ease-in-out infinite alternate; }
@@ -608,7 +608,7 @@
 .hud-mv .arc-sheet summary { cursor:pointer;display:flex;align-items:center;gap:14px }
 .hud-mv .arc-sheet details[open] section { padding:8px;border-top:1px dotted var(--silver) }
 .hud-mv .arc-art { position:relative;isolation:isolate;display:grid;place-items:center;height:78px;overflow:hidden;color:var(--gem) }
-.hud-mv .arc-art b { position:relative;z-index:1;font:42px/1 Georgia;color:var(--silver);text-shadow:0 0 14px var(--gem) }
+.hud-mv .arc-art b { position:relative;z-index:1;font:calc(42px * var(--hud-fs, 1))/1 Georgia;color:var(--silver);text-shadow:0 0 14px var(--gem) }
 .hud-mv .arc-art i { position:absolute;left:50%;top:50%;width:64px;height:64px;box-sizing:border-box;border:1px solid currentColor;transform:translate(-50%,-50%) rotate(30deg) }
 .hud-mv .arc-art i:last-child { width:45px;height:45px;transform:translate(-50%,-50%) rotate(-20deg) }
 .hud-mv .arc-art.orbits, .hud-mv .arc-art.constellation, .hud-mv .arc-art.beacon { background:radial-gradient(circle at 22% 30%,#fff1ca 1px,transparent 2px) 0 0 / 61px 39px,linear-gradient(130deg,#181835,var(--deep),#383b65) }
@@ -634,14 +634,14 @@
 .hud-mv .basalt i { width:24px;height:47px }
 .hud-mv .arc-ribbon article { background:linear-gradient(95deg,#633751,#935b75 45%,#684059);margin-inline:6%;border-block:4px double var(--silver) }
 .hud-mv .ribbon { height:28px }
-.hud-mv .ribbon b { font-size:24px }
+.hud-mv .ribbon b { font-size:calc(24px * var(--hud-fs, 1)) }
 .hud-mv .ribbon i { width:70%;height:1px }
 .hud-mv .arc-amber figure { display:flow-root;background:#6e492c44 }
 .hud-mv .amber { background:radial-gradient(ellipse at 34% 25%,#ffe2a2,#ae6936 50%,#533327);border-radius:48% 54% 43% 49% }
 .hud-mv .amber i { border-radius:50% }
 .hud-mv .arc-chain figure { display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center }
 .hud-mv .chain { height:86px;background:repeating-radial-gradient(ellipse at center,#0000 0 4px,var(--silver) 5px,#0000 6px) center/8px 13px repeat-y }
-.hud-mv .chain b { background:var(--deep);border:3px double;border-radius:50%;font-size:28px }
+.hud-mv .chain b { background:var(--deep);border:3px double;border-radius:50%;font-size:calc(28px * var(--hud-fs, 1)) }
 .hud-mv .arc-beacon article { border-left:3px solid var(--gem) }
 .hud-mv .beacon i { border-radius:50% 0;width:43px;height:43px }
 .hud-mv .arc-constellation article { border-left:1px dashed var(--gem) }
@@ -929,7 +929,7 @@
 .hud-mv .m-sheet p, .hud-mv .m-sheet dd, .hud-mv .m-sheet blockquote { text-wrap: pretty; hyphens: auto; }
 
 /* Заголовок раздела: книжная антиква, буквица в цвет рубрики. */
-.hud-mv .m-sheet h3 { font-family: var(--mv-f-head); font-weight: 600; letter-spacing: .012em; font-size: clamp(22px, 7.6cqi, 38px); }
+.hud-mv .m-sheet h3 { font-family: var(--mv-f-head); font-weight: 600; letter-spacing: .012em; font-size: calc(clamp(22px, 7.6cqi, 38px) * var(--hud-fs, 1)); }
 .hud-mv .m-sheet:not(.arc-sheet) > h3::first-letter, .hud-mv .m-sheet:not(.arc-sheet) > header h3::first-letter { font-weight: 700; }
 .hud-mv .arc-sheet h3 { font-family: var(--mv-f-caps); font-variant: normal; font-weight: 600; letter-spacing: .07em;
   text-shadow: 0 0 14px color-mix(in srgb, var(--gem) 45%, transparent); }
@@ -937,7 +937,7 @@
 /* Заголовок записи: полужирный Cormorant чуть крупнее — Georgia жирным тяжелее. */
 .hud-mv .m-sheet h4, .hud-mv .m-sheet .c-route b, .hud-mv .m-sheet .silk-packet summary b, .hud-mv .m-sheet .c-letter-slot b {
   font-family: var(--mv-f-head); font-weight: 700; letter-spacing: .006em; line-height: 1.12; }
-.hud-mv .m-sheet h4 { font-size: clamp(18px, 5.2cqi, 27px); }
+.hud-mv .m-sheet h4 { font-size: calc(clamp(18px, 5.2cqi, 27px) * var(--hud-fs, 1)); }
 .hud-mv .m-sheet :is(.c-route, .silk-packet summary, .c-letter-slot) b { font-size: 1.14em; }
 .hud-mv .m-meanwhile .m-scene h4 { font-variant: normal; font-family: var(--mv-f-caps); letter-spacing: .03em; }
 
@@ -966,7 +966,7 @@
   --pill: var(--mv-t-ink);
   display: inline-flex; align-items: center; gap: .48em; width: fit-content; max-width: 100%; min-width: 0;
   margin: 4px 0 2px; padding: .16em .78em .2em .62em; vertical-align: middle;
-  font: 700 13.5px/1.2 var(--mv-f-caps); letter-spacing: .06em; font-style: normal; font-variant: normal; text-transform: none;
+  font: 700 calc(13.5px * var(--hud-fs, 1))/1.2 var(--mv-f-caps); letter-spacing: .06em; font-style: normal; font-variant: normal; text-transform: none;
   color: color-mix(in srgb, var(--pill) 18%, currentColor);
   background: linear-gradient(180deg, color-mix(in srgb, var(--pill) 22%, transparent), color-mix(in srgb, var(--pill) 9%, transparent));
   border: 1px solid color-mix(in srgb, var(--pill) 58%, transparent); border-radius: 999px;
@@ -1020,8 +1020,8 @@
   .hud-mv .arc-sheet summary { gap: 8px; }
   .hud-mv .arc-sheet summary .arc-emblem { width: 34px; height: 34px; }
   .hud-mv .arc-sheet details { padding: 9px 8px; }
-  .hud-mv .arc-sheet h3 { font-size: 19px; letter-spacing: .015em; }
-  .hud-mv .m-sheet :is(small, b, dt, span).m-pill { font-size: 12.5px; padding: .14em .6em .17em .5em; letter-spacing: .05em; }
+  .hud-mv .arc-sheet h3 { font-size: calc(19px * var(--hud-fs, 1)); letter-spacing: .015em; }
+  .hud-mv .m-sheet :is(small, b, dt, span).m-pill { font-size: calc(12.5px * var(--hud-fs, 1)); padding: .14em .6em .17em .5em; letter-spacing: .05em; }
   .hud-mv .m-sheet :is(.m-when, .m-where, .m-kind, .m-from) { letter-spacing: .03em; }
 }
 
@@ -1209,7 +1209,7 @@
   border-bottom: 3px double var(--bronze);
   margin-bottom: 15px;
 }
-.hud-mv .tavern-board-head span { font-size: clamp(14px, 6cqi, 26px); }
+.hud-mv .tavern-board-head span { font-size: calc(clamp(14px, 6cqi, 26px) * var(--hud-fs, 1)); }
 .hud-mv .tavern-board-head span:last-child { transform: scaleX(-1); }
 .hud-mv .tavern-notices { display: grid; gap: 12px; }
 .hud-mv .tavern-notice {
@@ -1273,14 +1273,14 @@
   .hud-mv .tavern-notice summary {
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 6px;
-    font-size: 14px;
+    font-size: calc(14px * var(--hud-fs, 1));
     line-height: 1.3;
   }
   .hud-mv .tavern-seal {
     position: absolute;
     inset: 6px 8px auto auto;
     width: 18px;
-    font-size: 11px;
+    font-size: calc(11px * var(--hud-fs, 1));
   }
   .hud-mv .tavern-notice summary small { padding-inline-end: 22px; }
 }
@@ -1564,7 +1564,7 @@
 /* Стекло календаря: «сегодня» и время дела — светлые и плотные (у кожи эпохи они рубрикой,
    тёмно-красной для пергамента, на тёмном стекле их было не прочесть). */
 .hud-mv :is(.m-sheet, .arc-sheet) .hud-cal .hud-cal-day.is-today b { color: color-mix(in srgb, var(--hud-accent) 30%, #ffe4bd) !important; font-weight: 700 !important; }
-.hud-mv :is(.m-sheet, .arc-sheet) .hud-cal .hud-cal-ev-time { color: color-mix(in srgb, var(--hud-accent) 26%, #ffdcab) !important; font-weight: 700; font-size: 13px; font-variant-numeric: lining-nums tabular-nums; }
+.hud-mv :is(.m-sheet, .arc-sheet) .hud-cal .hud-cal-ev-time { color: color-mix(in srgb, var(--hud-accent) 26%, #ffdcab) !important; font-weight: 700; font-size: calc(13px * var(--hud-fs, 1)); font-variant-numeric: lining-nums tabular-nums; }
 /* Ярлыки на шнурке: подложка темнее — у серого и бледного акцента воск выходил средним, и заголовок на телефоне тонул. */
 .hud-mv .c-tied-tags { background: var(--glass-sheen, none), repeating-linear-gradient(103deg, #fff5ca14 0 1px, transparent 2px 6px), linear-gradient(155deg, color-mix(in srgb, color-mix(in srgb, var(--wax) 58%, #1a1014) var(--mv-alpha), transparent), color-mix(in srgb, #241618 var(--mv-alpha), transparent)); }
 /* Чародейский календарь: стекло на тёмной основе, как у средневекового, — на светлом

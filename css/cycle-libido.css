@@ -16,14 +16,14 @@
 .hud-libido-plot .lib-adj { border: 1.2px dashed var(--hud-text, #e6e6ee); }
 .hud-libido-plot .lib-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: #fff; border: 1.4px solid var(--phase, var(--hud-accent, #d96a8a)); }
 .hud-libido-svg .lib-seg { opacity: .8; }
-.hud-libido-text { margin: 0; font-size: 11.5px; color: var(--hud-text-muted, #a8a5ad); }
+.hud-libido-text { margin: 0; font-size: calc(11.5px * var(--hud-fs, 1)); color: var(--hud-text-muted, #a8a5ad); }
 .hud-libido-text b { color: var(--hud-text, #e6e6ee); font-weight: 600; }
 
 /* Оформление — языком видов блоков: значок пламени, заливка под линией
    градиентом цвета фазы, свечение линии и сегодняшней точки. */
-.hud-libido-title { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--phase, var(--hud-accent, #d96a8a)) 45%, var(--ink-hi, #fff)); }
+.hud-libido-title { display: inline-flex; align-items: center; gap: 6px; font-size: calc(10.5px * var(--hud-fs, 1)); letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--phase, var(--hud-accent, #d96a8a)) 45%, var(--ink-hi, #fff)); }
 .hud-libido-title .hud-v-ico { width: 14px; height: 14px; filter: drop-shadow(0 0 3px var(--phase, var(--hud-accent, #d96a8a))); }
-.hud-libido-title em { font-style: normal; color: inherit; letter-spacing: .04em; text-transform: none; font-size: 11px; padding: 0 8px; border-radius: var(--hud-r-chip);
+.hud-libido-title em { font-style: normal; color: inherit; letter-spacing: .04em; text-transform: none; font-size: calc(11px * var(--hud-fs, 1)); padding: 0 8px; border-radius: var(--hud-r-chip);
   background: color-mix(in srgb, var(--phase, var(--hud-accent, #d96a8a)) 20%, transparent); border: 1px solid color-mix(in srgb, var(--phase, var(--hud-accent, #d96a8a)) 40%, transparent); }
 .hud-libido-svg { color: var(--phase, var(--hud-accent, #d96a8a)); }
 .hud-libido-svg .lib-area { fill: url(#hud-lib-fill); stroke: none; }

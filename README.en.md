@@ -767,7 +767,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.9-species.1**
+Test branch `species` — **23.91.10-species.1**
+
+- A big check of Customization: fonts, text size, decorations and colors work in any theme and any block view, and switched-off blocks say where to switch them on.
 
 - You can stop a picture with the “Stop” button, photos replace initials in every block view, and “Glass” in Customization works again.
 

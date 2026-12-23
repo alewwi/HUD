@@ -68,12 +68,12 @@
 /* Дата хода — рамкой, как в ежедневном логе (вместо значка шапки). */
 .hud-theme-bujo .hud-header::after {
   content: var(--hud-dateline, ''); width: auto; height: auto; right: 38px; opacity: .85; background: none; rotate: 2deg;
-  padding: 3px 7px; border: 1.5px solid var(--hud-text); font: 700 11px/1.2 'Courier New', monospace; letter-spacing: .06em; color: var(--hud-text); white-space: nowrap;
+  padding: 3px 7px; border: 1.5px solid var(--hud-text); font: 700 calc(11px * var(--hud-fs, 1))/1.2 'Courier New', monospace; letter-spacing: .06em; color: var(--hud-text); white-space: nowrap;
 }
 .hud-theme-bujo .hud-header-text { padding-right: 120px; }
 /* Номер страницы внизу. */
 .hud-theme-bujo .hud-tabs-body { position: relative; padding-bottom: 24px !important; }
-.hud-theme-bujo .hud-tabs-body::before { content: '— 042 —'; position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 11px 'Courier New', monospace; letter-spacing: .3em; color: var(--hud-text-muted); pointer-events: none; }
+.hud-theme-bujo .hud-tabs-body::before { content: '— 042 —'; position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: calc(11px * var(--hud-fs, 1)) 'Courier New', monospace; letter-spacing: .3em; color: var(--hud-text-muted); pointer-events: none; }
 /* Значки темы: перо и закладка. */
 .hud-theme-bujo .hud-body::after { background-image: url('../../img/scene/bujo/pen.svg'); }
 .hud-theme-bujo .hud-world-section::after { background-image: url('../../img/scene/bujo/bookmark.svg'); }

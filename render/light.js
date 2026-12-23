@@ -55,12 +55,13 @@ export function минутыИзВремени(т) {
 }
 
 /**
- * Переменные карточки для настройки lightFollowsTime. 'subtle' — 30% силы.
+ * Переменные карточки для настройки lightFollowsTime. 'subtle' — половина силы.
  * Возвращает строку для style="" или ''.
  */
 export function переменныеСвета(свет, режим) {
   if (!свет || (режим !== 'subtle' && режим !== 'full')) return '';
-  const k = режим === 'subtle' ? 0.3 : 1;
+  // «Слегка» было 0,3: тень сдвигалась на четыре точки, и настройка казалась сломанной.
+  const k = режим === 'subtle' ? 0.5 : 1;
   const f = (v) => (Math.round(v * 1000) / 1000).toString();
-  return `--light-dx:${f(свет.dx * k)};--light-dy:${f(свет.dy)};--light-warm:${f(свет.тёплота * k)};--light-night:${f(свет.ночь * k)};`;
+  return `--light-dx:${f(свет.dx * k)};--light-dy:${f(свет.dy)};--light-warm:${f(свет.тёплота * k)};--light-night:${f(свет.ночь * k)};--light-glow:${f(0.62 * k)};`;
 }

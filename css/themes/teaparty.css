@@ -95,7 +95,7 @@
 .hud-theme-teaparty .hud-twist { position: relative; overflow: visible !important; border: 1.5px dashed var(--tp-pink) !important; }
 .hud-theme-teaparty .hud-twist::after {
   content: 'ВЫПЕЙ МЕНЯ'; position: absolute; right: 118px; top: -13px; z-index: 3; padding: 4px 9px 4px 16px; pointer-events: none;
-  font: 700 9.5px/1 Georgia, serif; letter-spacing: .12em; color: var(--tp-plum); background: radial-gradient(circle at 7px 50%, var(--tp-paper) 0 2.2px, var(--tp-gold-d) 2.6px 3.4px, transparent 3.8px), #ffe7cb;
+  font: 700 calc(9.5px * var(--hud-fs, 1))/1 Georgia, serif; letter-spacing: .12em; color: var(--tp-plum); background: radial-gradient(circle at 7px 50%, var(--tp-paper) 0 2.2px, var(--tp-gold-d) 2.6px 3.4px, transparent 3.8px), #ffe7cb;
   border: 1px solid var(--tp-gold-d); clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%); rotate: 6deg;
 }
 /* Значки темы: чашка и чайник. */

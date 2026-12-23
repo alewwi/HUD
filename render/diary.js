@@ -6,13 +6,13 @@
 // index.js импортирует отсюда только buildDiaryHTML и hudHasMeaningfulDiary —
 // остальное экспортируется для тестов и внутренних нужд домена.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.9-species.1';
-import { settings } from '../settings.js?v=23.91.9-species.1';
-import { ико } from './view-icons.js?v=23.91.9-species.1';
-import { английский } from '../i18n.js?v=23.91.9-species.1';
-import { видБлока } from './views.js?v=23.91.9-species.1';
-import { кружокФото } from '../avatars.js?v=23.91.9-species.1';
-import { видДневника, видДневникаТела } from './views-diary.js?v=23.91.9-species.1';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.10-species.1';
+import { settings } from '../settings.js?v=23.91.10-species.1';
+import { ико } from './view-icons.js?v=23.91.10-species.1';
+import { английский } from '../i18n.js?v=23.91.10-species.1';
+import { видБлока } from './views.js?v=23.91.10-species.1';
+import { кружокФото } from '../avatars.js?v=23.91.10-species.1';
+import { видДневника, видДневникаТела } from './views-diary.js?v=23.91.10-species.1';
 
 // Дневник: словарь эмоциональных синонимов. Раньше всё сводилось к
 // четырём темам (sad / angry / panic / neutral) — «скука», «презрение»,
@@ -540,7 +540,11 @@ export function buildBodyDiaryHTML(items, uid, isChecked, накалАвтора
       const e = (entry && typeof entry === 'object') ? entry : { text: String(entry || '') };
       const author = пустоеПоле(e.author) ? '' : e.author, mood = пустоеПоле(e.mood) ? '' : e.mood;
       const н = typeof накалАвтора === 'function' ? (накалАвтора(author) || {}) : {};
-      return { автор: author, время: пустоеПоле(e.time) ? '' : e.time, текст: renderDiaryText(e.text || ''), настроение: mood, накал: почеркЗаписи({ ...н, mood, text: e.text || '' }) };
+      const накал = почеркЗаписи({ ...н, mood, text: e.text || '' });
+      // «Почерк тела» — и в этих видах: строка записи наклоняется и дышит по накалу.
+      const р = settings.bodyDiaryHand === 'on' && накал !== 'calm' ? ритмПочерка(e.text || '') : null;
+      const слова = renderDiaryText(e.text || '');
+      return { автор: author, время: пустоеПоле(e.time) ? '' : e.time, текст: р ? `<span class="hud-body-hand" data-hand="${накал}" style="--h-tilt:${р.наклон}deg;--h-rise:${р.подъём}px">${слова}</span>` : слова, настроение: mood, накал };
     });
     const свой = видДневникаТела(записи, вид);
     if (свой) return html.replace('hud-body-diary', 'hud-body-diary is-alt') + свой + `</div></div>`;
