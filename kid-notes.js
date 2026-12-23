@@ -13,12 +13,12 @@
 //     подгузник — и недосып того, кто его растит.
 // Сроки и даты вех — render/milestones.js, возраст и нужды — render/babies.js.
 
-import { settings } from './settings.js?v=23.91.10';
-import { flattenFieldValue } from './utils.js?v=23.91.10';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.91.10';
-import { вместеПоМесту, последниеТекстыЧата } from './hud-snapshot.js?v=23.91.10';
-import { возрастыДетей, нужды } from './render/babies.js?v=23.91.10';
-import { состояниеВех, следитьЗаМалышами, вехиСюжета, семяМалыша, кубик } from './render/milestones.js?v=23.91.10';
+import { settings } from './settings.js?v=23.91.11';
+import { flattenFieldValue } from './utils.js?v=23.91.11';
+import { упомянутВТексте, namesLikelySame } from './names.js?v=23.91.11';
+import { вместеПоМесту, последниеТекстыЧата } from './hud-snapshot.js?v=23.91.11';
+import { возрастыДетей, нужды } from './render/babies.js?v=23.91.11';
+import { состояниеВех, следитьЗаМалышами, вехиСюжета, семяМалыша, кубик } from './render/milestones.js?v=23.91.11';
 
 const ДЕНЬ = 864e5;
 const строкой = (v) => { const s = String(flattenFieldValue(v) ?? '').trim(); return /^(?:empty|none|null|nc|нет|пусто|[—–-])$/i.test(s) ? '' : s; };

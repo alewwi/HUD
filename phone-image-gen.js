@@ -1,16 +1,16 @@
 // TavernOS HUD © 2026 alewwi — GNU AGPL-3.0, see LICENSE and NOTICE.md.
-import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.10';
-import { settings } from './settings.js?v=23.91.10';
-import { генераторФото, обновитьКнопкиФото, людиФото, ктоБудет, описаниеДляФорка, связьФото } from './photo-engine.js?v=23.91.10';
-import { обликКадра, людиКарточки, окружениеХода } from './photo-origin.js?v=23.91.10';
-import { естьЧеловек, тотЖе, сверкаИмён, годныйПромпт } from './photo-prompt.js?v=23.91.10';
-import { разделЛюдей } from './photo-cast.js?v=23.91.10';
-import { разделПромпта } from './photo-options.js?v=23.91.10';
-import { окноПоверх } from './photo-window.js?v=23.91.10';
-import { т } from './i18n.js?v=23.91.10';
-import { имяИгрока } from './phone-owner.js?v=23.91.10';
+import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.11';
+import { settings } from './settings.js?v=23.91.11';
+import { генераторФото, обновитьКнопкиФото, людиФото, ктоБудет, описаниеДляФорка, связьФото } from './photo-engine.js?v=23.91.11';
+import { обликКадра, людиКарточки, окружениеХода } from './photo-origin.js?v=23.91.11';
+import { естьЧеловек, тотЖе, сверкаИмён, годныйПромпт } from './photo-prompt.js?v=23.91.11';
+import { разделЛюдей } from './photo-cast.js?v=23.91.11';
+import { разделПромпта } from './photo-options.js?v=23.91.11';
+import { окноПоверх } from './photo-window.js?v=23.91.11';
+import { т } from './i18n.js?v=23.91.11';
+import { имяИгрока } from './phone-owner.js?v=23.91.11';
 
-import { имяФайлаСнимка } from './user-chat.js?v=23.91.10';
+import { имяФайлаСнимка } from './user-chat.js?v=23.91.11';
 
 export { обликКадра, людиКарточки };
 

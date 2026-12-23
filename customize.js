@@ -5,28 +5,28 @@
 // грузится через import() при первом открытии окна (загрузитьКастомизацию):
 // при старте ни окно, ни пример HUD не нужны.
 
-import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.10';
-import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.10';
-import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.10';
-import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.10';
-import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.10';
-import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.10';
-import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.10';
-import { makeFontOptions } from './fonts.js?v=23.91.10';
-import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.10';
-import { пометкаВыключено } from './customize-off.js?v=23.91.10';
-import { задатьХранилищеЗППП } from './render/sti.js?v=23.91.10';
-import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.10';
-import { порядокГрупп } from './tabs-order.js?v=23.91.10';
-import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.10';
-import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.10';
-import { hudБлоки } from './hud-block.js?v=23.91.10';
-import { parseHUDComplex } from './hud-parser.js?v=23.91.10';
-import { новыеСверху } from './render/carryover.js?v=23.91.10';
-import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.91.10';
-import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.91.10';
-import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.10';
-import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.10';
+import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.11';
+import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.11';
+import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.11';
+import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.11';
+import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.11';
+import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.11';
+import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.11';
+import { makeFontOptions } from './fonts.js?v=23.91.11';
+import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.11';
+import { пометкаВыключено } from './customize-off.js?v=23.91.11';
+import { задатьХранилищеЗППП } from './render/sti.js?v=23.91.11';
+import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.11';
+import { порядокГрупп } from './tabs-order.js?v=23.91.11';
+import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.11';
+import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.11';
+import { hudБлоки } from './hud-block.js?v=23.91.11';
+import { parseHUDComplex } from './hud-parser.js?v=23.91.11';
+import { новыеСверху } from './render/carryover.js?v=23.91.11';
+import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.91.11';
+import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.91.11';
+import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.11';
+import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.11';
 // Пример HUD на языке интерфейса: английский — в режиме ENG (i18n.js).
 // Язык из таблицы переводчика: английский пример с переведёнными кусками
 // (render/sample-translate.js), пересобирается при смене языка или файла.
@@ -39,16 +39,16 @@ const пример = () => {
   return примерТаблицы;
 };
 const текстПримера = (s) => (ключЯзыкаТаблицы() ? отобразитьСтроку(s, (к) => строкаТаблицы(к) || к) : s);
-import { задатьПримерСемьи } from './render/conception.js?v=23.91.10';
-import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.10';
-import { задатьПримерМета } from './sample-meta.js?v=23.91.10';
-import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.10';
-import { привязатьИсторию } from './render/intimacy.js?v=23.91.10';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.10';
-import { собратьРисунок } from './render/lazy-svg.js?v=23.91.10';
-import { attachHelpMarks } from './help.js?v=23.91.10';
-import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.10';
-import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.10';
+import { задатьПримерСемьи } from './render/conception.js?v=23.91.11';
+import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.11';
+import { задатьПримерМета } from './sample-meta.js?v=23.91.11';
+import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.11';
+import { привязатьИсторию } from './render/intimacy.js?v=23.91.11';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.11';
+import { собратьРисунок } from './render/lazy-svg.js?v=23.91.11';
+import { attachHelpMarks } from './help.js?v=23.91.11';
+import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.11';
+import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.11';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyCardUiState, applyThemeColors, getStContextSafe, lastLazyThunks, readCardUiState, renderHUD, saveSettings, РАЗДЕЛИТЕЛИ, РАМКИ_ПОРТРЕТА, УГЛЫ_ШАПКИ, видыМенялись, выбор, перерисоватьКарточкиЧата, путьУзла.

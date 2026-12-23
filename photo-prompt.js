@@ -3,9 +3,9 @@
 // Промпт снимка телефона: кто попадает в кадр, какой вопрос уходит текстовой
 // модели и что из её ответа годится генератору. Только логика — без сети и DOM
 // (tests/photo-engine.mjs). Рисуют photo-drawers.js, всё вместе водит photo-engine.js.
-import { т } from './i18n.js?v=23.91.10';
-import { упомянутВТексте, namesLikelySame, transliterateCyrillic } from './names.js?v=23.91.10';
-import { имяБезПриставки } from './utils.js?v=23.91.10';
+import { т } from './i18n.js?v=23.91.11';
+import { упомянутВТексте, namesLikelySame, transliterateCyrillic } from './names.js?v=23.91.11';
+import { имяБезПриставки } from './utils.js?v=23.91.11';
 
 const строка = v => String(v ?? '').trim();
 const КИРИЛЛИЦА = /\p{Script=Cyrillic}/u;

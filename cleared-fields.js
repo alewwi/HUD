@@ -11,8 +11,8 @@
 // сейчас есть в сюжете (сны после пробуждения возвращать незачем).
 // Игрок вписал в поле новое значение или вернул прежнее — метка снимается.
 
-import { namesLikelySame } from './names.js?v=23.91.10';
-import { наСдвигСвайпов, новыйСвайп } from './chat-shift.js?v=23.91.10';
+import { namesLikelySame } from './names.js?v=23.91.11';
+import { наСдвигСвайпов, новыйСвайп } from './chat-shift.js?v=23.91.11';
 
 const КЛЮЧ = 'tavernosHudCleared';
 export const ИГРОК = '@user';
