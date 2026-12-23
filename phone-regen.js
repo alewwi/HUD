@@ -7,7 +7,8 @@
 // место прежних, а всё остальное в блоке остаётся как было, до символа.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { hudБлоки } from './hud-block.js?v=23.91.10-omega.1';
+import { hudБлоки } from './hud-block.js?v=23.91.11-omega.1';
+import { битыеСлэши } from './hud-parser.js?v=23.91.11-omega.1';
 
 // Код раздела → имена, под которыми модель могла его написать.
 // phx — второй телефон (настройка «оба»): того, за кем сюжет, пока {{char}} нет.
@@ -15,10 +16,11 @@ export const РАЗДЕЛЫ_ТЕЛЕФОНА = { cm: ['cm', 'chatsMap', 'chats',
 
 const безОграды = (t) => String(t || '').replace(/^\s*`{3,}\s*json\s*/i, '').replace(/^\s*`{3,}\s*/, '').replace(/\s*`{3,}\s*$/, '').trim();
 // Починка блока HUD (hud-parser.js) переводит ключи в развёрнутый вид, а в HUD
-// сообщения нужны коды, — поэтому чиним только мелочь: лишние запятые.
+// сообщения нужны коды, — поэтому чиним только мелочь: лишние запятые и слэши.
 function объект(t) {
   const s = безОграды(t);
-  for (const вариант of [s, s.replace(/,\s*([}\]])/g, '$1')]) {
+  const ц = битыеСлэши(s);
+  for (const вариант of [s, ц, ц.replace(/,\s*([}\]])/g, '$1')]) {
     try { const о = JSON.parse(вариант); if (о && typeof о === 'object' && !Array.isArray(о)) return о; } catch (_) { /* следующий */ }
   }
   return null;
