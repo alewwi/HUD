@@ -1,7 +1,8 @@
 // tests/fonts.mjs — выбранный шрифт доходит до всех видов, почерк настроения не теряется.
 import fs from 'node:fs';
-import { живойШрифт, свойШрифт, makeFontOptions } from '../fonts.js';
+import { живойШрифт, имяШрифта, свойШрифт, makeFontOptions } from '../fonts.js';
 import { видДневника } from '../render/views-diary.js';
+import { СЛОВА_НАСТРОЕНИЯ, normalizeDiaryMood, словоНастроения } from '../render/diary.js';
 import { getTheme, HUD_THEME_IDS } from '../themes.js';
 
 const читать = (ф) => fs.readFileSync(new URL('../' + ф, import.meta.url), 'utf8');
@@ -32,6 +33,45 @@ const запись = [{ автор: 'Лилиан Грей', время: '21:40'
 for (const вид of ['book', 'blog', 'type']) {
   const html = видДневника(запись, вид);
   проверить('дневник ' + вид + ': текст и «об игроке» с почерком', (html.match(/hud-jv-mtext/g) || []).length === 2 && html.includes('hud-diary-mood-longing'));
+}
+
+// --- Одна подпись настроения — один лист и один почерк, каким бы словом ни написала модель
+{
+  const словарь = читать('render/diary.js').match(/НАСТРОЕНИЕ_ПО_РУССКИ = \{([^}]*)\}/)[1];
+  const слова = [...словарь.matchAll(/(?:'([a-z ]+)'|([a-z]+)): '([^']+)'/g)].map(м => [м[1] || м[2], м[3]]).filter(([en]) => en !== 'neutral');
+  проверить('словарь настроений прочитан', слова.length > 150, String(слова.length));
+  const листы = {};
+  const учесть = (слово) => { const к = normalizeDiaryMood(слово); (листы[словоНастроения(слово, к)] ??= {})[к] = слово; };
+  for (const [en, ru] of слова) { учесть(en); учесть(ru); for (const п of ['cold', 'quiet', 'controlled', 'bitter']) учесть(п + ' ' + en); }
+  for (const w of Object.values(СЛОВА_НАСТРОЕНИЯ)) учесть(w);
+  for (const [подпись, к] of Object.entries(листы)) проверить('«' + подпись + '» — один лист', Object.keys(к).length === 1, JSON.stringify(к));
+  for (const [en, ru] of слова) if (!['calm', 'hunger'].includes(en)) проверить('у слова «' + en + '» есть свой лист', normalizeDiaryMood(en) !== 'neutral', ru);
+  проверить('лист не выбирается по служебным именам', normalizeDiaryMood('constructor') === 'neutral' && normalizeDiaryMood('__proto__') === 'neutral');
+}
+
+// --- Почерк не сливается со шрифтом карточки: у каждого почерка есть правило на совпадение
+{
+  const dm = читать('css/diary-moods.css').replace(/\r/g, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  const почерк = {}, замена = {};
+  for (const м of dm.matchAll(/([^{}]+)\{ --hud-dm-font: var\(--hud-dm-gate\) '([^']+)'/g)) for (const т of м[1].matchAll(/hud-diary-mood-([a-z]+)/g)) почерк[т[1]] = м[2];
+  for (const м of dm.matchAll(/:root\[data-hud-main-font="([^"]+)"\]([^{]*?)(?=,\n:root|\{)/g)) for (const т of м[2].matchAll(/hud-diary-mood-([a-z]+)/g)) замена[т[1]] = м[1];
+  проверить('почерки найдены', Object.keys(почерк).length >= 16, Object.keys(почерк).join());
+  for (const [т, ш] of Object.entries(почерк)) if (ш !== 'Cascadia Mono') проверить('почерк «' + т + '» уступает шрифту карточки', замена[т] === ш, ш + ' / ' + замена[т]);
+  проверить('почерк — не шрифт интерфейса', !Object.values(почерк).includes('Comfortaa'));
+  проверить('имя шрифта', имяШрифта("'Exo 2', sans-serif") === 'Exo 2' && имяШрифта('"Noto Sans", x') === 'Noto Sans' && имяШрифта(null) === '');
+  проверить('корень знает шрифт карточки', /dataset\.hudMainFont = имя;/.test(читать('index.js')) && (читать('index.js').match(/отметитьШрифтКарточки\(\)/g) || []).length === 4);
+}
+
+// --- Азарт и раздражение не двойники: цвет, полоска сверху, рисунок на полях
+{
+  const база = читать('css/base.css'), виды = читать('css/diary-views.css');
+  const цвет = (т) => { const h = база.match(new RegExp('hud-diary-mood-' + т + ' \\{ --dm: #([0-9a-f]{6})'))[1]; return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const далеко = (a, b) => Math.hypot(...цвет(a).map((v, i) => v - цвет(b)[i]));
+  for (const т of ['irritation', 'triumph', 'cozy', 'shame', 'joy', 'stress', 'nervous']) проверить('азарт не похож цветом на ' + т, далеко('thrill', т) > 60, String(Math.round(далеко('thrill', т))));
+  проверить('красная лента — только у злости', !/is-m-anger \.hud-jv-bl-fx/.test(виды) && /hud-diary-mood-angry \.hud-jv-bl-fx/.test(виды));
+  const лист = (ключ, вид) => видДневника([{ автор: 'Лев', время: '1', текст: 'а', ключ, слово: 'с', значок: 'heart' }], вид);
+  проверить('азарт — не из семьи злости', ['book', 'blog', 'type'].every(в => !лист('thrill', в).includes('is-m-anger') && лист('irritation', в).includes('is-m-anger')));
+  проверить('у азарта свой рисунок на полях', лист('thrill', 'book').includes('deco thrill') && !лист('joy', 'book').includes('deco thrill'));
 }
 
 // --- Стили и корень

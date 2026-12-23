@@ -3,9 +3,9 @@
 // Мелкие утилиты, общие для всех доменов HUD (дневник, мир, сны, телефон,
 // граф отношений, память). Вынесено из index.js без изменения поведения.
 
-import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.91.12-omega.1';
-import { МЕТКИ } from './codes.js?v=23.91.12-omega.1';
-import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.91.12-omega.1';
+import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.91.13-omega.1';
+import { МЕТКИ } from './codes.js?v=23.91.13-omega.1';
+import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.91.13-omega.1';
 
 // Замеры по шагам для поиска узких мест: включаются только объектом
 // window.__hudProf = {} в консоли, копят { шаг: [мс, …] }. Без него — прямой вызов.
@@ -111,6 +111,35 @@ export function соединитьСигналы(а, б) {
   for (const с of [а, б]) { if (с.aborted) c.abort(с.reason); else с.addEventListener('abort', () => c.abort(с.reason), { once: true }); }
   return c.signal;
 }
+/**
+ * Лимит токенов — ровно тот, что вписал игрок: без потолка и без «не меньше».
+ * Не задан — запас; 0 и мусор — 0 («как в Таверне»).
+ */
+export function лимитИгрока(v, запас = 0) {
+  if (v === undefined || v === null || v === '') return запас;
+  const n = Math.floor(Number(v));
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+// Имена лимита ответа у разных API: Chat Completion, новые модели OpenAI, Text Completion, llama.cpp, Ollama, Kobold.
+const ПОЛЯ_ЛИМИТА = /"(max_tokens|max_completion_tokens|max_new_tokens|n_predict|num_predict|max_length)":\s*-?\d+/g;
+/** Поставить лимит игрока в готовом теле запроса (строка JSON) под всеми его именами. 0 — не трогать. */
+export const лимитВТеле = (тело, n) => (n > 0 ? String(тело).replace(ПОЛЯ_ЛИМИТА, (_, имя) => `"${имя}":${n}`) : тело);
+
+/**
+ * Лимит в теле Chat Completion. Новые модели OpenAI берут max_completion_tokens:
+ * Таверна сама переименовывает поле, и рядом с max_tokens HUD в запросе
+ * оставалось её число. Поле должно быть одно — и с числом игрока.
+ */
+export function поставитьЛимит(тело, n, { модель = '', источник = '', модельКлона = '' } = {}) {
+  const поНовому = (['openai', 'azure_openai', 'openrouter'].includes(источник) && /^(?:openai\/)?(?:o1|o3|o4)|gpt-5|gpt-6-astra/.test(модель))
+    || ('max_completion_tokens' in тело && модель === модельКлона);
+  delete тело.max_tokens; delete тело.max_completion_tokens;
+  if ('max_new_tokens' in тело) тело.max_new_tokens = n;
+  else тело[поНовому ? 'max_completion_tokens' : 'max_tokens'] = n;
+  return тело;
+}
+
 /**
  * Длина ответа из настроек Таверны — та, с которой она пишет свои ответы
  * (getMaxResponseTokens у неё не в контексте): Chat Completion — «Max Response

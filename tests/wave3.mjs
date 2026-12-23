@@ -1116,13 +1116,13 @@ settings.tempoView = 'xray';
     проверить('реген: «""» — пустой ответ; обрыв по лимиту без текста — про рассуждения', /пустой ответ/.test(ошибка(() => R.текстОтвета({ choices: [{ message: { content: '""' } }] }))) && /на рассуждения/.test(ошибка(() => R.текстОтвета(обрыв('""')))));
     проверить('реген: повтор с большим лимитом — только при обрыве без целого HUD',
       R.нуженЛимитБольше(обрыв('""')) && R.нуженЛимитБольше(обрыв('[HUD]\n```json\n{"sc":{"T":"1"')) && !R.нуженЛимитБольше(обрыв('[HUD]\n```json\n{"sc":{}}\n```\n[/HUD]')) && !R.нуженЛимитБольше(обрыв('""', 'stop'))
-      && R.обрывПоЛимиту({ stop_reason: 'max_tokens' }) && R.лимитПовтора(8192) === 16384 && R.лимитПовтора(20000) === 40000 && R.лимитПовтора(100000) === 131072);
-    // Лимит HUD и телефона без потолка сверху; потолок только у автоповтора.
+      && R.обрывПоЛимиту({ stop_reason: 'max_tokens' }) && R.лимитПовтора(8192) === 16384 && R.лимитПовтора(20000) === 40000 && R.лимитПовтора(100000) === 200000);
+    // Лимит HUD и телефона без потолка; автоповтор — ровно вдвое.
     const настрUI = css('settings-ui.js');
     проверить('реген: лимит HUD без потолка — в запрос идёт столько, сколько поставили',
-      рег.includes('const hudMaxTokens = Math.max(256, (лимитЧисло > 0 ?') && !/HUD_MAX_TOKENS_CAP/.test(рег)
-      && настрUI.includes("'hudMaxTokens', 256, Number.MAX_SAFE_INTEGER") && настрUI.includes("'phoneMaxTokens', 256, Number.MAX_SAFE_INTEGER")
-      && настрUI.includes("число('hud-max-tokens', 0, '',") && настрUI.includes("число('hud-phone-max-tokens', 0, '',") && настрUI.includes('0 — как в Таверне · без потолка')
+      рег.includes('const hudMaxTokens = лимитИгрока(лимитЗадан, 8192)') && !/TOKENS_CAP/.test(рег)
+      && настрUI.includes("['hud-max-tokens', 'hudMaxTokens']") && настрUI.includes("['hud-phone-max-tokens', 'phoneMaxTokens']") && настрUI.includes('полеЛимита(id, ключ, 1, Number.MAX_SAFE_INTEGER)')
+      && настрUI.includes("число('hud-max-tokens', 0, '',") && настрUI.includes("число('hud-phone-max-tokens', 0, '',") && css('render/token-note.js').includes('0 — как в Таверне · без потолка')
       && настрUI.includes('let val = Math.floor(Number(e.target.value));'));
     // Повтор с удвоенным лимитом — второй запрос, деньги: только по галке, по умолчанию выключен.
     const Нст = await модуль('settings.js');
@@ -1841,7 +1841,7 @@ settings.tempoView = 'xray';
   проверить('музыка: пустые правила — встроенные', M.промптМузыки({ сцена: сцена_, правила: '  ' }).system.includes(M.ПРАВИЛА_МУЗЫКИ));
   const сКонтекстом = M.промптМузыки({ сцена: сцена_, контекст: { сообщения: [{ name: 'Мари', text: 'Включи что-нибудь' }, { name: 'Дамиан', text: 'Он поставил пластинку' }], карточка: { name: 'Дамиан', text: 'Наследник, любит джаз' }, персона: 'Студентка-искусствовед', лор: [{ name: 'Мир', entries: ['В Кембридже дождь круглый год'] }] } }).user;
   проверить('музыка: в запросе — сообщения по порядку, карточка, персона, лорбук', /RECENT STORY \(oldest first\):\n\[Мари\]: Включи что-нибудь\n\n\[Дамиан\]: Он поставил пластинку/.test(сКонтекстом) && сКонтекстом.includes('CHARACTER CARD (Дамиан):\nНаследник, любит джаз') && сКонтекстом.includes('PLAYER PERSONA:') && сКонтекстом.includes('LORE:\n- В Кембридже дождь круглый год'));
-  проверить('музыка: без сообщений — кусок последнего ответа, как раньше', M.промптМузыки({ сцена: сцена_, проза: 'Хлопнула дверь' }).user.includes('LAST STORY TEXT (excerpt):\nХлопнула дверь'));
+  проверить('музыка: без сообщений — последний ответ целиком', M.промптМузыки({ сцена: сцена_, проза: 'Хлопнула дверь' }).user.includes('LAST STORY TEXT:\nХлопнула дверь'));
   проверить('музыка: настройки промпта и контекста по умолчанию', S.defaultSettings.musicPrompt === '' && S.defaultSettings.musicContextMessages === 1 && S.defaultSettings.musicIncludeCard === false && Array.isArray(S.defaultSettings.musicLorebooks) && css('settings-ui.js').includes("id=\"hud-music-prompt\"") && css('settings-ui.js').includes("id=\"hud-music-lorebooks\""));
   // Поиск по сервисам: iTunes, затем NetEase и QQ; русские — сначала витрина России.
   const шаги = (т) => M.шагиПоиска(т).map(([и]) => и).join(',');
@@ -1883,7 +1883,7 @@ settings.tempoView = 'xray';
   проверить('музыка: в конце — задание и «только JSON»', /TASK: choose music for this moment\. Do not continue the story[\s\S]*start with "\{" and end with "\}"\.$/.test(рамка.user));
   const сПросьбой = M.промптМузыки({ сцена: сцена_, пожелание: 'музыка для бега' });
   проверить('музыка: пожелание игрока — в запросе и главнее правил вкуса', сПросьбой.user.includes("PLAYER'S WISH (top priority, follow it): музыка для бега") && /wish in the user message has top priority/.test(сПросьбой.system) && сПросьбой.user.indexOf('PLAYER') > сПросьбой.user.indexOf('</reference>') && !рамка.user.includes('WISH') && !/wish/.test(рамка.system));
-  // Лимит ответа: настройка, минимум 2048.
+  // Лимит ответа: ровно число игрока.
   const былЛимит = settings.musicMaxTokens;
   settings.musicMaxTokens = 900;
   const мин = M.лимитОтвета();
@@ -1891,7 +1891,7 @@ settings.tempoView = 'xray';
   settings.musicMaxTokens = 0;
   const ноль = M.лимитОтвета();
   delete settings.musicMaxTokens;
-  проверить('музыка: лимит ответа — не меньше 2048, по умолчанию 8192, 0 — как в Таверне', мин === 2048 && ноль === 0 && M.лимитОтвета() === 8192 && S.defaultSettings.musicMaxTokens === 8192 && css('settings-ui.js').includes("число('hud-music-tokens', 0, 65536") && css('settings-ui.js').includes("полеЛимита('hud-music-tokens', 'musicMaxTokens', 2048, 65536)"));
+  проверить('музыка: лимит ответа — число игрока, по умолчанию 8192, 0 — как в Таверне', мин === 900 && ноль === 0 && M.лимитОтвета() === 8192 && S.defaultSettings.musicMaxTokens === 8192 && css('settings-ui.js').includes("число('hud-music-tokens', 0, '',") && css('settings-ui.js').includes("['hud-music-tokens', 'musicMaxTokens']"));
   if (былЛимит !== undefined) settings.musicMaxTokens = былЛимит;
   // Оборванный ответ: целые треки спасаются.
   const оборван = M.разобратьОтвет('{"label":"бег по набережной","soundtrack":[{"artist":"The Prodigy","title":"Breathe","why":"рвёт с места"},{"artist":"Daft Punk","title":"Harder, Better, Faster, Stronger"},{"artist":"Mo');
@@ -1899,7 +1899,7 @@ settings.tempoView = 'xray';
   const сСценой = M.разобратьОтвет('{"label":"x","soundtrack":[{"artist":"A","title":"B"}],"scene":{"source":"радио","tracks":[{"artist":"C","title":"D"},{"artist":"E","ti');
   проверить('музыка: оборван в «в сцене» — части не путаются', сСценой.soundtrack.length === 1 && сСценой.soundtrack[0].a === 'A' && сСценой.scene.src === 'радио' && сСценой.scene.tracks.length === 1 && сСценой.scene.tracks[0].a === 'C');
   let думал = ''; try { M.разобратьОтвет('<think>Сначала подумаю о сцене, потом выберу...'); } catch (e) { думал = e.message; }
-  проверить('музыка: оборвался на рассуждениях — подсказка поднять лимит', /увеличьте лимит ответа/.test(думал));
+  проверить('музыка: оборвался на рассуждениях — подсказка поднять лимит', /увеличьте «Токенов на ответ для музыки»/.test(думал));
   // Поле пожелания в плейлисте.
   settings.enableMusic = true; settings.musicWish = 'музыка для <бега>';
   const сПолем = M.полосаМузыки(1, { chat: чат, открыта: true });

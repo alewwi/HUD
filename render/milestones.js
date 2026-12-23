@@ -21,10 +21,10 @@
 //               держится на ответах, где её записали (якоря, как у родов).
 // Чтение — состояниеВех(); экран и заметки модели смотрят только в него.
 
-import { settings } from '../settings.js?v=23.91.12-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.12-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.12-omega.1';
-import { базаСемьи } from './conception.js?v=23.91.12-omega.1';
+import { settings } from '../settings.js?v=23.91.13-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.13-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.13-omega.1';
+import { базаСемьи } from './conception.js?v=23.91.13-omega.1';
 
 const ДЕНЬ = 864e5;
 
@@ -177,7 +177,7 @@ export function разобратьВехи(текст) {
     const закадром = ЗА_КАДРОМ.test(слова), чисто = слова.replace(ЗА_КАДРОМ, '');
     for (const ключ of ключи) if (!out.some(в => в.ключ === ключ)) out.push({ ключ, слова: ПУСТО.test(чисто) ? '' : чисто, закадром });
   }
-  return out.map(в => ({ ...в, слова: в.слова.slice(0, 160) }));
+  return out;
 }
 
 // Одной вехи хватает шести отметок: модель, которая повторяет «steps» каждый

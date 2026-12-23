@@ -8,16 +8,8 @@
 // говорящего (его карточка уже в запросе), при перегенерации HUD — всех.
 // Режимы «склеить карточки» (1, 2) Таверна кладёт сама — тогда ничего не надо.
 
-const ПРЕДЕЛ_ОПИСАНИЯ = 2000;
-const ПРЕДЕЛ_ХАРАКТЕРА = 600;
-
-const обрезать = (s, n) => {
-  const т = String(s || '').trim();
-  if (т.length <= n) return т;
-  const кусок = т.slice(0, n);
-  const конец = Math.max(кусок.lastIndexOf('\n'), кусок.lastIndexOf('. '));
-  return (конец > n * 0.6 ? кусок.slice(0, конец + 1) : кусок).trim() + ' …';
-};
+// Карточки уходят целиком: резать описание или характер нельзя.
+const целиком = (s) => String(s || '').trim();
 
 /** Группа открытого чата или null. */
 export function текущаяГруппа(ctx) {
@@ -59,6 +51,6 @@ export function карточкиГруппы(ctx, { всех = false } = {}) {
   const говорит = Number.isInteger(Number(ctx.characterId)) ? Number(ctx.characterId) : -1;
   const кого = участникиГруппы(ctx).filter(у => всех || у.id !== говорит);
   if (!кого.length) return '';
-  const карточки = кого.map(у => `### ${у.имя}\n${обрезать(у.описание, ПРЕДЕЛ_ОПИСАНИЯ)}${String(у.характер).trim() ? `\nPersonality: ${обрезать(у.характер, ПРЕДЕЛ_ХАРАКТЕРА)}` : ''}`.trim()).join('\n\n');
+  const карточки = кого.map(у => `### ${у.имя}\n${целиком(у.описание)}${String(у.характер).trim() ? `\nPersonality: ${целиком(у.характер)}` : ''}`.trim()).join('\n\n');
   return `GROUP CHAT — CARDS OF ${всех ? 'THE GROUP MEMBERS' : 'THE OTHER GROUP MEMBERS'}. Their HUD entries — name, age, appearance, body, personality, relationships — stay true to these cards; never invent a different look or past for them.\n\n${карточки}`;
 }

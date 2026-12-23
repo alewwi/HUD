@@ -713,7 +713,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
   font-size: .88em; line-height: 1.35; opacity: .85;
 }
 .hud-msg-reply-who { display: block; font-weight: 700; opacity: .9; }
-.hud-msg-reply-text { display: block; opacity: .78; }
+.hud-msg-reply-text { display: block; opacity: .78; max-height: 8.1em; overflow-y: auto; overflow-wrap: anywhere; scrollbar-width: thin; }
 
 /* «Переслано» — строкой над содержимым, со стрелкой. */
 .hud-msg-fwd {
@@ -1975,7 +1975,32 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-set-check { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-wrap: wrap; }
 .hud-set-check[hidden] { display: none; }
 .hud-set-num { background: rgba(0,0,0,.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px; }
+/* Сколько знаков брать (render/char-limit.js): счёт, предел, что будет с лишним. */
+.hud-lim { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; margin-top: 5px; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; letter-spacing: 0; text-transform: none; }
+.hud-lim > i { font-style: normal; opacity: .5; }
+.hud-lim-now { min-width: 1.6em; text-align: end; font-variant-numeric: tabular-nums; }
+.hud-lim-name, .hud-lim-unit { opacity: .8; }
+.hud-lim .hud-lim-max { width: 5.4em; min-width: 0; min-height: 26px; margin: 0; padding: 2px 6px; box-sizing: border-box; border-radius: 7px; font: inherit; font-variant-numeric: tabular-nums; color: inherit; background: color-mix(in srgb, currentColor 9%, transparent); border: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+.hud-lim .hud-lim-max:focus-visible { outline: 2px solid color-mix(in srgb, currentColor 65%, transparent); outline-offset: 1px; }
+.hud-lim-note { flex: 1 1 9em; min-width: 0; font-size: 1em; opacity: .72; }
+.hud-lim.is-over .hud-lim-now { font-weight: 700; color: color-mix(in srgb, #ff9d3c 72%, currentColor); }
+.hud-lim.is-over .hud-lim-note { opacity: 1; font-weight: 600; }
+.hud-holgen-lims { display: grid; gap: 2px; }
+@media (pointer: coarse) { .hud-lim .hud-lim-max { min-height: 34px; } }
 /* Подпись у лимита токенов: что значит 0 и сколько можно вписать. */
+.hud-set-max[data-hud-tok] { white-space: normal; margin-left: 0; }
+/* «Последние сообщения»: без своего правила — белая плашка браузера с бледной цифрой. */
+.hud-modal .hud-lore-count {
+  box-sizing: border-box; padding: 6px 8px; border-radius: 8px; font: inherit; font-weight: 650; font-variant-numeric: tabular-nums;
+  color: var(--hud-text, #e6e6ee); color-scheme: dark;
+  background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 10%, rgba(0, 0, 0, .28));
+  border: 1px solid color-mix(in srgb, var(--hud-accent, #8c5ad2) 35%, var(--hud-border, rgba(255,255,255,.14)));
+}
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-modal .hud-lore-count { color-scheme: light; background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 10%, rgba(255, 255, 255, .62)); }
+.hud-modal .hud-lore-count:focus-visible { outline: none; border-color: var(--hud-accent, #8c5ad2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--hud-accent, #8c5ad2) 35%, transparent); }
+.hud-modal label:has(> [data-lore-option]) { display: flex; align-items: center; gap: 8px; min-height: 30px; cursor: pointer; }
+.hud-modal label > [data-lore-option] { flex: none; margin: 0; }
+.hud-lore-tokens-note { display: block; margin-top: 3px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.3; opacity: .72; }
 .hud-set-max { margin-left: 4px; font-size: calc(11px * var(--hud-fs, 1)); opacity: .65; white-space: nowrap; }
 
 /* Галочка и подпись в одну строку: без обёртки подпись на узкой панели

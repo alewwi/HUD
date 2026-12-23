@@ -5,29 +5,29 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.12-omega.1';
-import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.91.12-omega.1';
-import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.12-omega.1';
-import { собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.12-omega.1';
-import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.12-omega.1';
-import { заметкиКубика } from './render/notice-dice.js?v=23.91.12-omega.1';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.12-omega.1';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.12-omega.1';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.12-omega.1';
-import { генерацияТаверны, длинаОтветаТаверны, битыеСлэши } from './utils.js?v=23.91.12-omega.1';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.12-omega.1';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.12-omega.1';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.12-omega.1';
-import { сводкаВыключена } from './summary-fields.js?v=23.91.12-omega.1';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.12-omega.1';
-import { getSafeUserName } from './utils.js?v=23.91.12-omega.1';
-import { строкиПропусков } from './hud-check.js?v=23.91.12-omega.1';
-import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.12-omega.1';
-import { безУбранного } from './cleared-fields.js?v=23.91.12-omega.1';
-import { последнийСHUD } from './last-hud.js?v=23.91.12-omega.1';
-import { запомнитьHUD } from './request-memory.js?v=23.91.12-omega.1';
-import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.12-omega.1';
-import { сохранитьЧат } from './chat-save.js?v=23.91.12-omega.1';
+import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.13-omega.1';
+import { настройка, settings, defaultSettings } from './settings.js?v=23.91.13-omega.1';
+import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.13-omega.1';
+import { собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.13-omega.1';
+import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.13-omega.1';
+import { заметкиКубика } from './render/notice-dice.js?v=23.91.13-omega.1';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.13-omega.1';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.13-omega.1';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.13-omega.1';
+import { генерацияТаверны, длинаОтветаТаверны, битыеСлэши, лимитИгрока, поставитьЛимит } from './utils.js?v=23.91.13-omega.1';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.13-omega.1';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.13-omega.1';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.13-omega.1';
+import { сводкаВыключена } from './summary-fields.js?v=23.91.13-omega.1';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.13-omega.1';
+import { getSafeUserName } from './utils.js?v=23.91.13-omega.1';
+import { строкиПропусков } from './hud-check.js?v=23.91.13-omega.1';
+import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.13-omega.1';
+import { безУбранного } from './cleared-fields.js?v=23.91.13-omega.1';
+import { последнийСHUD } from './last-hud.js?v=23.91.13-omega.1';
+import { запомнитьHUD } from './request-memory.js?v=23.91.13-omega.1';
+import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.13-omega.1';
+import { сохранитьЧат } from './chat-save.js?v=23.91.13-omega.1';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в
@@ -215,8 +215,8 @@ export function нуженЛимитБольше(data, извлечь = null) {
   } catch { /* обрыв посередине JSON */ }
   return true;
 }
-/** Лимит для повтора, когда рассуждения съели весь прежний. */
-export const лимитПовтора = (лимит) => Math.min(HUD_RETRY_TOKENS_CAP, лимит * 2);
+/** Лимит для повтора, когда рассуждения съели весь прежний: ровно вдвое, как обещает галка. */
+export const лимитПовтора = (лимит) => лимит * 2;
 /** В разобранном HUD есть основа — сцена или персонажи. */
 export function естьОсноваHUD(р) {
   if (!р || typeof р !== 'object') return false;
@@ -309,7 +309,7 @@ export async function прочитатьПоток(ответ, { живой = ()
     хвост = done ? '' : строки.pop();
     for (const с of строки) { строка(с); if (конец) break; }
     if (done) строка('');
-    ход({ текст: текст.length, мысли: мыслей });
+    ход({ текст: текст.length, мысли: мыслей, сам: текст });
     if (done || конец) break;
   }
   if (конец) { try { читатель.cancel().catch(() => {}); } catch (_) { /* уже закрыт */ } }
@@ -335,7 +335,7 @@ export async function собратьПоток(генератор, { живой 
     const reason = к?.finish_reason || к?.finishReason || к?.state?.finish_reason || к?.state?.finishReason || к?.stop_reason;
     if (finishOf(к) === 'blocked' || finishOf(к?.state) === 'blocked') причина = 'blocked';
     else if (reason && причина !== 'blocked') причина = String(reason);
-    ход({ текст: текст.length, мысли: мыслей });
+    ход({ текст: текст.length, мысли: мыслей, сам: текст });
   }
   return { hudUsage, model, choices: [{ message: { content: текст, reasoning_content: мыслей ? '…' : '' }, finish_reason: причина }] };
 }
@@ -537,8 +537,8 @@ export async function запросКМодели({ stContext, сообщения
   if (!черезПрофиль && !черезТаверну && hudSource === 'custom' && !hudRequestBody.custom_url) {
       throw new Error('в Таверне не задан адрес Custom-эндпоинта; поле Custom Endpoint URL на вкладке API');
   }
-  if (Object.prototype.hasOwnProperty.call(hudRequestBody, 'max_new_tokens')) hudRequestBody.max_new_tokens = hudMaxTokens;
-  else hudRequestBody.max_tokens = hudMaxTokens;
+  const поставить = (n) => поставитьЛимит(hudRequestBody, n, { модель: requestModel, источник: hudSource, модельКлона: String(capturedBody?.model || '') });
+  поставить(hudMaxTokens);
   const меньше = settings.hudRegenReasoning === 'low';
   if (меньше) {
       const усилие = меньшеРассуждений(hudSource);
@@ -659,8 +659,7 @@ export async function запросКМодели({ stContext, сообщения
       // Перехват узнаёт этот запрос по <hud_instructions> в теле и
       // пропускает — глобальный флаг здесь больше не нужен.
       запросить = async (лимит) => {
-          if (Object.prototype.hasOwnProperty.call(hudRequestBody, 'max_new_tokens')) hudRequestBody.max_new_tokens = лимит;
-          else hudRequestBody.max_tokens = лимит;
+          поставить(лимит);
           const отправить = () => fetch(requestUrl, { method: 'POST', headers: requestHeaders, cache: 'no-cache', body: JSON.stringify(hudRequestBody), signal: отмена.signal });
           for (;;) {
               отчёт.attempts++;
@@ -688,11 +687,12 @@ export async function запросКМодели({ stContext, сообщения
       // DeepSeek, GLM — потратила лимит на рассуждения): один повтор с
       // вдвое большим лимитом. Только по галке «Повтор с удвоенным лимитом»:
       // второй запрос — снова деньги.
-      if (settings.hudRetryDouble === true && повторЕсли(data, извлечь) && !отчёт.light && обрывПоЛимиту(data) && hudMaxTokens < HUD_RETRY_TOKENS_CAP && !отменено()) {
+      if (settings.hudRetryDouble === true && повторЕсли(data, извлечь) && !отчёт.light && обрывПоЛимиту(data) && !отменено()) {
           const больше = лимитПовтора(hudMaxTokens);
           основа.showHudToast('info', 'HUD', 'Ответ оборвался по лимиту токенов — повторяю с удвоенным лимитом.');
           живой();
           Object.assign(отчёт, { limit: больше, finish: '', received: false, input: undefined, output: undefined, total: undefined, reasoning: undefined, thoughts: false, http: undefined, text: 0 });
+          ход({ текст: 0, мысли: 0, сам: '' }); // Начало прошлой попытки к новой не относится.
           data = получено(await запросить(больше));
       }
       оборвался = обрывПоЛимиту(data);
@@ -763,8 +763,8 @@ export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
       const началось = Date.now();
       const отчёт = { light };
       let ошибкаHUD = null;
-      let этап = 'Жду ответа модели', написано = 0;
-      const ход = ({ текст, мысли }) => { написано = текст; этап = текст ? 'Модель пишет HUD' : мысли ? 'Модель думает' : этап; };
+      let этап = 'Жду ответа модели', написано = 0, черновик = '';
+      const ход = ({ текст, мысли, сам = '' }) => { написано = текст; черновик = сам; этап = текст ? 'Модель пишет HUD' : мысли ? 'Модель думает' : этап; };
       const показатьХод = () => {
         const где = loadingToast && loadingToast.querySelector('.hud-toast-msg');
         if (!где) return;
@@ -817,12 +817,13 @@ export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
           const чатВНачале = ключЧата();
           const свайпВНачале = targetMessage.swipe_id;
           const valid = () => ключЧата() === чатВНачале && chatData[mesIdNum] === targetMessage && targetMessage.swipe_id === свайпВНачале;
-          if (!телефон) {
+          {
             const before = основа.текстСообщенияЧата(targetMessage);
+            // aiText пуст, если ответ не дошёл до конца: тогда — то, что успело прийти.
             ошибкаHUD = () => showProblem({
-              chat: chatData, mes: mesEl, report: отчёт,
+              chat: chatData, mes: mesEl, report: отчёт, ответ: aiText || черновик, чат: чатВНачале,
               valid: () => valid() && основа.текстСообщенияЧата(targetMessage) === before,
-              retry: light || отчёт.code === 'blocked' ? null : () => {
+              retry: телефон || light || отчёт.code === 'blocked' ? null : () => {
                 if (!valid() || !mesEl?.isConnected || mesEl.getAttribute('mesid') !== mesId) return;
                 const btn = mesEl.querySelector('.hud-regen-btn:not(.hud-phone-regen), .hud-create-btn');
                 if (btn && !btn.classList.contains('hud-spinning')) void handleHudRegenButton(btn, { light: true });
@@ -840,7 +841,7 @@ export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
           // нечитаемом значении startIndex обнулялся и в запрос улетал ВЕСЬ чат.
           const parsedKeep = parseInt(settings.regenContextMessages, 10);
           const keepN = Number.isFinite(parsedKeep) && parsedKeep > 0
-              ? Math.min(parsedKeep, 50)
+              ? parsedKeep
               : (defaultSettings.regenContextMessages || 6);
           const startIndex = Math.max(0, mesIdNum - (light ? Math.min(2, keepN) : keepN) + 1);
 
@@ -1034,10 +1035,8 @@ export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
       // Лимиты — Настройки → Перегенерация HUD; у телефона свой. 0 — длина
       // ответа из настроек Таверны; ни разу не задан — 8192.
       const лимитЗадан = телефон ? settings.phoneMaxTokens : settings.hudMaxTokens;
-      const лимитЧисло = parseInt(лимитЗадан, 10);
-      const лимитКакВТаверне = !(лимитЧисло > 0) && лимитЗадан !== undefined && лимитЗадан !== null && лимитЗадан !== '';
-      // Сверху без потолка: сколько поставили, столько и просим.
-      const hudMaxTokens = Math.max(256, (лимитЧисло > 0 ? лимитЧисло : лимитКакВТаверне ? длинаОтветаТаверны(stContext) : 0) || 8192);
+      // Ни потолка, ни «не меньше»: сколько поставили, столько и просим.
+      const hudMaxTokens = лимитИгрока(лимитЗадан, 8192) || длинаОтветаТаверны(stContext) || 8192;
 
       const { текст: присланоМоделью, оборвался: обрывОтвета, символов: hudPromptChars } = await запросКМодели({ stContext, сообщения: freshMessages, лимит: hudMaxTokens, отмена, живой, ход, отчёт });
       aiText = присланоМоделью;
@@ -1058,11 +1057,14 @@ export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
             const прежний = extractHudBlock(текст);
             const новый = прежний && сПерепискойИгрока(вставитьТелефон(прежний, присланное), targetMessage);
             if (!новый) throw new Error('HUD сообщения не разобрался — телефон не вставлен');
+            ошибкаHUD = null;
+            clearProblem(chatData, mesEl);
             основа.запомнитьВерсиюHUD(targetMessage, прежний, 'до перегенерации телефона');
             основа.updateMessageDataForCurrentSwipe(targetMessage, основа.replaceHudBlockInText(текст, новый));
             показатьБлок(mesIdNum, новый);
             if (loadingToast) { loadingToast.classList.add('hide'); setTimeout(() => loadingToast.remove(), 400); }
             основа.showHudToast('success', 'Телефон обновлён', 'Телефон вшит в HUD, остальное не тронуто. Прежний телефон — в «↶» на карточке.');
+            if (оборвался) основа.showHudToast('info', 'Телефон неполный', 'Ответ оборвался по лимиту токенов — последние разделы телефона могли не войти; подними «Токенов на ответ для телефона» в настройках.');
             сохранитьЧат(stContext).catch(e => основа.showHudToast('error', 'Не сохранено', 'Телефон показан, но не записан: ' + e.message));
             return;
           }
@@ -1125,7 +1127,7 @@ export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
           основа.showHudToast('success', 'Успех',
               `HUD вшит в сообщение. В запрос ушло ${freshMessages.length} сообщ., ${Math.round(hudPromptChars / 1000)} тыс. символов — пресет SillyTavern не отправляется.`);
           // Ответ оборвался, но HUD дочинился: последних разделов может не быть.
-          if (оборвался) основа.showHudToast('info', 'HUD неполный', 'Ответ оборвался по лимиту токенов — последние разделы HUD могли не войти; подними «Длина ответа HUD» в настройках.');
+          if (оборвался) основа.showHudToast('info', 'HUD неполный', 'Ответ оборвался по лимиту токенов — последние разделы HUD могли не войти; подними «Токенов на ответ для HUD» в настройках.');
 
           if (saveFn) {
               saveFn().catch(saveErr => основа.showHudToast('error', 'Не сохранено', 'HUD показан, но не записан: ' + saveErr.message));
@@ -1138,7 +1140,14 @@ export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
               loadingToast.classList.add('hide');
               setTimeout(() => loadingToast.remove(), 400);
           }
-          if (ошибкаHUD && отчёт.attempts && (вышлоВремя || (!отменено() && err?.name !== 'AbortError'))) {
+          if (телефон && ошибкаHUD && отчёт.attempts && !вышлоВремя && !отменено() && err?.name !== 'AbortError') {
+            // О самой ошибке скажет тост ниже — у телефона свои советы.
+            отчёт.text ??= написано;
+            const код = reasonFor(отчёт, err);
+            отчёт.code = ['missing', 'partial'].includes(код) ? 'phone' : код;
+            ошибкаHUD();
+          }
+          if (!телефон && ошибкаHUD && отчёт.attempts && (вышлоВремя || (!отменено() && err?.name !== 'AbortError'))) {
             отчёт.text ??= написано;
             отчёт.code = вышлоВремя ? 'timeout' : reasonFor(отчёт, err);
             ошибкаHUD();
@@ -1148,8 +1157,7 @@ export async function handleHudRegenButton(regenBtn, { light = false } = {}) {
           else if (отменено() || (err && err.name === 'AbortError')) основа.showHudToast('success', 'Отменено', телефон ? 'Генерация телефона остановлена, сообщение не изменилось.' : 'Генерация HUD остановлена, сообщение не изменилось.');
           else {
             // У телефона свой лимит — и совет поднимать его, а не лимит HUD.
-            const свойЛимит = телефон;
-            const текстОшибки = свойЛимит ? String(err.message || '').replace(/«Длина ответа HUD»/g, '«Длина ответа телефона»').replace('лимит токенов HUD', 'лимит токенов телефона') : err.message;
+            const текстОшибки = телефон && err.message === ОБРЫВ_ДО_HUD ? 'ответ оборвался по лимиту токенов, телефон не дописан; подними «Токенов на ответ для телефона» в настройках.' : err.message;
             основа.showHudToast('error', 'Ошибка', (телефон ? 'Не удалось обновить телефон: ' : 'Не удалось обновить HUD: ') + текстОшибки);
           }
       } finally {

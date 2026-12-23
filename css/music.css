@@ -147,6 +147,7 @@ button.hud-music-act { border: 0; padding: 0; cursor: pointer; color: var(--x-in
 .hud-music-vol output { min-width: 2.2em; text-align: right; font-variant-numeric: tabular-nums; color: var(--x-ink); }
 /* Пожелание к подборке — отдельной тонкой строкой во всю ширину. */
 .hud-music-wish { order: 3; flex: 1 1 100%; min-width: 0; display: flex; align-items: center; gap: 7px; margin: 0; cursor: text; }
+.hud-music-tune > .hud-lim { order: 4; flex: 1 1 100%; margin: -2px 0 0 21px; font-size: .95em; }
 .hud-music-wish-ico svg { width: 14px; height: 14px; }
 .hud-music-wish input[type="text"] { flex: 1; min-width: 0; height: 26px; margin: 0; padding: 0 9px; border-radius: 8px; font: inherit; font-size: 1em; color: var(--x-ink); background: color-mix(in srgb, var(--x-surf2) 70%, transparent); border: 1px solid color-mix(in srgb, var(--mu) 30%, transparent); outline: none; }
 .hud-music-wish input[type="text"]::placeholder { color: var(--x-ink-soft); opacity: .7; }
@@ -439,6 +440,8 @@ button.hud-music-play svg { width: 13px; height: 13px; }
 .hud-mphone-pltt small { font-size: calc(10px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.5); }
 .hud-mphone-pltt b { font-size: calc(13px * var(--hud-fs, 1)); color: #fff !important; overflow-wrap: anywhere; }
 .hud-mphone-pltt em { font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); color: rgba(255,255,255,.6); overflow-wrap: anywhere; }
+/* В списке длинные название и тема — в две строки; целиком — в открытом плейлисте. */
+.hud-mphone-pl .hud-mphone-pltt :is(b, em) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .hud-mphone-chev { flex: none; color: rgba(255,255,255,.5); transform: rotate(-90deg); }
 .hud-mphone-chev svg { width: 14px; height: 14px; }
 .hud-mphone-plcov {

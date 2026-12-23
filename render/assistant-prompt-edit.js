@@ -7,14 +7,14 @@
 // Пустая строка в настройках — встроенный промпт: обновление HUD приносит новый.
 // Прежние сохранённые тексты лежат в assistantPromptLog: { назад, вперёд }.
 
-import { settings } from '../settings.js?v=23.91.12-omega.1';
-import { т, английский } from '../i18n.js?v=23.91.12-omega.1';
-import { оценкаТокенов, коротко } from '../token-budget.js?v=23.91.12-omega.1';
-import { промптАссистента, встроенныйПромптАссистента } from './assistant-prompt.js?v=23.91.12-omega.1';
-import { эл, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.91.12-omega.1';
+import { settings } from '../settings.js?v=23.91.13-omega.1';
+import { т, английский } from '../i18n.js?v=23.91.13-omega.1';
+import { оценкаТокенов, коротко } from '../token-budget.js?v=23.91.13-omega.1';
+import { промптАссистента, встроенныйПромптАссистента } from './assistant-prompt.js?v=23.91.13-omega.1';
+import { эл, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.91.13-omega.1';
 
 const ПРЕЖНИХ = 10;
-export const ЗНАКОВ_ПРОМПТА = 100000;
+
 
 /* --- Что хранится ------------------------------------------------------------------- */
 
@@ -22,7 +22,7 @@ const ряд = (v) => (Array.isArray(v) ? v.filter(s => typeof s === 'string') :
 const журнал = () => { const ж = settings.assistantPromptLog; return { назад: ряд(ж && ж.назад), вперёд: ряд(ж && ж.вперёд) }; };
 /** Свой промпт или '' — встроенный. */
 const свой = () => { const s = typeof settings.assistantSystemPrompt === 'string' ? settings.assistantSystemPrompt : ''; return s.trim() ? s : ''; };
-const кХранению = (текст) => { const s = String(текст ?? '').slice(0, ЗНАКОВ_ПРОМПТА); return !s.trim() || встроенныйПромптАссистента(s) ? '' : s; };
+const кХранению = (текст) => { const s = String(текст ?? ''); return !s.trim() || встроенныйПромптАссистента(s) ? '' : s; };
 
 /** Промпт, по которому ассистент работает сейчас. */
 export const промптСейчас = () => свой() || промптАссистента(английский());
@@ -71,7 +71,7 @@ export function редакторПромпта({ сохранить, смени�
   складка.id = `hud-as-prompt-${id || 'window'}`;
   плашка.setAttribute('aria-controls', складка.id);
   const поле = эл('textarea', 'hud-as-prompt-text');
-  Object.assign(поле, { rows: 12, spellcheck: false, maxLength: ЗНАКОВ_ПРОМПТА, placeholder: т('Пусто — ассистент работает по встроенному промпту') });
+  Object.assign(поле, { rows: 12, spellcheck: false, placeholder: т('Пусто — ассистент работает по встроенному промпту') });
   if (id) поле.id = id;
   поле.setAttribute('aria-label', т('Промпт ассистента'));
   поле.setAttribute('data-i18n-skip', '');

@@ -11,21 +11,21 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.91.12-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.12-omega.1';
-import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.91.12-omega.1';
-import { этоИгрок } from '../user-chat.js?v=23.91.12-omega.1';
-import { положитьВАльбом, убратьИзАльбома, файлИзАдреса } from '../photo-album.js?v=23.91.12-omega.1';
-import { обновитьГалереи } from './phone-extra.js?v=23.91.12-omega.1';
-import { уверены } from '../confirm-erase.js?v=23.91.12-omega.1';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.12-omega.1';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.91.12-omega.1';
-import { т, английский } from '../i18n.js?v=23.91.12-omega.1';
-import { G_ICONS } from './icons.js?v=23.91.12-omega.1';
-import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.91.12-omega.1';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.91.12-omega.1';
-import { makeFontOptions, живойШрифт } from '../fonts.js?v=23.91.12-omega.1';
-import { яркость } from '../contrast.js?v=23.91.12-omega.1';
+import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.91.13-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.13-omega.1';
+import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.91.13-omega.1';
+import { этоИгрок } from '../user-chat.js?v=23.91.13-omega.1';
+import { положитьВАльбом, убратьИзАльбома, файлИзАдреса } from '../photo-album.js?v=23.91.13-omega.1';
+import { обновитьГалереи } from './phone-extra.js?v=23.91.13-omega.1';
+import { уверены } from '../confirm-erase.js?v=23.91.13-omega.1';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.13-omega.1';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.91.13-omega.1';
+import { т, английский } from '../i18n.js?v=23.91.13-omega.1';
+import { G_ICONS } from './icons.js?v=23.91.13-omega.1';
+import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.91.13-omega.1';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.91.13-omega.1';
+import { makeFontOptions, живойШрифт } from '../fonts.js?v=23.91.13-omega.1';
+import { яркость } from '../contrast.js?v=23.91.13-omega.1';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -544,10 +544,10 @@ function темыРазметка() {
   const карта = (т) => `<button type="button" class="hud-ptheme-card${темаВключена(т) ? ' is-on' : ''}" data-pset-theme="${т.id}" aria-pressed="${темаВключена(т)}" style="--t1:${т.з.phoneBgStart};--t2:${т.з.phoneBgEnd};--ta:${т.з.phoneAccent};--to1:${т.з.msgOutStart};--to2:${т.з.msgOutEnd};--tf:${т.з.phoneFrameColor}"><span class="hud-ptheme-mini"><i></i><i></i><i></i></span><span class="hud-ptheme-name">${т.имя}</span></button>`;
   const какHud = `<button type="button" class="hud-ptheme-card is-hud${В.phoneThemeAuto !== false ? ' is-on' : ''}" data-pset-theme="hud" aria-pressed="${В.phoneThemeAuto !== false}"><span class="hud-ptheme-mini"><i></i><i></i><i></i></span><span class="hud-ptheme-name">Как HUD</span></button>`;
   const свои = (Array.isArray(settings.phonePresets) ? settings.phonePresets : []).filter(п => п && typeof п === 'object');
-  const чипы = свои.map((п, i) => `<span class="hud-ppreset"><button type="button" data-pset-preset="${i}" data-i18n-skip>${escapeHtml(String(п.n || 'Без имени').slice(0, 32))}</button><button type="button" class="hud-ppreset-x" data-pset-preset-del="${i}" aria-label="Удалить пресет">×</button></span>`).join('');
+  const чипы = свои.map((п, i) => `<span class="hud-ppreset"><button type="button" data-pset-preset="${i}" data-i18n-skip>${escapeHtml(String(п.n || 'Без имени'))}</button><button type="button" class="hud-ppreset-x" data-pset-preset-del="${i}" aria-label="Удалить пресет">×</button></span>`).join('');
   return `<div class="hud-ptheme-row">${какHud}${ТЕМЫ_ТЕЛЕФОНА.map(карта).join('')}</div>`
     + `<div class="hud-ppresets"><div class="hud-ppresets-head">Мои пресеты</div>${чипы || '<div class="hud-ppresets-empty">Сохраните вид телефона, чтобы вернуть его одним нажатием</div>'}`
-    + `<div class="hud-ppreset-save"><input type="text" maxlength="32" placeholder="Название" data-pset-preset-name aria-label="Название пресета"><button type="button" data-pset-preset-save>Сохранить текущий</button></div></div>`;
+    + `<div class="hud-ppreset-save"><input type="text" placeholder="Название" data-pset-preset-name aria-label="Название пресета"><button type="button" data-pset-preset-save>Сохранить текущий</button></div></div>`;
 }
 
 // --- Высота экрана -------------------------------------------------------------
@@ -865,11 +865,11 @@ function кликПоТемам(e) {
   if (т.closest('[data-pset-preset-save]')) {
     e.preventDefault();
     const поле = т.closest('.hud-ppreset-save').querySelector('[data-pset-preset-name]');
-    const имя = String((поле && поле.value) || '').trim().slice(0, 32) || `Мой вид ${список().length + 1}`;
+    const имя = String((поле && поле.value) || '').trim() || `Мой вид ${список().length + 1}`;
     // Сохраняем то, что показывает этот телефон: свой вид, если он есть.
     const [снимок, авто] = сВидом(т, () => [чистыйПресет(значения()), В.phoneThemeAuto !== false]);
     if (авто) снимок.phoneThemeAuto = true;
-    применитьНабор({ phonePresets: [...список(), { n: имя, v: снимок }].slice(-12) }, т);
+    применитьНабор({ phonePresets: [...список(), { n: имя, v: снимок }] }, т);
     return true;
   }
   const сбросВысоты = т.closest('[data-pset-height-reset]');
@@ -1459,7 +1459,7 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.91.12-omega.1');
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.91.13-omega.1');
     // Плашка игрока — на его языке, модели — по-английски (как весь промпт).
     const дляМодели = `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${(ИМЕНА_ФОНОВ[что] || ИМЕНА_ФОНОВ.night)[1]}`;
     if (добавитьПодсказку('wallpaper', английский() ? дляМодели : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после, дляМодели)) document.dispatchEvent(new CustomEvent('hud:hints'));

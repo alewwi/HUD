@@ -13,22 +13,22 @@
 //     «жильё уже записано — hm не повторяй».
 // Расчёт — home-logic.js, вид — home.js.
 
-import { разборХода } from './carryover.js?v=23.91.12-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.12-omega.1';
-import { развернутьHUD } from '../offload.js?v=23.91.12-omega.1';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.12-omega.1';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.12-omega.1';
-import { settings } from '../settings.js?v=23.91.12-omega.1';
-import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.12-omega.1';
-import { ходыКошелька } from './bank-feed.js?v=23.91.12-omega.1';
-import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.12-omega.1';
-import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.12-omega.1';
-import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.12-omega.1';
-import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.12-omega.1';
-import { приОплатеДома } from './home.js?v=23.91.12-omega.1';
-import { операция } from './home-panel.js?v=23.91.12-omega.1';
-import { связьПраздников } from './holiday-lore.js?v=23.91.12-omega.1';
-import { прошлоеЛи } from '../story-time.js?v=23.91.12-omega.1';
+import { разборХода } from './carryover.js?v=23.91.13-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.13-omega.1';
+import { развернутьHUD } from '../offload.js?v=23.91.13-omega.1';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.13-omega.1';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.13-omega.1';
+import { settings } from '../settings.js?v=23.91.13-omega.1';
+import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.13-omega.1';
+import { ходыКошелька } from './bank-feed.js?v=23.91.13-omega.1';
+import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.13-omega.1';
+import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.13-omega.1';
+import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.13-omega.1';
+import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.13-omega.1';
+import { приОплатеДома } from './home.js?v=23.91.13-omega.1';
+import { операция } from './home-panel.js?v=23.91.13-omega.1';
+import { связьПраздников } from './holiday-lore.js?v=23.91.13-omega.1';
+import { прошлоеЛи } from '../story-time.js?v=23.91.13-omega.1';
 
 const ДЕНЬ = 864e5;
 const ГЛУБИНА = 300;
@@ -281,7 +281,7 @@ function сОплатамиДома(trx, mesId, сейчас, дом) {
   const фирмы = new Map();
   for (const у of дом.услуги) { const к = ключПоставщика(у); if (!фирмы.has(к)) фирмы.set(к, { ti: у.ti || ВИДЫ[у.вид].имя, услуги: [] }); фирмы.get(к).услуги.push(у); }
   const тойЖе = (ti, чья) => {
-    const своя = [...фирмы.values()].find(ф => ф.ti.slice(0, 30).trim() === чья) || { ti: чья, услуги: [] };
+    const своя = [...фирмы.values()].find(ф => ф.ti.trim() === чья || ф.ti.slice(0, 30).trim() === чья) || { ti: чья, услуги: [] };
     const б = очкиОплаты({ ti }, своя);
     return б > 0 && ![...фирмы.values()].some(ф => ф !== своя && очкиОплаты({ ti }, ф) > б);
   };
@@ -735,7 +735,7 @@ export function свестиСчетаPhoneST(recurring, св, выставле�
     if (!(сумма > 0)) continue;
     const дата = датаISO(к.срок);
     const месяц = `${дата.slice(5, 7)}.${дата.slice(0, 4)}`;
-    нужные.set(к.ключ + '|' + дата.slice(0, 7), { name: `${текст(к.ti).slice(0, 30) || 'ЖКХ'} · ${месяц}`, amount: сумма, date: дата, day: Number(дата.slice(8)) });
+    нужные.set(к.ключ + '|' + дата.slice(0, 7), { name: `${текст(к.ti) || 'ЖКХ'} · ${месяц}`, amount: сумма, date: дата, day: Number(дата.slice(8)) });
   }
   let менял = false;
   const запомнить = (ключ) => { if (!выставлены.includes(ключ)) { выставлены.push(ключ); менял = true; } };

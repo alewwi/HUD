@@ -4,14 +4,16 @@
 // лорбуки, память, модель, права, быстрые вопросы, вид). Те же настройки есть на экране
 // настроек HUD — поля там обновляются следом. «Сессии» — в assistant-sessions.js.
 
-import { settings } from '../settings.js?v=23.91.12-omega.1';
-import { т } from '../i18n.js?v=23.91.12-omega.1';
-import { коротко } from '../token-budget.js?v=23.91.12-omega.1';
-import { РАЗГОВОР_НЕ_БОЛЬШЕ, новыйId } from '../assistant-log.js?v=23.91.12-omega.1';
-import * as Память from '../assistant-memory.js?v=23.91.12-omega.1';
-import { режимТонкостей } from '../assistant-lore-fine.js?v=23.91.12-omega.1';
-import { эл, чужой, кнопка, значком, наверняка, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, право, ПРАВА, ЗНАЧКИ } from './assistant-parts.js?v=23.91.12-omega.1';
-import { редакторПромпта } from './assistant-prompt-edit.js?v=23.91.12-omega.1';
+import { settings } from '../settings.js?v=23.91.13-omega.1';
+import { т } from '../i18n.js?v=23.91.13-omega.1';
+import { лимитИгрока } from '../utils.js?v=23.91.13-omega.1';
+import { словаТокенов } from './token-note.js?v=23.91.13-omega.1';
+import { коротко } from '../token-budget.js?v=23.91.13-omega.1';
+import { хранитьСессий, хранитьВопросов, новыйId } from '../assistant-log.js?v=23.91.13-omega.1';
+import * as Память from '../assistant-memory.js?v=23.91.13-omega.1';
+import { режимТонкостей } from '../assistant-lore-fine.js?v=23.91.13-omega.1';
+import { эл, чужой, кнопка, значком, наверняка, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, право, ПРАВА, ЗНАЧКИ } from './assistant-parts.js?v=23.91.13-omega.1';
+import { редакторПромпта } from './assistant-prompt-edit.js?v=23.91.13-omega.1';
 
 // Хоть весь чат: сколько давать ассистенту, решает игрок.
 const СКОЛЬКО_УГОДНО = 99999;
@@ -25,7 +27,8 @@ export function сколькоHUD(вОсновных = 1) {
   return { режим: 'основные', n: Math.max(1, вОсновных) };
 }
 
-const целое = (v, мин, макс, запас) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.max(мин, Math.min(макс, n)) : запас; };
+// Number, а не parseInt: поле number пропускает «1e6», parseInt дал бы 1.
+const целое = (v, мин, макс, запас) => { const n = v === null || v === '' ? NaN : Math.floor(Number(v)); return Number.isFinite(n) ? Math.max(мин, Math.min(макс, n)) : запас; };
 // Поле с тем же смыслом на экране настроек HUD.
 const вПанель = (id, v) => { const п = document.getElementById(id); if (!п) return; if (п.type === 'checkbox') п.checked = !!v; else п.value = String(v); };
 
@@ -135,7 +138,7 @@ export function меню(о) {
       часть('История', б,
         строка('Последних сообщений', число(целое(settings.assistantContextMessages, 0, СКОЛЬКО_УГОДНО, 12), 0, СКОЛЬКО_УГОДНО, (v) => { settings.assistantContextMessages = v; вПанель('hud-ask-messages', v); запомнить(); }), 'Каждое — целиком. Число больше, чем сообщений в чате, — весь чат.'),
         ...галки([['assistantSeeHidden', 'Видеть скрытые (/hide) сообщения', 'hud-ask-hidden'], ['assistantSeeSwipes', 'Видеть свайпы последнего сообщения', 'hud-ask-swipes']], false),
-        строка('Помнит прошлых вопросов', число(целое(settings.assistantHistory, 0, РАЗГОВОР_НЕ_БОЛЬШЕ, 10), 0, РАЗГОВОР_НЕ_БОЛЬШЕ, (v) => { settings.assistantHistory = v; запомнить(); }))),
+        строка('Помнит прошлых вопросов', число(целое(settings.assistantHistory, 0, СКОЛЬКО_УГОДНО, 10), 0, СКОЛЬКО_УГОДНО, (v) => { settings.assistantHistory = v; запомнить(); }))),
       часть('Кроме истории',
         ...галки([['assistantIncludeCard', 'Карточка персонажа', 'hud-ask-card'], ['assistantIncludePersona', 'Ваша персона', 'hud-ask-persona'], ['assistantIncludeNote', 'Заметки автора', 'hud-ask-note'], ['assistantRequest', 'Запрос к модели', 'hud-ask-request']], true)),
     ];
@@ -241,7 +244,23 @@ export function меню(о) {
     форма.append(новая, низ);
     const вкл = эл('div', 'hud-as-rowbox');
     вкл.append(галка('Помнить между чатами', settings.assistantMemoryOn !== false, (v) => { settings.assistantMemoryOn = v; вПанель('hud-ask-memory', v); запомнить(); }), заметка('Память самого ассистента: ни модель истории, ни лорбуки её не видят.'));
+    const хранить = (имя, сейчас, ключ, id) => строка(имя, число(сейчас(), 0, Number.MAX_SAFE_INTEGER, (v) => { settings[ключ] = v; вПанель(id, v); сотрётся(); запомнить(); }));
+    // Поставили меньше, чем уже есть: сказать, сколько сотрётся, до того как это случится.
+    const беда = эл('small', 'hud-as-note');
+    беда.setAttribute('role', 'status');
+    function сотрётся() {
+      const есть = о.разговоров?.() || { сессий: 0, вопросов: 0 }, с = хранитьСессий(), в = хранитьВопросов(), слова = [];
+      if (с && есть.сессий > с) слова.push(`${т('Сейчас сессий в чате')}: ${есть.сессий}. ${т('С новой сессией сотрутся самые старые')}: ${есть.сессий + 1 - с}.`);
+      if (в && есть.вопросов > в) слова.push(`${т('Сейчас вопросов в этой сессии')}: ${есть.вопросов}. ${т('С новым вопросом сотрутся самые старые')}: ${есть.вопросов + 1 - в}.`);
+      беда.textContent = слова.join(' ');
+      беда.hidden = !слова.length;
+    }
+    сотрётся();
     return [вкл, форма, пусто, список, забыть,
+      часть('Сколько разговоров хранить',
+        хранить('Сессий в одном чате', хранитьСессий, 'assistantKeepSessions', 'hud-ask-keep-sessions'),
+        хранить('Вопросов в одной сессии', хранитьВопросов, 'assistantKeepQuestions', 'hud-ask-keep-questions'),
+        беда, заметка('Когда их больше, самые старые стираются. 0 — хранить все. Разговоры лежат в файле чата: чем их больше, тем он тяжелее.')),
       часть('Этот разговор', наверняка('hud-as-link is-bad', 'Забыть этот разговор', 'Точно забыть? Изменения останутся', () => о.забыть()))];
   }
 
@@ -266,7 +285,7 @@ export function меню(о) {
     б.append(строка('Подключение', с), пояснение);
     поток.append(галка('Стриминг', settings.assistantStream === true, (v) => { settings.assistantStream = v; вПанель('hud-ask-stream', v); запомнить(); }), заметка('Ответ печатается на глазах. Остановить можно на полуслове: написанное останется.'));
     return [б, поток,
-      строка('Токенов на ответ', число(целое(settings.assistantMaxTokens, 0, 16000, 1500), 0, 16000, (v) => { settings.assistantMaxTokens = v > 0 ? Math.max(256, v) : 0; вПанель('hud-ask-tokens', settings.assistantMaxTokens); запомнить(); }, 256), '0 — как в Таверне. Думающим моделям нужен запас.'),
+      строка('Токенов на ответ', число(лимитИгрока(settings.assistantMaxTokens, 1500), 0, Number.MAX_SAFE_INTEGER, (v) => { settings.assistantMaxTokens = v; вПанель('hud-ask-tokens', v); запомнить(); }, 'any'), словаТокенов()),
       ждать(),
       часть('Промпт ассистента', редакторПромпта({ сохранить: о.сохранить, сменился: считатьПозже }), заметка('Один на все чаты и сессии. Меняет только ассистента, на историю не влияет.'))];
   }
@@ -290,7 +309,7 @@ export function меню(о) {
     let правится = '';
     function форма(б) {
       const ф = эл('div', 'hud-as-add'), имя = текст('Надпись на кнопке'), вопрос = текст('Вопрос ассистенту', 3), низ = эл('div', 'hud-as-add-row');
-      имя.maxLength = 40;
+
       имя.value = б ? б.имя || '' : ''; вопрос.value = б ? б.текст || '' : '';
       let сразу = б ? б.сразу === true : true;
       const готово = () => {

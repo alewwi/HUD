@@ -18,6 +18,8 @@ export function живойШрифт(v) {
   const имя = String(v || '').split(',')[0].replace(/['"]/g, '').trim();
   return Object.hasOwn(ДВОЙНИКИ, имя) ? ДВОЙНИКИ[имя] : v;
 }
+// Первое имя из списка шрифтов, без кавычек: «'Exo 2', sans-serif» → «Exo 2».
+export const имяШрифта = (v) => String(живойШрифт(v) || '').split(',')[0].replace(/['"]/g, '').trim();
 // Шрифт выбрал человек, а не тема: не «Тема Tavern» и не родной шрифт темы HUD.
 export const свойШрифт = (v, родной) => !!v && v !== 'inherit' && живойШрифт(v) !== живойШрифт(родной || 'inherit');
 

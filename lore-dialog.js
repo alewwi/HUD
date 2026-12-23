@@ -4,10 +4,11 @@
 // с помощью модели) и записать её через SillyTavern. Вынесено из index.js и
 // грузится через import() при первом открытии окна (загрузитьЛор).
 
-import { guardTouchSwipe, escapeHtml, генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.91.12-omega.1';
-import { settings } from './settings.js?v=23.91.12-omega.1';
-import { т } from './i18n.js?v=23.91.12-omega.1';
-import { окноКонтекстаЛора, buildLoreGenPrompt, parseLoreGenResponse, loreAlreadyHas, buildLoreEntry } from './lore.js?v=23.91.12-omega.1';
+import { guardTouchSwipe, escapeHtml, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from './utils.js?v=23.91.13-omega.1';
+import { подписьТокенов } from './render/token-note.js?v=23.91.13-omega.1';
+import { settings } from './settings.js?v=23.91.13-omega.1';
+import { т } from './i18n.js?v=23.91.13-omega.1';
+import { окноКонтекстаЛора, buildLoreGenPrompt, parseLoreGenResponse, loreAlreadyHas, buildLoreEntry } from './lore.js?v=23.91.13-omega.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // getAvailableHudLorebooks, getMainProtagonistNames, getStContextSafe, getStRequestHeadersSafe, loadHudLorebook, showHudToast.
@@ -74,11 +75,8 @@ async function writeLorebook(name, book) {
 }
 
 // Лимит ответа «Написать моделью»: 0 — длина ответа из настроек Таверны (как
-// было раньше), иначе от 256 до 65536.
-export function лимитЛора(v = settings.loreGenMaxTokens) {
-  const n = parseInt(v, 10);
-  return Number.isFinite(n) && n > 0 ? Math.max(256, Math.min(65536, n)) : 0;
-}
+// было раньше), иначе — ровно число игрока.
+export const лимитЛора = (v = settings.loreGenMaxTokens) => лимитИгрока(v);
 
 // откуда — номер сообщения, в чьём HUD нажали «Запомнить» (null — конец чата).
 export async function openLoreDialog(text, keys, откуда = null) {
@@ -103,15 +101,16 @@ export async function openLoreDialog(text, keys, откуда = null) {
           <fieldset style="display:grid;gap:6px;min-width:0;border:1px solid currentColor;border-radius:10px">
             <legend>Что отправить модели</legend>
             <small class="hud-lore-summary"></small>
-            <label>Последние сообщения <input class="hud-lore-count" type="number" min="0" max="50" style="width:5em"></label>
+            <label>Последние сообщения <input class="hud-lore-count" type="number" min="0" style="width:5em"></label>
             <small>Последние сообщения считаются назад от выбранного HUD включительно. Более поздние реплики не отправляются. 0 отключает историю и первое упоминание. Карточки выбираются отдельно.</small>
             <label title="Добавляет сообщение, в HUD которого впервые найден факт, и реплику перед ним, если они за пределами выбранного отрывка."><input type="checkbox" data-lore-option="loreFirst"> Первое упоминание в HUD</label><small>Добавляет сообщение, в HUD которого впервые найден факт, и реплику перед ним, если они за пределами выбранного отрывка.</small>
             <label title="Скрытые реплики тоже уйдут модели, в том числе при поиске первого упоминания."><input type="checkbox" data-lore-option="loreHidden"> Включать скрытые через /hide</label>
             <label title="Описание, характер и сценарий персонажа. В группе отправляются карточки участников."><input type="checkbox" data-lore-option="loreChar"> Карточка персонажа</label>
             <label title="Описание выбранной персоны пользователя."><input type="checkbox" data-lore-option="loreUser"> Персона игрока</label>
           </fieldset>
-          <label class="hud-modal-label hud-lore-tokens-label">Токенов на ответ модели <i>для «Написать моделью»; 0 — как в Таверне · максимум 65536</i></label>
-          <input type="number" class="hud-modal-tokens" min="0" max="65536" step="256" inputmode="numeric" value="${лимитЛора()}" title="Сколько токенов модель может потратить на запись. Думающим моделям нужен запас: рассуждения тоже в счёт. 0 — сколько задано в Таверне.">
+          <label class="hud-modal-label hud-lore-tokens-label">Токенов на ответ <i>для «Написать моделью»</i></label>
+          <input type="number" class="hud-modal-tokens" min="0" step="any" inputmode="numeric" value="${лимитЛора()}" title="Сколько токенов модель может потратить на запись. Думающим моделям нужен запас: рассуждения тоже в счёт. 0 — длина ответа из настроек Таверны.">
+          ${подписьТокенов('hud-lore-tokens-note')}
           <div class="hud-modal-note hud-lore-genstate" hidden></div>
         </div>
         <div class="hud-modal-foot">
@@ -193,7 +192,7 @@ export async function openLoreDialog(text, keys, откуда = null) {
     try {
       if (ctx.chatId !== chatId || String(settings.regenProfileId || '') !== profile) throw new Error(т('Чат или профиль изменился. Откройте запись заново.'));
       if (профильЗапроса && (!selected || !ctx.ConnectionManagerRequestService?.sendRequest)) throw new Error(т('Профиль недоступен — выберите другой'));
-      const сколько = Math.max(0, Math.min(50, parseInt(count.value, 10) || 0));
+      const сколько = Math.max(0, parseInt(count.value, 10) || 0);
       count.value = сколько;
       settings.loreContextMessages = сколько;
       const field = document.getElementById('hud-lore-context');
@@ -269,7 +268,7 @@ export async function openLoreDialog(text, keys, откуда = null) {
       const пусто = /No message generated/i.test(e && e.message || '');
       const лимитСейчас = лимитЛора($('.hud-modal-tokens').value);
       const причина = пусто
-        ? т('модель ничего не вернула — похоже, не хватило токенов') + (лимитСейчас ? ` (${лимитСейчас}). ` + т('Рассуждения тоже в счёт: поднимите «Токенов на ответ модели»') : '. ' + т('Рассуждения тоже в счёт: задайте «Токенов на ответ модели» побольше или поднимите длину ответа в Таверне'))
+        ? т('модель ничего не вернула — похоже, не хватило токенов') + (лимитСейчас ? ` (${лимитСейчас}). ` + т('Рассуждения тоже в счёт: поднимите «Токенов на ответ»') : '. ' + т('Рассуждения тоже в счёт: задайте «Токенов на ответ» побольше или поднимите длину ответа в Таверне'))
         : (e && e.message ? e.message : e);
       состояние.textContent = 'Модель не ответила как надо: ' + причина + '. Поля не тронуты — можно записать как есть.';
       основа.showHudToast('error', 'Не сгенерировалось', 'Поля остались прежними.');

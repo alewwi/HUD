@@ -5,15 +5,15 @@
 // (photo-drawers.js). Наружу — тот же набор функций, что у social.js форка,
 // поэтому phone-image-gen.js не знает, кто рисует. Phone-ST остаётся одним из
 // вариантов настройки «Чем рисовать фото» (settings.photoDrawer).
-import { т } from './i18n.js?v=23.91.12-omega.1';
-import { settings } from './settings.js?v=23.91.12-omega.1';
-import { имяИгрока } from './phone-owner.js?v=23.91.12-omega.1';
-import { генераторPhoneST } from './phone-st-link.js?v=23.91.12-omega.1';
-import { ктоВКадре, решитьЛюдей, людиСнимка, вопросПромпта, разобратьПромпт, проверитьПромпт, текстИмён, безИмён, тотЖе, назван, вписанные } from './photo-prompt.js?v=23.91.12-omega.1';
-import { людиСнимкаИзЧата } from './photo-origin.js?v=23.91.12-omega.1';
-import { лимитПромпта, ЗАПАС_ПРОМПТА, профильФото, контекстФото, весСправки } from './photo-context.js?v=23.91.12-omega.1';
-import { длинаОтветаТаверны } from './utils.js?v=23.91.12-omega.1';
-import { расширенияКартинок, генераторТаверны, карточкиЧата, отменено } from './photo-drawers.js?v=23.91.12-omega.1';
+import { т } from './i18n.js?v=23.91.13-omega.1';
+import { settings } from './settings.js?v=23.91.13-omega.1';
+import { имяИгрока } from './phone-owner.js?v=23.91.13-omega.1';
+import { генераторPhoneST } from './phone-st-link.js?v=23.91.13-omega.1';
+import { ктоВКадре, решитьЛюдей, людиСнимка, вопросПромпта, разобратьПромпт, проверитьПромпт, текстИмён, безИмён, тотЖе, назван, вписанные } from './photo-prompt.js?v=23.91.13-omega.1';
+import { людиСнимкаИзЧата } from './photo-origin.js?v=23.91.13-omega.1';
+import { лимитПромпта, словПромпта, ЗАПАС_ПРОМПТА, профильФото, контекстФото, весСправки } from './photo-context.js?v=23.91.13-omega.1';
+import { длинаОтветаТаверны } from './utils.js?v=23.91.13-omega.1';
+import { расширенияКартинок, генераторТаверны, карточкиЧата, отменено } from './photo-drawers.js?v=23.91.13-omega.1';
 
 // index.js отдаёт загрузку regen.js: запрос к модели идёт той же дорогой, что
 // перегенерация HUD, — свой профиль, профиль HUD или подключение Таверны.
@@ -59,7 +59,7 @@ async function спроситьМодель(содержимое, signal) {
     const итог = await рег.запросКМодели({ stContext: ctx, сообщения: [{ role: 'user', content: содержимое }], лимит: лимитПромпта() || длинаОтветаТаверны(ctx) || ЗАПАС_ПРОМПТА, профиль: профильФото(ctx), отмена, живой, повторЕсли: data => !!рег.обрывПоЛимиту?.(data) });
     if (signal?.aborted) throw отменено();
     // Недописанный промпт рисовать нельзя: потеряется половина кадра, а картинка платная.
-    if (итог.оборвался) throw new Error(т('Текстовая модель не дописала промпт. Запрос картинки не отправлен.'));
+    if (итог.оборвался) throw new Error(т('Текстовая модель не дописала промпт: кончился лимит токенов. Поднять его можно в «Кто пишет промпт». Запрос картинки не отправлен.'));
     return String(итог.текст || '');
   } catch (e) {
     if (signal?.aborted) throw отменено();
@@ -111,7 +111,7 @@ async function нарисовать(рисовальщик, снимок, ста
   else {
     const справка = await контекстФото(контекст(), { лорбуки, ключи: [снимок.imgDesc, снимок.wish, снимок.author, ...вписанные(снимок), ...облики.map(ч => ч.имя)].filter(Boolean).join('\n') });
     неУшли();
-    ответ = разобратьПромпт(await спроситьМодель(вопросПромпта(снимок, лица, рисовальщик.формат, облики, рисовальщик.генератор, справка), signal), рисовальщик.формат);
+    ответ = разобратьПромпт(await спроситьМодель(вопросПромпта(снимок, лица, рисовальщик.формат, облики, рисовальщик.генератор, справка, словПромпта()), signal), рисовальщик.формат);
   }
   неУшли();
   лица = решитьЛюдей(лица, ответ, снимок, облики);
@@ -160,7 +160,7 @@ function вОчередь(рисовальщик, снимок, статус, к
   return Promise.race([итог, new Promise((_, no) => { if (с.signal.aborted) no(отменено()); else с.signal.addEventListener('abort', () => no(отменено()), { once: true }); })]);
 }
 
-const ОПИСАТЬ = 'Describe the person in this picture for an image generator: hair colour, length and style, eyes, face shape, skin, apparent age group, build, marks that stand out. One line of short English phrases separated by commas, up to 50 words. Do not mention the background, clothes, art style or any name. If there is no person, describe the main subject. Return only that line.';
+const ОПИСАТЬ = 'Describe the person in this picture for an image generator: hair colour, length and style, eyes, face shape, skin, apparent age group, build, marks that stand out. One line of short English phrases separated by commas. Do not mention the background, clothes, art style or any name. If there is no person, describe the main subject. Return only that line.';
 const видитКартинки = () => !!профильФото(контекст()) || String(контекст()?.mainApi || 'openai') === 'openai';
 /** Черты лица с аватарки словами — модель HUD, если она смотрит картинки. */
 export async function описатьКартинку(адрес, signal) {
