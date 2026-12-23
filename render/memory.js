@@ -6,31 +6,31 @@
 // Вкладка памяти встраивает граф отношений, поэтому модуль зависит от
 // ./relations-graph.js.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.8';
-import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.8';
-import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.8';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.8';
-import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.8';
-import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.8';
-import { отложитьРисунок } from './lazy-svg.js?v=23.91.8';
-import { длинныйСписок } from './long-list.js?v=23.91.8';
-import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.8';
-import { общиеМеста } from './route-places.js?v=23.91.8';
-import { статусРужья } from '../codes.js?v=23.91.8';
-import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.8';
-import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.8';
-import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.8';
-import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.8';
-import { дм } from './conception.js?v=23.91.8';
-import { settings } from '../settings.js?v=23.91.8';
-import { статусОбещания } from '../hud-expand.js?v=23.91.8';
-import { getAvatarUrl } from '../avatars.js?v=23.91.8';
-import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.8';
-import { видМираСтарины } from './medieval-views.js?v=23.91.8';
-import { namesLikelySame } from '../names.js?v=23.91.8';
-import { полеВкл } from '../deep-fields.js?v=23.91.8';
-import { блокНедопониманий } from './misunderstandings.js?v=23.91.8';
-import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.8';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.9';
+import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.9';
+import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.9';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.9';
+import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.9';
+import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.9';
+import { отложитьРисунок } from './lazy-svg.js?v=23.91.9';
+import { длинныйСписок } from './long-list.js?v=23.91.9';
+import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.9';
+import { общиеМеста } from './route-places.js?v=23.91.9';
+import { статусРужья } from '../codes.js?v=23.91.9';
+import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.9';
+import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.9';
+import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.9';
+import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.9';
+import { дм } from './conception.js?v=23.91.9';
+import { settings } from '../settings.js?v=23.91.9';
+import { статусОбещания } from '../hud-expand.js?v=23.91.9';
+import { фотоПоИмени } from '../avatars.js?v=23.91.9';
+import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.9';
+import { видМираСтарины } from './medieval-views.js?v=23.91.9';
+import { namesLikelySame } from '../names.js?v=23.91.9';
+import { полеВкл } from '../deep-fields.js?v=23.91.9';
+import { блокНедопониманий } from './misunderstandings.js?v=23.91.9';
+import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.9';
 
 function parseRoutePoint(item) {
   // Модель иногда ставит дату перед временем («09.11, 22:15») — дату отбрасываем.
@@ -169,7 +169,7 @@ export function блокТемВременем(hudData, вМире = false) {
     const пусто = (x) => !x || /^(empty|none|нет|—|-)$/i.test(String(x).trim());
     const строка = (класс, значок, подпись, текст) => пусто(текст) ? '' : `<div class="hud-mw-know ${класс}"><i aria-hidden="true">${значок}</i><b>${подпись}</b><span>${applyTooltips(текст)}</span></div>`;
     const лицо = (имя) => {
-      const адрес = (() => { try { const н = getAvatarUrl(имя, false); return н && н.url; } catch (_) { return ''; } })();
+      const адрес = фотоПоИмени(имя);
       return адрес ? `<img class="hud-mw-face" src="${escapeHtml(адрес)}" alt="" loading="lazy">`
         : `<span class="hud-mw-face is-initials" aria-hidden="true">${escapeHtml(String(имя).trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase())}</span>`;
     };

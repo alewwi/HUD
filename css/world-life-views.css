@@ -26,7 +26,7 @@
   --detail: color-mix(in srgb, var(--ink) 87%, var(--sheet)); --gutter: clamp(11px, 4cqi, 25px);
   --good: light-dark(#10513e, #a3edc9); --caution: light-dark(#733507, #ffca85); --danger: light-dark(#802833, #ffb1af); --blue: light-dark(#204b70, #a9dbff);
   container-type: inline-size; position: relative; isolation: isolate; width: 100%; box-sizing: border-box;
-  color: var(--ink); background: var(--ground); border: 1px solid var(--line); box-shadow: 0 2px 3px #0000001a, 0 8px 20px #00000014;
+  color: var(--ink); background: var(--glass-sheen, none), var(--ground); border: 1px solid var(--line); box-shadow: 0 2px 3px #0000001a, 0 8px 20px #00000014, var(--glass-plate, 0 0 0 0 transparent);
   -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
   overflow-wrap: anywhere; font: 15px/1.5 var(--mv-f-body, Georgia, serif); text-align: start;
   font-kerning: normal; text-rendering: optimizeLegibility; font-variant-ligatures: common-ligatures;

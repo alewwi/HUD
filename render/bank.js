@@ -6,12 +6,13 @@
 // Сначала коротко, подробности по нажатию. Анимации — только при наведении
 // мышью или после касания (.fx-run), остановленные замирают на месте.
 
-import { сверка, доЗарплаты, весТраты, сумма, датаСцены, датыПункта, историяОпераций, тратыМесяца, уведомления, КАРТЫ, УРОВНИ } from './wallet-plan-logic.js?v=23.91.8';
-import { лентаМесяца, планМесяца, когдаСловами, деньги } from './wallet-plan.js?v=23.91.8';
-import { ико } from './bank-icons.js?v=23.91.8';
-import { escapeHtml } from '../utils.js?v=23.91.8';
-import { гдеПункт } from '../edit-mark.js?v=23.91.8';
-import { записатьКарту, картинкаКарты } from './phone-settings.js?v=23.91.8';
+import { сверка, доЗарплаты, весТраты, сумма, датаСцены, датыПункта, историяОпераций, тратыМесяца, уведомления, КАРТЫ, УРОВНИ } from './wallet-plan-logic.js?v=23.91.9';
+import { лентаМесяца, планМесяца, когдаСловами, деньги } from './wallet-plan.js?v=23.91.9';
+import { ико } from './bank-icons.js?v=23.91.9';
+import { escapeHtml } from '../utils.js?v=23.91.9';
+import { кружокФото } from '../avatars.js?v=23.91.9';
+import { гдеПункт } from '../edit-mark.js?v=23.91.9';
+import { записатьКарту, картинкаКарты } from './phone-settings.js?v=23.91.9';
 
 const ДЕНЬ = 864e5;
 const МЕС_Р = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -403,7 +404,7 @@ export function приложениеБанка(ходы, индекс, влад�
 
   return `<div class="hud-bank is-${мат}" data-tab="${вкладка}" data-owner="${escapeHtml(владелец)}">
     <header class="hud-bank-head">
-      <span class="hud-bank-ava" aria-hidden="true">${escapeHtml(инициалы(владелец))}</span>
+      ${кружокФото('span', 'hud-bank-ava', владелец, инициалы(владелец))}
       <span class="hud-bank-hi"><small>Таверна Банк · ${escapeHtml(УРОВНИ[lv])}</small><b>${escapeHtml(владелец)}</b></span>
       <button type="button" class="hud-bank-bell ${увед.length ? 'has-news' : ''}" aria-expanded="false" aria-label="Уведомления${увед.length ? ': ' + увед.length : ''}"><span class="hud-bank-bell-i">${ико('bell')}</span>${увед.length ? `<i>${увед.length}</i>` : ''}</button>
     </header>

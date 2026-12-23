@@ -5,29 +5,29 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.8';
-import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.91.8';
-import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.8';
-import { собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.8';
-import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.8';
-import { заметкиКубика } from './render/notice-dice.js?v=23.91.8';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.8';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.8';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.8';
-import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.91.8';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.8';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.8';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.8';
-import { сводкаВыключена } from './summary-fields.js?v=23.91.8';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.8';
-import { getSafeUserName } from './utils.js?v=23.91.8';
-import { строкиПропусков } from './hud-check.js?v=23.91.8';
-import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.8';
-import { безУбранного } from './cleared-fields.js?v=23.91.8';
-import { последнийСHUD } from './last-hud.js?v=23.91.8';
-import { запомнитьHUD } from './request-memory.js?v=23.91.8';
-import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.8';
-import { сохранитьЧат } from './chat-save.js?v=23.91.8';
+import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.9';
+import { настройка, settings, defaultSettings, HUD_RETRY_TOKENS_CAP } from './settings.js?v=23.91.9';
+import { заменитьHudБлоки, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.9';
+import { собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.9';
+import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.9';
+import { заметкиКубика } from './render/notice-dice.js?v=23.91.9';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.9';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.9';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.9';
+import { генерацияТаверны, длинаОтветаТаверны } from './utils.js?v=23.91.9';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.9';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.9';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.9';
+import { сводкаВыключена } from './summary-fields.js?v=23.91.9';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.9';
+import { getSafeUserName } from './utils.js?v=23.91.9';
+import { строкиПропусков } from './hud-check.js?v=23.91.9';
+import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.9';
+import { безУбранного } from './cleared-fields.js?v=23.91.9';
+import { последнийСHUD } from './last-hud.js?v=23.91.9';
+import { запомнитьHUD } from './request-memory.js?v=23.91.9';
+import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.9';
+import { сохранитьЧат } from './chat-save.js?v=23.91.9';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в

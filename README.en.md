@@ -160,7 +160,7 @@ There are eighteen apps inside, and each is turned on separately (**🧩 What th
 - **You write yourself.** Answer in the chat as your hero: a text, a voice message, a photo, a poll, a reply to a message or a forward. The other side is played by the model in a separate short request, right in the phone, with no new message in the story chat. Don't like it? "Another reply".
 - **Calls.** "Call" — the model writes a short conversation at once. "Live call" — you speak yourself, line by line.
 - **Someone else's hand.** The owner fell asleep or left the phone on the table? Pick it up and write to their contacts in their name. They answer the owner and don't know it was you.
-- **Photos are really drawn.** The "Generate" button on a photo in a chat, in Intercepts or in the Gallery builds a prompt from its description, and your image extension or SillyTavern's built-in generator draws it. The photo shows the people named in its description (up to six), with their looks and clothes from the turn when it was taken. For a video, one frame is drawn. You can edit the prompt before sending — yourself or with the assistant.
+- **Photos are really drawn.** The "Generate" button on a photo in a chat, in Intercepts or in the Gallery builds a prompt from its description, and your image extension or SillyTavern's built-in generator draws it. The photo shows the people named in its description (up to six), with their looks and clothes from the turn when it was taken. For a video, one frame is drawn. You can edit the prompt before sending — yourself or with the assistant — and stop the generation with the "Stop" button.
 - **Wallet** — a bank with a card, payments, spending, income and a chart. A transfer also shows up in the chat itself.
 - **"On the way", "Food" and "Shop"** — taxis, couriers, parcels and emergency services on a live map. The model builds a menu and a catalog for the world of your story, and you order from your own phone. If an order has a note ("the buzzer is broken, call from the street"), it gets its own plate. The order sheet pulls up over the map and goes back down.
 - **"Home"** — the place, the meters and the utility bills. HUD counts the usage itself from the weather and from who stays the night. You can leave bills unpaid, but first come the warnings, then the power or the internet is cut off, and that gets into the story. Cut-offs are turned off in "🔌 Home debts".
@@ -472,7 +472,7 @@ The **🎨 Customization** window with a live preview:
 - **Your own theme** — palette, glow, glass (frosted, tinted, clear, pearl, liquid), fonts, blur, separate colors for memory, the phone, alerts and intercepts. The theme file takes the whole look: colors, fonts, block views, decorations. You can share it — when loading someone else's file, only known fields are taken and their values are checked.
 - **More than 80 blocks with alternative views** — for example, trust as bars, hearts, a shield, a traffic light or orbits; fears as a list, thermometers, skulls, clouds or a radar; secrets as safes, folders, a web or envelopes; the route as a diagram, a strip, a map or tickets.
 - **Tab order** — arrange the card's tabs (characters, phone, memory, daily life, diary…) in any order right in the chat: press and hold a tab for half a second and drag it along the strip — with a finger or the mouse, it works on phones too (a short tap still opens the tab, and a swipe scrolls the strip). The same in Customization → 🗂 Tabs: by the ⠿ handle or with ↑ ↓ buttons. Any tab can be pinned first or hidden — a hidden block is still written and accumulates, and you can see what it costs in tokens.
-- **Avatars** — one image for any number of name spellings; names listed together count as one person in the graph, chats and intercepts. Photos show wherever there used to be initials: in intercepts, the phone, pets and other avatar circles. The pencil on a portrait changes the picture right in the card: a file, the clipboard or a link, with cropping. Avatars live on your SillyTavern server, so the phone sees them too.
+- **Avatars** — one image for any number of name spellings; names listed together count as one person in the graph, chats and intercepts. Photos show wherever there used to be initials: in relationships, combat, the diary, dreams, intercepts, the phone, pets and other avatar circles, in any block view. The pencil on a portrait changes the picture right in the card: a file, the clipboard or a link, with cropping. Avatars live on your SillyTavern server, so the phone sees them too.
 - **Its own look for every chat** — the era, theme, fonts and block views are remembered for each story separately and come back when you open it. Prompts and turned-on blocks are shared.
 - **The Tavern theme stays out of the way** — "🛡️ The Tavern theme doesn't repaint the HUD" leaves its rules to the message text, and the card draws itself.
 - **Banners, portrait frames, decorative details** — plasters, bows on tabs, wax seals, aged paper, hanko, drop caps and more, each separately.
@@ -757,8 +757,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.8**
+The latest version is **23.91.9**
 
+- You can stop a picture with the “Stop” button, photos replace initials in every block view, and “Glass” in Customization works again.
 - Panels on the World tab are see-through like on the other tabs, and the news on dark themes is no longer brown.
 - Photos can be generated in Intercepts too, in all four views. For a video, one frame is drawn.
 - Dreams go to the one who dreams them: a baby’s dream is no longer given to the only adult who slept that night.

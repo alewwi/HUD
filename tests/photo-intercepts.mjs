@@ -125,5 +125,5 @@ for (const вид of ['classic', 'term', 'sten', 'reel']) {
   const злой = 'Олег -> Марк: [VIDEO: <img src=x onerror=1> "кавычки"] <b>жир</b> | 10:00 | Read';
   проверить('чужая разметка не проходит', [лента([злой]), рисуй(tp([злой]), 'term'), рисуй(tp([злой.replace('Read', 'Deleted')]), 'reel')].every(h => !/<img src=x|<b>жир/.test(h)));
 }
-console.log(`\n${всего - провалов} из ${всего} проверок пройдено`);
+console.log(`\nпроверок: ${всего}, провалов: ${провалов}`);
 process.exit(провалов ? 1 : 0);

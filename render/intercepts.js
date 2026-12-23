@@ -3,21 +3,21 @@
 // Домен «Перехваты»: чужие переписки, которые видит игрок.
 // Вынесено из index.js без изменения поведения.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.8';
-import { escapeHtml, defeatWI, hudHasMeaningfulValue, sanitizeText, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.8';
-import { плиткаВложения, безШапокСообщения } from './msg-parts.js?v=23.91.8';
-import { фотоПоИмени } from '../avatars.js?v=23.91.8';
+import { имяДляВкладки } from '../utils.js?v=23.91.9';
+import { escapeHtml, defeatWI, hudHasMeaningfulValue, sanitizeText, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.9';
+import { плиткаВложения, безШапокСообщения } from './msg-parts.js?v=23.91.9';
+import { фотоПоИмени } from '../avatars.js?v=23.91.9';
 // Снимки, ролики, голосовые и звонки собирает тот же код, что и в личном
 // телефоне. Своя копия разбора здесь означала бы, что новый формат от модели
 // в одном мессенджере работает, а в другом остаётся сырым тегом в тексте.
-import { собратьЛенту, снимкиЛенты, прежниеВиды, ПЕРЕХВАТ, моментПоследнего, тотЖеВПереписке, разобратьСообщение, непрочитанные, полеВремени } from './msg-feed.js?v=23.91.8';
-import { видБлока } from './views.js?v=23.91.8';
-import { видПерехватов, строкаПротокола } from './views-diary.js?v=23.91.8';
-import { settings } from '../settings.js?v=23.91.8';
-import { getSafeUserName } from '../utils.js?v=23.91.8';
-import { G_ICONS } from './icons.js?v=23.91.8';
-import { перехватИгрока } from '../user-chat.js?v=23.91.8';
-import { строкаВводаИгрока } from './messenger.js?v=23.91.8';
+import { собратьЛенту, снимкиЛенты, прежниеВиды, ПЕРЕХВАТ, моментПоследнего, тотЖеВПереписке, разобратьСообщение, непрочитанные, полеВремени } from './msg-feed.js?v=23.91.9';
+import { видБлока } from './views.js?v=23.91.9';
+import { видПерехватов, строкаПротокола } from './views-diary.js?v=23.91.9';
+import { settings } from '../settings.js?v=23.91.9';
+import { getSafeUserName } from '../utils.js?v=23.91.9';
+import { G_ICONS } from './icons.js?v=23.91.9';
+import { перехватИгрока } from '../user-chat.js?v=23.91.9';
+import { строкаВводаИгрока } from './messenger.js?v=23.91.9';
 
 // Переписка игрока с другим человеком (user-chat-ui.js): лежит в перехватах
 // как телефон того, кому игрок пишет, — с полем ввода вместо «только чтение».

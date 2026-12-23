@@ -4693,7 +4693,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
   const гербы = VS.видГрафа(граф, 'heraldry');
   проверить('граф: длинная подпись на ленте — родом связи, целиком — во «Всех связях»', гербы.includes('<span>семья</span>') && !/<em>[^]*?половине района[^]*?<\/em>/.test(гербы) && гербы.includes('половине района'));
   проверить('граф: пятнадцать связей — видно шесть, остальное под «Ещё 9 из 15»', (гербы.match(/class="motto [^"]*is-extra/g) || []).length === 9 && гербы.includes('hud-gr-more') && /Ещё <b>9<\/b> <small>из 15<\/small>/.test(гербы));
-  проверить('граф: гобелен большого состава — инициалы на катушках', (() => { const h = VS.видГрафа({ nodes: [...люди, { id: 'p6', name: 'Лев' }], edges: [...связи, { from: 'p6', to: 'p0', label: 'сосед', тип: 'friend' }] }, 'loom'); return h.includes('hud-gr-loom is-many') && h.includes('class="ini"'); })());
+  проверить('граф: гобелен большого состава — инициалы на катушках', (() => { const h = VS.видГрафа({ nodes: [...люди, { id: 'p6', name: 'Лев' }], edges: [...связи, { from: 'p6', to: 'p0', label: 'сосед', тип: 'friend' }] }, 'loom'); return h.includes('hud-gr-loom is-many') && h.includes('class="ini hud-ava-fill"'); })());
   проверить('минимализм: сводка боя, под ней прежние разделы сразу, без «Подробнее»', сводка.includes('hud-bt-sheet') && !сводка.includes('hud-cb-more') && сводка.includes('is-view-sheet') && /мешает: <span data-i18n-skip>мусорные баки/.test(сводка), сводка.slice(0, 300));
 }
 

@@ -12,10 +12,11 @@
 // Не разобрали данные — пустая строка, и поле рисуется по-старому.
 // Оформление — css/views-fields.css.
 
-import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки } from '../utils.js?v=23.91.8';
-import { ИКОНКИ } from './view-icons.js?v=23.91.8';
-import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.8';
-import { settings } from '../settings.js?v=23.91.8';
+import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки } from '../utils.js?v=23.91.9';
+import { кружокФото } from '../avatars.js?v=23.91.9';
+import { ИКОНКИ } from './view-icons.js?v=23.91.9';
+import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.9';
+import { settings } from '../settings.js?v=23.91.9';
 
 const т = (s) => escapeHtml(String(s ?? '').trim());
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто|—|-|nc|n\/c)$/i.test(String(v).trim());
@@ -741,11 +742,11 @@ function видРеплик(value, вид, имя = '') {
   if (вид === 'script') {
     // Голосовые: кнопка, волна из столбиков (своя у каждой фразы),
     // длительность по длине фразы и расшифровка под ней.
-    const буква = т((кто || '?').charAt(0).toUpperCase());
+    const лицо = кружокФото('span', 'ava', имя, (кто || '?').charAt(0).toUpperCase());
     return обёртка('lines', 'script', в.map((x, i) => {
       const r = генератор(x), сек = Math.max(2, Math.round(x.length / 9));
       const столбики = Array.from({ length: 28 }, (_, k) => `<i style="--v:${ф(.25 + r() * .75 * (k > 2 && k < 25 ? 1 : .5))}"></i>`).join('');
-      return `<div class="vm" style="--i:${i}"><span class="ava" aria-hidden="true">${буква}</span><div class="bub"><span class="row"><i class="play" aria-hidden="true"></i><span class="wave" aria-hidden="true">${столбики}</span><small>\u20600:${String(сек).padStart(2, '0')}</small></span><p>${т(x)}</p></div></div>`;
+      return `<div class="vm" style="--i:${i}">${лицо}<div class="bub"><span class="row"><i class="play" aria-hidden="true"></i><span class="wave" aria-hidden="true">${столбики}</span><small>\u20600:${String(сек).padStart(2, '0')}</small></span><p>${т(x)}</p></div></div>`;
     }).join(''));
   }
   if (вид === 'subtitles') {

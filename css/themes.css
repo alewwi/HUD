@@ -151,74 +151,140 @@
 .hud-theme-preview .hud-key-item { padding: 4px 8px; font-size: 11px; }
 .hud-theme-preview .hud-row { margin-top: 6px; }
 
-/* --- Стекло ------------------------------------------------------------
-   Стекло — это не один backdrop-filter, а набор слоёв: верхний блик,
-   внутреннее свечение, глубина под карточкой, кромка и сила размытия.
-   Каждый тип задаёт их по-своему; сами правила ниже общие.
-   Слои сделаны тенями, а не фоном: фон у карточек занят украшениями тем,
-   и добавляться туда — значит ломать их при каждой смене темы. */
+/* --- Стекло (Кастомизация → «Стекло») ------------------------------------
+   Каждое стекло — свой приём, а не «чуть другая прозрачность»:
+     матовое — молочная дымка, прозрачное — чистая плашка без дымки и тонкая
+     кромка, тонированное — цвет темы, жидкое — налитая линза, перламутр —
+     розово-голубой перелив.
+   Плашки берут стекло из четырёх переменных:
+     --glass-sheen  слой ПОВЕРХ их обычного фона (картинка фона, не цвет);
+     --glass-plate  кромка и свет большой плашки: секции, карточки видов;
+     --glass-chip   то же для мелких: пилюли, плитки, строки;
+     --glass-card   кромка самой карточки HUD.
+   Последние три — тени: их дописывают к своей тени, а не ставят вместо неё.
+   Темы и стили секций, где плашка — бумага, картон или окно Windows 95,
+   задают фон и тень сами, стекла на них нет. */
 :root {
+  --glass-none: linear-gradient(transparent, transparent);
+  --glass-sheen: var(--glass-none);
+  --glass-plate: inset 0 1px 0 rgba(255,255,255,.12);
+  --glass-chip: 0 0 0 0 transparent;
+  --glass-card: 0 0 0 0 transparent;
   --glass-rim: rgba(255,255,255,.2);
-  --glass-inner: rgba(255,255,255,.05);
-  --glass-inner-size: 26px;
-  --glass-depth: 0 8px 30px rgba(0,0,0,.3);
   --glass-edge: transparent;
   --glass-blur-k: 1;
 }
 .hud-glass-frosted {
+  --glass-sheen: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.04));
+  --glass-plate: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 22px rgba(255,255,255,.045);
+  --glass-chip: inset 0 0 14px rgba(255,255,255,.06);
+  --glass-card: inset 0 0 40px rgba(255,255,255,.04);
   --glass-rim: rgba(255,255,255,.22);
-  --glass-inner: rgba(255,255,255,.07);
-  --glass-inner-size: 30px;
   --glass-blur-k: 1.15;
 }
 .hud-glass-clear {
-  --glass-rim: rgba(255,255,255,.34);
-  --glass-inner: rgba(255,255,255,.02);
-  --glass-inner-size: 14px;
-  --glass-depth: 0 4px 16px rgba(0,0,0,.22);
+  --glass-sheen: var(--glass-none);
+  --glass-plate: inset 0 0 0 1px rgba(255,255,255,.18), inset 1px 1px 0 rgba(255,255,255,.34);
+  --glass-chip: inset 0 0 0 1px rgba(255,255,255,.1), inset 1px 1px 0 rgba(255,255,255,.2);
+  --glass-card: inset 0 0 0 1px rgba(255,255,255,.1);
+  --glass-rim: rgba(255,255,255,.4);
   --glass-blur-k: .3;
 }
 .hud-glass-tinted {
+  --glass-sheen: linear-gradient(165deg, color-mix(in srgb, var(--hud-accent) 30%, transparent), color-mix(in srgb, var(--hud-accent) 12%, transparent));
+  --glass-plate: inset 0 1px 0 color-mix(in srgb, var(--hud-accent) 55%, rgba(255,255,255,.6)), inset 0 0 26px color-mix(in srgb, var(--hud-accent) 22%, transparent);
+  --glass-chip: inset 0 0 0 1px color-mix(in srgb, var(--hud-accent) 30%, transparent), inset 0 0 16px color-mix(in srgb, var(--hud-accent) 24%, transparent);
+  --glass-card: inset 0 0 60px color-mix(in srgb, var(--hud-accent) 16%, transparent);
   --glass-rim: color-mix(in srgb, var(--hud-accent) 55%, #ffffff);
-  --glass-inner: color-mix(in srgb, var(--hud-accent) 16%, transparent);
-  --glass-inner-size: 34px;
-  --glass-blur-k: 1;
 }
-/* Жидкое: широкий мягкий блик и глубокая тень — стекло кажется налитым. */
+/* Светлый акцент («Нуар», «Лёд») красил бы плашку почти в белое, и подписи
+   на ней бледнели; почти чёрный не красил вовсе, и «Тонированное» не отличалось
+   от «Прозрачного». Поэтому светлота тона — в середине, цвет — как у акцента. */
+@supports (color: oklch(from red clamp(.3, l, .5) c h / .3)) {
+  :root.hud-glass-tinted:not(.hud-scheme-light) {
+    --glass-sheen: linear-gradient(165deg, oklch(from var(--hud-accent) clamp(.34, l, .5) c h / .32), oklch(from var(--hud-accent) clamp(.34, l, .5) c h / .14));
+  }
+}
+/* Жидкое: свет собирается у верхнего края и, преломившись, у нижнего. */
 .hud-glass-liquid {
-  --glass-rim: rgba(255,255,255,.4);
-  --glass-inner: rgba(255,255,255,.1);
-  --glass-inner-size: 54px;
-  --glass-depth: 0 14px 44px rgba(0,0,0,.4);
+  --glass-sheen: radial-gradient(70% 46px at 26% 0, rgba(255,255,255,.2), transparent 100%), linear-gradient(0deg, rgba(255,255,255,.085), transparent 34px);
+  --glass-plate: inset 0 1.5px 2px rgba(255,255,255,.42), inset 0 -1.5px 2px rgba(255,255,255,.14), inset 5px 0 9px -5px rgba(255,255,255,.26), inset -5px 0 9px -5px rgba(255,255,255,.16), 0 5px 12px -4px rgba(0,0,0,.45);
+  --glass-chip: inset 0 1.5px 2px rgba(255,255,255,.3), inset 0 -4px 7px -3px rgba(255,255,255,.16), 0 3px 7px -3px rgba(0,0,0,.4);
+  --glass-card: inset 0 2px 3px rgba(255,255,255,.34), inset 8px 0 14px -9px rgba(255,255,255,.26), inset -8px 0 14px -9px rgba(255,255,255,.16);
+  --glass-rim: rgba(255,255,255,.45);
   --glass-blur-k: 1.5;
 }
-/* Перламутр: кромка двух цветов — холодная сверху, тёплая снизу. */
+/* Перламутр: холодный блик сверху, тёплый снизу, между ними — перелив. */
 .hud-glass-iridescent {
-  --glass-rim: rgba(190,235,255,.42);
-  --glass-inner: rgba(255,255,255,.06);
-  --glass-inner-size: 32px;
-  --glass-edge: rgba(255,170,220,.3);
+  --glass-sheen: linear-gradient(118deg, rgba(255,140,205,.17), rgba(165,140,255,.13) 34%, rgba(95,215,255,.16) 66%, rgba(170,255,205,.11));
+  --glass-plate: inset 0 1px 0 rgba(170,235,255,.55), inset 0 -1px 0 rgba(255,160,215,.45), inset 9px 0 18px -11px rgba(255,130,205,.5), inset -9px 0 18px -11px rgba(95,215,255,.5);
+  --glass-chip: inset 0 1px 0 rgba(170,235,255,.4), inset 0 -1px 0 rgba(255,160,215,.34), inset 12px 0 18px -12px rgba(255,130,205,.42), inset -12px 0 18px -12px rgba(95,215,255,.42);
+  --glass-card: inset 14px 0 30px -18px rgba(255,130,205,.45), inset -14px 0 30px -18px rgba(95,215,255,.45);
+  --glass-rim: rgba(190,235,255,.5);
+  --glass-edge: rgba(255,170,220,.4);
   --glass-blur-k: 1.2;
 }
+/* Светлая карточка: белый блик на белом не виден, поэтому здесь его рисует
+   холодная тень — у прозрачного кромкой, у жидкого по краям линзы. */
+:root.hud-scheme-light.hud-glass-frosted {
+  --glass-sheen: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.26));
+  --glass-plate: inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 22px rgba(255,255,255,.4);
+  --glass-chip: inset 0 0 14px rgba(255,255,255,.4);
+}
+:root.hud-scheme-light.hud-glass-clear {
+  --glass-sheen: var(--glass-none);
+  --glass-plate: inset 0 0 0 1px rgba(70,100,165,.22), inset 2px 2px 0 rgba(255,255,255,.95), 0 1px 3px rgba(40,30,60,.18);
+  --glass-chip: inset 0 0 0 1px rgba(70,100,165,.18), inset 2px 2px 0 rgba(255,255,255,.8), 0 1px 2px rgba(40,30,60,.14);
+}
+:root.hud-scheme-light.hud-glass-tinted {
+  --glass-sheen: linear-gradient(165deg, color-mix(in srgb, var(--hud-accent) 24%, transparent), color-mix(in srgb, var(--hud-accent) 10%, transparent));
+}
+:root.hud-scheme-light.hud-glass-liquid {
+  --glass-sheen: radial-gradient(70% 46px at 26% 0, rgba(255,255,255,.9), transparent 100%), linear-gradient(0deg, rgba(50,45,110,.16), transparent 38px), linear-gradient(180deg, rgba(50,45,110,.09), transparent 26px);
+  --glass-plate: inset 0 2px 3px rgba(255,255,255,.95), inset 0 -3px 7px -1px rgba(50,45,110,.3), inset 0 0 0 1px rgba(255,255,255,.5), inset 6px 0 10px -6px rgba(50,45,110,.24), inset -6px 0 10px -6px rgba(50,45,110,.24), 0 7px 15px -5px rgba(40,30,70,.42);
+  --glass-chip: inset 0 1.5px 2px rgba(255,255,255,.9), inset 0 -3px 5px -2px rgba(50,45,110,.26), 0 3px 7px -3px rgba(40,30,70,.36);
+}
+:root.hud-scheme-light.hud-glass-iridescent {
+  --glass-sheen: linear-gradient(118deg, rgba(255,120,195,.24), rgba(150,120,255,.17) 34%, rgba(60,190,245,.22) 66%, rgba(120,230,170,.17));
+}
+/* Плашки, которые остаются тёмными и на светлой теме (граф связей, тёмные
+   листы старины — тот же список в medieval-views.css, лунное
+   приглашение): подписи на них светлые, и белый блик светлой темы их топил.
+   Стекло здесь — как на тёмных темах. */
+:root.hud-scheme-light.hud-glass-frosted :is(.hud-rel-shell, .hud-vp-moon, .hud-mv :is(.c-lunar-wheel, .c-candle-note, .c-folded-letters, .c-mail-chest, .c-sealed-charter, .c-town-register, .c-tied-tags, .c-memory-locket, .m-factions, .m-comments, .m-city, .m-meanwhile, .arc-sheet, .arc-roots, .tavern-board)) {
+  --glass-sheen: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.04));
+  --glass-plate: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 22px rgba(255,255,255,.045);
+  --glass-chip: inset 0 0 14px rgba(255,255,255,.06);
+}
+:root.hud-scheme-light.hud-glass-liquid :is(.hud-rel-shell, .hud-vp-moon, .hud-mv :is(.c-lunar-wheel, .c-candle-note, .c-folded-letters, .c-mail-chest, .c-sealed-charter, .c-town-register, .c-tied-tags, .c-memory-locket, .m-factions, .m-comments, .m-city, .m-meanwhile, .arc-sheet, .arc-roots, .tavern-board)) {
+  --glass-sheen: radial-gradient(70% 46px at 26% 0, rgba(255,255,255,.2), transparent 100%), linear-gradient(0deg, rgba(255,255,255,.085), transparent 34px);
+  --glass-plate: inset 0 1.5px 2px rgba(255,255,255,.42), inset 0 -1.5px 2px rgba(255,255,255,.14), inset 5px 0 9px -5px rgba(255,255,255,.26), inset -5px 0 9px -5px rgba(255,255,255,.16), 0 5px 12px -4px rgba(0,0,0,.45);
+  --glass-chip: inset 0 1.5px 2px rgba(255,255,255,.3), inset 0 -4px 7px -3px rgba(255,255,255,.16), 0 3px 7px -3px rgba(0,0,0,.4);
+}
 
-/* Кромка карточки и внутренний блик. Тень карточки не трогаем: у Vamp там
-   своя виньетка, и перебивать её значило бы отнять у темы её же приём. */
 .hud-os-card { border-top-color: var(--glass-rim); }
-.hud-key-block,
-.hud-forecast-cell,
-.hud-horo-card {
-  box-shadow:
-    inset 0 1px 0 var(--glass-rim),
-    inset 0 -1px 0 var(--glass-edge),
-    inset 0 0 var(--glass-inner-size) var(--glass-inner);
-}
-.hud-glass-liquid .hud-os-card { box-shadow: var(--glass-depth), inset 0 1px 0 var(--glass-rim); }
 .hud-glass-iridescent .hud-os-card { border-bottom: 1px solid var(--glass-edge); }
-/* Сила размытия у стекла своя: прозрачное почти не мылит, жидкое мылит сильно. */
+/* Тень самой карточки не трогаем: там свечение и виньетки тем (у Vamp —
+   тёмно-красная дымка). Свет стекла лежит на слое фона под содержимым.
+   Сила размытия у стекла своя: прозрачное почти не мылит, жидкое — сильно;
+   больше 32px на глаз уже не видно, а видеокарте тяжелее. */
 .hud-os-card::after {
-  backdrop-filter: blur(calc(var(--hud-blur-intensity, 8px) * var(--glass-blur-k, 1)));
-  -webkit-backdrop-filter: blur(calc(var(--hud-blur-intensity, 8px) * var(--glass-blur-k, 1)));
+  box-shadow: var(--glass-card);
+  backdrop-filter: blur(min(32px, calc(var(--hud-blur-intensity, 8px) * var(--glass-blur-k, 1))));
+  -webkit-backdrop-filter: blur(min(32px, calc(var(--hud-blur-intensity, 8px) * var(--glass-blur-k, 1))));
 }
+/* Размытие видит только то, что нарисовано до ближайшего предка со своим
+   backdrop-filter. У чата Таверны он есть всегда, даже blur(0px), — и обои
+   за чатом стеклу не доставались. Ноль ничего не размывает, поэтому его
+   можно снять: вид чата не меняется, а карточка начинает видеть обои. Когда
+   размытие в Таверне включено, обои мылит она сама — там не трогаем. */
+@container style(--blurStrength: 0) {
+  /* contain: layout — чат остаётся отдельным слоем и опорой для position: fixed, как с фильтром. */
+  #chat { backdrop-filter: none; -webkit-backdrop-filter: none; contain: layout; }
+}
+
+/* Плитки, которые целиком состоят из общего фона плашек. */
+.hud-forecast-cell, .hud-horo-card { background: var(--glass-sheen), var(--hud-card-inner-bg); box-shadow: var(--glass-plate); }
 
 /* Кнопка сброса цвета текста стоит в той же сетке ролей. */
 .hud-role-clear { border: 1px dashed var(--hud-border); border-radius: 7px; background: rgba(0,0,0,.2);

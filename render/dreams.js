@@ -6,11 +6,12 @@
 // или воспоминание, какие образы в нём — HUD выводит из текста сам.
 // Оформление новых видов — css/dream-views.css.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.8';
-import { гдеУпомянут, чейСонПоТексту } from '../names.js?v=23.91.8';
-import { settings } from '../settings.js?v=23.91.8';
-import { видБлока } from './views.js?v=23.91.8';
-import { ико } from './view-icons.js?v=23.91.8';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.9';
+import { гдеУпомянут, чейСонПоТексту } from '../names.js?v=23.91.9';
+import { settings } from '../settings.js?v=23.91.9';
+import { видБлока } from './views.js?v=23.91.9';
+import { кружокФото } from '../avatars.js?v=23.91.9';
+import { ико } from './view-icons.js?v=23.91.9';
 
 function buildDreamBubblesHtml() {
   let bubbles = '';
@@ -230,7 +231,7 @@ const значимо = (v) => { const s = String(v ?? '').trim().toLowerCase(); 
 // строки переносятся, но промежутки между словами шире обычных.
 const пробелы = (v) => String(v ?? '').replace(/[\u2800\u3000]/g, ' ');
 
-const лицо = (кто) => кто ? `<i class="hud-dv-face" style="--тон:${hudHashSeed(кто) % 70 - 35}" aria-hidden="true">${escapeHtml(инициалыИмени(кто))}</i>` : '';
+const лицо = (кто) => кто ? кружокФото('i', 'hud-dv-face', кто, инициалыИмени(кто), `--тон:${hudHashSeed(кто) % 70 - 35}`) : '';
 const ярлыкТипа = (т) => `<span class="hud-dv-type t-${т.ключ}">${ико(т.значок)}${т.имя}</span>`;
 const образыHTML = (о, класс = 'hud-dv-motifs') => о.length ? `<span class="${класс}">${о.map(x => `<span>${ико(x.значок)}${x.имя}</span>`).join('')}</span>` : '';
 

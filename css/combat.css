@@ -25,6 +25,9 @@
 .hud-cb-rings .ring-label { font-size: 7px; fill: rgba(255,255,255,.35); text-anchor: middle; }
 .hud-cb-rings .me { fill: color-mix(in srgb, var(--hud-accent, #d96a8a) 70%, #fff); stroke: #fff; stroke-width: 1.2; }
 .hud-cb-rings .me-label, .hud-cb-rings .pt text { font-size: 7.5px; font-weight: 700; text-anchor: middle; fill: #fff; pointer-events: none; }
+.hud-cb-rings { overflow: visible; } /* кружок с фото у дальнего кольца чуть выходит за край */
+.hud-cb-rings image { pointer-events: none; }
+.hud-cb-rings .st-out image { opacity: .45; }
 .hud-cb-rings .pt circle { stroke-width: 1.4; }
 .hud-cb-rings .s-ally circle { fill: #2f6f4f; stroke: #7fc49a; }
 .hud-cb-rings .s-enemy circle { fill: #7a2a2a; stroke: #f07a7a; }

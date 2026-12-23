@@ -1,16 +1,16 @@
 // TavernOS HUD © 2026 alewwi — GNU AGPL-3.0, see LICENSE and NOTICE.md.
-import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.8';
-import { settings } from './settings.js?v=23.91.8';
-import { генераторФото, обновитьКнопкиФото, людиФото, ктоБудет, описаниеДляФорка, связьФото } from './photo-engine.js?v=23.91.8';
-import { обликКадра, людиКарточки, окружениеХода } from './photo-origin.js?v=23.91.8';
-import { естьЧеловек, тотЖе, сверкаИмён, годныйПромпт } from './photo-prompt.js?v=23.91.8';
-import { разделЛюдей } from './photo-cast.js?v=23.91.8';
-import { разделПромпта } from './photo-options.js?v=23.91.8';
-import { окноПоверх } from './photo-window.js?v=23.91.8';
-import { т } from './i18n.js?v=23.91.8';
-import { имяИгрока } from './phone-owner.js?v=23.91.8';
+import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.9';
+import { settings } from './settings.js?v=23.91.9';
+import { генераторФото, обновитьКнопкиФото, людиФото, ктоБудет, описаниеДляФорка, связьФото } from './photo-engine.js?v=23.91.9';
+import { обликКадра, людиКарточки, окружениеХода } from './photo-origin.js?v=23.91.9';
+import { естьЧеловек, тотЖе, сверкаИмён, годныйПромпт } from './photo-prompt.js?v=23.91.9';
+import { разделЛюдей } from './photo-cast.js?v=23.91.9';
+import { разделПромпта } from './photo-options.js?v=23.91.9';
+import { окноПоверх } from './photo-window.js?v=23.91.9';
+import { т } from './i18n.js?v=23.91.9';
+import { имяИгрока } from './phone-owner.js?v=23.91.9';
 
-import { имяФайлаСнимка } from './user-chat.js?v=23.91.8';
+import { имяФайлаСнимка } from './user-chat.js?v=23.91.9';
 
 export { обликКадра, людиКарточки };
 
@@ -128,7 +128,7 @@ function правкаПромпта(текст, signal, исходный = false
       signal.removeEventListener('abort', закрыть);
       if (наПроверке.get(метка) === проверка) наПроверке.delete(метка);
       if (окно.returnValue === 'ok' && !signal.aborted) resolve(поле.value.trim());
-      else reject(new DOMException(т('Генерация отменена'), 'AbortError'));
+      else reject(Object.assign(new DOMException(т('Генерация отменена'), 'AbortError'), { отменил: true }));
     };
     if (метка && !исходный) наПроверке.set(метка, проверка);
     // Ход видно и на карточке ассистента: рисование ждёт не модель, а игрока.
@@ -299,8 +299,10 @@ function окноДеталей() {
   };
   /** Ход генерации этого снимка: пока рисуется, второй раз не запускаем. */
   окно.ход = (ход = идутФото.get(меткаФормы(форма))) => {
-    рисовать.disabled = люди.читаем() || !!ход?.идёт;
-    рисовать.textContent = формаСейчас()?.querySelector('[data-phone-generate]')?.textContent.trim() || т('Сгенерировать');
+    const стоп = !!ход?.стоп;
+    рисовать.disabled = !стоп && (люди.читаем() || !!ход?.идёт);
+    рисовать.classList.toggle('is-main', !стоп);
+    рисовать.textContent = стоп ? т('Стоп') : формаСейчас()?.querySelector('[data-phone-generate]')?.textContent.trim() || т('Сгенерировать');
     ходФото.textContent = ход?.статус || '';
   };
   окно.читаем = люди.читаем;
@@ -330,6 +332,8 @@ function окноДеталей() {
 
   крестик.onclick = готово.onclick = () => окно.close();
   рисовать.onclick = () => {
+    const идёт = идутФото.get(меткаФормы(форма));
+    if (идёт?.стоп) { идёт.стоп(); return; }
     const ф = формаСейчас(), пуск = ф?.querySelector('[data-phone-generate]');
     if (!пуск) { ходФото.textContent = т('Этого снимка сейчас нет на экране.'); return; }
     окно.close();
@@ -513,10 +517,67 @@ function почтиТот(был, стал) {
 const идутФото = new Map();
 export const фотоИдёт = (форма) => { const а = адресФормы(форма); return !!а && идутФото.has(а); };
 
+// «Стоп» встаёт там, где была «Сгенерировать». Второе нажатие двойного щелчка по ней
+// пришлось бы уже на «Стоп», поэтому первые полсекунды он не слушает.
+const СТОП_НЕ_СРАЗУ = 500;
+const ЗНАЧОК_СТОП = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="hud-shot-stop-ring" cx="12" cy="12" r="9.5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/></svg>';
+const чейСтоп = new WeakMap();
+let стопСлушаем = false;
+function нажатСтоп(e) {
+  const кнопка = e.target?.closest?.('[data-phone-stop]');
+  if (!кнопка) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const форма = кнопка.closest(ФОРМЫ);
+  // Карточку могли собрать заново из её же разметки: тогда ход ищем по адресу снимка.
+  const ход = чейСтоп.get(кнопка) || (форма && идутФото.get(меткаФормы(форма)));
+  if (ход?.стоп) ход.стоп();
+  // Копия плитки, за которой уже никто не рисует: возвращаем ей «Сгенерировать».
+  else if (форма && !ход) освободить(форма);
+}
+/** Снять с формы «занято»: генерация кончилась, а форма этого не видела. */
+function освободить(форма, статус = '') {
+  форма.classList?.toggle('is-busy', false);
+  форма.querySelector('[data-phone-stop]')?.remove();
+  const пуск = форма.querySelector('[data-phone-generate]'), строка = форма.querySelector('[data-phone-gen-status]');
+  if (пуск) пуск.disabled = false;
+  if (строка) строка.textContent = статус;
+}
+/** Поставить «Стоп» на форму, пока генерацию ещё можно остановить, или убрать его. */
+function показатьСтоп(форма, пуск, ход, былФокус) {
+  let стоп = форма.querySelector('[data-phone-stop]');
+  if (!ход.стоп) {
+    if (!стоп) return;
+    const фокус = document.activeElement === стоп;
+    стоп.remove();
+    // У готового снимка «Сгенерировать» спрятана за «⋯» — тогда фокус туда.
+    if (фокус) for (const куда of [пуск, форма.querySelector('.hud-shot-more')]) {
+      куда?.focus?.({ preventScroll: true });
+      if (document.activeElement === куда) break;
+    }
+    return;
+  }
+  if (!стоп) {
+    if (typeof пуск?.after !== 'function') return;
+    if (!стопСлушаем) { стопСлушаем = true; document.addEventListener('click', нажатСтоп, true); }
+    стоп = document.createElement('button');
+    стоп.type = 'button';
+    // В «Галерее» и черновике — тот же вид, что у соседней кнопки.
+    стоп.className = (форма.matches('.hud-message-photo-action') ? '' : пуск.className + ' ') + 'hud-shot-stop';
+    стоп.setAttribute('data-phone-stop', '');
+    стоп.title = т('Остановить генерацию');
+    стоп.innerHTML = ЗНАЧОК_СТОП;
+    стоп.append(Object.assign(document.createElement('span'), { textContent: т('Стоп') }));
+    if (форма.matches('.hud-message-photo-action')) форма.append(стоп); else пуск.after(стоп);
+  }
+  чейСтоп.set(стоп, ход);
+  if (былФокус) стоп.focus({ preventScroll: true });
+}
+
 // Один запрос на карточку или черновик. Перерисовка HUD (новое сообщение,
 // свайп, настройки) генерацию не отменяет: снимок оплачен, принять() кладёт
 // его в хранилище по адресу снимка, а новая форма показывает ход и итог.
-// Отменяют только смена чата и «Отмена» в окне проверки промпта.
+// Отменяют только «Стоп», смена чата и «Отмена» в окне проверки промпта.
 // принять(файл, форма) — форма сейчас на экране или null.
 export async function создатьФотоВФорме(форма, параметры, принять, загрузить = генераторФото) {
   const кнопка = форма.querySelector('[data-phone-generate]');
@@ -534,51 +595,81 @@ export async function создатьФотоВФорме(форма, парам�
     if (!узел.isConnected && адрес) узел = document.querySelector(адрес) || узел;
     return узел.isConnected && тотЖеЧат() ? узел : null;
   };
-  const ход = { статус: т('Генерирую фото…'), идёт: true };
+  const начало = Date.now();
+  const ход = { статус: т('Генерирую фото…'), идёт: true, стоп: () => { if (Date.now() - начало >= СТОП_НЕ_СРАЗУ) контроллер.abort(); } };
+  // Остановка отвечает сразу, даже если генератор отмену не слышит.
+  const остановлено = new Promise((_, сбой) => контроллер.signal.addEventListener('abort', () => сбой(new DOMException(т('Генерация отменена'), 'AbortError')), { once: true }));
+  остановлено.catch(() => {});
+  // Все формы, которым поставили «занято»: карточку могли убрать с экрана, а потом вернуть.
+  const занятые = new Set();
+  // Модель повторяет переписку в следующем ходе — тот же снимок стоит в нескольких карточках.
+  const наЭкране = () => {
+    const ф = текущая();
+    if (!ф) return [];
+    return [...new Set([ф, ...(адрес ? document.querySelectorAll(адрес) : [])])];
+  };
   const показать = () => {
     if (тотЖеЧат()) { деталиФормы(форма)?.ход(ход); for (const f of следят) f(метка, ход); }
-    const ф = текущая();
-    if (!ф) return;
+    for (const ф of наЭкране()) показатьНа(ф);
+  };
+  const показатьНа = (ф) => {
+    if (ход.идёт) занятые.add(ф); else занятые.delete(ф);
     const к = ф.querySelector('[data-phone-generate]');
+    const былФокус = !!к && document.activeElement === к;
     if (к) к.disabled = ход.идёт;
     // Кнопки с плитки уходят за «⋯», пока снимок рисуется (css/misc.css).
     ф.classList?.toggle('is-busy', ход.идёт);
     const с = ф.querySelector('[data-phone-gen-status]');
     if (с && с.textContent !== ход.статус) с.textContent = ход.статус;
+    показатьСтоп(ф, к, ход, былФокус);
   };
   if (метка) идутФото.set(метка, ход);
   // Явная отмена хозяином формы (лист черновика закрыли «Отменой» или тапом мимо).
   форма.__отменитьФото = () => контроллер.abort();
+  let сверка = 0;
   const наблюдение = new MutationObserver(() => {
     if (!тотЖеЧат()) контроллер.abort();
     else if (!узел.isConnected) показать();
+    // Новая карточка с тем же снимком. Пока модель пишет ответ, страница меняется постоянно — сверяем изредка.
+    else if (адрес && !сверка) сверка = setTimeout(() => {
+      сверка = 0;
+      if (ход.идёт) for (const ф of наЭкране()) if (!занятые.has(ф)) показатьНа(ф);
+    }, 300);
   });
   наблюдение.observe(document.body, { childList: true, subtree: true });
   показать();
   try {
     // Люди — из хода, где снимок появился, а не из последнего (photo-origin.js).
-    const { люди } = await людиФото(форма, снимокФормы(форма));
+    const { люди } = await Promise.race([людиФото(форма, снимокФормы(форма)), остановлено]);
     const отправлен = з => {
-      if (!тотЖеЧат()) return;
+      if (!тотЖеЧат() || контроллер.signal.aborted) return;
       const окно = деталиФормы(форма);
       if (окно) окно.прошлый = з;
       запомнитьПромпт(чат, метка, з);
     };
-    const файл = await создатьФото({ люди, ...параметры, ...выбор, адресатИгрок, метка, отправлен }, текст => {
-      if (typeof текст === 'string') { ход.статус = текст; показать(); }
-    }, контроллер.signal, загрузить);
+    const файл = await Promise.race([создатьФото({ люди, ...параметры, ...выбор, адресатИгрок, метка, отправлен }, текст => {
+      if (typeof текст === 'string' && !контроллер.signal.aborted) { ход.статус = текст; показать(); }
+    }, контроллер.signal, загрузить), остановлено]);
     if (!тотЖеЧат()) return;
+    // Картинка пришла и оплачена: останавливать больше нечего, осталось сохранить.
+    ход.стоп = null;
+    показать();
     детали?.запомнить(выбор);
     ход.статус = '';
     await принять(файл, текущая());
   } catch (e) {
-    ход.статус = String(e?.message || e);
+    // Остановил игрок — это не ошибка, красной строки не нужно.
+    ход.остановлен = контроллер.signal.aborted || !!e?.отменил;
+    ход.статус = ход.остановлен ? '' : String(e?.message || e);
   } finally {
+    ход.стоп = null;
     наблюдение.disconnect();
+    clearTimeout(сверка);
     delete форма.__отменитьФото;
     if (идутФото.get(метка) === ход) идутФото.delete(метка);
     ход.идёт = false;
     if (тотЖеЧат()) показать();
+    for (const ф of занятые) освободить(ф, ход.статус);
   }
 }
 

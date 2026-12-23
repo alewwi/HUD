@@ -5,14 +5,14 @@
 // текст можно поправить прямо здесь. Что и куда записать — assistant-lore.js и
 // assistant-memory.js; тонкие настройки записи — assistant-lore-fine.js.
 
-import { т } from '../i18n.js?v=23.91.8';
-import * as Лор from '../assistant-lore.js?v=23.91.8';
-import * as Тонко from '../assistant-lore-fine.js?v=23.91.8';
-import * as Память from '../assistant-memory.js?v=23.91.8';
-import * as Фото from '../assistant-photo.js?v=23.91.8';
-import * as Чат from '../assistant-messages.js?v=23.91.8';
-import { нажатьУСнимка } from '../phone-image-gen.js?v=23.91.8';
-import { эл, чужой, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.91.8';
+import { т } from '../i18n.js?v=23.91.9';
+import * as Лор from '../assistant-lore.js?v=23.91.9';
+import * as Тонко from '../assistant-lore-fine.js?v=23.91.9';
+import * as Память from '../assistant-memory.js?v=23.91.9';
+import * as Фото from '../assistant-photo.js?v=23.91.9';
+import * as Чат from '../assistant-messages.js?v=23.91.9';
+import { нажатьУСнимка } from '../phone-image-gen.js?v=23.91.9';
+import { эл, чужой, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.91.9';
 
 /* --- Чем один текст отличается от другого -------------------------------------------------------- */
 
@@ -557,7 +557,7 @@ export function картаФото(к, куда, и) {
     if (!стоит || к.откачено) { низ.append(кнопка('hud-as-btn is-main', 'Вписать снова', (кн) => void снова(кн))); return; }
     const рисовать = кнопка('hud-as-btn is-main', снимок ? 'Сгенерировать заново' : 'Сгенерировать', () => нажать('рисовать'));
     рисовать.disabled = занят;
-    низ.append(рисовать);
+    низ.append(занят && ход.стоп ? кнопка('hud-as-btn', 'Стоп', () => ход.стоп()) : рисовать);
     if (снимок && !занят) низ.append(кнопка('hud-as-btn', 'Что-то не так', () => и.спроситьОСнимке(к.метка)));
     низ.append(кнопка('hud-as-btn', 'Открыть детали', () => нажать('детали')));
     if (!занят) низ.append(кнопка('hud-as-btn is-undo', 'Откатить', async (кн) => {
@@ -582,7 +582,7 @@ export function картаФото(к, куда, и) {
   };
   дождаться([700, 2500, 7000]);
   // Картинка на плитке появляется чуть позже, чем кончается генерация.
-  у.__правка = { у, к, принять, нарисовать, ход: (х) => { if (к.статус !== 'принято' || к.проверка || к.откачено) return; ход = { ...х }; нарисовать(); if (!х.идёт) setTimeout(нарисовать, 500); } };
+  у.__правка = { у, к, принять, нарисовать, ход: (х) => { if (к.статус !== 'принято' || к.проверка || к.откачено) return; ход = х.остановлен ? null : { ...х }; нарисовать(); if (!х.идёт) setTimeout(нарисовать, 500); } };
   куда.append(у);
   return у;
 }

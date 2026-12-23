@@ -4,6 +4,20 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.9 — 2026-12-23
+
+- New: you can stop a picture while it is being generated. The “Stop” button takes the place of “Generate” in phone chats, Intercepts, the Gallery, the “+” → “Photo” sheet, “Photo details” and on the assistant’s card. The previous picture stays. If you stop while the prompt is being written, no picture is ordered; if it is already being drawn, the service may have charged you.
+- Photos now replace initials everywhere HUD draws a person’s circle: the “Coats of arms”, “Tapestry” and “Matrix” relationship graphs, distances in combat, “Who knows” in pregnancy, the book and the sticker in the diary, dreams, voice messages in “Lines”, the cubes in the nursery, “Daily life” and “Meanwhile”, comments by people you know, the bank header, the recipient in delivery, the “Forward” list, and trust curves in the archive.
+- Fixed: an avatar set in the settings did not show on the card until the card was redrawn. Now the photo appears as soon as the name is typed in.
+- Fixed: “Glass” in Customization changed almost nothing. Now frosted, clear, tinted, liquid and pearl clearly differ, and they apply to sections, cards, pets, the nursery, intimate sections, “Building up”, the plates above the card, the relationship graph, the route map and the medieval and fantasy sheets. Light themes have their own versions of each glass.
+- Fixed: the wallpaper behind the card is blurred again when SillyTavern’s own blur is set to zero.
+- Fixed: “Liquid” glass removed the glow of the card and the haze of the theme.
+- Fixed: on light themes the “Coats of arms” and “Tapestry” graphs had a gray sheet with nearly invisible names.
+- Fixed: if an avatar file is gone, you see the initials or the card photo again instead of an empty circle. An apostrophe in the file name no longer breaks the avatar.
+- Fixed: if the same photo is repeated in the next turn, the progress is shown on all of its tiles. Before, “Generate” on the second one silently did nothing.
+- Fixed: a tile no longer stays “busy” if the card was unloaded while the photo was being drawn: the finished picture appears right away.
+- Fixed: “Cancel” in the prompt check window is no longer shown as a red error.
+
 ## 23.91.8 — 2026-12-23
 
 - Panels on the World tab are now see-through, like on the other tabs. Before, with the Moon glass, Glass and Evidence section styles the World sections could stay solid.

@@ -264,7 +264,7 @@
 :is([data-hud-bub="outline"] .hud-phone-chat-area:not(.is-intercept), .hud-pbub[data-b="outline"]) .hud-msg-wrapper.incoming .hud-msg-bubble { border: 1.5px solid color-mix(in srgb, currentColor 32%, transparent) !important; }
 /* Стекло: полупрозрачные, с бликом по краю. */
 :is([data-hud-bub="glass"] .hud-phone-chat-area:not(.is-intercept), .hud-pbub[data-b="glass"]) .hud-msg-wrapper .hud-msg-bubble {
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 1px rgba(255,255,255,.12) !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 1px rgba(255,255,255,.12), var(--glass-chip, 0 0 0 0 transparent) !important;
 }
 :is([data-hud-bub="glass"] .hud-phone-chat-area:not(.is-intercept), .hud-pbub[data-b="glass"]) .hud-msg-wrapper.outgoing .hud-msg-bubble {
   background: linear-gradient(135deg, color-mix(in srgb, var(--hud-msg-out-start) 48%, transparent), color-mix(in srgb, var(--hud-msg-out-end) 48%, transparent)) !important;
