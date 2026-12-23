@@ -6,8 +6,8 @@
 // какие ключи активации у неё будут и как выглядит запись в формате World Info.
 // Сеть и диалог выбора книги живут в index.js: там есть контекст SillyTavern.
 
-import { escapeHtml } from './utils.js?v=23.91.11-omega.1';
-import { английский } from './i18n.js?v=23.91.11-omega.1';
+import { escapeHtml, битыеСлэши } from './utils.js?v=23.91.12-omega.1';
+import { английский } from './i18n.js?v=23.91.12-omega.1';
 
 // Уже виденные записи за эту сессию. Карточки отрисовываются сверху вниз,
 // поэтому первая встреча текста и есть его появление в истории. Ключ —
@@ -26,8 +26,8 @@ export function isNewLoreItem(text) {
   return true;
 }
 
-import { namePhoneticLatin, формыИмени } from './names.js?v=23.91.11-omega.1';
-import { заменитьHudБлоки, hudБлоки } from './hud-block.js?v=23.91.11-omega.1';
+import { namePhoneticLatin, формыИмени } from './names.js?v=23.91.12-omega.1';
+import { заменитьHudБлоки, hudБлоки } from './hud-block.js?v=23.91.12-omega.1';
 
 // Служебные слова, которые в ключи активации не годятся: они встречаются
 // в каждом втором сообщении и запись срабатывала бы постоянно.
@@ -391,7 +391,7 @@ export function parseLoreGenResponse(raw, контекст = {}) {
   }
   if (end < 0) return null;
   let parsed;
-  try { parsed = JSON.parse(text.slice(start, end + 1)); } catch (_) { return null; }
+  try { parsed = JSON.parse(битыеСлэши(text.slice(start, end + 1))); } catch (_) { return null; }
   if (!parsed || typeof parsed !== 'object') return null;
 
   const content = String(parsed.content ?? parsed.text ?? '').trim();

@@ -4,6 +4,12 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.12-omega.1 — 2026-12-23
+
+- Fixed: in 23.91.11 the HUD could fail to load if the model put a line break right after a quote inside a value. Such a block is read again.
+- Fixed: a stray backslash no longer loses the model’s reply in other places too: replies in the phone chat, the delivery storefront, holidays and holiday preparation, lorebook entries, assistant edits, relationship weight and invitations.
+- Fixed: a block in single quotes with a backslash in a name (as in O’Neil) is now read as well.
+
 ## 23.91.11-omega.1 — 2026-12-23
 
 - Fixed: the HUD no longer disappears because of a stray backslash in the model’s reply. Before, a single one broke the whole block with an error such as “Bad escaped character”. Now the block is read on the card, when you refresh the HUD and when you refresh the phone.
