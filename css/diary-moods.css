@@ -445,11 +445,11 @@
 /* Азарт: по низу бежит кардиограмма — пульс частит. */
 .hud-diary-mood-thrill .hud-diary-fx::before {
   content: ''; left: 0; right: -80px; bottom: 8px; height: 22px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 22'%3E%3Cpath d='M0 13H24L27 9L30 13H34L37 2L41 21L44 13H52L55 10L58 13H80' fill='none' stroke='%23ffb02e' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 80px 22px repeat-x;
-  filter: drop-shadow(0 0 3px rgba(255,176,46,.8)); opacity: .85;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 22'%3E%3Cpath d='M0 13H24L27 9L30 13H34L37 2L41 21L44 13H52L55 10L58 13H80' fill='none' stroke='%23c8f53c' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 80px 22px repeat-x;
+  filter: drop-shadow(0 0 3px rgba(200,245,60,.8)); opacity: .85;
   animation: hud-dmf-ecg .7s linear infinite; animation-play-state: paused;
 }
-.hud-diary-mood-thrill .hud-diary-fx::after { content: ''; inset: 0; background: radial-gradient(60% 50% at 50% 100%, rgba(255,176,46,.16), transparent 70%); opacity: .4; animation: hud-dmf-beat .7s ease-out infinite; animation-play-state: paused; }
+.hud-diary-mood-thrill .hud-diary-fx::after { content: ''; inset: 0; background: radial-gradient(60% 50% at 50% 100%, rgba(200,245,60,.16), transparent 70%); opacity: .4; animation: hud-dmf-beat .7s ease-out infinite; animation-play-state: paused; }
 @keyframes hud-dmf-ecg { to { translate: -80px 0; } }
 
 /* Напряжение: манометр в углу — стрелка дрожит у красной зоны и то и
@@ -649,7 +649,8 @@
 .hud-diary-mood-resolve :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Oswald', sans-serif; --hud-dm-k: var(--hud-dm-gate) .81; font-style: normal; letter-spacing: .01em; }
 .hud-diary-mood-stress :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Oswald', sans-serif; --hud-dm-k: var(--hud-dm-gate) .81; font-style: normal; letter-spacing: -.01em; }
 .hud-diary-mood-cold :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Jura', sans-serif; --hud-dm-k: var(--hud-dm-gate) .86; font-style: normal; letter-spacing: .03em; }
-.hud-diary-mood-thrill :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Comfortaa', sans-serif; --hud-dm-k: var(--hud-dm-gate) .83; }
+/* Азарт — беглая рука, быстрее мысли. Comfortaa был округлым шрифтом интерфейса, а не почерком. */
+.hud-diary-mood-thrill :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Caveat', cursive; --hud-dm-k: var(--hud-dm-gate) 1.04; }
 .hud-diary-mood-respect :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
 .hud-diary-mood-devotion :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) 'Lora', Georgia, serif; --hud-dm-k: var(--hud-dm-gate) .86; }
 /* Сильное желание — курсив с наклоном вперёд и крупной рубиновой буквицей. */
@@ -666,6 +667,20 @@
 .hud-diary-mood-obsession :is(.hud-diary-text, .hud-jv-mtext) { text-decoration: underline; text-decoration-color: rgba(143,77,255,.5); text-underline-offset: 5px; }
 /* Стыд прячется: без буквицы. */
 .hud-diary-mood-shame :is(.hud-diary-text, .hud-jv-mtext)::first-letter { float: none; font-size: 1em; margin: 0; line-height: inherit; }
+
+/* Почерк совпал с основным шрифтом карточки (index.js, data-hud-main-font) — его не
+   отличить от подписей вокруг, будто почерка нет. Тогда запись пишется шрифтом дневника. */
+:root[data-hud-main-font="Marck Script"] .hud-diary-mood-love :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
+:root[data-hud-main-font="Neucha"] .hud-diary-mood-cozy :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
+:root[data-hud-main-font="Pangolin"] :is(.hud-diary-mood-panic, .hud-diary-mood-madness) :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
+:root[data-hud-main-font="Exo 2"] .hud-diary-mood-control :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
+:root[data-hud-main-font="Cormorant Garamond"] :is(.hud-diary-mood-contempt, .hud-diary-mood-craving) :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
+:root[data-hud-main-font="Oswald"] :is(.hud-diary-mood-resolve, .hud-diary-mood-stress) :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
+:root[data-hud-main-font="Jura"] .hud-diary-mood-cold :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
+:root[data-hud-main-font="Caveat"] .hud-diary-mood-thrill :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
+:root[data-hud-main-font="Lora"] :is(.hud-diary-mood-respect, .hud-diary-mood-devotion) :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
+:root[data-hud-main-font="Bad Script"] .hud-diary-mood-longing :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext),
+:root[data-hud-main-font="Philosopher"] .hud-diary-mood-irony :is(.hud-diary-text, .hud-diary-about-user, .hud-jv-mtext) { --hud-dm-font: var(--hud-dm-gate) var(--hud-font-diary, 'Caveat', cursive); --hud-dm-k: var(--hud-dm-gate) 1; }
 
 /* --- Появление ---------------------------------------------------------------
    Играет, когда вкладка становится видимой, — один раз, без заливки после

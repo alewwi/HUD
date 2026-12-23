@@ -4,6 +4,25 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.13-species.1 — 2026-12-23
+
+- New: “Error report”. If the HUD or the phone fails to build, a notice appears under the message: it shows what broke and lets you copy a report for Telegram or Discord. Your story is not in it: text and names are replaced with “...”, only brackets, quotes and field codes remain. The HUD sends nothing by itself. To open the report later: “🚀 Quick start → 🩺 Something wrong?”.
+- New: the last failed model reply (just one) stays in this browser until you press “Delete reply” and survives a reload. The assistant sees where it broke and helps you sort it out.
+- New: every request to the model has a “Reply tokens” field — HUD, phone, phone chat, assistant, music, lorebook, photos, holidays, delivery storefront and places. Exactly the number you set is sent. 0 means the same as in the Tavern, and the current value is shown under the field. Before, the HUD silently raised small numbers and cut large ones.
+- New: if a reply from the assistant or a phone contact, or a phone refresh, is cut off by the limit, the HUD says so and shows where to raise it.
+- New: wishes for holidays, the storefront, place rules and music show how many characters you have written and how many will be sent. The number is changed right there, 0 means no limit. Before, everything after the 300th character was silently dropped. Holiday descriptions have an adjustable length too.
+- New: the storefront, place rules and holiday preparation let you set how many recent messages to send (it was always 6), and photo descriptions how many words to ask for (it was always 120).
+- New: you decide how many assistant conversations to keep: assistant window → settings → “Memory” → “How many conversations to keep”. Sessions per chat and questions per session are set separately, 0 keeps all. If you set less than you already have, you see how many will be erased. Before, old ones were silently erased after 40 sessions and 400 questions.
+- Fixed: chat messages, cards, the persona and lorebooks go to the model in full. Before, long ones were cut in music, holidays, the storefront, places, lorebook entries, phone chat, calls and groups.
+- Fixed: titles, names, reasons, notes, addresses and the assistant’s memory are stored in full. Liked and banned tracks, playlists and phone presets no longer disappear when there are many of them.
+- Fixed: “thrill” in the diary is now lime and can’t be confused with irritation. Entries with the same mood label always lie on the same sheet, and playfulness, mischief, surprise, vulnerability, loss and betrayal got their own colors.
+- Fixed: long words wrap in the new diary views, and an entry’s handwriting no longer blends with the card font when the Tavern theme sets its own font for messages.
+- Fixed: on a narrow screen Delivery shows every recipient of an order, and long names no longer stick out over the edge.
+- Fixed: newer OpenAI models received the Tavern’s limit along with yours; with Text Completion, a question to the assistant asked while the Tavern was replying went out with the Tavern’s limit.
+- Fixed: asking the assistant to “set 12 000 tokens” set 12, and “1e3” in the assistant’s number fields turned into 1.
+- Fixed: in the “Remember forever” window the number of messages was hard to read and labels were misaligned; the cap of 50 messages is gone. Several HUD messages stayed Russian in the English interface.
+- Fixed: “From lore” sends the whole lorebook to the model (before, only the first 14,000 characters), and “Reply tokens” is exactly your number, 0 means the same as in the Tavern.
+
 ## 23.91.12-species.1 — 2026-12-23
 
 - Fixed: in 23.91.11 the HUD could fail to load if the model put a line break right after a quote inside a value. Such a block is read again.

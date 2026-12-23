@@ -11,15 +11,16 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, битыеСлэши } from '../utils.js?v=23.91.12-species.1';
-import { лорТекстом } from './lore-share.js?v=23.91.12-species.1';
-import { settings } from '../settings.js?v=23.91.12-species.1';
-import { т, английский } from '../i18n.js?v=23.91.12-species.1';
-import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.91.12-species.1';
-import { связьПраздников } from './holiday-lore.js?v=23.91.12-species.1';
-import { отправить, текстОтвета, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.12-species.1';
-import { историяДляПраздника } from './holiday-day.js?v=23.91.12-species.1';
-import { разобратьВитрину, рисунокТовара } from './delivery.js?v=23.91.12-species.1';
+import { escapeHtml, битыеСлэши } from '../utils.js?v=23.91.13-species.1';
+import { лорТекстом } from './lore-share.js?v=23.91.13-species.1';
+import { settings } from '../settings.js?v=23.91.13-species.1';
+import { т, английский } from '../i18n.js?v=23.91.13-species.1';
+import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.91.13-species.1';
+import { связьПраздников } from './holiday-lore.js?v=23.91.13-species.1';
+import { отправить, текстОтвета, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.13-species.1';
+import { историяДляПраздника, полеСообщений, подключитьСообщения } from './holiday-day.js?v=23.91.13-species.1';
+import { строкаЗнаков, вПределах, подключитьЗнаки } from './char-limit.js?v=23.91.13-species.1';
+import { разобратьВитрину, рисунокТовара } from './delivery.js?v=23.91.13-species.1';
 
 function контекст() { try { return globalThis.SillyTavern?.getContext?.() || null; } catch (_) { return null; } }
 function сохранитьНастройки() { try { связьПраздников().сохранить?.(); } catch (_) { /* не критично */ } }
@@ -33,7 +34,7 @@ const ВИДЫ_ВЕЩЕЙ = 'dress, tee, hoodie, jeans, coat, sneaker, boot, bag
 /** Промпт: заведения с меню или каталог — одним JSON. */
 export function промптВитрины({ app = 'food', сцена = {}, сколько = 0, карточка = '', персона = '', лор = '', история = '', эпоха = '', язык = 'Russian', пожелание = '' } = {}) {
   const блоки = [];
-  const желание = String(пожелание || '').trim().slice(0, 300);
+  const желание = String(пожелание || '').trim();
   if (желание) блоки.push(`<player_wish>\n${желание}\n</player_wish>`);
   if (карточка) блоки.push(`<character_card>\n${карточка}\n</character_card>`);
   if (персона) блоки.push(`<player_persona>\n${персона}\n</player_persona>`);
@@ -132,11 +133,13 @@ async function собрать(сцена, поставить) {
             <button type="button" class="hud-holgen-toggle" data-src="holidayUseCard" aria-pressed="${источник('holidayUseCard')}">🎭 ${п('Карточка')}</button>
             <button type="button" class="hud-holgen-toggle" data-src="holidayUseChat" aria-pressed="${источник('holidayUseChat')}">💬 ${п('Сообщения')}</button>
           </div>
+          ${полеСообщений()}
           ${книги.length ? `<details class="hud-prepgen-books"${источник('holidayUseLore') ? '' : ' hidden'}><summary class="hud-holgen-note">${п('Какие лорбуки')}</summary><div class="hud-holgen-books">${книги.map(к => `<label class="hud-holgen-book"><input type="checkbox" value="${escapeHtml(к)}"${выбраны.has(к) ? ' checked' : ''}><span>${escapeHtml(к)}</span>${свои.includes(к) ? `<small>${п('этого чата')}</small>` : ''}</label>`).join('')}</div></details>` : ''}
         </div>
         <div class="hud-holgen-row"><label class="hud-holgen-field"><span class="hud-holgen-lbl">${п('Профиль подключения')}</span>${рядПрофиля()}</label>${полеТокенов(ТОКЕНЫ, ТОКЕНОВ)}</div>
         <label class="hud-holgen-field hud-holgen-wish-field"><span class="hud-holgen-lbl">${п('Пожелание')}</span>
-          <textarea class="hud-holgen-wish hud-shopgen-wish" rows="2" maxlength="300" placeholder="${п(еда ? 'Например: побольше домашней кухни и одна ночная шаурма' : 'Например: магазин винтажной одежды и книжная лавка')}"></textarea></label>
+          <textarea class="hud-holgen-wish hud-shopgen-wish" rows="2" placeholder="${п(еда ? 'Например: побольше домашней кухни и одна ночная шаурма' : 'Например: магазин винтажной одежды и книжная лавка')}"></textarea></label>
+        ${строкаЗнаков('shopWishChars')}
         <div class="hud-holgen-actions"><button type="button" class="hud-holgen-run">✨ ${п('Сгенерировать')}</button><span class="hud-holgen-status" aria-live="polite"></span></div>
         <div class="hud-holgen-result" hidden></div>
       </div>
@@ -199,6 +202,8 @@ async function собрать(сцена, поставить) {
   });
   отписаться = подключитьПрофили(окно, статус, сохранитьНастройки);
   подключитьТокены(окно, ТОКЕНЫ, сохранитьНастройки, ТОКЕНОВ);
+  подключитьСообщения(окно, сохранитьНастройки);
+  подключитьЗнаки(окно, [[окно.querySelector('.hud-lim'), окно.querySelector('.hud-shopgen-wish')]], { сохранить: сохранитьНастройки });
 
   кнопка.addEventListener('click', async () => {
     if (отмена) { отмена.abort(); return; }
@@ -225,7 +230,7 @@ async function собрать(сцена, поставить) {
       const n = +(окно.querySelector('[data-count][aria-pressed="true"]')?.dataset.count || поУмолч);
       const { system, user } = промптВитрины({
         app, сцена, сколько: n, карточка: карта ? `${карта.name}\n${карта.text}` : '', персона, лор, история,
-        эпоха: эпохаПраздников(), язык: языкПраздников(), пожелание: окно.querySelector('.hud-shopgen-wish')?.value || '',
+        эпоха: эпохаПраздников(), язык: языкПраздников(), пожелание: вПределах(окно.querySelector('.hud-shopgen-wish')?.value, 'shopWishChars'),
       });
       статус.textContent = т('Модель думает…');
       window.__tavernOSHudSkipInject = (window.__tavernOSHudSkipInject || 0) + 1;

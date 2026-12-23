@@ -320,7 +320,9 @@
 .hud-ppresets-empty { flex: 1 0 100%; font-size: calc(11px * var(--hud-fs, 1)); opacity: .55; }
 .hud-ppreset { display: inline-flex; align-items: stretch; max-width: 100%; border-radius: 999px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--hud-phone-accent, #de859f) 45%, transparent); }
 .hud-ppreset button { padding: 3px 8px; color: inherit; font: inherit; font-size: calc(11px * var(--hud-fs, 1)); border: 0; background: color-mix(in srgb, var(--hud-phone-accent, #de859f) 16%, transparent); cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hud-ppreset .hud-ppreset-x { padding: 3px 7px; background: color-mix(in srgb, currentColor 8%, transparent); opacity: .7; }
+/* Имя пресета любой длины: переносится, крестик остаётся на месте. */
+.hud-ppreset button:not(.hud-ppreset-x) { min-width: 0; white-space: normal; overflow-wrap: anywhere; text-align: start; }
+.hud-ppreset .hud-ppreset-x { flex: none; padding: 3px 7px; background: color-mix(in srgb, currentColor 8%, transparent); opacity: .7; }
 .hud-ppreset-save { display: flex; gap: 5px; flex: 1 0 100%; min-width: 0; }
 .hud-ppreset-save input { flex: 1 1 auto; min-width: 0; padding: 4px 7px; color: inherit; font: inherit; font-size: calc(11.5px * var(--hud-fs, 1)); border-radius: 8px; border: 1px solid color-mix(in srgb, currentColor 24%, transparent); background: color-mix(in srgb, currentColor 8%, transparent); }
 .hud-ppreset-save button { flex: none; padding: 4px 8px; color: inherit; font: inherit; font-size: calc(11px * var(--hud-fs, 1)); border-radius: 8px; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); background: color-mix(in srgb, currentColor 10%, transparent); cursor: pointer; }

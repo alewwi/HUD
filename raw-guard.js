@@ -39,12 +39,22 @@ export function прикрытьСырой(mes) {
   if (тело.querySelector('.hud-os-card, .hud-evicted, .edit_textarea') || mes.querySelector('.edit_textarea')) return false;
   if (!КОНЕЦ.test(текст(тело))) return false;
   const узлы = узлыБлоков(тело.children);
-  if (!узлы.length) return false;
+  if (!узлы.length || mes.__hudКодВиден === узлы.map(текст).join('')) return false;
   узлы.forEach(у => у.classList.add(КЛАСС_УЗЛА));
   mes.classList.add(КЛАСС_СООБЩЕНИЯ);
   clearTimeout(mes.__hudWaitT);
-  mes.__hudWaitT = setTimeout(() => снятьПрикрытие(mes), НАДОЛГО);
+  // Под сообщением висит плашка «HUD повреждён»: код есть в её отчёте, а в чат
+  // он вернётся, когда плашку закроют (hud-diagnostics.js, showProblem).
+  mes.__hudWaitT = setTimeout(() => { if (!mes.querySelector('.hud-failure')) снятьПрикрытие(mes); }, НАДОЛГО);
   return true;
+}
+
+/** Плашку «HUD повреждён» закрыли: этот код больше не прячем, пока он не изменится. */
+export function показатьКод(mes) {
+  const тело = mes?.querySelector?.('.mes_text');
+  if (!тело) return;
+  снятьПрикрытие(mes);
+  mes.__hudКодВиден = узлыБлоков(тело.children).map(текст).join('');
 }
 
 /** Вернуть узлы как были: перед разбором или если разбора не случилось. */

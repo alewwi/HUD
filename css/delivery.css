@@ -1183,7 +1183,7 @@
 .hud-dlv .tf b{font-size:calc(12px * var(--hud-fs, 1));font-weight:650}
 .hud-dlv .tf .pr{font-size:calc(13.5px * var(--hud-fs, 1));font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hud-dlv .tf small{font-size:calc(10px * var(--hud-fs, 1));color:var(--mut);white-space:nowrap}
-.hud-dlv .rcp{display:flex;gap:8px}
+.hud-dlv .rcp{display:flex;flex-wrap:wrap;gap:8px}
 .hud-dlv .rcp button{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--card);border:1.5px solid transparent;font-size:calc(12.5px * var(--hud-fs, 1));transition:border-color .15s}
 .hud-dlv .rcp button.on{border-color:var(--acc)}
 .hud-dlv .rcp .ava{width:26px;height:26px;font-size:calc(11px * var(--hud-fs, 1))}
@@ -1305,7 +1305,7 @@
 .hud-dlv .sstate.soon{color:#f2c94c}
 .hud-dlv .sstate .i{width:13px;height:13px;flex:none}
 .hud-dlv .swin{grid-column:1/-1;display:flex;align-items:center;gap:4px;margin-top:10px;padding:6px 10px 6px 6px;border-radius:12px;background:rgba(0,0,0,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 8px 14px rgba(0,0,0,.25)}
-.hud-dlv .swin .dart{width:40px;height:40px;flex:none;animation:dl-bob 1.8s ease-in-out infinite;animation-play-state:paused}
+.hud-dlv .swin .dart{width:40px;height:40px;flex:0 1 40px;min-width:0;animation:dl-bob 1.8s ease-in-out infinite;animation-play-state:paused}
 .hud-dlv .swin .dart:nth-child(2){animation-delay:-.6s}.hud-dlv .swin .dart:nth-child(3){animation-delay:-1.2s}
 @keyframes dl-bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
 .hud-dlv .swin small{margin-left:auto;font-size:calc(11px * var(--hud-fs, 1));color:var(--mut);white-space:nowrap}
@@ -1476,7 +1476,7 @@
 .hud-dlv .chint>.i{width:16px;height:16px;color:#f2c94c;flex:none}
 .hud-dlv .chint>span{flex:1;min-width:150px}
 .hud-dlv .chint.soft{background:var(--card)}
-.hud-dlv .chint .chip{white-space:normal;text-align:left}
+.hud-dlv .chint .chip{white-space:normal;text-align:left;max-width:100%;overflow-wrap:anywhere}
 .hud-dlv .crow2{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:6px 6px 6px 12px;border-radius:14px;background:var(--card);font-size:calc(12.5px * var(--hud-fs, 1))}
 .hud-dlv .cpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .hud-dlv .cpick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px;border-radius:14px;background:var(--card);border:1.5px solid transparent;text-align:left;transition:border-color .15s}
@@ -1533,6 +1533,9 @@
 .hud-dlv{container-type:inline-size}
 @container (max-width: 260px){
   .hud-dlv .pbt b{font-size:calc(14px * var(--hud-fs, 1));hyphens:auto}
+  .hud-dlv .pba{width:62px;height:64px}
+  .hud-dlv .pba .dart{width:34px;height:34px}
+  .hud-dlv .pba .dart:nth-child(3){left:14px}
 }
 /* Штраф в чужом телефоне или в старой карточке: оплатить нельзя — только отметка. */
 .hud-dlv .fine .due{display:inline-block;margin-top:10px;padding:4px 9px;border-radius:999px;border:1px dashed rgba(229,83,94,.5);color:#ff9aa2;font-size:calc(11px * var(--hud-fs, 1));font-weight:650;letter-spacing:.04em}

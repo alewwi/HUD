@@ -13,12 +13,13 @@
 //   • «В файл» и «Из файла» — обмен анкетами: собрал вид — отдал другим.
 // Формат анкеты — species.js (нормализовать).
 
-import { settings } from './settings.js?v=23.91.12-species.1';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны } from './utils.js?v=23.91.12-species.1';
-import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА, ЧАСТИ_ЭТАПА, строкиСамочувствия, человеческаяФаза } from './species.js?v=23.91.12-species.1';
-import { превьюВида } from './render/species-block.js?v=23.91.12-species.1';
-import { подключитьСтили } from './css-loader.js?v=23.91.12-species.1';
-import { т } from './i18n.js?v=23.91.12-species.1';
+import { settings } from './settings.js?v=23.91.13-species.1';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from './utils.js?v=23.91.13-species.1';
+import { подписьТокенов } from './render/token-note.js?v=23.91.13-species.1';
+import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА, ЧАСТИ_ЭТАПА, строкиСамочувствия, человеческаяФаза } from './species.js?v=23.91.13-species.1';
+import { превьюВида } from './render/species-block.js?v=23.91.13-species.1';
+import { подключитьСтили } from './css-loader.js?v=23.91.13-species.1';
+import { т } from './i18n.js?v=23.91.13-species.1';
 
 let основа = null;
 const список = () => { if (!Array.isArray(settings.speciesProfiles)) settings.speciesProfiles = []; return settings.speciesProfiles; };
@@ -288,9 +289,10 @@ function строкаПодключения(кнопка = '', подпись = 
         <label class="spe-lore-pick">${подпись}
           <select class="text_pole spe-lore-profile"></select></label>
         <button type="button" class="spe-mini spe-lore-refresh" title="Обновить список подключений" aria-label="Обновить список подключений">↻</button>
-        <label class="spe-lore-tok">Токенов ответа
-          <input type="number" class="text_pole spe-lore-tokens" min="256" max="16000" step="256" inputmode="numeric"></label>
+        <label class="spe-lore-tok">Токенов на ответ
+          <input type="number" class="text_pole spe-lore-tokens" min="0" step="any" inputmode="numeric"></label>
         ${кнопка}
+        ${подписьТокенов('spe-lore-note')}
       </div>`;
 }
 
@@ -610,7 +612,7 @@ export function открытьОкно() {
     if (act === 'export') return выгрузить(с);
     if (act === 'lore') return панельЛора();
     if (act === 'delete' && с) {
-      const { уверены } = await import('./confirm-erase.js?v=23.91.12-species.1');
+      const { уверены } = await import('./confirm-erase.js?v=23.91.13-species.1');
       if (!await уверены({ что: с.name || 'этот вид', текст: 'Анкета пропадёт; у этого вида в карточках снова станет человеческая биология.' })) return;
       settings.speciesProfiles = список().filter(x => x !== с);
       показать(); сохранить(); return;
@@ -623,7 +625,7 @@ export function открытьОкно() {
       return;
     }
     if (act === 'feel-drop') {
-      const { уверены } = await import('./confirm-erase.js?v=23.91.12-species.1');
+      const { уверены } = await import('./confirm-erase.js?v=23.91.13-species.1');
       if (!await уверены({ что: 'черновик самочувствия', текст: 'Признаки, которые предложила модель, пропадут. Принятое раньше останется.' })) return;
       принятьЧувства(с, false); показать(); сохранить();
       return;
@@ -846,10 +848,9 @@ export function разобратьСамочувствие(raw, в) {
   return { phases, paths };
 }
 
-/** Токены ответа для разбора: 256…16000, по умолчанию 2000. */
+/** Токены ответа для разбора — ровно число игрока. 0 — как в Таверне, не задано — 2000. */
 export function токеновЛора(v = settings.speciesLoreMaxTokens) {
-  const n = parseInt(v, 10);
-  return Number.isFinite(n) && n > 0 ? Math.max(256, Math.min(16000, n)) : 2000;
+  return лимитИгрока(v, 2000);
 }
 
 function профилиПодключений(ctx = window.SillyTavern?.getContext?.()) {
@@ -897,7 +898,7 @@ function опцииПодключений() {
 
 function запросРазбора(ctx, куда, prompt, токены, signal, система = СИСТЕМА_ЛОРА) {
   if (куда.профиль) {
-    return ctx.ConnectionManagerRequestService.sendRequest(куда.профиль, [{ role: 'system', content: система }, { role: 'user', content: prompt }], токены,
+    return ctx.ConnectionManagerRequestService.sendRequest(куда.профиль, [{ role: 'system', content: система }, { role: 'user', content: prompt }], токены || длинаОтветаТаверны(ctx) || 2000,
       { stream: false, extractData: true, includePreset: false, includeInstruct: true, signal });
   }
   return генерацияТаверны(ctx, { prompt, systemPrompt: система, responseLength: токены, signal });
@@ -935,16 +936,15 @@ export function книгаИзФайла(данные) {
   return null;
 }
 
-// Слова о размножении: записи с ними идут модели первыми, остальной лор — пока есть место.
+// Слова о размножении: если предел задан, записи с ними берутся первыми.
 const ПРО_РАЗМНОЖЕНИЕ = /цикл|эструс|течк|овуляц|менстру|беремен|вынаш|зачат|зароды|эмбрион|кладк|яйц|инкубац|вылуп|рожд|роды|родов|потомств|размнож|гнезд|детёныш|младен|cycle|estrus|oestrus|ovulat|menstru|pregnan|gestat|concept|fertil|embryo|clutch|\beggs?\b|incubat|hatch|birth|offspring|breed|reproduct|litter|nest|infant|newborn|mating/gi;
-const ПРЕДЕЛ_ЛОРА = 14000;
 
 /**
  * Текст для «Разобрать моделью»: сначала записи о цикле и потомстве (больше
  * совпадений — выше), потом остальные, пока влезает в предел; в тексте — в
- * порядке книги, каждая с названием. → { текст, взято, всего }.
+ * порядке книги, каждая с названием. Предела по умолчанию нет: лорбук идёт целиком. → { текст, взято, всего }.
  */
-export function лорДляВида(записи, предел = ПРЕДЕЛ_ЛОРА) {
+export function лорДляВида(записи, предел = Infinity) {
   // Одна и та же запись могла прийти дважды (книга карточки и она же лорбуком) — один раз.
   const были = new Set();
   const список = (Array.isArray(записи) ? записи : []).filter((з) => {
@@ -998,7 +998,7 @@ async function загрузитьЛорбук(имя) {
 // Этот чат: поля карточек (в группе — участников) и все книги, которые HUD
 // читает для чата (книга чата и карточки, встроенные, глобальные, книги HUD).
 async function записиЧата() {
-  const { подтянутьЛор, записиЛора } = await import('./render/canon.js?v=23.91.12-species.1');
+  const { подтянутьЛор, записиЛора } = await import('./render/canon.js?v=23.91.13-species.1');
   try { await подтянутьЛор({ заново: true }); } catch (_) { /* без лорбуков — только карточки */ }
   const ctx = window.SillyTavern?.getContext?.();
   const карточки = Array.isArray(ctx?.characters) ? ctx.characters : [];
@@ -1069,7 +1069,7 @@ Rules:
 - If the lore does not say something, keep it simple and close to human; never invent extra phases or paths.
 
 LORE:
-${лор.slice(0, 14000)}`;
+${лор}`;
 }
 
 /** Ответ модели → сырая анкета (до нормализации) или null. */

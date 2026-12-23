@@ -21,8 +21,8 @@ export const нормНазв = (s) => норм(String(s || '')
 export const ключТрека = (т) => норм(т && т.a) + '|' + нормНазв(т && т.t);
 
 // --- Нравится / не предлагать -----------------------------------------------------
-export const ПРЕДЕЛ_ЛАЙКОВ = 200;
-export const ПРЕДЕЛ_ЗАПРЕТОВ = 300;
+// Списки игрока — без предела: раньше после 200 «нравится», 300 «не предлагать»
+// и 40 плейлистов самые старые молча пропадали.
 
 // В списке вкуса — только имя, название и обложка: ссылки и отрывки устаревают.
 const кратко = (т) => ({ a: String(т.a), t: String(т.t), ...(т.art ? { art: String(т.art) } : {}) });
@@ -30,12 +30,12 @@ const кратко = (т) => ({ a: String(т.a), t: String(т.t), ...(т.art ? {
 export const вСписке = (список, т) => !!т && (Array.isArray(список) ? список : []).some(x => x && ключТрека(x) === ключТрека(т));
 
 /** Добавить трек в начало списка или убрать, если он там есть. */
-export function переключить(список, т, предел) {
+export function переключить(список, т) {
   const было = Array.isArray(список) ? список.filter(x => x && x.a && x.t) : [];
   if (!т || !т.a || !т.t) return { список: было, есть: false };
   const k = ключТрека(т);
   if (было.some(x => ключТрека(x) === k)) return { список: было.filter(x => ключТрека(x) !== k), есть: false };
-  return { список: [кратко(т), ...было].slice(0, предел), есть: true };
+  return { список: [кратко(т), ...было], есть: true };
 }
 
 /** Убрать из ответа модели то, что игрок просил не предлагать. */
@@ -67,7 +67,7 @@ export const ЯЗЫКИ_ПЕСЕН = [
 /** Язык песен по настройкам: '' — любой. */
 export function языкПесен(s) {
   const v = String(s && s.musicLang || '');
-  if (v === 'custom') return String(s.musicLangCustom || '').replace(/[^\p{L}\s-]/gu, '').trim().slice(0, 40);
+  if (v === 'custom') return String(s.musicLangCustom || '').replace(/[^\p{L}\s-]/gu, '').trim();
   return ЯЗЫКИ_ПЕСЕН.some(([k]) => k === v) ? v : '';
 }
 /** Правило языка: для саундтрека и телефона — жёстко, для музыки в сцене — по месту. */
@@ -92,8 +92,7 @@ export const правилоМемов = (n) => '- soundtrack — MEME MODE: ' + 
 
 // --- Библиотека телефона ----------------------------------------------------------
 export const КЛЮЧ_БИБЛИОТЕКИ = 'hud_phone_music';
-export const ПРЕДЕЛ_ПЛЕЙЛИСТОВ = 40;
-export const ПРЕДЕЛ_ТРЕКОВ_ПЛЕЙЛИСТА = 60;
+
 
 /** Короткий устойчивый id из строки (имя владельца, время создания). */
 export function idИз(s) {
@@ -151,16 +150,16 @@ const безПовторовПо = (треки, уже = []) => {
 
 /** Новый плейлист в начало списка владельца. */
 export function новыйПлейлист(з, { name, tracks, theme = '', mes = 0, at = Date.now() }) {
-  const п = { id: idИз(at + ':' + name + ':' + Math.random()), name: String(name || 'Плейлист').trim().slice(0, 48), tracks: безПовторовПо(tracks || []).slice(0, ПРЕДЕЛ_ТРЕКОВ_ПЛЕЙЛИСТА), at, upd: at, mes };
-  if (theme) п.theme = String(theme).trim().slice(0, 120);
-  з.playlists = [п, ...з.playlists].slice(0, ПРЕДЕЛ_ПЛЕЙЛИСТОВ);
+  const п = { id: idИз(at + ':' + name + ':' + Math.random()), name: String(name || 'Плейлист').trim(), tracks: безПовторовПо(tracks || []), at, upd: at, mes };
+  if (theme) п.theme = String(theme).trim();
+  з.playlists = [п, ...з.playlists];
   return п;
 }
 
 /** Дописать в плейлист новые треки без повторов; вернуть, сколько добавилось. */
 export function дописатьПлейлист(п, треки, mes = п.mes, at = Date.now()) {
   const новые = безПовторовПо(треки || [], п.tracks || []);
-  п.tracks = [...(п.tracks || []), ...новые].slice(0, ПРЕДЕЛ_ТРЕКОВ_ПЛЕЙЛИСТА);
+  п.tracks = [...(п.tracks || []), ...новые];
   п.upd = at;
   п.mes = mes;
   return новые.length;

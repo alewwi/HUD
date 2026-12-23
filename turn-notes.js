@@ -21,42 +21,42 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.91.12-species.1';
-import { английский } from './i18n.js?v=23.91.12-species.1';
-import { flattenFieldValue, имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.12-species.1';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.91.12-species.1';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.91.12-species.1';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.91.12-species.1';
-import { заметкиКубика } from './render/notice-dice.js?v=23.91.12-species.1';
-import { истокПриметы } from './cue-sources.js?v=23.91.12-species.1';
-import { статусОбещания } from './hud-expand.js?v=23.91.12-species.1';
-import { полеВкл } from './deep-fields.js?v=23.91.12-species.1';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.91.12-species.1';
-import { namesLikelySame } from './names.js?v=23.91.12-species.1';
-import { датаИзТекста, дм } from './render/conception.js?v=23.91.12-species.1';
-import { срокВидаДляПримет } from './render/species-facts.js?v=23.91.12-species.1';
-import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.91.12-species.1';
-import { разборХода } from './render/carryover.js?v=23.91.12-species.1';
-import { напоминанияКошельков } from './render/bank-feed.js?v=23.91.12-species.1';
-import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.91.12-species.1';
-import { праздникиГода } from './render/holidays.js?v=23.91.12-species.1';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.91.12-species.1';
-import { заметкаМеста } from './render/place-lore.js?v=23.91.12-species.1';
-import { заметкаПоста } from './render/almanac.js?v=23.91.12-species.1';
-import { заметкаСил } from './render/powers.js?v=23.91.12-species.1';
-import { спор, спрашивать, заметкаСпоров, поправкиОтвета } from './disputes.js?v=23.91.12-species.1';
-import { былОтвет, тотЖеКруг } from './reply-target.js?v=23.91.12-species.1';
-import { веществаЧеловека } from './body-cues.js?v=23.91.12-species.1';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.91.12-species.1';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.91.12-species.1';
-import { правкаПоля } from './player-edits.js?v=23.91.12-species.1';
+import { settings } from './settings.js?v=23.91.13-species.1';
+import { английский } from './i18n.js?v=23.91.13-species.1';
+import { flattenFieldValue, имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.13-species.1';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.91.13-species.1';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.91.13-species.1';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.91.13-species.1';
+import { заметкиКубика } from './render/notice-dice.js?v=23.91.13-species.1';
+import { истокПриметы } from './cue-sources.js?v=23.91.13-species.1';
+import { статусОбещания } from './hud-expand.js?v=23.91.13-species.1';
+import { полеВкл } from './deep-fields.js?v=23.91.13-species.1';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.91.13-species.1';
+import { namesLikelySame } from './names.js?v=23.91.13-species.1';
+import { датаИзТекста, дм } from './render/conception.js?v=23.91.13-species.1';
+import { срокВидаДляПримет } from './render/species-facts.js?v=23.91.13-species.1';
+import { срокНити, моментСцены, ключСрока } from './render/thread-due.js?v=23.91.13-species.1';
+import { разборХода } from './render/carryover.js?v=23.91.13-species.1';
+import { напоминанияКошельков } from './render/bank-feed.js?v=23.91.13-species.1';
+import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.91.13-species.1';
+import { праздникиГода } from './render/holidays.js?v=23.91.13-species.1';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.91.13-species.1';
+import { заметкаМеста } from './render/place-lore.js?v=23.91.13-species.1';
+import { заметкаПоста } from './render/almanac.js?v=23.91.13-species.1';
+import { заметкаСил } from './render/powers.js?v=23.91.13-species.1';
+import { спор, спрашивать, заметкаСпоров, поправкиОтвета } from './disputes.js?v=23.91.13-species.1';
+import { былОтвет, тотЖеКруг } from './reply-target.js?v=23.91.13-species.1';
+import { веществаЧеловека } from './body-cues.js?v=23.91.13-species.1';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.91.13-species.1';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.91.13-species.1';
+import { правкаПоля } from './player-edits.js?v=23.91.13-species.1';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.91.12-species.1';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.91.12-species.1';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.91.12-species.1';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.91.12-species.1';
-import { малышиСцены, приметыМалыша, приметыРодителя, строкаУмений, строкаЗаКадром } from './kid-notes.js?v=23.91.12-species.1';
-import { вехиСюжета } from './render/milestones.js?v=23.91.12-species.1';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.91.13-species.1';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.91.13-species.1';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.91.13-species.1';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.91.13-species.1';
+import { малышиСцены, приметыМалыша, приметыРодителя, строкаУмений, строкаЗаКадром } from './kid-notes.js?v=23.91.13-species.1';
+import { вехиСюжета } from './render/milestones.js?v=23.91.13-species.1';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -270,12 +270,10 @@ export function подсказки() { const х = хранилище(); return �
 // модели — английский текст для модели, если плашка игрока на его языке (pregTell).
 export function добавитьПодсказку(вид, текст, ключ = '', после = null, модели = '') {
   const х = хранилище();
-  // Детали праздника — суть и три детали, им нужно больше места, чем короткой подсказке.
-  // «Все сразу» (ключ all|вид) — весь раздел одной подсказкой: ей тоже нужно место.
-  // Набор плашек (all|, pick|) — до пяти записей по 300 знаков.
-  const т = String(текст || '').trim().slice(0, /^(?:all|pick)\|/.test(String(ключ)) ? 1500 : вид === 'holidayDetails' ? 1200 : вид === 'holidayPrep' ? 900 : 300);
+  // Подсказку игрок выбрал сам — уходит целиком, какой бы длинной ни была.
+  const т = String(текст || '').trim();
   if (!х || !т || !ПОДСКАЗКИ[вид] || х.подсказки.length >= ПРЕДЕЛ_ПОДСКАЗОК || х.подсказки.some(п => п.текст === т)) return false;
-  х.подсказки.push({ id: Date.now().toString(36) + х.подсказки.length, вид, текст: т, цель: null, ...(ключ ? { ключ: String(ключ) } : {}), ...(Number.isInteger(после) && после >= 0 ? { после } : {}), ...(модели ? { модели: String(модели).trim().slice(0, 300) } : {}) });
+  х.подсказки.push({ id: Date.now().toString(36) + х.подсказки.length, вид, текст: т, цель: null, ...(ключ ? { ключ: String(ключ) } : {}), ...(Number.isInteger(после) && после >= 0 ? { после } : {}), ...(модели ? { модели: String(модели).trim() } : {}) });
   сохранить();
   return true;
 }
@@ -342,15 +340,8 @@ const чисто = (имя) => String(имя || '').trim();
 // «+15, встал на защиту» → «встал на защиту»; «-5 за упрёк» → «за упрёк»: число
 // модель пишет и в причину, а запятая после него оставалась началом строки.
 export const чистаяПричина = (т) => String(т ?? '').trim().replace(/^[+\-−–]?\s*\d+\s*/u, '').replace(/^[\s,;:.·—–-]+/u, '').trim();
-// Причина шрама в заметке модели — не длиннее ПРИЧИНА_ДЛЯ_МОДЕЛИ знаков, по
-// границе слова. На экране и в истории причина остаётся целиком. Предел
-// щедрый: обычная длинная причина доходит целиком (23.90.69), а сбойный
-// поток текста модели не уходит в запрос каждый ход.
-export const ПРИЧИНА_ДЛЯ_МОДЕЛИ = 1000;
-export const причинаДляМодели = (т) => {
-  const s = String(т ?? '').replace(/\s+/g, ' ').trim();
-  return s.length > ПРИЧИНА_ДЛЯ_МОДЕЛИ ? s.slice(0, ПРИЧИНА_ДЛЯ_МОДЕЛИ).replace(/\s+\S*$/u, '') + '…' : s;
-};
+// Причина шрама в заметке модели — целиком, одной строкой.
+export const причинаДляМодели = (т) => String(т ?? '').replace(/\s+/g, ' ').trim();
 /** «82 (спасла ему жизнь)», «40 (!ударила при всех)» → { число, почему, рана }. */
 export function разобратьПричину(сырое) {
   const s = String(сырое ?? '');

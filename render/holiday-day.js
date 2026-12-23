@@ -15,36 +15,42 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, битыеСлэши } from '../utils.js?v=23.91.12-species.1';
-import { лорТекстом } from './lore-share.js?v=23.91.12-species.1';
-import { settings } from '../settings.js?v=23.91.12-species.1';
-import { т } from '../i18n.js?v=23.91.12-species.1';
-import { текстБезHUD } from '../hud-block.js?v=23.91.12-species.1';
-import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.91.12-species.1';
-import { связьПраздников, деталиПраздника, сохранитьДеталиПраздника, деталиСтрокой, забытьДеталиПраздника, ключПраздника } from './holiday-lore.js?v=23.91.12-species.1';
-import { отправить, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.12-species.1';
-import { добавитьПодсказку, подсказки } from '../turn-notes.js?v=23.91.12-species.1';
+import { escapeHtml, битыеСлэши } from '../utils.js?v=23.91.13-species.1';
+import { лорТекстом } from './lore-share.js?v=23.91.13-species.1';
+import { settings } from '../settings.js?v=23.91.13-species.1';
+import { т } from '../i18n.js?v=23.91.13-species.1';
+import { текстБезHUD } from '../hud-block.js?v=23.91.13-species.1';
+import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.91.13-species.1';
+import { связьПраздников, деталиПраздника, сохранитьДеталиПраздника, деталиСтрокой, забытьДеталиПраздника, ключПраздника } from './holiday-lore.js?v=23.91.13-species.1';
+import { отправить, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.13-species.1';
+import { добавитьПодсказку, подсказки } from '../turn-notes.js?v=23.91.13-species.1';
 
 const СООБЩЕНИЙ_ПО_УМОЛЧАНИЮ = 6;
-const СИМВОЛОВ_СООБЩЕНИЯ = 1500;
-const СИМВОЛОВ_ИСТОРИИ = 12000;
+
 
 function контекст() { try { return globalThis.SillyTavern?.getContext?.() || null; } catch (_) { return null; } }
 function сохранитьНастройки() { try { связьПраздников().сохранить?.(); } catch (_) { /* не критично */ } }
 const источник = (ключ) => settings[ключ] !== false;
 const ИСТОЧНИКИ = ['holidayUseLore', 'holidayUsePersona', 'holidayUseCard', 'holidayUseChat'];
-const сколькоСообщений = () => { const n = parseInt(settings.holidayChatCount, 10); return Number.isFinite(n) && n > 0 ? Math.min(30, n) : СООБЩЕНИЙ_ПО_УМОЛЧАНИЮ; };
+const сколькоСообщений = () => { const n = parseInt(settings.holidayChatCount, 10); return Number.isFinite(n) && n > 0 ? n : СООБЩЕНИЙ_ПО_УМОЛЧАНИЮ; };
 
-/** Последние сообщения истории: «Имя: текст» без блоков HUD. */
-export function историяДляПраздника(чат, сколько = СООБЩЕНИЙ_ПО_УМОЛЧАНИЮ) {
+/** Поле «Последних сообщений» под кнопкой «Сообщения» — одно число на все окна, где есть этот источник. */
+export const полеСообщений = () => `<label class="hud-holday-chat"${источник('holidayUseChat') ? '' : ' hidden'}><span>${escapeHtml(т('Последних сообщений'))}</span><input type="number" class="hud-holday-count" min="1" step="any" value="${сколькоСообщений()}"></label>`;
+export function подключитьСообщения(окно, сохранить = сохранитьНастройки) {
+  const поле = окно.querySelector('.hud-holday-count'), строка = окно.querySelector('.hud-holday-chat');
+  поле.addEventListener('change', () => { const n = parseInt(поле.value, 10); settings.holidayChatCount = n > 0 ? n : СООБЩЕНИЙ_ПО_УМОЛЧАНИЮ; поле.value = сколькоСообщений(); сохранить(); });
+  // Видно, только пока сообщения идут в запрос; ждём, пока окно само переключит кнопку.
+  окно.addEventListener('click', (e) => { if (e.target.closest('[data-src="holidayUseChat"]')) setTimeout(() => { строка.hidden = !источник('holidayUseChat'); }, 0); });
+}
+
+/** Последние сообщения истории: «Имя: текст» без блоков HUD, каждое — целиком. Сколько — число из окна. */
+export function историяДляПраздника(чат, сколько = сколькоСообщений()) {
   const строки = (Array.isArray(чат) ? чат : []).filter(m => m && !m.is_system && typeof m.mes === 'string')
     .slice(-сколько).map(m => {
       const текст = текстБезHUD(m.mes).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-      return текст ? `${String(m.name || (m.is_user ? 'User' : 'Character')).trim()}: ${текст.slice(0, СИМВОЛОВ_СООБЩЕНИЯ)}` : '';
+      return текст ? `${String(m.name || (m.is_user ? 'User' : 'Character')).trim()}: ${текст}` : '';
     }).filter(Boolean);
-  let s = строки.join('\n\n');
-  if (s.length > СИМВОЛОВ_ИСТОРИИ) s = s.slice(s.length - СИМВОЛОВ_ИСТОРИИ);
-  return s;
+  return строки.join('\n\n');
 }
 
 /** Промпт: суть и три детали праздника одним JSON. */
@@ -94,7 +100,7 @@ export function разобратьКакПразднуют(ответ) {
     for (const м of s.matchAll(пара)) д[м[1]] = м[2].replace(/\\n/g, ' ').replace(/\\"/g, '"').replace(/\\\\/g, '\\');
   }
   const малые = Object.fromEntries(Object.entries(д).map(([к, з]) => [к.trim().toLowerCase(), з]));
-  const поле = (...ключи) => { for (const к of ключи) if (typeof малые[к] === 'string' && малые[к].trim()) return малые[к].replace(/\s+/g, ' ').trim().slice(0, 400); return ''; };
+  const поле = (...ключи) => { for (const к of ключи) if (typeof малые[к] === 'string' && малые[к].trim()) return малые[к].replace(/\s+/g, ' ').trim(); return ''; };
   const итог = { суть: поле('essence', 'about', 'суть'), обычай: поле('custom', 'tradition', 'обычай'), место: поле('place', 'location', 'место'), событие: поле('event', 'action', 'событие', 'действие') };
   return [итог.обычай, итог.место, итог.событие].filter(Boolean).length >= 2 ? итог : null;
 }
@@ -155,7 +161,7 @@ async function собратьОкно({ имя = '', модели = '', о = '',
             <button type="button" class="hud-holgen-toggle" data-src="holidayUseCard" aria-pressed="${источник('holidayUseCard')}">🎭 ${э('Карточка')}</button>
             <button type="button" class="hud-holgen-toggle" data-src="holidayUseChat" aria-pressed="${источник('holidayUseChat')}">💬 ${э('Сообщения')}</button>
           </div>
-          <label class="hud-holday-chat"${источник('holidayUseChat') ? '' : ' hidden'}><span>${э('Последних сообщений')}</span><input type="number" class="hud-holday-count" min="1" max="30" value="${сколькоСообщений()}"></label>
+          ${полеСообщений()}
           <div class="hud-holgen-books"${источник('holidayUseLore') ? '' : ' hidden'}>${книги.length
             ? книги.map(к => `<label class="hud-holgen-book"><input type="checkbox" value="${сыро(к)}"${выбраны.has(к) ? ' checked' : ''}><span data-i18n-skip>${сыро(к)}</span>${свои.includes(к) ? `<small>${э('этого чата')}</small>` : ''}</label>`).join('')
             : `<p class="hud-holgen-note">${э('Лорбуков нет — возьмутся остальные источники.')}</p>`}</div>
@@ -203,13 +209,13 @@ async function собратьОкно({ имя = '', модели = '', о = '',
     t.setAttribute('aria-pressed', String(вкл));
     settings[t.dataset.src] = вкл; сохранитьНастройки();
     if (t.dataset.src === 'holidayUseLore') окно.querySelector('.hud-holgen-books').hidden = !вкл;
-    if (t.dataset.src === 'holidayUseChat') окно.querySelector('.hud-holday-chat').hidden = !вкл;
+
     окно.querySelector('.hud-holday-nosrc').hidden = ИСТОЧНИКИ.some(источник);
   });
   окно.querySelector('.hud-holgen-books')?.addEventListener('change', () => {
     settings.holidayLorebooks = [...окно.querySelectorAll('.hud-holgen-book input:checked')].map(и => и.value); сохранитьНастройки();
   });
-  окно.querySelector('.hud-holday-count').addEventListener('change', (e) => { const n = parseInt(e.target.value, 10); settings.holidayChatCount = n > 0 ? Math.min(30, n) : СООБЩЕНИЙ_ПО_УМОЛЧАНИЮ; e.target.value = сколькоСообщений(); сохранитьНастройки(); });
+  подключитьСообщения(окно);
   отписаться = подключитьПрофили(окно, статус, сохранитьНастройки);
   подключитьТокены(окно, 'holidayDayMaxTokens', сохранитьНастройки);
 
@@ -218,7 +224,7 @@ async function собратьОкно({ имя = '', модели = '', о = '',
     const строка = деталиСтрокой(деталиПраздника(имя, дата));
     if (!строка) return;
     const текст = `«${модели || имя}» — ${строка}`;
-    if (подсказки().some(п => п.вид === 'holidayDetails' && п.текст === текст.slice(0, 1200))) { статус.textContent = т('Модель узнает в следующем ответе.'); return; }
+    if (подсказки().some(п => п.вид === 'holidayDetails' && п.текст === текст)) { статус.textContent = т('Модель узнает в следующем ответе.'); return; }
     // Ключ — праздник: «Придумать заново» и убранный праздник снимают эту подсказку.
     const ок = добавитьПодсказку('holidayDetails', текст, ключПраздника(имя, дата));
     статус.textContent = ок ? т('Модель узнает в следующем ответе.') : т('Очередь подсказок полна (до трёх на ответ) — попробуйте после следующего ответа.');

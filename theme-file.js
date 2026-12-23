@@ -7,12 +7,12 @@
 // Здесь же — «⟲ Виды блоков»: заводские виды, без цветов и украшений.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings, настройка, темаВида, палитраВида, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.91.12-species.1';
-import { КЛЮЧИ_ВИДА, THEME_KEYS, КАДР_СВОИХ_КАРТИНОК, HUD_THEME_IDS, палитрыТемы } from './themes.js?v=23.91.12-species.1';
-import { ВИДЫ_БЛОКОВ, видБлока } from './render/views.js?v=23.91.12-species.1';
-import { ВКЛАДКИ } from './tabs-order.js?v=23.91.12-species.1';
-import { виджетыНастроек } from './render/phone-widget-list.js?v=23.91.12-species.1';
-import { ОБЛИЧЬЯ } from './era.js?v=23.91.12-species.1';
+import { settings, defaultSettings, настройка, темаВида, палитраВида, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.91.13-species.1';
+import { КЛЮЧИ_ВИДА, THEME_KEYS, КАДР_СВОИХ_КАРТИНОК, HUD_THEME_IDS, палитрыТемы } from './themes.js?v=23.91.13-species.1';
+import { ВИДЫ_БЛОКОВ, видБлока } from './render/views.js?v=23.91.13-species.1';
+import { ВКЛАДКИ } from './tabs-order.js?v=23.91.13-species.1';
+import { виджетыНастроек } from './render/phone-widget-list.js?v=23.91.13-species.1';
+import { ОБЛИЧЬЯ } from './era.js?v=23.91.13-species.1';
 
 const видПоКлючу = (к) => ВИДЫ_БЛОКОВ.find(б => б.ключ === к);
 
@@ -197,7 +197,7 @@ export function parseThemeFile(text) {
   if (!Object.keys(vars).length) return null;
   const base = HUD_THEME_IDS.includes(данные.base) ? данные.base : '';
   return {
-    label: typeof данные.label === 'string' ? данные.label.slice(0, 40) : 'Тема из файла',
+    label: typeof данные.label === 'string' ? данные.label : 'Тема из файла',
     icon: (() => { const з = typeof данные.icon === 'string' ? данные.icon.replace(/[<>&"'`]/g, '').trim() : ''; return з ? з.slice(0, 4) : '★'; })(),
     base, pal: палитраОсновы(base, данные.palette),
     vars,

@@ -12,10 +12,10 @@
 // Дальше она идёт только в следующий ответ — в снимке прошлого HUD и
 // заметкой «между ходами игрок писал…» (заметкаДляОтвета).
 
-import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.91.12-species.1';
-import { тотЖеСтрого, namesLikelySame, настоящееИмяКонтакта } from './names.js?v=23.91.12-species.1';
-import { имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.12-species.1';
-import { подписьПеревода } from './render/msg-parts.js?v=23.91.12-species.1';
+import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.91.13-species.1';
+import { тотЖеСтрого, namesLikelySame, настоящееИмяКонтакта } from './names.js?v=23.91.13-species.1';
+import { имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.13-species.1';
+import { подписьПеревода } from './render/msg-parts.js?v=23.91.13-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
@@ -208,7 +208,7 @@ export function новыеСнимки(ms, игрок) {
  * файл остаётся: следующие ходы знают, что на фото, а экран — где картинка.
  */
 export function вписатьОписанияСнимков(ms, игрок, описания) {
-  const список = (Array.isArray(описания) ? описания : [описания]).map(x => текст(x).replace(/[[\]|]/g, ' ').replace(/\s+/g, ' ').slice(0, 200)).filter(Boolean);
+  const список = (Array.isArray(описания) ? описания : [описания]).map(x => текст(x).replace(/[[\]|]/g, ' ').replace(/\s+/g, ' ')).filter(Boolean);
   if (!список.length) return ms;
   const копия = ms.slice();
   let к = 0;
@@ -402,12 +402,11 @@ export function разобратьОтвет(ответ, { игрок, отве�
   const строки = сырые.map(x => текст(typeof x === 'string' ? x : (x && (x.text || x.line)) || ''))
     .filter(Boolean)
     .filter(l => { const { от } = сторонаСтроки(l); return от && !ПУСТО.test(от) && !этоИгрок(от, игрок); })
-    .filter(l => !участникиОтвета.length || участникиОтвета.some(имя => namesLikelySame(сторонаСтроки(l).от, имя) || тотЖеСтрого(сторонаСтроки(l).от, имя)))
-    .slice(0, 12);
+    .filter(l => !участникиОтвета.length || участникиОтвета.some(имя => namesLikelySame(сторонаСтроки(l).от, имя) || тотЖеСтрого(сторонаСтроки(l).от, имя)));
   const прочитано = о && typeof о.read === 'boolean' ? о.read : (о && typeof о.rd === 'boolean' ? о.rd : строки.length > 0);
   const звонок = о && (typeof о.call === 'string' || объект(о.call)) ? (объект(о.call) ? [о.call.outcome, о.call.dur, о.call.note].filter(Boolean).join(', ') : о.call) : '';
   const pd = о ? (о.pd ?? о.photos ?? о.photo) : null;
-  const описанияСнимков = (Array.isArray(pd) ? pd : typeof pd === 'string' ? [pd] : []).map(x => текст(typeof x === 'string' ? x : (x && (x.desc || x.text)) || '')).filter(Boolean).slice(0, 8);
+  const описанияСнимков = (Array.isArray(pd) ? pd : typeof pd === 'string' ? [pd] : []).map(x => текст(typeof x === 'string' ? x : (x && (x.desc || x.text)) || '')).filter(Boolean);
   return { строки, прочитано: строки.length > 0 || прочитано, звонок: текст(звонок), описанияСнимков };
 }
 
@@ -476,11 +475,10 @@ export function промптЗвонка(к) {
   const кто = текст(к.кто) || '{{char}}';
   const игрок = текст(к.игрок);
   const язык = текст(к.язык) || 'the language of the chat';
-  const ms = (Array.isArray(к.ms) ? к.ms.slice(-12) : []).map(s => (текст(к.рука) ? String(s).replace(/\[(?:BY|ЧУЖАЯ РУКА)\s*:[^\]]*\]\s*/gi, '') : s));
-  // Долгий звонок: модели — последние 40 реплик, иначе запрос растёт с каждой фразой.
-  const всеРеплики = Array.isArray(к.реплики) ? к.реплики : [];
-  const разговор = всеРеплики.slice(-40).map(р => `${р.кто === 'me' ? игрок : кто}: ${текст(р.текст)}`);
-  if (всеРеплики.length > 40) разговор.unshift('(the start of the call is left out)');
+  const ms = (Array.isArray(к.ms) ? к.ms : []).map(s => (текст(к.рука) ? String(s).replace(/\[(?:BY|ЧУЖАЯ РУКА)\s*:[^\]]*\]\s*/gi, '') : s));
+  // Разговор — целиком, с первой реплики.
+  const разговор = (Array.isArray(к.реплики) ? к.реплики : []).map(р => `${р.кто === 'me' ? игрок : кто}: ${текст(р.текст)}`);
+
   const разделы = разделыКонтекста(к, кто, 'the one calling');
   const тема = текст(к.тема);
   const сообщенияВместо = `"ms": ["only when declined or missed: text messages ${кто} sends instead, '${кто} -> ${игрок}: [text] | HH:MM | Unread' — or []"]`;
@@ -537,9 +535,9 @@ export function разобратьЗвонок(ответ, { игрок, кто 
     // Модель подписала реплику: «Олег: …» — подпись снимаем; за игрока — выбрасываем.
     .map(x => { const м = x.match(/^([^:]{1,40}):\s*([\s\S]+)$/); if (!м) return x; if (этоИгрок(м[1], игрок)) return ''; return кто && (этоИгрок(м[1], кто) || namesLikelySame(м[1], кто)) ? м[2].trim() : x; })
     .map(x => x.replace(/^["«“]|["»”]$/g, '').trim())
-    .filter(Boolean).slice(0, 6);
+    .filter(Boolean);
   const сообщения = разобратьОтвет(JSON.stringify({ read: true, ms: Array.isArray(о.ms) ? о.ms : [] }), { игрок, отвечают: кто ? [кто] : [] }).строки;
-  return { исход, реплики, итог: текст(о.sum || о.summary).replace(/[[\]|]/g, ' ').replace(/\s+/g, ' ').slice(0, 200), конец: о.end === true, сообщения };
+  return { исход, реплики, итог: текст(о.sum || о.summary).replace(/[[\]|]/g, ' ').replace(/\s+/g, ' '), конец: о.end === true, сообщения };
 }
 
 /**
@@ -567,7 +565,7 @@ export function разобратьЗвонокСТемой(ответ, { игр�
   // Взяли трубку, но длительности нет — прикинем по словам (~2.5 слова в секунду, не меньше 0:20).
   if (!длит && расшифровка.length) длит = длительностьЗвонка(Math.max(20, расшифровка.reduce((n, р) => n + р.текст.split(/\s+/).length, 0) / 2.5 + расшифровка.length * 2));
   const исход = основа.исход || (расшифровка.length ? 'answered' : '');
-  return { исход, длит: исход === 'answered' ? длит : '', расшифровка: исход === 'answered' ? расшифровка.slice(0, 16) : [], итог: исход === 'answered' ? основа.итог : '', сообщения: исход === 'answered' ? [] : основа.сообщения };
+  return { исход, длит: исход === 'answered' ? длит : '', расшифровка: исход === 'answered' ? расшифровка : [], итог: исход === 'answered' ? основа.итог : '', сообщения: исход === 'answered' ? [] : основа.сообщения };
 }
 
 /** Расшифровку звонка — в extra этого свайпа (как переписку). */
@@ -575,7 +573,7 @@ export function запомнитьЗвонок(message, номер, данные
   if (!message || !номер || !объект(данные)) return;
   if (!объект(message.extra)) message.extra = {};
   const все = объект(message.extra.hud_calls) ? message.extra.hud_calls : {};
-  все[номер] = { ...данные, реплики: (данные.реплики || []).slice(-200) };
+  все[номер] = { ...данные, реплики: данные.реплики || [] };
   message.extra.hud_calls = все;
   const свайп = Array.isArray(message.swipe_info) && Number.isInteger(message.swipe_id) ? message.swipe_info[message.swipe_id] : null;
   if (объект(свайп)) {
@@ -595,7 +593,6 @@ export function найтиЗвонок(чат, номер) {
   return null;
 }
 
-const ЗАПИСЕЙ_ПЕРЕПИСКИ = 80;
 
 /** Записать, что в этом свайпе игрок переписывался (message.extra своё у свайпа). */
 export function запомнитьПереписку(message, { чат, где, строки, прочитано = false, игрок = '', звонок = '', описанияСнимков = [], разговор = null }) {
@@ -608,14 +605,14 @@ export function запомнитьПереписку(message, { чат, где, 
   if (запись && прочитано && игрок) запись.строки = прочитатьСтрокиИгрока(запись.строки || [], игрок);
   if (запись && звонок && игрок) запись.строки = применитьЗвонок(запись.строки || [], игрок, звонок);
   if (!строки.length && !запись) return;
-  if (запись) запись.строки = [...(запись.строки || []), ...строки].slice(-ЗАПИСЕЙ_ПЕРЕПИСКИ);
-  else было.push({ чат, где, строки: строки.slice(-ЗАПИСЕЙ_ПЕРЕПИСКИ) });
-  // Живой звонок: расшифровка коротко — следующему ответу (в HUD её нет).
+  if (запись) запись.строки = [...(запись.строки || []), ...строки];
+  else было.push({ чат, где, строки: строки.slice() });
+  // Живой звонок: расшифровка целиком — следующему ответу (в HUD её нет).
   if (разговор && Array.isArray(разговор.реплики) && разговор.реплики.length) {
     const з = было.find(x => x && x.чат === чат && x.где === где);
-    if (з) з.разговоры = [...(з.разговоры || []), { итог: текст(разговор.итог), реплики: разговор.реплики.slice(-16).map(р => `${р.кто === 'me' ? игрок : текст(разговор.с) || '?'}: ${текст(р.текст)}`) }].slice(-4);
+    if (з) з.разговоры = [...(з.разговоры || []), { итог: текст(разговор.итог), реплики: разговор.реплики.map(р => `${р.кто === 'me' ? игрок : текст(разговор.с) || '?'}: ${текст(р.текст)}`) }];
   }
-  message.extra.hud_user_chat = было.slice(-12);
+  message.extra.hud_user_chat = было;
   const свайп = Array.isArray(message.swipe_info) && Number.isInteger(message.swipe_id) ? message.swipe_info[message.swipe_id] : null;
   if (объект(свайп)) {
     if (!объект(свайп.extra)) свайп.extra = {};
@@ -669,7 +666,7 @@ export function отложитьОтвет(message, { чат, где }, да = t
   let все = Array.isArray(message.extra.hud_user_chat) ? message.extra.hud_user_chat : [];
   const запись = все.find(з => з && з.чат === чат && з.где === где);
   if (запись) { if (да) запись.позже = true; else delete запись.позже; }
-  else if (да) все = [...все, { чат, где, строки: [], позже: true }].slice(-12);
+  else if (да) все = [...все, { чат, где, строки: [], позже: true }];
   // Пометку сняли, а сообщений так и не было — пустая запись не нужна.
   все = все.filter(з => !з || з.позже || !Array.isArray(з.строки) || з.строки.length);
   if (все.length) message.extra.hud_user_chat = все; else delete message.extra.hud_user_chat;
@@ -787,12 +784,12 @@ export function заметкаДляОтвета(записи, { игрок = '{
     const первая = рукой[0].строки.find(x => ТЕГ_РУКИ.test(String(x)));
     const владелец = сторонаСтроки(String(первая).replace(/\[(?:BY|ЧУЖАЯ РУКА)\s*:[^\]]*\]\s*/gi, '')).от || персонаж;
     const тайно = `🤫 BETWEEN TURNS ${игрок} SECRETLY TEXTED FROM ${владелец}'S PHONE — the lines marked [BY: ${игрок}] were typed by ${игрок} and sent under ${владелец}'s name. The people in these chats believe it was ${владелец}; ${владелец} does not know unless they look at the phone or someone brings it up:\n`
-      + рукой.map(з => `«${текст(з.чат)}»:\n${з.строки.slice(-24).join('\n')}`).join('\n\n')
+      + рукой.map(з => `«${текст(з.чат)}»:\n${з.строки.join('\n')}`).join('\n\n')
       + `\nLet it play out where it matters — the answers, a misunderstanding, ${владелец} finding out later; never retell the texts and never repeat them as new messages.` + строкаНеВидели(рукой, игрок);
     return свои.length ? тайно + '\n\n' + заметкаДляОтвета(свои, { игрок, персонаж, двое, свой }) : тайно;
   }
-  const куски = записи.map(з => `«${текст(з.чат)}»:\n${з.строки.slice(-24).join('\n')}`
-    + (Array.isArray(з.разговоры) ? з.разговоры.map(р => `\nPhone call${р.итог ? ' — ' + р.итог : ''} (spoken, shortened):\n${р.реплики.join('\n')}`).join('') : ''));
+  const куски = записи.map(з => `«${текст(з.чат)}»:\n${з.строки.join('\n')}`
+    + (Array.isArray(з.разговоры) ? з.разговоры.map(р => `\nPhone call${р.итог ? ' — ' + р.итог : ''} (spoken):\n${р.реплики.join('\n')}`).join('') : ''));
   const звонили = записи.some(з => Array.isArray(з.разговоры) && з.разговоры.length || з.строки.some(x => /\[CALL:/i.test(x)));
   return `📱 BETWEEN TURNS ${игрок} TEXTED${звонили ? ' and CALLED' : ''} by phone — this already happened, the people in these chats have read what is marked Read, and it is already in the phone in the last HUD:\n${куски.join('\n\n')}\nLet it shape this reply where it matters (what ${персонаж} and the others know, feel or do next); never retell the texts${звонили ? ' or the calls' : ''} and never repeat them as new messages.`
     // Игрок сам пишет в телефоне, а потом пересказывает это в сообщении («отбила

@@ -162,6 +162,8 @@ export const defaultSettings = {
   // что у HUD; токены 0 — длина ответа из Таверны. Справка уходит целиком, без обрезки.
   photoProfileId: '',
   photoMaxTokens: 4096,
+  // Сколько слов просить в промпте картинки; 0 — модель решает сама.
+  photoPromptWords: 120,
   photoIncludeCard: false,
   photoIncludePersona: false,
   photoLorebooks: [],
@@ -339,6 +341,12 @@ export const defaultSettings = {
   loreGenMaxTokens: 0,
   // Пожелание к генерации праздников мира: «праздники, связанные с семьёй» (render/holiday-gen.js).
   holidayWish: '',
+  // Сколько знаков брать (render/char-limit.js); число игрок меняет под самим полем, 0 — без предела.
+  holidayWishChars: 300,
+  holidayAboutChars: 220,
+  shopWishChars: 300,
+  placeWishChars: 300,
+  musicWishChars: 300,
   holidayLorebooks: [],
   holidayUseLore: true,
   holidayUsePersona: true,
@@ -559,6 +567,9 @@ export const defaultSettings = {
   // Сколько последних HUD видит ассистент: 'main' — как основная модель, число — своё.
   assistantHuds: 'main',
   assistantHistory: 10,     // сколько прошлых вопросов сессии он помнит
+  // Сколько сессий хранить в чате и вопросов в сессии: старые сверх этого стираются. 0 — хранить все.
+  assistantKeepSessions: 40,
+  assistantKeepQuestions: 400,
   // Кнопка: 'both' — ❓ на карточке и плавающая, 'only' — только плавающая, 'off' — только ❓.
   assistantFloat: 'both',
   assistantFloatPos: null,  // место плавающей кнопки долями окна: { wide: { x, y }, narrow: { x, y } }
@@ -792,7 +803,7 @@ export const defaultSettings = {
   hudEvery: 1,
   hudMaxTokens: 8192,
   // Ответ оборвался по лимиту — сам повторить запрос с вдвое большим лимитом
-  // (не выше HUD_RETRY_TOKENS_CAP). Второй запрос — снова деньги, поэтому
+  // (ровно вдвое, без потолка). Второй запрос — снова деньги, поэтому
   // только по галке.
   hudRetryDouble: false,
   // Лимит ответа на перегенерацию одного телефона (📱 ↻); 0 — длина ответа из Таверны.
@@ -1259,6 +1270,4 @@ export function унаследованноеТелефоном() {
 
 // «Лимит токенов HUD» и телефона (создание, перегенерация, ➕) без потолка:
 // сколько поставили, столько и уходит в запрос. Больше, чем умеет провайдер,
-// он сам отклонит с ошибкой. Потолок только у автоматического повтора после
-// обрыва: удвоение само не поднимает лимит выше 131072.
-export const HUD_RETRY_TOKENS_CAP = 131072;
+// он сам отклонит с ошибкой. Повтор после обрыва — ровно вдвое, тоже без потолка.

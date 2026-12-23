@@ -1,0 +1,114 @@
+/* Плашка «HUD не собрался», строка «Напишите разработчику» и окно отчёта
+   (hud-diagnostics.js, report-window.js). Общий вид окна — .hud-modal. */
+
+/* --- Плашка под сообщением --- */
+.hud-failure {
+  display: grid; gap: 8px; margin: 8px 0; padding: 10px 12px; border-radius: 12px;
+  color: var(--hud-text, #e6e6ee); background: var(--hud-bg, linear-gradient(135deg, #1b1b24, #12121a)) var(--hud-paper-2, #1b1a20);
+  background-color: var(--hud-paper-2, #1b1a20);
+  border: 1px solid var(--hud-border, rgba(255, 255, 255, .14));
+  font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.45;
+}
+.hud-failure-top { display: flex; align-items: flex-start; gap: 8px; }
+.hud-failure-top > strong { flex: 1 1 auto; min-width: 0; font-weight: 600; overflow-wrap: anywhere; text-wrap: pretty; }
+.hud-failure-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* --- Контакты --- */
+.hud-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; }
+.hud-contact-text { flex: 1 1 100%; min-width: 0; opacity: .8; }
+.hud-ask-log .hud-contact { margin: 2px 0 0 34px; }
+
+/* --- Кнопки --- */
+.hud-rp-btn, a.hud-rp-btn {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: auto; min-width: 0; max-width: 100%; min-height: 34px; margin: 0; padding: 6px 12px;
+  border-radius: 9px; border: 1px solid color-mix(in srgb, var(--hud-accent, #8c5ad2) 45%, transparent);
+  color: var(--hud-text, #e6e6ee); background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 18%, transparent);
+  font: inherit; font-size: calc(12.5px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; text-shadow: none;
+  overflow-wrap: anywhere; cursor: pointer; transition: background-color .15s ease, scale .15s ease;
+}
+.hud-rp-btn.is-plain { border-color: var(--hud-border, rgba(255, 255, 255, .16)); background: transparent; font-weight: 500; }
+.hud-rp-btn.is-main { flex: 1 1 100%; min-height: 40px; border-color: transparent; color: #fff; background: var(--hud-accent, #8c5ad2); font-weight: 700; }
+.hud-rp-btn.is-x { flex: none; width: 32px; min-height: 32px; padding: 0; border-color: transparent; background: transparent; font-size: calc(18px * var(--hud-fs, 1)); font-weight: 400; }
+.hud-rp-btn:active { scale: .96; }
+.hud-rp-btn:focus-visible, .hud-rp-demo:focus-visible, .hud-rp-more :is(summary, pre):focus-visible { outline: 2px solid var(--hud-accent, #8c5ad2); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-rp-btn:hover { background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 32%, transparent); }
+  .hud-rp-btn.is-main:hover { background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 86%, #fff); }
+}
+/* !important — против общих 34px у кнопок в окнах: там :is() с тремя :not() (misc.css). */
+@media (pointer: coarse) { .hud-rp-btn, a.hud-rp-btn { min-height: 44px !important; } .hud-rp-btn.is-x { width: 44px; } }
+
+/* --- Окно --- */
+dialog.hud-report {
+  width: min(480px, calc(100vw - 20px)); max-width: none; height: fit-content; max-height: calc(100dvh - 24px); margin: auto; padding: 0;
+  background-color: var(--hud-paper-2, #1b1a20); text-align: start;
+}
+dialog.hud-report:not([open]) { display: none; }
+dialog.hud-report::backdrop { background: rgba(6, 6, 10, .62); }
+.hud-report .hud-rp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 6px; padding-inline: 16px 8px; font-size: calc(14px * var(--hud-fs, 1)); }
+.hud-report .hud-rp-body { gap: 12px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.5; overscroll-behavior: contain; }
+.hud-report p { margin: 0; }
+.hud-rp-why { font-weight: 600; text-wrap: pretty; }
+.hud-rp-safe { display: grid; gap: 8px; }
+.hud-report .hud-rp-safe h4 { margin: 0; font-size: calc(15px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.25; }
+.hud-rp-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 0; font-size: calc(12px * var(--hud-fs, 1)); }
+.hud-rp-facts dt { font-weight: 600; }
+.hud-rp-facts dd { margin: 0; opacity: .85; }
+
+/* Пример: слова сворачиваются в точки. В покое стоит, идёт под мышью или после
+   касания, останавливается там, где остановили. */
+.hud-rp-demo {
+  display: grid; gap: 1px; border-radius: 10px; overflow: hidden; cursor: default;
+  background: var(--hud-border, rgba(255, 255, 255, .14)); border: 1px solid var(--hud-border, rgba(255, 255, 255, .14));
+}
+.hud-rp-line { display: grid; gap: 2px; padding: 8px 12px; background: var(--hud-paper-2, #1b1a20); }
+.hud-rp-line small { color: inherit; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.3; opacity: .75; }
+.hud-rp-line code { padding: 0; border: 0; background: none; color: inherit; font-family: ui-monospace, Consolas, 'Courier New', monospace; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.5; white-space: normal; overflow-wrap: anywhere; }
+.hud-rp-line code i { font-style: normal; opacity: .7; }
+.hud-rp-line mark { padding: 1px 3px; border-radius: 4px; color: inherit; background: color-mix(in srgb, #e0795a 45%, transparent); }
+.hud-rp-dots { font-weight: 700; letter-spacing: .08em; }
+.hud-rp-words b {
+  display: inline-block; font-weight: 400;
+  animation: hud-rp-hide 4.2s ease-in-out calc(var(--i, 0) * .14s) infinite paused;
+}
+.hud-rp-demo.is-on .hud-rp-words b { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { .hud-rp-demo:hover .hud-rp-words b { animation-play-state: running; } }
+@keyframes hud-rp-hide {
+  0%, 12% { opacity: 1; filter: none; scale: 1 1; }
+  38%, 66% { opacity: .28; filter: blur(5px); scale: 1 .35; }
+  92%, 100% { opacity: 1; filter: none; scale: 1 1; }
+}
+@media (prefers-reduced-motion: reduce) { .hud-rp-words b { animation: none; } }
+
+/* Раскрытие */
+.hud-rp-more { border-top: 1px solid var(--hud-border, rgba(255, 255, 255, .12)); }
+.hud-rp-more > summary { padding: 10px 0; font-weight: 600; cursor: pointer; }
+.hud-rp-more > pre {
+  max-height: 38vh; margin: 0 0 8px; padding: 10px 12px; overflow: auto; border-radius: 10px;
+  color: inherit; background: color-mix(in srgb, var(--hud-text, #e6e6ee) 7%, transparent); border: 0;
+  font-family: ui-monospace, Consolas, 'Courier New', monospace; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.5;
+  white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text;
+}
+.hud-report .hud-rp-raw-note { margin: 0 0 6px; opacity: .85; }
+.hud-rp-more.is-raw > .hud-rp-btn { margin-bottom: 8px; }
+.hud-rp-retry { display: grid; gap: 8px; justify-items: start; padding-top: 10px; border-top: 1px solid var(--hud-border, rgba(255, 255, 255, .12)); }
+
+.hud-rp-foot { flex: none; display: grid; gap: 8px; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--hud-border, rgba(255, 255, 255, .12)); }
+.hud-rp-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.hud-rp-acts > .is-del { margin-inline-start: auto; }
+@media (max-width: 480px) { .hud-rp-acts > :not(.is-main) { flex: 1 1 auto; margin: 0; } }
+.hud-report .hud-rp-hint { font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.45; opacity: .8; }
+
+/* Подпись на кнопке цвета акцента: у светлого акцента — тёмная. */
+@supports (color: oklch(from red l c h)) {
+  .hud-rp-btn.is-main { color: oklch(from var(--hud-accent, #8c5ad2) clamp(.16, calc((.6 - l) * 100), 1) .02 h); }
+}
+/* Код сломанного HUD спрятан, но ничего уже не собирается: заглушка не нужна. */
+.mes.hud-wait:has(.hud-failure) .mes_text::after { display: none; }
+
+/* В настройках */
+.hud-report-set { display: grid; gap: 8px; margin-top: 10px; }
+/* Панель настроек — в цветах Таверны, а не темы HUD: цвет текста берём у неё. */
+.hud-report-set .hud-rp-btn { color: inherit; }
+.hud-report-set .hud-rp-btn.is-plain { border-color: color-mix(in srgb, currentColor 28%, transparent); }

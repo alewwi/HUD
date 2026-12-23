@@ -8,6 +8,8 @@
 // а Таверне в конце возвращается обычный ответ. Поэтому путь один и у модели чата, и у
 // отдельного подключения.
 
+import { finishOf } from './hud-diagnostics.js?v=23.91.13-species.1';
+
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const строка = (v) => (typeof v === 'string' ? v : '');
 
@@ -90,23 +92,30 @@ export function сКартинками(тело, номер, картинки) {
 }
 
 /** Вопрос ассистента на пути в сеть. поток: { текст, мысли, обновить() } или null; картинки: [{ url: data:-адрес, подпись }]. */
-export async function отправитьВопрос(сеть, куда, options, номер, { поток = null, картинки = [] } = {}) {
+export async function отправитьВопрос(сеть, куда, options, номер, { поток = null, картинки = [], итог = {} } = {}) {
   const адрес = typeof куда === 'string' ? куда : (куда && куда.url) || '';
   const течёт = !!поток && ПОТОКОМ_УМЕЮТ.test(адрес);
-  if (!течёт && !картинки.length) return сеть(куда, options);
+  if (!течёт && !картинки.length) return заметитьОбрыв(await сеть(куда, options), итог);
   const тело = JSON.parse(options.body);
   if (картинки.length && !(/chat-completions/i.test(адрес) && сКартинками(тело, номер, картинки))) throw new Error('это подключение картинок не принимает: нужна модель Chat Completion, которая видит картинки');
   if (течёт) тело.stream = true;
   const ответ = await сеть(куда, { ...options, body: JSON.stringify(тело) });
-  return течёт && ответ.body ? прочитатьПоток(ответ, поток) : ответ;
+  return течёт && ответ.body ? прочитатьПоток(ответ, поток, итог) : заметитьОбрыв(ответ, итог);
 }
 
-async function прочитатьПоток(ответ, поток) {
+// Кончился лимит токенов — Таверна об этом молчит, а игроку надо сказать: итог.лимит.
+async function заметитьОбрыв(ответ, итог) {
+  try { итог.лимит = finishOf(await ответ.clone().json()) === 'limit'; } catch (_) { /* не JSON — причина неизвестна */ }
+  return ответ;
+}
+
+async function прочитатьПоток(ответ, поток, итог) {
   const чтение = ответ.body.getReader(), буквы = new TextDecoder(), разбор = разборПотока();
   let сырое = '', поКускам = null, ошибка = '', целое = '';
   const взять = (куски) => {
     for (const д of куски) {
       const к = изКуска(д);
+      if (finishOf(д) === 'limit') итог.лимит = true;
       if (к.ошибка) ошибка = к.ошибка;
       if (к.целое) целое = к.целое;
       поток.текст += к.текст; поток.мысли += к.мысли;
@@ -124,7 +133,7 @@ async function прочитатьПоток(ответ, поток) {
     if (done) break;
   }
   // Провайдер потоком не умеет и ответил целиком — так и отдаём.
-  if (!поКускам) return new Response(сырое, { status: ответ.status, statusText: ответ.statusText, headers: { 'content-type': 'application/json' } });
+  if (!поКускам) return заметитьОбрыв(new Response(сырое, { status: ответ.status, statusText: ответ.statusText, headers: { 'content-type': 'application/json' } }), итог);
   взять(разбор.конец());
   if (!поток.текст && целое) поток.текст = целое;
   const назад = !поток.текст && ошибка ? { error: { message: ошибка } } : { choices: [{ index: 0, message: { role: 'assistant', content: поток.текст, ...(поток.мысли ? { reasoning_content: поток.мысли } : {}) }, text: поток.текст }] };

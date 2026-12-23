@@ -6,13 +6,13 @@
 // Сначала коротко, подробности по нажатию. Анимации — только при наведении
 // мышью или после касания (.fx-run), остановленные замирают на месте.
 
-import { сверка, доЗарплаты, весТраты, сумма, датаСцены, датыПункта, историяОпераций, тратыМесяца, уведомления, КАРТЫ, УРОВНИ } from './wallet-plan-logic.js?v=23.91.12-species.1';
-import { лентаМесяца, планМесяца, когдаСловами, деньги } from './wallet-plan.js?v=23.91.12-species.1';
-import { ико } from './bank-icons.js?v=23.91.12-species.1';
-import { escapeHtml } from '../utils.js?v=23.91.12-species.1';
-import { кружокФото } from '../avatars.js?v=23.91.12-species.1';
-import { гдеПункт } from '../edit-mark.js?v=23.91.12-species.1';
-import { записатьКарту, картинкаКарты } from './phone-settings.js?v=23.91.12-species.1';
+import { сверка, доЗарплаты, весТраты, сумма, датаСцены, датыПункта, историяОпераций, тратыМесяца, уведомления, КАРТЫ, УРОВНИ } from './wallet-plan-logic.js?v=23.91.13-species.1';
+import { лентаМесяца, планМесяца, когдаСловами, деньги } from './wallet-plan.js?v=23.91.13-species.1';
+import { ико } from './bank-icons.js?v=23.91.13-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.13-species.1';
+import { кружокФото } from '../avatars.js?v=23.91.13-species.1';
+import { гдеПункт } from '../edit-mark.js?v=23.91.13-species.1';
+import { записатьКарту, картинкаКарты } from './phone-settings.js?v=23.91.13-species.1';
 
 const ДЕНЬ = 864e5;
 const МЕС_Р = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];

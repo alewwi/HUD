@@ -153,19 +153,19 @@ The list is built from the "🔬 Fine tuning" catalog and the question-mark dict
 ### No card appeared
 - **The model did not send a block.** Check that **🚀 Quick start → "How the HUD appears" → "With the reply"** is on. If it is off, HUD is created only with the **➕ Create HUD** button.
 - **The backend does not accept a system message at the end.** Turn off **"🧩 HUD instruction as a separate message"** — the schema goes inside the normal prompt.
-- **The block is in the text but there is no card.** Reload the page. If the block still shows as text, open the browser console (F12) and send the error to the contacts below.
+- **The block is in the text but there is no card.** Reload the page. If the block still shows as text, press “Error report” under the message and send it to the contacts below. If there is no such bar, open the browser console (F12) and send the error from there.
 - **The card came out empty.** HUD rebuilds it by itself; if it stays empty — press 🔄.
 
 ### HUD is incomplete or broken
 - **"Incomplete HUD: the model skipped …"** — in **🔧 If the HUD doesn’t appear → 🩺 Reply check → "Incomplete HUD"** choose "Complete it by regeneration": HUD completes what is missing with a regeneration. Or press 🔄 by hand.
-- **"The reply was cut off by the token limit"** — raise **"📏 HUD reply length"** (🔧 If the HUD doesn’t appear → 🔄 Re-creating the HUD). HUD retries with a doubled limit by itself, but the last sections may be missing.
+- **"The reply was cut off by the token limit"** — raise **"📏 Reply tokens for the HUD"** (🔧 If the HUD doesn’t appear → 🔄 Re-creating the HUD). HUD retries with a doubled limit by itself, but the last sections may be missing.
 - **"The model spent the whole limit on reasoning"** — for thinking models raise the limit or turn reasoning off for HUD regeneration.
 - **"The model returned an empty reply"** — often a provider filter. Try another connection profile for HUD regeneration.
 - **The model mixes up fields or writes extra.** Turn off unneeded blocks and fields in "🔬 Fine tuning": a shorter instruction means fewer mistakes. Weak models are helped by **"📸 Snapshot of the last HUD at the end of the instruction"**.
 - **The model contradicts everyday life** (ate an hour ago, yet writes "hungry") — turn on the contradiction check in 🔧 If the HUD doesn’t appear → 🩺 Reply check.
 
 ### HUD regeneration does not work
-- **"The provider did not reply within N min"** (in the provider's log — "499, client closed the request") — reasoning models think for a long time: raise "Wait for a reply" or set "🤔 Reasoning: less". A large "HUD reply length" does not help here: with Claude and Gemini it also gives more room for reasoning.
+- **"The provider did not reply within N min"** (in the provider's log — "499, client closed the request") — reasoning models think for a long time: raise "Wait for a reply" or set "🤔 Reasoning: less". A large "Reply tokens for the HUD" value does not help here: with Claude and Gemini it also gives more room for reasoning.
 - **Regeneration writes off-target or empty.** Pick a separate connection profile for it (it can be cheaper than the main one) and check how many history messages it gets.
 - **Local model (KoboldCpp, text completion).** For profiles with a local model HUD uses the profile's instruct template; if the reply is odd — check the template in the profile itself.
 
@@ -187,7 +187,7 @@ The list is built from the "🔬 Fine tuning" catalog and the question-mark dict
 - **The model marked the end of a pregnancy by mistake.** Press "Undo" on the plate.
 
 ### Scene music
-- **"The model sent an empty selection" or "cut off on reasoning"** — raise the reply limit in the music settings (2048 tokens or more).
+- **"The model sent an empty selection" or "cut off on reasoning"** — raise "📏 Reply tokens for music" (🤝 Helpers → 🎵 Scene music).
 - **"Search did not find such a track"** — the model may have made the track up; turn on track checking by search.
 - **MoodTube did not find the track** — a preview plays; this is not an error.
 
@@ -203,12 +203,12 @@ The list is built from the "🔬 Fine tuning" catalog and the question-mark dict
 ## Safety and data
 
 - HUD has no servers or analytics of its own. Requests go only through your connection in SillyTavern.
-- Everything is stored on the Tavern server: chats, HUD, the chronicle, offload files, settings. The browser keeps only reactions and the parse cache.
+- Everything is stored on the Tavern server: chats, HUD, the chronicle, offload files, settings. The browser keeps only reactions, the parse cache and the last model reply that did not turn into a HUD (just one; the “Delete reply” button is in the “HUD error report” window).
 - **💾 Settings file** saves all HUD settings in one file. API keys and passwords are not included.
 
 ## Contact
 
-Questions, bugs, ideas — write. With a bug report, include the HUD version (it is in the settings header), what you did and, if there is one, the error from the browser console (F12).
+Questions, bugs, ideas — write. With a bug report, include the error report: the **“Error report”** button is under the message where the HUD failed and in the settings, **🚀 Quick start → 🩺 Something wrong?** Your story is not in it: all text and names are replaced with “...”, only brackets, quotes and field codes remain. The HUD never sends anything by itself.
 
 - **Telegram:** [t.me/alewwiHUD](https://t.me/alewwiHUD)
 - **Discord:** `alewwi`

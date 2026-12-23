@@ -21,12 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.91.12-species.1';
-import { escapeHtml } from './utils.js?v=23.91.12-species.1';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.91.12-species.1';
-import { т } from './i18n.js?v=23.91.12-species.1';
-import { выборСводки } from './summary-fields.js?v=23.91.12-species.1';
-import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.91.12-species.1';
+import { settings, defaultSettings } from './settings.js?v=23.91.13-species.1';
+import { escapeHtml } from './utils.js?v=23.91.13-species.1';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.91.13-species.1';
+import { т } from './i18n.js?v=23.91.13-species.1';
+import { выборСводки } from './summary-fields.js?v=23.91.13-species.1';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.91.13-species.1';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -342,7 +342,7 @@ export const ЗАВИСИМЫЕ = [
   ['hud-virtualize', 'hud-performance-mode', 1],
   ['hud-music-source', 'hud-music-player', 1], ['hud-music-search-ne', 'hud-music-verify', 1], ['hud-music-search-qq', 'hud-music-verify', 1],
   ...['hud-music-auto', 'hud-music-profile', 'hud-music-timeout', 'hud-music-tokens', 'hud-music-medieval', 'hud-music-style', 'hud-music-player', 'hud-music-verify', 'hud-music-line'].map(id => [id, 'hud-music-enable', 0]),
-  ...['hud-ask-messages', 'hud-ask-hidden', 'hud-ask-swipes', 'hud-ask-hud', 'hud-ask-note', 'hud-ask-card', 'hud-ask-persona', 'hud-ask-lore-keys', 'hud-ask-lore-active', 'hud-ask-lore-fine', 'hud-ask-profile', 'hud-ask-tokens', 'hud-ask-wait', 'hud-ask-read-old', 'hud-ask-edit-hud', 'hud-ask-edit-messages', 'hud-ask-settings', 'hud-ask-huds', 'hud-ask-lore', 'hud-ask-memory-write', 'hud-ask-memory', 'hud-ask-stream', 'hud-assistant-float'].map(id => [id, 'hud-enable-assistant', 0]),
+  ...['hud-ask-messages', 'hud-ask-hidden', 'hud-ask-swipes', 'hud-ask-hud', 'hud-ask-note', 'hud-ask-card', 'hud-ask-persona', 'hud-ask-lore-keys', 'hud-ask-lore-active', 'hud-ask-lore-fine', 'hud-ask-profile', 'hud-ask-tokens', 'hud-ask-keep-sessions', 'hud-ask-keep-questions', 'hud-ask-wait', 'hud-ask-read-old', 'hud-ask-edit-hud', 'hud-ask-edit-messages', 'hud-ask-settings', 'hud-ask-huds', 'hud-ask-lore', 'hud-ask-memory-write', 'hud-ask-memory', 'hud-ask-stream', 'hud-assistant-float'].map(id => [id, 'hud-enable-assistant', 0]),
 ];
 // --- Несовместимые настройки ---------------------------------------------------------
 // Вместе они ломают друг друга. Включить вторую, пока стоит первая, нельзя:
@@ -502,8 +502,10 @@ export const ТОНКИЕ = ['hud-secrets-grid', 'hud-secrets-raise', 'hud-famil
   'hud-life-to-model', 'hud-sleep-norm', 'hud-enable-rest', 'hud-enable-sceneclock', 'hud-combat-prompt',
   'hud-holiday-reminder', 'hud-holiday-prep', 'hud-powers-body', 'hud-knowledge-line', 'hud-user-all-fields',
   'hud-table-lang-values', 'hud-wind-unit', 'hud-chat-translation', 'hud-summary-cards', 'hud-memory-max-height', 'hud-tab-max-height', 'hud-phone-height', 'hud-phone-height-narrow',
-  'hud-enable-attn', 'hud-enable-hints', 'hud-music-profile', 'hud-music-timeout', 'hud-music-tokens', 'hud-music-medieval', 'hud-music-style',
-  'hud-music-verify', 'hud-music-search-ne', 'hud-music-search-qq', 'hud-music-line'];
+  'hud-enable-attn', 'hud-enable-hints', 'hud-music-profile', 'hud-music-timeout', 'hud-music-medieval', 'hud-music-style',
+  'hud-music-verify', 'hud-music-search-ne', 'hud-music-search-qq', 'hud-music-line',
+  // «Если HUD не появляется»: в «Основных» от неё видны поля «Токенов на ответ» — к ним отправляют сообщения об обрыве.
+  'hud-appear', 'hud-regen-timeout', 'hud-regen-reasoning', 'hud-regen-context', 'hud-regen-profile'];
 function разметитьТонкие(корень) {
   for (const id of ТОНКИЕ) местоПоля(корень.querySelector('#' + id))?.classList.add('hud-set-adv');
   корень.querySelector('.hud-set-lang-file')?.classList.add('hud-set-adv');
@@ -555,7 +557,7 @@ const переходы = new WeakMap();
 async function ещёСовпадения(корень, слова, список, итог, найдено) {
   const связь = переходы.get(корень);
   if (!связь) return;
-  const [кат, деревья] = await Promise.all([import('./assistant-settings.js?v=23.91.12-species.1'), import('./settings-deep.js?v=23.91.12-species.1')]);
+  const [кат, деревья] = await Promise.all([import('./assistant-settings.js?v=23.91.13-species.1'), import('./settings-deep.js?v=23.91.13-species.1')]);
   if (!список.isConnected) return;
   деревья.собратьДеревья();
   const элементы = new Map();

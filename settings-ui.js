@@ -5,58 +5,59 @@
 // грузится через import() в конце запуска (загрузитьПанельНастроек): для
 // первой отрисовки чата она не нужна.
 
-import { показатьЧтоНового } from './whats-new.js?v=23.91.12-species.1';
-import { разметкаРаздела, подключитьРазделыПанели } from './settings-sections.js?v=23.91.12-species.1';
-import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.91.12-species.1';
-import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.91.12-species.1';
-import { разметкаОтключений, привязатьОтключения } from './home-cutoffs-settings.js?v=23.91.12-species.1';
-import { показатьГайд } from './guide.js?v=23.91.12-species.1';
-import { наборАватарок, settings, defaultSettings, безЭффектов, ЖЕЛЕЗО } from './settings.js?v=23.91.12-species.1';
-import { экранВHUDНастройка, задатьЭкранВHUD, сверитьЭкранPhoneST } from './phone-st-link.js?v=23.91.12-species.1';
-import { режимФото, ктоРисует, найденныеРасширения, обновитьКнопкиФото } from './photo-engine.js?v=23.91.12-species.1';
-import { присмотретьсяЗаново } from './no-fx.js?v=23.91.12-species.1';
-import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.91.12-species.1';
-import { собратьФайл, разобратьФайл, применитьНастройки, служебныйКлюч } from './settings-file.js?v=23.91.12-species.1';
-import * as История from './settings-history.js?v=23.91.12-species.1';
-import { убрать as убратьКопиюЗаписей } from './hud-backup.js?v=23.91.12-species.1';
-import { убрать as убратьКопиюРазговоров } from './assistant-backup.js?v=23.91.12-species.1';
-import { видБлока } from './render/views.js?v=23.91.12-species.1';
-import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.91.12-species.1';
-import { escapeHtml } from './utils.js?v=23.91.12-species.1';
-import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.91.12-species.1';
-import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки, перерисоватьСообщения } from './offload.js?v=23.91.12-species.1';
-import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.91.12-species.1';
-import { обновитьДружелюбие } from './settings-friendly.js?v=23.91.12-species.1';
-import { режимВидов, задатьРежимВидов } from './species-chat.js?v=23.91.12-species.1';
-import { разметкаВидов, подключитьВиды } from './species-ui.js?v=23.91.12-species.1';
-import { убратьМетку } from './hud-erase.js?v=23.91.12-species.1';
-import { убратьЛетопись } from './chronicle-store.js?v=23.91.12-species.1';
-import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.91.12-species.1';
+import { показатьЧтоНового } from './whats-new.js?v=23.91.13-species.1';
+import { разметкаРаздела, подключитьРазделыПанели } from './settings-sections.js?v=23.91.13-species.1';
+import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.91.13-species.1';
+import { разметкаЧастоты, привязатьЧастоту } from './cues-settings.js?v=23.91.13-species.1';
+import { разметкаОтключений, привязатьОтключения } from './home-cutoffs-settings.js?v=23.91.13-species.1';
+import { показатьГайд } from './guide.js?v=23.91.13-species.1';
+import { наборАватарок, settings, defaultSettings, безЭффектов, ЖЕЛЕЗО } from './settings.js?v=23.91.13-species.1';
+import { экранВHUDНастройка, задатьЭкранВHUD, сверитьЭкранPhoneST } from './phone-st-link.js?v=23.91.13-species.1';
+import { режимФото, ктоРисует, найденныеРасширения, обновитьКнопкиФото } from './photo-engine.js?v=23.91.13-species.1';
+import { присмотретьсяЗаново } from './no-fx.js?v=23.91.13-species.1';
+import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.91.13-species.1';
+import { собратьФайл, разобратьФайл, применитьНастройки, служебныйКлюч } from './settings-file.js?v=23.91.13-species.1';
+import * as История from './settings-history.js?v=23.91.13-species.1';
+import { убрать as убратьКопиюЗаписей } from './hud-backup.js?v=23.91.13-species.1';
+import { убрать as убратьКопиюРазговоров } from './assistant-backup.js?v=23.91.13-species.1';
+import { видБлока } from './render/views.js?v=23.91.13-species.1';
+import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.91.13-species.1';
+import { escapeHtml } from './utils.js?v=23.91.13-species.1';
+import { подписьТокенов, следитьЗаДлинойТаверны } from './render/token-note.js?v=23.91.13-species.1';
+import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.91.13-species.1';
+import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, убратьФайлыРазгрузки, перерисоватьСообщения } from './offload.js?v=23.91.13-species.1';
+import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.91.13-species.1';
+import { обновитьДружелюбие } from './settings-friendly.js?v=23.91.13-species.1';
+import { режимВидов, задатьРежимВидов } from './species-chat.js?v=23.91.13-species.1';
+import { разметкаВидов, подключитьВиды } from './species-ui.js?v=23.91.13-species.1';
+import { убратьМетку } from './hud-erase.js?v=23.91.13-species.1';
+import { убратьЛетопись } from './chronicle-store.js?v=23.91.13-species.1';
+import { включитьПереводчик, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.91.13-species.1';
 
 // Пункты меню языка: русский, английский, собранные из таблиц и свой файл.
 const optionЯзыков = () => языкиМеню().map(я => `<option value="${escapeHtml(я.code)}" ${кодЯзыка() === я.code ? 'selected' : ''}>${escapeHtml(я.name)}</option>`).join('');
-import { уверены } from './confirm-erase.js?v=23.91.12-species.1';
-import { редакторПромпта } from './render/assistant-prompt-edit.js?v=23.91.12-species.1';
-import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.91.12-species.1';
-import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.91.12-species.1';
-import { cacheUsage, clearCache } from './history-analyzer.js?v=23.91.12-species.1';
-import { clearReactions, вернутьКарточку } from './events.js?v=23.91.12-species.1';
-import { проверитьФайлыФото, очиститьФото, встроитьФото } from './avatar-storage.js?v=23.91.12-species.1';
-import { выбратьАватарку } from './avatar-crop.js?v=23.91.12-species.1';
-import { invalidateAvatarCache, refreshAvatarFaces, назначитьПортрет, данныеПортрета, закрепитьИмена } from './avatars.js?v=23.91.12-species.1';
-import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.91.12-species.1';
-import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.91.12-species.1';
-import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.91.12-species.1';
-import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.91.12-species.1';
-import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.91.12-species.1';
-import { меткаШапки } from './render/topbar-icons.js?v=23.91.12-species.1';
-import { обновитьПереводКарточек } from './translate-guard.js?v=23.91.12-species.1';
-import { разметкаВидаЧатов, видЧатаПриСмене, видБезПравки, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.91.12-species.1';
-import { разметкаВерха, разметкаБыстрогоСтарта, разметкаМодели, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.91.12-species.1';
-import { перевестиДружелюбие } from './settings-friendly.js?v=23.91.12-species.1';
-import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.91.12-species.1';
-import { ПОЛЯ_КОНТЕКСТА_ПО_УМОЛЧАНИЮ } from './history-context.js?v=23.91.12-species.1';
-import { сохранитьЧат } from './chat-save.js?v=23.91.12-species.1';
+import { уверены } from './confirm-erase.js?v=23.91.13-species.1';
+import { редакторПромпта } from './render/assistant-prompt-edit.js?v=23.91.13-species.1';
+import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.91.13-species.1';
+import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.91.13-species.1';
+import { cacheUsage, clearCache } from './history-analyzer.js?v=23.91.13-species.1';
+import { clearReactions, вернутьКарточку } from './events.js?v=23.91.13-species.1';
+import { проверитьФайлыФото, очиститьФото, встроитьФото } from './avatar-storage.js?v=23.91.13-species.1';
+import { выбратьАватарку } from './avatar-crop.js?v=23.91.13-species.1';
+import { invalidateAvatarCache, refreshAvatarFaces, назначитьПортрет, данныеПортрета, закрепитьИмена } from './avatars.js?v=23.91.13-species.1';
+import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.91.13-species.1';
+import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.91.13-species.1';
+import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.91.13-species.1';
+import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.91.13-species.1';
+import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.91.13-species.1';
+import { меткаШапки } from './render/topbar-icons.js?v=23.91.13-species.1';
+import { обновитьПереводКарточек } from './translate-guard.js?v=23.91.13-species.1';
+import { разметкаВидаЧатов, видЧатаПриСмене, видБезПравки, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.91.13-species.1';
+import { разметкаВерха, разметкаБыстрогоСтарта, разметкаМодели, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.91.13-species.1';
+import { перевестиДружелюбие } from './settings-friendly.js?v=23.91.13-species.1';
+import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.91.13-species.1';
+import { ПОЛЯ_КОНТЕКСТА_ПО_УМОЛЧАНИЮ } from './history-context.js?v=23.91.13-species.1';
+import { сохранитьЧат } from './chat-save.js?v=23.91.13-species.1';
 
 const ПОЛЯ_КОНТЕКСТА_ИСТОРИИ = [
   ['sc.Dt', 'Дата'], ['sc.T', 'Время'], ['sc.Wt', 'Погода'], ['sc.At', 'Атмосфера'], ['sc.Md', 'Настроение сцены'],
@@ -100,7 +101,7 @@ export function addSettingsUI() {
   const выборПрава = (id, право) => `<select id="${id}" class="hud-set-select">${[['ask', 'спрашивать'], ['allow', 'разрешать'], ['deny', 'нельзя']].map(([з, п]) => `<option value="${з}"${(['allow', 'deny'].includes(право) ? право : 'ask') === з ? ' selected' : ''}>${п}</option>`).join('')}</select>`;
   const заметка = (текст) => '<div class="hud-set-note">' + текст + '</div>';
   // Подгруппы для опытных: в режиме «Основные» спрятаны (settings-easy.js).
-  const ТОНКИЕ_ПОДГРУППЫ = new Set(['📥 Что видит ассистент', '📝 Инструкция для ИИ-ассистента','🎧 Вкус, язык, радио', '📝 Промпт и контекст', '🧷 Списки из прошлых ходов']);
+  const ТОНКИЕ_ПОДГРУППЫ = new Set(['🩺 Проверка ответа', '📥 Что видит ассистент', '📝 Инструкция для ИИ-ассистента','🎧 Вкус, язык, радио', '📝 Промпт и контекст', '🧷 Списки из прошлых ходов']);
   // Раздел внутри подгруппы: свёрнутая строка (settings-sections.js).
   const раздел = (имя, зачем, тело, главная = '') => разметкаРаздела(имя, зачем, тело, главная, ТОНКИЕ_ПОДГРУППЫ.has(имя));
 
@@ -152,7 +153,7 @@ export function addSettingsUI() {
         ${разметкаБыстрогоСтарта()}
         ${раздел('✒️ Кто пишет HUD', 'Другая модель и повтор, если HUD оборвался', `
         ${разметкаМодели()}
-        ${галка('hud-retry-double', settings.hudRetryDouble === true, '🔁 Оборвалось по лимиту — повторить с удвоенным лимитом', 'Если провайдер подтвердил достижение лимита ответа и HUD не дописан, HUD сам отправит запрос ещё раз с вдвое большим лимитом, но не больше 131072. Второй запрос — это снова токены и деньги, поэтому по умолчанию выключено. Работает и для переписки от лица игрока.')}
+        ${галка('hud-retry-double', settings.hudRetryDouble === true, '🔁 Оборвалось по лимиту — повторить с удвоенным лимитом', 'Если провайдер подтвердил достижение лимита ответа и HUD не дописан, HUD сам отправит запрос ещё раз с вдвое большим лимитом. Второй запрос — это снова токены и деньги, поэтому по умолчанию выключено. Работает и для переписки от лица игрока.')}
         `)}
         ${раздел('🩺 Что-то не так?', 'Что мешает — и какие настройки это лечат', `
         ${разметкаЖалоб()}
@@ -253,8 +254,8 @@ export function addSettingsUI() {
             <label title="Своя картинка из галереи уходит модели самой картинкой — большинство моделей видят фото и мемы. Если модель или источник картинки не принимают, ответ придёт по описанию"><input type="checkbox" data-uc-set="userChatImages" ${settings.userChatImages !== false ? 'checked' : ''}> 🖼️ Картинки модели</label>
             <label title="Сказать следующему ответу модели, что вы переписывались: персонаж будет это знать. Только в следующий ответ"><input type="checkbox" data-uc-set="userChatNote" ${settings.userChatNote !== false ? 'checked' : ''}> 📨 В следующий ответ</label>
           </div>
-          <label class="hud-set-check hud-user-chat-ctx is-reply-ctx" ${ответыИгрока() ? '' : 'hidden'} title="Сколько последних сообщений чата Таверны (без блоков HUD) видит модель, когда отвечает в переписке. 0 — ни одного">💬 Сообщений истории в ответ: ${число('hud-user-chat-history', 0, 30, settings.userChatHistory ?? 6, 52)}</label>
-          <label class="hud-set-check hud-user-chat-ctx is-reply-ctx" ${ответыИгрока() ? '' : 'hidden'} title="Лимит ответа в переписке. Рассуждающим моделям нужно больше">✍️ Лимит токенов ответа: ${число('hud-user-chat-tokens', 256, 16000, settings.userChatMaxTokens ?? 2048, 70, 256)}</label>
+          <label class="hud-set-check hud-user-chat-ctx is-reply-ctx" ${ответыИгрока() ? '' : 'hidden'} title="Сколько последних сообщений чата Таверны (без блоков HUD) видит модель, когда отвечает в переписке. 0 — ни одного">💬 Сообщений истории в ответ: ${число('hud-user-chat-history', 0, '', settings.userChatHistory ?? 6, 52)}</label>
+          <label class="hud-set-check hud-user-chat-ctx is-reply-ctx" ${ответыИгрока() ? '' : 'hidden'} title="Сколько токенов модель может потратить на ответ собеседника и на реплики в звонке. Рассуждающим моделям нужно больше. 0 — длина ответа из настроек Таверны.">✍️ Токенов на ответ в переписке: ${число('hud-user-chat-tokens', 0, '', settings.userChatMaxTokens ?? 2048, 70, 'any')} ${подписьТокенов()}</label>
           `, 'hud-user-chat')}
           ${раздел('✋ Чужая рука', 'Взять телефон персонажа и писать с него', `
           <label class="hud-set-check hud-user-chat-ctx" ${settings.userChat !== false ? '' : 'hidden'} title="Телефон персонажа оказался у вас в руках: владелец уснул, ушёл в душ, отдал телефон сам — или вы его стащили. Нажмите «Взять телефон» над списком чатов (или модель сама отметит это). Заблокированный — только читать, пока не скажете, как открыли. Открытый — пишите контактам от имени владельца: они отвечают владельцу и не знают, что это вы, а модель в следующем ответе знает всё. Смотреть телефон как зритель можно всегда."><input type="checkbox" id="hud-phone-hand" ${settings.phoneHand !== false ? 'checked' : ''}><span>✋ Чужая рука</span></label>
@@ -317,7 +318,7 @@ export function addSettingsUI() {
             <select id="hud-cast-mode" style="flex:1; min-width:0; background: rgba(0,0,0,0.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px;"><option value="all"${settings.castMode !== 'main' ? ' selected' : ''}>все, кто в сцене</option><option value="main"${settings.castMode === 'main' ? ' selected' : ''}>только основные</option></select>
           </label>
           <label class="hud-set-check" id="hud-cast-extra-row" title="Кого ещё вести карточкой в режиме «только основные»: имена через запятую, как их пишет модель. Если карточка — рассказчик или целый мир, впишите сюда героев."${settings.castMode === 'main' ? '' : ' hidden'}>➕ И ещё:
-            <input type="text" id="hud-cast-extra" maxlength="300" value="${escapeHtml(settings.castExtra || '')}" placeholder="имена через запятую" style="flex:1; min-width:0; background: rgba(0,0,0,0.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px;">
+            <input type="text" id="hud-cast-extra" value="${escapeHtml(settings.castExtra || '')}" placeholder="имена через запятую" style="flex:1; min-width:0; background: rgba(0,0,0,0.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px;">
           </label>
           ${галка('hud-enable-user', settings.enableUserBlock, '👤 Блок вашего персонажа', 'Отдельный блок {{user}} (вашего персонажа): одежда, внешность, здоровье, отношения, локация.')}
           ${галка('hud-user-all-fields', settings.userAllFields === true, '🧾 Все поля игрока, как у персонажей', 'Игроку — те же поля, что персонажам: роль, статус, состояние тела, мысли, подтекст, инвентарь, цели, расписание, доверие, страхи, близость и другие. Выключено — только одежда, внешность, здоровье, отношения и место. Отдельные поля — в «Глубокой настройке».')}
@@ -623,12 +624,12 @@ export function addSettingsUI() {
 
       ${группа('🔧 Если HUD не появляется', `
         <label class="hud-set-check" title="Вместе с ответом — модель пишет HUD в том же ответе, что и историю: проще всего и без лишних запросов. Отдельным запросом — после каждого ответа HUD пишется вторым запросом; модель для него выбирается в «Быстром старте», в «Какая модель пишет HUD». Только по кнопке — ответы приходят без HUD, а под каждым кнопка «➕ Создать HUD».">🔌 Когда пишется HUD: <select id="hud-appear" class="hud-theme-select-input"><option value="with"${settings.autoInject ? ' selected' : ''}>Вместе с ответом персонажа</option><option value="after"${!settings.autoInject && settings.hudSeparate ? ' selected' : ''}>Отдельным запросом после ответа</option><option value="button"${!settings.autoInject && !settings.hudSeparate ? ' selected' : ''}>Только по кнопке «➕ Создать HUD»</option></select></label>
-<details style="margin:8px 0 10px"><summary style="cursor:pointer">🧭 Какие сведения из HUD получает модель истории</summary>
+<details class="hud-set-adv" style="margin:8px 0 10px"><summary style="cursor:pointer">🧭 Какие сведения из HUD получает модель истории</summary>
           <div style="font-size:12px;opacity:.78;margin:6px 0">Действует при HUD «Отдельным запросом» или «Только по кнопке». В основной запрос попадут только отмеченные поля прошлого HUD; полную схему получает выбранный профиль HUD. При HUD «Вместе с ответом» основная модель всё равно получает полный снимок, потому что сама формирует HUD. Имя персонажа добавляется автоматически. Секреты, дневники, телефоны и близость сюда не входят.</div>
           <div id="hud-story-context-fields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 10px">${ПОЛЯ_КОНТЕКСТА_ИСТОРИИ.map(([код, имя]) => `<label title="Передавать модели истории выбранное поле из прошлого HUD" style="display:flex;align-items:center;gap:6px"><input type="checkbox" data-hud-story-field="${код}"${(Array.isArray(settings.hudStoryContextFields) ? settings.hudStoryContextFields : (defaultSettings.hudStoryContextFields || ПОЛЯ_КОНТЕКСТА_ПО_УМОЛЧАНИЮ)).includes(код) ? ' checked' : ''}>${имя}</label>`).join('')}</div>
         </details>
 
-        <label class="hud-set-check" id="hud-every-row" title="HUD пишется не в каждом ответе персонажа, а в каждом N-м — экономит токены и запросы. Работает и вместе с ответом, и отдельным запросом, как выбрано выше. Между ними ответы приходят без HUD, как в режиме «только по кнопке»: под ними кнопка «➕ Создать HUD», а карточка остаётся от прошлого HUD, поэтому HUD отстаёт от истории на несколько ответов. Свайп и перегенерация считают так же, а HUD, созданный кнопкой, начинает счёт заново. В режиме кэша KoboldCpp не действует: там HUD в каждом ответе."${settings.autoInject || settings.hudSeparate ? '' : ' style="display:none"'}>🔁 Как часто: <select id="hud-every" class="hud-theme-select-input">${[['1', 'Каждый ответ персонажа'], ['2', 'Каждый 2-й ответ персонажа'], ['3', 'Каждый 3-й ответ персонажа'], ['4', 'Каждый 4-й ответ персонажа'], ['5', 'Каждый 5-й ответ персонажа'], ['6', 'Каждый 6-й ответ персонажа'], ['8', 'Каждый 8-й ответ персонажа'], ['10', 'Каждый 10-й ответ персонажа']].map(([n, т]) => `<option value="${n}"${String(settings.hudEvery || 1) === n ? ' selected' : ''}>${т}</option>`).join('')}</select></label>
+        <label class="hud-set-check hud-set-adv" id="hud-every-row" title="HUD пишется не в каждом ответе персонажа, а в каждом N-м — экономит токены и запросы. Работает и вместе с ответом, и отдельным запросом, как выбрано выше. Между ними ответы приходят без HUD, как в режиме «только по кнопке»: под ними кнопка «➕ Создать HUD», а карточка остаётся от прошлого HUD, поэтому HUD отстаёт от истории на несколько ответов. Свайп и перегенерация считают так же, а HUD, созданный кнопкой, начинает счёт заново. В режиме кэша KoboldCpp не действует: там HUD в каждом ответе."${settings.autoInject || settings.hudSeparate ? '' : ' style="display:none"'}>🔁 Как часто: <select id="hud-every" class="hud-theme-select-input">${[['1', 'Каждый ответ персонажа'], ['2', 'Каждый 2-й ответ персонажа'], ['3', 'Каждый 3-й ответ персонажа'], ['4', 'Каждый 4-й ответ персонажа'], ['5', 'Каждый 5-й ответ персонажа'], ['6', 'Каждый 6-й ответ персонажа'], ['8', 'Каждый 8-й ответ персонажа'], ['10', 'Каждый 10-й ответ персонажа']].map(([n, т]) => `<option value="${n}"${String(settings.hudEvery || 1) === n ? ' selected' : ''}>${т}</option>`).join('')}</select></label>
         <div hidden>${галка('hud-auto-inject', settings.autoInject, '🔌 HUD вместе с ответом персонажа', 'Включено — схема HUD уходит в каждый запрос, и основная модель пишет HUD вместе с ответом. Выключено — ответы приходят без HUD, а под каждым появляется кнопка «➕ Создать HUD»: HUD пишется отдельным запросом, только когда нажмёте, — можно другим, более дешёвым профилем подключения (Если HUD не появляется → Пересоздание HUD).')}${галка('hud-separate', settings.hudSeparate && !settings.autoInject, '➕ HUD отдельным запросом после ответа', 'После каждого ответа персонажа HUD сам создаётся отдельным запросом — через профиль ниже, если он выбран, иначе основной моделью. Историю может вести одна модель (например, локальная), а HUD — другая. Вместо «HUD вместе с ответом персонажа»: включая одно, выключаете другое.')}</div>
         ${подгруппа('🩺 Проверка ответа', `
           <label class="hud-set-check" title="После ответа HUD проверяется на поля, которые схема требует каждый ход: мысли и «ожидание и реальность» каждого персонажа, дневник и гороскоп, если они включены. Условные поля (сны, дневник тела, подтекст, комментарии) не проверяются. Одна попытка на ответ; если вы сами остановили генерацию, проверки нет.">🩺 Неполный HUD:
@@ -646,8 +647,8 @@ export function addSettingsUI() {
         `)}
 
         ${подгруппа('🔄 Пересоздание HUD', `
-          <label class="hud-set-check" title="Отдельный лимит токенов только для запроса создания/регенерации HUD. Без потолка: сколько поставите, столько и уйдёт в запрос; больше, чем умеет провайдер, он сам отклонит. У Claude и Gemini от него зависит и запас на рассуждения: чем выше лимит, тем дольше они могут думать. 0 — длина ответа из настроек Таверны.">📏 Длина ответа HUD: ${число('hud-max-tokens', 0, '', settings.hudMaxTokens ?? 8192, 92, 256)} токенов <small class="hud-set-max">0 — как в Таверне · без потолка</small></label>
-          <label class="hud-set-check" title="Лимит ответа, когда перегенерируется только телефон (кнопка ↻ в строке состояния телефона). Телефону обычно хватает меньше, чем всему HUD. 0 — длина ответа из настроек Таверны.">📱 Длина ответа телефона: ${число('hud-phone-max-tokens', 0, '', settings.phoneMaxTokens ?? 8192, 92, 256)} <small class="hud-set-max">0 — как в Таверне · без потолка</small></label>
+          <label class="hud-set-check" title="Отдельный лимит токенов только для запроса создания/регенерации HUD. Без потолка: сколько поставите, столько и уйдёт в запрос; больше, чем умеет провайдер, он сам отклонит. У Claude и Gemini от него зависит и запас на рассуждения: чем выше лимит, тем дольше они могут думать. 0 — длина ответа из настроек Таверны.">📏 Токенов на ответ для HUD: ${число('hud-max-tokens', 0, '', settings.hudMaxTokens ?? 8192, 92, 'any')} ${подписьТокенов()}</label>
+          <label class="hud-set-check" title="Лимит ответа, когда перегенерируется только телефон (кнопка ↻ в строке состояния телефона). Телефону обычно хватает меньше, чем всему HUD. 0 — длина ответа из настроек Таверны.">📱 Токенов на ответ для телефона: ${число('hud-phone-max-tokens', 0, '', settings.phoneMaxTokens ?? 8192, 92, 'any')} ${подписьТокенов()}</label>
           <div class="hud-set-note">Повтор с удвоенным лимитом при обрыве — в «Быстром старте». <button type="button" class="hud-qs-go" data-qs-go="hud-retry-double" title="Показать эту настройку">Показать</button></div>
           <label class="hud-set-check" title="Сколько модель может молчать: столько минут подряд ничего не приходит — генерация HUD останавливается с понятной ошибкой. Пока ответ идёт, отсчёт начинается заново. Рассуждающим моделям нужно больше; у локальных моделей на основном подключении меряется весь ответ. 0 — ждать без предела.">⏱ Ждать ответа: ${число('hud-regen-timeout', 0, 60, settings.hudRegenTimeout ?? 6, 52)} мин</label>
           <label class="hud-set-check" title="Сколько модели думать, когда она пишет HUD отдельным запросом: 🔄, ➕ и HUD после ответа. «Поменьше» — если модель долго думает и не доходит до HUD: полям HUD долгие раздумья не нужны. На обычные ответы не влияет. Работает в Chat Completion у моделей, где Таверна умеет управлять рассуждениями.">🤔 Рассуждения:
@@ -656,7 +657,7 @@ export function addSettingsUI() {
               <option value="low" ${settings.hudRegenReasoning === 'low' ? 'selected' : ''}>поменьше</option>
             </select>
           </label>
-          <label class="hud-set-check" title="Сколько последних сообщений отправлять модели при нажатии на 🔄 (регенерация HUD). 0 = стандартные 6 сообщений.">📜 Пересоздавая HUD, показывать ИИ последние ${число('hud-regen-context', 0, 50, settings.regenContextMessages, 40)} сообщений</label>
+          <label class="hud-set-check" title="Сколько последних сообщений отправлять модели при нажатии на 🔄 (регенерация HUD). 0 = стандартные 6 сообщений.">📜 Пересоздавая HUD, показывать ИИ последние ${число('hud-regen-context', 0, '', settings.regenContextMessages, 40)} сообщений</label>
           <label class="hud-set-check" title="Какая модель пишет HUD, когда он идёт отдельным запросом: 🔄, ➕ и HUD отдельным запросом после ответа. Это сохранённый профиль подключения Таверны. Пока включено «HUD вместе с ответом персонажа», HUD пишет основная модель вместе с ответом, и этот профиль работает только по кнопкам. Тот же выбор — в «Быстром старте».">
             🔗 Модель для HUD (профиль подключения):
             <select id="hud-regen-profile" style="flex:1; min-width:0; background: rgba(0,0,0,0.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px;">
@@ -666,7 +667,7 @@ export function addSettingsUI() {
           </label>
         `)}
 
-      `, ' data-adv', 'Проверка ответа и пересоздание HUD')}
+      `, '', 'Токенов на ответ, проверка и пересоздание HUD')}
 
       ${группа('🤝 Помощники', `
         ${подгруппа('❓ Ассистент', `
@@ -704,12 +705,18 @@ export function addSettingsUI() {
             ${галка('hud-ask-lore-active', settings.assistantLoreActive === true, '📚 Брать и лорбуки, включённые в этом чате', 'Общие, чата, персонажа и персоны — те, что включены в самой Таверне. Из них ассистент читает только записи, подходящие к вопросу и сцене, как модель истории. Отмечать их выше не нужно.')}
             `)}
           `)}
-          ${раздел('📝 Инструкция для ИИ-ассистента', 'Подключение, длина ответа и промпт', `
+          <label class="hud-set-check" title="Сколько токенов ассистент может потратить на ответ. Думающим моделям нужен запас: часть лимита уходит на рассуждения, и ответ иначе обрывается. 0 — длина ответа из настроек Таверны.">📏 Токенов на ответ ассистента: ${число('hud-ask-tokens', 0, '', settings.assistantMaxTokens ?? 1500, 70, 'any')} ${подписьТокенов()}</label>
+          ${раздел('🗄 Сколько разговоров хранить', 'Старые сверх этого стираются', `
+            <label class="hud-set-check" title="Сколько сессий с ассистентом остаётся в каждом чате. Когда их больше, с новой сессией стираются самые старые. 0 — хранить все.">🗂 Сессий в одном чате: ${число('hud-ask-keep-sessions', 0, '', settings.assistantKeepSessions ?? 40, 70)}</label>
+            <label class="hud-set-check" title="Сколько вопросов с ответами остаётся в одной сессии. Когда их больше, с новым вопросом стираются самые старые. 0 — хранить все.">💬 Вопросов в одной сессии: ${число('hud-ask-keep-questions', 0, '', settings.assistantKeepQuestions ?? 400, 70)}</label>
+            ${заметка('0 — хранить все. Разговоры лежат в файле чата: чем их больше, тем он тяжелее.')}
+          `)}
+          ${раздел('📝 Инструкция для ИИ-ассистента', 'Подключение, ожидание и промпт', `
             <label class="hud-set-check" title="Через какой профиль подключения задавать вопросы. Можно взять модель подешевле, чем для самой истории.">🔗 Подключение:
               <select id="hud-ask-profile" style="flex:1; min-width:0; background: rgba(0,0,0,0.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px;"><option value="">Модель чата (текущее подключение)</option></select>
             </label>
             ${галка('hud-ask-stream', settings.assistantStream === true, '⌨️ Стриминг', 'Ответ ассистента печатается на глазах. Остановить можно на полуслове: написанное останется.')}
-            <label class="hud-set-check" title="Сколько токенов ассистент может потратить на ответ. Думающим моделям нужен запас: часть лимита уходит на рассуждения, и ответ иначе обрывается. 0 — длина ответа из настроек Таверны.">📏 Лимит ответа: ${число('hud-ask-tokens', 0, 16000, settings.assistantMaxTokens ?? 1500, 70, 256)} токенов <small class="hud-set-max">0 — как в Таверне · максимум 16000</small></label>
+
             <label class="hud-set-check" title="Сколько минут ждать ответа ассистента. Медленной или думающей модели нужно больше. Со стримингом отсчёт идёт, только пока модель молчит; без него — весь ответ. 0 — как у HUD: «Ждать ответа» в «Пересоздании HUD».">⏱ Ждать ответа: ${число('hud-ask-wait', 0, 30, settings.assistantWait ?? 0, 52)} мин <small class="hud-set-max">0 — как у HUD · максимум 30</small></label>
             ${заметка('Промпт один на все чаты и сессии. Он меняет только ассистента, на историю не влияет.')}
             <div id="hud-ask-prompt"></div>
@@ -735,7 +742,7 @@ export function addSettingsUI() {
               <select id="hud-music-lang" style="flex:1; min-width:0; background: rgba(0,0,0,0.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px;">${ЯЗЫКИ_ПЕСЕН.map(([k, имя]) => `<option value="${k}" ${(settings.musicLang || '') === k ? 'selected' : ''}>${escapeHtml(имя)}</option>`).join('')}</select>
             </label>
             <label class="hud-set-check" id="hud-music-lang-custom-row" title="Язык своими словами, по-английски: например, Ukrainian или Portuguese"${settings.musicLang === 'custom' ? '' : ' hidden'}>✏️ Свой язык:
-              <input type="text" id="hud-music-lang-custom" maxlength="40" value="${escapeHtml(settings.musicLangCustom || '')}" placeholder="Ukrainian" style="flex:1; min-width:0; background: rgba(0,0,0,0.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px;">
+              <input type="text" id="hud-music-lang-custom" value="${escapeHtml(settings.musicLangCustom || '')}" placeholder="Ukrainian" style="flex:1; min-width:0; background: rgba(0,0,0,0.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px;">
             </label>
             <label class="hud-set-check" title="Мемные звуки и песни вместо саундтрека: грустный тромбон, «To Be Continued», вайн-бум. В полосе есть ещё разовая кнопка «Мемы».">🤡 Мемный саундтрек:
               <select id="hud-music-meme" style="flex:1; min-width:0; background: rgba(0,0,0,0.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px;"><option value="off" ${settings.musicMeme !== 'auto' && settings.musicMeme !== 'on' ? 'selected' : ''}>Выключен — только кнопкой</option><option value="auto" ${settings.musicMeme === 'auto' ? 'selected' : ''}>В смешной или абсурдной сцене</option><option value="on" ${settings.musicMeme === 'on' ? 'selected' : ''}>Всегда</option></select>
@@ -762,7 +769,7 @@ export function addSettingsUI() {
           </label>
           <label class="hud-set-check" title="Сколько секунд ждать ответа модели, прежде чем сдаться. Впишите любое число — 30, 300, 900; 0 — без таймера (отменить можно кнопкой в полосе).">⏱️ Ждать подборку: ${число('hud-music-timeout', 0, 3600, settings.musicTimeout ?? 120, 64)} сек.</label>
           ${заметка('Время ожидания — любое число секунд: меньше 120 — быстрее сдаваться, больше — дождаться медленной модели. 0 — ждать без таймера.')}
-          <label class="hud-set-check" title="Сколько токенов модель может потратить на ответ. Думающие модели тратят часть на рассуждения, и при малом лимите подборка обрывается и не разбирается. Не меньше 2048. 0 — длина ответа из настроек Таверны.">📏 Лимит ответа: ${число('hud-music-tokens', 0, 65536, settings.musicMaxTokens ?? 8192, 76, 512)} токенов <small class="hud-set-max">0 — как в Таверне · максимум 65536</small></label>
+          <label class="hud-set-check" title="Сколько токенов модель может потратить на ответ. Думающие модели тратят часть на рассуждения, и при малом лимите подборка обрывается и не разбирается. 0 — длина ответа из настроек Таверны.">📏 Токенов на ответ для музыки: ${число('hud-music-tokens', 0, '', settings.musicMaxTokens ?? 8192, 76, 'any')} ${подписьТокенов()}</label>
           `)}
           ${раздел('🔎 Поиск треков', 'Проверка и запасные источники', `
           ${галка('hud-music-verify', settings.musicVerify !== false, '🔎 Проверять треки поиском', 'Каждый трек ищется по сервисам по очереди: сначала каталог iTunes (витрины США и России), потом NetEase и QQ Музыка. Нашёлся — поиск останавливается, трек получает обложку. Не нашёлся нигде — помечается или заменяется: модели любят выдумывать песни. Сервисам уходят только исполнитель и название.')}
@@ -770,7 +777,7 @@ export function addSettingsUI() {
           ${галка('hud-music-search-qq', settings.musicSearchQQ !== false, '🔎 Искать ещё в QQ Музыке', 'Последний шаг — QQ Музыка через неофициальный посредник (api.vkeys.cn).')}
           `)}
           ${раздел('📝 Промпт и контекст', 'Что модель видит и какие у неё правила вкуса', `
-            <label class="hud-set-check" title="Сколько последних сообщений чата прочитает модель, подбирая музыку. 1 — только ответ, к которому подборка. 0 — только сцена из HUD.">💬 Последних сообщений: ${число('hud-music-messages', 0, 30, settings.musicContextMessages ?? 1, 52)}</label>
+            <label class="hud-set-check" title="Сколько последних сообщений чата прочитает модель, подбирая музыку. 1 — только ответ, к которому подборка. 0 — только сцена из HUD.">💬 Последних сообщений: ${число('hud-music-messages', 0, '', settings.musicContextMessages ?? 1, 52)}</label>
             ${галка('hud-music-card', settings.musicIncludeCard === true, '🎭 Карточка персонажа', 'Описание, характер и сценарий — модель лучше поймёт вкус и мир.')}
             ${галка('hud-music-persona', settings.musicIncludePersona === true, '👤 Персона игрока', 'Описание вашей персоны.')}
             ${заметка('Правила вкуса — ваш промпт (инструкция модели). Формат ответа, части плейлиста (саундтрек, в сцене, телефон) и эпоха добавляются сами. Кнопка ниже возвращает встроенные правила.')}
@@ -877,12 +884,12 @@ export function addSettingsUI() {
           <button type="button" id="hud-lorebooks-clear" class="hud-theme-act" title="Снять выбор со всех лорбуков" style="cursor:pointer;">Очистить выбор</button>
           <span id="hud-lorebooks-status" style="font-size:11px; opacity:.75;"></span>
           </div>
-          <label class="hud-set-check" title="Последние сообщения считаются назад от выбранного HUD включительно. Более поздние реплики не отправляются. 0 отключает историю и первое упоминание. Карточки выбираются отдельно.">📚 Писать запись лорбука по ${число('hud-lore-context', 0, 50, settings.loreContextMessages, 40)} последним сообщениям</label>
+          <label class="hud-set-check" title="Последние сообщения считаются назад от выбранного HUD включительно. Более поздние реплики не отправляются. 0 отключает историю и первое упоминание. Карточки выбираются отдельно.">📚 Писать запись лорбука по ${число('hud-lore-context', 0, '', settings.loreContextMessages, 40)} последним сообщениям</label>
           ${галка('hud-loreFirst', settings.loreFirst, 'Лорбук · Первое упоминание в HUD', 'Добавляет сообщение, в HUD которого впервые найден факт, и реплику перед ним, если они за пределами выбранного отрывка.')}
           ${галка('hud-loreHidden', settings.loreHidden, 'Лорбук · Включать скрытые через /hide', 'Скрытые реплики тоже уйдут модели, в том числе при поиске первого упоминания.')}
           ${галка('hud-loreChar', settings.loreChar, 'Лорбук · Карточка персонажа', 'Описание, характер и сценарий персонажа. В группе отправляются карточки участников.')}
           ${галка('hud-loreUser', settings.loreUser, 'Лорбук · Персона игрока', 'Описание выбранной персоны пользователя.')}
-          <label class="hud-set-check" title="Ограничивает длину ответа при создании записи. 0 берёт лимит Таверны.">Лорбук · токенов на ответ ${число('hud-lore-limit', 0, 65536, settings.loreGenMaxTokens, 72)}</label>
+          <label class="hud-set-check" title="Сколько токенов модель может потратить на запись лорбука. Думающим моделям нужен запас: рассуждения тоже в счёт. 0 — длина ответа из настроек Таверны.">📏 Токенов на ответ для лорбука: ${число('hud-lore-limit', 0, '', settings.loreGenMaxTokens ?? 0, 72, 'any')} ${подписьТокенов()}</label>
         `)}
       `, ' data-adv', 'Инструкция, кэш, лорбуки для запроса')}
 
@@ -1076,7 +1083,7 @@ export function addSettingsUI() {
     const новая = document.getElementById('hud-settings-wrapper');
     if (новая && родитель) { родитель.insertBefore(новая, сосед); новая.open = открыта; }
     основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
-    import('./render/music.js?v=23.91.12-species.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
+    import('./render/music.js?v=23.91.13-species.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
     основа.showHudToast('success', 'Настройки загружены', 'Всё уже применилось.');
   }
   document.getElementById('hud-settings-history').addEventListener('click', async (e) => {
@@ -1582,7 +1589,7 @@ export function addSettingsUI() {
     // за собой окно и вёрстку отчёта. Версию пишем литералом — её
     // подменяет bump-version.cjs, как и во всех остальных импортах.
     try {
-      const mod = await import('./render/archive.js?v=23.91.12-species.1');
+      const mod = await import('./render/archive.js?v=23.91.13-species.1');
       mod.openArchiveDialog();
     } catch (e) {
       console.error('[TavernOS HUD] Архив не открылся:', e);
@@ -1614,10 +1621,11 @@ export function addSettingsUI() {
     settings[e.target.dataset.ucSet] = e.target.checked;
     основа.saveSettings();
   }));
-  for (const [id, ключ, мин, макс, обычно] of [['hud-user-chat-history', 'userChatHistory', 0, 30, 6], ['hud-user-chat-tokens', 'userChatMaxTokens', 256, 16000, 2048]]) {
+  for (const [id, ключ, мин, макс, обычно] of [['hud-user-chat-history', 'userChatHistory', 0, Number.MAX_SAFE_INTEGER, 6], ['hud-user-chat-tokens', 'userChatMaxTokens', 0, Number.MAX_SAFE_INTEGER, 2048]]) {
     document.getElementById(id)?.addEventListener('change', (e) => {
-      let v = parseInt(e.target.value, 10);
-      if (isNaN(v)) v = обычно;
+      let v = Math.floor(Number(e.target.value));
+      // Пустое поле токенов — «как в Таверне», у остальных — обычное число.
+      if (e.target.value === '' || !Number.isFinite(v)) v = ключ === 'userChatMaxTokens' ? 0 : обычно;
       v = Math.max(мин, Math.min(макс, v));
       settings[ключ] = v; e.target.value = v; основа.saveSettings();
     });
@@ -1808,19 +1816,19 @@ export function addSettingsUI() {
     settings.hudLorebooks = Array.from(e.target.selectedOptions).map(o => o.value);
     основа.saveSettings(); updateHudLorebookStatus();
   });
-  // Лимиты токенов: 0 или пусто — длина ответа из настроек Таверны, иначе от мин до макс.
+  // Лимиты токенов: 0 или пусто — длина ответа из настроек Таверны, иначе — ровно число игрока.
+  следитьЗаДлинойТаверны();
   const полеЛимита = (id, ключ, мин, макс) => document.getElementById(id)?.addEventListener('change', (e) => {
     // Number, а не parseInt: поле number пропускает «1e6», parseInt дал бы 1.
     let val = Math.floor(Number(e.target.value));
     if (!Number.isFinite(val) || val <= 0) val = 0; else val = Math.max(мин, Math.min(макс, val));
     settings[ключ] = val; e.target.value = val; основа.saveSettings();
   });
-  // HUD и телефон — без потолка сверху.
-  полеЛимита('hud-max-tokens', 'hudMaxTokens', 256, Number.MAX_SAFE_INTEGER);
-  полеЛимита('hud-phone-max-tokens', 'phoneMaxTokens', 256, Number.MAX_SAFE_INTEGER);
-  полеЛимита('hud-music-tokens', 'musicMaxTokens', 2048, 65536);
-  полеЛимита('hud-ask-tokens', 'assistantMaxTokens', 256, 16000);
+  for (const [id, ключ] of [['hud-max-tokens', 'hudMaxTokens'], ['hud-phone-max-tokens', 'phoneMaxTokens'], ['hud-music-tokens', 'musicMaxTokens'],
+    ['hud-ask-tokens', 'assistantMaxTokens'], ['hud-lore-limit', 'loreGenMaxTokens']]) полеЛимита(id, ключ, 1, Number.MAX_SAFE_INTEGER);
   полеЛимита('hud-ask-wait', 'assistantWait', 1, 30);
+  полеЛимита('hud-ask-keep-sessions', 'assistantKeepSessions', 1, Number.MAX_SAFE_INTEGER);
+  полеЛимита('hud-ask-keep-questions', 'assistantKeepQuestions', 1, Number.MAX_SAFE_INTEGER);
   document.getElementById('hud-retry-double')?.addEventListener('change', (e) => { settings.hudRetryDouble = e.target.checked === true; основа.saveSettings(); });
   document.getElementById('hud-regen-reasoning')?.addEventListener('change', (e) => { settings.hudRegenReasoning = e.target.value === 'low' ? 'low' : 'same'; основа.saveSettings(); });
   document.getElementById('hud-regen-timeout').addEventListener('change', (e) => {
@@ -1836,7 +1844,7 @@ export function addSettingsUI() {
   });
   document.getElementById('hud-regen-context').addEventListener('change', (e) => {
     let val = parseInt(e.target.value);
-    if (isNaN(val) || val < 0) val = 0; if (val > 50) val = 50;
+    if (isNaN(val) || val < 0) val = 0;
     settings.regenContextMessages = val; e.target.value = val; основа.saveSettings();
   });
 
@@ -1945,14 +1953,10 @@ export function addSettingsUI() {
       основа.saveSettings();
     });
   }
-  document.getElementById('hud-lore-limit').addEventListener('change', e => {
-    settings.loreGenMaxTokens = Math.max(0, Math.min(65536, parseInt(e.target.value, 10) || 0));
-    e.target.value = settings.loreGenMaxTokens;
-    основа.saveSettings();
-  });
+
   document.getElementById('hud-lore-context').addEventListener('change', (e) => {
     let val = parseInt(e.target.value, 10);
-    if (isNaN(val) || val < 0) val = 0; if (val > 50) val = 50;
+    if (isNaN(val) || val < 0) val = 0;
     settings.loreContextMessages = val; e.target.value = val; основа.saveSettings();
   });
 
@@ -1975,7 +1979,7 @@ export function addSettingsUI() {
   });
   document.getElementById('hud-music-messages').addEventListener('change', (e) => {
     let v = parseInt(e.target.value, 10);
-    if (!Number.isFinite(v) || v < 0) v = 0; if (v > 30) v = 30;
+    if (!Number.isFinite(v) || v < 0) v = 0;
     settings.musicContextMessages = v; e.target.value = v; основа.saveSettings();
   });
   document.getElementById('hud-music-lorebooks').addEventListener('change', (e) => {
@@ -1997,7 +2001,7 @@ export function addSettingsUI() {
   [['hud-music-enable', 'enableMusic'], ['hud-music-auto', 'musicAuto'], ['hud-music-verify', 'musicVerify'], ['hud-music-line', 'musicSceneLine'], ['hud-music-player', 'musicPlayer']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.91.12-species.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
+      import('./render/music.js?v=23.91.13-species.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
     });
   });
   document.getElementById('hud-music-profile').addEventListener('change', (e) => { settings.musicProfileId = e.target.value || ''; основа.saveSettings(); });
@@ -2023,29 +2027,29 @@ export function addSettingsUI() {
     основа.saveSettings(); основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
   });
   document.getElementById('hud-cast-extra')?.addEventListener('change', (e) => {
-    settings.castExtra = e.target.value.replace(/\s+/g, ' ').trim().slice(0, 300); e.target.value = settings.castExtra;
+    settings.castExtra = e.target.value.replace(/\s+/g, ' ').trim(); e.target.value = settings.castExtra;
     основа.saveSettings(); основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
   });
-  document.getElementById('hud-music-lang-custom').addEventListener('change', (e) => { settings.musicLangCustom = e.target.value.trim().slice(0, 40); основа.saveSettings(); });
+  document.getElementById('hud-music-lang-custom').addEventListener('change', (e) => { settings.musicLangCustom = e.target.value.trim(); основа.saveSettings(); });
   document.getElementById('hud-music-meme').addEventListener('change', (e) => { settings.musicMeme = e.target.value; основа.saveSettings(); });
   [['hud-music-radio', 'musicRadio'], ['hud-music-float', 'musicFloat'], ['hud-music-free', 'musicFree'], ['hud-music-free-after', 'musicFreeAfter'],
     ['hud-music-free-fonau', 'musicFreeFonau'], ['hud-music-free-audius', 'musicFreeAudius'], ['hud-music-free-incompetech', 'musicFreeIncompetech'], ['hud-music-free-commons', 'musicFreeCommons']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.91.12-species.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
+      import('./render/music.js?v=23.91.13-species.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
     });
   });
   [['hud-music-liked-clear', 'musicLiked'], ['hud-music-banned-clear', 'musicBanned']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('click', async () => {
       if ((settings[ключ] || []).length && !await уверены({ текст: ключ === 'musicLiked' ? 'Весь список понравившихся треков очистится.' : 'Весь список запрещённых треков очистится.', кнопка: 'Очистить' })) return;
       settings[ключ] = []; основа.saveSettings(); вкусМузыки();
-      import('./render/music.js?v=23.91.12-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      import('./render/music.js?v=23.91.13-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
   [['hud-music-medieval', 'musicMedieval'], ['hud-music-style', 'musicStyle'], ['hud-music-source', 'musicSource']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.value; основа.saveSettings();
-      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.91.12-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.91.13-species.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
 
@@ -2060,7 +2064,7 @@ export function addSettingsUI() {
     document.getElementById(id).addEventListener('change', (e) => { settings[ключ] = e.target.value; основа.saveSettings(); });
   });
   document.getElementById('hud-ask-huds').addEventListener('change', (e) => {
-    const n = Math.max(0, Math.min(99999, parseInt(e.target.value, 10) || 0));
+    const n = Math.max(0, Math.min(99999, Math.floor(Number(e.target.value)) || 0));
     settings.assistantHuds = n || 'main'; e.target.value = n; основа.saveSettings();
   });
   document.getElementById('hud-assistant-float').addEventListener('change', (e) => {
@@ -2069,7 +2073,7 @@ export function addSettingsUI() {
   });
   [['hud-ask-messages', 'assistantContextMessages', 0, 99999]].forEach(([id, ключ, мин, макс]) => {
     document.getElementById(id).addEventListener('change', (e) => {
-      let v = parseInt(e.target.value, 10);
+      let v = Math.floor(Number(e.target.value));
       if (!Number.isFinite(v) || v < мин) v = мин; if (v > макс) v = макс;
       settings[ключ] = v; e.target.value = v; основа.saveSettings();
     });
