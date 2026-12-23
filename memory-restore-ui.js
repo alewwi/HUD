@@ -5,9 +5,9 @@
 // садится на узел, неотмеченная — оторванный листок сбоку. Окно — общее
 // (block-edit-ui.js), запись в HUD — в index.js.
 
-import { т } from './i18n.js?v=23.91.11-species.1';
-import { открытьОкноПравки } from './block-edit-ui.js?v=23.91.11-species.1';
-import { ВИДЫ, неПоместится, списокПамяти, ПОМЕЩАЕТСЯ } from './memory-restore.js?v=23.91.11-species.1';
+import { т } from './i18n.js?v=23.91.12-species.1';
+import { открытьОкноПравки } from './block-edit-ui.js?v=23.91.12-species.1';
+import { ВИДЫ, неПоместится, списокПамяти, ПОМЕЩАЕТСЯ } from './memory-restore.js?v=23.91.12-species.1';
 
 const эл = (тег, класс = '', текст) => { const у = document.createElement(тег); if (класс) у.className = класс; if (текст !== undefined) у.textContent = текст; return у; };
 const ЗАГОЛОВКИ = { sec: ['🤫', 'Секреты'], fct: ['📌', 'Важное'], prm: ['🤝', 'Обещания'] };

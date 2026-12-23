@@ -767,7 +767,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.11-species.1**
+Test branch `species` — **23.91.12-species.1**
+
+- A stray backslash no longer loses the model’s replies in the phone, delivery, holidays, lorebook and assistant; a rare HUD reading error from 23.91.11 is fixed.
 
 - The HUD no longer disappears because of a stray backslash in the model’s reply (the “Bad escaped character” error).
 

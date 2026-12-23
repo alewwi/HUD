@@ -12,10 +12,10 @@
 // Дальше она идёт только в следующий ответ — в снимке прошлого HUD и
 // заметкой «между ходами игрок писал…» (заметкаДляОтвета).
 
-import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.91.11-species.1';
-import { тотЖеСтрого, namesLikelySame, настоящееИмяКонтакта } from './names.js?v=23.91.11-species.1';
-import { имяБезПриставки } from './utils.js?v=23.91.11-species.1';
-import { подписьПеревода } from './render/msg-parts.js?v=23.91.11-species.1';
+import { собратьСообщение, разобратьСообщениеПравки } from './block-edit.js?v=23.91.12-species.1';
+import { тотЖеСтрого, namesLikelySame, настоящееИмяКонтакта } from './names.js?v=23.91.12-species.1';
+import { имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.12-species.1';
+import { подписьПеревода } from './render/msg-parts.js?v=23.91.12-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
@@ -372,7 +372,7 @@ function первыйОбъект(s) {
       if (c === '"') вСтроке = true;
       else if (c === '{') г++;
       else if (c === '}' && !--г) {
-        const кусок = s.slice(от, i + 1);
+        const кусок = битыеСлэши(s.slice(от, i + 1));
         for (const в of [кусок, кусок.replace(/,\s*([}\]])/g, '$1')]) {
           try { const о = JSON.parse(в); if (объект(о)) return о; } catch (_) { /* дальше */ }
         }
