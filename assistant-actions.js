@@ -10,15 +10,15 @@
 // ничего не меняется. У правки обязательно прежний текст: не совпал с тем, что
 // стоит в HUD, — правка не предлагается. Разрешение даёт только игрок кнопкой.
 
-import { битыеСлэши } from './utils.js?v=23.91.12';
-import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.91.12';
-import { namesLikelySame } from './names.js?v=23.91.12';
-import { МЕТКИ, стадияБолезни } from './codes.js?v=23.91.12';
-import { новоеМесто, видПункта } from './assistant-fill.js?v=23.91.12';
-import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.91.12';
-import { разобратьСообщения, ПРАВИЛА_СООБЩЕНИЙ } from './assistant-messages.js?v=23.91.12';
-import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.91.12';
-import { местаКуска, прибрать } from './edit-past.js?v=23.91.12';
+import { битыеСлэши } from './utils.js?v=23.91.13';
+import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.91.13';
+import { namesLikelySame } from './names.js?v=23.91.13';
+import { МЕТКИ, стадияБолезни } from './codes.js?v=23.91.13';
+import { новоеМесто, видПункта } from './assistant-fill.js?v=23.91.13';
+import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.91.13';
+import { разобратьСообщения, ПРАВИЛА_СООБЩЕНИЙ } from './assistant-messages.js?v=23.91.13';
+import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.91.13';
+import { местаКуска, прибрать } from './edit-past.js?v=23.91.13';
 export { местаКуска };
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -174,21 +174,21 @@ const текстом = (v) => (typeof v === 'string' ? v : v === null || v === u
 /* Просьбы о снимках: оставляем только названные поля, "" — очистить поле. Чужой JSON с ключом "photo" — не наш. */
 const СНИМКОВ_НЕ_БОЛЬШЕ = 3, ЛЮДЕЙ_НА_СНИМКЕ = 6;
 function снимкиИз(v) {
-  const поле = (о, к, n, куда) => { if (Object.hasOwn(о, к) && (о[к] === null || typeof о[к] === 'string')) куда[к] = String(о[к] ?? '').trim().slice(0, n); };
+  const поле = (о, к, куда) => { if (Object.hasOwn(о, к) && (о[к] === null || typeof о[к] === 'string')) куда[к] = String(о[к] ?? '').trim(); };
   return (Array.isArray(v) ? v : [v]).filter(объект).map(п => {
-    const out = { id: String(п.id ?? '').trim().slice(0, 12), why: typeof п.why === 'string' ? п.why.trim().slice(0, 300) : '' };
+    const out = { id: String(п.id ?? '').trim().slice(0, 12), why: typeof п.why === 'string' ? п.why.trim() : '' };
     if (typeof п.people === 'string') out.people = /^\s*auto\s*$/i.test(п.people) ? 'auto' : п.people.split(/[,;\n]/);
     else if (Array.isArray(п.people)) out.people = п.people;
     if (Array.isArray(out.people)) {
-      const имена = out.people.map(ч => (объект(ч) ? ч.name : ч)).filter(ч => typeof ч === 'string').map(ч => ч.trim().slice(0, 80)).filter(Boolean);
+      const имена = out.people.map(ч => (объект(ч) ? ч.name : ч)).filter(ч => typeof ч === 'string').map(ч => ч.trim()).filter(Boolean);
       if (имена.length === 1 && /^auto$/i.test(имена[0])) out.people = 'auto';
       else if (имена.length || !out.people.length) out.people = [...new Set(имена)].slice(0, ЛЮДЕЙ_НА_СНИМКЕ);
       else delete out.people;
     }
     const облики = (Array.isArray(п.looks) ? п.looks : объект(п.looks) ? (typeof п.looks.name === 'string' ? [п.looks] : Object.entries(п.looks).map(([name, ч]) => (объект(ч) ? { ...ч, name } : { name, look: ч }))) : []).filter(ч => объект(ч) && typeof ч.name === 'string' && ч.name.trim())
-      .map(ч => { const о = { name: ч.name.trim().slice(0, 80) }; поле(ч, 'look', 1500, о); поле(ч, 'clothes', 1000, о); return о; }).filter(ч => ч.look !== undefined || ч.clothes !== undefined).slice(0, ЛЮДЕЙ_НА_СНИМКЕ);
+      .map(ч => { const о = { name: ч.name.trim() }; поле(ч, 'look', о); поле(ч, 'clothes', о); return о; }).filter(ч => ч.look !== undefined || ч.clothes !== undefined).slice(0, ЛЮДЕЙ_НА_СНИМКЕ);
     if (облики.length) out.looks = облики;
-    поле(п, 'place', 1500, out); поле(п, 'wish', 2000, out); поле(п, 'prompt', 6000, out); поле(п, 'scene', 1000, out);
+    поле(п, 'place', out); поле(п, 'wish', out); поле(п, 'prompt', out); поле(п, 'scene', out);
     return out;
   }).filter(п => ['people', 'looks', 'place', 'wish', 'prompt', 'scene'].some(к => п[к] !== undefined));
 }
@@ -218,28 +218,28 @@ export function разобратьПредложения(ответ) {
   if (р.оборван) { const где = Object.keys(р.значение).at(-1); if (где === 'photo') фото = фото.slice(0, -1); else if (где === 'memory') память = память.slice(0, -1); else if (где === 'quotes') цитаты = цитаты.slice(0, -1); else if (где === 'settings') настройки = настройки.slice(0, -1); else if (где === 'edits') правки = правки.slice(0, -1); }
   итог.сломано = р.оборван || !!обрывок;
   итог.правки = правки.filter(п => объект(п) && typeof п.path === 'string' && Object.hasOwn(п, 'new'))
-    .map(п => ({ path: п.path, old: текстом(п.old), new: текстом(п.new), why: typeof п.why === 'string' ? п.why.trim().slice(0, 300) : '', ...(/^(?:true|false)$/i.test(String(п.past)) ? { past: /^true$/i.test(String(п.past)) } : {}) }))
-    .slice(0, ПРАВОК_НЕ_БОЛЬШЕ);
-  const коротко = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+    .map(п => ({ path: п.path, old: текстом(п.old), new: текстом(п.new), why: typeof п.why === 'string' ? п.why.trim() : '', ...(/^(?:true|false)$/i.test(String(п.past)) ? { past: /^true$/i.test(String(п.past)) } : {}) }));
+  // Слова модели — целиком; короткие только коды записей (id).
+  const слово = (v) => (typeof v === 'string' ? v.trim() : '');
   итог.настройки = настройки.filter(объект)
-    .map(н => ({ id: коротко(н.id, 80), find: коротко(н.find, 120), to: ['string', 'number', 'boolean'].includes(typeof н.to) ? н.to : null, why: коротко(н.why, 300) }))
-    .filter(н => н.id || н.find).slice(0, НАСТРОЕК_НЕ_БОЛЬШЕ);
+    .map(н => ({ id: слово(н.id), find: слово(н.find), to: ['string', 'number', 'boolean'].includes(typeof н.to) ? н.to : null, why: слово(н.why) }))
+    .filter(н => н.id || н.find);
   итог.цитаты = цитаты.map(ц => (typeof ц === 'string' ? { text: ц } : ц)).filter(объект)
-    .map(ц => ({ text: коротко(ц.text ?? ц.quote, 1200), why: коротко(ц.why, 400) }))
-    .filter(ц => ц.text.length >= 5).slice(0, ЦИТАТ_НЕ_БОЛЬШЕ);
+    .map(ц => ({ text: слово(ц.text ?? ц.quote), why: слово(ц.why) }))
+    .filter(ц => ц.text.length >= 5);
   итог.память = память.map(п => (typeof п === 'string' ? { add: п } : п)).filter(объект)
-    .map(п => ({ add: коротко(п.add ?? п.text, 2000), where: /^\s*(?:here|only here|this|char)/i.test(String(п.where || '')) ? 'here' : 'everywhere', id: коротко(п.id, 8), to: коротко(п.to ?? п.new, 2000), remove: п.remove === true || /^(?:true|yes)$/i.test(String(п.remove)), why: коротко(п.why, 300) }))
-    .filter(п => п.add || п.id).slice(0, ЗАПИСЕЙ_ПАМЯТИ_НЕ_БОЛЬШЕ);
+    .map(п => ({ add: слово(п.add ?? п.text), where: /^\s*(?:here|only here|this|char)/i.test(String(п.where || '')) ? 'here' : 'everywhere', id: слово(п.id).slice(0, 8), to: слово(п.to ?? п.new), remove: п.remove === true || /^(?:true|yes)$/i.test(String(п.remove)), why: слово(п.why) }))
+    .filter(п => п.add || п.id);
   итог.фото = фото.slice(0, СНИМКОВ_НЕ_БОЛЬШЕ);
   const о = р.значение.open;
   if (объект(о) && !(р.оборван)) {
     const msgs = (Array.isArray(о.msgs) ? о.msgs : []).map(x => Number(String(x).replace(/^#/, ''))).filter(n => Number.isInteger(n) && n >= 0).slice(0, 6);
-    const find = typeof о.find === 'string' ? о.find.trim().slice(0, 120) : '';
+    const find = typeof о.find === 'string' ? о.find.trim() : '';
     // Запрос к модели: номер ответа, true — тот, на который смотрит ассистент.
     const req = о.request === true || /^true$/i.test(String(о.request)) ? true : о.request === undefined || о.request === null || о.request === false || о.request === '' ? null : Number(String(о.request).replace(/^#/, ''));
     const request = req === true || (Number.isInteger(req) && req >= 0) ? req : null;
-    const book = коротко(о.book ?? о.lorebook, 120);
-    if (find || msgs.length || request !== null || book) итог.открыть = { find, request, book, who: typeof о.who === 'string' ? о.who.trim().slice(0, 80) : '', msgs, why: typeof о.why === 'string' ? о.why.trim().slice(0, 300) : '' };
+    const book = слово(о.book ?? о.lorebook);
+    if (find || msgs.length || request !== null || book) итог.открыть = { find, request, book, who: typeof о.who === 'string' ? о.who.trim() : '', msgs, why: typeof о.why === 'string' ? о.why.trim() : '' };
   }
   return итог;
 }

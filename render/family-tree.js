@@ -8,10 +8,10 @@
 // Модуль не знает про граф отношений: получает готовые узлы и рёбра и отдаёт
 // SVG. Так нет круговой зависимости с relations-graph.js.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.12';
-import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.91.12';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.12';
-import { найтиПоИмени } from '../names.js?v=23.91.12';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.13';
+import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.91.13';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.13';
+import { найтиПоИмени } from '../names.js?v=23.91.13';
 
 // Кем «кому» приходится тому, у кого записано отношение. Ищем только в
 // первых словах: дальше идёт чувство, где «любит как сына» или «брат по
@@ -535,7 +535,7 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
       вопросы.push({
         id: дядя, дядя: люди.get(дядя).name, ребёнок: люди.get(ребёнок).name,
         // Чьи это слова: «Феликс: дядя» в записи ребёнка, «Ива: племянница» — в записи дяди.
-        говорит: люди.get(кто).name, оКом: люди.get(кому).name, подпись: ярлык.slice(0, 80),
+        говорит: люди.get(кто).name, оКом: люди.get(кому).name, подпись: ярлык,
         пол: пол.get(дядя) || '',
         родители: видимыеРод.map(р => люди.get(р).name),
         совет: догадка && !люди.get(догадка).virtual ? люди.get(догадка).name : '',

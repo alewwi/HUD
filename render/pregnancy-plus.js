@@ -19,14 +19,14 @@
 // раздел «плюс»), каждая запись привязана к сроку (lmp): новая беременность
 // начинает с чистого листа.
 
-import { escapeHtml } from '../utils.js?v=23.91.12';
-import { кружокФото } from '../avatars.js?v=23.91.12';
-import { settings } from '../settings.js?v=23.91.12';
-import { полеВкл } from '../deep-fields.js?v=23.91.12';
-import { namesLikelySame } from '../names.js?v=23.91.12';
-import { английский } from '../i18n.js?v=23.91.12';
-import { стариннаяЗабота } from '../era.js?v=23.91.12';
-import { отцовство, плюсБеременности, дм } from './conception.js?v=23.91.12';
+import { escapeHtml } from '../utils.js?v=23.91.13';
+import { кружокФото } from '../avatars.js?v=23.91.13';
+import { settings } from '../settings.js?v=23.91.13';
+import { полеВкл } from '../deep-fields.js?v=23.91.13';
+import { namesLikelySame } from '../names.js?v=23.91.13';
+import { английский } from '../i18n.js?v=23.91.13';
+import { стариннаяЗабота } from '../era.js?v=23.91.13';
+import { отцовство, плюсБеременности, дм } from './conception.js?v=23.91.13';
 
 const ДЕНЬ = 864e5;
 const склон = (n, a, b, c) => { const k = Math.abs(n) % 100, d = k % 10; return k > 10 && k < 20 ? c : d === 1 ? a : d >= 2 && d <= 4 ? b : c; };
@@ -231,7 +231,7 @@ export function именаМалыша(кто, { nmi = '', bnm = '' } = {}) {
   const было = JSON.stringify(з);
   з.список ||= []; з.выбрано ||= [];
   for (const имя of изСюжета) if (!з.список.some(з2 => з2.имя.toLowerCase() === имя.toLowerCase()) && !(з.убраны || []).includes(имя.toLowerCase())) з.список.push({ имя });
-  if (з.список.length > 24) з.список = з.список.slice(-24);
+
   if (!Number.isFinite(з.lmp) && Number.isFinite(р.lmp)) з.lmp = р.lmp;
   if (!р.пример && JSON.stringify(з) !== было) р.задать(з);
   return з;
@@ -239,7 +239,7 @@ export function именаМалыша(кто, { nmi = '', bnm = '' } = {}) {
 /** Действие над именем: like (♥), pick (выбрать), unpick, add (своё), drop (убрать). */
 export function правкаИмени(кто, что, имя, { сколько = 1 } = {}) {
   const р = плюсБеременности('имена', кто);
-  const и = String(имя || '').replace(/[«»"'“”<>]+/g, '').trim().slice(0, 24);
+  const и = String(имя || '').replace(/[«»"'“”<>]+/g, '').trim();
   if (!р || р.пример || !и) return false;
   let з = р.взять();
   if (новееКарточки(з, р.lmp)) return false;
@@ -299,5 +299,5 @@ export function блокИмён(кто, { nmi = '', bnm = '', сколько = 
   return `<div class="hud-names${тон}" data-kto="${к}"><span class="hud-note-eye hud-section-title">${сколько > 1 ? 'Имена малышей' : 'Имя малыша'}</span>`
     + (плашки ? `<ul class="hud-names-list">${плашки}</ul>` : `<small class="hud-names-empty">Имена, которые прозвучат в сюжете, появятся здесь.</small>`)
     + итог
-    + `<form class="hud-names-add" data-hud-name-form="1" data-kto="${к}"><input type="text" maxlength="24" placeholder="Своё имя…" aria-label="Добавить своё имя" enterkeyhint="done"><button type="submit" class="hud-fetus-btn" aria-label="Добавить имя">+</button></form></div>`;
+    + `<form class="hud-names-add" data-hud-name-form="1" data-kto="${к}"><input type="text" placeholder="Своё имя…" aria-label="Добавить своё имя" enterkeyhint="done"><button type="submit" class="hud-fetus-btn" aria-label="Добавить имя">+</button></form></div>`;
 }

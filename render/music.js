@@ -17,22 +17,23 @@
 // версии HUD, и сохраняется в файле чата. Запрос идёт с флагом
 // window.__tavernOSHudSkipInject: инструкция HUD в него не попадает.
 
-import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.91.12';
-import { settings, темаВида } from '../settings.js?v=23.91.12';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.12';
-import { parseHUDComplex } from '../hud-parser.js?v=23.91.12';
-import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.91.12';
-import { hudHasCombat } from './combat.js?v=23.91.12';
-import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.91.12';
-import { английский } from '../i18n.js?v=23.91.12';
-import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.91.12';
-import { ключСообщения } from '../chronicle.js?v=23.91.12';
+import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.13';
+import { строкаЗнаков, вПределах, показатьЗнаки, принятьПредел } from './char-limit.js?v=23.91.13';
+import { settings, темаВида } from '../settings.js?v=23.91.13';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.13';
+import { parseHUDComplex } from '../hud-parser.js?v=23.91.13';
+import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.91.13';
+import { hudHasCombat } from './combat.js?v=23.91.13';
+import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.91.13';
+import { английский } from '../i18n.js?v=23.91.13';
+import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.91.13';
+import { ключСообщения } from '../chronicle.js?v=23.91.13';
 import { норм, нормНазв, ключТрека, вСписке, переключить, безЗапрещённых, строкиВкуса, языкПесен, правилоЯзыка, мемныйРежим, правилоМемов,
-  ПРЕДЕЛ_ЛАЙКОВ, ПРЕДЕЛ_ЗАПРЕТОВ, библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.91.12';
-import { станцииСцены } from './music-radio.js?v=23.91.12';
-import { записиКниг } from './lore-share.js?v=23.91.12';
-import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.91.12';
-import { сохранитьЧат as сохранитьНаверняка } from '../chat-save.js?v=23.91.12';
+  библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.91.13';
+import { станцииСцены } from './music-radio.js?v=23.91.13';
+import { записиКниг } from './lore-share.js?v=23.91.13';
+import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.91.13';
+import { сохранитьЧат as сохранитьНаверняка } from '../chat-save.js?v=23.91.13';
 
 export { музыкаХода, норм, нормНазв };
 
@@ -135,7 +136,7 @@ export function сценаИзHUD(data, эра = основаЭпохи()) {
     род: родНастроения(поле(sc['Настроение'])) || родНастроения(поле(sc['Атмосфера'])),
     близость, бой: hudHasCombat(d.combat),
     поворот: поле(sc['Поворот сюжета']),
-    люди: люди.slice(0, 4).map(c => ({ имя: поле(c['Имя']), статус: обрезать(поле(c['Статус']), 90), близость: поле(c['Фаза близости']) })).filter(ч => ч.имя),
+    люди: люди.slice(0, 4).map(c => ({ имя: поле(c['Имя']), статус: поле(c['Статус']), близость: поле(c['Фаза близости']) })).filter(ч => ч.имя),
   };
 }
 
@@ -179,7 +180,7 @@ function владелецКакЕсть(data) {
 function оВладельце(data, владелец) {
   const c = (Array.isArray(data && data.characters) ? data.characters : []).find(x => x && поле(x['Имя']) && (поле(x['Имя']) === владелец || поле(x['Имя']).includes(владелец) || владелец.includes(поле(x['Имя']))));
   if (!c) return '';
-  return [поле(c['Возраст']) && 'age ' + поле(c['Возраст']), обрезать(поле(c['Роль']), 120), обрезать(поле(c['Статус']), 120)].filter(Boolean).join('; ');
+  return [поле(c['Возраст']) && 'age ' + поле(c['Возраст']), поле(c['Роль']), поле(c['Статус'])].filter(Boolean).join('; ');
 }
 
 export const ЧАСТИ_МУЗЫКИ = ['soundtrack', 'scene', 'phone'];
@@ -198,13 +199,14 @@ export const ПРАВИЛА_МУЗЫКИ = [
   '- At most 2 tracks per artist.',
 ].join('\n');
 
-// Контекст истории для запроса: последние сообщения, карточка, персона, лорбуки.
-const ПРЕДЕЛ_СООБЩЕНИЯ = 1500, ПРЕДЕЛ_ИСТОРИИ = 9000;
+// Контекст истории для запроса: последние сообщения, карточка, персона, лорбуки —
+// всё целиком. Сколько сообщений, решает игрок числом в «Музыке сцены».
+const историяЦеликом = (сообщения) => '\nRECENT STORY (oldest first):\n' + сообщения.map(с => '[' + с.name + ']: ' + с.text).join('\n\n');
 function блокКонтекста(контекст) {
   if (!контекст) return [];
   const out = [];
-  if (контекст.карточка) out.push('CHARACTER CARD (' + контекст.карточка.name + '):\n' + обрезать(контекст.карточка.text, 3000));
-  if (контекст.персона) out.push('PLAYER PERSONA:\n' + обрезать(контекст.персона, 1200));
+  if (контекст.карточка) out.push('CHARACTER CARD (' + контекст.карточка.name + '):\n' + контекст.карточка.text);
+  if (контекст.персона) out.push('PLAYER PERSONA:\n' + контекст.персона);
   // Записи приходят целиком (как ассистенту) — берём их текст, а не «[object Object]».
   // Все включённые записи выбранных книг, без предела: строка на запись.
   const лор = записиКниг(контекст.лор).flatMap(к => к.entries).map(стр => '- ' + стр.replace(/\s+/g, ' '));
@@ -216,7 +218,7 @@ function блокКонтекста(контекст) {
 // у телефона свой вкус — телефон.вкус. языкПесни — язык песен; мемы — мемный
 // саундтрек; радио — к музыке в сцене теги станции и страна (music-radio.js).
 export function промптМузыки({ сцена, проза = '', прежние = [], сколько = 8, средневековье = settings.musicMedieval, телефон = null, части = ['soundtrack', 'scene'], контекст = null, правила = null, пожелание = settings.musicWish, вкус = [], языкПесни = '', мемы = false, радио = false }) {
-  const просьба = обрезать(плоско(пожелание || ''), 300);
+  const просьба = вПределах(плоско(пожелание || ''), 'musicWishChars');
   const нужно = new Set(части);
   if (!телефон) нужно.delete('phone');
   const толькоСцена = нужно.has('scene') && !нужно.has('soundtrack');
@@ -260,25 +262,15 @@ export function промптМузыки({ сцена, проза = '', преж
   добавить('Place', сцена.место); добавить('Mood', сцена.настроение); добавить('Atmosphere', сцена.атмосфера);
   if (сцена.бой) строки.push('Combat: yes, a fight or chase is going on');
   if (сцена.близость) строки.push('Intimacy: an intimate scene is in progress');
-  добавить('Plot twist', обрезать(сцена.поворот, 200));
+  добавить('Plot twist', сцена.поворот);
   const люди = (сцена.люди || []).map(ч => ч.имя + (ч.статус ? ' — ' + ч.статус : '') + (ч.близость && !НЕТ_БЛИЗОСТИ.test(ч.близость) ? ' (intimacy: ' + ч.близость + ')' : ''));
   if (люди.length) строки.push('Characters: ' + люди.join('; '));
   // Сообщения истории: выбранное число последних (старые первыми), иначе —
-  // кусок последнего ответа, как раньше.
+  // последний ответ.
   const сообщения = контекст && Array.isArray(контекст.сообщения) ? контекст.сообщения : null;
   let история = '';
-  if (сообщения && сообщения.length) {
-    let всего = 0;
-    const взято = [];
-    for (let k = сообщения.length - 1; k >= 0; k--) {
-      const с = сообщения[k];
-      const строка = '[' + с.name + ']: ' + обрезать(с.text, ПРЕДЕЛ_СООБЩЕНИЯ);
-      if (всего + строка.length > ПРЕДЕЛ_ИСТОРИИ && взято.length) break;
-      всего += строка.length;
-      взято.unshift(строка);
-    }
-    история = '\nRECENT STORY (oldest first):\n' + взято.join('\n\n');
-  } else if (проза) история = '\nLAST STORY TEXT (excerpt):\n' + проза;
+  if (сообщения && сообщения.length) история = историяЦеликом(сообщения);
+  else if (проза) история = '\nLAST STORY TEXT:\n' + проза;
   // Справка — внутри <reference>; задание — после неё, последним, чтобы
   // модель закончила чтение на задании, а не на тексте истории.
   const user = ['<reference>', 'SCENE SNAPSHOT', ...строки,
@@ -297,14 +289,14 @@ function трекИз(x) {
   if (!x) return null;
   if (typeof x === 'string') {
     const m = x.match(/^\s*(.+?)\s+[-–—]\s+(.+?)\s*$/);
-    return m ? { a: обрезать(m[1], 80), t: обрезать(m[2], 100) } : null;
+    return m ? { a: m[1].trim(), t: m[2].trim() } : null;
   }
   if (typeof x !== 'object') return null;
   const a = плоско(x.artist || x.a || x.performer || x.band || '');
   const t = плоско(x.title || x.t || x.track || x.song || x.name || '');
   if (!a || !t) return null;
   const why = плоско(x.why || x.reason || '');
-  return { a: обрезать(a, 80), t: обрезать(t, 100), ...(why ? { why: обрезать(why, 80) } : {}) };
+  return { a: String(a).trim(), t: String(t).trim(), ...(why ? { why: String(why).trim() } : {}) };
 }
 function безПовторов(список) {
   const видели = new Set();
@@ -340,7 +332,7 @@ function jsonОтвета(raw, спасти = () => null) {
   if (Array.isArray(t)) t = t.map(c => (c && c.text) || '').join('');
   t = String(t || '').replace(/<(think|thinking|reasoning)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ').replace(/```(?:json)?/gi, ' ');
   // Ответ оборвался на рассуждениях — JSON до конца не дошёл.
-  if (/<(think|thinking|reasoning)\b/i.test(t) && !/<\/(think|thinking|reasoning)>/i.test(t)) throw new Error('ответ оборвался на рассуждениях модели — увеличьте лимит ответа в настройках музыки');
+  if (/<(think|thinking|reasoning)\b/i.test(t) && !/<\/(think|thinking|reasoning)>/i.test(t)) throw new Error('ответ оборвался на рассуждениях модели — увеличьте «Токенов на ответ для музыки» в настройках');
   const от = t.indexOf('{'), до = t.lastIndexOf('}');
   if (от < 0) throw new Error('модель не прислала подборку (нет JSON)');
   const кусок = до > от ? t.slice(от, до + 1) : t.slice(от);
@@ -367,9 +359,9 @@ export function разобратьОтвет(raw) {
   if (!саундтрек.length && !вСцене.length && !вТелефоне.length) throw new Error('модель прислала пустую подборку');
   const радио = сц ? тегиРадио(сц.radio) : '';
   return {
-    label: обрезать(плоско(j.label || ''), 48),
+    label: плоско(j.label || ''),
     soundtrack: саундтрек,
-    scene: вСцене.length || радио ? { src: обрезать(плоско(сц.source || сц.src || ''), 48), tracks: вСцене, ...(радио ? { radio: радио } : {}), ...(странаРадио(сц.country) ? { country: странаРадио(сц.country) } : {}) } : null,
+    scene: вСцене.length || радио ? { src: плоско(сц.source || сц.src || ''), tracks: вСцене, ...(радио ? { radio: радио } : {}), ...(странаРадио(сц.country) ? { country: странаРадио(сц.country) } : {}) } : null,
     phone: вТелефоне.length ? { tracks: вТелефоне } : null,
   };
 }
@@ -382,7 +374,7 @@ export function разобратьПлейлист(raw) {
   });
   const треки = безПовторов((Array.isArray(j.tracks) ? j.tracks : Array.isArray(j.playlist) ? j.playlist : []).map(трекИз).filter(Boolean)).slice(0, 20);
   if (!треки.length) throw new Error('модель прислала пустой плейлист');
-  return { name: обрезать(плоско(j.name || j.title || ''), 48), tracks: треки.map(({ why, ...т }) => т) };
+  return { name: плоско(j.name || j.title || ''), tracks: треки.map(({ why, ...т }) => т) };
 }
 
 // ---------------------------------------------------------------------------
@@ -670,29 +662,28 @@ function прежняяМузыка(chat, индекс) {
   return null;
 }
 
-function проза(message, предел = 1200) {
-  const t = заменитьHudБлоки(текстХода(message), ' ')
+function проза(message) {
+  return заменитьHudБлоки(текстХода(message), ' ')
     .replace(/<(think|thinking|plan|reasoning|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  return t.length > предел ? '…' + t.slice(-предел) : t;
 }
 
 // Что ещё видит модель, кроме сцены: сообщения, карточка, персона, лорбуки —
 // по настройкам «Музыки сцены». Помощники — те же, что у «Ассистента».
 async function собратьКонтекстМузыки(ctx, chat, индекс) {
-  const сколько = Math.max(0, Math.min(30, parseInt(settings.musicContextMessages ?? 1, 10) || 0));
+  const сколько = Math.max(0, parseInt(settings.musicContextMessages ?? 1, 10) || 0);
   const сообщения = [];
   for (let k = индекс; k >= 0 && сообщения.length < сколько; k--) {
     const m = chat[k];
     if (!m || m.is_system) continue;
-    const текст = проза(m, ПРЕДЕЛ_СООБЩЕНИЯ);
+    const текст = проза(m);
     if (текст) сообщения.unshift({ name: String(m.name || (m.is_user ? 'User' : '?')), text: текст });
   }
   const нуженПомощник = settings.musicIncludeCard === true || settings.musicIncludePersona === true;
   let карточка = null, персона = '';
   if (нуженПомощник) {
     try {
-      const A = await import('./assistant.js?v=23.91.12');
+      const A = await import('./assistant.js?v=23.91.13');
       if (settings.musicIncludeCard === true) карточка = A.карточкаПерсонажа(ctx);
       if (settings.musicIncludePersona === true) персона = A.персонаИгрока(ctx);
     } catch (e) { console.warn('[TavernOS HUD] музыка: карточка и персона', e); }
@@ -713,14 +704,9 @@ const ключХода = (ctx, индекс, message) => String(ctx && typeof ct
 // ---------------------------------------------------------------------------
 
 // Лимит ответа: думающая модель тратит его и на рассуждения, и при малом
-// лимите JSON обрывается. Настройка — не меньше 2048, по умолчанию 8192.
-// 0 — длина ответа из настроек Таверны; иначе от 2048 (думающим моделям нужен запас) до 65536.
-export const лимитОтвета = () => {
-  const v = settings.musicMaxTokens;
-  if (v === undefined || v === null || v === '') return 8192;
-  const n = parseInt(v, 10);
-  return Number.isFinite(n) && n > 0 ? Math.max(2048, Math.min(65536, n)) : 0;
-};
+// лимите JSON обрывается. По умолчанию 8192; 0 — длина ответа из настроек
+// Таверны; иначе — ровно число игрока.
+export const лимитОтвета = () => лимитИгрока(settings.musicMaxTokens, 8192);
 
 async function отправить(ctx, system, user, signal) {
   const профиль = String(settings.musicProfileId || '');
@@ -998,7 +984,8 @@ const числоТреков = () => Math.max(4, Math.min(12, parseInt(settings.
 function строкаНастроек() {
   return `<div class="hud-music-tune">`
     + (плеерВключён() ? `<label class="hud-music-vol" title="Громкость"><span class="hud-music-vol-ico">${ико('speaker')}</span><input type="range" min="0" max="100" step="5" value="${громкость()}" data-mu-set="volume" aria-label="Громкость"><output>${громкость()}</output></label>` : '')
-    + `<label class="hud-music-wish" title="Пожелание к следующей подборке: что вы хотите услышать. Модель следует ему в первую очередь. Хранится, пока не сотрёте."><span class="hud-music-wish-ico">${ико('note')}</span><input type="text" maxlength="300" data-mu-set="wish" value="${escapeHtml(settings.musicWish || '')}" placeholder="Пожелание: например, музыка для бега" aria-label="Пожелание к музыке"><button type="button" data-mu="wish-clear" title="Стереть пожелание" aria-label="Стереть пожелание"${settings.musicWish ? '' : ' hidden'}>${ико('close')}</button></label>`
+    + `<label class="hud-music-wish" title="Пожелание к следующей подборке: что вы хотите услышать. Модель следует ему в первую очередь. Хранится, пока не сотрёте."><span class="hud-music-wish-ico">${ико('note')}</span><input type="text" data-mu-set="wish" value="${escapeHtml(settings.musicWish || '')}" placeholder="Пожелание: например, музыка для бега" aria-label="Пожелание к музыке"><button type="button" data-mu="wish-clear" title="Стереть пожелание" aria-label="Стереть пожелание"${settings.musicWish ? '' : ' hidden'}>${ико('close')}</button></label>`
+    + строкаЗнаков('musicWishChars', settings.musicWish)
     + `<span class="hud-music-cnt" title="Сколько треков в саундтреке — для следующей подборки"><button type="button" data-mu="count" data-d="-1" aria-label="Меньше треков"${числоТреков() <= 4 ? ' disabled' : ''}>${ико('minus')}</button><b>${числоТреков()}</b><button type="button" data-mu="count" data-d="1" aria-label="Больше треков"${числоТреков() >= 12 ? ' disabled' : ''}>${ико('plus')}</button><small>треков</small></span>`
     + `</div>`;
 }
@@ -1010,15 +997,17 @@ function поставитьГромкость(v, сохранить) {
   document.querySelectorAll('.hud-music input[data-mu-set="volume"]').forEach(п => { if (Number(п.value) !== settings.musicVolume) п.value = settings.musicVolume; const o = п.parentElement.querySelector('output'); if (o) o.textContent = settings.musicVolume; });
   if (сохранить && основа && typeof основа.saveSettings === 'function') основа.saveSettings();
 }
+const обновитьПредел = () => document.querySelectorAll('.hud-music .hud-lim[data-lim="musicWishChars"]').forEach(у => показатьЗнаки(у, settings.musicWish || ''));
 // Пожелание: печатаем — в памяти сразу (перерисовка полосы его не потеряет),
 // ушли из поля — сохраняем. Во всех полосах одно и то же.
 function поставитьПожелание(текст, сохранить, откуда = null) {
-  settings.musicWish = String(текст || '').slice(0, 300);
+  settings.musicWish = String(текст || '');
   document.querySelectorAll('.hud-music input[data-mu-set="wish"]').forEach(п => {
     if (п !== откуда && п.value !== settings.musicWish) п.value = settings.musicWish;
     const x = п.parentElement.querySelector('[data-mu="wish-clear"]');
     if (x) x.hidden = !settings.musicWish;
   });
+  обновитьПредел();
   if (сохранить && основа && typeof основа.saveSettings === 'function') основа.saveSettings();
 }
 
@@ -1871,12 +1860,12 @@ function оВладельцеПодробно(data, владелец) {
   if (!c) return '';
   return [
     поле(c['Возраст']) && 'Age: ' + поле(c['Возраст']),
-    поле(c['Роль']) && 'Role: ' + обрезать(поле(c['Роль']), 160),
-    поле(c['Статус']) && 'Status: ' + обрезать(поле(c['Статус']), 160),
-    поле(c['Тело']) && 'Body and mind now: ' + обрезать(поле(c['Тело']), 160),
-    поле(c['Цели']) && 'Goals: ' + обрезать(поле(c['Цели']), 200),
-    поле(c['Мысли']) && 'Thought now: ' + обрезать(поле(c['Мысли']), 200),
-    поле(c['Место']) && 'Where now: ' + обрезать(поле(c['Место']), 120),
+    поле(c['Роль']) && 'Role: ' + поле(c['Роль']),
+    поле(c['Статус']) && 'Status: ' + поле(c['Статус']),
+    поле(c['Тело']) && 'Body and mind now: ' + поле(c['Тело']),
+    поле(c['Цели']) && 'Goals: ' + поле(c['Цели']),
+    поле(c['Мысли']) && 'Thought now: ' + поле(c['Мысли']),
+    поле(c['Место']) && 'Where now: ' + поле(c['Место']),
   ].filter(Boolean).join('\n');
 }
 
@@ -1899,7 +1888,7 @@ export function промптПлейлиста({ владелец, о = '', сц
       ? `- tracks: ${сколько + 2} NEW songs for ${владелец}'s existing playlist "${название}" — keep its mood and idea, never repeat a track that is already in it (listed in the user message).`
       : `- tracks: ${сколько + 2} songs ${владелец} would keep in one playlist on their own phone — their personal taste by age, background, personality, current life and state, not a film score. Songs with vocals are fine. One playlist, one idea or mood.`,
     !ещё && `- name: the playlist's name as ${владелец} would title it in their phone — 1-5 words in ${язык}, personal, can be ironic or private; no emoji.`,
-    тема && '- The playlist is about: ' + обрезать(тема, 120) + ' — top priority.',
+    тема && '- The playlist is about: ' + плоско(тема) + ' — top priority.',
     сцена && сцена.эра === 'medieval' ? '- Setting: medieval — still pick real recordings, but ones that fit how this person would sound.' : '- Setting: modern (take the year from the date if given): songs released by then.',
     правилоЯзыка(языкПесни, { сцена: false }),
     ...вкус.map(с => '- ' + с),
@@ -1909,18 +1898,7 @@ export function промптПлейлиста({ владелец, о = '', сц
   if (сцена && сцена.место) строки.push('Scene place: ' + сцена.место);
   const сообщения = контекст && Array.isArray(контекст.сообщения) ? контекст.сообщения : [];
   let история = '';
-  if (сообщения.length) {
-    let всего = 0;
-    const взято = [];
-    for (let k = сообщения.length - 1; k >= 0; k--) {
-      const с = сообщения[k];
-      const строка = '[' + с.name + ']: ' + обрезать(с.text, ПРЕДЕЛ_СООБЩЕНИЯ);
-      if (всего + строка.length > ПРЕДЕЛ_ИСТОРИИ && взято.length) break;
-      всего += строка.length;
-      взято.unshift(строка);
-    }
-    история = '\nRECENT STORY (oldest first):\n' + взято.join('\n\n');
-  }
+  if (сообщения.length) история = историяЦеликом(сообщения);
   const user = ['<reference>', 'PHONE OWNER: ' + владелец, о, ...строки,
     ...блокКонтекста(контекст).map(б => '\n' + б),
     история,
@@ -2004,7 +1982,7 @@ function лайкТелефона(владелец, т) {
   const ctx = контекст();
   const з = записьВладельца(библиотека(ctx && ctx.chatMetadata, true), владелец, true);
   if (!з || !т) return;
-  const р = переключить(з.liked, т, ПРЕДЕЛ_ЛАЙКОВ);
+  const р = переключить(з.liked, т);
   з.liked = р.список;
   сохранитьМетаданные(ctx);
   обновитьТелефоны(владелец);
@@ -2074,11 +2052,11 @@ export function приложениеМузыки(индекс, владелец 
   if (вид === 'lists') {
     const новыйИдёт = идёт && идёт.что === 'new';
     const карточки = плейлисты.map(п => `<li><button type="button" class="hud-mphone-pl" data-mu="mview" data-v="list" data-id="${escapeHtml(п.id)}">${мозаика(п.tracks)}`
-      + `<span class="hud-mphone-pltt"><b>${escapeHtml(п.name)}</b><em>${сЧисломТреков((п.tracks || []).length)}${п.theme ? ' · ' + escapeHtml(обрезать(п.theme, 40)) : ''}</em></span><span class="hud-mphone-chev">${ико('chev')}</span></button></li>`).join('');
+      + `<span class="hud-mphone-pltt"><b>${escapeHtml(п.name)}</b><em>${сЧисломТреков((п.tracks || []).length)}${п.theme ? ' · ' + escapeHtml(п.theme) : ''}</em></span><span class="hud-mphone-chev">${ико('chev')}</span></button></li>`).join('');
     return обёртка(`<div class="hud-mphone-lists">`
       + (новыйИдёт ? `<div class="hud-mphone-wait"><i aria-hidden="true"></i>Собираю плейлист ${ктоHtml}…</div>` : '')
       + (ошибкаПлейлиста && !идёт ? `<p class="hud-mphone-err">Не получилось: ${escapeHtml(обрезать(ошибкаПлейлиста, 140))}</p>` : '')
-      + `<div class="hud-mphone-new"><input type="text" maxlength="120" data-mu-set="pltheme" value="${escapeHtml(темыПлейлистов.get(кто) || '')}" placeholder="Тема — по желанию" aria-label="Тема плейлиста"${идёт ? ' disabled' : ''}>`
+      + `<div class="hud-mphone-new"><input type="text" data-mu-set="pltheme" value="${escapeHtml(темыПлейлистов.get(кто) || '')}" placeholder="Тема — по желанию" aria-label="Тема плейлиста"${идёт ? ' disabled' : ''}>`
       + `<button type="button" class="hud-mphone-get" data-mu="pl-new" title="Отдельный запрос к модели: плейлист ${ктоHtml} с названием — по карточке, лорбукам и последним сообщениям"${идёт ? ' disabled' : ''}>${ико('plus')}Создать плейлист</button></div>`
       + (карточки ? `<ul class="hud-mphone-pls">${карточки}</ul>` : `<p class="hud-mphone-hintline">Здесь соберутся плейлисты ${ктоHtml}: название и треки модель придумает по его карточке, лорбукам и последним сообщениям${лайки.length ? ', а ещё по тому, что вы отметили «Нравится»' : ''}.</p>`)
       + `</div>`);
@@ -2092,7 +2070,7 @@ export function приложениеМузыки(индекс, владелец 
     const новых = Math.max(0, список.length - (Number(п.mes) || список.length));
     const удалить = сохранённый.удалить === п.id;
     return обёртка(`<div class="hud-mphone-plhead"><button type="button" class="hud-mphone-back" data-mu="mview" data-v="lists" aria-label="К плейлистам">${ико('back')}</button>${мозаика(п.tracks, 'hud-mphone-plcov is-big')}`
-      + `<span class="hud-mphone-pltt"><small>Плейлист</small><b>${escapeHtml(п.name)}</b><em>${сЧисломТреков(п.tracks.length)}${п.theme ? ' · ' + escapeHtml(обрезать(п.theme, 60)) : ''}</em></span></div>`
+      + `<span class="hud-mphone-pltt"><small>Плейлист</small><b>${escapeHtml(п.name)}</b><em>${сЧисломТреков(п.tracks.length)}${п.theme ? ' · ' + escapeHtml(п.theme) : ''}</em></span></div>`
       + `<ol class="hud-mphone-list">${п.tracks.map((тр, k) => строкаТелефона(тр, k, группа, лайкнут(тр))).join('')}</ol>`
       + (ошибкаПлейлиста && !идёт ? `<p class="hud-mphone-err">Не получилось: ${escapeHtml(обрезать(ошибкаПлейлиста, 140))}</p>` : '')
       + `<div class="hud-mphone-foot hud-mphone-plfoot">`
@@ -2306,14 +2284,14 @@ function отметитьВкус(индекс, группа, i, что) {
   const т = трекиГруппы(индекс, группа)[i];
   if (!т) return;
   if (что === 'like') {
-    const р = переключить(лайкиИгрока(), т, ПРЕДЕЛ_ЛАЙКОВ);
+    const р = переключить(лайкиИгрока(), т);
     settings.musicLiked = р.список;
-    if (р.есть && вСписке(запретыИгрока(), т)) settings.musicBanned = переключить(запретыИгрока(), т, ПРЕДЕЛ_ЗАПРЕТОВ).список;
+    if (р.есть && вСписке(запретыИгрока(), т)) settings.musicBanned = переключить(запретыИгрока(), т).список;
   } else {
-    const р = переключить(запретыИгрока(), т, ПРЕДЕЛ_ЗАПРЕТОВ);
+    const р = переключить(запретыИгрока(), т);
     settings.musicBanned = р.список;
     if (р.есть) {
-      if (вСписке(лайкиИгрока(), т)) settings.musicLiked = переключить(лайкиИгрока(), т, ПРЕДЕЛ_ЛАЙКОВ).список;
+      if (вСписке(лайкиИгрока(), т)) settings.musicLiked = переключить(лайкиИгрока(), т).список;
       показать('info', 'Музыка', 'Больше не предложу: ' + т.a + ' — ' + т.t);
       // Играет как раз он — дальше.
       if (игра.mesid === Number(индекс) && игра.g === группа && игра.i === i) следующий(1, true);
@@ -2429,8 +2407,10 @@ export function подключитьМузыку(связь) {
       if (п) поставитьГромкость(п.value, сохранить);
       const w = e.target && e.target.closest && e.target.closest('.hud-music input[data-mu-set="wish"]');
       if (w) поставитьПожелание(w.value, сохранить, w);
+      const предел = сохранить && e.target && e.target.closest && e.target.closest('.hud-music .hud-lim-max');
+      if (предел) { if (принятьПредел(предел) && основа && typeof основа.saveSettings === 'function') основа.saveSettings(); обновитьПредел(); }
       const тм = e.target && e.target.closest && e.target.closest('.hud-mphone input[data-mu-set="pltheme"]');
-      if (тм) { const кто = ключВладельца((тм.closest('.hud-mphone') || {}).dataset?.owner); if (кто) темыПлейлистов.set(кто, тм.value.slice(0, 120)); }
+      if (тм) { const кто = ключВладельца((тм.closest('.hud-mphone') || {}).dataset?.owner); if (кто) темыПлейлистов.set(кто, тм.value); }
     });
   }
   const ctx = контекст();

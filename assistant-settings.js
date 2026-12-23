@@ -11,12 +11,12 @@
 // разгрузка чата, тексты инструкций, файлы и сам ассистент — даже если модель
 // попросит.
 
-import { settings } from './settings.js?v=23.91.12';
-import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.91.12';
-import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.91.12';
-import { повод } from './settings-friendly.js?v=23.91.12';
-import { собратьДеревья } from './settings-deep.js?v=23.91.12';
-import { т } from './i18n.js?v=23.91.12';
+import { settings } from './settings.js?v=23.91.13';
+import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.91.13';
+import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.91.13';
+import { повод } from './settings-friendly.js?v=23.91.13';
+import { собратьДеревья } from './settings-deep.js?v=23.91.13';
+import { т } from './i18n.js?v=23.91.13';
 
 let с = null;
 /** связь: видЧата(ключи), применитьВид(), обновитьПанель(), сохранить(), разметкаВида() → Promise<html>, мета(), сохранитьПамять(). */
@@ -227,6 +227,17 @@ export function дляМодели(список) {
   }).join('\n');
 }
 
+// Число словами модели. «12 000», «12,000» и «12k» — двенадцать тысяч, а не 12;
+// «1,5» — полтора. Разделитель тысяч узнаём, если такое число настройке по силам.
+function числоИзСлов(s, макс) {
+  const тысячи = s.match(/^[1-9]\d{0,2}(?:[\s.,'’_]\d{3})+(?![\d.,])/);
+  if (тысячи) {
+    const n = Number(тысячи[0].replace(/\D/g, ''));
+    if (/\s/.test(тысячи[0]) || макс === null || n <= макс) return n;
+  }
+  const n = parseFloat(s.replace(',', '.'));
+  return /^\d+(?:[.,]\d+)?\s*(?:k|к|тыс)(?!\p{L})/u.test(s) ? n * 1000 : n;
+}
 /** Чего хочет модель → значение этой настройки; null — такого у неё не бывает. */
 export function годное(н, to) {
   if (to === null || to === undefined || н.тип === 'ссылка') return null;
@@ -234,7 +245,7 @@ export function годное(н, to) {
   if (н.тип === 'галка') return /^(?:true|on|yes|1|вкл|включ\S*|да)$/.test(s) ? 'on' : /^(?:false|off|no|0|выкл|выключ\S*|нет)$/.test(s) ? 'off' : null;
   if (н.тип === 'цвет') return /^#[0-9a-f]{6}$/.test(s) ? s : null;
   if (н.тип === 'число') {
-    const n = parseFloat(s.replace(',', '.'));
+    const n = числоИзСлов(s, н.макс ?? null);
     if (!Number.isFinite(n)) return null;
     return String(Math.max(н.мин ?? -Infinity, Math.min(н.макс ?? Infinity, n)));
   }

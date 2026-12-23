@@ -12,15 +12,16 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.91.12';
-import { лорТекстом } from './lore-share.js?v=23.91.12';
-import { settings } from '../settings.js?v=23.91.12';
-import { т } from '../i18n.js?v=23.91.12';
-import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.91.12';
-import { связьПраздников } from './holiday-lore.js?v=23.91.12';
-import { отправить, текстОтвета, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.12';
-import { историяДляПраздника } from './holiday-day.js?v=23.91.12';
-import { частиАдреса, разобратьМесто, сохранитьМесто, местаЧата } from './place-lore.js?v=23.91.12';
+import { escapeHtml } from '../utils.js?v=23.91.13';
+import { лорТекстом } from './lore-share.js?v=23.91.13';
+import { settings } from '../settings.js?v=23.91.13';
+import { т } from '../i18n.js?v=23.91.13';
+import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.91.13';
+import { связьПраздников } from './holiday-lore.js?v=23.91.13';
+import { отправить, текстОтвета, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.13';
+import { историяДляПраздника, полеСообщений, подключитьСообщения } from './holiday-day.js?v=23.91.13';
+import { строкаЗнаков, вПределах, подключитьЗнаки } from './char-limit.js?v=23.91.13';
+import { частиАдреса, разобратьМесто, сохранитьМесто, местаЧата } from './place-lore.js?v=23.91.13';
 
 function контекст() { try { return globalThis.SillyTavern?.getContext?.() || null; } catch (_) { return null; } }
 function сохранитьНастройки() { try { связьПраздников().сохранить?.(); } catch (_) { /* не критично */ } }
@@ -29,7 +30,7 @@ const источник = (ключ) => settings[ключ] !== false;
 /** Промпт: правила и власть одним JSON. */
 export function промптМеста({ место = '', адрес = '', карточка = '', персона = '', лор = '', история = '', дата = '', время = '', эпоха = '', язык = 'Russian', пожелание = '', правила = true, власть = true } = {}) {
   const блоки = [];
-  const желание = String(пожелание || '').trim().slice(0, 300);
+  const желание = String(пожелание || '').trim();
   if (желание) блоки.push(`<player_wish>\n${желание}\n</player_wish>`);
   if (карточка) блоки.push(`<character_card>\n${карточка}\n</character_card>`);
   if (персона) блоки.push(`<player_persona>\n${персона}\n</player_persona>`);
@@ -74,7 +75,7 @@ export async function открытьПравилаМеста({ адрес = '', 
       <div class="hud-modal-body">
         <div class="hud-holgen-sec"><span class="hud-holgen-lbl">${п('Какое место')}</span>
           ${части.length > 1 ? `<div class="hud-holgen-src hud-plcgen-parts" role="group" aria-label="${п('Какое место')}">${части.map((ч, i) => `<button type="button" class="hud-holgen-toggle" data-part="${escapeHtml(ч)}" aria-pressed="${i === 0}">${escapeHtml(ч)}</button>`).join('')}</div>` : ''}
-          <input type="text" class="hud-plcgen-name" maxlength="80" value="${escapeHtml(части[0] || '')}" placeholder="${п('Деревня, город, переправа, дом…')}">
+          <input type="text" class="hud-plcgen-name" value="${escapeHtml(части[0] || '')}" placeholder="${п('Деревня, город, переправа, дом…')}">
         </div>
         <div class="hud-holgen-sec"><span class="hud-holgen-lbl">${п('Что узнать')}</span>
           <div class="hud-holgen-src" role="group">
@@ -89,11 +90,13 @@ export async function открытьПравилаМеста({ адрес = '', 
             <button type="button" class="hud-holgen-toggle" data-src="holidayUseCard" aria-pressed="${источник('holidayUseCard')}">🎭 ${п('Карточка')}</button>
             <button type="button" class="hud-holgen-toggle" data-src="holidayUseChat" aria-pressed="${источник('holidayUseChat')}">💬 ${п('Сообщения')}</button>
           </div>
+          ${полеСообщений()}
           ${книги.length ? `<details class="hud-prepgen-books"${источник('holidayUseLore') ? '' : ' hidden'}><summary class="hud-holgen-note">${п('Какие лорбуки')}</summary><div class="hud-holgen-books">${книги.map(к => `<label class="hud-holgen-book"><input type="checkbox" value="${escapeHtml(к)}"${выбраны.has(к) ? ' checked' : ''}><span>${escapeHtml(к)}</span>${свои.includes(к) ? `<small>${п('этого чата')}</small>` : ''}</label>`).join('')}</div></details>` : ''}
         </div>
         <div class="hud-holgen-row"><label class="hud-holgen-field"><span class="hud-holgen-lbl">${п('Профиль подключения')}</span>${рядПрофиля()}</label>${полеТокенов('placeGenMaxTokens')}</div>
         <label class="hud-holgen-field hud-holgen-wish-field"><span class="hud-holgen-lbl">${п('Пожелание')}</span>
-          <textarea class="hud-holgen-wish hud-plcgen-wish" rows="2" maxlength="300" placeholder="${п('Например: город держит строгий епископ, а мост — гильдия')}"></textarea></label>
+          <textarea class="hud-holgen-wish hud-plcgen-wish" rows="2" placeholder="${п('Например: город держит строгий епископ, а мост — гильдия')}"></textarea></label>
+          ${строкаЗнаков('placeWishChars')}
         <div class="hud-holgen-actions"><button type="button" class="hud-holgen-run">✨ ${п('Сгенерировать')}</button><span class="hud-holgen-status" aria-live="polite"></span></div>
         <div class="hud-holgen-result" hidden></div>
       </div>
@@ -154,12 +157,14 @@ export async function открытьПравилаМеста({ адрес = '', 
   });
   отписаться = подключитьПрофили(окно, статус, сохранитьНастройки);
   подключитьТокены(окно, 'placeGenMaxTokens', сохранитьНастройки);
+  подключитьСообщения(окно, сохранитьНастройки);
+  подключитьЗнаки(окно, [[окно.querySelector('.hud-lim'), окно.querySelector('.hud-plcgen-wish')]], { сохранить: сохранитьНастройки });
 
   кнопка.addEventListener('click', async () => {
     if (отмена) { отмена.abort(); return; }
     const ctx2 = контекст();
     if (!ctx2) { статус.textContent = т('Таверна ещё не готова'); return; }
-    const место = String(поле.value || '').trim().slice(0, 80);
+    const место = String(поле.value || '').trim();
     if (!место) { статус.textContent = т('Назовите место'); return; }
     const правила = окно.querySelector('[data-what="rules"]').getAttribute('aria-pressed') === 'true';
     const власть = окно.querySelector('[data-what="power"]').getAttribute('aria-pressed') === 'true';
@@ -184,7 +189,7 @@ export async function открытьПравилаМеста({ адрес = '', 
       }
       const { system, user } = промптМеста({
         место, адрес, карточка: карта ? `${карта.name}\n${карта.text}` : '', персона, лор, история, дата, время,
-        эпоха: эпохаПраздников(), язык: языкПраздников(), пожелание: окно.querySelector('.hud-plcgen-wish')?.value || '', правила, власть,
+        эпоха: эпохаПраздников(), язык: языкПраздников(), пожелание: вПределах(окно.querySelector('.hud-plcgen-wish')?.value, 'placeWishChars'), правила, власть,
       });
       статус.textContent = т('Модель думает…');
       window.__tavernOSHudSkipInject = (window.__tavernOSHudSkipInject || 0) + 1;

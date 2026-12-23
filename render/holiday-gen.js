@@ -12,14 +12,16 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, генерацияТаверны, длинаОтветаТаверны } from '../utils.js?v=23.91.12';
-import { лорТекстом } from './lore-share.js?v=23.91.12';
-import { settings } from '../settings.js?v=23.91.12';
-import { старина, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, магияВМире, технологии } from '../era.js?v=23.91.12';
-import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.91.12';
-import { связьПраздников, разобратьПраздники, нормализоватьПраздник, праздникиМира, добавитьПраздникиМира, убратьПраздникМира, скрытыеПраздникиЭпохи, скрытьПраздникЭпохи } from './holiday-lore.js?v=23.91.12';
-import { праздникиГода } from './holidays.js?v=23.91.12';
-import { т, английский, языкЗначенийМодели } from '../i18n.js?v=23.91.12';
+import { escapeHtml, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.13';
+import { строкаЗнаков, вПределах, пределЗнаков, подключитьЗнаки } from './char-limit.js?v=23.91.13';
+import { подписьТокенов } from './token-note.js?v=23.91.13';
+import { лорТекстом } from './lore-share.js?v=23.91.13';
+import { settings } from '../settings.js?v=23.91.13';
+import { старина, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, магияВМире, технологии } from '../era.js?v=23.91.13';
+import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.91.13';
+import { связьПраздников, разобратьПраздники, нормализоватьПраздник, праздникиМира, добавитьПраздникиМира, убратьПраздникМира, скрытыеПраздникиЭпохи, скрытьПраздникЭпохи } from './holiday-lore.js?v=23.91.13';
+import { праздникиГода } from './holidays.js?v=23.91.13';
+import { т, английский, языкЗначенийМодели } from '../i18n.js?v=23.91.13';
 
 export const ЖДЁМ_МС = 180000;
 
@@ -56,11 +58,11 @@ export function эпохаПраздников() {
 /** Язык ответа модели — как у значений HUD в настройках расширения: русский, английский или язык таблицы перевода. */
 export const языкПраздников = () => языкЗначенийМодели() || (английский() ? 'English' : 'Russian');
 
-export function промптПраздников({ карточка = '', персона = '', лор = '', дата = '', сколько = 0, эпоха = '', язык = 'Russian', пожелание = '' } = {}) {
+export function промптПраздников({ карточка = '', персона = '', лор = '', дата = '', сколько = 0, эпоха = '', язык = 'Russian', пожелание = '', знаков = пределЗнаков('holidayAboutChars') } = {}) {
   const блоки = [];
   // Пожелание игрока («праздники, связанные с семьёй», «памятные даты») — в
   // своём теге: модель следует ему, но не принимает его за материалы мира.
-  const желание = String(пожелание || '').trim().slice(0, 300);
+  const желание = String(пожелание || '').trim();
   if (желание) блоки.push(`<player_wish>\n${желание}\n</player_wish>`);
   if (карточка) блоки.push(`<character_card>\n${карточка}\n</character_card>`);
   if (персона) блоки.push(`<player_persona>\n${персона}\n</player_persona>`);
@@ -72,7 +74,7 @@ Make a list of holidays, festivals and notable dates that the people of this sto
 - If the world is original, rely only on these materials and invent holidays that grow out of them.${!карточка && !персона && !лор ? '\n- There are no materials about the world: invent holidays that fit its era, technology and magic below.' : ''}
 - Mix big public holidays with smaller local or personal ones when the world suggests them.${желание ? '\n- The player asked for this list: see <player_wish>. Choose and invent holidays that match the wish first, as far as the world allows; the wish never overrides the canon or the world\'s facts.' : ''}${дата ? `\n- The story's date now: ${дата}.` : ''}${эпоха ? `\n- ${эпоха}` : ''}
 - Give each date on the story's calendar as day and month, "DD.MM". If the world has its own months, map each holiday to a fitting day and month. A one-time event (not repeated every year) gets "DD.MM.YYYY" and "yearly": false.
-- Write names and descriptions in ${язык}, whatever language the materials are in. A canon holiday keeps the name it is known by in ${язык}.
+- Write names and descriptions in ${язык}, whatever language the materials are in. A canon holiday keeps the name it is known by in ${язык}.${знаков ? `\n- Keep every "about" within ${знаков} characters, as a finished thought.` : ''}
 - ${сколько > 0 ? `Exactly ${сколько} ${сколько === 1 ? 'holiday' : 'holidays'}.` : 'As many as the materials support — usually 5 to 12.'}
 
 Answer with JSON only, no other text:
@@ -82,9 +84,9 @@ Answer with JSON only, no other text:
 }
 
 /** Промпт ярмарок (средневековье): тот же ответ, что у праздников, — список с датами. */
-export function промптЯрмарок({ карточка = '', персона = '', лор = '', дата = '', сколько = 0, эпоха = '', язык = 'Russian', пожелание = '' } = {}) {
+export function промптЯрмарок({ карточка = '', персона = '', лор = '', дата = '', сколько = 0, эпоха = '', язык = 'Russian', пожелание = '', знаков = пределЗнаков('holidayAboutChars') } = {}) {
   const блоки = [];
-  const желание = String(пожелание || '').trim().slice(0, 300);
+  const желание = String(пожелание || '').trim();
   if (желание) блоки.push(`<player_wish>\n${желание}\n</player_wish>`);
   if (карточка) блоки.push(`<character_card>\n${карточка}\n</character_card>`);
   if (персона) блоки.push(`<player_persona>\n${персона}\n</player_persona>`);
@@ -93,7 +95,7 @@ export function промптЯрмарок({ карточка = '', персон
 - ${блоки.length ? 'Use the materials: places, trades, roads and customs of this world. A canon fair from a known setting comes first.' : 'There are no materials about the world: invent fairs that fit its era, technology and magic below.'}
 - A fair is a window of opportunity: for each, say who comes (rare craftsmen, buyers, storytellers, carters, hirers) and what one can do there that is hard on other days.${желание ? '\n- The player asked for something: see <player_wish>. Follow it as far as the world allows.' : ''}${дата ? `\n- The story's date now: ${дата}.` : ''}${эпоха ? `\n- ${эпоха}` : ''}
 - Give each date as day and month, "DD.MM" — the first day of the fair. A one-time fair gets "DD.MM.YYYY" and "yearly": false.
-- Write names and descriptions in ${язык}.
+- Write names and descriptions in ${язык}.${знаков ? `\n- Keep every "about" within ${знаков} characters, as a finished thought.` : ''}
 - ${сколько > 0 ? `Exactly ${сколько} ${сколько === 1 ? 'fair' : 'fairs'}.` : 'Usually 3 to 8.'}
 
 Answer with JSON only, no other text:
@@ -143,23 +145,19 @@ export function подключитьПрофили(окно, статус, со�
 // Лимит ответа — у каждого окна свой (праздники и ярмарки, «Как празднуют»,
 // подготовка, правила места): думающим моделям 3000 бывает мало, а короткому
 // ответу хватает и меньше. 0 или пусто — длина ответа из настроек Таверны.
-export const ТОКЕНОВ_УМОЛЧ = 3000, ТОКЕНОВ_МИН = 256, ТОКЕНОВ_МАКС = 65536;
-/** Число из поля или настройки: 0 и пусто — «как в Таверне» (0), иначе от 256 до максимума. */
-export function числоТокенов(v, макс = ТОКЕНОВ_МАКС) {
-  const n = parseInt(v, 10);
-  return Number.isFinite(n) && n > 0 ? Math.max(ТОКЕНОВ_МИН, Math.min(макс, n)) : 0;
-}
+export const ТОКЕНОВ_УМОЛЧ = 3000;
+/** Число из поля или настройки: 0 и пусто — «как в Таверне» (0), иначе — ровно то, что вписал игрок. */
+export const числоТокенов = (v) => лимитИгрока(v);
 /** Лимит окна из настроек: ни разу не задан — умолчание окна. */
 export function лимитТокенов(ключ, умолч = ТОКЕНОВ_УМОЛЧ) {
   return settings[ключ] === undefined || settings[ключ] === null ? умолч : числоТокенов(settings[ключ]);
 }
-/** Подпись под полем лимита: что значит 0 и сколько можно вписать. */
-export const подписьМаксимума = (макс) => т('0 — как в Таверне · максимум') + ' ' + макс;
+
 /** Поле «Токенов на ответ» для окна; значение — в settings[ключ]. */
 export const полеТокенов = (ключ, умолч = ТОКЕНОВ_УМОЛЧ) => `<label class="hud-holgen-field hud-holgen-tokens-field"><span class="hud-holgen-lbl">${escapeHtml(т('Токенов на ответ'))}</span>`
-  + `<input type="number" class="hud-holgen-tokens" data-key="${escapeHtml(ключ)}" min="0" max="${ТОКЕНОВ_МАКС}" step="256" inputmode="numeric" value="${лимитТокенов(ключ, умолч)}"`
+  + `<input type="number" class="hud-holgen-tokens" data-key="${escapeHtml(ключ)}" min="0" step="any" inputmode="numeric" value="${лимитТокенов(ключ, умолч)}"`
   + ` title="${escapeHtml(т('Сколько токенов модель может потратить на ответ. Думающим моделям нужен запас: рассуждения тоже в счёт. 0 — длина ответа из настроек Таверны.'))}">`
-  + `<small class="hud-holgen-tokens-max">${escapeHtml(подписьМаксимума(ТОКЕНОВ_МАКС))}</small></label>`;
+  + `${подписьТокенов('hud-holgen-tokens-max')}</label>`;
 /** Взять лимит из поля окна (его могли поправить и сразу нажать «Сгенерировать») и запомнить. */
 export function токеныОкна(окно, ключ, сохранить = сохранитьНастройки, умолч = ТОКЕНОВ_УМОЛЧ) {
   const поле = окно && окно.querySelector(`.hud-holgen-tokens[data-key="${ключ}"]`);
@@ -169,7 +167,7 @@ export function токеныОкна(окно, ключ, сохранить = с
   if (settings[ключ] !== лимит) { settings[ключ] = лимит; сохранить(); }
   return лимит;
 }
-/** Поле токенов: правка сразу пишется в настройки, числом в пределах. */
+/** Поле токенов: правка сразу пишется в настройки. */
 export function подключитьТокены(окно, ключ, сохранить = сохранитьНастройки, умолч = ТОКЕНОВ_УМОЛЧ) {
   окно?.querySelector(`.hud-holgen-tokens[data-key="${ключ}"]`)?.addEventListener('change', () => токеныОкна(окно, ключ, сохранить, умолч));
 }
@@ -275,10 +273,11 @@ export async function открытьГенераторПраздников({ д�
             ${рядПрофиля()}</label>
           ${полеТокенов('holidayGenMaxTokens')}
           <label class="hud-holgen-field"><span class="hud-holgen-lbl">Сколько праздников</span>
-            <input type="number" class="hud-holgen-count" min="1" max="30" placeholder="сколько найдёт" value="${parseInt(settings.holidayCount, 10) > 0 ? parseInt(settings.holidayCount, 10) : ''}"></label>
+            <input type="number" class="hud-holgen-count" min="1" placeholder="сколько найдёт" value="${parseInt(settings.holidayCount, 10) > 0 ? parseInt(settings.holidayCount, 10) : ''}"></label>
         </div>
         <label class="hud-holgen-field hud-holgen-wish-field"><span class="hud-holgen-lbl">${подпись('Пожелание')}</span>
-          <textarea class="hud-holgen-wish" rows="2" maxlength="300" placeholder="${подпись('Например: праздники, связанные с семьёй, или памятные даты')}" title="${подпись('Модель учтёт это, когда будет искать и придумывать праздники')}">${escapeHtml(String(settings.holidayWish || ''))}</textarea></label>
+          <textarea class="hud-holgen-wish" rows="2" placeholder="${подпись('Например: праздники, связанные с семьёй, или памятные даты')}" title="${подпись('Модель учтёт это, когда будет искать и придумывать праздники')}">${escapeHtml(String(settings.holidayWish || ''))}</textarea></label>
+        <div class="hud-holgen-lims">${строкаЗнаков('holidayWishChars', settings.holidayWish)}${строкаЗнаков('holidayAboutChars', '', { подпись: 'Описание праздника — до', счёт: false })}</div>
         <div class="hud-holgen-actions"><button type="button" class="hud-holgen-run">✨ Сгенерировать</button><span class="hud-holgen-status" aria-live="polite"></span></div>
         <div class="hud-holgen-result" hidden></div>
         <div class="hud-holgen-have"></div>
@@ -287,10 +286,11 @@ export async function открытьГенераторПраздников({ д�
           <form class="hud-holgen-manual-form">
             <div class="hud-holgen-row">
               <label class="hud-holgen-field"><span class="hud-holgen-lbl">${подпись('Дата')}</span><input name="date" type="text" required maxlength="10" placeholder="21.06" aria-describedby="hud-holgen-date-hint"></label>
-              <label class="hud-holgen-field"><span class="hud-holgen-lbl">${подпись('Название')}</span><input name="name" type="text" required maxlength="80" placeholder="${подпись('Ночь фонарей')}"></label>
+              <label class="hud-holgen-field"><span class="hud-holgen-lbl">${подпись('Название')}</span><input name="name" type="text" required placeholder="${подпись('Ночь фонарей')}"></label>
             </div>
             <p id="hud-holgen-date-hint" class="hud-holgen-note">${подпись('21.06 — каждый год, 21.06.104 — один раз в 104 году.')}</p>
-            <label class="hud-holgen-field"><span class="hud-holgen-lbl">${подпись('Короткое описание')}</span><textarea name="about" rows="2" maxlength="220" placeholder="${подпись('В самый длинный день года жители пускают фонари по реке в память об основателях города.')}"></textarea></label>
+            <label class="hud-holgen-field"><span class="hud-holgen-lbl">${подпись('Короткое описание')}</span><textarea name="about" rows="2" placeholder="${подпись('В самый длинный день года жители пускают фонари по реке в память об основателях города.')}"></textarea></label>
+            ${строкаЗнаков('holidayAboutChars', '', { подпись: 'Предел описания, знаков' })}
             <div class="hud-holgen-actions"><button type="submit" class="hud-holgen-manual-save">${подпись('Добавить в календарь')}</button><span class="hud-holgen-manual-status" aria-live="polite"></span></div>
           </form>
         </details>
@@ -304,7 +304,7 @@ export async function открытьГенераторПраздников({ д�
   const есть = окно.querySelector('.hud-holgen-have');
   const встроенные = окно.querySelector('.hud-holgen-era');
   const кнопка = окно.querySelector('.hud-holgen-run');
-  let отмена = null, найдено = [], режим = 'holidays';
+  let отмена = null, найдено = [], режим = 'holidays', обновитьЗнаки = () => {};
 
   const даты = (п) => `<span class="hud-holgen-date"><b>${escapeHtml(п.дата.slice(0, 5))}</b><small>${п.ежегодно ? 'каждый год' : escapeHtml(п.дата.slice(6) || 'один раз')}</small></span>`;
   const показатьЕсть = () => {
@@ -320,6 +320,8 @@ export async function открытьГенераторПраздников({ д�
       return `<li data-id="${escapeHtml(п.модели)}"${убран ? ' class="is-off"' : ''}><span class="hud-holgen-name"><b>${escapeHtml(т(п.имя))}</b></span><button type="button" class="hud-holgen-del hud-holgen-era-toggle" aria-pressed="${убран}" aria-label="${подпись}" title="${подпись}">${убран ? '↺' : '✕'}</button></li>`;
     }).join('');
   };
+  // Описание хранится целиком, пока окно открыто: подняли предел — видно больше.
+  const сПределом = п => ({ ...п, о: вПределах(п.о, 'holidayAboutChars', { поСловам: true }) });
   const показатьНайдено = () => {
     итог.hidden = !найдено.length;
     if (итог.hidden) {
@@ -328,7 +330,7 @@ export async function открытьГенераторПраздников({ д�
     }
     const берём = найдено.filter(п => !п.убран).length;
     итог.innerHTML = `<div class="hud-holgen-lbl">Нашлось · ${найдено.length} <small>крестик — не брать</small></div>`
-      + `<ul class="hud-holgen-list">${найдено.map((п, i) => `<li data-i="${i}"${п.убран ? ' class="is-off"' : ''}>${даты(п)}<span class="hud-holgen-name"><b>${escapeHtml(п.имя)}</b>${п.о ? `<small>${escapeHtml(п.о)}</small>` : ''}</span><button type="button" class="hud-holgen-x" aria-pressed="${!!п.убран}" aria-label="${п.убран ? 'Вернуть' : 'Не брать'}" title="${п.убран ? 'Вернуть' : 'Не брать'}">${п.убран ? '↺' : '✕'}</button></li>`).join('')}</ul>`
+      + `<ul class="hud-holgen-list">${найдено.map(сПределом).map((п, i) => `<li data-i="${i}"${п.убран ? ' class="is-off"' : ''}>${даты(п)}<span class="hud-holgen-name"><b>${escapeHtml(п.имя)}</b>${п.о ? `<small>${escapeHtml(п.о)}</small>` : ''}</span><button type="button" class="hud-holgen-x" aria-pressed="${!!п.убран}" aria-label="${п.убран ? 'Вернуть' : 'Не брать'}" title="${п.убран ? 'Вернуть' : 'Не брать'}">${п.убран ? '↺' : '✕'}</button></li>`).join('')}</ul>`
       + `<button type="button" class="hud-holgen-add"${берём ? '' : ' disabled'}>Добавить в календарь · ${берём}</button>`;
   };
   показатьЕсть();
@@ -347,8 +349,8 @@ export async function открытьГенераторПраздников({ д�
     const уведомление = форма.querySelector('.hud-holgen-manual-status');
     const праздник = нормализоватьПраздник(Object.fromEntries(new FormData(форма)));
     if (!праздник) { уведомление.textContent = т('Введите название и действительную дату.'); return; }
-    if (!добавитьПраздникиМира([праздник])) { уведомление.textContent = т('Всё это уже есть в календаре'); return; }
-    форма.reset();
+    if (!добавитьПраздникиМира([сПределом(праздник)])) { уведомление.textContent = т('Всё это уже есть в календаре'); return; }
+    форма.reset(); обновитьЗнаки();
     уведомление.textContent = т('Праздник добавлен в календарь');
     показатьЕсть();
     try { связьПраздников().перерисовать?.(); } catch (_) { /* не критично */ }
@@ -375,7 +377,7 @@ export async function открытьГенераторПраздников({ д�
       const п = найдено[+t.closest('li').dataset.i];
       п.убран = !п.убран; показатьНайдено();
     } else if (t.matches('.hud-holgen-add')) {
-      const n = добавитьПраздникиМира(найдено.filter(п => !п.убран));
+      const n = добавитьПраздникиМира(найдено.filter(п => !п.убран).map(сПределом));
       статус.textContent = n ? `Добавлено в календарь: ${n}` : 'Всё это уже есть в календаре';
       найдено = []; показатьНайдено(); показатьЕсть();
       try { связьПраздников().перерисовать?.(); } catch (_) { /* карточки обновятся со следующим ходом */ }
@@ -393,8 +395,11 @@ export async function открытьГенераторПраздников({ д�
   });
   отписаться = подключитьПрофили(окно, окно.querySelector('.hud-holgen-status'), сохранитьНастройки);
   подключитьТокены(окно, 'holidayGenMaxTokens');
-  окно.querySelector('.hud-holgen-count').addEventListener('change', (e) => { const n = parseInt(e.target.value, 10); settings.holidayCount = n > 0 ? Math.min(30, n) : 0; сохранитьНастройки(); });
-  окно.querySelector('.hud-holgen-wish').addEventListener('change', (e) => { settings.holidayWish = String(e.target.value || '').trim().slice(0, 300); сохранитьНастройки(); });
+  const [пределЖелания, пределОписания] = окно.querySelectorAll('.hud-holgen-lims > .hud-lim');
+  обновитьЗнаки = подключитьЗнаки(окно, [[пределЖелания, окно.querySelector('.hud-holgen-wish')], [пределОписания, null], [форма.querySelector('.hud-lim'), форма.elements.about]],
+    { сохранить: сохранитьНастройки, сменился: ключ => { if (ключ === 'holidayAboutChars') показатьНайдено(); } });
+  окно.querySelector('.hud-holgen-count').addEventListener('change', (e) => { const n = parseInt(e.target.value, 10); settings.holidayCount = n > 0 ? n : 0; сохранитьНастройки(); });
+  окно.querySelector('.hud-holgen-wish').addEventListener('change', (e) => { settings.holidayWish = String(e.target.value || '').trim(); сохранитьНастройки(); });
 
   кнопка.addEventListener('click', async () => {
     if (отмена) { отмена.abort(); return; }
@@ -424,7 +429,7 @@ export async function открытьГенераторПраздников({ д�
         карточка: карта ? `${карта.name}\n${карта.text}` : '', персона, лор, дата,
         сколько: parseInt(settings.holidayCount, 10) || 0, эпоха: эпохаПраздников(), язык: языкПраздников(),
         // Пожелание берём прямо из поля: «Сгенерировать» могли нажать, не уйдя из него.
-        пожелание: String(окно.querySelector('.hud-holgen-wish')?.value || settings.holidayWish || '').trim().slice(0, 300),
+        пожелание: вПределах(окно.querySelector('.hud-holgen-wish')?.value || settings.holidayWish, 'holidayWishChars'),
       });
       статус.textContent = 'Модель думает…';
       window.__tavernOSHudSkipInject = (window.__tavernOSHudSkipInject || 0) + 1;

@@ -17,13 +17,13 @@
 // Конечный вид рисуется сразу, без анимации появления: HUD держит анимации
 // на паузе, пока на вид не навели мышь или не нажали (css/views.css).
 
-import { settings } from '../settings.js?v=23.91.12';
-import { имяДляВкладки } from '../utils.js?v=23.91.12';
-import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.12';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.12';
-import { кружокФото } from '../avatars.js?v=23.91.12';
-import { ико } from './view-icons.js?v=23.91.12';
-import { градусы } from '../units.js?v=23.91.12';
+import { settings } from '../settings.js?v=23.91.13';
+import { имяДляВкладки } from '../utils.js?v=23.91.13';
+import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.13';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.13';
+import { кружокФото } from '../avatars.js?v=23.91.13';
+import { ико } from './view-icons.js?v=23.91.13';
+import { градусы } from '../units.js?v=23.91.13';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -41,7 +41,7 @@ const ОТТЕНОК = {
   sad: 214, apathy: 225, bored: 230, disappointment: 236, collapse: 250, cold: 200,
   angry: 4, irritation: 14, panic: 10, madness: 280, stress: 22, nervous: 30,
   shame: 300, guilt: 270, embarrassment: 335, disgust: 95, contempt: 265,
-  control: 262, calc: 205, resolve: 18, thrill: 8, irony: 320, curiosity: 185, protection: 160,
+  control: 262, calc: 205, resolve: 18, thrill: 74, irony: 320, curiosity: 185, protection: 160,
 };
 export const оттенокНастроения = (ключ) => ОТТЕНОК[ключ] ?? 210;
 
@@ -49,10 +49,10 @@ export const оттенокНастроения = (ключ) => ОТТЕНОК[�
 const СЕМЬЯ = {};
 for (const [семья, ключи] of Object.entries({
   love: 'love tenderness devotion cozy longing craving lust codependency protection',
-  joy: 'joy triumph relief respect realization curiosity',
+  joy: 'joy triumph relief respect realization curiosity thrill',
   calm: 'neutral peace cold calc bored',
   sad: 'sad apathy disappointment collapse',
-  anger: 'angry irritation thrill resolve stress',
+  anger: 'angry irritation resolve stress',
   fear: 'panic nervous madness',
   shame: 'shame guilt embarrassment disgust',
   dark: 'jealousy obsession control contempt irony',
@@ -76,6 +76,12 @@ function приметыСтраницы(семья, r, ключ = '') {
     return svg('longing', `<path class="stalk" d="M14 58C15 52 13 47 14 40"/><path class="puff" d="${лучи}"/><circle class="core" cx="14" cy="40" r="1.6"/>`
       + `<path class="wind" d="M20 34C30 30 34 22 44 18"/>${семя(28, 28, 18)}${семя(38, 20, 32)}${семя(46, 14, 50)}`
       + `<path class="star" transform="translate(54 6) scale(.6)" d="${ИСКРА}"/>`);
+  }
+  // Азарт: две брошенные кости, за ними — росчерки полёта.
+  if (ключ === 'thrill') {
+    const кость = (x, y, a, s, точки) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><rect class="die" x="-10" y="-10" width="20" height="20" rx="4"/>${точки.map(([px, py]) => `<circle class="pip" cx="${px}" cy="${py}" r="1.9"/>`).join('')}</g>`;
+    return svg('thrill', кость(24, 22, -18, 1, [[-5, -5], [5, 5], [0, 0], [5, -5], [-5, 5]]) + кость(44, 44, 24, .8, [[-5, -5], [5, 5], [0, 0]])
+      + '<path class="dash" d="M2 34 9 30M4 43l11-6M17 54l11-6M22 60l6-3"/>');
   }
   if (семья === 'love') return svg('love', [[22, 40, 1.5, -12], [40, 26, 1.1, 14], [44, 46, .8, 4]].map(([x, y, s, a]) => `<path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" d="${СЕРДЦЕ}"/>`).join('') + '<path class="arrow" d="M8 52 52 14M46 14h6v6"/>');
   if (семья === 'joy') return svg('joy', `<circle cx="30" cy="30" r="9"/>${Array.from({ length: 10 }, (_, k) => { const a = k * 36 * Math.PI / 180; return `<path class="ray" d="M${ф(30 + Math.cos(a) * 13)} ${ф(30 + Math.sin(a) * 13)}L${ф(30 + Math.cos(a) * (k % 2 ? 18 : 21))} ${ф(30 + Math.sin(a) * (k % 2 ? 18 : 21))}"/>`; }).join('')}`

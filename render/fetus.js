@@ -7,14 +7,14 @@
 // «Убрать беременность» стирает её из HUD совсем (hud-erase.js).
 // Клики ловит index.js (data-hud-fetus). Оформление — css/family.css.
 
-import { escapeHtml } from '../utils.js?v=23.91.12';
-import { settings } from '../settings.js?v=23.91.12';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.12';
-import { плодыОт, ТИПЫ_ПЛОДОВ, СОЧЕТАНИЯ, словоПолов } from './conception.js?v=23.91.12';
-import { наследование, узнатьЧерты } from './fertility.js?v=23.91.12';
-import { видСемьи, видПлодов } from './family-views.js?v=23.91.12';
-import { ЗНАЧОК_КОРЗИНЫ } from './erase-button.js?v=23.91.12';
-import { английский, тМодели } from '../i18n.js?v=23.91.12';
+import { escapeHtml } from '../utils.js?v=23.91.13';
+import { settings } from '../settings.js?v=23.91.13';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.13';
+import { плодыОт, ТИПЫ_ПЛОДОВ, СОЧЕТАНИЯ, словоПолов } from './conception.js?v=23.91.13';
+import { наследование, узнатьЧерты } from './fertility.js?v=23.91.13';
+import { видСемьи, видПлодов } from './family-views.js?v=23.91.13';
+import { ЗНАЧОК_КОРЗИНЫ } from './erase-button.js?v=23.91.13';
+import { английский, тМодели } from '../i18n.js?v=23.91.13';
 
 // Малыш в плодном пузыре: свернувшийся эмбрион (голова, спинка дугой,
 // ручка у лица, ножки), пуповина, объём от градиента и блик.
@@ -80,7 +80,7 @@ function панельЧерт(кто, черты, найдено, родител
       ? (ч ? `<small class="ok">считаю: ${ч}</small>` : '<small class="warn">не узнала цвет — например, «зелёные глаза, чёрные волосы»</small>')
       : нашёл[кого] ? '<small>нашёл сам — поправь, если не так</small>' : '<small>не нашёл — впиши</small>';
     return `<label class="trait-field"><span class="who"><i aria-hidden="true">${знак}</i>${имя}${чьё ? `<em class="whose" data-i18n-skip> · ${escapeHtml(чьё)}</em>` : ''}</span>`
-      + `<input type="text" data-trait="${кого}" data-found="${escapeHtml(нашёл[кого])}" value="${escapeHtml(значение)}" placeholder="${кого === 'mama' ? 'зелёные глаза, чёрные волосы' : 'голубые глаза, светлые волосы'}" maxlength="200" autocomplete="off" spellcheck="false">${подпись}</label>`;
+      + `<input type="text" data-trait="${кого}" data-found="${escapeHtml(нашёл[кого])}" value="${escapeHtml(значение)}" placeholder="${кого === 'mama' ? 'зелёные глаза, чёрные волосы' : 'голубые глаза, светлые волосы'}" autocomplete="off" spellcheck="false">${подпись}</label>`;
   };
   const есть = своё.mama || своё.papa;
   return `<details class="hud-fetus-traits"${есть ? ' data-set="1"' : ''}><summary title="Черты родителей: глаза и волосы" aria-label="Черты родителей">`

@@ -17,11 +17,13 @@
 // — Омегаверс и виды: картинки блоков и выбор кнопками вместо списков.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.91.12';
-import { escapeHtml } from './utils.js?v=23.91.12';
-import { т, английский } from './i18n.js?v=23.91.12';
-import { коротко } from './token-budget.js?v=23.91.12';
-import { разобратьЦвет, яркость } from './contrast.js?v=23.91.12';
+import { settings } from './settings.js?v=23.91.13';
+import { escapeHtml } from './utils.js?v=23.91.13';
+import { т, английский } from './i18n.js?v=23.91.13';
+import { коротко } from './token-budget.js?v=23.91.13';
+import { разобратьЦвет, яркость } from './contrast.js?v=23.91.13';
+import { открытьПоследний } from './hud-diagnostics.js?v=23.91.13';
+import { строкаСвязи } from './report-window.js?v=23.91.13';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const тэ = (s) => э(т(s));
@@ -211,6 +213,7 @@ export function разметкаЖалоб() {
     <div class="hud-qs-note">${тэ('Нажмите, что мешает, и HUD предложит настройки, которые это лечат. Каждую можно отменить.')}</div>
     <div class="hud-fix-chips" role="group" aria-label="${тэ('Что мешает')}">${ЖАЛОБЫ.map(([к, имя]) => `<button type="button" class="hud-set-chipbtn" data-fix="${к}" aria-pressed="false">${тэ(имя)}</button>`).join('')}</div>
     <div class="hud-fix-list" aria-live="polite" hidden></div>
+    <div class="hud-report-set" id="hud-report-set"></div>
   </div>`;
 }
 
@@ -637,6 +640,17 @@ function следитьЗаТемой(к) {
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
 }
 
+// Контакты и последняя ошибка: после перезагрузки плашки под сообщением уже нет, а отчёт ещё лежит.
+function связьВНастройках(место) {
+  if (!место) return;
+  const итог = document.createElement('div');
+  итог.className = 'hud-qs-note'; итог.setAttribute('role', 'status');
+  место.append(строкаСвязи({
+    текст: 'Ничего не помогло? Напишите разработчику HUD:',
+    открыть: () => { итог.textContent = открытьПоследний() ? '' : т('Сохранённых ошибок нет: HUD ещё не ломался в этом браузере, или вы удалили ответ.'); },
+  }), итог);
+}
+
 /**
  * Всё поверх панели. связь: { показать(id), уровень(), применитьУровень(v),
  * снимок(), вернуть(снимок), итог() → токены за ход, ценаПолей: {ключ: id} }.
@@ -652,6 +666,7 @@ export function подключитьДружелюбие(к, осн, св) {
   разметитьТермины();
   разметитьВетки();
   обновитьПлитки();
+  связьВНастройках(к.querySelector('#hud-report-set'));
 
   к.addEventListener('click', (e) => {
     const термин = e.target.closest('.hud-term');

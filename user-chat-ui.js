@@ -11,22 +11,22 @@
 //
 // Грузится при первом касании поля или кнопки (index.js, загрузитьПереписку).
 
-import { settings } from './settings.js?v=23.91.12';
-import { полеВкл } from './deep-fields.js?v=23.91.12';
-import { создатьФотоВФорме, показатьДеталиКадра } from './phone-image-gen.js?v=23.91.12';
-import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.91.12';
-import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени } from './utils.js?v=23.91.12';
-import { G_ICONS } from './render/icons.js?v=23.91.12';
-import { контактСНастоящимИменем } from './render/phone-common.js?v=23.91.12';
-import { настоящееИмяКонтакта, namesLikelySame } from './names.js?v=23.91.12';
-import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.91.12';
-import { разобратьСообщение, проставитьДень } from './render/msg-feed.js?v=23.91.12';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.12';
-import { положитьВАльбом, естьВАльбоме, файлИзАдреса } from './photo-album.js?v=23.91.12';
-import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.91.12';
-import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.91.12';
-import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.91.12';
-import { фотоПоИмени, кружокФото } from './avatars.js?v=23.91.12';
+import { settings } from './settings.js?v=23.91.13';
+import { полеВкл } from './deep-fields.js?v=23.91.13';
+import { создатьФотоВФорме, показатьДеталиКадра } from './phone-image-gen.js?v=23.91.13';
+import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.91.13';
+import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени, лимитИгрока, длинаОтветаТаверны } from './utils.js?v=23.91.13';
+import { G_ICONS } from './render/icons.js?v=23.91.13';
+import { контактСНастоящимИменем } from './render/phone-common.js?v=23.91.13';
+import { настоящееИмяКонтакта, namesLikelySame } from './names.js?v=23.91.13';
+import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.91.13';
+import { разобратьСообщение, проставитьДень } from './render/msg-feed.js?v=23.91.13';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.13';
+import { положитьВАльбом, естьВАльбоме, файлИзАдреса } from './photo-album.js?v=23.91.13';
+import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.91.13';
+import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.91.13';
+import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.91.13';
+import { фотоПоИмени, кружокФото } from './avatars.js?v=23.91.13';
 import {
   этоИгрок, чатСИгроком, перехватИгрока, времяОтправки, строкаИгрока, найтиПереписку, дописатьВПереписку,
   удалитьСтрокуИгрока, промптОтвета, разобратьОтвет, применитьЗвонок, запомнитьПереписку,
@@ -34,12 +34,12 @@ import {
   имяФайлаСнимка, новыеСнимки, вписатьОписанияСнимков, именаИгрока,
   ответОтложен, отложитьОтвет, строкаОтложено, выключательОтложено,
   номерЗвонка, длительностьЗвонка, строкаЗвонка, промптЗвонка, разобратьЗвонок, разобратьЗвонокСТемой, запомнитьЗвонок, найтиЗвонок,
-} from './user-chat.js?v=23.91.12';
+} from './user-chat.js?v=23.91.13';
 
-import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.91.12';
-import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.91.12';
-import { пишемЧерезPhoneST, отправитьВPhoneST, печатаетPhoneST } from './phone-st-link.js?v=23.91.12';
-import { сохранитьЧат } from './chat-save.js?v=23.91.12';
+import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.91.13';
+import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.91.13';
+import { пишемЧерезPhoneST, отправитьВPhoneST, печатаетPhoneST } from './phone-st-link.js?v=23.91.13';
+import { сохранитьЧат } from './chat-save.js?v=23.91.13';
 
 // Всё нужное из index.js (геттеры — значения живые): showHudToast,
 // последнийHUD, hudНомера, разборНомера, записатьПереписку, идётОтвет,
@@ -478,13 +478,16 @@ function карточкаИПерсона(кто) {
     карточка = [поля.description, поля.personality && 'Personality: ' + поля.personality, поля.scenario && 'Scenario: ' + поля.scenario].filter(Boolean).join('\n');
   }
   const персона = settings.userChatPersona !== false && поля ? String(поля.persona || '') : '';
-  const обрезать = (s, n) => (s.length > n ? s.slice(0, n) + '…' : s);
-  return { карточка: обрезать(карточка, 6000), персона: обрезать(персона, 3000) };
+  return { карточка, персона };
 }
+
+/** Лимит ответа переписки: ровно число игрока; 0 — длина ответа из Таверны. */
+export const лимитПереписки = (ctx) => лимитИгрока(settings.userChatMaxTokens, 2048) || длинаОтветаТаверны(ctx) || 2048;
+const ОБОРВАЛСЯ = 'Ответ оборвался на лимите токенов. Поднять его можно в настройках HUD: «Токенов на ответ в переписке».';
 
 /** Последние сообщения чата Таверны без блоков HUD. */
 function историяЧата(доНомера) {
-  const n = Math.max(0, Math.min(30, parseInt(settings.userChatHistory ?? 6, 10) || 0));
+  const n = Math.max(0, parseInt(settings.userChatHistory ?? 6, 10) || 0);
   if (!n) return '';
   const ctx = основа.getStContextSafe();
   const чат = ctx && Array.isArray(ctx.chat) ? ctx.chat : [];
@@ -494,7 +497,7 @@ function историяЧата(доНомера) {
     if (!м || м.is_system) continue;
     const т = заменитьHudБлоки(основа.текстСообщенияЧата(м), '').replace(/<[^>]+>/g, '').trim();
     if (!т) continue;
-    out.unshift(`${м.name || (м.is_user ? игрок() : '')}: ${т.length > 1500 ? т.slice(0, 1500) + '…' : т}`);
+    out.unshift(`${м.name || (м.is_user ? игрок() : '')}: ${т}`);
   }
   return out.join('\n\n');
 }
@@ -510,7 +513,7 @@ function картинкиМожно(ctx) {
 /** Файлы снимков → data:-адреса (по одному: битый файл не мешает остальным). */
 async function картинкиСнимков(снимки) {
   const out = [];
-  for (const с of снимки.slice(0, 4)) {
+  for (const с of снимки) {
     try {
       const r = await fetch(путьСнимка(с.файл), { cache: 'force-cache' });
       if (!r.ok) continue;
@@ -601,27 +604,27 @@ async function запроситьОтвет(ключ) {
     const рег = await основа.загрузитьПерегенерацию();
     // «Стоп» нажали, пока собирали запрос, — не отправляем его вовсе.
     if (з.отмена.signal.aborted || ждут.get(ключ) !== з) return;
-    const лимит = Math.max(256, Math.min(16000, parseInt(settings.userChatMaxTokens ?? 2048, 10) || 2048));
+    const лимит = лимитПереписки(ctx);
     const пусто = (data, извлечь) => { try { return !разобратьОтвет(рег.текстОтвета(data, извлечь), { игрок: имена }).строки.length; } catch (_) { return true; } };
     // Предел ожидания — тот же, что у перегенерации HUD: сколько модель может молчать.
     const пределМин = Math.max(0, Number(settings.hudRegenTimeout ?? 6) || 0);
     let молчание = 0, вышлоВремя = false;
     const живой = () => { clearTimeout(молчание); молчание = пределМин ? setTimeout(() => { вышлоВремя = true; з.отмена.abort(); }, пределМин * 60000) : 0; };
     живой();
-    let текст = '';
+    let текст = '', оборвался = false;
     try {
       const спросить = (видно) => рег.запросКМодели({
         stContext: ctx, сообщения: сообщенияЗапроса(видно), лимит, отмена: з.отмена, живой,
         повторЕсли: (data, извлечь) => рег.обрывПоЛимиту(data) && пусто(data, извлечь),
       });
       try {
-        ({ текст } = await спросить(картинки.length > 0));
+        ({ текст, оборвался } = await спросить(картинки.length > 0));
       } catch (e) {
         // Модель или источник картинок не принимают — тот же вопрос без них, по описанию.
         if (!картинки.length || з.отмена.signal.aborted || вышлоВремя) throw e;
         console.warn('[TavernOS HUD] переписка: с картинкой не вышло, без неё', e);
         живой();
-        ({ текст } = await спросить(false));
+        ({ текст, оборвался } = await спросить(false));
       }
     } catch (e) {
       if (вышлоВремя) throw new Error(`провайдер не ответил за ${пределМин} мин`);
@@ -649,6 +652,8 @@ async function запроситьОтвет(ключ) {
     const р = разобратьОтвет(текст, { игрок: имена, отвечают: состав.length ? состав : [кто] });
     ждут.delete(ключ);
     // Перегенерация без нового ответа — прежний так и стоит в HUD, пустым чат не остаётся.
+    if (оборвался && !р.строки.length) { обновитьСтроки(); тост('error', 'Переписка', ОБОРВАЛСЯ); return; }
+    if (оборвался) тост('info', 'Переписка', ОБОРВАЛСЯ);
     if (перег && !р.строки.length) { обновитьСтроки(); тост('info', 'Другой ответ', 'Новый ответ не пришёл — оставлен прежний.'); return; }
     if (перег && !кончаетсяОтветом(найтиПереписку(основа.hudНомера(номер), место)?.ms, перег.ответ)) {
       обновитьСтроки(); тост('info', 'Другой ответ', 'После этого ответа в чате уже что-то изменилось — перегенерировать нечего.'); return;
@@ -1043,7 +1048,7 @@ function валютаМеста(место, номер) {
   const д = основа.разборНомера(номер);
   const кош = место && место.где === 'phx' ? д && д.phone2 && д.phone2.phone && д.phone2.phone.wallet : д && д.phone && д.phone.wallet;
   const в = String((кош && кош.currency) || '').trim();
-  return /^(?:empty|none|unknown)?$/i.test(в) ? '' : в.slice(0, 12);
+  return /^(?:empty|none|unknown)?$/i.test(в) ? '' : в;
 }
 
 function открытьВложения(бар) {
@@ -1077,7 +1082,7 @@ function формаВида(узел, вид) {
       <label>Подпись<input class="hud-uc-f" data-f="текст" placeholder="Необязательно"></label>`,
     video: `<label>Что в кадре<textarea class="hud-uc-f" data-f="что" rows="2" placeholder="Снимаю дождь с балкона"></textarea></label><label>Подпись<input class="hud-uc-f" data-f="текст" placeholder="Необязательно"></label>`,
     call: `<p class="hud-uc-sheet-note">Кому: ${escapeHtml(кому || 'собеседнику')}. Возьмёт ли трубку, решит модель.</p><label>Что хочешь сказать<textarea class="hud-uc-f" data-f="тема" rows="2" placeholder="Необязательно — например: жду у ворот, замёрзла"></textarea></label><p class="hud-uc-sheet-note">«Позвонить» — модель сразу пишет короткий разговор. «Живой звонок» — говоришь сама, реплика за репликой.</p>`,
-    transfer: `<p class="hud-uc-sheet-note">Кому: ${escapeHtml(кому || 'собеседнику')}. Деньги придут сразу: в «Быте» видно, модель запишет перевод в кошелёк.</p><div class="hud-uc-row"><label>Сколько<input class="hud-uc-f" data-f="сумма" inputmode="decimal" placeholder="500"></label><label class="is-short">Валюта<input class="hud-uc-f" data-f="валюта" value="${escapeHtml(валюта)}" placeholder="₽" maxlength="12"></label></div><label>Комментарий к переводу<input class="hud-uc-f" data-f="текст" placeholder="Необязательно — например: на такси" maxlength="120"></label>`,
+    transfer: `<p class="hud-uc-sheet-note">Кому: ${escapeHtml(кому || 'собеседнику')}. Деньги придут сразу: в «Быте» видно, модель запишет перевод в кошелёк.</p><div class="hud-uc-row"><label>Сколько<input class="hud-uc-f" data-f="сумма" inputmode="decimal" placeholder="500"></label><label class="is-short">Валюта<input class="hud-uc-f" data-f="валюта" value="${escapeHtml(валюта)}" placeholder="₽"></label></div><label>Комментарий к переводу<input class="hud-uc-f" data-f="текст" placeholder="Необязательно — например: на такси"></label>`,
     poll: `<label>Вопрос<input class="hud-uc-f" data-f="вопрос" placeholder="Куда идём в субботу?"></label><label>Варианты, каждый с новой строки<textarea class="hud-uc-f" data-f="варианты" rows="3"></textarea></label>`,
   }[вид];
   if (!поля) return;
@@ -1511,7 +1516,7 @@ function ответитьНа(пузырь) {
   const место = тело && местоУзла(тело);
   if (!бар || !место || !можноПисать(номерУзла(тело), тело, место)) return;
   const что = текстПузыря(пузырь);
-  цитаты.set(ключЧерновика(место.где, подписьЧата(место)), { кто: ктоПузыря(пузырь), что: что.length > 120 ? что.slice(0, 119) + '…' : что });
+  цитаты.set(ключЧерновика(место.где, подписьЧата(место)), { кто: ктоПузыря(пузырь), что });
   показатьЦитату(бар, место);
   открытьПоле(бар);
 }
@@ -1641,9 +1646,10 @@ async function спроситьЗвонок(этап) {
   const живой = () => { clearTimeout(молчание); молчание = пределМин ? setTimeout(() => { вышлоВремя = true; з.отмена.abort(); }, пределМин * 60000) : 0; };
   живой();
   try {
-    const лимит = Math.max(256, Math.min(16000, parseInt(settings.userChatMaxTokens ?? 2048, 10) || 2048));
-    const { текст } = await рег.запросКМодели({ stContext: ctx, сообщения: [{ role: 'user', content: промпт }], лимит, отмена: з.отмена, живой,
+    const лимит = лимитПереписки(ctx);
+    const { текст, оборвался } = await рег.запросКМодели({ stContext: ctx, сообщения: [{ role: 'user', content: промпт }], лимит, отмена: з.отмена, живой,
       повторЕсли: (data, извлечь) => { if (!рег.обрывПоЛимиту(data)) return false; const р = разбор(рег.текстОтвета(data, извлечь)); return !(р.реплики || р.расшифровка || []).length && !р.исход; } });
+    if (оборвался) тост('info', 'Звонок', ОБОРВАЛСЯ);
     return разбор(текст);
   } catch (e) {
     if (вышлоВремя) throw new Error(`провайдер не ответил за ${пределМин} мин`);
@@ -1889,7 +1895,7 @@ async function начатьЗвонок(место, { живой = false, тем
   звонок = {
     номер, место: { ...место, тело: null }, кто, имена: (место.имена && место.имена.length) ? место.имена : именаМеста(место, номер),
     сост: 'вызов', исход: '', начало: 0, реплики: [], итог: '', черновик: '', ждёт: false, отмена: null,
-    живой, тема: String(тема || '').trim().slice(0, 600), длит: '', держать: false, показан: false,
+    живой, тема: String(тема || '').trim(), длит: '', держать: false, показан: false,
     время: времяОтправки(времяСцены, [...прежниеСтроки(номер, место), ...((найдено && найдено.ms) || [])]),
     чат: чатТаверны(), свайп: свайпНомера(номер), сообщение: ctx && ctx.chat ? ctx.chat[номер] : null, сообщенияПосле: [],
   };

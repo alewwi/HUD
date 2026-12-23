@@ -4,9 +4,11 @@
 // подключения, лимит ответа и что модель видит, кроме снимка. Настройки общие
 // для всех фото, читает их photo-context.js. Списки профилей и лорбуков и
 // сохранение отдаёт index.js (связьФото).
-import { т, английский } from './i18n.js?v=23.91.12';
-import { settings } from './settings.js?v=23.91.12';
-import { связьФото, весКонтекста } from './photo-engine.js?v=23.91.12';
+import { т, английский } from './i18n.js?v=23.91.13';
+import { settings } from './settings.js?v=23.91.13';
+import { связьФото, весКонтекста } from './photo-engine.js?v=23.91.13';
+import { лимитИгрока, длинаОтветаТаверны } from './utils.js?v=23.91.13';
+import { словаТокенов } from './render/token-note.js?v=23.91.13';
 
 const сохранить = () => { try { связьФото.saveSettings?.(); } catch (e) { console.warn('[TavernOS HUD] настройки фото:', e); } };
 const выбранныеКниги = () => (Array.isArray(settings.photoLorebooks) ? settings.photoLorebooks.filter(Boolean) : []);
@@ -25,9 +27,13 @@ export function разделПромпта(куда, сделать, поле) {
   сделать('small', тело, 'Текстовая модель превращает описание снимка в английский промпт. Эти настройки общие для всех фото.');
 
   const профиль = поле('select', 'Профиль подключения', тело);
-  const лимит = поле('input', 'Лимит ответа в токенах', тело);
-  Object.assign(лимит, { type: 'number', min: '0', max: '65536', step: '512', inputMode: 'numeric' });
-  сделать('small', тело, '0 — как в Таверне, иначе от 1024 до 65536. Запас нужен думающим моделям: рассуждения тоже считаются.');
+  const лимит = поле('input', 'Токенов на ответ', тело);
+  Object.assign(лимит, { type: 'number', min: '0', step: 'any', inputMode: 'numeric' });
+  сделать('small', тело, словаТокенов()).dataset.hudTok = '';
+  сделать('small', тело, 'Запас нужен думающим моделям: рассуждения тоже считаются.');
+  const слов = поле('input', 'Слов в промпте', тело);
+  Object.assign(слов, { type: 'number', min: '0', step: '10', inputMode: 'numeric' });
+  сделать('small', тело, 'О такой длине HUD просит модель, сам промпт не обрезается. 0 — сколько модель сочтёт нужным. Тегам длина не задаётся.');
 
   const видит = сделать('div', тело, '', 'hud-shot-opts-sees');
   видит.setAttribute('role', 'group');
@@ -48,7 +54,7 @@ export function разделПромпта(куда, сделать, поле) {
   вес.setAttribute('role', 'status');
 
   const подписать = () => {
-    const токены = Number(settings.photoMaxTokens ?? 4096) || 0;
+    const токены = лимитИгрока(settings.photoMaxTokens, 4096) || длинаОтветаТаверны();
     кратко.textContent = [профиль.selectedOptions?.[0]?.textContent, токены ? `${число(токены)} ${т('ток.')}` : ''].filter(Boolean).join(' · ');
     const n = выбранныеКниги().length;
     сколькоКниг.textContent = n ? `${т('Выбрано')}: ${n}` : т('Не выбрано');
@@ -98,10 +104,14 @@ export function разделПромпта(куда, сделать, поле) {
 
   профиль.onchange = () => { settings.photoProfileId = профиль.value || ''; сохранить(); подписать(); };
   лимит.onchange = () => {
-    const n = parseInt(лимит.value, 10);
-    settings.photoMaxTokens = !Number.isFinite(n) ? 4096 : n <= 0 ? 0 : Math.max(1024, Math.min(65536, n));
+    settings.photoMaxTokens = лимитИгрока(лимит.value);
     лимит.value = String(settings.photoMaxTokens);
     сохранить(); подписать();
+  };
+  слов.onchange = () => {
+    settings.photoPromptWords = лимитИгрока(слов.value, 120);
+    слов.value = String(settings.photoPromptWords);
+    сохранить();
   };
   for (const [галка, ключ] of [[карточка, 'photoIncludeCard'], [персона, 'photoIncludePersona'], [всеЗаписи, 'photoLoreAll']]) {
     галка.onchange = () => { settings[ключ] = галка.checked; сохранить(); void взвесить(); };
@@ -114,6 +124,7 @@ export function разделПромпта(куда, сделать, поле) {
       if (!видно) return;
       заполнитьПрофиль();
       лимит.value = String(settings.photoMaxTokens ?? 4096);
+      слов.value = String(settings.photoPromptWords ?? 120);
       карточка.checked = settings.photoIncludeCard === true;
       персона.checked = settings.photoIncludePersona === true;
       всеЗаписи.checked = settings.photoLoreAll === true;

@@ -3,19 +3,19 @@
 // Справка для промпта фото: карточка, персона и лорбуки — по галкам раздела
 // «Кто пишет промпт». Читаются теми же помощниками, что у ассистента и музыки,
 // и уходят целиком: ни символы, ни токены здесь не режутся.
-import { settings } from './settings.js?v=23.91.12';
-import { участникиГруппы } from './group-cards.js?v=23.91.12';
-import { записиКниг } from './render/lore-share.js?v=23.91.12';
-import { оценкаТокенов } from './token-budget.js?v=23.91.12';
+import { settings } from './settings.js?v=23.91.13';
+import { участникиГруппы } from './group-cards.js?v=23.91.13';
+import { записиКниг } from './render/lore-share.js?v=23.91.13';
+import { оценкаТокенов } from './token-budget.js?v=23.91.13';
+import { лимитИгрока } from './utils.js?v=23.91.13';
 
 const ЗАПАС = 4096;
 /** Лимит ответа текстовой модели; 0 — «как в Таверне», число берёт photo-engine.js. */
 export const лимитПромпта = (s = settings) => {
-  const v = s.photoMaxTokens;
-  if (v === undefined || v === null || v === '') return ЗАПАС;
-  const n = parseInt(v, 10);
-  return Number.isFinite(n) && n > 0 ? Math.max(1024, Math.min(65536, n)) : 0;
+  return лимитИгрока(s.photoMaxTokens, ЗАПАС);
 };
+/** Сколько слов просить в промпте картинки: число игрока, 0 — модель решает сама. */
+export const словПромпта = (s = settings) => лимитИгрока(s.photoPromptWords, 120);
 export const ЗАПАС_ПРОМПТА = ЗАПАС;
 
 const профили = ctx => { const п = ctx?.extensionSettings?.connectionManager?.profiles; return Array.isArray(п) ? п : null; };
@@ -38,7 +38,7 @@ export async function контекстФото(ctx, { лорбуки = null, к�
   const книги = книгиФото(), блоки = [];
   if (!ctx || !(settings.photoIncludeCard === true || settings.photoIncludePersona === true || книги.length)) return блоки;
   // Помощники ассистента тяжёлые: без галок и книг они не нужны, поэтому грузятся здесь.
-  const [А, { раскрыть, безМакросов }] = await Promise.all([import('./render/assistant.js?v=23.91.12'), import('./assistant-request.js?v=23.91.12')]);
+  const [А, { раскрыть, безМакросов }] = await Promise.all([import('./render/assistant.js?v=23.91.13'), import('./assistant-request.js?v=23.91.13')]);
   if (settings.photoIncludeCard === true) {
     // В группе на снимке может быть любой участник — карточки всех.
     const группа = участникиГруппы(ctx);

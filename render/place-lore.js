@@ -19,13 +19,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.91.12';
-import { settings } from '../settings.js?v=23.91.12';
-import { старина } from '../era.js?v=23.91.12';
-import { примерМета } from '../sample-meta.js?v=23.91.12';
-import { связьПраздников } from './holiday-lore.js?v=23.91.12';
-import { видБлока } from './views.js?v=23.91.12';
-import { видЖизни, естьВидЖизни } from './world-life-views.js?v=23.91.12';
+import { escapeHtml } from '../utils.js?v=23.91.13';
+import { settings } from '../settings.js?v=23.91.13';
+import { старина } from '../era.js?v=23.91.13';
+import { примерМета } from '../sample-meta.js?v=23.91.13';
+import { связьПраздников } from './holiday-lore.js?v=23.91.13';
+import { видБлока } from './views.js?v=23.91.13';
+import { видЖизни, естьВидЖизни } from './world-life-views.js?v=23.91.13';
 
 const КЛЮЧ = 'tavernosHudPlaces';
 export const местоВкл = () => старина() && settings.placeLore !== false;
@@ -53,11 +53,11 @@ export function местаЧата() { const х = хранилище(); return �
 /** Сохранить описание места; то же имя заменяется целиком. → id. */
 export function сохранитьМесто(имя, { правила = [], власть = [] } = {}) {
   const х = хранилище();
-  const чистое = String(имя || '').trim().slice(0, 80);
+  const чистое = String(имя || '').trim();
   if (!х || !чистое || (!правила.length && !власть.length)) return '';
   const было = х.список.find(м => имяК(м.имя) === имяК(чистое));
   const id = было ? было.id : Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  const запись = { id, имя: чистое, правила: правила.slice(0, 10), власть: власть.slice(0, 10) };
+  const запись = { id, имя: чистое, правила: правила.slice(), власть: власть.slice() };
   х.список = было ? х.список.map(м => (м.id === id ? запись : м)) : х.список.concat(запись);
   сохранить();
   return id;
@@ -103,8 +103,8 @@ export function местаАдреса(адрес, места = местаЧат
 const ДНИ = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const ДНИ_RU = { вс: 'sun', пн: 'mon', вт: 'tue', ср: 'wed', чт: 'thu', пт: 'fri', сб: 'sat' };
 const СФЕРЫ = ['land', 'bridge', 'toll', 'market', 'court', 'guards', 'complaints', 'church', 'crossing', 'other'];
-// Длина не режется посреди фразы; потолок 1000 — только от сорвавшейся модели.
-const строка = v => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, 1000);
+// Слова модели — целиком, одной строкой.
+const строка = v => String(v ?? '').replace(/\s+/g, ' ').trim();
 function когдаИз(v) {
   const s = String(v ?? '').trim().toLowerCase();
   if (!s || /^(?:always|всегда|any|anytime)$/.test(s)) return 'always';
@@ -148,8 +148,8 @@ export function разобратьМесто(ответ) {
   let д;
   try { д = JSON.parse(s.slice(начало, конец + 1).replace(/,\s*([\]}])/g, '$1')); } catch (_) { return null; }
   if (!д || typeof д !== 'object') return null;
-  const правила = (Array.isArray(д.rules) ? д.rules : []).map(нормализоватьПравило).filter(Boolean).slice(0, 10);
-  const власть = (Array.isArray(д.power) ? д.power : []).map(нормализоватьВласть).filter(Boolean).slice(0, 10);
+  const правила = (Array.isArray(д.rules) ? д.rules : []).map(нормализоватьПравило).filter(Boolean);
+  const власть = (Array.isArray(д.power) ? д.power : []).map(нормализоватьВласть).filter(Boolean);
   return правила.length || власть.length ? { правила, власть } : null;
 }
 
@@ -293,7 +293,7 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
     if (кнопка.closest('.hud-custom-preview-body')) return;
     const д = кнопка.dataset;
     if (д.hudPlace === 'gen') {
-      import('./place-gen.js?v=23.91.12').then(м => м.открытьПравилаМеста({ адрес: д.addr || '', время: д.time || '', дата: д.date || '' }))
+      import('./place-gen.js?v=23.91.13').then(м => м.открытьПравилаМеста({ адрес: д.addr || '', время: д.time || '', дата: д.date || '' }))
         .catch(err => console.error('[TavernOS HUD] окно правил места не загрузилось:', err));
     } else if (д.hudPlace === 'del') {
       // Два нажатия: первое спрашивает, второе забывает.

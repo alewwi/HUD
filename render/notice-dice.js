@@ -19,14 +19,14 @@
 // Хранилище — метаданные чата (tavernosHudNotice), бросок привязан к ходу
 // (mesid), свайпу и человеку. Бросок из старой сцены тоже идёт в ближайший ответ.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.12';
-import { settings } from '../settings.js?v=23.91.12';
-import { namesLikelySame } from '../names.js?v=23.91.12';
-import { escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.12';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.12';
-import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.91.12';
-import { ико } from './view-icons.js?v=23.91.12';
-import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.91.12';
+import { имяДляВкладки } from '../utils.js?v=23.91.13';
+import { settings } from '../settings.js?v=23.91.13';
+import { namesLikelySame } from '../names.js?v=23.91.13';
+import { escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.13';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.13';
+import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.91.13';
+import { ико } from './view-icons.js?v=23.91.13';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.91.13';
 
 const КЛЮЧ = 'tavernosHudNotice';
 export const кубикВкл = () => settings.noticeDice !== false;
@@ -354,7 +354,7 @@ export function блокКубика(данные, значение, имя) {
   const игрок = getSafeUserName();
   if (!б) {
     const рядом = (Array.isArray(данные.__рядом) ? данные.__рядом : []).filter(р => р && р.имя && !namesLikelySame(р.имя, имя));
-    const свидетель = рядом.length ? '' : '<input class="hud-ntc-witness text_pole" type="text" maxlength="60" required placeholder="Кто был рядом?" aria-label="Кто был рядом?">';
+    const свидетель = рядом.length ? '' : '<input class="hud-ntc-witness text_pole" type="text" required placeholder="Кто был рядом?" aria-label="Кто был рядом?">';
     const искл = исключены(имя, ход);
     const список = JSON.stringify(рядом.filter(р => !искл.some(и => namesLikelySame(и, р.имя))).map(р => ({ имя: р.имя, доверие: р.доверие ?? null })));
     const ст = стресс(данные);

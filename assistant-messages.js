@@ -8,11 +8,11 @@
 // сообщения — защищённые куски: в «размеченном» тексте на их месте один знак, и правка через
 // него не перешагнёт. Поэтому и правка HUD между делом нашей не мешает.
 
-import { т } from './i18n.js?v=23.91.12';
-import { hudБлоки, заглушкиHUD, маскаРассуждений } from './hud-block.js?v=23.91.12';
-import { местаКуска } from './assistant-actions.js?v=23.91.12';
-import { атрибутыТега, безПустыхРамок, МЕСТО } from './assistant-lore.js?v=23.91.12';
-import { записатьВЖурнал, память, отпечаток, найтиСообщение } from './assistant-log.js?v=23.91.12';
+import { т } from './i18n.js?v=23.91.13';
+import { hudБлоки, заглушкиHUD, маскаРассуждений } from './hud-block.js?v=23.91.13';
+import { местаКуска } from './assistant-actions.js?v=23.91.13';
+import { атрибутыТега, безПустыхРамок, МЕСТО } from './assistant-lore.js?v=23.91.13';
+import { записатьВЖурнал, память, отпечаток, найтиСообщение } from './assistant-log.js?v=23.91.13';
 
 const копия = (v) => JSON.parse(JSON.stringify(v));
 
@@ -59,8 +59,8 @@ export function разобратьСообщения(ответ) {
       действие, где: где_, везде: да(a.all), замены,
       после: /^\d+$/.test(String(a.after ?? '').replace(/^#/, '')) ? Number(String(a.after).replace(/^#/, '')) : null,
       перед: /^\d+$/.test(String(a.before ?? '').replace(/^#/, '')) ? Number(String(a.before).replace(/^#/, '')) : null,
-      мой: /^(?:player|user|you|me)$/i.test(String(a.by ?? a.role ?? '').trim()), имя: String(a.name || '').trim().slice(0, 80),
-      текст: замены.length ? '' : чистое(обёрнут ? обёрнут[2] : тело), почему: String(a.why || '').slice(0, 300),
+      мой: /^(?:player|user|you|me)$/i.test(String(a.by ?? a.role ?? '').trim()), имя: String(a.name || '').trim(),
+      текст: замены.length ? '' : чистое(обёрнут ? обёрнут[2] : тело), почему: String(a.why || ''),
     });
     return МЕСТО;
   });
@@ -520,9 +520,9 @@ export const ДЕЛО_СООБЩЕНИЯ = { правка: 'Правка соо�
 /** О карточке — модели: «ту правку, что я отклонила» она поймёт и потом. */
 export function словами(к) {
   const где = () => номераСловами(к.список || [к]).replace(/№/g, '#');
-  if (к.действие === 'правка') return `edit of message ${где()}: ${(к.показ || []).slice(0, 3).map(п => `«${п.было.slice(0, 300)}» → «${п.стало.slice(0, 1200)}»`).join('; ')}`;
+  if (к.действие === 'правка') return `edit of message ${где()}: ${(к.показ || []).slice(0, 3).map(п => `«${п.было}» → «${п.стало}»`).join('; ')}`;
   if (к.действие === 'замена') return `replace in ${к.список.length} messages: ${к.замены.map(з => `«${з.old}» → «${з.new}»`).join('; ')}`;
-  if (к.действие === 'вставить') return `new message by ${к.кто || 'the player'}: «${к.текст.slice(0, 1500)}»`;
+  if (к.действие === 'вставить') return `new message by ${к.кто || 'the player'}: «${к.текст}»`;
   return `${{ удалить: 'delete', скрыть: 'hide', показать: 'unhide' }[к.действие]} messages ${где()}`;
 }
 

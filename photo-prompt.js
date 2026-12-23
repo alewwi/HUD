@@ -3,9 +3,9 @@
 // Промпт снимка телефона: кто попадает в кадр, какой вопрос уходит текстовой
 // модели и что из её ответа годится генератору. Только логика — без сети и DOM
 // (tests/photo-engine.mjs). Рисуют photo-drawers.js, всё вместе водит photo-engine.js.
-import { т } from './i18n.js?v=23.91.12';
-import { упомянутВТексте, namesLikelySame, transliterateCyrillic } from './names.js?v=23.91.12';
-import { имяБезПриставки } from './utils.js?v=23.91.12';
+import { т } from './i18n.js?v=23.91.13';
+import { упомянутВТексте, namesLikelySame, transliterateCyrillic } from './names.js?v=23.91.13';
+import { имяБезПриставки } from './utils.js?v=23.91.13';
 
 const строка = v => String(v ?? '').trim();
 const КИРИЛЛИЦА = /\p{Script=Cyrillic}/u;
@@ -245,14 +245,16 @@ const ТЕГАМИ = [
   'Order: how many people first (1girl, 1boy, 2girls…; add solo for one person; no humans when nobody is visible), then looks, clothes, pose, expression, place, light.',
   'Place tags must match the country, era and season of the material.',
 ];
-const ФРАЗАМИ = [
-  'Format: one English description, up to 120 words, plain sentences.',
+// слов — сколько просить: число игрока в «Кто пишет промпт», 0 — модель решает сама.
+const доСлов = слов => (слов > 0 ? `up to ${слов} words, ` : '');
+const фразами = слов => [
+  `Format: one English description, ${доСлов(слов)}plain sentences.`,
   'Keep a person’s name only if the material names them, written in Latin letters, next to how they look.',
 ];
 // NovelAI с четвёртой версии понимает и фразы: ими — то, что тегом не скажешь.
 const НОВЫЙ_NAI = /nai-diffusion-(?:[4-9]|\d\d)|\bnai[-_ ]?v?[4-9]/i;
-function правилаФормата(формат, генератор) {
-  if (формат === 'text') return ФРАЗАМИ;
+function правилаФормата(формат, генератор, слов) {
+  if (формат === 'text') return фразами(слов);
   if (формат === 'tags') {
     return [...ТЕГАМИ, ...(НОВЫЙ_NAI.test(генератор) ? [
       'If tags cannot say who does what or where things stand, add one short plain sentence after them.',
@@ -262,7 +264,7 @@ function правилаФормата(формат, генератор) {
   return [
     'Format: the one this image generation model was trained on. Choose by its name.',
     'Anime checkpoints trained on Danbooru (NovelAI, Pony, Illustrious, NoobAI and mixes made from them): one line of lowercase tags separated by commas, starting with how many people there are (1girl, 1boy, no humans), ending with masterpiece, best quality.',
-    'Any other model, or a name you do not know: one English description, up to 120 words, plain sentences; keep a person’s name only if the material names them.',
+    `Any other model, or a name you do not know: one English description, ${доСлов(слов)}plain sentences; keep a person’s name only if the material names them.`,
     'Never mix the two formats and never mention the model itself.',
   ];
 }
@@ -274,7 +276,7 @@ function правилаФормата(формат, генератор) {
  * справка — блоки карточки, персоны и лорбуков (photo-context.js); стоят первыми, чтобы
  * модель закончила чтение на задании, а не на чужом тексте.
  */
-export function вопросПромпта(снимок, лица, формат = 'text', люди = [], генератор = '', справка = []) {
+export function вопросПромпта(снимок, лица, формат = 'text', люди = [], генератор = '', справка = [], слов = 120) {
   const наряды = люди.filter(ч => ч.одежда), облики = люди.filter(ч => ч.облик), пожелания = строка(снимок.wish);
   const материал = JSON.stringify({
     scene: строка(снимок.imgDesc),
@@ -294,7 +296,7 @@ export function вопросПромпта(снимок, лица, формат 
     ...(пожелания ? О_ПОЖЕЛАНИЯХ : []),
     ...(справка.length ? О_СПРАВКЕ : []),
     'No phone interface, chat bubbles, captions or watermarks in the picture.',
-    ...правилаФормата(формат, генератор),
+    ...правилаФормата(формат, генератор, слов),
     'English only, no Cyrillic letters. Return only what is asked: no title, quotes, notes or explanations.',
     О_ЛЮДЯХ,
     ...(люди.length ? [облики.length && наряды.length ? О_ВИДИМЫХ : О_ВИДИМЫХ.replace('looks and wearing_now', облики.length ? 'looks' : 'wearing_now')] : []),

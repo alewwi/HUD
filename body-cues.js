@@ -21,15 +21,15 @@
 // «После» в следующие ходы — пока nsfwPrompt не «никогда», как нейтральная
 // история близости в prompt.js.
 
-import { ручнойПол } from './manual-gender.js?v=23.91.12';
-import { settings } from './settings.js?v=23.91.12';
-import { полеВкл } from './deep-fields.js?v=23.91.12';
-import { flattenFieldValue } from './utils.js?v=23.91.12';
-import { namesLikelySame } from './names.js?v=23.91.12';
-import { старина } from './era.js?v=23.91.12';
-import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.91.12';
-import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.91.12';
-import { никтоНеЗнает } from './render/conception.js?v=23.91.12';
+import { ручнойПол } from './manual-gender.js?v=23.91.13';
+import { settings } from './settings.js?v=23.91.13';
+import { полеВкл } from './deep-fields.js?v=23.91.13';
+import { flattenFieldValue } from './utils.js?v=23.91.13';
+import { namesLikelySame } from './names.js?v=23.91.13';
+import { старина } from './era.js?v=23.91.13';
+import { проникновенияИзТекста, членИзТекста, членИзКанона, влагаИзТекста, тугостьИзТекста } from './render/scene-body.js?v=23.91.13';
+import { канонОблика, подтянутьЛор } from './render/canon.js?v=23.91.13';
+import { никтоНеЗнает } from './render/conception.js?v=23.91.13';
 
 const стр = (v) => String(flattenFieldValue(v) ?? '').trim();
 const ЗАГЛУШКА = /^(?:[\d\s.,:;%\/—–-]|empty|none|null|нет|пусто|n\/a)*$/iu;
@@ -128,12 +128,10 @@ const силаВещества = (группа) => {
   const rc = (группа.match(/(?:^|;)\s*rc\s*[:：]\s*(\d{1,3})/i) || [])[1];
   return rc !== undefined && +rc > 50 ? 1 : 2;
 };
-// Название для модели: без пояснения в скобках, до 140 знаков и по границе
-// слова — не «стимулятора-афр» и не «афродизиака )».
+// Название для модели: без пояснения в скобках и висячих знаков — не «афродизиака )».
 const имяВещества = (имя) => {
-  let с = имя.split(/[(\[]/)[0].replace(/\s+/g, ' ').trim();
-  if (с.length > 140) с = с.slice(0, 141).replace(/\s+\S*$/, '');
-  return с.replace(/[\s,.;:—–-]+$/, '') || имя.slice(0, 140).trim();
+  const с = имя.split(/[(\[]/)[0].replace(/\s+/g, ' ').trim();
+  return с.replace(/[\s,.;:—–-]+$/, '') || имя.trim();
 };
 /**
  * Что действует сейчас: { стим, стимСила, афро, афроСила, откат, откатСила } — названия
@@ -308,12 +306,11 @@ const ВСЕ = ['calm', 'fight', 'sex', 'after'];
 // травма в названии) — «боль» с зоной; остальное — «болезнь» с её названием.
 // «Ill: empty», зажившее, хроническое и почти здоровое (rc от 90) — не примета.
 // Название раны или болезни для модели: до первой запятой («…колбы, 6 швов под
-// мембраной» → «…колбы»), не длиннее 80 знаков и по границе слова.
+// мембраной» → «…колбы»).
 function короткоеИмя(имя) {
   let s = String(имя || '').trim();
   const доЗапятой = s.split(/[,;(]/)[0].trim();
   if (доЗапятой.length >= 8) s = доЗапятой;
-  if (s.length > 80) s = s.slice(0, 80).replace(/\s+\S*$/u, '');
   return s;
 }
 const ТРАВМА = /ран[аыуе]?(?![\p{L}])|ранен|порез|ушиб|перелом|ожог|вывих|растяж|травм|укус|синяк|ссадин|сотряс|огнестр|ножев|wound|cut|bruise|fracture|burn|sprain|injur|gash|stab|gunshot/iu;
@@ -372,7 +369,7 @@ function свежийСлед(с) {
     // Засос, укус — только под настройкой близости; тогда берём следующий след.
     const интимный = ИНТИМНЫЙ_СЛЕД.test(суть);
     if (интимный && !с.интимВкл) continue;
-    const имя = суть.split('—')[0].trim().slice(0, 60);
+    const имя = суть.split('—')[0].trim();
     return { имя, интимный };
   }
   return null;
@@ -487,7 +484,7 @@ export const ПРИМЕТЫ = [
     прим: [['the belly goes hard for a moment, a slow breath through it', 'stops mid-step until the tightness lets go']] },
   { к: 'nest', гр: 'cuep', семья: 'preg', что: 'the last weeks of pregnancy', где: ['calm'], пауза: 10, сила: (с) => (с.знают && с.срок >= 34 && с.срок <= 42 ? 1 : 0), деталь: (с) => с.срокСлово || `week ${с.срок}`,
     прим: [['folds and refolds the baby things that are already folded', 'sleeps propped up on pillows', 'checks again what is packed for the birth']] },
-  { к: 'crave', гр: 'cuep', семья: 'preg', что: 'pregnancy craving', где: ['calm'], пауза: 10, сила: (с) => (с.знают && с.тяга ? 1 : 0), деталь: (с) => с.тяга.slice(0, 40),
+  { к: 'crave', гр: 'cuep', семья: 'preg', что: 'pregnancy craving', где: ['calm'], пауза: 10, сила: (с) => (с.знают && с.тяга ? 1 : 0), деталь: (с) => с.тяга,
     прим: [['keeps thinking about it', 'eyes it the moment it appears']] },
   { к: 'milk', что: 'breastfeeding', где: ['calm', 'after'], сила: (с) => {
     if (!с.кормит) return 0;
@@ -517,11 +514,11 @@ export const ПРИМЕТЫ = [
     прим: [['skin hot and over-sensitive, even fabric is too much', 'a restless heat low in the belly that will not settle'], ['wanting again almost at once, however often', 'pupils blown, breath quick and shallow']] },
   // Фетиш — как боль раны: без примера, только кто и на что реагирует.
   { к: 'fetish', гр: 'cx', что: 'a turn-on in sight', где: ['calm', 'sex'], сила: (с) => (с.фаза !== 3 && фетишВКадре(с) ? 1 : 0), деталь: (с) => фетишВКадре(с) || '',
-    строка: (с) => { const в = фетишВКадре(с); return в ? `show ${с.имя}'s reaction to «${в.length > 80 ? в.slice(0, 80).replace(/\s+\S*$/u, '') : в}» in ${с.имя}'s own character` : ''; },
+    строка: (с) => { const в = фетишВКадре(с); return в ? `show ${с.имя}'s reaction to «${в}» in ${с.имя}'s own character` : ''; },
     прим: [['']] },
   // Кинк в сцене — так же, без примера: кто и на что реагирует, пока это идёт.
   { к: 'kink', гр: 'cx', что: 'a kink happening now', где: ['sex'], сила: (с) => (кинкВСцене(с) ? 1 : 0), деталь: (с) => кинкВСцене(с) || '',
-    строка: (с) => { const к = кинкВСцене(с); return к ? `show ${с.имя}'s reaction to «${к.length > 80 ? к.slice(0, 80).replace(/\s+\S*$/u, '') : к}» happening now in ${с.имя}'s own character` : ''; },
+    строка: (с) => { const к = кинкВСцене(с); return к ? `show ${с.имя}'s reaction to «${к}» happening now in ${с.имя}'s own character` : ''; },
     прим: [['']] },
   // Первый раз. У него — трудно сдержаться, и чем ближе к краю, тем сильнее.
   // У неё — боль в начале или её нет (кубик при начале сцены; что прямо сказано

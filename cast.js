@@ -22,13 +22,13 @@
 //    Не понять — ничего не трогаем. Омегаверс, mpreg, трансгендерность и
 //    интерсекс-тела — исключение: там решает модель.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.91.12';
-import { ручнойПол, очиститьКарточку } from './manual-gender.js?v=23.91.12';
-import { settings } from './settings.js?v=23.91.12';
-import { namesLikelySame, normalizeNameText, запомнитьРазныхЛюдей } from './names.js?v=23.91.12';
-import { полПерсонажа, МЕТКА_ПОЛА } from './render/scene-body.js?v=23.91.12';
-import { текущаяГруппа } from './group-cards.js?v=23.91.12';
-import { имяБезПриставки, getSafeUserName } from './utils.js?v=23.91.12';
+import { нужноПолноеИмя } from './korean-names.js?v=23.91.13';
+import { ручнойПол, очиститьКарточку } from './manual-gender.js?v=23.91.13';
+import { settings } from './settings.js?v=23.91.13';
+import { namesLikelySame, normalizeNameText, запомнитьРазныхЛюдей } from './names.js?v=23.91.13';
+import { полПерсонажа, МЕТКА_ПОЛА } from './render/scene-body.js?v=23.91.13';
+import { текущаяГруппа } from './group-cards.js?v=23.91.13';
+import { имяБезПриставки, getSafeUserName } from './utils.js?v=23.91.13';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const строка = (v) => {
@@ -101,7 +101,7 @@ function полПоИмени(имя) {
 // «он/его», плюс прямые слова. Карточка рассказывает и о других, поэтому
 // нужен явный перевес: втрое и не меньше четырёх упоминаний.
 function полПоОписанию(текст) {
-  const t = String(текст || '').slice(0, 20000);
+  const t = String(текст || '');
   if (!t) return '';
   const счёт = (re) => (t.match(re) || []).length;
   const ж = счёт(/(?<![\p{L}])(?:she|her|hers|herself|она|её|ее|неё|нее|ей|ней|девушка|женщина|woman|girl)(?![\p{L}])/giu);

@@ -16,15 +16,15 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, битыеСлэши } from '../utils.js?v=23.91.12';
-import { лорТекстом } from './lore-share.js?v=23.91.12';
-import { settings } from '../settings.js?v=23.91.12';
-import { т } from '../i18n.js?v=23.91.12';
-import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.91.12';
-import { связьПраздников, сохранитьПодготовку, ответитьНаПодготовку, подготовка, подготовкаСписком } from './holiday-lore.js?v=23.91.12';
-import { отправить, текстОтвета, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.12';
-import { историяДляПраздника } from './holiday-day.js?v=23.91.12';
-import { добавитьПодсказку } from '../turn-notes.js?v=23.91.12';
+import { escapeHtml, битыеСлэши } from '../utils.js?v=23.91.13';
+import { лорТекстом } from './lore-share.js?v=23.91.13';
+import { settings } from '../settings.js?v=23.91.13';
+import { т } from '../i18n.js?v=23.91.13';
+import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.91.13';
+import { связьПраздников, сохранитьПодготовку, ответитьНаПодготовку, подготовка, подготовкаСписком } from './holiday-lore.js?v=23.91.13';
+import { отправить, текстОтвета, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.13';
+import { историяДляПраздника, полеСообщений, подключитьСообщения } from './holiday-day.js?v=23.91.13';
+import { добавитьПодсказку } from '../turn-notes.js?v=23.91.13';
 
 function контекст() { try { return globalThis.SillyTavern?.getContext?.() || null; } catch (_) { return null; } }
 function сохранитьНастройки() { try { связьПраздников().сохранить?.(); } catch (_) { /* не критично */ } }
@@ -64,7 +64,7 @@ export function разобратьПодготовку(ответ) {
   let д;
   try { д = JSON.parse(битыеСлэши(s.slice(0, конец + 1)).replace(/,\s*([\]}])/g, '$1')); } catch (_) { return []; }
   const список = Array.isArray(д) ? д : Array.isArray(д?.steps) ? д.steps : Object.values(д || {}).find(Array.isArray) || [];
-  return список.map(ш => String(typeof ш === 'object' && ш ? (ш.step ?? ш.text ?? '') : ш ?? '').replace(/^\s*\d+[.)]\s*/, '').replace(/\s+/g, ' ').trim().slice(0, 200)).filter(Boolean).slice(0, 4);
+  return список.map(ш => String(typeof ш === 'object' && ш ? (ш.step ?? ш.text ?? '') : ш ?? '').replace(/^\s*\d+[.)]\s*/, '').replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 4);
 }
 
 const ДЕЙСТВИЯ = [
@@ -102,6 +102,7 @@ export async function открытьПодготовку(данные = {}) {
             <button type="button" class="hud-holgen-toggle" data-src="holidayUseCard" aria-pressed="${источник('holidayUseCard')}">🎭 ${п('Карточка')}</button>
             <button type="button" class="hud-holgen-toggle" data-src="holidayUseChat" aria-pressed="${источник('holidayUseChat')}">💬 ${п('Сообщения')}</button>
           </div>
+          ${полеСообщений()}
           ${книги.length ? `<details class="hud-prepgen-books"${источник('holidayUseLore') ? '' : ' hidden'}><summary class="hud-holgen-note">${п('Какие лорбуки')}</summary><div class="hud-holgen-books">${книги.map(к => `<label class="hud-holgen-book"><input type="checkbox" value="${escapeHtml(к)}"${выбраны.has(к) ? ' checked' : ''}><span>${escapeHtml(к)}</span></label>`).join('')}</div></details>` : ''}
         </div>
         <div class="hud-holgen-row"><label class="hud-holgen-field"><span class="hud-holgen-lbl">${п('Профиль подключения')}</span>${рядПрофиля()}</label>${полеТокенов('holidayPrepMaxTokens')}</div>
@@ -140,6 +141,7 @@ export async function открытьПодготовку(данные = {}) {
   });
   отписаться = подключитьПрофили(окно, статус, сохранитьНастройки);
   подключитьТокены(окно, 'holidayPrepMaxTokens', сохранитьНастройки);
+  подключитьСообщения(окно, сохранитьНастройки);
 
   окно.addEventListener('click', (e) => {
     const t = e.target.closest('button');

@@ -6,40 +6,40 @@
 // Переписки живут в messenger.js, разбор тегов сообщения — в
 // msg-parts.js, значки — в icons.js, общая мелочь — в phone-common.js.
 
-import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.12';
-import { форматВремени } from '../units.js?v=23.91.12';
-import { английский } from '../i18n.js?v=23.91.12';
-import { settings } from '../settings.js?v=23.91.12';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.91.12';
-import { G_ICONS } from './icons.js?v=23.91.12';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.91.12';
-import { раскладкаГлавного, атрибутыТелефона, дизайнКарты, видВладельца } from './phone-settings.js?v=23.91.12';
-import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.91.12';
-import './phone-home-edit.js?v=23.91.12';
-import { buildMessengerHTML } from './messenger.js?v=23.91.12';
-import { владелецИгрок, телефонИгрокаЗдесь } from '../phone-owner.js?v=23.91.12';
-import { черновойЧат } from '../phone-draft-chat.js?v=23.91.12';
-import { естьHudБлок } from '../hud-block.js?v=23.91.12';
-import { рукаНомера } from '../phone-hand.js?v=23.91.12';
-import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.91.12';
-import { безШапокСообщения } from './msg-parts.js?v=23.91.12';
-import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.91.12';
-import { операцииСначалаНовые, суммаОперации } from './wallet-transfers.js?v=23.91.12';
-import { приложениеБанка, экранБанка } from './bank.js?v=23.91.12';
-import { ходыКошелька } from './bank-feed.js?v=23.91.12';
-import { домТелефона, банкДомаPhoneST, оплатаДома } from './home-feed.js?v=23.91.12';
-import { приложениеДома, шторкаДома } from './home.js?v=23.91.12';
-import { приложениеДоставки, валютаКошелька, напоминанияДоставки, уведомленияВПути } from './delivery.js?v=23.91.12';
-import { шторкаТелефона } from './phone-shade.js?v=23.91.12';
-import { естьТелефоны } from '../era.js?v=23.91.12';
-import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.91.12';
-import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.91.12';
-import { buildCalendarApp } from './calendar.js?v=23.91.12';
-import { приложениеМузыки } from './music.js?v=23.91.12';
-import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.91.12';
+import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.13';
+import { форматВремени } from '../units.js?v=23.91.13';
+import { английский } from '../i18n.js?v=23.91.13';
+import { settings } from '../settings.js?v=23.91.13';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.91.13';
+import { G_ICONS } from './icons.js?v=23.91.13';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.91.13';
+import { раскладкаГлавного, атрибутыТелефона, дизайнКарты, видВладельца } from './phone-settings.js?v=23.91.13';
+import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.91.13';
+import './phone-home-edit.js?v=23.91.13';
+import { buildMessengerHTML } from './messenger.js?v=23.91.13';
+import { владелецИгрок, телефонИгрокаЗдесь } from '../phone-owner.js?v=23.91.13';
+import { черновойЧат } from '../phone-draft-chat.js?v=23.91.13';
+import { естьHudБлок } from '../hud-block.js?v=23.91.13';
+import { рукаНомера } from '../phone-hand.js?v=23.91.13';
+import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.91.13';
+import { безШапокСообщения } from './msg-parts.js?v=23.91.13';
+import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.91.13';
+import { операцииСначалаНовые, суммаОперации } from './wallet-transfers.js?v=23.91.13';
+import { приложениеБанка, экранБанка } from './bank.js?v=23.91.13';
+import { ходыКошелька } from './bank-feed.js?v=23.91.13';
+import { домТелефона, банкДомаPhoneST, оплатаДома } from './home-feed.js?v=23.91.13';
+import { приложениеДома, шторкаДома } from './home.js?v=23.91.13';
+import { приложениеДоставки, валютаКошелька, напоминанияДоставки, уведомленияВПути } from './delivery.js?v=23.91.13';
+import { шторкаТелефона } from './phone-shade.js?v=23.91.13';
+import { естьТелефоны } from '../era.js?v=23.91.13';
+import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.91.13';
+import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.91.13';
+import { buildCalendarApp } from './calendar.js?v=23.91.13';
+import { приложениеМузыки } from './music.js?v=23.91.13';
+import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.91.13';
 
 
-import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.91.12';
+import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.91.13';
 
 // Мессенджер как приложение телефона: возвращает только внутренности
 // (полоса чатов + тела переписок), без обёртки вкладки.
@@ -143,9 +143,9 @@ function buildWalletApp(wallet, owner, sceneDate = '', mesId = null, ключ = 
 // --- Календарь ---------------------------------------------------------------
 // Живёт в render/calendar.js; отсюда его по-прежнему берёт альманах
 // (render/medieval.js).
-export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.91.12';
-import { ближайшиеДела } from './calendar.js?v=23.91.12';
-import { папкаPhoneST } from '../phone-st-apps.js?v=23.91.12';
+export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.91.13';
+import { ближайшиеДела } from './calendar.js?v=23.91.13';
+import { папкаPhoneST } from '../phone-st-apps.js?v=23.91.13';
 
 // Слухи города: то, что модель и так пишет в мир, — последние десять, свежие
 // сверху. Экран — анонимная лента соцсети. Два раздела вкладками

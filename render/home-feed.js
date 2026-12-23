@@ -13,22 +13,22 @@
 //     «жильё уже записано — hm не повторяй».
 // Расчёт — home-logic.js, вид — home.js.
 
-import { разборХода } from './carryover.js?v=23.91.12';
-import { namesLikelySame } from '../names.js?v=23.91.12';
-import { развернутьHUD } from '../offload.js?v=23.91.12';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.12';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.12';
-import { settings } from '../settings.js?v=23.91.12';
-import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.12';
-import { ходыКошелька } from './bank-feed.js?v=23.91.12';
-import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.12';
-import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.12';
-import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.12';
-import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.12';
-import { приОплатеДома } from './home.js?v=23.91.12';
-import { операция } from './home-panel.js?v=23.91.12';
-import { связьПраздников } from './holiday-lore.js?v=23.91.12';
-import { прошлоеЛи } from '../story-time.js?v=23.91.12';
+import { разборХода } from './carryover.js?v=23.91.13';
+import { namesLikelySame } from '../names.js?v=23.91.13';
+import { развернутьHUD } from '../offload.js?v=23.91.13';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.13';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.13';
+import { settings } from '../settings.js?v=23.91.13';
+import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.13';
+import { ходыКошелька } from './bank-feed.js?v=23.91.13';
+import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.13';
+import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.13';
+import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.13';
+import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.13';
+import { приОплатеДома } from './home.js?v=23.91.13';
+import { операция } from './home-panel.js?v=23.91.13';
+import { связьПраздников } from './holiday-lore.js?v=23.91.13';
+import { прошлоеЛи } from '../story-time.js?v=23.91.13';
 
 const ДЕНЬ = 864e5;
 const ГЛУБИНА = 300;
@@ -281,7 +281,7 @@ function сОплатамиДома(trx, mesId, сейчас, дом) {
   const фирмы = new Map();
   for (const у of дом.услуги) { const к = ключПоставщика(у); if (!фирмы.has(к)) фирмы.set(к, { ti: у.ti || ВИДЫ[у.вид].имя, услуги: [] }); фирмы.get(к).услуги.push(у); }
   const тойЖе = (ti, чья) => {
-    const своя = [...фирмы.values()].find(ф => ф.ti.slice(0, 30).trim() === чья) || { ti: чья, услуги: [] };
+    const своя = [...фирмы.values()].find(ф => ф.ti.trim() === чья || ф.ti.slice(0, 30).trim() === чья) || { ti: чья, услуги: [] };
     const б = очкиОплаты({ ti }, своя);
     return б > 0 && ![...фирмы.values()].some(ф => ф !== своя && очкиОплаты({ ti }, ф) > б);
   };
@@ -735,7 +735,7 @@ export function свестиСчетаPhoneST(recurring, св, выставле�
     if (!(сумма > 0)) continue;
     const дата = датаISO(к.срок);
     const месяц = `${дата.slice(5, 7)}.${дата.slice(0, 4)}`;
-    нужные.set(к.ключ + '|' + дата.slice(0, 7), { name: `${текст(к.ti).slice(0, 30) || 'ЖКХ'} · ${месяц}`, amount: сумма, date: дата, day: Number(дата.slice(8)) });
+    нужные.set(к.ключ + '|' + дата.slice(0, 7), { name: `${текст(к.ti) || 'ЖКХ'} · ${месяц}`, amount: сумма, date: дата, day: Number(дата.slice(8)) });
   }
   let менял = false;
   const запомнить = (ключ) => { if (!выставлены.includes(ключ)) { выставлены.push(ключ); менял = true; } };

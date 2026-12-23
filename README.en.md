@@ -558,6 +558,7 @@ What's more, in those other requests the `[HUD]` blocks are cut out of the histo
   - *a picture or avatar by link* — loaded from the site where it lives;
   - *scene music* — see below.
 - **Scene music.** To find a track, the HUD sends the catalog (iTunes, optionally NetEase and QQ Music) **only the artist and track title** — no chat text, no character names. Full tracks, if you pick such a source, play from YouTube mirrors (Invidious) or through MoodTube. Radio in the scene asks the radio-browser.info catalog **only for the station genre and a country code**; the scene background asks Fonau, Audius and Wikimedia Commons **only for mood words** ("тревожная", "dark ambient"); streams play straight from the stations (Radio Record from its own server). With music off, not a single external request is made.
+- **Error report.** If a HUD fails, the last such model reply stays in this browser, just one, until you press “Delete reply”. The report for the developer contains only a skeleton: brackets, quotes and field codes, with text and names replaced by “...”. The HUD sends nothing by itself — you copy the report and send it.
 - A theme can be loaded from someone else's file — only known fields are taken and their values are checked, so a file can't inject its own markup.
 
 ---
@@ -750,6 +751,9 @@ Since version 23.88.7 HUD settings are stored in SillyTavern too, and the freshe
 **A character died or left, but Daily life still counts them.**
 Press the trash button next to their name in weight, sleep or wardrobe. The model stops counting their weight and sleep. Bring the person back at the bottom of Daily life, under Not counted.
 
+**The HUD broke. Where do I write?**
+Press “Error report” under the message (or in the settings: 🚀 Quick start → 🩺 Something wrong?), copy the report and send it on Telegram, [t.me/alewwiHUD](https://t.me/alewwiHUD) — the channel's direct messages, comments or anonymously — or on Discord: `alewwi`. If the HUD did not appear at all, send a screenshot of Extensions → Manage extensions.
+
 **It's slow in a long chat.**
 Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern lags → 📜 Long chats); lower "Build the last N cards at once" and set a card limit. If the chat itself is slow to save and open, press **🗜 Unload** (🐢 If the Tavern lags → 🗜 Unload the chat): the chat file gets several times lighter, and everything comes back with one button.
 
@@ -757,8 +761,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.12**
+The latest version is **23.91.13**
 
+- If the HUD breaks, there is an “Error report” under the message, without your story in it. No hidden limits: you set the tokens per reply, the length of wishes and how many assistant conversations to keep, while the chat, cards and lorebooks go to the model in full.
 - A stray backslash no longer loses the model’s replies in the phone, delivery, holidays, lorebook and assistant; a rare HUD reading error from 23.91.11 is fixed.
 - The HUD no longer disappears because of a stray backslash in the model’s reply (the “Bad escaped character” error).
 - A big check of Customization: fonts, text size, decorations and colors work in any theme and any block view, and switched-off blocks say where to switch them on.

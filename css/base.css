@@ -2770,7 +2770,7 @@
 .hud-diary-mood-sad { --dm: #4a98bf; }
 .hud-diary-mood-craving { --dm: #e8445a; } .hud-diary-mood-control { --dm: #3ad07a; }
 .hud-diary-mood-madness { --dm: #ff4fd8; } .hud-diary-mood-calc { --dm: #4fd1e8; }
-.hud-diary-mood-resolve { --dm: #4f7cff; } .hud-diary-mood-thrill { --dm: #ffb02e; }
+.hud-diary-mood-resolve { --dm: #4f7cff; } .hud-diary-mood-thrill { --dm: #c8f53c; }
 .hud-diary-mood-irony { --dm: #e0895a; } .hud-diary-mood-respect { --dm: #e8d7a8; }
 .hud-diary-mood-curiosity { --dm: #4fe0b0; } .hud-diary-mood-stress { --dm: #e8642a; }
 .hud-diary-mood-embarrassment { --dm: #ffb0c8; } .hud-diary-mood-tenderness { --dm: #ffd1dc; } .hud-diary-mood-protection { --dm: #3fb8ff; }
@@ -2884,19 +2884,20 @@
 .hud-diary-entry.hud-diary-mood-calc .hud-diary-sticker { background: color-mix(in oklab, rgb(190 240 250) var(--hud-paper-tint), var(--hud-paper)); }
 
 
-/* Азарт: косые гоночные полосы по краю и лист, чуть подавшийся вперёд. */
+/* Азарт: косые гоночные полосы по краю и лист, чуть подавшийся вперёд.
+   Цвет — электрический лайм: янтарный сливался с раздражением и триумфом. */
 .hud-diary-entry.hud-diary-mood-thrill {
-    background: linear-gradient(180deg, rgba(34,22,10,0.96), rgba(24,16,10,0.96)), repeating-linear-gradient(transparent, transparent 24px, rgba(255,200,120,0.06) 24px, rgba(255,200,120,0.06) 25px);
-    border-left-color: #ffb02e; transform: rotate(-0.9deg) skewX(-1deg);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.38), inset 0 0 22px rgba(255,176,46,0.12);
+    background: linear-gradient(180deg, rgba(24,29,12,0.96), rgba(17,20,11,0.96)), repeating-linear-gradient(transparent, transparent 24px, rgba(214,245,130,0.06) 24px, rgba(214,245,130,0.06) 25px);
+    border-left-color: #c8f53c; transform: rotate(-0.9deg) skewX(-1deg);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.38), inset 0 0 22px rgba(200,245,60,0.12);
 }
-.hud-diary-entry.hud-diary-mood-thrill::before { background: rgba(255,176,46,0.6); }
+.hud-diary-entry.hud-diary-mood-thrill::before { background: rgba(200,245,60,0.55); }
 .hud-diary-entry.hud-diary-mood-thrill::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: repeating-linear-gradient(-55deg, rgba(255,176,46,0.16) 0 6px, transparent 6px 14px) right top / 46px 100% no-repeat;
+    background: repeating-linear-gradient(-55deg, rgba(200,245,60,0.15) 0 6px, transparent 6px 14px) right top / 46px 100% no-repeat;
     -webkit-mask: linear-gradient(90deg, transparent, #000 60%); mask: linear-gradient(90deg, transparent, #000 60%);
 }
-.hud-diary-entry.hud-diary-mood-thrill .hud-diary-sticker { background: color-mix(in oklab, rgb(255 214 140) var(--hud-paper-tint), var(--hud-paper)); }
+.hud-diary-entry.hud-diary-mood-thrill .hud-diary-sticker { background: color-mix(in oklab, rgb(222 244 150) var(--hud-paper-tint), var(--hud-paper)); }
 
 
 /* Уважение: двойная тонкая рамка, как у почётной грамоты. */

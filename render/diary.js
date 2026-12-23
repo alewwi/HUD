@@ -6,13 +6,13 @@
 // index.js импортирует отсюда только buildDiaryHTML и hudHasMeaningfulDiary —
 // остальное экспортируется для тестов и внутренних нужд домена.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.12';
-import { settings } from '../settings.js?v=23.91.12';
-import { ико } from './view-icons.js?v=23.91.12';
-import { английский } from '../i18n.js?v=23.91.12';
-import { видБлока } from './views.js?v=23.91.12';
-import { кружокФото } from '../avatars.js?v=23.91.12';
-import { видДневника, видДневникаТела } from './views-diary.js?v=23.91.12';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.13';
+import { settings } from '../settings.js?v=23.91.13';
+import { ико } from './view-icons.js?v=23.91.13';
+import { английский } from '../i18n.js?v=23.91.13';
+import { видБлока } from './views.js?v=23.91.13';
+import { кружокФото } from '../avatars.js?v=23.91.13';
+import { видДневника, видДневникаТела } from './views-diary.js?v=23.91.13';
 
 // Дневник: словарь эмоциональных синонимов. Раньше всё сводилось к
 // четырём темам (sad / angry / panic / neutral) — «скука», «презрение»,
@@ -91,7 +91,15 @@ export function normalizeDiaryMood(value) {
     .replace(/[ё]/g, 'е')
     .trim();
   if (!raw || raw === 'empty' || raw === 'none' || raw === 'neutral' || raw === 'нейтрально') return 'neutral';
+  // Лист выбираем по тому же слову, что стоит на штампе: у двух записей с одной
+  // подписью и лист, и почерк одинаковые.
+  const знакомое = /[а-я]/.test(raw) ? '' : знакомоеСлово(raw);
+  const подпись = знакомое ? НАСТРОЕНИЕ_ПО_РУССКИ[знакомое] : raw;
+  if (Object.hasOwn(ЛИСТ_ПО_СЛОВУ, подпись)) return ЛИСТ_ПО_СЛОВУ[подпись];
+  return листПоСловам(знакомое || raw);
+}
 
+function листПоСловам(raw) {
   const patterns = [
     { key: 'triumph', tests: [
       'триумф','триумфаль','победа','побед','выиграл','выиграла','ликован','ликует','торжеств','гордость','горд','горделив','превосходств','упоени','эйфор','воодушевлен','окрылен','всесил',
@@ -343,28 +351,41 @@ const НАСТРОЕНИЕ_ПО_РУССКИ = {
   panic: 'паника', calm: 'спокойствие', peace: 'покой', peaceful: 'покой', serenity: 'безмятежность', relief: 'облегчение', relieved: 'облегчение',
   guilt: 'вина', guilty: 'вина', shame: 'стыд', ashamed: 'стыд', embarrassment: 'смущение', embarrassed: 'смущение', shy: 'смущение', flustered: 'смущение',
   longing: 'томление', yearning: 'томление', pining: 'томление', wistful: 'светлая грусть', nostalgia: 'ностальгия', nostalgic: 'ностальгия',
-  joy: 'радость', happy: 'радость', happiness: 'счастье', delight: 'восторг', excitement: 'волнение', excited: 'волнение', elation: 'ликование', euphoria: 'эйфория', bliss: 'блаженство',
+  joy: 'радость', happy: 'радость', happiness: 'счастье', delight: 'восторг', excitement: 'восторг', excited: 'восторг', elation: 'ликование', euphoria: 'эйфория', bliss: 'блаженство',
   triumph: 'триумф', pride: 'гордость', proud: 'гордость', smug: 'самодовольство', satisfaction: 'удовлетворение', satisfied: 'удовлетворение', victory: 'победа',
   love: 'любовь', affection: 'нежность', tenderness: 'нежность', tender: 'нежность', adoration: 'обожание', devotion: 'преданность', loyalty: 'верность', warmth: 'тепло',
-  cozy: 'уют', cosy: 'уют', comfort: 'уют', lust: 'страсть', desire: 'желание', passion: 'страсть', arousal: 'возбуждение', aroused: 'возбуждение', craving: 'жажда', hunger: 'голод', temptation: 'искушение',
+  cozy: 'уют', cosy: 'уют', comfort: 'уют', lust: 'страсть', desire: 'желание', 'strong desire': 'сильное желание', passion: 'страсть', arousal: 'возбуждение', aroused: 'возбуждение', craving: 'жажда', hunger: 'голод', temptation: 'искушение',
   obsession: 'одержимость', obsessed: 'одержимость', fixation: 'зацикленность', jealousy: 'ревность', jealous: 'ревность', envy: 'зависть', possessive: 'собственничество', possessiveness: 'собственничество',
   codependency: 'созависимость', attachment: 'привязанность', realization: 'прозрение', epiphany: 'озарение', clarity: 'ясность', understanding: 'понимание',
-  collapse: 'крах', despair: 'отчаяние', hopeless: 'безнадёжность', hopelessness: 'безнадёжность', devastation: 'опустошение', devastated: 'опустошение', emptiness: 'пустота', numb: 'оцепенение', numbness: 'оцепенение',
+  collapse: 'крах', despair: 'отчаяние', hopeless: 'безнадёжность', hopelessness: 'безнадёжность', devastation: 'сокрушение', devastated: 'сокрушение', emptiness: 'пустота', numb: 'оцепенение', numbness: 'оцепенение',
   disgust: 'отвращение', contempt: 'презрение', disdain: 'пренебрежение', disappointment: 'разочарование', disappointed: 'разочарование', betrayal: 'предательство',
   apathy: 'апатия', tired: 'усталость', exhaustion: 'изнеможение', exhausted: 'изнеможение', fatigue: 'усталость', boredom: 'скука', bored: 'скука',
   cold: 'холод', coldness: 'холодность', detached: 'отстранённость', detachment: 'отстранённость', indifference: 'безразличие', control: 'контроль', dominance: 'доминирование', power: 'власть',
   madness: 'безумие', insanity: 'безумие', paranoia: 'паранойя', confusion: 'смятение', confused: 'смятение', resolve: 'решимость', determination: 'решимость', determined: 'решимость', defiance: 'вызов',
-  thrill: 'азарт', adrenaline: 'адреналин', irony: 'ирония', sarcasm: 'сарказм', amusement: 'веселье', amused: 'веселье', playful: 'игривость', mischief: 'озорство',
+  thrill: 'азарт', adrenaline: 'адреналин', irony: 'ирония', sarcasm: 'сарказм', amusement: 'усмешка', amused: 'усмешка', playful: 'игривость', mischief: 'озорство',
   respect: 'уважение', admiration: 'восхищение', awe: 'трепет', curiosity: 'любопытство', curious: 'любопытство', intrigue: 'интерес', interest: 'интерес', surprise: 'удивление', shock: 'шок', shocked: 'шок',
   protective: 'защита', protection: 'защита', hope: 'надежда', hopeful: 'надежда', gratitude: 'благодарность', grateful: 'благодарность', vulnerability: 'уязвимость', vulnerable: 'уязвимость', loss: 'потеря',
   bittersweet: 'светлая грусть', neutral: 'ровно',
 };
-// Перевод слова модели: целиком, иначе по последнему знакомому слову
-// («quiet longing» — «томление»). Не знаем — имя листа.
-function настроениеПоРусски(сырое, тема) {
+// Подписи, которые у разных английских слов общие, а листы по словам выходили
+// разные: «тревога» у anxiety ложилась на лист паники, у unease — на обычный.
+const ЛИСТ_ПО_СЛОВУ = {
+  'тревога': 'panic', 'беспокойство': 'nervous', 'волнение': 'nervous', 'досада': 'irritation', 'обида': 'sad',
+  'блаженство': 'joy', 'веселье': 'joy', 'самодовольство': 'triumph', 'нежность': 'tenderness', 'тепло': 'love', 'уют': 'cozy', 'страсть': 'lust',
+  'ясность': 'realization', 'опустошение': 'apathy', 'пустота': 'apathy', 'паранойя': 'madness', 'вызов': 'thrill', 'трепет': 'respect', 'интерес': 'curiosity',
+  // Слова, у которых своего листа не было вовсе — запись выходила «ровной».
+  'усмешка': 'irony', 'озорство': 'irony', 'игривость': 'joy', 'удивление': 'curiosity', 'уязвимость': 'sad', 'потеря': 'sad', 'предательство': 'disappointment',
+};
+const словоИзСловаря = (w) => Object.hasOwn(НАСТРОЕНИЕ_ПО_РУССКИ, w);
+// Слово модели, по которому и подпись, и лист: целиком, иначе последнее
+// знакомое («quiet longing» — «longing»). Не знаем — ''.
+function знакомоеСлово(сырое) {
   const s = сырое.toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
-  if (НАСТРОЕНИЕ_ПО_РУССКИ[s]) return НАСТРОЕНИЕ_ПО_РУССКИ[s];
-  const слово = s.split(' ').reverse().find(w => НАСТРОЕНИЕ_ПО_РУССКИ[w]);
+  return словоИзСловаря(s) ? s : s.split(' ').reverse().find(словоИзСловаря) || '';
+}
+// Не знаем слова — имя листа.
+function настроениеПоРусски(сырое, тема) {
+  const слово = знакомоеСлово(сырое);
   return слово ? НАСТРОЕНИЕ_ПО_РУССКИ[слово] : тема.имя;
 }
 

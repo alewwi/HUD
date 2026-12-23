@@ -13,9 +13,9 @@
 // data-chat-target, что у строки списка чатов. Новые группы (кошелёк) —
 // просто ещё один элемент массива групп.
 
-import { escapeHtml, defeatWI } from '../utils.js?v=23.91.12';
-import { G_ICONS } from './icons.js?v=23.91.12';
-import { показатьЗаказ } from './delivery.js?v=23.91.12';
+import { escapeHtml, defeatWI } from '../utils.js?v=23.91.13';
+import { G_ICONS } from './icons.js?v=23.91.13';
+import { показатьЗаказ } from './delivery.js?v=23.91.13';
 
 const svg = (d, cls = '') => `<svg class="hud-shade-svg${cls}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ЗНАК = {

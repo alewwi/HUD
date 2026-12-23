@@ -9,15 +9,15 @@
 // «steps: дома, при папе; tooth: off-screen», а в окне — список вех словами:
 // отметили — вписали, как это было. Коды и «;» человек не видит.
 
-import { т } from './i18n.js?v=23.91.12';
-import { ВЕХИ, разобратьВехи } from './render/milestones.js?v=23.91.12';
-import { СВОИ_ФОРМЫ, часть, поле, эл, кнопка } from './block-edit-ui.js?v=23.91.12';
+import { т } from './i18n.js?v=23.91.13';
+import { ВЕХИ, разобратьВехи } from './render/milestones.js?v=23.91.13';
+import { СВОИ_ФОРМЫ, часть, поле, эл, кнопка } from './block-edit-ui.js?v=23.91.13';
 
 const КОДЫ = ВЕХИ.map(в => в[0]).join('|');
-const ДЛИНА = 150;
+
 // Слова игрока не должны стать второй вехой: «;», «|», строка и «, tooth:» — разделители поля.
 const чистые = (s) => String(s ?? '').replace(/[;|\n\r]+/g, ', ').replace(new RegExp(`,(\\s*(?:${КОДЫ})\\s*[:：])`, 'giu'), ' —$1')
-  .replace(/\s+/g, ' ').replace(/^[\s,:]+|[\s,]+$/g, '').slice(0, ДЛИНА).trim();
+  .replace(/\s+/g, ' ').replace(/^[\s,:]+|[\s,]+$/g, '').trim();
 const текстом = (v) => (Array.isArray(v) ? v.join('; ') : String(v ?? ''));
 const возрастом = (дней) => (дней < 60 ? `${Math.round(дней / 7)} ${т('нед.')}` : дней < 730 ? `${Math.round(дней / 30.4)} ${т('мес.')}` : `${(дней / 365.25).toFixed(1).replace(/\.0$/, '')} ${т('г.')}`);
 
@@ -45,7 +45,7 @@ export function формаВех(значение, { дней = NaN, веха = 
     let есть = !!з, закадром = !!(з && з.закадром);
     const ряд = эл('div', 'hud-be-ms');
     const слова = поле(з ? з.слова : '', { подсказка: 'Как это было: где, при ком…' });
-    слова.maxLength = ДЛИНА;
+
     слова.setAttribute('aria-label', т('Как это было'));
     const тело = эл('div', 'hud-be-ms-body');
     const флаг = эл('input');
