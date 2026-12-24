@@ -8,11 +8,11 @@
 // сообщения — защищённые куски: в «размеченном» тексте на их месте один знак, и правка через
 // него не перешагнёт. Поэтому и правка HUD между делом нашей не мешает.
 
-import { т } from './i18n.js?v=23.91.14-omega.1';
-import { hudБлоки, заглушкиHUD, маскаРассуждений } from './hud-block.js?v=23.91.14-omega.1';
-import { местаКуска } from './assistant-actions.js?v=23.91.14-omega.1';
-import { атрибутыТега, безПустыхРамок, МЕСТО } from './assistant-lore.js?v=23.91.14-omega.1';
-import { записатьВЖурнал, память, отпечаток, найтиСообщение } from './assistant-log.js?v=23.91.14-omega.1';
+import { т } from './i18n.js?v=23.91.15-omega.1';
+import { hudБлоки, заглушкиHUD, маскаРассуждений } from './hud-block.js?v=23.91.15-omega.1';
+import { местаКуска } from './assistant-actions.js?v=23.91.15-omega.1';
+import { атрибутыТега, безПустыхРамок, МЕСТО } from './assistant-lore.js?v=23.91.15-omega.1';
+import { записатьВЖурнал, память, отпечаток, найтиСообщение } from './assistant-log.js?v=23.91.15-omega.1';
 
 const копия = (v) => JSON.parse(JSON.stringify(v));
 

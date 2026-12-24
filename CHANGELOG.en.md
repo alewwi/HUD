@@ -4,6 +4,11 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.15-omega.1 — 2026-12-24
+
+- New: if the phone closed the page while a HUD card was open (usually for lack of memory), the HUD says so after the start and offers “No-effects mode”. Answer “Not now” and it will not ask for a week.
+- Changed: on iPhone and iPad, animations that stand still should no longer take up graphics memory. Before, they could make the page reload by itself while you were looking at a card. The look is the same, and a tap continues the motion from the same frame. This has not been tested on a real iPhone yet: if the page still reloads, please write.
+
 ## 23.91.14-omega.1 — 2026-12-24
 
 - A big check of the whole HUD: long chats, connection failures, phones, pictures, looks, security. Below is what was found and fixed.

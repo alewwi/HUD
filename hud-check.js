@@ -9,13 +9,13 @@
 // честно бывает 'empty', комментариев может не быть вовсе. Ложная тревога
 // здесь стоит лишнего запроса к модели, поэтому лучше промолчать.
 
-import { settings } from './settings.js?v=23.91.14-omega.1';
-import { extractHudBlock } from './hud-block.js?v=23.91.14-omega.1';
-import { HUDвКодах, непусто, внеСцены as ктоВнеСцены } from './hud-snapshot.js?v=23.91.14-omega.1';
-import { противоречияБыта } from './render/life.js?v=23.91.14-omega.1';
-import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.91.14-omega.1';
-import { полеВкл } from './deep-fields.js?v=23.91.14-omega.1';
-import { естьСлова } from './utils.js?v=23.91.14-omega.1';
+import { settings } from './settings.js?v=23.91.15-omega.1';
+import { extractHudBlock } from './hud-block.js?v=23.91.15-omega.1';
+import { HUDвКодах, непусто, внеСцены as ктоВнеСцены } from './hud-snapshot.js?v=23.91.15-omega.1';
+import { противоречияБыта } from './render/life.js?v=23.91.15-omega.1';
+import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.91.15-omega.1';
+import { полеВкл } from './deep-fields.js?v=23.91.15-omega.1';
+import { естьСлова } from './utils.js?v=23.91.15-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const МЕТКА = /<\s*new this turn\b[^>]*>/i;
