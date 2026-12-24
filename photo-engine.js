@@ -5,15 +5,17 @@
 // (photo-drawers.js). Наружу — тот же набор функций, что у social.js форка,
 // поэтому phone-image-gen.js не знает, кто рисует. Phone-ST остаётся одним из
 // вариантов настройки «Чем рисовать фото» (settings.photoDrawer).
-import { т } from './i18n.js?v=23.91.13-species.1';
-import { settings } from './settings.js?v=23.91.13-species.1';
-import { имяИгрока } from './phone-owner.js?v=23.91.13-species.1';
-import { генераторPhoneST } from './phone-st-link.js?v=23.91.13-species.1';
-import { ктоВКадре, решитьЛюдей, людиСнимка, вопросПромпта, разобратьПромпт, проверитьПромпт, текстИмён, безИмён, тотЖе, назван, вписанные } from './photo-prompt.js?v=23.91.13-species.1';
-import { людиСнимкаИзЧата } from './photo-origin.js?v=23.91.13-species.1';
-import { лимитПромпта, словПромпта, ЗАПАС_ПРОМПТА, профильФото, контекстФото, весСправки } from './photo-context.js?v=23.91.13-species.1';
-import { длинаОтветаТаверны } from './utils.js?v=23.91.13-species.1';
-import { расширенияКартинок, генераторТаверны, карточкиЧата, отменено } from './photo-drawers.js?v=23.91.13-species.1';
+import { т } from './i18n.js?v=23.91.14-species.1';
+import { settings } from './settings.js?v=23.91.14-species.1';
+import { профильПропал, профильГотов } from './profile-guard.js?v=23.91.14-species.1';
+import { понятнаяОшибка } from './hud-diagnostics.js?v=23.91.14-species.1';
+import { имяИгрока } from './phone-owner.js?v=23.91.14-species.1';
+import { генераторPhoneST } from './phone-st-link.js?v=23.91.14-species.1';
+import { ктоВКадре, решитьЛюдей, людиСнимка, вопросПромпта, разобратьПромпт, проверитьПромпт, текстИмён, безИмён, тотЖе, назван, вписанные } from './photo-prompt.js?v=23.91.14-species.1';
+import { людиСнимкаИзЧата } from './photo-origin.js?v=23.91.14-species.1';
+import { лимитПромпта, словПромпта, ЗАПАС_ПРОМПТА, профильФото, контекстФото, весСправки } from './photo-context.js?v=23.91.14-species.1';
+import { длинаОтветаТаверны } from './utils.js?v=23.91.14-species.1';
+import { расширенияКартинок, генераторТаверны, карточкиЧата, отменено } from './photo-drawers.js?v=23.91.14-species.1';
 
 // index.js отдаёт загрузку regen.js: запрос к модели идёт той же дорогой, что
 // перегенерация HUD, — свой профиль, профиль HUD или подключение Таверны.
@@ -47,6 +49,13 @@ export const режимФото = (s = settings) => (РИСОВАЛЬЩИКИ.in
 async function спроситьМодель(содержимое, signal) {
   const ctx = контекст();
   if (!ctx || !загрузитьПерегенерацию) throw new Error(т('HUD ещё загружается, попробуйте через пару секунд'));
+  for (const ключ of ['photoProfileId', 'regenProfileId']) {
+    // Промпт для фото пишет свой профиль, а без него — модель HUD: её профиль спрашиваем, только если дошло до неё.
+    if (ключ === 'regenProfileId' && settings.photoProfileId) break;
+    if (!профильПропал(ключ)) continue;
+    const готов = await профильГотов(ключ);
+    if (готов !== true) throw Object.assign(отменено(), { кПрофилюФото: готов === 'настройки' && ключ === 'photoProfileId' });
+  }
   const рег = await загрузитьПерегенерацию();
   const отмена = new AbortController(), стоп = () => отмена.abort();
   if (signal?.aborted) throw отменено();
@@ -59,12 +68,13 @@ async function спроситьМодель(содержимое, signal) {
     const итог = await рег.запросКМодели({ stContext: ctx, сообщения: [{ role: 'user', content: содержимое }], лимит: лимитПромпта() || длинаОтветаТаверны(ctx) || ЗАПАС_ПРОМПТА, профиль: профильФото(ctx), отмена, живой, повторЕсли: data => !!рег.обрывПоЛимиту?.(data) });
     if (signal?.aborted) throw отменено();
     // Недописанный промпт рисовать нельзя: потеряется половина кадра, а картинка платная.
-    if (итог.оборвался) throw new Error(т('Текстовая модель не дописала промпт: кончился лимит токенов. Поднять его можно в «Кто пишет промпт». Запрос картинки не отправлен.'));
+    if (итог.оборвался) throw Object.assign(new Error(т('Текстовая модель не дописала промпт: кончился лимит токенов. Поднять его можно в «Кто пишет промпт». Запрос картинки не отправлен.')), { своя: true });
     return String(итог.текст || '');
   } catch (e) {
     if (signal?.aborted) throw отменено();
     if (вышлоВремя) throw new Error(т('Текстовая модель не ответила вовремя. Запрос картинки не отправлен.'));
-    throw e;
+    if (e?.своя) throw e;
+    throw new Error(т('Текстовая модель не написала промпт, картинка не заказана.') + ' ' + понятнаяОшибка(e));
   } finally { clearTimeout(молчание); signal?.removeEventListener('abort', стоп); }
 }
 

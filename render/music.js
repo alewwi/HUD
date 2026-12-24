@@ -17,23 +17,25 @@
 // версии HUD, и сохраняется в файле чата. Запрос идёт с флагом
 // window.__tavernOSHudSkipInject: инструкция HUD в него не попадает.
 
-import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.13-species.1';
-import { строкаЗнаков, вПределах, показатьЗнаки, принятьПредел } from './char-limit.js?v=23.91.13-species.1';
-import { settings, темаВида } from '../settings.js?v=23.91.13-species.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.13-species.1';
-import { parseHUDComplex } from '../hud-parser.js?v=23.91.13-species.1';
-import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.91.13-species.1';
-import { hudHasCombat } from './combat.js?v=23.91.13-species.1';
-import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.91.13-species.1';
-import { английский } from '../i18n.js?v=23.91.13-species.1';
-import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.91.13-species.1';
-import { ключСообщения } from '../chronicle.js?v=23.91.13-species.1';
+import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.14-species.1';
+import { строкаЗнаков, вПределах, показатьЗнаки, принятьПредел } from './char-limit.js?v=23.91.14-species.1';
+import { понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.14-species.1';
+import { settings, темаВида } from '../settings.js?v=23.91.14-species.1';
+import { профильПропал, можноСпросить } from '../profile-guard.js?v=23.91.14-species.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.14-species.1';
+import { parseHUDComplex } from '../hud-parser.js?v=23.91.14-species.1';
+import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.91.14-species.1';
+import { hudHasCombat } from './combat.js?v=23.91.14-species.1';
+import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.91.14-species.1';
+import { английский } from '../i18n.js?v=23.91.14-species.1';
+import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.91.14-species.1';
+import { ключСообщения } from '../chronicle.js?v=23.91.14-species.1';
 import { норм, нормНазв, ключТрека, вСписке, переключить, безЗапрещённых, строкиВкуса, языкПесен, правилоЯзыка, мемныйРежим, правилоМемов,
-  библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.91.13-species.1';
-import { станцииСцены } from './music-radio.js?v=23.91.13-species.1';
-import { записиКниг } from './lore-share.js?v=23.91.13-species.1';
-import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.91.13-species.1';
-import { сохранитьЧат as сохранитьНаверняка } from '../chat-save.js?v=23.91.13-species.1';
+  библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.91.14-species.1';
+import { станцииСцены } from './music-radio.js?v=23.91.14-species.1';
+import { записиКниг } from './lore-share.js?v=23.91.14-species.1';
+import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.91.14-species.1';
+import { сохранитьЧат as сохранитьНаверняка } from '../chat-save.js?v=23.91.14-species.1';
 
 export { музыкаХода, норм, нормНазв };
 
@@ -683,7 +685,7 @@ async function собратьКонтекстМузыки(ctx, chat, индек�
   let карточка = null, персона = '';
   if (нуженПомощник) {
     try {
-      const A = await import('./assistant.js?v=23.91.13-species.1');
+      const A = await import('./assistant.js?v=23.91.14-species.1');
       if (settings.musicIncludeCard === true) карточка = A.карточкаПерсонажа(ctx);
       if (settings.musicIncludePersona === true) персона = A.персонаИгрока(ctx);
     } catch (e) { console.warn('[TavernOS HUD] музыка: карточка и персона', e); }
@@ -737,15 +739,20 @@ async function спросить(ctx, system, user, отмена) {
   const ждать = Math.max(0, Math.min(3600, parseInt(settings.musicTimeout ?? 120, 10) || 0)) * 1000;
   window.__tavernOSHudSkipInject = (window.__tavernOSHudSkipInject || 0) + 1;
   let таймер = 0;
+  // Вышло время — обрываем и сам запрос: иначе провайдер дописывал бы ответ, который никто не ждёт.
+  const молчит = new AbortController(), стоп = () => молчит.abort();
+  отмена.signal.addEventListener('abort', стоп, { once: true });
+  if (отмена.signal.aborted) стоп();
   try {
     return await Promise.race([
-      отправить(ctx, system, user, отмена.signal),
-      ...(ждать ? [new Promise((_, reject) => { таймер = setTimeout(() => reject(new Error('модель молчит дольше ' + ждать / 1000 + ' с')), ждать); })] : []),
+      отправить(ctx, system, user, молчит.signal),
+      ...(ждать ? [new Promise((_, reject) => { таймер = setTimeout(() => { reject(new Error('модель молчит дольше ' + ждать / 1000 + ' с')); молчит.abort(); }, ждать); })] : []),
       new Promise((_, reject) => отмена.signal.addEventListener('abort', () => reject(new Error('отменено')), { once: true })),
     ]);
   } finally {
     // Ответ пришёл — таймер ожидания больше не нужен.
     clearTimeout(таймер);
+    отмена.signal.removeEventListener('abort', стоп);
     window.__tavernOSHudSkipInject = Math.max(0, (window.__tavernOSHudSkipInject || 1) - 1);
   }
 }
@@ -789,6 +796,7 @@ export async function подобратьМузыку(индекс, { вручн�
   const нужно = (Array.isArray(части) && части.length ? части : ЧАСТИ_МУЗЫКИ).filter(ч => ЧАСТИ_МУЗЫКИ.includes(ч) && (ч !== 'phone' || владелец));
   if (!нужно.length) return;
   const частично = нужно.length < (владелец ? 3 : 2);
+  if (профильПропал('musicProfileId') && (!await можноСпросить('musicProfileId', { авто: !вручную }) || ключХода(контекст(), индекс, message) !== ключ || идут.has(ключ))) return;
   const былоУХода = музыкаХода(message);
 
   const отмена = new AbortController();
@@ -865,7 +873,7 @@ export async function подобратьМузыку(индекс, { вручн�
   } catch (e) {
     if (!отмена.signal.aborted) {
       console.warn('[TavernOS HUD] музыка не подобралась:', e);
-      ошибки.set(ключ, e && e.message ? e.message : String(e));
+      ошибки.set(ключ, понятнаяОшибка(e));
     }
   } finally {
     идут.delete(ключ);
@@ -1211,7 +1219,7 @@ export function полосаМузыки(индекс, { chat = null, откры
   const номерТекущего = радио || фон ? игра.i : текущий ? (группаТекущего === 'c' ? вСцене : саундтрек).indexOf(текущий) : -1;
   const подпись = занято ? 'Подбираю: ' + занятыЧасти.map(ч => ИМЕНА_ЧАСТЕЙ[ч]).join(', ')
     : ошибка ? 'Не получилось' : радио ? 'Радио в сцене' : фон ? 'Фон сцены' : текущий ? (вСцене.includes(текущий) ? 'Звучит в сцене' : 'Сейчас играет') : 'Музыка сцены';
-  const заглавие = радио ? радио.a : текущий ? текущий.t : ошибка ? обрезать(ошибка, 120) : занято ? 'Подбираю музыку…' : 'Подобрать музыку к сцене';
+  const заглавие = радио ? радио.a : текущий ? текущий.t : ошибка ? ошибка : занято ? 'Подбираю музыку…' : 'Подобрать музыку к сцене';
   const метка = м && м.label;
   return `<div class="hud-music is-${вид}${состояние}" data-mesid="${i}">`
     + `<div class="hud-music-bar" role="button" tabindex="0" data-mu="open" aria-expanded="${открыта}" title="Показать плейлист">`
@@ -1933,6 +1941,7 @@ export async function создатьПлейлист(индекс, владел�
   const з = записьВладельца(б, владелец, true);
   const пл = id ? з.playlists.find(п => п && п.id === id) : null;
   if (id && !пл) return;
+  if (профильПропал('musicProfileId') && (!await можноСпросить('musicProfileId') || контекст()?.chatMetadata !== ctx.chatMetadata || идутПлейлисты.has(владелец))) return;
   const тема = пл ? (пл.theme || '') : String(темыПлейлистов.get(владелец) || '').trim();
   const отмена = new AbortController();
   идутПлейлисты.set(владелец, { отмена, что: пл ? 'more' : 'new', id });

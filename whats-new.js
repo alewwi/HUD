@@ -5,9 +5,9 @@
 // вести руками и он бы отставал. Настройка whatsNewAuto выключает показ сам по
 // себе, кнопка в настройках открывает окно в любой момент.
 
-import { settings } from './settings.js?v=23.91.13-species.1';
-import { английский, т } from './i18n.js?v=23.91.13-species.1';
-import { escapeHtml } from './utils.js?v=23.91.13-species.1';
+import { settings } from './settings.js?v=23.91.14-species.1';
+import { английский, т } from './i18n.js?v=23.91.14-species.1';
+import { escapeHtml } from './utils.js?v=23.91.14-species.1';
 
 const ПОЛНЫХ_ВЕРСИЙ = 6;     // столько новых версий раскрыто сразу, если пропущено много
 const ВЕРСИЙ_В_ОКНЕ = 40;    // остальная история — свёрнутыми строками
@@ -131,12 +131,41 @@ export async function показатьЧтоНового(виденная = '') 
   }
 }
 
+/** Самый первый запуск: с чего начать. Список изменений новичку ни о чём не говорит. */
+function показатьПриветствие() {
+  if (открыто) return false;
+  открыто = true;
+  const overlay = document.createElement('div');
+  overlay.className = 'hud-modal-overlay hud-whatsnew-overlay';
+  const шаг = (имя, текст) => `<li><b>${escapeHtml(т(имя))}</b>${escapeHtml(т(текст))}</li>`;
+  overlay.innerHTML = `<div class="hud-modal hud-whatsnew hud-welcome" role="dialog" aria-modal="true" aria-label="${escapeHtml(т('HUD установлен'))}">
+    <div class="hud-modal-head">${escapeHtml(т('HUD установлен'))}</div>
+    <div class="hud-modal-body" data-i18n-skip><ol>
+      ${шаг('Напишите персонажу', 'Под ответом появится карточка: где вы, кто рядом, что они чувствуют. Нажмите на неё, чтобы раскрыть.')}
+      ${шаг('Старый чат? Нажмите «Создать HUD»', 'Кнопка стоит под последним ответом, если карточки в нём нет.')}
+      ${шаг('Слишком много или дорого — убавьте', 'Расширения → TavernOS HUD → «Быстрый старт»: размер HUD, сцены 18+ (сейчас включены), язык и модель.')}
+    </ol></div>
+    <div class="hud-wn-foot">
+      <button type="button" class="hud-welcome-guide">${escapeHtml(т('Открыть гайд'))}</button>
+      <button type="button" class="hud-wn-close">${escapeHtml(т('Понятно'))}</button>
+    </div>
+  </div>`;
+  const закрыть = () => { открыто = false; overlay.remove(); document.removeEventListener('keydown', поКлавише, true); };
+  const поКлавише = (e) => { if (e.key === 'Escape') { e.stopPropagation(); закрыть(); } };
+  document.addEventListener('keydown', поКлавише, true);
+  overlay.querySelector('.hud-wn-close').addEventListener('click', закрыть);
+  overlay.querySelector('.hud-welcome-guide').addEventListener('click', () => { закрыть(); void import('./guide.js?v=23.91.14-species.1').then(м => м.показатьГайд()); });
+  document.body.appendChild(overlay);
+  overlay.querySelector('.hud-wn-close').focus({ preventScroll: true });
+  return true;
+}
+
 /** При запуске: версия сменилась — показать один раз. Не загрузилось — покажем в следующий запуск. */
 export async function проверитьЧтоНового(версия, сохранитьНастройки) {
   if (typeof сохранитьНастройки === 'function') сохранить = сохранитьНастройки;
   if (!/^\d+(?:\.\d+)+(?:-[0-9A-Za-z.]+)?$/.test(String(версия || '')) || settings.lastSeenVersion === версия) return;
   const виденная = settings.lastSeenVersion || '';
-  if (settings.whatsNewAuto !== false && !(await показатьЧтоНового(виденная))) return;
+  if (settings.whatsNewAuto !== false && !(виденная ? await показатьЧтоНового(виденная) : показатьПриветствие())) return;
   settings.lastSeenVersion = версия;
   сохранить();
 }

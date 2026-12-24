@@ -13,13 +13,14 @@
 //   • «В файл» и «Из файла» — обмен анкетами: собрал вид — отдал другим.
 // Формат анкеты — species.js (нормализовать).
 
-import { settings } from './settings.js?v=23.91.13-species.1';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from './utils.js?v=23.91.13-species.1';
-import { подписьТокенов } from './render/token-note.js?v=23.91.13-species.1';
-import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА, ЧАСТИ_ЭТАПА, строкиСамочувствия, человеческаяФаза } from './species.js?v=23.91.13-species.1';
-import { превьюВида } from './render/species-block.js?v=23.91.13-species.1';
-import { подключитьСтили } from './css-loader.js?v=23.91.13-species.1';
-import { т } from './i18n.js?v=23.91.13-species.1';
+import { settings } from './settings.js?v=23.91.14-species.1';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from './utils.js?v=23.91.14-species.1';
+import { подписьТокенов } from './render/token-note.js?v=23.91.14-species.1';
+import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА, ЧАСТИ_ЭТАПА, строкиСамочувствия, человеческаяФаза } from './species.js?v=23.91.14-species.1';
+import { превьюВида } from './render/species-block.js?v=23.91.14-species.1';
+import { можноСпросить } from './profile-guard.js?v=23.91.14-species.1';
+import { подключитьСтили } from './css-loader.js?v=23.91.14-species.1';
+import { т } from './i18n.js?v=23.91.14-species.1';
 
 let основа = null;
 const список = () => { if (!Array.isArray(settings.speciesProfiles)) settings.speciesProfiles = []; return settings.speciesProfiles; };
@@ -140,9 +141,9 @@ function анкета(с) {
         ${полеСверху('name', 'Название', `<input type="text" class="text_pole" id="spe-i-name" data-f="name" maxlength="40" value="${escapeHtml(с.name || '')}" placeholder="например, Химеры">`)}
         ${полеСверху('word', 'Слово для модели', `<input type="text" class="text_pole" id="spe-i-word" data-f="word" maxlength="24" value="${escapeHtml(с.word || '')}" placeholder="chimera">`)}
         ${полеСверху('color', 'Цвет', `<select class="hud-theme-select-input" id="spe-i-color" data-f="color">${опции(ЦВЕТА_ВИДА, с.color || '')}</select>`)}
-        ${полеСверху('names', 'Кто этого вида', `<input type="text" class="text_pole" id="spe-i-names" data-f="names" maxlength="300" value="${escapeHtml(с.names || '')}" placeholder="имена через запятую">`)}
+        ${полеСверху('names', 'Кто этого вида', `<input type="text" class="text_pole" id="spe-i-names" data-f="names" value="${escapeHtml(с.names || '')}" placeholder="имена через запятую">`)}
       </div>
-      ${полеСверху('hint', 'Коротко о виде', `<textarea class="text_pole" id="spe-i-hint" data-f="hint" rows="2" maxlength="600" placeholder="например: двуногие с крыльями; в полной форме — кладка яиц">${escapeHtml(с.hint || '')}</textarea>`)}`);
+      ${полеСверху('hint', 'Коротко о виде', `<textarea class="text_pole" id="spe-i-hint" data-f="hint" rows="2" placeholder="например: двуногие с крыльями; в полной форме — кладка яиц">${escapeHtml(с.hint || '')}</textarea>`)}`);
   const цикл = раздел(2, 'Цикл', 'Когда вид может зачать и как часто.', `
       ${полеВРяд('every', 'Весь цикл повторяется раз в', `<input type="number" class="text_pole spe-n" id="spe-i-every" data-f="cycle.every.n" min="0.1" max="999" step="0.5" inputmode="decimal" value="${escapeHtml(String(ц.every?.n ?? 1))}"><select class="hud-theme-select-input" data-f="cycle.every.unit" aria-label="Единица">${опции(ЕДИНИЦЫ_ВИДА, ц.every?.unit || 'years')}</select>`)}
       <div class="spe-group">
@@ -158,7 +159,7 @@ function анкета(с) {
         ${полеГалка('early', 'Плодная фаза может прийти раньше, если условия хорошие', галка('cycle.early.on', ц.early.on))}
         <div class="spe-ticks">${УСЛОВИЯ_ВИДА.map(([к, имя, пояснение]) => `<label class="spe-chip" title="${escapeHtml(пояснение)}"><input type="checkbox" data-need="${к}"${нужно.has(к) ? ' checked' : ''}>${escapeHtml(имя)}</label>`).join('')}</div>
       </div>
-      ${полеСверху('signs', 'Признаки плодной фазы', `<textarea class="text_pole" id="spe-i-signs" data-f="conceive.signs" rows="2" maxlength="300" placeholder="например: жар, ломота, хвост сам поднимается">${escapeHtml(з.signs || '')}</textarea>`)}`,
+      ${полеСверху('signs', 'Признаки плодной фазы', `<textarea class="text_pole" id="spe-i-signs" data-f="conceive.signs" rows="2" placeholder="например: жар, ломота, хвост сам поднимается">${escapeHtml(з.signs || '')}</textarea>`)}`,
     { справа: `<label class="spe-switch"><input type="checkbox" data-f="cycle.on"${циклВкл ? ' checked' : ''}><span>есть</span></label>`, ключ: 'cycleOn', выкл: !циклВкл });
   const зачатие = раздел(3, 'Зачатие', 'Сколько зародышей и что считается попыткой.', `
       <div class="spe-group">
@@ -169,7 +170,7 @@ function анкета(с) {
       <div class="spe-group spe-try">
         <div class="spe-group-t">Попытка</div>
         ${полеВРяд('when', 'Что считается попыткой', `<select class="hud-theme-select-input" id="spe-i-when" data-f="conceive.when">${опции([['any', 'любая близость'], ['cond', 'только при условии']], поУсловию ? 'cond' : 'any')}</select>`)}
-        <div class="spe-cond"${поУсловию ? '' : ' hidden'}>${полеСверху('cond', 'Условие', `<input type="text" class="text_pole" id="spe-i-cond" data-f="conceive.cond" maxlength="160" value="${escapeHtml(з.cond || '')}" placeholder="например: оргазм в эструсе, стенки зафиксировали узел">`)}</div>
+        <div class="spe-cond"${поУсловию ? '' : ' hidden'}>${полеСверху('cond', 'Условие', `<input type="text" class="text_pole" id="spe-i-cond" data-f="conceive.cond" value="${escapeHtml(з.cond || '')}" placeholder="например: оргазм в эструсе, стенки зафиксировали узел">`)}</div>
         ${полеГалка('once', 'Решает одна попытка за плодную фазу', галка('conceive.once', з.once))}
         ${полеГалка('endOnTry', 'Плодная фаза кончается сразу после попытки', галка('conceive.endOnTry', з.endOnTry))}
       </div>
@@ -188,7 +189,7 @@ function анкета(с) {
       <div class="spe-lab spe-group-t"><span>Как читать этапы</span>${вопрос('stages')}</div>${пояснение('stages')}
       <button type="button" class="hud-theme-act" data-act="add-path">➕ Добавить путь</button>`, { ключ: 'paths' });
   const ещё = раздел(6, 'Что ещё знать модели', 'Всё остальное — коротко.', `
-      <textarea class="text_pole" id="spe-i-notes" data-f="notes" rows="3" maxlength="600" placeholder="уход за потомством, формы тела, обычаи" aria-label="Что ещё знать модели">${escapeHtml(с.notes || '')}</textarea>`, { ключ: 'notes' });
+      <textarea class="text_pole" id="spe-i-notes" data-f="notes" rows="3" placeholder="уход за потомством, формы тела, обычаи" aria-label="Что ещё знать модели">${escapeHtml(с.notes || '')}</textarea>`, { ключ: 'notes' });
   return `<div class="spe-form">${кто}${цикл}${зачатие}${пути}${разделСамочувствия(с, 5)}${ещё}</div>`;
 }
 
@@ -214,7 +215,6 @@ const путиЧувств = (с) => (Array.isArray(с?.paths) ? с.paths.slice(
 const естьЧерновик = (с) => фазыЧувств(с).some(ф => ф && ф.feelDraft !== undefined)
   || путиЧувств(с).some(п => этапыЧувств(п).some(э => э && э.feelDraft !== undefined));
 /** Признаки строками, целиком, пока влезают в предел поля (600 у фазы, 400 у части этапа). */
-const вПредел = (текст, предел) => { let итог = ''; for (const s of String(текст || '').split('\n')) { const след = итог ? итог + '\n' + s : s; if (след.length > предел) break; итог = след; } return итог; };
 // Что HUD подсказывает в пустой фазе или этапе.
 const пустоФазы = (ф) => (человеческаяФаза(ф || {}) ? ПУСТО_КАК_У_ЧЕЛОВЕКА : ПУСТО_БЕЗ_ПОДСКАЗОК);
 const пустоЭтапа = (э) => (э && э.kind === 'incubate' ? ПУСТО_БЕЗ_ПОДСКАЗОК : ПУСТО_КАК_У_ЧЕЛОВЕКА);
@@ -238,7 +238,7 @@ function пунктФазы(ф, i) {
   return `<div class="spe-feel-item ${ф.bleed ? 'is-bleed' : ф.fertile ? 'is-fertile' : 'is-plain'}${черн && текстФ !== String(ф.feel ?? '') ? ' is-new' : ''}" data-feel-phase="${i}">
       ${головаЧувств(id, i + 1, имя, `${ф.len?.n ?? 1} ${единица(ф.len?.unit || 'weeks')}`, строкиСамочувствия(текстФ), пустоФазы(ф))}
       <div class="spe-feel-body" id="${id}"><div><div class="spe-feel-in">
-        <textarea class="text_pole" data-feel="feel" rows="4" maxlength="600" aria-label="${escapeHtml('Самочувствие: ' + имя)}" placeholder="признак на строку, например: днём клонит в сон">${escapeHtml(текстФ)}</textarea>
+        <textarea class="text_pole" data-feel="feel" rows="4" aria-label="${escapeHtml('Самочувствие: ' + имя)}" placeholder="признак на строку, например: днём клонит в сон">${escapeHtml(текстФ)}</textarea>
       </div></div></div>
     </div>`;
 }
@@ -255,7 +255,7 @@ function пунктЭтапа(э, i, j) {
       ${головаЧувств(id, j + 1, имя, срок, строки, пустоЭтапа(э))}
       <div class="spe-feel-body" id="${id}"><div><div class="spe-feel-in">
         <div class="spe-feel-parts" role="tablist" aria-label="Часть этапа">${ЧАСТИ_ЭТАПА.map(([к, часть], x) => `<button type="button" role="tab" class="spe-feel-part${x === 0 ? ' is-on' : ''}${строкиСамочувствия(ч[к]).length ? ' is-full' : ''}" data-part="${к}" aria-selected="${x === 0}" aria-controls="${id}-${к}" tabindex="${x === 0 ? 0 : -1}"><span class="spe-feel-pdot" aria-hidden="true"></span>${часть}</button>`).join('')}</div>
-        ${ЧАСТИ_ЭТАПА.map(([к, часть], x) => `<textarea class="text_pole" id="${id}-${к}" role="tabpanel" data-feel="${к}" rows="4" maxlength="400" aria-label="${escapeHtml(`Самочувствие: ${имя}, ${часть}`)}" placeholder="${x === 0 ? 'признак на строку; заполните одно начало — оно на весь этап' : 'пусто — возьмёт соседнюю часть'}"${x ? ' hidden' : ''}>${escapeHtml(ч[к])}</textarea>`).join('')}
+        ${ЧАСТИ_ЭТАПА.map(([к, часть], x) => `<textarea class="text_pole" id="${id}-${к}" role="tabpanel" data-feel="${к}" rows="4" aria-label="${escapeHtml(`Самочувствие: ${имя}, ${часть}`)}" placeholder="${x === 0 ? 'признак на строку; заполните одно начало — оно на весь этап' : 'пусто — возьмёт соседнюю часть'}"${x ? ' hidden' : ''}>${escapeHtml(ч[к])}</textarea>`).join('')}
       </div></div></div>
     </div>`;
 }
@@ -272,7 +272,7 @@ function разделСамочувствия(с, n) {
   const черн = естьЧерновик(с);
   return раздел(n, 'Самочувствие', 'Что вид чувствует в каждой фазе и на каждом этапе.', `
       <div class="spe-feel-gen">
-        ${полеСверху('feelNote', 'Пожелания для модели', `<textarea class="text_pole" id="spe-i-feelNote" data-f="feelNote" rows="2" maxlength="400" placeholder="например: без тошноты; в эструсе — жар и беспокойство; в конце вынашивания тянет вить гнездо">${escapeHtml(с.feelNote || '')}</textarea>`)}
+        ${полеСверху('feelNote', 'Пожелания для модели', `<textarea class="text_pole" id="spe-i-feelNote" data-f="feelNote" rows="2" placeholder="например: без тошноты; в эструсе — жар и беспокойство; в конце вынашивания тянет вить гнездо">${escapeHtml(с.feelNote || '')}</textarea>`)}
         ${строкаПодключения('<button type="button" class="hud-theme-act spe-feel-go" data-act="feel-gen">✨ Придумать самочувствие</button>', 'Кто придумывает')}
         <div class="hud-modal-note spe-feel-state" role="status" hidden></div>
       </div>
@@ -484,6 +484,12 @@ export function открытьОкно() {
     if (!с) return;
     const в = нормализовать(с, выбран);
     const фазы = в.cycle.on ? в.cycle.phases : [];
+    // «Как у HUD», а профиль HUD удалён: сначала спрашиваем, как и весь HUD.
+    if (String(settings.speciesLoreProfile || 'hud') === 'hud') {
+      const можно = await можноСпросить('regenProfileId', { список: [...overlay.querySelectorAll('.spe-lore-profile')].find(у => у.offsetParent) });
+      if (!можно || !overlay.isConnected || отменаЧувств) return;
+      if (список()[выбран] !== с) return;
+    }
     // Куда лягут признаки — по ссылкам на момент запроса: пока модель думает,
     // фазы и этапы могут переставить, удалить или добавить.
     const целиФаз = в.cycle.on ? фазыЧувств(с) : [];
@@ -513,8 +519,8 @@ export function открытьОкно() {
       // Фазы выключенного цикла модели не уходили — и черновика у них нет.
       const записи = [];
       if (итог) {
-        итог.phases.forEach((t, i) => { const ф = целиФаз[i]; if (t && ф && typeof ф === 'object') записи.push([ф, вПредел(t, 600)]); });
-        итог.paths.forEach((ст, i) => ст.forEach((ч, j) => { const э = целиЭтапов[i]?.[j]; if (ч && э && typeof э === 'object') записи.push([э, { early: вПредел(ч.early, 400), mid: вПредел(ч.mid, 400), late: вПредел(ч.late, 400) }]); }));
+        итог.phases.forEach((t, i) => { const ф = целиФаз[i]; if (t && ф && typeof ф === 'object') записи.push([ф, t]); });
+        итог.paths.forEach((ст, i) => ст.forEach((ч, j) => { const э = целиЭтапов[i]?.[j]; if (ч && э && typeof э === 'object') записи.push([э, { early: ч.early || '', mid: ч.mid || '', late: ч.late || '' }]); }));
       }
       if (!записи.length) throw new Error('модель ответила не списком признаков');
       // Новый черновик заменяет прежний целиком — два запроса не смешиваются.
@@ -612,7 +618,7 @@ export function открытьОкно() {
     if (act === 'export') return выгрузить(с);
     if (act === 'lore') return панельЛора();
     if (act === 'delete' && с) {
-      const { уверены } = await import('./confirm-erase.js?v=23.91.13-species.1');
+      const { уверены } = await import('./confirm-erase.js?v=23.91.14-species.1');
       if (!await уверены({ что: с.name || 'этот вид', текст: 'Анкета пропадёт; у этого вида в карточках снова станет человеческая биология.' })) return;
       settings.speciesProfiles = список().filter(x => x !== с);
       показать(); сохранить(); return;
@@ -625,7 +631,7 @@ export function открытьОкно() {
       return;
     }
     if (act === 'feel-drop') {
-      const { уверены } = await import('./confirm-erase.js?v=23.91.13-species.1');
+      const { уверены } = await import('./confirm-erase.js?v=23.91.14-species.1');
       if (!await уверены({ что: 'черновик самочувствия', текст: 'Признаки, которые предложила модель, пропадут. Принятое раньше останется.' })) return;
       принятьЧувства(с, false); показать(); сохранить();
       return;
@@ -732,6 +738,12 @@ export function открытьОкно() {
       if (отменаГенерации) { отменаГенерации.abort(); return; }
       const лор = п.querySelector('.spe-lore-text').value.trim();
       if (!лор) { основа?.showHudToast?.('error', 'Нечего разбирать', 'Сначала вставьте текст о виде.'); return; }
+      // «Как у HUD», а профиль HUD удалён: сначала спрашиваем, как и весь HUD.
+      if (String(settings.speciesLoreProfile || 'hud') === 'hud') {
+        const можно = await можноСпросить('regenProfileId', { список: п.querySelector('.spe-lore-profile') });
+        if (!можно || !overlay.isConnected || отменаГенерации) return;
+        заполнить();
+      }
       const ctx = window.SillyTavern?.getContext?.();
       const куда = подключениеЛора(ctx);
       if (куда.ошибка) { основа?.showHudToast?.('error', 'Подключение не найдено', куда.ошибка); заполнить(); return; }
@@ -998,7 +1010,7 @@ async function загрузитьЛорбук(имя) {
 // Этот чат: поля карточек (в группе — участников) и все книги, которые HUD
 // читает для чата (книга чата и карточки, встроенные, глобальные, книги HUD).
 async function записиЧата() {
-  const { подтянутьЛор, записиЛора } = await import('./render/canon.js?v=23.91.13-species.1');
+  const { подтянутьЛор, записиЛора } = await import('./render/canon.js?v=23.91.14-species.1');
   try { await подтянутьЛор({ заново: true }); } catch (_) { /* без лорбуков — только карточки */ }
   const ctx = window.SillyTavern?.getContext?.();
   const карточки = Array.isArray(ctx?.characters) ? ctx.characters : [];

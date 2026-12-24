@@ -319,7 +319,7 @@
 :root.hud-sa-noir .hud-os-card .hud-header:not(.has-banner) .hud-avatar { filter: grayscale(1) contrast(1.15); border-radius: 2px !important; }
 :root.hud-sa-noir .hud-os-card .hud-header:not(.has-banner) .hud-avatar-placeholder { border-radius: 2px !important; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .2) 0 1px, transparent 1px 8px), #2a2a2a !important; }
 :root.hud-sn-noir .hud-os-card .hud-header-text { flex-wrap: wrap; flex: 1 1 auto !important; min-width: 0; }
-:root.hud-sn-noir .hud-os-card .hud-header-text .hud-scene-n { display: block; flex: none; align-self: stretch; width: auto !important; min-width: 0; height: auto !important; margin: 3px 0 0; }
+:root.hud-sn-noir .hud-os-card .hud-header-text .hud-scene-n { display: block; flex: none; align-self: stretch; width: auto !important; min-width: 0; max-width: 100%; height: auto !important; margin: 3px 0 0; }
 :root.hud-sn-noir .hud-os-card .hud-header-text .hud-scene-n::before { content: 'ДЕЛО № 0417 · ' var(--hud-dateline, ''); position: static; display: inline-block; padding: 1px 8px; background: #111; color: #e8e8e8; border: 1px solid #555; font: calc(10.5px * var(--hud-fs, 1))/1.4 'Courier New', monospace; letter-spacing: .12em; white-space: nowrap; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
 :root.hud-sh-noir:not(.hud-sh-img) .hud-os-card .hud-header > .hud-scene-h::before {
   content: 'СЕКРЕТНО'; right: 140px; top: -4px; padding: 3px 10px; border: 2.5px solid #b3121b; border-radius: 3px; color: #b3121b; rotate: -10deg; opacity: .8;

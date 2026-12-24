@@ -23,8 +23,8 @@
 // settings.speciesProfiles = [профиль], формат — нормализовать() ниже. Тот же
 // формат — в файле для обмена (species-ui.js) и в ответе модели «из лора».
 
-import { режимВидов } from './species-chat.js?v=23.91.13-species.1';
-import { settings } from './settings.js?v=23.91.13-species.1';
+import { режимВидов } from './species-chat.js?v=23.91.14-species.1';
+import { settings } from './settings.js?v=23.91.14-species.1';
 
 export const ДЕНЬ = 864e5;
 export const МС_ЕДИНИЦЫ = { days: ДЕНЬ, weeks: 7 * ДЕНЬ, months: 30.44 * ДЕНЬ, years: 365.25 * ДЕНЬ };
@@ -43,8 +43,9 @@ export const ВИДЫ_ЭТАПА = [['carry', 'внутри'], ['incubate', 'с�
 const УСЛОВИЕ = new Set(УСЛОВИЯ_ВИДА.map(([к]) => к));
 const ЦВЕТ = new Set(ЦВЕТА_ВИДА.map(([к]) => к).filter(Boolean));
 const огр = (x, a, b) => Math.max(a, Math.min(b, x));
+// n — предел для коротких названий; описания игрока хранятся целиком, без n.
 const строка = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
-const текст = (v, n) => String(v ?? '').replace(/\r\n?/g, '\n').trim().slice(0, n);
+const текст = (v) => String(v ?? '').replace(/\r\n?/g, '\n').trim();
 
 /** Слово для модели: латиница, цифры, дефис. */
 export function словоВида(s) {
@@ -83,7 +84,7 @@ export function нормализовать(п, номер = 0) {
     fertile: !!(ф && ф.fertile),
     bleed: !!(ф && ф.bleed),
     // Самочувствие в эту фазу: признак на строку (живые детали, body-cues.js).
-    feel: текст(ф && ф.feel, 600),
+    feel: текст(ф && ф.feel),
   }));
   const пути = (Array.isArray(в.paths) ? в.paths : []).slice(0, 4).map((пу, i) => {
     const этапы = (Array.isArray(пу && пу.stages) ? пу.stages : []).slice(0, 6).map((э, j) => {
@@ -95,14 +96,14 @@ export function нормализовать(п, номер = 0) {
         from, to,
         kind: э && э.kind === 'incubate' ? 'incubate' : 'carry',
         temp: !!(э && э.temp),
-        note: строка(э && э.note, 160),
+        note: строка(э && э.note),
         feel: чувстваЭтапа(э && э.feel),
       };
     });
     if (!этапы.length) этапы.push({ name: 'Вынашивание', from: { n: 9, unit: 'months' }, to: { n: 9, unit: 'months' }, kind: 'carry', temp: false, note: '' });
     // Инкубация не может идти первой: яйца сначала надо выносить.
     if (этапы[0].kind === 'incubate') этапы[0].kind = 'carry';
-    return { id: ключИз(пу && (пу.id || пу.name), 'path' + (i + 1)), name: строка(пу && пу.name, 30) || 'Путь ' + (i + 1), stages: этапы, note: строка(пу && пу.note, 200) };
+    return { id: ключИз(пу && (пу.id || пу.name), 'path' + (i + 1)), name: строка(пу && пу.name, 30) || 'Путь ' + (i + 1), stages: этапы, note: строка(пу && пу.note) };
   });
   // Ключи путей и фаз — уникальные: по ним модель называет путь.
   const занято = new Set();
@@ -113,14 +114,14 @@ export function нормализовать(п, номер = 0) {
   // когда эструс обрывается. По умолчанию — как у людей: любая близость,
   // каждая — свой бросок, фаза идёт до конца.
   const з = в.conceive && typeof в.conceive === 'object' ? в.conceive : {};
-  const условиеПопытки = строка(з.cond, 160);
+  const условиеПопытки = строка(з.cond);
   return {
     id: строка(в.id, 40) || 'spc' + номер,
     name: name || 'Вид ' + (номер + 1),
     word,
     color: ЦВЕТ.has(в.color) ? в.color : '',
-    names: строка(в.names, 300),
-    hint: текст(в.hint, 600),
+    names: строка(в.names),
+    hint: текст(в.hint),
     cycle: {
       on: ц.on !== false && фазы.length > 0,
       every: срок(ц.every, 1, 'years'),
@@ -131,7 +132,7 @@ export function нормализовать(п, номер = 0) {
     },
     litter: { min: мин, max: огр(Math.round(Number(в.litter?.max) || мин), мин, 12), resorb: !!(в.litter && в.litter.resorb) },
     conceive: {
-      signs: строка(з.signs, 300),
+      signs: строка(з.signs),
       when: з.when === 'cond' && условиеПопытки ? 'cond' : 'any',
       cond: условиеПопытки,
       once: !!з.once,
@@ -142,9 +143,9 @@ export function нормализовать(п, номер = 0) {
       endShow: з.endShow === 'now' ? 'now' : 'test',
     },
     paths: пути,
-    notes: текст(в.notes, 600),
+    notes: текст(в.notes),
     // Пожелания к «Придумать самочувствие» — чтобы повторный запрос шёл с ними же.
-    feelNote: текст(в.feelNote, 400),
+    feelNote: текст(в.feelNote),
   };
 }
 
@@ -155,13 +156,13 @@ export function нормализовать(п, номер = 0) {
 export const ЧАСТИ_ЭТАПА = [['early', 'начало'], ['mid', 'середина'], ['late', 'конец']];
 /** feel этапа в рабочем виде: { early, mid, late }. Строка — на весь этап (в начало). */
 function чувстваЭтапа(ч) {
-  if (typeof ч === 'string') return { early: текст(ч, 400), mid: '', late: '' };
+  if (typeof ч === 'string') return { early: текст(ч), mid: '', late: '' };
   const о = ч && typeof ч === 'object' ? ч : {};
-  return { early: текст(о.early, 400), mid: текст(о.mid, 400), late: текст(о.late, 400) };
+  return { early: текст(о.early), mid: текст(о.mid), late: текст(о.late) };
 }
-/** Признаки из текста: по строке (или через «;»), не больше 8, каждый до 140 знаков. */
+/** Признаки из текста: по строке (или через «;»), все и целиком. */
 export function строкиСамочувствия(s) {
-  return String(s ?? '').split(/\r?\n|;/).map(x => x.replace(/^\s*(?:[-–—•*·]|\d{1,2}[.)])\s*/, '').replace(/\s+/g, ' ').trim().slice(0, 140)).filter(Boolean).slice(0, 8);
+  return String(s ?? '').split(/\r?\n|;/).map(x => x.replace(/^\s*(?:[-–—•*·]|\d{1,2}[.)])\s*/, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
 }
 /** Какая часть этапа идёт: доля 0…1 → 'early' | 'mid' | 'late'. */
 export const частьЭтапа = (доля) => (доля < 1 / 3 ? 'early' : доля < 2 / 3 ? 'mid' : 'late');

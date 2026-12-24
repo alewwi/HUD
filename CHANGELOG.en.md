@@ -4,6 +4,28 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.14-species.1 — 2026-12-24
+
+- A big check of the whole HUD: long chats, connection failures, phones, pictures, looks, security. Below is what was found and fixed.
+- New: if the connection profile chosen for the HUD was deleted, the HUD says so before sending and waits for your decision: use the main connection or open the settings. Before, it silently used the main one. In the lorebook window another profile is chosen right there.
+- New: photos in the phone chat and the gallery have “Previous picture” and “Download”. A new picture no longer erases the old one.
+- New: a new chat with the same character gets the era and magic of the previous chat, and the HUD says so. The rest of the look is shared: Customization shows whose look it is and lets you make it shared.
+- Changed: deleting a chat also deletes its chronicle, unless a copy of the chat, a group or another chat uses it. Before, such records stayed forever.
+- Changed: the similar reset buttons in Customization have different names, so it is clear what exactly will be reset.
+- Fixed: a long chat can no longer be erased when another extension saves it while it is still loading.
+- Fixed: after “Unload the chat”, HUDs are not lost when a character is renamed, in a saved copy of the chat, or when service files are cleaned up.
+- Fixed: an interrupted HUD refresh does not overwrite the previous HUD, and a second press on 🔄 cancels the request.
+- Fixed: connection errors (key, balance, too many requests, server failure) are explained in plain words in every window.
+- Fixed: the page no longer freezes if you leave the chat while a photo is being drawn, and the HUD tells you about the interrupted drawing.
+- Fixed: “Remove photo” asks first, “Cancel” in a draft does not lose a finished picture, and an edited photo stays in its own day. Your own photos are stored as files, with no limit on their number.
+- Fixed: if a character has no avatar, the generator no longer receives a gray silhouette instead of a face.
+- Fixed: long chats do not stutter when colors change, the archive is built several times faster, and “Who with whom” in it counts correctly.
+- Fixed: in Customization the background link is saved, “Step back” also undoes “Minimalism” and whole look changes, and labels are readable with a light Tavern theme.
+- Fixed: a long name in the header does not overlap the date, the pendant or decorations and is not cut off on phones, and the numbers below it do not run together.
+- Fixed: small misses on phones: taps going through a window, a panel closing by itself, swipes from the tabs, the assistant button over a field. The assistant hides when it leads you to a setting.
+- Fixed: in “Species biology” descriptions, notes and signs are stored in full, with no limit. If the HUD connection profile was deleted, the window asks before sending instead of silently using the chat model.
+- Security: a picture from someone else’s settings file can no longer run code in the Tavern.
+
 ## 23.91.13-species.1 — 2026-12-23
 
 - New: “Error report”. If the HUD or the phone fails to build, a notice appears under the message: it shows what broke and lets you copy a report for Telegram or Discord. Your story is not in it: text and names are replaced with “...”, only brackets, quotes and field codes remain. The HUD sends nothing by itself. To open the report later: “🚀 Quick start → 🩺 Something wrong?”.

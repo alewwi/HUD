@@ -17,17 +17,17 @@
 // переформулировка давала бы новый бросок — лишний шанс. Поэтому ключ —
 // время близости и партнёр, а первый бросок по этому ключу запоминается.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.13-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.13-species.1';
-import { settings } from '../settings.js?v=23.91.13-species.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.13-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.13-species.1';
-import { ручнойПол } from '../manual-gender.js?v=23.91.13-species.1';
-import { безМатки } from '../cast.js?v=23.91.13-species.1';
-import { видВСнимке, событияПоля } from '../species.js?v=23.91.13-species.1';
-import { наСдвиг } from '../chat-shift.js?v=23.91.13-species.1';
-import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.91.13-species.1';
-import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.91.13-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.14-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.14-species.1';
+import { settings } from '../settings.js?v=23.91.14-species.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.14-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.14-species.1';
+import { ручнойПол } from '../manual-gender.js?v=23.91.14-species.1';
+import { безМатки } from '../cast.js?v=23.91.14-species.1';
+import { видВСнимке, событияПоля } from '../species.js?v=23.91.14-species.1';
+import { наСдвиг } from '../chat-shift.js?v=23.91.14-species.1';
+import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.91.14-species.1';
+import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.91.14-species.1';
 
 const КЛЮЧ = 'tavernosHudConception';
 const РАЗДЕЛЫ_ПЛЮС = ['отцы', 'толчки', 'знают', 'имена'];
@@ -1049,7 +1049,9 @@ export function плодыОт(кто, { вСюжете = false, изСюжет�
   if (вСюжете && !з2.вСюжете) { з2.вСюжете = true; сохранить(); }
   const сюжет = типИзСюжета(изСюжета);
   if (сюжет && сюжет !== з2.тип && !(з2.судьба && з2.судьба.тип)) { з2.тип = сюжет; з2.полы = null; з2.изСюжета = true; сохранить(); }
-  const тип = (з2.судьба && з2.судьба.тип) || з2.тип;
+  // Незнакомый тип (файл чата правили руками, запись из другой версии) — один малыш, а не ошибка.
+  const записан = (з2.судьба && з2.судьба.тип) || з2.тип;
+  const тип = Object.hasOwn(ТИПЫ_ПЛОДОВ, записан) ? записан : 'one';
   let полы = (з2.судьба && з2.судьба.полы) || з2.полы;
   if (полы && полы.length !== ТИПЫ_ПЛОДОВ[тип].число) полы = null;
   return { кто, тип, число: ТИПЫ_ПЛОДОВ[тип].число, имяТипа: ТИПЫ_ПЛОДОВ[тип].имя, пояснение: ТИПЫ_ПЛОДОВ[тип].пояснение || '',

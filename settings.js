@@ -87,6 +87,8 @@ export const defaultSettings = {
   // «Удобное чтение» в панели настроек (settings-friendly.js): Verdana, шире строки.
   settingsEasyRead: false,
   chatLooks: {},
+  // Эпоха последнего чата персонажа (аватар или группа → эпоха и магия): её получает его новый чат.
+  eraByCharacter: {},
   lookCommon: null,
   era: 'modern',
   // Уровень магии в эпохах фэнтези (era.js): явная магия или приземлённое.

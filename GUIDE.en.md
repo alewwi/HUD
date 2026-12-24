@@ -37,6 +37,8 @@ TavernOS asks the model to send a `[HUD] … [/HUD]` block with every reply — 
 - **🔄 Regenerate HUD only** — rewrite the HUD block of this reply without touching the reply itself.
 - **Regenerate phone only** — rewrite just the phone.
 - **➕ Create HUD** — in a message without a block: generate it from scratch and stitch it in.
+- **Red bell with a number** — that many questions wait for your decision: an invitation, a threat, a disputed age. Each press leads to the next one.
+- **↶ with a number** — earlier versions of this reply's HUD. If you do not like the regenerated one, press it and bring the previous one back.
 - **✎ Fix** — press it, then a line in the card: you can correct a field, a stat, the scene time, date and weather.
 - **🗑 Remove plates** — turns on delete mode: tap a plate and confirm. This removes a wrong entry without touching the rest.
 - **Open in the side panel** — this turn's HUD in the side panel.
@@ -71,7 +73,7 @@ One event that two people read differently and keep silent about: each has their
 
 ### Side panel and archive
 - **🗂 HUD on the side** — the card in a side panel: in messages, on the side and in messages, or only on the side. Width and edge are configurable.
-- **🗄 HUD archive** — a summary of the whole chat history: days, places, secrets, relationships, pregnancies, soundtrack. It reads the chronicle, so it works after offloading too.
+- **🗄 HUD archive** — a summary of the whole chat history: days, places, secrets, relationships, pregnancies, soundtrack. It reads the chronicle, so it works after offloading too. When you delete a chat, its chronicle is deleted too, unless another chat uses it.
 
 ## Customization
 
@@ -83,7 +85,7 @@ The **🎨 Customization** window changes looks only, not content.
 - **Sample** — show an example with all blocks, even if the chat has none yet. Handy for seeing everything and trying the question marks.
 - **Icon drawing** — emoji or drawings in the theme color: line, ink, pixel, rounded.
 - **Era look** — in the Middle Ages and in fantasy, blocks change their look for the era. Here any block can go back to its modern look, and with hidden magic, the other way round, take on the look of magic.
-- **Each chat has its own look** (settings → 🎨 Look and language → 🖌 Look per chat) — era, theme, colors, fonts and block views are remembered per chat. One chat's look can be taken into another or made common.
+- **Each chat has its own look** (settings → 🎨 Look and language → 🖌 Look per chat) — era, theme, colors, fonts and block views are remembered per chat. One chat's look can be taken into another or made common. A new chat with the same character gets the era and magic of the previous chat; the rest of its look is the common one.
 
 ## All settings
 
@@ -167,6 +169,7 @@ The list is built from the "🔬 Fine tuning" catalog and the question-mark dict
 ### HUD regeneration does not work
 - **"The provider did not reply within N min"** (in the provider's log — "499, client closed the request") — reasoning models think for a long time: raise "Wait for a reply" or set "🤔 Reasoning: less". A large "Reply tokens for the HUD" value does not help here: with Claude and Gemini it also gives more room for reasoning.
 - **Regeneration writes off-target or empty.** Pick a separate connection profile for it (it can be cheaper than the main one) and check how many history messages it gets.
+- **"Connection profile not found".** The selected profile was deleted in Connection Manager. The request has not been sent yet: HUD asks whether to use the main connection or open the settings so you can choose another profile.
 - **Local model (KoboldCpp, text completion).** For profiles with a local model HUD uses the profile's instruct template; if the reply is odd — check the template in the profile itself.
 
 ### Slow, or the chat takes long to open

@@ -4,10 +4,10 @@
 // (assistant-modes.js), поиск и список разговоров этого чата — как в мессенджере: значок
 // режима, имя, последнее сообщение. Здесь же заставка пустого разговора.
 
-import { т, английский } from '../i18n.js?v=23.91.13-species.1';
-import { сессииЧата, хранитьСессий, вписатьСессию, удалитьСессию, удалитьВсеСессии, новаяСессия } from '../assistant-log.js?v=23.91.13-species.1';
-import * as Режимы from '../assistant-modes.js?v=23.91.13-species.1';
-import { эл, чужой, кнопка, значком, наверняка, листание, лентой, рисунок, ЗНАЧКИ } from './assistant-parts.js?v=23.91.13-species.1';
+import { т, английский } from '../i18n.js?v=23.91.14-species.1';
+import { сессииЧата, хранитьСессий, вписатьСессию, удалитьСессию, удалитьВсеСессии, новаяСессия } from '../assistant-log.js?v=23.91.14-species.1';
+import * as Режимы from '../assistant-modes.js?v=23.91.14-species.1';
+import { эл, чужой, кнопка, значком, наверняка, листание, лентой, рисунок, ЗНАЧКИ } from './assistant-parts.js?v=23.91.14-species.1';
 
 export function имяСессии(с) {
   const имя = String((с && с.имя) || '').trim() || String(((с && с.разговор) || []).find(з => з && з.q)?.q || '').replace(/\s+/g, ' ').trim();
@@ -188,7 +188,7 @@ export function листСессий(о) {
     if (последнее) слова.append(последнее);
     кн.append(лицо(р), слова);
     li.append(кн, значком('hud-as-icon', 'карандаш', 'Название и умения', () => { правится = правится === с.id ? '' : с.id; удаляется = ''; нарисовать(); }),
-      значком('hud-as-icon is-trash', 'корзина', 'Удалить сессию', () => { удаляется = удаляется === с.id ? '' : с.id; правится = ''; нарисовать(); список.querySelector('.hud-as-ses-sure .is-go')?.focus({ preventScroll: true }); }));
+      значком('hud-as-icon is-trash', 'корзина', 'Удалить сессию', () => { удаляется = удаляется === с.id ? '' : с.id; правится = ''; нарисовать(); const вопрос = список.querySelector('.hud-as-ses-sure'); вопрос?.querySelector('.is-go')?.focus({ preventScroll: true }); вопрос?.scrollIntoView?.({ block: 'nearest' }); }));
     if (правится === с.id) li.append(форма(с));
     if (удаляется === с.id) {
       const у = эл('div', 'hud-as-ses-sure');

@@ -110,6 +110,10 @@ const текст = (д) => R.текстОтвета(д);
   проверить('нет повтора для обычного текста даже при length', !R.нуженЛимитБольше({choices:[{message:{content:'Не могу выполнить запрос'},finish_reason:'length'}]}));
   проверить('Gemini блокировка', D.finishOf({promptFeedback:{blockReason:'SAFETY'}}) === 'blocked');
   проверить('контекст, обрыв и повреждённый блок различаются', D.failureCode({code:'context_length_exceeded'}) === 'context' && D.reasonFor({},Error('Failed to fetch')) === 'connection' && D.reasonFor({text:10,started:true}) === 'partial');
+  проверить('ключ, частые запросы и сервер различаются', [401, 403, 429, 502, 400].map(http => D.reasonFor({ http, finish: 'api' })).join() === 'auth,auth,rate,server,api'
+    && D.failureCode(Error('Unauthorized')) === 'auth' && D.failureCode(Error('Too Many Requests')) === 'rate' && D.failureCode(Error('Bad Gateway')) === 'server' && D.failureCode(Error('тест')) === '');
+  проверить('ошибка словами: без разметки, пустой ответ объяснён, незнакомая — как есть', !/[<>]/.test(D.понятнаяОшибка(Error('<b>oops</b>'))) && /пустой ответ/.test(D.понятнаяОшибка(Error('No message generated'))) && D.понятнаяОшибка(Error('своё')) === 'своё');
+  проверить('модель в отчёте: ни диска, ни адреса', D.имяМодели('koboldcpp/D:/Name/x.gguf') === 'x.gguf' && D.имяМодели('http://192.168.0.5:5001') === '' && D.имяМодели('local/http://192.168.0.5:5001/') === '' && D.имяМодели('deepseek/deepseek-r1:free') === 'deepseek/deepseek-r1:free');
   проверить('мысли сами по себе не означают исчерпанный лимит', D.reasonFor({thoughts:true}) === 'thoughts' && D.reasonFor({finish:'limit',reasoning:5,output:5}) === 'thinking');
   const report = {...meta,code:'missing',input:'private',error:'private',request:'private',model:'private'};
   // Модель теперь в отчёте: без неё причину не найти, и окно об этом говорит. Остальное — только числа.

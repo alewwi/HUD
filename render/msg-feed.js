@@ -12,12 +12,12 @@
 // оказываются рядом вчерашнее «22:30» и сегодняшнее «08:30», и без подписи
 // «Вчера» это читается как один разговор подряд.
 
-import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.13-species.1';
-import { buildBubbleInner, плиткаВложения, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.13-species.1';
-import { avaFace } from './phone-common.js?v=23.91.13-species.1';
-import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.13-species.1';
-import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.13-species.1';
-import { первыйВид } from '../photo-album.js?v=23.91.13-species.1';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.14-species.1';
+import { buildBubbleInner, плиткаВложения, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.14-species.1';
+import { avaFace } from './phone-common.js?v=23.91.14-species.1';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.14-species.1';
+import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.14-species.1';
+import { первыйВид } from '../photo-album.js?v=23.91.14-species.1';
 
 // Один человек в переписке под разными подписями: «Грей» и «Профессор Грей»,
 // «Butler» и «Private Butler», «Damian» и «THE LANTERNS Damian Hartley».
@@ -346,22 +346,30 @@ const ЦВЕТА_ИМЁН = ['#5fb8ff', '#8fd18a', '#c59bff', '#ffb36b', '#55d6c
 
 /**
  * Фото поправили (photo-edits.js), а прошлый ход ещё приносит его прежний вид: это одно
- * сообщение, второй пузырь с той же картинкой не нужен. Номера строк, которые не показываем.
+ * сообщение, второй пузырь с той же картинкой не нужен. Новый вид встаёт на место прежнего:
+ * внизу ленты он попадал в другой день.
  */
-export function прежниеВиды(строки) {
-  const лишние = new Set(), ctx = globalThis.SillyTavern?.getContext?.(), мета = ctx?.chatMetadata ?? ctx?.chat_metadata;
-  if (!мета?.tavernosPhotoEdits) return лишние;
+export function безПрежних(строки) {
+  const ctx = globalThis.SillyTavern?.getContext?.(), мета = ctx?.chatMetadata ?? ctx?.chat_metadata;
+  if (!мета?.tavernosPhotoEdits) return строки;
   const виды = строки.map(s => { const р = разобратьСообщение(s); return { ...р, был: первыйВид(р, мета) }; });
   const след = (кто, в) => JSON.stringify([кто, в.время, в.текст]);
-  const показан = new Map();
+  const места = new Map();   // первый вид → { где впервые, новый вид }
   виды.forEach((в, i) => {
-    if (!в.был || в.был.повтор) return;
-    const к = след(в.кто, в.был);
-    if (показан.has(к)) лишние.add(показан.get(к)); // правили дважды в разных ходах: новее — ниже
-    показан.set(к, i);
+    if (в.был?.повтор) return;
+    const к = след(в.кто, в.был || в), м = места.get(к);
+    if (!м) места.set(к, { все: [i], новый: в.был ? i : -1 });
+    else { м.все.push(i); if (в.был) м.новый = i; } // правили дважды в разных ходах: новее — ниже
   });
-  виды.forEach((в, i) => { if (!в.был && показан.has(след(в.кто, в))) лишние.add(i); });
-  return лишние;
+  const итог = строки.slice(), лишние = new Set();
+  for (const { все, новый } of места.values()) {
+    if (новый < 0 || все.length < 2) continue;
+    // И день прежний: дату первого хода новая строка не знает и встала бы в «Сегодня».
+    const стало = String(строки[новый]), п = полеВремени(строки[все[0]]), н = полеВремени(стало), часы = (в) => (String(в).match(/\d{1,2}:\d{2}/) || [''])[0];
+    итог[все[0]] = п && н && часы(п) === часы(н) ? стало.slice(0, стало.lastIndexOf(н)) + п + стало.slice(стало.lastIndexOf(н) + н.length) : стало;
+    все.slice(1).forEach(i => лишние.add(i));
+  }
+  return лишние.size ? итог.filter((_, i) => !лишние.has(i)) : строки;
 }
 
 /** «Переписка» перехвата для ключа снимка: владельца и название модель меняет от хода к ходу. */
@@ -400,6 +408,8 @@ export function снимкиЛенты({ переписка, зеркало = nu
       <div class="hud-shot-btns">
         <button type="button" class="hud-shot-go" data-uc="generate-sent-photo" data-phone-generate><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5l1.9 5.6 5.6 1.9-5.6 1.9L10 18.5l-1.9-5.6L2.5 11l5.6-1.9Z"/><path d="M18.5 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z"/></svg><span>${есть ? 'Сгенерировать заново' : 'Сгенерировать'}</span></button>
         <button type="button" data-uc="shot-options" aria-haspopup="dialog">Детали кадра</button>
+        <button type="button" data-uc="shot-prev" title="Поставить прежнюю картинку. Нынешняя не пропадёт: нажмите ещё раз — и она вернётся" hidden>Вернуть прежнюю</button>
+        <button type="button" data-uc="shot-save" title="Сохранить картинку на устройство" hidden>Скачать</button>
         <button type="button" data-uc="shot-to-gallery" title="Сохранить снимок в «Галерее» этого телефона" hidden>В галерею</button>
       </div><small role="status" data-phone-gen-status></small></div>`;
     return { файл: есть ? файл : '', кнопки };
@@ -421,7 +431,7 @@ export function снимкиЛенты({ переписка, зеркало = nu
  * Возвращает { html, draft, блокировка, вСети }.
  */
 export function собратьЛенту(messages, { переписка = null, зеркало = null, owner = '', сцена = '', лицо = null, черновикВПоле = false, блокВПоле = false, имяНаЭкране = null, личность = null, цветаИмён = false } = {}) {
-  const строки = Array.isArray(messages) ? messages : [];
+  const все = Array.isArray(messages) ? messages : [], строки = переписка == null ? все : безПрежних(все);
   const дни = дниСообщений(строки, сцена);
   const кружокПоИмени = лицо || ((имя, фото = имя) => avaFace(фото, 'hud-msg-avatar', 'rgba(255,255,255,0.1)', '', имя));
   // Ярлык контакта отправителя: кэш на ленту, строк от одного человека много.
@@ -433,7 +443,7 @@ export function собратьЛенту(messages, { переписка = null, 
   };
   const кружок = (подпись, кто) => { const л = ярлык(кто); return л && !лицо ? кружокПоИмени(подпись, л.настоящее) : кружокПоИмени(подпись); };
   const имяОтправителя = (подпись, кто) => { const л = ярлык(кто); return л ? `<span class="hud-nick-name" title="${escapeHtml(л.настоящее)}">${escapeHtml(подпись)}</span>` : escapeHtml(подпись); };
-  const снимки = переписка == null ? null : снимкиЛенты({ переписка, зеркало, сцена }), прежние = переписка == null ? new Set() : прежниеВиды(строки);
+  const снимки = переписка == null ? null : снимкиЛенты({ переписка, зеркало, сцена });
   let html = '', draft = '', прошлыйДень = '', блокировка = null, вСети = '';
   // Чат продолжился после блокировки — значит, она уже не действует.
   let последняяНастоящая = -1;
@@ -443,7 +453,7 @@ export function собратьЛенту(messages, { переписка = null, 
   const ответ = последнийОтвет(строки, owner);
   const непроч = new Set(непрочитанные(строки, owner));
   строки.forEach((raw, i) => {
-    if (!String(raw || '').trim() || прежние.has(i)) return;
+    if (!String(raw || '').trim()) return;
     const разобрано = разобратьСообщение(raw);
     const { текст, время, статус, удалено, черновик } = разобрано;
     // Тег без отправителя: писали с телефона владельца.

@@ -29,7 +29,7 @@
 .hud-life-gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: var(--hud-sp-5); }
 .hud-life-gauge { display: grid; justify-items: center; align-content: start; gap: 5px; min-width: 0; cursor: help; text-align: center; }
 .hud-life-gauges.is-rings .hud-v-ring { --size: 64px; transition: transform .25s ease; }
-.hud-life-gauges.is-rings .hud-v-ring-face { font-size: var(--hud-fs-lg); }
+.hud-life-gauges.is-rings .hud-v-ring-face { font-size: min(var(--hud-fs-lg), 16px); }
 @media (hover: hover) and (pointer: fine) { .hud-life-gauges.is-rings .hud-life-gauge:hover .hud-v-ring { transform: scale(1.06); } }
 .hud-life-gauge-name { display: inline-flex; align-items: center; gap: var(--hud-sp-2); font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 650; }
 .hud-life-gauge-name .hud-v-ico { width: 13px; height: 13px; color: color-mix(in srgb, var(--v-acc) 50%, var(--ink-hi, #fff)); }

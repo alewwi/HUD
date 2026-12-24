@@ -3,9 +3,9 @@
 // Мелкие утилиты, общие для всех доменов HUD (дневник, мир, сны, телефон,
 // граф отношений, память). Вынесено из index.js без изменения поведения.
 
-import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.91.13-species.1';
-import { МЕТКИ } from './codes.js?v=23.91.13-species.1';
-import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.91.13-species.1';
+import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.91.14-species.1';
+import { МЕТКИ } from './codes.js?v=23.91.14-species.1';
+import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.91.14-species.1';
 
 // Замеры по шагам для поиска узких мест: включаются только объектом
 // window.__hudProf = {} в консоли, копят { шаг: [мс, …] }. Без него — прямой вызов.
@@ -172,6 +172,21 @@ export function генерацияТаверны(ctx, { prompt = '', systemPromp
  * ломал CSS (лица не было), чужой адрес из импортированного чата мог выйти
  * из атрибута. Пусто — адрес не годится, рисуем без фото.
  */
+/**
+ * Подвести элемент в кадр, крутя только свои области — до ленты чата. Браузерный
+ * scrollIntoView сдвигает и саму страницу, а у Таверны она неподвижна: рядом с
+ * другими расширениями экран уезжал и сам не возвращался.
+ */
+export function вКадр(эл, { середина = false, отступ = 8 } = {}) {
+  for (let у = эл && эл.parentElement; у && у !== document.body; у = у.parentElement) {
+    if (/(auto|scroll)/.test(getComputedStyle(у).overflowY) && у.scrollHeight > у.clientHeight + 1) {
+      const к = у.getBoundingClientRect(), р = эл.getBoundingClientRect();
+      if (середина && р.height < у.clientHeight - 2 * отступ) у.scrollTop += (р.top + р.height / 2) - (к.top + у.clientHeight / 2);
+      else if (середина || р.top < к.top + отступ || р.top > к.bottom - 80) у.scrollTop += р.top - к.top - отступ;
+    }
+    if (у.id === 'chat') break;
+  }
+}
 export function адресДляCss(url) {
   const s = String(url ?? '').trim();
   // Относительный путь (без схемы, не «//») или https / data:image / blob.

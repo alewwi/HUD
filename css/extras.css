@@ -220,18 +220,21 @@
 .hud-banner { display: none; }
 .hud-header.has-banner { display: flex; flex-direction: column; align-items: stretch; }
 .hud-header.has-banner .hud-banner {
-  display: block; position: relative; height: 118px; margin: -2px -2px 0; background-size: cover; background-position: center 30%; border-radius: 12px 12px 0 0;
+  /* Имя и дата — в одной строке и друг на друга не заходят: длинное имя на плашке
+     обрезается многоточием, целиком оно стоит сразу под баннером. */
+  display: flex; align-items: flex-start; gap: 8px; box-sizing: border-box; padding: 10px 38px 0 14px;
+  position: relative; height: 118px; margin: -2px -2px 0; background-size: cover; background-position: center 30%; border-radius: 12px 12px 0 0;
   -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
   -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
 .hud-header.has-banner .hud-banner::after {
-  content: var(--hud-dateline, ''); position: absolute; top: 10px; right: 38px; padding: 3px 11px; border-radius: 99px; font-size: .78em; color: #fff;
+  content: var(--hud-dateline, ''); flex: none; margin-inline-start: auto; padding: 3px 11px; border-radius: 99px; font-size: .78em; color: #fff;
   background: rgba(20,16,36,.45); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(4px); white-space: nowrap; }
 .hud-header.has-banner .hud-banner:not([style]) { background: linear-gradient(135deg, color-mix(in srgb, var(--hud-accent) 60%, #000), var(--hud-accent)); }
-.hud-banner-name { position: absolute; top: 10px; left: 14px; padding: 3px 12px; border-radius: var(--hud-r-chip); font-size: .8em; font-weight: 700; color: #fff; background: rgba(20,16,36,.45); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(4px); }
-.hud-banner-vert { position: absolute; right: 12px; top: 10px; writing-mode: vertical-rl; font: calc(9px * var(--hud-fs, 1))/1 Georgia, serif; letter-spacing: .3em; color: rgba(255,255,255,.75); text-shadow: 0 1px 3px rgba(0,0,0,.6); max-height: 90px; overflow: hidden; }
+.hud-banner-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 3px 12px; border-radius: var(--hud-r-chip); font-size: .8em; font-weight: 700; color: #fff; background: rgba(20,16,36,.45); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(4px); }
+.hud-banner-vert { position: absolute; right: 12px; top: 10px; writing-mode: vertical-rl; font: calc(9px * var(--hud-fs, 1))/1 Georgia, serif; letter-spacing: .3em; color: rgba(255,255,255,.75); text-shadow: 0 1px 3px rgba(0,0,0,.6); max-height: 90px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .hud-header.has-banner .hud-header-info { margin-top: -34px; padding-left: 12px; position: relative; z-index: 2; align-items: flex-end; }
 .hud-header.has-banner .hud-header-info .hud-avatar, .hud-header.has-banner .hud-header-info .hud-avatar-placeholder { width: 60px; height: 60px; border-width: 3px; box-shadow: 0 4px 12px rgba(0,0,0,.45); }
-.hud-header.has-banner .hud-header-text { padding-bottom: 4px; }
+.hud-header.has-banner .hud-header-text { min-width: 0; padding-bottom: 4px; }
 
 /* =========================================================================
    ОБЩИЕ ЦВЕТА НОВЫХ БЛОКОВ — из темы
@@ -400,7 +403,7 @@
 .hud-twist, .hud-twist * { text-shadow: none !important; }
 .hud-twist h5, .hud-twist p { color: var(--x-ink) !important; }
 .hud-twist h5 svg { color: var(--tw); }
-.hud-twist-rib { position: absolute; right: -34px; top: 13px; transform: rotate(35deg); padding: 3px 40px; font-size: .56em; font-weight: 900; letter-spacing: .2em; background: var(--tw); color: #fff !important; }
+.hud-twist-rib { position: absolute; right: -34px; top: 13px; transform: rotate(35deg); padding: 3px 40px; font-size: min(.56em, 9px); font-weight: 900; letter-spacing: .2em; background: var(--tw); color: #fff !important; }
 /* Надпись на ленте — тёмная на светлом цвете поворота, белая на тёмном. */
 @supports (color: oklch(from red l c h)) { .hud-twist-rib { color: oklch(from var(--tw) clamp(0, calc((.62 - l) * 1000), 1) 0 0) !important; } }
 .hud-twist h5 { margin: 0 0 6px; padding-right: 70px; display: flex; align-items: center; gap: 8px; font-family: Georgia, serif; font-size: 1.08em; }

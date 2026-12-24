@@ -11,7 +11,10 @@ export const МЕТКА_ФАЙЛА = 'tavernos-hud-settings';
 // keyTimes — часы синхронизации этого браузера: чужие из файла выигрывали бы
 // каждую будущую сверку. hudFirstRun — свой первый запуск.
 // noFx — сила этого компьютера, а не вкус.
-const СЛУЖЕБНЫЕ = new Set(['savedAt', 'localOnly', 'keyTimes', 'hudFirstRun', 'noFx', 'assistantSettingsLog', 'assistantPromptLog', 'assistantMemory']);
+// chatLooks — виды отдельных чатов: ключи — имена чатов и персонажей, а файл
+// пересылают. Свой вид каждый чат носит в себе, при загрузке чужого файла не тронется.
+// eraByCharacter — тоже по именам персонажей.
+const СЛУЖЕБНЫЕ = new Set(['savedAt', 'localOnly', 'keyTimes', 'hudFirstRun', 'noFx', 'assistantSettingsLog', 'assistantPromptLog', 'assistantMemory', 'chatLooks', 'chatLooksGone', 'eraByCharacter']);
 export const служебныйКлюч = (к) => СЛУЖЕБНЫЕ.has(к);
 const ЗАПРЕТНЫЕ = new Set(['__proto__', 'prototype', 'constructor']);
 // Вид, который живёт вне настроек: граница окна кастомизации, свёрнутая сцена,
@@ -47,7 +50,7 @@ function вычистить(значение, путь, убрано) {
       const где = путь ? `${путь}.${к}` : к;
       // Имена чатов («Cookie - 2026-…») — ключи вида чата, не поля с секретом.
       const именаЧатов = /^(?:chatLooks|chatLooksGone|themeEdits)(?:\.|$)/.test(путь);
-      if (ЗАПРЕТНЫЕ.has(к) || (!именаЧатов && секретноеИмя(к) && х !== '' && х !== null)) { убрано.push(где); continue; }
+      if (ЗАПРЕТНЫЕ.has(к) || плохойАдрес(к, х) || (!именаЧатов && секретноеИмя(к) && х !== '' && х !== null)) { убрано.push(где); continue; }
       const чистое = вычистить(х, где, убрано);
       if (чистое !== undefined) итог[к] = чистое;
     }
@@ -58,6 +61,10 @@ function вычистить(значение, путь, убрано) {
 }
 
 const копия = (значение) => JSON.parse(JSON.stringify(значение));
+// Картинка по адресу из файла: только путь этой Таверны, https или data:image.
+// Двойная кавычка или угловая скобка — уже не адрес, а попытка вписать разметку.
+const ПОЛЕ_КАРТИНКИ = /^(?:img|bgImage|avatar(?:User|Char)Img|banner\w*Img)$/;
+const плохойАдрес = (к, х) => ПОЛЕ_КАРТИНКИ.test(к) && typeof х === 'string' && х !== '' && (/["<>]/.test(х.trim()) || (/^[a-z][a-z0-9+.-]*:/i.test(х.trim()) && !/^(?:data:image\/|https?:\/\/)/i.test(х.trim())));
 const вид = (значение) => Array.isArray(значение) ? 'array' : значение && typeof значение === 'object' ? 'object' : 'value';
 
 export function собратьФайл(настройки, версия = '', { хранилище = null, дата = new Date() } = {}) {

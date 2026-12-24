@@ -3,21 +3,21 @@
 // Домен «Перехваты»: чужие переписки, которые видит игрок.
 // Вынесено из index.js без изменения поведения.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.13-species.1';
-import { escapeHtml, defeatWI, hudHasMeaningfulValue, sanitizeText, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.13-species.1';
-import { плиткаВложения, безШапокСообщения } from './msg-parts.js?v=23.91.13-species.1';
-import { фотоПоИмени } from '../avatars.js?v=23.91.13-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.14-species.1';
+import { escapeHtml, defeatWI, hudHasMeaningfulValue, sanitizeText, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.14-species.1';
+import { плиткаВложения, безШапокСообщения } from './msg-parts.js?v=23.91.14-species.1';
+import { фотоПоИмени } from '../avatars.js?v=23.91.14-species.1';
 // Снимки, ролики, голосовые и звонки собирает тот же код, что и в личном
 // телефоне. Своя копия разбора здесь означала бы, что новый формат от модели
 // в одном мессенджере работает, а в другом остаётся сырым тегом в тексте.
-import { собратьЛенту, снимкиЛенты, прежниеВиды, ПЕРЕХВАТ, моментПоследнего, тотЖеВПереписке, разобратьСообщение, непрочитанные, полеВремени } from './msg-feed.js?v=23.91.13-species.1';
-import { видБлока } from './views.js?v=23.91.13-species.1';
-import { видПерехватов, строкаПротокола } from './views-diary.js?v=23.91.13-species.1';
-import { settings } from '../settings.js?v=23.91.13-species.1';
-import { getSafeUserName } from '../utils.js?v=23.91.13-species.1';
-import { G_ICONS } from './icons.js?v=23.91.13-species.1';
-import { перехватИгрока } from '../user-chat.js?v=23.91.13-species.1';
-import { строкаВводаИгрока } from './messenger.js?v=23.91.13-species.1';
+import { собратьЛенту, снимкиЛенты, безПрежних, ПЕРЕХВАТ, моментПоследнего, тотЖеВПереписке, разобратьСообщение, непрочитанные, полеВремени } from './msg-feed.js?v=23.91.14-species.1';
+import { видБлока } from './views.js?v=23.91.14-species.1';
+import { видПерехватов, строкаПротокола } from './views-diary.js?v=23.91.14-species.1';
+import { settings } from '../settings.js?v=23.91.14-species.1';
+import { getSafeUserName } from '../utils.js?v=23.91.14-species.1';
+import { G_ICONS } from './icons.js?v=23.91.14-species.1';
+import { перехватИгрока } from '../user-chat.js?v=23.91.14-species.1';
+import { строкаВводаИгрока } from './messenger.js?v=23.91.14-species.1';
 
 // Переписка игрока с другим человеком (user-chat-ui.js): лежит в перехватах
 // как телефон того, кому игрок пишет, — с полем ввода вместо «только чтение».
@@ -109,9 +109,9 @@ const ЗВОНОК = { outgoing: 'исходящий', incoming: 'входящи
 export function перепискаДляВида(intercept, сцена = '') {
   const цель = sanitizeText((intercept && intercept.target) || 'Unknown').trim();
   const чат = имяСобеседника(цель, sanitizeText((intercept && intercept.chatName) || 'Chat').trim());
-  const все = Array.isArray(intercept && intercept.messages) ? intercept.messages : [];
-  const прежние = прежниеВиды(все), снимки = снимкиЛенты({ переписка: ПЕРЕХВАТ, сцена });
-  const строки = все.filter((raw, i) => hudHasMeaningfulValue(raw) && !прежние.has(i)).map(raw => {
+  const все = безПрежних(Array.isArray(intercept && intercept.messages) ? intercept.messages : []);
+  const снимки = снимкиЛенты({ переписка: ПЕРЕХВАТ, сцена });
+  const строки = все.filter(hudHasMeaningfulValue).map(raw => {
     const р = разобратьСообщение(raw);
     const адресат = (String(raw || '').split('|')[0].match(/^\s*[^:]+?\s*(?:->|→)\s*([^:]+?)\s*:/) || [])[1] || '';
     const кому = адресат && !ВСЕМ.test(адресат.trim()) && !тотЖеВПереписке(адресат, чат) ? адресат.trim() : '';

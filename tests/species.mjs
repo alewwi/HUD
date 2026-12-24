@@ -464,7 +464,11 @@ P.подключить({ сверитьРоды() {}, последнийСним
     н.cycle.phases[1].feel.includes('перья') && !JSON.stringify(н).includes('черновик') && н.paths[0].stages[0].feel.late === 'ищет высокое гнездо' && н.feelNote === 'без тошноты', JSON.stringify(н.cycle.phases[1]));
   проверить('анкета: самочувствие этапа строкой — на весь этап', S.нормализовать({ paths: [{ stages: [{ feel: 'один признак' }] }] }).paths[0].stages[0].feel.early === 'один признак');
   проверить('признаки: по строкам и «;», без маркеров и номеров', JSON.stringify(S.строкиСамочувствия(н.cycle.phases[1].feel)) === JSON.stringify(['перья топорщатся', 'тянет на солёное', 'зябнут крылья']), JSON.stringify(S.строкиСамочувствия(н.cycle.phases[1].feel)));
-  проверить('признаки: не больше 8', S.строкиСамочувствия(Array.from({ length: 12 }, (_, i) => 'п' + i).join('\n')).length === 8);
+  проверить('признаки: все, без предела', S.строкиСамочувствия(Array.from({ length: 12 }, (_, i) => 'п' + i).join('\n')).length === 12 && S.строкиСамочувствия('д'.repeat(900))[0].length === 900);
+  const долго = 'ы'.repeat(3000), целый = S.нормализовать({ names: долго, hint: долго, notes: долго, feelNote: долго, conceive: { signs: долго, cond: долго }, cycle: { phases: [{ feel: долго }] }, paths: [{ note: долго, stages: [{ note: долго, feel: { early: долго, mid: долго, late: долго } }] }] });
+  проверить('анкета: описания игрока хранятся целиком', [целый.names, целый.hint, целый.notes, целый.feelNote, целый.conceive.signs, целый.conceive.cond, целый.cycle.phases[0].feel, целый.paths[0].note, целый.paths[0].stages[0].note, ...Object.values(целый.paths[0].stages[0].feel)].every(x => x === долго));
+  const кодОкна = fs.readFileSync(new URL('../species-ui.js', import.meta.url), 'utf8');
+  проверить('профиль HUD удалён: оба запроса окна сначала спрашивают', кодОкна.split("await можноСпросить('regenProfileId'").length === 3 && !/maxlength="\d{3,}"/.test(кодОкна));
   const фЭ = н.paths[0].stages[0].feel;
   проверить('часть этапа: начало, середина — соседняя, конец — свой', S.признакиЭтапа(фЭ, 0.1)[0] === 'крылья тяжелеют' && S.признакиЭтапа(фЭ, 0.5)[0] === 'крылья тяжелеют' && S.признакиЭтапа(фЭ, 0.9)[0] === 'ищет высокое гнездо' && S.признакиЭтапа({}, 0.5).length === 0);
   проверить('человеческая фаза по имени и меткам', S.человеческаяФаза({ name: 'Лютеиновая' }) === 'luteal' && S.человеческаяФаза({ name: 'Follicular' }) === 'follicular' && S.человеческаяФаза({ name: 'Гон', bleed: true }) === 'menstrual'

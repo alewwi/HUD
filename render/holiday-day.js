@@ -15,15 +15,15 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, битыеСлэши } from '../utils.js?v=23.91.13-species.1';
-import { лорТекстом } from './lore-share.js?v=23.91.13-species.1';
-import { settings } from '../settings.js?v=23.91.13-species.1';
-import { т } from '../i18n.js?v=23.91.13-species.1';
-import { текстБезHUD } from '../hud-block.js?v=23.91.13-species.1';
-import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.91.13-species.1';
-import { связьПраздников, деталиПраздника, сохранитьДеталиПраздника, деталиСтрокой, забытьДеталиПраздника, ключПраздника } from './holiday-lore.js?v=23.91.13-species.1';
-import { отправить, эпохаПраздников, своиЛорбуки, ЖДЁМ_МС, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.13-species.1';
-import { добавитьПодсказку, подсказки } from '../turn-notes.js?v=23.91.13-species.1';
+import { escapeHtml, битыеСлэши } from '../utils.js?v=23.91.14-species.1';
+import { лорТекстом } from './lore-share.js?v=23.91.14-species.1';
+import { settings } from '../settings.js?v=23.91.14-species.1';
+import { т } from '../i18n.js?v=23.91.14-species.1';
+import { текстБезHUD } from '../hud-block.js?v=23.91.14-species.1';
+import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.91.14-species.1';
+import { связьПраздников, деталиПраздника, сохранитьДеталиПраздника, деталиСтрокой, забытьДеталиПраздника, ключПраздника } from './holiday-lore.js?v=23.91.14-species.1';
+import { отправить, профильОкна, эпохаПраздников, своиЛорбуки, ждёмМс, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.14-species.1';
+import { добавитьПодсказку, подсказки } from '../turn-notes.js?v=23.91.14-species.1';
 
 const СООБЩЕНИЙ_ПО_УМОЛЧАНИЮ = 6;
 
@@ -236,6 +236,7 @@ async function собратьОкно({ имя = '', модели = '', о = '',
     if (предпросмотр) { статус.textContent = т('Это предпросмотр: отсюда модели ничего не отправляется.'); return; }
     const ctx2 = контекст();
     if (!ctx2) { статус.textContent = т('Таверна ещё не готова'); return; }
+    if (!await профильОкна(окно)) return;
     отмена = new AbortController();
     const { signal } = отмена;
     кнопка.textContent = т('Остановить');
@@ -269,7 +270,7 @@ async function собратьОкно({ имя = '', модели = '', о = '',
       let таймер = 0;
       const raw = await Promise.race([
         отправить(ctx2, system, user, signal, токеныОкна(окно, 'holidayDayMaxTokens', сохранитьНастройки)),
-        new Promise((_, reject) => { таймер = setTimeout(() => { reject(new Error(т('модель молчит слишком долго'))); отмена?.abort(); }, ЖДЁМ_МС); }),
+        new Promise((_, reject) => { таймер = setTimeout(() => { reject(new Error(т('модель молчит слишком долго'))); отмена?.abort(); }, ждёмМс()); }),
         new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true })),
       ]).finally(() => clearTimeout(таймер));
       signal.throwIfAborted();

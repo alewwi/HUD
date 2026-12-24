@@ -556,7 +556,8 @@ What's more, in those other requests the `[HUD]` blocks are cut out of the histo
   - *describing an avatar for photos* — the picture is seen by the HUD model, if it can see pictures;
   - *chat translation* — the card's text is translated by the same service as your messages;
   - *a picture or avatar by link* — loaded from the site where it lives;
-  - *scene music* — see below.
+  - *scene music* — see below;
+  - *fonts of the look* — the browser takes them from Google Fonts when the Tavern opens: only an ordinary font request goes there, nothing about the chat. With no connection the HUD uses the device's own fonts.
 - **Scene music.** To find a track, the HUD sends the catalog (iTunes, optionally NetEase and QQ Music) **only the artist and track title** — no chat text, no character names. Full tracks, if you pick such a source, play from YouTube mirrors (Invidious) or through MoodTube. Radio in the scene asks the radio-browser.info catalog **only for the station genre and a country code**; the scene background asks Fonau, Audius and Wikimedia Commons **only for mood words** ("тревожная", "dark ambient"); streams play straight from the stations (Radio Record from its own server). With music off, not a single external request is made.
 - **Error report.** If a HUD fails, the last such model reply stays in this browser, just one, until you press “Delete reply”. The report for the developer contains only a skeleton: brackets, quotes and field codes, with text and names replaced by “...”. The HUD sends nothing by itself — you copy the report and send it.
 - A theme can be loaded from someone else's file — only known fields are taken and their values are checked, so a file can't inject its own markup.
@@ -771,7 +772,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.13-species.1**
+Test branch `species` — **23.91.14-species.1**
+
+- A big check of the whole HUD: long chats are not erased and do not stutter, photos have “Previous picture” and “Download”, the HUD asks about a missing connection profile before sending, and a new chat gets the era of the previous one.
 
 - If the HUD breaks, there is an “Error report” under the message, without your story in it. No hidden limits: you set the tokens per reply, the length of wishes and how many assistant conversations to keep, while the chat, cards and lorebooks go to the model in full.
 
