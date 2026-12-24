@@ -7,16 +7,16 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.13';
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.91.13';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.13';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.91.13';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.91.13';
-import { settings } from '../settings.js?v=23.91.13';
-import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.91.13';
-import { законностьДляДрева } from './medieval-life.js?v=23.91.13';
-import { нормаИмени } from '../archive-names.js?v=23.91.13';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.13';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.14';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.91.14';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.14';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.91.14';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.91.14';
+import { settings } from '../settings.js?v=23.91.14';
+import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.91.14';
+import { законностьДляДрева } from './medieval-life.js?v=23.91.14';
+import { нормаИмени } from '../archive-names.js?v=23.91.14';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.14';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';
@@ -980,7 +980,7 @@ export function buildRelGraphHTML(hudData, uid, дайХоды = null, опци�
     `<button type="button" class="hud-rel-legend-item" data-rel-filter="${г}" title="Показать только связи: ${подпись}"><i class="hud-rel-legend-dot" data-rel-group="${г}"></i><span>${подпись}</span></button>`).join('')
     + `<span class="hud-rel-key" aria-hidden="true"><i class="is-both"></i><span>взаимно</span><i class="is-one"></i><span>с одной стороны</span></span>`;
 
-  return `<div class="hud-row full-width"><div class="hud-rel-shell">${svg}<div class="hud-rel-bottom"><div class="hud-rel-legend">${legend}</div><div class="hud-rel-inspector" aria-live="polite"><div class="hud-rel-inspector-main">Выбери персонажа или связь</div><div class="hud-rel-inspector-sub">Клик по узлу подсветит его окружение</div></div></div></div></div></div>`;
+  return `<div class="hud-row full-width"><div class="hud-rel-shell">${svg}<div class="hud-rel-bottom"><div class="hud-rel-legend">${legend}</div><div class="hud-rel-inspector" aria-live="polite"><div class="hud-rel-inspector-main">Выберите персонажа или связь</div><div class="hud-rel-inspector-sub">Нажмите на человека — увидите его связи</div></div></div></div></div></div>`;
 }
 
 // Слова одной стороны о другой по видимой линии пары: { текст, группа } или null.
@@ -1078,8 +1078,8 @@ function updateRelGraphInspector(graphEl) {
     return;
   }
 
-  main.textContent = 'Выбери персонажа или связь';
-  sub.textContent = 'Клик по узлу подсветит его окружение';
+  main.textContent = 'Выберите персонажа или связь';
+  sub.textContent = 'Нажмите на человека — увидите его связи';
 }
 
 export function applyRelGraphFocus(graphEl, focusNodeId, focusEdgeKey, focusType) {

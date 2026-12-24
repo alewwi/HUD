@@ -17,13 +17,14 @@
 // — Омегаверс и виды: картинки блоков и выбор кнопками вместо списков.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.91.13';
-import { escapeHtml } from './utils.js?v=23.91.13';
-import { т, английский } from './i18n.js?v=23.91.13';
-import { коротко } from './token-budget.js?v=23.91.13';
-import { разобратьЦвет, яркость } from './contrast.js?v=23.91.13';
-import { открытьПоследний } from './hud-diagnostics.js?v=23.91.13';
-import { строкаСвязи } from './report-window.js?v=23.91.13';
+import { settings } from './settings.js?v=23.91.14';
+import { escapeHtml } from './utils.js?v=23.91.14';
+import { т, английский } from './i18n.js?v=23.91.14';
+import { коротко } from './token-budget.js?v=23.91.14';
+import { разобратьЦвет, яркость } from './contrast.js?v=23.91.14';
+import { открытьПоследний } from './hud-diagnostics.js?v=23.91.14';
+import { строкаСвязи } from './report-window.js?v=23.91.14';
+import { чатСПолнымиHUD } from './offload.js?v=23.91.14';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const тэ = (s) => э(т(s));
@@ -165,7 +166,7 @@ export function разметкаПлиток() {
         <linearGradient id="hud-mc-rim" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b98634"/><stop offset="1" stop-color="#6e4a14"/></linearGradient>
         <linearGradient id="hud-mc-top" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fbe6a6"/><stop offset=".6" stop-color="#d7a54a"/><stop offset="1" stop-color="#b07d2c"/></linearGradient></defs><g class="hud-meter-coins"></g></svg>
       <div class="hud-meter-num"><span class="hud-meter-val">${тэ('считаю…')}</span><small>${тэ('за ход')}</small></div>
-      <div class="hud-meter-sub">${тэ('Столько ваш HUD добавляет к каждому запросу. Ответ ИИ с HUD тоже длиннее.')}</div>
+      <div class="hud-meter-sub">${тэ('Столько весит инструкция HUD в каждом запросе. Прошлые HUD из истории чата — сверх этого: полная сумма на значке «≈» в шапке карточки. Ответ ИИ с HUD тоже длиннее.')}</div>
       <div class="hud-meter-top"></div>
     </div>
     <div class="hud-tiles-head"><b>${тэ('Блоки HUD')}</b><small>${тэ('нажмите на картинку, чтобы увеличить')}</small></div>
@@ -236,6 +237,14 @@ export const ПОВОДЫ = [
     ids: ['hud-stream-rescue', 'hud-retry-double', 'hud-complete-check', 'hud-appear', 'hud-every', 'hud-max-tokens'] },
   { слова: ['тормоз', 'лаг', 'виснет', 'зависа', 'медлен', 'долго откры', 'подвиса', 'lag', 'freez', 'slow'], про: 'про скорость Таверны',
     ids: ['hud-lazy-tabs', 'hud-lighten-old', 'hud-performance-mode', 'hud-card-limit', 'hud-cards-full', 'hud-lite-mode', 'hud-no-fx', 'hud-fix-st-css', 'hud-offload-run'] },
+  { слова: ['18+', '18 +', 'взросл', 'эротик', 'постельн', 'nsfw', 'adult'], про: 'про сцены 18+',
+    ids: ['hud-nsfw-prompt', 'hud-enable-intimacy-extras'] },
+  { слова: ['язык', 'англ', 'русск', 'перевод', 'перевест', 'language', 'english', 'translat'], про: 'про язык',
+    ids: ['hud-language'] },
+  { слова: ['резервн', 'бэкап', 'бекап', 'сохранить чат', 'сохранить настрой', 'backup'], про: 'про копии чата и настроек',
+    ids: ['hud-settings-export', 'hud-settings-history', 'hud-chat-backup'] },
+  { слова: ['сброс', 'вернуть как было', 'всё сломал', 'все сломал', 'reset', 'restore'], про: 'про возврат прежних настроек',
+    ids: ['hud-settings-history', 'hud-settings-import'] },
   { слова: ['длинн', 'слишком много', 'огромн', 'too long', 'too big'], про: 'про размер HUD',
     ids: ['hud-away-short', 'hud-cast-mode', 'hud-enable-world', 'hud-enable-phone'] },
 ];
@@ -472,7 +481,7 @@ function нарисоватьСоветы(ключ) {
   список.hidden = false;
   список.innerHTML = советы.map((с, i) => {
     const готово = !с.куда && применён(с);
-    return `<div class="hud-fix-item"><b>${тэ(с.b)}</b><p>${тэ(с.p)}</p><button type="button" class="hud-fix-btn${готово ? ' is-done' : ''}" data-fix-i="${ж[2].indexOf(с)}"${готово ? ' aria-disabled="true"' : ''}>${готово ? '✓ ' + тэ('Готово') : тэ(с.куда ? 'Показать' : (с.act || 'Включить'))}</button></div>`;
+    return `<div class="hud-fix-item"><b>${тэ(с.b)}</b><p>${тэ(с.p)}</p><button type="button" class="hud-fix-btn${готово ? ' is-done' : ''}" data-fix-i="${ж[2].indexOf(с)}"${готово ? ' aria-disabled="true"' : ''}>${готово ? '✓ ' + тэ('Уже включено') : тэ(с.куда ? 'Показать' : (с.act || 'Включить'))}</button></div>`;
   }).join('') || `<p class="hud-qs-note">${тэ('Здесь уже всё сделано.')}</p>`;
 }
 function применитьСовет(ключ, i) {
@@ -542,20 +551,23 @@ function обновитьВыборыВеток() {
 }
 
 // Копия открытого чата перед удалением HUD: файл .jsonl, как его хранит Таверна.
-function сохранитьКопию() {
+async function сохранитьКопию() {
   const ctx = window.SillyTavern?.getContext?.();
   // Без открытого чата в ctx.chat лежит экран приветствия — его не сохраняем.
   const чат = ctx && Array.isArray(ctx.chat) && ctx.getCurrentChatId?.() ? ctx.chat : null;
   if (!чат || !чат.length) return основа?.showHudToast?.('info', т('Чат не открыт'), т('Откройте чат, копию которого нужно сохранить.'));
   const шапка = { user_name: ctx.name1, character_name: ctx.name2, create_date: чат[0]?.send_date || '', chat_metadata: ctx.chatMetadata || {} };
-  const текст = [шапка, ...чат].map(x => JSON.stringify(x)).join('\n');
+  // У разгруженного чата HUD лежат в файлах рядом: в копию они идут целиком, иначе без файлов она пуста.
+  const { чат: сообщения, нет } = await чатСПолнымиHUD(чат);
+  const текст = [шапка, ...сообщения].map(x => JSON.stringify(x)).join('\n');
   const имя = String(ctx.getCurrentChatId?.() || ctx.chatId || 'chat').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 120) + ' (' + т('копия') + ').jsonl';
   const ссылка = document.createElement('a');
   ссылка.href = URL.createObjectURL(new Blob([текст], { type: 'application/jsonl' }));
   ссылка.download = имя;
   document.body.appendChild(ссылка); ссылка.click(); ссылка.remove();
   setTimeout(() => URL.revokeObjectURL(ссылка.href), 4000);
-  основа?.showHudToast?.('success', т('Копия чата сохранена'), имя);
+  if (нет) основа?.showHudToast?.('warning', т('Копия чата неполная'), т('Выгруженные HUD не нашлись в файлах. Их в копии нет:') + ' ' + нет);
+  else основа?.showHudToast?.('success', т('Копия чата сохранена'), имя);
 }
 
 /** Цены блоков посчитаны: точки у плиток, счётчик. */

@@ -495,7 +495,15 @@
   .hud-os-card .hud-twist-rib { right: -44px; top: 9px; padding: 2px 42px; font-size: .5em; }
   /* Шапка с баннером в узкой карточке: дата под именем, иначе плашки наезжают друг на друга;
      поле под значок темы справа оставляло имени 50 пикселей. */
-  .hud-os-card .hud-header.has-banner .hud-banner::after { top: 38px; left: 14px; right: auto; max-width: calc(100% - 44px); overflow: hidden; text-overflow: ellipsis; }
+  .hud-os-card .hud-header.has-banner .hud-banner-vert { max-height: 72px; }
+  /* Широкая рамка портрета оставляла имени 60 пикселей — тогда оно встаёт строкой под портретом. */
+  .hud-os-card .hud-header.has-banner .hud-header-info { flex-wrap: wrap; row-gap: 8px; }
+  .hud-os-card .hud-header.has-banner .hud-header-text { flex: 1 1 130px; }
+  /* Темы с широким шрифтом: рядом с портретом имя рвалось, а цифры слипались — текст встаёт под портрет. */
+  :root:is(.hud-theme-spaceopera, .hud-theme-teaparty, .hud-theme-ocean, .hud-theme-biopunk) .hud-os-card .hud-header.has-banner .hud-header-text { flex-basis: 230px; }
+  /* Глаз «Биопанка» — в пустом месте справа от портрета, а не на имени. */
+  :root.hud-sh-biopunk.hud-sh-img.hud-theme-biopunk .hud-os-card .hud-header.has-banner > .hud-scene-h::after { top: 90px; right: 40px; margin-top: 0; }
+  .hud-os-card .hud-header.has-banner .hud-banner::after { position: absolute; top: 38px; left: 14px; right: auto; max-width: calc(100% - 44px); overflow: hidden; text-overflow: ellipsis; }
   :root:is(.hud-theme-kawaii, .hud-theme-vamp, .hud-theme-ice) .hud-os-card .hud-header.has-banner .hud-header-text { padding-right: 0; }
   /* Буллет-джорнал: поле под рамку с датой сжимало имя в столбик по две буквы. */
   :root.hud-theme-bujo .hud-header-text { padding-right: 0; }
@@ -533,8 +541,8 @@
      охраны» рвался посреди слов. Не хватает места рядом — имя встаёт строкой
      под портретом во всю ширину; хватает — раскладка прежняя. */
   .hud-os-card .hud-header:not(.has-banner):not(.is-visit) .hud-header-info { flex-wrap: wrap; row-gap: 8px; }
-  .hud-os-card .hud-header:not(.has-banner):not(.is-visit) .hud-header-text { flex: 1 1 120px; min-width: max(120px, min-content); }
-  .hud-os-card .hud-header:not(.has-banner):not(.is-visit) .hud-title { overflow-wrap: normal; word-break: normal; }
+  .hud-os-card .hud-header:not(.has-banner):not(.is-visit) .hud-header-text { flex: 1 1 120px; }
+  .hud-os-card .hud-header:not(.has-banner):not(.is-visit) .hud-title { overflow-wrap: break-word; word-break: normal; }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
@@ -556,7 +564,15 @@
   .hud-os-card .hud-twist-rib { right: -44px; top: 9px; padding: 2px 42px; font-size: .5em; }
   /* Шапка с баннером в узкой карточке: дата под именем, иначе плашки наезжают друг на друга;
      поле под значок темы справа оставляло имени 50 пикселей. */
-  .hud-os-card .hud-header.has-banner .hud-banner::after { top: 38px; left: 14px; right: auto; max-width: calc(100% - 44px); overflow: hidden; text-overflow: ellipsis; }
+  .hud-os-card .hud-header.has-banner .hud-banner-vert { max-height: 72px; }
+  /* Широкая рамка портрета оставляла имени 60 пикселей — тогда оно встаёт строкой под портретом. */
+  .hud-os-card .hud-header.has-banner .hud-header-info { flex-wrap: wrap; row-gap: 8px; }
+  .hud-os-card .hud-header.has-banner .hud-header-text { flex: 1 1 130px; }
+  /* Темы с широким шрифтом: рядом с портретом имя рвалось, а цифры слипались — текст встаёт под портрет. */
+  :root:is(.hud-theme-spaceopera, .hud-theme-teaparty, .hud-theme-ocean, .hud-theme-biopunk) .hud-os-card .hud-header.has-banner .hud-header-text { flex-basis: 230px; }
+  /* Глаз «Биопанка» — в пустом месте справа от портрета, а не на имени. */
+  :root.hud-sh-biopunk.hud-sh-img.hud-theme-biopunk .hud-os-card .hud-header.has-banner > .hud-scene-h::after { top: 90px; right: 40px; margin-top: 0; }
+  .hud-os-card .hud-header.has-banner .hud-banner::after { position: absolute; top: 38px; left: 14px; right: auto; max-width: calc(100% - 44px); overflow: hidden; text-overflow: ellipsis; }
   :root:is(.hud-theme-kawaii, .hud-theme-vamp, .hud-theme-ice) .hud-os-card .hud-header.has-banner .hud-header-text { padding-right: 0; }
   /* Буллет-джорнал: поле под рамку с датой сжимало имя в столбик по две буквы. */
   :root.hud-theme-bujo .hud-header-text { padding-right: 0; }
@@ -594,7 +610,7 @@
      охраны» рвался посреди слов. Не хватает места рядом — имя встаёт строкой
      под портретом во всю ширину; хватает — раскладка прежняя. */
   .hud-os-card .hud-header:not(.has-banner):not(.is-visit) .hud-header-info { flex-wrap: wrap; row-gap: 8px; }
-  .hud-os-card .hud-header:not(.has-banner):not(.is-visit) .hud-header-text { flex: 1 1 120px; min-width: max(120px, min-content); }
-  .hud-os-card .hud-header:not(.has-banner):not(.is-visit) .hud-title { overflow-wrap: normal; word-break: normal; }
+  .hud-os-card .hud-header:not(.has-banner):not(.is-visit) .hud-header-text { flex: 1 1 120px; }
+  .hud-os-card .hud-header:not(.has-banner):not(.is-visit) .hud-title { overflow-wrap: break-word; word-break: normal; }
 } }
 /* cq ↑ */

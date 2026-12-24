@@ -6,20 +6,20 @@
 // Отчёт приходит готовым объектом, поэтому окно одинаково рисует и свежий
 // расчёт, и поднятый из кэша.
 
-import { escapeHtml, guardTouchSwipe, имяБезПриставки } from '../utils.js?v=23.91.13';
-import { английский } from '../i18n.js?v=23.91.13';
-import { settings } from '../settings.js?v=23.91.13';
-import { задатьЕдиницы, htmlВФормате } from '../units.js?v=23.91.13';
-import { вкладкаКалендаря, вкладкаАтласа, вкладкаКартыОтношений } from './archive-maps.js?v=23.91.13';
-import { кривыеДоверияHTML } from './archive-trust.js?v=23.91.13';
-import { выбраннаяЛетопись, выбранныйЧат, свойФайлЛетописи, списокЛетописей, совпаденийСЧатом, выбратьЛетопись, чатыПерсонажа, чатыПерсонажаСразу, летописьИзЧата } from '../chronicle-store.js?v=23.91.13';
-import { analyzeChat, getChatMessages, readCache, writeCache, parseSceneDate } from '../history-analyzer.js?v=23.91.13';
-import { ссылкиТрека } from './music.js?v=23.91.13';
-import { историяБеременностей, ВИДЫ_ПОТЕРИ, дм, журналБеременностей, осложненияБеременности, открытыеЗачатия, датаИзТекста } from './conception.js?v=23.91.13';
-import { сдвигиЧата, чистаяПричина } from '../turn-notes.js?v=23.91.13';
-import { ико } from './view-icons.js?v=23.91.13';
-import { namesLikelySame } from '../names.js?v=23.91.13';
-import { старина, стариннаяЗабота } from '../era.js?v=23.91.13';
+import { escapeHtml, guardTouchSwipe, имяБезПриставки } from '../utils.js?v=23.91.14';
+import { английский } from '../i18n.js?v=23.91.14';
+import { settings } from '../settings.js?v=23.91.14';
+import { задатьЕдиницы, htmlВФормате } from '../units.js?v=23.91.14';
+import { вкладкаКалендаря, вкладкаАтласа, вкладкаКартыОтношений } from './archive-maps.js?v=23.91.14';
+import { кривыеДоверияHTML } from './archive-trust.js?v=23.91.14';
+import { выбраннаяЛетопись, выбранныйЧат, свойФайлЛетописи, списокЛетописей, совпаденийСЧатом, выбратьЛетопись, чатыПерсонажа, чатыПерсонажаСразу, летописьИзЧата } from '../chronicle-store.js?v=23.91.14';
+import { analyzeChat, getChatMessages, readCache, writeCache, parseSceneDate } from '../history-analyzer.js?v=23.91.14';
+import { ссылкиТрека } from './music.js?v=23.91.14';
+import { историяБеременностей, ВИДЫ_ПОТЕРИ, дм, журналБеременностей, осложненияБеременности, открытыеЗачатия, датаИзТекста } from './conception.js?v=23.91.14';
+import { сдвигиЧата, чистаяПричина } from '../turn-notes.js?v=23.91.14';
+import { ико } from './view-icons.js?v=23.91.14';
+import { namesLikelySame } from '../names.js?v=23.91.14';
+import { старина, стариннаяЗабота } from '../era.js?v=23.91.14';
 
 let окноОткрыто = false;
 // Дата и время ходов открытого отчёта (history-analyzer.js → moments).
@@ -607,7 +607,7 @@ export function вкладкаСтатистики(отчёт) {
     плитка(s.withHud, 'из них с HUD', доля + '% отрезка' + (s.fromChronicle ? ', ' + s.fromChronicle + ' — из летописи' : '') + (s.chronicleOnly ? ', ещё ' + s.chronicleOnly + ' — из летописи, которых в чате нет' : '')),
     плитка(s.brokenHud, 'HUD не прочитались', s.brokenHud ? 'обычно ответ оборвался' : 'все прочитались'),
     плитка(s.uniqueCharacters, 'персонажей'),
-    плитка(s.storyDays === null ? '—' : s.storyDays, 'дней в сюжете', s.storyDays === null ? 'даты не разобрались' : (s.datesFromTags ? 'часть дат — из тега <time>' : '')),
+    плитка(s.storyDays === null ? '—' : s.storyDays, `${склон(Number(s.storyDays) || 0, 'день', 'дня', 'дней')} в сюжете`, s.storyDays === null ? 'даты не разобрались' : (s.datesFromTags ? 'часть дат — из тега <time>' : '')),
     плитка(s.uniqueLocations, 'мест', s.locationChanges + ' переходов между ними'),
     плитка(s.moodChanges, 'смен настроения'),
     плитка(s.secretsTotal, 'секретов', s.secretsRevealedToSomeone + ' хоть кому-то известны'),

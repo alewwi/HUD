@@ -13,11 +13,11 @@
 // Рисовальщик: { вид: 'ext' | 'tavern', имя, готов, почему, генератор, формат, нарисовать(заказ) → адрес }
 // генератор — сервис и модель картинок, как их назвать текстовой модели; формат — чем писать ей промпт (photo-prompt.js).
 // Заказ: { промпт, снимок, лица, имена, signal, статус, проверить(текст) → текст }.
-import { т } from './i18n.js?v=23.91.13';
-import { namesLikelySame } from './names.js?v=23.91.13';
-import { фотоПоИмени, getUserAvatarUrl, полнаяКартинка } from './avatars.js?v=23.91.13';
-import { имяИгрока } from './phone-owner.js?v=23.91.13';
-import { подГенератор, латиницей, назван, лишнийЧеловек } from './photo-prompt.js?v=23.91.13';
+import { т } from './i18n.js?v=23.91.14';
+import { namesLikelySame } from './names.js?v=23.91.14';
+import { фотоПоИмени, getUserAvatarUrl, полнаяКартинка } from './avatars.js?v=23.91.14';
+import { имяИгрока } from './phone-owner.js?v=23.91.14';
+import { подГенератор, латиницей, назван, лишнийЧеловек } from './photo-prompt.js?v=23.91.14';
 
 const строка = v => String(v ?? '').trim();
 // Имя сервиса называем, только когда оно что-то говорит о модели: «openai» в расширениях — любой похожий адрес.
@@ -76,6 +76,46 @@ export async function картинкаДанными(источник, signal) {
     if (signal?.aborted) throw отменено();
     return '';
   }
+}
+
+// Картинки, которые Таверна ставит, когда своей аватарки нет. Генератор принял бы такой
+// силуэт за лицо. Файл персонажа — копия силуэта, обрезанная под портрет, поэтому
+// сверяем не адрес, а саму картинку: уменьшенную, с той же обрезкой по центру.
+const СИЛУЭТЫ = ['/img/ai4.png', '/img/user-default.png'];
+let образцы = null;
+const СВЕРКА_Ш = 24, СВЕРКА_В = 32;
+function точки(bmp, доля = 0) {
+  const холст = document.createElement('canvas');
+  холст.width = СВЕРКА_Ш; холст.height = СВЕРКА_В;
+  const г = холст.getContext('2d', { willReadFrequently: true });
+  г.fillStyle = '#fff'; г.fillRect(0, 0, СВЕРКА_Ш, СВЕРКА_В);
+  const ш = доля ? Math.min(bmp.width, bmp.height * доля) : bmp.width, в = доля ? Math.min(bmp.height, bmp.width / доля) : bmp.height;
+  г.drawImage(bmp, (bmp.width - ш) / 2, (bmp.height - в) / 2, ш, в, 0, 0, СВЕРКА_Ш, СВЕРКА_В);
+  return г.getImageData(0, 0, СВЕРКА_Ш, СВЕРКА_В).data;
+}
+/** Это силуэт-заглушка Таверны, а не чьё-то лицо? Не вышло сравнить — считаем лицом. */
+export async function этоСилуэт(данные) {
+  const s = строка(typeof данные === 'string' ? данные : данные?.image);
+  if (!s || typeof createImageBitmap !== 'function') return false;
+  try {
+    const взять = async адрес => createImageBitmap(await (await fetch(адрес)).blob());
+    образцы ||= Promise.all(СИЛУЭТЫ.map(а => взять(а).catch(() => null)));
+    const bmp = await взять(/^(?:data:|blob:|\/)/i.test(s) ? s : 'data:image/png;base64,' + s.replace(/\s/g, ''));
+    const своё = точки(bmp), доля = bmp.width / bmp.height;
+    bmp.close?.();
+    return (await образцы).some(о => {
+      if (!о) return false;
+      const т = точки(о, доля);
+      let разница = 0;
+      for (let i = 0; i < т.length; i++) разница += Math.abs(т[i] - своё[i]);
+      return разница / т.length < 5;
+    });
+  } catch (_) { return false; }
+}
+/** Аватарка как лицо для генератора; силуэт вместо аватарки не отдаём. */
+async function лицоДанными(путь, signal) {
+  const данные = await картинкаДанными(путь, signal);
+  return данные && await этоСилуэт(данные) ? '' : данные;
 }
 
 /** Карточки открытого чата: { имя, аватар }. В группе — все участники. */
@@ -232,7 +272,7 @@ async function черезПровайдера({ s, провайдер, пров�
   люди = люди.filter(р => { const к = JSON.stringify([р?.name, р?.imagePath]); if (!р || видели.has(к)) return false; видели.add(к); return true; });
   for (const [i, кто] of (сРефами ? контакты(лица) : []).entries()) {
     if (люди.some(р => р.imagePath && namesLikelySame(строка(р.name), кто))) continue;
-    const фото = await картинкаДанными(лицоКонтакта(кто), signal);
+    const фото = await лицоДанными(лицоКонтакта(кто), signal);
     const имя = латиницей(кто) || (i ? 'another person' : 'the main person');
     if (фото) люди.unshift({ id: 'tavernos-contact' + (i || ''), name: имя, description: `${имя}: keep this face and hair`, imagePath: фото, priority: 100 - i });
   }
@@ -243,6 +283,9 @@ async function черезПровайдера({ s, провайдер, пров�
     if (signal.aborted) throw отменено();
     // Провайдеры Inline Image Generation смотрят в живые настройки: лишние лица убираем сами.
     рефы = рефы.filter(р => !((своёЛицо(р, 'персонаж') && !персонаж) || (своёЛицо(р, 'игрок') && !игрок)));
+    // Аватарки нет — расширение прислало бы силуэт Таверны. Свои референсы расширения не трогаем.
+    const силуэты = await Promise.all(рефы.map(этоСилуэт));
+    рефы = рефы.filter((_, i) => !силуэты[i]);
     const формат = возможности.referencesFormat;
     // Nya-Imagen отдаёт лица голыми строками (кроме Gemini): чьи они, не видно, зато
     // наши «кого слать» она уже учла. Пусто — добавляем сами, в том же виде.
@@ -252,7 +295,7 @@ async function черезПровайдера({ s, провайдер, пров�
         ['игрок', игрок, лицоИгрока, 'the player'], ['персонаж', персонаж, () => лицоКарточки(лица.карточка), латиницей(лица.карточка) || 'the main character'],
       ]) {
         if (!надо || рефы.some(р => своёЛицо(р, кто))) continue;
-        const фото = await картинкаДанными(путь(), signal);
+        const фото = await лицоДанными(путь(), signal);
         if (!фото) continue;
         const данные = формат === 'base64' ? фото.slice(фото.indexOf(',') + 1) : фото;
         рефы.unshift(строками ? данные : { image: данные, description: `${подпись}: keep this face and hair`, source: кто === 'игрок' ? 'user' : 'char' });
@@ -392,7 +435,7 @@ async function собратьЛица(подкл, { лица, имена }, sign
   const итог = [];
   for (const [первый, запасной, подпись] of список) {
     if (итог.length >= 4) break;
-    const данные = await картинкаДанными(первый, signal) || await картинкаДанными(запасной, signal);
+    const данные = await картинкаДанными(первый, signal) || await лицоДанными(запасной, signal);
     if (данные && !итог.some(и => и.данные === данные)) итог.push({ данные, подпись });
   }
   return итог;

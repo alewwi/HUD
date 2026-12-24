@@ -11,21 +11,22 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.91.13';
-import { полеВкл } from '../deep-fields.js?v=23.91.13';
-import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.91.13';
-import { этоИгрок } from '../user-chat.js?v=23.91.13';
-import { положитьВАльбом, убратьИзАльбома, файлИзАдреса } from '../photo-album.js?v=23.91.13';
-import { обновитьГалереи } from './phone-extra.js?v=23.91.13';
-import { уверены } from '../confirm-erase.js?v=23.91.13';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.13';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.91.13';
-import { т, английский } from '../i18n.js?v=23.91.13';
-import { G_ICONS } from './icons.js?v=23.91.13';
-import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.91.13';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.91.13';
-import { makeFontOptions, живойШрифт } from '../fonts.js?v=23.91.13';
-import { яркость } from '../contrast.js?v=23.91.13';
+import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.91.14';
+import { полеВкл } from '../deep-fields.js?v=23.91.14';
+import { связьФото } from '../photo-engine.js?v=23.91.14';
+import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.91.14';
+import { этоИгрок } from '../user-chat.js?v=23.91.14';
+import { положитьВАльбом, убратьИзАльбома, файлИзАдреса, заменитьВАльбоме, прежниеКартинки, запомнитьПрежнюю, вернутьПрежнюю, скачатьСнимок } from '../photo-album.js?v=23.91.14';
+import { обновитьГалереи } from './phone-extra.js?v=23.91.14';
+import { уверены } from '../confirm-erase.js?v=23.91.14';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.14';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.91.14';
+import { т, английский } from '../i18n.js?v=23.91.14';
+import { G_ICONS } from './icons.js?v=23.91.14';
+import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.91.14';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.91.14';
+import { makeFontOptions, живойШрифт } from '../fonts.js?v=23.91.14';
+import { яркость } from '../contrast.js?v=23.91.14';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -1076,7 +1077,9 @@ export const правилоОбоев = (ключ, обои) => {
     фото += `${пункт} .hud-pgl-ph.hud-pgl-art{background:url("${s}") center / cover !important;}`
       + `${пункт} .hud-pgl-art > .a-o,${пункт} .hud-pgl-art > .a-bokeh{display:none;}`
       + `${пункт} .hud-pgl-art::after{background:none;box-shadow:none;}`
-      + `${пункт} [data-pgl-clear]{display:inline-flex;}`;
+      + `${пункт} [data-pgl-clear]{display:inline-flex;}`
+      + (файлИзАдреса(s) ? `${пункт} [data-pgl-save]{display:inline-flex;}` : '')
+      + (прежниеКартинки(запасПлитки(ключ, к)).some(ф => ф !== файлИзАдреса(s)) ? `${пункт} [data-pgl-prev]{display:inline-flex;}` : '');
   }
   // Свой дизайн банковской карты (дизайнКарты) — тот же владелец.
   фото += правилоКарты(корпус, обои.card);
@@ -1250,33 +1253,41 @@ const правилоКарты = (корпус, запись) => {
   return `${корпус} .hud-bank-card{--art:url("${img}");--art-x:${числоКадра(запись.x, 50)}%;--art-y:${числоКадра(запись.y, 50)}%;--art-d:${числоИли(запись.d, 0, 70, 20) / 100};}`;
 };
 
+// Прежние картинки плитки (photo-album.js): у каждого телефона свои.
+const запасПлитки = (ключ, к) => `g-${ключ}-${к}`;
 /** Своё фото для снимка «Галереи»: выбрать файл, сжать, положить к обоям владельца (gl). */
-const ФОТО_ГАЛЕРЕИ = 30, ФАЙЛОВ_ГАЛЕРЕИ = 300;
-function фотоГалереи(ключ, к, убрать = false, генерация = null, владелец = '') {
+async function фотоГалереи(ключ, к, убрать = false, генерация = null, владелец = '') {
   const ctx = контекст(), мета = метаЧата(ctx);
   if (!мета || !КЛЮЧ.test(String(ключ)) || !КЛЮЧ.test(String(к))) return;
-  const записать = (img) => {
+  const записать = (img, запас = true) => {
     if (метаЧата() !== мета) return;
     if (!мета[ПОЛЕ_ОБОЕВ] || typeof мета[ПОЛЕ_ОБОЕВ] !== 'object') мета[ПОЛЕ_ОБОЕВ] = {};
     const все = мета[ПОЛЕ_ОБОЕВ];
     if (!все[ключ] || typeof все[ключ] !== 'object') все[ключ] = {};
     const свои = все[ключ];
     if (!свои.gl || typeof свои.gl !== 'object') свои.gl = {};
+    const сейчас = файлИзАдреса(свои.gl[к]);
+    if (img && запас && сейчас) запомнитьПрежнюю(мета, запасПлитки(ключ, к), сейчас);
     if (img) { delete свои.gl[к]; свои.gl[к] = img; } else delete свои.gl[к];
-    // Снимки из старых ходов галерея уже не показывает, а в файле чата они
-    // лежат: держим не больше ФОТО_ГАЛЕРЕИ, первым уходит самое давнее.
-    // Сгенерированные — это короткий путь к файлу, их держим дольше.
-    const файлы = Object.keys(свои.gl).filter(x => файлИзАдреса(свои.gl[x])), картинки = Object.keys(свои.gl).filter(x => !файлы.includes(x));
-    for (const [список, предел] of [[файлы, ФАЙЛОВ_ГАЛЕРЕИ], [картинки, ФОТО_ГАЛЕРЕИ]]) for (const x of список.slice(0, -предел)) delete свои.gl[x];
     if (!Object.keys(свои.gl).length) delete свои.gl;
     if (!Object.keys(свои).length) delete все[ключ];
     // Модель помнит не все снимки вечно: сгенерированный остаётся и без её записи (photo-album.js).
     const файл = генерация ? файлИзАдреса(img) : '';
     if (файл) положитьВАльбом(мета, { владелец, id: 'g-' + к, файл, ...генерация.запись });
+    // Вернули прежнюю картинку: снимок в альбоме тот же, меняется только файл.
+    else if (!запас) заменитьВАльбоме(мета, 'g-' + к, файлИзАдреса(img));
     else убратьИзАльбома(мета, владелец, 'g-' + к);
     сохранитьМету(ctx);
   };
-  if (убрать) return записать('');
+  if (убрать === 'прежняя') {
+    const id = запасПлитки(ключ, к), файл = вернутьПрежнюю(мета, id, файлИзАдреса(мета[ПОЛЕ_ОБОЕВ]?.[ключ]?.gl?.[к]));
+    return файл ? записать('/user/files/' + файл, false) : undefined;
+  }
+  if (убрать) {
+    // Нарисованный снимок оплачен, а свой придётся искать заново: спрашиваем.
+    if (!await уверены({ текст: 'Картинка пропадёт с этого снимка в галерее. Сам снимок и его описание останутся.', кнопка: 'Убрать' })) return;
+    return записать('');
+  }
   if (генерация) {
     const { пункт, автор, описание } = генерация;
     // Карточку могли перерисовать, пока шла генерация: снимок всё равно
@@ -1297,7 +1308,14 @@ function фотоГалереи(ключ, к, убрать = false, генера
     const ф = поле.files && поле.files[0];
     // Снимок в галерее не шире карточки: 480 px хватает и для телефона с
     // плотным экраном, а файл чата от каждого фото растёт вдвое меньше, чем от обоев.
-    if (ф) сжатьСнимок(ф, 480).then(img => { if (снимокИли(img)) записать(img); }).catch(() => {});
+    // Файлом, как и нарисованные: в чате остаётся короткий путь, и старые снимки не надо выбрасывать.
+    if (ф) сжатьСнимок(ф, 720).then(async img => {
+      let путь = '';
+      try { путь = файлГалереи(await сохранитьФотоФайлом(img)); } catch (_) { путь = ''; }
+      if (путь) return записать(путь);
+      const малая = await сжатьСнимок(ф, 480);
+      if (снимокИли(малая)) записать(малая);
+    }).catch(e => связьФото.тост?.('error', 'Фото', e.message));
   };
   поле.click();
 }
@@ -1319,7 +1337,14 @@ async function убратьСнимок(кнопка) {
 function кликПоГалерее(e) {
   const лишний = e.target.closest('.hud-pgl-item [data-pgl-del]');
   if (лишний) { e.preventDefault(); void убратьСнимок(лишний); return true; }
-  const кнопка = e.target.closest('.hud-pgl-item [data-pgl-photo], .hud-pgl-item [data-pgl-clear], .hud-pgl-item [data-phone-generate]');
+  const сохранить = e.target.closest('.hud-pgl-item [data-pgl-save]');
+  if (сохранить) {
+    e.preventDefault();
+    const п = сохранить.closest('.hud-pgl-item'), т = п.closest('.hud-phone-emulator[data-wall-k]');
+    скачатьСнимок(п.dataset.pglFile ? '/user/files/' + п.dataset.pglFile : т && обоиВладельца(т.dataset.wallK).gl?.[п.dataset.pglK], п.querySelector('summary')?.title);
+    return true;
+  }
+  const кнопка = e.target.closest('.hud-pgl-item [data-pgl-photo], .hud-pgl-item [data-pgl-prev], .hud-pgl-item [data-pgl-clear], .hud-pgl-item [data-phone-generate]');
   if (!кнопка) return false;
   e.preventDefault();
   const пункт = кнопка.closest('.hud-pgl-item'), корпус = кнопка.closest('.hud-phone-emulator[data-wall-k]');
@@ -1329,7 +1354,7 @@ function кликПоГалерее(e) {
     пункт, автор: корпус.dataset.phoneOwner || '', описание: кнопка.dataset.phoneGenerate,
     запись: { подпись: пункт.querySelector('summary')?.title || '', описание: пункт.querySelector('.hud-pgl-info > p')?.textContent || '', время: пункт.dataset.pglTime || '' },
   } : null;
-  void фотоГалереи(корпус.dataset.wallK, пункт.dataset.pglK, кнопка.hasAttribute('data-pgl-clear'), генерация, корпус.dataset.phoneOwner || '');
+  void фотоГалереи(корпус.dataset.wallK, пункт.dataset.pglK, кнопка.hasAttribute('data-pgl-prev') ? 'прежняя' : кнопка.hasAttribute('data-pgl-clear'), генерация, корпус.dataset.phoneOwner || '');
   return true;
 }
 const обоиВладельца = (ключ) => { const з = (((метаЧата() || {})[ПОЛЕ_ОБОЕВ] || {})[ключ]); return з && typeof з === 'object' ? з : {}; };
@@ -1411,10 +1436,10 @@ function кликПоОбоям(e) {
 function сжатьСнимок(файл, край = 720) {
   return new Promise((готово, сбой) => {
     const чтение = new FileReader();
-    чтение.onerror = () => сбой(new Error('файл'));
+    чтение.onerror = () => сбой(new Error(т('Файл картинки не прочитался. Попробуйте другой.')));
     чтение.onload = () => {
       const img = new Image();
-      img.onerror = () => сбой(new Error('картинка'));
+      img.onerror = () => сбой(new Error(т('Это не картинка или файл повреждён. Попробуйте другой.')));
       img.onload = () => {
         const доля = Math.min(1, край / Math.max(img.width, img.height));
         const c = document.createElement('canvas');
@@ -1459,7 +1484,7 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.91.13');
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.91.14');
     // Плашка игрока — на его языке, модели — по-английски (как весь промпт).
     const дляМодели = `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${(ИМЕНА_ФОНОВ[что] || ИМЕНА_ФОНОВ.night)[1]}`;
     if (добавитьПодсказку('wallpaper', английский() ? дляМодели : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после, дляМодели)) document.dispatchEvent(new CustomEvent('hud:hints'));

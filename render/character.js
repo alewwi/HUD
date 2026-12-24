@@ -9,47 +9,47 @@
 // и правилами вёрстки (полноширинные / драматические / обрезаемые ключи).
 // Вынесено из index.js без изменения поведения.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.13';
-import { сПравкой } from '../edit-mark.js?v=23.91.13';
-import { escapeHtml, defeatWI, applyTooltips, buildPillList, инициалыИмени, именаГруппы, getSafeUserName, mapKey, flattenFieldValue, перевестиМетку, снятьЗаглушки, разбитьСписок, имяБезПриставки, имяДляВкладки, естьСлова } from '../utils.js?v=23.91.13';
-import { иконка } from './hud-icons.js?v=23.91.13';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.13';
-import { getAvatarUrl, getUserAvatarUrl, полнаяКартинка, крупнаяЛёгкая, облегчаемыйАдрес, шагБаннера, шагПортрета } from '../avatars.js?v=23.91.13';
-import { разобратьСилуСтраха, страхиБезГолойСилы, стадияБолезни } from '../codes.js?v=23.91.13';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.14';
+import { сПравкой } from '../edit-mark.js?v=23.91.14';
+import { адресДляCss, escapeHtml, defeatWI, applyTooltips, buildPillList, инициалыИмени, именаГруппы, getSafeUserName, mapKey, flattenFieldValue, перевестиМетку, снятьЗаглушки, разбитьСписок, имяБезПриставки, имяДляВкладки, естьСлова } from '../utils.js?v=23.91.14';
+import { иконка } from './hud-icons.js?v=23.91.14';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.14';
+import { getAvatarUrl, getUserAvatarUrl, полнаяКартинка, крупнаяЛёгкая, облегчаемыйАдрес, шагБаннера, шагПортрета } from '../avatars.js?v=23.91.14';
+import { разобратьСилуСтраха, страхиБезГолойСилы, стадияБолезни } from '../codes.js?v=23.91.14';
 import { buildSceneStrip, buildProtection, buildOrgasm, buildVitals, buildSounds, buildHeatMap, buildCycle, трендПоРусски,
-  блокТемпаСцены, активныеСледы, карточкаСледа, группаНавсегда, разобратьСледы, видСледа, тотЖеВред, повязкаНаРане, тоЖеМесто, видПодШрамом, историяВладельца, моментВладельца, зонаПоСлову, циклСейчас, модификаторыФазы, рискЗачатия, почемуРиск } from './intimacy.js?v=23.91.13';
-import { часыСцены } from './scene-clock.js?v=23.91.13';
-import { полПерсонажа, проникновенияИзТекста } from './scene-body.js?v=23.91.13';
-import { buildUnderwear } from './underwear.js?v=23.91.13';
-import { buildDuel } from './duel.js?v=23.91.13';
-import { ЗНАЧОК_КОРЗИНЫ, кнопкаПодсказки } from './erase-button.js?v=23.91.13';
-import { полЧеловека } from '../cast.js?v=23.91.13';
-import { ручнойПол } from '../manual-gender.js?v=23.91.13';
-import { buildPregnancy } from './pregnancy.js?v=23.91.13';
-import { мешаетБлизости, больноПриБлизости } from './rest-hint.js?v=23.91.13';
-import { buildPostpartum } from './postpartum.js?v=23.91.13';
-import { состояниеЗачатия, родыЧьи, близостиБезЗачатия, попыткиЗачатия, зарегистрироватьРоды, родыНеВХоде, зарегистрироватьПотерю, закрывшаяПотеря, послеПотери, видПотери, словаПотери, частьПотери, датаИзТекста, дм as деньМесяц, датаЗачатия, чертыРодителей } from './conception.js?v=23.91.13';
-import { блокЗППП } from './sti.js?v=23.91.13';
-import { видАнализаЗППП } from './sti-views.js?v=23.91.13';
+  блокТемпаСцены, активныеСледы, карточкаСледа, группаНавсегда, разобратьСледы, видСледа, тотЖеВред, повязкаНаРане, тоЖеМесто, видПодШрамом, историяВладельца, моментВладельца, зонаПоСлову, циклСейчас, модификаторыФазы, рискЗачатия, почемуРиск } from './intimacy.js?v=23.91.14';
+import { часыСцены } from './scene-clock.js?v=23.91.14';
+import { полПерсонажа, проникновенияИзТекста } from './scene-body.js?v=23.91.14';
+import { buildUnderwear } from './underwear.js?v=23.91.14';
+import { buildDuel } from './duel.js?v=23.91.14';
+import { ЗНАЧОК_КОРЗИНЫ, кнопкаПодсказки } from './erase-button.js?v=23.91.14';
+import { полЧеловека } from '../cast.js?v=23.91.14';
+import { ручнойПол } from '../manual-gender.js?v=23.91.14';
+import { buildPregnancy } from './pregnancy.js?v=23.91.14';
+import { мешаетБлизости, больноПриБлизости } from './rest-hint.js?v=23.91.14';
+import { buildPostpartum } from './postpartum.js?v=23.91.14';
+import { состояниеЗачатия, родыЧьи, близостиБезЗачатия, попыткиЗачатия, зарегистрироватьРоды, родыНеВХоде, зарегистрироватьПотерю, закрывшаяПотеря, послеПотери, видПотери, словаПотери, частьПотери, датаИзТекста, дм as деньМесяц, датаЗачатия, чертыРодителей } from './conception.js?v=23.91.14';
+import { блокЗППП } from './sti.js?v=23.91.14';
+import { видАнализаЗППП } from './sti-views.js?v=23.91.14';
 // Результат анализа в виде из «Кастомизации» (stiView); бланк — классика sti.js.
 const видАнализа = (м) => видАнализаЗППП(м, видБлока('stiView'));
-import { блокПотери, кнопкаПотери } from './pregnancy-loss.js?v=23.91.13';
-import { доверияБезПричин, чистаяПричина, шрамыЧеловека, заживлениеВкл, разобратьЗаживление, запущенноеУ, весЧеловека, сдвигВеса, срокСдвигаВеса, историяВеса } from '../turn-notes.js?v=23.91.13';
-import { видШрамов, видНеЗнает, видВеса } from './views-plus.js?v=23.91.13';
-import { видОтношений } from './views-story.js?v=23.91.13';
-import { плодовитость, сбойЦикла, пытаются, послеродовое, видКормления, часовМежду } from './fertility.js?v=23.91.13';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.13';
-import { settings, настройка, темаВида } from '../settings.js?v=23.91.13';
-import { спорВозрастаПерсонажа } from '../age-check.js?v=23.91.13';
-import { т as тВ } from '../i18n.js?v=23.91.13';
-import { старина, стариннаяЗабота } from '../era.js?v=23.91.13';
-import { знакРода } from './heraldry.js?v=23.91.13';
-import { бракВкл, раныВкл, тонРаны, каплаГумора } from './medieval-life.js?v=23.91.13';
-import { полеВкл } from '../deep-fields.js?v=23.91.13';
-import { namesLikelySame, упомянутВТексте, именаИзPr } from '../names.js?v=23.91.13';
-import { ЗАКРЕПЛЯЕМЫЕ, БУЛАВКА_SVG, закреплённыеКоды } from '../pinned-fields.js?v=23.91.13';
-import { ИГРОК as ЗАКРЕП_ИГРОК } from '../cleared-fields.js?v=23.91.13';
-import { правкаПоля } from '../player-edits.js?v=23.91.13';
+import { блокПотери, кнопкаПотери } from './pregnancy-loss.js?v=23.91.14';
+import { доверияБезПричин, чистаяПричина, шрамыЧеловека, заживлениеВкл, разобратьЗаживление, запущенноеУ, весЧеловека, сдвигВеса, срокСдвигаВеса, историяВеса } from '../turn-notes.js?v=23.91.14';
+import { видШрамов, видНеЗнает, видВеса } from './views-plus.js?v=23.91.14';
+import { видОтношений } from './views-story.js?v=23.91.14';
+import { плодовитость, сбойЦикла, пытаются, послеродовое, видКормления, часовМежду } from './fertility.js?v=23.91.14';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.14';
+import { settings, настройка, темаВида } from '../settings.js?v=23.91.14';
+import { спорВозрастаПерсонажа } from '../age-check.js?v=23.91.14';
+import { т as тВ } from '../i18n.js?v=23.91.14';
+import { старина, стариннаяЗабота } from '../era.js?v=23.91.14';
+import { знакРода } from './heraldry.js?v=23.91.14';
+import { бракВкл, раныВкл, тонРаны, каплаГумора } from './medieval-life.js?v=23.91.14';
+import { полеВкл } from '../deep-fields.js?v=23.91.14';
+import { namesLikelySame, упомянутВТексте, именаИзPr } from '../names.js?v=23.91.14';
+import { ЗАКРЕПЛЯЕМЫЕ, БУЛАВКА_SVG, закреплённыеКоды } from '../pinned-fields.js?v=23.91.14';
+import { ИГРОК as ЗАКРЕП_ИГРОК } from '../cleared-fields.js?v=23.91.14';
+import { правкаПоля } from '../player-edits.js?v=23.91.14';
 
 // 📌 Строка закреплённого поля (pinned-fields.js): класс is-pinned и булавка
 // в начале строки. Нажатие на булавку снимает закреп (index.js, data-hud-pin).
@@ -67,22 +67,22 @@ function сБулавкой(кусок, ключ, кто, коды) {
   const хвост = с.slice(до + 1).replace(/^(\s*<span class="hud-key[^"]*"[^>]*>)/, (всё) => { вПодписи = true; return всё + булавка; });
   return с.slice(0, до) + (вПодписи ? хвост : булавка.replace('class="hud-pin-mark"', 'class="hud-pin-mark is-corner"') + хвост);
 }
-import { видСостоянияТела } from './extras.js?v=23.91.13';
-import { видСпособностей, видЧар, ступеньОтдачи, лесенкаОтдачи, СТУПЕНИ_ОТДАЧИ, силыНаЭкране, имяЧар } from './powers.js?v=23.91.13';
-import { видПоля, видТела, ВИД_ПОЛЯ, ШИРОКИЕ_ВИДЫ, разобратьРасписание, времяЦеликом, знакПоДатеРождения } from './views-fields.js?v=23.91.13';
-import { parseRelationList } from './relations-graph.js?v=23.91.13';
-import { раскладкаСтатов, пометитьСтроку } from '../custom-stats.js?v=23.91.13';
-import { плашкаПоследствий } from './consequences.js?v=23.91.13';
-import { карточкиПари } from './bets.js?v=23.91.13';
-import { отложитьРисунок } from './lazy-svg.js?v=23.91.13';
-import { обликИзТекстов, сУчётомРучного, естьОблик } from './look.js?v=23.91.13';
-import { видБлока, видДоверия, видСтрахов, видОргазма, видРазоблачения, видКартыТела, видПоказателей, видИнвентаря, видВлечений, видВоспоминаний, видРевности } from './views.js?v=23.91.13';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени, кнопкаТемпаБлока } from './trust-stages.js?v=23.91.13';
-import { блокКубика } from './notice-dice.js?v=23.91.13';
-import { девственность, несовершеннолетний, описаниеПерсоны } from '../body-cues.js?v=23.91.13';
-import { девственностьВЗаметках, подсказки } from '../turn-notes.js?v=23.91.13';
-import { безДавности } from '../hud-expand.js?v=23.91.13';
-import { строкаРаботы } from './wallet-plan.js?v=23.91.13';
+import { видСостоянияТела } from './extras.js?v=23.91.14';
+import { видСпособностей, видЧар, ступеньОтдачи, лесенкаОтдачи, СТУПЕНИ_ОТДАЧИ, силыНаЭкране, имяЧар } from './powers.js?v=23.91.14';
+import { видПоля, видТела, ВИД_ПОЛЯ, ШИРОКИЕ_ВИДЫ, разобратьРасписание, времяЦеликом, знакПоДатеРождения } from './views-fields.js?v=23.91.14';
+import { parseRelationList } from './relations-graph.js?v=23.91.14';
+import { раскладкаСтатов, пометитьСтроку } from '../custom-stats.js?v=23.91.14';
+import { плашкаПоследствий } from './consequences.js?v=23.91.14';
+import { карточкиПари } from './bets.js?v=23.91.14';
+import { отложитьРисунок } from './lazy-svg.js?v=23.91.14';
+import { обликИзТекстов, сУчётомРучного, естьОблик } from './look.js?v=23.91.14';
+import { видБлока, видДоверия, видСтрахов, видОргазма, видРазоблачения, видКартыТела, видПоказателей, видИнвентаря, видВлечений, видВоспоминаний, видРевности } from './views.js?v=23.91.14';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени, кнопкаТемпаБлока } from './trust-stages.js?v=23.91.14';
+import { блокКубика } from './notice-dice.js?v=23.91.14';
+import { девственность, несовершеннолетний, описаниеПерсоны } from '../body-cues.js?v=23.91.14';
+import { девственностьВЗаметках, подсказки } from '../turn-notes.js?v=23.91.14';
+import { безДавности } from '../hud-expand.js?v=23.91.14';
+import { строкаРаботы } from './wallet-plan.js?v=23.91.14';
 
 const FULL_WIDTH_KEYS = ['мысли', 'ключ', 'ожидание vs реальность', 'отношения', 'общие воспоминания', 'флаг-монитор', 'социальное разоблачение', 'детализация nsfw', 'отзыв о сексе', 'nsfw', 'сновидение', 'расписание', 'скрытый подтекст', 'последний секс', 'кинк', 'фетиш', 'никогда не сделает', 'не возбуждает', 'болезни и травмы', 'беременность',
   'цикл', 'защита', 'готовность к оргазму', 'жизненные показатели', 'звуки', 'следы на теле', 'состояние тела', 'способности', 'чары'];
@@ -690,7 +690,7 @@ function крупнаяДляШапки(оригинал, шаг) {
 function полосаВизитки(аватарка) {
   const обои = обоиЧата();
   const [лёгкая, пометка] = обои ? ['', ''] : крупнаяДляШапки(аватарка, шагБаннера());
-  const фон = обои || (лёгкая ? `url("${String(лёгкая).replace(/"/g, '%22')}")` : '');
+  const фон = обои || (лёгкая ? `url("${адресДляCss(лёгкая)}")` : '');
   return `<div class="hud-visit-bg" aria-hidden="true"${фон ? ` style='background-image:${фон.replace(/'/g, '%27')}'` : ''}${пометка}></div>`;
 }
 const словоЛет = (n) => n % 10 === 1 && n % 100 !== 11 ? 'год' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'года' : 'лет';
@@ -1574,8 +1574,8 @@ export function buildUserHTML(userData, uid, isChecked, characters, свои = [
   // В визитке портрет 78px — миниатюра там мылится, берём оригинал; не
   // загрузился — сначала миниатюра, потом заглушка.
   const [портретИгрока, пометкаИгрока] = настройка('headerStyle') === 'visit' && крупнаяИгрока !== avatarUrl ? крупнаяДляШапки(крупнаяИгрока, шагПортрета()) : [avatarUrl, ''];
-  const запаснаяИгрока = портретИгрока !== avatarUrl ? ` data-hud-fallback="${avatarUrl}"` : '';
-  const avatarHtml = avatarUrl ? `<img src="${портретИгрока}"${запаснаяИгрока}${пометкаИгрока} class="hud-avatar hud-avatar-user" alt="avatar"${avaTag} onerror="if(!this.dataset.hudTried && this.dataset.hudFallback){this.dataset.hudTried='1'; this.src=this.dataset.hudFallback;} else {this.outerHTML='<div class=&quot;hud-avatar-placeholder hud-avatar-user&quot;></div>';}">` : `<div class="hud-avatar-placeholder hud-avatar-user"${avaTag}></div>`;
+  const запаснаяИгрока = портретИгрока !== avatarUrl ? ` data-hud-fallback="${escapeHtml(avatarUrl)}"` : '';
+  const avatarHtml = avatarUrl ? `<img src="${escapeHtml(портретИгрока)}"${запаснаяИгрока}${пометкаИгрока} class="hud-avatar hud-avatar-user" alt="avatar"${avaTag} onerror="if(!this.dataset.hudTried && this.dataset.hudFallback){this.dataset.hudTried='1'; this.src=this.dataset.hudFallback;} else {this.outerHTML='<div class=&quot;hud-avatar-placeholder hud-avatar-user&quot;></div>';}">` : `<div class="hud-avatar-placeholder hud-avatar-user"${avaTag}></div>`;
 
   const order = ['sx', 'A', 'C', 'Ap', 'H', 'Ill', 'Mrk', 'Prg', 'Pp', 'Mns', 'Ab', 'Ef', 'Rel', 'L', 'UW'];
   let rows = '';
@@ -1706,7 +1706,7 @@ export function buildUserHTML(userData, uid, isChecked, characters, свои = [
   // Баннер игрока — как у персонажа: полоса из аватарки или своей картинки.
   const [фонБаннераИгрока, пометкаБаннераИгрока] = настройка('headerStyle') === 'banner' ? крупнаяДляШапки(крупнаяИгрока, шагБаннера()) : ['', ''];
   const баннерИгрока = настройка('headerStyle') === 'banner'
-    ? `<div class="hud-banner"${фонБаннераИгрока ? ` style="background-image:url('${String(фонБаннераИгрока).replace(/'/g, '%27')}')"${пометкаБаннераИгрока}` : ''} aria-hidden="true"><span class="hud-banner-name">${escapeHtml(personaName)}</span><span class="hud-banner-vert">${escapeHtml(String(personaName).toUpperCase())}</span></div>`
+    ? `<div class="hud-banner"${фонБаннераИгрока ? ` style="background-image:url('${адресДляCss(фонБаннераИгрока)}')"${пометкаБаннераИгрока}` : ''} aria-hidden="true"><span class="hud-banner-name">${escapeHtml(personaName)}</span><span class="hud-banner-vert">${escapeHtml(String(personaName).toUpperCase())}</span></div>`
     : '';
   const плашки = плашкаБеременности(userData, 'user', personaName) + плашкиСостояния(userData, personaName);
   if (!rows && !восприятие && !плашки) return '';
@@ -1731,14 +1731,14 @@ export function buildCharacterHTML(charData, uid, isChecked, isPrimary, свои
   // Портрет визитки (78px) — тоже из оригинала (лёгкая копия), запасной — миниатюра.
   const [портрет, пометка] = визитка && крупная !== avatar?.url ? крупнаяДляШапки(крупная, шагПортрета()) : [avatar?.url, ''];
   const запасной = пометка ? avatar.url : avatar?.thumbUrl;
-  const avatarHtml = avatar ? `<img src="${портрет}" data-hud-fallback="${запасной}"${пометка} class="hud-avatar" alt="avatar"${avaTag} onerror="if(!this.dataset.hudTried && this.dataset.hudFallback){this.dataset.hudTried='1'; this.src=this.dataset.hudFallback;} else {this.outerHTML='<div class=&quot;hud-avatar-placeholder&quot;>👤</div>';}">` : `<div class="hud-avatar-placeholder"${avaTag}>👤</div>`;
+  const avatarHtml = avatar ? `<img src="${escapeHtml(портрет)}" data-hud-fallback="${escapeHtml(запасной)}"${пометка} class="hud-avatar" alt="avatar"${avaTag} onerror="if(!this.dataset.hudTried && this.dataset.hudFallback){this.dataset.hudTried='1'; this.src=this.dataset.hudFallback;} else {this.outerHTML='<div class=&quot;hud-avatar-placeholder&quot;>👤</div>';}">` : `<div class="hud-avatar-placeholder"${avaTag}>👤</div>`;
 
   // Шапка: буква имени для стиля «Призрачная буква» (видна только в нём) и
   // баннер из аватарки, когда в кастомизации выбрана шапка-баннер.
   const буква = escapeHtml((имяБезПриставки(charName).match(/\p{L}/u) || ['?'])[0].toUpperCase());
   const [фонБаннера, пометкаБаннера] = настройка('headerStyle') === 'banner' ? крупнаяДляШапки(крупная, шагБаннера()) : ['', ''];
   const баннер = настройка('headerStyle') === 'banner'
-    ? `<div class="hud-banner"${фонБаннера ? ` style="background-image:url('${String(фонБаннера).replace(/'/g, '%27')}')"${пометкаБаннера}` : ''} aria-hidden="true"><span class="hud-banner-name">${escapeHtml(charName)}</span><span class="hud-banner-vert">${escapeHtml(String(charName).toUpperCase())}</span></div>`
+    ? `<div class="hud-banner"${фонБаннера ? ` style="background-image:url('${адресДляCss(фонБаннера)}')"${пометкаБаннера}` : ''} aria-hidden="true"><span class="hud-banner-name">${escapeHtml(charName)}</span><span class="hud-banner-vert">${escapeHtml(String(charName).toUpperCase())}</span></div>`
     : '';
   // data-who — чья это вкладка: по нему правка поля (✎) находит запись в HUD.
   let html = `<div class="hud-tab-content ${isChecked ? 'active' : ''}" id="content-${uid}" data-who="${escapeHtml(charName)}">${СЛОЙ_БУМАГИ}<div class="hud-header${баннер ? ' has-banner' : визитка ? ' is-visit' : ''}">${баннер}${визитка ? полосаВизитки(крупная) : ''}<i class="hud-ghost-letter" aria-hidden="true">${буква}</i>${УКРАШЕНИЯ_ШАПКИ}<div class="hud-header-info">${портретВРамке(avatarHtml, charName)}${имяСтолбиком(charName)}${текстШапки(charName, charData)}</div></div><div class="hud-body">`;

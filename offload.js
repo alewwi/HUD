@@ -26,10 +26,10 @@
 // Файлы: user/files/hud-offload-<персонаж>-<0…f>.json, 16 кусков по первой
 // цифре ключа: при возврате одного хода читается одна шестнадцатая.
 
-import { hudБлоки, extractHudBlock, заглушкиHUD, заглушкаHUD, развернутьЗаглушки, естьЗаглушкаHUD } from './hud-block.js?v=23.91.13';
+import { hudБлоки, extractHudBlock, заглушкиHUD, заглушкаHUD, развернутьЗаглушки, естьЗаглушкаHUD } from './hud-block.js?v=23.91.14';
 
-import { settings } from './settings.js?v=23.91.13';
-import { сохранитьЧат } from './chat-save.js?v=23.91.13';
+import { settings } from './settings.js?v=23.91.14';
+import { сохранитьЧат } from './chat-save.js?v=23.91.14';
 
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
 
@@ -75,6 +75,18 @@ export function основаХранилища(c = ctx()) {
   // В имени файла Таверна пускает только латиницу, цифры, _ и -.
   const чисто = id.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 60);
   return 'hud-offload-' + (чисто === id ? чисто : чисто + '-' + хэш53(id).toString(36));
+}
+// Под какими именами лежат блоки этого чата. Имя файлов — от аватара, а его меняет
+// переименование персонажа и переход чата в группу: записанное в шапке чата имя остаётся.
+const ГДЕ_ЛЕЖАТ = 'tavernosHudOffload';
+const шапка = (c) => (c && (c.chatMetadata || c.chat_metadata)) || null;
+function прежниеОсновы(c = ctx()) {
+  const с = шапка(c)?.[ГДЕ_ЛЕЖАТ];
+  return Array.isArray(с) ? с.filter(о => typeof о === 'string' && /^hud-offload-[\w-]+$/.test(о)) : [];
+}
+function запомнитьОснову(основа, c = ctx()) {
+  const м = шапка(c);
+  if (м && основа && !прежниеОсновы(c).includes(основа)) м[ГДЕ_ЛЕЖАТ] = [...прежниеОсновы(c), основа];
 }
 const файлКуска = (основа, кусок) => основа + '-' + кусок + '.json';
 
@@ -170,9 +182,22 @@ export function ключиВЧате(чат) {
 export async function подгрузитьКлючи(ключи, { заново = false } = {}) {
   const основа = основаХранилища();
   if (!основа || !ключи.size) return 0;
-  const нужные = new Set([...ключи].filter(к => заново || !блоки.has(к)).map(к => к[0]));
-  await Promise.all([...нужные].map(к => загрузитьКусок(файлКуска(основа, к), заново).catch(e => console.warn('[TavernOS HUD] разгрузка:', e))));
+  const взять = (о, список) => Promise.all([...new Set(список.map(к => к[0]))].map(к => загрузитьКусок(файлКуска(о, к), заново).catch(e => console.warn('[TavernOS HUD] разгрузка:', e))));
+  await взять(основа, [...ключи].filter(к => заново || !блоки.has(к)));
+  for (const о of прежниеОсновы()) {
+    const нет = [...ключи].filter(к => !блоки.has(к));
+    if (!нет.length) break;
+    if (о !== основа) await взять(о, нет);
+  }
   return [...ключи].filter(к => !блоки.has(к)).length;
+}
+/** Копия сообщений с полными HUD вместо меток — для файла. → { чат, нет } */
+export async function чатСПолнымиHUD(чат) {
+  const копия = JSON.parse(JSON.stringify(чат));
+  await подгрузитьКлючи(ключиВЧате(копия));
+  let нет = 0;
+  for (const m of копия) нет += вернутьВСообщении(m).нет;
+  return { чат: копия, нет };
 }
 /** Загрузить всё, что нужно меткам открытого чата. */
 export const подгрузитьЧат = (чат = ctx()?.chat) => подгрузитьКлючи(ключиВЧате(чат));
@@ -315,8 +340,8 @@ export async function разгрузитьЧат({ оставить = ОСТАВ
 
   // 1. Летопись — до разгрузки: архив по истории берёт из неё ходы, если
   //    файла с блоками почему-то не окажется.
-  const Л = await import('./chronicle-store.js?v=23.91.13');
-  const { ключСообщения } = await import('./chronicle.js?v=23.91.13');
+  const Л = await import('./chronicle-store.js?v=23.91.14');
+  const { ключСообщения } = await import('./chronicle.js?v=23.91.14');
   await Л.пополнитьЛетопись({ все: true, сразу: true });
   if (!(await Л.сохранитьЛетописьСейчас())) throw new Error('летопись не сохранилась');
   const летопись = await Л.летописьЧата();
@@ -344,7 +369,7 @@ export async function разгрузитьЧат({ оставить = ОСТАВ
     тронутые.add(п.номер);
     блоков += п.блоки.length; байт += было.length - стало.length;
   }
-  if (блоков) await сохранитьЧат(сейчас);
+  if (блоков) { запомнитьОснову(основа, сейчас); await сохранитьЧат(сейчас); }
   return { сообщений: тронутые.size, блоков, байт, номера: [...тронутые] };
 }
 
@@ -413,9 +438,8 @@ const заголовкиЗапроса = (c) => (c && typeof c.getRequestHeaders
 
 /**
  * Чаты этого персонажа или группы, где ещё есть метки разгрузки. Ищет сервер
- * Таверны: телефон не скачивает чаты. Поиск смотрит только видимый текст
- * сообщений: чат, где выгружены одни неактивные свайпы, он не заметит, но там
- * от блока останется сводка, а сам чат цел.
+ * Таверны: телефон не скачивает чаты. Поиск смотрит только видимый текст, поэтому
+ * перед удалением файлов — ещё и чатыСМеткамиВСвайпах.
  */
 export async function чатыСМетками(c = ctx()) {
   const персонаж = c && c.characters && c.characterId !== undefined && c.characterId !== null ? c.characters[c.characterId] : null;
@@ -424,6 +448,47 @@ export async function чатыСМетками(c = ctx()) {
   if (!r.ok) throw new Error('поиск по чатам: HTTP ' + r.status);
   const д = await r.json();
   return (Array.isArray(д) ? д : []).map(ч => String(ч.file_name || '').replace(/\.jsonl$/, '')).filter(Boolean);
+}
+
+/**
+ * Первый чат, где выгружены одни неактивные свайпы: поиск Таверны их не видит, а без
+ * файлов эти HUD пропали бы навсегда. Читаем чаты по одному; не прочитался — ошибка.
+ */
+export async function чатыСМеткамиВСвайпах(c = ctx()) {
+  const персонаж = c && c.characters && c.characterId !== undefined && c.characterId !== null ? c.characters[c.characterId] : null;
+  const запрос = async (путь, тело) => {
+    const r = await fetch(путь, { method: 'POST', headers: заголовкиЗапроса(c), body: JSON.stringify(тело) });
+    if (!r.ok) throw new Error('чаты персонажа: HTTP ' + r.status);
+    return r;
+  };
+  const открытый = String((typeof c?.getCurrentChatId === 'function' ? c.getCurrentChatId() : c?.chatId) || '');
+  let имена = [];
+  if (c?.groupId) имена = (c.groups || []).find(г => String(г?.id) === String(c.groupId))?.chats || [];
+  else if (персонаж) имена = Object.values(await (await запрос('/api/characters/chats', { avatar_url: персонаж.avatar, simple: true })).json()).map(ч => String(ч?.file_name || '').replace(/\.jsonl$/, ''));
+  for (const имя of имена.filter(и => и && String(и) !== открытый)) {
+    const r = c.groupId ? await запрос('/api/chats/group/get', { id: имя }) : await запрос('/api/chats/get', { ch_name: персонаж.name, file_name: имя, avatar_url: персонаж.avatar });
+    if ((await r.text()).includes('[HUD_OFF:')) return [String(имя)];
+  }
+  return [];
+}
+
+/** Переименовали персонажа: его блоки — под новым именем. Прежние файлы убираем, только когда новые записаны. */
+async function переехать(был, стал) {
+  const основы = [был, стал].map(а => основаХранилища({ characters: [{ avatar: а }], characterId: 0 }));
+  if (!основы[0] || !основы[1] || основы[0] === основы[1]) return;
+  for (const кусок of '0123456789abcdef') {
+    const [из, в] = основы.map(о => файлКуска(о, кусок));
+    const старое = await прочитатьКусок(из);
+    if (!Object.keys(старое.блоки).length) continue;
+    const новое = await прочитатьКусок(в);
+    // Один ключ — один текст (хэш); если вдруг занят другим, прежний файл остаётся.
+    const спор = Object.keys(старое.блоки).some(к => новое.блоки[к] !== undefined && новое.блоки[к] !== старое.блоки[к]);
+    await записатьКусок(в, { v: 1, обновлено: Date.now(), блоки: { ...старое.блоки, ...новое.блоки } });
+    const проверка = await прочитатьКусок(в);
+    if (Object.keys(старое.блоки).some(к => проверка.блоки[к] === undefined)) throw new Error('файл ' + в + ' записался не полностью');
+    куски.delete(из); куски.delete(в); запомнить(проверка);
+    if (!спор) await fetch('/api/files/delete', { method: 'POST', headers: заголовкиЗапроса(ctx()), body: JSON.stringify({ path: 'user/files/' + из }) });
+  }
 }
 
 /** Удалить файлы разгрузки этого персонажа. Сколько файлов убрано. */
@@ -458,11 +523,16 @@ export function подключитьРазгрузку(с) {
       const чат = ctx()?.chat;
       const ключи = ключиВЧате(чат);
       if (!ключи.size || ![...ключи].some(к => !блоки.has(к))) return;
-      await подгрузитьКлючи(ключи);
+      const нет = await подгрузитьКлючи(ключи);
+      // В файл чата имя уйдёт со следующим сохранением: ради него одного чат не пишем.
+      if (!нет && ctx()?.chat === чат) запомнитьОснову(основаХранилища());
       if (ctx()?.chat === чат && связь && typeof связь.перерисоватьКарточкиЧата === 'function') связь.перерисоватьКарточкиЧата();
     } catch (e) { console.warn('[TavernOS HUD] разгрузка: блоки не загрузились', e); }
   };
   if (et.CHAT_CHANGED) es.on(et.CHAT_CHANGED, () => setTimeout(открыт, 300));
+  if (et.CHARACTER_RENAMED) es.on(et.CHARACTER_RENAMED, (был, стал) => {
+    if (был && стал) переехать(был, стал).then(открыт).catch(e => console.warn('[TavernOS HUD] разгрузка: переименование', e));
+  });
   if (et.MESSAGE_SWIPED) es.on(et.MESSAGE_SWIPED, (номер) => {
     const m = ctx()?.chat?.[Number(номер)];
     if (m && ячейки(m).some(я => я.активная && естьЗаглушкаHUD(я.взять()))) вернутьHUDСообщения(Number(номер)).catch(e => console.warn('[TavernOS HUD] разгрузка: свайп', e));

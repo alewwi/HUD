@@ -494,6 +494,11 @@
 body:has(> .hud-shot-over) > .hud-as-fab { z-index: 29950; }
 body:has(> .hud-be-overlay) > .hud-as-fab { z-index: 31010; }
 body:has(> .hud-modal-overlay) > .hud-as-fab { z-index: 100010; }
+/* На телефоне кнопка ложилась на поле, в которое печатают; спросить можно кнопкой самого окна правки. */
+@media (max-width: 600px) { body:has(> .hud-be-overlay) > .hud-as-fab { display: none !important; } }
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) { body:has(> .hud-be-overlay) > .hud-as-fab { display: none !important; } } }
+/* cq ↑ */
 .hud-modal.hud-as.hud-as-win.is-over { z-index: 100020; }
 .hud-as-fab[hidden], .hud-as-fab [hidden] { display: none !important; }
 .hud-as-fab > * { pointer-events: none; }

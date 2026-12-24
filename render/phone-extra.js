@@ -8,22 +8,22 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.13';
-import { гдеПравка } from '../edit-mark.js?v=23.91.13';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.13';
-import { т, английский } from '../i18n.js?v=23.91.13';
-import { градусы, ДЛИТ } from '../units.js?v=23.91.13';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.13';
-import { G_ICONS } from './icons.js?v=23.91.13';
-import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.13';
-import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.13';
-import { parseMsgParties } from './phone-common.js?v=23.91.13';
-import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.13';
-import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.13';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.13';
-import { namesLikelySame } from '../names.js?v=23.91.13';
-import { зоныКарты } from './intimacy.js?v=23.91.13';
-import { сводкаБолезней } from './character.js?v=23.91.13';
+import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.14';
+import { гдеПравка } from '../edit-mark.js?v=23.91.14';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.14';
+import { т, английский } from '../i18n.js?v=23.91.14';
+import { градусы, ДЛИТ } from '../units.js?v=23.91.14';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.14';
+import { G_ICONS } from './icons.js?v=23.91.14';
+import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.14';
+import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.14';
+import { parseMsgParties } from './phone-common.js?v=23.91.14';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.14';
+import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.14';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.14';
+import { namesLikelySame } from '../names.js?v=23.91.14';
+import { зоныКарты } from './intimacy.js?v=23.91.14';
+import { сводкаБолезней } from './character.js?v=23.91.14';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -208,7 +208,8 @@ export function buildWeatherApp(scene, world, место) {
     const доля = t === null || lo === null || hi === lo ? null : (t - lo) / (hi - lo);
     const полоска = t === null || lo === null ? '<span class="hud-pwx-bar is-empty"></span>'
       : `<span class="hud-pwx-bar" style="--c1:${цветТепла(lo)};--c2:${цветТепла(hi)};--x:${доля === null ? '.5' : доля.toFixed(3)}"><i></i></span>`;
-    const описание = [f.weather || look.label, f.note].filter(Boolean);
+    // Модель повторяет погоду в примечании («морось | +9 | морось») — второй раз не пишем.
+    const описание = [f.weather || look.label, f.note].filter((x, i, все) => x && все.findIndex(y => текст(y).toLowerCase() === текст(x).toLowerCase()) === i);
     return `<div class="hud-pwx-row"${гдеПравка('wd', 'fc', место)}>
       <span class="hud-pwx-p"><b>${escapeHtml(f.period || '—')}</b>${описание.length ? `<small>${описание.map(escapeHtml).join(' · ')}</small>` : ''}</span>
       <span class="hud-pwx-ri w-${ночьРяда ? 'moon' : look.icon}">${ночьРяда ? ЛУНА : W_ICONS[look.icon]}</span>
@@ -628,7 +629,7 @@ function плиткаАльбома(с) {
         ${с.время ? `<time>${escapeHtml(с.время)}</time>` : ''}
         ${текст ? `<p data-i18n-skip>${есть(текст)}</p>` : ''}
         ${с.от ? `<div class="hud-pgl-from">${G_ICONS.person}<span>От</span><b data-i18n-skip>${есть(с.от)}</b></div>` : ''}
-        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn hud-msg-media" data-media="photo" data-media-src="${путь}" data-media-desc="${escapeHtml(текст)}" data-media-from="${escapeHtml(с.от)}" data-media-time="${escapeHtml(с.время)}">Открыть целиком</button><button type="button" class="hud-pgl-btn is-del" data-pgl-del>Убрать из галереи</button></div>
+        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn hud-msg-media" data-media="photo" data-media-src="${путь}" data-media-desc="${escapeHtml(текст)}" data-media-from="${escapeHtml(с.от)}" data-media-time="${escapeHtml(с.время)}">Открыть целиком</button><button type="button" class="hud-pgl-btn" data-pgl-save>Скачать</button><button type="button" class="hud-pgl-btn is-del" data-pgl-del>Убрать из галереи</button></div>
       </div>
     </details>`;
 }
@@ -711,7 +712,7 @@ export function buildGalleryApp(gallery, сцена = '', владелец = nul
         <b>${defeatWI(escapeHtml(название))}</b>
         ${текст(p.desc) ? `<p>${defeatWI(escapeHtml(текст(p.desc)))}</p>` : ''}
         ${текст(p.meta) ? `<em>${И.info}<span>${defeatWI(escapeHtml(текст(p.meta)))}</span></em>` : ''}
-        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn" data-pgl-photo>${G_ICONS.image}<span>Своё фото</span></button><button type="button" class="hud-pgl-btn" data-phone-generate="${escapeHtml([текст(p.title), текст(p.desc)].filter(Boolean).join('. '))}">Сгенерировать</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-clear>Убрать фото</button></div>
+        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn" data-pgl-photo>${G_ICONS.image}<span>Своё фото</span></button><button type="button" class="hud-pgl-btn" data-phone-generate="${escapeHtml([текст(p.title), текст(p.desc)].filter(Boolean).join('. '))}">Сгенерировать</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-prev title="Поставить прежнюю картинку. Нынешняя не пропадёт: нажмите ещё раз — и она вернётся">Вернуть прежнюю</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-save>Скачать</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-clear>Убрать фото</button></div>
         <button type="button" data-uc="shot-options" aria-haspopup="dialog">Детали кадра</button><small role="status" data-phone-gen-status></small>
       </div>
     </details>`;

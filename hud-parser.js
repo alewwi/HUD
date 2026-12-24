@@ -12,9 +12,9 @@
 // Здесь это по очереди чинится, кандидаты оцениваются и лучший отдаётся в
 // нормализацию схемы.
 
-import { normalizeJSONData } from './schema.js?v=23.91.13';
-import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.91.13';
-import { имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.13';
+import { normalizeJSONData } from './schema.js?v=23.91.14';
+import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.91.14';
+import { имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.14';
 
 function decodeHighlightedHudHtml(input) {
   if (typeof input !== 'string') return '';
@@ -934,7 +934,12 @@ export function ровныеПробелы(x) {
 // Сырой HUD: объект в том виде, в каком его написала модель, — с короткими
 // кодами и без подставленных схемой «empty». Нужен снимку последнего HUD в
 // инструкции: модель обновляет свой же формат, а не развёрнутую копию.
+// Нечитаемый блок разбирают на каждой перерисовке: повторный разбор даёт ту же
+// ошибку, а починка дорогая. Помним, что не прочиталось, и пишем об этом один раз.
+const НЕЧИТАЕМЫЕ = new Map();
 export function разобратьHUDСырой(contentEncoded) {
+  const известная = НЕЧИТАЕМЫЕ.get(contentEncoded);
+  if (известная) throw new Error(известная);
   const decoded = decodeHighlightedHudHtml(contentEncoded);
   if (/^\s*==\s*SCENE\s*==\s*$/m.test(decoded)) {
     const старый = разобратьСтарыйФормат(decoded);
@@ -986,12 +991,15 @@ export function разобратьHUDСырой(contentEncoded) {
     return selected.parsed;
   }
 
-  const preview = decoded.slice(0, 500).replace(/\n/g, '\\n');
+  // Без самого текста: консоль присылают вместе со скриншотами, а в нём — история.
   console.error('[TavernOS HUD] All HUD JSON candidates failed', {
     candidates: candidates.length,
-    preview,
-    error: lastError && lastError.message,
+    length: decoded.length,
+    error: String((lastError && lastError.message) || '').replace(/(["'])(?:.*)\1/gs, '$1…$1'),
     repaired: false,
   });
-  throw new Error('HUD JSON parse failed: ' + (lastError ? lastError.message : 'invalid JSON'));
+  const ошибка = 'HUD JSON parse failed: ' + (lastError ? lastError.message : 'invalid JSON');
+  if (НЕЧИТАЕМЫЕ.size >= 60) НЕЧИТАЕМЫЕ.delete(НЕЧИТАЕМЫЕ.keys().next().value);
+  НЕЧИТАЕМЫЕ.set(contentEncoded, ошибка);
+  throw new Error(ошибка);
 }

@@ -13,16 +13,16 @@
 // секрета, — «при нём об этом нельзя».
 // На узком экране сетку заменяет список по людям (container query).
 
-import { escapeHtml, getSafeUserName } from '../utils.js?v=23.91.13';
-import { гдеПункт } from '../edit-mark.js?v=23.91.13';
-import { settings } from '../settings.js?v=23.91.13';
-import { namesLikelySame } from '../names.js?v=23.91.13';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.13';
-import { ико, медаль } from './view-icons.js?v=23.91.13';
-import { правкаСекрета, всплывшиеСекреты, правитьСнимок, правки } from '../snapshot-edits.js?v=23.91.13';
-import { разобратьДуэль } from './duel.js?v=23.91.13';
-import { видБлока } from './views.js?v=23.91.13';
-import { видСеткиСекретов } from './views-plus.js?v=23.91.13';
+import { адресДляCss, escapeHtml, getSafeUserName } from '../utils.js?v=23.91.14';
+import { гдеПункт } from '../edit-mark.js?v=23.91.14';
+import { settings } from '../settings.js?v=23.91.14';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.14';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.14';
+import { ико, медаль } from './view-icons.js?v=23.91.14';
+import { правкаСекрета, всплывшиеСекреты, правитьСнимок, правки } from '../snapshot-edits.js?v=23.91.14';
+import { разобратьДуэль } from './duel.js?v=23.91.14';
+import { видБлока } from './views.js?v=23.91.14';
+import { видСеткиСекретов } from './views-plus.js?v=23.91.14';
 // Склонение по числу: склон(3, ['секрет', 'секрета', 'секретов']).
 const склон = (n, [один, два, пять]) => { const к = Math.abs(n) % 100, е = к % 10; return к > 10 && к < 20 ? пять : е === 1 ? один : е >= 2 && е <= 4 ? два : пять; };
 
@@ -56,6 +56,8 @@ export function клеткаСекрета(сек, человек) {
   const зн = списком(сек.knows).find(k => тот(имяЧел(k), человек));
   if (зн) { const src = String((зн && зн.source) || '').trim(); return { вид: 'knows', текст: src ? 'знает: ' + src : 'знает' }; }
   if (списком(сек.unaware ?? сек.hidden).some(k => тот(имяЧел(k), человек))) return { вид: 'not', текст: 'не знает' };
+  // Участник секрета («Лилиан и Артём вместе») его и так знает — то же правило, что в snapshot-edits.js.
+  if (упомянутВТексте(String(сек.fact || ''), имяКоротко(человек))) return { вид: 'knows', текст: 'знает: секрет о нём самом' };
   const ст = String(сек.status || '').toLowerCase();
   if (!/unknown|неизвест/.test(ст) && /suspect|подозр|part|частич/.test(ст)) return { вид: 'suspects', текст: 'мог догадаться — секрет уже расходится' };
   return { вид: 'not', текст: 'не знает' };
@@ -92,7 +94,7 @@ function лицо(имя, игрок, доля = null) {
   let url = '';
   try { url = игрок ? getUserAvatarUrl() : ((getAvatarUrl(имя) || {}).thumbUrl || (getAvatarUrl(имя) || {}).url || ''); } catch (_) { url = ''; }
   const буква = escapeHtml((имяКоротко(имя).match(/\p{L}/u) || ['?'])[0].toUpperCase());
-  return `<span class="hud-sgrid-ring"${кольцо}><span class="hud-sgrid-face"${url ? ` style="background-image:url('${String(url).replace(/'/g, '%27')}')"` : ''}>${url ? '' : буква}</span></span>`;
+  return `<span class="hud-sgrid-ring"${кольцо}><span class="hud-sgrid-face"${url ? ` style="background-image:url('${адресДляCss(url)}')"` : ''}>${url ? '' : буква}</span></span>`;
 }
 
 /** Люди для столбцов: игрок, персонажи хода, затем все из списков секретов. */

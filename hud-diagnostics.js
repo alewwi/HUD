@@ -1,9 +1,9 @@
 // Only bounded codes, counters and the masked skeleton (failed-reply.js) may enter the report.
 // The reply itself stays in this browser and is shown only to the player.
-import { т, английский } from './i18n.js?v=23.91.13';
-import { скелетОтвета, укоротить, сохранитьОтвет, прочитатьОтвет, удалитьОтвет, местоДляАссистента, МЕТКА_ПОЛОМКИ } from './failed-reply.js?v=23.91.13';
-import { открытьОтчёт, строкаСвязи } from './report-window.js?v=23.91.13';
-import { показатьКод } from './raw-guard.js?v=23.91.13';
+import { т, английский } from './i18n.js?v=23.91.14';
+import { скелетОтвета, укоротить, сохранитьОтвет, прочитатьОтвет, удалитьОтвет, местоДляАссистента, МЕТКА_ПОЛОМКИ } from './failed-reply.js?v=23.91.14';
+import { открытьОтчёт, строкаСвязи } from './report-window.js?v=23.91.14';
+import { показатьКод } from './raw-guard.js?v=23.91.14';
 
 // Только точное совпадение AbortSignal запроса HUD, без глобального "следующего запроса".
 export const profileRequests = new WeakMap();
@@ -27,6 +27,10 @@ export function failureCode(err) {
   const code = String(err?.code || err?.type || '').toLowerCase();
   if (blocked.test(code) || /content[_ ]filter|content_policy_violation|blocked (?:by|due to) .*?(?:safety|policy)|prompt was blocked/i.test(msg)) return 'blocked';
   if (/context_length_exceeded|context_window_exceeded|prompt_too_long|maximum context length|too many input tokens|input token count .*exceeds|prompt is too long|exceeds (?:the )?(?:model.s )?context (?:window|length)/i.test(code + ' ' + msg)) return 'context';
+  if (/unauthori[sz]ed|(?:invalid|incorrect|missing|no) (?:x-)?api[- _]?key|invalid_api_key|authentication_error|API Error 40[13]\b/i.test(code + ' ' + msg)) return 'auth';
+  if (/insufficient[_ ](?:balance|funds|credits?|quota)|payment required|billing|API Error 402\b/i.test(code + ' ' + msg)) return 'money';
+  if (/too many requests|rate[- _]?limit|resource_exhausted|API Error 429\b/i.test(code + ' ' + msg)) return 'rate';
+  if (/bad gateway|service unavailable|overloaded|internal server error|API Error 5\d\d\b/i.test(code + ' ' + msg)) return 'server';
   if (/failed to fetch|networkerror|connection reset|ECONNRESET|соединение оборвалось|terminated$|network error/i.test(msg)) return 'connection';
   if (/timeout|timed out/i.test(msg)) return 'timeout';
   return '';
@@ -47,15 +51,19 @@ export function finishOf(d) {
 const labels = {
   blocked: 'Провайдер сообщил о блокировке или отказе. Повышать лимит из-за этого не нужно.',
   context: 'Запрос не поместился в контекст модели. Сократите историю и дополнительные материалы.',
-  limit: 'Провайдер сообщил о достижении лимита ответа.',
+  limit: 'Ответ оборвался: кончился лимит токенов. Поднимите «Токенов на ответ» в настройках HUD.',
   thinking: 'Лимит ответа исчерпан на рассуждения. Попробуйте уменьшить объём рассуждений.',
   thoughts: 'Пришли только рассуждения. Причина остановки неизвестна.',
   empty: 'Модель вернула пустой ответ. Причина неизвестна.',
-  missing: 'Текст получен, но пригодного блока HUD нет. Проверьте формат ответа.',
-  partial: 'Блок HUD неполный или повреждён. Причина не подтверждена.',
+  missing: 'Модель ответила, но без HUD. Попробуйте ещё раз.',
+  partial: 'HUD пришёл неполным или с ошибкой. Попробуйте ещё раз.',
   connection: 'Связь прервалась до получения полного ответа.',
   timeout: 'Время ожидания ответа истекло.',
   api: 'Сервер вернул ошибку запроса.',
+  auth: 'Ключ не подошёл. Проверьте подключение к модели: значок вилки вверху Таверны.',
+  money: 'На счёте у провайдера модели кончились средства. Пополните его или выберите другое подключение.',
+  rate: 'Слишком много запросов подряд. Подождите минуту и попробуйте ещё раз.',
+  server: 'Сервер модели сейчас не отвечает. Попробуйте позже.',
   unknown: 'Причину остановки определить не удалось.',
   phone: 'Телефон в ответе модели не разобрался.',
   reply: 'HUD в этом ответе повреждён и не читается.',
@@ -71,17 +79,24 @@ export function diagnosis(d) {
 }
 
 export function reasonFor(r, error) {
-  if (['blocked','context','connection','timeout'].includes(r.finish)) return r.finish;
+  if (['blocked','context','connection','timeout','auth','money','rate','server'].includes(r.finish)) return r.finish;
   const code = failureCode(error);
   if (code) return code;
   if (r.finish === 'limit') return !r.text && r.reasoning > 0 && (r.output === r.reasoning || r.output === 0) ? 'thinking' : 'limit';
-  if (r.finish === 'api' || r.http >= 400) return 'api';
+  if (r.finish === 'api' || r.http >= 400) return r.http === 401 || r.http === 403 ? 'auth' : r.http === 402 ? 'money' : r.http === 429 ? 'rate' : r.http >= 500 ? 'server' : 'api';
   if (!r.text && r.thoughts) return 'thoughts';
   if (r.text) return r.started ? 'partial' : 'missing';
   return r.received ? 'empty' : 'unknown';
 }
 
 export const explanation = code => т(labels[code] || labels.unknown);
+/** Ошибка запроса словами для игрока; незнакомая — как есть. Для окон без своей плашки: ассистент, музыка, переписка. */
+export function понятнаяОшибка(e) {
+  const текст = String((e && e.message) || e || '');
+  if (/No message generated/i.test(текст)) return т('Модель вернула пустой ответ. Попробуйте ещё раз или поднимите «Токенов на ответ».');
+  const код = failureCode(e);
+  return код ? explanation(код) : т(текст.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
+}
 const reports = new WeakMap();
 // Что именно сломано в JSON (failed-reply.js).
 const поломки = {
@@ -108,8 +123,10 @@ function rows(r) {
 /** Название модели для отчёта. У локальной это бывает путь к файлу, а в нём — имя пользователя компьютера. */
 export function имяМодели(model) {
   const s = typeof model === 'string' ? model.replace(/\s+/g, ' ').trim() : '';
-  const путь = /^(?:[a-z]:|[\\/~.]|file:|https?:)/i.test(s) || s.includes('\\') || /(?:^|\/)(?:home|users|mnt|media|root)\//i.test(s);
-  return (путь ? s.split(/[\\/]/).filter(Boolean).pop() || '' : s).slice(0, 80);
+  // Диск и адрес сервера бывают и в середине: «koboldcpp/D:/…», «local/http://192…».
+  const путь = /^(?:[a-z]:|[\\/~.]|file:|https?:)/i.test(s) || /(?:^|\W)[a-z]:\/|https?:\/\//i.test(s) || s.includes('\\') || /(?:^|\/)(?:home|users|mnt|media|root)\//i.test(s);
+  const имя = путь ? s.split(/[\\/]/).filter(Boolean).pop() || '' : s;
+  return (/^(?:localhost|\d+(?:\.\d+){3}|\[.*\])(?::\d+)?$/i.test(имя) || /^https?:\/\/[^/]*\/?$/i.test(s) ? '' : имя).slice(0, 80);
 }
 /** Отчёт, который можно отправить: счётчики и скелет ответа, без текста истории. готовый — скелет, снятый с целого ответа до обрезки. */
 export function safeReport(r, ответ = '', готовый = null) {
@@ -165,15 +182,17 @@ export const естьПоследний = () => !!прочитатьОтвет()
  * в браузер (последний, один), а в отчёт — только скелетом. давний — ответ не
  * сейчас пришёл, а стоит в открытом чате: сохранённую ошибку он не затирает.
  */
-export function showProblem({ chat, mes, report, valid, retry, ответ = '', чат = '', давний = false }) {
+export function showProblem({ chat, mes, report, valid, retry, ответ = '', чат = '', давний = false, тихо = false }) {
   if (!valid()) return;
+  // С неверным ключом повтор — ещё один отказ.
+  if (report.code === 'auth') retry = null;
   const сырой = String(ответ || '');
   const text = safeReport(report, сырой);
   const { code, light, reply, count, chars, finish, limit, input, output, reasoning, total, text: длина, attempts, http, model } = report;
   // Пустой ответ (связь не вышла) прежнего не затирает: в нём есть что разбирать.
   const было = прочитатьОтвет()?.текст, краткий = укоротить(сырой).текст;
-  if (!было || (сырой.trim() && !давний && !(reply && было === краткий))) сохранитьОтвет({ текст: сырой, чат, изЧата: !!reply, отчёт: { code, light, reply, count, chars, finish, limit, input, output, reasoning, total, text: длина, attempts, http, model } });
-  reports.set(chat, { text, valid, canRetry: !!retry, сырой: сырой.trim() ? краткий : '', изЧата: !!reply });
+  if (!тихо && (!было || (сырой.trim() && !давний && !(reply && было === краткий)))) сохранитьОтвет({ текст: сырой, чат, изЧата: !!reply, отчёт: { code, light, reply, count, chars, finish, limit, input, output, reasoning, total, text: длина, attempts, http, model } });
+  if (!тихо) reports.set(chat, { text, valid, canRetry: !!retry, сырой: сырой.trim() ? краткий : '', изЧата: !!reply });
   if (!mes?.isConnected) return;
   mes.querySelector('.hud-failure')?.remove();
   const bar = document.createElement('div');
@@ -202,8 +221,8 @@ export function showProblem({ chat, mes, report, valid, retry, ответ = '', 
   верх.append(что);
   button(верх, '×', () => { bar.remove(); показатьКод(mes); }, 'is-x').setAttribute('aria-label', т('Закрыть'));
   button(ряд, 'Отчёт об ошибке', () => open(false));
-  if (retry) button(ряд, 'Облегчённый повтор', () => open(true), 'is-plain');
+  if (retry) button(ряд, 'Повторить покороче', () => open(true), 'is-plain');
   bar.append(верх, ряд);
-  if (кРазработчику(code)) bar.append(строкаСвязи());
+  if (!тихо && кРазработчику(code)) bar.append(строкаСвязи());
   (mes.querySelector('.mes_block') || mes).appendChild(bar);
 }

@@ -4,11 +4,11 @@
 // подключения, лимит ответа и что модель видит, кроме снимка. Настройки общие
 // для всех фото, читает их photo-context.js. Списки профилей и лорбуков и
 // сохранение отдаёт index.js (связьФото).
-import { т, английский } from './i18n.js?v=23.91.13';
-import { settings } from './settings.js?v=23.91.13';
-import { связьФото, весКонтекста } from './photo-engine.js?v=23.91.13';
-import { лимитИгрока, длинаОтветаТаверны } from './utils.js?v=23.91.13';
-import { словаТокенов } from './render/token-note.js?v=23.91.13';
+import { т, английский } from './i18n.js?v=23.91.14';
+import { settings } from './settings.js?v=23.91.14';
+import { связьФото, весКонтекста } from './photo-engine.js?v=23.91.14';
+import { лимитИгрока, длинаОтветаТаверны } from './utils.js?v=23.91.14';
+import { словаТокенов } from './render/token-note.js?v=23.91.14';
 
 const сохранить = () => { try { связьФото.saveSettings?.(); } catch (e) { console.warn('[TavernOS HUD] настройки фото:', e); } };
 const выбранныеКниги = () => (Array.isArray(settings.photoLorebooks) ? settings.photoLorebooks.filter(Boolean) : []);
@@ -71,8 +71,8 @@ export function разделПромпта(куда, сделать, поле) {
     try { профили = связьФото.списокПрофилей?.() || []; } catch (_) { профили = []; }
     const было = String(settings.photoProfileId || '');
     профиль.replaceChildren(new Option(т('Та же модель, что у HUD'), ''), ...профили.map(p => new Option(p.name || p.id, p.id)));
-    // Удалённый профиль виден, а не подменён молча: промпт пока пишет модель HUD.
-    if (было && !профили.some(p => String(p.id) === было)) профиль.add(new Option(т('Профиль недоступен — пишет модель HUD'), было));
+    // Удалённый профиль виден, а не подменён молча: перед запросом HUD спросит (profile-guard.js).
+    if (было && !профили.some(p => String(p.id) === было)) профиль.add(new Option(т('Профиль недоступен — выберите другой'), было));
     профиль.value = было;
   };
   let чтение = 0;

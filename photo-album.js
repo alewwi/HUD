@@ -12,15 +12,15 @@
 // который модель сама записала в галерею. Запись у телефона на id одна:
 // «Сгенерировать заново» меняет картинку и здесь, и в переписке.
 
-import { namesLikelySame } from './names.js?v=23.91.13';
-import { владелецИгрок } from './phone-owner.js?v=23.91.13';
-import { msgKey } from './render/msg-parts.js?v=23.91.13';
+import { namesLikelySame } from './names.js?v=23.91.14';
+import { владелецИгрок } from './phone-owner.js?v=23.91.14';
+import { msgKey } from './render/msg-parts.js?v=23.91.14';
 
 const ПОЛЕ = 'tavernosPhotoAlbum';
 const ФАЙЛ = /^hud-photo-[\w-]+\.(?:jpe?g|png|webp|gif)$/i;
 const ID = /^[\w.-]{1,120}$/;
 // Ноль-ширинный пробел ставит показ (utils.js, defeatWI) — в записи он лишний.
-const строка = (v, предел = 2000) => (typeof v === 'string' ? v : '').replace(/\u200B/g, '').replace(/\s+/g, ' ').trim().slice(0, предел);
+const строка = (v, предел = Infinity) => (typeof v === 'string' ? v : '').replace(/\u200B/g, '').replace(/\s+/g, ' ').trim().slice(0, предел);
 
 const метаЧата = () => {
   const ctx = globalThis.SillyTavern?.getContext?.();
@@ -63,6 +63,45 @@ export function убратьИзАльбома(мета, владелец, id) {
   const стало = было.filter(з => !(з && з.id === id && тотЖеТелефон(з.o, владелец)));
   if (стало.length === было.length) return false;
   if (стало.length) мета[ПОЛЕ] = стало; else delete мета[ПОЛЕ];
+  return true;
+}
+
+/** Картинку снимка сменили: в альбомах телефонов он тоже новый. */
+export function заменитьВАльбоме(мета, id, файл) {
+  for (const з of записи(мета)) if (з && з.id === id && ФАЙЛ.test(String(файл))) з.f = файл;
+}
+
+// Прежние картинки снимка: { id: [файл, …] }, последняя — первой. «Сгенерировать заново»
+// их не стирает: файлы уже лежат в user/files, за них заплачено.
+const ПРЕЖНИЕ = 'tavernosPhotoPrev';
+export const прежниеКартинки = (id, мета = метаЧата()) => {
+  const с = мета?.[ПРЕЖНИЕ]?.[id];
+  return Array.isArray(с) ? с.filter(ф => ФАЙЛ.test(String(ф))) : [];
+};
+/** Снимок нарисовали заново: прежняя картинка остаётся в запасе. */
+export function запомнитьПрежнюю(мета, id, файл) {
+  if (!мета || !ФАЙЛ.test(String(файл))) return;
+  if (!мета[ПРЕЖНИЕ] || typeof мета[ПРЕЖНИЕ] !== 'object') мета[ПРЕЖНИЕ] = {};
+  мета[ПРЕЖНИЕ][id] = [файл, ...прежниеКартинки(id, мета).filter(ф => ф !== файл)];
+}
+/** Вернуть прежнюю картинку вместо «сейчас»: та уходит в конец запаса, и нажатия проходят по кругу все. → файл или ''. */
+export function вернутьПрежнюю(мета, id, сейчас) {
+  const [файл, ...дальше] = прежниеКартинки(id, мета).filter(ф => ф !== сейчас);
+  if (!файл) return '';
+  мета[ПРЕЖНИЕ][id] = ФАЙЛ.test(String(сейчас)) ? [...дальше, сейчас] : дальше;
+  if (!мета[ПРЕЖНИЕ][id].length) delete мета[ПРЕЖНИЕ][id];
+  return файл;
+}
+/** Скачать картинку снимка под понятным именем. */
+export function скачатьСнимок(адрес, название = '') {
+  const файл = файлИзАдреса(адрес);
+  if (!файл) return false;
+  const имя = строка(название).replace(/[^\p{L}\p{N} _-]+/gu, ' ').replace(/ +/g, ' ').trim();
+  const а = document.createElement('a');
+  а.href = '/user/files/' + файл;
+  // Имя файла, а не подпись: слишком длинное система не сохранит.
+  а.download = ([...имя].slice(0, 60).join('').trim() || 'photo') + файл.slice(файл.lastIndexOf('.'));
+  document.body.append(а); а.click(); а.remove();
   return true;
 }
 

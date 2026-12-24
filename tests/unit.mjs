@@ -3671,7 +3671,10 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     const подозрительные = Object.keys(Н.defaultSettings).filter(Ф.секретноеИмя);
     проверить('файл настроек: среди настроек HUD нет полей для ключей', подозрительные.length === 0, подозрительные.join());
     const целиком = Ф.собратьФайл(Н.defaultSettings, '1');
-    проверить('файл настроек: обычные настройки не теряются', целиком.removed.length === 0 && Object.keys(целиком.settings).length === Object.keys(Н.defaultSettings).filter(к => !['savedAt', 'localOnly', 'noFx', 'assistantSettingsLog', 'assistantPromptLog', 'assistantMemory'].includes(к)).length);
+    проверить('файл настроек: обычные настройки не теряются', целиком.removed.length === 0 && Object.keys(целиком.settings).length === Object.keys(Н.defaultSettings).filter(к => !['savedAt', 'localOnly', 'noFx', 'assistantSettingsLog', 'assistantPromptLog', 'assistantMemory', 'chatLooks', 'chatLooksGone', 'eraByCharacter'].includes(к)).length);
+    // Адрес картинки из чужого файла: разметка внутри не проходит, обычные адреса — да.
+    const адреса = Ф.разобратьФайл(JSON.stringify({ format: файл.format, settings: { bgImage: `x"><img src=x onerror=alert(1)>`, avatarOverrides: [{ names: 'Вера', img: 'javascript:alert(1)' }, { names: 'Глеб', img: 'user/images/мой кот (1).png' }] } }), { bgImage: '', avatarOverrides: [] });
+    проверить('файл настроек: адрес картинки с разметкой не проходит, обычный остаётся', !('bgImage' in адреса.настройки) && адреса.настройки.avatarOverrides[0].img === undefined && адреса.настройки.avatarOverrides[1].img === 'user/images/мой кот (1).png' && адреса.пропущено === 2, JSON.stringify(адреса));
     const КЛЮЧ = 'sk-or-v1-' + 'a1b2c3d4'.repeat(4);
     const опасные = Ф.собратьФайл({ era: 'modern', hudMaxTokens: 8192, tokenBudget: 'chip', secretsGrid: 'auto', memoryBooksLinkKey: 'hud-rule', apiKey: 'любое', proxy_password: 'x', вложенное: { authToken: 'y', можно: 1 },
       musicPrompt: 'мой ключ ' + КЛЮЧ, bgImage: 'https://site.test/a.png?token=abcdef123456', userImg: 'https://user:pass@site.test/a.png', список: ['ok', 'Bearer ' + 'a'.repeat(24)], картинка: 'data:image/png;base64,' + КЛЮЧ, пустойКлюч: '', apiKeyOld: '' }, '1');

@@ -27,13 +27,13 @@
 //
 // Картинка фона в снимок не входит: она тяжёлая (до 3 МБ) и общая.
 
-import { settings, defaultSettings, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.91.13';
-import { КЛЮЧИ_ВИДА } from './themes.js?v=23.91.13';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.13';
-import { КЛЮЧИ_ПАНЕЛИ, забытьШагиВида } from './events.js?v=23.91.13';
-import { ОБЩИЕ_КЛЮЧИ } from './theme-file.js?v=23.91.13';
-import { escapeHtml } from './utils.js?v=23.91.13';
-import { база, присутствиеМагии, магияВМире, видМагииВМире, технологии } from './era.js?v=23.91.13';
+import { settings, defaultSettings, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.91.14';
+import { КЛЮЧИ_ВИДА } from './themes.js?v=23.91.14';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.14';
+import { КЛЮЧИ_ПАНЕЛИ, забытьШагиВида } from './events.js?v=23.91.14';
+import { ОБЩИЕ_КЛЮЧИ } from './theme-file.js?v=23.91.14';
+import { escapeHtml } from './utils.js?v=23.91.14';
+import { база, присутствиеМагии, магияВМире, видМагииВМире, технологии } from './era.js?v=23.91.14';
 
 // Эпоха — тоже вид истории: в средневековом чате нет телефона.
 const ЭПОХА = ['era', 'fantasyMagic', 'magicPresence', 'techLevel', 'modernComms', 'eraModern', 'eraMagic'];
@@ -216,6 +216,7 @@ export function запомнитьВидЧата() {
   if (!id) { settings.lookCommon = снимокОбщего(); return; }
   const новый = !виды()[id];
   запомнитьЗаЧатом(id, снимок);
+  запомнитьЭпоху();
   if (новый) связь.showHudToast('info', 'Оформление этого чата', 'HUD запомнил вид для этой истории. Другие чаты остались как были. Сделать вид общим — в настройках, «Оформление по чатам».');
 }
 
@@ -269,14 +270,49 @@ function применить(vars, { тихо = false } = {}) {
   return true;
 }
 
-/** CHAT_CHANGED: вид этого чата, а если своего нет — общий. */
+// --- Эпоха переходит в новый чат персонажа --------------------------------------
+// Та же история обычно продолжается в новом чате, и средневековому персонажу незачем
+// просыпаться с телефоном. Переносится только эпоха: тема и блоки нового чата — общие.
+const персонажЧата = () => { const ctx = контекст(); return ctx?.groupId ? 'group:' + ctx.groupId : String(ctx?.characters?.[ctx.characterId]?.avatar || ''); };
+const эпохи = () => (settings.eraByCharacter && typeof settings.eraByCharacter === 'object' ? settings.eraByCharacter : (settings.eraByCharacter = {}));
+const толькоЭпоха = (vars) => Object.fromEntries(ЭПОХА.filter(k => vars && vars[k] !== undefined).map(k => [k, копия(vars[k])]));
+/** Запомнить эпоху открытого чата за его персонажем. true — она другая, чем была. */
+function запомнитьЭпоху() {
+  const кто = idЧата() && персонажЧата();
+  if (!кто) return false;
+  const новая = толькоЭпоха(settings);
+  if (JSON.stringify(эпохи()[кто]) === JSON.stringify(новая)) return false;
+  эпохи()[кто] = новая;
+  return true;
+}
+/** Персонажа переименовали (стал — новый файл карточки) или удалили (стал пуст). */
+export function эпохаПерсонажа(был, стал = '') {
+  if (!был || !(был in эпохи())) return;
+  if (стал) эпохи()[стал] = эпохи()[был];
+  delete эпохи()[был];
+  связь.saveSettings?.();
+}
+/** Вид нового чата (игрок ещё ничего не написал): эпоха прошлого чата персонажа — или null. */
+function эпохаИзПрошлого(id) {
+  const ctx = контекст(), было = эпохи()[персонажЧата()];
+  if (!id || !было || !чатГотов(ctx) || забытые()[id] || (ctx.chat || []).some(м => м && м.is_user)) return null;
+  const общая = толькоЭпоха(settings.lookCommon);
+  // Общая и так такая же — своего вида чату не нужно.
+  return JSON.stringify({ ...общая, ...было }) === JSON.stringify(общая) ? null : копия(было);
+}
+
+/** CHAT_CHANGED: вид этого чата, а если своего нет — общий; новому чату — эпоха прошлого. */
 export function видЧатаПриСмене() {
   if (!включено()) { обновитьПанель(); return; }
   начать();
   const id = idЧата();
-  const свой = свойВид(id);
+  let свой = свойВид(id);
   if (свой && имяЧата() && свой.name !== имяЧата()) свой.name = имяЧата();
+  const эпоха = свой ? null : эпохаИзПрошлого(id);
+  if (эпоха) { запомнитьЗаЧатом(id, эпоха); свой = виды()[id]; }
   применить(свой ? свой.vars : settings.lookCommon, { тихо: true });
+  if (эпоха) связь.showHudToast('info', 'Эпоха перенесена', 'Новый чат получил эпоху и магию из прошлого чата с этим персонажем. Поменять: настройки HUD → «Какой мир».');
+  if ((чатГотов(контекст()) && запомнитьЭпоху()) || эпоха) связь.saveSettings?.();
   обновитьПанель();
 }
 
@@ -315,6 +351,7 @@ export function вернутьОбщий() {
   // Отметка «убран»: иначе вид вернулся бы из копии настроек другого устройства.
   if (id) { delete виды()[id]; забытые()[id] = Date.now(); записатьВЧат(null); }
   применить(settings.lookCommon, { тихо: true });
+  запомнитьЭпоху();
   связь.saveSettings?.();
   связь.showHudToast('success', 'Общее оформление', 'У этого чата больше нет своего вида.');
   обновитьПанель();
@@ -328,6 +365,7 @@ export function взятьВид(откуда) {
   if (id) запомнитьЗаЧатом(id, снимокВидаЧата());
   else settings.lookCommon = снимокОбщего();
   последний = JSON.stringify(снимокВидаЧата());
+  запомнитьЭпоху();
   связь.saveSettings?.();
   связь.showHudToast('success', 'Оформление перенесено', откуда === 'common' ? 'Чат получил общий вид.' : `Вид из чата «${виды()[откуда]?.name || ''}».`);
   обновитьПанель();
@@ -339,7 +377,7 @@ export function забытьВид(id) {
   delete виды()[id];
   // Запись в том чате останется в его файле: помечаем, что вид убран.
   забытые()[id] = Date.now();
-  if (открытый) { записатьВЧат(null); применить(settings.lookCommon, { тихо: true }); }
+  if (открытый) { записатьВЧат(null); применить(settings.lookCommon, { тихо: true }); запомнитьЭпоху(); }
   связь.saveSettings?.();
   обновитьПанель();
 }
@@ -370,8 +408,14 @@ export function разметкаВидаЧатов() {
       + `<div class="hud-chatlook-row"><button type="button" class="hud-set-tool-btn" data-chatlook="common" title="Сделать оформление этого чата общим для всех чатов без своего вида">Сделать общим</button>`
       + `<button type="button" class="hud-set-tool-btn" data-chatlook="reset" title="Убрать у этого чата своё оформление — он вернётся к общему"${id && виды()[id] ? '' : ' disabled'}>Вернуть общее</button></div>` : '');
 }
+/** Та же правда одной строкой в «Кастомизации»: в новом чате вид «пропадал», а почему — было видно только в настройках. */
+export function строкаВидаЧата() {
+  if (!включено() || !idЧата()) return '';
+  return `<span>${escapeHtml('Вид запоминается за этим чатом. Новые чаты берут общий, а эпоху — из прошлого чата с тем же персонажем.')}</span> <button type="button" class="hud-theme-act" data-chatlook="common" title="Сделать оформление этого чата общим для всех чатов без своего вида">${escapeHtml('Сделать общим')}</button>`;
+}
 export function обновитьПанель() {
   if (typeof document === 'undefined') return;
+  document.querySelectorAll('.hud-chatlook-line').forEach(б => { б.innerHTML = строкаВидаЧата(); });
   document.querySelectorAll('.hud-chatlook-box').forEach(б => { б.innerHTML = разметкаВидаЧатов(); });
 }
 /** Кнопки блока — один обработчик на документ. */

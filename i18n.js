@@ -26,9 +26,9 @@
 // английское: персонаж по имени Leo не должен стать знаком зодиака.
 // Текст для модели — всегда английский: тМодели().
 
-import { settings } from './settings.js?v=23.91.13';
-import { СЛОВАРЬ_EN, ШАБЛОНЫ_EN, ЗОДИАК_EN } from './i18n-en.js?v=23.91.13';
-import { ЯЗЫКИ } from './translations/languages.js?v=23.91.13';
+import { settings } from './settings.js?v=23.91.14';
+import { СЛОВАРЬ_EN, ШАБЛОНЫ_EN, ЗОДИАК_EN } from './i18n-en.js?v=23.91.14';
+import { ЯЗЫКИ } from './translations/languages.js?v=23.91.14';
 
 /** Выбранный язык интерфейса: 'ru', 'en' или код из translations/ ('zh', 'es' …). */
 // Свой перевод, загруженный файлом в настройках (код 'file'): переводчик
@@ -91,7 +91,7 @@ export const файлПеревода = () => { const ф = прочитатьФ�
  */
 export async function загрузитьФайлПеревода(текст) {
   const [{ собратьЯзык }, { default: мета }] = await Promise.all([
-    import('./translations/table.js?v=23.91.13'), import('./translations/meta.js?v=23.91.13')]);
+    import('./translations/table.js?v=23.91.14'), import('./translations/meta.js?v=23.91.14')]);
   const итог = собратьЯзык(текст, мета, 'file');
   if (итог.ошибка) return { ошибка: итог.ошибка };
   const язык = { ...итог.язык, loaded: Date.now() };
@@ -272,10 +272,14 @@ function поШаблонам(суть, глубина) {
     const m = суть.match(rx);
     if (!m) continue;
     const итог = typeof замена === 'function' ? суть.replace(rx, замена) : замена.replace(/\$(\d)/g, (_, n) => часть(m[+n]) ?? '');
+    // «за стеклом дождь» → «over стеклом дождь»: это фраза истории, а не подпись HUD.
+    if (/^(?:за|до) /.test(суть) && /^\S+ [«"]?[а-яё]/.test(итог)) continue;
     if (итог !== суть) return итог;
   }
   return null;
 }
+// Кусок фразы из истории: два обычных слова подряд, и в словаре их нет.
+const ФРАЗА = /(?:^|\s)[А-ЯЁа-яё][а-яё]*\s+[а-яё]{2,}/;
 
 // Шаблон, который кончается точкой («… мес\.»), не узнавал строку: ядро
 // уносит финальную точку в «после». Пробуем и с ней; общий шаблон («до
@@ -350,14 +354,16 @@ function перевод(s, глубина) {
   const [доЧ, сутьЧ, послеЧ] = суть2 ? [до2, суть2, после2] : [до, суть, после];
   for (const р of РАЗДЕЛИТЕЛИ) {
     if (!сутьЧ.includes(р)) continue;
-    let удалось = false;
+    let удалось = false, фраза = false;
     const куски = сутьЧ.split(р).map((к) => {
       if (!КИРИЛЛИЦА.test(к)) return к;
       const t = перевод(к, глубина + 1);
-      if (t === null) return к;
+      if (t === null) { if (ФРАЗА.test(к)) фраза = true; return к; }
       удалось = true;
       return t;
     });
+    // Проза через запятую или тире: одно переведённое слово посреди неё — каша.
+    if (фраза && (р === ', ' || р === ' — ')) continue;
     if (удалось) return доЧ + куски.join(р) + послеЧ;
   }
   return null;

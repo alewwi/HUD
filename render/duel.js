@@ -12,12 +12,12 @@
 //   всплыло       — запись памяти (таймлайн, важное), с которой совпадает
 //                   суть спора: «это про тот вечер 12-го».
 
-import { имяДляВкладки } from '../utils.js?v=23.91.13';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.13';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.13';
-import { settings } from '../settings.js?v=23.91.13';
-import { getAvatarUrl } from '../avatars.js?v=23.91.13';
-import { ико, медаль } from './view-icons.js?v=23.91.13';
+import { имяДляВкладки } from '../utils.js?v=23.91.14';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.14';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.14';
+import { settings } from '../settings.js?v=23.91.14';
+import { getAvatarUrl } from '../avatars.js?v=23.91.14';
+import { ико, медаль } from './view-icons.js?v=23.91.14';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const поле = (о, имя) => {
@@ -53,7 +53,7 @@ function лицо(имя, кл = '') {
   let url = '';
   try { url = (getAvatarUrl(имя) || {}).thumbUrl || (getAvatarUrl(имя) || {}).url || ''; } catch (_) { url = ''; }
   const буква = escapeHtml((имяКоротко(имя).match(/\p{L}/u) || ['?'])[0].toUpperCase());
-  return `<span class="hud-v-face hud-duel-face${кл}"${url ? ` style="background-image:url('${String(url).replace(/'/g, '%27')}')"` : ''}>${url ? '' : буква}</span>`;
+  return `<span class="hud-v-face hud-duel-face${кл}"${url ? ` style="background-image:url('${адресДляCss(url)}')"` : ''}>${url ? '' : буква}</span>`;
 }
 
 /** «ini: Мари, 70; gv: Дамиан уступил в деньгах; tn: ссора» → разбор. */

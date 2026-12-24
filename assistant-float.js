@@ -5,9 +5,9 @@
 // Кнопку можно перетащить; место у телефона и компьютера своё. Само окно —
 // render/assistant.js, грузится по первому нажатию.
 
-import { settings } from './settings.js?v=23.91.13';
-import { ЗНАЧКИ } from './render/assistant-parts.js?v=23.91.13';
-import { т } from './i18n.js?v=23.91.13';
+import { settings } from './settings.js?v=23.91.14';
+import { ЗНАЧКИ } from './render/assistant-parts.js?v=23.91.14';
+import { т } from './i18n.js?v=23.91.14';
 
 const ПОРОГ = 6;            // сдвиг пальца, после которого это перетаскивание, а не нажатие
 const ПОЛЯ = 6;             // кнопка не подходит к краю окна ближе
@@ -116,6 +116,16 @@ function разложить() {
   поставить(м);
 }
 
+// После касания браузер досылает mousedown и click туда, где палец был. Окно к этому
+// времени уже открыто, и под пальцем — его кнопка: она нажималась сама.
+function заглушитьЭхо() {
+  const типы = ['mousedown', 'mouseup', 'click'];
+  const снять = () => типы.forEach(тип => window.removeEventListener(тип, глушить, true));
+  const глушить = (e) => { if (!e.isTrusted) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.type === 'click') снять(); };
+  типы.forEach(тип => window.addEventListener(тип, глушить, { capture: true, passive: false }));
+  setTimeout(снять, 450);
+}
+
 // Сдвинули дальше порога — кнопка едет за пальцем и запоминает место; нет — это нажатие.
 function тянуть(e) {
   if (e.button !== 0 && e.pointerType === 'mouse') return;
@@ -133,7 +143,7 @@ function тянуть(e) {
     кнопка.removeEventListener('pointermove', ход);
     for (const тип of ['pointerup', 'pointercancel']) кнопка.removeEventListener(тип, конец);
     кнопка.classList.remove('is-dragging');
-    if (!сдвиг) { if (ev.type === 'pointerup') с.нажали(); return; }
+    if (!сдвиг) { if (ev.type === 'pointerup') { if (ev.pointerType !== 'mouse') заглушитьЭхо(); с.нажали(); } return; }
     const к = кнопка.getBoundingClientRect();
     settings.assistantFloatPos = { ...(settings.assistantFloatPos || {}), [экран()]: { x: +((к.left + размер() / 2) / window.innerWidth).toFixed(4), y: +((к.top + размер() / 2) / window.innerHeight).toFixed(4) } };
     с.сохранить();
