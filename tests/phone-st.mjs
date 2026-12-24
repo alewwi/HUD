@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..').re
 globalThis.window = globalThis;
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 globalThis.sessionStorage = { getItem: () => null, setItem() {}, removeItem() {} };
-const узел = () => { let t = ''; return { style: { setProperty() {}, removeProperty() {} }, dataset: {}, classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, set innerHTML(x) { t = String(x); }, get innerHTML() { return t; }, set textContent(x) { t = String(x); }, get textContent() { return t; }, get value() { return t; }, querySelector: () => null, querySelectorAll: () => [], appendChild() {}, setAttribute() {}, getAttribute: () => null, addEventListener() {} }; };
+const узел = () => { let t = ''; return { remove() {}, style: { setProperty() {}, removeProperty() {} }, dataset: {}, classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, set innerHTML(x) { t = String(x); }, get innerHTML() { return t; }, set textContent(x) { t = String(x); }, get textContent() { return t; }, get value() { return t; }, querySelector: () => null, querySelectorAll: () => [], appendChild() {}, setAttribute() {}, getAttribute: () => null, addEventListener() {} }; };
 globalThis.document = { createElement: узел, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, documentElement: узел(), body: узел(), addEventListener() {}, head: узел() };
 const чат = [];
 const T = (ч, м) => new Date(2030, 2, 1, ч, м);
@@ -395,7 +395,7 @@ for (const сообщение of [false, true]) {
       return ф;
     };
     const создать = document.createElement, часы = Date.now;
-    document.createElement = () => ({ className: '', setAttribute() {}, append() {}, focus() {} });
+    document.createElement = () => ({ className: '', setAttribute() {}, append() {}, focus() {}, remove() {} });
     let сейчас = 1000, ход = null;
     Date.now = () => сейчас;
     const снять = PG.следитьЗаФото((_, х) => { ход = х; });

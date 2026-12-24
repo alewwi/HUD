@@ -4,7 +4,7 @@
 // Таверны, но под ассистентом. <dialog> с showModal() для этого не годится: он выше любого
 // z-index, а всё вне его не нажимается — спросить ассистента можно было, только закрыв окно.
 // Поэтому слой свой, и что делал <dialog>, делает он: затемнение, Escape, Tab по кругу, фокус назад.
-import { guardTouchSwipe } from './utils.js?v=23.91.13-omega.1';
+import { guardTouchSwipe } from './utils.js?v=23.91.14-omega.1';
 
 const открытые = [];       // окна по порядку: последнее — сверху
 let место = null;          // где сейчас окно ассистента (DOMRect) или null
@@ -55,6 +55,8 @@ function поКлавише(e) {
   const окно = открытые.at(-1);
   // Фокус у ассистента или в диалоге Таверны — клавиша не наша; на пустом месте — наша.
   if (!окно || e.isComposing || (!окно.contains(e.target) && e.target !== document.body && e.target !== document.documentElement)) return;
+  // Рядом открыт ассистент, а фокус ни там ни тут: первым закрывается он, иначе пропал бы проверяемый промпт.
+  if (e.key === 'Escape' && место && !окно.contains(e.target)) return;
   if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); окно.close(); return; }
   if (e.key === 'Tab') {
     const ряд = [...окно.querySelectorAll(ЖИВЫЕ)].filter(видно), тут = document.activeElement;

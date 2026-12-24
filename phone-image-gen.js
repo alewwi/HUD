@@ -1,16 +1,16 @@
 // TavernOS HUD © 2026 alewwi — GNU AGPL-3.0, see LICENSE and NOTICE.md.
-import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.13-omega.1';
-import { settings } from './settings.js?v=23.91.13-omega.1';
-import { генераторФото, обновитьКнопкиФото, людиФото, ктоБудет, описаниеДляФорка, связьФото } from './photo-engine.js?v=23.91.13-omega.1';
-import { обликКадра, людиКарточки, окружениеХода } from './photo-origin.js?v=23.91.13-omega.1';
-import { естьЧеловек, тотЖе, сверкаИмён, годныйПромпт } from './photo-prompt.js?v=23.91.13-omega.1';
-import { разделЛюдей } from './photo-cast.js?v=23.91.13-omega.1';
-import { разделПромпта } from './photo-options.js?v=23.91.13-omega.1';
-import { окноПоверх } from './photo-window.js?v=23.91.13-omega.1';
-import { т } from './i18n.js?v=23.91.13-omega.1';
-import { имяИгрока } from './phone-owner.js?v=23.91.13-omega.1';
+import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.14-omega.1';
+import { settings } from './settings.js?v=23.91.14-omega.1';
+import { генераторФото, обновитьКнопкиФото, людиФото, ктоБудет, описаниеДляФорка, связьФото } from './photo-engine.js?v=23.91.14-omega.1';
+import { обликКадра, людиКарточки, окружениеХода } from './photo-origin.js?v=23.91.14-omega.1';
+import { естьЧеловек, тотЖе, сверкаИмён, годныйПромпт } from './photo-prompt.js?v=23.91.14-omega.1';
+import { разделЛюдей } from './photo-cast.js?v=23.91.14-omega.1';
+import { разделПромпта } from './photo-options.js?v=23.91.14-omega.1';
+import { окноПоверх } from './photo-window.js?v=23.91.14-omega.1';
+import { т } from './i18n.js?v=23.91.14-omega.1';
+import { имяИгрока } from './phone-owner.js?v=23.91.14-omega.1';
 
-import { имяФайлаСнимка } from './user-chat.js?v=23.91.13-omega.1';
+import { имяФайлаСнимка } from './user-chat.js?v=23.91.14-omega.1';
 
 export { обликКадра, людиКарточки };
 
@@ -493,8 +493,6 @@ export function адресФормы(форма) {
 const меткаФормы = (форма) => адресФормы(форма) || (форма?.matches?.('.hud-uc-sheet') ? 'draft' : '');
 
 // Что ушло генератору в прошлый раз — в чате: поправить картинку можно и после перезагрузки.
-// Держим последние снимки, а не все: промпт длинный, а правят обычно свежее.
-const ПРОМПТОВ = 20;
 export function прошлыйПромпт(метка) {
   const з = метаФото()?.tavernosPhotoPrompts?.[метка];
   return з && typeof з.промпт === 'string' && з.промпт ? з : null;
@@ -504,7 +502,6 @@ function запомнитьПромпт(чат, метка, запись) {
   const все = (чат.tavernosPhotoPrompts && typeof чат.tavernosPhotoPrompts === 'object') ? чат.tavernosPhotoPrompts : (чат.tavernosPhotoPrompts = {});
   delete все[метка];
   все[метка] = запись;
-  for (const к of Object.keys(все).slice(0, -ПРОМПТОВ)) delete все[к];
   globalThis.SillyTavern?.getContext?.()?.saveMetadataDebounced?.();
 }
 /** Тот же промпт с правкой, а не другой: больше половины слов прежние. */
@@ -579,6 +576,19 @@ function показатьСтоп(форма, пуск, ход, былФокус
 // его в хранилище по адресу снимка, а новая форма показывает ход и итог.
 // Отменяют только «Стоп», смена чата и «Отмена» в окне проверки промпта.
 // принять(файл, форма) — форма сейчас на экране или null.
+/** «Детали кадра» сразу на «Кто пишет промпт»: профиль для фото меняют там. */
+function открытьКтоПишет(форма) {
+  форма?.querySelector('[data-uc="shot-options"]')?.click();
+  let раз = 0;
+  const найти = () => {
+    const раздел = document.querySelector('dialog[open] .hud-shot-opts');
+    if (!раздел) { if (++раз < 20) setTimeout(найти, 100); return; }
+    раздел.open = true;
+    раздел.scrollIntoView?.({ block: 'nearest' });
+    раздел.querySelector('select')?.focus();
+  };
+  найти();
+}
 export async function создатьФотоВФорме(форма, параметры, принять, загрузить = генераторФото) {
   const кнопка = форма.querySelector('[data-phone-generate]');
   const адрес = адресФормы(форма), метка = меткаФормы(форма);
@@ -628,8 +638,14 @@ export async function создатьФотоВФорме(форма, парам�
   форма.__отменитьФото = () => контроллер.abort();
   let сверка = 0;
   const наблюдение = new MutationObserver(() => {
-    if (!тотЖеЧат()) контроллер.abort();
-    else if (!узел.isConnected) показать();
+    if (!тотЖеЧат()) {
+      if (контроллер.signal.aborted) return;
+      контроллер.abort();
+      if (ход.стоп) связьФото.тост?.('warning', 'Фото не дорисовано', 'Вы вышли из чата, и рисование остановилось. Генератор мог успеть взять за него оплату.');
+    }
+    // Только когда нашлась новая форма: снимка на экране нет — показывать нечего, а карточка
+    // ассистента от каждого показа перерисовывалась, и страница крутила этот круг без конца.
+    else if (!узел.isConnected) { if (текущая()) показать(); }
     // Новая карточка с тем же снимком. Пока модель пишет ответ, страница меняется постоянно — сверяем изредка.
     else if (адрес && !сверка) сверка = setTimeout(() => {
       сверка = 0;
@@ -661,6 +677,7 @@ export async function создатьФотоВФорме(форма, парам�
     // Остановил игрок — это не ошибка, красной строки не нужно.
     ход.остановлен = контроллер.signal.aborted || !!e?.отменил;
     ход.статус = ход.остановлен ? '' : String(e?.message || e);
+    if (e?.кПрофилюФото) setTimeout(() => открытьКтоПишет(текущая()), 0);
   } finally {
     ход.стоп = null;
     наблюдение.disconnect();
@@ -670,6 +687,10 @@ export async function создатьФотоВФорме(форма, парам�
     ход.идёт = false;
     if (тотЖеЧат()) показать();
     for (const ф of занятые) освободить(ф, ход.статус);
+    // Под высоким снимком строка ошибки уходила за край: казалось, что ничего не случилось.
+    const сбой = ход.статус && !ход.остановлен && текущая(), строка = сбой && сбой.querySelector('[data-phone-gen-status]');
+    const где = сбой && (сбой.parentElement || сбой).getBoundingClientRect?.();
+    if (строка && где && где.bottom > 0 && где.top < innerHeight) строка.scrollIntoView?.({ block: 'nearest' });
   }
 }
 

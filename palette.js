@@ -39,13 +39,26 @@ const ТРЕВОЖНЫЕ = new Set(['fears', 'flags', 'exposure', 'clash', 'conf
 function разобрать(значение) {
   const v = String(значение || '').trim();
   if (!v || /gradient|url\(/i.test(v)) return null;
+  if (разобранные.has(v)) return разобранные.get(v);
   const пробник = document.createElement('span');
   пробник.style.display = 'none';
   пробник.style.color = v;
   if (!пробник.style.color) return null;
-  document.body.appendChild(пробник);
-  const итог = getComputedStyle(пробник).color;
-  пробник.remove();
+  // Простой цвет браузер приводит к rgb() сам. На страницу пробник ставим только ради
+  // color-mix и ему подобных: это пересчёт стилей всей страницы, в длинном чате — секунда.
+  let итог = пробник.style.color;
+  const простой = /^rgba?\([\d.,\s/]+\)$/.test(итог);
+  if (!простой) {
+    document.body.appendChild(пробник);
+    итог = getComputedStyle(пробник).color;
+    пробник.remove();
+  }
+  const ответ = изRgb(итог);
+  if (простой) { if (разобранные.size > 300) разобранные.clear(); разобранные.set(v, ответ); }
+  return ответ;
+}
+const разобранные = new Map();
+function изRgb(итог) {
   const m = итог.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?/);
   return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null;
 }
@@ -79,8 +92,9 @@ const яркость = ([r, g, b]) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 2
 const hsl = (h, s, l) => `hsl(${Math.round(((h % 360) + 360) % 360)} ${Math.round(s)}% ${Math.round(l)}%)`;
 const дуга = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
 
-function читатьТему() {
-  const стиль = getComputedStyle(document.documentElement);
+// Те же переменные строками: пока они не поменялись, цвета не разбираем.
+const ЦВЕТА_ТЕМЫ = ['--hud-accent', '--hud-purple-glow', '--hud-memory-accent', '--hud-clock-color', '--hud-msg-out-start', '--SmartThemeEmColor', '--SmartThemeQuoteColor', '--SmartThemeUnderlineColor', '--hud-text', '--SmartThemeBodyColor'];
+function читатьТему(стиль = getComputedStyle(document.documentElement)) {
   const взять = (...имена) => { for (const и of имена) { const c = разобрать(стиль.getPropertyValue(и)); if (c && c[3] > 0) return c; } return null; };
   return {
     accent: взять('--hud-accent'),
@@ -204,11 +218,15 @@ export function собратьПалитру(тема) {
   return { палитра, группы, светлаяТема, тона: тона.map(т => Math.round(т.h)), lab };
 }
 
-let последний = '';
+let последний = '', сырые = '';
 export function обновитьПалитруГрупп() {
   if (typeof document === 'undefined' || !document.body) return;
   try {
-    const тема = читатьТему();
+    const стиль = getComputedStyle(document.documentElement);
+    const строки = ЦВЕТА_ТЕМЫ.map(и => стиль.getPropertyValue(и)).join('|');
+    if (последний && строки === сырые) return;
+    const тема = читатьТему(стиль);
+    сырые = строки;
     const подпись = JSON.stringify(тема);
     if (подпись === последний) return;
     последний = подпись;

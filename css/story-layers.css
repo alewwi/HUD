@@ -47,6 +47,7 @@
 .hud-conseq.fx-tap .hud-conseq-ico::after { animation-play-state: running; }
 @media (hover: hover) and (pointer: fine) { .hud-conseq:hover .hud-conseq-ico::after { animation-play-state: running; } }
 .hud-conseq-top .hud-section-title { margin: 0; color: color-mix(in srgb, var(--cq) 78%, var(--ink-hi, #fff)); letter-spacing: .14em; }
+:root.hud-scheme-light .hud-conseq-top .hud-section-title { color: #7d4e00; }
 .hud-conseq-n { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; font-size: calc(11px * var(--hud-fs, 1)); color: #2a1a04; background: var(--cq); }
 .hud-conseq-list { display: flex; flex-direction: column; gap: 6px; }
 .hud-conseq-item {

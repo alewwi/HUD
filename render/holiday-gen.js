@@ -12,18 +12,21 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.13-omega.1';
-import { строкаЗнаков, вПределах, пределЗнаков, подключитьЗнаки } from './char-limit.js?v=23.91.13-omega.1';
-import { подписьТокенов } from './token-note.js?v=23.91.13-omega.1';
-import { лорТекстом } from './lore-share.js?v=23.91.13-omega.1';
-import { settings } from '../settings.js?v=23.91.13-omega.1';
-import { старина, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, магияВМире, технологии } from '../era.js?v=23.91.13-omega.1';
-import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.91.13-omega.1';
-import { связьПраздников, разобратьПраздники, нормализоватьПраздник, праздникиМира, добавитьПраздникиМира, убратьПраздникМира, скрытыеПраздникиЭпохи, скрытьПраздникЭпохи } from './holiday-lore.js?v=23.91.13-omega.1';
-import { праздникиГода } from './holidays.js?v=23.91.13-omega.1';
-import { т, английский, языкЗначенийМодели } from '../i18n.js?v=23.91.13-omega.1';
+import { escapeHtml, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.14-omega.1';
+import { строкаЗнаков, вПределах, пределЗнаков, подключитьЗнаки } from './char-limit.js?v=23.91.14-omega.1';
+import { подписьТокенов } from './token-note.js?v=23.91.14-omega.1';
+import { лорТекстом } from './lore-share.js?v=23.91.14-omega.1';
+import { понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.14-omega.1';
+import { settings } from '../settings.js?v=23.91.14-omega.1';
+import { профильПропал, можноСпросить } from '../profile-guard.js?v=23.91.14-omega.1';
+import { старина, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, магияВМире, технологии } from '../era.js?v=23.91.14-omega.1';
+import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.91.14-omega.1';
+import { связьПраздников, разобратьПраздники, нормализоватьПраздник, праздникиМира, добавитьПраздникиМира, убратьПраздникМира, скрытыеПраздникиЭпохи, скрытьПраздникЭпохи } from './holiday-lore.js?v=23.91.14-omega.1';
+import { праздникиГода } from './holidays.js?v=23.91.14-omega.1';
+import { т, английский, языкЗначенийМодели } from '../i18n.js?v=23.91.14-omega.1';
 
-export const ЖДЁМ_МС = 180000;
+// Сколько молчания модели терпеть: та же настройка, что у перегенерации HUD («Ждать ответа», 0 — без предела).
+export const ждёмМс = () => Math.min(2 ** 31 - 1, Math.max(0, Number(settings.hudRegenTimeout ?? 6) || 0) * 60000 || 2 ** 31 - 1);
 
 function контекст() { try { return globalThis.SillyTavern?.getContext?.() || null; } catch (_) { return null; } }
 function сохранитьНастройки() { try { связьПраздников().сохранить?.(); } catch (_) { /* не критично */ } }
@@ -107,7 +110,7 @@ Answer with JSON only, no other text:
 /**
  * Выпадающий список профилей — заново из Connection Manager: профиль могли
  * создать, переименовать или удалить, пока окно открыто. Удалённый выбранный
- * профиль сбрасывается на модель чата. true — так и случилось.
+ * профиль остаётся в списке, а не подменяется молча: перед запросом HUD спросит, что делать. true — так и случилось.
  */
 export function заполнитьПрофили(select) {
   if (!select) return false;
@@ -115,8 +118,8 @@ export function заполнитьПрофили(select) {
   const выбран = String(settings.holidayProfileId || '');
   const пропал = !!выбран && !профили.some(p => String(p.id) === выбран);
   select.innerHTML = `<option value="">${escapeHtml(т('модель чата'))}</option>` + профили.map(p => `<option value="${escapeHtml(String(p.id))}">${escapeHtml(p.name || p.id)}</option>`).join('');
-  select.value = пропал ? '' : выбран;
-  if (пропал) { settings.holidayProfileId = ''; try { связьПраздников().сохранить?.(); } catch (_) { /* не критично */ } }
+  if (пропал) select.add(new Option(т('Профиль недоступен — выберите другой'), выбран));
+  select.value = выбран;
   return пропал;
 }
 /** Профили меняются в Таверне — список в окне следом. Возвращает «отписаться». */
@@ -124,9 +127,13 @@ export function следитьЗаПрофилями(select, сказать = ()
   const ctx = контекст();
   const es = ctx && ctx.eventSource, et = ctx && (ctx.eventTypes || ctx.event_types);
   const типы = ['CONNECTION_PROFILE_CREATED', 'CONNECTION_PROFILE_UPDATED', 'CONNECTION_PROFILE_DELETED'].map(к => et && et[к]).filter(Boolean);
-  const обновить = () => { if (select.isConnected && заполнитьПрофили(select)) сказать(т('Выбранного профиля больше нет — запрос пойдёт через модель чата.')); };
+  const обновить = () => { if (select.isConnected && заполнитьПрофили(select)) сказать(т('Выбранного профиля больше нет. Перед запросом HUD спросит, взять ли основное подключение.')); };
   if (es && typeof es.on === 'function') типы.forEach(тип => es.on(тип, обновить));
   return () => { if (es) типы.forEach(тип => { try { (es.removeListener || es.off).call(es, тип, обновить); } catch (_) { /* уже снят */ } }); };
+}
+/** Перед запросом окна: профиль на месте, или игрок согласился на основное подключение. */
+export async function профильОкна(окно) {
+  return !профильПропал('holidayProfileId') || (await можноСпросить('holidayProfileId') && окно.isConnected);
 }
 /** Ряд «профиль + ↻» для окна. */
 export const рядПрофиля = () => `<span class="hud-holgen-profile-row"><select class="hud-holgen-profile"></select><button type="button" class="hud-holgen-refresh" title="${escapeHtml(т('Обновить список профилей'))}" aria-label="${escapeHtml(т('Обновить список профилей'))}">↻</button></span>`;
@@ -134,10 +141,10 @@ export const рядПрофиля = () => `<span class="hud-holgen-profile-row">
 export function подключитьПрофили(окно, статус, сохранитьНастройки) {
   const select = окно.querySelector('.hud-holgen-profile');
   const сказать = (s) => { if (статус) статус.textContent = s; };
-  if (заполнитьПрофили(select)) сказать(т('Выбранного профиля больше нет — запрос пойдёт через модель чата.'));
+  if (заполнитьПрофили(select)) сказать(т('Выбранного профиля больше нет. Перед запросом HUD спросит, взять ли основное подключение.'));
   select.addEventListener('change', () => { settings.holidayProfileId = select.value || ''; сохранитьНастройки(); });
   окно.querySelector('.hud-holgen-refresh')?.addEventListener('click', () => {
-    сказать(заполнитьПрофили(select) ? т('Выбранного профиля больше нет — запрос пойдёт через модель чата.') : т('Список профилей обновлён.'));
+    сказать(заполнитьПрофили(select) ? т('Выбранного профиля больше нет. Перед запросом HUD спросит, взять ли основное подключение.') : т('Список профилей обновлён.'));
   });
   return следитьЗаПрофилями(select, сказать);
 }
@@ -192,7 +199,7 @@ export function обрезанJSON(текст) {
   return глубина > 0;
 }
 export function причинаОшибки(e) {
-  const текст = e && e.message ? e.message : String(e ?? '');
+  const текст = /No message generated/i.test(e && e.message || '') ? e.message : понятнаяОшибка(e);
   if (!последний) return текст;
   const { лимит, фактически } = последний;
   const сколько = фактически ? ` (${фактически}${лимит ? '' : ' — ' + т('как в Таверне')}). ` : '. ';
@@ -405,6 +412,7 @@ export async function открытьГенераторПраздников({ д�
     if (отмена) { отмена.abort(); return; }
     const ctx2 = контекст();
     if (!ctx2) { статус.textContent = 'Таверна ещё не готова'; return; }
+    if (!await профильОкна(окно)) return;
     // Источники необязательны: без них модель придумывает по эпохе и пожеланию.
     const лорВкл = источник('holidayUseLore'), персонаВкл = источник('holidayUsePersona'), картаВкл = источник('holidayUseCard');
     отмена = new AbortController();
@@ -437,7 +445,7 @@ export async function открытьГенераторПраздников({ д�
       let таймерОжидания = 0;
       const raw = await Promise.race([
         отправить(ctx2, system, user, signal, токеныОкна(окно, 'holidayGenMaxTokens')),
-        new Promise((_, reject) => { таймерОжидания = setTimeout(() => { reject(new Error('модель молчит дольше ' + ЖДЁМ_МС / 1000 + ' с')); отмена?.abort(); }, ЖДЁМ_МС); }),
+        new Promise((_, reject) => { таймерОжидания = setTimeout(() => { reject(new Error('модель молчит дольше ' + ждёмМс() / 1000 + ' с')); отмена?.abort(); }, ждёмМс()); }),
         new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true })),
       ]).finally(() => clearTimeout(таймерОжидания));
       signal.throwIfAborted();

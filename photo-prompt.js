@@ -3,9 +3,9 @@
 // Промпт снимка телефона: кто попадает в кадр, какой вопрос уходит текстовой
 // модели и что из её ответа годится генератору. Только логика — без сети и DOM
 // (tests/photo-engine.mjs). Рисуют photo-drawers.js, всё вместе водит photo-engine.js.
-import { т } from './i18n.js?v=23.91.13-omega.1';
-import { упомянутВТексте, namesLikelySame, transliterateCyrillic } from './names.js?v=23.91.13-omega.1';
-import { имяБезПриставки } from './utils.js?v=23.91.13-omega.1';
+import { т } from './i18n.js?v=23.91.14-omega.1';
+import { упомянутВТексте, namesLikelySame, transliterateCyrillic } from './names.js?v=23.91.14-omega.1';
+import { имяБезПриставки } from './utils.js?v=23.91.14-omega.1';
 
 const строка = v => String(v ?? '').trim();
 const КИРИЛЛИЦА = /\p{Script=Cyrillic}/u;
@@ -43,7 +43,8 @@ export const тотЖе = (а, б) => {
 };
 
 /** Больше стольких людей генератор на одном снимке не удержит. */
-export const ЛЮДЕЙ_НА_СНИМКЕ = 6;
+export const ЛЮДЕЙ_НА_СНИМКЕ = Infinity;
+const САМ_БЕРЁТ = 6;
 /** Кого выбрали в «Деталях кадра»: одно имя или список. */
 export const вписанные = снимок => [].concat(снимок?.who || []).map(строка).filter(Boolean);
 /**
@@ -186,7 +187,8 @@ export function людиСнимка(снимок, лица, люди = [], вс
     свои.push(...люди.filter(ч => есть(ч) && !этоАвтор(ч) && !(ч.игрок && снимок.mms) && !свои.includes(ч)).slice(0, 5));
   }
   const ровно = v => строка(v).replace(/\s+/g, ' ');
-  return свои.slice(0, ЛЮДЕЙ_НА_СНИМКЕ).map(ч => {
+  // Отмеченных игроком — всех; сам HUD берёт не больше шести.
+  return (снимок.only ? свои : свои.slice(0, САМ_БЕРЁТ)).map(ч => {
     const итог = { имя: строка(ч.имя), игрок: !!ч.игрок };
     for (const к of ['роль', 'пол', ...(давно ? [] : ['возраст', 'одежда']), 'облик']) if (ровно(ч[к])) итог[к] = ровно(ч[к]);
     return итог;
@@ -328,6 +330,8 @@ function похожеНаТеги(ч) {
 
 /** Ответ модели → { промпт, теги, люди, автор: true | false | null, кто: [имена] | null }. Бросает, если промпта нет. */
 export function разобратьПромпт(ответ, формат = 'text') {
+  // Пояснение на своём языке, а промпт — в блоке кода: берём блок, иначе каждая попытка стоила ещё запроса.
+  const блок = (/```[a-z]*[ \t]*\r?\n([\s\S]*?)```/i.exec(String(ответ ?? '')) || [])[1];
   let ч = String(ответ ?? '')
     .replace(/<(think|thinking|reasoning)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
     // Начало размышлений Таверна могла подставить сама, а конец — не уместиться в лимит:
@@ -345,6 +349,10 @@ export function разобратьПромпт(ответ, формат = 'text'
   // Промпт стоит после меток; до них бывает только вступление («Here is the prompt:»).
   const конец = Math.max(0, ...метки.map(м => (м ? м.index + м[0].length : 0)));
   if (конец) ч = ч.slice(конец).trim() || метки.filter(Boolean).reduce((s, м) => s.replace(м[0], () => '\n'), ч).trim();
+  if (блок && КИРИЛЛИЦА.test(ч)) {
+    const свой = блок.split('\n').filter(с => !/^[\s*_"-]*(?:(?:people|author) in frame|who(?:\s+is)?\s+in\s+frame)/i.test(с)).join('\n').trim();
+    if (/[a-z]/i.test(свой) && !КИРИЛЛИЦА.test(свой)) ч = свой;
+  }
   ч = ч.replace(/^[*_]*(?:image prompt|prompt|tags)[*_]*\s*:\s*[*_]*/i, '').trim();
   const теги = формат === 'tags' || (формат === 'auto' && похожеНаТеги(ч));
   if (теги) ч = ч.replace(/\s*\n+\s*/g, ', ').replace(/["“”]/g, '').replace(/(?:\s*,)+\s*/g, ', ').replace(/^[,\s]+|[,\s]+$/g, '');

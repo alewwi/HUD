@@ -11,13 +11,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.91.13-omega.1';
-import { getSafeUserName, имяБезПриставки } from './utils.js?v=23.91.13-omega.1';
-import { применитьСтупени, ступениВкл } from './render/trust-stages.js?v=23.91.13-omega.1';
-import { namesLikelySame, упомянутВТексте, namePhoneticLatin } from './names.js?v=23.91.13-omega.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.91.13-omega.1';
-import { нормаИмени } from './archive-names.js?v=23.91.13-omega.1';
-import { этоЗаписьИгрока } from './render/diary.js?v=23.91.13-omega.1';
+import { нужноПолноеИмя } from './korean-names.js?v=23.91.14-omega.1';
+import { getSafeUserName, имяБезПриставки } from './utils.js?v=23.91.14-omega.1';
+import { применитьСтупени, ступениВкл } from './render/trust-stages.js?v=23.91.14-omega.1';
+import { namesLikelySame, упомянутВТексте, namePhoneticLatin } from './names.js?v=23.91.14-omega.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.14-omega.1';
+import { нормаИмени } from './archive-names.js?v=23.91.14-omega.1';
+import { этоЗаписьИгрока } from './render/diary.js?v=23.91.14-omega.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : typeof v === 'string' ? v : Array.isArray(v) ? v.map(текст).join('; ') : typeof v === 'object' ? Object.values(v).map(текст).join('; ') : String(v)).trim();
 const значимо = (s) => !!s && !/^(?:empty|none|null|—|-|n\/a|nc)$/i.test(String(s).trim());
@@ -128,6 +128,22 @@ const СВОЁ = /(?:^|[^\p{L}])(?:сво(?:й|я|ё|е|ей|его|ему|ём|
 // Жилище из адреса: { суть, показ, общее } или null. суть — без прилагательных
 // («пентхаус Делакуров»), показ — как в адресе («загородный особняк Сенаторов»),
 // общее — одно слово без имени («квартира»).
+// «Своя квартира» есть у каждого, а «её квартира» и «квартира Лилиан» — одно место: без
+// хозяина архив сводил незнакомых людей под одну крышу и разводил тех, кто сидит рядом.
+const СВОЯ = /^(?:сво(?:я|й|ё|е|ей|его|ему|ём|ем|ю|и|их)|own|(?:his|her|their|my) own)$/iu;
+const ЧЬЯ_ТО = /^(?:её|ее|его|her|his)$/iu;
+/** Жилище из адреса и чьё оно: { вид, чьё: 'своё' | 'чьё-то' | 'имя', имя } или null. */
+function хозяинЖилья(место) {
+  const ж = разобратьЖилище(место);
+  if (!ж) return null;
+  const [вид, ...хвост] = ж.суть.split(' ');
+  if (хвост.length) return { вид: вид.toLowerCase(), чьё: 'имя', имя: хвост.join(' ') };
+  const до = ж.начало.split(/\s+/).slice(0, -1).join(' ');
+  if (СВОЯ.test(до)) return { вид: вид.toLowerCase(), чьё: 'своё', имя: '' };
+  if (ЧЬЯ_ТО.test(до)) return { вид: вид.toLowerCase(), чьё: 'чьё-то', имя: '' };
+  const м = до.match(/^(\p{Lu}.*?)['’]s?$/u);
+  return м ? { вид: вид.toLowerCase(), чьё: 'имя', имя: м[1] } : null;
+}
 function разобратьЖилище(место) {
   const части = String(место || '').split(/[,;(—]/).map(ч => ч.trim()).filter(Boolean);
   for (const часть of части) {
@@ -256,11 +272,27 @@ export function создатьКарты({ раздельно = null } = {}) {
     // В жилом доме роль, что называет дом («владелец поместья»), — хозяин, не работник.
     const наРаботе = (место, роль, ключ) => РАБОТА_В_МЕСТЕ.test(место) || ПРИСЛУГА.test(роль)
       || (!ЖИЛЬЁ.test(ключ) && основыМеста(ключ).some(о => основы(роль).includes(о)));
+    // Чьи жилища названы в этом ходу: по ним понятно, чья «её квартира».
+    const записи = (Array.isArray(data.characters) ? data.characters : []).filter(Boolean).map(c => [c['Имя'], c['Место']]);
+    if (data.user && typeof data.user === 'object') записи.push([текст(data.user['Имя']) || getSafeUserName(), data.user['Место']]);
+    const здесь = записи.map(([имя, место]) => ({ к: кто(имя), ж: хозяинЖилья(текст(место)) })).filter(х => х.к);
+    const поИмени = (имя) => { for (const [к, показ] of люди) if (namesLikelySame(показ.split(/\s+/)[0], String(имя).split(/\s+/)[0])) return к; return ''; };
+    const хозяева = new Set(здесь.filter(х => х.ж).map(х => (х.ж.чьё === 'своё' ? х.к : х.ж.чьё === 'имя' ? поИмени(х.ж.имя) : '') + '|' + х.ж.вид).filter(с => с[0] !== '|'));
+    const чьёЖильё = (к, место) => {
+      const ж = хозяинЖилья(место);
+      if (!ж) return null;
+      let х = ж.чьё === 'своё' ? к : ж.чьё === 'имя' ? поИмени(ж.имя) : '';
+      if (ж.чьё === 'чьё-то') {
+        if (хозяева.has(к + '|' + ж.вид)) х = к;
+        else { const другие = [...хозяева].filter(с => с.endsWith('|' + ж.вид)); if (другие.length === 1) х = другие[0].split('|')[0]; }
+      }
+      return х ? { ключ: ж.вид + ' ' + люди.get(х).split(/\s+/)[0], показ: ж.чьё === 'имя' ? '' : `${ж.вид} (${люди.get(х)})` } : null;
+    };
     const добавить = (имя, место, роль = '') => {
-      const к = кто(имя), м = ключМеста(текст(место));
+      const к = кто(имя), как = ключМеста(текст(место)), своё = чьёЖильё(к, текст(место)), м = своё ? своё.ключ : как, показ = (своё && своё.показ) || как;
       // «14, задний двор» — номер дома, не место: без букв в атлас не идёт.
       if (!к || !значимо(м) || !/\p{L}/u.test(м)) return;
-      присутствие.push({ к, м: канон(норма(м), м), показ: м, работа: наРаботе(текст(место), текст(роль), м), дом: жилищеИз(текст(место)), гостевая: ГОСТЕВАЯ.test(текст(место)), своё: СВОЁ.test(текст(место)) });
+      присутствие.push({ к, м: канон(норма(м), показ), показ, работа: наРаботе(текст(место), текст(роль), как), дом: жилищеИз(текст(место)), гостевая: ГОСТЕВАЯ.test(текст(место)), своё: СВОЁ.test(текст(место)) });
     };
     // Ночь сюжета: с 22:00 до 07:00, после полуночи — ещё прошлая ночь.
     const ночь = (() => {
@@ -275,6 +307,7 @@ export function создатьКарты({ раздельно = null } = {}) {
       if (!з) { з = { place: показ, visits: 0, turns: 0, people: {}, days: {}, firstAt: at, lastAt: at, lastDate: d }; места.set(м, з); }
       // Интерфейс русский: из двух написаний одного места показываем русское.
       else if (кириллицей(показ) && !кириллицей(з.place)) з.place = показ;
+      else if (з.place.endsWith(')') && !показ.endsWith(')') && кириллицей(показ) === кириллицей(з.place)) з.place = показ;
       з.turns++;
       з.people[к] = (з.people[к] || 0) + 1;
       if (работа) з.days[к] = (з.days[к] || 0) + 1;

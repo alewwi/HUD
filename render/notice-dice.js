@@ -19,14 +19,14 @@
 // Хранилище — метаданные чата (tavernosHudNotice), бросок привязан к ходу
 // (mesid), свайпу и человеку. Бросок из старой сцены тоже идёт в ближайший ответ.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.13-omega.1';
-import { settings } from '../settings.js?v=23.91.13-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.13-omega.1';
-import { escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.13-omega.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.13-omega.1';
-import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.91.13-omega.1';
-import { ико } from './view-icons.js?v=23.91.13-omega.1';
-import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.91.13-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.14-omega.1';
+import { settings } from '../settings.js?v=23.91.14-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.14-omega.1';
+import { адресДляCss, escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.14-omega.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.14-omega.1';
+import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.91.14-omega.1';
+import { ико } from './view-icons.js?v=23.91.14-omega.1';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.91.14-omega.1';
 
 const КЛЮЧ = 'tavernosHudNotice';
 export const кубикВкл = () => settings.noticeDice !== false;
@@ -330,7 +330,7 @@ export function заметкиКубика(чат, цель) {
 function лицо(имя, игрок) {
   let url = '';
   try { url = игрок ? getUserAvatarUrl() : (getAvatarUrl(имя, false) || {}).url || ''; } catch (_) { url = ''; }
-  return `<i class="hud-ntc-face${url ? ' has-img' : ''}"${url ? ` style="background-image:url('${escapeHtml(String(url))}')"` : ''} aria-hidden="true">${url ? '' : escapeHtml(инициалыИмени(имя))}</i>`;
+  return `<i class="hud-ntc-face${url ? ' has-img' : ''}"${url ? ` style="background-image:url('${адресДляCss(url)}')"` : ''} aria-hidden="true">${url ? '' : escapeHtml(инициалыИмени(имя))}</i>`;
 }
 const ГЛАЗ = 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0';
 const ГЛАЗ_ЗАКРЫТ = 'M3 10.5Q12 18 21 10.5 M7 13.6l-1.4 2.2 M12 15v2.6 M17 13.6l1.4 2.2';

@@ -13,11 +13,11 @@
 //
 // Текст модели в новую разметку идёт только через escapeHtml.
 
-import { escapeHtml } from '../utils.js?v=23.91.13-omega.1';
-import { settings } from '../settings.js?v=23.91.13-omega.1';
-import { старина, фэнтези, современныйВид, естьПодМагию, магияОблика, блокПодМагию } from '../era.js?v=23.91.13-omega.1';
-import { преобразитьФэнтези, СЕЛЕКТОРЫ_ФЭНТЕЗИ, кошель } from './era-fantasy.js?v=23.91.13-omega.1';
-import { английский } from '../i18n.js?v=23.91.13-omega.1';
+import { адресДляCss, escapeHtml } from '../utils.js?v=23.91.14-omega.1';
+import { settings } from '../settings.js?v=23.91.14-omega.1';
+import { старина, фэнтези, современныйВид, естьПодМагию, магияОблика, блокПодМагию } from '../era.js?v=23.91.14-omega.1';
+import { преобразитьФэнтези, СЕЛЕКТОРЫ_ФЭНТЕЗИ, кошель } from './era-fantasy.js?v=23.91.14-omega.1';
+import { английский } from '../i18n.js?v=23.91.14-omega.1';
 
 // Средневековые виды — в старине; фэнтези-слой (era-fantasy.js) — в обоих фэнтези.
 const включено = () => старина() || фэнтези() || естьПодМагию();
@@ -26,7 +26,7 @@ const id = (п) => `hud-era-${п}-${(++счёт).toString(36)}`;
 const текст = (e) => (e?.textContent || '').replace(/​/g, '').replace(/\s+/g, ' ').trim();
 const э = (s) => escapeHtml(текст({ textContent: s }));
 const блок = (класс, html) => Object.assign(document.createElement('div'), { className: класс, innerHTML: html });
-const урл = (u) => String(u || '').replace(/["'()\\\s]/g, (c) => encodeURIComponent(c));
+const урл = адресДляCss;
 
 // Карточка, к которой относится узел: фото и буква владельца вкладки.
 function владелец(узел) {

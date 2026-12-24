@@ -3,11 +3,11 @@
 // Справка для промпта фото: карточка, персона и лорбуки — по галкам раздела
 // «Кто пишет промпт». Читаются теми же помощниками, что у ассистента и музыки,
 // и уходят целиком: ни символы, ни токены здесь не режутся.
-import { settings } from './settings.js?v=23.91.13-omega.1';
-import { участникиГруппы } from './group-cards.js?v=23.91.13-omega.1';
-import { записиКниг } from './render/lore-share.js?v=23.91.13-omega.1';
-import { оценкаТокенов } from './token-budget.js?v=23.91.13-omega.1';
-import { лимитИгрока } from './utils.js?v=23.91.13-omega.1';
+import { settings } from './settings.js?v=23.91.14-omega.1';
+import { участникиГруппы } from './group-cards.js?v=23.91.14-omega.1';
+import { записиКниг } from './render/lore-share.js?v=23.91.14-omega.1';
+import { оценкаТокенов } from './token-budget.js?v=23.91.14-omega.1';
+import { лимитИгрока } from './utils.js?v=23.91.14-omega.1';
 
 const ЗАПАС = 4096;
 /** Лимит ответа текстовой модели; 0 — «как в Таверне», число берёт photo-engine.js. */
@@ -38,7 +38,7 @@ export async function контекстФото(ctx, { лорбуки = null, к�
   const книги = книгиФото(), блоки = [];
   if (!ctx || !(settings.photoIncludeCard === true || settings.photoIncludePersona === true || книги.length)) return блоки;
   // Помощники ассистента тяжёлые: без галок и книг они не нужны, поэтому грузятся здесь.
-  const [А, { раскрыть, безМакросов }] = await Promise.all([import('./render/assistant.js?v=23.91.13-omega.1'), import('./assistant-request.js?v=23.91.13-omega.1')]);
+  const [А, { раскрыть, безМакросов }] = await Promise.all([import('./render/assistant.js?v=23.91.14-omega.1'), import('./assistant-request.js?v=23.91.14-omega.1')]);
   if (settings.photoIncludeCard === true) {
     // В группе на снимке может быть любой участник — карточки всех.
     const группа = участникиГруппы(ctx);

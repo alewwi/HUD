@@ -19,14 +19,14 @@
 // цветом силуэта: это другая величина. Отходняк после адреналина считает HUD
 // по времени сюжета, а не модель.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.13-omega.1';
-import { гдеПравка } from '../edit-mark.js?v=23.91.13-omega.1';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.13-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.13-omega.1';
-import { getAvatarUrl, getUserAvatarUrl, фотоSvg } from '../avatars.js?v=23.91.13-omega.1';
-import { медаль } from './view-icons.js?v=23.91.13-omega.1';
-import { видБлока } from './views.js?v=23.91.13-omega.1';
-import { видБоя } from './views-story.js?v=23.91.13-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.14-omega.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.14-omega.1';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.14-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.14-omega.1';
+import { getAvatarUrl, getUserAvatarUrl, фотоSvg } from '../avatars.js?v=23.91.14-omega.1';
+import { медаль } from './view-icons.js?v=23.91.14-omega.1';
+import { видБлока } from './views.js?v=23.91.14-omega.1';
+import { видБоя } from './views-story.js?v=23.91.14-omega.1';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const пусто = (s) => !s || /^(empty|none|нет|—|-|null)$/i.test(String(s).trim());
@@ -177,7 +177,7 @@ function лицо(имя) {
   let url = '';
   const игрок = (() => { try { return getSafeUserName(); } catch (_) { return ''; } })();
   try { url = тот(имя, игрок) ? getUserAvatarUrl() : ((getAvatarUrl(имя) || {}).thumbUrl || ''); } catch (_) { url = ''; }
-  return `<span class="hud-cb-face"${url ? ` style="background-image:url('${String(url).replace(/'/g, '%27')}')"` : ''}>${url ? '' : escapeHtml((имяКоротко(имя).match(/\p{L}/u) || ['?'])[0].toUpperCase())}</span>`;
+  return `<span class="hud-cb-face"${url ? ` style="background-image:url('${адресДляCss(url)}')"` : ''}>${url ? '' : escapeHtml((имяКоротко(имя).match(/\p{L}/u) || ['?'])[0].toUpperCase())}</span>`;
 }
 
 // Кольца: центр — игрок (или первый «свой»), свои слева, враги справа.

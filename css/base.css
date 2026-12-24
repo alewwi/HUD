@@ -186,7 +186,8 @@
     width: 24px; height: 24px;
 }
 .hud-regen-btn:active { opacity: 1; color: var(--hud-accent-text, var(--hud-accent)); background: rgba(255,255,255,0.1); }
-.hud-spinning { opacity: 1; pointer-events: none; }
+/* Нажатие во время генерации отменяет её (regen.js): кнопка остаётся живой. */
+.hud-spinning { opacity: 1; }
 
 .hud-missing-placeholder { display: flex; justify-content: flex-start; margin-top: 10px; }
 .hud-create-btn {
@@ -1723,6 +1724,7 @@
 
 /* ===== ТЕКСТ ВИДЖЕТА — Темные стеклянные панели (Dark Glass) ===== */
 .hud-scene-top, .hud-scene-atm { position: relative; z-index: 10; pointer-events: none; }
+.hud-scene-top .hud-help-mark, .hud-scene-atm .hud-help-mark { pointer-events: auto; }
 .hud-scene-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: nowrap; }
 
 .hud-scene-time-group {
@@ -4026,7 +4028,8 @@
    (см. index.js): выше карточки касание не уходит, и ST его не видит. */
 .no-swipe { overscroll-behavior-x: none; }
 /* Полосы вкладок листаются пальцем по горизонтали. */
-.hud-tabs-header, .hud-phone-subtabs { touch-action: pan-x; }
+/* Вверх-вниз с них же едет чат. */
+.hud-tabs-header, .hud-phone-subtabs { touch-action: pan-x pan-y; }
 
 /* Нейтрализуем авто-подсветку Lorebook от SillyTavern, чтобы не ломались вкладки */
 .hud-os-card .world_info, .hud-os-card .ch_name,
@@ -4325,7 +4328,7 @@
 .hud-theme-row label { flex: 1; overflow: hidden; text-overflow: ellipsis; }
 .hud-theme-flex { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .hud-theme-range-input { width: 60px; accent-color: var(--hud-accent); cursor: pointer; }
-.hud-theme-select-input { background: rgba(0,0,0,0.5); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; padding: 4px; max-width: 140px; font-size: 0.9em; outline: none; }
+.hud-theme-select-input { background: rgba(0,0,0,0.5); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; padding: 4px; max-width: 140px; font-size: 0.9em; outline: none; text-overflow: ellipsis; }
 
 .hud-theme-color-input {
     -webkit-appearance: none; border: none; width: 26px; height: 26px; 
@@ -7982,6 +7985,8 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
      в 125px и прокрутка внутри неё бесполезна. */
   .hud-os-topbar { flex-wrap: wrap; row-gap: 6px; }
   .hud-os-topbar-left { flex: 1 1 100%; }
+  /* Колокольчик, токены, «↶», ✎ и 🔄 вместе шире узкого телефона: лишнее — второй строкой. */
+  .hud-os-topbar-right { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; min-width: 0; gap: 6px; }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
@@ -7989,8 +7994,19 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
      в 125px и прокрутка внутри неё бесполезна. */
   .hud-os-topbar { flex-wrap: wrap; row-gap: 6px; }
   .hud-os-topbar-left { flex: 1 1 100%; }
+  /* Колокольчик, токены, «↶», ✎ и 🔄 вместе шире узкого телефона: лишнее — второй строкой. */
+  .hud-os-topbar-right { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; min-width: 0; gap: 6px; }
 } }
 /* cq ↑ */
+/* Самый узкий телефон: стрелка — в строку с названием, остальные кнопки влезают одной строкой. */
+@media (max-width: 370px) {
+  .hud-os-topbar-left { padding-inline-end: 26px; box-sizing: border-box; }
+  .hud-os-topbar-right { gap: 2px; flex: 1 1 100%; }
+  .hud-os-topbar-right > .hud-regen-btn { margin-inline-end: 0; }
+  .hud-os-topbar-right > .hud-ask-btn { margin-inline: 0; }
+  .hud-os-topbar-right > .hud-versions-btn { padding-inline: 2px; }
+  .hud-os-topbar-right > .hud-toggle-indicator { position: absolute; inset-inline-end: 0; top: -27px; }
+}
 
 @media (max-width: 600px) {
   /* Поле ввода заезжало на нижнюю панель на 7px: у компактного экрана
@@ -8739,6 +8755,10 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 @media (hover: hover) and (pointer: fine) { .hud-theme-preset:hover { background: rgba(255,255,255,.08); transform: translateY(-1px); } }
 .hud-theme-preset.active { border-color: var(--hud-accent); background: rgba(255,255,255,.1); box-shadow: 0 0 0 1px var(--hud-accent) inset; }
 .hud-custom-off { margin: -2px 0 4px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.4; opacity: .78; text-wrap: pretty; }
+:root.hud-muted-auto :is(.hud-custom-settings, .hud-custom-head, .hud-body) { --hud-text-muted: color-mix(in srgb, var(--SmartThemeBodyColor, #fff) 68%, transparent); }
+.hud-chatlook-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35; color: var(--hud-text-muted); }
+.hud-chatlook-line:empty { display: none; }
+:root.hud-scheme-light .hud-custom-settings .hud-theme-select-input { background: color-mix(in srgb, var(--hud-text, #222) 7%, #fff); color: color-mix(in srgb, var(--hud-text, #222) 60%, #111); border-color: color-mix(in srgb, var(--hud-text, #222) 30%, transparent); }
 .hud-theme-presets-note { margin-top: 8px; font-size: calc(10px * var(--hud-fs, 1)); opacity: .6; line-height: 1.35; }
 
 .hud-theme-kawaii .hud-key-item { border-left-color: #ff9fc9; }

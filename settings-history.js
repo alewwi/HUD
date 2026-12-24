@@ -8,15 +8,15 @@
 //
 // Ключей и паролей в снимке нет, как и в файле настроек (settings-file.js).
 
-import { собратьФайл } from './settings-file.js?v=23.91.13-omega.1';
-import { прочитатьФайл, записатьФайл } from './chat-copy.js?v=23.91.13-omega.1';
+import { собратьФайл } from './settings-file.js?v=23.91.14-omega.1';
+import { прочитатьФайл, записатьФайл } from './chat-copy.js?v=23.91.14-omega.1';
 
 export const ФАЙЛ = 'hud-settings-save.json';
 const СНИМКОВ = 7, ДЕНЬ_МС = 20 * 3600e3, ЧАС_МС = 3600e3;
 // Картинка, загруженная файлом, — мегабайты: в снимок не идёт, при возврате остаётся нынешняя.
 const ТЯЖЁЛОЕ = 64 * 1024;
 // Оформление отдельных чатов — не общая настройка: оно живёт в чате и его копии (hud-backup.js).
-const ЧАТЫ = ['chatLooks', 'chatLooksGone'];
+const ЧАТЫ = ['chatLooks', 'chatLooksGone', 'eraByCharacter'];
 const тяжёлое = (v) => typeof v === 'string' && v.startsWith('data:') && v.length > ТЯЖЁЛОЕ;
 
 let с = null;                       // связь из index.js, см. подключить()

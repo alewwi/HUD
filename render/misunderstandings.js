@@ -10,12 +10,12 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, getSafeUserName } from '../utils.js?v=23.91.13-omega.1';
-import { гдеПункт } from '../edit-mark.js?v=23.91.13-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.13-omega.1';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.13-omega.1';
-import { разобратьСписок, стена as номерСтены, ключСобытия, действиеНаХоде, вместе, записатьДействие, снятьДействие } from '../misunderstandings.js?v=23.91.13-omega.1';
-import { т } from '../i18n.js?v=23.91.13-omega.1';
+import { адресДляCss, escapeHtml, getSafeUserName } from '../utils.js?v=23.91.14-omega.1';
+import { гдеПункт } from '../edit-mark.js?v=23.91.14-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.14-omega.1';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.14-omega.1';
+import { разобратьСписок, стена as номерСтены, ключСобытия, действиеНаХоде, вместе, записатьДействие, снятьДействие } from '../misunderstandings.js?v=23.91.14-omega.1';
+import { т } from '../i18n.js?v=23.91.14-omega.1';
 
 const экр = (s) => escapeHtml(String(s ?? ''));
 
@@ -107,7 +107,7 @@ function лицо(имя) {
   const буква = экр((String(имя).match(/\p{L}/u) || ['?'])[0].toUpperCase());
   // Тон заглушки — от имени: у разных людей разный, у одного — всегда тот же.
   let h = 0; for (const ch of String(имя)) h = (h * 31 + ch.codePointAt(0)) % 360;
-  return `<span class="hud-mis-face${url ? ' has-img' : ''}" style="--h:${h}${url ? `;background-image:url('${String(url).replace(/'/g, '%27')}')` : ''}" aria-hidden="true">${url ? '' : буква}</span>`;
+  return `<span class="hud-mis-face${url ? ' has-img' : ''}" style="--h:${h}${url ? `;background-image:url('${адресДляCss(url)}')` : ''}" aria-hidden="true">${url ? '' : буква}</span>`;
 }
 const перваяЭмоция = (в) => String(в.fl || '').split(/[,;]/)[0].trim();
 

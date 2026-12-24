@@ -239,5 +239,36 @@ const ui = fs.readFileSync(path.join(КОРЕНЬ, 'settings-ui.js'), 'utf8');
 const en = fs.readFileSync(path.join(КОРЕНЬ, 'i18n-en.js'), 'utf8');
 проверить('английский: подписи блока переведены', ['Своё оформление у каждого чата', 'Взять в этот чат', 'Сделать общим', 'Вернуть общее', 'Оформление этого чата'].every(с => en.includes(JSON.stringify(с) + ':')));
 
+// --- Эпоха переходит в новый чат персонажа -------------------------------------
+{
+  const персонаж = { avatar: 'gleb.png', name: 'Глеб' };
+  let сообщения = [{ mes: 'Привет', is_user: false }];
+  const прежний = globalThis.SillyTavern.getContext;
+  globalThis.SillyTavern.getContext = () => ({ ...прежний(), chat: сообщения, characterId: 0, characters: [персонаж], name2: персонаж.name });
+  const войти = (id, с = [{ mes: 'Привет', is_user: false }]) => { чат = id; сообщения = с; В.видЧатаПриСмене(); };
+  const история = [{ mes: 'Привет' }, { mes: 'Да', is_user: true }];
+  settings.lookPerChat = true; settings.eraByCharacter = {};
+  войти('Глеб - первый', история); const общаяЭпоха = settings.era, общаяТема = settings.themePreset;
+  settings.era = 'medieval'; settings.modernComms = 'none'; сохранить();
+  проверить('эпоха: запомнена за персонажем', settings.eraByCharacter['gleb.png']?.era === 'medieval');
+  тосты.length = 0; войти('Глеб - второй');
+  проверить('эпоха: новый чат её получил, об этом сказано', settings.era === 'medieval' && settings.modernComms === 'none' && тосты.includes('Эпоха перенесена'), settings.era);
+  проверить('эпоха: остальной вид нового чата — общий', settings.themePreset === общаяТема && Object.keys(settings.chatLooks['Глеб - второй'].vars).every(k => k in settings.eraByCharacter['gleb.png']));
+  войти('Глеб - старый', история);
+  проверить('эпоха: начатый чат без своего вида не меняется', settings.era === общаяЭпоха && !settings.chatLooks['Глеб - старый'], settings.era);
+  персонаж.avatar = 'ada.png'; персонаж.name = 'Ада'; войти('Ада - первый');
+  проверить('эпоха: другому персонажу не досталась', settings.era === общаяЭпоха && !settings.chatLooks['Ада - первый']);
+  персонаж.avatar = 'gleb.png'; персонаж.name = 'Глеб'; тосты.length = 0; войти('Глеб - второй');
+  проверить('эпоха: вернулись — на месте, второй раз не сообщаем', settings.era === 'medieval' && !тосты.includes('Эпоха перенесена'));
+  В.вернутьОбщий();
+  проверить('эпоха: чату вернули общий вид — дальше переходит общая эпоха', settings.eraByCharacter['gleb.png'].era === общаяЭпоха, settings.eraByCharacter);
+  В.взятьВид('Глеб - первый');
+  проверить('эпоха: взяли вид другого чата — запомнена его эпоха', settings.eraByCharacter['gleb.png'].era === 'medieval');
+  В.эпохаПерсонажа('gleb.png', 'gleb1.png');
+  проверить('эпоха: персонажа переименовали — эпоха с ним', settings.eraByCharacter['gleb1.png']?.era === 'medieval' && !settings.eraByCharacter['gleb.png']);
+  В.эпохаПерсонажа('gleb1.png');
+  проверить('эпоха: персонажа удалили — тёзке не достанется', !('gleb1.png' in settings.eraByCharacter));
+}
+
 console.log(`\nпроверок: ${всего}, провалов: ${провалов}`);
 process.exit(провалов ? 1 : 0);

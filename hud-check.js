@@ -9,12 +9,13 @@
 // честно бывает 'empty', комментариев может не быть вовсе. Ложная тревога
 // здесь стоит лишнего запроса к модели, поэтому лучше промолчать.
 
-import { settings } from './settings.js?v=23.91.13-omega.1';
-import { extractHudBlock } from './hud-block.js?v=23.91.13-omega.1';
-import { HUDвКодах, непусто, внеСцены as ктоВнеСцены } from './hud-snapshot.js?v=23.91.13-omega.1';
-import { противоречияБыта } from './render/life.js?v=23.91.13-omega.1';
-import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.91.13-omega.1';
-import { естьСлова } from './utils.js?v=23.91.13-omega.1';
+import { settings } from './settings.js?v=23.91.14-omega.1';
+import { extractHudBlock } from './hud-block.js?v=23.91.14-omega.1';
+import { HUDвКодах, непусто, внеСцены as ктоВнеСцены } from './hud-snapshot.js?v=23.91.14-omega.1';
+import { противоречияБыта } from './render/life.js?v=23.91.14-omega.1';
+import { сжатыеПоля, лимитПоля } from './compact-fields.js?v=23.91.14-omega.1';
+import { полеВкл } from './deep-fields.js?v=23.91.14-omega.1';
+import { естьСлова } from './utils.js?v=23.91.14-omega.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const МЕТКА = /<\s*new this turn\b[^>]*>/i;
@@ -48,6 +49,9 @@ export function чегоНеХватает(текстСообщения, { дл�
   const к = HUDвКодах(блок);
   if (!к) return [м('весь HUD (не разобрался)', 'the whole HUD (unparsable)')];
 
+  // Поле, снятое в «Глубокой настройке», модель и не должна писать: требовать его —
+  // значит гонять второй платный запрос после каждого ответа.
+  const надо = (путь) => полеВкл(settings, путь);
   const нет = [];
   // Блока персонажей нет вовсе — модель выдала обрывок: сцену и память, а
   // персонажей, игрока, телефон и остальное выкинула. Схема просит "cs"
@@ -62,21 +66,22 @@ export function чегоНеХватает(текстСообщения, { дл�
   if (!Array.isArray(к.cs)) нет.push(м('персонажи (весь блок cs)', 'the whole "cs" block (characters) and the other blocks of the schema'));
   (Array.isArray(к.cs) ? к.cs : []).filter(объект).forEach(c => {
     const имя = непусто(c.N) ? String(c.N) : м('персонаж', 'character');
-    if (!заполнено(c.Th)) нет.push(м('мысли', 'Th (thoughts)', имя));
+    if (надо('cs.Th') && !заполнено(c.Th)) нет.push(м('мысли', 'Th (thoughts)', имя));
     // Вне сцены промт велит писать коротко (hud-snapshot.js, строкаВнеСцены):
     // мысль — да, а Ex — поле сцены, как C, K и Ln. Запись без всех трёх —
     // это короткая форма, Ex у неё не пропуск.
     const внеСцены = (!заполнено(c.C) && !заполнено(c.K) && !заполнено(c.Ln)) || (непусто(c.N) && вДругомМесте.includes(String(c.N)));
-    if (!заполнено(c.Ex) && !внеСцены) нет.push(м('ожидание и реальность', 'Ex (expectation vs reality)', имя));
-    if (безСлов(c.K)) нет.push(м('ключевые мысли — одни эмодзи', БЕЗ_СЛОВ_ДЛЯ_МОДЕЛИ, имя));
+    if (надо('cs.Ex') && !заполнено(c.Ex) && !внеСцены) нет.push(м('ожидание и реальность', 'Ex (expectation vs reality)', имя));
+    if (надо('cs.K') && безСлов(c.K)) нет.push(м('ключевые мысли — одни эмодзи', БЕЗ_СЛОВ_ДЛЯ_МОДЕЛИ, имя));
   });
-  if (объект(к.us) && безСлов(к.us.K)) нет.push(м('ключевые мысли — одни эмодзи', БЕЗ_СЛОВ_ДЛЯ_МОДЕЛИ, дляМодели ? 'user' : 'игрок'));
+  if (надо('us.K') && объект(к.us) && безСлов(к.us.K)) нет.push(м('ключевые мысли — одни эмодзи', БЕЗ_СЛОВ_ДЛЯ_МОДЕЛИ, дляМодели ? 'user' : 'игрок'));
   (Array.isArray(к.bb) ? к.bb : []).filter(объект).forEach(б => {
-    if (безСлов(б.K)) нет.push(м('впечатления — одни эмодзи', БЕЗ_СЛОВ_ДЛЯ_МОДЕЛИ, непусто(б.N) ? String(б.N) : м('малыш', 'baby')));
+    if (надо('bb.K') && безСлов(б.K)) нет.push(м('впечатления — одни эмодзи', БЕЗ_СЛОВ_ДЛЯ_МОДЕЛИ, непусто(б.N) ? String(б.N) : м('малыш', 'baby')));
   });
   // Дневник пишут присутствующие. Никого в cs нет — {{char}} вне сцены, и
   // писать от его имени промт запрещает: пустой дневник тогда честный.
-  if (settings.enableDiary && (Array.isArray(к.cs) ? к.cs : []).some(объект) && !заполнено(к.dy)) нет.push(м('дневник', 'dy (diary)'));
+  const дневник = settings.enableDiary && надо('dy.tx');
+  if (дневник && (Array.isArray(к.cs) ? к.cs : []).some(объект) && !заполнено(к.dy)) нет.push(м('дневник', 'dy (diary)'));
   // Дневник — настоящая запись, а не мысль или заметка: короче ~220 знаков
   // и меньше трёх предложений — это заметка. Порог мягкий, чтобы не гонять
   // модель из-за записи чуть короче просимой.
@@ -86,15 +91,15 @@ export function чегоНеХватает(текстСообщения, { дл�
   const знаков = сжатДневник ? Math.min(220, сжатДневник * 3) : 220;
   const предложений = сжатДневник ? Math.min(3, Math.max(2, Math.floor(сжатДневник / 20))) : 3;
   const короткая = (т) => { const s = String(т || '').replace(/~~.*?~~/g, '').trim(); return s.length < знаков && (s.match(/[.!?…]+(?=\s|$)/g) || []).length < предложений; };
-  if (settings.enableDiary && Array.isArray(к.dy) && к.dy.some(з => объект(з) && заполнено(з.tx) && короткая(з.tx))) нет.push(м('дневник (слишком короткий)', 'dy (diary entry too short: write a real entry of several sentences)'));
+  if (дневник && Array.isArray(к.dy) && к.dy.some(з => объект(з) && заполнено(з.tx) && короткая(з.tx))) нет.push(м('дневник (слишком короткий)', 'dy (diary entry too short: write a real entry of several sentences)'));
   // «Мир раз в день» (hudWorldDaily, по умолчанию включено): гороскоп пишется
   // только в первом HUD нового дня, в остальных промт велит его пропускать —
   // требовать его каждый ход значило бы перегенерировать почти каждый ответ.
-  if (settings.enableWorld && settings.enableHoroscope !== false && settings.hudWorldDaily === false && !заполнено(к.wd && к.wd.zd)) нет.push(м('гороскоп', 'wd.zd (horoscope)'));
+  if (settings.enableWorld && settings.enableHoroscope !== false && надо('wd.zd') && settings.hudWorldDaily === false && !заполнено(к.wd && к.wd.zd)) нет.push(м('гороскоп', 'wd.zd (horoscope)'));
   // Бой: раз блок есть, этап и участники обязательны, остальное — нет.
   if (settings.enableCombat !== false && объект(к.cb) && заполнено(к.cb)) {
-    if (!заполнено(к.cb.st)) нет.push(м('этап боя', 'cb.st (combat stage)'));
-    if (!заполнено(к.cb.pt)) нет.push(м('участники боя', 'cb.pt (combat participants)'));
+    if (надо('cb.st') && !заполнено(к.cb.st)) нет.push(м('этап боя', 'cb.st (combat stage)'));
+    if (надо('cb.pt') && !заполнено(к.cb.pt)) нет.push(м('участники боя', 'cb.pt (combat participants)'));
   }
   return нет;
 }
@@ -216,7 +221,7 @@ export function создатьПроверкуПолноты({ чат, ключ�
       сообщить('info', 'HUD неполный', `Модель пропустила: ${список}. Досоздаю HUD…`);
       const запущено = await перегенерировать(id);
       if (!запущено) {
-        сообщить('error', 'HUD неполный', `Модель пропустила: ${список}. Перегенерировать сама не смогла — нажмите 🔄.`);
+        сообщить('error', 'HUD неполный', `Модель пропустила: ${список}. Сам HUD досоздать не смог — нажмите 🔄 в его шапке или «Создать HUD» под ответом.`);
         return 'не запустилось';
       }
       const после = чат()[id];

@@ -13,12 +13,12 @@
 // Пополняется сама: при открытии чата — фоном, по кусочку, все HUD, которых в
 // летописи ещё нет; после каждого ответа, свайпа и правки — последние ходы.
 
-import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.91.13-omega.1';
-import { extractHudBlock } from './hud-block.js?v=23.91.13-omega.1';
-import { развернутьHUD } from './offload.js?v=23.91.13-omega.1';
-import { parseHUDComplex } from './hud-parser.js?v=23.91.13-omega.1';
-import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.91.13-omega.1';
-import { времяОтправки } from './chat-stats.js?v=23.91.13-omega.1';
+import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.91.14-omega.1';
+import { extractHudBlock } from './hud-block.js?v=23.91.14-omega.1';
+import { развернутьHUD } from './offload.js?v=23.91.14-omega.1';
+import { parseHUDComplex } from './hud-parser.js?v=23.91.14-omega.1';
+import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.91.14-omega.1';
+import { времяОтправки } from './chat-stats.js?v=23.91.14-omega.1';
 
 const кэш = new Map();   // имя файла → { хранилище: { [КЛЮЧ_ЛЕТОПИСИ]: … }, карта, загрузка, таймер }
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
@@ -50,7 +50,10 @@ export function выбранныйЧат(c = ctx()) {
 /** Своя летопись чата — по его integrity (у копий он общий). */
 export function свойФайлЛетописи(c = ctx()) {
   const id = c && (c.chatMetadata?.integrity || (typeof c.getCurrentChatId === 'function' ? c.getCurrentChatId() : c.chatId));
-  if (!id) return null;
+  return id ? файлПоКлючу(id) : null;
+}
+/** Имя файла летописи по integrity чата (или по имени чата, если integrity нет). */
+export function файлПоКлючу(id) {
   const s = String(id);
   // В имени файла Таверна пускает только латиницу, цифры, _ и -. Русское
   // название чата без integrity иначе схлопнулось бы в подчёркивания, и
@@ -130,7 +133,7 @@ async function сохранить(имя, подпись) {
 }
 
 // --- Указатель летописей -----------------------------------------------------
-async function прочитатьУказатель() {
+export async function прочитатьУказатель() {
   try {
     const r = await fetch('/user/files/' + ФАЙЛ_УКАЗАТЕЛЯ, { cache: 'no-store' });
     const д = r.ok ? await r.json() : null;
@@ -505,7 +508,21 @@ const текстСообщения = (m) => развернутьHUD(String((m &&
 export async function убратьЛетопись() {
   const c = ctx();
   const имя = свойФайлЛетописи(c);
-  if (!имя) return false;
+  return имя ? удалитьФайлЛетописи(имя) : false;
+}
+/** Чат переименовали (или летопись файл осталась другому чату): указатель помнит летописи по именам чатов. */
+export async function переименоватьВУказателе(было, стало, файл = '') {
+  if (!было || !стало || было === стало) return;
+  const у = await прочитатьУказатель(), свои = Object.entries(у.летописи).filter(([к, о]) => о && о.чат === было && (!файл || к === файл)).map(([, о]) => о);
+  if (!свои.length) return;
+  for (const о of свои) о.чат = стало;
+  const c = ctx(), заголовки = c && typeof c.getRequestHeaders === 'function' ? c.getRequestHeaders() : { 'Content-Type': 'application/json' };
+  await fetch('/api/files/upload', { method: 'POST', headers: заголовки, body: JSON.stringify({ name: ФАЙЛ_УКАЗАТЕЛЯ, data: вBase64(JSON.stringify(у)) }) });
+}
+/** Удалить файл летописи и его строку в указателе. true — файла больше нет. */
+export async function удалитьФайлЛетописи(имя) {
+  if (!ИМЯ_ЛЕТОПИСИ.test(String(имя)) || имя === ФАЙЛ_УКАЗАТЕЛЯ) return false;
+  const c = ctx();
   const заголовки = c && typeof c.getRequestHeaders === 'function' ? c.getRequestHeaders() : { 'Content-Type': 'application/json' };
   const з = кэш.get(имя);
   if (з) clearTimeout(з.таймер);

@@ -8,10 +8,10 @@
 // Значения окна живут в памяти страницы, поэтому и отмена — у самой карточки, а
 // не в «Изменениях»: к.прежде — что стояло до неё, к.вышло — что вписала она.
 
-import { т } from './i18n.js?v=23.91.13-omega.1';
-import { тотЖе, годныйПромпт } from './photo-prompt.js?v=23.91.13-omega.1';
-import { генераторФото } from './photo-engine.js?v=23.91.13-omega.1';
-import { снимкиНаЭкране, сведенияСнимка, деталиСнимка, деталиЕсли, найтиФорму, прошлыйПромпт, проверкаСнимка } from './phone-image-gen.js?v=23.91.13-omega.1';
+import { т } from './i18n.js?v=23.91.14-omega.1';
+import { тотЖе, годныйПромпт } from './photo-prompt.js?v=23.91.14-omega.1';
+import { генераторФото } from './photo-engine.js?v=23.91.14-omega.1';
+import { снимкиНаЭкране, сведенияСнимка, деталиСнимка, деталиЕсли, найтиФорму, прошлыйПромпт, проверкаСнимка } from './phone-image-gen.js?v=23.91.14-omega.1';
 
 const строка = v => String(v ?? '').trim();
 const ПОДРОБНО = 6, СНИМКОВ = 20, СНИМКОВ_К_ТЕМЕ = 8;
@@ -87,7 +87,7 @@ export async function блокСнимков({ метка = '', ещё = [] } = 
     части.push(строки.join('\n'));
   }
   return {
-    метки: все.map(с => с.метка),
+    метки: Object.assign(все.map(с => с.метка), { тема: !!метка && i >= 0 }),
     текст: `<phone_photos>\nPhotos the HUD can draw that are on the player’s screen now${метка && i >= 0 ? '. The question is about p1' : ''}. ${рисовальщикСловами(api, готов)}\n\n${части.join('\n\n') || 'There are no photos to draw on the screen: they are in the phone gallery, in chat messages, in intercepted chats, or the player starts one with «+» → «Фото» (Photo) in a chat.'}\n</phone_photos>`,
   };
 }
@@ -116,7 +116,7 @@ function срез(окно, метка, образец) {
 /** Предложение модели → карточка или { нельзя }. метки — из блокСнимков. */
 export async function карта(п, метки) {
   const n = /^p?(\d+)$/i.exec(строка(п.id));
-  const метка = /^draft$/i.test(строка(п.id)) ? 'draft' : n ? метки[Number(n[1]) - 1] : метки.length === 1 ? метки[0] : '';
+  const метка = /^draft$/i.test(строка(п.id)) ? 'draft' : n ? метки[Number(n[1]) - 1] : метки.length === 1 || (метки.тема && !строка(п.id)) ? метки[0] : '';
   const форма = метка ? найтиФорму(метка) : null;
   if (!форма) return { нельзя: 'экран' };
   const с = сведенияСнимка(форма);

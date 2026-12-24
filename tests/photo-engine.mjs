@@ -109,6 +109,10 @@ const кто = о => П.ктоВКадре(кадр(о), МИР);
     проверить('ответ: описание с запятыми тегами не считаем', !сам('A man stands by the car, tired after the long drive, holding a cup of coffee, while his friends wait near the door, laughing. It is dark.').теги && !сам('A cat, asleep.').теги);
     проверить('ответ: теги и фраза в конце целы', П.разобратьПромпт('1boy, solo, night, he leans on the car.', 'tags').промпт.endsWith('he leans on the car.'));
   }
+  {
+    const б = П.разобратьПромпт('Вот промпт для снимка:\n```\nPEOPLE IN FRAME: no\nA ginger cat on a windowsill.\n```\nГотово!');
+    проверить('ответ: русское пояснение вокруг блока кода не мешает', б.промпт === 'A ginger cat on a windowsill.' && б.люди === false, б);
+  }
   const р = П.разобратьПромпт('<think>хм, кот</think>AUTHOR IN FRAME: no\n```\nPrompt: "A ginger cat on a windowsill."\n```');
   проверить('ответ: размышления, забор, подпись и кавычки убраны', р.промпт === 'A ginger cat on a windowsill.' && р.автор === false, р);
   проверить('ответ: **AUTHOR IN FRAME: yes** со звёздочками', (х => х.автор === true && х.промпт === 'a man by a car')(П.разобратьПромпт('**AUTHOR IN FRAME:** yes\n\na man by a car')));
@@ -238,7 +242,7 @@ settings.photoDrawer = 'ерунда';
   let рисовали = 0; команды = { imagine: { callback: async () => { рисовали++; return PNG; } } };
   ответМодели = 'Рыжий кот'; проверить('русский ответ модели — картинку не просим', /не отправлен/.test(await ошибка(() => снять())) && !рисовали);
   запросКМодели = () => ({ текст: 'A ginger cat on', оборвался: true }); проверить('оборванный промпт — картинку не просим', /не дописала/.test(await ошибка(() => снять())) && !рисовали);
-  запросКМодели = () => { throw new Error('402 no money'); }; проверить('ошибка провайдера видна как есть', await ошибка(() => снять()) === '402 no money' && !рисовали);
+  запросКМодели = () => { throw new Error('402 no money'); }; проверить('ошибка провайдера: ясно, кто отказал и что картинку не заказали', /картинка не заказана/.test(await ошибка(() => снять())) && !рисовали);
   const старыйЧат = контекст.chatMetadata;
   запросКМодели = () => { контекст.chatMetadata = {}; return { текст: 'A cat.' }; };
   проверить('сменили чат, пока готовился промпт, — картинку не просим', await ошибка(() => снять()) === 'AbortError' && !рисовали);
@@ -288,7 +292,10 @@ settings.photoDrawer = 'ерунда';
   ext.connectionManager = { profiles: [{ id: 'свой' }, { id: 'худ' }] };
   Object.assign(settings, { regenProfileId: 'худ', photoProfileId: 'свой', photoMaxTokens: 9000 });
   await снять(); проверить('профиль и токены: уходят свои', посл().профиль === 'свой' && посл().лимит === 9000, посл().профиль);
-  settings.photoProfileId = 'удалён'; await снять(); проверить('профиль: удалённый — берём профиль HUD', посл().профиль === 'худ');
+  let спросили = 0, ответИгрока = 0; контекст.POPUP_TYPE = { CONFIRM: 2 }; контекст.callGenericPopup = async () => { спросили++; return ответИгрока; };
+  settings.photoProfileId = 'удалён'; const доОтказа = вопросы.length; const отказ = await ошибка(() => снять());
+  проверить('профиль: удалённый — спрашиваем, «Отмена» ничего не отправляет', спросили === 1 && отказ === 'AbortError' && вопросы.length === доОтказа && settings.photoProfileId === 'удалён', [спросили, отказ]);
+  ответИгрока = 1; await снять(); проверить('профиль: согласились — пишет профиль HUD и остаётся выбранным', посл().профиль === 'худ' && settings.photoProfileId === '' && спросили === 2, [посл().профиль, спросили]);
   settings.photoProfileId = ''; await снять(); проверить('профиль: не выбран — как у HUD', посл().профиль === 'худ');
   settings.photoMaxTokens = 0; контекст.chatCompletionSettings = { openai_max_tokens: 3333 }; await снять(); проверить('токены: 0 — длина ответа Таверны', посл().лимит === 3333, посл().лимит);
   delete контекст.chatCompletionSettings; await снять(); проверить('токены: 0, а длины у Таверны нет — запас', посл().лимит === 4096);

@@ -9,8 +9,9 @@
 // HTML5 drag-and-drop (тот на телефоне не работает): захват указателя,
 // touch-action: none на ручке, обмен местами при пересечении середины соседа.
 
-import { settings } from './settings.js?v=23.91.13-omega.1';
-import { ВКЛАДКИ, полныйПорядок, сдвинуть } from './tabs-order.js?v=23.91.13-omega.1';
+import { settings } from './settings.js?v=23.91.14-omega.1';
+import { запомнитьШаг } from './events.js?v=23.91.14-omega.1';
+import { ВКЛАДКИ, полныйПорядок, сдвинуть } from './tabs-order.js?v=23.91.14-omega.1';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const массив = (v) => Array.isArray(v) ? v.slice() : [];
@@ -54,9 +55,13 @@ export function разметкаВкладок() {
     + `<ul class="hud-ct-list" role="list">${списокВкладок()}</ul></details>`;
 }
 
+// «Шаг назад» вернёт и вкладки: порядок, закреплённые, скрытые и выключатели блоков.
+const шагВкладок = () => запомнитьШаг('', ['tabOrder', 'tabPinned', 'tabHidden', ...ВКЛАДКИ.map(в => в.enable).filter(Boolean)]);
+
 // Записать полный порядок (из DOM или из массива) и перерисовать.
 function сохранитьПорядок(порядок, основа, обновить) {
   // Незнакомые id (вкладки, которых в этой версии нет) не выбрасываем.
+  шагВкладок();
   const прежний = массив(settings.tabOrder);
   settings.tabOrder = [...порядок, ...прежний.filter(id => !порядок.includes(id))];
   основа.saveSettings();
@@ -77,6 +82,7 @@ export function подключитьВкладки(окно, основа, об�
       окно.querySelector(`.hud-ct-row[data-id="${id}"] button[data-ct="${дело}"]`)?.focus();
       return;
     }
+    шагВкладок();
     if (дело === 'pin') {
       const з = массив(settings.tabPinned);
       settings.tabPinned = з.includes(id) ? з.filter(x => x !== id) : [...з, id];

@@ -4,11 +4,14 @@
 // с помощью модели) и записать её через SillyTavern. Вынесено из index.js и
 // грузится через import() при первом открытии окна (загрузитьЛор).
 
-import { guardTouchSwipe, escapeHtml, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from './utils.js?v=23.91.13-omega.1';
-import { подписьТокенов } from './render/token-note.js?v=23.91.13-omega.1';
-import { settings } from './settings.js?v=23.91.13-omega.1';
-import { т } from './i18n.js?v=23.91.13-omega.1';
-import { окноКонтекстаЛора, buildLoreGenPrompt, parseLoreGenResponse, loreAlreadyHas, buildLoreEntry } from './lore.js?v=23.91.13-omega.1';
+import { guardTouchSwipe, escapeHtml, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from './utils.js?v=23.91.14-omega.1';
+import { подписьТокенов } from './render/token-note.js?v=23.91.14-omega.1';
+import { понятнаяОшибка } from './hud-diagnostics.js?v=23.91.14-omega.1';
+import { ждёмМс } from './render/holiday-gen.js?v=23.91.14-omega.1';
+import { settings } from './settings.js?v=23.91.14-omega.1';
+import { профильПропал, можноСпросить } from './profile-guard.js?v=23.91.14-omega.1';
+import { т } from './i18n.js?v=23.91.14-omega.1';
+import { окноКонтекстаЛора, buildLoreGenPrompt, parseLoreGenResponse, loreAlreadyHas, buildLoreEntry } from './lore.js?v=23.91.14-omega.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // getAvailableHudLorebooks, getMainProtagonistNames, getStContextSafe, getStRequestHeadersSafe, loadHudLorebook, showHudToast.
@@ -135,15 +138,31 @@ export async function openLoreDialog(text, keys, откуда = null) {
   };
   count.oninput = update;
   update();
-  const profile = String(settings.regenProfileId || '');
-  const selected = profile && основа.списокПрофилей().find(p => String(p.id) === profile);
-  // Профиль удалили в Connection Manager (список загружен, а его там нет) —
-  // пишем через обычное подключение, как перегенерация HUD (regen.js).
-  const профилиCM = основа.getStContextSafe()?.extensionSettings?.connectionManager?.profiles;
-  const профильУдалён = !!profile && Array.isArray(профилиCM) && !профилиCM.some(p => p && String(p.id) === profile);
-  const профильЗапроса = профильУдалён ? '' : profile;
-  $('.hud-lore-profile').textContent = т('Профиль HUD') + ' · ' + (профильУдалён ? т('Профиль HUD не найден — запрос идёт через обычное подключение')
-    : profile ? selected?.name || selected?.id || т('Профиль недоступен — выберите другой') : т('Основной (текущий активный)'));
+  let profile = String(settings.regenProfileId || '');
+  // Профиль удалили в Connection Manager — другой выбирают прямо здесь: настройки открылись
+  // бы под окном, а закрыть его — потерять набранное. Запрос без ответа не уйдёт (profile-guard.js).
+  const показатьПрофиль = () => {
+    const строка = $('.hud-lore-profile'), все = основа.списокПрофилей(), выбран = все.find(p => String(p.id) === profile);
+    const пропал = профильПропал('regenProfileId');
+    строка.textContent = т('Профиль HUD') + ' · ' + (profile && !пропал ? выбран?.name || выбран?.id || т('Профиль недоступен — выберите другой')
+      : пропал ? '' : т('Основной (текущий активный)'));
+    if (!пропал) return;
+    const список = document.createElement('select');
+    список.className = 'hud-modal-book hud-lore-profile-pick';
+    список.setAttribute('aria-label', т('Профиль HUD'));
+    список.add(new Option(т('Профиль недоступен — выберите другой'), profile));
+    список.add(new Option(т('Основной (текущий активный)'), ''));
+    for (const p of все) список.add(new Option(p.name || p.id, String(p.id)));
+    список.value = profile;
+    список.onchange = () => {
+      profile = settings.regenProfileId = список.value;
+      основа.saveSettings?.();
+      for (const id of ['hud-regen-profile', 'hud-qs-profile']) { const с = document.getElementById(id); if (с) с.value = profile; }
+      показатьПрофиль();
+    };
+    строка.append(список);
+  };
+  показатьПрофиль();
   const chatId = основа.getStContextSafe()?.chatId;
   let отменаГенерации = null;
   // Закрыли окно — запрос тоже обрываем: иначе модель дописывала бы впустую.
@@ -168,7 +187,14 @@ export async function openLoreDialog(text, keys, откуда = null) {
     if (отменаГенерации) { отменаГенерации.abort(); return; }
     const факт = $('.hud-modal-text').value.trim();
     if (!факт) { основа.showHudToast('error', 'Нечего описывать', 'Сначала впишите факт.'); return; }
-    const ctx = основа.getStContextSafe();
+    // Профиль могли удалить и пока окно открыто — смотрим сейчас, а не при открытии.
+    if (профильПропал('regenProfileId')) {
+      показатьПрофиль();
+      if (!await можноСпросить('regenProfileId') || !overlay.isConnected || отменаГенерации) return;
+      profile = String(settings.regenProfileId || '');
+      показатьПрофиль();
+    }
+    const ctx = основа.getStContextSafe(), профильЗапроса = profile;
     if (!ctx || (!профильЗапроса && typeof ctx.generateRaw !== 'function')) {
       основа.showHudToast('error', 'Модель недоступна', 'SillyTavern не отдал функцию генерации.');
       return;
@@ -191,7 +217,7 @@ export async function openLoreDialog(text, keys, откуда = null) {
     let безHud = false;
     try {
       if (ctx.chatId !== chatId || String(settings.regenProfileId || '') !== profile) throw new Error(т('Чат или профиль изменился. Откройте запись заново.'));
-      if (профильЗапроса && (!selected || !ctx.ConnectionManagerRequestService?.sendRequest)) throw new Error(т('Профиль недоступен — выберите другой'));
+      if (профильЗапроса && (!основа.списокПрофилей().some(p => String(p.id) === профильЗапроса) || !ctx.ConnectionManagerRequestService?.sendRequest)) throw new Error(т('Профиль недоступен — выберите другой'));
       const сколько = Math.max(0, parseInt(count.value, 10) || 0);
       count.value = сколько;
       settings.loreContextMessages = сколько;
@@ -219,7 +245,7 @@ export async function openLoreDialog(text, keys, откуда = null) {
         userName: имена.user, charName: имена.char,
       });
       // Ждать вечно нельзя: по истечении времени запрос обрывается, как при отмене.
-      const ЖДЁМ_МС = 180000;
+      const ЖДЁМ_МС = ждёмМс();
       // Без флага перехват вшил бы в этот запрос HUD-инструкцию.
       window.__tavernOSHudSkipInject = (window.__tavernOSHudSkipInject || 0) + 1;
       безHud = true;
@@ -269,7 +295,7 @@ export async function openLoreDialog(text, keys, откуда = null) {
       const лимитСейчас = лимитЛора($('.hud-modal-tokens').value);
       const причина = пусто
         ? т('модель ничего не вернула — похоже, не хватило токенов') + (лимитСейчас ? ` (${лимитСейчас}). ` + т('Рассуждения тоже в счёт: поднимите «Токенов на ответ»') : '. ' + т('Рассуждения тоже в счёт: задайте «Токенов на ответ» побольше или поднимите длину ответа в Таверне'))
-        : (e && e.message ? e.message : e);
+        : понятнаяОшибка(e).replace(/[.\s]+$/, '');
       состояние.textContent = 'Модель не ответила как надо: ' + причина + '. Поля не тронуты — можно записать как есть.';
       основа.showHudToast('error', 'Не сгенерировалось', 'Поля остались прежними.');
     } finally {

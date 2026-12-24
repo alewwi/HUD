@@ -9,9 +9,10 @@
 // телефона в примере работают как обычно. Что каждая настройка есть в карте,
 // проверяет tests/unit.mjs.
 
-import { settings } from './settings.js?v=23.91.13-omega.1';
-import { слои, адресСлоя, файлИз, сПоказаннымиЧастями, запомнитьРазмер, прямоугольникСлоя } from './scene-pieces.js?v=23.91.13-omega.1';
-import { т } from './i18n.js?v=23.91.13-omega.1';
+import { settings } from './settings.js?v=23.91.14-omega.1';
+import { слои, адресСлоя, файлИз, сПоказаннымиЧастями, запомнитьРазмер, прямоугольникСлоя } from './scene-pieces.js?v=23.91.14-omega.1';
+import { т } from './i18n.js?v=23.91.14-omega.1';
+import { адресДляCss } from './utils.js?v=23.91.14-omega.1';
 
 const ВИДЫ_ПОД_КЛАСС = {
   age: 'ageView', clothes: 'clothesView', looks: 'looksView', role: 'roleView', body: 'bodyStateView', phys: 'physView', powers: 'abilitiesView', health: 'healthView',
@@ -350,7 +351,8 @@ export function заполнитьКартинки(окно) {
   const список = картинкиТемы(карточка);
   const скрыто = new Set(Array.isArray(settings.sceneHidden) ? settings.sceneHidden : []);
   место.innerHTML = список.length ? список.map(к => {
-    const вид = к.маска ? `-webkit-mask:url('${к.url}') center/contain no-repeat;mask:url('${к.url}') center/contain no-repeat;background:currentColor` : `background:url('${к.url}') center/contain no-repeat`;
+    const url = адресДляCss(к.url);
+    const вид = к.маска ? `-webkit-mask:url('${url}') center/contain no-repeat;mask:url('${url}') center/contain no-repeat;background:currentColor` : `background:url('${url}') center/contain no-repeat`;
     return `<button type="button" class="hud-scene-piece${скрыто.has(к.ключ) ? ' is-off' : ''}" data-piece="${к.ключ}" aria-pressed="${!скрыто.has(к.ключ)}" title="${т('Нажмите, чтобы убрать или вернуть эту картинку')}"><i style="${вид}"></i><small>${т(МЕСТА_КАРТИНОК[к.место])}</small></button>`;
   }).join('') : `<small>${т('В этой теме сейчас нет картинок')}</small>`;
 }

@@ -92,6 +92,19 @@ const вернулись = [];
   проверить('копия — с новым ходом', копия().ключи.tavernosHudNotes['5'] === 'новое' && м[К.МЕТКА].n === копия().n);
 }
 
+console.log('\nЧат стёрли до приветствия');
+{
+  const целый = ctx.chat, шапка = клон(ctx.chatMetadata), ключей = Object.keys(копия().ключи).length;
+  ctx.chat = [{ is_user: false, name: 'Артём Волк', mes: 'Привет', send_date: 'новое' }]; ctx.chatMetadata = { integrity: 'z' };
+  await событие('cc'); await событие('mr'); await подождать();
+  проверить('копия прежнего чата лежит рядом с новой', копия().прежняя?.чат.length === 6 && Object.keys(копия().прежняя.ключи).length === ключей, копия());
+  ctx.chat = [...ctx.chat, сообщение(41), сообщение(42), сообщение(43)]; await событие('mr'); await подождать();
+  проверить('новая история её не вытесняет', копия().прежняя?.чат.length === 6);
+  ctx.chat = целый; ctx.chatMetadata = { integrity: 'z' }; await событие('cc');
+  проверить('чат вернули из копии Таверны — записи HUD вернулись', ctx.chatMetadata.tavernosHudNotes?.['3'] === 'a' && ctx.chatMetadata.hud_phone_look?.two?.phoneDevice === 'android' && !копия().прежняя, ctx.chatMetadata);
+  ctx.chatMetadata = { ...шапка, [К.МЕТКА]: ctx.chatMetadata[К.МЕТКА] }; await событие('mr'); await подождать();
+}
+
 console.log('\nПравки игрока');
 {
   delete ctx.chatMetadata.hud_phone_look.two; await событие('mr'); await подождать();

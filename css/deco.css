@@ -450,7 +450,7 @@
 
 /* --- Профиль под именем («仿Bilibili») ---------------------------------- */
 .hud-os-card .hud-header-text:has(.hud-prof-stats) { display: flex; flex-direction: column; align-items: flex-start; }
-.hud-prof-namebar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hud-prof-namebar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; max-width: 100%; }
 .hud-os-card .hud-header.is-visit .hud-prof-namebar { justify-content: center; }
 .hud-prof-lv {
   font: italic 900 calc(10px * var(--hud-fs, 1))/1 sans-serif; color: var(--hud-accent-text, var(--hud-accent)); border: 1px solid var(--hud-accent); padding: 2px 4px; border-radius: 4px; white-space: nowrap;
@@ -462,7 +462,7 @@
 :is(em, i).hud-prof-pill { color: #fff; } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-prof-stats { display: flex; margin-top: 8px; width: 100%; max-width: 300px; }
 .hud-os-card .hud-header.is-visit .hud-prof-stats { margin-inline: auto; }
-.hud-prof-stats > span { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 0 4px; position: relative; text-align: center; }
+.hud-prof-stats > span { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 0 4px; position: relative; text-align: center; }
 .hud-prof-stats > span + span::before {
   content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: color-mix(in srgb, var(--hud-text, #ddd) 25%, transparent);
 }
@@ -643,7 +643,8 @@
 
 /* --- Имя столбиком у портрета («秦素») ------------------------------------ */
 .hud-vert-name {
-  flex: none; writing-mode: vertical-rl; text-orientation: upright; max-height: 118px; overflow: hidden;
+  /* Один столбик: длинное имя обрывается многоточием, а не занимает три столбика у портрета. */
+  flex: none; writing-mode: vertical-rl; text-orientation: upright; max-height: 118px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
   font: 700 calc(12px * var(--hud-fs, 1))/1 'Yu Mincho', Georgia, 'Times New Roman', serif; letter-spacing: .1em; color: var(--hud-accent-text, var(--hud-accent)); padding: 4px 3px;
   border-left: 1px solid color-mix(in srgb, var(--hud-accent) 50%, transparent); border-right: 1px solid color-mix(in srgb, var(--hud-accent) 50%, transparent);
 }
@@ -789,12 +790,45 @@
   animation: hud-pendant-swing 2.6s ease-in-out infinite; animation-play-state: paused;
 }
 :root.hud-hang-pendant:not(.hud-orn-on) .hud-os-card .hud-header.hud-header .hud-pendant { right: 22px; }
+/* Подвеске — своё место: длинное имя и дата на неё не заходят. */
+:root.hud-hang-pendant:not(.hud-orn-on) .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text { padding-right: 58px !important; }
+:root.hud-hang-pendant.hud-orn-on .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text { padding-right: 154px !important; }
+:root.hud-hang-pendant .hud-os-card .hud-header.has-banner .hud-banner { padding-right: 60px; }
+:root.hud-hang-pendant .hud-os-card .hud-header.has-banner.hud-header .hud-pendant { right: 22px; }
 :root.hud-hang-pendant .hud-os-card .hud-header.hud-header:is(.fx-deco) .hud-pendant { animation-play-state: running; }
 @media (hover: hover) and (pointer: fine) { :root.hud-hang-pendant .hud-os-card .hud-header.hud-header:hover .hud-pendant { animation-play-state: running; } }
 @keyframes hud-pendant-swing { 0%, 100% { rotate: 7deg; } 50% { rotate: -7deg; } }
-@media (max-width: 600px) { :root.hud-hang-pendant .hud-os-card .hud-header.hud-header .hud-pendant { right: 70px; width: 22px; height: 52px; } }
+@media (max-width: 600px) {
+  :root.hud-hang-pendant .hud-os-card .hud-header.hud-header .hud-pendant { right: 70px; width: 22px; height: 52px; }
+  /* Место имени (120px, css/compact.css) — сверх поля под подвеску: иначе «Виктория» обрезалась. */
+  :root.hud-hang-pendant:not(.hud-orn-on, .hud-theme-cyberpunk) .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text { padding-right: 50px !important; flex-basis: 180px; }
+  /* Широкие шрифты «Космооперы» и «Ведьмы»: имени нужно больше места. */
+  :root.hud-hang-pendant:is(.hud-theme-spaceopera, .hud-theme-witch):not(.hud-orn-on) .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text { flex-basis: 230px; }
+  /* Цифры ниже подвески — им вся ширина шапки. */
+  :root.hud-hang-pendant:not(.hud-orn-on, .hud-theme-cyberpunk) .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text > .hud-prof-stats { align-self: stretch; width: auto; margin-right: -50px; }
+  /* Счётчики киберпанка сдвинуты ровно на это поле (css/themes/cyberpunk.css). */
+  :root.hud-hang-pendant.hud-theme-cyberpunk:not(.hud-orn-on) .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text { padding-right: 72px !important; flex-basis: 202px; }
+  /* С картинкой в углу рядом места уже нет: имя начинается под подвеской. */
+  :root.hud-hang-pendant.hud-orn-on .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text { padding-right: 58px !important; flex-basis: 188px; }
+  :root.hud-hang-pendant.hud-orn-on:not(.hud-theme-cyberpunk) .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text > .hud-prof-stats { align-self: stretch; width: auto; margin-right: -58px; }
+  :root.hud-hang-pendant.hud-orn-on .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-info { margin-top: 40px; }
+}
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
-@media (min-width: 601px) { @container hud (max-width: 470px) { :root.hud-hang-pendant .hud-os-card .hud-header.hud-header .hud-pendant { right: 70px; width: 22px; height: 52px; } } }
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  :root.hud-hang-pendant .hud-os-card .hud-header.hud-header .hud-pendant { right: 70px; width: 22px; height: 52px; }
+  /* Место имени (120px, css/compact.css) — сверх поля под подвеску: иначе «Виктория» обрезалась. */
+  :root.hud-hang-pendant:not(.hud-orn-on, .hud-theme-cyberpunk) .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text { padding-right: 50px !important; flex-basis: 180px; }
+  /* Широкие шрифты «Космооперы» и «Ведьмы»: имени нужно больше места. */
+  :root.hud-hang-pendant:is(.hud-theme-spaceopera, .hud-theme-witch):not(.hud-orn-on) .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text { flex-basis: 230px; }
+  /* Цифры ниже подвески — им вся ширина шапки. */
+  :root.hud-hang-pendant:not(.hud-orn-on, .hud-theme-cyberpunk) .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text > .hud-prof-stats { align-self: stretch; width: auto; margin-right: -50px; }
+  /* Счётчики киберпанка сдвинуты ровно на это поле (css/themes/cyberpunk.css). */
+  :root.hud-hang-pendant.hud-theme-cyberpunk:not(.hud-orn-on) .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text { padding-right: 72px !important; flex-basis: 202px; }
+  /* С картинкой в углу рядом места уже нет: имя начинается под подвеской. */
+  :root.hud-hang-pendant.hud-orn-on .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text { padding-right: 58px !important; flex-basis: 188px; }
+  :root.hud-hang-pendant.hud-orn-on:not(.hud-theme-cyberpunk) .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-text > .hud-prof-stats { align-self: stretch; width: auto; margin-right: -58px; }
+  :root.hud-hang-pendant.hud-orn-on .hud-os-card .hud-header.hud-header:not(.has-banner, .is-visit) .hud-header-info { margin-top: 40px; }
+} }
 /* cq ↑ */
 
 /* --- Имя «фольгой» («Purple moon»): золотое тиснение с оттенком темы ------ */

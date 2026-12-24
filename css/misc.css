@@ -7776,6 +7776,10 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-gun-due.is-main { color: color-mix(in srgb, #e6c26a 80%, currentColor); background: color-mix(in srgb, #e6c26a 16%, transparent); }
 .hud-gun-due.is-side { color: color-mix(in srgb, #8fb7e0 80%, currentColor); background: color-mix(in srgb, #8fb7e0 15%, transparent); }
 .hud-gun-due.is-late { color: color-mix(in srgb, #e88a8a 85%, currentColor); background: color-mix(in srgb, #e88a8a 18%, transparent); }
+/* На светлой карточке пастель сливалась с фоном. */
+:root.hud-scheme-light .hud-gun-due.is-main { color: #765300; }
+:root.hud-scheme-light .hud-gun-due.is-side { color: #2c5680; }
+:root.hud-scheme-light .hud-gun-due.is-late { color: #982f2f; }
 /* Вес: своя карточка у каждого, с кривой и шкалой еды к норме. */
 .hud-weight { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 7px; }
 .hud-weight li { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 8px 10px; border-radius: 11px; background: color-mix(in srgb, var(--hud-text-muted, #c3c2b7) 8%, transparent); border: 1px solid color-mix(in srgb, var(--hud-text-muted, #c3c2b7) 16%, transparent); }
@@ -7929,7 +7933,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-os-card.hud-historical .hud-budget-chip { display: none; }
 /* В примере считать нечего: число примерное, зато «Чип в карточке» видно сразу. */
 .hud-custom-preview-body .hud-budget-chip { font-size: 0 !important; }
-.hud-custom-preview-body .hud-budget-chip::after { content: '≈4,1k'; font-size: calc(10.5px * var(--hud-fs, 1)); }
+.hud-custom-preview-body .hud-budget-chip::after { content: '≈4.1k'; font-size: calc(10.5px * var(--hud-fs, 1)); }
 .hud-budget-panel { margin: 8px 12px 4px; padding: 10px 12px; border-radius: 12px; font-size: calc(12px * var(--hud-fs, 1)); color: var(--hud-text, #e6e6ee);
   background: rgba(0,0,0,.18); border: 1px solid var(--hud-border, rgba(255,255,255,.12)); }
 .hud-budget-panel[hidden] { display: none; }

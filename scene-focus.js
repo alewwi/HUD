@@ -25,9 +25,10 @@
 // Ручной выбор лежит в метаданных чата: { режим: 'closed', круг, доКонца }
 // или { режим: 'open' } — «открыть до конца этой сцены».
 
-import { settings } from './settings.js?v=23.91.13-omega.1';
-import { namesLikelySame } from './names.js?v=23.91.13-omega.1';
-import { близостьВСнимке, близостьЧеловека, словаБлизости } from './hud-snapshot.js?v=23.91.13-omega.1';
+import { settings } from './settings.js?v=23.91.14-omega.1';
+import { связь } from './era.js?v=23.91.14-omega.1';
+import { namesLikelySame } from './names.js?v=23.91.14-omega.1';
+import { близостьВСнимке, близостьЧеловека, словаБлизости } from './hud-snapshot.js?v=23.91.14-omega.1';
 
 const ПОЛЕ = 'hud_scene_focus';
 
@@ -63,6 +64,9 @@ export function закрытьСцену(круг, доКонца = false) {
 /** Открыть: ручную — совсем, закрытую самой близостью — до конца этой сцены. */
 export function открытьСцену(доКонцаБлизости = false) { return записать(доКонцаБлизости ? { режим: 'open' } : null); }
 
+// Основы слов адреса: «на Садовой» и «Садовая» — одно. Общие комнаты («спальня», «кухня») есть в каждом доме.
+const КОМНАТА = /^(?:спальн|кухн|гостин|ванн|комнат|кроват|диван|постел|квартир|дом|этаж|сво|bedroo|kitche|living|bathro|room|bed|sofa|apartm|flat|house|home|floor|own|her|his|the)/;
+const словаМеста = (v) => new Set((чисто(Array.isArray(v) ? v.join(' ') : v).toLowerCase().replace(/ё/g, 'е').match(/[\p{L}\d]{3,}/gu) || []).filter(с => !КОМНАТА.test(с)).map(с => с.slice(0, 5)));
 const людиСнимка = (снимок) => (Array.isArray(снимок?.cs) ? снимок.cs : []).filter(c => объект(c) && чисто(c.N));
 // Игрок в сцене, если HUD ведёт его блок и блок есть, или блока игрока нет вовсе.
 const игрокВСцене = (снимок) => !снимок || !settings.enableUserBlock || объект(снимок.us);
@@ -74,7 +78,15 @@ const игрокВСцене = (снимок) => !снимок || !settings.enab
  */
 export function кругБлизости(снимок, имяИгрока = '', главный = '') {
   const люди = людиСнимка(снимок);
-  const в = люди.filter(c => близостьЧеловека(c, снимок)).map(c => чисто(c.N));
+  // Близость бывает и у другой пары, в другом доме: их сцена — не эта. Сравниваем с местом
+  // игрока и персонажа карточки; любое общее слово адреса — уже вместе.
+  const места = [игрокВСцене(снимок) && снимок?.us?.L, ...люди.filter(c => главный && namesLikelySame(чисто(c.N), главный)).map(c => c.L)].map(словаМеста).filter(м => м.size);
+  const вДругомДоме = (c) => {
+    if (главный && namesLikelySame(чисто(c.N), главный)) return false;
+    const м = словаМеста(c.L);
+    return м.size > 0 && места.length > 0 && !места.some(о => [...м].some(с => о.has(с)));
+  };
+  const в = люди.filter(c => близостьЧеловека(c, снимок) && !вДругомДоме(c)).map(c => чисто(c.N));
   if (!в.length) {
     const гл = главный && люди.find(c => namesLikelySame(чисто(c.N), главный));
     if (гл) в.push(чисто(гл.N));
@@ -150,6 +162,5 @@ export function заметкаЗакрытойСцены(фокус, { тем = 
   const где = [тем ? 'mw' : '', перехваты ? 'intercepted conversations' : ''].filter(Boolean).join(' and ');
   return `## 🚪 CLOSED SCENE — only ${фокус.круг.join(', ')}
 - This scene belongs to the people in it. Nobody new enters, knocks, calls or interrupts, and the reply does not cut away to anyone elsewhere ("meanwhile…"), unless one of the people here deliberately brings someone in, or an event already set in motion makes it truly unavoidable.
-- Anyone else from the last HUD is elsewhere now: leave them out of cs${где ? `; their life goes on only in ${где} inside the HUD block, never in the reply's prose` : ''}.
-- Phones may still receive messages in the HUD; in the reply they go unnoticed unless someone here reaches for the phone on their own.`;
+- Anyone else from the last HUD is elsewhere now: leave them out of cs${где ? `; their life goes on only in ${где} inside the HUD block, never in the reply's prose` : ''}.${settings.enablePhone === false || связь() === 'letters' ? '' : '\n- Phones may still receive messages in the HUD; in the reply they go unnoticed unless someone here reaches for the phone on their own.'}`;
 }

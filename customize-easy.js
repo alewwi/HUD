@@ -12,7 +12,8 @@
 // ставится заново на каждую сборку, обработчики — один раз на панель.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { т } from './i18n.js?v=23.91.13-omega.1';
+import { вКадр } from './utils.js?v=23.91.14-omega.1';
+import { т } from './i18n.js?v=23.91.14-omega.1';
 
 const РЯДЫ = '.hud-theme-row[title]';
 const ПУНКТЫ = '.hud-theme-row, .hud-role, .hud-theme-preset, .hud-theme-packs > label, .hud-pset-row, .hud-ct-row';
@@ -78,6 +79,9 @@ export function искатьВОкне(панель, запрос) {
     if (есть) д.open = true;
   }
   if (итог) итог.textContent = найдено ? `${т('Найдено')}: ${найдено}` : т('Ничего не нашлось');
+  // На телефоне над найденным стоят темы и панель, а низ закрыт клавиатурой: подводим первое найденное.
+  const первое = [...панель.querySelectorAll('.hud-custom-hit')].find(п => п.getClientRects().length);
+  if (первое && window.matchMedia?.('(max-width: 600px)').matches) вКадр(первое, { отступ: 90 });
   return найдено;
 }
 

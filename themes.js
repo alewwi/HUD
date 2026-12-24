@@ -18,9 +18,9 @@
 // Ключи в vars — те же, что в settings.js. Незнакомые ключи не пишем: их
 // applyThemeColors() всё равно не читает.
 
-import { settings, defaultSettings } from './settings.js?v=23.91.13-omega.1';
-import { последнийСтильHUD } from './css-loader.js?v=23.91.13-omega.1';
-import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.13-omega.1';
+import { settings, defaultSettings } from './settings.js?v=23.91.14-omega.1';
+import { последнийСтильHUD } from './css-loader.js?v=23.91.14-omega.1';
+import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.14-omega.1';
 
 const HUD_THEMES = [
   {
@@ -920,7 +920,7 @@ export function presetRowHTML(activeId) {
     `<span>${String(t.icon).replace(/[<>&"]/g, '')}</span><small>${String(t.label).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</small></button>`;
   return visibleThemes().map(btn).join('') +
     `<button type="button" class="hud-theme-preset reset${activeId ? '' : ' active'}" data-theme-preset=""` +
-    ` title="Вернуть стандартные цвета TavernOS"><span>\u21BA</span><small>Сброс</small></button>`;
+    ` title="Снять тему и вернуть весь вид HUD к стандартному: цвета, украшения, виды блоков. Вернуть — «Шаг назад»"><span>\u21BA</span><small>Весь вид с нуля</small></button>`;
 }
 
 // Правила тем живут не в style.css, а в css/themes/<id>.css: грузится только
