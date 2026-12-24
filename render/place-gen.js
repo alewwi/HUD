@@ -12,16 +12,16 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.91.14';
-import { лорТекстом } from './lore-share.js?v=23.91.14';
-import { settings } from '../settings.js?v=23.91.14';
-import { т } from '../i18n.js?v=23.91.14';
-import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.91.14';
-import { связьПраздников } from './holiday-lore.js?v=23.91.14';
-import { отправить, профильОкна, текстОтвета, эпохаПраздников, своиЛорбуки, ждёмМс, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.14';
-import { историяДляПраздника, полеСообщений, подключитьСообщения } from './holiday-day.js?v=23.91.14';
-import { строкаЗнаков, вПределах, подключитьЗнаки } from './char-limit.js?v=23.91.14';
-import { частиАдреса, разобратьМесто, сохранитьМесто, местаЧата } from './place-lore.js?v=23.91.14';
+import { escapeHtml } from '../utils.js?v=23.91.15';
+import { лорТекстом } from './lore-share.js?v=23.91.15';
+import { settings } from '../settings.js?v=23.91.15';
+import { т } from '../i18n.js?v=23.91.15';
+import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.91.15';
+import { связьПраздников } from './holiday-lore.js?v=23.91.15';
+import { отправить, профильОкна, текстОтвета, эпохаПраздников, своиЛорбуки, ждёмМс, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.15';
+import { историяДляПраздника, полеСообщений, подключитьСообщения } from './holiday-day.js?v=23.91.15';
+import { строкаЗнаков, вПределах, подключитьЗнаки } from './char-limit.js?v=23.91.15';
+import { частиАдреса, разобратьМесто, сохранитьМесто, местаЧата } from './place-lore.js?v=23.91.15';
 
 function контекст() { try { return globalThis.SillyTavern?.getContext?.() || null; } catch (_) { return null; } }
 function сохранитьНастройки() { try { связьПраздников().сохранить?.(); } catch (_) { /* не критично */ } }

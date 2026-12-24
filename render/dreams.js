@@ -6,12 +6,12 @@
 // или воспоминание, какие образы в нём — HUD выводит из текста сам.
 // Оформление новых видов — css/dream-views.css.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.14';
-import { гдеУпомянут, чейСонПоТексту } from '../names.js?v=23.91.14';
-import { settings } from '../settings.js?v=23.91.14';
-import { видБлока } from './views.js?v=23.91.14';
-import { кружокФото } from '../avatars.js?v=23.91.14';
-import { ико } from './view-icons.js?v=23.91.14';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.15';
+import { гдеУпомянут, чейСонПоТексту } from '../names.js?v=23.91.15';
+import { settings } from '../settings.js?v=23.91.15';
+import { видБлока } from './views.js?v=23.91.15';
+import { кружокФото } from '../avatars.js?v=23.91.15';
+import { ико } from './view-icons.js?v=23.91.15';
 
 function buildDreamBubblesHtml() {
   let bubbles = '';
