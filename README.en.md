@@ -765,6 +765,9 @@ Press the trash button next to their name in weight, sleep or wardrobe. The mode
 **The HUD broke. Where do I write?**
 Press “Error report” under the message (or in the settings: 🚀 Quick start → 🩺 Something wrong?), copy the report and send it on Telegram, [t.me/alewwiHUD](https://t.me/alewwiHUD) — the channel's direct messages, comments or anonymously — or on Discord: `alewwi`. If the HUD did not appear at all, send a screenshot of Extensions → Manage extensions.
 
+**The page reloads by itself on a phone.**
+The phone is probably running out of memory. Turn on "No-effects mode" (🐢 If the Tavern lags → 🧊 No-effects mode). After such a reload the HUD may offer it by itself.
+
 **It's slow in a long chat.**
 Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern lags → 📜 Long chats); lower "Build the last N cards at once" and set a card limit. If the chat itself is slow to save and open, press **🗜 Unload** (🐢 If the Tavern lags → 🗜 Unload the chat): the chat file gets several times lighter, and everything comes back with one button.
 
@@ -772,7 +775,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.14-species.1**
+Test branch `species` — **23.91.15-species.1**
+
+- On iPhone, animations that stand still should no longer take up graphics memory, and if the phone still closes the page, the HUD offers “No-effects mode”.
 
 - A big check of the whole HUD: long chats are not erased and do not stutter, photos have “Previous picture” and “Download”, the HUD asks about a missing connection profile before sending, and a new chat gets the era of the previous one.
 

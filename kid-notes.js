@@ -13,12 +13,12 @@
 //     подгузник — и недосып того, кто его растит.
 // Сроки и даты вех — render/milestones.js, возраст и нужды — render/babies.js.
 
-import { settings } from './settings.js?v=23.91.14-species.1';
-import { flattenFieldValue } from './utils.js?v=23.91.14-species.1';
-import { упомянутВТексте, namesLikelySame } from './names.js?v=23.91.14-species.1';
-import { вместеПоМесту, последниеТекстыЧата } from './hud-snapshot.js?v=23.91.14-species.1';
-import { возрастыДетей, нужды } from './render/babies.js?v=23.91.14-species.1';
-import { состояниеВех, следитьЗаМалышами, вехиСюжета, семяМалыша, кубик } from './render/milestones.js?v=23.91.14-species.1';
+import { settings } from './settings.js?v=23.91.15-species.1';
+import { flattenFieldValue } from './utils.js?v=23.91.15-species.1';
+import { упомянутВТексте, namesLikelySame } from './names.js?v=23.91.15-species.1';
+import { вместеПоМесту, последниеТекстыЧата } from './hud-snapshot.js?v=23.91.15-species.1';
+import { возрастыДетей, нужды } from './render/babies.js?v=23.91.15-species.1';
+import { состояниеВех, следитьЗаМалышами, вехиСюжета, семяМалыша, кубик } from './render/milestones.js?v=23.91.15-species.1';
 
 const ДЕНЬ = 864e5;
 const строкой = (v) => { const s = String(flattenFieldValue(v) ?? '').trim(); return /^(?:empty|none|null|nc|нет|пусто|[—–-])$/i.test(s) ? '' : s; };
