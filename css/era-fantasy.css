@@ -479,7 +479,16 @@
 /* Лист целителя: зодиакальное кольцо */
 .era.era-leech.fx-healer { grid-template-columns: 156px minmax(0, 1fr); }
 .era.era-leech.fx-healer > svg.fx-healer-chart { width: 156px; height: 154px; overflow: visible; }
-@media (max-width: 460px) { .era.era-leech.fx-healer { grid-template-columns: minmax(0, 1fr); justify-items: center; } .era.era-leech.fx-healer > svg.fx-healer-chart { width: 150px; height: 148px; } }
+@media (max-width: 600px) {
+  .era.era-leech.fx-healer { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .era.era-leech.fx-healer > svg.fx-healer-chart { width: 150px; height: 148px; }
+}
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  .era.era-leech.fx-healer { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .era.era-leech.fx-healer > svg.fx-healer-chart { width: 150px; height: 148px; }
+} }
+/* cq ↑ */
 .fx-healer .fx-zodiac .o { fill: none; stroke: var(--ink); stroke-opacity: .4; stroke-width: .6; } .fx-healer .fx-zodiac .o.thin { stroke-dasharray: .8 1.8; stroke: var(--e-gold); stroke-opacity: .8; }
 .fx-healer .fx-zodiac .tick { fill: none; stroke: var(--ink); stroke-opacity: .35; stroke-width: .45; }
 .fx-healer .fx-zg { font-size: calc(7.4px * var(--hud-fs, 1)); fill: var(--ink); opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); } .fx-healer .fx-zg.is-on { fill: var(--fx-arc-hi); opacity: 1; filter: drop-shadow(0 0 1.6px var(--fx-arc)); }

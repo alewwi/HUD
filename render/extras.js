@@ -4,17 +4,17 @@
 // поворот сюжета, спутник карточкой и тамагочи. Всё здесь — чистые функции
 // «данные → разметка»; оформление живёт в css/extras.css.
 
-import { адресДляCss, escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.91.17-omega.1';
-import { гдеПравка } from '../edit-mark.js?v=23.91.17-omega.1';
-import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.91.17-omega.1';
-import { settings } from '../settings.js?v=23.91.17-omega.1';
-import { аватаркаПоИмени } from './views.js?v=23.91.17-omega.1';
-import { ико } from './view-icons.js?v=23.91.17-omega.1';
-import { магияВМире } from '../era.js?v=23.91.17-omega.1';
-import { кодЯзыка } from '../i18n.js?v=23.91.17-omega.1';
-import { реальныйПортрет } from './pet-real.js?v=23.91.17-omega.1';
-import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.91.17-omega.1';
-import { правкиСвайпа, текстЗаписи } from '../player-edits.js?v=23.91.17-omega.1';
+import { адресДляCss, escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.91.18-omega.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.18-omega.1';
+import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.91.18-omega.1';
+import { settings } from '../settings.js?v=23.91.18-omega.1';
+import { аватаркаПоИмени } from './views.js?v=23.91.18-omega.1';
+import { ико } from './view-icons.js?v=23.91.18-omega.1';
+import { магияВМире } from '../era.js?v=23.91.18-omega.1';
+import { кодЯзыка } from '../i18n.js?v=23.91.18-omega.1';
+import { реальныйПортрет } from './pet-real.js?v=23.91.18-omega.1';
+import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.91.18-omega.1';
+import { правкиСвайпа, текстЗаписи } from '../player-edits.js?v=23.91.18-omega.1';
 
 // Умения спутника — не больше четырёх: модель копит их ходами, и в карточке
 // выстраивалась стена пилюль. Короткие (до шести слов) — вперёд, в порядке
