@@ -150,7 +150,7 @@
 .hud-phone-lock-next { margin-top: 14px; padding: 7px 12px; border-radius: 13px; background: color-mix(in srgb, currentColor 9%, transparent); text-align: left; }
 .hud-phone-next { display: grid; grid-template-columns: 8px auto minmax(0, 1fr); gap: 7px; align-items: baseline; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.3; }
 .hud-phone-next b { font-weight: 700; white-space: nowrap; }
-.hud-phone-next small { font-size: inherit; opacity: .85; overflow-wrap: anywhere; }
+.hud-phone-next small { font-size: inherit; opacity: 1; overflow-wrap: anywhere; }
 .hud-phone-next-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--hud-phone-accent, #de859f); align-self: center; }
 .hud-phone-next-dot.is-birthday { background: #ffc94d; }
 @media (max-width: 420px) { .hud-phone-next { grid-template-columns: 8px minmax(0, 1fr); } .hud-phone-next small { grid-column: 2; } }

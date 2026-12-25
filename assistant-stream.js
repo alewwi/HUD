@@ -8,7 +8,7 @@
 // а Таверне в конце возвращается обычный ответ. Поэтому путь один и у модели чата, и у
 // отдельного подключения.
 
-import { finishOf } from './hud-diagnostics.js?v=23.91.15-omega.1';
+import { finishOf } from './hud-diagnostics.js?v=23.91.16-omega.1';
 
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const строка = (v) => (typeof v === 'string' ? v : '');

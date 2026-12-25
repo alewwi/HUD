@@ -17,7 +17,7 @@
 /* =============================================================================
    ТАЙМЛАЙН · ВАХТЕННЫЙ ЖУРНАЛ — латунь, кожа, страница с красной полосой
    ============================================================================= */
-.hud-tl-log { --lg-ink: currentColor; --lg-soft: color-mix(in srgb, currentColor 60%, transparent); --lg-rule: color-mix(in srgb, currentColor 10%, transparent); --lg-brass: color-mix(in srgb, var(--v-acc) 30%, #d9ae58); --lg-brass2: color-mix(in srgb, var(--v-acc) 25%, #7a5618); }
+.hud-tl-log { --lg-ink: currentColor; --lg-soft: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); --lg-rule: color-mix(in srgb, currentColor 10%, transparent); --lg-brass: color-mix(in srgb, var(--v-acc) 30%, #d9ae58); --lg-brass2: color-mix(in srgb, var(--v-acc) 25%, #7a5618); }
 :root.hud-scheme-light .hud-tl-log { --lg-brass: color-mix(in srgb, var(--v-acc) 35%, #8a5a10); --lg-brass2: #8a6420; }
 .hud-tl-log .frame { border-radius: 14px; overflow: hidden; background: var(--v-surf); border: 1px solid var(--v-line); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--lg-brass) 16%, transparent), inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 -10px 20px -14px rgba(0, 0, 0, .5), 0 8px 18px -12px rgba(0, 0, 0, .7); }
 .hud-tl-log .cover { display: flex; align-items: center; gap: 10px; padding: 7px 12px 10px;
@@ -74,14 +74,14 @@
 .hud-tl-st-svg .n:last-of-type ellipse { fill: var(--acc); }
 .hud-tl-st-svg .n { animation: hud-tl-bob 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.2s); }
 @keyframes hud-tl-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
-.hud-tl-st-svg .num { fill: color-mix(in srgb, var(--ink) 60%, transparent); font: italic 700 calc(7px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
+.hud-tl-st-svg .num { fill: color-mix(in srgb, var(--ink) 60%, var(--hud-grey, #8a8690)); font: italic 700 calc(7px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
 .hud-tl-st-svg .play { fill: var(--acc); opacity: .45; animation: hud-tl-play 7s linear infinite; }
 @keyframes hud-tl-play { from { transform: translateX(0); } to { transform: translateX(228px); } }
 .hud-tl-st-list { display: grid; gap: 5px; margin-top: 4px; }
 .hud-tl-st-list li { display: grid; grid-template-columns: 14px auto minmax(0, 1fr); gap: 0 6px; align-items: baseline; }
 .hud-tl-st-list .no { font: italic 800 .78em Georgia, serif; color: var(--acc); }
 .hud-tl-st-list li.is-early .no { opacity: .55; }
-.hud-tl-st-list time { font: 700 .74em/1 'Courier Prime', 'Courier New', monospace; opacity: .75; }
+.hud-tl-st-list time { font: 700 .74em/1 'Courier Prime', 'Courier New', monospace; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-tl-st-list p { font: italic .9em/1.38 Georgia, serif; }
 
 /* =============================================================================
@@ -91,7 +91,7 @@
 :root.hud-scheme-light .hud-tl-board { --pn: color-mix(in srgb, var(--v-acc) 6%, rgba(255, 255, 255, .7)); --bub: #ffffff; --bub-ink: #1a1820; }
 .hud-tl-board .chapter { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border: 3px solid var(--ink-line); background: linear-gradient(100deg, #c82a1a, #e8702a); color: #fff; transform: rotate(-.6deg); box-shadow: 3px 3px 0 var(--ink-line); }
 .hud-tl-board .chapter b { font: 900 1em/1.1 'Comic Sans MS', 'Comfortaa', 'Arial Black', sans-serif; letter-spacing: .04em; text-transform: uppercase; text-shadow: 2px 2px 0 rgba(0, 0, 0, .45); }
-.hud-tl-board .chapter small { font: 800 .64em system-ui; letter-spacing: .1em; text-transform: uppercase; opacity: .92; white-space: nowrap; }
+.hud-tl-board .chapter small { font: 800 .64em system-ui; letter-spacing: .1em; text-transform: uppercase; opacity: 1; white-space: nowrap; }
 .hud-tl-board .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 8px; }
 .hud-tl-bd-panel { --tone: #e2462e; position: relative; padding: 22px 8px 9px; min-height: 0; color: var(--bub-ink);
   background: radial-gradient(circle, color-mix(in srgb, var(--tone) 34%, transparent) 1.1px, transparent 1.5px) 0 0 / 6px 6px, linear-gradient(160deg, color-mix(in srgb, var(--tone) 16%, var(--pn)), var(--pn));
@@ -100,7 +100,7 @@
 .hud-tl-bd-panel.h1 { --tone: #3a8adf; } .hud-tl-bd-panel.h2 { --tone: #2aa86a; } .hud-tl-bd-panel.h3 { --tone: #d4a02a; } .hud-tl-bd-panel.h4 { --tone: #a84ad4; }
 .hud-tl-bd-panel.s1 { transform: rotate(.5deg); } .hud-tl-bd-panel.s2 { transform: rotate(-.4deg); } .hud-tl-bd-panel.s3 { transform: rotate(.3deg); }
 .hud-tl-bd-panel .cap { position: absolute; left: -3px; top: -3px; padding: 2px 8px; font: 900 .74em/1.2 'Comic Sans MS', 'Comfortaa', system-ui; letter-spacing: .05em; color: #17130a; background: #ffd34d; border: 2px solid var(--ink-line); }
-.hud-tl-bd-panel .no { position: absolute; right: 6px; bottom: 3px; font: 900 .62em system-ui; opacity: .45; }
+.hud-tl-bd-panel .no { position: absolute; right: 6px; bottom: 3px; font: 900 .62em system-ui; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); }
 .hud-tl-bd-panel .bubble { position: relative; padding: 6px 9px; border: 2px solid var(--ink-line); border-radius: 14px; background: var(--bub); font: 700 .84em/1.36 'Comic Sans MS', 'Comfortaa', system-ui, sans-serif; }
 .hud-tl-bd-panel .bubble::after { content: ''; position: absolute; left: 16px; bottom: -8px; width: 12px; height: 10px; background: var(--bub); border-right: 2px solid var(--ink-line); border-bottom: 2px solid var(--ink-line); transform: skewX(30deg) rotate(14deg); }
 .hud-tl-bd-panel .sfx { position: absolute; right: 8px; top: 2px; z-index: 1; font: 900 .92em/1 'Arial Black', Impact, sans-serif; font-style: normal; color: #ffe04a; -webkit-text-stroke: 1.4px #b81a12; paint-order: stroke fill; transform: rotate(var(--r)); text-shadow: 2px 2px 0 rgba(0, 0, 0, .55); animation: hud-tl-pop 2s ease-in-out infinite; }
@@ -143,12 +143,12 @@
 @keyframes hud-em-ray { 0%, 100% { opacity: .45; } 50% { opacity: .9; } }
 .hud-em-gl-win header { grid-area: head; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
 .hud-em-gl-win header b { font: 700 1.04em Georgia, serif; letter-spacing: .04em; color: var(--dm, #e9e2f2); text-shadow: 0 0 12px color-mix(in srgb, var(--dm, #fff) 55%, transparent); }
-:root.hud-scheme-light .hud-em-gl-win header b { color: color-mix(in srgb, var(--dm, #333) 55%, #000); text-shadow: none; }
-.hud-em-gl-win header span { font: italic .86em Georgia, serif; opacity: .9; }
+:root.hud-scheme-light .hud-em-gl-win header b { color: color-mix(in srgb, var(--dm, #333) 36%, #000); text-shadow: none; }
+.hud-em-gl-win header span { font: italic .86em Georgia, serif; opacity: 1; }
 .hud-em-gl-list { grid-area: list; width: 100%; display: grid; gap: 3px; }
 .hud-em-gl-list li { display: grid; grid-template-columns: 12px auto minmax(0, 1fr); gap: 0 7px; align-items: baseline; padding: 3px 7px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--dm, #888) 26%, transparent), color-mix(in srgb, var(--dm, #888) 6%, transparent) 60%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--dm, #888) 25%, transparent); border-left: 2px solid color-mix(in srgb, var(--dm, #888) 75%, transparent); }
 .hud-em-gl-list .chip { width: 10px; height: 10px; clip-path: polygon(50% 0, 100% 40%, 80% 100%, 20% 100%, 0 40%); background: var(--dm, #888); }
-.hud-em-gl-list time { font: 700 .74em 'JetBrains Mono', Consolas, monospace; opacity: .7; }
+.hud-em-gl-list time { font: 700 .74em 'JetBrains Mono', Consolas, monospace; opacity: 1; color: color-mix(in srgb, currentColor 92%, var(--hud-grey, #8a8690)); }
 .hud-em-gl-list p { font-size: .86em; line-height: 1.38; }
 
 /* =============================================================================
@@ -171,14 +171,14 @@
 .hud-em-pl-card .tip { fill: var(--dm, #888); }
 .hud-em-pl-card header { grid-area: head; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
 .hud-em-pl-card header b { font: italic 700 1.06em Georgia, serif; color: var(--dm, #eee); }
-:root.hud-scheme-light .hud-em-pl-card header b { color: color-mix(in srgb, var(--dm, #333) 55%, #000); }
-.hud-em-pl-card header span { font: italic .86em Georgia, serif; opacity: .9; }
+:root.hud-scheme-light .hud-em-pl-card header b { color: color-mix(in srgb, var(--dm, #333) 28%, #1a1218); text-shadow: none; }
+.hud-em-pl-card header span { font: italic .86em Georgia, serif; opacity: 1; }
 .hud-em-pl-list { grid-area: list; display: grid; gap: 4px; }
 .hud-em-pl-list li { display: grid; grid-template-columns: 32px auto minmax(0, 1fr); gap: 0 7px; align-items: center; }
 .hud-em-pl-list .tube { width: 32px; height: 13px; }
 .hud-em-pl-list .tube .crimp { fill: #b8b2a6; } .hud-em-pl-list .tube .body { fill: #d8d4cc; stroke: #6a665e; stroke-width: .6; } .hud-em-pl-list .tube .cap { fill: #2a2622; }
 .hud-em-pl-list .tube .band { stroke: var(--dm, #888); stroke-width: 6; }
-.hud-em-pl-list time { font: 700 .72em 'JetBrains Mono', Consolas, monospace; opacity: .7; }
+.hud-em-pl-list time { font: 700 .72em 'JetBrains Mono', Consolas, monospace; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-em-pl-list .stroke { position: relative; padding: 3px 10px; font-size: .86em; line-height: 1.36; border-radius: 40% 10px 50% 8px / 60% 12px 50% 10px; background: linear-gradient(95deg, color-mix(in srgb, var(--dm, #888) 38%, transparent), color-mix(in srgb, var(--dm, #888) 14%, transparent) 80%, transparent); }
 /* Палитра · мастерская: холст под карточкой, дерево с прожилками, глянцевые
    капли с подтёками, банка с кистями, мастихин; тюбики с цветной этикеткой,
@@ -216,7 +216,7 @@
 .hud-em-pl-list .tube .cap { fill: #24242a; }
 .hud-em-pl-list .stroke { border-radius: 3px 40% 60% 6px / 6px 60% 40% 3px; padding: 3px 18px 3px 10px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
   background: repeating-linear-gradient(178deg, rgba(255, 255, 255, .12) 0 1px, transparent 1px 3px, rgba(0, 0, 0, .1) 3px 4px, transparent 4px 6px),
-    linear-gradient(95deg, color-mix(in srgb, var(--dm, #888) 72%, #000), color-mix(in srgb, var(--dm, #888) 58%, transparent) 70%, transparent); }
+    linear-gradient(95deg, color-mix(in srgb, var(--dm, #888) 58%, #000), color-mix(in srgb, color-mix(in srgb, var(--dm, #888) 66%, #000) 62%, transparent) 70%, transparent); }
 :root.hud-scheme-light .hud-em-pl-list .stroke { color: #1a1218; text-shadow: none; background: repeating-linear-gradient(178deg, rgba(255, 255, 255, .25) 0 1px, transparent 1px 3px), linear-gradient(95deg, color-mix(in srgb, var(--dm, #888) 55%, #fff), color-mix(in srgb, var(--dm, #888) 30%, transparent) 70%, transparent); }
 
 /* =============================================================================
@@ -228,7 +228,7 @@
 .hud-em-sw-set > header { display: flex; align-items: center; gap: 8px; }
 .hud-em-sw-set .rivet { flex: none; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #b8b8c2 40%, #5a5a64); box-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
 .hud-em-sw-set > header b { font: 800 .84em 'Helvetica Neue', Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
-.hud-em-sw-set > header small { margin-left: auto; font: 700 .58em 'Helvetica Neue', Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: .5; white-space: nowrap; }
+.hud-em-sw-set > header small { margin-left: auto; font: 700 .58em 'Helvetica Neue', Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); white-space: nowrap; }
 .hud-em-sw-set .fan { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
 .hud-em-sw-set .sw { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr); border-radius: 5px; overflow: hidden; background: var(--sw-lbl); color: var(--sw-ink); box-shadow: 0 6px 12px -8px rgba(0, 0, 0, .8), inset 0 0 0 1px color-mix(in srgb, currentColor 8%, transparent); transform: rotate(var(--r, 0deg)); transform-origin: 6% 90%; transition: transform .3s; }
 :root.hud-scheme-light .hud-em-sw-set .sw { box-shadow: 0 6px 12px -8px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(0, 0, 0, .08); }
@@ -238,19 +238,57 @@
 .hud-em-sw-set .fan .sw:first-child { margin-top: 0; }
 .hud-em-sw-set .sw .col { position: relative; background: linear-gradient(160deg, color-mix(in srgb, var(--dm, #888) 78%, #fff), var(--dm, #888) 40%); box-shadow: inset -1px 0 0 rgba(0, 0, 0, .2); }
 .hud-em-sw-set .sw .col::after { content: ''; position: absolute; left: 50%; bottom: 5px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: rgba(0, 0, 0, .35); box-shadow: inset 0 1px 1px rgba(0, 0, 0, .5); }
-.hud-em-sw-set .sw .col small { position: absolute; left: 7px; top: 6px; font: 800 .56em system-ui; font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: rgba(0, 0, 0, .65); }
+.hud-em-sw-set .sw .col small { position: absolute; left: 7px; top: 6px; font: 800 .56em system-ui; font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: #302f32; }
 .hud-em-sw-set .sw .lbl { padding: 4px 8px 5px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 6px; align-items: baseline; min-width: 0; }
 .hud-em-sw-set .sw .lbl p { grid-column: 1 / -1; }
 .hud-em-sw-set .fan .sw .lbl em { display: none; }
-.hud-em-sw-set .sw .lbl em { font: 900 .56em 'Helvetica Neue', Arial, sans-serif; font-style: normal; letter-spacing: .2em; opacity: .55; }
+.hud-em-sw-set .sw .lbl em { font: 900 .56em 'Helvetica Neue', Arial, sans-serif; font-style: normal; letter-spacing: .2em; opacity: 1; color: color-mix(in srgb, var(--SmartThemeBodyColor, currentColor) 66%, var(--hud-grey, #8a8690)); }
 .hud-em-sw-set .sw .lbl b { font: 800 .74em 'Helvetica Neue', Arial, sans-serif; letter-spacing: .06em; }
-.hud-em-sw-set .sw .lbl time { font: 600 .68em 'JetBrains Mono', Consolas, monospace; opacity: .6; }
+.hud-em-sw-set .sw .lbl time { font: 600 .68em 'JetBrains Mono', Consolas, monospace; opacity: 1; }
 .hud-em-sw-set .sw .lbl p { font-size: .82em; line-height: 1.3; }
 .hud-em-sw-set .sw.is-now { grid-template-columns: 1fr; transform: none; }
 .hud-em-sw-set .sw.is-now .col { height: 30px; background: linear-gradient(120deg, var(--dm, #888), color-mix(in srgb, var(--dm, #888) 62%, #fff) 55%, var(--dm, #888)); background-size: 220% 100%; animation: hud-em-shine 5s ease-in-out infinite; }
 .hud-em-sw-set .sw.is-now .col::after { display: none; }
 @keyframes hud-em-shine { 0%, 100% { background-position: 0 0; } 50% { background-position: 100% 0; } }
 @media (hover: hover) and (pointer: fine) { .hud-em-sw-set .fan .sw:hover { transform: rotate(0) translateX(6px); z-index: 30; } }
+
+/* ЭМОЦИИ · узкая карточка: ширину меряет сам блок. Окно и палитра встают
+   сверху, имя и строки — под ними во всю ширину; слово настроения — своей
+   строкой, если рядом с временем ему тесно. */
+.hud-em-glass, .hud-em-palette, .hud-em-swatch { container: hud-em / inline-size; }
+:is(.hud-em-glass, .hud-em-palette, .hud-em-swatch) :is(b, p, span, small) { overflow-wrap: break-word; }
+.hud-em-glass .hud-em-gl-win time, .hud-em-palette .hud-em-pl-card time, .hud-em-swatch .sw .lbl time { font-size: calc(11px * var(--hud-fs, 1)); white-space: nowrap; }
+.hud-em-glass .hud-em-gl-win :is(p, header span), .hud-em-palette .hud-em-pl-card :is(p, header span), .hud-em-swatch .sw .lbl p { font-size: calc(11.5px * var(--hud-fs, 1)); }
+.hud-em-swatch .hud-em-sw-set > header b { font-size: calc(11.5px * var(--hud-fs, 1)); letter-spacing: .1em; }
+/* Имя и строки идут подряд: рисунок выше списка, и лишняя высота не раздвигает их. */
+.hud-em-glass .hud-em-gl-win, .hud-em-palette .hud-em-pl-card { grid-template-rows: auto 1fr; }
+@container hud-em (max-width: 430px) {
+  .hud-em-glass .hud-em-gl-win { grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "arch head" "list list"; align-items: center; gap: 8px 12px; }
+  .hud-em-glass .arch { width: 84px; }
+  .hud-em-palette .hud-em-pl-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "head" "list"; gap: 6px; }
+  .hud-em-palette .hud-em-pl-card .board { width: 150px; max-width: 100%; justify-self: center; }
+  .hud-em-glass .hud-em-gl-win, .hud-em-palette .hud-em-pl-card { grid-template-rows: none; }
+}
+@container hud-em (max-width: 210px) {
+  .hud-em-glass .hud-em-gl-win { grid-template-columns: minmax(0, 1fr); grid-template-areas: "arch" "head" "list"; justify-items: center; }
+  .hud-em-glass .hud-em-gl-win header { justify-content: center; text-align: center; }
+  .hud-em-glass .hud-em-gl-list li { grid-template-columns: 12px minmax(0, 1fr); padding: 4px 8px; }
+  .hud-em-glass .hud-em-gl-list p { grid-column: 2; }
+  .hud-em-palette .hud-em-pl-card header { justify-content: center; text-align: center; }
+  .hud-em-palette .hud-em-pl-list { gap: 8px; }
+  .hud-em-palette .hud-em-pl-list li { grid-template-columns: 36px minmax(0, 1fr); gap: 3px 7px; }
+  .hud-em-palette .hud-em-pl-list .stroke { grid-column: 1 / -1; }
+}
+.hud-em-sw-set > header { flex-wrap: wrap; gap: 2px 8px; }
+.hud-em-sw-set > header b { flex: 1 1 0; min-width: min-content; }
+.hud-em-sw-set > header small { margin-left: 22px; font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .06em; opacity: 1; }
+.hud-em-sw-set .sw .lbl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1px 8px; }
+.hud-em-sw-set .sw .lbl p { flex: 1 0 100%; min-width: 0; }
+.hud-em-sw-set .sw .lbl b { font-size: calc(11px * var(--hud-fs, 1)); white-space: nowrap; }
+.hud-em-sw-set .sw .lbl time { opacity: 1; color: color-mix(in srgb, currentColor 88%, var(--hud-grey, #8a8690)); }
+.hud-em-sw-set .sw.is-now .lbl { justify-content: start; }
+.hud-em-sw-set .sw.is-now .lbl em { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .08em; }
+.hud-em-sw-set .sw .col small { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .06em; }
 
 /* =============================================================================
    ОТНОШЕНИЯ и ГРАФ — цвета типов связи
@@ -305,7 +343,10 @@
 .hud-rl-lk figcaption { display: grid; justify-items: center; gap: 1px; min-width: 0; max-width: 100%; }
 .hud-rl-lk figcaption b { max-width: 100%; font: 700 .9em Georgia, serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
 .hud-rl-lk figcaption small { font: 700 .62em Georgia, serif; letter-spacing: .16em; text-transform: uppercase; color: var(--rc); }
-.hud-rl-lk figcaption p { margin-top: 2px; font: italic .78em/1.3 Georgia, serif; opacity: .8; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+.hud-rl-lk figcaption p { margin-top: 2px; font: italic .78em/1.3 Georgia, serif; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+.hud-rl-lk figcaption p[data-rl-more] { cursor: pointer; }
+.hud-rl-lk figcaption p.is-full { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
+.hud-rl-lk figcaption p:focus-visible { outline: 2px solid var(--rc); outline-offset: 2px; border-radius: 3px; }
 
 /* ОТНОШЕНИЯ · ЗАПИСНАЯ КНИЖКА — кожа, резинка, вкладки-буквы */
 .hud-rl-book { --bk-ink: currentColor; --bk-rule: color-mix(in srgb, currentColor 8%, transparent); position: relative; grid-template-columns: minmax(0, 1fr) 22px; gap: 0; padding: 4px 0 4px 9px; border-radius: 6px 14px 14px 6px; border: 1px solid var(--v-line);
@@ -353,19 +394,28 @@
 .hud-gr-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .72em; }
 .hud-gr-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .hud-gr-legend i { width: 16px; height: 3px; border-radius: 2px; background: var(--rc); }
-.hud-gr-pairs summary { cursor: pointer; font-size: .76em; opacity: .75; }
+.hud-gr-pairs summary { cursor: pointer; font-size: .76em; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-gr-pairs ul { display: grid; gap: 3px; margin-top: 6px; }
 .hud-gr-pairs li { display: grid; grid-template-columns: 10px auto minmax(0, 1fr); gap: 0 6px; align-items: baseline; font-size: .8em; }
 .hud-gr-pairs li i { width: 8px; height: 8px; border-radius: 50%; background: var(--rc); }
-.hud-gr-pairs li span { opacity: .8; }
+.hud-gr-pairs li span { opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
+/* Узко: «кто → кто» на своей строке, что между ними — под ней, иначе подпись стояла столбиком по три буквы. */
+.hud-gr-pairs, .hud-gr-say { container: hud-pairs / inline-size; }
+.hud-gr-legend, .hud-gr-pairs summary { font-size: calc(11px * var(--hud-fs, 1)); }
+@container hud-pairs (max-width: 260px) {
+  .hud-gr :is(.hud-gr-pairs, .hud-gr-say) li { grid-template-columns: 10px minmax(0, 1fr); gap: 0 6px; font-size: calc(11.5px * var(--hud-fs, 1)); }
+  .hud-gr :is(.hud-gr-pairs, .hud-gr-say) li :is(b, span) { overflow-wrap: break-word; }
+  .hud-gr :is(.hud-gr-pairs, .hud-gr-say) li span { grid-column: 2; }
+  .hud-gr :is(.hud-gr-pairs, .hud-gr-say) ul { gap: 7px; }
+}
 
 /* ГРАФ · ГЕРБЫ — гербовник: щиты и ленты-девизы */
 .hud-gr-arms { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--v-line); box-shadow: inset 0 0 0 3px color-mix(in srgb, #d6aa50 12%, transparent), inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 -10px 20px -14px rgba(0, 0, 0, .5), 0 8px 18px -12px rgba(0, 0, 0, .7);
   background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, #d6aa50 12%, transparent), transparent 60%), var(--v-surf); }
 .hud-gr-arms .roll { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-bottom: 1px solid rgba(214, 170, 80, .4); padding-bottom: 4px; }
-.hud-gr-arms .roll b { font: italic 900 1.1em Georgia, serif; letter-spacing: .06em; color: #d9b45a; }
+.hud-gr-arms .roll b { font: italic 900 1.1em Georgia, serif; letter-spacing: .06em; color: #f0d592; }
 :root.hud-scheme-light .hud-gr-arms:not(.hud-rel-shell *) .roll b { color: #8a5a10; }
-.hud-gr-arms .roll small { font: .7em Georgia, serif; opacity: .7; white-space: nowrap; }
+.hud-gr-arms .roll small { font: .7em Georgia, serif; opacity: 1; white-space: nowrap; }
 .hud-gr-arms .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 6px 4px; padding-top: 2px; }
 .hud-gr-arms .arms { display: grid; justify-items: center; gap: 2px; min-width: 0; }
 .hud-gr-arms .arms figcaption { max-width: 100%; font: 700 .76em Georgia, serif; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -386,12 +436,35 @@
 .hud-gr-arms .mottos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 5px 10px; }
 .hud-gr-arms .motto { display: grid; grid-template-columns: 20px minmax(0, 1fr) 20px; gap: 3px; align-items: center; }
 .hud-gr-arms .ribbon { position: relative; display: grid; grid-template-columns: 10px minmax(0, 1fr) 10px; align-items: stretch; min-width: 0; }
-.hud-gr-arms .ribbon > span { display: grid; min-width: 0; padding: 3px 6px; text-align: center; color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--rc) 62%, #2a1010), color-mix(in srgb, var(--rc) 42%, #120808)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(0, 0, 0, .25); }
-.hud-gr-arms .ribbon b { font: 700 .8em Georgia, serif; text-shadow: 0 1px 1px rgba(0, 0, 0, .6); }
-.hud-gr-arms .ribbon em { font: italic .84em Georgia, serif; text-shadow: 0 1px 1px rgba(0, 0, 0, .6); }
+/* Лента тёмная, буквы белые: серый курсив Таверны (em) на цветной ленте не читался. */
+.hud-gr-arms .ribbon > span { display: grid; min-width: 0; padding: 3px 6px; text-align: center; color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--rc) 44%, #2a1010), color-mix(in srgb, var(--rc) 32%, #120808)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(0, 0, 0, .25); }
+.hud-gr-arms .ribbon :is(b, em) { color: #fff; overflow-wrap: break-word; text-shadow: 0 1px 1px rgba(0, 0, 0, .6); }
+.hud-gr-arms .ribbon b { font: 700 calc(11.5px * var(--hud-fs, 1))/1.3 Georgia, serif; }
+.hud-gr-arms .ribbon em { font: italic calc(11.5px * var(--hud-fs, 1))/1.3 Georgia, serif; }
 .hud-gr-arms .ribbon .tail { background: color-mix(in srgb, var(--rc) 32%, #000); margin: 5px 0; }
 .hud-gr-arms .ribbon .tail.l { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 45% 50%); }
 .hud-gr-arms .ribbon .tail.r { clip-path: polygon(0 0, 100% 0, 55% 50%, 100% 100%, 0 100%); }
+/* Узкая карточка: щиты по краям, между ними цепь цвета связи, лента — под ними
+   во всю ширину; имена под гербами переносятся, а не режутся. */
+.hud-gr-arms { container: hud-arms / inline-size; }
+.hud-gr-arms .roll { flex-wrap: wrap; gap: 0 8px; }
+.hud-gr-arms .roll b { overflow-wrap: normal; }
+.hud-gr-arms .roll small { font-size: calc(11px * var(--hud-fs, 1)); }
+.hud-gr-arms .gallery { grid-template-columns: repeat(auto-fill, minmax(min(46%, 60px), 1fr)); }
+.hud-gr-arms .arms figcaption { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.25; white-space: normal; overflow: visible; overflow-wrap: break-word; }
+@container hud-arms (max-width: 230px) {
+  /* Гербы — рядом, пока подписи помещаются; длинному имени — своя строка. */
+  .hud-gr-arms .gallery { display: flex; flex-wrap: wrap; gap: 8px 6px; }
+  .hud-gr-arms .gallery .arms { flex: 1 1 40%; min-width: min-content; align-content: start; }
+  .hud-gr-arms .ribbon > span { padding-inline: 2px; }
+  .hud-gr-arms .mottos { gap: 9px; }
+  .hud-gr-arms .motto { grid-template-columns: 20px minmax(0, 1fr) 20px; gap: 2px 6px; }
+  .hud-gr-arms .motto::before { content: ''; grid-area: 1 / 2; height: 3px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--rc) 0 5px, transparent 5px 8px); opacity: .8; }
+  .hud-gr-arms .motto .shield:first-child { grid-area: 1 / 1; }
+  .hud-gr-arms .motto .shield:last-child { grid-area: 1 / 3; }
+  .hud-gr-arms .motto .ribbon { grid-area: 2 / 1 / auto / -1; grid-template-columns: minmax(0, 1fr); }
+  .hud-gr-arms .motto .tail { display: none; }
+}
 
 /* ГРАФ · РАССАДКА — званый ужин сверху */
 .hud-gr-table svg { width: 100%; max-width: 330px; height: auto; display: block; margin: 0 auto; }
@@ -436,7 +509,7 @@
 .hud-gr-table .rl { position: absolute; z-index: 1; max-width: 46%; translate: -50% -50%; padding: 1px 7px; border-radius: 999px; font: 650 .74em/1.25 system-ui, sans-serif; color: #fff;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: color-mix(in srgb, var(--rc) 60%, #14101a); box-shadow: 0 0 0 1px color-mix(in srgb, var(--rc) 70%, #fff3), 0 2px 6px rgba(0, 0, 0, .5); cursor: pointer; }
 .hud-gr-table.is-crowded .rl:not(.is-on) { display: none; }
-.hud-gr .gr-hint { margin: 0; text-align: center; font-size: .76em; opacity: .7; }
+.hud-gr .gr-hint { margin: 0; text-align: center; font-size: .76em; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 /* Узкий стол: подписи на лентах сбиваются в кучу — показываем их по нажатию. */
 .hud-gr-table { container-type: inline-size; }
 .hud-gr-table:not(.is-crowded) .gr-hint { display: none; }
@@ -471,6 +544,7 @@
 .hud-gr-loom .knot { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--rc) 60%, #000); box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); }
 .hud-gr-loom .fringe { height: 10px; margin: 0 2px; background: repeating-linear-gradient(90deg, color-mix(in srgb, currentColor 45%, transparent) 0 1px, transparent 1px 4px); -webkit-mask: linear-gradient(180deg, #000, transparent); mask: linear-gradient(180deg, #000, transparent); }
 .hud-gr-loom > :is(.hud-gr-legend, .hud-gr-pairs) { padding: 6px 10px 0; }
+.hud-gr-loom .spool b { font-size: calc(11px * var(--hud-fs, 1)); }
 
 /* =============================================================================
    БОЙ · ФАЙТИНГ — экран «VS» на арене
@@ -483,21 +557,21 @@
   transform: perspective(200px) rotateX(55deg); transform-origin: 50% 100%; }
 .hud-bt-fight .top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
 .hud-bt-fight .top :is(.round, .turn) { display: grid; min-width: 0; }
-.hud-bt-fight .top small { font: 800 .58em system-ui; letter-spacing: .22em; text-transform: uppercase; opacity: .65; }
+.hud-bt-fight .top small { font: 800 .58em system-ui; letter-spacing: .22em; text-transform: uppercase; opacity: 1; }
 .hud-bt-fight .top .round b { font: 900 1.28em/1 Impact, 'Oswald', 'Arial Black', sans-serif; letter-spacing: .06em; text-transform: uppercase; background: linear-gradient(180deg, #fff6c8, #ffd05a 40%, #ff7a1a 70%, #c4241a); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
 :root.hud-scheme-light .hud-bt-fight .top .round b { background: linear-gradient(180deg, #ff7a1a, #c4241a 60%, #6a0a0a); -webkit-background-clip: text; background-clip: text; }
 .hud-bt-fight .timer { padding: 2px 8px; font: 900 1.2em/1 Impact, 'Arial Black', sans-serif; color: #fff; background: linear-gradient(180deg, #3a2a2a, #1a1010); border: 2px solid #ffd05a; border-radius: 4px; box-shadow: 0 0 10px rgba(255, 200, 80, .4); }
 .hud-bt-fight .top b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
 .hud-bt-fight .top .turn { text-align: right; } .hud-bt-fight .top .turn b { font: 900 .9em system-ui; color: #ffd166; text-transform: uppercase; }
-:root.hud-scheme-light .hud-bt-fight .top .turn b { color: #b8401a; }
+:root.hud-scheme-light .hud-bt-fight .top .turn b { color: #96300f; }
 .hud-bt-fight .arena { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
 .hud-bt-fight .vs { display: flex; font: 900 1.8em/1 Impact, 'Arial Black', sans-serif; letter-spacing: -.04em; animation: hud-bt-vs 1.6s ease-in-out infinite; }
 .hud-bt-fight .vs span { background: linear-gradient(180deg, #fff, #ffd05a 45%, #ff4a1a); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px #6a0a0a; text-shadow: none; }
 .hud-bt-fight .vs span + span { transform: translateY(6px); }
 @keyframes hud-bt-vs { 0%, 100% { transform: scale(1) rotate(-8deg); } 50% { transform: scale(1.14) rotate(-8deg); } }
 .hud-bt-fight .side { display: grid; gap: 6px; min-width: 0; }
-.hud-bt-fight .side.neutral { grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); opacity: .85; }
-.hud-bt-fight .none { opacity: .4; text-align: center; font-style: normal; }
+.hud-bt-fight .side.neutral { grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); opacity: 1; }
+.hud-bt-fight .none { opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); text-align: center; font-style: normal; }
 .hud-bt-fight .ftr { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 7px; align-items: start; padding: 5px 7px 6px 5px; clip-path: polygon(0 0, 100% 0, 100% 78%, 93% 100%, 0 100%); background: linear-gradient(90deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, .18)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
 :root.hud-scheme-light .hud-bt-fight .ftr { background: linear-gradient(90deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, .4)); }
 .hud-bt-fight .enemy .ftr { grid-template-columns: minmax(0, 1fr) 34px; padding: 5px 5px 6px 7px; clip-path: polygon(0 0, 100% 0, 100% 100%, 7% 100%, 0 78%); background: linear-gradient(270deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, .18)); }
@@ -525,38 +599,39 @@
 .hud-bt-fight .sp.is-super i { background: linear-gradient(90deg, #ff4fd8, #ffd166, #4fd1e8, #ff4fd8); background-size: 200% 100%; animation: hud-bt-super 1.2s linear infinite; }
 .hud-bt-fight .sp em { position: absolute; inset: 0; display: grid; place-items: center; font: 900 calc(5px * var(--hud-fs, 1))/1 system-ui; font-style: normal; letter-spacing: .3em; color: #fff; text-shadow: 0 0 3px #000; }
 @keyframes hud-bt-super { to { background-position: 200% 0; } }
-.hud-bt-fight .info small { font-size: .68em; opacity: .8; }
+.hud-bt-fight .info small { font-size: .68em; opacity: 1; }
 .hud-bt-fight .hits { display: flex; gap: 3px; font-style: normal; padding-left: 2px; }
 .hud-bt-fight .enemy .hits { justify-content: flex-end; padding: 0 2px 0 0; }
 .hud-bt-fight .hits i { width: 6px; height: 6px; transform: rotate(45deg); background: #ff4a3a; box-shadow: 0 0 4px #ff4a3a; }
 .hud-bt-fight .st { font: 900 .6em system-ui; font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: #ffd166; }
-:root.hud-scheme-light .hud-bt-fight .st { color: #b8401a; }
+:root.hud-scheme-light .hud-bt-fight .st { color: #96300f; }
 .hud-bt-fight .st-out .st { color: #ff6a5a; } .hud-bt-fight .st-out .info { opacity: .6; }
 .hud-bt-fight .combo { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; font: 900 .74em system-ui; font-style: italic; }
 .hud-bt-fight .combo small { margin-right: 4px; font-size: .8em; letter-spacing: .2em; text-transform: uppercase; color: #ff7a1a; }
 .hud-bt-fight .combo span { padding: 2px 8px; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); background: rgba(255, 255, 255, .12); }
 :root.hud-scheme-light .hud-bt-fight .combo span { background: rgba(0, 0, 0, .08); }
+:root.hud-scheme-light .hud-bt-fight .combo small { color: #9c3f06; }
 .hud-bt-fight .combo .is-now { background: linear-gradient(180deg, #ffe08a, #ffb02a); color: #1a1018; }
-.hud-bt-fight .combo i { font-style: normal; opacity: .5; }
+.hud-bt-fight .combo i { font-style: normal; opacity: 1; color: color-mix(in srgb, var(--SmartThemeEmColor, currentColor) 55%, var(--hud-grey, #8a8690)); }
 .hud-bt-fight .props { display: flex; flex-wrap: wrap; gap: 4px; }
 .hud-bt-fight .props span { padding: 2px 8px; font-size: .72em; border-radius: 999px; border: 1px dashed rgba(255, 200, 120, .45); }
 .hud-bt :is(.race, .chase) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; align-items: center; font-size: .68em; }
 .hud-bt :is(.race, .chase) > span { position: relative; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #ff5a4a, #ffd166, #5fd38a); }
 .hud-bt :is(.race, .chase) > span i { position: absolute; top: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; transform: translateY(-50%); background: #fff; box-shadow: 0 0 6px #fff; }
-.hud-bt :is(.race, .chase) p { grid-column: 1 / -1; opacity: .8; }
+.hud-bt :is(.race, .chase) p { grid-column: 1 / -1; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 
 /* БОЙ · ТАКТИЧЕСКИЙ ПЛАНШЕТ — защищённый экран операции */
 .hud-bt-tac { gap: 8px; padding: 10px; border-radius: 16px; background: var(--v-surf); border: 1px solid var(--v-line); box-shadow: inset 0 0 0 4px color-mix(in srgb, #3a4a58 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 -10px 20px -14px rgba(0, 0, 0, .5), 0 8px 18px -12px rgba(0, 0, 0, .7); }
 :root.hud-scheme-light .hud-bt-tac .tok text { fill: #13202b; stroke: rgba(242, 247, 250, .9); }
 .hud-bt-tac .bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; font: 700 .7em 'JetBrains Mono', Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; padding: 0 2px; }
-.hud-bt-tac .bar .op { opacity: .55; }
+.hud-bt-tac .bar .op { opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); }
 .hud-bt-tac .led { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #5dff9a; box-shadow: 0 0 6px #5dff9a; animation: hud-sv-blink 1.6s steps(2) infinite; }
 .hud-bt-tac:is(.is-fight, .is-threat) .led { background: #ff5a4a; box-shadow: 0 0 6px #ff5a4a; }
 .hud-bt-tac .field { width: 100%; max-width: 440px; justify-self: center; height: auto; display: block; border-radius: 8px; }
 .hud-bt-tac .bg { fill: rgba(4, 14, 22, .5); } :root.hud-scheme-light .hud-bt-tac .bg { fill: rgba(255, 255, 255, .55); }
 .hud-bt-tac .grid { stroke: rgba(120, 180, 220, .13); stroke-width: .6; }
 :root.hud-scheme-light .hud-bt-tac .grid { stroke: rgba(40, 80, 110, .15); }
-.hud-bt-tac .crd { fill: rgba(140, 190, 225, .5); font: 700 calc(5.5px * var(--hud-fs, 1)) 'JetBrains Mono', monospace; text-anchor: middle; }
+.hud-bt-tac .crd { fill: #8ba2b9; font: 700 calc(5.5px * var(--hud-fs, 1)) 'JetBrains Mono', monospace; text-anchor: middle; }
 .hud-bt-tac .mid { stroke: rgba(255, 210, 120, .5); stroke-width: 1.2; stroke-dasharray: 4 4; }
 .hud-bt-tac .cover rect { fill: rgba(140, 160, 175, .35); stroke: #8aa0b0; stroke-width: 1; stroke-dasharray: 3 2; }
 .hud-bt-tac .tok .disc { stroke-width: 2; }
@@ -571,35 +646,95 @@
 @keyframes hud-bt-ping { 0% { transform: scale(.8); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
 .hud-bt-tac .compass circle { fill: rgba(13, 23, 32, .7); stroke: rgba(140, 190, 225, .5); stroke-width: 1; }
 .hud-bt-tac .compass path { fill: #8aa0b0; } .hud-bt-tac .compass .cn { fill: #ff6a5a; }
-.hud-bt-tac .compass text { fill: rgba(140, 190, 225, .85); font: 700 calc(6px * var(--hud-fs, 1)) monospace; text-anchor: middle; }
-.hud-bt-tac .lbl { fill: rgba(200, 225, 240, .6); font: 700 calc(7px * var(--hud-fs, 1)) 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
-:root.hud-scheme-light .hud-bt-tac .lbl { fill: rgba(20, 40, 60, .6); }
+:root.hud-scheme-light .hud-bt-tac .compass text { fill: #2f5570; }
+.hud-bt-tac .compass text { fill: #8cb6d5; font: 700 calc(6px * var(--hud-fs, 1)) monospace; text-anchor: middle; }
+.hud-bt-tac .lbl { fill: #afbdca; font: 700 calc(7px * var(--hud-fs, 1)) 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
+:root.hud-scheme-light .hud-bt-tac .lbl { fill: #434e5e; }
 .hud-bt-tac .lbl.r { text-anchor: end; }
-.hud-bt-tac .covers { font-size: .76em; opacity: .85; }
+.hud-bt-tac .covers { font-size: .76em; opacity: 1; }
 .hud-bt-tac .roster { display: grid; gap: 4px; }
 .hud-bt-tac .roster li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 5px 8px; border-radius: 3px; border-left: 3px solid; background: linear-gradient(90deg, rgba(255, 255, 255, .06), transparent); font: .78em 'JetBrains Mono', Consolas, monospace; }
 .hud-bt-tac .roster .s-ally { border-color: #6fb8ff; } .hud-bt-tac .roster .s-enemy { border-color: #ff6a5a; } .hud-bt-tac .roster .s-neutral { border-color: #b8b8c2; }
 .hud-bt-tac .roster b { font-family: system-ui; }
-.hud-bt-tac .roster :is(span, small) { opacity: .78; }
+.hud-bt-tac .roster :is(span, small) { opacity: 1; color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); }
 .hud-bt-tac .roster em { grid-column: 1 / -1; font-style: normal; font-size: .9em; color: #ffd166; }
 :root.hud-scheme-light .hud-bt-tac .roster em { color: #9a5a0a; }
 .hud-bt-tac .roster .ad { grid-column: 1 / -1; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #4f7cff var(--bv), rgba(127, 127, 127, .2) var(--bv)); }
+/* Файтинг и планшет — по ширине самой вкладки (.hud-cb — контейнер): на узкой
+   карточке этап и ход в разных строках, имя не обрезается, подписи не мельче 11px. */
+.hud-cb .hud-bt-fight .top small, .hud-cb .hud-bt-fight .st { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .1em; }
+.hud-cb .hud-bt-fight .top b { white-space: normal; overflow-wrap: break-word; overflow: visible; }
+.hud-cb .hud-bt-fight .top .turn b { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.2; }
+.hud-cb .hud-bt-fight .info b { line-height: 1.2; overflow-wrap: break-word; hyphens: auto; }
+.hud-cb .hud-bt-fight :is(.info small, .props span, .race), .hud-cb .hud-bt-tac .chase { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.4; }
+.hud-cb .hud-bt-fight .combo { font-size: calc(11.5px * var(--hud-fs, 1)); }
+.hud-cb .hud-bt-fight .combo span { padding-inline: 14px; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.hud-cb .hud-bt-fight .side.neutral { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.hud-cb .hud-bt-fight .combo small { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .1em; }
+.hud-cb .hud-bt :is(.race, .chase) p { font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.45; }
+.hud-cb .hud-bt-tac .bar { font-size: calc(11px * var(--hud-fs, 1)); }
+.hud-cb .hud-bt-tac .covers { font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.45; }
+/* Схема планшета: на широкой карточке — имена под жетонами, на узкой имена
+   были бы по 4–5px, поэтому в жетоне номер, а кто под номером — в списке ниже. */
+.hud-cb .hud-bt-tac .field { max-width: 600px; }
+.hud-cb .hud-bt-tac .tok text { font-size: calc(7.5px * var(--hud-fs, 1)); }
+.hud-cb .hud-bt-tac .tok text.no { display: none; fill: #fff; stroke: none; font-family: system-ui, sans-serif; font-weight: 800; }
+.hud-cb .hud-bt-tac :is(.crd, .lbl) { font-size: calc(7.5px * var(--hud-fs, 1)); }
+.hud-bt-tac .roster .no { display: none; min-width: 20px; height: 20px; place-items: center; border-radius: 50%; font: 800 calc(11px * var(--hud-fs, 1))/1 system-ui, sans-serif; color: #fff; background: #4a4a52; box-shadow: inset 0 0 0 1.5px #b8b8c2; }
+.hud-bt-tac .roster .s-ally .no { background: #1a5a8a; box-shadow: inset 0 0 0 1.5px #6fb8ff; } .hud-bt-tac .roster .s-enemy .no { background: #7a1a1a; box-shadow: inset 0 0 0 1.5px #ff6a5a; }
+.hud-cb .hud-bt-tac .roster li { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.4; }
+.hud-cb .hud-bt-tac .roster :is(b, small, em) { font-size: 1em; }
+.hud-cb .hud-bt-tac .roster b { font-size: calc(12.5px * var(--hud-fs, 1)); overflow-wrap: break-word; hyphens: auto; }
+.hud-cb .hud-bt-tac .roster .ad { margin: 3px 0; }
+.hud-cb .hud-bt-tac .roster li { grid-template-columns: minmax(min(120px, 100%), 1fr) auto; align-content: start; }
+.hud-cb .hud-bt-tac .roster li > small { grid-column: 1 / -1; }
+/* Имя длиннее 12 букв под жетоном не помещается: у схемы и в списке — номера. */
+.hud-cb .hud-bt-tac.is-num .tok :is(text.nm, .mk) { display: none; }
+.hud-cb .hud-bt-tac.is-num .tok text.no { display: inline; font-size: calc(12px * var(--hud-fs, 1)); }
+.hud-cb .hud-bt-tac.is-num .roster li { grid-template-columns: auto minmax(0, 1fr); }
+.hud-cb .hud-bt-tac.is-num .roster .no { display: grid; }
+.hud-cb .hud-bt-tac.is-num .roster :is(li > span, li > small, li > em) { grid-column: 2; }
+@container (min-width: 440px) {
+  .hud-bt-tac .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 380px) {
+  .hud-cb .hud-bt-fight .arena { grid-template-columns: minmax(0, 1fr); }
+  .hud-cb .hud-bt-fight .vs { justify-self: center; }
+  .hud-cb .hud-bt-tac .tok text.nm, .hud-cb .hud-bt-tac .compass text, .hud-cb .hud-bt-tac .crd { display: none; }
+  .hud-cb .hud-bt-tac.hud-bt .tok text.no { display: inline; font-size: calc(17px * var(--hud-fs, 1)); }
+  .hud-cb .hud-bt-tac .tok .mk { display: none; }
+  .hud-cb .hud-bt-tac .lbl { font-size: calc(14px * var(--hud-fs, 1)); letter-spacing: .04em; }
+  .hud-cb .hud-bt-tac .roster li { grid-template-columns: auto minmax(0, 1fr); }
+  .hud-cb .hud-bt-tac .roster .no { display: grid; }
+  .hud-cb .hud-bt-tac .roster b { align-self: center; }
+  .hud-cb .hud-bt-tac .roster :is(li > span, li > small, li > em) { grid-column: 2; }
+}
+@container (max-width: 240px) {
+  /* Погоня: слова по краям, полоса под ними во всю ширину. */
+  .hud-cb :is(.hud-bt-fight .race, .hud-bt-tac .chase) { grid-template-columns: minmax(0, 1fr) auto; }
+  .hud-cb :is(.hud-bt-fight .race, .hud-bt-tac .chase) > span { grid-column: 1 / -1; grid-row: 2; }
+  .hud-cb :is(.hud-bt-fight .race, .hud-bt-tac .chase) > p { grid-row: 3; }
+  .hud-cb .hud-bt-fight .top {grid-template-columns: minmax(0, 1fr) auto; }
+  .hud-cb .hud-bt-fight .top .turn { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; text-align: start; }
+  .hud-cb .hud-bt-tac.hud-bt .tok text.no { font-size: calc(20px * var(--hud-fs, 1)); }
+  .hud-cb .hud-bt-tac .lbl { font-size: calc(20px * var(--hud-fs, 1)); }
+}
 
 /* БОЙ · ШАХМАТНАЯ ПАРТИЯ — доска в резной раме */
 .hud-bt-chess { gap: 8px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--v-line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 -10px 20px -14px rgba(0, 0, 0, .5), 0 8px 18px -12px rgba(0, 0, 0, .7); background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, #e8c37a 10%, transparent), transparent 60%), var(--v-surf); }
 .hud-bt-chess .banner { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; border-bottom: 1px solid rgba(232, 195, 122, .3); padding-bottom: 4px; }
 .hud-bt-chess .banner > b { font: italic 900 1.15em Georgia, serif; letter-spacing: .06em; text-transform: uppercase; color: #e8c37a; }
-:root.hud-scheme-light .hud-bt-chess .banner > b { color: #8a5a10; }
+:root.hud-scheme-light .hud-bt-chess .banner > b { color: #6c440a; }
 .hud-bt-chess.is-threat .banner > b { color: #ff7a5a; animation: hud-bt-check 1.4s ease-in-out infinite; }
 @keyframes hud-bt-check { 0%, 100% { text-shadow: 0 0 0 transparent; } 50% { text-shadow: 0 0 10px rgba(255, 100, 60, .8); } }
-.hud-bt-chess .banner span { font: italic .8em Georgia, serif; opacity: .85; }
+.hud-bt-chess .banner span { font: italic .8em Georgia, serif; opacity: 1; }
 .hud-bt-chess .game { display: grid; grid-template-columns: minmax(0, 210px) auto; justify-content: center; gap: 12px; align-items: start; }
 .hud-bt-chess .brd { width: 100%; max-width: 210px; height: auto; display: block; }
 .hud-bt-chess .frame { fill: #3a2210; stroke: #1a0f06; stroke-width: 2; }
 .hud-bt-chess .inlay { fill: none; stroke: #c9a24e; stroke-width: 1; }
 .hud-bt-chess .lt { fill: #b08a56; } .hud-bt-chess .dk { fill: #5a391c; }
 :root.hud-scheme-light .hud-bt-chess .lt { fill: #ecd6a8; } :root.hud-scheme-light .hud-bt-chess .dk { fill: #a87a48; }
-.hud-bt-chess .crd { fill: #c9a86a; font: italic 700 calc(6px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
+.hud-bt-chess .crd { fill: #f3dfae; font: italic 700 calc(6px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
 .hud-bt-chess .pc .shadow { fill: rgba(0, 0, 0, .35); }
 .hud-bt-chess .pc path { stroke-width: .9; stroke-linejoin: round; }
 .hud-bt-chess .pc.s-ally path { fill: #f6eedc; stroke: #2a1d10; } .hud-bt-chess .pc.s-enemy path { fill: #1e1814; stroke: #d9b45a; }
@@ -620,11 +755,11 @@
 .hud-bt-chess .legend li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 6px; align-items: center; font-size: .78em; }
 .hud-bt-chess .legend svg { width: 20px; height: 20px; grid-row: span 2; }
 .hud-bt-chess .legend b { font-family: Georgia, serif; }
-.hud-bt-chess .legend small { opacity: .72; font-size: .9em; }
+.hud-bt-chess .legend small { opacity: 1; font-size: .9em; }
 .hud-bt-chess .legend .st-out { opacity: .5; text-decoration: line-through; }
-.hud-bt-chess .moves { font: italic .8em Georgia, serif; opacity: .9; display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.hud-bt-chess .moves { font: italic .8em Georgia, serif; opacity: 1; display: flex; flex-wrap: wrap; gap: 2px 10px; }
 .hud-bt-chess .moves b { color: #e8c37a; }
-:root.hud-scheme-light .hud-bt-chess .moves b { color: #8a5a10; }
+:root.hud-scheme-light .hud-bt-chess .moves b { color: #6c440a; }
 
 /* =============================================================================
    БЕРЕМЕННОСТЬ — общее
@@ -632,8 +767,8 @@
 .hud-prg.is-view { display: grid; gap: 8px; }
 .hud-pg .hd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .hud-pg .hd b { font: 800 1.12em Georgia, serif; }
-.hud-pg .hd em { font-style: normal; font-size: .7em; letter-spacing: .14em; text-transform: uppercase; opacity: .72; }
-.hud-pg .hd small { margin-left: auto; font-size: .76em; opacity: .75; }
+.hud-pg .hd em { font-style: normal; font-size: .7em; letter-spacing: .14em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, var(--SmartThemeEmColor, currentColor) 72%, var(--hud-grey, #8a8690)); }
+.hud-pg .hd small { margin-left: auto; font-size: .76em; opacity: 1; }
 .hud-pg .weeks { display: grid; grid-template-columns: repeat(40, minmax(0, 1fr)); gap: 1px; height: 7px; }
 .hud-pg .weeks i { border-radius: 1px; background: rgba(255, 255, 255, .1); }
 :root.hud-scheme-light .hud-pg .weeks i { background: rgba(0, 0, 0, .1); }
@@ -655,8 +790,8 @@
 @keyframes hud-pg-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
 .hud-pg-mobile .toy .felt { fill: hsl(calc(var(--i) * 38 + 330) 65% 72%); stroke: hsl(calc(var(--i) * 38 + 330) 45% 40%); stroke-width: .8; }
 .hud-pg-mobile .toy .stitch { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: .6; stroke-dasharray: 1.2 1.4; transform: scale(.8); }
-.hud-pg-mobile .toy .m { fill: rgba(240, 230, 210, .65); font: 700 calc(5.5px * var(--hud-fs, 1)) system-ui; text-anchor: middle; }
-:root.hud-scheme-light .hud-pg-mobile .toy .m { fill: rgba(40, 30, 20, .6); }
+.hud-pg-mobile .toy .m { fill: #ccc4bb; font: 700 calc(5.5px * var(--hud-fs, 1)) system-ui; text-anchor: middle; }
+:root.hud-scheme-light .hud-pg-mobile .toy .m { fill: #4f4846; }
 .hud-pg-mobile .toy.todo .felt { fill: none; stroke: rgba(240, 230, 210, .45); stroke-dasharray: 2 2; }
 :root.hud-scheme-light .hud-pg-mobile .toy.todo .felt { stroke: rgba(60, 40, 50, .72); stroke-width: 1; }
 /* Текущий месяц: жёлтое на светлом не видно — тот же тёплый тон, что у цифры месяца. */
@@ -723,7 +858,7 @@
 .hud-pg-sprout .can { width: 26px; height: auto; margin-bottom: 2px; }
 .hud-pg-sprout .can :is(.tank, .spout) { fill: #6a9ac8; stroke: #2a4a6a; stroke-width: 1; } .hud-pg-sprout .can .handle { fill: none; stroke: #2a4a6a; stroke-width: 2; }
 .hud-pg-sprout .ruler { position: relative; height: 86px; margin-bottom: 4px; display: flex; flex-direction: column; justify-content: space-between; border-left: 2px solid rgba(240, 230, 200, .5); padding-left: 3px; }
-.hud-pg-sprout .ruler small { font: 700 .56em 'JetBrains Mono', monospace; opacity: .8; line-height: 1; color: #f0e6c8; }
+.hud-pg-sprout .ruler small { font: 700 .56em 'JetBrains Mono', monospace; opacity: 1; line-height: 1; color: color-mix(in srgb, #f0e6c8 80%, var(--hud-grey, #8a8690)); }
 :root.hud-scheme-light .hud-pg-sprout .ruler { border-color: rgba(60, 50, 30, .5); }
 :root.hud-scheme-light .hud-pg-sprout .ruler small { color: #3a3020; }
 .hud-pg-sprout .ruler i { position: absolute; left: -6px; bottom: calc(var(--p) * 100%); width: 10px; height: 2px; background: #ffd166; box-shadow: 0 0 6px #ffd166; }
@@ -740,38 +875,150 @@
    ========================================================================= */
 
 /* Таймлайн: линейка суток. */
-.hud-tl-ruler { display: grid; gap: 10px; }
-.hud-tl-ruler .scale { position: relative; display: flex; justify-content: space-between; height: 22px; margin: 0 4px; border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-  background: repeating-linear-gradient(90deg, color-mix(in srgb, currentColor 22%, transparent) 0 1px, transparent 1px calc(100% / 24)) left bottom / 100% 5px no-repeat; }
-.hud-tl-ruler .scale span { font: 600 .62em/1 'JetBrains Mono', Consolas, monospace; opacity: .45; translate: -50% 0; }
-.hud-tl-ruler .scale span:first-child { translate: 0 0; } .hud-tl-ruler .scale span:last-of-type { translate: 0 0; }
-.hud-tl-ruler .mk { position: absolute; bottom: -4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--hud-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--hud-accent) 25%, transparent); }
-.hud-tl-ruler ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.hud-tl-ruler li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; align-items: baseline; }
-.hud-tl-ruler time { font: 600 .78em 'JetBrains Mono', Consolas, monospace; color: var(--hud-accent); }
-.hud-tl-ruler li p { margin: 0; font-size: .92em; line-height: 1.4; overflow-wrap: anywhere; }
+/* Рулетка: сверху линейка суток, под ней вытянутая лента с делениями по
+   четверти часа, внизу корпус с длиной всего дня. Лента — тон темы. */
+.hud-tl-ruler { --tape: color-mix(in srgb, var(--hud-accent) 26%, #1b1822); --tape-lo: color-mix(in srgb, var(--hud-accent) 14%, #121017); --tape-ink: color-mix(in srgb, var(--hud-accent) 35%, #fff); --tw: 48px; display: grid; gap: 8px; }
+:root.hud-scheme-light .hud-tl-ruler { --tape: color-mix(in srgb, var(--hud-accent) 22%, #fff); --tape-lo: color-mix(in srgb, var(--hud-accent) 34%, #fff); --tape-ink: color-mix(in srgb, var(--hud-accent) 40%, #000); }
+.hud-tl-ruler .scale { position: relative; height: 24px; border-radius: 5px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 0 0 1px color-mix(in srgb, var(--tape-ink) 22%, transparent);
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--tape-ink) 80%, transparent) 0 1px, transparent 1px calc((100% - 1px) / 4)) left top / 100% 13px no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--tape-ink) 42%, transparent) 0 1px, transparent 1px calc((100% - 1px) / 24)) left top / 100% 7px no-repeat,
+    linear-gradient(90deg, rgba(0, 0, 0, .34) 0 25%, transparent 25% 91.6%, rgba(0, 0, 0, .34) 91.6%), linear-gradient(180deg, var(--tape), var(--tape-lo)); }
+:root.hud-scheme-light .hud-tl-ruler .scale { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--tape-ink) 80%, transparent) 0 1px, transparent 1px calc((100% - 1px) / 4)) left top / 100% 13px no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--tape-ink) 42%, transparent) 0 1px, transparent 1px calc((100% - 1px) / 24)) left top / 100% 7px no-repeat,
+    linear-gradient(90deg, rgba(40, 50, 90, .16) 0 25%, transparent 25% 91.6%, rgba(40, 50, 90, .16) 91.6%), linear-gradient(180deg, var(--tape), var(--tape-lo)); }
+.hud-tl-ruler .run { position: absolute; bottom: 0; height: 9px; overflow: hidden; background: color-mix(in srgb, var(--hud-accent) 45%, transparent); }
+.hud-tl-ruler .run::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent); translate: -100% 0; animation: hud-tl-measure 2.6s ease-in-out infinite; }
+@keyframes hud-tl-measure { 0% { translate: -100% 0; } 70%, 100% { translate: 250% 0; } }
+.hud-tl-ruler .mk { position: absolute; bottom: 0; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px 2px 0 0; background: var(--hud-accent); box-shadow: 0 0 0 1px var(--tape-lo); transition: height .25s, background-color .25s; }
+.hud-tl-ruler .mk.is-zero { height: 24px; background: var(--tape-ink); }
+.hud-tl-ruler .nums { display: flex; justify-content: space-between; padding: 3px 1px 0; font: 600 calc(11px * var(--hud-fs, 1))/1 'JetBrains Mono', Consolas, monospace; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
+.hud-tl-ruler .nums span { flex: 0 0 0; display: flex; justify-content: center; white-space: nowrap; }
+.hud-tl-ruler .nums span:first-child { justify-content: flex-start; } .hud-tl-ruler .nums span:last-child { justify-content: flex-end; }
+.hud-tl-ruler .hint { margin: 0; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
+.hud-tl-ruler ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.hud-tl-ruler li { position: relative; display: grid; grid-template-columns: var(--tw) minmax(0, 1fr); column-gap: 10px; align-items: start; }
+.hud-tl-ruler li[data-m] { cursor: pointer; }
+.hud-tl-ruler li:focus-visible { outline: 2px solid var(--hud-accent); outline-offset: 2px; border-radius: 6px; }
+/* Сама лента — под каждой строкой, без разрывов; у первой загнут зацеп. */
+.hud-tl-ruler li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--tw); background: linear-gradient(90deg, var(--tape-lo), var(--tape) 22% 78%, var(--tape-lo)); box-shadow: inset 1px 0 0 color-mix(in srgb, var(--tape-ink) 22%, transparent), inset -1px 0 0 color-mix(in srgb, var(--tape-ink) 22%, transparent); }
+.hud-tl-ruler li:first-child { margin-top: 4px; }
+.hud-tl-ruler li:first-child::before { border-top: 4px solid #a9adb8; top: -4px; border-radius: 3px 3px 0 0; }
+.hud-tl-ruler time { position: relative; z-index: 1; display: block; padding: 4px 0; text-align: center; white-space: nowrap; font: 700 calc(12px * var(--hud-fs, 1))/1.3 'JetBrains Mono', Consolas, monospace; color: var(--tape-ink); background: color-mix(in srgb, var(--hud-accent) 26%, transparent); box-shadow: inset 0 1px 0 var(--hud-accent); transition: background-color .25s; }
+.hud-tl-ruler .ev { min-width: 0; padding: 3px 0 4px; border-top: 1px solid color-mix(in srgb, var(--hud-accent) 45%, transparent); margin-left: -10px; padding-left: 10px; }
+.hud-tl-ruler li p { margin: 0; line-height: 1.4; overflow-wrap: break-word; }
+.hud-tl-ruler .rel { display: block; font: 700 calc(11px * var(--hud-fs, 1))/1.4 'JetBrains Mono', Consolas, monospace; color: color-mix(in srgb, var(--hud-accent) 45%, var(--hud-text, #fff)); }
+.hud-tl-ruler .rel[hidden] { display: none; }
+.hud-tl-ruler li.is-zero time { background: var(--tape-ink); color: var(--tape-lo); }
+/* Промежуток: деление — четверть часа (5px), длинное деление — целый час. */
+.hud-tl-ruler .gap { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: var(--tw) minmax(0, 1fr); column-gap: 10px; align-items: center; min-height: 22px; }
+.hud-tl-ruler .ticks { display: block; height: calc(var(--q) * 5px); background:
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--tape-ink) 75%, transparent) 0 1px, transparent 1px 20px) 0 calc(var(--h) * 5px) / 26px 100% no-repeat,
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--tape-ink) 50%, transparent) 0 1px, transparent 1px 5px) 0 0 / 12px 100% no-repeat; }
+.hud-tl-ruler .gap small { position: relative; padding-left: 12px; font: 600 calc(11px * var(--hud-fs, 1))/1.3 'JetBrains Mono', Consolas, monospace; opacity: 1; }
+/* Размерная линия со стрелками — как на чертеже. */
+.hud-tl-ruler .gap small::before { content: ''; position: absolute; left: 1px; top: 50%; width: 1px; height: calc(max(var(--q) * 5px, 18px) - 4px); translate: 0 -50%; background: currentColor; opacity: .7; }
+.hud-tl-ruler .gap small::after { content: ''; position: absolute; left: -2px; top: 50%; width: 7px; height: calc(max(var(--q) * 5px, 18px) - 4px); translate: 0 -50%; opacity: .7; background: conic-gradient(from 153deg at 50% 0, currentColor 54deg, transparent 0) top / 7px 5px no-repeat, conic-gradient(from -27deg at 50% 100%, currentColor 54deg, transparent 0) bottom / 7px 5px no-repeat; }
+.hud-tl-ruler .gap.is-cut .ticks { -webkit-mask: linear-gradient(#000 0 36%, transparent 36% 64%, #000 64%); mask: linear-gradient(#000 0 36%, transparent 36% 64%, #000 64%); }
+.hud-tl-ruler .gap.is-cut::before { content: ''; position: absolute; z-index: 1; left: -2px; width: calc(var(--tw) + 4px); top: 50%; height: 9px; translate: 0 -50%; background: var(--hud-card-bg-solid, #211d29); clip-path: polygon(0 45%, 17% 0, 33% 45%, 50% 0, 67% 45%, 83% 0, 100% 45%, 100% 100%, 83% 55%, 67% 100%, 50% 55%, 33% 100%, 17% 55%, 0 100%); }
+:root.hud-scheme-light .hud-tl-ruler .gap.is-cut::before { background: #fff; }
+/* Корпус рулетки: лента выходит из него, в окошке — длина дня. */
+.hud-tl-ruler ol + .case { margin-top: -8px; }
+.hud-tl-ruler .case { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 12px 9px 8px; border-radius: 6px 16px 14px 14px; color: var(--tape-ink); background: linear-gradient(160deg, var(--tape), var(--tape-lo) 70%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px color-mix(in srgb, var(--tape-ink) 25%, transparent), 0 6px 12px -8px rgba(0, 0, 0, .8); }
+.hud-tl-ruler .case i { flex: none; width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle, var(--tape-lo) 0 4px, var(--tape-ink) 4px 5.5px, transparent 5.5px), repeating-radial-gradient(circle, color-mix(in srgb, var(--hud-accent) 70%, transparent) 0 1px, transparent 1px 3px), var(--tape-lo); box-shadow: 0 0 0 2px color-mix(in srgb, var(--hud-accent) 60%, var(--tape-lo)); }
+.hud-tl-ruler .case span { display: grid; min-width: 0; }
+.hud-tl-ruler .case :is(b, small) { color: inherit; }
+.hud-tl-ruler .case small { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.25; opacity: 1; overflow-wrap: break-word; }
+.hud-tl-ruler .case b { font: 700 calc(14px * var(--hud-fs, 1))/1.3 'JetBrains Mono', Consolas, monospace; }
+@media (hover: hover) and (pointer: fine) { .hud-tl-ruler li[data-m]:not(.is-zero):hover time { background: color-mix(in srgb, var(--hud-accent) 48%, transparent); } }
 
 /* Эмоции: градиент. */
 .hud-em-grad { display: grid; gap: 12px; }
 .hud-em-grad section { display: grid; gap: 6px; }
-.hud-em-grad header { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.hud-em-grad header b { font-size: .9em; letter-spacing: .04em; }
-.hud-em-grad .now { margin-left: auto; font-size: .82em; color: var(--dm, var(--hud-accent)); text-align: right; overflow-wrap: anywhere; }
-.hud-em-grad .band { position: relative; height: 8px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, currentColor 8%, transparent); }
-.hud-em-grad .band i { position: absolute; top: -4px; bottom: -4px; width: 46%; translate: -50% 0; background: radial-gradient(closest-side, var(--dm, #888), transparent); filter: blur(2px); }
+.hud-em-grad header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; }
+.hud-em-grad header b { font-size: .9em; letter-spacing: .04em; overflow-wrap: break-word; }
+.hud-em-grad .now { margin-left: auto; font-size: .82em; color: var(--dm, var(--hud-accent)); text-align: right; overflow-wrap: break-word; }
+/* Полоса: пятна цвета, поверх — две волны навстречу друг другу (выше гребня цвет
+   приглушён, ниже — чистый) и поплавки-настроения на своих местах. */
+.hud-em-grad .band { position: relative; isolation: isolate; height: 28px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, currentColor 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent), inset 0 5px 9px rgba(0,0,0,.28); }
+.hud-em-grad .band i { position: absolute; z-index: -1; left: calc(var(--x) * 100%); top: -22px; bottom: -22px; width: max(46%, 70px); translate: -50% 0; background: radial-gradient(closest-side, var(--dm, #888) 12%, transparent); }
+.hud-em-grad .waves { position: absolute; inset: 0 auto 0 0; width: 200%; height: 100%; }
+.hud-em-grad .waves path { fill: rgba(14, 9, 20, .26); }
+.hud-em-grad .waves .front { fill: rgba(14, 9, 20, .3); stroke: rgba(255,255,255,.34); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.hud-em-grad .waves .back { animation: hud-em-tide 15s linear infinite reverse; }
+.hud-em-grad .waves .front { animation: hud-em-tide 9s linear infinite; }
+@keyframes hud-em-tide { to { transform: translateX(-50%); } }
+.hud-em-grad .band b { --s: clamp(5px, calc(110px / var(--n, 1)), 10px); position: absolute; left: calc(14px + (100% - 28px) * var(--x)); top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff 0 12%, color-mix(in srgb, var(--dm, #888) 72%, #fff) 34%, var(--dm, #888) 72%);
+  box-shadow: 0 0 0 1.5px rgba(12, 8, 18, .6), 0 3px 4px rgba(0,0,0,.4); animation: hud-em-float 3.2s ease-in-out calc(var(--i) * -.45s) infinite; }
+.hud-em-grad .band b.is-last { --s: 14px; box-shadow: 0 0 0 1.5px rgba(12, 8, 18, .6), 0 0 0 3px color-mix(in srgb, var(--dm, #888) 60%, #fff), 0 0 12px var(--dm, #888); }
+@keyframes hud-em-float { 0%, 100% { transform: translateY(-2.5px); } 50% { transform: translateY(3px); } }
+:root.hud-scheme-light .hud-em-grad .waves path { fill: rgba(255,255,255,.26); }
+:root.hud-scheme-light .hud-em-grad .now { color: color-mix(in srgb, var(--dm, #333) 45%, #14080f); }
+:root.hud-scheme-light .hud-em-grad .band { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent), inset 0 4px 7px rgba(60,40,70,.16); }
 .hud-em-grad ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: .78em; }
 .hud-em-grad li { display: inline-flex; align-items: baseline; gap: 5px; min-width: 0; }
 .hud-em-grad li::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--dm, #888); translate: 0 -1px; }
-.hud-em-grad li time { font-family: 'JetBrains Mono', Consolas, monospace; opacity: .55; }
+.hud-em-grad li time { font-family: 'JetBrains Mono', Consolas, monospace; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); }
 
 /* Отношения: оглавление. */
-.hud-rl-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-.hud-rl-toc li { display: grid; gap: 1px; }
-.hud-rl-toc .row { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
-.hud-rl-toc .row b { flex: none; max-width: 60%; font-weight: 600; overflow-wrap: anywhere; }
-.hud-rl-toc .dots { flex: 1; min-width: 12px; height: 1px; border-bottom: 1.5px dotted color-mix(in srgb, currentColor 35%, transparent); translate: 0 -3px; }
-.hud-rl-toc .row em { flex: none; font-style: normal; font-size: .78em; letter-spacing: .06em; text-transform: lowercase; color: var(--rc, var(--hud-accent)); }
-.hud-rl-toc small { padding-left: 2px; font-size: .8em; line-height: 1.35; opacity: .62; overflow-wrap: anywhere; }
+/* Страница содержания: двойная рамка, части с римскими цифрами, на полях —
+   ленточки-закладки. Широко — разворот в две колонки со сгибом. */
+.hud-rl-toc { container: hud-toc / inline-size; font-family: Georgia, 'Times New Roman', serif; }
+.hud-rl-toc .page {
+  --edge: color-mix(in srgb, var(--hud-accent) 45%, transparent);
+  padding: 14px 14px 12px; border-radius: 4px; border: 1px solid var(--edge); outline: 1px solid color-mix(in srgb, var(--hud-accent) 20%, transparent); outline-offset: -5px;
+  background: linear-gradient(170deg, color-mix(in srgb, var(--hud-accent) 9%, transparent), color-mix(in srgb, var(--hud-accent) 3%, transparent));
+}
+.hud-rl-toc section { break-inside: avoid; }
+.hud-rl-toc section + section { margin-top: 14px; }
+.hud-rl-toc h4 { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin: 0 0 6px; padding: 0; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); letter-spacing: .14em; text-transform: uppercase; text-align: center; color: color-mix(in srgb, var(--rc, var(--hud-accent)) 65%, var(--ink-hi, #fff)); }
+.hud-rl-toc h4 i { font-style: normal; font-size: calc(17px * var(--hud-fs, 1)); letter-spacing: .02em; }
+.hud-rl-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.hud-rl-toc li { min-width: 0; }
+.hud-rl-toc details { margin: 0; padding: 0; border: 0; background: none; }
+.hud-rl-toc :is(summary, .flat) { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; align-items: start; padding: 6px 0; }
+/* Буквица: первая буква имени в рамке, ленточка-закладка висит под ней. */
+.hud-rl-toc .cap { grid-row: 1 / 3; position: relative; display: grid; place-items: center; width: 34px; height: 34px; box-sizing: border-box; border-radius: 3px; font-style: normal; font-weight: 700; font-size: calc(21px * var(--hud-fs, 1)); line-height: 1; color: color-mix(in srgb, var(--rc) 38%, var(--ink-hi, #fff));
+  background: radial-gradient(circle at 0 0, color-mix(in srgb, var(--rc) 55%, transparent) 5px, transparent 5.5px), radial-gradient(circle at 100% 0, color-mix(in srgb, var(--rc) 55%, transparent) 5px, transparent 5.5px), radial-gradient(circle at 0 100%, color-mix(in srgb, var(--rc) 55%, transparent) 5px, transparent 5.5px), radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--rc) 55%, transparent) 5px, transparent 5.5px), color-mix(in srgb, var(--rc) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rc) 70%, transparent); box-shadow: inset 0 0 0 2px transparent, inset 0 0 0 3px color-mix(in srgb, var(--rc) 32%, transparent); }
+.hud-rl-toc summary { list-style: none; cursor: pointer; border-radius: 3px; -webkit-tap-highlight-color: transparent; }
+.hud-rl-toc summary::-webkit-details-marker { display: none; }
+.hud-rl-toc summary::before, .hud-rl-toc summary::after { content: none; }
+.hud-rl-toc .rib { position: absolute; left: 12px; top: 38px; width: 10px; height: 13px; background: linear-gradient(90deg, color-mix(in srgb, var(--rc) 70%, #000), var(--rc) 35%, color-mix(in srgb, var(--rc) 82%, #000)); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 5px), 0 100%); transform-origin: 50% 0; transition: height .3s cubic-bezier(.2, 0, 0, 1); }
+.hud-rl-toc details[open] .rib { height: calc(100% - 42px); min-height: 13px; }
+.hud-rl-toc .row { grid-column: 2; display: block; min-width: 0; line-height: 1.3; }
+.hud-rl-toc .row b { flex: 0 1 auto; min-width: 0; font-weight: 700; font-size: 1.02em; overflow-wrap: break-word; }
+/* Кто он — подзаголовком под именем: капителью, с тающей чертой до края. */
+.hud-rl-toc .to { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.hud-rl-toc .to::after { content: ''; flex: 1; min-width: 8px; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--rc) 70%, transparent), transparent); }
+.hud-rl-toc .row em { flex: 0 1 auto; font-style: normal; font-variant-caps: small-caps; font-size: max(.95em, calc(12.5px * var(--hud-fs, 1))); letter-spacing: .06em; line-height: 1.2; text-transform: lowercase; color: color-mix(in srgb, var(--rc, var(--hud-accent)) 62%, var(--ink-hi, #fff)); }
+/* Закрыто — одна строка с многоточием, открыто — весь текст вокруг портрета. */
+.hud-rl-toc .txt { grid-column: 2; min-width: 0; display: block; margin-top: 2px; font-size: max(.88em, calc(11.5px * var(--hud-fs, 1))); line-height: 1.45; color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); overflow-wrap: break-word; }
+.hud-rl-toc details:not([open]) .txt { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hud-rl-toc details:not([open]) .txt > .hud-v-face { display: none; }
+.hud-rl-toc details[open] .txt { display: flow-root; color: inherit; }
+.hud-rl-toc details[open] .txt > .hud-v-face { float: left; width: 38px; height: 38px; margin: 4px 9px 2px 0; border-radius: 4px; font-family: inherit; font-size: calc(15px * var(--hud-fs, 1)); }
+.hud-rl-toc summary:focus-visible { outline: 2px solid var(--rc); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-rl-toc summary:hover { background: linear-gradient(90deg, color-mix(in srgb, var(--rc) 14%, transparent), transparent); }
+  .hud-rl-toc details:not([open]) summary:hover .rib { height: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) { .hud-rl-toc .rib { animation: hud-rl-rib 2.2s ease-in-out infinite; } }
+@keyframes hud-rl-rib { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(5deg); } 70% { transform: rotate(-4deg); } }
+@container hud-toc (min-width: 400px) {
+  .hud-rl-toc .page { padding: 16px 20px 14px; }
+  .hud-rl-toc .page.is-spread { columns: 2; column-gap: 36px; column-rule: 1px solid color-mix(in srgb, var(--hud-accent) 28%, transparent); }
+}
+@container hud-toc (max-width: 200px) {
+  .hud-rl-toc .row em { letter-spacing: 0; overflow-wrap: normal; hyphens: auto; }
+  .hud-rl-toc .to::after { display: none; }
+  .hud-rl-toc .page { padding: 12px 9px 9px 8px; }
+  .hud-rl-toc :is(summary, .flat) { grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; }
+  .hud-rl-toc .cap { width: 28px; height: 28px; font-size: calc(17px * var(--hud-fs, 1)); }
+  .hud-rl-toc .rib { left: 9px; top: 32px; }
+  .hud-rl-toc details[open] .txt > .hud-v-face { float: none; display: inline-grid; vertical-align: middle; width: 26px; height: 26px; margin: 2px 6px 2px 0; font-size: calc(11px * var(--hud-fs, 1)); }
+}
 
 /* Граф: матрица. */
 .hud-gr-matrix { display: grid; gap: 8px; }
@@ -780,7 +1027,7 @@
 .hud-gr-matrix table { width: 100%; max-width: calc(96px + var(--n, 6) * 28px); table-layout: fixed; border-collapse: collapse; margin: 0 auto; font-size: .78em; }
 .hud-gr-matrix col.c-name { width: 30%; } /* min(px, %) у колонок таблицы браузер не считает */
 /* Рамки и цвет у th/td ставит тема Таверны — здесь свои. */
-.hud-gr-matrix th { padding: 3px 4px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .75; color: inherit; background: none; border: 0; }
+.hud-gr-matrix th { padding: 3px 4px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 1; color: inherit; background: none; border: 0; }
 .hud-gr-matrix thead th, .hud-gr-matrix tr:first-child th { font-family: 'JetBrains Mono', Consolas, monospace; font-size: .9em; text-align: center; }
 .hud-gr-matrix th[scope="row"] { text-align: right; }
 .hud-gr-matrix th .ini.has-img { display: inline-block; width: 20px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; font-size: 0; vertical-align: middle; box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent); }
@@ -789,12 +1036,39 @@
 .hud-gr-matrix td { height: 22px; padding: 0; text-align: center; background: transparent; border: 1px solid color-mix(in srgb, currentColor 9%, transparent); }
 .hud-gr-matrix td.self { background: repeating-linear-gradient(45deg, color-mix(in srgb, currentColor 8%, transparent) 0 2px, transparent 2px 5px); }
 .hud-gr-matrix td i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--rc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--rc) 22%, transparent); vertical-align: middle; }
+.hud-gr-matrix { container: hud-matrix / inline-size; }
+.hud-gr-matrix table { font-size: calc(11px * var(--hud-fs, 1)); max-width: calc(116px + var(--n, 6) * 28px); }
+/* Имя слева — целиком, длинное в две строки. */
+.hud-gr-matrix col.c-name { width: 108px; }
+.hud-gr-matrix th[scope="row"] { white-space: normal; overflow: visible; overflow-wrap: break-word; line-height: 1.2; }
+@container hud-matrix (max-width: 340px) { .hud-gr-matrix col.c-name { width: 80px; } }
+.hud-gr-matrix tr:first-child th { font-size: calc(11px * var(--hud-fs, 1)); }
+/* Узко (или людей больше, чем помещается столбцов): строка матрицы — имя целиком
+   и под ним кружки связей с инициалами, пустые клетки не показаны. */
+@container hud-matrix (max-width: 200px) {
+  .hud-gr-matrix :is(table, tbody) { display: block; max-width: none; }
+  .hud-gr-matrix colgroup, .hud-gr-matrix tr:first-child, .hud-gr-matrix td { display: none; }
+  .hud-gr-matrix tr { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 6px 0; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+  .hud-gr-matrix th[scope="row"] { display: block; flex: 1 0 100%; width: auto; padding: 0; text-align: start; white-space: normal; overflow: visible; overflow-wrap: break-word; }
+  .hud-gr-matrix td[data-ga] { display: block; width: auto; height: auto; border: 0; border-radius: 12px; }
+  .hud-gr-matrix td[data-ga] i { display: grid; place-items: center; width: auto; min-width: 26px; height: 24px; padding: 0 6px; border-radius: 12px; background: color-mix(in srgb, var(--rc) 26%, #17131d); box-shadow: inset 0 0 0 1.5px var(--rc); color: #fff; font: 700 calc(11px * var(--hud-fs, 1))/1 'JetBrains Mono', Consolas, monospace; }
+  .hud-gr-matrix td[data-ga] i::after { content: attr(data-ini); }
+}
+@container hud-matrix (max-width: 340px) {
+  .hud-gr-matrix.is-crowd :is(table, tbody) { display: block; max-width: none; }
+  .hud-gr-matrix.is-crowd :is(colgroup, tr:first-child, td) { display: none; }
+  .hud-gr-matrix.is-crowd tr { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 6px 0; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+  .hud-gr-matrix.is-crowd th[scope="row"] { display: block; flex: 1 0 100%; width: auto; padding: 0; text-align: start; white-space: normal; overflow: visible; overflow-wrap: break-word; }
+  .hud-gr-matrix.is-crowd td[data-ga] { display: block; width: auto; height: auto; border: 0; border-radius: 12px; }
+  .hud-gr-matrix.is-crowd td[data-ga] i { display: grid; place-items: center; width: auto; min-width: 26px; height: 24px; padding: 0 6px; border-radius: 12px; background: color-mix(in srgb, var(--rc) 26%, #17131d); box-shadow: inset 0 0 0 1.5px var(--rc); color: #fff; font: 700 calc(11px * var(--hud-fs, 1))/1 'JetBrains Mono', Consolas, monospace; }
+  .hud-gr-matrix.is-crowd td[data-ga] i::after { content: attr(data-ini); }
+}
 
 /* Бой: сводка. */
 .hud-bt-sheet { display: grid; gap: 8px; }
 .hud-bt-sheet header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-bottom: 6px; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
 .hud-bt-sheet header b { font-size: .8em; letter-spacing: .14em; text-transform: uppercase; color: var(--hud-accent); }
-.hud-bt-sheet header > span { font-size: .8em; opacity: .7; }
+.hud-bt-sheet header > span { font-size: .8em; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-bt-sheet ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .hud-bt-sheet li { display: grid; grid-template-columns: 8px minmax(0, auto) minmax(40px, 1fr) auto; align-items: center; gap: 3px 8px; }
 .hud-bt-sheet li .side { width: 8px; height: 8px; border-radius: 50%; background: #9aa0ab; }
@@ -804,13 +1078,13 @@
 .hud-bt-sheet .hp { height: 3px; border-radius: 2px; background: color-mix(in srgb, currentColor 14%, transparent); overflow: hidden; }
 .hud-bt-sheet .hp i { display: block; height: 100%; width: var(--bv); background: color-mix(in srgb, var(--hud-accent) 80%, #fff); }
 .hud-bt-sheet li.st-out { opacity: .5; } .hud-bt-sheet li.st-out b { text-decoration: line-through; }
-.hud-bt-sheet li em { font-style: normal; font-size: .76em; opacity: .7; }
-.hud-bt-sheet li small { grid-column: 2 / -1; font-size: .76em; opacity: .55; }
+.hud-bt-sheet li em { font-style: normal; font-size: .76em; opacity: 1; color: color-mix(in srgb, var(--SmartThemeEmColor, currentColor) 70%, var(--hud-grey, #8a8690)); }
+.hud-bt-sheet li small { grid-column: 2 / -1; font-size: .76em; opacity: 1; }
 .hud-bt-sheet .line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; font-size: .74em; }
 .hud-bt-sheet .line > span { position: relative; height: 1px; background: color-mix(in srgb, currentColor 30%, transparent); }
 .hud-bt-sheet .line > span i { position: absolute; top: -4px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--hud-accent); }
-.hud-bt-sheet .line small { opacity: .55; }
-.hud-bt-sheet .line p { grid-column: 1 / -1; margin: 0; opacity: .75; }
+.hud-bt-sheet .line small { opacity: 1; }
+.hud-bt-sheet .line p { grid-column: 1 / -1; margin: 0; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 
 /* Беременность: неделя. */
 .hud-pg-week { display: grid; gap: 6px; }
@@ -821,15 +1095,26 @@
 .hud-pg-week .ring path { stroke: color-mix(in srgb, currentColor 22%, transparent); stroke-width: 1; }
 .hud-pg-week .ring path.on { stroke: var(--hud-accent); }
 .hud-pg-week .ring text { fill: currentColor; text-anchor: middle; font: 600 calc(20px * var(--hud-fs, 1)) Georgia, serif; }
-.hud-pg-week .ring text.u { font: 600 calc(7px * var(--hud-fs, 1)) system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: .55; }
+.hud-pg-week .ring text.u { font: 600 calc(7px * var(--hud-fs, 1)) system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); }
 .hud-pg-week .meta { display: grid; gap: 3px; min-width: 0; }
-.hud-pg-week .meta em { font-style: normal; font-size: .74em; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
-.hud-pg-week .meta small { font-size: .84em; opacity: .75; }
+.hud-pg-week .meta em { font-style: normal; font-size: .74em; letter-spacing: .14em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 65%, var(--hud-grey, #8a8690)); }
+.hud-pg-week .meta small { font-size: .84em; opacity: 1; }
 .hud-pg-week .meta b { font-size: .86em; font-weight: 600; }
 .hud-pg-week .meta b.is-soon { color: var(--hud-accent); }
 .hud-pg-week p { margin: 0; font-size: .86em; line-height: 1.4; overflow-wrap: anywhere; }
 .hud-pg-week .size b { color: var(--hud-accent); }
-.hud-pg-week .size small, .hud-pg-week .next { opacity: .7; }
+.hud-pg-week .size small, .hud-pg-week .next { opacity: 1; }
+/* Узкая карточка: рядом с кольцом нет места на «жизнеспособность» и дату —
+   кольцо по центру, подписи под ним на всю ширину. */
+.hud-pg-week .top { flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
+.hud-pg-week .ring { width: 92px; height: 92px; }
+.hud-pg-week .ring text { font-size: calc(19px * var(--hud-fs, 1)); }
+.hud-pg-week .ring text.u { font-size: calc(9.6px * var(--hud-fs, 1)); letter-spacing: .06em; opacity: 1; }
+.hud-pg-week .meta { flex: 1 1 105px; }
+.hud-pg-week .meta em { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .1em; opacity: 1; }
+.hud-pg-week .meta :is(b, small) { line-height: 1.35; }
+.hud-pg-week .size small { font-size: calc(11.5px * var(--hud-fs, 1)); }
+.hud-pg-week p { overflow-wrap: break-word; hyphens: auto; }
 
 /* ГРАФ — кто с кем: подсветка по нажатию и под мышью (events.js, фокусВидаГрафа).
    is-on — выбранное и всё, что с ним связано; is-me — сам выбранный человек;
@@ -880,6 +1165,55 @@
 .hud-gr-loom .weft.is-on { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 0 0 1.5px rgba(255, 255, 255, .7), 0 0 12px -2px var(--rc); z-index: 1; }
 .hud-gr-loom .spool.is-on b { color: var(--v-acc); }
 .hud-gr-loom .spool.is-me i { box-shadow: 0 0 0 2px var(--v-acc); }
+/* Подпись полосы целиком, в несколько строк, если не входит в одну. */
+.hud-gr-loom .wl { width: max-content; margin-block: 2px; border-radius: 10px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.3; white-space: normal; text-align: center; overflow-wrap: break-word; background: color-mix(in srgb, var(--rc) 48%, #14101a); }
+/* От пяти человек имена стоят в два яруса: соседние не сталкиваются. */
+.hud-gr-loom.is-tiers .spool { align-content: start; }
+.hud-gr-loom.is-tiers .spool .full { display: block; }
+.hud-gr-loom.is-tiers .spool b { max-width: 200%; }
+.hud-gr-loom.is-tiers .spool:nth-child(even) .full { margin-top: 1.25em; }
+/* Длинное имя — в две строки, второй ярус тогда ниже. */
+.hud-gr-loom.is-long .spool { align-content: start; }
+.hud-gr-loom.is-long .spool b { overflow: visible; white-space: normal; text-align: center; line-height: 1.15; }
+.hud-gr-loom.is-long .spool .full { max-width: 80px; overflow-wrap: break-word; }
+.hud-gr-loom.is-long.is-tiers .spool:nth-child(even) .full { margin-top: 2.4em; }
+@container (max-width: 700px) {
+  .hud-gr-loom.is-crowd .spool .full { display: none; }
+  .hud-gr-loom.is-crowd .spool .ini { display: inline; }
+}
+@container (max-width: 460px) { .hud-gr-loom.is-many .spool .full { display: none; } }
+/* Узкое полотно: нити основы встали бы гуще букв. Катушки — россыпью с полными
+   именами, каждая связь — своя тканая тесьма от имени к имени, подпись под ней. */
+.hud-gr-loom .knot b { display: none; }
+@container (max-width: 200px) {
+  .hud-gr-loom .spools { display: flex; flex-wrap: wrap; gap: 5px 10px; padding: 8px 8px 6px; }
+  .hud-gr-loom .spool { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; }
+  .hud-gr-loom .spool i { flex: none; }
+  .hud-gr-loom.hud-gr-loom .spool b { width: auto; max-width: none; min-width: 0; white-space: normal; overflow-wrap: break-word; }
+  .hud-gr-loom.hud-gr-loom.hud-gr-loom .spool .full { display: inline; margin: 0; max-width: none; }
+  .hud-gr-loom.is-long .spool b { text-align: start; }
+  .hud-gr-loom.hud-gr-loom .spool .ini { display: none; }
+  .hud-gr-loom .cloth { display: flex; flex-direction: column; gap: 0; padding: 4px 8px 8px; background: none; }
+  .hud-gr-loom .weft { flex-wrap: wrap; gap: 2px 14px; min-height: 0; margin: 8px 0 0; padding: 3px 4px; }
+  .hud-gr-loom .knot { width: auto; height: auto; min-width: 0; padding: 0 6px; border-radius: 6px; background: #17121c; font-style: normal; }
+  .hud-gr-loom .knot.r { margin-left: auto; }
+  .hud-gr-loom .knot b { display: block; font: 700 calc(11px * var(--hud-fs, 1))/1.45 Georgia, serif; color: #f6efe6; overflow-wrap: break-word; }
+  .hud-gr-loom .wl { align-self: stretch; width: auto; margin: 0; translate: none; padding: 3px 6px; border-radius: 0 0 8px 8px; }
+}
+@container (max-width: 460px) {
+  .hud-gr-loom.is-crowd .spools { display: flex; flex-wrap: wrap; gap: 5px 12px; padding: 8px 8px 6px; }
+  .hud-gr-loom.is-crowd .spool { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; }
+  .hud-gr-loom.is-crowd .spool i { flex: none; }
+  .hud-gr-loom.is-crowd.is-many .spool b { width: auto; max-width: none; min-width: 0; white-space: normal; overflow-wrap: break-word; }
+  .hud-gr-loom.is-crowd.is-many.is-tiers.is-tiers .spool .full { display: inline; margin: 0; max-width: none; }
+  .hud-gr-loom.is-crowd.is-many .spool .ini { display: none; }
+  .hud-gr-loom.is-crowd .cloth { display: flex; flex-direction: column; gap: 0; padding: 4px 8px 8px; background: none; }
+  .hud-gr-loom.is-crowd .weft { flex-wrap: wrap; gap: 2px 14px; min-height: 0; margin: 8px 0 0; padding: 3px 4px; }
+  .hud-gr-loom.is-crowd .knot { width: auto; height: auto; min-width: 0; padding: 0 6px; border-radius: 6px; background: #17121c; }
+  .hud-gr-loom.is-crowd .knot.r { margin-left: auto; }
+  .hud-gr-loom.is-crowd .knot b { display: block; font: 700 calc(11px * var(--hud-fs, 1))/1.45 Georgia, serif; color: #f6efe6; overflow-wrap: break-word; }
+  .hud-gr-loom.is-crowd .wl { align-self: stretch; width: auto; margin: 0; translate: none; padding: 3px 6px; border-radius: 0 0 8px 8px; }
+}
 /* Матрица: строка и столбец выбранного — цветом, клетки его связей — подкрашены. */
 .hud-gr-matrix td.is-on { background: color-mix(in srgb, var(--rc) 22%, transparent); }
 .hud-gr-matrix td i { transition: scale .22s ease; }
@@ -952,6 +1286,34 @@
 .hud-cb-alt.is-view-fight .hud-cb-blood { font: italic 800 .72em system-ui; letter-spacing: .1em; text-transform: uppercase; color: #ff8a7a; }
 .hud-cb-alt.is-view-fight .hud-cb-blood i { height: 11px; border-radius: 0; transform: skewX(-14deg); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 120, 100, .35);
   background: repeating-linear-gradient(90deg, transparent 0 10px, rgba(0, 0, 0, .65) 10px 12px), linear-gradient(180deg, #ff6a5a, #c4141a 60%, #7a0a0a) 0 0 / calc(var(--b) * 100%) 100% no-repeat, #1e0c0c; }
+/* Рана — строкой текста: метка удара, знак, что за рана; зона и прогноз ниже. */
+.hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-body { grid-template-columns: minmax(0, 1fr); }
+.hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-body li { display: block; line-height: 1.4; overflow-wrap: break-word; }
+.hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-body li > small { display: block; }
+.hud-cb-alt.is-view-fight .hud-cb-body li { padding: 5px 9px 5px 8px; }
+.hud-cb-alt.is-view-fight .hud-cb-body li::before { position: static; display: inline-block; translate: none; margin-inline-end: 6px; padding: 2px 5px; vertical-align: 1px; font-size: calc(11px * var(--hud-fs, 1)); }
+.hud-cb-alt.is-view-fight .hud-cb-body li i { margin-inline-end: 5px; }
+.hud-cb.hud-cb-alt.is-view-tac .hud-cb-body li { font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.45; }
+.hud-cb-alt.is-view-tac .hud-cb-body li::before { margin-inline-end: 6px; }
+.hud-cb.hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-blood { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .06em; }
+.hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-weapon small { line-height: 1.4; }
+/* Подписи не мельче 11px; скошенный нижний угол «файтинга» не срезает слово у кровопотери. */
+.hud-cb.hud-cb-alt:is(.is-view-fight, .is-view-tac) :is(.hud-cb-blood small, .hud-cb-weapon b, .hud-cb-weapon small, .hud-cb-hidden, .hud-cb-later, .hud-cb-nerve i.is-now, .hud-cb-ad > b, .hud-cb-nerve > b) { font-size: calc(11.5px * var(--hud-fs, 1)); }
+.hud-cb.hud-cb-alt.is-view-fight .hud-cb-weapon b { font-size: calc(13px * var(--hud-fs, 1)); }
+.hud-cb-alt.is-view-fight .hud-cb-blood { padding-inline-end: 14px; }
+.hud-cb .hud-bt-fight .race small, .hud-cb .hud-bt-tac .chase small { font-size: calc(11px * var(--hud-fs, 1)); }
+.hud-cb-alt:is(.is-view-fight, .is-view-tac) :is(.hud-cb-ad, .hud-cb-nerve) > b { white-space: normal; overflow: visible; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
+@container (max-width: 240px) {
+  .hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-body-row { grid-template-columns: minmax(0, 1fr); }
+  .hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-sil { justify-self: center; }
+  .hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-blood { grid-template-columns: minmax(0, 1fr) auto; }
+  .hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-blood > span { grid-column: 1 / -1; }
+}
+@container (max-width: 380px) {
+  .hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-ad { grid-template-columns: minmax(0, 1fr) auto; row-gap: 3px; }
+  .hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-ad > b, .hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-later { grid-column: 1 / -1; }
+  .hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-nerve { grid-template-columns: minmax(0, 1fr); row-gap: 3px; }
+}
 /* Оружие */
 .hud-cb-alt.is-view-fight .hud-cb-weapon { position: relative; padding: 7px 10px 7px 40px; border: 0; border-radius: 0; clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%);
   background: linear-gradient(90deg, rgba(255, 178, 58, .16), rgba(0, 0, 0, .25)); box-shadow: inset 3px 0 0 #ffb23a; }
@@ -962,6 +1324,7 @@
 .hud-cb-alt.is-view-fight .hud-cb-ammo i { width: 5px; height: 13px; border-radius: 0; transform: skewX(-14deg); border: 1px solid #ffd05a; background: transparent; }
 .hud-cb-alt.is-view-fight .hud-cb-ammo i.on { background: linear-gradient(180deg, #fff0a0, #ffb21a); box-shadow: 0 0 5px rgba(255, 200, 80, .6); }
 .hud-cb-alt.is-view-fight .hud-cb-hidden { font: italic 900 .7em Impact, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #d8b2ff; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-cb-alt.is-view-fight .hud-cb-hidden { color: #63389f; }
 /* Адреналин */
 .hud-cb-alt.is-view-fight .hud-cb-ad > b { font: italic 900 .9em Impact, 'Arial Black', sans-serif; text-transform: uppercase; letter-spacing: .05em; }
 .hud-cb-alt.is-view-fight .hud-cb-adbar { position: relative; height: 13px; border-radius: 0; transform: skewX(-14deg); background: #14142a; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .8), 0 0 0 1px rgba(143, 208, 255, .4); }
@@ -977,9 +1340,9 @@
 .hud-cb-alt.is-view-fight .hud-cb-nerve i { height: 20px; border-radius: 0; transform: skewX(-14deg); background: #1a1418; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
 .hud-cb-alt.is-view-fight .hud-cb-nerve i.is-now { font: italic 900 .78em Impact, 'Arial Black', sans-serif; letter-spacing: .06em; text-transform: uppercase; box-shadow: inset 0 0 0 1.5px #ffd05a, 0 0 12px -2px #ffd05a; }
 /* Цвет состояния выдержки — как у прежнего вида, но ярче и с бликом. */
-.hud-cb-alt.is-view-fight .hud-cb-nerve .n-act.is-now { background: linear-gradient(180deg, #5fd38a, #1f6a3a); }
+.hud-cb-alt.is-view-fight .hud-cb-nerve .n-act.is-now { background: linear-gradient(180deg, #2f8f55, #17532c); }
 .hud-cb-alt.is-view-fight .hud-cb-nerve .n-shake.is-now { background: linear-gradient(180deg, #ffd166, #8a6a1a); }
-.hud-cb-alt.is-view-fight .hud-cb-nerve .n-freeze.is-now { background: linear-gradient(180deg, #8fd0ff, #2a4a8a); }
+.hud-cb-alt.is-view-fight .hud-cb-nerve .n-freeze.is-now { background: linear-gradient(180deg, #4279b4, #21407c); }
 .hud-cb-alt.is-view-fight .hud-cb-nerve .n-panic.is-now { background: linear-gradient(180deg, #ff7a5a, #8a1a12); }
 .hud-cb-alt.is-view-fight .hud-cb-nerve .n-run.is-now { background: linear-gradient(180deg, #d88aff, #5a1a7a); }
 .hud-cb-alt.is-view-fight .hud-cb-cover li { transform: skewX(-8deg); border-radius: 0; box-shadow: inset 3px 0 0 #ffb23a; font-style: italic; }
@@ -1014,6 +1377,9 @@
 .hud-cb-alt.is-view-tac .hud-cb-body li::before { content: '[!]'; color: #ffd166; font-weight: 700; }
 .hud-cb-alt.is-view-tac .hud-cb-body li.t2::before { content: '[!!]'; color: #ff9a5a; }
 .hud-cb-alt.is-view-tac .hud-cb-body li.t3::before { content: '[!!!]'; color: #ff5a4a; animation: hud-sv-blink 1s steps(2) infinite; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-cb-alt.is-view-tac .hud-cb-body li::before { color: #7a5200; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-cb-alt.is-view-tac .hud-cb-body li.t2::before { color: #94400a; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-cb-alt.is-view-tac .hud-cb-body li.t3::before { color: #b01c10; }
 .hud-cb-alt.is-view-tac .hud-cb-body li i { display: none; }
 .hud-cb-alt.is-view-tac .hud-cb-body li small::before { content: '@'; margin-right: 2px; opacity: .6; }
 .hud-cb-alt.is-view-tac .hud-cb-blood { font: 700 .72em 'JetBrains Mono', Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; color: #ff8a7a; }
@@ -1049,6 +1415,15 @@
 .hud-cb-alt.is-view-tac .hud-cb-nerve .n-panic.is-now { color: #ff6a5a; background: rgba(255, 106, 90, .14); }
 .hud-cb-alt.is-view-tac .hud-cb-nerve .n-run.is-now { color: #d88aff; background: rgba(216, 138, 255, .12); }
 :root.hud-scheme-light .hud-cb-alt.is-view-tac :is(.hud-cb-body > b, .hud-cb-weapon b) { color: #13202b; }
+/* Светлая карточка: голубой неон планшета на белом не читается — те же цвета, но тёмные. */
+:root.hud-scheme-light .hud-cb-alt.is-view-tac > .hud-cb-sec > .hud-v-head b { color: #1f4f78; text-shadow: none; }
+:root.hud-scheme-light .hud-cb-alt.is-view-tac .hud-cb-ad em { color: #1f4f78; background: rgba(255, 255, 255, .7); }
+:root.hud-scheme-light .hud-cb-alt.is-view-tac .hud-cb-nerve .n-act.is-now { color: #11623a; }
+:root.hud-scheme-light .hud-cb-alt.is-view-tac .hud-cb-nerve .n-shake.is-now { color: #74500a; }
+:root.hud-scheme-light .hud-cb-alt.is-view-tac .hud-cb-nerve .n-freeze.is-now { color: #1f4f78; }
+:root.hud-scheme-light .hud-cb-alt.is-view-tac .hud-cb-nerve .n-panic.is-now { color: #a02a1c; }
+:root.hud-scheme-light .hud-cb-alt.is-view-tac .hud-cb-nerve .n-run.is-now { color: #6a2f96; }
+:root.hud-scheme-light .hud-bt-tac .crd { fill: #3f5468; }
 
 /* -----------------------------------------------------------------------------
    ШАХМАТНАЯ ПАРТИЯ — резная доска и золото. Разделы в деревянной раме с
@@ -1092,6 +1467,22 @@
 .hud-cb-alt.is-view-chess .hud-cb-ammo i.on { background: radial-gradient(circle at 35% 30%, #fffaf0, #e8dcc4 55%, #a8987a); }
 /* Адреналин — шахматные часы */
 .hud-cb-alt.is-view-chess .hud-cb-ad > b, .hud-cb-alt.is-view-chess .hud-cb-nerve > b { font-family: Georgia, serif; font-variant: small-caps; letter-spacing: .05em; }
+/* Имя целиком: на широкой карточке ему отдано больше места, на узкой оно — над своей шкалой. */
+.hud-cb-alt.is-view-chess > .hud-cb-sec { container: hud-chess-sec / inline-size; }
+.hud-cb-alt.is-view-chess :is(.hud-cb-ad, .hud-cb-nerve) > b { overflow: visible; white-space: normal; text-overflow: clip; hyphens: auto; overflow-wrap: break-word; line-height: 1.2; }
+.hud-cb-alt.is-view-chess :is(.hud-cb-ad, .hud-cb-nerve) { grid-template-columns: 130px minmax(0, 1fr) auto; }
+.hud-cb-alt.is-view-chess .hud-cb-nerve { grid-template-columns: 130px minmax(0, 1fr); }
+@container hud-chess-sec (max-width: 380px) {
+  .hud-cb-alt.is-view-chess .hud-cb-ad { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
+  .hud-cb-alt.is-view-chess .hud-cb-nerve { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+  .hud-cb-alt.is-view-chess .hud-cb-ad > b { grid-column: 1 / -1; }
+  .hud-cb-alt.is-view-chess .hud-cb-later { grid-column: 1 / -1; }
+  .hud-cb-alt.is-view-chess .hud-cb-blood { grid-template-columns: auto minmax(24px, 1fr) auto; column-gap: 6px; }
+}
+@container hud-chess-sec (max-width: 200px) {
+  .hud-cb-alt.is-view-chess .hud-cb-body-row { grid-template-columns: 42px minmax(0, 1fr); gap: 6px; padding: 6px; }
+  .hud-cb-alt.is-view-chess .hud-cb-sil { max-width: 100%; height: auto; }
+}
 .hud-cb-alt.is-view-chess .hud-cb-adbar { position: relative; height: 10px; border-radius: 5px; background: #1a0c0e; box-shadow: 0 0 0 1px #c9a24e, inset 0 1px 3px rgba(0, 0, 0, .6); }
 .hud-cb-alt.is-view-chess .hud-cb-adbar::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(232, 195, 122, .6) calc(25% - 1px) 25%); pointer-events: none; }
 .hud-cb-alt.is-view-chess .hud-cb-adbar i { background: linear-gradient(180deg, #f2d58a, #c9a24e 60%, #8a6420); box-shadow: none; }
@@ -1112,16 +1503,19 @@
 :root.hud-scheme-light .hud-cb-alt.is-view-chess :is(.hud-cb-body > b, .hud-cb-weapon b) { color: #3a2210; }
 /* Светлые темы: внутренние подложки разделов — светлым стеклом, подписи тёмные. */
 :root.hud-scheme-light .hud-cb-alt.is-view-fight :is(.hud-cb-body, .hud-cb-weapon) { background: linear-gradient(90deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .35)); }
-:root.hud-scheme-light .hud-cb-alt.is-view-fight .hud-cb-body > b { color: #b8401a; }
+:root.hud-scheme-light .hud-cb-alt.is-view-fight .hud-cb-body > b { color: #96300f; }
 :root.hud-scheme-light .hud-cb-alt.is-view-fight .hud-cb-weapon b { color: #3a1a10; }
 :root.hud-scheme-light .hud-cb-alt.is-view-fight .hud-cb-sil .sil { fill: #f4e4dc; }
-:root.hud-scheme-light .hud-cb-alt.is-view-fight .hud-cb-ad em { color: #b8401a; -webkit-text-stroke: 0; }
+:root.hud-scheme-light .hud-cb-alt.is-view-fight .hud-cb-ad em { color: #96300f; -webkit-text-stroke: 0; }
 :root.hud-scheme-light .hud-cb-alt.is-view-fight .hud-cb-nerve i:not(.is-now) { background: rgba(0, 0, 0, .08); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
-:root.hud-scheme-light .hud-cb-alt.is-view-fight .hud-cb-later { color: #b8401a; }
+:root.hud-scheme-light .hud-cb-alt.is-view-fight .hud-cb-later { color: #96300f; }
+:root.hud-scheme-light .hud-cb-alt.is-view-chess :is(.hud-cb-later, .hud-cb-blood) { color: #7a5010; }
+:root.hud-scheme-light .hud-cb-alt.is-view-chess .hud-cb-cover li::before { color: #7a5010; }
+:root.hud-scheme-light .hud-cb-alt:is(.is-view-fight, .is-view-tac) .hud-cb-blood { color: #a02a1c; }
 :root.hud-scheme-light .hud-cb-alt.is-view-fight .hud-cb-adbar { background: rgba(0, 0, 0, .1); }
 :root.hud-scheme-light .hud-cb-alt.is-view-chess :is(.hud-cb-body-row, .hud-cb-weapon) { background: rgba(255, 255, 255, .5); }
 :root.hud-scheme-light .hud-cb-alt.is-view-tac .hud-cb-weapon { background: linear-gradient(90deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .35)); }
-:root.hud-scheme-light .hud-cb-alt.is-view-chess > .hud-cb-sec > .hud-v-head b { color: #8a5a10; }
+:root.hud-scheme-light .hud-cb-alt.is-view-chess > .hud-cb-sec > .hud-v-head b { color: #6c440a; }
 
 /* -----------------------------------------------------------------------------
    СВОДКА — минимализм. Ни подложек, ни рамок: тонкая черта над разделом,
@@ -1153,8 +1547,8 @@
 .hud-cb-alt.is-view-sheet :is(.hud-cb-ad, .hud-cb-nerve) > b { font-weight: 600; font-size: .9em; }
 .hud-cb-alt.is-view-sheet .hud-cb-adbar { height: 2px; border-radius: 1px; box-shadow: none; background: color-mix(in srgb, currentColor 14%, transparent); }
 .hud-cb-alt.is-view-sheet .hud-cb-adbar i { box-shadow: none; background: var(--hud-accent); }
-.hud-cb-alt.is-view-sheet .hud-cb-ad em { font-size: .8em; opacity: .7; }
-.hud-cb-alt.is-view-sheet .hud-cb-later { font-size: .78em; opacity: .85; }
+.hud-cb-alt.is-view-sheet .hud-cb-ad em { font-size: .8em; opacity: 1; color: color-mix(in srgb, var(--SmartThemeEmColor, currentColor) 70%, var(--hud-grey, #8a8690)); }
+.hud-cb-alt.is-view-sheet .hud-cb-later { font-size: .78em; opacity: 1; }
 .hud-cb-alt.is-view-sheet .hud-cb-nerve > span { gap: 6px; align-items: center; }
 .hud-cb-alt.is-view-sheet .hud-cb-nerve i { flex: none; width: 5px; min-width: 5px; height: 5px; border-radius: 50%; box-shadow: none; background: color-mix(in srgb, currentColor 22%, transparent) !important; font-size: 0; }
 .hud-cb-alt.is-view-sheet .hud-cb-nerve i.is-now { width: auto; height: auto; padding: 0 0 1px; border-radius: 0; background: none !important; font-size: .78em; font-weight: 600; color: var(--hud-accent); box-shadow: inset 0 -1px 0 var(--hud-accent); }
@@ -1171,10 +1565,6 @@
   .hud-bt-chess .side { grid-auto-flow: column; justify-content: start; align-items: start; }
   .hud-pg-knit .work { grid-template-columns: minmax(0, 1fr); }
   .hud-pg-knit .rack { width: 126px; justify-self: center; }
-  .hud-em-gl-win { grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "arch head" "list list"; align-items: center; gap: 6px 9px; }
-  .hud-em-gl-win .arch { width: 84px; }
-  .hud-em-pl-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "head" "list"; gap: 6px; }
-  .hud-em-pl-card .board { width: 150px; justify-self: center; }
   .hud-bt-chess .game { grid-template-columns: minmax(0, 1fr); }
   .hud-pg-sprout .pot-wrap { grid-template-columns: 60px 16px minmax(0, 1fr); }
   .hud-pg-sprout .plant { width: 60px; }
@@ -1201,10 +1591,6 @@
   .hud-bt-chess .side { grid-auto-flow: column; justify-content: start; align-items: start; }
   .hud-pg-knit .work { grid-template-columns: minmax(0, 1fr); }
   .hud-pg-knit .rack { width: 126px; justify-self: center; }
-  .hud-em-gl-win { grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "arch head" "list list"; align-items: center; gap: 6px 9px; }
-  .hud-em-gl-win .arch { width: 84px; }
-  .hud-em-pl-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "head" "list"; gap: 6px; }
-  .hud-em-pl-card .board { width: 150px; justify-self: center; }
   .hud-bt-chess .game { grid-template-columns: minmax(0, 1fr); }
   .hud-pg-sprout .pot-wrap { grid-template-columns: 60px 16px minmax(0, 1fr); }
   .hud-pg-sprout .plant { width: 60px; }
@@ -1233,7 +1619,7 @@
 .hud-rel-stage.hud-rel-own { aspect-ratio: auto; min-height: 0; max-height: 340px; padding: 2px 8px 30px; background: none; cursor: zoom-in;
   -webkit-mask-image: linear-gradient(#000 calc(100% - 46px), transparent calc(100% - 6px)); mask-image: linear-gradient(#000 calc(100% - 46px), transparent calc(100% - 6px)); }
 .hud-rel-own > .hud-rel-svg { height: auto; overflow: visible; }
-.hud-rel-own-more { display: block; position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: .7em; letter-spacing: .04em; opacity: .75; pointer-events: none; }
+.hud-rel-own-more { display: block; position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: .7em; letter-spacing: .04em; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); pointer-events: none; }
 .hud-rel-graph.is-expanded .hud-rel-own-more { display: none; }
 .hud-rel-graph.is-expanded .hud-rel-stage.hud-rel-own { max-height: none; padding: 8px 10px; cursor: grab; -webkit-mask-image: none; mask-image: none; }
 .hud-rel-graph.is-expanded .hud-rel-own > .hud-rel-svg { transform-origin: top center !important; }
@@ -1253,12 +1639,12 @@
 .hud-ft > *, .hud-ft-book .folio > * { min-width: 0; }
 .hud-ft .roll { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding-bottom: 4px; }
 .hud-ft .roll b { overflow-wrap: normal; }
-.hud-ft .roll small { margin-left: auto; font: .7em Georgia, serif; opacity: .7; white-space: nowrap; }
+.hud-ft .roll small { margin-left: auto; font: .7em Georgia, serif; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); white-space: nowrap; }
 .hud-ft .dot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hud-ft-crown { padding: 10px; border-radius: 16px; border: 1px solid rgba(160, 220, 150, .16);
   background: radial-gradient(90% 50% at 50% 0%, rgba(120, 200, 130, .1), transparent 70%), linear-gradient(180deg, #0d1519, #0a110d);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 12px 24px -14px rgba(0, 0, 0, .85); }
-.hud-ft-crown .roll { border-bottom: 1px solid rgba(160, 220, 150, .22); }
+.hud-ft-crown .roll { border-bottom: 1px solid rgba(160, 220, 150, .22); } .hud-ft-crown .roll small { font-size: calc(11px * var(--hud-fs, 1)); }
 .hud-ft-crown .roll b { font: italic 800 1.1em Georgia, serif; letter-spacing: .05em; color: #c4ebb0; text-shadow: 0 0 12px rgba(150, 230, 130, .35); }
 .hud-ft-crown .grove { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; overflow: visible; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(160, 220, 150, .1); }
 .hud-ft-crown .grove + .grove { margin-top: 10px; }
@@ -1278,7 +1664,7 @@
 .hud-ft-crown .lv { stroke: rgba(16, 52, 16, .6); stroke-width: .7; }
 @keyframes hud-ftc-leaf { 50% { transform: rotate(14deg) scale(1.06); } }
 .hud-ft-crown .kin rect { fill: rgba(8, 20, 12, .9); stroke: #86cc80; stroke-width: 1; }
-.hud-ft-crown .kin text { fill: #dcf3cf; font: italic 700 calc(9.5px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
+.hud-ft-crown .kin text { fill: #dcf3cf; font: italic 700 calc(11px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
 .hud-ft-crown .kin.is-vine rect { stroke-dasharray: 2 2; }
 .hud-ft-crown .vow { fill: none; stroke: #e8c068; stroke-width: 3.6; stroke-dasharray: .1 6.5; stroke-linecap: round; }
 .hud-ft-crown .vow.is-ex { stroke: #8c8c94; stroke-width: 1.4; stroke-dasharray: 4 4; }
@@ -1295,15 +1681,42 @@
 .hud-ft-crown .ini { fill: #fff; font: 700 calc(15px * var(--hud-fs, 1)) system-ui, sans-serif; text-anchor: middle; paint-order: stroke; stroke: rgba(0, 0, 0, .35); stroke-width: 2px; }
 .hud-ft-crown .gloss { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 2.4; stroke-linecap: round; }
 .hud-ft-crown .plate { fill: rgba(16, 12, 8, .92); stroke: rgba(214, 173, 82, .6); stroke-width: 1; }
-.hud-ft-crown .nm { fill: #f6ead2; font: 700 calc(11px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
-.hud-ft-crown .rl { fill: #b9caa6; font: italic calc(9px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
+.hud-ft-crown .nm { fill: #f6ead2; font: 700 calc(12px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
+.hud-ft-crown .rl { fill: #b9caa6; font: italic calc(11px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; }
+/* Подписи в дереве становятся мельче 11px — убираем их, портреты крупнее, а
+   имена и роли идут списком под рисунком. Широкому дереву это нужно раньше. */
+.hud-ft-crown .hud-fam-list { padding: 0 2px 4px; }
+.hud-ft-crown .hud-fam-list li { cursor: pointer; border-radius: 16px 8px 8px 16px; }
+.hud-ft-crown .sway .ini { paint-order: stroke; stroke: rgba(0, 0, 0, .5); stroke-width: 2.4px; stroke-linejoin: round; }
+.hud-ft-crown .hud-fam-list .ava { box-shadow: 0 0 0 1.5px #1a120a, 0 0 0 3px #d6ad52; }
+.hud-ft-crown .hud-fam-list .is-user .ava { box-shadow: 0 0 0 1.5px #1a120a, 0 0 0 3px var(--hud-accent, #b48cff); }
+.hud-ft-crown .hud-fam-list :is(.who b, .fam) { font-family: Georgia, serif; }
+.hud-ft-crown .hud-fam-list .fam { font-style: italic; color: #c4ebb0; }
+.hud-ft-crown .hud-fam-list li.is-me { background: rgba(232, 192, 104, .2); }
+.hud-ft-crown .hud-fam-list + .grove { margin-top: 10px; }
+:root.hud-scheme-light .hud-ft-crown .hud-fam-list .fam { color: #2f7a36; } :root.hud-scheme-light .hud-ft-crown .hud-fam-list .who :is(b, small), :root.hud-scheme-light .hud-ft-crown .hud-fam-list .legit { color: #2a1d10; }
+@container hud-fam (max-width: 330px) {
+  .hud-ft-crown { padding: 8px; }
+  .hud-ft-crown :is(.plate, .fruit text:not(.ini), .kin, .plaque) { display: none; }
+  .hud-ft-crown .sway { transform-origin: 0 0; scale: 1.4; }
+}
+@container hud-fam (max-width: 560px) {
+  .hud-ft-crown .hud-fam-list.is-wide { display: grid; }
+  .hud-ft-crown .is-wide :is(.plate, .fruit text:not(.ini), .kin, .plaque) { display: none; }
+  .hud-ft-crown .grove.is-wide .sway { transform-origin: 0 0; scale: 1.4; }
+}
+@container hud-fam (max-width: 940px) {
+  .hud-ft-crown .hud-fam-list.is-huge { display: grid; }
+  .hud-ft-crown .is-huge :is(.plate, .fruit text:not(.ini), .kin, .plaque) { display: none; }
+  .hud-ft-crown .grove.is-huge .sway { transform-origin: 0 0; scale: 1.4; }
+}
 .hud-ft-crown .fruit.is-user .rim { stroke: var(--hud-accent, #b48cff); stroke-width: 3.2; }
 .hud-ft-crown .fruit.is-user .halo { fill: color-mix(in srgb, var(--hud-accent, #b48cff) 26%, transparent); }
 .hud-ft-crown .fruit.is-primary .rim { stroke: #ffd166; stroke-width: 3.2; }
 .hud-ft-crown .fruit.is-primary .halo { fill: rgba(255, 209, 102, .2); }
 .hud-ft-crown .fruit.is-unknown .rim { fill: transparent; stroke: #9aa29a; stroke-dasharray: 3 3; }
 .hud-ft-crown .fruit.is-unknown .bg { fill: rgba(255, 255, 255, .05) !important; }
-.hud-ft-crown .fruit.is-unknown .nm { font-style: italic; font-weight: 400; opacity: .75; }
+.hud-ft-crown .fruit.is-unknown .nm { font-style: italic; font-weight: 400; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-ft-crown .fly { fill: #eaff9c; animation: hud-ftc-fly 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
 @keyframes hud-ftc-fly { 0%, 100% { transform: translate(0, 0); opacity: .15; } 50% { transform: translate(var(--fx, 10px), var(--fy, -20px)); opacity: 1; } }
 .hud-ft-crown .plaque rect { fill: #5a3a1e; stroke: #24160a; stroke-width: 1.5; }
@@ -1317,6 +1730,7 @@
 .hud-ft-crown :is(.vow, .vine).is-on { stroke-width: 4.6; }
 :root.hud-scheme-light .hud-ft-crown { background: linear-gradient(180deg, #eef6ea, #e2eedb); border-color: rgba(60, 120, 60, .22); }
 :root.hud-scheme-light .hud-ft-crown .roll b { color: #2f7a36; text-shadow: none; }
+:root.hud-scheme-light .hud-ft-crown :is(.roll small, .hud-gr-legend span, .hud-gr-pairs summary, .hud-gr-pairs b, .hud-gr-pairs span, .hud-gr-say b, .hud-gr-say span) { color: #2a1d10; opacity: 1; }
 :root.hud-scheme-light .hud-ft-crown .s0 { stop-color: #cfe7f5; } :root.hud-scheme-light .hud-ft-crown .s1 { stop-color: #e6f3dc; }
 :root.hud-scheme-light .hud-ft-crown .f0 { stop-color: #7cc276; stop-opacity: .45; } :root.hud-scheme-light .hud-ft-crown .f1 { stop-color: #9ed49a; stop-opacity: .25; }
 :root.hud-scheme-light .hud-ft-crown .star { display: none; }
@@ -1326,7 +1740,7 @@
 :root.hud-scheme-light .hud-ft-crown .plate { fill: rgba(255, 252, 244, .95); stroke: rgba(150, 110, 40, .6); }
 :root.hud-scheme-light .hud-ft-crown .nm { fill: #2a1d10; } :root.hud-scheme-light .hud-ft-crown .rl { fill: #4a5a3a; }
 /* Законность ребёнка — на табличке плода, цветом подписи. */
-.hud-ft-crown text.hud-fam-legit { fill: #e3c98c; font: italic calc(8.5px * var(--hud-fs, 1)) Georgia, serif; }
+.hud-ft-crown text.hud-fam-legit { fill: #e3c98c; font: italic calc(11px * var(--hud-fs, 1)) Georgia, serif; }
 :root.hud-scheme-light .hud-ft-crown text.hud-fam-legit { fill: #6a4a12; }
 :root.hud-scheme-light .hud-ft-crown .kin rect { fill: rgba(255, 255, 255, .94); stroke: #4a8a46; } :root.hud-scheme-light .hud-ft-crown .kin text { fill: #24461f; }
 :root.hud-scheme-light .hud-ft-crown .vow { stroke: #b88a2a; } :root.hud-scheme-light .hud-ft-crown .fly { fill: #fff2a0; }
@@ -1394,7 +1808,7 @@
 .hud-ft-book .who.is-user .dot { box-shadow: 0 0 0 1.5px #160f0b, 0 0 0 3px var(--hud-accent, #b48cff), 0 0 10px color-mix(in srgb, var(--hud-accent, #b48cff) 50%, transparent); }
 .hud-ft-book .who.is-primary .dot { box-shadow: 0 0 0 1.5px #160f0b, 0 0 0 3px #ffd166, 0 0 10px rgba(255, 209, 102, .45); }
 .hud-ft-book .who.is-unknown .dot { background: transparent; box-shadow: none; outline: 1.5px dashed rgba(214, 173, 82, .55); }
-.hud-ft-book .who.is-unknown .nm b { font-weight: 400; font-style: italic; opacity: .7; }
+.hud-ft-book .who.is-unknown .nm b { font-weight: 400; font-style: italic; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-ft-book .who.is-me { background: rgba(232, 192, 104, .22); box-shadow: 0 0 0 1px rgba(232, 192, 104, .6); }
 .hud-ft-book .who.is-on:not(.is-me) { background: rgba(232, 192, 104, .1); }
 .hud-ft-book .ring.is-on { box-shadow: inset 0 0 0 1px #ffd77a, 0 0 10px rgba(255, 215, 122, .6); }

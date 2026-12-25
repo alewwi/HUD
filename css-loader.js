@@ -18,9 +18,9 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.15-omega.1';
-import { естьПодМагию } from './era.js?v=23.91.15-omega.1';
-import { омегаверсВкл } from './omega-chat.js?v=23.91.15-omega.1';
+import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.16-omega.1';
+import { естьПодМагию } from './era.js?v=23.91.16-omega.1';
+import { омегаверсВкл } from './omega-chat.js?v=23.91.16-omega.1';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -36,6 +36,10 @@ export const ЧАСТИ = [
   ['diary-moods', (s) => s.enableDiary !== false],
   ['diary-views', (s) => s.enableDiary !== false || s.enableIntercepts !== false],
   ['story-views'],
+  // Виды-предметы (render/views-scenes.js): лестница из тени, маска, песочные часы, тёмный коридор, погода, ростомер, швы.
+  ['views-scenes'],
+  // Виды-предметы (render/views-things.js): бусины, плёнка, шипы, блокнот, свиток, кармашки, витрина, барабан, шкалы секретов.
+  ['views-things'],
   ['guide'],
   // Окно ассистента и «Спросить об этом» в ✎ (render/assistant.js).
   ['assistant', (s) => s.enableAssistant !== false],
@@ -75,6 +79,10 @@ export const ЧАСТИ = [
   ['medieval-life', (s) => s.era === 'medieval' || s.era === 'fantasy-medieval'],
   // Виды средневековых блоков Мира (render/world-life-views.js): план слободы, гербовник, часовня, усадьба, суд.
   ['world-life-views', (s) => s.era === 'medieval' || s.era === 'fantasy-medieval'],
+  // Современные виды в старинном платье (render/era-dress.js): балаган, книга караула, голубиная почта…
+  ['era-dress', (s) => s.era === 'medieval' || s.era === 'fantasy-medieval'],
+  // Рисованные сцены «Мира» в старине (render/era-scenes.js): стража, празднества, пересуды.
+  ['era-scenes', (s) => s.era === 'medieval' || s.era === 'fantasy-medieval'],
   ['powers', (s) => s.era === 'fantasy-modern' || s.era === 'fantasy-medieval' || s.magicPresence === 'hidden'],
   // Виды анализа на ЗППП (render/sti-views.js) — когда ЗППП включены.
   ['sti-views', (s) => s.stiMode === 'basic' || s.stiMode === 'full'],

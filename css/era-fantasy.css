@@ -232,8 +232,8 @@
 @keyframes fx-flicker { 0%, 100% { opacity: 1; } 47% { opacity: .55; } 50% { opacity: 1; } 53% { opacity: .7; } }
 @keyframes fx-breathe { from { opacity: .75; transform: scale(.94); } to { opacity: 1; transform: scale(1.04); } }
 .fx-cr b, .fx-po b { font: 700 calc(17px * var(--hud-fs, 1))/1 var(--hud-font-head, Georgia, serif); color: color-mix(in oklab, var(--c) 45%, var(--hud-text)); text-shadow: 0 0 10px color-mix(in oklab, var(--c) 60%, transparent); margin-top: 2px; }
-.fx-cr small, .fx-po small { font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .12em; text-transform: uppercase; opacity: .78; }
-.fx-cr em, .fx-po em { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.2; opacity: .85; font-style: italic; overflow-wrap: anywhere; }
+.fx-cr small, .fx-po small { font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .12em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); }
+.fx-cr em, .fx-po em { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.2; opacity: 1; font-style: italic; overflow-wrap: anywhere; }
 
 /* ═══════════════ Зелья ═══════════════ */
 .fx-po svg { width: 48px; height: 72px; }
@@ -256,7 +256,7 @@
   background: linear-gradient(135deg, color-mix(in oklab, var(--fx-arc-lo) 70%, #050510), color-mix(in oklab, var(--fx-arc) 22%, #0b0b1a));
   border: 1px solid var(--fx-line); color: #eef; }
 .fx-night svg { width: 28px; height: 28px; flex: none; } .fx-night .moon { fill: #f4ecc8; filter: drop-shadow(0 0 4px #fff6); } .fx-night .crater { fill: #d6cba0; } .fx-night .moon-halo { fill: color-mix(in oklab, var(--fx-arc) 25%, transparent); }
-.fx-night b { display: block; font-size: calc(12.5px * var(--hud-fs, 1)); } .fx-night small { font-size: calc(10.5px * var(--hud-fs, 1)); opacity: .75; }
+.fx-night b { display: block; font-size: calc(12.5px * var(--hud-fs, 1)); } .fx-night small { font-size: calc(10.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .fx-night .stars { position: absolute; inset: 0; pointer-events: none; background:
   radial-gradient(1px 1px at 72% 22%, #fff, transparent), radial-gradient(1.2px 1.2px at 88% 70%, var(--fx-arc-hi), transparent), radial-gradient(1px 1px at 60% 82%, #fffa, transparent), radial-gradient(1px 1px at 94% 36%, #fff8, transparent); }
 .fx-chore svg { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--fx-arc-hi); stroke-width: .7; filter: drop-shadow(0 0 2px var(--fx-arc)); }
@@ -272,16 +272,16 @@
 .fx-lic .head { display: flex; align-items: center; gap: 8px; padding-bottom: 7px; border-bottom: 1px solid color-mix(in oklab, var(--fx-arc) 40%, transparent); }
 .fx-lic .crest { width: 30px; height: 30px; flex: none; fill: none; stroke: var(--fx-arc-hi); stroke-width: .9; filter: drop-shadow(0 0 3px var(--fx-arc)); }
 .fx-lic .crest .thin, .fx-lic .holo .thin { stroke-width: .45; } .fx-lic .crest .rune { stroke-width: 1.1; }
-.fx-lic .head small { display: block; font-size: calc(9px * var(--hud-fs, 1)); letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+.fx-lic .head small { display: block; font-size: calc(9px * var(--hud-fs, 1)); letter-spacing: .2em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .fx-lic .head b { display: block; font: 700 calc(14px * var(--hud-fs, 1))/1.1 var(--hud-font-head, Georgia, serif); letter-spacing: .03em; color: var(--fx-arc-hi); text-shadow: 0 0 10px color-mix(in oklab, var(--fx-arc) 60%, transparent); }
-.fx-lic .head .no { margin-left: auto; font: 600 calc(10px * var(--hud-fs, 1))/1 ui-monospace, monospace; opacity: .6; }
+.fx-lic .head .no { margin-left: auto; font: 600 calc(10px * var(--hud-fs, 1))/1 ui-monospace, monospace; opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); }
 .fx-lic .body { display: grid; grid-template-columns: 50px 1fr; gap: 10px; align-items: start; padding-top: 8px; position: relative; }
 .fx-lic .arch { width: 50px; height: 70px; overflow: visible; }
 .fx-lic .arch .bg { fill: color-mix(in oklab, var(--fx-arc) 25%, #141024); } .fx-lic .arch .ini { font: 700 calc(20px * var(--hud-fs, 1)) Georgia, serif; fill: var(--fx-arc-hi); }
 .fx-lic .arch .frame { fill: none; stroke: var(--fx-arc-hi); stroke-width: 1.2; } .fx-lic .arch .frame.thin { stroke-width: .5; stroke-dasharray: 1 1.6; }
 .fx-lic .arch .spark { fill: #fff; filter: drop-shadow(0 0 3px var(--fx-arc)); }
 .fx-lic dl { margin: 0; display: grid; gap: 4px; min-width: 0; padding-right: 40px; }
-.fx-lic dl div { display: grid; } .fx-lic dt { font-size: calc(9px * var(--hud-fs, 1)); letter-spacing: .14em; text-transform: uppercase; opacity: .6; } .fx-lic dd { margin: 0; font-size: calc(13px * var(--hud-fs, 1)); font-weight: 600; }
+.fx-lic dl div { display: grid; } .fx-lic dt { font-size: calc(9px * var(--hud-fs, 1)); letter-spacing: .14em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); } .fx-lic dd { margin: 0; font-size: calc(13px * var(--hud-fs, 1)); font-weight: 600; }
 .fx-lic .holo { position: absolute; right: 0; bottom: 0; width: 46px; height: 46px; fill: none; stroke: #fff; stroke-width: 1; opacity: .75;
   filter: drop-shadow(0 0 1px #ff9ad5) drop-shadow(0 0 2px #9ad8ff); transform: rotate(-12deg); }
 .fx-lic .mrzs { margin-top: 8px; padding-top: 6px; border-top: 1px dashed color-mix(in oklab, var(--fx-arc) 35%, transparent); display: grid; gap: 3px; }
@@ -296,8 +296,8 @@
 .fx-ley .node path { fill: var(--fx-arc-hi); stroke: none; }
 .fx-ley li.is-here .node { width: 30px; height: 30px; left: -4px; margin-right: -10px; fill: none; stroke-width: .8; animation: fx-sigil-turn 40s linear infinite; }
 .fx-ley li.is-here .node .thin { stroke-width: .4; } .fx-ley li.is-here .node .rune { stroke-width: 1.2; }
-.fx-ley li span { font-size: calc(12.5px * var(--hud-fs, 1)); opacity: .8; } .fx-ley li.is-here span { font-weight: 700; font-size: calc(13.5px * var(--hud-fs, 1)); opacity: 1; color: var(--fx-arc-hi); text-shadow: 0 0 8px color-mix(in oklab, var(--fx-arc) 60%, transparent); }
-.fx-ley li small { display: block; font-size: calc(10px * var(--hud-fs, 1)); letter-spacing: .14em; text-transform: uppercase; font-weight: 500; opacity: .7; color: var(--hud-text); text-shadow: none; }
+.fx-ley li span { font-size: calc(12.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); } .fx-ley li.is-here span { font-weight: 700; font-size: calc(13.5px * var(--hud-fs, 1)); opacity: 1; color: var(--fx-arc-hi); text-shadow: 0 0 8px color-mix(in oklab, var(--fx-arc) 60%, transparent); }
+.fx-ley li small { display: block; font-size: calc(10px * var(--hud-fs, 1)); letter-spacing: .14em; text-transform: uppercase; font-weight: 500; opacity: 1; color: color-mix(in srgb, var(--hud-text) 70%, var(--hud-grey, #8a8690)); text-shadow: none; }
 @keyframes fx-sigil-turn { to { transform: rotate(360deg); } }
 
 /* ═══════════════ Сферы оракула ═══════════════ */
@@ -308,7 +308,7 @@
 .fx-orbs .mist { fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-opacity: calc(.25 + var(--k) * .5); }
 .fx-orbs .claw { stroke: var(--fx-metal-hi); stroke-width: 1.6; stroke-linecap: round; }
 .fx-orbs .glow { animation: fx-breathe 4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
-.fx-orbs .tx b { display: block; font-size: calc(12.5px * var(--hud-fs, 1)); } .fx-orbs .tx small { font-size: calc(10.5px * var(--hud-fs, 1)); opacity: .75; color: color-mix(in oklab, var(--c) 55%, var(--hud-text)); }
+.fx-orbs .tx b { display: block; font-size: calc(12.5px * var(--hud-fs, 1)); } .fx-orbs .tx small { font-size: calc(10.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, color-mix(in oklab, var(--c) 55%, var(--hud-text)) 75%, var(--hud-grey, #8a8690)); }
 .fx-orbs em { font: 700 calc(15px * var(--hud-fs, 1))/1 var(--hud-font-head, Georgia, serif); font-style: normal; color: color-mix(in oklab, var(--c) 50%, var(--hud-text)); text-shadow: 0 0 8px color-mix(in oklab, var(--c) 55%, transparent); }
 
 /* ═══════════════ Аура ═══════════════ */
@@ -389,8 +389,8 @@
 .gr-inc .ash { fill: #bdb6a8; } .gr-inc .rim { fill: none; stroke: color-mix(in oklab, var(--gr-glaze) 60%, #fff); stroke-width: .8; }
 .gr-inc .glaze-line { fill: none; stroke: color-mix(in oklab, var(--gr-glaze) 40%, #fff); stroke-width: .6; opacity: .6; }
 .gr-inc b, .gr-lan em { font: 700 calc(17px * var(--hud-fs, 1))/1 var(--hud-font-head, Georgia, serif); color: color-mix(in oklab, var(--c, #e3b23c) 40%, var(--hud-text)); margin-top: 2px; font-style: normal; }
-.gr-inc small { font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .12em; text-transform: uppercase; opacity: .78; }
-.gr-inc em { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.2; opacity: .85; font-style: italic; overflow-wrap: anywhere; }
+.gr-inc small { font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .12em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); }
+.gr-inc em { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.2; opacity: 1; font-style: italic; overflow-wrap: anywhere; }
 .gr-inc.is-low svg { filter: saturate(.7); }
 .era.gr-incense-m .gr-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 6px; align-items: end; }
 .era.gr-incense-m .gr-inc b { color: var(--ink); font-family: var(--fh, Georgia, serif); } .era.gr-incense-m .gr-inc small { color: var(--e-rubric); }
@@ -411,7 +411,7 @@
 .gr-lan .cord { stroke: #8a6a4a; stroke-width: 1; } .gr-lan .cap { fill: #3a2a1e; stroke: #1a120c; stroke-width: .4; }
 .gr-lan .rib { fill: none; stroke: #8a4a2a; stroke-opacity: .5; stroke-width: .6; }
 .gr-lan .tassel { fill: #b8322a; stroke: #b8322a; stroke-width: .8; }
-.gr-lan .tx b { display: block; font-size: calc(12.5px * var(--hud-fs, 1)); } .gr-lan .tx small { font-size: calc(10.5px * var(--hud-fs, 1)); opacity: .75; }
+.gr-lan .tx b { display: block; font-size: calc(12.5px * var(--hud-fs, 1)); } .gr-lan .tx small { font-size: calc(10.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .gr-lan em { --c: #ffc66a; text-shadow: 0 0 calc(var(--k) * 10px) #ffb44a; }
 
 /* Телефон: горы тушью на блокировке, туман на домашнем экране */
@@ -465,14 +465,14 @@
 .fx-night-m svg { filter: drop-shadow(0 0 5px color-mix(in oklab, var(--fx-arc) 60%, transparent)); }
 
 /* Звёздная грамота: натальный круг */
-.era.era-birth.fx-natal { grid-template-columns: 104px minmax(0, 1fr); align-items: center; }
+.era.era-birth.fx-natal { align-items: center; }
 .fx-natal .natal { width: 104px; height: 104px; overflow: visible; }
-@media (max-width: 460px) { .era.era-birth.fx-natal { grid-template-columns: 84px minmax(0, 1fr); } .fx-natal .natal { width: 84px; height: 84px; } }
+@media (max-width: 460px) { .fx-natal .natal { width: 84px; height: 84px; } }
 .fx-natal .natal .ring { fill: none; stroke: var(--ink); stroke-opacity: .7; stroke-width: .7; } .fx-natal .natal .ring.thin { stroke-opacity: .4; stroke-width: .5; }
 .fx-natal .natal .ring-o { fill: none; stroke: var(--e-gold); stroke-width: 1.1; stroke-dasharray: .8 1.6; }
 .fx-natal .natal .sec { fill: color-mix(in oklab, var(--ink) 4%, transparent); stroke: var(--ink); stroke-opacity: .35; stroke-width: .45; }
 .fx-natal .natal .sec.is-on { fill: color-mix(in oklab, var(--fx-arc) 40%, transparent); stroke: var(--fx-arc); stroke-opacity: 1; filter: drop-shadow(0 0 2px var(--fx-arc)); }
-.fx-natal .natal .zg { font-size: calc(6.4px * var(--hud-fs, 1)); fill: var(--ink); opacity: .7; } .fx-natal .natal .zg.is-on { fill: var(--fx-arc-hi); opacity: 1; font-weight: 700; filter: drop-shadow(0 0 1.5px var(--fx-arc)); }
+.fx-natal .natal .zg { font-size: calc(6.4px * var(--hud-fs, 1)); fill: var(--ink); opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); } .fx-natal .natal .zg.is-on { fill: var(--fx-arc-hi); opacity: 1; font-weight: 700; filter: drop-shadow(0 0 1.5px var(--fx-arc)); }
 .fx-natal .natal .asp { stroke: var(--e-rubric); stroke-opacity: .45; stroke-width: .5; } .fx-natal .natal .pl { fill: var(--e-gold); }
 .fx-natal .natal .ini { font: 700 calc(20px * var(--hud-fs, 1)) var(--fh, Georgia, serif); fill: var(--ink); }
 
@@ -482,7 +482,7 @@
 @media (max-width: 460px) { .era.era-leech.fx-healer { grid-template-columns: minmax(0, 1fr); justify-items: center; } .era.era-leech.fx-healer > svg.fx-healer-chart { width: 150px; height: 148px; } }
 .fx-healer .fx-zodiac .o { fill: none; stroke: var(--ink); stroke-opacity: .4; stroke-width: .6; } .fx-healer .fx-zodiac .o.thin { stroke-dasharray: .8 1.8; stroke: var(--e-gold); stroke-opacity: .8; }
 .fx-healer .fx-zodiac .tick { fill: none; stroke: var(--ink); stroke-opacity: .35; stroke-width: .45; }
-.fx-healer .fx-zg { font-size: calc(7.4px * var(--hud-fs, 1)); fill: var(--ink); opacity: .7; } .fx-healer .fx-zg.is-on { fill: var(--fx-arc-hi); opacity: 1; filter: drop-shadow(0 0 1.6px var(--fx-arc)); }
+.fx-healer .fx-zg { font-size: calc(7.4px * var(--hud-fs, 1)); fill: var(--ink); opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); } .fx-healer .fx-zg.is-on { fill: var(--fx-arc-hi); opacity: 1; filter: drop-shadow(0 0 1.6px var(--fx-arc)); }
 .fx-healer .fx-thread { stroke: var(--ink); stroke-opacity: .22; stroke-width: .4; stroke-dasharray: 1 1.4; }
 .fx-healer .fx-thread.is-on { stroke: var(--fx-arc-hi); stroke-opacity: .9; stroke-width: .6; stroke-dasharray: none; filter: drop-shadow(0 0 1.2px var(--fx-arc)); }
 .fx-healer .fx-knot { fill: var(--ink); opacity: .45; } .fx-healer .fx-knot.is-on { fill: #fff; opacity: 1; filter: drop-shadow(0 0 2px var(--fx-arc)); }

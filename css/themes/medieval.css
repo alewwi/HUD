@@ -8,7 +8,7 @@
 /* --- Средневековье ------------------------------------------------------ */
 .hud-theme-medieval {
   --hud-text: #3a2c15;
-  --hud-text-muted: rgba(58,44,21,.66);
+  --hud-text-muted: color-mix(in srgb, #3a2c15 66%, var(--hud-grey, #8a8690));
   --hud-border: rgba(120,95,45,.32);
   --hud-radius: 5px;
 }
@@ -29,7 +29,7 @@
   --lt-paper: rgba(255,252,240,.62);
   --lt-paper-2: rgba(255,252,240,.36);
   --lt-ink: #3a2c15;
-  --lt-ink-soft: rgba(58,44,21,.64);
+  --lt-ink-soft: #574c41;
   --lt-line: rgba(120,95,45,.3);
   --lt-solid: #efe3c6;
 }

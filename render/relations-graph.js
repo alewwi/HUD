@@ -7,16 +7,16 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.15-omega.1';
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.91.15-omega.1';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.15-omega.1';
-import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.91.15-omega.1';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.91.15-omega.1';
-import { settings } from '../settings.js?v=23.91.15-omega.1';
-import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.91.15-omega.1';
-import { законностьДляДрева } from './medieval-life.js?v=23.91.15-omega.1';
-import { нормаИмени } from '../archive-names.js?v=23.91.15-omega.1';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.15-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.16-omega.1';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.91.16-omega.1';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.16-omega.1';
+import { normalizeNameText, nameLettersOnly, namePhoneticLatin, namesLikelySame, запомнитьРазныхЛюдей } from '../names.js?v=23.91.16-omega.1';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.91.16-omega.1';
+import { settings } from '../settings.js?v=23.91.16-omega.1';
+import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.91.16-omega.1';
+import { законностьДляДрева } from './medieval-life.js?v=23.91.16-omega.1';
+import { нормаИмени } from '../archive-names.js?v=23.91.16-omega.1';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.16-omega.1';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';
@@ -299,7 +299,9 @@ function wrapRelationLabel(label, maxCharsPerLine) {
 const ГРУППЫ_СВЯЗЕЙ = (() => {
   const н = '(?<![\\p{L}])';
   const ру = (тело) => new RegExp(н + '(?:' + тело + ')', 'u');
-  const ан = (тело) => new RegExp('\\b(?:' + тело + ')\\b');
+  const ан = (тело, после = '') => new RegExp('\\b(?:' + тело + ')\\b' + после);
+  // «sister-in-law» — невестка или золовка, а не сестра: такое родство — «семья».
+  const НЕ_ПО_БРАКУ = '(?![\\s-]+in[\\s-]+law)';
   return [
     // Недоверие — раньше дружбы: в «недоверии» и «не доверяет» есть «довер».
     ['suspicious', /недовер|(?<![\p{L}])(?:не|без)\s+довер|distrust|mistrust|suspicio|doesn'?t trust|wary/iu, null],
@@ -314,9 +316,9 @@ const ГРУППЫ_СВЯЗЕЙ = (() => {
     // Родство — только сама роль («отец», «сестра», «брат-близнец»), не любой
     // падеж: «отцовский фарфор», «помимо сестры», «подарил подопечную» — это
     // история, а не родство этих двоих.
-    ['parent', ру('(?:отец|мать|мама|мамочка|мамуля|матушка|маменька|папа|папочка|папуля|батя|отчим|мачеха|родител(?:ь|и|ьница)|опекун(?:ша)?|усыновител(?:ь|ьница)|приемн\\p{L}* (?:отец|мать))(?![\\p{L}])'), ан('father|mother|parents?|guardian|step(?:father|mother)|foster parent|dad|mom|mum')],
-    ['child', ру('(?:сын|сынок|сыночек|дочь|дочка|доченька|дочурка|падчерица|пасынок|подопечн(?:ый|ая)|воспитанни(?:к|ца))(?![\\p{L}])'), ан('child(?:ren)?|sons?|daughters?|step(?:daughter|son)|ward')],
-    ['sibling', ру('(?:брат|братик|братишка|братец|сестра|сестричка|сестренка|близнец|близняшка|близнецы)(?![\\p{L}])'), ан('siblings?|brothers?|sisters?|twins?')],
+    ['parent', ру('(?:отец|мать|мама|мамочка|мамуля|матушка|маменька|папа|папочка|папуля|батя|отчим|мачеха|родител(?:ь|и|ьница)|опекун(?:ша)?|усыновител(?:ь|ьница)|приемн\\p{L}* (?:отец|мать))(?![\\p{L}])'), ан('father|mother|parents?|guardian|step(?:father|mother)|foster parent|dad|mom|mum', НЕ_ПО_БРАКУ)],
+    ['child', ру('(?:сын|сынок|сыночек|дочь|дочка|доченька|дочурка|падчерица|пасынок|подопечн(?:ый|ая)|воспитанни(?:к|ца))(?![\\p{L}])'), ан('child(?:ren)?|sons?|daughters?|step(?:daughter|son)|ward', НЕ_ПО_БРАКУ)],
+    ['sibling', ру('(?:брат|братик|братишка|братец|сестра|сестричка|сестренка|близнец|близняшка|близнецы)(?![\\p{L}])'), ан('siblings?|brothers?|sisters?|twins?', НЕ_ПО_БРАКУ)],
     // Иерархия: служебная и учебная.
     ['boss', ру('начальни|руководител|командир|босс|шеф|хозяин|наниматель|работодател'), ан('boss|chief|commander|employer|superior')],
     ['subordinate', ру('подчиненн|подчин|сотрудни|работни|помощни|секретар'), ан('subordinate|employee|assistant|underling')],
@@ -337,7 +339,7 @@ const ГРУППЫ_СВЯЗЕЙ = (() => {
     ['suspicious', ру('подоз|насторож|невер|сомне'), ан('suspicious|suspect\\w*|doubt\\w*|distrust\\w*|wary|skeptic\\w*')],
     // Семья вообще — запасной вариант, если роль не названа: «родня», «муж».
     // «Мужчина», «женщина», «мужество» — не семья.
-    ['family', ру('семь(?=[яеию])|семей|родн(?!ик)|родствен|муж(?!чин|ик|еств|ск)|жена|жены|жене|женой|жену|жен(?![\\p{L}])|супруг|племянни|тет(?!рад)|дяд|дед(?!лайн)|бабуш|кузен|кузин|шурин|девер|золовк|свояк|зят|невестк|свекр|тест(?:ь|я|ю|ем)(?![\\p{L}])|тещ'), ан('family|husband|wife|spouse|cousins?|uncle|aunt|nephew|niece|grand(?:mother|father|ma|pa)|in-laws?')],
+    ['family', ру('семь(?=[яеию])|семей|родн(?!ик)|родствен|муж(?!чин|ик|еств|ск)|жена|жены|жене|женой|жену|жен(?![\\p{L}])|супруг|племянни|тет(?!рад)|дяд|дед(?!лайн)|бабуш|кузен|кузин|шурин|девер|золовк|свояк|зят|невестк|свекр|тест(?:ь|я|ю|ем)(?![\\p{L}])|тещ'), ан('family|husband|wife|spouse|cousins?|uncle|aunt|nephew|niece|grand(?:mother|father|ma|pa)|in[\\s-]+laws?')],
     ['neutral', ру('нейтр|коллег|знаком|незнаком|делов|рабоч|формаль'), ан('neutral|colleagues?|acquaint\\w*|professional|formal|stranger')],
   ];
 })();
@@ -621,6 +623,23 @@ function вопросПроДядю(в) {
     + `</span></div>`;
 }
 
+// Люди древа списком: на телефоне рисунок виден целиком, но подписи в нём уже
+// не прочесть — имена и роли идут под ним (показывает css, @container hud-fam).
+// Порядок — от старших к младшим. Крона кладёт такой же список под каждое дерево.
+export function списокСемьи(данные, класс = '') {
+  const поИд = new Map((данные && данные.люди || []).map(ч => [ч.id, ч]));
+  const ветки = (данные && данные.ветки || []).map(в => {
+    const люди = в.люди.map(id => поИд.get(id)).filter(Boolean).sort((a, b) => a.y - b.y || a.x - b.x);
+    if (!люди.length) return '';
+    return (в.подпись ? `<b class="fam" data-i18n-skip>${escapeHtml(в.подпись)}</b>` : '')
+      + `<ul>${люди.map(ч => `<li class="${ч.вы ? 'is-user' : ч.герой ? 'is-primary' : ч.неизвестно ? 'is-unknown' : ''}" data-gn="${escapeHtml(ч.id).replace(/"/g, '&quot;')}">`
+        + `<span class="ava" style="--pc:${escapeHtml(ч.цвет || '#6b5a8a')}" aria-hidden="true">${ч.адрес ? `<img src="${escapeHtml(ч.адрес).replace(/"/g, '&quot;')}" alt="" loading="lazy" decoding="async">` : `<i data-i18n-skip>${escapeHtml(ч.инициалы || '?')}</i>`}</span>`
+        + `<span class="who">${ч.неизвестно ? '<b>неизвестно</b>' : `<b data-i18n-skip>${escapeHtml(имяБезПриставки(ч.имя))}</b>`}`
+        + `${ч.роль ? `<small data-i18n-skip>${escapeHtml(ч.роль)}</small>` : ''}</span>${ч.законность ? `<small class="legit" data-i18n-skip>${escapeHtml(ч.законность)}</small>` : ''}</li>`).join('')}</ul>`;
+  }).join('');
+  return ветки ? `<div class="hud-fam-list${класс}">${ветки}</div>` : '';
+}
+
 // Сцена генеалогического дерева: масштаб (мельче / вписать / крупнее), вопросы
 // про дядей и прокручиваемый рисунок. Масштаб ставит events.js (семьяМасштаб).
 // Свой вид древа (Кастомизация → Вид блоков, render/views-story.js → видДрева)
@@ -632,7 +651,7 @@ function сценаСемьи(семья, рисовать) {
     + (своё ? '' : `<button type="button" class="hud-fam-zoom-btn is-fit" data-fam-zoom="fit" aria-label="Показать всё дерево"><span class="to-all">Всё дерево</span><span class="to-normal">Обычный размер</span></button>`)
     + `<button type="button" class="hud-fam-zoom-btn" data-fam-zoom="in" aria-label="Крупнее">+</button><button type="button" class="hud-fam-zoom-btn" data-edit-tree aria-label="Редактировать дерево">✎</button></div>`
     + (семья.вопросы || []).map(вопросПроДядю).join('')
-    + (своё ? `<div class="hud-fam-scroll hud-fam-own">${своё}</div></div>` : `<div class="hud-fam-scroll">${семья.svg}</div></div>`);
+    + (своё ? `<div class="hud-fam-scroll hud-fam-own">${своё}</div></div>` : `<div class="hud-fam-scroll">${семья.svg}</div>${списокСемьи(семья.данные)}</div>`);
 }
 const кнопкиВида = (семья) => семья ? `<div class="hud-rel-modes" role="tablist" aria-label="Вид графа"><button type="button" class="hud-rel-mode is-active" data-rel-mode="graph" role="tab" aria-selected="true">🕸 Связи</button><button type="button" class="hud-rel-mode" data-rel-mode="family" role="tab" aria-selected="false">🌳 Семья</button></div>` : '';
 

@@ -12,15 +12,15 @@
 // который модель сама записала в галерею. Запись у телефона на id одна:
 // «Сгенерировать заново» меняет картинку и здесь, и в переписке.
 
-import { namesLikelySame } from './names.js?v=23.91.15-omega.1';
-import { владелецИгрок } from './phone-owner.js?v=23.91.15-omega.1';
-import { msgKey } from './render/msg-parts.js?v=23.91.15-omega.1';
+import { namesLikelySame } from './names.js?v=23.91.16-omega.1';
+import { владелецИгрок } from './phone-owner.js?v=23.91.16-omega.1';
+import { msgKey } from './render/msg-parts.js?v=23.91.16-omega.1';
 
 const ПОЛЕ = 'tavernosPhotoAlbum';
 const ФАЙЛ = /^hud-photo-[\w-]+\.(?:jpe?g|png|webp|gif)$/i;
 const ID = /^[\w.-]{1,120}$/;
 // Ноль-ширинный пробел ставит показ (utils.js, defeatWI) — в записи он лишний.
-const строка = (v, предел = Infinity) => (typeof v === 'string' ? v : '').replace(/\u200B/g, '').replace(/\s+/g, ' ').trim().slice(0, предел);
+const строка = (v, предел = Infinity) => (typeof v === 'string' ? v : '').replace(/[\u200B\u2060]/g, '').replace(/\s+/g, ' ').trim().slice(0, предел);
 
 const метаЧата = () => {
   const ctx = globalThis.SillyTavern?.getContext?.();

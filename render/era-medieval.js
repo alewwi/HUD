@@ -13,17 +13,17 @@
 //
 // Текст модели в новую разметку идёт только через escapeHtml.
 
-import { адресДляCss, escapeHtml } from '../utils.js?v=23.91.15-omega.1';
-import { settings } from '../settings.js?v=23.91.15-omega.1';
-import { старина, фэнтези, современныйВид, естьПодМагию, магияОблика, блокПодМагию } from '../era.js?v=23.91.15-omega.1';
-import { преобразитьФэнтези, СЕЛЕКТОРЫ_ФЭНТЕЗИ, кошель } from './era-fantasy.js?v=23.91.15-omega.1';
-import { английский } from '../i18n.js?v=23.91.15-omega.1';
+import { адресДляCss, escapeHtml } from '../utils.js?v=23.91.16-omega.1';
+import { settings } from '../settings.js?v=23.91.16-omega.1';
+import { старина, фэнтези, современныйВид, естьПодМагию, магияОблика, блокПодМагию } from '../era.js?v=23.91.16-omega.1';
+import { преобразитьФэнтези, СЕЛЕКТОРЫ_ФЭНТЕЗИ, кошель } from './era-fantasy.js?v=23.91.16-omega.1';
+import { английский } from '../i18n.js?v=23.91.16-omega.1';
 
 // Средневековые виды — в старине; фэнтези-слой (era-fantasy.js) — в обоих фэнтези.
 const включено = () => старина() || фэнтези() || естьПодМагию();
 let счёт = 0;
 const id = (п) => `hud-era-${п}-${(++счёт).toString(36)}`;
-const текст = (e) => (e?.textContent || '').replace(/​/g, '').replace(/\s+/g, ' ').trim();
+const текст = (e) => (e?.textContent || '').replace(/[\u200B\u2060]/g, '').replace(/\s+/g, ' ').trim();
 const э = (s) => escapeHtml(текст({ textContent: s }));
 const блок = (класс, html) => Object.assign(document.createElement('div'), { className: класс, innerHTML: html });
 const урл = адресДляCss;
@@ -299,7 +299,7 @@ function подписи(корень) {
   for (let н; (н = обход.nextNode());) {
     const эл = н.parentElement;
     if (!эл || !эл.closest('.hud-os-card') || эл.closest(НЕ_ПОДПИСИ)) continue;
-    const чистый = н.nodeValue.replace(/​/g, '').trim();
+    const чистый = н.nodeValue.replace(/[\u200B\u2060]/g, '').trim();
     // «Обещания» → «Клятвы» — своей настройкой (medievalOaths): выключена — подпись как в современности.
     const клятвы = settings.medievalOaths !== false || !/^🤝 (?:Обещания|Promises):$/.test(чистый);
     const подпись = клятвы && (ПОДПИСИ_ЭПОХИ[чистый] || (ен && ПОДПИСИ_ЭПОХИ_EN[чистый]));

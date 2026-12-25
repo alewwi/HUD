@@ -194,6 +194,7 @@
 
 /* В блоке темпа x-ray — вся картинка: без второй панели скорости. */
 .hud-tempo.is-xray { display: block; padding: 10px 12px 8px; }
+.hud-tempo .hud-xray-head > b, .hud-tempo .hud-xray-head .chips i, .hud-tempo .hud-xray-cap :is(small, em) { font-size: calc(11px * var(--hud-fs, 1)); }
 
 /* --- Детали: губы вульвы, крестец ---------------------------------------- */
 .xr-majora { stroke: none; }
@@ -958,3 +959,95 @@
 .xr-leak.has-blood .xr-cum-streak:not(.xr-leak-blood) { stroke: #f2d2cd; }
 .xr-leak.has-blood .xr-cum-drip { fill: #efc6c0; }
 .xr-leak-blood { fill: none; stroke: #b4334a; stroke-opacity: .45; stroke-width: 1.4; stroke-linecap: round; filter: blur(.7px); }
+
+/* =========================================================================
+   X-RAY КРУПНО (render/xray-full.js): кнопка «Крупнее» в шапке темпа и окно
+   на всю ширину экрана. В окне — тот же блок, перенесённый из карточки.
+   ========================================================================= */
+.hud-xray-zoom { --zc: var(--tc, var(--pc)); position: relative; margin-left: auto; align-self: center; flex: none;
+  display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px 0 7px; border: 0; border-radius: var(--hud-r-chip);
+  font: inherit; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 700; line-height: 1; letter-spacing: .02em; white-space: nowrap;
+  color: color-mix(in srgb, var(--zc) 30%, #fff); background: color-mix(in srgb, var(--zc) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zc) 36%, transparent); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition-property: scale, background-color, box-shadow; transition-duration: .15s; transition-timing-function: ease-out; }
+/* Зона нажатия — 40 px в высоту, сама кнопка остаётся аккуратной. */
+.hud-xray-zoom::before { content: ''; position: absolute; inset: -8px -4px; }
+.hud-xray-zoom:active { scale: .96; }
+.hud-xray-zoom:focus-visible { outline: 2px solid color-mix(in srgb, var(--zc) 45%, #fff); outline-offset: 2px; }
+.hud-xray-zoom-ico { position: relative; flex: none; width: 13px; height: 13px; }
+.hud-xray-zoom-ico svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  transition-property: opacity, scale, filter; transition-duration: .2s; transition-timing-function: cubic-bezier(.2, 0, 0, 1); }
+.hud-xray-zoom-ico path { transition: translate .15s ease-out; }
+.hud-xray-zoom-ico .is-close, .is-full .hud-xray-zoom-ico .is-open { opacity: 0; scale: .25; filter: blur(4px); }
+.is-full .hud-xray-zoom-ico .is-close { opacity: 1; scale: 1; filter: none; }
+.hud-xray-zoom-t.is-close, .is-full .hud-xray-zoom-t.is-open { display: none; }
+.is-full .hud-xray-zoom-t.is-close { display: inline; }
+/* Под мышью уголки расходятся — «станет больше». */
+@media (hover: hover) and (pointer: fine) {
+  .hud-xray-zoom:hover { background: color-mix(in srgb, var(--zc) 28%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zc) 55%, transparent); }
+  .hud-xray-zoom:hover .is-open .c1 { translate: -1px -1px; } .hud-xray-zoom:hover .is-open .c2 { translate: 1px -1px; }
+  .hud-xray-zoom:hover .is-open .c3 { translate: 1px 1px; } .hud-xray-zoom:hover .is-open .c4 { translate: -1px 1px; }
+}
+
+/* Место блока в карточке, пока он открыт крупно: та же высота, пустая рамка. */
+.hud-xray-place { width: 100%; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+
+/* Окно: затемнение на весь экран, панель посередине, длинное — прокручивается.
+   Сплошной фон без размытия: размытие на весь экран тяжело для телефона. */
+/* Размер — от экрана, а не inset: 0: на телефоне у html Таверны бывает transform
+   (как у окна правки блока); остальное досчитывает подогнатьПодЭкран. */
+.hud-xray-sheet { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; box-sizing: border-box; z-index: 10062; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+  padding: max(12px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: rgba(5,3,8,.78); -webkit-tap-highlight-color: transparent; }
+.hud-xray-panel { margin: auto; width: min(100%, 860px); border-radius: 16px; background: #150f17;
+  box-shadow: 0 24px 70px rgba(0,0,0,.62), 0 0 0 1px rgba(255,255,255,.07); }
+.hud-xray-sheet .is-full { margin: 0; border-radius: 16px; }
+.hud-xray-sheet .hud-tempo.is-full { padding: 12px 14px 10px; }
+.hud-xray-sheet .is-full .xr-film, .hud-xray-sheet .is-full .xr-wave { max-width: none; }
+.hud-xray-sheet .is-full .hud-xray-row + .hud-xray-row { margin-top: 4px; }
+@keyframes hud-xray-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+@media (prefers-reduced-motion: no-preference) { .hud-xray-panel { animation: hud-xray-in .22s cubic-bezier(.2, 0, 0, 1); } }
+/* Светлые темы: панель светлая, затемнение мягче. */
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-xray-sheet { background: rgba(40,30,36,.5); }
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-xray-panel { background: #fbf6f3; box-shadow: 0 24px 70px rgba(40,20,30,.3), 0 0 0 1px rgba(0,0,0,.08); }
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-xray-zoom { color: color-mix(in srgb, var(--zc) 72%, #000); }
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-xray-place { box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+
+/* Лупа в окне: разрез приближают щипком или колёсиком и двигают перетаскиванием.
+   Рамка и тень плёнки переходят на лупу — при приближении они не растут. */
+/* Пальцы на картинке ведёт render/xray-full.js (щипок, сдвиг, прокрутка окна). */
+.hud-xray-lens { position: relative; overflow: hidden; border-radius: 10px; background: #100a0e; touch-action: none;
+  box-shadow: 0 0 0 1px rgba(226,175,160,.14), 0 8px 20px rgba(0,0,0,.45); -webkit-user-select: none; user-select: none; }
+.hud-xray-lens > .xr-film { box-shadow: none; border-radius: 0; transform-origin: 0 0; transition: transform .18s cubic-bezier(.2, 0, 0, 1); }
+.hud-xray-lens.is-zoomed { cursor: grab; }
+.hud-xray-lens.is-moving { cursor: grabbing; }
+/* Слой — только пока ведут пальцем: со слоем браузер не перерисовывает
+   картинку под новый масштаб, и приближенная мылилась бы. */
+.hud-xray-lens.is-moving > .xr-film { transition: none; will-change: transform; }
+/* Просят меньше движения — масштаб меняется сразу, без доезда. */
+@media (prefers-reduced-motion: reduce) { .hud-xray-lens > .xr-film { transition: none; } }
+/* Значок масштаба: появляется, когда приблизили; нажатие — обычный размер. */
+.hud-xray-lens-reset { position: absolute; top: 6px; right: 6px; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px 0 8px;
+  border: 0; border-radius: 999px; font: inherit; font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+  color: #f6e6e0; background: rgba(16,10,14,.82); box-shadow: inset 0 0 0 1px rgba(226,175,160,.3), 0 2px 8px rgba(0,0,0,.4); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; opacity: 0; scale: .9; pointer-events: none; visibility: hidden;
+  transition-property: opacity, scale, background-color, visibility; transition-duration: .18s, .18s, .18s, 0s; transition-delay: 0s, 0s, 0s, .18s;
+  transition-timing-function: cubic-bezier(.2, 0, 0, 1); }
+.hud-xray-lens-reset::before { content: ''; position: absolute; inset: -9px -6px; }
+.hud-xray-lens-reset svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  transition: rotate .25s cubic-bezier(.2, 0, 0, 1); }
+/* Спрятанный значок не виден и чтению с экрана: visibility гаснет после растворения. */
+.hud-xray-lens.is-zoomed .hud-xray-lens-reset { opacity: 1; scale: 1; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+.hud-xray-lens-reset:active { scale: .96; }
+.hud-xray-lens-reset:focus-visible { outline: 2px solid #f6e6e0; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-xray-lens-reset:hover { background: rgba(40,22,30,.92); }
+  .hud-xray-lens-reset:hover svg { rotate: -50deg; }
+}
+/* Подсказка под блоком: на телефоне про пальцы, у мыши про колёсико. */
+.hud-xray-hint { margin: 0; padding: 0 14px 11px; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.35; opacity: .58; text-wrap: pretty; }
+.hud-xray-hint .is-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-xray-hint .is-mouse { display: inline; }
+  .hud-xray-hint .is-touch { display: none; }
+}

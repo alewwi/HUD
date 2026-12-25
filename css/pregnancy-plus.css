@@ -116,7 +116,7 @@
 .hud-names-list .nm { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px 3px 10px; font-size: calc(12.5px * var(--hud-fs, 1)); }
 .hud-names-list .nm > i { font-style: normal; color: var(--nm-tint); display: inline-block; transform-origin: center;
   animation: hud-nm-beat 1.3s ease-in-out infinite; animation-play-state: paused; }
-.hud-names-list .pick { padding: 0 10px; font-size: calc(11px * var(--hud-fs, 1)); border-left: 1px solid color-mix(in srgb, var(--nm-tint) 30%, transparent); opacity: .8; }
+.hud-names-list .pick { padding: 0 10px; font-size: calc(11px * var(--hud-fs, 1)); border-left: 1px solid color-mix(in srgb, var(--nm-tint) 30%, transparent); opacity: 1; }
 .hud-names-list > li.is-picked .pick { opacity: 1; font-weight: 700; color: var(--nm-tint); }
 .hud-names-list .drop { padding: 0 9px 0 3px; opacity: .55; }
 @media (hover: hover) and (pointer: fine) {

@@ -6,9 +6,10 @@
 // прежний, его рисуют сами блоки; здесь только новые. Данные те же —
 // модель ничего нового не пишет. Оформление — css/views-plus.css.
 
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.15-omega.1';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.15-omega.1';
-import { ико } from './view-icons.js?v=23.91.15-omega.1';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.16-omega.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.16-omega.1';
+import { ико } from './view-icons.js?v=23.91.16-omega.1';
+import { шовНиткой } from './views-scenes.js?v=23.91.16-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -67,21 +68,8 @@ function шрамыКинцуги(шрамы, кнопка, строка) {
 function шрамыШвы(шрамы, кнопка, строка) {
   return `<div class="hud-v hud-vp-seams" data-hud-list="scars">` + шрамы.map((з, i) => {
     const падение = Math.max(0, (з.было ?? 0) - (з.стало ?? 0));
-    const стежков = огр(Math.round(падение / 4), 3, 14);
-    const r = сид(з.id || з.почему, i);
-    // Зашитый разрез: чуть волнистый рубец и косые стежки поперёк него, с
-    // проколами на концах — нитка, а не деления линейки. Ширина рисунка
-    // тянется под длину шва; линии и проколы от этого не толстеют.
-    const Ш = стежков * 22 + 20;
-    const волна = Array.from({ length: стежков + 1 }, (_, k) => [10 + k * 22, 12 + (r() - .5) * 2.4]);
-    const рубец = 'M4 12 ' + волна.map(([x, y]) => 'L' + x + ' ' + ф(y)).join(' ') + ' L' + (Ш - 4) + ' 12';
-    const стежки = Array.from({ length: стежков }, (_, k) => {
-      const x = 21 + k * 22 + (r() - .5) * 3, н = 3 + r() * 1.6;
-      return `<path class="thread" d="M${ф(x - н)} 4.5 L${ф(x + н)} 19.5"/><path class="hole" d="M${ф(x - н)} 4.5 h.01 M${ф(x + н)} 19.5 h.01"/>`;
-    }).join('');
-    const шов = `<svg class="hud-vp-seam-svg" viewBox="0 0 ${Ш} 24" preserveAspectRatio="none" aria-hidden="true"><path class="welt" d="${рубец}"/><path class="cut" d="${рубец}"/><path class="hi" d="${рубец}"/>${стежки}</svg>`;
     return `<div class="hud-vp-seam" data-scar-edit="${э(з.id)}"><div class="hud-vp-seam-head"><b>${э(з.кому)}</b><em>−${падение}</em>${кнопка(з)}</div>`
-      + `<div class="hud-vp-seam-cut" style="--w:${огр(падение * 2.2, 34, 100)}%" title="Доверие упало с ${э(з.было)} до ${э(з.стало)}">${шов}</div>`
+      + `<div class="hud-vp-seam-cut" title="Доверие упало с ${э(з.было)} до ${э(з.стало)}">${шовНиткой(Math.round(падение / 3), (з.id || з.почему || '') + '|' + i)}</div>`
       + (з.почему ? `<p>${applyTooltips(з.почему)}</p>` : '') + строка(з) + `</div>`;
   }).join('') + `</div>`;
 }
@@ -163,28 +151,32 @@ export function видПриглашений(все, вид) {
 
 const фактыСписком = (value) => String(value ?? '').split(/\s*;\s*/).map(s => s.trim()).filter(s => s && !/^(empty|none|нет|—|-)$/i.test(s));
 
-/** Под грифом: папка дела со скрепкой и штампом, фото человека, строки закрашены — нажатие открывает. */
+/** Под грифом: папка дела с ярлыком, на листе — фото под скрепкой и штамп. Слова
+ *  вымараны маркером (предлоги видны, как в настоящих бумагах); нажатие стирает маркер (.hud-sv, events.js). */
 function неЗнаетГриф(факты, имя) {
   const номер = String((hudHashSeed(имя || '') >>> 0) % 900 + 100);
-  return '<div class="hud-v hud-vp-redact"><span class="hud-vp-redact-tab"><span>дело №</span> ' + номер + '</span><i class="hud-vp-redact-clip" aria-hidden="true"></i>'
-    + '<span class="hud-vp-redact-photo">' + лицо(имя || '?') + '</span><span class="hud-vp-redact-stamp" aria-hidden="true">секретно</span>'
-    + '<div class="hud-vp-redact-head"><span>' + ико('lock') + '<b>' + э(первое(имя) || 'Он') + '</b> не знает</span><em>' + факты.length + '</em></div><small class="hud-vp-redact-hint">нажмите на строку, чтобы прочитать</small>'
-    + '<ol>' + факты.map((ф, i) => '<li><small>' + String(i + 1).padStart(2, '0') + '</small><span class="hud-vp-redact-bar" tabindex="0" title="Нажмите, чтобы прочитать">' + applyTooltips(ф) + '</span></li>').join('') + '</ol>'
-    + '<i class="hud-vp-redact-scan" aria-hidden="true"></i></div>';
+  const тайное = (w) => !!w && [...w.replace(/[^\p{L}\p{N}]/gu, '')].length > 2;
+  // is-on — дальше тоже вымарано: маркер ведут не отрывая, через пробел.
+  const слово = (w, i, все) => !тайное(w) ? applyTooltips(w) : '<span class="hud-vp-redact-w' + (тайное(все[i + 1]) ? ' is-on' : '') + '" style="--i:' + i + ';--t:' + ф((сид(w, i)() - .5) * 2) + 'deg">' + applyTooltips(w) + '</span>';
+  return '<div class="hud-v hud-vp-redact"><span class="hud-vp-redact-tab"><span>дело №</span> <b>' + номер + '</b></span><div class="hud-vp-redact-sheet">'
+    + '<div class="hud-vp-redact-head"><span class="hud-vp-redact-photo">' + лицо(имя || '?') + '<svg class="hud-vp-redact-clip" viewBox="0 0 16 34" aria-hidden="true"><path d="M4 11v14a4 4 0 0 0 8 0V8a5.500 5.500 0 0 0-11 0v17"/></svg></span>'
+    + '<span class="hud-vp-redact-who"><b>' + э(первое(имя) || 'Он') + '</b> не знает</span><span class="hud-vp-redact-stamp" aria-hidden="true">секретно</span></div>'
+    + '<ol>' + факты.map((ф, i) => '<li class="hud-sv is-closed" role="button" tabindex="0" aria-expanded="false" title="Нажмите, чтобы прочитать"><small>' + String(i + 1).padStart(2, '0') + '</small><p>' + ф.split(/\s+/).map(слово).join(' ') + '</p></li>').join('') + '</ol>'
+    + '<small class="hud-vp-redact-hint">нажмите на строку, чтобы прочитать</small></div></div>';
 }
 
-/** Слепое пятно: глаз, у которого закрыто столько долей, сколько он не видит. */
+/** Слепое пятно: боковое зеркало машины. В стекле ясно видна вечерняя дорога, а
+ *  рядом — слепая зона: тьма, в ней размыто то, чего человек не видит. Строка
+ *  проясняется по нажатию (.hud-sv, events.js) или наведению; лицо — у зеркала, на крепеже. */
 function неЗнаетПятно(факты, имя) {
-  const n = факты.length, доли = Math.max(n, 6);
-  const сектор = (i) => {
-    const а1 = (i / доли) * 2 * Math.PI - Math.PI / 2, а2 = ((i + 1) / доли) * 2 * Math.PI - Math.PI / 2;
-    const p = (а, r) => `${ф(24 + r * Math.cos(а))} ${ф(24 + r * Math.sin(а))}`;
-    return `<path class="${i < n ? 'is-blind' : 'is-seen'}" d="M${p(а1, 5)} L${p(а1, 11)} A11 11 0 0 1 ${p(а2, 11)} L${p(а2, 5)} A5 5 0 0 0 ${p(а1, 5)} Z"/>`;
-  };
-  const глаз = `<svg class="hud-vp-blind-eye" viewBox="0 0 48 48" aria-hidden="true"><path class="lid" d="M2 24 C12 8 36 8 46 24 C36 40 12 40 2 24 Z"/>`
-    + Array.from({ length: доли }, (_, i) => сектор(i)).join('') + `<circle class="pupil" cx="24" cy="24" r="4"/></svg>`;
-  return `<div class="hud-v hud-vp-blind hud-v-card">${глаз}<div class="hud-vp-blind-side"><span class="hud-vp-cap"><b>${э(первое(имя) || 'Он')}</b> не видит</span>`
-    + `<ul>${факты.map(ф => `<li>${ико('mask')}<span>${applyTooltips(ф)}</span></li>`).join('')}</ul></div></div>`;
+  const r = сид(имя || 'x', 5);
+  const дома = [0, 17, 31, 50, 66, 126, 143, 158, 176, 190].map((x) => { const w = 13 + r() * 7, h = 15 + r() * 27; let окна = ''; for (let y = 60 - h + 4; y < 55; y += 5) for (let q = x + 2.500; q < x + w - 3; q += 4) if (r() > .5) окна += `M${ф(q)} ${ф(y)}h1.800v2.200h-1.800Z`; return `<path class="hs" d="M${x} 61V${ф(60 - h)}h${ф(w)}V61Z"/><path class="wn" d="${окна}"/>`; }).join('');
+  const дорога = `<svg class="hud-vp-blind-road" viewBox="0 0 206 130" aria-hidden="true"><path class="sky" d="M-200-900h700V62h-700Z"/><path class="st" d="M24 6h.01M58-9h.01M88 8h.01M120-18h.01M151 4h.01M184-12h.01M40-44h.01M104-60h.01M168-52h.01M12-86h.01M76-104h.01M140-96h.01"/><ellipse class="dusk" cx="100" cy="60" rx="90" ry="22"/>${дома}<path class="land" d="M-200 60h700v900h-700Z"/><path class="way" d="M93 60h16L968 960H-832Z"/><path class="edge" d="M93 60-832 960M109 60l859 900"/>`
+    + `<path class="dash" d="M101 62v898"/><g class="car"><path class="beam far" d="M109 87 80 134h58l-22-47ZM133 87l-22 47h58l-29-47Z"/><path class="beam" d="M110 87 96 126h28l-9-39ZM134 87l-9 39h28l-13-39Z"/><ellipse class="pool" cx="124.500" cy="112" rx="33" ry="7"/><path class="body" d="M107 92v-9c0-3 3-4 5-5l4-9c1-2 2-2 4-2h9c2 0 3 0 4 2l4 9c2 1 5 2 5 5v9Z"/><path class="glass" d="M114 77l3-7h15l3 7Z"/><g class="halo"><circle cx="112.500" cy="86" r="8"/><circle cx="136.500" cy="86" r="8"/></g><path class="flare" d="M98 86q14.500-1.200 29 0-14.500 1.200-29 0ZM122 86q14.500-1.200 29 0-14.500 1.200-29 0Z"/><path class="lamp" d="M109.500 86a3 2.300 0 1 0 6 0 3 2.300 0 1 0-6 0M133.500 86a3 2.300 0 1 0 6 0 3 2.300 0 1 0-6 0"/><path class="wheel" d="M109 92h6v4h-6ZM134 92h6v4h-6Z"/></g></svg>`;
+  const знак = '<svg class="hud-vp-blind-warn" viewBox="0 0 34 22" aria-hidden="true"><path class="c" d="M3 20v-6l3-2 3-7h11l3 7 3 2v6h-4v-2H7v2Z"/><path class="w" d="M27 5q3 3 0 6M30.500 2q5.500 6 0 12"/></svg>';
+  return `<div class="hud-v hud-vp-blind"><div class="hud-vp-blind-shell"><div class="hud-vp-blind-glass">${дорога}<div class="hud-vp-blind-zone"><span class="hud-vp-blind-cap">${знак}<span>слепое пятно</span></span>`
+    + `<ul>${факты.map(ф => `<li class="hud-sv is-closed" role="button" tabindex="0" aria-expanded="false" title="Нажмите, чтобы прочитать"><p>${applyTooltips(ф)}</p></li>`).join('')}</ul></div><i class="hud-vp-blind-glare" aria-hidden="true"></i></div></div>`
+    + `<div class="hud-vp-blind-arm">${лицо(имя || '?')}<span><b>${э(первое(имя) || 'Он')}</b> не видит</span></div></div>`;
 }
 
 /** Пазл: картина человека с выпавшими кусочками — каждый пропуск то, чего он не знает. */
@@ -254,16 +246,18 @@ function весСилуэт(з, имт, сдвиг, срок) {
   const рост = огр(Number(з.рост) || 170, 120, 210);
   const h = огр((рост - 100) / 110 * 56, 20, 56), ширина = огр((имт || 22) / 22, .7, 1.6);
   const y0 = 62 - h;
-  const фигура = `<g class="fig" transform="translate(30 ${ф(y0)}) scale(${ф(ширина)} 1) translate(-30 0)">`
+  const фигура = `<g class="fig" transform="translate(40 ${ф(y0)}) scale(${ф(ширина)} 1) translate(-30 0)">`
     + `<circle cx="30" cy="${ф(h * .1)}" r="${ф(h * .09)}"/><path d="M${ф(30 - h * .13)} ${ф(h * .22)} Q30 ${ф(h * .17)} ${ф(30 + h * .13)} ${ф(h * .22)} L${ф(30 + h * .15)} ${ф(h * .56)} L${ф(30 + h * .07)} ${ф(h * .56)} L${ф(30 + h * .07)} ${ф(h)} L${ф(30 - h * .07)} ${ф(h)} L${ф(30 - h * .07)} ${ф(h * .56)} L${ф(30 - h * .15)} ${ф(h * .56)} Z"/></g>`;
-  const деления = [140, 160, 180, 200].map(с => { const y = 62 - (с - 100) / 110 * 56; return `<path class="mark" d="M4 ${ф(y)} H12"/><text x="14" y="${ф(y + 1.6)}">${с}</text>`; }).join('');
+  const деления = [140, 160, 180, 200].map(с => { const y = 62 - (с - 100) / 110 * 56; return `<path class="mark" d="M2 ${ф(y)} H7"/><text x="9" y="${ф(y + 2.4)}">${с}</text>`; }).join('');
   const доля = (v) => огр((v - 15) / 20 * 100, 0, 100);
   const полоса = `<div class="hud-vp-bmi"><div class="hud-vp-bmi-band">${ЗОНЫ_ИМТ.map(([a, b, слово, к]) => `<i class="${к}" style="flex:${ф(доля(Math.min(b, 35)) - доля(Math.max(a, 15)))}" title="${слово}"></i>`).join('')}`
-    + (имт ? `<b class="hud-vp-bmi-pin" style="left:${ф(доля(имт))}%"><span>${имт}</span></b>` : '') + `</div><div class="hud-vp-bmi-scale"><span>15</span><span>18,5</span><span>25</span><span>30</span><span>35</span></div></div>`;
+    + (имт ? `<b class="hud-vp-bmi-pin" style="left:${ф(доля(имт))}%;--p:${ф(доля(имт))}"><span>${имт}</span></b>` : '')
+    // Подписи — под своими границами зон, а не через равные промежутки.
+    + `</div><div class="hud-vp-bmi-scale">${[15, 18.5, 25, 30, 35].map(v => `<i style="left:${ф(доля(v))}%;--p:${ф(доля(v))}">${String(v).replace('.', ',')}</i>`).join('')}</div></div>`;
   const [, , слово] = имт ? зонаИМТ(имт) : [0, 0, ''];
-  return `<div class="hud-v hud-vp-sil hud-v-card"><svg class="hud-vp-sil-fig" viewBox="0 0 60 64" aria-hidden="true"><path class="floor" d="M2 62.5 H58"/>${деления}${фигура}</svg>`
+  return `<div class="hud-v hud-vp-sil hud-v-card"><div class="hud-vp-sil-in"><svg class="hud-vp-sil-fig" viewBox="0 0 60 64" aria-hidden="true"><path class="floor" d="M2 62.5 H58"/>${деления}${фигура}</svg>`
     + `<div class="hud-vp-sil-side"><div class="hud-vp-sil-nums"><b>${э(з.вес)}<small> кг</small></b>${з.рост ? `<b>${э(з.рост)}<small> см</small></b>` : ''}</div>`
-    + (имт ? `<span class="hud-vp-cap"><span>ИМТ</span> — <span>${слово}</span></span>${полоса}` : '') + чипСдвига(сдвиг, срок) + `</div></div>`;
+    + (имт ? `<span class="hud-vp-cap"><span>ИМТ</span> — <span>${слово}</span></span>${полоса}` : '') + чипСдвига(сдвиг, срок) + `</div></div></div>`;
 }
 
 /** Сантиметр: жёлтая портновская лента прокручена к росту, красная метка; вес — на бирке. */
@@ -271,10 +265,11 @@ function весСантиметр(з, имт, сдвиг, срок) {
   const рост = Math.round(Number(з.рост) || 0);
   const центр = рост || 170, от = центр - 15, до = центр + 15;
   const x = (см) => ф((см - от) / (до - от) * 100);
-  const деления = Array.from({ length: до - от + 1 }, (_, k) => от + k).map(см => '<i class="' + (см % 10 === 0 ? 'is-big' : см % 5 === 0 ? 'is-mid' : '') + '" style="left:' + x(см) + '%"></i>' + (см % 5 === 0 && !(рост && Math.abs(см - рост) <= 3) ? '<b style="left:' + x(см) + '%">' + см + '</b>' : '')).join('');
+  // Числа — не у самых краёв ленты (их резало пополам) и не под красной меткой; is-half (пятёрки и соседи метки) на узкой карточке прячет css.
+  const деления = Array.from({ length: до - от + 1 }, (_, k) => от + k).map(см => '<i class="' + (см % 10 === 0 ? 'is-big' : см % 5 === 0 ? 'is-mid' : '') + '" style="left:' + x(см) + '%"></i>' + (см % 5 === 0 && Math.abs(см - центр) <= 12 && !(рост && Math.abs(см - рост) <= 1) ? '<b' + (см % 10 || (рост && Math.abs(см - рост) <= 3) ? ' class="is-half"' : '') + ' style="left:' + x(см) + '%">' + см + '</b>' : '')).join('');
   const [, , слово, класс] = имт ? зонаИМТ(имт) : [0, 0, '', ''];
   return '<div class="hud-v hud-vp-tape"><div class="hud-vp-tape-row"><svg class="hud-vp-tape-case" viewBox="0 0 40 40" aria-hidden="true"><circle class="body" cx="20" cy="20" r="18"/><circle class="ring" cx="20" cy="20" r="12"/><circle class="hub" cx="20" cy="20" r="3.4"/><path class="slot" d="M36 14 V26"/></svg>'
-    + '<div class="hud-vp-tape-band">' + деления + (рост ? '<span class="hud-vp-tape-mark"><em>' + рост + ' см</em></span>' : '') + '</div></div>'
+    + '<div class="hud-vp-tape-lane"><div class="hud-vp-tape-band">' + деления + '</div>' + (рост ? '<span class="hud-vp-tape-mark"><em>' + рост + ' см</em></span>' : '') + '</div></div>'
     + '<div class="hud-vp-tape-tag"><i class="hole" aria-hidden="true"></i><b>' + э(з.вес) + '<small> кг</small></b>' + (имт ? '<span class="' + класс + '"><span>ИМТ ' + имт + '</span> · <span>' + слово + '</span></span>' : '') + чипСдвига(сдвиг, срок) + '</div></div>';
 }
 
@@ -426,8 +421,8 @@ function темКамеры(тем) {
     .filter(([, , , v]) => !пустоМ(v)).map(([к, и, подпись, v]) => `<li class="${к}">${ико(и)}<span><b>${подпись}</b> ${applyTooltips(v)}</span></li>`).join('');
   return `<div class="hud-v hud-vp-cams">` + тем.map((т, i) => {
     const { время, место } = времяИМесто(т.где);
-    return `<div class="hud-vp-cam"><div class="hud-vp-cam-screen"><span class="hud-vp-cam-tl">CAM ${i + 1}${место ? ` · ${э(место)}` : ''}</span>`
-      + `<span class="hud-vp-cam-tr"><i aria-hidden="true"></i>REC${время ? ` ${э(время)}` : ''}</span>${лицо(т.имя, 'hud-v-face hud-vp-cam-face')}`
+    return `<div class="hud-vp-cam"><div class="hud-vp-cam-screen"><div class="hud-vp-cam-bar"><span class="hud-vp-cam-tr"><i aria-hidden="true"></i>REC${время ? ` ${э(время)}` : ''}</span>`
+      + `<span class="hud-vp-cam-tl">CAM ${i + 1}${место ? ` · ${э(место)}` : ''}</span></div>${лицо(т.имя, 'hud-v-face hud-vp-cam-face')}`
       + `<span class="hud-vp-cam-name">${э(т.имя)}</span><p class="hud-vp-cam-sub">${applyTooltips(т.текст)}</p></div>`
       + (знание(т) ? `<ul class="hud-vp-cam-know">${знание(т)}</ul>` : '') + `</div>`;
   }).join('') + `</div>`;

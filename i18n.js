@@ -26,9 +26,9 @@
 // английское: персонаж по имени Leo не должен стать знаком зодиака.
 // Текст для модели — всегда английский: тМодели().
 
-import { settings } from './settings.js?v=23.91.15-omega.1';
-import { СЛОВАРЬ_EN, ШАБЛОНЫ_EN, ЗОДИАК_EN } from './i18n-en.js?v=23.91.15-omega.1';
-import { ЯЗЫКИ } from './translations/languages.js?v=23.91.15-omega.1';
+import { settings } from './settings.js?v=23.91.16-omega.1';
+import { СЛОВАРЬ_EN, ШАБЛОНЫ_EN, ЗОДИАК_EN } from './i18n-en.js?v=23.91.16-omega.1';
+import { ЯЗЫКИ } from './translations/languages.js?v=23.91.16-omega.1';
 
 /** Выбранный язык интерфейса: 'ru', 'en' или код из translations/ ('zh', 'es' …). */
 // Свой перевод, загруженный файлом в настройках (код 'file'): переводчик
@@ -91,7 +91,7 @@ export const файлПеревода = () => { const ф = прочитатьФ�
  */
 export async function загрузитьФайлПеревода(текст) {
   const [{ собратьЯзык }, { default: мета }] = await Promise.all([
-    import('./translations/table.js?v=23.91.15-omega.1'), import('./translations/meta.js?v=23.91.15-omega.1')]);
+    import('./translations/table.js?v=23.91.16-omega.1'), import('./translations/meta.js?v=23.91.16-omega.1')]);
   const итог = собратьЯзык(текст, мета, 'file');
   if (итог.ошибка) return { ошибка: итог.ошибка };
   const язык = { ...итог.язык, loaded: Date.now() };
@@ -407,10 +407,10 @@ export function перевести(исходная) {
   // Невидимый пробел после первой буквы (utils.js, defeatWI — чтобы лорбук не
   // ловил имена) мешал найти строку: праздники в календаре телефона оставались
   // по-русски. Ищем без него, в переводе ставим его на то же место.
-  const невидимый = s.includes('​');
-  const чистая = невидимый ? s.replace(/​/g, '') : s;
+  const невидимый = /[\u200B\u2060]/.test(s);
+  const чистая = невидимый ? s.replace(/[\u200B\u2060]/g, '') : s;
   let p = русская ? перевод(чистая, 0) : поАнглийски(чистая);
-  if (невидимый && typeof p === 'string' && p !== чистая && p.length > 1) { const г = String.fromCodePoint(p.codePointAt(0)); p = г + '\u200B' + p.slice(г.length); }
+  if (невидимый && typeof p === 'string' && p !== чистая && p.length > 1) { const г = String.fromCodePoint(p.codePointAt(0)); p = г + '\u2060' + p.slice(г.length); }
   else if (невидимый && p === чистая) p = null;
   if (кэш.size > 4000) кэш.clear();
   кэш.set(s, p);

@@ -14,11 +14,12 @@
 // пустить эфир, оторвать листок, поставить галочку, лайкнуть. Отметки живут
 // в памяти страницы (как голоса в новостях) и переживают перерисовку карточки.
 
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.15-omega.1';
-import { кружокФото } from '../avatars.js?v=23.91.15-omega.1';
-import { ико, ИКОНКИ } from './view-icons.js?v=23.91.15-omega.1';
-import { знакЗодиака } from '../i18n.js?v=23.91.15-omega.1';
-import { видМираСтарины } from './medieval-views.js?v=23.91.15-omega.1';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.16-omega.1';
+import { кружокФото } from '../avatars.js?v=23.91.16-omega.1';
+import { ико, ИКОНКИ } from './view-icons.js?v=23.91.16-omega.1';
+import { знакЗодиака } from '../i18n.js?v=23.91.16-omega.1';
+import { видМираСтарины } from './medieval-views.js?v=23.91.16-omega.1';
+import { обликСтарины } from './era-dress.js?v=23.91.16-omega.1';
 // Заголовок без значка и разметки — для видов старины.
 const безЗначка = (з) => String(з || '').replace(/<[^>]*>/g, '').replace(/^[^\p{L}]+/u, '').trim();
 const старинный = (вид) => вид === 'medieval' || вид === 'enchanted';
@@ -43,6 +44,19 @@ function кнопка(действие, к = '', нажата) {
 // Переключатель с памятью: класс is-set и aria-pressed по отметке.
 const флажок = (действие, текст, доп = '') => { const к = ключ(действие, текст, доп); return { к, on: отмечено(к), attr: кнопка(действие, к, отмечено(к)), cls: отмечено(к) ? ' is-set' : '' }; };
 
+// Отметки и мелочи — старинному платью этих же видов (render/era-dress.js).
+const ДЛЯ_СТАРИНЫ = { кнопка, флажок, тыс, рубрика: (с) => рубрика(с), контакт: (с) => контакт(с) };
+
+// Эфир: о чём сюжет — картинка у плеча ведущего; не узнали — рупор.
+const СЮЖЕТЫ = [
+  [/пожар|огон|горел|горит|взрыв/i, 'flame'], [/полици|убий|ограб|краж|арест|задержа|розыск|преступ/i, 'shield'], [/суд|закон|адвокат|приговор/i, 'scales'],
+  [/снег|мороз|метел|гололёд/i, 'snow'], [/погод|дожд|шторм|ветер|гроз|ливень/i, 'cloud'], [/дтп|авари|пробк|дорог|машин|трасс|транспорт|мост/i, 'car'],
+  [/больниц|врач|вирус|болезн|медиц|здоров/i, 'pill'], [/школ|учеб|студент|универс|библиотек|книг/i, 'book'], [/банк|бирж|деньг|цен[аыу]|рубл|доллар|налог|бюджет/i, 'coins'],
+  [/концерт|фестивал|праздн|премьер|звезд|выставк/i, 'star'], [/матч|спорт|чемпион|турнир/i, 'target'], [/ремонт|строи|отключ|авар/i, 'tool'], [/дом|жиль|квартир|жк/i, 'house'],
+].map(([rx, имя]) => [new RegExp('(?:^|[^а-яё])(?:' + rx.source + ')', 'i'), имя]); // только с начала слова: «самостоятельно» — не мост
+const картинкаСюжета = (с) => { for (const где of [с.title, с.body]) { const н = СЮЖЕТЫ.find(([rx, имя]) => ИКОНКИ[имя] && rx.test(String(где || ''))); if (н) return н[1]; } return 'megaphone'; };
+const ВЕДУЩИЙ = '<svg class="anchor" viewBox="0 0 120 104" aria-hidden="true"><path class="suit" d="M14 86c0-19 13-26 26-29l8-4h12l8 4c13 3 26 10 26 29Z"/><path class="shirt" d="M46 55l8 15 8-15Z"/><path class="tie" d="M52 62h4l2 13-4 6-4-6Z"/><path class="skin" d="M48 44h12v11c-3 4-9 4-12 0Z"/><ellipse class="skin" cx="54" cy="33" rx="13" ry="16"/><path class="hair" d="M40 33c-3-17 7-23 15-22 10 0 16 7 13 22-1-7-5-11-9-12-7 3-14 2-17 3-1 3-2 5-2 9Z"/><path class="desk-top" d="M0 82h120l-6 7H6Z"/><path class="desk" d="M6 89h108v15H6Z"/><path class="sheet" d="M36 79h24l4 5H32Z"/><path class="mic" d="M80 82V66"/><circle class="mic-h" cx="80" cy="64" r="3.4"/><g class="voice"><path d="M20 93v7M26 91v9M32 94v6M38 92v8M44 95v5M50 91v9M56 93v7M62 92v8M68 95v5M74 91v9M80 94v6M86 92v8M92 93v7M98 95v5"/></g></svg>';
+
 /* --- Главные новости --------------------------------------------------------
    статьи: [{ title, body, bare, весть, votes: { up, comments } }]. Вести с задержкой
    (средневековье, render/medieval-life.js): текст — bare, а давность, откуда и кто
@@ -50,6 +64,8 @@ const флажок = (действие, текст, доп = '') => { const к =
 export function видНовостей(статьи, вид, заголовок) {
   if (!Array.isArray(статьи) || !статьи.length) return '';
   if (старинный(вид)) return видМираСтарины('news', вид, статьи, безЗначка(заголовок));
+  const одет = обликСтарины('news', вид, статьи, заголовок, ДЛЯ_СТАРИНЫ);
+  if (одет) return одет;
   const [первая, ...прочие] = статьи;
   if (вид === 'front') {
     // Первая полоса: шапка газеты, главная статья с буквицей, остальные — колонками;
@@ -62,12 +78,16 @@ export function видНовостей(статьи, вид, заголовок)
       + (прочие.length ? `<div class="cols">${прочие.map(статья).join('')}</div>` : '')));
   }
   if (вид === 'tv') {
-    // Эфир: экран со студией и плашкой титра; нажатие на сюжет пускает его в эфир.
+    // Эфир: ведущий за столом, у плеча — картинка сюжета, рядом титр и весь
+    // текст новости. Ниже — остальные сюжеты: нажатие пускает сюжет в эфир.
+    const нн = (i) => String(i + 1).padStart(2, '0');
     return секция('news', заголовок, корень('news', вид,
-      `<div class="screen"><span class="live"><i></i>В эфире</span><span class="bug">${ико('antenna')}</span>`
-      + `<span class="beams" aria-hidden="true"></span><span class="skyline" aria-hidden="true"></span><span class="scan" aria-hidden="true"></span>`
-      + `<div class="lower"><span class="tag">Сюжет 01</span><b>${т(безКавычек(первая.title))}</b></div></div>`
-      + `<ol class="rundown">${статьи.map((с, i) => `<li class="${i ? '' : 'is-now'}"${кнопка('air')} data-n="${String(i + 1).padStart(2, '0')}" data-title="${т(безКавычек(с.title))}"><em>${String(i + 1).padStart(2, '0')}</em><div><b>${т(безКавычек(с.title))}</b>${с.body ? `<p>${т(с.bare ?? с.body)}</p>${с.весть || ''}` : ''}</div><i class="onair" aria-hidden="true">в эфире</i></li>`).join('')}</ol>`));
+      `<div class="screen"><span class="beams" aria-hidden="true"></span><span class="skyline" aria-hidden="true"></span><span class="scan" aria-hidden="true"></span>`
+      + `<div class="studio"><span class="live"><i></i>В эфире</span>${ВЕДУЩИЙ}`
+      + `<span class="ots" aria-hidden="true">${статьи.map((с, i) => `<i class="pic${i ? '' : ' is-on'}">${ико(картинкаСюжета(с))}</i>`).join('')}</span></div>`
+      + `<div class="lower" tabindex="-1"><span class="tag">Сюжет ${нн(0)}</span>`
+      + статьи.map((с, i) => `<div class="seg${i ? '' : ' is-on'}"><b>${т(безКавычек(с.title))}</b>${с.body ? `<p>${т(с.bare ?? с.body)}</p>${с.весть || ''}` : ''}</div>`).join('') + `</div></div>`
+      + (прочие.length ? `<ol class="rundown">${статьи.map((с, i) => `<li class="${i ? '' : 'is-now'}"${кнопка('air')} data-n="${нн(i)}"><em>${нн(i)}</em><b>${т(безКавычек(с.title))}</b><span class="go" aria-hidden="true"></span></li>`).join('')}</ol>` : '')));
   }
   if (вид === 'radio') {
     // Приёмник: шкала частот; нажатие на станцию крутит ручку и переводит стрелку.
@@ -86,14 +106,21 @@ export function видНовостей(статьи, вид, заголовок)
 
 /* --- Слухи ------------------------------------------------------------------
    слухи: строки */
+// Двое в профиль: шепчущий (с ладонью у рта) и слушающий, впереди него.
+const ГОЛОВА = 'M5 46c.3-6.500 4.200-9.500 9.200-10.800v-4.600C9.500 27.800 6.800 23.400 6.800 17.800 6.800 9.400 12.800 4 20.300 4c7.200 0 11.800 4.300 12.700 10.300.3 1.900.4 3 1.200 4.600l2.400 4.300c.5 1-.1 1.800-1.200 2l-1.300.2.3 2.300c.1.9-.3 1.300-1 1.500.5.7.4 1.300-.2 1.700.3 2-.7 3.400-3 3.400-1.500 0-2.900-.2-4.200-.5v1.900c4.600 1.700 8.500 4.500 9 10.300Z';
+const ШЕПТУНЫ = `<svg class="pair" viewBox="0 0 92 48" aria-hidden="true"><path class="who a" d="${ГОЛОВА}"/><path class="hand" d="M33.500 46c-1.200-4 .2-8.500 2.600-12.200l3.700-6.300c1-1.600 3-.6 2.300 1.200l-1.500 4c2.600-1 5 .5 4.600 3.300-.3 3.200-2.200 6.500-3.200 10Z"/>`
+  + `<path class="who b" d="${ГОЛОВА}" transform="translate(49 4)"/><path class="bun" d="M57.500 9.500c-4.500-2.500-9 .5-8.500 5 .4 3.800 4.500 5.500 7.500 3.500Z"/><path class="ear" d="M66.500 23.500c-1.300-2.800.6-5.200 3-4.800 2.500.4 3.100 3.200 1.500 5-.9 1-.8 2.400-2.200 2.700"/>`
+  + `<path class="s s1" d="M46 23.500q2.600 2.800 0 6"/><path class="s s2" d="M49.500 21q4.600 5 0 11"/><path class="s s3" d="M53 18.500q6.600 7.200 0 16"/></svg>`;
 export function видСлухов(слухи, вид, заголовок) {
   const список = (Array.isArray(слухи) ? слухи : []).map(безКавычек).filter(Boolean);
   if (!список.length) return '';
   if (вид === 'whisper') {
     // Шёпот: облачка вполголоса; нажатие — «прислушаться»: слова чётче, круги от шёпота.
+    // Сверху двое: один наклонился к уху другого, между ними бегут волны шёпота;
+    // за облачками ползёт дымка, слова проступают сквозь неё.
     return секция('rumors', заголовок, корень('rumors', вид,
-      `<div class="hush">${ико('ear')}<span>говорят, что…</span><small>нажмите, чтобы прислушаться</small></div>`
-      + список.map((с, i) => { const ф = флажок('hear', с); return `<p class="w${i % 2 ? ' is-right' : ''}${ф.cls}" style="--d:${(i * .35).toFixed(2)}s"${ф.attr}>${т(с)}</p>`; }).join('')));
+      `<span class="mist" aria-hidden="true"><i></i><i></i><i></i></span><div class="hush">${ШЕПТУНЫ}<span>говорят, что…</span><small>нажмите, чтобы прислушаться</small></div>`
+      + список.map((с, i) => { const ф = флажок('hear', с); return `<p class="w${i % 2 ? ' is-right' : ''}${ф.cls}" style="--d:${(i * .35).toFixed(2)}s"${ф.attr}><span class="tx">${т(с)}</span></p>`; }).join('')));
   }
   if (вид === 'graffiti') {
     // Граффити: кирпичная стена под фонарём, под свежими надписями — выцветшие
@@ -189,6 +216,8 @@ export function видГорода(строки, вид, заголовок) {
   if (старинный(вид)) return видМираСтарины('city', вид, строки, безЗначка(заголовок));
   const все = Array.isArray(строки) ? строки : [];
   if (!все.length) return '';
+  const одет = обликСтарины('city', вид, все, заголовок, ДЛЯ_СТАРИНЫ);
+  if (одет) return одет;
   if (вид === 'dispatch') {
     // Диспетчерская: журнал вызовов; нажатие — «принято», лампа гаснет в зелёный.
     return секция('city', заголовок, корень('city', вид,
@@ -255,7 +284,7 @@ export function видПрогноза(ячейки, вид, заголовок,
       dusk: 'M10 21h4V11h-4Z M12 11V9 M12 9c-1.2-1-1.2-3 0-5 1.2 2 1.2 4 0 5Z', night: 'M6 21c0-5 2.4-8 6-8s6 3 6 8Z M8.2 14 7 9.5l3 2.2 M15.8 14 17 9.5l-3 2.2 M18 20c2 0 3-1.5 2.5-3',
     };
     return секция('fc', заголовок, корень('fc', вид,
-      `<div class="panes">${все.map((я, i) => { const небо = небоПериода(я.period, i, все.length); return `<figure class="pane p-${небо}"${кнопка('open')} aria-expanded="false"><div class="glass b-${небо} w-${я.icon}">`
+      `<div class="panes n-${все.length}">${все.map((я, i) => { const небо = небоПериода(я.period, i, все.length); return `<figure class="pane p-${небо}"${кнопка('open')} aria-expanded="false"><div class="glass b-${небо} w-${я.icon}">`
         + `<span class="fx" aria-hidden="true"></span>${небо === 'night' ? '<span class="moon" aria-hidden="true"></span>' : я.icon === 'clear' ? '<span class="glare" aria-hidden="true"></span>' : ''}`
         + `<span class="ic">${значок(я)}</span>${Number.isFinite(я.t) && я.t < 0 ? '<span class="frost" aria-hidden="true"></span>' : ''}${ДОЖДЬ.has(я.icon) ? '<span class="drops" aria-hidden="true"></span>' : ''}`
         + `<span class="sash" aria-hidden="true"></span><span class="curtain l" aria-hidden="true"></span><span class="curtain r" aria-hidden="true"></span>${я.temp ? `<span class="sticker">${т(я.temp)}</span>` : ''}</div>`
@@ -270,7 +299,7 @@ export function видПрогноза(ячейки, вид, заголовок,
     const ФИГУРА = { clear: 'sun', partly: 'sun', cloudy: 'cloud', overcast: 'cloud', rain: 'umbrella', drizzle: 'umbrella', shower: 'umbrella', storm: 'bolt', snow: 'snowman', fog: 'lantern', wind: 'kite' };
     const ХОРОШО = new Set(['clear', 'partly']);
     return секция('fc', заголовок, корень('fc', вид,
-      `<div class="houses">${все.map((я, i) => { const небо = небоПериода(я.period, i, все.length), тепло = я.warmth === null ? .5 : я.warmth;
+      `<div class="houses n-${все.length}">${все.map((я, i) => { const небо = небоПериода(я.period, i, все.length), тепло = я.warmth === null ? .5 : я.warmth;
         return `<figure class="house out-${ХОРОШО.has(я.icon) ? 'l' : 'r'}"${кнопка('swap')}><div class="hs b-${небо} w-${я.icon}">`
           + `${Number.isFinite(я.t) && я.t < 10 ? '<span class="smoke" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}<span class="chimney" aria-hidden="true"></span>`
           + `<span class="roof" aria-hidden="true"></span><span class="plaque">${т(я.period)}</span>`
@@ -368,6 +397,8 @@ export function видАфиши(события, вид, заголовок) {
   if (старинный(вид)) return видМираСтарины('events', вид, события, безЗначка(заголовок));
   const все = Array.isArray(события) ? события : [];
   if (!все.length) return '';
+  const одет = обликСтарины('events', вид, все, заголовок, ДЛЯ_СТАРИНЫ);
+  if (одет) return одет;
   if (вид === 'column') {
     // Афишная тумба: купол с рёбрами и шпилем, кольцо-вывеска, под свежими
     // плакатами — обрывки старых. У плаката своё оформление по виду события:
@@ -418,6 +449,8 @@ export function видОбъявлений(объявления, вид, заг�
   const все = (Array.isArray(объявления) ? объявления : []).map(безКавычек).filter(Boolean);
   if (!все.length) return '';
   if (вид === 'tavern') return видМираСтарины('ads', вид, все.map(с => ({ рубрика: рубрика(с), ...листок(с), контакт: контакт(с) })), безЗначка(заголовок));
+  const одет = обликСтарины('ads', вид, все, заголовок, ДЛЯ_СТАРИНЫ);
+  if (одет) return одет;
   if (вид === 'tearoff') {
     // Отрывные листки: внизу бахрома с номером; полоску можно оторвать нажатием.
     return секция('ads', заголовок, корень('ads', вид,
@@ -451,12 +484,14 @@ export function видКомментариев(комментарии, вид, �
   if (старинный(вид)) return видМираСтарины('comments', вид, комментарии, безЗначка(заголовок));
   const все = Array.isArray(комментарии) ? комментарии : [];
   if (!все.length) return '';
+  const одет = обликСтарины('comments', вид, все, заголовок, ДЛЯ_СТАРИНЫ);
+  if (одет) return одет;
   if (вид === 'stream') {
     // Стрим-чат: цветные ники, счётчик зрителей; нажатие закрепляет сообщение.
     const зрители = 300 + хэш(все.map(к => к.name).join('|')) % 4800;
     return секция('cmt', заголовок, корень('cmt', вид,
       `<div class="chat"><div class="hd"><span class="live"><i></i>В эфире</span><span>${ико('eye')}${тыс(зрители)}</span></div>`
-      + все.map(к => { const ф = флажок('hl', к.name + к.text); return `<p class="${ф.cls.trim()}"${ф.attr}><span class="pinned" aria-hidden="true">${ико('pin')}закреплено</span><span class="nick" style="--c:${к.color}">${хэш(к.name) % 3 === 0 ? ико('star', 'badge') : ''}${т(к.name)}</span><span class="msg">${т(к.text)}</span></p>`; }).join('')
+      + все.map(к => { const ф = флажок('hl', к.name + к.text); return `<p class="${ф.cls.trim()}"${ф.attr}><span class="pinned" aria-hidden="true">${ико('pin')}закреплено</span><span class="nick" style="--c:${к.color}">${хэш(к.name) % 3 === 0 ? ико('star', 'badge') : ''}${т(к.name)}</span><wbr><span class="msg">${т(к.text)}</span></p>`; }).join('')
       + `<div class="typing" aria-hidden="true"><i></i><i></i><i></i><span>кто-то печатает</span></div></div>`));
   }
   if (вид === 'forum') {
@@ -465,9 +500,22 @@ export function видКомментариев(комментарии, вид, �
       все.map((к, i) => { const х = хэш(к.name); return `<article class="post"><aside>${кружокФото('span', 'ava', к.name, к.initials, `--c:${к.color}`)}<b>${т(к.name).replace(/([_.])/g, '$1<wbr>')}</b><small>${ЗВАНИЯ[х % ЗВАНИЯ.length]}</small><span class="stars" aria-hidden="true">${ико('star').repeat(1 + х % 5)}</span><small>сообщений: ${12 + х % 3000}</small></aside><div class="body"><span class="no">#${i + 1}</span><p>${т(к.text)}</p><div class="foot">${счётчик('rep', к.name + к.text, х % 60, 'heart')}<span class="quote">${ико('reply')}цитировать</span></div></div></article>`; }).join('')));
   }
   if (вид === 'threads') {
-    // Ветка: аватары на нити, @ник, текст; лайк и репост нажимаются.
-    return секция('cmt', заголовок, корень('cmt', вид,
-      все.map(к => { const х = хэш(к.text); return `<article class="th">${кружокФото('span', 'ava', к.name, к.initials, `--c:${к.color}`)}<div><b>@${т(к.name.replace(/\s+/g, '_'))}</b><p>${т(к.text)}</p><div class="acts"><span class="act">${ико('reply')}${1 + х % 40}</span>${счётчик('repost', к.text, х % 90, 'repost')}${счётчик('like', к.text, 5 + х % 2400, 'heart')}</div></div></article>`; }).join('')));
+    // Открытая запись соцсети: первый комментарий — сама запись, остальные —
+    // ответы под ней (сворачиваются кнопкой). Лайк и репост нажимаются.
+    const ник = (к) => '@' + к.name.replace(/^@/, '').replace(/\s+/g, '_');
+    const n = все.length;
+    const запись = (к, i) => {
+      const х = хэш(к.name + к.text), лица = хэш(к.name);
+      // Кому отвечает: упомянутый в тексте, иначе — автор записи.
+      const кому = i ? все.find(д => д !== к && к.text.toLowerCase().includes(ник(д).toLowerCase())) || все[0] : null;
+      const мин = Math.round((i ? 38 * (n - i) / n : 47) + х % 9) + 1;
+      return `<article class="tw${i ? '' : ' is-root'}">${кружокФото('span', `ava p${лица % 4}`, к.name, к.initials, `--c:${к.color}`)}`
+        + `<header><b>${т(к.name.replace(/^@/, '').replace(/_+/g, ' '))}${лица % 3 !== 1 ? '<svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M12 1.500l2.700 2.300 3.500-.5 1 3.400 3.200 1.500-1 3.400 1.400 3.200-3 1.900-.5 3.500-3.500 0L12 22.500l-3.300-2.300-3.500 0-.5-3.500-3-1.900 1.400-3.200-1-3.400 3.200-1.500 1-3.400 3.500.5Z"/><path class="v" d="M7.500 12.200l3 3 6-6.200"/></svg>' : ''}</b><span class="at">${т(ник(к))}</span><time>${мин} мин</time></header>`
+        + `<div class="bd">${кому ? `<span class="to">в ответ <i>${т(ник(кому))}</i></span>` : ''}<p>${т(к.text)}</p></div>`
+        + `<div class="acts"><span class="act a-reply">${ико('reply')}<span class="n">${i ? х % 12 : n - 1}</span></span>${счётчик('repost', к.text, х % 90, 'repost')}${счётчик('like', к.text, 5 + х % 2400, 'heart')}<span class="act a-view">${ико('eye')}<span class="n">${тыс(900 + х % 88000)}</span></span></div></article>`;
+    };
+    return секция('cmt', заголовок, корень('cmt', вид, `<div class="feed">${запись(все[0], 0)}`
+      + (n > 1 ? `<button type="button" class="more is-open" data-wv="open" aria-expanded="true"><span>Ответы</span><b>${n - 1}</b><i aria-hidden="true"></i></button><div class="replies">${все.slice(1).map((к, i) => запись(к, i + 1)).join('')}</div>` : '') + '</div>'));
   }
   return '';
 }
@@ -508,8 +556,14 @@ export function действиеМира(e) {
     case 'air': {
       корень.querySelectorAll('.rundown li').forEach(li => li.classList.toggle('is-now', li === цель));
       const титр = корень.querySelector('.lower b'), метка = корень.querySelector('.lower .tag');
-      if (титр) титр.textContent = цель.dataset.title || '';
-      if (метка) метка.textContent = 'Сюжет ' + (цель.dataset.n || '');
+      const сюжеты = корень.querySelectorAll('.lower .seg');
+      if (сюжеты.length) {
+        const номер = [...цель.parentElement.children].indexOf(цель);
+        for (const часть of [сюжеты, корень.querySelectorAll('.ots .pic')]) часть.forEach((x, i) => x.classList.toggle('is-on', i === номер));
+        // Строка ушла из списка в эфир: с клавиатуры фокус — на титр.
+        if (e.type === 'keydown') корень.querySelector('.lower').focus();
+      } else if (титр) титр.textContent = цель.dataset.title || '';
+      if (метка) метка.textContent = цель.dataset.tag || 'Сюжет ' + (цель.dataset.n || '');
       перезапуск(корень.querySelector('.screen'), 'is-cut');
       break;
     }

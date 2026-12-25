@@ -48,7 +48,7 @@ const ПЛАШКИ = [
   ['views-plus.css', /\.hud-vp-moon \{[^}]*var\(--glass-sheen/], ['base.css', /\.hud-rel-shell \{[^}]*var\(--glass-sheen\)/],
   ['base.css', /\.hud-route-map \{\s*background: var\(--glass-sheen\)/],
   // Плашки, тёмные и на светлой теме: блик там приглушён, иначе светлые подписи тонули.
-  ['themes.css', /hud-scheme-light\.hud-glass-frosted :is\(\.hud-rel-shell, \.hud-vp-moon, \.hud-mv :is\([^)]*\.c-folded-letters[^)]*\)\) \{\s*--glass-sheen/], ['themes.css', /hud-scheme-light\.hud-glass-liquid :is\(\.hud-rel-shell, \.hud-vp-moon, \.hud-mv :is\([^)]*\.c-folded-letters[^)]*\)\) \{\s*--glass-sheen/],
+  ['themes.css', /hud-scheme-light\.hud-glass-frosted :is\(\.hud-rel-shell, \.hud-vp-moon, \.hud-v-expo\.is-mask, \.hud-f-exp\.is-split \.real, \.ed-cipher, \.ed-tavern, \.ed-booth \.lower, \.ed-spy \.cover, \.hud-mv :is\([^)]*\.c-folded-letters[^)]*\)\) \{\s*--glass-sheen/], ['themes.css', /hud-scheme-light\.hud-glass-liquid :is\(\.hud-rel-shell, \.hud-vp-moon, \.hud-v-expo\.is-mask, \.hud-f-exp\.is-split \.real, \.ed-cipher, \.ed-tavern, \.ed-booth \.lower, \.ed-spy \.cover, \.hud-mv :is\([^)]*\.c-folded-letters[^)]*\)\) \{\s*--glass-sheen/],
   ['medieval-views.css', /\.hud-mv \.m-sheet \{[^}]*var\(--glass-sheen/], ['medieval-views.css', /\.hud-mv \.arc-sheet \{[^}]*var\(--glass-sheen/],
   ['world-life-views.css', /\.hud-mv \.wl-sheet \{[^}]*var\(--glass-sheen/], ['era-medieval.css', /\.hud-cask-views \{[^}]*var\(--glass-sheen/],
   ...['c-menologion', 'c-parish-calendar', 'c-lunar-wheel', 'c-stitched-notebook', 'c-candle-note', 'c-folded-letters', 'c-mail-chest', 'c-sealed-charter', 'c-town-register', 'c-rolled-doc', 'c-herbarium', 'c-tied-tags', 'c-memory-locket', 'm-city', 'm-comments', 'm-meanwhile', 'tavern-board', 'arc-roots']

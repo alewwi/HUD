@@ -18,29 +18,29 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.15-omega.1';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.15-omega.1';
-import { тотЖеПоток } from '../story-time.js?v=23.91.15-omega.1';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.15-omega.1';
-import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.15-omega.1';
-import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.15-omega.1';
-import { settings } from '../settings.js?v=23.91.15-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.15-omega.1';
-import { градусы } from '../units.js?v=23.91.15-omega.1';
-import { разобратьХод } from './carryover.js?v=23.91.15-omega.1';
-import { моментСцены } from './intimacy.js?v=23.91.15-omega.1';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.15-omega.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.15-omega.1';
-import { фотоПоИмени, getUserAvatarUrl } from '../avatars.js?v=23.91.15-omega.1';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.15-omega.1';
-import { namesLikelySame, упомянутВТексте, чейСонПоТексту, именемОт } from '../names.js?v=23.91.15-omega.1';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.91.15-omega.1';
-import { английский } from '../i18n.js?v=23.91.15-omega.1';
-import { чейТелефон } from '../phone-owner.js?v=23.91.15-omega.1';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.15-omega.1';
-import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.15-omega.1';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.15-omega.1';
-import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.15-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.16-omega.1';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.16-omega.1';
+import { тотЖеПоток } from '../story-time.js?v=23.91.16-omega.1';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.16-omega.1';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.16-omega.1';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.16-omega.1';
+import { settings } from '../settings.js?v=23.91.16-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.16-omega.1';
+import { градусы } from '../units.js?v=23.91.16-omega.1';
+import { разобратьХод } from './carryover.js?v=23.91.16-omega.1';
+import { моментСцены } from './intimacy.js?v=23.91.16-omega.1';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.16-omega.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.16-omega.1';
+import { фотоПоИмени, getUserAvatarUrl } from '../avatars.js?v=23.91.16-omega.1';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.16-omega.1';
+import { namesLikelySame, упомянутВТексте, чейСонПоТексту, именемОт } from '../names.js?v=23.91.16-omega.1';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.91.16-omega.1';
+import { английский } from '../i18n.js?v=23.91.16-omega.1';
+import { чейТелефон } from '../phone-owner.js?v=23.91.16-omega.1';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.16-omega.1';
+import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.16-omega.1';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.16-omega.1';
+import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.16-omega.1';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -1654,10 +1654,18 @@ function суткиБыта(ж) {
       дуга = `<path class="sleep${сон.точно ? '' : ' is-approx'}" d="M${ф(x1)} ${ф(y1)} A37 37 0 ${(сон.по - сон.с) > 12 * Ч ? 1 : 0} 1 ${ф(x2)} ${ф(y2)}"><title>Сон ${чм(сон.с)}–${чм(сон.по)}</title></path>`;
     }
     const деления = Array.from({ length: 24 }, (_, h) => { const [x1, y1] = точка(h * Ч, 45), [x2, y2] = точка(h * Ч, h % 6 ? 43 : 41); return `<line class="${h % 6 ? '' : 'is-major'}" x1="${ф(x1)}" y1="${ф(y1)}" x2="${ф(x2)}" y2="${ф(y2)}"/>`; }).join('')
-      + [0, 6, 12, 18].map(h => { const [tx, ty] = точка(h * Ч, 30.5); return `<text x="${ф(tx)}" y="${ф(ty)}">${String(h).padStart(2, '0')}</text>`; }).join('');
-    const [sx, sy] = точка(ж.сейчас, 33);
+      + [0, 6, 12, 18].map(h => { const [tx, ty] = точка(h * Ч, 26); return `<text x="${ф(tx)}" y="${ф(ty)}">${String(h).padStart(2, '0')}</text>`; }).join('');
+    const [sx, sy] = точка(ж.сейчас, 30);
+    // Значки дел — на кольце суток, там же, где дуга сна: цифры внутри него
+    // остаются открытыми. Группы и так разнесены на 75 минут; ближе бывают
+    // только первая и последняя (сутки замыкаются в круг) — их раздвигаем.
+    const места = группы.map(г => г.t);
+    if (места.length > 1) {
+      const тесно = 1.15 * Ч - (места[0] + 24 * Ч - места[места.length - 1]);
+      if (тесно > 0) { места[0] += тесно / 2; места[места.length - 1] -= тесно / 2; }
+    }
     const значки = группы.map((г, i) => {
-      const [x, y] = точка(г.t, i % 2 ? 19 : 25);
+      const [x, y] = точка(места[i], 37);
       return `<g class="ev" data-day-g="${i}" role="button" tabindex="0" aria-pressed="false" transform="translate(${ф(x)} ${ф(y)})"><title>${escapeHtml(г.подсказка)}</title><circle r="5.2"/><path transform="translate(-3.3 -3.3) scale(.275)" d="${ИКОНКИ[ИКОНКА_СОБЫТИЯ[г.виды[0]]] || ИКОНКИ.diamond}"/>`
         + (г.все.length > 1 ? `<circle class="n" cx="4.2" cy="-4.2" r="2.6"/><text class="n" x="4.2" y="-4.2">${г.все.length}</text>` : '') + `</g>`;
     }).join('');
@@ -1716,7 +1724,7 @@ function гардеробБыта(ж) {
   const цвет = (в) => (в.цвет ? ` style="--wc:${escapeHtml(в.цвет)}"` : '');
   const значок = (в) => ико(ИКОНКА_ВЕЩИ[в.вид] || 'shirt');
   const люди = ж.гардероб.filter(г => г.вещи.length).map(г => {
-    const вещи = г.вещи.slice(0, 14);
+    const вещи = г.вещи; // весь гардероб: лента листается вбок
     const на = г.вещи.filter(в => в.наСебе).length;
     const шапка = `${лицоБыта(г.имя)}<b>${escapeHtml(г.имя)}</b><small>${г.вещи.length} ${склон(г.вещи.length, ['вещь', 'вещи', 'вещей'])}${на ? ` · на себе ${на}` : ''}</small>${кнопкаСнять(г.имя)}`;
     let тело;
@@ -1725,7 +1733,8 @@ function гардеробБыта(ж) {
         + `<svg viewBox="0 0 44 54" aria-hidden="true"><path class="hook" d="M22 10 V7 a3 3 0 1 1 3 -3"/><path class="bar" d="M22 10 L5 21 H39 Z"/><path class="cloth" d="M8 21 H36 L38 50 Q22 54 6 50 Z"/><path class="fold" d="M22 21 V50"/></svg>`
         + `<i aria-hidden="true">${значок(в)}</i><span>${escapeHtml(в.вещь)}</span>${метки(в).length ? `<small>${метки(в).join(' · ')}</small>` : ''}</span>`).join('')}</div>`;
     } else if (вид === 'list') {
-      тело = `<ul class="hud-life-wlist">${вещи.map(в => `<li class="${классы(в).trim()}"${цвет(в)} title="${escapeHtml(подсказка(в))}">${значок(в)}<s></s><span>${escapeHtml(в.вещь)}</span><small>${метки(в).join(' · ') || escapeHtml(сколькоПрошло(в.t, ж.сейчас))}</small></li>`).join('')}</ul>`;
+      // Строки — вниз, лишние под кнопкой «Ещё» (events.js); весь гардероб, без предела.
+      тело = `<ul class="hud-life-wlist" data-hud-list="wardrobe">${г.вещи.map(в => `<li class="${классы(в).trim()}"${цвет(в)} title="${escapeHtml(подсказка(в))}">${значок(в)}<s></s><span>${escapeHtml(в.вещь)}</span><small>${метки(в).join(' · ') || escapeHtml(сколькоПрошло(в.t, ж.сейчас))}</small></li>`).join('')}</ul>`;
     } else {
       тело = `<div class="hud-life-items">${вещи.map(в => `<span class="hud-life-item${классы(в)}"${цвет(в)} title="${escapeHtml(подсказка(в))}"><s></s>${значок(в)}<span><b>${escapeHtml(в.вещь)}</b>${метки(в).length ? `<small>${метки(в).join(' · ')}</small>` : ''}</span></span>`).join('')}</div>`;
     }

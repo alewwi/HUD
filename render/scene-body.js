@@ -11,9 +11,9 @@
 // Отметки на силуэте + x-ray в разрезе (ниже по файлу).
 // Чистые функции без DOM; встраивает buildHeatMap (render/intimacy.js).
 
-import { безВещи, ЛЕЖИТ_ОТДЕЛЬНО, БЕЗ_ВЕРХА } from './body-layers.js?v=23.91.15-omega.1';
-import { ДЛИННЫЙ_ВЕРХ } from './body-art.js?v=23.91.15-omega.1';
-import { settings } from '../settings.js?v=23.91.15-omega.1';
+import { безВещи, ЛЕЖИТ_ОТДЕЛЬНО, БЕЗ_ВЕРХА } from './body-layers.js?v=23.91.16-omega.1';
+import { ДЛИННЫЙ_ВЕРХ } from './body-art.js?v=23.91.16-omega.1';
+import { settings } from '../settings.js?v=23.91.16-omega.1';
 
 const текст = (v) => String(v ?? '').trim();
 const слово = (s) => new RegExp('(?<![\\p{L}])(?:' + s + ')', 'iu');
@@ -1017,10 +1017,25 @@ const ВИДЫ_ТЕМПА = ['xray', 'tube', 'metronome', 'springs', 'cradle'];
 export const видТемпа = () => ВИДЫ_ТЕМПА.includes(settings.tempoView) ? settings.tempoView : 'xray';
 let счётТемпа = 0;
 
-// Шкала: заполняется снизу вверх до глубины и опадает.
-function шкалаТемпа() {
-  const деления = [.25, .5, .75].map(у => `<s style="bottom:${у * 100}%"></s>`).join('');
-  return `<div class="hud-tempo-tube" aria-hidden="true"><div class="glass">${деления}<i class="fill"></i><i class="peak"></i></div><small>глубже</small></div>`;
+// Шкала — стрелочный прибор с подсветкой: стрелка показывает темп и вздрагивает
+// на каждый толчок, ползунок под ней ходит до глубины.
+function шкалаТемпа(т, id) {
+  const предел = Math.max(200, Math.ceil((т.вМинуту || 0) / 100) * 100), угол = (v) => -62 + v / предел * 124;
+  const точка = (R, v) => { const a = угол(v) * Math.PI / 180; return ф(100 + R * Math.sin(a)) + ' ' + ф(100 - R * Math.cos(a)); };
+  const риски = Array.from({ length: 21 }, (_, i) => { const v = предел * i / 20, крупно = i % 5 === 0; return `<path class="tk${крупно ? ' is-big' : ''}" d="M${точка(74, v)}L${точка(крупно ? 63 : 68, v)}"/>`; }).join('');
+  const числа = [0, 1, 2, 3, 4].map(i => { const v = предел * i / 4, [x, y] = точка(52, v).split(' '); return `<text x="${x}" y="${ф(+y + 4.5)}">${v}</text>`; }).join('');
+  const зоны = [0, 1, 2, 3].map(i => `<path class="zone z${i + 1}${т.уровень > i ? ' is-on' : ''}" d="M${точка(80, предел * (i / 4 + .008))}A80 80 0 0 1 ${точка(80, предел * ((i + 1) / 4 - .008))}"/>`).join('');
+  return `<div class="hud-tempo-dial" aria-hidden="true"><svg class="tv-gauge" viewBox="0 0 200 122" style="--a:${ф(угол(т.вМинуту || 0))}deg"><defs>`
+    + `<radialGradient id="${id}g" cx=".5" cy="1" r=".95"><stop offset="0" class="g0"/><stop offset="1" class="g1"/></radialGradient>`
+    + `<linearGradient id="${id}s" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" class="s0"/><stop offset=".5" class="s1"/><stop offset="1" class="s1"/></linearGradient>`
+    + `<radialGradient id="${id}h" cx=".38" cy=".3" r=".8"><stop offset="0" class="h0"/><stop offset=".55" class="h1"/><stop offset="1" class="h2"/></radialGradient>`
+    + `<linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="r0"/><stop offset=".5" class="r1"/><stop offset="1" class="r2"/></linearGradient></defs>`
+    + `<rect class="rim" x="2" y="2" width="196" height="118" rx="16" stroke="url(#${id}r)"/><rect class="face" x="6" y="6" width="188" height="110" rx="12" fill="url(#${id}g)"/>`
+    + [[13, 13], [187, 13], [13, 109], [187, 109]].map(([x, y], i) => `<g class="screw" transform="translate(${x} ${y}) rotate(${i * 37})"><circle r="2.6" fill="url(#${id}h)"/><path d="M-1.7 0h3.4"/></g>`).join('')
+    + `${зоны}${риски}<g class="nums">${числа}</g>`
+    + `<g class="ndl is-shade" transform="translate(2.5 3)"><path d="M98.6 104 99.4 27h1.2L101.4 104Z"/></g><g class="ndl"><path d="M98.4 106 99.3 25h1.4l.9 81Z"/><circle cx="100" cy="106" r="2"/></g>`
+    + `<path class="cap" d="M82 116a18 18 0 0 1 36 0Z" fill="url(#${id}h)"/><path class="glare" d="M6 18a12 12 0 0 1 12-12h118L60 116H18a12 12 0 0 1-12-12Z" fill="url(#${id}s)"/></svg>`
+    + `<div class="hud-tempo-depth"><small>глубже</small><span class="rail"><i></i></span></div></div>`;
 }
 // Поза по словам. «сверху» без «верхом/сидит» — над партнёром.
 const СЛОВА_ПОЗ = [
@@ -1116,45 +1131,69 @@ export function полПерсонажа(nsfw, ...прочее) {
 // Метроном: ореховый корпус-пирамида, кремовая шкала, маятник с грузиком —
 // чем медленнее, тем выше грузик (как у настоящего).
 function метроном(т, id) {
-  const груз = [70, 44, 54, 64, 72][т.уровень];
-  const риски = Array.from({ length: 9 }, (_, i) => { const y = 34 + i * 6; return `<path d="M${ф(58.5 - (y - 34) * .12)} ${y}h${i % 2 ? 3 : 5}"/>`; }).join('');
-  return `<svg class="tv-metronome" viewBox="0 0 120 120" aria-hidden="true"><defs>`
-    + `<linearGradient id="${id}w" x1="0" x2="1"><stop offset="0" class="w0"/><stop offset=".5" class="w1"/><stop offset="1" class="w2"/></linearGradient>`
-    + `<linearGradient id="${id}p" x1="0" x2="1"><stop offset="0" class="p0"/><stop offset="1" class="p1"/></linearGradient>`
-    + `<linearGradient id="${id}m" x1="0" x2="1"><stop offset="0" class="m0"/><stop offset=".5" class="m1"/><stop offset="1" class="m2"/></linearGradient></defs>`
-    + `<ellipse class="shadow" cx="60" cy="112" rx="40" ry="4"/>`
-    + `<path class="body" d="M47 10h26l20 98H27Z" fill="url(#${id}w)"/><path class="bevel" d="M47 10h26l20 98"/>`
-    + `<path class="plate" d="M50.5 22h19l12 70h-43Z" fill="url(#${id}p)"/><g class="ticks">${риски}</g>`
-    + `<g class="pendulum"><path class="rod" d="M59.2 100V24h1.6V100Z" fill="url(#${id}m)"/><path class="bob" d="M55 ${груз}h10l-1.4 7h-7.2Z" fill="url(#${id}m)"/><circle class="tip" cx="60" cy="23" r="1.6"/></g>`
-    + `<circle class="pivot" cx="60" cy="100" r="3.2" fill="url(#${id}m)"/><rect class="base" x="25" y="106" width="70" height="6" rx="2" fill="url(#${id}w)"/>`
-    + `<path class="key" d="M93 82h6v6h-6Z" fill="url(#${id}m)"/></svg>`;
+  const груз = [80, 38, 50, 64, 76][т.уровень];
+  const риски = Array.from({ length: 13 }, (_, i) => { const y = 32 + i * 5, к = i % 3 ? 3 : 5.5, ш = 6.4 + (y - 24) * .125; return `<path d="M${ф(75 - ш)} ${y}h${к}M${ф(75 + ш)} ${y}h-${к}"/>`; }).join('');
+  const рука = (класс) => `<g class="pendulum${класс}"><path class="rod" d="M74.2 106V17h1.6v89Z" fill="url(#${id}m)"/><path class="bob" d="M67.5 ${груз}h15l-2.4 11h-10.2Z" fill="url(#${id}m)"/><path class="shine" d="M70.4 ${груз + 2}l1.3 7"/><circle class="tip" cx="75" cy="16" r="2"/></g>`;
+  return `<svg class="tv-metronome" viewBox="0 0 150 150" aria-hidden="true"><defs>`
+    + `<linearGradient id="${id}w" x1="0" x2="1"><stop offset="0" class="w0"/><stop offset=".35" class="w1"/><stop offset=".8" class="w1"/><stop offset="1" class="w0"/></linearGradient>`
+    + `<linearGradient id="${id}d" x1="0" x2="1"><stop offset="0" class="w2"/><stop offset="1" class="w0"/></linearGradient>`
+    + `<linearGradient id="${id}p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="p0"/><stop offset="1" class="p1"/></linearGradient>`
+    + `<linearGradient id="${id}m" x1="0" x2="1"><stop offset="0" class="m0"/><stop offset=".42" class="m1"/><stop offset="1" class="m2"/></linearGradient></defs>`
+    + `<ellipse class="shadow" cx="78" cy="143" rx="56" ry="5"/><path class="sweep" d="M36.5 29A92 92 0 0 1 113.5 29"/>`
+    + `<path class="feet" d="M38 134h12l-2 7h-8ZM98 134h12l-2 7h-8Z" fill="url(#${id}m)"/>`
+    + `<path class="side" d="M92 12l8 4 24 114-8 4Z" fill="url(#${id}d)"/><path class="body" d="M58 12h34l24 122H34Z" fill="url(#${id}w)"/>`
+    + `<path class="grain" d="M55 30Q50 70 43 128M60 18Q55 64 49 128M92 20Q99 70 107 128M89 40Q94 90 100 128"/><path class="bevel" d="M58.6 13h32.8M58 13 34.6 133"/>`
+    + `<path class="crown" d="M56 12h38l-2.5-5h-33Z" fill="url(#${id}m)"/><path class="crown" d="M69 7q6-8 12 0Z" fill="url(#${id}m)"/>`
+    + `<path class="frame" d="M65 21h20l14 80H51Z" fill="url(#${id}m)"/><path class="plate" d="M66.6 23h16.8l13.2 76H53.4Z" fill="url(#${id}p)"/><g class="ticks">${риски}</g>`
+    + `<path class="mark" d="M${ф(75 - 6.4 - (груз - 19) * .125 - 1)} ${груз + 5.5}l-5 -3v6ZM${ф(75 + 6.4 + (груз - 19) * .125 + 1)} ${груз + 5.5}l5 -3v6Z"/>`
+    + `${рука(' is-ghost')}${рука('')}`
+    + `<path class="lid" d="M48.4 104h53.2l5 26H43.4Z" fill="url(#${id}w)"/><path class="lid-line" d="M51 107.5h48l3.8 19H47.2Z"/><path class="orn" d="M75 111c4 4 4 8 0 12-4-4-4-8 0-12ZM71 117c-6-5-11-3-14 1 4 3 9 3 14-1ZM79 117c6-5 11-3 14 1-4 3-9 3-14-1Z" fill="url(#${id}m)"/>`
+    + `<g class="key"><path d="M120 100h7v3h-7Z" fill="url(#${id}m)"/><path d="M127 95q9-3 9 6.5T127 108Z" fill="url(#${id}m)"/></g></svg>`;
 }
 // Пружины матраса в разрезе: стёганый верх, ряд пружин, основание.
 function пружины(т, id) {
+  // Пружина «песочными часами»: у каждого витка дальняя половина темнее и лежит
+  // под ближней, ближняя — с тёмной кромкой и бликом.
   const пружина = (x) => {
-    let d = `M${x} 92`;
-    for (let i = 0; i < 6; i++) { const y = 92 - i * 8, сд = i % 2 ? 7 : -7; d += `C${x + сд} ${y - 2} ${x + сд} ${y - 6} ${x} ${y - 8}`; }
-    return `<path class="coil" d="${d}"/><path class="coil back" d="${d}" transform="translate(${x * 2} 0) scale(-1 1)"/>`;
+    const n = 6, шаг = 50 / n; let зад = '', перед = '';
+    for (let i = 0; i < n; i++) {
+      const y = 96 - i * шаг, r = 9 + Math.abs(i - (n - 1) / 2) * 1.5, r2 = 9 + Math.abs(i + .5 - (n - 1) / 2) * 1.5;
+      зад += `M${ф(x + r)} ${ф(y)}C${ф(x + r)} ${ф(y - шаг * .9)} ${ф(x - r2)} ${ф(y - шаг * 1.1)} ${ф(x - r2)} ${ф(y - шаг * .5)}`;
+      перед += `M${ф(x - r2)} ${ф(y - шаг * .5)}C${ф(x - r2)} ${ф(y + шаг * .15)} ${ф(x + r2)} ${ф(y - шаг * .25)} ${ф(x + r2)} ${ф(y - шаг)}`;
+    }
+    return `<path class="coil back" d="${зад}"/><path class="coil edge" d="${перед}"/><path class="coil" d="${перед}" stroke="url(#${id}c)"/><path class="coil lit" d="${перед}"/>`;
   };
-  return `<svg class="tv-springs" viewBox="0 0 120 120" aria-hidden="true"><defs>`
+  const стёжка = Array.from({ length: 6 }, (_, i) => 10 + i * 30);
+  return `<svg class="tv-springs" viewBox="0 0 200 122" aria-hidden="true"><defs>`
     + `<linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="f0"/><stop offset="1" class="f1"/></linearGradient>`
+    + `<linearGradient id="${id}c" x1="0" x2="1"><stop offset="0" class="c0"/><stop offset=".35" class="c1"/><stop offset="1" class="c2"/></linearGradient>`
     + `<linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="b0"/><stop offset="1" class="b1"/></linearGradient></defs>`
-    + `<rect class="frame" x="6" y="92" width="108" height="16" rx="3" fill="url(#${id}b)"/>`
-    + `<g class="coils">${[22, 46, 70, 94].map(пружина).join('')}</g>`
-    + `<g class="top"><rect class="quilt" x="6" y="28" width="108" height="18" rx="6" fill="url(#${id}f)"/>`
-    + `${[24, 48, 72, 96].map(x => `<circle class="tuft" cx="${x}" cy="37" r="1.4"/><path class="stitch" d="M${x - 10} 37q10 -6 20 0"/>`).join('')}</g>`
-    + `<ellipse class="shadow" cx="60" cy="112" rx="52" ry="3"/></svg>`;
+    + `<ellipse class="shadow" cx="100" cy="117" rx="92" ry="4"/><path class="legs" d="M20 108h10l-2 8h-6ZM170 108h10l-2 8h-6Z"/>`
+    + `<rect class="inside" x="10" y="34" width="180" height="66"/>`
+    + `<g class="coils">${[27, 63.5, 100, 136.5, 173].map(пружина).join('')}</g>`
+    + `<rect class="frame" x="5" y="98" width="190" height="12" rx="3" fill="url(#${id}b)"/><path class="wood" d="M9 102q46 3 92 0t90 1M9 106.5q60-2 100 0t82-1"/>`
+    + `<g class="top"><rect class="felt" x="8" y="40" width="184" height="6.5" rx="2"/><rect class="foam" x="7" y="32" width="186" height="9" rx="2"/><path class="holes" d="M12 36.5h176"/>`
+    + `<path class="quilt" d="M10 34q-6 0-6-9t6-11${стёжка.map(() => 'q15-9 30 0').join('')}q6 2 6 11t-6 9Z" fill="url(#${id}f)"/>`
+    + `<path class="puff" d="${стёжка.map(x => `M${x + 3} 16q12-6.5 24 0`).join('')}"/>${стёжка.slice(1).map(x => `<path class="fold" d="M${x} 14q-2.5 8 0 19"/><circle class="tuft" cx="${x}" cy="22" r="2"/>`).join('')}<path class="piping" d="M7 34h186"/></g></svg>`;
 }
 // Маятник Ньютона: хромированная рама, пять шаров на нитях — крайние
 // отлетают и бьют на каждый толчок.
 function маятник(т, id) {
-  const шар = (x, класс = '') => `<g class="ball${класс}"><path class="thread" d="M${x - 8} 18L${x} 66M${x + 8} 18L${x} 66"/><circle cx="${x}" cy="74" r="8.6" fill="url(#${id}c)"/><ellipse class="glint" cx="${x - 3}" cy="70.5" rx="2.6" ry="1.6"/></g>`;
-  return `<svg class="tv-cradle" viewBox="0 0 120 120" aria-hidden="true"><defs>`
-    + `<radialGradient id="${id}c" cx=".35" cy=".3" r=".75"><stop offset="0" class="c0"/><stop offset=".45" class="c1"/><stop offset="1" class="c2"/></radialGradient>`
-    + `<linearGradient id="${id}r" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="r0"/><stop offset="1" class="r1"/></linearGradient></defs>`
-    + `<rect class="plinth" x="4" y="100" width="112" height="10" rx="3" fill="url(#${id}r)"/><ellipse class="shadow" cx="60" cy="111" rx="48" ry="3"/>`
-    + `<path class="rail" d="M10 100V16h100v84"/><path class="rail inner" d="M10 18h100"/>`
-    + шар(25.6, ' b-left') + шар(42.8) + шар(60) + шар(77.2) + шар(94.4, ' b-right') + `</svg>`;
+  const круг = (x, класс) => `<circle class="${класс}" cx="${x}" cy="80" r="11"/>`;
+  const шар = (x, класс = '') => `<g class="ball${класс}"><path class="thread" d="M${x + 7} 13 ${x} 70M${x - 4} 21 ${x} 70"/><path class="hook" d="M${x - 2} 70h4v-2.5h-4Z"/><circle cx="${x}" cy="80" r="11" fill="url(#${id}c)"/><path class="horizon" d="M${x - 9.5} 83q9.5 5 19 0"/><ellipse class="glint" cx="${x - 4}" cy="75" rx="3.2" ry="2" transform="rotate(-28 ${x - 4} 75)"/></g>`;
+  const ряд = [56, 78, 100, 122, 144];
+  return `<svg class="tv-cradle" viewBox="0 0 200 128" aria-hidden="true"><defs>`
+    + `<radialGradient id="${id}c" cx=".36" cy=".28" r=".82"><stop offset="0" class="c0"/><stop offset=".3" class="c1"/><stop offset=".62" class="c2"/><stop offset=".84" class="c3"/><stop offset="1" class="c4"/></radialGradient>`
+    + `<linearGradient id="${id}r" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="r0"/><stop offset="1" class="r1"/></linearGradient>`
+    + `<linearGradient id="${id}m" x1="0" x2="1"><stop offset="0" class="m0"/><stop offset=".4" class="m1"/><stop offset="1" class="m2"/></linearGradient></defs>`
+    + `<ellipse class="shadow" cx="102" cy="123" rx="88" ry="4.5"/>`
+    + `<path class="rail is-far" d="M38 100V17a4 4 0 0 1 4-4h122a4 4 0 0 1 4 4v83"/>`
+    + `<path class="deck" d="M36 98h134l16 12H18Z"/><path class="plinth" d="M18 110h168v7a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4Z" fill="url(#${id}r)"/><path class="deck-edge" d="M18 110h168"/>`
+    + `<g class="mirror">${ряд.map(x => `<ellipse cx="${x}" cy="104" rx="10" ry="3.2"/>`).join('')}</g>`
+    + `<path class="trail is-l" d="M52 80A60 60 0 0 1 19 68"/><path class="trail is-r" d="M148 80A60 60 0 0 0 181 68"/>`
+    + `<g class="ball b-left g2">${круг(56, 'ghost')}</g><g class="ball b-left g1">${круг(56, 'ghost')}</g>`
+    + `${шар(56, ' b-left')}${шар(78)}${шар(100)}${шар(122)}${шар(144, ' b-right')}`
+    + `<path class="rail" d="M26 108V25a4 4 0 0 1 4-4h140a4 4 0 0 1 4 4v83"/><path class="rail inner" d="M29 20h142M25.2 106V26"/><path class="shoe" d="M22 105h8v5h-8ZM170 105h8v5h-8Z" fill="url(#${id}m)"/></svg>`;
 }
 
 export function блокТемпа(т, тело = {}) {
@@ -1176,10 +1215,11 @@ export function блокТемпа(т, тело = {}) {
   const id = 'tv' + (++счётТемпа).toString(36);
   // X-ray несёт темп в себе (шапка и волна толчков) — вторая панель не нужна.
   if (вид === 'xray') return `<div class="hud-tempo is-xray l${т.уровень}${т.рвано ? ' is-ragged' : ''}${узорКл}" style="--beat:${ф(цикл)}s;--beat1:${ф(т.сек || 2)}s;--depth:${глубина}">${xrayПенетрации(проникн, т, id, { пол: тело.пол, член: тело.член, семя: тело.семя, влага: тело.влага, презерватив: тело.презерватив })}</div>`;
-  const картинка = вид === 'metronome' ? метроном(т, id) : вид === 'springs' ? пружины(т, id) : вид === 'cradle' ? маятник(т, id) : шкалаТемпа();
+  const картинка = вид === 'metronome' ? метроном(т, id) : вид === 'springs' ? пружины(т, id) : вид === 'cradle' ? маятник(т, id) : шкалаТемпа(т, id);
   return `<div class="hud-tempo is-${вид} l${т.уровень}${т.рвано ? ' is-ragged' : ''}${узорКл}" style="--beat:${ф(цикл)}s;--beat1:${ф(т.сек || 2)}s;--depth:${глубина}">`
     + `<div class="hud-tempo-visual">${картинка}</div>`
     + `<div class="hud-tempo-info"><div class="hud-tempo-head"><b>Темп</b>${т.вМинуту ? `<span class="bpm"><strong>${т.вМинуту}</strong> толчков в минуту</span>` : `<span class="bpm"><strong>${т.фаза === 'climax' ? '💧' : '—'}</strong> ${экран(т.слово || 'замерли')}</span>`}</div>`
+    + (вид === 'metronome' && т.уровень ? `<span class="hud-tempo-word" aria-hidden="true"><svg viewBox="0 0 12 18"><path class="stem" d="M8.700 14V1.500"/><ellipse cx="5" cy="14.500" rx="4.200" ry="3" transform="rotate(-20 5 14.500)"/></svg>${['', 'Largo', 'Andante', 'Allegro', 'Presto'][т.уровень]}</span>` : '')
     + `<span class="chips">${чипы.map(c => `<i>${c}</i>`).join('')}</span>`
     + `<div class="hud-tempo-meter" aria-label="Скорость ${т.уровень} из 4">${[1, 2, 3, 4].map(i => `<s class="${i <= т.уровень ? 'on' : ''}"></s>`).join('')}</div>`
     + `<div class="hud-tempo-scale" aria-hidden="true"><span>медленно</span><span>неистово</span></div></div></div>`;
@@ -1191,7 +1231,7 @@ export function блокТемпа(т, тело = {}) {
    кости, органы, каналы, инструмент и ход в такт темпу. Здесь только
    делегирование — сюда приходят из intimacy.js (карта тела) и отсюда же
    берёт картинку блок темпа. */
-import { xrayПенетрации, длинаУзора, темпСнаружи } from './xray.js?v=23.91.15-omega.1';
+import { xrayПенетрации, длинаУзора, темпСнаружи } from './xray.js?v=23.91.16-omega.1';
 export { xrayПенетрации };
 
 /* =========================================================================

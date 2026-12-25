@@ -1,0 +1,546 @@
+/* TavernOS HUD © 2026 alewwi — AGPL-3.0.
+   Современные виды в старинном платье (render/era-dress.js): виды «Мира» и
+   подслушанного. Всё внутри .hud-ed. Пергамент и чернила — из
+   medieval-views.css (--vellum, --ink, --rubric-ink), тёмные предметы (дерево,
+   камень, ночь) — здесь, со светлыми буквами на обеих темах.
+   Движение — на базовых правилах и на паузе: идёт, пока мышь над видом или вид
+   тронут, и замирает на том же кадре. */
+.hud-ed {
+  --ed-play: paused;
+  /* Стекло: прозрачность та же, что у остальных плашек старины (ползунок
+     «Прозрачность блоков»). Плотные доски держим только на светлых темах —
+     там без них тонут светлые буквы. */
+  --ed-a: var(--mv-alpha, 62%);
+  --ed-sheen: var(--glass-sheen, none), linear-gradient(158deg, rgba(255, 244, 222, .13), rgba(255, 244, 222, .03) 30%, transparent 55%, rgba(255, 214, 140, .06));
+  --ed-rim: inset 0 1px 0 rgba(255, 244, 222, .2), inset 0 0 22px rgba(255, 226, 170, .045), 0 6px 18px -12px rgba(0, 0, 0, .7), var(--glass-plate, 0 0 0 0 transparent);
+  --ed-blur: blur(calc(var(--hud-blur-intensity, 6px) * .6));
+  --ed-wood: color-mix(in srgb, color-mix(in srgb, #3f2a1c 92%, var(--hud-accent, #c58a3c)) var(--ed-a), transparent);
+  --ed-wood-2: color-mix(in srgb, color-mix(in srgb, #2b1c13 93%, var(--hud-accent, #c58a3c)) var(--ed-a), transparent);
+  --ed-night: color-mix(in srgb, color-mix(in srgb, #1c1e33 90%, var(--hud-accent, #c58a3c)) var(--ed-a), transparent);
+  --ed-night-2: color-mix(in srgb, color-mix(in srgb, #11121f 92%, var(--hud-accent, #c58a3c)) var(--ed-a), transparent);
+  --ed-stone: color-mix(in srgb, color-mix(in srgb, #47464a 93%, var(--hud-accent, #c58a3c)) var(--ed-a), transparent);
+  --ed-stone-2: color-mix(in srgb, color-mix(in srgb, #302f34 94%, var(--hud-accent, #c58a3c)) var(--ed-a), transparent);
+  --ed-lit: #fbf0da;
+  --ed-soft: #dcc9a8;
+  --ed-brass: #e0b464;
+  --ed-hi: #ff9a7d;
+  --ed-mid: #f2c063;
+  --ed-lo: #a9cf9a;
+  --ed-edge: color-mix(in srgb, var(--ed-brass) 34%, transparent);
+  --ed-head: var(--mv-f-head, 'Cormorant Garamond', Georgia, serif);
+  --ed-body: var(--mv-f-body, Georgia, 'Times New Roman', serif);
+  --ed-hand: var(--hud-font-diary, 'Kurale', Georgia, serif);
+  container-type: inline-size;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0;
+  color: var(--ink); font: 400 calc(15px * var(--hud-fs, 1))/1.5 var(--ed-body); letter-spacing: 0; text-align: start; text-transform: none;
+  overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 10 4 4; font-variant-numeric: lining-nums tabular-nums;
+}
+/* Свой тёплый блик — у матового стекла; у остальных видов стекла блик их собственный. */
+:root:is(.hud-glass-clear, .hud-glass-tinted, .hud-glass-liquid, .hud-glass-iridescent) .hud-ed { --ed-sheen: var(--glass-sheen, none); }
+.hud-ed.fx-active { --ed-play: running; }
+.hud-ed.fx-hold { --ed-play: paused; }
+@media (hover: hover) and (pointer: fine) { .hud-ed:hover { --ed-play: running; } }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-ed { --ed-a: var(--mv-dark-alpha, 86%); }
+.hud-ed * { text-shadow: none; }
+.hud-ed :is(p, ol, ul) { margin: 0; padding: 0; list-style: none; }
+.hud-ed :is(em, i) { font-style: normal; }
+.hud-ed :is(b, small, span, p) { min-width: 0; }
+.hud-ed b { font-weight: 700; hyphenate-limit-chars: 12 4 4; }
+.hud-ed small { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.4; }
+.hud-ed .hud-v-ico { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hud-ed svg { display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hud-ed .ed-pano { width: 100%; overflow: hidden; }
+.hud-ed .ed-stars { fill: #fff3d2; opacity: .75; }
+.hud-ed [data-wv] { cursor: pointer; }
+.hud-ed :is([data-wv], summary, .hud-ov-muffle):focus-visible { outline: 2px solid var(--ed-brass); outline-offset: 2px; }
+.hud-ed button { font: inherit; color: inherit; margin: 0; }
+.hud-ed :is(.kd, .line b) .hud-v-ico { align-self: flex-start; margin-top: .08em; }
+.hud-ed .hud-news-from { font-size: calc(13px * var(--hud-fs, 1)); margin: 6px 0 0; }
+/* Баллы заторов: насечки ромбами, счёт словами. */
+.hud-ed .ed-pips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px; }
+.hud-ed .ed-pips > span { display: flex; gap: 5px; }
+.hud-ed .ed-pips i { width: 8px; height: 8px; border: 1px solid currentColor; transform: rotate(45deg); opacity: .55; }
+.hud-ed .ed-pips i.on { background: currentColor; opacity: 1; }
+.hud-ed .ed-pips small { white-space: nowrap; }
+
+@keyframes ed-sway { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-2.6deg); } 75% { transform: rotate(2.6deg); } }
+@keyframes ed-flame { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(.93, 1.09); } 65% { transform: scale(1.05, .94); } }
+@keyframes ed-twinkle { 0%, 100% { opacity: .75; } 50% { opacity: .35; } }
+@keyframes ed-reek { 0%, 100% { transform: translateY(0); opacity: .8; } 50% { transform: translateY(-4px); opacity: .45; } }
+@keyframes ed-string { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-.7px); } 75% { transform: translateX(.7px); } }
+.hud-ed .ed-stars { animation: ed-twinkle 4s ease-in-out infinite; animation-play-state: var(--ed-play); }
+
+/* Сцена под предметом (подмостки, звонница, голубятня) — цветное стекло, сквозь
+   него видна карточка: тоньше текстовых дощечек, на светлых темах ещё светлее. */
+:is(.ed-booth, .ed-bell, .ed-pigeon) {
+  --ed-pane-a: calc(var(--ed-a) * .6);
+  --ed-pane: color-mix(in srgb, color-mix(in srgb, #2a2d52 88%, var(--hud-accent, #c58a3c)) var(--ed-pane-a), transparent);
+  --ed-pane-2: color-mix(in srgb, color-mix(in srgb, #171930 90%, var(--hud-accent, #c58a3c)) var(--ed-pane-a), transparent);
+  --ed-shine: linear-gradient(112deg, #ffffff2e, #ffffff0d 24%, #0000 24.3% 58%, #ffffff12 58.3% 66%, #0000 66.3%);
+}
+:root:is(.hud-scheme-light, .hud-kinds-light) :is(.ed-booth, .ed-bell, .ed-pigeon) { --ed-pane-a: calc(var(--ed-a) * .34); }
+/* --- Балаган --------------------------------------------------------------- */
+.ed-booth .screen { position: relative; overflow: hidden; border-radius: 12px 12px 8px 8px; border: 1px solid var(--ed-edge); box-shadow: var(--ed-rim); backdrop-filter: var(--ed-blur);
+  background: var(--ed-sheen), radial-gradient(70% 60% at 50% 56%, #ffb95a3d, #0000 75%), var(--ed-shine), linear-gradient(180deg, var(--ed-pane-2), var(--ed-pane)); }
+/* Полог с золотым кантом и кистями. */
+.ed-booth .roof { position: absolute; z-index: 3; inset: 0 0 auto; height: 38px; filter: drop-shadow(0 4px 4px #0008);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 38'%3E%3ClinearGradient id='r'%3E%3Cstop stop-color='%23661822'/%3E%3Cstop offset='.5' stop-color='%23c2434a'/%3E%3Cstop offset='1' stop-color='%23661822'/%3E%3C/linearGradient%3E%3ClinearGradient id='c'%3E%3Cstop stop-color='%23a48e66'/%3E%3Cstop offset='.5' stop-color='%23f7e8c6'/%3E%3Cstop offset='1' stop-color='%23a48e66'/%3E%3C/linearGradient%3E%3Cpath d='M0 0h24v17a12 11 0 0 1-24 0z' fill='url(%23r)'/%3E%3Cpath d='M24 0h24v17a12 11 0 0 1-24 0z' fill='url(%23c)'/%3E%3Cpath d='M0 0h48v3.500H0z' fill='%23d9ab55'/%3E%3Cpath d='M0 3.500h48' stroke='%235e3a12' stroke-width='1'/%3E%3Cpath d='M0 17a12 11 0 0 0 24 0 12 11 0 0 0 24 0' fill='none' stroke='%23e8bd62' stroke-width='2'/%3E%3Cpath d='M12 28v2M36 28v2' stroke='%23e8bd62' stroke-width='2'/%3E%3Cpath d='M10 30h4l1.500 7h-7zM34 30h4l1.500 7h-7z' fill='%23e8bd62' stroke='%23875a1c' stroke-width='.6'/%3E%3C/svg%3E") 50% 0 / 48px 38px repeat-x; }
+.ed-booth .scene { position: relative; padding: 16px 0 13px; }
+/* Рампа: доски подмостков и свечи; пламя — своим слоем, чтобы дрожало. */
+.ed-booth .ramp { position: absolute; z-index: 3; inset: auto 0 0; height: 27px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 27'%3E%3Cpath d='M20.500 12h5v9h-5z' fill='%23f6e8c8'/%3E%3Cpath d='M23.500 12h2v9h-2z' fill='%23c9b286'/%3E%3Cpath d='M14 20q9 5 18 0v3q-9 5-18 0z' fill='%23d9a94f' stroke='%23573610' stroke-width='.7'/%3E%3C/svg%3E") 50% 0 / 46px 27px repeat-x,
+    linear-gradient(180deg, #0000 13px, #e0a457 13px 14px, #8a5a32 14px, #4d2f1a 100%); }
+.ed-booth .ramp i { position: absolute; inset: 0; transform-origin: 50% 12px; animation: ed-footlight 1.3s ease-in-out infinite; animation-play-state: var(--ed-play);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 27'%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23ffd37a' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23ffa83a' stop-opacity='0'/%3E%3C/radialGradient%3E%3Ccircle cx='23' cy='8' r='13' fill='url(%23g)'/%3E%3Cpath d='M23 0c3 4 4 6 4 8.500a4 4 0 0 1-8 0C19 6 20 4 23 0z' fill='%23ff9d35'/%3E%3Cpath d='M23 4.500c1.500 2 2 3 2 4.500a2 2 0 0 1-4 0c0-1.500.5-2.500 2-4.500z' fill='%23fff3c4'/%3E%3C/svg%3E") 50% 0 / 46px 27px repeat-x; }
+@keyframes ed-footlight { 0%, 100% { opacity: 1; transform: scaleY(1); } 22% { opacity: .78; transform: scaleY(.9); } 47% { opacity: 1; transform: scaleY(1.1); } 71% { opacity: .85; transform: scaleY(.94); } }
+.ed-booth .puppets { width: 100%; height: clamp(120px, 40cqi, 190px); }
+.ed-booth .puppets .hill { fill: #33402f; }
+.ed-booth .puppets .fort { fill: #232338; }
+.ed-booth .puppets .fort-win { fill: #ffca6b; }
+.ed-booth .puppets .sun { fill: #e9b356; }
+.ed-booth .puppets .ray { stroke: #e9b356; stroke-width: 3; }
+.ed-booth .puppets .string { stroke: #e9dcc066; stroke-width: .8; }
+.ed-booth .puppets .limb { stroke: #d9b48c; stroke-width: 4.5; }
+.ed-booth .puppets .shoe { fill: #2a1b14; }
+.ed-booth .puppets .c1 { fill: #b13b3f; }
+.ed-booth .puppets .c2 { fill: #d9a441; }
+.ed-booth .puppets .c3 { fill: #38618a; }
+.ed-booth .puppets .cross { stroke: #e8c878; stroke-width: 2.4; }
+.ed-booth .puppets .ruff { fill: #f4e7cb; }
+.ed-booth .puppets .face { fill: #ecc9a0; }
+.ed-booth .puppets .mark { stroke: #3a2018; stroke-width: 1.8; }
+.ed-booth .puppets .bell circle, .ed-booth .puppets .horn { fill: #f0c763; }
+.ed-booth .puppets .plume { fill: #e7ddc7; }
+.ed-booth .puppets .flag { fill: #8f2f35; }
+.ed-booth .pup { transform-box: view-box; transform-origin: 126px 0; animation: ed-sway 2.6s ease-in-out infinite; animation-play-state: var(--ed-play); }
+.ed-booth .pup.p2 { transform-origin: 188px 0; animation-duration: 3.1s; animation-direction: reverse; }
+/* Занавес подхвачен золотым шнуром: складки сходятся к кисти и снова расходятся. */
+.ed-booth .curtain { position: absolute; z-index: 2; inset-block: 0; width: 19%; filter: drop-shadow(0 0 7px #0009); }
+.ed-booth .curtain::before { content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 170' preserveAspectRatio='none'%3E%3ClinearGradient id='f' x2='15' gradientUnits='userSpaceOnUse' spreadMethod='repeat'%3E%3Cstop stop-color='%23570f1a'/%3E%3Cstop offset='.42' stop-color='%23c23b47'/%3E%3Cstop offset='.6' stop-color='%23a02a37'/%3E%3Cstop offset='1' stop-color='%23570f1a'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x2='9' gradientUnits='userSpaceOnUse' spreadMethod='repeat'%3E%3Cstop stop-color='%23570f1a'/%3E%3Cstop offset='.45' stop-color='%23b63440'/%3E%3Cstop offset='1' stop-color='%23570f1a'/%3E%3C/linearGradient%3E%3Cpath d='M0 0H80C80 48 70 84 32 112H0Z' fill='url(%23f)'/%3E%3Cpath d='M12 0C12 50 10 86 6 112M27 0C27 50 20 88 12 112M42 0C42 50 32 88 18 112M57 0C57 48 45 86 24 112M71 0C71 48 58 84 28 112' fill='none' stroke='%233d0911' stroke-opacity='.7' stroke-width='2'/%3E%3Cpath d='M0 112h32c4 20 12 34 17 58H0Z' fill='url(%23h)'/%3E%3Cpath d='M0 112h36v10H0z' fill='%23000' fill-opacity='.28'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.ed-booth .curtain::after { content: ''; position: absolute; left: 0; top: 62%; width: 50%; height: 34px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34' width='40' height='34'%3E%3Cpath d='M-30 3Q10 11 32 4' fill='none' stroke='%23714a14' stroke-width='6'/%3E%3Cpath d='M-30 3Q10 11 32 4' fill='none' stroke='%23f0c663' stroke-width='4.500' stroke-dasharray='3 1.200'/%3E%3Ccircle cx='32' cy='8' r='4' fill='%23f5d27a' stroke='%23714a14'/%3E%3Cpath d='M28.500 12h7l2.500 19q-6 3-12 0z' fill='%23dca845' stroke='%23714a14' stroke-width='.8'/%3E%3Cpath d='M30 15l-1.500 15M32 15v16M34 15l1.500 15' stroke='%23714a14' stroke-width='.7'/%3E%3C/svg%3E") 100% 0 / 40px 34px no-repeat; }
+.ed-booth .curtain.is-l { left: 0; transform-origin: 0 50%; }
+.ed-booth .curtain.is-r { right: 0; transform-origin: 100% 50%; }
+.ed-booth .curtain.is-r::before { transform: scaleX(-1); }
+.ed-booth .curtain.is-r::after { left: 50%; transform: scaleX(-1); }
+/* Общее .is-cut * (world-views.css) пускает всё внутри: тут играет только занавес,
+   петли кукол и свечей ждут мыши или касания. */
+.ed-booth .screen.is-cut * { animation-play-state: var(--ed-play) !important; }
+.ed-booth .screen.is-cut .curtain { animation: ed-curtain 1s cubic-bezier(.2, 0, 0, 1) both; animation-play-state: running !important; }
+@keyframes ed-curtain { 0% { transform: scaleX(1); } 40%, 52% { transform: scaleX(6.2); } 100% { transform: scaleX(1); } }
+/* Вывеска сценки висит под подмостками на двух цепях. */
+.ed-booth .lower { position: relative; z-index: 3; display: grid; justify-items: center; gap: 2px; margin: 15px 14px 13px; padding: 10px 26px 12px; text-align: center; color: var(--ed-lit); border: 1px solid #d9ab55; border-radius: 5px; outline: 1px solid #d9ab5566; outline-offset: -5px;
+  background: radial-gradient(circle at 12px 50%, #f5d27a 0 2px, #6b4513 2.500px 3.500px, #0000 4px), radial-gradient(circle at calc(100% - 12px) 50%, #f5d27a 0 2px, #6b4513 2.500px 3.500px, #0000 4px), var(--ed-sheen), repeating-linear-gradient(1.500deg, #0000 0 8px, #0000002b 9px 10px), var(--ed-wood); box-shadow: 0 5px 12px -4px #000a; }
+.ed-booth .lower::before, .ed-booth .lower::after { content: ''; position: absolute; bottom: 100%; left: 16%; width: 5px; height: 16px; background: radial-gradient(ellipse 2.500px 4px, #0000 45%, #e0b464 55% 85%, #0000 95%) 0 0 / 5px 6px; }
+.ed-booth .lower::after { left: auto; right: 16%; }
+.ed-booth .lower .tag { display: flex; align-items: center; gap: 9px; width: auto; padding: 0; border: 0; background: none; color: var(--ed-brass); font: 700 calc(15px * var(--hud-fs, 1))/1.3 var(--ed-head); }
+.ed-booth .lower .tag { white-space: nowrap; }
+.ed-booth .lower .tag::before, .ed-booth .lower .tag::after { content: ''; flex: 0 1 38px; min-width: 9px; height: 9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath d='M4.500 .5l4 4-4 4-4-4z' fill='%23e0b464'/%3E%3C/svg%3E") 100% 50% / 9px 9px no-repeat, linear-gradient(90deg, #0000, currentColor) 0 50% / calc(100% - 12px) 1px no-repeat; }
+.ed-booth .lower .tag::after { transform: scaleX(-1); }
+.ed-booth .lower b { font: 700 calc(22px * var(--hud-fs, 1))/1.2 var(--ed-head); text-wrap: balance; color: #ffe9b9; }
+/* Афишка: двойная рамка, номера в ромбах шутовского платья, между сценками — пёстрые ромбы. */
+.ed-booth .poster { padding: 12px 16px 6px; border: 3px double color-mix(in srgb, var(--ed-brass) 62%, transparent); border-radius: 4px; background: var(--ed-sheen), var(--vellum); box-shadow: var(--ed-rim); backdrop-filter: var(--ed-blur); }
+.ed-booth .bill { display: grid; grid-template-columns: minmax(10px, 1fr) auto minmax(10px, 1fr); align-items: center; gap: 10px; font: 700 calc(21px * var(--hud-fs, 1))/1.15 var(--ed-head); color: var(--rubric-ink, var(--rubric)); }
+.ed-booth .bill::before, .ed-booth .bill::after { content: ''; height: 9px; background: linear-gradient(currentColor 0 0) 0 2px / 100% 1px no-repeat, linear-gradient(currentColor 0 0) 0 6px / 100% 1px no-repeat; -webkit-mask: linear-gradient(90deg, #0000, #000); mask: linear-gradient(90deg, #0000, #000); opacity: .7; }
+.ed-booth .bill::after { transform: scaleX(-1); }
+.ed-booth .rundown li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; align-items: start; padding: 12px 0 14px; }
+.ed-booth .rundown li + li { padding-top: 26px; }
+.ed-booth .rundown li + li::before { content: ''; position: absolute; inset: 0 0 auto; height: 13px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 13'%3E%3Cg stroke='%23f0d9a4' stroke-opacity='.75' stroke-width='.9'%3E%3Cpath d='M43 .8l9 5.700-9 5.700-9-5.700z' fill='%23c2434a'/%3E%3Cpath d='M26 1.800l7.500 4.700-7.500 4.700-7.500-4.700zM60 1.800l7.500 4.700-7.500 4.700-7.500-4.700z' fill='%23d9a441'/%3E%3Cpath d='M12 3l5.500 3.500L12 10 6.500 6.500zM74 3l5.500 3.500L74 10l-5.500-3.500z' fill='%2338618a'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 86px 13px no-repeat,
+  linear-gradient(90deg, #0000, #d9ab55aa) 0 6px / calc(50% - 46px) 1px no-repeat, linear-gradient(270deg, #0000, #d9ab55aa) 100% 6px / calc(50% - 46px) 1px no-repeat; }
+.ed-booth .rundown em { display: grid; place-items: center; min-width: 42px; height: 42px; padding-inline: 10px; font: 700 calc(16px * var(--hud-fs, 1))/1 var(--ed-head); color: var(--hud-text-on-dark, #fff4dc); background: #8c2630; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.ed-booth .rundown li:nth-child(3n + 2) em { background: #7a5412; }
+.ed-booth .rundown li:nth-child(3n) em { background: #2c4f73; }
+.ed-booth .rundown div > b { display: block; font: 700 calc(20px * var(--hud-fs, 1))/1.22 var(--ed-head); }
+/* Первая буква сценки — буквица цвета платья. */
+.ed-booth .rundown div > b::first-letter { font-size: 1.5em; color: var(--rubric-ink, var(--rubric)); }
+.ed-booth .rundown p { margin-top: 4px; }
+.ed-booth .rundown .onair { display: none; font-size: calc(12px * var(--hud-fs, 1)); color: var(--rubric-ink, var(--rubric)); white-space: nowrap; }
+.ed-booth .rundown .is-now .onair { display: block; grid-column: 2; grid-row: 1; font-weight: 700; }
+.ed-booth .rundown em { grid-row: 1 / span 2; }
+.ed-booth .rundown li > div { grid-column: 2; }
+.ed-booth .rundown .is-now b { color: var(--rubric-ink, var(--rubric)); }
+
+/* --- Вестовой колокол ------------------------------------------------------ */
+/* Звонница во всю ширину: тесовая крыша, балка на двух столбах, посередине
+   большой бронзовый колокол, по бокам малые — по одному на весть. Рисунки —
+   картинками в стиле: у каждой свои оттенки металла, имена не пересекаются. */
+.ed-bell .set { position: relative; overflow: hidden; height: 172px; border-radius: 12px; border: 1px solid var(--ed-edge); box-shadow: var(--ed-rim); backdrop-filter: var(--ed-blur);
+  background: var(--ed-sheen), radial-gradient(60% 80% at 50% 62%, #f0b45c3d, #0000 72%), var(--ed-shine), linear-gradient(180deg, var(--ed-pane-2), var(--ed-pane)); }
+.ed-bell .set::before { content: ''; position: absolute; inset: 0; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='26'%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23452a18'/%3E%3Cstop offset='1' stop-color='%239a6a3c'/%3E%3C/linearGradient%3E%3Cg fill='url(%23a)' stroke='%2321130a' stroke-width='1.2'%3E%3Cpath d='M-13-6H13V14Q0 26-13 14ZM15-6H41V14Q28 26 15 14Z'/%3E%3Cpath d='M1-14H27V4Q14 16 1 4Z'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 28px 26px repeat-x,
+  linear-gradient(90deg, #0000 0 14px, #2b2a2e 14px 15px, #8f8b88 17px, #3a383b 23px 24px, #0000 24px) 50% 22px / 25% 15px repeat-x,
+  linear-gradient(180deg, #a8733f, #7a4d28 35%, #472a15) 0 22px / 100% 15px no-repeat,
+  linear-gradient(180deg, #0007, #0000) 0 37px / 100% 12px no-repeat,
+  linear-gradient(180deg, #9a683a, #55351c 60%, #2e1b0e) 0 100% / 100% 9px no-repeat,
+  linear-gradient(90deg, #5b3920, #a06d3d 40%, #3c2412) 0 0 / 13px 100% no-repeat,
+  linear-gradient(90deg, #5b3920, #a06d3d 40%, #3c2412) 100% 0 / 13px 100% no-repeat; }
+.ed-bell .set::after { content: ''; position: absolute; inset: 36px 12px auto; height: 34px; background:
+  radial-gradient(circle at 100% 100%, #0000 27px, #3a2211 27.5px, #96643a 30px, #5a371d 33px, #0000 33.5px) 0 0 / 34px 34px no-repeat,
+  radial-gradient(circle at 0 100%, #0000 27px, #3a2211 27.5px, #96643a 30px, #5a371d 33px, #0000 33.5px) 100% 0 / 34px 34px no-repeat; }
+.ed-bell .toll { position: absolute; left: 50%; top: 33px; width: 138px; height: 130px; margin-left: -69px; transform-origin: 50% 2px; animation: ed-toll 2.4s ease-in-out infinite; animation-play-state: var(--ed-play); }
+.ed-bell .cast { position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 2 138 130'%3E%3ClinearGradient id='b'%3E%3Cstop stop-color='%23331a0a'/%3E%3Cstop offset='.16' stop-color='%23935a26'/%3E%3Cstop offset='.32' stop-color='%23fbe0a6'/%3E%3Cstop offset='.44' stop-color='%23cd9047'/%3E%3Cstop offset='.7' stop-color='%23794619'/%3E%3Cstop offset='.9' stop-color='%23432309'/%3E%3Cstop offset='1' stop-color='%23a06a30'/%3E%3C/linearGradient%3E%3ClinearGradient id='v' x2='0' y2='1'%3E%3Cstop stop-color='%23fff0c8' stop-opacity='.28'/%3E%3Cstop offset='.3' stop-color='%23fff0c8' stop-opacity='0'/%3E%3Cstop offset='.78' stop-color='%231b0c03' stop-opacity='.05'/%3E%3Cstop offset='.86' stop-color='%231b0c03' stop-opacity='.5'/%3E%3Cstop offset='.93' stop-color='%23fff0c8' stop-opacity='.3'/%3E%3Cstop offset='1' stop-color='%231b0c03' stop-opacity='.55'/%3E%3C/linearGradient%3E%3Cpath d='M66 24V12q0-7 14-7t14 7v12M80 22V6' fill='none' stroke='%23321a0a' stroke-width='9'/%3E%3Cpath d='M66 24V12q0-7 14-7t14 7v12M80 22V6' fill='none' stroke='%23c08a46' stroke-width='5.500'/%3E%3Cg id='k'%3E%3Cpath id='p' d='M80 18C62 18 54 26 52 42 49 74 45 96 25 115q-6 7 1 10 54 13 108 0 7-3 1-10C115 96 111 74 108 42 106 26 98 18 80 18Z' fill='url(%23b)' stroke='%23291405' stroke-width='1.4'/%3E%3Cpath d='M80 18C62 18 54 26 52 42 49 74 45 96 25 115q-6 7 1 10 54 13 108 0 7-3 1-10C115 96 111 74 108 42 106 26 98 18 80 18Z' fill='url(%23v)'/%3E%3C/g%3E%3Cg fill='none'%3E%3Cpath d='M52 43q28 9 56 0M50.500 58q29.500 9 59 0M41 97q39 12 78 0' stroke='%23321a0a' stroke-width='1.8'/%3E%3Cpath d='M52 45q28 9 56 0M50.500 60q29.500 9 59 0M40 99q40 12 80 0M26 116q54 14 108 0' stroke='%23ffe9b8' stroke-opacity='.6'/%3E%3Cpath d='M53 51.500q27 9 55 0' stroke='%23ffe3a0' stroke-width='6' stroke-dasharray='3 4.300'/%3E%3Cpath d='M53 51.500q27 9 55 0' stroke='%23321a0a' stroke-width='2' stroke-dasharray='1.500 5.800' stroke-dashoffset='-.8'/%3E%3C/g%3E%3Cpath id='t' d='M47 80q33 10.500 66 0' fill='none'/%3E%3Ctext font-family='Georgia,serif' font-weight='700' font-size='10.500' fill='%23ffe9b4' stroke='%23321a0a' stroke-width='1.600' paint-order='stroke' text-anchor='middle'%3E%3CtextPath href='%23t' startOffset='50%25'%3EVIVOS VOCO%3C/textPath%3E%3C/text%3E%3C/svg%3E") 50% 50% / 100% 100% no-repeat; filter: drop-shadow(0 5px 5px #0009); }
+.ed-bell .clap { position: absolute; left: 50%; bottom: -5px; width: 17px; height: 40px; margin-left: -8.5px; transform-origin: 50% -60px; background: radial-gradient(circle at 36% 30%, #e6dfd4, #7f7871 40%, #29252a 85%) 0 100% / 17px 17px no-repeat, linear-gradient(90deg, #57525a, #a9a3a0, #3a363c) 50% 0 / 5px 26px no-repeat; border-radius: 0 0 9px 9px; animation: ed-clap 2.4s ease-in-out infinite; animation-play-state: var(--ed-play); }
+@keyframes ed-toll { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(7deg); } 75% { transform: rotate(-7deg); } }
+@keyframes ed-clap { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-11deg); } 70% { transform: rotate(11deg); } }
+.ed-bell .dial.is-tuning ~ .toll { animation: ed-toll 2.4s ease-in-out infinite, ed-strike 2.2s ease-out; animation-play-state: var(--ed-play), running !important; }
+@keyframes ed-strike { 0%, 100% { transform: rotate(0deg); } 12% { transform: rotate(13deg); } 34% { transform: rotate(-10deg); } 56% { transform: rotate(6deg); } 78% { transform: rotate(-3deg); } }
+/* Круги звона: видны только по бокам, где звук уходит в стороны. */
+.ed-bell .airs { position: absolute; left: 50%; top: 104px; width: 0; height: 0; }
+.ed-bell .airs i { --s: 176px; position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); border-radius: 50%; border: 2px solid #ffd98a; opacity: .5;
+  -webkit-mask: conic-gradient(from 62deg, #0000, #000 14deg 42deg, #0000 56deg 180deg, #000 194deg 222deg, #0000 236deg); mask: conic-gradient(from 62deg, #0000, #000 14deg 42deg, #0000 56deg 180deg, #000 194deg 222deg, #0000 236deg);
+  animation: ed-ring 1.8s ease-out infinite; animation-play-state: var(--ed-play); }
+.ed-bell .airs i:nth-child(2) { --s: 212px; opacity: .34; animation-delay: -.6s; }
+.ed-bell .airs i:nth-child(3) { --s: 250px; opacity: .2; animation-delay: -1.2s; }
+@keyframes ed-ring { 0% { scale: 1; } 60% { scale: 1.16; } 61% { scale: .86; } 100% { scale: 1; } }
+/* Малые колокола на балке. */
+.ed-bell .dial { position: absolute; z-index: 1; inset: 35px 0 0; }
+.ed-bell .mark { position: absolute; top: 0; left: var(--x); width: clamp(13px, calc(18cqi / var(--n, 1)), 34px); aspect-ratio: 20 / 26; translate: -50% 0; transform-origin: 50% 0; transition: transform .3s ease-out;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3ClinearGradient id='b'%3E%3Cstop stop-color='%23452208'/%3E%3Cstop offset='.33' stop-color='%23f8dca0'/%3E%3Cstop offset='.55' stop-color='%23b87b38'/%3E%3Cstop offset='1' stop-color='%23482509'/%3E%3C/linearGradient%3E%3Cpath d='M10 0v6' stroke='%23c5ad86' stroke-width='1.8'/%3E%3Ccircle cx='10' cy='23.300' r='2.300' fill='%238f8880'/%3E%3Cpath d='M10 5C6 5 5.400 8 5.200 11 5 16 4 18.500 1.300 20.800q-.8 1.400.7 1.700 8 1.500 16 0 1.500-.3.7-1.700C16 18.500 15 16 14.800 11 14.600 8 14 5 10 5Z' fill='url(%23b)' stroke='%232b1405' stroke-width='.7'/%3E%3Cpath d='M5.200 11q4.800 1.400 9.600 0M3.600 18.600q6.400 1.700 12.800 0' fill='none' stroke='%23381b07' stroke-width='.9'/%3E%3C/svg%3E") 50% 0 / 100% auto no-repeat; }
+.ed-bell .mark.is-on { opacity: 1; transform: rotate(14deg); }
+.ed-bell .needle { position: absolute; top: 1px; left: var(--x); width: 74px; height: 74px; translate: -50% -14px; border-radius: 50%; background: radial-gradient(circle, #ffd98a7a, #ffb84a2e 45%, #0000 70%); transition: left .45s cubic-bezier(.2, 0, 0, 1); }
+/* Вести — один лист под звонницей; между ними верёвка с колокольчиком. */
+.ed-bell .waves { padding: 2px 14px; border-radius: 10px; border: 1px solid var(--paper-edge); background: var(--ed-sheen), var(--vellum); box-shadow: var(--ed-rim); backdrop-filter: var(--ed-blur); }
+.ed-bell .waves li { position: relative; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 14px; padding: 14px 0 15px; }
+.ed-bell .waves li + li { padding-top: 30px; }
+.ed-bell .waves li + li::before { content: ''; position: absolute; inset: 0 0 auto; height: 22px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 22'%3E%3ClinearGradient id='b'%3E%3Cstop stop-color='%235b3413'/%3E%3Cstop offset='.35' stop-color='%23f3d08b'/%3E%3Cstop offset='1' stop-color='%23623812'/%3E%3C/linearGradient%3E%3Cg fill='none' stroke='%23c99a55' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0 5h20q7 0 10 4 3-4 10-4h20'/%3E%3Cpath d='M22 4q-6 8-9 3M38 4q6 8 9 3' stroke-width='1.2'/%3E%3C/g%3E%3Ccircle cx='30' cy='19.500' r='1.800' fill='%23a49b90'/%3E%3Cpath d='M30 7c-3 0-3.600 2-3.700 4.500-.1 3-.8 4.700-2.800 6.300q-.4 1 .6 1.200 5.900 1 11.800 0 1-.2.600-1.200c-2-1.600-2.700-3.300-2.800-6.300C33.600 9 33 7 30 7Z' fill='url(%23b)'/%3E%3C/svg%3E") 50% 0 / 60px 22px no-repeat,
+  repeating-linear-gradient(115deg, #c99a55 0 3px, #7a5426 3px 5px) 0 4px / calc(50% - 30px) 2px no-repeat, repeating-linear-gradient(115deg, #c99a55 0 3px, #7a5426 3px 5px) 100% 4px / calc(50% - 30px) 2px no-repeat; opacity: .85; }
+/* Счёт ударов — литая бронзовая бирка на кольце, того же металла, что колокола. */
+.ed-bell .mhz { position: relative; align-self: start; justify-self: start; margin-top: 5px; padding: 6px 9px 7px; text-align: center; font: 700 calc(16px * var(--hud-fs, 1))/1.08 var(--ed-head); color: var(--hud-text-on-light, #2a1304); hyphens: manual; border-radius: 4px 4px 13px 13px;
+  background: linear-gradient(100deg, #b9823f, #f6d899 28%, #dcaa62 52%, #b88343 85%, #cf9c57); box-shadow: inset 0 0 0 1px #5b3413, inset 0 0 0 2px #ffedbd73, 0 2px 4px #0007; }
+.ed-bell .mhz::before { content: ''; position: absolute; left: 50%; bottom: calc(100% - 2px); width: 11px; height: 9px; margin-left: -5.5px; border: 2px solid #c99a55; border-bottom: 0; border-radius: 6px 6px 0 0; }
+.ed-bell .waves div > b { display: block; font: 700 calc(20px * var(--hud-fs, 1))/1.22 var(--ed-head); text-wrap: balance; }
+.ed-bell .waves div > b::first-letter { color: var(--ed-brass); font-size: 1.35em; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-bell .waves div > b::first-letter { color: var(--rubric-ink, var(--rubric)); }
+.ed-bell .waves p { margin-top: 4px; }
+.ed-bell .hud-news-pill { color: var(--hud-text-on-light, #2a1304); border-color: #5b3413; border-radius: 3px 9px 9px 3px; background: linear-gradient(100deg, #c99250, #f3d392 40%, #cf9c57); }
+.ed-booth .hud-news-pill { padding-inline: 13px; color: var(--hud-text-on-dark, #fff4dc); border: 0; border-radius: 0; background: #7d212b; clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%, 7px 50%); }
+.ed-bell .waves li.is-on::after { content: ''; position: absolute; z-index: -1; inset: 0 -14px; background: linear-gradient(90deg, #ffc86438, #ffc86412 55%, #0000); pointer-events: none; }
+.ed-bell .waves li + li.is-on::after { top: 14px; }
+.ed-bell .waves { isolation: isolate; }
+
+/* --- Голубиная почта ------------------------------------------------------- */
+/* Окно в вечернее небо: голубятня на столбе, перед ней — свиток, и на верхней
+   палке свитка сидит голубь с трубочкой на лапке. */
+.ed-pigeon .pgr { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 22px 14px; border-radius: 12px; border: 1px solid var(--ed-edge); box-shadow: var(--ed-rim); backdrop-filter: var(--ed-blur);
+  background: var(--ed-sheen), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 40' fill='none' stroke='%23c9d2ea' stroke-opacity='.65' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 14q6-7 11 0 5-7 11 0M44 30q4-5 8 0 4-5 8 0M66 9q3-4 6 0 3-4 6 0'/%3E%3C/svg%3E") 46% 22px / 90px 40px no-repeat, radial-gradient(90% 150px at 74% 20px, #e9b0744d, #0000), radial-gradient(70% 120px at 20% 0, #5e6fa84d, #0000), var(--ed-shine), linear-gradient(180deg, var(--ed-pane), var(--ed-pane)); }
+.ed-pigeon .perch { position: relative; order: -1; height: 128px; margin: 0 -8px -8px; }
+.ed-pigeon .cote { position: absolute; left: 0; bottom: 0; width: 112px; height: 126px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 126'%3E%3ClinearGradient id='w'%3E%3Cstop stop-color='%23553319'/%3E%3Cstop offset='.3' stop-color='%23c39259'/%3E%3Cstop offset='.6' stop-color='%23986a3a'/%3E%3Cstop offset='1' stop-color='%23442713'/%3E%3C/linearGradient%3E%3ClinearGradient id='r'%3E%3Cstop stop-color='%23571f1d'/%3E%3Cstop offset='.32' stop-color='%23c3594a'/%3E%3Cstop offset='.65' stop-color='%23893530'/%3E%3Cstop offset='1' stop-color='%23431514'/%3E%3C/linearGradient%3E%3Cpath d='M49 92h14v34H49z' fill='url(%23w)' stroke='%232a170a'/%3E%3Cpath d='M50 108 26 94M62 108l24-14' stroke='%236b4526' stroke-width='5'/%3E%3Cpath d='M18 42h76v52q-38 9-76 0z' fill='url(%23w)' stroke='%232a170a' stroke-width='1.3'/%3E%3Cpath d='M18 67q38 8 76 0' fill='none' stroke='%232a170a' stroke-opacity='.55' stroke-width='1.3'/%3E%3Cg fill='%23180c05' stroke='%23e0b478' stroke-width='1.5'%3E%3Cpath d='M26 63v-7a5.500 5.500 0 0 1 11 0v8zM50.500 65.500v-7a5.500 5.500 0 0 1 11 0v7zM75 64v-8a5.500 5.500 0 0 1 11 0v7zM36 88v-7a5.500 5.500 0 0 1 11 0v8.500zM64 89.500v-8.500a5.500 5.500 0 0 1 11 0v7z'/%3E%3C/g%3E%3Cpath d='M23 64l17 2.200v3L23 67zM47.500 67h17v3h-17zM72 66.200 89 64v3l-17 2.200zM33 90l17 1.500v3L33 93zM61 91.500 78 90v3l-17 1.500z' fill='%23dcae6d' stroke='%232a170a' stroke-width='.8'/%3E%3Cpath d='M30 64q0-6 4-6 3.500 0 3 5l-1 1z' fill='%23e8ebf3'/%3E%3Ccircle cx='34' cy='60.500' r='.8' fill='%23391f12'/%3E%3Cpath d='M30.500 60.500l-3 1 3 .8z' fill='%23e79a52'/%3E%3Cpath d='M6 44Q40 30 56 7q16 23 50 37-50 15-100 0z' fill='url(%23r)' stroke='%232e0e0c' stroke-width='1.3'/%3E%3Cpath d='M41 25q15 5 30 0M27 34q29 9 58 0M16 41q40 11 80 0M56 8v40M44 22 34 48M68 22l10 26' fill='none' stroke='%23330f0d' stroke-opacity='.6' stroke-width='1.2'/%3E%3Cpath d='M56 8V2' stroke='%23e0b464' stroke-width='2'/%3E%3Ccircle cx='56' cy='3' r='2.600' fill='%23f3cd7c'/%3E%3C/svg%3E") 0 100% / 100% 100% no-repeat; }
+.ed-pigeon .bird { position: absolute; right: 26px; bottom: 1px; width: 132px; height: 106px; transform-origin: 46% 96%; animation: ed-peck 3s ease-in-out infinite; animation-play-state: var(--ed-play); }
+.ed-pigeon .bird i { position: absolute; inset: 0; background: 50% 100% / 100% 100% no-repeat; }
+.ed-pigeon .bird .bd { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 4 134 107'%3E%3ClinearGradient id='b' x2='.25' y2='1'%3E%3Cstop stop-color='%23a9b6cf'/%3E%3Cstop offset='.5' stop-color='%23c9d2e3'/%3E%3Cstop offset='1' stop-color='%236d7893'/%3E%3C/linearGradient%3E%3ClinearGradient id='n' x2='.2' y2='1'%3E%3Cstop stop-color='%232f8f7c'/%3E%3Cstop offset='.5' stop-color='%234f7fae'/%3E%3Cstop offset='1' stop-color='%23a05fb2'/%3E%3C/linearGradient%3E%3Cg fill='none' stroke='%23da7359' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M58 90l-2 17M48 108.500q4-3 8-2 6-1 9 2M72 91v16M62 108.500q5-3 10-2 5-1 9 2'/%3E%3C/g%3E%3Cpath d='M96 62l42 21-8 13-34-9z' fill='%238b97b2' stroke='%2339425a'/%3E%3Cpath d='M127 77.500l11 5.500-8 13-10-2.500z' fill='%23363e55'/%3E%3Cpath d='M24 24C25 13 34 7 43 10c9 3 12 11 13 22 2 8 10 12 22 15 20 6 38 19 50 33l-20 6c-14 10-38 13-55 5C34 88 21 73 22 57c1-10 6-15 5-23-2-3-4-6-3-10Z' fill='url(%23b)' stroke='%23424c66' stroke-width='1.100'/%3E%3Cpath d='M27 34c9 5 20 3 28.500-3 1.500 9 8 13 14.500 15-8 15-32 20-47.600 13C22 48 28 42 27 34Z' fill='url(%23n)' opacity='.88'/%3E%3Cpath d='M29 40q12 4 27-3M26 47q16 4 34-5M24 54q20 4 40-9' fill='none' stroke='%23e6fff4' stroke-opacity='.35' stroke-width='1.200'/%3E%3Cpath d='M24.500 21 10 27q3 3 15 2.500z' fill='%23454250'/%3E%3Cpath d='M25 19q-5 0-5 3.500 3 1.500 6 .5z' fill='%23f4f0ea'/%3E%3Ccircle cx='35.500' cy='20.500' r='4' fill='%23f08a35' stroke='%23fff3df' stroke-width='.9'/%3E%3Ccircle cx='35' cy='20.500' r='2' fill='%23140a08'/%3E%3Ccircle cx='34.200' cy='19.600' r='.7' fill='%23fff'/%3E%3Cg stroke='%236b2b20' stroke-width='.8'%3E%3Crect x='63' y='95' width='19' height='8' rx='2.500' fill='%23f7e8c4'/%3E%3Cpath d='M70.500 94.500h4v9h-4z' fill='%23c5303c'/%3E%3C/g%3E%3Cpath d='M72 103q-1 5-5 6M73 103q3 3 2 7' fill='none' stroke='%23c5303c' stroke-width='1.800'/%3E%3C/svg%3E"); filter: drop-shadow(0 3px 3px #0008); }
+.ed-pigeon .bird .wg { transform-origin: 44% 48%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='6 4 134 107'%3E%3ClinearGradient id='g' x2='.3' y2='1'%3E%3Cstop stop-color='%23e2e8f3'/%3E%3Cstop offset='1' stop-color='%238f9bb6'/%3E%3C/linearGradient%3E%3Cpath d='M108 68l28 17-26 0z' fill='%23323a50'/%3E%3Cpath d='M58 54c14-8 38 0 66 27 3 4 0 5.500-6 5-18 0-35 3-50-4C53 75 48 60 58 54Z' fill='url(%23g)' stroke='%23525d79' stroke-width='1'/%3E%3Cpath d='M92 60q-7 12-5 25M104 67q-6 9-5 19' fill='none' stroke='%2338415a' stroke-width='4.500'/%3E%3Cpath d='M62 62q8-2 12 3M64 70q8-2 13 3M74 58q8-1 11 4' fill='none' stroke='%236f7b97' stroke-width='1.200' stroke-linecap='round'/%3E%3C/svg%3E"); }
+@keyframes ed-peck { 0%, 40%, 100% { transform: rotate(0deg); } 52%, 72% { transform: rotate(-9deg); } 62% { transform: rotate(-3deg); } }
+.ed-pigeon .lcd.is-scroll ~ .perch .bird { animation: ed-peck 3s ease-in-out infinite, ed-land .75s cubic-bezier(.2, 0, .2, 1); animation-play-state: var(--ed-play), running !important; }
+.ed-pigeon .lcd.is-scroll ~ .perch .wg { animation: ed-flap-wing .19s ease-in-out 4 alternate; animation-play-state: running !important; }
+@keyframes ed-land { 0% { transform: translate(46px, -86px) rotate(-16deg); opacity: 0; } 30% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes ed-flap-wing { 0% { transform: none; } 100% { transform: scaleY(-1.15) rotate(-12deg); } }
+/* Свиток: точёные палки с шишечками, лист просвечивает, по краям тень загиба. */
+.ed-pigeon .lcd { position: relative; z-index: 1; padding: 11px 0; }
+.ed-pigeon .lcd::before, .ed-pigeon .lcd::after { content: ''; position: absolute; z-index: 1; inset: 0 -14px auto; height: 13px; border-radius: 7px; filter: drop-shadow(0 3px 2px #0009);
+  background: radial-gradient(circle at 5px 4px, #ffe9bd, #c08a45 45%, #5a3413) 0 0 / 12px 100% no-repeat, radial-gradient(circle at 5px 4px, #ffe9bd, #c08a45 45%, #5a3413) 100% 0 / 12px 100% no-repeat, linear-gradient(180deg, #6b421c, #edc88a 32%, #b07b3d 55%, #4f2d10) 50% 50% / calc(100% - 22px) 9px no-repeat; }
+.ed-pigeon .lcd::after { inset: auto -14px 0; }
+.ed-pigeon .msg { display: none; padding: 14px 18px 24px; border-inline: 1px solid var(--paper-edge); background: linear-gradient(180deg, #0005, #0000 12px calc(100% - 14px), #0005), linear-gradient(90deg, #0004, #0000 9px calc(100% - 9px), #0004), var(--ed-sheen), var(--vellum); }
+.ed-pigeon .msg.is-cur { display: block; }
+.ed-pigeon .lcd.is-scroll .is-cur { animation: ed-unroll .55s cubic-bezier(.2, 0, 0, 1); }
+@keyframes ed-unroll { 0% { clip-path: inset(0 0 100% 0); } 100% { clip-path: inset(0); } }
+.ed-pigeon .hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+/* Рубрика — лента цвета голубиной шейки; счёт — кольцо с лапки. */
+.ed-pigeon .hd > span { margin-inline-start: -18px; padding: 3px 19px 4px 16px; font: 700 calc(15px * var(--hud-fs, 1))/1.25 var(--ed-head); color: var(--hud-text-on-dark, #f6fbff); background: linear-gradient(90deg, #1d6558, #355f8b 60%, #6a4684); clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%); }
+.ed-pigeon .hd > b { padding: 3px 11px; font: 700 calc(14px * var(--hud-fs, 1))/1.25 var(--ed-head); white-space: nowrap; border: 2px solid var(--ed-brass); border-radius: 99px; box-shadow: inset 0 0 0 1px #0005, 0 1px 2px #0006; }
+.ed-pigeon .msg p { margin-top: 9px; font: 400 calc(21px * var(--hud-fs, 1))/1.35 var(--ed-hand); text-wrap: pretty; }
+.ed-pigeon .msg p::first-letter { font: 700 1.75em/1 var(--ed-head); color: var(--rubric-ink, var(--rubric)); }
+/* Разделитель — перо; под ним, куда нести ответ. */
+.ed-pigeon .msg p::after { content: ''; display: block; height: 20px; margin-top: 9px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 20'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%238f9bb6'/%3E%3Cstop offset='1' stop-color='%23eef1f8'/%3E%3C/linearGradient%3E%3Cpath d='M14 12C22 3 48 0 72 7 58 17 32 20 14 12Z' fill='url(%23g)'/%3E%3Cpath d='M2 13Q34 12 70 7.500M26 12l5-6M36 11.500l5-8M46 10.500l5-7M56 9l4-5M28 12.500l6 3M39 12l6 3.500M50 10.500l5 3' fill='none' stroke='%23525d79' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 50% 50% / 76px 20px no-repeat, linear-gradient(90deg, #0000, currentColor) 0 50% / calc(50% - 46px) 1px no-repeat, linear-gradient(270deg, #0000, currentColor) 100% 50% / calc(50% - 46px) 1px no-repeat; opacity: .8; }
+.ed-pigeon .tel { display: block; margin-top: 6px; font-size: calc(14px * var(--hud-fs, 1)); overflow-wrap: anywhere; }
+.ed-pigeon .tel b { font: 700 calc(18px * var(--hud-fs, 1))/1.3 var(--ed-head); color: var(--rubric-ink, var(--rubric)); }
+.ed-pigeon .keys { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; color: var(--ed-soft); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-pigeon .keys small { color: var(--ink); }
+.ed-pigeon .keys small { font: 400 calc(18px * var(--hud-fs, 1))/1.2 var(--ed-hand); text-align: center; text-wrap: balance; }
+/* Стрелки — на деревянных дощечках-насестах с латунным ободком. */
+.ed-pigeon .key { flex: none; display: grid; place-items: center; width: 48px; height: 40px; padding: 0; color: var(--hud-text-on-dark, #fff1d2); border: 0; border-radius: 9px; background: repeating-linear-gradient(2deg, #0000 0 6px, #0003 7px 8px), linear-gradient(180deg, #a06d3c, #5f3c1f); box-shadow: inset 0 0 0 1px #e8c178, inset 0 1px 0 2px #ffe9bd4d, 0 3px 5px #0008; transition: transform .12s ease-out; }
+.ed-pigeon .key:active { transform: scale(.96); }
+.ed-pigeon .key svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.4; }
+
+/* --- Подслушанное: общее --------------------------------------------------- */
+/* Чернила — от пергамента вида: у .hud-overheard (misc.css) они от цвета текста темы. */
+.hud-overheard.hud-mv.hud-ed { --ink: color-mix(in srgb, #241923 88%, var(--hud-accent)); }
+.hud-overheard.hud-mv.hud-ed:not(:is(.hud-scheme-light, .hud-kinds-light) *) { --ink: color-mix(in srgb, #f6ead8 92%, var(--hud-accent)); }
+.hud-overheard.hud-ed { padding: 4px 2px; align-content: start; gap: 12px; }
+/* Неразборчивое — размытые чернила (misc.css): общее «без теней» выше его гасило. */
+.hud-ed .hud-ov-muffle { --blot: var(--ink); margin: 0 1px; padding: 0 5px; border-radius: 45% 55% 52% 48% / 60% 48% 56% 44%; background: color-mix(in srgb, var(--blot) 13%, transparent); }
+.hud-ed.ed-cipher .hud-ov-muffle { --blot: var(--ed-lit); }
+/* Размытие — фильтром: тени текста Таверна гасит настройкой «без теней». */
+.hud-ed .hud-ov-muffle { color: var(--blot); filter: blur(3.2px); transition: filter .25s ease; }
+.hud-ed .hud-ov-muffle:is(.is-heard, :focus-visible) { filter: none; }
+@media (hover: hover) and (pointer: fine) { .hud-ed .hud-ov-muffle:hover { filter: none; } }
+.hud-ed .ed-ov { position: relative; margin: 0; padding: 0; }
+.hud-ed .ed-ov > summary { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 11px 40px 11px 14px; list-style: none; cursor: pointer; }
+.hud-ed .ed-ov > summary::-webkit-details-marker { display: none; }
+.hud-ed .ed-ov .kind { flex: 1 0 100%; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.35; }
+.hud-ed .ed-ov .where { font: 700 calc(19px * var(--hud-fs, 1))/1.25 var(--ed-head); }
+.hud-ed .ed-ov .ed-chev { position: absolute; right: 17px; top: 17px; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s ease-out; }
+.hud-ed .ed-ov[open] .ed-chev { transform: translateY(4px) rotate(225deg); }
+.hud-ed .ed-ov .route { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.hud-ed .ed-ov :is(.route, .mark) i { color: color-mix(in srgb, currentColor 84%, var(--hud-grey, #8a8690)); }
+.hud-ed .ed-ov :is(.how, .route, .mark) { font-size: calc(14px * var(--hud-fs, 1)); }
+.hud-ed .ed-ov .lines { margin-top: 9px; font: 400 calc(18px * var(--hud-fs, 1))/1.5 var(--ed-hand); }
+.hud-ed .ed-ov .lines b { font: 700 calc(16px * var(--hud-fs, 1))/1.4 var(--ed-body); }
+.hud-ed .ed-ov .lines b::after { content: ':'; }
+
+/* --- Дощечка с шифром ------------------------------------------------------ */
+/* Дощечка — тонированное стекло с жилками дерева и латунными уголками; плотные
+   на ней только сам диск и плитки тайнописи. */
+.ed-cipher .ed-ov { padding: 0 11px 12px; color: var(--ed-lit); border-radius: 12px; border: 1px solid var(--ed-edge); box-shadow: var(--ed-rim); backdrop-filter: var(--ed-blur); background: var(--ed-sheen), repeating-linear-gradient(1.5deg, #0000 0 11px, #00000024 12px 13px), var(--ed-wood); }
+.ed-cipher .ed-ov::before { content: ''; position: absolute; inset: 4px; pointer-events: none; --c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3ClinearGradient id='b' x2='1' y2='1'%3E%3Cstop stop-color='%23f8dfa3'/%3E%3Cstop offset='1' stop-color='%239b6b31'/%3E%3C/linearGradient%3E%3Cpath d='M1 9Q1 1 9 1h16q-1 5-7 5 1 5-5 6-1 6-7 5 0 7-5 8z' fill='url(%23b)' stroke='%2341230c'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%2354300f' stroke='%23ffe9b8' stroke-width='.7'/%3E%3C/svg%3E"); background: var(--c) 0 0 / 24px 24px no-repeat; }
+.ed-cipher .ed-ov::after { content: ''; position: absolute; right: 4px; bottom: 4px; width: 24px; height: 24px; pointer-events: none; transform: rotate(180deg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3ClinearGradient id='b' x2='1' y2='1'%3E%3Cstop stop-color='%23c08f4b'/%3E%3Cstop offset='1' stop-color='%236b451a'/%3E%3C/linearGradient%3E%3Cpath d='M1 9Q1 1 9 1h16q-1 5-7 5 1 5-5 6-1 6-7 5 0 7-5 8z' fill='url(%23b)' stroke='%2341230c'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%2354300f' stroke='%23ffe9b8' stroke-width='.7'/%3E%3C/svg%3E") 0 0 / 24px 24px no-repeat; }
+.ed-cipher .ed-ov > summary { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 20px; padding: 13px 34px 13px 11px; }
+/* Диск: точёная латунь, буквы выбиты по ободу, внутреннее кольцо ходит отдельно. */
+.ed-cipher .disk { --d: 156px; position: relative; display: block; width: var(--d); height: var(--d); border-radius: 50%; filter: drop-shadow(0 6px 7px #000a); }
+.ed-cipher .rim { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px #3d2109, inset 0 0 0 4px #ffe6ad8c, inset 0 0 0 5px #3d210999;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath id='p' d='M100 27a73 73 0 1 1-.01 0' fill='none'/%3E%3Ctext font-family='Georgia,serif' font-weight='700' font-size='20' fill='%232a1304'%3E%3CtextPath href='%23p' textLength='440' lengthAdjust='spacing'%3EАБВГДЕЖЗИКЛМНОПР%3C/textPath%3E%3C/text%3E%3Ccircle cx='100' cy='100' r='93' fill='none' stroke='%232a1304' stroke-width='6' pathLength='160' stroke-dasharray='.5 4.500'/%3E%3Ccircle cx='100' cy='100' r='89' fill='none' stroke='%232a1304'/%3E%3C/svg%3E") 50% 50% / 100% 100% no-repeat,
+    radial-gradient(circle, #0000 58%, #2a130455 72%), conic-gradient(from 25deg, #8c5c26, #f7dfa6 38deg, #c4934c 80deg, #8a5a25 130deg, #e8c47e 190deg, #fdeaba 222deg, #b98440 268deg, #7d4f1f 320deg, #8c5c26); }
+.ed-cipher .core { position: absolute; inset: 18.5%; border-radius: 50%; rotate: 0deg; transition: rotate .9s cubic-bezier(.3, 0, .1, 1); }
+.ed-cipher .ed-ov[open] .core { rotate: 157.5deg; }
+.ed-cipher .gly { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; stroke: #2a1304; stroke-width: 1.7; box-shadow: 0 0 0 2px #2f1806, 0 0 0 3px #ffe2a3a6, 0 0 9px 2px #0009, inset 0 0 0 1px #ffe2a3a6;
+  background: radial-gradient(circle, #3b1f0a 0 15%, #0000 15.5%), radial-gradient(circle, #0000 42%, #2a130488 43% 44%, #0000 45%), conic-gradient(from 200deg, #a4712f, #f4d794 50deg, #b98440 110deg, #7d4f1f 170deg, #dcb16a 230deg, #f9e2a9 265deg, #a4712f);
+  animation: ed-dial 9s ease-in-out infinite; animation-play-state: var(--ed-play); }
+@keyframes ed-dial { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(90deg); } 60% { transform: rotate(-60deg); } }
+/* Стрелка с окошком: под ней — искомый знак. */
+.ed-cipher .arm { position: absolute; left: 50%; top: 50%; width: 47%; height: 24px; margin-top: -12px; transform-origin: 0 50%; filter: drop-shadow(0 2px 2px #0009);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 24' overflow='visible'%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.45' stop-color='%23c3c0c6'/%3E%3Cstop offset='1' stop-color='%2368646d'/%3E%3C/linearGradient%3E%3Cpath fill-rule='evenodd' d='M0 9h23q2-7 12-7t12 6l15 1.500 9 2.500-9 2.500L47 16q-2 6-12 6T23 15H0zM27 12a8 7 0 0 0 16 0 8 7 0 0 0-16 0z' fill='url(%23s)' stroke='%2329262d' stroke-width='1.100'/%3E%3C/svg%3E") 0 50% / 100% 100% no-repeat; }
+.ed-cipher .arm::before { content: ''; position: absolute; left: -10px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff, #c9c5cc 35%, #57535c 85%); box-shadow: 0 0 0 1px #29262d, 0 2px 3px #0009; }
+.ed-cipher .plate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-width: 0; }
+.ed-cipher .ed-ov .kind { font: 700 calc(15px * var(--hud-fs, 1))/1.3 var(--ed-head); color: var(--ed-brass); }
+.ed-cipher .ed-ov .where { font-size: calc(25px * var(--hud-fs, 1)); line-height: 1.12; color: #ffeec9; text-wrap: balance; }
+.ed-cipher .plate small { font: 400 calc(18px * var(--hud-fs, 1))/1.3 var(--ed-hand); color: var(--ed-soft); }
+/* Тайнопись — на латунных плитках, как литеры в кассе. */
+.ed-cipher .cipher { flex: none; width: 100%; width: round(down, 100%, 24px); max-width: calc(var(--n) * 24px); height: 24px; margin-top: 9px; stroke: #2a1304; stroke-width: 1.7; border-radius: 4px;
+  background: linear-gradient(90deg, #1a0d05 1px, #0000 1px calc(100% - 1px), #1a0d05 0) 0 0 / 24px 100%, linear-gradient(155deg, #fae5b0, #c9954f 58%, #966430) 0 0 / 24px 100%; }
+.ed-cipher .ed-chev { color: var(--ed-brass); }
+/* Разобранное: воск темнеет стеклом, над строкой — её знаки. */
+.ed-cipher .wax { --ink: var(--hud-text-on-dark, #fbeed3); position: relative; z-index: 1; padding: 13px 16px 15px; color: var(--ink); border-radius: 7px; border: 1px solid #0007; background: radial-gradient(ellipse at 20% 0, #ffe9bd14, #0000 60%), var(--ed-wood-2); box-shadow: inset 0 2px 7px #000a, 0 1px 0 #ffffff24; }
+.ed-cipher .ed-ov .route { gap: 8px 22px; font-size: calc(13px * var(--hud-fs, 1)); }
+.ed-cipher .route span { padding-bottom: 3px; border-bottom: 1px solid var(--ed-edge); }
+.ed-cipher .route :is(i, b) { display: block; }
+.ed-cipher .route i, .ed-cipher .mark i { color: var(--ed-brass); opacity: 1; }
+.ed-cipher .route b { font: 700 calc(19px * var(--hud-fs, 1))/1.2 var(--ed-head); }
+.ed-cipher .ed-ov .how { margin-top: 9px; font: italic 400 calc(15px * var(--hud-fs, 1))/1.45 var(--ed-body); color: var(--ed-soft); }
+.ed-cipher .ed-ov .mark { margin-top: 5px; color: var(--ed-soft); }
+.ed-cipher .ed-ov .lines { margin-top: 4px; font-size: calc(21px * var(--hud-fs, 1)); line-height: 1.35; }
+.ed-cipher .lines li { padding-top: 26px; overflow: hidden; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 16'%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%23fbe5ae'/%3E%3Cstop offset='1' stop-color='%23a9713a'/%3E%3C/linearGradient%3E%3Cpath fill-rule='evenodd' d='M10 1.500a6.500 6.500 0 0 1 6.300 5H42v7h-3.500v-3H36v4h-3.500v-4H16.300A6.500 6.500 0 1 1 10 1.500zM10 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z' fill='url(%23b)' stroke='%2341230c' stroke-width='.8'/%3E%3C/svg%3E") 50% 4px / 46px 16px no-repeat; }
+/* Между строками — риски с обода диска и ключ к шифру. */
+.ed-cipher .lines li { position: relative; }
+.ed-cipher .lines li::before { content: ''; position: absolute; inset: 7px 0 auto; height: 10px; background: linear-gradient(90deg, #e0b46488 1px, #0000 1px) 0 4px / 6px 6px repeat-x, linear-gradient(90deg, #e0b464cc 1px, #0000 1px) 0 0 / 30px 10px repeat-x;
+  -webkit-mask: linear-gradient(90deg, #000 calc(50% - 31px), #0000 0 calc(50% + 31px), #000 0); mask: linear-gradient(90deg, #000 calc(50% - 31px), #0000 0 calc(50% + 31px), #000 0); }
+.ed-cipher .lines .cipher { display: block; width: 100%; width: round(down, 100%, 13px); max-width: calc(var(--n) * 13px); height: 13px; margin: 0 0 3px; stroke: var(--ed-brass); stroke-width: 1.3; background: none; border-radius: 0; }
+.ed-cipher .ed-ov .lines b { font: 700 calc(19px * var(--hud-fs, 1))/1.2 var(--ed-head); color: var(--ed-brass); }
+
+/* --- Донос соглядатая ------------------------------------------------------ */
+/* Вся тетрадь — одна вещь: корешок с нитью идёт вдоль обложки и всех листов. */
+.ed-spy .tome { position: relative; padding-inline-start: 26px; filter: drop-shadow(0 7px 9px #0008); }
+.ed-spy .tome::before { content: ''; position: absolute; z-index: 2; inset: 0 auto 0 0; width: 26px; border-radius: 9px 0 0 9px; box-shadow: inset 3px 0 5px #0008, inset -2px 0 3px #0007, inset 1px 0 0 #ffffff2e;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 44'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M9 10 19 32M19 10 9 32M19 32V54M19-12V10' stroke='%2307140f' stroke-opacity='.7' stroke-width='3.600' transform='translate(.8 1.400)'/%3E%3Cpath d='M9 10 19 32M19 10 9 32M19 32V54M19-12V10' stroke='%23e9cf97' stroke-width='2.200'/%3E%3C/g%3E%3Cg fill='%23060e0a' stroke='%23c79c54' stroke-width='1.100'%3E%3Ccircle cx='9' cy='10' r='2.400'/%3E%3Ccircle cx='19' cy='10' r='2.400'/%3E%3Ccircle cx='9' cy='32' r='2.400'/%3E%3Ccircle cx='19' cy='32' r='2.400'/%3E%3C/g%3E%3C/svg%3E") 0 4px / 26px 44px repeat-y, linear-gradient(90deg, #0b1a15, #37594b 38%, #21382f 70%, #0d1c17); }
+/* Обложка: тиснёная кожа, глаз соглядатая в медальоне. */
+.ed-spy .cover { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 13px 20px 14px 16px; color: var(--ed-lit); border: 1px solid color-mix(in srgb, var(--ed-brass) 50%, transparent); border-inline-start: 0; border-radius: 0 10px 0 0; outline: 1px dashed #e0b46466; outline-offset: -6px; backdrop-filter: var(--ed-blur); box-shadow: var(--ed-rim);
+  background: var(--ed-sheen), radial-gradient(circle at 3px 3px, #0000002e 1px, #0000 1.5px) 0 0 / 6px 6px, radial-gradient(circle at 0 0, #ffffff12 1px, #0000 1.5px) 0 0 / 6px 6px, color-mix(in srgb, color-mix(in srgb, #294538 92%, var(--hud-accent, #c58a3c)) var(--ed-a), transparent); }
+.ed-spy .eye { width: 76px; height: 58px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 58'%3E%3ClinearGradient id='g' x2='.4' y2='1'%3E%3Cstop stop-color='%23fff0c0'/%3E%3Cstop offset='.5' stop-color='%23dba850'/%3E%3Cstop offset='1' stop-color='%238a5b22'/%3E%3C/linearGradient%3E%3CradialGradient id='i' cx='.42' cy='.36' r='.7'%3E%3Cstop stop-color='%2390d6b8'/%3E%3Cstop offset='.6' stop-color='%232c7a62'/%3E%3Cstop offset='1' stop-color='%230f382c'/%3E%3C/radialGradient%3E%3Cg fill='none' stroke='url(%23g)' stroke-linecap='round' stroke-width='2.600'%3E%3Cpath d='M38 2v6M20 5.500l3.500 5.500M56 5.500 52.500 11M8 14l5 4M68 14l-5 4M38 56v-5M23 53l2.500-5M53 53l-2.500-5'/%3E%3C/g%3E%3Cpath d='M3 30Q20 10 38 10t35 20Q56 49 38 49T3 30Z' fill='url(%23g)' stroke='%23271506' stroke-width='1.200'/%3E%3Cpath d='M9 30q14-15 29-15t29 15Q53 44 38 44T9 30Z' fill='%23f3ead4' stroke='%23271506' stroke-width='1.100'/%3E%3Cpath d='M9 30q14-15 29-15t29 15q-14-9-29-9T9 30Z' fill='%23271506' fill-opacity='.28'/%3E%3Ccircle cx='38' cy='30' r='12' fill='url(%23i)' stroke='%230a241c' stroke-width='1.300'/%3E%3Ccircle cx='38' cy='30' r='5.200' fill='%23060f0b'/%3E%3Ccircle cx='34' cy='25.500' r='2.600' fill='%23fff' fill-opacity='.9'/%3E%3C/svg%3E") 50% 50% / contain no-repeat; filter: drop-shadow(0 2px 2px #0009); animation: ed-peer 4s ease-in-out infinite; animation-play-state: var(--ed-play); }
+@keyframes ed-peer { 0%, 38%, 50%, 100% { transform: scaleY(1); } 44% { transform: scaleY(.12); } }
+.ed-spy .cover b { display: block; font: 700 calc(26px * var(--hud-fs, 1))/1.08 var(--ed-head); color: #f6d790; text-shadow: 0 1px 0 #0a1712, 0 -1px 0 #fff3; text-wrap: balance; hyphens: manual; }
+.ed-spy .cover span { display: block; margin-top: 4px; font: 400 calc(17px * var(--hud-fs, 1))/1.25 var(--ed-hand); color: var(--hud-text-on-dark, #e6ddc6); }
+/* Листы: стекло пергамента, справа видна стопка страниц. */
+.ed-spy .ed-ov { border: 1px solid var(--paper-edge); border-inline-start: 0; border-radius: 0 3px 3px 0; backdrop-filter: var(--ed-blur); background: linear-gradient(90deg, #0006, #0000 16px), linear-gradient(270deg, var(--paper-edge) 1px, #0000 1px 3px, var(--paper-edge) 3px 4px, #0000 4px 6px, var(--paper-edge) 6px 7px, #0000 7px), var(--ed-sheen), var(--vellum); }
+.ed-spy .ed-ov + .ed-ov { margin-top: 5px; }
+.ed-spy .ed-ov:last-child { border-radius: 0 3px 12px 0; }
+.ed-spy .ed-ov > summary { padding: 13px 46px 12px 18px; }
+.ed-spy .ed-ov .kind { font: 700 calc(15px * var(--hud-fs, 1))/1.3 var(--ed-head); color: var(--rubric-ink, var(--rubric)); }
+.ed-spy .ed-ov .where { font-size: calc(24px * var(--hud-fs, 1)); line-height: 1.15; text-wrap: balance; }
+.ed-spy summary small { font: 400 calc(18px * var(--hud-fs, 1))/1.3 var(--ed-hand); }
+.ed-spy .ed-ov .ed-chev { right: 23px; }
+.ed-spy .folio { padding: 0 20px 16px 18px; }
+/* Черта с чернильницей посередине — конец заголовка донесения. */
+.ed-spy .folio::before { content: ''; display: block; height: 25px; margin-bottom: 9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 25'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23233a5e'/%3E%3Cstop offset='.3' stop-color='%23a9c3ea'/%3E%3Cstop offset='.5' stop-color='%234b6b9d'/%3E%3Cstop offset='1' stop-color='%23172844'/%3E%3C/linearGradient%3E%3Cpath d='M15 9h14q8 3 9 14 0 1.500-2 1.500H8q-2 0-2-1.500 1-11 9-14Z' fill='url(%23g)' stroke='%230c1524'/%3E%3Cpath d='M8 17q14 3 28 0l1 6.500H7z' fill='%230a1222' fill-opacity='.62'/%3E%3Cpath d='M14 4h16v5H14z' fill='url(%23g)' stroke='%230c1524'/%3E%3Cellipse cx='22' cy='4' rx='8.500' ry='2.400' fill='%23070d18' stroke='%23a9c3ea' stroke-width='1.100'/%3E%3C/svg%3E") 50% 0 / 44px 25px no-repeat, linear-gradient(#c4545c 0 0) 0 21px / calc(50% - 26px) 1px no-repeat, linear-gradient(#c4545c 0 0) 0 24px / calc(50% - 26px) 1px no-repeat, linear-gradient(#c4545c 0 0) 100% 21px / calc(50% - 26px) 1px no-repeat, linear-gradient(#c4545c 0 0) 100% 24px / calc(50% - 26px) 1px no-repeat; }
+.ed-spy .ed-ov .route { gap: 4px 20px; font-size: calc(15px * var(--hud-fs, 1)); }
+.ed-spy .route i, .ed-spy .ed-ov .mark i { font-style: italic; }
+.ed-spy .route b { font: 700 calc(18px * var(--hud-fs, 1))/1.3 var(--ed-head); }
+.ed-spy .ed-ov .mark { margin-top: 2px; }
+/* Помета на полях: рука указывает, как добыто. */
+.ed-spy .ed-ov .how { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 11px; margin: 9px 0 2px; font: 400 calc(18px * var(--hud-fs, 1))/1.3 var(--ed-hand); }
+.ed-spy .fist { width: 50px; height: 27px; stroke: currentColor; stroke-width: 1.3; animation: ed-point 1.5s ease-in-out infinite; animation-play-state: var(--ed-play); }
+.ed-spy .fist .cuff { fill: #a42634; } .ed-spy .fist .palm { fill: color-mix(in srgb, currentColor 16%, transparent); }
+@keyframes ed-point { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+.ed-spy .ed-ov .lines { counter-reset: ed-line; margin-top: 10px; padding-block: 2px; font-size: calc(21px * var(--hud-fs, 1)); line-height: 1.35; background: linear-gradient(#c4545c 0 0) 29px 0 / 1px 100% no-repeat, linear-gradient(#c4545c 0 0) 32px 0 / 1px 100% no-repeat; }
+.ed-spy .lines li { counter-increment: ed-line; position: relative; padding: 7px 0 8px 42px; }
+/* Строки — на линейке тетради, номер на полях. */
+.ed-spy .lines li + li { border-top: 1px solid color-mix(in srgb, #8fa9dc 46%, transparent); }
+.ed-spy .lines li:first-child::before { top: 18px; }
+.ed-spy .lines li::before { content: counter(ed-line); position: absolute; left: 0; top: 9px; width: 22px; text-align: center; font: 700 calc(16px * var(--hud-fs, 1))/1.5 var(--ed-head); color: var(--rubric-ink, var(--rubric)); }
+.ed-spy .lines li:first-child::first-letter { font: 700 2.1em/.9 var(--ed-head); color: var(--rubric-ink, var(--rubric)); }
+.ed-spy .ed-ov .lines b { font: 700 calc(19px * var(--hud-fs, 1))/1.3 var(--ed-head); color: var(--rubric-ink, var(--rubric)); text-decoration: underline 1px #c4545c; text-underline-offset: 4px; }
+/* Подвал: перо проводит черту под заверкой, рядом — отпечаток пальца чернилами. */
+.ed-spy footer { display: flex; align-items: end; justify-content: flex-end; gap: 58px; margin-top: 12px; font: 400 calc(20px * var(--hud-fs, 1))/1.25 var(--ed-hand); }
+.ed-spy .sign { position: relative; display: block; min-width: 0; padding: 24px 0 7px; }
+.ed-spy .ink { position: absolute; inset: auto 0 0; height: 2px; border-radius: 2px; background: currentColor; transform-origin: 0 50%; animation: ed-write 4s linear infinite; animation-play-state: var(--ed-play); }
+@keyframes ed-write { 0%, 8%, 78%, 100% { transform: scaleX(1); } 9% { transform: scaleX(0); } }
+.ed-spy .thumb { flex: none; width: 46px; height: 60px; stroke: #9db6ea; stroke-width: 2; stroke-dasharray: 17 1.600 9 1.300 24 2; rotate: 12deg; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-spy .thumb { stroke: #2b4684; }
+.ed-spy .run { position: absolute; inset: 0; pointer-events: none; animation: ed-quill 4s linear infinite; animation-play-state: var(--ed-play); }
+.ed-spy .run::before { content: ''; position: absolute; left: 100%; bottom: 1px; width: 52px; height: 54px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 54'%3E%3ClinearGradient id='f' x2='1' y2='.4'%3E%3Cstop stop-color='%23cfc3a6'/%3E%3Cstop offset='.5' stop-color='%23fffaf0'/%3E%3Cstop offset='1' stop-color='%23d8cbb0'/%3E%3C/linearGradient%3E%3Cpath d='M11 38C8 22 24 4 50 2c-1 10-5 14-9 17l4 1c-4 7-9 11-14 13l3 2c-6 4-14 6-20 4z' fill='url(%23f)' stroke='%2382704f' stroke-width='.9'/%3E%3Cpath d='M1 53 8 43Q20 22 47 4' fill='none' stroke='%239a7b45' stroke-width='1.700' stroke-linecap='round'/%3E%3Cpath d='M0 54l3-7 4 3z' fill='%2320130b'/%3E%3Cpath d='M17 29l-3-8M24 21l-1-8M32 14l1-6M20 31l11-1M27 24l12-2' stroke='%2382704f' stroke-width='.8'/%3E%3C/svg%3E") 0 100% / contain no-repeat; }
+@keyframes ed-quill { 0%, 8%, 78%, 100% { transform: none; } 9% { transform: translateX(-100%); } }
+
+/* --- Письмо над паром ------------------------------------------------------ */
+/* Слева кипит котелок и стоит на месте, пока листаешь; справа над паром —
+   сам конверт с отогнутым клапаном, из него поднялся лист. */
+.ed-steam .over { display: grid; grid-template-columns: 146px minmax(0, 1fr); gap: 12px; align-items: start; }
+.ed-steam .mail { display: grid; gap: 16px; min-width: 0; }
+.ed-steam .boil { position: sticky; top: 0; height: 288px; }
+.ed-steam .boil i { position: absolute; }
+.ed-steam .pot { left: 3px; bottom: 0; width: 136px; height: 122px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 136 122'%3E%3CradialGradient id='p' cx='.3' cy='.24' r='.95'%3E%3Cstop stop-color='%23b9b4c2'/%3E%3Cstop offset='.22' stop-color='%23716c7b'/%3E%3Cstop offset='.6' stop-color='%23393641'/%3E%3Cstop offset='1' stop-color='%23141218'/%3E%3C/radialGradient%3E%3ClinearGradient id='r'%3E%3Cstop stop-color='%23444049'/%3E%3Cstop offset='.3' stop-color='%23d6d2dc'/%3E%3Cstop offset='.6' stop-color='%2377727f'/%3E%3Cstop offset='1' stop-color='%232b2830'/%3E%3C/linearGradient%3E%3CradialGradient id='g' cy='1' r='.75'%3E%3Cstop stop-color='%23ff9d3c' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23ff7a22' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cg stroke='%231b0e06'%3E%3Cpath d='M12 108l100-8 2 11-100 8z' fill='%23744a29'/%3E%3Cpath d='M22 99l102 10-2 11-102-10z' fill='%238d5d34'/%3E%3Cellipse cx='123' cy='114.500' rx='4' ry='5.800' fill='%23d7a566'/%3E%3Cellipse cx='13' cy='113.500' rx='4' ry='5.800' fill='%23c08f55'/%3E%3C/g%3E%3Cpath d='M20 44Q68-34 116 44' fill='none' stroke='%23191720' stroke-width='6.500'/%3E%3Cpath d='M20 44Q68-34 116 44' fill='none' stroke='url(%23r)' stroke-width='3.600'/%3E%3Cpath d='M36 88l-7 17h8l9-13zM100 88l7 17h-8l-9-13z' fill='%232b2831' stroke='%23110f15'/%3E%3Cpath id='b' d='M19 44C7 68 24 98 68 98s61-30 49-54Z' fill='url(%23p)' stroke='%23110f15' stroke-width='1.300'/%3E%3Cpath d='M19 44C7 68 24 98 68 98s61-30 49-54Z' fill='url(%23g)'/%3E%3Cpath d='M16 62q52 17 104 0' fill='none' stroke='%23110f15' stroke-width='1.600'/%3E%3Cpath d='M16 64q52 17 104 0' fill='none' stroke='%23fff' stroke-opacity='.22'/%3E%3Cellipse cx='68' cy='44' rx='52' ry='12' fill='url(%23r)' stroke='%23110f15' stroke-width='1.300'/%3E%3Cellipse cx='68' cy='44' rx='45' ry='8.500' fill='%2318262d'/%3E%3Cpath d='M28 45q40 13 80 0-8 7.500-40 7.500T28 45z' fill='%237fb3bf' fill-opacity='.75'/%3E%3Cg fill='none' stroke='%23d8f1f5' stroke-width='1.300'%3E%3Cellipse cx='52' cy='46' rx='5' ry='2.200'/%3E%3Cellipse cx='78' cy='48' rx='6' ry='2.400'/%3E%3Cellipse cx='66' cy='43' rx='3.500' ry='1.500'/%3E%3C/g%3E%3Cpath d='M31 58q-4 14 7 25' fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 50% 100% / 100% 100% no-repeat; }
+.ed-steam .fire { left: 9px; bottom: 8px; width: 124px; height: 66px; transform-origin: 50% 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 124 66'%3E%3ClinearGradient id='f' x2='0' y1='1' y2='0'%3E%3Cstop stop-color='%23ffd76a'/%3E%3Cstop offset='.45' stop-color='%23ff9431'/%3E%3Cstop offset='1' stop-color='%23d63d17'/%3E%3C/linearGradient%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23ff9a3c' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ff9a3c' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cellipse cx='62' cy='44' rx='62' ry='26' fill='url(%23g)'/%3E%3Cpath d='M14 62C2 46 12 34 10 16c10 8 12 16 16 22 2-6 6-10 6-18 10 10 10 18 14 24 4-4 6-8 8-14 6 6 8 10 12 14 4-6 8-10 8-18 8 6 10 14 12 20 4-6 8-14 8-24 10 10 6 16 12 24 2-6 6-12 6-22 10 14 6 30-2 38z' fill='url(%23f)'/%3E%3Cpath d='M26 63c-6-8 0-14 0-22 6 6 8 10 12 14 4-4 6-8 10-14 4 8 10 10 14 14 4-6 8-8 12-14 4 8 8 8 10 12 4-4 6-8 8-14 6 10 4 18 0 24z' fill='%23fff0a8'/%3E%3C/svg%3E") 50% 100% / 100% 100% no-repeat; animation: ed-flame 1s ease-in-out infinite; animation-play-state: var(--ed-play); }
+.ed-steam .vap { left: 26px; bottom: 74px; width: 46px; height: 138px; transform-origin: 50% 100%; opacity: .85; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 138'%3E%3ClinearGradient id='s' x2='0' y2='138' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.3' stop-color='%23f1f4fa' stop-opacity='.85'/%3E%3Cstop offset='.85' stop-color='%23e3e9f3' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='b' x='-1' width='3'%3E%3CfeGaussianBlur stdDeviation='4'/%3E%3C/filter%3E%3Cg fill='none' stroke='url(%23s)' stroke-linecap='round'%3E%3Cpath d='M22 136C2 112 40 96 24 70S8 34 26 4' stroke-width='13' filter='url(%23b)'/%3E%3Cpath d='M22 136C2 112 40 96 24 70S8 34 26 4' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E") 50% 100% / 100% 100% no-repeat; animation: ed-vapour 3.2s ease-in-out infinite; animation-play-state: var(--ed-play); rotate: 6deg; }
+.ed-steam .vap:nth-of-type(4) { left: 52px; bottom: 80px; height: 172px; rotate: 16deg; animation-delay: -1.1s; }
+.ed-steam .vap:nth-of-type(5) { left: 80px; height: 122px; rotate: 27deg; animation-delay: -2.1s; }
+@keyframes ed-vapour { 0%, 100% { transform: none; opacity: .85; } 35% { transform: translateY(-9px) scaleX(1.25); opacity: .55; } 70% { transform: translateY(-4px) scaleX(-.8); opacity: .95; } }
+.ed-steam .envl { display: none; }
+@keyframes ed-hover { 0%, 100% { transform: none; } 50% { transform: translateY(-4px) rotate(-3deg); } }
+/* Лист: пергамент, согнутый втрое. */
+.ed-steam .ed-ov { --leaf: var(--ed-sheen), linear-gradient(180deg, #0000 33%, #00000026 33.2%, #ffffff12 33.8%, #0000 35% 66%, #00000026 66.2%, #ffffff12 66.8%, #0000 68%), var(--vellum); }
+.ed-steam .ed-ov:not(.is-letter) { border: 1px solid var(--paper-edge); border-radius: 3px 3px 14px 3px; background: var(--leaf); box-shadow: var(--ed-rim); backdrop-filter: var(--ed-blur); }
+.ed-steam .ed-ov > summary { padding: 13px 42px 9px 18px; }
+.ed-steam .ed-ov .kind { font: 700 calc(15px * var(--hud-fs, 1))/1.3 var(--ed-head); color: var(--rubric-ink, var(--rubric)); }
+.ed-steam .ed-ov .where { font-size: calc(24px * var(--hud-fs, 1)); line-height: 1.14; text-wrap: balance; }
+.ed-steam summary small { font: 400 calc(18px * var(--hud-fs, 1))/1.3 var(--ed-hand); }
+/* Конверт: клапан тянется за своим текстом, карман загнут поверх листа. */
+.ed-steam .is-letter { filter: drop-shadow(0 6px 8px #0008); }
+.ed-steam .is-letter > summary { display: grid; justify-items: center; gap: 1px; padding: 0 34px 12px; text-align: center; }
+.ed-steam .flap { position: absolute; z-index: -1; inset: 20px 0 auto; width: 100%; height: var(--peak, 72px); }
+.ed-steam .is-letter > summary::before { content: ''; position: absolute; z-index: -1; inset: calc(var(--peak, 72px) + 20px) 0 0; border: solid #d8b98a; border-width: 0 1.3px 1.3px; background: color-mix(in srgb, color-mix(in srgb, #7a5c47 88%, var(--hud-accent, #c58a3c)) var(--ed-a), transparent); }
+.ed-steam .ed-ov { isolation: isolate; }
+.ed-steam :is(.flap, .pocket) path { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.ed-steam :is(.flap, .pocket) .fl { fill: color-mix(in srgb, color-mix(in srgb, #7a5c47 88%, var(--hud-accent, #c58a3c)) var(--ed-a), transparent); stroke: #d8b98a; stroke-width: 1.3; }
+.ed-steam .pocket .side { fill: color-mix(in srgb, color-mix(in srgb, #5d4436 88%, var(--hud-accent, #c58a3c)) var(--ed-a), transparent); stroke: #d8b98a88; stroke-width: 1; }
+.ed-steam .is-letter > summary > :not(svg) { color: var(--hud-text-on-dark, #fff3dc); }
+.ed-steam .is-letter > summary > .kind { color: #ffd9a0; }
+/* Светлые темы: клапан и дощечка темнее под светлыми буквами, пар виден на светлом. */
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-steam .flap .fl { fill: color-mix(in srgb, #573d2f var(--ed-a), transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-steam .is-letter > summary::before { background: color-mix(in srgb, #573d2f var(--ed-a), transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-steam .vap { filter: brightness(.55) sepia(.1); }
+:root:is(.hud-scheme-light, .hud-kinds-light) :is(.ed-cipher, .ed-booth .lower) { --ed-brass: #ffe6b0; }
+.ed-steam .is-letter > summary > .ed-chev { top: auto; right: 16px; bottom: 16px; }
+.ed-steam .wseal { display: grid; place-items: center; width: 62px; height: 62px; margin-bottom: 3px; color: var(--hud-text-on-dark, #ffe3d8); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3CradialGradient id='w' cx='.36' cy='.28' r='.85'%3E%3Cstop stop-color='%23ee7a7e'/%3E%3Cstop offset='.35' stop-color='%23b22c39'/%3E%3Cstop offset='1' stop-color='%23560d17'/%3E%3C/radialGradient%3E%3Cpath d='M30 3c9-2 14 4 19 7 6 4 9 10 8 19 1 9-3 14-7 20-6 6-12 8-21 8-9 0-14-3-19-8C4 43 2 37 3 29 2 20 6 14 12 9 17 5 22 3 30 3Z' fill='url(%23w)'/%3E%3Ccircle cx='30' cy='30' r='18.500' fill='%23000' fill-opacity='.18' stroke='%23470a12' stroke-width='1.600'/%3E%3Cpath d='M13 35a18.500 18.500 0 0 0 34 0' fill='none' stroke='%23f59a9b' stroke-width='1.300'/%3E%3Cpath d='M1 38l10-4 7 4 9-7 9 5 8-7 7 3 9-5' fill='none' stroke='%23220408' stroke-width='3.200' stroke-linejoin='round'/%3E%3Cpath d='M2 40.500l9-4 7 4 9-7 9 5 8-7 7 3 7-4' fill='none' stroke='%23f59a9b' stroke-opacity='.7' stroke-width='1'/%3E%3C/svg%3E") 50% 50% / 100% 100% no-repeat; filter: drop-shadow(0 3px 3px #0009); }
+.ed-steam .wseal i { font: 700 calc(27px * var(--hud-fs, 1))/1 var(--ed-head); }
+.ed-steam .paper { position: relative; padding: 4px 18px 18px; }
+.ed-steam .is-letter .paper { margin-inline: 10px; padding-top: 14px; padding-bottom: 44px; border: solid var(--paper-edge); border-width: 0 1px; background: linear-gradient(180deg, #0007, #0000 12px), var(--leaf); backdrop-filter: var(--ed-blur); box-shadow: -10px 0 0 #1a0f0a5c, 10px 0 0 #1a0f0a5c; }
+.ed-steam .pocket { position: relative; display: block; width: 100%; height: 74px; margin-top: -38px; }
+.ed-steam .ed-ov .route { display: grid; gap: 3px; font-size: calc(15px * var(--hud-fs, 1)); }
+.ed-steam .route span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; padding-bottom: 3px; border-bottom: 1px dotted color-mix(in srgb, currentColor 48%, transparent); }
+.ed-steam .route b { font: 700 calc(19px * var(--hud-fs, 1))/1.25 var(--ed-head); }
+.ed-steam .ed-ov .mark { margin-top: 6px; font-size: calc(15px * var(--hud-fs, 1)); }
+.ed-steam .mark::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-inline-end: 7px; border-radius: 48% 52% 45% 55%; background: radial-gradient(circle at 35% 30%, #f1868a, #a42634 50%, #5b0f19); }
+.ed-steam .ed-ov .lines { margin-top: 0; font-size: calc(22px * var(--hud-fs, 1)); line-height: 1.34; }
+/* Разделитель — лента с каплей сургуча. */
+.ed-steam .lines li { padding-top: 33px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 26'%3E%3CradialGradient id='w' cx='.36' cy='.28' r='.85'%3E%3Cstop stop-color='%23f28a8c'/%3E%3Cstop offset='.4' stop-color='%23b22c39'/%3E%3Cstop offset='1' stop-color='%235b0e18'/%3E%3C/radialGradient%3E%3Cpath d='M0 9h64v5H0z' fill='%238f2430'/%3E%3Cpath d='M0 9h64M0 14h64' stroke='%23d9636b' stroke-opacity='.7' stroke-width='.8'/%3E%3Cpath d='M27 14l-7 11 6-2 3 3 3-11zM37 14l7 11-6-2-3 3-3-11z' fill='%23a42a37' stroke='%23560d17' stroke-width='.7'/%3E%3Cpath d='M32 1c6-1 9 3 10 8 1 6-3 11-10 11S21 15 22 9c1-5 4-8 10-8Z' fill='url(%23w)'/%3E%3Ccircle cx='32' cy='10.500' r='5.500' fill='none' stroke='%23560d17' stroke-width='1.200'/%3E%3C/svg%3E") 50% 4px / 64px 26px no-repeat,
+  linear-gradient(90deg, #0000, #8f2430 24%) 0 13px / calc(50% - 32px) 5px no-repeat, linear-gradient(270deg, #0000, #8f2430 24%) 100% 13px / calc(50% - 32px) 5px no-repeat; }
+.ed-steam .lines li:first-child::first-letter { font: 700 1.9em/.9 var(--ed-head); color: var(--rubric-ink, var(--rubric)); }
+.ed-steam .ed-ov .lines b { font: 700 calc(19px * var(--hud-fs, 1))/1.3 var(--ed-head); color: var(--rubric-ink, var(--rubric)); }
+.ed-steam .ed-ov .how { margin-top: 12px; font: italic 400 calc(15px * var(--hud-fs, 1))/1.45 var(--ed-body); text-align: end; text-wrap: balance; }
+
+/* --- Узкая карточка: перестроить, а не ужать -------------------------------- */
+@container (max-width: 400px) {
+  .ed-pigeon .pgr { padding: 0 19px 13px; }
+  .ed-pigeon .bird { right: 0; }
+  .ed-pigeon .cote { left: -8px; }
+}
+@container (max-width: 330px) {
+  .ed-bell .set { height: 148px; }
+  .ed-bell .toll { width: 112px; height: 105px; margin-left: -56px; }
+  .ed-bell .airs { top: 92px; }
+  .ed-bell .airs i { --s: 138px; }
+  .ed-bell .airs i:nth-child(2) { --s: 162px; }
+  .ed-bell .airs i:nth-child(3) { --s: 188px; }
+  .ed-bell .waves li { grid-template-columns: minmax(0, 1fr); }
+  .ed-bell .mhz { justify-items: start; text-align: start; }
+  .ed-booth .poster { padding-inline: 12px; }
+  .ed-booth .lower { margin-inline: 9px; padding-inline: 20px; }
+  /* Диск вполовину выходит из верхнего края дощечки, стрелка смотрит вниз — на разгадку. */
+  .ed-cipher .ed-ov > summary { grid-template-columns: minmax(0, 1fr); justify-items: center; overflow: hidden; margin-inline: -11px; padding: 0 16px 12px; border-radius: 11px 11px 0 0; }
+  .ed-cipher .ed-ov::before { content: none; }
+  .ed-cipher .disk { --d: 224px; margin-top: calc(var(--d) / -2 + 4px); }
+  .ed-cipher .arm { rotate: 90deg; }
+  .ed-cipher .plate { width: 100%; justify-content: center; text-align: center; }
+  .ed-spy .cover { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 5px; padding: 12px 11px 13px; text-align: center; }
+  .ed-cipher .plate .cipher { margin-inline: auto; }
+  .ed-cipher .ed-chev { top: 14px; right: 16px; }
+  .ed-cipher .wax { padding-inline: 13px; }
+  .ed-steam .over { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ed-steam .boil { position: relative; height: 124px; margin-bottom: 4px; }
+  .ed-steam .pot { width: 112px; height: 100px; }
+  .ed-steam .fire { width: 102px; height: 54px; }
+  .ed-steam .vap { left: 30px; bottom: 62px; width: 30px; height: 64px; rotate: 18deg; }
+  .ed-steam .vap:nth-of-type(4) { left: 56px; bottom: 62px; height: 70px; rotate: 46deg; }
+  .ed-steam .vap:nth-of-type(5) { left: 82px; bottom: 56px; height: 74px; rotate: 68deg; }
+  .ed-steam .envl { display: block; right: 4px; top: 6px; width: 122px; height: 100px; transform-origin: 50% 50%; rotate: 7deg; animation: ed-hover 3s ease-in-out infinite; animation-play-state: var(--ed-play);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 122 100'%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23f3e2bb'/%3E%3Cstop offset='1' stop-color='%23c39f6a'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%23fffaf0'/%3E%3Cstop offset='1' stop-color='%23e6d6b4'/%3E%3C/linearGradient%3E%3CradialGradient id='w' cx='.36' cy='.28' r='.85'%3E%3Cstop stop-color='%23ee7a7e'/%3E%3Cstop offset='.4' stop-color='%23b22c39'/%3E%3Cstop offset='1' stop-color='%23560d17'/%3E%3C/radialGradient%3E%3Cg stroke='%235c4020' stroke-width='1.200' stroke-linejoin='round'%3E%3Cpath d='M8 44 56 8q5-4 10 0l48 36z' fill='%239a7647'/%3E%3Cpath d='M20 20h82v52H20z' fill='url(%23b)'/%3E%3Cpath d='M8 44v50h106V44L61 76z' fill='url(%23a)'/%3E%3Cpath d='M8 94l47-32q6-4 12 0l47 32z' fill='%23e3c998'/%3E%3C/g%3E%3Cpath d='M29 30h46M29 37h62M29 44h54M37 51h46' stroke='%236b5030' stroke-width='1.600' stroke-linecap='round' stroke-dasharray='9 2 14 3 6 2'/%3E%3Cpath d='M61 1c5-1 8 2 9 7 1 6-3 10-9 10s-10-4-9-10c1-5 4-7 9-7Z' fill='url(%23w)' stroke='%23560d17' stroke-width='.7'/%3E%3Cpath d='M52 11l5-2 4 3 4-3 5 2' fill='none' stroke='%23290509' stroke-width='1.600'/%3E%3C/svg%3E") 50% 50% / contain no-repeat; filter: drop-shadow(0 4px 4px #0009); }
+}
+@container (max-width: 235px) {
+  .ed-pigeon .pgr { padding-inline: 17px; background-position: 0 0, 62% 8px, 0 0, 0 0, 0 0, 0 0; }
+  .ed-pigeon .perch { height: 104px; }
+  .ed-pigeon .cote { width: 80px; height: 90px; }
+  .ed-pigeon .bird { right: -6px; width: 106px; height: 85px; }
+  .ed-pigeon .msg { padding-inline: 12px; }
+  .ed-pigeon .hd > span { margin-inline-start: -12px; padding-inline: 11px 16px; }
+  .ed-pigeon .keys { flex-wrap: wrap; gap: 9px 14px; }
+  .ed-pigeon .keys small { order: -1; flex: 1 0 100%; }
+  /* Афишка в узкую полосу набрана по середине, как и положено афишке. */
+  .ed-booth .rundown li { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4px 0; }
+  .ed-booth .rundown :is(em, li > div, .is-now .onair) { grid-column: 1; grid-row: auto; }
+  .ed-booth .rundown .is-now .onair { grid-row: 2; }
+  .ed-booth .rundown div > b { text-align: center; text-wrap: balance; margin-bottom: 4px; }
+  .ed-booth .lower .tag { gap: 6px; }
+  .ed-bell .waves { padding-inline: 12px; }
+  .ed-bell .waves li.is-on::after { inset-inline: -12px; }
+  .ed-cipher .disk { --d: 184px; }
+  .ed-cipher .ed-ov { padding-inline: 8px; }
+  .ed-cipher .ed-ov > summary { margin-inline: -8px; padding-inline: 12px; }
+  .ed-cipher .ed-ov .where { font-size: calc(22px * var(--hud-fs, 1)); }
+  .ed-cipher .ed-ov .lines { font-size: calc(20px * var(--hud-fs, 1)); }
+  .ed-spy .tome { padding-inline-start: 20px; }
+  .ed-spy .tome::before { width: 20px; background-position: -3px 4px, 0 0; }
+  .ed-spy .cover b { font-size: calc(23px * var(--hud-fs, 1)); }
+  .ed-spy .ed-ov > summary { padding: 11px 32px 10px 11px; }
+  .ed-spy .ed-ov .where, .ed-steam .ed-ov .where { font-size: calc(21px * var(--hud-fs, 1)); }
+  .ed-spy .ed-ov .ed-chev { right: 16px; }
+  .ed-spy .folio { padding-inline: 11px 13px; }
+  .ed-spy .ed-ov .how { gap: 7px; }
+  .ed-spy .fist { width: 38px; height: 21px; }
+  .ed-spy .ed-ov .lines { font-size: calc(20px * var(--hud-fs, 1)); background-position: 17px 0, 20px 0; }
+  .ed-spy .lines li { padding-inline-start: 27px; }
+  .ed-spy .lines li::before { width: 14px; }
+  .ed-spy footer { gap: 32px; font-size: calc(18px * var(--hud-fs, 1)); }
+  .ed-spy .run::before { width: 34px; height: 38px; }
+  .ed-spy .thumb { width: 35px; height: 46px; }
+  .ed-steam .pot { left: 0; width: 88px; height: 79px; }
+  .ed-steam .fire { left: 5px; width: 78px; height: 44px; }
+  .ed-steam .vap { left: 20px; bottom: 48px; }
+  .ed-steam .vap:nth-of-type(4) { left: 40px; bottom: 50px; height: 62px; }
+  .ed-steam .vap:nth-of-type(5) { left: 58px; bottom: 44px; height: 60px; }
+  .ed-steam .envl { right: 0; top: 4px; width: 102px; height: 84px; }
+  .ed-steam .boil { height: 108px; }
+  .ed-steam .is-letter > summary { padding-inline: 22px; }
+  .ed-steam .is-letter > summary { --peak: 58px; }
+  .ed-steam .is-letter > summary > .ed-chev { right: 9px; bottom: 12px; }
+  .ed-steam .is-letter .paper { margin-inline: 6px; padding-inline: 12px; box-shadow: -6px 0 0 #1a0f0a5c, 6px 0 0 #1a0f0a5c; }
+  .ed-steam .ed-ov:not(.is-letter) > summary { padding: 12px 32px 8px 13px; }
+  .ed-steam .paper { padding-inline: 13px; }
+  .ed-steam .ed-ov .lines { font-size: calc(21px * var(--hud-fs, 1)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-ed *, .hud-ed *::before, .hud-ed *::after { animation: none; transition: none; }
+}
+/* Тёмные доски на светлой теме: блик слабый, белая дымка топила светлые буквы (список — в themes.css). */
+:root.hud-scheme-light :is(.ed-booth .lower, .ed-spy .cover) { --ed-sheen: var(--glass-sheen, none), linear-gradient(158deg, rgba(255, 244, 222, .1), transparent 45%); }

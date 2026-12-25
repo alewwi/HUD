@@ -26,11 +26,11 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from '../settings.js?v=23.91.15-omega.1';
-import { магияВМире, заклинанияВМире, смешаннаяМагия } from '../era.js?v=23.91.15-omega.1';
-import { escapeHtml, перевестиМетку } from '../utils.js?v=23.91.15-omega.1';
-import { видБлока } from './views.js?v=23.91.15-omega.1';
-import { рисунокАтласа } from './power-atlas.js?v=23.91.15-omega.1';
+import { settings } from '../settings.js?v=23.91.16-omega.1';
+import { магияВМире, заклинанияВМире, смешаннаяМагия } from '../era.js?v=23.91.16-omega.1';
+import { escapeHtml, перевестиМетку } from '../utils.js?v=23.91.16-omega.1';
+import { видБлока } from './views.js?v=23.91.16-omega.1';
+import { рисунокАтласа } from './power-atlas.js?v=23.91.16-omega.1';
 
 /* --- Включено ли ----------------------------------------------------------- */
 
@@ -473,7 +473,9 @@ const НАКЛОН = [-2.2, 1.6, -.9, 2.4, -1.4];
 function ярлык(ч, i) {
   const доля = ч.ост === null ? 1 : ч.вышло ? 0 : Math.min(1, ч.ост / (12 * Ч));
   const класс = ч.вышло ? ' is-over' : ч.ост === null ? ' is-free' : ч.ост < Ч ? ' is-soon' : '';
-  return `<li class="pw-t-tag${класс}" style="--ef:${ч.с.c};--left:${доля.toFixed(2)};--tilt:${НАКЛОН[i % НАКЛОН.length]}deg">`
+  // Свечение — по виду чар: щит дышит ровно, порча тлеет дымом, огонь и молния мерцают, остальное переливается.
+  const свет = ч.вышло ? '' : ` g-${{ shield: 'ward', skull: 'hex', blood: 'hex', fire: 'spark', bolt: 'spark' }[ч.с.ик] || 'flow'}`;
+  return `<li class="pw-t-tag${класс}${свет}" style="--i:${i};--ef:${ч.с.c};--left:${доля.toFixed(2)};--tilt:${НАКЛОН[i % НАКЛОН.length]}deg">`
     + '<div class="pw-t-hang"><span class="pw-t-knot" aria-hidden="true"></span>'
     + `<div class="pw-t-paper"><span class="pw-t-seal" aria-hidden="true">${ик(ч.с.ик)}</span><b>${э(ч.что)}</b>${срокЧар(ч)}${подписиЧар(ч)}</div>`
     + `<span class="pw-t-tail" aria-hidden="true"><svg viewBox="0 0 20 60"><path d="${заклинанияВМире() ? ЗНАКИ_ХВОСТА : МАЗКИ_ХВОСТА}"/></svg><span class="pw-t-ember"></span></span></div></li>`;

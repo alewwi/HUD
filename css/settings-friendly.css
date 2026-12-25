@@ -34,8 +34,8 @@
 .hud-dots { display: inline-block; font-size: calc(9px * var(--hud-fs, 1)); line-height: 1; letter-spacing: 1px; color: #e9c46a; white-space: nowrap; font-style: normal; cursor: help; }
 .hud-dots > i { font-style: normal; color: rgba(255, 255, 255, .22); }
 .hud-dots.is-free { font-size: calc(10.5px * var(--hud-fs, 1)); letter-spacing: 0; padding: 1px 6px; border-radius: 8px; background: rgba(255, 255, 255, .07); color: inherit; opacity: .75; }
-:is(:root.hud-tavern-light #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-dots:not(.is-free) { color: #9a6a14; }
-:is(:root.hud-tavern-light #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-dots > i { color: rgba(0, 0, 0, .44); }
+:is(:root.hud-tavern-light:not(.hud-own-light) #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-dots:not(.is-free) { color: #9a6a14; }
+:is(:root.hud-tavern-light:not(.hud-own-light) #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-dots > i { color: rgba(0, 0, 0, .44); }
 
 /* --- Переключатель плиток ----------------------------------------------------- */
 .hud-sw { flex: none; position: relative; width: 32px; height: 20px; padding: 0; border: 0; border-radius: 10px; cursor: pointer;
@@ -46,7 +46,7 @@
 .hud-sw[aria-checked="true"] { background: var(--hud-accent, #d9a64a); }
 .hud-sw[aria-checked="true"]::after { translate: 12px 0; background: #fff; }
 .hud-sw:active { scale: .96; }
-:is(:root.hud-tavern-light #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-sw:not([aria-checked="true"]) { background: rgba(0, 0, 0, .18); }
+:is(:root.hud-tavern-light:not(.hud-own-light) #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-sw:not([aria-checked="true"]) { background: rgba(0, 0, 0, .18); }
 
 /* --- Счётчик: сколько HUD стоит за ход ----------------------------------------- */
 .hud-set-blocks { display: flex; flex-direction: column; gap: 8px; }
@@ -125,7 +125,7 @@
   color: inherit; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 600; transition-property: background-color, border-color; transition-duration: .15s; }
 .hud-fix-btn:active { scale: .96; }
 .hud-fix-btn.is-done { cursor: default; border-color: rgba(127, 200, 160, .5); background: rgba(127, 200, 160, .14); color: #8fd4ae; }
-:is(:root.hud-tavern-light #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-fix-btn.is-done { color: #2f7a52; }
+:is(:root.hud-tavern-light:not(.hud-own-light) #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-fix-btn.is-done { color: #2f7a52; }
 @media (max-width: 600px) {
   .hud-fix-item { grid-template-columns: minmax(0, 1fr); }
   .hud-fix-btn { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 4px; }
@@ -204,7 +204,7 @@
 /* --- Удалить HUD из чата: спокойно, но заметно ------------------------------------ */
 .hud-set-group.hud-set-danger { background: rgba(224, 112, 112, .08); box-shadow: inset 0 0 0 1px rgba(224, 112, 112, .4); border-color: transparent; }
 .hud-set-danger > summary { color: #f0a0a0; }
-:is(:root.hud-tavern-light #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-set-danger > summary { color: #a83a3a; }
+:is(:root.hud-tavern-light:not(.hud-own-light) #hud-settings-wrapper, #hud-settings-wrapper.hud-st-light) .hud-set-danger > summary { color: #a83a3a; }
 .hud-set-danger-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .hud-set-danger-btns > button { flex: 1 1 140px; }
 

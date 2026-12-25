@@ -27,10 +27,10 @@
 .hud-toast-container { top: max(24px, calc(env(safe-area-inset-top, 0px) + 12px)); }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-toast-container, #hud-custom-modal, .hud-rel-graph, .hud-modal-overlay)::before,
-  :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-toast-container, #hud-custom-modal, .hud-rel-graph, .hud-modal-overlay)::after,
-  :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-toast-container, #hud-custom-modal, .hud-rel-graph, .hud-modal-overlay) *::before,
-  :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-toast-container, #hud-custom-modal, .hud-rel-graph, .hud-modal-overlay) *::after,
+  :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-toast-container, #hud-custom-modal, .hud-rel-graph, .hud-xray-sheet, .hud-modal-overlay)::before,
+  :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-toast-container, #hud-custom-modal, .hud-rel-graph, .hud-xray-sheet, .hud-modal-overlay)::after,
+  :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-toast-container, #hud-custom-modal, .hud-rel-graph, .hud-xray-sheet, .hud-modal-overlay) *::before,
+  :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-toast-container, #hud-custom-modal, .hud-rel-graph, .hud-xray-sheet, .hud-modal-overlay) *::after,
   :is(.hud-toast-container, #hud-custom-modal, .hud-rel-graph, .hud-modal-overlay) * {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
