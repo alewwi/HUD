@@ -12,8 +12,8 @@
 // ставится заново на каждую сборку, обработчики — один раз на панель.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { вКадр } from './utils.js?v=23.91.18-omega.1';
-import { т } from './i18n.js?v=23.91.18-omega.1';
+import { вКадр } from './utils.js?v=23.91.19-omega.1';
+import { т } from './i18n.js?v=23.91.19-omega.1';
 
 const РЯДЫ = '.hud-theme-row[title]';
 const ПУНКТЫ = '.hud-theme-row, .hud-role, .hud-theme-preset, .hud-theme-packs > label, .hud-pset-row, .hud-ct-row';

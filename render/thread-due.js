@@ -17,13 +17,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { датаИзТекста, дм } from './conception.js?v=23.91.18-omega.1';
-import { parseSceneDate, getChatMessages } from '../history-analyzer.js?v=23.91.18-omega.1';
-import { разборХода } from './carryover.js?v=23.91.18-omega.1';
-import { тотЖеПоток } from '../story-time.js?v=23.91.18-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.18-omega.1';
-import { имяБезПриставки } from '../utils.js?v=23.91.18-omega.1';
-import { правкиПрефикса } from '../player-edits.js?v=23.91.18-omega.1';
+import { датаИзТекста, дм } from './conception.js?v=23.91.19-omega.1';
+import { parseSceneDate, getChatMessages } from '../history-analyzer.js?v=23.91.19-omega.1';
+import { разборХода } from './carryover.js?v=23.91.19-omega.1';
+import { тотЖеПоток } from '../story-time.js?v=23.91.19-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.19-omega.1';
+import { имяБезПриставки } from '../utils.js?v=23.91.19-omega.1';
+import { правкиПрефикса } from '../player-edits.js?v=23.91.19-omega.1';
 
 const МИНУТА = 6e4, ЧАС = 36e5, ДЕНЬ = 864e5;
 // Запас: точное время — два часа сцены; день без часа — до шести утра
@@ -473,6 +473,23 @@ export function ключСрока(кто, с, срок = '') {
   const люди = String(кто || '').split(/\s*[,;&/]\s*|\s+(?:и|and)\s+/i).map(x => нормаКлюча(имяБезПриставки(x.trim()))).filter(Boolean).sort().join('+');
   const когда = с && с.вид === 'событие' ? нормаКлюча(с.событие) : с && Number.isFinite(с.момент) ? Math.round(с.момент / 36e5) : нормаКлюча(срок);
   return `ружьё|${люди}|${когда}`;
+}
+
+/**
+ * Ключи нити под всеми её видами с тем же сроком: свой и прошлых ходов. Модель
+ * меняет и список людей («Павел, Глеб» → «Павел, Глеб, Вера»), и решённое
+ * игроком ружьё возвращалось вопросом под новым ключом. Свой — первым.
+ */
+export function ключиНити(строка, с, индекс = null, чат = getChatMessages()) {
+  const п = частиНити(строка), out = [ключСрока(п.кто, с, п.срок)];
+  if (!п.срок || !Number.isInteger(индекс)) return out;
+  for (const х of цепочкаНити(строка, индекс, чат)) {
+    const ч = частиНити(х.строка);
+    if (норм(ч.срок) !== норм(п.срок)) break;
+    const к = ключСрока(ч.кто, с, ч.срок);
+    if (!out.includes(к)) out.push(к);
+  }
+  return out;
 }
 
 // Последний ход с HUD — для панели сбоку и окон, которым номер карточки не

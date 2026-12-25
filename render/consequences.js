@@ -8,13 +8,14 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки } from '../utils.js?v=23.91.18-omega.1';
-import { settings } from '../settings.js?v=23.91.18-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.18-omega.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.18-omega.1';
-import { запущенноеУ, срокиНитей, добавитьПодсказку, отметкаПоследствия, отметитьПоследствие } from '../turn-notes.js?v=23.91.18-omega.1';
-import { раскрывашка } from './fold.js?v=23.91.18-omega.1';
-import { срокНити, частиНити, моментСцены, текущийХодСроков, ключСрока } from './thread-due.js?v=23.91.18-omega.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки } from '../utils.js?v=23.91.19-omega.1';
+import { settings } from '../settings.js?v=23.91.19-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.19-omega.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.19-omega.1';
+import { запущенноеУ, срокиНитей, добавитьПодсказку, отметкаПоследствия, отметитьПоследствие } from '../turn-notes.js?v=23.91.19-omega.1';
+import { раскрывашка } from './fold.js?v=23.91.19-omega.1';
+import { разборХода } from './carryover.js?v=23.91.19-omega.1';
+import { срокНити, частиНити, моментСцены, текущийХодСроков, ключиНити } from './thread-due.js?v=23.91.19-omega.1';
 
 const ДЕНЬ = 864e5;
 // Пороги: «накопленное», а не плохой час.
@@ -64,7 +65,24 @@ export function последствияЧеловека(о, имя) {
   // держится за день первого появления нити, событие («на балу») — за Афишу
   // или за место сцены (render/thread-due.js).
   for (const н of ружьяЧеловека(о, имя)) out.push(н);
-  return out.filter(п => !отметкаПоследствия(п.ключ) && !(п.старыйКлюч && отметкаПоследствия(п.старыйКлюч)));
+  return out.filter(п => !(п.ключи || [п.ключ]).some(к => отметкаПоследствия(к)) && !(п.старыйКлюч && отметкаПоследствия(п.старыйКлюч)));
+}
+
+// Одно ружьё — одна вкладка. «Кто» у нити — все, кого она касается, и раньше
+// плашка стояла у каждого: поручение Глеба Павлу висело и у Веры, которую в нём
+// только упомянули, а колокольчик считал одно ружьё четыре раза. Хозяин —
+// первый по списку, у кого в этом HUD есть вкладка: первым модель называет
+// того, чей это ход. Его здесь нет — следующий, чтобы ружьё не потерялось.
+const списокЛюдей = (кто) => String(кто || '').split(/\s*[,;&/]\s*|\s+(?:и|and)\s+/i).map(x => x.trim()).filter(Boolean);
+function хозяинЛи(кто, о, имя) {
+  const имена = списокЛюдей(кто);
+  if (!имена.some(н => namesLikelySame(н, имя))) return false;
+  const тут = (Array.isArray(о && о.__соседи) ? о.__соседи : []).filter(п => п && п.имя && !(п.данные && п.данные.__игрок && settings.enableUserBlock === false));
+  for (const н of имена) {
+    const п = тут.find(х => namesLikelySame(н, х.имя));
+    if (п) return п.данные === о || (!тут.some(х => х.данные === о) && namesLikelySame(п.имя, имя));
+  }
+  return true;
 }
 
 // Ключ отказа — люди нити и её срок, а не текст (ключСрока, thread-due.js):
@@ -82,13 +100,14 @@ function ружьяЧеловека(о, имя) {
   for (const строка of строки) {
     const н = частиНити(строка);
     if (!н.завязка || !н.кто || !н.срок || /fired|выстрел|сработ|исполн|done/i.test(н.статус)) continue;
-    if (!String(н.кто).split(/\s*[,;&/]\s*|\s+(?:и|and)\s+/i).some(кто => кто.trim() && namesLikelySame(кто.trim(), имя))) continue;
+    if (!хозяинЛи(н.кто, о, имя)) continue;
     let с;
     try { с = срокНити(строка, { индекс, сцена }); } catch (_) { continue; }
     if (!с.прошло) continue;
     const почему = с.вид === 'событие' ? `событие прошло: ${с.событие}` : `срок прошёл: ${с.подпись}${с.текст && !/^\d/.test(с.текст) ? ` (${с.текст})` : ''}`;
+    const ключи = ключиНити(строка, с, индекс);
     out.push({
-      ключ: ключСрока(н.кто, с, н.срок),
+      ключ: ключи[0], ключи,
       старыйКлюч: `ружьё|${нормаКлюча(н.завязка)}`,
       что: `Пусть выстрелит: ${н.завязка}`, почему, ружьё: н.завязка,
     });
@@ -126,12 +145,24 @@ function снятьЗначок(пункт) {
   }
 }
 
-// Одно ружьё на нескольких людей стоит в каждой их вкладке: решили в одной —
-// карточка пересобирается (index.js), и пункт уходит из всех вкладок и значков.
+// Ключи пункта: у ружья — всех его видов в прошлых ходах, чтобы решённое не
+// спрашивали снова ни в старых карточках, ни когда модель поменяет список людей.
+const ключиПункта = (пункт) => [пункт.dataset.conseqKey, ...String(пункт.dataset.conseqKeys || '').split('\n')].filter(Boolean);
+/** Есть ли в HUD этого сообщения ружьё с одним из ключей. */
+export function ружьёВХоде(id, ключи) {
+  try {
+    const чат = globalThis.SillyTavern?.getContext?.()?.chat;
+    const data = Array.isArray(чат) && чат[id] && !чат[id].is_user ? разборХода(чат[id]) : null;
+    return (data && data.memory && Array.isArray(data.memory.guns) ? data.memory.guns : []).some(строка => typeof строка === 'string' && частиНити(строка).срок
+      && ключиНити(строка, срокНити(строка, { индекс: id, data }), id).some(к => ключи.includes(к)));
+  } catch (_) { return false; }
+}
+// Одно ружьё стоит и в карточках прошлых ходов, и в панели сбоку: решили в
+// одном месте — index.js пересобирает остальные, второй раз не спрашиваем.
 function решено(кнопка) {
-  const mes = кнопка.closest('.mes[mesid]');
-  const общее = !!кнопка.closest('.hud-conseq-item')?.querySelector('[data-conseq-kind="gun"]');
-  document.dispatchEvent(new CustomEvent('hud-conseq-decided', { detail: { mes, общее } }));
+  const пункт = кнопка.closest('.hud-conseq-item');
+  const ружьё = !!пункт?.querySelector('[data-conseq-kind="gun"]');
+  document.dispatchEvent(new CustomEvent('hud-conseq-decided', { detail: { mes: кнопка.closest('.mes[mesid]'), ключи: ружьё ? ключиПункта(пункт) : [] } }));
 }
 
 const МОЛНИЯ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
@@ -145,7 +176,7 @@ export function плашкаПоследствий(о, имя) {
       + `<span class="acts"><button type="button" data-hud-conseq="send" data-conseq-text="${escapeHtml(п.ружьё ? п.ружьё + ' (' + п.почему + ')' : п.что + ' (' + п.почему + ')')}"${п.ружьё ? ' data-conseq-kind="gun"' : ''}>Предложить модели</button>`
       + (п.ружьё ? `<button type="button" data-hud-conseq="done" data-conseq-text="${escapeHtml(п.ружьё)}" title="Это уже было в сюжете: модель отметит нить выстрелившей и уберёт её">Уже случилось</button>` : '')
       + `<button type="button" data-hud-conseq="skip">Не надо</button></span>`,
-    ` data-conseq-key="${escapeHtml(п.ключ)}"`)).join('');
+    ` data-conseq-key="${escapeHtml(п.ключ)}"${п.ключи && п.ключи.length > 1 ? ` data-conseq-keys="${escapeHtml(п.ключи.slice(1).join('\n'))}"` : ''}`)).join('');
   return `<div class="hud-conseq" role="status"><div class="hud-conseq-top"><i class="hud-conseq-ico">${МОЛНИЯ}</i><span class="hud-section-title hud-note-eye">Назревает</span>`
     + (список.length > 1 ? `<b class="hud-conseq-n">${список.length}</b>` : '') + `</div><div class="hud-conseq-list">${пункты}</div></div>`;
 }
@@ -169,7 +200,7 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
       // запоминаем, а модели скажет срок нити (turn-notes.js).
       const после = сообщениеКнопки(кнопка);
       const ушла = добавитьПодсказку('gunDone', кнопка.dataset.conseqText || '', '', Number.isInteger(после) ? после : null);
-      отметитьПоследствие(ключ, 'done');
+      for (const к of ключиПункта(пункт)) отметитьПоследствие(к, 'done');
       снятьЗначок(пункт);
       решено(кнопка);
       пункт.className = 'hud-conseq-item is-done';
@@ -182,13 +213,13 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
         пункт.querySelector('.why').textContent = 'Очередь подсказок полна (до трёх на ответ) — предложите после следующего ответа.';
         return;
       }
-      отметитьПоследствие(ключ, 'sent');
+      for (const к of ключиПункта(пункт)) отметитьПоследствие(к, 'sent');
       снятьЗначок(пункт);
       решено(кнопка);
       пункт.className = 'hud-conseq-item is-done';
       пункт.innerHTML = '<small class="done">✓ Уйдёт модели со следующим ответом — один раз. Свайп этого ответа её не получит.</small>';
     } else {
-      отметитьПоследствие(ключ, 'skip');
+      for (const к of ключиПункта(пункт)) отметитьПоследствие(к, 'skip');
       снятьЗначок(пункт);
       решено(кнопка);
       const плашка = пункт.closest('.hud-conseq');

@@ -13,12 +13,13 @@
 // попадают — hud-expand.js снимает их, если модель всё-таки их переписала.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { разобратьХод } from './render/carryover.js?v=23.91.18-omega.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.91.18-omega.1';
-import { времяХода } from './story-time.js?v=23.91.18-omega.1';
-import { чистыйСписокПамяти, безМетки, безДавности } from './hud-expand.js?v=23.91.18-omega.1';
+import { разобратьХод } from './render/carryover.js?v=23.91.19-omega.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.19-omega.1';
+import { времяХода } from './story-time.js?v=23.91.19-omega.1';
+import { переносыДат, естьДата } from './date-moves.js?v=23.91.19-omega.1';
+import { чистыйСписокПамяти, безМетки, безДавности } from './hud-expand.js?v=23.91.19-omega.1';
 
-export { МЕТКА_ЗАПИСИ, безМетки, безДавности } from './hud-expand.js?v=23.91.18-omega.1';
+export { МЕТКА_ЗАПИСИ, безМетки, безДавности } from './hud-expand.js?v=23.91.19-omega.1';
 
 const ДЕНЬ = 864e5;
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -50,7 +51,8 @@ const изХода = new WeakMap();
 function пунктыХода(m) {
   const текст = String((m && m.mes) || '');
   const было = изХода.get(m);
-  if (было && было.длина === текст.length && было.хвост === текст.slice(-64)) return было.пункты;
+  // Весь текст, а не длина и хвост: ✎ меняет «13.09» на «18.10» той же длины.
+  if (было && было.текст === текст) return было.пункты;
   let пункты = null;
   const d = разобратьХод(m);
   const дата = d ? parseSceneDate(d.scene && (d.scene['Дата'] || d.scene.Dt)) : null;
@@ -64,7 +66,7 @@ function пунктыХода(m) {
       mis: (пам.misunderstandings || []).map(x => String((x && (x.ev ?? x.event)) || '')),
       mm: (d.characters || []).flatMap(c => String((c && c['Общие воспоминания']) || '').split(';')) };
   }
-  изХода.set(m, { длина: текст.length, хвост: текст.slice(-64), пункты });
+  изХода.set(m, { текст, пункты });
   return пункты;
 }
 // Журнал первых появлений — в метаданных самого чата, как кэш музыки: «ключ
@@ -93,6 +95,19 @@ function первыеДаты(chat) {
     if (!п) continue;
     for (const вид of ВИДЫ) for (const текст of п[вид]) { const к = ключ(текст); if (к && !(к in ж[вид])) ж[вид][к] = п.дата; }
   }
+  // Дату сцены передвинули — записи прежнего числа идут за ней.
+  // ж.дп помнит, что куда перенесено: дату поправили ещё раз или вернули как
+  // было — записи идут следом и за ней.
+  const даты = new Set(ВИДЫ.flatMap(вид => Object.values(ж[вид])));
+  const правки = переносыДат(chat), переносы = new Map([...правки].filter(([д]) => даты.has(д)));
+  const прежние = объект(ж.дп) ? ж.дп : {};
+  for (const [исходная, куда] of Object.entries(прежние)) {
+    const теперь = правки.get(Number(исходная)) ?? Number(исходная);
+    if (теперь !== куда && !естьДата(chat, куда) && естьДата(chat, теперь)) { if (даты.has(куда)) переносы.set(куда, теперь); if (теперь === Number(исходная)) delete прежние[исходная]; else прежние[исходная] = теперь; }
+  }
+  for (const [д, куда] of переносы) if (правки.get(д) === куда) прежние[д] = куда;
+  if (Object.keys(прежние).length) ж.дп = прежние; else delete ж.дп;
+  if (переносы.size) for (const вид of ВИДЫ) for (const [к, д] of Object.entries(ж[вид])) if (переносы.has(д)) ж[вид][к] = переносы.get(д);
   // Журнал не растёт без конца: самые давние записи уходят первыми.
   for (const вид of ВИДЫ) { const ключи = Object.keys(ж[вид]); for (const к of ключи.slice(0, Math.max(0, ключи.length - ПРЕДЕЛ_ЖУРНАЛА))) delete ж[вид][к]; }
   if (мета) мета[КЛЮЧ_ЖУРНАЛА] = ж;
