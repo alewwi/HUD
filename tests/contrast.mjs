@@ -95,5 +95,17 @@ const разметка = fs.readFileSync(path.join(КОРЕНЬ, 'customize.js')
 const S = await модуль('settings.js');
 проверить('настройки волны 3: умолчания', S.defaultSettings.autoAccentText === 'on' && S.defaultSettings.customDetailMode === 'split' && S.defaultSettings.containerQueries === 'off' && S.defaultSettings.iconSet === 'header' && S.defaultSettings.lightFollowsTime === 'off' && S.defaultSettings.silhouetteLook === 'neutral' && S.defaultSettings.bodyDiaryHand === 'off');
 
+// Плашки и тонированное стекло: подбор обязан видеть их, а не только карточку.
+{
+  const осн = { cardBgStart: '#242122', cardBgEnd: '#171516', cardBgAlpha: 100, infoBlockBgStart: '#302d2e', infoBlockBgEnd: '#201e1e', infoBlockBgAlpha: 100, accentColor: '#d9a6b8' };
+  for (const стекло of ['frosted', 'tinted']) for (const цвет of ['#d9a6b8', '#b5aeae']) {
+    const s = { ...осн, glassType: стекло }, р = K.текстНаКарточке(цвет, s, K.ПОДЛОЖКА_ТЁМНАЯ);
+    проверить(`${стекло}: ${цвет} читается на плашке`, K.худшийКонтраст(р.цвет, K.фоныПлашек(s, K.ПОДЛОЖКА_ТЁМНАЯ)) >= 4.5, р.цвет);
+  }
+  проверить('тонированное стекло светлит плашку', K.яркость(K.фоныПлашек({ ...осн, glassType: 'tinted' })[0]) > K.яркость(K.фоныПлашек({ ...осн, glassType: 'frosted' })[0]));
+  проверить('тёмная плашка на светлой карточке подбор не ломает', K.фоныПлашек({ ...осн, cardBgStart: '#ffffff', cardBgEnd: '#ffffff' }).length === 0);
+  проверить('без цвета карточки фонов нет', K.фоныПлашек({}).length === 0);
+}
+
 console.log(`\nпроверок: ${всего}, провалов: ${провалы.length}`);
 if (провалы.length) { console.log(провалы.map(п => ' ✗ ' + п).join('\n')); process.exitCode = 1; }

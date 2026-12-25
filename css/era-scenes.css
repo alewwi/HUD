@@ -57,8 +57,9 @@
 .ed-watch .cor.d { bottom: -1px; right: -1px; transform: scale(-1); }
 .ed-watch .mark { position: absolute; z-index: 1; top: 3px; bottom: -13px; left: calc(50% - 6px); width: 12px; background: linear-gradient(90deg, #6f1722, #b0333f 40%, #7c1c27); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 7px), 0 100%); transform-origin: 50% 0; animation: ed-ribbon 3.4s ease-in-out infinite; animation-play-state: var(--ed-play); }
 @keyframes ed-ribbon { 0%, 100% { transform: skewX(0deg); } 35% { transform: skewX(.7deg); } 70% { transform: skewX(-.7deg); } }
-.ed-watch .pages { position: relative; columns: 2; column-gap: 44px; padding: 12px 16px 12px; border-radius: 3px 5px 5px 3px; background: linear-gradient(90deg, #0000 calc(50% - 40px), #0000004d calc(50% - 2px), #00000073 50%, #0000004d calc(50% + 2px), #0000 calc(50% + 40px)), var(--ed-sheen), var(--vellum); box-shadow: 2px 1px 0 -1px var(--paper-edge), 4px 2px 0 -1px #0005, 5px 3px 0 -1px var(--paper-edge), -2px 1px 0 -1px var(--paper-edge), -4px 2px 0 -1px #0005, -5px 3px 0 -1px var(--paper-edge); }
-.ed-watch .call { --deg: #3f6a45; break-inside: avoid; display: grid; grid-template-columns: 50px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 5px 12px; padding-bottom: 13px; }
+.ed-watch .pages { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; column-gap: 44px; padding: 12px 16px 12px; border-radius: 3px 5px 5px 3px; background: linear-gradient(90deg, #0000 calc(50% - 40px), #0000004d calc(50% - 2px), #00000073 50%, #0000004d calc(50% + 2px), #0000 calc(50% + 40px)), var(--ed-sheen), var(--vellum); box-shadow: 2px 1px 0 -1px var(--paper-edge), 4px 2px 0 -1px #0005, 5px 3px 0 -1px var(--paper-edge), -2px 1px 0 -1px var(--paper-edge), -4px 2px 0 -1px #0005, -5px 3px 0 -1px var(--paper-edge); }
+.ed-watch .call { --deg: #3f6a45; break-inside: avoid; display: grid; grid-template-columns: minmax(50px, max-content) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 5px 12px; padding-bottom: 13px; }
+.ed-watch .line { hyphens: auto; overflow-wrap: break-word; }
 .ed-watch .call.is-hi { --deg: #a02a35; }
 .ed-watch .call.is-mid { --deg: #96651c; }
 .ed-watch .forge { grid-column: 1 / -1; display: flex; align-items: center; gap: 0; color: color-mix(in srgb, currentColor 46%, transparent); }
@@ -360,7 +361,7 @@
 @container (max-width: 430px) {
   .hud-ed .ed-tri > *, .hud-ed .ed-tri.m2 > :nth-last-child(-n + 2), .hud-ed .ed-tri.m1 > :nth-last-child(-n + 4), .hud-ed .ed-tri.m1 > :only-child { grid-column: 1 / -1; }
   .ed-watch .book { padding: 10px 10px 10px 24px; background: repeating-linear-gradient(180deg, #0000 0 34px, #f0cb7e80 34px 35px, #00000059 35px 43px, #f0cb7e80 43px 44px, #0000 44px 78px) 0 0 / 17px 100% no-repeat, linear-gradient(90deg, #0000, #ffffff2b 7px, #0006 17px, #0000 24px), var(--ed-sheen), color-mix(in srgb, color-mix(in srgb, #4b231c 92%, var(--hud-accent, #c58a3c)) var(--ed-a), transparent); }
-  .ed-watch .pages { columns: auto; padding: 10px 12px; background: linear-gradient(90deg, #0000004d, #0000 22px), var(--ed-sheen), var(--vellum); }
+  .ed-watch .pages { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; background: linear-gradient(90deg, #0000004d, #0000 22px), var(--ed-sheen), var(--vellum); }
   .ed-watch .mark { top: auto; height: 30px; left: 32px; }
   .ed-stones .fork { height: 150px; }
   .ed-stones .ed-tri { gap: 16px; margin-top: -6px; }

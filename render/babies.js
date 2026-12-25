@@ -15,17 +15,18 @@
 // Оформление — детское: у девочек бантики и куколки, у мальчиков машинки и
 // динозавры (css/family.css).
 
-import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.19-species.1'; import { гдеПравка } from '../edit-mark.js?v=23.91.19-species.1';
-import { английский } from '../i18n.js?v=23.91.19-species.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.19-species.1';
-import { settings } from '../settings.js?v=23.91.19-species.1';
-import { роды, деньРодов, малышиБезРодов, деньРожденияМалыша, поправитьДатуРодов, дм, спорВозраста, забытьСпорВозраста, решитьСпорВозраста } from './conception.js?v=23.91.19-species.1';
-import { часовМежду } from './fertility.js?v=23.91.19-species.1';
-import { buildCharacterHTML } from './character.js?v=23.91.19-species.1';
-import { видСемьи, видТрекера, видУхода, подсказкаВехи, ближайшаяВеха, памятныеВехи, правкаВехи } from './family-views.js?v=23.91.19-species.1';
-import { состояниеВех, учестьВехиОтвета, разобратьВехи, говорит, вехиСюжета } from './milestones.js?v=23.91.19-species.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.20-species.1'; import { гдеПравка } from '../edit-mark.js?v=23.91.20-species.1';
+import { английский } from '../i18n.js?v=23.91.20-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.20-species.1';
+import { settings } from '../settings.js?v=23.91.20-species.1';
+import { роды, деньРодов, малышиБезРодов, деньРожденияМалыша, поправитьДатуРодов, дм, спорВозраста, забытьСпорВозраста, решитьСпорВозраста } from './conception.js?v=23.91.20-species.1';
+import { часовМежду } from './fertility.js?v=23.91.20-species.1';
+import { buildCharacterHTML } from './character.js?v=23.91.20-species.1';
+import { видСемьи, видТрекера, видУхода, подсказкаВехи, ближайшаяВеха, памятныеВехи, правкаВехи } from './family-views.js?v=23.91.20-species.1';
+import { тропаY, тропинка, рисунокУхода, раздача, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.20-species.1';
+import { состояниеВех, учестьВехиОтвета, разобратьВехи, говорит, вехиСюжета } from './milestones.js?v=23.91.20-species.1';
 // Сами вехи и их сроки — в milestones.js; старые адреса живы.
-export { ВЕХИ, срокВехи, говорит } from './milestones.js?v=23.91.19-species.1';
+export { ВЕХИ, срокВехи, говорит } from './milestones.js?v=23.91.20-species.1';
 
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто)$/i.test(String(v).trim());
 const текст = (о, к) => снятьЗаглушки(flattenFieldValue(о && о[к]));
@@ -194,10 +195,12 @@ function дорожкаВех(вехи, д, значок) {
   const след = ближайшаяВеха(вехи);
   // Веха «со дня на день» — флажок сразу перед малышом, даже если её средний день уже позади.
   const флажок = след && Math.min(97, Math.max(+x(след.день), +x(д) + 5));
-  return `<div class="ms-track" style="--now:${x(д)}%" aria-hidden="true"><i class="rail"></i><i class="fill"></i>`
-    + отметки.map(([день, т]) => `<i class="tick" style="left:${x(день)}%"></i><u style="left:${x(день)}%">${т}</u>`).join('')
-    + (след ? `<span class="flag" style="left:${флажок}%" data-fam-tip="${escapeHtml(подсказкаВехи(след, д))}"></span>` : '')
-    + `<b class="me">${иконка(значок)}</b></div>`;
+  // Высота тропинки в этом месте: отметки, флажок и малыш стоят на ней (decor-life.js).
+  const y = (место) => `--y:${тропаY(место).toFixed(1)}px`;
+  return `<div class="ms-track" style="--now:${x(д)}%" aria-hidden="true">${тропинка(+x(д))}`
+    + отметки.map(([день, т]) => `<i class="tick" style="left:${x(день)}%;${y(x(день))}"></i><u style="left:${x(день)}%">${т}</u>`).join('')
+    + (след ? `<span class="flag" style="left:${флажок}%;${y(флажок)}" data-fam-tip="${escapeHtml(подсказкаВехи(след, д))}"></span>` : '')
+    + `<b class="me" style="${y(x(д))}">${иконка(значок)}</b></div>`;
 }
 
 function блокУхода(о, имя, д, время, вид, вехи) {
@@ -214,6 +217,7 @@ function блокУхода(о, имя, д, время, вид, вехи) {
       + видУхода(видБлока, { имя, вид, д, вехи, нужды: нуж, нормы: нормы(д, вехи), игрушка: игрушка[0][1], время, интервал: интервалЕды(д),
         ел: часИзМетки(н, 'fed'), спал: сп, спит: /спит|сон|засыпа|дрем|уснул|asleep|sleep|dozing/i.test(сп) && !/не спит|проснул|awake/i.test(сп), подгузник: часИзМетки(н, 'dpr') }) + памятныеВехи(вехи, имя) + `</div>`;
   }
+  const взятьУход = раздача(СКОЛЬКО_ЗАПАСНЫХ.уход);
   return `<div class="hud-row full-width hud-kid-care is-${вид}"><span class="hud-key">${иконка(игрушка[0][1], 'is-key')}Вехи и уход:</span>`
     + `<div class="hud-kid-care-body">`
     + (нуж.length ? `<div class="needs"${гдеПравка('bb', имя, 'Nds')}>${нуж.map(([тон, з, т]) => `<span class="need is-${тон}"><i aria-hidden="true">${з}</i>${escapeHtml(т)}</span>`).join('')}</div>` : '')
@@ -221,9 +225,9 @@ function блокУхода(о, имя, д, время, вид, вехи) {
     + `<div class="ms"${гдеПравка('bb', имя, 'Ms')}><div class="ms-line">${сделано.slice(-3).map(в => `<span class="m is-done"${правкаВехи(имя, в)} data-fam-tip="${escapeHtml(подсказкаВехи(в, д))}"><i aria-hidden="true">✓</i>${escapeHtml(в.имя)}</span>`).join('')}`
     + (след ? `<span class="m is-next${след.сост === 'open' ? ' is-open' : ''}"${правкаВехи(имя, след)} data-fam-tip="${escapeHtml(подсказкаВехи(след, д))}"><i aria-hidden="true">${иконка(игрушка[1 % игрушка.length][1])}</i>${escapeHtml(след.имя)}<b>${след.сост === 'open' ? 'со дня на день' : `через ~${возрастСловами(Math.max(1, след.день - д))}`}</b></span>` : '')
     + впереди.slice(0, 2).map(в => `<span class="m is-later"${правкаВехи(имя, в)} data-fam-tip="${escapeHtml(подсказкаВехи(в, д))}">${escapeHtml(в.имя)}</span>`).join('') + `</div>`
-    + `<small class="ms-count">позади ${сделано.length} из ${вехи.length} вех</small></div>`
+    + `<small class="ms-count">позади ${сделано.length} из ${вехи.length} вех</small><span class="dkl-pebs" aria-hidden="true">${вехи.map((в, k) => `<i${k < сделано.length ? ' class="on"' : ''}></i>`).join('')}</span></div>`
     + памятныеВехи(вехи, имя)
-    + `<dl class="norms" data-edit-no="norms">${нормы(д, вехи).map(([з, к, т]) => `<div><dt><i aria-hidden="true">${з}</i>${к}</dt><dd>${escapeHtml(т)}</dd></div>`).join('')}</dl>`
+    + `<dl class="norms" data-edit-no="norms">${нормы(д, вехи).map(([з, к, т]) => `<div>${рисунокУхода(з, взятьУход)}<dt>${к}</dt><dd>${escapeHtml(т)}</dd></div>`).join('')}</dl>`
     + `</div></div>`;
 }
 

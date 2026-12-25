@@ -32,7 +32,7 @@
   --тон: 0; flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center;
   font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 800; color: var(--hud-text-on-dark, #fff); letter-spacing: .02em;
   background: var(--v-acc);
-  background: radial-gradient(circle at 32% 28%, oklch(from var(--v-acc) min(l, .58) c calc(h + var(--тон))), oklch(from var(--v-acc) calc(min(l, .58) - .16) c calc(h + var(--тон))));
+  background: radial-gradient(circle at 32% 28%, oklch(from var(--v-acc) min(l, .53) c calc(h + var(--тон))), oklch(from var(--v-acc) calc(min(l, .53) - .16) c calc(h + var(--тон))));
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--v-acc) 30%, transparent), 0 3px 8px rgba(0,0,0,.4);
   text-shadow: 0 1px 2px rgba(0,0,0,.4);
 }
@@ -1238,7 +1238,7 @@
    НОВЫЕ ВИДЫ
    ========================================================================= */
 /* Лицо внутри SVG */
-.hud-v-sface .disc { fill: var(--v-acc); fill: oklch(from hsl(from var(--v-acc) calc(h + var(--тон, 0)) s l) min(l, .58) c h); }
+.hud-v-sface .disc { fill: var(--v-acc); fill: oklch(from hsl(from var(--v-acc) calc(h + var(--тон, 0)) s l) min(l, .53) c h); }
 .hud-v-sface text { font-weight: 800; text-anchor: middle; fill: var(--hud-text-on-dark, #fff); paint-order: stroke; stroke: rgba(0, 0, 0, .55); stroke-width: 2px; stroke-linejoin: round; }
 .hud-v-sface.has-img text { display: none; }
 .hud-v-sface .ring { fill: none; stroke: rgba(255,255,255,.75); stroke-width: 1.2; }

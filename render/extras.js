@@ -4,17 +4,18 @@
 // поворот сюжета, спутник карточкой и тамагочи. Всё здесь — чистые функции
 // «данные → разметка»; оформление живёт в css/extras.css.
 
-import { адресДляCss, escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.91.19-species.1';
-import { гдеПравка } from '../edit-mark.js?v=23.91.19-species.1';
-import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.91.19-species.1';
-import { settings } from '../settings.js?v=23.91.19-species.1';
-import { аватаркаПоИмени } from './views.js?v=23.91.19-species.1';
-import { ико } from './view-icons.js?v=23.91.19-species.1';
-import { магияВМире } from '../era.js?v=23.91.19-species.1';
-import { кодЯзыка } from '../i18n.js?v=23.91.19-species.1';
-import { реальныйПортрет } from './pet-real.js?v=23.91.19-species.1';
-import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.91.19-species.1';
-import { правкиСвайпа, текстЗаписи } from '../player-edits.js?v=23.91.19-species.1';
+import { адресДляCss, escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.91.20-species.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.20-species.1';
+import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.91.20-species.1';
+import { settings } from '../settings.js?v=23.91.20-species.1';
+import { аватаркаПоИмени } from './views.js?v=23.91.20-species.1';
+import { ико } from './view-icons.js?v=23.91.20-species.1';
+import { краскиБатареек, батарейкаОбъёмом, ночноеОкно } from './decor-card.js?v=23.91.20-species.1';
+import { магияВМире } from '../era.js?v=23.91.20-species.1';
+import { кодЯзыка } from '../i18n.js?v=23.91.20-species.1';
+import { реальныйПортрет } from './pet-real.js?v=23.91.20-species.1';
+import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.91.20-species.1';
+import { правкиСвайпа, текстЗаписи } from '../player-edits.js?v=23.91.20-species.1';
 
 // Умения спутника — не больше четырёх: модель копит их ходами, и в карточке
 // выстраивалась стена пилюль. Короткие (до шести слов) — вперёд, в порядке
@@ -222,15 +223,10 @@ export function сонДляПоказа(т) {
 let счёт = 0;
 const нид = (п) => `hud-bs-${п}-${(++счёт).toString(36)}`;
 const ЛУНА_СНА = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z" fill="#c9d6ff"/><circle cx="18" cy="5" r="1" fill="#fff"/><circle cx="21" cy="9" r=".7" fill="#fff"/></svg>';
-function батарейка(s) {
-  const id = нид('b'), h = 44 * s.v / 100;
-  return `<div class="hud-bs-cell" style="--c:${s.c}"><svg viewBox="0 0 30 56" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${s.c}" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="${s.c}"/><stop offset="1" stop-color="${s.c}" stop-opacity=".7"/></linearGradient></defs>`
-    + `<rect class="cap" x="10" y="0" width="10" height="4" rx="1.5"/><rect class="shell" x="2" y="4" width="26" height="50" rx="6"/>`
-    + `<rect x="5" y="${(51 - h).toFixed(1)}" width="20" height="${h.toFixed(1)}" rx="3" fill="url(#${id})"/>`
-    + [15, 26, 37].map(y => `<line class="seg" x1="5" x2="25" y1="${y}" y2="${y}"/>`).join('')
-    + (s.v <= 20 ? '<path d="M15 14l-4 12h5l-2 10 7-14h-5l2-8Z" fill="#fff" opacity=".85"/>' : '')
-    + `</svg><b>${s.v}</b><small>${s.имя}</small>${s.слово ? `<em>${escapeHtml(s.слово)}</em>` : ''}${спорШкалы(s)}</div>`;
-}
+// Батарейка: металл, стекло и жидкий заряд (render/decor-card.js); слово о том,
+// как оно ощущается, — на маленькой лежачей батарейке под ней. Краски одни на блок.
+const батарейка = (краски) => (s, i) => `<div class="hud-bs-cell" style="--c:${s.c};--i:${i}">${батарейкаОбъёмом(s.v, краски, i)}`
+  + `<b>${s.v}</b><small>${s.имя}</small>${s.слово ? `<em>${escapeHtml(s.слово)}</em>` : ''}${спорШкалы(s)}</div>`;
 const спорШкалы = (s) => s.спор ? `<em class="hud-bs-odd" title="Мало сна прошлой ночью, а шкала почти полная — не сходится">⚠ ${escapeHtml(s.спор)}</em>` : '';
 function колба(s) {
   const id = нид('f'), y = 60 - 40 * s.v / 100;
@@ -248,7 +244,7 @@ export function видСостоянияТела(value, вид, опции = {})
   const д = разобратьСостояниеТела(value, опции);
   if (!д.шкалы.length && !д.сон && !д.дела) return '';
   д.сон = сонДляПоказа(д.сон);
-  const бок = (д.сон || д.дела) ? `<div class="hud-bs-side">${д.сон ? `<div class="hud-bs-sleep">${ЛУНА_СНА}<div><b>${escapeHtml(д.сон)}</b><small>сон прошлой ночью</small></div></div>` : ''}${д.дела ? `<div class="hud-bs-work">${escapeHtml(д.дела)}</div>` : ''}</div>` : '';
+  const бок = (д.сон || д.дела) ? `<div class="hud-bs-side">${д.сон ? `<div class="hud-bs-sleep">${вид === 'flasks' ? ЛУНА_СНА : ночноеОкно()}<div><b>${escapeHtml(д.сон)}</b><small>сон прошлой ночью</small></div></div>` : ''}${д.дела ? `<div class="hud-bs-work">${escapeHtml(д.дела)}</div>` : ''}</div>` : '';
   const прочее = д.прочее.length ? `<p class="hud-bs-note">${escapeHtml(д.прочее.join('; '))}</p>` : '';
   if (вид === 'chips') {
     // Пилюля наполнена по числу (--v), у каждой шкалы свой значок.
@@ -257,8 +253,9 @@ export function видСостоянияТела(value, вид, опции = {})
       + (д.сон ? `<span class="hud-bs-chip" style="--c:color-mix(in srgb, var(--hud-accent) 55%, #8fa6ff)"><i>☾</i><span>сон <b>${escapeHtml(д.сон)}</b></span></span>` : '')
       + (д.дела ? `<span class="hud-bs-chip" style="--c:color-mix(in srgb, var(--hud-accent) 55%, #b8a0e8)"><i>✎</i><b>${escapeHtml(д.дела)}</b></span>` : '') + `</div>${прочее}`;
   }
-  const ячейки = д.шкалы.map(вид === 'flasks' ? колба : батарейка).join('');
-  return `<div class="hud-bs ${вид === 'flasks' ? 'hud-bs-flasks' : 'hud-bs-bat'}">${ячейки}${бок}</div>${прочее}`;
+  if (вид === 'flasks') return `<div class="hud-bs hud-bs-flasks">${д.шкалы.map(колба).join('')}${бок}</div>${прочее}`;
+  const ячейки = д.шкалы.map(батарейка(краскиБатареек())).join('');
+  return `<div class="hud-v hud-bs hud-bs-bat">${ячейки ? `<div class="hud-bs-row">${ячейки}</div>` : ''}${бок}</div>${прочее}`;
 }
 
 // ---------------------------------------------------------------------------

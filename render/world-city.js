@@ -5,10 +5,10 @@
 // Оформление — в духе остальной вкладки, газетной полосы: биржевая сводка,
 // театральные билеты, сводка происшествий.
 
-import { escapeHtml, applyTooltips } from '../utils.js?v=23.91.19-species.1';
-import { гдеПункт } from '../edit-mark.js?v=23.91.19-species.1';
-import { settings } from '../settings.js?v=23.91.19-species.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.19-species.1';
+import { escapeHtml, applyTooltips } from '../utils.js?v=23.91.20-species.1';
+import { гдеПункт } from '../edit-mark.js?v=23.91.20-species.1';
+import { settings } from '../settings.js?v=23.91.20-species.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.20-species.1';
 // В средневековье — свои заголовки и без «ADMIT ONE» на билетах.
 const средневековье = () => старина();
 
@@ -59,13 +59,13 @@ export function buildEconomyHTML(rows) {
 
 const ВИДЫ_АФИШИ = [
   ['cinema', /cinema|movie|film|кино|фильм/i, '🎬', 'Кино'],
-  ['theatre', /theat|opera|ballet|театр|спектакл|опер|балет/i, '🎭', 'Театр'],
+  ['theatre', /theat|opera|ballet|театр|спектакл|опер(?!а[тц])|балет/i, '🎭', 'Театр'],
   ['concert', /concert|jazz|концерт|music|музык|джаз/i, '🎵', 'Концерт'],
   ['exhibition', /exhib|museum|gallery|выставк|музей|галере/i, '🖼️', 'Выставка'],
-  ['festival', /festiv|fair|фестив|ярмарк/i, '🎪', 'Фестиваль'],
+  ['festival', /festiv|fair(?![yi])|фестив|ярмарк/i, '🎪', 'Фестиваль'],
   ['sport', /sport|match|спорт|матч/i, '🏟️', 'Спорт'],
-  ['club', /club|party|клуб|вечерин/i, '🪩', 'Клуб'],
-  ['street', /street|улиц|площад|парад/i, '🎺', 'На улице'],
+  ['club', /club|party|клуб(?!ни)|вечерин/i, '🪩', 'Клуб'],
+  ['street', /street|улиц|площад|парад(?!окс)/i, '🎺', 'На улице'],
   ['lecture', /lecture|talk|meetup|conference|лекци|встреч|презентац|конференц/i, '🎤', 'Встреча'],
 ];
 
@@ -98,22 +98,22 @@ export function buildEventsHTML(rows) {
 }
 
 const ВИДЫ_ГОРОДА = [
-  ['emergency', /emerg|accident|fire|чп|авари|пожар|взрыв|происшеств/i, '🚨', 'ЧП'],
+  ['emergency', /emerg|accident|fire(?!w)|чп|авари|пожар|взрыв|происшеств/i, '🚨', 'ЧП'],
   ['traffic', /traffic|jam|пробк|затор/i, '🚗', 'Пробки'],
   ['weather', /weather|storm|forecast|погод|гроз|ливен|снегопад|метел|жар[аы]|мороз|туман|ураган/i, '🌦️', 'Погода'],
-  ['roads', /road|дорог|гололёд|гололед|трасс/i, '🛣️', 'Дороги'],
-  ['transport', /transport|metro|bus|train|транспорт|метро|автобус|поезд|электрич/i, '🚇', 'Транспорт'],
-  ['repairs', /repair|construct|roadwork|works|ремонт|строит|перекладк/i, '🚧', 'Ремонт'],
-  ['utilities', /utilit|power|water|коммун|свет|отоплен|вод[аы]|электр/i, '🔧', 'Коммунальные службы'],
-  ['police', /police|полиц|патрул|перекрыт/i, '🚓', 'Полиция'],
-  ['health', /health|medic|hospital|epidem|flu|здоров|больниц|эпидем|грипп|вирус/i, '🏥', 'Здоровье'],
+  ['roads', /road(?!work)|дорог(?!о[йе]|ая|ие)|дорожн(?!\S* работ)|гололёд|гололед|трасс/i, '🛣️', 'Дороги'],
+  ['transport', /transport|metro|bus(?!i)|train(?!i)|транспорт|метро|автобус|поезд|электричк/i, '🚇', 'Транспорт'],
+  ['repairs', /repair|construct|roadwork|works|ремонт|строит|дорожн\S* работ|перекладк/i, '🚧', 'Ремонт'],
+  ['utilities', /utilit|power|water|коммун|свет(?!ск|л)|отоплен|вод[аы]|водо(?:снаб|пров|кан|отв)|электр/i, '🔧', 'Коммунальные службы'],
+  ['police', /police|полиц|патрул|перекрыт|кримин|преступ|ограблен|crime|robber/i, '🚓', 'Полиция'],
+  ['health', /health|medic|медиц|медпункт|hospital|epidem|flu(?![a-z])|здоров|больниц|эпидем|грипп|вирус/i, '🏥', 'Здоровье'],
   ['protest', /protest|rally|strike|march|митинг|протест|забастов|шестви/i, '📢', 'Митинги'],
 ];
 
 export function разборГорода(rows) {
   return (Array.isArray(rows) ? rows : []).map(row => {
     const ч = части(row);
-    const вид = ч.length > 1 ? ВИДЫ_ГОРОДА.find(([, rx]) => rx.test(ч[0])) : null;
+    const вид = ч.length > 1 ? ВИДЫ_ГОРОДА.find(([, rx]) => new RegExp(`(?<![\\p{L}])(?:${rx.source})`, 'iu').test(ч[0])) : null;
     const [ключ, значок, подпись] = вид ? [вид[0], вид[2], вид[3]] : ['other', '🏛', ч.length > 1 ? подписьВида(ч[0], 'Город') : 'Город'];
     const текст = ч.length > 1 ? ч.slice(1).join(' · ') : ч[0];
     // «9 баллов» у пробок — шкалой из десяти делений.

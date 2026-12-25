@@ -9,18 +9,19 @@
 // силуэт живота и советы по триместру. Для этого модели не нужно писать ни
 // одного лишнего слова.
 
-import { escapeHtml, applyTooltips, перевестиМетку } from '../utils.js?v=23.91.19-species.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.19-species.1';
-import { блокПлодов } from './fetus.js?v=23.91.19-species.1';
-import { началоСрока, закрывшаяПотеря, потеряЧья, родыПозже, частичнаяПотеря, исходУгрозы, осмотрыБеременности, видПотери, отцовство, плодыОт, запомнитьСрокИгрока, границаБеременности, дм as деньМесяц } from './conception.js?v=23.91.19-species.1';
-import { блокОтца, блокТолчков, лентаЗнающих, блокИмён } from './pregnancy-plus.js?v=23.91.19-species.1';
-import { блокПотери, блокЧастичнойПотери, блокУгрозы, блокОсмотров, кнопкаПотери, кнопкаОтменыПотери } from './pregnancy-loss.js?v=23.91.19-species.1';
-import { видБлока } from './views.js?v=23.91.19-species.1';
-import { спор, спрашивать, решениеСпора } from '../disputes.js?v=23.91.19-species.1';
-import { видБеременности } from './views-story.js?v=23.91.19-species.1';
-import { старина, стариннаяЗабота } from '../era.js?v=23.91.19-species.1';
-import { последняяПравка, правленаМетка, текстЗаписи, меткаИз } from '../player-edits.js?v=23.91.19-species.1';
-import { времяХода } from '../story-time.js?v=23.91.19-species.1';
+import { escapeHtml, applyTooltips, перевестиМетку } from '../utils.js?v=23.91.20-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.20-species.1';
+import { блокПлодов } from './fetus.js?v=23.91.20-species.1';
+import { началоСрока, закрывшаяПотеря, потеряЧья, родыПозже, частичнаяПотеря, исходУгрозы, осмотрыБеременности, видПотери, отцовство, плодыОт, запомнитьСрокИгрока, границаБеременности, дм as деньМесяц } from './conception.js?v=23.91.20-species.1';
+import { блокОтца, блокТолчков, лентаЗнающих, блокИмён } from './pregnancy-plus.js?v=23.91.20-species.1';
+import { блокПотери, блокЧастичнойПотери, блокУгрозы, блокОсмотров, кнопкаПотери, кнопкаОтменыПотери } from './pregnancy-loss.js?v=23.91.20-species.1';
+import { видБлока } from './views.js?v=23.91.20-species.1';
+import { спор, спрашивать, решениеСпора } from '../disputes.js?v=23.91.20-species.1';
+import { видБеременности } from './views-story.js?v=23.91.20-species.1';
+import { линейкаРоста } from './decor-body.js?v=23.91.20-species.1';
+import { старина, стариннаяЗабота } from '../era.js?v=23.91.20-species.1';
+import { последняяПравка, правленаМетка, текстЗаписи, меткаИз } from '../player-edits.js?v=23.91.20-species.1';
+import { времяХода } from '../story-time.js?v=23.91.20-species.1';
 
 // Размер малыша по неделям: сравнение, рост (до 20-й недели — от темени до
 // копчика, дальше — во весь рост) и вес. Средние значения, у живого
@@ -281,12 +282,13 @@ export function buildPregnancy(value, контекст = {}) {
   const доля = (w) => (Math.min(42, Math.max(0, w)) / 42 * 100).toFixed(2);
   const ст = стариннаяЗабота();
   const этапы = ст ? ЭТАПЫ_СТАРИНЫ : ЭТАПЫ, события = ст ? СОБЫТИЯ_СТАРИНЫ : СОБЫТИЯ;
-  const засечки = этапы.map(([w, имя]) => `<s class="${н !== null && н >= w ? 'is-past' : ''}" style="left:${доля(w)}%" title="${w}-я неделя: ${имя}"></s>`).join('');
+  const ближняя = н === null ? undefined : (этапы.find(([w]) => w > н) || [])[0];
+  const засечки = этапы.map(([w, имя]) => `<s class="${н !== null && н >= w ? 'is-past' : w === ближняя ? 'is-next' : ''}" style="left:${доля(w)}%" title="${w}-я неделя: ${имя}"></s>`).join('');
   const шкала = `<div class="hud-prg-track" role="img" aria-label="${н === null ? 'Срок не назван' : н + '-я неделя из 40'}">`
     + `<div class="hud-prg-meter"><b class="t1" style="width:${доля(13)}%"></b><b class="t2" style="left:${доля(13)}%;width:${(доля(27) - доля(13)).toFixed(2)}%"></b><b class="t3" style="left:${доля(27)}%;right:0"></b>`
     + (н !== null ? `<i style="width:${доля(н)}%"></i>` : '') + засечки
     + (н !== null ? `<em class="now" style="left:clamp(8px, ${доля(н)}%, calc(100% - 8px))"></em>` : '') + `</div>`
-    + `<div class="hud-prg-tri"><span style="width:${доля(13)}%">I</span><span style="width:${(доля(27) - доля(13)).toFixed(2)}%">II</span><span>III</span></div></div>`;
+    + `<div class="hud-prg-tri"><span${триместр === 1 ? ' class="is-now"' : ''} style="width:${доля(13)}%">I</span><span${триместр === 2 ? ' class="is-now"' : ''} style="width:${(доля(27) - доля(13)).toFixed(2)}%">II</span><span${триместр === 3 ? ' class="is-now"' : ''}>III</span></div></div>`;
 
   // Малыш сейчас и что дальше.
   const размерЗдесь = н !== null ? (РАЗМЕР[Math.max(2, н)] || РАЗМЕР[42]) : null;
@@ -295,7 +297,7 @@ export function buildPregnancy(value, контекст = {}) {
   const следующий = н !== null ? этапы.find(([w]) => w > н) : null;
   const малыш = н === null ? '' : `<div class="hud-prg-baby">`
     + `<div class="hud-prg-size"><span>размером с</span><b>${escapeHtml(размер[0])}</b><small>${размер[1]}${размер[2] ? ' · ' + размер[2] : ''}</small></div>`
-    + `<p class="hud-prg-event">${escapeHtml(событие)}</p>`
+    + линейкаРоста(размер[1]) + `<p class="hud-prg-event">${escapeHtml(событие)}</p>`
     + (следующий ? `<p class="hud-prg-next">Дальше: <b>${следующий[1]}</b> — через ${следующий[0] - н} ${склон(следующий[0] - н, 'неделю', 'недели', 'недель')}</p>` : '')
     + `</div>`;
 

@@ -5,14 +5,15 @@
 // одного из двойни, кубик исхода угрозы и осмотры. Логика и запись —
 // render/conception.js, клики ловит index.js. Оформление — css/misc.css.
 
-import { escapeHtml } from '../utils.js?v=23.91.19-species.1';
-import { settings } from '../settings.js?v=23.91.19-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.19-species.1';
-import { ВИДЫ_ПОТЕРИ, дм, восстановлениеПосле } from './conception.js?v=23.91.19-species.1';
-import { ЗНАЧОК_КОРЗИНЫ } from './erase-button.js?v=23.91.19-species.1';
-import { подождатьДо, ДНЕЙ_ОСЛОЖНЕНИЕ } from './rest-hint.js?v=23.91.19-species.1';
-import { видБлока } from './views.js?v=23.91.19-species.1';
-import { видПотери } from './views-plus.js?v=23.91.19-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.20-species.1';
+import { settings } from '../settings.js?v=23.91.20-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.20-species.1';
+import { ВИДЫ_ПОТЕРИ, дм, восстановлениеПосле } from './conception.js?v=23.91.20-species.1';
+import { ЗНАЧОК_КОРЗИНЫ } from './erase-button.js?v=23.91.20-species.1';
+import { подождатьДо, ДНЕЙ_ОСЛОЖНЕНИЕ } from './rest-hint.js?v=23.91.20-species.1';
+import { видБлока } from './views.js?v=23.91.20-species.1';
+import { видПотери } from './views-plus.js?v=23.91.20-species.1';
+import { веточка } from './decor-body.js?v=23.91.20-species.1';
 
 const ДЕНЬ = 864e5;
 const Р = 25, ДЛИНА = 2 * Math.PI * Р;
@@ -57,7 +58,7 @@ export function блокПотери(п, { кто = '', сценаMs = null } = 
   const срок = [Number.isFinite(п.неделя) ? `<span>${п.неделя}-я неделя</span>` : '', дата !== null ? `<span>${дм(дата)}</span>` : ''].filter(Boolean).join('<span> · </span>');
   // Что ещё впереди: прошедшее с плашки уходит.
   const в = восстановлениеПосле(п.вид, п.неделя);
-  const пункт = (подпись, значение) => `<li><span>${подпись}</span><b>${значение}</b></li>`;
+  const пункт = (подпись, значение) => `<li class="is-${{ 'Кровь': 'blood', 'Молоко': 'milk', 'Цикл': 'cycle' }[подпись]}"><span>${подпись}</span><b>${значение}</b></li>`;
   const идёт = (днейДо) => дата !== null && (сцена === null || сцена < дата + днейДо * ДЕНЬ);
   const факты = [
     идёт(в.кровь) ? пункт('Кровь', `до ${дм(дата + в.кровь * ДЕНЬ)}`) : '',
@@ -92,7 +93,7 @@ export function блокПотери(п, { кто = '', сценаMs = null } = 
     + `<div class="hud-loss-name"><b>${имя}</b>${срок ? `<small>${срок}</small>` : ''}</div>`
     + (дней !== null ? `<span class="hud-state-timer">${дней ? `${дней} дн. назад` : 'сегодня'}</span>` : '')
     + `</div>`
-    + (факты ? `<i class="hud-loss-way" aria-hidden="true"><b style="width:${доля}%"></b></i><ul class="hud-loss-facts">${факты}</ul>` : '')
+    + веточка() + (факты ? `<i class="hud-loss-way" aria-hidden="true"><b style="width:${доля}%"></b></i><ul class="hud-loss-facts">${факты}</ul>` : '')
     + подсказка
     + кнопки
     + `</div>`;

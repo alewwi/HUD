@@ -26,11 +26,12 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from '../settings.js?v=23.91.19-species.1';
-import { магияВМире, заклинанияВМире, смешаннаяМагия } from '../era.js?v=23.91.19-species.1';
-import { escapeHtml, перевестиМетку } from '../utils.js?v=23.91.19-species.1';
-import { видБлока } from './views.js?v=23.91.19-species.1';
-import { рисунокАтласа } from './power-atlas.js?v=23.91.19-species.1';
+import { settings } from '../settings.js?v=23.91.20-species.1';
+import { магияВМире, заклинанияВМире, смешаннаяМагия } from '../era.js?v=23.91.20-species.1';
+import { кругЧар, раздатьЗапасные } from './decor-era.js?v=23.91.20-species.1';
+import { escapeHtml, перевестиМетку } from '../utils.js?v=23.91.20-species.1';
+import { видБлока } from './views.js?v=23.91.20-species.1';
+import { рисунокАтласа } from './power-atlas.js?v=23.91.20-species.1';
 
 /* --- Включено ли ----------------------------------------------------------- */
 
@@ -256,6 +257,12 @@ const ПУТИ = {
   blood: 'M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5Z',
   mind: 'M12 4a7 7 0 0 0-4 12.7V20h8v-3.3A7 7 0 0 0 12 4Z M9.5 20.5h5',
   star: 'M12 3l1.8 5.5H19l-4.4 3.3 1.7 5.5L12 14l-4.3 3.3 1.7-5.5L5 8.5h5.2Z',
+  // Запасные для незнакомых чар: звезда выше, кристалл, спираль, круг со знаком, переплетение, созвездие.
+  crystal: 'M12 3l5.500 6L12 21 6.500 9Z M6.500 9h11 M12 3 9.800 9 12 21l2.200-12Z',
+  spiral: 'M12 12c0-1.500 2.500-1.500 2.500.8 0 2.700-5.500 3-5.500-1 0-5 9-5.300 9 .7 0 7-12.500 7.500-12.500-.5C5.500 6.500 9 4 12.500 3.800',
+  sigil: 'M12 4.500a7.500 7.500 0 1 0 0 15 7.500 7.500 0 0 0 0-15Z M12 8.500 15.500 12 12 15.500 8.500 12Z M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22',
+  weave: 'M4 8c4-5 12 13 16 8 M4 16c4 5 12-13 16-8 M12 5v.01M12 19v.01',
+  stars: 'M5 17 9 8l6 4 4-7 M5 17l10-5 M5 15.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3Z M9 6.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3Z M15 10.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3Z M19 3.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3Z',
   portal: 'M12 3.5c3.6 0 6.5 3.8 6.5 8.5s-2.9 8.5-6.5 8.5-6.5-3.8-6.5-8.5 2.9-8.5 6.5-8.5Z M12 7.5c1.7 0 3 2 3 4.5s-1.3 4.5-3 4.5-3-2-3-4.5 1.3-4.5 3-4.5Z',
   shield: 'M12 3.5 5 6v5.5c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6Z',
   eye: 'M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z',
@@ -271,23 +278,27 @@ const ик = (к) => { const п = ПУТИ[к] ? к : 'star', [x, y] = ЦЕНТ�
 const СТИХИИ = [
   // Школы явной магии — раньше стихий: «огненный щит» — защита, а не огонь.
   [/портал|телепорт|пространств|перемещ|portal|teleport|blink/iu, 'portal', '#8fa8ff'],
-  [/обере|защит|щит|барьер|ward|shield|barrier|abjur/iu, 'shield', '#9fd4ff'],
+  [/обере|защит|щит|барьер|(?<!\p{L})wards?(?!\p{L})|shield|barrier|abjur/iu, 'shield', '#9fd4ff'],
   [/иллюз|морок|личин|гламур|illusion|glamou?r/iu, 'eye', '#e0a3f0'],
-  [/некро|смерт|прокля|порч|necro|death|curse|hex/iu, 'skull', '#a9b98a'],
-  [/огон|огн|пламя|пламен|жар|пепел|fire|flame|ember/iu, 'fire', '#ff8a4c'],
+  [/некро|смерт|прокля|порч|necro|(?<!\p{L})death|curse|(?<!\p{L})hex/iu, 'skull', '#a9b98a'],
+  [/огон|огн|пламя|пламен|(?<!\p{L})жар(?!г)|пепел|(?<!\p{L})fire|flame|(?<!\p{L})embers?(?!\p{L})/iu, 'fire', '#ff8a4c'],
   [/молни|гроз|электр|lightning|storm/iu, 'bolt', '#ffd84a'],
-  [/(?<![\p{L}])вод|лёд|лед(?![\p{L}])|ледян|снег|туман|water|ice|frost/iu, 'water', '#62b6ff'],
-  [/земл|камен|металл|песок|глин|earth|stone|metal|sand/iu, 'earth', '#c49a5a'],
-  [/воздух|ветер|ветр|вихр|air|wind/iu, 'air', '#b9e3e0'],
+  [/(?<![\p{L}])вод|лёд|лед(?![\p{L}])|ледян|снег|туман|water|(?<!\p{L})ic(?:e|y)(?!\p{L})|frost/iu, 'water', '#62b6ff'],
+  [/земл|камен|металл|песок|глин|(?<!\p{L})earth|stone|metal|(?<!\p{L})sand/iu, 'earth', '#c49a5a'],
+  [/воздух|ветер|ветр|вихр|(?<!\p{L})air(?!\p{L})|(?<!\p{L})winds?(?!\p{L})/iu, 'air', '#b9e3e0'],
   [/кров|blood/iu, 'blood', '#e0566b'],
-  [/исцел|целит|целеб|лечен|лечеб|растен|трав|heal|plant/iu, 'leaf', '#7fd08a'],
+  [/исцел|целит|целеб|(?<!\p{L})лечен|излечен|лечеб|растен|(?<!\p{L})трав(?!м)|(?<!\p{L})heal(?!th)|(?<!\p{L})plants?(?!\p{L})/iu, 'leaf', '#7fd08a'],
   [/дух|душ|призрак|spirit|ghost/iu, 'spirit', '#b9a3ff'],
-  [/разум|мысл|телепат|сон|mind|dream/iu, 'mind', '#d99be8'],
+  [/разум|мысл|телепат|(?<!\p{L})сон(?!\p{L})|(?<!\p{L})сн(?:а|ы|ов|ом)(?!\p{L})|сновид|(?<!\p{L})mind|dream/iu, 'mind', '#d99be8'],
 ];
-function стихия(название, описание = '') {
+// Незнакомые чары: рисунок и цвет запасные, не хорошие и не плохие.
+export const ЗАПАС_ЧАР = [['star', '#e8c66a'], ['crystal', '#8fd0e6'], ['spiral', '#c7a2f2'], ['sigil', '#eaa98c'], ['weave', '#a9b8e8'], ['stars', '#e6a3c4']];
+export function стихия(название, описание = '', раздать = null) {
   // Сначала по названию: «чутьё на духов» с «духом воды» в описании — духи, не вода.
   const с = СТИХИИ.find(([rx]) => rx.test(String(название || ''))) || СТИХИИ.find(([rx]) => rx.test(String(описание || '')));
-  return с ? { ик: с[1], c: с[2] } : { ик: 'star', c: '#e8c66a' };
+  if (с) return { ик: с[1], c: с[2] };
+  const [и, ц] = ЗАПАС_ЧАР[(раздать || раздатьЗапасные(ЗАПАС_ЧАР.length))(название || описание)];
+  return { ик: и, c: ц };
 }
 
 /** Мана: когда будет полной по времени сцены (при отдыхе). */
@@ -390,7 +401,8 @@ export function видСпособностей(value, о = null) {
   if (!дары.length) return '';
   const вид = видБлока('abilitiesView');
   const лист = вид === 'grimoire' ? листГримуара : вид === 'atlas' ? листАтласа : карточкаДара;
-  const карточки = дары.map(д => лист(д, стихия(д.что, д.может))).join('');
+  const раздать = раздатьЗапасные(ЗАПАС_ЧАР.length);
+  const карточки = дары.map(д => лист(д, стихия(д.что, д.может, раздать))).join('');
   const список = вид === 'grimoire'
     ? `<div class="pw-g-book"><div class="pw-g-run"><span>${смешаннаяМагия() ? 'Книга сил' : заклинанияВМире() ? 'Гримуар' : 'Книга даров'}</span>${ФЛЕРОН}<span>${числоДаров(дары.length)}</span></div><div class="hud-pw-list">${карточки}</div></div>`
     : `<div class="hud-pw-list">${карточки}</div>`;
@@ -412,10 +424,11 @@ export function видСпособностей(value, о = null) {
 // Чары со сроком по времени сцены: миг конца, остаток, вышло ли, цвет стихии.
 function чарыСоСроком(value, о) {
   const сейчас = о ? мигСцены(о.__датаСцены, о.__времяСцены) : null;
+  const раздать = раздатьЗапасные(ЗАПАС_ЧАР.length);
   const чары = разобратьЧары(value).map(ч => {
     const конец = мигДо(ч.до, сейчас);
     const ост = конец !== null ? конец - сейчас : null;
-    const вышло = ост !== null && ост <= 0, с = стихия(ч.что, `${ч.источник} ${ч.проявление}`);
+    const вышло = ост !== null && ост <= 0, с = стихия(ч.что, `${ч.источник} ${ч.проявление}`, раздать);
     // Истёкшие — серые: цвет стихии остаётся только у действующих.
     return { ...ч, конец, ост, вышло, с: вышло ? { ик: с.ик, c: '#8d8a96' } : с };
   });
@@ -441,7 +454,7 @@ function циферблат(чары, сейчас) {
   const шаг = Math.min(6.4, 22 / Math.max(1, чары.length));
   const толщина = Math.min(3.6, шаг * .58).toFixed(2);
   const засечки = Array.from({ length: 24 }, (_, i) => `<path d="M${точка(i % 6 ? 47 : 45, i * 15)}L${точка(49.5, i * 15)}"${i % 6 ? '' : ' class="big"'}/>`).join('');
-  const часы = [[0, '00'], [6, '06'], [12, '12'], [18, '18']].map(([ч, т]) => `<text x="${точка(54.5, ч * 15).split(' ')[0]}" y="${(+точка(54.5, ч * 15).split(' ')[1] + 2.4).toFixed(2)}">${т}</text>`).join('');
+  const часы = [[0, '00'], [6, '06'], [12, '12'], [18, '18']].map(([ч, т]) => `<text x="${точка(55.6, ч * 15).split(' ')[0]}" y="${(+точка(55.6, ч * 15).split(' ')[1] + 2.4).toFixed(2)}">${т}</text>`).join('');
   const кольца = чары.map((ч, i) => {
     const r = +(40 - i * шаг).toFixed(2);
     let s = `<circle r="${r}" class="track"/>`;
@@ -453,12 +466,15 @@ function циферблат(чары, сейчас) {
       return s + `<path d="M${x - 2} ${y - 2}l4 4M${x + 2} ${y - 2}l-4 4" class="cross"/>`;
     }
     s += ч.ост >= 864e5 ? `<circle r="${r}" class="arc full" style="--ef:${ч.с.c};stroke-width:${толщина}"/>`
-      : `<path d="${дуга(r, ун, ук)}" class="arc" style="--ef:${ч.с.c};stroke-width:${толщина}"/>`;
+      : `<path d="${дуга(r, ун, ук)}" class="halo" style="--ef:${ч.с.c};stroke-width:${(+толщина * 2.4).toFixed(2)}"/><path d="${дуга(r, ун, ук)}" class="arc" style="--ef:${ч.с.c};stroke-width:${толщина}"/>`;
     return s + `<circle cx="${точка(r, ук).split(' ')[0]}" cy="${точка(r, ук).split(' ')[1]}" r="${(+толщина * .78 + .9).toFixed(2)}" class="end" style="--ef:${ч.с.c}"/>`;
   }).join('');
   const внутри = 40 - (чары.length - 1) * шаг - шаг * .6;
-  return `<svg class="pw-d-dial" viewBox="-60 -60 120 120" aria-hidden="true">`
-    + `<circle r="51" class="face"/><path d="M0 0L${точка(51, 270)}A51 51 0 0 1 ${точка(51, 90)}Z" class="night"/><circle r="51" class="rim"/>`
+  const круг = кругЧар(settings.era !== 'fantasy-modern');
+  return `<svg class="pw-d-dial" viewBox="-78 -78 156 156" aria-hidden="true">${круг.фон}`
+    + `<circle r="51" class="face"/><path d="M0 0L${точка(51, 270)}A51 51 0 0 1 ${точка(51, 90)}Z" class="night"/>${круг.звезда}<circle r="51" class="rim"/>`
+    // Луч падает на «сейчас».
+    + `<path class="beam" d="M0 0L${точка(50, ун - 7)}A50 50 0 0 1 ${точка(50, ун + 7)}Z"/>`
     + `<g class="ticks">${засечки}</g><g class="hours">${часы}</g>${кольца}`
     + `<path d="M${точка(Math.max(14, внутри), ун)}L${точка(50, ун)}" class="hand"/><circle cx="${точка(50, ун).split(' ')[0]}" cy="${точка(50, ун).split(' ')[1]}" r="2.1" class="tip"/>`
     + (внутри >= 15 ? `<text y="2.6" class="now">${чч(сейчас)}</text>` : '<circle r="2.4" class="hub"/>') + '</svg>';
@@ -491,7 +507,7 @@ export function видЧар(value, о = null) {
     const легенда = чары.map(ч => `<li class="pw-d-item${ч.вышло ? ' is-over' : ''}" style="--ef:${ч.с.c}"><span class="pw-d-key" aria-hidden="true">${ик(ч.с.ик)}</span>`
       + `<div><div class="hud-ef-head"><b>${э(ч.что)}</b>${срокЧар(ч)}</div>${подписиЧар(ч)}</div></li>`).join('');
     const есть = Number.isFinite(сейчас);
-    return `<div class="hud-ef is-dial"><div class="pw-d-wrap${есть ? '' : ' no-time'}">${есть ? `<div class="pw-d-face">${циферблат(чары.slice(0, 6), сейчас)}</div>` : ''}<ol class="pw-d-legend">${легенда}</ol></div></div>`;
+    return `<div class="hud-ef is-dial dce-dial"><div class="pw-d-wrap${есть ? '' : ' no-time'}">${есть ? `<div class="pw-d-face">${циферблат(чары, сейчас)}</div>` : ''}<ol class="pw-d-legend">${легенда}</ol></div></div>`;
   }
   if (вид === 'tags') return `<div class="hud-ef is-tags"><ul class="pw-t-row">${чары.map(ярлык).join('')}</ul></div>`;
   return `<div class="hud-ef">${чары.map(ч => `<div class="hud-ef-item${ч.вышло ? ' is-over' : ''}"><div class="hud-ef-head"><b>${э(ч.что)}</b>${ч.ост === null && !ч.до ? '' : срокЧар(ч)}</div>${подписиЧар(ч)}</div>`).join('')}</div>`;

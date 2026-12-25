@@ -9,7 +9,7 @@
   --fam-girl: color-mix(in srgb, var(--fam-acc) 35%, #ff8fc0);
   --fam-boy: color-mix(in srgb, var(--fam-acc) 30%, #7ab8ff);
   --fam-baby: color-mix(in srgb, var(--fam-acc) 35%, #ffd46a);
-  --fam-inset: color-mix(in srgb, var(--fam-acc) 10%, rgba(0,0,0,.4));
+  --fam-inset: color-mix(in srgb, color-mix(in srgb, var(--fam-acc) 26%, #120c10) calc(12% + var(--hud-card-inner-alpha, 15%) * .26), transparent);
   --fam-line: color-mix(in srgb, var(--fam-acc) 28%, transparent);
   --fam-ink: color-mix(in srgb, var(--fam-acc) 40%, #fff);
 }
@@ -67,8 +67,8 @@
 .hud-fetus .trait { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px 2px 4px; border-radius: var(--hud-r-chip); font-size: .78em;
   background: color-mix(in srgb, var(--fam-acc) 9%, transparent); box-shadow: inset 0 0 0 1px var(--fam-line); }
 .hud-fetus .trait > i { width: 14px; height: 14px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35), 0 1px 2px rgba(0,0,0,.35);
-  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--sw) 55%, #fff), var(--sw) 60%); }
-.hud-fetus .trait.is-eye > i { background: radial-gradient(circle, #111 0 2px, transparent 2.5px), radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--sw) 55%, #fff), var(--sw) 70%); }
+  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--tone) 55%, #fff), var(--tone) 60%); }
+.hud-fetus .trait.is-eye > i { background: radial-gradient(circle, #111 0 2px, transparent 2.5px), radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--tone) 55%, #fff), var(--tone) 70%); }
 .hud-fetus .trait small { font-weight: 700; font-size: .9em; color: var(--fam-ink); }
 .hud-fetus .acts { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; margin-top: 3px; }
 .hud-fetus-btn { padding: 3px 10px; border-radius: 999px; font: inherit; font-size: .78em; cursor: pointer; color: inherit; white-space: nowrap;

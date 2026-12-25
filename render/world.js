@@ -7,15 +7,15 @@
 // settings.showComments напрямую из замыкания index.js. Теперь флаг
 // приходит четвёртым аргументом — модуль не знает про глобальные настройки.
 
-import { кнопкаПодсказки } from './erase-button.js?v=23.91.19-species.1';
-import { escapeHtml, hudHashSeed, commentInitials, hudHasMeaningfulValue } from '../utils.js?v=23.91.19-species.1';
-import { сПравкой, гдеПравка } from '../edit-mark.js?v=23.91.19-species.1';
-import { HUD_AVATAR_COLORS, кружокФото } from '../avatars.js?v=23.91.19-species.1';
-import { buildEconomyHTML, buildEventsHTML, buildCityHTML, разборЭкономики, разборАфиши, разборГорода } from './world-city.js?v=23.91.19-species.1';
-import { видБлока } from './views.js?v=23.91.19-species.1';
-import { settings } from '../settings.js?v=23.91.19-species.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.19-species.1';
-import { разобратьВесть } from './medieval-life.js?v=23.91.19-species.1';
+import { кнопкаПодсказки } from './erase-button.js?v=23.91.20-species.1';
+import { escapeHtml, hudHashSeed, commentInitials, hudHasMeaningfulValue, безБуквицы } from '../utils.js?v=23.91.20-species.1';
+import { сПравкой, гдеПравка } from '../edit-mark.js?v=23.91.20-species.1';
+import { HUD_AVATAR_COLORS, кружокФото } from '../avatars.js?v=23.91.20-species.1';
+import { buildEconomyHTML, buildEventsHTML, buildCityHTML, разборЭкономики, разборАфиши, разборГорода } from './world-city.js?v=23.91.20-species.1';
+import { видБлока } from './views.js?v=23.91.20-species.1';
+import { settings } from '../settings.js?v=23.91.20-species.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.20-species.1';
+import { разобратьВесть } from './medieval-life.js?v=23.91.20-species.1';
 
 // Заголовки разделов «Мира» по эпохе: в средневековье нет «новостей»,
 // «афиши» и «комментариев Сети» — есть глашатай, ярмарки и пересуды.
@@ -31,8 +31,10 @@ const СРЕДНЕВЕКОВЬЕ = {
   '💬 Комментарии Сети': '💬 Пересуды',
 };
 const З = (заголовок) => (старина() && СРЕДНЕВЕКОВЬЕ[заголовок]) || заголовок;
-import { знакЗодиака } from '../i18n.js?v=23.91.19-species.1';
-import { видНовостей, видСлухов, видЭкономики, видГорода, видПрогноза, видГороскопа, видАфиши, видОбъявлений, видКомментариев } from './world-views.js?v=23.91.19-species.1';
+import { знакЗодиака } from '../i18n.js?v=23.91.20-species.1';
+import { украшен, запасные, созвездие, ЗНАКОВ, знакЛюбой, РОВНЫХ, стихияЗнака, рисунокДня, шар } from './decor-world.js?v=23.91.20-species.1';
+import { ЗНАКИ_ЯВЛЕНИЙ, ЯВЛЕНИЯ, ЯВЛЕНИЯ_ПОСЛЕ, ВЕТЕР_СИЛЬНЫЙ } from './decor-sky.js?v=23.91.20-species.1';
+import { видНовостей, видСлухов, видЭкономики, видГорода, видПрогноза, видГороскопа, видАфиши, видОбъявлений, видКомментариев } from './world-views.js?v=23.91.20-species.1';
 
 // Вид блока «Мира» из «Кастомизации»: новый — если выбран и собрался,
 // иначе прежний (render/world-views.js).
@@ -54,6 +56,7 @@ function вМире(ключ, новый, прежний) {
 // обычном погодном приложении, без свечения и анимации — сцену оформляет
 // виджет погоды, а здесь нужна сводка, а не эффект.
 export const W_ICONS = {
+  ...ЗНАКИ_ЯВЛЕНИЙ,
   clear:  '<svg viewBox="0 0 24 24" class="hud-fc-ico"><circle class="ic-sun" cx="12" cy="12" r="4.6"/><path class="ic-rays" d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>',
   cloudy: '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.2 18h9.4a3.9 3.9 0 0 0 .3-7.8 5.6 5.6 0 0 0-10.8 1.2A3.4 3.4 0 0 0 7.2 18Z"/></svg>',
   rain:   '<svg viewBox="0 0 24 24" class="hud-fc-ico"><path class="ic-cloud" d="M7.4 14.4h9a3.6 3.6 0 0 0 .3-7.2 5.3 5.3 0 0 0-10.2 1.1 3.2 3.2 0 0 0 .9 6.1Z"/><path class="ic-drop d1" d="M9 17.4 8 20.4"/><path class="ic-drop d2" d="M12.4 17.4l-1 3"/><path class="ic-drop d3" d="M15.8 17.4l-1 3"/></svg>',
@@ -73,17 +76,18 @@ export const W_ICONS = {
 // Порядок важен: гроза содержит и дождь, туман бывает «облачным», ливень и
 // морось — тоже дождь, но разный, а переменная облачность — не пасмурно.
 const W_RULES = [
-  [/гроз|молни|шторм|thunder|storm/i,                                                  'storm',    'Гроза'],
+  [/(?<!у)гроз(?!ит|ят)|молни|шторм|thunder|(?<!brain)storm/i,                                                  'storm',    'Гроза'],
   [/снег|снеж|метел|вьюг|пург|буран|snow|blizzard/i,                                   'snow',     'Снег'],
   [/ливен|ливн|проливн|сильн\S* дожд|downpour|heavy rain|shower/i,                      'shower',   'Ливень'],
   [/морос|мелк\S* дожд|небольш\S* дожд|слаб\S* дожд|drizzle|light rain/i,             'drizzle',  'Морось'],
-  [/дожд|ненаст|rain/i,                                                                 'rain',     'Дождь'],
-  [/туман|дымк|мгл|fog|mist|haze/i,                                                     'fog',      'Туман'],
-  [/ветр|ветер|шквал|порыв|wind|gust|breeze/i,                                          'wind',     'Ветрено'],
+  [/(?<!по)дожд|ненаст|\brain/i,                                                                 'rain',     'Дождь'],
+  [/туман|дымк|мгл|\bfog|\bmist(?!a)|haze/i,                                                     'fog',      'Туман'],
+  [/ветр|ветер|шквал|порыв|wind(?!ow)|\bgust|breeze/i,                                          'wind',     'Ветрено'],
   [/переменн|прояснен|малооблачн|небольш\S* облачн|partly|mostly sunny|sun and cloud/i, 'partly',   'Переменная облачность'],
   [/пасмур|хмур|тучи|сплошн\S* облачн|overcast|gloomy/i,                                'overcast', 'Пасмурно'],
-  [/облач|cloud/i,                                                                      'cloudy',   'Облачно'],
-  [/ясн|солнеч|вёдр|ведр|clear|sunny|fair/i,                                            'clear',    'Ясно'],
+  [/безоблач|cloudless/i,                                                               'clear',    'Ясно'],
+  [/(?<!раз)облач(?!ени[ея])|cloud/i,                                                                      'cloudy',   'Облачно'],
+  [/(?<!не)ясн|солнеч|вёдр|ведр|\bclear|sunny|\bfair/i,                                            'clear',    'Ясно'],
 ];
 
 // Температура из строки вида «+7°C», «-3°», «9». Нужна не для показа, а
@@ -100,11 +104,34 @@ function tempWarmth(t) {
   return Math.max(0, Math.min(1, (t + 25) / 60));
 }
 
+// «Без дождя, солнечно», «снег прекратится», «no rain» — этого в небе нет: иначе
+// сцена рисовала ровно то, чего не обещали. «Безоблачно» остаётся — это ясно.
+const ЯВЛ = '(?:дожд|ливн|снег|снеж|ветр|ветер|гроз|туман|град|метел|осадк|мороз|облак|облач|жар)[а-яё]*';
+const НЕ_БУДЕТ = new RegExp([
+  `(?<![а-яё])без (?:[а-яё]+ )?${ЯВЛ}(?: (?:и|или) ${ЯВЛ})?`,
+  `${ЯВЛ} (?:не (?:будет|ожида|обеща|предвид|предполаг)|прекрат|законч|кончи|стих|утих|перестан)[а-яё]*`,
+  `(?<![а-яё])(?:не (?:будет|ожидается|обещают)|нет|ни) ${ЯВЛ}`,
+  '(?<![а-яё])(?:безветр|бездожд|бесснеж)[а-яё]*',
+  '\\b(?:no|without|not) (?:more |any |much )?(?:rain|snow|wind|fog|storm|cloud|hail|thunder)[a-z]*',
+].join('|'), 'gi');
+
 export function forecastLook(text) {
-  const s = String(text || '');
-  for (const [re, icon, label] of W_RULES) if (re.test(s)) return { icon, label };
-  return { icon: 'cloudy', label: '' };
+  const s = String(text || '').replace(НЕ_БУДЕТ, ' ');
+  const сказано = (правила) => правила.find(([re]) => re.test(s));
+  // Град, метель, радуга, жара… уточняют погоду: icon — основной вид (на нём
+  // держатся цвета и прочие виды), явление — свой значок и своя сцена.
+  const я = сказано(ЯВЛЕНИЯ);
+  if (я) return { icon: я[1], label: я[3], явление: я[2], знакомо: true };
+  const п = сказано(W_RULES);
+  // «Жара, к вечеру гроза» — гроза, а «ясно, мороз» и «пасмурно, мороз» — мороз при своём небе.
+  const после = !п || НЕБО_БЕЗ_ОСАДКОВ.has(п[1]) ? сказано(ЯВЛЕНИЯ_ПОСЛЕ) : null;
+  if (после) return { icon: п ? п[1] : после[1], label: после[3], явление: после[2], знакомо: true };
+  if ((!п || п[1] === 'wind' || НЕБО_БЕЗ_ОСАДКОВ.has(п[1])) && ВЕТЕР_СИЛЬНЫЙ[0].test(s)) return { icon: 'wind', label: ВЕТЕР_СИЛЬНЫЙ[3], явление: 'gale', знакомо: true };
+  if (п) return { icon: п[1], label: п[2], явление: '', знакомо: true };
+  // Незнакомая погода: значок прежний, а виды «Мира» по знакомо=false берут запасной рисунок.
+  return { icon: 'cloudy', label: '', явление: '', знакомо: false };
 }
+const НЕБО_БЕЗ_ОСАДКОВ = new Set(['partly', 'overcast', 'cloudy', 'clear']);
 
 // Строка прогноза: «Период | Погода | Температура | Заметка».
 // Разбор снисходительный: чего нет — того нет, блок всё равно соберётся.
@@ -126,7 +153,7 @@ export function parseForecastRow(raw) {
 // «рак» просто нет — эти два знака оставались без глифа.
 const ZODIAC = [
   [/^\s*овен|aries/i, '♈︎'], [/^\s*тел[ье]ц|taurus/i, '♉︎'], [/^\s*близнец|gemini/i, '♊︎'],
-  [/^\s*рак|cancer/i, '♋︎'], [/^\s*(лев|льв)|leo/i, '♌︎'], [/^\s*дев[аы]|virgo/i, '♍︎'],
+  [/^\s*рак(?![а-яё])|^\s*cancer/i, '♋︎'], [/^\s*(лев|льв)(?!ш)|^\s*leo(?![a-z])/i, '♌︎'], [/^\s*дев[аы](?![а-яё])|virgo/i, '♍︎'],
   [/весы|libra/i, '♎︎'], [/скорпион|scorpio/i, '♏︎'], [/стрел[ео]ц|sagittarius/i, '♐︎'],
   [/козерог|capricorn/i, '♑︎'], [/водоле|aquarius/i, '♒︎'], [/рыб[ыа]|pisces/i, '♓︎'],
 ];
@@ -216,7 +243,7 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
             <button type="button" class="hud-news-vote hud-news-cmt${votes.votedC ? ' is-on' : ''}" data-vote-key="${voteKey}" data-vote-kind="comments" aria-pressed="${votes.votedC ? 'true' : 'false'}">💬 <span class="hud-news-vote-n">${votes.comments}</span></button>
           </span>`}
         </summary>
-        <div class="article-text${colClass}">${escapeHtml(body)}</div>
+        <div class="article-text${colClass}${безБуквицы(body)}">${escapeHtml(body)}</div>
       </details>`;
       });
       return h + `</div>`;
@@ -245,7 +272,7 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
       const f = parseForecastRow(row);
       const look = forecastLook(f.weather + ' ' + f.note);
       const t = parseTempC(f.temp);
-      return { ...f, место, icon: look.icon, label: look.label, t, warmth: tempWarmth(t) };
+      return { ...f, место, icon: look.icon, явление: look.явление || (look.icon === 'clear' && t !== null ? (t >= 30 ? 'heat' : t <= -15 ? 'frost' : '') : ''), label: look.label, знакомо: look.знакомо, t, warmth: tempWarmth(t) };
     });
     html += вМире('forecastView', вид => видПрогноза(ячейки, вид, З('🌦️ Прогноз погоды'), W_ICONS), () => {
       let h = `<div class="hud-world-section hud-world-section-forecast" title="Нажмите для анимации"><div class="hud-world-title">${З('🌦️ Прогноз погоды')}</div><div class="hud-forecast-row">`;
@@ -257,7 +284,7 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
         const styleAttr = f.warmth === null ? '' : ` style="--t:${f.warmth.toFixed(2)}"`;
         h += `<div class="hud-forecast-cell" data-w="${f.icon}"${styleAttr}${гдеПравка('wd', 'fc', f.место)}>
         ${f.period ? `<span class="hud-forecast-period">${escapeHtml(f.period)}</span>` : ''}
-        <span class="hud-forecast-icon w-${f.icon}">${W_ICONS[f.icon]}</span>
+        <span class="hud-forecast-icon w-${f.icon}">${W_ICONS[f.явление] || W_ICONS[f.icon]}</span>
         ${f.temp ? `<span class="hud-forecast-temp">${escapeHtml(f.temp)}</span><span class="hud-fc-bar" aria-hidden="true"></span>` : ''}
         <span class="hud-forecast-desc">${escapeHtml(f.weather || f.label)}</span>
       </div>`;
@@ -276,13 +303,28 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
       // Имя знака — на языке интерфейса (код «ge» раскрывается в «Близнецы»).
       return { ...h, место, sign: знакЗодиака(h.sign), glyph: zodiacGlyph(h.sign), toneLabel: TONE_LABEL[h.tone], index: zodiacIndex(h.sign) };
     });
+    // Незнакомый знак — своё созвездие и звезда, ровный день — один из спокойных рисунков.
+    const знакЗап = запасные(знаки, (з) => з.index < 0, (з) => `${з.sign}|${з.text}`, ЗНАКОВ), деньЗап = запасные(знаки, (з) => з.tone === 'flat', (з) => `${з.text}|${з.sign}`, РОВНЫХ);
+    знаки.forEach((з, i) => { з.знакЗап = знакЗап[i]; з.деньЗап = деньЗап[i]; if (знакЗап[i] >= 0) з.glyph = знакЛюбой(знакЗап[i]); });
     html += вМире('horoscopeView', вид => видГороскопа(знаки, worldData.prediction, вид, З('🔮 Гороскоп на день')), () => {
-      let h = `<div class="hud-world-section hud-world-section-horo" title="Нажмите для анимации">
+      const наряд = украшен(); // созвездие, стихия и день рисунком; в старине — как было
+      let h = `<div class="hud-world-section hud-world-section-horo${наряд}" title="Нажмите для анимации">
       <span class="hud-horo-stars" aria-hidden="true"></span>
       <div class="hud-world-title">${З('🔮 Гороскоп на день')}</div>`;
       if (знаки.length) {
         h += `<div class="hud-horo-grid">`;
         знаки.forEach(з => {
+          if (наряд) {
+            const ст = стихияЗнака(з.index);
+            h += `<div class="hud-horo-card tone-${з.tone}${ст ? ' e-' + ст.ключ : ''}"${гдеПравка('wd', 'zd', з.место)}>
+          <span class="dw-sky" aria-hidden="true">${созвездие(з.index, з.знакЗап)}</span>
+          <span class="hud-horo-sign"><i>${з.glyph}</i><span>${escapeHtml(з.sign)}</span></span>
+          ${ст ? `<span class="dw-elem">${ст.рис}${ст.имя}</span>` : ''}
+          <span class="hud-horo-text">${escapeHtml(з.text)}</span>
+          <span class="hud-horo-tone">${рисунокДня(з.tone, з.деньЗап)}${з.toneLabel}</span>
+        </div>`;
+            return;
+          }
           h += `<div class="hud-horo-card tone-${з.tone}"${гдеПравка('wd', 'zd', з.место)}>
           <span class="hud-horo-sign"><i>${з.glyph}</i>${escapeHtml(з.sign)}</span>
           <span class="hud-horo-text">${escapeHtml(з.text)}</span>
@@ -292,7 +334,7 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
         h += `</div>`;
       }
       if (worldData.prediction && worldData.prediction.length > 0) {
-        h += `<div class="hud-horo-prediction" data-edit="wd/fate"><span class="hud-horo-orb" aria-hidden="true"></span><span class="hud-horo-prediction-label">Предсказание дня</span>` +
+        h += `<div class="hud-horo-prediction" data-edit="wd/fate">${наряд ? шар() : '<span class="hud-horo-orb" aria-hidden="true"></span>'}<span class="hud-horo-prediction-label">Предсказание дня</span>` +
           worldData.prediction.map(p => `<p>${escapeHtml(p)}</p>`).join('') + `</div>`;
       }
       return h + `<div class="hud-horo-disclaimer">Развлечения ради. Звёзды ни за что не отвечают.</div></div>`;

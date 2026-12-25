@@ -12,18 +12,19 @@
 // Переключение разделов шкатулки — на радиокнопках и CSS, без скриптов:
 // карточка HUD перерисовывается целиком, и состояние не нужно восстанавливать.
 
-import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue } from '../utils.js?v=23.91.19-species.1';
-import { английский } from '../i18n.js?v=23.91.19-species.1';
-import { settings } from '../settings.js?v=23.91.19-species.1';
-import { явнаяМагия, приземлённое } from '../era.js?v=23.91.19-species.1';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.19-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.19-species.1';
-import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.91.19-species.1';
-import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.91.19-species.1';
-import { видБлока } from './views.js?v=23.91.19-species.1';
-import { обликПодслушанного } from './era-dress.js?v=23.91.19-species.1';
-import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.19-species.1';
-import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.91.19-species.1';
+import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue, безБуквицы } from '../utils.js?v=23.91.20-species.1';
+import { английский } from '../i18n.js?v=23.91.20-species.1';
+import { settings } from '../settings.js?v=23.91.20-species.1';
+import { явнаяМагия, приземлённое } from '../era.js?v=23.91.20-species.1';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.20-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.20-species.1';
+import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.91.20-species.1';
+import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.91.20-species.1';
+import { видБлока } from './views.js?v=23.91.20-species.1';
+import { обликПодслушанного } from './era-dress.js?v=23.91.20-species.1';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.20-species.1';
+import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.91.20-species.1';
+import { ВАЛИК, ЗНАКИ_ПРАВ, ЛЕНТА_ПЕЧАТИ, ИГЛА, клеймоГрамоты, знакПамятки, раздатьЗапасные, ЗАПАСНЫХ_КЛЕЙМ, ЗАПАСНЫХ_ВЕЩЕЙ } from './decor-era.js?v=23.91.20-species.1';
 
 const т = (v) => defeatWI(escapeHtml(String(v ?? '')));
 
@@ -35,13 +36,13 @@ function пусто(значок, текст) {
 
 // Цвет сургуча: из описания печати, иначе — по отправителю.
 const ВОСК = [
-  [/красн|алый|багр|кровав|red|scarlet|crimson/i, '#8e1b1b'],
-  [/чёрн|черн|black/i, '#231e1e'],
+  [/красн|(?<!\p{L})ал(?:ый|ая|ым|ой)(?!\p{L})|багр|кровав|(?<!\p{L})red(?!\p{L})|scarlet|crimson/iu, '#8e1b1b'],
+  [/(?<!\p{L})ч[её]рн(?:ый|ая|ым|ой|ого)(?!\p{L})|(?<!\p{L})black(?!\p{L})/iu, '#231e1e'],
   [/зел[её]н|green/i, '#2f5a2c'],
   [/син|голуб|blue/i, '#23406e'],
   [/золот|ж[её]лт|gold|yellow/i, '#a8801f'],
   [/пурпур|фиолет|лилов|purple|violet/i, '#5a2466'],
-  [/коричн|бур|brown/i, '#5a3a1f'],
+  [/коричн|(?<!\p{L})бур(?:ый|ая|ым|ой|ого)(?!\p{L})|(?<!\p{L})brown(?!\p{L})/iu, '#5a3a1f'],
 ];
 const ВОСК_ЗАПАС = ['#8e1b1b', '#2f5a2c', '#23406e', '#5a2466', '#a8801f', '#5a3a1f'];
 export function цветВоска(печать, кто) {
@@ -246,48 +247,52 @@ function buildMap(maps) {
 }
 
 const ВИД_ГРАМОТЫ = [
-  [/charter|жалован|грамот/i, 'Жалованная грамота'], [/pass|пропуск|охран|conduct/i, 'Охранная грамота'],
-  [/debt|долг|расписк/i, 'Долговая расписка'], [/writ|указ|приказ|приговор|warrant|ордер/i, 'Указ'],
-  [/contract|договор|брачн|сговор/i, 'Договор'], [/will|завещ/i, 'Завещание'],
+  [/(?<!\p{L})(?:charters?|жалован\p{L}*)(?!\p{L})/iu, 'Жалованная грамота'], [/(?<!\p{L})(?:pass(?:es|port)?|пропуск\p{L}*|охранн\p{L}*|(?:safe[- ]?)?conducts?)(?!\p{L})/iu, 'Охранная грамота'],
+  [/(?<!\p{L})(?:debts?|iou|долг(?:а|и|ов|у|е|ом)?|долгов\p{L}*|расписк\p{L}*)(?!\p{L})/iu, 'Долговая расписка'], [/(?<!\p{L})(?:writs?|указ(?:а|ы|ов|у|ом|е)?|приказ\p{L}*|приговор\p{L}*|warrants?|ордер(?:а|ов)?)(?!\p{L})/iu, 'Указ'],
+  [/(?<!\p{L})(?:contracts?|договор\p{L}*|брачн\p{L}*|сговор\p{L}*)(?!\p{L})/iu, 'Договор'], [/(?<!\p{L})(?:(?:last )?wills?|завещ\p{L}*)(?!\p{L})/iu, 'Завещание'], [/(?<!\p{L})грамот[аыуе]?(?!\p{L})/iu, 'Жалованная грамота'],
 ];
 const СТАТУС_ГРАМОТЫ = [
   [/forg|подд|фальш/i, 'forged', 'Подделка'], [/expir|просроч|истёк|истек/i, 'expired', 'Истекла'],
   [/revok|отозв|отмен|аннул/i, 'revoked', 'Отозвана'],
   // Жизнь эпохи (render/medieval-life.js): грамота, что не действует там, где сцена.
-  [/не действ|здесь не|not here|no force/i, 'void', 'Здесь не действует'], [/valid|действ|в силе/i, 'valid', 'В силе'],
+  [/не действ|здесь не|not here|no force/i, 'void', 'Здесь не действует'], [/недейств|invalid|(?<!\p{L})void(?!\p{L})/iu, 'void', 'Недействительна'], [/valid|действ|в силе/i, 'valid', 'В силе'],
 ];
+const ОТТИСКОВ = 4;   // рамки запасного оттиска: css/decor-era.css, .dce-st-0…3
 function buildDocs(docs) {
   if (!docs || !docs.length) return пусто('📜', 'Ни одной бумаги с печатью');
+  const клеймо = раздатьЗапасные(ЗАПАСНЫХ_КЛЕЙМ), оттиск = раздатьЗапасные(ОТТИСКОВ);
   return `<div class="hud-docs">` + docs.map(d => {
     const вид = (ВИД_ГРАМОТЫ.find(([re]) => re.test(d.kind || '')) || [, d.kind || 'Бумага'])[1];
-    const ст = СТАТУС_ГРАМОТЫ.find(([re]) => re.test(d.status || ''));
-    return `<div class="hud-doc${ст ? ' st-' + ст[1] : ''}">
-      <div class="hud-doc-kind">${т(вид)}</div>
-      <b class="hud-doc-title">${т(d.title || 'Без заглавия')}</b>
-      ${d.text ? `<p>${т(d.text)}</p>` : ''}
+    // Незнакомое состояние не прячем: его слова — на нейтральном оттиске, форма рамки по тексту.
+    const ст = СТАТУС_ГРАМОТЫ.find(([re]) => re.test(d.status || '')) || (String(d.status || '').trim() ? [, `other dce-st-${оттиск(d.status)}`, String(d.status).trim()] : null);
+    // Права грамоты — строками со знаком, если поля пришли раздельно; одним текстом — одним текстом.
+    const п = d.права, текст = п ? п.текст : d.text;
+    const право = (знак, имя, что) => (что ? `<div class="dce-right">${ЗНАКИ_ПРАВ[знак]}<dt>${имя}</dt><dd>${т(что)}</dd></div>` : '');
+    const права = п ? право('grants', 'Даёт право', п.даёт) + право('where', 'Действует', п.где) + право('who', 'Кто признаёт', п.кто) : '';
+    return `<div class="hud-doc dce-doc${ст ? ' st-' + ст[1] : ''}">${ВАЛИК}<div class="dce-sheet">
+      <div class="dce-doc-head">${клеймоГрамоты(d.kind || d.title, клеймо)}<div><div class="hud-doc-kind">${т(вид)}</div>
+      <b class="hud-doc-title">${т(d.title || 'Без заглавия')}</b></div></div>
+      ${текст ? `<p class="dce-doc-text${безБуквицы(текст)}">${т(текст)}</p>` : ''}
+      ${права ? `<dl class="dce-rights">${права}</dl>` : ''}
+      ${п && п.тревога ? `<p class="dce-doc-warn">${ЗНАКИ_ПРАВ.gate}<span>${п.тревога}</span></p>` : ''}
       <div class="hud-doc-foot">
-        ${d.seal ? `<span class="hud-doc-seal">${печать(цветВоска(d.seal, d.title), первая(d.seal), 'is-hanging')}<small>${т(d.seal)}</small></span>` : '<span></span>'}
-        ${ст ? `<i class="hud-doc-stamp">${escapeHtml(ст[2])}</i>` : ''}
+        ${d.seal ? `<span class="hud-doc-seal"><span class="dce-hang">${ЛЕНТА_ПЕЧАТИ}${печать(цветВоска(d.seal, d.title), первая(d.seal), 'is-hanging')}</span><small>${т(d.seal)}</small></span>` : '<span></span>'}
+        ${ст ? `<i class="hud-doc-stamp">${т(ст[2])}</i>` : ''}
       </div>
-    </div>`;
+    </div>${ВАЛИК}</div>`;
   }).join('') + `</div>`;
 }
 
-const ЗНАК_ПАМЯТКИ = [
-  [/кольц|перстен|ring/i, '💍'], [/цвет|роз|лилия|фиалк|засуш|flower|rose/i, '🥀'], [/локон|прядь|волос|hair/i, '➰'],
-  [/лент|ribbon|платок|шарф|кружев/i, '🎀'], [/кинжал|нож|меч|клинок|dagger|sword/i, '🗡️'], [/монет|coin/i, '🪙'],
-  [/медальон|кулон|locket|амулет|оберег|чётк|четк|крест/i, '📿'], [/письм|записк|letter/i, '✉️'], [/перо|feather/i, '🪶'],
-  [/ключ|key/i, '🗝️'], [/мощ|реликв|relic/i, '✝️'], [/портрет|миниатюр/i, '🖼️'],
-];
+// Вещь лежит в открытом ларце на стёганой подкладке, эмодзи — по словам (render/decor-era.js).
 function buildKeeps(keeps) {
   if (!keeps || !keeps.length) return пусто('🎀', 'Памятных вещей нет');
+  const раздать = раздатьЗапасные(ЗАПАСНЫХ_ВЕЩЕЙ);
   return `<div class="hud-keeps">` + keeps.map(k => {
-    const знак = (ЗНАК_ПАМЯТКИ.find(([re]) => re.test((k.title || '') + ' ' + (k.desc || ''))) || [, '✦'])[1];
-    return `<div class="hud-keep">
-      <span class="hud-keep-icon">${знак}</span>
-      <b>${т(k.title || 'Вещица')}</b>
+    return `<div class="hud-keep dce-keep">
+      <span class="hud-keep-icon dce-nook"><i class="dce-lid" aria-hidden="true"></i>${знакПамятки(k.title, k.desc, раздать)}</span>
+      <div class="dce-keep-in"><b>${т(k.title || 'Вещица')}</b>
       ${k.desc ? `<p>${т(k.desc)}</p>` : ''}
-      ${k.from ? `<small>от ${т(k.from)}</small>` : ''}
+      ${k.from ? `<small class="dce-from">${ИГЛА}<span>от ${т(k.from)}</span></small>` : ''}</div>
     </div>`;
   }).join('') + `</div>`;
 }

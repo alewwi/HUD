@@ -1,0 +1,367 @@
+/* hud-manager/css/decor-body.css
+   Украшения видов. Тело: беременность, цикл, следы, часы сцены.
+   Идея и порядок данных вида — в его основном файле, здесь материал, детали и движение.
+   Рисунки — render/decor-body.js. */
+
+/* Движение: стоит, пока блок не тронули; мышь ушла — замирает на месте. */
+:is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org) { --dcb: paused; }
+:is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):is(.fx-tap, .fx-active, .fx-on) { --dcb: running; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):hover { --dcb: running; }
+}
+
+/* =============================================================================
+   ЦИКЛ
+   ============================================================================= */
+/* Строки «Месячные», «ПМС», «Сбой цикла» — у всех видов: на узкой карточке
+   значение уходит под подпись, а не в столбик по букве. */
+.hud-cycle .hud-cycle-row { display: flex; flex-wrap: wrap; gap: 1px 10px; }
+.hud-cycle .hud-cycle-row > span { flex: 0 1 108px; }
+.hud-cycle .hud-cycle-row > p { flex: 1 1 110px; min-width: 0; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
+.hud-cycle > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.hud-cycle .hud-libido-title { flex-wrap: wrap; }
+
+.hud-cycle .hud-conception-head { flex-wrap: wrap; }
+.hud-cycle .hud-conception-head > b { margin-left: auto; }
+.hud-cycle .hud-cycle-tips li { overflow-wrap: break-word; }
+@media (max-width: 480px) { .hud-cycle .hud-cycle-tips { padding: 8px 6px; } .hud-cycle .hud-cycle-tips li { grid-template-columns: 13px minmax(0, 1fr); gap: 5px; letter-spacing: -.01em; } }
+
+/* --- Лунный диск --------------------------------------------------------- */
+.hud-cyc.v-moon { position: relative; gap: 12px 16px; }
+.hud-cyc.v-moon .hud-cyc-moon { width: 138px; height: 138px; overflow: visible; }
+.hud-cyc-moon .m-aura { fill: none; stroke: var(--cyc-ovulation); stroke-width: 7; stroke-opacity: .16; }
+.hud-cyc-moon .m-sea { fill: color-mix(in oklab, var(--cyc-menstrual) 78%, #000); fill-opacity: .26; }
+.hud-cyc-moon .m-crater { fill: color-mix(in oklab, var(--cyc-menstrual) 82%, #000); fill-opacity: .3; stroke: #fff; stroke-opacity: .34; stroke-width: .7; }
+.hud-cyc-moon .m-glint { fill: none; stroke: #fff; stroke-opacity: .5; stroke-width: 1.8; stroke-linecap: round; }
+.hud-cyc-moon .m-star { fill: color-mix(in oklab, var(--cyc-ovulation) 55%, var(--hud-text, #fff)); transform-box: fill-box; transform-origin: center; }
+.hud-cyc-moon .m-rim { stroke-opacity: .7; }
+.hud-cyc-moon .m-day { font-family: var(--hud-font-title, Georgia, serif); font-size: calc(26px * var(--hud-fs, 1)); paint-order: stroke; stroke: var(--cyc-shadow); stroke-width: 4px; stroke-linejoin: round; }
+.hud-cyc-moon .m-sub { font-family: inherit; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 600; fill: var(--hud-text, #fff); paint-order: stroke; stroke: var(--cyc-shadow); stroke-width: 3.4px; stroke-linejoin: round; }
+/* Светлая тема: луна светлая, как днём, — тень и моря чуть темнее неё, цифры тёмные. */
+:is(.hud-scheme-light, .hud-kinds-light) .hud-cyc.v-moon { --moon-1: #fff; --moon-2: color-mix(in oklab, var(--cyc-a) 26%, #fff); --moon-t: color-mix(in oklab, var(--cyc-a) 42%, #cbbcc6); }
+:is(.hud-scheme-light, .hud-kinds-light) .hud-cyc-moon .m-shadow { fill: var(--moon-t); fill-opacity: .62; }
+:is(.hud-scheme-light, .hud-kinds-light) .hud-cyc-moon .m-sea { fill: color-mix(in oklab, var(--cyc-a) 40%, #d8c8d2); fill-opacity: .42; }
+:is(.hud-scheme-light, .hud-kinds-light) .hud-cyc-moon .m-crater { fill: color-mix(in oklab, var(--cyc-a) 46%, #cdbbc7); fill-opacity: .5; stroke-opacity: .9; }
+:is(.hud-scheme-light, .hud-kinds-light) .hud-cyc-moon :is(.m-day, .m-sub) { fill: var(--hud-text-on-light, #2a1620); stroke: rgba(255, 255, 255, .85); }
+:is(.hud-scheme-light, .hud-kinds-light) .hud-dcb-luna .f { fill: color-mix(in oklab, var(--cyc-a) 24%, #fff); stroke: var(--cyc-ovulation); stroke-width: .8; }
+/* Дни кольцом: прожитые — полные, впереди — колечки, фертильные — с ободком. */
+.hud-cyc-moon circle.is-ahead { fill-opacity: .3; stroke: var(--cyc-ovulation); stroke-width: .7; stroke-opacity: .65; }
+.hud-cyc-moon circle.is-fert:not(.is-today) { stroke: var(--cyc-fert); stroke-width: 1.2; stroke-opacity: 1; }
+.hud-cyc-moon .m-ping { fill: none; stroke: var(--hud-text, #fff); stroke-width: 1; transform-box: fill-box; transform-origin: center; opacity: .55; scale: 1.6; }
+.v-moon .hud-cycle-phase b { font-family: var(--hud-font-title, Georgia, serif); font-size: calc(18px * var(--hud-fs, 1)); letter-spacing: .01em; }
+.v-moon .hud-cyc-sub { font-size: calc(12px * var(--hud-fs, 1)); font-style: italic; }
+.v-moon .hud-cyc-stats { gap: 0; margin-top: 2px; }
+.v-moon .hud-cyc-stats div { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 1px 8px; padding: 5px 0; border-bottom: 0; font-size: calc(12.5px * var(--hud-fs, 1));
+  background: radial-gradient(circle, color-mix(in srgb, var(--cyc-ovulation) 60%, transparent) .8px, transparent 1.1px) 0 100% / 7px 3px repeat-x; }
+.v-moon .hud-cyc-stats div:last-child { background: none; }
+.v-moon .hud-cyc-stats div span:last-child { margin-left: auto; white-space: nowrap; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+.hud-dcb-luna { width: 17px; height: 17px; display: block; transform-origin: 50% 50%; }
+.hud-dcb-luna .f { fill: var(--cyc-ovulation); }
+.hud-dcb-luna .k { fill: color-mix(in oklab, var(--cyc-menstrual) 70%, #000); fill-opacity: .4; }
+.hud-dcb-luna .d { fill: none; stroke: var(--cyc-ovulation); stroke-width: 1; stroke-dasharray: 1.6 1.8; }
+.hud-dcb-luna .d.is-solid { stroke-dasharray: none; stroke-opacity: .7; }
+
+/* =============================================================================
+   КОНЕЦ БЕРЕМЕННОСТИ · КОЛЬЦО — тихо: туман, веточка, без блеска
+   ============================================================================= */
+.hud-state-plaque.is-loss:has(> .hud-dcb-sprig) { position: relative; overflow: hidden; }
+.hud-state-plaque.is-loss .hud-loss-ring { width: 72px; height: 72px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 34%, color-mix(in srgb, var(--loss-tint) 26%, transparent), color-mix(in srgb, var(--loss-tint) 7%, transparent) 62%, transparent 63%); }
+.hud-loss-ring .track { stroke-width: 3.4; stroke-dasharray: 1 3.05; }
+.hud-loss-ring .arc { stroke-width: 3.4; }
+.hud-loss-ring .bloom { transform-box: fill-box; transform-origin: center; }
+.hud-state-plaque.is-loss .hud-loss-ring > b { font-family: var(--hud-font-title, Georgia, serif); font-size: calc(20px * var(--hud-fs, 1)); }
+.hud-state-plaque.is-loss .hud-loss-name b { font-family: var(--hud-font-title, Georgia, serif); font-size: calc(18px * var(--hud-fs, 1)); }
+.hud-state-plaque.is-loss .hud-loss-name small { font-variant-numeric: tabular-nums; }
+.hud-dcb-sprig { display: block; width: min(150px, 70%); height: 16px; margin: 10px auto 0; overflow: visible; }
+.hud-dcb-sprig .s { fill: none; stroke: color-mix(in srgb, var(--loss-tint) 65%, transparent); stroke-width: 1; stroke-linecap: round; }
+.hud-dcb-sprig .l { fill: color-mix(in srgb, var(--loss-tint) 60%, transparent); }
+.hud-state-plaque.is-loss .hud-loss-way { height: 4px; margin-top: 10px; overflow: visible; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--loss-tint) 34%, transparent) 0 2px, transparent 2px 7px); }
+.hud-state-plaque.is-loss .hud-loss-way > b { position: relative; background: linear-gradient(90deg, color-mix(in srgb, var(--loss-tint) 35%, transparent), var(--loss-tint)); }
+.hud-loss-way > b::after { content: ''; position: absolute; right: -4px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--loss-tint); box-shadow: 0 0 0 3px color-mix(in srgb, var(--loss-tint) 26%, transparent); }
+.hud-state-plaque.is-loss .hud-loss-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); gap: 7px; margin-top: 12px; }
+.hud-state-plaque.is-loss .hud-loss-facts li { position: relative; padding: 8px 11px 8px 36px; border-radius: 12px 4px 12px 4px; background: var(--glass-sheen, none), linear-gradient(color-mix(in srgb, var(--loss-tint) 9%, transparent) 0 0), var(--hud-nest, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--loss-tint) 24%, transparent); }
+.hud-loss-facts li::before { content: ''; position: absolute; left: 11px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: var(--loss-tint);
+  -webkit-mask: var(--lf) center / contain no-repeat; mask: var(--lf) center / contain no-repeat;
+  --lf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5c2.6 3.4 4.4 5.6 4.4 8.1a4.4 4.4 0 0 1-8.8 0c0-2.5 1.8-4.7 4.4-8.1Z'/%3E%3C/svg%3E"); }
+.hud-loss-facts li.is-cycle::before { --lf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10.5 1.8a6.4 6.4 0 1 0 3.7 9.4A6 6 0 0 1 10.5 1.8Z'/%3E%3C/svg%3E"); }
+.hud-loss-facts li.is-milk::before { --lf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 1h4v2.4l1.6 2.4V14a1 1 0 0 1-1 1H5.4a1 1 0 0 1-1-1V5.8L6 3.4Z'/%3E%3C/svg%3E"); }
+.hud-state-plaque.is-loss .hud-loss-facts span { font-size: calc(11px * var(--hud-fs, 1)); }
+.hud-state-plaque.is-loss .hud-loss-facts b { font-size: calc(13px * var(--hud-fs, 1)); overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
+
+/* =============================================================================
+   БЕРЕМЕННОСТЬ · ШКАЛА — недели бусинами, вехи огоньками
+   ============================================================================= */
+.hud-prg-head b { font-family: var(--hud-font-title, Georgia, serif); font-size: calc(17px * var(--hud-fs, 1)); }
+.hud-prg-head small { font-variant-numeric: tabular-nums; }
+.hud-prg-count { display: flex; align-items: center; gap: 7px; }
+.hud-prg-count::before { content: ''; flex: none; width: 11px; height: 14px; background: var(--prg-3); -webkit-mask: var(--glas) center / contain no-repeat; mask: var(--glas) center / contain no-repeat;
+  --glas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 14'%3E%3Cpath d='M1 .5h9v1.4H1zM1 12.1h9v1.4H1zM2 2.6h7C9 5.2 6.4 6 6.4 7S9 8.8 9 11.4H2C2 8.8 4.6 8 4.6 7S2 5.2 2 2.6Zm1.5 1.2c.4.9 1.3 1.5 2 1.9.7-.4 1.6-1 2-1.9Z' fill-rule='evenodd'/%3E%3C/svg%3E"); }
+.hud-prg .hud-prg-track { gap: 7px; padding: 4px 0 0; }
+.hud-prg .hud-prg-track .hud-prg-meter { height: 14px; border-radius: 7px; box-shadow: inset 0 1px 3px rgba(0,0,0,.38), 0 1px 0 rgba(255,255,255,.1); }
+.hud-prg .hud-prg-track .hud-prg-meter > i { border-radius: 7px; box-shadow: inset 0 3px 3px -2px rgba(255,255,255,.55), inset 0 -3px 4px -2px rgba(0,0,0,.3); }
+/* Сорок две недели — тонкие деления поверх стекла, перелив бежит по пройденному. */
+.hud-prg .hud-prg-track .hud-prg-meter::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 42 - 1px), rgba(0,0,0,.2) calc(100% / 42 - 1px) calc(100% / 42)); }
+.hud-prg .hud-prg-track .hud-prg-meter > i::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(100deg, transparent 38%, rgba(255,255,255,.5) 50%, transparent 62%) 78% 0 / 260% 100% no-repeat; }
+.hud-prg .hud-prg-track .hud-prg-meter > s { z-index: 1; top: 50%; bottom: auto; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 2px; rotate: 45deg; background: color-mix(in srgb, var(--prg-3) 25%, var(--prg-1)); box-shadow: 0 0 0 1px var(--prg-3); }
+.hud-prg .hud-prg-track .hud-prg-meter > s.is-past { opacity: 1; background: var(--hud-text, #fff); box-shadow: 0 0 0 1.5px var(--prg-1); }
+.hud-prg .hud-prg-track .hud-prg-meter > s.is-next { background: var(--prg-3); box-shadow: 0 0 0 1.5px var(--hud-text, #fff), 0 0 9px 2px var(--prg-3); }
+.hud-prg .hud-prg-track .hud-prg-meter > em.now { z-index: 2; width: 20px; height: 20px; margin: -10px 0 0 -10px;
+  background: radial-gradient(circle at 34% 30%, #fff 0 12%, transparent 40%), radial-gradient(circle, color-mix(in srgb, var(--prg-3) 60%, #fff), var(--prg-3)); box-shadow: 0 0 0 2px var(--hud-text, #fff), 0 2px 8px rgba(0,0,0,.45); }
+.hud-prg .hud-prg-meter > em.now::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid var(--prg-3); opacity: .6; }
+.hud-prg .hud-prg-tri { gap: 0; font-size: calc(11px * var(--hud-fs, 1)); }
+.hud-prg .hud-prg-tri span { position: relative; padding-top: 5px; }
+.hud-prg .hud-prg-tri span::before { content: ''; position: absolute; left: 3px; right: 3px; top: 0; height: 4px; border: 1px solid color-mix(in srgb, var(--prg-3) 45%, transparent); border-top: 0; border-radius: 0 0 5px 5px; }
+.hud-prg .hud-prg-tri span.is-now { color: var(--hud-text, #fff); font-weight: 700; }
+.hud-prg .hud-prg-tri span.is-now::before { border-color: var(--prg-3); border-width: 0 1.5px 1.5px; }
+
+/* Силуэт: круги тепла от живота. */
+.hud-prg-main > .hud-prg-belly { padding: 4px 8px; box-sizing: content-box; border-radius: 40px;
+  background: radial-gradient(circle at 62% 56%, color-mix(in srgb, var(--prg-3) 30%, transparent) 0 24%, transparent 25% 33%, color-mix(in srgb, var(--prg-3) 20%, transparent) 34% 35%, transparent 36% 44%, color-mix(in srgb, var(--prg-3) 13%, transparent) 45% 46%, transparent 47%); }
+.hud-prg .hud-prg-baby { gap: 7px; }
+.hud-prg .hud-prg-size b { font-family: var(--hud-font-title, Georgia, serif); font-size: calc(18px * var(--hud-fs, 1)); }
+/* Линейка роста: до полуметра, закрашено до роста малыша. */
+.hud-dcb-ruler { position: relative; display: block; width: 100%; max-width: 260px; height: 14px; border-radius: 3px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--prg-3) 70%, transparent) 0 1px, transparent 1px 10%) 0 0 / 100% 9px no-repeat, repeating-linear-gradient(90deg, color-mix(in srgb, var(--prg-3) 45%, transparent) 0 1px, transparent 1px 2%) 0 0 / 100% 5px no-repeat, color-mix(in srgb, var(--prg-3) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--prg-3) 28%, transparent); }
+.hud-dcb-ruler > i { position: absolute; left: 0; bottom: 0; width: var(--len); height: 5px; border-radius: 0 3px 3px 3px; background: linear-gradient(90deg, var(--prg-2), var(--prg-3)); transform-origin: 0 50%; }
+.hud-dcb-ruler > i::after { content: ''; position: absolute; right: -4px; bottom: -2px; width: 9px; height: 9px; border-radius: 50%; background: var(--hud-text, #fff); box-shadow: 0 0 0 2px var(--prg-3); }
+.hud-prg .hud-prg-event { position: relative; text-indent: 20px; overflow-wrap: break-word; }
+.hud-prg .hud-prg-event::before { content: ''; position: absolute; left: 0; top: .24em; width: 13px; height: 12px; background: var(--prg-3); transform-origin: 50% 60%;
+  -webkit-mask: var(--hrt) center / contain no-repeat; mask: var(--hrt) center / contain no-repeat;
+  --hrt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 13'%3E%3Cpath d='M7 12.5C2 8.8 .5 6.5 .5 4.1A3.4 3.4 0 0 1 7 2.7a3.4 3.4 0 0 1 6.5 1.4c0 2.4-1.5 4.7-6.5 8.4Z'/%3E%3C/svg%3E"); }
+.hud-prg .hud-prg-next { position: relative; text-indent: 20px; overflow-wrap: break-word; }
+.hud-prg .hud-kick { flex-wrap: wrap; }
+.hud-prg .hud-kick .hud-kick-text { flex: 1 1 112px; }
+.hud-prg .hud-prg-next::before { content: ''; position: absolute; left: 3px; top: .45em; width: 7px; height: 7px; border-radius: 1.5px; rotate: 45deg; box-shadow: 0 0 0 1.5px var(--prg-3); }
+.hud-prg .hud-prg-next::after { content: ''; position: absolute; left: 5.5px; top: -8px; height: 9px; border-left: 1.5px dotted color-mix(in srgb, var(--prg-3) 70%, transparent); }
+/* Строки «Отец», «Симптомы»: в узкой карточке значение под подписью, а не столбиком. */
+.hud-prg .hud-prg-row { display: flex; flex-wrap: wrap; gap: 1px 10px; }
+.hud-prg .hud-prg-row > span { flex: 0 1 108px; }
+.hud-prg .hud-prg-row > p { flex: 1 1 112px; min-width: 0; overflow-wrap: break-word; }
+/* Плашки осмотров и угрозы: на узкой карточке слово целиком. */
+.hud-prg .hud-note-body b { overflow-wrap: break-word; hyphens: manual; }
+@media (max-width: 600px) {
+  .hud-prg .hud-note-card { padding-inline: 9px; }
+  .hud-prg .hud-note-body > b { font-size: calc(12.5px * var(--hud-fs, 1)); letter-spacing: -.02em; }
+  .hud-fetus > .txt .hud-fetus-btn { padding-inline: 4px; letter-spacing: -.01em; }
+}
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  .hud-prg .hud-note-card { padding-inline: 9px; }
+  .hud-prg .hud-note-body > b { font-size: calc(12.5px * var(--hud-fs, 1)); letter-spacing: -.02em; }
+  .hud-fetus > .txt .hud-fetus-btn { padding-inline: 4px; letter-spacing: -.01em; }
+} }
+/* cq ↑ */
+.hud-prg .hud-note-card .hud-fetus-btn { white-space: normal; max-width: 100%; }
+
+/* =============================================================================
+   МАЛЫШ · ПУЗЫРЬ — вода, пузырьки, пульс
+   ============================================================================= */
+.hud-fetus:has(> .womb-row) { align-items: flex-start; }
+.hud-fetus > .womb-row { position: relative; flex: 0 1 auto; min-width: 0; padding: 10px 8px 4px; }
+.hud-fetus > .txt .trait { position: relative; flex-wrap: wrap; max-width: 100%; box-sizing: border-box; }
+.hud-names-list > li { flex-wrap: wrap; max-width: 100%; box-sizing: border-box; }
+.hud-fetus > .txt .hud-fetus-btn { white-space: normal; max-width: 100%; }
+.hud-fetus > .womb-row::before, .hud-fetus > .womb-row::after { content: ''; position: absolute; inset: -8px -2px 8px; pointer-events: none;
+  background: radial-gradient(circle at 12% 74%, var(--bub) 0 2.5px, transparent 3px), radial-gradient(circle at 90% 60%, var(--bub) 0 1.8px, transparent 2.3px), radial-gradient(circle at 78% 14%, var(--bub) 0 2.8px, transparent 3.3px), radial-gradient(circle at 22% 10%, var(--bub) 0 1.6px, transparent 2.1px); --bub: color-mix(in srgb, var(--fam-ink) 55%, transparent); }
+.hud-fetus > .womb-row::after { --bub: color-mix(in srgb, var(--fam-acc) 75%, transparent); transform: scaleX(-1); inset: 4px -4px -4px; }
+.hud-fetus > .womb-row .hud-fetus-baby { width: 78px; max-width: 100%; height: auto; aspect-ratio: 1; }
+.hud-fetus.is-multi > .womb-row .hud-fetus-baby { width: 60px; height: auto; }
+.hud-fetus > .womb-row .halo { stroke-dasharray: 1 3.5; stroke-width: 1.6; stroke-linecap: round; opacity: .8; transform-origin: 24px 24px; }
+.hud-fetus > .womb-row .beat { width: 78px; height: 16px; margin-top: 4px; }
+.hud-fetus > .txt { gap: 6px; }
+.hud-fetus > .txt > .kind { font-size: calc(17px * var(--hud-fs, 1)); color: color-mix(in srgb, var(--fam-ink) 35%, var(--hud-text)); }
+.hud-fetus > .txt .looks-head { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .08em; }
+.hud-fetus > .txt .trait { font-size: calc(12px * var(--hud-fs, 1)); padding: 4px 9px 4px 34px; gap: 0 7px; }
+.hud-fetus > .txt .trait > i { position: absolute; left: 6px; top: calc(50% - 8px); }
+.hud-fetus > .txt .trait.is-eye > i { top: calc(50% - 6.5px); }
+/* Малыш прежний, добавлены ручка и ножки: свой контур, чтобы читались на тельце. */
+.hud-fetus-baby { --limb: color-mix(in srgb, var(--c) 16%, #fbdccb); --limb-line: color-mix(in srgb, var(--c) 40%, #b06a5c); }
+.hud-fetus-baby .limb-line { fill: none; stroke: var(--limb-line); stroke-width: 3.6; stroke-dasharray: 100 24; stroke-dashoffset: -24; stroke-linecap: round; stroke-linejoin: round; }
+.hud-fetus-baby .limb { stroke: var(--limb); stroke-width: 2.6; stroke-linejoin: round; }
+.hud-fetus-baby .tip { fill: var(--limb); stroke: var(--limb-line); stroke-width: .5; }
+.hud-fetus-baby :is(.hand, .legs) { transform-box: fill-box; transform-origin: 0 20%; }
+/* Глаз — миндалиной с радужкой, волосы — прядью своего цвета. */
+.hud-fetus > .txt .trait.is-eye > i { width: 22px; height: 13px; border-radius: 12px / 8px; background: radial-gradient(circle, #15100f 0 2px, transparent 2.5px), radial-gradient(circle, var(--tone) 0 4.6px, color-mix(in srgb, var(--tone) 50%, #000) 5px 5.4px, transparent 5.8px), #f4eeea; box-shadow: 0 0 0 1px color-mix(in srgb, var(--fam-ink) 60%, transparent); }
+.hud-fetus > .txt .trait.is-hair > i { width: 18px; height: 16px; border-radius: 2px 14px 3px 14px; background: repeating-radial-gradient(circle at 0 100%, color-mix(in srgb, var(--tone) 70%, #fff) 0 1px, var(--tone) 1.5px 3px, color-mix(in srgb, var(--tone) 75%, #000) 3.5px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--fam-ink) 45%, transparent); }
+
+/* =============================================================================
+   СЛЕДЫ НА ТЕЛЕ · ЭМАЛЕВЫЕ ЗНАЧКИ
+   ============================================================================= */
+.hud-mkv-badges { container: hud-dcb-mk / inline-size; }
+.hud-mkv-badges .hud-marks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr)); }
+.hud-mkv-badges .hud-marks .hud-mark { --metal: color-mix(in srgb, var(--hud-accent, #c31f38) 24%, #cfc8cc); gap: 6px; padding: 14px 10px 11px !important; overflow: hidden !important;
+  background: var(--glass-sheen, none), radial-gradient(130px 74px at 50% 40px, color-mix(in srgb, var(--mk) 26%, transparent), transparent), radial-gradient(color-mix(in srgb, var(--mk) 34%, transparent) .8px, transparent 1.2px) 0 0 / 9px 9px, color-mix(in srgb, color-mix(in srgb, var(--mk) 24%, var(--hud-card-inner-color, #171017)) var(--hud-card-inner-alpha, 15%), transparent) !important; border-color: color-mix(in srgb, var(--mk) 38%, transparent) !important; }
+:root.hud-scheme-light .hud-mkv-badges .hud-marks .hud-mark { background: var(--glass-sheen, none), radial-gradient(130px 74px at 50% 40px, color-mix(in srgb, var(--mk) 22%, transparent), transparent), color-mix(in srgb, #fff var(--hud-card-inner-alpha, 15%), transparent) !important; }
+.hud-mkv-badges .hud-mark::after { display: none; }
+/* Значок: гранёный металлический ободок, эмаль лепестками, стеклянный блик. */
+.hud-mkv-badges .hud-marks .hud-mark-ico { width: 66px; height: 66px; font-size: calc(24px * var(--hud-fs, 1)) !important; isolation: isolate;
+  background: radial-gradient(circle, color-mix(in srgb, var(--mk) 34%, #fff) 0 36%, transparent 37%), radial-gradient(circle, transparent 0 57%, var(--metal) 58% 60%, transparent 61%), repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--mk) 88%, #fff) 0 14deg, color-mix(in srgb, var(--mk) 78%, #000) 28deg 30deg);
+  box-shadow: 0 0 0 3px var(--metal), 0 0 0 4px rgba(0,0,0,.35), 0 7px 11px -3px rgba(0,0,0,.55), inset 0 -8px 12px -6px rgba(0,0,0,.45); }
+.hud-mkv-badges .hud-marks .hud-mark-ico::before { content: ''; position: absolute; inset: -6px; z-index: -1; border-radius: 50%; -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px)); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px)); background: repeating-conic-gradient(color-mix(in srgb, var(--metal) 78%, #000) 0 5deg, color-mix(in srgb, var(--metal) 70%, #fff) 5deg 10deg); }
+.hud-mkv-badges .hud-marks .hud-mark-ico::after { inset: 0; border: 0; background: radial-gradient(ellipse 60% 34% at 36% 20%, rgba(255,255,255,.75), transparent 70%), linear-gradient(112deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%) 100% 0 / 300% 100% no-repeat; }
+.hud-mkv-badges .hud-marks .hud-mark-body { width: 100%; gap: 4px; }
+/* Лента с загнутыми хвостами. */
+.hud-mkv-badges .hud-marks .hud-mark-body b { position: relative; margin-top: 4px; padding: 3px 18px; line-height: 1.250; border-radius: 0; clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%, 9px 50%); overflow-wrap: break-word; max-width: 100%;
+  background: linear-gradient(90deg, rgba(0,0,0,.3) 0 12px, transparent 12.5px calc(100% - 12.5px), rgba(0,0,0,.3) calc(100% - 12px)), linear-gradient(180deg, rgba(255,255,255,.22), transparent 45%), var(--mk); }
+.hud-mkv-badges .hud-marks .hud-mark-body > span { font-size: calc(12.5px * var(--hud-fs, 1)); }
+.hud-mkv-badges .hud-marks .hud-mark-timer { justify-content: center; flex-wrap: wrap; }
+.hud-mkv-badges .hud-marks .hud-mark-timer small { white-space: normal; font-size: calc(11px * var(--hud-fs, 1)); text-wrap: balance; }
+.hud-mkv-badges .hud-marks .hud-mark-look { position: relative; padding: 0 14px; font-size: calc(12.5px * var(--hud-fs, 1)); font-style: italic; overflow-wrap: break-word; }
+.hud-mkv-badges .hud-marks .hud-mark-look::before, .hud-mkv-badges .hud-marks .hud-mark-look::after { content: ''; position: absolute; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; rotate: 45deg; background: var(--mk); }
+.hud-mkv-badges .hud-marks .hud-mark-look::before { left: 1px; } .hud-mkv-badges .hud-marks .hud-mark-look::after { right: 1px; }
+/* Заживление — стежки: сколько зашито, столько прошло. */
+.hud-mkv-badges .hud-marks .hud-mark-heal { grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: auto; }
+.hud-mkv-badges .hud-marks .hud-mark-heal small { font-size: calc(11px * var(--hud-fs, 1)); }
+.hud-mkv-badges .hud-marks .hud-mark-heal-track { height: 8px; background: repeating-linear-gradient(110deg, color-mix(in srgb, var(--mk) 60%, transparent) 0 2px, transparent 2px 8px); box-shadow: none; border-radius: 2px; }
+.hud-mkv-badges .hud-marks .hud-mark-heal-track:not(#_) > i { border-radius: 2px; background: repeating-linear-gradient(110deg, color-mix(in oklab, #58c18a 70%, var(--hud-neutral, #9aa)) 0 3px, transparent 3px 8px); }
+/* Один след на широкой карточке: значок слева, слова справа — без пустой половины. */
+@container hud-dcb-mk (min-width: 330px) {
+  .hud-mkv-badges .hud-marks .hud-mark:only-child { display: grid !important; grid-template-columns: 92px minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; column-gap: 14px; padding: 16px 16px 14px !important; background-position: 0 0; }
+  .hud-mkv-badges .hud-marks .hud-mark:only-child > * { grid-column: 2; }
+  .hud-mkv-badges .hud-marks .hud-mark:only-child > .hud-mark-ico { grid-column: 1; grid-row: 1 / span 5; justify-self: center; width: 76px; height: 76px; }
+  .hud-mkv-badges .hud-marks .hud-mark:only-child .hud-mark-body { align-items: flex-start; }
+}
+
+/* =============================================================================
+   ЧАСЫ СЦЕНЫ · ЧИПЫ — корешок времени, дело, чем кончилось
+   ============================================================================= */
+.hud-sclock.is-chips { gap: 7px 8px; }
+.hud-sclock.is-chips .hud-sclock-dur { gap: 9px; flex-wrap: nowrap; }
+.hud-sclock.is-chips .hud-sclock-dur .hud-v-medal { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; }
+.hud-sclock.is-chips .hud-sclock-dur .hud-v-medal::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(var(--v-acc) 0 var(--span, 100%), color-mix(in srgb, var(--v-acc) 22%, transparent) 0);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); opacity: 1; }
+.hud-sclock.is-chips .hud-sclock-dur b { white-space: nowrap; font-family: var(--hud-font-title, inherit); font-size: calc(15px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; }
+.hud-sclock.is-chips .hud-sclock-chip { flex-wrap: wrap; gap: 0 7px; padding: 0 10px 0 6px; border-radius: 9px; border-color: color-mix(in srgb, var(--sc) 45%, transparent); font-size: calc(12px * var(--hud-fs, 1));
+  background: var(--glass-sheen, none), linear-gradient(90deg, color-mix(in srgb, var(--sc) 24%, transparent), color-mix(in srgb, var(--sc) 8%, transparent)), var(--hud-nest, transparent); }
+.hud-sclock.is-chips .hud-sclock-chip > * { margin-block: 5px; }
+.hud-sclock.is-chips .hud-sclock-chip > i { width: 24px; height: 24px; border-radius: 7px; }
+.hud-sclock.is-chips .hud-sclock-chip > .at { padding-right: 8px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; border-right: 2px dotted color-mix(in srgb, var(--sc) 70%, transparent); }
+.hud-sclock.is-chips .hud-sclock-chip > .what { flex: 0 1 auto; min-width: 0; overflow-wrap: break-word; }
+.hud-sclock.is-chips .hud-sclock-chip > em { padding: 1px 8px; border-radius: 5px; font-style: normal; font-weight: 700; font-size: calc(11px * var(--hud-fs, 1)); color: inherit; background: color-mix(in srgb, var(--sc) 26%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sc) 60%, transparent); }
+
+/* =============================================================================
+   ГОТОВНОСТЬ · ШКАЛА — подписи под своими делениями, слова отдельной строкой
+   ============================================================================= */
+.hud-org .hud-org-scale { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: 0; color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); }
+.hud-org .hud-org-scale span { white-space: nowrap; }
+.hud-org .hud-org-scale span:last-child { margin-left: auto; }
+.hud-org .hud-org-meter { height: 12px; }
+.hud-org .hud-org-head { flex-wrap: wrap; gap: 2px 9px; }
+.hud-org .hud-org-head b { font-family: var(--hud-font-title, inherit); font-size: calc(24px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; }
+.hud-org .hud-org-head em { padding: 2px 9px; border-radius: var(--hud-r-chip, 999px); font-size: calc(12px * var(--hud-fs, 1)); background: color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 42%, transparent); color: inherit; }
+.hud-org > p { margin-top: 3px; padding: 6px 0 2px 11px; border-left: 2px solid color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 60%, transparent); font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.450; color: color-mix(in srgb, currentColor 88%, var(--hud-grey, #8a8690)); }
+
+/* =============================================================================
+   БЕЛЬЁ · КОМПЛЕКТ — раскладка и бирки
+   ============================================================================= */
+.hud-un-card.is-set { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
+.hud-un-card.is-set .hud-un-set { flex: none; padding: 8px 10px; border-radius: 12px; background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(255,255,255,.035) 5px 6px), color-mix(in srgb, var(--hud-accent, #d96a8a) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, transparent); }
+.hud-un-card.is-set .hud-un-text { flex: 1 1 130px; min-width: 0; }
+.hud-un-card.is-set .hud-un-text p { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.4; overflow-wrap: break-word; }
+.hud-un-card.is-set :is(.hud-un-for, .hud-un-state) { position: relative; padding: 3px 10px 3px 20px; max-width: 100%; box-sizing: border-box; border-radius: 4px 9px 9px 4px; overflow-wrap: break-word; }
+.hud-un-card.is-set :is(.hud-un-for, .hud-un-state)::before { content: ''; position: absolute; left: 7px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; box-shadow: 0 0 0 1.5px currentColor; }
+
+/* =============================================================================
+   ДНЕВНИК ТЕЛА · ПОЦЕЛУЙ — почтовая бумага цвета темы
+   ============================================================================= */
+.hud-jv-kiss { --ks-a: calc(34% + var(--hud-card-inner-alpha, 15%) * .5); --ks-acc: var(--hud-accent, #d96a8a);
+  --ks-pa: color-mix(in srgb, var(--ks-acc) 20%, var(--hud-card-inner-color, #21151a)); --ks-pb: color-mix(in srgb, var(--ks-acc) 24%, var(--hud-card-inner-color, #171014)); --ks-ink: var(--hud-text-on-dark, #f3e6ea); --ks-name: color-mix(in srgb, var(--ks-acc) 42%, #fff); --ks-soft: color-mix(in srgb, var(--ks-acc) 34%, #d8ccd0); --ks-fold: color-mix(in srgb, var(--ks-acc) 38%, #2b1c22); --ks-glow: color-mix(in srgb, var(--ks-acc) 16%, transparent); }
+:root.hud-scheme-light .hud-jv-kiss { --ks-a: calc(62% + var(--hud-card-inner-alpha, 15%) * .3); --ks-pa: color-mix(in srgb, var(--ks-acc) 5%, #fffaf7); --ks-pb: color-mix(in srgb, var(--ks-acc) 13%, #fbf1ec); --ks-ink: var(--hud-text-on-light, #33202a); --ks-name: color-mix(in srgb, var(--ks-acc) 45%, #2a0f18); --ks-soft: color-mix(in srgb, var(--ks-acc) 30%, #4d3a42); --ks-fold: color-mix(in srgb, var(--ks-acc) 26%, #efdcd6); }
+.hud-jv-kiss .hud-jv-ks-note { padding: 18px 18px 16px; border-radius: 5px 5px 16px 5px;
+  background: var(--glass-sheen, none), radial-gradient(80% 60% at 85% 10%, var(--ks-glow), transparent 70%), linear-gradient(170deg, color-mix(in srgb, var(--ks-pa) var(--ks-a), transparent), color-mix(in srgb, var(--ks-pb) var(--ks-a), transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ks-acc) 26%, transparent), 0 12px 22px -14px rgba(0,0,0,.7); }
+/* Тонкая рамка почтовой бумаги с точками по углам. */
+.hud-jv-kiss .hud-jv-ks-note::before { content: ''; position: absolute; inset: 6px; z-index: -1; border-radius: 3px 3px 12px 3px; pointer-events: none;
+  background: linear-gradient(var(--dl) 0 0) 50% 0 / calc(100% - 14px) 1px no-repeat, linear-gradient(var(--dl) 0 0) 50% 100% / calc(100% - 14px) 1px no-repeat, linear-gradient(var(--dl) 0 0) 0 50% / 1px calc(100% - 14px) no-repeat, linear-gradient(var(--dl) 0 0) 100% 50% / 1px calc(100% - 14px) no-repeat,
+    radial-gradient(circle at 2px 2px, var(--dl) 1.5px, transparent 2px), radial-gradient(circle at calc(100% - 2px) 2px, var(--dl) 1.5px, transparent 2px), radial-gradient(circle at 2px calc(100% - 2px), var(--dl) 1.5px, transparent 2px); --dl: color-mix(in srgb, var(--ks-acc) 48%, transparent); }
+.hud-jv-kiss .hud-jv-ks-head { padding-bottom: 7px; margin-bottom: 9px; background: radial-gradient(circle, var(--ks-soft) .9px, transparent 1.3px) 0 100% / 8px 3px repeat-x; }
+.hud-jv-kiss .hud-jv-ks-head b { font: italic 700 calc(16px * var(--hud-fs, 1)) var(--hud-font-title, Georgia, serif); }
+.hud-jv-kiss .hud-jv-ks-head time { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.hud-jv-kiss .hud-jv-ks-text { line-height: 1.5; }
+.hud-jv-kiss .hud-jv-ks-note.is-calm { --lip: color-mix(in oklab, #d77a92 55%, var(--ks-acc)); }
+.hud-jv-kiss .hud-jv-ks-note.is-warm { --lip: color-mix(in oklab, #e0405f 60%, var(--ks-acc)); }
+.hud-jv-kiss .hud-jv-ks-note.is-peak { --lip: color-mix(in oklab, #ff2148 62%, var(--ks-acc)); }
+.hud-jv-kiss .hud-jv-ks-note.is-after { --lip: color-mix(in oklab, #c45e78 55%, var(--ks-acc)); }
+/* Слово настроения — своей строкой с росчерком, след помады на него не ложится. */
+.hud-jv-kiss .hud-jv-ks-scrawl { width: fit-content; max-width: 100%; margin: 12px 20px 0 auto; padding: 0 6px 7px; line-height: 1.1; text-shadow: none; overflow-wrap: break-word; color: color-mix(in oklab, var(--lip) 36%, var(--ks-ink));
+  background: radial-gradient(ellipse 50% 100% at 50% 0, var(--lip) 60%, transparent 62%) 50% 100% / 92% 3px no-repeat; }
+.hud-jv-kiss .hud-jv-ks-lips.is-smudge { right: auto; left: 14px; bottom: 9px; }
+.hud-jv-kiss .hud-jv-ks-note:has(.is-smudge) { padding-bottom: 20px; }
+
+/* =============================== ДВИЖЕНИЕ ================================= */
+@media (prefers-reduced-motion: no-preference) {
+  .v-moon .m-land { animation: hud-dcb-drift 9s ease-in-out infinite alternate; animation-play-state: var(--dcb, paused); }
+  .v-moon .m-star { animation: hud-dcb-twinkle 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.55s); animation-play-state: var(--dcb, paused); }
+  .v-moon .m-ping { animation: hud-dcb-ping 2.4s ease-out -1.1s infinite; animation-play-state: var(--dcb, paused); }
+  .v-moon .hud-dcb-luna { animation: hud-dcb-rock 3.6s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
+  .hud-state-plaque.is-loss .hud-loss-ring .bloom { animation: hud-dcb-breath 6s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
+  .hud-dcb-sprig .l { animation: hud-dcb-leaf 5s ease-in-out infinite; animation-delay: calc(var(--i) * -.8s); animation-play-state: var(--dcb, paused); }
+  .hud-prg .hud-prg-meter > i::after { animation: hud-dcb-shine 3.4s ease-in-out -1.4s infinite; animation-play-state: var(--dcb, paused); }
+  .hud-prg .hud-prg-meter > em.now::after { animation: hud-dcb-ring 1.9s ease-out -.5s infinite; animation-play-state: var(--dcb, paused); }
+  .hud-prg .hud-prg-meter > s.is-next { animation: hud-dcb-gem 1.6s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
+  .hud-prg .hud-prg-event::before { animation: hud-dcb-heart 1.3s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
+  .hud-dcb-ruler > i::after { animation: hud-dcb-heart 2.2s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
+  .hud-fetus > .womb-row::before { animation: hud-dcb-rise 4.2s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
+  .hud-fetus > .womb-row::after { animation: hud-dcb-rise2 5.6s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
+  .hud-fetus-baby :is(.hand, .legs) { animation: hud-dcb-hand 2.6s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
+  .hud-fetus > .womb-row .halo { animation: hud-dcb-turn 26s linear infinite; animation-play-state: var(--dcb, paused); }
+  .hud-mkv-badges .hud-mark-ico { animation: hud-dcb-pin 3.2s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
+  .hud-mkv-badges .hud-mark-ico::after { animation: hud-dcb-gloss 3.2s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
+  .hud-sclock.is-chips .hud-sclock-dur .hud-v-medal::after { animation: hud-dcb-turn 12s linear infinite; animation-play-state: var(--dcb, paused); }
+  .hud-sclock.is-chips .hud-sclock-chip > i { animation: hud-dcb-rock 2.2s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
+}
+@keyframes hud-dcb-hand { 0%, 100% { rotate: 0deg; } 45% { rotate: 5deg; } }
+@keyframes hud-dcb-drift { from { opacity: 1; } to { opacity: .62; } }
+@keyframes hud-dcb-twinkle { 0%, 100% { scale: 1; } 50% { scale: .45; } }
+@keyframes hud-dcb-ping { 0% { scale: 1; opacity: .9; } 100% { scale: 2.7; opacity: 0; } }
+@keyframes hud-dcb-rock { 0%, 100% { rotate: 0deg; } 30% { rotate: -11deg; } 70% { rotate: 9deg; } }
+@keyframes hud-dcb-breath { 0%, 100% { scale: 1; opacity: .08; } 50% { scale: 1.12; opacity: .18; } }
+@keyframes hud-dcb-leaf { 0%, 100% { translate: 0 0; } 50% { translate: 0 1.2px; } }
+@keyframes hud-dcb-shine { 0% { background-position: 110% 0; } 70%, 100% { background-position: 0 0; } }
+@keyframes hud-dcb-ring { 0% { scale: .8; opacity: .9; } 100% { scale: 1.5; opacity: 0; } }
+@keyframes hud-dcb-gem { 0%, 100% { scale: 1; } 50% { scale: 1.35; } }
+@keyframes hud-dcb-heart { 0%, 40%, 100% { scale: 1; } 15% { scale: 1.22; } 28% { scale: .96; } }
+@keyframes hud-dcb-rise { 0%, 100% { translate: 0 0; } 50% { translate: 2px -9px; } }
+@keyframes hud-dcb-rise2 { 0%, 100% { translate: 0 0; } 50% { translate: -3px -13px; } }
+@keyframes hud-dcb-turn { to { rotate: 360deg; } }
+@keyframes hud-dcb-pin { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-7deg); } 70% { transform: rotate(6deg); } }
+@keyframes hud-dcb-gloss { 0% { background-position: 0 0, 100% 0; } 60%, 100% { background-position: 0 0, 0 0; } }
+
+/* Самая узкая карточка: длинным словам хватает строки. */
+@media (max-width: 480px) {
+  .hud-fetus:has(> .womb-row) { padding: 10px 11px 12px; }
+  /* Телефон: малыш слева, имя и пол рядом с ним, «на кого похож» и кнопки — во всю ширину. */
+  .hud-fetus:has(> .womb-row) { display: flow-root; }
+  .hud-fetus > .womb-row { float: left; margin: 0 12px 6px 0; padding: 8px 4px 2px; }
+  .hud-fetus > .txt { display: block; }
+  .hud-fetus > .txt > .kind { display: block; padding-top: 10px; line-height: 1.2; }
+  .hud-fetus > .txt > small, .hud-fetus > .txt > .sex { display: block; margin-top: 4px; }
+  .hud-fetus > .txt > .hud-fetus-btn.is-roll { margin-top: 8px; }
+  .hud-fetus > .txt > .looks { clear: left; gap: 6px; margin-top: 0; padding-top: 4px; }
+  .hud-fetus > .txt .looks-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .hud-fetus > .txt .looks-row:has(> b) { grid-template-columns: 20px minmax(0, 1fr); }
+  .hud-fetus > .txt .looks-row > b { grid-row: 1 / span 2; }
+  .hud-fetus > .txt .trait { display: flex; min-height: 30px; padding: 5px 9px 6px 36px; border-radius: 10px; line-height: 1.25;
+    background: linear-gradient(var(--fam-acc), var(--fam-acc)) 0 100% / var(--chance, 0%) 2px no-repeat, color-mix(in srgb, var(--fam-acc) 9%, transparent); overflow: hidden; }
+  .hud-fetus > .txt .trait > i { left: 9px; }
+  .hud-fetus > .txt .trait.is-eye > i { left: 7px; }
+  .hud-fetus > .txt .trait small { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .hud-fetus > .txt > .acts { clear: left; margin-top: 0; padding-top: 10px; }
+  .hud-fetus > .txt > .acts > * { flex: 1 1 auto; justify-content: center; text-align: center; padding-inline: 6px; }
+  .hud-fetus > .txt > .acts > .hud-fetus-fate { padding: 0; }
+  .hud-fetus > .txt > .acts > .hud-fetus-fate > summary { display: block; }
+  .hud-fetus > .txt > .acts > .hud-fetus-fate[open] { flex-basis: 100%; }
+  .hud-fetus > .txt > .acts > .hud-fetus-fate > .opts { text-align: left; }
+  .hud-cycle .hud-conception { padding-inline: 8px; }
+  .hud-prg .hud-prg-tips { padding-left: 15px; letter-spacing: -.012em; }
+}
+
+/* Запасной знак незнакомого следа (render/decor-body.js, запасныеСледы). */
+.hud-mark-ico > .hud-dcb-any { display: block; width: 1.4em; height: 1.4em; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; color: color-mix(in srgb, var(--mk, #d9548a) 25%, #fff); }
+.hud-mark-ico > .hud-dcb-any .f { fill: currentColor; stroke: none; }
+.hud-mkv-badges .hud-mark.is-other { --mk: var(--hud-accent, #d9548a); }
+.hud-mkv-badges .hud-mark-ico > .hud-dcb-any { color: color-mix(in srgb, var(--mk) 38%, #1c0f18); }
+/* Подпись-кнопка (пол персонажа) в узкой карточке переносится на две строки: двоеточие держим рядом с ней. */
+.hud-os-card .hud-key:has(> .hud-gender-edit) { display: inline-flex; align-items: baseline; max-width: 100%; }
+.hud-os-card .hud-key > .hud-gender-edit { min-width: 0; text-align: start; }

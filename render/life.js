@@ -18,29 +18,30 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.19-species.1';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.19-species.1';
-import { тотЖеПоток } from '../story-time.js?v=23.91.19-species.1';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.19-species.1';
-import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.19-species.1';
-import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.19-species.1';
-import { settings } from '../settings.js?v=23.91.19-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.19-species.1';
-import { градусы } from '../units.js?v=23.91.19-species.1';
-import { разобратьХод } from './carryover.js?v=23.91.19-species.1';
-import { моментСцены } from './intimacy.js?v=23.91.19-species.1';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.19-species.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.19-species.1';
-import { фотоПоИмени, getUserAvatarUrl } from '../avatars.js?v=23.91.19-species.1';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.19-species.1';
-import { namesLikelySame, упомянутВТексте, чейСонПоТексту, именемОт } from '../names.js?v=23.91.19-species.1';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.91.19-species.1';
-import { английский } from '../i18n.js?v=23.91.19-species.1';
-import { чейТелефон } from '../phone-owner.js?v=23.91.19-species.1';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.19-species.1';
-import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.19-species.1';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.19-species.1';
-import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.19-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.20-species.1';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.20-species.1';
+import { тотЖеПоток } from '../story-time.js?v=23.91.20-species.1';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.20-species.1';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.20-species.1';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.20-species.1';
+import { settings } from '../settings.js?v=23.91.20-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.20-species.1';
+import { градусы } from '../units.js?v=23.91.20-species.1';
+import { разобратьХод } from './carryover.js?v=23.91.20-species.1';
+import { моментСцены } from './intimacy.js?v=23.91.20-species.1';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.20-species.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.20-species.1';
+import { кольцоСводки, небоСуток, цветНеба, ЛЮВЕРС, раздача, запаснойЗначок, рисунокОдежды, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.20-species.1';
+import { фотоПоИмени, getUserAvatarUrl } from '../avatars.js?v=23.91.20-species.1';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.20-species.1';
+import { namesLikelySame, упомянутВТексте, чейСонПоТексту, именемОт } from '../names.js?v=23.91.20-species.1';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.91.20-species.1';
+import { английский } from '../i18n.js?v=23.91.20-species.1';
+import { чейТелефон } from '../phone-owner.js?v=23.91.20-species.1';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.20-species.1';
+import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.20-species.1';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.20-species.1';
+import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.20-species.1';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -425,6 +426,26 @@ const подписьВещи = (в) => {
   return (подпись.length > 48 ? подпись.slice(0, 49).replace(/\s+\S*$/, '') : подпись) || в.имя;
 };
 
+// Вещи, для которых у тела («Одежда» на силуэте) нет своего вида: в шкафу они всё
+// равно лежат, рисунок — запасной. Только именительный падеж: «платье с фатой» и
+// «под шалью» — про другую вещь. Цвет, ткань, состояние и подпись считает тот же
+// разбор, что и у кофты: слово на время подменяется.
+const ВЕЩЬ_БЕЗ_ВИДА = /(?<![\p{L}-])(шаль|шалька|фата|вуаль|вуалетка|муфта|боа|горжетка|портупея|подтяжки|подвязки|ряса|подрясник|сутана|тога|хитон|гиматий|сари|сарон|парео|юката|хаори|хакама|ципао|кюлоты|панталоны|кринолин|турнюр|пелерина|манишка|жабо|паранджа|никаб|скафандр|гидрокостюм|кираса|кольчуга|наплечники|наручи|поножи|латы|нарукавники|наколенники|напульсник|парик|маска|очки|запонки|брошь|веер|зонт|зонтик|рюкзак|сумка|сумочка|клатч|повязка на глаз|shawl|veil|muff|feather boa|harness|suspenders|braces|garters|cassock|toga|chiton|sari|sarong|pareo|yukata|haori|hakama|qipao|cheongsam|culottes|pantaloons|crinoline|pelerine|niqab|burqa|spacesuit|space suit|wetsuit|cuirass|chainmail|pauldrons|bracers|greaves|knee pads|wristband|wig|mask|glasses|sunglasses|cufflinks|brooch|umbrella|parasol|backpack|handbag|clutch|eyepatch|eye patch)(?![\p{L}-])/iu;
+function вещиБезВида(одежда) {
+  const out = [];
+  for (const кусок of String(одежда).replace(/\([^()]*\)?/g, ' ').split(/[,;\n]|\s+[—–]\s+/u)) {
+    const м = ВЕЩЬ_БЕЗ_ВИДА.exec(кусок);
+    if (!м || одеждаПодробно(кусок).length) continue;
+    const замена = /^[a-z]/i.test(м[0]) ? 'sweater' : 'кофта', свой = кусок.slice(0, м.index) + замена + кусок.slice(м.index + м[0].length);
+    const в = одеждаПодробно(свой)[0];
+    if (!в || в.попутно) continue;
+    const подпись = подписьВещи({ ...в, имя: '' });
+    if (!подпись.includes(замена)) continue;
+    out.push({ ...в, id: 'other', имя: м[0], текст: кусок.trim(), подпись: подпись.replace(замена, () => м[0]) });
+  }
+  return out;
+}
+
 // Одна вещь под разными подписями: «брюки» и «тёмные брюки», «трусики» и
 // «шёлковые трусики» — короткая подпись, все слова которой есть в длинной,
 // сливается в длинную (самую свежую, если таких несколько).
@@ -758,6 +779,7 @@ export function журналБыта(chat, конец = chat ? chat.length : 0, 
       const полка = шкаф.get(имя);
       let вещи = [];
       try { вещи = одеждаПодробно(одежда, полПерсонажа(поле(c, 'NSFW'), поле(c, 'Внешность'))); } catch (_) { вещи = []; }
+      вещи = [...вещи, ...вещиБезВида(одежда)];
       for (const в of вещи) {
         // Полотенце — не вещь в шкафу; «поверх костюма», «без галстука» названы попутно,
         // в косвенном падеже: подпись вышла бы корявой.
@@ -767,7 +789,7 @@ export function журналБыта(chat, конец = chat ? chat.length : 0, 
         // Верх и низ одного купальника — одна вещь в шкафу: «Белое бикини», а
         // не «бикини» и «плавок» из пояснения «ластовица плавок сдвинута».
         const купальник = (в.id === 'bra' || в.id === 'panties') && КУПАЛЬНИК.test(String(в.текст || '').split(/[,(;]| — /)[0]);
-        const подпись = подписьВещи(купальник ? { ...в, id: 'bikini' } : в);
+        const подпись = в.подпись || подписьВещи(купальник ? { ...в, id: 'bikini' } : в);
         if (купальник && полка.has(норм(подпись)) && полка.get(норм(подпись)).вХодах.has(j)) continue;
         const к = норм(подпись);
         // «в грязи», «кровь на рукаве» отделились в свою «вещь» — это состояние.
@@ -1507,7 +1529,8 @@ const ИКОНКА_ВЕЩИ = {
 };
 const ТКАНИ = { silk: 'шёлк', lace: 'кружево', sheer: 'тонкое', leather: 'кожа', knit: 'вязаное', denim: 'деним', cotton: 'хлопок', linen: 'лён', wool: 'шерсть' };
 const ИМЯ_СОБЫТИЯ = (вид) => (ВИДЫ_БЫТА[вид] ? ВИДЫ_БЫТА[вид].имя : вид === 'income' ? 'Доход' : вид === 'out' ? 'Закончилось' : вид === 'fight' ? 'Схватка' : вид === 'crash' ? 'Отходняк' : '');
-const икоСобытия = (вид, класс = '') => ико(ИКОНКА_СОБЫТИЯ[вид] || 'diamond', класс);
+// Незнакомое дело — запасной значок по его слову (render/decor-life.js).
+const икоСобытия = (вид, класс = '') => ико(Object.hasOwn(ИКОНКА_СОБЫТИЯ, вид) ? ИКОНКА_СОБЫТИЯ[вид] : запаснойЗначок()(вид), класс);
 // Тон по уровню: акцент темы — в порядке, янтарь — пора, красный — плохо.
 const ЯНТАРЬ = '#e0a458', КРАСНЫЙ = '#e46a6a';
 const тон = (v, п = {}) => (v < 30 ? 'is-low' : v < 60 || п.тревога ? 'is-mid' : 'is-ok');
@@ -1569,11 +1592,13 @@ function сводкаБыта(ж) {
     { имя: 'Сон', ик: 'moon', v: ночь ? Math.round(Math.min(1, ночь.часов / ж.норма) * 100) : null, текст: ночь ? часы(ночь.часов) : '—', под: ночь && ночь.долг >= 3 ? 'долг ' + часы(ночь.долг) : 'норма ' + ж.норма + ' ч', тревога: !!(ночь && ночь.долг >= 3) },
     { имя: 'Свежесть', ик: 'drop', v: ж.свежесть, текст: ж.свежесть === null ? '—' : ж.свежесть + '%', под: ж.бой && ж.бой.мытьёНельзя ? 'мыться нельзя' : ж.надоБы ? 'надо бы в душ' : ж.свежесть >= 70 ? 'чисто' : 'пока терпимо', тревога: !!ж.надоБы && !(ж.бой && ж.бой.мытьёНельзя) },
   ].filter(п => п.v !== null && п.v !== undefined);
+  const ЗНАК_КОЛЬЦА = { fork: 'food', bolt: 'energy', moon: 'sleep', drop: 'wash' };
+  const взятьЗнак = раздача(СКОЛЬКО_ЗАПАСНЫХ.сводка);
   const плитка = (п) => {
     const кл = тон(п.v, п);
     const подпись = `<span class="hud-life-gauge-name">${ико(п.ик)}${п.имя}</span><span class="hud-v-tag">${escapeHtml(п.под)}</span>`;
     if (вид === 'bars') return `<div class="hud-life-gauge ${кл}" style="${цветТона(кл)}" title="${escapeHtml(п.имя + ': ' + п.под)}">${подпись}<span class="hud-v-mini-bar"><i style="width:${Math.max(3, п.v)}%"></i></span><b class="hud-v-num">${escapeHtml(String(п.текст))}</b></div>`;
-    return `<div class="hud-life-gauge ${кл}" style="${цветТона(кл)}" title="${escapeHtml(п.имя + ': ' + п.под)}"><span class="hud-v-ring" style="--p:${п.v};--size:64px"><span class="hud-v-ring-face">${escapeHtml(String(п.текст))}</span></span>${подпись}</div>`;
+    return `<div class="hud-life-gauge ${кл}" style="${цветТона(кл)}" title="${escapeHtml(п.имя + ': ' + п.под)}">${кольцоСводки(ЗНАК_КОЛЬЦА[п.ик] || п.имя, п.v, взятьЗнак)}<b class="dkl-val hud-v-num">${escapeHtml(String(п.текст))}</b><span class="hud-life-gauge-name">${п.имя}</span><span class="hud-v-tag">${escapeHtml(п.под)}</span></div>`;
   };
   return `<div class="hud-v-card hud-life-hero" data-edit="life">${шапка}${пункты.length ? `<div class="hud-life-gauges is-${вид}">${пункты.map(плитка).join('')}</div>` : ''}</div>`;
 }
@@ -1634,7 +1659,7 @@ function суткиБыта(ж) {
     // Длинную цепочку — последние ПОДРОБНО событий; сколько было до них — строкой сверху.
     const подробно = больше ? `<div class="hud-life-day-more"><div><ul>${г.все.length > ПОДРОБНО ? `<li class="is-rest"><b>+${г.все.length - ПОДРОБНО}</b> <span>раньше</span></li>` : ''}${г.все.slice(-ПОДРОБНО).map(с => `<li><time>${чм(с.t)}</time>${икоСобытия(с.вид)}<span>${escapeHtml(String(с.что).replace(/\s*;\s*/g, ' · '))}${с.сумма ? ' — ' + деньгиHtml(с.сумма, ж.деньги.валюта) : ''}</span></li>`).join('')}`
       + `</ul></div></div>` : '';
-    return `<li class="hud-life-day-row${больше ? ' is-more' : ''}${k >= ВИДНО ? ' is-older' : ''}" data-day-g="${i}" title="${escapeHtml(г.подсказка)}" role="button" tabindex="0" aria-pressed="false"${больше ? ' aria-expanded="false"' : ''}>`
+    return `<li class="hud-life-day-row${больше ? ' is-more' : ''}${k >= ВИДНО ? ' is-older' : ''}" data-day-g="${i}" title="${escapeHtml(г.подсказка)}" role="button" tabindex="0" aria-pressed="false"${больше ? ' aria-expanded="false"' : ''}${вид === 'strip' ? ` style="--tod:${цветНеба((г.t / Ч) % 24)}"` : ''}>`
       + `<i class="hud-life-day-dot">${икоСобытия(г.виды[0])}</i><span class="hud-life-day-row-head"><time>${времяГруппы(г)}</time>${г.виды.map(в => `<em>${escapeHtml(ИМЯ_СОБЫТИЯ(в))}</em>`).join('')}${больше ? '<span class="hud-life-day-chev" aria-hidden="true"></span>' : ''}</span>`
       + `<span class="hud-life-day-short"><span>${escapeHtml(кратко(текст, 140))}</span></span>${подробно}</li>`;
   };
@@ -1711,7 +1736,7 @@ function суткиБыта(ж) {
   };
   const значки = `<span class="hud-life-day-evs is-wide">${разложить(8.5)}</span><span class="hud-life-day-evs is-narrow">${разложить(14.5)}</span>`;
   const полоса = сон ? `<span class="hud-life-day-sleep${сон.точно ? '' : ' is-approx'}" style="left:${x(сон.с)}%;width:${(x(сон.по) - x(сон.с)).toFixed(2)}%" title="Сон ${чм(сон.с)}–${чм(сон.по)}${сон.точно ? '' : ' (примерно)'}">${ико('moon')}</span>` : '';
-  return `<div class="hud-life-day is-strip" role="group" aria-label="Последние сутки"><div class="hud-life-day-track"><i class="hud-life-day-sky"></i>${полоса}${значки}<span class="hud-life-day-now" title="Сейчас ${чм(ж.сейчас)}"></span></div>`
+  return `<div class="hud-life-day is-strip" role="group" aria-label="Последние сутки"><div class="hud-life-day-track">${небоСуток(от, ж.сейчас)}${полоса}${значки}<span class="hud-life-day-now" title="Сейчас ${чм(ж.сейчас)}"></span></div>`
     + `<div class="hud-life-day-ticks">${метки.join('')}<span class="hud-life-day-tick is-now" style="left:100%">сейчас ${чм(ж.сейчас)}</span></div>${легенда}</div>`;
 }
 
@@ -1722,7 +1747,8 @@ function гардеробБыта(ж) {
   const классы = (в) => `${в.наСебе ? ' is-on' : ''}${в.вСтирке ? ' is-dirty' : ''}${в.износилось ? ' is-worn' : ''}${в.неПоПогоде ? ' is-weather' : ''}`;
   const подсказка = (в) => [в.текст || в.вещь, ТКАНИ[в.ткань] || '', `надевали ${в.раз} ${склон(в.раз, ['раз', 'раза', 'раз'])}`].filter(Boolean).join(' · ');
   const цвет = (в) => (в.цвет ? ` style="--wc:${escapeHtml(в.цвет)}"` : '');
-  const значок = (в) => ико(ИКОНКА_ВЕЩИ[в.вид] || 'shirt');
+  const взятьЗначок = запаснойЗначок();
+  const значок = (в) => ико(Object.hasOwn(ИКОНКА_ВЕЩИ, в.вид || '') ? ИКОНКА_ВЕЩИ[в.вид] : взятьЗначок(в.вещь));
   const люди = ж.гардероб.filter(г => г.вещи.length).map(г => {
     const вещи = г.вещи; // весь гардероб: лента листается вбок
     const на = г.вещи.filter(в => в.наСебе).length;
@@ -1736,7 +1762,11 @@ function гардеробБыта(ж) {
       // Строки — вниз, лишние под кнопкой «Ещё» (events.js); весь гардероб, без предела.
       тело = `<ul class="hud-life-wlist" data-hud-list="wardrobe">${г.вещи.map(в => `<li class="${классы(в).trim()}"${цвет(в)} title="${escapeHtml(подсказка(в))}">${значок(в)}<s></s><span>${escapeHtml(в.вещь)}</span><small>${метки(в).join(' · ') || escapeHtml(сколькоПрошло(в.t, ж.сейчас))}</small></li>`).join('')}</ul>`;
     } else {
-      тело = `<div class="hud-life-items">${вещи.map(в => `<span class="hud-life-item${классы(в)}"${цвет(в)} title="${escapeHtml(подсказка(в))}"><s></s>${значок(в)}<span><b>${escapeHtml(в.вещь)}</b>${метки(в).length ? `<small>${метки(в).join(' · ')}</small>` : ''}</span></span>`).join('')}</div>`;
+      // На бирке — рисунок самой вещи и образец ткани; незнакомые слова — запасные, у соседей разные.
+      const взятьВещь = раздача(СКОЛЬКО_ЗАПАСНЫХ.одежда), взятьТкань = раздача(4), взятьТон = раздача(4);
+      const рисунокБирки = (в) => рисунокОдежды(в.вид === 'other' ? в.вещь : в.текст || в.вещь, взятьВещь);
+      const тканьБирки = (в) => 'tk-' + (Object.hasOwn(ТКАНИ, в.ткань || '') ? в.ткань : 'z' + (взятьТкань(в.текст || в.вещь) + 1));
+      тело = `<div class="hud-life-items">${вещи.map(в => `<span class="hud-life-item${в.цвет ? '' : ' dkl-w' + (взятьТон(в.текст || в.вещь) + 1)}${классы(в)}"${цвет(в)} title="${escapeHtml(подсказка(в))}">${ЛЮВЕРС}<span class="dkl-thing">${рисунокБирки(в)}</span><s class="${тканьБирки(в)}"></s><span class="dkl-info"><b>${escapeHtml(в.вещь)}</b>${метки(в).length ? `<small>${метки(в).map(м => `<i>${м}</i>`).join('')}</small>` : ''}</span></span>`).join('')}</div>`;
     }
     return `<div class="hud-life-wardrobe"${правкаЧеловека(г.имя, 'C')}><div class="hud-life-wardrobe-head">${шапка}</div>${тело}</div>`;
   }).join('');

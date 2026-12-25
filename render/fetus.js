@@ -7,22 +7,28 @@
 // «Убрать беременность» стирает её из HUD совсем (hud-erase.js).
 // Клики ловит index.js (data-hud-fetus). Оформление — css/family.css.
 
-import { escapeHtml } from '../utils.js?v=23.91.19-species.1';
-import { settings } from '../settings.js?v=23.91.19-species.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.19-species.1';
-import { плодыОт, ТИПЫ_ПЛОДОВ, СОЧЕТАНИЯ, словоПолов } from './conception.js?v=23.91.19-species.1';
-import { наследование, узнатьЧерты } from './fertility.js?v=23.91.19-species.1';
-import { видСемьи, видПлодов } from './family-views.js?v=23.91.19-species.1';
-import { ЗНАЧОК_КОРЗИНЫ } from './erase-button.js?v=23.91.19-species.1';
-import { английский, тМодели } from '../i18n.js?v=23.91.19-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.20-species.1';
+import { settings } from '../settings.js?v=23.91.20-species.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.20-species.1';
+import { плодыОт, ТИПЫ_ПЛОДОВ, СОЧЕТАНИЯ, словоПолов } from './conception.js?v=23.91.20-species.1';
+import { наследование, узнатьЧерты } from './fertility.js?v=23.91.20-species.1';
+import { видСемьи, видПлодов } from './family-views.js?v=23.91.20-species.1';
+import { ЗНАЧОК_КОРЗИНЫ } from './erase-button.js?v=23.91.20-species.1';
+import { английский, тМодели } from '../i18n.js?v=23.91.20-species.1';
 
 // Малыш в плодном пузыре: свернувшийся эмбрион (голова, спинка дугой,
 // ручка у лица, ножки), пуповина, объём от градиента и блик.
 const ГОЛОВА = 'M28.4 9.6a7.6 7.6 0 1 1 0 15.2 7.6 7.6 0 0 1 0-15.2Z';
 const ТЕЛО = 'M22.6 21.4c-5.6 2.2-8.6 8.4-6.6 14 1.8 5 7.6 7.8 12.8 6.2 4.4-1.4 6.8-5.6 5.6-9.4-.8-2.6-3.2-4-5.6-3.6';
-const НОЖКА = 'M31.6 32.6c-3 .4-5.6 2.2-6.4 4.8';
-const РУЧКА = 'M24.2 24.2c.8 2.2 2.6 3.4 4.4 3.2';
+// Ручка тянется к голове, ножки поджаты. Лица нет, как у всех фигур HUD.
+const НОГА_ДАЛЬНЯЯ = 'M28.6 38.2C31.4 37.6 33.8 35.6 35.4 33.2C36 35 36.4 36.4 36.8 37.6';
+const НОГА = 'M25.4 37.6C28.4 38 31 36.6 33 34.4C33.2 36.6 33.4 38.6 33.2 40.4';
+const РУКА = 'M25.8 26.8C26.8 29.2 28.8 30.4 31 29.8C32.6 29.2 33.8 27.8 34.6 26.2';
 const ПУПОВИНА = 'M24.6 34.4c-2.4 1-3.4-1.6-5.8-.6s-2.2 3.8-4.8 3.6c-2-.2-3-1.6-4.6-1';
+const конечность = (d, кончик) => `<path class="limb-line" pathLength="100" d="${d}"/>${кончик}<path class="limb" d="${d}"/>`;
+const НОЖКИ = '<g class="legs"><g transform="translate(-2.2 -1.4)">' + конечность(НОГА_ДАЛЬНЯЯ, '<ellipse class="tip" cx="37.6" cy="38.2" rx="2.1" ry="1.3" transform="rotate(14 37.6 38.2)"/>')
+  + конечность(НОГА, '<ellipse class="tip" cx="34.2" cy="41" rx="2.3" ry="1.4" transform="rotate(10 34.2 41)"/>') + '</g></g>';
+const РУЧКА = '<g class="hand">' + конечность(РУКА, '<circle class="tip" cx="35" cy="25.4" r="1.5"/>') + '</g>';
 let счётчик = 0;
 
 function значокМалыша(пол, i) {
@@ -33,7 +39,7 @@ function значокМалыша(пол, i) {
     + `<radialGradient id="${id}b" cx=".42" cy=".3" r=".75"><stop offset="0" class="b0"/><stop offset="1" class="b1"/></radialGradient></defs>`
     + `<circle class="halo" cx="24" cy="24" r="23"/><circle class="sac" cx="24" cy="24" r="21" fill="url(#${id}s)"/>`
     + `<path class="cord" d="${ПУПОВИНА}"/>`
-    + `<g class="baby"><path class="body" d="${ТЕЛО}" fill="url(#${id}b)"/><path class="limb" d="${НОЖКА}"/><path class="limb" d="${РУЧКА}"/><path class="head" d="${ГОЛОВА}" fill="url(#${id}b)"/><circle class="eye" cx="25.6" cy="17.6" r=".9"/></g>`
+    + `<g class="baby"><path class="body" d="${ТЕЛО}" fill="url(#${id}b)"/>${НОЖКИ}<path class="head" d="${ГОЛОВА}" fill="url(#${id}b)"/>${РУЧКА}</g>`
     + `<ellipse class="gloss" cx="15" cy="12.6" rx="7" ry="3.4" transform="rotate(-36 15 12.6)"/><circle class="rim" cx="24" cy="24" r="21"/></svg>`;
 }
 // Образец цвета для прогноза глаз и волос.
@@ -105,7 +111,7 @@ export function блокПлодов(кто, { вСюжете = false, полИ�
       : `<button type="button" class="hud-fetus-btn is-roll" data-hud-fetus="roll" ${данные} title="Бросить кубик на пол — увидишь только ты и HUD">🎲 Узнать пол</button>`;
   // Глаза и волосы — по одному прогнозу на малыша.
   const похож = [].concat(мама, папа).some(Boolean) ? полы.map((_, i) => наследование(мама, папа, п.кто + '|' + i)).filter(Boolean) : [];
-  const черта = (ч, что, вид) => ч ? `<span class="trait is-${вид}"><i style="--sw:${ОБРАЗЦЫ[ч.имя] || '#999'}"></i>${ч.имя} ${что}<small>${ч.шанс}%</small></span>` : '';
+  const черта = (ч, что, вид) => ч ? `<span class="trait is-${вид}" style="--chance:${ч.шанс}%"><i style="--tone:${ОБРАЗЦЫ[ч.имя] || '#999'}"></i>${ч.имя} ${что}<small>${ч.шанс}%</small></span>` : '';
   // Черты родителей — только у беременности из сюжета: карандашик в заголовке «на кого похож».
   const правкаЧерт = вСюжете ? панельЧерт(п.кто, черты, найдено, родители) : '';
   const строкаПохож = похож.length || правкаЧерт

@@ -6,31 +6,32 @@
 // Вкладка памяти встраивает граф отношений, поэтому модуль зависит от
 // ./relations-graph.js.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.19-species.1';
-import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.19-species.1';
-import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.19-species.1';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.19-species.1';
-import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.19-species.1';
-import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.19-species.1';
-import { отложитьРисунок } from './lazy-svg.js?v=23.91.19-species.1';
-import { длинныйСписок } from './long-list.js?v=23.91.19-species.1';
-import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.19-species.1';
-import { общиеМеста } from './route-places.js?v=23.91.19-species.1';
-import { статусРужья } from '../codes.js?v=23.91.19-species.1';
-import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.19-species.1';
-import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.19-species.1';
-import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.19-species.1';
-import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.19-species.1';
-import { дм } from './conception.js?v=23.91.19-species.1';
-import { settings } from '../settings.js?v=23.91.19-species.1';
-import { статусОбещания } from '../hud-expand.js?v=23.91.19-species.1';
-import { фотоПоИмени } from '../avatars.js?v=23.91.19-species.1';
-import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.19-species.1';
-import { видМираСтарины } from './medieval-views.js?v=23.91.19-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.19-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.19-species.1';
-import { блокНедопониманий } from './misunderstandings.js?v=23.91.19-species.1';
-import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.19-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.20-species.1';
+import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.20-species.1';
+import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.20-species.1';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.20-species.1';
+import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.20-species.1';
+import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.20-species.1';
+import { отложитьРисунок } from './lazy-svg.js?v=23.91.20-species.1';
+import { длинныйСписок } from './long-list.js?v=23.91.20-species.1';
+import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.20-species.1';
+import { общиеМеста } from './route-places.js?v=23.91.20-species.1';
+import { статусРужья } from '../codes.js?v=23.91.20-species.1';
+import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.20-species.1';
+import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.20-species.1';
+import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.20-species.1';
+import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.20-species.1';
+import { дм } from './conception.js?v=23.91.20-species.1';
+import { settings } from '../settings.js?v=23.91.20-species.1';
+import { статусОбещания } from '../hud-expand.js?v=23.91.20-species.1';
+import { фотоПоИмени } from '../avatars.js?v=23.91.20-species.1';
+import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.20-species.1';
+import { событияНаШкале, чипыЭмоций } from './decor-memory.js?v=23.91.20-species.1';
+import { видМираСтарины } from './medieval-views.js?v=23.91.20-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.20-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.20-species.1';
+import { блокНедопониманий } from './misunderstandings.js?v=23.91.20-species.1';
+import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.20-species.1';
 
 function parseRoutePoint(item) {
   // Модель иногда ставит дату перед временем («09.11, 22:15») — дату отбрасываем.
@@ -235,14 +236,9 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
   const свойТаймлайн = Array.isArray(memoryData.timeline) && memoryData.timeline.length > 0 && видБлока('timelineView') !== 'classic' ? видТаймлайна(memoryData.timeline, видБлока('timelineView')) : '';
   if (свойТаймлайн) html += `<div class="hud-row full-width" data-edit="me/lg"><span class="hud-key">⏳ Таймлайн:</span> ${свойТаймлайн}</div>`;
   else if (Array.isArray(memoryData.timeline) && memoryData.timeline.length > 0) {
-    const пункты = memoryData.timeline.map(item => {
-      let text = String(item).trim().replace(/\.$/, '');
-      let timeMatch = text.match(/^\[?([\d]{1,2}\s*:\s*\d{2})\]?\s*[-—–:]?\s*(.*)$/);
-      return timeMatch
-          ? `<div class="hud-timeline-item"><div class="hud-timeline-time">${escapeHtml(timeMatch[1])}</div><div class="hud-timeline-content">${applyTooltips(timeMatch[2])}</div></div>`
-          : `<div class="hud-timeline-item"><div class="hud-timeline-content">${applyTooltips(text)}</div></div>`;
-    });
-    html += `<div class="hud-row full-width" data-edit="me/lg"><span class="hud-key">⏳ Таймлайн:</span> ${длинныйСписок(пункты, 'hud-timeline-container', 'ранние события')}</div>`;
+    // Часы на шкале времени, знак события, цвет времени суток — render/decor-memory.js.
+    const пункты = событияНаШкале(memoryData.timeline);
+    html += `<div class="hud-row full-width" data-edit="me/lg"><span class="hud-key">⏳ Таймлайн:</span> ${длинныйСписок(пункты, 'hud-timeline-container hud-v mz-tl', 'ранние события')}</div>`;
   }
   } catch (e) { console.warn('[TavernOS HUD] Memory timeline render failed:', e); }
 
@@ -273,17 +269,8 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
   }
 
   // 3. ЭМОЦИИ (Горизонтальные чипы с прокруткой)
-  const buildMoodHTML = (historyArr, currentMood, entityLabel) => {
-      if (!currentMood && (!historyArr || historyArr.length === 0)) return '';
-      let mHtml = `<div class="hud-mood-group"><div class="hud-mood-current">${escapeHtml(entityLabel)}${currentMood ? `: <span class="hud-mood-now">${escapeHtml(currentMood)}</span>` : ''}</div><div class="hud-mood-history">`;
-      (historyArr || []).forEach(item => {
-           let match = String(item).match(/^\[?([\d]{1,2}\s*:\s*\d{2})\]?\s*[-—–:]?\s*(.*)$/);
-           mHtml += match
-               ? `<div class="hud-mood-chip"><span class="hud-mood-chip-time">${escapeHtml(match[1])}</span><span class="hud-mood-chip-val">${escapeHtml(match[2])}</span></div>`
-               : `<div class="hud-mood-chip"><span class="hud-mood-chip-val">${escapeHtml(item)}</span></div>`;
-      });
-      return mHtml + `</div></div>`;
-  };
+  // Чипы: цвет, знак и край эмоции, пузырьки между чипами — render/decor-memory.js.
+  const buildMoodHTML = чипыЭмоций;
 
   if (memoryData.mood && (memoryData.mood.user?.current || memoryData.mood.char?.current || memoryData.mood.user?.history?.length > 0)) {
     let moodHtml = видБлока('moodView') !== 'classic' ? видЭмоций([
@@ -360,7 +347,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
       const вид = просрочено ? 'overdue' : ключ;
       const слово = ключ === 'kept' ? 'сдержано' : ключ === 'broken' ? 'нарушено' : просрочено ? 'срок прошёл' : 'в силе';
       const [от = '', кому = ''] = кто.split(/\s*(?:→|->|=>)\s*/);
-      разобранные.push({ от, кому, что, срок, безСрока, вид, слово });
+      разобранные.push({ от, кому, что, срок, безСрока, вид, слово, статус });
       return `<div class="hud-v-card hud-promise is-${вид}"><span class="hud-promise-ico" aria-hidden="true">${ЗНАЧОК[вид]}</span>`
         + `<div class="hud-promise-body"><p>${applyTooltips(что || кто)}</p>`
         + (что ? `<small class="hud-promise-who">${escapeHtml(от)}${кому ? ` <i aria-hidden="true">→</i> ${escapeHtml(кому)}` : ''}</small>` : '')

@@ -13,8 +13,9 @@
 // Вид живёт в обёртке .hud-mv .hud-wl: лист прозрачный и с размытием, как у
 // остальных средневековых видов (css/world-life-views.css).
 
-import { escapeHtml } from '../utils.js?v=23.91.19-species.1';
-import { engravings as art, householdRooms } from './world-life-art.js?v=23.91.19-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.20-species.1';
+import { engravings as art, householdRooms } from './world-life-art.js?v=23.91.20-species.1';
+import { раздатьЗапасные, ЗАПАСНЫХ_ВЕРЫ, ЗНАКИ_ПЛАНА, витраж, светНаПолу, знакВеры, ключНаКольце, ГОЛОВОК, КОЛОННА, ВЕСЫ, ЗНАКИ_СУДА, печатьСуда } from './decor-era.js?v=23.91.20-species.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const есть = (v) => v !== undefined && v !== null && String(v).trim() !== '';
@@ -42,20 +43,23 @@ function власть(д) {
   const естьЧем = д.власть.some(в => есть(в.области) || есть(в.заметка));
   return `<footer class="authority${пункт(естьЧем)}"><h4>Чья здесь власть</h4><dl>${д.власть.map(в => `<div><dt>${э(в.кто)}</dt>${есть(в.области) || есть(в.заметка) ? `<dd class="wl-more"><div class="wl-more-in">${чем(в)}</div></dd>` : ''}</div>`).join('')}</dl>${естьЧем ? '<span class="wl-chev" aria-hidden="true"></span>' : ''}</footer>`;
 }
-const ПОДПИСИ_МЕТОК = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
+// Буквы участков; правил больше, чем букв, — дальше числа. Мест для меток на рисунке — двенадцать.
+const ПОДПИСИ_МЕТОК = [...'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ'];
+const подписьМетки = (i) => ПОДПИСИ_МЕТОК[i] || String(i + 1);
+const МЕТОК_НА_ПЛАНЕ = 12;
 function записьПлана(п, i, выбран) {
-  const тело = `<dl><div><dt>Когда</dt><dd>${э(п.когда || 'Всегда')}</dd></div><div><dt>Для кого</dt><dd>${э(п.кого || 'Для всех')}</dd></div></dl>`
-    + (есть(п.иначе) ? `<p class="map-risk"><b>Последствие</b> ${э(п.иначе)}</p>` : '');
-  return `<article class="map-record loc-${i}${пункт(тело)}" data-wl-record="${i}"${выбран ? '' : ' hidden'}>${есть(п.где) ? `<small>${э(п.где)}${п.сейчас ? ' · <span class="map-now">действует сейчас</span>' : ''}</small>` : ''}<h4>${э(п.текст)}</h4>`
+  const тело = `<dl><div>${ЗНАКИ_ПЛАНА.when}<dt>Когда</dt><dd>${э(п.когда || 'Всегда')}</dd></div><div>${ЗНАКИ_ПЛАНА.who}<dt>Для кого</dt><dd>${э(п.кого || 'Для всех')}</dd></div></dl>`
+    + (есть(п.иначе) ? `<p class="map-risk">${ЗНАКИ_ПЛАНА.risk}<span><b>Последствие</b> ${э(п.иначе)}</span></p>` : '');
+  return `<article class="map-record loc-${i}${пункт(тело)}" style="--n:${i}" data-wl-record="${i}"${выбран ? '' : ' hidden'}>${есть(п.где) ? `<small>${э(п.где)}${п.сейчас ? ' · <span class="map-now">действует сейчас</span>' : ''}</small>` : ''}<h4>${э(п.текст)}</h4>`
     + подробно(тело) + `</article>`;
 }
 function планСлободы(д) {
-  const правила = д.правила.slice(0, 6);
+  const правила = д.правила;
   const первый = Math.max(0, правила.findIndex(п => п.сейчас));
-  const метка = (п, i, текст, класс) => `<button type="button" class="${класс} loc-${i}${п.сейчас ? ' is-now' : ''}" data-wl-place="${i}" aria-pressed="${i === первый}" aria-label="${э(п.где || п.текст)}">${текст}</button>`;
+  const метка = (п, i, текст, класс) => `<button type="button" class="${класс} loc-${i}${п.сейчас ? ' is-now' : ''}" style="--n:${i}" data-wl-place="${i}" aria-pressed="${i === первый}" aria-label="${э(п.где || п.текст)}">${текст}</button>`;
   return `<header class="atlas-heading"><small>План места</small><h3>${э(д.места.map(м => м.имя).join(' · '))}</h3></header>`
-    + `<div class="map-art">${art.map()}${правила.map((п, i) => метка(п, i, ПОДПИСИ_МЕТОК[i], 'map-dot')).join('')}</div>`
-    + (правила.length ? `<div class="map-key" aria-label="Участки на плане">${правила.map((п, i) => метка(п, i, `<i>${ПОДПИСИ_МЕТОК[i]}</i>${э(п.где || п.текст)}`, 'map-tab')).join('')}</div>` : '')
+    + `<div class="map-art">${art.map()}${правила.slice(0, МЕТОК_НА_ПЛАНЕ).map((п, i) => метка(п, i, `<b>${подписьМетки(i)}</b>`, 'map-dot')).join('')}</div>`
+    + (правила.length ? `<div class="map-key" aria-label="Участки на плане">${правила.map((п, i) => метка(п, i, `<i>${подписьМетки(i)}</i><span>${э(п.где || п.текст)}</span>`, 'map-tab')).join('')}</div>` : '')
     + `<div class="map-records" aria-live="polite">${правила.length ? правила.map((п, i) => записьПлана(п, i, i === первый)).join('') : '<p class="map-empty">Сейчас здесь ничто не ограничивает.</p>'}</div>`
     + власть(д) + д.кнопки;
 }
@@ -96,9 +100,11 @@ function обвинение(р) {
   return `<div class="rumour"><b>${э(р.состояние)}</b><span class="rumour-scale" role="img" aria-label="${э(р.ступени[р.ступень])}">${р.ступени.map((_, j) => `<i class="${j === р.ступень ? 'now' : j < р.ступень ? 'past' : ''}"></i>`).join('')}</span></div>`;
 }
 function окнаЧасовни(ряды) {
-  const окна = ряды.slice(0, 3);
-  return `<div class="rose-wall ${колонки(окна.length)}" aria-hidden="true">${окна.map((_, i) => `<div class="lancet glass-${i % 3}">${art.windowPane(i % 3)}</div>`).join('')}</div>`
-    + `<div class="chapel ${колонки(ряды.length)}">${ряды.map((р, i) => `<article class="glass-${i % 3}${пункт(есть(р.почему))}"><div class="inlay"></div><small>${э(р.что)}</small><h3>${э(р.кто)}</h3>`
+  const окна = ряды.slice(0, 3), раздать = раздатьЗапасные(ЗАПАСНЫХ_ВЕРЫ);
+  // Свеча — у первого; у остальных с той же подписью «Личная вера» — свои знаки, без одинакового ряда.
+  let свеча = false; const знак = (р) => { const личная = !р.ступени && /личн|personal/i.test(р.что || ''), ещё = личная && свеча; свеча ||= личная; return знакВеры(ещё ? '' : р.что, р.ступени, раздать, р.кто); };
+  return `<div class="rose-wall ${колонки(окна.length)}" aria-hidden="true">${окна.map((_, i) => `<div class="lancet glass-${i % 3}">${витраж(i)}</div>`).join('')}${светНаПолу(окна.length)}</div>`
+    + `<div class="chapel ${колонки(ряды.length)}">${ряды.map((р, i) => `<article class="glass-${i % 3}${пункт(есть(р.почему))}"><div class="inlay"></div><small>${знак(р)}<span>${э(р.что)}</span></small><h3>${э(р.кто)}</h3>`
       + (р.ступени ? обвинение(р) : тег('strong', р.состояние)) + `${подробно(тег('p', р.почему))}</article>`).join('')}</div>`;
 }
 function огоньБдения(ряды) {
@@ -117,7 +123,8 @@ function верностьЯрлыка(р) {
   return `<div class="trust"><span>Верность</span><b>${в}<small> / 100</small></b><span class="trust-bar" role="img" aria-label="Верность ${в} из 100"><i style="width:${в}%"></i></span></div>`;
 }
 function связкаКлючницы(ряды) {
-  return `<div class="keyrack ${колонки(ряды.length)}">${ряды.map((р, i) => `<article class="key-tag ${тонВерности(р.верность)}${пункт(есть(р.занят))}"><div class="peg">${art.key(i % 3)}</div><div class="key-card"><div class="eyelet"></div>`
+  const голова = раздатьЗапасные(ГОЛОВОК);
+  return `<div class="keyrack ${колонки(ряды.length)}">${ряды.map(р => `<article class="key-tag ${тонВерности(р.верность)}${пункт(есть(р.занят))}"><div class="peg">${ключНаКольце(р.кто, голова(р.кто))}</div><div class="key-card"><div class="eyelet"></div>`
     + `${тег('small', р.роль)}<h3>${э(р.кто)}</h3>${верностьЯрлыка(р)}${подробно(тег('p', р.занят))}</div></article>`).join('')}</div>`;
 }
 function разрезУсадьбы(ряды) {
@@ -134,9 +141,9 @@ function разрезУсадьбы(ряды) {
 // --- Суд и закон --------------------------------------------------------------------
 // ряды: [{ кто, обвинение, стадия, судья, итог, решено }]
 function весыСуда(ряды) {
-  return `<div class="court-frieze" aria-hidden="true">${art.column()}${art.scales()}${art.column()}</div><div class="tribunal">${ряды.map(р => {
-    const ст = есть(р.обвинение) || есть(р.судья) ? `<dl>${есть(р.обвинение) ? `<div><dt>Обвинение</dt><dd>${э(р.обвинение)}</dd></div>` : ''}${есть(р.судья) ? `<div><dt>Судит</dt><dd>${э(р.судья)}</dd></div>` : ''}</dl>` : '';
-    const тело = ст + (есть(р.итог) ? `<div class="ruling"><b>${р.решено ? 'Решение суда' : 'Предписание'}</b><p>${э(р.итог)}</p></div>` : '');
+  return `<div class="court-frieze" aria-hidden="true">${КОЛОННА}${ВЕСЫ()}${КОЛОННА}</div><div class="tribunal">${ряды.map(р => {
+    const ст = есть(р.обвинение) || есть(р.судья) ? `<dl>${есть(р.обвинение) ? `<div>${ЗНАКИ_СУДА.charge}<dt>Обвинение</dt><dd>${э(р.обвинение)}</dd></div>` : ''}${есть(р.судья) ? `<div>${ЗНАКИ_СУДА.judge}<dt>Судит</dt><dd>${э(р.судья)}</dd></div>` : ''}</dl>` : '';
+    const тело = ст + (есть(р.итог) ? `<div class="ruling">${печатьСуда(р.решено)}<div><b>${р.решено ? 'Решение суда' : 'Предписание'}</b><p>${э(р.итог)}</p></div></div>` : '');
     return `<article class="${р.решено ? 'decided' : 'summoned'}${пункт(тело)}"><div class="hearing">${тег('small', р.стадия)}<h3>${э(р.кто)}</h3></div>${подробно(тело)}</article>`;
   }).join('')}</div>`;
 }

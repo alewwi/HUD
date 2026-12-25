@@ -14,12 +14,13 @@
 // пустить эфир, оторвать листок, поставить галочку, лайкнуть. Отметки живут
 // в памяти страницы (как голоса в новостях) и переживают перерисовку карточки.
 
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.19-species.1';
-import { кружокФото } from '../avatars.js?v=23.91.19-species.1';
-import { ико, ИКОНКИ } from './view-icons.js?v=23.91.19-species.1';
-import { знакЗодиака } from '../i18n.js?v=23.91.19-species.1';
-import { видМираСтарины } from './medieval-views.js?v=23.91.19-species.1';
-import { обликСтарины } from './era-dress.js?v=23.91.19-species.1';
+import { escapeHtml, hudHashSeed, безБуквицы } from '../utils.js?v=23.91.20-species.1';
+import { кружокФото } from '../avatars.js?v=23.91.20-species.1';
+import { ико, ИКОНКИ } from './view-icons.js?v=23.91.20-species.1';
+import { знакЗодиака } from '../i18n.js?v=23.91.20-species.1';
+import { видМираСтарины } from './medieval-views.js?v=23.91.20-species.1';
+import { обликСтарины } from './era-dress.js?v=23.91.20-species.1';
+import { слова, запасные, ЭМБЛЕМ, знакомаяСлужба, ПОГОД, ВРЕМЁН, знакПогодыЛюбой, ПЛАКАТОВ, знакомыйПлакат, НАБРОСКОВ, запаснаяРубрика, знакомоеОбъявление, украшен, темыЗаметок, гравюра, ГЕРБ, рассказчик, громкость, головы, графикКурса, стрелкаКурса, эмблема, МАЯК, кусокНеба, крышаТумбы, плакат, набросок, знакРанга } from './decor-world.js?v=23.91.20-species.1';
 // Заголовок без значка и разметки — для видов старины.
 const безЗначка = (з) => String(з || '').replace(/<[^>]*>/g, '').replace(/^[^\p{L}]+/u, '').trim();
 const старинный = (вид) => вид === 'medieval' || вид === 'enchanted';
@@ -71,10 +72,21 @@ export function видНовостей(статьи, вид, заголовок)
     // Первая полоса: шапка газеты, главная статья с буквицей, остальные — колонками;
     // заметка в колонке свёрнута до четырёх строк, нажатие раскрывает.
     const номер = 100 + хэш(статьи.map(с => с.title).join('|')) % 900;
+    if (украшен()) {
+      // Гравюра по теме заметки, рубрики, герб; рисунок к заметке в колонке открывается вместе с текстом.
+      const темы = new Map(темыЗаметок([первая, ...прочие]).map((тема, i) => [i ? прочие[i - 1] : первая, тема]));
+      const рубрика = (с) => `<span class="dw-rub">${темы.get(с).рубрика}</span>`;
+      const заметка = (с) => `<article class="story"${с.body ? кнопка('open') + ' aria-expanded="false"' : ''}>${рубрика(с)}<h4>${т(безКавычек(с.title))}</h4>${с.body ? `${гравюра(темы.get(с).рис, ' is-small')}<p>${т(с.bare ?? с.body)}</p>${с.весть || ''}<span class="more" aria-hidden="true">читать дальше</span>` : ''}</article>`;
+      return секция('news', заголовок, корень('news', вид + ' dw',
+        `<header class="mast"><span class="dw-head"><small>Городской выпуск · №${номер}</small></span><span class="dw-name">${ГЕРБ}<b>Вечерний вестник</b></span><span class="rule" aria-hidden="true"><i>Цена 5 коп.</i><i>Срочно в номер</i></span></header>`
+        + `<article class="lead">${рубрика(первая)}<h4>${т(безКавычек(первая.title))}</h4><figure class="dw-photo">${гравюра(темы.get(первая).рис)}</figure>${первая.body ? `<p class="lede${безБуквицы(первая.bare ?? первая.body)}">${т(первая.bare ?? первая.body)}</p>${первая.весть || ''}` : ''}</article>`
+        + (прочие.length ? `<span class="dw-fold" aria-hidden="true"></span><div class="cols">${прочие.map(заметка).join('')}</div>` : '')
+        + `<span class="dw-tail" aria-hidden="true"></span>`));
+    }
     const статья = (с) => `<article class="story"${с.body ? кнопка('open') + ' aria-expanded="false"' : ''}><h4>${т(безКавычек(с.title))}</h4>${с.body ? `<p>${т(с.bare ?? с.body)}</p>${с.весть || ''}<span class="more" aria-hidden="true">читать дальше</span>` : ''}</article>`;
     return секция('news', заголовок, корень('news', вид,
       `<header class="mast"><small>Городской выпуск · №${номер}</small><b>Вечерний вестник</b><span class="rule" aria-hidden="true"><i>Цена 5 коп.</i><i>Срочно в номер</i></span></header>`
-      + `<article class="lead"><h4>${т(безКавычек(первая.title))}</h4>${первая.body ? `<p>${т(первая.bare ?? первая.body)}</p>${первая.весть || ''}` : ''}</article>`
+      + `<article class="lead"><h4>${т(безКавычек(первая.title))}</h4>${первая.body ? `<p class="lede${безБуквицы(первая.bare ?? первая.body)}">${т(первая.bare ?? первая.body)}</p>${первая.весть || ''}` : ''}</article>`
       + (прочие.length ? `<div class="cols">${прочие.map(статья).join('')}</div>` : '')));
   }
   if (вид === 'tv') {
@@ -141,6 +153,9 @@ export function видСлухов(слухи, вид, заголовок) {
   }
   if (вид === 'chain') {
     // Сарафанное радио: цепочка ртов и ушей; нажатие — «передать дальше», счёт растёт.
+    // Нарядный: у узла — значок человечка (говорит или слушает), над словами — цепочка голов по числу пересказов.
+    if (украшен()) return секция('rumors', заголовок, корень('rumors', вид + ' dw',
+      `<ol>${список.map((с, i) => { const к = ключ('pass', с), база = 3 + хэш(с) % 40, n = база + (отметки.get(к) || 0); return `<li${кнопка('pass', к)} data-base="${база}" style="--v:${громкость(n).toFixed(2)}"><span class="node">${рассказчик(i)}</span><div><span class="dw-voice">${головы(n)}<small>пересказали <b class="cnt">${n}</b> раз</small></span><p>${т(с)}</p><span class="hint" aria-hidden="true">${ико('lips')}передать дальше</span></div></li>`; }).join('')}</ol>`));
     return секция('rumors', заголовок, корень('rumors', вид,
       `<ol>${список.map((с, i) => { const к = ключ('pass', с), база = 3 + хэш(с) % 40; return `<li${кнопка('pass', к)} data-base="${база}"><span class="node">${ико(i % 2 ? 'ear' : 'lips')}</span><div><small>пересказали <b class="cnt">${база + (отметки.get(к) || 0)}</b> раз</small><p>${т(с)}</p><span class="hint" aria-hidden="true">передать дальше</span></div></li>`; }).join('')}</ol>`));
   }
@@ -153,10 +168,14 @@ const тренд = (куда) => куда === 'up' ? 'M2 26 L14 20 L22 23 L34 12
 const ЗНАК = { up: '▲', down: '▼', flat: '•' };
 // Значок статьи по названию — линией, без эмодзи; тикер — латинское слово
 // названия или первые буквы слов.
-const АКТИВЫ = [[/биткоин|btc|крипт|₿/i, 'gem'], [/золот|gold/i, 'crown'], [/нефт|brent|oil|бензин|топлив|дизел|fuel|gas/i, 'barrel'],
-  [/хлеб|bread|молок|продукт|еда|яйц|мясо|булоч|выпечк|оленин/i, 'bread'], [/аренд|квартир|жиль|ипотек|rent|дом/i, 'house'], [/зарплат|оклад|доход|wage|salary/i, 'bag'],
-  [/акци|индекс|бирж|stock|shares/i, 'chart'], [/налог|tax|штраф/i, 'receipt']];
-const значокАктива = (имя) => (АКТИВЫ.find(([rx]) => rx.test(имя)) || [, 'coins'])[1];
+const АКТИВЫ = [['биткоин* btc крипт* crypto* bitcoin', 'gem'], ['золот* gold', 'crown'], ['нефт* brent oil бензин* топлив* дизел* fuel gas petrol', 'barrel'],
+  ['хлеб* bread молок* milk продукт* =еда =еды =еду яйц* =яиц мяс булоч* выпечк* оленин* food egg', 'bread'], ['аренд* квартир* жиль ипотек* =дом =дома =домов rent house housing mortgage', 'house'], ['зарплат* оклад* доход* wage salary =salaries income', 'bag'],
+  ['акци индекс* бирж* stock share index', 'chart'], ['налог* tax штраф* тариф*', 'receipt'],
+  ['доллар* usd евро eur юан* cny иен jpy фунт gbp рубл* rub валют* курс* монет* dollar euro yen yuan pound ruble currency =currencies coin', 'coins']].map(([сл, з]) => [слова(сл), з]);
+// Незнакомый товар: весы, кошель, ящик, свиток, ключ — товар и цена вообще.
+const АКТИВЫ_ЛЮБЫЕ = ['scales', 'wallet', 'box', 'scroll', 'key'];
+const активПоСлову = (имя) => (/₿/.test(имя) ? 'gem' : /[$€¥£₽]/.test(имя) ? 'coins' : (АКТИВЫ.find(([rx]) => rx.test(имя)) || [])[1]);
+function значкиАктивов(цены) { const з = запасные(цены, (п) => !активПоСлову(п.имя), (п) => п.имя, АКТИВЫ_ЛЮБЫЕ.length); return new Map(цены.map((п, i) => [п, активПоСлову(п.имя) || АКТИВЫ_ЛЮБЫЕ[з[i]]])); }
 function тикер(имя) {
   const слова = String(имя).replace(/[«»"]/g, '').split(/[\s-]+/).filter(w => /^[\p{L}\p{N}]/u.test(w));
   const лат = слова.find(w => /^[A-Z][A-Za-z]{2,}$/.test(w));
@@ -170,6 +189,7 @@ export function видЭкономики(строки, вид, заголово�
   const цены = все.filter(п => п.заметка === undefined);
   const заметки = все.filter(п => п.заметка !== undefined).map(п => `<p class="note">${т(п.заметка)}</p>`).join('');
   if (!все.length) return '';
+  const значки = значкиАктивов(цены);
   if (вид === 'board') {
     // Табло биржи: точечные цифры на чёрном; нажатие — взять котировку на заметку (звезда).
     return секция('eco', заголовок, корень('eco', вид,
@@ -180,15 +200,21 @@ export function видЭкономики(строки, вид, заголово�
   if (вид === 'tiles') {
     // Котировки плитками: значок актива, тикер, крупная цена, столбики объёма
     // и линия тренда с огоньком на конце. Нажатие переворачивает плитку.
+    // Нарядные: чеканный медальон, утопленная цена, стрелка курса на миллиметровке. Стрелка — направление, не история.
+    if (украшен()) return секция('eco', заголовок, корень('eco', вид + ' dw',
+      `<div class="grid">${цены.map(п => { const медаль = `<span class="dw-coin">${ико(значки.get(п), 'asset')}</span>`; return `<div class="tile is-${п.куда}"${кнопка('flip')} aria-expanded="false"><div class="face front">`
+        + `<div class="top">${медаль}<span class="tkr">${т(тикер(п.имя))}</span>${стрелкаКурса(п.куда)}</div><span class="nm">${т(п.имя)}</span><b>${т(п.значение)}</b>`
+        + (п.изменение ? `<em>${ЗНАК[п.куда]} ${т(п.изменение)}</em>` : '') + `<span class="dw-plot">${графикКурса(п.куда)}</span></div>`
+        + `<div class="face back"><small>${т(п.имя)}</small><strong>${стрелкаКурса(п.куда)}${СЛОВО_КУРСА[п.куда]}</strong>${п.изменение ? `<p>${т(п.изменение)}</p>` : ''}<span>${т(п.значение)}</span></div></div>`; }).join('')}</div>${заметки}`));
     return секция('eco', заголовок, корень('eco', вид,
       `<div class="grid">${цены.map(п => { const х = хэш(п.имя), id = `wvsp${++счётId}`, конецY = { up: 5, down: 26, flat: 15 }[п.куда]; return `<div class="tile is-${п.куда}"${кнопка('flip')} aria-expanded="false"><div class="face front">`
-        + `<div class="top">${ико(значокАктива(п.имя), 'asset')}<span class="tkr">${т(тикер(п.имя))}</span><i class="live" aria-hidden="true"></i></div>`
+        + `<div class="top">${ико(значки.get(п), 'asset')}<span class="tkr">${т(тикер(п.имя))}</span><i class="live" aria-hidden="true"></i></div>`
         + `<span class="nm">${т(п.имя)}</span><b>${т(п.значение)}</b>`
         + (п.изменение ? `<em>${ЗНАК[п.куда]} ${т(п.изменение)}</em>` : '')
         + `<span class="vol" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i style="--h:${25 + ((х >> (i % 16)) % 7) * 11}%"></i>`).join('')}</span>`
         + `<svg class="spark" viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="g0"/><stop offset="1" class="g1"/></linearGradient></defs><path class="area" fill="url(#${id})" d="${тренд(п.куда)} L58 30 L2 30Z"/><path class="ln" d="${тренд(п.куда)}"/></svg>`
         + `<i class="tip" style="--y:${(конецY / 30).toFixed(2)}" aria-hidden="true"></i></div>`
-        + `<div class="face back">${ико(значокАктива(п.имя), 'asset')}<small>${т(п.имя)}</small><strong>${ЗНАК[п.куда]} ${СЛОВО_КУРСА[п.куда]}</strong>${п.изменение ? `<p>${т(п.изменение)}</p>` : ''}<span>${т(п.значение)}</span></div></div>`; }).join('')}</div>${заметки}`));
+        + `<div class="face back">${ико(значки.get(п), 'asset')}<small>${т(п.имя)}</small><strong>${ЗНАК[п.куда]} ${СЛОВО_КУРСА[п.куда]}</strong>${п.изменение ? `<p>${т(п.изменение)}</p>` : ''}<span>${т(п.значение)}</span></div></div>`; }).join('')}</div>${заметки}`));
   }
   if (вид === 'coins') {
     // Монетница: у каждой статьи своя монета — значок отчеканен, стрелка курса
@@ -197,7 +223,7 @@ export function видЭкономики(строки, вид, заголово�
     const СТОПКА = { up: 5, flat: 3, down: 1 };
     return секция('eco', заголовок, корень('eco', вид,
       `<div class="purse">${цены.map(п => `<div class="coin is-${п.куда} m${хэш(п.имя) % 3}"${кнопка('flip')} aria-expanded="false">`
-        + `<div class="disc"><span class="side obv">${ико(значокАктива(п.имя))}<i class="dir">${ЗНАК[п.куда]}</i></span><span class="side rev"><small>курс</small><em>${т(п.изменение || СЛОВО_КУРСА[п.куда])}</em></span></div>`
+        + `<div class="disc"><span class="side obv">${ико(значки.get(п))}<i class="dir">${ЗНАК[п.куда]}</i></span><span class="side rev"><small>курс</small><em>${т(п.изменение || СЛОВО_КУРСА[п.куда])}</em></span></div>`
         + `<span class="stack" aria-hidden="true">${'<i></i>'.repeat(СТОПКА[п.куда])}</span><b>${т(п.значение)}</b><span class="nm">${т(п.имя)}</span>${п.изменение ? `<em class="chg">${ЗНАК[п.куда]} ${т(п.изменение)}</em>` : ''}</div>`).join('')}</div>${заметки}`));
   }
   return '';
@@ -240,6 +266,14 @@ export function видГорода(строки, вид, заголовок) {
     // опасности. Нажатие — «прочитано», полоса сворачивается.
     const УРОВЕНЬ = { hi: ['III', 'высокий'], mid: ['II', 'средний'], lo: ['I', 'справка'] };
     const счёт = (ст) => все.filter(с => (СТЕПЕНЬ[с.ключ] || 'lo') === ст).length;
+    const служба = запасные(все, (с) => !знакомаяСлужба(с.ключ), (с) => с.текст, ЭМБЛЕМ);
+    // Нарядное: маяк с лучами, крупная эмблема службы, лента, три сигнальные лампы вместо чёрточек.
+    if (украшен()) return секция('city', заголовок, корень('city', вид + ' dw',
+      `<div class="sys">${МАЯК}<b>Система оповещения</b><span class="cnt">${['hi', 'mid', 'lo'].filter(счёт).map(ст => `<i class="c-${ст}" title="уровень ${УРОВЕНЬ[ст].join(' · ')}">${счёт(ст)}</i>`).join('')}</span></div>`
+      + все.map((с, i) => { const ст = СТЕПЕНЬ[с.ключ] || 'lo', ф = флажок('read', с.текст), [рим, слово] = УРОВЕНЬ[ст], лампы = { lo: 1, mid: 2, hi: 3 }[ст];
+        return `<div class="al is-${ст}${ф.cls}"${ф.attr}><span class="hazard" aria-hidden="true"></span><span class="ring" aria-hidden="true">${эмблема(с.ключ, служба[i])}</span>`
+          + `<span class="kd"><span>${т(с.подпись)}</span>${ст === 'hi' ? '<b>Экстренно</b>' : ''}<code>ГО-${рим}${String(10 + (хэш(с.текст + i) % 89))}</code></span>`
+          + `<div class="body"><p>${т(с.текст)}</p>${баллыШкалой(с.баллы)}<span class="lvl" aria-hidden="true">${[1, 2, 3].map(n => `<i class="${n <= лампы ? 'on' : ''}"></i>`).join('')}<small>уровень ${рим} · ${слово}</small></span></div><em class="seen">прочитано</em></div>`; }).join('')));
     return секция('city', заголовок, корень('city', вид,
       `<div class="sys"><span class="siren" aria-hidden="true"><i></i></span><b>Система оповещения</b><span class="cnt">${['hi', 'mid', 'lo'].filter(счёт).map(ст => `<i class="c-${ст}">${счёт(ст)}</i>`).join('')}</span></div>`
       + все.map((с, i) => { const ст = СТЕПЕНЬ[с.ключ] || 'lo', ф = флажок('read', с.текст), [рим, слово] = УРОВЕНЬ[ст];
@@ -253,12 +287,15 @@ export function видГорода(строки, вид, заголовок) {
 /* --- Прогноз погоды ---------------------------------------------------------
    ячейки: [{ period, weather, temp, note, icon, label, t, warmth }], значки — W_ICONS */
 // Цвет неба по времени суток: слово периода, иначе — по порядку.
-const НЕБО = [[/утр|morn|рассвет/i, 'dawn'], [/ден|день|полд|day|noon/i, 'noon'], [/вечер|even|закат/i, 'dusk'], [/ноч|night/i, 'night']];
-const небоПериода = (period, i, n) => (НЕБО.find(([rx]) => rx.test(period)) || [, ['dawn', 'noon', 'dusk', 'night'][Math.min(3, Math.floor(i * 4 / Math.max(1, n)))]])[1];
+const НЕБО = [['утр утро утром утренн* рассвет* предрассвет* morning morn dawn sunrise', 'dawn'], ['=день =дня =дню =днем =дне дневн* полдень полудн* полдн* day daytime noon midday afternoon', 'noon'], ['вечер* предвечерн* закат* сумер* evening eve dusk sunset', 'dusk'], ['ноч* полноч* полуноч* night midnight', 'night']].map(([сл, н]) => [слова(сл), н]);
+const небоПоСлову = (period) => (НЕБО.find(([rx]) => rx.test(period)) || [])[1];
+const небоПериода = (period, i, n) => небоПоСлову(period) || ['dawn', 'noon', 'dusk', 'night'][Math.min(3, Math.floor(i * 4 / Math.max(1, n)))];
 export function видПрогноза(ячейки, вид, заголовок, значки) {
   const все = Array.isArray(ячейки) ? ячейки : [];
   if (!все.length) return '';
-  const значок = (я) => значки[я.icon] || значки.cloudy;
+  // Незнакомая погода («швырь») — запасной рисунок, а не облако.
+  const погодаЗап = new Map(запасные(все, (я) => я.знакомо === false, (я) => `${я.period}|${я.weather}|${я.note}`, ПОГОД).map((k, i) => [все[i], k]));
+  const значок = (я) => (погодаЗап.get(я) >= 0 ? знакПогодыЛюбой(погодаЗап.get(я)) : значки[я.явление] || значки[я.icon] || значки.cloudy);
   if (вид === 'sky') {
     // Небо суток: полосы неба от рассвета к ночи, линия температуры поверх;
     // нажатие на время суток выделяет его и строку под небом.
@@ -268,6 +305,12 @@ export function видПрогноза(ячейки, вид, заголовок,
     const y = (ч) => макс === мин ? 50 : 72 - (ч - мин) / (макс - мин) * 44;
     const x = (i) => (i + .5) / n * 100;
     const точки = числа.map((ч, i) => ч === null ? null : `${x(i).toFixed(1)},${y(ч).toFixed(1)}`).filter(Boolean);
+    const времяЗап = запасные(все, (я) => !небоПоСлову(я.period), (я) => `${я.period}|${я.weather}|${я.temp}`, ВРЕМЁН);
+    // Нарядное: панорама — светило по дуге, облака, осадки и силуэт города; температура — на тёмном городе, поэтому читается всегда.
+    if (украшен()) return секция('fc', заголовок, корень('fc', вид + ' dw',
+      `<div class="sky" style="--n:${n}">${все.map((я, i) => { const небо = небоПоСлову(я.period) || 'any'; return `<div class="band b-${небо}${времяЗап[i] >= 0 ? ` u-${времяЗап[i]}` : ''} w-${погодаЗап.get(я) >= 0 ? 'any' : я.icon}"${кнопка('pick')} data-i="${i}">${кусокНеба(небо, я.icon, i, { явление: я.явление, погодаЗап: погодаЗап.get(я), времяЗап: времяЗап[i], один: i === n - 1 && n % 2 === 1 })}<span class="pd">${т(я.period)}</span><span class="tp">${т(я.temp)}</span></div>`; }).join('')}`
+      + (точки.length > 1 ? `<svg class="curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${точки.join(' ')}"/></svg>${числа.map((ч, i) => ч === null ? '' : `<i class="dw-bead" style="left:${x(i).toFixed(1)}%;--y:${y(ч).toFixed(1)}" aria-hidden="true"></i>`).join('')}` : '')
+      + `</div><ul class="notes">${все.map((я, i) => `<li class="t-${небоПоСлову(я.period) || 'any'}" data-i="${i}"><span class="ic">${значок(я)}</span><span><b>${т(я.period || я.label)}</b> ${т(я.weather || я.label)}${я.note ? ` — ${т(я.note)}` : ''}</span></li>`).join('')}</ul>`));
     return секция('fc', заголовок, корень('fc', вид,
       `<div class="sky" style="--n:${n}">${все.map((я, i) => `<div class="band b-${небоПериода(я.period, i, n)} w-${я.icon}"${кнопка('pick')} data-i="${i}"><span class="pd">${т(я.period)}</span><span class="ic">${значок(я)}</span><span class="tp">${т(я.temp)}</span></div>`).join('')}`
       + (точки.length > 1 ? `<svg class="curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${точки.join(' ')}"/></svg>` : '')
@@ -392,22 +435,32 @@ export function видГороскопа(знаки, предсказания, �
 
 /* --- Афиша -----------------------------------------------------------------
    события: [{ ключ, подпись, название, где }] */
-const ЗНАЧОК_АФИШИ = { cinema: 'film', theatre: 'mask', concert: 'music', exhibition: 'frame', festival: 'tent', sport: 'ball', club: 'sparkle', street: 'trumpet', lecture: 'mic', other: 'calendar' };
+const ЗНАЧОК_АФИШИ = { cinema: 'film', theatre: 'mask', concert: 'music', exhibition: 'frame', festival: 'tent', sport: 'ball', club: 'sparkle', street: 'trumpet', lecture: 'mic' };
+// Незнакомое событие: один и тот же запасной номер даёт значок, рисунок и краску плаката.
+const ЗНАЧКИ_АФИШИ_ЛЮБЫЕ = ['calendar', 'star', 'scroll', 'pin', 'hourglass'];
+const запасАфиши = (все) => new Map(запасные(все, (с) => !знакомыйПлакат(с.ключ), (с) => `${с.подпись}|${с.название}`, ПЛАКАТОВ).map((k, i) => [все[i], k]));
+const значокАфиши = (с, зап) => ЗНАЧОК_АФИШИ[с.ключ] || ЗНАЧКИ_АФИШИ_ЛЮБЫЕ[Math.max(0, зап.get(с))];
 export function видАфиши(события, вид, заголовок) {
   if (старинный(вид)) return видМираСтарины('events', вид, события, безЗначка(заголовок));
   const все = Array.isArray(события) ? события : [];
   if (!все.length) return '';
   const одет = обликСтарины('events', вид, все, заголовок, ДЛЯ_СТАРИНЫ);
   if (одет) return одет;
+  const зап = запасАфиши(все);
   if (вид === 'column') {
     // Афишная тумба: купол с рёбрами и шпилем, кольцо-вывеска, под свежими
     // плакатами — обрывки старых. У плаката своё оформление по виду события:
     // кино — плёнка по краям, театр — занавес, концерт — ноты, выставка — рама,
     // праздник — флажки, спорт — полосы, клуб — неон. Внизу постамент.
     // Нажатие приподнимает плакат.
+    // Нарядная: крыша с флюгером, у каждого плаката своя картинка, уголок отклеился, под ним — слои старых афиш.
+    if (украшен()) return секция('afisha', заголовок, корень('afisha', вид + ' dw',
+      `<div class="tumba">${крышаТумбы()}<span class="crown" aria-hidden="true"><i>Афиша</i></span>`
+      + `<div class="drum n-${Math.min(3, все.length)}"><span class="scraps" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${все.map(с => { const х = хэш(с.название); const k = зап.get(с); return `<div class="poster k-${с.ключ}${k >= 0 ? ` u-${k}` : ''} p${х % 4}" style="--r:${((х % 5) - 2) * .5}deg"${кнопка('lift')}>${плакат(с.ключ, k)}<span class="kind">${ико(значокАфиши(с, зап))}${т(с.подпись)}</span><b>${т(с.название)}</b>${с.где ? `<span class="foot">${т(с.где)}</span>` : ''}<i class="dw-curl" aria-hidden="true"></i></div>`; }).join('')}</div>`
+      + `<span class="plinth" aria-hidden="true"></span></div>`));
     return секция('afisha', заголовок, корень('afisha', вид,
       `<div class="tumba"><span class="finial" aria-hidden="true"></span><span class="cap" aria-hidden="true"></span><span class="crown" aria-hidden="true"><i>Афиша</i></span>`
-      + `<div class="drum"><span class="scraps" aria-hidden="true"><i></i><i></i><i></i></span>${все.map(с => { const х = хэш(с.название); return `<div class="poster k-${с.ключ} p${х % 4}" style="--r:${((х % 5) - 2) * .7}deg"${кнопка('lift')}><i class="paste" aria-hidden="true"></i><i class="deco" aria-hidden="true"></i><span class="kind">${ико(ЗНАЧОК_АФИШИ[с.ключ] || 'calendar')}${т(с.подпись)}</span><b>${т(с.название)}</b>${с.где ? `<span class="foot">${т(с.где)}</span>` : ''}</div>`; }).join('')}</div>`
+      + `<div class="drum"><span class="scraps" aria-hidden="true"><i></i><i></i><i></i></span>${все.map(с => { const х = хэш(с.название); return `<div class="poster k-${с.ключ} p${х % 4}" style="--r:${((х % 5) - 2) * .7}deg"${кнопка('lift')}><i class="paste" aria-hidden="true"></i><i class="deco" aria-hidden="true"></i><span class="kind">${ико(значокАфиши(с, зап))}${т(с.подпись)}</span><b>${т(с.название)}</b>${с.где ? `<span class="foot">${т(с.где)}</span>` : ''}</div>`; }).join('')}</div>`
       + `<span class="plinth" aria-hidden="true"></span></div>`));
   }
   if (вид === 'marquee') {
@@ -420,7 +473,7 @@ export function видАфиши(события, вид, заголовок) {
     // выглядывает винил с цветной наклейкой. Нажатие ставит пластинку играть:
     // она выезжает и крутится, рядом прыгает эквалайзер.
     return секция('afisha', заголовок, корень('afisha', вид,
-      `<div class="crate">${все.map((с, i) => { const х = хэш(с.название), значок = ЗНАЧОК_АФИШИ[с.ключ] || 'calendar'; return `<div class="rec k-${с.ключ} h${х % 6}"${кнопка('play')} aria-pressed="false">`
+      `<div class="crate">${все.map((с, i) => { const х = хэш(с.название), значок = значокАфиши(с, зап); return `<div class="rec k-${с.ключ} h${х % 6}"${кнопка('play')} aria-pressed="false">`
         + `<div class="art" aria-hidden="true"><span class="disc"><i class="label">${ико(значок)}</i></span><span class="sleeve"><i class="pat"></i><span class="side">${String(i + 1).padStart(2, '0')}</span>${ико(значок, 'big')}</span></div>`
         + `<div class="txt"><span class="k">${т(с.подпись)}</span><b>${т(с.название)}</b>${с.где ? `<small>${т(с.где)}</small>` : ''}<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div></div>`; }).join('')}</div>`));
   }
@@ -429,9 +482,14 @@ export function видАфиши(события, вид, заголовок) {
 
 /* --- Доска объявлений ---------------------------------------------------------
    объявления: строки */
+// С начала слова: «создам» — не «сдам», «победа» — не «еда».
+const сНачала = (rx) => new RegExp('(?:^|[^а-яёa-z])(?:' + rx.source + ')', 'i');
 const РУБРИКИ = [[/продаю|продам|продаётся|продается|продаются|распродаж|\bsell|for sale|\bsale\b/i, 'Продаю'], [/куплю|покупаю|\bbuy(?:ing)?\b/i, 'Куплю'], [/отдам|даром|бесплатно|в добрые руки|giving away|\bfree\b|good homes?/i, 'Даром'],
-  [/сдам|сдаётся|сдается|сниму|аренд|квартир|комнат|\brent|apartment|\broom\b|\bflat\b/i, 'Жильё'], [/ищу|требуется|требуются|нужен|нужна|ваканс|looking for|wanted|hiring|\bneeded\b|vacanc/i, 'Ищу'], [/потерял|пропал|пропала|найден|нашёл|нашел|\blost\b|missing|\bfound\b/i, 'Потери'],
-  [/приглаш|приходите|ждём|ждем|открыт|запись|приём|прием|invit|\bcome\b|welcome|\bopen|sign up/i, 'Приглашаем'], [/ремонт|репетитор|реставрац|услуг|мастер|уборк|стрижк|repair|tutor|restor|service|cleaning|haircut/i, 'Услуги']];
+  [/сдам(?![а-яё])|сдаётся|сдается|сниму|аренд|квартир|комнат(?!н)|\brent|apartment|\broom\b|\bflat\b/i, 'Жильё'], [/ищу(?![а-яё])|требуется|требуются|нужен|нужна|ваканс|looking for|wanted|hiring|\bneeded\b|vacanc/i, 'Ищу'], [/потерял|пропал|пропала|найден|нашёл|нашел|\blost\b|missing|\bfound\b/i, 'Потери'],
+  [/приглаш|приходите|ждём|ждем|открыт|запись|приём|прием|invit|\bcome\b|welcome|\bopen|sign up/i, 'Приглашаем'], [/ремонт|репетитор|реставрац|услуг|мастер|уборк|стрижк|repair|tutor|restor|service|cleaning|haircut/i, 'Услуги'],
+  // Ниже — то, что раньше оставалось просто «Объявлением».
+  [/обмен|меняю|swap|exchange|trade/i, 'Обмен'], [/урок|курс(?:ы|ов)|занятия|обучу|научу|lesson|course|classes/i, 'Уроки'], [/подработк|работа(?![а-яё])|работу|смен[аыу](?![а-яё])|\bjobs?\b|\bshifts?\b/i, 'Работа'],
+  [/попутчик|подвезу|подброшу|carpool|\bride\b/i, 'Попутчики'], [/познаком|знакомств|пообщаться|meet up|make friends/i, 'Знакомства'], [/доставк|доставлю|привезу|deliver/i, 'Доставка'], [/внимани|осторожно|просьба|просим|объявляется|attention|beware|please\b|caution/i, 'Внимание']].map(([rx, р]) => [сНачала(rx), р]);
 const рубрика = (с) => (РУБРИКИ.find(([rx]) => rx.test(с)) || [, 'Объявление'])[1];
 // Номер для отрывных листков: телефон, «ящик 14», «тел. …».
 const контакт = (с) => {
@@ -453,6 +511,10 @@ export function видОбъявлений(объявления, вид, заг�
   if (одет) return одет;
   if (вид === 'tearoff') {
     // Отрывные листки: внизу бахрома с номером; полоску можно оторвать нажатием.
+    // Нарядные: пробковая доска, набросок ручкой по словам объявления, на месте оторванного — рваный край.
+    const запас = запасные(все, (с) => !знакомоеОбъявление(с, рубрика(с)), (с) => с, НАБРОСКОВ);
+    if (украшен()) return секция('ads', заголовок, корень('ads', вид + ' dw',
+      `<div class="post n-${Math.min(3, все.length)}">${все.map((с, i) => { const х = хэш(с), своя = рубрика(с), р = своя === 'Объявление' && запас[i] >= 0 ? запаснаяРубрика(запас[i]) : своя, к = контакт(с) || р; return `<div class="note l${х % 3}" style="--r:${((х % 5) - 2) * .6}deg"><div class="dw-paper"><i class="dw-pin" aria-hidden="true"></i>${набросок(с, своя, запас[i])}<b>${т(р)}</b><p>${т(с).replace(/[+\d][\d()–-]{3,}\d/g, '<span class="dw-nb">$&</span>')}</p></div><div class="fringe">${Array.from({ length: 6 }, (_, i) => { const кл = ключ('tear', с, '|' + i); const нет = (х >> i) % 5 === 0 || отмечено(кл); return `<span class="${нет ? 'gone' : ''}"${нет ? ' aria-hidden="true"' : кнопка('tear', кл) + ` aria-label="Оторвать: ${т(к)}"`}>${т(к)}</span>`; }).join('')}</div></div>`; }).join('')}</div>`));
     return секция('ads', заголовок, корень('ads', вид,
       `<div class="post">${все.map(с => { const х = хэш(с), к = контакт(с) || рубрика(с); return `<div class="note" style="--r:${((х % 5) - 2) * .8}deg"><b>${т(рубрика(с))}</b><p>${т(с)}</p><div class="fringe">${Array.from({ length: 6 }, (_, i) => { const кл = ключ('tear', с, '|' + i); const нет = (х >> i) % 5 === 0 || отмечено(кл); return `<span class="${нет ? 'gone' : ''}"${нет ? ' aria-hidden="true"' : кнопка('tear', кл) + ` aria-label="Оторвать: ${т(к)}"`}>${т(к)}</span>`; }).join('')}</div></div>`; }).join('')}</div>`));
   }
@@ -496,6 +558,17 @@ export function видКомментариев(комментарии, вид, �
   }
   if (вид === 'forum') {
     // Форум: карточка участника и пост; нажатие на «+» прибавляет репутацию.
+    // Нарядный: шапка темы, знак ранга, цитата того, кого упомянули в ответе, роспись внизу.
+    if (украшен()) {
+      const безСобаки = (s) => String(s).replace(/^@/, '');
+      const кого = (к) => все.find(д => д !== к && безСобаки(д.name).length > 2 && к.text.toLowerCase().includes(безСобаки(д.name).toLowerCase()));
+      const людей = new Set(все.map(к => к.name)).size;
+      return секция('cmt', заголовок, корень('cmt', вид + ' dw',
+        `<header class="dw-topic"><span class="dw-bub" aria-hidden="true">${ико('speech')}</span><b>Обсуждение</b><span><i>сообщений: ${все.length}</i><i>участников: ${людей}</i></span></header>`
+        + все.map((к, i) => { const х = хэш(к.name), ранг = х % ЗВАНИЯ.length, ф = флажок('quote', к.name + к.text), о = кого(к), сеть = х % 3 !== 0;
+          return `<article class="post r${ранг + 1}${i ? '' : ' is-first'}"><aside><span class="dw-ava${сеть ? ' is-net' : ''}">${кружокФото('span', 'ava', к.name, к.initials, `--c:${к.color}`)}</span><b>${т(к.name).replace(/([_.])/g, '$1<wbr>')}</b><span class="dw-title">${знакРанга(ранг + 1)}<small>${ЗВАНИЯ[ранг]}</small></span><span class="stars" aria-hidden="true">${ико('star').repeat(ранг + 1)}</span><small class="dw-n">сообщений: ${12 + х % 3000}</small></aside>`
+            + `<div class="body"><span class="no">#${i + 1}</span>${о ? `<blockquote class="dw-cite"><small>${т(о.name)}</small>${т(о.text)}</blockquote>` : ''}<p>${т(к.text)}</p><span class="dw-sign" aria-hidden="true">${т(безСобаки(к.name)).replace(/([_.])/g, '$1<wbr>')}</span><div class="foot">${счётчик('rep', к.name + к.text, х % 60, 'heart')}<button type="button" class="act quote${ф.cls}"${ф.attr.replace(' role="button" tabindex="0"', '')}>${ико('reply')}цитировать</button></div></div></article>`; }).join('')));
+    }
     return секция('cmt', заголовок, корень('cmt', вид,
       все.map((к, i) => { const х = хэш(к.name); return `<article class="post"><aside>${кружокФото('span', 'ava', к.name, к.initials, `--c:${к.color}`)}<b>${т(к.name).replace(/([_.])/g, '$1<wbr>')}</b><small>${ЗВАНИЯ[х % ЗВАНИЯ.length]}</small><span class="stars" aria-hidden="true">${ико('star').repeat(1 + х % 5)}</span><small>сообщений: ${12 + х % 3000}</small></aside><div class="body"><span class="no">#${i + 1}</span><p>${т(к.text)}</p><div class="foot">${счётчик('rep', к.name + к.text, х % 60, 'heart')}<span class="quote">${ико('reply')}цитировать</span></div></div></article>`; }).join('')));
   }
@@ -583,6 +656,9 @@ export function действиеМира(e) {
       отметки.set(к, n);
       const счёт = цель.querySelector('.cnt');
       if (счёт) счёт.textContent = String(Number(цель.dataset.base || 0) + n);
+      // Слух стал громче: новая голова в цепочке и крупнее слова.
+      const цепь = цель.querySelector('.dw-heads');
+      if (цепь) { const всего = Number(цель.dataset.base || 0) + n; цепь.outerHTML = головы(всего); цель.style.setProperty('--v', громкость(всего).toFixed(2)); }
       перезапуск(цель, 'is-pass');
       break;
     }

@@ -5,29 +5,29 @@
 // грузится через import() при первом открытии окна (загрузитьКастомизацию):
 // при старте ни окно, ни пример HUD не нужны.
 
-import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.19-species.1';
-import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.19-species.1';
-import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.19-species.1';
-import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.19-species.1';
-import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.19-species.1';
-import { запомнитьШаг } from './events.js?v=23.91.19-species.1';
-import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.19-species.1';
-import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.19-species.1';
-import { makeFontOptions } from './fonts.js?v=23.91.19-species.1';
-import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.19-species.1';
-import { пометкаВыключено } from './customize-off.js?v=23.91.19-species.1';
-import { задатьХранилищеЗППП } from './render/sti.js?v=23.91.19-species.1';
-import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.19-species.1';
-import { порядокГрупп } from './tabs-order.js?v=23.91.19-species.1';
-import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.19-species.1';
-import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.19-species.1';
-import { hudБлоки } from './hud-block.js?v=23.91.19-species.1';
-import { parseHUDComplex } from './hud-parser.js?v=23.91.19-species.1';
-import { новыеСверху } from './render/carryover.js?v=23.91.19-species.1';
-import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.91.19-species.1';
-import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.91.19-species.1';
-import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.19-species.1';
-import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.19-species.1';
+import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.20-species.1';
+import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.20-species.1';
+import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.20-species.1';
+import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.20-species.1';
+import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.20-species.1';
+import { запомнитьШаг } from './events.js?v=23.91.20-species.1';
+import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.20-species.1';
+import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.20-species.1';
+import { makeFontOptions } from './fonts.js?v=23.91.20-species.1';
+import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.20-species.1';
+import { пометкаВыключено } from './customize-off.js?v=23.91.20-species.1';
+import { задатьХранилищеЗППП } from './render/sti.js?v=23.91.20-species.1';
+import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.20-species.1';
+import { порядокГрупп } from './tabs-order.js?v=23.91.20-species.1';
+import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.20-species.1';
+import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.20-species.1';
+import { hudБлоки } from './hud-block.js?v=23.91.20-species.1';
+import { parseHUDComplex } from './hud-parser.js?v=23.91.20-species.1';
+import { новыеСверху } from './render/carryover.js?v=23.91.20-species.1';
+import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.91.20-species.1';
+import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.91.20-species.1';
+import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.20-species.1';
+import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.20-species.1';
 // Пример HUD на языке интерфейса: английский — в режиме ENG (i18n.js).
 // Язык из таблицы переводчика: английский пример с переведёнными кусками
 // (render/sample-translate.js), пересобирается при смене языка или файла.
@@ -40,17 +40,17 @@ const пример = () => {
   return примерТаблицы;
 };
 const текстПримера = (s) => (ключЯзыкаТаблицы() ? отобразитьСтроку(s, (к) => строкаТаблицы(к) || к) : s);
-import { задатьПримерСемьи } from './render/conception.js?v=23.91.19-species.1';
-import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.19-species.1';
-import { задатьПримерМета } from './sample-meta.js?v=23.91.19-species.1';
-import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.19-species.1';
-import { привязатьИсторию } from './render/intimacy.js?v=23.91.19-species.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.19-species.1';
-import { собратьРисунок } from './render/lazy-svg.js?v=23.91.19-species.1';
-import { attachHelpMarks } from './help.js?v=23.91.19-species.1';
-import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.19-species.1';
-import { строкаВидаЧата } from './chat-looks.js?v=23.91.19-species.1';
-import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.19-species.1';
+import { задатьПримерСемьи } from './render/conception.js?v=23.91.20-species.1';
+import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.20-species.1';
+import { задатьПримерМета } from './sample-meta.js?v=23.91.20-species.1';
+import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.20-species.1';
+import { привязатьИсторию } from './render/intimacy.js?v=23.91.20-species.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.20-species.1';
+import { собратьРисунок } from './render/lazy-svg.js?v=23.91.20-species.1';
+import { attachHelpMarks } from './help.js?v=23.91.20-species.1';
+import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.20-species.1';
+import { строкаВидаЧата } from './chat-looks.js?v=23.91.20-species.1';
+import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.20-species.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyCardUiState, applyThemeColors, getStContextSafe, lastLazyThunks, readCardUiState, renderHUD, saveSettings, РАЗДЕЛИТЕЛИ, РАМКИ_ПОРТРЕТА, УГЛЫ_ШАПКИ, видыМенялись, выбор, перерисоватьКарточкиЧата, путьУзла.
@@ -227,7 +227,7 @@ export function разметкаПанелиТемы() {
           </div></details>
           <details class="hud-custom-sub hud-smooth"><summary>Интерфейс</summary>
           <div class="hud-theme-grid">
-            ${основа.выбор('lightHeadings', 'Светлее тёмные заголовки', 'На тёмных темах слишком тёмные названия секций светлеют, на светлых слишком бледные темнеют. «Авто» светлые темы не трогает.', [['off', 'Нет'], ['on', 'Да']])}
+            ${основа.выбор('lightHeadings', 'Светлее тёмные заголовки', 'На тёмных темах слишком тёмные названия секций светлеют, на светлых слишком бледные темнеют. «Авто» светлые темы трогает только на тонированном стекле.', [['off', 'Нет'], ['on', 'Да']])}
             ${основа.выбор('themedControls', 'Галочки и ползунки по теме', 'В настройках и «Кастомизации» у каждой темы своя галочка (звёзды у Вампира, сердечки у Каваи, соты у Биопанка…) и свой ползунок.', [['on', 'Да'], ['off', 'Обычные']])}
             ${основа.выбор('themedScroll', 'Прокрутка и выделение', 'Ползунок прокрутки в карточке и выделенный текст — цветом темы.', [['on', 'Цвет темы'], ['off', 'Как в Таверне']])}
             ${основа.выбор('genIndicator', 'Плашка «модель пишет HUD»', 'Пока HUD перегенерируется, над карточкой — круги на воде, пластинка и секундомер. Двигаются под курсором или по нажатию.', [['off', 'Нет'], ['on', 'Да']])}
@@ -376,7 +376,7 @@ const группыПоВкладкам = () => порядокГрупп([...new 
 // телефона (число уведомлений, контраст значков): без пересборки правка была не видна.
 const НУЖНА_СБОРКА = new Set(['phoneNotifMax', 'accentColor', 'cardBgStart', 'cardBgEnd', 'phoneBgStart', 'phoneBgEnd', 'phoneAccent']);
 const пунктыИнтерфейса = () => [
-  основа.выбор('autoAccentText', 'Акцент как текст', 'Если акцент темы плохо читается на фоне карточки (контраст ниже 4,5:1), надписи акцентом чуть темнеют или светлеют. Выбранный цвет не меняется — значок у цвета показывает контраст', [['on', 'Подправлять'], ['off', 'Как выбрано']]),
+  основа.выбор('autoAccentText', 'Акцент как текст', 'Если акцент темы или приглушённый текст плохо читается на карточке и её плашках (контраст ниже 4,5:1), такие надписи чуть темнеют или светлеют. Выбранный цвет не меняется — значок у цвета показывает контраст', [['on', 'Подправлять'], ['off', 'Как выбрано']]),
   основа.выбор('iconSet', 'Значки', 'Эмодзи или рисунки: только в свёрнутой шапке или по всей карточке', [['header', 'Рисунки в свёрнутой шапке'], ['emoji', 'Эмодзи везде'], ['svg', 'Рисунки везде']]),
   основа.выбор('iconStyle', 'Рисунок значков', 'Как нарисованы значки. Выбрали рисунок — он включается по всей карточке вместо эмодзи; «по теме» — пиксель в киберпанке, тушь в нуаре и Японии, округлые в каваи', [['auto', 'По теме'], ['line', 'Линия'], ['duotone', 'Два тона'], ['pixel', 'Пиксель'], ['ink', 'Тушь'], ['rounded', 'Округлые']]),
   основа.выбор('containerQueries', 'Узкая карточка', 'Карточка подстраивается под свою ширину, а не только под ширину окна: в узкой колонке чата на большом мониторе выглядит как на телефоне', [['off', 'Как раньше'], ['on', 'По ширине карточки']]),

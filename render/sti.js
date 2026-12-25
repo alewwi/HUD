@@ -26,17 +26,18 @@
 // (номер и свайп). Ни одного живого — акт не в счёт, и заражения от него тоже;
 // вернул свайп — вернулись и они.
 
-import { settings } from '../settings.js?v=23.91.19-species.1';
-import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.91.19-species.1';
-import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.91.19-species.1';
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.19-species.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.19-species.1';
-import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.91.19-species.1';
-import { английский, языкЗначенийМодели } from '../i18n.js?v=23.91.19-species.1';
-import { безМатки } from '../cast.js?v=23.91.19-species.1';
-import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.91.19-species.1';
-import { дм } from './conception.js?v=23.91.19-species.1';
-import { убралИгрок } from '../player-edits.js?v=23.91.19-species.1';
+import { settings } from '../settings.js?v=23.91.20-species.1';
+import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.91.20-species.1';
+import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.91.20-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.20-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.20-species.1';
+import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.91.20-species.1';
+import { английский, языкЗначенийМодели } from '../i18n.js?v=23.91.20-species.1';
+import { безМатки } from '../cast.js?v=23.91.20-species.1';
+import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.91.20-species.1';
+import { дм } from './conception.js?v=23.91.20-species.1';
+import { зерно, ЗНАК_ЛАБОРАТОРИИ, штрихкод, отметкаПробы, штатив, ПОДПИСЬ_ЛАБОРАНТА, ПЕЧАТЬ_ЛАБОРАТОРИИ, СТУПКА } from './decor-era.js?v=23.91.20-species.1';
+import { убралИгрок } from '../player-edits.js?v=23.91.20-species.1';
 
 const КЛЮЧ = 'tavernosHudSti';
 const Д = 864e5;
@@ -666,23 +667,27 @@ export function блокЗППП(данные, кто, rowClass = 'hud-row', р�
   const kto = escapeHtml(ключЧеловека(х, кто));
   let бланк;
   if (ан.старо) {
-    бланк = `<div class="hud-sti-slip is-old ${найдено.size ? 'is-pos' : 'is-neg'}">`
-      + `<div class="hud-sti-slip-head"><b>Осмотр лекаря</b><span>${escapeHtml(коротко(сценаMs))}</span></div>`
+    бланк = `<div class="hud-sti-slip dce-slip is-old ${найдено.size ? 'is-pos' : 'is-neg'}">`
+      + `<div class="hud-sti-slip-head">${СТУПКА}<b>Осмотр лекаря</b><span>${escapeHtml(коротко(сценаMs))}</span></div>`
       + (найдено.size ? `<ul class="hud-sti-list">${[...найдено.values()].map(з => `<li class="is-pos"><span>${escapeHtml(названиеВида(з.вид))}${подсказкаИмени(старинноеИмя(з.вид))}</span><b>есть</b><small>${откуда(х, з, ЛЕЧЕНИЕ_СТАРИНЫ[з.вид] || '')}</small>${кнопкаСудьбы(з)}</li>`).join('')}</ul>`
         : `<p class="hud-sti-verdict">Дурной хвори не видно</p>`)
       + `</div>`;
   } else {
     const панель = Object.entries(ВИДЫ_ЗППП).filter(([к, в]) => (полный || в.средний) && (к !== 'lice' || найдено.has(к)) && (к !== 'hiv' || медицина() === 'modern'));
-    бланк = `<div class="hud-sti-slip ${найдено.size ? 'is-pos' : 'is-neg'}">`
-      + `<div class="hud-sti-slip-head"><b>Анализ на ЗППП</b><span>${escapeHtml(дм(сценаMs))}</span></div>`
+    // Найденное — первыми строками: длинный список сворачивается, и находка не должна уйти под «Ещё».
+    панель.sort(([а], [б]) => найдено.has(б) - найдено.has(а));
+    const номер = `${ключЧеловека(х, кто)}${сценаMs}`;
+    бланк = `<div class="hud-sti-slip dce-slip ${найдено.size ? 'is-pos' : 'is-neg'}">`
+      + `<div class="dce-lab-head">${ЗНАК_ЛАБОРАТОРИИ}<span>Лаборатория «Синяя колба»</span><span class="dce-code" aria-hidden="true">${штрихкод(номер)}<i>${String(зерно(номер)).padStart(10, '0')}</i></span></div>`
+      + `<div class="hud-sti-slip-head"><b>Анализ на ЗППП</b><span>${escapeHtml(дм(сценаMs))}</span></div>${штатив(панель.map(([к]) => найдено.has(к)))}`
       + `<ul class="hud-sti-list">${панель.map(([к, в]) => {
         const з = найдено.get(к);
         const проба = `<i class="hud-sti-probe${пробаАнализа(к) === 'из вены' ? ' is-blood' : ''}">${пробаАнализа(к)}</i>`;
-        return з ? `<li class="is-pos"><span>${escapeHtml(в.анализ)}${проба}</span><b>обнаружено</b><small>${откуда(х, з, ЛЕЧЕНИЕ_КОРОТКО[к] || '')}</small>${кнопкаСудьбы(з)}</li>`
-          : `<li><span>${escapeHtml(в.анализ)}${проба}</span><b>не обнаружено</b></li>`;
+        return з ? `<li class="is-pos">${отметкаПробы(true)}<span>${escapeHtml(в.анализ)}${проба}</span><b>обнаружено</b><small>${откуда(х, з, ЛЕЧЕНИЕ_КОРОТКО[к] || '')}</small>${кнопкаСудьбы(з)}</li>`
+          : `<li>${отметкаПробы(false)}<span>${escapeHtml(в.анализ)}${проба}</span><b>не обнаружено</b></li>`;
       }).join('')}</ul>`
       + (найдено.size ? `<small class="hud-sti-note">Лечить и партнёра — иначе инфекция вернётся.</small>` : '')
-      + `</div>`;
+      + `<div class="dce-lab-foot" aria-hidden="true"><span>${ПОДПИСЬ_ЛАБОРАНТА}<small>Врач-лаборант</small></span>${ПЕЧАТЬ_ЛАБОРАТОРИИ}</div></div>`;
   }
   if (typeof рисовать === 'function') {
     try { const свой = рисовать(бланкЗППП(кто, сценаMs)); if (свой) бланк = свой; } catch (_) { /* вид сломался — остаётся бланк */ }

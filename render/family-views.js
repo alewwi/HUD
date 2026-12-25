@@ -10,11 +10,12 @@
 // сверх прежнего. Оформление — css/family-views.css; движение — только под
 // курсором или после касания.
 
-import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.19-species.1';
-import { фотоПоИмени } from '../avatars.js?v=23.91.19-species.1';
-import { гдеПравка } from '../edit-mark.js?v=23.91.19-species.1';
-import { ЖИРАФ, плюшевый, мордаЗверька } from './views-scenes.js?v=23.91.19-species.1';
-import { settings } from '../settings.js?v=23.91.19-species.1';
+import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.20-species.1';
+import { фотоПоИмени } from '../avatars.js?v=23.91.20-species.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.20-species.1';
+import { ЖИРАФ, плюшевый, мордаЗверька } from './views-scenes.js?v=23.91.20-species.1';
+import { settings } from '../settings.js?v=23.91.20-species.1';
+import { ПРИЩЕПКА, ВЕРЁВКА, сценаСнимка, раздача, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.20-species.1';
 
 // Выбранный вид семейного блока. Список видов — в views.js (ВИДЫ_БЛОКОВ);
 // здесь только проверка по своему списку, чтобы не тянуть views.js по кругу
@@ -207,11 +208,19 @@ const рожд = (р) => р.рожд ? `${р.рожд.точно ? '' : '≈ '}$
 const тревоги = (р) => р.тревоги.length ? `<span class="alerts">${р.тревоги.map(([тон, з, т]) => `<i class="is-${тон}" title="${escapeHtml(т)}">${з}</i>`).join('')}</span>` : '';
 const кнопка = (р, класс, внутри) => `<button type="button" class="hud-kid-chip is-${р.вид}${р.вкл ? ' is-on' : ''} ${класс}" data-kid="${р.i}" style="--i:${р.i}">${внутри}</button>`;
 
-// Полароиды на бечёвке с прищепками.
+// Полароиды на бечёвке с прищепками: у каждого снимка свой отрезок верёвки,
+// вместе они тянутся через весь ряд. На снимке — игрушка малыша (decor-life.js).
 function полароиды(дети) {
-  return `<div class="hud-kid-tracker hud-ktv is-polaroid"><i class="twine" aria-hidden="true"></i>${дети.map(р => кнопка(р, 'kp-card',
-    `<i class="pin" aria-hidden="true"></i><span class="photo">${иконка(р.игрушки[р.i % р.игрушки.length][1], 'big')}${иконка(р.игрушки[(р.i + 1) % р.игрушки.length][1], 'small')}<em>${escapeHtml(р.этап)}</em></span>`
-    + `<b class="name">${escapeHtml(р.имя)}</b><small>${escapeHtml(р.возраст)}</small>${рожд(р) ? `<small class="born">🎂 ${рожд(р)}</small>` : ''}${тревоги(р)}`)).join('')}</div>`;
+  const взять = раздача(СКОЛЬКО_ЗАПАСНЫХ.игрушки), занято = new Set();
+  // Детей много — игрушки не повторяются: сначала ещё не занятая своя, свои кончились — запасная.
+  const игрушка = (р) => {
+    const n = р.игрушки.length;
+    for (let k = 0; k < n; k++) { const и = р.игрушки[(р.i + k) % n][0]; if (!занято.has(и)) { занято.add(и); return и; } }
+    return `${р.имя} ${р.i}`;
+  };
+  return `<div class="hud-kid-tracker hud-ktv is-polaroid">${дети.map(р => `<span class="dkl-slot">${ВЕРЁВКА}${кнопка(р, 'kp-card',
+    `${ПРИЩЕПКА}<span class="photo">${сценаСнимка(игрушка(р), р.игрушки[(р.i + 1) % р.игрушки.length][1], р.i, взять)}<i class="dkl-gloss" aria-hidden="true"></i></span>${р.этап ? `<em class="dkl-tape">${escapeHtml(р.этап)}</em>` : ''}`
+    + `<b class="name">${escapeHtml(р.имя)}</b><small>${escapeHtml(р.возраст)}</small>${рожд(р) ? `<small class="born">🎂 ${рожд(р)}</small>` : ''}${тревоги(р)}`)}</span>`).join('')}</div>`;
 }
 
 // Деревянные кубики: на передней грани фото или буква имени, сбоку игрушка.

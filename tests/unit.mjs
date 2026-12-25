@@ -2118,7 +2118,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     проверить('часы сцены: циферблат — дуга, три точки, стрелки; линия — три булавки и «сейчас»', циферблат.includes('class="arc"') && (циферблат.match(/<circle class="is-/g) || []).length === 3 && циферблат.includes('class="h"')
       && (линия.match(/hud-sclock-pin is-/g) || []).length === 3 && линия.includes('сейчас 20:10') && !/NaN|undefined/.test(циферблат + линия), линия.slice(0, 300));
     const полоса = SC.часыСцены(адриан, CHR.состояниеСцены);
-    проверить('часы сцены: полоса — длительность и чипы со словами', полоса.includes('1 ч 40 мин') && полоса.includes('пропущено') && полоса.includes('Лена ждал(а) с 19:45'), полоса.slice(0, 300));
+    проверить('часы сцены: полоса — длительность и чипы со словами', полоса.includes('1 ч 40 мин') && полоса.includes('пропущено') && полоса.includes('<span class="what">Лена</span><em>ждал(а) с 19:45</em>'), полоса.slice(0, 300));
     проверить('часы сцены: строка для модели', SC.строкаЧасовСцены(адриан, CHR.состояниеСцены).startsWith('late: ужин с родителями 19:00 пропущено'));
     {
       // Живой чат, ход 352: свежая ссадина 30.06 — не та, что была 21–22.06
@@ -2160,7 +2160,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     проверить('секреты: сетка — опасное выше, столбцы людей, список для телефона', html.indexOf('Близнецы') < html.indexOf('Нолан сливает') && html.includes('hud-sgrid-head') && html.includes('hud-sgrid-person') && html.includes('нельзя'));
     проверить('секреты: меньше трёх в «auto» — сетки нет', G.сеткаСекретов(сек.slice(0, 2), ход) === '');
     проверить('секреты: «Пять Фонарщиков», «Пресса» — группы; «Дамиан», «Всеволод» — люди', G.этоГруппа('Пять Фонарщиков') && G.этоГруппа('Пресса') && !G.этоГруппа('Дамиан') && !G.этоГруппа('Всеволод'));
-    проверить('секреты: под секретом — доля знающих', /hud-sgrid-fact" title="[^"]*знают \d+ из \d+" style="--k:\d+%"/.test(html));
+    проверить('секреты: под секретом — доля знающих', /hud-sgrid-fact" title="[^"]*знают \d+ из \d+" style="--know:\d+%"/.test(html));
   }
   // Быт: накопитель по прошлым ходам.
   {
@@ -2466,7 +2466,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     const { settings: НСб } = await модуль('settings.js');
     const виды = {};
     for (const [к, в] of [['lifeGaugeView', 'rings'], ['lifeGaugeView', 'bars'], ['lifeDayView', 'strip'], ['lifeDayView', 'clock'], ['wardrobeView', 'rail'], ['wardrobeView', 'list']]) { НСб[к] = в; виды[к + ':' + в] = LF.buildLifeHTML(ж2, 'z', true); delete НСб[к]; }
-    проверить('быт: сводка кольцами — четыре кольца, полосками — четыре полоски', (виды['lifeGaugeView:rings'].match(/class="hud-v-ring"/g) || []).length === 4 && виды['lifeGaugeView:bars'].includes('hud-life-gauges is-bars'), виды['lifeGaugeView:rings'].slice(0, 300));
+    проверить('быт: сводка кольцами — четыре кольца, полосками — четыре полоски', (виды['lifeGaugeView:rings'].match(/class="dkl-ring"/g) || []).length === 4 && виды['lifeGaugeView:bars'].includes('hud-life-gauges is-bars'), виды['lifeGaugeView:rings'].slice(0, 300));
     проверить('быт: сутки — лента со сном и значками, циферблат с дугой сна', виды['lifeDayView:strip'].includes('hud-life-day-ev') && виды['lifeDayView:clock'].includes('hud-life-dial'), виды['lifeDayView:strip'].match(/hud-life-day[^>]*>/g));
     проверить('быт: вешалка — плечики цветом вещи, список — значок вида', виды['wardrobeView:rail'].includes('hud-life-hanger') && /--wc:#/.test(виды['wardrobeView:rail']) && виды['wardrobeView:list'].includes('hud-life-wlist') && виды['wardrobeView:list'].includes('hud-v-ico'));
     const лента = виды['lifeDayView:strip'];
@@ -2505,20 +2505,20 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     Object.defineProperty(адриан, '__hudИстория', { value: () => [{ назад: 1, данные: { 'Словесная дуэль': 'ini: Дамиан, 60; tn: спор' } }] });
     Object.defineProperty(адриан, '__hudХод', { value: () => ({ memory: { timeline: ['12.06 21:00 - объявили помолвку с Валерией на свадьбе Холлоуэйов'], important: [] } }) });
     const html = DU.buildDuel('ini: Мари, 70; gv: Дамиан уступил в деньгах; tn: ссора', адриан);
-    проверить('дуэль: Мари отыграла 30, указатель у неё', html.includes('Ведёт Мари, 70 из 100') && html.includes('+30 в пользу Мари'), html.slice(0, 400));
+    проверить('дуэль: Мари отыграла 30, указатель у неё', html.replace(/<[^>]+>/g, '').includes('Ведёт Мари 70 из 100') && html.includes('+30 в пользу Мари'), html.slice(0, 400));
     // Ходы 327–337: «ini: THE LANTERNS Damian Hartley, 85» — ведёт сам владелец
     // (приставка с одним пробелом), соперник — сосед по сцене.
     const тк = { 'Имя': 'THE LANTERNS  Damian Hartley' };
     Object.defineProperty(тк, '__соседи', { value: [{ имя: 'THE LANTERNS  Damian Hartley', данные: тк }, { имя: 'Мари Беннет', данные: {} }] });
     const свой = DU.buildDuel('ini: THE LANTERNS Damian Hartley, 85; gv: empty; tn: глухой шепот | приказ', тк);
-    проверить('дуэль: ведёт сам владелец с приставкой — 85, соперник из сцены', свой.includes('Ведёт Damian, 85 из 100') && /<b>Мари<\/b><em class="hud-v-num">15</.test(свой) && !/<b>THE<\/b>/.test(свой), свой.slice(0, 500));
+    проверить('дуэль: ведёт сам владелец с приставкой — 85, соперник из сцены', свой.replace(/<[^>]+>/g, '').includes('Ведёт Damian 85 из 100') && /<b>Мари<\/b><em class="hud-v-num">15</.test(свой) && !/<b>THE<\/b>/.test(свой), свой.slice(0, 500));
     проверить('дуэль: всплыла помолвка из памяти', html.includes('Всплыло из прошлого') && html.includes('помолвку'));
     проверить('дуэль: без ini/gv/tn — ничего', DU.buildDuel('просто спорят', адриан) === '');
     // Живой чат, 378 → 380: спор с Мари о завтраке и коса Олив — разные дуэли.
     const утро = { 'Имя': 'THE LANTERNS  Damian Hartley', 'Глубина конфликта': 'wy: неспособность Дамиана заплести французскую косу Олив; dys: 1' };
     Object.defineProperty(утро, '__hudИстория', { value: () => [{ назад: 1, данные: { 'Глубина конфликта': 'wy: отказ близнецов завтракать по стандартному протоколу; dys: 1', 'Словесная дуэль': 'ini: Мари Беннет, 90; gv: THE LANTERNS Damian Hartley признал неспособность накормить детей; tn: спор' } }] });
     const коса = DU.buildDuel('ini: Олив Беннет, 100; gv: THE LANTERNS Damian Hartley признал поражение перед зеркалом; tn: холод', утро);
-    проверить('дуэль: сменился соперник и суть — прошлый спор не в истории', коса.includes('Ведёт Олив, 100 из 100') && !/в пользу/.test(коса) && !/накормить/.test(коса), коса.slice(0, 500));
+    проверить('дуэль: сменился соперник и суть — прошлый спор не в истории', коса.replace(/<[^>]+>/g, '').includes('Ведёт Олив 100 из 100') && !/в пользу/.test(коса) && !/накормить/.test(коса), коса.slice(0, 500));
     // 333 → 337: тот же спор, суть пересказана другими словами — история есть.
     const стол = { 'Имя': 'THE LANTERNS  Damian Hartley', 'Глубина конфликта': 'wy: ссора из-за свадьбы и ледяной бойкот Мари; dys: 1' };
     Object.defineProperty(стол, '__hudИстория', { value: () => [{ назад: 1, данные: { 'Глубина конфликта': 'wy: ссора из-за свадьбы и глухой бойкот Мари', 'Словесная дуэль': 'ini: THE LANTERNS Damian Hartley, 90; tn: приказ' } }] });
@@ -2826,6 +2826,8 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
 {
   const д = Sch.normalizeJSONData(P.parseHUDComplex(hud({ sc: { T: '10:00' }, cs: [{ N: 'Лилиан' }] })));
   проверить('нормализация даёт все разделы', Array.isArray(д.characters) && Array.isArray(д.diary) && Array.isArray(д.dreams) && д.memory && д.world && д.scene, Object.keys(д).join(' '));
+  const домочадцы = Array.from({ length: 12 }, (_, i) => `Слуга ${i + 1} | конюх | верен`);
+  проверить('старина: разделы эпохи не режутся до восьми записей', Sch.normalizeJSONData({ epoch: { hh: домочадцы } }).epoch?.hh?.length === 12);
   const Ch = await модуль('hud-check.js');
   const St2 = await модуль('settings.js');
   St2.settings.enableDiary = true;
@@ -3583,7 +3585,7 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     const физ3 = VF.видПоля('физиология', 'абсолютная, ледяная ярость', 'sensors');
     проверить('пилюли: прилагательное с запятой не отрывается', (физ3.match(/class="tile/g) || []).length === 1);
     const место = VF.видПоля('место', 'Нью-Йорк, Манхэттен, бункер', 'crumbs');
-    проверить('пилюли: место по-прежнему режется по запятой', (место.match(/<li/g) || []).length === 3);
+    проверить('пилюли: место по-прежнему режется по запятой', (место.match(/<li /g) || []).length === 3);
   }
 
   // Удаление из HUD забирает и запись о потере, возврат её приносит.
@@ -5379,8 +5381,8 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
     проверить('вести выключены — новости как в современности', безВестей.includes('Текст указа') && !безВестей.includes('hud-news-from') && МЖ.разобратьВесть('А | Б | В | Г | Д').body === 'Б | В | Г | Д');
     Н.medNews = true;
     const { buildCasketHTML } = await модуль('render/medieval.js');
-    const шк = buildCasketHTML(д.satchel, д.letters, 'c1', true, 'Агата', '20.05.1347', д.characters);
-    проверить('шкатулка: у письма в пути — когда дойдёт, у грамоты — права, предупреждение и печать', шк.includes('дойдёт: через 3 дня') && шк.includes('подателя. Даёт право: проезд по землям графа.') && шк.includes('признаёт: люди графа.') && шк.includes('За этими воротами ваша бумага ничего не значит') && шк.includes('Здесь не действует'), шк.slice(шк.indexOf('hud-docs'), шк.indexOf('hud-docs') + 500));
+    const шк = buildCasketHTML(д.satchel, д.letters, 'c1', true, 'Агата', '20.05.1347', д.characters).replaceAll('\u2060', '');   // невидимая склейка слов — не часть текста
+    проверить('шкатулка: у письма в пути — когда дойдёт, у грамоты — права, предупреждение и печать', шк.includes('дойдёт: через 3 дня') && шк.includes('<dt>Даёт право</dt><dd>проезд по землям графа') && шк.includes('<dt>Кто признаёт</dt><dd>люди графа') && шк.includes('За этими воротами ваша бумага ничего не значит') && шк.includes('Здесь не действует'), шк.slice(шк.indexOf('hud-docs'), шк.indexOf('hud-docs') + 500));
     // Законность — помаркой под ребёнком в древе.
     const { buildFamilyTree } = await модуль('render/family-tree.js');
     const др = buildFamilyTree([{ id: 'a', name: 'Роланд' }, { id: 'b', name: 'Оуэн' }], [{ from: 'a', to: 'b', label: 'отец' }], 't', { законность: МЖ.законностьДляДрева({ characters: [{ 'Имя': 'Оуэн', 'Законность': 'бастард, признан отцом' }] }) });

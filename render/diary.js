@@ -6,13 +6,13 @@
 // index.js импортирует отсюда только buildDiaryHTML и hudHasMeaningfulDiary —
 // остальное экспортируется для тестов и внутренних нужд домена.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.19-species.1';
-import { settings } from '../settings.js?v=23.91.19-species.1';
-import { ико } from './view-icons.js?v=23.91.19-species.1';
-import { английский } from '../i18n.js?v=23.91.19-species.1';
-import { видБлока } from './views.js?v=23.91.19-species.1';
-import { кружокФото } from '../avatars.js?v=23.91.19-species.1';
-import { видДневника, видДневникаТела } from './views-diary.js?v=23.91.19-species.1';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, getSafeUserName, безБуквицы } from '../utils.js?v=23.91.20-species.1';
+import { settings } from '../settings.js?v=23.91.20-species.1';
+import { ико } from './view-icons.js?v=23.91.20-species.1';
+import { английский } from '../i18n.js?v=23.91.20-species.1';
+import { видБлока } from './views.js?v=23.91.20-species.1';
+import { кружокФото } from '../avatars.js?v=23.91.20-species.1';
+import { видДневника, видДневникаТела } from './views-diary.js?v=23.91.20-species.1';
 
 // Дневник: словарь эмоциональных синонимов. Раньше всё сводилось к
 // четырём темам (sad / angry / panic / neutral) — «скука», «презрение»,
@@ -96,7 +96,12 @@ export function normalizeDiaryMood(value) {
   const знакомое = /[а-я]/.test(raw) ? '' : знакомоеСлово(raw);
   const подпись = знакомое ? НАСТРОЕНИЕ_ПО_РУССКИ[знакомое] : raw;
   if (Object.hasOwn(ЛИСТ_ПО_СЛОВУ, подпись)) return ЛИСТ_ПО_СЛОВУ[подпись];
-  return листПоСловам(знакомое || raw);
+  return листПоСловам(знакомое || raw) || 'neutral';
+}
+/** Слово настроения есть в словаре? «Ровно» от незнакомого слова — не ответ: виды рисуют тогда запасной знак. */
+export function настроениеЗнакомо(value) {
+  const raw = String(value ?? '').toLowerCase().replace(/[ё]/g, 'е').trim();
+  return normalizeDiaryMood(raw) !== 'neutral' || /^(?:neutral|нейтральн)/.test(raw) || !!знакомоеСлово(raw) || листПоСловам(raw) === 'neutral';
 }
 
 function листПоСловам(raw) {
@@ -272,8 +277,42 @@ function листПоСловам(raw) {
   for (const entry of patterns) {
     if (entry.tests.some(test => естьСлово(raw, test))) return entry.key;
   }
-  return 'neutral';
+  return (ДОБОР.find(([, rx]) => rx.test(raw)) || [''])[0];
 }
+
+// Добор: чувства, которых не было в словаре выше. Смотрим сюда последними, чтобы
+// лист и знак слов, известных раньше, остались прежними. Начало слова; «ё» — уже «е».
+const ДОБОР = [
+  ['tenderness', 'сочувств|сострадан|эмпат|забот|участи[еямю](?![а-я])|милосерд|доброт|добр(?:ый|ая)(?![а-я])|великодуш|щедр|растроган|умилен|сентимент|дружелюб|симпат|разнежен|душевн', 'compassion|sympath|empath|car(?:e|ing)(?![a-z])|kind(?:ness)?(?![a-z])|generous|generosity|touched|moved(?![a-z])|forgiv|friendl|sentimental|warm-hearted'],
+  ['love', 'близост|единени|родств|взаимност', 'intima|close(?:ness)?(?![a-z])|connect'],
+  ['devotion', 'довери|доверя|вера(?![а-я])|веру(?![а-я])|верой(?![а-я])|искренн|честн|откровенн', 'trust|hones|sincer|candor|candid|faith(?![a-z])'],
+  ['resolve', 'уверенн|смел|храбр|отваг|отважн|мужеств|настойчив|серьезн|строг|суров|целеустремл', 'confiden|brave|courag|serious|stern|solemn|motivat|persisten'],
+  ['joy', 'довольств|доволен|довольна|довольны|удовольств|наслажд|вдохнов|бодрост|бодр(?:ый|ая)(?![а-я])|энерг|прилив сил|польщен|задор|игрив|эмоциональный подъем', 'content(?:ment)?(?![a-z])|pleas(?:ed|ure|ant)|inspir|energi|energetic|refreshed|enthusias|eager|anticipat|flattered|fulfil|playful'],
+  ['relief', 'свобод|легкост|раскованн|раскрепощ', 'free(?:dom)?(?![a-z])|lightness|light(?![a-z])|liberat'],
+  ['peace', 'расслаб|ленив|лень(?![а-я])|сонлив|сонн|нег(?:а|е|ой|у)(?![а-я])|истом|принят|терпени|терпелив', 'relax|sleepy|lazy|laziness|accept|patien|mellow'],
+  ['cozy', 'комфорт|сытост', 'comfy|comfortable'],
+  ['neutral', 'невозмутим|рассеян|отвлечен', 'absent-minded|unbothered|unperturbed'],
+  ['longing', 'мечтател|мечта(?![а-я])|мечты(?![а-я])|грезы', 'dream(?:y|ing)(?![a-z])|wish(?:ful|ing)'],
+  ['respect', 'очарован|зачарован|заворож', 'enchant|captivat|mesmeri|dazzled|spellbound'],
+  ['curiosity', 'недоумен|изумлен|изумл|поражен|ожидани|озадач', 'puzzl|perplex|baffl|bemus|bewilder|astonish|amaz|surpris|expectant|expectation|wonder'],
+  ['embarrassment', 'скованн|зажат|конфуз', 'tongue-tied|self-aware'],
+  ['nervous', 'опаск|опасени|подозр|недовер|сомнен|сомнева|неуверен|осторожн|замешат|двойствен|противоречив|раздрай|дискомфорт|колеба', 'suspic|distrust|mistrust|doubt|uncertain|unsure|insecur|hesita|cautio|careful|alert|conflicted|ambivalen|torn(?![a-z])|discomfort'],
+  ['panic', 'потрясен|ступор|оторопь|оторопел|обескуражен', 'dazed|dismay|startle|rattled'],
+  ['madness', 'наважден|помутнен|дурман|гипноз|головокруж', 'dizzy|dizziness|trance|hypnot'],
+  ['thrill', 'протест|опьянен|опьянел|хмел|захмел', 'drunk|tipsy|intoxicat|protest'],
+  ['craving', 'голод|голоден|голодн', 'hungry|hunger(?![a-z])|starv'],
+  ['obsession', 'жадн', 'greed'],
+  ['irony', 'кокет|флирт|лукав|шалов', 'flirt|teas(?:e|ing)|cheek|impish|mischiev'],
+  ['calc', 'коварств|коварн|хитр|замысел', 'cunning|sly(?![a-z])|scheming|crafty'],
+  ['codependency', 'покорн|послушн|послушан', 'submissi|obedien|docile'],
+  ['contempt', 'злорад|неприязн|антипати|ехид', 'spite|malic|schadenfreude|dismissive|antipath|dislike'],
+  ['disgust', 'отторжен|неприят', 'aversion|averse'],
+  ['irritation', 'нетерпен|недовольн|недовольств', 'displeas|discontent'],
+  ['cold', 'отрешен|сдержанн|скрытн|немногословн', 'secretive|reserved|closed-off|closed off|taciturn'],
+  ['disappointment', 'обманутост', 'betrayed|cheated on'],
+  ['sad', 'боль(?!ш|ниц|нич|ной)|мук[аиу](?![а-я])|мучен|страдан|страда|хрупк|раним|беззащитн|беспомощн|непонят', 'pity|helpless|powerless|fragile|reject|ignored|misunderstood|suffer|torment|anguish'],
+  ['apathy', 'измотан|изможден|фатализм', 'spent(?![a-z])|worn(?![a-z])'],
+].map(([лист, ру, en]) => [лист, new RegExp('(?<![a-zа-я])(?:' + ру + '|' + en + ')', 'u')]);
 
 // Запись — как в настоящем дневнике: абзацы с красной строки (перенос
 // строки в тексте, в том числе написанный моделью буквально «\n»),
@@ -399,7 +438,8 @@ export function словоНастроения(mood, key) {
   const сырое = String(mood ?? '').trim();
   if (!тема || !сырое || /^(empty|none|neutral|нейтрально)$/i.test(сырое)) return '';
   return /[а-яё]/i.test(сырое) ? сырое.replace(/_/g, ' ').toLowerCase()
-    : английский() ? сырое.replace(/_/g, ' ').toLowerCase() : настроениеПоРусски(сырое, тема);
+    // Незнакомое слово — как написала модель: «ровно» было бы неправдой.
+    : английский() || !настроениеЗнакомо(сырое) ? сырое.replace(/_/g, ' ').toLowerCase() : настроениеПоРусски(сырое, тема);
 }
 export function штампНастроения(mood, key) {
   const тема = ТЕМЫ_ДНЕВНИКА[key];
@@ -429,6 +469,8 @@ export function записьДляВида(entry) {
     автор: пустоеПоле(e.author) ? '' : String(e.author), время: e.time || 'Скрытая запись', текст: renderDiaryText(e.text || ''),
     оНей: пустоеПоле(e.aboutUser) ? '' : renderDiaryText(e.aboutUser), ключ, слово: словоНастроения(e.mood || e.emotion || '', ключ),
     значок: (ТЕМЫ_ДНЕВНИКА[ключ] || {}).значок || 'heart',
+    // Слово настроения есть, но словарь его не знает: виду нужен запасной знак.
+    незнакомо: !!словоНастроения(e.mood || e.emotion || '', ключ) && !настроениеЗнакомо(e.mood || e.emotion),
   };
 }
 
@@ -466,7 +508,7 @@ export function buildDiaryHTML(diaryData, uid, isChecked, пол = '', игро�
     const seed = typeof entry === 'object' && entry !== null ? `${entry.author || ''}|${entry.time || ''}|${entry.text || ''}` : String(entry || '');
     const moodKey = typeof entry === 'string' ? 'neutral' : normalizeDiaryMood(entry.mood || entry.emotion || '');
     const штамп = typeof entry === 'string' ? '' : штампНастроения(entry.mood || entry.emotion || '', moodKey);
-    const sticker = (typeof entry === 'object' && entry !== null && entry.author && entry.author.toLowerCase() !== 'none' && entry.author.toLowerCase() !== 'empty')
+    const sticker = (typeof entry === 'object' && entry !== null && entry.author && !/^(?:none|empty)$/i.test(String(entry.author).trim()))
       ? кружокФото('span', 'hud-diary-sticker', String(entry.author), getDiaryStickerText(entry.author))
       : '';
     const stains = buildDiaryStains(seed);
@@ -479,13 +521,13 @@ export function buildDiaryHTML(diaryData, uid, isChecked, пол = '', игро�
     if (typeof entry === 'string') {
       let parts = entry.split('|'); let time = parts[0].trim(); let text = parts.length > 1 ? parts.slice(1).join('|').trim() : '';
       if (!text) { text = time; time = 'Скрытая запись'; }
-      html += `<div class="hud-diary-entry hud-diary-mood-${moodKey}">${paper}${sticker}${stains}<span class="hud-diary-damage" aria-hidden="true"></span>${живойСлой(moodKey)}<div class="hud-diary-time">${escapeHtml(time)}${штамп}</div><div class="hud-diary-text" data-i18n-skip>${renderDiaryText(text)}</div></div>`;
+      html += `<div class="hud-diary-entry hud-diary-mood-${moodKey}">${paper}${sticker}${stains}<span class="hud-diary-damage" aria-hidden="true"></span>${живойСлой(moodKey)}<div class="hud-diary-time">${escapeHtml(time)}${штамп}</div><div class="hud-diary-text${безБуквицы(text)}" data-i18n-skip>${renderDiaryText(text)}</div></div>`;
     } else {
       const author = entry && entry.author && entry.author.toLowerCase() !== 'none' && entry.author.toLowerCase() !== 'empty' ? entry.author : '';
       const time = entry && entry.time ? entry.time : 'Скрытая запись';
       const aboutUser = entry && entry.aboutUser && entry.aboutUser.toLowerCase() !== 'none' && entry.aboutUser.toLowerCase() !== 'empty' ? entry.aboutUser : '';
       const text = entry && entry.text ? entry.text : '';
-      html += `<div class="hud-diary-entry hud-diary-mood-${moodKey}">${paper}${sticker}${stains}<span class="hud-diary-damage" aria-hidden="true"></span>${живойСлой(moodKey)}${author ? `<div class="hud-diary-author">${escapeHtml(имяБезПриставки(author))}</div>` : ''}<div class="hud-diary-time">${escapeHtml(time)}${штамп}</div><div class="hud-diary-text" data-i18n-skip>${renderDiaryText(text)}</div>${aboutUser ? (settings.diaryVeil === false
+      html += `<div class="hud-diary-entry hud-diary-mood-${moodKey}">${paper}${sticker}${stains}<span class="hud-diary-damage" aria-hidden="true"></span>${живойСлой(moodKey)}${author ? `<div class="hud-diary-author">${escapeHtml(имяБезПриставки(author))}</div>` : ''}<div class="hud-diary-time">${escapeHtml(time)}${штамп}</div><div class="hud-diary-text${безБуквицы(text)}" data-i18n-skip>${renderDiaryText(text)}</div>${aboutUser ? (settings.diaryVeil === false
         ? `<div class="hud-diary-about-user"><span class="hud-diary-about-label">${подпись}:</span> <span data-i18n-skip>${renderDiaryText(aboutUser)}</span></div>`
         : `<div class="hud-diary-about-user hud-wash is-closed" role="button" tabindex="0" aria-expanded="false"><span class="hud-diary-about-label">${подпись}:</span> <span class="hud-wash-text" data-i18n-skip>${renderDiaryText(aboutUser)}</span><span class="hud-veil"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5Z"/></svg>нажми, чтобы прочесть</span></span></div>`) : ''}</div>`;
     }
@@ -585,7 +627,7 @@ export function buildBodyDiaryHTML(items, uid, isChecked, накалАвтора
     html += `<div class="hud-diary-entry hud-body-entry"${почерк}>${buildWaxDrops(seed)}` +
       (author ? `<div class="hud-diary-author">${escapeHtml(имяБезПриставки(author))}</div>` : "") +
       (time ? `<div class="hud-diary-time">${escapeHtml(time)}</div>` : "") +
-      `<div class="hud-diary-text" data-i18n-skip>${renderDiaryText(e.text || "")}</div>` +
+      `<div class="hud-diary-text${безБуквицы(e.text)}" data-i18n-skip>${renderDiaryText(e.text || "")}</div>` +
       (mood ? `<div class="hud-body-mood">${escapeHtml(mood)}</div>` : "") +
       `</div>`;
   });

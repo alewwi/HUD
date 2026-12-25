@@ -4,6 +4,25 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.20-species.1 — 2026-12-25
+
+- New: about fifty block views are decorated in the card, “World”, “Memory”, diaries, the “Casket” and medieval eras. The ideas and names are the same, while the material, drawings, rows, text and animations on hover or touch are richer.
+- New: a pressed pill, telegram, bead or ticket rises and comes alive alone, and its neighbours step back. A second press, or a press elsewhere, puts it back. A press used to animate the whole view.
+- New: the “Waiting for your answer” bell opens exactly the list that holds the record, puts the record in the middle and outlines it. The next press leads to the next question, and the previous list folds back.
+- New: more drawings — 22 weapons in combat, 15 kinds of weather in the forecast and on the phone, 22 news topics, 18 drawings and new sections on the notice board, and fifty items in medieval “Keepsakes”.
+- New: when a word has no drawing of its own, HUD takes one of several universal ones, and neighbouring records do not repeat.
+- Changed: the tug-of-war view of “Verbal duel” now has a rope wound on two reels. The winding is thicker on the leading side, and the leader’s number is larger and in that side’s colour. Children in “Polaroids” have different toys, and the “Bunch of keys” has different key heads.
+- Changed: the backgrounds of many views take the theme colour and follow the colour and transparency of plates and the glass type. On dark themes they used to be black or grey-blue: “Does not know”, the test form, the newspaper, wardrobe tags and the timeline. The cycle moon is light on light themes.
+- Fixed: labels are readable on tinted glass. “Accent as text” now considers plates and not only the card, and it adjusts muted text too; block headings stand out more.
+- Fixed: lists that stayed open now fold: “Important” bookmarks, trust, inventory and fears as cards, “Dreams”, food and weight in “Daily life”, pet skills, “Mini-map” tickets, wounds and weapons in combat, doors and bubbles of secrets.
+- Fixed: on a narrow card, text no longer stretches into a column of single letters in the “Puzzle” view and in the “Period”, “PMS” and “Cycle disruption” rows, a long sensation in “Body state” takes the full width, and long words are hyphenated.
+- Fixed: the large first letter no longer tears a digit off a time or a date. “11:15” used to read as “1 1:15”.
+- Fixed: “no rain” and “windless” no longer draw rain and wind, and “washing machine”, “medical confidentiality” or “road works” no longer get an unrelated drawing.
+- Fixed: shawls, veils, suspenders, backpacks, umbrellas and other rare items no longer vanish from the wardrobe, and medieval lists no longer lose the ninth record and those after it.
+- Fixed: the eye and hair colour circles of a baby, the colour samples of goods in delivery and the “how much they know” bar in the secrets grid are visible again.
+- Fixed: addresses in the tickets of the “Route mini-map” are not cut off on computers, and the “Pregnancy” buttons fit the card on phones.
+- Fixed: names that the model sent as a list or an object no longer break avatars and the diary.
+
 ## 23.91.19-species.1 — 2026-12-25
 
 - Fixed: old friends, allies, couples “since childhood” and people of the same circle no longer start with a stranger’s trust. A close friend with trust 75 used to get 20 on the first appearance. In chats already started, HUD corrects this by itself.
