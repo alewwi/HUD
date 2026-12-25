@@ -9,7 +9,7 @@
 // Красит css/views-fields.css: --c — цвет вещи, .f — заливка, .sh — тень и
 // блик по форме, .l / .d — светлые и тёмные складки.
 
-import { escapeHtml } from '../utils.js?v=23.91.16-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.17-omega.1';
 
 // Слово с начала: перед ним не буква.
 const слово = (s) => {

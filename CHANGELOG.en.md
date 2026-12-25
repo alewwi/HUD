@@ -4,6 +4,10 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.17-omega.1 — 2026-12-25
+
+- Fixed: your persona’s “Age” with the date of birth and “Appearance” are no longer shown twice on the card. It happened when the model gave the persona one more field, such as “Means” or “Role”. Old turns fix themselves.
+
 ## 23.91.16-omega.1 — 2026-12-25
 
 - A big update of block views: more than 80 have been redrawn and decorated. Names and data are the same, and you choose views in the same place: "Customization" → "Block views".

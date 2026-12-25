@@ -774,7 +774,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `omegaverse` — **23.91.16-omega.1**
+Test branch `omegaverse` — **23.91.17-omega.1**
+
+- Your persona’s age and appearance are no longer shown twice on the card.
 
 - More than 80 block views have been redrawn: a view looks like the thing it is named after, and many respond to a tap. Medieval stories get their own "World" scenes, the X-ray opens across the full screen width, and text is readable on light themes.
 
