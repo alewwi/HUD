@@ -26,10 +26,10 @@
 // Файлы: user/files/hud-offload-<персонаж>-<0…f>.json, 16 кусков по первой
 // цифре ключа: при возврате одного хода читается одна шестнадцатая.
 
-import { hudБлоки, extractHudBlock, заглушкиHUD, заглушкаHUD, развернутьЗаглушки, естьЗаглушкаHUD } from './hud-block.js?v=23.91.18-species.1';
+import { hudБлоки, extractHudBlock, заглушкиHUD, заглушкаHUD, развернутьЗаглушки, естьЗаглушкаHUD } from './hud-block.js?v=23.91.19-species.1';
 
-import { settings } from './settings.js?v=23.91.18-species.1';
-import { сохранитьЧат } from './chat-save.js?v=23.91.18-species.1';
+import { settings } from './settings.js?v=23.91.19-species.1';
+import { сохранитьЧат } from './chat-save.js?v=23.91.19-species.1';
 
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
 
@@ -65,6 +65,7 @@ export function ключБлока(текст, соль = 0) {
 // --- Хранилище ----------------------------------------------------------------
 const блоки = new Map();      // ключ → полный текст блока (всё загруженное)
 const куски = new Map();      // имя файла → Promise загрузки
+const ненайденные = new Set(); // ключи, которых нет и в файлах (чат скопировали без них)
 
 /** Основа имени файлов: персонаж открытого чата (по аватару) или группа. */
 export function основаХранилища(c = ctx()) {
@@ -189,8 +190,12 @@ export async function подгрузитьКлючи(ключи, { заново 
     if (!нет.length) break;
     if (о !== основа) await взять(о, нет);
   }
-  return [...ключи].filter(к => !блоки.has(к)).length;
+  const нет = [...ключи].filter(к => !блоки.has(к));
+  for (const к of нет) ненайденные.add(к);
+  return нет.length;
 }
+/** Блоки этого текста ещё не искали в файлах: карточка рисуется раньше загрузки. */
+export const ждётБлоков = (текст) => естьЗаглушкаHUD(текст) && заглушкиHUD(текст).some(з => !блоки.has(з.ключ) && !ненайденные.has(з.ключ));
 /** Копия сообщений с полными HUD вместо меток — для файла. → { чат, нет } */
 export async function чатСПолнымиHUD(чат) {
   const копия = JSON.parse(JSON.stringify(чат));
@@ -340,8 +345,8 @@ export async function разгрузитьЧат({ оставить = ОСТАВ
 
   // 1. Летопись — до разгрузки: архив по истории берёт из неё ходы, если
   //    файла с блоками почему-то не окажется.
-  const Л = await import('./chronicle-store.js?v=23.91.18-species.1');
-  const { ключСообщения } = await import('./chronicle.js?v=23.91.18-species.1');
+  const Л = await import('./chronicle-store.js?v=23.91.19-species.1');
+  const { ключСообщения } = await import('./chronicle.js?v=23.91.19-species.1');
   await Л.пополнитьЛетопись({ все: true, сразу: true });
   if (!(await Л.сохранитьЛетописьСейчас())) throw new Error('летопись не сохранилась');
   const летопись = await Л.летописьЧата();

@@ -10,37 +10,37 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.91.18-species.1';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.91.18-species.1';
-import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.18-species.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.91.18-species.1';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.91.18-species.1';
+import { settings } from './settings.js?v=23.91.19-species.1';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.91.19-species.1';
+import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.19-species.1';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.91.19-species.1';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.91.19-species.1';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.91.18-species.1';
-import { промптНаАнглийском } from './prompt-en.js?v=23.91.18-species.1';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.91.18-species.1';
-import { роды, естьЗачатия, открытыеЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.91.18-species.1';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.91.18-species.1';
-import { правилоВидов, полеВидаДляМодели, естьВиды as естьВидыВНастройках } from './species.js?v=23.91.18-species.1';
-import { скрытыеФактыВидов } from './render/species-facts.js?v=23.91.18-species.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.91.18-species.1';
-import { возрастТочно } from './render/babies.js?v=23.91.18-species.1';
-import { вехиСюжета } from './render/milestones.js?v=23.91.18-species.1';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.91.18-species.1';
-import { нужныеРазделы, ОСНОВА_РАЗДЕЛОВ } from './auto-sections.js?v=23.91.18-species.1';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.91.18-species.1';
-import { сжатьСхему } from './compact-fields.js?v=23.91.18-species.1';
-import { короткийПромпт } from './prompt-short.js?v=23.91.18-species.1';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.91.18-species.1';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.91.18-species.1';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.91.18-species.1';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.91.18-species.1';
-import { полДляМодели } from './manual-gender.js?v=23.91.18-species.1';
-import { правилоСостава, безМатки } from './cast.js?v=23.91.18-species.1';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.91.18-species.1';
-import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.91.18-species.1';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.91.18-species.1';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.91.18-species.1';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.91.19-species.1';
+import { промптНаАнглийском } from './prompt-en.js?v=23.91.19-species.1';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.91.19-species.1';
+import { роды, естьЗачатия, открытыеЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.91.19-species.1';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.91.19-species.1';
+import { правилоВидов, полеВидаДляМодели, естьВиды as естьВидыВНастройках } from './species.js?v=23.91.19-species.1';
+import { скрытыеФактыВидов } from './render/species-facts.js?v=23.91.19-species.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.19-species.1';
+import { возрастТочно } from './render/babies.js?v=23.91.19-species.1';
+import { вехиСюжета } from './render/milestones.js?v=23.91.19-species.1';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.91.19-species.1';
+import { нужныеРазделы, ОСНОВА_РАЗДЕЛОВ } from './auto-sections.js?v=23.91.19-species.1';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.91.19-species.1';
+import { сжатьСхему } from './compact-fields.js?v=23.91.19-species.1';
+import { короткийПромпт } from './prompt-short.js?v=23.91.19-species.1';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.91.19-species.1';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.91.19-species.1';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.91.19-species.1';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.91.19-species.1';
+import { полДляМодели } from './manual-gender.js?v=23.91.19-species.1';
+import { правилоСостава, безМатки } from './cast.js?v=23.91.19-species.1';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.91.19-species.1';
+import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.91.19-species.1';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.91.19-species.1';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.91.19-species.1';
 
 // Формат цикла: у персонажей, а когда среди них одни мужчины — у игрока.
 const ЦИКЛ_ПРАВИЛА = `'cyd: cycle day, a number; cyl: cycle length, days; phs: menstrual, follicular, ovulation, luteal or late; nxt: next period date; pms: PMS window, dates; dly: days late, 0 if none; rsn: reason for a delay — stress, illness, contraception, pregnancy; empty if none'. Moves with story days: the day grows, the phase follows, the period comes on time unless something delays it. From a known pregnancy (Prg) until the period returns after birth — only 'phs: paused', no day count or delay`;
@@ -480,7 +480,7 @@ ${прочиеИгрока}${следы ? `  "Mrk": "[visible body marks on {{us
   "fct": ["[fact: an important or newly learned fact, stated plainly, people by their real names]", "facts: as many lines as matter"],${settings.promisesList === false ? '' : `
   "prm": ["[who] → [to whom] | [what exactly was promised or agreed] | [by when: a date, or open] | [open | kept | broken]", "promises: one line per promise or agreement between people that still binds someone; mark kept or broken on the turn it resolves, drop it the next. A promise goes here, not into gun"],`}${ружья ? `${быт ? `
   "hk": "[OPTIONAL — only in a turn where any of this happened: 'eat: what, where, with whom; wash: what; buy: what and how much; fix: what; break: what household thing broke that can be repaired — an appliance, furniture, a lock, a tap (not dishes or glasses, they are just thrown away; not an injury, not a near miss); wear: what was put on or taken off', separated by ;]",` : ''}
-  "gun": ["[a setup planted and not yet paid off — promise, threat, hint, unexplained object, open mystery, debt, foreshadowing] | [who or what it is tied to] | [open | building | fired] | ${settings.enableDeadlines === false ? '[leave this part empty]' : '[when it is due, only if the story set it, worded as the story said it and the same every turn: a date (22.12), a weekday (on Sunday), tomorrow, a time of day (at midnight, after noon) or an event (at the ball) — the HUD dates it from the turn the thread first appeared]'} | [main, side or short, only for a task someone must do]", "chekhov's guns: one line per unresolved thread, from the Fl flags and what the story left hanging — never invent plot to fill it. Keep each until it pays off: mark it fired that turn, drop it the next"],
+  "gun": ["[a setup planted and not yet paid off — promise, threat, hint, unexplained object, open mystery, debt, foreshadowing] | [who or what it is tied to: first the one whose move it is, then only those directly involved] | [open | building | fired] | ${settings.enableDeadlines === false ? '[leave this part empty]' : '[when it is due, only if the story set it, worded as the story said it and the same every turn: a date (22.12), a weekday (on Sunday), tomorrow, a time of day (at midnight, after noon) or an event (at the ball) — the HUD dates it from the turn the thread first appeared]'} | [main, side or short, only for a task someone must do]", "chekhov's guns: one line per unresolved thread, from the Fl flags and what the story left hanging — never invent plot to fill it. Keep each until it pays off: mark it fired that turn, drop it the next"],
   "inv": ["[only on a turn someone in the story invites {{user}} somewhere: who | what | date and time]"],` : ''}
   "sec": [
    {

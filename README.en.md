@@ -775,7 +775,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.18-species.1**
+Test branch `species` — **23.91.19-species.1**
+
+- Trust and scars are more truthful: old friends do not start as strangers, false scars go away by themselves, and a Chekhov’s gun appears only for the person whose move it is.
 
 - Long lists fold in every block view: you see three records, and the rest is under the “More” button. Every sensation in “Physiology” has its own pill.
 

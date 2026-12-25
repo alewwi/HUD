@@ -10571,6 +10571,8 @@ export const СЛОВАРЬ_EN = {
   "Аванс за месяц": "Monthly advance",
   "не сезон": "off season",
   "Оплачено, в банке есть операция.": "Paid: the bank shows the payment.",
+  "Тогда HUD ещё не вёл счета этого дома, поэтому долга нет.": "HUD was not tracking this home's bills yet, so nothing is owed.",
+  "Не долг": "Not owed",
   "Внесено": "Paid in",
   "Насчитано": "Charged",
   "Новый аванс": "New advance",
