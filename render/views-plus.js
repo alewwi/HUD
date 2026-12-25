@@ -6,10 +6,10 @@
 // прежний, его рисуют сами блоки; здесь только новые. Данные те же —
 // модель ничего нового не пишет. Оформление — css/views-plus.css.
 
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.17-species.1';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.17-species.1';
-import { ико } from './view-icons.js?v=23.91.17-species.1';
-import { шовНиткой } from './views-scenes.js?v=23.91.17-species.1';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.18-species.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.18-species.1';
+import { ико } from './view-icons.js?v=23.91.18-species.1';
+import { шовНиткой } from './views-scenes.js?v=23.91.18-species.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));

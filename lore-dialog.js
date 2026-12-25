@@ -4,14 +4,14 @@
 // с помощью модели) и записать её через SillyTavern. Вынесено из index.js и
 // грузится через import() при первом открытии окна (загрузитьЛор).
 
-import { guardTouchSwipe, escapeHtml, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from './utils.js?v=23.91.17-species.1';
-import { подписьТокенов } from './render/token-note.js?v=23.91.17-species.1';
-import { понятнаяОшибка } from './hud-diagnostics.js?v=23.91.17-species.1';
-import { ждёмМс } from './render/holiday-gen.js?v=23.91.17-species.1';
-import { settings } from './settings.js?v=23.91.17-species.1';
-import { профильПропал, можноСпросить } from './profile-guard.js?v=23.91.17-species.1';
-import { т } from './i18n.js?v=23.91.17-species.1';
-import { окноКонтекстаЛора, buildLoreGenPrompt, parseLoreGenResponse, loreAlreadyHas, buildLoreEntry } from './lore.js?v=23.91.17-species.1';
+import { guardTouchSwipe, escapeHtml, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from './utils.js?v=23.91.18-species.1';
+import { подписьТокенов } from './render/token-note.js?v=23.91.18-species.1';
+import { понятнаяОшибка } from './hud-diagnostics.js?v=23.91.18-species.1';
+import { ждёмМс } from './render/holiday-gen.js?v=23.91.18-species.1';
+import { settings } from './settings.js?v=23.91.18-species.1';
+import { профильПропал, можноСпросить } from './profile-guard.js?v=23.91.18-species.1';
+import { т } from './i18n.js?v=23.91.18-species.1';
+import { окноКонтекстаЛора, buildLoreGenPrompt, parseLoreGenResponse, loreAlreadyHas, buildLoreEntry } from './lore.js?v=23.91.18-species.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // getAvailableHudLorebooks, getMainProtagonistNames, getStContextSafe, getStRequestHeadersSafe, loadHudLorebook, showHudToast.

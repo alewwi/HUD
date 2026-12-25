@@ -1954,7 +1954,7 @@ settings.tempoView = 'xray';
   проверить('пилюли: токен --hud-r-chip от размера шрифта (в одну строку — пилюля, в несколько — скругление)', /--hud-r-chip:\s*calc\(0\.65em \+ 8px\)/.test(ток));
   const пилюля = (ф, сел) => new RegExp(сел.replace(/[.*+?^()|[\]\\]/g, (з) => '\\' + з) + '\\s*\\{[^}]*border-radius:\\s*var\\(--hud-r-chip\\)').test(css(ф));
   проверить('пилюли: уступки спора, умения спутника, бутылочки — скругление, а не круг', пилюля('css/duel.css', '.hud-duel-gv') && пилюля('css/extras.css', '.hud-pet2-skills span') && пилюля('css/extras.css', '.hud-bs-cell em'));
-  проверить('списки с потолком: карточки не сжимаются (обрезанный таймер следа)', /\.hud-os-card \.is-capped > \* \{[^}]*flex-shrink: 0/.test(css('css/compact.css')));
+  проверить('списки с потолком: карточки не сжимаются (обрезанный таймер следа)', /\.hud-os-card \.is-capped(?::not\(\.is-cap-own\))? > \* \{[^}]*flex-shrink: 0/.test(css('css/compact.css')));
   const Ж = await модуль('render/life.js');
   const из = Ж.кончилосьИз;
   проверить('быт: «закончилось» — сам запас, а не запись хроники', JSON.stringify(из('утром закончилось молоко')) === '["Молоко"]' && JSON.stringify(из('Кофе закончился ещё вчера')) === '["Кофе"]' && JSON.stringify(из('не осталось ни капли кофе')) === '["Кофе"]' && JSON.stringify(из('we ran out of milk')) === '["Milk"]');

@@ -775,7 +775,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.17-species.1**
+Test branch `species` — **23.91.18-species.1**
+
+- Long lists fold in every block view: you see three records, and the rest is under the “More” button. Every sensation in “Physiology” has its own pill.
 
 - Your persona’s age and appearance are no longer shown twice on the card.
 

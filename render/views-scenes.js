@@ -10,7 +10,7 @@
 // css/views-scenes.css. Движение — под мышью или по касанию (общее правило
 // .hud-v в css/views.css), первый кадр каждой анимации — вид в покое.
 
-import { hudHashSeed } from '../utils.js?v=23.91.17-species.1';
+import { hudHashSeed } from '../utils.js?v=23.91.18-species.1';
 
 const ф = (n) => String(Math.round(n * 10) / 10);
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
