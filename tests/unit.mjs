@@ -451,6 +451,9 @@ const hud = (obj) => '[HUD]\n```json\n' + JSON.stringify(obj) + '\n```\n[/HUD]';
   const д = Sch.normalizeJSONData(P.parseHUDComplex(hud({ sc: { T: '10:00' }, cs: [{ N: 'Лилиан' }], us: { A: '20', R: 'студентка-архивист', Th: 'только бы не опоздать', I: 'ключ; фонарь' } })));
   const карточка = Ch.buildUserHTML(д.user, 'uu', true, д.characters);
   проверить('карточка игрока рисует поля персонажей', /Роль/.test(карточка) && /студентка-архивист/.test(карточка) && /только бы не опоздать/.test(карточка) && /фонарь/.test(карточка) && карточка.includes('data-who="user"'));
+  const д2 = Sch.normalizeJSONData(P.parseHUDComplex(hud({ sc: { T: '10:00' }, cs: [{ N: 'Лилиан' }], us: { A: '20, 14.05.2004', Ap: 'F, 170 см; рыжие волосы', Lv: 'tight', R: 'студентка-архивист' } })));
+  const к2 = Ch.buildUserHTML(д2.user, 'ud', true, д2.characters), раз = (с) => к2.split(с).length - 1;
+  проверить('возраст и внешность игрока — по одной строке, даже когда есть и другие поля', раз('data-k="возраст"') === 1 && раз('data-k="внешность"') === 1 && раз('14.05.2004') === 1, [раз('data-k="возраст"'), раз('data-k="внешность"'), раз('14.05.2004')].join());
 }
 
 группа('hud-block: удалить HUD из чата');

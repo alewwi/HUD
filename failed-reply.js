@@ -13,8 +13,8 @@
 //   слэши и коды полей HUD. Всё остальное — «...». Правило простое и обратное
 //   чёрному списку: в скелет попадает только то, что здесь разрешено явно.
 
-import { НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.91.16-species.1';
-import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.91.16-species.1';
+import { НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.91.17-species.1';
+import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.91.17-species.1';
 
 const КЛЮЧ = 'tavernos_hud_failed_reply';
 const НАЧАЛО = 40000, КОНЕЦ = 20000;
