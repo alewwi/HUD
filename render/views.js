@@ -7,22 +7,22 @@
 // старые сборщики, а здесь только новые. Данные те же, что у прежних видов,
 // — модель ничего нового не пишет. Оформление — css/views.css.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.17';
-import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки, адресДляCss } from '../utils.js?v=23.91.17';
-import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.17';
-import { namesLikelySame } from '../names.js?v=23.91.17';
-import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.17';
-import { settings } from '../settings.js?v=23.91.17';
-import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.17';
-import { точкиПоТексту } from './look.js?v=23.91.17';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.17';
-import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.17';
-import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.17';
-import { подписиСтарины } from './era-dress.js?v=23.91.17';
-import { шкалаСвета, маскаОсколками, песочныеЧасы, градусникСтраха, высотаСтраха, коридорСтрахов, состояниеТочки, РОМБЫ } from './views-scenes.js?v=23.91.17';
-import { видБусины, видПлёнки, видШипов, видБлокнота, видСвитка, видКармашков, видВажности, видБарабана, видШкалСекретов } from './views-things.js?v=23.91.17';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.17';
-import { разобратьМаску } from './notice-dice.js?v=23.91.17';
+import { имяДляВкладки } from '../utils.js?v=23.91.18';
+import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки, адресДляCss } from '../utils.js?v=23.91.18';
+import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.18';
+import { namesLikelySame } from '../names.js?v=23.91.18';
+import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.18';
+import { settings } from '../settings.js?v=23.91.18';
+import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.18';
+import { точкиПоТексту } from './look.js?v=23.91.18';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.18';
+import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.18';
+import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.18';
+import { подписиСтарины } from './era-dress.js?v=23.91.18';
+import { шкалаСвета, маскаОсколками, песочныеЧасы, градусникСтраха, высотаСтраха, коридорСтрахов, состояниеТочки, РОМБЫ } from './views-scenes.js?v=23.91.18';
+import { видБусины, видПлёнки, видШипов, видБлокнота, видСвитка, видКармашков, видВажности, видБарабана, видШкалСекретов } from './views-things.js?v=23.91.18';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.18';
+import { разобратьМаску } from './notice-dice.js?v=23.91.18';
 
 // Порядок — как строки идут в карточке (character.js → FIELD_ORDER, вкладка
 // «Память» — сверху вниз), чтобы в «Кастомизации» блоки шли так же.

@@ -17,13 +17,13 @@
 // Конечный вид рисуется сразу: анимации HUD держит на паузе, пока на вид не
 // навели мышь или не нажали (css/views.css), — петли и на паузе законченны.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.17';
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.17';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.17';
-import { кружокФото, фотоSvg } from '../avatars.js?v=23.91.17';
-import { normalizeDiaryMood } from './diary.js?v=23.91.17';
-import { relationVisualMeta, classifyRelationVisual, parseRelationList, списокСемьи } from './relations-graph.js?v=23.91.17';
-import { namesLikelySame } from '../names.js?v=23.91.17';
+import { имяДляВкладки } from '../utils.js?v=23.91.18';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.18';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.18';
+import { кружокФото, фотоSvg } from '../avatars.js?v=23.91.18';
+import { normalizeDiaryMood } from './diary.js?v=23.91.18';
+import { relationVisualMeta, classifyRelationVisual, parseRelationList, списокСемьи } from './relations-graph.js?v=23.91.18';
+import { namesLikelySame } from '../names.js?v=23.91.18';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const ф = (n) => Number(n).toFixed(1);
@@ -441,9 +441,9 @@ const связьАтр = (a, b) => ` data-ga="${э(a)}" data-gb="${э(b)}"`;
 const ДЛИНА_ПОДПИСИ = 28;
 // Большой состав: видно первые связи, остальные — кнопкой (events.js, .hud-gr-more);
 // нажатие на человека и так оставляет только его связи.
-const ВИДНО_СВЯЗЕЙ = 6;
-const лишняя = (i, всего) => всего > ВИДНО_СВЯЗЕЙ + 2 && i >= ВИДНО_СВЯЗЕЙ ? ' is-extra' : '';
-const кнопкаСвязей = (всего) => всего > ВИДНО_СВЯЗЕЙ + 2 ? `<button type="button" class="hud-more-btn hud-cap-more hud-gr-more" aria-expanded="false"><span class="to-more">Ещё <b>${всего - ВИДНО_СВЯЗЕЙ}</b> <small>из ${всего}</small></span><span class="to-less">Свернуть <b>${всего - ВИДНО_СВЯЗЕЙ}</b></span><svg class="hud-cap-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>` : '';
+const ВИДНО_СВЯЗЕЙ = 3;
+const лишняя = (i, всего) => всего > ВИДНО_СВЯЗЕЙ && i >= ВИДНО_СВЯЗЕЙ ? ' is-extra' : '';
+const кнопкаСвязей = (всего) => всего > ВИДНО_СВЯЗЕЙ ? `<button type="button" class="hud-more-btn hud-cap-more hud-gr-more" aria-expanded="false"><span class="to-more">Ещё <b>${всего - ВИДНО_СВЯЗЕЙ}</b> <small>из ${всего}</small></span><span class="to-less">Свернуть <b>${всего - ВИДНО_СВЯЗЕЙ}</b></span><svg class="hud-cap-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>` : '';
 function коротко(подписи) {
   const куски = [];
   for (const e of подписи) {

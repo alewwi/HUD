@@ -14,7 +14,7 @@
 // повторы: движение идёт дальше с того же кадра.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { безЭффектов } from './settings.js?v=23.91.17';
+import { безЭффектов } from './settings.js?v=23.91.18';
 
 // Сводка хода (.hud-sum-sec) лежит в тексте сообщения, вне карточки; X-ray крупно
 // (.hud-xray-sheet, render/xray-full.js) — в окне в <body>.

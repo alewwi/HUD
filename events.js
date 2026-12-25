@@ -16,46 +16,46 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.17';
-import { уверены } from './confirm-erase.js?v=23.91.17';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.17';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.91.17';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.18';
+import { уверены } from './confirm-erase.js?v=23.91.18';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.18';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.91.18';
 // X-ray на всю ширину: кнопка «Крупнее» в шапке темпа (свои обработчики нажатий).
-import './render/xray-full.js?v=23.91.17';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.17';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.17';
-import { прикрытьСырой } from './raw-guard.js?v=23.91.17';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.17';
-import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.17';
-import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.17';
-import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.17';
-import { кнопкиПузыря } from './render/messenger.js?v=23.91.17';
-import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.17';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.17';
-import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.17';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.17';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.17';
-import { общееДляЧата } from './chat-looks.js?v=23.91.17';
-import { полеВкл } from './deep-fields.js?v=23.91.17';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.17';
-import { живойШрифт } from './fonts.js?v=23.91.17';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.17';
-import { полныйПорядок } from './tabs-order.js?v=23.91.17';
-import { getWorldVotes } from './render/world.js?v=23.91.17';
-import { действиеМира } from './render/world-views.js?v=23.91.17';
-import { действиеЛинейки } from './render/views-story.js?v=23.91.17';
-import { действиеПредметов } from './render/views-things.js?v=23.91.17';
-import { действиеМузыки } from './render/music.js?v=23.91.17';
-import { раскрытьПорцию } from './render/long-list.js?v=23.91.17';
-import { прогретьИсторию } from './render/carryover.js?v=23.91.17';
-import { подключитьПалитру } from './color-picker.js?v=23.91.17';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.17';
-import { вКадр, замер } from './utils.js?v=23.91.17';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.17';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.17';
-import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.17';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.17';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.17';
+import './render/xray-full.js?v=23.91.18';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.18';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.18';
+import { прикрытьСырой } from './raw-guard.js?v=23.91.18';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.18';
+import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.18';
+import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.18';
+import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.18';
+import { кнопкиПузыря } from './render/messenger.js?v=23.91.18';
+import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.18';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.18';
+import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.18';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.18';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.18';
+import { общееДляЧата } from './chat-looks.js?v=23.91.18';
+import { полеВкл } from './deep-fields.js?v=23.91.18';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.18';
+import { живойШрифт } from './fonts.js?v=23.91.18';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.18';
+import { полныйПорядок } from './tabs-order.js?v=23.91.18';
+import { getWorldVotes } from './render/world.js?v=23.91.18';
+import { действиеМира } from './render/world-views.js?v=23.91.18';
+import { действиеЛинейки } from './render/views-story.js?v=23.91.18';
+import { действиеПредметов } from './render/views-things.js?v=23.91.18';
+import { действиеМузыки } from './render/music.js?v=23.91.18';
+import { раскрытьПорцию } from './render/long-list.js?v=23.91.18';
+import { прогретьИсторию } from './render/carryover.js?v=23.91.18';
+import { подключитьПалитру } from './color-picker.js?v=23.91.18';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.18';
+import { вКадр, замер } from './utils.js?v=23.91.18';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.18';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.18';
+import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.18';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.18';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.18';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -2653,6 +2653,85 @@ const ВБОК = '.hud-vertical-container, .hud-inventory-grid, .hud-life-items,
 const ВНИЗ = '[data-hud-list], .hud-timeline-container, .hud-promises, .hud-sgrid-people, .hud-heat-list, .hud-ob-scroll ol, .hud-ob-lines, .hud-ob-rounds, .hud-ob-secrets, .hud-v-gun-col, .hud-v-receipt ol, .hud-v-menu, .hud-f > ol, .hud-f > ul, .hud-f .page, .hud-f .form, .hud-f .grid ul, .hud-f .subs, .hud-mood-history'
   // Виды таймлайна, эмоций и отношений (render/views-story.js) — как прежние списки памяти.
   + ', .hud-tl-log .page, .hud-tl-st-list, .hud-tl-board .strip, .hud-tl-ruler ol, .hud-em-gl-list, .hud-em-pl-list, .hud-em-sw-set .fan, .hud-rl-ivy ol, .hud-rl-toc ol, .hud-rl-locket, .hud-rl-book .pages';
+// Виды-предметы и виды «Мира»: записи лежат не прямыми детьми списка (бусины на
+// нитях, кадры на плёнке, кармашки по полкам) или рядом с шапкой и рисунком.
+// Список → что в нём запись. Видно три записи (и что стоит с ними в ряду) на
+// любом экране, остальное — под «Ещё N из M». Новый вид со списком — строка сюда:
+// tests/folds.mjs следит, чтобы классы из таблицы не разошлись с разметкой.
+export const ЗАПИСИ = [
+  // Персонаж
+  ['.hud-ob-beads, .hud-ob-film', '.hud-lore-item'],
+  ['.hud-ob-pockets .cloth', 'li'],
+  ['.hud-ob-case .hud-ob-in', '.star, .item, .bit'],
+  ['.hud-v-inv.is-grid', '.hud-v-slot'],
+  ['.hud-v-kg > ul, .hud-vp-redact ol, .hud-vp-blind ul, .hud-vp-puzzle ol, .hud-vp-chain ol, ol.hud-v-radar-legend, .hud-fears, .hud-f-phys.is-bubbles .cluster', ':scope > *'],
+  // Поля «как было» — строка за строкой, и виды, где длинного перечня в примере нет.
+  ['.hud-list-clothes, .hud-list-body, .hud-status-tags', ':scope > span'],
+  ['.hud-f-clothes.is-hanger .wardrobe', '.hang'],
+  ['.hud-f-status.is-badge .about', ':scope > p'],
+  ['.hud-f-status.is-toggles .board', '.tube.sub'],
+  ['.era-seal .band', ':scope > .s'],
+  ['.hud-f-goals.is-target ol, .era-leech ol', ':scope > li'],
+  ['.hud-f-phys.is-sensors', '.tile'],
+  ['.hud-f-phys.is-readout .reads', 'li'],
+  ['.hud-f-key.is-headlines .blank', '.msg'],
+  ['.hud-f-flags.is-lamps .tabs', '.tab'],
+  ['.hud-vp-quipu', '.hud-vp-quipu-row'],
+  ['.hud-sgrid-warns', '.hud-sgrid-warn'],
+  ['.hud-jv', ':scope > article'],
+  ['.hud-v-menu', '.dish'],
+  ['.hud-v ol.names, .hud-tst-list, .hud-vp-pairs, .hud-vp-badges, .pj-notes, .hud-f-looks.is-profile dl', ':scope > *'],
+  ['.hud-rl-book .pages', '.entry'],
+  // Быт, память, бой: перечни, которые за долгую игру растут
+  ['.hud-mis-list, .hud-bets, .hud-life-dreams, .hud-life-pills, .hud-life-debts, .hud-life-prices, .hud-life-fights, .hud-life-offlist, .hud-cb-cover, .hud-sounds, .hud-plc-rules, .hud-map-list', ':scope > *'],
+  ['.hud-ledger', '.hud-ledger-row'],
+  ['.fx-ledger', '.fx-led-row'],
+  // «Мир»
+  ['.hud-world-list, .hud-eco-list, .hud-city-list, .hud-forecast-row, .hud-horo-grid, .hud-afisha-grid, .hud-ads-grid, .hud-comments-list, .hud-docs, .hud-keeps, .tavern-notices', ':scope > *'],
+  ['.hud-horo-prediction, .hud-wv blockquote.fate', ':scope > p'],
+  ['.hud-wv .cols', '.story, section > p'],
+  ['.hud-wv :is(.rundown, .waves, ul.notes, ul.list), .hud-wv.is-chain ol', 'li'],
+  ['.hud-wv.is-whisper', 'p.w'],
+  ['.hud-wv.is-graffiti', 'p.tag'],
+  ['.hud-wv .led', '.tk'],
+  ['.hud-wv .grid', '.tile, .charm'],
+  ['.hud-wv .purse', '.coin'],
+  ['.hud-wv .console', '.call'],
+  ['.hud-wv.is-signs', '.sg'],
+  ['.hud-wv.is-alert', '.al'],
+  ['.hud-wv .panes', '.pane'],
+  ['.hud-wv .houses', '.house'],
+  ['.hud-wv.is-elements section > ul', 'li'],
+  ['.hud-wv .drum', '.poster'],
+  ['.hud-wv.is-marquee .board', '.ln'],
+  ['.hud-wv .crate', '.rec'],
+  ['.hud-wv.is-tearoff .post', '.note'],
+  ['.hud-wv.is-stream .chat', 'p'],
+  ['.hud-wv.is-forum', '.post'],
+  ['.hud-wv.is-threads .replies', '.tw'],
+  // Старина: «Мир» в старинном платье и шкатулка
+  ['.hud-ed .ed-tri, .hud-mv .m-content, .hud-cask .hud-cal-dayev', ':scope > *'],
+  ['.era-band', ':scope > .r'],
+  ['.era-hours', ':scope > .h'],
+  ['.era-lamp', ':scope > .p'],
+  ['.hud-plc-power', '.hud-plc-holder'],
+  ['.ed-watch .pages', '.call'],
+  ['.ed-tavern .seats', '.say'],
+  ['.ed-moot .ring', '.post'],
+  ['.ed-yards', '.th'],
+  ['.hud-mv .m-sheet', '.c-letter, .silk-packet, .c-marginalia, .c-notebook-page, .c-loose-note, .c-hanging, .archive-tube, .c-rolled-doc, figure.c-herbarium, .c-tied-tag, .c-locket, :scope.arc-sheet > :is(article, figure, details)'],
+];
+// Здесь список сам и есть окно с прокруткой (дневник) или плашка с шапкой
+// (новости): потолок обрезал бы плашку, поэтому лишние записи прячутся, а
+// кнопка стоит внутри, последней.
+export const ВНУТРИ = [
+  ['.hud-diary-container:not(.is-alt)', ':scope > .hud-diary-entry'],
+  ['.hud-world-section-news', ':scope > .hud-news-article'],
+  ['.hud-cask-view', ':scope > .hud-quill-note'],
+  ['.hud-body.hud-pets', ':scope > :is(.hud-pet, .hud-pet2, .hud-tama)'],
+  // Быт: гардероб и сон — по человеку; в большой семье их и восемь.
+  ['.hud-life-sec', ':scope > :is(.hud-life-wardrobe, .hud-life-sleep)'],
+];
 const СПИСКИ = ВБОК + ', ' + ВНИЗ;
 // Не пункты списка: шапка колонки, шапка листа. Их в счёт не берём.
 const НЕ_ПУНКТ = '.hud-v-gun-col-head, .hud-f .page > .head, .hud-f .form > .head';
@@ -2692,17 +2771,29 @@ function ужатьСписки() {
   if (!все && !набор.length) return;
   замер('ужатьСписки', () => ужатьСпискиСразу(все ? null : набор));
 }
-function ужатьСпискиСразу(карточки = null, область = null) {
+function ужатьСпискиСразу(карточки = null, область = null, повтор = false) {
   if (typeof window.matchMedia !== 'function' || !document.querySelectorAll) return;
   const широкий = window.matchMedia('(min-width: 601px)').matches;
   // 1. Чтения: видимые дети, видим ли сам список, ширина.
   const раскрытые = (карточки || [...document.querySelectorAll('.hud-os-card')]).filter(к => к.querySelector(':scope > .hud-toggle-input:checked'));
-  const план = [...new Set(раскрытые.flatMap(к => [...(область || к).querySelectorAll(СПИСКИ)]))].map(с => ({
+  const искать = (селектор) => раскрытые.flatMap(к => [...(область || к).querySelectorAll(селектор)]);
+  const свои = new Map();
+  for (const [список, запись] of ЗАПИСИ) for (const с of искать(список)) if (!свои.has(с)) свои.set(с, [...с.querySelectorAll(запись)].filter(x => x.getClientRects().length));
+  const спрятать = ВНУТРИ.flatMap(([список, запись]) => искать(список).map(с => [с, [...с.querySelectorAll(запись)]]));
+  // Список стоит рядом с рисунком (мишень, тепловизор): кнопка вставала третьей в ряд.
+  const вРяд = (с) => { const ст = getComputedStyle(с.parentElement); return /flex$/.test(ст.display) && ст.flexDirection.startsWith('row'); };
+  const план = [...new Set([...свои.keys(), ...искать(СПИСКИ)])].map(с => ({
     с,
-    дети: [...с.children].filter(x => { if (x.nodeType !== 1 || x.matches(НЕ_ПУНКТ)) return false; const ст = getComputedStyle(x); return ст.display !== 'none' && ст.position !== 'absolute'; }),
+    вРяд: свои.has(с) && вРяд(с),
+    // Свой список: раскладку не трогаем, меняется только высота. Рост в ключе —
+    // открыли кармашек или письмо внутри, и потолок меряется заново.
+    свой: свои.has(с),
+    рост: свои.has(с) ? с.scrollHeight : 0,
+    колонка: свои.has(с) && getComputedStyle(с).flexDirection === 'column',
+    дети: свои.get(с) || [...с.children].filter(x => { if (x.nodeType !== 1 || x.matches(НЕ_ПУНКТ)) return false; const ст = getComputedStyle(x); return ст.display !== 'none' && ст.position !== 'absolute'; }),
     виден: !!с.offsetParent,
     сетка: с.matches(СЕТКИ),
-    сКнопкой: !широкий || с.hasAttribute('data-hud-list'),
+    сКнопкой: true,
     // В узкой панели лента стоит столбиком, как на телефоне: её тоже ужимаем.
     столбиком: с.matches(ЛЕНТЫ) && getComputedStyle(с).flexDirection === 'column',
     ширина: с.clientWidth,
@@ -2717,17 +2808,21 @@ function ужатьСпискиСразу(карточки = null, област�
   for (const [г, ш] of графы) if (ш) г.classList.toggle('is-narrow', ш < 760);
   // 2. Записи: классы; у тех, что будем мерить, снимаем потолок.
   const мерить = [], ленты = [];
+  for (const [с, записи] of спрятать) спрятатьЛишние(с, записи);
   for (const п of план) {
     const { с, дети } = п;
+    // Скрытая вкладка: записей и ширины «нет», и список терял потолок, кнопку и
+    // раскрытость — вернулся на вкладку, а он на миг развёрнут. Меряем при показе.
+    if (!п.виден && (п.свой || с.classList.contains('is-capped') || с.classList.contains('is-capped-x'))) continue;
     const пилюли = широкий && с.matches(ПИЛЮЛИ);
-    if (дети.length < (пилюли ? 3 : 4) || (п.сетка && п.рядов < 4) || (широкий && с.matches(ЛЕНТЫ) && !п.столбиком)) { if (с.classList.contains('is-capped') || с.classList.contains('is-capped-x')) { с.classList.remove('is-capped', 'is-capped-x', 'is-end', 'is-x2', 'is-fit', 'is-cap-more', 'is-cap-open'); с.style.maxHeight = ''; убратьКнопкуСписка(с); } continue; }
+    if (дети.length < (пилюли ? 3 : 4) || (п.сетка && п.рядов < 4) || (широкий && с.matches(ЛЕНТЫ) && !п.столбиком)) { if (с.classList.contains('is-capped') || с.classList.contains('is-capped-x')) { с.classList.remove('is-capped', 'is-capped-x', 'is-end', 'is-x2', 'is-fit', 'is-cap-more', 'is-cap-open', 'is-cap-own', 'is-cap-col'); с.style.maxHeight = ''; delete с.dataset.cap; убратьКнопкуСписка(с); } continue; }
     // Вбок — только когда в ряд помещаются хотя бы две карточки (по 160px).
     // В половинной ячейке узкой карточки (240px) лента вбок показывала
     // полторы карточки с текстом, обрезанным посреди слова, — там вниз.
     // Длинный текст в узкой ячейке: две пилюли в ряд дали бы столбики шириной в слово.
     const длинные = пилюли && п.ширина > 0 && п.ширина < 340 && дети.some(д => (д.textContent || '').length > 60);
-    if (широкий && с.matches(ВБОК) && !длинные && (пилюли || п.ширина === 0 || п.ширина >= 340)) {
-      if (!с.classList.contains('is-capped-x')) { с.classList.remove('is-capped'); с.style.maxHeight = ''; с.classList.add('is-capped-x'); }
+    if (широкий && !п.свой && с.matches(ВБОК) && !длинные && (пилюли || п.ширина === 0 || п.ширина >= 340)) {
+      if (!с.classList.contains('is-capped-x')) { с.classList.remove('is-capped', 'is-cap-more', 'is-cap-open', 'is-end'); с.style.maxHeight = ''; delete с.dataset.cap; убратьКнопкуСписка(с); с.classList.add('is-capped-x'); }
       if (п.ширина) с.classList.toggle('is-x2', пилюли && п.ширина < 340);
       // Три пилюли — ровный ряд во всю ширину: листать нечего.
       с.classList.toggle('is-fit', дети.length <= 3);
@@ -2737,10 +2832,11 @@ function ужатьСпискиСразу(карточки = null, област�
     if (!п.виден) continue;
     // Раскрытый игроком список не сворачиваем обратно; едущий — не трогаем.
     if (п.сКнопкой && (с.classList.contains('is-cap-open') || с.classList.contains('is-cap-anim'))) continue;
-    п.ключ = дети.length + '|' + п.ширина + '|' + п.окно;
+    п.ключ = дети.length + '|' + п.ширина + '|' + п.окно + (п.свой ? '|' + п.рост : '');
     if (с.classList.contains('is-capped') && с.dataset.cap === п.ключ) continue;
     с.classList.remove('is-capped-x', 'is-x2', 'is-fit');
     с.classList.add('is-capped');
+    с.classList.toggle('is-cap-own', п.свой); с.classList.toggle('is-cap-col', п.колонка);
     с.style.maxHeight = 'none';
     мерить.push(п);
   }
@@ -2755,40 +2851,62 @@ function ужатьСпискиСразу(карточки = null, област�
     // Краешек — доля её высоты: ровные 34px показывали маленькую пилюлю
     // инвентаря почти целиком, и казалось, что видно четыре.
     const ряды = п.сетка ? верхиРядов(п.дети) : null;
-    const узелЧетвёртой = п.сетка ? п.дети.find(x => Math.round(x.offsetTop) >= ряды[3]) : п.дети[3];
+    // Свой список бывает в несколько колонок: следующая запись — та, что ниже первых трёх.
+    const узелЧетвёртой = п.сетка ? п.дети.find(x => Math.round(x.offsetTop) >= ряды[3]) : п.свой ? п.дети.slice(3).find(x => x.getBoundingClientRect().top >= низ - 6) : п.дети[3];
     // Сетка к замеру сложилась в три ряда (ширина поменялась) — сворачивать нечего.
     if (!узелЧетвёртой) { п.пропуск = true; continue; }
     const четвёртая = узелЧетвёртой.getBoundingClientRect();
     п.краешек = Math.round(Math.min(28, Math.max(10, четвёртая.height * 0.4)));
     п.высота = Math.ceil(четвёртая.top - верх + п.краешек);
-    // Окно вкладки — 300px, а три карточки ран выходили на 800: низ списка стоял
-    // за краем, и его прокрутку не было видно. Список целиком помещается в окно.
-    // На телефоне своей прокрутки у списка нет — ограничивать незачем: три плашки видно целиком.
-    if (п.окно && широкий) п.высота = Math.min(п.высота, п.окно - ЗАЗОР_ОКНА);
+    // Своя прокрутка осталась только у [data-hud-list] на ПК (css/compact.css): такой список
+    // целиком помещается в окно вкладки, иначе низ с прокруткой стоял бы за краем. У остальных
+    // прокрутки нет, остальное под кнопкой — три записи видно целиком на любом экране.
+    if (п.окно && широкий && п.с.hasAttribute('data-hud-list')) п.высота = Math.min(п.высота, п.окно - ЗАЗОР_ОКНА);
+    const полная = Math.ceil(четвёртая.top - верх + п.краешек) === п.высота;
     // Сколько скрыто на самом деле: плашки бывают и по две в ряд, и «всего
     // минус три» врало. Скрыта та, что не видна целиком (краешек — тоже скрыта).
-    const граница = верх + п.высота - п.краешек + 1;
+    // Лист с наклоном заходит на соседа: первые три всё равно видны целиком.
+    const граница = Math.max(верх + п.высота - п.краешек, полная ? низ : 0) + 1;
     п.скрыто = п.дети.filter(x => x.getBoundingClientRect().bottom > граница).length;
   }
   // 4. Записи: потолки.
   // Затухание внизу — на высоту краешка, чтобы третья карточка не бледнела.
   // Как у короткого списка выше: снять и кнопку «Ещё N из M», иначе она висела бы мёртвой.
-  for (const п of мерить.filter(п => п.пропуск)) { п.с.classList.remove('is-capped', 'is-capped-x', 'is-end', 'is-x2', 'is-fit', 'is-cap-more', 'is-cap-open'); п.с.style.maxHeight = ''; убратьКнопкуСписка(п.с); }
+  for (const п of мерить.filter(п => п.пропуск)) { п.с.classList.remove('is-capped', 'is-capped-x', 'is-end', 'is-x2', 'is-fit', 'is-cap-more', 'is-cap-open', 'is-cap-own', 'is-cap-col'); п.с.style.maxHeight = ''; delete п.с.dataset.cap; убратьКнопкуСписка(п.с); }
   мерить.splice(0, мерить.length, ...мерить.filter(п => !п.пропуск));
   for (const п of мерить) { п.с.style.maxHeight = п.высота + 'px'; п.с.style.setProperty('--cap-fade', п.краешек + 'px'); п.с.dataset.cap = п.ключ; п.с.dataset.capH = п.высота + 'px'; }
   // 5. Чтения, потом записи: долистан ли список до конца.
   const концы = мерить.map(п => п.с.scrollHeight - п.с.clientHeight < 4);
-  мерить.forEach((п, i) => { п.с.classList.toggle('is-end', концы[i]); if (п.сКнопкой) кнопкаСписка(п.с, п.скрыто || п.дети.length - 3, п.дети.length, концы[i]); });
+  мерить.forEach((п, i) => { п.с.classList.toggle('is-end', концы[i]); if (п.сКнопкой) кнопкаСписка(п.с, п.скрыто || п.дети.length - 3, п.дети.length, концы[i], п.вРяд); });
+  // Список в списке (пилюли в строке быта): внешний мерили, пока внутренний был
+  // раскрыт, и потолок выходил выше трёх записей. Внешние меряем ещё раз.
+  if (повтор) return;
+  const внешние = мерить.filter(п => мерить.some(в => в !== п && п.с.contains(в.с)));
+  if (!внешние.length) return;
+  for (const п of внешние) п.с.dataset.cap = '';
+  ужатьСпискиСразу(карточки, область, true);
 }
 // Телефон: вложенный список листался отдельно от вкладки, и палец попадал то
 // в него, то мимо. Теперь у него нет своей прокрутки: видно три плашки, остальное
 // — кнопкой, а раскрытый список листается вместе со всем HUD.
+function спрятатьЛишние(с, записи) {
+  // Только своя кнопка: у раздела шкатулки рядом стоит кнопка вложенного списка
+  // (грамоты, вещи), и повторный проход убирал её — список оставался обрезан без «Ещё».
+  let к = [...с.children].find(x => x.matches('.hud-cap-more.is-inside'));
+  if (записи.length < 4) { if (к) к.remove(); записи.forEach(x => x.classList.remove('is-cap-hid')); с.classList.remove('is-cap-open'); return; }
+  if (!к) { к = document.createElement('button'); к.type = 'button'; к.className = 'hud-more-btn hud-cap-more is-inside'; записи.at(-1).after(к); }
+  const открыт = с.classList.contains('is-cap-open');
+  записи.forEach((x, i) => x.classList.toggle('is-cap-hid', !открыт && i > 2));
+  подписатьКнопку(к, открыт, записи.length - 3, записи.length);
+}
 const убратьКнопкуСписка = (с) => { const к = с.nextElementSibling; if (к && к.matches('.hud-cap-more')) к.remove(); };
 // До возврата scrollTop: свёрнутый список временно уменьшает высоту вкладки.
 export function вернутьРаскрытыеСписки(card, списки, область = null) {
   if (!списки.length && !область) return;
   ужатьСпискиСразу([card], область);
   for (const список of списки) {
+    const пара = список && ВНУТРИ.find(([с]) => список.matches(с));
+    if (пара) { список.classList.add('is-cap-open'); спрятатьЛишние(список, [...список.querySelectorAll(пара[1])]); continue; }
     const кнопка = список?.nextElementSibling;
     if (!кнопка?.matches('.hud-cap-more')) continue;
     список.classList.add('is-cap-open');
@@ -2800,7 +2918,7 @@ export function вернутьРаскрытыеСписки(card, списки,
 // Кнопка честно пишет, сколько скрыто и сколько всего: «Ещё 9 из 12»;
 // раскрыто — «Свернуть 9». Стрелка поворачивается вместе со списком.
 const СТРЕЛКА_СПИСКА = '<svg class="hud-cap-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>';
-function кнопкаСписка(с, ещё, всего, вместилось) {
+function кнопкаСписка(с, ещё, всего, вместилось, вРяд = false) {
   с.classList.toggle('is-cap-more', !вместилось);
   if (вместилось) { убратьКнопкуСписка(с); return; }
   let к = с.nextElementSibling;
@@ -2810,10 +2928,15 @@ function кнопкаСписка(с, ещё, всего, вместилось) 
     к.className = 'hud-more-btn hud-cap-more';
     с.after(к);
   }
+  к.classList.toggle('is-under', вРяд);
   const открыт = с.classList.contains('is-cap-open');
+  подписатьКнопку(к, открыт, ещё, всего);
+}
+function подписатьКнопку(к, открыт, ещё, всего) {
   к.classList.toggle('is-open', открыт);
   к.setAttribute('aria-expanded', String(открыт));
-  к.innerHTML = `<span class="to-more">Ещё <b>${ещё}</b> <small>из ${всего}</small></span><span class="to-less">Свернуть <b>${ещё}</b></span>${СТРЕЛКА_СПИСКА}`;
+  const тело = `<span class="to-more">Ещё <b>${ещё}</b> <small>из ${всего}</small></span><span class="to-less">Свернуть <b>${ещё}</b></span>${СТРЕЛКА_СПИСКА}`;
+  if (к.dataset.n !== ещё + '|' + всего) { к.innerHTML = тело; к.dataset.n = ещё + '|' + всего; }
 }
 // Плавно: высота едет от свёрнутой к полной и обратно (css/compact.css,
 // .is-cap-anim); в конце раскрытый список снова без потолка — он растёт
@@ -2849,6 +2972,16 @@ document.addEventListener('click', (e) => {
   // Перехваченная здесь, она сжимала ленты в ноль и связей не показывала.
   if (!кнопка || кнопка.matches('.hud-gr-more')) return;
   e.preventDefault(); e.stopPropagation();
+  if (кнопка.matches('.is-inside')) {
+    const список = кнопка.parentElement, открыть = список.classList.toggle('is-cap-open');
+    const пара = ВНУТРИ.find(([с]) => список.matches(с));
+    if (пара) спрятатьЛишние(список, [...список.querySelectorAll(пара[1])]);
+    // У показанных записей свои списки (вещи в гардеробе): скрытыми их не мерили.
+    const карта = список.closest('.hud-os-card');
+    if (открыть && карта) ужатьСпискиСразу([карта]);
+    if (!открыть && typeof кнопка.scrollIntoView === 'function') кнопка.scrollIntoView({ block: 'nearest' });
+    return;
+  }
   const с = кнопка.previousElementSibling;
   if (!с) return;
   раскрытьСписок(с, кнопка, !с.classList.contains('is-cap-open'));
@@ -3133,7 +3266,7 @@ if (typeof MutationObserver !== 'undefined') new MutationObserver((записи)
   }
 })).observe(document.body, { childList: true, subtree: true });
 document.addEventListener('click', (e) => {
-  const т = e.target.closest && e.target.closest('.hud-tab, .hud-kid-tab, .hud-kid-chip, summary, .hud-toggle-input, label');
+  const т = e.target.closest && e.target.closest('.hud-tab, .hud-kid-tab, .hud-kid-chip, summary, .hud-toggle-input, .hud-cask-radio, label');
   if (т) ужатьПозже(80, т.closest('.hud-os-card') ? т : null);
 }, true);
 // toggle у <details> Таверны (настройки, панели) к карточкам отношения не имеет.

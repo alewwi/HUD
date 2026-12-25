@@ -7,9 +7,9 @@
 //
 // История, карточки, персона и лорбуки пределов не имеют вовсе.
 
-import { settings } from '../settings.js?v=23.91.17';
-import { escapeHtml } from '../utils.js?v=23.91.17';
-import { т } from '../i18n.js?v=23.91.17';
+import { settings } from '../settings.js?v=23.91.18';
+import { escapeHtml } from '../utils.js?v=23.91.18';
+import { т } from '../i18n.js?v=23.91.18';
 
 /** Умолчания: столько HUD брал и раньше, только молча. */
 export const ЗНАКОВ = { holidayWishChars: 300, holidayAboutChars: 220, shopWishChars: 300, placeWishChars: 300, musicWishChars: 300 };

@@ -13,16 +13,16 @@
 // секрета, — «при нём об этом нельзя».
 // На узком экране сетку заменяет список по людям (container query).
 
-import { адресДляCss, escapeHtml, getSafeUserName } from '../utils.js?v=23.91.17';
-import { гдеПункт } from '../edit-mark.js?v=23.91.17';
-import { settings } from '../settings.js?v=23.91.17';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.17';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.17';
-import { ико, медаль } from './view-icons.js?v=23.91.17';
-import { правкаСекрета, всплывшиеСекреты, правитьСнимок, правки } from '../snapshot-edits.js?v=23.91.17';
-import { разобратьДуэль } from './duel.js?v=23.91.17';
-import { видБлока } from './views.js?v=23.91.17';
-import { видСеткиСекретов } from './views-plus.js?v=23.91.17';
+import { адресДляCss, escapeHtml, getSafeUserName } from '../utils.js?v=23.91.18';
+import { гдеПункт } from '../edit-mark.js?v=23.91.18';
+import { settings } from '../settings.js?v=23.91.18';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.18';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.18';
+import { ико, медаль } from './view-icons.js?v=23.91.18';
+import { правкаСекрета, всплывшиеСекреты, правитьСнимок, правки } from '../snapshot-edits.js?v=23.91.18';
+import { разобратьДуэль } from './duel.js?v=23.91.18';
+import { видБлока } from './views.js?v=23.91.18';
+import { видСеткиСекретов } from './views-plus.js?v=23.91.18';
 // Склонение по числу: склон(3, ['секрет', 'секрета', 'секретов']).
 const склон = (n, [один, два, пять]) => { const к = Math.abs(n) % 100, е = к % 10; return к > 10 && к < 20 ? пять : е === 1 ? один : е >= 2 && е <= 4 ? два : пять; };
 
@@ -243,7 +243,7 @@ export function сеткаСекретов(секретыВсе, hudData) {
     return `<details class="hud-sgrid-person"><summary>${лицо(п.имя, п.игрок, долиЗнания[j])}<b>${escapeHtml(имяКоротко(п.имя))}</b><small>знает ${счёт('knows')} · не знает ${счёт('not')}${счёт('wrong') ? ' · ошибается ' + счёт('wrong') : ''}</small>${полоска}</summary><ul>${пункты}</ul></details>`;
   }).join('');
   // «Не знают: Дамиан, Лена» — без падежей: «при Дамиан» звучало бы неграмотно.
-  const предупр = предупреждения.map(п => `<div class="hud-sgrid-warn"${гдеПункт('me/sec', п.секрет.fact)}>${медаль('alert')}<span><small>в сцене — нельзя</small><b>«${escapeHtml(заголовок(п.секрет.fact))}»</b><em>${п.кто.length === 1 ? 'не знает' : 'не знают'}: ${escapeHtml(п.кто.join(', '))}</em></span><span class="hud-sgrid-warn-faces">${п.полные.slice(0, 3).map(имя => лицо(имя, false)).join('')}</span></div>`).join('');
+  const предупр = предупреждения.length && `<div class="hud-sgrid-warns">${предупреждения.map(п => `<div class="hud-sgrid-warn"${гдеПункт('me/sec', п.секрет.fact)}>${медаль('alert')}<span><small>в сцене — нельзя</small><b>«${escapeHtml(заголовок(п.секрет.fact))}»</b><em>${п.кто.length === 1 ? 'не знает' : 'не знают'}: ${escapeHtml(п.кто.join(', '))}</em></span><span class="hud-sgrid-warn-faces">${п.полные.slice(0, 3).map(имя => лицо(имя, false)).join('')}</span></div>`).join('')}</div>` || '';
   const легенда = `<div class="hud-sgrid-legend">${Object.entries(ЗНАКИ).map(([к, [, с]]) => `<span class="is-${к}"><i class="hud-sgrid-cell is-${к}">${значокСостояния(к)}</i>${с}</span>`).join('')}</div>`;
   const подъём = предложения.slice(0, ВОПРОСОВ_СРАЗУ).map(п => `<div class="hud-sgrid-raise"${гдеПункт('me/sec', п.факт)}>${медаль('speech')}<span><small>всплыло в споре</small><b>«${escapeHtml(заголовок(п.факт))}»</b><em>при ${escapeHtml(имяКоротко(п.кто))} — отметить «${п.значение === 'known' ? 'знает' : 'подозревает'}»?</em></span>`
     + `<span class="hud-sgrid-raise-btns"><button type="button" data-sec-edit="${escapeHtml(п.путь)}" data-value="${п.значение}">отметить</button><button type="button" data-sec-edit="${escapeHtml(п.путь)}" data-value="dismissed" title="Не спрашивать про это снова">нет</button></span></div>`).join('');

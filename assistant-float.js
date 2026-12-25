@@ -5,9 +5,9 @@
 // Кнопку можно перетащить; место у телефона и компьютера своё. Само окно —
 // render/assistant.js, грузится по первому нажатию.
 
-import { settings } from './settings.js?v=23.91.17';
-import { ЗНАЧКИ } from './render/assistant-parts.js?v=23.91.17';
-import { т } from './i18n.js?v=23.91.17';
+import { settings } from './settings.js?v=23.91.18';
+import { ЗНАЧКИ } from './render/assistant-parts.js?v=23.91.18';
+import { т } from './i18n.js?v=23.91.18';
 
 const ПОРОГ = 6;            // сдвиг пальца, после которого это перетаскивание, а не нажатие
 const ПОЛЯ = 6;             // кнопка не подходит к краю окна ближе

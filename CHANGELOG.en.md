@@ -4,6 +4,20 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.18 — 2026-12-25
+
+- Fixed: long lists fold again, now in every block view. You see three records and the edge of the fourth, and the rest is under the “More” button. After version 23.91.16 the button was missing in some of the redrawn views.
+- New: “Does not know”, clothes, status, the “Target” view of goals, misunderstandings, bets, dreams, debts, prices, wardrobe and sleep by person, the ledger, the map and the rules of a place fold the same way, on phones and on computers.
+- Fixed: every sensation in “Physiology” has its own pill. Sensations separated by commas used to stick together in one line in the thermal camera, sensors, bubbles and the medieval physician’s sheet.
+- Fixed: in clothes, looks, place and status, a feminine adjective in Russian text no longer sticks to the previous record, and a number such as “36,6” is not split at the comma.
+- Changed: “Physiology”, “Blind spot” and large plates (calendar, planner, pass, notepad, sign and others) are now glass and follow the transparency slider for plates. Text, digits and drawings stay solid.
+- Fixed: a schedule entry with a day but no hours shows the day or the date instead of a dash. A time inside an event, such as “dinner at 19:00”, no longer breaks the phrase.
+- Changed: relationship graphs show three pairs at first instead of six, with the rest under “More”.
+- Fixed: the “Daily life” block shows all familiar prices, wounds and fights, and dreams appear in full. The extra ones used to be cut off silently.
+- Fixed: an opened list no longer closes by itself when you switch to another tab of the card and come back.
+- Fixed: the “More” button no longer disappears from documents and keepsakes in the “Casket”, and the circles in medieval “Lines” and the forecast are not cut off at the edges.
+- Fixed: the thermal camera screen is readable on light themes, and the fantasy healer’s sheet no longer squeezes text into a column of letters on a narrow card in a wide window.
+
 ## 23.91.17 — 2026-12-25
 
 - Fixed: your persona’s “Age” with the date of birth and “Appearance” are no longer shown twice on the card. It happened when the model gave the persona one more field, such as “Means” or “Role”. Old turns fix themselves.
