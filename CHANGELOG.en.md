@@ -4,6 +4,20 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.19 — 2026-12-25
+
+- Fixed: old friends, allies, couples “since childhood” and people of the same circle no longer start with a stranger’s trust. A close friend with trust 75 used to get 20 on the first appearance. In chats already started, HUD corrects this by itself.
+- Fixed: in the very first turn of a story, starting trust numbers are taken as the model wrote them.
+- Fixed: cleaning up extra reply variants, including with ChatCleaner, is no longer taken for deleting the reply. Trust, scars and records stay in place.
+- Fixed: trust from a reply variant you swiped away from no longer affects the next turn.
+- Fixed: no scar appears when a person was out of the scene and the model later gave a lower number without a reason. Old scars like that and duplicates go away by themselves, and real ones stay.
+- Fixed: after a reply is deleted, its scar no longer moves to another person with the same trust number.
+- Fixed: a Chekhov’s gun in “Building up” appears in one tab, for the person whose move it is, and not for everyone mentioned. The bell counts it once.
+- Fixed: once you suggest a gun to the model, mark it as already happened or dismiss it, it leaves every card of the chat and does not come back, even if the model changes the list of people. The confirmation stays on screen after the click.
+- Fixed: when you move a scene date with the pencil, the dates of facts follow it. The model used to read “5 weeks ago” about yesterday.
+- Fixed: in “Home”, a bill that was due before the home appeared in the story is marked “Not owed”. It used to say “Paid” although there was no payment.
+- Fixed: lorebook entries such as “Vera’s insecurities” or “Gleb’s past” are no longer offered as phone contacts.
+
 ## 23.91.18 — 2026-12-25
 
 - Fixed: long lists fold again, now in every block view. You see three records and the edge of the fourth, and the rest is under the “More” button. After version 23.91.16 the button was missing in some of the redrawn views.

@@ -10,12 +10,12 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { адресДляCss, escapeHtml, getSafeUserName } from '../utils.js?v=23.91.18';
-import { гдеПункт } from '../edit-mark.js?v=23.91.18';
-import { namesLikelySame } from '../names.js?v=23.91.18';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.18';
-import { разобратьСписок, стена as номерСтены, ключСобытия, действиеНаХоде, вместе, записатьДействие, снятьДействие } from '../misunderstandings.js?v=23.91.18';
-import { т } from '../i18n.js?v=23.91.18';
+import { адресДляCss, escapeHtml, getSafeUserName } from '../utils.js?v=23.91.19';
+import { гдеПункт } from '../edit-mark.js?v=23.91.19';
+import { namesLikelySame } from '../names.js?v=23.91.19';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.19';
+import { разобратьСписок, стена as номерСтены, ключСобытия, действиеНаХоде, вместе, записатьДействие, снятьДействие } from '../misunderstandings.js?v=23.91.19';
+import { т } from '../i18n.js?v=23.91.19';
 
 const экр = (s) => escapeHtml(String(s ?? ''));
 

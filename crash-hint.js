@@ -10,8 +10,8 @@
 // предлагаем режим без эффектов. Решает игрок, сами ничего не включаем.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, безЭффектов } from './settings.js?v=23.91.18';
-import { т } from './i18n.js?v=23.91.18';
+import { settings, безЭффектов } from './settings.js?v=23.91.19';
+import { т } from './i18n.js?v=23.91.19';
 
 const МЕТКА = 'hud_card_open_at', ОТКАЗ = 'hud_crash_hint_no';
 const СВЕЖАЯ = 3 * 60 * 1000;          // касались карточки не раньше

@@ -18,29 +18,29 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.18';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.18';
-import { тотЖеПоток } from '../story-time.js?v=23.91.18';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.18';
-import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.18';
-import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.18';
-import { settings } from '../settings.js?v=23.91.18';
-import { полеВкл } from '../deep-fields.js?v=23.91.18';
-import { градусы } from '../units.js?v=23.91.18';
-import { разобратьХод } from './carryover.js?v=23.91.18';
-import { моментСцены } from './intimacy.js?v=23.91.18';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.18';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.18';
-import { фотоПоИмени, getUserAvatarUrl } from '../avatars.js?v=23.91.18';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.18';
-import { namesLikelySame, упомянутВТексте, чейСонПоТексту, именемОт } from '../names.js?v=23.91.18';
-import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.91.18';
-import { английский } from '../i18n.js?v=23.91.18';
-import { чейТелефон } from '../phone-owner.js?v=23.91.18';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.18';
-import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.18';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.18';
-import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.18';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.19';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.19';
+import { тотЖеПоток } from '../story-time.js?v=23.91.19';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.19';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.19';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.19';
+import { settings } from '../settings.js?v=23.91.19';
+import { полеВкл } from '../deep-fields.js?v=23.91.19';
+import { градусы } from '../units.js?v=23.91.19';
+import { разобратьХод } from './carryover.js?v=23.91.19';
+import { моментСцены } from './intimacy.js?v=23.91.19';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.19';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.19';
+import { фотоПоИмени, getUserAvatarUrl } from '../avatars.js?v=23.91.19';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.19';
+import { namesLikelySame, упомянутВТексте, чейСонПоТексту, именемОт } from '../names.js?v=23.91.19';
+import { новыйУчётБоя, когдаЗаживёт } from './life-combat.js?v=23.91.19';
+import { английский } from '../i18n.js?v=23.91.19';
+import { чейТелефон } from '../phone-owner.js?v=23.91.19';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.19';
+import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.19';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.19';
+import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.19';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;

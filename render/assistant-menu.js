@@ -4,16 +4,16 @@
 // лорбуки, память, модель, права, быстрые вопросы, вид). Те же настройки есть на экране
 // настроек HUD — поля там обновляются следом. «Сессии» — в assistant-sessions.js.
 
-import { settings } from '../settings.js?v=23.91.18';
-import { т } from '../i18n.js?v=23.91.18';
-import { лимитИгрока } from '../utils.js?v=23.91.18';
-import { словаТокенов } from './token-note.js?v=23.91.18';
-import { коротко } from '../token-budget.js?v=23.91.18';
-import { хранитьСессий, хранитьВопросов, новыйId } from '../assistant-log.js?v=23.91.18';
-import * as Память from '../assistant-memory.js?v=23.91.18';
-import { режимТонкостей } from '../assistant-lore-fine.js?v=23.91.18';
-import { эл, чужой, кнопка, значком, наверняка, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, право, ПРАВА, ЗНАЧКИ } from './assistant-parts.js?v=23.91.18';
-import { редакторПромпта } from './assistant-prompt-edit.js?v=23.91.18';
+import { settings } from '../settings.js?v=23.91.19';
+import { т } from '../i18n.js?v=23.91.19';
+import { лимитИгрока } from '../utils.js?v=23.91.19';
+import { словаТокенов } from './token-note.js?v=23.91.19';
+import { коротко } from '../token-budget.js?v=23.91.19';
+import { хранитьСессий, хранитьВопросов, новыйId } from '../assistant-log.js?v=23.91.19';
+import * as Память from '../assistant-memory.js?v=23.91.19';
+import { режимТонкостей } from '../assistant-lore-fine.js?v=23.91.19';
+import { эл, чужой, кнопка, значком, наверняка, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, право, ПРАВА, ЗНАЧКИ } from './assistant-parts.js?v=23.91.19';
+import { редакторПромпта } from './assistant-prompt-edit.js?v=23.91.19';
 
 // Хоть весь чат: сколько давать ассистенту, решает игрок.
 const СКОЛЬКО_УГОДНО = 99999;

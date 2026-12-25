@@ -12,13 +12,13 @@
 // Не разобрали данные — пустая строка, и поле рисуется по-старому.
 // Оформление — css/views-fields.css.
 
-import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки } from '../utils.js?v=23.91.18';
-import { кружокФото } from '../avatars.js?v=23.91.18';
-import { ИКОНКИ } from './view-icons.js?v=23.91.18';
-import { вещьРисунком } from './clothes-art.js?v=23.91.18';
-import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.18';
-import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.18';
-import { settings } from '../settings.js?v=23.91.18';
+import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки } from '../utils.js?v=23.91.19';
+import { кружокФото } from '../avatars.js?v=23.91.19';
+import { ИКОНКИ } from './view-icons.js?v=23.91.19';
+import { вещьРисунком } from './clothes-art.js?v=23.91.19';
+import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.19';
+import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.19';
+import { settings } from '../settings.js?v=23.91.19';
 
 const т = (s) => escapeHtml(String(s ?? '').trim());
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто|—|-|nc|n\/c)$/i.test(String(v).trim());

@@ -21,12 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.91.18';
-import { escapeHtml } from './utils.js?v=23.91.18';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.91.18';
-import { т } from './i18n.js?v=23.91.18';
-import { выборСводки } from './summary-fields.js?v=23.91.18';
-import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.91.18';
+import { settings, defaultSettings } from './settings.js?v=23.91.19';
+import { escapeHtml } from './utils.js?v=23.91.19';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.91.19';
+import { т } from './i18n.js?v=23.91.19';
+import { выборСводки } from './summary-fields.js?v=23.91.19';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.91.19';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -557,7 +557,7 @@ const переходы = new WeakMap();
 async function ещёСовпадения(корень, слова, список, итог, найдено) {
   const связь = переходы.get(корень);
   if (!связь) return;
-  const [кат, деревья] = await Promise.all([import('./assistant-settings.js?v=23.91.18'), import('./settings-deep.js?v=23.91.18')]);
+  const [кат, деревья] = await Promise.all([import('./assistant-settings.js?v=23.91.19'), import('./settings-deep.js?v=23.91.19')]);
   if (!список.isConnected) return;
   деревья.собратьДеревья();
   const элементы = new Map();

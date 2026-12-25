@@ -4,13 +4,13 @@
 // на снимке, их может быть несколько. Под ними строка на каждого: внешность и одежда
 // у всех свои. Пока имена не трогали, отмечены те, кого HUD понял по описанию;
 // тронули — на снимке ровно отмеченные (photo-prompt.js, снимок.only).
-import { т } from './i18n.js?v=23.91.18';
-import { settings } from './settings.js?v=23.91.18';
-import { генераторФото } from './photo-engine.js?v=23.91.18';
-import { обликКадра } from './photo-origin.js?v=23.91.18';
-import { тотЖе, ЛЮДЕЙ_НА_СНИМКЕ } from './photo-prompt.js?v=23.91.18';
-import { фотоПоИмени } from './avatars.js?v=23.91.18';
-import { имяБезПриставки } from './utils.js?v=23.91.18';
+import { т } from './i18n.js?v=23.91.19';
+import { settings } from './settings.js?v=23.91.19';
+import { генераторФото } from './photo-engine.js?v=23.91.19';
+import { обликКадра } from './photo-origin.js?v=23.91.19';
+import { тотЖе, ЛЮДЕЙ_НА_СНИМКЕ } from './photo-prompt.js?v=23.91.19';
+import { фотоПоИмени } from './avatars.js?v=23.91.19';
+import { имяБезПриставки } from './utils.js?v=23.91.19';
 
 const ключИмени = имя => имяБезПриставки(имя).toLowerCase();
 // Столько имён видно сразу; отмеченные и игрок видны всегда.

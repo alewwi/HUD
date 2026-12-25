@@ -15,17 +15,17 @@
 // Оформление — детское: у девочек бантики и куколки, у мальчиков машинки и
 // динозавры (css/family.css).
 
-import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.18'; import { гдеПравка } from '../edit-mark.js?v=23.91.18';
-import { английский } from '../i18n.js?v=23.91.18';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.18';
-import { settings } from '../settings.js?v=23.91.18';
-import { роды, деньРодов, малышиБезРодов, деньРожденияМалыша, поправитьДатуРодов, дм, спорВозраста, забытьСпорВозраста, решитьСпорВозраста } from './conception.js?v=23.91.18';
-import { часовМежду } from './fertility.js?v=23.91.18';
-import { buildCharacterHTML } from './character.js?v=23.91.18';
-import { видСемьи, видТрекера, видУхода, подсказкаВехи, ближайшаяВеха, памятныеВехи, правкаВехи } from './family-views.js?v=23.91.18';
-import { состояниеВех, учестьВехиОтвета, разобратьВехи, говорит, вехиСюжета } from './milestones.js?v=23.91.18';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.19'; import { гдеПравка } from '../edit-mark.js?v=23.91.19';
+import { английский } from '../i18n.js?v=23.91.19';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.19';
+import { settings } from '../settings.js?v=23.91.19';
+import { роды, деньРодов, малышиБезРодов, деньРожденияМалыша, поправитьДатуРодов, дм, спорВозраста, забытьСпорВозраста, решитьСпорВозраста } from './conception.js?v=23.91.19';
+import { часовМежду } from './fertility.js?v=23.91.19';
+import { buildCharacterHTML } from './character.js?v=23.91.19';
+import { видСемьи, видТрекера, видУхода, подсказкаВехи, ближайшаяВеха, памятныеВехи, правкаВехи } from './family-views.js?v=23.91.19';
+import { состояниеВех, учестьВехиОтвета, разобратьВехи, говорит, вехиСюжета } from './milestones.js?v=23.91.19';
 // Сами вехи и их сроки — в milestones.js; старые адреса живы.
-export { ВЕХИ, срокВехи, говорит } from './milestones.js?v=23.91.18';
+export { ВЕХИ, срокВехи, говорит } from './milestones.js?v=23.91.19';
 
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто)$/i.test(String(v).trim());
 const текст = (о, к) => снятьЗаглушки(flattenFieldValue(о && о[к]));

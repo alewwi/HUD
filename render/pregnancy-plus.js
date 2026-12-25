@@ -19,14 +19,14 @@
 // раздел «плюс»), каждая запись привязана к сроку (lmp): новая беременность
 // начинает с чистого листа.
 
-import { escapeHtml } from '../utils.js?v=23.91.18';
-import { кружокФото } from '../avatars.js?v=23.91.18';
-import { settings } from '../settings.js?v=23.91.18';
-import { полеВкл } from '../deep-fields.js?v=23.91.18';
-import { namesLikelySame } from '../names.js?v=23.91.18';
-import { английский } from '../i18n.js?v=23.91.18';
-import { стариннаяЗабота } from '../era.js?v=23.91.18';
-import { отцовство, плюсБеременности, дм } from './conception.js?v=23.91.18';
+import { escapeHtml } from '../utils.js?v=23.91.19';
+import { кружокФото } from '../avatars.js?v=23.91.19';
+import { settings } from '../settings.js?v=23.91.19';
+import { полеВкл } from '../deep-fields.js?v=23.91.19';
+import { namesLikelySame } from '../names.js?v=23.91.19';
+import { английский } from '../i18n.js?v=23.91.19';
+import { стариннаяЗабота } from '../era.js?v=23.91.19';
+import { отцовство, плюсБеременности, дм } from './conception.js?v=23.91.19';
 
 const ДЕНЬ = 864e5;
 const склон = (n, a, b, c) => { const k = Math.abs(n) % 100, d = k % 10; return k > 10 && k < 20 ? c : d === 1 ? a : d >= 2 && d <= 4 ? b : c; };
