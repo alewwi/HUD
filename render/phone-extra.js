@@ -8,22 +8,22 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.19-omega.1';
-import { гдеПравка } from '../edit-mark.js?v=23.91.19-omega.1';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.19-omega.1';
-import { т, английский } from '../i18n.js?v=23.91.19-omega.1';
-import { градусы, ДЛИТ } from '../units.js?v=23.91.19-omega.1';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.19-omega.1';
-import { G_ICONS } from './icons.js?v=23.91.19-omega.1';
-import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.19-omega.1';
-import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.19-omega.1';
-import { parseMsgParties } from './phone-common.js?v=23.91.19-omega.1';
-import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.19-omega.1';
-import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.19-omega.1';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.19-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.19-omega.1';
-import { зоныКарты } from './intimacy.js?v=23.91.19-omega.1';
-import { сводкаБолезней } from './character.js?v=23.91.19-omega.1';
+import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.20-omega.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.20-omega.1';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.20-omega.1';
+import { т, английский } from '../i18n.js?v=23.91.20-omega.1';
+import { градусы, ДЛИТ } from '../units.js?v=23.91.20-omega.1';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.20-omega.1';
+import { G_ICONS } from './icons.js?v=23.91.20-omega.1';
+import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.20-omega.1';
+import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.20-omega.1';
+import { parseMsgParties } from './phone-common.js?v=23.91.20-omega.1';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.20-omega.1';
+import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.20-omega.1';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.20-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.20-omega.1';
+import { зоныКарты } from './intimacy.js?v=23.91.20-omega.1';
+import { сводкаБолезней } from './character.js?v=23.91.20-omega.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -178,7 +178,7 @@ export function buildWeatherApp(scene, world, место) {
   const вид = forecastLook(строка);
   const час = часСцены(sc['Время']);
   const ночью = ночь(час);
-  const значок = вид.icon === 'clear' && ночью ? ЛУНА : W_ICONS[вид.icon];
+  const значок = вид.icon === 'clear' && ночью && !вид.явление ? ЛУНА : W_ICONS[вид.явление] || W_ICONS[вид.icon];
   const где = пусто(место) ? '' : текст(место).split(',')[0];
   const время = (текст(sc['Время']).match(/\b\d{1,2}:\d{2}\b/) || [''])[0];
   const дата = пусто(sc['Дата']) ? '' : текст(sc['Дата']);
@@ -212,7 +212,7 @@ export function buildWeatherApp(scene, world, место) {
     const описание = [f.weather || look.label, f.note].filter((x, i, все) => x && все.findIndex(y => текст(y).toLowerCase() === текст(x).toLowerCase()) === i);
     return `<div class="hud-pwx-row"${гдеПравка('wd', 'fc', место)}>
       <span class="hud-pwx-p"><b>${escapeHtml(f.period || '—')}</b>${описание.length ? `<small>${описание.map(escapeHtml).join(' · ')}</small>` : ''}</span>
-      <span class="hud-pwx-ri w-${ночьРяда ? 'moon' : look.icon}">${ночьРяда ? ЛУНА : W_ICONS[look.icon]}</span>
+      <span class="hud-pwx-ri w-${ночьРяда ? 'moon' : look.icon}">${ночьРяда && !look.явление ? ЛУНА : W_ICONS[look.явление] || W_ICONS[look.icon]}</span>
       ${полоска}
       <span class="hud-pwx-t">${t === null ? escapeHtml(f.temp || '—') : escapeHtml(знак(t))}</span>
     </div>`;

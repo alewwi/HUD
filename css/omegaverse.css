@@ -403,7 +403,7 @@
 .hud-cycle-ring .c-tick.is-heat { fill: transparent; }
 .hud-cycle .cyc-heat.is-held .cyc-heat-arc { stroke: var(--cyc-heat-held); filter: none; }
 .hud-cycle .cyc-heat.is-held .cyc-flame, .hud-cycle .is-held .hud-cyc-flame, .hud-cycle .held .hud-cyc-flame { fill: var(--cyc-heat-held); background: var(--cyc-heat-held); animation: none; }
-.hud-cyc-moon circle.is-heat { stroke: var(--cyc-heat); stroke-width: 1.2px; }
+.hud-cyc-moon.hud-cyc-moon circle.is-heat.is-heat { stroke: var(--cyc-heat); stroke-width: 1.4px; stroke-opacity: 1; }
 /* Лента: над днями течки — тлеющая полоса с огоньком. */
 /* Полоса стоит прямо над короткими днями (лента 42px, дни 16px снизу, между
    строками .hud-cyc зазор 8px), а высокий столбик «сегодня» проходит сквозь неё поверх. */

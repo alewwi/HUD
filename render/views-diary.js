@@ -17,13 +17,14 @@
 // Конечный вид рисуется сразу, без анимации появления: HUD держит анимации
 // на паузе, пока на вид не навели мышь или не нажали (css/views.css).
 
-import { settings } from '../settings.js?v=23.91.19-omega.1';
-import { имяДляВкладки } from '../utils.js?v=23.91.19-omega.1';
-import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.19-omega.1';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.19-omega.1';
-import { кружокФото } from '../avatars.js?v=23.91.19-omega.1';
-import { ико } from './view-icons.js?v=23.91.19-omega.1';
-import { градусы } from '../units.js?v=23.91.19-omega.1';
+import { settings } from '../settings.js?v=23.91.20-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.20-omega.1';
+import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки, безБуквицы } from '../utils.js?v=23.91.20-omega.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.20-omega.1';
+import { кружокФото } from '../avatars.js?v=23.91.20-omega.1';
+import { ико } from './view-icons.js?v=23.91.20-omega.1';
+import { градусы } from '../units.js?v=23.91.20-omega.1';
+import { ЗАМОК, ЧЕРНОВИК, ЧЕРТА_ПЕРА, раздача, ЗАПАС_НАСТРОЕНИЙ } from './decor-life.js?v=23.91.20-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -118,7 +119,7 @@ function дневникРазворот(записи, подпись) {
       + `<path class="laurel" d="M8 26c2 4 6 7 10 8M32 26c-2 4-6 7-10 8M7 21c1 2 2 3 4 4M33 21c-1 2-2 3-4 4"/></svg>${кружокФото('b', '', з.автор || '', моно)}</span>`
       + `<div class="who">${з.автор ? `<b data-i18n-skip>${э(имя(з.автор))}</b>` : ''}<time data-i18n-skip>${э(з.время)}</time></div>`
       + (з.слово ? `<span class="mood">${ико(з.значок || 'heart')}${свои(з.слово)}</span>` : '') + `</header>`
-      + `<div class="hud-jv-bk-text hud-jv-mtext" data-i18n-skip>${з.текст}</div>${уголок}`
+      + `<div class="hud-jv-bk-text hud-jv-mtext${безБуквицы(з.текст)}" data-i18n-skip>${з.текст}</div>${уголок}`
       + `<footer class="hud-jv-bk-foot" aria-hidden="true"><i></i>${записи.length - i}<i></i></footer></article>`;
   }).join('') + `</div>`;
 }
@@ -128,19 +129,23 @@ function дневникРазворот(записи, подпись) {
  *  размытием. Погода — в шапке поста: сердечки всплывают, конфетти, мягкие
  *  огни, дождь, тревожная полоса, помехи, румянец, дым. */
 function дневникБлог(записи, подпись) {
-  return `<div class="hud-v hud-jv hud-jv-blog">` + записи.map((з) => {
+  // Настроения нет в словаре — запасной значок и оттенок по слову, у соседей разные.
+  const взять = раздача(ЗАПАС_НАСТРОЕНИЙ.length);
+  return `<div class="hud-v hud-jv hud-jv-blog">` + записи.map((запись) => {
+    const запас = запись.незнакомо ? ЗАПАС_НАСТРОЕНИЙ[взять(запись.слово)] : null;
+    const з = запас ? { ...запись, значок: запас[0] } : запись;
     const семья = семьяНастроения(з.ключ);
-    const скрытый = з.оНей ? `<div class="hud-jv-bl-hidden hud-sv is-closed" role="button" tabindex="0" aria-expanded="false"><div class="bar">${ико('lock')}<b>скрытая запись</b><small>${escapeHtml(подпись.toLowerCase())}</small></div>`
+    const скрытый = з.оНей ? `<div class="hud-jv-bl-hidden hud-sv is-closed" role="button" tabindex="0" aria-expanded="false"><div class="bar">${ЗАМОК}<b>скрытая запись</b><small>${escapeHtml(подпись.toLowerCase())}</small></div>`
       + `<div class="txt hud-jv-mtext" data-i18n-skip>${з.оНей}</div><span class="hint">нажми, чтобы показать</span></div>` : '';
-    return `<article class="hud-jv-bl-post hud-diary-mood-${з.ключ} is-m-${семья}" style="--jv-h:${оттенокНастроения(з.ключ)}">`
+    return `<article class="hud-jv-bl-post hud-diary-mood-${з.ключ} is-m-${семья}" style="--jv-h:${запас ? `${запас[1]};--dm:hsl(${запас[1]} 34% 72%)` : оттенокНастроения(з.ключ)}">`
       + `<i class="hud-jv-bl-fx" aria-hidden="true">${Array.from({ length: 7 }, (_, k) => `<b style="--k:${k}"></b>`).join('')}</i>`
       + `<header class="hud-jv-bl-head"><span class="hud-jv-bl-ava">${з.автор ? лицо(з.автор) : `<i class="hud-v-face" aria-hidden="true">?</i>`}<span class="badge" aria-hidden="true">${ико(з.значок || 'heart')}</span></span>`
       + `<div class="who">${з.автор ? `<b data-i18n-skip>${э(имя(з.автор))}</b>` : '<b>Без имени</b>'}<small><time data-i18n-skip>${э(з.время)}</time></small></div>`
-      + `<span class="priv">${ико('lock')}<span>только я</span></span></header>`
-      + `<div class="hud-jv-bl-text hud-jv-mtext" data-i18n-skip>${з.текст}</div>${скрытый}`
+      + `<span class="priv">${ико('lock')}<span>только я</span></span></header>${ЧЕРТА_ПЕРА}`
+      + `<div class="hud-jv-bl-text hud-jv-mtext${безБуквицы(з.текст)}" data-i18n-skip>${з.текст}</div>${скрытый}`
       + `<dl class="hud-jv-bl-meta">${з.слово ? `<div><dt>настроение</dt><dd>${ико(з.значок || 'heart')}${свои(з.слово)}</dd></div>` : ''}`
       + `<div><dt>доступ</dt><dd>${ико('eye')}<span>никто, кроме автора</span></dd></div></dl>`
-      + `<footer class="hud-jv-bl-foot"><span>${ико('heart')}0</span><span>${ико('speech')}<span>комментарии закрыты</span></span><i class="saved" aria-hidden="true"></i><small>черновик сохранён</small></footer></article>`;
+      + `<footer class="hud-jv-bl-foot"><span>${ико('heart')}0</span><span>${ико('speech')}<span>комментарии закрыты</span></span><small><i class="saved" aria-hidden="true"></i>${ЧЕРНОВИК}<span>черновик сохранён</span></small></footer></article>`;
   }).join('') + `</div>`;
 }
 
@@ -162,7 +167,7 @@ function дневникМашинка(записи, подпись) {
       + `<div class="hud-jv-tp-platen" aria-hidden="true"><i class="knob"></i><i class="roll"></i><i class="knob"></i><i class="bail"></i></div>`
       + `<div class="hud-jv-tp-paper">${приметы}<span class="hud-jv-tp-stamp" style="--sr:${ф(-18 + r() * 14)}deg" aria-hidden="true">${ико(з.значок || 'heart')}</span><p class="head" data-i18n-skip>${э(з.время)}${з.автор ? ` — ${э(имя(з.автор)).toUpperCase()}` : ''}</p>`
       + (з.слово ? `<p class="red">[<span>настроение</span>: ${свои(з.слово)}]</p>` : '')
-      + `<div class="hud-jv-tp-text hud-jv-mtext" data-i18n-skip>${з.текст}<i class="caret" aria-hidden="true"></i></div>${иксы}</div></article>`;
+      + `<div class="hud-jv-tp-text hud-jv-mtext${безБуквицы(з.текст)}" data-i18n-skip>${з.текст}<i class="caret" aria-hidden="true"></i></div>${иксы}</div></article>`;
   }).join('') + `</div>`;
 }
 

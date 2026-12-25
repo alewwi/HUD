@@ -4066,6 +4066,9 @@
    На рисунках (svg) — 1: подпись внутри рисунка не должна вылезать из него. */
 .hud-os-card { --hud-fs: var(--hud-textk-card, 1); }
 .hud-phone-emulator { --hud-fs: var(--hud-textk-phone, 1); }
+/* Плашка внутри плашки: акцент темы + цвет «Плашек», плотность — за ползунком, но всегда прозрачнее внешней,
+   иначе два слоя складываются в чёрное. */
+.hud-os-card, .hud-phone-emulator { --hud-nest: color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, var(--hud-card-inner-color, #1c161b)) calc(5% + var(--hud-card-inner-alpha, 15%) * .4), transparent); }
 /* Размеры в em телефон брал у карточки: база своя, 14px как и была. */
 .hud-os-card .hud-phone-emulator { font-size: calc(14px * var(--hud-fs)); }
 :is(.hud-os-card, .hud-phone-emulator) svg { --hud-fs: 1; }
@@ -9603,3 +9606,5 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-rel-graph.is-v2 .hud-rel-ties .hud-rel-short { color: #fff; font-weight: 700; }
 .hud-rel-graph.is-v2 .hud-rel-ties em { font-style: italic; color: rgba(226,232,240,.5); }
 .hud-rel-graph.is-v2 .hud-rel-note { margin: 7px 0 0; font-size: calc(10px * var(--hud-fs, 1)); color: rgba(226,232,240,.55); }
+/* Абзац начинается со времени или числа — без буквицы: крупной вставала одна цифра (utils.js, безБуквицы). */
+.hud-no-cap.hud-no-cap::first-letter { float: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; font: inherit !important; color: inherit !important; text-shadow: inherit !important; }

@@ -1,0 +1,54 @@
+/* =========================================================================
+   Нажатая плашка всплывает одна (render/lift.js).
+   is-lift — поднята, is-behind — соседка отступила, has-lift — вид, в котором
+   это случилось. fx-lift — плавный ход в обе стороны.
+   Двигаем через translate и scale, а не transform: наклон карточек, бумажек и
+   кадров живёт в transform и не сбивается.
+   ========================================================================= */
+.fx-lift.fx-lift { transition: translate .34s cubic-bezier(.2, .9, .3, 1.35), scale .34s cubic-bezier(.2, .9, .3, 1.35), filter .28s ease-out, box-shadow .28s ease-out, transform .28s ease-out, background-color .28s ease-out, border-color .28s ease-out, color .28s ease-out, opacity .28s ease-out; }
+:where(.is-lift) { position: relative; }
+.is-lift.is-lift.is-lift {
+  --lift-c: var(--v-acc, var(--hud-accent));
+  translate: 0 var(--lift-y, -4px); scale: var(--lift-s, 1.03); z-index: 6;
+  filter: drop-shadow(0 9px 9px rgba(0, 0, 0, .42)) drop-shadow(0 0 calc(7px * var(--hud-glow-r, 1)) var(--hud-glow-strong, transparent)) brightness(1.08);
+}
+/* Соседки отступают цветом, а не прозрачностью: текст остаётся плотным. */
+.is-behind.is-behind.is-behind { filter: saturate(.55) brightness(.74); scale: .985; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .is-behind.is-behind.is-behind { filter: saturate(.5) brightness(.9); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .is-lift.is-lift.is-lift { filter: drop-shadow(0 7px 8px rgba(60, 40, 50, .26)) drop-shadow(0 0 calc(6px * var(--hud-glow-r, 1)) var(--hud-glow, transparent)); }
+/* У строки без своей плашки поднимать нечего, кроме текста: подкладываем её. */
+.is-lift.is-lift.is-bare {
+  --lift-bg: color-mix(in srgb, var(--lift-c) 24%, color-mix(in srgb, var(--lift-base, #17121c) calc(46% + var(--hud-card-inner-alpha, 15%) * .4), transparent));
+  background-color: var(--lift-bg); border-radius: 6px;
+  box-shadow: 0 0 0 5px var(--lift-bg), 0 0 0 6px color-mix(in srgb, var(--lift-c) 70%, transparent);
+}
+/* В листаемом списке обводке снаружи нет места. */
+.is-lift.is-lift.is-bare.is-tight { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lift-c) 70%, transparent); }
+/* Свёрнутый список режет по краю: пока плашка поднята, отпускаем верх и бока, низ по-прежнему тает. */
+.hud-os-card :is(.has-lift .is-capped.is-cap-more, .is-capped.is-cap-more.has-lift):not(.is-cap-open) {
+  overflow: clip !important; overflow-clip-margin: 14px;
+  -webkit-mask-position: -14px -14px; mask-position: -14px -14px; -webkit-mask-size: calc(100% + 28px) calc(100% + 14px); mask-size: calc(100% + 28px) calc(100% + 14px);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; mask-clip: no-clip;
+}
+
+/* Живёт только поднятая: весь вид, даже под мышью, стоит там, где был.
+   :not(#_) — чтобы пересилить правила паузы и хода у самих видов. */
+.has-lift:not(#_) :not(.is-lift, .is-lift *), .has-lift:not(#_) :not(.is-lift, .is-lift *)::before, .has-lift:not(#_) :not(.is-lift, .is-lift *)::after { animation-play-state: paused !important; }
+.has-lift:not(#_) :is(.is-lift, .is-lift *), .has-lift:not(#_) :is(.is-lift, .is-lift *)::before, .has-lift:not(#_) :is(.is-lift, .is-lift *)::after { animation-play-state: running !important; }
+/* На компьютере она живёт, пока под мышью: мышь ушла — замерла на том же кадре. */
+@media (hover: hover) and (pointer: fine) {
+  .has-lift:not(#_) .is-lift:not(:hover), .has-lift:not(#_) .is-lift:not(:hover) *,
+  .has-lift:not(#_) .is-lift:not(:hover)::before, .has-lift:not(#_) .is-lift:not(:hover)::after,
+  .has-lift:not(#_) .is-lift:not(:hover) *::before, .has-lift:not(#_) .is-lift:not(:hover) *::after { animation-play-state: paused !important; }
+}
+/* Раскрытие подробностей рядом с поднятой плашкой не держим: текст появляется с нулевой видимости. */
+.has-lift:not(#_) details.hud-smooth[open] > :not(summary):not(#_) { animation-play-state: running !important; }
+/* И строка вокруг не «всплывает» вместе с ней. */
+.hud-row.has-lift.has-lift, .hud-key-block.has-lift.has-lift { border-color: var(--glass-border, var(--hud-border, transparent)); }
+
+@media (prefers-reduced-motion: reduce) { .fx-lift.fx-lift { transition: none; } .is-lift.is-lift.is-lift { translate: none; scale: none; } .is-behind.is-behind.is-behind { scale: none; } }
+/* Лёгкий вид и «без эффектов»: подъём без фильтров — их браузер пересчитывает на каждом кадре. */
+:root:is(.hud-lite, .hud-no-fx):is(.hud-lite, .hud-no-fx) :is(.is-lift.is-lift.is-lift, .is-behind.is-behind.is-behind) { filter: none; }
+:root:is(.hud-lite, .hud-no-fx) .is-lift.is-lift.is-lift { outline: 1px solid color-mix(in srgb, var(--lift-c) 75%, transparent); outline-offset: 2px; }
+/* Заодно без масок на целых листах: внутри них движутся рисунки. */
+:root.hud-lite .dw.dw.dw.is-front, :root.hud-lite .hud-sti-slip.dce-slip { -webkit-mask: none; mask: none; }

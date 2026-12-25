@@ -16,12 +16,12 @@
 // Полоса появляется, только когда есть что сказать, и не про сдвиг меньше
 // порога (settings.sceneClockMin, по умолчанию 15 минут).
 
-import { имяДляВкладки } from '../utils.js?v=23.91.19-omega.1';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.19-omega.1';
-import { settings } from '../settings.js?v=23.91.19-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.19-omega.1';
-import { ико, медаль } from './view-icons.js?v=23.91.19-omega.1';
-import { правкаПоля } from '../player-edits.js?v=23.91.19-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.20-omega.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.20-omega.1';
+import { settings } from '../settings.js?v=23.91.20-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.20-omega.1';
+import { ико, медаль } from './view-icons.js?v=23.91.20-omega.1';
+import { правкаПоля } from '../player-edits.js?v=23.91.20-omega.1';
 
 const МИН = 60000;
 const поле = (о, имя) => {
@@ -171,7 +171,9 @@ export function часыСцены(c, фазаСцены) {
   if (и.минут < порог) return '';
   const вид = ['chips', 'dial', 'line'].includes(settings.sceneClockView) ? settings.sceneClockView : 'chips';
   const подпись = (п) => п.исход === 'wait' ? `${escapeHtml(п.кто)} ждал(а) с ${п.время}` : `${п.время} ${escapeHtml(п.что)} — ${ИСХОДЫ[п.исход][1]}`;
-  const чипы = и.пункты.map(п => `<span class="hud-sclock-chip is-${п.исход}" title="${escapeHtml((п.кто ? п.кто + ': ' : '') + п.текст)}"><i aria-hidden="true">${ико(ИСХОДЫ[п.исход][2])}</i>${подпись(п)}</span>`).join('');
+  // На корешке — время, дальше дело и чем кончилось: каждое своей частью.
+  const корешок = (п) => п.исход === 'wait' ? `<span class="what">${escapeHtml(п.кто)}</span><em>ждал(а) с ${п.время}</em>` : `<b class="at">${п.время}</b><span class="what">${escapeHtml(п.что)}</span><em>${ИСХОДЫ[п.исход][1]}</em>`;
+  const чипы = и.пункты.map(п => `<span class="hud-sclock-chip is-${п.исход}" title="${escapeHtml((п.кто ? п.кто + ': ' : '') + п.текст)}"><i aria-hidden="true">${ико(ИСХОДЫ[п.исход][2])}</i>${корешок(п)}</span>`).join('');
   const длит = `<span class="hud-sclock-dur">${медаль('clock')}Сцена ${и.идёт ? 'идёт' : 'шла'} <b>${форматДлительности(и.минут)}</b></span>`;
   const чм = (t) => new Date(t).toISOString().slice(11, 16);
   if (вид === 'dial') {
@@ -221,7 +223,8 @@ export function часыСцены(c, фазаСцены) {
         : `<span class="hud-sclock-end is-start">${чм(и.начало)}</span><span class="hud-sclock-end is-now${доСейчас < 60 ? ' is-after' : ''}" style="left:${x(и.сейчас)}%">сейчас ${чм(и.сейчас)}</span>`}</div>`
       + `<div class="hud-sclock-notes">${и.пункты.map(п => `<span class="is-${п.исход}">${ико(ИСХОДЫ[п.исход][2])}${подпись(п)}</span>`).join('')}</div></div>`;
   }
-  return `<div class="hud-sclock hud-v is-chips" role="note">${длит}${чипы}</div>`;
+  // Дуга вокруг часов: сколько минут часа заняла сцена (больше часа — полный круг).
+  return `<div class="hud-sclock hud-v is-chips" role="note" style="--span:${Math.min(100, и.минут / 60 * 100).toFixed(1)}%">${длит}${чипы}</div>`;
 }
 
 /** Одна строка итога для модели: «late: ужин 19:00 пропущен; Лена ждала с 20:30». */

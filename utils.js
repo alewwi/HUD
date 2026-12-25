@@ -3,9 +3,9 @@
 // Мелкие утилиты, общие для всех доменов HUD (дневник, мир, сны, телефон,
 // граф отношений, память). Вынесено из index.js без изменения поведения.
 
-import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.91.19-omega.1';
-import { МЕТКИ } from './codes.js?v=23.91.19-omega.1';
-import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.91.19-omega.1';
+import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.91.20-omega.1';
+import { МЕТКИ } from './codes.js?v=23.91.20-omega.1';
+import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.91.20-omega.1';
 
 // Замеры по шагам для поиска узких мест: включаются только объектом
 // window.__hudProf = {} в консоли, копят { шаг: [мс, …] }. Без него — прямой вызов.
@@ -194,6 +194,11 @@ export function адресДляCss(url) {
   if (!s || s.startsWith('//') || (схема && !/^(?:data:image\/|https?:\/\/|blob:)/i.test(s))) return '';
   return s.replace(/["'()\\\s<>]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0')).replace(/&/g, '&amp;');
 }
+/**
+ * Класс для абзаца с буквицей, если он начинается со времени или числа:
+ * крупной вставала одна цифра, и «11:15» читалось как «1 1:15».
+ */
+export const безБуквицы = (т) => /^(?:\s|<[^>]*>|[«"'„“([—–-])*\d[\d:.,%\u2060]/.test(String(т ?? '')) ? ' hud-no-cap' : '';
 export function escapeHtml(str) { if (!str) return ''; return String(typeof str === 'object' ? flattenFieldValue(str) : str).replace(/[&<>"']/g, з => СУЩНОСТИ[з]); }
 
 // Схема ждёт строку «Метка: значение; ...», но модель нередко отдаёт объект

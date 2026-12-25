@@ -774,7 +774,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `omegaverse` — **23.91.19-omega.1**
+Test branch `omegaverse` — **23.91.20-omega.1**
+
+- About fifty block views are decorated and take theme colours and glass from “Customization”. A pressed pill rises alone, and the bell opens the right list and outlines the record.
 
 - Trust and scars are more truthful: old friends do not start as strangers, false scars go away by themselves, and a Chekhov’s gun appears only for the person whose move it is.
 

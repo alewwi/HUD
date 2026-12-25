@@ -6,10 +6,10 @@
 // шкалы (секреты). Разбор данных — в render/views.js, рисунки — в
 // view-props.js и view-props-art.js, оформление — css/views-things.css.
 
-import { escapeHtml, applyTooltips } from '../utils.js?v=23.91.19-omega.1';
-import { ико } from './view-icons.js?v=23.91.19-omega.1';
-import { рисунокВещи, холст } from './view-props.js?v=23.91.19-omega.1';
-import { бусина, породаБусины, кадрПлёнки, катушка, роза, прутик, барабан, курок, дымок, гильза, замок, голос, ручка, печать, набалдашник } from './view-props-art.js?v=23.91.19-omega.1';
+import { escapeHtml, applyTooltips, безБуквицы } from '../utils.js?v=23.91.20-omega.1';
+import { ико } from './view-icons.js?v=23.91.20-omega.1';
+import { рисунокВещи, холст } from './view-props.js?v=23.91.20-omega.1';
+import { бусина, породаБусины, кадрПлёнки, катушка, роза, прутик, барабан, курок, дымок, гильза, замок, голос, ручка, печать, набалдашник } from './view-props-art.js?v=23.91.20-omega.1';
 
 const ф = (x) => +x.toFixed(1);
 
@@ -31,7 +31,7 @@ function сИменами(html) {
     return out;
   }).join('');
 }
-const текстПункта = (п) => `<span class="hud-lore-text">${сИменами(applyTooltips(String(п.текст)))}</span>`;
+const текстПункта = (п) => `<span class="hud-lore-text${безБуквицы(п.текст)}">${сИменами(applyTooltips(String(п.текст)))}</span>`;
 // По сколько штук в ряду: не больше «по», последний ряд не остаётся с одной.
 function рядами(список, по) {
   const рядов = Math.ceil(список.length / по), out = [];
@@ -170,11 +170,10 @@ export function действиеПредметов(e) {
   }
   const огонёк = узел.closest('.hud-ob-beads li, .hud-ob-film .frame');
   if (огонёк) {
-    const вид = огонёк.closest('.hud-v'), да = !огонёк.classList.contains('is-lit');
+    const вид = огонёк.closest('.hud-v'), да = огонёк.classList.contains('is-lift');   // подняли — светится (lift.js)
     вид.querySelectorAll('.is-lit').forEach(x => { x.classList.remove('is-lit'); x.querySelector('[data-ob-lit]')?.setAttribute('aria-pressed', 'false'); });
     огонёк.classList.toggle('is-lit', да);
     огонёк.querySelector('[data-ob-lit]')?.setAttribute('aria-pressed', String(да));
-    вид.classList.toggle('fx-active', да);
     return true;
   }
   return false;

@@ -18,9 +18,9 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.19-omega.1';
-import { естьПодМагию } from './era.js?v=23.91.19-omega.1';
-import { омегаверсВкл } from './omega-chat.js?v=23.91.19-omega.1';
+import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.20-omega.1';
+import { естьПодМагию } from './era.js?v=23.91.20-omega.1';
+import { омегаверсВкл } from './omega-chat.js?v=23.91.20-omega.1';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -63,6 +63,12 @@ export const ЧАСТИ = [
   ['omegaverse', (s) => s.omegaverse === true || омегаверсВкл()],
   ['duel', (s) => s.enableVerbalDuel !== false],
   ['combat', (s) => s.enableCombat !== false],
+  // Украшения видов: материал, мелкие детали, движение (по разделам карточки). До эпох: старина одевает вид поверх.
+  ['decor-world', (s) => s.enableWorld !== false],
+  ['decor-card'],
+  ['decor-memory'],
+  ['decor-life'],
+  ['decor-body'],
   // Виды блоков в обличье эпохи (render/era-medieval.js) — только в средневековье
   // и средневековом фэнтези; поверх — фэнтезийный слой обеих фэнтези-эпох (era.js).
   ['era-medieval', (s) => s.era === 'medieval' || s.era === 'fantasy-medieval'],
@@ -86,6 +92,10 @@ export const ЧАСТИ = [
   ['powers', (s) => s.era === 'fantasy-modern' || s.era === 'fantasy-medieval' || s.magicPresence === 'hidden'],
   // Виды анализа на ЗППП (render/sti-views.js) — когда ЗППП включены.
   ['sti-views', (s) => s.stiMode === 'basic' || s.stiMode === 'full'],
+  // Украшения видов старины и бланка анализа — поверх их собственных стилей.
+  ['decor-era', (s) => s.era === 'medieval' || s.era === 'fantasy-medieval' || s.era === 'fantasy-modern' || s.stiMode === 'basic' || s.stiMode === 'full' || s.magicPresence === 'hidden'],
+  // Нажатая плашка вида всплывает одна (render/lift.js) — поверх всех видов и эпох.
+  ['decor-lift'],
   ['compact'],
   // Лёгкий вид (settings.liteMode): без стекла и размытий — на телефоне по умолчанию.
   ['lite', (s) => лёгкийВид(s)],

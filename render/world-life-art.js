@@ -21,32 +21,46 @@ export const engravings = (() => {
   const tree = (x,y,s) => group(`translate(${x} ${y}) scale(${s})`, p('M0 0v-30m-6 36 6-6 6 3') + p('m0-44-7 14 4-1-8 11 5-1-7 10q11 5 25-1l-8-10 4 1-7-12 3 1z',tint) + p('M0-34v22m0-11-4 4m4 0 4 3'));
   const house = (x,y,s) => group(`translate(${x} ${y}) scale(${s})`,
     p('M0 0v-13l10-11 14 5 9 13-9 3-12-4v11z',paper) + p('m0-13 10-11 12 14-10 4z',tint) +
-    p('m10-24 14 5 9 13-11-4z','#bd694b') + p('m14-21 8 10m-4-9 8 10m-4-9 7 9','none','stroke="var(--sheet)" stroke-width=".65"') +
-    p('m12-6 10-4v11m-19-12v7m3-6 3 1v5l-3-1zM15-4l4-1v4l-4 1z'));
+    p('m10-24 14 5 9 13-11-4z','var(--mp-roof)') + p('m14-21 8 10m-4-9 8 10m-4-9 7 9','none','stroke="var(--mp-roof-lo)" stroke-width=".65"') +
+    p('m12-6 10-4v11m-19-12v7')+p('m5-11 3 1v5l-3-1z','var(--mp-win)','class="map-win"')+p('M15-4l4-1v4l-4 1z','var(--mp-win)','class="map-win"'));
   function map() {
     const banks = свой("banks");
     const fields = series(10,i => p(`M${8+i*8} 104q28 -20 56 -23m${-48+i} ${42-i}q28 -17 48 -19`));
     const ripples = series(26,i => p(`M${98+i*10} ${104+Math.sin(i*.32)*14+(i%3)*4}q4 -1 8 0`));
-    const tower = group('translate(146 81)',p('M-8 0v-27h3v3h4v-4h4v4h3v-4h3V0z',paper)+p('M-3 0v-9q3-5 6 0v9zm0-18h2v4h-2z',ink)+p('M2-29v-15m-9 26h4m7-4h4m-15 12h4m7-9h4')+group('translate(2 -43)',group('',p('M0 0q6-5 15 0l-5 3 5 3q-8-3-15 1z',metal),'flag')));
+    const tower = group('translate(146 81)',p('M-8 0v-27h3v3h4v-4h4v4h3v-4h3V0z',paper)+p('M-3 0v-9q3-5 6 0v9z',ink)+p('M-1.500-18h3v5h-3z','var(--mp-win)','class="map-win"')+p('M2-29v-15m-9 26h4m7-4h4m-15 12h4m7-9h4')+group('translate(2 -43)',group('',p('M0 0q6-5 15 0l-5 3 5 3q-8-3-15 1z',metal),'flag')));
     const compass = group('translate(362 24)',circle(0,0,12)+p('m-17 0 13-2m8 2h13')+group('',p('M0-18 4 0 0 17-4 0z',paper)+p('M0-18 4 0H0zM0 17l-4-17h4z',ink),'needle')+circle(0,0,1.5,metal));
     const river = 'M84 138q27-31 86-27c49 3 57-28 109-25s61-8 120-27v17q-65 31-119 23c-43-5-68 29-112 25q-38-3-56 16z';
-    const sun = group('translate(242 20)',circle(0,0,6,metal)+series(14,i=>group(`rotate(${i*360/14})`,p('M0-9v-3'))));
+    const sun = group('translate(242 20)',circle(0,0,6,metal)+series(14,i=>group(`rotate(${i*360/14})`,p('M0-9v-3'))),'map-day');
+    // Ночь на тёмных темах: месяц и звёзды вместо солнца и ласточек (css/decor-era.css).
+    const night = group('',p('M247 8a13 13 0 1 0 9 19 11 11 0 0 1-9-19z','var(--mp-moon)','stroke="none"')+
+      group('',[[22,12,1],[58,24,.7],[96,9,.8],[128,22,1.100],[166,8,.7],[196,26,.8],[214,10,1],[280,12,.8],[306,26,1.100],[330,9,.7],[34,36,.6],[150,36,.6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--mp-moon)" stroke="none"/>`).join(''),'map-stars'),'map-night');
+    // Рельеф: штрихи по склонам, как на старых картах; дым из труб; лодка с огоньком.
+    const relief = group('',p('M22 60q10-7 21-9m-14 14q9-6 17-8M150 38q12-8 24-9m-15 14q10-6 19-7M262 30q14-6 28-6m-20 11q12-5 22-5M330 40q12 0 22 5m-24 0q10 0 18 4M206 46q14-7 26-7'),'map-relief');
+    const smoke = [[113,34],[194,36],[242,30]].map(([x,y])=>p(`M${x} ${y}q-4-5 0-9t0-9`,'none','class="map-smoke"')).join('');
+    const boat = group('translate(196 115)',group('',p('M-11 0h22q-3 6-8 6H-5q-4 0-6-6z',metal)+p('M-2 0v-15l10 12H-2',paper)+circle(-7,-3,1.700,'var(--mp-win)'),'map-boat'));
     const cloud = p('M0 0h31q-1-3-7-3-2-7-8-4-3-5-8 1-6-1-8 6z',paper)+p('m4 3h14m3 0h4');
-    const swallows = group('',p('M99 18q4-1 6 3 1-4 5-5m5 4q3 0 4 3 1-3 4-4m4-8q3 0 4 3 1-3 4-4','none','stroke="#495c58" stroke-width="1.4"'),'map-swallows');
-    const mill = group('translate(71 48) scale(.8)',p('M-10 12-7-14 0-21 8-14 11 12z','#eed0a2')+p('m-9-14 9-10 10 10z','#976144')+p('M-3 12V5q3-4 6 0v7z','#78523c')+
+    const swallows = group('',p('M99 18q4-1 6 3 1-4 5-5m5 4q3 0 4 3 1-3 4-4m4-8q3 0 4 3 1-3 4-4','none','stroke-width="1.4"'),'map-swallows map-day');
+    const mill = group('translate(71 48) scale(.8)',p('M-10 12-7-14 0-21 8-14 11 12z',paper)+p('m-9-14 9-10 10 10z','var(--mp-roof)')+p('M-3 12V5q3-4 6 0v7z','var(--mp-roof-lo)')+p('M-2.500-6h5v5h-5z','var(--mp-win)','class="map-win"')+
       group('translate(0 -13)',group('',series(4,i=>group(`rotate(${16+i*90})`,p('M0 0v-17h5v10H1',paper)+p('M1-10h4m-4-3h4')))+circle(0,0,2,metal),'sails')));
-    const reeds = series(8,i=>group(`translate(${288+i*6} ${106-i*.9})`,p('m0 0-2-4m2 4 1-6m0 4 2-2','none','stroke="#527b58"')));
-    const ridges = p('M0 74Q50 42 84 49t80-16q24-13 56-8t81-6q55-10 91 8v48H0z','#9ebfa7','stroke="#7a9f89"');
-    return svg('390 134', sun+group('translate(184 15) scale(.85)',cloud)+group('translate(275 18) scale(.6)',cloud)+swallows+ridges+
-      p('M-8 78q45-32 79-22t66-9q30-22 55-14t50-3q60-27 155 12v100H-8z','#cfce96')+p('M-5 77q52-32 84-16t70-13q32-20 68-10t69-11q36-9 65-2')+
-      p('M0 104q29-16 60-25l36 10q-34 9-82 29z','#ddb469','stroke="#a79358"')+
+    const reeds = series(8,i=>group(`translate(${236+i*6} ${109-i*1.2})`,p('m0 0-2-4m2 4 1-6m0 4 2-2','none','stroke="var(--mp-tree)"')));
+    // Мост поперёк реки: дорога сходит с большака, настил из досок, перила со столбиками, тень на воде.
+    const road = 'M299 66q6 3 9 11l12 30q4 12 4 28';
+    const bridge = p(road,'none','stroke-width="5" stroke="var(--sheet)"') + p(road,'none','stroke-dasharray="2 3"') +
+      p('M299 82 310 109l6-2-11-27z',ink,'stroke="none" opacity=".35"') + p('M302 78 313 75 326 105 314 109z','var(--mp-wood)') +
+      p('m303.7 82.300 11-3.200m-9.300 7.500 11.200-3.400m-9.600 7.700 11.400-3.500m-9.800 7.800 11.600-3.600m-9.900 7.900 11.700-3.700m-10 8 11.900-3.800','none','stroke-width=".7"') +
+      p('M302 74 314 105M313 71 326 101','none','stroke-width="1.8" stroke="var(--mp-wood)"') + p('M302 74 314 105M313 71 326 101','none','stroke-width=".5"') +
+      p('M302 73v6m4 4.500v6m4 4.500v6m4 3.500v6M313 70v6m4.300 4v6m4.400 4v6m4.300 3v6','none','stroke-width="1.3"');
+    const ridges = p('M0 74Q50 42 84 49t80-16q24-13 56-8t81-6q55-10 91 8v48H0z','var(--mp-ridge)','stroke="var(--mp-ridge-ln)"');
+    return svg('390 134" preserveAspectRatio="xMidYMid slice', night+sun+group('translate(184 15) scale(.85)',cloud)+group('translate(275 18) scale(.6)',cloud)+swallows+ridges+
+      p('M-8 78q45-32 79-22t66-9q30-22 55-14t50-3q60-27 155 12v100H-8z','var(--mp-hill)')+relief+p('M-5 77q52-32 84-16t70-13q32-20 68-10t69-11q36-9 65-2')+
+      p('M0 104q29-16 60-25l36 10q-34 9-82 29z','var(--mp-field)','stroke="var(--mp-field-ln)"')+
       group('translate(0 0)',fields,'fine')+
-      p(river,'#5fa6ad')+`<defs><clipPath id="${banks}">${p(river,ink)}</clipPath></defs><g clip-path="url(#${banks})">${group('',ripples,'water')}</g>`+reeds+mill+
+      p(river,'var(--mp-river)')+`<defs><clipPath id="${banks}">${p(river,ink)}</clipPath></defs><g clip-path="url(#${banks})">${group('',ripples,'water')}</g>`+reeds+boat+mill+
       p('M-5 129q78-8 149-50t120-13q57 4 129-17','none','stroke-width="5" stroke="var(--sheet)"')+
       p('M-5 129q78-8 149-50t120-13q57 4 129-17','none','stroke-dasharray="2 3"')+
-      [[25,62,.61],[38,65,.47],[45,54,.66],[63,66,.55],[290,52,.64],[304,47,.72],[316,54,.64],[332,51,.51],[350,102,.63],[367,107,.93],[382,100,.61]].map(a=>tree(...a)).join('')+
-      [[79,72,.67],[107,66,.8],[119,51,.55],[171,66,.69],[188,56,.65],[197,74,.82],[156,91,.72],[215,61,.66],[237,54,.53]].map(a=>house(...a)).join('')+tower+
-      group('translate(243 91) rotate(-21)',p('M-19-6h38v13h-5q-1-13-9-10-4 2-5 10h-4q-2-15-10-10-3 3-3 10h-2z',paper)+p('M-20-8h40m-38 4h36m-30-5v5m9-5v5m9-5v5m9-5v5'))+
+      [[25,62,.61],[38,65,.47],[45,54,.66],[63,66,.55],[290,52,.64],[304,47,.72],[316,54,.64],[332,51,.51],[350,102,.63],[367,107,.93],[382,100,.61],[277,50,.5],[298,60,.58],[322,64,.72],[340,60,.55],[12,70,.62],[24,76,.5]].map(a=>tree(...a)).join('')+
+      [[79,72,.67],[107,66,.8],[119,51,.55],[171,66,.69],[188,56,.65],[197,74,.82],[156,91,.72],[215,61,.66],[237,54,.53]].map(a=>house(...a)).join('')+smoke+tower+
+      bridge +
       compass + p('M14 119h24m-24-2v4m12-4v4m12-4v4'));
   }
   function bell() {
@@ -73,61 +87,18 @@ export const engravings = (() => {
     return svg('54 62',p('M2 60q1-10 14-17l1-11q-3-14 8-18 14-4 14 12l4 7-5 2v5q-2 4-8 3l1 5 14 8 5 4z',tint)+p('m19 45 6 11 6-8m-15 1 6 11m9-12 7 9m-4-28 3-1m-2 10h4')+hats[i]+p('M2 60h50')+
       p('M44 36l4-1m-4 4 5 1m-6 2 3 2','none','class="witness-voice" stroke-width="1.25" opacity=".65"'));
   }
-  function windowPane(i) {
-    const sheen = свой("sheen");
-    const leading = `<defs><linearGradient id="${sheen}"><stop stop-color="#fff6bf" stop-opacity=".65"/><stop offset=".44" stop-color="white" stop-opacity=".13"/><stop offset="1" stop-color="#253d83" stop-opacity=".25"/></linearGradient></defs>`;
-    const facets = p('M13 55l12-9-12 24zm18 8 10-12-10 26zm16-7 11-9-11 24z',`url(#${sheen})`,'stroke="none" class="glass-facets"');
-    const tracery = circle(36,30,11,paper)+series(6,n=>group(`rotate(${n*60} 36 30)`,p('M36 30q-9-6 0-10 9 4 0 10z',n%2?metal:tint)))+circle(36,30,2,paper);
-    const blue=['#369d9a','#4175bf','#8256a3'][i], amber=['#f8c35b','#df9d40','#e4a14e'][i], rose=['#75b993','#61a7cb','#cf6692'][i];
-    const lights = p('M13 83V56q0-7 6-11 7 5 7 11v27z',blue)+p('M30 83V54q1-6 6-9 5 4 6 9v29z',amber)+p('M46 83V56q0-7 7-11 6 5 6 11v27z',rose);
-    const motif=[
-      p('m13 73 6-12 7 12-7 8z',metal)+p('M36 55v21m-5-12 5 5 5-5m5-5 7 12 6-12',paper),
-      p('M13 62q7 0 13 9v8q-7-10-13-9zm17-7q6 0 12 7v8q-7-8-12-8zm16 5q7 0 13 8v8q-7-9-13-8z',tint),
-      p('m19 56 4 7-4 6-4-6zm17 6 4 7-4 7-4-7zm17-6 4 7-4 6-4-6z',paper)
-    ][i];
-    const masonry = p('m6 50 4 0m-3-9 5 1m-2-11 6 3m0-12 5 5m1-12 5 5m3-12 4 5m30 37h-4m3-9-5 1m2-11-6 3m0-12-5 5m-1-12-5 5m-3-12-4 5','none','stroke="#7d684f" stroke-width=".8"');
-    return svg('72 95',leading+p('M5 92V48Q5 19 36 3q31 16 31 45v44z',tint)+p('M10 87V48q0-23 26-39 26 15 26 39v39z',paper)+masonry+
-      group('',tracery+lights+motif+facets,'glass-light')+p('M13 53h13m4 0h12m4 0h13m-46 24h13m4 0h12m4 0h13M3 92h66m-64-4h62m-33-71 2-4 2 4-2 3z'));
-  }
   function candle(i) {
     const h=[34,47,28][i], y=77-h;
     return svg('66 86',circle(33,37,24)+circle(33,37,20)+p('M5 78q28-7 56 0l-4 7H9z',metal)+p('M5 78q28 5 56 0')+p(`M23 78V${y}q10-5 20 0v${h+1}q-10 2-20 0z`,paper)+p(`M23 ${y}q2 7 5 1 3-3 3 6t3 0v-4q4 3 9-2M29 70V${y+13}`)+
       group(`translate(33 ${y-1})`,group('',p('M0 0q-12-5-6-16 5-7 5-13 13 21 1 29z',metal)+p('M0-2q-4-6 0-11 4 6 0 11z',paper),'flame'))+p(`M33 ${y}v-5`)+
       p(`M32 ${y+5}q1 2 0 5`,'none','class="wax-bead" stroke="var(--metal)" stroke-width="1.8"'));
   }
-  function key(i) {
-    // (0,0) is the pin inside the top of each bow. The shaft meets the bow
-    // at y=21 in all three designs, including on animation extremes.
-    const bows = [
-      circle(0,9,12,metal)+circle(0,9,8,paper),
-      p('M0-3 11 9 0 21-11 9z',metal)+p('M0 .5 7.5 9 0 17.5-7.5 9z',paper),
-      p('M0-3q6-1 7 5 8-1 8 6 1 7-7 8l-8 5-8-5q-8-1-7-8 0-7 8-6 1-6 7-5z',metal)+p('M0 1q4 0 4 5 7-2 7 3 0 4-5 4l-6 4-6-4q-5 0-5-4 0-5 7-3 0-5 4-5z',paper),
-    ];
-    const teeth = ['h11v9H10v-4H7v5H2','h10v4H8v3h4v4H2','h12v10h-3v-6H8v6H5v-3H2'];
-    const shaft=p('M-2 20h4v26'+teeth[i]+'v5l-2 2-2-2z',metal);
-    const keyBody=shaft+bows[i]+p('M-4 21h8v3h-8z',metal)+p('M0 27v16','none','stroke="var(--sheet)" stroke-width=".9"')+
-      p('M-1 27v16','none','class="polished-key" stroke="#fff0c5" stroke-width="1.25" stroke-dasharray="4 16"');
-    return svg('38 76',circle(19,7,4,metal)+group('translate(19 7)',group('',keyBody,'key-sway'))+
-      p('M19 7v4q0 3 3 2','none','stroke-width="2"'));
-  }
-  function scales() {
-    const pan = x=>group(`translate(${x} 8)`,group('',p('M0 0-15 33h30z')+p('M-17 33h34q-4 13-17 13T-17 33z',metal)+
-      p('M-13 35q13 3 26 0','none','class="balance-rim" stroke="#fff1bd" stroke-width="1.65" pathLength="20" stroke-dasharray="5 15"'),'pan')+circle(0,0,2,tint));
-    return svg('170 85',p('M64 78h42l-7-4H71zm10-5h22l-7-8V16h-8v49z',metal)+p('M85 3l4 5-4 7-4-7z',paper)+
-      group('translate(85 14)',group('',p('M-53 8q9-13 30-6 16 6 23-2 7 8 23 2 21-7 30 6-18-6-33 1-13 3-20-3-8 6-20 3-14-7-33-1z',metal)+pan(-50)+pan(50),'balance'))+circle(85,17,3,paper)+p('M59 81h52'));
-  }
-  function column() {
-    const flutes = series(5,i=>p(`M${6+i*3.3} 21l.8 48`,'none','stroke="#8a775c" stroke-width="1.1"'));
-    return svg('28 82',p('M1 2h26v4H1zM2 7h24v4H2zM4 14h20l-2 59H6z','#cdb984')+flutes+
-      p('M4 13q-4 0-2-4 3-2 5 2h14q2-4 5-2 2 4-2 4m-19 4h18M4 72h20v3H4zm-2 4h24v4H2z','#e8d49c')+
-      circle(6,11,2,'#968259')+circle(22,11,2,'#968259'));
-  }
   function tally() {
     const notches=series(9,n=>p(`m${15+n*8} 11 -2 6m4-6 -2 6`,'none',`class="tally-notch" style="--notch:${n}"`));
     return svg('116 46',group('rotate(-7 58 22)',p('M4 11h95l13 6-13 3H4z',metal)+notches+group('',p('M6 25h92l14-3-12 10H6z',tint)+series(9,n=>p(`m${13+n*8} 25 -2 5`)),'tally-half')+circle(100,16,1.6,paper)));
   }
   const icons = ['M3 6l6-2 6 3 6-2v14l-6 2-6-3-6 2zM9 4v14m6-11v14','M4 5q4 1 8-3 4 4 8 3v6q0 6-8 11-8-5-8-11zM8 12l3 3 5-6','M4 21V11q0-5 8-10 8 5 8 10v10zM8 21v-7l4-4 4 4v7M12 5v2','m2 11 10-8 10 8M5 10v11h14V10M9 21v-6h6v6','M12 2v18m-6 1h12M3 6l9-2 9 2M5 7l-4 8h8zM19 7l-4 8h8z'];
-  return {map,bell,shield,witness,windowPane,candle,key,scales,column,tally,icon:i=>svg('24 24',p(icons[i],'none','stroke-width="1.5"'))};
+  return {map,bell,shield,witness,candle,tally,icon:i=>svg('24 24',p(icons[i],'none','stroke-width="1.5"'))};
 })();
 
 // Комнаты усадьбы для «Разреза усадьбы»: сцену выбирает только должность (поле «роль»

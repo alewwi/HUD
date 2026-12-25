@@ -40,6 +40,11 @@
 .hud-duel-mark::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 9px; transform: translateX(-50%); background: var(--heat); border-radius: 0 0 2px 2px; }
 .hud-duel-ghost { border: 1.5px dashed rgba(255,255,255,.55); background: transparent; }
 .hud-duel-shift, .hud-duel-tone { margin: 0; font-size: calc(11.5px * var(--hud-fs, 1)); text-align: center; color: var(--v-ink-soft); }
+/* Счёт ведущего — крупно и цветом его стороны. */
+.hud-duel-lead { font-size: calc(20px * var(--hud-fs, 1)); font-weight: 800; line-height: 1.1; vertical-align: -.1em; margin-inline: 2px; font-variant-numeric: tabular-nums; }
+.by-me > .hud-duel-lead { color: color-mix(in oklab, var(--me) 70%, #fff); } .by-them > .hud-duel-lead { color: color-mix(in oklab, var(--them) 86%, #fff); }
+:is(:root.hud-scheme-light, .hud-tavern-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .by-me > .hud-duel-lead { color: color-mix(in oklab, var(--me) 66%, #14100c); }
+:is(:root.hud-scheme-light, .hud-tavern-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .by-them > .hud-duel-lead { color: #245089; }
 .hud-duel-shift .is-me { color: color-mix(in srgb, var(--me) 45%, var(--ink-hi, #fff)); font-weight: 700; } .hud-duel-shift .is-them { color: color-mix(in srgb, var(--them) 45%, var(--ink-hi, #fff)); font-weight: 700; }
 
 /* Весы: латунь, чаши висят отвесно. */

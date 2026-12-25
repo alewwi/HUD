@@ -12,12 +12,13 @@
 //   всплыло       — запись памяти (таймлайн, важное), с которой совпадает
 //                   суть спора: «это про тот вечер 12-го».
 
-import { имяДляВкладки } from '../utils.js?v=23.91.19-omega.1';
-import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.19-omega.1';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.19-omega.1';
-import { settings } from '../settings.js?v=23.91.19-omega.1';
-import { getAvatarUrl } from '../avatars.js?v=23.91.19-omega.1';
-import { ико, медаль } from './view-icons.js?v=23.91.19-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.20-omega.1';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.20-omega.1';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.20-omega.1';
+import { settings } from '../settings.js?v=23.91.20-omega.1';
+import { getAvatarUrl } from '../avatars.js?v=23.91.20-omega.1';
+import { ико, медаль } from './view-icons.js?v=23.91.20-omega.1';
+import { канатДуэли, запаснойЗнак } from './decor-memory.js?v=23.91.20-omega.1';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const поле = (о, имя) => {
@@ -158,7 +159,7 @@ export function buildDuel(value, c) {
   const сдвиг = сейчас !== null && было !== null ? сейчас - было : 0;
   const вид = ['tug', 'scales', 'chart', 'clash', 'stage'].includes(settings.duelView) ? settings.duelView : 'tug';
   const яК = escapeHtml(имяКоротко(я)), онК = escapeHtml(имяКоротко(соперник));
-  const итог = сейчас === null ? '' : `<p class="hud-duel-shift">${сейчас >= 50 ? `Ведёт ${яК}` : `Ведёт ${онК}`}, ${Math.max(сейчас, 100 - сейчас)} из 100`
+  const итог = сейчас === null ? '' : `<p class="hud-duel-shift ${сейчас >= 50 ? 'by-me' : 'by-them'}"><span>${сейчас >= 50 ? `Ведёт ${яК}` : `Ведёт ${онК}`}</span> <b class="hud-duel-lead">${Math.max(сейчас, 100 - сейчас)}</b> <span>из 100</span>`
     + (Math.abs(сдвиг) >= 5 ? ` · <span class="${сдвиг > 0 ? 'is-me' : 'is-them'}">${сдвиг > 0 ? '◀' : '▶'} +${Math.abs(сдвиг)} в пользу ${сдвиг > 0 ? яК : онК}</span>` : '') + `</p>`;
   let полоса = '';
   if (сейчас !== null && вид === 'scales') {
@@ -174,15 +175,16 @@ export function buildDuel(value, c) {
   } else if (сейчас !== null && вид === 'chart') {
     полоса = граница({ ряд: [...прошлые].reverse().concat([{ ...д, назад: 0 }]), я, яК, онК });
   } else if (сейчас !== null) {
-    полоса = `<div class="hud-duel-tug" role="meter" aria-valuenow="${сейчас}" aria-valuemin="0" aria-valuemax="100" aria-label="Кто ведёт спор">`
-      + `<span class="hud-duel-track"><i class="hud-duel-mark" style="left:${100 - сейчас}%"></i>${было !== null ? `<i class="hud-duel-ghost" style="left:${100 - было}%"></i>` : ''}</span></div>`;
+    полоса = `<div class="hud-duel-tug mz-tug" role="meter" aria-valuenow="${сейчас}" aria-valuemin="0" aria-valuemax="100" aria-label="Кто ведёт спор">${канатДуэли(сейчас, было)}</div>`;
   }
   // Шапка: лицо против лица, у ведущего — свет и счёт крупно.
   const шапка = сейчас === null ? '' : `<div class="hud-duel-vs"><span class="hud-duel-who is-me${сейчас >= 50 ? ' is-lead' : ''}">${лицо(я)}<span><b>${яК}</b><em class="hud-v-num">${сейчас}</em></span></span>`
     + `${медаль('swords', 'is-lg hud-duel-vs-mid')}<span class="hud-duel-who is-them${сейчас < 50 ? ' is-lead' : ''}"><span><b>${онК}</b><em class="hud-v-num">${100 - сейчас}</em></span>${лицо(соперник)}</span></div>`;
   полоса = шапка + полоса + итог;
-  const уступки = [{ ...д, назад: 0 }, ...прошлые].filter(x => x.уступка).map(x => `<span class="hud-duel-gv" title="${x.назад ? x.назад + ' ход. назад' : 'сейчас'}"><small>${x.назад ? '−' + x.назад : 'сейчас'}</small>${escapeHtml(безПриставок(x.уступка))}</span>`).join('');
-  const градус = д.градус >= 0 ? `<div class="hud-duel-heat" aria-label="Градус: ${ГРАДУС[д.градус][0]}">${ГРАДУС.map(([слово, знак, кл], i) => `<span class="${кл}${i === д.градус ? ' is-now' : ''}${i < д.градус ? ' is-past' : ''}" title="${слово}">${ико(знак)}${i === д.градус ? слово : ''}</span>`).join('')}</div>` : (д.тон ? `<p class="hud-duel-tone">${escapeHtml(д.тон)}</p>` : '');
+  // Чей флажок: кто назван в начале уступки — тот и сдал.
+  const чьё = (x) => { const n = кто(x.уступка); return !n ? '' : тот(n, я) ? ' from-me' : тот(n, соперник) ? ' from-them' : ''; };
+  const уступки = [{ ...д, назад: 0 }, ...прошлые].filter(x => x.уступка).map(x => `<span class="hud-duel-gv${чьё(x)}" title="${x.назад ? x.назад + ' ход. назад' : 'сейчас'}"><svg class="mz-white" viewBox="0 0 20 24" aria-hidden="true"><path class="pole" d="M4 2v21"/><path class="cloth" d="M4 3c4-2.500 8 2.500 13 0-1.500 3 .5 6 0 9-5 2.500-9-2-13 0Z"/></svg><small>${x.назад ? '−' + x.назад : 'сейчас'}</small><span>${escapeHtml(безПриставок(x.уступка))}</span></span>`).join('');
+  const градус = д.градус >= 0 ? `<div class="hud-duel-heat" aria-label="Градус: ${ГРАДУС[д.градус][0]}">${ГРАДУС.map(([слово, знак, кл], i) => `<span class="${кл}${i === д.градус ? ' is-now' : ''}${i < д.градус ? ' is-past' : ''}" title="${слово}">${ико(знак)}${i === д.градус ? `<b>${слово}</b>` : ''}</span>`).join('')}</div>` : (д.тон ? `<p class="hud-duel-tone">${вид === 'tug' ? `<i class="mz-tone" aria-hidden="true">${запаснойЗнак('тон', д.тон)}</i>` : ''}<span>${escapeHtml(д.тон)}</span></p>` : '');
   // Накал по ходам: точки от первого хода спора к нынешнему.
   const накал = прошлые.some(п => п.градус >= 0) ? `<div class="hud-duel-heat-hist"><span>Накал по ходам</span>${[...прошлые].reverse().concat([д]).map(п => п.градус >= 0 ? `<i class="${ГРАДУС[п.градус][2]}" title="${п.назад ? п.назад + ' ход. назад' : 'сейчас'}: ${ГРАДУС[п.градус][0]}">${ико(ГРАДУС[п.градус][1])}</i>` : '<i class="is-none">·</i>').join('<b aria-hidden="true"></b>')}</div>` : '';
   const ход = c && typeof c.__hudХод === 'function' ? c.__hudХод() : null;
