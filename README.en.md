@@ -765,8 +765,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.16**
+The latest version is **23.91.17**
 
+- Your persona’s age and appearance are no longer shown twice on the card.
 - More than 80 block views have been redrawn: a view looks like the thing it is named after, and many respond to a tap. Medieval stories get their own "World" scenes, the X-ray opens across the full screen width, and text is readable on light themes.
 - On iPhone, animations that stand still should no longer take up graphics memory, and if the phone still closes the page, the HUD offers “No-effects mode”.
 - A big check of the whole HUD: long chats are not erased and do not stutter, photos have “Previous picture” and “Download”, the HUD asks about a missing connection profile before sending, and a new chat gets the era of the previous one.

@@ -12,18 +12,18 @@
 // Переключение разделов шкатулки — на радиокнопках и CSS, без скриптов:
 // карточка HUD перерисовывается целиком, и состояние не нужно восстанавливать.
 
-import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue } from '../utils.js?v=23.91.16';
-import { английский } from '../i18n.js?v=23.91.16';
-import { settings } from '../settings.js?v=23.91.16';
-import { явнаяМагия, приземлённое } from '../era.js?v=23.91.16';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.16';
-import { namesLikelySame } from '../names.js?v=23.91.16';
-import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.91.16';
-import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.91.16';
-import { видБлока } from './views.js?v=23.91.16';
-import { обликПодслушанного } from './era-dress.js?v=23.91.16';
-import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.16';
-import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.91.16';
+import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue } from '../utils.js?v=23.91.17';
+import { английский } from '../i18n.js?v=23.91.17';
+import { settings } from '../settings.js?v=23.91.17';
+import { явнаяМагия, приземлённое } from '../era.js?v=23.91.17';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.17';
+import { namesLikelySame } from '../names.js?v=23.91.17';
+import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.91.17';
+import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.91.17';
+import { видБлока } from './views.js?v=23.91.17';
+import { обликПодслушанного } from './era-dress.js?v=23.91.17';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.17';
+import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.91.17';
 
 const т = (v) => defeatWI(escapeHtml(String(v ?? '')));
 
