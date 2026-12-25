@@ -538,6 +538,11 @@
      функций берёт строку выше. */
   color: oklch(from var(--kind-ink, var(--hud-accent)) max(l, calc(0.82 - 0.3 * pow(max(0, cos(calc((h - 22) * 1deg))), 12) * min(1, c / 0.08))) c h) !important;
 }
+/* Тонированное стекло светлит саму плашку: подписи поднимаем выше, и красные почти наравне с остальными. */
+:root.hud-glass-tinted.hud-light-heads:not(:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light))
+  .hud-os-card :is(.hud-row[class*=" kind-"]:not(.nsfw) > .hud-key, .hud-key-block[class*="kind-"] > .hud-key-label) {
+  color: oklch(from var(--kind-ink, var(--hud-accent)) max(l, calc(0.87 - 0.08 * pow(max(0, cos(calc((h - 22) * 1deg))), 12) * min(1, c / 0.08))) c h) !important;
+}
 
 /* --- Подпись в конце вкладки («酒馆来信») ------------------------------- */
 .hud-sign { display: none; }
@@ -1048,7 +1053,7 @@
 
 /* --- Читаемые заголовки на светлых темах -----------------------------------
    На тёмных тёмные подписи светлеют (правило выше), на светлых бледные темнеют.
-   Только когда выбрано «Да» руками: «Авто» оставляет светлые темы как есть. */
+   Когда выбрано «Да» руками или стекло тонированное; иначе «Авто» оставляет светлые темы как есть. */
 :root.hud-light-heads-own:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-os-card :is(.hud-row[class*=" kind-"]:not(.nsfw) > .hud-key, .hud-key-block[class*="kind-"] > .hud-key-label) {
   color: oklch(from var(--kind-ink, var(--hud-accent)) min(l, .4) c h) !important;
 }

@@ -18,22 +18,22 @@
 // Картинка у «Фото» — только наш сжатый снимок в метаданных чата, рядом с
 // обоями этого владельца (render/phone-settings.js). Ссылок на чужие сайты нет.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.91.19';
-import { settings } from '../settings.js?v=23.91.19';
-import { градусы } from '../units.js?v=23.91.19';
-import { английский } from '../i18n.js?v=23.91.19';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.19';
-import { G_ICONS } from './icons.js?v=23.91.19';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.19';
-import { разобратьПогоду, записьЗдоровья, склеитьЗдоровье, небо, КАРТИНКА_СНИМКА } from './phone-extra.js?v=23.91.19';
-import { музыкаТелефона } from './music.js?v=23.91.19';
-import { avaFace, collectCounterparts, parseMsgParties, контактСНастоящимИменем, имяДляФото } from './phone-common.js?v=23.91.19';
-import { безШапокСообщения } from './msg-parts.js?v=23.91.19';
-import { разобратьСообщение, непрочитанные, времяВСписке, поВремениСверху } from './msg-feed.js?v=23.91.19';
-import { операцииСначалаНовые } from './wallet-transfers.js?v=23.91.19';
-import { namesLikelySame } from '../names.js?v=23.91.19';
-import { ВИДЖЕТЫ, виджетыНастроек, виджетДоступен, idВиджета, названиеВиджета } from './phone-widget-list.js?v=23.91.19';
-export * from './phone-widget-list.js?v=23.91.19';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText } from '../utils.js?v=23.91.20';
+import { settings } from '../settings.js?v=23.91.20';
+import { градусы } from '../units.js?v=23.91.20';
+import { английский } from '../i18n.js?v=23.91.20';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.20';
+import { G_ICONS } from './icons.js?v=23.91.20';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.20';
+import { разобратьПогоду, записьЗдоровья, склеитьЗдоровье, небо, КАРТИНКА_СНИМКА } from './phone-extra.js?v=23.91.20';
+import { музыкаТелефона } from './music.js?v=23.91.20';
+import { avaFace, collectCounterparts, parseMsgParties, контактСНастоящимИменем, имяДляФото } from './phone-common.js?v=23.91.20';
+import { безШапокСообщения } from './msg-parts.js?v=23.91.20';
+import { разобратьСообщение, непрочитанные, времяВСписке, поВремениСверху } from './msg-feed.js?v=23.91.20';
+import { операцииСначалаНовые } from './wallet-transfers.js?v=23.91.20';
+import { namesLikelySame } from '../names.js?v=23.91.20';
+import { ВИДЖЕТЫ, виджетыНастроек, виджетДоступен, idВиджета, названиеВиджета } from './phone-widget-list.js?v=23.91.20';
+export * from './phone-widget-list.js?v=23.91.20';
 
 
 // --- Мелочь ------------------------------------------------------------------
@@ -91,7 +91,7 @@ function виджетПогоды(s, о) {
   const вид = forecastLook(строка || (первый ? первый.weather + ' ' + первый.note : ''));
   const час = (() => { const m = текст(sc['Время']).match(/\b(\d{1,2}):\d{2}\b/); return m ? +m[1] : null; })();
   const темно = ночь(час);
-  const значок = вид.icon === 'clear' && темно ? ЛУНА : W_ICONS[вид.icon] || W_ICONS.cloudy;
+  const значок = вид.icon === 'clear' && темно && !вид.явление ? ЛУНА : W_ICONS[вид.явление] || W_ICONS[вид.icon] || W_ICONS.cloudy;
   const t = п.градусы !== null ? п.градусы : первый ? parseTempC(первый.temp) : null;
   const где = пусто(о.место) ? '' : текст(о.место).split(',')[0];
   const состояние = п.главное || вид.label || (первый && первый.weather) || '';
@@ -99,7 +99,7 @@ function виджетПогоды(s, о) {
     const f = parseForecastRow(r);
     const look = forecastLook(f.weather + ' ' + f.note);
     const tt = parseTempC(f.temp);
-    return `<span class="hud-pw-fc"><small>${escapeHtml(текст(f.period).split(/[\s,(]/)[0] || '—')}</small><i class="w-${look.icon}">${/ночь|night/i.test(f.period) && look.icon === 'clear' ? ЛУНА : W_ICONS[look.icon] || W_ICONS.cloudy}</i><b>${tt === null ? escapeHtml(текст(f.temp)) : escapeHtml(градусы(tt))}</b></span>`;
+    return `<span class="hud-pw-fc"><small>${escapeHtml(текст(f.period).split(/[\s,(]/)[0] || '—')}</small><i class="w-${look.icon}">${/ночь|night/i.test(f.period) && look.icon === 'clear' && !look.явление ? ЛУНА : W_ICONS[look.явление] || W_ICONS[look.icon] || W_ICONS.cloudy}</i><b>${tt === null ? escapeHtml(текст(f.temp)) : escapeHtml(градусы(tt))}</b></span>`;
   }).join('');
   // Живое небо — то же, что у приложения «Погода» (render/phone-extra.js).
   const тело = небо(вид.icon, темно, hudHashSeed(где + строка)) + `<div class="hud-pw-wx-top"><span class="hud-pw-place">${где ? defeatWI(escapeHtml(где)) : 'Сейчас'}${где ? G_ICONS.pin : ''}</span>`

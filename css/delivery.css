@@ -533,7 +533,7 @@
 .hud-dlv .mx-head b{font-size:calc(18px * var(--hud-fs, 1));font-weight:800;letter-spacing:-.3px}
 .hud-dlv .mx-head span{font-size:calc(11.5px * var(--hud-fs, 1));color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
 .hud-dlv .mx-car{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
-.hud-dlv .mx-sw{width:26px;height:26px;flex:none;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.hud-dlv .mx-sw{width:26px;height:26px;flex:none;border-radius:50%;background:var(--tone);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
 .hud-dlv .mx-car .tt{flex:1}
 .hud-dlv .mx-car b{display:block;font-size:calc(12.5px * var(--hud-fs, 1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud-dlv .mx-car small{display:block;font-size:calc(11px * var(--hud-fs, 1));color:var(--mut)}
@@ -1378,7 +1378,7 @@
 .hud-dlv .opts button.on{border-color:var(--kc);background:color-mix(in srgb,var(--kc) 16%,transparent)}
 .hud-dlv .opts button em{font-style:normal;color:var(--mut);margin-left:5px;font-variant-numeric:tabular-nums}
 .hud-dlv .opts.sw button{padding:4px;border-radius:50%}
-.hud-dlv .opts.sw i{display:block;width:24px;height:24px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.hud-dlv .opts.sw i{display:block;width:24px;height:24px;border-radius:50%;background:var(--tone);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .hud-dlv .shcta{display:flex;align-items:center;gap:8px;margin-top:14px}
 .hud-dlv .shcta .fab{flex:1;min-width:0}
 .hud-dlv .fab[disabled]{opacity:.45;cursor:default}
@@ -1445,7 +1445,7 @@
 .hud-dlv .prt .i{width:11px;height:11px;color:#f2c94c;fill:#f2c94c;flex:none}
 .hud-dlv .prt i{font-style:normal;color:var(--mut)}
 .hud-dlv .sws{display:flex;gap:4px;margin:6px 4px 0}
-.hud-dlv .sws i{width:11px;height:11px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.hud-dlv .sws i{width:11px;height:11px;border-radius:50%;background:var(--tone);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
 .hud-dlv .pfoot{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:auto;padding:8px 0 0 4px}
 .hud-dlv .pw{display:flex;align-items:center;gap:4px;font-size:calc(11px * var(--hud-fs, 1));color:var(--kc);white-space:nowrap;min-width:0;overflow:hidden}
 .hud-dlv .pw .i{width:13px;height:13px;flex:none}

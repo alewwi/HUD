@@ -10,10 +10,10 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.91.19';
-import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.91.19';
-import { getSafeUserName, escapeHtml, адресДляCss } from './utils.js?v=23.91.19';
-import { namesLikelySame } from './names.js?v=23.91.19';
+import { нужноПолноеИмя } from './korean-names.js?v=23.91.20';
+import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.91.20';
+import { getSafeUserName, escapeHtml, адресДляCss, flattenFieldValue } from './utils.js?v=23.91.20';
+import { namesLikelySame } from './names.js?v=23.91.20';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.
@@ -607,6 +607,8 @@ export function refreshAvatarFaces(root) {
 }
 
 export function getAvatarUrl(characterName, isPrimary = false, персонаж = isPrimary) {
+  // Модель изредка присылает имя списком или объектом: карточка из-за этого не собиралась.
+  if (characterName && typeof characterName !== 'string') characterName = flattenFieldValue(characterName);
   // Ручная аватарка идёт раньше кэша: её меняют в настройках, и результат
   // должен быть виден сразу, без перерисовки всего чата.
   const manual = overrideAvatarUrl(characterName, персонаж);

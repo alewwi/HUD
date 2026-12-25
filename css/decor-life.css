@@ -1,0 +1,540 @@
+/* hud-manager/css/decor-life.css
+   Украшения видов. Детская, быт, бой, дневник, сны.
+   Идея и порядок данных вида — в его основном файле, здесь материал, детали и движение. */
+
+/* =====================================================================
+   ДЕТСКАЯ · ПОЛАРОИДЫ: снимки игрушек на прищепках
+   ===================================================================== */
+.hud-ktv.is-polaroid { gap: 16px 0; padding: 4px 0 6px; align-items: stretch; }
+.dkl-slot { position: relative; display: flex; justify-content: center; flex: 1 1 122px; min-width: min(100%, 8.6em); padding: 13px 7px 0; box-sizing: border-box; }
+.dkl-rope { position: absolute; left: 0; top: 0; width: 100%; height: 20px; overflow: visible; pointer-events: none; }
+.dkl-rope path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.dkl-rope path { stroke: color-mix(in srgb, var(--fam-ink) 48%, var(--hud-grey, #8a8690)); stroke-width: 1.5px; }
+.hud-ktv.is-polaroid .kp-card { width: 100%; max-width: 168px; min-width: 0; padding: 9px 9px 11px; gap: 3px; border-radius: 4px; transform-origin: 50% 0; overflow-wrap: break-word;
+  background: var(--glass-sheen, none), linear-gradient(168deg, color-mix(in srgb, var(--fam-acc, var(--hud-accent)) 30%, transparent), color-mix(in srgb, var(--fam-acc, var(--hud-accent)) 20%, transparent) 62%), var(--hud-nest, transparent);
+  box-shadow: 0 10px 16px -10px rgba(0, 0, 0, .7), inset 0 1px 0 color-mix(in srgb, var(--fam-ink) 42%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--fam-ink) 16%, transparent);
+  animation: dkl-sway 3.2s ease-in-out calc(var(--i) * -.4s) infinite; }
+.hud-ktv.is-polaroid .kp-card.is-on { box-shadow: 0 14px 20px -10px rgba(0, 0, 0, .75), inset 0 1px 0 color-mix(in srgb, var(--fam-ink) 42%, transparent), 0 0 0 2px var(--c); }
+.dkl-pin { position: absolute; z-index: 2; left: 50%; top: -13px; width: 17px; height: 33px; margin-left: -8.5px; overflow: visible; }
+.dkl-pin .wd { fill: color-mix(in srgb, var(--c) 46%, #cfc6bf); } .dkl-pin .wd.is-r { fill: color-mix(in srgb, var(--c) 48%, #a0968f); }
+.dkl-pin path { fill: none; stroke-linecap: round; }
+.dkl-pin .wl { stroke: color-mix(in srgb, var(--c) 40%, #857b75); stroke-width: .8; } .dkl-pin .gap { stroke: #2a2326; stroke-width: 1; }
+.dkl-pin .sp { stroke: #6d6a70; stroke-width: 1.5; } .dkl-pin .sh { stroke: #eceaf0; stroke-width: .8; }
+.hud-ktv.is-polaroid .kp-card .photo { border-radius: 2px; background: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3), 0 1px 0 color-mix(in srgb, var(--fam-ink) 22%, transparent); }
+.dkl-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Комната на снимке — стекло: стены и пол просвечивают вместе с плашкой. Игрушка плотная. */
+.dkl-scene .wall { fill: color-mix(in srgb, var(--c) calc(20% + var(--hud-card-inner-alpha, 15%) * .16), transparent); }
+.dkl-scene .floor { fill: color-mix(in srgb, color-mix(in srgb, var(--c) 45%, #201821) calc(34% + var(--hud-card-inner-alpha, 15%) * .3), transparent); }
+.dkl-scene .wp { fill: color-mix(in srgb, var(--c) 38%, transparent); }
+.dkl-scene .plinth, .dkl-scene .fr { fill: color-mix(in srgb, var(--c) 34%, #e9e4e6); }
+.dkl-scene .sky { fill: color-mix(in srgb, var(--c) 28%, #2c2838); } .dkl-scene .moon, .dkl-scene .st { fill: #f4ecdd; }
+.dkl-scene .cur { fill: color-mix(in srgb, var(--c) 78%, #fff); } .dkl-scene .bar, .dkl-scene .cord { fill: none; stroke: color-mix(in srgb, var(--c) 34%, #e9e4e6); stroke-width: 1.4; }
+.dkl-scene .mini { fill: none; stroke: color-mix(in srgb, var(--c) 55%, #fff); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dkl-scene .rug { fill: color-mix(in srgb, var(--c) 58%, #4a3c46); } .dkl-scene .rug2 { fill: none; stroke: color-mix(in srgb, var(--c) 55%, #fff); stroke-width: 1.4; stroke-dasharray: 4 3; }
+.dkl-scene .cast { fill: rgba(0, 0, 0, .34); }
+.toy3d { transform-box: fill-box; transform-origin: 50% 100%; animation: dkl-toy 1.8s ease-in-out infinite; }
+.toy3d .a { fill: var(--c); } .toy3d .b { fill: color-mix(in srgb, var(--c) 66%, #2a1526); } .toy3d .c { fill: color-mix(in srgb, var(--c) 45%, #fff); }
+.toy3d .w { fill: #fbf7f5; } .toy3d .k { fill: #2b2430; } .toy3d .h { fill: rgba(255, 255, 255, .5); }
+.toy3d .n { fill: none; stroke: color-mix(in srgb, var(--c) 48%, #2a1526); stroke-width: 1.3; stroke-dasharray: 2.6 2.4; stroke-linecap: round; }
+.toy3d .kn { fill: none; stroke: #2b2430; stroke-width: 1.7; stroke-linecap: round; }
+.toy3d .wh { transform-box: fill-box; transform-origin: center; animation: dkl-wheel 1.8s ease-in-out infinite; }
+.toy3d .fl { transform-box: fill-box; transform-origin: 50% 0; animation: dkl-flame .5s ease-in-out infinite alternate; }
+.dkl-gloss { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, transparent 32%, rgba(255, 255, 255, .24) 40%, rgba(255, 255, 255, .07) 52%, transparent 56%) 0 0 / 260% 100% no-repeat; background-position: 62% 0; animation: dkl-gloss 3.2s ease-in-out infinite; }
+/* Скотч с этапом: полупрозрачная лента с рваными краями поперёк низа снимка. */
+.hud-ktv .dkl-tape { position: relative; z-index: 1; margin: -13px -4px 0; padding: 3px 11px; max-width: calc(100% + 4px); box-sizing: border-box; rotate: -2deg; font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.25; text-wrap: balance;
+  color: #2b2028; background: color-mix(in srgb, var(--c) 40%, #f3eeea); clip-path: polygon(0 0, 3px 25%, 0 50%, 3px 75%, 0 100%, 100% 100%, calc(100% - 3px) 75%, 100% 50%, calc(100% - 3px) 25%, 100% 0); }
+.hud-ktv.is-polaroid .kp-card .name { margin: 5px 0 0; font: 700 calc(17px * var(--hud-fs, 1)) / 1.2 var(--hud-font-diary, cursive); background: linear-gradient(color-mix(in srgb, var(--c) 60%, transparent) 0 0) 50% 100% / 70% 2px no-repeat; padding-bottom: 3px; color: color-mix(in srgb, var(--c) 18%, var(--fam-ink)); }
+.hud-ktv.is-polaroid .kp-card > small { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; }
+.hud-ktv.is-polaroid .kp-card .alerts { justify-content: center; margin-top: 5px; }
+.hud-ktv.is-polaroid .kp-card .alerts i { padding: 2px 8px; font-size: calc(12px * var(--hud-fs, 1)); }
+@keyframes dkl-sway { 25% { rotate: 2.2deg; } 75% { rotate: -2.2deg; } }
+@keyframes dkl-toy { 30% { transform: translateY(-5px) rotate(-3deg); } 60% { transform: translateY(0) scale(1.04, .96); } 80% { transform: rotate(2deg); } }
+@keyframes dkl-wheel { 50% { transform: rotate(180deg); } }
+@keyframes dkl-flame { to { transform: scaleY(1.35); } }
+@keyframes dkl-gloss { 50% { background-position: 0 0; } }
+
+/* =====================================================================
+   ДЕТСКАЯ · ДОРОЖКА: тропинка с флажком, вехи-камушки, карточки ухода
+   ===================================================================== */
+.hud-kid-care .ms-track:has(> .dkl-trail) { height: 96px; margin: -2px 4px 0; }
+/* Плашки быта, боя и блога: под оттенком вида лежит плашка из «Кастомизации» (цвет и ползунок «Плашки»). */
+:is(.hud-life, .hud-cb:not(.hud-cb-alt), .hud-jv-blog .hud-jv-bl-post) { --v-surf: var(--glass-sheen, none), linear-gradient(160deg, color-mix(in srgb, var(--v-acc) 13%, rgba(255, 255, 255, .04)) 0%, color-mix(in srgb, var(--v-acc) 4%, rgba(0, 0, 0, .2)) 100%), var(--hud-nest, transparent); }
+.hud-kid-care-body { container-type: inline-size; align-self: stretch; width: 100%; min-width: 0; }
+.dkl-trail { position: absolute; left: 0; top: 0; width: 100%; height: 84px; overflow: visible; }
+.dkl-trail path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.dkl-trail .e0 { stroke: color-mix(in srgb, var(--c) 30%, transparent); stroke-width: 25px; }
+.dkl-trail .e1 { stroke: color-mix(in srgb, var(--c) 26%, #4b444c); stroke-width: 19px; }
+.dkl-trail .e2 { stroke: color-mix(in srgb, var(--c) 62%, #6a5f68); stroke-width: 19px; }
+.dkl-trail .e3 { stroke: color-mix(in srgb, var(--c) 40%, #fff); stroke-width: 1.4px; stroke-dasharray: 1 9; translate: 0 -5px; }
+.ms-track .ft { position: absolute; width: 8px; height: 11px; margin: -5.5px 0 0 -4px; } .ms-track .ft svg { display: block; width: 100%; height: 100%; fill: color-mix(in srgb, var(--c) 32%, #2a2029); }
+.ms-track .ft { animation: dkl-step 2.6s ease-in-out calc(var(--k) * .2s) infinite; }
+.ms-track .gr { position: absolute; width: 18px; height: 14px; margin-left: -9px; transform-origin: 50% 100%; animation: dkl-grass 2.2s ease-in-out calc(var(--k) * -.35s) infinite; } .ms-track .gr svg { display: block; width: 100%; height: 100%; }
+.ms-track .gr .g { fill: color-mix(in srgb, var(--c) 24%, #6f9a78); } .ms-track .gr .p { fill: color-mix(in srgb, var(--c) 55%, #fff); } .ms-track .gr .c { fill: #f2c55c; }
+.hud-kid-care .ms-track .tick { top: calc(var(--y, 50px) - 9px); width: 6px; height: 18px; margin-left: -3px; border-radius: 3px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 25%, #fff), color-mix(in srgb, var(--c) 40%, #b0a6ad)); box-shadow: 0 2px 3px rgba(0, 0, 0, .4); }
+.hud-kid-care .ms-track .dkl-trail ~ u { top: 80px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.2; }
+.hud-kid-care .ms-track .dkl-trail ~ .flag { top: calc(var(--y, 50px) - 40px); height: 40px; width: 3px; border-radius: 2px; z-index: 1; background: linear-gradient(90deg, #f3eff1, #a49ba2); }
+.hud-kid-care .ms-track .dkl-trail ~ .flag::after { left: 3px; top: 1px; width: 21px; height: 15px; filter: none; clip-path: polygon(0 0, 100% 12%, 78% 50%, 100% 88%, 0 100%); transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 60%, #fff) 45%, var(--c)); animation: dkl-flag 1.5s ease-in-out infinite; }
+.hud-kid-care .ms-track .dkl-trail ~ .me { top: calc(var(--y, 50px) - 25px); width: 30px; height: 30px; z-index: 2; }
+.hud-kid-care .ms-track .dkl-trail ~ .me .hud-kid-toy { width: 19px; height: 19px; }
+/* Нужды: ярлычки, у срочных — цвет времени. */
+.hud-kid-care .need { padding: 6px 12px 6px 8px; border-radius: 6px 14px 14px 6px; border-left: 3px solid var(--c); line-height: 1.3; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 24%, transparent), color-mix(in srgb, var(--c) 9%, transparent)); }
+.hud-kid-care .need.is-soon { border-left-color: #f0a03a; background: linear-gradient(90deg, color-mix(in srgb, #f0a03a 34%, transparent), color-mix(in srgb, #f0a03a 13%, transparent)); }
+.hud-kid-care .need.is-late { border-left-color: #e04848; background: linear-gradient(90deg, color-mix(in srgb, #e04848 38%, transparent), color-mix(in srgb, #e04848 15%, transparent)); }
+/* Вехи — речные камушки: бок светлее, снизу тень; у каждого свой овал. */
+.hud-kid-care .ms-line .m { padding: 7px 13px; line-height: 1.3; border-radius: 22px 18px 24px 16px / 18px 22px 16px 24px; font-size: calc(12px * var(--hud-fs, 1)); }
+.hud-kid-care .ms-line .m:nth-child(even) { border-radius: 16px 24px 18px 22px / 22px 16px 24px 18px; }
+.hud-kid-care .ms-line .m.is-done { color: inherit; background: linear-gradient(170deg, color-mix(in srgb, var(--c) 26%, transparent), color-mix(in srgb, var(--c) 10%, transparent)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fam-ink) 34%, transparent), inset 0 -3px 5px -3px rgba(0, 0, 0, .5), 0 3px 5px -3px rgba(0, 0, 0, .55); }
+.hud-kid-care .ms-line .m.is-next { flex-wrap: wrap; font-size: calc(13px * var(--hud-fs, 1)); background: linear-gradient(170deg, color-mix(in srgb, var(--c) 46%, transparent), color-mix(in srgb, var(--c) 20%, transparent)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fam-ink) 50%, transparent), inset 0 0 0 1.5px var(--c), 0 4px 8px -4px rgba(0, 0, 0, .6); }
+.hud-kid-care .ms-line .m.is-next b { font-size: calc(11.5px * var(--hud-fs, 1)); }
+.hud-kid-care .ms-line .m.is-later { color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); }
+.hud-kid-care .ms-count { margin-top: 8px; font-size: calc(11.5px * var(--hud-fs, 1)); }
+.dkl-pebs { display: flex; gap: 3px; margin-top: 5px; }
+.dkl-pebs i { flex: 0 1 11px; min-width: 0; height: 8px; border-radius: 55% 45% 50% 50% / 60% 55% 45% 40%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, var(--hud-grey, #8a8690)); }
+.dkl-pebs i:nth-child(3n) { rotate: 14deg; } .dkl-pebs i:nth-child(3n + 1) { rotate: -10deg; }
+.dkl-pebs .on { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 60%, #fff), var(--c)); box-shadow: 0 1px 2px rgba(0, 0, 0, .45); }
+/* Уход: рисунок слева, подпись и норма справа. */
+.hud-kid-care .norms > div:has(> .dkl-care) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 9px 11px 9px 9px; background: linear-gradient(155deg, color-mix(in srgb, var(--c) 17%, transparent), color-mix(in srgb, var(--c) 5%, transparent) 70%), var(--hud-nest, transparent); }
+.hud-kid-care .norms > div > .dkl-care { grid-row: 1 / span 2; width: 42px; height: 42px; overflow: visible; }
+.hud-kid-care .norms dt { align-self: end; font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .04em; line-height: 1.25; color: color-mix(in srgb, var(--c) 45%, currentColor); }
+.hud-kid-care .norms dd { align-self: start; line-height: 1.4; font-size: calc(12.5px * var(--hud-fs, 1)); }
+.dkl-care .a { fill: var(--c); } .dkl-care .b { fill: color-mix(in srgb, var(--c) 68%, #2a1526); } .dkl-care .c { fill: color-mix(in srgb, var(--c) 45%, #fff); } .dkl-care .g { fill: color-mix(in srgb, var(--c) 22%, #dcd8de); } .dkl-care .w { fill: #fbf8f4; }
+.dkl-care .h { fill: rgba(255, 255, 255, .6); } .dkl-care .n { fill: none; stroke: color-mix(in srgb, var(--c) 45%, #6b626a); stroke-width: 1.6; stroke-linecap: round; }
+.dkl-care .ln { fill: none; stroke: color-mix(in srgb, var(--c) 40%, #fff); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .dkl-care .g ~ .ln { stroke: color-mix(in srgb, var(--c) 60%, #3a2436); }
+.dkl-care :is(.mv, .mv2, .mv3, .z) { transform-box: fill-box; transform-origin: center; }
+.dkl-care .mv { animation: dkl-milk 2s ease-in-out infinite; } .dkl-care .mv2 { animation: dkl-nod 1.8s ease-in-out infinite; } .dkl-care .mv3 { animation: dkl-spin 5s linear infinite; } .dkl-care .z { animation: dkl-zz 2.4s ease-in-out infinite; }
+@keyframes dkl-step { 50% { scale: 1.3; } }
+@keyframes dkl-grass { 50% { rotate: 9deg; } }
+@keyframes dkl-flag { 50% { transform: scaleX(.82) skewY(6deg); } }
+@keyframes dkl-milk { 50% { transform: translateY(2px) skewX(-4deg); } }
+@keyframes dkl-nod { 50% { transform: rotate(10deg); } }
+@keyframes dkl-spin { to { transform: rotate(360deg); } }
+@keyframes dkl-zz { 50% { transform: translate(2px, -4px); } }
+/* Две соседние подписи на узкой дорожке не слипаются: дальняя — строкой ниже. */
+@container (max-width: 210px) { .hud-kid-care .ms-track:has(> .dkl-trail) { height: 110px; } .hud-kid-care .ms-track u:nth-last-of-type(1):not(:first-of-type) { translate: -50% calc(13px * var(--hud-fs, 1)); } }
+@container (max-width: 190px) {
+  .hud-kid-care .norms > div > .dkl-care { grid-row: 1; width: 30px; height: 30px; }
+  .hud-kid-care .norms > div:has(> .dkl-care) { column-gap: 7px; }
+  .hud-kid-care .norms > div > dt { align-self: center; letter-spacing: 0; text-transform: none; }
+  .hud-kid-care .norms > div > dd { grid-column: 1 / -1; margin-top: 4px; }
+  .hud-kid-care .ms-line { gap: 8px; }
+}
+
+/* Детская стоит, пока её не навели или не коснулись (.fx-on ставит events.js). */
+.hud-ktv.is-polaroid .kp-card, .kp-card :is(.toy3d, .wh, .fl, .dkl-gloss), .hud-kid-care :is(.ft, .gr, .dkl-care *), .hud-kid-care .ms-track .dkl-trail ~ .flag::after { animation-play-state: paused; }
+.hud-ktv.is-polaroid .kp-card.fx-on, .kp-card.fx-on :is(.toy3d, .wh, .fl, .dkl-gloss), .hud-kid-care.fx-on :is(.ft, .gr, .dkl-care *), .hud-kid-care.fx-on .ms-track .dkl-trail ~ .flag::after { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-ktv.is-polaroid .kp-card:hover, .kp-card:hover :is(.toy3d, .wh, .fl, .dkl-gloss), .hud-kid-care:hover :is(.ft, .gr, .dkl-care *), .hud-kid-care:hover .ms-track .dkl-trail ~ .flag::after { animation-play-state: running; }
+}
+@media (prefers-reduced-motion: reduce) { .hud-ktv.is-polaroid .kp-card, .kp-card :is(.toy3d, .wh, .fl, .dkl-gloss), .hud-kid-care :is(.ft, .gr, .dkl-care *), .hud-kid-care .ms-track .dkl-trail ~ .flag::after { animation: none; } }
+
+/* =====================================================================
+   БЫТ · КОЛЬЦА СВОДКИ: жёлоб, дуга, деления, знак по смыслу
+   ===================================================================== */
+.hud-life .hud-life-gauges.is-rings { gap: 12px 8px; align-items: start; }
+.hud-life-gauges.is-rings .hud-life-gauge { gap: 2px; } .hud-life-hero-head small { line-height: 1.45; }
+.dkl-ring { width: min(100%, 92px); height: auto; overflow: visible; }
+.dkl-ring :is(.tk, .gr, .gl, .ar, .hi) { fill: none; }
+.dkl-ring .tk { stroke: color-mix(in srgb, var(--v-acc) 45%, var(--hud-grey, #8a8690)); stroke-width: 1.3; stroke-linecap: round; }
+.dkl-ring .gr { stroke: color-mix(in srgb, var(--v-acc) calc(16% + var(--hud-card-inner-alpha, 15%) * .1), rgba(0, 0, 0, .34)); stroke-width: 9; }
+.dkl-ring .gl { stroke: rgba(0, 0, 0, .28); stroke-width: 1; r: 35.5px; }
+.dkl-ring .ar { stroke: var(--v-acc); stroke-width: 7.4; stroke-linecap: round; stroke-dasharray: var(--len) 100; animation: dkl-fill 2.8s cubic-bezier(.4, 0, .2, 1) infinite; }
+.dkl-ring .hi { stroke: rgba(255, 255, 255, .5); stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: var(--len) 100; animation: dkl-fill 2.8s cubic-bezier(.4, 0, .2, 1) infinite; }
+.dkl-ring .end { fill: #fff; animation: dkl-end 2.8s linear infinite; }
+.dkl-ring .dish { fill: color-mix(in srgb, var(--v-acc) calc(12% + var(--hud-card-inner-alpha, 15%) * .12), transparent); stroke: color-mix(in srgb, var(--v-acc) 34%, transparent); stroke-width: 1; }
+.dkl-ring .s1 { fill: var(--v-acc); } .dkl-ring .s2 { fill: color-mix(in srgb, var(--v-acc) 55%, #fff); }
+.dkl-ring .s3 { fill: none; stroke: rgba(255, 255, 255, .62); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dkl-ring .s2.st { fill: none; stroke: color-mix(in srgb, var(--v-acc) 62%, #fff); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; animation: dkl-puff 1.8s ease-in-out infinite; }
+.dkl-val { font: 800 calc(17px * var(--hud-fs, 1)) / 1.15 var(--hud-font-headers, inherit); font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--v-acc) 45%, var(--ink-hi, #fff)); }
+.hud-life .hud-life-gauges.is-rings .hud-life-gauge-name { font-size: calc(12px * var(--hud-fs, 1)); }
+.hud-life .hud-life-gauges.is-rings .hud-v-tag { margin-top: 3px; padding: 2px 8px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.3; letter-spacing: 0; text-transform: none; }
+@keyframes dkl-fill { 0%, 62%, 100% { stroke-dasharray: var(--len) 100; } 12% { stroke-dasharray: 0 100; } }
+@keyframes dkl-end { 0%, 4%, 60%, 100% { opacity: 1; } 8%, 56% { opacity: 0; } }
+@keyframes dkl-puff { 50% { transform: translateY(-1.8px); } }
+
+/* =====================================================================
+   БЫТ · ЛЕНТА СУТОК: небо по часам, события — флажками на холмах
+   ===================================================================== */
+.is-strip .hud-life-day-track:has(> .dkl-heaven) { height: 96px; }
+.is-strip .hud-life-day-sky { opacity: 1; background-size: 100% 100%; --sky-m: linear-gradient(color-mix(in srgb, #000 calc(48% + var(--hud-card-inner-alpha, 15%) * .52), transparent) 0 0); -webkit-mask: var(--sky-m); mask: var(--sky-m); }
+.dkl-heaven { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.dkl-heaven > i { position: absolute; translate: -50% 0; } .dkl-heaven svg { display: block; width: 100%; height: 100%; }
+.dkl-heaven .sun { width: 34px; height: 34px; } .dkl-heaven .sun .b { fill: #ffd98a; } .dkl-heaven .sun .h { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+.dkl-heaven .ray { fill: none; stroke: #ffe3a6; stroke-width: 2.4; stroke-linecap: round; transform-origin: 50% 50%; animation: dkl-spin 14s linear infinite; }
+.dkl-heaven .luna { width: 28px; height: 28px; } .dkl-heaven .luna .b { fill: #eef0fb; } .dkl-heaven .luna .k { fill: #c3c9e4; } .dkl-heaven .luna svg { transform-origin: 50% 0; animation: dkl-rock 5s ease-in-out infinite; }
+.dkl-heaven .cloud { width: 34px; height: 16px; } .dkl-heaven .cloud svg { fill: #f3f7fc; animation: dkl-drift 6s ease-in-out infinite; } .dkl-heaven .cloud.is-far { width: 24px; height: 11px; }
+.dkl-heaven .star { width: 2.4px; height: 2.4px; border-radius: 50%; background: #fff; animation: dkl-twinkle 1.9s ease-in-out infinite; } .dkl-heaven .star.is-big { width: 3.4px; height: 3.4px; animation-delay: -.8s; }
+.dkl-heaven .hill { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; } .dkl-heaven .h1 { fill: color-mix(in srgb, var(--v-acc) 22%, #343043); } .dkl-heaven .h2 { fill: color-mix(in srgb, var(--v-acc) 16%, #1e1b28); }
+/* Флажок: древко до холма, полотнище со значком. Ряды — разной высоты. */
+.is-strip .hud-life-day-ev { --d: 26px; left: clamp(calc(var(--d) / 2 + 3px), var(--x, 50%), calc(100% - var(--d) / 2 - 10px)); top: 52px; width: var(--d); height: 23px; border-radius: 3px 6px 6px 3px; border-left: 0; color: #fff;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--v-acc) 72%, #2a1c28), color-mix(in srgb, var(--v-acc) 46%, #2a1c28)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 0 0 1px color-mix(in srgb, var(--v-acc) 60%, #fff), 0 3px 6px -2px rgba(0, 0, 0, .6); }
+.is-strip .hud-life-day-ev::before { content: ''; position: absolute; left: 0; top: -3px; width: 2.5px; height: 44px; border-radius: 2px; z-index: -1; background: linear-gradient(90deg, #fdfbff, #a29cab); }
+.is-strip .hud-life-day-ev.r1 { top: 29px; } .is-strip .hud-life-day-ev.r1::before { height: 65px; } .is-strip .hud-life-day-ev.r2 { top: 64px; } .is-strip .hud-life-day-ev.r2::before { height: 32px; }
+.is-strip .hud-life-day-ev .hud-v-ico { width: 14px; height: 14px; filter: none; }
+.is-strip .hud-life-day-ev::after { border-radius: 8px; }
+.is-strip .hud-life-day-ev b { top: -11px; right: auto; left: 50%; translate: -50% 0; min-width: 17px; height: 16px; line-height: 16px; font: 800 calc(11px * var(--hud-fs, 1)) / 16px var(--hud-font-main, inherit); color: #241a22; background: #fbf5f7; box-shadow: 0 1px 3px rgba(0, 0, 0, .55); }
+.is-strip .hud-life-day-ev.r2 b { top: auto; bottom: -12px; }
+.is-strip .hud-life-day-sleep { top: 60px; bottom: 9px; border-radius: 12px; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--life-sleep) 52%, #1c2348) 0 6px, color-mix(in srgb, var(--life-sleep) 40%, #1c2348) 6px 12px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 2px 5px rgba(0, 0, 0, .4); }
+.is-strip .hud-life-day-sleep .hud-v-ico { filter: none; }
+.is-strip .hud-life-day-ticks { height: calc(17px * var(--hud-fs, 1)); margin-top: 2px; font-size: calc(11px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; }
+/* Записи: строка с кромкой цвета того часа, время — на вкладке. */
+.is-strip .hud-life-day-legend { gap: 6px; }
+.is-strip .hud-life-day-row { --tod: var(--life-sleep); padding: 8px 9px 8px 10px; border-radius: 4px 12px 12px 4px; background: var(--glass-sheen, none), linear-gradient(90deg, color-mix(in srgb, var(--tod) 26%, transparent), transparent 46%), var(--hud-nest, transparent); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--tod) 78%, #fff), inset 0 0 0 1px color-mix(in srgb, var(--v-acc) 16%, transparent); }
+.is-strip .hud-life-day-row.is-on { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--tod) 78%, #fff), inset 0 0 0 1.5px color-mix(in srgb, var(--v-acc) 70%, transparent); }
+.is-strip .hud-life-day-row:not(:last-child)::before { display: none; }
+.is-strip .hud-life-day-dot { border-radius: 3px 7px 7px 3px; color: #fff; background: linear-gradient(100deg, color-mix(in srgb, var(--v-acc) 72%, #2a1c28), color-mix(in srgb, var(--v-acc) 46%, #2a1c28)); }
+.hud-life .is-strip .hud-life-day-row-head > em { padding: 1px 7px; border-radius: 6px; font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: 0; text-transform: none; color: color-mix(in srgb, var(--v-acc) 38%, var(--ink-hi, #fff)); background: color-mix(in srgb, var(--v-acc) 15%, transparent); }
+.hud-life .is-strip .hud-life-day-row-head > em + em::before { content: none; }
+.hud-life .is-strip .hud-life-day-row-head > small { font-size: calc(11px * var(--hud-fs, 1)); }
+.is-strip .hud-life-day-more li time, .is-strip .hud-life-day-more li.is-rest, .is-strip .hud-life-day-older { font-size: calc(11px * var(--hud-fs, 1)); }
+.is-strip .hud-life-day-older-row { padding: 2px 0 0; }
+@keyframes dkl-rock { 50% { transform: rotate(12deg); } }
+@keyframes dkl-drift { 50% { transform: translateX(7px); } }
+@keyframes dkl-twinkle { 50% { opacity: .35; } }
+@container (max-width: 300px) { .is-strip .hud-life-day-ev { --d: 23px; } .is-strip .hud-life-day-ev .hud-v-ico { width: 12px; height: 12px; } .dkl-heaven .sun { width: 28px; height: 28px; } .dkl-heaven .luna { width: 24px; height: 24px; } }
+
+/* =====================================================================
+   БЫТ · БИРКИ: картонка с металлическим люверсом, рисунок вещи, образец ткани
+   ===================================================================== */
+.hud-life .hud-life-items { gap: 18px 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr)); padding-top: 4px; }
+.hud-life .hud-life-items.is-capped-x { padding-top: 6px !important; }
+.hud-life .hud-life-item { --wc: color-mix(in srgb, var(--v-acc) 34%, #a39ba3); flex-direction: column; justify-content: flex-start; gap: 7px; padding: 27px 9px 11px; overflow: visible; text-align: center; border-radius: 30px 30px 8px 8px; transform-origin: 50% 13px;
+  background: var(--glass-sheen, none), linear-gradient(172deg, color-mix(in srgb, var(--v-acc) 16%, transparent), transparent 62%), var(--hud-nest, transparent); box-shadow: var(--glass-plate, 0 0 0 0 transparent), inset 0 0 0 1px color-mix(in srgb, var(--v-acc) 42%, transparent), inset 0 2px 0 -1px rgba(255, 255, 255, .3); animation: dkl-swing 2.8s ease-in-out infinite; }
+.dkl-eye { --hole: color-mix(in srgb, var(--v-acc) 34%, var(--hud-card-inner-color, #17131a)); position: absolute; left: 50%; top: 5px; width: 17px; height: 17px; margin-left: -8.5px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, var(--hole) 0 3.6px, rgba(0, 0, 0, .55) 3.8px 4.4px, transparent 4.7px), conic-gradient(from 215deg, #f4f1f5, #aaa4ad 22%, #6f6974 38%, #d9d4dc 55%, #8d8791 72%, #f4f1f5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), 0 0 0 1px color-mix(in srgb, var(--wc) 40%, #2b2530), 0 1.5px 2.5px rgba(0, 0, 0, .5); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .dkl-eye { --hole: #f3edf1; }
+.dkl-thing { display: grid; place-items: center; width: 84px; max-width: 100%; height: 78px; flex: none; background: radial-gradient(closest-side, color-mix(in srgb, color-mix(in srgb, var(--wc) 24%, #efeaf2) 62%, transparent), color-mix(in srgb, color-mix(in srgb, var(--wc) 30%, #efeaf2) 34%, transparent) 62%, transparent); }
+.dkl-thing svg { width: 100%; height: 100%; overflow: visible; } .dkl-thing .hud-ob-wear { translate: 0 -7%; --cl: color-mix(in srgb, var(--wc) 88%, #fff); }
+/* Платья и брюки рисуются длиннее своего места: подпись начинается под подолом, а не на нём. */
+.hud-life .hud-life-items:not(.is-capped) .dkl-thing:has(> .hud-ob-wear:not(.a-heels, .a-boots, .a-shoes, .a-sneakers)) { margin-bottom: 21px; }
+.hud-life .dkl-thing .hud-v-ico { width: 44px; height: 44px; color: color-mix(in srgb, var(--wc) 70%, #fff); }
+.hud-life .hud-life-item > s { position: static; order: 3; width: 72px; height: 10px; margin-top: 1px; flex: none; border-radius: 1px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 2px rgba(0, 0, 0, .45);
+  clip-path: polygon(0 0, 4% 14%, 8% 0, 12% 14%, 16% 0, 20% 14%, 24% 0, 28% 14%, 32% 0, 36% 14%, 40% 0, 44% 14%, 48% 0, 52% 14%, 56% 0, 60% 14%, 64% 0, 68% 14%, 72% 0, 76% 14%, 80% 0, 84% 14%, 88% 0, 92% 14%, 96% 0, 100% 14%, 100% 86%, 96% 100%, 92% 86%, 88% 100%, 84% 86%, 80% 100%, 76% 86%, 72% 100%, 68% 86%, 64% 100%, 60% 86%, 56% 100%, 52% 86%, 48% 100%, 44% 86%, 40% 100%, 36% 86%, 32% 100%, 28% 86%, 24% 100%, 20% 86%, 16% 100%, 12% 86%, 8% 100%, 4% 86%, 0 100%); }
+.hud-life-item > .tk-silk { background: linear-gradient(105deg, var(--wc) 20%, color-mix(in srgb, var(--wc) 45%, #fff) 34%, var(--wc) 50%, color-mix(in srgb, var(--wc) 60%, #fff) 72%, var(--wc) 86%); }
+.hud-life-item > :is(.tk-lace, .tk-sheer) { background: radial-gradient(circle, transparent 1.4px, var(--wc) 1.7px) 0 0 / 6px 6px; }
+.hud-life-item > .tk-leather { background: radial-gradient(circle at 30% 40%, rgba(0, 0, 0, .28) .7px, transparent 1.1px) 0 0 / 5px 4px, var(--wc); }
+.hud-life-item > :is(.tk-knit, .tk-wool) { background: repeating-linear-gradient(60deg, rgba(0, 0, 0, .24) 0 1.2px, transparent 1.2px 5px), repeating-linear-gradient(-60deg, rgba(255, 255, 255, .24) 0 1.2px, transparent 1.2px 5px), var(--wc); }
+.hud-life-item > .tk-denim { background: repeating-linear-gradient(120deg, rgba(255, 255, 255, .28) 0 1px, transparent 1px 3px), var(--wc); }
+.hud-life-item > :is(.tk-cotton, .tk-linen) { background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255, 255, 255, .2) 0 1px, transparent 1px 3px), var(--wc); }
+.hud-life .hud-life-item > .dkl-info { display: grid; gap: 5px; justify-items: center; order: 2; width: 100%; }
+.hud-life-item .dkl-info b { font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.3; }
+.hud-life .hud-life-item .dkl-info small { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.hud-life .hud-life-item .dkl-info small i { padding: 2px 7px; border-radius: 4px; font-style: normal; color: inherit; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.25; border: 1px solid color-mix(in srgb, currentColor 55%, transparent); background: color-mix(in srgb, currentColor 10%, transparent); }
+.hud-life .hud-life-item.is-on { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--v-acc) 75%, transparent), inset 0 2px 0 -1px rgba(255, 255, 255, .3), 0 7px 12px -6px var(--v-glow, rgba(0, 0, 0, .7)); }
+.hud-life .hud-life-item.is-worn { border-radius: 30px 30px 8px 22px; } .hud-life .hud-life-item.is-dirty .dkl-thing { filter: saturate(.55); }
+@keyframes dkl-swing { 25% { rotate: 2.4deg; } 75% { rotate: -2.4deg; } }
+/* Столбиком (телефон) и в узкой карточке бирка лежит на боку: рисунок слева. */
+.hud-life .hud-life-items.is-capped { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 2px; }
+.hud-life .hud-life-items.is-capped > .hud-life-item { display: grid; grid-template-columns: 50px minmax(0, 1fr); column-gap: 9px; row-gap: 5px; align-items: center; padding: 9px 11px 9px 27px; text-align: start; border-radius: 26px 8px 8px 26px; transform-origin: 13px 50%; }
+.hud-life .hud-life-items.is-capped > .hud-life-item > .dkl-thing { width: 50px; height: 54px; grid-row: 1 / span 2; }
+.hud-life .hud-life-items.is-capped .dkl-thing .hud-v-ico { width: 32px; height: 32px; }
+.hud-life .hud-life-items.is-capped > .hud-life-item > .dkl-info { justify-items: start; order: 0; }
+.hud-life .hud-life-items.is-capped .hud-life-item .dkl-info small { justify-content: flex-start; }
+.hud-life .hud-life-items.is-capped > .hud-life-item > s { grid-column: 2; width: 72px; height: 10px; }
+.hud-life .hud-life-items.is-capped .dkl-eye { left: 5px; top: 50%; margin: -8.5px 0 0; }
+@container (max-width: 340px) {
+  .hud-life .hud-life-items:not(.is-capped, .is-capped-x) { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 2px; }
+  .hud-life .hud-life-items:not(.is-capped, .is-capped-x) > .hud-life-item { display: grid; grid-template-columns: 50px minmax(0, 1fr); column-gap: 9px; row-gap: 5px; align-items: center; padding: 9px 11px 9px 27px; text-align: start; border-radius: 26px 8px 8px 26px; transform-origin: 13px 50%; }
+  .hud-life .hud-life-items:not(.is-capped, .is-capped-x) > .hud-life-item > .dkl-thing { width: 50px; height: 54px; grid-row: 1 / span 2; }
+  .hud-life .hud-life-items:not(.is-capped, .is-capped-x) .dkl-thing:has(> .hud-ob-wear:not(.a-heels, .a-boots, .a-shoes, .a-sneakers)) { margin-bottom: 0; }
+  .hud-life .hud-life-items:not(.is-capped, .is-capped-x) .dkl-thing .hud-v-ico { width: 32px; height: 32px; }
+  .hud-life .hud-life-items:not(.is-capped, .is-capped-x) > .hud-life-item > .dkl-info { justify-items: start; order: 0; }
+  .hud-life .hud-life-items:not(.is-capped, .is-capped-x) .hud-life-item .dkl-info small { justify-content: flex-start; }
+  .hud-life .hud-life-items:not(.is-capped, .is-capped-x) > .hud-life-item > s { grid-column: 2; width: 72px; height: 10px; }
+  .hud-life .hud-life-items:not(.is-capped, .is-capped-x) .dkl-eye { left: 5px; top: 50%; margin: -8.5px 0 0; }
+}
+@container (max-width: 230px) {
+  .hud-life .hud-life-items:not(.is-capped-x) > .hud-life-item { grid-template-columns: 37px minmax(0, 1fr); column-gap: 6px; padding: 9px 8px 9px 25px; }
+  .hud-life .hud-life-items:not(.is-capped-x) > .hud-life-item > .dkl-thing { width: 37px; }
+  .hud-life .hud-life-items:not(.is-capped-x) > .hud-life-item > s { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .dkl-ring *, .dkl-heaven *, .hud-life .hud-life-item { animation: none !important; } }
+
+/* =====================================================================
+   БОЙ · КОЛЬЦА: металлическая арена, щитки бойцов, пульс, щиты укрытий.
+   Только сам вид «Кольца»: у других видов боя (.hud-cb-alt) свои материалы.
+   ===================================================================== */
+.hud-cb:not(.hud-cb-alt) { --mt: color-mix(in srgb, var(--v-acc) 16%, #a9a7b2); --mt-d: color-mix(in srgb, var(--v-acc) 14%, #4a4752); --mt-l: color-mix(in srgb, var(--v-acc) 10%, #ecebf2); --ally: #7fc49a; --foe: #f07a7a; --neu: #b0aec0; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-list { display: grid; gap: 8px; min-width: 0; }
+/* Раздел — пластина на четырёх заклёпках. */
+.hud-cb:not(.hud-cb-alt) .hud-cb-sec { padding: 14px 14px 15px; border-radius: 12px;
+  --rv: radial-gradient(circle, var(--mt-l) 0 1px, var(--mt) 1.3px 2.2px, transparent 2.7px); background: var(--rv) 5px 5px / 7px 7px no-repeat, var(--rv) calc(100% - 5px) 5px / 7px 7px no-repeat, var(--rv) 5px calc(100% - 5px) / 7px 7px no-repeat, var(--rv) calc(100% - 5px) calc(100% - 5px) / 7px 7px no-repeat, var(--v-surf); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-sec > .hud-v-head { padding-bottom: 7px; background: linear-gradient(90deg, color-mix(in srgb, var(--mt) 75%, transparent), transparent 85%) 0 100% / 100% 1px no-repeat; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-stage { border-radius: 9px; padding: 6px 16px 6px 7px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 0 2px color-mix(in srgb, var(--mt-d) 55%, transparent), 0 5px 10px -6px rgba(0, 0, 0, .7); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-stage small { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .04em; text-transform: none; line-height: 1.2; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-queue > span { padding: 5px 13px 5px 11px; line-height: 1.35; border: 0; border-radius: 3px; font-size: calc(12px * var(--hud-fs, 1)); clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%); background: color-mix(in srgb, var(--mt) 24%, transparent); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-queue > span.is-now { background: color-mix(in srgb, var(--v-acc) 48%, transparent); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-queue > i { display: none; }
+/* Арена. */
+.hud-cb:not(.hud-cb-alt) .hud-cb-map { grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: 14px; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-rings { max-width: 270px; margin-inline: auto; filter: none; }
+.hud-cb-rings :is(.ar-rim, .ar-rim2, .ar-rim3, .ar-notch, .ar-wave, .turn, .spoke) { fill: none; }
+.ar-face { fill: color-mix(in srgb, color-mix(in srgb, var(--v-acc) 22%, #15131a) calc(34% + var(--hud-card-inner-alpha, 15%) * .4), transparent); }
+.ar-ally { fill: color-mix(in srgb, var(--ally) 13%, transparent); } .ar-foe { fill: color-mix(in srgb, var(--foe) 14%, transparent); }
+.ar-rim { stroke: var(--mt-d); stroke-width: 10; } .ar-rim2 { stroke: var(--mt-l); stroke-width: 1; } .ar-rim3 { stroke: var(--mt); stroke-width: 1.4; }
+.ar-notch { stroke: var(--mt-l); stroke-width: 1.3; stroke-linecap: round; } .hud-cb-rings .rv { fill: var(--mt); stroke: #232028; stroke-width: 1; } .hud-cb-rings .rv-h { fill: #fff; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-rings .ring { stroke: color-mix(in srgb, var(--mt) 62%, transparent); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-rings .ring.r-close { stroke: color-mix(in srgb, var(--foe) 75%, transparent); stroke-width: 1.6; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-rings .ring-label { font-size: calc(12.5px * var(--hud-fs, 1)); fill: #f1eff5; stroke: #1b1820; stroke-width: 3.4; paint-order: stroke fill; stroke-linejoin: round; }
+.ar-wave { stroke: var(--v-acc); stroke-width: 1.6; transform-origin: 112px 112px; opacity: 0; animation: dkl-wave 2.6s ease-out infinite; }
+.spoke { stroke-width: 1.4; stroke-dasharray: 2 5; stroke-linecap: round; } .spoke.s-ally { stroke: var(--ally); } .spoke.s-enemy { stroke: var(--foe); } .spoke.s-neutral { stroke: var(--neu); }
+.spoke { animation: dkl-march .9s linear infinite; }
+.hud-cb-rings .plate { stroke-width: 1.8; stroke-linejoin: round; } .s-ally .plate { fill: #2d5b45; stroke: var(--ally); } .s-enemy .plate { fill: #6d2f36; stroke: var(--foe); } .s-neutral .plate { fill: #4a4858; stroke: var(--neu); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-rings .pt > circle:not(.turn) { stroke: rgba(255, 255, 255, .6); stroke-width: 1.2; }
+.hud-cb-rings .turn { stroke: var(--v-acc); stroke-width: 2.6; stroke-dasharray: 9 5; transform-box: fill-box; transform-origin: center; animation: dkl-spin 7s linear infinite; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-rings .me { stroke: var(--mt-l); stroke-width: 2.6; fill: color-mix(in srgb, var(--hud-accent, #d96a8a) 62%, #3a2432); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-rings :is(.me-label, .pt text) { font-size: calc(13.5px * var(--hud-fs, 1)); paint-order: stroke; stroke: #2a1c22; stroke-width: 2.6px; stroke-linejoin: round; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-rings .st-hurt .plate { stroke-dasharray: 7 4; } .hud-cb:not(.hud-cb-alt) .hud-cb-rings .st-stun .plate { stroke-dasharray: 2 3; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-rings .st-out .plate { fill: #3b3941; stroke: #8d8994; }
+/* Бойцы: карточка с кромкой стороны, что в руках и где стоит — пилюлями. */
+.hud-cb:not(.hud-cb-alt) .hud-cb-people { gap: 7px; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-people li { --s: var(--neu); grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 10px; row-gap: 5px; margin: 0; padding: 8px 10px 9px; border-radius: 10px; background: linear-gradient(100deg, color-mix(in srgb, var(--s) 20%, transparent), color-mix(in srgb, var(--s) 5%, transparent) 65%); box-shadow: inset 3px 0 0 var(--s), inset 0 1px 0 rgba(255, 255, 255, .1); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-people .s-ally { --s: var(--ally); } .hud-cb:not(.hud-cb-alt) .hud-cb-people .s-enemy { --s: var(--foe); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-people li b { overflow-wrap: break-word; min-width: 0; line-height: 1.25; color: color-mix(in srgb, var(--s) 45%, var(--ink-hi, #fff)); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-people .hud-cb-face { grid-row: 1; width: 34px; height: 34px; font-size: calc(14px * var(--hud-fs, 1)); border: 2px solid var(--s); box-shadow: 0 0 0 1.5px var(--mt-d); background-color: color-mix(in srgb, var(--hud-accent, #d96a8a) 14%, var(--hud-card-inner-color, #1c161b)); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-people li em { grid-row: 1; align-self: center; font-size: calc(11.5px * var(--hud-fs, 1)); color: color-mix(in srgb, var(--e, var(--mt)) 45%, var(--ink-hi, #fff)); border: 1px solid color-mix(in srgb, var(--e, var(--mt)) 60%, transparent); background: color-mix(in srgb, var(--e, var(--mt)) 16%, transparent); padding: 2px 8px; }
+.hud-cb-people li.st-hurt { --e: #e0a458; } .hud-cb-people li.st-out { --e: #e46a6a; } .hud-cb-people li.st-stun { --e: #c38ae8; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-people li small { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 5px; color: inherit; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-people li small i { padding: 2px 8px; border-radius: 6px; font-style: normal; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; color: inherit; background: color-mix(in srgb, var(--mt) 20%, transparent); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-people li small .hold { background: color-mix(in srgb, var(--v-acc) 24%, transparent); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-people li small .dist::before { content: ''; display: inline-block; width: 30px; height: 6px; margin-inline-end: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--s) var(--d, 50%), color-mix(in srgb, var(--mt) 45%, transparent) 0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); vertical-align: 1px; }
+.d-close { --d: 22%; } .d-step { --d: 48%; } .d-room { --d: 74%; } .d-far { --d: 100%; }
+/* Раны: силуэт на стекле, у каждой записи свой знак. Без крови — метки, а не раны. */
+.hud-cb:not(.hud-cb-alt) .hud-cb-body { gap: 8px; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-sil { padding: 5px 0; border-radius: 12px; background: linear-gradient(170deg, color-mix(in srgb, var(--v-acc) 14%, transparent), color-mix(in srgb, var(--mt) 8%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mt) 40%, transparent); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-sil .sil { fill: color-mix(in srgb, var(--mt) 55%, transparent); stroke: var(--mt-l); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-sil .w circle { fill: #e0a458; stroke: #fff; stroke-width: 1.1; } .hud-cb:not(.hud-cb-alt) .hud-cb-sil .w.t2 circle { fill: #e88a5c; } .hud-cb:not(.hud-cb-alt) .hud-cb-sil .w.t3 circle { fill: #e46a6a; }
+.hud-cb-sil .w { transform-box: fill-box; transform-origin: center; } .hud-cb:not(.hud-cb-alt) .hud-cb-sil .w { animation: dkl-mark 1.5s ease-in-out infinite; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-body ul { gap: 6px; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-body li { --t: #e0a458; display: block; margin: 0; padding: 7px 10px; border-radius: 9px; line-height: 1.35; background: color-mix(in srgb, var(--t) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 38%, transparent); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-body li.t2 { --t: #e88a5c; } .hud-cb:not(.hud-cb-alt) .hud-cb-body li.t3 { --t: #e46a6a; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-body li i { display: inline-grid; margin-inline-end: 7px; vertical-align: middle; place-items: center; width: 18px; height: 18px; border-radius: 50%; line-height: 1; font-size: calc(12px * var(--hud-fs, 1)); color: #221a1e; background: var(--t); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-body li small { display: inline-block; margin: 2px 0 0; font-size: calc(11.5px * var(--hud-fs, 1)); padding: 1px 7px; border-radius: 6px; background: color-mix(in srgb, var(--mt) 22%, transparent); color: inherit; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-body li .hud-cb-heal { color: color-mix(in srgb, #6fcf8f 55%, var(--ink-hi, #fff)); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-blood { grid-template-columns: minmax(0, 1fr) auto; row-gap: 5px; color: inherit; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-blood i { grid-row: 2; grid-column: 1 / -1; height: 9px; border-radius: 3px; background: linear-gradient(90deg, #d8606c calc(var(--b) * 100%), color-mix(in srgb, var(--mt) 26%, transparent) 0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(33.33% - 3px), transparent calc(33.33% - 3px) 33.33%); mask: repeating-linear-gradient(90deg, #000 0 calc(33.33% - 3px), transparent calc(33.33% - 3px) 33.33%); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-blood small { font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 700; }
+/* Оружие: рисунок в оправе, патроны — гильзами. */
+.hud-cb:not(.hud-cb-alt) .hud-cb-weapon { grid-template-columns: 52px minmax(0, 1fr) auto; column-gap: 11px; padding: 8px 11px 8px 8px; border: 0; border-radius: 10px; align-items: center; background: linear-gradient(110deg, color-mix(in srgb, var(--mt) 26%, transparent), color-mix(in srgb, var(--mt) 7%, transparent) 70%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 0 0 1px color-mix(in srgb, var(--mt) 38%, transparent); }
+.dkl-arm { grid-row: 1 / span 3; align-self: start; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 10px; background: radial-gradient(circle at 40% 30%, color-mix(in srgb, var(--mt) 45%, transparent), color-mix(in srgb, var(--mt-d) 34%, transparent)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--mt) 70%, transparent); }
+.dkl-arm svg { width: 44px; height: 44px; overflow: visible; transform-origin: center; animation: dkl-heft 2.2s ease-in-out infinite; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-weapon b { grid-column: 2 / -1; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.3; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-weapon small { grid-column: 2 / -1; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.4; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-ammo { grid-column: 2; flex-wrap: wrap; } .hud-cb:not(.hud-cb-alt) .hud-cb-hidden { grid-column: 2 / -1; font-size: calc(11.5px * var(--hud-fs, 1)); color: color-mix(in srgb, #b79cff 45%, var(--ink-hi, #fff)); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-ammo i { width: 6px; height: 15px; border: 0; border-radius: 4px 4px 1px 1px; box-shadow: inset 0 0 0 1px var(--mt); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-ammo i.on { background: linear-gradient(#e8c9b0 0 5px, #7a6a62 5px 6px, #e6b866 6px 12px, #a97f3c 12px); box-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+/* Адреналин: линия пульса, пройденная часть — до уровня. */
+.hud-cb:not(.hud-cb-alt) :is(.hud-cb-ad, .hud-cb-nerve) { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
+.hud-cb:not(.hud-cb-alt) :is(.hud-cb-ad, .hud-cb-nerve) > b { white-space: normal; overflow: visible; overflow-wrap: break-word; line-height: 1.3; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-ad em { grid-row: 1; grid-column: 2; font-weight: 800; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--lc) 50%, var(--ink-hi, #fff)); }
+.hud-cb-ad { --lc: #e0a458; } .hud-cb-ad.lv-hi { --lc: #e46a6a; } .hud-cb-ad.lv-lo { --lc: #7fc49a; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-adbar { grid-column: 1 / -1; height: 40px; border-radius: 8px; background: linear-gradient(color-mix(in srgb, var(--mt) 20%, transparent) 1px, transparent 1px) 0 0 / 100% 10px, linear-gradient(90deg, color-mix(in srgb, var(--mt) 20%, transparent) 1px, transparent 1px) 0 0 / 10px 100%, color-mix(in srgb, var(--lc) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mt) 38%, transparent); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-adbar > i { display: none; }
+.dkl-ecg { display: block; width: 100%; height: 100%; } .dkl-ecg path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.dkl-ecg .e-dim { stroke: color-mix(in srgb, var(--lc) 42%, var(--hud-grey, #8a8690)); stroke-width: 1.2px; } .dkl-ecg .e-on { stroke: var(--lc); stroke-width: 2.4px; clip-path: inset(-20px calc(100% - var(--lv)) -20px 0); }
+.dkl-ecg .e-run { stroke: #fff; stroke-width: 2.6px; stroke-dasharray: 7 300; stroke-dashoffset: 9; vector-effect: none; stroke-width: 1.6; animation: dkl-beat 1.7s linear infinite; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-later { grid-column: 1 / -1; font-size: calc(11.5px * var(--hud-fs, 1)); color: color-mix(in srgb, #f0c27a 55%, var(--ink-hi, #fff)); } .hud-cb:not(.hud-cb-alt) .hud-cb-later.is-crash { color: color-mix(in srgb, #8ab4e8 55%, var(--ink-hi, #fff)); }
+/* Выдержка: пять ступеней, нынешняя подписана. */
+.hud-cb:not(.hud-cb-alt) .hud-cb-nerve > :is(b, span) { grid-column: 1 / -1; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-nerve > span { gap: 4px; align-items: center; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-nerve i { height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--mt) 30%, transparent); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .3); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-nerve i.is-now { height: auto; min-height: 24px; padding: 2px 11px; border-radius: 7px; font-size: calc(12px * var(--hud-fs, 1)); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 3px 6px -3px rgba(0, 0, 0, .7); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-nerve .n-act.is-now { background: #2f6f4f; } .hud-cb:not(.hud-cb-alt) .hud-cb-nerve .n-shake.is-now { background: #75601f; } .hud-cb:not(.hud-cb-alt) .hud-cb-nerve .n-freeze.is-now { background: #3a5a8a; } .hud-cb:not(.hud-cb-alt) .hud-cb-nerve .n-panic.is-now { background: #8a3a2a; } .hud-cb:not(.hud-cb-alt) .hud-cb-nerve .n-run.is-now { background: #6a2a6a; }
+/* Укрытия: щит у каждого. */
+.hud-cb:not(.hud-cb-alt) .hud-cb-cover { gap: 7px; } .hud-cb:not(.hud-cb-alt) .hud-cb-cover b { line-height: 1.3; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-cover li { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 10px; row-gap: 1px; align-items: center; margin: 0; padding: 8px 11px 8px 9px; border-radius: 10px; background: color-mix(in srgb, var(--mt) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mt) 30%, transparent); }
+.dkl-shield { grid-row: 1 / span 2; width: 24px; height: 28px; } .dkl-shield .p { fill: var(--mt); stroke: var(--mt-l); stroke-width: 1.2; } .dkl-shield .s { fill: var(--mt-d); } .dkl-shield .l { fill: none; stroke: color-mix(in srgb, var(--v-acc) 70%, #fff); stroke-width: 1.8; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-cover small { grid-column: 2; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.4; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-cover b:only-of-type:last-child { grid-row: 1 / span 2; }
+/* Погоня: дорога с разметкой. */
+.hud-cb:not(.hud-cb-alt) .hud-cb-track { height: 34px; border-radius: 9px; font-size: calc(11px * var(--hud-fs, 1)); align-items: flex-start; color: inherit;
+  background: repeating-linear-gradient(90deg, var(--mt-l) 0 12px, transparent 12px 22px) 0 50% / 100% 2px no-repeat, linear-gradient(90deg, color-mix(in srgb, var(--foe) 40%, transparent), color-mix(in srgb, var(--mt-d) 60%, transparent) 50%, color-mix(in srgb, var(--ally) 40%, transparent)); box-shadow: inset 0 2px 0 -1px var(--mt), inset 0 -2px 0 -1px var(--mt); }
+.hud-cb:not(.hud-cb-alt) .hud-cb-track > span { padding: 0 2px; translate: 0 37px; } .hud-cb:not(.hud-cb-alt) .hud-cb-runner { width: 20px; height: 20px; background: radial-gradient(circle at 35% 30%, #fff, color-mix(in srgb, var(--v-acc) 60%, #fff)); box-shadow: 0 0 0 3px var(--v-acc), 0 4px 8px rgba(0, 0, 0, .6); animation: dkl-runner .7s ease-in-out infinite alternate; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-chase p { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding-top: calc(14px + 13px * var(--hud-fs, 1)); color: inherit; }
+.hud-cb:not(.hud-cb-alt) .hud-cb-chase p span { padding: 4px 10px; border-radius: 8px; line-height: 1.4; background: color-mix(in srgb, var(--mt) 18%, transparent); }
+@keyframes dkl-wave { 0% { opacity: 0; transform: scale(1); } 15% { opacity: .9; } 100% { opacity: 0; transform: scale(3.3); } }
+@keyframes dkl-march { to { stroke-dashoffset: -7; } }
+@keyframes dkl-mark { 50% { transform: scale(1.22); } }
+@keyframes dkl-heft { 50% { transform: rotate(-9deg) translateY(-2px); } }
+@keyframes dkl-beat { to { stroke-dashoffset: -102; } }
+@keyframes dkl-runner { to { translate: 0 -3px; } }
+@container (max-width: 460px) { .hud-cb:not(.hud-cb-alt) .hud-cb-map { grid-template-columns: minmax(0, 1fr); } }
+@container (max-width: 250px) {
+  .hud-cb:not(.hud-cb-alt) .hud-cb-sec { padding: 13px 11px 13px; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-body-row { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; } .hud-cb:not(.hud-cb-alt) .hud-cb-body-row > ul { width: 100%; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-sil { width: 72px; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-weapon { grid-template-columns: 40px minmax(0, 1fr); column-gap: 9px; padding-inline: 8px 6px; } .hud-cb:not(.hud-cb-alt) .hud-cb-weapon b { font-size: calc(12px * var(--hud-fs, 1)); } .hud-cb:not(.hud-cb-alt) .dkl-arm { width: 40px; height: 40px; } .hud-cb:not(.hud-cb-alt) .dkl-arm svg { width: 34px; height: 34px; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-people li { grid-template-columns: 34px minmax(0, 1fr); } .hud-cb:not(.hud-cb-alt) .hud-cb-people li em { grid-row: 2; grid-column: 1 / -1; justify-self: start; } .hud-cb:not(.hud-cb-alt) .hud-cb-people li small { grid-row: 3; }
+}
+@media (prefers-reduced-motion: reduce) { .hud-cb:not(.hud-cb-alt) * { animation: none !important; } }
+
+/* =====================================================================
+   ДНЕВНИК · ЗАКРЫТЫЙ БЛОГ. Частицы, цвета настроений и шрифт записи — прежние
+   (diary-views.css, fonts-own.css); здесь только материал поста.
+   ===================================================================== */
+.hud-jv-blog { container-type: inline-size; }
+.hud-jv-blog .hud-jv-bl-post { padding: 14px 15px 12px; border-radius: 16px; }
+.hud-jv-blog .hud-jv-bl-fx, .hud-jv-blog .hud-jv-bl-post::before { height: 66px; }
+.hud-jv-blog .hud-jv-bl-post.hud-diary-mood-angry .hud-jv-bl-fx { height: 4px; }
+.hud-jv-blog .hud-jv-bl-head { gap: 8px 11px; margin-bottom: 0; }
+/* Портрет — в круглой рамке с насечкой. */
+.hud-jv-blog .hud-jv-bl-ava { padding: 4px; border-radius: 50%; background: repeating-conic-gradient(color-mix(in srgb, var(--jv-acc) 85%, #fff) 0 9deg, transparent 9deg 18deg); -webkit-mask: none; }
+.hud-jv-blog .hud-jv-bl-head .hud-v-face { width: 38px; height: 38px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--jv-acc) 45%, #14101a), 0 4px 9px -4px rgba(0, 0, 0, .8); }
+.hud-jv-blog .hud-jv-bl-ava .badge { right: -3px; bottom: -3px; width: 20px; height: 20px; }
+.hud-jv-blog .hud-jv-bl-head .who { gap: 2px; }
+.hud-jv-blog .hud-jv-bl-head .who b { white-space: normal; overflow: visible; overflow-wrap: break-word; line-height: 1.25; font-size: calc(14.5px * var(--hud-fs, 1)); }
+.hud-jv-blog .hud-jv-bl-head .who small { font-size: calc(11.5px * var(--hud-fs, 1)); white-space: normal; font-variant-numeric: tabular-nums; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
+.hud-jv-blog .hud-jv-bl-head .priv { font-size: calc(11.5px * var(--hud-fs, 1)); padding: 4px 10px 4px 8px; background: linear-gradient(color-mix(in srgb, var(--jv-acc) 12%, transparent), color-mix(in srgb, var(--jv-acc) 5%, transparent)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 3px 7px -4px rgba(0, 0, 0, .7); }
+:root:not(.hud-scheme-light) .hud-jv-blog .hud-jv-bl-head .priv { color: color-mix(in srgb, var(--jv-acc) 30%, var(--ink-hi, #fff)); }
+.hud-jv-blog .hud-jv-bl-head .priv .hud-v-ico { width: 13px; height: 13px; }
+/* Линейка с пером под шапкой: перо ведёт строку. */
+.dkl-penline { position: relative; display: block; height: 14px; margin: 9px 0 8px; background: linear-gradient(90deg, color-mix(in srgb, var(--jv-acc) 80%, transparent), color-mix(in srgb, var(--jv-acc) 18%, transparent)) 0 11px / 100% 1px no-repeat; }
+.dkl-penline svg { position: absolute; right: 6px; top: -2px; width: 30px; height: 14px; overflow: visible; animation: dkl-pen 4.5s ease-in-out infinite; }
+.dkl-penline .nib { fill: color-mix(in srgb, var(--jv-acc) 70%, #fff); } .dkl-penline .rib { fill: none; stroke: color-mix(in srgb, var(--jv-acc) 60%, #20141c); stroke-width: .9; stroke-linecap: round; }
+.hud-jv-blog .hud-jv-bl-text { padding-inline-start: 11px; line-height: 1.55; }
+.hud-jv-blog .hud-jv-bl-text::before { content: ''; position: absolute; inset: 3px auto 3px 0; width: 3px; border-radius: 3px; background: radial-gradient(circle, color-mix(in srgb, var(--jv-acc) 75%, transparent) 0 1.2px, transparent 1.6px) 0 0 / 3px 8px repeat-y; }
+/* Скрытая запись — матовое стекло: диагональный блик, замок держит край. */
+.hud-jv-blog .hud-jv-bl-hidden { margin-top: 13px; padding: 10px 12px; border: 0; border-radius: 12px; cursor: pointer; overflow: hidden;
+  background: linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, .12) 26% 33%, transparent 41% 52%, rgba(255, 255, 255, .07) 57% 60%, transparent 66%), linear-gradient(170deg, color-mix(in srgb, var(--jv-acc) 22%, transparent), color-mix(in srgb, var(--jv-acc) 8%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--jv-acc) 42%, transparent), inset 0 1px 0 1px rgba(255, 255, 255, .16), 0 7px 14px -10px rgba(0, 0, 0, .8); }
+.hud-jv-blog .hud-jv-bl-hidden .bar { flex-wrap: wrap; gap: 3px 9px; font-size: calc(12.5px * var(--hud-fs, 1)); }
+.hud-jv-blog .hud-jv-bl-hidden .bar small { margin-left: 0; margin-inline-start: auto; font-size: calc(11.5px * var(--hud-fs, 1)); color: color-mix(in srgb, currentColor 82%, var(--hud-grey, #8a8690)); }
+/* Шёпот курсивом — цветом записи, а не серым курсивом Таверны. */
+.hud-jv-blog .hud-jv-bl-post .hud-jv-mtext :is(em, i) { color: color-mix(in srgb, var(--jv-acc) 42%, var(--ink-hi, #fff)); }
+.dkl-lock { flex: none; width: 24px; height: 28px; overflow: visible; }
+.dkl-lock .arc { fill: none; stroke: color-mix(in srgb, var(--jv-acc) 22%, #b9b6c4); stroke-width: 3.2; stroke-linecap: round; } .dkl-lock .arc-h { fill: none; stroke: #fff; stroke-width: 1; stroke-linecap: round; }
+.dkl-lock .body { fill: color-mix(in srgb, var(--jv-acc) 72%, #6a5560); stroke: color-mix(in srgb, var(--jv-acc) 45%, #17101a); stroke-width: 1; } .dkl-lock .low { fill: color-mix(in srgb, var(--jv-acc) 48%, #1d141c); } .dkl-lock .hi { fill: none; stroke: rgba(255, 255, 255, .7); stroke-width: 1.2; stroke-linecap: round; } .dkl-lock .key { fill: #1c131a; }
+.dkl-lock :is(.arc, .arc-h) { transform-origin: 20px 15px; transition: transform .35s cubic-bezier(.2, 0, 0, 1); } .hud-jv-bl-hidden:not(.is-closed) .dkl-lock :is(.arc, .arc-h) { transform: translateY(-3px) rotate(24deg); }
+.hud-jv-blog .hud-jv-bl-hidden .txt { margin-top: 9px; line-height: 1.5; }
+.hud-jv-blog .hud-jv-bl-hidden .hint { font-family: inherit; font-size: calc(11.5px * var(--hud-fs, 1)); letter-spacing: .03em; text-transform: none; color: color-mix(in srgb, var(--jv-acc) 40%, var(--ink-hi, #fff)); }
+/* Строки «настроение» и «доступ» — пилюлями на пунктире. */
+.hud-jv-blog .hud-jv-bl-meta { gap: 7px; margin-top: 13px; padding: 0; border: 0; font-size: calc(12px * var(--hud-fs, 1)); }
+.hud-jv-blog .hud-jv-bl-meta div { align-items: center; gap: 4px 8px; }
+.hud-jv-blog .hud-jv-bl-meta dt { min-width: 0; font-size: calc(11.5px * var(--hud-fs, 1)); color: color-mix(in srgb, currentColor 76%, var(--hud-grey, #8a8690)); }
+.hud-jv-blog .hud-jv-bl-meta div::before { content: ''; order: 1; flex: 1 1 12px; height: 2px; background: radial-gradient(circle, color-mix(in srgb, var(--jv-acc) 60%, transparent) 0 .9px, transparent 1.3px) 0 0 / 6px 2px; }
+.hud-jv-blog .hud-jv-bl-meta dd { order: 2; flex: 0 1 auto; padding: 4px 11px 4px 8px; border-radius: 9px; line-height: 1.35; background: color-mix(in srgb, var(--jv-acc) 18%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15); }
+.hud-jv-blog .hud-jv-bl-meta dd .hud-v-ico { flex: none; width: 14px; height: 14px; }
+/* Низ: отрывной корешок — сердечко, закрытые комментарии и черновик. */
+.hud-jv-blog .hud-jv-bl-foot { gap: 7px 9px; margin: 13px -15px -12px; padding: 10px 15px 11px; font-size: calc(11.5px * var(--hud-fs, 1)); color: color-mix(in srgb, currentColor 84%, var(--hud-grey, #8a8690)); background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--jv-acc) 60%, transparent) 0 6px, transparent 6px 11px) 0 0 / 100% 1.5px no-repeat, linear-gradient(color-mix(in srgb, var(--jv-acc) 13%, transparent), color-mix(in srgb, var(--jv-acc) 5%, transparent)); }
+.hud-jv-blog .hud-jv-bl-foot .hud-v-ico { flex: none; width: 14px; height: 14px; } .hud-jv-blog .hud-jv-bl-foot > span:first-child .hud-v-ico { animation: dkl-lamp 1.4s ease-in-out infinite; }
+.hud-jv-blog .hud-jv-bl-foot > span > span { line-height: 1.35; } .hud-jv-blog .hud-jv-bl-foot .saved { flex: none; margin: 0 2px 0 0; }
+.hud-jv-blog .hud-jv-bl-foot > small { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 5px; font-size: inherit; }
+.dkl-draft { flex: none; width: 19px; height: 19px; } .dkl-draft path { fill: none; stroke-linecap: round; stroke-linejoin: round; } .dkl-draft .pg { fill: color-mix(in srgb, var(--jv-acc) 20%, transparent); stroke: currentColor; stroke-width: 1.3; } .dkl-draft .fd { stroke: currentColor; stroke-width: 1.1; }
+.dkl-draft .ln { stroke: color-mix(in srgb, var(--jv-acc) 75%, currentColor); stroke-width: 1.2; stroke-dasharray: 20; animation: dkl-write 3.4s ease-in-out infinite; } .dkl-draft .ok { stroke: #5fd38a; stroke-width: 2.4; }
+@keyframes dkl-pen { 0%, 100% { translate: 0 0; } 45% { translate: -60px 1px; } 55% { translate: -60px -3px; } }
+@keyframes dkl-write { 0%, 100% { stroke-dashoffset: 0; } 50% { stroke-dashoffset: 20; } 51% { stroke-dashoffset: -20; } }
+@keyframes dkl-lamp { 50% { scale: 1.25; } }
+@container (max-width: 250px) { .hud-jv-blog .hud-jv-bl-head .priv { margin-left: 0; } .hud-jv-blog .hud-jv-bl-foot > small { margin-inline-start: 0; gap: 4px; line-height: 1.3; } .hud-jv-blog .hud-jv-bl-hidden .bar b { flex: 1 1 70px; min-width: 0; line-height: 1.3; } .hud-jv-blog .hud-jv-bl-hidden .bar small { margin-inline-start: 33px; } .hud-jv-blog .hud-jv-bl-hidden .hint { line-height: 1.35; } }
+@media (prefers-reduced-motion: reduce) { .dkl-penline svg, .dkl-draft .ln, .hud-jv-blog .hud-jv-bl-foot .hud-v-ico { animation: none !important; } }
+
+/* =====================================================================
+   СНЫ · ЛОВЕЦ: ивовый обод в шнуре, бусины и роса на плетении, перья с
+   прожилками, лунный свет. Цвет сна (--dt) — прежний, подложка — от темы.
+   ===================================================================== */
+.hud-dv-catcher { container-type: inline-size; }
+/* Подложка вкладки: у ловца — ночь в цвет темы, у прочих видов прежняя (base.css). */
+.hud-dream-container.is-catcher { --sky: color-mix(in srgb, var(--hud-accent, #d96a8a) 24%, var(--hud-card-inner-color, #171522)); padding: 14px 12px; border-color: color-mix(in srgb, var(--hud-accent, #d96a8a) 34%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--sky) calc(24% + var(--hud-card-inner-alpha, 15%) * .6), transparent), color-mix(in srgb, var(--hud-accent, #d96a8a) 9%, transparent)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
+.hud-dream-container.is-catcher > .hud-dream-moon { color: color-mix(in srgb, var(--hud-accent, #d96a8a) 45%, var(--ink-hi, #fff)); text-shadow: none; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-dream-container.is-catcher { --sky: color-mix(in srgb, var(--hud-accent, #d96a8a) 12%, #fff); }
+.hud-dv-catch { --cord: color-mix(in srgb, var(--dt) 26%, #c9b9b4); --wood: color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, #6f5350); --dl-tx: var(--hud-text, #ece8f4); overflow: hidden; padding: 16px 17px 17px; border: 0; border-radius: 16px;
+  background: radial-gradient(75% 60% at 100% 0%, color-mix(in srgb, #dfe6ff 15%, transparent), transparent 70%), radial-gradient(80% 70% at 0% 0%, color-mix(in srgb, var(--dt) 18%, transparent), transparent 72%), color-mix(in srgb, color-mix(in srgb, var(--dt) 14%, var(--sky)) calc(20% + var(--hud-card-inner-alpha, 15%) * .6), transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dt) 32%, transparent), inset 0 1px 0 1px rgba(255, 255, 255, .1), 0 10px 20px -14px rgba(0, 0, 0, .8); }
+.dkl-moonlight { position: absolute; top: 7px; right: 9px; width: 46px; height: 46px; pointer-events: none; }
+.dkl-moonlight .m { fill: color-mix(in srgb, #f3ecd2 72%, var(--dt)); } .dkl-moonlight .s { fill: color-mix(in srgb, #fff 70%, var(--dt)); }
+.hud-dv-catch .hud-dv-hoop { width: 118px; margin: 4px 18px 6px 0; }
+.hud-dv-hoop .loop { fill: none; stroke: var(--cord); stroke-width: 1.6; }
+.hud-dv-hoop .ring { stroke: var(--wood); stroke-width: 5; } .hud-dv-hoop .ring-l { fill: none; stroke: color-mix(in srgb, var(--wood) 55%, #fff); stroke-width: .9; stroke-dasharray: 60 170; stroke-dashoffset: -118; } .hud-dv-hoop .wrap { stroke: var(--cord); stroke-width: 5.2; stroke-dasharray: 2.6 4.27; opacity: .95; }
+.hud-dv-hoop .web { stroke-width: .85; opacity: 1; }
+.hud-dv-hoop .lash { fill: var(--cord); stroke: var(--wood); stroke-width: .7; } .hud-dv-hoop .gem { fill: var(--dt); stroke: color-mix(in srgb, var(--dt) 40%, #150f18); stroke-width: .6; } .hud-dv-hoop .gem.g1 { fill: color-mix(in srgb, var(--hud-accent, #d96a8a) 80%, #fff); } .hud-dv-hoop .gem-h { fill: #fff; }
+.hud-dv-hoop .dew { fill: #eef4ff; animation: dkl-dew 2.4s ease-in-out infinite; animation-delay: calc(var(--k) * -.5s); animation-play-state: paused; }
+.hud-dv-hoop .bead { filter: none; stroke: #fff; stroke-width: .9; } .hud-dv-hoop .knot circle { filter: none; }
+.hud-dv-catch .hud-dv-hang { margin-top: -7px; padding: 0 2%; } .hud-dv-catch .hud-dv-feather::before { height: 10px; width: 1.4px; background: var(--cord); } .hud-dv-catch .hud-dv-feather.f2::before { height: 20px; } .hud-dv-catch .hud-dv-feather:nth-child(n + 4)::before { height: 14px; }
+.hud-dv-catch .hud-dv-feather .hud-dv-bead { width: 18px; height: 18px; padding: 2.5px; background: radial-gradient(circle at 34% 28%, #fff, color-mix(in srgb, var(--dt) 78%, #fff) 45%, color-mix(in srgb, var(--dt) 80%, #2a1c28)); box-shadow: 0 0 0 1.2px var(--wood); }
+.hud-dv-catch .hud-dv-quill { width: 21px; height: 54px; margin-top: -2px; overflow: visible; }
+.hud-dv-catch .hud-dv-quill path { fill: none; stroke-linecap: round; stroke-width: .8; opacity: 1; }
+.hud-dv-catch .hud-dv-quill .vane { fill: color-mix(in srgb, var(--dt) 34%, #ece6e4); stroke: color-mix(in srgb, var(--dt) 45%, #3a2b35); } .hud-dv-catch .hud-dv-quill .tip { fill: color-mix(in srgb, var(--dt) 58%, #46324a); stroke: none; }
+.hud-dv-catch .hud-dv-quill .barb { stroke: color-mix(in srgb, var(--dt) 50%, #6a5563); stroke-width: .7; } .hud-dv-catch .hud-dv-quill .down { stroke: #fff; stroke-width: 1.1; } .hud-dv-catch .hud-dv-quill .shaft { stroke: color-mix(in srgb, var(--dt) 30%, #40303c); stroke-width: 1.1; }
+.hud-dv-catch.t-memory .hud-dv-hang { filter: none; }
+.hud-dv-catch.fx-active .dew { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) { .hud-dv-catch:hover .dew { animation-play-state: running; } }
+/* Текст: имя, рассказ с первой строкой-узелком, приговор ловца, образы и смысл. */
+.hud-dv-catch .hud-dv-head { min-height: 40px; padding-inline-end: 50px; font-size: calc(13.5px * var(--hud-fs, 1)); } .hud-dv-catch .hud-dv-face { width: 30px; height: 30px; font-family: inherit; font-size: calc(11px * var(--hud-fs, 1)); }
+.hud-dv-catch .hud-dv-type { font-family: inherit; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.5; padding: 2px 10px; letter-spacing: .02em; color: color-mix(in srgb, var(--dt) 52%, var(--dl-tx)); }
+.hud-dv-catch .hud-dv-tale { font-family: inherit; margin-top: 9px; color: var(--dl-tx); }
+.hud-dv-catch .hud-dv-verdict { display: flex; gap: 9px; margin: 11px 0 0; font-family: inherit; font-size: calc(12px * var(--hud-fs, 1)); color: color-mix(in srgb, var(--dt) 48%, var(--dl-tx)); }
+.hud-dv-catch .hud-dv-verdict::before { content: ''; flex: none; width: 26px; height: 8px; margin-top: .3em; background: radial-gradient(circle at 4px 4px, var(--dt) 0 2.6px, transparent 3px), radial-gradient(circle at 14px 4px, var(--cord) 0 1.8px, transparent 2.2px), radial-gradient(circle at 22px 4px, var(--dt) 0 1.4px, transparent 1.8px), linear-gradient(var(--cord), var(--cord)) 0 3.6px / 100% .9px no-repeat; }
+.hud-dv-catch .hud-dv-motifs { display: flow-root; margin-top: 9px; } .hud-dv-catch .hud-dv-motifs > span { margin: 0 6px 6px 0; padding: 3px 10px 3px 8px; border: 0; border-radius: 999px 6px 6px 999px; font-family: inherit; font-size: calc(11.5px * var(--hud-fs, 1)); color: color-mix(in srgb, var(--dt) 48%, var(--dl-tx)); background: color-mix(in srgb, var(--dt) 17%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dt) 38%, transparent); }
+.hud-dv-catch .hud-dv-note { transform: none; gap: 10px; margin-top: 12px; padding: 10px 13px; border: 0; border-radius: 12px; font-size: calc(13px * var(--hud-fs, 1)); color: var(--dl-tx); background: linear-gradient(100deg, color-mix(in srgb, var(--dt) 22%, transparent), color-mix(in srgb, var(--dt) 6%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dt) 28%, transparent), inset 0 1px 0 rgba(255, 255, 255, .1); }
+.hud-dv-catch .hud-dv-note > .hud-v-ico { width: 20px; height: 20px; color: color-mix(in srgb, var(--dt) 70%, var(--dl-tx)); } .hud-dv-catch .hud-dv-note small { font-family: inherit; font-size: calc(11.5px * var(--hud-fs, 1)); letter-spacing: .06em; text-transform: none; color: color-mix(in srgb, var(--dt) 55%, var(--dl-tx)); }
+@keyframes dkl-dew { 50% { opacity: .25; } }
+/* Узкая карточка: ловец висит сверху посередине, текст — во всю ширину под ним. */
+@container (max-width: 380px) { .hud-dv-catch { padding: 13px 13px 14px; } .hud-dv-catch .hud-dv-hoop { float: none; width: 112px; margin: 6px auto 10px; } .hud-dv-catch .hud-dv-head { padding-inline-end: 0; min-height: 0; } .hud-dv-catch .hud-dv-type { margin-left: 0; } }
+.hud-dv-catch .hud-dv-note > span { min-width: 0; overflow-wrap: break-word; }
+@container (max-width: 215px) { .hud-dv-catch { padding: 11px 11px 12px; } .hud-dv-catch .dkl-moonlight { width: 32px; height: 32px; top: 5px; right: 6px; } .hud-dv-catch .hud-dv-hoop { width: 100px; } .hud-dv-catch .hud-dv-note { flex-direction: column; gap: 4px; padding: 9px 11px; } .hud-dv-catch .hud-dv-note > .hud-v-ico { width: 17px; height: 17px; margin: 0; } }
+@media (prefers-reduced-motion: reduce) { .hud-dv-hoop .dew { animation: none !important; } }
+
+/* Светлые темы: арена и пост — светлые, цветные надписи темнее. */
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-cb:not(.hud-cb-alt) { --mt: color-mix(in srgb, var(--v-acc) 22%, #a29ba6); --mt-d: color-mix(in srgb, var(--v-acc) 26%, #7d747f); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .ar-face { fill: color-mix(in srgb, color-mix(in srgb, var(--v-acc) 9%, #fff) calc(58% + var(--hud-card-inner-alpha, 15%) * .4), transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-cb:not(.hud-cb-alt) .hud-cb-rings .ring-label { fill: #38222d; stroke: #fff6f9; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-cb:not(.hud-cb-alt) .hud-cb-rings .me-label { fill: #fff; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-cb:not(.hud-cb-alt) .hud-cb-later { color: color-mix(in srgb, #a5670f 45%, var(--ink-hi, #2a1620)); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-cb:not(.hud-cb-alt) .hud-cb-later.is-crash { color: color-mix(in srgb, #2f63a5 45%, var(--ink-hi, #2a1620)); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-jv-blog .hud-jv-bl-post { background: linear-gradient(165deg, color-mix(in srgb, var(--dm, #8899aa) 30%, transparent), color-mix(in srgb, var(--dm, #8899aa) 9%, transparent) 75%), var(--hud-nest, transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-jv-blog .hud-jv-bl-post::before { background: linear-gradient(color-mix(in srgb, var(--dm, #8899aa) 24%, transparent), transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-jv-blog :is(.priv, .hud-jv-bl-meta dd) { color: color-mix(in srgb, var(--jv-acc) 38%, var(--ink-hi, #2a1620)); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-dv-catch :is(.hud-dv-type, .hud-dv-motifs > span, .hud-dv-verdict, .hud-dv-note small) { color: color-mix(in srgb, var(--dt) 26%, var(--dl-tx)); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .dkl-moonlight .m { fill: color-mix(in srgb, #d9b54a 45%, var(--dt)); }
+
+/* ЗАПАСНЫЕ: слово модели не из словаря — свой узор, тон и метка, а не чужой знак. */
+.hud-life-item > .tk-z1 { background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .2) 0 2px, transparent 2px 8px), linear-gradient(180deg, rgba(255, 255, 255, .28), transparent 60%), var(--wc); }
+.hud-life-item > .tk-z2 { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .3) 0 3px, transparent 3px 9px), var(--wc); }
+.hud-life-item > .tk-z3 { background: radial-gradient(circle, rgba(255, 255, 255, .5) 1.3px, transparent 1.6px) 0 0 / 8px 8px, radial-gradient(circle, rgba(0, 0, 0, .24) 1.3px, transparent 1.6px) 4px 4px / 8px 8px, var(--wc); }
+.hud-life-item > .tk-z4 { background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 2px, transparent 2px 7px), repeating-linear-gradient(90deg, rgba(255, 255, 255, .24) 0 2px, transparent 2px 7px), var(--wc); }
+.hud-life .hud-life-item.dkl-w1 { --wc: color-mix(in srgb, var(--v-acc) 38%, #a7a0a6); }
+.hud-life .hud-life-item.dkl-w2 { --wc: color-mix(in srgb, var(--v-acc) 22%, #a3947f); }
+.hud-life .hud-life-item.dkl-w3 { --wc: color-mix(in srgb, var(--v-acc) 22%, #8b97a6); }
+.hud-life .hud-life-item.dkl-w4 { --wc: color-mix(in srgb, var(--v-acc) 22%, #93a08c); }
+.hud-cb-sil .w.is-near circle { stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 2.4 2; }
+.hud-cb .hud-cb-nerve .dkl-nv-own { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 2px 11px 2px 8px; border-radius: 7px; font-style: normal; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.3; color: var(--hud-text, inherit); overflow-wrap: anywhere; background: color-mix(in srgb, var(--v-acc, #b8b3bd) 20%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--v-acc, #b8b3bd) 55%, transparent); }
+.hud-cb .hud-cb-nerve .dkl-nv-own svg { flex: none; width: 15px; height: 15px; }
+
+/* Крупный шрифт в узкой карточке: слово, которому тесно рядом с рисунком, уходит под него целиком. */
+@container (max-width: 250px) {
+  .hud-life .hud-life-gauges.is-rings { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(66px, calc(66px * var(--hud-fs, 1)))), 1fr)); }
+  .hud-life .hud-life-gauges.is-rings .hud-life-gauge { min-width: 0; }
+  .is-strip .hud-life-day-ticks { font-size: min(calc(11px * var(--hud-fs, 1)), 14px); height: calc(24px + 8px * var(--hud-fs, 1)); }
+  .is-strip .hud-life-day-ticks .hud-life-day-tick.is-now { top: 15px; font-size: calc(11px * var(--hud-fs, 1)); }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-people li { display: flex; flex-wrap: wrap; align-items: center; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-people li > b { flex: 1 1 auto; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-people li > small { flex: 1 0 100%; order: 1; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-weapon { display: flow-root; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-weapon > .dkl-arm { float: left; margin: 0 9px 4px 0; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-weapon > :is(b, small) { display: block; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-weapon > small { margin-top: 3px; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-hidden svg { flex: none; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-blood { display: flex; flex-wrap: wrap; justify-content: space-between; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-blood i { order: 1; flex: 1 0 100%; }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-chase { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-track { min-width: 0; font-size: min(calc(11px * var(--hud-fs, 1)), 15px); }
+  .hud-cb:not(.hud-cb-alt) .hud-cb-chase p span { min-width: 0; overflow-wrap: break-word; }
+}
+@container (max-width: 210px) {
+  .hud-kid-care .ms-track .dkl-trail ~ u { font-size: min(calc(11px * var(--hud-fs, 1)), 14px); }
+}
+@container (max-width: 190px) {
+  .hud-kid-care .norms > div:has(> .dkl-care) { display: flex; flex-wrap: wrap; }
+  .hud-kid-care .norms > div > dt { flex: 0 1 auto; }
+  .hud-kid-care .norms > div > dd { flex: 1 0 100%; }
+}
+@container (max-width: 215px) {
+  .hud-dv-catch .hud-dv-note { padding-inline: 9px; } .hud-dv-catch .hud-dv-note > span { width: 100%; }
+  /* Крупному шрифту здесь есть предел: длинное слово должно встать в строку целиком. */
+  .hud-dv-catch .hud-dv-tale { overflow-wrap: break-word; font-size: min(calc(14px * var(--hud-fs, 1)), 21px); }
+  .hud-dv-catch .hud-dv-note { font-size: min(calc(13px * var(--hud-fs, 1)), 19px); }
+}
+@container (max-width: 230px) {
+  .hud-life .hud-life-items:not(.is-capped-x) .dkl-info { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .hud-life .hud-life-items:not(.is-capped-x) .dkl-info b { overflow-wrap: break-word; font-size: min(calc(12.5px * var(--hud-fs, 1)), 17px); max-width: 100%; }
+}

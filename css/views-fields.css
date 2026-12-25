@@ -368,23 +368,7 @@
   .hud-f-looks.is-profile dt::after { display: none; }
 }
 
-/* Скетчбук */
-.hud-f-looks.is-sketch .pad {
-  position: relative; padding: 22px 16px 22px; border-radius: 4px 4px 8px 8px;
-  background: var(--glass-sheen), linear-gradient(var(--f-paper-rule) 1px, transparent 1px) 0 0 / 14px 14px, linear-gradient(90deg, var(--f-paper-rule) 1px, transparent 1px) 0 0 / 14px 14px, var(--f-glass);
-  background-blend-mode: normal; box-shadow: inset 0 0 0 1px var(--f-paper-edge), var(--f-shadow);
-}
-.hud-f-looks.is-sketch .pad::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--f-paper); opacity: .55; pointer-events: none; }
-.hud-f-looks.is-sketch .spiral { position: absolute; left: 10px; right: 10px; top: -6px; height: 16px; z-index: 1;
-  background: radial-gradient(circle at 50% 70%, transparent 3px, color-mix(in srgb, var(--t-acc) 20%, #8a8a94) 3.4px 4.6px, transparent 5px) 0 0 / 16px 16px repeat-x; }
-.hud-f-looks.is-sketch .notes { position: relative; list-style: none; margin: 0; padding: 0; font: 1.02em/1.5 var(--f-hand); display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--f-pen); }
-.hud-f-looks.is-sketch .notes li { position: relative; padding-bottom: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--t-acc) 55%, transparent), transparent) bottom left / 80% 1px no-repeat; }
-.hud-f-looks.is-sketch .notes i { font-style: normal; color: var(--t-acc); margin-right: 4px; }
-.hud-f-looks.is-sketch .pencil { position: absolute; right: 10px; bottom: -6px; width: 84px; height: 14px; transform: rotate(-8deg); filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); transition: transform .4s; }
-@media (hover: hover) and (pointer: fine) { .hud-f-looks.is-sketch:hover .pencil { transform: rotate(-14deg) translate(-8px, -2px); } }
-.hud-f-looks.is-sketch .pencil .wood { fill: color-mix(in srgb, var(--t-acc) 45%, #f0b43a); }
-.hud-f-looks.is-sketch .pencil .tip { fill: #e8c79a; } .hud-f-looks.is-sketch .pencil .lead { fill: #333; }
-.hud-f-looks.is-sketch .pencil .band { fill: #c0c0c8; } .hud-f-looks.is-sketch .pencil .eraser { fill: color-mix(in srgb, var(--t-acc) 30%, #f08aa0); }
+/* Скетчбук — css/decor-card.css */
 
 /* ================================= РОЛЬ ================================== */
 
@@ -465,12 +449,7 @@
 }
 
 /* ================================ ТЕЛО ==================================== */
-.hud-f-body { display: flex; align-items: flex-start; gap: 12px; }
-.hud-f-fig { flex: none; width: 30px; height: 34px; margin-top: 2px; fill: color-mix(in srgb, var(--t-acc) 55%, transparent); filter: drop-shadow(0 0 6px var(--v-glow)); }
-.hud-f-body ul { list-style: none; margin: 0; padding: 0 0 0 14px; flex: 1; min-width: 0; position: relative; border-left: 1.5px dashed color-mix(in srgb, var(--t-acc) 45%, transparent); }
-.hud-f-body li { position: relative; padding: 2px 0; }
-.hud-f-body li::before { content: ''; position: absolute; left: -19px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--t-acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--t-acc) 18%, transparent), 0 0 8px var(--v-glow); }
-.hud-body-merged .hud-f-body + * { margin-top: 12px; }
+/* Фигурка и пилюли ощущений — css/decor-card.css */
 
 /* ============================== ФИЗИОЛОГИЯ =============================== */
 
@@ -630,17 +609,7 @@
 
 /* ================================ МЕСТО =================================== */
 
-/* Линия метро */
-/* Отступ слева и снизу — под ореол «вы здесь» (пульс 14px): лента бывает с прокруткой и обрезала его по своему краю. */
-.hud-f-place.is-crumbs .line { list-style: none; margin: 0; padding: 4px 0 16px 18px; position: relative; display: flex; flex-direction: column; gap: 10px; }
-.hud-f-place.is-crumbs .line::before { content: ''; position: absolute; left: 25px; top: 12px; bottom: 26px; width: 6px; border-radius: 3px; background: linear-gradient(180deg, color-mix(in srgb, var(--t-acc) 40%, transparent), var(--t-acc)); }
-.hud-f-place.is-crumbs li { position: relative; display: flex; align-items: center; gap: 12px; }
-.hud-f-place.is-crumbs .st { flex: none; position: relative; width: 20px; height: 20px; border-radius: 50%; background: var(--f-paper); border: 4px solid color-mix(in srgb, var(--t-acc) 80%, #000); box-sizing: border-box; z-index: 1; }
-.hud-f-place.is-crumbs li > span { display: flex; flex-direction: column; font-size: .92em; }
-.hud-f-place.is-crumbs .is-here .st { width: 26px; height: 26px; margin-left: -3px; border-color: var(--t-acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--t-acc) 25%, transparent), 0 0 12px var(--t-acc); }
-.hud-f-place.is-crumbs .is-here > span { font-weight: 800; font-size: 1em; color: var(--f-ink); }
-.hud-f-place.is-crumbs .is-here small { font-size: .66em; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--f-soft); }
-.hud-f-place.is-crumbs .is-start > span { opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
+/* Линия метро — css/decor-card.css */
 
 /* Ключ с биркой */
 .hud-f-place.is-pin { display: flex; align-items: center; gap: 0; padding: 6px 0; }
@@ -892,22 +861,7 @@
 .hud-f-exp.is-photos figcaption b { display: block; font-weight: 400; font-size: 1.12em; color: var(--f-pen); }
 .hud-f-exp.is-photos .date { position: absolute; right: 12px; top: 12px; font: 700 .62em var(--f-mono); color: #ff8a3a; text-shadow: 0 0 3px #ff8a3a; letter-spacing: .1em; }
 
-/* Стрелочный перевод */
-.hud-f-exp.is-arrow { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; align-items: stretch; }
-.hud-f-exp.is-arrow .rail { width: 84px; height: 104px; align-self: center; }
-.hud-f-exp.is-arrow .ties { stroke: color-mix(in srgb, currentColor 30%, transparent); stroke-width: 2.4; }
-.hud-f-exp.is-arrow .track, .hud-f-exp.is-arrow .live { fill: none; stroke: var(--t-acc); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 4px var(--t-acc)); }
-.hud-f-exp.is-arrow .ghost { fill: none; stroke: color-mix(in srgb, currentColor 30%, transparent); stroke-width: 2; stroke-dasharray: 4 4; }
-.hud-f-exp.is-arrow .x { stroke: #e04848; stroke-width: 2.4; stroke-linecap: round; }
-.hud-f-exp.is-arrow .lever circle { fill: var(--f-inset); stroke: var(--t-acc); stroke-width: 1.4; }
-.hud-f-exp.is-arrow .lever path { stroke: color-mix(in srgb, currentColor 60%, transparent); stroke-width: 2; stroke-linecap: round; }
-.hud-f-exp.is-arrow .ends { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-.hud-f-exp.is-arrow .ends p { padding: 7px 12px; border-radius: 10px; }
-.hud-f-exp.is-arrow .ends small { display: block; font-size: .64em; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-.hud-f-exp.is-arrow .was small { color: inherit; }
-.hud-f-exp.is-arrow .was { opacity: 1; color: color-mix(in srgb, currentColor 62%, var(--hud-grey, #8a8690)); text-decoration: line-through; text-decoration-color: rgba(224,72,72,.6); border: 1px dashed color-mix(in srgb, currentColor 25%, transparent); }
-.hud-f-exp.is-arrow .is { font-weight: 600; background: var(--f-inset); box-shadow: inset 3px 0 0 var(--t-acc), inset 0 0 0 1px var(--f-inset-line), 0 0 16px -8px var(--t-acc); }
-.hud-f-exp.is-arrow .is small { color: var(--f-ink); }
+/* Поворот — css/decor-card.css */
 
 /* ================================= ЦЕЛИ =================================== */
 
@@ -969,7 +923,7 @@
 .hud-f-goals.is-target .in:has(li:not(.is-closed)) .dart { opacity: .3; }
 .hud-f-goals.is-target :is(.in:has(li.d0:not(.is-closed)) .dart.d0, .in:has(li.d1:not(.is-closed)) .dart.d1, .in:has(li.d2:not(.is-closed)) .dart.d2, .in:has(li.d3:not(.is-closed)) .dart.d3, .in:has(li.d4:not(.is-closed)) .dart.d4) { opacity: 1; filter: drop-shadow(0 0 5px var(--pero)); }
 /* Узко: мишень сверху по центру, цели под ней на всю ширину. */
-@container (max-width: 399.900px) {
+@container (max-width: 479.900px) {
   .hud-f-goals.is-target .in { flex-direction: column; align-items: stretch; gap: 12px; }
   .hud-f-goals.is-target .board { align-self: center; width: min(100%, 236px); }
 }
@@ -1091,15 +1045,7 @@
 
 /* ============================== ФЛАГ-МОНИТОР ============================== */
 
-/* Лист в клетку */
-.hud-f-flags.is-checklist .grid { padding: 10px 14px 12px; border-radius: 6px; color: var(--f-paper-ink);
-  background: var(--glass-sheen), linear-gradient(var(--f-paper-rule) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, var(--f-paper-rule) 1px, transparent 1px) 0 0 / 16px 16px, var(--f-glass);
-  box-shadow: inset 0 0 0 1px var(--f-paper-edge), var(--f-shadow); }
-.hud-f-flags.is-checklist .ttl { display: block; margin-bottom: 4px; font: 700 1.1em var(--f-hand); color: var(--f-pen); }
-.hud-f-flags.is-checklist ul { list-style: none; margin: 0; padding: 0; }
-.hud-f-flags.is-checklist li { display: flex; align-items: flex-start; gap: 9px; padding: 4px 0; font: .98em/1.4 var(--f-hand); }
-.hud-f-flags.is-checklist .box { flex: none; width: 18px; height: 18px; margin-top: 2px; fill: none; stroke: var(--f-pen); stroke-width: 1.4; stroke-linejoin: round; }
-.hud-f-flags.is-checklist mark { color: inherit; padding: 1px 4px; border-radius: 3px 8px 4px 9px; background: color-mix(in srgb, var(--t-acc) 26%, transparent); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Чек-лист: лист в клетку — css/decor-card.css */
 
 /* Доска детектива */
 .hud-f-flags.is-pins { --cork: color-mix(in srgb, var(--t-acc) 18%, #6e4a2c); container: hud-pins / inline-size; hyphens: auto; }
@@ -1463,7 +1409,6 @@
   .hud-f-phys.is-bubbles .is-long .film::before { animation: none; }
   .hud-f-phys.is-bubbles .orb { animation: hud-f-float 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -.6s); }
   .hud-f-phys.is-readout .cross { animation: hud-f-aim 3s ease-in-out infinite; }
-  .hud-f-place.is-crumbs .is-here .st { animation: hud-f-ping 1.6s ease-out infinite; }
   .hud-f-place.is-pin .tag { animation: hud-f-swing 3.4s ease-in-out infinite; transform-origin: 0 50%; }
   .hud-f-place.is-sign .stamp { animation: hud-f-float 3s ease-in-out infinite; }
   .hud-f-status.is-badge :is(.on, .who em i) { animation: hud-f-online 1.6s ease-out infinite; }
@@ -1485,7 +1430,6 @@
   .hud-f-exp.is-split .is-down .rn { animation: hud-f-rain .7s linear infinite; }
   .hud-f-exp.is-photos .bolt { animation: hud-f-flash 2.4s linear infinite; }
   .hud-f-exp.is-photos .rain path { animation: hud-f-rain .9s linear infinite; }
-  .hud-f-exp.is-arrow .live { stroke-dasharray: 8 4; animation: hud-f-run 1s linear infinite; }
   .hud-f-goals.is-ladder .flag .cloth { animation: hud-f-flag 1.2s ease-in-out infinite alternate; }
   .hud-f-goals.is-target .dart { animation: hud-f-quiver 2.4s ease-out infinite; animation-delay: calc(var(--i) * .5s); }
   /* Нажатая цель: её стрела вздрагивает один раз, и без наведения. */
@@ -1497,7 +1441,6 @@
   .hud-f-lines.is-script .wave i { animation: hud-f-bar 1.1s ease-in-out infinite; animation-delay: calc(var(--v) * -1s); }
   .hud-f-lines.is-subtitles .bokeh i { animation: hud-f-float 4s ease-in-out infinite; }
   .hud-f-lines.is-subtitles .subs p { animation: hud-f-sub 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * 1.2s); }
-  .hud-f-body li::before { animation: hud-f-pop 1.8s ease-in-out infinite; animation-delay: calc(var(--i) * .25s); }
 }
 @keyframes hud-f-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 @keyframes hud-f-turn { to { transform: rotate(360deg); } }
@@ -1516,7 +1459,6 @@
 @keyframes hud-f-rise { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-34px); opacity: 0; } }
 @keyframes hud-f-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes hud-f-aim { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(-6px, 20px); } 66% { transform: translate(5px, 34px); } }
-@keyframes hud-f-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--t-acc) 70%, transparent), 0 0 12px var(--t-acc); } 100% { box-shadow: 0 0 0 14px transparent, 0 0 12px var(--t-acc); } }
 @keyframes hud-f-online { 0% { box-shadow: 0 0 0 0 rgba(58,208,107,.7); } 100% { box-shadow: 0 0 0 8px transparent; } }
 @keyframes hud-f-neon { 0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; } 20%, 24%, 55% { opacity: .45; } }
 @keyframes hud-f-roll { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(14deg) scale(1.06); } }

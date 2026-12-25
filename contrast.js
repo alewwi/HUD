@@ -143,6 +143,32 @@ export function фоныКарточки({ cardBgStart, cardBgEnd, cardBgAlpha }
   return [cardBgStart, cardBgEnd].map(разобратьЦвет).filter(Boolean).map(c => вHex(наложить({ ...c, a: c.a * альфа }, низ)));
 }
 
+/**
+ * Фон плашек внутри карточки: их цвет поверх карточки и, у тонированного стекла
+ * (css/themes.css, .hud-glass-tinted), слой акцента сверху. Он заметно сдвигает
+ * фон, и надпись, читаемая на карточке, на плашке бледнела.
+ * Плашка другой светлоты, чем карточка (тёмная на светлой), в счёт не идёт:
+ * один цвет обеим не подобрать.
+ */
+export function фоныПлашек(s = {}, подложка = ПОДЛОЖКА_ТЁМНАЯ) {
+  const карточка = фоныКарточки(s, подложка).map(разобратьЦвет);
+  if (!карточка.length) return [];
+  const альфа = Math.max(0, Math.min(100, Number(s.infoBlockBgAlpha ?? 100) || 0)) / 100;
+  const свои = [s.infoBlockBgStart, s.infoBlockBgEnd].map(разобратьЦвет);
+  const светлая = (ф) => яркость(ф) > 0.18;
+  const акцент = s.glassType === 'tinted' ? разобратьЦвет(s.accentColor || '#de859f') : null;
+  return карточка.map((низ, i) => {
+    let ф = свои[i] ? наложить({ ...свои[i], a: свои[i].a * альфа }, низ) : низ;
+    if (акцент) {
+      const o = вOklch(акцент);
+      const тон = светлая(низ) ? { ...акцент, a: .24 } : { ...изOklch({ ...o, L: Math.max(.34, Math.min(.5, o.L)) }), a: .32 };
+      // Второй слой — свечение у края плашки: подпись стоит как раз там.
+      ф = наложить({ ...акцент, a: .18 }, наложить(тон, ф));
+    }
+    return светлая(ф) === светлая(низ) ? вHex(ф) : null;
+  }).filter(Boolean);
+}
+
 /** Худший контраст цвета к любому из фонов. */
 export function худшийКонтраст(цвет, фоны) {
   const к = (фоны || []).map(ф => контраст(цвет, ф)).filter(Number.isFinite);
@@ -209,11 +235,11 @@ export function подложкаЧата(замер) {
 }
 
 const кэш = new Map();
-/** Подбор для пары «цвет ↔ фон карточки из настроек»; кэш по паре. */
+/** Подбор для пары «цвет ↔ фон карточки и её плашек из настроек»; кэш по паре. */
 export function текстНаКарточке(цвет, s, подложка = подложкаЧата()) {
-  const ключ = [цвет, s.cardBgStart, s.cardBgEnd, s.cardBgAlpha, подложка].join('|');
+  const ключ = [цвет, s.cardBgStart, s.cardBgEnd, s.cardBgAlpha, s.infoBlockBgStart, s.infoBlockBgEnd, s.infoBlockBgAlpha, s.glassType === 'tinted' ? s.accentColor : '', s.glassType, подложка].join('|');
   if (кэш.has(ключ)) return кэш.get(ключ);
-  const р = подобратьКФонам(цвет, фоныКарточки(s, подложка));
+  const р = подобратьКФонам(цвет, [...фоныКарточки(s, подложка), ...фоныПлашек(s, подложка)]);
   р.темнее = р.подправлен && яркость(р.цвет) < яркость(цвет);
   if (кэш.size > 200) кэш.clear();
   кэш.set(ключ, р);

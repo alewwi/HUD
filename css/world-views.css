@@ -447,7 +447,8 @@
   background: radial-gradient(color-mix(in oklab, var(--ink) 7%, transparent) 1px, transparent 1.3px) 0 0 / 3px 3px, linear-gradient(180deg, var(--hud-paper), var(--hud-paper-2));
   box-shadow: 0 10px 20px -12px #000; }
 .hud-wv.is-classified header { text-align: center; padding: 5px 0; margin-bottom: 8px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); font: 900 1em/1.1 'Arial Narrow', Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
-.hud-wv.is-classified .cols { columns: 2 160px; column-gap: 14px; column-rule: 1px solid var(--hud-paper-line); }
+/* Сеткой, а не газетными колонками: у свёрнутого списка с потолком лишнее уезжало вбок, за край листа. */
+.hud-wv.is-classified .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 0 14px; align-items: start; }
 .hud-wv.is-classified section { break-inside: avoid; margin-bottom: 8px; padding-bottom: 6px; border: 1px solid var(--ink); }
 .hud-wv.is-classified h5 { margin-bottom: 4px; padding: 4px 6px; background: var(--ink); color: var(--hud-paper); font: 800 .64em/1 Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
 .hud-wv.is-classified p { padding: 2px 7px; font-size: .84em; line-height: 1.3; text-align: justify; hyphens: auto; overflow-wrap: anywhere; }

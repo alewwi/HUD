@@ -35,11 +35,23 @@ for (const с of ['hud-vp-redact', 'hud-vp-blind', 'hud-vp-puzzle', 'hud-ob-bead
   проверить(`${с}: длинный список сворачивается`, все.includes('.' + с));
 
 // Длинные пилюли: эти списки в примере короткие, и потерю не было видно (23.91.18).
-for (const с of ['hud-list-clothes', 'hud-status-tags', 'wardrobe', 'about', 'board', 'era-seal', 'era-leech', 'is-target', 'is-readout', 'is-sensors', 'is-bubbles', 'hud-mis-list', 'hud-life-pills', 'hud-life-dreams', 'hud-ledger', 'fx-ledger', 'hud-map-list', 'hud-plc-rules', 'hud-life-wardrobe'])
+for (const с of ['hud-list-clothes', 'hud-status-tags', 'wardrobe', 'is-sketch', 'hud-f-body', 'is-crumbs', 'about', 'board', 'era-seal', 'era-leech', 'is-target', 'is-readout', 'is-sensors', 'is-bubbles', 'hud-mis-list', 'hud-life-pills', 'hud-life-dreams', 'hud-ledger', 'fx-ledger', 'hud-map-list', 'hud-plc-rules', 'hud-life-wardrobe'])
   проверить(`${с}: перечень с длинными записями сворачивается`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
+for (const с of ['hud-v-kgs', 'hud-life-meals', 'hud-weight', 'hud-sgrid']) проверить(`${с}: длинный перечень из живой игры сворачивается`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
+// Лента вбок, которую стили разложили рядами, ничего не прячет: такие списки обязаны стоять в ЗАПИСИ.
+const стили = ['views', 'misc', 'views-plus', 'views-fields', 'compact'].map(ф => читать(`css/${ф}.css`)).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+for (const [, селектор] of стили.matchAll(/([^{}]*\.is-capped-x\s*)\{[^}]*overflow: visible !important[^}]*\}/g)) for (const с of селектор.match(/\.hud-(?!os-card|trustmap|row)[\w-]+(?:\.is-(?!capped)[\w-]+)?/g) || [])
+  проверить(`${с}: разложен рядами — значит, сворачивается, а не «лента»`, все.includes(с));
 проверить('чужую кнопку «Ещё» внутренний список не убирает', /find\(x => x\.matches\('\.hud-cap-more\.is-inside'\)\)/.test(события));
 проверить('свёрнутый список начинается с первой записи, а не с середины', /\.is-cap-own\.is-cap-col \{ justify-content: flex-start !important; \}/.test(читать('css/compact.css')));
 проверить('список на скрытой вкладке не трогаем', /if \(!п\.виден && \(п\.свой \|\| с\.classList\.contains\('is-capped'\)/.test(события));
+
+for (const с of ['chapel', 'keyrack', 'tribunal', 'map-key', 'authority', 'pw-d-legend', 'hud-sti-list'])
+  проверить(`${с}: старина, чары и бланк анализа сворачиваются`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
+for (const с of ['hud-bt-sheet', 'hud-v-tickets', 'hud-overheard', 'hud-dream-container', 'hud-dv', 'hud-vp-doors', 'hud-vp-bubbles', 'manor', 'vigil-notes'])
+  проверить(`${с}: сворачивается после трёх записей`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
+for (const с of ['hud-cb-people', 'hud-cb-list'])
+  проверить(`${с}: бойцы, раны, оружие и адреналин боя сворачиваются`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
 
 // querySelectorAll с :has в старом WebView бросает ошибку, и не сворачивалось бы ничего.
 проверить('в таблице сворачивания нет :has', !/:has\(/.test(все));

@@ -7,12 +7,12 @@
 // Правила видимости UI намеренно не трогаются: пустые NSFW-значения
 // остаются скрываемыми.
 
-import { settings } from './settings.js?v=23.91.19';
-import { mapKey } from './utils.js?v=23.91.19';
-import { mergeCharacterRecords } from './render/relations-graph.js?v=23.91.19';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.91.19';
-import { сценаПоРусски } from './scene-ru.js?v=23.91.19';
-import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.91.19';
+import { settings } from './settings.js?v=23.91.20';
+import { mapKey } from './utils.js?v=23.91.20';
+import { mergeCharacterRecords } from './render/relations-graph.js?v=23.91.20';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.91.20';
+import { сценаПоРусски } from './scene-ru.js?v=23.91.20';
+import { развернутьКоды, безNCвПамяти, строкаМаршрута, строкаПрогноза, строкаГороскопа, строкаСообщения, настроениеТела, настроениеДневника, уровеньСекрета, огласкаСекрета, видСобытия, фазаБлизости } from './codes.js?v=23.91.20';
 
 // Fixed schema defaults. This repairs omitted non-NSFW keys after generation.
 // UI visibility rules are intentionally left intact: empty NSFW values remain hideable.
@@ -528,7 +528,7 @@ export function normalizeJSONData(parsed) {
       const rows = (Array.isArray(v) ? v : typeof v === 'string' ? [v] : [])
         .map(x => (x && typeof x === 'object' ? Object.values(x).map(toStr).join(' | ') : toStr(x)).trim())
         .filter(x => x && valid(x) && !/^nc$/i.test(x) && !/^\[.*\]$/.test(x) && x.includes('|'))
-        .map(x => x.split('|').map(y => y.trim())).slice(0, 8);
+        .map(x => x.split('|').map(y => y.trim()));
       if (rows.length) out[k] = rows;
     }
     return out;

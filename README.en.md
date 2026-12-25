@@ -765,8 +765,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.19**
+The latest version is **23.91.20**
 
+- About fifty block views are decorated and take theme colours and glass from “Customization”. A pressed pill rises alone, and the bell opens the right list and outlines the record.
 - Trust and scars are more truthful: old friends do not start as strangers, false scars go away by themselves, and a Chekhov’s gun appears only for the person whose move it is.
 - Long lists fold in every block view: you see three records, and the rest is under the “More” button. Every sensation in “Physiology” has its own pill.
 - Your persona’s age and appearance are no longer shown twice on the card.

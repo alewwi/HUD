@@ -25,7 +25,7 @@
 .hud-os-card .is-cap-own.is-cap-col > * { flex-shrink: 0; }
 /* Список стоял по центру (показания тепловизора) — под потолком первые записи уезжали
    выше края, и видно было с третьей. Свёрнутый всегда начинается с первой. */
-.hud-os-card .is-cap-own { align-content: flex-start !important; }
+.hud-os-card .is-cap-own { align-content: flex-start !important; grid-auto-rows: max-content; }
 .hud-os-card .is-cap-own.is-cap-col { justify-content: flex-start !important; }
 /* Кружки и подсветка строки выступают за край списка: потолок их не режет. */
 .hud-os-card .is-cap-own:is(.era-band, .hud-wv .notes) { margin-inline: -8px; padding-inline: 8px; }
@@ -76,6 +76,8 @@
 .hud-os-card .is-capped-x.hud-v-bm-legend li > .hud-v-mini-bar { grid-row: 2; grid-column: 1 / -1; }
 .hud-os-card .is-capped-x {
   display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: flex-start;
+  /* Строка поля не растягивает детей: лента «Доверия» вставала шире строки, и последнюю карточку срезало край. */
+  min-width: 0; max-width: 100%;
   gap: 10px; overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
   /* Потолок 140px у .hud-vertical-container — для прокрутки вниз; в ленте
      вбок прокрутки вниз нет, и высокие визитки «Отношений» обрезались. */
@@ -84,6 +86,8 @@
   scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--hud-accent, #c31f38) 45%, transparent) transparent;
   -webkit-mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
 }
+/* Длинное слово в узкой карточке переносится по слогам, а не рвётся посреди. */
+.hud-os-card .is-capped-x > * { hyphens: auto; hyphenate-limit-chars: 10 4 4; }
 /* Не уже 125px: в узкой карточке широкого окна треть — это 90px, и в
    карточке секрета пропадал статус «НЕ РАСКРЫТ». Там — две в ряд. С 415px
    карточки видно три целиком и краешек четвёртой. */
@@ -118,6 +122,9 @@
    чуть мельче; у записи памяти «✚» уходит в угол, а не отнимает у текста
    колонку: с отступом под него тексту оставалось 85px из 160. */
 .hud-os-card .is-capped-x .hud-pill-label { letter-spacing: 0 !important; font-size: .84em !important; }
+/* «Разрешить «Симпатия»» в узкой карточке ленты — в две строки, а не «Разрешит…». */
+.hud-os-card .is-capped-x .hud-tst-up { padding: 4px 6px; gap: 4px; border-radius: 10px; }
+.hud-os-card .is-capped-x .hud-tst-up span { white-space: normal; overflow: visible; overflow-wrap: normal; word-break: normal; letter-spacing: 0; text-align: start; line-height: 1.2; }
 .hud-os-card .is-capped-x > .hud-lore-item { position: relative; padding-right: 14px !important; }
 .hud-os-card .is-capped-x > .hud-lore-item .hud-remember { position: absolute; top: 6px; right: 5px; }
 .hud-os-card .is-capped-x > .hud-lore-item .hud-lore-text { padding-right: 12px; }
@@ -629,3 +636,5 @@
   .hud-os-card .hud-header:not(.has-banner):not(.is-visit) .hud-title { overflow-wrap: break-word; word-break: normal; }
 } }
 /* cq ↑ */
+/* Узкие подписи: длинное слово переносится по слогам, а не рвётся посреди. */
+.hud-os-card :is(.hud-heat-cloth, .hud-heat-organ, .hud-cb-people li, .hud-horo-card, .hud-v-note, .hud-v-tickets) { hyphens: auto; overflow-wrap: break-word; }

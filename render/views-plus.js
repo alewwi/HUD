@@ -6,10 +6,11 @@
 // прежний, его рисуют сами блоки; здесь только новые. Данные те же —
 // модель ничего нового не пишет. Оформление — css/views-plus.css.
 
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.19';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.19';
-import { ико } from './view-icons.js?v=23.91.19';
-import { шовНиткой } from './views-scenes.js?v=23.91.19';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.20';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.20';
+import { ико } from './view-icons.js?v=23.91.20';
+import { шовНиткой } from './views-scenes.js?v=23.91.20';
+import { ВЕНЗЕЛЬ, УГОЛКИ, стрелаОбещания, оттискиОбещаний } from './decor-memory.js?v=23.91.20';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -105,12 +106,13 @@ export function видШрамов(шрамы, вид, кнопка = () => '', 
 const кнопкиОтвета = (п, да = 'Принять', нет = 'Отклонить') => `<button type="button" class="hud-vp-rsvp is-yes" data-hud-invite="${э(п.id)}" data-val="yes">${да}</button>`
   + `<button type="button" class="hud-vp-rsvp is-no" data-hud-invite="${э(п.id)}" data-val="no">${нет}</button>`;
 
-/** Пригласительная: плотная карточка с тиснением, рамкой и RSVP. */
+/** Пригласительная: плотная карточка в тиснёной рамке с уголками, перевязана
+ *  атласной лентой, на ней портрет; ответ — отрывной корешок с двумя клетками. */
 function приглашенияГравюра(все) {
-  return `<div class="hud-v hud-vp-engr-list">` + все.map(п => `<div class="hud-vp-engr"><span class="hud-vp-engr-orn" aria-hidden="true">❦</span>`
-    + `<small class="hud-vp-engr-eye">приглашение</small><span class="hud-vp-inv-face">${лицо(п.кто || '?')}</span><b class="hud-vp-engr-who">${э(п.кто)}</b><span class="hud-vp-engr-ask">просит вас быть</span>`
-    + `<p class="hud-vp-engr-what">${applyTooltips(п.что)}</p>${п.когда ? `<span class="hud-vp-engr-when">${э(п.когда)}</span>` : ''}`
-    + `<div class="hud-vp-engr-rsvp"><small>R.S.V.P.</small>${кнопкиОтвета(п, 'Приду', 'Не смогу')}</div></div>`).join('') + `</div>`;
+  return `<div class="hud-v hud-vp-engr-list">` + все.map(п => `<div class="hud-vp-engr mz-card">${УГОЛКИ}<div class="mz-inv"><div class="mz-sash"><i aria-hidden="true"></i><span class="hud-vp-inv-face">${лицо(п.кто || '?')}</span></div>`
+    + `<div class="mz-text">${ВЕНЗЕЛЬ}<small class="hud-vp-engr-eye">приглашение</small><b class="hud-vp-engr-who">${э(п.кто)}</b><span class="hud-vp-engr-ask">просит вас быть</span>`
+    + `<p class="hud-vp-engr-what">${applyTooltips(п.что)}</p>${п.когда ? `<span class="hud-vp-engr-when">${ико('calendar')}<span>${э(п.когда)}</span></span>` : ''}</div>`
+    + `<div class="hud-vp-engr-rsvp"><small>R.S.V.P.</small>${кнопкиОтвета(п, 'Приду', 'Не смогу')}</div></div></div>`).join('') + `</div>`;
 }
 
 /** Сургуч: конверт с клапаном и бечёвкой, печать с монограммой и потёками воска, письмо выглядывает снизу. */
@@ -378,10 +380,14 @@ function обещанияПары(о) {
     if (!пара) пары.push(пара = { ключ, от: п.от, кому: п.кому, список: [] });
     пара.список.push(п);
   }
-  return `<div class="hud-v hud-vp-pairs">` + пары.map(пара => `<div class="hud-vp-pair">`
-    + `<div class="hud-vp-pair-end">${лицо(пара.от || '?')}<small>${э(первое(пара.от))}</small></div>`
-    + `<div class="hud-vp-pair-lane"><i class="hud-vp-pair-arrow" aria-hidden="true"></i>${пара.список.map(п => `<span class="hud-vp-pair-pill is-${п.вид}" title="${э(п.слово)}${п.безСрока ? '' : ' · ' + э(п.срок)}">${applyTooltips(п.что || '…')}<small><span>${п.слово}</span>${п.безСрока ? '' : `<span> · </span><span>${э(п.срок)}</span>`}</small></span>`).join('')}</div>`
-    + `<div class="hud-vp-pair-end">${пара.кому ? лицо(пара.кому) + `<small>${э(первое(пара.кому))}</small>` : `<i class="hud-v-face hud-vp-pair-all" aria-hidden="true">${ико('hearts')}</i><small>всем</small>`}</div></div>`).join('') + `</div>`;
+  // Статус не из словаря («отложено») — запасной оттиск и само слово, а не «в силе».
+  const ряд = пары.flatMap(пара => пара.список), номера = оттискиОбещаний(ряд), оттиск = new Map(ряд.map((п, i) => [п, номера[i]]));
+  const слово = (п) => (оттиск.get(п) >= 0 ? п.статус : п.слово);
+  // Стрела от того, кто обещал, печать на ней — состояние (render/decor-memory.js); под ней само обещание.
+  return `<div class="hud-v hud-vp-pairs mz-pairs">` + пары.map(пара => `<div class="hud-vp-pair">`
+    + `<div class="hud-vp-pair-end is-from">${лицо(пара.от || '?')}<small title="${э(пара.от)}">${э(первое(пара.от))}</small></div>`
+    + `<div class="hud-vp-pair-lane">${пара.список.map(п => `<div class="mz-vow">${стрелаОбещания(п.вид, оттиск.get(п))}<span class="hud-vp-pair-pill is-${оттиск.get(п) >= 0 ? 'other' : п.вид}" title="${э(слово(п))}${п.безСрока ? '' : ' · ' + э(п.срок)}"><span class="mz-what">${applyTooltips(п.что || '…')}</span><small><span class="mz-state">${э(слово(п))}</span>${п.безСрока ? '' : `<span class="mz-due">${ико('calendar')}<span>${э(п.срок)}</span></span>`}</small></span></div>`).join('')}</div>`
+    + `<div class="hud-vp-pair-end is-to">${пара.кому ? лицо(пара.кому) + `<small title="${э(пара.кому)}">${э(первое(пара.кому))}</small>` : `<i class="hud-v-face hud-vp-pair-all" aria-hidden="true">${ико('hearts')}</i><small>всем</small>`}</div></div>`).join('') + `</div>`;
 }
 
 /** Цепь: каждое обещание — звено. Сдержано — золотое, в силе — стальное, просрочено — ржавое, нарушено — разорвано. */

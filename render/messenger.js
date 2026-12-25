@@ -6,21 +6,21 @@
 // Вынесено из phone.js: тот разросся до девятисот строк и держал в себе
 // разом мессенджер, кошелёк, календарь и сборку самого аппарата.
 
-import { escapeHtml, defeatWI, hudHashSeed, sanitizeText, адресДляCss } from '../utils.js?v=23.91.19';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.19';
-import { G_ICONS } from './icons.js?v=23.91.19';
-import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.91.19';
-import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.19';
-import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.91.19';
-import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.91.19';
-import { namesLikelySame } from '../names.js?v=23.91.19';
-import { settings } from '../settings.js?v=23.91.19';
-import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.19';
-import { фотоПоИмени } from '../avatars.js?v=23.91.19';
-import { чатСИгроком, ключЧерновика, адресФотоЗеркала, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата, ответОтложенНомера, ждётСПрошлых, строкаОтложено } from '../user-chat.js?v=23.91.19';
-import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.91.19';
-import { игрокДержит, рукаВкл } from '../phone-hand.js?v=23.91.19';
-import { пишемЧерезPhoneST, печатаетPhoneST } from '../phone-st-link.js?v=23.91.19';
+import { escapeHtml, defeatWI, hudHashSeed, sanitizeText, адресДляCss } from '../utils.js?v=23.91.20';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.20';
+import { G_ICONS } from './icons.js?v=23.91.20';
+import { собратьЛенту, непрочитанные, времяВСписке, разобратьСообщение, исходящееСообщение } from './msg-feed.js?v=23.91.20';
+import { avaFace, msgTimeOf, collectCounterparts, контактСНастоящимИменем, меткаЛожногоИмени, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.20';
+import { безШапокСообщения, заКадромHTML, файлСнимка } from './msg-parts.js?v=23.91.20';
+import { ключФонаЧата, обновитьФоныЧатов } from './phone-settings.js?v=23.91.20';
+import { namesLikelySame } from '../names.js?v=23.91.20';
+import { settings } from '../settings.js?v=23.91.20';
+import { getSafeUserName, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.20';
+import { фотоПоИмени } from '../avatars.js?v=23.91.20';
+import { чатСИгроком, ключЧерновика, адресФотоЗеркала, черновикИгрока, этоИгрок, именаИгрока, собеседникиЧата, ответОтложенНомера, ждётСПрошлых, строкаОтложено } from '../user-chat.js?v=23.91.20';
+import { телефонИгрокаЗдесь } from '../phone-owner.js?v=23.91.20';
+import { игрокДержит, рукаВкл } from '../phone-hand.js?v=23.91.20';
+import { пишемЧерезPhoneST, печатаетPhoneST } from '../phone-st-link.js?v=23.91.20';
 
 /**
  * Строка ввода чата с игроком (user-chat-ui.js): лицо игрока, «+», поле

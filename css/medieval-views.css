@@ -1284,7 +1284,7 @@
   cursor: pointer;
   list-style: none;
 }
-.hud-mv .tavern-notice strong { display: block; margin-top: 7px; font: 700 calc(19px * var(--hud-fs, 1))/1.25 var(--mv-f-head, 'Cormorant Garamond', Georgia, serif); text-wrap: pretty; }
+.hud-mv .tavern-notice strong { display: block; margin-top: 7px; font: 700 calc(19px * var(--hud-fs, 1))/1.25 var(--mv-f-head, 'Cormorant Garamond', Georgia, serif); text-wrap: pretty; hyphens: auto; overflow-wrap: break-word; }
 .hud-mv .tavern-notice strong::first-letter { font-size: 1.5em; line-height: 1; color: var(--tavern-red, #8a2f22); }
 .hud-mv .tavern-notice summary::-webkit-details-marker { display: none; }
 .hud-mv .tavern-notice summary::after {

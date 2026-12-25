@@ -10,6 +10,8 @@
 :is(.hud-dv .t-wish, .hud-dream-entry.t-wish) { --dt: #f2cf5b; --dt-bg: rgba(242, 207, 91, .09); }
 :is(.hud-dv .t-dream, .hud-dream-entry.t-dream) { --dt: #8fb2ff; --dt-bg: rgba(143, 178, 255, .09); }
 :is(.hud-dv .t-erotic, .hud-dream-entry.t-erotic) { --dt: #dc80b3; --dt-bg: rgba(220,128,179,.12); }
+/* Подложка «Снов» слушается ползунка «Плашки», как остальные; на светлой теме — прежняя. */
+:root:not(.hud-scheme-light, .hud-tavern-light) .hud-dream-container:not(.is-catcher) { --dv-a: calc(22% + var(--hud-card-inner-alpha, 15%) * .78); background: linear-gradient(135deg, color-mix(in srgb, #081e2d var(--dv-a), transparent), color-mix(in srgb, #0f172a var(--dv-a), transparent)); }
 .hud-dream-container .hud-dream-entry { border-left-color: var(--dt); background: var(--dt-bg); }
 .hud-dream-container .hud-dream-entry:is(.is-awake, :active) { background: color-mix(in srgb, var(--dt) 16%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--dt) 20%, transparent); }
 @media (hover: hover) and (pointer: fine) { .hud-dream-container .hud-dream-entry:hover { background: color-mix(in srgb, var(--dt) 16%, transparent); box-shadow: 0 0 15px color-mix(in srgb, var(--dt) 20%, transparent); } }
