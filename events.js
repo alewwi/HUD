@@ -16,42 +16,46 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.15-species.1';
-import { уверены } from './confirm-erase.js?v=23.91.15-species.1';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.15-species.1';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.91.15-species.1';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.15-species.1';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.15-species.1';
-import { прикрытьСырой } from './raw-guard.js?v=23.91.15-species.1';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.15-species.1';
-import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.15-species.1';
-import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.15-species.1';
-import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.15-species.1';
-import { кнопкиПузыря } from './render/messenger.js?v=23.91.15-species.1';
-import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.15-species.1';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.15-species.1';
-import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.15-species.1';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.15-species.1';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.15-species.1';
-import { общееДляЧата } from './chat-looks.js?v=23.91.15-species.1';
-import { полеВкл } from './deep-fields.js?v=23.91.15-species.1';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.15-species.1';
-import { живойШрифт } from './fonts.js?v=23.91.15-species.1';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.15-species.1';
-import { полныйПорядок } from './tabs-order.js?v=23.91.15-species.1';
-import { getWorldVotes } from './render/world.js?v=23.91.15-species.1';
-import { действиеМира } from './render/world-views.js?v=23.91.15-species.1';
-import { действиеМузыки } from './render/music.js?v=23.91.15-species.1';
-import { раскрытьПорцию } from './render/long-list.js?v=23.91.15-species.1';
-import { прогретьИсторию } from './render/carryover.js?v=23.91.15-species.1';
-import { подключитьПалитру } from './color-picker.js?v=23.91.15-species.1';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.15-species.1';
-import { вКадр, замер } from './utils.js?v=23.91.15-species.1';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.15-species.1';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.15-species.1';
-import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.15-species.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.15-species.1';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.15-species.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.16-species.1';
+import { уверены } from './confirm-erase.js?v=23.91.16-species.1';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.16-species.1';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.91.16-species.1';
+// X-ray на всю ширину: кнопка «Крупнее» в шапке темпа (свои обработчики нажатий).
+import './render/xray-full.js?v=23.91.16-species.1';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.16-species.1';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.16-species.1';
+import { прикрытьСырой } from './raw-guard.js?v=23.91.16-species.1';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.16-species.1';
+import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.16-species.1';
+import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.16-species.1';
+import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.16-species.1';
+import { кнопкиПузыря } from './render/messenger.js?v=23.91.16-species.1';
+import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.16-species.1';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.16-species.1';
+import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.16-species.1';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.16-species.1';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.16-species.1';
+import { общееДляЧата } from './chat-looks.js?v=23.91.16-species.1';
+import { полеВкл } from './deep-fields.js?v=23.91.16-species.1';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.16-species.1';
+import { живойШрифт } from './fonts.js?v=23.91.16-species.1';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.16-species.1';
+import { полныйПорядок } from './tabs-order.js?v=23.91.16-species.1';
+import { getWorldVotes } from './render/world.js?v=23.91.16-species.1';
+import { действиеМира } from './render/world-views.js?v=23.91.16-species.1';
+import { действиеЛинейки } from './render/views-story.js?v=23.91.16-species.1';
+import { действиеПредметов } from './render/views-things.js?v=23.91.16-species.1';
+import { действиеМузыки } from './render/music.js?v=23.91.16-species.1';
+import { раскрытьПорцию } from './render/long-list.js?v=23.91.16-species.1';
+import { прогретьИсторию } from './render/carryover.js?v=23.91.16-species.1';
+import { подключитьПалитру } from './color-picker.js?v=23.91.16-species.1';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.16-species.1';
+import { вКадр, замер } from './utils.js?v=23.91.16-species.1';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.16-species.1';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.16-species.1';
+import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.16-species.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.16-species.1';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.16-species.1';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -2439,8 +2443,14 @@ function семьяМасштаб(граф, зум, центрировать = t
   if (!окно || !svg || !svg.viewBox || !svg.viewBox.baseVal) return;
   const w0 = svg.viewBox.baseVal.width;
   const вмещает = Math.min(1.4, семьяВмещает(окно, svg));
-  if (зум !== 'start') граф.dataset.famManual = '1';
-  const z = зум === 'fit' ? вмещает : зум === 'start' ? Math.max(.6, Math.min(1, Math.max(.1, (окно.clientWidth - 12) / w0))) : Number(зум);
+  // Не влезает — сразу всё дерево: обычный размер обрезал его справа. Если
+  // подписи при этом мелкие, имена идут списком под рисунком (css/misc.css,
+  // .hud-fam-list). Огромное дерево на широком экране — как прежде, с прокруткой.
+  if (зум === 'start') граф.toggleAttribute('data-fam-small', вмещает < .85);
+  const сразуВсё = зум === 'start' && вмещает < 1 && (вмещает >= .4 || окно.clientWidth < 330);
+  if (сразуВсё) зум = 'fit';
+  else if (зум !== 'start') граф.dataset.famManual = '1';
+  const z =зум === 'fit' ? вмещает : зум === 'start' ? Math.max(.6, Math.min(1, Math.max(.1, (окно.clientWidth - 12) / w0))) : Number(зум);
   if (зум === 'fit') граф.dataset.famFit = '1'; else delete граф.dataset.famFit;
   const сейчас = семьяРазмер(граф, z);
   if (!сейчас) return;
@@ -2516,8 +2526,9 @@ function оживить(элемент, класс, мс) {
 // На телефоне — только тому, что включили касанием (оживить и
 // «включённым» после нажатия ниже): иначе соседний блок получил бы метку
 // без включения и замер бы на первом кадре (пустая шкала, невидимый пункт).
-// Раскрытый граф связей живёт в body, вне карточки — для движения он та же карточка.
-const НОСИТЕЛЬ_ДВИЖЕНИЯ = '.hud-os-card, .hud-rel-graph.is-expanded';
+// Раскрытый граф связей и X-ray на всю ширину (render/xray-full.js) живут в
+// body, вне карточки — для движения они та же карточка.
+const НОСИТЕЛЬ_ДВИЖЕНИЯ = '.hud-os-card, .hud-rel-graph.is-expanded, .hud-xray-sheet';
 // Метку ставим только «хозяевам» — элементам, на которых её ждёт какое-нибудь
 // правило (X.fx-hold, X:is(…, .fx-hold)). Список собираем из стилей HUD сами:
 // метка на корне карточки или на обёртке вкладки заставляла пересчитывать стили
@@ -2567,6 +2578,8 @@ const РАСКРЫВАЮТСЯ_ЩЕЛЧКОМ = '.hud-pc-row, .hud-ps-row, .hud-
 document.addEventListener('pointerup', (e) => {
   const карточка = e.target.closest && e.target.closest(НОСИТЕЛЬ_ДВИЖЕНИЯ);
   if (!карточка) return;
+  // Кнопка «Крупнее» у X-ray открывает окно, а не включает движение блока.
+  if (e.target.closest('.hud-xray-zoom')) return;
   const цель = e.target.closest(ОЖИВАЮТ_ПО_КАСАНИЮ);
   // На компьютере движением управляет только наведение.
   if (e.pointerType === 'mouse' && !(цель && цель.matches(РАСКРЫВАЮТСЯ_ЩЕЛЧКОМ))) return;
@@ -2629,15 +2642,15 @@ document.addEventListener('click', (e) => {
 // разной высоты. На широком экране — вбок, по три в ряд. Скрытые вкладки
 // меряем, когда откроют.
 // ВБОК — плашки и карточки: пилюли, виды блоков, поля персонажа.
-const ВБОК = '.hud-vertical-container, .hud-inventory-grid, .hud-life-items, .hud-bodymap, .hud-ill-list, .hud-marks, .hud-guns, .hud-schedule-container, .hud-lines, .hud-perc-list, .hud-life-wounds, .hud-life-timers, .hud-life-wlist, '
-  + '.hud-v-bm-legend, .hud-v-vaults, .hud-v-envs, .hud-v-files, .hud-v-webs, .hud-v-secbars, .hud-v-inv.is-cards, .hud-v-inv.is-groups, .hud-v-inv.is-weight, .hud-v-trust:not(.is-spectrum):not(.is-orbit), .hud-v-fears, .hud-v-kinks, .hud-v-mem.is-polaroid, .hud-v-board, .hud-v-fuses, .hud-v-imp.is-bookmarks, .hud-v-tickets, '
+const ВБОК = '.hud-vertical-container, .hud-inventory-grid, .hud-life-items, .hud-bodymap, .hud-ill-list, .hud-marks, .hud-guns, .hud-schedule-container, .hud-lines, .hud-perc-list, .hud-life-wounds, .hud-life-timers, '
+  + '.hud-v-bm-legend, .hud-v-vaults, .hud-v-envs, .hud-v-files, .hud-v-webs, .hud-v-inv.is-cards,.hud-v-trust:not(.is-spectrum):not(.is-orbit), .hud-v-fears, .hud-v-kinks, .hud-v-mem.is-polaroid, .hud-v-board, .hud-v-fuses, .hud-v-imp.is-bookmarks, .hud-v-tickets, '
   + '.hud-f-clothes, .hud-f-key, .hud-f-sched, .hud-f-lines, .hud-f > .rack, .hud-f > .cork, .hud-f > .book';
 // Только вниз и на широком экране: лист бумаги или ось, которые вбок не лягут.
 // Список карты тела — строки, ощущения и одежда разной ширины: в ленте вбок
 // подписи сжимались в столбик по букве. Он только вниз.
 // Память: таймлайн дня (ось), обещания (в узкой колонке вбок текст рвался
 // по слогам) и люди в «Кто что знает» (строки раскрываются).
-const ВНИЗ = '[data-hud-list], .hud-timeline-container, .hud-promises, .hud-sgrid-people, .hud-heat-list, .hud-v-scroll > ol, .hud-v-notebook, .hud-v-drum-legend, .hud-v-gun-col, .hud-v-beads, .hud-v-receipt ol, .hud-v-menu, .hud-f > ol, .hud-f > ul, .hud-f .page, .hud-f .form, .hud-f .grid ul, .hud-f .subs, .hud-mood-history'
+const ВНИЗ = '[data-hud-list], .hud-timeline-container, .hud-promises, .hud-sgrid-people, .hud-heat-list, .hud-ob-scroll ol, .hud-ob-lines, .hud-ob-rounds, .hud-ob-secrets, .hud-v-gun-col, .hud-v-receipt ol, .hud-v-menu, .hud-f > ol, .hud-f > ul, .hud-f .page, .hud-f .form, .hud-f .grid ul, .hud-f .subs, .hud-mood-history'
   // Виды таймлайна, эмоций и отношений (render/views-story.js) — как прежние списки памяти.
   + ', .hud-tl-log .page, .hud-tl-st-list, .hud-tl-board .strip, .hud-tl-ruler ol, .hud-em-gl-list, .hud-em-pl-list, .hud-em-sw-set .fan, .hud-rl-ivy ol, .hud-rl-toc ol, .hud-rl-locket, .hud-rl-book .pages';
 const СПИСКИ = ВБОК + ', ' + ВНИЗ;
@@ -3178,7 +3191,16 @@ document.addEventListener('click', (e) => {
 // как спойлер в списке секретов.
 document.addEventListener('click', (e) => {
   // Виды «Мира»: у кликабельных частей своё действие — вид при этом не «оживает».
-  if (действиеМира(e)) return;
+  if (действиеМира(e)) {
+    // Касание записи-кнопки (печать, огонь на башне) ещё и оживляет вид — на
+    // телефоне весь вид бывает из одних таких кнопок. Мышью правит наведение.
+    if (e.detail > 0 && указательНажатия !== 'mouse') e.target.closest('.hud-v, .hud-mv')?.classList.toggle('fx-active');
+    return;
+  }
+  // Линейка таймлайна: нажатое событие становится нулём отсчёта.
+  if (действиеЛинейки(e)) return;
+  // Барабан проворачивается к выбранному патрону, бусина и кадр плёнки загораются.
+  if (действиеПредметов(e)) return;
   // Полоса музыки сцены (render/music.js): плейлист, ссылки, очередь MoodTube.
   if (действиеМузыки(e)) return;
   const тайна = e.target.closest && e.target.closest('.hud-v-spoil');
@@ -3242,6 +3264,8 @@ document.addEventListener('pointerout', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
   if (действиеМира(e)) return;
+  if (действиеЛинейки(e)) return;
+  if (e.target?.closest?.('.hud-rl-lk [data-rl-more]')) { e.preventDefault(); действиеПредметов(e); return; }
   if (действиеМузыки(e)) return;
   const небо = e.target && e.target.closest && e.target.closest('.hud-dv-sky');
   if (небо) { e.preventDefault(); небо.classList.toggle('fx-active', небо.classList.toggle('is-clear')); return; }
@@ -3381,7 +3405,7 @@ const КЛАССЫ_ДВИЖЕНИЯ = ['fx-active', 'fx-on', 'fx-tap', 'fx-deco'
 let указательНажатия = '';
 document.addEventListener('pointerdown', (e) => { указательНажатия = e.pointerType || ''; }, { capture: true, passive: true });
 document.addEventListener('click', (e) => {
-  if (!e.target || !e.target.closest || !e.target.closest('.hud-os-card, .hud-phone-float, .hud-phone-mockup, .hud-rel-graph')) return;
+  if (!e.target || !e.target.closest || !e.target.closest('.hud-os-card, .hud-phone-float, .hud-phone-mockup, .hud-rel-graph, .hud-xray-sheet')) return;
   // detail === 0 — клик с клавиатуры (Enter/пробел): это не мышь, включение остаётся.
   const мышь = e.detail > 0 && (e.pointerType || указательНажатия) === 'mouse';
   for (let у = e.target; у && у.nodeType === 1; у = у.parentElement) {
@@ -3447,3 +3471,39 @@ document.addEventListener('pointerover', (e) => {
   if (карточка && !карточка.classList.contains('fx-bg')) карточка.classList.add('fx-bg');
   фонПодМышью = карточка;
 }, { passive: true });
+
+// Луч фонарика в виде «Во тьме» (render/views-scenes.js → коридорСтрахов): пятно
+// света ходит за мышью, на телефоне — за пальцем, и остаётся там, где его
+// оставили. Движение слушаем, только пока указатель над сценой.
+let фонарь = null, кадрФонаря = 0, гдеФонарь = [0, 0];
+function светитьФонарём() {
+  кадрФонаря = 0;
+  if (!фонарь || !фонарь.isConnected) return погаситьФонарь();
+  const п = фонарь.getBoundingClientRect();
+  if (!п.width || !п.height) return;
+  // Карточка бывает уменьшена масштабом — переводим точку экрана в её пиксели.
+  фонарь.style.setProperty('--bx', ((гдеФонарь[0] - п.left) * фонарь.offsetWidth / п.width).toFixed(1) + 'px');
+  фонарь.style.setProperty('--by', ((гдеФонарь[1] - п.top) * фонарь.offsetHeight / п.height).toFixed(1) + 'px');
+}
+function вестиФонарь(e) {
+  if (e.pointerType === 'mouse' && !фонарь?.contains(e.target)) return погаситьФонарь();
+  гдеФонарь = [e.clientX, e.clientY];
+  if (!кадрФонаря) кадрФонаря = requestAnimationFrame(светитьФонарём);
+}
+function погаситьФонарь() {
+  фонарь = null;
+  for (const тип of ['pointermove', 'pointerup', 'pointercancel']) document.removeEventListener(тип, тип === 'pointermove' ? вестиФонарь : погаситьПалец);
+}
+function погаситьПалец(e) { if (e.pointerType !== 'mouse') погаситьФонарь(); }
+function зажечьФонарь(e) {
+  if ((e.type === 'pointerover') !== (e.pointerType === 'mouse')) return;
+  const сцена = e.target?.closest?.('.xs-dark');
+  if (!сцена || сцена === фонарь) return;
+  погаситьФонарь();
+  фонарь = сцена;
+  document.addEventListener('pointermove', вестиФонарь, { passive: true });
+  document.addEventListener('pointerup', погаситьПалец);
+  document.addEventListener('pointercancel', погаситьПалец);
+  вестиФонарь(e);
+}
+for (const тип of ['pointerover', 'pointerdown']) document.addEventListener(тип, зажечьФонарь, { passive: true });

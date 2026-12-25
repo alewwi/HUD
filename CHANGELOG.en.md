@@ -4,6 +4,23 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.16-species.1 — 2026-12-25
+
+- A big update of block views: more than 80 have been redrawn and decorated. Names and data are the same, and you choose views in the same place: "Customization" → "Block views".
+- New: a view looks like the thing it is named after. "Target" is a shield with goals as arrows, "Beads" is a string of glass, amber and pearls, "Drum" is a revolver drum, "In the dark" is a dark corridor with a flashlight, and "Metronome", "Hourglass", "Notepad" and "Scroll" are real objects. Many respond to a tap: a bead lights up, an arrow highlights its goal, the marker in "Redacted" wipes off.
+- New: "Hanger" shows drawn clothes in the right colour and cut, and inventory items have their own drawings and labels. Anything the HUD does not recognise stays in a closed garment bag or a box.
+- New: in medieval and medieval fantasy stories the modern views of "World" and "Intercepts" are dressed for the era: a puppet booth instead of a TV, pigeon post instead of a pager, a gathering at the post instead of a forum.
+- New: the X-ray has a "Larger" button that opens the block across the full width of the screen. Pinch or use the wheel to zoom the picture up to 400% and drag to move it. "Collapse", a tap outside or Escape closes the window. Pinching has not been tested on a real phone yet.
+- New: the plus button that saves to the lorebook is on Chekhov's guns in every view, not only in the list.
+- Changed: only backgrounds can be see-through and glassy. Text, digits and icons are solid in every view.
+- Changed: plates, ribbons and labels take the colours of the theme instead of gold and brown.
+- Changed: the family tree opens in full right away instead of being cut off on the right. If its labels get small, the names are listed below it.
+- Fixed: pale spots are readable on light themes in all blocks: chats in "Intercepts", names in the relationship window, tags, captions and initials.
+- Fixed: if you paint the card white without choosing a text colour, the text turns dark by itself. The text colour you chose now reaches the drawn views too.
+- Fixed: on a narrow phone card, views are no longer cut off on the right and labels do not overlap.
+- Fixed: names and words on a narrow card no longer break after the first letter, and Fahrenheit temperatures are calculated from the whole number.
+- Fixed: views do not break on empty, very long or odd data.
+
 ## 23.91.15-species.1 — 2026-12-24
 
 - New: if the phone closed the page while a HUD card was open (usually for lack of memory), the HUD says so after the start and offers “No-effects mode”. Answer “Not now” and it will not ask for a week.

@@ -11,12 +11,12 @@
    Файл грузится, только когда режим включён (css-loader.js).
    ========================================================================= */
 
-:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float),
-:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float)::before,
-:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float)::after,
-:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float) *,
-:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float) *::before,
-:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float) *::after {
+:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-xray-sheet, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float),
+:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-xray-sheet, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float)::before,
+:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-xray-sheet, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float)::after,
+:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-xray-sheet, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float) *,
+:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-xray-sheet, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float) *::before,
+:root.hud-no-fx :is(.hud-os-card, .hud-memory-body, .hud-phone-mockup, .hud-pf, .hud-side, .hud-custom-overlay, .hud-rel-graph, .hud-xray-sheet, .hud-modal-overlay, .hud-be-overlay, .hud-as-win, .hud-as-fab, .hud-pf-btn, .hud-music-float) *::after {
   animation-duration: .001ms !important;
   animation-delay: 0s !important;
   animation-iteration-count: 1 !important;

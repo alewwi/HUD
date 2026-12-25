@@ -1366,6 +1366,15 @@ function волна(т, id) {
  * (семяИзТекста): кончили внутрь — толчки стоят, канал заполняется семенем;
  * опции.влага — { уровень 1–3, лубрикант } (влагаИзТекста): блеск, капли, ниточки.
  */
+// Кнопка в шапке: весь блок — в окно на всю ширину экрана (render/xray-full.js).
+// Значок — четыре уголка: врозь — «крупнее», внутрь — «свернуть»; подписи и
+// значки меняются по классу окна (css/xray.css, .hud-xray-zoom).
+const КНОПКА_КРУПНЕЕ = '<button type="button" class="hud-xray-zoom" aria-expanded="false" aria-label="Показать X-ray на всю ширину" title="Показать X-ray на всю ширину">'
+  + '<span class="hud-xray-zoom-ico" aria-hidden="true">'
+  + '<svg class="is-open" viewBox="0 0 16 16"><path class="c1" d="M2.5 6.5v-4h4"/><path class="c2" d="M9.5 2.5h4v4"/><path class="c3" d="M13.5 9.5v4h-4"/><path class="c4" d="M6.5 13.5h-4v-4"/></svg>'
+  + '<svg class="is-close" viewBox="0 0 16 16"><path d="M6.5 2.5v4h-4M9.5 2.5v4h4M13.5 9.5h-4v4M2.5 9.5h4v4"/></svg>'
+  + '</span><span class="hud-xray-zoom-t is-open">Крупнее</span><span class="hud-xray-zoom-t is-close">Свернуть</span></button>';
+
 export function xrayПенетрации(список, т, id, опции = {}) {
   if (!список || !список.length) return '';
   const свой = опции.пол === 'm' ? 'm' : 'f';
@@ -1417,7 +1426,7 @@ export function xrayПенетрации(список, т, id, опции = {}) 
   const чипы = т ? [т.уровень && т.вМинуту ? т.слово : '', т.уровень ? т.узорСлово : '', !внутри ? '' : т.глубина === 'deep' && т.узор !== 'long' ? 'до упора' : т.глубина === 'shallow' && т.узор !== 'tease' ? 'неглубоко' : '', т.рвано ? 'рвано' : '', т.жёстко ? 'жёстко' : ''].filter(Boolean) : [];
   const шапка = `<div class="hud-xray-head"><i class="hud-xray-pulse" aria-hidden="true"></i><b>Темп</b>`
     + (т && т.вМинуту ? `<span class="bpm"><strong>${т.вМинуту}</strong> ${неТолчки ? 'движений в минуту' : 'толчков в минуту'}</span>` : `<span class="bpm"><strong>${т && т.фаза === 'climax' ? '💧' : '—'}</strong> ${т ? экран(т.слово || 'замерли') : 'ритм не указан'}</span>`)
-    + (чипы.length ? `<span class="chips">${чипы.map(c => `<i>${экран(c)}</i>`).join('')}</span>` : '') + `</div>`;
+    + (чипы.length ? `<span class="chips">${чипы.map(c => `<i>${экран(c)}</i>`).join('')}</span>` : '') + КНОПКА_КРУПНЕЕ + `</div>`;
   return `<div class="hud-xray${т && т.рвано ? ' is-ragged' : ''}${т && т.узор && т.узор !== 'ragged' ? ' is-' + т.узор : ''}${т ? '' : ' is-standalone'}${т && !т.уровень ? ' is-still' : ''}${т && т.фаза ? ' is-' + т.фаза : ''}" style="--beat:${ф(цикл)}s;--beat1:${ф(сек)}s">`
     + шапка + строки + волна(т, id) + `</div>`;
 }

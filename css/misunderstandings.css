@@ -13,7 +13,7 @@
 .hud-mis {
   --mis-acc: var(--hud-accent, #c9a3ff);
   --mis-ink: var(--hud-text, #e8dff0);
-  --mis-soft: color-mix(in srgb, var(--mis-ink) 64%, transparent);
+  --mis-soft: color-mix(in srgb, var(--mis-ink) 64%, var(--hud-grey, #8a8690));
   --mis-line: color-mix(in srgb, var(--mis-acc) 24%, transparent);
   --mis-brick: color-mix(in oklab, #a84f37 86%, var(--mis-acc));
   --mis-brick-2: color-mix(in oklab, var(--mis-brick) 82%, #000);
@@ -179,7 +179,7 @@
 
 /* ── Светлые темы ─────────────────────────────────────────────── */
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-mis {
-  --mis-soft: color-mix(in srgb, var(--mis-ink) 72%, transparent);
+  --mis-soft: color-mix(in srgb, var(--mis-ink) 72%, var(--hud-grey, #8a8690));
   --mis-true: #237a46; --mis-wrong: #b52a34; --mis-unk: #6e6576; --mis-talk: #1f7a4c;
   --mis-brick: color-mix(in oklab, #b4563a 84%, var(--mis-acc));
   background: linear-gradient(160deg, color-mix(in srgb, var(--mis-acc) 9%, rgba(255,255,255,.5)), color-mix(in srgb, var(--mis-acc) 4%, rgba(255,255,255,.25)));

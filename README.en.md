@@ -775,7 +775,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.15-species.1**
+Test branch `species` — **23.91.16-species.1**
+
+- More than 80 block views have been redrawn: a view looks like the thing it is named after, and many respond to a tap. Medieval stories get their own "World" scenes, the X-ray opens across the full screen width, and text is readable on light themes.
 
 - On iPhone, animations that stand still should no longer take up graphics memory, and if the phone still closes the page, the HUD offers “No-effects mode”.
 

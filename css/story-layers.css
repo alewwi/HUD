@@ -59,7 +59,7 @@
 .hud-conseq-item.is-open { border-color: color-mix(in srgb, var(--cq) 45%, transparent); background: var(--glass-sheen, none), color-mix(in srgb, var(--cq) 8%, rgba(0, 0, 0, .2)); }
 .hud-conseq-item .what { flex: 1; min-width: 0; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.35; font-weight: 650; text-align: left; }
 .hud-conseq-item .hud-fold-chev { color: var(--cq); }
-.hud-conseq-item .why { margin: 8px 0 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--cq) 45%, transparent); font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; opacity: .85; }
+.hud-conseq-item .why { margin: 8px 0 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--cq) 45%, transparent); font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; opacity: 1; }
 .hud-conseq-item .done { display: block; font-size: calc(12px * var(--hud-fs, 1)); color: #7fd49a; }
 .hud-conseq-item .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
 .hud-conseq-item .acts button {
@@ -94,10 +94,10 @@
 .hud-bet .hud-fold-chev { margin-left: 0; color: var(--bet); }
 .hud-bet .on, .hud-bet .stake { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 2px 8px; align-items: baseline; margin: 8px 0 0; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.4; }
 .hud-bet .stake { grid-template-columns: 18px 44px minmax(0, 1fr); }
-.hud-bet .on small, .hud-bet .stake small { font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.hud-bet .on small, .hud-bet .stake small { font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; opacity: 1; }
 .hud-bet .coin { display: grid; place-items: center; align-self: center; color: #e9be52; }
 .hud-bet .coin svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-.hud-bet .mirror { margin: 7px 0 0; font-size: calc(11px * var(--hud-fs, 1)); font-style: italic; opacity: .55; }
+.hud-bet .mirror { margin: 7px 0 0; font-size: calc(11px * var(--hud-fs, 1)); font-style: italic; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); }
 
 /* --- Фракции и репутация (render/factions.js) ------------------------------- */
 .hud-rep-list { display: flex; flex-direction: column; gap: 8px; }
@@ -134,15 +134,15 @@
 .hud-rep-card .bar .fill.pos { left: 50%; border-radius: 0 4px 4px 0; background: linear-gradient(90deg, color-mix(in srgb, var(--rep) 65%, transparent), var(--rep)); }
 .hud-rep-card .bar .fill.neg { right: 50%; border-radius: 4px 0 0 4px; background: linear-gradient(270deg, color-mix(in srgb, var(--rep) 65%, transparent), var(--rep)); }
 .hud-rep-card .why { display: grid; gap: 2px; margin: 10px 0 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--rep) 50%, transparent); font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; }
-.hud-rep-card .why > small, .hud-rep-shifts > small { font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.hud-rep-card .why > small, .hud-rep-shifts > small { font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; opacity: 1; }
 .hud-rep-shifts { margin: 9px 0 0; }
 .hud-rep-shifts ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: calc(11.5px * var(--hud-fs, 1)); }
 .hud-rep-shifts li { padding: 4px 8px; border-radius: 8px; background: rgba(127, 127, 127, .1); }
 .hud-rep-shifts li b { font-variant-numeric: tabular-nums; }
 .hud-rep-shifts li.up b { color: #4fbf7a; }
 .hud-rep-shifts li.down b { color: #e05a50; }
-.hud-rep-shifts li small { opacity: .6; }
-.hud-rep-empty { margin: 4px 0; font-size: calc(12px * var(--hud-fs, 1)); opacity: .6; }
+.hud-rep-shifts li small { opacity: 1; }
+.hud-rep-empty { margin: 4px 0; font-size: calc(12px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); }
 /* Узкая карточка: у фракции без щита (цвет карточки и так говорит об отношении),
    у пари подписи над текстом. */
 @media (max-width: 600px) {
@@ -200,9 +200,9 @@
 .hud-arc-mood-grid { display: flex; flex-wrap: wrap; gap: 3px; }
 .hud-arc-mood-grid .cell { width: 14px; height: 14px; border-radius: 3px; background: var(--dm, #9fb0c4); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); }
 /* Пропуск дольше недели — метка «N дн.» вместо ряда пустых клеток. */
-.hud-arc-mood-grid .cell-break { display: inline-flex; align-items: center; gap: 2px; height: 14px; padding: 0 5px; border-radius: 3px; font-size: calc(9px * var(--hud-fs, 1)); line-height: 1; opacity: .7; background: rgba(127, 127, 127, .08); box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .2); }
+.hud-arc-mood-grid .cell-break { display: inline-flex; align-items: center; gap: 2px; height: 14px; padding: 0 5px; border-radius: 3px; font-size: calc(9px * var(--hud-fs, 1)); line-height: 1; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); background: rgba(127, 127, 127, .08); box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .2); }
 .hud-arc-mood-grid .cell.is-gap { background: rgba(127, 127, 127, .12); box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .2); }
-.hud-arc-mood-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: calc(11px * var(--hud-fs, 1)); opacity: .85; }
+.hud-arc-mood-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: calc(11px * var(--hud-fs, 1)); opacity: 1; }
 .hud-arc-mood-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .hud-arc-mood-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--dm); }
 
@@ -213,7 +213,7 @@
 .hud-arc-place .top b { font-size: calc(13px * var(--hud-fs, 1)); }
 .hud-arc-place .visits { position: relative; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: calc(11.5px * var(--hud-fs, 1)); }
 .hud-arc-place .visits i { width: 60px; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--hud-accent, #c31f38) var(--arc-v), rgba(127, 127, 127, .2) var(--arc-v)); }
-.hud-arc-place .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: calc(11.5px * var(--hud-fs, 1)); opacity: .8; }
+.hud-arc-place .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: calc(11.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 .hud-arc-place .meta span { display: inline-flex; align-items: center; gap: 4px; }
 .hud-arc-place .people { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
 .hud-arc-place .people span { padding: 1px 8px; border-radius: 999px; font-size: calc(11px * var(--hud-fs, 1)); background: rgba(127, 127, 127, .14); }
@@ -251,7 +251,7 @@
    Кнопка в календаре, окно генератора и плашка «начать подготовку?». */
 .hud-cal .hud-cal-gen {
   display: inline-flex; align-items: center; gap: 4px; margin-left: auto; padding: 3px 9px 3px 7px; border-radius: var(--hud-r-chip, 999px);
-  font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.3; color: color-mix(in srgb, var(--hud-accent, #c59bff) 55%, #fff); opacity: .9;
+  font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.3; color: color-mix(in srgb, var(--hud-accent, #c59bff) 55%, #fff); opacity: 1;
   border: 1px dashed color-mix(in srgb, var(--hud-accent, #c59bff) 55%, transparent); transition: opacity .15s ease, background-color .15s ease;
 }
 .hud-cal .hud-cal-gen svg { width: 13px; height: 13px; fill: currentColor; }
@@ -267,14 +267,14 @@
   box-shadow: 0 0 16px color-mix(in srgb, var(--hg) 60%, transparent);
 }
 .hud-holgen-title { display: flex; flex-direction: column; }
-.hud-holgen-title small { margin-top: 2px; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 400; letter-spacing: 0; opacity: .6; }
+.hud-holgen-title small { margin-top: 2px; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 400; letter-spacing: 0; opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); }
 .hud-holgen .hud-modal-body { gap: 12px; font-size: calc(13px * var(--hud-fs, 1)); }
-.hud-holgen-lbl { display: block; margin-bottom: 6px; font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
-.hud-holgen-lbl small { margin-left: 6px; font-weight: 400; letter-spacing: 0; text-transform: none; opacity: .8; }
+.hud-holgen-lbl { display: block; margin-bottom: 6px; font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 65%, var(--hud-grey, #8a8690)); }
+.hud-holgen-lbl small { margin-left: 6px; font-weight: 400; letter-spacing: 0; text-transform: none; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 .hud-holgen summary.hud-holgen-lbl { display: list-item; cursor: pointer; }
 .hud-holgen-src { display: flex; flex-wrap: wrap; gap: 6px; }
 .hud-holgen-toggle {
-  padding: 4px 11px; border-radius: 999px; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); cursor: pointer; color: inherit; opacity: .72;
+  padding: 4px 11px; border-radius: 999px; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); cursor: pointer; color: inherit; opacity: 1;
   border: 1px solid color-mix(in srgb, currentColor 22%, transparent); background: rgba(255, 255, 255, .04); transition: opacity .15s ease, background-color .15s ease;
 }
 .hud-holgen-toggle[aria-pressed="true"] { opacity: 1; border-color: color-mix(in srgb, var(--hg) 60%, transparent); background: color-mix(in srgb, var(--hg) 20%, transparent); }
@@ -282,11 +282,11 @@
 .hud-holgen-book { display: flex; align-items: center; gap: 7px; padding: 3px 2px; font-size: calc(12.5px * var(--hud-fs, 1)); cursor: pointer; }
 .hud-holgen-book input { flex: none; margin: 0; accent-color: var(--hg); }
 .hud-holgen-book span { min-width: 0; overflow-wrap: anywhere; }
-.hud-holgen-book small { margin-left: auto; flex: none; font-size: calc(10.5px * var(--hud-fs, 1)); opacity: .55; }
-.hud-holgen-note { margin: 0; font-size: calc(12px * var(--hud-fs, 1)); opacity: .6; }
+.hud-holgen-book small { margin-left: auto; flex: none; font-size: calc(10.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); }
+.hud-holgen-note { margin: 0; font-size: calc(12px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); }
 .hud-holgen-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 /* Профиль, токены и «сколько» — в ряд: профилю шире, числам поуже. */
-.hud-holgen-tokens-max { margin-top: 3px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.3; opacity: .72; }
+.hud-holgen-tokens-max { margin-top: 3px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.3; opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); }
 .hud-holgen-row:where(.is-3) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); }
 .hud-holgen-field { display: flex; flex-direction: column; min-width: 0; }
 .hud-holgen-field :is(select, input, textarea) {
@@ -304,7 +304,7 @@
 .hud-holgen.is-busy .hud-holgen-run { color: inherit; background: rgba(255, 255, 255, .1); box-shadow: none; }
 .hud-holgen-add { margin-top: 10px; }
 .hud-holgen-add:disabled { opacity: .45; cursor: default; }
-.hud-holgen-status { font-size: calc(12px * var(--hud-fs, 1)); opacity: .75; }
+.hud-holgen-status { font-size: calc(12px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-holgen-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .hud-holgen-list li {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 8px 7px 7px; border-radius: 11px;
@@ -318,10 +318,10 @@
 .hud-holgen-list li.is-off .hud-holgen-name b { text-decoration: line-through; }
 .hud-holgen-date { display: grid; place-items: center; min-width: 52px; padding: 4px 6px; border-radius: 9px; text-align: center; background: color-mix(in srgb, var(--hg) 18%, transparent); }
 .hud-holgen-date b { font-size: calc(14px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; line-height: 1.1; }
-.hud-holgen-date small { font-size: calc(9.5px * var(--hud-fs, 1)); opacity: .8; }
+.hud-holgen-date small { font-size: calc(9.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 .hud-holgen-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .hud-holgen-name b { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.3; overflow-wrap: break-word; }
-.hud-holgen-name small { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; opacity: .82; }
+.hud-holgen-name small { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; opacity: 1; color: color-mix(in srgb, currentColor 82%, var(--hud-grey, #8a8690)); }
 /* Таверна красит голый <small> своим цветом (на светлом окне — светлым) с прозрачностью:
    дата «каждый год», описание праздника и подписи пропадали. Цвет — от текста окна. */
 .hud-holgen small { color: inherit; }
@@ -355,11 +355,11 @@
 .hud-holprep-ico svg .star { fill: currentColor; stroke: none; }
 .hud-holprep-what { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; text-align: left; }
 .hud-holprep-what b { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.3; overflow-wrap: break-word; }
-.hud-holprep-what small { font-size: calc(11px * var(--hud-fs, 1)); opacity: .78; }
+.hud-holprep-what small { font-size: calc(11px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); }
 /* Голый <small> Таверна красит своим цветом с прозрачностью — на плашке он бледнел. */
 .hud-holprep small, .hud-holday small { color: inherit; }
 .hud-holprep-fold .hud-fold-chev { color: var(--hp); }
-.hud-holprep-about { margin: 8px 0 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--hp) 45%, transparent); font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; opacity: .85; }
+.hud-holprep-about { margin: 8px 0 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--hp) 45%, transparent); font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; opacity: 1; }
 .hud-holprep-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 9px; font-size: calc(12px * var(--hud-fs, 1)); }
 .hud-holprep-ask > span { margin-right: auto; opacity: .85; }
 .hud-holprep-ask button {
@@ -425,7 +425,7 @@
 .hud-prepgen-buttons .hud-prepgen-ok { font-weight: 650; color: #1a0f2a; border-color: transparent; background: linear-gradient(135deg, color-mix(in srgb, var(--hg) 30%, #fff), color-mix(in srgb, var(--hg) 58%, #fff)); }
 .hud-prepgen-ok[hidden], .hud-prepgen-result[hidden], .hud-prepgen-books[hidden] { display: none; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-holprep { --hp: color-mix(in srgb, var(--hud-accent, #7a4ab8) 72%, #1c1214); }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-cal .hud-cal-gen { color: color-mix(in srgb, var(--hud-accent, #7a4ab8) 62%, #1c1214); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-cal .hud-cal-gen { color: color-mix(in srgb, var(--hud-accent, #7a4ab8) 42%, #1c1214); }
 
 /* =========================================================================
    Фракции: виды (render/factions.js, factionsView). Цвет отношения — --rep
@@ -450,8 +450,10 @@
 .hud-rep-hemi .zone { fill: none; stroke: var(--rep); stroke-width: 9; stroke-opacity: .55; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--rep) 60%, transparent)); }
 .hud-rep-hemi .chair { fill: var(--rep); opacity: .26; }
 .hud-rep-hemi .tick { stroke: #e2bf63; stroke-opacity: .55; stroke-width: .9; }
-.hud-rep-hemi .tick-l { font-size: calc(7px * var(--hud-fs, 1)); text-anchor: middle; fill: #e8d6a6; fill-opacity: .75; font-variant-numeric: tabular-nums; }
+.hud-rep-hemi .tick-l { font-size: calc(7px * var(--hud-fs, 1)); text-anchor: middle; fill: #cfc09a; font-variant-numeric: tabular-nums; }
 .hud-rep-hemi .side-l { font-size: calc(7px * var(--hud-fs, 1)); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; fill: var(--rep); }
+:root.hud-scheme-light .hud-rep-hemi .side-l { fill: color-mix(in srgb, var(--rep) 58%, #14100c); }
+:root.hud-scheme-light .hud-rep.is-council .hud-rep-list .n { color: color-mix(in srgb, var(--rep) 58%, #14100c); }
 .hud-rep-hemi .side-l.is-good { text-anchor: end; }
 .hud-rep-hemi .ghost { fill: none; stroke: currentColor; stroke-opacity: .55; stroke-width: 1; stroke-dasharray: 2 2; }
 .hud-rep-hemi .trail { fill: none; stroke: #f2e2b6; stroke-opacity: .7; stroke-width: 1.3; stroke-dasharray: 3 2.4; }
@@ -469,7 +471,7 @@
 .hud-rep-legend .t b { font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.25; overflow-wrap: anywhere; }
 .hud-rep-legend .t em { font-style: normal; font-size: calc(10.5px * var(--hud-fs, 1)); padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, var(--rep) 24%, transparent); }
 .hud-rep-legend .n { grid-area: n; align-self: start; font-size: calc(14px * var(--hud-fs, 1)); font-weight: 800; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--rep) 75%, #fff); }
-.hud-rep-legend .why { grid-area: why; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35; opacity: .78; }
+.hud-rep-legend .why { grid-area: why; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35; opacity: 1; }
 /* «Как менялось» в «Зале совета» и «Оранжерее»: путь числа виден сразу,
    даты и причины — по нажатию (render/fold.js). */
 .hud-rep-legend > li { grid-template-areas: "no t n" "no why why" "no hist hist"; }
@@ -477,7 +479,7 @@
 .hud-rep-hist { width: 100%; min-width: 0; margin-top: 2px; }
 .hud-rep-hist > .hud-fold-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lbl lbl" "path chev"; gap: 1px 7px; padding: 4px 0 1px; text-align: left;
   border-top: 1px dashed color-mix(in srgb, var(--rep, currentColor) 35%, transparent); }
-.hud-rep-hist > .hud-fold-head small { grid-area: lbl; font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; opacity: .6; }
+.hud-rep-hist > .hud-fold-head small { grid-area: lbl; font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); }
 .hud-rep-plant .hud-rep-hist > .hud-fold-head small { font-size: calc(8.5px * var(--hud-fs, 1)); letter-spacing: .02em; }
 .hud-rep-hist > .hud-fold-head .path { grid-area: path; }
 .hud-rep-hist .path, .hud-rep-shifts .path { min-width: 0; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: break-word; color: color-mix(in srgb, var(--rep, currentColor) 70%, #fff); }
@@ -488,7 +490,7 @@
 .hud-rep-legend .hud-rep-hist li, .hud-rep-hist li { display: block; padding: 3px 7px; border-radius: 7px; background: rgba(127, 127, 127, .12); box-shadow: none; }
 .hud-rep-hist li b { font-variant-numeric: tabular-nums; }
 .hud-rep-hist li.up b { color: #6fd895; } .hud-rep-hist li.down b { color: #ff7a6e; }
-.hud-rep-hist li small { opacity: .6; }
+.hud-rep-hist li small { opacity: 1; }
 .hud-rep-plant .hud-rep-hist { justify-self: stretch; }
 
 /* --- Оранжерея: растения на полке теплицы -------------------------------- */
@@ -526,7 +528,7 @@
 .hud-rep-plant .t { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3px 6px; min-width: 0; }
 .hud-rep-plant .t b { width: 100%; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.25; overflow-wrap: anywhere; }
 .hud-rep-plant .t em { font-style: normal; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.3; padding: 1px 8px; border-radius: 9px; color: color-mix(in srgb, var(--rep) 50%, #fff); background: color-mix(in srgb, var(--rep) 20%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rep) 35%, transparent); }
-.hud-rep-plant .why { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35; opacity: .78; }
+.hud-rep-plant .why { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35; opacity: 1; }
 /* Живое — под курсором или после касания карточки: растения качаются,
    путь сдвига в зале бежит. Пауза показывает тот же кадр. */
 @keyframes hud-rep-march { to { stroke-dashoffset: -10.8; } }
@@ -548,11 +550,52 @@
   .hud-rep-garden { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
   .hud-rep-plant .t b { font-size: calc(11.5px * var(--hud-fs, 1)); }
 }
+/* Подписи обоих видов — не мельче 11px, слова переносятся целиком. */
+:is(.hud-rep-legend, .hud-rep-garden) :is(.step, .t em, .hud-rep-hist > .hud-fold-head small) { font-size: calc(11px * var(--hud-fs, 1)); overflow-wrap: break-word; }
+:is(.hud-rep-legend, .hud-rep-garden) .hud-rep-hist > .hud-fold-head small { white-space: normal; letter-spacing: .02em; text-transform: none; opacity: 1; }
+:is(.hud-rep-legend, .hud-rep-garden) .t b { overflow-wrap: break-word; }
+.hud-rep-plant .rp-tag-n { font-size: calc(8.4px * var(--hud-fs, 1)); }
+/* Зал совета: крупные цифры на дуге; на телефоне имя и подписи — под номером
+   и числом, во всю ширину строки. */
+.hud-rep-hemi .tick-l { font-size: calc(8.5px * var(--hud-fs, 1)); } .hud-rep-hemi :is(.side-l, .podium-l) { font-size: calc(8.5px * var(--hud-fs, 1)); letter-spacing: .06em; }
+@container (max-width: 300px) {
+  .hud-rep-hemi .tick-l { font-size: calc(13px * var(--hud-fs, 1)); }
+  .hud-rep-hemi .side-l { font-size: calc(14px * var(--hud-fs, 1)); letter-spacing: 0; }
+  .hud-rep-hemi .podium-l { font-size: calc(13px * var(--hud-fs, 1)); letter-spacing: 0; }
+  .hud-rep-hemi .tick-l:is(:nth-of-type(1), :nth-of-type(5)) { display: none; }
+  .hud-rep-hemi .seat circle { r: 12px; } .hud-rep-hemi .seat text { font-size: calc(15px * var(--hud-fs, 1)); translate: 0 2px; }
+  .hud-rep-legend > li { grid-template-columns: 22px minmax(0, 1fr); grid-template-areas: "no n" "t t" "why why" "hist hist"; }
+  .hud-rep-legend .n { justify-self: end; align-self: center; }
+}
+@container (max-width: 180px) {
+  .hud-rep-hemi { margin-bottom: 10px; }
+  .hud-rep-hemi :is(.tick-l, .podium-l) { display: none; }
+  .hud-rep-hemi .side-l { font-size: calc(22px * var(--hud-fs, 1)); translate: 0 14px; }
+  .hud-rep-hemi .seat circle { r: 13px; } .hud-rep-hemi .seat text { font-size: calc(20px * var(--hud-fs, 1)); translate: 0 3.5px; }
+}
+.hud-rep-legend .t em { color: color-mix(in srgb, var(--rep) 35%, #fff); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-legend .t em { color: color-mix(in srgb, var(--rep) 70%, #000); }
+/* Оранжерея: в узкой карточке горшок — слева на своей полке, слова — рядом,
+   а в совсем узкой — под ним во всю ширину. */
+@container (max-width: 300px) {
+  .hud-rep-garden { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .hud-rep-plant { grid-template-columns: 92px minmax(0, 1fr); column-gap: 14px; justify-items: start; text-align: start; }
+  .hud-rep-plant .spot { grid-row: 1 / span 3; align-self: start; }
+  .hud-rep-plant .t { align-self: center; justify-content: flex-start; }
+  .hud-rep-plant .t b { font-size: calc(12.5px * var(--hud-fs, 1)); }
+  .hud-rep-plant > :is(.why, .hud-rep-hist) { grid-column: 2; }
+}
+@container (max-width: 200px) {
+  .hud-rep-plant { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .hud-rep-plant .spot { grid-row: auto; }
+  .hud-rep-plant .t { justify-content: center; }
+  .hud-rep-plant > :is(.why, .hud-rep-hist) { grid-column: 1; }
+}
 /* Светлая карточка: зал — светлый мрамор, оранжерея — день за стеклом. */
-:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-good { --rep: #2f8a52; }
-:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-warm { --rep: #5a8a26; }
+:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-good { --rep: #1f6b3c; }
+:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-warm { --rep: #44691a; }
 :root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) :is(.is-even, .is-none) { --rep: #56677c; }
-:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-cold { --rep: #b0701c; }
+:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-cold { --rep: #87530f; }
 :root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-council, .hud-rep-garden) .is-bad { --rep: #b8322a; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-council { background: radial-gradient(70% 60% at 50% 70%, rgba(168,129,31,.14), transparent 70%), linear-gradient(180deg, #fbf6ea, #efe5cf); box-shadow: inset 0 0 0 1px rgba(168,129,31,.4), 0 8px 16px -12px rgba(60,40,10,.5); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-council::before { border-color: rgba(168,129,31,.25); }

@@ -18,9 +18,9 @@
 // Ключи в vars — те же, что в settings.js. Незнакомые ключи не пишем: их
 // applyThemeColors() всё равно не читает.
 
-import { settings, defaultSettings } from './settings.js?v=23.91.15-species.1';
-import { последнийСтильHUD } from './css-loader.js?v=23.91.15-species.1';
-import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.15-species.1';
+import { settings, defaultSettings } from './settings.js?v=23.91.16-species.1';
+import { последнийСтильHUD } from './css-loader.js?v=23.91.16-species.1';
+import { темаТаверны, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.16-species.1';
 
 const HUD_THEMES = [
   {
@@ -889,6 +889,17 @@ export function themeVars(id, пал = '') {
   return Object.assign(развернутьПалитру(t, п), edits);
 }
 
+// Значение, которое игрок поставил сам, а не принесла тема или палитра. Пусто — своего нет.
+// Сравниваем с темой без правок: движение цвета в «Кастомизации» пишет прямо в settings.
+export function своёЗначение(ключ) {
+  const v = settings[ключ], id = settings.themePreset;
+  if (!v) return '';
+  if (!id || id === 'custom') return v;
+  const t = getTheme(id), п = settings.themePalette ? палитрыТемы(id).find(x => x.id === settings.themePalette) : null;
+  const база = id === 'tavern' ? settings.tavernThemeVars : t && развернутьПалитру(t, п);
+  return база && String(база[ключ] ?? '').toLowerCase() === String(v).toLowerCase() ? '' : v;
+}
+
 // Ряд палитр выбранной темы. Пусто, если у темы палитр нет.
 export function paletteRowHTML(id, пал = '') {
   const t = getTheme(id), список = палитрыТемы(id);
@@ -935,7 +946,7 @@ const МЕТКА_CSS = 'data-hud-theme-css';
 // стояли в общем каскаде: пользовательский CSS Таверны и другие расширения
 // по-прежнему идут после и перебивают так же, как раньше. Старые файлы
 // снимаем, когда новые загрузились, — без мигания голой темой.
-const файлыТемы = (id) => (светлаяТаверна(id) ? ['light'] : !id || !HUD_THEME_IDS.includes(id) ? [] : СВЕТЛЫЕ_ТЕМЫ.includes(id) ? ['light', id] : [id]);
+const файлыТемы = (id) => (светлаяТаверна(id) ? ['light', ...(HUD_THEME_IDS.includes(id) ? [id] : [])] : !id || !HUD_THEME_IDS.includes(id) ? [] : СВЕТЛЫЕ_ТЕМЫ.includes(id) ? ['light', id] : [id]);
 const МЕТКА_ЗАГОТОВКИ = 'data-hud-theme-pre';
 const ЗАГОТОВОК_НЕ_БОЛЬШЕ = 4;
 // Готов: файл разобран или уже ответил ошибкой (у заготовки — пометка): ждать его нечего.
@@ -1074,9 +1085,16 @@ export function готовностьТемы(id, мс = 600) {
   return Promise.race([всё, new Promise(r => setTimeout(r, мс))]).catch(() => {});
 }
 
+// Свои светлые цвета без светлой темы: игрок сам покрасил карточку в белое. Виды рисуют
+// белыми буквами по тёмному и без общего слоя светлых тем остались бы невидимыми.
+function своёСветлое(id) {
+  if (id === ID_ТАВЕРНЫ || СВЕТЛЫЕ_ТЕМЫ.includes(id)) return false;
+  const низ = String(settings.cardBgEnd || settings.cardBgStart || '#000000');
+  return Number(settings.cardBgAlpha ?? 0) >= 60 && яркость(String(settings.cardBgStart || '#000000')) > 0.55 && яркость(низ) > 0.45;
+}
 // «Как в Таверне» на светлой теме SillyTavern: фон карточки светлый.
-function светлаяТаверна(id) {
-  return id === ID_ТАВЕРНЫ && яркость(String(settings.cardBgStart || '#000000')) > 0.55;
+export function светлаяТаверна(id) {
+  return (id === ID_ТАВЕРНЫ && яркость(String(settings.cardBgStart || '#000000')) > 0.55) || своёСветлое(id);
 }
 
 // Класс темы вешаем на <html>: правила вида :root.hud-theme-medieval
@@ -1093,4 +1111,6 @@ export function applyThemeClass(id) {
   // Светлая тема Таверны (Bujo и подобные) берёт общий слой светлых тем
   // (css/themes/light.css) — своего класса темы у неё нет.
   root.classList.toggle('hud-tavern-light', светлаяТаверна(id));
+  // Панель настроек лежит на фоне Таверны, а не карточки: ей своё светлое не указ (css/settings-friendly.css).
+  root.classList.toggle('hud-own-light', своёСветлое(id));
 }

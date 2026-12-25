@@ -4,7 +4,7 @@
    над хозяином или после касания (.fx-run), и замирают там, где остановили. */
 
 .hud-home {
-  --h-ok: #5fd897; --h-late: #ff8a9a; --h-wait: #f0be5a; --h-mute: color-mix(in srgb, currentColor 55%, transparent);
+  --h-ok: #5fd897; --h-late: #ff8a9a; --h-wait: #f0be5a; --h-mute: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690));
   --h-paper: #26212e; --h-paper-2: #3a3346; --h-edge: color-mix(in srgb, currentColor 10%, transparent);
   --h-letter: #1d1924; --h-ink: #ece7f2;
   --k-power: #ffd56b; --k-gas: #8fb4ff; --k-heat: #ff9f6b; --k-water: #6cc7ff; --k-hw: #ff9fb0; --k-sewer: #a9b4c4;
@@ -239,10 +239,10 @@
 .hud-home-lolly line { stroke: var(--h-ok); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .hud-home-lolly circle { fill: var(--h-ok); transform-box: fill-box; transform-origin: center; animation: hud-home-bob 1.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.12s); animation-play-state: paused; }
 .hud-home-lolly.is-over line { stroke: var(--h-late); } .hud-home-lolly.is-over circle { fill: var(--h-late); }
-.hud-home-lolly text { font-size: calc(7.5px * var(--hud-fs, 1)); fill: currentColor; fill-opacity: .55; text-anchor: middle; }
+.hud-home-lolly text { font-size: calc(7.5px * var(--hud-fs, 1)); fill: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); text-anchor: middle; }
 .hud-home-settle.has-pick .hud-home-lolly:not(.is-picked) { opacity: .35; }
 .hud-home-lolly.is-picked circle { stroke: currentColor; stroke-width: 1.5; }
-.hud-home-lolly.is-picked text { fill-opacity: 1; font-weight: 700; }
+.hud-home-lolly.is-picked text { fill: currentColor; font-weight: 700; }
 .hud-home-lolly:focus-visible circle { stroke: currentColor; stroke-width: 2; }
 @keyframes hud-home-bob { 0%, 100% { scale: 1; } 50% { scale: 1.35; } }
 .hud-home-settle-cap { margin: 0; min-height: 2.9em; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.45; color: var(--h-mute); }

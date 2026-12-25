@@ -73,14 +73,14 @@ const найти = (и) => PC.контактСНастоящимИменем(к�
 проверить('просто имя — ничего', найти('Ярослав') === null);
 
 const ярл = PC.имяСЯрлыкомHTML(найти('Любимая'));
-проверить('пузырь: закрыт, имя в summary, настоящее — внутри', /^<details class="hud-nick" data-reveal="1"><summary class="hud-nick-name"[^>]*>Любимая<\/summary>/.test(ярл.replace(/​/g, '')) && !/ open/.test(ярл) && /hud-nick-pop[^]*Злата Лесная/.test(ярл.replace(/​/g, '')), ярл);
+проверить('пузырь: закрыт, имя в summary, настоящее — внутри', /^<details class="hud-nick" data-reveal="1"><summary class="hud-nick-name"[^>]*>Любимая<\/summary>/.test(ярл.replace(/[\u200B\u2060]/g, '')) && !/ open/.test(ярл) && /hud-nick-pop[^]*Злата Лесная/.test(ярл.replace(/[\u200B\u2060]/g, '')), ярл);
 проверить('без пузыря: только чёрточки и подсказка', !/<details/.test(PC.имяСЯрлыкомHTML(найти('Любимая'), { пузырь: false })) && /title="Злата Лесная"/.test(PC.имяСЯрлыкомHTML(найти('Любимая'), { пузырь: false })));
 проверить('фото: у ласковой — по настоящему, у ложной — по записи', PC.имяДляФото('Любимая', найти('Любимая')) === 'Злата Лесная' && PC.имяДляФото('Автосервис', найти('Автосервис')) === 'Автосервис');
 const лицо = PC.avaFace('Злата Лесная', 'x', '', '', 'Любимая');
 проверить('лицо: ищем по настоящему, буква — по записи', /data-ava-name="Злата Лесная"/.test(лицо) && />Л</.test(лицо), лицо);
 
 // --- контакты -------------------------------------------------------------------------
-const кн = PA.buildContactsApp(контакты, { владелец: 'Тимур Лесной' }).replace(/​/g, '').replace(/ data-edit(?:-[a-z]+)?="[^"]*"/g, '');
+const кн = PA.buildContactsApp(контакты, { владелец: 'Тимур Лесной' }).replace(/[\u200B\u2060]/g, '').replace(/ data-edit(?:-[a-z]+)?="[^"]*"/g, '');
 const строкаКн = (имя) => (кн.match(new RegExp('<div class="hud-pc-row[^"]*">(?:(?!<div class="hud-pc-row).)*?' + имя + '[^]*?(?=<div class="hud-pc-row|<\\/div>\\s*<div class="hud-pc-total)', 's')) || [''])[0];
 проверить('контакты: «Любимая» с пузырём, без маски и без второй строки', /hud-nick-name[^>]*>Любимая</.test(строкаКн('Любимая')) && !/hud-fake/.test(строкаКн('Любимая')) && !/hud-contact-full/.test(строкаКн('Любимая')), строкаКн('Любимая'));
 проверить('контакты: фото «Любимой» ищется по её имени', /data-ava-name="Злата Лесная"[^>]*>Л</.test(строкаКн('Любимая')), строкаКн('Любимая').slice(0, 300));
@@ -89,7 +89,7 @@ const строкаКн = (имя) => (кн.match(new RegExp('<div class="hud-pc-
 
 // --- переписка: шапка и список ---------------------------------------------------------
 const чаты = { 'Злата Лесная': { owner: 'Тимур Лесной', messages: ['Злата Лесная -> Тимур Лесной: ты скоро? | 18:40 | Read'] } };
-const мс = M.buildMessengerHTML(чаты, 'u1', 'Тимур Лесной', '10.04.2031', контакты).replace(/​/g, '');
+const мс = M.buildMessengerHTML(чаты, 'u1', 'Тимур Лесной', '10.04.2031', контакты).replace(/[\u200B\u2060]/g, '');
 const список = (мс.match(/<button class="hud-phone-chat-row[^]*?<\/button>/) || [''])[0];
 const шапка = (мс.match(/<div class="hud-phone-header">[^]*?hud-phone-options/) || [''])[0];
 проверить('список чатов: «Любимая» чёрточками, без пузыря (нажатие открывает чат)', /class="hud-nick-name" title="Злата Лесная"[^>]*>Любимая</.test(список) && !/<details/.test(список), список);
@@ -172,13 +172,13 @@ const шапка = (мс.match(/<div class="hud-phone-header">[^]*?hud-phone-opt
   const у2 = з.phone2.chatsMap['Котик'].messages, у1 = з.chatsMap['Котёнок'].messages;
   проверить('зеркало: в телефон игрока строка идёт с его настоящим именем', у2.some(s => /^Тимур Лесной -> Ника: Ты где\?/.test(s)) && !у2.some(s => /Котёнок/.test(s)), JSON.stringify(у2));
   проверить('зеркало: в телефон персонажа — без прозвища «Котик»', у1.some(s => /^Ника -> Тимур Лесной: Купи хлеба/.test(s)) && !у1.some(s => /Котик/.test(s)), JSON.stringify(у1));
-  const мс2 = M.buildMessengerHTML(з.phone2.chatsMap, 'phone2-u9', 'Ника', '10.04.2031', з.phone2.phone.contacts).replace(/​/g, '');
+  const мс2 = M.buildMessengerHTML(з.phone2.chatsMap, 'phone2-u9', 'Ника', '10.04.2031', з.phone2.phone.contacts).replace(/[\u200B\u2060]/g, '');
   проверить('зеркало: у игрока личный чат не стал группой', !/hud-phone-chat-group/.test(мс2) && !/data-chat-group/.test(мс2), (мс2.match(/<button class="hud-phone-chat-row[^]*?<\/button>/) || [''])[0].slice(0, 300));
 
   // Группа: подписи, фото и участники — как записано в этом телефоне.
   const группа = { 'Семья': { owner: 'Тимур Лесной', participants: 'Тимур Лесной, Ника, Майя Лесная', messages: ['Майя Лесная -> Семья: Торт? | 17:50 | Read', 'Ника -> Семья: Заберу | 17:52 | Read', 'Тимур Лесной -> Семья: Отвезу | 17:55 | Read'] } };
   const кг = [{ name: 'Котёнок', whoIs: 'Ника' }, { name: 'Сестрёнка', whoIs: 'Майя Лесная' }];
-  const мг = M.buildMessengerHTML(группа, 'u8', 'Тимур Лесной', '10.04.2031', кг).replace(/​/g, '');
+  const мг = M.buildMessengerHTML(группа, 'u8', 'Тимур Лесной', '10.04.2031', кг).replace(/[\u200B\u2060]/g, '');
   проверить('группа: подпись отправителя — «Котёнок» чёрточками, настоящее в подсказке', /<span class="hud-msg-sender"[^>]*><span class="hud-nick-name" title="Ника">Котёнок<\/span><\/span>/.test(мг));
   проверить('группа: фото по настоящему имени, буква по записи', /hud-msg-avatar[^>]*data-ava-name="Майя Лесная"[^>]*>С/.test(мг));
   проверить('группа: участники как записаны, «▾» с пробелом', /Участники: Тимур Лесной, <span class="hud-nick-name" title="Ника"[^>]*>Котёнок<\/span>, <span class="hud-nick-name" title="Майя Лесная"[^>]*>Сестрёнка<\/span>/.test(мг) && /Семья <span style/.test(мг));
@@ -225,7 +225,7 @@ const шапка = (мс.match(/<div class="hud-phone-header">[^]*?hud-phone-opt
   проверить('группы: занятое название не перезаписано', ч2['Работа'].messages.length === 1 && !/Олжас/.test(JSON.stringify(ч2['Работа'])), JSON.stringify(ч2['Работа']));
   const ещё = U.зеркалоДвухТелефонов(з, опц);
   проверить('группы: повторный проход ничего не добавляет', JSON.stringify(ещё.chatsMap) === JSON.stringify(ч1) && JSON.stringify(ещё.phone2.chatsMap) === JSON.stringify(ч2));
-  const мс = M.buildMessengerHTML(ч1, 'u7', 'Тимур Лесной', '10.04.2031', данные().phone.contacts).replace(/​/g, '');
+  const мс = M.buildMessengerHTML(ч1, 'u7', 'Тимур Лесной', '10.04.2031', данные().phone.contacts).replace(/[\u200B\u2060]/g, '');
   const друзья = (мс.match(/data-chat-key="Друзья"[^]*?(?=<div class="hud-phone-subbody"|$)/) || [''])[0];
   проверить('группы: у персонажа «Друзья» — группа, свои строки справа', /data-chat-group="1"/.test(друзья) && /hud-msg-wrapper outgoing/.test(друзья), друзья.slice(0, 300));
   const пусто = { chatsMap: { 'А': { owner: 'Тимур Лесной', messages: [с('Олжас', 'Тимур Лесной', 'привет', '10:00')] } }, phone: { contacts: [] }, phone2: { chatsMap: {}, phone: { contacts: [] } } };

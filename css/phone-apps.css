@@ -1274,7 +1274,7 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
    карточке, выходные чуть подкрашены, сегодняшний день светится, лист дня и
    «Скоро» — группами на поверхности. Цвета — из темы телефона. */
 .hud-cal .hud-cal-month { padding: 8px 6px 6px; border-radius: 18px; background: color-mix(in srgb, currentColor 5%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 6%, transparent); }
-.hud-cal-day.is-weekend b { opacity: .85; color: color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 55%, currentColor); }
+.hud-cal-day.is-weekend b { opacity: 1; color: color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 55%, currentColor); }
 .hud-cal-day.is-weekend.is-past b { opacity: .42; }
 .hud-cal-day.is-selected.is-today b { box-shadow: 0 0 0 3px color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 28%, transparent), 0 0 14px color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 55%, transparent); animation: hud-cal-today 3.2s ease-in-out infinite; animation-play-state: paused; }
 @keyframes hud-cal-today { 0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 28%, transparent), 0 0 14px color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 55%, transparent); } 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 12%, transparent), 0 0 18px color-mix(in srgb, var(--hud-cal-own, #ff5b8a) 40%, transparent); } }

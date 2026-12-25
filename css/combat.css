@@ -11,7 +11,7 @@
 .hud-cb-stage.is-threat { --stg: #e0a458; } .hud-cb-stage.is-fight { --stg: #e46a6a; } .hud-cb-stage.is-pause { --stg: #8ab4e8; }
 .hud-cb-stage.is-chase { --stg: #c38ae8; } .hud-cb-stage.is-over { --stg: #7fc49a; }
 .hud-cb-queue { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--hud-sp-2); font-size: var(--hud-fs-md); }
-.hud-cb-queue > i { font-style: normal; opacity: .5; }
+.hud-cb-queue > i { font-style: normal; opacity: 1; color: color-mix(in srgb, var(--SmartThemeEmColor, currentColor) 55%, var(--hud-grey, #8a8690)); }
 .hud-cb-queue span { border-radius: var(--hud-r-pill); border: 1px solid rgba(255,255,255,.12); }
 .hud-cb-queue span.is-now { border-color: #f0c27a; background: rgba(240,194,122,.16); font-weight: 650; }
 .hud-cb-sec { display: grid; }
@@ -22,7 +22,7 @@
 .hud-cb-rings { width: 100%; height: auto; }
 .hud-cb-rings .ring { fill: none; stroke: rgba(255,255,255,.12); stroke-dasharray: 3 3; }
 .hud-cb-rings .ring.r-close { stroke: rgba(228,106,106,.35); }
-.hud-cb-rings .ring-label { font-size: calc(7px * var(--hud-fs, 1)); fill: rgba(255,255,255,.35); text-anchor: middle; }
+.hud-cb-rings .ring-label { font-size: calc(7px * var(--hud-fs, 1)); fill: #c5c3c8; text-anchor: middle; }
 .hud-cb-rings .me { fill: color-mix(in srgb, var(--hud-accent, #d96a8a) 70%, #fff); stroke: #fff; stroke-width: 1.2; }
 .hud-cb-rings .me-label, .hud-cb-rings .pt text { font-size: calc(7.5px * var(--hud-fs, 1)); font-weight: 700; text-anchor: middle; fill: #fff; pointer-events: none; }
 .hud-cb-rings { overflow: visible; } /* кружок с фото у дальнего кольца чуть выходит за край */
@@ -100,7 +100,7 @@
   background: radial-gradient(120% 140% at 0% 50%, color-mix(in srgb, var(--v-acc) 30%, transparent), color-mix(in srgb, var(--v-acc) 8%, rgba(0,0,0,.2)));
   border: 1px solid color-mix(in srgb, var(--v-acc) 55%, transparent); box-shadow: 0 0 16px -6px var(--v-glow), inset 0 1px 0 rgba(255,255,255,.1); }
 .hud-cb-stage > span { display: grid; line-height: 1.1; }
-.hud-cb-stage small { font-size: calc(9px * var(--hud-fs, 1)); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.hud-cb-stage small { font-size: calc(9px * var(--hud-fs, 1)); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: 1; }
 .hud-cb.is-fight .hud-cb-stage .hud-v-medal { animation: hud-cb-throb 1.6s ease-in-out infinite; }
 @keyframes hud-cb-throb { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--v-acc) 25%, transparent), 0 0 14px var(--v-glow); } }
 @media (prefers-reduced-motion: reduce) { .hud-cb.is-fight .hud-cb-stage .hud-v-medal { animation: none; } }
@@ -123,7 +123,7 @@
 /* Светлые темы: белые линии и бледные подписи боя — тёмными тонами. */
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-rings .ring { stroke: rgba(0,0,0,.2); }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-rings .ring.r-close { stroke: rgba(190,40,50,.4); }
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-rings .ring-label { fill: rgba(0,0,0,.45); }
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-rings .ring-label { fill: #454348; }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-rings .s-neutral circle { fill: #8a8494; stroke: #4a4552; }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-people li.s-ally b { color: #23794a; } :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-people li.s-enemy b { color: #b8303a; }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-people li em { border-color: rgba(0,0,0,.2); }
@@ -139,4 +139,4 @@
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-adbar, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-nerve i { background: rgba(0,0,0,.08); }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-later { color: #8a5a12; } :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-later.is-crash { color: #2f5f9e; }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-cover li { background: rgba(0,0,0,.035); }
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-track { color: rgba(0,0,0,.55); }
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-cb-track { color: #3e3c41; }

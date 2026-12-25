@@ -8,7 +8,7 @@
 /* --- Каваи -------------------------------------------------------------- */
 .hud-theme-kawaii {
   --hud-text: #4a2338;
-  --hud-text-muted: rgba(74,35,56,.62);
+  --hud-text-muted: color-mix(in srgb, #4a2338 66%, var(--hud-grey, #8a8690));
   --hud-border: rgba(190,100,150,.26);
   --hud-radius: 18px;
 }
@@ -46,7 +46,7 @@
   --lt-paper: rgba(255,255,255,.58);
   --lt-paper-2: rgba(255,255,255,.34);
   --lt-ink: #4a2338;
-  --lt-ink-soft: rgba(74,35,56,.62);
+  --lt-ink-soft: #624959;
   --lt-line: rgba(190,100,150,.24);
   --lt-solid: #ffe6f2;
 }

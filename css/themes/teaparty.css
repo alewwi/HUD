@@ -8,9 +8,9 @@
 .hud-theme-teaparty {
   --hud-radius: 12px;
   --lt-paper: rgba(255, 253, 249, .78); --lt-paper-2: rgba(255, 253, 249, .5);
-  --lt-ink: #5e3a4a; --lt-ink-soft: rgba(94, 58, 74, .76);
+  --lt-ink: #5e3a4a; --lt-ink-soft: #694c5b;
   --lt-line: rgba(209, 97, 113, .3); --lt-solid: #fff8ee;
-  --hud-text: #5e3a4a; --hud-text-muted: rgba(94, 58, 74, .76);
+  --hud-text: #5e3a4a; --hud-text-muted: color-mix(in srgb, #5e3a4a 76%, var(--hud-grey, #8a8690));
   --hud-border: rgba(209, 97, 113, .34);
   --tp-rose: #d16171; --tp-rose-d: #b44c5f; --tp-gold: #efc983; --tp-gold-d: #c99a55; --tp-paper: #fff8ee; --tp-pink: #eb9bb6; --tp-pink-s: #fbd9e3; --tp-plum: #6e4f63;
   --th-empty-world: 'Чай ещё не налит.';

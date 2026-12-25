@@ -63,6 +63,8 @@ const случаи = [
   ['father of Nora', '', 'other'],
   ['her father', '', 'parent'],
   ['future husband', '', 'love'],
+  // Родня по браку — «семья», а не брат, мать или сын.
+  ['sister-in-law, best friend', '', 'family'], ['mother-in-law', '', 'family'], ['son in law', '', 'family'], ['younger sister', '', 'sibling'],
   // Прежние ловушки (tests/wave3.mjs) — на месте.
   ['раздражение из-за промаха', '', 'other'], ['медсестра', '', 'other'], ['единственная женщина', '', 'other'],
   ['жена', '', 'family'], ['шурин', '', 'family'], ['невеста', '', 'love'], ['подруга детства', '', 'friend'],

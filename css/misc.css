@@ -181,7 +181,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-shot-options { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 22px; padding: 2px 18px 18px; }
 .hud-shot-options section { display: grid; gap: 10px; min-width: 0; }
 .hud-shot-options :is(p, small) { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.hud-shot-options small { font-size: calc(12.5px * var(--hud-fs, 1)); opacity: .78; }
+.hud-shot-options small { font-size: calc(12.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); }
 .hud-shot-options small:empty, .hud-shot-options p:empty { display: none; }
 .hud-shot-dlg-desc { padding-inline-start: 11px; border-inline-start: 2px solid #9998; font-style: italic; text-wrap: pretty; }
 .hud-shot-options .hud-shot-dlg-warn { opacity: 1; padding: 9px 12px; border-radius: 10px; background: #d9930026; }
@@ -346,7 +346,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-media-body { padding: 12px 16px; overflow: auto; }
 .hud-media-kind {
   font-size: calc(10.5px * var(--hud-fs, 1)); letter-spacing: .07em; text-transform: uppercase;
-  opacity: .55; margin-bottom: 6px;
+  opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); margin-bottom: 6px;
 }
 .hud-media-desc { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.55; }
 
@@ -436,6 +436,15 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
   display: grid; gap: 5px 10px;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
 }
+/* Карта тела списком: строка сжимала сетку до половины блока, а лента вбок
+   (events.js) обрывалась на третьей зоне. Зоны — на всю ширину, все сразу,
+   с переносом на следующий ряд. Доверие (.hud-trustmap) живёт по-своему. */
+.hud-bodymap:not(.hud-trustmap) { flex: 1 1 100%; width: 100%; min-width: 0; box-sizing: border-box; }
+.hud-os-card .hud-bodymap.is-capped-x:not(.hud-trustmap) {
+  display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); align-items: stretch; gap: 8px;
+  overflow: visible !important; padding: 0 !important; -webkit-mask: none; mask: none;
+}
+.hud-os-card .hud-bodymap.is-capped-x:not(.hud-trustmap) > .hud-zone { max-width: none !important; }
 .hud-zone {
   display: grid; align-items: center; gap: 8px;
   grid-template-columns: minmax(0, 1fr) 58px 22px;
@@ -494,7 +503,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 }
 .hud-body-diary .hud-diary-text { color: #e8dde2; }
 .hud-body-diary .hud-diary-time,
-.hud-body-diary .hud-diary-author { color: rgba(232,221,226,.62); }
+.hud-body-diary .hud-diary-author { color: #c4bcc3; }
 /* Капля воска: пятно с потёком вниз. Цвет — тёплый сургуч. */
 .hud-wax {
   position: absolute; border-radius: 50%;
@@ -510,7 +519,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 }
 .hud-body-mood {
   margin-top: 6px; font-size: calc(10.5px * var(--hud-fs, 1)); letter-spacing: .06em;
-  text-transform: uppercase; opacity: .55;
+  text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690));
 }
 /* Вкладка дневника тела — с оттенком NSFW, чтобы не перепутать с обычной. */
 .hud-tab.hud-body-tab.active { color: var(--hud-nsfw-color, #d9548a); }
@@ -537,7 +546,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-fear b { font-weight: 600; }
 /* Пояснение модели к силе — второй строкой внутри плашки. */
 .hud-fear.has-why { flex-wrap: wrap; border-radius: 14px; row-gap: 2px; }
-.hud-fear-why { flex-basis: 100%; padding-left: 20px; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.35; font-style: italic; opacity: .78; white-space: normal; overflow-wrap: break-word; }
+.hud-fear-why { flex-basis: 100%; padding-left: 20px; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.35; font-style: italic; opacity: 1; color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); white-space: normal; overflow-wrap: break-word; }
 .hud-fear em {
   font-style: normal; font-size: calc(10px * var(--hud-fs, 1)); letter-spacing: .02em;
   padding: 1px 6px; border-radius: var(--hud-r-chip);
@@ -710,7 +719,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
   display: block; margin: 0 0 5px; padding: 4px 8px;
   border-left: 2px solid currentColor;
   border-radius: 4px; background: rgba(255,255,255,.06);
-  font-size: .88em; line-height: 1.35; opacity: .85;
+  font-size: .88em; line-height: 1.35; opacity: 1;
 }
 .hud-msg-reply-who { display: block; font-weight: 700; opacity: .9; }
 .hud-msg-reply-text { display: block; opacity: .78; max-height: 8.1em; overflow-y: auto; overflow-wrap: anywhere; scrollbar-width: thin; }
@@ -718,7 +727,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 /* «Переслано» — строкой над содержимым, со стрелкой. */
 .hud-msg-fwd {
   display: flex; align-items: center; gap: 5px;
-  margin: 0 0 4px; font-size: .8em; opacity: .6; font-style: italic;
+  margin: 0 0 4px; font-size: .8em; opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); font-style: italic;
 }
 .hud-msg-fwd .hud-g-ico { width: 13px; height: 13px; }
 
@@ -746,7 +755,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-link-menu-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 .hud-link-menu-head button { padding: 2px 8px; border-radius: 7px; border: 1px solid color-mix(in srgb, currentColor 24%, transparent); background: transparent; color: inherit; font: inherit; font-size: calc(11px * var(--hud-fs, 1)); cursor: pointer; }
 .hud-link-menu-sec { display: flex; flex-direction: column; padding: 3px 0; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
-.hud-link-menu-sec small { font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.3; opacity: .82; padding: 2px 8px; color: var(--hud-text-muted, inherit); }
+.hud-link-menu-sec small { font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.3; opacity: 1; padding: 2px 8px; color: var(--hud-text-muted, inherit); }
 .hud-link-menu-sec small.is-head { font-weight: 700; letter-spacing: .02em; text-transform: uppercase; font-size: calc(9.5px * var(--hud-fs, 1)); }
 .hud-link-menu-sec button.is-sec { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .hud-link-menu-sec button.is-sec span { min-width: 20px; padding: 0 6px; border-radius: 999px; font-size: calc(10.5px * var(--hud-fs, 1)); text-align: center; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 28%, transparent); }
@@ -759,7 +768,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-scene-pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; margin-top: 5px; }
 .hud-scene-piece { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 4px; border-radius: 9px; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); background: color-mix(in srgb, currentColor 6%, transparent); color: inherit; cursor: pointer; font: inherit; }
 .hud-scene-piece i { display: block; width: 100%; height: 44px; }
-.hud-scene-piece small { font-size: calc(10px * var(--hud-fs, 1)); line-height: 1.15; text-align: center; opacity: .8; }
+.hud-scene-piece small { font-size: calc(10px * var(--hud-fs, 1)); line-height: 1.15; text-align: center; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 .hud-scene-piece.is-off i { opacity: .22; }
 .hud-scene-piece.is-off small { text-decoration: line-through; }
 :root.hud-hide-t-self .hud-scene-t { background-image: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
@@ -807,14 +816,14 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 }
 .hud-fake-name .hud-g-ico, .hud-fake-mark .hud-g-ico { width: 13px; height: 13px; opacity: 1; fill: currentColor; }
 .hud-fake-mark { display: inline-flex; vertical-align: -2px; margin-right: 4px; color: color-mix(in srgb, #e3ad4f 85%, currentColor); }
-.hud-phone-real { display: block; margin-top: 3px; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.3; font-style: italic; opacity: .8; overflow-wrap: anywhere; font-weight: 400; }
+.hud-phone-real { display: block; margin-top: 3px; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.3; font-style: italic; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); overflow-wrap: anywhere; font-weight: 400; }
 
 /* Что сделали с телефоном за кадром: закрыто, открывается по нажатию. */
 .hud-offscreen { width: fit-content; max-width: 88%; box-sizing: border-box; margin: 8px auto; text-align: center; font-size: .8em; }
 .hud-offscreen > summary { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 3px 11px; border-radius: 11px; background: color-mix(in srgb, currentColor 10%, transparent); opacity: .85; }
 .hud-offscreen .hud-g-ico { flex: 0 0 13px; width: 13px; height: 13px; opacity: 1; fill: currentColor; }
-.hud-offscreen-text { margin-top: 5px; font-style: italic; line-height: 1.35; opacity: .85; overflow-wrap: anywhere; }
-.hud-offscreen-text small { opacity: .6; font-style: normal; white-space: nowrap; }
+.hud-offscreen-text { margin-top: 5px; font-style: italic; line-height: 1.35; opacity: 1; overflow-wrap: anywhere; }
+.hud-offscreen-text small { opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); font-style: normal; white-space: nowrap; }
 .hud-phone-input-bar.is-blocked { justify-content: center; }
 .hud-phone-input-bar.is-blocked .hud-offscreen { margin: 0 auto; max-width: 100%; }
 .hud-phone-input-bar.is-blocked .hud-offscreen > summary { color: color-mix(in srgb, #e88a8a 85%, currentColor); opacity: 1; }
@@ -826,11 +835,11 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-msg-xfer-ico svg { width: 17px; height: 17px; }
 .hud-msg-xfer-body { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
 .hud-msg-xfer-sum { font-size: 1.12em; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.hud-msg-xfer-body small { font-size: .78em; opacity: .7; }
+.hud-msg-xfer-body small { font-size: .78em; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-msg-xfer + .hud-msg-text { margin-top: 5px; }
 /* Комментарий к переводу — внутри карточки, отдельной плашкой. */
 .hud-msg-xfer-note { display: flex; flex-direction: column; gap: 1px; padding: 5px 8px; border-radius: 9px; background: color-mix(in srgb, currentColor 8%, transparent); border-left: 2px solid #3fb37f; overflow-wrap: anywhere; }
-.hud-msg-xfer-note small { font-size: .72em; opacity: .65; }
+.hud-msg-xfer-note small { font-size: .72em; opacity: 1; color: color-mix(in srgb, currentColor 65%, var(--hud-grey, #8a8690)); }
 .hud-msg-xfer-note span { font-size: .95em; line-height: 1.3; }
 
 /* Опрос. Проценты и ширину полос считает расширение — модель присылает
@@ -852,8 +861,8 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 }
 .hud-poll-option.is-leading .hud-poll-bar > span { opacity: .9; }
 .hud-poll-option.is-leading .hud-poll-label { font-weight: 700; }
-.hud-poll-voters { display: block; margin-top: 2px; font-size: .78em; opacity: .6; }
-.hud-poll-total { margin-top: 4px; font-size: .78em; opacity: .55; }
+.hud-poll-voters { display: block; margin-top: 2px; font-size: .78em; opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); }
+.hud-poll-total { margin-top: 4px; font-size: .78em; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); }
 
 /* Реакции под пузырём. Ставит их человек, поэтому они и выглядят как
    наклейки поверх, а не как часть сообщения. */
@@ -954,7 +963,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-detail-pill.is-soon  .hud-pill-label { color: #86bcff; }
 .hud-detail-pill.is-later .hud-pill-label { color: #a9b0c2; }
 /* Дальняя цель — не сегодняшняя забота: приглушаем, но не прячем. */
-.hud-detail-pill.is-later { opacity: .88; }
+.hud-detail-pill.is-later { opacity: 1; }
 
 /* --- Кружок с инициалами у отношений -------------------------------------
    Метка тут — имя человека, и в списке из шести строк глаз читает имена
@@ -1009,7 +1018,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
    помогает найти строку, а не перетягивает на себя взгляд. */
 .hud-pill-ico {
   font-style: normal; margin-right: 5px;
-  font-size: 1.05em; line-height: 1; opacity: .85;
+  font-size: 1.05em; line-height: 1; opacity: 1;
 }
 
 /* Доля процентом — тонкая полоса по низу плитки. Лежит на самой кромке,
@@ -1226,7 +1235,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
   height: 2px; border-radius: 1px;
   background: color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 50%, transparent);
 }
-.hud-phase-step:not(.is-now):not(.is-past) { opacity: .8; }
+.hud-phase-step:not(.is-now):not(.is-past) { opacity: 1; }
 
 /* --- Звёзды отзыва: градиент вместо плоского жёлтого -------------------- */
 .hud-stars-rating {
@@ -1338,7 +1347,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
   width: max-content; max-width: 100%;
   padding: 1px 9px 1px 7px; margin-bottom: 5px;
   border-radius: var(--hud-r-chip);
-  font-weight: 700; letter-spacing: .07em; text-transform: uppercase; opacity: .9;
+  font-weight: 700; letter-spacing: .07em; text-transform: uppercase; opacity: 1;
   color: var(--nfx-36, #ffc2da);
   text-shadow: 0 0 8px var(--nfx-29, rgba(226,92,150,.45));
   background: linear-gradient(90deg, var(--nfx-37, rgba(226,92,150,.30)), var(--nfx-38, rgba(226,92,150,.08)));
@@ -1640,9 +1649,9 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-perc-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hud-perc-body { min-width: 0; flex: 1; }
 .hud-perc-body b { display: block; }
-.hud-perc-body p { margin: 2px 0 0; font-size: .9em; line-height: 1.4; opacity: .88; }
+.hud-perc-body p { margin: 2px 0 0; font-size: .9em; line-height: 1.4; opacity: 1; }
 .hud-perc-trust, .hud-pet-bond { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: calc(10.5px * var(--hud-fs, 1)); }
-.hud-perc-trust span, .hud-pet-bond span { opacity: .6; text-transform: uppercase; letter-spacing: .06em; }
+.hud-perc-trust span, .hud-pet-bond span { opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); text-transform: uppercase; letter-spacing: .06em; }
 .hud-perc-trust > i, .hud-pet-bond > i { flex: 1; height: 5px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
 .hud-perc-trust > i > i, .hud-pet-bond > i > i { display: block; height: 100%; border-radius: inherit; background: var(--hud-accent, #8c5ad2); }
 .hud-perc.is-low .hud-perc-trust > i > i { background: #e0566b; }
@@ -1671,7 +1680,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-ill-meter i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ill), #58c18a); }
 .hud-ill-meter small { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(10px * var(--hud-fs, 1)); font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
 .hud-ill-row, .hud-pet-row { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; margin-top: 4px; font-size: .9em; }
-.hud-ill-row span, .hud-pet-row span { opacity: .6; }
+.hud-ill-row span, .hud-pet-row span { color: color-mix(in srgb, currentColor 66%, var(--hud-grey, #8a8690)); }
 .hud-ill-row p, .hud-pet-row p { margin: 0; line-height: 1.4; }
 
 /* Беременность */
@@ -1681,7 +1690,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-prg-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .hud-prg-ico { font-size: 1.2em; }
 .hud-prg-head em { font-style: normal; color: inherit; font-size: calc(10.5px * var(--hud-fs, 1)); padding: 1px 8px; border-radius: var(--hud-r-chip); background: rgba(255,180,210,.18); }
-.hud-prg-head small { margin-left: auto; opacity: .7; }
+.hud-prg-head small { margin-left: auto; opacity: 1; }
 .hud-prg-meter { position: relative; height: 8px; margin: 8px 0 6px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
 .hud-prg-meter i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffb3cf, #b69cff); }
 .hud-prg-meter s { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.4); }
@@ -1693,7 +1702,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
   background: rgba(255,255,255,.04); border: 1px solid var(--hud-border, rgba(255,255,255,.12)); border-left: 3px solid var(--gun);
 }
 .hud-gun.is-building { --gun: #ff8a3d; }
-.hud-gun.is-fired { --gun: #8a8f98; opacity: .75; }
+.hud-gun.is-fired { --gun: #8a8f98; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-gun-ico { flex: 0 0 auto; font-size: 1.1em; line-height: 1.3; }
 .hud-gun-body { min-width: 0; }
 .hud-gun-body p { margin: 0; line-height: 1.4; }
@@ -1711,9 +1720,9 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
   width: 42px; height: 42px; border-radius: 50%;
   display: grid; place-items: center; font-size: calc(22px * var(--hud-fs, 1)); background: rgba(140,90,210,.25);
 }
-.hud-pet-title small { opacity: .65; }
+.hud-pet-title small { opacity: 1; }
 .hud-pet-mood { font-style: normal; font-size: calc(10.5px * var(--hud-fs, 1)); padding: 2px 8px; border-radius: var(--hud-r-chip); background: rgba(255,255,255,.08); }
-.hud-pet-owner { margin-top: 6px; font-size: .85em; opacity: .75; }
+.hud-pet-owner { margin-top: 6px; font-size: .85em; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-pet-bond > i > i { background: linear-gradient(90deg, color-mix(in srgb, var(--hud-accent, #ff5c8a) 55%, #fff), var(--hud-accent, #ff5c8a)); }
 .hud-pet-skills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
 .hud-pet-skill { font-size: calc(10.5px * var(--hud-fs, 1)); padding: 2px 8px; border-radius: var(--hud-r-chip); border: 1px solid var(--hud-border, rgba(255,255,255,.15)); }
@@ -1734,7 +1743,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 }
 .hud-rel-mode {
   font: inherit; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1; padding: 5px 10px; border-radius: var(--hud-r-chip);
-  border: 0; background: transparent; color: inherit; opacity: .7; cursor: pointer;
+  border: 0; background: transparent; color: inherit; opacity: 1; cursor: pointer;
 }
 .hud-rel-mode.is-active { opacity: 1; background: var(--hud-accent, #8c5ad2); color: #fff; }
 /* Светлый акцент — тёмная подпись: чёрный или белый по светлоте акцента. */
@@ -1747,7 +1756,40 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
   overflow: auto; max-height: 520px;
   -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; overscroll-behavior: contain;
 }
+.hud-family-stage { container: hud-fam / inline-size; }
+/* Люди списком под рисунком — когда подписи в самом рисунке уже не прочесть. */
+.hud-fam-list { display: none; gap: 6px; margin-top: 8px; }
+.hud-fam-list .fam { font-size: calc(12px * var(--hud-fs, 1)); letter-spacing: .05em; color: color-mix(in srgb, var(--hud-accent, #d8b4fe) 55%, #fff); overflow-wrap: break-word; }
+.hud-fam-list ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 4px 10px; }
+.hud-fam-list li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: center; padding: 3px 0; }
+.hud-fam-list .ava { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--pc); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .28); }
+.hud-fam-list .ava img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hud-fam-list .ava i { font: 700 calc(11px * var(--hud-fs, 1))/1 system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+.hud-fam-list .is-user .ava { box-shadow: 0 0 0 2px #fff; } .hud-fam-list .is-primary .ava { box-shadow: 0 0 0 2px #f2c46b; }
+.hud-fam-list .is-unknown .ava { background: transparent; box-shadow: none; outline: 1.5px dashed currentColor; outline-offset: -2px; opacity: .7; }
+.hud-fam-list .who { display: grid; min-width: 0; line-height: 1.25; }
+.hud-fam-list .who b { font-size: calc(12.5px * var(--hud-fs, 1)); overflow-wrap: break-word; }
+.hud-fam-list small { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.25; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); overflow-wrap: break-word; min-width: 0; }
+.hud-fam-list .legit { grid-column: 2; margin-top: -6px; }
+@container hud-fam (max-width: 200px) {
+  .hud-fam-list li { grid-template-columns: 26px minmax(0, 1fr); column-gap: 7px; }
+  .hud-fam-list .ava { width: 26px; height: 26px; }
+  .hud-fam-list .who b { font-size: calc(12px * var(--hud-fs, 1)); }
+  .hud-fam-list .legit { grid-column: 1 / -1; margin: -4px -4px 0 0; letter-spacing: -.02em; }
+}
+:root.hud-scheme-light .hud-fam-list .fam { color: color-mix(in srgb, var(--hud-accent, #8c5ad2) 60%, #000); }
+/* В окне графа список стоит на тёмной панели и на светлых темах. */
+:root.hud-scheme-light .hud-rel-shell .hud-family-stage > .hud-fam-list .fam { color: color-mix(in srgb, var(--hud-accent, #d8b4fe) 45%, #fff); }
+.hud-rel-graph[data-fam-small] .hud-family-stage:not(.is-own) .hud-fam-list { display: grid; }
+@container hud-fam (max-width: 330px) { .hud-fam-list { display: grid; } }
 .hud-fam-zoom { display: flex; justify-content: flex-end; gap: 4px; margin: 0 2px 6px; }
+.hud-fam-zoom-btn.is-fit { white-space: nowrap; }
+/* На телефоне «Всё дерево» ломалось пополам: ей — свой ряд, круглые кнопки — под ней. */
+@container hud-fam (max-width: 250px) {
+  .hud-fam-zoom { flex-wrap: wrap; }
+  .hud-fam-zoom-btn { flex: 1 1 0; }
+  .hud-fam-zoom-btn.is-fit { order: -1; flex: 1 0 100%; }
+}
 .hud-fam-zoom-btn {
   font: inherit; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1; min-width: 34px; min-height: 30px; padding: 0 10px; border-radius: var(--hud-r-chip);
   border: 1px solid rgba(255,255,255,.14); background: rgba(0,0,0,.22); color: inherit; cursor: pointer;
@@ -1770,7 +1812,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-fam-ask > .row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; font-size: .86em; min-width: 0; }
 .hud-fam-ask > .row small { opacity: .7; }
 .hud-fam-ask > .row i { font-style: normal; font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
-.hud-fam-ask > .q { font-size: .86em; opacity: .85; }
+.hud-fam-ask > .q { font-size: .86em; opacity: 1; }
 .hud-fam-ask > .btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .hud-fam-ask button { padding: 4px 12px; border-radius: 10px; font: inherit; font-size: .86em; font-weight: 700; cursor: pointer; color: inherit;
   background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
@@ -1813,7 +1855,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 @media (hover: hover) and (pointer: fine) {
   .hud-fam-node:hover .hud-fam-card { fill: rgba(26,30,48,.96); stroke: color-mix(in srgb, var(--fc) 80%, transparent); }
 }
-.hud-fam-initials { fill: #fff; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 800; pointer-events: none; }
+.hud-fam-initials { fill: #fff; paint-order: stroke; stroke: rgba(0, 0, 0, .5); stroke-width: 2.4px; stroke-linejoin: round; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 800; pointer-events: none; }
 .hud-fam-name { fill: #f5f1ff; font-size: calc(12.5px * var(--hud-fs, 1)); font-weight: 700; pointer-events: none; }
 .hud-fam-role { fill: rgba(226,232,240,.6); font-size: calc(10px * var(--hud-fs, 1)); pointer-events: none; }
 .hud-fam-branch { color: var(--hud-accent-text, var(--hud-accent, #d8b4fe)); fill: currentColor; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; dominant-baseline: hanging; pointer-events: none; }
@@ -1829,7 +1871,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-dash-chip {
   display: inline-flex; align-items: center; gap: 4px; cursor: pointer; user-select: none;
   padding: 3px 9px; border-radius: var(--hud-r-chip); font-size: calc(11px * var(--hud-fs, 1));
-  border: 1px solid var(--hud-border, rgba(255,255,255,.14)); opacity: .6;
+  border: 1px solid var(--hud-border, rgba(255,255,255,.14)); opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690));
 }
 .hud-dash-chip input { margin: 0; accent-color: var(--hud-accent, #8c5ad2); }
 /* Выбранный виджет — в цвет темы, как галочки настроек. */
@@ -1838,17 +1880,17 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-dash-card { margin: 0; min-width: 0; }
 .hud-dash-grid .hud-arc-tiles { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); margin-bottom: 8px; }
 .hud-dash-grid .hud-arc-tile b { font-size: calc(19px * var(--hud-fs, 1)); }
-.hud-dash-foot { margin-top: 7px; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.45; opacity: .6; }
-.hud-dash-sub { font-size: calc(10.5px * var(--hud-fs, 1)); text-transform: uppercase; letter-spacing: .06em; opacity: .55; margin-bottom: 4px; }
+.hud-dash-foot { margin-top: 7px; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.45; opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); }
+.hud-dash-sub { font-size: calc(10.5px * var(--hud-fs, 1)); text-transform: uppercase; letter-spacing: .06em; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); margin-bottom: 4px; }
 .hud-dash-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
 
 .hud-dash-bars { display: flex; flex-direction: column; gap: 5px; }
 .hud-dash-bar { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(40px, 1fr) auto; align-items: center; gap: 8px; font-size: calc(11.5px * var(--hud-fs, 1)); }
 .hud-dash-bar-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hud-dash-bar-label em { font-style: normal; opacity: .55; font-size: calc(10.5px * var(--hud-fs, 1)); }
+.hud-dash-bar-label em { font-style: normal; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); font-size: calc(10.5px * var(--hud-fs, 1)); }
 .hud-dash-bar-track { height: 8px; border-radius: 4px; background: rgba(255,255,255,.07); overflow: hidden; }
 .hud-dash-bar-track i { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: #3987e5; }
-.hud-dash-bar-val { font-variant-numeric: tabular-nums; font-size: calc(11px * var(--hud-fs, 1)); opacity: .8; white-space: nowrap; }
+.hud-dash-bar-val { font-variant-numeric: tabular-nums; font-size: calc(11px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); white-space: nowrap; }
 
 .hud-dash-heat { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; }
 .hud-dash-cell { aspect-ratio: 1 / 1.6; border-radius: 3px; min-height: 14px; }
@@ -1859,7 +1901,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 
 .hud-dash-line { display: block; width: 100%; height: auto; overflow: visible; }
 .hud-dash-grid line, line.hud-dash-grid { stroke: rgba(255,255,255,.09); stroke-width: 1; }
-.hud-dash-tick { fill: currentColor; opacity: .5; font-size: calc(9px * var(--hud-fs, 1)); font-family: inherit; }
+.hud-dash-tick { fill: currentColor; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); font-size: calc(9px * var(--hud-fs, 1)); font-family: inherit; }
 .hud-dash-series { fill: none; stroke: #3987e5; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .hud-dash-end { fill: #3987e5; stroke: rgba(15,15,20,.9); stroke-width: 2; }
 .hud-dash-endlabel { fill: currentColor; font-size: calc(10px * var(--hud-fs, 1)); font-weight: 700; font-family: inherit; }
@@ -1882,7 +1924,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-arc-q[open] > summary { opacity: 1; }
 .hud-arc-q-body { margin-top: 6px; max-width: 62ch; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.5; padding: 8px 10px; border-radius: 0 7px 7px 0; background: rgba(0,0,0,.18); border-left: 2px solid var(--hud-accent, #8c5ad2); }
 .hud-arc-range .hud-arc-q[open], .hud-arc-chron .hud-arc-q[open] { flex-basis: 100%; }
-.hud-arc-head-note { margin-left: auto; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 400; opacity: .6; }
+.hud-arc-head-note { margin-left: auto; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 400; opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); }
 .hud-dash-card[data-widget="activity"] { grid-column: 1 / -1; }
 
 /* Сколько вы ролите (вкладка «Чат»): итог — последней плиткой в цвет темы. */
@@ -1893,7 +1935,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 @media (min-width: 601px) { @container hud (max-width: 470px) { .hud-gens .hud-arc-tiles.has-hud .hud-arc-tile:last-child { grid-column: 1 / -1; } } }
 /* cq ↑ */
 .hud-gens .hud-arc-tiles:not(.hud-gens-streaks) .hud-arc-tile:last-child { border-color: color-mix(in srgb, var(--hud-accent, #8c5ad2) 55%, transparent); background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 12%, transparent); }
-.hud-gens .hud-dash-sub small { text-transform: none; letter-spacing: 0; opacity: .8; }
+.hud-gens .hud-dash-sub small { text-transform: none; letter-spacing: 0; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 .hud-gens-days { display: flex; flex-direction: column; gap: 2px; }
 /* День — <details>: строка с полосой раскрывается в подробности. */
 .hud-gens-day { border-radius: 6px; }
@@ -1911,14 +1953,14 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-gens-date { white-space: nowrap; opacity: .75; font-variant-numeric: tabular-nums; }
 .hud-gens-track { display: flex; gap: 1px; height: 9px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, currentColor 9%, transparent); }
 .hud-gens-track i { display: block; height: 100%; min-width: 2px; }
-.hud-gens-val { font-variant-numeric: tabular-nums; font-size: calc(11px * var(--hud-fs, 1)); opacity: .8; white-space: nowrap; min-width: 2ch; text-align: right; }
+.hud-gens-val { font-variant-numeric: tabular-nums; font-size: calc(11px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); white-space: nowrap; min-width: 2ch; text-align: right; }
 
 /* =========================================================================
    СПРОСИТЬ ПРО СЮЖЕТ
    ========================================================================= */
 .hud-ask-btn { cursor: pointer; }
 .hud-ask-modal { width: min(560px, 94vw); }
-.hud-ask-modal .hud-modal-head small { display: block; margin-top: 2px; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 400; opacity: .6; }
+.hud-ask-modal .hud-modal-head small { display: block; margin-top: 2px; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 400; opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); }
 .hud-ask-log { display: flex; flex-direction: column; max-height: min(46vh, 420px); overflow: auto; }
 .hud-ask-log:not(:empty) { margin-bottom: 8px; }
 .hud-ask-q, .hud-ask-a {
@@ -1977,12 +2019,12 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-set-num { background: rgba(0,0,0,.3); border: 1px solid var(--hud-border); color: #fff; padding: 2px 4px; border-radius: 4px; }
 /* Сколько знаков брать (render/char-limit.js): счёт, предел, что будет с лишним. */
 .hud-lim { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; margin-top: 5px; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; letter-spacing: 0; text-transform: none; }
-.hud-lim > i { font-style: normal; opacity: .5; }
+.hud-lim > i { font-style: normal; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); }
 .hud-lim-now { min-width: 1.6em; text-align: end; font-variant-numeric: tabular-nums; }
 .hud-lim-name, .hud-lim-unit { opacity: .8; }
 .hud-lim .hud-lim-max { width: 5.4em; min-width: 0; min-height: 26px; margin: 0; padding: 2px 6px; box-sizing: border-box; border-radius: 7px; font: inherit; font-variant-numeric: tabular-nums; color: inherit; background: color-mix(in srgb, currentColor 9%, transparent); border: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
 .hud-lim .hud-lim-max:focus-visible { outline: 2px solid color-mix(in srgb, currentColor 65%, transparent); outline-offset: 1px; }
-.hud-lim-note { flex: 1 1 9em; min-width: 0; font-size: 1em; opacity: .72; }
+.hud-lim-note { flex: 1 1 9em; min-width: 0; font-size: 1em; opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); }
 .hud-lim.is-over .hud-lim-now { font-weight: 700; color: color-mix(in srgb, #ff9d3c 72%, currentColor); }
 .hud-lim.is-over .hud-lim-note { opacity: 1; font-weight: 600; }
 .hud-holgen-lims { display: grid; gap: 2px; }
@@ -2000,15 +2042,15 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-modal .hud-lore-count:focus-visible { outline: none; border-color: var(--hud-accent, #8c5ad2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--hud-accent, #8c5ad2) 35%, transparent); }
 .hud-modal label:has(> [data-lore-option]) { display: flex; align-items: center; gap: 8px; min-height: 30px; cursor: pointer; }
 .hud-modal label > [data-lore-option] { flex: none; margin: 0; }
-.hud-lore-tokens-note { display: block; margin-top: 3px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.3; opacity: .72; }
-.hud-set-max { margin-left: 4px; font-size: calc(11px * var(--hud-fs, 1)); opacity: .65; white-space: nowrap; }
+.hud-lore-tokens-note { display: block; margin-top: 3px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.3; opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); }
+.hud-set-max { margin-left: 4px; font-size: calc(11px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 65%, var(--hud-grey, #8a8690)); white-space: nowrap; }
 
 /* Галочка и подпись в одну строку: без обёртки подпись на узкой панели
    уезжала целиком на следующую строку, а галочка оставалась одна. */
 .hud-set-check > input[type="checkbox"] { flex: none; margin: 0; }
 
 /* Глубокая настройка (settings-deep.js): поле, под ним — его метки лесенкой. */
-.hud-fine-count { font-weight: 400; opacity: .65; font-size: .92em; }
+.hud-fine-count { font-weight: 400; opacity: 1; color: color-mix(in srgb, currentColor 65%, var(--hud-grey, #8a8690)); font-size: .92em; }
 .hud-fine-tree { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
 .hud-fine-num { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0; }
 .hud-fine-num .hud-set-num { flex: 0 0 auto; width: 52px; }
@@ -2018,7 +2060,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-fine-item.is-sub { font-size: .92em; gap: 6px; }
 /* Сжатые значения и их размеры (Генерация): подпись размера у галочки и
    строки «Поле — до N слов». На телефоне поле и числа — в две строки. */
-.hud-sizes-hint { display: block; opacity: .6; font-size: .88em; }
+.hud-sizes-hint { display: block; opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); font-size: .88em; }
 .hud-sizes-list { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
 .hud-sizes-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; padding: 2px 0 2px 6px; border-left: 2px solid transparent; }
 .hud-sizes-row.is-own { border-left-color: var(--hud-border); }
@@ -2029,7 +2071,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
    под ней — пример сводки и все данные HUD плашками-галочками по разделам. */
 .hud-sumpick > summary { line-height: 1.35; }
 .hud-sumpick-title { white-space: nowrap; }
-.hud-sumpick-now { font-weight: 400; font-size: .88em; opacity: .65; }
+.hud-sumpick-now { font-weight: 400; font-size: .88em; opacity: 1; color: color-mix(in srgb, currentColor 65%, var(--hud-grey, #8a8690)); }
 .hud-sumpick-now.is-own { opacity: .95; color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); }
 .hud-sumpick-tree { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
 .hud-sumpick-sec { min-width: 0; border-radius: 10px; border: 1px solid var(--hud-border); background: color-mix(in srgb, currentColor 3%, transparent); }
@@ -2045,9 +2087,9 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 @media (hover: hover) and (pointer: fine) { .hud-sumpick-head:hover { background: color-mix(in srgb, currentColor 5%, transparent); } }
 .hud-sumpick-count { min-width: 1.7em; padding: 1px 6px; border-radius: 999px; text-align: center; font-weight: 700; letter-spacing: 0; color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); background: color-mix(in srgb, var(--hud-accent, #d96a8a) 20%, transparent); }
 .hud-sumpick-count:empty { display: none; }
-.hud-sumpick-offnote { font-weight: 400; letter-spacing: 0; text-transform: none; opacity: .85; }
+.hud-sumpick-offnote { font-weight: 400; letter-spacing: 0; text-transform: none; opacity: 1; }
 .hud-sumpick-grp + .hud-sumpick-grp { margin-top: 7px; }
-.hud-sumpick-gname { display: block; margin: 0 0 4px 2px; font-size: .78em; opacity: .6; }
+.hud-sumpick-gname { display: block; margin: 0 0 4px 2px; font-size: .78em; opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); }
 .hud-sumpick-chips { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
 .hud-sumpick-chip { position: relative; display: inline-flex; max-width: 100%; cursor: pointer; }
 .hud-sumpick-chip input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
@@ -2077,7 +2119,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-sumpick-rawbox { margin-top: 4px; }
 .hud-sumpick-rawbox > summary { cursor: pointer; font-size: .8em; opacity: .7; }
 .hud-sumpick-raw { display: block; margin-top: 4px; padding: 6px 8px; border-radius: 6px; font-size: calc(11.5px * var(--hud-fs, 1)); white-space: pre-wrap; overflow-wrap: anywhere; background: color-mix(in srgb, currentColor 6%, transparent); }
-.hud-sumpick-empty { padding: 4px 2px; font-size: .85em; font-style: italic; opacity: .7; }
+.hud-sumpick-empty { padding: 4px 2px; font-size: .85em; font-style: italic; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-sumpick-acts { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
 .hud-sizes-val { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: .92em; }
 .hud-sizes-val .hud-set-num { width: 52px; }
@@ -2089,7 +2131,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-cst-ed-name { flex: 1 1 auto; min-width: 0; margin: 0 !important; font-weight: 600; }
 .hud-cst-ed-hint, .hud-cst-prompt { width: 100%; min-width: 0; margin: 0 !important; resize: vertical; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.4; }
 .hud-cst-ed-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 10px; }
-.hud-cst-ed-row > label { display: flex; flex-direction: column; gap: 2px; font-size: calc(12px * var(--hud-fs, 1)); opacity: .9; min-width: 0; }
+.hud-cst-ed-row > label { display: flex; flex-direction: column; gap: 2px; font-size: calc(12px * var(--hud-fs, 1)); opacity: 1; min-width: 0; }
 .hud-cst-ed-row > label[hidden] { display: none; }
 .hud-cst-ed-row select { width: 100%; max-width: none; min-width: 0; }
 /* Цвет: кружок-образец (тот же --kind, что у блока на карточке), выбор и палитра своего. */
@@ -2186,7 +2228,14 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 
 /* --- Тепловая карта тела ------------------------------------------------ */
 .hud-heat { display: flex; flex-wrap: wrap; align-items: flex-start; }
-.hud-heat-figure { flex: 0 1 230px; min-width: 180px; display: flex; flex-direction: column; gap: 6px; }
+/* Не шире строки: на телефоне в карточке 215px под рисунок остаётся ~155px, и
+   жёсткие 180 уносили край картинки и шкалу под ней за карточку. */
+.hud-heat-figure { flex: 1 1 200px; min-width: min(180px, 100%); max-width: 260px; margin-inline: auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; }
+/* Рядом с фигурой в рост (виды «спереди» и «сзади») зоны видны все сразу: три
+   строки и пустота под ними вдвое выше списка — зря. Только на компьютере. */
+@media (hover: hover) and (pointer: fine) {
+  .hud-os-card .hud-heat-figure:has(> svg[viewBox="3 0 96 200"], > svg[viewBox="101 0 96 200"]) + .hud-heat-list.is-capped { max-height: none !important; overflow: visible !important; padding-bottom: 0 !important; -webkit-mask: none; mask: none; }
+}
 .hud-heat-svg { width: 100%; height: auto; display: block; }
 .hud-heat-svg .z-heat { fill: var(--heat); }
 .hud-heat-svg .z-heat.is-peak { stroke-width: .9; }
@@ -2296,7 +2345,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 }
 .hud-ask-info { opacity: .8; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-ask-num.hud-ask-tok input { width: 58px; }
-.hud-ask-max { font-size: calc(10.5px * var(--hud-fs, 1)); opacity: .65; }
+.hud-ask-max { font-size: calc(10.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 65%, var(--hud-grey, #8a8690)); }
 .hud-ask-num input {
   width: 42px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.15); color: inherit;
   border-radius: 4px; padding: 0 3px; font-size: calc(11.5px * var(--hud-fs, 1));
@@ -2342,7 +2391,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 .hud-round-label { white-space: nowrap; }
 /* small — двойной класс: голый small у Таверны красит своим цветом. Точка — из CSS,
    чтобы в тексте остались одни минуты (их узнаёт перевод). */
-.hud-scene-chip .hud-round-now { margin-inline-start: .3em; font-size: calc(11px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; white-space: nowrap; color: inherit; opacity: .82; }
+.hud-scene-chip .hud-round-now { margin-inline-start: .3em; font-size: calc(11px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; white-space: nowrap; color: inherit; opacity: 1; }
 .hud-scene-chip .hud-round-now::before { content: '·\00a0'; }
 /* Узкая карточка телефона: зазоры плашки раунда поуже, чтобы «· только начался»
    встал одной строкой; на совсем узкой он переносится, а не тянет строку вбок. */
@@ -2484,7 +2533,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
   background: color-mix(in srgb, var(--nsfw) calc(6% + var(--г, 5) * 2.4%), rgba(255,255,255,.03));
   box-shadow: 0 0 calc(var(--г, 5) * 1.2px) color-mix(in srgb, var(--nsfw) 30%, transparent);
 }
-.hud-sound b { font-weight: inherit; opacity: calc(.62 + var(--г, 5) * .038); }
+.hud-sound b { font-weight: inherit; color: color-mix(in srgb, currentColor calc(62% + var(--г, 5) * 3.8%), var(--hud-grey, #8a8690)); }
 .hud-sound-eq { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 12px; }
 .hud-sound-eq i { width: 2.5px; border-radius: 2px; background: color-mix(in srgb, var(--nsfw) 60%, #fff); }
 .hud-sound-eq i:nth-child(1) { height: calc(20% + var(--г, 5) * 5%); }
@@ -2515,7 +2564,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 .hud-heat-svg .z-mark .z-mark-halo { fill: color-mix(in srgb, var(--heat) 30%, transparent); stroke: none; }
 .hud-heat-svg .z-mark circle:not(.z-mark-halo) { fill: #140f17; stroke: color-mix(in srgb, var(--heat) 70%, #fff); stroke-width: .8; }
 .hud-heat-svg .z-mark text { font-size: calc(6.2px * var(--hud-fs, 1)); }
-.hud-heat-svg .z-side { font-size: calc(6.5px * var(--hud-fs, 1)); letter-spacing: .14em; text-transform: uppercase; fill: rgba(255,255,255,.4); }
+.hud-heat-svg .z-side { font-size: calc(6.5px * var(--hud-fs, 1)); letter-spacing: .14em; text-transform: uppercase; fill: #c5c3c8; }
 .hud-heat-scale i { height: 5px; background: linear-gradient(90deg, #19141f, color-mix(in srgb, var(--heat) 70%, #19141f), var(--heat), #fff0f6); box-shadow: 0 0 8px color-mix(in srgb, var(--heat) 30%, transparent); }
 .hud-heat-list { gap: 7px; }
 .hud-heat-row { grid-template-columns: 10px minmax(0, 1fr) 54px 18px; column-gap: 8px; padding: 4px 6px; border-radius: 8px; background: rgba(255,255,255,.025); }
@@ -2556,7 +2605,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sc) 22%, transparent); }
 .hud-scars-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 7px; }
 .hud-scars-head > span { font-size: .72em; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sc); }
-.hud-scars-head > small { font-size: .72em; opacity: .6; }
+.hud-scars-head > small { font-size: .72em; opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); }
 .hud-scars-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 6px; }
 .hud-scar { --mk: var(--sc); display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: start; padding: 7px 9px; border-radius: 10px;
   background: color-mix(in srgb, var(--mk) 7%, rgba(255,255,255,.02)); border: 1px solid color-mix(in srgb, var(--mk) 22%, transparent); }
@@ -2566,8 +2615,8 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 .hud-scar > .hud-mark-ico { width: 28px; height: 28px; font-size: calc(14px * var(--hud-fs, 1)); }
 .hud-scar-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .hud-scar-body > b { font-size: .9em; line-height: 1.25; }
-.hud-scar-body > span { font-size: .8em; opacity: .75; }
-.hud-scar-body > p { margin: 2px 0 0; font-size: .82em; line-height: 1.35; opacity: .9; }
+.hud-scar-body > span { font-size: .8em; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
+.hud-scar-body > p { margin: 2px 0 0; font-size: .82em; line-height: 1.35; opacity: 1; }
 .hud-scar-when { align-self: flex-start; margin-top: 4px; padding: 1px 7px; border-radius: 7px; font-size: .72em; line-height: 1.4;
   color: color-mix(in srgb, var(--mk) 70%, var(--ink-hi, #fff)); background: color-mix(in srgb, var(--mk) 14%, transparent); }
 
@@ -2656,11 +2705,11 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
   background: color-mix(in srgb, var(--tk) 32%, #1a1714); border-right: 2px dashed rgba(0,0,0,.45);
 }
 .hud-afisha-stub > i { font-style: normal; font-size: calc(22px * var(--hud-fs, 1)); filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
-.hud-afisha-kind { font-size: calc(8.5px * var(--hud-fs, 1)); letter-spacing: .1em; color: #fff; opacity: .85; text-align: center; line-height: 1.1; }
+.hud-afisha-kind { font-size: calc(8.5px * var(--hud-fs, 1)); letter-spacing: .1em; color: #fff; opacity: 1; text-align: center; line-height: 1.1; }
 .hud-afisha-main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 9px 12px 18px; }
 .hud-afisha-title { font-family: Georgia, serif; font-size: calc(14.5px * var(--hud-fs, 1)); font-weight: 700; color: #fff; }
 .hud-afisha-when { font-size: calc(11px * var(--hud-fs, 1)); color: color-mix(in srgb, var(--tk) 45%, #fff); }
-.hud-afisha-admit { position: absolute; right: 10px; bottom: 5px; font-size: calc(7.5px * var(--hud-fs, 1)); letter-spacing: .22em; color: color-mix(in srgb, var(--tk) 60%, #fff); opacity: .55; font-family: 'Courier New', monospace; }
+.hud-afisha-admit { position: absolute; right: 10px; bottom: 5px; font-size: calc(7.5px * var(--hud-fs, 1)); letter-spacing: .22em; color: color-mix(in srgb, color-mix(in srgb, var(--tk) 60%, #fff) 55%, var(--hud-grey, #8a8690)); opacity: 1; font-family: 'Courier New', monospace; }
 
 /* --- Мир: сводка происшествий ------------------------------------------ */
 .hud-city-row { grid-template-columns: 150px minmax(0, 1fr); padding: 8px 12px; border-radius: 4px; border-left: 4px solid rgba(255,255,255,.3); background: rgba(255,255,255,.04); }
@@ -2718,7 +2767,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 .hud-ask-typing i:nth-child(2) { animation-delay: .15s; }
 .hud-ask-typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes hud-ask-typing { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
-.hud-ask-wait-text { font-size: calc(12px * var(--hud-fs, 1)); opacity: .7; }
+.hud-ask-wait-text { font-size: calc(12px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-ask-chip {
   border-radius: var(--hud-r-chip); padding: 4px 11px; font-size: calc(12px * var(--hud-fs, 1));
   background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 10%, rgba(255,255,255,.03));
@@ -2831,6 +2880,17 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
     linear-gradient(90deg, color-mix(in srgb, var(--heat) 16%, #140f17), #120d14) padding-box,
     linear-gradient(90deg, var(--heat), transparent 70%) border-box;
 }
+:root.hud-scheme-light .hud-heat-row.is-peak {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--heat) 26%, #fff), color-mix(in srgb, var(--heat) 10%, #fff)) padding-box,
+    linear-gradient(90deg, var(--heat), transparent 70%) border-box;
+}
+:root.hud-scheme-light .hud-heat-row .hud-heat-trend { color: color-mix(in srgb, var(--heat) 40%, #241018) !important; }
+:root.hud-scheme-light .hud-heat-row.is-rising .hud-heat-trend { color: #15563a !important; }
+:root.hud-scheme-light .hud-heat-row.is-fading .hud-heat-trend { color: #2f4470 !important; }
+:root.hud-scheme-light .hud-heat-row.is-lingering .hud-heat-trend { color: #5f420e !important; }
+/* Фигура лежит на тёмном и на светлой теме: деления шкалы — светлые. */
+:root.hud-scheme-light .hud-heat-figure .hud-heat-scale { color: #c4bdcc; }
 .hud-heat-row.is-peak b::after { content: ' 🔥'; font-size: calc(11px * var(--hud-fs, 1)); }
 .hud-heat-row.is-rising .hud-heat-trend { color: #7fd8a8; }
 .hud-heat-row.is-fading .hud-heat-trend { color: #9fb4d8; }
@@ -2928,6 +2988,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 .hud-mark-heal-track { display: block; height: 5px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.08); box-shadow: inset 0 1px 2px rgba(0,0,0,.4); }
 .hud-mark-heal-track > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--mk), #58c18a); box-shadow: 0 0 6px rgba(88,193,138,.35); }
 .hud-mark-heal small { font-size: calc(10px * var(--hud-fs, 1)); color: #7fd8a8; white-space: nowrap; letter-spacing: .02em; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-mark-heal:not(#_) small { color: #1f6240; }
 .hud-mark.is-memory { border-style: dashed; }
 .hud-mark-memory {
   grid-column: 1 / -1; justify-self: start; font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase;
@@ -4889,6 +4950,15 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
   -webkit-mask: var(--kind-mark) no-repeat center / contain;
           mask: var(--kind-mark) no-repeat center / contain;
 }
+/* Узкая карточка: украшение темы у подписи наезжало на водяной знак в углу — остаётся знак. */
+@media (max-width: 600px) {
+  :root[class*="hud-theme-"] .hud-row[class*=" kind-"] > .hud-key::after { content: none; }
+}
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  :root[class*="hud-theme-"] .hud-row[class*=" kind-"] > .hud-key::after { content: none; }
+} }
+/* cq ↑ */
 .hud-row.kind-look { --kind-mark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20%207.5a2.6%202.6%200%201%201%202.6-2.6c0%201.4-2.6%202.2-2.6%203.8L5%2019h30L20%208.7%27%2F%3E%3C%2Fsvg%3E"); }
 .hud-row.kind-vitals { --kind-mark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M1%2013h9l3-6%204%2013%204-17%204%2013%202-3h12%27%2F%3E%3C%2Fsvg%3E"); }
 .hud-row.kind-place { --kind-mark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M30%203a6%206%200%200%201%206%206c0%205-6%2011-6%2011s-6-6-6-11a6%206%200%200%201%206-6z%27%2F%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%279%27%20r%3D%271.8%27%2F%3E%3Cpath%20d%3D%27M2%2021c6-7%2012%201%2020-5%27%20stroke-dasharray%3D%272%203%27%2F%3E%3C%2Fsvg%3E"); }
@@ -4929,12 +4999,16 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 
 /* Светлые темы: подпись темнее, иначе светлый цвет группы теряется на бумаге. */
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) :is(.hud-row[class*=" kind-"], .hud-key-block[class*="kind-"]) {
-  --kind-ink: color-mix(in srgb, var(--kind) 58%, #1d1a16);
+  --kind-ink: color-mix(in srgb, var(--kind) 50%, #1d1a16);
+}
+/* Пергамент и песок темнее белой бумаги — там подписи нужны гуще. */
+:is(.hud-theme-egypt, .hud-theme-pirate, .hud-theme-medieval, .hud-theme-western, .hud-theme-solarpunk) :is(.hud-row[class*=" kind-"], .hud-key-block[class*="kind-"]) {
+  --kind-ink: color-mix(in srgb, var(--kind) 38%, #1d1a16);
 }
 /* Палитра из темы уже подобрана под светлую подложку (класс ставит palette.js):
-   второй раз подпись не затемняем. */
+   второй раз подпись затемняем слабее: золото на песке терялось. */
 .hud-kinds-light :is(.hud-row[class*=" kind-"], .hud-key-block[class*="kind-"]) {
-  --kind-ink: var(--kind);
+  --kind-ink: color-mix(in srgb, var(--kind) 60%, #1d1a16);
 }
 
 /* Нуар — только чёрное и белое: цвета групп гасим, различие остаётся за
@@ -5016,6 +5090,23 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 .hud-row.f-relations .hud-detail-pill.has-face .hud-pill-label {
   display: block; margin-bottom: 1px; font-size: .8em; letter-spacing: .05em;
 }
+/* Узкая визитка (телефон и лента вбок): лицо и имя — одной строкой, текст под
+   ними. Длинное имя переносится рядом с лицом, а не падает под него. */
+.hud-os-card.hud-os-card .hud-row.f-relations .is-capped-x > .hud-detail-pill.has-face:not(.is-group) .hud-pill-face { display: grid; float: left; margin: 0 8px 4px 0; }
+.hud-os-card.hud-os-card .hud-row.f-relations .is-capped-x > .hud-detail-pill.has-face:not(.is-group) .hud-pill-label { display: flex; align-items: center; min-height: 32px; margin-bottom: 4px; line-height: 1.25; overflow-wrap: break-word; }
+.hud-os-card.hud-os-card .hud-row.f-relations .is-capped-x > .hud-detail-pill.has-face:not(.is-group) .hud-pill-label::after { content: none; }
+@media (max-width: 600px) {
+  .hud-os-card.hud-os-card .hud-row.f-relations .hud-detail-pill.has-face:not(.is-group) .hud-pill-face { display: grid; float: left; margin: 0 8px 4px 0; }
+  .hud-os-card.hud-os-card .hud-row.f-relations .hud-detail-pill.has-face:not(.is-group) .hud-pill-label { display: flex; align-items: center; min-height: 28px; margin-bottom: 4px; line-height: 1.25; overflow-wrap: break-word; }
+  .hud-os-card.hud-os-card .hud-row.f-relations .hud-detail-pill.has-face:not(.is-group) .hud-pill-label::after { content: none; }
+}
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  .hud-os-card.hud-os-card .hud-row.f-relations .hud-detail-pill.has-face:not(.is-group) .hud-pill-face { display: grid; float: left; margin: 0 8px 4px 0; }
+  .hud-os-card.hud-os-card .hud-row.f-relations .hud-detail-pill.has-face:not(.is-group) .hud-pill-label { display: flex; align-items: center; min-height: 28px; margin-bottom: 4px; line-height: 1.25; overflow-wrap: break-word; }
+  .hud-os-card.hud-os-card .hud-row.f-relations .hud-detail-pill.has-face:not(.is-group) .hud-pill-label::after { content: none; }
+} }
+/* cq ↑ */
 
 /* --- Отношения: несколько людей под одной меткой --------------------------
    «Остин Ларош, Дарен Ларош, Гордон Ларк: предатели» — стопка кружков
@@ -5068,7 +5159,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 
 /* --- Ожидание vs Реальность: ожидание зачёркнуто, реальность — вывод ------ */
 .hud-row.f-exp .hud-exp-reality > :first-child {
-  opacity: .72;
+  opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690));
   text-decoration: line-through;
   text-decoration-color: color-mix(in srgb, var(--kind) 70%, transparent);
   text-decoration-thickness: 1.5px;
@@ -5100,7 +5191,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
   font-size: 2.15em; line-height: 1; font-weight: 800; letter-spacing: -.02em;
   color: var(--kind-ink, var(--hud-accent));
 }
-.hud-age-date { font-size: .8em; opacity: .72; letter-spacing: .06em; }
+.hud-age-date { font-size: .8em; opacity: 1; letter-spacing: .06em; }
 
 /* --- Одежда: список, как чек -------------------------------------------- */
 .hud-list-clothes { display: flex; flex-direction: column; width: 100%; }
@@ -5131,7 +5222,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 .hud-row.f-role > .hud-key { margin-bottom: 9px; }
 .hud-role-card { display: flex; flex-direction: column; gap: 3px; }
 .hud-role-main { font-size: 1.02em; font-weight: 700; }
-.hud-role-more { position: relative; padding-left: 13px; font-size: .88em; opacity: .82; }
+.hud-role-more { position: relative; padding-left: 13px; font-size: .88em; opacity: 1; color: color-mix(in srgb, currentColor 82%, var(--hud-grey, #8a8690)); }
 .hud-role-more::before { content: '▸'; position: absolute; left: 0; color: var(--kind); }
 
 /* --- Внешность: двойная рамка портрета ----------------------------------- */
@@ -5227,6 +5318,9 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 /* Ровный ряд из трёх в ленте вбок (is-fit, css/compact.css) считает зазор
    в 10px, а у целей он 15px: третья плашка обрезалась на 10px. */
 .hud-os-card .hud-row.f-goals .is-capped-x.is-fit > * { flex-basis: max(125px, (100% - 30px) / 3) !important; max-width: max(125px, (100% - 30px) / 3) !important; }
+/* Язычок «Сейчас / Скоро / Будущее» торчит над плашкой, а лента вбок обрезает
+   всё выше своего края и держит сверху 2px: место под язычок — здесь. */
+.hud-os-card .hud-row.f-goals .is-capped-x { padding-top: calc(4px + 10px * var(--hud-fs, 1)) !important; hyphens: auto; hyphenate-limit-chars: 12 5 4; }
 .hud-row.f-goals .hud-detail-pill {
   overflow: visible; box-shadow: none;
   border-radius: 3px 10px 10px 10px;
@@ -5326,7 +5420,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 }
 
 /* На светлой палитре цвет секции тёмный — подпись на язычке цели светлая. */
-.hud-kinds-light .hud-row.f-goals .hud-detail-pill:is(.is-now, .is-soon, .is-later) .hud-pill-label { color: #fffaf0 !important; }
+.hud-kinds-light .hud-row.f-goals .hud-detail-pill:is(.is-now, .is-soon, .is-later) .hud-pill-label { color: #fffaf0 !important; background: color-mix(in srgb, var(--кромка) 74%, #1c1010); }
 
 /* =========================================================================
    СРЕДНЕВЕКОВЬЕ: ШКАТУЛКА И ПОДСЛУШАННОЕ (render/medieval.js)
@@ -5373,7 +5467,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
     --parch: color-mix(in oklab, oklch(from var(--hud-text, #2a1d12) clamp(.21, calc((.62 - l) * 6 + .5), .95) calc(c * .35) h) 88%, var(--hud-accent, #b08a4a) 14%);
     --parch-2: color-mix(in oklab, oklch(from var(--hud-text, #2a1d12) clamp(.17, calc((.62 - l) * 6 + .44), .89) calc(c * .4) h) 82%, var(--hud-accent, #b08a4a) 20%);
     --ink: var(--hud-text, #2a1d12);
-    --ink-soft: var(--hud-text-muted, color-mix(in oklab, var(--hud-text, #2a1d12) 70%, transparent));
+    --ink-soft: var(--hud-text-muted, color-mix(in srgb, var(--hud-text, #2a1d12) 70%, var(--hud-grey, #8a8690)));
     --ink-red: color-mix(in oklab, var(--hud-accent, #8e1b1b) 78%, var(--hud-text, #2a1d12));
   }
 }
@@ -5398,7 +5492,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
   border-bottom: 1px solid rgba(201,162,74,.28);
 }
 .hud-cask-lid b { font-weight: 700; }
-.hud-cask-lid small { text-transform: none; letter-spacing: .03em; opacity: .75; font-style: italic; font-size: 1.05em; }
+.hud-cask-lid small { text-transform: none; letter-spacing: .03em; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); font-style: italic; font-size: 1.05em; }
 .hud-cask-lock {
   width: 12px; height: 14px; align-self: center; border-radius: 3px 3px 2px 2px;
   background: radial-gradient(circle at 50% 42%, var(--wood-2) 0 1.6px, transparent 2px), linear-gradient(180deg, #e2c16a, #9c7a2a);
@@ -5623,7 +5717,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 .hud-seal.is-hanging::before { content: ''; position: absolute; left: 50%; top: -12px; width: 8px; height: 14px; margin-left: -4px; background: linear-gradient(90deg, #7a1a1a 0 45%, #a52a2a 45%); z-index: -1; }
 .hud-doc-stamp {
   font-style: normal; font-variant: small-caps; letter-spacing: .08em; padding: 2px 9px; border-radius: 3px;
-  border: 2px solid currentColor; color: #2f5a2c; transform: rotate(-4deg); opacity: .85;
+  border: 2px solid currentColor; color: #2f5a2c; transform: rotate(-4deg); opacity: 1;
 }
 :is(em, i).hud-doc-stamp { color: #2f5a2c; } /* мимо цвета курсива Таверны (.mes_text i/em) */
 .hud-doc.st-forged .hud-doc-stamp, .hud-doc.st-revoked .hud-doc-stamp { color: var(--ink-red); }
@@ -5667,6 +5761,13 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 .hud-ov-route { font-style: italic; color: var(--ink-soft); margin-bottom: 6px; }
 .hud-ov-route small { display: block; font-size: .85em; }
 .hud-ov-sheet p { margin: 0 0 .45em; }
+/* Звонок в перехватах: в узком телефоне слово «Пропущенный» рвалось — время
+   уходит под текст, как только им двоим тесно. */
+.hud-phone-mockup.intercept-mode .hud-call-row { flex-wrap: wrap; gap: 4px 8px; }
+.hud-phone-mockup.intercept-mode .hud-call-body { flex: 1 1 96px; }
+.hud-phone-mockup.intercept-mode .hud-call-body :is(b, small) { overflow-wrap: break-word; word-break: normal; }
+.hud-phone-mockup.intercept-mode :is(.hud-call-body small, .hud-call-time) { font-size: calc(11px * var(--hud-fs, 1)); }
+.hud-phone-mockup.intercept-mode .hud-call-time { margin-left: auto; }
 @media (max-width: 520px) {
   .hud-ov-line { grid-template-columns: 1fr; gap: 0; }
   .hud-ov-line b { text-align: left; }
@@ -5808,8 +5909,8 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
   opacity: .85;
 }
 .hud-msg-draft-mark {
-  font-size: .72em; letter-spacing: .04em; margin-bottom: 3px; opacity: .8;
-  color: var(--hud-accent-text, var(--hud-accent, #8c5ad2));
+  font-size: .72em; letter-spacing: .04em; margin-bottom: 3px; opacity: 1;
+  color: color-mix(in srgb, var(--hud-accent-text, var(--hud-accent, #8c5ad2)) 80%, var(--hud-grey, #8a8690));
 }
 
 /* =========================================================================
@@ -6078,18 +6179,18 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 .hud-conception-bar { display: block; height: 6px; margin: 6px 0 5px; border-radius: 6px; background: rgba(127,127,127,.2); overflow: hidden; }
 .hud-conception-bar > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--phase, var(--hud-accent)) 55%, transparent), var(--phase, var(--hud-accent))); }
 .hud-conception.is-low  .hud-conception-bar > i { opacity: .55; }
-.hud-conception small { display: block; font-size: .78em; opacity: .75; }
+.hud-conception small { display: block; font-size: .78em; opacity: 1; }
 /* Два риска (render/intimacy.js, блокРиска): сегодня и в день близости —
    разделены пунктиром; дата близости — мелко рядом с заголовком. */
 .hud-conception-sec + .hud-conception-sec { margin-top: 9px; padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--phase, var(--hud-accent)) 30%, transparent); }
-.hud-conception-head .hud-conception-when { font-style: normal; font-size: .9em; color: inherit; opacity: .8; letter-spacing: 0; white-space: nowrap; }
+.hud-conception-head .hud-conception-when { font-style: normal; font-size: .9em; color: inherit; opacity: 1; letter-spacing: 0; white-space: nowrap; }
 .hud-conception .hud-conception-old { margin-top: 4px; font-style: italic; }
 /* ✎ Шанс близости задан вручную (render/intimacy.js, строкаРиска): метка
    цветом фазы, процент — с пунктиром снизу, как у правленого. */
 .hud-conception .hud-conception-manual { display: inline-flex; align-items: center; gap: 4px; opacity: .9; color: color-mix(in srgb, var(--phase, var(--hud-accent)) 75%, currentColor); }
 .hud-conception .hud-conception-manual > i { font-style: normal; }
 .hud-conception-head.is-manual b { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.hud-conception-title { font-size: .72em; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: 4px; }
+.hud-conception-title { font-size: .72em; letter-spacing: .08em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); margin-bottom: 4px; }
 /* «почему N%» (render/intimacy.js, почемуРиск): маленькая кнопка, под ней
    плавно раскрывается разбор по шагам (details.hud-smooth, events.js). Цвет —
    фаза цикла или акцент темы. */
@@ -6136,7 +6237,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
   background: color-mix(in srgb, var(--phase, var(--hud-accent)) 14%, transparent);
 }
 .hud-preg-test > summary::-webkit-details-marker { display: none; }
-.hud-preg-test[open] > summary { opacity: .75; }
+.hud-preg-test[open] > summary { opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-test { display: flex; align-items: center; gap: 14px; margin-top: 10px; animation: hud-test-appear .9s ease-out both; }
 .hud-test-stick {
   position: relative; width: 104px; height: 22px; border-radius: 11px; flex: 0 0 auto;
@@ -6173,7 +6274,7 @@ small.hud-sti-last { font-size: .8em; color: var(--hud-text-muted, #b8a9ad); ove
 .hud-sti-test > summary::-webkit-details-marker { display: none; }
 .hud-sti-test > summary:active { scale: .97; }
 @media (hover: hover) and (pointer: fine) { .hud-sti-test > summary:hover { background: color-mix(in srgb, var(--hud-accent) 24%, transparent); } }
-.hud-sti-test[open] > summary { opacity: .75; }
+.hud-sti-test[open] > summary { opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-sti-test > summary:focus-visible, .hud-sti-fate:focus-visible { outline: 2px solid var(--hud-accent); outline-offset: 2px; }
 .hud-sti-slip {
   position: relative; box-sizing: border-box; margin-top: 10px; padding: 13px 12px 10px;
@@ -6212,7 +6313,7 @@ small.hud-sti-last { font-size: .8em; color: var(--hud-text-muted, #b8a9ad); ove
 .hud-sti-what > summary::after { content: ''; position: absolute; inset: -7px; }
 .hud-sti-what[open] > summary { opacity: 1; background: color-mix(in oklab, currentColor 16%, transparent); }
 .hud-sti-what > summary:focus-visible { outline: 2px solid color-mix(in oklab, currentColor 60%, transparent); outline-offset: 2px; }
-.hud-sti-what > span { margin-inline-start: .35em; font-size: .86em; font-style: italic; opacity: .82; overflow-wrap: anywhere; }
+.hud-sti-what > span { margin-inline-start: .35em; font-size: .86em; font-style: italic; opacity: 1; color: color-mix(in srgb, currentColor 82%, var(--hud-grey, #8a8690)); overflow-wrap: anywhere; }
 .hud-sti-list > li.is-pos > span { font-weight: 700; }
 .hud-sti-list > li.is-pos > b { font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: color-mix(in oklab, var(--hud-accent) 82%, var(--hud-paper-ink)); }
 .hud-sti-list > li > small { flex: 1 1 100%; font-size: .9em; line-height: 1.4; color: var(--hud-paper-ink-soft); overflow-wrap: break-word; }
@@ -6326,7 +6427,7 @@ small.hud-sti-note { display: block; margin-top: 7px; font-size: .86em; line-hei
 .hud-cyc-moon .m-rim { fill: none; stroke: var(--cyc-ovulation); stroke-opacity: .4; }
 .hud-cyc-moon .is-today { stroke: var(--hud-text, #fff); stroke-width: 1.2; }
 .hud-cyc-moon .m-day { font: 700 calc(24px * var(--hud-fs, 1)) Georgia, serif; text-anchor: middle; fill: var(--hud-text, #fff); }
-.hud-cyc-moon .m-sub { font: calc(10px * var(--hud-fs, 1)) system-ui, sans-serif; text-anchor: middle; fill: var(--hud-text, #fff); opacity: .75; }
+.hud-cyc-moon .m-sub { font: calc(10px * var(--hud-fs, 1)) system-ui, sans-serif; text-anchor: middle; fill: var(--hud-text, #fff); opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-cyc-moon-side { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .hud-cyc-stats { display: grid; gap: 4px; }
 .hud-cyc-stats div { display: flex; justify-content: space-between; gap: 8px; font-size: .88em; border-bottom: 1px solid rgba(127,127,127,.2); padding-bottom: 3px; }
@@ -6597,7 +6698,7 @@ html.hud-custom-open body { overflow: hidden; }
 }
 .hud-edit-acts .hud-edit-save { background: var(--hud-accent, #c31f38); border-color: transparent; color: var(--hud-accent-ink, #fff); }
 .hud-edit-acts button:disabled { opacity: .5; cursor: default; }
-.hud-edit-box small { font-size: calc(11px * var(--hud-fs, 1)); opacity: .7; line-height: 1.35; }
+.hud-edit-box small { font-size: calc(11px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); line-height: 1.35; }
 /* Режим правки: вся карточка — поле выбора; блок, который правят сейчас, подсвечен. */
 .hud-os-card.hud-edit-mode > .hud-os-wrapper { cursor: text; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--hud-accent, #c31f38) 45%, transparent); }
 .hud-os-card.hud-edit-mode .hud-edit-picked { outline: 2px solid var(--hud-accent, #c31f38) !important; outline-offset: 2px; }
@@ -6625,12 +6726,12 @@ html.hud-custom-open body { overflow: hidden; }
 .hud-be-switch { flex: 0 1 auto; max-width: 100%; min-width: 0; font: inherit; font-size: calc(12.5px * var(--hud-fs, 1)); padding: 4px 6px; border-radius: 8px; color: inherit;
   background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 8%, transparent); border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .16)); }
 .hud-be-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
-.hud-be-note { margin: 0; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.4; opacity: .75; }
+.hud-be-note { margin: 0; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.4; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-be-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .hud-be-field { display: flex; flex-direction: column; gap: 4px; margin: 0; min-width: 0; }
-.hud-be-label { font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .02em; opacity: .75; }
+.hud-be-label { font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .02em; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-be-sub { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.hud-be-sub > .hud-be-label { font-size: calc(12.5px * var(--hud-fs, 1)); opacity: .9; color: var(--SmartThemeQuoteColor, #e0a050); }
+.hud-be-sub > .hud-be-label { font-size: calc(12.5px * var(--hud-fs, 1)); opacity: 1; color: var(--SmartThemeQuoteColor, #e0a050); }
 .hud-be-input {
   width: 100%; min-width: 0; box-sizing: border-box; padding: 7px 9px; font: inherit; font-size: calc(13.5px * var(--hud-fs, 1)); line-height: 1.4; resize: vertical;
   color: inherit; background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 7%, rgba(0, 0, 0, .2));
@@ -6645,7 +6746,7 @@ html.hud-custom-open body { overflow: hidden; }
 .hud-be-poll { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
 .hud-be-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 84px; gap: 6px; }
 .hud-be-record { margin: 0; padding: 8px 10px 10px; min-width: 0; border-radius: 10px; border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .14)); display: flex; flex-direction: column; gap: 8px; }
-.hud-be-record > legend { padding: 0 6px; font-size: calc(11.5px * var(--hud-fs, 1)); opacity: .7; }
+.hud-be-record > legend { padding: 0 6px; font-size: calc(11.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-be-msgrow { border-radius: 10px; border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .14)); padding: 6px 10px; }
 .hud-be-msgrow > summary { cursor: pointer; font-size: calc(13px * var(--hud-fs, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-be-msgrow[open] > summary { margin-bottom: 8px; }
@@ -6674,25 +6775,25 @@ html.hud-custom-open body { overflow: hidden; }
 .hud-be-sub:has(> .hud-be-del), .hud-be-field:has(> .hud-be-del) { position: relative; }
 .hud-be-sub:has(> .hud-be-del) > .hud-be-label, .hud-be-field:has(> .hud-be-del) > .hud-be-label { min-height: 30px; padding-inline-end: 36px; display: flex; align-items: center; }
 .hud-be-sub > .hud-be-del, .hud-be-field > .hud-be-del { position: absolute; inset-inline-end: 0; top: 0; }
-.hud-be-del.is-wide { width: auto; height: auto; line-height: 1.3; padding: 5px 10px; font-size: calc(12px * var(--hud-fs, 1)); align-self: flex-start; opacity: .8; }
+.hud-be-del.is-wide { width: auto; height: auto; line-height: 1.3; padding: 5px 10px; font-size: calc(12px * var(--hud-fs, 1)); align-self: flex-start; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 /* «✕ убрать» у поля или строки — убирает только его; «🗑 Удалить целиком» —
    своя красная строка над кнопками окна, с именем пункта. */
-.hud-be-del.is-item { width: auto; min-width: 30px; padding: 0 9px; font-size: calc(11.5px * var(--hud-fs, 1)); white-space: nowrap; opacity: .85; }
+.hud-be-del.is-item { width: auto; min-width: 30px; padding: 0 9px; font-size: calc(11.5px * var(--hud-fs, 1)); white-space: nowrap; opacity: 1; }
 .hud-be-sub:has(> .hud-be-del.is-item) > .hud-be-label, .hud-be-field:has(> .hud-be-del.is-item) > .hud-be-label { padding-inline-end: 84px; }
 .hud-be-foot > .hud-be-whole { flex: 1 1 100%; order: -1; display: flex; align-items: baseline; gap: 6px; min-width: 0; text-align: start; padding: 7px 12px; }
-.hud-be-whole-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .8; font-size: calc(11.5px * var(--hud-fs, 1)); }
+.hud-be-whole-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); font-size: calc(11.5px * var(--hud-fs, 1)); }
 /* Секрет: разделы «В курсе», «В неведении», «Кого обманули». У знающего —
    карточка: имя и «Убрать из секрета» сверху, «Как узнал» и ✕ снизу. */
 .hud-be-sec-part { display: flex; flex-direction: column; gap: 7px; padding: 9px 10px 10px; border-radius: 10px;
   border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .14)); }
 .hud-be-sec-title { font-size: calc(12.5px * var(--hud-fs, 1)); font-weight: 700; color: var(--SmartThemeQuoteColor, #e0a050); }
-.hud-be-sec-hint { margin: 0; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.4; opacity: .7; }
+.hud-be-sec-hint { margin: 0; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.4; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-be-knower { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 9px; min-width: 0;
   background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 5%, transparent); }
 .hud-be-knower-top, .hud-be-knower-src { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; align-items: center; min-width: 0; }
 .hud-be-knower-src { grid-template-columns: auto minmax(0, 1fr) auto; padding-inline-start: 4px; border-inline-start: 2px solid color-mix(in srgb, var(--SmartThemeQuoteColor, #e0a050) 45%, transparent); }
 .hud-be-knower-src > .hud-be-label { white-space: nowrap; }
-.hud-be-knower-ico { font-size: calc(15px * var(--hud-fs, 1)); opacity: .8; }
+.hud-be-knower-ico { font-size: calc(15px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 .hud-be-drop, .hud-be-clear { all: unset; cursor: pointer; box-sizing: border-box; border-radius: 8px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.2; text-align: center; white-space: nowrap; }
 .hud-be-drop { padding: 6px 10px; color: #ffd9d9; border: 1px solid rgba(220, 80, 90, .45); background: rgba(200, 40, 50, .16); }
 .hud-be-clear { width: 28px; height: 28px; line-height: 28px; font-size: calc(13px * var(--hud-fs, 1)); background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 9%, transparent); }
@@ -6726,14 +6827,14 @@ html.hud-custom-open body { overflow: hidden; }
 .hud-be-ms.is-on { border-color: color-mix(in srgb, var(--SmartThemeQuoteColor, #e0a050) 55%, transparent); background: color-mix(in srgb, var(--SmartThemeQuoteColor, #e0a050) 7%, transparent); }
 .hud-be-ms-top { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; min-height: 40px; padding: 8px 10px; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 9px; align-items: center; border-radius: 10px; }
 .hud-be-ms-top > b { font-size: calc(13px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.3; }
-.hud-be-ms-top > small { font-size: calc(11.5px * var(--hud-fs, 1)); opacity: .7; white-space: nowrap; }
+.hud-be-ms-top > small { font-size: calc(11.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); white-space: nowrap; }
 .hud-be-ms-top:focus-visible { outline: 2px solid var(--SmartThemeQuoteColor, #e0a050); outline-offset: 2px; }
 .hud-be-ms-mark { width: 18px; height: 18px; box-sizing: border-box; border-radius: 6px; border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); display: grid; place-items: center; }
 .hud-be-ms-top[aria-checked="true"] .hud-be-ms-mark { border-color: transparent; background: var(--SmartThemeQuoteColor, #e0a050); }
 .hud-be-ms-top[aria-checked="true"] .hud-be-ms-mark::after { content: ''; width: 5px; height: 9px; margin-top: -2px; border: solid #1b1410; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .hud-be-ms-body { display: flex; flex-direction: column; gap: 7px; padding: 0 10px 10px 39px; }
 .hud-be-ms-body[hidden] { display: none; }
-.hud-be-ms-hint { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.4; opacity: .85; color: var(--SmartThemeQuoteColor, #e0a050); }
+.hud-be-ms-hint { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.4; opacity: 1; color: var(--SmartThemeQuoteColor, #e0a050); }
 .hud-be-ms-hint[hidden] { display: none; }
 @media (max-width: 480px) { .hud-be-ms-body { padding-inline-start: 10px; } }
 .hud-be-pick { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -6794,7 +6895,7 @@ html.hud-custom-open body { overflow: hidden; }
   border: 1px solid color-mix(in oklab, var(--hud-accent, #c31f38) 45%, transparent); border-radius: 12px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, .45); font-size: calc(12.5px * var(--hud-fs, 1)); cursor: default;
 }
-.hud-versions-pop > b { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .06em; text-transform: uppercase; opacity: .7; padding: 0 4px 2px; }
+.hud-versions-pop > b { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .06em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); padding: 0 4px 2px; }
 .hud-versions-pop button {
   display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; padding: 6px 8px; border-radius: 8px;
   background: rgba(127, 127, 127, .08); color: inherit; border: 1px solid transparent; cursor: pointer; text-align: left; font: inherit;
@@ -6888,7 +6989,7 @@ html.hud-custom-open body { overflow: hidden; }
    казалось, что он не открывается вовсе. */
 .hud-rel-graph-backdrop { z-index: 10060 !important; }
 .hud-rel-graph.is-expanded { z-index: 10061 !important; }
-.hud-voice-details.is-empty .hud-voice-text { opacity: .6; font-style: italic; }
+.hud-voice-details.is-empty .hud-voice-text { opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); font-style: italic; }
 
 /* =========================================================================
    БЛИЗОСТЬ: «СЦЕНА ИДЁТ» И «СЦЕНА ЗАКОНЧИЛАСЬ» (render/character.js)
@@ -6945,7 +7046,7 @@ html.hud-custom-open body { overflow: hidden; }
   background: color-mix(in oklab, var(--after) 16%, transparent);
   border: 1px solid color-mix(in oklab, var(--after) 35%, transparent);
 }
-.hud-scene-state.is-after i { font-style: normal; opacity: .85; }
+.hud-scene-state.is-after i { font-style: normal; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .hud-scene-state.is-live i { animation: none; } }
 
 /* =========================================================================
@@ -6975,7 +7076,7 @@ html.hud-custom-open body { overflow: hidden; }
 .hud-map-list { display: flex; flex-direction: column; gap: 2px; }
 .hud-map-row { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; gap: 10px; padding: 7px 6px; border-radius: 10px; }
 .hud-map-row b { display: block; font-size: .9em; }
-.hud-map-row small { display: block; font-size: .76em; opacity: .6; }
+.hud-map-row small { display: block; font-size: .76em; opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); }
 .hud-map-badge {
   width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   font-size: .75em; font-weight: 700; color: #fff; background: var(--hud-phone-accent);
@@ -7196,7 +7297,7 @@ html:not(.hud-phone-noglow) body.noShadows .hud-phone-emulator .hud-pwx-temp { t
 .hud-schedule-container { box-sizing: border-box; }
 .hud-schedule-time { max-width: 9.5em; white-space: normal; line-height: 1.25; }
 /* Конец периода («— Пятница, 15.11.2024») — своей плашкой под началом. */
-.hud-schedule-until { display: block; width: fit-content; margin-top: 4px; padding: 1px 7px; border-radius: 999px; font-size: .88em; font-weight: 600; opacity: .9; background: color-mix(in srgb, var(--hud-accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--hud-accent) 30%, transparent); }
+.hud-schedule-until { display: block; width: fit-content; margin-top: 4px; padding: 1px 7px; border-radius: 999px; font-size: .88em; font-weight: 600; opacity: 1; background: color-mix(in srgb, var(--hud-accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--hud-accent) 30%, transparent); }
 .hud-schedule-until::before { content: '→ '; opacity: .7; }
 /* «09:00» целиком: перенос — между словами и между временами, но не внутри. */
 .hud-nowrap { white-space: nowrap; }
@@ -7234,6 +7335,7 @@ html:not(.hud-phone-noglow) body.noShadows .hud-phone-emulator .hud-pwx-temp { t
    ========================================================================= */
 .hud-heat-controls { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 .hud-heat-views, .hud-heat-layers { display: flex; flex-wrap: wrap; gap: 4px; }
+@media (min-width: 768px) { .hud-heat-views, .hud-heat-layers { justify-content: center; } }
 .hud-heat-views { padding: 2px; border-radius: 9px; background: rgba(255, 255, 255, .05); }
 .hud-heat-btn {
   font: inherit; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.2; padding: 3px 9px; border-radius: 7px; cursor: pointer;
@@ -7299,8 +7401,19 @@ html:not(.hud-phone-noglow) body.noShadows .hud-phone-emulator .hud-pwx-temp { t
    описание «Платья» начиналось правее, чем у «Чулок». */
 .hud-heat-clothes { display: grid; grid-template-columns: auto auto minmax(0, 1fr); }
 .hud-heat-clothes > .hud-heat-cloth { grid-column: 1 / -1; grid-template-columns: subgrid; }
-.hud-heat-cloth.is-off { opacity: .6; }
+.hud-heat-cloth.is-off { opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); }
 .hud-heat-cloth.is-off b { text-decoration: line-through; }
+/* Телефон: описание вещи — своей строкой, полоска зоны короче, чтобы «Поясница» не рвалась. */
+@media (max-width: 600px) {
+  .hud-heat-cloth > span { grid-column: 1 / -1; }
+  .hud-heat-row { grid-template-columns: 10px minmax(0, 1fr) 22px 16px; column-gap: 6px; }
+}
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  .hud-heat-cloth > span { grid-column: 1 / -1; }
+  .hud-heat-row { grid-template-columns: 10px minmax(0, 1fr) 22px 16px; column-gap: 6px; }
+} }
+/* cq ↑ */
 
 /* =========================================================================
    ПЛАШКИ СОСТОЯНИЯ НАД КАРТОЧКОЙ (render/character.js)
@@ -7338,7 +7451,7 @@ html:not(.hud-phone-noglow) body.noShadows .hud-phone-emulator .hud-pwx-temp { t
 .hud-mod.is-fertile { border-color: color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 45%, transparent); background: color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 14%, transparent); }
 .hud-mod.is-fertile.is-high { background: color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 30%, transparent); }
 .hud-mod b { font-variant-numeric: tabular-nums; }
-.hud-ill-src { display: block; margin-top: 4px; font-size: calc(10.5px * var(--hud-fs, 1)); color: var(--hud-text-muted, #c3c2b7); font-style: italic; }
+.hud-ill-src { display: block; margin-top: 4px; font-size: calc(10.5px * var(--hud-fs, 1)); color: color-mix(in srgb, var(--hud-text, currentColor) 72%, var(--hud-grey, #8a8690)); font-style: italic; }
 
 
 /* --- Отложенные рисунки (render/lazy-svg.js) --------------------------------
@@ -7607,7 +7720,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
   border-style: solid; background: color-mix(in srgb, var(--phase, var(--hud-accent)) 22%, transparent);
   box-shadow: 0 0 10px color-mix(in srgb, var(--phase, var(--hud-accent)) 45%, transparent);
 } }
-.hud-fate-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; font-size: .78em; opacity: .85; }
+.hud-fate-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; font-size: .78em; opacity: 1; }
 .hud-fate-note .hud-fate-btn { margin-top: 0; font-size: 1em; padding: 1px 8px; }
 
 /* Раскрытый граф на телефоне: холст 1000 единиц ужимается до ~380px
@@ -7714,8 +7827,8 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-sfocus-pop { position: fixed; z-index: 10050; display: grid; gap: 8px; padding: 12px; border-radius: 14px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.35;
   color: var(--SmartThemeBodyColor, #ddd); background: color-mix(in srgb, var(--SmartThemeBlurTintColor, #17171c) 96%, #000);
   border: 1px solid color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 16%, transparent); box-shadow: 0 12px 32px rgba(0,0,0,.45); }
-.hud-sfocus-pop > b { font-size: calc(12px * var(--hud-fs, 1)); letter-spacing: .05em; text-transform: uppercase; opacity: .85; }
-.hud-sfocus-pop > small { font-size: calc(11.5px * var(--hud-fs, 1)); opacity: .7; }
+.hud-sfocus-pop > b { font-size: calc(12px * var(--hud-fs, 1)); letter-spacing: .05em; text-transform: uppercase; opacity: 1; }
+.hud-sfocus-pop > small { font-size: calc(11.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-sfocus-people { display: flex; flex-wrap: wrap; gap: 6px; }
 .hud-sfocus-person, .hud-sfocus-open { all: unset; box-sizing: border-box; cursor: pointer; font-size: calc(12.5px * var(--hud-fs, 1)); border-radius: 999px; }
 .hud-sfocus-person { padding: 4px 11px; border: 1px dashed color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 32%, transparent); opacity: .7; }
@@ -7737,7 +7850,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-nudge-item.is-sent { border-style: solid; }
 .hud-nudge-item > b { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .04em; text-transform: uppercase; color: var(--SmartThemeQuoteColor, #e0a050); }
 .hud-nudge-item > b::before { content: '✦ '; }
-.hud-nudge-item > small { font-size: calc(11px * var(--hud-fs, 1)); opacity: .7; min-width: 0; }
+.hud-nudge-item > small { font-size: calc(11px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); min-width: 0; }
 .hud-nudge-item > span { grid-column: 1 / 3; grid-row: 2; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
 .hud-nudge-item > button { all: unset; grid-column: 3; grid-row: 1 / 3; cursor: pointer; padding: 5px 10px; border-radius: 999px; font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 700; white-space: nowrap;
   background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 12%, transparent); }
@@ -7751,9 +7864,12 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-trust-scar { position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; padding: 4px 5px 5px 10px; border-radius: 9px;
   background: linear-gradient(100deg, color-mix(in srgb, #d6a8c0 17%, transparent), color-mix(in srgb, #d6a8c0 5%, transparent)); border: 1px solid color-mix(in srgb, #d6a8c0 30%, transparent); }
 .hud-trust-scar-reason, .hud-vp-seam > p { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+/* На телефоне причина уходит под имя, а не жмётся столбиком в две буквы. */
+.hud-trust-scar { flex-wrap: wrap; }
+.hud-trust-scar > .hud-trust-scar-reason { flex: 1 1 8.5em; overflow-wrap: break-word; }
 .hud-trust-scar::after { content: ''; position: absolute; left: 8px; right: 26px; bottom: 2px; height: 3px; opacity: .7;
   background: repeating-linear-gradient(100deg, transparent 0 4px, #d6a8c0 4px 5px, transparent 5px 9px); }
-.hud-trust-scar > .hud-scar-acts > button:not(.hud-scar-forgive) { all: unset; cursor: pointer; flex: none; width: 17px; height: 17px; line-height: 17px; text-align: center; border-radius: 50%; opacity: .7; }
+.hud-trust-scar > .hud-scar-acts > button:not(.hud-scar-forgive) { all: unset; cursor: pointer; flex: none; width: 17px; height: 17px; line-height: 17px; text-align: center; border-radius: 50%; opacity: 1; }
 .hud-state-plaque.is-neglect { flex-wrap: wrap; border-color: color-mix(in srgb, #c9a35a 45%, transparent); background: var(--glass-sheen), linear-gradient(120deg, color-mix(in srgb, #c9a35a 16%, transparent), color-mix(in srgb, #c9a35a 4%, transparent)); }
 .hud-state-plaque.is-neglect > i svg { width: 22px; height: 22px; fill: none; stroke: #c9a35a; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .hud-state-plaque.is-neglect .hud-neglect-days { flex-direction: row; flex-wrap: wrap; gap: 4px 6px; margin-top: 3px; }
@@ -7798,7 +7914,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-body-stats em { font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); color: var(--hud-text-muted, #c3c2b7); }
 .hud-body-stats em.up { color: #e6b36a; }
 .hud-body-stats em.down { color: #8fc0e0; }
-.hud-cal-state { display: block; margin-top: 1px; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.3; font-weight: 600; opacity: .75; }
+.hud-cal-state { display: block; margin-top: 1px; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.3; font-weight: 600; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-cal-ev:is(.is-done, .is-cancelled, .is-moved-away) .hud-cal-ev-title { opacity: .6; }
 .hud-cal-ev:is(.is-cancelled, .is-moved-away) .hud-cal-ev-title { text-decoration: line-through; }
 .hud-cal-ev.is-cancelled .hud-cal-state { color: color-mix(in srgb, #e88a8a 85%, currentColor); opacity: 1; }
@@ -7818,7 +7934,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-note-body > small { font-size: calc(11.5px * var(--hud-fs, 1)); color: var(--hud-text-muted, #c3c2b7); }
 .hud-note-eye { font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .13em; text-transform: uppercase; color: var(--hud-text-muted, #c3c2b7); }
 .hud-note-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
-.hud-note-tags em { font-style: normal; font-size: calc(11.5px * var(--hud-fs, 1)); padding: 1px 9px; border-radius: 999px; background: color-mix(in srgb, var(--note) 20%, transparent); }
+.hud-note-tags em { font-style: normal; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; padding: 3px 10px; border-radius: 999px; color: inherit; background: color-mix(in srgb, var(--note) 20%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--note) 38%, transparent); }
 .hud-note-dots { display: inline-flex; gap: 4px; flex: none; }
 .hud-note-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--note); }
 .hud-note-dots i.is-on { background: var(--note); }
@@ -7904,7 +8020,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-test { flex-wrap: wrap; row-gap: 8px; }
 .hud-test-result { flex: 1 1 120px; }
 .hud-fate-btn { white-space: normal; }
-.hud-test-when { display: block; margin-top: 2px; font-size: .74em; opacity: .7; overflow-wrap: break-word; }
+.hud-test-when { display: block; margin-top: 2px; font-size: .74em; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); overflow-wrap: break-word; }
 /* Ружья Чехова в узкой карточке: значок, текст, «назревает» и кнопка в
    одну строку сжимали текст до 5px. Статус с кнопкой уходят под текст. */
 .hud-gun { flex-wrap: wrap; }
@@ -7935,12 +8051,12 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-budget-panel[hidden] { display: none; }
 .hud-budget-sum { margin: 0 0 4px; overflow-wrap: break-word; }
 .hud-budget-sum b { font-size: 1.15em; color: var(--ink-hi, #fff); }
-.hud-budget-note { margin: 4px 0 0; font-size: calc(11px * var(--hud-fs, 1)); opacity: .72; overflow-wrap: break-word; }
+.hud-budget-note { margin: 4px 0 0; font-size: calc(11px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); overflow-wrap: break-word; }
 .hud-budget-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
 .hud-budget-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name num" "bar off"; column-gap: 8px; row-gap: 3px; align-items: center; }
 .hud-budget-list li.is-off { opacity: .5; }
 .hud-budget-name { grid-area: name; min-width: 0; overflow-wrap: break-word; }
-.hud-budget-name small { display: block; font-size: calc(10.5px * var(--hud-fs, 1)); opacity: .7; }
+.hud-budget-name small { display: block; font-size: calc(10.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-budget-num { grid-area: num; font-variant-numeric: tabular-nums; }
 .hud-budget-bar { grid-area: bar; display: block; height: 5px; border-radius: 3px; width: var(--w); background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 70%, transparent); }
 .hud-budget-off { grid-area: off; justify-self: end; font: inherit; font-size: calc(10.5px * var(--hud-fs, 1)); cursor: pointer; padding: 1px 8px; border-radius: var(--hud-r-chip);
@@ -7948,7 +8064,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 @media (hover: hover) and (pointer: fine) { .hud-budget-off:hover:not(:disabled) { border-style: solid; border-color: var(--hud-accent, #8c5ad2); } }
 
 /* «Кастомизация» → «Вкладки» (customize-tabs.js). */
-.hud-ct-note { margin: 6px 0 8px; font-size: calc(12px * var(--hud-fs, 1)); opacity: .8; line-height: 1.4; }
+.hud-ct-note { margin: 6px 0 8px; font-size: calc(12px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); line-height: 1.4; }
 .hud-ct-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .hud-ct-row { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "h name" "h btns"; column-gap: 8px; row-gap: 4px; align-items: center;
   padding: 6px 8px; border-radius: 10px; background: rgba(127,127,127,.08); border: 1px solid rgba(127,127,127,.18); }
@@ -7956,10 +8072,10 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-ct-row.is-hidden .hud-ct-name b { opacity: .55; text-decoration: line-through; text-decoration-thickness: 1px; }
 .hud-ct-row.is-off { opacity: .55; }
 .hud-ct-row.is-dragging { outline: 2px dashed var(--hud-accent, #8c5ad2); background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 14%, transparent); }
-.hud-ct-handle { grid-area: h; cursor: grab; touch-action: none; user-select: none; font-size: calc(18px * var(--hud-fs, 1)); line-height: 1; padding: 4px 2px; opacity: .7; }
+.hud-ct-handle { grid-area: h; cursor: grab; touch-action: none; user-select: none; font-size: calc(18px * var(--hud-fs, 1)); line-height: 1; padding: 4px 2px; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-ct-row.is-dragging .hud-ct-handle { cursor: grabbing; }
 .hud-ct-name { grid-area: name; min-width: 0; overflow-wrap: break-word; }
-.hud-ct-name small { display: block; font-size: calc(11px * var(--hud-fs, 1)); opacity: .72; }
+.hud-ct-name small { display: block; font-size: calc(11px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); }
 .hud-ct-btns { grid-area: btns; display: flex; flex-wrap: wrap; gap: 4px; }
 .hud-ct-btns button { font: inherit; font-size: calc(11px * var(--hud-fs, 1)); padding: 2px 8px; border-radius: var(--hud-r-chip); cursor: pointer; color: inherit; background: transparent; border: 1px solid rgba(127,127,127,.35); }
 .hud-ct-btns button[aria-pressed="true"] { border-color: var(--hud-accent, #8c5ad2); color: var(--hud-accent-text, var(--hud-accent, #8c5ad2)); }
@@ -7968,7 +8084,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-budget-total { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--hud-border, rgba(255,255,255,.14)); }
 .hud-budget-total span { font-weight: 650; }
 .hud-budget-total b { font-size: 1.1em; color: var(--ink-hi, #fff); font-variant-numeric: tabular-nums; }
-.hud-budget-total small { grid-column: 1 / -1; font-size: calc(11px * var(--hud-fs, 1)); opacity: .72; overflow-wrap: break-word; }
+.hud-budget-total small { grid-column: 1 / -1; font-size: calc(11px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); overflow-wrap: break-word; }
 .hud-budget-total + .hud-budget-sum { margin-top: 8px; }
 
 /* Перестановка вкладок долгим нажатием (events.js): ярлык приподнят,
@@ -8251,7 +8367,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-away-note {
   display: flex; align-items: flex-start; gap: 7px; margin: 2px 0 8px; padding: 6px 10px;
   border-radius: 10px; border: 1px dashed color-mix(in srgb, currentColor 28%, transparent);
-  font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.4; opacity: .85; overflow-wrap: anywhere;
+  font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.4; opacity: 1; overflow-wrap: anywhere;
 }
 .hud-away-note svg { flex: 0 0 14px; width: 14px; height: 14px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .hud-away-note svg circle { fill: currentColor; stroke: none; }
@@ -8279,7 +8395,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-sum-people { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 14px; }
 .hud-sum-place { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--hud-accent, #d96a8a) 45%, transparent); }
 .hud-sum-place b { font-weight: 700; }
-.hud-sum-where { font-size: .9em; opacity: .72; }
+.hud-sum-where { font-size: .9em; opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); }
 .hud-sum-where.is-head { opacity: .85; font-weight: 600; }
 .hud-sum-who small { margin-left: 5px; opacity: .65; }
 /* Разделы под событием: новое, одежда, выбранные пункты (возраст, мысли,
@@ -8302,7 +8418,7 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
    название переносится только по словам. */
 .hud-sum-sec-title { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
 .hud-sum-sec-name { flex: 0 1 auto; font-size: .72em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); }
-.hud-sum-sec-note { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .78em; opacity: .55; }
+.hud-sum-sec-note { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .78em; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); }
 .hud-sum-chev { flex: none; display: inline-grid; width: .9em; height: .9em; margin-inline-start: auto; opacity: .5; transform: rotate(90deg); }
 .hud-sum-chev svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .hud-sum-sec.is-open .hud-sum-chev { transform: rotate(-90deg); }
@@ -8327,7 +8443,7 @@ button.hud-sum-sec-head:disabled { cursor: inherit; opacity: 1; color: inherit; 
 .hud-sum-rows li.is-solo { padding-inline-start: 0; }
 .hud-sum-rows li.is-solo::before { content: none; }
 /* Коды модели в значениях: метка кода мелко, статус — плашкой. */
-.hud-sum-code { font-size: .82em; font-weight: 700; letter-spacing: .02em; opacity: .62; }
+.hud-sum-code { font-size: .82em; font-weight: 700; letter-spacing: .02em; opacity: 1; color: color-mix(in srgb, currentColor 62%, var(--hud-grey, #8a8690)); }
 .hud-sum-tag { display: inline-block; padding: 0 6px; border-radius: var(--hud-r-chip, 999px); font-size: .8em; font-weight: 600; line-height: 1.5; white-space: nowrap; vertical-align: .06em; color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); background: color-mix(in srgb, var(--hud-accent, #d96a8a) 14%, transparent); }
 /* Время — своим столбиком: раскрытый текст переносится под текст, а не под время. */
 .hud-sum-rows li.has-time { display: flex; align-items: baseline; gap: 4px; }
@@ -8345,7 +8461,7 @@ button.hud-sum-sec-head:disabled { cursor: inherit; opacity: 1; color: inherit; 
 .hud-sum-k { flex: 0 1 auto; min-width: 2.5em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: .82; }
 .hud-sum-v { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .hud-sum-v b { font-weight: 700; color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); }
-.hud-sum-v small { margin-inline-start: 5px; font-size: .84em; opacity: .58; }
+.hud-sum-v small { margin-inline-start: 5px; font-size: .84em; opacity: 1; color: color-mix(in srgb, currentColor 58%, var(--hud-grey, #8a8690)); }
 /* Значок раздела покачивается, пока раздел под мышью или включён касанием
    (fx-tap, events.js); остановленный — замирает, где был. */
 @keyframes hud-sum-ico-sway { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
@@ -8415,7 +8531,7 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
 .hud-mr-kind { --mr-tone: var(--SmartThemeQuoteColor, #e0a050); min-width: 0; }
 .hud-mr-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 4px; }
 .hud-mr-title { margin: 0; font-size: calc(14.5px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.3; }
-.hud-mr-count { font-size: calc(12px * var(--hud-fs, 1)); opacity: .75; font-variant-numeric: tabular-nums; }
+.hud-mr-count { font-size: calc(12px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); font-variant-numeric: tabular-nums; }
 .hud-mr-kind.is-over .hud-mr-count { opacity: 1; font-weight: 700; color: #ff9a9a; }
 :root.hud-scheme-light .hud-mr-kind.is-over .hud-mr-count { color: #a3222e; }
 .hud-mr-all { all: unset; cursor: pointer; margin-inline-start: auto; padding: 6px 2px; font-size: calc(12px * var(--hud-fs, 1)); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
@@ -8442,7 +8558,7 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
 .hud-mr-main.is-veiled { filter: blur(6px); opacity: .8; user-select: none; -webkit-user-select: none; }
 .hud-mr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hud-mr-who { font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.35; overflow-wrap: anywhere; }
-.hud-mr-meta { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; opacity: .85; font-variant-numeric: tabular-nums; }
+.hud-mr-meta { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; opacity: 1; font-variant-numeric: tabular-nums; }
 .hud-mr-more { margin: 2px 0 0 30px; padding-inline-start: 11px; font-size: calc(12.5px * var(--hud-fs, 1)); }
 .hud-mr-more > summary { width: fit-content; padding: 5px 0; cursor: pointer; opacity: .8; }
 .hud-mr-more > summary:focus-visible, .hud-mr-all:focus-visible { outline: 2px solid var(--mr-tone); outline-offset: 2px; border-radius: 4px; }
@@ -8488,11 +8604,11 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
 .hud-erase-list { display: grid; gap: 4px; max-height: 36vh; overflow-y: auto; overflow-x: hidden; margin: 0 0 10px; padding: 0; }
 .hud-erase-list label { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; margin: 0; padding: 6px 8px; border-radius: 8px; background: rgba(127, 127, 127, .12); cursor: pointer; overflow-wrap: anywhere; }
 .hud-erase-list input { margin: 2px 0 0; width: 16px; height: 16px; }
-.hud-erase-list small { display: block; margin-top: 2px; opacity: .65; font-size: .85em; }
+.hud-erase-list small { display: block; margin-top: 2px; opacity: 1; color: color-mix(in srgb, currentColor 65%, var(--hud-grey, #8a8690)); font-size: .85em; }
 .hud-erase-box .hud-erase-all { display: inline-block; width: auto; margin: 0 0 10px; padding: 3px 10px; font-size: .9em; }
 .hud-erase-box > p.is-warn { color: #e0566b; opacity: 1; margin-bottom: 0; }
 /* Не удаление (🕊 «Простить»): итог — спокойная сноска, а не красное предупреждение. */
-.hud-erase-box > p.is-note { margin-bottom: 0; font-size: .92em; opacity: .7; }
+.hud-erase-box > p.is-note { margin-bottom: 0; font-size: .92em; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-erase-box > p.is-lead { opacity: 1; margin-bottom: 6px; }
 
 /* =========================================================================
@@ -8531,8 +8647,8 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
 
 /* Напоминание о близости: тихая строка, только для игрока. */
 .hud-rest-hint {
-  display: flex; align-items: flex-start; gap: 6px; margin-top: 6px; opacity: .62;
-  font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; color: var(--hud-text-muted, #c3c2b7);
+  display: flex; align-items: flex-start; gap: 6px; margin-top: 6px; opacity: 1;
+  font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; color: color-mix(in srgb, var(--hud-text-muted, #c3c2b7) 62%, var(--hud-grey, #8a8690));
 }
 .hud-state-plaque > .hud-rest-hint { flex: none; flex-direction: row; width: 100%; }
 .hud-rest-hint svg { flex: none; width: 12px; height: 12px; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
@@ -8551,7 +8667,7 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
 .hud-promise.is-kept { --pr: #58a56a; }
 .hud-promise.is-broken { --pr: #cf555f; }
 .hud-promise.is-overdue { --pr: #d69a3c; }
-.hud-promise:is(.is-kept, .is-broken) { opacity: .82; }
+.hud-promise:is(.is-kept, .is-broken) { opacity: 1; }
 .hud-promise-ico {
   width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
   color: var(--pr); background: color-mix(in srgb, var(--pr) 16%, transparent);
@@ -8562,19 +8678,19 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
 .hud-promise-body { min-width: 0; }
 .hud-promise-body > p { margin: 1px 0 3px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .hud-promise-who { display: block; opacity: .72; }
-.hud-promise-who i { font-style: normal; opacity: .7; margin: 0 2px; }
+.hud-promise-who i { font-style: normal; opacity: 1; color: color-mix(in srgb, var(--SmartThemeEmColor, currentColor) 70%, var(--hud-grey, #8a8690)); margin: 0 2px; }
 .hud-promise-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
 .hud-promise-due, .hud-promise-state {
   display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--hud-r-chip, 999px);
   font-size: .78em; border: 1px solid color-mix(in srgb, var(--pr) 45%, transparent);
 }
-.hud-promise-due > i { font-style: normal; font-size: .95em; opacity: .85; }
+.hud-promise-due > i { font-style: normal; font-size: .95em; opacity: 1; }
 .hud-promise-due .hud-ico { width: 12px; height: 12px; opacity: .85; }
 .hud-promise-state { color: color-mix(in srgb, var(--pr) 82%, currentColor); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
 
 .hud-mw > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .hud-mw > summary::-webkit-details-marker { display: none; }
-.hud-mw-names { opacity: .72; }
+.hud-mw-names { opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); }
 /* В «Мире» — заголовок как у соседних разделов, имена под ним. */
 .hud-mw.is-world > summary { display: block; text-align: center; }
 .hud-mw.is-world > summary .hud-world-title { display: block; margin-bottom: 4px; }
@@ -8589,7 +8705,7 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
 .hud-mw-face.is-initials { display: grid; place-items: center; font-size: .78em; font-weight: 700; letter-spacing: .04em; background: color-mix(in srgb, var(--hud-accent, #c31f38) 20%, transparent); }
 .hud-mw-who { min-width: 0; display: grid; gap: 2px; }
 .hud-mw-who > b { overflow-wrap: anywhere; }
-.hud-mw-where { display: flex; flex-wrap: wrap; gap: 2px 10px; opacity: .74; }
+.hud-mw-where { display: flex; flex-wrap: wrap; gap: 2px 10px; opacity: 1; color: color-mix(in srgb, currentColor 74%, var(--hud-grey, #8a8690)); }
 .hud-mw-where span { display: inline-flex; align-items: center; gap: 4px; }
 .hud-mw-where i { font-style: normal; font-size: .95em; }
 .hud-mw-where .hud-ico { width: 12px; height: 12px; }
@@ -8719,7 +8835,7 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
 /* cq ↑ */
 
 /* Цикл взят из прошлого хода (render/carryover.js, вернутьЦикл): тихая подпись под кольцом. */
-.hud-cycle-carried { display: block; margin-top: 4px; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.3; opacity: .62; font-style: italic; }
+.hud-cycle-carried { display: block; margin-top: 4px; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.3; opacity: 1; color: color-mix(in srgb, currentColor 62%, var(--hud-grey, #8a8690)); font-style: italic; }
 
 /* --- Настройки для новичка (settings-easy.js) ----------------------------
    Поиск и «Основные / Все» над разделами, быстрый старт кнопками-вариантами,
@@ -8727,17 +8843,17 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
    нет), зависимые пункты — сдвинуты под главный и бледнеют без него. */
 .hud-set-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .hud-set-search { flex: 1 1 180px; min-width: 0; box-sizing: border-box; background: rgba(0,0,0,.3); border: 1px solid var(--hud-border); color: inherit; padding: 5px 8px; border-radius: 6px; font-size: calc(13px * var(--hud-fs, 1)); }
-.hud-set-found { flex: 1 1 100%; font-size: calc(11.5px * var(--hud-fs, 1)); opacity: .7; }
+.hud-set-found { flex: 1 1 100%; font-size: calc(11.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-set-found:empty { display: none; }
 .hud-qs-seg { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
 .hud-qs-opt { flex: 1 1 auto; display: inline-flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--hud-border); background: rgba(0,0,0,.22); color: inherit; font: inherit; font-size: calc(12.5px * var(--hud-fs, 1)); cursor: pointer; line-height: 1.25; }
 .hud-qs-opt[aria-pressed="true"] { border-color: var(--hud-accent, #d9a64a); background: color-mix(in srgb, var(--hud-accent, #d9a64a) 22%, rgba(0,0,0,.25)); font-weight: 600; }
-.hud-qs-opt small { font-size: calc(10.5px * var(--hud-fs, 1)); opacity: .7; font-weight: 400; }
+.hud-qs-opt small { font-size: calc(10.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); font-weight: 400; }
 .hud-qs-opt small:empty { display: none; }
 @media (hover: hover) and (pointer: fine) { .hud-qs-opt:hover { border-color: var(--hud-accent, #d9a64a); } }
 .hud-qs-row { display: flex; flex-direction: column; gap: 5px; padding: 6px 0 8px; border-top: 1px solid rgba(255,255,255,.06); }
 .hud-qs-name { font-weight: 600; font-size: calc(12.5px * var(--hud-fs, 1)); }
-.hud-qs-note { font-size: calc(11.5px * var(--hud-fs, 1)); opacity: .72; line-height: 1.4; }
+.hud-qs-note { font-size: calc(11.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); line-height: 1.4; }
 .hud-qs-go { margin-left: 4px; padding: 1px 8px; border-radius: 5px; border: 1px solid var(--hud-border); background: rgba(0,0,0,.2); color: inherit; font-size: calc(11.5px * var(--hud-fs, 1)); cursor: pointer; }
 /* «Какая модель пишет HUD»: список профилей на всю ширину и 🔄 рядом. */
 .hud-qs-pick { display: flex; align-items: center; gap: 6px; min-width: 0; }
@@ -8748,19 +8864,19 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
 @media (hover: hover) and (pointer: fine) { .hud-qs-refresh:hover, .hud-qs-select:not(:disabled):hover { border-color: var(--hud-accent, #d9a64a); } }
 .hud-qs-model-act[hidden] { display: none; }
 .hud-qs-model-act .hud-qs-go { margin-left: 0; padding: 4px 10px; }
-.hud-set-q { flex: none; width: 18px; height: 18px; padding: 0; margin-left: auto; border-radius: 50%; border: 1px solid var(--hud-border); background: rgba(0,0,0,.25); color: inherit; font-size: calc(11px * var(--hud-fs, 1)); line-height: 16px; text-align: center; cursor: pointer; opacity: .7; }
+.hud-set-q { flex: none; width: 18px; height: 18px; padding: 0; margin-left: auto; border-radius: 50%; border: 1px solid var(--hud-border); background: rgba(0,0,0,.25); color: inherit; font-size: calc(11px * var(--hud-fs, 1)); line-height: 16px; text-align: center; cursor: pointer; opacity: 1; }
 /* «?» всегда справа, по центру строки: в подписи с полем внутри он иначе
    уезжал на свою строку. */
 .hud-set-check.hud-set-hasq { position: relative; padding-right: 26px; }
 .hud-set-check.hud-set-hasq > .hud-set-q { position: absolute; right: 0; top: 50%; transform: translateY(-50%); margin: 0; }
 .hud-set-q.is-open { opacity: 1; border-color: var(--hud-accent, #d9a64a); }
-.hud-set-hint { margin: -2px 0 4px 26px; padding: 6px 8px; border-left: 2px solid var(--hud-accent, #d9a64a); background: rgba(0,0,0,.18); border-radius: 0 6px 6px 0; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.45; opacity: .9; }
+.hud-set-hint { margin: -2px 0 4px 26px; padding: 6px 8px; border-left: 2px solid var(--hud-accent, #d9a64a); background: rgba(0,0,0,.18); border-radius: 0 6px 6px 0; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.45; opacity: 1; }
 .hud-set-hint[hidden] { display: none; }
 .hud-qs-own { cursor: default; }
 .hud-qs-own[hidden] { display: none; }
 .hud-set-hint.hud-set-soft { border-left-color: #d9b45a; background: rgba(217, 180, 90, .10); }
 .hud-set-hint.hud-set-warn { border-left-color: #e0866a; background: rgba(224, 134, 106, .12); }
-.hud-set-check > .hud-set-cost { flex: none; font-size: calc(10.5px * var(--hud-fs, 1)); padding: 0 5px; border-radius: 8px; background: rgba(255,255,255,.07); opacity: .75; white-space: nowrap; }
+.hud-set-check > .hud-set-cost { flex: none; font-size: calc(10.5px * var(--hud-fs, 1)); padding: 0 5px; border-radius: 8px; background: rgba(255,255,255,.07); opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); white-space: nowrap; }
 .hud-set-dep { margin-left: 22px; }
 .hud-set-hint.hud-set-dep { margin-left: 48px; }
 .hud-set-dep-off { opacity: .42; }
@@ -8795,13 +8911,13 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
 .hud-dsp-card { display: flex; flex-direction: column; gap: 9px; padding: 11px 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, #f0c060 45%, transparent); background: color-mix(in srgb, #f0c060 7%, transparent); }
 .hud-dsp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
 .hud-dsp-head > b { font-size: calc(14px * var(--hud-fs, 1)); }
-.hud-dsp-head > span { font-size: calc(12.5px * var(--hud-fs, 1)); opacity: .75; }
+.hud-dsp-head > span { font-size: calc(12.5px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-dsp-cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 .hud-dsp-side { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 8px 10px; border-radius: 9px; background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 6%, transparent); overflow-wrap: anywhere; }
-.hud-dsp-side > small { font-size: calc(11px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .03em; opacity: .7; }
+.hud-dsp-side > small { font-size: calc(11px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .03em; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-dsp-side.is-hud { box-shadow: inset 3px 0 0 #f0c060; }
 .hud-dsp-side.is-model { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--SmartThemeQuoteColor, #8fb4e8) 80%, transparent); }
-.hud-dsp-why { margin: 0; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.45; opacity: .9; }
+.hud-dsp-why { margin: 0; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.45; opacity: 1; }
 .hud-dsp-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .hud-dsp-own { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
 .hud-dsp-err { grid-column: 1 / -1; color: #ffb4b4; font-size: calc(12px * var(--hud-fs, 1)); }
@@ -8818,11 +8934,11 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
    (кнопки «Связи», «Всё дерево», масштаб) и белую тень под буквами — на тёмном
    фоне подписи узлов («сестра · Марк») расплывались, как зачёркнутые. Здесь —
    светлые буквы, без тени, подписи плотнее. */
-.hud-rel-graph.hud-rel-graph { color: #ece6f6; }
+.hud-rel-graph.hud-rel-graph { color: var(--hud-text-on-dark, #ece6f6); }
 .hud-rel-graph, .hud-rel-graph * { text-shadow: none !important; }
-.hud-rel-graph.hud-rel-graph :is(.hud-rel-mode:not(.is-active), .hud-fam-zoom-btn) { color: #ece6f6; }
-.hud-rel-graph .hud-rel-mode:not(.is-active) { opacity: .82; }
-.hud-rel-graph .hud-rel-heading small { color: rgba(226,232,240,.76); opacity: 1; }
+.hud-rel-graph.hud-rel-graph :is(.hud-rel-mode:not(.is-active), .hud-fam-zoom-btn) { color: var(--hud-text-on-dark, #ece6f6); }
+.hud-rel-graph .hud-rel-mode:not(.is-active) { opacity: 1; }
+.hud-rel-graph .hud-rel-heading small { color: var(--hud-muted-on-dark, #cdd0d9); opacity: 1; }
 .hud-rel-graph .hud-rel-inspector-sub { color: rgba(226,232,240,.74); }
 .hud-rel-graph .hud-fam-role { fill: rgba(226,232,240,.8); }
 .hud-rel-graph .hud-rel-role { fill: rgba(226,232,240,.72); }
@@ -8831,14 +8947,14 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
 /* Память и Быт: бледные подписи. Таверна гасит голый <small> до .7, а приглушённый
    цвет (--v-ink-soft, 62% от текста) и так полупрозрачный — вместе выходило .4 от цвета текста, и подписи
    («гриф», «в силе», имена в шапке секретов, «ели», «душ») почти пропадали. */
-:is(.hud-memory-body, .hud-life) { --hud-text-muted: color-mix(in srgb, var(--hud-text) 80%, transparent); }
-.hud-memory-body .hud-v, .hud-life.hud-v, .hud-life .hud-v { --v-ink-soft: color-mix(in srgb, currentColor 80%, transparent); }
+:is(.hud-memory-body, .hud-life) { --hud-text-muted: color-mix(in srgb, var(--hud-text) 80%, var(--hud-grey, #8a8690)); }
+.hud-memory-body .hud-v, .hud-life.hud-v, .hud-life .hud-v { --v-ink-soft: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 :is(.hud-memory-body, .hud-life) small { opacity: 1; }
-.hud-memory-body .hud-v-person:not(.is-k) { opacity: .78; }
-.hud-memory-body .hud-v-people-lbl { opacity: .82; }
-.hud-memory-body .hud-vp-pair-pill.is-broken { opacity: .82; }
+.hud-memory-body .hud-v-person:not(.is-k) { color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); }
+.hud-memory-body .hud-v-people-lbl { color: color-mix(in srgb, currentColor 82%, var(--hud-grey, #8a8690)); }
+.hud-memory-body .hud-vp-pair-pill.is-broken { opacity: 1; color: color-mix(in srgb, currentColor 82%, var(--hud-grey, #8a8690)); }
 /* Билеты маршрута: светлые буквы на основании цвета акцента — без лишней прозрачности. */
-.hud-memory-body .hud-v-ticket :is(.stub small, .main small, .way span, .no) { opacity: .95; }
+.hud-memory-body .hud-v-ticket :is(.stub small, .main small, .way span, .no) { opacity: 1; }
 /* Обещания на светлых темах: «сдержано» и «срок прошёл» светло-зелёным и розовым на
    светлой плашке не читались — тона глубже. */
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-vp-pair-pill.is-kept small { color: #237a46; }
@@ -8902,7 +9018,7 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
 .hud-be-pin.is-on .hud-be-pin-ico .hud-pin-svg { transform: rotate(0deg) translateY(1.5px); }
 .hud-be-pin-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .hud-be-pin-text > b { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.25; }
-.hud-be-pin-sub { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; opacity: .72; overflow-wrap: anywhere; }
+.hud-be-pin-sub { font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); overflow-wrap: anywhere; }
 .hud-be-pin-knob { position: relative; flex: none; width: 34px; height: 20px; border-radius: 999px; background: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 20%, transparent); transition: background-color .15s ease-out; }
 .hud-be-pin-knob::after { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--SmartThemeBodyColor, #e8e3ea); box-shadow: 0 1px 2px rgba(0, 0, 0, .35); transition: translate .2s cubic-bezier(0.2, 0, 0, 1), background-color .15s ease-out; }
 .hud-be-pin.is-on .hud-be-pin-knob { background: var(--SmartThemeQuoteColor, #e0a050); }

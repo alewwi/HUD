@@ -6,31 +6,31 @@
 // Вкладка памяти встраивает граф отношений, поэтому модуль зависит от
 // ./relations-graph.js.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.15-species.1';
-import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.15-species.1';
-import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.15-species.1';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.15-species.1';
-import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.15-species.1';
-import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.15-species.1';
-import { отложитьРисунок } from './lazy-svg.js?v=23.91.15-species.1';
-import { длинныйСписок } from './long-list.js?v=23.91.15-species.1';
-import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.15-species.1';
-import { общиеМеста } from './route-places.js?v=23.91.15-species.1';
-import { статусРужья } from '../codes.js?v=23.91.15-species.1';
-import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.15-species.1';
-import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.15-species.1';
-import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.15-species.1';
-import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.15-species.1';
-import { дм } from './conception.js?v=23.91.15-species.1';
-import { settings } from '../settings.js?v=23.91.15-species.1';
-import { статусОбещания } from '../hud-expand.js?v=23.91.15-species.1';
-import { фотоПоИмени } from '../avatars.js?v=23.91.15-species.1';
-import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.15-species.1';
-import { видМираСтарины } from './medieval-views.js?v=23.91.15-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.15-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.15-species.1';
-import { блокНедопониманий } from './misunderstandings.js?v=23.91.15-species.1';
-import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.15-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.16-species.1';
+import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.16-species.1';
+import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.16-species.1';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.16-species.1';
+import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.16-species.1';
+import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.16-species.1';
+import { отложитьРисунок } from './lazy-svg.js?v=23.91.16-species.1';
+import { длинныйСписок } from './long-list.js?v=23.91.16-species.1';
+import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.16-species.1';
+import { общиеМеста } from './route-places.js?v=23.91.16-species.1';
+import { статусРужья } from '../codes.js?v=23.91.16-species.1';
+import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.16-species.1';
+import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.16-species.1';
+import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.16-species.1';
+import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.16-species.1';
+import { дм } from './conception.js?v=23.91.16-species.1';
+import { settings } from '../settings.js?v=23.91.16-species.1';
+import { статусОбещания } from '../hud-expand.js?v=23.91.16-species.1';
+import { фотоПоИмени } from '../avatars.js?v=23.91.16-species.1';
+import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.16-species.1';
+import { видМираСтарины } from './medieval-views.js?v=23.91.16-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.16-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.16-species.1';
+import { блокНедопониманий } from './misunderstandings.js?v=23.91.16-species.1';
+import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.16-species.1';
 
 function parseRoutePoint(item) {
   // Модель иногда ставит дату перед временем («09.11, 22:15») — дату отбрасываем.
@@ -315,9 +315,17 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
   }
 
   // Ружья Чехова: незакрытые нити. Строка «завязка | к кому относится | статус».
+  // В Lorebook — завязка, с кем связана и где нить сейчас. Ключи — имена из
+  // «к кому относится»: по ним запись всплывёт, когда нить снова в сцене.
+  const кнопкаРужья = (строка) => {
+    const [завязка = '', кто = '', статус = ''] = String(строка).split('|').map(s => s.trim());
+    if (!завязка) return '';
+    const ключи = кто.split(/[;,]|\s+(?:и|and)\s+/i).map(x => x.trim()).filter(Boolean);
+    return loreButtonHTML([завязка, кто ? 'Связано с: ' + кто : '', 'Статус: ' + статусРужья(статус).текст].filter(Boolean).join('\n'), ключи, isNewLoreItem(завязка));
+  };
   const пунктыРужей = (Array.isArray(memoryData.guns) ? memoryData.guns : []).map(строка => String(строка).split('|')[0]);
   const удалитьРужья = кнопкаПодсказки('guns', пунктыРужей) + кнопкаУдаления('guns', пунктыРужей);
-  const ружьяИначе = Array.isArray(memoryData.guns) && memoryData.guns.length ? видРужей(memoryData.guns, видБлока('gunsView')) : '';
+  const ружьяИначе = Array.isArray(memoryData.guns) && memoryData.guns.length ? видРужей(memoryData.guns, видБлока('gunsView'), memoryData.guns.map(строка => ({ метки: меткаСрока(строка, hudData), кнопка: кнопкаРужья(строка) }))) : '';
   if (ружьяИначе) html += `<div class="hud-row full-width" data-edit="me/gun"><span class="hud-key">🔫 Ружья Чехова:${удалитьРужья}</span> ${ружьяИначе}</div>`;
   else if (Array.isArray(memoryData.guns) && memoryData.guns.length > 0) {
     const ружья = memoryData.guns.map(строка => {
@@ -325,15 +333,11 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
       if (!завязка) return '';
       const с = статусРужья(статусСырой);
       const значок = с.ключ === 'fired' ? '💥' : с.ключ === 'building' ? '⏳' : '🔫';
-      // В Lorebook — завязка, с кем связана и где нить сейчас. Ключи — имена из
-      // «к кому относится»: по ним запись всплывёт, когда нить снова в сцене.
-      const ключи = кто.split(/[;,]|\s+(?:и|and)\s+/i).map(x => x.trim()).filter(Boolean);
-      const запись = [завязка, кто ? 'Связано с: ' + кто : '', 'Статус: ' + с.текст].filter(Boolean).join('\n');
       const новое = isNewLoreItem(завязка);
       return `<div class="hud-gun is-${с.ключ} hud-lore-item${новое ? ' is-new' : ''}"><span class="hud-gun-ico" aria-hidden="true">${значок}</span>`
         + `<div class="hud-gun-body"><p>${applyTooltips(завязка)}</p>${кто ? `<small>${escapeHtml(кто)}</small>` : ''}${меткаСрока(строка, hudData)}</div>`
         + `<em class="hud-gun-status">${escapeHtml(с.текст)}</em>`
-        + loreButtonHTML(запись, ключи, новое) + `</div>`;
+        + кнопкаРужья(строка) + `</div>`;
     }).filter(Boolean).join('');
     if (ружья) html += `<div class="hud-row full-width" data-edit="me/gun"><span class="hud-key">🔫 Ружья Чехова:${удалитьРужья}</span> <div class="hud-guns">${ружья}</div></div>`;
   }
@@ -435,7 +439,7 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
        let unawareArr = незнающие;
        let knowsHtml = knowsArr.length > 0
            ? knowsArr.map(k => `<div class="hud-secret-person"><span class="hud-secret-pname">✔ ${escapeHtml(k.name || k)}</span> ${k.source ? `<span class="hud-secret-psource">${escapeHtml(k.source)}</span>` : ''}</div>`).join('')
-           : '<div class="hud-secret-person" style="opacity:0.6;">Никто не знает</div>';
+           : '<div class="hud-secret-person" style="color: color-mix(in srgb, currentColor 60%, #8a8690);">Никто не знает</div>';
        let unawareHtml = unawareArr.length > 0
            ? unawareArr.map(u => `<div class="hud-secret-person unaware"><span class="hud-secret-pname">✖ ${escapeHtml(u.name || u)}</span></div>`).join('')
            : '';
