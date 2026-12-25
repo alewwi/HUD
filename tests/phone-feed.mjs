@@ -45,7 +45,7 @@ const CO = await модуль('render/carryover.js');
 const M = await модуль('render/messenger.js');
 const PH = await модуль('render/phone.js');
 const P = await модуль('hud-parser.js');
-const текст = (h) => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/​/g, '').replace(/\s+/g, ' ').trim();
+const текст = (h) => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/[\u200B\u2060]/g, '').replace(/\s+/g, ' ').trim();
 
 // --- непрочитанные -----------------------------------------------------------
 const В = 'Дамиан Харт';

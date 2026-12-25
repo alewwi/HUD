@@ -17,7 +17,7 @@
   border: 1px solid color-mix(in srgb, var(--plc-acc) 40%, transparent); }
 .hud-plc-name + .hud-plc-name::before { content: '›'; margin: 0 6px 0 -4px; opacity: .55; }
 .hud-plc-del { flex: none; border: 0; background: none; padding: 0 5px; min-height: 20px; border-radius: 8px; cursor: pointer;
-  font-size: .8em; color: inherit; opacity: .55; }
+  font-size: .8em; color: inherit; opacity: 1; }
 .hud-plc-del.is-armed { opacity: 1; background: color-mix(in srgb, #d65a4a 35%, transparent); font-weight: 700; }
 
 /* Правила: строка с печатью слева; по времени — песочные часы. */
@@ -31,20 +31,20 @@
 .hud-plc-rule.is-timed::before { border-radius: 2px; width: 10px; height: 13px; left: 10px;
   clip-path: polygon(0 0, 100% 0, 58% 50%, 100% 100%, 0 100%, 42% 50%); }
 .hud-plc-rule b { display: block; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
-.hud-plc-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 3px; opacity: .8; font-size: .82em; }
+.hud-plc-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 3px; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); font-size: .82em; }
 .hud-plc-meta > span { overflow-wrap: anywhere; min-width: 0; }
 .hud-plc-when { font-weight: 700; color: color-mix(in srgb, var(--plc-acc) 55%, var(--ink-hi, #fff)); }
 .hud-plc-of { font-style: italic; }
-.hud-plc-else { display: block; margin-top: 3px; font-size: .82em; opacity: .72; }
+.hud-plc-else { display: block; margin-top: 3px; font-size: .82em; opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); }
 .hud-plc-else::before { content: '⟶ '; opacity: .6; }
-.hud-plc-rules.is-other .hud-plc-rule { opacity: .72; }
-.hud-plc-more > summary { cursor: pointer; font-size: .85em; opacity: .8; padding: 2px 0; }
+.hud-plc-rules.is-other .hud-plc-rule { opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); }
+.hud-plc-more > summary { cursor: pointer; font-size: .85em; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); padding: 2px 0; }
 .hud-plc-more[open] > summary { margin-bottom: 6px; }
-.hud-plc-hint { margin: 0; font-size: .88em; opacity: .8; }
+.hud-plc-hint { margin: 0; font-size: .88em; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 
 /* Власть: держатель — строка с цветной меткой, его сферы — плашки. Сфера, которую делят, — пунктиром. */
 .hud-plc-power { display: grid; gap: 6px; padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--plc-acc) 30%, transparent); }
-.hud-plc-sub { font-size: .78em; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+.hud-plc-sub { font-size: .78em; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-plc-holder { --h: 30; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 6px 8px 6px 14px; position: relative; border-radius: 10px;
   background: color-mix(in srgb, hsl(var(--h) 55% 50%) 9%, rgba(0,0,0,.2)); }
 .hud-plc-holder::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 4px; border-radius: 4px; background: hsl(var(--h) 60% 58%); }
@@ -56,7 +56,7 @@
   background: color-mix(in srgb, hsl(var(--h) 55% 50%) 18%, rgba(0,0,0,.25)); border: 1px solid color-mix(in srgb, hsl(var(--h) 60% 60%) 35%, transparent); }
 .hud-plc-area > i { font-style: normal; }
 .hud-plc-area.is-shared { border-style: dashed; border-color: color-mix(in srgb, hsl(var(--h) 70% 65%) 80%, transparent); }
-.hud-plc-note { font-size: .8em; opacity: .72; }
+.hud-plc-note { font-size: .8em; opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); }
 
 .hud-plc-foot { display: flex; justify-content: flex-end; }
 .hud-plc-gen { border: 1px solid color-mix(in srgb, var(--plc-acc) 45%, transparent); background: color-mix(in srgb, var(--plc-acc) 18%, rgba(0,0,0,.2));

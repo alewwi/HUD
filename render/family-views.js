@@ -10,10 +10,11 @@
 // сверх прежнего. Оформление — css/family-views.css; движение — только под
 // курсором или после касания.
 
-import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.15';
-import { фотоПоИмени } from '../avatars.js?v=23.91.15';
-import { гдеПравка } from '../edit-mark.js?v=23.91.15';
-import { settings } from '../settings.js?v=23.91.15';
+import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.16';
+import { фотоПоИмени } from '../avatars.js?v=23.91.16';
+import { гдеПравка } from '../edit-mark.js?v=23.91.16';
+import { ЖИРАФ, плюшевый, мордаЗверька } from './views-scenes.js?v=23.91.16';
+import { settings } from '../settings.js?v=23.91.16';
 
 // Выбранный вид семейного блока. Список видов — в views.js (ВИДЫ_БЛОКОВ);
 // здесь только проверка по своему списку, чтобы не тянуть views.js по кругу
@@ -239,16 +240,31 @@ function поТаблице(т, д) {
 }
 const поПолу = (табл, вид, д) => вид === 'girl' || вид === 'boy' ? поТаблице(табл[вид], д) : (поТаблице(табл.girl, д) + поТаблице(табл.boy, д)) / 2;
 function ростомер(дети) {
-  const низ = 40, верх = 100;
-  const доля = (см) => Math.max(0, Math.min(100, (см - низ) / (верх - низ) * 100));
-  const деления = [40, 50, 60, 70, 80, 90, 100].map(см => `<span style="bottom:${доля(см)}%"><b>${см}</b></span>`).join('');
-  return `<div class="hud-kid-tracker hud-ktv is-growth"><div class="kg-wall"><div class="kg-ruler" aria-hidden="true">${деления}</div><div class="kg-kids">`
-    + дети.map(р => {
-      const см = р.д === null ? null : поПолу(РОСТ, р.вид, р.д), кг = р.д === null ? null : поПолу(ВЕС, р.вид, р.д);
-      return кнопка(р, 'kg-kid', `<span class="bar" style="--h:${ф(см === null ? 10 : доля(см))}"><span class="head">${иконка(р.игрушки[0][1])}</span>`
-        + (см !== null ? `<span class="tag">≈ ${Math.round(см)} см · ${String(Math.round(кг * 10) / 10).replace('.', ',')} кг</span>` : '') + `</span>`
-        + `<span class="who"><b>${escapeHtml(р.имя)}</b><small>${escapeHtml(р.возраст)}</small>${тревоги(р)}</span>`);
-    }).join('') + `</div></div><small class="kg-note">рост и вес — средние по ВОЗ для возраста, не мерка из сюжета</small></div>`;
+  // Стена детской: деревянный жираф с делениями, у него — плюшевые фигурки
+  // настоящего роста (шкала от пола), от макушки к линейке — карандашная черта.
+  const верх = 110;
+  const размеры = (р) => р.д === null ? null : { см: поПолу(РОСТ, р.вид, р.д), кг: поПолу(ВЕС, р.вид, р.д) };
+  const словами = (х) => `≈ ${Math.round(х.см)} см · ${String(Math.round(х.кг * 10) / 10).replace('.', ',')} кг`;
+  const доля = (см) => Math.max(0, Math.min(100, см / верх * 100));
+  const деления = [20, 40, 60, 80, 100].map(см => `<span style="bottom:${ф(доля(см))}%"><b>${см}</b></span>`).join('');
+  const стена = (кто) => {
+    // Ярлычки близкого роста раздвигаем: они не ложатся друг на друга, а черта остаётся на своей высоте.
+    let ниже = -99;
+    const мерки = кто.map(р => ({ р, х: размеры(р) })).filter(м => м.х).sort((а, б) => а.х.см - б.х.см)
+      .map(м => { ниже = Math.max(м.х.см, ниже + 13); return `<span class="kg-mark is-${м.р.вид}" style="--h:${ф(доля(м.х.см))}%;--t:${ф(доля(ниже))}%"><i></i><b>${Math.round(м.х.см)} см</b></span>`; }).join('');
+    return `<div class="kg-cell"><div class="kg-wall"><i class="kg-paper" aria-hidden="true"></i><div class="kg-field"><div class="kg-ruler" aria-hidden="true">${ЖИРАФ}${деления}</div>${мерки}<div class="kg-kids">`
+      + кто.map(р => {
+        const х = размеры(р);
+        return кнопка(р, 'kg-kid', `<span class="fig" style="--h:${ф(х ? доля(х.см) : 45)}%" title="${escapeHtml(р.имя)}${х ? ' — ' + словами(х) : ''}">${плюшевый(р.i)}</span>${х ? `<span class="cm" aria-hidden="true">${Math.round(х.см)}<i> см</i></span>` : ''}`);
+      }).join('') + `</div></div></div></div>`;
+  };
+  // Детей много — встают к стенам по трое (четверо — по двое), иначе загораживают друг друга.
+  const стены = []; for (let i = 0; i < дети.length;) { const ост = дети.length - i, n = ост === 4 || ост === 2 ? 2 : 3; стены.push(дети.slice(i, i + n)); i += n; }
+  return `<div class="hud-kid-tracker hud-ktv is-growth"><div class="kg-walls${стены.length > 1 ? ' is-many' : ''}">${стены.map(стена).join('')}</div>`
+    // Бирки: та же мордочка, что у фигурки, имя, возраст, рост и вес.
+    + `<div class="kg-list">${дети.map(р => кнопка(р, 'kg-line', мордаЗверька(р.i)
+      + `<span class="who"><b>${escapeHtml(р.имя)}</b><small>${escapeHtml(р.возраст)}</small>${размеры(р) ? `<small class="sz">${словами(размеры(р))}</small>` : ''}${тревоги(р)}</span>`)).join('')}</div>`
+    + `<small class="kg-note">рост и вес — средние по ВОЗ для возраста, не мерка из сюжета</small></div>`;
 }
 
 export function видТрекера(вид, дети) {
@@ -319,19 +335,27 @@ function сутки(д) {
   const следЕда = ел === null ? null : (ел + д.интервал) % 24;
   const [н1x, н1y] = точка(21, 50), [н2x, н2y] = точка(7, 50);
   const деления = Array.from({ length: 24 }, (_, ч) => { const [x1, y1] = точка(ч, 54), [x2, y2] = точка(ч, ч % 6 ? 51 : 48); return `<path d="M${ф(x1)} ${ф(y1)}L${ф(x2)} ${ф(y2)}"/>`; }).join('');
-  const цифры = [0, 6, 12, 18].map(ч => { const [x, y] = точка(ч, 41); return `<text x="${ф(x)}" y="${ф(y + 3)}">${ч}</text>`; }).join('');
-  // Значки близких по времени событий не наезжают: следующий уходит на
-  // другое кольцо (30 → 18 → 40).
-  const занято = [];
-  const метка = (ч, знак, класс, подпись) => {
-    if (ч === null) return '';
-    const близко = (R) => занято.some(([ч2, R2]) => R2 === R && Math.min(Math.abs(ч - ч2), 24 - Math.abs(ч - ч2)) < 1.6);
-    const R = [30, 18, 40].find(r => !близко(r)) || 30;
-    занято.push([ч, R]);
-    const [x, y] = точка(ч, R);
-    return `<g class="mk ${класс}" data-fam-tip="${подпись} · ${чч(ч)}"><circle cx="${ф(x)}" cy="${ф(y)}" r="7.4"/><text x="${ф(x)}" y="${ф(y + 3.4)}">${знак}</text></g>`;
+  const цифры = [0, 6, 12, 18].map(ч => { const [x, y] = точка(ч, 23.5); return `<text x="${ф(x)}" y="${ф(y + 3)}">${ч}</text>`; }).join('');
+  // Значки стоят на одном внешнем кольце, цифры и стрелка — внутри него.
+  // Близкие по времени раздвигаются до касания, а точка на ободе стоит у
+  // настоящего часа.
+  const R = 39, ТЕСНО = 1.6;
+  const места = [ел, следЕда, сон, пг].map((ч, i) => ч === null ? null : { i, ч, м: ч }).filter(Boolean).sort((а, б) => а.ч - б.ч);
+  for (let шаг = 0; шаг < 80 && места.length > 1; шаг++) {
+    let двигали = false;
+    места.forEach((а, k) => {
+      const б = места[(k + 1) % места.length], между = б.м - а.м + (k === места.length - 1 ? 24 : 0);
+      if (между < ТЕСНО - .01) { const д2 = (ТЕСНО - между) / 2; а.м -= д2; б.м += д2; двигали = true; }
+    });
+    if (!двигали) break;
+  }
+  const метка = (номер, знак, класс, подпись) => {
+    const место = места.find(х => х.i === номер);
+    if (!место) return '';
+    const { ч, м } = место, [x, y] = точка(м, R), [кx, кy] = точка(ч, 52.5);
+    return `<g class="mk ${класс}" data-fam-tip="${подпись} · ${чч(ч)}"><circle class="at" cx="${ф(кx)}" cy="${ф(кy)}" r="1.9"/><circle cx="${ф(x)}" cy="${ф(y)}" r="7.4"/><text x="${ф(x)}" y="${ф(y + 3)}">${знак}</text></g>`;
   };
-  const стрелка = сейчас === null ? '' : (() => { const [x, y] = точка(сейчас, 46); return `<path class="hand" d="M60 60L${ф(x)} ${ф(y)}"/><circle class="hub" cx="60" cy="60" r="3.4"/>`; })();
+  const стрелка = сейчас === null ? '' : (() => { const [x, y] = точка(сейчас, 30); return `<path class="hand" d="M60 60L${ф(x)} ${ф(y)}"/><circle class="hub" cx="60" cy="60" r="3.4"/>`; })();
   const чч = (ч) => ч === null ? '' : `${String(Math.floor(ч)).padStart(2, '0')}:${String(Math.round((ч % 1) * 60) % 60).padStart(2, '0')}`;
   const легенда = [
     ел !== null && ['🍼', 'ел', чч(ел)], следЕда !== null && ['⏳', 'следующее кормление', `≈ ${чч(следЕда)}`],
@@ -340,9 +364,9 @@ function сутки(д) {
   return `<div class="kc-view kc-clock"><div class="kk-top"${гдеПравка('bb', д.имя, 'Nds')}><svg class="kk-dial" viewBox="0 0 120 120" aria-hidden="true">`
     + `<circle class="face" cx="60" cy="60" r="56"/><path class="night" d="M60 60L${ф(н1x)} ${ф(н1y)}A50 50 0 0 1 ${ф(н2x)} ${ф(н2y)}Z"/>`
     + `<g class="ticks">${деления}</g><g class="nums">${цифры}</g>`
-    + (ел !== null && следЕда !== null ? (() => { const [ax, ay] = точка(ел, 22), [bx, by] = точка(следЕда, 22); return `<path class="gap" d="M${ф(ax)} ${ф(ay)}A22 22 0 ${д.интервал > 12 ? 1 : 0} 1 ${ф(bx)} ${ф(by)}"/>`; })() : '')
-    + метка(ел, '🍼', 'is-fed', 'кормление') + метка(следЕда, '⏳', 'is-next', 'следующее кормление') + метка(сон, д.спит ? '🌙' : '☀', 'is-sleep', 'сон') + метка(пг, '🧷', 'is-diaper', 'подгузник')
-    + стрелка + `</svg><div class="kk-side"><b class="kk-now">${сейчас === null ? 'время сцены не названо' : чч(сейчас)}</b>`
+    + (ел !== null && следЕда !== null ? (() => { const [ax, ay] = точка(ел, R), [bx, by] = точка(следЕда, R); return `<path class="gap" d="M${ф(ax)} ${ф(ay)}A${R} ${R} 0 ${д.интервал > 12 ? 1 : 0} 1 ${ф(bx)} ${ф(by)}"/>`; })() : '')
+    + стрелка + метка(0, '🍼', 'is-fed', 'кормление') + метка(1, '⏳', 'is-next', 'следующее кормление') + метка(2, д.спит ? '🌙' : '☀', 'is-sleep', 'сон') + метка(3, '🧷', 'is-diaper', 'подгузник')
+    + `</svg><div class="kk-side"><b class="kk-now">${сейчас === null ? 'время сцены не названо' : чч(сейчас)}</b>`
     + (легенда.length ? `<ul class="kk-legend">${легенда.map(([з, к, т]) => `<li><i aria-hidden="true">${з}</i><span>${к}</span><b>${т}</b></li>`).join('')}</ul>` : '')
     + нуждыHTML(д) + `</div></div>${нормыHTML(д)}</div>`;
 }

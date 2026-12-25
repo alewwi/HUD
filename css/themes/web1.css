@@ -17,9 +17,9 @@
 .hud-theme-web1 {
   --hud-radius: 0;
   --lt-paper: rgba(255,255,255,.94); --lt-paper-2: rgba(255,255,255,.72);
-  --lt-ink: #000; --lt-ink-soft: rgba(0,0,0,.6);
+  --lt-ink: #000; --lt-ink-soft: #37363a;
   --lt-line: #808080; --lt-solid: #c0c0c0;
-  --hud-text: #000; --hud-text-muted: rgba(0,0,0,.6);
+  --hud-text: #000; --hud-text-muted: color-mix(in srgb, #000 60%, var(--hud-grey, #8a8690));
   --hud-border: #808080;
 }
 .hud-theme-web1 :is(.hud-os-topbar, .hud-os-logo) { color: #fff; }

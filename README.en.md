@@ -765,8 +765,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.15**
+The latest version is **23.91.16**
 
+- More than 80 block views have been redrawn: a view looks like the thing it is named after, and many respond to a tap. Medieval stories get their own "World" scenes, the X-ray opens across the full screen width, and text is readable on light themes.
 - On iPhone, animations that stand still should no longer take up graphics memory, and if the phone still closes the page, the HUD offers “No-effects mode”.
 - A big check of the whole HUD: long chats are not erased and do not stutter, photos have “Previous picture” and “Download”, the HUD asks about a missing connection profile before sending, and a new chat gets the era of the previous one.
 - If the HUD breaks, there is an “Error report” under the message, without your story in it. No hidden limits: you set the tokens per reply, the length of wishes and how many assistant conversations to keep, while the chat, cards and lorebooks go to the model in full.

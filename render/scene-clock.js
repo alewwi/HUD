@@ -16,12 +16,12 @@
 // Полоса появляется, только когда есть что сказать, и не про сдвиг меньше
 // порога (settings.sceneClockMin, по умолчанию 15 минут).
 
-import { имяДляВкладки } from '../utils.js?v=23.91.15';
-import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.15';
-import { settings } from '../settings.js?v=23.91.15';
-import { namesLikelySame } from '../names.js?v=23.91.15';
-import { ико, медаль } from './view-icons.js?v=23.91.15';
-import { правкаПоля } from '../player-edits.js?v=23.91.15';
+import { имяДляВкладки } from '../utils.js?v=23.91.16';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.16';
+import { settings } from '../settings.js?v=23.91.16';
+import { namesLikelySame } from '../names.js?v=23.91.16';
+import { ико, медаль } from './view-icons.js?v=23.91.16';
+import { правкаПоля } from '../player-edits.js?v=23.91.16';
 
 const МИН = 60000;
 const поле = (о, имя) => {
@@ -195,9 +195,30 @@ export function часыСцены(c, фазаСцены) {
     // Линия: от начала сцены до «сейчас» (и чуть дальше — тем, кто вот-вот опоздает).
     const конец = Math.max(и.сейчас, ...и.пункты.map(п => п.t));
     const x = (t) => ((t - и.начало) / Math.max(1, конец - и.начало) * 100).toFixed(2);
-    return `<div class="hud-sclock hud-v hud-v-card is-line" role="note">${длит}<div class="hud-sclock-line"><span class="hud-sclock-run" style="width:${x(и.сейчас)}%"></span>`
-      + и.пункты.map(п => `<span class="hud-sclock-pin is-${п.исход}" style="left:${x(п.t)}%" title="${escapeHtml(подпись(п).replace(/<[^>]+>/g, ''))}"><i aria-hidden="true">${ико(ИСХОДЫ[п.исход][2])}</i><small>${п.время}</small></span>`).join('')
-      + `<span class="hud-sclock-end is-start">${чм(и.начало)}</span><span class="hud-sclock-end is-now" style="left:${x(и.сейчас)}%">сейчас ${чм(и.сейчас)}</span></div>`
+    // Подписи соседних отметок не ложатся друг на друга: ближе 28% линии — этажом
+    // выше, а если занят и он — только в списке под линией (там время у каждой).
+    const этажи = { '': -Infinity, ' is-up': -Infinity }, этаж = new Map();
+    for (const п of [...и.пункты].sort((a, b) => a.t - b.t)) {
+      const д = +x(п.t), свободен = Object.keys(этажи).find(к => д - этажи[к] >= 28);
+      if (свободен !== undefined) этажи[свободен] = д;
+      этаж.set(п, свободен ?? ' is-quiet');
+    }
+    // «Сейчас» в начале линии: вправо от отметки, а у самого начала — одной строкой с началом.
+    const доСейчас = +x(и.сейчас), рядом = доСейчас < 30;
+    // Промежуточное время: круглые минуты, до шести засечек. Подпись — только там,
+    // где она не ляжет на начало и «сейчас» (на узкой карточке их прячет css).
+    const МИН = 60e3, шаг = [5, 10, 15, 30, 60, 120, 180, 360, 720, 1440].find(м => (конец - и.начало) / (м * МИН) <= 6.5) || 1440;
+    const засечки = [];
+    for (let t = Math.ceil((и.начало + МИН) / (шаг * МИН)) * шаг * МИН; t < конец && засечки.length < 60; t += шаг * МИН) {
+      const д = +x(t), после = доСейчас < 60;
+      const тесно = д < (рядом ? 36 : 13) || д > 95 || (!рядом && (после ? д > доСейчас - 7 && д < доСейчас + 23 : д > доСейчас - 23 && д < доСейчас + 6));
+      const занято = и.пункты.some(п => Math.abs(+x(п.t) - д) < 7); // это время уже стоит над линией
+      засечки.push(`<span class="hud-sclock-tick" style="left:${д}%" aria-hidden="true">${тесно || занято ? '' : `<small>${чм(t)}</small>`}</span>`);
+    }
+    return `<div class="hud-sclock hud-v hud-v-card is-line" role="note">${длит}<div class="hud-sclock-line${[...этаж.values()].includes(' is-up') ? ' has-up' : ''}"><span class="hud-sclock-run" style="width:${x(и.сейчас)}%"></span>${засечки.join('')}`
+      + и.пункты.map(п => `<span class="hud-sclock-pin is-${п.исход}${этаж.get(п)}" style="left:${x(п.t)}%" title="${escapeHtml(подпись(п).replace(/<[^>]+>/g, ''))}"><i aria-hidden="true">${ико(ИСХОДЫ[п.исход][2])}</i><small>${п.время}</small></span>`).join('')
+      + `${рядом ? `<span class="hud-sclock-end is-start">${чм(и.начало)} · <span>сейчас ${чм(и.сейчас)}</span></span>`
+        : `<span class="hud-sclock-end is-start">${чм(и.начало)}</span><span class="hud-sclock-end is-now${доСейчас < 60 ? ' is-after' : ''}" style="left:${x(и.сейчас)}%">сейчас ${чм(и.сейчас)}</span>`}</div>`
       + `<div class="hud-sclock-notes">${и.пункты.map(п => `<span class="is-${п.исход}">${ико(ИСХОДЫ[п.исход][2])}${подпись(п)}</span>`).join('')}</div></div>`;
   }
   return `<div class="hud-sclock hud-v is-chips" role="note">${длит}${чипы}</div>`;

@@ -3,21 +3,21 @@
 // Домен «Перехваты»: чужие переписки, которые видит игрок.
 // Вынесено из index.js без изменения поведения.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.15';
-import { escapeHtml, defeatWI, hudHasMeaningfulValue, sanitizeText, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.15';
-import { плиткаВложения, безШапокСообщения } from './msg-parts.js?v=23.91.15';
-import { фотоПоИмени } from '../avatars.js?v=23.91.15';
+import { имяДляВкладки } from '../utils.js?v=23.91.16';
+import { escapeHtml, defeatWI, hudHasMeaningfulValue, sanitizeText, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.16';
+import { плиткаВложения, безШапокСообщения } from './msg-parts.js?v=23.91.16';
+import { фотоПоИмени } from '../avatars.js?v=23.91.16';
 // Снимки, ролики, голосовые и звонки собирает тот же код, что и в личном
 // телефоне. Своя копия разбора здесь означала бы, что новый формат от модели
 // в одном мессенджере работает, а в другом остаётся сырым тегом в тексте.
-import { собратьЛенту, снимкиЛенты, безПрежних, ПЕРЕХВАТ, моментПоследнего, тотЖеВПереписке, разобратьСообщение, непрочитанные, полеВремени } from './msg-feed.js?v=23.91.15';
-import { видБлока } from './views.js?v=23.91.15';
-import { видПерехватов, строкаПротокола } from './views-diary.js?v=23.91.15';
-import { settings } from '../settings.js?v=23.91.15';
-import { getSafeUserName } from '../utils.js?v=23.91.15';
-import { G_ICONS } from './icons.js?v=23.91.15';
-import { перехватИгрока } from '../user-chat.js?v=23.91.15';
-import { строкаВводаИгрока } from './messenger.js?v=23.91.15';
+import { собратьЛенту, снимкиЛенты, безПрежних, ПЕРЕХВАТ, моментПоследнего, тотЖеВПереписке, разобратьСообщение, непрочитанные, полеВремени } from './msg-feed.js?v=23.91.16';
+import { видБлока } from './views.js?v=23.91.16';
+import { видПерехватов, строкаПротокола } from './views-diary.js?v=23.91.16';
+import { settings } from '../settings.js?v=23.91.16';
+import { getSafeUserName } from '../utils.js?v=23.91.16';
+import { G_ICONS } from './icons.js?v=23.91.16';
+import { перехватИгрока } from '../user-chat.js?v=23.91.16';
+import { строкаВводаИгрока } from './messenger.js?v=23.91.16';
 
 // Переписка игрока с другим человеком (user-chat-ui.js): лежит в перехватах
 // как телефон того, кому игрок пишет, — с полем ввода вместо «только чтение».
@@ -186,7 +186,7 @@ function макетПерехватов(interceptsData, uid, sceneDate, номе
       <div class="hud-phone-statusbar"><span class="hud-phone-time">${escapeHtml(latestTime)}</span><span class="hud-phone-owner-label intercept-status">${свой ? `💬 ПЕРЕПИСКА (${escapeHtml(имяБезПриставки(targetName))})` : `📡 ПЕРЕХВАТ (${escapeHtml(имяБезПриставки(targetName))})`}</span><div class="hud-phone-status-icons"><span class="hud-intercept-icon">⚠</span></div></div>
       <div class="hud-phone-header hud-intercept-header">
         <span class="hud-phone-back hud-intercept-icon">⟨</span>
-        <div class="hud-phone-title-group" ${состав ? 'style="cursor:pointer;" title="Нажми, чтобы увидеть участников"' : ''}><span class="hud-phone-name">${defeatWI(escapeHtml(имяБезПриставки(свой ? targetName : chatName)))} ${состав ? '<span style="font-size:0.8em; opacity:0.7;">▾</span>' : ''}</span>${состав ? `<div class="hud-phone-participants-list">👥 Участники: ${escapeHtml(состав)}</div>` : ''}</div>
+        <div class="hud-phone-title-group" ${состав ? 'style="cursor:pointer;" title="Нажми, чтобы увидеть участников"' : ''}><span class="hud-phone-name">${defeatWI(escapeHtml(имяБезПриставки(свой ? targetName : chatName)))} ${состав ? '<span style="font-size:0.8em; color: color-mix(in srgb, currentColor 70%, #8a8690);">▾</span>' : ''}</span>${состав ? `<div class="hud-phone-participants-list">👥 Участники: ${escapeHtml(состав)}</div>` : ''}</div>
         <span class="hud-phone-options hud-intercept-icon">⋮</span>
       </div>
       <div class="hud-phone-chat-area is-intercept">`;

@@ -17,13 +17,13 @@
 // Конечный вид рисуется сразу: анимации HUD держит на паузе, пока на вид не
 // навели мышь или не нажали (css/views.css), — петли и на паузе законченны.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.15';
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.15';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.15';
-import { кружокФото, фотоSvg } from '../avatars.js?v=23.91.15';
-import { normalizeDiaryMood } from './diary.js?v=23.91.15';
-import { relationVisualMeta, classifyRelationVisual, parseRelationList } from './relations-graph.js?v=23.91.15';
-import { namesLikelySame } from '../names.js?v=23.91.15';
+import { имяДляВкладки } from '../utils.js?v=23.91.16';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.16';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.16';
+import { кружокФото, фотоSvg } from '../avatars.js?v=23.91.16';
+import { normalizeDiaryMood } from './diary.js?v=23.91.16';
+import { relationVisualMeta, classifyRelationVisual, parseRelationList, списокСемьи } from './relations-graph.js?v=23.91.16';
+import { namesLikelySame } from '../names.js?v=23.91.16';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const ф = (n) => Number(n).toFixed(1);
@@ -116,14 +116,60 @@ function таймлайнКадры(с) {
         + `<p class="bubble" data-i18n-skip>${applyTooltips(е.текст)}</p>${i === с.length - 1 ? '<small class="tbc">продолжение следует…</small>' : ''}</figure>`; }).join('') + `</div></div>`;
 }
 
-/** Линейка суток (минимализм): тонкая шкала 0–24 с засечками событий по
- *  времени, под ней строки «время — событие». Без времени — засечек нет. */
+const срокСлов = (м) => { const ч = Math.floor(м / 60), мин = м % 60; return ч && мин ? `${ч} ч ${мин} мин` : ч ? `${ч} ч` : `${мин} мин`; };
+/** Линейка: день, измеренный рулеткой. Сверху — линейка суток 0–24 с ночью
+ *  и отмеренным отрезком. Ниже — вытянутая лента: события на ней стоят
+ *  плашками времени, между ними — деления по четверти часа (часовые
+ *  длиннее), и рядом подписано, сколько прошло; долгий промежуток показан
+ *  разрывом. Внизу корпус рулетки с длиной всего дня. Нажатие на событие
+ *  ставит на него ноль — у остальных видно, на сколько они раньше или позже
+ *  (действиеЛинейки, events.js). Без времени — засечек нет. */
 function таймлайнЛинейка(с) {
   const минуты = (вр) => { const м = /(\d{1,2}):(\d{2})/.exec(вр || ''); return м ? (+м[1] % 24) * 60 + +м[2] : null; };
-  const засечки = с.map((е, i) => ({ м: минуты(е.время), i })).filter(з => з.м !== null)
-    .map(з => `<i class="mk" style="left:${ф(з.м / 14.4)}%;--i:${з.i}"></i>`).join('');
-  return `<div class="hud-v hud-tl hud-tl-ruler"><div class="scale" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span>${засечки}</div>`
-    + `<ol>${с.map((е, i) => `<li style="--i:${i}">${е.время ? `<time data-i18n-skip>${э(е.время)}</time>` : '<time>—</time>'}<p data-i18n-skip>${э(е.текст)}</p></li>`).join('')}</ol></div>`;
+  // После полуночи счёт идёт дальше, а не назад; мелкий сбой порядка — не новые сутки.
+  let сутки = 0, прежняя = null;
+  const строки = с.map((е, i) => {
+    let м = минуты(е.время); const час = м;
+    if (м !== null) { м += сутки; if (прежняя !== null && прежняя - м > 360) { сутки += 1440; м += 1440; } прежняя = м; }
+    return { ...е, i, м, час };
+  });
+  const мерные = строки.filter(е => е.м !== null);
+  const засечки = мерные.map(е => `<i class="mk" style="left:${ф(е.час / 14.4)}%;--i:${е.i}" data-tr="${е.i}"></i>`).join('');
+  const первая = мерные[0], последняя = мерные[мерные.length - 1];
+  const всего = мерные.length > 1 ? последняя.м - первая.м : 0;
+  const отрезок = всего > 0 && всего < 1440 ? (последняя.час >= первая.час ? [[первая.час, последняя.час]] : [[первая.час, 1440], [0, последняя.час]])
+    .map(([а, б]) => `<i class="run" style="left:${ф(а / 14.4)}%;width:${ф((б - а) / 14.4)}%"></i>`).join('') : '';
+  const промежуток = (е, к) => {
+    const сл = строки[к + 1], д = сл && сл.м !== null && е.м !== null ? сл.м - е.м : 0;
+    if (д <= 0) return '';
+    const долго = д > 180, деления = долго ? 12 : Math.max(1, Math.round(д / 15));
+    return `<span class="gap${долго ? ' is-cut' : ''}" style="--q:${деления};--h:${((60 - е.м % 60) % 60 / 15).toFixed(2)}"><i class="ticks" aria-hidden="true"></i><small>${срокСлов(д)}</small></span>`;
+  };
+  return `<div class="hud-v hud-tl hud-tl-ruler"><div class="day" aria-hidden="true"><div class="scale">${отрезок}${засечки}</div><div class="nums"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div></div>`
+    + (мерные.length > 1 ? '<p class="hint">Нажмите на событие — отсчёт пойдёт от него</p>' : '')
+    + `<ol>${строки.map((е, к) => `<li style="--i:${е.i}" data-tr="${е.i}"${е.м !== null && мерные.length > 1 ? ` data-m="${е.м}" role="button" tabindex="0" aria-pressed="false"` : ''}>${е.время ? `<time data-i18n-skip>${э(е.время)}</time>` : '<time>—</time>'}`
+      + `<div class="ev"><small class="rel" hidden></small><p data-i18n-skip>${applyTooltips(е.текст)}</p></div>${промежуток(е, к)}</li>`).join('')}</ol>`
+    + (всего > 0 ? `<div class="case"><i aria-hidden="true"></i><span><small>от первого до последнего</small><b>${срокСлов(всего)}</b></span></div>` : '') + `</div>`;
+}
+/** Нажатие на событие линейки: отсчёт от него, второе нажатие — обратно. */
+export function действиеЛинейки(e) {
+  const li = e.target && e.target.closest && e.target.closest('.hud-tl-ruler li[data-m]');
+  if (!li || e.target.closest('a, button, .hud-tooltip')) return false;
+  if (e.type === 'keydown') e.preventDefault();
+  const вид = li.closest('.hud-tl-ruler'), ноль = li.getAttribute('aria-pressed') !== 'true', от = Number(li.dataset.m);
+  вид.classList.toggle('is-zeroed', ноль);
+  for (const с of вид.querySelectorAll('li[data-tr], .mk')) {
+    const я = с.dataset.tr === li.dataset.tr;
+    с.classList.toggle('is-zero', ноль && я);
+    if (!с.dataset.m) continue;
+    с.setAttribute('aria-pressed', String(ноль && я));
+    const rel = с.querySelector('.rel'), д = Number(с.dataset.m) - от;
+    rel.hidden = !ноль;
+    const срок = document.createElement('span');
+    срок.textContent = я ? 'отсчёт отсюда' : д === 0 ? 'в ту же минуту' : срокСлов(Math.abs(д));
+    rel.replaceChildren(...(ноль ? [я || д === 0 ? '' : д > 0 ? '+' : '−', срок] : []));
+  }
+  return true;
 }
 
 // список — от свежих к старым (carryover.js → новыеСверху). Журнал так и
@@ -245,17 +291,23 @@ function эмоцииВыкраски(люди) {
     + `</div></section>`).join('') + `</div>`;
 }
 
-/** Градиент (минимализм): у каждого — одна тонкая полоса, перетекающая
- *  цветами настроений дня слева направо, и слово «сейчас»; под полосой —
- *  мелкие отметки времени с настроением. */
+/** Градиент: у каждого — полоса, перетекающая цветами настроений дня слева
+ *  направо, и слово «сейчас». По полосе идёт мягкая волна, на ней поплавками
+ *  стоят сами настроения — каждое над своим цветом, нынешнее крупнее; под
+ *  полосой — отметки времени с настроением. */
+// Два периода по 60 точек: сдвиг на период — и волна сходится сама с собой.
+const ВОЛНА_ГРАД = (y, a) => `M0 ${y}` + `q15 ${-a} 30 0t30 0`.repeat(8);
 function эмоцииГрадиент(люди) {
   return `<div class="hud-v hud-em hud-em-grad">` + люди.map(ч => {
     const шаги = ч.история.length ? ч.история : [{ ключ: ч.ключ, текст: ч.сейчас, время: '' }];
     const n = шаги.length;
     // Цвет каждого шага — свой --dm с класса настроения (.hud-diary-mood-*).
-    const точки = шаги.map((е, i) => `<i class="hud-diary-mood-${е.ключ}" style="left:${ф(n > 1 ? i / (n - 1) * 100 : 50)}%"></i>`).join('');
+    const место = (i) => (n > 1 ? i / (n - 1) : .5).toFixed(3);
+    const точки = шаги.map((е, i) => `<i class="hud-diary-mood-${е.ключ}" style="--x:${место(i)}"></i>`).join('')
+      + `<svg class="waves" viewBox="0 0 480 28" preserveAspectRatio="none"><path class="back" d="${ВОЛНА_ГРАД(12, 7)}V0H0Z"/><path class="front" d="${ВОЛНА_ГРАД(15, 9)}V0H0Z"/></svg>`
+      + шаги.map((е, i) => `<b class="hud-diary-mood-${е.ключ}${i === n - 1 ? ' is-last' : ''}" style="--x:${место(i)};--i:${i}"></b>`).join('');
     return `<section><header><b data-i18n-skip>${э(первое(ч.имя))}</b>${ч.сейчас ? `<span class="now hud-diary-mood-${ч.ключ}" data-i18n-skip>${э(ч.сейчас)}</span>` : ''}</header>`
-      + `<div class="band" aria-hidden="true">${точки}</div>`
+      + `<div class="band" style="--n:${n}" aria-hidden="true">${точки}</div>`
       + `<ol>${шаги.filter(е => е.текст).map(е => `<li class="hud-diary-mood-${е.ключ}">${е.время ? `<time data-i18n-skip>${э(е.время)}</time>` : ''}<span data-i18n-skip>${э(е.текст)}</span></li>`).join('')}</ol></section>`;
   }).join('') + `</div>`;
 }
@@ -303,7 +355,7 @@ function отношенияМедальоны(связи) {
     + `<path class="shape" d="${МЕДАЛЬОН[с.группа]}"/><path class="filigree" d="${МЕДАЛЬОН[с.группа]}" transform="translate(40 54) scale(.86) translate(-40 -54)"/><path class="rim" d="${МЕДАЛЬОН[с.группа]}"/>`
     + (с.группа === 'hostile' ? '<path class="crack" d="M40 24l-4 14 6 8-5 12 4 10-3 14"/>' : '') + (с.группа === 'debt' ? '<circle class="mint" cx="40" cy="54" r="24"/>' : '')
     + `<path class="glint" d="M22 42c4-9 11-13 19-14"/></svg><span class="ph">${лицо(с.кто)}</span></div>`
-    + `<figcaption><b data-i18n-skip title="${э(имя(с.кто))}">${э(первое(с.кто))}</b><small>${э(с.метка)}</small><p data-i18n-skip title="${э(с.что)}">${э(с.что)}</p></figcaption></figure>`).join('') + `</div>`;
+    + `<figcaption><b data-i18n-skip title="${э(имя(с.кто))}">${э(первое(с.кто))}</b><small>${э(с.метка)}</small><p data-i18n-skip${String(с.что || '').length > 60 ? ' data-rl-more role="button" tabindex="0" aria-expanded="false"' : ''} title="${э(с.что)}">${э(с.что)}</p></figcaption></figure>`).join('') + `</div>`;
 }
 
 /** Записная книжка: кожаная обложка с резинкой и скрепкой, разделы по
@@ -336,11 +388,19 @@ function отношенияПлющ(связи) {
     + `<div class="txt"><b data-i18n-skip>${э(первое(с.кто))}</b><small>${э(с.метка)}</small><p data-i18n-skip>${э(с.что)}</p></div></li>`).join('') + `</ol></div>`;
 }
 
-/** Оглавление (минимализм): «Имя ……… кто он» с отточием, как в содержании
- *  книги; цвет точки — тип связи, пояснение — мелко под строкой. */
+/** Оглавление: страница содержания из книги. Люди собраны в части по роду
+ *  связи (римская цифра и название), «Имя ……… кто он» — с отточием, на полях —
+ *  ленточка-закладка цвета связи. Нажатие вытягивает ленточку: строка
+ *  пояснения раскрывается целиком, рядом — портрет. */
+const РИМСКИЕ = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 function отношенияОглавление(связи) {
-  return `<div class="hud-v hud-rl hud-rl-toc"><ol>` + связи.map(с => `<li class="g-${с.группа}"><span class="row"><b data-i18n-skip>${э(имя(с.кто))}</b><i class="dots" aria-hidden="true"></i><em>${э(с.метка)}</em></span>`
-    + (с.что ? `<small data-i18n-skip>${э(с.что)}</small>` : '') + `</li>`).join('') + `</ol></div>`;
+  const части = new Map();
+  связи.forEach(с => { if (!части.has(с.группа)) части.set(с.группа, []); части.get(с.группа).push(с); });
+  return `<div class="hud-v hud-rl hud-rl-toc"><div class="page${связи.length > 2 && части.size > 1 ? ' is-spread' : ''}">` + [...части].map(([г, люди], i) => `<section class="g-${г}"><h4><i aria-hidden="true">${РИМСКИЕ[i] || i + 1}</i><span>${ГРУППЫ_ПОДПИСИ[г]}</span></h4><ol>`
+    + люди.map(с => {
+      const строка = `<i class="rib" aria-hidden="true"></i><i class="cap" aria-hidden="true" data-i18n-skip>${э(([...имя(с.кто).trim()][0] || '').toUpperCase())}</i><span class="row"><b data-i18n-skip>${э(имя(с.кто))}</b><span class="to"><em>${э(с.метка)}</em></span></span>`;
+      return `<li>` + (с.что ? `<details><summary>${строка}<span class="txt">${лицо(с.кто)}<span data-i18n-skip>${э(с.что)}</span></span></summary></details>` : `<div class="flat">${строка}</div>`) + `</li>`;
+    }).join('') + `</ol></section>`).join('') + `</div></div>`;
 }
 
 export function видОтношений(значение, вид) {
@@ -481,11 +541,13 @@ function графГобелен(nodes, edges) {
   const люди = порядокЛюдей(nodes), индекс = Object.fromEntries(люди.map((n, i) => [n.id, i])), поИд = Object.fromEntries(nodes.map(n => [n.id, n]));
   const пары = парыГрафа(edges).sort((a, b) => Math.abs(индекс[a.a] - индекс[a.b]) - Math.abs(индекс[b.a] - индекс[b.b]));
   const n = люди.length;
+  // Узел на конце полосы; имя в нём видно на узкой карточке, где полоса — тесьма от имени к имени.
+  const узел = (край, nd) => `<i class="knot ${край}" aria-hidden="true"><b data-i18n-skip>${э(первое(nd.name))}</b></i>`;
   const ряды = пары.map((п, i) => { const a = Math.min(индекс[п.a], индекс[п.b]), b = Math.max(индекс[п.a], индекс[п.b]);
     const центр = (a + b + 1) / 2 / n * 100;
-    return `<div class="weft g-${п.группа}${лишняя(i, пары.length)}"${связьАтр(п.a, п.b)} title="${э(п.подписи.map(e => e.label).join(' · '))}" style="grid-column:${a + 1} / ${b + 2};grid-row:${i + 1};--s:${b - a + 1};--i:${i}"><i class="knot l" aria-hidden="true"></i><i class="knot r" aria-hidden="true"></i></div>`
+    return `<div class="weft g-${п.группа}${лишняя(i, пары.length)}"${связьАтр(п.a, п.b)} title="${э(п.подписи.map(e => e.label).join(' · '))}" style="grid-column:${a + 1} / ${b + 2};grid-row:${i + 1};--s:${b - a + 1};--i:${i}">${узел('l', люди[a])}${узел('r', люди[b])}</div>`
       + `<span class="wl g-${п.группа}${лишняя(i, пары.length)}"${связьАтр(п.a, п.b)} style="grid-row:${i + 1};--x:${ф(центр)}%">${коротко(п.подписи)}</span>`; }).join('');
-  return `<div class="hud-v hud-gr hud-gr-loom${n >= 7 ? ' is-many' : ''}" style="--n:${n}"><div class="beam" aria-hidden="true"></div>`
+  return `<div class="hud-v hud-gr hud-gr-loom${n >= 7 ? ' is-many' : ''}${n >= 5 ? ' is-tiers' : ''}${люди.some(nd => первое(nd.name).length > 11) ? ' is-long' : ''}${n >= 13 ? ' is-crowd' : ''}" style="--n:${n}"><div class="beam" aria-hidden="true"></div>`
     + `<div class="spools">${люди.map(nd => `<span class="spool${nd.isUser ? ' is-user' : nd.isPrimary ? ' is-primary' : ''}"${человекАтр(nd.id)} title="${э(имя(nd.name))}"><i aria-hidden="true"></i><b data-i18n-skip><span class="full">${э(первое(nd.name))}</span>${кружокФото('span', 'ini', nd.name, инициалыИмени(имя(nd.name), 2))}</b></span>`).join('')}</div>`
     + `<div class="cloth">${ряды}</div><div class="fringe" aria-hidden="true"></div>${кнопкаСвязей(пары.length)}${легенда(edges, пары, поИд)}</div>`;
 }
@@ -501,9 +563,9 @@ function графМатрица(nodes, edges) {
   const строки = люди.map((r, i) => `<tr><th scope="row" class="${r.isUser ? 'is-user' : r.isPrimary ? 'is-primary' : ''}"${человекАтр(r.id)}><span data-i18n-skip>${э(первое(r.name))}</span></th>`
     + люди.map((c, j) => { if (i === j) return '<td class="self"></td>'; const п = пара(r.id, c.id); if (!п) return '<td></td>';
       const подпись = п.подписи.map(e => `${первое(поИд[e.from]?.name)} → ${первое(поИд[e.to]?.name)}: ${e.label || ''}`).join('; ');
-      return `<td class="g-${п.группа}"${связьАтр(п.a, п.b)} title="${э(подпись)}"><i aria-label="${э(подпись)}"></i></td>`; }).join('') + `</tr>`).join('');
+      return `<td class="g-${п.группа}"${связьАтр(п.a, п.b)} title="${э(подпись)}"><i data-ini="${э(кор(c))}" aria-label="${э(подпись)}"></i></td>`; }).join('') + `</tr>`).join('');
   const связиСписком = легенда(edges, пары, поИд);
-  return `<div class="hud-v hud-gr hud-gr-matrix" style="--n:${люди.length}"><div class="grid"><table><colgroup><col class="c-name"></colgroup>${шапка}${строки}</table></div>${edges.length <= 10 ? связиСписком.replace('<details class="hud-gr-pairs">', '<details class="hud-gr-pairs" open>') : связиСписком}</div>`;
+  return `<div class="hud-v hud-gr hud-gr-matrix${люди.length >= 11 ? ' is-crowd' : ''}" style="--n:${люди.length}"><div class="grid"><table><colgroup><col class="c-name"></colgroup>${шапка}${строки}</table></div>${edges.length <= 10 ? связиСписком.replace('<details class="hud-gr-pairs">', '<details class="hud-gr-pairs" open>') : связиСписком}</div>`;
 }
 
 export function видГрафа(данные, вид) {
@@ -579,6 +641,16 @@ const имяВДреве = (ч) => ч.неизвестно ? '<span>неизве
 let номерКроны = 0;
 const кубика = (p0, p1, p2, p3, t) => { const u = 1 - t; return [0, 1].map(k => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]); };
 const обрез = (s, n) => { const т = String(s || ''); return т.length > n ? т.slice(0, n - 1) + '…' : т; };
+// Строки таблички: перенос по словам и после дефиса, без обрезки.
+function строкиТаблички(текст, предел) {
+  const строки = [];
+  for (const кусок of String(текст || '').trim().split(/\s+/).flatMap(с => с.match(/[^-]+-?|-/g) || [])) {
+    const к = строки.length - 1, было = строки[к];
+    const стык = было && (было.endsWith('-') ? было + кусок : было + ' ' + кусок);
+    if (стык && стык.length <= предел) строки[к] = стык; else строки.push(кусок);
+  }
+  return строки;
+}
 function древоКрона(д, р) {
   const деревья = (д.ветки || []).map((в, вi) => {
     const люди = в.люди.map(id => р.поИд.get(id)).filter(Boolean);
@@ -589,13 +661,23 @@ function древоКрона(д, р) {
     const G = ряды.length;
     const xs = люди.map(ч => ч.x), x0 = Math.min(...xs), x1 = Math.max(...xs);
     const слотов = Math.round((x1 - x0) / 165) + 1;
-    const W = Math.max(300, слотов * 104 + 48), РЯД = 166, ВЕРХ = 70;
+    // Таблички под портретами: имя и роль целиком, длинные — в несколько строк.
+    const таблички = new Map(люди.map(ч => {
+      const нм = ч.неизвестно ? ['неизвестно'] : строкиТаблички(имя(ч.имя), 16), рл = строкиТаблички(ч.роль, 20), зк = строкиТаблички(ч.законность, 20);
+      const ш = Math.max(...нм.map(т => т.length * 7.2), ...рл.map(т => т.length * 5.9), ...зк.map(т => т.length * 5.9)) + 16;
+      return [ч.id, { нм, рл, зк, ш, в: 9 + нм.length * 13 + (рл.length + зк.length) * 12.5 }];
+    }));
+    const выше = Math.max(...[...таблички.values()].map(т => т.в)), шире = Math.max(104, Math.min(170, Math.max(...[...таблички.values()].map(т => т.ш)) + 8));
+    const W = Math.max(300, Math.ceil((слотов - 1) * шире + 140)), РЯД = Math.max(166, Math.ceil(выше) + 130), ВЕРХ = 40;
     const yG = (g) => ВЕРХ + (G - 1 - g) * РЯД + 30;
-    const H = yG(0) + 64 + 86;
+    const H = yG(0) + Math.ceil(выше) + 118;
+    // Бирка родства садится на свою ветвь там, где не закрывает чужих бирок и табличек.
+    const занято = [], мешает = (r) => занято.reduce((s, q) => s + Math.max(0, Math.min(r[2], q[2]) - Math.max(r[0], q[0])) * Math.max(0, Math.min(r[3], q[3]) - Math.max(r[1], q[1])), 0);
     const место = new Map(люди.map(ч => {
       const g = ряды.indexOf(Math.round(ч.y));
       return [ч.id, { x: x1 === x0 ? W / 2 : 70 + (ч.x - x0) / (x1 - x0) * (W - 140), y: yG(g), g, ч }];
     }));
+    for (const м of место.values()) { const т = таблички.get(м.ч.id); занято.push([м.x - т.ш / 2, м.y - 30, м.x + т.ш / 2, м.y + 31 + т.в]); }
     const тол = (g, база, шаг, мин) => Math.max(мин, база - g * шаг).toFixed(1);
     let ветви = '', листья = '', бирки = '', лозы = '', гирлянды = '', листва = '';
     // Листва — мягкие пятна за людьми и развилками.
@@ -630,7 +712,13 @@ function древоКрона(д, р) {
           листья += лист(x, y, угол, k * 2 + (t > .5 ? 1 : 0));
         }
         const слово = р.кем.get(ребёнок.ч.id);
-        if (слово) { const [x, y] = кубика(p0, p1, p2, p3, .3); бирки += бирка(x, y, слово, ` data-gn="${э(ребёнок.ч.id)}"`, ''); }
+        if (слово) {
+          const пш = Math.min(18, слово.length) * 6 / 2 + 9;
+          const [x, y, r] = [.5, .44, .56, .38, .62, .32, .68, .26, .2, .74].map(t => { const [bx, by] = кубика(p0, p1, p2, p3, t); return [bx, by, [bx - пш, by - 10, bx + пш, by + 10]]; })
+            .reduce((л, к) => (мешает(к[2]) < мешает(л[2]) - .5 ? к : л));
+          занято.push(r);
+          бирки += бирка(x, y, слово, ` data-gn="${э(ребёнок.ч.id)}"`, '');
+        }
       });
     }
     // Ствол: от корней к старшим (к паре — в середину).
@@ -656,8 +744,9 @@ function древоКрона(д, р) {
     }
     // Плоды — сверху вниз: младшие первыми.
     const плоды = [...место.values()].sort((a, b) => a.y - b.y || a.x - b.x).map((м, i) => {
-      const ч = м.ч, нм = ч.неизвестно ? 'неизвестно' : обрез(имя(ч.имя), 15), роль = обрез(ч.роль, 20), зак = ч.законность ? обрез(ч.законность, 24) : '';
-      const ш = Math.max(нм.length * 6.6, роль.length * 5.2, зак.length * 4.7) + 18;
+      const ч = м.ч, { нм, рл, зк, ш, в: выс } = таблички.get(ч.id);
+      const ряд = (список, класс, y, шаг, скрыть) => список.length ? `<text class="${класс}"${скрыть ? ' data-i18n-skip' : ''} text-anchor="middle">${список.map((т, k) => `<tspan x="0" y="${ф(y + k * шаг)}">${э(т)}</tspan>`).join('')}</text>` : '';
+      const уРл = 45 + (нм.length - 1) * 13 + 13, уЗк = уРл + рл.length * 12.5;
       const клип = `${id}-p${i}`;
       return `<g class="fruit${родЧеловека(ч)}"${человекАтр(ч.id)} transform="translate(${ф(м.x)} ${ф(м.y)})"><g class="sway" style="--sw:${(случай() * 2.4 + 3.4).toFixed(2)}s;--d:${(-случай() * 3).toFixed(2)}s">`
         + `<title${ч.неизвестно ? '' : ' data-i18n-skip'}>${э(ч.неизвестно ? 'неизвестно' : имя(ч.имя))}</title><circle class="halo" r="33"/>`
@@ -666,26 +755,28 @@ function древоКрона(д, р) {
         + (ч.адрес ? `<clipPath id="${клип}"><circle r="22.5"/></clipPath><image href="${э(ч.адрес)}" x="-22.5" y="-22.5" width="45" height="45" clip-path="url(#${клип})" preserveAspectRatio="xMidYMid slice"/>` : `<text class="ini" data-i18n-skip y="5">${э(ч.инициалы || '?')}</text>`)
         // Блик — только на кружке с инициалами: на фото он ложился пятном.
         + (ч.адрес ? '' : `<path class="gloss" d="M-14-9A16 16 0 0 1-3-17"/>`)
-        + `<rect class="plate" x="${ф(-ш / 2)}" y="31" width="${ф(ш)}" height="${(роль ? 32 : 20) + (зак ? 12 : 0)}" rx="7"/>`
-        + `<text class="nm" y="45"${ч.неизвестно ? '' : ' data-i18n-skip'}>${э(нм)}</text>${роль ? `<text class="rl" data-i18n-skip y="57">${э(роль)}</text>` : ''}`
-        // Законность ребёнка (render/medieval-life.js) — третьей строкой на той же табличке:
+        + `<rect class="plate" x="${ф(-ш / 2)}" y="31" width="${ф(ш)}" height="${ф(выс)}" rx="7"/>`
+        + ряд(нм, 'nm', 45, 13, !ч.неизвестно) + ряд(рл, 'rl', уРл, 12.5, true)
+        // Законность ребёнка (render/medieval-life.js) — последней на той же табличке:
         // под табличкой она висела на стволе бледным золотом и не читалась.
-        + (зак ? `<text class="hud-fam-legit" data-i18n-skip y="${роль ? 69 : 57}" text-anchor="middle">${э(зак)}</text>` : '') + `</g></g>`;
+        + ряд(зк, 'hud-fam-legit', уЗк, 12.5, true) + `</g></g>`;
     }).join('');
     const звёзды = Array.from({ length: 14 }, (_, k) => `<circle class="star" style="--d:${(-случай() * 4).toFixed(2)}s" cx="${ф(случай() * W)}" cy="${ф(случай() * H * .45)}" r="${(случай() * 1 + .5).toFixed(2)}"/>`).join('');
     const светлячки = Array.from({ length: 7 }, (_, k) => `<circle class="fly" style="--d:${(-k * 1.3).toFixed(1)}s;--fx:${ф((случай() - .5) * 40)}px;--fy:${ф(-10 - случай() * 30)}px" cx="${ф(30 + случай() * (W - 60))}" cy="${ф(40 + случай() * (H - 140))}" r="1.8"/>`).join('');
     const табличка = в.подпись ? `<g class="plaque" transform="translate(${ф(W / 2)} ${ф(H - 20)})"><rect x="-${ф(в.подпись.length * 4.4 + 22)}" y="-13" width="${ф(в.подпись.length * 8.8 + 44)}" height="26" rx="5"/><path class="nail" d="M-${ф(в.подпись.length * 4.4 + 14)} 0h.1M${ф(в.подпись.length * 4.4 + 14)} 0h.1"/><text data-i18n-skip y="4.5">${э(в.подпись)}</text></g>` : '';
-    return `<svg class="grove" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Семейное древо"><defs><radialGradient id="${id}-f"><stop offset="0" class="f0"/><stop offset=".65" class="f1"/><stop offset="1" class="f2"/></radialGradient><linearGradient id="${id}-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient></defs>`
+    // Чем шире дерево, тем раньше подписи в нём мельчают: вместо них — список людей под рисунком.
+    const размах = W > 860 ? ' is-huge' : W > 470 ? ' is-wide' : '';
+    return `<svg class="grove${размах}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Семейное древо"><defs><radialGradient id="${id}-f"><stop offset="0" class="f0"/><stop offset=".65" class="f1"/><stop offset="1" class="f2"/></radialGradient><linearGradient id="${id}-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient></defs>`
       + `<rect class="sky" width="${W}" height="${H}" rx="12" style="fill:url(#${id}-s)"/>${звёзды}<circle class="moon" cx="${ф(W - 40)}" cy="34" r="15"/><circle class="moon-cut" cx="${ф(W - 33)}" cy="30" r="13"/>`
       + `<g style="fill:url(#${id}-f)">${листва}</g><path class="ground" d="M0 ${ф(H - 44)}Q${ф(W * .25)} ${ф(H - 56)} ${ф(W / 2)} ${ф(H - 50)}T${W} ${ф(H - 46)}V${H}H0Z"/>`
-      + `${корни}${ствол}${ветви}${лозы}${листья}${гирлянды}${бирки}${плоды}${светлячки}${табличка}</svg>`;
+      + `${корни}${ствол}${ветви}${лозы}${листья}${гирлянды}${бирки}${плоды}${светлячки}${табличка}</svg>` + списокСемьи({ люди: д.люди, ветки: [в] }, размах);
   }).join('');
   return `<div class="hud-v hud-gr hud-ft hud-ft-crown"><header class="roll"><b>Семейное древо</b><small>в древе: ${(д.люди || []).length}</small></header>${деревья}${низДрева(р)}</div>`;
 }
 // Бирка на ветви: кем ребёнок приходится родителям.
 function бирка(x, y, слово, атр, класс) {
-  const т = обрез(слово, 18), ш = т.length * 5.4 + 14;
-  return `<g class="kin ${класс}"${атр} transform="translate(${ф(x)} ${ф(y)})"><rect x="${ф(-ш / 2)}" y="-8" width="${ф(ш)}" height="16" rx="8"/><text y="3.4">${э(т)}</text></g>`;
+  const т = обрез(слово, 18), ш = т.length * 6 + 14;
+  return `<g class="kin ${класс}"${атр} transform="translate(${ф(x)} ${ф(y)})">${т === слово ? '' : `<title>${э(слово)}</title>`}<rect x="${ф(-ш / 2)}" y="-8" width="${ф(ш)}" height="16" rx="8"/><text y="3.4">${э(т)}</text></g>`;
 }
 
 /** Родословная книга: фолиант в коже с золотым тиснением и закладкой —
@@ -796,21 +887,21 @@ function бойПланшет(б) {
   const бб = бойцы(б), W = 300, H = 190;
   const X = { ally: { close: 128, step: 100, room: 66, far: 32 }, enemy: { close: 172, step: 200, room: 234, far: 268 } };
   const счёт = { ally: {}, enemy: {}, neutral: 0 };
-  const жетоны = бб.map(п => {
+  const жетоны = бб.map((п, номер) => {
     let x, y;
     if (п.сторона === 'neutral') { x = 150; y = H - 34 - (счёт.neutral++) * 34; }
     else { const к = счёт[п.сторона][п.дист] = (счёт[п.сторона][п.дист] || 0) + 1; x = X[п.сторона][п.дист]; y = 42 + ((к - 1) % 4) * 34 + (п.дист === 'step' || п.дист === 'far' ? 16 : 0); }
     const знак = п.сторона === 'ally' ? `<path class="mk" d="M${x - 4} ${y - 1}l4 4 5-7"/>` : п.сторона === 'enemy' ? `<path class="mk" d="M${x - 4} ${y - 4}l8 8m0-8l-8 8"/>` : '';
     return `<g class="tok s-${п.сторона} st-${п.состояние}${п.ходит ? ' is-turn' : ''}">${п.ходит ? `<circle class="range" cx="${x}" cy="${y}" r="34"/><circle class="range" cx="${x}" cy="${y}" r="22"/><circle class="ping" cx="${x}" cy="${y}" r="14"/>` : ''}`
-      + `<circle class="disc" cx="${x}" cy="${y}" r="11"/>${знак}<text data-i18n-skip x="${x}" y="${y + 22}">${э(первое(п.имя).slice(0, 12))}</text>${п.ран ? `<circle class="wd" cx="${x + 8}" cy="${y - 8}" r="3.4"/>` : ''}${п.состояние === 'out' ? `<path class="ko" d="M${x - 9} ${y - 9}l18 18m0-18l-18 18"/>` : ''}</g>`;
+      + `<circle class="disc" cx="${x}" cy="${y}" r="11"/>${знак}<text class="nm" data-i18n-skip x="${x}" y="${y + 22}">${э(первое(п.имя))}</text><text class="no" x="${x}" y="${y}" dominant-baseline="central">${номер + 1}</text>${п.ран ? `<circle class="wd" cx="${x + 8}" cy="${y - 8}" r="3.4"/>` : ''}${п.состояние === 'out' ? `<path class="ko" d="M${x - 9} ${y - 9}l18 18m0-18l-18 18"/>` : ''}</g>`;
   }).join('');
   const r = сид(б.укрытия.map(у => у.что).join('|'));
   const укрытия = б.укрытия.slice(0, 4).map((у, i) => `<g class="cover"><rect x="${ф(138 + (r() - .5) * 16)}" y="${24 + i * 40}" width="24" height="${ф(12 + r() * 12)}" rx="2"/><title>${э(у.что)}</title></g>`).join('');
   const клетки = `<path class="grid" d="${Array.from({ length: 16 }, (_, i) => `M${i * 20} 0V${H}`).join('')}${Array.from({ length: 10 }, (_, i) => `M0 ${i * 20}H${W}`).join('')}"/>`;
   const подписи = 'ABCDEFGHIJKLMNO'.split('').map((л, i) => `<text class="crd" x="${i * 20 + 10}" y="9">${л}</text>`).join('') + Array.from({ length: 9 }, (_, i) => `<text class="crd" x="4" y="${i * 20 + 24}">${i + 1}</text>`).join('');
-  const сводка = бб.map(п => `<li class="s-${п.сторона} st-${п.состояние}"><b data-i18n-skip>${э(первое(п.имя))}</b><span><span>${СТОРОНА[п.сторона]}</span> · <span>${ДИСТ[п.дист]}</span></span>${п.ствол ? `<small data-i18n-skip>${э(п.ствол)}</small>` : ''}`
+  const сводка = бб.map((п, номер) => `<li class="s-${п.сторона} st-${п.состояние}"><i class="no" aria-hidden="true">${номер + 1}</i><b data-i18n-skip>${э(первое(п.имя))}</b><span><span>${СТОРОНА[п.сторона]}</span> · <span>${ДИСТ[п.дист]}</span></span>${п.ствол ? `<small data-i18n-skip>${э(п.ствол)}</small>` : ''}`
     + (п.ад !== null ? `<i class="ad" style="--bv:${п.ад}%" aria-label="Адреналин"></i>` : '') + `<em><span>${п.состояниеСлово}</span>${п.нерв !== null ? ` · <span>${ВЫДЕРЖКА_СЛОВО[п.нерв]}</span>` : ''}</em></li>`).join('');
-  return `<div class="hud-v hud-bt hud-bt-tac${б.этап ? ' is-' + б.этап[0] : ''}"><div class="bar"><span data-help-term="кто где"><i class="led"></i>${подписьЭтапа(б)}</span><span class="op">// <span>операция</span></span>${б.очередь.length ? `<span><span>ход</span>: <b data-i18n-skip>${э(первое(б.очередь[0]))}</b></span>` : ''}</div>`
+  return `<div class="hud-v hud-bt hud-bt-tac${б.этап ? ' is-' + б.этап[0] : ''}${бб.some(п => первое(п.имя).length > 12) ? ' is-num' : ''}"><div class="bar"><span data-help-term="кто где"><i class="led"></i>${подписьЭтапа(б)}</span><span class="op">// <span>операция</span></span>${б.очередь.length ? `<span><span>ход</span>: <b data-i18n-skip>${э(первое(б.очередь[0]))}</b></span>` : ''}</div>`
     + `<svg class="field" viewBox="0 0 ${W} ${H}" role="img" aria-label="Тактическая схема"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="currentColor" stroke-width="2"/></pattern></defs>`
     + `<rect class="bg" width="${W}" height="${H}" rx="8"/>${клетки}${подписи}<path class="mid" d="M150 12V${H - 6}"/>${укрытия}${жетоны}`
     + `<g class="compass" transform="translate(${W - 22} ${H - 22})"><circle r="12"/><path d="M0-10 3 0H-3Z" class="cn"/><path d="M0 10 3 0H-3Z"/><text y="-13">N</text></g>`

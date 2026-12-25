@@ -34,7 +34,7 @@
 .hud-tst-lock { flex: none; width: 21px; height: 21px; padding: 0; border-radius: 50%; margin-left: auto; opacity: .7; }
 .hud-tst-lock .hud-v-ico, .hud-tst-up .hud-v-ico { width: 12px; height: 12px; }
 .hud-tst-lock.is-on {
-  opacity: 1; color: #2a1d08;
+  opacity: 1; color: var(--hud-text-on-light, #2a1d08);
   background: radial-gradient(circle at 35% 30%, #fff1c4, #e3b34e 55%, #a8741e);
   border-color: color-mix(in srgb, #e3b34e 70%, #000); box-shadow: 0 0 8px rgba(227,179,78,.55);
 }
@@ -136,27 +136,37 @@
 /* Щит и кольцо — плашка по центру под числом. */
 .hud-v-shield > .hud-tst, .hud-v-ringcard > .hud-tst { margin-top: 2px; }
 /* Сердца — плашка под рядом сердец, с тем же отступом. */
-.hud-v-heartcard > .hud-tst { margin-left: 37px; }
+.hud-v-heartcard > .hud-tst { margin-top: 8px; font-size: max(.74em, calc(11px * var(--hud-fs, 1))); }
+.hud-v-heartcard > .hud-tst .hud-tst-name { flex: 1 1 64px; overflow: visible; white-space: normal; overflow-wrap: break-word; }
+/* Узкая карточка: лесенка и замок — одной строкой, имя ступени — своей. */
+@container hud-heart (max-width: 170px) { .hud-v-heartcard > .hud-tst .hud-tst-name { order: 5; flex-basis: 100%; } }
 /* Спектр со знаком: слева вражда, ноль посередине. */
 .hud-v-trust.is-signed .hud-v-spectrum-track {
   background: linear-gradient(90deg, #7d1f2c, #c2414f 22%, color-mix(in srgb, var(--v-acc) 20%, #2a2530) 50%, color-mix(in srgb, var(--v-acc) 60%, #3a3040) 75%, color-mix(in srgb, var(--v-acc) 60%, #fff));
 }
 .hud-v-spectrum-track > s.zero { width: 2px; top: -6px; bottom: -6px; background: color-mix(in srgb, var(--ink-hi, #fff) 60%, transparent); }
-.hud-v-spot.is-neg > b { background: rgba(194,65,79,.3); border-color: rgba(224,96,110,.45); }
-.hud-v-spot.is-neg .hud-v-face { box-shadow: 0 0 0 3px var(--hud-card-inner-bg, #1b1620), 0 0 12px rgba(194,65,79,.7); }
 /* Орбиты: внешняя — враги. */
 .hud-v-orbits .orbit.is-neg { stroke: rgba(224,96,110,.6); }
-.hud-v-orbits .who.is-neg .hud-v-sface .ring { stroke: #e0606e; }
-.hud-v-orbits .who.is-neg .who-t { fill: color-mix(in srgb, #e0606e 70%, var(--ink-hi, #fff)); }
-/* Сводные виды: плашки списком. */
+.hud-v-orbits .who.is-neg .hud-v-face { box-shadow: 0 0 0 2px #e0606e, 0 0 10px rgba(194,65,79,.7); }
+.hud-v-orbits .who.is-neg .who-t em { color: color-mix(in srgb, #e0606e 60%, var(--ink-hi, #fff)); }
+/* Сводные виды: плашки списком. Первой строкой — лицо, имя, число и замок,
+   второй — лесенка, ступень и «Разрешить»: плашка отдаёт свои части строке. */
 .hud-tst-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 6px; margin-top: 8px; }
 .hud-tst-row {
-  display: flex; align-items: center; gap: 7px; min-width: 0; padding: 4px 8px; border-radius: 10px;
+  display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 4px 6px; min-width: 0; padding: 5px 7px 6px; border-radius: 10px;
   background: color-mix(in srgb, var(--v-acc, var(--hud-accent)) 7%, transparent); border: 1px solid var(--v-line, rgba(255,255,255,.1));
 }
 .hud-tst-row > .hud-v-face { width: 22px; height: 22px; font-size: .6em; flex: none; }
-.hud-tst-row > b { flex: none; font-size: .82em; max-width: 34%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hud-tst-row > .hud-tst { flex: 1; margin: 0; justify-content: flex-end; }
+/* Имя не рвётся: не влезло самое длинное слово — число и замок уйдут ниже. */
+.hud-tst-row > b { flex: 1 1 min-content; min-width: 0; font-size: max(.82em, calc(11px * var(--hud-fs, 1))); line-height: 1.25; overflow-wrap: break-word; }
+.hud-tst-row > .hud-v-num { margin-left: auto; font-size: .86em; }
+.hud-tst.is-locked:is(.hud-tst-row > .hud-tst, .hud-v-trust .hud-tst) .hud-tst-name::after { content: none; }
+.hud-tst-row > .hud-tst { display: contents; font-size: max(.72em, calc(11px * var(--hud-fs, 1))); }
+.hud-tst-row .hud-tst-ctl { order: 1; }
+.hud-tst-row::after { content: ''; order: 2; flex: 1 0 100%; height: 0; margin-top: -4px; }
+.hud-tst-row :is(.hud-tst-steps, .hud-tst-name) { order: 3; }
+.hud-tst-row .hud-tst-name { flex: 1 1 60px; overflow: visible; white-space: normal; overflow-wrap: break-word; }
+.hud-tst-row .hud-tst-up { order: 4; }
 
 /* Эпохи: фонари и сферы переносят плашку из исходной карточки. */
 .era-lamp .p > .hud-tst, .fx .orb > .hud-tst, .gr-lanterns .gr-lan > .hud-tst { justify-content: center; margin-top: 3px; }

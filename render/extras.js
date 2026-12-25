@@ -4,16 +4,17 @@
 // поворот сюжета, спутник карточкой и тамагочи. Всё здесь — чистые функции
 // «данные → разметка»; оформление живёт в css/extras.css.
 
-import { адресДляCss, escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.91.15';
-import { гдеПравка } from '../edit-mark.js?v=23.91.15';
-import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.91.15';
-import { settings } from '../settings.js?v=23.91.15';
-import { аватаркаПоИмени } from './views.js?v=23.91.15';
-import { магияВМире } from '../era.js?v=23.91.15';
-import { кодЯзыка } from '../i18n.js?v=23.91.15';
-import { реальныйПортрет } from './pet-real.js?v=23.91.15';
-import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.91.15';
-import { правкиСвайпа, текстЗаписи } from '../player-edits.js?v=23.91.15';
+import { адресДляCss, escapeHtml, hudHasMeaningfulValue, инициалыИмени } from '../utils.js?v=23.91.16';
+import { гдеПравка } from '../edit-mark.js?v=23.91.16';
+import { решениеПоПодписи, подписьСна } from '../disputes.js?v=23.91.16';
+import { settings } from '../settings.js?v=23.91.16';
+import { аватаркаПоИмени } from './views.js?v=23.91.16';
+import { ико } from './view-icons.js?v=23.91.16';
+import { магияВМире } from '../era.js?v=23.91.16';
+import { кодЯзыка } from '../i18n.js?v=23.91.16';
+import { реальныйПортрет } from './pet-real.js?v=23.91.16';
+import { блокРанСпутника, состояниеПоРанам } from './pet-wounds.js?v=23.91.16';
+import { правкиСвайпа, текстЗаписи } from '../player-edits.js?v=23.91.16';
 
 // Умения спутника — не больше четырёх: модель копит их ходами, и в карточке
 // выстраивалась стена пилюль. Короткие (до шести слов) — вперёд, в порядке
@@ -250,8 +251,10 @@ export function видСостоянияТела(value, вид, опции = {})
   const бок = (д.сон || д.дела) ? `<div class="hud-bs-side">${д.сон ? `<div class="hud-bs-sleep">${ЛУНА_СНА}<div><b>${escapeHtml(д.сон)}</b><small>сон прошлой ночью</small></div></div>` : ''}${д.дела ? `<div class="hud-bs-work">${escapeHtml(д.дела)}</div>` : ''}</div>` : '';
   const прочее = д.прочее.length ? `<p class="hud-bs-note">${escapeHtml(д.прочее.join('; '))}</p>` : '';
   if (вид === 'chips') {
-    return `<div class="hud-bs hud-bs-chips">${д.шкалы.map(s => `<span class="hud-bs-chip" style="--c:${s.c}"><i>${s.v}</i>${s.имя}${s.слово ? `: <b>${escapeHtml(s.слово)}</b>` : ''}${s.спор ? ` <b class="hud-bs-odd">⚠ ${escapeHtml(s.спор)}</b>` : ''}</span>`).join('')}`
-      + (д.сон ? `<span class="hud-bs-chip" style="--c:color-mix(in srgb, var(--hud-accent) 55%, #8fa6ff)"><i>☾</i>сон <b>${escapeHtml(д.сон)}</b></span>` : '')
+    // Пилюля наполнена по числу (--v), у каждой шкалы свой значок.
+    const ЗНАК = { energy: 'bolt', awake: 'eye', food: 'fork', stress: 'burst', mana: 'sparkle' };
+    return `<div class="hud-v hud-bs hud-bs-chips">${д.шкалы.map(s => `<span class="hud-bs-chip is-lvl" style="--c:${s.c};--v:${s.v}"><i>${s.v}</i>${ико(ЗНАК[s.к])}<span>${s.имя}${s.слово ? `: <b>${escapeHtml(s.слово)}</b>` : ''}${s.спор ? ` <b class="hud-bs-odd">⚠ ${escapeHtml(s.спор)}</b>` : ''}</span></span>`).join('')}`
+      + (д.сон ? `<span class="hud-bs-chip" style="--c:color-mix(in srgb, var(--hud-accent) 55%, #8fa6ff)"><i>☾</i><span>сон <b>${escapeHtml(д.сон)}</b></span></span>` : '')
       + (д.дела ? `<span class="hud-bs-chip" style="--c:color-mix(in srgb, var(--hud-accent) 55%, #b8a0e8)"><i>✎</i><b>${escapeHtml(д.дела)}</b></span>` : '') + `</div>${прочее}`;
   }
   const ячейки = д.шкалы.map(вид === 'flasks' ? колба : батарейка).join('');
@@ -754,7 +757,7 @@ export function карточкаСпутника(p, значок, связь, с
   // Цвет карточки — цвет темы (css/extras.css, --p); окрас и глаза — у портрета.
   return `<div class="hud-pet2 k-${род}${глаза ? ' has-eyes' : ''}" style="${стиль}"><div class="hud-pet2-band"><i class="pat" aria-hidden="true"></i></div>`
     + `<div class="hud-pet2-top"><div class="hud-pet2-ava">${settings.petPortrait === 'real' ? реальныйПортрет(род, p.species, узор, 'pc' + (++номерПортрета)) : портретСпутника(род, p.species, узор)}</div>`
-    + `<div class="hud-pet2-nm"><b>${escapeHtml(p.name)}</b>${есть(p.species) ? `<small${куда('sp')}>${escapeHtml(p.species)}</small>` : ''}</div>${есть(p.mood) ? `<span class="hud-pet2-mood"${куда('md')} title="${escapeHtml(String(p.mood))}">${escapeHtml(p.mood)}</span>` : ''}</div>`
+    + `<div class="hud-pet2-nm"><b>${escapeHtml(p.name)}</b>${есть(p.species) ? `<small${куда('sp')}>${escapeHtml(p.species)}</small>` : ''}</div>${есть(p.mood) ? `<span class="hud-pet2-mood${String(p.mood).length > 34 ? ' is-long' : ''}"${куда('md')} title="${escapeHtml(String(p.mood))}">${escapeHtml(p.mood)}</span>` : ''}</div>`
     + (значки ? `<div class="hud-pet2-chips">${значки}</div>` : '')
     + (есть(p.owner) ? `<div class="hud-pet2-own"${куда('ow')}>${лицоХозяина(имяХозяина(p.owner))}<span>хозяин: <b>${escapeHtml(p.owner)}</b></span></div>` : '')
     + (связьHTML ? `<div class="hud-pet2-bondrow"${куда('bnd')}>${связьHTML}</div>` : '')

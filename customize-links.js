@@ -9,10 +9,10 @@
 // телефона в примере работают как обычно. Что каждая настройка есть в карте,
 // проверяет tests/unit.mjs.
 
-import { settings } from './settings.js?v=23.91.15';
-import { слои, адресСлоя, файлИз, сПоказаннымиЧастями, запомнитьРазмер, прямоугольникСлоя } from './scene-pieces.js?v=23.91.15';
-import { т } from './i18n.js?v=23.91.15';
-import { адресДляCss } from './utils.js?v=23.91.15';
+import { settings } from './settings.js?v=23.91.16';
+import { слои, адресСлоя, файлИз, сПоказаннымиЧастями, запомнитьРазмер, прямоугольникСлоя } from './scene-pieces.js?v=23.91.16';
+import { т } from './i18n.js?v=23.91.16';
+import { адресДляCss } from './utils.js?v=23.91.16';
 
 const ВИДЫ_ПОД_КЛАСС = {
   age: 'ageView', clothes: 'clothesView', looks: 'looksView', role: 'roleView', body: 'bodyStateView', phys: 'physView', powers: 'abilitiesView', health: 'healthView',
@@ -25,7 +25,7 @@ const ДОБАВКИ_К_ВИДУ = { thoughts: ['dropCap', 'thoughtBrackets', 'i
 const ВИДЫ_ПО_ПОДПИСИ = [
   ['бельё', 'underwearView'], ['готовность к оргазму', 'orgView'], ['пульс', 'vitalsView'], ['жизненные показатели', 'vitalsView'], ['карта тела', 'bodyMapView', 'silhouetteStyle', 'silhouetteOutlines', 'silhouetteLook'],
   ['отношения', 'relationsView'], ['кинк', 'kinkView'], ['фетиш', 'kinkView'], ['никогда не сделает', 'kinkView'], ['не возбуждает', 'kinkView'], ['словесная дуэль', 'duelView'], ['вехи и уход', 'kidCareView'],
-  ['таймлайн', 'timelineView'], ['мини-карта маршрута', 'routeView'], ['эмоции', 'moodView'], ['приглашения', 'invitesView'], ['обещания', 'promisesView'], ['важное', 'importantView'], ['ружья', 'gunsView'], ['кто что знает', 'secretsGridView'], ['не знает', 'knowsNotView', 'knowledgeLine'], ['зашифрованные', 'secretsView'], ['скрытый подтекст', 'subtextVeil'],
+  ['таймлайн', 'timelineView'], ['мини-карта маршрут', 'routeView'], ['эмоции', 'moodView'], ['приглашения', 'invitesView'], ['обещания', 'promisesView'], ['важное', 'importantView'], ['ружья', 'gunsView'], ['кто что знает', 'secretsGridView'], ['не знает', 'knowsNotView', 'knowledgeLine'], ['зашифрованные', 'secretsView'], ['скрытый подтекст', 'subtextVeil'],
   ['мысли', 'dropCap', 'thoughtBrackets', 'fontMain'], ['способности', 'abilitiesView'], ['чары', 'effectsView'], ['эффекты', 'effectsView'],
 ];
 const ТЕКСТ = ['fontMain', 'fontSizeMain', 'textColor', 'textMutedColor'];
@@ -119,8 +119,8 @@ export const КАРТА = [
   // Память.
   ['.hud-v-route', ['routeView']],
   ['.hud-v-imp', ['importantView']],
-  ['.hud-v-fuses', ['gunsView']],
-  ['.hud-v-secbars, .hud-v-lore', ['secretsView']],
+  ['.hud-v-fuses, .hud-ob-cyl', ['gunsView']],
+  ['.hud-ob-secrets, .hud-v-lore', ['secretsView']],
   ['.hud-memory-body', ['memoryBgStart', 'memoryBgAlpha', 'memoryBgEnd', 'memoryAccent', 'memoryGlowAlpha', 'memoryBlur']],
   // Быт, дети, спутники, сны, дневник, перехваты.
   ['.hud-life-gauges, .hud-life-hero', ['lifeGaugeView']],
@@ -135,7 +135,7 @@ export const КАРТА = [
   ['.hud-dream-container, .hud-dv', ['dreamsView']],
   ['.hud-jv-silk, .hud-jv-kiss, .hud-jv-therm', ['bodyDiaryView', 'fontDiary']],
   ['.hud-jv-book, .hud-jv-blog, .hud-jv-type', ['diaryView', 'fontDiary', 'fontSizeDiary']],
-  ['.hud-iv, .hud-intercepts-alt', ['interceptsView']],
+  ['.hud-iv, .hud-intercepts-alt, .hud-overheard', ['interceptsView']],
   // Запись дневника тела носит и класс записи дневника: дневник тела — раньше.
   ['.hud-body-diary, .hud-diary-body-hand, .hud-body-entry', ['bodyDiaryView', 'bodyDiaryHand', 'fontDiary']],
   ['.hud-diary-wax', ['waxSeal']],

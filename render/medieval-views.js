@@ -11,12 +11,12 @@
 // Вид рисуется целиком в обёртке .hud-mv: стили не выходят за неё.
 // Время суток в «Тем временем» — то же, что у плашки погоды (частьДня).
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.15';
-import { старина, явнаяМагия } from '../era.js?v=23.91.15';
-import { английский } from '../i18n.js?v=23.91.15';
-import { миниатюра, каминМастерской, гербПисьма, печатьМастерской } from './medieval-workshop.js?v=23.91.15';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.16';
+import { старина, явнаяМагия } from '../era.js?v=23.91.16';
+import { английский } from '../i18n.js?v=23.91.16';
+import { миниатюра, каминМастерской, гербПисьма, печатьМастерской } from './medieval-workshop.js?v=23.91.16';
 // Краткая запись Мира: главное сразу, подробности раскрываются плавно по нажатию (render/world-life-views.js).
-import { подробно, пункт } from './world-life-views.js?v=23.91.15';
+import { подробно, пункт } from './world-life-views.js?v=23.91.16';
 
 // Шкатулка, как и прежние её виды, — с невидимым знаком против лорбука (defeatWI).
 // Мир — без него, как прежние виды Мира: звёздочка «Ввести в сюжет» и правка
@@ -283,7 +283,7 @@ export function видРазделаШкатулки(раздел, вид, д) {
       <div class="c-month-layout"><div class="c-lunette">${луна}<small>${имяЛуны}</small></div></div>${календарь}`);
     case 'parish-calendar': return лист('c-parish-calendar', `<header class="c-parish-mast"><div class="c-bell" aria-hidden="true"><i></i></div><div>${h3}</div></header>
       ${календарь}${имяЛуны ? `<footer>${знак('☾')} ${имяЛуны}</footer>` : ''}`);
-    case 'lunar-wheel': return лист('c-lunar-wheel', `${h3}<div class="c-orrery"><span class="c-orbit" aria-hidden="true"></span>${луна}<b>${имяЛуны}</b></div>${календарь}`);
+    case 'lunar-wheel': return лист('c-lunar-wheel', `${h3}<div class="c-orrery"><span class="c-orbit" aria-hidden="true"></span>${луна}</div>${имяЛуны ? `<b class="c-moon-name">${имяЛуны}</b>` : ''}${календарь}`);
     case 'orbits': case 'tide': return лист(`arc-sheet arc-${вид}`, `<header class="arc-mast"><i aria-hidden="true"></i>${h3}<i aria-hidden="true"></i></header>${лунныйПейзаж(вид === 'tide')}${имяЛуны ? `<small class="arc-moon-name">${имяЛуны}</small>` : ''}${календарь}`);
     // Записи
     case 'psalter-margins': return лист('c-psalter-margins', h3 + (записи(n => `<article class="c-marginalia">
@@ -365,14 +365,31 @@ function видМира(блок, вид, данные, заголовок, сц
   return секция(обёртка(`m-${блок}`, `${шапки[блок]}<div class="m-content">${телоСтарины(блок, список)}</div>`, блок));
 }
 
-// Доска трактира: листки на кожаной доске, у каждого сургучный знак; нажатие
-// раскрывает листок. о: { рубрика, заголовок, текст, контакт }.
-const ЗНАКИ_ЛИСТКА = ['✥', '⚜︎', '❦', '✠', '❧'];
+// Доска трактира: стеклянные доски в кованой раме, под фонарём вывеска, листки
+// прибиты гвоздями — рваный лист, ярлык на верёвке, лист с загнутым углом;
+// нажатие раскрывает листок. о: { рубрика, заголовок, текст, контакт }.
+// Кованый знак листка — по рубрике (world-views.js: РУБРИКИ): кошель, монеты,
+// корзинка, ключ, лупа, подкова, кружка, молот; прочее — свиток.
+const ЗНАКИ_ЛИСТКА = {
+  Продаю: 'M8.500 8h7l-1.500-4h-4zM8.500 8C4 12 3 20 12 20s8-8 3.500-12M9.500 14h5',
+  Куплю: 'M3 9a5.500 3 0 1 0 11 0 5.500 3 0 1 0-11 0v4c0 4 11 4 11 0V9M14 12.500c4-.5 7 .7 7 2.500s-3 3-6 3-5.500-1-5.500-2.500M9.500 16v2.500C9.500 22 21 22 21 18.500V15',
+  Даром: 'M4 11h16l-2 9H6zM7 11c0-9 10-9 10 0M9.500 14v3M14.500 14v3M12 14v3',
+  Жильё: 'M3.500 8a4.500 4.500 0 1 0 9 0 4.500 4.500 0 1 0-9 0M11.200 11.200 20 20M17 17l2.500-2.500M14 14l2.500-2.500',
+  Ищу: 'M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0M14.500 14.500 21 21',
+  Потери: 'M5 20h4v-9c0-5 6-5 6 0v9h4v-9C19 1 5 1 5 11zM7 15v.01M17 15v.01M12 5v.01',
+  Приглашаем: 'M5 9h10v11H5zM15 11.500h2.500q2 0 2 2v1.500q0 2-2 2H15M5 9c-2-4 2-5 3-3 1-3 4-3 5 0 3-1 4 1 2 3M8.500 12.500v4M11.500 12.500v4',
+  Услуги: 'M5 4h10l4 3.500V9H5zM10 9h3v12h-3z',
+  Объявление: 'M7 4h11v12H7zM4 16h11v4H4zM10 8h5M10 11.500h5',
+};
+const знакЛистка = (рубрика) => `<span class="tavern-seal" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="${ЗНАКИ_ЛИСТКА[рубрика] || ЗНАКИ_ЛИСТКА.Объявление}"/></svg></span>`;
+// Кованый фонарь на кронштейне над доской: от него и свет по доскам.
+const ФОНАРЬ_ТРАКТИРА = '<span class="tavern-lamp" aria-hidden="true"><svg viewBox="0 0 40 58"><path class="chain" d="M20 0v10"/><path class="iron" d="M14 12a6 6 0 0 1 12 0M20 10l11 9H9Z"/><path class="glass" d="M11 20h18l-2.500 24h-13Z"/><path class="flame" d="M20 24c4 5 5 8 4.500 11.500A4.600 4.600 0 0 1 20 40a4.600 4.600 0 0 1-4.500-4.500C15 32 18 29.500 20 24Z"/><path class="core" d="M20 31c2 2.600 2.300 4 2 5.500a2.100 2.100 0 0 1-4 0c-.3-1.500.4-3 2-5.500Z"/><path class="bars" d="M11 20l2.500 24M29 20l-2.500 24M20 19v5M20 41v4"/><path class="iron" d="M11.500 44h17l2 5h-21Z"/></svg></span>';
+const УГЛЫ_РАМЫ = '<span class="tavern-iron" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
 function доскаТрактира(з, список) {
-  return `<div class="hud-mv"><section class="m-sheet tavern-board">
-  <header class="tavern-board-head"><span aria-hidden="true">❧</span><h3>${з}</h3><span aria-hidden="true">❧</span></header>
+  return `<div class="hud-mv"><section class="m-sheet tavern-board">${УГЛЫ_РАМЫ}
+  <header class="tavern-board-head">${ФОНАРЬ_ТРАКТИРА}<div class="tavern-sign"><h3>${з}</h3></div></header>
   <div class="tavern-notices">${список.map((о) => { const тело = есть(о.текст) || есть(о.контакт); return `<details class="tavern-notice${тело ? '' : ' is-plain'}">
-    <summary><span class="tavern-seal" aria-hidden="true">${ЗНАКИ_ЛИСТКА[hudHashSeed(String(о.заголовок || '') + String(о.текст || '')) % ЗНАКИ_ЛИСТКА.length]}</span><span>${тег('small', о.рубрика)}
+    <summary><i class="tavern-sheet" aria-hidden="true"></i>${знакЛистка(о.рубрика)}<span>${тег('small', о.рубрика)}
       ${тег('strong', о.заголовок || о.текст)}</span></summary>
     ${тело ? `<div class="tavern-notice-body">${тег('p', о.текст)}${тег('footer', о.контакт)}</div>` : ''}
   </details>`; }).join('')}</div></section></div>`;

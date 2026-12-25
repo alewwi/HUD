@@ -12,12 +12,12 @@
 //   всплыло       — запись памяти (таймлайн, важное), с которой совпадает
 //                   суть спора: «это про тот вечер 12-го».
 
-import { имяДляВкладки } from '../utils.js?v=23.91.15';
-import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.15';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.15';
-import { settings } from '../settings.js?v=23.91.15';
-import { getAvatarUrl } from '../avatars.js?v=23.91.15';
-import { ико, медаль } from './view-icons.js?v=23.91.15';
+import { имяДляВкладки } from '../utils.js?v=23.91.16';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.16';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.16';
+import { settings } from '../settings.js?v=23.91.16';
+import { getAvatarUrl } from '../avatars.js?v=23.91.16';
+import { ико, медаль } from './view-icons.js?v=23.91.16';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const поле = (о, имя) => {
@@ -172,16 +172,7 @@ export function buildDuel(value, c) {
       + `<line class="beam-line" x1="${лx.toFixed(1)}" y1="${лy.toFixed(1)}" x2="${пx.toFixed(1)}" y2="${пy.toFixed(1)}"/><circle class="pivot" cx="80" cy="18" r="3"/><path class="needle" d="M80 18 L${(80 + 12 * Math.sin(θ)).toFixed(1)} ${(18 - 12 * Math.cos(θ)).toFixed(1)}"/>`
       + `${чаша(лx, лy, яК, сейчас, 'is-me')}${чаша(пx, пy, онК, 100 - сейчас, 'is-them')}</svg></div>`;
   } else if (сейчас !== null && вид === 'chart') {
-    // График: положение «моего» указателя по ходам спора, 50 — равенство.
-    const ряд = [...прошлые].reverse().map(п => ({ v: положение(п, я), г: п.градус, назад: п.назад })).concat([{ v: сейчас, г: д.градус, назад: 0 }]).filter(т => т.v !== null);
-    const W = 200, H = 64, шаг = ряд.length > 1 ? (W - 16) / (ряд.length - 1) : 0;
-    const xy = ряд.map((т, i) => [8 + (ряд.length > 1 ? i * шаг : (W - 16) / 2), 6 + (100 - т.v) / 100 * (H - 12)]);
-    const линия = xy.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)).join(' ');
-    const заливка = `${линия} L${xy[xy.length - 1][0].toFixed(1)} ${H / 2} L${xy[0][0].toFixed(1)} ${H / 2} Z`;
-    полоса = `<div class="hud-duel-chart"><span class="hud-duel-chart-me">${яК} ведёт</span><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`
-      + `<line class="mid" x1="0" y1="${H / 2}" x2="${W}" y2="${H / 2}"/><path class="area" d="${заливка}"/><path class="line" d="${линия}"/>`
-      + xy.map(([x, y], i) => `<circle class="${ряд[i].г >= 0 ? ГРАДУС[ряд[i].г][2] : ''}${i === xy.length - 1 ? ' is-now' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i === xy.length - 1 ? 3.6 : 2.6}"><title>${ряд[i].назад ? ряд[i].назад + ' ход. назад' : 'сейчас'}: ${ряд[i].v >= 50 ? имяКоротко(я) : имяКоротко(соперник)} ${Math.max(ряд[i].v, 100 - ряд[i].v)}${ряд[i].г >= 0 ? ' · ' + ГРАДУС[ряд[i].г][0] : ''}</title></circle>`).join('')
-      + `</svg><span class="hud-duel-chart-them">${онК} ведёт</span><small>${ряд.length} ${ряд.length === 1 ? 'ход' : ряд.length < 5 ? 'хода' : 'ходов'} спора</small></div>`;
+    полоса = граница({ ряд: [...прошлые].reverse().concat([{ ...д, назад: 0 }]), я, яК, онК });
   } else if (сейчас !== null) {
     полоса = `<div class="hud-duel-tug" role="meter" aria-valuenow="${сейчас}" aria-valuemin="0" aria-valuemax="100" aria-label="Кто ведёт спор">`
       + `<span class="hud-duel-track"><i class="hud-duel-mark" style="left:${100 - сейчас}%"></i>${было !== null ? `<i class="hud-duel-ghost" style="left:${100 - было}%"></i>` : ''}</span></div>`;
@@ -206,6 +197,8 @@ export function buildDuel(value, c) {
     const о = { д, прошлые, сейчас, было, сдвиг, я, соперник, яК, онК, безПриставок };
     return `<div class="hud-duel hud-v hud-v-card is-${вид}${д.градус >= 0 ? ' ' + ГРАДУС[д.градус][2] : ''}">${вид === 'clash' ? столкновение(о) : сцена(о)}${всплыло}</div>`;
   }
+  // На графике накал стоит прямо у своих ходов, уступки — списком, как у каната.
+  if (вид === 'chart' && сейчас !== null) return `<div class="hud-duel hud-v hud-v-card is-chart${д.градус >= 0 ? ' ' + ГРАДУС[д.градус][2] : ''}">${полоса}${градус}${уступки ? `<div class="hud-duel-gvs"><span>${ико('chain')}Уступки</span>${уступки}</div>` : ''}${всплыло}</div>`;
   return `<div class="hud-duel hud-v hud-v-card is-${вид}${д.градус >= 0 ? ' ' + ГРАДУС[д.градус][2] : ''}">${полоса}${градус}${накал}${уступки ? `<div class="hud-duel-gvs"><span>${ико('chain')}Уступки</span>${уступки}</div>` : ''}${всплыло}</div>`;
 }
 
@@ -218,6 +211,33 @@ export function buildDuel(value, c) {
 const ходНазад = (н) => (н ? '−' + н : 'сейчас');
 // Кто сдал позицию: уступка названа по имени — сдал тот, кто назван.
 const ктоОтдал = (уступка, я) => { const к = кто(уступка); return к ? (тот(к, я) ? 'me' : 'them') : ''; };
+/** «График по ходам» — граница между двумя территориями: слева моя, справа
+ *  соперника, время течёт вниз. Спор начинается поровну, и каждый ход двигает
+ *  границу: видно и один ход, и длинную тяжбу. На границе — значок накала, в
+ *  большей половине — счёт. Нажатие на ход раскрывает, что в нём случилось:
+ *  сдвиг и тон; точка у значка — в этом ходе уступили, сами уступки — списком
+ *  под графиком. Ходы старше шести — под «Ещё N». */
+function граница({ ряд, я, яК, онК }) {
+  let x = 50;
+  const строки = ряд.map((т, i) => {
+    const v = положение(т, я), был = x, первый = !i;
+    if (v !== null) x = v;
+    const тон = т.градус >= 0 ? ГРАДУС[т.градус] : null, нынче = !т.назад, мой = x >= 50, сдвиг = x - был;
+    const S = `M${был} 0C${был} 16 ${x} 12 ${x} 30`;
+    const подробно = [
+      тон ? `<span class="tone">${ико(тон[1])}${тон[0]}</span>` : т.тон ? `<span class="tone">${escapeHtml(т.тон)}</span>` : '',
+      // Сдвиг нынешнего хода уже назван строкой под графиком.
+      !нынче && !первый && Math.abs(сдвиг) >= 1 ? `<span class="shift is-${сдвиг > 0 ? 'me' : 'them'}">${сдвиг > 0 ? '◀' : '▶'} +${Math.abs(сдвиг)} в пользу ${сдвиг > 0 ? яК : онК}</span>` : '',
+    ].join('');
+    const шаг = `<span class="step is-${мой ? 'me' : 'them'}"><i class="node" aria-hidden="true">${ико(тон ? тон[1] : 'speech')}${т.уступка ? '<s></s>' : ''}</i><span class="score"><b>${v === null ? '—' : Math.max(x, 100 - x)}</b><small>${ходНазад(т.назад)}</small></span></span>`;
+    const рисунок = `<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="t-me" d="${S}H0V0Z"/><path class="t-them" d="${S}H100V0Z"/><path class="edge" d="${S}"/></svg>`;
+    return `<li class="${тон ? тон[2] : 'is-none'}${нынче ? ' is-now' : ''}" style="--b:${x}%">` + (подробно ? `<details${нынче ? ' open' : ''}><summary title="${v === null ? '' : мой ? яК : онК}">${рисунок}${шаг}</summary><div class="what"><div>${подробно}</div></div></details>` : `${рисунок}${шаг}`) + `</li>`;
+  });
+  const старых = Math.max(0, строки.length - 6);
+  return `<div class="hud-duel-front" role="group" aria-label="${яК} — ${онК}"><span class="start">поровну</span>`
+    + (старых ? `<details class="older"><summary>Ещё ${старых}</summary><ol>${строки.slice(0, старых).join('')}</ol></details>` : '')
+    + `<ol>${строки.slice(старых).join('')}</ol></div>`;
+}
 // Детерминированный «случай»: одинаковый спор рисуется одинаково.
 const зерно = (s) => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const случай = (z, i) => { const x = Math.sin(z * 0.0001 + i * 12.9898) * 43758.5453; return x - Math.floor(x); };

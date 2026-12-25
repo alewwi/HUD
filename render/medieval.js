@@ -12,17 +12,18 @@
 // Переключение разделов шкатулки — на радиокнопках и CSS, без скриптов:
 // карточка HUD перерисовывается целиком, и состояние не нужно восстанавливать.
 
-import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue } from '../utils.js?v=23.91.15';
-import { английский } from '../i18n.js?v=23.91.15';
-import { settings } from '../settings.js?v=23.91.15';
-import { явнаяМагия, приземлённое } from '../era.js?v=23.91.15';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.15';
-import { namesLikelySame } from '../names.js?v=23.91.15';
-import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.91.15';
-import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.91.15';
-import { видБлока } from './views.js?v=23.91.15';
-import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.15';
-import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.91.15';
+import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue } from '../utils.js?v=23.91.16';
+import { английский } from '../i18n.js?v=23.91.16';
+import { settings } from '../settings.js?v=23.91.16';
+import { явнаяМагия, приземлённое } from '../era.js?v=23.91.16';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.16';
+import { namesLikelySame } from '../names.js?v=23.91.16';
+import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.91.16';
+import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.91.16';
+import { видБлока } from './views.js?v=23.91.16';
+import { обликПодслушанного } from './era-dress.js?v=23.91.16';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.16';
+import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.91.16';
 
 const т = (v) => defeatWI(escapeHtml(String(v ?? '')));
 
@@ -393,10 +394,15 @@ export function hudHasMeaningfulOverheard(items) {
 // Слова, по которым карандаш узнаёт подслушанное: где и первая реплика.
 const приметы = (o) => [o.where, String((o.lines || [])[0] ?? '').replace(/^[^:]{1,40}:\s*/, '')].map(x => String(x ?? '').replace(/\|/g, ' ').slice(0, 60)).filter(Boolean).join('|');
 
+const чужоеПисьмо = (o) => /letter|письм/i.test(o.kind || '') || Boolean(o.from && o.to && !/talk|разгов/i.test(o.kind || ''));
+
 export function buildOverheardHTML(items, uid, isChecked) {
   const список = Array.isArray(items) ? items : [];
+  // Вид «Перехватов» в старине (render/era-dress.js): дощечка, донос, письмо над паром.
+  const свой = обликПодслушанного(список, видБлока('interceptsView'), { т, реплика, письмо: чужоеПисьмо, буква: (имя) => т(первая(имя)), правка: (o) => гдеПункт('ov', приметы(o)) });
+  if (свой) return `<div class="hud-tab-content ${isChecked ? 'active' : ''}" id="content-${uid}">${свой}</div>`;
   const карточки = список.map(o => {
-    const письмо = /letter|письм/i.test(o.kind || '') || (o.from && o.to && !/talk|разгов/i.test(o.kind || ''));
+    const письмо = чужоеПисьмо(o);
     const шапка = `<div class="hud-ov-head">
       <span class="hud-ov-kind">${письмо ? '✉️ Чужое письмо' : '👂 Подслушано'}</span>
       ${o.where ? `<b>${т(o.where)}</b>` : ''}

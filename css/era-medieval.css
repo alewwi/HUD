@@ -20,7 +20,7 @@
   /* Лист полупрозрачный: сквозь него проступает фон темы, блок не выпадает из карточки. */
   --e-sheet: radial-gradient(130% 100% at 28% 18%, color-mix(in oklab, var(--parch) 55%, transparent), color-mix(in oklab, var(--parch-2) 64%, transparent));
   --ink: var(--hud-text, #2a1d12);
-  --ink-soft: color-mix(in oklab, var(--hud-text, #2a1d12) 60%, transparent);
+  --ink-soft: color-mix(in srgb, var(--hud-text, #2a1d12) 66%, var(--hud-grey, #8a8690));
   --ink-red: color-mix(in oklab, var(--hud-accent, #8e1b1b) 75%, var(--hud-text, #2a1d12));
   /* киноварь: красная, но тянется к цвету текста — на тёмном листе светлее, на светлом темнее */
   --e-rubric: color-mix(in oklab, color-mix(in oklab, #b3261e 55%, var(--hud-accent)) 68%, var(--hud-text, #2a1d12));
@@ -76,7 +76,7 @@
 .era-cand .night::before { content: ''; position: absolute; inset: 0; background: radial-gradient(1px 1px at 70% 25%, #fff, transparent), radial-gradient(1px 1px at 85% 60%, #fff9, transparent), radial-gradient(1.2px 1.2px at 55% 75%, #fffa, transparent), radial-gradient(1px 1px at 92% 18%, #fff8, transparent); }
 .era-cand .night svg { width: 28px; height: 28px; }
 .era-cand .night b { display: block; font-family: var(--fh); font-weight: 400; font-size: calc(16px * var(--hud-fs, 1)); line-height: 1.1; color: #fff4dc; }
-.era-cand .night span { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(12.5px * var(--hud-fs, 1)); color: color-mix(in oklab, #efe6cf 75%, transparent); }
+.era-cand .night span { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(12.5px * var(--hud-fs, 1)); color: color-mix(in srgb, #efe6cf 75%, var(--hud-grey, #8a8690)); }
 .era-cand .duty { position: relative; padding: 12px 12px 10px 14px; font-family: var(--fd); font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.3; transform: rotate(-1.2deg);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
 .era-cand .duty::before { content: ''; position: absolute; left: 50%; top: 4px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; z-index: 2;
@@ -93,6 +93,16 @@
 /* Ступень доверия с замком (render/trust-stages.js) — во всю ширину фонаря: в колонке
    фонаря (40px) имя ступени обрезалось до «РОДН…». */
 .era-lamp .p > .hud-tst { grid-column: 1 / -1; justify-self: start; margin-top: -4px; }
+.era-lamp .hud-tst-name { display: none; } /* ступень уже подписана под именем */
+/* Телефон: число — под именем, а не третьей колонкой: имя рвалось по слогам. */
+.era-lamp { container: era-lamp / inline-size; }
+@container era-lamp (max-width: 215px) {
+  .era-lamp .p { grid-template-columns: 34px minmax(0, 1fr); gap: 4px 10px; padding: 10px 10px 10px 8px; }
+  .era-lamp svg { grid-row: 1 / span 2; width: 34px; height: 56px; }
+  .era-lamp .num { justify-self: start; }
+  .era-lamp .num span { display: inline; margin-left: 5px; }
+  .era-lamp .p > .hud-tst { margin-top: 2px; }
+}
 .era-lamp .fl { transform-box: fill-box; transform-origin: 50% 100%; animation: era-flick 1.9s ease-in-out infinite alternate; }
 .era-lamp .who { display: block; overflow-wrap: normal; font-family: var(--fh); font-size: calc(15px * var(--hud-fs, 1)); line-height: 1.15; }
 .era-lamp .lab { display: block; font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(12.5px * var(--hud-fs, 1)); color: var(--ink-soft); }
@@ -117,7 +127,7 @@
 .era-post .board { position: relative; margin-left: -12px; padding: 7px 26px 7px 18px; color: #fbf1da; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.25; text-shadow: 0 -1px 0 rgba(0,0,0,.55), 0 1px 0 rgba(255,240,210,.18);
   background: radial-gradient(3px 3px at 9px 50%, #d9d2c2, #3c3127 70%, transparent 75%), repeating-linear-gradient(177deg, transparent 0 4px, color-mix(in oklab, var(--e-wood-lo) 35%, transparent) 4px 5px, transparent 5px 11px), linear-gradient(180deg, var(--e-wood-hi), var(--e-wood) 55%, var(--e-wood-lo));
   box-shadow: 0 2px 3px rgba(0,0,0,.35); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
-.era-post .board.back { justify-self: start; padding: 6px 18px 6px 26px; font-size: calc(12px * var(--hud-fs, 1)); opacity: .92; margin-left: -12px;
+.era-post .board.back { justify-self: start; padding: 6px 18px 6px 26px; font-size: calc(12px * var(--hud-fs, 1)); opacity: 1; margin-left: -12px;
   background: radial-gradient(3px 3px at calc(100% - 9px) 50%, #d9d2c2, #3c3127 70%, transparent 75%), repeating-linear-gradient(183deg, transparent 0 4px, color-mix(in oklab, var(--e-wood-lo) 35%, transparent) 4px 5px, transparent 5px 11px), linear-gradient(180deg, var(--e-wood-hi), var(--e-wood) 55%, var(--e-wood-lo));
   clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); transform: rotate(-2deg); }
 .era-post .board.here { justify-self: start; font-family: var(--fh); font-size: calc(15px * var(--hud-fs, 1)); transform: rotate(1deg); }
@@ -190,13 +200,16 @@
 .era-leech .drops svg { width: 7px; height: 10px; }
 
 /* ── Возраст: запись о рождении ── */
-.era-birth { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 4px 16px; padding: 14px 18px 18px; max-width: 460px; }
+/* Строкой с переносом, а не сеткой: на узкой карточке графы сами уходят под портрет. */
+.era-birth { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; padding: 14px 18px 18px; max-width: 460px; }
+.era-birth > :is(.top, .sign) { flex: 1 0 100%; } .era-birth > :is(.oval, .natal) { flex: none; }
 .era-birth .top { grid-column: 1 / -1; text-align: center; }
 .era-birth .top b { display: block; font-family: var(--fh); font-weight: 400; font-size: calc(17px * var(--hud-fs, 1)); letter-spacing: .04em; }
+:root.hud-scheme-light .era-birth .oval { color: #fdf3e4; }
 .era-birth .oval { width: 66px; height: 84px; border-radius: 50%; background: color-mix(in oklab, var(--parch-2) 70%, #000) center 20% / cover; display: grid; place-items: center; font-family: var(--fh); font-size: calc(24px * var(--hud-fs, 1)); color: var(--ink-soft);
   box-shadow: 0 0 0 2px var(--e-gold), 0 0 0 4px var(--parch), 0 0 0 5px color-mix(in oklab, var(--e-gold) 70%, transparent), 0 3px 8px rgba(0,0,0,.35); margin: 6px 0 0 2px; }
-.era-birth dl { margin: 4px 0 0; display: grid; gap: 7px; }
-.era-birth dl div { display: flex; align-items: baseline; gap: 6px; }
+.era-birth dl { flex: 1 1 150px; min-width: 0; margin: 4px 0 0; display: grid; align-content: start; gap: 7px; }
+.era-birth dl div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-width: 0; }
 .era-birth dt { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; font-size: calc(13px * var(--hud-fs, 1)); color: var(--ink-soft); white-space: nowrap; }
 .era-birth dl div::after { content: ''; order: 1; flex: 1; min-width: 10px; border-bottom: 1px dotted color-mix(in oklab, var(--ink) 35%, transparent); transform: translateY(-3px); }
 .era-birth dd { order: 2; margin: 0; font-family: var(--fh); font-size: calc(15px * var(--hud-fs, 1)); text-align: right; display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; }
@@ -293,7 +306,7 @@
 .era-skin .hud-letter-head { display: flex !important; align-items: center; gap: 12px; padding: 10px 12px !important; background: none !important; border: 0 !important; }
 .era-skin .hud-letter-head::before, .era-skin .hud-letter-head::after { display: none !important; }
 .era-skin .hud-letter-who b { font-family: var(--fh); font-size: calc(15px * var(--hud-fs, 1)); font-weight: 400 !important; color: var(--ink) !important; }
-.era-skin .hud-letter-who small, .era-skin .hud-letter-side small { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; color: color-mix(in oklab, var(--hud-text, #2a1d12) 82%, transparent) !important; }
+.era-skin .hud-letter-who small, .era-skin .hud-letter-side small { font-family: var(--hud-font-main, Georgia, serif); font-style: italic; color: color-mix(in srgb, var(--hud-text, #2a1d12) 82%, var(--hud-grey, #8a8690)) !important; }
 /* Письмо с восковой печатью (render/medieval-workshop.js): под шапкой место для
    печати на шнурке; вскрытое — без подсказки «нажмите, чтобы вскрыть». */
 .era-skin .hud-letter.wax-letter > .hud-letter-head { padding-bottom: 61px !important; }
@@ -406,6 +419,7 @@
 .era-skin .hud-cal-chip { border-radius: 2px !important; border: 0 !important; background: none !important; font-family: var(--hud-font-main, Georgia, serif); font-style: italic; color: var(--ink) !important; padding: 2px 6px !important; box-shadow: none !important; }
 .era-skin .hud-cal-chip i { width: 7px !important; height: 11px !important; border-radius: 0 !important; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
 .era-skin .hud-cal-chip[aria-pressed="false"] { opacity: .4; text-decoration: line-through; }
+:root.hud-scheme-light .era { --e-rubric: color-mix(in oklab, color-mix(in oklab, #b3261e 55%, var(--hud-accent)) 42%, var(--hud-text, #2a1d12)); }
 .era-skin .hud-cal-week { opacity: 1 !important; }
 .era-skin .hud-cal-week span { opacity: 1 !important; font-family: var(--fh) !important; font-size: calc(10px * var(--hud-fs, 1)) !important; letter-spacing: .14em; color: var(--e-rubric) !important; text-transform: uppercase; }
 .era-skin .hud-cal-grid { gap: 0 !important; border-top: 1px solid color-mix(in oklab, var(--ink) 30%, transparent); border-left: 1px solid color-mix(in oklab, var(--ink) 30%, transparent); }
@@ -461,8 +475,8 @@
 .era-skin .hud-letter-sheet { -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 5px) no-repeat, var(--e-tex-torn) 0 100% / 18px 6px repeat-x; mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 5px) no-repeat, var(--e-tex-torn) 0 100% / 18px 6px repeat-x; }
 .era-skin .hud-ov-talk::after { content: ''; position: absolute; right: 14px; top: 14px; width: 26px; height: 22px; pointer-events: none; opacity: .5;
   background: radial-gradient(9px 8px at 45% 45%, color-mix(in oklab, var(--e-wax) 55%, transparent), transparent 70%), radial-gradient(3px 3px at 80% 80%, color-mix(in oklab, var(--e-wax) 60%, transparent), transparent 75%), radial-gradient(2.5px 3.5px at 20% 85%, color-mix(in oklab, var(--e-wax) 55%, transparent), transparent 75%); }
-.era-skin .hud-world-title { display: flex !important; align-items: center; justify-content: center; gap: 10px; }
-.era-skin .hud-world-title::before, .era-skin .hud-world-title::after { content: '' !important; display: block !important; position: static !important; flex: none; width: 16px; height: 16px; background: var(--e-gold) !important; opacity: .85;
+.era-skin .hud-world-title { display: flex !important; align-items: center; justify-content: center; gap: clamp(4px, 2.5%, 10px); }
+.era-skin .hud-world-title::before, .era-skin .hud-world-title::after { content: '' !important; display: block !important; position: static !important; flex: 0 1 16px; min-width: 0; width: 16px; height: 16px; background: var(--e-gold) !important; opacity: .85;
   -webkit-mask: var(--e-tex-lily) center / contain no-repeat; mask: var(--e-tex-lily) center / contain no-repeat; }
 .hud-life-wallet.era-skin::before { content: ''; position: absolute; left: 50%; top: 0; width: 46%; height: 9px; transform: translateX(-50%); border-radius: 0 0 50% 50%;
   border: 2px solid color-mix(in oklab, var(--e-gold) 70%, #3a220f); border-top: 0; opacity: .8; pointer-events: none; }
@@ -491,7 +505,7 @@
   .era-hours .ini i { left: -19px; }
   .era-hours .what { font-size: calc(14px * var(--hud-fs, 1)); }
   .era-hours .h > svg { width: 20px; height: 24px; }
-  .era-birth { grid-template-columns: 56px minmax(0, 1fr); gap: 4px 12px; padding: 12px 12px 16px; }
+  .era-birth { gap: 4px 12px; padding: 12px 12px 16px; }
   .era-birth .oval { width: 54px; height: 70px; }
   .era-birth dl div { flex-wrap: wrap; } .era-birth dl div::after { display: none; } .era-birth dd { text-align: left; justify-content: flex-start; flex-basis: 100%; }
   .era-seal .band { padding-left: 26px; }
@@ -518,12 +532,81 @@
   .era-hours .ini i { left: -19px; }
   .era-hours .what { font-size: calc(14px * var(--hud-fs, 1)); }
   .era-hours .h > svg { width: 20px; height: 24px; }
-  .era-birth { grid-template-columns: 56px minmax(0, 1fr); gap: 4px 12px; padding: 12px 12px 16px; }
+  .era-birth { gap: 4px 12px; padding: 12px 12px 16px; }
   .era-birth .oval { width: 54px; height: 70px; }
   .era-birth dl div { flex-wrap: wrap; } .era-birth dl div::after { display: none; } .era-birth dd { text-align: left; justify-content: flex-start; flex-basis: 100%; }
   .era-seal .band { padding-left: 26px; }
 } }
 /* cq ↑ */
+/* --- Шкатулка на узкой карточке --------------------------------------------------------
+   Дерево, пергамент раздела и рамка вида съедали больше половины ширины: из 215px
+   тексту оставалось около 90. Стенка шкатулки тонеет вместе с карточкой, а
+   пергамент раздела остаётся только подложкой, без полей: у каждого вида внутри
+   есть свой лист (подложка нужна светлой теме — листы полупрозрачные). Высокий лист
+   святцев на узкой карточке не качается: наклон уводил его низ за стенку. */
+.hud-cask.era-skin { container: hud-cask / inline-size; padding-inline: clamp(5px, calc((100% - 190px) * .08), 16px) !important; width: auto; margin-inline: clamp(-7px, calc((100% - 320px) * .06), 0px); }
+@container hud-cask (max-width: 370px) {
+  .hud-cask.era-skin .hud-cask-views.hud-cask-views { padding: 0 !important; box-shadow: none !important; }
+  .hud-cask.era-skin .hud-cask-lid { padding-inline: 14px !important; gap: 4px 10px; }
+  .hud-cask.era-skin .hud-cask-lid small { max-width: 100%; }
+  /* Письма: имя — рядом с печатью, статус и время — строкой ниже на всю ширину. */
+  .hud-cask.era-skin .hud-letter-head { flex-wrap: wrap; gap: 6px 10px; padding-inline: 10px !important; }
+  .hud-cask.era-skin .hud-letter-head > .hud-letter-who { flex: 1 1 110px; }
+  .hud-cask.era-skin .hud-letter-head > .hud-letter-side { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; gap: 2px 10px; padding-inline-start: 0; }
+  .hud-cask.era-skin .hud-letter-side::after { flex: 1 1 100%; text-align: start; }
+  .hud-cask.era-skin .hud-letter-side .hud-letter-st { letter-spacing: .06em; }
+  /* Место спрятанного кружка печати (сама печать — внизу на шнурке) отдаём имени. */
+  .hud-cask.era-skin .wax-letter > .hud-letter-head > .hud-seal { display: none; }
+  /* Лист письма: поле с красной чертой уже, клякса не лежит на подписи. */
+  .hud-cask.era-skin .hud-letter-sheet { margin: 0 6px 8px !important; padding: 10px 8px 12px 20px !important; background-position: -8px 0, 0 0, 0 0, 0 0 !important; }
+  .hud-cask.era-skin .hud-letter-sheet::after { content: none; }
+  .hud-cask.era-skin .hud-quill-note header { flex-wrap: wrap; gap: 2px 10px; }
+  /* Печать и штамп грамоты: не помещаются рядом — штамп уходит строкой ниже, а не за край. */
+  .hud-cask.era-skin .hud-doc-foot { flex-wrap: wrap; }
+  .hud-cask.era-skin .hud-doc-seal { flex: 1 1 122px; min-width: 0; }
+  .hud-cask.era-skin .hud-doc-stamp { max-width: 100%; box-sizing: border-box; margin-inline-start: auto; }
+  /* Лист святцев на гвозде: планка — вровень со стенками, поля листа уже. */
+  .hud-cask.era-skin .hud-almanac { margin-inline: 5px !important; padding-inline: 6px !important; transform: none; animation: none; }
+  .hud-cask.era-skin .hud-almanac::before { left: -5px; right: -5px; }
+  /* Месяц: семь ровных колонок, число — посередине клетки, название месяца в строку. */
+  .hud-cask.era-skin .hud-cal { padding-inline: 5px; }
+  .hud-cask.era-skin .hud-almanac .hud-cal { padding-inline: 0; }
+  .hud-cask.era-skin .hud-cal .hud-cal-month { padding: 6px 3px; border-radius: 10px; }
+  .hud-cask.era-skin .hud-cal .hud-cal-bar { gap: 2px; }
+  .hud-cask.era-skin .hud-cal .hud-cal-nav { flex: none; width: 24px; height: 28px; border-radius: 8px !important; }
+  .hud-cask.era-skin .hud-cal .hud-cal-head { flex: 1 1 auto; min-width: 0; padding: 4px 0; text-align: center; font-size: calc(19px * var(--hud-fs, 1)) !important; letter-spacing: 0; line-height: 1.15; }
+  .hud-cask.era-skin .hud-cal .hud-cal-head small { display: block; margin: 0; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.2; }
+  .hud-cask.era-skin .hud-cal .hud-cal-week { gap: 0; }
+  .hud-cask.era-skin .hud-cal .hud-cal-week span { font-size: calc(11px * var(--hud-fs, 1)) !important; letter-spacing: 0; white-space: nowrap; overflow-wrap: normal; }
+  .hud-cask.era-skin .hud-cal .hud-cal-day { min-width: 0; min-height: 34px; padding: 5px 0 0 !important; align-items: center !important; font-size: calc(14px * var(--hud-fs, 1)); overflow-wrap: normal; }
+  .hud-cask.era-skin .hud-cal .hud-cal-day b { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.2; white-space: nowrap; }
+  .hud-cask.era-skin .hud-cal .hud-cal-day.is-past::after { inset: 6px 4px 12px; }
+  .hud-cask.era-skin .hud-cal .hud-cal-day.is-today b::before { inset: -3px -4px; }
+  .hud-cask.era-skin .hud-cal .hud-cal-dots { right: 0; left: 0; bottom: 3px; justify-content: center; gap: 1px; }
+  .hud-cask.era-skin .hud-cal .hud-cal-dot { width: 4px !important; height: 4px !important; }
+  /* Дела дня: время — над делом, чтобы делу досталась вся строка. */
+  .hud-cask.era-skin .hud-cal .hud-cal-sheet { padding: 12px 8px 10px !important; transform: none; }
+  .hud-cask.era-skin .hud-cal .hud-cal-ev { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+  .hud-cask.era-skin .hud-cal .hud-cal-ev-time { flex-direction: row; align-items: baseline; gap: 6px; }
+  /* «Скоро»: день — строкой над своими делами. */
+  .hud-cask.era-skin .hud-cal .hud-cal-soon-day { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .hud-cask.era-skin .hud-cal .hud-cal-soon-when { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 7px; }
+  .hud-cask.era-skin .hud-cal .hud-cal-soon-item em { white-space: normal; }
+}
+/* Подписи святцев: не мельче 11px, лист и строка «Сегодня» читаются без лупы. */
+.hud-cask.era-skin .hud-cal :is(.hud-cal-chip, .hud-cal-who, .hud-cal-count small, .hud-cal-ev-time small, .hud-cal-soon-head, .hud-cal-soon-when small, .hud-cal-soon-more, .hud-cal-almanac > b) { font-size: calc(11.5px * var(--hud-fs, 1)); }
+.hud-cask.era-skin .hud-cal .hud-cal-week span { font-size: calc(11px * var(--hud-fs, 1)) !important; letter-spacing: .06em; }
+.hud-cask.era-skin .hud-almanac .hud-cal :is(.hud-cal-soon-head, .hud-cal-soon-when small, .hud-cal-soon-item em, .hud-cal-soon-more, .hud-cal-almanac > b) { opacity: 1; }
+.hud-cask.era-skin .hud-cal .hud-cal-gen { font-size: calc(11.5px * var(--hud-fs, 1)); }
+.hud-cask.era-skin .hud-almanac .hud-cal-day.is-past b { opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
+/* Подписи писем и печатей тоже не мельче 11px. */
+.hud-cask.era-skin :is(.hud-letter-st, .hud-letter-opened, .hud-letter-side small, .hud-doc-seal small) { font-size: calc(11.5px * var(--hud-fs, 1)); }
+.hud-cask.era-skin .hud-letter.st-sealed:not([open]) .hud-letter-side::after { font-size: calc(11.5px * var(--hud-fs, 1)); }
+/* Одна памятка — на всю ширину полки, а не карточкой в углу пустого поля. */
+.hud-cask.era-skin .hud-keeps > .hud-keep:only-child { grid-column: 1 / -1; }
+/* Штамп «В силе» на тёмном листе: тёмно-зелёный на тёмном не читался. */
+:root:not(.hud-scheme-light) .hud-cask.era-skin .st-valid .hud-doc-stamp { color: color-mix(in oklab, #7fd08a 80%, var(--ink)) !important; }
+
 /* --- Движение только по запросу (средневековые блоки) ---------------------------------
    Блок встаёт на место .hud-v, и общая пауза видов (views.css) до него не
    доходила: свечи, лампы и огоньки двигались без наведения. Стоят, пока на

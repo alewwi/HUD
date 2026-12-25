@@ -222,7 +222,7 @@ L.задатьМодульPhoneST(null);
 const У = await м('utils.js');
 for (const имя of ['🔥 Тимур с танцев', '❤️ Мама', '👩‍🚀 Инна', '🇯🇵 Аоки', '👍🏽 Лена', 'Глеб', '&quot;Дом&quot;']) {
   const г = У.defeatWI(имя);
-  проверить('невидимый знак не ломает «' + имя + '»', г.isWellFormed() && г.replace(/\u200B/g, '') === имя && г.includes('\u200B') && !/^[^\u200B]*\u200B[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\u{1F1E6}-\u{1F1FF}]/u.test(г), JSON.stringify(г));
+  проверить('невидимый знак не ломает «' + имя + '»', г.isWellFormed() && г.replace(/[\u200B\u2060]/g, '') === имя && г.includes('\u2060') && !/^[^\u2060]*\u2060[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}\u{1F1E6}-\u{1F1FF}]/u.test(г), JSON.stringify(г));
 }
 
 const { создатьФото, параметрыКадра, обликКадра } = await м('phone-image-gen.js');

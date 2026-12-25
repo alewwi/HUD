@@ -37,7 +37,7 @@
 @media (prefers-reduced-motion: reduce) { .hud-os-card .is-capped.is-cap-more.is-cap-anim { transition: none; } }
 .hud-cap-more .to-less, .hud-cap-more.is-open .to-more { display: none; }
 .hud-cap-more.is-open .to-less { display: inline; }
-.hud-cap-more small { margin-left: 3px; font-size: .92em; opacity: .72; font-variant-numeric: tabular-nums; }
+.hud-cap-more small { margin-left: 3px; font-size: .92em; opacity: 1; font-variant-numeric: tabular-nums; }
 .hud-cap-chev { width: 10px; height: 10px; margin-left: 6px; vertical-align: -1px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease; }
 .hud-cap-more.is-open .hud-cap-chev { transform: rotate(180deg); }
 /* Список виден не весь: свайп ведёт вкладка (scroll-chain.js). */

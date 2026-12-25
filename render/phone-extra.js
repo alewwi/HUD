@@ -8,22 +8,22 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.15';
-import { гдеПравка } from '../edit-mark.js?v=23.91.15';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.15';
-import { т, английский } from '../i18n.js?v=23.91.15';
-import { градусы, ДЛИТ } from '../units.js?v=23.91.15';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.15';
-import { G_ICONS } from './icons.js?v=23.91.15';
-import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.15';
-import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.15';
-import { parseMsgParties } from './phone-common.js?v=23.91.15';
-import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.15';
-import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.15';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.15';
-import { namesLikelySame } from '../names.js?v=23.91.15';
-import { зоныКарты } from './intimacy.js?v=23.91.15';
-import { сводкаБолезней } from './character.js?v=23.91.15';
+import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.16';
+import { гдеПравка } from '../edit-mark.js?v=23.91.16';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.16';
+import { т, английский } from '../i18n.js?v=23.91.16';
+import { градусы, ДЛИТ } from '../units.js?v=23.91.16';
+import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.16';
+import { G_ICONS } from './icons.js?v=23.91.16';
+import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.16';
+import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.16';
+import { parseMsgParties } from './phone-common.js?v=23.91.16';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.16';
+import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.16';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.16';
+import { namesLikelySame } from '../names.js?v=23.91.16';
+import { зоныКарты } from './intimacy.js?v=23.91.16';
+import { сводкаБолезней } from './character.js?v=23.91.16';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));

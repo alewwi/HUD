@@ -202,7 +202,7 @@ const A = await модуль('render/archive.js');
   const было = Н.avatarCharNames;
   Н.avatarCharNames = 'THE LANTERNS Damian Hartley, Damian Hartley, Дамиан Хартли';
   const чатыТел = { 'The Lanterns': { owner: имя, participants: имя + '; Nolan Reyes; Ivy Moss', messages: ['Ivy Moss -> The Lanterns: в библиотеке в семь | 21:35 | Read', 'Nolan Reyes -> The Lanterns: буду | 21:40 | Read'] } };
-  const заголовки = [...M.buildMessengerHTML(чатыТел, 'u1', имя, '').matchAll(/class="hud-phone-name">([^<]*)/g)].map(m => m[1].replace(/​/g, '').trim());
+  const заголовки = [...M.buildMessengerHTML(чатыТел, 'u1', имя, '').matchAll(/class="hud-phone-name">([^<]*)/g)].map(m => m[1].replace(/[\u200B\u2060]/g, '').trim());
   проверить('приставка карточки в списке аватарок: группа «The Lanterns» — не персонаж, чат с названием', !N.namesLikelySame('The Lanterns', имя) && N.namesLikelySame('Damian', имя) && заголовки.join() === 'The Lanterns', заголовки.join());
   Н.avatarCharNames = было;
   проверить('«Не знает»: имя без приставки карточки во всех трёх видах', виды.every(h => /<b>Damian<\/b> не (знает|видит)/.test(h) && !/<b>THE<\/b>/.test(h)), виды.map(h => (h.match(/<b>[^<]*<\/b> не \S+/) || [''])[0]).join(' | '));

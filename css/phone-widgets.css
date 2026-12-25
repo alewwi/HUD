@@ -49,7 +49,7 @@
 @media (hover: hover) and (pointer: fine) { .hud-phone-home-screen:not(.is-editing) .hud-pw:hover .hud-pw-in { border-color: rgba(255, 255, 255, .26); } }
 :root.hud-lite .hud-pw-in { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(20, 22, 30, .9); box-shadow: none; }
 
-.hud-pw-head { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: calc(9.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .78; }
+.hud-pw-head { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: calc(9.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); }
 .hud-pw-head > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-pw-head > em { flex: none; }
 .hud-pw .hud-pw-head .hud-g-ico { width: 12px; height: 12px; opacity: 1; flex: none; }
