@@ -1797,7 +1797,7 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-fam-zoom-btn.is-fit .to-normal { display: none; }
 .hud-rel-graph[data-fam-fit] .hud-fam-zoom-btn.is-fit .to-all { display: none; }
 .hud-rel-graph[data-fam-fit] .hud-fam-zoom-btn.is-fit .to-normal { display: inline; }
-.hud-fam-zoom-btn:active { background: var(--hud-accent, #8c5ad2); color: #fff; }
+.hud-fam-zoom-btn:active { background: var(--hud-accent, #8c5ad2); color: var(--hud-accent-ink, #fff); }
 .hud-fam-zoom-btn:focus-visible { outline: 2px solid rgba(216,180,254,.7); outline-offset: 2px; }
 .hud-rel-graph[data-rel-mode="family"] .hud-family-stage { display: block; }
 .hud-rel-graph[data-rel-mode="family"] .hud-rel-stage,
@@ -2911,11 +2911,10 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 .hud-mark-ring .t { stroke-dasharray: 2 2.6; }
 
 /* --- Цикл: градиентные значки и орнамент ------------------------------------ */
+/* Цвет — в рамке, внутри лёгкий тон: градиент под полупрозрачным слоем заливал всю плашку, и слова тонули. */
 .hud-cycle-badge {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.02)) padding-box,
-    linear-gradient(120deg, color-mix(in srgb, var(--phase) 80%, #fff), transparent 60%, color-mix(in srgb, var(--phase) 60%, transparent)) border-box;
+  border: 1px solid color-mix(in srgb, var(--phase) 45%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--phase) 13%, transparent), color-mix(in srgb, var(--phase) 5%, transparent));
 }
 .hud-cycle-badge.is-fertile {
   background:
@@ -2954,10 +2953,8 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 }
 .hud-city-kind {
   --ck: rgba(255,255,255,.3);
-  align-self: center; padding: 3px 10px 3px 3px; border-radius: var(--hud-r-chip); border: 1px solid transparent;
-  background:
-    linear-gradient(135deg, rgba(255,255,255,.06), rgba(0,0,0,.2)) padding-box,
-    linear-gradient(120deg, var(--ck), transparent 65%) border-box;
+  align-self: center; padding: 3px 10px 3px 3px; border-radius: var(--hud-r-chip); border: 1px solid color-mix(in srgb, var(--ck) 50%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ck) 20%, transparent), color-mix(in srgb, var(--ck) 7%, transparent));
 }
 .hud-city-row.is-traffic .hud-city-kind { --ck: #f0a44b; }
 .hud-city-row.is-roads .hud-city-kind { --ck: #cfc8b8; }
@@ -7810,9 +7807,9 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 .hud-hint-item { cursor: pointer; position: relative; outline: 1px solid color-mix(in srgb, var(--hud-accent, #c31f38) 75%, transparent); outline-offset: 2px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--hud-accent, #c31f38) 14%, transparent), 0 0 16px color-mix(in srgb, var(--hud-accent, #c31f38) 28%, transparent); }
 /* Выбранная плашка (уже в очереди): заливка акцента и галочка в углу; нажать снова — снять. */
 .hud-hint-item.is-picked { background-color: color-mix(in srgb, var(--hud-accent, #c31f38) 16%, transparent); outline-width: 2px; }
-.hud-hint-item.is-picked::after { content: '✓'; position: absolute; top: 3px; right: 3px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font: 700 calc(10px * var(--hud-fs, 1))/1 system-ui, sans-serif; color: #fff; background: var(--hud-accent, #c31f38); pointer-events: none; z-index: 2; }
+.hud-hint-item.is-picked::after { content: '✓'; position: absolute; top: 3px; right: 3px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font: 700 calc(10px * var(--hud-fs, 1))/1 system-ui, sans-serif; color: var(--hud-accent-ink, #fff); background: var(--hud-accent, #c31f38); pointer-events: none; z-index: 2; }
 /* «Все»: рядом со звёздочкой, пока выбираете. */
-.hud-hint-all { all: unset; cursor: pointer; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; margin-left: 4px; border-radius: 999px; font: 600 calc(11px * var(--hud-fs, 1))/1 system-ui, sans-serif; color: #fff; background: var(--hud-accent, #c31f38); vertical-align: middle; }
+.hud-hint-all { all: unset; cursor: pointer; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; margin-left: 4px; border-radius: 999px; font: 600 calc(11px * var(--hud-fs, 1))/1 system-ui, sans-serif; color: var(--hud-accent-ink, #fff); background: var(--hud-accent, #c31f38); vertical-align: middle; }
 .hud-hint-box > .hud-hint-all { position: absolute; top: 8px; right: 34px; margin: 0; }
 #hud-hints-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px 8px; }
 .hud-hint-chip { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; padding: 3px 5px 3px 10px; border-radius: 999px; font-size: calc(12px * var(--hud-fs, 1)); letter-spacing: .01em;
@@ -8996,7 +8993,7 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
 .hud-age-dispute-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .hud-age-dispute-btns button { flex: 1 1 auto; min-height: 30px; padding: 4px 10px; border-radius: 999px; font: inherit; font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 650; color: inherit; cursor: pointer;
   background: color-mix(in srgb, currentColor 8%, transparent); border: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
-.hud-age-dispute-btns button[data-age-pick="hud"] { color: #fff; background: var(--hud-accent, #de859f); border-color: transparent; }
+.hud-age-dispute-btns button[data-age-pick="hud"] { color: var(--hud-accent-ink, #fff); background: var(--hud-accent, #de859f); border-color: transparent; }
 @media (hover: hover) and (pointer: fine) { .hud-age-dispute-btns button:hover { filter: brightness(1.1); } }
 
 /* =========================================================================
@@ -9099,6 +9096,12 @@ dialog.hud-avatar-crop {
 .hud-avatar-crop :is(button,input[type=url],input[type=text]) { border-radius: 9px; background: #373240; color: white; border: 1px solid #665e73; padding: 9px; }
 .hud-avatar-crop .hud-portrait-names input { flex: none; width: 100%; box-sizing: border-box; }
 .hud-avatar-crop button { cursor: pointer; }
+/* Картинка человека из самой Таверны: на кнопке видно, что именно встанет. */
+.hud-avatar-crop .hud-ava-card { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; margin-top: 12px; padding: 6px 12px 6px 6px; text-align: start; }
+.hud-avatar-crop .hud-ava-card img { flex: none; width: 34px; height: 34px; border-radius: 50%; object-fit: cover; outline: 1px solid #ffffff1a; outline-offset: -1px; }
+.hud-avatar-crop .hud-ava-card b { min-width: 0; font-weight: inherit; }
+.hud-avatar-crop button:focus-visible { outline: 2px solid #e6b3d6; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .hud-avatar-crop button:not(:disabled):hover { filter: brightness(1.15); } }
 .hud-avatar-crop button:disabled { opacity: .5; }
 .hud-avatar-crop div:last-child button:last-child { background: #784569; }
 .hud-avatar-crop small { display: block; margin: 10px 0; color: #e4d9ef; }

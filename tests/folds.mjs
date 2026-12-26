@@ -52,6 +52,7 @@ for (const с of ['hud-bt-sheet', 'hud-v-tickets', 'hud-overheard', 'hud-dream-c
   проверить(`${с}: сворачивается после трёх записей`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
 for (const с of ['hud-cb-people', 'hud-cb-list'])
   проверить(`${с}: бойцы, раны, оружие и адреналин боя сворачиваются`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
+проверить('hud-knw-line: «Кто знает» сворачивается после трёх кружков', /\.hud-knw-line(?![\w-])/.test(все));
 
 // querySelectorAll с :has в старом WebView бросает ошибку, и не сворачивалось бы ничего.
 проверить('в таблице сворачивания нет :has', !/:has\(/.test(все));

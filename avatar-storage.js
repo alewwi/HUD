@@ -1,5 +1,5 @@
 // Файлы принадлежат текущему пользователю Таверны. Имя не раскрывает бота или персону.
-import { ФАЙЛ, синхронизировать } from './settings-sync.js?v=23.91.20-omega.1';
+import { ФАЙЛ, синхронизировать } from './settings-sync.js?v=23.91.21-omega.1';
 
 const folder = 'TavernOS-HUD-avatars';
 const prefix = '/user/images/' + folder + '/';
@@ -144,13 +144,20 @@ export function перенестиНаборыБота(settings, старый, �
     try { части = JSON.parse(ключ); } catch { continue; }
     if (!Array.isArray(части) || части[0] !== 'bot' || части[1] !== старый) continue;
     const новыйКлюч = JSON.stringify(['bot', новый, ...части.slice(2)]);
-    if (новыйКлюч in наборы) continue;
-    const запись = наборы[ключ];
-    if (запись && typeof запись === 'object') запись.at = Math.max(Date.now(), (Number(запись.at) || 0) + 1);
+    const запись = наборы[ключ], занят = наборы[новыйКлюч];
+    if (!запись || запись.moved || (новыйКлюч in наборы && !занят?.moved)) continue;
+    запись.at = Math.max(Date.now(), (Number(запись.at) || 0) + 1, (Number(занят?.at) || 0) + 1);
     наборы[новыйКлюч] = запись;
-    delete наборы[ключ];
+    // Пустая пометка вместо удаления: иначе слияние настроек (settings-sync.js)
+    // вернёт старый набор из файла или с другого устройства.
+    наборы[ключ] = { at: запись.at, moved: true };
     перенесено++;
   }
+  // «Взять из карточки» хранит адрес карточки в Таверне — он тоже сменился.
+  // Апостроф браузер в адресе кодирует сам, encodeURIComponent — нет.
+  const адрес = файл => '/thumbnail?type=avatar&file=' + encodeURIComponent(файл).replace(/'/g, '%27');
+  const было = адрес(старый), стало = адрес(новый);
+  for (const [obj, key] of slots(settings)) if (obj[key] === было) { obj[key] = стало; перенесено++; }
   return перенесено;
 }
 

@@ -787,7 +787,7 @@
 @media (hover: hover) and (pointer: fine) { .hud-cp-sw button:hover { transform: scale(1.12); outline: none; } }
 .hud-cp-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .hud-cp-actions button { padding: 7px 16px; border-radius: 9px; cursor: pointer; font: inherit; color: inherit; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); }
-.hud-cp-actions .hud-cp-ok { background: var(--hud-accent, #8c5ad2); border-color: transparent; color: #fff; font-weight: 700; }
+.hud-cp-actions .hud-cp-ok { background: var(--hud-accent, #8c5ad2); border-color: transparent; color: var(--hud-accent-ink, #fff); font-weight: 700; }
 .hud-theme-auto-btn { padding: 2px 8px; border-radius: 6px; font-size: .78em; cursor: pointer; color: inherit; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); }
 @media (max-width: 600px) {
   .hud-cp { align-items: flex-end; padding: 8px; }

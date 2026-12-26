@@ -24,6 +24,16 @@
 .hud-cycle .hud-conception-head { flex-wrap: wrap; }
 .hud-cycle .hud-conception-head > b { margin-left: auto; }
 .hud-cycle .hud-cycle-tips li { overflow-wrap: break-word; }
+.hud-cycle .hud-cycle-legend small, .hud-cycle .hud-cyc-legend small { opacity: 1; color: var(--hud-text-muted, #b8a9ad); }
+.hud-cycle .hud-cycle-legend li.is-now small { color: inherit; }
+/* Буквы в кружках «Кто знает» — <i>: иначе их красит цвет курсива Таверны. */
+.hud-knw-line li i.hud-ava-fill { color: var(--hud-text, #eee); }
+.hud-knw-line > .hud-cap-more { flex: 0 0 auto; }
+/* Стиль имён (span, small) задевал и кнопку «Ещё»: стрелка падала на вторую строку. */
+.hud-knw-line > .hud-cap-more:not(.is-open) .to-more, .hud-knw-line > .hud-cap-more.is-open .to-less { display: inline; font-size: inherit; line-height: inherit; }
+.hud-knw-line > .hud-cap-more small { font-size: .92em; color: inherit; }
+.hud-knw-line > .hud-knw-gap:has(+ .is-cap-hid) { display: none; }
+.hud-knw-line li span { display: block; overflow: visible; -webkit-line-clamp: none; }
 @media (max-width: 480px) { .hud-cycle .hud-cycle-tips { padding: 8px 6px; } .hud-cycle .hud-cycle-tips li { grid-template-columns: 13px minmax(0, 1fr); gap: 5px; letter-spacing: -.01em; } }
 
 /* --- Лунный диск --------------------------------------------------------- */
@@ -365,3 +375,44 @@
 /* Подпись-кнопка (пол персонажа) в узкой карточке переносится на две строки: двоеточие держим рядом с ней. */
 .hud-os-card .hud-key:has(> .hud-gender-edit) { display: inline-flex; align-items: baseline; max-width: 100%; }
 .hud-os-card .hud-key > .hud-gender-edit { min-width: 0; text-align: start; }
+/* Узкая карточка: телефон и узкая колонка чата на компьютере. */
+@media (max-width: 600px) {
+  .hud-cycle .hud-cycle-tips::before { content: none; }
+  .hud-cycle .hud-cycle-badge { text-wrap: balance; }
+  .hud-cycle .hud-cyc-legend { letter-spacing: -.02em; }
+  .hud-cycle .hud-cyc-legend small { white-space: nowrap; }
+  /* «Кто знает» — ровной сеткой (на телефоне по двое); чёрточки-связки в столбце указывали бы в пустоту. */
+  .hud-knw-line { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px 4px; }
+  .hud-knw-line > li { min-width: 0; max-width: none; }
+  .hud-knw-line > :is(.is-none, .hud-cap-more) { grid-column: 1 / -1; }
+  .hud-os-card .hud-knw-line > .hud-cap-more { padding-inline: 8px; white-space: nowrap; }
+  .hud-knw-line > li.is-none { align-items: flex-start; }
+  .hud-knw-line > .hud-knw-gap, .hud-knw-line > li.is-knows + li.is-knows::before { display: none; }
+  .hud-cycle .hud-cycle-legend li { letter-spacing: -.025em; }
+  .hud-cycle .hud-cyc-phases li { gap: 6px; letter-spacing: -.02em; }
+  .hud-cycle .hud-cyc-phases li > :last-child { white-space: nowrap; }
+  .hud-cyc-cal .c.fert::after { bottom: 0; width: 3px; height: 3px; }
+  .hud-os-card.hud-os-card .hud-key:has(> .hud-gender-edit) { column-gap: 1px; }
+  .hud-os-card.hud-os-card .hud-key > .hud-gender-edit { min-width: min-content; letter-spacing: 0; }
+}
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) {
+  .hud-cycle .hud-cycle-tips::before { content: none; }
+  .hud-cycle .hud-cycle-badge { text-wrap: balance; }
+  .hud-cycle .hud-cyc-legend { letter-spacing: -.02em; }
+  .hud-cycle .hud-cyc-legend small { white-space: nowrap; }
+  /* «Кто знает» — ровной сеткой (на телефоне по двое); чёрточки-связки в столбце указывали бы в пустоту. */
+  .hud-knw-line { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px 4px; }
+  .hud-knw-line > li { min-width: 0; max-width: none; }
+  .hud-knw-line > :is(.is-none, .hud-cap-more) { grid-column: 1 / -1; }
+  .hud-os-card .hud-knw-line > .hud-cap-more { padding-inline: 8px; white-space: nowrap; }
+  .hud-knw-line > li.is-none { align-items: flex-start; }
+  .hud-knw-line > .hud-knw-gap, .hud-knw-line > li.is-knows + li.is-knows::before { display: none; }
+  .hud-cycle .hud-cycle-legend li { letter-spacing: -.025em; }
+  .hud-cycle .hud-cyc-phases li { gap: 6px; letter-spacing: -.02em; }
+  .hud-cycle .hud-cyc-phases li > :last-child { white-space: nowrap; }
+  .hud-cyc-cal .c.fert::after { bottom: 0; width: 3px; height: 3px; }
+  .hud-os-card.hud-os-card .hud-key:has(> .hud-gender-edit) { column-gap: 1px; }
+  .hud-os-card.hud-os-card .hud-key > .hud-gender-edit { min-width: min-content; letter-spacing: 0; }
+} }
+/* cq ↑ */

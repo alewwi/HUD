@@ -1046,7 +1046,13 @@ export const settings = createDefaultSettings();
 // Файл карточки устойчив к переименованию и сортировке. В группе один набор NPC.
 // До подключения Таверны (в том числе в воркере) передаются обычные поля.
 let ботАватарок = '', персонаАватарок = '', текущийНабор;
+// Чьё общее фото прежних версий (общееФотоЕго). Список персон — живой объект
+// Таверны: новую, удалённую и переименованную персону видно сразу.
+let пользовательST = null, файлПерсоны = '', имяИгрока = '';
 export function выбратьНаборАватарок(ctx, файл) {
+  пользовательST = ctx?.powerUserSettings || null;
+  файлПерсоны = файл || '';
+  имяИгрока = ctx?.name1 || '';
   const c = ctx?.characters?.[ctx.characterId];
   const бот = ctx?.groupId != null && ctx.groupId !== '' ? ['group', ctx.groupId]
     : c?.avatar && c.avatar !== 'none' ? ['bot', c.avatar]
@@ -1069,7 +1075,22 @@ const ПОЛЯ_ИГРОКА = ['avatarUserImg', 'avatarUserNames'];
 // Общая строка → её копия в наборе: правка по старой ссылке попадёт в копию.
 const копииСтрок = new WeakMap();
 const общиеСтроки = () => Array.isArray(settings.avatarOverrides) ? settings.avatarOverrides : пустыеПортреты;
-const общаяСтрока = поле => typeof settings[поле] === 'string' ? settings[поле] : '';
+// Общее фото игрока осталось от времени, когда оно было одно на всех. Персон
+// несколько — показываем его только той, чьё имя у него записано: иначе все
+// персоны ходили с одним чужим лицом вместо своей картинки из Таверны.
+const имяЛица = s => String(s || '').normalize('NFKC').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+const именаОбщего = () => String(settings.avatarUserNames || '').split(/[,;\n]/).map(имяЛица).filter(Boolean);
+// Персона Таверны по умолчанию: пока её не назвали по-своему, в счёт не идёт.
+const ЗАПАСНАЯ_ПЕРСОНА = /^\s*(?:user|you|\[unnamed persona\])?\s*$/i;
+function общееФотоЕго() {
+  const персоны = пользовательST?.personas;
+  if (!персоны || typeof персоны !== 'object' || Object.entries(персоны).filter(([ф, имя]) => ф !== 'user-default.png' || !ЗАПАСНАЯ_ПЕРСОНА.test(имя)).length < 2) return true;
+  const имя = имяЛица(персоны[файлПерсоны] || имяИгрока);
+  return !!имя && именаОбщего().some(n => n === имя || ((!n.includes(' ') || !имя.includes(' ')) && n.split(' ')[0] === имя.split(' ')[0]));
+}
+/** На общем фото записано имя другой персоны: копировать его этой незачем. */
+export const общееФотоЧужое = () => именаОбщего().length > 0 && !общееФотоЕго();
+const общаяСтрока = поле => settings[поле] && typeof settings[поле] === 'string' && (!ПОЛЯ_ИГРОКА.includes(поле) || общееФотоЕго()) ? settings[поле] : '';
 function засеять(запись, поля) {
   for (const поле of поля) {
     if (запись[поле] !== undefined && запись[поле] !== null) continue;
@@ -1092,6 +1113,7 @@ export function наборАватарок() {
   // не должна побеждать более новую правку с другого устройства.
   const правка = (id, поля) => {
     const запись = засеять(наборы[id] ??= {}, поля);
+    delete запись.moved; // под прежним именем завели нового бота
     запись.at = Math.max(Date.now(), (Number(запись.at) || 0) + 1);
     return запись;
   };

@@ -10,10 +10,10 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.91.20-omega.1';
-import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.91.20-omega.1';
-import { getSafeUserName, escapeHtml, адресДляCss, flattenFieldValue } from './utils.js?v=23.91.20-omega.1';
-import { namesLikelySame } from './names.js?v=23.91.20-omega.1';
+import { нужноПолноеИмя } from './korean-names.js?v=23.91.21-omega.1';
+import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.91.21-omega.1';
+import { getSafeUserName, escapeHtml, адресДляCss, flattenFieldValue } from './utils.js?v=23.91.21-omega.1';
+import { namesLikelySame } from './names.js?v=23.91.21-omega.1';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.
@@ -624,6 +624,25 @@ export function getAvatarUrl(characterName, isPrimary = false, персонаж 
 export function getUserAvatarUrl() {
   // Закреплённая вручную аватарка игрока перекрывает автоопределение.
   if (живоеФото(наборАватарок().avatarUserImg)) return наборАватарок().avatarUserImg;
+  return фотоПерсоны();
+}
+
+/**
+ * Картинка из самой Таверны, мимо ручных портретов: персона игрока или карточка
+ * персонажа. Для кнопки «Взять из карточки» (avatar-crop.js). Адрес — без имени
+ * сервера: на телефоне и на компьютере он разный. Нет картинки — пустая строка.
+ */
+export function фотоИзТаверны(name, игрок, главный = false) {
+  const url = String((игрок ? фотоПерсоны() : resolveAvatarUrl(name, главный)?.url) || '');
+  if (!url || !облегчаемыйАдрес(url)) return '';
+  try {
+    const u = new URL(url, location.href);
+    if (u.searchParams.has('t')) u.searchParams.delete('t');
+    return u.origin === new URL(location.href).origin ? u.pathname + u.search : u.href;
+  } catch (_) { return url; }
+}
+
+function фотоПерсоны() {
   const годный = (src) => src && !src.includes('undefined') && !/(^|\/)none$/.test(src) ? src : null;
   const изУзла = (el) => el && годный(el.src || (el.style && el.style.backgroundImage ? el.style.backgroundImage.replace(/url\(['"]?|['"]?\)/g, '') : ''));
   try {
