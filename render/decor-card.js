@@ -9,9 +9,9 @@
 // Словари ищут целые слова: «завтрак» — не «завтра», «рубашка» — не рубли.
 // Оформление — css/decor-card.css.
 
-import { ИКОНКИ } from './view-icons.js?v=23.91.21';
-import { разобратьОблик, ЦВЕТА_ВОЛОС, ТОНА_КОЖИ } from './look.js?v=23.91.21';
-import { выборЗапасных } from './decor-body.js?v=23.91.21';
+import { ИКОНКИ } from './view-icons.js?v=23.91.22';
+import { разобратьОблик, ЦВЕТА_ВОЛОС, ТОНА_КОЖИ } from './look.js?v=23.91.22';
+import { выборЗапасных } from './decor-body.js?v=23.91.22';
 
 const ф = (n) => (Math.round(n * 10) / 10).toString();
 let счёт = 0;
@@ -252,9 +252,10 @@ export const СТРЕЛКИ_ПОВОРОТА = '<svg class="chev" viewBox="0 0 4
 
 /* ============================== ПОДТЕКСТ ================================= */
 
-/** Подтекст: под листом кальки — вторая, приоткрытая страница, закладка сбоку. */
-export const междуСтрок = (html, класс) => `<span class="${класс} hud-dk-sub"><span class="tx">${html}</span><i class="under" aria-hidden="true"></i><i class="sheet" aria-hidden="true"></i><i class="peel" aria-hidden="true"></i>`
-  + `<svg class="mark" viewBox="0 0 12 34" aria-hidden="true"><path class="r" d="M0 0H12V33L6 27L0 33Z"/><path class="s" d="M2.500 0V28.500M9.500 0V28.500"/></svg></span>`;
+/** Подтекст: айсберг сбоку — над водой сказанное, под водой то, о чём молчат. */
+export const междуСтрок = (html, класс) => `<span class="${класс} hud-dk-sub"><span class="tx">${html}</span><svg class="berg" viewBox="0 0 32 32" aria-hidden="true">`
+  + '<path class="sea" d="M0 12.500Q4 10.800 8 12.500T16 12.500T24 12.500T32 12.500V25A7 7 0 0 1 25 32H7A7 7 0 0 1 0 25Z"/><g class="ice"><path class="deep" d="M8.600 12.500H24L27.600 16.800L26 21L22 23.200L20.300 27L15.800 29.500L13 25.400L8.200 23L6.600 19.400L4.200 16.400Z"/>'
+  + '<path class="tip" d="M9 12.500L11 8.600L13.400 7.400L16.400 1.600L19.600 5.400L21 9L23.600 12.500Z"/></g></svg></span>';
 
 /* =============================== РЕПЛИКИ ================================= */
 

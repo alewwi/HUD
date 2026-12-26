@@ -17,9 +17,9 @@
 // в кодах (hud-snapshot.js, HUDвКодах).
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { namesLikelySame } from './names.js?v=23.91.21';
-import { блокКакБыл } from './hud-block.js?v=23.91.21';
-import { людиHUD, безЛюдей, строкаИгрока, группыОтИгрока } from './faction-groups.js?v=23.91.21';
+import { namesLikelySame } from './names.js?v=23.91.22';
+import { блокКакБыл } from './hud-block.js?v=23.91.22';
+import { людиHUD, безЛюдей, строкаИгрока, группыОтИгрока } from './faction-groups.js?v=23.91.22';
 
 export const NC = /^\s*(?:nc(?:\s*\((?:no change|unchanged)\))?|n\/c|no change|unchanged)\s*\.?\s*$/i;
 export const ПОЛЯ_NC = ['Ap', 'C', 'Kn', 'Ft', 'NG', 'SxL'];
