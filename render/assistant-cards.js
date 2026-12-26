@@ -5,14 +5,14 @@
 // текст можно поправить прямо здесь. Что и куда записать — assistant-lore.js и
 // assistant-memory.js; тонкие настройки записи — assistant-lore-fine.js.
 
-import { т } from '../i18n.js?v=23.91.23';
-import * as Лор from '../assistant-lore.js?v=23.91.23';
-import * as Тонко from '../assistant-lore-fine.js?v=23.91.23';
-import * as Память from '../assistant-memory.js?v=23.91.23';
-import * as Фото from '../assistant-photo.js?v=23.91.23';
-import * as Чат from '../assistant-messages.js?v=23.91.23';
-import { нажатьУСнимка } from '../phone-image-gen.js?v=23.91.23';
-import { эл, чужой, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.91.23';
+import { т } from '../i18n.js?v=23.91.24';
+import * as Лор from '../assistant-lore.js?v=23.91.24';
+import * as Тонко from '../assistant-lore-fine.js?v=23.91.24';
+import * as Память from '../assistant-memory.js?v=23.91.24';
+import * as Фото from '../assistant-photo.js?v=23.91.24';
+import * as Чат from '../assistant-messages.js?v=23.91.24';
+import { нажатьУСнимка } from '../phone-image-gen.js?v=23.91.24';
+import { эл, чужой, кнопка, ЗНАЧКИ } from './assistant-parts.js?v=23.91.24';
 
 /* --- Чем один текст отличается от другого -------------------------------------------------------- */
 

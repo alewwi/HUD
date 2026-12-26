@@ -21,12 +21,12 @@
 // — Цена блока: сколько токенов он добавляет к инструкции HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings, defaultSettings } from './settings.js?v=23.91.23';
-import { escapeHtml } from './utils.js?v=23.91.23';
-import { оценкаТокенов, коротко } from './token-budget.js?v=23.91.23';
-import { т } from './i18n.js?v=23.91.23';
-import { выборСводки } from './summary-fields.js?v=23.91.23';
-import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.91.23';
+import { settings, defaultSettings } from './settings.js?v=23.91.24';
+import { escapeHtml } from './utils.js?v=23.91.24';
+import { оценкаТокенов, коротко } from './token-budget.js?v=23.91.24';
+import { т } from './i18n.js?v=23.91.24';
+import { выборСводки } from './summary-fields.js?v=23.91.24';
+import { подключитьДружелюбие, показатьЦеныДружелюбия, обновитьДружелюбие, повод, заполнитьПодробно, подписатьПодробно, точки, разметкаПомощи } from './settings-friendly.js?v=23.91.24';
 
 // --- Какой HUD -----------------------------------------------------------------
 // [ключ, поле в панели, лёгкий, обычный, полный]. Всё, что HUD пишет или ведёт,
@@ -338,7 +338,7 @@ export const ЗАВИСИМЫЕ = [
   ['hud-powers-mana', 'hud-enable-bodystate', 0], ['hud-med-mounts', 'hud-enable-companions', 0],
   ['hud-date-prep', 'hud-enable-invites', 0],
   ['hud-trust-permit', 'hud-trust-locks', 0], ['hud-trust-mode', 'hud-trust-pace', 0], ['hud-trust-cold', 'hud-trust-pace', 0],
-  ...['hud-enable-intimacy-extras', 'hud-enable-intimacy-cues', 'hud-first-time', 'hud-enable-tempo', 'hud-enable-underwear'].map(id => [id, 'hud-nsfw-prompt', 0]),
+  ...['hud-enable-intimacy-extras', 'hud-enable-intimacy-cues', 'hud-first-time', 'hud-enable-tempo', 'hud-enable-underwear', 'hud-cues-offscene'].map(id => [id, 'hud-nsfw-prompt', 0]),
   ['hud-virtualize', 'hud-performance-mode', 1],
   ['hud-music-source', 'hud-music-player', 1], ['hud-music-search-ne', 'hud-music-verify', 1], ['hud-music-search-qq', 'hud-music-verify', 1],
   ...['hud-music-auto', 'hud-music-profile', 'hud-music-timeout', 'hud-music-tokens', 'hud-music-medieval', 'hud-music-style', 'hud-music-player', 'hud-music-verify', 'hud-music-line'].map(id => [id, 'hud-music-enable', 0]),
@@ -557,7 +557,7 @@ const переходы = new WeakMap();
 async function ещёСовпадения(корень, слова, список, итог, найдено) {
   const связь = переходы.get(корень);
   if (!связь) return;
-  const [кат, деревья] = await Promise.all([import('./assistant-settings.js?v=23.91.23'), import('./settings-deep.js?v=23.91.23')]);
+  const [кат, деревья] = await Promise.all([import('./assistant-settings.js?v=23.91.24'), import('./settings-deep.js?v=23.91.24')]);
   if (!список.isConnected) return;
   деревья.собратьДеревья();
   const элементы = new Map();

@@ -21,41 +21,41 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { settings } from './settings.js?v=23.91.23';
-import { английский } from './i18n.js?v=23.91.23';
-import { flattenFieldValue, имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.23';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.91.23';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.91.23';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.91.23';
-import { заметкиКубика } from './render/notice-dice.js?v=23.91.23';
-import { истокПриметы } from './cue-sources.js?v=23.91.23';
-import { статусОбещания } from './hud-expand.js?v=23.91.23';
-import { полеВкл } from './deep-fields.js?v=23.91.23';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.91.23';
-import { namesLikelySame } from './names.js?v=23.91.23';
-import { датаИзТекста, дм } from './render/conception.js?v=23.91.23';
-import { срокНити, моментСцены, ключиНити } from './render/thread-due.js?v=23.91.23';
-import { разборХода } from './render/carryover.js?v=23.91.23';
-import { напоминанияКошельков } from './render/bank-feed.js?v=23.91.23';
-import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.91.23';
-import { праздникиГода } from './render/holidays.js?v=23.91.23';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.91.23';
-import { заметкаМеста } from './render/place-lore.js?v=23.91.23';
-import { заметкаПоста } from './render/almanac.js?v=23.91.23';
-import { заметкаСил } from './render/powers.js?v=23.91.23';
-import { спор, спрашивать, заметкаСпоров, поправкиОтвета } from './disputes.js?v=23.91.23';
-import { былОтвет, тотЖеКруг } from './reply-target.js?v=23.91.23';
-import { веществаЧеловека } from './body-cues.js?v=23.91.23';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.91.23';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.91.23';
-import { правкаПоля } from './player-edits.js?v=23.91.23';
+import { settings } from './settings.js?v=23.91.24';
+import { английский } from './i18n.js?v=23.91.24';
+import { flattenFieldValue, имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.24';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.91.24';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.91.24';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.91.24';
+import { заметкиКубика } from './render/notice-dice.js?v=23.91.24';
+import { истокПриметы } from './cue-sources.js?v=23.91.24';
+import { статусОбещания } from './hud-expand.js?v=23.91.24';
+import { полеВкл } from './deep-fields.js?v=23.91.24';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.91.24';
+import { namesLikelySame } from './names.js?v=23.91.24';
+import { датаИзТекста, дм } from './render/conception.js?v=23.91.24';
+import { срокНити, моментСцены, ключиНити } from './render/thread-due.js?v=23.91.24';
+import { разборХода, чертыИзПрошлого } from './render/carryover.js?v=23.91.24';
+import { напоминанияКошельков } from './render/bank-feed.js?v=23.91.24';
+import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.91.24';
+import { праздникиГода } from './render/holidays.js?v=23.91.24';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.91.24';
+import { заметкаМеста } from './render/place-lore.js?v=23.91.24';
+import { заметкаПоста } from './render/almanac.js?v=23.91.24';
+import { заметкаСил } from './render/powers.js?v=23.91.24';
+import { спор, спрашивать, заметкаСпоров, поправкиОтвета } from './disputes.js?v=23.91.24';
+import { былОтвет, тотЖеКруг } from './reply-target.js?v=23.91.24';
+import { веществаЧеловека, режимВнеСцены } from './body-cues.js?v=23.91.24';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.91.24';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.91.24';
+import { правкаПоля } from './player-edits.js?v=23.91.24';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.91.23';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.91.23';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.91.23';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.91.23';
-import { малышиСцены, приметыМалыша, приметыРодителя, строкаУмений, строкаЗаКадром } from './kid-notes.js?v=23.91.23';
-import { вехиСюжета } from './render/milestones.js?v=23.91.23';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.91.24';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.91.24';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.91.24';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.91.24';
+import { малышиСцены, приметыМалыша, приметыРодителя, строкаУмений, строкаЗаКадром } from './kid-notes.js?v=23.91.24';
+import { вехиСюжета } from './render/milestones.js?v=23.91.24';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -729,6 +729,24 @@ function людиСнимка(снимок, имяИгрока) {
   if (снимок?.us && typeof снимок.us === 'object') люди.unshift({ имя: имяИгрока, з: снимок.us, игрок: true });
   return люди;
 }
+// Кинки и фетиши — устойчивые черты. Вне близости в «Авто» модель их не пишет,
+// и в прошлом HUD их нет: берём из последнего хода, где они были (как карточка,
+// render/carryover.js). Снимок не меняем — у человека своя копия записи.
+const ЧЕРТЫ_ДЕТАЛЕЙ = [['Kn', 'Кинк'], ['Ft', 'Фетиш']];
+const пустаяЧерта = (v) => { const s = String(flattenFieldValue(v) ?? '').trim(); return !s || /^(?:empty|none|null|nc|нет|пусто|—|-)$/iu.test(s); };
+function сЧертамиИзПрошлого(люди, цель, чат) {
+  if (!Array.isArray(чат)) return люди;
+  return люди.map(ч => {
+    if (ч.игрок) return ч;
+    const нет = ЧЕРТЫ_ДЕТАЛЕЙ.filter(([к]) => пустаяЧерта(ч.з[к]));
+    if (!нет.length) return ч;
+    let найдено = {};
+    try { найдено = чертыИзПрошлого(ч.имя, нет.map(([, п]) => п), цель, чат); } catch (_) { найдено = {}; }
+    const з = { ...ч.з };
+    for (const [к, п] of нет) if (найдено[п] !== undefined && !пустаяЧерта(найдено[п])) з[к] = найдено[п];
+    return Object.keys(з).length === Object.keys(ч.з).length && нет.every(([к]) => з[к] === ч.з[к]) ? ч : { ...ч, з };
+  });
+}
 // Первый раз (body-cues.js → first, firstafter). Девственность видна в
 // снимке до сцены (SxC: 0) или в её начале; модель может переписать SxC на 1
 // уже в первом ходе сцены — поэтому помним, что в прошлом снимке опыта не было.
@@ -953,7 +971,7 @@ function безУслугДома(чат, цель) {
   try { return отключенияДомов(чат, цель).filter(д => д.список.length); } catch (_) { return []; }
 }
 /** Живые детали включены хоть в одной группе. */
-const деталиВкл = () => (вкл('enableBodyCues') && ['cue', 'cueu', 'cuep', 'cuepu', 'cuk', 'cuku', 'cuh', 'cuhu'].some(нота)) || (вкл('enableIntimacyCues') && (нота('cx') || нота('cxu'))) || (вкл('enableScars') && нота('scar'));
+const деталиВкл = () => (вкл('enableBodyCues') && ['cue', 'cueu', 'cuep', 'cuepu', 'cuk', 'cuku', 'cuh', 'cuhu'].some(нота)) || (вкл('enableIntimacyCues') && (нота('cx') || нота('cxu'))) || (режимВнеСцены() !== 'off' && (нота('cx') || нота('cxu'))) || (вкл('enableScars') && нота('scar'));
 /** Живые детали последнего запроса и почему они: { текст, причины } или null. */
 export function причиныДеталей() {
   const к = хранилище()?.разовые?.детали;
@@ -972,7 +990,7 @@ function заметкаДеталей(х, снимок, цель, имяИгро
     }
     return кэш.текст;
   }
-  const люди = людиСнимка(снимок, имяИгрока);
+  const люди = сЧертамиИзПрошлого(людиСнимка(снимок, имяИгрока), цель, Array.isArray(чат) ? чат : контекст()?.chat);
   const дата = датаИзТекста(снимок?.sc?.Dt);
   // Ход, из которого снимок, — по нему смотрим правки игрока в ✎ (player-edits.js).
   const чатПравок = Array.isArray(чат) ? чат : контекст()?.chat;
@@ -1042,7 +1060,10 @@ function заметкаДеталей(х, снимок, цель, имяИгро
     return строка ? { строка, пик } : null;
   };
   const тугостьУ = (с) => { const п = пары.find(п => п.чей === с.имя); return п ? ощущения.get(п).тугость : null; };
-  const общее = общееСцены(снимок, люди, { бой, nsfw, недавноБыло, размер, тугостьУ,
+  // Проза двух последних сообщений без HUD — для кинка вне близости (body-cues.js).
+  let прозаХода = null;
+  const проза = () => (прозаХода ??= (Array.isArray(чат) ? чат.slice(Math.max(0, цель - 2), цель) : []).filter(м => м && !м.is_system).map(м => текстБезHUD(String(м.mes ?? ''))).join('\n'));
+  const общее = общееСцены(снимок, люди, { бой, nsfw, недавноБыло, размер, тугостьУ, дети, проза,
     первый: (с) => х.детали[`${с.имя}|@первый`] || null, первыйБыл: (с) => х.детали[`${с.имя}|@первыйБыл`] || null });
   // Откат после стимулятора: 2 — первые ответы после выведения (или откат уже
   // записан в Ill), 1 — дальше, до ОТВЕТОВ_ОТКАТА и не дольше полутора суток.

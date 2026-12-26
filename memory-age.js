@@ -13,13 +13,13 @@
 // попадают — hud-expand.js снимает их, если модель всё-таки их переписала.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { разобратьХод } from './render/carryover.js?v=23.91.23';
-import { parseSceneDate } from './history-analyzer.js?v=23.91.23';
-import { времяХода } from './story-time.js?v=23.91.23';
-import { переносыДат, естьДата } from './date-moves.js?v=23.91.23';
-import { чистыйСписокПамяти, безМетки, безДавности } from './hud-expand.js?v=23.91.23';
+import { разобратьХод } from './render/carryover.js?v=23.91.24';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.24';
+import { времяХода } from './story-time.js?v=23.91.24';
+import { переносыДат, естьДата } from './date-moves.js?v=23.91.24';
+import { чистыйСписокПамяти, безМетки, безДавности } from './hud-expand.js?v=23.91.24';
 
-export { МЕТКА_ЗАПИСИ, безМетки, безДавности } from './hud-expand.js?v=23.91.23';
+export { МЕТКА_ЗАПИСИ, безМетки, безДавности } from './hud-expand.js?v=23.91.24';
 
 const ДЕНЬ = 864e5;
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);

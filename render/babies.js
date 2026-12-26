@@ -15,18 +15,18 @@
 // Оформление — детское: у девочек бантики и куколки, у мальчиков машинки и
 // динозавры (css/family.css).
 
-import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.23'; import { гдеПравка } from '../edit-mark.js?v=23.91.23';
-import { английский } from '../i18n.js?v=23.91.23';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.23';
-import { settings } from '../settings.js?v=23.91.23';
-import { роды, деньРодов, малышиБезРодов, деньРожденияМалыша, поправитьДатуРодов, дм, спорВозраста, забытьСпорВозраста, решитьСпорВозраста } from './conception.js?v=23.91.23';
-import { часовМежду } from './fertility.js?v=23.91.23';
-import { buildCharacterHTML } from './character.js?v=23.91.23';
-import { видСемьи, видТрекера, видУхода, подсказкаВехи, ближайшаяВеха, памятныеВехи, правкаВехи } from './family-views.js?v=23.91.23';
-import { тропаY, тропинка, рисунокУхода, раздача, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.23';
-import { состояниеВех, учестьВехиОтвета, разобратьВехи, говорит, вехиСюжета } from './milestones.js?v=23.91.23';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.24'; import { гдеПравка } from '../edit-mark.js?v=23.91.24';
+import { английский } from '../i18n.js?v=23.91.24';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.24';
+import { settings } from '../settings.js?v=23.91.24';
+import { роды, деньРодов, малышиБезРодов, деньРожденияМалыша, поправитьДатуРодов, дм, спорВозраста, забытьСпорВозраста, решитьСпорВозраста } from './conception.js?v=23.91.24';
+import { часовМежду } from './fertility.js?v=23.91.24';
+import { buildCharacterHTML } from './character.js?v=23.91.24';
+import { видСемьи, видТрекера, видУхода, подсказкаВехи, ближайшаяВеха, памятныеВехи, правкаВехи } from './family-views.js?v=23.91.24';
+import { тропаY, тропинка, рисунокУхода, раздача, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.24';
+import { состояниеВех, учестьВехиОтвета, разобратьВехи, говорит, вехиСюжета } from './milestones.js?v=23.91.24';
 // Сами вехи и их сроки — в milestones.js; старые адреса живы.
-export { ВЕХИ, срокВехи, говорит } from './milestones.js?v=23.91.23';
+export { ВЕХИ, срокВехи, говорит } from './milestones.js?v=23.91.24';
 
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто)$/i.test(String(v).trim());
 const текст = (о, к) => снятьЗаглушки(flattenFieldValue(о && о[к]));

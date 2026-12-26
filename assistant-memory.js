@@ -6,9 +6,9 @@
 //
 // Предлагает запись и сам ассистент — карточкой; решает игрок.
 
-import { settings } from './settings.js?v=23.91.23';
-import { т } from './i18n.js?v=23.91.23';
-import { записатьВЖурнал, новыйId, строкой } from './assistant-log.js?v=23.91.23';
+import { settings } from './settings.js?v=23.91.24';
+import { т } from './i18n.js?v=23.91.24';
+import { записатьВЖурнал, новыйId, строкой } from './assistant-log.js?v=23.91.24';
 
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const копия = (v) => JSON.parse(JSON.stringify(v));

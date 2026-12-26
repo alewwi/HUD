@@ -9,8 +9,8 @@
 // детали»: Реже / Обычно / Чаще и «Своё». Свои числа — в раскрывающемся
 // блоке, как «Свои ступени» у доверия; поменяли число — режим «Своё».
 
-import { settings } from './settings.js?v=23.91.23';
-import { ЧАСТОТЫ_ДЕТАЛЕЙ, частотаДеталей } from './turn-notes.js?v=23.91.23';
+import { settings } from './settings.js?v=23.91.24';
+import { ЧАСТОТЫ_ДЕТАЛЕЙ, частотаДеталей } from './turn-notes.js?v=23.91.24';
 
 const РЕЖИМЫ = [
   ['rare', 'Реже', 'примета раз в 4–5 ответов, одна и та же — раз в 10 ответов'],
@@ -40,6 +40,52 @@ export function разметкаЧастоты() {
       <div class="hud-tst-set-btns"><button type="button" class="menu_button" id="hud-cue-rate-reset" title="Вернуть «Обычно»">Как было</button></div>
     </details>
   </div>`;
+}
+
+// Кинки и фетиши вне близости (body-cues.js → режимВнеСцены): что из Kn и Ft
+// живые детали подсказывают модели и без сцены. Выбран — тот; не выбран —
+// при «Всегда» — кинки и фетиши, иначе ничего (body-cues.js → режимВнеСцены).
+const ВНЕ_СЦЕНЫ = [
+  ['off', 'Выключено', 'вне сцены про кинки и фетиши модели ничего не уходит'],
+  ['both', 'Кинки и фетиши', 'реакция на фетиш в кадре и на кинк, к которому идёт дело'],
+  ['kinks', 'Только кинки', 'реакция на кинк, к которому идёт дело, — только рядом с тем, к кому тянет'],
+  ['fetishes', 'Только фетиши', 'реакция на фетиш в кадре: на одежде взрослого рядом или в обстановке'],
+];
+const режимВне = (nsfw = settings.nsfwPrompt) => (ВНЕ_СЦЕНЫ.some(([к]) => к === settings.cuesOffScene) ? settings.cuesOffScene : nsfw === 'always' ? 'both' :'off');
+
+/** Список «Кинки и фетиши вне сцены» под частотой живых деталей. */
+export function разметкаВнеСцены() {
+  return `<div class="hud-tst-set hud-cue-offscene" id="hud-cue-offscene-box"${settings.enableBodyCues === false ? ' hidden' : ''}>
+    <label class="hud-set-check" title="Как живая деталь: одна строка «покажи реакцию героя на фетиш или кинк в его характере», без готовых примеров, в общей частоте и с паузой повтора. Только взрослые и только между взрослыми; на родню — никогда; при детях рядом фетиш на обстановку не срабатывает.">🔥 Кинки и фетиши вне сцены: <select id="hud-cues-offscene" class="hud-set-select">
+      ${ВНЕ_СЦЕНЫ.map(([к, имя]) => `<option value="${к}"${режимВне() === к ? ' selected' : ''}>${имя}</option>`).join('')}
+    </select></label>
+    <div class="hud-set-note">${ВНЕ_СЦЕНЫ.map(([к, , о]) => `<span data-cue-offscene-about="${к}"${режимВне() === к ? '' : ' hidden'}>${о[0].toUpperCase() + о.slice(1)}.</span>`).join('')}
+      <span>Работает так же, как живые детали, но вне NSFW-сцены.</span>
+      <span class="hud-cue-offscene-never"${settings.nsfwPrompt === 'never' ? '' : ' hidden'}>Не работает: в «Части про близость» выбрано «Никогда».</span></div>
+  </div>`;
+}
+
+/** Обработчики списка «вне сцены»; основа — saveSettings. */
+export function привязатьВнеСцены(основа) {
+  const коробка = document.getElementById('hud-cue-offscene-box');
+  if (!коробка) return;
+  const выбор = document.getElementById('hud-cues-offscene');
+  // nsfw — значение списка «Часть про близость»: его обработчик в settings-ui.js
+  // пишет настройку позже этого.
+  const показать = (nsfw = settings.nsfwPrompt) => {
+    коробка.querySelectorAll('[data-cue-offscene-about]').forEach(с => { с.hidden = с.dataset.cueOffsceneAbout !== режимВне(nsfw); });
+    const никогда = коробка.querySelector('.hud-cue-offscene-never');
+    if (никогда) никогда.hidden = nsfw !== 'never';
+  };
+  выбор?.addEventListener('change', () => {
+    settings.cuesOffScene = ВНЕ_СЦЕНЫ.some(([к]) => к === выбор.value) ? выбор.value : 'off';
+    показать();
+    основа.saveSettings();
+  });
+  // «Никогда» и «Всегда» меняют пометку и то, что видно, пока список не выбран.
+  document.getElementById('hud-nsfw-prompt')?.addEventListener('change', (e) => { if (выбор) выбор.value = режимВне(e.target.value); показать(e.target.value); });
+  // Без живых деталей работать не с чем — список прячется.
+  document.getElementById('hud-enable-cues')?.addEventListener('change', (e) => { коробка.hidden = !e.target.checked; });
 }
 
 /** Обработчики; основа — saveSettings. */

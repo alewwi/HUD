@@ -4,6 +4,17 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.24 — 2026-12-26
+
+- New: a “🔥 Kinks and fetishes outside the scene” list in “Living details”: off, kinks and fetishes, kinks only or fetishes only. Like living details, the model gets one line “show the character’s reaction in their own character”, with no ready-made examples, at the same frequency and with the same pause between repeats, but also outside an NSFW scene. The list is shown while living details are on. When the intimacy part is set to “Never”, it is greyed out and marked “not working”. It works with “Auto” and does not pull in the NSFW part of the prompt.
+- New: a fetish says who wears the thing and who that person is to the character: “wife”, “neighbour”, “a stranger”. The model decides the rest. An off-scene kink fires only when the text heads towards it and someone the character is drawn to is nearby: a husband, a wife, a beloved, an ex.
+- New: with “Auto”, kinks and fetishes are taken from the last turn that had them. Outside intimacy the model does not write them into the HUD, so the cue almost never fired before. Fields the player cleared with the pencil and turns from another time branch are skipped.
+- New: safety. Only adults react, and only to adults; with no age written there is no off-scene detail. Never towards family (parents, children, brothers and sisters, cousins). Step, adoptive and sworn relatives, guardians and wards, brothers in arms and other “by …” relations follow the usual rules, while a half-brother by mother or by blood is family. Children’s clothes are never looked at. With children around, a fetish in the setting does not fire and a kink is marked “children are around”. A baby still in the womb (“kicking”, “30 weeks”) does not count as a child in the scene.
+- New: family tree decisions win over the text. Answering “not family” to the tree’s question about an aunt or uncle, or removing a link in the tree, makes them not family. A manual “brother” or “mother” link is family, “husband” or “wife” is a couple, and the label comes from the tree: “wife”, not “neighbour” from the text. With the tree switched off, its decisions do not apply.
+- Changed: family and couples are read by the main word of a role. “Father’s friend”, “brother’s wife”, “wife’s sister”, “godfather”, “like a sister” and “mother of the twins” are not family, while “dearly loved son”, “brother’s daughter” and “mum’s sister” are. “Partner and friend”, “business partner” and “a girl from the bar” are not a couple, while “my man” is. “Relations” are read the way the graph reads them: “|”, new lines, lists and “Vera — wife”. “Pretty neighbour” and “attractive” no longer count as attraction.
+- Changed: while the list is not chosen, “Always” sends kinks and fetishes outside a scene (before, only fetishes), and “Auto” sends nothing.
+- Fixed: the fetish cue no longer looks at the clothes of everyone in the scene, children and people elsewhere included.
+
 ## 23.91.23 — 2026-12-26
 
 - Fixed: “Wounds and fights” in “Daily life” shows only wounds. Fainting, insomnia, a sore throat and old scars no longer go there and no longer get notes such as “hinders: light, reading”. They stay in “Illnesses”.
