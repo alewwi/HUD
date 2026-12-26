@@ -10,12 +10,12 @@
 // сверх прежнего. Оформление — css/family-views.css; движение — только под
 // курсором или после касания.
 
-import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.23-omega.1';
-import { фотоПоИмени } from '../avatars.js?v=23.91.23-omega.1';
-import { гдеПравка } from '../edit-mark.js?v=23.91.23-omega.1';
-import { ЖИРАФ, плюшевый, мордаЗверька } from './views-scenes.js?v=23.91.23-omega.1';
-import { settings } from '../settings.js?v=23.91.23-omega.1';
-import { ПРИЩЕПКА, ВЕРЁВКА, сценаСнимка, раздача, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.23-omega.1';
+import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.24-omega.1';
+import { фотоПоИмени } from '../avatars.js?v=23.91.24-omega.1';
+import { гдеПравка } from '../edit-mark.js?v=23.91.24-omega.1';
+import { ЖИРАФ, плюшевый, мордаЗверька } from './views-scenes.js?v=23.91.24-omega.1';
+import { settings } from '../settings.js?v=23.91.24-omega.1';
+import { ПРИЩЕПКА, ВЕРЁВКА, сценаСнимка, раздача, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.24-omega.1';
 
 // Выбранный вид семейного блока. Список видов — в views.js (ВИДЫ_БЛОКОВ);
 // здесь только проверка по своему списку, чтобы не тянуть views.js по кругу

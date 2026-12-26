@@ -13,9 +13,9 @@
 // Вид живёт в обёртке .hud-mv .hud-wl: лист прозрачный и с размытием, как у
 // остальных средневековых видов (css/world-life-views.css).
 
-import { escapeHtml } from '../utils.js?v=23.91.23-omega.1';
-import { engravings as art, householdRooms } from './world-life-art.js?v=23.91.23-omega.1';
-import { раздатьЗапасные, ЗАПАСНЫХ_ВЕРЫ, ЗНАКИ_ПЛАНА, витраж, светНаПолу, знакВеры, ключНаКольце, ГОЛОВОК, КОЛОННА, ВЕСЫ, ЗНАКИ_СУДА, печатьСуда } from './decor-era.js?v=23.91.23-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.24-omega.1';
+import { engravings as art, householdRooms } from './world-life-art.js?v=23.91.24-omega.1';
+import { раздатьЗапасные, ЗАПАСНЫХ_ВЕРЫ, ЗНАКИ_ПЛАНА, витраж, светНаПолу, знакВеры, ключНаКольце, ГОЛОВОК, КОЛОННА, ВЕСЫ, ЗНАКИ_СУДА, печатьСуда } from './decor-era.js?v=23.91.24-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const есть = (v) => v !== undefined && v !== null && String(v).trim() !== '';

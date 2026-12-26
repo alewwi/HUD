@@ -12,19 +12,19 @@
 // Переключение разделов шкатулки — на радиокнопках и CSS, без скриптов:
 // карточка HUD перерисовывается целиком, и состояние не нужно восстанавливать.
 
-import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue, безБуквицы } from '../utils.js?v=23.91.23-omega.1';
-import { английский } from '../i18n.js?v=23.91.23-omega.1';
-import { settings } from '../settings.js?v=23.91.23-omega.1';
-import { явнаяМагия, приземлённое } from '../era.js?v=23.91.23-omega.1';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.23-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.23-omega.1';
-import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.91.23-omega.1';
-import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.91.23-omega.1';
-import { видБлока } from './views.js?v=23.91.23-omega.1';
-import { обликПодслушанного } from './era-dress.js?v=23.91.23-omega.1';
-import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.23-omega.1';
-import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.91.23-omega.1';
-import { ВАЛИК, ЗНАКИ_ПРАВ, ЛЕНТА_ПЕЧАТИ, ИГЛА, клеймоГрамоты, знакПамятки, раздатьЗапасные, ЗАПАСНЫХ_КЛЕЙМ, ЗАПАСНЫХ_ВЕЩЕЙ } from './decor-era.js?v=23.91.23-omega.1';
+import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue, безБуквицы } from '../utils.js?v=23.91.24-omega.1';
+import { английский } from '../i18n.js?v=23.91.24-omega.1';
+import { settings } from '../settings.js?v=23.91.24-omega.1';
+import { явнаяМагия, приземлённое } from '../era.js?v=23.91.24-omega.1';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.24-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.24-omega.1';
+import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.91.24-omega.1';
+import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.91.24-omega.1';
+import { видБлока } from './views.js?v=23.91.24-omega.1';
+import { обликПодслушанного } from './era-dress.js?v=23.91.24-omega.1';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.24-omega.1';
+import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.91.24-omega.1';
+import { ВАЛИК, ЗНАКИ_ПРАВ, ЛЕНТА_ПЕЧАТИ, ИГЛА, клеймоГрамоты, знакПамятки, раздатьЗапасные, ЗАПАСНЫХ_КЛЕЙМ, ЗАПАСНЫХ_ВЕЩЕЙ } from './decor-era.js?v=23.91.24-omega.1';
 
 const т = (v) => defeatWI(escapeHtml(String(v ?? '')));
 

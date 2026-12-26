@@ -20,7 +20,7 @@
 //    в углу возвращает обычный размер. Щипок и перетаскивание движение блока
 //    не включают и не выключают — это делает только простое касание.
 
-import { guardTouchSwipe } from '../utils.js?v=23.91.23-omega.1';
+import { guardTouchSwipe } from '../utils.js?v=23.91.24-omega.1';
 
 const ХОЗЯЕВА = '.hud-tempo.is-xray, .hud-xray.is-standalone';
 const ПОДПИСЬ_ОТКРЫТЬ = 'Показать X-ray на всю ширину';

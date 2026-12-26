@@ -12,13 +12,13 @@
 //   всплыло       — запись памяти (таймлайн, важное), с которой совпадает
 //                   суть спора: «это про тот вечер 12-го».
 
-import { имяДляВкладки } from '../utils.js?v=23.91.23-omega.1';
-import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.23-omega.1';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.23-omega.1';
-import { settings } from '../settings.js?v=23.91.23-omega.1';
-import { getAvatarUrl } from '../avatars.js?v=23.91.23-omega.1';
-import { ико, медаль } from './view-icons.js?v=23.91.23-omega.1';
-import { канатДуэли, запаснойЗнак } from './decor-memory.js?v=23.91.23-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.24-omega.1';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.24-omega.1';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.24-omega.1';
+import { settings } from '../settings.js?v=23.91.24-omega.1';
+import { getAvatarUrl } from '../avatars.js?v=23.91.24-omega.1';
+import { ико, медаль } from './view-icons.js?v=23.91.24-omega.1';
+import { канатДуэли, запаснойЗнак } from './decor-memory.js?v=23.91.24-omega.1';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const поле = (о, имя) => {
