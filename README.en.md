@@ -774,8 +774,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `omegaverse` — **23.91.21-omega.1**
+Test branch `omegaverse` — **23.91.22-omega.1**
 
+- “Daily life” does not mix up talk about food with eating, numbers with prices, or a towel with a shower. “Hidden subtext” is simpler: a small iceberg instead of the bookmark and the folded corner.
 - The avatar window can take a picture straight from a SillyTavern persona or card, and each persona has its own face again.
 - About fifty block views are decorated and take theme colours and glass from “Customization”. A pressed pill rises alone, and the bell opens the right list and outlines the record.
 

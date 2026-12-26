@@ -4,10 +4,10 @@
 // сами виды и их данные живут в своих файлах, цвета и движение — в css/decor-life.css.
 // Детей не рисуем: на снимках и дорожке только игрушки и вещи.
 
-import { hudHashSeed } from '../utils.js?v=23.91.21-omega.1';
-import { вещьРисунком } from './clothes-art.js?v=23.91.21-omega.1';
-import { рисунокВещи, знакомаяВещь } from './view-props.js?v=23.91.21-omega.1';
-import { оружиеРисунком } from './decor-weapons.js?v=23.91.21-omega.1';
+import { hudHashSeed } from '../utils.js?v=23.91.22-omega.1';
+import { вещьРисунком } from './clothes-art.js?v=23.91.22-omega.1';
+import { рисунокВещи, знакомаяВещь } from './view-props.js?v=23.91.22-omega.1';
+import { оружиеРисунком } from './decor-weapons.js?v=23.91.22-omega.1';
 
 const ф = (n) => String(Math.round(n * 10) / 10);
 
