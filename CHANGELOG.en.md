@@ -4,6 +4,15 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.22-species.1 — 2026-12-26
+
+- Changed: “Hidden subtext” is simpler. The scribbles between the lines, the folded corner and the bookmark are gone; there is a small iceberg in the water at the side: what is said is above the water, what is kept silent is below. It takes the theme colour and sways on hover or touch. You see the iceberg when “Hidden subtext” is set to “Open” in “Customization”.
+- Fixed: in the newspaper picture about the weather, the white squares at the bottom of the coat of the person under the umbrella looked like legs. Now it is a simple figure.
+- Fixed: “Daily life” no longer counts a talk about breakfast, a dinner invitation, someone else’s plans or an animal’s meal as eating. If a person is not in the scene, their dinner is not given to someone else.
+- Fixed: in spending, a room number, a time or a cinema row is no longer taken for a price. Free things are not spending, money paid in goes to income, and a purchase recorded in both daily life and the wallet is counted once.
+- Fixed: handing over a towel is no longer a shower, “get out of here” is not cleaning, a bandaged finger is not a repair, and a stained sleeve is not a breakage. A repaired door leaves the broken list.
+- Fixed: shoes, jewellery and a coat wet from the rain no longer go to the laundry. Home is the place where a person stayed for the night, not a bar or a warehouse visited in the evening.
+
 ## 23.91.21-species.1 — 2026-12-26
 
 - New: the “HUD avatar” window has a “Use persona picture” or “Use card picture” button. If you leave the frame as it is, HUD follows the picture in SillyTavern: change it there and it changes here. If you move or zoom it, your own copy is saved.

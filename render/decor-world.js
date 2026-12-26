@@ -11,10 +11,10 @@
 // Старину (medieval, fantasy-medieval) эти украшения не трогают: у неё своё
 // платье (era-dress.css, era-medieval.css), поэтому и класс dw ей не ставим.
 
-import { старина } from '../era.js?v=23.91.21-species.1';
-import { hudHashSeed } from '../utils.js?v=23.91.21-species.1';
-import { ТЕМЫ_ЧАСТНЫЕ, ТЕМЫ_ОБЩИЕ, ТЕМЫ_ЗАПАСНЫЕ, гравюрыЕщё } from './decor-news.js?v=23.91.21-species.1';
-import { сценаЯвления } from './decor-sky.js?v=23.91.21-species.1';
+import { старина } from '../era.js?v=23.91.22-species.1';
+import { hudHashSeed } from '../utils.js?v=23.91.22-species.1';
+import { ТЕМЫ_ЧАСТНЫЕ, ТЕМЫ_ОБЩИЕ, ТЕМЫ_ЗАПАСНЫЕ, гравюрыЕщё } from './decor-news.js?v=23.91.22-species.1';
+import { сценаЯвления } from './decor-sky.js?v=23.91.22-species.1';
 
 /** Класс украшенного вида; в старине пусто — там всё остаётся как было. */
 export const украшен = () => (старина() ? '' : ' dw');
@@ -91,8 +91,8 @@ const ЗЕМЛЯ = (y = 104) => `<path class="n" d="M0 ${y}h240v2H0Z"/><path cla
 const ГРАВЮРЫ = {
   rain: `${ОБЛАКА}<path class="h" d="M0 62h36v42H0ZM196 56h44v48h-44Z"/>${ОКНА(6, 68, 3, 3)}${ОКНА(204, 62, 4, 4, 9, 10)}${ЗЕМЛЯ()}`
     + '<g class="rn"><path class="l" d="M44 48l-8 20M62 52l-9 22M86 50l-10 24M108 44l-8 20M160 46l-9 22M182 50l-9 22M204 46l-8 18M30 74l-7 17M56 82l-8 18M92 80l-7 17M186 80l-8 18M212 76l-8 18M226 50l-8 18"/></g>'
-    + '<path class="n" d="M94 64c3-19 17-28 32-28s29 9 32 28c-5-5-11-5-16 0-5-6-11-6-16 0-5-6-11-6-16 0-5-5-11-5-16 0Z"/><path class="p" d="M126 38c-7 5-10 14-10 23 3-2 7-2 10 1 3-3 7-3 10-1 0-9-3-18-10-23Z" opacity=".25"/><path class="l k" d="M126 33v46"/>'
-    + '<circle class="n" cx="116" cy="71" r="6"/><path class="n" d="M103 104l4-22c2-6 17-7 20 0l5 22Z"/><path class="l" d="M118 82l8-3"/><path class="p" d="M108 99h3v5h-3ZM120 99h3v5h-3Z"/><path class="p" d="M84 110q32-5 64 0-32 5-64 0Z"/>',
+    + '<path class="n" d="M94 64c3-19 17-28 32-28s29 9 32 28c-5-5-11-5-16 0-5-6-11-6-16 0-5-6-11-6-16 0-5-5-11-5-16 0Z"/><path class="p" d="M126 38c-7 5-10 14-10 23 3-2 7-2 10 1 3-3 7-3 10-1 0-9-3-18-10-23Z" opacity=".25"/><path class="l k" d="M126 33v58"/>'
+    + '<circle class="n" cx="117" cy="69.500" r="6"/><path class="n" d="M107 104.500c0-13 2.200-27.500 10-27.500s10 14.500 10 27.500Z"/><path class="p" d="M84 110q32-5 64 0-32 5-64 0Z"/>',
   snow: `${ОБЛАКА}<path class="n" d="M20 104l12-20H24l11-17h-7l11-20 11 20h-7l11 17h-8l12 20ZM196 104l10-18h-7l10-15h-6l10-18 10 18h-6l10 15h-7l10 18Z"/><path class="p" d="M39 47l6 11q-6-3-12 0ZM35 67h9l3 6q-8-4-15 0ZM213 53l5 10q-5-3-10 0Z"/>`
     + '<path class="p l" d="M84 66h72v38H84Z"/><path class="h" d="M128 66h28v38h-28Z"/><path class="p l" d="M74 70l46-32 46 32c-6 5-11-1-16 3-6 4-11-3-17 1-6 3-11-3-17 1-6 3-10-4-16 0-7 3-19 3-26-5Z"/><path class="n" d="M140 36h10v16l-10-7ZM112 82h16v22h-16ZM92 78h12v12H92ZM136 78h12v12h-12Z"/><path class="p" d="M97.500 78v12M92 84h12"/><g class="mv"><path class="l" d="M145 34c-6-6 5-9 0-16"/></g>'
     + '<path class="p l" d="M0 104q60-9 120 0t120-2v18H0Z"/><g class="rn"><path class="l r" d="M60 30h.1M76 58h.1M176 60h.1M184 84h.1M66 86h.1M150 22h.1M104 26h.1M14 60h.1M228 40h.1M10 86h.1M130 14h.1M190 20h.1"/></g>',
