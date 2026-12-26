@@ -11,22 +11,22 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.91.20';
-import { полеВкл } from '../deep-fields.js?v=23.91.20';
-import { связьФото } from '../photo-engine.js?v=23.91.20';
-import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.91.20';
-import { этоИгрок } from '../user-chat.js?v=23.91.20';
-import { положитьВАльбом, убратьИзАльбома, файлИзАдреса, заменитьВАльбоме, прежниеКартинки, запомнитьПрежнюю, вернутьПрежнюю, скачатьСнимок } from '../photo-album.js?v=23.91.20';
-import { обновитьГалереи } from './phone-extra.js?v=23.91.20';
-import { уверены } from '../confirm-erase.js?v=23.91.20';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.20';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.91.20';
-import { т, английский } from '../i18n.js?v=23.91.20';
-import { G_ICONS } from './icons.js?v=23.91.20';
-import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.91.20';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.91.20';
-import { makeFontOptions, живойШрифт } from '../fonts.js?v=23.91.20';
-import { яркость } from '../contrast.js?v=23.91.20';
+import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.91.21';
+import { полеВкл } from '../deep-fields.js?v=23.91.21';
+import { связьФото } from '../photo-engine.js?v=23.91.21';
+import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.91.21';
+import { этоИгрок } from '../user-chat.js?v=23.91.21';
+import { положитьВАльбом, убратьИзАльбома, файлИзАдреса, заменитьВАльбоме, прежниеКартинки, запомнитьПрежнюю, вернутьПрежнюю, скачатьСнимок } from '../photo-album.js?v=23.91.21';
+import { обновитьГалереи } from './phone-extra.js?v=23.91.21';
+import { уверены } from '../confirm-erase.js?v=23.91.21';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.21';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.91.21';
+import { т, английский } from '../i18n.js?v=23.91.21';
+import { G_ICONS } from './icons.js?v=23.91.21';
+import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.91.21';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.91.21';
+import { makeFontOptions, живойШрифт } from '../fonts.js?v=23.91.21';
+import { яркость } from '../contrast.js?v=23.91.21';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -1484,7 +1484,7 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.91.20');
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.91.21');
     // Плашка игрока — на его языке, модели — по-английски (как весь промпт).
     const дляМодели = `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${(ИМЕНА_ФОНОВ[что] || ИМЕНА_ФОНОВ.night)[1]}`;
     if (добавитьПодсказку('wallpaper', английский() ? дляМодели : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после, дляМодели)) document.dispatchEvent(new CustomEvent('hud:hints'));

@@ -4,6 +4,16 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.21 — 2026-12-26
+
+- New: the “HUD avatar” window has a “Use persona picture” or “Use card picture” button. If you leave the frame as it is, HUD follows the picture in SillyTavern: change it there and it changes here. If you move or zoom it, your own copy is saved.
+- Fixed: with several personas, the old shared player photo no longer goes to all of them. Each persona has its own SillyTavern picture again. The old photo is still in “Avatars”: the button that copies the previous shared avatars brings it back.
+- Fixed: after a bot is renamed, its portraits follow it and do not come back under the old name.
+- Fixed: “Who knows” in pregnancy folds after three people, and on phones people stand evenly in pairs. Names are shown in full.
+- Fixed: labels, numbers and phases of the “Menstrual cycle” are not cut off on a narrow card.
+- Fixed: on a very light accent, letters on buttons are dark. They used to be white on almost white.
+- Fixed: the “until period” badge and the city event badges are readable. The border colour used to flood them.
+
 ## 23.91.20 — 2026-12-25
 
 - New: about fifty block views are decorated in the card, “World”, “Memory”, diaries, the “Casket” and medieval eras. The ideas and names are the same, while the material, drawings, rows, text and animations on hover or touch are richer.

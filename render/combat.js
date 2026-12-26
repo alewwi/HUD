@@ -19,15 +19,15 @@
 // цветом силуэта: это другая величина. Отходняк после адреналина считает HUD
 // по времени сюжета, а не модель.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.20';
-import { гдеПравка } from '../edit-mark.js?v=23.91.20';
-import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.20';
-import { namesLikelySame } from '../names.js?v=23.91.20';
-import { getAvatarUrl, getUserAvatarUrl, фотоSvg } from '../avatars.js?v=23.91.20';
-import { медаль, ико } from './view-icons.js?v=23.91.20';
-import { видБлока } from './views.js?v=23.91.20';
-import { видБоя } from './views-story.js?v=23.91.20';
-import { АРЕНА, щитокБойца, пульсАдреналина, ЩИТ, раздача, запаснойЗначок, рисунокОружия, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.20';
+import { имяДляВкладки } from '../utils.js?v=23.91.21';
+import { гдеПравка } from '../edit-mark.js?v=23.91.21';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.21';
+import { namesLikelySame } from '../names.js?v=23.91.21';
+import { getAvatarUrl, getUserAvatarUrl, фотоSvg } from '../avatars.js?v=23.91.21';
+import { медаль, ико } from './view-icons.js?v=23.91.21';
+import { видБлока } from './views.js?v=23.91.21';
+import { видБоя } from './views-story.js?v=23.91.21';
+import { АРЕНА, щитокБойца, пульсАдреналина, ЩИТ, раздача, запаснойЗначок, рисунокОружия, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.21';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const пусто = (s) => !s || /^(empty|none|нет|—|-|null)$/i.test(String(s).trim());

@@ -12,13 +12,13 @@
 //   всплыло       — запись памяти (таймлайн, важное), с которой совпадает
 //                   суть спора: «это про тот вечер 12-го».
 
-import { имяДляВкладки } from '../utils.js?v=23.91.20';
-import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.20';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.20';
-import { settings } from '../settings.js?v=23.91.20';
-import { getAvatarUrl } from '../avatars.js?v=23.91.20';
-import { ико, медаль } from './view-icons.js?v=23.91.20';
-import { канатДуэли, запаснойЗнак } from './decor-memory.js?v=23.91.20';
+import { имяДляВкладки } from '../utils.js?v=23.91.21';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.21';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.21';
+import { settings } from '../settings.js?v=23.91.21';
+import { getAvatarUrl } from '../avatars.js?v=23.91.21';
+import { ико, медаль } from './view-icons.js?v=23.91.21';
+import { канатДуэли, запаснойЗнак } from './decor-memory.js?v=23.91.21';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const поле = (о, имя) => {

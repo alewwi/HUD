@@ -4,8 +4,8 @@
 // ключи, шанс. Имена и числа — как у World Info Таверны; поля, которых здесь нет, и то,
 // чего не меняли, остаются в записи нетронутыми.
 
-import { settings } from './settings.js?v=23.91.20';
-import { т } from './i18n.js?v=23.91.20';
+import { settings } from './settings.js?v=23.91.21';
+import { т } from './i18n.js?v=23.91.21';
 
 // Число Таверны, слово для модели, подпись.
 export const МЕСТА = [

@@ -2050,7 +2050,7 @@
 .hud-phone-subtabs { display: flex; gap: 4px; padding: 6px 10px; background: rgba(0,0,0,0.3); overflow-x: auto; -webkit-overflow-scrolling: touch; border-bottom: 1px solid rgba(255,255,255,0.05); }
 
 .hud-phone-subtab { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 6px; color: var(--hud-text-muted); font-size: 0.8em; cursor: pointer; transition: all 0.2s; }
-.hud-phone-subtab.active { background: var(--hud-accent); color: #fff; border-color: var(--hud-accent); font-weight: bold; }
+.hud-phone-subtab.active { background: var(--hud-accent); color: var(--hud-accent-ink, #fff); border-color: var(--hud-accent); font-weight: bold; }
 /* Цвет перехвата — из темы (--hud-intercept-color), как у вкладки «Перехваты». */
 .hud-phone-subtab.intercept-tab { border-color: color-mix(in srgb, var(--hud-intercept-color, #ff4d4d) 40%, transparent); color: color-mix(in srgb, var(--hud-intercept-color, #ff4d4d) 70%, var(--hud-text, #fff)); }
 .hud-phone-subtab.intercept-tab.active { background: color-mix(in srgb, var(--hud-intercept-color, #ff4d4d) 62%, #1a0a0e); color: #fff; border-color: var(--hud-intercept-color, #ff4d4d); }
@@ -4348,7 +4348,7 @@
 }
 .hud-voice-btn {
     width: 26px; height: 26px; border-radius: 50%; background: var(--hud-accent);
-    color: #fff; display: flex; align-items: center; justify-content: center;
+    color: var(--hud-accent-ink, #fff); display: flex; align-items: center; justify-content: center;
     font-size: 0.8em; cursor: pointer; padding-left: 2px;
 }
 
@@ -9424,6 +9424,10 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
    темы с серым текстом (#808080) мягкий порог давал серый лист и контраст 1.2.
    Чернила — пара к листу с оттенком текста темы: на тёмном листе светлые, на
    светлом тёмные, при любом тексте. */
+/* Буквы на сплошном акценте: на почти белом («Нуар», светлая пастель) — тёмные. */
+@supports (color: oklch(from red l c h)) {
+  :root, .hud-phone-home-screen, .hud-row[class*=" kind-"], .hud-key-block[class*="kind-"] { --hud-accent-ink: oklch(from var(--hud-accent, #de859f) clamp(.16, calc((.75 - l) * 1000), 1) 0 h); }
+}
 @supports (color: oklch(from red l c h)) {
   :root, :root.hud-scheme-light {
     --hud-paper: oklch(from var(--hud-text, #ece4d6) clamp(.25, calc((.62 - l) * 60 + .5), .96) calc(c * .3) h);

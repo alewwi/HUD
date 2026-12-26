@@ -12,19 +12,19 @@
 // Переключение разделов шкатулки — на радиокнопках и CSS, без скриптов:
 // карточка HUD перерисовывается целиком, и состояние не нужно восстанавливать.
 
-import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue, безБуквицы } from '../utils.js?v=23.91.20';
-import { английский } from '../i18n.js?v=23.91.20';
-import { settings } from '../settings.js?v=23.91.20';
-import { явнаяМагия, приземлённое } from '../era.js?v=23.91.20';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.20';
-import { namesLikelySame } from '../names.js?v=23.91.20';
-import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.91.20';
-import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.91.20';
-import { видБлока } from './views.js?v=23.91.20';
-import { обликПодслушанного } from './era-dress.js?v=23.91.20';
-import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.20';
-import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.91.20';
-import { ВАЛИК, ЗНАКИ_ПРАВ, ЛЕНТА_ПЕЧАТИ, ИГЛА, клеймоГрамоты, знакПамятки, раздатьЗапасные, ЗАПАСНЫХ_КЛЕЙМ, ЗАПАСНЫХ_ВЕЩЕЙ } from './decor-era.js?v=23.91.20';
+import { escapeHtml, defeatWI, hudHashSeed, hudHasMeaningfulValue, безБуквицы } from '../utils.js?v=23.91.21';
+import { английский } from '../i18n.js?v=23.91.21';
+import { settings } from '../settings.js?v=23.91.21';
+import { явнаяМагия, приземлённое } from '../era.js?v=23.91.21';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.21';
+import { namesLikelySame } from '../names.js?v=23.91.21';
+import { buildCalendarApp, parseDayMonth } from './phone.js?v=23.91.21';
+import { видРазделаШкатулки, восковаяПечать, вскрытоПисьмо } from './medieval-views.js?v=23.91.21';
+import { видБлока } from './views.js?v=23.91.21';
+import { обликПодслушанного } from './era-dress.js?v=23.91.21';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.21';
+import { письмаСоСроком, грамотыСПравами } from './medieval-life.js?v=23.91.21';
+import { ВАЛИК, ЗНАКИ_ПРАВ, ЛЕНТА_ПЕЧАТИ, ИГЛА, клеймоГрамоты, знакПамятки, раздатьЗапасные, ЗАПАСНЫХ_КЛЕЙМ, ЗАПАСНЫХ_ВЕЩЕЙ } from './decor-era.js?v=23.91.21';
 
 const т = (v) => defeatWI(escapeHtml(String(v ?? '')));
 
