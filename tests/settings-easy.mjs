@@ -117,7 +117,7 @@ const цены = Л.посчитатьЦены((о) => Object.keys(settings).fil
 }
 
 // Поля, на которые ссылается модуль, есть в панели.
-const ui = ['settings-ui.js', 'settings-deep.js', 'trust-stages-settings.js', 'home-cutoffs-settings.js'].map(f => fs.readFileSync(path.join(КОРЕНЬ, f), 'utf8')).join('\n');
+const ui = ['settings-ui.js', 'settings-deep.js', 'trust-stages-settings.js', 'home-cutoffs-settings.js', 'cues-settings.js'].map(f => fs.readFileSync(path.join(КОРЕНЬ, f), 'utf8')).join('\n');
 const естьПоле = (id) => ui.includes(`'${id}'`) || ui.includes(`"${id}"`);
 const нетПолей = [...new Set([...Л.РАЗМЕР_HUD.map(с => с[1]), ...Object.values(Л.НАБОРЫ).flatMap(н => Object.values(н).flat().map(п => п[1])), ...Л.ЗАВИСИМЫЕ.flat().filter(x => typeof x === 'string'), ...Л.ТОНКИЕ, 'hud-auto-inject', 'hud-separate', 'hud-cache-stable'])].filter(id => !естьПоле(id));
 проверить('все поля быстрого старта, зависимых и тонких — в панели', !нетПолей.length, нетПолей.join(', '));

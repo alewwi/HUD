@@ -118,7 +118,7 @@ A separate tab for everyone the model described in the turn:
 - **Neglected state** — a plate when a person goes several days with almost no food, water or sleep. The model shows it in the story and in time records it as an illness, and undernourishment lowers the chance of conception and disturbs the cycle.
 - **Building up** — HUD sees where what has piled up is heading: a week of no sleep or food, stress through the roof, a negative balance, a Chekhov's gun past its deadline. A plate appears on the card: what is building up ("Anna snaps under too much stress", "a debt collector comes"), and on a tap, why and a "Suggest to the model" button. The idea goes to the model once, in the next reply; "No thanks" removes it for good.
 - **Bets** — who bet whom, on what and what is staked ("I'll put up my McLaren that…"). The model writes the bet on the card of whoever made it, and HUD shows it on both sides. You see who the bet is with and how it ended; what it is on and the stake slide out on a tap.
-- **Living details** — the model shows hunger, thirst, tiredness, stress, pain, cold and heat indoors, cycle phases, pregnancy and breastfeeding through small signs in the character's own manner instead of naming them: the strongest first, only what fits the scene, with pauses. How often is up to you: rarer, normal, more often or your own number (**🧩 What the HUD will show → 💊 Body and health → 🌿 Living details**). A separate checkbox adds **living details in intimacy**: desire, the body close to orgasm, a long scene, "after".
+- **Living details** — the model shows hunger, thirst, tiredness, stress, pain, cold and heat indoors, cycle phases, pregnancy and breastfeeding through small signs in the character's own manner instead of naming them: the strongest first, only what fits the scene, with pauses. How often is up to you: rarer, normal, more often or your own number (**🧩 What the HUD will show → 💊 Body and health → 🌿 Living details**). A separate checkbox adds **living details in intimacy**: desire, the body close to orgasm, a long scene, "after". A separate list adds **kinks and fetishes outside the scene**: the character’s reaction to a fetish in sight or a kink things are heading towards, adults only and never towards family.
 - **Illnesses and injuries** — stage, symptoms, treatment and a recovery bar; body marks with a healing timer.
 - **Shared memories** — accumulate across turns: the same memory reworded isn't duplicated.
 - **Editing with the pencil** — the ✎ button in the card header: tap any field, plate or phone message and fix it right there. Almost everything can be edited, and where there is nothing to edit, HUD explains why. 📌 pins a field: the model can no longer rewrite it. "Fix it in earlier replies too" removes the same text from there as well, so "Regenerate" doesn't bring it back.
@@ -775,8 +775,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.23-species.1**
+Test branch `species` — **23.91.24-species.1**
 
+- 🔥 Kinks and fetishes outside the scene: living details show the character’s reaction to a fetish or a kink outside intimacy too, adults only and never towards family. With “Auto” they come from past turns.
 - “Daily life” lists only wounds among wounds: fainting and insomnia stay in “Illnesses”. “Ate nothing” records no longer count as meals.
 - “Daily life” does not mix up talk about food with eating, numbers with prices, or a towel with a shower. “Hidden subtext” is simpler: a small iceberg instead of the bookmark and the folded corner.
 - The avatar window can take a picture straight from a SillyTavern persona or card, and each persona has its own face again.
