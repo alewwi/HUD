@@ -6,32 +6,32 @@
 // Вкладка памяти встраивает граф отношений, поэтому модуль зависит от
 // ./relations-graph.js.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.22';
-import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.22';
-import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.22';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.22';
-import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.22';
-import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.22';
-import { отложитьРисунок } from './lazy-svg.js?v=23.91.22';
-import { длинныйСписок } from './long-list.js?v=23.91.22';
-import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.22';
-import { общиеМеста } from './route-places.js?v=23.91.22';
-import { статусРужья } from '../codes.js?v=23.91.22';
-import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.22';
-import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.22';
-import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.22';
-import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.22';
-import { дм } from './conception.js?v=23.91.22';
-import { settings } from '../settings.js?v=23.91.22';
-import { статусОбещания } from '../hud-expand.js?v=23.91.22';
-import { фотоПоИмени } from '../avatars.js?v=23.91.22';
-import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.22';
-import { событияНаШкале, чипыЭмоций } from './decor-memory.js?v=23.91.22';
-import { видМираСтарины } from './medieval-views.js?v=23.91.22';
-import { namesLikelySame } from '../names.js?v=23.91.22';
-import { полеВкл } from '../deep-fields.js?v=23.91.22';
-import { блокНедопониманий } from './misunderstandings.js?v=23.91.22';
-import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.22';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.23';
+import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.23';
+import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.23';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.23';
+import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.23';
+import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.23';
+import { отложитьРисунок } from './lazy-svg.js?v=23.91.23';
+import { длинныйСписок } from './long-list.js?v=23.91.23';
+import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.23';
+import { общиеМеста } from './route-places.js?v=23.91.23';
+import { статусРужья } from '../codes.js?v=23.91.23';
+import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.23';
+import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.23';
+import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.23';
+import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.23';
+import { дм } from './conception.js?v=23.91.23';
+import { settings } from '../settings.js?v=23.91.23';
+import { статусОбещания } from '../hud-expand.js?v=23.91.23';
+import { фотоПоИмени } from '../avatars.js?v=23.91.23';
+import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.23';
+import { событияНаШкале, чипыЭмоций } from './decor-memory.js?v=23.91.23';
+import { видМираСтарины } from './medieval-views.js?v=23.91.23';
+import { namesLikelySame } from '../names.js?v=23.91.23';
+import { полеВкл } from '../deep-fields.js?v=23.91.23';
+import { блокНедопониманий } from './misunderstandings.js?v=23.91.23';
+import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.23';
 
 function parseRoutePoint(item) {
   // Модель иногда ставит дату перед временем («09.11, 22:15») — дату отбрасываем.

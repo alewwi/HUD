@@ -17,14 +17,14 @@
 // Конечный вид рисуется сразу, без анимации появления: HUD держит анимации
 // на паузе, пока на вид не навели мышь или не нажали (css/views.css).
 
-import { settings } from '../settings.js?v=23.91.22';
-import { имяДляВкладки } from '../utils.js?v=23.91.22';
-import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки, безБуквицы } from '../utils.js?v=23.91.22';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.22';
-import { кружокФото } from '../avatars.js?v=23.91.22';
-import { ико } from './view-icons.js?v=23.91.22';
-import { градусы } from '../units.js?v=23.91.22';
-import { ЗАМОК, ЧЕРНОВИК, ЧЕРТА_ПЕРА, раздача, ЗАПАС_НАСТРОЕНИЙ } from './decor-life.js?v=23.91.22';
+import { settings } from '../settings.js?v=23.91.23';
+import { имяДляВкладки } from '../utils.js?v=23.91.23';
+import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки, безБуквицы } from '../utils.js?v=23.91.23';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.23';
+import { кружокФото } from '../avatars.js?v=23.91.23';
+import { ико } from './view-icons.js?v=23.91.23';
+import { градусы } from '../units.js?v=23.91.23';
+import { ЗАМОК, ЧЕРНОВИК, ЧЕРТА_ПЕРА, раздача, ЗАПАС_НАСТРОЕНИЙ } from './decor-life.js?v=23.91.23';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
