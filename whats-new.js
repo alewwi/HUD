@@ -5,9 +5,9 @@
 // вести руками и он бы отставал. Настройка whatsNewAuto выключает показ сам по
 // себе, кнопка в настройках открывает окно в любой момент.
 
-import { settings } from './settings.js?v=23.91.22-species.1';
-import { английский, т } from './i18n.js?v=23.91.22-species.1';
-import { escapeHtml } from './utils.js?v=23.91.22-species.1';
+import { settings } from './settings.js?v=23.91.23-species.1';
+import { английский, т } from './i18n.js?v=23.91.23-species.1';
+import { escapeHtml } from './utils.js?v=23.91.23-species.1';
 
 const ПОЛНЫХ_ВЕРСИЙ = 6;     // столько новых версий раскрыто сразу, если пропущено много
 const ВЕРСИЙ_В_ОКНЕ = 40;    // остальная история — свёрнутыми строками
@@ -154,7 +154,7 @@ function показатьПриветствие() {
   const поКлавише = (e) => { if (e.key === 'Escape') { e.stopPropagation(); закрыть(); } };
   document.addEventListener('keydown', поКлавише, true);
   overlay.querySelector('.hud-wn-close').addEventListener('click', закрыть);
-  overlay.querySelector('.hud-welcome-guide').addEventListener('click', () => { закрыть(); void import('./guide.js?v=23.91.22-species.1').then(м => м.показатьГайд()); });
+  overlay.querySelector('.hud-welcome-guide').addEventListener('click', () => { закрыть(); void import('./guide.js?v=23.91.23-species.1').then(м => м.показатьГайд()); });
   document.body.appendChild(overlay);
   overlay.querySelector('.hud-wn-close').focus({ preventScroll: true });
   return true;

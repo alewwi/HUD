@@ -4,6 +4,14 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.23-species.1 — 2026-12-26
+
+- Fixed: “Wounds and fights” in “Daily life” shows only wounds. Fainting, insomnia, a sore throat and old scars no longer go there and no longer get notes such as “hinders: light, reading”. They stay in “Illnesses”.
+- Fixed: a split lip or a bruised cheek no longer hinders sleep and reading, while a concussion still does. In the Russian interface, a wound zone the model wrote in English is shown in Russian.
+- Fixed: records such as “ate nothing” and “eat: none” no longer count as eating in “Daily life”. If one person did not eat and another had dinner in the same line, only the dinner stays. The service word “ate” is not shown at the start of a meal.
+- Fixed: “a menu for the holiday dinner” is not a meal, and a lunch recorded in the same line after the plans is no longer lost.
+- Fixed: on a narrow phone, a long name in “Sleep” no longer pushes the “Remove” button off the edge. Sleep debt is now under the name.
+
 ## 23.91.22-species.1 — 2026-12-26
 
 - Changed: “Hidden subtext” is simpler. The scribbles between the lines, the folded corner and the bookmark are gone; there is a small iceberg in the water at the side: what is said is above the water, what is kept silent is below. It takes the theme colour and sways on hover or touch. You see the iceberg when “Hidden subtext” is set to “Open” in “Customization”.
