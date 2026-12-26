@@ -21,9 +21,9 @@
 //
 // Хранится в метаданных чата: { r: решения, o: открытые }.
 
-import { settings } from './settings.js?v=23.91.22-omega.1';
-import { наСдвиг } from './chat-shift.js?v=23.91.22-omega.1';
-import { тотЖеОтвет, тотЖеКруг } from './reply-target.js?v=23.91.22-omega.1';
+import { settings } from './settings.js?v=23.91.23-omega.1';
+import { наСдвиг } from './chat-shift.js?v=23.91.23-omega.1';
+import { тотЖеОтвет, тотЖеКруг } from './reply-target.js?v=23.91.23-omega.1';
 
 const КЛЮЧ = 'tavernosHudDisputes';
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);

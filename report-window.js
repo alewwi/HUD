@@ -9,7 +9,7 @@
 // отправляет: игрок копирует отчёт и посылает его сам. Текст отчёта готовит
 // hud-diagnostics.js, а прячет историю failed-reply.js. Вид — css/report.css.
 
-import { т } from './i18n.js?v=23.91.22-omega.1';
+import { т } from './i18n.js?v=23.91.23-omega.1';
 
 export const СВЯЗЬ = { telegram: 'https://t.me/alewwiHUD', discord: 'alewwi' };
 

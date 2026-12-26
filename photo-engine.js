@@ -5,17 +5,17 @@
 // (photo-drawers.js). Наружу — тот же набор функций, что у social.js форка,
 // поэтому phone-image-gen.js не знает, кто рисует. Phone-ST остаётся одним из
 // вариантов настройки «Чем рисовать фото» (settings.photoDrawer).
-import { т } from './i18n.js?v=23.91.22-omega.1';
-import { settings } from './settings.js?v=23.91.22-omega.1';
-import { профильПропал, профильГотов } from './profile-guard.js?v=23.91.22-omega.1';
-import { понятнаяОшибка } from './hud-diagnostics.js?v=23.91.22-omega.1';
-import { имяИгрока } from './phone-owner.js?v=23.91.22-omega.1';
-import { генераторPhoneST } from './phone-st-link.js?v=23.91.22-omega.1';
-import { ктоВКадре, решитьЛюдей, людиСнимка, вопросПромпта, разобратьПромпт, проверитьПромпт, текстИмён, безИмён, тотЖе, назван, вписанные } from './photo-prompt.js?v=23.91.22-omega.1';
-import { людиСнимкаИзЧата } from './photo-origin.js?v=23.91.22-omega.1';
-import { лимитПромпта, словПромпта, ЗАПАС_ПРОМПТА, профильФото, контекстФото, весСправки } from './photo-context.js?v=23.91.22-omega.1';
-import { длинаОтветаТаверны } from './utils.js?v=23.91.22-omega.1';
-import { расширенияКартинок, генераторТаверны, карточкиЧата, отменено } from './photo-drawers.js?v=23.91.22-omega.1';
+import { т } from './i18n.js?v=23.91.23-omega.1';
+import { settings } from './settings.js?v=23.91.23-omega.1';
+import { профильПропал, профильГотов } from './profile-guard.js?v=23.91.23-omega.1';
+import { понятнаяОшибка } from './hud-diagnostics.js?v=23.91.23-omega.1';
+import { имяИгрока } from './phone-owner.js?v=23.91.23-omega.1';
+import { генераторPhoneST } from './phone-st-link.js?v=23.91.23-omega.1';
+import { ктоВКадре, решитьЛюдей, людиСнимка, вопросПромпта, разобратьПромпт, проверитьПромпт, текстИмён, безИмён, тотЖе, назван, вписанные } from './photo-prompt.js?v=23.91.23-omega.1';
+import { людиСнимкаИзЧата } from './photo-origin.js?v=23.91.23-omega.1';
+import { лимитПромпта, словПромпта, ЗАПАС_ПРОМПТА, профильФото, контекстФото, весСправки } from './photo-context.js?v=23.91.23-omega.1';
+import { длинаОтветаТаверны } from './utils.js?v=23.91.23-omega.1';
+import { расширенияКартинок, генераторТаверны, карточкиЧата, отменено } from './photo-drawers.js?v=23.91.23-omega.1';
 
 // index.js отдаёт загрузку regen.js: запрос к модели идёт той же дорогой, что
 // перегенерация HUD, — свой профиль, профиль HUD или подключение Таверны.

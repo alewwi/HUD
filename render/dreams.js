@@ -6,13 +6,13 @@
 // или воспоминание, какие образы в нём — HUD выводит из текста сам.
 // Оформление новых видов — css/dream-views.css.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.22-omega.1';
-import { гдеУпомянут, чейСонПоТексту } from '../names.js?v=23.91.22-omega.1';
-import { settings } from '../settings.js?v=23.91.22-omega.1';
-import { видБлока } from './views.js?v=23.91.22-omega.1';
-import { кружокФото } from '../avatars.js?v=23.91.22-omega.1';
-import { ико } from './view-icons.js?v=23.91.22-omega.1';
-import { бусиныСети, ОБОД, ПЕРО, ЛУННЫЙ_СВЕТ, раздача, знакСна, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.22-omega.1';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.23-omega.1';
+import { гдеУпомянут, чейСонПоТексту } from '../names.js?v=23.91.23-omega.1';
+import { settings } from '../settings.js?v=23.91.23-omega.1';
+import { видБлока } from './views.js?v=23.91.23-omega.1';
+import { кружокФото } from '../avatars.js?v=23.91.23-omega.1';
+import { ико } from './view-icons.js?v=23.91.23-omega.1';
+import { бусиныСети, ОБОД, ПЕРО, ЛУННЫЙ_СВЕТ, раздача, знакСна, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.23-omega.1';
 
 function buildDreamBubblesHtml() {
   let bubbles = '';
