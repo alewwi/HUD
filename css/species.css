@@ -158,9 +158,15 @@
 
 /* Строки беременности от модели под развилкой (отец, как проходит). */
 .hud-spc .spc-prg { display: grid; gap: 2px; font-size: calc(12px * var(--hud-fs, 1)); }
-.hud-spc .spc-prg > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; }
+/* Подпись слева, текст справа; тесно — текст уходит под подпись, а не рвётся по слогам. */
+.hud-spc .spc-prg > div { display: flex; flex-wrap: wrap; gap: 1px 6px; }
 .hud-spc .spc-prg span { color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); white-space: nowrap; }
-.hud-spc .spc-prg p { margin: 0; overflow-wrap: break-word; }
+.hud-spc .spc-prg p { flex: 1 1 100px; min-width: 0; margin: 0; overflow-wrap: break-word; }
+/* «Приложите ладонь»: в узкой карточке текст под ладонью. */
+.hud-spc .hud-kick { flex-wrap: wrap; }
+.hud-spc .hud-kick .hud-kick-text { flex: 1 1 112px; }
+/* Форма тела — слова модели любой длины: переносится, а не уходит за край. */
+.hud-spc .hud-v-tag { max-width: 100%; box-sizing: border-box; white-space: normal; overflow-wrap: break-word; border-radius: 12px; }
 
 /* --- Гнездо ---------------------------------------------------------------------- */
 .hud-spc .spc-nest { width: 100%; height: auto; display: block; overflow: visible; }
@@ -500,6 +506,13 @@ body.no-blur .hud-modal.hud-species-modal { background-color: var(--hud-paper-2,
   font-size: 1.05em; letter-spacing: .04em; white-space: nowrap; color: color-mix(in srgb, var(--spc-hot) 55%, var(--ink-hi, #fff));
   background: color-mix(in srgb, var(--spc-hot) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--spc-hot) 40%, transparent);
 }
+/* Светлая тема: цветные слова темнее, иначе на белом их не прочесть. */
+:root.hud-scheme-light .hud-spc { --spc-ink: color-mix(in srgb, var(--v-acc) 34%, var(--ink-hi, #1c1016)); }
+:root.hud-scheme-light .hud-spc :is(.spc-phase.is-hot, .spc-flag.is-hot, .hud-conception-heat) { color: color-mix(in srgb, var(--spc-hot) 30%, var(--ink-hi, #1c1016)); }
+:root.hud-scheme-light .hud-spc :is(.spc-phase.is-bleed, .spc-flag.is-bleed) { color: color-mix(in srgb, var(--spc-bleed) 36%, var(--ink-hi, #1c1016)); }
+:root.hud-scheme-light .hud-spc .hud-v-tag { color: color-mix(in srgb, var(--v-acc) 34%, var(--ink-hi, #1c1016)); }
+:root.hud-scheme-light .hud-spc .spc-phase.is-out { color: color-mix(in srgb, var(--spc-out) 30%, var(--ink-hi, #1c1016)); }
+:root.hud-scheme-light .hud-spc .spc-flag.is-temp { color: color-mix(in srgb, #ff9a5a 30%, var(--ink-hi, #1c1016)); }
 .hud-spc .hud-conception-heat .hud-cyc-flame { width: 6px; height: 6px; border-radius: 50%; background: var(--spc-hot); -webkit-mask: none; mask: none; animation: none; }
 /* Засчитана ли попытка (анкета «Что считается попыткой»): закрашенная точка —
    в счёт, пустое кольцо — мимо, строка приглушена. */
@@ -518,6 +531,9 @@ body.no-blur .hud-modal.hud-species-modal { background-color: var(--hud-paper-2,
   .hud-spc .hud-conception-head { flex-wrap: wrap; row-gap: 0; }
   .hud-spc .hud-conception-head > :first-child { min-width: 0; }
   .hud-spc .hud-conception :is(button, summary) { min-width: 0; max-width: 100%; }
+  .hud-spc .spc-chip { gap: 4px; padding-inline: 6px 7px; letter-spacing: -.015em; }
+  .hud-spc .spc-next { display: block; }
+  .hud-spc .spc-next > i { display: inline-block; margin-inline-end: 6px; }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
@@ -526,5 +542,8 @@ body.no-blur .hud-modal.hud-species-modal { background-color: var(--hud-paper-2,
   .hud-spc .hud-conception-head { flex-wrap: wrap; row-gap: 0; }
   .hud-spc .hud-conception-head > :first-child { min-width: 0; }
   .hud-spc .hud-conception :is(button, summary) { min-width: 0; max-width: 100%; }
+  .hud-spc .spc-chip { gap: 4px; padding-inline: 6px 7px; letter-spacing: -.015em; }
+  .hud-spc .spc-next { display: block; }
+  .hud-spc .spc-next > i { display: inline-block; margin-inline-end: 6px; }
 } }
 /* cq ↑ */

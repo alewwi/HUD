@@ -28,7 +28,7 @@
   overflow-wrap: anywhere; cursor: pointer; transition: background-color .15s ease, scale .15s ease;
 }
 .hud-rp-btn.is-plain { border-color: var(--hud-border, rgba(255, 255, 255, .16)); background: transparent; font-weight: 500; }
-.hud-rp-btn.is-main { flex: 1 1 100%; min-height: 40px; border-color: transparent; color: #fff; background: var(--hud-accent, #8c5ad2); font-weight: 700; }
+.hud-rp-btn.is-main { flex: 1 1 100%; min-height: 40px; border-color: transparent; color: var(--hud-accent-ink, #fff); background: var(--hud-accent, #8c5ad2); font-weight: 700; }
 .hud-rp-btn.is-x { flex: none; width: 32px; min-height: 32px; padding: 0; border-color: transparent; background: transparent; font-size: calc(18px * var(--hud-fs, 1)); font-weight: 400; }
 .hud-rp-btn:active { scale: .96; }
 .hud-rp-btn:focus-visible, .hud-rp-demo:focus-visible, .hud-rp-more :is(summary, pre):focus-visible { outline: 2px solid var(--hud-accent, #8c5ad2); outline-offset: 2px; }

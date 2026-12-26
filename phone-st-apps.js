@@ -11,8 +11,8 @@
 // (сообщения, звонки, банк, заметки…), в папку не идут: без дублей.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { движокPhoneST, экранPhoneSTвHUD } from './phone-st-link.js?v=23.91.20-species.1';
-import { escapeHtml } from './utils.js?v=23.91.20-species.1';
+import { движокPhoneST, экранPhoneSTвHUD } from './phone-st-link.js?v=23.91.21-species.1';
+import { escapeHtml } from './utils.js?v=23.91.21-species.1';
 
 /** Приложения форка, у которых в HUD есть своё: в папку не идут. */
 export const ДВОЙНИКИ_PHONE_ST = new Set(['list', 'phone', 'contacts', 'bank', 'shop', 'maps', 'notes', 'calendar', 'settings', 'appearance']);

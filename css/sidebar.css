@@ -87,7 +87,7 @@
 .hud-side-guide > span {
   position: absolute; top: 46%; left: 8px; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
   font: 600 calc(11px * var(--hud-fs, 1))/1.2 var(--hud-font-headers, inherit); letter-spacing: 0.04em;
-  color: #fff; background: var(--hud-accent, #de859f); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  color: var(--hud-accent-ink, #fff); background: var(--hud-accent, #de859f); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
 /* --- Шапка ------------------------------------------------------------- */

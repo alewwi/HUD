@@ -26,7 +26,7 @@ let ctx = { chatId: 'c1', name1: 'Марк Грей', name2: 'Глеб', charact
 globalThis.SillyTavern = { getContext: () => ctx };
 for (const k of ['info', 'debug', 'warn']) console[k] = () => {};
 const м = (f) => import('file:///' + path.join(КОРЕНЬ, f).replace(/\\/g, '/') + '?v=' + ВЕРСИЯ);
-const { settings, наборАватарок } = await м('settings.js');
+const { settings, наборАватарок, общееФотоЧужое } = await м('settings.js');
 const A = await м('avatars.js');
 const S = await м('avatar-storage.js');
 const С = await м('settings-sync.js');
@@ -80,6 +80,48 @@ ctx.userAvatar = 'p1.png';
 ctx.characterId = 0;
 A.сменаПортретов();
 
+// --- Общее фото прежних версий и несколько персон: своя картинка Таверны, а не одно лицо на всех ---
+{
+  const общее = { avatarProfiles: {}, avatarUserImg: '/me.png', avatarUserNames: '' };
+  const персона = (файл) => { ctx.userAvatar = файл; ctx.name1 = ctx.powerUserSettings.personas[файл]; A.сменаПортретов(); return A.getUserAvatarUrl(); };
+  const прежний = ctx;
+  ctx = { ...ctx, powerUserSettings: { personas: { 'user-default.png': 'User', 'p1.png': 'Марк Грей', 'p2.png': 'Ада' } } };
+  Object.assign(settings, общее);
+  проверить('несколько персон, общее фото ничьё: у каждой своя картинка Таверны',
+    персона('p1.png').endsWith('type=persona&file=p1.png') && персона('p2.png').endsWith('type=persona&file=p2.png'));
+  проверить('общее фото цело, настройки не изменились', settings.avatarUserImg === '/me.png' && снимок(settings.avatarProfiles) === '{}');
+  проверить('редактор не подставляет чужое общее фото', !A.данныеПортрета('Ада', true).img && A.данныеПортрета('Ада', true).names === 'Ада');
+  settings.avatarUserNames = 'Марк, Маркуша';
+  проверить('общее фото с именем: только у своей персоны', персона('p1.png') === '/me.png' && персона('p2.png').endsWith('file=p2.png'));
+  A.назначитьПортрет('Ада', true, '/ada.png', 'Ада, Адочка');
+  проверить('первая правка не уносит чужое общее фото в набор персоны', A.getUserAvatarUrl() === '/ada.png' && наборАватарок().avatarUserNames === 'Ада, Адочка' && персона('p1.png') === '/me.png');
+  settings.avatarUserNames = '';
+  delete ctx.powerUserSettings.personas['p2.png'];
+  проверить('персона одна (не считая стандартной): общее фото остаётся', персона('p1.png') === '/me.png');
+  ctx.powerUserSettings.personas['user-default.png'] = 'Вера Грей';
+  проверить('стандартная персона со своим именем — тоже персона', персона('p1.png').endsWith('file=p1.png'));
+  проверить('ничьё общее фото можно вернуть кнопкой прежнего списка', !общееФотоЧужое());
+  settings.avatarUserNames = 'Вера Грей';
+  проверить('фото с чужим именем кнопка прежнего списка не копирует', общееФотоЧужое());
+  delete ctx.powerUserSettings.personas['p1.png'];
+  проверить('удалённая персона перестаёт считаться сразу', !общееФотоЧужое());
+  ctx.powerUserSettings.personas = { 'user-default.png': 'User', 'p1.png': 'Марк Грей' };
+  settings.avatarUserNames = '';
+
+  // Кнопка «Взять из персоны / из карточки»
+  проверить('картинка из Таверны мимо ручного портрета', A.фотоИзТаверны('', true) === '/thumbnail?type=persona&file=p1.png', A.фотоИзТаверны('', true));
+  ctx.characterId = 0;
+  Object.assign(settings, { avatarOverrides: [{ id: 'g', names: 'Глеб', img: '/g.png' }] });
+  A.сменаПортретов();
+  проверить('карточка бота мимо ручного портрета', A.overrideAvatarUrl('Глеб') === '/g.png' && A.фотоИзТаверны('Глеб', false) === '/thumbnail?type=avatar&file=gleb.png');
+  проверить('у человека без карточки кнопки нет', A.фотоИзТаверны('Павел', false) === '');
+  A.назначитьПортрет('Глеб', false, A.фотоИзТаверны('Глеб', false), 'Глеб, Глебушка');
+  проверить('взятое из карточки работает и по прозвищу', A.overrideAvatarUrl('Глебушка') === '/thumbnail?type=avatar&file=gleb.png');
+  ctx = прежний;
+  Object.assign(settings, общие(), { avatarProfiles: {} });
+  A.сменаПортретов();
+}
+
 // --- Карандаш: только точное имя ---
 Object.assign(settings, { avatarProfiles: {}, avatarOverrides: [{ id: 'vg', names: 'Вера Грей', img: '/vg.png' }], avatarCharNames: '', avatarCharImg: '' });
 A.сменаПортретов();
@@ -110,10 +152,21 @@ A.назначитьПортрет('Вера', false, '/v-short2.png');
   проверить('переименование переносит набор бота и его персон', S.перенестиНаборыБота(s, 'gleb.png', 'gleb2.png') === 2 &&
     s.avatarProfiles[JSON.stringify(['bot', 'gleb2.png'])]?.avatarCharImg === '/a.png' &&
     s.avatarProfiles[JSON.stringify(['bot', 'gleb2.png', 'p1.png'])]?.avatarUserImg === '/b.png' &&
-    !(JSON.stringify(['bot', 'gleb.png']) in s.avatarProfiles) && s.avatarProfiles[JSON.stringify(['bot', 'vera.png'])].avatarCharImg === '/c.png');
+    s.avatarProfiles[JSON.stringify(['bot', 'gleb.png'])].moved && !s.avatarProfiles[JSON.stringify(['bot', 'gleb.png'])].avatarCharImg && s.avatarProfiles[JSON.stringify(['bot', 'vera.png'])].avatarCharImg === '/c.png');
+  // Обмен настройками не возвращает переехавший набор, а прежнее имя отдаётся обратно.
+  const { слить } = await м('settings-sync.js');
+  const б = f => JSON.stringify(['bot', f]);
+  слить(s, { avatarProfiles: { [б('gleb.png')]: { at: 1, avatarCharImg: '/a.png' } }, savedAt: 5 });
+  проверить('обмен настройками не воскрешает набор под прежним именем', s.avatarProfiles[б('gleb.png')].moved === true && !s.avatarProfiles[б('gleb.png')].avatarCharImg);
+  s.avatarProfiles[б('gleb2.png')].avatarCharImg = '/new.png';
+  проверить('вернули боту прежнее имя — вернулись свежие портреты', S.перенестиНаборыБота(s, 'gleb2.png', 'gleb.png') === 2 && s.avatarProfiles[б('gleb.png')].avatarCharImg === '/new.png' && s.avatarProfiles[б('gleb2.png')].moved);
   s.avatarProfiles[JSON.stringify(['bot', 'x.png'])] = { at: 1, avatarCharImg: '/x.png' };
   проверить('существующий набор под новым именем не затирается', S.перенестиНаборыБота(s, 'x.png', 'vera.png') === 0 && s.avatarProfiles[JSON.stringify(['bot', 'vera.png'])].avatarCharImg === '/c.png');
   проверить('пустые и одинаковые имена ничего не трогают', S.перенестиНаборыБота(s, '', 'a') === 0 && S.перенестиНаборыБота(s, 'a', 'a') === 0 && S.перенестиНаборыБота({}, 'a', 'b') === 0);
+  // «Взять из карточки» хранит адрес карточки: переименовали бота — адрес идёт за ней.
+  const адрес = { avatarProfiles: {}, avatarCharImg: '/thumbnail?type=avatar&file=gleb.png', avatarOverrides: [{ img: "/thumbnail?type=avatar&file=Жак%20д%27Арк.png".replace('Жак', encodeURIComponent('Жак')).replace('д%27Арк', encodeURIComponent('д') + '%27' + encodeURIComponent('Арк')) }] };
+  проверить('переименование бота правит адрес карточки, чужие не трогает', S.перенестиНаборыБота(адрес, 'gleb.png', 'gleb 2.png') === 1 && адрес.avatarCharImg === '/thumbnail?type=avatar&file=gleb%202.png' && адрес.avatarOverrides[0].img.includes('%27'));
+  проверить('и у карточки с апострофом в имени', S.перенестиНаборыБота(адрес, "Жак д'Арк.png", 'zhak.png') === 1 && адрес.avatarOverrides[0].img === '/thumbnail?type=avatar&file=zhak.png');
   // Событие Таверны: подключение слушает CHARACTER_RENAMED и сохраняет.
   let сохранено = 0;
   globalThis.fetch = async () => { throw new TypeError('offline'); };

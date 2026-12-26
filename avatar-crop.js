@@ -1,18 +1,22 @@
-import { сохранитьФото } from './avatar-storage.js?v=23.91.20-species.1';
-import { т } from './i18n.js?v=23.91.20-species.1';
+import { сохранитьФото } from './avatar-storage.js?v=23.91.21-species.1';
+import { полнаяКартинка, однаКартинка } from './avatars.js?v=23.91.21-species.1';
+import { т } from './i18n.js?v=23.91.21-species.1';
 
 // До подтверждения исходник живёт только в диалоге. Новые портреты сохраняем квадратом 256 px.
-export function выбратьАватарку(имя = '', исходник = '', portrait = null) {
+// карточка: { url, игрок } — картинка этого человека в самой Таверне. Взяли её и не
+// двигали — запоминаем адрес, а не копию: сменят картинку в Таверне, сменится и здесь.
+export function выбратьАватарку(имя = '', исходник = '', portrait = null, карточка = null) {
   return new Promise(resolve => {
     const d = document.createElement('dialog');
     d.className = 'hud-avatar-crop';
-    d.innerHTML = `<strong></strong><div><button type="button"></button><input type="file" accept="image/*" hidden><button type="button"></button></div>
+    d.innerHTML = `<strong></strong><button type="button" class="hud-ava-card" hidden><img alt=""><b></b></button>
+      <div><button type="button"></button><input type="file" accept="image/*" hidden><button type="button"></button></div>
       <div><input type="url" placeholder="https://…" inputmode="url"><button type="button"></button></div>
       <small role="status"></small><section hidden><canvas width="512" height="512" tabindex="0"></canvas>
       <label><span></span><input type="range" min="1" max="5" step=".01" value="1"></label></section>
       <div><button type="button"></button><button type="button" disabled></button></div>`;
     const q = s => d.querySelector(s);
-    const [file, paste, load, cancel, save] = d.querySelectorAll('button');
+    const [card, file, paste, load, cancel, save] = d.querySelectorAll('button');
     const input = q('[type=file]'), url = q('[type=url]'), zoom = q('[type=range]'), canvas = q('canvas'), status = q('small');
     q('strong').textContent = т('Аватарка HUD') + (имя ? ' · ' + имя : '');
     d.setAttribute('aria-label', q('strong').textContent);
@@ -35,6 +39,14 @@ export function выбратьАватарку(имя = '', исходник = '
       note.textContent = т('Портрет персонажа привязан к боту, портрет игрока — к его текущей персоне у этого бота.');
       q('strong').after(note);
     }
+    if (карточка?.url) {
+      card.hidden = false;
+      card.querySelector('b').textContent = карточка.игрок ? т('Взять из персоны') : т('Взять из карточки');
+      const мини = card.querySelector('img');
+      мини.onerror = () => { card.hidden = true; }; // картинку в Таверне удалили
+      мини.src = карточка.url;
+      card.onclick = () => open(карточка.url, 'карточка');
+    }
     file.textContent = т('Из файла'); paste.textContent = т('Из буфера');
     load.textContent = т('По ссылке'); url.setAttribute('aria-label', т('Ссылка на картинку'));
     q('span').textContent = т('Масштаб'); cancel.textContent = т('Отмена'); save.textContent = т('Сохранить');
@@ -42,7 +54,7 @@ export function выбратьАватарку(имя = '', исходник = '
     canvas.setAttribute('aria-label', hint);
     let image, x, y, side, drag, serial = 0, result = null, request;
     const limitBytes = 8 * 1024 * 1024;
-    async function download(url, signal) {
+    async function download(url, signal, limitBytes) {
       const response = await fetch(url, { credentials: 'same-origin', referrerPolicy: 'no-referrer', signal });
       const type = response.headers.get('content-type') || '';
       if (!response.ok || !type.startsWith('image/') || Number(response.headers.get('content-length')) > limitBytes) {
@@ -69,7 +81,17 @@ export function выбратьАватарку(имя = '', исходник = '
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(image, x - side / 2, y - side / 2, side, side, 0, 0, out.width, out.height);
     }
-    let original;
+    let original, изТаверны = false, зумТаверны = 1;
+    // Миниатюра Таверны — середина картинки (обычно 2:3), а кружок берёт из неё
+    // квадрат. Открываем оригинал в том же кадре: в окне видно то, что встанет в
+    // HUD. Пропорции берём у самой миниатюры: размер меняют, а то и выключают.
+    async function кадрТаверны(w, h) {
+      const мини = card.querySelector('img');
+      try { await мини.decode(); } catch { return 1; }
+      const доля = мини.naturalWidth / мини.naturalHeight;
+      return доля > 0 ? Math.min(w, h) / Math.min(w, h, h * доля, w / доля) : 1;
+    }
+    const подсказка = () => (изТаверны ? т('Картинка из Таверны. Если не двигать, HUD будет сам следить за её заменой.') + ' ' : '') + hint;
     // Чужой сайт без разрешения CORS не отдаёт картинку браузеру, а буфер обмена
     // по HTTP (телефон в домашней сети) закрыт. Обычный совет про 8 МБ тут не поможет.
     const СОВЕТ = {
@@ -89,15 +111,23 @@ export function выбратьАватарку(имя = '', исходник = '
           const u = new URL(blob, location.href);
           if (!['https:', 'http:'].includes(u.protocol) && !blob.startsWith('data:image/')) throw Error();
           const timer = setTimeout(() => controller.abort(), 20000);
-          try { blob = await download(u, controller.signal); } finally { clearTimeout(timer); }
+          // Картинка своей Таверны: берём оригинал любого веса, не открылся — миниатюру.
+          try {
+            blob = откуда === 'карточка'
+              ? await download(new URL(полнаяКартинка(blob), location.href), controller.signal, Infinity).catch(() => download(u, controller.signal, Infinity))
+              : await download(u, controller.signal, limitBytes);
+          } finally { clearTimeout(timer); }
         }
-        if (!blob?.type.startsWith('image/') || blob.size > limitBytes) throw Error();
+        if (!blob?.type.startsWith('image/') || (откуда !== 'карточка' && blob.size > limitBytes)) throw Error();
         const decoded = await createImageBitmap(blob);
+        const кадр = откуда === 'карточка' ? await кадрТаверны(decoded.width, decoded.height) : 1;
         if (token !== serial) { decoded.close(); return; }
         image?.close(); image = decoded;
         original = source === portrait?.img;
-        zoom.value = 1; x = image.width / 2; y = image.height / 2;
-        draw(); status.textContent = hint; q('section').hidden = false; save.disabled = false;
+        изТаверны = откуда === 'карточка';
+        zoom.value = кадр;
+        зумТаверны = Number(zoom.value); x = image.width / 2; y = image.height / 2;
+        draw(); status.textContent = подсказка(); q('section').hidden = false; save.disabled = false;
       } catch {
         if (token !== serial) return;
         save.disabled = !image; q('section').hidden = !image;
@@ -139,7 +169,9 @@ export function выбратьАватарку(имя = '', исходник = '
     save.onclick = async () => {
       const token = ++serial;
       let src = portrait?.img;
-      if (!original || Number(zoom.value) !== 1 || image.width !== image.height) {
+      const неДвигали = Number(zoom.value) === зумТаверны && Math.abs(x - image.width / 2) < 1 && Math.abs(y - image.height / 2) < 1;
+      if (изТаверны && неДвигали) src = карточка.url;
+      else if (!original || Number(zoom.value) !== 1 || image.width !== image.height) {
         const out = document.createElement('canvas');
         out.width = out.height = 256; draw(out);
         src = out.toDataURL('image/webp', .82);
@@ -147,7 +179,7 @@ export function выбратьАватарку(имя = '', исходник = '
       }
       // Не закрываем диалог до проверки файла. Отмена во время загрузки
       // не должна менять портрет или восстанавливать удалённую запись.
-      for (const el of [file, input, paste, url, load, zoom, names, save]) el.disabled = true;
+      for (const el of [card, file, input, paste, url, load, zoom, names, save]) el.disabled = true;
       d.onpaste = null;
       canvas.onpointerdown = canvas.onpointermove = canvas.onkeydown = null;
       status.textContent = т('Сохраняю аватарку…');
@@ -158,6 +190,8 @@ export function выбратьАватарку(имя = '', исходник = '
     };
     d.onclose = () => { ++serial; request?.abort(); image?.close(); d.remove(); resolve(result); };
     document.body.append(d); d.showModal();
-    if (исходник) open(исходник);
+    // Уже стоит картинка Таверны — открываем её оригинал, а не миниатюру.
+    if (карточка?.url && исходник && однаКартинка(исходник, карточка.url)) open(карточка.url, 'карточка');
+    else if (исходник) open(исходник);
   });
 }
