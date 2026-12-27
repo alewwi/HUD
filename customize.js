@@ -5,52 +5,58 @@
 // грузится через import() при первом открытии окна (загрузитьКастомизацию):
 // при старте ни окно, ни пример HUD не нужны.
 
-import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.24';
-import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.24';
-import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.24';
-import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.24';
-import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.24';
-import { запомнитьШаг } from './events.js?v=23.91.24';
-import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.24';
-import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.24';
-import { makeFontOptions } from './fonts.js?v=23.91.24';
-import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.24';
-import { пометкаВыключено } from './customize-off.js?v=23.91.24';
-import { задатьХранилищеЗППП } from './render/sti.js?v=23.91.24';
-import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.24';
-import { порядокГрупп } from './tabs-order.js?v=23.91.24';
-import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.24';
-import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.24';
-import { hudБлоки } from './hud-block.js?v=23.91.24';
-import { parseHUDComplex } from './hud-parser.js?v=23.91.24';
-import { новыеСверху } from './render/carryover.js?v=23.91.24';
-import * as ПРИМЕР_RU from './render/sample-hud.js?v=23.91.24';
-import * as ПРИМЕР_EN from './render/sample-hud-en.js?v=23.91.24';
-import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.24';
-import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.24';
+import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.25';
+import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.25';
+import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.25';
+import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.25';
+import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.25';
+import { запомнитьШаг } from './events.js?v=23.91.25';
+import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.25';
+import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.25';
+import { makeFontOptions } from './fonts.js?v=23.91.25';
+import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.25';
+import { пометкаВыключено } from './customize-off.js?v=23.91.25';
+import { задатьХранилищеЗППП } from './render/sti.js?v=23.91.25';
+import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.25';
+import { порядокГрупп } from './tabs-order.js?v=23.91.25';
+import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.25';
+import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.25';
+import { hudБлоки } from './hud-block.js?v=23.91.25';
+import { parseHUDComplex } from './hud-parser.js?v=23.91.25';
+import { новыеСверху } from './render/carryover.js?v=23.91.25';
+import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.25';
+import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.25';
 // Пример HUD на языке интерфейса: английский — в режиме ENG (i18n.js).
 // Язык из таблицы переводчика: английский пример с переведёнными кусками
 // (render/sample-translate.js), пересобирается при смене языка или файла.
+// Грузится только нужный: русский — при русском интерфейсе, английский — при любом
+// другом (загрузитьПример зовётся перед каждым открытием окна).
+let ПРИМЕР_RU = null, ПРИМЕР_EN = null;
+export async function загрузитьПример() {
+  if (английский()) ПРИМЕР_EN ||= await import('./render/sample-hud-en.js?v=23.91.25');
+  else ПРИМЕР_RU ||= await import('./render/sample-hud.js?v=23.91.25');
+}
 let примерТаблицы = null, ключПримера = '';
 const пример = () => {
-  if (!английский()) return ПРИМЕР_RU;
+  // Язык сменили при открытом окне: до его следующего открытия — тот пример, что есть.
+  if (!английский() || !ПРИМЕР_EN) return ПРИМЕР_RU || ПРИМЕР_EN;
   const ключ = ключЯзыкаТаблицы();
   if (!ключ) return ПРИМЕР_EN;
   if (ключ !== ключПримера) { примерТаблицы = перевестиМодуль(ПРИМЕР_EN, строкаТаблицы); ключПримера = ключ; }
   return примерТаблицы;
 };
 const текстПримера = (s) => (ключЯзыкаТаблицы() ? отобразитьСтроку(s, (к) => строкаТаблицы(к) || к) : s);
-import { задатьПримерСемьи } from './render/conception.js?v=23.91.24';
-import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.24';
-import { задатьПримерМета } from './sample-meta.js?v=23.91.24';
-import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.24';
-import { привязатьИсторию } from './render/intimacy.js?v=23.91.24';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.24';
-import { собратьРисунок } from './render/lazy-svg.js?v=23.91.24';
-import { attachHelpMarks } from './help.js?v=23.91.24';
-import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.24';
-import { строкаВидаЧата } from './chat-looks.js?v=23.91.24';
-import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.24';
+import { задатьПримерСемьи } from './render/conception.js?v=23.91.25';
+import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.25';
+import { задатьПримерМета } from './sample-meta.js?v=23.91.25';
+import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.25';
+import { привязатьИсторию } from './render/intimacy.js?v=23.91.25';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.25';
+import { собратьРисунок } from './render/lazy-svg.js?v=23.91.25';
+import { attachHelpMarks } from './help.js?v=23.91.25';
+import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.25';
+import { строкаВидаЧата } from './chat-looks.js?v=23.91.25';
+import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.25';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyCardUiState, applyThemeColors, getStContextSafe, lastLazyThunks, readCardUiState, renderHUD, saveSettings, РАЗДЕЛИТЕЛИ, РАМКИ_ПОРТРЕТА, УГЛЫ_ШАПКИ, видыМенялись, выбор, перерисоватьКарточкиЧата, путьУзла.
@@ -221,7 +227,6 @@ export function разметкаПанелиТемы() {
             ${основа.выбор('sceneCredits', 'Титры сцены', 'Под карточкой: «конец сцены», кто в ролях, место и время.', [['off', 'Нет'], ['on', 'Показывать']])}
             ${основа.выбор('moonPhase', 'Фаза луны', 'По игровой дате: плашка в погоде и тень на луне в небе.', [['true', 'Показывать'], ['false', 'Нет']])}
             ${основа.выбор('subtextVeil', 'Скрытый подтекст', 'Под «водой»: открывается нажатием.', [['true', 'Под водой'], ['false', 'Открыто']])}
-            ${основа.выбор('diaryMoodHand', 'Почерк по настроению', 'У листа дневника свой почерк по настроению записи: моноширинный у расчёта, сжатый у напряжения, каракули у паники. «Мой шрифт» — везде шрифт дневника из настроек выше.', [['on', 'По настроению'], ['off', 'Мой шрифт']])}
             ${основа.выбор('diaryVeil', 'Запись об игроке', 'Под акварелью: открывается нажатием.', [['true', 'Под акварелью'], ['false', 'Открыто']])}
             ${основа.выбор('lightFollowsTime', 'Свет по времени', 'Тень карточки падает от солнца или луны сцены: утром вправо, вечером влево, ночью холоднее', [['off', 'Нет'], ['subtle', 'Слегка'], ['full', 'Полностью']])}
           </div></details>
@@ -241,6 +246,8 @@ export function разметкаПанелиТемы() {
             + (б.ключ === 'clothesView' ? основа.выбор('underwearView', 'Бельё', 'Комплект с силуэтами или слоем между кожей и одеждой (если бельё включено в настройках)', [['set', 'Комплект'], ['layer', 'Слоем']]) + пометкаВыключено('underwearView') : '')
             // Цикл в карточке идёт после беременности и «После родов» — последним в «Теле и здоровье».
             + (б.ключ === 'postpartumView' ? `<div class="hud-theme-row" title="Как выглядит цикл на карточке: кольцо, календарь или другой вид. Справа видно сразу."><label>Менструальный цикл:</label><select class="hud-theme-select-input hud-custom-rerender" data-key="cycleView">${Object.entries(ВИДЫ_ЦИКЛА).map(([k, имя]) => `<option value="${k}"${(s.cycleView || 'ring') === k ? ' selected' : ''}>${имя}</option>`).join('')}</select></div>` : '')
+            // Почерк по настроению — у вида дневника: в «Сцене» его не находили.
+            + (б.ключ === 'diaryView' ? основа.выбор('diaryMoodHand', 'Почерк по настроению', 'У листа дневника свой почерк по настроению записи: моноширинный у расчёта, сжатый у напряжения, каракули у паники. «Мой шрифт» — везде «Шрифт дневника» из раздела «Шрифты и размеры».', [['on', 'По настроению'], ['off', 'Мой шрифт']]) : '')
             // Силуэт карты тела — сразу за видом карты; почерк тела — у дневника тела.
             + (б.ключ === 'bodyMapView' ? пунктыСилуэта() : '')
             + (б.ключ === 'bodyDiaryView' ? основа.выбор('bodyDiaryHand', 'Почерк тела', 'Запись дневника тела меняет вид по накалу сцены: на пике — крупнее и рваный ритм, после — ровно и мельче', [['off', 'Нет'], ['on', 'Да']]) : '')).join('')
@@ -1115,6 +1122,10 @@ export function открытьКастомизацию() {
     let значкиЖдут = 0;
     const значкиПозже = () => { if (значкиЖдут) return; значкиЖдут = requestAnimationFrame(() => { значкиЖдут = 0; обновитьЗначкиКонтраста(окно.querySelector('.hud-custom-settings')); }); };
     ['input', 'change', 'click'].forEach(тип => окно.addEventListener(тип, значкиПозже));
+    const кНастройке = (e) => нажатиеВПримере(окно, e, () => { const панель = окно.querySelector('.hud-custom-settings .hud-theme-panel'); if (панель) задатьОткрыто(панель, true); });
+    // Скрытая запись («О ней», подтекст) открывается сама и дальше нажатие не
+    // пускает (events.js, переключитьПелену): подсказку настроек показываем раньше.
+    window.addEventListener('click', (e) => { if (e.target?.closest?.('.hud-deep, .hud-wash, .hud-sv') && !e.target.closest('a, button, .hud-lore-btn') && окно.contains(e.target)) кНастройке(e); }, true);
     окно.addEventListener('click', (e) => {
       if (e.target === окно || e.target.closest('.hud-custom-close')) { закрытьКастомизацию(); return; }
       const режимСсылок = e.target.closest('.hud-custom-linknav');
@@ -1122,7 +1133,7 @@ export function открытьКастомизацию() {
       const кусок = e.target.closest('[data-piece]');
       if (кусок) { переключитьКартинку(кусок, () => { основа.applyThemeColors(); основа.saveSettings(); }); return; }
       if (e.target.closest('.hud-theme-preset')) setTimeout(() => заполнитьКартинки(окно), 500);
-      нажатиеВПримере(окно, e, () => { const панель = окно.querySelector('.hud-custom-settings .hud-theme-panel'); if (панель) задатьОткрыто(панель, true); });
+      кНастройке(e);
       const подробно = e.target.closest('.hud-detail-toggle');
       if (подробно) { переключитьПодробно(подробно, основа.saveSettings); заполнитьКартинки(окно); return; }
       if (e.target.closest('.hud-custom-refresh')) собратьПросмотр(окно);

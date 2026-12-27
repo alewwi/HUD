@@ -31,6 +31,7 @@ const E = await модуль('render/extras.js');
 const LF = await модуль('render/life.js');
 const PE = await модуль('render/phone-extra.js');
 const I = await модуль('i18n.js');
+await I.загрузитьАнглийский(); // словарь грузится по надобности
 const текст = (h) => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 settings.language = 'ru';

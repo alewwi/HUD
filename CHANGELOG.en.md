@@ -4,6 +4,18 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.25 — 2026-12-27
+
+- Faster: chats open more lightly, the card after a reply is built about twice as fast, and “Show more” freezes less. Recently opened card tabs switch faster (except on iPhones and iPads).
+- Faster: the HUD no longer rewrites the chat file every second and a half while a reply is being written. Its records wait for the end of the reply and are saved together. Whatever you press yourself is saved right away. If the page leaves the screen or the phone is locked, the waiting records are sent at once.
+- Faster: the English dictionary (over a megabyte) loads only when English or your own table translation is chosen. The “Customize” sample loads only in the interface language. If the dictionary fails to load, the HUD stays in Russian and says so, and tries again the next time you choose a language.
+- Faster: parsing the HUD in the background loads 15 files instead of 238. “🧹 Speed up Tavern styles” now defuses more of the Tavern’s own heavy rules.
+- Changed: “Handwriting by mood” moved to “Customize” → “Block views” → “Blocks: Diary”, right under the diary view. It used to be in “Scene and hidden”.
+- Changed: pressing a block in the “Customize” sample finds all of its settings. A pill, a seal or an icon no longer hides the view of the block itself, every section of the standard “World” leads to its own view, and decorations that are off are offered where they would appear.
+- New: every block in that menu has a “Background and text” line: background colour and transparency, font and size, only those that affect this block.
+- Fixed: jumping to a setting on a phone pushed the “Customize” window up and showed the Tavern below it. The same happened when the assistant showed a setting.
+- Fixed: pressing a hidden diary entry in the sample opened it but did not show its settings. Labels in the settings menu are now at least 11 px.
+
 ## 23.91.24 — 2026-12-26
 
 - New: a “🔥 Kinks and fetishes outside the scene” list in “Living details”: off, kinks and fetishes, kinks only or fetishes only. Like living details, the model gets one line “show the character’s reaction in their own character”, with no ready-made examples, at the same frequency and with the same pause between repeats, but also outside an NSFW scene. The list is shown while living details are on. When the intimacy part is set to “Never”, it is greyed out and marked “not working”. It works with “Auto” and does not pull in the NSFW part of the prompt.

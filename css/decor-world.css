@@ -23,7 +23,7 @@
 /* рвётся только длинное слово, и с переносом */
 .dw :is(p, h4, b, .nm, .pd, .tp, .foot, .kd > span, .hud-horo-text, .notes span, .dw-cite) { hyphens: auto; hyphenate-limit-chars: 10 4 3; overflow-wrap: break-word; }
 .dw.dw.dw.is-front p { text-align: start; hyphenate-limit-chars: 6 3 3; }
-.dw.dw.dw.is-sky .band > span { align-self: stretch; margin-inline: -4px; padding-inline: 5px; text-align: center; background: var(--tw); }
+.dw.dw.dw.is-sky .band > span { align-self: stretch; margin-inline: -4px; padding-inline: var(--dw-sky-pi, 5px); text-align: center; background: var(--tw); }
 .dw.dw.dw.is-sky .band > .pd { padding-top: 9px; background: linear-gradient(color-mix(in srgb, var(--tw) 0%, transparent), var(--tw) 10px); }
 .dw svg[class*="dw-"], .dw-beacon svg { display: block; }
 .dw .hud-v-ico { display: inline-block; }
@@ -306,7 +306,7 @@
 .dw.dw.dw.is-sky .tp { font-size: 1.4em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 /* Шесть полос и больше: подпись мельче и без разрядки, градусы одной строкой, — иначе «Вечер» рвался. */
 .dw.dw.dw.is-sky .sky:has(.band:nth-of-type(6)) .pd { font-size: calc(10px * var(--hud-fs, 1)); letter-spacing: 0; hyphens: auto; hyphenate-limit-chars: 7 3 3; }
-.dw.dw.dw.is-sky .sky:has(.band:nth-of-type(6)) .band > span { margin-inline: -4px; padding-inline: 1px; }
+.dw.dw.dw.is-sky .sky:has(.band:nth-of-type(6)) { --dw-sky-pi: 1px; }
 .dw.dw.dw.is-sky .sky:has(.band:nth-of-type(6)) .tp { font-size: 1.1em; white-space: nowrap; }
 /* провод над крышами: чем теплее, тем выше висит фонарик */
 .dw.dw.dw.is-sky .curve { z-index: 1; inset: 38% 0 auto; height: 24%; }
@@ -482,7 +482,7 @@
 .dw.dw.dw.is-forum .foot button.act .hud-v-ico { width: 15px; height: 15px; } .dw.dw.dw.is-forum .foot .a-rep.is-set { color: #ff9db1; background: rgba(255,90,122,.2); } :root.hud-scheme-light .dw.dw.dw.is-forum .foot .a-rep.is-set { color: #b01f45; }
 .dw.dw.dw.is-forum .foot .quote.is-set { color: var(--dw-ink); background: color-mix(in srgb, var(--v-acc) 34%, transparent); }
 /* «цитировать»: слова выделены, как в цитате */
-.dw.is-forum .body:has(.quote.is-set) > p { padding: 6px 10px; border-radius: 3px 10px 10px 3px; background: color-mix(in srgb, var(--v-acc) 20%, transparent); box-shadow: inset 3px 0 0 var(--dw-tone); }
+.dw.is-forum .body:has(.quote.is-set) > .dw-said { padding: 6px 10px; border-radius: 3px 10px 10px 3px; background: color-mix(in srgb, var(--v-acc) 20%, transparent); box-shadow: inset 3px 0 0 var(--dw-tone); }
 @container (max-width: 180px) { .dw.dw.dw.is-forum aside { gap: 3px 9px; padding: 11px 6px 11px 9px; } .dw.dw.dw.is-forum .ava { width: 34px; height: 34px; } .dw.is-forum .dw-ava { padding: 3px; } :root .dw.dw.dw.dw.dw.is-forum aside b { grid-column: 1 / -1; grid-row: 1; letter-spacing: 0; } .dw.is-forum aside .dw-ava { grid-row: 2 / span 2; } .dw.is-forum aside .dw-title { flex-wrap: wrap; gap: 2px 5px; } .dw.is-forum .dw-sign { padding-inline: 2px; } }
 @container (max-width: 300px) {
   :root .dw.dw.dw.dw.dw.is-forum .post { grid-template-columns: minmax(0, 1fr); border-radius: 4px 4px 14px 14px; }

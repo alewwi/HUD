@@ -765,8 +765,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.24**
+The latest version is **23.91.25**
 
+- ⚡ Faster: the card after a reply is built about twice as fast, the chat file is not rewritten in the middle of a reply, and the English dictionary loads only when needed. Pressing a block in the “Customize” sample finds all of its settings.
 - 🔥 Kinks and fetishes outside the scene: living details show the character’s reaction to a fetish or a kink outside intimacy too, adults only and never towards family. With “Auto” they come from past turns.
 - “Daily life” lists only wounds among wounds: fainting and insomnia stay in “Illnesses”. “Ate nothing” records no longer count as meals.
 - “Daily life” does not mix up talk about food with eating, numbers with prices, or a towel with a shower. “Hidden subtext” is simpler: a small iceberg instead of the bookmark and the folded corner.

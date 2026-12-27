@@ -561,7 +561,8 @@ body:has(> .hud-modal-overlay) > .hud-as-fab { z-index: 100010; }
 .hud-as-file:active { transform: scale(.96); }
 .hud-as-file.is-pic > img { display: block; max-width: 100%; max-height: 190px; border-radius: 10px; outline: 1px solid rgba(255, 255, 255, .14); outline-offset: -1px; }
 .hud-as-file.is-doc { max-width: 240px; padding: 5px 12px 5px 5px; }
-.hud-as-files:has(> :nth-child(2)) .hud-as-file.is-pic > img { width: 108px; height: 108px; object-fit: cover; }
+.hud-as-files:has(> :nth-child(2)) { --hud-as-pic: 108px; --hud-as-fit: cover; }
+.hud-as-files .hud-as-file.is-pic > img { width: var(--hud-as-pic, auto); height: var(--hud-as-pic, auto); object-fit: var(--hud-as-fit, fill); }
 .hud-as-gone { display: block; padding: 12px; font-size: calc(12px * var(--hud-fs, 1)); }
 .hud-ask-log.is-picking .hud-as-files { pointer-events: none; }
 .hud-as-win.is-drop::after { content: attr(data-drop); position: absolute; inset: 8px; z-index: 5; display: grid; place-items: center; padding: 20px; border: 2px dashed var(--hud-accent-text, var(--hud-accent, #8c5ad2)); border-radius: 14px; font-size: calc(15px * var(--hud-fs, 1)); font-weight: 600; text-align: center; background: color-mix(in srgb, var(--hud-paper-2, #1b1a20) 90%, transparent); pointer-events: none; }

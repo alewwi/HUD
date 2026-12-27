@@ -1901,6 +1901,16 @@
 
 .hud-tab-content { display: none; animation: hud-fade-in 0.3s ease; }
 .hud-tab-content.active { display: block; }
+/* Вкладки, которые только что были открыты (events.js, помнитьВкладку): спрятаны, но
+   оформление браузер держит готовым, и вернуться к ним вдвое быстрее. На iOS — нет:
+   там важнее память. */
+@supports (content-visibility: hidden) and (not (-webkit-touch-callout: none)) {
+  .hud-tabs-body > .hud-tab-content.hud-tab-warm:not(.active) {
+    display: block !important; content-visibility: hidden !important; overflow: hidden !important;
+    height: 0 !important; min-height: 0 !important; padding-block: 0 !important; margin-block: 0 !important; border-block-width: 0 !important;
+    animation: none !important; pointer-events: none !important;
+  }
+}
 
 .hud-header-info { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
 .hud-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--hud-accent); flex-shrink: 0; }

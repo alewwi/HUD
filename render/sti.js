@@ -26,18 +26,19 @@
 // (номер и свайп). Ни одного живого — акт не в счёт, и заражения от него тоже;
 // вернул свайп — вернулись и они.
 
-import { settings } from '../settings.js?v=23.91.24';
-import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.91.24';
-import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.91.24';
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.24';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.24';
-import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.91.24';
-import { английский, языкЗначенийМодели } from '../i18n.js?v=23.91.24';
-import { безМатки } from '../cast.js?v=23.91.24';
-import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.91.24';
-import { дм } from './conception.js?v=23.91.24';
-import { зерно, ЗНАК_ЛАБОРАТОРИИ, штрихкод, отметкаПробы, штатив, ПОДПИСЬ_ЛАБОРАНТА, ПЕЧАТЬ_ЛАБОРАТОРИИ, СТУПКА } from './decor-era.js?v=23.91.24';
-import { убралИгрок } from '../player-edits.js?v=23.91.24';
+import { сохранитьМету } from '../chat-save.js?v=23.91.25';
+import { settings } from '../settings.js?v=23.91.25';
+import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.91.25';
+import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.91.25';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.25';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.25';
+import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.91.25';
+import { английский, языкЗначенийМодели } from '../i18n.js?v=23.91.25';
+import { безМатки } from '../cast.js?v=23.91.25';
+import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.91.25';
+import { дм } from './conception.js?v=23.91.25';
+import { зерно, ЗНАК_ЛАБОРАТОРИИ, штрихкод, отметкаПробы, штатив, ПОДПИСЬ_ЛАБОРАНТА, ПЕЧАТЬ_ЛАБОРАТОРИИ, СТУПКА } from './decor-era.js?v=23.91.25';
+import { убралИгрок } from '../player-edits.js?v=23.91.25';
 
 const КЛЮЧ = 'tavernosHudSti';
 const Д = 864e5;
@@ -164,7 +165,7 @@ function хранилище() {
 function сохранить() {
   if (своёХранилище) return;
   const ctx = контекстST();
-  try { (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) {}
+  try { сохранитьМету(ctx); } catch (_) {}
 }
 
 /* --- Люди ------------------------------------------------------------------------ */

@@ -24,6 +24,7 @@ const проверить = (что, ок, подробно = '') => { всего
 
 const LF = await модуль('render/life.js');
 const I = await модуль('i18n.js');
+await I.загрузитьАнглийский(); // словарь грузится по надобности
 const { settings } = await модуль('settings.js');
 const текст = (h) => String(h).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const ход = (Dt, T, L, me = null) => ({ is_user: false, mes: 'Текст.\n[HUD]\n' + JSON.stringify({ sc: { Dt, T }, cs: [{ N: 'Вера Лунёва', L, Bs: 'eng: 70; sat: 70' }], ...(me ? { me } : {}) }) + '\n[/HUD]' });

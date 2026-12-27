@@ -14,13 +14,13 @@
 // пустить эфир, оторвать листок, поставить галочку, лайкнуть. Отметки живут
 // в памяти страницы (как голоса в новостях) и переживают перерисовку карточки.
 
-import { escapeHtml, hudHashSeed, безБуквицы } from '../utils.js?v=23.91.24';
-import { кружокФото } from '../avatars.js?v=23.91.24';
-import { ико, ИКОНКИ } from './view-icons.js?v=23.91.24';
-import { знакЗодиака } from '../i18n.js?v=23.91.24';
-import { видМираСтарины } from './medieval-views.js?v=23.91.24';
-import { обликСтарины } from './era-dress.js?v=23.91.24';
-import { слова, запасные, ЭМБЛЕМ, знакомаяСлужба, ПОГОД, ВРЕМЁН, знакПогодыЛюбой, ПЛАКАТОВ, знакомыйПлакат, НАБРОСКОВ, запаснаяРубрика, знакомоеОбъявление, украшен, темыЗаметок, гравюра, ГЕРБ, рассказчик, громкость, головы, графикКурса, стрелкаКурса, эмблема, МАЯК, кусокНеба, крышаТумбы, плакат, набросок, знакРанга } from './decor-world.js?v=23.91.24';
+import { escapeHtml, hudHashSeed, безБуквицы } from '../utils.js?v=23.91.25';
+import { кружокФото } from '../avatars.js?v=23.91.25';
+import { ико, ИКОНКИ } from './view-icons.js?v=23.91.25';
+import { знакЗодиака } from '../i18n.js?v=23.91.25';
+import { видМираСтарины } from './medieval-views.js?v=23.91.25';
+import { обликСтарины } from './era-dress.js?v=23.91.25';
+import { слова, запасные, ЭМБЛЕМ, знакомаяСлужба, ПОГОД, ВРЕМЁН, знакПогодыЛюбой, ПЛАКАТОВ, знакомыйПлакат, НАБРОСКОВ, запаснаяРубрика, знакомоеОбъявление, украшен, темыЗаметок, гравюра, ГЕРБ, рассказчик, громкость, головы, графикКурса, стрелкаКурса, эмблема, МАЯК, кусокНеба, крышаТумбы, плакат, набросок, знакРанга } from './decor-world.js?v=23.91.25';
 // Заголовок без значка и разметки — для видов старины.
 const безЗначка = (з) => String(з || '').replace(/<[^>]*>/g, '').replace(/^[^\p{L}]+/u, '').trim();
 const старинный = (вид) => вид === 'medieval' || вид === 'enchanted';
@@ -567,7 +567,7 @@ export function видКомментариев(комментарии, вид, �
         `<header class="dw-topic"><span class="dw-bub" aria-hidden="true">${ико('speech')}</span><b>Обсуждение</b><span><i>сообщений: ${все.length}</i><i>участников: ${людей}</i></span></header>`
         + все.map((к, i) => { const х = хэш(к.name), ранг = х % ЗВАНИЯ.length, ф = флажок('quote', к.name + к.text), о = кого(к), сеть = х % 3 !== 0;
           return `<article class="post r${ранг + 1}${i ? '' : ' is-first'}"><aside><span class="dw-ava${сеть ? ' is-net' : ''}">${кружокФото('span', 'ava', к.name, к.initials, `--c:${к.color}`)}</span><b>${т(к.name).replace(/([_.])/g, '$1<wbr>')}</b><span class="dw-title">${знакРанга(ранг + 1)}<small>${ЗВАНИЯ[ранг]}</small></span><span class="stars" aria-hidden="true">${ико('star').repeat(ранг + 1)}</span><small class="dw-n">сообщений: ${12 + х % 3000}</small></aside>`
-            + `<div class="body"><span class="no">#${i + 1}</span>${о ? `<blockquote class="dw-cite"><small>${т(о.name)}</small>${т(о.text)}</blockquote>` : ''}<p>${т(к.text)}</p><span class="dw-sign" aria-hidden="true">${т(безСобаки(к.name)).replace(/([_.])/g, '$1<wbr>')}</span><div class="foot">${счётчик('rep', к.name + к.text, х % 60, 'heart')}<button type="button" class="act quote${ф.cls}"${ф.attr.replace(' role="button" tabindex="0"', '')}>${ико('reply')}цитировать</button></div></div></article>`; }).join('')));
+            + `<div class="body"><span class="no">#${i + 1}</span>${о ? `<blockquote class="dw-cite"><small>${т(о.name)}</small>${т(о.text)}</blockquote>` : ''}<p class="dw-said">${т(к.text)}</p><span class="dw-sign" aria-hidden="true">${т(безСобаки(к.name)).replace(/([_.])/g, '$1<wbr>')}</span><div class="foot">${счётчик('rep', к.name + к.text, х % 60, 'heart')}<button type="button" class="act quote${ф.cls}"${ф.attr.replace(' role="button" tabindex="0"', '')}>${ико('reply')}цитировать</button></div></div></article>`; }).join('')));
     }
     return секция('cmt', заголовок, корень('cmt', вид,
       все.map((к, i) => { const х = хэш(к.name); return `<article class="post"><aside>${кружокФото('span', 'ava', к.name, к.initials, `--c:${к.color}`)}<b>${т(к.name).replace(/([_.])/g, '$1<wbr>')}</b><small>${ЗВАНИЯ[х % ЗВАНИЯ.length]}</small><span class="stars" aria-hidden="true">${ико('star').repeat(1 + х % 5)}</span><small>сообщений: ${12 + х % 3000}</small></aside><div class="body"><span class="no">#${i + 1}</span><p>${т(к.text)}</p><div class="foot">${счётчик('rep', к.name + к.text, х % 60, 'heart')}<span class="quote">${ико('reply')}цитировать</span></div></div></article>`; }).join('')));

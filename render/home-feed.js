@@ -13,22 +13,23 @@
 //     «жильё уже записано — hm не повторяй».
 // Расчёт — home-logic.js, вид — home.js.
 
-import { разборХода } from './carryover.js?v=23.91.24';
-import { namesLikelySame } from '../names.js?v=23.91.24';
-import { развернутьHUD } from '../offload.js?v=23.91.24';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.24';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.24';
-import { settings } from '../settings.js?v=23.91.24';
-import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.24';
-import { ходыКошелька } from './bank-feed.js?v=23.91.24';
-import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.24';
-import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.24';
-import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.24';
-import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.24';
-import { приОплатеДома } from './home.js?v=23.91.24';
-import { операция } from './home-panel.js?v=23.91.24';
-import { связьПраздников } from './holiday-lore.js?v=23.91.24';
-import { прошлоеЛи } from '../story-time.js?v=23.91.24';
+import { сохранитьМету as метаПозже } from '../chat-save.js?v=23.91.25';
+import { разборХода } from './carryover.js?v=23.91.25';
+import { namesLikelySame } from '../names.js?v=23.91.25';
+import { развернутьHUD } from '../offload.js?v=23.91.25';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.25';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.25';
+import { settings } from '../settings.js?v=23.91.25';
+import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.25';
+import { ходыКошелька } from './bank-feed.js?v=23.91.25';
+import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.25';
+import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.25';
+import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.25';
+import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.25';
+import { приОплатеДома } from './home.js?v=23.91.25';
+import { операция } from './home-panel.js?v=23.91.25';
+import { связьПраздников } from './holiday-lore.js?v=23.91.25';
+import { прошлоеЛи } from '../story-time.js?v=23.91.25';
 
 const ДЕНЬ = 864e5;
 const ГЛУБИНА = 300;
@@ -240,7 +241,7 @@ const теЖеСледы = (а, б) => а.length === б.length && а.every((x, i
 // только последний ответ (вестиКниги), отрисовка карточек её читает.
 const КЛЮЧ_КНИГИ = 'tavernosHudHomeBook';
 const метаЧата = () => { try { return globalThis.SillyTavern?.getContext?.()?.chatMetadata || null; } catch (_) { return null; } };
-const сохранитьМету = () => { try { const ctx = globalThis.SillyTavern?.getContext?.(); (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) { /* сохранится со следующей записью чата */ } };
+const сохранитьМету = () => { try { const ctx = globalThis.SillyTavern?.getContext?.(); метаПозже(ctx); } catch (_) { /* сохранится со следующей записью чата */ } };
 const объект = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 function книгаВладельца(владелец, создать = false) {
   const мета = метаЧата();
@@ -606,7 +607,7 @@ function спроситьЖильё(владелец, цель) {
   if (был !== undefined && был !== к) delete все[был];
   все[к] = цель;
   мета[КЛЮЧ_СПРОСИЛИ] = все;
-  try { const ctx = globalThis.SillyTavern?.getContext?.(); (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) { /* сохранится со следующей записью чата */ }
+  try { const ctx = globalThis.SillyTavern?.getContext?.(); метаПозже(ctx); } catch (_) { /* сохранится со следующей записью чата */ }
   return true;
 }
 
@@ -708,7 +709,7 @@ export function счетаДомаВPhoneST(д) {
   const выставлены = мета && Array.isArray(мета[КЛЮЧ_ВЫСТАВЛЕНЫ]) ? мета[КЛЮЧ_ВЫСТАВЛЕНЫ] : [];
   if (мета && !Array.isArray(мета[КЛЮЧ_ВЫСТАВЛЕНЫ])) мета[КЛЮЧ_ВЫСТАВЛЕНЫ] = выставлены;
   if (свестиСчетаPhoneST(б.recurring, д.св, выставлены)) {
-    try { const ctx = globalThis.SillyTavern?.getContext?.(); (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) { /* сохранится со следующей записью чата */ }
+    try { const ctx = globalThis.SillyTavern?.getContext?.(); метаПозже(ctx); } catch (_) { /* сохранится со следующей записью чата */ }
   }
   return { валюта: true, банк: с.банк, счетов: б.recurring.filter(x => x && x[МЕТКА_PHONE_ST] && !x.paidAt).length };
 }

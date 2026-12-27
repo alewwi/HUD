@@ -192,7 +192,7 @@ const снимок = (о = {}) => ({ владелец: 'Глеб Грей', id: 
   { const код = (await import('node:fs')).readFileSync(new URL('../index.js', import.meta.url), 'utf8');
     const от = код.indexOf('  function пишетОтвет()'), до = код.indexOf('  async function вернутьУдалённое(id)');
     let стоп = false; const слуш = {}, es = { on: (и, ф) => (слуш[и] ||= []).push(ф) }, et = { GENERATION_STARTED: 'с', MESSAGE_RECEIVED: 'п', GENERATION_STOPPED: 'о', CHAT_CHANGED: 'ч' };
-    const ф = new Function('идётОтвет', код.slice(от, до) + '; return { пишетОтвет, слушатьНачалоОтвета };')(() => стоп);
+    const ф = new Function('идётОтвет', 'следитьЗаОтветом', код.slice(от, до) + '; return { пишетОтвет, слушатьНачалоОтвета };')(() => стоп, () => {});
     const было = (и, ...а) => слуш[и].forEach(x => x(...а));
     стоп = true; проверить('событий нет — верим кнопке «стоп»', от > 0 && до > от && ф.пишетОтвет());
     ф.слушатьНачалоОтвета(es, et); было('с', 'quiet', {}, false); проверить('тихий запрос — не ответ', !ф.пишетОтвет());

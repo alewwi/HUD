@@ -16,47 +16,47 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.24';
-import { уверены } from './confirm-erase.js?v=23.91.24';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.24';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.91.24';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.25';
+import { уверены } from './confirm-erase.js?v=23.91.25';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.25';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.91.25';
 // X-ray на всю ширину: кнопка «Крупнее» в шапке темпа (свои обработчики нажатий).
-import './render/xray-full.js?v=23.91.24';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.24';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.24';
-import { прикрытьСырой } from './raw-guard.js?v=23.91.24';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.24';
-import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.24';
-import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.24';
-import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.24';
-import { кнопкиПузыря } from './render/messenger.js?v=23.91.24';
-import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.24';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.24';
-import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.24';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.24';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.24';
-import { общееДляЧата } from './chat-looks.js?v=23.91.24';
-import { полеВкл } from './deep-fields.js?v=23.91.24';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.24';
-import { живойШрифт } from './fonts.js?v=23.91.24';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.24';
-import { полныйПорядок } from './tabs-order.js?v=23.91.24';
-import { getWorldVotes } from './render/world.js?v=23.91.24';
-import { действиеМира } from './render/world-views.js?v=23.91.24';
-import { действиеЛинейки } from './render/views-story.js?v=23.91.24';
-import { действиеПредметов } from './render/views-things.js?v=23.91.24';
-import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.24';
-import { действиеМузыки } from './render/music.js?v=23.91.24';
-import { раскрытьПорцию } from './render/long-list.js?v=23.91.24';
-import { прогретьИсторию } from './render/carryover.js?v=23.91.24';
-import { подключитьПалитру } from './color-picker.js?v=23.91.24';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.24';
-import { вКадр, замер } from './utils.js?v=23.91.24';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.24';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.24';
-import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.24';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.24';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.24';
+import './render/xray-full.js?v=23.91.25';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.25';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.25';
+import { прикрытьСырой } from './raw-guard.js?v=23.91.25';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.25';
+import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.25';
+import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.25';
+import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.25';
+import { кнопкиПузыря } from './render/messenger.js?v=23.91.25';
+import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.25';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.25';
+import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.25';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.25';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.25';
+import { общееДляЧата } from './chat-looks.js?v=23.91.25';
+import { полеВкл } from './deep-fields.js?v=23.91.25';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.25';
+import { живойШрифт } from './fonts.js?v=23.91.25';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.25';
+import { полныйПорядок } from './tabs-order.js?v=23.91.25';
+import { getWorldVotes } from './render/world.js?v=23.91.25';
+import { действиеМира } from './render/world-views.js?v=23.91.25';
+import { действиеЛинейки } from './render/views-story.js?v=23.91.25';
+import { действиеПредметов } from './render/views-things.js?v=23.91.25';
+import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.25';
+import { действиеМузыки } from './render/music.js?v=23.91.25';
+import { раскрытьПорцию } from './render/long-list.js?v=23.91.25';
+import { прогретьИсторию } from './render/carryover.js?v=23.91.25';
+import { подключитьПалитру } from './color-picker.js?v=23.91.25';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.25';
+import { вКадр, замер } from './utils.js?v=23.91.25';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.25';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.25';
+import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.25';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.25';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.25';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -937,12 +937,15 @@ export function initGlobalEvents(ctx) {
       // клавиатуры Таверны (keyboard.js) на каждую запись перебирал всё её
       // содержимое двадцатью восемью селекторами.
       parent.querySelectorAll('.hud-tab').forEach(t => { if (t === tab) return; t.classList.toggle('active', false); if (t.hasAttribute('role')) { t.setAttribute('aria-selected', 'false'); t.tabIndex = -1; } });
+      const прежняя = tab.classList.contains('active') ? null : parent.querySelector('.hud-tab-content.active');
       parent.querySelectorAll('.hud-tab-content').forEach(c => c.classList.toggle('active', false));
+      помнитьВкладку(parent, прежняя);
       tab.classList.toggle('active', true);
       if (tab.hasAttribute('role')) { tab.setAttribute('aria-selected', 'true'); tab.tabIndex = 0; }
-      // Полоса прокручивается вбок: выбранный ярлык — целиком в её кадр.
       const полоса = tab.closest('.hud-tabs-header');
-      if (полоса) { const п = полоса.getBoundingClientRect(), я = tab.getBoundingClientRect(); if (я.left < п.left) полоса.scrollLeft -= п.left - я.left + 8; else if (я.right > п.right) полоса.scrollLeft += я.right - п.right + 8; }
+      // Полоса прокручивается вбок: выбранный ярлык — целиком в её кадр. Зовём, когда
+      // новая вкладка уже на месте: иначе браузер считает страницу дважды за нажатие.
+      const показатьЯрлык = () => { const п = полоса.getBoundingClientRect(), я = tab.getBoundingClientRect(); if (я.left < п.left) полоса.scrollLeft -= п.left - я.left + 8; else if (я.right > п.right) полоса.scrollLeft += я.right - п.right + 8; };
       // Отложенная вкладка собирается здесь — при первом открытии.
       let target = parent.querySelector(`#${tab.dataset.target}`);
       if (target && target.classList.contains('hud-tab-lazy') && ctx.renderLazyTab) {
@@ -953,6 +956,7 @@ export function initGlobalEvents(ctx) {
         if (ctx.attachHelpMarks) ctx.attachHelpMarks(target);
       }
       if (target) target.classList.add('active');
+      if (полоса) показатьЯрлык();
       if (target && былаВысота !== null && !tab.dataset.hudRestoring) плавнаяСменаВкладки(телоВкладок, былаВысота, target);
       // Значок привёл сюда: вопрос может лежать ниже края вкладки.
       clearTimeout(parent.__hudQuestionTimer);
@@ -2798,13 +2802,21 @@ function окноВкладки(с) {
 // чата и на каждом куске стрима), мерили все раскрытые карточки документа.
 let ужатьВсе = false;
 const ужатьКарточки = new Set();
+// Сменили вкладку — меряем только её: в остальных ничего не поменялось, а они
+// скрыты, и их списки всё равно меряются при показе. Полоса вкладок или сама вкладка.
+const ужатьВкладки = new Set();
 function ужатьСписки() {
   const все = ужатьВсе, набор = [...ужатьКарточки].filter(к => к.isConnected);
-  ужатьВсе = false; ужатьКарточки.clear();
-  if (!все && !набор.length) return;
-  замер('ужатьСписки', () => ужатьСпискиСразу(все ? null : набор));
+  const вкладки = new Set([...ужатьВкладки].filter(в => в.isConnected).map(в => (в.matches('.hud-tab-content') ? в : в.querySelector('.hud-tab-content.active'))).filter(Boolean));
+  ужатьВсе = false; ужатьКарточки.clear(); ужатьВкладки.clear();
+  if (все || набор.length) замер('ужатьСписки', () => ужатьСпискиСразу(все ? null : набор));
+  if (все) return;
+  for (const в of вкладки) {
+    const к = в.closest('.hud-os-card');
+    if (к && !набор.includes(к)) замер('ужатьСписки', () => ужатьСпискиСразу([к], в, false, true));
+  }
 }
-function ужатьСпискиСразу(карточки = null, область = null, повтор = false) {
+function ужатьСпискиСразу(карточки = null, область = null, повтор = false, сГрафом = false) {
   if (typeof window.matchMedia !== 'function' || !document.querySelectorAll) return;
   const широкий = window.matchMedia('(min-width: 601px)').matches;
   // 1. Чтения: видимые дети, видим ли сам список, ширина.
@@ -2824,7 +2836,7 @@ function ужатьСпискиСразу(карточки = null, област�
     рост: свои.has(с) ? с.scrollHeight : 0,
     колонка: свои.has(с) && getComputedStyle(с).flexDirection === 'column',
     дети: свои.get(с) || [...с.children].filter(x => { if (x.nodeType !== 1 || x.matches(НЕ_ПУНКТ)) return false; const ст = getComputedStyle(x); return ст.display !== 'none' && ст.position !== 'absolute'; }),
-    виден: !!с.offsetParent,
+    виден: !!с.offsetParent && !с.closest('.hud-tab-warm:not(.active)'),
     сетка: с.matches(СЕТКИ),
     сКнопкой: true,
     // В узкой панели лента стоит столбиком, как на телефоне: её тоже ужимаем.
@@ -2837,7 +2849,7 @@ function ужатьСпискиСразу(карточки = null, област�
   // Свёрнутый граф отношений в карточке уже 760px: граф 1000px сжат вдвое, и
   // подписи двух десятков связей сливались в кашу. Там подпись видна только у
   // выбранной связи (css/base.css, .is-narrow); в развёрнутом — все.
-  const графы = область ? [] : раскрытые.flatMap(к => [...к.querySelectorAll('.hud-rel-graph:not(.is-expanded)')]).map(г => [г, г.clientWidth]);
+  const графы = область && !сГрафом ? [] : раскрытые.flatMap(к => [...(область || к).querySelectorAll('.hud-rel-graph:not(.is-expanded)')]).map(г => [г, г.clientWidth]);
   for (const [г, ш] of графы) if (ш) г.classList.toggle('is-narrow', ш < 760);
   // 2. Записи: классы; у тех, что будем мерить, снимаем потолок.
   const мерить = [], ленты = [];
@@ -3077,6 +3089,16 @@ document.addEventListener('click', (e) => {
 // Смена вкладки: высота тела вкладок едет от прежней к новой, новое
 // содержимое проявляется. Без движения — если система просит меньше анимаций.
 const тише = меньшеДвижения;
+// Шесть последних вкладок карточки остаются «тёплыми» (base.css, .hud-tab-warm). Вкладку с
+// телефоном не держим: он сам смотрит, на экране ли он, — например, для значка нового ответа.
+const ТЁПЛЫХ = 6;
+function помнитьВкладку(корень, вкладка) {
+  if (!корень || !вкладка || вкладка.classList.contains('hud-tab-lazy') || вкладка.querySelector('[class*="hud-phone"]')) return;
+  const прежде = (корень.__тёплые || []).filter(в => в !== вкладка && в.isConnected);
+  вкладка.classList.add('hud-tab-warm');
+  корень.__тёплые = [...прежде, вкладка].slice(-ТЁПЛЫХ);
+  for (const в of прежде) if (!корень.__тёплые.includes(в)) в.classList.remove('hud-tab-warm');
+}
 export function плавнаяСменаВкладки(тело, было, панель) {
   if (!тело || тише() || typeof тело.animate !== 'function') return;
   if (тело.__hudAnim) тело.__hudAnim.cancel();
@@ -3337,7 +3359,9 @@ const ужатьПозже = (мс = 120, куда = null) => {
   if (куда === null) ужатьВсе = true;
   else {
     const к = куда.closest ? куда.closest('.hud-os-card') : null;
-    if (к) ужатьКарточки.add(к);
+    const вкладка = к && (куда.matches('.hud-tab-content') ? куда : куда.matches('.hud-tab') ? куда.closest('.hud-os-wrapper') : null);
+    if (вкладка) ужатьВкладки.add(вкладка);
+    else if (к) ужатьКарточки.add(к);
     else if (куда.querySelectorAll) куда.querySelectorAll('.hud-os-card').forEach(x => ужатьКарточки.add(x));
   }
   clearTimeout(таймерСписков); таймерСписков = setTimeout(ужатьСписки, мс);

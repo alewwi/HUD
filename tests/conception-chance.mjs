@@ -29,6 +29,7 @@ globalThis.SillyTavern = { getContext: () => ({ chat: [], chatMetadata: мета
 for (const k of ['info', 'debug', 'warn']) console[k] = () => {};
 
 const модуль = (имя) => import('file:///' + path.join(КОРЕНЬ, имя).replace(/\\/g, '/') + '?v=' + ВЕРСИЯ);
+await (await модуль('i18n.js')).загрузитьАнглийский(); // словарь грузится по надобности
 const { settings } = await модуль('settings.js');
 const I = await модуль('render/intimacy.js');
 const Co = await модуль('render/conception.js');

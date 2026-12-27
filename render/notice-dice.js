@@ -19,14 +19,15 @@
 // Хранилище — метаданные чата (tavernosHudNotice), бросок привязан к ходу
 // (mesid), свайпу и человеку. Бросок из старой сцены тоже идёт в ближайший ответ.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.24';
-import { settings } from '../settings.js?v=23.91.24';
-import { namesLikelySame } from '../names.js?v=23.91.24';
-import { адресДляCss, escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.24';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.24';
-import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.91.24';
-import { ико } from './view-icons.js?v=23.91.24';
-import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.91.24';
+import { сохранитьМету } from '../chat-save.js?v=23.91.25';
+import { имяДляВкладки } from '../utils.js?v=23.91.25';
+import { settings } from '../settings.js?v=23.91.25';
+import { namesLikelySame } from '../names.js?v=23.91.25';
+import { адресДляCss, escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.25';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.25';
+import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.91.25';
+import { ико } from './view-icons.js?v=23.91.25';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.91.25';
 
 const КЛЮЧ = 'tavernosHudNotice';
 export const кубикВкл = () => settings.noticeDice !== false;
@@ -47,7 +48,7 @@ function хранилище() {
 function сохранить() {
   if (пример) return;
   const ctx = контекст();
-  try { (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) { /* не критично */ }
+  try { сохранитьМету(ctx); } catch (_) { /* не критично */ }
 }
 // Удалили сообщения выше (chat-shift.js): бросок — за своим ходом, бросок
 // удалённого хода уходит. Без этого бросок пропадал с карточки, кнопка

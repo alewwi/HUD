@@ -17,16 +17,17 @@
 // переформулировка давала бы новый бросок — лишний шанс. Поэтому ключ —
 // время близости и партнёр, а первый бросок по этому ключу запоминается.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.24';
-import { namesLikelySame } from '../names.js?v=23.91.24';
-import { settings } from '../settings.js?v=23.91.24';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.24';
-import { полеВкл } from '../deep-fields.js?v=23.91.24';
-import { ручнойПол } from '../manual-gender.js?v=23.91.24';
-import { безМатки } from '../cast.js?v=23.91.24';
-import { наСдвиг } from '../chat-shift.js?v=23.91.24';
-import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.91.24';
-import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.91.24';
+import { сохранитьМету } from '../chat-save.js?v=23.91.25';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.25';
+import { namesLikelySame } from '../names.js?v=23.91.25';
+import { settings } from '../settings.js?v=23.91.25';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.25';
+import { полеВкл } from '../deep-fields.js?v=23.91.25';
+import { ручнойПол } from '../manual-gender.js?v=23.91.25';
+import { безМатки } from '../cast.js?v=23.91.25';
+import { наСдвиг } from '../chat-shift.js?v=23.91.25';
+import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.91.25';
+import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.91.25';
 
 const КЛЮЧ = 'tavernosHudConception';
 const РАЗДЕЛЫ_ПЛЮС = ['отцы', 'толчки', 'знают', 'имена'];
@@ -81,7 +82,7 @@ function закрытьРождённых(х) {
 function сохранить() {
   if (примерСемьи) return;
   const ctx = контекстST();
-  try { (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) {}
+  try { сохранитьМету(ctx); } catch (_) {}
 }
 
 // --- Якоря: ответы, где HUD это видел ----------------------------------------------
