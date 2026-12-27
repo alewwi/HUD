@@ -26,13 +26,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from '../settings.js?v=23.91.26';
-import { разныеЦвета, близкиеТона } from './tones.js?v=23.91.26';
-import { магияВМире, заклинанияВМире, смешаннаяМагия } from '../era.js?v=23.91.26';
-import { кругЧар, раздатьЗапасные } from './decor-era.js?v=23.91.26';
-import { escapeHtml, перевестиМетку } from '../utils.js?v=23.91.26';
-import { видБлока } from './views.js?v=23.91.26';
-import { рисунокАтласа } from './power-atlas.js?v=23.91.26';
+import { settings } from '../settings.js?v=23.91.27';
+import { разныеЦвета, близкиеТона } from './tones.js?v=23.91.27';
+import { магияВМире, заклинанияВМире, смешаннаяМагия } from '../era.js?v=23.91.27';
+import { кругЧар, раздатьЗапасные } from './decor-era.js?v=23.91.27';
+import { escapeHtml, перевестиМетку } from '../utils.js?v=23.91.27';
+import { видБлока } from './views.js?v=23.91.27';
+import { рисунокАтласа } from './power-atlas.js?v=23.91.27';
 
 /* --- Включено ли ----------------------------------------------------------- */
 

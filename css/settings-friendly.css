@@ -233,8 +233,18 @@
   --hud-accent-text: color-mix(in oklab, var(--hud-accent, #d9a64a) 52%, #000);
   background: rgba(0, 0, 0, .03);
 }
+/* Обратный случай: набор HUD светлый, а Таверна тёмная. Текст от светлой темы
+   (тёмный) ложился на тёмную панель, кнопки и пояснения было не прочитать. */
+:root.hud-scheme-light #hud-settings-wrapper:not(.hud-st-light) {
+  --hud-text: var(--SmartThemeBodyColor, #dcdcd2);
+  --hud-text-muted: color-mix(in srgb, var(--SmartThemeBodyColor, #dcdcd2) 78%, var(--hud-grey, #8a8690));
+  --hud-border: rgba(255, 255, 255, .16);
+  --hud-accent-text: color-mix(in oklab, var(--hud-accent, #d9a64a) 55%, #fff);
+}
 /* У заголовка «📊 TavernOS» цвет во встроенном стиле (settings-ui.js) — перебить можно только так. */
 #hud-settings-wrapper.hud-st-light > summary { color: var(--hud-accent-text, var(--hud-accent)) !important; }
+/* Рамка галочки цветом акцента с прозрачностью на светлом фоне терялась. */
+:root #hud-settings-wrapper.hud-st-light.hud-st-light.hud-st-light input[type="checkbox"]:not(.hud-toggle-input) { border-color: color-mix(in oklab, var(--hud-accent, #d9a64a) 60%, #000) !important; }
 #hud-settings-wrapper.hud-st-light .hud-meter-top small { opacity: .8; }
 #hud-settings-wrapper.hud-st-light .hud-set-group { background: rgba(255, 255, 255, .55); }
 #hud-settings-wrapper.hud-st-light .hud-set-group.hud-set-danger { background: rgba(200, 60, 60, .06); box-shadow: inset 0 0 0 1px rgba(168, 58, 58, .45); }

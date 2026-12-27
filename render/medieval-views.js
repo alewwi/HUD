@@ -11,13 +11,13 @@
 // Вид рисуется целиком в обёртке .hud-mv: стили не выходят за неё.
 // Время суток в «Тем временем» — то же, что у плашки погоды (частьДня).
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.26';
-import { старина, явнаяМагия } from '../era.js?v=23.91.26';
-import { английский } from '../i18n.js?v=23.91.26';
-import { миниатюра, каминМастерской, гербПисьма, печатьМастерской } from './medieval-workshop.js?v=23.91.26';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.27';
+import { старина, явнаяМагия } from '../era.js?v=23.91.27';
+import { английский } from '../i18n.js?v=23.91.27';
+import { миниатюра, каминМастерской, гербПисьма, печатьМастерской } from './medieval-workshop.js?v=23.91.27';
 // Краткая запись Мира: главное сразу, подробности раскрываются плавно по нажатию (render/world-life-views.js).
-import { подробно, пункт } from './world-life-views.js?v=23.91.26';
-import { безПовтора, фразы } from './know-lines.js?v=23.91.26';
+import { подробно, пункт } from './world-life-views.js?v=23.91.27';
+import { безПовтора, фразы } from './know-lines.js?v=23.91.27';
 
 // Шкатулка, как и прежние её виды, — с невидимым знаком против лорбука (defeatWI).
 // Мир — без него, как прежние виды Мира: звёздочка «Ввести в сюжет» и правка

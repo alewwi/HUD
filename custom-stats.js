@@ -16,8 +16,8 @@
 // можно сменить (ст.color): цвет группы полей (kind-*, его подбирает палитра
 // темы) или свой #rrggbb. Без выбора блок перекрашивается вместе с темой.
 
-import { escapeHtml } from './utils.js?v=23.91.26';
-import { ико, медаль } from './render/view-icons.js?v=23.91.26';
+import { escapeHtml } from './utils.js?v=23.91.27';
+import { ико, медаль } from './render/view-icons.js?v=23.91.27';
 
 // макс — верх шкалы для уровня (низкий, средний, высокий); у числа его нет.
 export const ВИДЫ_СТАТОВ = [
@@ -84,14 +84,19 @@ const МЕСТО_В_ОТВЕТЕ = {
   story: 'in the top-level "cst" object — one value for the whole story',
 };
 
+// Какие статы работают в открытом чате (stats-chat.js). Чат не открыт — все.
+let выборЧата = null;
+export function подключитьВыборСтатов(f) { выборЧата = typeof f === 'function' ? f : null; }
+
 /** Статы из настроек — только с именем, без дублей имени у одного владельца. */
 export function своиСтаты(s) {
   // Общий выключатель: статы не просятся у модели и не рисуются, список цел.
   if (s && s.customStatsOn === false) return [];
   const сырые = s && Array.isArray(s.customStats) ? s.customStats : [];
+  const годен = выборЧата ? выборЧата() : null;
   const было = new Set();
   return сырые.filter(ст => {
-    if (!ст || typeof ст !== 'object') return false;
+    if (!ст || typeof ст !== 'object' || (годен && !годен(ст))) return false;
     const имя = String(ст.name || '').trim();
     const кто = ['chars', 'user', 'story'].includes(ст.who) ? ст.who : 'chars';
     const ключ = кто + '|' + имя.toLowerCase();
@@ -99,6 +104,26 @@ export function своиСтаты(s) {
     было.add(ключ);
     return true;
   }).map(ст => ({ ...ст, name: String(ст.name).trim(), who: ['chars', 'user', 'story'].includes(ст.who) ? ст.who : 'chars', view: ВИД[ст.view] ? ст.view : 'num' }));
+}
+
+/**
+ * Прошлый HUD для модели (коды промта): значения только тех статов, что
+ * работают сейчас. Выключенный или удалённый иначе ехал бы в запросе, и модель
+ * продолжала бы его писать. Меняет объект на месте.
+ */
+export function толькоСвоиСтаты(к, s) {
+  if (!к || typeof к !== 'object') return к;
+  const статы = своиСтаты(s);
+  const убрать = (узел, поле, who) => {
+    if (!узел || typeof узел !== 'object' || !узел[поле] || typeof узел[поле] !== 'object') return;
+    const имена = new Set(статы.filter(ст => ст.who === who).map(ст => ст.name.toLowerCase()));
+    const стало = Object.fromEntries(Object.entries(узел[поле]).filter(([имя]) => имена.has(имя.trim().toLowerCase())));
+    if (Object.keys(стало).length) узел[поле] = стало; else delete узел[поле];
+  };
+  (Array.isArray(к.cs) ? к.cs : [к.cs]).forEach(ч => убрать(ч, 'Cst', 'chars'));
+  убрать(к.us, 'Cst', 'user');
+  убрать(к, 'cst', 'story');
+  return к;
 }
 
 /** Вкладка, в которой стат показан. */
@@ -178,10 +203,14 @@ function телоСтата(вид, значение, знак) {
   return { html: `<div class="hud-cst-meter is-num"><b class="hud-cst-score is-big">${escapeHtml(показ)}</b>${почему(пояснение)}</div>`, ур: 0 };
 }
 
+const знакСтата = (ст) => (ЗНАК.has(ст.icon) ? ст.icon : (ВИД[ст.view] || ВИД.num).знак);
+/** Медаль стата — для списка и окошка выбора. */
+export const медальСтата = (ст) => медаль(знакСтата(ст), 'hud-cst-medal');
+
 /** Блок стата на карточке. Пустое значение — пустая строка. */
 export function блокСтата(ст, значение) {
   if (!значение) return '';
-  const знак = ЗНАК.has(ст.icon) ? ст.icon : (ВИД[ст.view] || ВИД.num).знак;
+  const знак = знакСтата(ст);
   const { html, ур } = телоСтата(ст.view, значение, знак);
   const цв = цветСтата(ст);
   return `<div class="hud-v hud-cst hud-cst-v-${ст.view}${ур ? ' lv-' + ур : ''}${цв.класс} full-width" data-cst="${escapeHtml(ст.id || '')}"${цв.стиль}>`

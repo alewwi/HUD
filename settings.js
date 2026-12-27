@@ -519,6 +519,7 @@ export const defaultSettings = {
   // Свои статы (custom-stats.js) и свой промт для них ('' — общий шаблон).
   customStats: [],
   customStatsOn: true,
+  customStatsOffer: true, // в новом чате предложить статы из прошлых (stats-chat.js)
   customStatsPrompt: '',
   enableIntimacyExtras: true,
   enableHeatMap: true,

@@ -10,17 +10,18 @@
 // Дерево глубокой настройки большое (две с половиной сотни галочек), поэтому
 // собирается при первом раскрытии, а не вместе со всеми настройками.
 
-import { settings } from './settings.js?v=23.91.26';
-import { escapeHtml, mapKey } from './utils.js?v=23.91.26';
-import { т, английский } from './i18n.js?v=23.91.26';
-import { уверены } from './confirm-erase.js?v=23.91.26';
-import { КАТАЛОГ, списокВыключенного, каталогДляНастроек, ЧИСЛА_ХОДА, сколькоЗаХод } from './deep-fields.js?v=23.91.26';
-import { КАТАЛОГ_СЖАТИЯ, ПУТИ_СЖАТИЯ, лимитПоля, подписьЛимита, очиститьЛимиты, МАКС_СЛОВ, МАКС_ПУНКТОВ } from './compact-fields.js?v=23.91.26';
-import { КАТАЛОГ_СВОДКИ, ОСНОВА_СВОДКИ, ПУТИ_СВОДКИ, выборСводки, выборСвой, имяПункта, пунктВыключен } from './summary-fields.js?v=23.91.26';
-import { hudБлоки } from './hud-block.js?v=23.91.26';
-import { карточкаСводки, следитьЗаСводкой } from './render/summary-card.js?v=23.91.26';
-import { оценкаТокенов } from './token-budget.js?v=23.91.26';
-import { ВИДЫ_СТАТОВ, ЧЬИ_СТАТЫ, ВКЛАДКИ_ИСТОРИИ, ШАБЛОН_СВОИХ, ЗНАКИ_СТАТОВ, ЦВЕТА_СТАТОВ, СВОЙ_ЦВЕТ, цветСтата } from './custom-stats.js?v=23.91.26';
+import { settings } from './settings.js?v=23.91.27';
+import { escapeHtml, mapKey } from './utils.js?v=23.91.27';
+import { т, английский } from './i18n.js?v=23.91.27';
+import { уверены } from './confirm-erase.js?v=23.91.27';
+import { КАТАЛОГ, списокВыключенного, каталогДляНастроек, ЧИСЛА_ХОДА, сколькоЗаХод } from './deep-fields.js?v=23.91.27';
+import { КАТАЛОГ_СЖАТИЯ, ПУТИ_СЖАТИЯ, лимитПоля, подписьЛимита, очиститьЛимиты, МАКС_СЛОВ, МАКС_ПУНКТОВ } from './compact-fields.js?v=23.91.27';
+import { КАТАЛОГ_СВОДКИ, ОСНОВА_СВОДКИ, ПУТИ_СВОДКИ, выборСводки, выборСвой, имяПункта, пунктВыключен } from './summary-fields.js?v=23.91.27';
+import { hudБлоки } from './hud-block.js?v=23.91.27';
+import { карточкаСводки, следитьЗаСводкой } from './render/summary-card.js?v=23.91.27';
+import { оценкаТокенов } from './token-budget.js?v=23.91.27';
+import { чатСтатов, включённые, переключитьСтаты, новыйСтатЧата, можноВзять, показатьВыборСтатов, подключитьПанельСтатов } from './stats-chat.js?v=23.91.27';
+import { ВИДЫ_СТАТОВ, ЧЬИ_СТАТЫ, ВКЛАДКИ_ИСТОРИИ, ШАБЛОН_СВОИХ, ЗНАКИ_СТАТОВ, ЦВЕТА_СТАТОВ, СВОЙ_ЦВЕТ, цветСтата, медальСтата } from './custom-stats.js?v=23.91.27';
 
 // --- Глубокая настройка -------------------------------------------------------
 
@@ -251,15 +252,28 @@ function опции(список, выбрано) {
   return список.map(([v, имя]) => `<option value="${escapeHtml(v)}"${v === выбрано ? ' selected' : ''}>${escapeHtml(имя)}</option>`).join('');
 }
 
-function редакторСтата(ст) {
+// Галочка «работает в этом чате»; чат не открыт — её нет.
+const галкаЧата = (вкл) => `<label class="hud-cst-on" title="Работает ли этот стат в открытом чате. В других чатах — своя галочка"><input type="checkbox" class="hud-cst-ed-on" aria-label="Работает в этом чате" ${вкл ? 'checked' : ''}></label>`;
+
+/** Стат, выключенный в этом чате: одна строка, настройки спрятаны до включения. */
+function строкаВыключенного(ст) {
+  const чей = ЧЬИ_СТАТЫ.find(в => в.id === ст.who) || ЧЬИ_СТАТЫ[0], имя = String(ст.name || '').trim();
+  return `<div class="hud-cst-ed is-off${цветСтата(ст).класс}"${цветСтата(ст).стиль} data-id="${escapeHtml(ст.id)}">
+    <div class="hud-cst-ed-top">${галкаЧата(false)}<span class="hud-v hud-cst-off-ico">${медальСтата(ст)}</span>
+      <span class="hud-cst-off-text"><b${имя ? ' data-i18n-skip' : ''}>${имя ? escapeHtml(имя) : 'Без названия'}</b><small>${чей.имя}</small></span>
+      <button type="button" class="hud-ava-btn hud-cst-ed-del" title="Удалить стат из всех чатов">🗑️</button></div>
+  </div>`;
+}
+
+function редакторСтата(ст, вЧате = !!чатСтатов()) {
   const кто = ['chars', 'user', 'story'].includes(ст.who) ? ст.who : 'chars';
   const место = typeof ст.after === 'string' ? ст.after : '';
   const свой = СВОЙ_ЦВЕТ.test(ст.color || '');
   const места = [['^', 'В начале вкладки'], ['', 'В конце вкладки'], ...(ПОЛЯ_ДЛЯ_МЕСТА[кто] || []).map(([к, имя]) => [к, т('После поля') + ' «' + т(имя) + '»'])];
   return `<div class="hud-cst-ed" data-id="${escapeHtml(ст.id)}">
     <div class="hud-cst-ed-top">
-      <input type="text" class="text_pole hud-cst-ed-name" data-f="name" value="${escapeHtml(ст.name || '')}" placeholder="Название, например «Голод»">
-      <button type="button" class="hud-ava-btn hud-cst-ed-del" title="Удалить стат">🗑️</button>
+      ${вЧате ? галкаЧата(true) : ''}<input type="text" class="text_pole hud-cst-ed-name" data-f="name" value="${escapeHtml(ст.name || '')}" placeholder="Название, например «Голод»">
+      <button type="button" class="hud-ava-btn hud-cst-ed-del" title="Удалить стат из всех чатов">🗑️</button>
     </div>
     <textarea class="text_pole hud-cst-ed-hint" data-f="hint" rows="2" placeholder="Что значит и от чего меняется — модель прочтёт это как правило. Например: «насколько персонаж голоден; растёт с часами без еды, падает после еды»">${escapeHtml(ст.hint || '')}</textarea>
     <div class="hud-cst-ed-row">
@@ -277,8 +291,13 @@ export function разметкаСвоихСтатов() {
   return `<label class="hud-set-check hud-cst-master" title="Главный выключатель своих статов: выключено — модель о них не пишет, карточка их не показывает, список сохраняется"><input type="checkbox" id="hud-cst-on" ${settings.customStatsOn !== false ? 'checked' : ''}> <span>Свои статы включены</span></label>
     <div class="hud-set-note">Выключено — модели не уходит ни строчки о своих статах и карточка их не показывает. Список и настройки ниже сохраняются: включите снова — всё на месте.</div>
     <div class="hud-set-note">Свои статы: модель пишет их каждый ход рядом с остальным HUD, а карточка показывает блоком с вашим названием. Назовите стат, опишите, что он значит, выберите вид и где показывать. Место в карточке можно поменять и прямо там: зажмите блок и тяните.</div>
+    <div class="hud-set-note">В каждом чате свой набор: снимите галочку — стат перестанет работать только в этой истории. Название, смысл и вид у стата общие для всех чатов.</div>
+    <div class="hud-cst-allrow"><button type="button" class="hud-cst-all" id="hud-cst-all" role="checkbox" aria-checked="false" hidden><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8.5 6.5 13 15 3.5"/><path d="M11.5 12 12.7 13 21.5 3.5"/></svg><span>Все</span></button>
+      <div class="hud-cst-state" id="hud-cst-state" role="status"></div>
+      <div class="hud-cst-paused" id="hud-cst-paused" hidden>Главный выключатель выше снят — пока не работает ни один.</div></div>
     <div class="hud-cst-list" id="hud-cst-list"></div>
-    <div class="hud-set-apps"><button type="button" class="hud-theme-act" id="hud-cst-add" title="Новый стат: название, что он значит для модели, вид, значок, цвет и у кого он есть">➕ Добавить стат</button></div>
+    <div class="hud-set-apps"><button type="button" class="hud-theme-act" id="hud-cst-add" title="Новый стат: название, что он значит для модели, вид, значок, цвет и у кого он есть">➕ Добавить стат</button><button type="button" class="hud-theme-act" id="hud-cst-take" title="Окошко со статами, которые были в других историях: отметьте, какие взять в этот чат" hidden>📚 Взять из прошлых чатов</button></div>
+    <label class="hud-set-check" title="Открыли новый чат — над полем ввода появится окошко со статами из прошлых историй: можно взять нужные или начать без них"><input type="checkbox" id="hud-cst-offer" ${settings.customStatsOffer !== false ? 'checked' : ''}> <span>Предлагать статы из прошлых чатов в новом чате</span></label>
     <details class="hud-set-group hud-set-sub">
       <summary>📝 Промт своих статов</summary>
       <div class="hud-set-body">
@@ -293,6 +312,8 @@ function списокСтатов() {
   if (!Array.isArray(settings.customStats)) settings.customStats = [];
   return settings.customStats;
 }
+
+const ВЫКЛЮЧЕННЫХ_ВИДНО = 3;
 
 // --- Обработчики ----------------------------------------------------------------
 
@@ -442,20 +463,70 @@ export function подключитьРазделы(основа) {
   }
 
   // Свои статы.
-  document.getElementById('hud-cst-on')?.addEventListener('change', (e) => { settings.customStatsOn = e.target.checked; сохранить(); });
+  let подписать = null;
+  document.getElementById('hud-cst-on')?.addEventListener('change', (e) => { settings.customStatsOn = e.target.checked; подписать?.(); сохранить(); });
   const список = document.getElementById('hud-cst-list');
   if (!список) return;
-  const показать = () => {
-    const статы = списокСтатов();
-    список.innerHTML = статы.length ? статы.map(редакторСтата).join('') : '<div class="hud-ava-empty">Пока ни одного. Нажмите «Добавить стат».</div>';
+  const состояние = document.getElementById('hud-cst-state'), изПрошлых = document.getElementById('hud-cst-take'), все = document.getElementById('hud-cst-all');
+  подписать = () => {
+    // Стат без названия модели не уходит — в счёт не идёт.
+    const сИменем = списокСтатов().filter(с => с && String(с.name || '').trim()), отмечены = new Set(включённые());
+    const всего = сИменем.length, вЧате = !!чатСтатов(), вкл = сИменем.filter(с => отмечены.has(String(с.id))).length;
+    const выключены = settings.customStatsOn === false;
+    document.getElementById('hud-cst-paused').hidden = !выключены;
+    состояние.parentElement.hidden = !всего;
+    // Двойная галочка: обе — работают все, одна — часть, пусто — ни одного.
+    все.hidden = !вЧате || !всего;
+    все.setAttribute('aria-checked', !вкл ? 'false' : вкл < всего ? 'mixed' : 'true');
+    все.title = т(всего && вкл === всего ? 'Выключить все статы в этом чате' : 'Включить все статы в этом чате');
+    все.setAttribute('aria-label', т('Все статы в этом чате'));
+    состояние.innerHTML = вЧате ? `<span>${escapeHtml(т(выключены ? 'Отмечены в этом чате:' : 'Работают в этом чате:'))}</span> <span class="hud-cst-count"><b>${вкл}</b> ${escapeHtml(т('из'))} ${всего}</span>`
+      : `<span>${escapeHtml(т('Чат не открыт. Откройте его — и здесь можно будет выбрать, какие статы в нём работают.'))}</span>`;
+    изПрошлых.hidden = !вЧате || !можноВзять().length;
   };
-  показать();
-  document.getElementById('hud-cst-add')?.addEventListener('click', () => {
-    списокСтатов().push({ id: 'cst' + Date.now().toString(36), name: '', hint: '', view: 'num', who: 'chars', tab: 'memory', after: '' });
+  // Сперва работающие, за ними строками выключенные: первые три, остальные под «Ещё».
+  const показать = () => {
+    const статы = списокСтатов().filter(Boolean), вЧате = !!чатСтатов(), вкл = new Set(включённые());
+    const свои = статы.filter(с => вкл.has(String(с.id))), нет = статы.filter(с => !вкл.has(String(с.id))).map(строкаВыключенного);
+    const открыто = !!список.querySelector('.hud-cst-rest[open]');
+    const лишние = нет.length > ВЫКЛЮЧЕННЫХ_ВИДНО + 1 ? нет.splice(ВЫКЛЮЧЕННЫХ_ВИДНО) : [];
+    список.innerHTML = статы.length ? свои.map(с => редакторСтата(с, вЧате)).join('') + нет.join('')
+      + (лишние.length ? `<details class="hud-cst-rest"${открыто ? ' open' : ''}><summary>${escapeHtml(т('Ещё'))}: ${лишние.length}</summary>${лишние.join('')}</details>` : '')
+      : '<div class="hud-ava-empty">Пока ни одного. Нажмите «Добавить стат».</div>';
+    подписать();
+  };
+  // Сменили чат или взяли статы в окошке — список под него; галочка «Предлагать» тоже.
+  подключитьПанельСтатов(() => {
+    if (!список.isConnected) return;
     показать();
-    список.querySelector('.hud-cst-ed:last-child .hud-cst-ed-name')?.focus();
+    const предлагать = document.getElementById('hud-cst-offer');
+    if (предлагать) предлагать.checked = settings.customStatsOffer !== false;
+  });
+  показать();
+  изПрошлых.addEventListener('click', () => показатьВыборСтатов());
+  // Работают все — выключает все, иначе включает все; только в открытом чате.
+  все.addEventListener('click', () => {
+    переключитьСтаты(списокСтатов().filter(Boolean).map(с => с.id), все.getAttribute('aria-checked') !== 'true');
+    показать();
+  });
+  document.getElementById('hud-cst-offer')?.addEventListener('change', (e) => { settings.customStatsOffer = e.target.checked; основа.saveSettings(); });
+  document.getElementById('hud-cst-add')?.addEventListener('click', () => {
+    const id = 'cst' + Date.now().toString(36);
+    новыйСтатЧата({ id, name: '', hint: '', view: 'num', who: 'chars', tab: 'memory', after: '' });
+    показать();
+    список.querySelector(`.hud-cst-ed[data-id="${id}"] .hud-cst-ed-name`)?.focus();
     основа.saveSettings();
   });
+  // Галочка чата: строка меняется на месте, порядок — при следующем открытии,
+  // чтобы стат не выпрыгивал из-под пальца.
+  const переключить = (галка) => {
+    const ред = галка.closest('.hud-cst-ed'), ст = списокСтатов().find(с => с && String(с.id) === ред.dataset.id);
+    if (!ст) return;
+    if (!переключитьСтаты([ст.id], галка.checked)) { показать(); return; }
+    ред.outerHTML = галка.checked ? редакторСтата(ст, true) : строкаВыключенного(ст);
+    список.querySelector(`.hud-cst-ed[data-id="${CSS.escape(String(ст.id))}"] .hud-cst-ed-on`)?.focus({ preventScroll: true });
+    подписать();
+  };
   const правка = (e) => {
     const ред = e.target.closest('.hud-cst-ed');
     const поле = e.target.closest('[data-f]');
@@ -463,6 +534,7 @@ export function подключитьРазделы(основа) {
     const ст = списокСтатов().find(с => с && с.id === ред.dataset.id);
     if (!ст) return;
     ст[поле.dataset.f] = поле.value;
+    if (поле.dataset.f === 'name') подписать();
     // «Свой цвет» — в стате лежит сам цвет (последний свой помнится в ownColor);
     // рядом с выбором появляется палитра.
     if (поле.dataset.f === 'color' && поле.tagName === 'SELECT') {
@@ -474,13 +546,13 @@ export function подключитьРазделы(основа) {
     сохранить();
   };
   список.addEventListener('input', (e) => { if (e.target.matches('input, textarea')) правка(e); });
-  список.addEventListener('change', (e) => { if (e.target.matches('select')) правка(e); });
+  список.addEventListener('change', (e) => { if (e.target.matches('.hud-cst-ed-on')) переключить(e.target); else if (e.target.matches('select')) правка(e); });
   список.addEventListener('click', async (e) => {
     const del = e.target.closest('.hud-cst-ed-del');
     if (!del) return;
     const ред = del.closest('.hud-cst-ed');
-    const имя = ред.querySelector('[data-f="name"]')?.value.trim() || '';
-    if (имя && !await уверены({ что: имя, текст: 'Стат исчезнет из HUD и перестанет уходить модели. Его значения в прошлых ходах показываться не будут.' })) return;
+    const имя = String(списокСтатов().find(с => с && String(с.id) === ред.dataset.id)?.name || '').trim();
+    if (имя && !await уверены({ что: имя, текст: 'Стат исчезнет из всех чатов. Чтобы убрать его только из этого, снимите галочку рядом с названием. Его значения в прошлых ходах показываться не будут.' })) return;
     settings.customStats = списокСтатов().filter(с => с && с.id !== ред.dataset.id);
     показать();
     сохранить();

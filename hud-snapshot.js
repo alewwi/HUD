@@ -12,31 +12,32 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.91.26';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.91.26';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.26';
-import { безЧужихПереписок } from './phone-foreign.js?v=23.91.26';
+import { settings } from './settings.js?v=23.91.27';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.91.27';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.27';
+import { безЧужихПереписок } from './phone-foreign.js?v=23.91.27';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.91.26';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.91.26';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.91.26';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.91.26';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.91.26';
-import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.91.26';
-import { упомянутВТексте, названЛасково, namesLikelySame } from './names.js?v=23.91.26';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.91.26';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.91.26';
-import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.91.26';
-import { заживлениеИзПрошлого } from './render/carryover.js?v=23.91.26';
-import { убранноеИзЗаживления } from './turn-notes.js?v=23.91.26';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.91.26';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.91.26';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.91.26';
+import { тМодели as т } from './i18n.js?v=23.91.27';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.91.27';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.91.27';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.91.27';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.91.27';
+import { заменитьHudБлоки, extractHudBlock } from './hud-block.js?v=23.91.27';
+import { упомянутВТексте, названЛасково, namesLikelySame } from './names.js?v=23.91.27';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.91.27';
+import { толькоСвоиСтаты } from './custom-stats.js?v=23.91.27';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.91.27';
+import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.91.27';
+import { заживлениеИзПрошлого } from './render/carryover.js?v=23.91.27';
+import { убранноеИзЗаживления } from './turn-notes.js?v=23.91.27';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.91.27';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.91.27';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.91.27';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.91.26';
-import { составСнимка } from './cast.js?v=23.91.26';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.91.26';
-import { желаниеВТексте } from './body-cues.js?v=23.91.26';
+import { применитьРучнойПол } from './manual-gender.js?v=23.91.27';
+import { составСнимка } from './cast.js?v=23.91.27';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.91.27';
+import { желаниеВТексте } from './body-cues.js?v=23.91.27';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -261,6 +262,8 @@ export function собратьСнимок(текстБлока) {
   применитьРучнойПол(к);
   // Глубокая настройка: выключенное модель не видит и в снимке.
   убратьВыключенное(к, выключеноВОтвете(settings));
+  // Свои статы — только включённые в этом чате.
+  толькоСвоиСтаты(к, settings);
   // И внутри второго телефона (phx): там те же cm и phn.
   if (объект(к.phx)) {
     const внутри = { ...(объект(к.phx.cm) ? { cm: к.phx.cm } : {}), ...(объект(к.phx.phn) ? { phn: к.phx.phn } : {}) };
