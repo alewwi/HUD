@@ -17,14 +17,14 @@
 // Конечный вид рисуется сразу, без анимации появления: HUD держит анимации
 // на паузе, пока на вид не навели мышь или не нажали (css/views.css).
 
-import { settings } from '../settings.js?v=23.91.25-omega.1';
-import { имяДляВкладки } from '../utils.js?v=23.91.25-omega.1';
-import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки, безБуквицы } from '../utils.js?v=23.91.25-omega.1';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.25-omega.1';
-import { кружокФото } from '../avatars.js?v=23.91.25-omega.1';
-import { ико } from './view-icons.js?v=23.91.25-omega.1';
-import { градусы } from '../units.js?v=23.91.25-omega.1';
-import { ЗАМОК, ЧЕРНОВИК, ЧЕРТА_ПЕРА, раздача, ЗАПАС_НАСТРОЕНИЙ } from './decor-life.js?v=23.91.25-omega.1';
+import { settings } from '../settings.js?v=23.91.26-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.26-omega.1';
+import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки, безБуквицы } from '../utils.js?v=23.91.26-omega.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.26-omega.1';
+import { кружокФото } from '../avatars.js?v=23.91.26-omega.1';
+import { ико } from './view-icons.js?v=23.91.26-omega.1';
+import { градусы } from '../units.js?v=23.91.26-omega.1';
+import { ЗАМОК, ЧЕРНОВИК, ЧЕРТА_ПЕРА, раздача, ЗАПАС_НАСТРОЕНИЙ } from './decor-life.js?v=23.91.26-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -202,7 +202,7 @@ function телоШёлк(записи) {
       + `<span class="hud-jv-sk-pearls" aria-hidden="true">${жемчуг}</span>`
       + `<header class="hud-jv-sk-head">${з.автор ? `<b data-i18n-skip>${э(имя(з.автор))}</b>` : ''}${з.время ? `<time data-i18n-skip>${э(з.время)}</time>` : ''}</header>`
       + `<div class="hud-jv-sk-text" data-i18n-skip>${з.текст}</div>`
-      + (з.настроение ? `<p class="hud-jv-sk-tag"><span data-i18n-skip>${э(з.настроение)}</span></p>` : '')
+      + (з.настроение ? `<p class="hud-jv-sk-tag"><span>${э(з.настроение)}</span></p>` : '')
       + `<i class="hud-jv-sk-lace bottom" aria-hidden="true"></i></article>`;
   }).join('') + `</div>`;
 }
@@ -222,7 +222,7 @@ function телоПоцелуй(записи) {
     return `<article class="hud-jv-ks-note is-${з.накал || 'calm'}">${след('is-main', ф(10 + r() * 16))}${второй}`
       + `<header class="hud-jv-ks-head">${з.автор ? `<b data-i18n-skip>${э(имя(з.автор))}</b>` : ''}${з.время ? `<time data-i18n-skip>${э(з.время)}</time>` : ''}</header>`
       + `<div class="hud-jv-ks-text" data-i18n-skip>${з.текст}</div>`
-      + (з.настроение ? `<p class="hud-jv-ks-scrawl" data-i18n-skip>${э(з.настроение)}</p>` : '') + `</article>`;
+      + (з.настроение ? `<p class="hud-jv-ks-scrawl">${э(з.настроение)}</p>` : '') + `</article>`;
   }).join('') + `</div>`;
 }
 
@@ -245,7 +245,7 @@ function телоТермограмма(записи) {
       + `<span class="temp">${градусы(t, { дробь: true })}</span></header>`
       + `<div class="hud-jv-th-scale" aria-hidden="true"><i style="--m:${ф(метка)}%"></i><small>${градусы(39, { плюс: false })}</small><small>${градусы(35, { плюс: false })}</small></div>`
       + `<div class="hud-jv-th-text" data-i18n-skip>${з.текст}</div>`
-      + (з.настроение ? `<p class="hud-jv-th-mood">${ико('thermo')}${свои(з.настроение)}</p>` : '') + `</article>`;
+      + (з.настроение ? `<p class="hud-jv-th-mood">${ико('thermo')}${э(з.настроение)}</p>` : '') + `</article>`;
   }).join('') + `</div>`;
 }
 

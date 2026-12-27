@@ -25,7 +25,7 @@ for (const с of ['news', 'win95', 'mac', 'bujo', 'label', 'stickers']) пров
 // Листы: в правиле есть плотность вида, а не голый цвет.
 for (const с of ['.hud-wv.is-tv .screen', '.hud-wv.is-radio .set', '.hud-wv.is-pager .pgr', '.hud-wv.is-tearoff .note', '.hud-wv.is-classified .paper', '.hud-wv.is-column .drum', '.hud-wv.is-column .poster']) {
   const п = правила.find(р => р.startsWith(с) && /background:/.test(р)) || '';
-  проверить(`${с}: просвечивает`, /var\(--wv-a\), transparent/.test(п));
+  проверить(`${с}: просвечивает`, /var\(--(?:wv-a|hud-sheet-b)\), transparent/.test(п));
 }
 проверить('подложка светлых тем просвечивает', /hud-scheme-light:is\([^)]*\) \.hud-os-card \.hud-world-container \.hud-world-section \{ background: var\(--glass-sheen, none\), var\(--hud-card-inner-bg\) !important/.test(блок));
 
@@ -35,9 +35,9 @@ const есть = (селектор, образец) => правила.some(р =>
 проверить('табло «Афиши-вывески» не получает вторую плашку', !правила.some(р => /is-marquee \.board/.test(р)));
 for (const с of ['.hud-world-container .hud-rep-council {', '.hud-world-container .hud-rep-greenhouse {', '.hud-world-container .hud-vp-novel {']) {
   const блоки = блок.split(с).slice(1).map(т => т.slice(0, т.indexOf('}')));
-  проверить(с + ' просвечивает на тёмных и светлых темах', блоки.length === 2 && блоки.every(т => /var\(--wv-a\), transparent/.test(т)));
+  проверить(с + ' просвечивает на тёмных и светлых темах', блоки.length === 2 && блоки.every(т => /var\(--(?:wv-a|hud-sheet-b)\), transparent/.test(т)));
 }
-проверить('«Камеры» просвечивают', есть('.hud-world-container .hud-vp-cam-screen {', /var\(--wv-a\), transparent/));
+проверить('«Камеры» просвечивают', есть('.hud-world-container .hud-vp-cam-screen {', /var\(--(?:wv-a|hud-sheet-b)\), transparent/));
 проверить('щит объявлений в старине просвечивает', есть('.hud-world-container.era-skin .hud-wv-ads {', /var\(--wv-a\), transparent\)[^}]*!important/));
 проверить('плотность листов задана и вне .hud-wv', /\.hud-world-container, \.hud-wv \{ --wv-a: 58%/.test(блок));
 // Весь «Мир» в старине на паузе: раскрытие с прозрачного кадра оставалось пустым.

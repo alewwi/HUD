@@ -7,22 +7,22 @@
 // старые сборщики, а здесь только новые. Данные те же, что у прежних видов,
 // — модель ничего нового не пишет. Оформление — css/views.css.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.25-omega.1';
-import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки, адресДляCss } from '../utils.js?v=23.91.25-omega.1';
-import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.25-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.25-omega.1';
-import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.25-omega.1';
-import { settings } from '../settings.js?v=23.91.25-omega.1';
-import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.25-omega.1';
-import { точкиПоТексту } from './look.js?v=23.91.25-omega.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.25-omega.1';
-import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.25-omega.1';
-import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.25-omega.1';
-import { подписиСтарины } from './era-dress.js?v=23.91.25-omega.1';
-import { шкалаСвета, маскаОсколками, песочныеЧасы, градусникСтраха, высотаСтраха, коридорСтрахов, состояниеТочки, РОМБЫ } from './views-scenes.js?v=23.91.25-omega.1';
-import { видБусины, видПлёнки, видШипов, видБлокнота, видСвитка, видКармашков, видВажности, видБарабана, видШкалСекретов } from './views-things.js?v=23.91.25-omega.1';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.25-omega.1';
-import { разобратьМаску } from './notice-dice.js?v=23.91.25-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.26-omega.1';
+import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки, адресДляCss } from '../utils.js?v=23.91.26-omega.1';
+import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.26-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.26-omega.1';
+import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.26-omega.1';
+import { settings } from '../settings.js?v=23.91.26-omega.1';
+import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.26-omega.1';
+import { точкиПоТексту } from './look.js?v=23.91.26-omega.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.26-omega.1';
+import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.26-omega.1';
+import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.26-omega.1';
+import { подписиСтарины } from './era-dress.js?v=23.91.26-omega.1';
+import { шкалаСвета, маскаОсколками, песочныеЧасы, градусникСтраха, высотаСтраха, коридорСтрахов, состояниеТочки, РОМБЫ } from './views-scenes.js?v=23.91.26-omega.1';
+import { видБусины, видПлёнки, видШипов, видБлокнота, видСвитка, видКармашков, видВажности, видБарабана, видШкалСекретов } from './views-things.js?v=23.91.26-omega.1';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.26-omega.1';
+import { разобратьМаску } from './notice-dice.js?v=23.91.26-omega.1';
 
 // Порядок — как строки идут в карточке (character.js → FIELD_ORDER, вкладка
 // «Память» — сверху вниз), чтобы в «Кастомизации» блоки шли так же.
@@ -1061,6 +1061,14 @@ function сейф(с) {
 }
 const люди = (имена, знают, источники = {}) => имена.map(n => `<span class="hud-v-person${знают ? ' is-k' : ''}" title="${escapeHtml(n)}: ${знают ? 'знает' : 'не знает'}">${лицо(n)}${escapeHtml(первое(n))}${знают && источники[n] ? `<small>${escapeHtml(источники[n])}</small>` : ''}</span>`).join('');
 
+// Имена пилюлями с фото; откуда узнал — строкой под именем.
+const пилюлиИмён = (имена, источники = {}) => `<ul class="hud-v-names">${имена.map(n => `<li${источники[n] ? ' class="has-src"' : ''}><span class="hud-v-name">${лицо(n)}<span>${escapeHtml(n)}</span></span>${источники[n] ? `<small>${escapeHtml(источники[n])}</small>` : ''}</li>`).join('')}</ul>`;
+// «Марк Грей, Вера и Глеб» — трое; «все, кто был на приёме» — одна запись, не имена.
+const именаИзСтроки = (s) => {
+  const части = String(s || '').split(/\s*[;,&]\s*|\s+(?:и|and)\s+/u).filter(Boolean);
+  return части.length > 1 && части.every(x => /^\p{Lu}[^()]*(?:\([^()]*\))?$/u.test(x)) ? [...new Set(части)] : [String(s || '').trim()].filter(Boolean);
+};
+
 // Сургучная печать: неровный восковой край (капля с наплывами), внутри —
 // ободок и выдавленный замок. Подозревают — тонкая трещина от края к
 // центру (тёмная щель и светлая кромка), частично — печать расколота
@@ -1091,7 +1099,6 @@ export function видСекретов(secrets, вид, кнопки = []) {
   if (!все.length) return '';
   const кто = (с) => `<div class="hud-v-people">${с.знают.length ? `<span class="hud-v-people-lbl">в курсе</span>${люди(с.знают, true, с.источники)}` : '<span class="hud-v-people-lbl">никто не знает</span>'}`
     + `${с.неЗнают.length ? `<span class="hud-v-people-lbl is-u">в неведении</span>${люди(с.неЗнают, false)}` : ''}</div>` + (с.кнопка ? `<div class="hud-v-lore">${с.кнопка}</div>` : '');
-  const сИсточником = (n, с) => с.источники[n] ? `${n} (${с.источники[n]})` : n;
   if (вид === 'vault') {
     // Сейф: болтов по ободу — по грифу (4, 8, 12), дверца приоткрыта тем
     // шире, чем больше огласка, из щели светит. Лампа — огласка словом.
@@ -1117,9 +1124,12 @@ export function видСекретов(secrets, вид, кнопки = []) {
   }
   if (вид === 'files') {
     return `<div class="hud-v hud-v-files">${все.map((с, i) => `<div class="hud-v-file l${с.уровень}" style="--r:${((hudHashSeed(с.факт) % 5) - 2) * 0.5}deg"><span class="hud-v-file-tab">ДЕЛО №${String(i + 1).padStart(3, '0')}</span><i class="clip" aria-hidden="true"></i><span class="hud-v-stamp">${ГРИФ[с.уровень]}</span>`
-      + `<b>${тайна(с.факт)}</b><span class="hud-v-file-status">статус: ${ОГЛАСКА[с.огласка]}</span><div class="hud-v-file-lines"><small>в курсе: ${с.знают.length ? escapeHtml(с.знают.map(n => сИсточником(n, с)).join('; ')) : 'никто'}</small>${с.неЗнают.length ? `<small>в неведении: ${escapeHtml(с.неЗнают.join(', '))}</small>` : ''}</div>${с.кнопка ? `<div class="hud-v-lore">${с.кнопка}</div>` : ''}</div>`).join('')}</div>`;
+      + `<b>${тайна(с.факт)}</b><span class="hud-v-file-status">статус: ${ОГЛАСКА[с.огласка]}</span><div class="hud-v-file-lines"><div><i class="hud-kp k-green">в курсе</i>${с.знают.length ? пилюлиИмён(с.знают, с.источники) : '<small>никто</small>'}</div>${с.неЗнают.length ? `<div><i class="hud-kp k-red">в неведении</i>${пилюлиИмён(с.неЗнают)}</div>` : ''}</div>${с.кнопка ? `<div class="hud-v-lore">${с.кнопка}</div>` : ''}</div>`).join('')}</div>`;
   }
   if (вид === 'web') {
+    // Кто в курсе, а кто нет — цветными пилюлями: зелёная и красная, того же цвета нити и кольца в сети.
+    const ктоЦветом = (с) => `<div class="hud-v-web-who">` + (с.знают.length ? `<div class="is-k"><i class="hud-kp k-green">в курсе</i>${пилюлиИмён(с.знают, с.источники)}</div>` : '<div class="is-k"><i class="hud-kp k-violet">никто не знает</i></div>')
+      + (с.неЗнают.length ? `<div class="is-u"><i class="hud-kp k-red">в неведении</i>${пилюлиИмён(с.неЗнают)}</div>` : '') + `</div>` + (с.кнопка ? `<div class="hud-v-lore">${с.кнопка}</div>` : '');
     return `<div class="hud-v hud-v-webs">${все.map(с => {
       const все2 = [...с.знают.map(n => [n, true]), ...с.неЗнают.map(n => [n, false])].slice(0, 8);
       const C = [70, 46], Rx = 52, Ry = 32, id = новыйId('wb');
@@ -1130,7 +1140,7 @@ export function видСекретов(secrets, вид, кнопки = []) {
         + узлы.map((у, k) => { const url = аватарка(у.n), cid = `${id}n${k}`; return `<g class="node ${у.знает ? 'k' : 'u'}${url ? ' has-img' : ''}" style="${тон(у.n)}"><circle cx="${у.x.toFixed(1)}" cy="${у.y.toFixed(1)}" r="8"/><text x="${у.x.toFixed(1)}" y="${(у.y + 2.6).toFixed(1)}">${escapeHtml(инициалы(у.n))}</text>`
           + (url ? `<clipPath id="${cid}"><circle cx="${у.x.toFixed(1)}" cy="${у.y.toFixed(1)}" r="7.4"/></clipPath><image href="${escapeHtml(url)}" x="${(у.x - 8).toFixed(1)}" y="${(у.y - 8).toFixed(1)}" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#${cid})"/><circle class="ring" cx="${у.x.toFixed(1)}" cy="${у.y.toFixed(1)}" r="7.6"/>` : '')
           + `<title>${escapeHtml(у.n)}: ${у.знает ? 'знает' : 'не знает'}</title></g>`; }).join('')
-        + `</svg><span class="hud-v-tag">${ГРИФ[с.уровень].toLowerCase()} · ${ОГЛАСКА[с.огласка]}</span><b>${тайна(с.факт)}</b>${кто(с)}</div>`;
+        + `</svg><span class="hud-v-web-tags"><i class="hud-kp k-${['', 'blue', 'orange', 'pink'][с.уровень] || 'blue'}">${ГРИФ[с.уровень].toLowerCase()}</i><i class="hud-kp k-${['violet', 'amber', 'teal', 'green'][с.огласка] || 'violet'}">${ОГЛАСКА[с.огласка]}</i></span><b>${тайна(с.факт)}</b>${ктоЦветом(с)}</div>`;
     }).join('')}</div>`;
   }
   if (вид === 'bars') {
@@ -1181,7 +1191,7 @@ export function видРужей(guns, вид, добавки = []) {
     // сейчас нить; в конце — заряд.
     return `<div class="hud-v hud-v-fuses">${все.map(р => {
       const д = [14, 56, 100][ЭТАП[р.ключ] ?? 0];
-      return `<div class="hud-v-card hud-v-fuse is-${р.ключ}" style="--p:${д}%"><p>${applyTooltips(р.завязка)}${р.кто ? ` <small>· ${escapeHtml(р.кто)}</small>` : ''}</p>${р.метки}`
+      return `<div class="hud-v-card hud-v-fuse is-${р.ключ}" style="--p:${д}%"><p>${applyTooltips(р.завязка)}</p>${р.кто ? пилюлиИмён(именаИзСтроки(р.кто)) : ''}${р.метки}`
         + `<div class="hud-v-fuse-line" aria-label="${escapeHtml(р.текст)}"><i class="rope"></i><i class="burnt"></i>${р.ключ === 'fired' ? `<i class="boom" aria-hidden="true">${ико('burst')}</i>` : `<i class="spark" aria-hidden="true"></i><i class="charge" aria-hidden="true">${ико('bomb')}</i>`}</div>`
         + `<div class="hud-v-fuse-scale" aria-hidden="true"><span${р.ключ === 'open' ? ' class="is-on"' : ''}>висит</span><span${р.ключ === 'building' ? ' class="is-on"' : ''}>назревает</span><span${р.ключ === 'fired' ? ' class="is-on"' : ''}>выстрелило</span></div>${р.кнопка}</div>`;
     }).join('')}</div>`;

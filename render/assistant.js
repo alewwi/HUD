@@ -1,5 +1,5 @@
-import { forAssistant, естьПоследний, открытьПоследний, понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.25-omega.1';
-import { строкаСвязи } from '../report-window.js?v=23.91.25-omega.1';
+import { forAssistant, естьПоследний, открытьПоследний, понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.26-omega.1';
+import { строкаСвязи } from '../report-window.js?v=23.91.26-omega.1';
 // hud-manager/render/assistant.js
 //
 // «Ассистент»: помощник к истории и HUD прямо из карточки.
@@ -22,41 +22,42 @@ import { строкаСвязи } from '../report-window.js?v=23.91.25-omega.1';
 // (window.__tavernOSHudOwn): перехват запросов в index.js пропускает его как есть,
 // не путая с ответом модели, который в эту минуту может писаться в чат.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.25-omega.1';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.25-omega.1';
-import { settings } from '../settings.js?v=23.91.25-omega.1';
-import { профильГотов } from '../profile-guard.js?v=23.91.25-omega.1';
-import { заменитьHudБлоки } from '../hud-block.js?v=23.91.25-omega.1';
-import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.91.25-omega.1';
-import { промптСейчас } from './assistant-prompt-edit.js?v=23.91.25-omega.1';
-import { английский, т, тМодели } from '../i18n.js?v=23.91.25-omega.1';
-import { оценкаТокенов, коротко } from '../token-budget.js?v=23.91.25-omega.1';
-import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.91.25-omega.1';
-import { запомнитьВопрос, ктоДумает, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.91.25-omega.1';
-import { основы, совпало } from '../assistant-trace.js?v=23.91.25-omega.1';
-import * as Ядро from '../assistant-core.js?v=23.91.25-omega.1';
-import * as Запас from '../assistant-keep.js?v=23.91.25-omega.1';
-import * as Копия from '../assistant-backup.js?v=23.91.25-omega.1';
-import * as Настройки from '../assistant-settings.js?v=23.91.25-omega.1';
-import * as Запрос from '../assistant-request.js?v=23.91.25-omega.1';
-import * as Лор from '../assistant-lore.js?v=23.91.25-omega.1';
-import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.91.25-omega.1';
-import * as Память from '../assistant-memory.js?v=23.91.25-omega.1';
-import * as Чат from '../assistant-messages.js?v=23.91.25-omega.1';
-import * as Файлы from '../assistant-files.js?v=23.91.25-omega.1';
-import * as Фото from '../assistant-photo.js?v=23.91.25-omega.1';
-import { следитьЗаФото, проверкаСнимка } from '../phone-image-gen.js?v=23.91.25-omega.1';
-import { снимокВОкне, фокусОкну, потесниться } from '../photo-window.js?v=23.91.25-omega.1';
-import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.91.25-omega.1';
-import { участникиГруппы } from '../group-cards.js?v=23.91.25-omega.1';
-import { проПропуски } from '../assistant-fill.js?v=23.91.25-omega.1';
-import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.91.25-omega.1';
-import { меню, сколькоHUD } from './assistant-menu.js?v=23.91.25-omega.1';
-import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.91.25-omega.1';
-import * as Режимы from '../assistant-modes.js?v=23.91.25-omega.1';
-import { картаЛорбука, картаПамяти, картаФото, картаСообщения, отличиеЛора, отличиеСообщения } from './assistant-cards.js?v=23.91.25-omega.1';
-import * as Код from './assistant-code.js?v=23.91.25-omega.1';
-import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.91.25-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.26-omega.1';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.26-omega.1';
+import { settings } from '../settings.js?v=23.91.26-omega.1';
+import { профильГотов } from '../profile-guard.js?v=23.91.26-omega.1';
+import { заменитьHudБлоки } from '../hud-block.js?v=23.91.26-omega.1';
+import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.91.26-omega.1';
+import { промптСейчас } from './assistant-prompt-edit.js?v=23.91.26-omega.1';
+import { английский, т, тМодели } from '../i18n.js?v=23.91.26-omega.1';
+import { оценкаТокенов, коротко } from '../token-budget.js?v=23.91.26-omega.1';
+import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.91.26-omega.1';
+import { запомнитьВопрос, ктоДумает, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.91.26-omega.1';
+import { основы, совпало } from '../assistant-trace.js?v=23.91.26-omega.1';
+import * as Ядро from '../assistant-core.js?v=23.91.26-omega.1';
+import * as Запас from '../assistant-keep.js?v=23.91.26-omega.1';
+import { снятьМесто, вернутьМесто } from './assistant-place.js?v=23.91.26-omega.1';
+import * as Копия from '../assistant-backup.js?v=23.91.26-omega.1';
+import * as Настройки from '../assistant-settings.js?v=23.91.26-omega.1';
+import * as Запрос from '../assistant-request.js?v=23.91.26-omega.1';
+import * as Лор from '../assistant-lore.js?v=23.91.26-omega.1';
+import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.91.26-omega.1';
+import * as Память from '../assistant-memory.js?v=23.91.26-omega.1';
+import * as Чат from '../assistant-messages.js?v=23.91.26-omega.1';
+import * as Файлы from '../assistant-files.js?v=23.91.26-omega.1';
+import * as Фото from '../assistant-photo.js?v=23.91.26-omega.1';
+import { следитьЗаФото, проверкаСнимка } from '../phone-image-gen.js?v=23.91.26-omega.1';
+import { снимокВОкне, фокусОкну, потесниться } from '../photo-window.js?v=23.91.26-omega.1';
+import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.91.26-omega.1';
+import { участникиГруппы } from '../group-cards.js?v=23.91.26-omega.1';
+import { проПропуски } from '../assistant-fill.js?v=23.91.26-omega.1';
+import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.91.26-omega.1';
+import { меню, сколькоHUD } from './assistant-menu.js?v=23.91.26-omega.1';
+import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.91.26-omega.1';
+import * as Режимы from '../assistant-modes.js?v=23.91.26-omega.1';
+import { картаЛорбука, картаПамяти, картаФото, картаСообщения, отличиеЛора, отличиеСообщения } from './assistant-cards.js?v=23.91.26-omega.1';
+import * as Код from './assistant-code.js?v=23.91.26-omega.1';
+import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.91.26-omega.1';
 
 export { ПРОМПТ_АССИСТЕНТА };
 
@@ -366,7 +367,9 @@ function подключить(опции) {
   for (const имя of ['MESSAGE_SENT', 'MESSAGE_RECEIVED']) на(имя, () => { пустойЧат = ''; });
   for (const имя of ['CHAT_DELETED', 'GROUP_CHAT_DELETED']) на(имя, чатУдалён);
   на('CHAT_RENAMED', чатПереименован);
-  window.addEventListener('pagehide', запомнитьЧерновик);
+  window.addEventListener('pagehide', () => { запомнитьЧерновик(); запомнитьЧтение(); });
+  // Телефон выгружает вкладку молча: место запоминаем, как только она ушла с экрана.
+  document.addEventListener('visibilitychange', () => { if (document.hidden) запомнитьЧтение(); });
   for (const имя of ['GENERATION_ENDED', 'GENERATION_STOPPED']) на(имя, () => setTimeout(() => { if (долг) хранить(); }, 1500));
   // Основная модель ответила: разговор остаётся на последнем сообщении, если его не отмотали.
   на('MESSAGE_RECEIVED', () => setTimeout(() => { if (открыто() && W.уПоследнего && !панельОткрыта && !Р?.выбор) кПоследнему(); }, 60));
@@ -380,9 +383,10 @@ export function openAssistantDialog({ mesId = null, о = null, ...опции } =
   const м = Number.isInteger(mesId) ? ч[mesId] : null;
   // Последний ход — без опоры: после свайпа и нового ответа окно смотрит уже на них.
   опора = м && mesId !== Ядро.номерHUD(null) ? м : null;
-  if (Р && о && Array.isArray(о.путь)) Р.взятьТему(о);
-  if (Р && о && о.фото) { const снимок = Фото.тема(о.фото); if (снимок) Р.взятьТему(снимок); }
-  показать();
+  let кТеме = false;
+  if (Р && о && Array.isArray(о.путь)) { Р.взятьТему(о); кТеме = true; }
+  if (Р && о && о.фото) { const снимок = Фото.тема(о.фото); if (снимок) { Р.взятьТему(снимок); кТеме = true; } }
+  показать(кТеме);
 }
 /** Плавающая кнопка: открыть или закрыть. */
 export function переключитьАссистента(опции) {
@@ -392,9 +396,10 @@ export function переключитьАссистента(опции) {
   сверитьЧат();
   опора = null;
   // Открыли поверх окна картинки — значит, о ней и спросят.
+  let кТеме = false;
   const снимок = Р && снимокВОкне();
-  if (снимок && Р.тема?.фото !== снимок) { const та = Фото.тема(снимок); if (та) Р.взятьТему(та); }
-  показать();
+  if (снимок && Р.тема?.фото !== снимок) { const та = Фото.тема(снимок); if (та) { Р.взятьТему(та); кТеме = true; } }
+  показать(кТеме);
 }
 
 /** Ассистента выключили в настройках. */
@@ -417,7 +422,9 @@ function следитьЗаОкнами() {
     оповестить();
   }).observe(document.body, { childList: true });
 }
-function показать() {
+// Открыли заново — разговор стоит там, где остановились читать. Спросили о новом
+// (✎, картинка) — внизу, у поля; пришёл новый ответ — у его начала.
+function показать(кТеме = false) {
   const было = открыто();
   W.окно.classList.toggle('is-over', !!чужоеОкно());
   // Сначала место и размер, потом показ: иначе страница раскладывается дважды.
@@ -431,8 +438,8 @@ function показать() {
   // Черновик вписан, пока окно было спрятано: высоту поля тогда не измерить.
   if (!было && W.поле.value) расти();
   обновить();
-  const кМесту = () => { if (Р && Р.тема) вниз(); else кПоследнему(); };
-  if (!было) кМесту();
+  const кМесту = () => { if (кТеме) вниз(); else if (!было && !гдеОстановились()) { if (Р && Р.тема) вниз(); else кПоследнему(); } };
+  кМесту();
   // На телефоне клавиатура закрыла бы пол-окна: поле в фокусе только у мыши.
   setTimeout(() => { кМесту(); if (мышь() && Р) (Р.правка()?.поле || W.поле).focus({ preventScroll: true }); }, 30);
   оповестить();
@@ -441,6 +448,7 @@ function показать() {
 function спрятать() {
   if (!открыто()) return;
   const внутри = W.окно.contains(document.activeElement);
+  запомнитьЧтение();
   невыбирать();
   W.окно.hidden = true;
   закрытьПанель();
@@ -462,6 +470,7 @@ function сверитьЧат() {
   if (к === чат && (Р || !к)) return;
   // Чат ещё читается с диска: его памяти пока нет. Прочтётся — придёт CHAT_CHANGED.
   if (к && грузится() && !Object.keys(Ядро.мета() || {}).length) return;
+  запомнитьЧтение();
   невыбирать();
   if (Р) Р.черновик = W.поле.value;
   запомнитьЧерновик();
@@ -557,6 +566,7 @@ export function сессииВернулись(номера) {
   else if (номера.includes(Р.сессия.id)) { листы.delete(Р.сессия.id); открытьСессию(сессияПоId(Ядро.мета(), Р.сессия.id) || Р.сессия, { тихо: true }); }
 }
 function открытьСессию(сессия, { тихо = false } = {}) {
+  запомнитьЧтение();
   if (Р && !тихо) { Р.черновик = W.поле.value; запомнитьЧерновик(); }
   невыбирать(); весть();
   if (!сессия) {
@@ -575,7 +585,7 @@ function открытьСессию(сессия, { тихо = false } = {}) {
   Запас.открыта(чат, сессияЧерновика(сессия));
   прибратьВытесненные();
   обновить();
-  кПоследнему();
+  if (!гдеОстановились()) кПоследнему();
 }
 
 // Вопрос с заставки — в поле: спросить или дописать, решает игрок.
@@ -624,9 +634,25 @@ function кПоследнему() {
   W.конец = W.тело.scrollTop;
   запомнитьПрокрутку();
 }
+/* Место чтения: снимаем, пока окно на экране, — спрятанное ничего не помнит. */
+function запомнитьЧтение() {
+  if (!W || !Р || !чат || W.окно.hidden || Р.лист.parentElement !== W.держатель) return;
+  const м = снятьМесто(W.тело, Р.лист);
+  if (м) Запас.положитьМесто(чат, Р.сессия.id, м);
+}
+function гдеОстановились() {
+  if (!W || !Р || W.окно.hidden || Р.правка()) return false;
+  const м = Запас.место(чат, Р.сессия.id);
+  if (!м) return false;
+  кПоследнему();
+  if (!вернутьМесто(W.тело, Р.лист, м)) return false;
+  запомнитьПрокрутку();
+  return true;
+}
 // Где стоит разговор: у последнего сообщения, в самом низу или игрок отмотал сам.
 function запомнитьПрокрутку() {
   const т0 = W.тело;
+  if (!т0.clientHeight) return;
   W.внизу = т0.scrollTop + т0.clientHeight >= т0.scrollHeight - 12 && !!Р?.лист.children.length;
   W.уПоследнего = W.внизу || Math.abs(т0.scrollTop - (W.конец ?? -99)) < 12;
 }
@@ -2313,7 +2339,8 @@ function новыйЛист(сессия) {
     if (предложения.сломано && (предложения.обрывок || з.править || з.читать || з.настройки || з.фото)) в.куда.append(эл('p', 'hud-as-miss', т(предложения.обрывок ? /^<message/i.test(предложения.обрывок) ? 'Ответ оборвался посреди правки. «Продолжить» под ответом допишет её.' : 'Ответ оборвался посреди записи. «Продолжить» под ответом допишет её.' : 'Ответ оборвался, и часть предложений потерялась. Спросите ещё раз.')));
     else if (прервано) в.куда.append(эл('p', 'hud-as-miss hud-as-cut', `${т(прервано)} ${т('«Продолжить» под ответом допишет отсюда.')}`));
     хранить();
-    if (!виден()) новых++;
+    // Ответ пришёл, пока не смотрели, — откроется на нём, а не на прежнем месте.
+    if (!виден()) { новых++; Запас.положитьМесто(мойЧат, р.сессия.id, null); }
     return предложения;
   }
   /* Что ассистент предложил — карточками. */

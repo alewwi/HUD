@@ -6,10 +6,10 @@
 // duel.js), здесь только то, чем они нарисованы. Оформление —
 // css/decor-memory.css, приставка классов — mz-.
 
-import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.25-omega.1';
-import { ико } from './view-icons.js?v=23.91.25-omega.1';
-import { normalizeDiaryMood, настроениеЗнакомо, ТЕМЫ_ДНЕВНИКА } from './diary.js?v=23.91.25-omega.1';
-import { семьяНастроения } from './views-diary.js?v=23.91.25-omega.1';
+import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.26-omega.1';
+import { ико } from './view-icons.js?v=23.91.26-omega.1';
+import { normalizeDiaryMood, настроениеЗнакомо, ТЕМЫ_ДНЕВНИКА } from './diary.js?v=23.91.26-omega.1';
+import { семьяНастроения } from './views-diary.js?v=23.91.26-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const ф = (n) => Number(n).toFixed(1);
@@ -227,14 +227,15 @@ export const УГОЛКИ = '<span class="mz-corners" aria-hidden="true">' + ['t
 // ОБЕЩАНИЯ «КТО КОМУ»: стрела от человека к человеку, на ней сургучная печать
 // ============================================================================
 
-const ПЕЧАТЬ = { kept: 'check', open: 'chain', overdue: 'hourglass', broken: 'heartbreak' };
+const ПЕЧАТЬ = { kept: 'check', open: 'chain', overdue: 'hourglass', broken: 'heartbreak', closed: 'lock' };
 const ВОСК = 'M20 2.5c4-.6 6 2 9.5 3.5s6.5 3 7 7-.8 5.5 0 9-1 7-4.5 9-5 5.5-9.5 6-6-1.5-10-2-7-3-8-7-2.5-5.5-2-9.5S5 11 8 8s7.5-4.900 12-5.5Z';
 // Статус, который HUD понимает; пусто и «open» — в силе.
-const СТАТУС_ЗНАКОМ = /^(?:$|open|pending|active|in progress|broken|failed|not kept|kept|fulfilled|done|completed|в силе|открыт|ждёт|ждет|нарушен|сорван|не сдержан|не выполнен|провален|исполнен|сдержан|выполнен|сделан)/i;
+const СТАТУС_ЗНАКОМ = /^(?:$|open|pending|active|in progress|broken|failed|not kept|kept|fulfilled|done|completed|в силе|открыт|ждёт|ждет|нарушен|сорван|не сдержан|не выполнен|провален|исполнен|сдержан|выполнен|сделан|closed|cancell?ed|dropped|released|withdrawn|закрыт|снят|отмен[её]н|отпущен|прощен)/i;
 /** Незнакомые статусы обещаний → номера оттисков (-1 — статус понятен). */
 export const оттискиОбещаний = (список) => номераЗапасных(список.map(п => (СТАТУС_ЗНАКОМ.test(String(п.статус || '').trim()) ? null : п.статус + ' ' + (п.что || ''))), ЗАПАСНЫЕ.печать.length);
 
-/** Стрела с печатью: сдержано — дошла, в силе — в пути, срок прошёл — рассыпалась, нарушено — оборвана, печать треснула.
+/** Стрела с печатью: сдержано — дошла, в силе — в пути, срок прошёл — рассыпалась, нарушено — оборвана, печать треснула,
+ *  закрыто — тонкая ровная линия под замком.
  *  Статус не из словаря — печать с запасным оттиском (номер — оттиск). */
 export function стрелаОбещания(вид, оттиск = -1) {
   const в = оттиск >= 0 ? 'other' : ПЕЧАТЬ[вид] ? вид : 'open';

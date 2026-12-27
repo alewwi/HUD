@@ -102,7 +102,7 @@
 .hud-jv-bk-fold.is-closed .txt { max-height: 0; opacity: 0; overflow: hidden; margin: 0; }
 .hud-jv-bk-fold.is-closed .corner { width: 38px; height: 38px; }
 .hud-jv-bk-fold .hint { color: var(--bk-ink-soft); }
-.hud-jv-bk-foot { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font: italic .74em Georgia, serif; color: var(--bk-ink-soft); }
+.hud-jv-bk-foot { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font: italic max(calc(10px * var(--hud-fs, 1)), .74em) Georgia, serif; color: var(--bk-ink-soft); }
 .hud-jv-bk-foot i { width: 22px; height: 1px; background: currentColor; opacity: .6; }
 
 /* Погоды страницы: тон бумаги, рисунки на полях */
@@ -438,7 +438,7 @@
 @keyframes hud-jv-pearl { 0%, 100% { box-shadow: 0 0 4px color-mix(in srgb, var(--sk-hi) 50%, transparent); } 50% { box-shadow: 0 0 10px color-mix(in srgb, var(--sk-hi) 90%, transparent); } }
 .hud-jv-sk-head { position: relative; display: grid; padding-right: 58px; margin-bottom: 8px; min-width: 0; }
 .hud-jv-sk-head b { font: italic 700 1.12em/1.15 Georgia, 'Times New Roman', serif; letter-spacing: .02em; color: color-mix(in srgb, var(--sk-hi) 60%, #fff); }
-.hud-jv-sk-head time { font-size: .72em; letter-spacing: .14em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
+.hud-jv-sk-head time { font-size: max(calc(11px * var(--hud-fs, 1)), .72em); letter-spacing: .14em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-jv-sk-text { position: relative; font-family: var(--hud-font-diary, 'Caveat', cursive); font-size: 1.08em; line-height: 1.4; text-shadow: 0 1px 2px rgba(0, 0, 0, .45); }
 .hud-jv-sk-text .hud-diary-indent { display: inline-block; width: 1.4em; }
 .hud-jv-sk-tag { position: relative; margin: 10px 0 0; text-align: right; }
@@ -486,10 +486,11 @@
    ДНЕВНИК ТЕЛА · ТЕРМОГРАММА — кадр тепловизора, палитра «железо»
    ============================================================================= */
 .hud-jv-th-frame {
-  position: relative; padding: 12px 34px 12px 13px; border-radius: 10px; overflow: hidden; color: #fff; isolation: isolate;
+  position: relative; padding: 12px 41px 12px 13px; border-radius: 10px; overflow: hidden; color: var(--hud-text-on-dark, #fff); isolation: isolate;
   background: #0d0518; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 14px 26px -16px rgba(0, 0, 0, .9);
 }
-.hud-jv-th-heat { position: absolute; inset: 0; z-index: -2; opacity: .95; }
+/* Под строками тепло спокойнее, у шкалы — ярче: жёлтое пятно не спорит с буквами. */
+.hud-jv-th-heat { position: absolute; inset: 0; z-index: -2; opacity: .72; -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .42) calc(100% - 70px), #000 calc(100% - 22px)); mask-image: linear-gradient(90deg, rgba(0, 0, 0, .42) calc(100% - 70px), #000 calc(100% - 22px)); }
 .hud-jv-th-heat i {
   position: absolute; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
   background: radial-gradient(circle, #fff7c2 0%, #ffd23a 14%, #ff7a1a 30%, #d6204a 48%, #6d1a8c 68%, transparent 76%);
@@ -504,19 +505,19 @@
 .hud-jv-th-cross { position: absolute; right: 44px; top: 34px; width: 22px; height: 22px; z-index: 0; opacity: .7; border: 1px solid rgba(255, 255, 255, .7); border-radius: 50%; }
 .hud-jv-th-cross::before, .hud-jv-th-cross::after { content: ''; position: absolute; background: rgba(255, 255, 255, .8); }
 .hud-jv-th-cross::before { left: 50%; top: -6px; bottom: -6px; width: 1px; } .hud-jv-th-cross::after { top: 50%; left: -6px; right: -6px; height: 1px; }
-.hud-jv-th-head { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 8px; font-family: 'JetBrains Mono', 'Consolas', 'Courier New', monospace; font-size: .76em; letter-spacing: .06em; text-transform: uppercase; }
+.hud-jv-th-head { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 8px; font-family: 'JetBrains Mono', 'Consolas', 'Courier New', monospace; font-size: max(calc(11px * var(--hud-fs, 1)), .76em); letter-spacing: .06em; text-transform: uppercase; }
 .hud-jv-th-head .rec { width: 7px; height: 7px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 6px #ff3b3b; animation: hud-jv-blink 1.4s steps(2) infinite; }
 .hud-jv-th-head b { font-weight: 700; }
-.hud-jv-th-head time { opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
+.hud-jv-th-head time { opacity: 1; color: #f3e6ff; }
 .hud-jv-th-head .temp { margin-left: auto; padding: 1px 6px; border-radius: 4px; font-size: 1.25em; font-weight: 700; color: #ffe08a; background: rgba(0, 0, 0, .45); text-shadow: 0 0 8px rgba(255, 160, 40, .8); }
 .hud-jv-th-scale { position: absolute; right: 10px; top: 12px; bottom: 12px; width: 10px; border-radius: 5px; background: linear-gradient(180deg, #fffbe0, #ffd23a 18%, #ff7a1a 36%, #d6204a 55%, #6d1a8c 76%, #1a0c4a); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
 .hud-jv-th-scale i { position: absolute; left: -5px; right: -5px; bottom: var(--m); height: 2px; background: #fff; box-shadow: 0 0 4px #fff; }
 .hud-jv-th-scale i::before { content: ''; position: absolute; left: -2px; top: -3px; border: 4px solid transparent; border-left-color: #fff; }
-.hud-jv-th-scale small { position: absolute; right: 13px; font: 600 .56em monospace; opacity: 1; }
+.hud-jv-th-scale small { position: absolute; right: 13px; font: 600 max(calc(10px * var(--hud-fs, 1)), .56em) monospace; opacity: 1; }
 .hud-jv-th-scale small:first-of-type { top: 0; } .hud-jv-th-scale small:last-of-type { bottom: 0; }
 .hud-jv-th-text { position: relative; line-height: 1.45; font-size: .93em; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 1px #000; }
 .hud-jv-th-text .hud-diary-indent { display: block; height: .45em; }
-.hud-jv-th-mood { position: relative; display: inline-flex; align-items: center; gap: 5px; margin: 9px 0 0; padding: 2px 8px; border-radius: 4px; font: .74em 'JetBrains Mono', 'Consolas', monospace; letter-spacing: .04em; background: rgba(0, 0, 0, .5); color: #ffcf7a; }
+.hud-jv-th-mood { position: relative; display: inline-flex; align-items: center; gap: 5px; margin: 9px 0 0; padding: 2px 8px; border-radius: 4px; font: max(calc(11px * var(--hud-fs, 1)), .74em) 'JetBrains Mono', 'Consolas', monospace; letter-spacing: .04em; background: rgba(0, 0, 0, .5); color: #ffcf7a; }
 .hud-jv-th-mood .hud-v-ico { width: 12px; height: 12px; }
 
 /* =============================================================================
@@ -539,7 +540,7 @@
    ============================================================================= */
 .hud-iv-tm-win { position: relative; border-radius: 10px; overflow: hidden; background: #050a07; box-shadow: inset 0 0 0 1px rgba(80, 255, 140, .18), 0 0 0 1px rgba(0, 0, 0, .6), 0 16px 30px -18px rgba(0, 0, 0, .95), 0 0 24px -8px rgba(40, 255, 120, .25); animation: hud-iv-flicker 6s steps(1) infinite; }
 @keyframes hud-iv-flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .86; } 98% { opacity: 1; } 99% { opacity: .92; } }
-.hud-iv-tm-bar { display: flex; align-items: center; gap: 6px; padding: 7px 10px; background: linear-gradient(180deg, #1a201c, #0e1310); font: .72em/1 'JetBrains Mono', 'Consolas', 'Courier New', monospace; color: #8fe8ad; }
+.hud-iv-tm-bar { display: flex; align-items: center; gap: 6px; padding: 7px 10px; background: linear-gradient(180deg, #1a201c, #0e1310); font: max(calc(11px * var(--hud-fs, 1)), .72em)/1 'JetBrains Mono', 'Consolas', 'Courier New', monospace; color: #8fe8ad; }
 .hud-iv-tm-bar > i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; flex: none; }
 .hud-iv-tm-bar > i:nth-child(2) { background: #febc2e; } .hud-iv-tm-bar > i:nth-child(3) { background: #28c840; }
 .hud-iv-tm-bar b { position: relative; margin-left: 6px; font-weight: 600; letter-spacing: .04em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
@@ -547,12 +548,12 @@
 @keyframes hud-iv-glitch { 0%, 92%, 100% { opacity: 0; transform: none; } 93% { opacity: .9; transform: translateX(2px); } 95% { opacity: .9; transform: translateX(-2px); clip-path: inset(50% 0 0 0); } 97% { opacity: 0; } }
 .hud-iv-tm-bar small { margin-left: auto; opacity: 1; white-space: nowrap; }
 .hud-iv-tm-tabs { padding: 5px 6px 0; gap: 3px; background: #0b100d; border-bottom: 1px solid rgba(80, 255, 140, .22); }
-.hud-iv-tm-tabs .hud-iv-tab { padding: 4px 8px; border: 1px solid rgba(80, 255, 140, .2); border-bottom: 0; border-radius: 5px 5px 0 0; margin-bottom: -1px; font: .7em/1.2 'JetBrains Mono', 'Consolas', monospace; color: #5f9f76; background: #0e1611; transition: color .2s, background .2s; }
+.hud-iv-tm-tabs .hud-iv-tab { padding: 4px 8px; border: 1px solid rgba(80, 255, 140, .2); border-bottom: 0; border-radius: 5px 5px 0 0; margin-bottom: -1px; font: max(calc(11px * var(--hud-fs, 1)), .7em)/1.2 'JetBrains Mono', 'Consolas', monospace; color: #5f9f76; background: #0e1611; transition: color .2s, background .2s; }
 .hud-iv-tm-tabs .hud-iv-tab i { font-style: normal; color: inherit; opacity: 1; }
 .hud-iv-tm-tabs .hud-iv-tab.active { color: #5dff9a; background: #050a07; border-color: rgba(93, 255, 154, .55); text-shadow: 0 0 6px rgba(93, 255, 154, .6); }
 .hud-iv-tm-tabs .hud-iv-tab .n { padding: 0 4px; border-radius: 3px; background: #56e3ff; color: #03140b; font-weight: 700; text-shadow: none; }
 .hud-iv-tm-body {
-  position: relative; padding: 10px 11px 12px; font: .76em/1.5 'JetBrains Mono', 'Consolas', 'Courier New', monospace; color: #c9f7d6;
+  position: relative; padding: 10px 11px 12px; font: max(calc(11px * var(--hud-fs, 1)), .76em)/1.5 'JetBrains Mono', 'Consolas', 'Courier New', monospace; color: #c9f7d6;
   text-shadow: 0 0 4px rgba(80, 255, 140, .45); background: radial-gradient(120% 90% at 50% 0%, rgba(40, 255, 120, .08), transparent 70%);
 }
 .hud-iv-tm-body::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px); animation: hud-iv-roll 7s linear infinite; }
@@ -569,7 +570,7 @@
 .hud-iv-tm-body .ln b { font-weight: 700; }
 .hud-iv-tm-body .ln.t0 b { color: #5dff9a; } .hud-iv-tm-body .ln.t1 b { color: #56e3ff; } .hud-iv-tm-body .ln.t2 b { color: #ffd166; } .hud-iv-tm-body .ln.t3 b { color: #ff8fd0; }
 .hud-iv-tm-body .ln .att { color: #9be7ff; }
-.hud-iv-tm-body .ln em { display: inline-block; margin-left: 6px; padding: 0 4px; font-style: normal; font-size: .86em; border: 1px solid currentColor; border-radius: 2px; }
+.hud-iv-tm-body .ln em { display: inline-block; margin-left: 6px; padding: 0 4px; font-style: normal; font-size: max(calc(11px * var(--hud-fs, 1)), .86em); border: 1px solid currentColor; border-radius: 2px; }
 .hud-iv-tm-body .ln em.del { color: #ff6b6b; } .hud-iv-tm-body .ln em.draft { color: #ffd166; } .hud-iv-tm-body .ln em.unread { color: #56e3ff; }
 .hud-iv-tm-body .ln.is-del { border-left-color: rgba(255, 107, 107, .6); }
 .hud-iv-tm-body .ln.is-del .msg { opacity: .75; }
@@ -580,48 +581,49 @@
 /* =============================================================================
    ПЕРЕХВАТЫ · СТЕНОГРАММА — протокол прослушки (на тёмной карточке — тёмный лист)
    ============================================================================= */
-.hud-iv-sten { gap: 0; --st-pa: #23222a; --st-pb: #1c1b21; --st-tab: #17161b; --st-ink: #e6e4ec; --st-soft: #8f8c9b; --st-rule: rgba(230, 228, 236, .1); --st-hl: rgba(255, 214, 60, .16); --st-margin: rgba(255, 90, 90, .35); --st-tape: rgba(140, 130, 100, .55); }
-:root.hud-scheme-light .hud-iv-sten { --st-pa: #fbfaf6; --st-pb: #f1efe8; --st-tab: #dedbd1; --st-ink: #1e1d22; --st-soft: #6b6973; --st-rule: rgba(30, 29, 34, .18); --st-hl: rgba(255, 235, 59, .5); --st-margin: rgba(200, 60, 60, .45); --st-tape: rgba(240, 230, 190, .75); }
+.hud-iv-sten { gap: 0; --st-pa: #23222a; --st-pb: #1c1b21; --st-tab: #17161b; --st-ink: var(--hud-text-on-dark, #e6e4ec); --st-soft: #8f8c9b; --st-rule: rgba(230, 228, 236, .1); --st-hl: rgba(255, 214, 60, .16); --st-margin: rgba(255, 90, 90, .35); --st-tape: rgba(140, 130, 100, .55); }
+:root.hud-scheme-light .hud-iv-sten { --st-pa: color-mix(in srgb, color-mix(in srgb, #fffdf6 82%, var(--hud-sheet-c, #f1efe8)) calc(38% + var(--hud-card-inner-alpha, 15%) * .6), transparent); --st-pb: color-mix(in srgb, color-mix(in srgb, #f6f2e8 74%, var(--hud-sheet-c, #f1efe8)) calc(38% + var(--hud-card-inner-alpha, 15%) * .6), transparent); --st-tab: color-mix(in srgb, color-mix(in srgb, #cfc9bb 60%, var(--hud-sheet-c, #dedbd1)) calc(26% + var(--hud-card-inner-alpha, 15%) * .6), transparent); --st-ink: var(--hud-text-on-light, #1e1d22); --st-soft: #6b6973; --st-rule: rgba(30, 29, 34, .18); --st-hl: rgba(255, 235, 59, .5); --st-margin: rgba(200, 60, 60, .45); --st-tape: rgba(240, 230, 190, .75); }
 .hud-iv-st-tabs { position: relative; z-index: 1; padding-left: 10px; gap: 3px; }
 .hud-iv-st-tabs .hud-iv-tab {
-  padding: 5px 10px 4px; border-radius: 7px 7px 0 0; font: .72em/1.15 'Courier Prime', 'Courier New', monospace; color: var(--st-soft); background: var(--st-tab);
+  padding: 5px 10px 4px; border-radius: 7px 7px 0 0; font: max(calc(11px * var(--hud-fs, 1)), .72em)/1.15 'Courier Prime', 'Courier New', monospace; color: var(--st-soft); background: var(--st-tab);
   box-shadow: inset 0 -7px 8px -7px rgba(0, 0, 0, .35); transition: background .2s, color .2s;
 }
 .hud-iv-st-tabs .hud-iv-tab small { color: #d65b5b; letter-spacing: .04em; }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-st-tabs .hud-iv-tab:not(.active) { color: #4c4a54; } :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-st-tabs .hud-iv-tab small { color: #a32e2e; }
 .hud-iv-st-tabs .hud-iv-tab.active { color: var(--st-ink); background: var(--st-pa); box-shadow: none; }
-.hud-iv-st-tabs .hud-iv-tab .n { padding: 0 4px; border-radius: 2px; background: #3d5ca8; color: #fff; font-size: .9em; }
+.hud-iv-st-tabs .hud-iv-tab .n { padding: 0 4px; border-radius: 2px; background: #3d5ca8; color: #fff; font-size: max(calc(10px * var(--hud-fs, 1)), .9em); }
 .hud-iv-st-sheet {
-  position: relative; padding: 14px 14px 12px 40px; color: var(--st-ink); border-radius: 0 3px 3px 3px;
-  background: linear-gradient(90deg, transparent 31px, var(--st-margin) 31px 32px, transparent 32px), linear-gradient(180deg, var(--st-pa), var(--st-pb));
+  --st-x: 43px; position: relative; padding: 14px 14px 12px var(--st-x); color: var(--st-ink); border-radius: 0 3px 3px 3px;
+  background: linear-gradient(90deg, transparent 31px, var(--st-margin) 31px 32px, transparent 32px), var(--glass-sheen, none), linear-gradient(180deg, var(--st-pa), var(--st-pb));
   box-shadow: 0 14px 24px -16px rgba(0, 0, 0, .85), 0 1px 3px rgba(0, 0, 0, .3);
 }
 .hud-iv-st-sheet::before { content: ''; position: absolute; top: -6px; right: 18px; width: 46px; height: 14px; transform: rotate(3deg); background: var(--st-tape); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
-.hud-iv-st-head { margin: 0 0 10px -26px; padding-bottom: 8px; border-bottom: 2px solid var(--st-ink); font-family: 'Courier Prime', 'Courier New', monospace; }
-.hud-iv-st-head small { display: block; font-size: .7em; letter-spacing: .22em; text-transform: uppercase; color: var(--st-soft); }
+.hud-iv-st-head { margin: 0 0 10px calc(14px - var(--st-x)); padding: 0 0 8px calc(var(--st-x) - 14px); border-bottom: 2px solid var(--st-ink); font-family: 'Courier Prime', 'Courier New', monospace; }
+.hud-iv-st-head small { display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .7em); letter-spacing: .22em; text-transform: uppercase; color: var(--st-soft); }
 .hud-iv-st-head > b { display: block; font-size: 1.15em; letter-spacing: .08em; }
-.hud-iv-st-head dl { display: grid; gap: 1px; margin: 6px 0 0; font-size: .76em; }
-.hud-iv-st-head dl div { display: flex; gap: 8px; min-width: 0; }
-.hud-iv-st-head dt { flex: none; width: 76px; color: var(--st-soft); text-transform: uppercase; letter-spacing: .08em; font-size: .9em; }
-.hud-iv-st-head dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
-.hud-iv-st-lines { list-style: none; margin: 0; padding: 0; font-family: 'Courier Prime', 'Courier New', monospace; font-size: .8em; line-height: 1.5; }
+.hud-iv-st-head dl { display: grid; gap: 1px; margin: 6px 0 0; font-size: max(calc(11px * var(--hud-fs, 1)), .76em); }
+.hud-iv-st-head dl div { display: flex; flex-wrap: wrap; gap: 0 8px; min-width: 0; }
+.hud-iv-st-head dt { flex: none; min-width: 7.2em; white-space: nowrap; color: var(--st-soft); text-transform: uppercase; letter-spacing: .03em; font-size: max(calc(11px * var(--hud-fs, 1)), .9em); }
+.hud-iv-st-head dd { flex: 1 1 5.5em; margin: 0; min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+.hud-iv-st-lines { list-style: none; margin: 0; padding: 0; font-family: 'Courier Prime', 'Courier New', monospace; font-size: max(calc(11px * var(--hud-fs, 1)), .8em); line-height: 1.5; }
 .hud-iv-st-lines li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: 3px 0; border-bottom: 1px dotted var(--st-rule); }
-.hud-iv-st-lines .no { position: absolute; left: -36px; width: 22px; text-align: right; color: color-mix(in srgb, var(--st-soft) 80%, var(--hud-grey, #8a8690)); opacity: 1; font-size: .9em; }
-.hud-iv-st-lines .tm { font-size: .82em; color: var(--st-soft); }
+.hud-iv-st-lines .no { position: absolute; left: calc(4px - var(--st-x)); width: 22px; text-align: right; color: color-mix(in srgb, var(--st-soft) 80%, var(--hud-grey, #8a8690)); opacity: 1; font-size: max(calc(10px * var(--hud-fs, 1)), .9em); }
+.hud-iv-st-lines .tm { font-size: max(calc(11px * var(--hud-fs, 1)), .82em); color: var(--st-soft); }
 .hud-iv-st-lines p { margin: 0; }
 .hud-iv-st-lines p b { letter-spacing: .04em; }
 .hud-iv-st-lines p b small { font-weight: 400; color: var(--st-soft); letter-spacing: 0; }
-.hud-iv-st-lines .att { padding: 0 3px; border: 1px solid color-mix(in srgb, var(--st-ink) 35%, transparent); border-radius: 2px; font-size: .9em; }
+.hud-iv-st-lines .att { padding: 0 3px; border: 1px solid color-mix(in srgb, var(--st-ink) 35%, transparent); border-radius: 2px; font-size: max(calc(11px * var(--hud-fs, 1)), .9em); }
 .hud-iv-st-lines .redact { color: transparent; background: #050507; border-radius: 1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 2px; user-select: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
 :root.hud-scheme-light .hud-iv-st-lines .redact { box-shadow: none; background: #121116; }
 .hud-iv-st-lines .is-draft p { font-style: italic; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
-.hud-iv-st-lines .margin { justify-self: end; margin-top: 2px; padding: 0 5px; font: italic .82em Georgia, serif; color: #7f9ee8; border-left: 2px solid #7f9ee8; transform: rotate(-1.5deg); }
+.hud-iv-st-lines .margin { justify-self: end; margin-top: 2px; padding: 0 5px; font: italic max(calc(11px * var(--hud-fs, 1)), .82em) Georgia, serif; color: #7f9ee8; border-left: 2px solid #7f9ee8; transform: rotate(-1.5deg); }
 .hud-iv-st-lines .is-del .margin { color: #ff7a7a; border-color: #ff7a7a; }
 .hud-iv-st-lines .is-draft .margin { color: #e8b04a; border-color: #e8b04a; }
 :root.hud-scheme-light .hud-iv-st-lines .margin { color: #3d5ca8; border-color: #3d5ca8; }
 :root.hud-scheme-light .hud-iv-st-lines .is-del .margin { color: #b02a2a; border-color: #b02a2a; }
 :root.hud-scheme-light .hud-iv-st-lines .is-draft .margin { color: #a0660f; border-color: #a0660f; }
 .hud-iv-st-lines li:last-child p { background: linear-gradient(100deg, transparent 0, var(--st-hl) 6%, var(--st-hl) 94%, transparent 100%) 0 70% / 100% 55% no-repeat; }
-.hud-iv-st-foot { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 4px 8px; margin: 10px 0 0 -26px; font: .72em 'Courier Prime', 'Courier New', monospace; color: var(--st-soft); text-transform: uppercase; letter-spacing: .1em; }
+.hud-iv-st-foot { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 4px 8px; margin: 10px 0 0 calc(14px - var(--st-x)); font: max(calc(11px * var(--hud-fs, 1)), .72em) 'Courier Prime', 'Courier New', monospace; color: var(--st-soft); text-transform: uppercase; letter-spacing: .1em; }
 .hud-iv-st-foot .sign { width: 84px; height: 22px; border-bottom: 1px solid var(--st-soft); }
 .hud-iv-st-foot .sign svg { width: 100%; height: 100%; fill: none; stroke: #7f9ee8; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 :root.hud-scheme-light .hud-iv-st-foot .sign svg { stroke: #2b3f8c; }
@@ -636,7 +638,7 @@
    ПЕРЕХВАТЫ · КАТУШКИ — катушечный магнитофон прослушки
    ============================================================================= */
 .hud-iv-rl-deck {
-  position: relative; padding: 12px; border-radius: 12px; color: #e9e4d8;
+  position: relative; padding: 12px; border-radius: 12px; color: var(--hud-text-on-dark, #e9e4d8);
   background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px), linear-gradient(180deg, #3a3833, #24231f 60%, #1b1a17);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px rgba(0, 0, 0, .5), 0 16px 28px -16px rgba(0, 0, 0, .9);
 }
@@ -652,15 +654,17 @@
 .hud-iv-rl-top .path { width: 100%; height: 30px; align-self: end; margin-bottom: 8px; overflow: visible; }
 .hud-iv-rl-top .path path { fill: none; stroke: #4a3423; stroke-width: 2.2; vector-effect: non-scaling-stroke; }
 .hud-iv-rl-top .path .head { fill: #a9adb6; stroke: #50535b; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.hud-iv-rl-top .rec { position: absolute; right: 4px; bottom: 0; display: inline-flex; align-items: center; gap: 4px; font: 700 .62em 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #ff6b5a; }
+.hud-iv-rl-top .rec { position: absolute; right: 4px; bottom: 0; display: inline-flex; align-items: center; gap: 4px; font: 700 max(calc(11px * var(--hud-fs, 1)), .62em) 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #ff6b5a; }
 .hud-iv-rl-top .rec i { width: 7px; height: 7px; border-radius: 50%; background: #ff3b2a; box-shadow: 0 0 6px #ff3b2a; animation: hud-jv-blink 1.2s steps(2) infinite; }
 /* Клавиши каналов: нажатая утоплена, горит лампа */
 .hud-iv-rl-keys { gap: 5px; margin: 0 0 10px; padding: 6px; border-radius: 6px; background: #121110; box-shadow: inset 0 2px 5px rgba(0, 0, 0, .7); }
 .hud-iv-rl-keys .hud-iv-tab {
-  flex: 1 1 88px; padding: 6px 8px 7px; border-radius: 4px; font: 600 .68em/1.2 'JetBrains Mono', 'Consolas', monospace; letter-spacing: .04em; color: #d9d4c8;
+  flex: 1 1 88px; padding: 6px 8px 7px; border-radius: 4px; font: 600 max(calc(11px * var(--hud-fs, 1)), .68em)/1.2 'JetBrains Mono', 'Consolas', monospace; letter-spacing: .04em; color: #d9d4c8;
   background: linear-gradient(180deg, #5e5c57, #3c3b37); box-shadow: 0 3px 0 #161514, inset 0 1px 0 rgba(255, 255, 255, .22); transition: transform .12s, box-shadow .12s;
 }
 .hud-iv-rl-keys .hud-iv-tab small { opacity: 1; }
+/* Имена на клавишах — целиком, длинное переходит на вторую строку. */
+.hud-iv-rl-keys .hud-phone-subtab.hud-iv-tab > span:not(.n, .lamp) { overflow: visible; white-space: normal; overflow-wrap: break-word; }
 .hud-iv-rl-keys .hud-iv-tab .lamp { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #3a1d1a; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .5); }
 .hud-iv-rl-keys .hud-iv-tab.active { transform: translateY(2px); box-shadow: 0 1px 0 #161514, inset 0 1px 3px rgba(0, 0, 0, .5); background: linear-gradient(180deg, #47453f, #34332f); color: #fff; }
 .hud-iv-rl-keys .hud-iv-tab.active .lamp { background: #ff3b2a; box-shadow: 0 0 6px #ff3b2a; }
@@ -671,14 +675,15 @@
   font-family: var(--hud-font-diary, 'Caveat', cursive);
 }
 :root.hud-scheme-light .hud-iv-rl-label { color: #2a241b; background: linear-gradient(180deg, #efe6cf, #e1d4b4); }
-.hud-iv-rl-label > div:first-child { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1px 8px; align-items: baseline; min-width: 0; }
-.hud-iv-rl-label small { font: 600 .62em 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; opacity: 1; }
-.hud-iv-rl-label b { font-size: 1.05em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-iv-rl-label { flex-wrap: wrap; }
+.hud-iv-rl-label > div:first-child { flex: 1 1 13em; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1px 8px; align-items: baseline; min-width: 0; }
+.hud-iv-rl-label small { font: 600 max(calc(11px * var(--hud-fs, 1)), .62em) 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; opacity: 1; }
+.hud-iv-rl-label b { font-size: 1.05em; line-height: 1.2; overflow-wrap: break-word; }
 .hud-iv-rl-label .counter { flex: none; display: flex; gap: 2px; padding: 2px; border-radius: 3px; background: #0b0b0a; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
-.hud-iv-rl-label .counter i { width: 11px; padding: 1px 0; text-align: center; font: 700 .72em/1.2 'JetBrains Mono', 'Consolas', monospace; font-style: normal; color: #f4f0e6; background: linear-gradient(180deg, #2a2a28, #121211 50%, #2a2a28); border-radius: 1px; }
+.hud-iv-rl-label .counter i { width: 11px; padding: 1px 0; text-align: center; font: 700 max(calc(10px * var(--hud-fs, 1)), .72em)/1.2 'JetBrains Mono', 'Consolas', monospace; font-style: normal; color: #f4f0e6; background: linear-gradient(180deg, #2a2a28, #121211 50%, #2a2a28); border-radius: 1px; }
 .hud-iv-rl-tracks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.hud-iv-rl-tracks li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'code wave' 'who who' 'txt txt'; gap: 3px 8px; padding: 6px 8px; border-radius: 6px; background: rgba(0, 0, 0, .28); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
-.hud-iv-rl-tracks .code { grid-area: code; font: 600 .7em 'JetBrains Mono', 'Consolas', monospace; color: #f2c14e; letter-spacing: .06em; align-self: center; }
+.hud-iv-rl-tracks li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'code wave' 'who who' 'txt txt'; gap: 3px 8px; padding: 6px 8px; border-radius: 6px; background: color-mix(in srgb, color-mix(in srgb, var(--hud-sheet-c, #1c161b) 55%, #000) calc(var(--hud-sheet-b, 24%) + 12%), transparent); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.hud-iv-rl-tracks .code { grid-area: code; font: 600 max(calc(11px * var(--hud-fs, 1)), .7em) 'JetBrains Mono', 'Consolas', monospace; color: #f2c14e; letter-spacing: .06em; align-self: center; }
 .hud-iv-rl-tracks .wave { grid-area: wave; display: flex; align-items: center; gap: 2px; height: 16px; min-width: 0; overflow: hidden; }
 .hud-iv-rl-tracks .wave i { flex: 1 1 0; min-width: 1px; max-width: 4px; height: var(--h); border-radius: 1px; background: var(--tk, #8fe0b0); opacity: .85; animation: hud-iv-vu 1.6s ease-in-out infinite; transform-origin: 50% 50%; }
 .hud-iv-rl-tracks .wave i:nth-child(3n) { animation-delay: -.5s; } .hud-iv-rl-tracks .wave i:nth-child(3n+1) { animation-delay: -1s; }
@@ -686,8 +691,8 @@
 .hud-iv-rl-tracks .wave .erased { flex: 1; max-width: none; height: 2px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .35) 0 3px, transparent 3px 6px); animation: none; }
 .hud-iv-rl-tracks b { grid-area: who; font-size: .8em; letter-spacing: .04em; color: var(--tk, #8fe0b0); }
 .hud-iv-rl-tracks p { grid-area: txt; margin: 0; font-size: .86em; line-height: 1.4; }
-.hud-iv-rl-tracks p em { font-style: normal; font-size: .82em; text-transform: uppercase; letter-spacing: .08em; color: #ff8a7a; }
-.hud-iv-rl-tracks .att { padding: 0 4px; border-radius: 3px; font-size: .86em; background: rgba(255, 255, 255, .08); color: #f2c14e; }
+.hud-iv-rl-tracks p em { font-style: normal; font-size: max(calc(11px * var(--hud-fs, 1)), .82em); text-transform: uppercase; letter-spacing: .08em; color: #ff8a7a; }
+.hud-iv-rl-tracks .att { padding: 0 4px; border-radius: 3px; font-size: max(calc(11px * var(--hud-fs, 1)), .86em); background: rgba(255, 255, 255, .08); color: #f2c14e; }
 .hud-iv-rl-tracks .t0 { --tk: #8fe0b0; } .hud-iv-rl-tracks .t1 { --tk: #7cc7ff; } .hud-iv-rl-tracks .t2 { --tk: #f2c14e; } .hud-iv-rl-tracks .t3 { --tk: #ff9fca; }
 .hud-iv-rl-tracks .is-del p { opacity: .65; text-decoration: line-through; text-decoration-color: rgba(255, 138, 122, .7); }
 .hud-iv-rl-tracks .is-draft p { font-style: italic; opacity: 1; }
@@ -742,9 +747,9 @@ html:not(.hud-phone-image-gen) .hud-iv-shot .hud-msg-photo:not(.has-img) { displ
   .hud-jv-bk-head .mono { width: 34px; height: 34px; }
   .hud-jv-sk-card { padding: 20px 12px; }
   .hud-jv-th-frame { padding-right: 30px; }
-  .hud-iv-st-sheet { padding-left: 34px; }
-  .hud-iv-st-head, .hud-iv-st-foot { margin-left: -20px; }
-  .hud-iv-st-lines .no { left: -31px; width: 20px; }
+  .hud-iv-st-sheet { --st-x: 40px; padding-right: 10px; }
+  .hud-iv-st-head small { letter-spacing: .1em; }
+  .hud-iv-st-lines .no { left: calc(3px - var(--st-x)); width: 20px; }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
@@ -752,8 +757,62 @@ html:not(.hud-phone-image-gen) .hud-iv-shot .hud-msg-photo:not(.has-img) { displ
   .hud-jv-bk-head .mono { width: 34px; height: 34px; }
   .hud-jv-sk-card { padding: 20px 12px; }
   .hud-jv-th-frame { padding-right: 30px; }
-  .hud-iv-st-sheet { padding-left: 34px; }
-  .hud-iv-st-head, .hud-iv-st-foot { margin-left: -20px; }
-  .hud-iv-st-lines .no { left: -31px; width: 20px; }
+  .hud-iv-st-sheet { --st-x: 40px; padding-right: 10px; }
+  .hud-iv-st-head small { letter-spacing: .1em; }
+  .hud-iv-st-lines .no { left: calc(3px - var(--st-x)); width: 20px; }
 } }
 /* cq ↑ */
+
+/* === Листы видов — стекло на тёмных темах ===
+   Цвет темы с оттенком материала, плотность — за ползунком «Плашки» (--hud-sheet-*, base.css).
+   Светлые темы держат бумагу: на ней тёмные чернила. */
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-tm-win { background: var(--glass-sheen, none), color-mix(in srgb, color-mix(in srgb, #04150b 40%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-tm-body .ln .ts { color: #79c493; }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-bk-page { --bk-ink-soft: #cbb795; }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-bk-page :is(.mood, .lbl) { color: color-mix(in srgb, var(--jv-acc) 62%, #fff); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-bk-text i { color: color-mix(in srgb, var(--bk-ink) 78%, var(--hud-grey, #8a8690)); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) :is(.hud-iv-tm-tabs, .hud-iv-tm-tabs .hud-iv-tab, .hud-iv-tm-tabs .hud-iv-tab.active) { background: color-mix(in srgb, color-mix(in srgb, #0a2214 34%, var(--hud-sheet-c)) var(--hud-sheet-a), transparent); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-bk-page { --pg-a: color-mix(in srgb, color-mix(in srgb, #241c15 34%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent); --pg-b: color-mix(in srgb, color-mix(in srgb, #c9a870 12%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent); --pg-c: color-mix(in srgb, color-mix(in srgb, #2a2119 28%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-sk-card { background: var(--glass-sheen, none), radial-gradient(120% 70% at 20% 0%, color-mix(in srgb, var(--sk-hi) 16%, transparent), transparent 55%), linear-gradient(155deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 30%, var(--sk-b)) var(--hud-sheet-b), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 24%, var(--sk-a)) var(--hud-sheet-b), transparent) 55%, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 18%, var(--sk-a)) var(--hud-sheet-b), transparent)); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-st-sheet { --st-pa: color-mix(in srgb, color-mix(in srgb, #b8c4dc 9%, var(--hud-sheet-c)) var(--hud-sheet-a), transparent); --st-pb: color-mix(in srgb, color-mix(in srgb, #1a1820 24%, var(--hud-sheet-c)) var(--hud-sheet-a), transparent); --st-soft: #b9b3c4; }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-rl-deck { background: var(--glass-sheen, none), repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px), linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, #8a8474 18%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent), color-mix(in srgb, color-mix(in srgb, #1b1a17 28%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent)); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-tp-paper { --tp-pa: color-mix(in srgb, color-mix(in srgb, #cfc4d8 10%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent); --tp-pb: color-mix(in srgb, color-mix(in srgb, #1a151c 24%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-th-frame { background: var(--glass-sheen, none), color-mix(in srgb, color-mix(in srgb, #2a0f5a 34%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-th-frame::before { background: repeating-linear-gradient(180deg, rgba(0,0,0,.12) 0 1px, transparent 1px 3px), linear-gradient(90deg, color-mix(in srgb, color-mix(in srgb, #0a0418 50%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent), transparent 90%); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-rl-keys { background: color-mix(in srgb, var(--hud-sheet-c) var(--hud-sheet-a), transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hud-accent, #d96a8a) 24%, transparent), inset 0 2px 5px rgba(0, 0, 0, .25); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-rl-keys .hud-iv-tab { color: var(--hud-text, #eee); background: linear-gradient(180deg, color-mix(in srgb, #fff 16%, var(--hud-sheet-c)), color-mix(in srgb, #fff 4%, var(--hud-sheet-c))); box-shadow: 0 3px 0 color-mix(in srgb, #000 45%, var(--hud-sheet-c)), inset 0 1px 0 rgba(255, 255, 255, .2); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-rl-keys .hud-iv-tab.active { background: linear-gradient(180deg, color-mix(in srgb, var(--hud-accent, #d96a8a) 34%, var(--hud-sheet-c)), color-mix(in srgb, var(--hud-accent, #d96a8a) 18%, var(--hud-sheet-c))); box-shadow: 0 1px 0 color-mix(in srgb, #000 45%, var(--hud-sheet-c)), inset 0 1px 3px rgba(0, 0, 0, .4); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-rl-label { color: var(--hud-text, #efe6cf); background: color-mix(in srgb, color-mix(in srgb, #e6cf9a 14%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, #e6cf9a 30%, transparent); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-sten { --st-tab: color-mix(in srgb, color-mix(in srgb, #1a1820 24%, var(--hud-sheet-c)) var(--hud-sheet-a), transparent); --st-pa: color-mix(in srgb, color-mix(in srgb, #b8c4dc 9%, var(--hud-sheet-c)) var(--hud-sheet-a), transparent); --st-soft: #b9b3c4; }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-st-tabs .hud-iv-tab { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hud-accent, #d96a8a) 20%, transparent); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-st-tabs .hud-iv-tab.active { box-shadow: inset 0 2px 0 color-mix(in srgb, var(--hud-accent, #d96a8a) 70%, transparent); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-st-tabs .hud-iv-tab small { color: #f08c8c; }
+/* Кадр тепловизора на светлой теме остаётся тёмным (палитра «железо»), но берёт цвет темы, а не чёрный. */
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-jv-th-frame { background: color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, #1d0d36); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-jv-th-frame::before { background: repeating-linear-gradient(180deg, rgba(0, 0, 0, .12) 0 1px, transparent 1px 3px), linear-gradient(90deg, rgba(20, 8, 40, .4), transparent 90%); }
+/* Магнитофон на светлых темах: корпус тёмный (на нём светлые дорожки), но в цвет темы, не чёрный. */
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-rl-deck { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px), linear-gradient(180deg, color-mix(in srgb, var(--hud-accent, #d96a8a) 24%, #3a2b33), color-mix(in srgb, var(--hud-accent, #d96a8a) 18%, #2a1e25)); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-rl-keys { background: rgba(0, 0, 0, .22); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-rl-keys .hud-iv-tab { background: linear-gradient(180deg, color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, #55444d), color-mix(in srgb, var(--hud-accent, #d96a8a) 22%, #3d2f37)); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-rl-keys .hud-iv-tab.active { background: linear-gradient(180deg, color-mix(in srgb, var(--hud-accent, #d96a8a) 56%, #55444d), color-mix(in srgb, var(--hud-accent, #d96a8a) 44%, #3d2f37)); }
+/* === конец листов === */
+
+/* ── Катушки на светлой теме: светлый корпус, тёмные буквы; бобины и головка — как были ── */
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck { --rl-ink: #2c1b26; color: var(--rl-ink);
+  background: var(--glass-sheen, none), repeating-linear-gradient(90deg, #ffffff40 0 1px, transparent 1px 3px), color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 20%, #f1e6e2) calc(40% + var(--hud-card-inner-alpha, 15%) * .5), transparent);
+  box-shadow: inset 0 1px 0 #ffffffc0, inset 0 0 0 1px color-mix(in srgb, var(--hud-accent) 32%, transparent), 0 6px 16px -8px #6b456059; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-top .rec { color: #a5231a; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-top .reel .flange { fill: #ffffff66; stroke: #8a7a86; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-keys { background: color-mix(in srgb, var(--hud-accent) 16%, #ffffff66); box-shadow: inset 0 1px 4px #6b45604d; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-keys .hud-iv-tab { color: var(--rl-ink); background: linear-gradient(180deg, #ffffffd0, color-mix(in srgb, var(--hud-accent) 14%, #f2e8e6)); box-shadow: 0 2px 0 color-mix(in srgb, var(--hud-accent) 34%, #b9a3ac), inset 0 1px 0 #fff; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-keys .hud-iv-tab.active { color: #2c0f1f; background: linear-gradient(180deg, color-mix(in srgb, var(--hud-accent) 26%, #fff4f2), color-mix(in srgb, var(--hud-accent) 36%, #fff4f2)); box-shadow: inset 0 1px 3px #6b456066; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-tracks li { --tl: #1f6b43; background: color-mix(in srgb, var(--tl) 9%, #ffffff8c); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tl) 24%, transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-tracks .t0 { --tk: #1f6b43; --tl: #1f6b43; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-tracks .t1 { --tk: #1d5a94; --tl: #1d5a94; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-tracks .t2 { --tk: #7d5206; --tl: #7d5206; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-tracks .t3 { --tk: #97255f; --tl: #97255f; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-tracks :is(.code, .att) { color: #6f4506; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-tracks .att { background: #f2c14e38; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-tracks p { color: var(--rl-ink); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-tracks p em { color: #a5231a; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-iv-rl-deck.hud-iv-rl-deck .hud-iv-rl-tracks .wave .erased { background: repeating-linear-gradient(90deg, #6b456080 0 3px, transparent 3px 6px); }

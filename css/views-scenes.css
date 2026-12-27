@@ -7,8 +7,8 @@
 
 /* Сцены — тонированное стекло: сквозь них видна карточка. Плотность идёт от
    ползунка прозрачности плашек; на светлой теме стекло темнее, чтобы держать текст. */
-.hud-v, .hud-ktv.is-growth { --ga: calc(26% + var(--hud-card-inner-alpha, 15%) * .5); --gt: 0%; }
-:root:is(.hud-scheme-light, .hud-tavern-light) :is(.hud-v, .hud-ktv.is-growth) { --ga: calc(60% + var(--hud-card-inner-alpha, 15%) * .3); --gt: 46%; }
+.hud-v, .hud-ktv.is-growth { --ga: calc(9% + var(--hud-card-inner-alpha, 15%) * .5); --gt: 0%; }
+:root:is(.hud-scheme-light, .hud-tavern-light) :is(.hud-v, .hud-ktv.is-growth) { --ga: calc(34% + var(--hud-card-inner-alpha, 15%) * .4); --gt: 46%; }
 
 /* --- Разоблачение: общее --------------------------------------------------- */
 .hud-v-expo.is-scene { display: block; position: relative; padding: 0; overflow: hidden; isolation: isolate; color: var(--hud-text-on-dark, #ece3ea); }
@@ -18,7 +18,7 @@
 .hud-v-expo.is-scene .hud-v-note { margin: 0; font-size: calc(13.5 * var(--xs-px)); line-height: 1.5; color: inherit; overflow-wrap: break-word; text-wrap: pretty; }
 
 /* Шкала: линейка от тьмы к свету, по ней едет лампа; в конце стоит человек — чем ближе лампа, тем он виднее. */
-.hud-v-expo.is-bar.is-scene { background: var(--glass-sheen, none), color-mix(in srgb, #0d0a12 var(--ga), transparent); border-color: color-mix(in srgb, #ffcf86 34%, transparent); box-shadow: inset 0 1px 0 rgba(255,240,214,.4), var(--glass-plate, 0 0 0 0 transparent); }
+.hud-v-expo.is-bar.is-scene { background: var(--glass-sheen, none), color-mix(in srgb, color-mix(in srgb, var(--v-acc) 24%, #0d0a12) var(--ga), transparent); border-color: color-mix(in srgb, #ffcf86 34%, transparent); box-shadow: inset 0 1px 0 rgba(255,240,214,.4), var(--glass-plate, 0 0 0 0 transparent); }
 .hud-v-expo.is-bar.is-scene .hud-v-big { padding: 12px 15px 0; } .hud-v-expo.is-bar.is-scene .hud-v-big em { color: #f2d9ab; } .hud-v-expo.is-bar.is-scene .hud-v-big b { color: var(--hud-text-on-dark, #fff1d8) !important; text-shadow: 0 1px 3px rgba(0,0,0,.7) !important; }
 .hud-v-expo.is-bar.is-scene .hud-v-note { position: relative; padding: 12px 15px 14px; color: var(--hud-text-on-dark, #f1e6e0); box-shadow: inset 0 1px 0 rgba(255,226,178,.26); }
 .xs-lux { --edge: 15px; --end: 62px; --lx: calc(var(--edge) + (100% - var(--edge) - var(--end)) * var(--v) / 100); position: relative; height: 178px; overflow: hidden; }
@@ -68,7 +68,7 @@
 @container hud-expo (max-width: 230px) { .xs-duo { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 7px; } .xs-duo > svg { grid-row: auto; } .xs-duo :is(.hud-v-big, .left) { grid-column: 1; align-self: auto; justify-content: center; text-align: center; } .xs-duo :is(.hud-v-note, .xs-plate) { justify-self: stretch; } }
 
 /* Маска: ложа с бархатом и золотой каймой. */
-.hud-v-expo.is-mask.is-scene { border-color: rgba(222,184,104,.42); background: var(--glass-sheen, none), radial-gradient(ellipse 60% 90% at 22% 45%, color-mix(in srgb, color-mix(in srgb, var(--v-acc) 40%, #3a1826) 46%, transparent), transparent 72%), repeating-linear-gradient(97deg, rgba(0,0,0,.2) 0 5px, rgba(255,255,255,.025) 15px, rgba(0,0,0,.2) 27px), color-mix(in srgb, color-mix(in srgb, var(--v-acc) 12%, #1e0d17) calc(var(--ga) + 4%), transparent); box-shadow: inset 0 1px 0 rgba(255,232,190,.42), inset 0 0 30px rgba(255,210,150,.07), var(--glass-plate, 0 0 0 0 transparent); }
+.hud-v-expo.is-mask.is-scene { border-color: rgba(222,184,104,.42); background: var(--glass-sheen, none), radial-gradient(ellipse 60% 90% at 22% 45%, color-mix(in srgb, color-mix(in srgb, var(--v-acc) 40%, #3a1826) 46%, transparent), transparent 72%), repeating-linear-gradient(97deg, rgba(0,0,0,.2) 0 5px, rgba(255,255,255,.025) 15px, rgba(0,0,0,.2) 27px), color-mix(in srgb, color-mix(in srgb, var(--v-acc) 26%, #1e0d17) var(--ga), transparent); box-shadow: inset 0 1px 0 rgba(255,232,190,.42), inset 0 0 30px rgba(255,210,150,.07), var(--glass-plate, 0 0 0 0 transparent); }
 .hud-v-expo.is-mask.is-scene::after { content: ''; position: absolute; inset: 5px; border-radius: 11px; border: 1px solid rgba(222,184,104,.26); pointer-events: none; }
 .xs-mask { display: block; width: 176px; height: auto; overflow: visible; }
 .xs-mask .f0 { stop-color: #fffdf9; } .xs-mask .f1 { stop-color: #efe4da; } .xs-mask .f2 { stop-color: #b9a59c; }
@@ -105,26 +105,26 @@
 .xs-duo .orn .a { fill: #dcae55; } .xs-duo .orn .b { fill: color-mix(in srgb, var(--v-acc) 55%, #7a1f3c); }
 .hud-v-expo.is-mask.is-scene .hud-v-note::first-letter { font-size: 1.55em; line-height: 0; font-weight: 700; color: #f6dc9c; }
 
-/* Песочные часы: латунная табличка на янтарном стекле. */
-.hud-v-expo.is-hourglass.is-scene { border-color: rgba(214,160,88,.36); background: var(--glass-sheen, none), radial-gradient(ellipse 50% 80% at 20% 42%, rgba(255,196,110,.2), transparent 72%), linear-gradient(68deg, transparent 58%, rgba(255,236,204,.09) 58.200% 66%, transparent 66.200% 69%, rgba(255,236,204,.06) 69.200% 71%, transparent 71.200%), color-mix(in srgb, #2a180c var(--ga), transparent); box-shadow: inset 0 1px 0 rgba(255,232,196,.44), inset 0 0 26px rgba(255,190,110,.08), var(--glass-plate, 0 0 0 0 transparent); }
+/* Песочные часы: дерево, стекло и песок — предмет; фон и табличка — стекло темы. */
+.hud-v-expo.is-hourglass.is-scene { --hg-ink: var(--hud-text, #f3e9ef); color: var(--hg-ink); border-color: color-mix(in srgb, var(--v-acc) 40%, transparent); background: var(--glass-sheen, none), radial-gradient(ellipse 50% 80% at 20% 42%, color-mix(in srgb, var(--v-acc) 22%, transparent), transparent 72%), linear-gradient(68deg, transparent 58%, rgba(255,255,255,.06) 58.200% 66%, transparent 66.200% 69%, rgba(255,255,255,.04) 69.200% 71%, transparent 71.200%), var(--hud-nest); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), var(--glass-plate, 0 0 0 0 transparent); }
 .xs-glass { display: block; width: 158px; height: auto; overflow: visible; }
 .xs-glass .w0 { stop-color: #3b2012; } .xs-glass .w1 { stop-color: #b0713c; } .xs-glass .w2 { stop-color: #74431f; }
 .xs-glass .wd { stroke: #26140b; stroke-width: .8; } .xs-glass .ws { fill: none; stroke: rgba(255,222,176,.5); stroke-width: 1.300; stroke-linecap: round; } .xs-glass .br { fill: none; stroke: #e6bd68; stroke-width: 2.200; }
 .xs-glass .far { opacity: .5; }
-.xs-glass .gb { fill: rgba(12,8,8,.62); } .xs-glass .g0 { stop-color: #fff; stop-opacity: .3; } .xs-glass .g1 { stop-color: #fff; stop-opacity: .02; } .xs-glass .g2 { stop-color: #cfe4ff; stop-opacity: .24; }
+.xs-glass .gb { fill: color-mix(in srgb, color-mix(in srgb, var(--v-acc) 30%, #140c12) 46%, transparent); } .xs-glass .g0 { stop-color: #fff; stop-opacity: .3; } .xs-glass .g1 { stop-color: #fff; stop-opacity: .02; } .xs-glass .g2 { stop-color: #cfe4ff; stop-opacity: .24; }
 .xs-glass .gs { stroke: rgba(236,244,255,.72); stroke-width: 1.500; }
 .xs-glass .gl, .xs-glass .gl2 { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .72; } .xs-glass .gl2 { stroke-width: 1.300; opacity: .45; }
 .xs-glass .s0 { stop-color: #ffe0a0; } .xs-glass .s1 { stop-color: #d99c4c; } .xs-glass .s2 { stop-color: #a8672c; }
 .xs-glass .top { fill: #fff0c6; opacity: .75; } .xs-glass .grain circle { fill: #7a4a1e; opacity: .38; }
 .xs-glass .stream { fill: none; stroke: #f3c67c; stroke-width: 2.200; } .xs-glass .spark { fill: none; stroke: #fffbe6; stroke-width: 1.800; stroke-dasharray: 2 7; } .xs-glass .hop { fill: #ffe6ae; }
 .xs-glass .fl { fill: rgba(0,0,0,.5); }
-.hud-v-expo.is-hourglass.is-scene .hud-v-big b { font-family: Georgia, serif; font-weight: 700; color: #ffdf9e !important; text-shadow: 0 1px 1px rgba(0,0,0,.8) !important; }
-.hud-v-expo.is-hourglass.is-scene .hud-v-big em { color: #f0cf9a; }
-.hud-v-expo.is-hourglass.is-scene .left { color: #dcc2a2; }
-.xs-plate { position: relative; padding: 9px 24px 10px; border-radius: 6px; color: #ffe6b4; background: linear-gradient(165deg, #584022, #35230f 50%, #46301a 72%, #281908); box-shadow: inset 0 0 0 1px #b98a40, inset 0 0 0 3px rgba(20,11,3,.75), inset 0 0 0 4px rgba(201,154,72,.4), 0 4px 9px -4px #000; }
-.xs-plate::before, .xs-plate::after { content: ''; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -3.500px; border-radius: 50%; background: linear-gradient(45deg, transparent 43%, #4a2a0a 43% 57%, transparent 57%), radial-gradient(circle at 35% 30%, #fff2c4, #8f6226); box-shadow: 0 1px 1px rgba(60,30,0,.6); }
+.hud-v-expo.is-hourglass.is-scene .hud-v-big b { font-family: var(--hud-font-title, Georgia, serif); font-weight: 700; color: color-mix(in srgb, var(--v-acc) 34%, var(--ink-hi, #fff)) !important; text-shadow: none !important; }
+.hud-v-expo.is-hourglass.is-scene .hud-v-big em { color: color-mix(in srgb, var(--v-acc) 26%, var(--ink-hi, #fff)); }
+.hud-v-expo.is-hourglass.is-scene .left { color: color-mix(in srgb, var(--hg-ink) 84%, var(--hud-grey, #8a8690)); }
+.xs-plate { position: relative; padding: 9px 24px 10px; border-radius: 8px; background: linear-gradient(165deg, color-mix(in srgb, var(--v-acc) 20%, transparent), color-mix(in srgb, var(--v-acc) 9%, transparent) 60%, color-mix(in srgb, var(--v-acc) 16%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--v-acc) 55%, transparent), inset 0 0 0 4px transparent, inset 0 0 0 5px color-mix(in srgb, var(--v-acc) 22%, transparent), inset 0 1px 0 rgba(255,255,255,.18); }
+.xs-plate::before, .xs-plate::after { content: ''; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -3.500px; border-radius: 50%; background: linear-gradient(45deg, transparent 43%, color-mix(in srgb, var(--v-acc) 40%, #2a1420) 43% 57%, transparent 57%), radial-gradient(circle at 35% 30%, #fff, color-mix(in srgb, var(--v-acc) 70%, #fff) 45%, color-mix(in srgb, var(--v-acc) 60%, #2a1420)); box-shadow: 0 1px 1px rgba(0,0,0,.4); }
 .xs-plate::before { left: 9px; } .xs-plate::after { right: 9px; }
-.hud-v-expo.is-hourglass.is-scene .xs-plate .hud-v-note { font: 600 calc(13.500 * var(--xs-px))/1.45 Georgia, serif; color: #ffe6b4; text-shadow: 0 1px 0 rgba(0,0,0,.7); }
+.hud-v-expo.is-hourglass.is-scene .xs-plate .hud-v-note { font-weight: 600; font-size: calc(13.500 * var(--xs-px)); line-height: 1.45; color: var(--hg-ink); }
 @container hud-expo (max-width: 330px) { .xs-mask { width: 128px; } .xs-glass { width: 118px; } .xs-plate { padding-inline: 19px; } .xs-plate::before { left: 6px; } .xs-plate::after { right: 6px; } .hud-v-expo:is(.is-mask, .is-hourglass).is-scene .hud-v-note { hyphens: auto; hyphenate-limit-chars: 7 3 3; } }
 @container hud-expo (max-width: 230px) { .xs-mask { width: min(100%, 156px); } .xs-glass { width: min(100%, 132px); } .xs-plate { width: 100%; padding: 14px 11px; box-sizing: border-box; } .xs-plate::before, .xs-plate::after { top: 8px; width: 5px; height: 5px; } }
 
@@ -207,7 +207,18 @@
 .xs-dark .names small::before, .xs-dark .names small::after { content: ''; flex: 0 1 auto; width: 14px; min-width: 4px; height: 1px; background: currentColor; opacity: .6; }
 .xs-dark .names .hud-v-why { display: block; font-weight: 400; letter-spacing: 0; color: var(--hud-muted-on-dark, #b9b1bf); } .xs-dark .names .hud-v-why::before, .xs-dark .names .hud-v-why::after { display: none; }
 .xs-dark .names .s3 { --fc: #d6a5a0; } .xs-dark .names .s4 { --fc: #ee8d80; } .xs-dark .names .s5 { --fc: #ff7a68; }
+/* Только светлые темы: лист под списком — светлое стекло в цвет темы, темнота остаётся в самом коридоре, вокруг фигур. На тёмных вид прежний. */
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .xs-dark { color: color-mix(in srgb, var(--v-acc) 16%, #21141b); background: var(--glass-sheen, none), linear-gradient(104deg, rgba(255,255,255,.5), rgba(255,255,255,.12) 20%, transparent 20.500%), color-mix(in srgb, color-mix(in srgb, var(--v-acc) 22%, #fff) calc(34% + var(--hud-card-inner-alpha, 15%) * .5), transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .xs-dark .xs-hall { background: linear-gradient(180deg, #0a070e, #120d16); -webkit-mask: linear-gradient(#000 74%, transparent); mask: linear-gradient(#000 74%, transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .xs-dark::after { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--v-acc) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.6); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .xs-dark .names { background: none; }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .xs-dark .names li { --fc: color-mix(in srgb, var(--v-acc) 30%, #4a3540); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .xs-dark .names .s3 { --fc: #87392f; } :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .xs-dark .names .s4 { --fc: #97291c; } :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .xs-dark .names .s5 { --fc: #a3160a; }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .xs-dark .names .num { color: var(--fc); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .xs-dark .names b { color: color-mix(in srgb, var(--v-acc) 14%, #21141b); text-shadow: none !important; }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .xs-dark .names .hud-v-why { color: color-mix(in srgb, var(--v-acc) 22%, #46343d); }
 @container hud-dark (max-width: 330px) {
+  :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .xs-dark .names li + li { border-top-color: color-mix(in srgb, var(--v-acc) 40%, transparent); }
   .xs-hall { height: 186px; }
   .xs-dark .names { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 11px 8px; }
   .xs-dark .names li { grid-template-columns: 22px minmax(0, 1fr); justify-items: start; gap: 1px 9px; padding: 9px 0; text-align: start; }
@@ -293,7 +304,7 @@
 /* --- Маршрут: дорога и три состояния ---------------------------------------- */
 /* Остановка — дорожный указатель, время — как на табло, состояние — значок и слово. */
 .hud-os-card .hud-v-route.is-timeline .dot { border-radius: 9px; }
-.hud-os-card .hud-v-route.is-timeline .hud-v-card { --sg: color-mix(in srgb, color-mix(in srgb, var(--v-acc) 26%, #1b222c) var(--sa, 62%), transparent); position: relative; padding: 9px 12px 10px 19px; border: 0; border-radius: 0; color: var(--hud-text-on-dark, #f1f4f6); background: var(--glass-sheen, none), linear-gradient(180deg, rgba(255,255,255,.09), transparent 45%), linear-gradient(90deg, transparent 13px, rgba(255,255,255,.55) 13px 14.500px, transparent 14.500px), var(--sg); clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 26px, 0 18px); box-shadow: none; }
+.hud-os-card .hud-v-route.is-timeline .hud-v-card { --sg: color-mix(in srgb, color-mix(in srgb, var(--v-acc) 26%, var(--hud-card-inner-color, #1c161b)) var(--sa, calc(9% + var(--hud-card-inner-alpha, 15%) * .5)), transparent); position: relative; padding: 9px 12px 10px 19px; border: 0; border-radius: 0; color: var(--hud-text-on-dark, #f1f4f6); background: var(--glass-sheen, none), linear-gradient(180deg, rgba(255,255,255,.09), transparent 45%), linear-gradient(90deg, transparent 13px, rgba(255,255,255,.55) 13px 14.500px, transparent 14.500px), var(--sg); clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 26px, 0 18px); box-shadow: none; }
 .hud-v-route.is-timeline .hud-v-card::before, .hud-v-route.is-timeline .hud-v-card::after { display: none; }
 .hud-v-route.is-timeline .hud-v-card b { font-size: calc(14.500 * var(--xs-px)); line-height: 1.3; font-weight: 700; }
 .hud-os-card .hud-v-route.is-timeline .hud-v-card small { font-size: calc(12.500 * var(--xs-px)); line-height: 1.45; color: var(--hud-text-on-dark, #d5dbe0); font-style: italic; }
@@ -477,6 +488,14 @@
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-os-card .hud-v-route.is-timeline .state { color: var(--hud-text-on-light, #54434f); }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-os-card .hud-v-route.is-timeline .st-go .state { color: #174a7c; }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-os-card .hud-v-route.is-timeline .st-now .state { color: #0f5431; }
-/* Табличка песочных часов: на светлой теме — светлая латунь. */
-:root:is(.hud-scheme-light, .hud-tavern-light) .xs-plate { color: var(--hud-text-on-light, #2a1806); background: linear-gradient(165deg, #f0d08a, #c8974a 45%, #e2b768 70%, #a97532); box-shadow: inset 0 1px 0 rgba(255,250,220,.85), inset 0 -1px 0 rgba(70,38,8,.55), 0 4px 9px -4px rgba(60,30,0,.6); }
-:root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-expo.is-hourglass.is-scene .xs-plate .hud-v-note { color: var(--hud-text-on-light, #2a1806); text-shadow: 0 1px 0 rgba(255,244,205,.55); }
+/* Песочные часы на светлой теме: колба светлая. */
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-expo.is-hourglass.is-scene { --hg-ink: var(--hud-text-on-light, #2a1f28); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-expo.is-hourglass .xs-glass .gb { fill: color-mix(in srgb, color-mix(in srgb, var(--v-acc) 14%, #fff) 60%, transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-expo.is-hourglass .xs-glass .gs { stroke: color-mix(in srgb, var(--v-acc) 40%, #8f8791); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-v-expo.is-hourglass .xs-glass .fl { fill: color-mix(in srgb, var(--v-acc) 30%, transparent); }
+
+/* === Листы видов — стекло на тёмных темах ===
+   Цвет темы с оттенком материала, плотность — за ползунком «Плашки» (--hud-sheet-*, base.css).
+   Светлые темы держат бумагу: на ней тёмные чернила. */
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .xs-wx .cap { background: linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.02) 45%), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 24%, var(--wc, #20242f)) calc(58% + var(--hud-card-inner-alpha, 15%) * .4), transparent); }
+/* === конец листов === */

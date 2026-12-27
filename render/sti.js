@@ -26,19 +26,19 @@
 // (номер и свайп). Ни одного живого — акт не в счёт, и заражения от него тоже;
 // вернул свайп — вернулись и они.
 
-import { сохранитьМету } from '../chat-save.js?v=23.91.25-omega.1';
-import { settings } from '../settings.js?v=23.91.25-omega.1';
-import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.91.25-omega.1';
-import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.91.25-omega.1';
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.25-omega.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.25-omega.1';
-import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.91.25-omega.1';
-import { английский, языкЗначенийМодели } from '../i18n.js?v=23.91.25-omega.1';
-import { безМатки } from '../cast.js?v=23.91.25-omega.1';
-import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.91.25-omega.1';
-import { дм } from './conception.js?v=23.91.25-omega.1';
-import { зерно, ЗНАК_ЛАБОРАТОРИИ, штрихкод, отметкаПробы, штатив, ПОДПИСЬ_ЛАБОРАНТА, ПЕЧАТЬ_ЛАБОРАТОРИИ, СТУПКА } from './decor-era.js?v=23.91.25-omega.1';
-import { убралИгрок } from '../player-edits.js?v=23.91.25-omega.1';
+import { сохранитьМету } from '../chat-save.js?v=23.91.26-omega.1';
+import { settings } from '../settings.js?v=23.91.26-omega.1';
+import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.91.26-omega.1';
+import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.91.26-omega.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.26-omega.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.26-omega.1';
+import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.91.26-omega.1';
+import { английский, языкЗначенийМодели } from '../i18n.js?v=23.91.26-omega.1';
+import { безМатки } from '../cast.js?v=23.91.26-omega.1';
+import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.91.26-omega.1';
+import { дм } from './conception.js?v=23.91.26-omega.1';
+import { зерно, ЗНАК_ЛАБОРАТОРИИ, штрихкод, отметкаПробы, штатив, ПОДПИСЬ_ЛАБОРАНТА, ПЕЧАТЬ_ЛАБОРАТОРИИ, СТУПКА } from './decor-era.js?v=23.91.26-omega.1';
+import { убралИгрок } from '../player-edits.js?v=23.91.26-omega.1';
 
 const КЛЮЧ = 'tavernosHudSti';
 const Д = 864e5;
@@ -621,6 +621,17 @@ function частиОткуда(х, з) {
   const от = (кто) => (английский() ? имяДля(кто) : именемОт(имяДля(кто)));
   return [`от ${от(з.от)}${Number.isFinite(з.дата) ? ', ' + коротко(з.дата) : ''}`, выше && выше.от ? `до этого — от ${от(выше.от)}` : ''].filter(Boolean);
 }
+// Осмотр лекаря: «От кого», «Когда», «До этого», «Лечение» — каждое своей строкой с пилюлей.
+function графыНаходки(х, з, лечение) {
+  const от = (кто) => (английский() ? имяДля(кто) : именемОт(имяДля(кто)));
+  const день = Number.isFinite(з.дата) ? коротко(з.дата) : '';
+  const выше = з.от && режимЗППП() === 'full' ? х.заражения.find(о => о.id === з.отЗаражения) : null;
+  const графы = з.от && режимЗППП() === 'full'
+    ? [['От кого', от(з.от), 'pink'], ['Когда', день, 'blue'], ['До этого', выше && выше.от ? `от ${от(выше.от)}` : '', 'violet']]
+    : [['Когда', день ? 'близость ' + день : з.от ? '' : 'было до истории', 'blue']];
+  return [...графы, ['Лечение', лечение, 'green']].filter(([, т]) => т)
+    .map(([п, т, ц]) => `<div><dt class="hud-kp k-${ц}">${п}</dt><dd><span>${escapeHtml(т)}</span></dd></div>`).join('');
+}
 const откуда = (х, з, лечение) => кусочки(...частиОткуда(х, з), лечение);
 /** «?» у старинного названия: нажал — видно нынешнее («Триппер» → «сейчас: Гонорея»).
  *  <details>, а не всплывашка: касание на телефоне работает без своего обработчика. */
@@ -670,7 +681,7 @@ export function блокЗППП(данные, кто, rowClass = 'hud-row', р�
   if (ан.старо) {
     бланк = `<div class="hud-sti-slip dce-slip is-old ${найдено.size ? 'is-pos' : 'is-neg'}">`
       + `<div class="hud-sti-slip-head">${СТУПКА}<b>Осмотр лекаря</b><span>${escapeHtml(коротко(сценаMs))}</span></div>`
-      + (найдено.size ? `<ul class="hud-sti-list">${[...найдено.values()].map(з => `<li class="is-pos"><span>${escapeHtml(названиеВида(з.вид))}${подсказкаИмени(старинноеИмя(з.вид))}</span><b>есть</b><small>${откуда(х, з, ЛЕЧЕНИЕ_СТАРИНЫ[з.вид] || '')}</small>${кнопкаСудьбы(з)}</li>`).join('')}</ul>`
+      + (найдено.size ? `<ul class="hud-sti-list">${[...найдено.values()].map(з => `<li class="is-pos"><span>${escapeHtml(названиеВида(з.вид))}${подсказкаИмени(старинноеИмя(з.вид))}</span><b>есть</b><dl class="hud-sti-facts">${графыНаходки(х, з, ЛЕЧЕНИЕ_СТАРИНЫ[з.вид] || '')}</dl>${кнопкаСудьбы(з)}</li>`).join('')}</ul>`
         : `<p class="hud-sti-verdict">Дурной хвори не видно</p>`)
       + `</div>`;
   } else {

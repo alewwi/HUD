@@ -58,7 +58,7 @@
    ===================================================================== */
 .hud-kid-care .ms-track:has(> .dkl-trail) { height: 96px; margin: -2px 4px 0; }
 /* Плашки быта, боя и блога: под оттенком вида лежит плашка из «Кастомизации» (цвет и ползунок «Плашки»). */
-:is(.hud-life, .hud-cb:not(.hud-cb-alt), .hud-jv-blog .hud-jv-bl-post) { --v-surf: var(--glass-sheen, none), linear-gradient(160deg, color-mix(in srgb, var(--v-acc) 13%, rgba(255, 255, 255, .04)) 0%, color-mix(in srgb, var(--v-acc) 4%, rgba(0, 0, 0, .2)) 100%), var(--hud-nest, transparent); }
+:is(.hud-life, .hud-cb:not(.hud-cb-alt), .hud-jv-blog .hud-jv-bl-post) { --v-surf: var(--glass-sheen, none), linear-gradient(160deg, color-mix(in srgb, var(--v-acc) 13%, rgba(255, 255, 255, .04)) 0%, color-mix(in srgb, var(--v-acc) 6%, rgba(0, 0, 0, .05)) 100%), var(--hud-nest, transparent); }
 .hud-kid-care-body { container-type: inline-size; align-self: stretch; width: 100%; min-width: 0; }
 .dkl-trail { position: absolute; left: 0; top: 0; width: 100%; height: 84px; overflow: visible; }
 .dkl-trail path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
@@ -206,6 +206,8 @@
 :root:is(.hud-scheme-light, .hud-tavern-light) .dkl-eye { --hole: #f3edf1; }
 .dkl-thing { display: grid; place-items: center; width: 84px; max-width: 100%; height: 78px; flex: none; background: radial-gradient(closest-side, color-mix(in srgb, color-mix(in srgb, var(--wc) 24%, #efeaf2) 62%, transparent), color-mix(in srgb, color-mix(in srgb, var(--wc) 30%, #efeaf2) 34%, transparent) 62%, transparent); }
 .dkl-thing svg { width: 100%; height: 100%; overflow: visible; } .dkl-thing .hud-ob-wear { translate: 0 -7%; --cl: color-mix(in srgb, var(--wc) 88%, #fff); }
+/* Цвет в тексте не назван, а у вещи он свой (белая фата, красная шапка Санты): рисуем её цветом, тон остаётся бирке. */
+.hud-life .hud-life-item[class*=" dkl-w"] .dkl-thing .hud-ob-wear.is-own { --cl: var(--c); }
 /* Платья и брюки рисуются длиннее своего места: подпись начинается под подолом, а не на нём. */
 .hud-life .hud-life-items:not(.is-capped) .dkl-thing:has(> .hud-ob-wear:not(.a-heels, .a-boots, .a-shoes, .a-sneakers)) { margin-bottom: 21px; }
 .hud-life .dkl-thing .hud-v-ico { width: 44px; height: 44px; color: color-mix(in srgb, var(--wc) 70%, #fff); }
@@ -434,7 +436,7 @@
    ===================================================================== */
 .hud-dv-catcher { container-type: inline-size; }
 /* Подложка вкладки: у ловца — ночь в цвет темы, у прочих видов прежняя (base.css). */
-.hud-dream-container.is-catcher { --sky: color-mix(in srgb, var(--hud-accent, #d96a8a) 24%, var(--hud-card-inner-color, #171522)); padding: 14px 12px; border-color: color-mix(in srgb, var(--hud-accent, #d96a8a) 34%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--sky) calc(24% + var(--hud-card-inner-alpha, 15%) * .6), transparent), color-mix(in srgb, var(--hud-accent, #d96a8a) 9%, transparent)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
+.hud-dream-container.is-catcher { --sky: color-mix(in srgb, var(--hud-accent, #d96a8a) 24%, var(--hud-card-inner-color, #171522)); padding: 14px 12px; border-color: color-mix(in srgb, var(--hud-accent, #d96a8a) 34%, transparent); background: var(--glass-sheen, none), linear-gradient(160deg, color-mix(in srgb, var(--sky) calc(24% + var(--hud-card-inner-alpha, 15%) * .6), transparent), color-mix(in srgb, var(--hud-accent, #d96a8a) 9%, transparent)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
 .hud-dream-container.is-catcher > .hud-dream-moon { color: color-mix(in srgb, var(--hud-accent, #d96a8a) 45%, var(--ink-hi, #fff)); text-shadow: none; }
 :root:is(.hud-scheme-light, .hud-tavern-light) .hud-dream-container.is-catcher { --sky: color-mix(in srgb, var(--hud-accent, #d96a8a) 12%, #fff); }
 .hud-dv-catch { --cord: color-mix(in srgb, var(--dt) 26%, #c9b9b4); --wood: color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, #6f5350); --dl-tx: var(--hud-text, #ece8f4); overflow: hidden; padding: 16px 17px 17px; border: 0; border-radius: 16px;

@@ -14,9 +14,9 @@
 // снижают. Рядом с картинкой всегда те же значения словами.
 // Отдельная строка под любым из семи видов цикла (settings.cycleLibido).
 
-import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.25-omega.1';
-import { settings } from '../settings.js?v=23.91.25-omega.1';
-import { ико } from './view-icons.js?v=23.91.25-omega.1';
+import { escapeHtml, flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.26-omega.1';
+import { settings } from '../settings.js?v=23.91.26-omega.1';
+import { ико } from './view-icons.js?v=23.91.26-omega.1';
 
 const поле = (о, имя) => {
   if (!о || typeof о !== 'object') return '';
@@ -159,10 +159,12 @@ export function полосаВлечения(В, владелец) {
     + `<i class="lib-today" style="${где(X(день), Y(фон))}" title="Фон по фазе: ${словоУровня(фон)}"></i>`
     + (п.доля < .95 ? `<i class="lib-adj" style="${где(X(день), Y(сегодня))}" title="С поправкой: ${escapeHtml(п.причины.join(', '))}"></i>` : '')
     + метки;
-  const слова = `<b>${сТечкой ? 'Влечение по фазе и течке' : 'Влечение по фазе'}: ${словоУровня(фон)}</b>`
-    + (п.доля < .95 ? ` · сегодня ниже: ${escapeHtml(п.причины.join(', '))}` : '')
-    + (точки.length ? ` · точки — как было на деле` : '');
-  return `<div class="hud-libido"><span class="hud-libido-title">${ико('flame')}Влечение<em>${словоУровня(сегодня)}</em></span><div class="hud-libido-plot">${svg}</div><p class="hud-libido-text">${слова}</p></div>`;
+  // Фаза строкой, причины — пилюлями своего цвета, пояснение к графику — мелкой подписью.
+  const цветПричины = (т) => /стресс/.test(т) ? 'red' : /сил/.test(т) ? 'orange' : 'violet';
+  const слова = `<p class="hud-libido-text"><b>${сТечкой ? 'Влечение по фазе и течке' : 'Влечение по фазе'}: ${словоУровня(фон)}</b></p>`
+    + (п.доля < .95 ? `<p class="hud-libido-why"><span>сегодня ниже</span>${п.причины.map(т => `<b class="hud-kp k-${цветПричины(т)}">${escapeHtml(т)}</b>`).join('')}</p>` : '')
+    + (точки.length ? `<p class="hud-libido-note"><i class="lib-dot" aria-hidden="true"></i><span>точки — как было на деле</span></p>` : '');
+  return `<div class="hud-libido"><span class="hud-libido-title">${ико('flame')}Влечение<em>${словоУровня(сегодня)}</em></span><div class="hud-libido-plot">${svg}</div>${слова}</div>`;
 }
 
 /**

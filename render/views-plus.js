@@ -6,11 +6,12 @@
 // прежний, его рисуют сами блоки; здесь только новые. Данные те же —
 // модель ничего нового не пишет. Оформление — css/views-plus.css.
 
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.25-omega.1';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.25-omega.1';
-import { ико } from './view-icons.js?v=23.91.25-omega.1';
-import { шовНиткой } from './views-scenes.js?v=23.91.25-omega.1';
-import { ВЕНЗЕЛЬ, УГОЛКИ, стрелаОбещания, оттискиОбещаний } from './decor-memory.js?v=23.91.25-omega.1';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.26-omega.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.26-omega.1';
+import { ико } from './view-icons.js?v=23.91.26-omega.1';
+import { шовНиткой } from './views-scenes.js?v=23.91.26-omega.1';
+import { безПовтора, пунктыЗнания, фразы, абзацы } from './know-lines.js?v=23.91.26-omega.1';
+import { ВЕНЗЕЛЬ, УГОЛКИ, стрелаОбещания, оттискиОбещаний } from './decor-memory.js?v=23.91.26-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -355,7 +356,13 @@ export function видПотери(д, вид) {
 }
 
 // --- Обещания -----------------------------------------------------------------
-// о — [{ от, кому, что, срок, безСрока, вид: kept|broken|overdue|open, слово }].
+// о — [{ от, кому, что, срок, безСрока, вид: kept|broken|overdue|open|closed, слово }].
+
+// Кто кому — своей строкой, под ней пилюли: срок и состояние. Цвет состояния один в обоих видах.
+const ЦВЕТ_ОБЕЩАНИЯ = { kept: 'green', open: 'blue', overdue: 'orange', broken: 'red', closed: 'violet' };
+const низОбещания = (п) => '<small>' + э(п.от) + (п.кому ? ' <i aria-hidden="true">→</i> ' + э(п.кому) : '') + '</small>'
+  + '<div class="hud-vp-vow-tags">' + (п.безСрока ? '' : '<span class="hud-kp k-amber">' + ико('calendar') + '<span>' + э(п.срок) + '</span></span>')
+  + '<em class="hud-kp k-' + (ЦВЕТ_ОБЕЩАНИЯ[п.вид] || 'teal') + '">' + п.слово + '</em></div>';
 
 /** Узелки: витая верёвка с настоящими узлами, на каждом — бумажная бирка с обещанием. */
 function обещанияУзелки(о) {
@@ -363,12 +370,14 @@ function обещанияУзелки(о) {
     kept: '<path class="rope-o" d="M16 4 C6 10 6 22 16 28 C26 22 26 10 16 4Z M9 16 H23"/><path class="rope-i" d="M16 4 C6 10 6 22 16 28 C26 22 26 10 16 4Z M9 16 H23"/>',
     open: '<path class="rope-o" d="M16 3 C7 7 7 15 16 15 C25 15 25 24 16 29"/><path class="rope-i" d="M16 3 C7 7 7 15 16 15 C25 15 25 24 16 29"/>',
     overdue: '<path class="rope-o" d="M16 4 C6 10 6 22 16 28 C26 22 26 10 16 4Z"/><path class="rope-i" d="M16 4 C6 10 6 22 16 28 C26 22 26 10 16 4Z"/><path class="fray" d="M11 25 l-4 4 M21 25 l4 4 M16 28 v4 M13 27 l-2 4 M19 27 l2 4"/>',
+    // Закрыто: узел развязан, верёвка висит ровно, рядом — распущенная петелька.
+    closed: '<path class="rope-o" d="M16 2 V30"/><path class="rope-i" d="M16 2 V30"/><path class="fray" d="M16 13 C23 11 25 16 20 18 C17 19 16 17 16 17"/>',
     broken: '<path class="rope-o" d="M16 2 V12 M16 20 V30"/><path class="rope-i" d="M16 2 V12 M16 20 V30"/><path class="fray" d="M16 12 l-4 3 M16 12 l4 3 M16 12 l-1.5 4 M16 12 l1.5 4 M16 20 l-4 -3 M16 20 l4 -3 M16 20 l-1.5 -4 M16 20 l1.5 -4"/>',
   }[вид] || '');
   return '<div class="hud-v hud-vp-quipu"><i class="hud-vp-quipu-cord" aria-hidden="true"></i>' + о.map((п, i) => '<div class="hud-vp-quipu-row is-' + п.вид + '" style="--i:' + i + '">'
     + '<svg class="hud-vp-quipu-knot" viewBox="0 0 32 32" aria-hidden="true">' + узел(п.вид) + '</svg><i class="hud-vp-quipu-string" aria-hidden="true"></i>'
     + '<div class="hud-vp-quipu-tag"><i class="hole" aria-hidden="true"></i><p>' + applyTooltips(п.что || п.от) + '</p>'
-    + '<small>' + э(п.от) + (п.кому ? ' <i aria-hidden="true">→</i> ' + э(п.кому) : '') + (п.безСрока ? '' : ' · ' + э(п.срок)) + '</small><em>' + п.слово + '</em></div></div>').join('') + '</div>';
+    + низОбещания(п) + '</div></div>').join('') + '</div>';
 }
 
 /** Кто кому: пары лиц, между ними — обещания на стрелке. */
@@ -400,7 +409,7 @@ function обещанияЦепь(о) {
   }).join('');
   const ширина = 36 + (о.length - 1) * 25;
   return '<div class="hud-v hud-vp-chain"><div class="hud-vp-chain-art"><svg viewBox="0 0 ' + ширина + ' 40" aria-hidden="true"><path class="anchor" d="M2 20 H6 M' + (ширина - 6) + ' 20 H' + ширина + '"/>' + звенья + '</svg></div>'
-    + '<ol>' + о.map((п, i) => '<li class="is-' + п.вид + '"><b class="n">' + (i + 1) + '</b><div><p>' + applyTooltips(п.что || п.от) + '</p><small>' + э(п.от) + (п.кому ? ' <i aria-hidden="true">→</i> ' + э(п.кому) : '') + (п.безСрока ? '' : ' · ' + э(п.срок)) + '</small></div><em>' + п.слово + '</em></li>').join('') + '</ol></div>';
+    + '<ol>' + о.map((п, i) => '<li class="is-' + п.вид + '"><b class="n">' + (i + 1) + '</b><div><p>' + applyTooltips(п.что || п.от) + '</p>' + низОбещания(п) + '</div></li>').join('') + '</ol></div>';
 }
 
 export function видОбещаний(о, вид) {
@@ -423,13 +432,18 @@ const времяИМесто = (где) => {
 
 /** Камеры: экраны наблюдения — запись, время, место, подпись кадра. */
 function темКамеры(тем) {
-  const знание = (т) => [['is-yes', 'eye', 'знает', т.знает], ['is-no', 'lock', 'не знает', т.неЗнает], ['is-guess', 'star', 'догадывается', т.догадки]]
-    .filter(([, , , v]) => !пустоМ(v)).map(([к, и, подпись, v]) => `<li class="${к}">${ико(и)}<span><b>${подпись}</b> ${applyTooltips(v)}</span></li>`).join('');
+  // Пометки под экраном: цветная пилюля, под ней текст; несколько фактов — пунктами.
+  const знание = (т) => [['is-yes', 'eye', 'знает', т.знает, 'green'], ['is-no', 'lock', 'не знает', т.неЗнает, 'red'], ['is-guess', 'star', 'догадывается', т.догадки, 'amber']]
+    .filter(([, , , v]) => !пустоМ(v)).map(([к, и, подпись, v, цвет]) => { const п = пунктыЗнания(к.slice(3), v);
+      return `<li class="${к}"><b class="hud-kp k-${цвет}">${ико(и)}<span>${подпись}</span></b>` + (п.length > 1 ? `<ul>${п.map(x => `<li>${applyTooltips(x)}</li>`).join('')}</ul>` : `<p>${applyTooltips(п[0] || безПовтора(к.slice(3), v))}</p>`) + `</li>`; }).join('');
+  // Корпус камеры на кронштейне: объектив смотрит в кадр, на боку горит глазок.
+  const КАМЕРА = '<svg class="hud-vp-cam-ico" viewBox="0 0 30 20" aria-hidden="true"><path class="arm" d="M4 18.500V12h5"/><path class="foot" d="M1.500 18.500h5"/><path class="body" d="M8 3.200 24.500 6.400 23 14 6.600 10.800Z"/><path class="lens" d="M24.500 6.400 28.500 6 26.800 15.600 23 14Z"/><circle class="eye" cx="11.200" cy="7.600" r="1.300"/></svg>';
   return `<div class="hud-v hud-vp-cams">` + тем.map((т, i) => {
     const { время, место } = времяИМесто(т.где);
-    return `<div class="hud-vp-cam"><div class="hud-vp-cam-screen"><div class="hud-vp-cam-bar"><span class="hud-vp-cam-tr"><i aria-hidden="true"></i>REC${время ? ` ${э(время)}` : ''}</span>`
-      + `<span class="hud-vp-cam-tl">CAM ${i + 1}${место ? ` · ${э(место)}` : ''}</span></div>${лицо(т.имя, 'hud-v-face hud-vp-cam-face')}`
-      + `<span class="hud-vp-cam-name">${э(т.имя)}</span><p class="hud-vp-cam-sub">${applyTooltips(т.текст)}</p></div>`
+    return `<div class="hud-vp-cam"><div class="hud-vp-cam-screen"><div class="hud-vp-cam-bar"><span class="hud-vp-cam-tl">${КАМЕРА}<b>CAM ${i + 1}</b></span>`
+      + `<span class="hud-vp-cam-tr"><i aria-hidden="true"></i>REC</span>${время ? `<time class="hud-vp-cam-tm">${э(время)}</time>` : ''}`
+      + `${место ? `<span class="hud-vp-cam-place">${ико('pin')}<span>${э(место)}</span></span>` : ''}</div><span class="hud-vp-cam-aim">${лицо(т.имя, 'hud-v-face hud-vp-cam-face')}</span>`
+      + `<span class="hud-vp-cam-name">${э(т.имя)}</span>${абзацы(т.текст).map(x => `<p class="hud-vp-cam-sub">${applyTooltips(x)}</p>`).join('')}</div>`
       + (знание(т) ? `<ul class="hud-vp-cam-know">${знание(т)}</ul>` : '') + `</div>`;
   }).join('') + `</div>`;
 }
@@ -438,16 +452,22 @@ function темКамеры(тем) {
 function темРоман(тем) {
   const стр = (hudHashSeed(тем.map(т => т.имя).join()) >>> 0) % 300 + 12;
   const орнамент = '<svg class="hud-vp-novel-orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6 H44 M76 6 H118"/><path d="M44 6 C50 0 56 0 60 6 C64 12 70 12 76 6 C70 0 64 0 60 6 C56 12 50 12 44 6Z"/><circle cx="60" cy="6" r="1.6"/></svg>';
-  return '<div class="hud-v hud-vp-novel"><div class="hud-vp-novel-head">' + орнамент + '<span>Тем временем</span></div>'
-    + тем.map(т => {
+  // Каждому — своя страница: сцены лежат отдельными листами. Один человек — «Тем временем», несколько — «Глава 1», «Глава 2»…
+  return '<div class="hud-v hud-vp-novels">' + тем.map((т, i) => {
       const { время, место } = времяИМесто(т.где);
       const где = [место, время].filter(Boolean).join(', ');
-      const поля = [['знает', т.знает], ['не знает', т.неЗнает], ['догадывается', т.догадки]].filter(([, v]) => !пустоМ(v))
-        .map(([подпись, v]) => '<span><b>' + подпись + ':</b> ' + applyTooltips(v) + '</span>').join('');
+      // Пометки на полях: у каждой своя цветная пилюля, между ними черта; несколько фактов — списком.
+      const поля = [['Знает', т.знает, 'yes', 'eye'], ['Не знает', т.неЗнает, 'no', 'lock'], ['Догадывается', т.догадки, 'guess', 'sparkle']].filter(([, v]) => !пустоМ(v))
+        .map(([подпись, v, к, знак]) => { const п = пунктыЗнания(к, v);
+          return '<div class="note is-' + к + '"><b class="pill">' + ико(знак) + '<span>' + подпись + '</span></b>'
+            + (п.length > 1 ? '<ul>' + п.map(x => '<li>' + applyTooltips(x) + '</li>').join('') + '</ul>' : '<p>' + applyTooltips(п[0] || безПовтора(к, v)) + '</p>') + '</div>'; }).join('');
       const имя = String(т.имя || '').trim();
-      return '<div class="hud-vp-novel-par"><p><span class="hud-vp-novel-cap" aria-hidden="true"><i>' + э(имя.slice(0, 1)) + '</i></span><b>' + э(имя) + '</b>' + (где ? '<i>, ' + э(где) + '.</i>' : '.') + ' ' + applyTooltips(т.текст) + '</p>'
-        + (поля ? '<div class="hud-vp-novel-margin">' + поля + '</div>' : '') + '</div>';
-    }).join('<div class="hud-vp-novel-break" aria-hidden="true">⁂</div>') + '<div class="hud-vp-novel-folio">— ' + стр + ' —</div></div>';
+      // Длинный рассказ — абзацами с красной строки, по две фразы, как в книге.
+      const ч = String(т.текст || '').length > 220 ? фразы(т.текст) : [т.текст];
+      const [первый = '', ...ещё] = ч.length > 2 ? ч.reduce((а, x, i) => { if (i % 2) а[а.length - 1] += ' ' + x; else а.push(x); return а; }, []) : [т.текст];
+      return '<div class="hud-vp-novel"><div class="hud-vp-novel-head">' + орнамент + '<span>' + (тем.length > 1 ? 'Глава ' + (i + 1) : 'Тем временем') + '</span></div><div class="hud-vp-novel-par"><p><span class="hud-vp-novel-cap" aria-hidden="true">' + лицо(имя, 'pic', имя.slice(0, 1)) + '</span><b>' + э(имя) + '</b>' + (где ? '<i>, ' + э(где) + '.</i>' : '.') + ' ' + applyTooltips(первый) + '</p>' + ещё.map(x => '<p class="ind">' + applyTooltips(x) + '</p>').join('')
+        + (поля ? '<div class="hud-vp-novel-rule" aria-hidden="true"><i></i></div><div class="hud-vp-novel-margin">' + поля + '</div>' : '') + '</div><div class="hud-vp-novel-folio">— ' + (стр + i) + ' —</div></div>';
+    }).join('') + '</div>';
 }
 
 /** Город ночью: силуэт домов под звёздами; у каждого человека вне кадра — своё горящее окно с номером. */
@@ -462,14 +482,27 @@ function темГород(тем) {
   }
   const свет = окна.map(([a, b], k) => '<rect class="win" style="--d:' + ф(r() * -6) + 's" x="' + a + '" y="' + b + '" width="3" height="4"/>').join('');
   // Окна людей: равномерно по ширине, на средней высоте.
-  const свои = тем.map((т, i) => { const cx = ф(140 + (i + .5) / тем.length * 120 - 4), cy = 40 + (i % 2) * 12;
-    return '<g class="person"><rect class="pwin" x="' + cx + '" y="' + cy + '" width="9" height="11" rx="1"/><circle class="pglow" cx="' + ф(+cx + 4.5) + '" cy="' + (cy + 5.5) + '" r="10"/><text x="' + ф(+cx + 4.5) + '" y="' + (cy + 8.6) + '">' + (i + 1) + '</text></g>'; }).join('');
+  const свои = тем.map((т, i) => { const cx = ф(140 + (i + .5) / тем.length * 120 - 5.5), cy = 38 + (i % 2) * 14;
+    return '<g class="person"><rect class="pwin" x="' + cx + '" y="' + cy + '" width="11" height="13" rx="1"/><circle class="pglow" cx="' + ф(+cx + 5.5) + '" cy="' + (cy + 6.5) + '" r="12"/><text x="' + ф(+cx + 5.5) + '" y="' + (cy + 9.6) + '">' + (i + 1) + '</text></g>'; }).join('');
   const звёзды = Array.from({ length: 18 }, () => '<circle class="star" style="--d:' + ф(r() * -3) + 's" cx="' + ф(r() * 400) + '" cy="' + ф(r() * 30) + '" r="' + ф(.4 + r() * .7) + '"/>').join('');
-  const знание = (т) => [['is-yes', 'знает', т.знает], ['is-no', 'не знает', т.неЗнает], ['is-guess', 'догадывается', т.догадки]].filter(([, , v]) => !пустоМ(v))
-    .map(([к, подпись, v]) => '<span class="' + к + '"><b>' + подпись + '</b> ' + applyTooltips(v) + '</span>').join('');
+  // Что знает — плашкой: значок, подпись и первый пункт строкой, нажатие раскрывает все. Один короткий пункт виден сразу.
+  const знание = (т) => [['yes', 'eye', 'знает', т.знает], ['no', 'lock', 'не знает', т.неЗнает], ['guess', 'sparkle', 'догадывается', т.догадки]].filter(([, , , v]) => !пустоМ(v)).map(([к, знак, подпись, v]) => {
+    const п = пунктыЗнания(к, v), голова = '<span class="h">' + ико(знак) + '<b>' + подпись + '</b>' + (п.length > 1 ? '<i class="q">' + п.length + '</i>' : '') + '</span>';
+    if (п.length === 1 && п[0].length <= 70) return '<div class="kn is-' + к + '">' + голова + '<p>' + applyTooltips(п[0]) + '</p></div>';
+    return '<details class="kn hud-smooth is-' + к + '"><summary>' + голова + '<span class="pre">' + э(п[0]) + '</span></summary>' + (п.length > 1 ? '<ul>' + п.map(x => '<li>' + applyTooltips(x) + '</li>').join('') + '</ul>' : '<p>' + applyTooltips(п[0]) + '</p>') + '</details>';
+  }).join('');
+  // Рассказ: первая фраза крупнее, длинное продолжение — по нажатию, абзацами.
+  const рассказ = (текст) => {
+    if (пустоМ(текст)) return '';
+    const ч = фразы(текст);
+    if (ч.length < 2 || String(текст).length <= 150) return '<p class="lead">' + applyTooltips(текст) + '</p>';
+    return '<p class="lead">' + applyTooltips(ч[0]) + '</p><details class="rest hud-smooth"><summary><span class="on">Читать дальше</span><span class="off">Свернуть</span></summary><div>' + ч.slice(1).map(x => '<p>' + applyTooltips(x) + '</p>').join('') + '</div></details>';
+  };
   return '<div class="hud-v hud-vp-city"><svg class="hud-vp-city-sky" viewBox="0 0 400 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="moonc" cx="262" cy="15" r="7"/>' + звёзды + дома.join('') + свет + свои + '</svg>'
     + '<div class="hud-vp-city-list">' + тем.map((т, i) => { const { время, место } = времяИМесто(т.где);
-      return '<div class="hud-vp-city-item"><b class="n">' + (i + 1) + '</b>' + лицо(т.имя) + '<div class="body"><b>' + э(т.имя) + '</b><small>' + э([место, время].filter(Boolean).join(' · ')) + '</small><p>' + applyTooltips(т.текст) + '</p>' + (знание(т) ? '<div class="know">' + знание(т) + '</div>' : '') + '</div></div>'; }).join('') + '</div></div>';
+      const чипы = (место ? '<span>' + ико('pin') + э(место) + '</span>' : '') + (время ? '<span>' + ико('clock') + э(время) + '</span>' : '');
+      const знания = знание(т);
+      return '<article class="hud-vp-city-item"><header><span class="win"><i class="n" aria-hidden="true">' + (i + 1) + '</i>' + лицо(т.имя) + '</span><b class="who">' + э(т.имя) + '</b>' + (чипы ? '<span class="at">' + чипы + '</span>' : '') + '</header>' + рассказ(т.текст) + (знания ? '<div class="know">' + знания + '</div>' : '') + '</article>'; }).join('') + '</div></div>';
 }
 
 export function видТемВременем(тем, вид) {
@@ -485,6 +518,7 @@ export function видТемВременем(тем, вид) {
 // лицоСетки(имя, игрок, доля) и заголовок(факт) — из secrets-grid.js.
 
 const СЛОВО = { knows: 'знает', suspects: 'подозревает', not: 'не знает', wrong: 'ошибается' };
+const ЦВЕТ_ЗНАНИЯ = { knows: 'green', suspects: 'amber', not: 'red', wrong: 'violet' };
 
 /** Двери: деревянная дверь на каждый секрет. Кто знает — внутри, в тёплом свете приоткрытой двери; кто нет — на коврике у порога. */
 function сеткаДвери(с, люди, клетка, лицоСетки, заголовок, уровень) {
@@ -512,7 +546,7 @@ function сеткаДопуск(с, люди, клетка, лицоСетки, 
     const [буква, слово] = уровеньДопуска(доля);
     const полоса = с.map((сек, i) => `<i class="is-${клетка[i][j].вид}" title="${э(заголовок(сек.fact))} — ${СЛОВО[клетка[i][j].вид]}"></i>`).join('');
     const список = с.map((сек, i) => ({ сек, к: клетка[i][j] })).filter(x => x.к.вид !== 'not')
-      .map(({ сек, к }) => `<li class="is-${к.вид}"><b>${СЛОВО[к.вид]}</b>${э(заголовок(сек.fact))}</li>`).join('');
+      .map(({ сек, к }) => `<li class="is-${к.вид}"><b class="hud-kp k-${ЦВЕТ_ЗНАНИЯ[к.вид]}">${СЛОВО[к.вид]}</b>${э(заголовок(сек.fact))}</li>`).join('');
     return `<details class="hud-vp-badge lvl-${буква === '—' ? 'none' : буква.toLowerCase()}"><summary><i class="hud-vp-badge-strap" aria-hidden="true"></i><i class="hud-vp-badge-clip" aria-hidden="true"></i>`
       + `<span class="hud-vp-badge-org">допуск</span><span class="hud-vp-badge-photo">${лицоСетки(п.имя, п.игрок)}</span><b class="hud-vp-badge-name">${э(первое(п.имя))}</b>`
       + `<small class="hud-vp-badge-count">знает ${знает} из ${с.length}</small><span class="hud-vp-badge-strip">${полоса}</span>`

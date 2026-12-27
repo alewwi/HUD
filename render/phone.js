@@ -6,40 +6,40 @@
 // Переписки живут в messenger.js, разбор тегов сообщения — в
 // msg-parts.js, значки — в icons.js, общая мелочь — в phone-common.js.
 
-import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.25-omega.1';
-import { форматВремени } from '../units.js?v=23.91.25-omega.1';
-import { английский } from '../i18n.js?v=23.91.25-omega.1';
-import { settings } from '../settings.js?v=23.91.25-omega.1';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl } from '../avatars.js?v=23.91.25-omega.1';
-import { G_ICONS } from './icons.js?v=23.91.25-omega.1';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.91.25-omega.1';
-import { раскладкаГлавного, атрибутыТелефона, дизайнКарты, видВладельца } from './phone-settings.js?v=23.91.25-omega.1';
-import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.91.25-omega.1';
-import './phone-home-edit.js?v=23.91.25-omega.1';
-import { buildMessengerHTML } from './messenger.js?v=23.91.25-omega.1';
-import { владелецИгрок, телефонИгрокаЗдесь } from '../phone-owner.js?v=23.91.25-omega.1';
-import { черновойЧат } from '../phone-draft-chat.js?v=23.91.25-omega.1';
-import { естьHudБлок } from '../hud-block.js?v=23.91.25-omega.1';
-import { рукаНомера } from '../phone-hand.js?v=23.91.25-omega.1';
-import { avaFace, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем } from './phone-common.js?v=23.91.25-omega.1';
-import { безШапокСообщения } from './msg-parts.js?v=23.91.25-omega.1';
-import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.91.25-omega.1';
-import { операцииСначалаНовые, суммаОперации } from './wallet-transfers.js?v=23.91.25-omega.1';
-import { приложениеБанка, экранБанка } from './bank.js?v=23.91.25-omega.1';
-import { ходыКошелька } from './bank-feed.js?v=23.91.25-omega.1';
-import { домТелефона, банкДомаPhoneST, оплатаДома } from './home-feed.js?v=23.91.25-omega.1';
-import { приложениеДома, шторкаДома } from './home.js?v=23.91.25-omega.1';
-import { приложениеДоставки, валютаКошелька, напоминанияДоставки, уведомленияВПути } from './delivery.js?v=23.91.25-omega.1';
-import { шторкаТелефона } from './phone-shade.js?v=23.91.25-omega.1';
-import { естьТелефоны } from '../era.js?v=23.91.25-omega.1';
-import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.91.25-omega.1';
-import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.91.25-omega.1';
-import { buildCalendarApp } from './calendar.js?v=23.91.25-omega.1';
-import { приложениеМузыки } from './music.js?v=23.91.25-omega.1';
-import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.91.25-omega.1';
+import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.26-omega.1';
+import { форматВремени } from '../units.js?v=23.91.26-omega.1';
+import { английский } from '../i18n.js?v=23.91.26-omega.1';
+import { settings } from '../settings.js?v=23.91.26-omega.1';
+import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.26-omega.1';
+import { G_ICONS } from './icons.js?v=23.91.26-omega.1';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.91.26-omega.1';
+import { раскладкаГлавного, атрибутыТелефона, дизайнКарты, видВладельца } from './phone-settings.js?v=23.91.26-omega.1';
+import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.91.26-omega.1';
+import './phone-home-edit.js?v=23.91.26-omega.1';
+import { buildMessengerHTML } from './messenger.js?v=23.91.26-omega.1';
+import { владелецИгрок, телефонИгрокаЗдесь } from '../phone-owner.js?v=23.91.26-omega.1';
+import { черновойЧат } from '../phone-draft-chat.js?v=23.91.26-omega.1';
+import { естьHudБлок } from '../hud-block.js?v=23.91.26-omega.1';
+import { рукаНомера } from '../phone-hand.js?v=23.91.26-omega.1';
+import { avaFace, чатОбщий, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем, имяДляФото } from './phone-common.js?v=23.91.26-omega.1';
+import { безШапокСообщения } from './msg-parts.js?v=23.91.26-omega.1';
+import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.91.26-omega.1';
+import { операцииСначалаНовые, суммаОперации } from './wallet-transfers.js?v=23.91.26-omega.1';
+import { приложениеБанка, экранБанка } from './bank.js?v=23.91.26-omega.1';
+import { ходыКошелька } from './bank-feed.js?v=23.91.26-omega.1';
+import { домТелефона, банкДомаPhoneST, оплатаДома } from './home-feed.js?v=23.91.26-omega.1';
+import { приложениеДома, шторкаДома } from './home.js?v=23.91.26-omega.1';
+import { приложениеДоставки, валютаКошелька, напоминанияДоставки, уведомленияВПути } from './delivery.js?v=23.91.26-omega.1';
+import { шторкаТелефона } from './phone-shade.js?v=23.91.26-omega.1';
+import { естьТелефоны } from '../era.js?v=23.91.26-omega.1';
+import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.91.26-omega.1';
+import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.91.26-omega.1';
+import { buildCalendarApp } from './calendar.js?v=23.91.26-omega.1';
+import { приложениеМузыки } from './music.js?v=23.91.26-omega.1';
+import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.91.26-omega.1';
 
 
-import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.91.25-omega.1';
+import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.91.26-omega.1';
 
 // Мессенджер как приложение телефона: возвращает только внутренности
 // (полоса чатов + тела переписок), без обёртки вкладки.
@@ -143,10 +143,10 @@ function buildWalletApp(wallet, owner, sceneDate = '', mesId = null, ключ = 
 // --- Календарь ---------------------------------------------------------------
 // Живёт в render/calendar.js; отсюда его по-прежнему берёт альманах
 // (render/medieval.js).
-export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.91.25-omega.1';
-import { ближайшиеДела } from './calendar.js?v=23.91.25-omega.1';
-import { папкаPhoneST } from '../phone-st-apps.js?v=23.91.25-omega.1';
-import { скачатьСнимок } from '../photo-album.js?v=23.91.25-omega.1';
+export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.91.26-omega.1';
+import { ближайшиеДела } from './calendar.js?v=23.91.26-omega.1';
+import { папкаPhoneST } from '../phone-st-apps.js?v=23.91.26-omega.1';
+import { скачатьСнимок } from '../photo-album.js?v=23.91.26-omega.1';
 
 // Слухи города: то, что модель и так пишет в мир, — последние десять, свежие
 // сверху. Экран — анонимная лента соцсети. Два раздела вкладками
@@ -532,9 +532,12 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
     const какВТелефоне = (имя) => (контактСНастоящимИменем(phone.contacts, имя) || { сохранён: имя }).сохранён;
     if (title && !c.participants) title = какВТелефоне(title);
     const who = c.participants && lastSender ? какВТелефоне(lastSender) : '';
+    // Лицо — как в списке чатов: «Любимая» — по настоящему имени, общий чат — только по точному.
+    const общий = чатОбщий(c, title, owner);
+    const фото = c.participants ? title : имяДляФото(title, контактСНастоящимИменем(phone.contacts, title));
     // chatIdx связывает уведомление с конкретной перепиской: по нему открывается
     // нужный чат и снимается непрочитанное, когда в него зашли.
-    notifItems.push({ title: title || 'Сообщение', who, text: lastText, time: lastTime, момент: lastTime ? момент : -Infinity, count: unreadHere, target: `subchat-${uid}-${chatIdx}` });
+    notifItems.push({ title: title || 'Сообщение', фото: фото || 'Сообщение', общий, who, text: lastText, time: lastTime, момент: lastTime ? момент : -Infinity, count: unreadHere, target: `subchat-${uid}-${chatIdx}` });
   });
 
   // Сколько карточек показывать на домашнем экране — настройка «Карточек
@@ -556,7 +559,7 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
         ${shown.map((n, i) => {
           const color = HUD_AVATAR_COLORS[hudHashSeed(n.title) % HUD_AVATAR_COLORS.length];
           return `<div class="hud-phone-notif${i === 0 ? " hud-phone-notif--first" : ""}" data-chat-target="${n.target}" style="--depth:${i}; --nc:${color}">
-            ${avaFace(n.title, 'hud-phone-notif-ava', 'transparent')}
+            ${avaFace(n.фото, 'hud-phone-notif-ava', 'transparent', '', n.title, n.общий)}
             <span class="hud-phone-notif-body">
               <b>${defeatWI(escapeHtml(n.title))}${n.who ? `<em>${defeatWI(escapeHtml(n.who))}</em>` : ''}</b>
               <small>${n.text ? escapeHtml(n.text) : 'Новое сообщение'}</small>
@@ -582,7 +585,7 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
     настройки: on('phoneAppSettings'),
     группы: [
       { id: 'messages', label: 'Сообщения', icon: G_ICONS.chat, items: notifItems.map(n => ({
-        cls: 'hud-shade-msg', attrs: `data-chat-target="${n.target}" style="--nc:${HUD_AVATAR_COLORS[hudHashSeed(n.title) % HUD_AVATAR_COLORS.length]}"`, face: avaFace(n.title, 'hud-shade-ava', 'transparent'),
+        cls: 'hud-shade-msg', attrs: `data-chat-target="${n.target}" style="--nc:${HUD_AVATAR_COLORS[hudHashSeed(n.title) % HUD_AVATAR_COLORS.length]}"`, face: avaFace(n.фото, 'hud-shade-ava', 'transparent', '', n.title, n.общий),
         title: n.title, who: n.who, text: n.text || 'Новое сообщение', time: n.time })) },
       { id: 'trips', label: 'В пути', icon: G_ICONS.route, items: заказыШторки.map(з => ({
         cls: 'hud-shade-trip' + (з.gift ? ' is-gift' : ''), attrs: `data-order="${escapeHtml(з.id)}"${/^#[0-9a-f]{3,8}$/i.test(String(з.color || '')) ? ` style="--kc:${з.color}"` : ''}`,
@@ -603,8 +606,8 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
   const statusGlyphs = '<span class="hud-phone-status-glyphs">' + шторка.глифы + '<span class="hud-phone-sig"><i></i><i></i><i></i><i></i></span><span class="hud-phone-bat"></span></span>';
   const lockDate = String(sceneDate || '').trim();
   const lockNotifs = shown.length
-    ? shown.map(nn => `<div class="hud-phone-lock-notice${overrideAvatarUrl(nn.title) ? ' has-face' : ''}" data-chat-target="${nn.target}" role="button" tabindex="0">
-        ${overrideAvatarUrl(nn.title) ? avaFace(nn.title, 'hud-phone-lock-face', 'transparent') : ''}
+    ? shown.map(nn => `<div class="hud-phone-lock-notice${фотоПоИмени(nn.фото, nn.общий) ? ' has-face' : ''}" data-chat-target="${nn.target}" role="button" tabindex="0">
+        ${фотоПоИмени(nn.фото, nn.общий) ? avaFace(nn.фото, 'hud-phone-lock-face', 'transparent', '', nn.title, nn.общий) : ''}
         <em>${escapeHtml(nn.time)}</em>
         <span>${G_ICONS.chat} Сообщения</span>
         <b>${defeatWI(escapeHtml(nn.title))}</b>

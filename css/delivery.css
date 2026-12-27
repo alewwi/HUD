@@ -194,6 +194,7 @@
 .hud-dlv .drv{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .hud-dlv .ava{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:color-mix(in srgb,var(--kc) 32%,#1b1c24);color:#fff;flex:none;position:relative}
 .hud-dlv .ava .rt{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-size:calc(9px * var(--hud-fs, 1));font-weight:700;padding:1px 5px;border-radius:999px;background:#1d1e27;border:1px solid var(--line);color:#f2c94c;white-space:nowrap}
+.hud-dlv .ava.has-img .rt{-webkit-text-fill-color:currentColor}
 .hud-dlv .mbtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card2);flex:none;transition:transform .15s,background .15s}
 .hud-dlv .mbtn:active{transform:scale(.96)}
 .hud-dlv .mbtn .i{width:17px;height:17px}

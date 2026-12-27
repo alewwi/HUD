@@ -14,11 +14,11 @@
   animation: hud-sti-slip-in .45s cubic-bezier(.2, .8, .2, 1) both;
 }
 .hud-stiv-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
-.hud-stiv-head b { font-size: .86em; letter-spacing: .05em; text-transform: uppercase; }
+.hud-stiv-head b { font-size: max(calc(11px * var(--hud-fs, 1)), .86em); letter-spacing: .05em; text-transform: uppercase; }
 .hud-stiv-head span { font-variant-numeric: tabular-nums; color: var(--v-ink-soft); }
 .hud-stiv-figure { display: flex; justify-content: center; padding: 2px 0; }
 .hud-stiv-figure svg { height: auto; display: block; overflow: visible; }
-small.hud-stiv-note { color: var(--v-ink-soft); font-size: .88em; line-height: 1.4; }
+small.hud-stiv-note { color: var(--v-ink-soft); font-size: max(calc(11px * var(--hud-fs, 1)), .88em); line-height: 1.4; }
 .hud-stiv .hud-sti-fate { margin-top: 4px; }
 .hud-stiv .is-line { fill: none !important; }
 .hud-stiv-verdict { margin: 0; overflow-wrap: break-word; }
@@ -30,15 +30,15 @@ small.hud-stiv-note { color: var(--v-ink-soft); font-size: .88em; line-height: 1
   display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 8px; border-radius: 999px; font-size: .92em; color: inherit;
   background: var(--stiv-surface); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 0 0 1px var(--v-line);
 }
-.hud-stiv .hud-sti-probe { order: 0; font-size: .74em; }
+.hud-stiv .hud-sti-probe { order: 0; font-size: max(calc(11px * var(--hud-fs, 1)), .74em); }
 
 /* Находки: эмалевый значок с формой возбудителя, название, проба, откуда. */
 .hud-stiv-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .hud-stiv-list > li { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
 .hud-stiv-list > li > div { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; min-width: 0; flex: 1; }
 .hud-stiv-list b, .hud-stiv-legend b { font-weight: 700; }
-.hud-stiv-list em, .hud-stiv-legend em { font-style: normal; font-size: .84em; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: color-mix(in oklab, var(--v-acc) 70%, currentColor); }
-.hud-stiv-list small, .hud-stiv-legend small { flex: 1 1 100%; color: var(--v-ink-soft); font-size: .9em; overflow-wrap: break-word; }
+.hud-stiv-list em, .hud-stiv-legend em { font-style: normal; font-size: max(calc(11px * var(--hud-fs, 1)), .84em); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: color-mix(in oklab, var(--v-acc) 70%, currentColor); }
+.hud-stiv-list small, .hud-stiv-legend small { flex: 1 1 100%; color: var(--v-ink-soft); font-size: max(calc(11px * var(--hud-fs, 1)), .9em); overflow-wrap: break-word; }
 .hud-stiv-badge {
   flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; margin-top: -2px;
   background: radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--v-acc) 30%, rgba(255, 255, 255, .22)), color-mix(in oklab, var(--v-acc) 22%, rgba(0, 0, 0, .45)));
@@ -70,12 +70,12 @@ small.hud-stiv-note { color: var(--v-ink-soft); font-size: .88em; line-height: 1
   animation: hud-stiv-wiggle 2.6s ease-in-out calc(var(--i, 0) * -.9s) infinite alternate; }
 .hud-stiv-stage { transform-origin: 156px 96px; animation: hud-stiv-focus 5.5s ease-in-out infinite alternate; }
 .hud-stiv-reticle path { fill: none; stroke: rgba(70, 28, 58, .32); stroke-width: .7; }
-.hud-stiv-scale { fill: #52354c; font-size: calc(7px * var(--hud-fs, 1)); font-weight: 600; }
+.hud-stiv-scale { fill: #52354c; font-size: calc(9px * var(--hud-fs, 1)); font-weight: 600; }
 .hud-stiv-micro .hud-stiv-glint { fill: none; stroke: rgba(255, 255, 255, .5); stroke-width: 3; stroke-linecap: round; }
 .hud-stiv-slide-glass { stroke: rgba(255, 255, 255, .45); stroke-width: 1; }
 .hud-stiv-slide-frost { fill: rgba(255, 255, 255, .62); }
-.hud-stiv-slide-text { fill: #4b3a42; font-size: calc(7.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .04em; }
-.hud-stiv-slide-text.is-small { font-size: calc(6px * var(--hud-fs, 1)); font-weight: 500; }
+.hud-stiv-slide-text { fill: #4b3a42; font-size: calc(9px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .04em; }
+.hud-stiv-slide-text.is-small { font-size: calc(8px * var(--hud-fs, 1)); font-weight: 500; }
 .hud-stiv-smear { fill: color-mix(in oklab, #d98ca0 80%, var(--v-acc)); fill-opacity: .6; stroke: rgba(160, 80, 104, .45); stroke-width: .7; }
 .hud-stiv-cover { fill: rgba(255, 255, 255, .07); stroke: rgba(255, 255, 255, .38); stroke-width: .8; }
 
@@ -87,16 +87,16 @@ small.hud-stiv-note { color: var(--v-ink-soft); font-size: .88em; line-height: 1
     linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .04) 45%, rgba(0, 0, 0, .35)) border-box;
   box-shadow: 0 6px 16px rgba(0, 0, 0, .28), 0 1px 3px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .1);
 }
-.hud-stiv-device-bar { display: flex; align-items: center; gap: 7px; padding: 0 3px 6px; min-width: 0; }
-.hud-stiv-device-bar b { font-size: .8em; letter-spacing: .05em; text-transform: uppercase; flex: 1; min-width: 0; }
-.hud-stiv-device-bar span { font-size: .8em; color: var(--v-ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud-stiv-device-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; padding: 0 3px 6px; min-width: 0; }
+.hud-stiv-device-bar b { font-size: max(calc(11px * var(--hud-fs, 1)), .8em); letter-spacing: 0; text-transform: uppercase; flex: 1 1 84px; min-width: 0; }
+.hud-stiv-device-bar span { font-size: max(calc(11px * var(--hud-fs, 1)), .8em); color: var(--v-ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hud-stiv-led {
   flex: none; width: 8px; height: 8px; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #eafff0 0, #45c27a 45%, #1d6b3e 100%);
   box-shadow: 0 0 6px rgba(69, 194, 122, .7); animation: hud-stiv-blink 1.6s ease-in-out infinite alternate;
 }
 .hud-stiv-pcr.is-pos .hud-stiv-led { background: radial-gradient(circle at 35% 35%, #fff 0, var(--v-acc) 45%, color-mix(in oklab, var(--v-acc) 55%, #000) 100%); box-shadow: 0 0 7px var(--v-glow); }
-.hud-stiv-screen { border-radius: 7px; padding: 6px 4px 2px; background: var(--stiv-screen, rgba(0, 0, 0, .3)); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(0, 0, 0, .3), 0 1px 0 rgba(255, 255, 255, .08); }
+.hud-stiv-screen { border-radius: 7px; padding: 6px 4px 2px; background: var(--stiv-screen, color-mix(in srgb, color-mix(in srgb, var(--hud-sheet-c, #1c161b) 55%, #000) calc(var(--hud-sheet-b, 24%) + 22%), transparent)); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(0, 0, 0, .3), 0 1px 0 rgba(255, 255, 255, .08); }
 .hud-stiv-chart { width: 100%; }
 .hud-stiv-plot-hi { stop-color: #fff; stop-opacity: .05; }
 .hud-stiv-plot-lo { stop-color: #fff; stop-opacity: 0; }
@@ -104,8 +104,8 @@ small.hud-stiv-note { color: var(--v-ink-soft); font-size: .88em; line-height: 1
 .hud-stiv-axis { fill: none; stroke: currentColor; stroke-opacity: .35; stroke-width: 1; }
 .hud-stiv-threshold { stroke: color-mix(in oklab, var(--v-acc) 55%, currentColor); stroke-width: 1; stroke-dasharray: 4 3; opacity: .85; }
 .hud-stiv-thrchip rect { fill: color-mix(in oklab, var(--v-acc) 24%, transparent); }
-.hud-stiv-thrchip text { fill: color-mix(in oklab, var(--v-acc) 55%, currentColor); font-size: calc(6.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .04em; }
-.hud-stiv-tick { fill: currentColor; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); font-size: calc(7.5px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; }
+.hud-stiv-thrchip text { fill: color-mix(in oklab, var(--v-acc) 55%, currentColor); font-size: calc(8.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .04em; }
+.hud-stiv-tick { fill: currentColor; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); font-size: calc(10px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; }
 .hud-stiv-curve { fill: none; stroke: currentColor; stroke-opacity: .24; stroke-width: 1.2; stroke-linejoin: round; }
 .hud-stiv-pcr :is(.hud-stiv-trace, .hud-stiv-ctmark, li.is-pos) { --stiv-col: color-mix(in oklab, var(--v-acc) var(--stiv-p, 100%), var(--stiv-to, #fff)); }
 .hud-stiv-area-hi { stop-color: var(--v-acc); stop-opacity: .3; }
@@ -115,7 +115,7 @@ small.hud-stiv-note { color: var(--v-ink-soft); font-size: .88em; line-height: 1
 .hud-stiv-drop { stroke: var(--stiv-col); stroke-opacity: .55; stroke-width: .8; stroke-dasharray: 2 2; }
 .hud-stiv-ct { fill: var(--stiv-col); stroke: #15121a; stroke-width: 1.2; transform-box: fill-box; transform-origin: center;
   animation: hud-stiv-ping 1.8s ease-in-out calc(var(--i, 0) * -.45s) infinite alternate; }
-.hud-stiv-ctlabel { fill: var(--stiv-col); font-size: calc(7.5px * var(--hud-fs, 1)); font-weight: 800; font-variant-numeric: tabular-nums; }
+.hud-stiv-ctlabel { fill: var(--stiv-col); font-size: calc(10px * var(--hud-fs, 1)); font-weight: 800; font-variant-numeric: tabular-nums; }
 .hud-stiv-scan rect { fill: color-mix(in oklab, var(--v-acc) 55%, #fff); opacity: .6; }
 .hud-stiv-scan .hud-stiv-scan-trail { opacity: .08; }
 .hud-stiv-scan { animation: hud-stiv-scan 3.6s linear infinite; }
@@ -148,8 +148,8 @@ small.hud-stiv-note { color: var(--v-ink-soft); font-size: .88em; line-height: 1
   box-shadow: -1px -1px 2px rgba(0, 0, 0, .18); }
 .hud-stiv-rx-head { display: flex; align-items: center; gap: 9px; padding-bottom: 7px; border-bottom: 1px solid color-mix(in oklab, var(--v-ink-paper) 22%, transparent); }
 .hud-stiv-rx-head > div { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-.hud-stiv-rx-head b { font-size: .86em; letter-spacing: .05em; text-transform: uppercase; }
-.hud-stiv-rx-head span { font-size: .84em; color: var(--v-ink-paper-soft); font-variant-numeric: tabular-nums; }
+.hud-stiv-rx-head b { font-size: max(calc(11px * var(--hud-fs, 1)), .86em); letter-spacing: .05em; text-transform: uppercase; }
+.hud-stiv-rx-head span { font-size: max(calc(11px * var(--hud-fs, 1)), .84em); color: var(--v-ink-paper-soft); font-variant-numeric: tabular-nums; }
 .hud-stiv-rx-emblem {
   flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 1.05em; line-height: 1;
   color: color-mix(in oklab, var(--v-acc) 70%, var(--v-ink-paper)); box-shadow: inset 0 0 0 1.5px currentColor, 0 0 0 2px color-mix(in oklab, var(--v-acc) 12%, transparent);
@@ -160,10 +160,10 @@ small.hud-stiv-note { color: var(--v-ink-soft); font-size: .88em; line-height: 1
 .hud-stiv-rx-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .hud-stiv-rx-list > li { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: baseline; min-width: 0; }
 .hud-stiv-rx-list > li > .hud-sti-probe { grid-column: 2; justify-self: start; }
-.hud-stiv-dx, .hud-stiv-rp { font-size: .76em; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--v-ink-paper-soft); }
+.hud-stiv-dx, .hud-stiv-rp { font-size: max(calc(11px * var(--hud-fs, 1)), .76em); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--v-ink-paper-soft); }
 .hud-stiv-rx-list b { font-weight: 700; overflow-wrap: break-word; }
 .hud-stiv-rx-list i { font-family: Georgia, 'Times New Roman', serif; font-style: italic; color: var(--stiv-ink); overflow-wrap: break-word; }
-small.hud-stiv-margin { grid-column: 2; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: .9em; color: color-mix(in oklab, var(--v-acc) 62%, var(--v-ink-paper)); overflow-wrap: break-word; }
+small.hud-stiv-margin { grid-column: 2; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: max(calc(11px * var(--hud-fs, 1)), .9em); color: color-mix(in oklab, var(--v-acc) 62%, var(--v-ink-paper)); overflow-wrap: break-word; }
 .hud-stiv-rx-list .hud-sti-fate { grid-column: 2; justify-self: start; }
 .hud-stiv-rx .hud-stiv-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .hud-stiv-rx-also { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-style: italic; color: var(--stiv-ink); }
@@ -182,7 +182,7 @@ small.hud-stiv-margin { grid-column: 2; font-family: Georgia, 'Times New Roman',
 .hud-stiv-stamp-arc { fill: var(--stamp); font-size: calc(7.4px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .1em; }
 .hud-stiv-stamp-word { fill: var(--stamp); font-size: calc(8px * var(--hud-fs, 1)); font-weight: 800; letter-spacing: .06em; }
 .hud-stiv-stamp-word.is-big { font-size: calc(9px * var(--hud-fs, 1)); }
-.hud-stiv-stamp-date { fill: var(--stamp); font-size: calc(6.5px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; }
+.hud-stiv-stamp-date { fill: var(--stamp); font-size: calc(8.5px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; }
 /* Записка лекаря: пергамент с потемневшими краями, сургуч на ленте. */
 .hud-stiv-rx.is-old {
   background:
@@ -378,3 +378,10 @@ small.hud-stiv-margin { grid-column: 2; font-family: Georgia, 'Times New Roman',
   .hud-stiv-rune, .hud-stiv-spark, .hud-stiv-taint, .hud-stiv-stage-m, .hud-stiv-sector, .hud-stiv-wedge, .hud-stiv-crystal-glow, .hud-stiv-swing,
   .hud-stiv-seal-glow, .hud-stiv-seal-ring { animation: none !important; }
 }
+
+/* === Листы видов — стекло на тёмных темах ===
+   Цвет темы с оттенком материала, плотность — за ползунком «Плашки» (--hud-sheet-*, base.css).
+   Светлые темы держат бумагу: на ней тёмные чернила. */
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-stiv-rx { --v-paper: color-mix(in srgb, color-mix(in srgb, #fff 8%, var(--hud-sheet-c)) var(--hud-sheet-a), transparent); --v-paper2: color-mix(in srgb, color-mix(in srgb, #1a151a 20%, var(--hud-sheet-c)) var(--hud-sheet-a), transparent); --v-ink-paper-soft: color-mix(in srgb, var(--hud-accent, #d96a8a) 14%, #ddd2d8); --stiv-ink: color-mix(in srgb, #9aa6ff 34%, #f0ecf4); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-stiv-rx .hud-sti-probe:not(.is-blood) { color: color-mix(in srgb, #9aa6ff 34%, #f0ecf4); }
+/* === конец листов === */

@@ -19,14 +19,14 @@
 // раздел «плюс»), каждая запись привязана к сроку (lmp): новая беременность
 // начинает с чистого листа.
 
-import { escapeHtml } from '../utils.js?v=23.91.25-omega.1';
-import { кружокФото } from '../avatars.js?v=23.91.25-omega.1';
-import { settings } from '../settings.js?v=23.91.25-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.25-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.25-omega.1';
-import { английский } from '../i18n.js?v=23.91.25-omega.1';
-import { стариннаяЗабота } from '../era.js?v=23.91.25-omega.1';
-import { отцовство, плюсБеременности, дм } from './conception.js?v=23.91.25-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.26-omega.1';
+import { кружокФото } from '../avatars.js?v=23.91.26-omega.1';
+import { settings } from '../settings.js?v=23.91.26-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.26-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.26-omega.1';
+import { английский } from '../i18n.js?v=23.91.26-omega.1';
+import { стариннаяЗабота } from '../era.js?v=23.91.26-omega.1';
+import { отцовство, плюсБеременности, дм } from './conception.js?v=23.91.26-omega.1';
 
 const ДЕНЬ = 864e5;
 const склон = (n, a, b, c) => { const k = Math.abs(n) % 100, d = k % 10; return k > 10 && k < 20 ? c : d === 1 ? a : d >= 2 && d <= 4 ? b : c; };
@@ -39,14 +39,15 @@ const новееКарточки = (запись, lmp) => !!запись && Numb
 
 /* --- «Кто отец?» --------------------------------------------------------------- */
 
-const КОНВЕРТ = (открыт, имя = '') => `<svg class="hud-dad-env${открыт ? ' is-open' : ''}" viewBox="0 0 44 34" aria-hidden="true">`
+// В открытом конверте — фото отца; фото нет — буква имени (кружокФото, avatars.js).
+const КОНВЕРТ = (открыт, имя = '') => `<span class="hud-dad-pic${открыт ? ' is-open' : ''}"><svg class="hud-dad-env${открыт ? ' is-open' : ''}" viewBox="0 0 44 34" aria-hidden="true">`
   + (открыт
     ? `<path class="flap" d="M3 13 L22 1.5 L41 13"/><rect class="letter" x="8" y="4" width="28" height="19" rx="2"/>`
-      + `<path class="ink" d="M12 10h14M12 14h20M12 18h9"/><text class="nm" x="22" y="31" text-anchor="middle" data-i18n-skip>${escapeHtml(String(имя).slice(0, 1).toUpperCase())}</text>`
+      + `<path class="ink" d="M12 10h14M12 14h20M12 18h9"/>`
     : '')
   + `<path class="body" d="M3 13 Q3 11 5 11 H39 Q41 11 41 13 V30 Q41 32 39 32 H5 Q3 32 3 30 Z"/>`
   + (открыт ? `<path class="fold" d="M3 30 L18 20 M41 30 L26 20"/>` : `<path class="fold" d="M3 13 L22 25 L41 13"/><g class="seal"><circle cx="22" cy="24" r="5.2"/><path d="M22 27.2c-2.8-1.7-3.6-3.2-3.2-4.4.4-1.1 1.9-1.3 3.2-.1 1.3-1.2 2.8-1 3.2.1.4 1.2-.4 2.7-3.2 4.4Z"/></g>`)
-  + `</svg>`;
+  + `</svg>${открыт ? лицо(имя) : ''}</span>`;
 
 export function блокОтца(кто, ход = null) {
   if (!кто || !полеВкл(settings, 'ui.dad')) return '';

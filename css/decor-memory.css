@@ -209,12 +209,13 @@
 .mz-pairs .hud-vp-pair-end small { font-size: calc(12px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.2; text-align: center; white-space: normal; overflow: visible; overflow-wrap: break-word; color: var(--hud-text); }
 .mz-pairs .hud-vp-pair-all .hud-v-ico { width: 20px; height: 20px; }
 .mz-pairs .hud-vp-pair-lane { gap: 12px; padding: 0; }
-.mz-vow { --c: var(--v-acc); min-width: 0; } .mz-vow:has(> .is-kept) { --c: var(--kept); } .mz-vow:has(> .is-overdue) { --c: var(--over); } .mz-vow:has(> .is-broken) { --c: var(--brk); } .mz-vow:has(> .is-other) { --c: color-mix(in oklab, var(--v-acc) 50%, var(--hud-grey, #8a8690)); }
+.mz-vow { --c: var(--v-acc); min-width: 0; } .mz-vow:has(> .is-kept) { --c: var(--kept); } .mz-vow:has(> .is-overdue) { --c: var(--over); } .mz-vow:has(> .is-broken) { --c: var(--brk); } .mz-vow:has(> :is(.is-other, .is-closed)) { --c: color-mix(in oklab, var(--v-acc) 50%, var(--hud-grey, #8a8690)); }
 .mz-beam { position: relative; display: block; height: 40px; }
 /* Стрела от того, кто обещал. Сдержано — дошла целиком; в силе — дорога впереди ещё бледная;
    срок прошёл — рассыпалась на точки; нарушено — оборвалась на печати. */
 .mz-beam > i { position: absolute; left: 0; right: 2px; top: 14px; height: 12px; clip-path: polygon(0 42%, calc(100% - 11px) 33%, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, calc(100% - 11px) 67%, 0 58%); --dim: color-mix(in srgb, var(--c) 40%, var(--hud-grey, #8a8690)); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 45%, transparent), var(--c) 40%); }
 .mz-beam.is-open > i { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 45%, transparent), var(--c) 50%, var(--dim) 50%); }
+.mz-beam.is-closed > i { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 45%, transparent), var(--dim)); }
 .mz-beam.is-overdue > i { background: linear-gradient(90deg, var(--c) 50%, transparent 50% calc(100% - 11px), var(--dim) calc(100% - 11px)), repeating-linear-gradient(90deg, var(--dim) 0 3px, transparent 3px 9px); }
 .mz-beam.is-broken > i { background: linear-gradient(90deg, var(--c) calc(50% - 6px), transparent calc(50% - 6px)); }
 .mz-beam::after { content: ''; position: absolute; left: 0; right: 0; top: 15px; height: 10px; opacity: 0; background: radial-gradient(12px 5px at 12px 50%, #fff, color-mix(in srgb, var(--c) 70%, transparent) 50%, transparent) no-repeat; }
@@ -249,8 +250,7 @@
    ========================================================================== */
 .hud-sgrid-wrap.mz-grid { grid-template-columns: minmax(0, 1fr); background: radial-gradient(110% 60% at 0% 0%, color-mix(in srgb, var(--v-acc) 15%, transparent), transparent 60%), var(--hud-nest, transparent); }
 .mz-grid .hud-sgrid-title b { font-family: var(--hud-font-headers); font-size: calc(13px * var(--hud-fs, 1)); letter-spacing: .05em; overflow-wrap: break-word; }
-.mz-grid .hud-sgrid-title small { display: flex; flex-wrap: wrap; gap: 4px 5px; margin-top: 5px; }
-.mz-grid .hud-sgrid-title small > span { padding: 1px 8px; border-radius: 5px; font-weight: 600; color: var(--hud-text); background: color-mix(in srgb, var(--v-acc) 15%, transparent); } .mz-grid .hud-sgrid-title small > .is-hot { background: color-mix(in srgb, var(--wrong) 28%, transparent); }
+.hud-sgrid-title small { display: flex; flex-wrap: wrap; gap: 4px 5px; margin-top: 5px; }
 .mz-grid .hud-sgrid-warn { position: relative; padding-left: 16px; border-radius: 5px 12px 12px 5px; background: linear-gradient(100deg, rgba(224,74,74,.2), rgba(224,74,74,.05) 75%), var(--hud-nest, transparent); box-shadow: inset 0 0 0 1px rgba(224,74,74,.38); }
 .mz-grid .hud-sgrid-warn::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; border-radius: 5px 0 0 5px; background: repeating-linear-gradient(135deg, #e04a4a 0 5px, #2a1216 5px 10px); }
 .mz-grid .hud-sgrid-warn small { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .03em; overflow-wrap: break-word; }
@@ -361,7 +361,7 @@
   --screw: color-mix(in srgb, var(--t-acc) 45%, var(--hud-grey, #8a8690)); box-shadow: var(--glass-plate, 0 0 0 0 transparent), inset 0 0 0 1px color-mix(in srgb, var(--t-acc) 42%, transparent), 0 8px 16px -12px rgba(0,0,0,.8); }
 .mz-leaves { display: flex; gap: 9px; }
 /* Створки табло — стекло в цвет темы, плотность за ползунком. */
-:root:not(.hud-scheme-light, .hud-tavern-light) .hud-f-conflict.is-counter { --flip-ga: calc(38% + var(--hud-card-inner-alpha, 15%) * .34); --flip-a: color-mix(in srgb, color-mix(in srgb, var(--t-acc) 40%, var(--hud-card-inner-color, #1c161b)) var(--flip-ga), transparent); --flip-b: color-mix(in srgb, color-mix(in srgb, var(--t-acc) 22%, var(--hud-card-inner-color, #1c161b)) var(--flip-ga), transparent); }
+:root:not(.hud-scheme-light, .hud-tavern-light) .hud-f-conflict.is-counter { --flip-ga: calc(14% + var(--hud-card-inner-alpha, 15%) * .45); --flip-a: color-mix(in srgb, color-mix(in srgb, var(--t-acc) 40%, var(--hud-card-inner-color, #1c161b)) var(--flip-ga), transparent); --flip-b: color-mix(in srgb, color-mix(in srgb, var(--t-acc) 22%, var(--hud-card-inner-color, #1c161b)) var(--flip-ga), transparent); }
 .hud-f-conflict.is-counter .digit { isolation: isolate; width: 1em; height: 1.38em; font: 700 min(calc(42px * var(--hud-fs, 1)), 54px)/1.38 var(--hud-font-clock); font-variant-numeric: tabular-nums; }
 .hud-f-conflict.is-counter .digit::after { content: ''; position: absolute; z-index: -1; left: 3px; right: 3px; top: 6px; bottom: -5px; border-radius: 0 0 7px 7px; background: var(--flip-b); box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 3px 5px rgba(0,0,0,.5); }
 .hud-f-conflict.is-counter .digit i { color: var(--flip-ink); }

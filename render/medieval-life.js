@@ -23,13 +23,13 @@
 // (hud-expand.js разворачивает из прошлого хода). Показ — карточки во вкладке
 // «Мир» (блокиЭпохи), промт — промптЭпохи и поля к грамотам, письмам, спутникам.
 
-import { settings } from '../settings.js?v=23.91.25-omega.1';
-import { старина, магияСкрыта, заклинанияВМире, дарыВМире } from '../era.js?v=23.91.25-omega.1';
-import { escapeHtml } from '../utils.js?v=23.91.25-omega.1';
-import { сПравкой } from '../edit-mark.js?v=23.91.25-omega.1';
-import { английский } from '../i18n.js?v=23.91.25-omega.1';
-import { видБлока } from './views.js?v=23.91.25-omega.1';
-import { видЖизни, естьВидЖизни } from './world-life-views.js?v=23.91.25-omega.1';
+import { settings } from '../settings.js?v=23.91.26-omega.1';
+import { старина, магияСкрыта, заклинанияВМире, дарыВМире } from '../era.js?v=23.91.26-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.26-omega.1';
+import { сПравкой } from '../edit-mark.js?v=23.91.26-omega.1';
+import { английский } from '../i18n.js?v=23.91.26-omega.1';
+import { видБлока } from './views.js?v=23.91.26-omega.1';
+import { видЖизни, естьВидЖизни } from './world-life-views.js?v=23.91.26-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -244,7 +244,7 @@ export function письмаСоСроком(письма) {
   if (!письмаВПутиВкл() || !Array.isArray(письма)) return письма;
   return письма.map(п => (п && п.eta && вПути(п.status) ? { ...п, via: [п.via, `${английский() ? 'arrives' : 'дойдёт'}: ${п.eta}`].filter(Boolean).join(' · ') } : п));
 }
-const грамотаНеЗдесь = (д) => /^(?:no|нет|не\b)/.test(нрм(д && д.here));
+const грамотаНеЗдесь = (д) => /^(?:no(?:t|ne)?|нет|не)(?!\p{L})/u.test(нрм(д && д.here));
 const грамотаСпорна = (д) => /doubt|сомн|спорн|под вопрос/.test(нрм(д && д.here));
 /** Грамоты шкатулки: к тексту — что разрешает, где действует, кто признаёт и не действует ли здесь. */
 export function грамотыСПравами(доки) {

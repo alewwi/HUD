@@ -9,7 +9,8 @@
 // Красит css/views-fields.css: --c — цвет вещи, .f — заливка, .sh — тень и
 // блик по форме, .l / .d — светлые и тёмные складки.
 
-import { escapeHtml } from '../utils.js?v=23.91.25-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.26-omega.1';
+import { рисунокSP, РАМКИ_SP, СЛОВА_SP, СТИЛИ_SP, ЦВЕТ_SP } from './clothes-art-sp.js?v=23.91.26-omega.1';
 
 // Слово с начала: перед ним не буква.
 const слово = (s) => {
@@ -24,15 +25,17 @@ const ЦВЕТА = [
   ['жёлт|желт|горчич|лимон|yellow|mustard', '#d9b13f'], ['золот|соломен|gold|straw', '#d4a94e'], ['салатов|мятн|mint|lime', '#8fcaa4'], ['олив|хаки|болотн|olive|khaki', '#7a7a48'],
   ['изумруд|зел[её]н|emerald|green', '#2f8463'], ['бирюз|морск\\p{L}* волн|turquoise|teal', '#2f9a9c'], ['голуб|небесн|light blue|sky blue|baby blue', '#7fb2dc'],
   ['сини|синя|сине|синю|кобальт|индиго|navy|blue|indigo', '#3a5ba6'], ['сирен|лаванд|лилов|lilac|lavender|mauve', '#a98fd0'], ['фиолет|пурпур|purple|violet|plum', '#6f4a9e'],
-  ['шоколад|коричн|brown|chocolate', '#6f4a34'], ['беж|песочн|кремов|телесн|верблюж|camel|beige|tan(?![\\p{L}])|cream', '#cdb393'], ['молочн|айвор|слонов\\p{L}* кост|ivory', '#e8dfcf'],
+  ['шоколад|коричн|brown|chocolate', '#6f4a34'], ['беж|песочн|кремов|телесн|верблюж|camel|beige|tan(?![\\p{L}])|cream', '#cdb393'], ['шампанск|champagne', '#e6d3ae'],['молочн|айвор|слонов\\p{L}* кост|ivory', '#e8dfcf'],
   ['сереб|silver', '#b9bfca'], ['графит|антрацит|charcoal|graphite', '#4a4c55'], ['сер(?:ы|а|о|е|у)|пепельн|gr[ae]y', '#8b8f99'], ['бел(?:ы|а|о|у)|white', '#e9e6ea'], ['ч[её]рн|black', '#34323b'],
 ].map(([s, c]) => [слово(s), c]);
+// Цвета нет — его подскажет ткань: джинса синяя, кожа коричневая.
+const ТКАНИ = [['джинс|деним|jeans|denim', '#4a6a9c'], ['кожан|кожи|leather', '#5a4036'], ['соломк|льнян|лен(?![\\p{L}])|linen|wicker', '#d8c8a6'], ['тельняшк', '#efecef']].map(([s, c]) => [слово(s), c]);
 const ТЁМНОЕ = /т[её]мно|dark|deep/iu, СВЕТЛОЕ = /светло|бледно|нежно|light|pale/iu;
 function цветВещи(текст, свой) {
   // «тёмно-синее» — приставку отрезаем, иначе корень цвета стоит не с начала слова.
   const s = текст.replace(/(т[её]мно|светло|бледно|нежно)-/giu, '$1 ');
   const ц = ЦВЕТА.map(([rx, c]) => { const m = rx.exec(s); return m ? [m.index, c] : null; }).filter(Boolean).sort((a, b) => a[0] - b[0])[0];
-  if (!ц) return свой;
+  if (!ц) return ТКАНИ.find(([rx]) => rx.test(s))?.[1] || свой;
   return ТЁМНОЕ.test(текст) ? `color-mix(in oklab, ${ц[1]} 68%, #14121c)` : СВЕТЛОЕ.test(текст) ? `color-mix(in oklab, ${ц[1]} 62%, #fff)` : ц[1];
 }
 const УЗОРЫ = [[слово('полос|stripe'), 'stripe'], [слово('клет(?:к|чат)|шотланд|тартан|plaid|check'), 'check'], [слово('горош|polka'), 'dots'], [слово('цвет(?:ы|ов|оч|ас)|floral|flower'), 'floral'], [слово('вязан|шерст|knit|wool'), 'knit']];
@@ -97,8 +100,8 @@ const РИСУНКИ = {
 // пояса» — не ремень. [что ищем, рисунок, где: r — на штанге, s — на полке, свой цвет]
 const ВЕЩИ = [
   ['босик|босая|босой|босые|обнаж|гол(?:ая|ый|ые|ышом)(?![\\p{L}])|наг(?:ая|ой|ие|ишом)(?![\\p{L}])|без одежды|ничего (?:не надето|нет)|ничего(?=\\s*[.!]?$)|раздет|naked|nude(?![\\p{L}])|barefoot|undressed|nothing', 'empty', 'r', ''],
-  ['бель[её]|белья|бюстг|трус(?:ы|ики|ов|ах|ик)|стринг|лиф(?:чик|(?![\\p{L}]))|корсет(?!н)|корсаж|купальник|плавк|бикини|пеньюар|ночнушк|неглиже|слипы?(?![\\p{L}])|боди(?![\\p{L}])|комбинаци|пояс (?:верност|для чулок)|подвязк|bra(?![\\p{L}])|bralette|panties|knickers|thong|lingerie|underwear|briefs|boxers|corset(?! dress)|bustier|garter|swimsuit|bikini|nightgown|negligee|leotard', 'pouch', 's', ''],
-  ['доспех|кольчуг|кирас|панцир|лат(?:ы|ах|н[\\p{L}]+)(?![\\p{L}])|нагрудник|наплечник|нарукавник|наруч(?:и|ах|ей)(?![\\p{L}])|брон(?:я|е|ю|[её]й)(?![\\p{L}])|бронежилет|бронекостюм|экзокостюм|экзоскелет|разгрузк|armou?r|chainmail|breastplate|cuirass|exosuit|kevlar', 'armor', 'r', '#7d8794'],
+  ['бель[её]|белья|бюстг|трус(?:ы|ики|ов|ах|ик)|стринг|лиф(?:чик|(?![\\p{L}]))|корсет(?!н)|корсаж|купальник|плавк|бикини|пеньюар|ночнушк|ночн[\\p{L}]* (?:сорочк|рубаш)|неглиже|слипы?(?![\\p{L}])|боди(?![\\p{L}])|комбинаци|пояс (?:верност|для чулок)|подвязк|bra(?![\\p{L}])|bralette|panties|knickers|thong|lingerie|underwear|briefs|boxers|corset(?! dress)|bustier|garter|swimsuit|bikini|nightgown|negligee|leotard', 'pouch', 's', ''],
+  ['доспех|кольчуг|кирас|панцир|лат(?:ы|ах|н[\\p{L}]+(?! (?:перчат|рукавиц|понож|сапог|шлем)))(?![\\p{L}])|нагрудник|наплечник|нарукавник|наруч(?:и|ах|ей)(?![\\p{L}])|брон(?:я|е|ю|[её]й)(?![\\p{L}])|бронежилет|бронекостюм|экзокостюм|экзоскелет|разгрузк|armou?r|chainmail|breastplate|cuirass|exosuit|kevlar', 'armor', 'r', '#7d8794'],
   ['комбинезон|скафандр|гидрокостюм|кигуруми|jumpsuit|overalls|spacesuit|space suit|wetsuit|catsuit|bodysuit|onesie', 'jumpsuit', 'r', ''],
   ['фартук|передник|apron', 'apron', 'r', ''],
   ['плать|сарафан|хитон|сари(?![\\p{L}])|ципао|чонсам|чеонсам|ханбок|chiton|sari(?![\\p{L}])|qipao|cheongsam|hanbok|dress(?![\\p{L}])|gown|sundress', 'dress', 'r', ''],
@@ -106,7 +109,7 @@ const ВЕЩИ = [
   ['камзол|дублет|сюртук|фрак(?:а|е|ом)?(?![\\p{L}])|мундир|ливре|гимнаст[её]рк|болеро|униформ|форм(?:а|е|у|ой)(?![\\p{L}])|doublet|tailcoat|tunic jacket|uniform|livery|bolero|пиджак|жакет|куртк|китель|блейзер|бомбер|косух|кожанк|кардиган|жилет|костюм|смокинг|jacket|blazer|cardigan|vest|suit(?![\\p{L}])|tuxedo', 'jacket', 'r', ''],
   ['худи|толстовк|кенгуру|hoodie', 'hoodie', 'r', ''], ['свитер|кофт|водолазк|джемпер|пуловер|лонгслив|свитшот|sweater|jumper|sweatshirt|pullover|turtleneck', 'sweater', 'r', ''],
   ['рубаш|блуз|сорочк|косоворот|вышиванк|пижам|blouse|shirt|pajama|pyjama', 'shirt', 'r', ''], ['туник|тельняшк|tunic|футбол|майк|топ(?:ик|(?![\\p{L}]))|поло(?![\\p{L}])|t-shirt|tee(?![\\p{L}])|tank|top(?![\\p{L}])|camisole', 'tee', 'r', ''],
-  ['шорт|shorts', 'shorts', 'r', ''], ['джинс(?!ов)|деним|jeans|denim', 'pants', 'r', '#4a6a9c'], ['брюк|штан|леггинс|лосин|трико|шаровар|бридж|галифе|кюлот|хакама|чинос|breeches|hakama|culottes|pants|trousers|leggings|slacks|joggers|sweatpants', 'pants', 'r', ''],
+  ['шорт|shorts', 'shorts', 'r', ''], ['джинс(?!ов)|деним|jeans|denim', 'pants', 'r', '#4a6a9c'], ['брюк|штан|леггинс|лосин|трико(?!таж)|шаровар|бридж|галифе|кюлот|хакама|чинос|breeches|hakama|culottes|pants|trousers|leggings|slacks|joggers|sweatpants', 'pants', 'r', ''],
   ['юбк|юбочк|килт|skirt|kilt', 'skirt', 'r', ''], ['чул(?:к|ок)|колгот|stocking|tights|pantyhose|fishnet', 'stockings', 'r', '#5a5260'], ['носк|носоч|носок|гольф|гетр|socks?(?![\\p{L}])', 'socks', 'r', ''],
   ['туфл|лодочк|шпильк|каблук|босонож|heels|pumps|stiletto', 'heels', 's', '#57495c'], ['сапог|сапож|ботфорт|ботильон|ботин|берц|угги|валенк|boots?(?![\\p{L}])', 'boots', 's', '#6a4c3e'], ['кроссов|кед(?:ы|ах|ов)|sneakers|trainers', 'sneakers', 's', ''],
   ['лапт(?:и|ях|ей)(?![\\p{L}])|башмак|сабо(?![\\p{L}])|чешк|пуант|обув|тапк|тапоч|мокасин|лофер|балетк|шл[её]пан|сандал|сланц|shoes?(?![\\p{L}])|slippers|sandals|loafers|flats(?![\\p{L}])', 'shoes', 's', '#6a5450'],
@@ -120,6 +123,120 @@ const ВЕЩИ = [
   ['ошейник|портупе|кобур|патронташ|подтяж|кушак|перевяз(?:ь|и|ью)(?![\\p{L}])|holster|harness|suspenders|sash(?![\\p{L}])|collar(?![\\p{L}])|ремень|ремн|ремеш|пояс(?![\\p{L}])|belt', 'belt', 'r', '#7a5238'],
 ].map(([s, ...х]) => [слово(s), ...х]);
 
+/* --- Вещи из SP Imagen (render/clothes-art-sp.js) --------------------------- */
+// Её словарь знает больше вещей и фасонов: «свадебное платье», «косуха», «кепка».
+// Бельё и купальники всё равно уходят в мешочек — их слова она не ищет.
+const БЕЛЬЁ_SP = new Set(['set', 'bra', 'thong', 'boxers', 'briefs', 'panties', 'garter', 'corset', 'body', 'chemise']);
+// Поправки к её словам: в настоящих описаниях одежды они ловили чужое — «верх обнажён» (футболка),
+// «соскользнул» (соска), «хвостовой» (хвост), «повязка на руке» и «зажим» (заколка), «в Оксфорде» (туфли), «брошенный» (брошь).
+const ПОПРАВКИ_SP = {
+  tee: СЛОВА_SP.tee.replace('верх(?!\\p{L})|', ''),
+  pants: СЛОВА_SP.pants.replace('низ(?!\\p{L})|', ''),
+  pacifier: 'пустышк|соск(?:а|у|ой)(?!\\p{L})|pacifier',
+  tail: 'хвост(?:а|ом|у|ы|е|ов|ами)?(?!\\p{L})|tail(?!\\p{L})',
+  bow: СЛОВА_SP.bow.replace('|зажим|', '|зажим\\p{L}* (?:для|в) волос|')
+    .replace('|повязк|', '|повязк\\p{L}* (?:на|для|в) (?:голов|волос|лб|лоб)|(?:спортивн|головн|атласн|кружевн|шёлков|шелков|бархатн)\\p{L}* повязк|'),
+  shoes: СЛОВА_SP.shoes.replace('|оксфорд|', '|оксфорд(?:ы|ах|ами|ов)(?!\\p{L})|'),
+  box: СЛОВА_SP.box.replace('|брош|', '|брошк|брош(?:ь|и|ью|ей)(?!\\p{L})|'),
+};
+export const СЛОВА_С_ПОПРАВКАМИ = { ...СЛОВА_SP, ...ПОПРАВКИ_SP };
+const СЛОВА_ДОП = Object.entries(СЛОВА_С_ПОПРАВКАМИ).filter(([вид]) => !БЕЛЬЁ_SP.has(вид)).map(([вид, s]) => [слово(s), вид]);
+// Не вещь, хотя похоже: «пачка сигарет», «нож-бабочка», причёска «хвост», «из соска». Такие куски поиск пропускает.
+const ЛОЖНЫЕ = new RegExp('(?<![\\p{L}])(?:' + [
+  // «Пачка сигарет / свечей / писем»: сразу за пачкой — чего. Балетная пачка: «пачка из фатина», «пачка, балетки», «пачка балерины».
+  'пачк\\p{L}* (?!(?:из|с|со|на|и|в|во|поверх|под|для|до|цвета|балерин\\p{L}*)(?![\\p{L}]))\\p{L}+',
+  'нож[- ]бабочк\\p{L}*', '(?:конск|высок|низк|туг|небрежн|аккуратн)\\p{L}* хвост\\p{L}*', '(?:волос|пряд|собран|завязан|стянут|убран)\\p{L}*[^,;.]{0,30}?во? хвост\\p{L}*',
+  '(?:pony|pig)tails?', '(?:из|вокруг|около|возле) соска',
+].join('|') + ')', 'giu');
+const ГДЕ = Object.fromEntries([...ВЕЩИ].reverse().map(([, вид, где]) => [вид, где]));
+// Свой цвет вида, если у него одна строка: туфли, ремень, доспех.
+const ЦВЕТ_ВИДА = {};
+for (const [, вид, , ц] of ВЕЩИ) ЦВЕТ_ВИДА[вид] = вид in ЦВЕТ_ВИДА ? '' : ц;
+// Что висит на плечиках; на прищепках — вид → где держать (x двух прищепок); остальное — на полке.
+const НА_ПЛЕЧИКАХ = new Set(('vest tank tunic chainmail tabard gambeson doublet gown weddingdress sheath minidress shirtdress sundress knitdress kirtle kimono qipao maid tutu toga kiddress '
+  + 'dungarees romper snowsuit catsuit kigurumi suit tuxedo skirtsuit tracksuit sailor uniform pyjamas labcoat robe puffer furcoat cloak capelet poncho raincoat parka biker bomber '
+  + 'cardigan croptop blouse poloshirt turtleneck offshoulder kidtee sleepsuit babybody shawl veil').split(' '));
+const НА_ПРИЩЕПКАХ = { legwarmers: [28, 72], mittens: [31, 69], gauntlets: [33, 67], greaves: [30, 70], suspenders: [35, 65], bib: [32, 68], handkerchief: [36, 64] };
+for (const вид of 'miniskirt pencilskirt pleatedskirt maxiskirt slitskirt tieredskirt tulleskirt kilt widepants leggings joggers cargopants breeches harempants'.split(' ')) НА_ПРИЩЕПКАХ[вид] = [38, 62];
+for (const вид of ['robe', ...Object.keys(РАМКИ_SP)]) ГДЕ[вид] = НА_ПЛЕЧИКАХ.has(вид) || НА_ПРИЩЕПКАХ[вид] ? 'r' : 's';
+const БЕЗ_УЗОРА = new Set(['chainmail', 'knighthelm', 'greaves', 'sword', 'shield', 'quiver', 'staff', 'cane', 'laurel', 'medal', 'brooch', 'cross', 'pearls', 'pocketwatch', 'sunglasses', 'pacifier', 'wings', 'headphones', 'box', 'watch', 'glasses', 'crown', 'helmet', 'armor', 'earrings', 'ring', 'necklace', 'bracelet', 'flower']);
+const СЕРЕБРО = /(?<![\p{L}])(?:сереб|бел\p{L}+ золот|платин|стал(?:ь|и|ьн)|silver|white gold|platinum|steel)/iu;
+const КРЮК = '<path class="hook" d="M50 17V11c0-3 5-3.4 5-7.2a5 5 0 0 0-9.8-1.2"/>';
+const С_КАПЮШОНОМ = new Set(['cloak', 'raincoat', 'parka', 'snowsuit', 'kigurumi']);
+// Свои рисунки HUD рядом с её: халат (у неё халат рисовался кимоно с оби). Рамка — как в РАМКИ_SP.
+const ткань = (d) => `<path class="f" d="${d}"/><path class="p" d="${d}"/><path class="sh" d="${d}"/>`;
+const СВОИ_SP = {
+  // Запахнутый халат: шалевый воротник, правая пола поверх левой, пояс узлом с концами, отвороты, накладные карманы, блики шёлка.
+  robe: ['7 20 86 113.5', () => ткань('M37 21 21 28C13 37 10 60 8 88l14 3c2-13 3-23 5-33-1 24-2 46-3 70 9 3 18 4 26 4s17-1 26-4c-1-24-2-46-3-70 2 10 3 20 5 33l14-3c-2-28-5-51-13-60l-16-7c-5 6-21 6-26 0Z')
+    + '<path class="in" d="M41 23c3 7 6 17 9 29 3-12 6-22 9-29-6 3-12 3-18 0Z"/>'
+    + ткань('M36 21c1 11 6 23 13 35l3-6c-5-10-9-19-11-27Z')
+    + ткань('M63 21l16 7c8 9 11 32 13 60l-14 3c-2-13-3-23-5-33 1 24 2 46 3 70-12 4-24 5-35 3l3-63c6-16 12-31 15-45Z')
+    + ткань('M59 23c-3 13-9 29-15 45l4 3c7-16 13-33 16-50Z')
+    + '<path class="d" d="M44 68l-3 63M27 58c0-5 0-9 1-13M73 58c0-5 0-9-1-13M27 88h11v12c-4 2-7 2-11 0ZM62 88h11v12c-4 2-7 2-11 0Z"/>'
+    + ткань('M8.6 80 23 83l-1 8-14-3ZM91.4 80 77 83l1 8 14-3Z') + '<path class="trim" d="M9 82.5l13.8 3M91 82.5l-13.8 3"/>'
+    + ткань('M25 64c17 4 33 4 50 0v7c-17 4-33 4-50 0Z') + ткань('M43 74l-4 27 5 1 4-27ZM48 74l3 25 5-1-3-24Z') + ткань('M42 64.5h9l1 9.5H41Z')
+    + '<path class="l" d="M31 40c-1 22-2 52-3 82M66 40c1 22 2 52 3 82M61 27c-2 13-7 27-13 40"/>'],
+};
+// «Белый халат» без ткани и дома — врачебный; шёлковый, махровый, банный — свой халат.
+const БЕЛЫЙ_ХАЛАТ = /(?<![\p{L}])(?:бел\p{L}*|белоснежн\p{L}*) халат(?!.*(?:шёлк|шелк|атлас|сатин|махр|банн|домашн|утренн|плюш|флис|бархат|кружев|пеньюар|после душа))/iu;
+const ч = (n) => +n.toFixed(2);
+// Длинное лежит на полке плашмя, иначе выйдет крошечным: поворот и рамка после поворота.
+const ЛЁЖА = { sword: [52, '-82.5 52.3 131.8 48'], quiver: [70, '-106.4 42.5 128.4 49.2'], staff: [81, '-127.4 40 143.5 48'], cane: [71, '-104.6 56.5 129.1 26'] };
+function вещьSP(вид, где) {
+  const лёжа = где === 's' && ЛЁЖА[вид];
+  const свой = СВОИ_SP[вид], рис = свой ? свой[1]() : рисунокSP(вид);
+  const [x, y, w, h] = (лёжа ? лёжа[1] : свой ? свой[0] : РАМКИ_SP[вид]).split(' ').map(Number), тело = лёжа ? `<g transform="rotate(${лёжа[0]})">${рис}</g>` : рис;
+  // Полка: рамку вписываем в холст и ставим на доску.
+  if (где === 's') { const k = Math.min(118 / w, 64 / h, 1.15); return `<g transform="translate(${ч(63 - (x + w / 2) * k)} ${ч(70 - (y + h) * k)}) scale(${ч(k)})">${тело}</g>`; }
+  const пр = НА_ПРИЩЕПКАХ[вид];
+  if (пр) {
+    // Верх вещи — под прищепки; длинное поджимаем, чтобы не вылезло из холста.
+    const сдвиг = y < 26 ? 28 - y : 0, верх = y + сдвиг, k = Math.min(1, (136 - верх) / h, 49 / Math.max(50 - x, x + w - 50));
+    return ПРИЩЕПКИ(пр[0], пр[1]) + `<g transform="translate(${ч(50 - 50 * k)} ${ч(верх - k * y)}) scale(${ч(k)})">${тело}</g>` + зажим(пр[0]) + зажим(пр[1]);
+  }
+  // Плечики: плечи вещи — на плечиках; длинное поджимаем от плеч.
+  // С капюшоном — только крючок за петельку: концы плечиков торчали бы из-за капюшона, как ушки.
+  const k = Math.min(1, 114 / (y + h - 22), 49.5 / Math.max(50 - x, x + w - 50));
+  return (С_КАПЮШОНОМ.has(вид) ? КРЮК : ПЛЕЧИКИ) +(k < 1 ? `<g transform="translate(${ч(50 - 50 * k)} ${ч(22 - 22 * k)}) scale(${ч(k)})">${тело}</g>` : тело) + (y < 17 ? КРЮК : '');
+}
+// Английская вещь стоит в конце первой фразы: "denim shirt dress with a belt" — платье.
+const головаФразы = (т) => т.split(/[,;:(]|(?<![\p{L}])(?:with|and|in|on|at|near|around|over|under|featuring|trimmed|made|worn|that|for)(?![\p{L}])/iu)[0];
+// Карточка перерисовывается часто, а одежда меняется редко: найденное по тексту помним (до 500 строк).
+const НАЙДЕНО = new Map();
+function найтиВещь(искать) {
+  if (НАЙДЕНО.has(искать)) return НАЙДЕНО.get(искать);
+  const р = искатьВещь(искать);
+  if (НАЙДЕНО.size >= 500) НАЙДЕНО.clear();
+  НАЙДЕНО.set(искать, р);
+  return р;
+}
+function искатьВещь(искать) {
+  const все = [];
+  ВЕЩИ.forEach(([rx, вид, где, цвет], i) => { const m = rx.exec(искать); if (m) все.push({ i, на: m.index, до: m.index + m[0].length, вид, где, цвет, свой: 1 }); });
+  // Её словарь (сотня правил) смотрит только начало: дальше первой вещи HUD (+40 знаков на длинное слово)
+  // и первой фразы по-английски он победить не может. На длинном описании это в разы быстрее.
+  const англ = !/[а-яё]/iu.test(искать), первая = Math.min(...все.map((н) => н.на), искать.length);
+  const где = Math.max(первая + 40, англ ? головаФразы(искать).length : 0), начало = где < искать.length ? искать.slice(0, где) : искать;
+  СЛОВА_ДОП.forEach(([rx, вид], i) => { const m = rx.exec(начало); if (m) все.push({ i: 1000 + i, на: m.index, до: m.index + m[0].length, вид }); });
+  // На одном слове: «босиком» и бельё решает HUD, та же вещь — строка HUD (у неё свой цвет), иначе — вещь точнее.
+  const вес = (н, другой) => (н.свой && (/^(?:empty|pouch)$/.test(н.вид) || н.вид === другой.вид) ? 0 : н.свой ? 2 : 1);
+  const ровно = (a, b) => вес(a, b) - вес(b, a) || a.i - b.i;
+  if (англ) {
+    const конец = головаФразы(искать).length, в = все.filter((н) => н.до <= конец);
+    if (в.length) return в.sort((a, b) => b.до - a.до || a.на - b.на || ровно(a, b))[0];
+  }
+  return все.sort((a, b) => a.на - b.на || b.до - a.до || ровно(a, b))[0];
+}
+// Фасон ищем только до «поверх»: в «футболка поверх детской пижамки» детская — пижамка.
+// «Под» не режем: «свитер под горло» — водолазка, «пончо, промокшее под дождём» — пончо.
+// Детский костюм-тройка — костюм, а не слип малыша.
+const НЕ_ФАСОН = { sleepsuit: /тройк|двойк|пиджак|смокинг|классическ|делов/iu };
+const фасон = (вид, s) => {
+  const до = s.split(/\s(?:поверх|over)\s/iu)[0], ф = (СТИЛИ_SP[вид] || []).find(([ф, rx]) => rx.test(до) && !НЕ_ФАСОН[ф]?.test(до))?.[0] || вид;
+  // Её «халат / robe» — кимоно; у нас свой халат, а белый без ткани — врачебный.
+  return вид === 'coat' && ф === 'kimono' ? (БЕЛЫЙ_ХАЛАТ.test(до) ? 'labcoat' : 'robe') : ф;
+};
+
 /**
  * Рисунок одной вещи по её описанию; id — для своих градиентов и узоров.
  * → { где: 'r' (штанга) | 's' (полка), вид, имя: [с, по] — слово-вещь в тексте | null, цвет, криво, svg }
@@ -129,19 +246,27 @@ export function вещьРисунком(текст, id) {
   // Самая ранняя вещь в тексте: «платье с поясом» — платье, «пояс от платья» — пояс.
   // «Расстёгнуто до пояса» — не ремень.
   // «Без рубашки», «no bra» — вещи нет: слово после «без» не ищем.
-  const искать = s.replace(/до пояса?/giu, (x) => '_'.repeat(x.length)).replace(/(?<![\p{L}])(?:без(?! одежды)|no|without)(?: (?:a|any))? [\p{L}-]+/giu, (x) => '_'.repeat(x.length));
+  const искать = s.replace(/до пояса?/giu, (x) => '_'.repeat(x.length)).replace(ЛОЖНЫЕ, (x) => '_'.repeat(x.length)).replace(/(?<![\p{L}])(?:без(?! одежды)|no|without)(?: (?:a|any))? [\p{L}-]+/giu, (x) => '_'.repeat(x.length));
   const нет = /^(?:без|no|without)\s/iu.test(s);
-  const найдено = ВЕЩИ.map(([rx, вид, где, цвет], i) => { const m = rx.exec(искать); return m ? { i, на: m.index, вид, где, цвет } : null; }).filter(Boolean).sort((a, b) => a.на - b.на || a.i - b.i)[0]
-    || { вид: нет ? 'empty' : 'cover', где: 'r', цвет: '' };
-  let { вид } = найдено; const { где } = найдено;
+  const найдено = найтиВещь(искать) || { вид: нет ? 'empty' : 'cover', где: 'r', цвет: '' };
+  // Фасон внутри вещи: «свадебное платье», «косуха», «детское боди» — не бельё, а одёжка малыша.
+  let вид = фасон(найдено.вид === 'pouch' ? 'body' : найдено.вид, s);
+  if (вид === 'body' || БЕЛЬЁ_SP.has(вид)) вид = 'pouch';
+  if (!РИСУНКИ[вид] && !РАМКИ_SP[вид] && !СВОИ_SP[вид]) вид = найдено.вид;
+  const где = ГДЕ[вид] || найдено.где;
   const упал = /сброш|брош(?:ен|у)|валя|на полу|скину|kicked|tossed|on the floor|discarded|(?<![\p{L}])off\s*[.!]?$/iu.test(s);
   const криво = где === 'r' && вид !== 'empty' && /сполз|съехал|сбил|спущен|задра|смят|скомк|кое-как|slipp|slid|rumpled|crumpled/iu.test(s);
   if (вид === 'dress' && /расст[её]г|распахн|нараспашку|unbutton|unzip|undone/iu.test(s)) вид = 'dressOpen';
-  const узор = вид === 'cover' || вид === 'empty' ? null : УЗОРЫ.find(([rx]) => rx.test(s));
-  const цвет = вид === 'cover' || вид === 'empty' ? '' : цветВещи(s, найдено.цвет);
-  const svg = `<svg class="art a-${вид}" viewBox="${где === 's' ? '0 0 126 72' : '0 0 100 138'}" aria-hidden="true" style="--sh:url(#${id}s)${узор ? `;--pt:url(#${id}p)` : ''}"><defs>`
+  const пусто = вид === 'cover' || вид === 'empty';
+  const узор = вид === 'chainmail' ? [, 'mail'] : пусто || БЕЗ_УЗОРА.has(вид) ? null : УЗОРЫ.find(([rx]) => rx.test(s));
+  const свой = ЦВЕТ_SP[вид] || (найдено.свой && найдено.вид === вид ? найдено.цвет : ЦВЕТ_ВИДА[вид]) || найдено.цвет || '';
+  const цвет = пусто ? '' : цветВещи(s, свой);
+  const серебро = !пусто && СЕРЕБРО.test(s);
+  // Свой цвет вещи (белая фата, красная шапка Санты) — пометка is-own: «Быт» тогда не перекрашивает её в тон бирки.
+  const свойЦвет = !!ЦВЕТ_SP[вид] && цвет === свой;
+  const svg = `<svg class="art a-${вид}${свойЦвет ? ' is-own' : ''}" viewBox="${где === 's' ? '0 0 126 72' : '0 0 100 138'}" aria-hidden="true" style="--sh:url(#${id}s)${узор ? `;--pt:url(#${id}p)` : ''}${серебро ? ';--metal:#c9ced8;--metal-hi:#e6e9ef;--metal-dk:#5d6472' : ''}"><defs>`
     + `<linearGradient id="${id}s" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".3" stop-color="#fff" stop-opacity=".08"/><stop offset=".62" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></linearGradient>`
-    + (узор ? НАБИВКА[узор[1]](id + 'p') : '') + `</defs>${РИСУНКИ[вид](упал)}</svg>`;
+    + (узор ? НАБИВКА[узор[1]](id + 'p') : '') + `</defs>${РИСУНКИ[вид] ? РИСУНКИ[вид](упал) : вещьSP(вид, где)}</svg>`;
   const имя = найдено.на === undefined ? null : [найдено.на, найдено.на + (/^[\p{L}\p{M}-]+/u.exec(s.slice(найдено.на)) || [''])[0].length];
   return { где, вид, имя, цвет: escapeHtml(цвет), криво, svg };
 }
@@ -151,4 +276,6 @@ const НАБИВКА = {
   dots: (id) => `<pattern id="${id}" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.4" fill="#fff" fill-opacity=".7"/><circle cx="7" cy="7" r="1.4" fill="#fff" fill-opacity=".7"/></pattern>`,
   floral: (id) => `<pattern id="${id}" width="15" height="15" patternUnits="userSpaceOnUse"><g fill="#fff" fill-opacity=".62"><circle cx="5" cy="3.2" r="1.5"/><circle cx="7" cy="5" r="1.5"/><circle cx="6" cy="7.2" r="1.5"/><circle cx="3.700" cy="7" r="1.5"/><circle cx="3" cy="4.700" r="1.5"/><circle cx="12" cy="12" r="1.1"/></g><circle cx="5" cy="5.3" r="1" fill="#f2c94c"/></pattern>`,
   knit: (id) => `<pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1l2.5 2.5L5 1" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1"/></pattern>`,
+  // Кольчуга: кольца внахлёст.
+  mail: (id) => `<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-opacity=".42"><circle cx="3" cy="3" r="2.3"/><circle cx="0" cy="0" r="2.3"/><circle cx="6" cy="0" r="2.3"/><circle cx="0" cy="6" r="2.3"/><circle cx="6" cy="6" r="2.3"/></g></pattern>`,
 };

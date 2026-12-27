@@ -19,14 +19,14 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { сохранитьМету } from '../chat-save.js?v=23.91.25-omega.1';
-import { escapeHtml } from '../utils.js?v=23.91.25-omega.1';
-import { settings } from '../settings.js?v=23.91.25-omega.1';
-import { старина } from '../era.js?v=23.91.25-omega.1';
-import { примерМета } from '../sample-meta.js?v=23.91.25-omega.1';
-import { связьПраздников } from './holiday-lore.js?v=23.91.25-omega.1';
-import { видБлока } from './views.js?v=23.91.25-omega.1';
-import { видЖизни, естьВидЖизни } from './world-life-views.js?v=23.91.25-omega.1';
+import { сохранитьМету } from '../chat-save.js?v=23.91.26-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.26-omega.1';
+import { settings } from '../settings.js?v=23.91.26-omega.1';
+import { старина } from '../era.js?v=23.91.26-omega.1';
+import { примерМета } from '../sample-meta.js?v=23.91.26-omega.1';
+import { связьПраздников } from './holiday-lore.js?v=23.91.26-omega.1';
+import { видБлока } from './views.js?v=23.91.26-omega.1';
+import { видЖизни, естьВидЖизни } from './world-life-views.js?v=23.91.26-omega.1';
 
 const КЛЮЧ = 'tavernosHudPlaces';
 export const местоВкл = () => старина() && settings.placeLore !== false;
@@ -203,10 +203,12 @@ function срокСлово(п) {
   const когда = п.когдаСлово || (п.когда === 'night' ? 'ночью' : п.когда === 'day' ? 'днём' : п.когда !== 'always' ? п.когда.replace('-', '–') : '');
   return [когда, п.дни && п.дни.length ? п.дни.map(д => ДЕНЬ_СЛОВО[д]).join(', ') : ''].filter(Boolean).join(' · ');
 }
+// Когда, кого и где — пилюлями, у каждого смысла свой цвет; наказание — своей строкой с подписью.
+const пилюля = (цвет, знак, текст) => `<span class="hud-kp k-${цвет}"><i aria-hidden="true">${знак}</i><span>${э(текст)}</span></span>`;
 function правилоHtml(п, несколько) {
   const срок = срокСлово(п);
-  const мета = [срок && `<span class="hud-plc-when">${э(срок)}</span>`, п.кого && `<span>${э(п.кого)}</span>`, п.где && `<span>${э(п.где)}</span>`, несколько && `<span class="hud-plc-of">${э(п.место)}</span>`].filter(Boolean).join('');
-  return `<li class="hud-plc-rule${срок ? ' is-timed' : ''}"><b>${э(п.текст)}</b>${мета ? `<small class="hud-plc-meta">${мета}</small>` : ''}${п.иначе ? `<small class="hud-plc-else">${э(п.иначе)}</small>` : ''}</li>`;
+  const мета = [срок && пилюля('amber', '⏳', срок), п.кого && пилюля('violet', '👥', п.кого), п.где && пилюля('blue', '📍', п.где), несколько && пилюля('teal', '🏠', п.место)].filter(Boolean).join('');
+  return `<li class="hud-plc-rule${срок ? ' is-timed' : ''}"><b>${э(п.текст)}</b>${мета ? `<small class="hud-plc-meta">${мета}</small>` : ''}${п.иначе ? `<div class="hud-plc-else"><b class="hud-kp k-red">При нарушении</b><span>${э(п.иначе)}</span></div>` : ''}</li>`;
 }
 /** Власть по держателям: у кого что. Сфера у нескольких держателей — «власть делят». */
 export function властьПоДержателям(власть) {
@@ -294,7 +296,7 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
     if (кнопка.closest('.hud-custom-preview-body')) return;
     const д = кнопка.dataset;
     if (д.hudPlace === 'gen') {
-      import('./place-gen.js?v=23.91.25-omega.1').then(м => м.открытьПравилаМеста({ адрес: д.addr || '', время: д.time || '', дата: д.date || '' }))
+      import('./place-gen.js?v=23.91.26-omega.1').then(м => м.открытьПравилаМеста({ адрес: д.addr || '', время: д.time || '', дата: д.date || '' }))
         .catch(err => console.error('[TavernOS HUD] окно правил места не загрузилось:', err));
     } else if (д.hudPlace === 'del') {
       // Два нажатия: первое спрашивает, второе забывает.

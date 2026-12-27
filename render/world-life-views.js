@@ -13,9 +13,9 @@
 // Вид живёт в обёртке .hud-mv .hud-wl: лист прозрачный и с размытием, как у
 // остальных средневековых видов (css/world-life-views.css).
 
-import { escapeHtml } from '../utils.js?v=23.91.25-omega.1';
-import { engravings as art, householdRooms } from './world-life-art.js?v=23.91.25-omega.1';
-import { раздатьЗапасные, ЗАПАСНЫХ_ВЕРЫ, ЗНАКИ_ПЛАНА, витраж, светНаПолу, знакВеры, ключНаКольце, ГОЛОВОК, КОЛОННА, ВЕСЫ, ЗНАКИ_СУДА, печатьСуда } from './decor-era.js?v=23.91.25-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.26-omega.1';
+import { engravings as art, householdRooms } from './world-life-art.js?v=23.91.26-omega.1';
+import { раздатьЗапасные, ЗАПАСНЫХ_ВЕРЫ, ЗНАКИ_ПЛАНА, витраж, светНаПолу, знакВеры, ключНаКольце, ГОЛОВОК, КОЛОННА, ВЕСЫ, ЗНАКИ_СУДА, печатьСуда } from './decor-era.js?v=23.91.26-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const есть = (v) => v !== undefined && v !== null && String(v).trim() !== '';
@@ -89,8 +89,10 @@ function гербовник(ряды) {
 }
 function хорСвидетелей(ряды) {
   const люди = [...new Set(ряды.map(р => String(р.кому || '').trim()))];
+  // Несколько похвал подряд — оттенками: зелёный, бирюзовый, синий; так же с пересудами и осуждением (css, .vt-*).
+  const счёт = {}; const оттенок = ряды.map(р => (счёт[р.тон] = (счёт[р.тон] ?? -1) + 1) % 3);
   return `<div class="testimony">${люди.map(кто => `<section><h3><small>${кто ? 'О ком говорят' : 'Что говорят'}</small>${э(кто)}</h3>`
-    + ряды.map((р, i) => String(р.кому || '').trim() === кто ? `<figure class="${ОТНОШЕНИЕ[р.тон]}${пункт(есть(р.почему))}"><div class="speaker">${art.witness(i % 3)}</div><div><figcaption>${э(р.среда)}</figcaption>${есть(р.суждение) ? `<blockquote>«${э(р.суждение)}»</blockquote>` : ''}${подробно(тег('p', р.почему))}</div></figure>` : '').join('')
+    + ряды.map((р, i) => String(р.кому || '').trim() === кто ? `<figure class="${ОТНОШЕНИЕ[р.тон]} vt-${оттенок[i]}${пункт(есть(р.почему))}"><div class="speaker">${art.witness(i % 3)}</div><div><figcaption>${э(р.среда)}</figcaption>${есть(р.суждение) ? `<blockquote>«${э(р.суждение)}»</blockquote>` : ''}${подробно(тег('p', р.почему))}</div></figure>` : '').join('')
     + `</section>`).join('')}</div>`;
 }
 

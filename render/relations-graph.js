@@ -7,16 +7,16 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.91.25-omega.1';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.25-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.25-omega.1';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.91.25-omega.1';
-import { settings } from '../settings.js?v=23.91.25-omega.1';
-import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.91.25-omega.1';
-import { законностьДляДрева } from './medieval-life.js?v=23.91.25-omega.1';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.25-omega.1';
-import { parseRelationList, nameIdentityKey } from '../records-merge.js?v=23.91.25-omega.1';
-export { parseRelationList, задатьРодныхТёзок, mergeCharacterRecords } from '../records-merge.js?v=23.91.25-omega.1';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.91.26-omega.1';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.26-omega.1';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.26-omega.1';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.91.26-omega.1';
+import { settings } from '../settings.js?v=23.91.26-omega.1';
+import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.91.26-omega.1';
+import { законностьДляДрева } from './medieval-life.js?v=23.91.26-omega.1';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.26-omega.1';
+import { parseRelationList, nameIdentityKey } from '../records-merge.js?v=23.91.26-omega.1';
+export { parseRelationList, задатьРодныхТёзок, mergeCharacterRecords } from '../records-merge.js?v=23.91.26-omega.1';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';
@@ -41,7 +41,7 @@ function видыСвязей(nodes, edges, дайХоды, hudData) {
   const родня = деревоСИсторией(nodes, edges, дайХоды, hudData);
   const чужиеБлизнецы = ложныеБлизнецы(родня.edges);
   const имена = new Map(nodes.map(n => [n.id, n.name]));
-  const вид = (e) => classifyRelationVisual(чужиеБлизнецы.has(e) ? String(e.label || '').replace(/(?:(?:младш|старш)\p{L}*\s+)?(?:(?:брат|сестра)-)?близн\p{L}*|(?:(?:older|younger)\s+)?twin(?:\s+(?:brother|sister))?/giu, ' ') : (e.label || e.rel || ''), имена.get(e.to) || '');
+  const вид = (e) => classifyRelationVisual(чужиеБлизнецы.has(e) ? String(e.label || '').replace(/(?:(?:младш|старш)\p{L}*\s+)?(?:(?:брат|сестра)-)?близн\p{L}*|(?:(?:older|younger)\s+)?twin(?:\s+(?:brother|sister))?/giu, ' ') : (e.label || e.rel || ''), имена.get(e.to) || '', имена.get(e.from) || '');
   return { родня, вид };
 }
 
@@ -236,18 +236,20 @@ function типПоСловам(текст) {
 // родительном падеже, — вместе с «родной», «младший» перед ней. Имя самого
 // человека («его младшая сестра Лира Дэвенпорт» у Лиры) — не чужое.
 // «Будущий тесть» — ещё не родня, «будущий муж» — жених.
-const ЧУЖАЯ_РОЛЬ = new RegExp('(?<![\\p{L}])(?:(?:родн|сводн|младш|старш|двоюродн|единокровн|единоутробн)\\p{L}*\\s+){0,3}(?:брат\\p{L}*(?:-близнец\\p{L}*)?|сестр\\p{L}*(?:-близнец\\p{L}*)?|близнец\\p{L}*|близняшк\\p{L}*|отец|отц\\p{L}*|мать|матер\\p{L}*|мам\\p{L}*|пап[аеуы]|папой|сын\\p{L}*|доч\\p{L}*|муж|мужа|мужем|жена|жены|женой|невест(?!к)\\p{L}*|жених\\p{L}*|девушк\\p{L}*|парень|парн\\p{L}*|бойфренд\\p{L}*|друг|друга|другом|дружок|дружка|подруг\\p{L}*|возлюбленн\\p{L}*|любовни\\p{L}*)'
+const ЧУЖАЯ_РОЛЬ = new RegExp('(?<![\\p{L}])(?:(?:родн|сводн|младш|старш|двоюродн|единокровн|единоутробн)\\p{L}*\\s+){0,3}(?:брат\\p{L}*(?:-близнец\\p{L}*)?|сестр\\p{L}*(?:-близнец\\p{L}*)?|близнец\\p{L}*|близняшк\\p{L}*|отец|отц\\p{L}*|мать|матер\\p{L}*|мам\\p{L}*|пап[аеуы]|папой|сын\\p{L}*|доч\\p{L}*|муж|мужа|мужем|жена|жены|женой|невест(?!к)\\p{L}*|жених\\p{L}*|девушк\\p{L}*|парень|парн\\p{L}*|бойфренд\\p{L}*|друг|друга|другом|дружок|дружка|подруг\\p{L}*|возлюбленн\\p{L}*|любовни\\p{L}*|подопечн\\p{L}*|воспитанни\\p{L}*|падчериц\\p{L}*|пасын\\p{L}*|опекун\\p{L}*|отчим\\p{L}*|мачех\\p{L}*|крестни\\p{L}*|кр[её]стн(?:ый|ая|ого|ой)|племянни\\p{L}*|дяд\\p{L}*|т[её]т\\p{L}*|кузен\\p{L}*|кузин\\p{L}*|дед(?:ушк\\p{L}*|а|ом)?|бабушк\\p{L}*|внук\\p{L}*|внучк\\p{L}*|супруг\\p{L}*|секретар\\p{L}*|помощни\\p{L}*|ассистент\\p{L}*|начальни\\p{L}*|босс\\p{L}*|подчин[её]нн\\p{L}*|сотрудни\\p{L}*|учител\\p{L}*|наставни\\p{L}*|учени(?:к|ц)\\p{L}*|студент\\p{L}*)'
   + '\\s+(?:(?:его|её|ее|их|своего|своей|своих|моего|моей)\\s+)?(\\p{Lu}[\\p{L}\'’-]*|брата|сестры|отца|матери|мамы|папы|друга|подруги|жены|мужа|сына|дочери|босса|лидера|хозяина|хозяйки)(?![\\p{L}])'
   + '|(?<![\\p{L}])будущ\\p{L}*\\s+(\\p{L}+)', 'gu');
-const ЧУЖАЯ_РОЛЬ_АНГЛ = /\b([A-Z][\w-]*)['’]s\s+(?:\w+\s+)?(?:father|mother|dad|mom|mum|son|daughter|brother|sister|twin|wife|husband|fianc[ée]e?|girlfriend|boyfriend|friend|lover)\b|\b(?:his|her|their|my)\s+(?:brother|sister|father|mother|friend|wife|husband)['’]s\s+\w+|\b(?:father|mother|son|daughter|brother|sister|twin|wife|husband|fianc[ée]e?|girlfriend|boyfriend|friend|lover)\s+of\s+(?:(?:his|her|their)\s+\w+|([A-Z][\w-]*))|\bfuture\s+(\w+)(?:-in-law)?/g;
+const ЧУЖАЯ_РОЛЬ_АНГЛ = /\b([A-Z][\w-]*)['’]s\s+(?:\w+\s+)?(?:father|mother|dad|mom|mum|son|daughter|brother|sister|twin|wife|husband|fianc[ée]e?|girlfriend|boyfriend|friend|lover|ward|stepson|stepdaughter|stepfather|stepmother|godson|goddaughter|godfather|godmother|nephew|niece|uncle|aunt|cousin|grandson|granddaughter|grandfather|grandmother|guardian|secretary|assistant|boss|employee|student|teacher|mentor|apprentice)\b|\b(?:his|her|their|my)\s+(?:brother|sister|father|mother|friend|wife|husband)['’]s\s+\w+|\b(?:father|mother|son|daughter|brother|sister|twin|wife|husband|fianc[ée]e?|girlfriend|boyfriend|friend|lover|ward|stepson|stepdaughter|stepfather|stepmother|godson|goddaughter|godfather|godmother|nephew|niece|uncle|aunt|cousin|grandson|granddaughter|grandfather|grandmother|guardian|secretary|assistant|boss|employee|student|teacher|mentor|apprentice)\s+of\s+(?:(?:his|her|their)\s+\w+|([A-Z][\w-]*))|\bfuture\s+(\w+)(?:-in-law)?/g;
 const СУПРУГ_РУ = /^(?:муж|мужем|мужа|жена|жену|женой|жены|супруг\p{L}*)$/u, СУПРУГ_АН = /^(?:husband|wife|spouse)$/i;
 // Слово — из имени того, о ком запись: «Лира» у «Лира Вэнс».
 const изИмени = (слово, цель) => { const с = String(слово || '').toLowerCase().replace(/ё/g, 'е'); return с.length >= 3 && String(цель || '').toLowerCase().replace(/ё/g, 'е').split(/[\s-]+/).some(ч => ч.length >= 3 && ч.slice(0, 4) === с.slice(0, 4)); };
 // Заглавная в начале записи («Отец Виктории») — не имя: роль ищем строчной.
-const безЧужих = (s, цель = '') => String(s || '')
-  .replace(ЧУЖАЯ_РОЛЬ_АНГЛ, (м, чей1, чей2, будущее) => будущее !== undefined ? (СУПРУГ_АН.test(будущее) ? ' fiance ' : ' ') : изИмени(чей1 || чей2, цель) ? м : ' ')
+// Чья карточка: «подопечная Павла» в карточке самого Павла — его, а не чужая.
+const вИменах = (слово, цель, чья) => изИмени(слово, цель) || (!!чья && (изИмени(слово, чья) || упомянутВТексте(String(слово), String(чья))));
+const безЧужих = (s, цель = '', чья = '') => String(s || '')
+  .replace(ЧУЖАЯ_РОЛЬ_АНГЛ, (м, чей1, чей2, будущее) => будущее !== undefined ? (СУПРУГ_АН.test(будущее) ? ' fiance ' : ' ') : (чей1 || чей2) && вИменах(чей1 || чей2, цель, чья) ? м : ' ')
   .replace(/^(\s*)(\p{Lu})(?=\p{Ll})/u, (_, п, б) => п + б.toLowerCase())
-  .replace(ЧУЖАЯ_РОЛЬ, (м, чей, будущее) => будущее !== undefined ? (СУПРУГ_РУ.test(будущее.toLowerCase()) ? ' жених ' : ' ') : /^\p{Lu}/u.test(чей) && изИмени(чей, цель) ? м : ' ');
+  .replace(ЧУЖАЯ_РОЛЬ, (м, чей, будущее) => будущее !== undefined ? (СУПРУГ_РУ.test(будущее.toLowerCase()) ? ' жених ' : ' ') : /^\p{Lu}/u.test(чей) && вИменах(чей, цель, чья) ? м : ' ');
 // Придаточное и оборот — история, а не роль: «который…», «чей…»,
 // «поручивший…», «стоящий…».
 const ИСТОРИЯ = /^\s*(?:котор\p{L}*|чей|чья|чье|чьё|чьи|чью|чьим\p{L}*|кто|что|где|когда|who|whose|which|that)(?![\p{L}])|^\s*(?!будущ|бывш|настоящ|следующ|предыдущ)\p{L}+(?:ш|щ)(?:ий|ая|ее|ие|его|ей|ему|им|ую|их|ими)(?![\p{L}])/iu;
@@ -257,15 +259,15 @@ const ИСТОРИЯ = /^\s*(?:котор\p{L}*|чей|чья|чье|чьё|чь
 // утра», «её брата») красило линию не в тот цвет. Роль ничего не говорит
 // («лидер Регентов») — смотрим следующие части записи, кроме придаточных и
 // оборотов, текста в скобках и в кавычках. цель — имя того, о ком запись.
-export function classifyRelationVisual(label, цель = '') {
+export function classifyRelationVisual(label, цель = '', чья = '') {
   const полная = String(label || '');
   const голова = короткаяПодпись(полная);
-  const тип = типПоСловам(безЧужих(голова, цель));
+  const тип = типПоСловам(безЧужих(голова, цель, чья));
   if (тип !== 'other') return тип;
   const хвост = полная.slice(голова.length).replace(/\([^()]*\)/g, ' ').replace(/«[^«»]*»|"[^"]*"|“[^”]*”/g, ' ');
   for (const часть of хвост.split(/[,;(]/)) {
     if (!часть.trim() || ИСТОРИЯ.test(часть)) continue;
-    const т = типПоСловам(безЧужих(часть, цель));
+    const т = типПоСловам(безЧужих(часть, цель, чья));
     if (т !== 'other') return т;
   }
   return 'other';
@@ -778,7 +780,7 @@ export function buildRelGraphHTML(hudData, uid, дайХоды = null, опци�
       + `<div class="hud-rel-toolbar"><div class="hud-rel-heading"><span class="hud-rel-heading-icon">🕸</span><div><strong>Граф отношений</strong><small>${nodes.length} персонажей · ${edges.length} связей</small></div></div>`
       + кнопкиВида(семья)
       + `<button class="hud-rel-graph-close" type="button" aria-label="Закрыть граф отношений">✕</button></div>`
-      + `<div class="hud-rel-stage hud-rel-own"><div class="hud-rel-svg">${опции.свой}</div><span class="hud-rel-own-more" aria-hidden="true">Нажмите, чтобы открыть целиком</span></div>`
+      + `<div class="hud-rel-stage hud-rel-own"><div class="hud-rel-svg">${опции.свой}</div></div><span class="hud-rel-own-more" aria-hidden="true">Нажмите, чтобы открыть целиком</span>`
       + (семья ? сценаСемьи(семья, опции.рисоватьДрево) : '')
       + `</div></div></div>`;
   }
@@ -1154,6 +1156,13 @@ function centerExpandedRelGraph(graphEl) {
   const viewW = window.innerWidth || document.documentElement.clientWidth || 0;
   const viewH = window.innerHeight || document.documentElement.clientHeight || 0;
 
+  // Высота — по настоящему окну: 100vh на телефоне с разделённым экраном или
+  // открытой клавиатурой бывает больше видимого, и низ графа не пролистывался.
+  const высота = Math.max(200, (viewH - 16) / s);
+  graphEl.style.setProperty('max-height', высота + 'px', 'important');
+  // Сколько остаётся дереву под шапкой: на телефоне оно берёт почти всё (css/misc.css).
+  const шапка = graphEl.querySelector(':scope > .hud-rel-toolbar');
+  graphEl.style.setProperty('--hud-rel-room', Math.round(высота - (шапка ? шапка.offsetHeight : 0) - 4) + 'px');
   set('left', ((viewW / 2 - probe.left) / s) + 'px');
   set('top', ((viewH / 2 - probe.top) / s) + 'px');
   // Панель не масштабируем: зум и панорама живут на svg внутри неё.
@@ -1306,7 +1315,7 @@ export function setRelGraphExpandedState(graphEl, expanded) {
     подогнатьХолст(graphEl, false);
     растянутьСвойВид(graphEl);
     // Снимаем измеренные координаты, иначе они останутся на свёрнутом графе.
-    ['left', 'top', 'transform'].forEach(p => graphEl.style.removeProperty(p));
+    ['left', 'top', 'transform', 'max-height', '--hud-rel-room'].forEach(p => graphEl.style.removeProperty(p));
     graphEl.style.setProperty('--hud-rel-zoom', '1');
     graphEl.dataset.zoom = '1';
     graphEl.dataset.tx = '0';

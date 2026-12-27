@@ -7,7 +7,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+SC:wght@500;600;700&display=swap');
 .hud-mv { --paper: color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, #f9ebd1 91%, var(--hud-accent)), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent);
   --paper-edge: color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, #d8bd8f 80%, var(--hud-accent)), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent);
-  --ink: color-mix(in srgb, #241923 88%, var(--hud-accent));
+  --ink: var(--hud-text-on-light, color-mix(in srgb, #241923 88%, var(--hud-accent)));
   --ink-shade: color-mix(in srgb, #241923 88%, var(--hud-accent));
   --rubric: color-mix(in srgb, var(--hud-accent) 62%, #302023);
   --wax: color-mix(in srgb, var(--hud-accent) 69%, #461a2c);
@@ -29,7 +29,7 @@
 .hud-mv .m-sheet h3 { font-size: calc(clamp(20px, 7cqi, 35px) * var(--hud-fs, 1)); font-weight: 400; line-height: 1.1; }
 .hud-mv .m-sheet h4 { font-size: calc(clamp(16px, 4.5cqi, 24px) * var(--hud-fs, 1)); line-height: 1.15; }
 .hud-mv .m-sheet p { margin-top: .36em; }
-.hud-mv .m-sheet small { display: block; font-size: .76em; line-height: 1.4; }
+.hud-mv .m-sheet small { display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .76em); line-height: 1.4; }
 .hud-mv .m-content { display: grid; gap: 10px; }
 .hud-mv .m-drop::first-letter { float: left; font-size: 2.45em; line-height: .91; margin: .03em .13em 0 0; }
 .hud-mv .m-sheet dl { display: grid; gap: 4px; margin-top: 9px; font-size: .79em; }
@@ -147,7 +147,7 @@
   background: var(--glass-sheen, none), linear-gradient(125deg, color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 68%, color-mix(in srgb, color-mix(in srgb, #271924, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), color-mix(in srgb, color-mix(in srgb, #201620, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)); }
 .hud-mv .c-mail-chest header { display: flex; align-items: center; gap: 9px; color: var(--gold); }
 .hud-mv .c-mail-chest header > span { border: 1px solid var(--gold); padding-inline: 4px; }
-.hud-mv .c-mail-chest .c-letter { padding: 8px; border: 1px solid #efcca055; background: #130d18a0; box-shadow: inset 0 2px 5px #0008; }
+.hud-mv .c-mail-chest .c-letter { padding: 8px; border: 1px solid #efcca055; background: var(--mv-glass); box-shadow: inset 0 2px 5px #0004; }
 .hud-mv .c-letter-slot { display: flex; align-items: center; gap: 8px; padding-right: 11px; }
 .hud-mv .c-letter-slot > span:first-child { flex: none; align-self: stretch; display: grid; place-items: center; width: 25px; border-right: 1px solid #efcca055; color: var(--gold); }
 .hud-mv .c-sealed-charter { background: var(--glass-sheen, none), radial-gradient(ellipse at 50% 0,color-mix(in srgb,color-mix(in srgb, color-mix(in srgb, var(--wax), var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 76%, color-mix(in srgb, color-mix(in srgb, #33262f, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)), color-mix(in srgb, color-mix(in srgb, #251a24, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent)); border: 3px double var(--gold); color: var(--gold); }
@@ -233,7 +233,7 @@
 .hud-mv .m-voice::before { content: '«'; position: absolute; left: 7px; top: 3px; color: var(--gold); font-size: calc(22px * var(--hud-fs, 1)); }
 .hud-mv .m-voice cite { display: block; color: var(--gold); font-size: .82em; margin-top: 5px; }
 .hud-mv .m-events .m-content { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-.hud-mv .m-pennant { padding: 11px 8px 25px; text-align: center; color: var(--hud-text-on-dark, #fff2dc); background: linear-gradient(140deg, var(--wax), #301f2a);
+.hud-mv .m-pennant { padding: 11px 8px 25px; text-align: center; color: var(--hud-text-on-dark, #fff2dc); background: linear-gradient(140deg, color-mix(in srgb, var(--wax) 63%, #301f2a), color-mix(in srgb, var(--wax) 56%, #301f2a));
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 12px), 0 100%);
   border: 2px solid var(--gold); box-shadow: inset 0 0 0 2px #f8d48949; }
 .hud-mv .m-pennant .m-mark { color: var(--gold); font-size: calc(23px * var(--hud-fs, 1)); }
@@ -531,7 +531,7 @@
   .hud-mv .m-events .m-pennant > span { animation: hud-mv-pigment-glow 4s ease-in-out infinite; }
 }
 .hud-mv .c-menologion .c-month-layout { display:block; }
-.hud-mv .m-sheet .hud-cal { min-width:0; color:var(--ink); --ink:color-mix(in srgb,#271b26 88%,var(--hud-accent)); background:var(--vellum); padding:5px; border:1px solid var(--paper-edge); }
+.hud-mv .m-sheet .hud-cal { min-width:0; color:var(--ink); --ink:var(--hud-text-on-light,color-mix(in srgb,#271b26 88%,var(--hud-accent))); background:var(--vellum); padding:5px; border:1px solid var(--paper-edge); }
 .hud-mv .m-sheet .hud-cal-week, .hud-mv .m-sheet .hud-cal-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); text-align:center; gap:1px; }
 .hud-mv .m-sheet .hud-cal-day { min-width:0; padding:2px 0; color:var(--ink); }
 .hud-mv .m-sheet .hud-cal-nav, .hud-mv .m-sheet .hud-cal-day.is-selected { background:var(--rubric); color:var(--paper); }
@@ -569,7 +569,7 @@
 .hud-mv .silk-packet .c-letter-body { padding:10px; margin:0; border-top:1px dashed var(--rubric); }
 .hud-mv .c-town-register { background: var(--glass-sheen, none), repeating-linear-gradient(3deg,color-mix(in srgb, color-mix(in srgb, #34272b, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 0 4px,color-mix(in srgb, color-mix(in srgb, #473036, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 5px 6px,color-mix(in srgb, color-mix(in srgb, #392b31, var(--mv-tone) var(--mv-tone-amt)) var(--mv-alpha), transparent) 7px 13px); border:4px double var(--gold); color:var(--gold); }
 .hud-mv .archive-tube { margin:12px 0; }
-.hud-mv .archive-tube header { position:relative; padding:10px 17px; border-radius:10px; color:#fff1c9; background:linear-gradient(90deg,transparent 0 4px,var(--gold) 5px 7px,transparent 8px calc(100% - 8px),var(--gold) calc(100% - 7px) calc(100% - 5px),transparent calc(100% - 4px)),linear-gradient(var(--ink-shade),var(--folio-green) 30%,#538078 42%,var(--folio-green) 62%,var(--ink-shade)); box-shadow:0 3px 5px #211; }
+.hud-mv .archive-tube header { position:relative; padding:10px 17px; border-radius:10px; color:#fff1c9; background:linear-gradient(90deg,transparent 0 4px,var(--gold) 5px 7px,transparent 8px calc(100% - 8px),var(--gold) calc(100% - 7px) calc(100% - 5px),transparent calc(100% - 4px)),linear-gradient(transparent,#ffffff0d 30%,#ffffff26 42%,#ffffff0d 62%,transparent),var(--mv-glass-b); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent),0 3px 5px #2114; }
 .hud-mv .tube-insert { margin:0 9px; padding:10px; color:var(--ink); background:var(--vellum); box-shadow:inset 0 5px 7px -5px #382127; }
 .hud-mv .tube-insert footer { margin-top:8px; border-top:1px dotted var(--rubric); padding-top:4px; }
 @media (prefers-reduced-motion:no-preference) {
@@ -627,12 +627,12 @@
 .hud-mv .feather, .hud-mv .mirror { flex:none;width:46px;height:55px }
 .hud-mv .feather b { color: var(--rubric-ink, var(--rubric));transform:rotate(-30deg) }
 .hud-mv .feather i { border-radius:100% 0;width:19px;height:43px;color: var(--rubric-ink, var(--rubric)) }
-.hud-mv .arc-mirror details { border:3px double var(--silver);border-radius:42px 42px 7px 7px;background:linear-gradient(115deg,#33465c,#55537455,var(--deep)) }
+.hud-mv .arc-mirror details { border:3px double var(--silver);border-radius:42px 42px 7px 7px;background:linear-gradient(115deg,#ffffff14,transparent 42%),var(--mv-glass) }
 .hud-mv .mirror i { border-radius:50%;width:32px;height:47px }
-.hud-mv .arc-basalt article { display:flow-root;background:linear-gradient(130deg,#495160,#262734 44%,#333d48);border:3px ridge #717782;clip-path:polygon(8px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px) }
+.hud-mv .arc-basalt article { display:flow-root;background:var(--mv-glass);border:3px ridge #717782;clip-path:polygon(8px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px) }
 .hud-mv .basalt b { color:var(--gem) }
 .hud-mv .basalt i { width:24px;height:47px }
-.hud-mv .arc-ribbon article { background:linear-gradient(95deg,#633751,#935b75 45%,#684059);margin-inline:6%;border-block:4px double var(--silver) }
+.hud-mv .arc-ribbon article { background:var(--mv-silk);margin-inline:6%;border-block:4px double var(--silver) }
 .hud-mv .ribbon { height:28px }
 .hud-mv .ribbon b { font-size:calc(24px * var(--hud-fs, 1)) }
 .hud-mv .ribbon i { width:70%;height:1px }
@@ -707,21 +707,21 @@
 .hud-mv .arc-ward article { background:radial-gradient(circle at 8px 7px,var(--silver) 0 1px,transparent 2px),radial-gradient(circle at calc(100% - 8px) 7px,var(--silver) 0 1px,transparent 2px),linear-gradient(120deg,#50647544,transparent);padding-top:15px }
 .hud-mv .arc-well blockquote { border-radius:0 18px 18px 0;border-bottom:1px dotted var(--gem) }
 .hud-mv .arc-well cite { text-align:right }
-.hud-mv .arc-lanterns article { margin-inline:4px;padding-bottom:18px;border-bottom:0;clip-path:polygon(0 0,100% 0,100% 94%,50% 100%,0 94%);background:linear-gradient(95deg,#714561,#543953 55%,#33405b) }
+.hud-mv .arc-lanterns article { margin-inline:4px;padding-bottom:18px;border-bottom:0;clip-path:polygon(0 0,100% 0,100% 94%,50% 100%,0 94%);background:var(--glass-sheen, none),linear-gradient(95deg,color-mix(in srgb,color-mix(in srgb,var(--hud-accent) 46%,#432440) calc(var(--hud-sheet-b) + 14%),transparent),color-mix(in srgb,color-mix(in srgb,var(--hud-accent) 36%,#432440) var(--hud-sheet-b),transparent)) }
 .hud-mv .arc-orbits .hud-cal { border:4px double #977950;box-shadow:inset 0 0 9px #88774566 }
 .hud-mv .arc-orbits .hud-cal .is-today b { border-radius:50%;outline:1px solid currentColor;outline-offset:1px }
 .hud-mv .arc-tide .hud-cal { border-radius:14px 14px 4px 4px;border-top:3px double #718e95;background:linear-gradient(160deg,#d1dfd2,var(--paper) 70%) }
 .hud-mv .arc-tide .hud-cal .is-selected { border-radius:45% 45% 50% 50% }
-.hud-mv .arc-roots article { position:relative;padding-bottom:20px;background:repeating-linear-gradient(12deg,transparent 0 5px,#b5cb8610 6px,transparent 7px),linear-gradient(110deg,#273e32,#203030) }
+.hud-mv .arc-roots article { position:relative;padding-bottom:20px;background:repeating-linear-gradient(12deg,transparent 0 5px,#b5cb8610 6px,transparent 7px),var(--mv-glass) }
 .hud-mv .arc-roots article::after { content:'';position:absolute;bottom:5px;left:12px;right:12px;height:7px;background:repeating-linear-gradient(35deg,transparent 0 5px,#87a57a 6px,transparent 7px) left / 12px 100%;border-bottom:1px solid #87a57a }
-.hud-mv .arc-spectral article { position:relative;box-shadow:3px 3px #514863,5px 5px var(--deep);background-color:#424057 }
+.hud-mv .arc-spectral article { position:relative;box-shadow:3px 3px color-mix(in srgb,var(--hud-accent) 42%,#514863),5px 5px var(--deep);background-color:var(--mv-glass) }
 .hud-mv .arc-spectral footer { margin-top:10px;padding-top:4px;border-top:1px dashed #c4aad2 }
 .hud-mv .arc-feather details { border:0;border-left:5px double var(--rubric);box-shadow:1px 2px #b2a180,3px 4px #2d283c;background:linear-gradient(160deg,transparent 49.4%,#79633f33 50%,transparent 50.6%),var(--vellum) }
 .hud-mv .arc-mirror details { box-shadow:inset 0 0 0 2px #272536,inset 0 0 0 3px #ad9f9699 }
 .hud-mv .arc-mirror summary { background:linear-gradient(116deg,transparent 27%,#d3e9f41a 36%,transparent 40%);border-radius:inherit }
-.hud-mv .arc-basalt article { box-shadow:inset 0 -6px 8px #10182799;background:linear-gradient(135deg,transparent 67%,#9fabc329 67.5%,transparent 68%),linear-gradient(110deg,#4c5666,#262936 54%,#3e4753) }
-.hud-mv .arc-ribbon article { position:relative;padding-inline:15px;border-inline:3px double #dec09b;border-radius:3px 3px 20% 4%;box-shadow:2px 4px 5px #17132688 }
-.hud-mv .arc-amber figure { border:2px ridge #ac875a;background:radial-gradient(ellipse at 17% 45%,#be855440,transparent 56%),repeating-linear-gradient(8deg,#4c342d 0 3px,#563d34 4px,#49332f 6px);box-shadow:inset 0 0 8px #251f29 }
+.hud-mv .arc-basalt article { box-shadow:inset 0 -6px 8px #10182755;background:var(--mv-crack) right 0 bottom 0 / 66px 80px no-repeat,linear-gradient(135deg,transparent 67%,#9fabc329 67.5%,transparent 68%),var(--mv-glass) }
+.hud-mv .arc-ribbon article { position:relative;padding-inline:15px;border-inline:3px double #dec09b;border-radius:3px 3px 40px 10px;box-shadow:2px 4px 5px #17132688 }
+.hud-mv .arc-amber figure { border:2px ridge #ac875a;background:radial-gradient(ellipse at 17% 45%,#be855440,transparent 56%),repeating-linear-gradient(8deg,transparent 0 3px,#ffd9a00d 4px,transparent 6px),var(--mv-glass);box-shadow:inset 0 0 8px #251f2966 }
 .hud-mv .arc-chain figure { border-bottom:0;border-radius:8px;background:linear-gradient(90deg,#34435688,transparent) }
 .hud-mv .arc-chain figcaption { border-bottom:1px dotted var(--silver);padding-bottom:6px }
 @media(prefers-reduced-motion:no-preference) {
@@ -874,8 +874,7 @@
 /* Тон фона: на тёмных темах листы темнее и прозрачнее, на светлых — светлее.
    --mv-tone — к чему подмешивать, --mv-alpha — сколько остаётся от фона. */
 .hud-mv { --mv-tone: #0b0910; --mv-tone-amt: 12%; --mv-alpha: var(--hud-card-inner-alpha, 62%);
-  /* Тёмный по замыслу лист на светлой теме: прозрачность та же, но не ниже 88% —
-     иначе светлые буквы на нём тонут. */
+  /* Доска объявлений глашатая и трактир (.hud-wl, .hud-ed) на светлой теме: чуть плотнее, буквы там светлые. */
   --mv-dark-alpha: max(var(--hud-card-inner-alpha, 62%), 88%); }
 /* Фон листа — как у остальных плашек: та же прозрачность (--hud-card-inner-alpha)
    и размытие того, что под ним (--hud-blur-intensity). Подложку секции Мира
@@ -892,7 +891,7 @@
   --vellum: radial-gradient(ellipse at 35% 20%, color-mix(in srgb, var(--hud-accent) 18%, #ffe6bc1c), transparent 73%),
     repeating-linear-gradient(105deg, transparent 0 3px, #ffe3b207 4px, transparent 6px),
     linear-gradient(140deg, var(--paper), var(--paper-edge) 205%);
-  --ink: color-mix(in srgb, #f6ead8 92%, var(--hud-accent));
+  --ink: var(--hud-text-on-dark, color-mix(in srgb, #f6ead8 92%, var(--hud-accent)));
   --rubric: color-mix(in srgb, var(--hud-accent) 58%, #1c0f15);
   --rubric-ink: color-mix(in srgb, var(--hud-accent) 28%, #fbe1d2);
   --folio-blue-ink: color-mix(in srgb, #c3e3f2 90%, var(--hud-accent));
@@ -902,24 +901,16 @@
    (у светлого акцента она выходила бледной). На тёмном листе реестра — светлые. */
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv { --rubric-ink: color-mix(in srgb, var(--hud-accent) 45%, #1e1013);
   --folio-blue-ink: color-mix(in srgb, #173f52 86%, var(--hud-accent)); --folio-green-ink: color-mix(in srgb, #174a3b 86%, var(--hud-accent)); }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .c-town-register { --folio-green-ink: color-mix(in srgb, #a8dcc4 86%, var(--hud-accent)); }
-/* Стекло календаря на светлом листе плотнее: сквозь него просвечивал пергамент. */
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-sheet:not(.arc-sheet) .hud-cal { background: linear-gradient(155deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 20%, #1d1526) 94%, transparent), color-mix(in srgb, #140e1a 92%, transparent) 60%, color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 16%, #1d1526) 93%, transparent)); }
 /* Пилюли на тёмном листе: тон смешан с белым, а не с полупрозрачным фоном. */
 .hud-mv:not(:is(.hud-scheme-light, .hud-kinds-light) *) .m-sheet :is(small, b, dt, span).m-pill { color: color-mix(in srgb, var(--pill) 38%, #fff); }
 /* Основание пилюли тёмное: сквозь полупрозрачное письмо просвечивала рамка. У чар — своё свечение. */
 .hud-mv:not(:is(.hud-scheme-light, .hud-kinds-light) *) .m-sheet:not(.arc-sheet) :is(small, b, dt, span).m-pill {
   background: linear-gradient(180deg, color-mix(in srgb, var(--pill) 24%, #120b0fd9), color-mix(in srgb, var(--pill) 12%, #120b0fd9)); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv { --mv-tone: #fffaf2; --mv-tone-amt: 12%; --mv-alpha: var(--hud-card-inner-alpha, 62%); }
-/* Тёмные по замыслу листы (ларец, свеча, лунное колесо, гербовник, пересуды, чары…)
-   на светлых темах остаются тёмными и плотнее: светлый тон делал их сиреневато-
-   бежевыми, и светлые буквы на них пропадали. */
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv :is(.c-lunar-wheel, .c-candle-note, .c-folded-letters, .c-mail-chest, .c-sealed-charter, .c-town-register, .c-tied-tags, .c-memory-locket, .m-factions, .m-comments, .m-city, .m-meanwhile, .arc-sheet, .tavern-board) { --mv-tone: #0b0910; --mv-alpha: var(--mv-dark-alpha); }
 /* Лист дня в календаре — тёмное стекло, как сам календарь: бумага эпохи
    (era-medieval.css) на светлых темах светлая, а буквы календаря светлые. */
-.hud-mv .hud-cal .hud-cal-sheet { background: linear-gradient(160deg, color-mix(in srgb, var(--hud-accent) 10%, #ffffff12), #00000026) !important; }
+.hud-mv .hud-cal .hud-cal-sheet { background: var(--mv-glass) !important; }
 .hud-mv .c-roller-scroll > h3 { color: var(--gold); text-shadow: 0 1px 2px #0008; }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv :is(.c-folded-letters, .m-factions) { --mv-tone-amt: 34%; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .c-roller-scroll > h3 { color: var(--rubric-ink, var(--rubric)); text-shadow: none; }
 
 /* ── Буквы и пилюли: общая типографика старины и чар ──────────────────────────
@@ -1632,23 +1623,17 @@
 .hud-mv { --mv-lift: color-mix(in srgb, var(--paper) 55%, transparent); }
 .hud-mv .m-sheet :is(.m-proclamation, .m-scene, .m-decree, .c-notebook-page, .c-loose-note, .silk-packet, .c-hanging, .tube-insert, .c-rolled-doc, .c-tied-tag, figure.c-herbarium, .arc-feather details) { background-color: var(--mv-lift); }
 .hud-mv .m-sheet .m-voice { background-color: color-mix(in srgb, #100b11 calc(25% + var(--mv-alpha) * .3), transparent); }
-.hud-mv .m-sheet.c-mail-chest .c-letter { background-color: #130d18b8; }
 /* Подпись «Весть принёс:» и подвал приходского календаря на светлом листе — плотнее. */
 .hud-mv .m-sheet .hud-news-by, .hud-mv .m-sheet .hud-news-by > i { opacity: 1; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .c-parish-calendar footer { color: color-mix(in srgb, var(--rubric-ink) 80%, #000); }
-/* Тёмный по замыслу лист на светлой теме: пилюли как на тёмных темах — светлые буквы
-   на тёмном основании (сквозь полупрозрачный лист просвечивала светлая карточка). */
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv :is(.c-lunar-wheel, .c-candle-note, .c-folded-letters, .c-mail-chest, .c-sealed-charter, .c-town-register, .c-tied-tags, .c-memory-locket, .m-factions, .m-comments, .m-city, .m-meanwhile, .tavern-board) :is(small, b, dt, span).m-pill {
-  color: color-mix(in srgb, var(--pill) 30%, #fff); background: linear-gradient(180deg, color-mix(in srgb, var(--pill) 24%, #120b0fe6), color-mix(in srgb, var(--pill) 12%, #120b0fe6)); }
-
 /* Лунное колесо: название фазы — под кругом, а не поверх диска; сама луна крупнее. */
 .hud-mv .c-lunar-wheel .c-orrery { margin-block: 12px 10px; }
 .hud-mv .c-lunar-wheel .c-orrery .m-moon { width: 40%; max-width: 58px; }
 .hud-mv .c-lunar-wheel > b.c-moon-name.c-moon-name { display: block; margin: 0 0 12px; text-align: center; text-wrap: balance;
   font: 700 calc(17px * var(--hud-fs, 1))/1.2 var(--mv-f-head); color: color-mix(in srgb, var(--gold) 60%, #fff); }
 /* Красные подписи недели и «Скоро» на тёмном стекле календаря — светлее: рубрика рассчитана на бумагу. */
-.hud-mv .m-sheet .hud-cal :is(.hud-cal-week span, .hud-cal-soon-head) { color: color-mix(in srgb, var(--hud-accent) 45%, #ffe4d2) !important; }
-.hud-mv .m-sheet .hud-cal .hud-cal-day.is-weekend:not(.is-today) b { color: color-mix(in srgb, var(--hud-accent) 50%, #ffd9cf); }
+.hud-mv .m-sheet .hud-cal :is(.hud-cal-week span, .hud-cal-soon-head) { color: color-mix(in srgb, var(--hud-accent) 26%, #ffeee2) !important; }
+.hud-mv .m-sheet .hud-cal .hud-cal-day.is-weekend:not(.is-today) b { color: color-mix(in srgb, var(--hud-accent) 38%, #ffe6dd); }
 .hud-mv .c-rolled-doc footer > span:not(.m-mark) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; }
 .hud-mv .c-rolled-doc footer > span > .m-pill { margin: 0; }
 .hud-mv .m-sheet .hud-cal .hud-cal-nav { color: color-mix(in srgb, var(--hud-accent) 45%, #ffe4d2) !important; }
@@ -1727,3 +1712,167 @@
 /* Статус на цветном свитке: красный по розовому не читался — тёмная подложка, как на старинных пилюлях. */
 .hud-mv .arc-ribbon :is(small, b, dt, span).m-pill { color: color-mix(in srgb, var(--pill) 30%, #fff);
   background: linear-gradient(180deg, color-mix(in srgb, var(--pill) 22%, #1a0f18e6), color-mix(in srgb, var(--pill) 12%, #1a0f18e6)); }
+
+/* ── Шкатулка: стекло в цвет темы, подписи-пилюли, абзацы ─────────────────────────
+   Фон карточек записей — цвет темы, плотность за ползунком «Плашки» (--hud-sheet-*,
+   base.css); камень, янтарь, зелень и бумага остались рисунком и рамкой. */
+.hud-mv { --mv-glass-c: color-mix(in srgb, var(--hud-accent) 34%, var(--hud-card-inner-color, #1c161b));
+  --mv-glass: color-mix(in srgb, var(--mv-glass-c) var(--hud-sheet-a, 15%), transparent);
+  --mv-glass-b: color-mix(in srgb, var(--mv-glass-c) var(--hud-sheet-b, 24%), transparent);
+  --mv-silk: linear-gradient(95deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 40%, #633751) calc(var(--hud-sheet-b, 24%) + 10%), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 40%, #935b75) calc(var(--hud-sheet-b, 24%) + 10%), transparent) 45%, color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 40%, #684059) calc(var(--hud-sheet-b, 24%) + 10%), transparent));
+  --mv-crack: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 90' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='matrix(1 0 0 -1 0 90)'%3E%3Cg stroke='%23c3cbdb' stroke-opacity='.34'%3E%3Cpath d='M73 4 58 15l-4 13-13 6 3 12-10 9 2 13-9 8M54 28l12 7-1 9 8 5M44 46l11 6 2 10M34 55l-13-3-7 6'/%3E%3C/g%3E%3Cg stroke='%23070a12' stroke-opacity='.5' transform='translate(1 1.400)'%3E%3Cpath d='M73 4 58 15l-4 13-13 6 3 12-10 9 2 13-9 8M54 28l12 7-1 9 8 5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+/* Подпись — пилюля своего цвета; на тёмном листе светлой темы цвета как на тёмной. */
+.hud-mv .m-sheet .hud-kp { font: 700 max(11px, calc(12px * var(--hud-fs, 1)))/1.35 var(--mv-f-body); letter-spacing: .01em; margin: 0; }
+/* Основание пилюли тёмное: на розовом шёлке и сланце цветные буквы иначе тонули. */
+.hud-mv:not(:is(.hud-scheme-light, .hud-kinds-light) *) .m-sheet .hud-kp { color: color-mix(in srgb, var(--kc) 58%, #fff); background: color-mix(in srgb, var(--kc) 24%, color-mix(in srgb, #1a1216 62%, transparent)); }
+/* Под подписью на светлом листе — своя светлая подложка. */
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-sheet .hud-kp { background: color-mix(in srgb, var(--kc) 13%, #fffaf3); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-sheet .m-fact.is-warn { background: color-mix(in srgb, color-mix(in srgb, var(--hud-k-red) 12%, #fffaf3) 58%, transparent); }
+/* «От», «Кому» — пилюля и имя рядом; длинное имя уходит под пилюлю целиком. */
+.hud-mv .m-sheet .m-who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; min-width: 0; margin: 5px 0; color: inherit; text-align: start; }
+.hud-mv .m-sheet .m-who > .hud-kp { flex: none; }
+.hud-mv .m-sheet .m-tags + .m-who { margin-top: 9px; }
+.hud-mv .m-sheet summary .m-who > .hud-kp { min-width: 4.1em; justify-content: center; }
+/* Основа — самое длинное слово имени: не влезло рядом с пилюлей — имя целиком уходит под неё, а не рвётся по букве. */
+.hud-mv .m-sheet .m-who > b { flex: 1 1 min-content; min-width: 0; font-family: var(--mv-f-head); font-weight: 700; font-size: 1.1em; line-height: 1.2; overflow-wrap: break-word; }
+.hud-mv .c-route > .m-who { color: var(--folio-blue-ink, var(--folio-blue)); }
+.hud-mv .c-route > .c-route-to { align-self: center; }
+@container hud-cask (max-width: 370px) {
+  .hud-mv.hud-mv .c-route > .m-who:first-child { grid-column: 1 / -1; }
+}
+
+/* Рассказ — абзацами по левому краю. */
+.hud-mv .m-sheet p.m-par { margin: 0; text-align: start; text-wrap: pretty; overflow-wrap: break-word; }
+.hud-mv .m-sheet p.m-par + p.m-par { margin-top: .75em; }
+.hud-mv .m-sheet :is(h4 + p.m-par, h4 + .m-paper, header + .m-paper) { margin-top: .5em; }
+
+/* Подпись на своей строке, под ней текст; между частями тонкая черта. */
+.hud-mv .m-sheet .m-fact { clear: both; margin-top: 10px; padding-top: 9px; text-align: start; overflow-wrap: break-word;
+  border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+.hud-mv .m-sheet .m-fact > p { margin: 4px 0 0; }
+.hud-mv .m-sheet .m-paper > .m-fact:first-child { margin-top: 4px; padding-top: 0; border-top: 0; }
+.hud-mv .m-sheet .m-facts { margin-top: 14px; font-size: .92em; }
+/* Предупреждение — отдельной плашкой с красной кромкой. */
+.hud-mv .m-sheet .m-fact.is-warn { margin-top: 12px; padding: 8px 10px 9px; border: 1px solid color-mix(in srgb, var(--hud-k-red) 48%, transparent); border-inline-start-width: 3px; border-radius: 4px;
+  background: color-mix(in srgb, var(--hud-k-red) 11%, transparent); font-weight: 600; }
+.hud-mv .m-sheet :is(.c-hanging, .tube-insert, .c-rolled-doc, .arc-basalt > article, .arc-ribbon > article) > footer { clear: both; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 5px 10px; margin-top: 11px; padding-top: 8px; font-size: 1em;
+  border-top: 1px solid color-mix(in srgb, currentColor 34%, transparent); }
+.hud-mv .m-sheet footer > .m-who { margin: 0; flex: 0 1 auto; }
+.hud-mv .m-sheet .c-hanging > footer { padding-bottom: 12px; }
+.hud-mv .m-sheet .c-rolled-doc > footer { flex-wrap: nowrap; }
+.hud-mv .m-sheet .c-rolled-doc > footer > span:not(.m-mark) { flex: 1 1 0; min-width: 0; }
+
+/* Памятка: кто подарил — под чертой, подписью. */
+.hud-mv .m-sheet .m-sign { clear: both; display: block; margin: 12px 0 0; padding: 8px 0 0; text-align: start; font-size: 1em;
+  border-top: 1px solid color-mix(in srgb, currentColor 34%, transparent); }
+.hud-mv .m-sheet .m-sign > .m-who { margin: 0; }
+.hud-mv .m-sheet :is(.c-locket, figure.c-herbarium) { align-items: start; }
+.hud-mv .arc-chain figcaption { border-bottom: 0; padding-bottom: 0; }
+/* Записи чародейского листа — своей лентой: затухание и «Ещё» касаются её, а рамка листа цела. */
+.hud-mv .arc-sheet > .arc-list { min-width: 0; }
+/* Узкий телефон: длинные слова вестей («Реставраторы») влезают целиком. */
+@container (max-width: 260px) { .hud-mv .arc-sheet > .arc-list > article { padding-inline: 8px 3px; } }
+/* ── Записи на листе: у каждой своё цветное стекло ─────────────────────────────────
+   --mv-t — оттенок записи (по умолчанию акцент темы). Тона смешаны с акцентом, плотность
+   за ползунком «Плашки», но всегда заметнее самого листа: запись отделена и цветом. */
+.hud-mv { --mv-t1: color-mix(in srgb, var(--hud-accent) 74%, #b0486a); --mv-t2: color-mix(in srgb, var(--hud-accent) 26%, #5b78d8);
+  --mv-t3: color-mix(in srgb, var(--hud-accent) 26%, #3f9d86); --mv-t4: color-mix(in srgb, var(--hud-accent) 26%, #cf9238); --mv-t5: color-mix(in srgb, var(--hud-accent) 30%, #8f62cf);
+  --mv-base: var(--hud-card-inner-color, #1c161b); --mv-part: 46%; }
+.hud-mv .m-sheet :is(.c-letter, .archive-tube, .c-tied-tag, .c-locket, .c-loose-note, .silk-packet, .m-pennant, article, details, figure) {
+  --mv-plate: color-mix(in srgb, color-mix(in srgb, var(--mv-t, var(--mv-t1)) var(--mv-part), var(--mv-base)) calc(24% + var(--hud-card-inner-alpha, 15%) * .55), transparent);
+  --mv-plate-2: color-mix(in srgb, color-mix(in srgb, var(--mv-u, var(--mv-t, var(--mv-t1))) var(--mv-part), var(--mv-base)) calc(24% + var(--hud-card-inner-alpha, 15%) * .55), transparent); }
+.hud-mv :is(.c-mail-chest, .c-folded-letters, .c-tied-tags) :nth-child(4n+2 of .c-letter, .silk-packet, .c-tied-tag) { --mv-t: var(--mv-t2); }
+.hud-mv :is(.c-mail-chest, .c-folded-letters, .c-tied-tags) :nth-child(4n+3 of .c-letter, .silk-packet, .c-tied-tag) { --mv-t: var(--mv-t4); }
+.hud-mv :is(.c-mail-chest, .c-folded-letters, .c-tied-tags) :nth-child(4n of .c-letter, .silk-packet, .c-tied-tag) { --mv-t: var(--mv-t3); }
+.hud-mv .c-town-register :nth-child(3n+1 of .archive-tube) { --mv-t: var(--mv-t3); }
+.hud-mv .c-town-register :nth-child(3n+2 of .archive-tube) { --mv-t: var(--mv-t4); }
+.hud-mv .c-town-register :nth-child(3n of .archive-tube) { --mv-t: var(--mv-t2); }
+.hud-mv .m-sheet.c-mail-chest .c-letter { background: linear-gradient(100deg, var(--mv-plate), color-mix(in srgb, var(--mv-plate) 62%, transparent)); border-color: color-mix(in srgb, var(--mv-t, var(--mv-t1)) 52%, var(--gold)); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--mv-t, var(--mv-t1)) 78%, var(--gold)), inset 0 2px 5px #0003; }
+.hud-mv .m-sheet .archive-tube header { background: linear-gradient(90deg, transparent 0 4px, var(--gold) 5px 7px, transparent 8px calc(100% - 8px), var(--gold) calc(100% - 7px) calc(100% - 5px), transparent calc(100% - 4px)), linear-gradient(transparent, #ffffff0d 30%, #ffffff30 42%, #ffffff0d 62%, transparent), linear-gradient(var(--mv-plate), var(--mv-plate)), linear-gradient(var(--mv-plate), var(--mv-plate)); }
+.hud-mv .m-sheet .archive-tube .tube-insert { background: var(--mv-plate); border: 1px solid color-mix(in srgb, var(--mv-t) 42%, transparent); border-top: 0; }
+/* Зеркало: два цвета из темы, по диагонали. Корни, призрачные записи, базальт, янтарь, цепь — каждый своего тона. */
+.hud-mv .m-sheet.arc-mirror details { --mv-t: color-mix(in srgb, var(--hud-accent) 8%, #4a74c8); --mv-u: var(--hud-accent); --mv-part: 64%; background: linear-gradient(115deg, #ffffff14, transparent 42%), linear-gradient(125deg, var(--mv-plate), var(--mv-plate-2) 78%); }
+.hud-mv .m-sheet.arc-mirror details:nth-child(even) { --mv-t: var(--hud-accent); --mv-u: color-mix(in srgb, var(--hud-accent) 8%, #4a74c8); }
+.hud-mv .arc-roots article { --mv-t: color-mix(in srgb, var(--hud-accent) 16%, #58a06a); }
+.hud-mv .arc-spectral article { --mv-t: var(--mv-t5); }
+.hud-mv .arc-basalt article { --mv-t: color-mix(in srgb, var(--hud-accent) 14%, #6d8cc0); --mv-u: color-mix(in srgb, var(--hud-accent) 30%, #6a6c92); }
+.hud-mv .arc-amber figure { --mv-t: color-mix(in srgb, var(--hud-accent) 14%, #d08a34); }
+.hud-mv .arc-chain figure { --mv-t: color-mix(in srgb, var(--hud-accent) 18%, #5a8fc4); --mv-u: var(--mv-t5); }
+.hud-mv .m-sheet.arc-roots article { background: repeating-linear-gradient(12deg, transparent 0 5px, #b5cb8614 6px, transparent 7px), linear-gradient(110deg, var(--mv-plate), color-mix(in srgb, var(--mv-plate) 70%, transparent)); }
+.hud-mv .m-sheet.arc-spectral article { background: repeating-linear-gradient(0deg, transparent 0 21px, color-mix(in srgb, var(--gem) 20%, transparent) 22px), linear-gradient(110deg, var(--mv-plate), color-mix(in srgb, var(--mv-plate) 70%, transparent)); }
+.hud-mv .m-sheet.arc-basalt article { background: var(--mv-crack) right 0 bottom 0 / 66px 80px no-repeat, linear-gradient(135deg, transparent 67%, #9fabc329 67.5%, transparent 68%), linear-gradient(110deg, var(--mv-plate), var(--mv-plate-2)); }
+.hud-mv .m-sheet.arc-amber figure { background: radial-gradient(ellipse at 17% 45%, #e0a05040, transparent 56%), repeating-linear-gradient(8deg, transparent 0 3px, #ffd9a00d 4px, transparent 6px), linear-gradient(var(--mv-plate), var(--mv-plate)); }
+.hud-mv .m-sheet.arc-chain figure { background: linear-gradient(110deg, var(--mv-plate), color-mix(in srgb, var(--mv-plate-2) 76%, transparent)); }
+.hud-mv .m-sheet .c-locket { padding: 10px; border: 1px solid color-mix(in srgb, var(--mv-t, var(--mv-t1)) 45%, var(--gold)); border-radius: 12px; background: linear-gradient(110deg, var(--mv-plate), color-mix(in srgb, var(--mv-plate) 64%, transparent)); }
+.hud-mv .c-memory-locket :nth-child(even of .c-locket) { --mv-t: var(--mv-t4); }
+.hud-mv .m-sheet:is(.c-tied-tags, .c-folded-letters) :is(.c-tied-tag, .silk-packet) { background-image: linear-gradient(110deg, var(--mv-plate), color-mix(in srgb, var(--mv-plate) 60%, transparent)); border: 1px solid color-mix(in srgb, var(--mv-t, var(--mv-t1)) 45%, transparent); }
+/* Праздники: переливы ткани — из двух цветов темы. */
+.hud-mv .m-sheet .m-pennant { --mv-part: 72%; --mv-t: var(--hud-accent); --mv-u: color-mix(in srgb, var(--hud-accent) 18%, #4b2f74); background: var(--glass-sheen, none), repeating-linear-gradient(90deg, #ffe9c70d 0 1px, transparent 1px 4px), linear-gradient(100deg, var(--mv-plate), var(--mv-plate-2) 72%); }
+.hud-mv .m-sheet.arc-lanterns article { --mv-part: 68%; --mv-t: var(--hud-accent); --mv-u: color-mix(in srgb, var(--hud-accent) 8%, #3f63c4); background: var(--glass-sheen, none), linear-gradient(95deg, var(--mv-plate), var(--mv-plate-2) 88%); }
+
+/* Пилюли чар — на тёмном основании, рубрика тёмных листов светлее, шёлк глубже: буквы на них читаются. */
+.hud-mv:not(:is(.hud-scheme-light, .hud-kinds-light) *) .arc-sheet :is(small, b, dt, span).m-pill { color: color-mix(in srgb, var(--pill) 34%, #fff); background: linear-gradient(180deg, color-mix(in srgb, var(--pill) 28%, #120b0fd9), color-mix(in srgb, var(--pill) 16%, #120b0fd9)); }
+.hud-mv:not(:is(.hud-scheme-light, .hud-kinds-light) *) { --rubric-ink: color-mix(in srgb, var(--hud-accent) 14%, #fff0e4);
+  --mv-silk: linear-gradient(95deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 34%, #4d2340) calc(var(--hud-sheet-b, 24%) + 24%), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 34%, #6d3f58) calc(var(--hud-sheet-b, 24%) + 24%), transparent) 45%, color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 34%, #50294a) calc(var(--hud-sheet-b, 24%) + 24%), transparent)); }
+.hud-mv:not(:is(.hud-scheme-light, .hud-kinds-light) *) { --mv-od: var(--hud-text-on-dark, #fff4ea); }
+.hud-mv:not(:is(.hud-scheme-light, .hud-kinds-light) *) .arc-ribbon { --hud-text-on-dark: var(--mv-od); }
+.hud-mv:not(:is(.hud-scheme-light, .hud-kinds-light) *) :is(.c-candle-note, .c-mail-chest) > header h3 { color: color-mix(in srgb, var(--hud-accent) 14%, #fff0d8); }
+/* Календарь: стекло в цвет темы, части — день, месяц, «Скоро» — каждая своего оттенка. */
+.hud-mv:not(:is(.hud-scheme-light, .hud-kinds-light) *) .m-sheet .hud-cal { --ink-red: color-mix(in srgb, var(--hud-accent) 26%, #fff); }
+.hud-mv:not(:is(.hud-scheme-light, .hud-kinds-light) *) .m-sheet.m-sheet .hud-cal .hud-cal-day.is-past b { color: color-mix(in srgb, currentColor 88%, #8a7f8a); }
+.hud-mv:not(:is(.hud-scheme-light, .hud-kinds-light) *) .m-sheet.m-sheet .hud-cal :is(.hud-cal-soon-more, .hud-cal-who, .hud-cal-soon-when small, .hud-cal-almanac > b) { color: color-mix(in srgb, currentColor 92%, #8a7f8a); }
+.hud-mv:not(:is(.hud-scheme-light, .hud-kinds-light) *) :is(.c-menologion, .c-parish-calendar).m-sheet { --hud-text-on-dark: #fffaf0; --mv-base: #22141c; color: #fffaf0; }
+.hud-mv .m-sheet.m-sheet .hud-cal { --cal: color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 26%, var(--mv-base)) calc(20% + var(--hud-card-inner-alpha, 15%) * .5), transparent); background: linear-gradient(155deg, var(--cal), color-mix(in srgb, var(--cal) 70%, transparent)); }
+.hud-mv .m-sheet .hud-cal .hud-cal-sheet { background: linear-gradient(150deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 52%, var(--mv-base)) calc(22% + var(--hud-card-inner-alpha, 15%) * .5), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 34%, var(--mv-base)) calc(18% + var(--hud-card-inner-alpha, 15%) * .4), transparent)) !important; }
+.hud-mv .m-sheet .hud-cal .hud-cal-soon { background: linear-gradient(150deg, color-mix(in srgb, color-mix(in srgb, var(--mv-t2) 50%, var(--mv-base)) calc(22% + var(--hud-card-inner-alpha, 15%) * .5), transparent), color-mix(in srgb, color-mix(in srgb, var(--mv-t5) 34%, var(--mv-base)) calc(18% + var(--hud-card-inner-alpha, 15%) * .4), transparent)); border-color: color-mix(in srgb, var(--mv-t2) 50%, transparent); }
+.hud-mv .m-sheet .hud-cal .hud-cal-almanac { background: color-mix(in srgb, color-mix(in srgb, var(--mv-t4) 46%, var(--mv-base)) calc(22% + var(--hud-card-inner-alpha, 15%) * .5), transparent); border-color: color-mix(in srgb, var(--mv-t4) 54%, transparent); }
+
+/* ── Светлые темы: все листы — светлое стекло с тёмными буквами ───────────────────
+   Прозрачность та же, что на тёмных (--hud-card-inner-alpha). Рисунки (луна, небо,
+   ярмарка, долина) остаются со своими красками. */
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv { --mv-base: #fff6ee; --mv-part: 40%; --mv-glass-c: color-mix(in srgb, var(--hud-accent) 22%, #fff4ec);
+  --mv-lite-ink: var(--hud-text-on-light, color-mix(in srgb, #2b1722 90%, var(--hud-accent))); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv :is(.c-lunar-wheel, .c-candle-note, .c-folded-letters, .c-mail-chest, .c-sealed-charter, .c-town-register, .c-tied-tags, .c-memory-locket, .m-factions, .m-comments, .m-city, .m-meanwhile, .arc-sheet) {
+  --mv-tone: color-mix(in srgb, var(--hud-accent) 12%, #fff5ea); --mv-tone-amt: 80%;
+  --hud-text-on-dark: var(--mv-lite-ink); --gold: color-mix(in srgb, var(--hud-accent) 14%, #57350a); --silver: color-mix(in srgb, var(--hud-accent) 26%, #3a2846); color: var(--mv-lite-ink); box-shadow: 0 6px 16px #6b456026, var(--glass-plate, 0 0 0 0 transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .arc-sheet { box-shadow: inset 0 0 18px color-mix(in srgb, var(--hud-accent) 14%, transparent), var(--glass-plate, 0 0 0 0 transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .c-tied-tags { background: var(--glass-sheen, none), repeating-linear-gradient(103deg, #7a4a2010 0 1px, transparent 2px 6px), linear-gradient(155deg, color-mix(in srgb, color-mix(in srgb, var(--wax) 22%, var(--mv-tone)) var(--mv-alpha), transparent), color-mix(in srgb, var(--mv-tone) var(--mv-alpha), transparent)); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv :is(.c-candle-note, .c-folded-letters, .c-tied-tags) h3, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .c-lunar-wheel > b.c-moon-name.c-moon-name { color: var(--gold); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .archive-tube header { color: var(--mv-lite-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mv-t) 40%, transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-voice { background-color: color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 16%, #fff6ee) calc(30% + var(--mv-alpha) * .5), transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv :is(.arc-mirror details, .arc-mirror summary) { box-shadow: none; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .arc-ribbon article { background: linear-gradient(95deg, var(--mv-plate), color-mix(in srgb, var(--mv-plate) 60%, transparent) 45%, var(--mv-plate)); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-sheet .hud-cal { --hud-text-on-dark: var(--mv-lite-ink); color: var(--mv-lite-ink); border-color: color-mix(in srgb, var(--hud-accent) 34%, transparent); box-shadow: inset 0 1px 0 #ffffffb0, 0 4px 12px #6b45601f; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-sheet .hud-cal .hud-cal-almanac > b { color: var(--rubric-ink); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-sheet .hud-cal :is(.hud-cal-day.is-today b, .hud-cal-ev-time, .hud-cal-week span, .hud-cal-soon-head, .hud-cal-nav) { color: var(--rubric-ink) !important; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-sheet .hud-cal :is(.hud-cal-day.is-weekend:not(.is-today) b, .hud-cal-head::first-letter, .hud-cal-count, .hud-cal-count b) { color: var(--rubric-ink); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-sheet .hud-cal .hud-cal-head::first-letter { color: var(--rubric-ink); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-sheet .hud-cal .hud-cal-head { color: var(--mv-lite-ink); text-shadow: none; background: radial-gradient(ellipse 50% 50% at 50% 55%, color-mix(in srgb, var(--hud-accent) 26%, transparent), transparent 100%); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-sheet .hud-cal :is(.hud-cal-day.has-ev b, .hud-almanac-moon) { color: var(--mv-lite-ink); }
+/* Рисунки, луна и медальоны — со своими красками: бронза и серебро листа их не трогают. */
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv :is(.c-orrery, .c-candle, .c-locket-lid, .m-seal, .c-mail-lock, .arc-panorama, .arc-window, .fair-canopy, .castle-valley, .w-herald span, .m-shield, .w-balance, .w-hearth .firebox) { --gold: color-mix(in srgb, var(--hud-accent) 32%, #fbe6b6); --silver: color-mix(in srgb, var(--gem, var(--hud-accent)) 36%, #f2dcab); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .c-lunar-wheel .c-orrery { --hud-text-on-dark: #fff3cf; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-pennant { --hud-text-on-dark: var(--mv-lite-ink); --gold: color-mix(in srgb, var(--hud-accent) 30%, #6a430c); color: var(--mv-lite-ink); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .arc-factions article, :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .arc-constellation article { background: linear-gradient(100deg, color-mix(in srgb, color-mix(in srgb, var(--mv-t5) 34%, #fff6ee) calc(24% + var(--hud-card-inner-alpha, 15%) * .55), transparent), transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .arc-constellation strong { background: #fff8f2; box-shadow: 0 0 0 2px #fff8f2, 0 0 0 3px var(--silver); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv :is(.w-plaque, .m-meanwhile .valley-head h3) { color: var(--gold); background: linear-gradient(145deg, color-mix(in srgb, var(--hud-accent) 14%, #fff6ea), color-mix(in srgb, var(--hud-accent) 24%, #f6e3cb)); box-shadow: 0 2px 6px #6b456033; text-shadow: none; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .arc-ribbon :is(.m-kind, .m-from) { color: var(--silver); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .arc-ribbon article { border-inline-color: color-mix(in srgb, var(--hud-accent) 40%, #b98f62); box-shadow: 2px 4px 7px #6b45602e; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .arc-spectral article { box-shadow: 3px 3px color-mix(in srgb, var(--mv-t5) 34%, #fff1ee), 5px 5px color-mix(in srgb, var(--mv-t5) 58%, #fff1ee); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .silk-packet { box-shadow: 1px 3px color-mix(in srgb, var(--mv-t, var(--mv-t1)) 30%, #fff1ee), 2px 5px color-mix(in srgb, var(--mv-t, var(--mv-t1)) 52%, #fff1ee); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv :is(.c-mail-chest, .m-meanwhile, .m-city) { outline: 0; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .c-loose-note { box-shadow: 1px 3px 8px #6b45603d; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .c-loose-note::after { background: linear-gradient(135deg, var(--paper-edge) 51%, color-mix(in srgb, var(--hud-accent) 26%, #d9b9a0) 52%); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .w-balance { background: color-mix(in srgb, var(--hud-accent) 14%, #cbb3b4); border-color: #8a5f3a70; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .w-balance i { background: color-mix(in srgb, var(--hud-accent) 40%, #8a4d16); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .w-balance::before { background: #57350a; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .arc-feather details { box-shadow: 1px 2px color-mix(in srgb, var(--hud-accent) 24%, #e6cfae), 3px 4px color-mix(in srgb, var(--hud-accent) 34%, #d9b9a0); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-sheet .hud-cal :is(.hud-cal-chip, .hud-cal-gen), :root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-sheet :is(small, b, dt, span).m-pill { color: color-mix(in srgb, var(--pill) 34%, #1c0f16); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-mv .m-sheet :is(small, b, dt, span).m-pill { background: linear-gradient(180deg, color-mix(in srgb, var(--pill) 20%, #fffaf3), color-mix(in srgb, var(--pill) 30%, #fffaf3)); }
+/* Совсем узкая карточка: заголовок записи — под рисунком, иначе слово рвалось по букве. */
+@container hud-cask (max-width: 240px) {
+  .hud-mv.hud-mv .arc-roots article h4 { clear: both; }
+  .hud-mv.hud-mv .m-sheet .m-fact.is-warn { padding-inline: 6px 4px; }
+  .hud-mv.hud-mv .m-sheet .is-warn > .hud-kp { padding-inline: 6px; }
+  .hud-mv.hud-mv .arc-basalt article { background-size: 34px 42px, auto, auto, auto; }
+}

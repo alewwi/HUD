@@ -173,7 +173,7 @@
 .hud-pset-field select option { color: #111; background: #fff; }
 .hud-pset-field input[type="range"] { flex: 1 1 auto; min-width: 0; width: 100%; margin: 0; accent-color: var(--hud-phone-accent, #de859f); }
 .hud-pset-field input[type="color"] { flex: none; width: 34px; height: 22px; padding: 0; border: 1px solid color-mix(in srgb, currentColor 26%, transparent); border-radius: 6px; background: none; cursor: pointer; }
-.hud-pset-field > span { flex: none; min-width: 34px; font-size: calc(10.5px * var(--hud-fs, 1)); text-align: right; opacity: .7; }
+.hud-pset-field > span { flex: none; min-width: 34px; font-size: calc(11px * var(--hud-fs, 1)); text-align: right; opacity: .7; }
 .hud-pset-row.is-check { justify-content: flex-start; flex-wrap: nowrap; cursor: pointer; }
 .hud-pset-row.is-check input { flex: none; margin: 0; accent-color: var(--hud-phone-accent, #de859f); }
 /* Где показывать аватарки — подпункты общей галочки, скрыты, пока она выключена. */
@@ -214,10 +214,10 @@
 [data-hud-lock-w="700"] .hud-phone-lock-time { font-weight: 700 !important; }
 [data-hud-lock-ink] :is(.hud-phone-lock-time, .hud-phone-lock-time .m, .hud-phone-lock-analog) { color: var(--hud-lock-ink) !important; }
 [data-hud-lock-date="off"] .hud-phone-lock-day { display: none; }
-.hud-pset-mini { flex: none; padding: 3px 7px; color: inherit; font: inherit; font-size: calc(10.5px * var(--hud-fs, 1)); border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 7px; background: color-mix(in srgb, currentColor 8%, transparent); cursor: pointer; }
+.hud-pset-mini { flex: none; padding: 3px 7px; color: inherit; font: inherit; font-size: calc(11px * var(--hud-fs, 1)); border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 7px; background: color-mix(in srgb, currentColor 8%, transparent); cursor: pointer; }
 .hud-pset-mini[disabled] { opacity: .45; cursor: default; }
 /* Пояснение под строкой (высота экрана: для каких телефонов) и кнопка сброса. */
-.hud-pset-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin: 0; padding: 0 0 4px; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.3; }
+.hud-pset-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin: 0; padding: 0 0 4px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.3; }
 .hud-pset-hint > span, p.hud-pset-hint { opacity: .7; min-width: 0; }
 
 /* Готовые темы: мини-телефон в цветах темы. */
@@ -232,7 +232,7 @@
 .hud-ptheme-mini i:nth-child(1) { left: 22%; right: 22%; top: 9%; height: 4px; background: var(--ta, #de859f); border-radius: 2px; }
 .hud-ptheme-mini i:nth-child(2) { left: 12%; width: 46%; top: 38%; height: 13%; background: rgba(255,255,255,.16); }
 .hud-ptheme-mini i:nth-child(3) { right: 12%; width: 50%; top: 58%; height: 13%; background: linear-gradient(135deg, var(--to1, #2badde), var(--to2, #a9789a)); }
-.hud-ptheme-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(10px * var(--hud-fs, 1)); opacity: .78; }
+.hud-ptheme-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(11px * var(--hud-fs, 1)); opacity: .78; }
 .hud-ptheme-card.is-on .hud-ptheme-mini { outline: 2px solid var(--hud-phone-accent, #de859f); outline-offset: 2px; }
 .hud-ptheme-card.is-on .hud-ptheme-name { opacity: 1; font-weight: 700; }
 .hud-ptheme-card:focus-visible .hud-ptheme-mini { outline: 2px solid currentColor; outline-offset: 2px; }
@@ -281,7 +281,7 @@
 .hud-pbub .hud-msg-wrapper { display: flex; flex-direction: row; max-width: 100%; margin: 0; padding: 0; align-self: stretch; }
 .hud-pbub .hud-msg-wrapper.outgoing { justify-content: flex-end; }
 .hud-pbub .hud-msg-bubble { display: block; width: 66%; min-height: 11px; padding: 0; animation: none !important; filter: none !important; }
-.hud-pbub-name { margin-top: 2px; font-size: calc(9.5px * var(--hud-fs, 1)); line-height: 1.15; text-align: center; opacity: .75; overflow-wrap: anywhere; }
+.hud-pbub-name { margin-top: 2px; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.15; text-align: center; opacity: .75; overflow-wrap: anywhere; }
 .hud-pbub.is-on { outline: 2px solid var(--hud-phone-accent, #de859f); outline-offset: 1px; }
 .hud-pbub.is-on .hud-pbub-name { opacity: 1; font-weight: 700; }
 
@@ -304,7 +304,7 @@
 .hud-phome-row button { flex: none; min-width: 24px; height: 22px; padding: 0 6px; color: inherit; font: inherit; font-size: calc(11px * var(--hud-fs, 1)); border-radius: 7px; border: 1px solid color-mix(in srgb, currentColor 20%, transparent); background: color-mix(in srgb, currentColor 7%, transparent); cursor: pointer; }
 .hud-phome-row button[disabled] { opacity: .35; cursor: default; }
 .hud-phome-row .hud-phome-dock[aria-pressed="true"] { color: #fff; background: var(--hud-phone-accent, #de859f); border-color: transparent; }
-.hud-phome-hint { margin: 6px 0; font-size: calc(10.5px * var(--hud-fs, 1)); opacity: .6; }
+.hud-phome-hint { margin: 6px 0; font-size: calc(11px * var(--hud-fs, 1)); opacity: .6; }
 
 /* Палитры пузырей: входящий и исходящий. */
 .hud-ptheme-pal { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; padding: 2px 0 6px; }
@@ -443,7 +443,7 @@
 .hud-pset { gap: 12px; }
 .hud-pset-master { padding: 10px 12px 9px; border-radius: 14px; background: color-mix(in srgb, currentColor 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 6%, transparent); }
 .hud-pset-master > .hud-pset-row { padding: 0; font-size: calc(13px * var(--hud-fs, 1)); font-weight: 650; }
-.hud-pset-master > p { margin: 5px 0 0; font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.4; opacity: .62; }
+.hud-pset-master > p { margin: 5px 0 0; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.4; opacity: .62; }
 /* «Для этого телефона / Для всех» (render/phone-settings.js, переключательВида):
    две половинки и бегунок, который переезжает под выбранную. */
 .hud-pset-scope { margin-top: 8px; }
@@ -477,7 +477,7 @@
 .hud-pset-group[data-pset-sec="apps"] { --ps-c: linear-gradient(160deg, #ff453a, #c92b22); }
 .hud-pset-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .hud-pset-t > b { font-size: calc(13px * var(--hud-fs, 1)); font-weight: 650; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hud-pset-t > small { font-size: calc(10.5px * var(--hud-fs, 1)); line-height: 1.3; opacity: .58; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-pset-t > small { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.3; opacity: .58; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-pset-t > small:empty { display: none; }
 .hud-pset-t > b::first-letter, .hud-pset-t > small::first-letter { text-transform: uppercase; }
 .hud-pset-chev { flex: none; width: 7px; height: 7px; margin-right: 3px; border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; opacity: .38; transform: rotate(-45deg); transition: transform .25s ease, opacity .25s ease; }

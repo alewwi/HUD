@@ -22,7 +22,7 @@
 .hud-tst-steps > i.shut { background: transparent; border: 1px dashed color-mix(in srgb, currentColor 34%, transparent); }
 .hud-tst-name {
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-weight: 700; letter-spacing: .05em; text-transform: uppercase; font-size: .92em;
+  font-weight: 700; letter-spacing: .05em; text-transform: uppercase; font-size: max(calc(11px * var(--hud-fs, 1)), .92em);
   color: color-mix(in srgb, var(--tst-acc) 50%, var(--ink-hi, #fff));
 }
 .hud-tst-lock, .hud-tst-up {
@@ -156,7 +156,7 @@
   display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 4px 6px; min-width: 0; padding: 5px 7px 6px; border-radius: 10px;
   background: color-mix(in srgb, var(--v-acc, var(--hud-accent)) 7%, transparent); border: 1px solid var(--v-line, rgba(255,255,255,.1));
 }
-.hud-tst-row > .hud-v-face { width: 22px; height: 22px; font-size: .6em; flex: none; }
+.hud-tst-row > .hud-v-face { width: 22px; height: 22px; font-size: max(calc(10px * var(--hud-fs, 1)), .6em); flex: none; }
 /* Имя не рвётся: не влезло самое длинное слово — число и замок уйдут ниже. */
 .hud-tst-row > b { flex: 1 1 min-content; min-width: 0; font-size: max(.82em, calc(11px * var(--hud-fs, 1))); line-height: 1.25; overflow-wrap: break-word; }
 .hud-tst-row > .hud-v-num { margin-left: auto; font-size: .86em; }

@@ -774,8 +774,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `omegaverse` — **23.91.25-omega.1**
+Test branch `omegaverse` — **23.91.26-omega.1**
 
+- 👗 The wardrobe draws 134 more garments and its own robe. The pencil editor offers plain words instead of codes, the family tree is edited right on the chart, pregnancy is split into sections, and pills are coloured by meaning.
 - ⚡ Faster: the card after a reply is built about twice as fast, the chat file is not rewritten in the middle of a reply, and the English dictionary loads only when needed. Pressing a block in the “Customize” sample finds all of its settings.
 - 🔥 Kinks and fetishes outside the scene: living details show the character’s reaction to a fetish or a kink outside intimacy too, adults only and never towards family. With “Auto” they come from past turns.
 - “Daily life” lists only wounds among wounds: fainting and insomnia stay in “Illnesses”. “Ate nothing” records no longer count as meals.
