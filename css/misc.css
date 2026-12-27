@@ -2131,6 +2131,39 @@ html:not(.hud-phone-image-gen) .hud-message-photo-action { display: none !import
 .hud-cst-ed { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--hud-border); border-radius: 8px; background: rgba(0,0,0,.14); min-width: 0; }
 .hud-cst-ed-top { display: flex; gap: 6px; align-items: center; min-width: 0; }
 .hud-cst-ed-name { flex: 1 1 auto; min-width: 0; margin: 0 !important; font-weight: 600; }
+/* Галочка «работает в этом чате» (stats-chat.js) и строка выключенного стата. */
+.hud-cst-allrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 0 10px; }
+.hud-cst-allrow[hidden] { display: none; }
+/* Двойная галочка «Все»: пусто — ни одного, одна — часть, обе — работают все. */
+.hud-cst-all { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 4px 11px 4px 9px; cursor: pointer;
+  border: 1px solid var(--hud-border, rgba(255, 255, 255, .16)); border-radius: 9px; background: none; color: inherit; font: inherit; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.2;
+  transition: border-color .15s ease, background-color .15s ease, scale .15s ease; }
+.hud-cst-all[hidden] { display: none; }
+.hud-cst-all svg { flex: none; width: 24px; height: 16px; fill: none; color: color-mix(in srgb, currentColor 34%, var(--hud-grey, #8a8690)); stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hud-cst-all path { transition: color .15s ease; }
+.hud-cst-all[aria-checked="mixed"] path:first-child, .hud-cst-all[aria-checked="true"] path { color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); stroke: currentColor; stroke-width: 2.6; }
+.hud-cst-all[aria-checked="false"] path, .hud-cst-all[aria-checked="mixed"] path:last-child { stroke-dasharray: 1.5 3.5; }
+.hud-cst-all[aria-checked="true"] { border-color: var(--hud-accent, #d96a8a); background-color: color-mix(in srgb, var(--hud-accent, #d96a8a) 14%, transparent); }
+.hud-cst-all:active { scale: .96; }
+@media (hover: hover) and (pointer: fine) { .hud-cst-all:hover { border-color: var(--hud-accent, #d96a8a); } }
+.hud-cst-allrow > .hud-cst-state { flex: 1 1 0; min-width: 0; margin: 0; }
+.hud-cst-count { white-space: nowrap; }
+.hud-cst-paused { flex: 1 0 100%; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); }
+.hud-cst-paused[hidden] { display: none; }
+.hud-cst-state { margin: 8px 2px 0; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.4; }
+.hud-cst-state b { color: var(--hud-accent-text, var(--hud-accent, #d96a8a)); font-variant-numeric: tabular-nums; }
+.hud-cst-on { flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin: -4px 0 -4px -6px; cursor: pointer; }
+.hud-cst-on > input[type="checkbox"] { margin: 0; }
+.hud-cst-ed.is-off { padding: 5px 8px; background: none; border-style: dashed; }
+.hud-v.hud-cst-off-ico { flex: none; width: auto; line-height: 0; }
+.hud-cst-off-ico .hud-v-medal { width: 26px; height: 26px; filter: saturate(.35); }
+.hud-cst-off-ico .hud-v-medal .hud-v-ico { width: 15px; height: 15px; }
+.hud-cst-off-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.hud-cst-off-text > b { font-weight: 600; overflow-wrap: anywhere; }
+.hud-cst-off-text > small { font-size: calc(11.5px * var(--hud-fs, 1)); color: color-mix(in srgb, currentColor 65%, var(--hud-grey, #8a8690)); }
+.hud-cst-rest > summary { cursor: pointer; padding: 6px 2px; font-size: calc(12.5px * var(--hud-fs, 1)); }
+.hud-cst-rest[open] { display: flex; flex-direction: column; }
+.hud-cst-rest > .hud-cst-ed { margin-top: 8px; }
 .hud-cst-ed-hint, .hud-cst-prompt { width: 100%; min-width: 0; margin: 0 !important; resize: vertical; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.4; }
 .hud-cst-ed-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 10px; }
 .hud-cst-ed-row > label { display: flex; flex-direction: column; gap: 2px; font-size: calc(12px * var(--hud-fs, 1)); opacity: 1; min-width: 0; }

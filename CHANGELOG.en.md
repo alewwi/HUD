@@ -4,6 +4,16 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.27-omega.1 — 2026-12-27
+
+- New: every chat has its own set of custom stats. They used to be switched on all at once and for every story. Now each one has a tick that works only in the open chat.
+- New: a new chat shows a small window above the input field, “Bring your stats along?”, with the stats from your earlier stories. Tick the ones you want or start without them: the chat under the window stays usable. If you don’t need it, untick “Offer in new chats”.
+- New: Settings → 📊 Your own stats shows how many work in this chat, and “📚 Bring from earlier chats” opens the same window at any time.
+- New: the double tick “All” turns every stat of the chat on or off at once. Two bright ticks mean all of them work, one means some, dotted means none.
+- Changed: a switched-off stat folds into one line. Turn it on again and its past values return to the cards. Old chats work as before until you untick something yourself. A stat’s name, meaning and view are shared by all chats, and the bin deletes it everywhere.
+- Fixed: a switched-off or deleted stat still went to the model inside the previous HUD, so the model could keep writing it. It is no longer there. If you turned off the previous-HUD snapshot yourself, the previous HUD is still sent whole.
+- Fixed: a light HUD set in a dark Tavern made buttons and notes in the settings almost unreadable, and in a light Tavern the tick borders were hard to see.
+
 ## 23.91.26-omega.1 — 2026-12-27
 
 - New: the wardrobe recognises and draws 134 more garments, drawings from SP Imagen: chain mail, doublet, kimono, raincoat, parka, kigurumi, cowboy hat and many more. Such things used to be drawn as a similar garment or a little box. The drawings show on the Hanger, in Daily life and in the Inventory.
