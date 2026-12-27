@@ -389,6 +389,8 @@ Missing something? Add it yourself: hunger, mana, standing at court, a bounty, r
 
 On the card a stat is a block in the theme's style. Choose its place in the settings ("after the Role field") or right on the card: press and hold the block and drag it. The shared custom-stats prompt can be rewritten completely, and one checkbox switches them all off while keeping the list. Each stat's name sits right in its owner's schema — a character's or the player's — so the model doesn't skip it.
 
+**Every chat has its own set.** The tick on a stat turns it on only in the open story, and the double tick "All" does it for all of them. In a new chat a small window above the input field shows the stats from your earlier stories: tick the ones to bring or start without them. The "📚 Bring from earlier chats" button opens the same window. The model doesn't write a switched-off stat, and its past values return to the cards as soon as you turn it on again. A stat's name, meaning and view are shared by all chats.
+
 **Fine tuning.** In the **🧩 What the HUD will show** group every section is split into groups, and any field — or even a single sub-label inside a field — can be switched off. Switched-off parts are cut cleanly out of the instruction: the model doesn't write them and no tokens are spent.
 
 Two sections are not about reply fields:
@@ -629,7 +631,7 @@ All settings are in the **📊 TavernOS** block in "Extensions" and in the "Cust
 | 🚀 Quick start | World, how much HUD (light, normal, full), 18+, what AI you use, how the HUD appears. Below them, "Something wrong?": tap what bothers you (too expensive, slow, forgets, misses the point, lags, HUD too big) and the HUD shows and turns on the right settings, with an "Undo" button. |
 | 💬 How the character writes | "Characters don’t know too much", which HUD details reach the story model and the other rules for the character's reply. |
 | 🧩 What the HUD will show | Switch tiles for the main blocks, and below them every block by topic: closed scene, magic, phone or casket, memory and plot, characters, body and health, daily life, intimacy, combat, diary, dreams and world. Each block shows dots ●●○ for what it costs in the request. "🔬 Fine tuning" turns off single fields. |
-| 📊 Your own stats | Master switch; the list of stats: name, meaning, view, icon, colour, whose, tab and place; the shared prompt with a "Restore the default text" button. |
+| 📊 Your own stats | Master switch; which stats work in this chat, the double tick "All" and "Bring from earlier chats"; the list of stats: name, meaning, view, icon, colour, whose, tab and place; the shared prompt with a "Restore the default text" button. |
 | 🎨 Look and language | Language; where the HUD is (in messages, on the side and in messages, only on the side); date, time and degrees; protection from the Tavern theme; the height of tabs and the phone; icon set; question-mark hints; HUD summaries as a card; 🖌 look per chat; lists from past turns; 🖼️ character avatars. |
 | 💰 Cheaper and faster | Short instruction, sections when needed, HUD on one line, "don't rewrite what hasn't changed", world once per story day, memory: only new, remind the model of the last HUD, how many past HUDs the AI sees in full, who's off-scene — briefly. |
 | 🔧 If the HUD doesn’t appear | How the HUD appears (with the reply or as a separate request); 🩺 reply check: incomplete HUD, "Recover the HUD from the stream", contradictions with daily life, "Fill in what was missed"; 🔄 re-creating the HUD: connection, how many messages to send, HUD and phone reply length, how long to wait. |
@@ -775,8 +777,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.26-species.1**
+Test branch `species` — **23.91.27-species.1**
 
+- 📊 Custom stats have their own set in every chat: a tick for each, a double tick “All”, and in a new chat a small window offers to bring the ones you want from earlier stories.
 - 👗 The wardrobe draws 134 more garments and its own robe. The pencil editor offers plain words instead of codes, the family tree is edited right on the chart, pregnancy is split into sections, and pills are coloured by meaning.
 - ⚡ Faster: the card after a reply is built about twice as fast, the chat file is not rewritten in the middle of a reply, and the English dictionary loads only when needed. Pressing a block in the “Customize” sample finds all of its settings.
 - 🔥 Kinks and fetishes outside the scene: living details show the character’s reaction to a fetish or a kink outside intimacy too, adults only and never towards family. With “Auto” they come from past turns.

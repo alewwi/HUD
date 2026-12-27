@@ -12,16 +12,17 @@
 // чат записала отставшая вкладка: возвращаем то, что выбирает сам игрок (НАСТРОЙКИ);
 // записи по ходам остаются как в чате, они идут за его сообщениями.
 
-import { КЛЮЧ_АССИСТЕНТА } from './assistant-log.js?v=23.91.26-species.1';
-import { КЛЮЧ_ПОДПИСИ, отпечатки, сдвигПоОтпечаткам, применитьСдвиг } from './chat-shift.js?v=23.91.26-species.1';
-import { ключЧата, копииЧатов, сохранитьЧат } from './chat-copy.js?v=23.91.26-species.1';
+import { КЛЮЧ_АССИСТЕНТА } from './assistant-log.js?v=23.91.27-species.1';
+import { КЛЮЧ_ПОДПИСИ, отпечатки, сдвигПоОтпечаткам, применитьСдвиг } from './chat-shift.js?v=23.91.27-species.1';
+import { ключЧата, копииЧатов, сохранитьЧат } from './chat-copy.js?v=23.91.27-species.1';
 
 const ПОЗЖЕ_МС = 4000, СНОВА_МС = 15000, ПОПЫТОК = 5;
 export const МЕТКА = 'tavernosHudCopy';
 const ВИД_ЧАТА = 'tavernOS_hud_look';   // у него своё время правки (chat-looks.js)
+const КЛЮЧ_СТАТОВ = 'tavernosHudStats';   // какие свои статы включены в чате (stats-chat.js)
 const НЕ_НАШИ = new Set([КЛЮЧ_АССИСТЕНТА, КЛЮЧ_ПОДПИСИ, МЕТКА]);
 const НАСТРОЙКИ = new Set(['hud_phone_look', 'hud_phone_wall', 'hud_phone_chat_bg', 'hud_phone_music', 'hud_age_choice', 'tavernosHudGender', 'tavernosHudPins', 'tavernosPhotoEdits',
-  'tavernosHudEdits', 'tavernosHudFamily', 'tavernosHudArms', 'tavernosHudPlaces']);
+  'tavernosHudEdits', 'tavernosHudFamily', 'tavernosHudArms', 'tavernosHudPlaces', КЛЮЧ_СТАТОВ]);
 
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const клон = (v) => JSON.parse(JSON.stringify(v));
@@ -37,7 +38,7 @@ export function собрать(мета) {
 // «Удалить HUD из этого чата»: всё, что HUD помнил по истории. Остаются вид чата и
 // картинки игрока (за них могли заплатить), разговоры с ассистентом в собрать() не входят.
 const КАРТИНКИ_ЧАТА = new Set(['tavernosMessagePhotos', 'tavernosPhotoAlbum', 'tavernosPhotoPrev']);
-export const записиИстории = (мета) => Object.keys(собрать(мета)).filter(к => к !== ВИД_ЧАТА && !КАРТИНКИ_ЧАТА.has(к));
+export const записиИстории = (мета) => Object.keys(собрать(мета)).filter(к => к !== ВИД_ЧАТА && к !== КЛЮЧ_СТАТОВ && !КАРТИНКИ_ЧАТА.has(к));
 /** Стереть их из шапки чата. → сколько записей ушло. */
 export function стеретьЗаписиИстории(мета) {
   const ключи = записиИстории(мета);

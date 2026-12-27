@@ -105,3 +105,77 @@
 /* Нуар — только чёрное и белое: цвет группы гасим, как у строк карточки
    (misc.css). Свой цвет пользователь выбрал сам — его оставляем. */
 .hud-theme-noir .hud-cst[class*=" kind-"] { --kind: #d4d4d4; }
+
+/* --- Окошко «Взять свои показатели?» (stats-chat.js) ---------------------------
+   В новом чате стоит над полем ввода: чат под ним живой. Плитка пустая, пока
+   стат не взяли; взяли — набросок его вида наполняется цветом стата. */
+.hud-sp-dock { position: relative; height: 0; z-index: 40; }
+.hud-sp-dock.is-free { position: fixed; inset: auto 0 12px; }
+.hud-modal.hud-sp { white-space: normal; text-align: start; }
+.hud-modal.hud-sp.is-dock {
+  position: absolute; bottom: 8px; inset-inline: 8px; width: auto; max-width: 560px; margin-inline: auto;
+  max-height: min(420px, 58dvh); box-shadow: 0 10px 34px rgba(0, 0, 0, .5);
+  background-color: var(--hud-paper-2, #1b1a20);
+}
+.hud-sp .hud-modal-head { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; }
+.hud-sp .hud-modal-head > span { flex: 1 1 auto; min-width: 0; font-size: calc(14px * var(--hud-fs, 1)); letter-spacing: 0; }
+.hud-sp-x { flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.hud-sp .hud-modal-body { padding: 10px 14px; gap: 10px; overscroll-behavior: contain; }
+.hud-sp-note { margin: 0; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.4; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); }
+.hud-sp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 8px; }
+.hud-sp-item { position: relative; display: block; margin: 0; cursor: pointer; }
+.hud-sp-item > input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.hud-sp-tile {
+  display: flex; align-items: center; gap: 10px; height: 100%; min-height: 48px; padding: 7px 10px; border-radius: 12px;
+  border: 1px solid var(--hud-border, rgba(255, 255, 255, .14)); background: var(--glass-sheen, none), var(--hud-nest, transparent);
+  transition: background-color .2s ease, border-color .2s ease, scale .15s ease;
+}
+.hud-sp-item:active .hud-sp-tile { scale: .96; }
+.hud-sp-tile > .hud-v-medal { flex: none; width: 30px; height: 30px; }
+.hud-sp-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.hud-sp-text > b { font-size: calc(13.5px * var(--hud-fs, 1)); font-weight: 700; overflow-wrap: anywhere; }
+.hud-sp-text > small { font-size: calc(11px * var(--hud-fs, 1)); color: color-mix(in srgb, currentColor 68%, var(--hud-grey, #8a8690)); }
+.hud-sp-hint { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; font-size: calc(11.5px * var(--hud-fs, 1)); overflow-wrap: anywhere; color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); }
+/* Отметили — смысл стата виден целиком: понятно, что берёшь. */
+.hud-sp-item > input:checked + .hud-sp-tile .hud-sp-hint { display: block; -webkit-line-clamp: none; }
+.hud-sp-item > input:checked + .hud-sp-tile { border-color: var(--v-acc); background-color: color-mix(in srgb, var(--v-acc) 16%, transparent); }
+.hud-sp-item > input:focus-visible + .hud-sp-tile { outline: 2px solid var(--hud-accent, #d96a8a); outline-offset: 2px; }
+
+/* Наброски видов. --на: насколько наполнено. */
+.hud-sp-view { --на: 0; --sp-off: color-mix(in srgb, currentColor 26%, transparent); flex: none; display: flex; align-items: flex-end; justify-content: center; gap: 2px; width: 34px; height: 24px; }
+.hud-sp-view > b { align-self: center; font-size: calc(15px * var(--hud-fs, 1)); font-weight: 800; line-height: 1; letter-spacing: -.02em; color: color-mix(in srgb, currentColor 45%, var(--hud-grey, #8a8690)); transition: color .25s ease; }
+.hud-sp-view.is-stars > b { font-size: calc(11.5px * var(--hud-fs, 1)); letter-spacing: 0; }
+.hud-sp-view > i { flex: none; background: var(--sp-off); transition: background-color .25s ease, height .3s cubic-bezier(.2, 0, 0, 1), width .3s cubic-bezier(.2, 0, 0, 1); }
+.hud-sp-view.is-pct > i { width: 24px; height: 24px; border: 4px solid var(--sp-off); border-radius: 50%; background: none; transition: border-color .25s ease, rotate .4s cubic-bezier(.2, 0, 0, 1); }
+.hud-sp-view.is-scale > i { width: 5px; height: 6px; border-radius: 2px; }
+.hud-sp-view.is-text, .hud-sp-view.is-tags { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; }
+.hud-sp-view.is-text > i { width: 14px; height: 3px; border-radius: 2px; }
+.hud-sp-view.is-tags { flex-flow: row wrap; align-content: center; }
+.hud-sp-view.is-tags > i { width: 12px; height: 8px; border-radius: 99px; }
+.hud-sp-item > input:checked + .hud-sp-tile .hud-sp-view > b { color: color-mix(in srgb, var(--v-acc) 70%, currentColor); }
+.hud-sp-item > input:checked + .hud-sp-tile .hud-sp-view > i { background-color: var(--v-acc); }
+.hud-sp-item > input:checked + .hud-sp-tile .hud-sp-view.is-pct > i { background: none; border-color: var(--v-acc) var(--v-acc) var(--v-acc) var(--sp-off); rotate: 45deg; }
+.hud-sp-item > input:checked + .hud-sp-tile .hud-sp-view.is-scale > i:nth-child(2) { height: 10px; }
+.hud-sp-item > input:checked + .hud-sp-tile .hud-sp-view.is-scale > i:nth-child(3) { height: 14px; }
+.hud-sp-item > input:checked + .hud-sp-tile .hud-sp-view.is-scale > i:nth-child(4) { height: 18px; }
+.hud-sp-item > input:checked + .hud-sp-tile .hud-sp-view.is-scale > i:nth-child(5) { height: 22px; }
+.hud-sp-item > input:checked + .hud-sp-tile .hud-sp-view.is-text > i { width: 30px; }
+.hud-sp-item > input:checked + .hud-sp-tile .hud-sp-view.is-text > i:last-child { width: 18px; }
+.hud-sp-item > input:checked + .hud-sp-tile .hud-sp-view.is-tags > i:nth-child(2) { width: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .hud-sp-item:hover .hud-sp-tile { border-color: color-mix(in srgb, var(--v-acc) 65%, transparent); }
+  .hud-sp-x:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+}
+.hud-sp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 14px 12px; border-top: 1px solid var(--hud-border, rgba(255, 255, 255, .12)); }
+.hud-sp-auto { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; margin: 0; font-size: calc(12px * var(--hud-fs, 1)); cursor: pointer; }
+.hud-sp-auto > input { flex: none; margin: 0; }
+.hud-sp-acts { display: flex; gap: 8px; margin-inline-start: auto; }
+.hud-sp-acts > .hud-modal-btn { min-height: 38px; font-variant-numeric: tabular-nums; }
+.hud-sp-acts > [hidden] { display: none; }
+/* Буквы на кнопке — по светлоте акцента: на светлом тёмные, на тёмном белые. */
+@supports (color: oklch(from red l c h)) {
+  .hud-sp-acts > .hud-sp-go.save { color: oklch(from var(--hud-accent, #8c5ad2) clamp(.16, calc((.6 - l) * 1000), 1) 0 0); }
+}
+@media (max-width: 520px) { .hud-sp-acts { flex: 1 1 100%; } .hud-sp-acts > .hud-modal-btn { flex: 1 1 0; } }
+@media (prefers-reduced-motion: reduce) { .hud-sp-tile, .hud-sp-tile *, .hud-sp-view * { transition: none !important; } }
+.hud-theme-noir .hud-sp-item[class*=" kind-"] { --kind: #d4d4d4; }
