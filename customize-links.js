@@ -9,10 +9,10 @@
 // телефона в примере работают как обычно. Что каждая настройка есть в карте,
 // проверяет tests/unit.mjs.
 
-import { settings } from './settings.js?v=23.91.24-omega.1';
-import { слои, адресСлоя, файлИз, сПоказаннымиЧастями, запомнитьРазмер, прямоугольникСлоя } from './scene-pieces.js?v=23.91.24-omega.1';
-import { т } from './i18n.js?v=23.91.24-omega.1';
-import { адресДляCss } from './utils.js?v=23.91.24-omega.1';
+import { settings } from './settings.js?v=23.91.25-omega.1';
+import { слои, адресСлоя, файлИз, сПоказаннымиЧастями, запомнитьРазмер, прямоугольникСлоя } from './scene-pieces.js?v=23.91.25-omega.1';
+import { т } from './i18n.js?v=23.91.25-omega.1';
+import { адресДляCss } from './utils.js?v=23.91.25-omega.1';
 
 const ВИДЫ_ПОД_КЛАСС = {
   age: 'ageView', clothes: 'clothesView', looks: 'looksView', role: 'roleView', body: 'bodyStateView', phys: 'physView', powers: 'abilitiesView', health: 'healthView',
@@ -20,7 +20,7 @@ const ВИДЫ_ПОД_КЛАСС = {
   thoughts: 'thoughtsView', subtext: 'subtextView', fears: 'fearsView', exposure: 'exposureView', inventory: 'inventoryView', goals: 'goalsView', schedule: 'scheduleView', flags: 'flagsView',
   trust: 'trustView', memories: 'memoriesView', status: 'statusView', conflict: 'conflictView', jealousy: 'jealousyView',
 };
-const ДОБАВКИ_К_ВИДУ = { thoughts: ['dropCap', 'thoughtBrackets', 'inkWash', 'fontMain'], subtext: ['subtextVeil'],  health: ['healthPlaster'], trust: ['trustHearts'], lines: ['lineWave', 'lineNotes', 'crtLines', 'thoughtBrackets'], cycle: [], preg: ['fetusView'] };
+const ДОБАВКИ_К_ВИДУ = { thoughts: ['dropCap', 'thoughtBrackets', 'inkWash', 'fontMain'], subtext: ['subtextVeil'],  health: ['healthPlaster'], trust: ['trustHearts'], conflict: ['dramaColor', 'dramaBgAlpha'], lines: ['lineWave', 'lineNotes', 'crtLines', 'thoughtBrackets'], cycle: [], preg: ['fetusView'] };
 // Подписи рядов без своего класса: сравнение с началом подписи.
 const ВИДЫ_ПО_ПОДПИСИ = [
   ['бельё', 'underwearView'], ['готовность к оргазму', 'orgView'], ['пульс', 'vitalsView'], ['жизненные показатели', 'vitalsView'], ['карта тела', 'bodyMapView', 'silhouetteStyle', 'silhouetteOutlines', 'silhouetteLook'],
@@ -40,7 +40,7 @@ export const КАРТА = [
   // Анализ на ЗППП (render/sti.js, render/sti-views.js) — после близости в чате.
   ['.hud-stiv, .hud-sti-slip, .hud-sti-row', ['stiView']],
   // Новые блоки с выбором вида (render/views-plus.js).
-  ['.hud-vp-kin, .hud-vp-seams, .hud-trust-scars', ['trustScarsView', 'enableScars']],
+  ['.hud-vp-kin, .hud-vp-seams, .hud-vp-patches, .hud-trust-scars', ['trustScarsView', 'enableScars']],
   ['.hud-vp-engr, .hud-vp-engr-list, .hud-vp-seal, .hud-vp-seal-list, .hud-vp-plane-list, .hud-invite', ['invitesView']],
   ['.hud-vp-redact, .hud-vp-blind', ['knowsNotView', 'knowledgeLine']],
   ['.hud-body-stats', ['weightView']],
@@ -83,7 +83,7 @@ export const КАРТА = [
   ['.hud-os-logo, .hud-os-subtitle', ['genIndicator', 'themedControls', 'themedScroll', 'autoAccentText', 'containerQueries', 'startingStyle', 'themeSwitchFade', 'customDetailMode']],
   ['.hud-os-topbar', ['topBarBg', 'topBarAlpha', 'sceneBar', 'peekCat']],
   ['.hud-unread-badge, .hud-tab-badge, .hud-mem-badge', ['badgeColor']],
-  ['.hud-tab', ['tabsBg', 'tabsAlpha', 'tabBow', 'accentColor']],
+  ['.hud-tab', ['tabsBg', 'tabsAlpha', 'tabBow', 'accentColor', 'badgeColor']],
   ['.hud-tabs-header', ['tabsBg', 'tabsAlpha']],
   // Шапка персонажа.
   ['.hud-banner-vert', ['verticalName']],
@@ -97,30 +97,31 @@ export const КАРТА = [
   ['.hud-epigraph', ['epigraph']],
   ['.hud-day', ['dayCount']],
   ['.hud-prof-stats', ['headerProfile']],
-  ['.hud-title, .hud-prof-namebar', ['nameStyle', 'fontHeaders', 'fontSizeHeaders', 'sceneName']],
-  ['.hud-header', ['headerStyle', 'headerProfile']],
+  // Выключенное украшение не нажать — предлагаем его там, где оно появится.
+  ['.hud-title, .hud-prof-namebar', ['nameStyle', 'nameHanko', 'verticalName', 'dayCount', 'epigraph', 'headerOrnament', 'fontHeaders', 'fontSizeHeaders', 'sceneName']],
+  ['.hud-header', ['headerStyle', 'headerProfile', 'headerOrnament', 'dossierTag', 'waxSeal', 'hangPendant']],
   // Значки и заголовки.
   ['.hud-key-ico', ['iconSet', 'iconStyle']],
-  ['.hud-section-title', ['lightHeadings', 'fontHeaders', 'fontSizeHeaders']],
+  ['.hud-section-title', ['lightHeadings', 'groupDividers', 'fontHeaders', 'fontSizeHeaders']],
   ['.hud-group-div', ['groupDividers']],
   ['.hud-sign', ['cardSignature']],
   // Конфликт красится цветом драмы: у плашки две группы настроек — выбор в меню.
   ['.hud-conflict-pill', ['dramaColor', 'dramaBgAlpha', 'pillStyle', 'pillColors', 'pillIcons']],
   [ПЛАШКИ_ПИЛЮЛЬ, ['pillStyle', 'pillColors', 'pillIcons']],
   // Близость и драма.
-  ['.hud-sclock', ['sceneClockView']],
+  ['.hud-sclock', ['sceneClockView', '~infoBlockBgStart', '~infoBlockBgAlpha', '~infoBlockBgEnd']],
   ['.hud-tempo', ['tempoView']],
   ['.hud-duel', ['duelView']],
   ['.hud-rep', ['factionsView']],
   // Влечение под циклом — часть блока цикла (что показывать — в основных настройках).
   ['.hud-libido', ['cycleView']],
   ['.hud-row.drama-alert', ['dramaColor', 'dramaBgAlpha']],
-  ['.hud-user-look', ['silhouetteLook', 'silhouetteStyle', 'silhouetteOutlines']],
+  ['.hud-user-look', ['silhouetteLook', 'silhouetteStyle', 'silhouetteOutlines', 'userLook']],
   // Память.
   ['.hud-v-route', ['routeView']],
   ['.hud-v-imp', ['importantView']],
   ['.hud-v-fuses, .hud-ob-cyl', ['gunsView']],
-  ['.hud-ob-secrets, .hud-v-lore', ['secretsView']],
+  ['.hud-ob-secrets', ['secretsView']],
   ['.hud-memory-body', ['memoryBgStart', 'memoryBgAlpha', 'memoryBgEnd', 'memoryAccent', 'memoryGlowAlpha', 'memoryBlur']],
   // Быт, дети, спутники, сны, дневник, перехваты.
   ['.hud-life-gauges, .hud-life-hero', ['lifeGaugeView']],
@@ -130,23 +131,24 @@ export const КАРТА = [
   ['.hud-kid-tracker', ['kidTrackerView']],
   ['.hud-fetus', ['fetusView']],
   ['.hud-pp', ['postpartumView']],
-  ['.hud-v-bond', ['bondView']],
+  ['.hud-v-bond, .hud-pet-bond', ['bondView', 'petView']],
   ['.hud-pet2, .hud-pets', ['petView']],
   ['.hud-dream-container, .hud-dv', ['dreamsView']],
   ['.hud-jv-silk, .hud-jv-kiss, .hud-jv-therm', ['bodyDiaryView', 'fontDiary']],
-  ['.hud-jv-book, .hud-jv-blog, .hud-jv-type', ['diaryView', 'fontDiary', 'fontSizeDiary']],
+  ['.hud-jv-bk-fold, .hud-jv-bl-hidden, .hud-jv-tp-xx', ['diaryView', 'diaryMoodHand', 'diaryVeil', 'fontDiary', 'fontSizeDiary']],
+  ['.hud-jv-book, .hud-jv-blog, .hud-jv-type', ['diaryView', 'diaryMoodHand', 'fontDiary', 'fontSizeDiary']],
   ['.hud-iv, .hud-intercepts-alt, .hud-overheard', ['interceptsView']],
   // Запись дневника тела носит и класс записи дневника: дневник тела — раньше.
   ['.hud-body-diary, .hud-diary-body-hand, .hud-body-entry', ['bodyDiaryView', 'bodyDiaryHand', 'fontDiary']],
   ['.hud-diary-wax', ['waxSeal']],
-  ['.hud-diary-about-label, .hud-diary-about-user', ['diaryVeil']],
-  ['.hud-diary-entry, .hud-diary-container', ['diaryView', 'fontDiary', 'fontSizeDiary', 'diaryMoodHand']],
+  ['.hud-diary-about-label, .hud-diary-about-user', ['diaryView', 'diaryMoodHand', 'diaryVeil', 'fontDiary', 'fontSizeDiary']],
+  ['.hud-diary-entry, .hud-diary-container', ['diaryView', 'diaryMoodHand', 'fontDiary', 'fontSizeDiary', 'waxSeal']],
   ['.hud-phone-mockup.intercept-mode, .hud-intercept-header', ['interceptsView', 'interceptColor', 'interceptBgAlpha']],
   // Телефон.
   ['.hud-phone-lock-time, .hud-phone-lock-analog', ['phoneLockClock']],
   ['.hud-phone-notif, .hud-phone-lock-notice, .hud-phone-notif-stack, .hud-phone-home-notice', ['phoneNotifStyle', 'phoneNotifMax', 'phoneNotifAlpha']],
-  ['.hud-msg-wrapper.outgoing .hud-msg-bubble', ['msgOutStart', 'msgOutEnd', 'msgOutAlpha', 'phoneBubbleRadius']],
-  ['.hud-msg-wrapper.incoming .hud-msg-bubble', ['msgInBg', 'msgInAlpha', 'phoneBubbleRadius']],
+  ['.hud-msg-wrapper.outgoing .hud-msg-bubble', ['msgOutStart', 'msgOutEnd', 'msgOutAlpha', 'phoneBubbleRadius', 'phoneFont', 'phoneFontSize']],
+  ['.hud-msg-wrapper.incoming .hud-msg-bubble', ['msgInBg', 'msgInAlpha', 'phoneBubbleRadius', 'phoneFont', 'phoneFontSize']],
   ['.hud-phone-app', ['phoneIconRadius', 'phoneIconsView']],
   ['.hud-phone-keys, .hud-phone-btn-side', ['phoneDevice', 'phoneFrameColor']],
   ['.hud-phone-cracks', ['phoneCracks']],
@@ -156,11 +158,16 @@ export const КАРТА = [
   ['.hud-phone-shell', ['phoneFrameColor', 'phoneDevice']],
   // Ряд с полем: вид, NSFW, общий блок.
   ['.hud-row.nsfw', ['nsfwColor', 'nsfwBgAlpha']],
+  ['.hud-key-block', ['keyView']],
   ['.hud-row', [...БЛОК, ...ТЕКСТ]],
   ['.hud-world-section-horo', ['horoscopeView']],
-  ['.hud-world-section', ТЕКСТ],
+  // Прежние виды «Мира»: у них нет ни data-wv-block, ни своего класса вида.
+  ['.hud-world-section-news', ['newsView']], ['.hud-world-section-eco', ['economyView']], ['.hud-world-section-city', ['cityView']],
+  ['.hud-world-section-forecast', ['forecastView']], ['.hud-world-section-afisha', ['eventsView']], ['.hud-world-section-ads', ['adsView']],
+  ['.hud-world-section-mw', ['meanwhileView']], ['.hud-world-section-rumors', ['rumorsView']], ['.hud-world-section-cmt', ['commentsView']],
+  ['.hud-world-section', [...БЛОК, ...ТЕКСТ]],
   // Края: тело вкладки и вся карточка.
-  ['.hud-body, .hud-tab-content', ['cardBgStart', 'cardBgAlpha', 'cardBgEnd', 'backdropBlur', 'cardRadius', 'cardBorderColor', 'paperAged', 'paperTorn', 'paperFolds', 'bgDragon', 'inkWash', 'peekCat', 'sceneCorner', 'bgImage', 'bgOpacity', 'bgScale', 'bgOffsetY']],
+  ['.hud-body, .hud-tab-content', ['cardBgStart', 'cardBgAlpha', 'cardBgEnd', 'backdropBlur', 'cardRadius', 'cardBorderColor', 'paperAged', 'paperTorn', 'paperFolds', 'bgDragon', 'inkWash', 'peekCat', 'sceneCorner', 'groupDividers', 'cardSignature', 'bgImage', 'bgOpacity', 'bgScale', 'bgOffsetY']],
   ['.hud-os-wrapper, .hud-os-card', ['glowColor', 'glowAlpha', 'glowSize', 'glowBreath', 'glowMobile', 'accentColor', 'glassType', 'subtextVeil', 'sceneCard', 'themeScene', 'noImages']],
 ];
 // Настройки всей карточки: у них нет своего места на примере, живут у текста.
@@ -182,14 +189,49 @@ export function ключиРяда(ряд) {
   return null;
 }
 
-/** Куда ведёт нажатие: список ключей или null. */
-export function ключиНажатия(цель, граница) {
-  for (let узел = цель; узел && узел !== граница; узел = узел.parentElement) {
-    if (узел.dataset && узел.dataset.wvBlock && МИР[узел.dataset.wvBlock]) return [МИР[узел.dataset.wvBlock]];
-    if (узел.classList && узел.matches('.hud-row, .hud-key-block')) { const к = ключиРяда(узел); if (к) return к; }
-    if (узел.classList && узел.matches) for (const [сел, ключи] of КАРТА) if (узел.matches(сел)) return ключи;
-  }
+// Ключ с «~» — общая настройка фона и текста: в меню все такие одной строкой.
+// Что общего у блока на самом деле, проверено на примере: меняли настройку и
+// смотрели, меняется ли блок. Первая подошедшая строка главнее.
+const ПЛАШКИ = ['infoBlockBgStart', 'infoBlockBgAlpha', 'infoBlockBgEnd'];
+const ОБЩЕЕ_БЛОКОВ = [
+  // Перехваты нарисованы тем же корпусом, что и телефон, — поэтому раньше него.
+  ['.hud-phone-mockup.intercept-mode, .hud-iv, .hud-intercepts-alt, .hud-overheard', ['infoBlockBgAlpha', ...ТЕКСТ]],
+  ['.hud-phone-mockup, .hud-phone-emulator', []],
+  ['.hud-body-diary, .hud-body-entry, .hud-jv-silk, .hud-jv-kiss, .hud-jv-therm', ['fontMain', 'fontSizeMain']],
+  ['.hud-diary-container', ['infoBlockBgAlpha', ...ТЕКСТ]],
+  ['.hud-memory-body', [...БЛОК, 'memoryBgStart', 'memoryBgAlpha', 'memoryBgEnd', 'memoryAccent', 'memoryGlowAlpha', 'memoryBlur', ...ТЕКСТ]],
+  // Ряды близости красит «18+», а не «Плашки».
+  ['.hud-row.nsfw', ['nsfwColor', 'nsfwBgAlpha', ...БЛОК.filter(к => !ПЛАШКИ.includes(к)), ...ТЕКСТ]],
+];
+const общееБлока = (узел) => (ОБЩЕЕ_БЛОКОВ.find(([сел]) => узел.closest(сел))?.[1] || [...БЛОК, ...ТЕКСТ]).map(к => '~' + к);
+const этоВид = (к) => /View$/.test(к);
+function ключиУзла(узел) {
+  if (узел.dataset && узел.dataset.wvBlock && МИР[узел.dataset.wvBlock]) return [МИР[узел.dataset.wvBlock]];
+  if (!узел.classList || !узел.matches) return null;
+  if (узел.matches('.hud-row, .hud-key-block')) { const к = ключиРяда(узел); if (к) return к; }
+  for (const [сел, ключи] of КАРТА) if (узел.matches(сел)) return ключи;
   return null;
+}
+
+/**
+ * Куда ведёт нажатие: список ключей или null. Мелочь внутри блока (пилюля,
+ * печать, значок) не заслоняет сам блок: вид блока ищем дальше наружу и ставим
+ * первым, за ним — настройки мелочи, в конце — общие фон и текст.
+ */
+export function ключиНажатия(цель, граница) {
+  let свои = null, ряд = null;
+  for (let узел = цель; узел && узел !== граница; узел = узел.parentElement) {
+    const ключи = ключиУзла(узел);
+    if (!ключи) continue;
+    if (!ключи.some(этоВид)) {
+      свои ||= ключи;
+      if (!ряд && узел.matches('.hud-row, .hud-world-section')) ряд = [...ключи, ...общееБлока(узел)];
+      continue;
+    }
+    return [...new Set([...ключи, ...(свои || []), ...общееБлока(узел)])];
+  }
+  // У ряда нет видов на выбор («Защита», «Последний секс»): его цвет, фон и текст.
+  return ряд ? [...new Set([...свои, ...ряд])] : свои;
 }
 
 // --- Переход к настройке ------------------------------------------------------
@@ -224,21 +266,40 @@ function разделРяда(ряд) {
 /** Ряды настроек по ключам, без повторов, в порядке ключей. */
 function рядыКлючей(панель, ключи) {
   const итог = [];
-  for (const к of ключи) {
+  for (const ключ of ключи) {
+    const общая = ключ.startsWith('~'), к = общая ? ключ.slice(1) : ключ;
+    // «Мой облик» — пять строк без своих ключей.
+    if (к === 'userLook') {
+      for (const поле of панель.querySelectorAll('.hud-userlook-input')) { const ряд = рядПоля(поле); итог.push({ ключ: к, поле, ряд, подпись: подписьРядa(ряд, поле), раздел: разделРяда(ряд) }); }
+      continue;
+    }
     // Одна настройка бывает в двух местах панели (цвет фона — и в «Системе
     // цветов», и в «Фонах»): берём поле с подписью, а не голый ключ.
     const варианты = [...панель.querySelectorAll(`[data-key="${к}"]`)].map(поле => { const ряд = рядПоля(поле); return { поле, ряд, подпись: подписьРядa(ряд, поле) }; });
     const лучший = варианты.find(в => в.подпись && в.ряд.matches('.hud-theme-row, .hud-pset-row')) || варианты.find(в => в.подпись) || варианты[0];
     if (!лучший) continue;
     const { поле, ряд } = лучший;
-    if (!итог.some(и => и.ряд === ряд)) итог.push({ ключ: к, поле, ряд, подпись: лучший.подпись || т('Настройка'), раздел: разделРяда(ряд) });
+    if (!итог.some(и => и.ряд === ряд)) итог.push({ ключ: к, поле, ряд, подпись: лучший.подпись || т('Настройка'), раздел: общая ? т('Фон и текст') : разделРяда(ряд) });
+    // Под видом блока — его обличье в эпохе: та же настройка, ключа у строки нет.
+    for (let д = ряд.nextElementSibling; д && д.matches('.hud-era-look-row'); д = д.nextElementSibling) {
+      const поле2 = д.querySelector('select');
+      if (поле2 && !итог.some(и => и.ряд === д)) итог.push({ ключ: к, поле: поле2, ряд: д, подпись: подписьРядa(д, поле2), раздел: разделРяда(д) });
+    }
   }
   return итог;
+}
+/**
+ * Строка — в середину панели. Листаем только панель: scrollIntoView на телефоне
+ * двигал и саму страницу — окно уезжало вверх, снизу показывалась Таверна.
+ */
+export function кСерединеПанели(панель, строка, плавно = true) {
+  const ряд = строка.getBoundingClientRect(), рам = панель.getBoundingClientRect();
+  панель.scrollTo({ top: панель.scrollTop + ряд.top - рам.top - (рам.height - ряд.height) / 2, behavior: плавно ? 'smooth' : 'auto' });
 }
 function открытьРяды(окно, ряды, открытьПодробно) {
   const панель = окно.querySelector('.hud-custom-settings');
   ряды.forEach(р => раскрыть(панель, р.поле || р.ряд, открытьПодробно));
-  ряды[0].ряд.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  кСерединеПанели(панель, ряды[0].ряд);
   ряды.forEach(р => пульс(р.ряд));
 }
 
@@ -448,6 +509,12 @@ function глубжеПодНажатием(цель, e) {
   return лучший;
 }
 
+/** Слой поверх блока: сперва вид блока, за ним слой, в конце общие. Блока под слоем нет — слой первым. */
+export function соСлоем(слой, под) {
+  const общие = под.filter(к => к[0] === '~'), свои = под.filter(к => к[0] !== '~');
+  return [...new Set(свои.some(этоВид) ? [...свои, ...слой, ...общие] : [...слой, ...свои, ...общие])];
+}
+
 /** Обработчик нажатия по примеру. */
 export function нажатиеВПримере(окно, e, открытьПодробно) {
   if (!e.target || !e.target.closest) return false;
@@ -462,7 +529,9 @@ export function нажатиеВПримере(окно, e, открытьПод
   const слой = слойПодНажатием(карточка, e);
   // Внутри вкладки цель — обычно сама плашка; глубже ищем только в контейнерах сцены и шапки.
   const откуда = e.target.matches('.hud-scene-widget, .hud-scene-top, .hud-scene-atm, .hud-header, .hud-os-topbar') ? глубжеПодНажатием(e.target, e) : e.target;
-  const ключи = слой || ключиНажатия(откуда, тело.parentElement);
+  // Печать и дракон лежат поверх блока и его не заслоняют.
+  const подСлоем = ключиНажатия(откуда, тело.parentElement);
+  const ключи = слой ? соСлоем(слой, подСлоем || []) : подСлоем;
   // Картинка под плашкой (канделябр за «Здоровьем»): меню с ней и с плашкой.
   if (картинка && перейтиККартинке(окно, картинка, открытьПодробно, e, ключи || [])) return true;
   return ключи ? перейтиКНастройке(окно, ключи, открытьПодробно, e) : false;

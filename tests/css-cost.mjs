@@ -26,11 +26,33 @@ const дорогой = (с) => { const х = послеHas(с); return !!х && /[
 проверить('узнаёт дорогое', дорогой('.a:has(> .b) > :not(.b)') && дорогой('.a:has(.b) > *') && дорогой('.a:has(.b) *'));
 проверить('не придирается', !дорогой('.a:has(> .b) > .c:not(.d)') && !дорогой('.a:not(:has(.b))') && !дорогой('.a > :not(.b)'));
 
+// Голый тег после :has(…) («X:has(.y) > div», «… path»): всё, что стоит после любого :has(), у браузера
+// в одном общем списке, и такой тег пересчитывает всю страницу на каждую смену класса у меню Таверны.
+const голыйТег = (с) => {
+  const х = послеHas(с); if (!х) return false;
+  const ровно = х.replace(/\s*([>+~])\s*/g, '$1'); let г = 0, k = ровно.length - 1;
+  for (; k >= 0; k--) { const з = ровно[k]; if (з === ')' || з === ']') г++; else if (з === '(' || з === '[') г--; else if (!г && /[\s>+~]/.test(з)) break; }
+  if (k < 0) return false;
+  const узел = ровно.slice(k + 1);
+  return /^[a-z][\w-]*/i.test(узел) && !/[.#[]/.test(узел.replace(/:(?!is\(|where\()[\w-]+\([^()]*(?:\([^()]*\)[^()]*)*\)/g, ''));
+};
+проверить('узнаёт голый тег', голыйТег('.a:has(> .b) > b') && голыйТег('.a:has(.b :checked) .c path') && голыйТег('.a:has(.b) > div:first-child::after') && голыйТег('.a:has(.b) .c > img'));
+проверить('тег с классом не трогает', !голыйТег('.a:has(.b) > b.c') && !голыйТег('.a:has(b)') && !голыйТег('.a:has(.b) :is(.c, .d):not(.e)') && !голыйТег('.a b:has(.c)'));
+
 for (const файл of readdirSync(new URL('css/', корень)).filter(x => x.endsWith('.css'))) {
   const текст = readFileSync(new URL('css/' + файл, корень), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  const нашлось = [...текст.matchAll(/([^{}]*:has\([^{}]*)\{/g)].flatMap(m => части(m[1])).filter(дорогой);
+  const нашлось = [...текст.matchAll(/([^{}]*:has\([^{}]*)\{/g)].flatMap(m => части(m[1])).filter(с => дорогой(с) || голыйТег(с));
   проверить('без дорогих :has — ' + файл, !нашлось.length, нашлось.join(' | '));
 }
+
+// Чужие правила переписываем на равнозначные (st-css-fix.js).
+const правка = readFileSync(new URL('st-css-fix.js', корень), 'utf8');
+const { лёгкийСелектор } = await import('../st-css-fix.js?v=' + /settings\.js\?v=([\d.]+)/.exec(правка)[1]);
+const QR = '.popup:has(#qr--modalEditor) .popup-content > #qr--modalEditor > #qr--main > h3 + div';
+проверить('редактор быстрых ответов — без :has', лёгкийСелектор(QR + ', ' + QR + ':is(.a, .b)') === [QR, QR + ':is(.a, .b)'].join(', ').replaceAll(':has(#qr--modalEditor)', ':not(#hud-st-none)'));
+проверить('редактор дальше не назван — не трогаем', лёгкийСелектор('.popup:has(#qr--modalEditor) .popup-content') === '.popup:has(#qr--modalEditor) .popup-content');
+проверить('второе условие остаётся', лёгкийСелектор('.popup:has(#qr--modalEditor):has(.x) #qr--modalEditor') === '.popup:has(#qr--modalEditor):has(.x) #qr--modalEditor');
+проверить('заметка — по классу', лёгкийСелектор('.mes_text div[data-type="assistant_note"]:has(.assistant_note_export) > div') === '.mes_text div[data-type="assistant_note"]:has(.assistant_note_export) > .assistant_note_title');
 
 // Пачка: правка ассистента и откат выходят до отрисовки, и всё равно сохраняются один раз.
 const индекс = readFileSync(new URL('index.js', корень), 'utf8');

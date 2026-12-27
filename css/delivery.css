@@ -1527,7 +1527,7 @@
 .hud-shopgen-list{max-height:min(46vh,420px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 /* Название приложения уже в шапке телефона HUD: на главном экране «Еды» и
    «Товаров» остаётся только адрес — во всю ширину, без обрезки. */
-.hud-dlv .ctop:has(> .addrchip) > b{display:none}
+.hud-dlv .ctop:has(> .addrchip) > .ct-name{display:none}
 .hud-dlv .ctop:has(> .addrchip) .addrchip{margin-left:0;max-width:100%}
 /* Узкая карточка телефона (~215px): заголовок подборки мельче, слова не рвутся посередине. */
 .hud-dlv{container-type:inline-size}

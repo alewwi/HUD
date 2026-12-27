@@ -21,9 +21,10 @@
 //
 // Хранится в метаданных чата: { r: решения, o: открытые }.
 
-import { settings } from './settings.js?v=23.91.24-omega.1';
-import { наСдвиг } from './chat-shift.js?v=23.91.24-omega.1';
-import { тотЖеОтвет, тотЖеКруг } from './reply-target.js?v=23.91.24-omega.1';
+import { сохранитьМету } from './chat-save.js?v=23.91.25-omega.1';
+import { settings } from './settings.js?v=23.91.25-omega.1';
+import { наСдвиг } from './chat-shift.js?v=23.91.25-omega.1';
+import { тотЖеОтвет, тотЖеКруг } from './reply-target.js?v=23.91.25-omega.1';
 
 const КЛЮЧ = 'tavernosHudDisputes';
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -44,7 +45,7 @@ function хранилище() {
 }
 function сохранить() {
   if (пример) return;
-  try { const c = window.SillyTavern?.getContext?.(); (c?.saveMetadataDebounced || c?.saveMetadata)?.call(c); } catch (_) { /* со следующим */ }
+  try { const c = window.SillyTavern?.getContext?.(); сохранитьМету(c); } catch (_) { /* со следующим */ }
 }
 function сообщить() { try { document.dispatchEvent(new CustomEvent('hud:disputes')); } catch (_) { /* без страницы */ } }
 // Удалили сообщения выше (chat-shift.js): открытый вопрос — за своим ответом

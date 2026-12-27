@@ -20,6 +20,7 @@ globalThis.SillyTavern = { getContext: () => ({ chat: [], chatMetadata: {}, name
 for (const k of ['info', 'debug', 'warn']) console[k] = () => {};
 const модуль = (имя) => import('file:///' + path.join(КОРЕНЬ, имя).replace(/\\/g, '/') + '?v=' + ВЕРСИЯ);
 await import('file:///' + path.join(КОРЕНЬ, 'index.js').replace(/\\/g, '/') + '?v=' + ВЕРСИЯ + '&t=' + Date.now());
+await (await модуль('i18n.js')).загрузитьАнглийский(); // словарь грузится по надобности
 
 let всего = 0, провалов = 0;
 const проверить = (что, ок, подробно = '') => { всего++; if (!ок) { провалов++; console.log('✗', что, String(подробно).slice(0, 300)); } else console.log('✓', что); };

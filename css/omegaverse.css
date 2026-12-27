@@ -211,12 +211,12 @@
 @container (max-width: 230px) {
   .hud-fuse-mm { display: none; }
   .hud-fuse.is-crowd .hud-fuse-tongue:nth-child(even) small { visibility: hidden; }
-  .hud-fuse.is-crowd .hud-fuse-tongue:has(input:checked) small,
-  .hud-fuse.is-crowd:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue.is-def small { visibility: visible; }
-  .hud-fuse.is-crowd .hud-fuse-tongue:has(+ .hud-fuse-tongue input:checked) small,
-  .hud-fuse.is-crowd .hud-fuse-tongue:has(input:checked) + .hud-fuse-tongue small,
-  .hud-fuse.is-crowd:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue:has(+ .hud-fuse-tongue.is-def) small,
-  .hud-fuse.is-crowd:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue.is-def + .hud-fuse-tongue small { visibility: hidden; }
+  .hud-fuse.is-crowd .hud-fuse-tongue:has(input:checked) .hud-fuse-n,
+  .hud-fuse.is-crowd:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue.is-def .hud-fuse-n { visibility: visible; }
+  .hud-fuse.is-crowd .hud-fuse-tongue:has(+ .hud-fuse-tongue input:checked) .hud-fuse-n,
+  .hud-fuse.is-crowd .hud-fuse-tongue:has(input:checked) + .hud-fuse-tongue .hud-fuse-n,
+  .hud-fuse.is-crowd:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue:has(+ .hud-fuse-tongue.is-def) .hud-fuse-n,
+  .hud-fuse.is-crowd:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue.is-def + .hud-fuse-tongue .hud-fuse-n { visibility: hidden; }
 }
 /* Подпись «Влечение» с уровнем внутри узкого запала переносится, а не вылезает за край. */
 .hud-fuse .hud-libido { grid-template-columns: minmax(0, 1fr); }
@@ -235,12 +235,12 @@
 .hud-fuse-tongue.is-off .f-out { stroke: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 50%, transparent); stroke-dasharray: 2 2; }
 .hud-fuse.is-harsh .hud-fuse-tongue.is-now .f-out { fill: color-mix(in srgb, #ff3b3b 70%, var(--fl)); }
 /* Выбранный день: число в плашке, язычок чуть выше. Без выбора — день по умолчанию. */
-.hud-fuse-tongue:has(input:checked) small,
-.hud-fuse:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue.is-def small { padding: 0 3px; border-radius: 4px; color: var(--ink-hi, #fff); background: color-mix(in srgb, var(--fl) 45%, transparent); }
-.hud-fuse.is-held .hud-fuse-tongue:has(input:checked) small,
-.hud-fuse.is-held:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue.is-def small { background: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 35%, transparent); }
-.hud-fuse-tongue:has(input:checked) svg { transform: translateY(-2px); }
-.hud-fuse-tongue:has(input:focus-visible) small { outline: 2px solid color-mix(in srgb, var(--fl) 75%, var(--ink-hi, #fff)); outline-offset: 1px; border-radius: 4px; }
+.hud-fuse-tongue:has(input:checked) .hud-fuse-n,
+.hud-fuse:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue.is-def .hud-fuse-n { padding: 0 3px; border-radius: 4px; color: var(--ink-hi, #fff); background: color-mix(in srgb, var(--fl) 45%, transparent); }
+.hud-fuse.is-held .hud-fuse-tongue:has(input:checked) .hud-fuse-n,
+.hud-fuse.is-held:not(:has(.hud-fuse-tongue input:checked)) .hud-fuse-tongue.is-def .hud-fuse-n { background: color-mix(in srgb, var(--hud-text-muted, #a8a5ad) 35%, transparent); }
+.hud-fuse-tongue:has(input:checked) .hud-fuse-f { transform: translateY(-2px); }
+.hud-fuse-tongue:has(input:focus-visible) .hud-fuse-n { outline: 2px solid color-mix(in srgb, var(--fl) 75%, var(--ink-hi, #fff)); outline-offset: 1px; border-radius: 4px; }
 @media (hover: hover) and (pointer: fine) { .hud-fuse-tongue:hover svg { transform: translateY(-2px) scale(1.06); } }
 .hud-fuse-tongue:active svg { transform: scale(.96); }
 /* Под дорожкой: слева откуда шёл отсчёт и «сегодня» под искрой, справа —

@@ -12,9 +12,10 @@
 //    переноса. Новые записи получают время своего, нового хода.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { hudHashSeed } from '../utils.js?v=23.91.24-omega.1';
+import { сохранитьМету } from '../chat-save.js?v=23.91.25-omega.1';
+import { hudHashSeed } from '../utils.js?v=23.91.25-omega.1';
 
-import { наСдвиг } from '../chat-shift.js?v=23.91.24-omega.1';
+import { наСдвиг } from '../chat-shift.js?v=23.91.25-omega.1';
 const КЛЮЧ_ХРАНИЛИЩА = 'tavernosHudRumorTimes';
 // Удалили сообщения выше (chat-shift.js): номер хода записи — за своим
 // сообщением. Запись, впервые появившаяся в удалённом ходе, забывается: при
@@ -72,7 +73,7 @@ function хранилище() {
 let таймер = 0;
 function сохранить(ctx) {
   clearTimeout(таймер);
-  таймер = setTimeout(() => { try { (ctx.saveMetadataDebounced || ctx.saveMetadata)?.call(ctx); } catch (_) { /* в следующий раз */ } }, 1500);
+  таймер = setTimeout(() => { try { сохранитьМету(ctx); } catch (_) { /* в следующий раз */ } }, 1500);
 }
 
 /**

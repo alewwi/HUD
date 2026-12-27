@@ -23,10 +23,10 @@
 // длится, прошлые течки и влечение по календарю. Анимации — только при
 // наведении или касании (css/views.css держит .hud-v на паузе).
 
-import { escapeHtml } from '../utils.js?v=23.91.24-omega.1';
-import { ико } from './view-icons.js?v=23.91.24-omega.1';
-import { срокСловами, предвестиеЖара, имяПоКлючу, своиДатыМожно } from './omega-heat.js?v=23.91.24-omega.1';
-import { полосаВлеченияЖара } from './cycle-libido.js?v=23.91.24-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.25-omega.1';
+import { ико } from './view-icons.js?v=23.91.25-omega.1';
+import { срокСловами, предвестиеЖара, имяПоКлючу, своиДатыМожно } from './omega-heat.js?v=23.91.25-omega.1';
+import { полосаВлеченияЖара } from './cycle-libido.js?v=23.91.25-omega.1';
 
 const ЧАС = 3600e3, ДЕНЬ = 864e5;
 const ФИТИЛЬ = 0.64;
@@ -105,7 +105,7 @@ function словоСилы(d, n, с) {
 function ключ(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 
 // Язычок пламени: внешний контур и сердцевина, растут от донышка.
-const ЯЗЫЧОК = '<svg viewBox="0 0 20 30" aria-hidden="true"><path class="f-out" d="M10 29c-5 0-8-3.6-8-8.2C2 15 7 12.6 8 5c3 3 4.2 6 4 9.6 1.6-1 2.6-2.8 2.8-5C17 12 18 15.6 18 20.8 18 25.4 15 29 10 29Z"/><path class="f-in" d="M10 28c-2.6 0-4.2-1.9-4.2-4.3 0-2.9 2.4-4.3 3-7.7 1.9 1.8 2.8 3.6 2.6 5.8 1-.6 1.6-1.6 1.7-2.8 1.2 1.4 1.1 3 1.1 4.7 0 2.4-1.6 4.3-4.2 4.3Z"/></svg>';
+const ЯЗЫЧОК = '<svg class="hud-fuse-f" viewBox="0 0 20 30" aria-hidden="true"><path class="f-out" d="M10 29c-5 0-8-3.6-8-8.2C2 15 7 12.6 8 5c3 3 4.2 6 4 9.6 1.6-1 2.6-2.8 2.8-5C17 12 18 15.6 18 20.8 18 25.4 15 29 10 29Z"/><path class="f-in" d="M10 28c-2.6 0-4.2-1.9-4.2-4.3 0-2.9 2.4-4.3 3-7.7 1.9 1.8 2.8 3.6 2.6 5.8 1-.6 1.6-1.6 1.7-2.8 1.2 1.4 1.1 3 1.1 4.7 0 2.4-1.6 4.3-4.2 4.3Z"/></svg>';
 // Три пряди фитиля: две витые и тонкая сердцевина.
 const ВЕРЁВКА = '<svg class="hud-fuse-rope" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">'
   + '<path class="r0" d="M0 6 L100 6"/>'
@@ -201,7 +201,7 @@ export function buildHeatBlock(ж, T, опции = {}) {
     const слово = словоСилы(d, язычков, сила);
     const части = [дата ? `${!активна ? '≈ ' : ''}${дата}` : '', какой, держат ? 'погашен подавителями' : слово].filter(Boolean);
     язычки.push(`<label class="hud-fuse-tongue ${класс}${d === поУмолчанию ? ' is-def' : ''}" style="--h:${сила.toFixed(2)}" title="${escapeHtml(части.join(' · '))}">`
-      + `<input type="radio" name="${группа}" value="${d}" aria-label="${escapeHtml(части.join(' · '))}">${ЯЗЫЧОК}<small>${метка}</small></label>`);
+      + `<input type="radio" name="${группа}" value="${d}" aria-label="${escapeHtml(части.join(' · '))}">${ЯЗЫЧОК}<small class="hud-fuse-n">${метка}</small></label>`);
     подписи.push(`<span data-d="${d}"${d === поУмолчанию ? ' data-def' : ''}>${части.map(кусок).join('<em aria-hidden="true">·</em>')}</span>`);
   }
 

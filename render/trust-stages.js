@@ -24,14 +24,15 @@
 // к кому», потолок и номер хода, с которого он действует. Старые ходы до
 // этого номера рисуются как модель их написала.
 
-import { settings } from '../settings.js?v=23.91.24-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.24-omega.1';
-import { escapeHtml, flattenFieldValue, именаГруппы, getSafeUserName } from '../utils.js?v=23.91.24-omega.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.24-omega.1';
-import { английский, тМодели } from '../i18n.js?v=23.91.24-omega.1';
-import { ико } from './view-icons.js?v=23.91.24-omega.1';
-import { прошлоеЛи, идётФлешбэк, картаВремени } from '../story-time.js?v=23.91.24-omega.1';
-import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.91.24-omega.1';
+import { сохранитьМету } from '../chat-save.js?v=23.91.25-omega.1';
+import { settings } from '../settings.js?v=23.91.25-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.25-omega.1';
+import { escapeHtml, flattenFieldValue, именаГруппы, getSafeUserName } from '../utils.js?v=23.91.25-omega.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.25-omega.1';
+import { английский, тМодели } from '../i18n.js?v=23.91.25-omega.1';
+import { ико } from './view-icons.js?v=23.91.25-omega.1';
+import { прошлоеЛи, идётФлешбэк, картаВремени } from '../story-time.js?v=23.91.25-omega.1';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.91.25-omega.1';
 
 const КЛЮЧ = 'tavernosHudTrust';
 
@@ -233,7 +234,7 @@ function сохранить() {
   } catch (_) { снимок = ''; }
   if (снимок && снимок === последнийСнимок) return;
   последнийСнимок = снимок;
-  try { (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) { /* не критично */ }
+  try { сохранитьМету(ctx); } catch (_) { /* не критично */ }
 }
 // Удалили сообщения (chat-shift.js): номера ходов в записях — за своими
 // сообщениями, записи удалённых ходов уходят. Без этого после удаления из

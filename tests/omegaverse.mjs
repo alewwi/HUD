@@ -751,7 +751,7 @@ const ДЕНЬ = 864e5, ЧАС = 3600e3, МЕС = 30.44 * ДЕНЬ;
     const Бч = await м('render/heat-block.js');
     const фч = Бч.buildHeatBlock(жч, T, { кто: 'Ким' });
     проверить('фитиль, часы: «2 ч из 5», язычки по часам, «сейчас»', фч.includes('<b>2</b><small>ч из 5</small>') && !фч.includes('день из') && (фч.match(/hud-fuse-tongue /g) || []).length === 5 && фч.includes('<span>сейчас</span>') && фч.includes('is-now'), фч.slice(0, 500));
-    проверить('фитиль, часы: минуты подписи отдельно (прячутся на узкой), 5 язычков — без is-many', фч.includes('<small>20<span class="hud-fuse-mm">:00</span></small>') && !фч.includes('is-many'), (фч.match(/<small>[^]*?<\/small>/) || [''])[0]);
+    проверить('фитиль, часы: минуты подписи отдельно (прячутся на узкой), 5 язычков — без is-many', фч.includes('<small class="hud-fuse-n">20<span class="hud-fuse-mm">:00</span></small>') && !фч.includes('is-many'), (фч.match(/<small>[^]*?<\/small>/) || [''])[0]);
     const ж7 = { ...жч, конец: н + 7 * 3600e3, окна: [{ с: н, по: н + 7 * 3600e3 }] };
     const ф7 = Бч.buildHeatBlock(ж7, T, { кто: 'Ким' });
     проверить('фитиль, часы: 7 язычков — is-many (только часы)', (ф7.match(/hud-fuse-tongue /g) || []).length === 7 && ф7.includes(' is-many"'), ф7.slice(0, 200));
@@ -815,6 +815,7 @@ const ДЕНЬ = 864e5, ЧАС = 3600e3, МЕС = 30.44 * ДЕНЬ;
 // Перевод новых подписей течки.
 {
   const И = await м('i18n.js');
+  await И.загрузитьАнглийский();
   const было = settings.language; settings.language = 'en';
   const пары = [['день 2 — сегодня', 'day 2 — today'], ['день 1 — прошёл', 'day 1 — over'], ['погашен подавителями', 'put out by suppressants'], ['дни течки', 'heat days'], ['в течку', 'in heat'], ['течка была бы: 28.03–31.03', 'heat would have been: 28.03–31.03'], ['с 20:40', 'since 20:40']];
   for (const [ru, en] of пары) проверить(`перевод: «${ru}»`, И.т(ru) === en, И.т(ru));

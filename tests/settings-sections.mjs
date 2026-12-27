@@ -54,7 +54,8 @@ const { СЛОВАРЬ_EN } = await import(pathToFileURL(path.join(КОРЕНЬ,
     разделы.filter(р => р.главная && !р.тело.includes(р.главная)).map(р => р.имя).join());
   проверить('имена разделов не повторяются', new Set(разделы.map(р => р.имя)).size === разделы.length);
   // Настоящим переводчиком страницы: он сам срезает эмодзи в начале и «?» в конце.
-  const { перевести } = await import(pathToFileURL(path.join(КОРЕНЬ, 'i18n.js')).href);
+  const { перевести, загрузитьАнглийский } = await import(pathToFileURL(path.join(КОРЕНЬ, 'i18n.js')).href);
+  await загрузитьАнглийский();
   const нет = разделы.flatMap(р => [р.имя, р.зачем]).filter(s => { const p = перевести(s); return p === null || /[а-яё]/i.test(p); });
   проверить('названия и пояснения переведены', нет.length === 0, нет.join(' | '));
   const телефон = ui.slice(ui.indexOf("подгруппа('📱 Телефон'"), ui.indexOf("подгруппа('🧠 Память и сюжет'"));

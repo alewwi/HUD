@@ -11,7 +11,8 @@
 // — в метаданных чата (tavernosHudPets), с номером хода: упоминание из старого
 // хода, если его карточку перерисовали, не перезапишет более новое.
 
-import { наСдвиг } from '../chat-shift.js?v=23.91.24-omega.1';
+import { сохранитьМету } from '../chat-save.js?v=23.91.25-omega.1';
+import { наСдвиг } from '../chat-shift.js?v=23.91.25-omega.1';
 const КЛЮЧ = 'tavernosHudPets';
 // Удалили сообщения выше (chat-shift.js): номер хода приметы — за своим
 // сообщением; примета удалённого хода забывается (иначе её номер мешал
@@ -159,7 +160,7 @@ function хранилище() {
 let таймер = 0;
 function сохранить() {
   clearTimeout(таймер);
-  таймер = setTimeout(() => { const ctx = контекстST(); try { (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) {} }, 400);
+  таймер = setTimeout(() => { const ctx = контекстST(); try { сохранитьМету(ctx); } catch (_) {} }, 400);
 }
 const ключИмени = (имя) => ё(имя).trim().toLowerCase();
 
