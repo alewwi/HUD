@@ -260,6 +260,7 @@ const ход = (дата, время, место, extra = {}) => ({ is_user: fal
 // --- Вид: щиток, оплата, долги в конверте, шторка, английский ---------------------------------
 {
   const I = await м('i18n.js'), Н = await м('home-cutoffs-settings.js'), D = await м('render/home-debt.js'), W = await м('render/wallet-transfers.js');
+  await I.загрузитьАнглийский(); // словарь грузится по надобности
   Object.assign(settings, { homeCutoffs: true, homeCutoffTempo: 'fast', phoneAppHome: true });
   const ДОМ3 = { tp: 'apt', pp: '2', ad: 'Бикон-стрит, 5', sv: [{ kd: 'power', ti: 'Bay State Power', bm: 'meter', tr: '0.31/kWh', dd: '12' }, { kd: 'net', ti: 'Beacon Net', bm: 'flat', am: '-65', dd: '5' }, { kd: 'hw', ti: 'City Water', bm: 'flat', am: '-30', dd: '8' }, { kd: 'gas', ti: 'Harbor Gas', bm: 'flat', am: '-20', dd: '9' }] };
   const чат = []; контекст.chat = чат; контекст.chatMetadata = {};

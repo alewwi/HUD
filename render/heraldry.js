@@ -13,10 +13,11 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml } from '../utils.js?v=23.91.24-species.1';
-import { settings } from '../settings.js?v=23.91.24-species.1';
-import { старина } from '../era.js?v=23.91.24-species.1';
-import { примерМета } from '../sample-meta.js?v=23.91.24-species.1';
+import { сохранитьМету } from '../chat-save.js?v=23.91.25-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.25-species.1';
+import { settings } from '../settings.js?v=23.91.25-species.1';
+import { старина } from '../era.js?v=23.91.25-species.1';
+import { примерМета } from '../sample-meta.js?v=23.91.25-species.1';
 
 const КЛЮЧ = 'tavernosHudArms';
 export const гербыВкл = () => старина() && settings.heraldry !== false;
@@ -157,7 +158,7 @@ function хранилище() {
 }
 let таймер = 0;
 function сохранить() { if (примерМета()) return;
-  clearTimeout(таймер); таймер = setTimeout(() => { const ctx = контекст(); try { (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) { /* не критично */ } }, 300); }
+  clearTimeout(таймер); таймер = setTimeout(() => { const ctx = контекст(); try { сохранитьМету(ctx); } catch (_) { /* не критично */ } }, 300); }
 export function выборРода(род) { const з = хранилище()?.[род]; return з && typeof з === 'object' ? { ...з } : null; }
 export function сохранитьВыборРода(род, з) { const х = хранилище(); if (!х || !род) return false; if (з) х[род] = з; else delete х[род]; сохранить(); return true; }
 
@@ -184,7 +185,7 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
     if (!кнопка) return;
     e.preventDefault(); e.stopPropagation();
     if (кнопка.closest('.hud-custom-preview-body')) return;
-    import('./heraldry-edit.js?v=23.91.24-species.1').then(м => м.открытьГерб(кнопка.dataset.hudArms, кнопка.dataset.role || ''))
+    import('./heraldry-edit.js?v=23.91.25-species.1').then(м => м.открытьГерб(кнопка.dataset.hudArms, кнопка.dataset.role || ''))
       .catch(err => console.error('[TavernOS HUD] окно герба не загрузилось:', err));
   }, true);
 }

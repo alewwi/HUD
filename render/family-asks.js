@@ -5,6 +5,8 @@
 // один раз — ответ живёт в метаданных чата: «брат Лины» вписывает его в
 // дерево навсегда, «не родня» — и дальше не спрашиваем, и не рисуем.
 
+import { сохранитьМету } from '../chat-save.js?v=23.91.25-species.1';
+
 const КЛЮЧ = 'tavernosHudFamily';
 
 function контекстST() {
@@ -20,7 +22,7 @@ function хранилище() {
 }
 function сохранить() {
   const ctx = контекстST();
-  try { (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) {}
+  try { сохранитьМету(ctx); } catch (_) {}
 }
 const ключИмени = (имя) => String(имя || '').trim().toLowerCase();
 

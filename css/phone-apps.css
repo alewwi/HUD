@@ -621,7 +621,7 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 .hud-pm-traffic .g { stroke: #3ccf7a; stroke-dasharray: 46 64; }
 .hud-pm-traffic .o { stroke: #f0a03c; stroke-dasharray: 28 82; stroke-dashoffset: -48; }
 .hud-pm-traffic .r { stroke: #e5484d; stroke-dasharray: 20 90; stroke-dashoffset: -78; }
-.hud-pm:has(.hud-pm-layers :checked) .hud-pm-traffic path { opacity: 1; }
+.hud-pm:has(.hud-pm-layers :checked) .hud-pm-traffic { --hud-pm-tr: 1; }
 .hud-pm-beam { opacity: 0; transition: opacity .3s ease; }
 .hud-pm:has(.hud-pm-follow :checked) .hud-pm-beam { opacity: 1; }
 .hud-pm-go {

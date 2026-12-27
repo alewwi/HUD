@@ -22,12 +22,13 @@
 // с }] }, с — номер хода. Своих строк замок не добавляет: стёртая группа не
 // возвращается.
 
-import { settings } from '../settings.js?v=23.91.24-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.24-species.1';
-import { escapeHtml, getSafeUserName } from '../utils.js?v=23.91.24-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.24-species.1';
-import { ико } from './view-icons.js?v=23.91.24-species.1';
-import { наСдвиг } from '../chat-shift.js?v=23.91.24-species.1';
+import { сохранитьМету } from '../chat-save.js?v=23.91.25-species.1';
+import { settings } from '../settings.js?v=23.91.25-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.25-species.1';
+import { escapeHtml, getSafeUserName } from '../utils.js?v=23.91.25-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.25-species.1';
+import { ико } from './view-icons.js?v=23.91.25-species.1';
+import { наСдвиг } from '../chat-shift.js?v=23.91.25-species.1';
 
 const КЛЮЧ = 'tavernosHudFactions';
 const ПОМЕТКА = /\s*\[(?:locked|зафикс)[^\]]*\]/gi;
@@ -46,7 +47,7 @@ function хранилище(создать = false) {
 }
 function сохранить() {
   const ctx = контекст();
-  try { (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) { /* не критично */ }
+  try { сохранитьМету(ctx); } catch (_) { /* не критично */ }
 }
 // Удалили сообщения выше (chat-shift.js): замок действует с того же ответа.
 // Удалили сам ответ, с которого он стоял, — с ближайшего следующего.

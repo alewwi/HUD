@@ -23,6 +23,7 @@ const м = (f) => import('file:///' + ROOT + f + '?v=' + v);
 const { settings } = await м('settings.js');
 const L = await м('render/wallet-plan-logic.js'), WP = await м('render/wallet-plan.js'), B = await м('render/bank.js'), F = await м('render/bank-feed.js');
 const C = await м('codes.js'), S = await м('schema.js'), I = await м('i18n.js'), PS = await м('render/phone-settings.js');
+await I.загрузитьАнглийский(); // словарь грузится по надобности
 let проб = 0, провалов = 0;
 const проверить = (что, ок, подр = '') => { проб++; if (!ок) { провалов++; console.log('✗', что, String(подр).slice(0, 500)); } else console.log('✓', что); };
 const Д = (s) => L.датаСцены(s);

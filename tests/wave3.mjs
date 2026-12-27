@@ -26,6 +26,7 @@ globalThis.document = { createElement: узел, querySelector: () => null, quer
 globalThis.SillyTavern = { getContext: () => ({ chat: [], name1: 'Мари', name2: 'Дамиан' }) };
 for (const k of ['info', 'debug', 'warn']) console[k] = () => {};
 const модуль = (имя) => import('file:///' + path.join(КОРЕНЬ, имя).replace(/\\/g, '/') + '?v=' + ВЕРСИЯ);
+await (await модуль('i18n.js')).загрузитьАнглийский(); // словарь грузится по надобности
 
 let всего = 0;
 const провалы = [];
@@ -991,6 +992,51 @@ settings.tempoView = 'xray';
   проверить('дневник: зацикленное ждёт касания', безПаузы.length === 0 && /\.hud-diary-entry\.fx-active :is\(\.hud-dp, \.hud-diary-text\) \{ animation-play-state: running; \}/.test(dm), безПаузы.join(' | '));
   проверить('дневник: появление не выезжает вправо за поле (scale ≤ 1.02)', ![...dm.matchAll(/@keyframes hud-dm-in-[\w-]+ \{([^\n]*)\}/g)].some(м => [...м[1].matchAll(/scale: ([\d.]+)(?: ([\d.]+))?/g)].some(s => Number(s[1]) > 1.02 && !s[2])));
   проверить('дневник: почерк по настроению — выключатель, по умолчанию включён', S.defaultSettings.diaryMoodHand === 'on' && css('customize.js').includes("основа.выбор('diaryMoodHand'") && css('index.js').includes("setProperty('--hud-dm-gate', 'initial')"));
+  {
+    // Настройку не находили: она стоит у вида дневника и предлагается по нажатию на любой его вид.
+    const ку = css('customize.js'), карта = (await модуль('customize-links.js')).КАРТА;
+    проверить('дневник: почерк по настроению — рядом с видом дневника, один раз', /б\.ключ === 'diaryView' \? основа\.выбор\('diaryMoodHand'/.test(ку) && ку.split("выбор('diaryMoodHand'").length === 2);
+    const виды = ['.hud-diary-entry', '.hud-diary-about-user', '.hud-jv-book', '.hud-jv-blog', '.hud-jv-type', '.hud-jv-bk-fold', '.hud-jv-bl-hidden', '.hud-jv-tp-xx'];
+    const без = виды.filter(в => { const р = карта.find(([с]) => с.split(', ').includes(в)); return !р || !р[1].includes('diaryMoodHand') || !р[1].includes('diaryView'); });
+    проверить('дневник: нажатие в примере предлагает почерк у каждого вида', без.length === 0, без.join());
+  }
+  {
+    // Нажатие на мелочь внутри блока (пилюля, печать) не заслоняет вид самого блока.
+    const Лк = await модуль('customize-links.js'), простой = (с) => /^(?:\.[\w-]+)+$/.test(с);
+    const узел = (классы, наружу = null) => ({
+      dataset: {}, parentElement: наружу, classList: классы.split(' '), querySelector: () => null,
+      matches(с) { return с.split(', ').some(ч => простой(ч) && ч.slice(1).split('.').every(к => this.classList.includes(к))); },
+      closest(с) { for (let у = this; у; у = у.parentElement) if (у.matches(с)) return у; return null; },
+    });
+    const нажать = (...цепь) => Лк.ключиНажатия(цепь.reduce((наружу, к) => узел(к, наружу), null), null) || [];
+    const пары = [
+      [['hud-row f-inventory', 'hud-inventory-pill'], 'inventoryView'], [['hud-row f-goals', 'hud-detail-pill'], 'goalsView'], [['hud-row f-flags', 'hud-detail-pill'], 'flagsView'],
+      [['hud-key-block f-key-view', 'hud-key-item'], 'keyView'], [['hud-row drama-alert f-conflict', 'hud-conflict-pill'], 'conflictView'], [['hud-diary-entry', 'hud-diary-wax'], 'diaryView'],
+      [['hud-world-section hud-world-section-news', 'hud-news-headline'], 'newsView'], [['hud-world-section hud-world-section-eco', 'hud-eco-row'], 'economyView'], [['hud-pets', 'hud-pet-bond'], 'bondView'],
+    ];
+    const мимо = пары.filter(([ц, к]) => нажать(...ц)[0] !== к).map(([ц, к]) => ц.join(' > ') + ' ≠ ' + к);
+    проверить('нажатие: вид блока предлагается первым и через пилюлю', мимо.length === 0, мимо.join('; '));
+    const цель = нажать('hud-row f-goals', 'hud-detail-pill');
+    проверить('нажатие: к виду — настройки пилюли и общий фон с текстом', ['pillStyle', '~infoBlockBgAlpha', '~fontSizeMain'].every(к => цель.includes(к)), цель.join());
+    const фон = (...ц) => нажать(...ц).filter(к => к[0] === '~');
+    const близость = фон('hud-row nsfw', 'hud-tempo'), память = фон('hud-memory-body', 'hud-v-route'), дневник = фон('hud-diary-container', 'hud-diary-entry');
+    проверить('нажатие: у близости фон «18+», в памяти — и плашки, и сама память, у телефона своего хватает', близость.includes('~nsfwColor') && !близость.includes('~infoBlockBgStart')
+      && память.includes('~infoBlockBgStart') && память.includes('~memoryBgStart') && дневник.includes('~textColor') && !дневник.includes('~infoBlockBgStart')
+      && фон('hud-phone-emulator', 'hud-phone-app').length === 0, [близость, память, дневник].map(х => х.join()).join(' / '));
+    const безВида = нажать('hud-row nsfw', 'hud-nsfw-pill');
+    проверить('нажатие: в ряду без видов — пилюля, цвет ряда и текст', ['pillStyle', 'nsfwColor', '~fontMain'].every(к => безВида.includes(к)), безВида.join());
+    const ссылки = css('customize-links.js');
+    // Селектор, которого не знает старый WebView, роняет matches — и с ним все нажатия.
+    проверить('нажатие: в карте только простые селекторы', !Лк.КАРТА.some(([с]) => /:has\(|:is\(|:where\(/.test(с)));
+    проверить('нажатие: печать и дракон не заслоняют блок под собой', Лк.соСлоем(['bgDragon'], ['goalsView', 'pillStyle', '~fontMain']).join() === 'goalsView,pillStyle,bgDragon,~fontMain'
+      && Лк.соСлоем(['hangPendant'], ['headerStyle']).join() === 'hangPendant,headerStyle' && /соСлоем\(слой, подСлоем \|\| \[\]\)/.test(ссылки));
+    проверить('нажатие: листается панель, а не страница', !/scrollIntoView\(/.test(ссылки) && css('index.js').includes("ссылки.кСерединеПанели("));
+    const мир = css('render/world.js');
+    проверить('нажатие: у слухов и комментариев свой класс', мир.includes('hud-world-section-rumors') && мир.includes('hud-world-section-cmt'));
+    const карта = (с) => Лк.КАРТА.find(([х]) => х.split(', ').includes(с))[1];
+    const выключенные = ['nameHanko', 'verticalName', 'dayCount', 'epigraph'].filter(к => !карта('.hud-title').includes(к)).concat(['dossierTag', 'waxSeal', 'hangPendant'].filter(к => !карта('.hud-header').includes(к)));
+    проверить('нажатие: выключенные украшения предлагаются там, где появятся', выключенные.length === 0 && карта('.hud-body').includes('groupDividers') && карта('.hud-body').includes('cardSignature'), выключенные.join());
+  }
   проверить('дневник: заслонка почерка объявлена пустой', /:root \{ --hud-dm-gate: ; \}/.test(dm) && (dm.match(/--hud-dm-font: var\(--hud-dm-gate\)/g) || []).length >= 10);
   // Переделанные по просьбе листы: свой цвет, не близкий ни к одному соседу.
   const цвета = Object.fromEntries([...css('css/base.css').matchAll(/\.hud-diary-mood-([a-z]+) \{ --dm: (#[0-9a-f]{6}); \}/g)].map(м => [м[1], м[2]]));

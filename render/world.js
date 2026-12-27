@@ -7,15 +7,15 @@
 // settings.showComments напрямую из замыкания index.js. Теперь флаг
 // приходит четвёртым аргументом — модуль не знает про глобальные настройки.
 
-import { кнопкаПодсказки } from './erase-button.js?v=23.91.24-species.1';
-import { escapeHtml, hudHashSeed, commentInitials, hudHasMeaningfulValue, безБуквицы } from '../utils.js?v=23.91.24-species.1';
-import { сПравкой, гдеПравка } from '../edit-mark.js?v=23.91.24-species.1';
-import { HUD_AVATAR_COLORS, кружокФото } from '../avatars.js?v=23.91.24-species.1';
-import { buildEconomyHTML, buildEventsHTML, buildCityHTML, разборЭкономики, разборАфиши, разборГорода } from './world-city.js?v=23.91.24-species.1';
-import { видБлока } from './views.js?v=23.91.24-species.1';
-import { settings } from '../settings.js?v=23.91.24-species.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.24-species.1';
-import { разобратьВесть } from './medieval-life.js?v=23.91.24-species.1';
+import { кнопкаПодсказки } from './erase-button.js?v=23.91.25-species.1';
+import { escapeHtml, hudHashSeed, commentInitials, hudHasMeaningfulValue, безБуквицы } from '../utils.js?v=23.91.25-species.1';
+import { сПравкой, гдеПравка } from '../edit-mark.js?v=23.91.25-species.1';
+import { HUD_AVATAR_COLORS, кружокФото } from '../avatars.js?v=23.91.25-species.1';
+import { buildEconomyHTML, buildEventsHTML, buildCityHTML, разборЭкономики, разборАфиши, разборГорода } from './world-city.js?v=23.91.25-species.1';
+import { видБлока } from './views.js?v=23.91.25-species.1';
+import { settings } from '../settings.js?v=23.91.25-species.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.25-species.1';
+import { разобратьВесть } from './medieval-life.js?v=23.91.25-species.1';
 
 // Заголовки разделов «Мира» по эпохе: в средневековье нет «новостей»,
 // «афиши» и «комментариев Сети» — есть глашатай, ярмарки и пересуды.
@@ -31,10 +31,10 @@ const СРЕДНЕВЕКОВЬЕ = {
   '💬 Комментарии Сети': '💬 Пересуды',
 };
 const З = (заголовок) => (старина() && СРЕДНЕВЕКОВЬЕ[заголовок]) || заголовок;
-import { знакЗодиака } from '../i18n.js?v=23.91.24-species.1';
-import { украшен, запасные, созвездие, ЗНАКОВ, знакЛюбой, РОВНЫХ, стихияЗнака, рисунокДня, шар } from './decor-world.js?v=23.91.24-species.1';
-import { ЗНАКИ_ЯВЛЕНИЙ, ЯВЛЕНИЯ, ЯВЛЕНИЯ_ПОСЛЕ, ВЕТЕР_СИЛЬНЫЙ } from './decor-sky.js?v=23.91.24-species.1';
-import { видНовостей, видСлухов, видЭкономики, видГорода, видПрогноза, видГороскопа, видАфиши, видОбъявлений, видКомментариев } from './world-views.js?v=23.91.24-species.1';
+import { знакЗодиака } from '../i18n.js?v=23.91.25-species.1';
+import { украшен, запасные, созвездие, ЗНАКОВ, знакЛюбой, РОВНЫХ, стихияЗнака, рисунокДня, шар } from './decor-world.js?v=23.91.25-species.1';
+import { ЗНАКИ_ЯВЛЕНИЙ, ЯВЛЕНИЯ, ЯВЛЕНИЯ_ПОСЛЕ, ВЕТЕР_СИЛЬНЫЙ } from './decor-sky.js?v=23.91.25-species.1';
+import { видНовостей, видСлухов, видЭкономики, видГорода, видПрогноза, видГороскопа, видАфиши, видОбъявлений, видКомментариев } from './world-views.js?v=23.91.25-species.1';
 
 // Вид блока «Мира» из «Кастомизации»: новый — если выбран и собрался,
 // иначе прежний (render/world-views.js).
@@ -254,7 +254,7 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
   if (worldData.rumors && worldData.rumors.length > 0) {
     html += `<div class="hud-hint-box">${кнопкаПодсказки('rumor', worldData.rumors)}</div>`;
     html += вМире('rumorsView', вид => видСлухов(worldData.rumors, вид, З('🗣️ Слухи')),
-      () => `<div class="hud-world-section"><div class="hud-world-title">${З('🗣️ Слухи')}</div><ul class="hud-world-list">${worldData.rumors.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul></div>`);
+      () => `<div class="hud-world-section hud-world-section-rumors"><div class="hud-world-title">${З('🗣️ Слухи')}</div><ul class="hud-world-list">${worldData.rumors.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul></div>`);
   }
   // Прогноз погоды — после новостей и слухов, перед объявлениями.
   // Экономика и городские службы — сразу за слухами: это та же лента города.
@@ -358,7 +358,7 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
     });
     html += `<div class="hud-hint-box">${кнопкаПодсказки('comment', комментарии.map(к => ({ k: к.text, t: `${к.name}: ${к.text}` })))}</div>`;
     html += вМире('commentsView', вид => видКомментариев(комментарии, вид, З('💬 Комментарии Сети')),
-      () => `<div class="hud-world-section"><div class="hud-world-title">${З('💬 Комментарии Сети')}</div><div class="hud-comments-list">${комментарии.map(к => `<div class="hud-comment">${кружокФото('span', 'hud-comment-avatar', к.name, к.initials, `background:${к.color}`)}<div class="hud-comment-body"><span class="hud-comment-name">${escapeHtml(к.name)}</span><span class="hud-comment-text">${escapeHtml(к.text)}</span></div></div>`).join('')}</div></div>`);
+      () => `<div class="hud-world-section hud-world-section-cmt"><div class="hud-world-title">${З('💬 Комментарии Сети')}</div><div class="hud-comments-list">${комментарии.map(к => `<div class="hud-comment">${кружокФото('span', 'hud-comment-avatar', к.name, к.initials, `background:${к.color}`)}<div class="hud-comment-body"><span class="hud-comment-name">${escapeHtml(к.name)}</span><span class="hud-comment-text">${escapeHtml(к.text)}</span></div></div>`).join('')}</div></div>`);
   }
   html += `</div>`;
   if (headlineTitles.length > 0) {
