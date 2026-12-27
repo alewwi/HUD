@@ -7,13 +7,13 @@
 // сколько нужно в сутки, наполненность груди по времени с кормления.
 // Оформление — css/family.css.
 
-import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок } from '../utils.js?v=23.91.25-species.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.25-species.1';
-import { родыЧьи, словоПолов, деньРодов, дм } from './conception.js?v=23.91.25-species.1';
-import { подождатьДо, ДНЕЙ_ПОСЛЕ_РОДОВ } from './rest-hint.js?v=23.91.25-species.1';
-import { послеродовое, видКормления, часовМежду } from './fertility.js?v=23.91.25-species.1';
-import { видСемьи, видПослеродового } from './family-views.js?v=23.91.25-species.1';
-import { стариннаяЗабота } from '../era.js?v=23.91.25-species.1';
+import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок } from '../utils.js?v=23.91.26-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.26-species.1';
+import { родыЧьи, словоПолов, деньРодов, дм } from './conception.js?v=23.91.26-species.1';
+import { подождатьДо, ДНЕЙ_ПОСЛЕ_РОДОВ } from './rest-hint.js?v=23.91.26-species.1';
+import { послеродовое, видКормления, часовМежду } from './fertility.js?v=23.91.26-species.1';
+import { видСемьи, видПослеродового, ЦВЕТ_ГРАФЫ } from './family-views.js?v=23.91.26-species.1';
+import { стариннаяЗабота } from '../era.js?v=23.91.26-species.1';
 
 function метки(value) {
   const о = {};
@@ -38,7 +38,7 @@ export function buildPostpartum(value, { кто = '', сцена = '', врем�
   const часы = ещёНеКормила ? NaN : часовМежду(п['последнее кормление'], время);
   const с = дней !== null ? послеродовое(дней, { кормление, часыСКормления: часы, детей: (р && р.число) || 1 }) : null;
   const близость = дней !== null && дней < ДНЕЙ_ПОСЛЕ_РОДОВ ? подождатьДо(дм(дата + ДНЕЙ_ПОСЛЕ_РОДОВ * 864e5), 'birth') : '';
-  const строка = (подпись, текст, класс = '') => текст ? `<div class="hud-pp-row${класс}"><span>${escapeHtml(подпись)}</span><p>${applyTooltips(текст)}</p></div>` : '';
+  const строка = (подпись, текст, класс = '') => текст ? `<div class="hud-pp-row${класс}"><b class="hud-kp k-${ЦВЕТ_ГРАФЫ[подпись] || 'blue'}">${escapeHtml(подпись)}</b><p>${applyTooltips(текст)}</p></div>` : '';
   // Грудь объёмом: каплевидная форма, свет сверху-слева и тень снизу, ареола
   // с переходом, блик. Молоко видно внутри — волнистый уровень.
   const грудь = (полнота, левая) => {

@@ -175,7 +175,7 @@
 
 .hud-os-subtitle { display: flex; gap: 4px; overflow: hidden; opacity: 1; transition: all 0.3s ease; max-width: 500px; }
 .hud-toggle-input:checked ~ .hud-os-topbar .hud-os-subtitle { opacity: 0; max-width: 0; margin: 0; padding: 0; pointer-events: none; }
-.hud-preview-tag { background: rgba(0,0,0,0.2); border: 1px solid var(--hud-border); padding: 2px 6px; border-radius: 4px; font-size: 0.85em; color: var(--hud-text-muted); white-space: nowrap; font-weight: normal; }
+.hud-preview-tag { background: rgba(0,0,0,0.2); border: 1px solid var(--hud-border); padding: 2px 6px; border-radius: 4px; font-size: max(calc(11px * var(--hud-fs, 1)), 0.85em); color: var(--hud-text-muted); white-space: nowrap; font-weight: normal; }
 
 /* КНОПКА И ЗВЕЗДОЧКИ ЗАГРУЗКИ */
 .hud-os-topbar-right { display: flex; align-items: center; gap: 8px; }
@@ -1743,7 +1743,7 @@
 /* 12-часовой формат (настройка «🕘 Время»): маленькое AM/PM у верха цифр. */
 .hud-time-ampm { display: inline-block; margin-left: .2em; font-size: .36em; letter-spacing: .06em; vertical-align: top; line-height: 1.2; opacity: 1; }
 .hud-date-display {
-    font-size: 0.78em; text-transform: uppercase;
+    font-size: max(calc(11px * var(--hud-fs, 1)), 0.78em); text-transform: uppercase;
     letter-spacing: 1.5px; margin-top: 6px; font-weight: 600; 
 }
 
@@ -1966,7 +1966,7 @@
 .hud-schedule-time { font-family: monospace; font-weight: bold; color: var(--hud-accent-text, var(--hud-accent)); font-size: 0.95em; min-width: 45px; flex-shrink: 0; margin-top: 2px; }
 .hud-schedule-event { color: var(--hud-text); font-size: 0.9em; line-height: 1.4; background: rgba(0,0,0,0.2); padding: 8px 12px; border-radius: 8px; width: 100%; border: 1px solid var(--hud-border); transition: all 0.2s ease; }
 
-.hud-detail-pill { background: rgba(0, 0, 0, 0.2); border: 1px solid var(--hud-border); padding: 8px 12px; border-radius: 6px; font-size: 0.9em; color: var(--hud-text); line-height: 1.4; transition: all 0.2s ease; cursor: pointer; }
+.hud-detail-pill { background: rgba(0, 0, 0, 0.2); border: 1px solid var(--hud-border); padding: 8px 12px; border-radius: 6px; font-size: max(calc(11px * var(--hud-fs, 1)), 0.9em); color: var(--hud-text); line-height: 1.4; transition: all 0.2s ease; cursor: pointer; }
 
 /* Горизонтальный скролл для ключей */
 .hud-key-block { background: var(--glass-sheen, none), var(--hud-card-inner-bg); box-shadow: var(--glass-plate, none); border-radius: 8px; padding: 10px 12px; margin: 0; display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--hud-border); grid-column: 1 / -1; transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; max-width: 100%; overflow-x: auto; }
@@ -2072,8 +2072,8 @@
 :root.hud-tab-h .hud-phone-mockup.intercept-mode { height: auto; max-height: max(var(--hud-tab-max-height), 340px); }
 :root.hud-tab-h .hud-phone-mockup.intercept-mode .hud-phone-subbody { height: auto; min-height: 0; max-height: calc(max(var(--hud-tab-max-height), 340px) - 35px); }
 
-.hud-phone-statusbar { display: flex; justify-content: space-between; align-items: center; padding: 4px 16px; font-size: 0.7em; color: #dcdbde; background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(255,255,255,0.05); }
-.hud-phone-owner-label { opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); font-size: 0.95em; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; transition: color 0.3s; }
+.hud-phone-statusbar { display: flex; justify-content: space-between; align-items: center; padding: 4px 16px; font-size: max(calc(11px * var(--hud-fs, 1)), 0.7em); color: #dcdbde; background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(255,255,255,0.05); }
+.hud-phone-owner-label { opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); font-size: max(calc(11px * var(--hud-fs, 1)), 0.95em); text-transform: uppercase; letter-spacing: 1px; font-weight: bold; transition: color 0.3s; }
 
 .hud-phone-owner-label.intercept-status { opacity: 1; }
 
@@ -2097,10 +2097,10 @@
 .hud-msg-wrapper { display: flex; gap: 8px; max-width: 85%; }
 .hud-msg-wrapper.incoming { align-self: flex-start; }
 .hud-msg-wrapper.outgoing { align-self: flex-end; flex-direction: row-reverse; }
-.hud-msg-avatar { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; font-size: 0.75em; font-weight: bold; color: var(--hud-accent-text, var(--hud-accent)); flex-shrink: 0; margin-top: auto; }
+.hud-msg-avatar { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; font-size: max(calc(10px * var(--hud-fs, 1)), 0.75em); font-weight: bold; color: var(--hud-accent-text, var(--hud-accent)); flex-shrink: 0; margin-top: auto; }
 .hud-msg-content { display: flex; flex-direction: column; gap: 2px; }
 .hud-msg-wrapper.outgoing .hud-msg-content { align-items: flex-end; }
-.hud-msg-sender { font-size: 0.65em; color: #c5c3c8; margin: 0 4px; }
+.hud-msg-sender { font-size: max(calc(11px * var(--hud-fs, 1)), 0.65em); color: #c5c3c8; margin: 0 4px; }
 .hud-msg-bubble { display: flex; flex-direction: column; padding: 8px 12px; font-size: 0.88em; line-height: 1.4; }
 .hud-msg-wrapper.incoming .hud-msg-bubble { color: #e2e2e6; border-radius: 14px 14px 14px 4px; }
 .hud-msg-wrapper.outgoing .hud-msg-bubble { color: #fff; border-radius: 14px 14px 4px 14px; }
@@ -2172,8 +2172,10 @@
 .hud-memory-body.hud-memory-scroll,
 .hud-phone-chat-area,
 .hud-phone-chat-list { overscroll-behavior: contain; touch-action: pan-y; }
+.hud-diary-entry { --dn-a: 95%; --dn-t: 0%; }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-diary-entry { --dn-a: calc(15% + var(--hud-card-inner-alpha, 15%) * .6); --dn-t: 24%; }
 .hud-diary-entry {
-    background: #1a1a24;
+    background: color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), #1a1a24) var(--dn-a), transparent);
     background-image: repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.07) 25px, rgba(255,255,255,0.07) 26px);
     border-left: 2px solid #e11d48;
     padding: 10px 16px 10px 30px;
@@ -2195,7 +2197,7 @@
 .hud-diary-sticker {
     position: absolute; right: 8px; top: 10px; transform: rotate(10deg);
     background: color-mix(in oklab, rgb(255 245 197) var(--hud-paper-tint), var(--hud-paper)); color: var(--hud-paper-ink); border: 1px solid var(--hud-paper-line);
-    border-radius: 4px; padding: 4px 6px; font-size: 0.68em; font-weight: 700; letter-spacing: 0.08em;
+    border-radius: 4px; padding: 4px 6px; font-size: max(calc(10px * var(--hud-fs, 1)), 0.68em); font-weight: 700; letter-spacing: 0.08em;
     box-shadow: 0 4px 10px rgba(0,0,0,0.18); font-family: 'Segoe UI', sans-serif;
     line-height: 1.1; z-index: 2;
 }
@@ -2301,7 +2303,7 @@
 
 
 .hud-diary-entry.hud-diary-mood-angry {
-    background: linear-gradient(180deg, rgba(28, 18, 18, 0.96), rgba(22, 17, 15, 0.96)), repeating-linear-gradient(transparent, transparent 22px, rgba(255,255,255,0.06) 22px, rgba(255,255,255,0.06) 23px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(28 18 18)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(22 17 15)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 22px, rgba(255,255,255,0.06) 22px, rgba(255,255,255,0.06) 23px);
     border-left-color: #ff7b7b;
     clip-path: polygon(0 0, 100% 0, 100% 98%, 96% 100%, 92% 99%, 86% 100%, 81% 99%, 100% 100%, 0 100%);
     animation: hud-diary-shake 0.18s linear infinite alternate;
@@ -2330,7 +2332,7 @@
 }
 
 .hud-diary-entry.hud-diary-mood-panic {
-    background: linear-gradient(180deg, rgba(24, 18, 28, 0.96), rgba(18, 18, 20, 0.96)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.06) 25px, rgba(255,255,255,0.06) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(24 18 28)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(18 18 20)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.06) 25px, rgba(255,255,255,0.06) 26px);
     transform: rotate(-1.4deg) skewX(-1.5deg);
     box-shadow: 0 6px 16px rgba(0,0,0,0.35);
 }
@@ -2360,7 +2362,7 @@
 /* Апатия: плоский обесцвеченный лист без тени. Ни наклона, ни бликов —
    писать не хотелось. */
 .hud-diary-entry.hud-diary-mood-apathy {
-    background: linear-gradient(180deg, rgba(22,22,24,0.95), rgba(20,20,22,0.95)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.035) 25px, rgba(255,255,255,0.035) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(22 22 24)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(20 20 22)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.035) 25px, rgba(255,255,255,0.035) 26px);
     border-left-color: #55575e;
     filter: grayscale(0.72) brightness(0.86) contrast(0.94);
     box-shadow: none;
@@ -2375,7 +2377,7 @@
 
 /* Скука: на полях машинально нарисованы спираль, штриховка и точки. */
 .hud-diary-entry.hud-diary-mood-bored {
-    background: linear-gradient(180deg, rgba(24,24,21,0.95), rgba(21,21,19,0.95)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.06) 25px, rgba(255,255,255,0.06) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(24 24 21)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(21 21 19)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.06) 25px, rgba(255,255,255,0.06) 26px);
     border-left-color: #8b8557;
     transform: rotate(-0.2deg);
 }
@@ -2397,7 +2399,7 @@
 
 /* Радость: лист приподнят и тёплый, по бумаге разлит свет. */
 .hud-diary-entry.hud-diary-mood-joy {
-    background: linear-gradient(180deg, rgba(34,28,20,0.95), rgba(26,23,19,0.95)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,235,190,0.08) 25px, rgba(255,235,190,0.08) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(34 28 20)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(26 23 19)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,235,190,0.08) 25px, rgba(255,235,190,0.08) 26px);
     border-left-color: #ffc46b;
     transform: rotate(0.45deg) translateY(-1px);
     filter: saturate(1.12) brightness(1.05);
@@ -2416,7 +2418,7 @@
 
 /* Облегчение: выдох. Лист выровнен, снизу поднимается светлая дымка. */
 .hud-diary-entry.hud-diary-mood-relief {
-    background: linear-gradient(180deg, rgba(18,25,24,0.95), rgba(20,26,25,0.95)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.055) 25px, rgba(255,255,255,0.055) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(18 25 24)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(20 26 25)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.055) 25px, rgba(255,255,255,0.055) 26px);
     border-left-color: #7fd0b4;
     transform: none;
     box-shadow: 0 3px 12px rgba(0,0,0,0.22), inset 0 -18px 26px -18px rgba(127,208,180,0.28);
@@ -2432,7 +2434,7 @@
 
 /* Спокойствие: ровный лист без наклона, сверху прохладный отсвет. */
 .hud-diary-entry.hud-diary-mood-neutral {
-    background: linear-gradient(180deg, rgba(23,23,29,0.95), rgba(20,20,26,0.95)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.06) 25px, rgba(255,255,255,0.06) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(23 23 29)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(20 20 26)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.06) 25px, rgba(255,255,255,0.06) 26px);
     border-left-color: #7f8aa3;
     transform: none;
     box-shadow: 0 4px 14px rgba(0,0,0,0.26);
@@ -2446,7 +2448,7 @@
 /* Равнодушие: холодный лист с инеем по кромке. Почерк выпрямляется —
    курсив уходит, буквы расставлены ровно и на расстоянии. */
 .hud-diary-entry.hud-diary-mood-cold {
-    background: linear-gradient(180deg, rgba(18,22,28,0.96), rgba(16,19,24,0.96)), repeating-linear-gradient(transparent, transparent 25px, rgba(200,225,255,0.05) 25px, rgba(200,225,255,0.05) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(18 22 28)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(16 19 24)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(200,225,255,0.05) 25px, rgba(200,225,255,0.05) 26px);
     border-left-color: #7fa8c8;
     border-radius: 1px;
     transform: none;
@@ -2471,7 +2473,7 @@
 
 /* Раздражение: тёплый лист и злая короткая штриховка в углу. */
 .hud-diary-entry.hud-diary-mood-irritation {
-    background: linear-gradient(180deg, rgba(30,23,17,0.96), rgba(23,18,14,0.96)), repeating-linear-gradient(transparent, transparent 24px, rgba(255,255,255,0.06) 24px, rgba(255,255,255,0.06) 25px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(30 23 17)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(23 18 14)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 24px, rgba(255,255,255,0.06) 24px, rgba(255,255,255,0.06) 25px);
     border-left-color: #e08a3c;
     transform: rotate(0.55deg);
     box-shadow: 0 5px 15px rgba(0,0,0,0.34), inset 0 0 16px rgba(224,138,60,0.10);
@@ -2495,7 +2497,7 @@
 /* Нервозность: наколотые точки, неровные чёрточки и мелкая дрожь листа
    (дрожь стоит на паузе до тапа или наведения). */
 .hud-diary-entry.hud-diary-mood-nervous {
-    background: linear-gradient(180deg, rgba(24,24,20,0.95), rgba(20,21,19,0.95)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.06) 25px, rgba(255,255,255,0.06) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(24 24 20)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(20 21 19)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.06) 25px, rgba(255,255,255,0.06) 26px);
     border-left-color: #c9d15f;
     box-shadow: 0 5px 14px rgba(0,0,0,0.30);
     animation: hud-diary-jitter 2.6s ease-in-out infinite;
@@ -2527,7 +2529,7 @@
 
 /* Триумф: золотая кромка и блик, идущий по листу — тоже до тапа стоит. */
 .hud-diary-entry.hud-diary-mood-triumph {
-    background: linear-gradient(180deg, rgba(35,29,16,0.96), rgba(24,21,14,0.96)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,225,150,0.08) 25px, rgba(255,225,150,0.08) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(35 29 16)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(24 21 14)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,225,150,0.08) 25px, rgba(255,225,150,0.08) 26px);
     border-left-color: #e5b64b;
     transform: rotate(-0.5deg) scale(1.004);
     box-shadow: 0 8px 24px rgba(0,0,0,0.36), inset 0 0 30px rgba(229,182,75,0.16), 0 0 0 1px rgba(229,182,75,0.22);
@@ -2554,7 +2556,7 @@
 /* Похоть и желание: тёмный винный лист, жар поднимается снизу, строки
    чуть плывут. */
 .hud-diary-entry.hud-diary-mood-lust {
-    background: linear-gradient(180deg, rgba(32,14,24,0.96), rgba(22,11,18,0.96)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,190,220,0.06) 25px, rgba(255,190,220,0.06) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(32 14 24)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(22 11 18)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,190,220,0.06) 25px, rgba(255,190,220,0.06) 26px);
     border-left-color: #d9457f;
     transform: rotate(0.35deg);
     filter: saturate(1.18);
@@ -2575,7 +2577,7 @@
 /* Любовь: тёплый розово-золотой ореол, лист чуть приподнят. Отличается
    от радости мягкостью и цветом — там золото, здесь розовое тепло. */
 .hud-diary-entry.hud-diary-mood-love {
-    background: linear-gradient(180deg, rgba(46,28,34,0.95), rgba(35,23,28,0.95)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,214,224,0.10) 25px, rgba(255,214,224,0.10) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(46 28 34)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(35 23 28)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,214,224,0.10) 25px, rgba(255,214,224,0.10) 26px);
     border-left-color: #ff9ab0;
     transform: rotate(-0.4deg) translateY(-1px);
     filter: saturate(1.10) brightness(1.06);
@@ -2599,7 +2601,7 @@
 /* Брезгливость: болезненная жёлто-зелёная бумага в липких разводах,
    лист заметно отодвинут от читателя. */
 .hud-diary-entry.hud-diary-mood-disgust {
-    background: linear-gradient(180deg, rgba(24,26,16,0.96), rgba(19,20,14,0.96)), repeating-linear-gradient(transparent, transparent 25px, rgba(220,235,150,0.05) 25px, rgba(220,235,150,0.05) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(24 26 16)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(19 20 14)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(220,235,150,0.05) 25px, rgba(220,235,150,0.05) 26px);
     border-left-color: #9fb03c;
     transform: rotate(1.1deg);
     filter: saturate(0.86);
@@ -2617,7 +2619,7 @@
 
 /* Разочарование: свет ушёл сверху вниз, краски выцвели, лист осел. */
 .hud-diary-entry.hud-diary-mood-disappointment {
-    background: linear-gradient(180deg, rgba(24,25,29,0.95), rgba(17,18,21,0.96)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.045) 25px, rgba(255,255,255,0.045) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(24 25 29)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(17 18 21)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.045) 25px, rgba(255,255,255,0.045) 26px);
     border-left-color: #6b7686;
     transform: rotate(0.7deg);
     filter: saturate(0.62) brightness(0.92);
@@ -2636,7 +2638,7 @@
 /* Осознание: по листу проходит светлая полоса, бумага чистая и ровная —
    в отличие от спокойствия здесь есть направление, луч. */
 .hud-diary-entry.hud-diary-mood-realization {
-    background: linear-gradient(180deg, rgba(20,24,30,0.95), rgba(17,21,27,0.95)), repeating-linear-gradient(transparent, transparent 25px, rgba(210,232,255,0.06) 25px, rgba(210,232,255,0.06) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(20 24 30)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(17 21 27)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(210,232,255,0.06) 25px, rgba(210,232,255,0.06) 26px);
     border-left-color: #6fc6f0;
     transform: none;
     box-shadow: 0 5px 16px rgba(0,0,0,0.28), inset 0 0 24px rgba(111,198,240,0.10);
@@ -2655,7 +2657,7 @@
    Рваный край сделан clip-path'ом, как у ярости, но другой формы: там
    лист дрожит, здесь он разрушен. */
 .hud-diary-entry.hud-diary-mood-collapse {
-    background: linear-gradient(180deg, rgba(18,17,19,0.97), rgba(11,11,12,0.97)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.04) 25px, rgba(255,255,255,0.04) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(18 17 19)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(11 11 12)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.04) 25px, rgba(255,255,255,0.04) 26px);
     border-left-color: #7a5560;
     transform: rotate(1.2deg) skewY(0.5deg);
     filter: brightness(0.90) saturate(0.70);
@@ -2677,7 +2679,7 @@
 /* Преданность и защита: лист под охраной — по кромке идёт золотой обод,
    и свет медленно обходит его по кругу. */
 .hud-diary-entry.hud-diary-mood-devotion {
-    background: linear-gradient(180deg, rgba(18,24,32,0.96), rgba(15,20,27,0.96)), repeating-linear-gradient(transparent, transparent 25px, rgba(200,224,255,0.06) 25px, rgba(200,224,255,0.06) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(18 24 32)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(15 20 27)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(200,224,255,0.06) 25px, rgba(200,224,255,0.06) 26px);
     border-left-color: #d8b24a;
     transform: none;
     box-shadow: 0 5px 16px rgba(0,0,0,0.34), inset 0 0 0 1px rgba(216,178,74,0.22), inset 0 0 26px rgba(216,178,74,0.10);
@@ -2703,7 +2705,7 @@
 /* Уют: круг лампового света, который еле заметно дышит, и вязаная кромка
    пледа по нижнему краю. */
 .hud-diary-entry.hud-diary-mood-cozy {
-    background: linear-gradient(180deg, rgba(38,28,19,0.95), rgba(28,21,15,0.95)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,224,178,0.07) 25px, rgba(255,224,178,0.07) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(38 28 19)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(28 21 15)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,224,178,0.07) 25px, rgba(255,224,178,0.07) 26px);
     border-left-color: #e6a95c;
     transform: rotate(-0.25deg);
     box-shadow: 0 6px 18px rgba(0,0,0,0.32), inset 0 0 30px rgba(230,169,92,0.14);
@@ -2728,7 +2730,7 @@
 /* Покой: по листу очень медленно проходит ровная волна света. Ни наклона,
    ни пятен — в отличие от спокойствия здесь именно неподвижность. */
 .hud-diary-entry.hud-diary-mood-peace {
-    background: linear-gradient(180deg, rgba(18,24,26,0.95), rgba(16,21,23,0.95)), repeating-linear-gradient(transparent, transparent 25px, rgba(210,238,240,0.05) 25px, rgba(210,238,240,0.05) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(18 24 26)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(16 21 23)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(210,238,240,0.05) 25px, rgba(210,238,240,0.05) 26px);
     border-left-color: #78c2c0;
     transform: none;
     box-shadow: 0 4px 14px rgba(0,0,0,0.24), inset 0 0 26px rgba(120,194,192,0.09);
@@ -2755,7 +2757,7 @@
 .hud-diary-stamp {
     display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; vertical-align: 1px;
     padding: 1px 7px 1px 5px; border-radius: 3px; max-width: 62%;
-    font: 600 calc(10px * var(--hud-fs, 1))/1.5 system-ui, sans-serif; letter-spacing: .04em; text-transform: lowercase;
+    font: 600 calc(11px * var(--hud-fs, 1))/1.5 system-ui, sans-serif; letter-spacing: .04em; text-transform: lowercase;
     color: var(--dm); border: 1px solid color-mix(in srgb, var(--dm) 55%, transparent);
     background: color-mix(in srgb, var(--dm) 12%, transparent);
     transform: rotate(-1.5deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -2792,26 +2794,26 @@
    раздражение, отвращение и нервы были одним бурым листом; радость, триумф и
    уют — одним золотым; разочарование, апатия и холод — одним серым. */
 .hud-diary-entry.hud-diary-mood-disgust {
-    background: linear-gradient(180deg, rgba(26,30,14,0.96), rgba(20,22,12,0.96)), repeating-linear-gradient(transparent, transparent 25px, rgba(210,230,120,0.05) 25px, rgba(210,230,120,0.05) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(26 30 14)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(20 22 12)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(210,230,120,0.05) 25px, rgba(210,230,120,0.05) 26px);
     box-shadow: 0 4px 14px rgba(0,0,0,0.38), inset 0 0 30px rgba(170,200,60,0.16);
 }
 .hud-diary-entry.hud-diary-mood-irritation {
-    background: linear-gradient(180deg, rgba(36,22,12,0.96), rgba(26,17,10,0.96)), repeating-linear-gradient(transparent, transparent 23px, rgba(255,170,90,0.06) 23px, rgba(255,170,90,0.06) 24px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(36 22 12)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(26 17 10)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 23px, rgba(255,170,90,0.06) 23px, rgba(255,170,90,0.06) 24px);
 }
 .hud-diary-entry.hud-diary-mood-triumph { box-shadow: 0 6px 18px rgba(0,0,0,0.36), inset 0 0 0 1px rgba(229,182,75,0.55), inset 0 0 0 4px rgba(20,14,6,0.6), inset 0 0 0 5px rgba(229,182,75,0.28); }
 .hud-diary-entry.hud-diary-mood-joy {
-    background: radial-gradient(circle at 96% 4%, rgba(255,226,120,0.26), transparent 34%), linear-gradient(180deg, rgba(34,30,16,0.95), rgba(26,22,14,0.95)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,240,180,0.06) 25px, rgba(255,240,180,0.06) 26px);
+    background: radial-gradient(circle at 96% 4%, rgba(255,226,120,0.26), transparent 34%), linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(34 30 16)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(26 22 14)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,240,180,0.06) 25px, rgba(255,240,180,0.06) 26px);
 }
 .hud-diary-entry.hud-diary-mood-cold {
-    background: linear-gradient(180deg, rgba(16,24,34,0.96), rgba(13,19,27,0.96)), repeating-linear-gradient(transparent, transparent 25px, rgba(190,225,255,0.06) 25px, rgba(190,225,255,0.06) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(16 24 34)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(13 19 27)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(190,225,255,0.06) 25px, rgba(190,225,255,0.06) 26px);
     box-shadow: 0 4px 14px rgba(0,0,0,0.36), inset 0 0 0 1px rgba(168,220,255,0.18), inset 0 0 26px rgba(150,205,255,0.12);
 }
 .hud-diary-entry.hud-diary-mood-disappointment {
-    background: linear-gradient(180deg, rgba(30,26,21,0.95), rgba(20,18,16,0.98)), repeating-linear-gradient(transparent, transparent 25px, rgba(220,200,170,0.05) 25px, rgba(220,200,170,0.05) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(30 26 21)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(20 18 16)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(220,200,170,0.05) 25px, rgba(220,200,170,0.05) 26px);
     transform: rotate(-0.6deg);
 }
 .hud-diary-entry.hud-diary-mood-relief {
-    background: linear-gradient(180deg, rgba(16,30,24,0.95), rgba(14,24,20,0.95)), repeating-linear-gradient(transparent, transparent 25px, rgba(170,240,200,0.06) 25px, rgba(170,240,200,0.06) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(16 30 24)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(14 24 20)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(170,240,200,0.06) 25px, rgba(170,240,200,0.06) 26px);
 }
 
 /* --- Новые темы ------------------------------------------------------------------ */
@@ -2821,7 +2823,7 @@
    искры, что поднимаются вверх и вправо. От «страсти» (розовый жар снизу)
    отличается направлением и цветом: здесь не горит, а тянет. */
 .hud-diary-entry.hud-diary-mood-craving {
-    background: linear-gradient(100deg, rgba(30,13,20,0.97), rgba(38,15,22,0.96) 70%, rgba(52,20,24,0.95)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,190,170,0.05) 25px, rgba(255,190,170,0.05) 26px);
+    background: linear-gradient(100deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(30 13 20)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(38 15 22)) var(--dn-a), transparent) 70%, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(52 20 24)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,190,170,0.05) 25px, rgba(255,190,170,0.05) 26px);
     border-left-color: #e8445a; transform: rotate(0.2deg);
     box-shadow: 0 6px 18px rgba(0,0,0,0.38), inset -26px 0 34px -22px rgba(232,68,90,0.40), inset 0 0 22px rgba(255,170,110,0.06);
 }
@@ -2841,7 +2843,7 @@
    желание» (тянет сейчас, к нему) и не синяя «грусть» (слёзы). */
 .hud-diary-mood-longing { --dm: #a99be6; }
 .hud-diary-entry.hud-diary-mood-longing {
-    background: linear-gradient(180deg, rgba(36,27,56,0.97), rgba(23,21,42,0.97) 62%, rgba(15,16,30,0.97)), repeating-linear-gradient(transparent, transparent 25px, rgba(200,190,255,0.05) 25px, rgba(200,190,255,0.05) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(36 27 56)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(23 21 42)) var(--dn-a), transparent) 62%, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(15 16 30)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(200,190,255,0.05) 25px, rgba(200,190,255,0.05) 26px);
     border-left-color: #a99be6;
     box-shadow: 0 6px 18px rgba(0,0,0,0.38), inset 0 -20px 26px -20px rgba(169,155,230,0.38), inset 0 0 22px rgba(140,130,220,0.06);
 }
@@ -2863,7 +2865,7 @@
 
 /* Надлом: лист пересекают трещины, буквы двоятся красным и голубым. */
 .hud-diary-entry.hud-diary-mood-madness {
-    background: linear-gradient(180deg, rgba(28,16,30,0.96), rgba(18,14,24,0.96)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.05) 25px, rgba(255,255,255,0.05) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(28 16 30)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(18 14 24)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,0.05) 25px, rgba(255,255,255,0.05) 26px);
     border-left-color: #ff4fd8; transform: rotate(0.8deg) skewY(-0.4deg);
     box-shadow: 0 6px 18px rgba(0,0,0,0.4), inset 0 0 26px rgba(255,79,216,0.12);
 }
@@ -2880,7 +2882,7 @@
 
 /* Расчёт: чертёжная калька — тёмно-синяя, с мелкой и крупной сеткой. */
 .hud-diary-entry.hud-diary-mood-calc {
-    background: linear-gradient(180deg, rgba(10,24,36,0.96), rgba(8,18,28,0.97)),
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(10 24 36)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(8 18 28)) var(--dn-a), transparent)),
         repeating-linear-gradient(0deg, transparent 0 9px, rgba(79,209,232,0.06) 9px 10px),
         repeating-linear-gradient(90deg, transparent 0 9px, rgba(79,209,232,0.06) 9px 10px);
     border-left-color: #4fd1e8; transform: none; border-radius: 3px;
@@ -2899,7 +2901,7 @@
 /* Азарт: косые гоночные полосы по краю и лист, чуть подавшийся вперёд.
    Цвет — электрический лайм: янтарный сливался с раздражением и триумфом. */
 .hud-diary-entry.hud-diary-mood-thrill {
-    background: linear-gradient(180deg, rgba(24,29,12,0.96), rgba(17,20,11,0.96)), repeating-linear-gradient(transparent, transparent 24px, rgba(214,245,130,0.06) 24px, rgba(214,245,130,0.06) 25px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(24 29 12)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(17 20 11)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 24px, rgba(214,245,130,0.06) 24px, rgba(214,245,130,0.06) 25px);
     border-left-color: #c8f53c; transform: rotate(-0.9deg) skewX(-1deg);
     box-shadow: 0 6px 16px rgba(0,0,0,0.38), inset 0 0 22px rgba(200,245,60,0.12);
 }
@@ -2914,7 +2916,7 @@
 
 /* Уважение: двойная тонкая рамка, как у почётной грамоты. */
 .hud-diary-entry.hud-diary-mood-respect {
-    background: linear-gradient(180deg, rgba(30,27,22,0.96), rgba(22,20,17,0.96)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,240,200,0.05) 25px, rgba(255,240,200,0.05) 26px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(30 27 22)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(22 20 17)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,240,200,0.05) 25px, rgba(255,240,200,0.05) 26px);
     border-left-color: #e8d7a8; transform: none;
     box-shadow: 0 4px 14px rgba(0,0,0,0.36), inset 0 0 0 4px rgba(22,20,17,0.9), inset 0 0 0 5px rgba(232,215,168,0.4), inset 0 0 0 8px rgba(22,20,17,0.9), inset 0 0 0 9px rgba(232,215,168,0.22);
 }
@@ -2923,7 +2925,7 @@
 
 /* Любопытство: луч лупы — светлый круг на тёмном листе. */
 .hud-diary-entry.hud-diary-mood-curiosity {
-    background: radial-gradient(circle at 78% 38%, rgba(79,224,176,0.16) 0 46px, rgba(79,224,176,0.28) 47px, transparent 49px), linear-gradient(180deg, rgba(14,28,26,0.96), rgba(12,20,19,0.96)), repeating-linear-gradient(transparent, transparent 25px, rgba(170,255,225,0.05) 25px, rgba(170,255,225,0.05) 26px);
+    background: radial-gradient(circle at 78% 38%, rgba(79,224,176,0.16) 0 46px, rgba(79,224,176,0.28) 47px, transparent 49px), linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(14 28 26)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(12 20 19)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 25px, rgba(170,255,225,0.05) 25px, rgba(170,255,225,0.05) 26px);
     border-left-color: #4fe0b0; transform: rotate(-0.3deg);
     box-shadow: 0 5px 14px rgba(0,0,0,0.36);
 }
@@ -2932,7 +2934,7 @@
 
 /* Напряжение: строки сжаты теснее, края давит тёмная виньетка, лист чуть приплюснут. */
 .hud-diary-entry.hud-diary-mood-stress {
-    background: linear-gradient(180deg, rgba(34,20,12,0.96), rgba(24,15,10,0.96)), repeating-linear-gradient(transparent, transparent 17px, rgba(255,160,90,0.07) 17px, rgba(255,160,90,0.07) 18px);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(34 20 12)) var(--dn-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), rgb(24 15 10)) var(--dn-a), transparent)), repeating-linear-gradient(transparent, transparent 17px, rgba(255,160,90,0.07) 17px, rgba(255,160,90,0.07) 18px);
     border-left-color: #e8642a; transform: scaleY(0.995);
     box-shadow: 0 5px 14px rgba(0,0,0,0.42), inset 0 0 0 1px rgba(232,100,42,0.2), inset 0 0 36px rgba(0,0,0,0.65);
 }
@@ -3198,7 +3200,7 @@
     justify-content: center;
     font-style: normal;
     font-weight: 800;
-    font-size: 0.68em;
+    font-size: max(calc(10px * var(--hud-fs, 1)), 0.68em);
     letter-spacing: 0.02em;
     color: #fff;
     text-shadow: 0 1px 2px rgba(0,0,0,0.45);
@@ -3213,7 +3215,7 @@
     color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none !important;
 }
 .hud-comment-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.hud-comment-name { font-style: normal; font-weight: 700; font-size: 0.82em; opacity: 1; letter-spacing: 0.02em; }
+.hud-comment-name { font-style: normal; font-weight: 700; font-size: max(calc(11px * var(--hud-fs, 1)), 0.82em); opacity: 1; letter-spacing: 0.02em; }
 .hud-comment-text { line-height: 1.4; }
 
 /* Бегущая строка BREAKING NEWS */
@@ -3235,7 +3237,7 @@
     background: #dc2626;
     color: #fff;
     font-family: 'Oswald', 'Arial Black', sans-serif;
-    font-size: 0.68em;
+    font-size: max(calc(11px * var(--hud-fs, 1)), 0.68em);
     font-weight: 900;
     letter-spacing: 0.12em;
     z-index: 1;
@@ -3250,7 +3252,7 @@
     animation: hudMarquee 30s linear infinite;
     animation-play-state: paused;
     font-family: 'Georgia', serif;
-    font-size: 0.78em;
+    font-size: max(calc(11px * var(--hud-fs, 1)), 0.78em);
     color: #fecaca;
 }
 .hud-breaking-seq { display: inline-flex; align-items: center; }
@@ -3323,7 +3325,7 @@
 }
 .hud-dream-text { position: relative; z-index: 2; font-size: 0.95em; color: #ccfbf1; line-height: 1.5; font-family: 'Georgia', serif; font-style: italic; filter: blur(10px); transition: filter 0.55s ease; }
 .hud-dream-meaning { position: relative; z-index: 2; margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(94, 234, 212, 0.3); font-size: 0.9em; color: #99f6e4; font-style: normal; filter: blur(10px); transition: filter 0.55s ease; }
-.hud-dream-meaning-label { font-weight: bold; color: #2dd4bf; text-transform: uppercase; font-size: 0.85em; letter-spacing: 0.5px; margin-right: 4px; }
+.hud-dream-meaning-label { font-weight: bold; color: #2dd4bf; text-transform: uppercase; font-size: max(calc(11px * var(--hud-fs, 1)), 0.85em); letter-spacing: 0.5px; margin-right: 4px; }
 .hud-dream-entry[data-crack="1"] .hud-dream-text,
 .hud-dream-entry[data-crack="1"] .hud-dream-meaning { filter: blur(7px); }
 .hud-dream-entry[data-crack="2"] .hud-dream-text,
@@ -3991,7 +3993,7 @@
 /* Красные уведомления-бейджики на вкладках телефонов и перехватов */
 .hud-unread-badge {
     display: inline-block; color: #fff; border-radius: 10px;
-    padding: 2px 6px; font-size: 0.85em; font-weight: bold; margin-left: 6px;
+    padding: 2px 6px; font-size: max(calc(10px * var(--hud-fs, 1)), 0.85em); font-weight: bold; margin-left: 6px;
     line-height: 1; vertical-align: middle;
 }
 :is(em, i).hud-unread-badge { color: #fff; } /* мимо цвета курсива Таверны (.mes_text i/em) */
@@ -4079,12 +4081,27 @@
 /* Плашка внутри плашки: акцент темы + цвет «Плашек», плотность — за ползунком, но всегда прозрачнее внешней,
    иначе два слоя складываются в чёрное. */
 .hud-os-card, .hud-phone-emulator { --hud-nest: color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, var(--hud-card-inner-color, #1c161b)) calc(5% + var(--hud-card-inner-alpha, 15%) * .4), transparent); }
+/* Лист внутри вида (бумага, доска, экран): цвет — тема, a — лёгкий, b — материал поплотнее. */
+.hud-os-card, .hud-phone-emulator { --hud-sheet-c: color-mix(in srgb, var(--hud-accent, #d96a8a) 24%, var(--hud-card-inner-color, #1c161b)); --hud-sheet-a: calc(7% + var(--hud-card-inner-alpha, 15%) * .55); --hud-sheet-b: calc(15% + var(--hud-card-inner-alpha, 15%) * .6); }
+/* Цвета смысла для подписей-пилюль: у каждой подписи свой цвет, не акцент темы — иначе пилюля сливается с плашкой. */
+:is(.hud-os-card, .hud-phone-emulator) { --hud-k-green: #5fc98a; --hud-k-red: #ee7a80; --hud-k-amber: #e7c46a; --hud-k-blue: #7fb4f0; --hud-k-violet: #b89cf2; --hud-k-teal: #5fc9c4; --hud-k-orange: #f0a56c; --hud-k-pink: #f08fc2; }
+:root:is(.hud-kinds-light, .hud-scheme-light, .hud-tavern-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) :is(.hud-os-card, .hud-phone-emulator) { --hud-k-green: #1f7a48; --hud-k-red: #b3303c; --hud-k-amber: #7d580c; --hud-k-blue: #235f9e; --hud-k-violet: #6a45ad; --hud-k-teal: #146d69; --hud-k-orange: #97480f; --hud-k-pink: #a32d6c; }
+.hud-kp { --kc: var(--hud-k-blue); display: inline-flex; align-items: center; gap: 5px; max-width: 100%; box-sizing: border-box; padding: 2px 9px; border-radius: var(--hud-r-chip); background: color-mix(in srgb, color-mix(in srgb, var(--kc) 34%, #150c12) 46%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc) 55%, transparent); color: color-mix(in srgb, var(--kc) 46%, #fff); font-size: max(11px, calc(11.5px * var(--hud-fs, 1))); font-weight: 700; font-style: normal; line-height: 1.4; overflow-wrap: break-word; }
+:root:is(.hud-kinds-light, .hud-scheme-light, .hud-tavern-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-kp { color: color-mix(in srgb, var(--kc) 78%, #000); background: color-mix(in srgb, var(--kc) 14%, transparent); }
+/* Курсив Таверны (.mes_text em, i) красит своим цветом: пилюле-курсиву нужен вес повыше. */
+:is(em, i).hud-kp { color: color-mix(in srgb, var(--kc) 62%, #fff); }
+:root:is(.hud-kinds-light, .hud-scheme-light, .hud-tavern-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) :is(em, i).hud-kp { color: color-mix(in srgb, var(--kc) 74%, #000); }
+.hud-kp.k-green { --kc: var(--hud-k-green); } .hud-kp.k-red { --kc: var(--hud-k-red); } .hud-kp.k-amber { --kc: var(--hud-k-amber); } .hud-kp.k-blue { --kc: var(--hud-k-blue); } .hud-kp.k-violet { --kc: var(--hud-k-violet); } .hud-kp.k-teal { --kc: var(--hud-k-teal); } .hud-kp.k-orange { --kc: var(--hud-k-orange); } .hud-kp.k-pink { --kc: var(--hud-k-pink); }
 /* Размеры в em телефон брал у карточки: база своя, 14px как и была. */
 .hud-os-card .hud-phone-emulator { font-size: calc(14px * var(--hud-fs)); }
 :is(.hud-os-card, .hud-phone-emulator) svg { --hud-fs: 1; }
 :is(.hud-os-card, .hud-phone-emulator) {
   --hud-fs-xs: calc(10px * var(--hud-fs)); --hud-fs-sm: calc(11px * var(--hud-fs)); --hud-fs-md: calc(12px * var(--hud-fs)); --hud-fs-lg: calc(13px * var(--hud-fs));
 }
+/* Подпись <small> без своего размера браузер ужимает до 0.83 от соседнего текста: 11px становилось 9. */
+:where(.hud-os-card, .hud-phone-emulator) small { font-size: max(calc(11px * var(--hud-fs, 1)), .833em); }
+/* Таверна красит small своим цветом: «Цвет текста» из «Кастомизации» до мелких подписей не доходил. */
+:where(.hud-os-card, .hud-phone-emulator) small { color: var(--hud-text); }
 .hud-os-card { font-family: var(--hud-font-main) !important; font-size: var(--hud-font-size-main) !important; background: var(--hud-bg) !important; }
 .hud-title, .hud-key-label, .hud-pill-label, .hud-phone-name { font-family: var(--hud-font-headers) !important; font-size: var(--hud-font-size-headers) !important; }
 .hud-time-display { font-family: var(--hud-font-clock) !important; font-size: var(--hud-font-size-clock) !important; color: var(--hud-clock-color) !important; }
@@ -4435,7 +4452,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-phone-lock-notice > span:not(.hud-phone-lock-face) { display:block; font-size:calc(10px * var(--hud-fs, 1)); text-transform:uppercase; opacity: 1; }
 .hud-phone-lock-notice b { display:block; font-size:calc(12px * var(--hud-fs, 1)); margin-top:2px; }
 .hud-phone-lock-notice small { display:block; font-size:calc(11px * var(--hud-fs, 1)); opacity: 1; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.hud-phone-lock-notice em { margin-top:-14px; font-size:calc(9px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, var(--SmartThemeEmColor, currentColor) 55%, var(--hud-grey, #8a8690)); font-style:normal; }
+.hud-phone-lock-notice em { margin-top:-14px; font-size:calc(11px * var(--hud-fs, 1)); opacity: 1; color: color-mix(in srgb, var(--SmartThemeEmColor, currentColor) 55%, var(--hud-grey, #8a8690)); font-style:normal; }
 
 .hud-phone-unlocked { display:none; flex-direction:column; }
 .hud-phone-emulator.unlocked .hud-phone-unlocked { display:flex; }
@@ -4511,7 +4528,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-phone-app { border:0; background:transparent; color:#fff; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; min-width:0; }
 .hud-phone-app > span { width:54px; height:54px; display:flex; align-items:center; justify-content:center; border-radius:16px; font-size:calc(26px * var(--hud-fs, 1)); background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
 @media (hover: hover) and (pointer: fine) { .hud-phone-app:hover > span { transform:translateY(-2px) scale(1.04); background:rgba(255,255,255,.19); } }
-.hud-phone-app small { font-size:calc(10px * var(--hud-fs, 1)); opacity: 1; }
+.hud-phone-app small { font-size:calc(11px * var(--hud-fs, 1)); opacity: 1; }
 .hud-phone-app-view { display:none; position:absolute; inset:0; padding:10px 12px 55px; --hud-av-pt:10px; --hud-av-px:12px; overflow:auto; background:rgba(5,7,12,.48); }
 .hud-phone-app-view.active { display:block; }
 .hud-phone-app-title { font-weight:700; font-size:calc(16px * var(--hud-fs, 1)); padding:4px 2px 12px; }
@@ -4645,7 +4662,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-mood-chip-val { font-size: 0.85em; color: #e2e8f0; text-align: center; line-height: 1.2;}
 
 /* Дизайн: СЕКРЕТЫ (Интерактивные спойлеры) */
-.hud-secret-details { background: rgba(0,0,0,0.3); border: 1px solid var(--hud-border); border-radius: 8px; margin-bottom: 8px; overflow: hidden; transition: all 0.3s ease; }
+.hud-secret-details { background: var(--glass-sheen, none), var(--hud-nest, rgba(0,0,0,.3)); border: 1px solid var(--hud-border); border-radius: 8px; margin-bottom: 8px; overflow: hidden; transition: all 0.3s ease; }
 .hud-secret-summary { padding: 14px; cursor: pointer; list-style: none; position: relative; outline: none; border-left: 4px solid; transition: background 0.2s; user-select: none; }
 .hud-secret-summary::-webkit-details-marker, .hud-secret-summary::marker { display: none; }
 @media (hover: hover) and (pointer: fine) { .hud-secret-summary:hover { background: rgba(255,255,255,0.05); } }
@@ -4655,22 +4672,23 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .lvl-high { border-left-color: #f4d35e; }
 .lvl-critical { border-left-color: #ff4d4d; }
 
-.hud-secret-header { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; font-size: 0.85em; font-family: monospace; font-weight: bold; letter-spacing: 1px; }
+.hud-secret-header { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; font-size: max(calc(11px * var(--hud-fs, 1)), 0.85em); font-family: monospace; font-weight: bold; letter-spacing: 1px; }
 .hud-secret-lvl { padding: 4px 8px; border-radius: 4px; background: rgba(255,255,255,0.1); color: #fff; }
 .hud-secret-stat { padding: 4px 8px; border-radius: 4px; }
 .stat-known { color: #2dd4bf; background: rgba(45,212,191,0.15); }
 .stat-suspected { color: #f4d35e; background: rgba(244,211,94,0.15); }
-.stat-unknown { color: #ff4d4d; background: rgba(255,77,77,0.15); }
+.stat-unknown { color: #ff9c9c; background: rgba(255,77,77,0.15); }
+:root:is(.hud-kinds-light, .hud-scheme-light) .stat-known { color: #0b5f54; } :root:is(.hud-kinds-light, .hud-scheme-light) .stat-suspected { color: #6b4e00; } :root:is(.hud-kinds-light, .hud-scheme-light) .stat-unknown { color: #a8161d; }
 
-.hud-secret-body { border-top: 1px solid rgba(255,255,255,0.05); padding: 16px; background: rgba(0,0,0,0.2); }
-.hud-secret-title { font-size: 1.05em; color: #fff; line-height: 1.5; font-weight: normal; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px dashed rgba(255,255,255,0.1); }
+.hud-secret-body { border-top: 1px solid color-mix(in srgb, var(--hud-accent, #d96a8a) 24%, transparent); padding: 16px; background: color-mix(in srgb, var(--hud-accent, #d96a8a) 7%, transparent); }
+.hud-secret-title { font-size: 1.05em; color: var(--hud-text, #fff); line-height: 1.5; font-weight: normal; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px dashed rgba(255,255,255,0.1); }
 .hud-secret-cols { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 400px) { .hud-secret-cols { grid-template-columns: 1fr 1fr; } }
-.hud-secret-col-title { font-size: 0.75em; color: var(--hud-text-muted); font-weight: bold; margin-bottom: 10px; letter-spacing: 0.5px;}
-.hud-secret-person { font-size: 0.9em; margin-bottom: 10px; line-height: 1.3; }
+.hud-secret-col-title { font-size: max(calc(11px * var(--hud-fs, 1)), 0.75em); color: var(--hud-text-muted); font-weight: bold; margin-bottom: 10px; letter-spacing: 0.5px;}
+.hud-secret-person { font-size: max(calc(11px * var(--hud-fs, 1)), 0.9em); margin-bottom: 10px; line-height: 1.3; }
 .hud-secret-pname { font-weight: bold; color: #e2e8f0; }
 .hud-secret-person.unaware .hud-secret-pname { color: #f87171; opacity: 1; }
-.hud-secret-psource { color: #94a3b8; font-style: italic; display: block; margin-top: 4px; font-size: 0.85em; padding-left: 14px; border-left: 2px solid rgba(255,255,255,0.1); margin-left: 4px; }
+.hud-secret-psource { color: #94a3b8; font-style: italic; display: block; margin-top: 4px; font-size: max(calc(11px * var(--hud-fs, 1)), 0.85em); padding-left: 14px; border-left: 2px solid rgba(255,255,255,0.1); margin-left: 4px; }
 
 /* =========================================
    ПАМЯТЬ — ГРАФ ОТНОШЕНИЙ / REDESIGN
@@ -4709,8 +4727,8 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     justify-content: space-between;
     gap: 10px;
     padding: 12px 14px 9px;
-    background: linear-gradient(180deg, rgba(10,12,22,.94), rgba(10,12,22,.58));
-    border-bottom: 1px solid rgba(255,255,255,.06);
+    background: var(--hud-rel-bar, linear-gradient(180deg, rgba(10,12,22,.94), rgba(10,12,22,.58)));
+    border-bottom: 1px solid var(--hud-rel-bar-line, rgba(255,255,255,.06));
 }
 .hud-rel-heading {
     display: flex;
@@ -4733,7 +4751,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 }
 .hud-rel-heading strong {
     display: block;
-    color: #f7efff;
+    color: var(--hud-rel-ink, #f7efff);
     font-size: calc(12px * var(--hud-fs, 1));
     line-height: 1.1;
     letter-spacing: .03em;
@@ -4742,7 +4760,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     display: block;
     margin-top: 3px;
     color: rgba(226,232,240,.52);
-    font-size: calc(9px * var(--hud-fs, 1));
+    font-size: calc(11px * var(--hud-fs, 1));
     white-space: nowrap;
 }
 .hud-rel-graph-close {
@@ -5002,7 +5020,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     .hud-rel-inspector { display: block; }
     
     .hud-rel-heading strong { font-size: calc(11px * var(--hud-fs, 1)); }
-    .hud-rel-heading small { font-size: calc(8px * var(--hud-fs, 1)); }
+    .hud-rel-heading small { font-size: calc(11px * var(--hud-fs, 1)); }
     
     .hud-rel-graph.is-expanded .hud-rel-stage { min-height: 330px; }
 }
@@ -5032,7 +5050,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   border-bottom: 1px dashed rgba(148,197,214,.18);
 }
 .hud-route-name { font-weight: 700; font-size: .92em; color: #99f6e4; letter-spacing: .2px; }
-.hud-route-span { font-size: .72em; font-family: monospace; color: #a7adba; white-space: nowrap; }
+.hud-route-span { font-size: max(calc(11px * var(--hud-fs, 1)), .72em); font-family: monospace; color: #a7adba; white-space: nowrap; }
 .hud-route-strip { list-style: none; margin: 0; padding: 0; }
 .hud-route-stop {
   display: grid;
@@ -5040,7 +5058,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   align-items: center; gap: 9px;
 }
 .hud-route-time {
-  font-family: monospace; font-size: .74em; letter-spacing: .4px;
+  font-family: monospace; font-size: max(calc(11px * var(--hud-fs, 1)), .74em); letter-spacing: .4px;
   color: #a9b1be; text-align: right;
 }
 /* Кружок с номером остановки. */
@@ -5051,15 +5069,15 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   box-shadow: 0 0 0 3px rgba(94,234,212,.10);
 }
 .hud-route-pin i {
-  font-style: normal; font-size: calc(9px * var(--hud-fs, 1)); font-weight: 700; color: #99f6e4; line-height: 1;
+  font-style: normal; font-size: calc(10px * var(--hud-fs, 1)); font-weight: 700; color: #99f6e4; line-height: 1;
 }
 .hud-route-info { min-width: 0; }
 .hud-route-same { opacity: .55; font-weight: 400; }
 .hud-route-info b {
-  display: block; font-size: .88em; color: #e6f6f3; font-weight: 600;
+  display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .88em); color: #e6f6f3; font-weight: 600;
 }
 .hud-route-info small {
-  display: block; font-size: .74em; margin-top: 1px;
+  display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .74em); margin-top: 1px;
   color: #a7adba;
 }
 /* Перегон: отрезок линии между остановками и время в пути. */
@@ -5074,7 +5092,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   opacity: .55;
 }
 .hud-route-leg-time {
-  grid-column: 3; font-size: .7em; font-family: monospace;
+  grid-column: 3; font-size: max(calc(11px * var(--hud-fs, 1)), .7em); font-family: monospace;
   color: #8fa6b3;
 }
 /* Текущая точка — акцентная, с пульсирующим ореолом. */
@@ -5101,7 +5119,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-route-stop.is-start .hud-route-pin { background: #0b1220; }
 @media (max-width: 480px) {
   .hud-route-stop, .hud-route-leg { grid-template-columns: 38px 16px minmax(0, 1fr); gap: 7px; }
-  .hud-route-time { font-size: .7em; }
+  .hud-route-time { font-size: max(calc(11px * var(--hud-fs, 1)), .7em); }
 }
 
 /* Сетка под маршрутом: карта, а не пустой прямоугольник. */
@@ -5115,13 +5133,13 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
     align-items: center;
     gap: 10px;
     margin-top: 12px;
-    font-size: 0.85em;
+    font-size: max(calc(11px * var(--hud-fs, 1)), 0.85em);
     color: var(--hud-text-muted);
     font-family: monospace;
     letter-spacing: 1px;
 }
 .hud-secret-spread-meta { display: flex; flex-direction: column; line-height: 1.2; }
-.hud-secret-spread-meta b { color: #fff; font-size: 1.05em; }
+.hud-secret-spread-meta b { color: #fff; font-size: max(calc(11px * var(--hud-fs, 1)), 1.05em); }
 .hud-secret-ring { width: 42px; height: 42px; flex-shrink: 0; }
 .hud-secret-ring-bg { fill: none; stroke: rgba(255,255,255,0.12); stroke-width: 3.2; }
 .hud-secret-ring-fg {
@@ -5351,7 +5369,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   }
 
   .hud-secret-header {
-    font-size: 0.78em;
+    font-size: max(calc(11px * var(--hud-fs, 1)), 0.78em);
     letter-spacing: 0.5px;
   }
 
@@ -6416,7 +6434,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
    в верхней плашке телефона и спорил с владельцем открытого чата. */
 .hud-phone-app-owner {
   margin-left: auto;
-  font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 500;
+  font-size: calc(11px * var(--hud-fs, 1)); font-weight: 500;
   color: rgba(226,232,240,.45);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 55%;
 }
@@ -7919,7 +7937,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   .hud-phone-app-grid { grid-template-columns: repeat(3, 1fr); gap: 14px 8px; }
   .hud-phone-app > span { width: 46px; height: 46px; font-size: calc(21px * var(--hud-fs, 1)); border-radius: 13px; }
   .hud-phone-app small {
-    font-size: calc(9.5px * var(--hud-fs, 1)); line-height: 1.15;
+    font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.15;
     max-width: 100%;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
@@ -7961,7 +7979,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   .hud-phone-app-grid { grid-template-columns: repeat(3, 1fr); gap: 14px 8px; }
   .hud-phone-app > span { width: 46px; height: 46px; font-size: calc(21px * var(--hud-fs, 1)); border-radius: 13px; }
   .hud-phone-app small {
-    font-size: calc(9.5px * var(--hud-fs, 1)); line-height: 1.15;
+    font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.15;
     max-width: 100%;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
@@ -8801,7 +8819,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   border: 1px solid var(--hud-border); border-radius: 10px;
   text-align: center;
 }
-.hud-forecast-period { font-size: .72em; text-transform: uppercase; letter-spacing: .06em; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
+.hud-forecast-period { font-size: max(calc(11px * var(--hud-fs, 1)), .72em); text-transform: uppercase; letter-spacing: .06em; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-forecast-icon { display: block; line-height: 0; color: var(--hud-accent-text, var(--hud-accent)); }
 .hud-fc-ico {
   width: 30px; height: 30px; display: block;
@@ -8812,10 +8830,10 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-forecast-icon.w-clear .hud-fc-ico circle { fill: currentColor; }
 .hud-forecast-icon.w-storm .hud-fc-ico path:last-child { fill: currentColor; stroke: none; }
 .hud-forecast-temp { font-size: 1.05em; font-weight: 700; font-variant-numeric: tabular-nums; }
-.hud-forecast-desc { font-size: .78em; opacity: 1; line-height: 1.25; }
+.hud-forecast-desc { font-size: max(calc(11px * var(--hud-fs, 1)), .78em); opacity: 1; line-height: 1.25; }
 .hud-forecast-note {
-  margin-top: 7px; font-size: .82em; opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); line-height: 1.4;
-  padding-left: 10px; border-left: 2px solid var(--hud-accent);
+  align-self: stretch; margin-top: auto; padding-top: 5px; font-size: max(calc(11px * var(--hud-fs, 1)), .76em); line-height: 1.3; overflow-wrap: break-word;
+  color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); border-top: 1px solid color-mix(in srgb, var(--hud-accent) 45%, transparent);
 }
 
 /* --- Гороскоп ----------------------------------------------------------- */
@@ -8851,12 +8869,12 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
   background: rgba(0,0,0,.14);
 }
 .hud-horo-prediction-label {
-  display: block; font-size: .72em; text-transform: uppercase; letter-spacing: .08em;
+  display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .72em); text-transform: uppercase; letter-spacing: .08em;
   color: var(--hud-accent-text, var(--hud-accent)); margin-bottom: 4px;
 }
 .hud-horo-prediction p { margin: 0 0 4px; font-size: .9em; line-height: 1.45; font-style: italic; }
 .hud-horo-prediction p:last-child { margin-bottom: 0; }
-.hud-horo-disclaimer { margin-top: 7px; font-size: .72em; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); }
+.hud-horo-disclaimer { margin-top: 7px; font-size: max(calc(11px * var(--hud-fs, 1)), .72em); opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); }
 
 @media (max-width: 600px) {
   .hud-horo-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 122px), 1fr)); }
@@ -9257,7 +9275,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-horo-tone {
   position: absolute; right: 0; bottom: 0;
   padding: 1px 7px 2px;
-  font-size: .66em; letter-spacing: .06em; text-transform: uppercase;
+  font-size: max(calc(11px * var(--hud-fs, 1)), .66em); letter-spacing: .06em; text-transform: uppercase;
   border-radius: 7px 0 0 0;
   transform: translateY(110%);
   transition: transform .28s cubic-bezier(.22,.9,.3,1);
@@ -9586,13 +9604,13 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 /* Низ: легенда цветов над строкой подробностей. */
 .hud-rel-graph.is-v2 .hud-rel-bottom { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .hud-rel-graph.is-v2 .hud-rel-legend { gap: 5px 6px; }
-.hud-rel-graph.is-v2 .hud-rel-legend-item { font-size: calc(10px * var(--hud-fs, 1)); padding: 4px 9px 4px 7px; gap: 6px; color: #d6d1e0; }
+.hud-rel-graph.is-v2 .hud-rel-legend-item { font-size: calc(11px * var(--hud-fs, 1)); padding: 4px 9px 4px 7px; gap: 6px; color: #d6d1e0; }
 .hud-rel-graph.is-v2 .hud-rel-legend-dot {
   width: 14px; height: 4px; flex: 0 0 14px; border-radius: 2px; background: var(--rg); box-shadow: none;
 }
 .hud-rel-graph.is-v2 .hud-rel-key {
   display: inline-flex; align-items: center; gap: 5px; margin-left: 4px;
-  font-size: calc(9.5px * var(--hud-fs, 1)); color: #c1c3cc; white-space: nowrap;
+  font-size: calc(11px * var(--hud-fs, 1)); color: #c1c3cc; white-space: nowrap;
 }
 .hud-rel-graph.is-v2 .hud-rel-key i { display: inline-block; width: 16px; border-radius: 2px; background: rgba(226,232,240,.7); position: relative; }
 .hud-rel-graph.is-v2 .hud-rel-key i.is-both { height: 3px; }
@@ -9622,3 +9640,9 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-rel-graph.is-v2 .hud-rel-note { margin: 7px 0 0; font-size: calc(10px * var(--hud-fs, 1)); color: rgba(226,232,240,.55); }
 /* Абзац начинается со времени или числа — без буквицы: крупной вставала одна цифра (utils.js, безБуквицы). */
 .hud-no-cap.hud-no-cap::first-letter { float: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; font: inherit !important; color: inherit !important; text-shadow: inherit !important; }
+
+/* === Листы видов — стекло на тёмных темах ===
+   Цвет темы с оттенком материала, плотность — за ползунком «Плашки» (--hud-sheet-*, base.css).
+   Светлые темы держат бумагу: на ней тёмные чернила. */
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-route-map { background: var(--glass-sheen, none), linear-gradient(165deg, color-mix(in srgb, color-mix(in srgb, #0c121c 20%, var(--hud-sheet-c)) var(--hud-sheet-a), transparent), color-mix(in srgb, color-mix(in srgb, #080c14 26%, var(--hud-sheet-c)) var(--hud-sheet-a), transparent)); }
+/* === конец листов === */

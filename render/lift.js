@@ -10,6 +10,8 @@
  * ближайшую строку списка. Поэтому новый вид ничего объявлять не должен.
  */
 
+import { яркость } from '../contrast.js?v=23.91.26-species.1';
+
 // Где плашки всплывают. Граф отношений и древо живут по своим правилам.
 export const ВИДЫ_С_ПЛАШКАМИ = '.hud-v, .hud-v-bond, .hud-mv, .hud-health, .hud-marks, .hud-rep';
 const НЕ_ЗДЕСЬ = '.hud-rel-graph, .hud-gr, .hud-ft, .hud-family-stage, .hud-xray-sheet, .hud-phone-mockup, .hud-phone-float, .hud-duel, .hud-fam, .hud-jv, .hud-kid-tracker';
@@ -44,10 +46,8 @@ function свойФон(у) {
   return ['Top', 'Left', 'Bottom'].filter(к => parseFloat(с['border' + к + 'Width']) > 0 && с['border' + к + 'Style'] !== 'none').length > 1;
 }
 
-function светлый(цвет) {
-  const [r, g, b] = (String(цвет).match(/[\d.]+/g) || [255, 255, 255]).map(Number), к = /^color\(/.test(цвет) ? 255 : 1;
-  return (r * .299 + g * .587 + b * .114) * к > 128;
-}
+// Тема Таверны отдаёт цвет и как rgb(…), и как oklab(…) — разбирает contrast.js.
+export const светлый = (цвет) => { const я = яркость(String(цвет)); return !Number.isFinite(я) || я > .22; };
 
 /** Плашка под нажатым местом или null. Сама запись-кнопка тоже считается. */
 export function плашкаПод(узел) {

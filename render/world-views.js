@@ -14,13 +14,14 @@
 // пустить эфир, оторвать листок, поставить галочку, лайкнуть. Отметки живут
 // в памяти страницы (как голоса в новостях) и переживают перерисовку карточки.
 
-import { escapeHtml, hudHashSeed, безБуквицы } from '../utils.js?v=23.91.25-species.1';
-import { кружокФото } from '../avatars.js?v=23.91.25-species.1';
-import { ико, ИКОНКИ } from './view-icons.js?v=23.91.25-species.1';
-import { знакЗодиака } from '../i18n.js?v=23.91.25-species.1';
-import { видМираСтарины } from './medieval-views.js?v=23.91.25-species.1';
-import { обликСтарины } from './era-dress.js?v=23.91.25-species.1';
-import { слова, запасные, ЭМБЛЕМ, знакомаяСлужба, ПОГОД, ВРЕМЁН, знакПогодыЛюбой, ПЛАКАТОВ, знакомыйПлакат, НАБРОСКОВ, запаснаяРубрика, знакомоеОбъявление, украшен, темыЗаметок, гравюра, ГЕРБ, рассказчик, громкость, головы, графикКурса, стрелкаКурса, эмблема, МАЯК, кусокНеба, крышаТумбы, плакат, набросок, знакРанга } from './decor-world.js?v=23.91.25-species.1';
+import { escapeHtml, hudHashSeed, безБуквицы } from '../utils.js?v=23.91.26-species.1';
+import { кружокФото } from '../avatars.js?v=23.91.26-species.1';
+import { ико, ИКОНКИ } from './view-icons.js?v=23.91.26-species.1';
+import { разныеЦвета } from './tones.js?v=23.91.26-species.1';
+import { знакЗодиака } from '../i18n.js?v=23.91.26-species.1';
+import { видМираСтарины } from './medieval-views.js?v=23.91.26-species.1';
+import { обликСтарины } from './era-dress.js?v=23.91.26-species.1';
+import { слова, запасные, ЭМБЛЕМ, знакомаяСлужба, ПОГОД, ВРЕМЁН, знакПогодыЛюбой, ПЛАКАТОВ, знакомыйПлакат, НАБРОСКОВ, запаснаяРубрика, знакомоеОбъявление, украшен, темыЗаметок, гравюра, ГЕРБ, рассказчик, громкость, головы, графикКурса, стрелкаКурса, эмблема, МАЯК, кусокНеба, крышаТумбы, плакат, набросок, знакРанга } from './decor-world.js?v=23.91.26-species.1';
 // Заголовок без значка и разметки — для видов старины.
 const безЗначка = (з) => String(з || '').replace(/<[^>]*>/g, '').replace(/^[^\p{L}]+/u, '').trim();
 const старинный = (вид) => вид === 'medieval' || вид === 'enchanted';
@@ -245,9 +246,10 @@ export function видГорода(строки, вид, заголовок) {
   const одет = обликСтарины('city', вид, все, заголовок, ДЛЯ_СТАРИНЫ);
   if (одет) return одет;
   if (вид === 'dispatch') {
+    const вызовов = (n) => { const к = n % 100, е = к % 10; return к > 10 && к < 20 ? 'вызовов' : е === 1 ? 'вызов' : е >= 2 && е <= 4 ? 'вызова' : 'вызовов'; };
     // Диспетчерская: журнал вызовов; нажатие — «принято», лампа гаснет в зелёный.
     return секция('city', заголовок, корень('city', вид,
-      `<div class="console"><div class="hd"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Эфир открыт<span class="cnt">${все.length} вызов.</span></div>`
+      `<div class="console"><div class="hd"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Эфир открыт<span class="cnt">${все.length} ${вызовов(все.length)}</span></div>`
       + все.map((с, i) => { const ф = флажок('ack', с.текст); return `<div class="call is-${СТЕПЕНЬ[с.ключ] || 'lo'}${ф.cls}"${ф.attr}><i class="led" aria-hidden="true"></i><span class="ch">К-${1 + хэш(с.подпись + i) % 9}</span><b>${т(с.подпись)}<em class="ok">принято</em></b><p>${т(с.текст)}${баллыШкалой(с.баллы)}</p></div>`; }).join('')
       + `</div>`));
   }
@@ -290,6 +292,10 @@ export function видГорода(строки, вид, заголовок) {
 const НЕБО = [['утр утро утром утренн* рассвет* предрассвет* morning morn dawn sunrise', 'dawn'], ['=день =дня =дню =днем =дне дневн* полдень полудн* полдн* day daytime noon midday afternoon', 'noon'], ['вечер* предвечерн* закат* сумер* evening eve dusk sunset', 'dusk'], ['ноч* полноч* полуноч* night midnight', 'night']].map(([сл, н]) => [слова(сл), н]);
 const небоПоСлову = (period) => (НЕБО.find(([rx]) => rx.test(period)) || [])[1];
 const небоПериода = (period, i, n) => небоПоСлову(period) || ['dawn', 'noon', 'dusk', 'night'][Math.min(3, Math.floor(i * 4 / Math.max(1, n)))];
+// Время суток в строке с погодой: «Утром морось», а не «Утро морось». Другие
+// слова периода («14:00», «после обеда») остаются как написаны.
+const КОГДА = { 'утро': 'Утром', 'день': 'Днём', 'вечер': 'Вечером', 'ночь': 'Ночью', 'рассвет': 'На рассвете', 'закат': 'На закате', 'полдень': 'В полдень', 'полночь': 'В полночь', 'сумерки': 'В сумерках' };
+export const когдаПогода = (период) => КОГДА[String(период ?? '').trim().toLowerCase()] || String(период ?? '');
 export function видПрогноза(ячейки, вид, заголовок, значки) {
   const все = Array.isArray(ячейки) ? ячейки : [];
   if (!все.length) return '';
@@ -310,11 +316,11 @@ export function видПрогноза(ячейки, вид, заголовок,
     if (украшен()) return секция('fc', заголовок, корень('fc', вид + ' dw',
       `<div class="sky" style="--n:${n}">${все.map((я, i) => { const небо = небоПоСлову(я.period) || 'any'; return `<div class="band b-${небо}${времяЗап[i] >= 0 ? ` u-${времяЗап[i]}` : ''} w-${погодаЗап.get(я) >= 0 ? 'any' : я.icon}"${кнопка('pick')} data-i="${i}">${кусокНеба(небо, я.icon, i, { явление: я.явление, погодаЗап: погодаЗап.get(я), времяЗап: времяЗап[i], один: i === n - 1 && n % 2 === 1 })}<span class="pd">${т(я.period)}</span><span class="tp">${т(я.temp)}</span></div>`; }).join('')}`
       + (точки.length > 1 ? `<svg class="curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${точки.join(' ')}"/></svg>${числа.map((ч, i) => ч === null ? '' : `<i class="dw-bead" style="left:${x(i).toFixed(1)}%;--y:${y(ч).toFixed(1)}" aria-hidden="true"></i>`).join('')}` : '')
-      + `</div><ul class="notes">${все.map((я, i) => `<li class="t-${небоПоСлову(я.period) || 'any'}" data-i="${i}"><span class="ic">${значок(я)}</span><span><b>${т(я.period || я.label)}</b> ${т(я.weather || я.label)}${я.note ? ` — ${т(я.note)}` : ''}</span></li>`).join('')}</ul>`));
+      + `</div><ul class="notes">${все.map((я, i) => `<li class="t-${небоПоСлову(я.period) || 'any'}" data-i="${i}"><span class="ic">${значок(я)}</span><span><b>${т(когдаПогода(я.period) || я.label)}</b> ${т(я.weather || я.label)}${я.note ? ` — ${т(я.note)}` : ''}</span></li>`).join('')}</ul>`));
     return секция('fc', заголовок, корень('fc', вид,
       `<div class="sky" style="--n:${n}">${все.map((я, i) => `<div class="band b-${небоПериода(я.period, i, n)} w-${я.icon}"${кнопка('pick')} data-i="${i}"><span class="pd">${т(я.period)}</span><span class="ic">${значок(я)}</span><span class="tp">${т(я.temp)}</span></div>`).join('')}`
       + (точки.length > 1 ? `<svg class="curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${точки.join(' ')}"/></svg>` : '')
-      + `</div><ul class="notes">${все.map((я, i) => `<li data-i="${i}"><b>${т(я.period || я.label)}</b> ${т(я.weather || я.label)}${я.note ? ` — ${т(я.note)}` : ''}</li>`).join('')}</ul>`));
+      + `</div><ul class="notes">${все.map((я, i) => `<li data-i="${i}"><b>${т(когдаПогода(я.period) || я.label)}</b> ${т(я.weather || я.label)}${я.note ? ` — ${т(я.note)}` : ''}</li>`).join('')}</ul>`));
   }
   if (вид === 'window') {
     // Окна: за стеклом — своя погода, по бокам шторы с подхватами; в мороз —
@@ -490,6 +496,10 @@ const РУБРИКИ = [[/продаю|продам|продаётся|прод�
   // Ниже — то, что раньше оставалось просто «Объявлением».
   [/обмен|меняю|swap|exchange|trade/i, 'Обмен'], [/урок|курс(?:ы|ов)|занятия|обучу|научу|lesson|course|classes/i, 'Уроки'], [/подработк|работа(?![а-яё])|работу|смен[аыу](?![а-яё])|\bjobs?\b|\bshifts?\b/i, 'Работа'],
   [/попутчик|подвезу|подброшу|carpool|\bride\b/i, 'Попутчики'], [/познаком|знакомств|пообщаться|meet up|make friends/i, 'Знакомства'], [/доставк|доставлю|привезу|deliver/i, 'Доставка'], [/внимани|осторожно|просьба|просим|объявляется|attention|beware|please\b|caution/i, 'Внимание']].map(([rx, р]) => [сНачала(rx), р]);
+// Цвет листка — по рубрике: подарок зелёный, продажа золотая, потеря красная…
+const ЦВЕТ_РУБРИКИ = { 'Продаю': 'amber', 'Куплю': 'teal', 'Даром': 'green', 'Жильё': 'violet', 'Ищу': 'orange', 'Потери': 'red', 'Приглашаем': 'pink', 'Услуги': 'blue', 'Обмен': 'teal', 'Уроки': 'violet', 'Работа': 'orange', 'Попутчики': 'blue', 'Знакомства': 'pink', 'Доставка': 'amber', 'Внимание': 'red' };
+const ТОНА_ЛИСТКОВ = ['blue', 'green', 'amber', 'violet', 'teal', 'pink', 'orange', 'red'];
+const тонРубрики = (р, с) => ЦВЕТ_РУБРИКИ[р] || ТОНА_ЛИСТКОВ[хэш(с) % 7];
 const рубрика = (с) => (РУБРИКИ.find(([rx]) => rx.test(с)) || [, 'Объявление'])[1];
 // Номер для отрывных листков: телефон, «ящик 14», «тел. …».
 const контакт = (с) => {
@@ -513,10 +523,13 @@ export function видОбъявлений(объявления, вид, заг�
     // Отрывные листки: внизу бахрома с номером; полоску можно оторвать нажатием.
     // Нарядные: пробковая доска, набросок ручкой по словам объявления, на месте оторванного — рваный край.
     const запас = запасные(все, (с) => !знакомоеОбъявление(с, рубрика(с)), (с) => с, НАБРОСКОВ);
+    const рубрикаЛистка = (с, i) => { const своя = рубрика(с); return украшен() && своя === 'Объявление' && запас[i] >= 0 ? запаснаяРубрика(запас[i]) : своя; };
+    // Два «Продаю» рядом — разного цвета.
+    const тона = разныеЦвета(все.map((с, i) => тонРубрики(рубрикаЛистка(с, i), с)), ТОНА_ЛИСТКОВ);
     if (украшен()) return секция('ads', заголовок, корень('ads', вид + ' dw',
-      `<div class="post n-${Math.min(3, все.length)}">${все.map((с, i) => { const х = хэш(с), своя = рубрика(с), р = своя === 'Объявление' && запас[i] >= 0 ? запаснаяРубрика(запас[i]) : своя, к = контакт(с) || р; return `<div class="note l${х % 3}" style="--r:${((х % 5) - 2) * .6}deg"><div class="dw-paper"><i class="dw-pin" aria-hidden="true"></i>${набросок(с, своя, запас[i])}<b>${т(р)}</b><p>${т(с).replace(/[+\d][\d()–-]{3,}\d/g, '<span class="dw-nb">$&</span>')}</p></div><div class="fringe">${Array.from({ length: 6 }, (_, i) => { const кл = ключ('tear', с, '|' + i); const нет = (х >> i) % 5 === 0 || отмечено(кл); return `<span class="${нет ? 'gone' : ''}"${нет ? ' aria-hidden="true"' : кнопка('tear', кл) + ` aria-label="Оторвать: ${т(к)}"`}>${т(к)}</span>`; }).join('')}</div></div>`; }).join('')}</div>`));
+      `<div class="post n-${Math.min(3, все.length)}">${все.map((с, i) => { const х = хэш(с), своя = рубрика(с), р = рубрикаЛистка(с, i), к = контакт(с) || р; return `<div class="note l${х % 3} rk-${тона[i]}" style="--r:${((х % 5) - 2) * .6}deg"><div class="dw-paper"><i class="dw-pin" aria-hidden="true"></i>${набросок(с, своя, запас[i])}<b>${т(р)}</b><p>${т(с).replace(/[+\d][\d()–-]{3,}\d/g, '<span class="dw-nb">$&</span>')}</p></div><div class="fringe">${Array.from({ length: 6 }, (_, i) => { const кл = ключ('tear', с, '|' + i); const нет = (х >> i) % 5 === 0 || отмечено(кл); return `<span class="${нет ? 'gone' : ''}"${нет ? ' aria-hidden="true"' : кнопка('tear', кл) + ` aria-label="Оторвать: ${т(к)}"`}>${т(к)}</span>`; }).join('')}</div></div>`; }).join('')}</div>`));
     return секция('ads', заголовок, корень('ads', вид,
-      `<div class="post">${все.map(с => { const х = хэш(с), к = контакт(с) || рубрика(с); return `<div class="note" style="--r:${((х % 5) - 2) * .8}deg"><b>${т(рубрика(с))}</b><p>${т(с)}</p><div class="fringe">${Array.from({ length: 6 }, (_, i) => { const кл = ключ('tear', с, '|' + i); const нет = (х >> i) % 5 === 0 || отмечено(кл); return `<span class="${нет ? 'gone' : ''}"${нет ? ' aria-hidden="true"' : кнопка('tear', кл) + ` aria-label="Оторвать: ${т(к)}"`}>${т(к)}</span>`; }).join('')}</div></div>`; }).join('')}</div>`));
+      `<div class="post">${все.map((с, n) => { const х = хэш(с), к = контакт(с) || рубрика(с); return `<div class="note rk-${тона[n]}" style="--r:${((х % 5) - 2) * .8}deg"><b>${т(рубрика(с))}</b><p>${т(с)}</p><div class="fringe">${Array.from({ length: 6 }, (_, i) => { const кл = ключ('tear', с, '|' + i); const нет = (х >> i) % 5 === 0 || отмечено(кл); return `<span class="${нет ? 'gone' : ''}"${нет ? ' aria-hidden="true"' : кнопка('tear', кл) + ` aria-label="Оторвать: ${т(к)}"`}>${т(к)}</span>`; }).join('')}</div></div>`; }).join('')}</div>`));
   }
   if (вид === 'classified') {
     // Газетные объявления: рубрики на чёрной плашке; нажатие обводит объявление красной ручкой.

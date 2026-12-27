@@ -17,11 +17,16 @@
 .hud-libido-plot .lib-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: #fff; border: 1.4px solid var(--phase, var(--hud-accent, #d96a8a)); }
 .hud-libido-svg .lib-seg { opacity: .8; }
 .hud-libido-text { margin: 0; font-size: calc(11.5px * var(--hud-fs, 1)); color: var(--hud-text-muted, #a8a5ad); }
+/* Почему сегодня ниже фона — пилюлями, пояснение к точкам — мелкой подписью. */
+.hud-libido-why { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; }
+.hud-libido-why > span { font-size: calc(11.5px * var(--hud-fs, 1)); color: var(--hud-text-muted, #a8a5ad); }
+.hud-libido-note { margin: 4px 0 0; display: flex; align-items: center; gap: 6px; font-size: calc(11px * var(--hud-fs, 1)); color: var(--hud-text-muted, #a8a5ad); }
+.hud-libido-note > .lib-dot { flex: none; width: 8px; height: 8px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 1.6px solid var(--phase, var(--hud-accent, #d96a8a)); }
 .hud-libido-text b { color: var(--hud-text, #e6e6ee); font-weight: 600; }
 
 /* Оформление — языком видов блоков: значок пламени, заливка под линией
    градиентом цвета фазы, свечение линии и сегодняшней точки. */
-.hud-libido-title { display: inline-flex; align-items: center; gap: 6px; font-size: calc(10.5px * var(--hud-fs, 1)); letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--phase, var(--hud-accent, #d96a8a)) 45%, var(--ink-hi, #fff)); }
+.hud-libido-title { display: inline-flex; align-items: center; gap: 6px; font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--phase, var(--hud-accent, #d96a8a)) 45%, var(--ink-hi, #fff)); }
 .hud-libido-title .hud-v-ico { width: 14px; height: 14px; filter: drop-shadow(0 0 3px var(--phase, var(--hud-accent, #d96a8a))); }
 .hud-libido-title em { font-style: normal; color: inherit; letter-spacing: .04em; text-transform: none; font-size: calc(11px * var(--hud-fs, 1)); padding: 0 8px; border-radius: var(--hud-r-chip);
   background: color-mix(in srgb, var(--phase, var(--hud-accent, #d96a8a)) 20%, transparent); border: 1px solid color-mix(in srgb, var(--phase, var(--hud-accent, #d96a8a)) 40%, transparent); }

@@ -415,3 +415,24 @@
 @media (prefers-reduced-motion: reduce) {
   .hud-ed.hud-ed.hud-ed *, .hud-ed.hud-ed.hud-ed *::before, .hud-ed.hud-ed.hud-ed *::after { animation: none; transition: none; }
 }
+
+/* ── Светлые темы: распутье, башни, застолье и дворы — днём ─────────────────────── */
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-ed:not(.ed-fair) { --sc-a: var(--ed-tone);
+  --sc-night: color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 22%, #cfd9f5) var(--sc-a), transparent);
+  --sc-dusk: color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 16%, #dfe5f8) var(--sc-a), transparent);
+  --sc-grass: color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 8%, #c9dfb4) var(--sc-a), transparent);
+  --sc-wood: color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 16%, #ecd0ab) var(--sc-a), transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-stones .sg::before { background: linear-gradient(100deg, #ffffffb0, #ffffff40 7%, #0000 16%, #0000 84%, #6b456026 97%), linear-gradient(170deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 12%, #ebeaf2) var(--sc-st), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 18%, #cfcdda) var(--sc-st), transparent)); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-stones .glyph { background: radial-gradient(circle at 50% 35%, #5a4a5c, #6d5c70); box-shadow: inset 0 2px 3px #0006, 0 1px 0 #fff; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-stones .sg b { text-shadow: 0 1px 0 #ffffff90; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-stones .runes { stroke: var(--ed-brass); filter: none; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-stones .ed-pips i { background: #6b456047; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-stones .ed-pips i.on { background: #a3620f; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-beacons .al::before { background: repeating-linear-gradient(90deg, #b9b6c9 0 9px, #0000 9px 15px) 0 0 / 100% 7px no-repeat, linear-gradient(#c6c3d4, #dad8e4) 0 7px / 100% 100% no-repeat; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-beacons .al .body { background: linear-gradient(90deg, #ffffff90, #ffffff30 9%, #0000 22% 80%, #6b456024), var(--ed-courses) 0 0 / 30px 44px repeat-y, var(--ed-courses) 100% 22px / 30px 44px repeat-y, color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 12%, #dddbe8) var(--sc-st), transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-beacons .cnt { border-top-color: color-mix(in srgb, var(--hud-accent) 30%, #a9a5bd); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-tavern .bub { background: linear-gradient(160deg, #ffffffa0, #ffffff30 40%), color-mix(in srgb, color-mix(in srgb, var(--cc) 12%, #fff6e8) var(--ed-tone), transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-tavern .bub::after { background: color-mix(in srgb, var(--cc) 12%, #fbeeda); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-tavern .typing { background: #ffffff4d; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-watch .book { background: var(--ed-sheen), linear-gradient(90deg, #0000 calc(50% - 16px), #6b456040 calc(50% - 9px), #ffffff40 50%, #6b456040 calc(50% + 9px), #0000 calc(50% + 16px)), color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 34%, #d9a58c) var(--ed-tone), transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-beacons { --ed-courses: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 44'%3E%3Cpath fill='none' stroke='%236b4560' stroke-opacity='.17' stroke-width='1.300' d='M0 11h16M0 22h30M0 33h22M12 0v11M22 11v11M9 22v11M18 33v11M30 11H20M30 33h-4'/%3E%3C/svg%3E"); }

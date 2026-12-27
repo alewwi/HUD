@@ -179,6 +179,12 @@
 :root.hud-scheme-light .dce-sign .n { stroke: color-mix(in oklab, var(--hud-accent, #b08a4a) 62%, #2a1c22); } :root.hud-scheme-light .dce-sign .a { fill: color-mix(in oklab, var(--hud-accent, #b08a4a) 80%, #2a1c22); }
 .hud-mv .wl-sheet svg.dce-key, .hud-mv .wl-sheet svg.dce-window, .hud-mv .wl-sheet svg.dce-scales, .hud-mv .wl-sheet svg.dce-column { max-width: none; }
 
+/* «Ещё» на старинном листе — чернилами самого листа: на светлой теме часть листов
+   остаётся тёмной, и надпись цветом темы на них пропадала. */
+.hud-os-card .hud-mv :is(.m-sheet, .wl-sheet) .hud-cap-more { color: inherit; border-color: color-mix(in srgb, currentColor 45%, transparent); background: color-mix(in srgb, currentColor 9%, transparent); }
+.hud-os-card .hud-mv :is(.m-sheet, .wl-sheet) .hud-cap-more :is(span, b, small) { color: inherit; }
+.hud-os-card .hud-mv :is(.m-sheet, .wl-sheet) .hud-cap-more:focus-visible { background: color-mix(in srgb, currentColor 20%, transparent); }
+@media (hover: hover) and (pointer: fine) { .hud-os-card .hud-mv :is(.m-sheet, .wl-sheet) .hud-cap-more:hover { background: color-mix(in srgb, currentColor 20%, transparent); } }
 /* «Ещё N из M» — по середине листа, как у остальных списков. */
 .hud-os-card .hud-mv .wl-sheet .hud-cap-more { width: max-content; max-width: 100%; margin: 8px auto 10px; padding: 4px 16px; font-size: calc(13.5px * var(--hud-fs, 1)); line-height: 1.3; white-space: nowrap; }
 .hud-os-card .hud-mv .wl-sheet .hud-cap-more :is(span, b, small, svg) { font: inherit; letter-spacing: 0; vertical-align: baseline; } .hud-os-card .hud-mv .wl-sheet .hud-cap-more:not(.is-open) :is(.to-more, .to-more *), .hud-os-card .hud-mv .wl-sheet .hud-cap-more.is-open :is(.to-less, .to-less *), .hud-os-card .hud-mv .wl-sheet .hud-cap-more > svg { display: inline; }
@@ -446,9 +452,11 @@
 .dce-slip .hud-sti-list > li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 3px 8px; align-items: center; padding: 6px 7px; border-bottom: 1px solid var(--rule); } .dce-slip .hud-sti-list > li:nth-child(even) { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .dce-slip.is-old .hud-sti-list > li { grid-template-columns: minmax(0, 1fr) auto; }
 .dce-slip .hud-sti-list > li > span { flex-wrap: wrap; gap: 2px 7px; overflow-wrap: break-word; } .dce-slip .hud-sti-list > li > span::after { content: none; }
+/* Раскрытое «сейчас: …» — своей строкой по тому же краю, что название и графы. */
+.dce-slip.is-old .hud-sti-what { margin-inline-start: 0; } .dce-slip.is-old .hud-sti-what[open] { flex: 1 1 100%; display: flex; align-items: baseline; gap: 6px; } .dce-slip.is-old .hud-sti-what > span { margin-inline-start: 0; }
 .dce-slip .hud-sti-list > li > b { color: var(--soft); } .dce-slip .hud-sti-list > li.is-pos > b { color: var(--hit); letter-spacing: .02em; } :root:not(.hud-scheme-light) .dce-slip .hud-sti-list > li.is-pos > b { color: color-mix(in oklab, #ff8f88 58%, #fff); }
 .dce-slip .hud-sti-list > li.is-pos { background: color-mix(in srgb, var(--hit) 11%, transparent); box-shadow: inset 3px 0 0 var(--hit); padding-block: 8px; }
-.dce-slip .hud-sti-list > li > :is(small, .hud-sti-fate) { grid-column: 2 / -1; justify-self: start; } .dce-slip.is-old .hud-sti-list > li > :is(small, .hud-sti-fate) { grid-column: 1 / -1; } .dce-slip .hud-sti-list > li > small { color: var(--soft); }
+.dce-slip .hud-sti-list > li > :is(small, .hud-sti-fate) { grid-column: 2 / -1; justify-self: start; } .dce-slip.is-old .hud-sti-list > li > :is(small, .hud-sti-facts, .hud-sti-fate) { grid-column: 1 / -1; } .dce-slip .hud-sti-list > li > small { color: var(--soft); }
 .dce-slip :is(em, i).hud-sti-probe { font-size: calc(11px * var(--hud-fs, 1)); padding: 3px 7px; color: var(--soft); } .dce-slip :is(em, i).hud-sti-probe.is-blood { color: var(--hit); }
 .dce-slip svg.dce-check { width: 18px; height: 18px; max-width: none; } .dce-check .n { fill: none; stroke: var(--lab); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .dce-check .a { fill: var(--hit); } .dce-check .w { fill: none; stroke: var(--hud-paper); stroke-width: 2.2; stroke-linecap: round; }
 .dce-slip small.hud-sti-note { margin-top: 10px; padding-left: 10px; border-left: 2.5px solid var(--hit); color: var(--ink); }

@@ -18,9 +18,9 @@
 // Анимации — только под мышью или после касания (общее правило .hud-v), кадр
 // до первого наведения полный.
 
-import { escapeHtml } from '../utils.js?v=23.91.25-species.1';
-import { дм } from './conception.js?v=23.91.25-species.1';
-import { ВИДЫ_ЗППП, подсказкаИмени } from './sti.js?v=23.91.25-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.26-species.1';
+import { дм } from './conception.js?v=23.91.26-species.1';
+import { ВИДЫ_ЗППП, подсказкаИмени } from './sti.js?v=23.91.26-species.1';
 
 export const ВИДЫ_АНАЛИЗА = { slip: 'Бланк', micro: 'Под микроскопом', pcr: 'ПЦР-кривые', rx: 'Рецепт' };
 
@@ -165,7 +165,7 @@ function видПЦР(м) {
     // Справа у порога — плашка «порог»: поздний Ct подписываем слева от точки.
     const слева = cx + 30 > X1 - 36;
     return `<g class="hud-stiv-ctmark" style="${цвет(k)}"><path class="hud-stiv-drop" d="M${р(cx)} ${р(cy)} V${Y0}"/><circle class="hud-stiv-ct" cx="${р(cx)}" cy="${р(cy)}" r="2.8"/><text class="hud-stiv-ctlabel" x="${р(слева ? cx - 4 : cx + 4)}" y="${р(cy - 5 - Math.min(k, 8) * (найдено.length > 4 ? 8 : 9))}"${слева ? ' text-anchor="end"' : ''}>Ct ${т}</text></g>`; }).join('');
-  const график = `<svg class="hud-stiv-chart" viewBox="0 0 260 126" role="img" aria-label="${найдено.length ? 'ПЦР: есть кривые выше порога' : 'ПЦР: все кривые у дна'}">
+  const график = `<svg class="hud-stiv-chart" viewBox="0 0 260 138" role="img" aria-label="${найдено.length ? 'ПЦР: есть кривые выше порога' : 'ПЦР: все кривые у дна'}">
     <defs><linearGradient id="${ид}-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hud-stiv-area-hi"/><stop offset="1" class="hud-stiv-area-lo"/></linearGradient>
       <linearGradient id="${ид}-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hud-stiv-plot-hi"/><stop offset="1" class="hud-stiv-plot-lo"/></linearGradient></defs>
     <rect x="${X0}" y="${Y1}" width="${X1 - X0}" height="${Y0 - Y1}" fill="url(#${ид}-p)"/>
@@ -175,7 +175,7 @@ function видПЦР(м) {
     <g class="hud-stiv-thrchip"><rect x="${X1 - 34}" y="${р(y(ПОРОГ)) - 13}" width="34" height="10" rx="5"/><text x="${X1 - 17}" y="${р(y(ПОРОГ)) - 5.6}" text-anchor="middle">порог</text></g>
     ${чистые}${кривые}${метки}
     <g class="hud-stiv-scan"><rect x="${X0 - 1}" y="${Y1}" width="2" height="${Y0 - Y1}"/><rect class="hud-stiv-scan-trail" x="${X0 - 15}" y="${Y1}" width="14" height="${Y0 - Y1}"/></g>
-    ${[0, 10, 20, 30].map(c => `<text class="hud-stiv-tick" x="${x(c)}" y="${Y0 + 12}" text-anchor="middle">${c}</text>`).join('')}<text class="hud-stiv-tick" x="${X1 + 4}" y="${Y0 + 12}" text-anchor="end">40 циклов</text>
+    ${[0, 10, 20, 30, 40].map(c => `<text class="hud-stiv-tick" x="${x(c)}" y="${Y0 + 12}" text-anchor="middle">${c}</text>`).join('')}<text class="hud-stiv-tick" x="${(X0 + X1) / 2}" y="${Y0 + 25}" text-anchor="middle">циклы</text>
   </svg>`;
   const строки = м.панель.map(с => с.найдено
     ? `<li class="is-pos" style="${цвет(порядок.get(с.ключ))}"><i class="hud-stiv-swatch" aria-hidden="true"></i><div><b>${е(с.анализ)}</b>${тег(с)}<em>Ct ${ct(с)} · обнаружено</em><small>${подпись(с)}</small>${кнопкаСудьбы(с)}</div></li>`

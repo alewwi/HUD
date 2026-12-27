@@ -10,10 +10,10 @@
 // реально добавляются новые сообщения (см. invalidateAvatarCache()).
 // Ручные аватарки читаются прямо из настроек: модуль и так знает про DOM
 // и глобали SillyTavern, ещё одна зависимость ничего не усложняет.
-import { нужноПолноеИмя } from './korean-names.js?v=23.91.25-species.1';
-import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.91.25-species.1';
-import { getSafeUserName, escapeHtml, адресДляCss, flattenFieldValue } from './utils.js?v=23.91.25-species.1';
-import { namesLikelySame } from './names.js?v=23.91.25-species.1';
+import { нужноПолноеИмя } from './korean-names.js?v=23.91.26-species.1';
+import { наборАватарок, выбратьНаборАватарок } from './settings.js?v=23.91.26-species.1';
+import { getSafeUserName, escapeHtml, адресДляCss, flattenFieldValue } from './utils.js?v=23.91.26-species.1';
+import { namesLikelySame } from './names.js?v=23.91.26-species.1';
 
 /**
  * Палитра для плейсхолдеров аватарок: цвет выбирается по хэшу имени.
@@ -580,14 +580,13 @@ export function refreshAvatarFaces(root) {
     }
     let url = el.getAttribute('data-ava-role') === 'user'
       ? getUserAvatarUrl()
-      : el.hasAttribute('data-ava-primary') ? getAvatarUrl(name, el.getAttribute('data-ava-primary') === '1', true)?.url : overrideAvatarUrl(name);
-    // Аватарка, которую HUD нашёл в Таверне сам (карточка персонажа,
-    // собеседник в журнале звонков), тоже обновляется: картинку персонажа
-    // могли поменять, пока карточка висит в чате.
-    if (!url && el.hasAttribute('data-ava-auto') && !el.hasAttribute('data-ava-primary')) {
-      // Как при отрисовке (фотоПоИмени): иначе у игрока здесь фото пропадало.
-      url = фотоПоИмени(name);
-    }
+      : el.hasAttribute('data-ava-primary') ? getAvatarUrl(name, el.getAttribute('data-ava-primary') === '1', true)?.url
+      // Аватарка, которую HUD нашёл в Таверне сам (карточка персонажа,
+      // собеседник в журнале звонков), тоже обновляется: картинку персонажа
+      // могли поменять, пока карточка висит в чате. Ищем как при отрисовке
+      // (фотоПоИмени): иначе у игрока здесь фото пропадало. data-ava-exact —
+      // общий чат, служба, курьер: лицо по похожему имени им не положено.
+      : el.hasAttribute('data-ava-auto') ? фотоПоИмени(name, el.hasAttribute('data-ava-exact')) : overrideAvatarUrl(name);
     if (el.tagName === 'IMG' || el.classList.contains('hud-avatar-placeholder')) {
       if (el.tagName === 'IMG' && url && однаКартинка(el.getAttribute('src'), url)) return;
       // Портрет визитки крупный — ему оригинал, как при отрисовке (render/character.js).
@@ -697,8 +696,36 @@ function фотоПерсоны() {
 // карточка или сообщение в Таверне — что найдётся. Нет — пустая строка, и
 // кружок рисует инициалы. Прежде телефон и перехваты брали только ручную
 // аватарку: у игрока и у персонажа с карточкой там оставались инициалы.
-export function фотоПоИмени(имя) {
+// Магазин, служба, канал и общий чат — не человек: «Марк Авто» и «Вера, Глеб»
+// не должны получить лицо Марка или Веры только потому, что имя похоже.
+const НЕ_ЧЕЛОВЕК = /[,;&@#]|\s(?:и|and|\+)\s|(?:^|[^\p{L}])(?:чат|chat|групп[аы]|group|семья|семейн\p{L}*|family|команда|team|канал|channel|новости|news|рассылка|бот|bot|служба|сервис|автосервис|service|поддержка|support|банк|bank|такси|taxi|доставка|delivery|курьерская|аптека|pharmacy|магазин|shop|store|маркет\p{L}*|market|кафе|cafe|бар|ресторан|restaurant|пиццерия|пекарня|bakery|салон|salon|студия|studio|ателье|клиника|clinic|больница|hospital|поликлиника|стоматология|школа|school|отель|hotel|клуб|club|агентство|agency|компания|company|авто|auto|охрана|security|полиция|police|скорая|диспетчер\p{L}*|dispatch)(?![\p{L}])/iu;
+export const неЧеловек = (имя) => НЕ_ЧЕЛОВЕК.test(String(имя || '').trim());
+
+/**
+ * Фото только при полном совпадении имени: общий чат, служба, курьер.
+ * Похожее имя не годится — ни вписанное вручную, ни с карточки Таверны.
+ */
+export function фотоТочно(имя) {
+  const н = normName(имя);
+  if (!н) return '';
+  const набор = наборАватарок();
+  if (namesOf(набор.avatarCharNames).includes(н) && живоеФото(набор.avatarCharImg)) return набор.avatarCharImg;
+  const ручное = живоеФото(строкаПортрета(имя, true)?.img);
+  if (ручное) return ручное;
+  if (н === normName(getSafeUserName()) || namesOf(набор.avatarUserNames).includes(н)) return getUserAvatarUrl() || '';
+  const ctx = контекстST();
+  const группа = ctx?.groupId != null && ctx.groupId !== '';
+  const участники = группа ? ctx.groups?.find(g => String(g.id) === String(ctx.groupId))?.members || [] : null;
+  const карточки = участники ? (карточкиST() || []).filter(c => участники.includes(c?.avatar)) : [карточкиST()?.[номерКарточкиST()]];
+  const свои = карточки.filter(c => c?.avatar && c.avatar !== 'none' && normName(c.name) === н);
+  if (свои.length !== 1) return '';
+  return /^(https?:|data:|\/)/.test(свои[0].avatar) ? свои[0].avatar : адресМиниатюры(свои[0].avatar).url;
+}
+
+// точно — подходит только полное совпадение имени (фотоТочно).
+export function фотоПоИмени(имя, точно = false) {
   try {
+    if (точно || неЧеловек(имя)) return фотоТочно(имя);
     let url = overrideAvatarUrl(имя);
     const игрок = getSafeUserName();
     if (!url && игрок && namesLikelySame(имя, игрок)) url = getUserAvatarUrl();
@@ -713,10 +740,10 @@ export function фотоПоИмени(имя) {
  * кладёт фото и прячет буквы. data-ava-* — чтобы refreshAvatarFaces менял
  * картинку без перерисовки. тег — узел разметки, стиль — свои переменные.
  */
-export function кружокФото(тег, класс, имя, буквы, стиль = '') {
-  const url = фотоПоИмени(имя);
+export function кружокФото(тег, класс, имя, буквы, стиль = '', { точно = false, внутри = '' } = {}) {
+  const url = фотоПоИмени(имя, точно);
   const вид = [стиль, url ? `background-image:url('${адресДляCss(url)}')` : ''].filter(Boolean).join(';');
-  return `<${тег} class="${класс ? класс + ' ' : ''}hud-ava-fill${url ? ' has-img' : ''}" data-ava-name="${escapeHtml(имя)}" data-ava-auto="1" data-ava-bg=""${вид ? ` style="${вид}"` : ''} aria-hidden="true" data-i18n-skip>${escapeHtml(буквы)}</${тег}>`;
+  return `<${тег} class="${класс ? класс + ' ' : ''}hud-ava-fill${url ? ' has-img' : ''}" data-ava-name="${escapeHtml(имя)}" data-ava-auto="1"${точно ? ' data-ava-exact="1"' : ''} data-ava-bg=""${вид ? ` style="${вид}"` : ''}${внутри ? '' : ' aria-hidden="true"'} data-i18n-skip>${escapeHtml(буквы)}${внутри}</${тег}>`;
 }
 
 /** То же внутри SVG: фото по кругу поверх букв; нет фото — пустая строка. */

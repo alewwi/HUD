@@ -4,12 +4,12 @@
 // каждого своё настроение, состояние, рацион и привязанность к хозяину.
 // Вкладка появляется, только когда в HUD есть хоть один спутник.
 
-import { escapeHtml, applyTooltips, hudHasMeaningfulValue } from '../utils.js?v=23.91.25-species.1';
-import { гдеПравка, сПравкой } from '../edit-mark.js?v=23.91.25-species.1';
-import { видБлока, видПривязанности } from './views.js?v=23.91.25-species.1';
-import { карточкаСпутника, тамагочи, лучшиеУмения, видПоляСпутника, родПортрета } from './extras.js?v=23.91.25-species.1';
-import { внешностьСпутника } from './pet-looks.js?v=23.91.25-species.1';
-import { блокРанСпутника } from './pet-wounds.js?v=23.91.25-species.1';
+import { escapeHtml, applyTooltips, hudHasMeaningfulValue } from '../utils.js?v=23.91.26-species.1';
+import { гдеПравка, сПравкой } from '../edit-mark.js?v=23.91.26-species.1';
+import { видБлока, видПривязанности } from './views.js?v=23.91.26-species.1';
+import { карточкаСпутника, тамагочи, лучшиеУмения, полеСпутника, родПортрета } from './extras.js?v=23.91.26-species.1';
+import { внешностьСпутника } from './pet-looks.js?v=23.91.26-species.1';
+import { блокРанСпутника } from './pet-wounds.js?v=23.91.26-species.1';
 
 // Значок по виду. Частное раньше общего: «ворон-фамильяр» — птица, а не дух.
 const ВИДЫ = [
@@ -36,9 +36,6 @@ function значокВида(вид, имя) {
 
 const есть = (v) => hudHasMeaningfulValue(v);
 
-// Подписи для полей, которых нет в инструкции, но модель их пишет.
-const ПОДПИСИ_ПОЛЕЙ = { age: 'Возраст', ag: 'Возраст', возраст: 'Возраст', color: 'Окрас', clr: 'Окрас', окрас: 'Окрас', sex: 'Пол', gender: 'Пол', пол: 'Пол', size: 'Размер', height: 'Рост', loc: 'Где', where: 'Где', где: 'Где', trait: 'Характер', chr: 'Характер', character: 'Характер', характер: 'Характер', fear: 'Боится', likes: 'Любит', dislikes: 'Не любит' };
-
 export function hudHasMeaningfulCompanions(list) {
   return Array.isArray(list) && list.some(p => p && есть(p.name));
 }
@@ -59,8 +56,9 @@ export function buildCompanionsHTML(list, uid, isChecked, extra = {}) {
     // помним при любом виде, чтобы карточка знала их и после смены вида.
     const внешность = внешностьСпутника(p, extra && extra.номер);
     if (вид === 'card') return сПравкой(карточкаСпутника(p, значокВида(p.species, p.name), связь, связьHTML, внешность), 'pet', p.name);
-    const строка = (значок, подпись, текст) => есть(текст)
-      ? `<div class="hud-pet-row"><span>${значок} ${escapeHtml(подпись)}</span><p>${applyTooltips(String(текст))}</p></div>`
+    // Подпись — пилюлей своего цвета (по смыслу поля), текст под ней.
+    const строка = (значок, подпись, текст, цвет = 'blue') => есть(текст)
+      ? `<div class="hud-pet-row"><span class="hud-kp k-${цвет}">${значок} ${escapeHtml(подпись)}</span><p>${applyTooltips(String(текст))}</p></div>`
       : '';
     const умения = есть(p.skills)
       ? лучшиеУмения(p.skills)
@@ -71,21 +69,21 @@ export function buildCompanionsHTML(list, uid, isChecked, extra = {}) {
       + `<div class="hud-pet-title"><b>${escapeHtml(p.name)}</b>${есть(p.species) ? `<small>${escapeHtml(p.species)}</small>` : ''}</div>`
       + (есть(p.mood) ? `<em class="hud-pet-mood">${escapeHtml(p.mood)}</em>` : '')
       + `</div>`
-      + (есть(p.owner) ? `<div class="hud-pet-owner"${гдеПравка('pet', p.name, 'ow')}>хозяин: <b>${escapeHtml(p.owner)}</b></div>` : '')
-      + строка('🎂', 'Возраст', p.age)
-      + строка('💭', 'Хочет', p.wants)
-      + строка('🍬', 'Любимое лакомство', p.treat)
+      + (есть(p.owner) ? `<div class="hud-pet-owner"${гдеПравка('pet', p.name, 'ow')}><span class="hud-kp k-violet">хозяин</span> <b>${escapeHtml(p.owner)}</b></div>` : '')
+      + строка('🎂', 'Возраст', p.age, 'amber')
+      + строка('💭', 'Хочет', p.wants, 'pink')
+      + строка('🍬', 'Любимое лакомство', p.treat, 'orange')
       + (связь !== null && видПривязанности(связь, видБлока('bondView'))
         ? видПривязанности(связь, видБлока('bondView'))
         : связь !== null
         ? `<div class="hud-pet-bond"${гдеПравка('pet', p.name, 'bnd')} title="Привязанность ${Math.round(связь)} из 100"><span>привязанность</span><i><i style="width:${связь}%"></i></i><em>${Math.round(связь)}</em></div>`
         : '')
-      + строка('🩺', 'Состояние', p.condition)
+      + строка('🩺', 'Состояние', p.condition, 'teal')
       // Раны и шрамы — списком, как в карточке персонажа (render/pet-wounds.js).
       + блокРанСпутника(p, родПортрета(p.species, p.name) === 'robot')
-      + строка('🍖', 'Рацион', p.diet)
-      + строка('📝', 'Сейчас', p.note)
-      + (Array.isArray(p.extra) ? p.extra.map(д => строка(видПоляСпутника(д.key).значок, ПОДПИСИ_ПОЛЕЙ[String(д.key).toLowerCase()] || д.key, д.value)).join('') : '')
+      + строка('🍖', 'Рацион', p.diet, 'green')
+      + строка('📝', 'Сейчас', p.note, 'blue')
+      + (Array.isArray(p.extra) ? p.extra.map((д, i) => { const п = полеСпутника(д.key, i); return строка(п.значок, п.подпись, д.value, п.цвет); }).join('') : '')
       + (умения ? `<div class="hud-pet-skills">${умения}</div>` : '')
       + `</div>`;
   }).join('');

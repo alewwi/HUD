@@ -31,7 +31,7 @@ for (const [список, запись] of [...ЗАПИСИ, ...ВНУТРИ]) f
 // Виды, у которых сворачивание терялось: каждый назван в таблице.
 const все = ЗАПИСИ.concat(ВНУТРИ).map(х => х.join(' ')).join(' ');
 for (const с of ['hud-vp-redact', 'hud-vp-blind', 'hud-vp-puzzle', 'hud-ob-beads', 'hud-ob-film', 'hud-ob-pockets', 'hud-ob-case', 'hud-v-kg', 'hud-f-key', 'hud-f-phys', 'hud-sgrid-warns', 'hud-tst-list',
-  'hud-diary-container', 'hud-jv', 'hud-pets', 'hud-world-section-news', 'hud-comments-list', 'hud-afisha-grid', 'hud-docs', 'hud-keeps', 'tavern-notices', 'm-sheet', 'm-content'])
+  'hud-diary-container', 'hud-jv', 'hud-pets', 'hud-world-section-news', 'hud-comments-list', 'hud-afisha-grid', 'hud-docs', 'hud-keeps', 'hud-vp-city-list', 'hud-vp-cams', 'hud-vp-novels', 'tavern-notices', 'm-sheet', 'm-content', 'arc-list'])
   проверить(`${с}: длинный список сворачивается`, все.includes('.' + с));
 
 // Длинные пилюли: эти списки в примере короткие, и потерю не было видно (23.91.18).
@@ -48,11 +48,14 @@ for (const [, селектор] of стили.matchAll(/([^{}]*\.is-capped-x\s*)
 
 for (const с of ['chapel', 'keyrack', 'tribunal', 'map-key', 'authority', 'pw-d-legend', 'hud-sti-list'])
   проверить(`${с}: старина, чары и бланк анализа сворачиваются`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
-for (const с of ['hud-bt-sheet', 'hud-v-tickets', 'hud-overheard', 'hud-dream-container', 'hud-dv', 'hud-vp-doors', 'hud-vp-bubbles', 'manor', 'vigil-notes'])
+for (const с of ['hud-bt-sheet', 'cover-list', 'hud-v-tickets', 'hud-overheard', 'hud-dream-container', 'hud-dv', 'hud-vp-doors', 'hud-vp-bubbles', 'manor', 'vigil-notes'])
   проверить(`${с}: сворачивается после трёх записей`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
 for (const с of ['hud-cb-people', 'hud-cb-list'])
   проверить(`${с}: бойцы, раны, оружие и адреналин боя сворачиваются`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
 проверить('hud-knw-line: «Кто знает» сворачивается после трёх кружков', /\.hud-knw-line(?![\w-])/.test(все));
+
+for (const с of ['hud-sgrid-names', 'hud-v-names']) проверить(`${с}: имена пилюлями сворачиваются после трёх`, new RegExp('\\.' + с + '(?![\\w-])').test(все));
+проверить('hud-prg-pills: симптомы беременности сворачиваются после трёх', /\.hud-prg-pills(?![\w-])/.test(все));
 
 // querySelectorAll с :has в старом WebView бросает ошибку, и не сворачивалось бы ничего.
 проверить('в таблице сворачивания нет :has', !/:has\(/.test(все));

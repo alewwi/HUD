@@ -13,7 +13,7 @@
 // Без IntersectionObserver (тесты в Node, очень старый браузер) и при
 // выключенной «Ленивой загрузке вкладок» рисунок собирается сразу.
 
-import { settings } from '../settings.js?v=23.91.25-species.1';
+import { settings } from '../settings.js?v=23.91.26-species.1';
 
 const ЗАГОТОВОК = 300;
 const заготовки = new Map();
@@ -55,6 +55,10 @@ export function собратьРисунок(заготовка) {
     const рисунок = коробка.childNodes.length === 1 ? коробка.firstChild : коробка;
     if (рисунок === коробка) коробка.className = 'hud-lazy-svg-done';
     заготовка.replaceWith(рисунок);
+    // Графу — его же сборка: дерево после правки обновляется на месте,
+    // без перерисовки карточки и всего чата (events.js, обновитьДеревоНаМесте).
+    const граф = рисунок.querySelector && рисунок.querySelector('.hud-rel-graph');
+    if (граф) граф.__hudСобрать = собрать;
   } catch (e) {
     console.warn('[TavernOS HUD] рисунок не собрался:', e);
     заготовка.removeAttribute('aria-busy');

@@ -13,29 +13,29 @@
 // карточки ненадёжны — у неё content-visibility, и браузер может не
 // двигать их время.
 
-import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.25-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.25-species.1';
-import { разобратьХод } from './carryover.js?v=23.91.25-species.1';
-import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.91.25-species.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.25-species.1';
-import { исходЗачатия, датаИзТекста, недавняяБлизость, близостьЧерезПолночь, датаБлизостиПоСцене, деньОтОвуляции, ЖИЗНЕСПОСОБНЫЙ_ЦИКЛ } from './conception.js?v=23.91.25-species.1';
-import { таблеткиПосле, запомненнаяТаблетка, доляТаблетки, видСредства, имяСредства, моментБлизости, длинаЧата, средствоПринято } from './morning-pill.js?v=23.91.25-species.1';
-import { блокПлодов } from './fetus.js?v=23.91.25-species.1';
-import { кровотечение } from './fertility.js?v=23.91.25-species.1';
-import { settings, меньшеДвижения } from '../settings.js?v=23.91.25-species.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези } from '../era.js?v=23.91.25-species.1';
-import { английский, т as тЯз } from '../i18n.js?v=23.91.25-species.1';
-import { имяЗначка, значкиВключены } from './hud-icons.js?v=23.91.25-species.1';
-import { полЧеловека, безМатки } from '../cast.js?v=23.91.25-species.1';
-import { одеждаПодробно, слойОдежды, темпИзТекста, темпыПроникновений, оральноСейчас, оральноЕй, доляДлины, ктоВедётРтом, движениеГоловы, рукаУОснования, блокТемпа, позаТела, проникновенияИзТекста, меткиПроникновения, строкиПроникновения, членИзТекста, членИзКанона, семяИзТекста, влагаИзТекста, тугостьИзТекста, финалСцены, вышелИзТекста, снаружиИзТекста, движениеИзОргазма } from './scene-body.js?v=23.91.25-species.1';
-import { ощущенияИзТекста } from './body-layers.js?v=23.91.25-species.1';
-import { полосаВлечения } from './cycle-libido.js?v=23.91.25-species.1';
-import { рельефЛуны, звёздыЛуны, значокЛуны } from './decor-body.js?v=23.91.25-species.1';
-import { обликИзТекстов, естьОблик, причёска, волосыСзади, лицо, точкиПоТексту, масштабСложения, масштабРоста, стильОблика, меткиОтметин, нуженКонтур } from './look.js?v=23.91.25-species.1';
-import { канонОблика, полИзКанона, подтянутьЛор } from './canon.js?v=23.91.25-species.1';
-import { силуэтТела, силуэтБезРук, силуэтРук, крайТела, открытоеТело, очертанияТела, defsОбъёма, слоиОбъёма, кромка, параметрыФигуры, деталиФигуры, кФигуре, грудьФигуры } from './body-art.js?v=23.91.25-species.1';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.91.25-species.1';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.25-species.1';
+import { escapeHtml, applyTooltips, перевестиМетку, разбитьСписок, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.26-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.26-species.1';
+import { разобратьХод } from './carryover.js?v=23.91.26-species.1';
+import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.91.26-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.26-species.1';
+import { исходЗачатия, датаИзТекста, недавняяБлизость, близостьЧерезПолночь, датаБлизостиПоСцене, деньОтОвуляции, ЖИЗНЕСПОСОБНЫЙ_ЦИКЛ } from './conception.js?v=23.91.26-species.1';
+import { таблеткиПосле, запомненнаяТаблетка, доляТаблетки, видСредства, имяСредства, моментБлизости, длинаЧата, средствоПринято } from './morning-pill.js?v=23.91.26-species.1';
+import { блокПлодов } from './fetus.js?v=23.91.26-species.1';
+import { кровотечение } from './fertility.js?v=23.91.26-species.1';
+import { settings, меньшеДвижения } from '../settings.js?v=23.91.26-species.1';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези } from '../era.js?v=23.91.26-species.1';
+import { английский, т as тЯз } from '../i18n.js?v=23.91.26-species.1';
+import { имяЗначка, значкиВключены } from './hud-icons.js?v=23.91.26-species.1';
+import { полЧеловека, безМатки } from '../cast.js?v=23.91.26-species.1';
+import { одеждаПодробно, слойОдежды, темпИзТекста, темпыПроникновений, оральноСейчас, оральноЕй, доляДлины, ктоВедётРтом, движениеГоловы, рукаУОснования, блокТемпа, позаТела, проникновенияИзТекста, меткиПроникновения, строкиПроникновения, членИзТекста, членИзКанона, семяИзТекста, влагаИзТекста, тугостьИзТекста, финалСцены, вышелИзТекста, снаружиИзТекста, движениеИзОргазма } from './scene-body.js?v=23.91.26-species.1';
+import { ощущенияИзТекста } from './body-layers.js?v=23.91.26-species.1';
+import { полосаВлечения } from './cycle-libido.js?v=23.91.26-species.1';
+import { рельефЛуны, теньФазы, звёздыЛуны, значокЛуны } from './decor-body.js?v=23.91.26-species.1';
+import { обликИзТекстов, естьОблик, причёска, волосыСзади, лицо, точкиПоТексту, масштабСложения, масштабРоста, стильОблика, меткиОтметин, нуженКонтур } from './look.js?v=23.91.26-species.1';
+import { канонОблика, полИзКанона, подтянутьЛор } from './canon.js?v=23.91.26-species.1';
+import { силуэтТела, силуэтБезРук, силуэтРук, крайТела, открытоеТело, очертанияТела, defsОбъёма, слоиОбъёма, кромка, параметрыФигуры, деталиФигуры, кФигуре, грудьФигуры } from './body-art.js?v=23.91.26-species.1';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.91.26-species.1';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.26-species.1';
 
 const пусто = (v) => { const s = String(v ?? '').trim(); return !s || /^(empty|none|null|нет|пусто)$/i.test(s); };
 const число = (s) => { const m = String(s ?? '').replace(/(\d),(\d)/g, '$1.$2').match(/-?\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : NaN; };
@@ -1510,6 +1510,9 @@ function кольцоСрока(доля, подпись) {
 // Карточка следа. У травмы, слитой с записью из «Болезней и травм», есть ещё
 // стадия, симптомы, лечение и оценка выздоровления от модели. Заживление
 // считаем по таймеру сюжета; оценка модели идёт в дело, только когда таймера нет.
+// Стадия — пилюлей: цвет по смыслу («Травма» рядом — оранжевая).
+export const цветСтадии = (ключ) => ({ fresh: 'pink', worsening: 'red', stable: 'amber', healing: 'teal', healed: 'blue', chronic: 'violet' }[ключ] || 'blue');
+export const ПИЛЮЛЯ_ТРАВМЫ = '<em class="hud-wound-tag hud-kp k-orange">Травма</em>';
 export function карточкаСледа(с) {
   let таймер = '', заживление = null;
   const естьОценка = Number.isFinite(с.выздоровление);
@@ -1531,12 +1534,12 @@ export function карточкаСледа(с) {
   const поОценке = процент === null && естьОценка;
   if (поОценке) процент = Math.round(ограничить(с.выздоровление, 0, 100));
   const стадия = с.стадия && с.стадия.текст
-    ? `<em class="hud-mark-stage${с.стадия.ключ ? ' is-' + с.стадия.ключ : ''}">${escapeHtml(с.стадия.текст)}</em>` : '';
-  const строки = [['Симптомы', с.симптомы], ['Лечение', с.лечение]]
+    ? `<em class="hud-mark-stage hud-kp k-${цветСтадии(с.стадия.ключ)}${с.стадия.ключ ? ' is-' + с.стадия.ключ : ''}">${escapeHtml(с.стадия.текст)}</em>` : '';
+  const строки = [['Симптомы', с.симптомы, 'red'], ['Лечение', с.лечение, 'green']]
     .filter(([, т]) => т && !пусто(т))
-    .map(([п, т]) => `<div class="hud-ill-row"><span>${п}</span><p>${applyTooltips(т)}</p></div>`).join('');
+    .map(([п, т, ц]) => `<div class="hud-ill-row"><span class="hud-kp k-${ц}">${п}</span><p>${applyTooltips(т)}</p></div>`).join('');
   return `<div class="hud-mark is-${с.вид}${с.изПамяти ? ' is-memory' : ''}${стадия || строки ? ' is-health' : ''}" data-ico="${с.значок}"${процент !== null ? ` style="--hl:${процент / 100}"` : ''}>`
-    + `<i class="hud-mark-ico" aria-hidden="true">${с.значок}</i><div class="hud-mark-body"><b>${escapeHtml(с.что)}${стадия}</b>${с.где ? `<span>${applyTooltips(с.где)}</span>` : ''}</div>`
+    + `<i class="hud-mark-ico" aria-hidden="true">${с.значок}</i><div class="hud-mark-body"><b>${escapeHtml(с.что)}${с.рана ? ПИЛЮЛЯ_ТРАВМЫ : ''}${стадия}</b>${с.где ? `<span>${applyTooltips(с.где)}</span>` : ''}</div>`
     + таймер
     + (с.как ? `<p class="hud-mark-look">${applyTooltips(с.как)}</p>` : '')
     + (строки ? `<div class="hud-mark-rows">${строки}</div>` : '')
@@ -1561,7 +1564,7 @@ export function карточкаНавсегда(с) {
     + (с.как ? `<p>${applyTooltips(с.как)}</p>` : '') + (когда ? `<small class="hud-scar-when">${escapeHtml(когда)}</small>` : '') + `</div></div>`;
 }
 export const группаНавсегда = (список) => список.length
-  ? `<div class="hud-scars"><div class="hud-scars-head"><span>Навсегда</span><small>шрамы и отметины</small></div><div class="hud-scars-list" data-hud-list="marks">${список.map(карточкаНавсегда).join('')}</div></div>` : '';
+  ? `<div class="hud-scars"><div class="hud-scars-head"><span class="hud-kp k-violet">Навсегда</span><small>шрамы и отметины</small></div><div class="hud-scars-list" data-hud-list="marks">${список.map(карточкаНавсегда).join('')}</div></div>` : '';
 
 /* --- Менструальный цикл ----------------------------------------------------
    Семь видов на выбор (ВИДЫ_ЦИКЛА ниже): кольцо, полоса дней, календарь,
@@ -2254,8 +2257,8 @@ function видКалендарь(В) {
 function видЛуна(В) {
   const { L, день, фазаДня, id, дата, ov, фертилен } = В;
   const d0 = день ? Math.min(день, L) : 1;
-  const доля = (d0 - 1) / L, свет = (1 - Math.cos(доля * 2 * Math.PI)) / 2;
-  const R = 50, c = 64, сдвиг = (доля < .5 ? -1 : 1) * 2 * R * свет;
+  const доля = (d0 - 1) / L;
+  const R = 50, c = 64;
   let метки = '';
   for (let d = 1; d <= L; d++) {
     const у = (d - .5) / L * 2 * Math.PI - Math.PI / 2;
@@ -2270,14 +2273,13 @@ function видЛуна(В) {
   ].filter(Boolean).map(([k, v, вид]) => `<div>${значокЛуны(вид)}<span>${k}</span><span>${v}</span></div>`).join('');
   return `<div class="hud-cycle-top hud-cyc v-moon">
     <svg class="hud-cyc-moon" viewBox="0 0 128 128" role="img" aria-label="Лунный диск цикла${день ? ': день ' + день + ' из ' + L : ''}">
-      <defs><radialGradient id="${id}-m" cx="40%" cy="38%"><stop offset="0" style="stop-color:var(--moon-1, var(--cyc-ovulation))"/><stop offset="1" style="stop-color:var(--moon-2, var(--cyc-menstrual))"/></radialGradient>
+      <defs><radialGradient id="${id}-m" cx="42%" cy="36%" r="68%"><stop class="m-c1" offset="0"/><stop class="m-c2" offset=".62"/><stop class="m-c3" offset="1"/></radialGradient>
+      <radialGradient id="${id}-ml"><stop offset=".7" stop-color="#1a1018" stop-opacity="0"/><stop class="m-limb" offset="1" stop-color="#1a1018"/></radialGradient>
       <clipPath id="${id}-mc"><circle cx="${c}" cy="${c}" r="${R}"/></clipPath></defs>
-      ${звёздыЛуны()}<circle class="m-aura" cx="${c}" cy="${c}" r="${R + 3}"/>${метки}<circle cx="${c}" cy="${c}" r="${R}" fill="url(#${id}-m)"/>${рельефЛуны(c, c, R)}
-      <circle class="m-shadow" cx="${(c + сдвиг).toFixed(1)}" cy="${c}" r="${R}" clip-path="url(#${id}-mc)"/>
-      <circle class="m-rim" cx="${c}" cy="${c}" r="${R}"/><path class="m-glint" d="M${c - 39} ${c - 20}A44 44 0 0 1 ${c - 14} ${c - 41.7}"/>${дугиТечки(В, L, c, c, 55.5)}
-      <text class="m-day" x="${c}" y="${c + 6}">${день || '—'}</text>${день ? `<text class="m-sub" x="${c}" y="${c + 20}">из ${L}</text>` : ''}
+      ${звёздыЛуны()}<circle class="m-aura" cx="${c}" cy="${c}" r="${R + 3}"/>${метки}<g clip-path="url(#${id}-mc)"><circle cx="${c}" cy="${c}" r="${R}" fill="url(#${id}-m)"/>${рельефЛуны(c, c, R)}
+      <circle cx="${c}" cy="${c}" r="${R}" fill="url(#${id}-ml)"/><g transform="translate(${c} ${c})">${теньФазы(доля, R + .6)}</g></g><circle class="m-rim" cx="${c}" cy="${c}" r="${R}"/>${дугиТечки(В, L, c, c, 55.5)}
     </svg>
-    <div class="hud-cyc-moon-side">${В.фазаHtml}<span class="hud-cyc-sub">луна цикла: ${луна}</span><div class="hud-cyc-stats">${строки}</div>${В.значкиHtml}</div></div>`;
+    <div class="hud-cyc-moon-side">${день ? `<p class="m-date"><b>${день}</b><span>день из ${L}</span></p>` : ''}${В.фазаHtml}<span class="hud-cyc-sub">луна цикла: ${луна}</span><div class="hud-cyc-stats">${строки}</div>${В.значкиHtml}</div></div>`;
 }
 
 const ПОЯСНЕНИЕ_ГОРМОНОВ = {

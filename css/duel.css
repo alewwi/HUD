@@ -56,8 +56,8 @@
 .hud-duel-scales .pivot { fill: #f2e2b6; stroke: #8f7444; stroke-width: .8; }
 .hud-duel-pan line { stroke: rgba(230,207,152,.75); stroke-width: .8; }
 .hud-duel-pan path { fill: color-mix(in srgb, var(--pan) 60%, #2a2030); stroke: color-mix(in srgb, var(--pan) 60%, #fff); stroke-width: 1; }
-.hud-duel-pan text { font-size: calc(7.5px * var(--hud-fs, 1)); font-weight: 700; text-anchor: middle; fill: var(--hud-text, #e6e6ee); }
-.hud-duel-pan text.w { font-size: calc(7px * var(--hud-fs, 1)); font-weight: 800; fill: var(--hud-text-on-dark, #fff); }
+.hud-duel-pan text { font-size: calc(8.5px * var(--hud-fs, 1)); font-weight: 700; text-anchor: middle; fill: var(--hud-text, #e6e6ee); }
+.hud-duel-pan text.w { font-size: calc(8px * var(--hud-fs, 1)); font-weight: 800; fill: var(--hud-text-on-dark, #fff); }
 .hud-duel-pan.is-me { --pan: var(--me); } .hud-duel-pan.is-them { --pan: var(--them); }
 
 /* График по ходам. */
@@ -93,11 +93,12 @@
 .hud-duel-front .is-now .score b { font-size: calc(20px * var(--hud-fs, 1)); }
 .hud-duel-front summary .score small::after { content: ''; display: inline-block; width: 4px; height: 4px; margin: 0 0 2px 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .2s ease; }
 .hud-duel-front details[open] > summary .score small::after { transform: translateY(2px) rotate(225deg); }
-.hud-duel-front .what { padding: 0 7px 6px; background: linear-gradient(90deg, var(--t-me) calc(var(--b) - 1px), var(--rim) calc(var(--b) - 1px) calc(var(--b) + 1px), var(--t-them) calc(var(--b) + 1px)); }
+/* Под стеклом границу не рисуем (она шла бы сквозь буквы): только хвостик ниже плашки. */
+.hud-duel-front .what { padding: 0 7px 6px; background: linear-gradient(90deg, transparent calc(var(--b) - 1px), var(--rim) calc(var(--b) - 1px) calc(var(--b) + 1px), transparent calc(var(--b) + 1px)) 0 100% / 100% 6px no-repeat, linear-gradient(90deg, var(--t-me) var(--b), var(--t-them) var(--b)); }
 .hud-duel-front .what > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; padding: 7px 9px; border-radius: 9px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; color: var(--ink-hi, #fff);
-  /* Стекло: сквозь плашку видны обе территории, граница под ней размыта. */
-  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04)), linear-gradient(90deg, color-mix(in srgb, var(--me) 34%, var(--front-bg, #231d29)) calc(var(--b) - 14%), color-mix(in srgb, var(--them) 34%, var(--front-bg, #231d29)) calc(var(--b) + 14%)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 4px 12px -8px rgba(0,0,0,.6); }
-:root.hud-scheme-light .hud-duel-front { --front-bg: #fffafc; --ink-hi: var(--hud-text-on-light, #1c1016); }
+  /* Стекло: сквозь плашку видны обе территории. */
+  background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03)), linear-gradient(90deg, color-mix(in srgb, color-mix(in srgb, var(--me) 22%, var(--front-bg, var(--hud-sheet-c))) var(--front-a, var(--hud-sheet-b)), transparent) calc(var(--b) - 14%), color-mix(in srgb, color-mix(in srgb, var(--them) 22%, var(--front-bg, var(--hud-sheet-c))) var(--front-a, var(--hud-sheet-b)), transparent) calc(var(--b) + 14%)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 4px 12px -8px rgba(0,0,0,.6); }
+:root.hud-scheme-light .hud-duel-front { --front-bg: #fffafc; --front-a: 46%; --ink-hi: var(--hud-text-on-light, #1c1016); }
 .hud-duel-front .tone { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: color-mix(in srgb, var(--heat) 60%, var(--ink-hi, #fff)); }
 :root.hud-scheme-light .hud-duel-front .tone { color: color-mix(in srgb, var(--heat) 40%, var(--ink-hi)); }
 .hud-duel-front .shift { font-weight: 700; } .hud-duel-front .shift.is-me { color: color-mix(in srgb, var(--me) 45%, var(--ink-hi, #fff)); } .hud-duel-front .shift.is-them { color: color-mix(in srgb, var(--them) 45%, var(--ink-hi, #fff)); }
@@ -136,7 +137,7 @@
 
 /* Уступки и всплывшее. */
 .hud-duel-gvs { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-.hud-duel-gvs > span:first-child { display: inline-flex; align-items: center; gap: 5px; font-size: var(--hud-fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--v-ink-soft); }
+.hud-duel-gvs > span:first-child { display: inline-flex; align-items: center; gap: 5px; font-size: max(calc(11px * var(--hud-fs, 1)), var(--hud-fs-xs)); letter-spacing: .08em; text-transform: uppercase; color: var(--v-ink-soft); }
 .hud-duel-gv { padding: 3px 10px; border-radius: var(--hud-r-chip); background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
 .hud-duel-gv small { margin-right: 6px; padding: 0 5px; border-radius: var(--hud-r-chip); background: color-mix(in srgb, var(--heat) 25%, transparent); font-weight: 700; }
 .hud-duel-past { display: flex; gap: var(--hud-sp-5); align-items: flex-start; padding: 8px 10px; border-radius: var(--hud-r-lg);
@@ -178,7 +179,7 @@
    Виды «Столкновение» и «Дебаты» (render/duel.js). Арена и сцена — предметы:
    тёмные на любой теме; подписи вокруг — по теме.
    ========================================================================= */
-.hud-duel :is(.hud-clash-shards, .hud-clash-spectrum, .hud-stage-cues, .hud-stage-sway) > small { font-size: var(--hud-fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--v-ink-soft); }
+.hud-duel :is(.hud-clash-shards, .hud-clash-spectrum, .hud-stage-cues, .hud-stage-sway) > small { font-size: max(calc(11px * var(--hud-fs, 1)), var(--hud-fs-xs)); letter-spacing: .08em; text-transform: uppercase; color: var(--v-ink-soft); }
 .hud-clash-say, .hud-stage-say { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 3px 5px; margin: 0; font-size: calc(12px * var(--hud-fs, 1)); color: var(--v-ink-soft); }
 .hud-clash-say b, .hud-stage-say b { font-weight: 750; color: var(--hud-text, #ece8f2); }
 .hud-stage-say em { font-style: normal; font-weight: 800; color: #e2bf63; }
@@ -209,9 +210,14 @@
 .hud-clash-arena .side b { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(12px * var(--hud-fs, 1)); }
 .hud-clash-arena .side em { font-style: normal; font-size: calc(18px * var(--hud-fs, 1)); font-weight: 800; line-height: 1; color: var(--hud-text-on-dark, #fff); }
 .hud-clash-arena .tone { position: absolute; top: 7px; left: 50%; z-index: 1; display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; transform: translateX(-50%);
-  font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--hud-text-on-dark, #fff); background: color-mix(in srgb, var(--heat) 32%, rgba(10,8,20,.78));
+  font-size: calc(11px * var(--hud-fs, 1)); font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--hud-text-on-dark, #fff); background: color-mix(in srgb, var(--heat) 32%, rgba(10,8,20,.78));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--heat) 60%, transparent), 0 0 14px -2px var(--heat); }
 .hud-clash-arena .tone .hud-v-ico { width: 12px; height: 12px; }
+/* Светлые темы: та же ночь и те же цвета сторон, только мягче — без угольной черноты и тяжёлой тени. */
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-clash-arena { box-shadow: inset 0 0 0 1px rgba(255,255,255,.28), 0 0 22px -12px var(--heat), 0 9px 18px -13px rgba(70,40,70,.6); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-clash-arena .night { fill: color-mix(in oklab, #0a0912 58%, #8f88bd); }
+/* Арена и на светлой теме ночная: очки остаются светлыми (общее правило светлой темы красило цифры в тёмно-красный — на синем их не было видно). */
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-clash-arena .side em { color: #fff; -webkit-text-fill-color: #fff; }
 .hud-clash-shards { display: grid; gap: 5px; }
 .hud-clash-shards ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
 .hud-clash-shards li { --s: #9a94a8; display: grid; grid-template-columns: 16px auto minmax(0, 1fr); align-items: center; gap: 7px; padding: 6px 10px; border-radius: 10px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.35;
@@ -253,7 +259,7 @@
   clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); box-shadow: inset 0 2px 0 rgba(255,220,170,.25); }
 .hud-stage-box .plate { display: grid; justify-items: center; min-width: 0; max-width: 100%; padding: 2px 7px; border-radius: 2px; color: var(--hud-text-on-light, #2b1d08); line-height: 1.1;
   background: linear-gradient(180deg, #f2d98e, #b48a3c); box-shadow: inset 0 0 0 1px rgba(90,60,10,.6), 0 1px 2px rgba(0,0,0,.5); }
-.hud-stage-box .plate b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(10.5px * var(--hud-fs, 1)); }
+.hud-stage-box .plate b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(11px * var(--hud-fs, 1)); }
 .hud-stage-box .plate em { font-style: normal; font-size: calc(13px * var(--hud-fs, 1)); font-weight: 800; color: var(--hud-text-on-light, #2b1d08); }
 .hud-stage-box .meter { position: relative; z-index: 1; display: grid; justify-items: center; gap: 1px; padding-bottom: 8px; color: var(--hud-text-on-dark, #f1e6d0); text-align: center; }
 .hud-stage-box .gauge { display: block; width: min(100%, 132px); overflow: visible; filter: drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
@@ -261,25 +267,26 @@
 .hud-stage-box .gauge .arc { fill: none; stroke-width: 5; stroke-linecap: round; opacity: .85; }
 .hud-stage-box .gauge .arc.is-me { stroke: var(--me); } .hud-stage-box .gauge .arc.is-them { stroke: var(--them); }
 .hud-stage-box .gauge .tk { stroke: #eadcb8; stroke-width: .8; opacity: .75; }
-.hud-stage-box .gauge .end { font-size: calc(8px * var(--hud-fs, 1)); font-weight: 800; text-anchor: middle; } .hud-stage-box .gauge .end.is-me { fill: var(--me); } .hud-stage-box .gauge .end.is-them { fill: var(--them); }
+.hud-stage-box .gauge .end { font-size: calc(10px * var(--hud-fs, 1)); font-weight: 800; text-anchor: middle; } .hud-stage-box .gauge .end.is-me { fill: color-mix(in srgb, #ff9fb8 72%, var(--me)); } .hud-stage-box .gauge .end.is-them { fill: color-mix(in srgb, #a9cdff 72%, var(--them)); }
 .hud-stage-box .gauge .was { stroke: rgba(255,255,255,.35); stroke-width: 1; stroke-dasharray: 2 2; }
 .hud-stage-box .gauge .needle { stroke: #ff5a4a; stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 2px rgba(255,90,74,.8)); }
 .hud-stage-box .gauge .hub { fill: #d9b25a; stroke: #6a4e18; stroke-width: .8; }
-.hud-stage-box .meter small { font-size: calc(8.5px * var(--hud-fs, 1)); letter-spacing: .18em; text-transform: uppercase; opacity: 1; }
+.hud-stage-box .meter small { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .18em; text-transform: uppercase; opacity: 1; }
 .hud-stage-box .meter b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(12px * var(--hud-fs, 1)); }
 .hud-stage-box .marquee { position: absolute; top: 26px; left: 50%; z-index: 3; display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 4px; transform: translateX(-50%);
-  font-size: calc(10px * var(--hud-fs, 1)); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: var(--hud-text-on-light, #2a1a08); background: linear-gradient(180deg, #f6dc8e, #c99a3c);
+  font-size: calc(11px * var(--hud-fs, 1)); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: var(--hud-text-on-light, #2a1a08); background: linear-gradient(180deg, #f6dc8e, #c99a3c);
   box-shadow: 0 0 0 1px #7a5a1c, 0 0 0 3px rgba(0,0,0,.35), 0 0 14px -2px var(--heat); }
 .hud-stage-box .marquee .hud-v-ico { width: 12px; height: 12px; }
 .hud-stage-cues { display: grid; gap: 5px; }
 .hud-stage-cues ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 7px; margin: 0; padding: 0; list-style: none; }
 .hud-stage-cues .cue { --s: #9a94a8; position: relative; display: grid; gap: 2px; padding: 7px 10px 8px 16px; border-radius: 4px; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.38; color: var(--hud-text-on-dark, #e9e3ef); transform: rotate(-.6deg);
-  background: repeating-linear-gradient(180deg, transparent 0 15px, rgba(140,170,230,.12) 15px 16px), linear-gradient(180deg, #24202a, #1b1820);
+  background: repeating-linear-gradient(180deg, transparent 0 15px, rgba(140,170,230,.12) 15px 16px), color-mix(in srgb, var(--hud-sheet-c) var(--hud-sheet-b), transparent);
   box-shadow: inset 3px 0 0 rgba(226,87,74,.55), inset 0 0 0 1px rgba(255,255,255,.07), 0 5px 9px -6px rgba(0,0,0,.8); }
 .hud-stage-cues .cue:nth-child(2n) { transform: rotate(.5deg); }
 .hud-stage-cues .cue.by-me { --s: var(--me); } .hud-stage-cues .cue.by-them { --s: var(--them); }
-.hud-stage-cues .cue small { font-weight: 700; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--s) 60%, #fff); }
-.hud-stage-cues .cue .strike { position: absolute; left: 12px; right: 10px; top: 58%; height: 1.5px; border-radius: 1px; background: rgba(226,87,74,.55); transform: rotate(-3deg); pointer-events: none; }
+.hud-stage-cues .cue small { position: relative; justify-self: start; padding-bottom: 4px; font-weight: 700; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--s) 60%, #fff); }
+/* Красный росчерк «сдано» — под ходом, а не по словам самой уступки. */
+.hud-stage-cues .cue .strike { position: absolute; left: -2px; right: -8px; bottom: 1px; height: 2px; border-radius: 1px; background: rgba(226,87,74,.8); transform: rotate(-1.5deg); pointer-events: none; }
 .hud-stage-sway { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
 .hud-stage-sway .eq { position: relative; display: flex; justify-content: center; align-items: stretch; gap: 5px; height: 48px; }
 .hud-stage-sway .eq::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255,255,255,.2); }
@@ -316,17 +323,17 @@
   .hud-clash-arena .side .hud-duel-face { width: 30px; height: 30px; }
   .hud-clash-arena .side b { max-width: 58px; font-size: calc(11px * var(--hud-fs, 1)); }
   .hud-clash-arena .side em { font-size: calc(15px * var(--hud-fs, 1)); }
-  .hud-clash-arena .tone { font-size: calc(9.5px * var(--hud-fs, 1)); padding: 1px 7px; }
+  .hud-clash-arena .tone { font-size: calc(11px * var(--hud-fs, 1)); padding: 1px 7px; }
   .hud-clash-spectrum, .hud-stage-sway { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .hud-stage-box { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 30px 12px 14px; min-height: 0; row-gap: 2px; }
   .hud-stage-box .meter { grid-column: 1 / -1; grid-row: 1; padding-bottom: 2px; }
   .hud-stage-box .gauge { width: 104px; }
   .hud-stage-box .podium .hud-duel-face { width: 32px; height: 32px; }
-  .hud-stage-box .marquee { top: 22px; font-size: calc(9px * var(--hud-fs, 1)); }
+  .hud-stage-box .marquee { top: 22px; font-size: calc(11px * var(--hud-fs, 1)); }
   .hud-stage-box .curtain { width: 9%; }
   .hud-stage-box .desk { width: 100%; padding: 6px 3px 10px; }
   .hud-stage-box .plate { padding: 2px 4px; }
-  .hud-stage-box .plate b { font-size: calc(9.5px * var(--hud-fs, 1)); }
+  .hud-stage-box .plate b { font-size: calc(11px * var(--hud-fs, 1)); }
   .hud-clash-shards li { grid-template-columns: 16px minmax(0, 1fr); row-gap: 3px; }
   .hud-clash-shards li > span { grid-column: 1 / -1; }
 }
@@ -340,3 +347,9 @@
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-stage-say em { color: #8a6a1a; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-stage-sway .eq::before { background: rgba(0,0,0,.2); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-clash-spectrum .bar { background: rgba(0,0,0,.08); box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+
+/* === Листы видов — стекло на тёмных темах ===
+   Цвет темы с оттенком материала, плотность — за ползунком «Плашки» (--hud-sheet-*, base.css).
+   Светлые темы держат бумагу: на ней тёмные чернила. */
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-stage-box { background: var(--glass-sheen, none), radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--heat) 20%, transparent), transparent 78%), color-mix(in srgb, color-mix(in srgb, #0c070a 30%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent); }
+/* === конец листов === */

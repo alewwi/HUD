@@ -26,12 +26,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from '../settings.js?v=23.91.25-species.1';
-import { магияВМире, заклинанияВМире, смешаннаяМагия } from '../era.js?v=23.91.25-species.1';
-import { кругЧар, раздатьЗапасные } from './decor-era.js?v=23.91.25-species.1';
-import { escapeHtml, перевестиМетку } from '../utils.js?v=23.91.25-species.1';
-import { видБлока } from './views.js?v=23.91.25-species.1';
-import { рисунокАтласа } from './power-atlas.js?v=23.91.25-species.1';
+import { settings } from '../settings.js?v=23.91.26-species.1';
+import { разныеЦвета, близкиеТона } from './tones.js?v=23.91.26-species.1';
+import { магияВМире, заклинанияВМире, смешаннаяМагия } from '../era.js?v=23.91.26-species.1';
+import { кругЧар, раздатьЗапасные } from './decor-era.js?v=23.91.26-species.1';
+import { escapeHtml, перевестиМетку } from '../utils.js?v=23.91.26-species.1';
+import { видБлока } from './views.js?v=23.91.26-species.1';
+import { рисунокАтласа } from './power-atlas.js?v=23.91.26-species.1';
 
 /* --- Включено ли ----------------------------------------------------------- */
 
@@ -292,6 +293,7 @@ const СТИХИИ = [
   [/разум|мысл|телепат|(?<!\p{L})сон(?!\p{L})|(?<!\p{L})сн(?:а|ы|ов|ом)(?!\p{L})|сновид|(?<!\p{L})mind|dream/iu, 'mind', '#d99be8'],
 ];
 // Незнакомые чары: рисунок и цвет запасные, не хорошие и не плохие.
+const ТОНА_ЧАР = ['#9fd4ff', '#a9b98a', '#ffa56a', '#c7a2f2', '#e6a3c4', '#7fd0b4', '#e8c66a', '#ee8a86'];
 export const ЗАПАС_ЧАР = [['star', '#e8c66a'], ['crystal', '#8fd0e6'], ['spiral', '#c7a2f2'], ['sigil', '#eaa98c'], ['weave', '#a9b8e8'], ['stars', '#e6a3c4']];
 export function стихия(название, описание = '', раздать = null) {
   // Сначала по названию: «чутьё на духов» с «духом воды» в описании — духи, не вода.
@@ -432,6 +434,9 @@ function чарыСоСроком(value, о) {
     // Истёкшие — серые: цвет стихии остаётся только у действующих.
     return { ...ч, конец, ост, вышло, с: вышло ? { ик: с.ик, c: '#8d8a96' } : с };
   });
+  // Два оберега рядом — разных оттенков; значок и свечение остаются по смыслу.
+  const живые = чары.filter(ч => !ч.вышло);
+  разныеЦвета(живые.map(ч => ч.с.c), ТОНА_ЧАР, близкиеТона).forEach((c, i) => { живые[i].с = { ...живые[i].с, c }; });
   return { сейчас, чары };
 }
 const срокЧар = (ч) => (ч.ост !== null

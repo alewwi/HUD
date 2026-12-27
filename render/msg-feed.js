@@ -12,12 +12,12 @@
 // оказываются рядом вчерашнее «22:30» и сегодняшнее «08:30», и без подписи
 // «Вчера» это читается как один разговор подряд.
 
-import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.25-species.1';
-import { buildBubbleInner, плиткаВложения, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.25-species.1';
-import { avaFace } from './phone-common.js?v=23.91.25-species.1';
-import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.25-species.1';
-import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.25-species.1';
-import { первыйВид } from '../photo-album.js?v=23.91.25-species.1';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.26-species.1';
+import { buildBubbleInner, плиткаВложения, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.26-species.1';
+import { avaFace } from './phone-common.js?v=23.91.26-species.1';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.26-species.1';
+import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.26-species.1';
+import { первыйВид } from '../photo-album.js?v=23.91.26-species.1';
 
 // Один человек в переписке под разными подписями: «Грей» и «Профессор Грей»,
 // «Butler» и «Private Butler», «Damian» и «THE LANTERNS Damian Hartley».
@@ -508,7 +508,7 @@ export function собратьЛенту(messages, { переписка = null, 
     const снимок = снимки && снимки(raw, разобрано, { автор: исходящее ? owner : ярлык(кто)?.настоящее || кто, от: исходящее ? '' : подпись });
     const внутри = buildBubbleInner(текст, { владелец: owner, снимок });
     const мета = (время || отметка(статус, исходящее, непроч.has(i)))
-      ? `<div class="hud-msg-meta" style="display: flex; justify-content: flex-end; align-items: center; gap: 4px; font-size: 0.75em; color: color-mix(in srgb, currentColor 70%, #8a8690); margin-top: 4px;"><span class="hud-msg-time">${escapeHtml(время)}</span>${отметка(статус, исходящее, непроч.has(i))}</div>`
+      ? `<div class="hud-msg-meta" style="display: flex; justify-content: flex-end; align-items: center; gap: 4px; font-size: max(calc(11px * var(--hud-fs, 1)), 0.75em); color: color-mix(in srgb, currentColor 70%, #8a8690); margin-top: 4px;"><span class="hud-msg-time">${escapeHtml(время)}</span>${отметка(статус, исходящее, непроч.has(i))}</div>`
       : '';
     html += `<div class="hud-msg-wrapper ${исходящее ? 'outgoing' : 'incoming'}${черновик ? ' is-draft' : ''}${внутри.includes('<div class="hud-msg-shot">') ? ' has-shot' : ''}">
       ${!исходящее ? кружок(подпись, кто) : ''}

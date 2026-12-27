@@ -4,6 +4,29 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.26-species.1 — 2026-12-27
+
+- New: the wardrobe recognises and draws 134 more garments, drawings from SP Imagen: chain mail, doublet, kimono, raincoat, parka, kigurumi, cowboy hat and many more. Such things used to be drawn as a similar garment or a little box. The drawings show on the Hanger, in Daily life and in the Inventory.
+- New: the robe has its own drawing: wrap front, shawl collar, knotted belt and pockets. A “white robe” with no fabric named is drawn as a doctor’s coat, while silk, terry and bath robes are drawn as house robes. A hooded cloak, a raincoat and a parka hang on a hook without a hanger.
+- New: the pencil editor offers lists of plain words instead of codes, in blocks and in the phone. You can still type your own word.
+- New: the family tree is edited right on the chart. ✎ turns editing on, pressing a person or a line opens the window, pressing an empty spot adds a person. The window folds and the draft shows in the tree.
+- New: Pregnancy is split into Threats and check-ups, Mother and Baby. They start folded, and what you open is remembered.
+- New: in Meanwhile, Knows, Doesn’t know and Suspects are coloured pills, in Novel chapter everyone has their own sheet, and Night city is split into parts.
+- New: Key has new stickers and pendant chains, picked by the meaning of the line.
+- New: pills are coloured by meaning and long text is split into labelled parts: health, STIs, letters, charters, cycle, contractions, after birth, surveillance, secrets, companions. Several records in one block no longer share a colour. Companions have coloured labelled pills in all three views.
+- Changed: small text across the HUD is at least 11 px (10 px in circles), and Daily life records use a normal size.
+- Changed: solid backgrounds became theme-coloured glass and follow the Plates slider. On light themes old-style sheets and scenes are light instead of dark slabs. Picture screens (thermal camera, heat diary, corridor of fears, duel scene, night sky of dreams) stay dark on purpose.
+- Changed: avatars instead of initials in delivery, the pregnancy envelope, Matrix, Loom, Who knows and the relations notebook. The cycle moon is redrawn, and dates in End of pregnancy step down in size.
+- Changed: the assistant remembers where you stopped reading. Editing the tree updates the graph without redrawing the chat.
+- Fixed: Plates and Text colour did not reach some views: World, dreams, secrets, old-style sheets, letters, the wiretap transcript. In the transcript text no longer crosses the red margin.
+- Fixed: things in “champagne colour” were drawn black. The wardrobe no longer finds a garment in a pack of napkins, a dropped bag, “slipped off”, a ponytail of hair, a butterfly knife or a wrist band, and a knitted dress no longer becomes leggings.
+- Fixed: Russian weather wording is natural again. A closed promise is understood and leaves on the next turn, and a charter marked as not in force is no longer counted as valid.
+- Fixed: the graph and the tree scroll in split screen, pinch follows your fingers, and a press after dragging is no longer lost.
+- Fixed: the newspaper no longer flashes white on mixed themes, and the edit window is readable on light themes and with any accent.
+- Fixed: on narrow cards Dial, Stork letter, Ultrasound, the herbarium and the city are no longer cut off, names in Combat log show in full, and the companion Passport has no gap.
+- Fixed: someone else’s ward is no longer labelled as a child. The English interface now translates 42 pencil labels, the zodiac age and the Body diary mood.
+- Species only: Species biology is edited field by field in the pencil editor.
+
 ## 23.91.25-species.1 — 2026-12-27
 
 - Faster: chats open more lightly, the card after a reply is built about twice as fast, and “Show more” freezes less. Recently opened card tabs switch faster (except on iPhones and iPads).

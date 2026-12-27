@@ -16,47 +16,47 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.25-species.1';
-import { уверены } from './confirm-erase.js?v=23.91.25-species.1';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.25-species.1';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.91.25-species.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.26-species.1';
+import { уверены } from './confirm-erase.js?v=23.91.26-species.1';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.26-species.1';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.91.26-species.1';
 // X-ray на всю ширину: кнопка «Крупнее» в шапке темпа (свои обработчики нажатий).
-import './render/xray-full.js?v=23.91.25-species.1';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.25-species.1';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.25-species.1';
-import { прикрытьСырой } from './raw-guard.js?v=23.91.25-species.1';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.25-species.1';
-import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.25-species.1';
-import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.25-species.1';
-import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.25-species.1';
-import { кнопкиПузыря } from './render/messenger.js?v=23.91.25-species.1';
-import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.25-species.1';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.25-species.1';
-import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.25-species.1';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.25-species.1';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.25-species.1';
-import { общееДляЧата } from './chat-looks.js?v=23.91.25-species.1';
-import { полеВкл } from './deep-fields.js?v=23.91.25-species.1';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.25-species.1';
-import { живойШрифт } from './fonts.js?v=23.91.25-species.1';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.25-species.1';
-import { полныйПорядок } from './tabs-order.js?v=23.91.25-species.1';
-import { getWorldVotes } from './render/world.js?v=23.91.25-species.1';
-import { действиеМира } from './render/world-views.js?v=23.91.25-species.1';
-import { действиеЛинейки } from './render/views-story.js?v=23.91.25-species.1';
-import { действиеПредметов } from './render/views-things.js?v=23.91.25-species.1';
-import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.25-species.1';
-import { действиеМузыки } from './render/music.js?v=23.91.25-species.1';
-import { раскрытьПорцию } from './render/long-list.js?v=23.91.25-species.1';
-import { прогретьИсторию } from './render/carryover.js?v=23.91.25-species.1';
-import { подключитьПалитру } from './color-picker.js?v=23.91.25-species.1';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.25-species.1';
-import { вКадр, замер } from './utils.js?v=23.91.25-species.1';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.25-species.1';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.25-species.1';
-import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.25-species.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.25-species.1';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.25-species.1';
+import './render/xray-full.js?v=23.91.26-species.1';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.26-species.1';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.26-species.1';
+import { прикрытьСырой } from './raw-guard.js?v=23.91.26-species.1';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.26-species.1';
+import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.26-species.1';
+import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.26-species.1';
+import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.26-species.1';
+import { кнопкиПузыря } from './render/messenger.js?v=23.91.26-species.1';
+import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.26-species.1';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.26-species.1';
+import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.26-species.1';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.26-species.1';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.26-species.1';
+import { общееДляЧата } from './chat-looks.js?v=23.91.26-species.1';
+import { полеВкл } from './deep-fields.js?v=23.91.26-species.1';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.26-species.1';
+import { живойШрифт } from './fonts.js?v=23.91.26-species.1';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.26-species.1';
+import { полныйПорядок } from './tabs-order.js?v=23.91.26-species.1';
+import { getWorldVotes } from './render/world.js?v=23.91.26-species.1';
+import { действиеМира } from './render/world-views.js?v=23.91.26-species.1';
+import { действиеЛинейки } from './render/views-story.js?v=23.91.26-species.1';
+import { действиеПредметов } from './render/views-things.js?v=23.91.26-species.1';
+import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.26-species.1';
+import { действиеМузыки } from './render/music.js?v=23.91.26-species.1';
+import { раскрытьПорцию } from './render/long-list.js?v=23.91.26-species.1';
+import { прогретьИсторию } from './render/carryover.js?v=23.91.26-species.1';
+import { подключитьПалитру } from './color-picker.js?v=23.91.26-species.1';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.26-species.1';
+import { вКадр, замер } from './utils.js?v=23.91.26-species.1';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.26-species.1';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.26-species.1';
+import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.26-species.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.26-species.1';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.26-species.1';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -1358,6 +1358,17 @@ export function initGlobalEvents(ctx) {
           relGraph.style.setProperty('--hud-rel-pan-x', x + 'px');
           relGraph.style.setProperty('--hud-rel-pan-y', y + 'px');
         };
+        // Масштаб вокруг точки под пальцами или курсором. Рисунок растёт от своей
+        // середины, поэтому сдвиг пересчитываем вместе с масштабом.
+        const приблизить = (z, clientX, clientY) => {
+          const было = Number(relGraph.dataset.zoom || 1), стало = Math.min(4, Math.max(.7, z));
+          const r = stage?.getBoundingClientRect(), к = стало / было;
+          relGraph.dataset.zoom = String(стало);
+          relGraph.style.setProperty('--hud-rel-zoom', String(стало));
+          if (!r || !r.width) return;
+          const x = clientX - r.left - r.width / 2, y = clientY - r.top - r.height / 2;
+          setPan(x + (Number(relGraph.dataset.panX || 0) - x) * к, y + (Number(relGraph.dataset.panY || 0) - y) * к);
+        };
         const cancelPan = () => {
           if (!drag) return;
           try { stage.releasePointerCapture(drag.id); } catch (err) {}
@@ -1399,7 +1410,9 @@ export function initGlobalEvents(ctx) {
             if (!drag || (ev && ev.pointerId !== drag.id)) return;
             // Протащили больше пары пикселей — это не клик: гасим следующий,
             // иначе он снимет выделение с узла сразу после перетаскивания.
-            if (drag.moved > 4) relGraph.dataset.relDragged = '1';
+            // Пальцем щелчка после протяжки не бывает — метка снимается сама,
+            // иначе она съедала следующее нажатие на человека.
+            if (drag.moved > 4) { relGraph.dataset.relDragged = '1'; setTimeout(() => { delete relGraph.dataset.relDragged; }, 80); }
             cancelPan();
           };
           stage.addEventListener('pointerup', endDrag);
@@ -1419,37 +1432,28 @@ export function initGlobalEvents(ctx) {
           // В дереве колесо прокручивает сцену: масштаб там не используется.
           if (relGraph.dataset.relMode === 'family') return;
           wheelEvent.preventDefault();
-          const current = Number(relGraph.dataset.zoom || 1);
-          const delta = wheelEvent.deltaY > 0 ? -0.12 : 0.12;
-          const next = Math.min(2.2, Math.max(0.7, current + delta));
-          relGraph.dataset.zoom = String(next);
-          relGraph.style.setProperty('--hud-rel-zoom', String(next));
+          приблизить(Number(relGraph.dataset.zoom || 1) * (wheelEvent.deltaY > 0 ? 1 / 1.12 : 1.12), wheelEvent.clientX, wheelEvent.clientY);
         }, { passive: false });
 
+        // Щипок: граф растёт ровно вслед за пальцами, точка между ними на месте.
         let pinchStart = null;
+        const пальцы = (t) => ({ d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY), x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
         relGraph.addEventListener('touchstart', (touchEvent) => {
-          if (touchEvent.touches.length === 2 && relGraph.classList.contains('is-expanded')) {
-            if (relGraph.hudCancelPan) relGraph.hudCancelPan();
-            const dx = touchEvent.touches[0].clientX - touchEvent.touches[1].clientX;
-            const dy = touchEvent.touches[0].clientY - touchEvent.touches[1].clientY;
-            pinchStart = Math.hypot(dx, dy);
-          }
+          if (touchEvent.touches.length !== 2 || relGraph.dataset.relMode === 'family' || !relGraph.classList.contains('is-expanded')) return;
+          if (relGraph.hudCancelPan) relGraph.hudCancelPan();
+          pinchStart = { ...пальцы(touchEvent.touches), z: Number(relGraph.dataset.zoom || 1) };
+          stage?.classList.add('is-panning');
         }, { passive: true });
 
         relGraph.addEventListener('touchmove', (touchEvent) => {
           if (!relGraph.classList.contains('is-expanded') || pinchStart === null || touchEvent.touches.length !== 2) return;
-          const dx = touchEvent.touches[0].clientX - touchEvent.touches[1].clientX;
-          const dy = touchEvent.touches[0].clientY - touchEvent.touches[1].clientY;
-          const dist = Math.hypot(dx, dy);
-          const scaleDelta = (dist - pinchStart) / 180;
-          const current = Number(relGraph.dataset.zoom || 1);
-          const next = Math.min(2.2, Math.max(0.7, current + scaleDelta * 0.16));
-          relGraph.dataset.zoom = String(next);
-          relGraph.style.setProperty('--hud-rel-zoom', String(next));
-          pinchStart = dist;
+          const т = пальцы(touchEvent.touches);
+          приблизить(pinchStart.z * т.d / (pinchStart.d || 1), т.x, т.y);
         }, { passive: true });
 
-        relGraph.addEventListener('touchend', () => { pinchStart = null; }, { passive: true });
+        const конецЩипка = () => { if (pinchStart) stage?.classList.remove('is-panning'); pinchStart = null; };
+        relGraph.addEventListener('touchend', конецЩипка, { passive: true });
+        relGraph.addEventListener('touchcancel', конецЩипка, { passive: true });
       }
       return;
     }
@@ -2450,10 +2454,13 @@ function семьяМасштаб(граф, зум, центрировать = t
   // подписи при этом мелкие, имена идут списком под рисунком (css/misc.css,
   // .hud-fam-list). Огромное дерево на широком экране — как прежде, с прокруткой.
   if (зум === 'start') граф.toggleAttribute('data-fam-small', вмещает < .85);
-  const сразуВсё = зум === 'start' && вмещает < 1 && (вмещает >= .4 || окно.clientWidth < 330);
+  // Раскрытое окно на телефоне: целиком дерево выходило с именами по пять
+  // пикселей. Открываем читаемым, у своего человека; «Всё дерево» — кнопкой.
+  const читаемо = зум === 'start' && вмещает < .85 && граф.classList.contains('is-expanded') && окно.clientWidth < 600;
+  const сразуВсё = !читаемо && зум === 'start' && вмещает < 1 && (вмещает >= .4 || окно.clientWidth < 330);
   if (сразуВсё) зум = 'fit';
   else if (зум !== 'start') граф.dataset.famManual = '1';
-  const z =зум === 'fit' ? вмещает : зум === 'start' ? Math.max(.6, Math.min(1, Math.max(.1, (окно.clientWidth - 12) / w0))) : Number(зум);
+  const z =зум === 'fit' ? вмещает : читаемо ? .95 : зум === 'start' ? Math.max(.6, Math.min(1, Math.max(.1, (окно.clientWidth - 12) / w0))) : Number(зум);
   if (зум === 'fit') граф.dataset.famFit = '1'; else delete граф.dataset.famFit;
   const сейчас = семьяРазмер(граф, z);
   if (!сейчас) return;
@@ -2464,6 +2471,47 @@ function семьяМасштаб(граф, зум, центрировать = t
   окно.scrollLeft = Math.max(0, (b.x + b.width / 2) * сейчас.z - окно.clientWidth / 2);
   окно.scrollTop = Math.max(0, (b.y + b.height / 2) * сейчас.z - окно.clientHeight / 2);
 }
+/**
+ * Дерево после правки — на месте: граф собирается заново своей же сборкой
+ * (lazy-svg.js), из неё берётся только «Семья». Масштаб, прокрутка, раскрытое
+ * окно и сам граф связей остаются. → false, если собрать не из чего.
+ */
+export function обновитьДеревоНаМесте(граф) {
+  if (!граф || typeof граф.__hudСобрать !== 'function') return false;
+  const коробка = document.createElement('div');
+  коробка.innerHTML = граф.__hudСобрать();
+  const новый = коробка.querySelector('.hud-rel-graph');
+  if (!новый) return false;
+  if (новый.dataset.familyEdit) граф.dataset.familyEdit = новый.dataset.familyEdit; else delete граф.dataset.familyEdit;
+  const поменять = (селектор, куда) => {
+    const был = граф.querySelector(селектор), стал = новый.querySelector(селектор);
+    if (был && стал) был.replaceWith(стал); else if (стал) куда(стал); else был?.remove();
+    return стал;
+  };
+  const окно = граф.querySelector('.hud-fam-scroll');
+  const место = окно && { x: окно.scrollLeft, y: окно.scrollTop, z: граф.dataset.famZoom, вписано: !!граф.dataset.famFit, ручной: !!граф.dataset.famManual };
+  const панель = граф.querySelector('.hud-rel-toolbar');
+  поменять('.hud-fe-create', (э) => (новый.classList.contains('is-own') ? граф.prepend(э) : панель?.querySelector('.hud-rel-heading')?.after(э)));
+  const семья = граф.dataset.relMode === 'family';
+  const режимы = поменять('.hud-rel-modes', (э) => панель?.querySelector('.hud-rel-graph-close')?.before(э));
+  const сцена = поменять('.hud-family-stage', (э) => граф.append(э));
+  if (!сцена) { граф.dataset.relMode = 'graph'; return true; }
+  режимы?.querySelectorAll('.hud-rel-mode').forEach(b => {
+    const да = (b.dataset.relMode === 'family') === семья;
+    b.classList.toggle('is-active', да);
+    b.setAttribute('aria-selected', String(да));
+  });
+  if (!семья) { delete граф.dataset.famZoom; return true; }
+  const новоеОкно = граф.querySelector('.hud-fam-scroll');
+  const своё = граф.querySelector('.hud-fam-own');
+  if (своё) { if (место?.z) своё.style.setProperty('--ft-zoom', место.z); } else if (место?.z && место.ручной && !место.вписано) семьяРазмер(граф, Number(место.z)); else семьяМасштаб(граф, 'start');
+  семьяЖесты(граф);
+  if (новоеОкно && место) { новоеОкно.scrollLeft = место.x; новоеОкно.scrollTop = место.y; }
+  return true;
+}
+/** Показать граф на вкладке «Семья» — как нажатием на неё. */
+export function показатьСемьюГрафа(граф) { граф?.querySelector('.hud-rel-mode[data-rel-mode="family"]:not(.is-active)')?.click(); }
+
 // Жесты дерева: два пальца — масштаб, колесо — масштаб (в раскрытом графе, как
 // в «Связях»; вне его — только с Ctrl, чтобы колесо листало страницу),
 // двойное касание или щелчок по пустому месту — вписать / вернуть.
@@ -2502,7 +2550,7 @@ function семьяЖесты(граф) {
   окно.addEventListener('touchend', конец, { passive: true });
   окно.addEventListener('touchcancel', конец, { passive: true });
   окно.addEventListener('dblclick', (ev) => {
-    if (ev.target.closest('.hud-fam-node')) return;
+    if (ev.target.closest('.hud-fam-node') || граф.classList.contains('is-tree-edit')) return;
     const вмещает = (окно.clientWidth - 12) / (граф.querySelector('.hud-fam-svg').viewBox.baseVal.width);
     const z = Number(граф.dataset.famZoom || 1);
     семьяМасштаб(граф, Math.abs(z - Math.min(1, вмещает)) < .02 ? 1 : 'fit');
@@ -2696,6 +2744,7 @@ export const ЗАПИСИ = [
   // Билеты в ленте по три сжимались до 125px, и слова обрезались: каждый — на свою ширину, друг под другом.
   ['.hud-v-tickets', ':scope > *'],
   ['.hud-bt-sheet > ul', ':scope > li'],
+  ['.hud-bt-tac .cover-list', ':scope > span'],
   // Подслушанное: современное — лентой, старинное — внутри тетради или под котелком.
   ['.hud-overheard:not(.ed-spy):not(.ed-steam), .ed-spy .tome, .ed-steam .mail', ':scope > :is(.hud-ov, .ed-ov)'],
   ['.hud-vp-doors, .hud-vp-bubbles', ':scope > *'],
@@ -2734,6 +2783,8 @@ export const ЗАПИСИ = [
   ['.hud-wv.is-threads .replies', '.tw'],
   // Старина: «Мир» в старинном платье и шкатулка
   ['.hud-ed .ed-tri, .hud-mv .m-content, .hud-cask .hud-cal-dayev', ':scope > *'],
+  // Чародейский лист: лента внутри рамки — затухание не съедает рамку, кнопка стоит на листе.
+  ['.hud-mv .arc-sheet > .arc-list:not([data-hud-list])', ':scope > *'],
   ['.era-band', ':scope > .r'],
   ['.era-hours', ':scope > .h'],
   ['.era-lamp', ':scope > .p'],
@@ -2755,6 +2806,10 @@ export const ЗАПИСИ = [
 // (новости): потолок обрезал бы плашку, поэтому лишние записи прячутся, а
 // кнопка стоит внутри, последней.
 export const ВНУТРИ = [
+  // «Тем временем»: окна города, камеры и главы — по человеку, трёх видно сразу.
+  ['.hud-vp-city-list', ':scope > .hud-vp-city-item'],
+  ['.hud-vp-cams', ':scope > .hud-vp-cam'],
+  ['.hud-vp-novels', ':scope > .hud-vp-novel'],
   ['.hud-diary-container:not(.is-alt)', ':scope > .hud-diary-entry'],
   // Сны: большой сон — отдельная карточка, и пять подряд шли простынёй.
   ['.hud-dream-container', ':scope > .hud-dream-entry'],
@@ -2766,6 +2821,11 @@ export const ВНУТРИ = [
   ['.hud-life-sec', ':scope > :is(.hud-life-wardrobe, .hud-life-sleep)'],
   // Беременность, «Кто знает»: в большой семье с подсказками «пусть узнает» — десяток кружков.
   ['.hud-knw-line', ':scope > li:not(.hud-knw-gap, .is-none)'],
+  // «В сцене — нельзя»: кто не знает; папки секретов и фитиль: имена пилюлями.
+  ['.hud-sgrid-names', ':scope > .hud-sgrid-name'],
+  ['.hud-v-names', ':scope > li'],
+  // Беременность: симптомы и «Тянет на» пилюлями.
+  ['.hud-prg-pills', ':scope > li'],
   // Линия метро: прячутся станции в середине, «вы здесь» с поездом остаётся.
   ['.hud-f-place.is-crumbs .line', ':scope > li:not(.is-here)'],
 ];

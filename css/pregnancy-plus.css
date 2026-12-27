@@ -9,7 +9,58 @@
 /* Акцент блоков — от акцента семьи; на светлых темах темнее (ниже). */
 .hud-kick, .hud-knw, .hud-names { --pp-acc: var(--fam-acc, #c31f38); }
 
+/* --- Разделы под шкалой: угрозы, мама, малыш (render/pregnancy-folds.js) --- */
+.hud-prg-sec { --sec: var(--hud-k-amber); min-width: 0; border-radius: 12px; background: var(--glass-sheen, none), var(--hud-nest); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sec) 34%, transparent); }
+.hud-prg-sec.is-mom { --sec: var(--hud-k-pink); }
+.hud-prg-sec.is-baby { --sec: var(--hud-k-teal); }
+.hud-prg-sec.is-alert { --sec: var(--hud-k-red); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--sec) 75%, transparent); }
+.hud-prg-sec > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 26px minmax(0, 1fr) 14px; align-items: center; gap: 6px 9px; min-height: 46px; box-sizing: border-box; padding: 9px 11px; border-radius: inherit;
+  -webkit-tap-highlight-color: transparent; transition: background .2s; }
+.hud-prg-sec > summary::-webkit-details-marker { display: none; }
+.hud-prg-sec > summary > .ico { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--sec); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hud-prg-sec > summary > .ico .f { fill: var(--sec); stroke: none; }
+.hud-prg-sec > summary > .hd { display: contents; }
+.hud-prg-sec .ttl { font-family: var(--hud-font-title, Georgia, serif); font-weight: 700; font-size: calc(14px * var(--hud-fs, 1)); line-height: 1.25; color: var(--hud-text, #eee); overflow-wrap: break-word; }
+/* Сводка — под названием на всю ширину: в узкой карточке пилюли не строятся столбиком. */
+.hud-prg-sec .sum { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.hud-prg-sec > summary::after { content: ''; grid-column: 3; grid-row: 1; justify-self: center; width: 7px; height: 7px; margin: -4px 0 0; border: solid var(--sec); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .22s, margin .22s; }
+.hud-prg-sec[open] > summary::after { rotate: 225deg; margin-top: 4px; }
+.hud-prg-sec > summary:focus-visible { outline: 2px solid var(--sec); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .hud-prg-sec > summary:hover { background: color-mix(in srgb, var(--sec) 12%, transparent); } }
+/* Тревога в сводке плотная: видна, пока раздел свёрнут. */
+.hud-prg .hud-kp.is-hot { background: var(--kc); color: #1d0f13; }
+.hud-prg .hud-kp.is-hot::before { content: '!'; font-weight: 900; }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light) .hud-prg .hud-kp.is-hot { background: var(--kc); color: #fff; }
+.hud-prg-sec > .in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; padding: 4px 10px 12px; }
+.hud-prg-sec > .in > :is(.hud-note-card, .hud-kick, .hud-knw, .hud-names, .hud-fetus, .hud-birth-row, .hud-prg-tips), .hud-prg-main.is-mom > .hud-kick { margin: 0; }
+.hud-prg-sec > .in > .hud-prg-row:first-child, .hud-prg-main .hud-prg-row { padding-top: 0; border-top: 0; }
+.hud-prg-sec .hud-note-body { flex-basis: 96px; }
+.hud-prg-sec button { max-width: 100%; white-space: normal; }
+.hud-prg-main.is-mom > .hud-kick { flex: 1 1 150px; min-width: 0; box-sizing: border-box; }
+/* Узкий телефон: слова в заголовках и подписях целиком, поля поменьше. */
+.hud-prg-sec, .hud-pg-low { container: hud-prg / inline-size; }
+.hud-pg-low { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; min-width: 0; }
+@container hud-prg (max-width: 175px) {
+  .hud-prg-sec > summary { grid-template-columns: 22px minmax(0, 1fr) 11px; gap: 6px; padding: 9px 7px; }
+  .hud-prg-sec > summary > .ico { width: 22px; height: 22px; }
+  .hud-prg-sec .ttl { font-size: calc(13.5px * var(--hud-fs, 1)); }
+  .hud-prg-sec > .in { padding: 4px 7px 10px; }
+  .hud-prg .hud-prg-sec .hud-prg-tips { padding: 7px 3px; letter-spacing: -.03em; }
+  .hud-prg-sec .hud-prg-tips li { padding-left: 9px; }
+  .hud-prg-sec .hud-fetus { padding-inline: 8px; }
+  .hud-prg-sec .hud-fetus-btn { padding-inline: 8px; }
+  .hud-prg-sec .hud-fetus-btn.is-erase svg { display: none; }
+  .hud-prg .hud-pg-low .hud-prg-size b { font-size: calc(16px * var(--hud-fs, 1)); }
+  .hud-pg-low .hud-prg-next b { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: -.035em; }
+}
+@media (prefers-reduced-motion: reduce) { .hud-prg-sec > summary, .hud-prg-sec > summary::after { transition: none; } }
+
 /* --- Конверт «Кто отец?» ------------------------------------------------- */
+.hud-dad-pic { position: relative; flex: none; display: inline-block; line-height: 0; }
+.hud-dad-pic.is-open .hud-dad-env { width: 54px; }
+/* Фото отца выглядывает из конверта; фото нет — буква имени. */
+.hud-dad-pic > i { position: absolute; left: 50%; bottom: 3px; width: 28px; height: 28px; margin-left: -14px; display: grid; place-items: center; border-radius: 50%; line-height: 1; font: 700 calc(13px * var(--hud-fs, 1))/1 system-ui, sans-serif;
+  color: var(--note); background-color: color-mix(in srgb, var(--note) 26%, var(--hud-card-inner-color, #1c161b)); background-size: cover; background-position: center top; box-shadow: 0 0 0 1.5px var(--note); }
 .hud-dad .hud-dad-env { flex: none; width: 42px; height: auto; overflow: visible; }
 .hud-dad-env .body { fill: color-mix(in srgb, var(--note) 15%, transparent); stroke: var(--note); stroke-width: 1.3; stroke-linejoin: round; }
 .hud-dad-env .fold, .hud-dad-env .flap { fill: none; stroke: var(--note); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
@@ -21,7 +72,6 @@
   transform-box: fill-box; animation: hud-dad-rise 2.6s ease-in-out infinite alternate; animation-play-state: paused; }
 .hud-dad-env .ink { fill: none; stroke: var(--note); stroke-width: 1; stroke-linecap: round; opacity: .55;
   animation: hud-dad-rise 2.6s ease-in-out infinite alternate; animation-play-state: paused; }
-.hud-dad-env .nm { fill: var(--note); font: 700 calc(9px * var(--hud-fs, 1))/1 system-ui, sans-serif; }
 @media (hover: hover) and (pointer: fine) {
   .hud-dad:hover .hud-dad-env .seal, .hud-dad:hover .hud-dad-env .letter, .hud-dad:hover .hud-dad-env .ink { animation-play-state: running; }
 }
@@ -30,10 +80,10 @@
 @keyframes hud-dad-rise { from { translate: 0 0; } to { translate: 0 -2.5px; } }
 
 .hud-dad-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin: 2px 0 1px; }
-.hud-dad-who em { font-style: normal; font-weight: 600; font-size: calc(13px * var(--hud-fs, 1)); padding: 1px 9px; border-radius: 999px; background: color-mix(in srgb, var(--note) 20%, transparent); overflow-wrap: anywhere; }
+.hud-dad-who em { color: inherit; font-style: normal; font-weight: 600; font-size: calc(13px * var(--hud-fs, 1)); padding: 1px 9px; border-radius: 999px; background: color-mix(in srgb, var(--note) 20%, transparent); overflow-wrap: anywhere; }
 .hud-dad-who i { font-size: calc(11px * var(--hud-fs, 1)); color: var(--hud-text-muted, #c3c2b7); }
 .hud-dad-odds { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0 1px; }
-.hud-dad-odds em { display: inline-flex; align-items: baseline; gap: 5px; font-style: normal; font-size: calc(11.5px * var(--hud-fs, 1)); padding: 1px 8px; border-radius: 999px;
+.hud-dad-odds em { color: inherit; display: inline-flex; align-items: baseline; gap: 5px; font-style: normal; font-size: calc(11.5px * var(--hud-fs, 1)); padding: 1px 8px; border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--note) 30%, transparent); }
 .hud-dad-odds em b { font-variant-numeric: tabular-nums; font-weight: 600; opacity: .75; }
 .hud-dad-odds em.is-dad { border-color: var(--note); background: color-mix(in srgb, var(--note) 22%, transparent); }
@@ -85,7 +135,7 @@
 .hud-knw-line > li.is-knows + li.is-knows::before { content: ''; position: absolute; top: 11px; right: calc(100% + 1px); width: 8px; height: 2px; border-radius: 2px;
   background: color-mix(in srgb, var(--pp-acc) 50%, transparent); }
 .hud-knw-line span { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.2; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.hud-knw-line small { font-size: calc(10px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; color: var(--hud-text-muted, #c3c2b7); }
+.hud-knw-line small { font-size: calc(11px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; color: var(--hud-text-muted, #c3c2b7); }
 .hud-knw-line > li.is-none span { font-size: calc(11.5px * var(--hud-fs, 1)); color: var(--hud-text-muted, #c3c2b7); padding-top: 4px; }
 .hud-knw-gap { min-width: 14px !important; height: 24px; align-self: flex-start;
   background: radial-gradient(circle, color-mix(in srgb, currentColor 45%, transparent) 1.1px, transparent 1.5px) 0 50% / 5px 5px repeat-x; }

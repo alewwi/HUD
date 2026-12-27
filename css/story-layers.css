@@ -90,11 +90,11 @@
 .hud-bet-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .hud-bet-ico svg circle { fill: currentColor; stroke: none; }
 .hud-bet .with { flex: 1; min-width: 0; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.3; text-align: left; overflow-wrap: break-word; }
-.hud-bet .state { flex: none; font-style: normal; font-size: calc(10.5px * var(--hud-fs, 1)); padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--bet) 25%, transparent); }
+.hud-bet .state { flex: none; font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--bet) 25%, transparent); }
 .hud-bet .hud-fold-chev { margin-left: 0; color: var(--bet); }
 .hud-bet .on, .hud-bet .stake { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 2px 8px; align-items: baseline; margin: 8px 0 0; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.4; }
 .hud-bet .stake { grid-template-columns: 18px 44px minmax(0, 1fr); }
-.hud-bet .on small, .hud-bet .stake small { font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; opacity: 1; }
+.hud-bet .on small, .hud-bet .stake small { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; opacity: 1; }
 .hud-bet .coin { display: grid; place-items: center; align-self: center; color: #e9be52; }
 .hud-bet .coin svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .hud-bet .mirror { margin: 7px 0 0; font-size: calc(11px * var(--hud-fs, 1)); font-style: italic; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); }
@@ -122,7 +122,7 @@
 .hud-rep-card .name { grid-area: name; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; min-width: 0; text-align: left; }
 .hud-rep-card .who { min-width: 0; max-width: 100%; font-size: calc(13.5px * var(--hud-fs, 1)); line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
 .hud-rep-card .att { font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--rep) 24%, transparent); }
-.hud-rep-card .step { white-space: nowrap; font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 6px; border-radius: 999px; }
+.hud-rep-card .step { white-space: nowrap; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 6px; border-radius: 999px; }
 .hud-rep-card .step.up { color: #4fbf7a; background: rgba(79, 191, 122, .14); }
 .hud-rep-card .step.down { color: #e05a50; background: rgba(224, 90, 80, .14); }
 .hud-rep-card .num { grid-area: num; justify-self: end; line-height: 1; font-size: calc(15px * var(--hud-fs, 1)); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--rep); text-shadow: 0 0 12px color-mix(in srgb, var(--rep) 45%, transparent); }
@@ -134,7 +134,7 @@
 .hud-rep-card .bar .fill.pos { left: 50%; border-radius: 0 4px 4px 0; background: linear-gradient(90deg, color-mix(in srgb, var(--rep) 65%, transparent), var(--rep)); }
 .hud-rep-card .bar .fill.neg { right: 50%; border-radius: 4px 0 0 4px; background: linear-gradient(270deg, color-mix(in srgb, var(--rep) 65%, transparent), var(--rep)); }
 .hud-rep-card .why { display: grid; gap: 2px; margin: 10px 0 0; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--rep) 50%, transparent); font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; }
-.hud-rep-card .why > small, .hud-rep-shifts > small { font-size: calc(9.5px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; opacity: 1; }
+.hud-rep-card .why > small, .hud-rep-shifts > small { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .08em; text-transform: uppercase; opacity: 1; }
 .hud-rep-shifts { margin: 9px 0 0; }
 .hud-rep-shifts ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: calc(11.5px * var(--hud-fs, 1)); }
 .hud-rep-shifts li { padding: 4px 8px; border-radius: 8px; background: rgba(127, 127, 127, .1); }
@@ -435,7 +435,7 @@
 :is(.hud-rep-council, .hud-rep-garden) :is(.is-even, .is-none) { --rep: #9fb0c4; } :is(.hud-rep-council, .hud-rep-garden) .is-cold { --rep: #e0a050; }
 :is(.hud-rep-council, .hud-rep-garden) .is-bad { --rep: #e05a50; }
 .hud-rep.is-council .hud-rep-list, .hud-rep.is-garden .hud-rep-list { gap: 0; }
-:is(.hud-rep-legend, .hud-rep-garden) .step { white-space: nowrap; font-size: calc(10px * var(--hud-fs, 1)); font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 6px; border-radius: 999px; }
+:is(.hud-rep-legend, .hud-rep-garden) .step { white-space: nowrap; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 6px; border-radius: 999px; }
 :is(.hud-rep-legend, .hud-rep-garden) .step.up { color: #6fd895; background: rgba(79, 191, 122, .16); }
 :is(.hud-rep-legend, .hud-rep-garden) .step.down { color: #ff7a6e; background: rgba(224, 90, 80, .16); }
 
@@ -495,19 +495,18 @@
 
 /* --- Оранжерея: растения на полке теплицы -------------------------------- */
 .hud-rep-greenhouse { position: relative; padding: 14px 10px 10px; border-radius: 16px; overflow: hidden; container-type: inline-size;
-  background:
-    linear-gradient(90deg, transparent calc(100% / 3 - 1px), rgba(190,230,210,.09) calc(100% / 3 - 1px) calc(100% / 3), transparent calc(100% / 3)) 0 0 / 100% 100%,
-    linear-gradient(0deg, transparent 49.6%, rgba(190,230,210,.07) 49.6% 50.4%, transparent 50.4%),
-    linear-gradient(115deg, transparent 30%, rgba(200,240,220,.05) 38%, transparent 46%),
-    radial-gradient(90% 60% at 50% 0%, rgba(110,180,150,.16), transparent 70%), linear-gradient(180deg, #0e1916, #0a1210);
-  box-shadow: inset 0 0 0 1px rgba(170,220,195,.16), inset 0 0 0 5px rgba(0,0,0,.25), 0 10px 22px -14px rgba(0,0,0,.9); }
-.hud-rep-greenhouse::before { content: ''; position: absolute; left: 12%; top: -20px; width: 46%; height: 70px; border-radius: 50%; background: radial-gradient(closest-side, rgba(220,255,235,.08), transparent); pointer-events: none; }
+  background: var(--glass-sheen, none),
+    linear-gradient(90deg, transparent calc(100% / 3 - 1px), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 45%, #fff) 16%, transparent) calc(100% / 3 - 1px) calc(100% / 3), transparent calc(100% / 3)) 0 0 / 100% 100%,
+    linear-gradient(115deg, transparent 30%, rgba(255,255,255,.07) 38%, transparent 46%),
+    radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--hud-accent, #d96a8a) 16%, transparent), transparent 70%), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, var(--hud-card-inner-color, #1c161b)) var(--wv-a), transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hud-accent, #d96a8a) 34%, transparent), inset 0 0 0 5px color-mix(in srgb, var(--hud-accent, #d96a8a) 9%, transparent), var(--glass-plate, 0 0 0 0 transparent); }
+.hud-rep-greenhouse::before { content: ''; position: absolute; left: 12%; top: -20px; width: 46%; height: 70px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.08), transparent); pointer-events: none; }
 .hud-rep-garden { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)); gap: 14px 10px; margin: 0; padding: 0; list-style: none; }
-.hud-rep-plant { display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 0; text-align: center; color: #e6efe9; }
+.hud-rep-plant { display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 0; text-align: center; color: var(--hud-text, #e6efe9); }
 .hud-rep-plant .spot { position: relative; display: block; width: 100%; padding-bottom: 6px; }
 /* Полка под горшком: доска с торцом. */
 .hud-rep-plant .spot::after { content: ''; position: absolute; left: -6px; right: -6px; bottom: 0; height: 8px; border-radius: 2px;
-  background: linear-gradient(180deg, #7a5638, #4e3420 70%, #2c1d12); box-shadow: 0 4px 6px -3px rgba(0,0,0,.7); }
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hud-accent, #d96a8a) 34%, #7a5638), color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, #4e3420) 70%, color-mix(in srgb, var(--hud-accent, #d96a8a) 18%, #2c1d12)); box-shadow: 0 4px 6px -3px rgba(0,0,0,.7); }
 .hud-rep-plant .plant { position: relative; z-index: 1; display: block; width: min(100%, 104px); height: auto; margin: 0 auto -3px; overflow: visible; }
 .hud-rep-plant .pot { fill: #b5653c; } .hud-rep-plant .rim { fill: #c97a4e; } .hud-rep-plant .pot-hi { fill: rgba(255,220,190,.18); }
 .hud-rep-plant .soil { fill: #2b1d14; }
@@ -519,7 +518,7 @@
 .hud-rep-plant .bud { fill: #e8869e; } .hud-rep-plant .sepal { fill: none; stroke: #5fa36a; stroke-width: 1.2; stroke-linecap: round; }
 .hud-rep-plant .stem.is-wilt { stroke: #8f9a55; } .hud-rep-plant .leaf.is-dry { fill: #b49a4a; } .hud-rep-plant .leaf.is-fallen { fill: #a8823c; }
 .hud-rep-plant .bud.is-droop { fill: #a7707a; }
-.hud-rep-plant .twig { fill: none; stroke: #5a4436; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .hud-rep-plant .thorn { fill: #3e2e24; }
+.hud-rep-plant .twig { fill: none; stroke: #8a6f5c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .hud-rep-plant .thorn { fill: #75594a; }
 .hud-rep-plant .petal.is-dead { fill: #6e4a40; } .hud-rep-plant .crack { fill: none; stroke: #4a2414; stroke-width: 1; stroke-linejoin: round; }
 .hud-rep-plant.is-bad .pot { fill: #8d5536; } .hud-rep-plant.is-bad .rim { fill: #9c6040; }
 .hud-rep-plant .stake { stroke: #c9b48a; stroke-width: 1; }
@@ -579,7 +578,8 @@
    а в совсем узкой — под ним во всю ширину. */
 @container (max-width: 300px) {
   .hud-rep-garden { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .hud-rep-plant { grid-template-columns: 92px minmax(0, 1fr); column-gap: 14px; justify-items: start; text-align: start; }
+  .hud-rep-plant { grid-template-columns: 72px minmax(0, 1fr); column-gap: 10px; justify-items: start; text-align: start; }
+  .hud-rep-plant .t em { padding-inline: 6px; }
   .hud-rep-plant .spot { grid-row: 1 / span 3; align-self: start; }
   .hud-rep-plant .t { align-self: center; justify-content: flex-start; }
   .hud-rep-plant .t b { font-size: calc(12.5px * var(--hud-fs, 1)); }
@@ -607,15 +607,16 @@
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-hemi .podium { fill: rgba(168,129,31,.16); stroke: #a8811f; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-legend li { color: #2b2218; background: linear-gradient(100deg, color-mix(in srgb, var(--rep) 12%, transparent), rgba(255,255,255,.4) 70%); box-shadow: inset 2px 0 0 var(--rep), inset 0 0 0 1px rgba(0,0,0,.06); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-legend .n { color: var(--rep); }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-greenhouse { background:
-    linear-gradient(90deg, transparent calc(100% / 3 - 1px), rgba(60,110,90,.12) calc(100% / 3 - 1px) calc(100% / 3), transparent calc(100% / 3)) 0 0 / 100% 100%,
-    linear-gradient(0deg, transparent 49.6%, rgba(60,110,90,.1) 49.6% 50.4%, transparent 50.4%),
-    linear-gradient(115deg, transparent 30%, rgba(255,255,255,.4) 38%, transparent 46%), linear-gradient(180deg, #eaf4ee, #d9eadf);
-  box-shadow: inset 0 0 0 1px rgba(60,110,90,.25), inset 0 0 0 5px rgba(255,255,255,.35), 0 8px 16px -12px rgba(30,60,40,.45); }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-plant { color: #1f2b24; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-greenhouse { background: var(--glass-sheen, none),
+    linear-gradient(90deg, transparent calc(100% / 3 - 1px), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 60%, #3a2c34) 18%, transparent) calc(100% / 3 - 1px) calc(100% / 3), transparent calc(100% / 3)) 0 0 / 100% 100%,
+    linear-gradient(115deg, transparent 30%, rgba(255,255,255,.4) 38%, transparent 46%),
+    radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--hud-accent, #d96a8a) 16%, transparent), transparent 70%), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, var(--hud-card-inner-color, #1c161b)) var(--wv-a), transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-plant { color: var(--hud-text-on-light, #1f2b24); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-rep-plant .t em { color: color-mix(in srgb, var(--rep) 80%, #000); }
-:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-legend, .hud-rep-garden) .step.up { color: #23733f; }
-:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-legend, .hud-rep-garden) .step.down { color: #a3281f; }
+:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-legend, .hud-rep-garden) .step.up { color: #134a26; }
+:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-hist, .hud-rep-shifts) .path { color: color-mix(in srgb, var(--rep, currentColor) 34%, #1a1012); }
+:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-legend, .hud-rep-garden) .t em { color: color-mix(in srgb, var(--rep, currentColor) 26%, #1a1012); }
+:root:is(.hud-scheme-light, .hud-kinds-light) :is(.hud-rep-legend, .hud-rep-garden) .step.down { color: #7c170f; }
 
 /* Подготовка «только у модели»: игроку — короткая строка с крестиком (render/holiday-lore.js). */
 .hud-holprep.is-model-only { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; font-size: calc(12px * var(--hud-fs, 1)); }
@@ -623,3 +624,10 @@
 .hud-holprep-kill { flex: none; width: 26px; height: 26px; border-radius: 8px; cursor: pointer; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); color: var(--hud-text, inherit);
   background: rgba(127, 127, 127, .1); border: 1px solid color-mix(in srgb, var(--hp) 30%, transparent); }
 @media (hover: hover) and (pointer: fine) { .hud-holprep-kill:hover { background: color-mix(in srgb, #d65a4a 30%, transparent); } }
+
+/* === Листы видов — стекло на тёмных темах ===
+   Цвет темы с оттенком материала, плотность — за ползунком «Плашки» (--hud-sheet-*, base.css).
+   Светлые темы держат бумагу: на ней тёмные чернила. */
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-rep-greenhouse .step.down { color: #ffb0a8; }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-rep-greenhouse .path { color: color-mix(in srgb, var(--rep, currentColor) 46%, #fff); }
+/* === конец листов === */

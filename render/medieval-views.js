@@ -11,12 +11,13 @@
 // Вид рисуется целиком в обёртке .hud-mv: стили не выходят за неё.
 // Время суток в «Тем временем» — то же, что у плашки погоды (частьДня).
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.25-species.1';
-import { старина, явнаяМагия } from '../era.js?v=23.91.25-species.1';
-import { английский } from '../i18n.js?v=23.91.25-species.1';
-import { миниатюра, каминМастерской, гербПисьма, печатьМастерской } from './medieval-workshop.js?v=23.91.25-species.1';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.26-species.1';
+import { старина, явнаяМагия } from '../era.js?v=23.91.26-species.1';
+import { английский } from '../i18n.js?v=23.91.26-species.1';
+import { миниатюра, каминМастерской, гербПисьма, печатьМастерской } from './medieval-workshop.js?v=23.91.26-species.1';
 // Краткая запись Мира: главное сразу, подробности раскрываются плавно по нажатию (render/world-life-views.js).
-import { подробно, пункт } from './world-life-views.js?v=23.91.25-species.1';
+import { подробно, пункт } from './world-life-views.js?v=23.91.26-species.1';
+import { безПовтора, фразы } from './know-lines.js?v=23.91.26-species.1';
 
 // Шкатулка, как и прежние её виды, — с невидимым знаком против лорбука (defeatWI).
 // Мир — без него, как прежние виды Мира: звёздочка «Ввести в сюжет» и правка
@@ -36,6 +37,62 @@ const ярлыки = (...части) => части.join('').trim() ? `<span clas
 const ТОН_ПИСЬМА = { sealed: 'wax', draft: 'ash', transit: 'gold', sent: 'gold', burned: 'ash', hidden: 'ash', read: 'leaf' };
 const ТОН_ГРАМОТЫ = { valid: 'leaf', expired: 'ash', revoked: 'wax', forged: 'wax', void: 'wax' };
 const тонРепутации = (ч) => typeof ч !== 'number' ? '' : ч >= 40 ? 'leaf' : ч > 0 ? 'gold' : ч < 0 ? 'wax' : 'ash';
+// Подпись-пилюля: у каждого смысла свой цвет, один на весь раздел. Классы — css/base.css.
+const подпись = (слово, цвет) => `<span class="hud-kp k-${цвет}">${слово}</span>`;
+/** Подпись на своей строке, под ней текст. */
+const факт = (слово, цвет, v, класс = '') => String(v ?? '').trim() ? `<div class="m-fact${класс}">${подпись(слово, цвет)}${абзацы(v).map(x => `<p>${т(x)}</p>`).join('')}</div>` : '';
+const кто = (слово, цвет, имя) => есть(имя) ? `<span class="m-who">${подпись(слово, цвет)}${тег('b', имя)}</span>` : '';
+/** Длинный рассказ — абзацами по две-три фразы; свои переносы строк остаются. */
+export function абзацы(текст) {
+  const итог = [];
+  for (const строка of String(текст ?? '').split(/\n+/).map(x => x.trim()).filter(Boolean)) {
+    if (строка.length <= 240) { итог.push(строка); continue; }
+    const свои = [];
+    const все = фразы(строка);
+    все.forEach((ф, i) => {
+      const п = свои.length - 1;
+      // Короткий хвост в одно-два слова — к прошлому абзацу, а не отдельной строкой.
+      if (п >= 0 && (свои[п].length + ф.length < 200 || (i === все.length - 1 && ф.length < 30))) свои[п] += ' ' + ф; else свои.push(ф);
+    });
+    итог.push(...свои);
+  }
+  return итог;
+}
+const рассказ = (v) => есть(v) ? абзацы(v).map(x => `<p class="m-par">${т(x)}</p>`).join('') : '';
+// Грамота частями: что велит, «Даёт право», «Действует», «Кто признаёт», предупреждение.
+const ЧАСТИ_ГРАМОТЫ = { grants: ['Даёт право', 'green'], where: ['Действует', 'blue'], who: ['Кто признаёт', 'violet'], warn: ['Предупреждение', 'red'] };
+const МЕТКА_ГРАМОТЫ = /(?<=^|[.!?…;\n]\s*)(?:(?:(да[её]т право|grants)|(действует|holds in|valid in)|(кто признаёт|кто признает|recogni[sz]ed by))\s*[:—–]\s*|⚠\uFE0F?\s*)/giu;
+/** Текст грамоты одной строкой → [{ вид, текст }]; без подписи — вид ''. Слова не теряются. */
+export function частиГрамоты(текст) {
+  const s = String(текст ?? '').trim(), части = [];
+  const просто = (x) => { const к = x.replace(/^[;\s]+/, '').trim(); if (к) части.push({ вид: '', текст: к }); };
+  const метки = [...s.matchAll(МЕТКА_ГРАМОТЫ)];
+  просто(метки.length ? s.slice(0, метки[0].index) : s);
+  метки.forEach((м, i) => {
+    const строки = s.slice(м.index + м[0].length, метки[i + 1] ? метки[i + 1].index : s.length).trim().split(/\n+/);
+    const [первая, ...дальше] = фразы(строки[0]);
+    if (!первая) { просто(м[0]); просто(строки.slice(1).join('\n')); return; }
+    части.push({ вид: м[1] ? 'grants' : м[2] ? 'where' : м[3] ? 'who' : 'warn', текст: первая.replace(/;$/, '') });
+    просто([дальше.join(' '), ...строки.slice(1)].filter(Boolean).join('\n'));
+  });
+  return части;
+}
+const ровнаяФраза = (v) => String(v ?? '').trim().toLowerCase().replace(/[.!?…\s]+$/, '');
+/** Грамота строками: подпись цветной пилюлей, под ней текст. буквица — первый абзац с буквицей. */
+function телоГрамоты(doc, буквица = false) {
+  const права = doc.права, слова = права ? права.текст : doc.text, части = есть(слова) ? частиГрамоты(слова) : [];
+  if (права) for (const [вид, v] of [['grants', права.даёт], ['where', права.где], ['who', права.кто], ['warn', права.тревога]])
+    if (String(v ?? '').trim() && !части.some(ч => ч.вид === вид && ровнаяФраза(ч.текст) === ровнаяФраза(v))) части.push({ вид, текст: String(v), своё: вид === 'warn' });
+  let html = '', первый = буквица;
+  for (const ч of части) {
+    if (!ч.вид) { html += абзацы(ч.текст).map(x => { const к = первый && /^\p{L}/u.test(x) ? ' m-drop' : ''; первый = false; return `<p class="m-par${к}">${т(x)}</p>`; }).join(''); continue; }
+    первый = false;
+    const [слово, цвет] = ЧАСТИ_ГРАМОТЫ[ч.вид], класс = ч.вид === 'warn' ? ' is-warn' : '';
+    // Предупреждение пишет сам HUD: без знака defeatWI, чтобы перевод узнал фразу целиком.
+    html += ч.своё ? `<div class="m-fact${класс}">${подпись(слово, цвет)}<p>${escapeHtml(ч.текст)}</p></div>` : факт(слово, цвет, ч.текст, класс);
+  }
+  return html ? `<div class="m-paper">${html}</div>` : '';
+}
 let счёт = 0;
 const новыйId = (п) => `hud-mv-${п}-${(++счёт).toString(36)}`;
 // Первая буква — буквицей; эмодзи и кавычку в буквицу не ставим.
@@ -266,13 +323,17 @@ export function видРазделаШкатулки(раздел, вид, д) {
   const записи = (рисунок) => (д.notes || []).map(рисунок).join('');
   const статус = (l) => { const с = д.письмо(l.status); return с.ключ === 'sealed' && вскрытоПисьмо(l) ? { ...с, текст: 'Печать сломана' } : с; };
   const мета = (l) => ярлыки(пилюля(статус(l).текст, ТОН_ПИСЬМА[статус(l).ключ]), тег('small', l.time, 'm-when'));
-  const тело = (l) => `<div class="c-letter-body">${String(l.text || '').split(/\n+/).filter(есть).map(x => `<p>${т(x)}</p>`).join('')}
-    ${есть(l.seal) ? `<small class="m-from">${подп('Печать')} · ${т(l.seal)}</small>` : ''}${есть(l.via) ? `<small class="m-from">${подп('Доставка')} · ${т(l.via)}</small>` : ''}</div>`;
+  const хвостПисьма = (l) => { const ч = (есть(l.seal) ? факт('Печать', 'orange', l.seal) : '') + (есть(l.via) ? факт('Доставка', 'teal', l.via) : ''); return ч && `<div class="m-facts">${ч}</div>`; };
+  const тело = (l) => `<div class="c-letter-body">${рассказ(l.text)}${хвостПисьма(l)}</div>`;
+  const отКого = (l) => кто('От', 'blue', есть(l.from) ? l.from : 'Неизвестный');
+  const кому = (l) => кто('Кому', 'pink', l.to);
   const запечатано = (l) => д.письмо(l.status).ключ === 'sealed';
   const почта = (лицо) => (д.letters || []).map((l, i) => `<details class="c-letter${запечатано(l) ? ' is-sealed' : ''}${печати[i].класс}"${печати[i].атр}><summary>${лицо(l)}${печати[i].html}</summary>${тело(l)}</details>`).join('');
+  const сПечатью = (doc) => кто('Печать', 'orange', doc.seal);
   const бумаги = (рисунок) => (д.documents || []).map(doc => рисунок(doc, д.грамота(doc))).join('');
   const вещи = (рисунок) => (д.keepsakes || []).map(рисунок).join('');
-  const от = (k) => есть(k.from) ? `<small class="m-from">${подп('От кого')} · ${т(k.from)}</small>` : '';
+  // Кто подарил: под чертой, подписью; цвет — тот же, что у «От» в письмах.
+  const от = (k) => есть(k.from) ? `<footer class="m-sign">${кто('От кого', 'blue', k.from)}</footer>` : '';
   // Роза в гербарии и медальоне: лепестки и стебель.
   const роза = '<span class="m-botanical" aria-hidden="true"><svg viewBox="0 0 40 60" focusable="false"><path class="stem" d="M20 58C19 46 22 38 20 24"/><path class="leaf" d="M20 44q-11-2-13-10 9 0 13 8zM21 36q10-3 12-11-9 1-12 9z"/><g class="bloom"><path d="M20 26q-9-1-9-9 0-6 9-8 9 2 9 8 0 8-9 9z"/><path class="petal" d="M20 12q-6 2-5 7 2 3 5 2 3 1 5-2 1-5-5-7z"/><path class="petal" d="M12 16q1 7 8 8M28 16q-1 7-8 8"/><path class="core" d="M18 16q2-3 4 0-2 2-4 0z"/></g></svg></span>';
   const пусто = (текст) => `<p class="m-empty">${текст}</p>`;
@@ -296,27 +357,27 @@ export function видРазделаШкатулки(раздел, вид, д) {
     // Письма
     case 'folded-letters': return лист('c-folded-letters', `<header class="silk-head">${h3}</header><div class="silk-ribbon">
       ${(д.letters || []).map((l, i) => `<details class="silk-packet${запечатано(l) ? ' is-sealed' : ''}${печати[i].класс}"${печати[i].атр}><summary><span class="silk-knot" aria-hidden="true"></span><span>
-        ${мета(l)}${тег('b', l.to || '—')}${есть(l.from) ? `<small class="m-from">${подп('От')} ${т(l.from)}</small>` : ''}</span>${печати[i].html}</summary>${тело(l)}</details>`).join('') || пусто('Писем нет — никто не писал')}</div>`);
+        ${мета(l)}${отКого(l)}${кому(l)}</span>${печати[i].html}</summary>${тело(l)}</details>`).join('') || пусто('Писем нет — никто не писал')}</div>`);
     case 'courier-book': return лист('c-courier-book', `<header>${знак('⚑')}${h3}</header><div class="c-courier-track" aria-hidden="true"><i></i></div>` + (почта(l => `
-      <span class="c-route">${тег('b', l.from || 'Неизвестный')}<span aria-hidden="true">→</span>${тег('b', l.to || '—')}</span>${мета(l)}`) || пусто('Писем нет — никто не писал')));
+      <span class="c-route">${отКого(l)}${есть(l.to) ? '<span class="c-route-to" aria-hidden="true">→</span>' : ''}${кому(l)}</span>${мета(l)}`) || пусто('Писем нет — никто не писал')));
     case 'mail-chest': return лист('c-mail-chest', `<header><span class="c-mail-lock" aria-hidden="true"></span>${h3}</header>` + (почта(l => `
-      <span class="c-letter-slot">${знак(запечатано(l) ? '✦' : '✉︎')}<span>${тег('b', l.from || 'Неизвестный')}${есть(l.to) ? `<small class="m-from">${подп('Для')} ${т(l.to)}</small>` : ''}${мета(l)}</span></span>`) || пусто('Писем нет — никто не писал')));
-    case 'feather': case 'mirror': return лист(`arc-sheet arc-${вид}`, `<header class="arc-mast"><i aria-hidden="true"></i>${h3}<i aria-hidden="true"></i></header>` + ((д.letters || []).map((l, i) => `<details class="${запечатано(l) ? 'is-sealed' : ''}${печати[i].класс}"${печати[i].атр}><summary><div class="arc-illustration art-${вид}" aria-hidden="true">${гравюра(вид)}</div><span>${мета(l)}${тег('h4', l.to || '—')}${тег('small', l.from, 'm-from')}</span>${печати[i].html}</summary><section>${String(l.text || '').split(/\n+/).filter(есть).map(x => `<p>${т(x)}</p>`).join('')}${тег('small', l.seal)}${есть(l.via) ? `<small>${подп('Доставка')} · ${т(l.via)}</small>` : ''}</section></details>`).join('') || пусто('Посланий нет')));
+      <span class="c-letter-slot">${знак(запечатано(l) ? '✦' : '✉︎')}<span>${отКого(l)}${кому(l)}${мета(l)}</span></span>`) || пусто('Писем нет — никто не писал')));
+    case 'feather': case 'mirror': return лист(`arc-sheet arc-${вид}`, `<header class="arc-mast"><i aria-hidden="true"></i>${h3}<i aria-hidden="true"></i></header>` + ((д.letters || []).map((l, i) => `<details class="${запечатано(l) ? 'is-sealed' : ''}${печати[i].класс}"${печати[i].атр}><summary><div class="arc-illustration art-${вид}" aria-hidden="true">${гравюра(вид)}</div><span>${мета(l)}${отКого(l)}${кому(l)}</span>${печати[i].html}</summary><section>${рассказ(l.text)}${хвостПисьма(l)}</section></details>`).join('') || пусто('Посланий нет')));
     // Грамоты
     case 'sealed-charter': return лист('c-sealed-charter', h3 + (бумаги((doc, г) => `<article class="c-hanging${г.ключ ? ' st-' + г.ключ : ''}">
-      <header>${тег('small', г.вид, 'm-kind')}${тег('h4', doc.title || 'Без заглавия')}</header>${сБуквицей(doc.text)}
-      <footer>${тег('span', doc.seal, 'm-from')}${пилюля(г.статус, ТОН_ГРАМОТЫ[г.ключ])}</footer>${знак('⚜︎', 'm-mark m-seal')}</article>`) || пусто('Ни одной бумаги с печатью')));
+      <header>${тег('small', г.вид, 'm-kind')}${тег('h4', doc.title || 'Без заглавия')}</header>${телоГрамоты(doc, true)}
+      <footer>${сПечатью(doc)}${пилюля(г.статус, ТОН_ГРАМОТЫ[г.ключ])}</footer>${знак('⚜︎', 'm-mark m-seal')}</article>`) || пусто('Ни одной бумаги с печатью')));
     case 'town-register': return лист('c-town-register', `<header class="tube-head">${h3}</header>` + (бумаги((doc, г) => `<article class="archive-tube${г.ключ ? ' st-' + г.ключ : ''}"><header>${тег('small', г.вид, 'm-kind')}${тег('h4', doc.title || 'Без заглавия')}</header>
-      <div class="tube-insert">${тег('p', doc.text)}<footer>${тег('small', doc.seal, 'm-from')}${пилюля(г.статус, ТОН_ГРАМОТЫ[г.ключ], 'b')}</footer></div></article>`) || пусто('Ни одной бумаги с печатью')));
+      <div class="tube-insert">${телоГрамоты(doc)}<footer>${сПечатью(doc)}${пилюля(г.статус, ТОН_ГРАМОТЫ[г.ключ], 'b')}</footer></div></article>`) || пусто('Ни одной бумаги с печатью')));
     case 'roller-scroll': return лист('c-roller-scroll', h3 + (бумаги((doc, г) => `<article class="c-rolled-doc${г.ключ ? ' st-' + г.ключ : ''}"><span class="c-rod" aria-hidden="true"></span>
-      <header>${тег('small', г.вид, 'm-kind')}${тег('h4', doc.title || 'Без заглавия')}</header>${тег('p', doc.text)}
-      <footer>${знак('✦', 'm-mark m-seal')}<span>${т(doc.seal || '')}${пилюля(г.статус, ТОН_ГРАМОТЫ[г.ключ])}</span></footer><span class="c-rod is-bottom" aria-hidden="true"></span></article>`) || пусто('Ни одной бумаги с печатью')));
-    case 'basalt': case 'ribbon': return лист(`arc-sheet arc-${вид}`, `<header class="arc-mast"><i aria-hidden="true"></i>${h3}<i aria-hidden="true"></i></header>` + (бумаги((doc, г) => `<article><div class="arc-illustration art-${вид}" aria-hidden="true">${гравюра(вид)}</div>${тег('small', г.вид, 'm-kind')}${тег('h4', doc.title || 'Без заглавия')}${тег('p', doc.text)}<footer>${тег('small', doc.seal, 'm-from')}${пилюля(г.статус, ТОН_ГРАМОТЫ[г.ключ], 'b')}</footer></article>`) || пусто('Свитков нет')));
+      <header>${тег('small', г.вид, 'm-kind')}${тег('h4', doc.title || 'Без заглавия')}</header>${телоГрамоты(doc)}
+      <footer>${знак('✦', 'm-mark m-seal')}<span>${сПечатью(doc)}${пилюля(г.статус, ТОН_ГРАМОТЫ[г.ключ])}</span></footer><span class="c-rod is-bottom" aria-hidden="true"></span></article>`) || пусто('Ни одной бумаги с печатью')));
+    case 'basalt': case 'ribbon': return лист(`arc-sheet arc-${вид}`, `<header class="arc-mast"><i aria-hidden="true"></i>${h3}<i aria-hidden="true"></i></header>` + (бумаги((doc, г) => `<article><div class="arc-illustration art-${вид}" aria-hidden="true">${гравюра(вид)}</div>${тег('small', г.вид, 'm-kind')}${тег('h4', doc.title || 'Без заглавия')}${телоГрамоты(doc)}<footer>${сПечатью(doc)}${пилюля(г.статус, ТОН_ГРАМОТЫ[г.ключ], 'b')}</footer></article>`) || пусто('Свитков нет')));
     // Памятки
-    case 'herbarium': return лист('c-herbarium', h3 + (вещи(k => `<figure class="c-herbarium"><div>${роза}</div><figcaption>${тег('h4', k.title || 'Вещица')}${тег('p', k.desc)}${от(k)}</figcaption></figure>`) || пусто('Памятных вещей нет')));
-    case 'tied-tags': return лист('c-tied-tags', h3 + (вещи(k => `<article class="c-tied-tag"><span class="c-string" aria-hidden="true"></span>${тег('h4', k.title || 'Вещица')}${от(k)}${тег('p', k.desc)}</article>`) || пусто('Памятных вещей нет')));
-    case 'memory-locket': return лист('c-memory-locket', h3 + (вещи(k => `<figure class="c-locket"><div class="c-locket-lid">${роза}</div><figcaption>${тег('h4', k.title || 'Вещица')}${тег('p', k.desc)}${от(k)}</figcaption></figure>`) || пусто('Памятных вещей нет')));
-    case 'amber': case 'chain': return лист(`arc-sheet arc-${вид}`, `<header class="arc-mast"><i aria-hidden="true"></i>${h3}<i aria-hidden="true"></i></header>` + (вещи(k => `<figure><div class="arc-illustration art-${вид}" aria-hidden="true">${гравюра(вид)}</div><figcaption>${тег('h4', k.title || 'Вещица')}${тег('p', k.desc)}${тег('small', k.from, 'm-from')}</figcaption></figure>`) || пусто('Оберегов нет')));
+    case 'herbarium': return лист('c-herbarium', h3 + (вещи(k => `<figure class="c-herbarium"><div>${роза}</div><figcaption>${тег('h4', k.title || 'Вещица')}${рассказ(k.desc)}${от(k)}</figcaption></figure>`) || пусто('Памятных вещей нет')));
+    case 'tied-tags': return лист('c-tied-tags', h3 + (вещи(k => `<article class="c-tied-tag"><span class="c-string" aria-hidden="true"></span>${тег('h4', k.title || 'Вещица')}${рассказ(k.desc)}${от(k)}</article>`) || пусто('Памятных вещей нет')));
+    case 'memory-locket': return лист('c-memory-locket', h3 + (вещи(k => `<figure class="c-locket"><div class="c-locket-lid">${роза}</div><figcaption>${тег('h4', k.title || 'Вещица')}${рассказ(k.desc)}${от(k)}</figcaption></figure>`) || пусто('Памятных вещей нет')));
+    case 'amber': case 'chain': return лист(`arc-sheet arc-${вид}`, `<header class="arc-mast"><i aria-hidden="true"></i>${h3}<i aria-hidden="true"></i></header>` + (вещи(k => `<figure><div class="arc-illustration art-${вид}" aria-hidden="true">${гравюра(вид)}</div><figcaption>${тег('h4', k.title || 'Вещица')}${рассказ(k.desc)}${от(k)}</figcaption></figure>`) || пусто('Оберегов нет')));
     default: return '';
   }
 }
@@ -326,7 +387,8 @@ const ткацкий = `<div class="chronicle-loom" aria-hidden="true"><i></i><s
 const навес = `<div class="fair-canopy" aria-hidden="true"><i></i><b>✵</b><i></i></div>`;
 const доска = `<div class="w-tableau w-notice-board" aria-hidden="true"><i class="w-lantern"></i><i class="w-lantern"></i><i class="w-board-bell"></i></div>`;
 const ТОН_ЗНАНИЯ = { 'Знает': 'leaf', 'Не знает': 'wax', 'Догадывается': 'gold' };
-const строкаЗнания = (подпись, v) => есть(v) ? `<div><dt class="m-pill is-${ТОН_ЗНАНИЯ[подпись]}">${подпись}</dt><dd>${т(v)}</dd></div>` : '';
+const КАК_ЗНАЕТ = { 'Знает': 'yes', 'Не знает': 'no', 'Догадывается': 'guess' };
+const строкаЗнания = (подпись, v) => есть(v) ? `<div><dt class="m-pill is-${ТОН_ЗНАНИЯ[подпись]}">${подпись}</dt><dd>${т(безПовтора(КАК_ЗНАЕТ[подпись], v))}</dd></div>` : '';
 const ЧАРЫ_МИРА = {
   news: ['beacon', 'Вести астральной почты'], factions: ['constellation', 'Ордены и союзы'], meanwhile: ['portal', 'Тем временем'],
   city: ['ward', 'Чародейская стража'], comments: ['well', 'Шёпот духов'], events: ['lanterns', 'Праздники волшебного двора'],
@@ -352,7 +414,7 @@ function видМира(блок, вид, данные, заголовок, сц
   if (вид === 'enchanted') {
     const [сюжет, имя] = ЧАРЫ_МИРА[блок];
     const украшение = блок === 'meanwhile' ? `<div class="arc-window">${долина(частьДня(сцена.время, сцена.дата))}</div>` : панорама(сюжет);
-    return секция(обёртка(`arc-sheet arc-${сюжет}`, `<header class="arc-mast"><i aria-hidden="true"></i><h3>${т(имя)}</h3><i aria-hidden="true"></i></header>${украшение}${телоЧар(блок, список)}`));
+    return секция(обёртка(`arc-sheet arc-${сюжет}`, `<header class="arc-mast"><i aria-hidden="true"></i><h3>${т(имя)}</h3><i aria-hidden="true"></i></header>${украшение}${блок === 'factions' ? телоЧар(блок, список) : `<div class="arc-list">${телоЧар(блок, список)}</div>`}`));
   }
   const шапки = {
     news: `<header class="w-merlon"><span aria-hidden="true"></span><h3>${з}</h3></header>`,
@@ -425,7 +487,7 @@ function телоЧар(блок, список) {
     case 'news': return список.map(с => { const тело = тег('p', с.весть ? с.bare : с.body); return `<article class="${пункт(тело).trim()}">${тег('h4', с.title)}${с.весть || ''}${подробно(тело)}</article>`; }).join('');
     // Ордены — своей лентой: три на виду, остальные кнопкой (events.js, data-hud-list).
     case 'factions': return '<div class="arc-list" data-hud-list="rep">' + список.map(ф => `<article class="${ф.замок ? 'is-locked ' : ''}${пункт(есть(ф.почему) || ф.история).trim()}">${ф.число === null || ф.число === undefined ? '' : `<strong class="${ф.число < 0 ? 'is-negative' : ''}">${ф.число}</strong>`}${ф.кнопка || ''}${тег('h4', ф.кто)}${пилюля(ф.как, тонРепутации(ф.число))}${подробно(тег('p', ф.почему) + (ф.история || ''))}</article>`).join('') + '</div>';
-    case 'meanwhile': return список.map(е => { const тело = тег('p', е.текст) + [['Знает', е.знает], ['Не знает', е.неЗнает], ['Догадывается', е.догадки]].filter(([, v]) => есть(v)).map(([к, v]) => `<p class="m-know">${пилюля(к, ТОН_ЗНАНИЯ[к], 'b')} ${т(v)}</p>`).join(''); return `<article class="${пункт(тело).trim()}">${тег('h4', е.имя)}${тег('small', е.где, 'm-where')}${подробно(тело)}</article>`; }).join('');
+    case 'meanwhile': return список.map(е => { const тело = тег('p', е.текст) + [['Знает', е.знает], ['Не знает', е.неЗнает], ['Догадывается', е.догадки]].filter(([, v]) => есть(v)).map(([к, v]) => `<p class="m-know">${пилюля(к, ТОН_ЗНАНИЯ[к], 'b')} ${т(безПовтора(КАК_ЗНАЕТ[к], v))}</p>`).join(''); return `<article class="${пункт(тело).trim()}">${тег('h4', е.имя)}${тег('small', е.где, 'm-where')}${подробно(тело)}</article>`; }).join('');
     case 'city': return список.map(е => `<article class="${пункт(есть(е.текст)).trim()}">${тег('h4', е.подпись)}${подробно(тег('p', е.текст))}</article>`).join('');
     case 'comments': return список.map(к => `<blockquote class="${длинный(к.text).trim()}">${тег('p', к.text)}${тег('cite', к.name)}${стрелка(к.text)}</blockquote>`).join('');
     case 'events': return список.map(е => `<article class="${пункт(есть(е.где)).trim()}">${тег('h4', е.название)}${подробно(тег('small', е.где, 'm-where'))}</article>`).join('');

@@ -16,7 +16,7 @@
   --dw-t1: max(11px, calc(11.600px * var(--hud-fs, 1))); --dw-t2: max(11px, calc(12.400px * var(--hud-fs, 1))); --dw-t3: calc(13px * var(--hud-fs, 1));
 }
 @supports (color: color-mix(in srgb, red calc(50% + 10% * .18), transparent)) {
-  .dw { --dw-a: calc(12% + var(--hud-card-inner-alpha, 50%) * .62); }
+  .dw { --dw-a: calc(7% + var(--hud-card-inner-alpha, 50%) * .45); }
 }
 :root.hud-scheme-light .dw { --dw-base: #fffaf6; --dw-lit: rgba(255,255,255,.8); --dw-dim: rgba(70,40,55,.2); --dw-tone: color-mix(in oklab, var(--v-acc, var(--hud-accent, #a34a68)) 42%, var(--hud-text, #33222b)); }
 :root:is(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .dw { --dw-a: 92%; }
@@ -102,6 +102,8 @@
 /* сгиб листа */
 .dw.is-front .dw-fold { display: block; height: 22px; margin: 8px -16px 0; background: linear-gradient(180deg, transparent, var(--dw-lit) 46%, var(--dw-dim) 50%, rgba(0,0,0,.12) 62%, transparent); }
 .dw.dw.dw.is-front .cols { grid-template-columns: minmax(0, 1fr); gap: 14px 22px; margin-top: 4px; padding-top: 0; border-top: 0; overflow: hidden; }
+/* Поднятой заметке нужно место под обводку: hidden срезал её и первые буквы. Линейка колонки (−12px) по-прежнему за краем. */
+@supports (overflow-clip-margin: 1px) { .dw.dw.dw.is-front .cols { overflow: clip; overflow-clip-margin: 8px; } }
 .dw.is-front .story { position: relative; padding-top: 9px; }
 .dw.is-front .story::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 100% / 34px 3px no-repeat; }
 .dw.is-front .story::after { content: ''; position: absolute; top: 8px; bottom: 0; left: -12px; border-left: 1px solid color-mix(in srgb, var(--ink) 38%, transparent); }
@@ -498,3 +500,10 @@
 }
 /* короткая заметка о погоде не тянется до высоты длинной соседки */
 .dw.dw.dw.is-sky .notes { align-items: start; }
+
+/* рубрика красит листок, скотч, кнопку и бахрому своим цветом (классы rk-*, world-views.css) */
+.dw.dw.dw.is-tearoff .note { --v-acc: var(--kc); }
+.dw.dw.dw.is-tearoff .note b { --ub: color-mix(in srgb, var(--kc) 80%, var(--hud-paper-ink)); color: color-mix(in oklab, var(--kc) 52%, var(--hud-paper-ink)); }
+:root.hud-scheme-light .dw.dw.dw.is-tearoff .note { --np: color-mix(in oklab, var(--kc) 30%, var(--hud-paper)); }
+:root.hud-scheme-light .dw.dw.dw.is-tearoff .note b { color: color-mix(in oklab, var(--kc) 84%, var(--hud-paper-ink)); }
+.dw.is-tearoff .note .dw-sketch path { stroke: color-mix(in oklab, var(--kc) 60%, var(--hud-paper-ink)); }

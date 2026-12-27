@@ -29,7 +29,22 @@ export function разобратьЦвет(цвет) {
     const a = m[4] == null ? 1 : (m[4].endsWith('%') ? parseFloat(m[4]) / 100 : parseFloat(m[4]));
     return { r: +m[1], g: +m[2], b: +m[3], a: Math.max(0, Math.min(1, a)) };
   }
-  return null;
+  return изСовременной(s);
+}
+// Браузер отдаёт смешанные цвета (color-mix) записью oklab(…), oklch(…) или
+// color(srgb …): без неё светлый текст считался тёмным.
+function изСовременной(s) {
+  const м = s.match(/^(oklab|oklch|color)\(\s*(srgb(?:-linear)?\s+)?([^()]+)\)$/);
+  if (!м || (м[1] === 'color') !== !!м[2]) return null;
+  const [цвет, альфа] = м[3].split('/');
+  const ч = цвет.trim().split(/[\s,]+/).map(x => x === 'none' ? 0 : parseFloat(x) / (x.endsWith('%') ? 100 : 1));
+  if (ч.length !== 3 || !ч.every(Number.isFinite)) return null;
+  const n = альфа == null ? 1 : parseFloat(альфа) / (альфа.trim().endsWith('%') ? 100 : 1);
+  const a = Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 1;
+  const канал = (v) => Math.max(0, Math.min(255, v));
+  if (м[1] === 'color') { const [r, g, b] = ч.map(v => канал(/linear/.test(м[2]) ? гамма(v) : v * 255)); return { r, g, b, a }; }
+  const [L, x, y] = ч;
+  return { ...изOklch(м[1] === 'oklab' ? { L, C: Math.hypot(x, y), h: Math.atan2(y, x) } : { L, C: x, h: y * Math.PI / 180 }), a };
 }
 
 const hex2 = (n) => Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, '0');

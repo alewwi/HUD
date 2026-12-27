@@ -251,7 +251,7 @@
 .fx-po.is-low svg { filter: saturate(.6); }
 
 /* ═══════════════ Бок: ночь и дела ═══════════════ */
-.fx-bs-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; margin-top: 10px; }
+.fx-bs-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 6px; margin-top: 10px; }
 .fx-night, .fx-chore { position: relative; display: flex; gap: 8px; align-items: center; padding: 7px 10px; border-radius: 9px; overflow: hidden;
   background: linear-gradient(135deg, color-mix(in oklab, var(--fx-arc-lo) 70%, #050510), color-mix(in oklab, var(--fx-arc) 22%, #0b0b1a));
   border: 1px solid var(--fx-line); color: #eef; }
@@ -451,7 +451,7 @@
 .fx-cand .flame { animation: fx-flame 2.4s ease-in-out infinite alternate; transform-origin: 0 0; filter: drop-shadow(0 0 4px var(--fx-arc)); }
 @keyframes fx-flame { from { transform: scale(1, 1) skewX(0); } 50% { transform: scale(.94, 1.06) skewX(-3deg); } to { transform: scale(1.03, .96) skewX(2deg); } }
 .fx-cand .halo { animation: fx-breathe 3.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
-.fx-cand .carve .rune { stroke: var(--fx-arc-hi); stroke-width: 1.5; filter: drop-shadow(0 0 1.5px var(--fx-arc)); }
+.fx-cand .carve .rune { fill: none; stroke: var(--fx-arc-hi); stroke-width: 1.5; filter: drop-shadow(0 0 1.5px var(--fx-arc)); }
 .fx-cand .wisp { fill: none; stroke: color-mix(in oklab, var(--fx-arc) 70%, #fff); stroke-opacity: .55; stroke-width: 1.2; stroke-linecap: round; }
 .fx-cand .mote { fill: var(--fx-arc-hi); filter: drop-shadow(0 0 1.5px var(--fx-arc)); }
 .fx-cand .spark { fill: #fff; filter: drop-shadow(0 0 2px var(--fx-arc)); }

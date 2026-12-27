@@ -9,53 +9,53 @@
 // и правилами вёрстки (полноширинные / драматические / обрезаемые ключи).
 // Вынесено из index.js без изменения поведения.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.25-species.1';
-import { сПравкой } from '../edit-mark.js?v=23.91.25-species.1';
-import { адресДляCss, escapeHtml, defeatWI, applyTooltips, buildPillList, инициалыИмени, именаГруппы, getSafeUserName, mapKey, flattenFieldValue, перевестиМетку, снятьЗаглушки, разбитьСписок, имяБезПриставки, имяДляВкладки, естьСлова } from '../utils.js?v=23.91.25-species.1';
-import { иконка } from './hud-icons.js?v=23.91.25-species.1';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.25-species.1';
-import { getAvatarUrl, getUserAvatarUrl, полнаяКартинка, крупнаяЛёгкая, облегчаемыйАдрес, шагБаннера, шагПортрета } from '../avatars.js?v=23.91.25-species.1';
-import { разобратьСилуСтраха, страхиБезГолойСилы, стадияБолезни } from '../codes.js?v=23.91.25-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.26-species.1';
+import { сПравкой } from '../edit-mark.js?v=23.91.26-species.1';
+import { адресДляCss, escapeHtml, defeatWI, applyTooltips, buildPillList, инициалыИмени, именаГруппы, getSafeUserName, mapKey, flattenFieldValue, перевестиМетку, снятьЗаглушки, разбитьСписок, имяБезПриставки, имяДляВкладки, естьСлова } from '../utils.js?v=23.91.26-species.1';
+import { иконка } from './hud-icons.js?v=23.91.26-species.1';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.26-species.1';
+import { getAvatarUrl, getUserAvatarUrl, полнаяКартинка, крупнаяЛёгкая, облегчаемыйАдрес, шагБаннера, шагПортрета } from '../avatars.js?v=23.91.26-species.1';
+import { разобратьСилуСтраха, страхиБезГолойСилы, стадияБолезни } from '../codes.js?v=23.91.26-species.1';
 import { buildSceneStrip, buildProtection, buildOrgasm, buildVitals, buildSounds, buildHeatMap, buildCycle, buildOmegaConception, трендПоРусски,
-  блокТемпаСцены, активныеСледы, карточкаСледа, группаНавсегда, разобратьСледы, видСледа, тотЖеВред, повязкаНаРане, тоЖеМесто, видПодШрамом, историяВладельца, моментВладельца, зонаПоСлову, циклСейчас, модификаторыФазы, рискЗачатия, почемуРиск } from './intimacy.js?v=23.91.25-species.1';
-import { часыСцены } from './scene-clock.js?v=23.91.25-species.1';
-import { полПерсонажа, проникновенияИзТекста } from './scene-body.js?v=23.91.25-species.1';
-import { buildUnderwear } from './underwear.js?v=23.91.25-species.1';
-import { естьВиды } from '../species.js?v=23.91.25-species.1';
-import { календарьЧеловека, видЧеловека, шансВида, эквНеделя } from './species-calendar.js?v=23.91.25-species.1';
-import { блокОтца, блокТолчков, лентаЗнающих, блокИмён } from './pregnancy-plus.js?v=23.91.25-species.1';
-import { buildSpeciesBlock, подключитьВиток } from './species-block.js?v=23.91.25-species.1';
-import { рисованныеЗначки } from './ill-icons.js?v=23.91.25-species.1';
-import { запасныеСледы } from './decor-body.js?v=23.91.25-species.1';
-import { buildDuel } from './duel.js?v=23.91.25-species.1';
-import { ЗНАЧОК_КОРЗИНЫ, кнопкаПодсказки } from './erase-button.js?v=23.91.25-species.1';
-import { полЧеловека } from '../cast.js?v=23.91.25-species.1';
-import { ручнойПол } from '../manual-gender.js?v=23.91.25-species.1';
-import { buildPregnancy } from './pregnancy.js?v=23.91.25-species.1';
-import { мешаетБлизости, больноПриБлизости } from './rest-hint.js?v=23.91.25-species.1';
-import { buildPostpartum } from './postpartum.js?v=23.91.25-species.1';
-import { состояниеЗачатия, родыЧьи, близостиБезЗачатия, попыткиЗачатия, зарегистрироватьРоды, родыНеВХоде, зарегистрироватьПотерю, закрывшаяПотеря, послеПотери, видПотери, словаПотери, частьПотери, датаИзТекста, дм as деньМесяц, датаЗачатия, датаЗачатияРаскрытая, чертыРодителей, потеряЧья, родыПозже, отцовство } from './conception.js?v=23.91.25-species.1';
-import { блокЗППП } from './sti.js?v=23.91.25-species.1';
-import { видАнализаЗППП } from './sti-views.js?v=23.91.25-species.1';
+  блокТемпаСцены, активныеСледы, карточкаСледа, цветСтадии, ПИЛЮЛЯ_ТРАВМЫ, группаНавсегда, разобратьСледы, видСледа, тотЖеВред, повязкаНаРане, тоЖеМесто, видПодШрамом, историяВладельца, моментВладельца, зонаПоСлову, циклСейчас, модификаторыФазы, рискЗачатия, почемуРиск } from './intimacy.js?v=23.91.26-species.1';
+import { часыСцены } from './scene-clock.js?v=23.91.26-species.1';
+import { полПерсонажа, проникновенияИзТекста } from './scene-body.js?v=23.91.26-species.1';
+import { buildUnderwear } from './underwear.js?v=23.91.26-species.1';
+import { естьВиды } from '../species.js?v=23.91.26-species.1';
+import { календарьЧеловека, видЧеловека, шансВида, эквНеделя } from './species-calendar.js?v=23.91.26-species.1';
+import { блокОтца, блокТолчков, лентаЗнающих, блокИмён } from './pregnancy-plus.js?v=23.91.26-species.1';
+import { buildSpeciesBlock, подключитьВиток } from './species-block.js?v=23.91.26-species.1';
+import { рисованныеЗначки } from './ill-icons.js?v=23.91.26-species.1';
+import { запасныеСледы } from './decor-body.js?v=23.91.26-species.1';
+import { buildDuel } from './duel.js?v=23.91.26-species.1';
+import { ЗНАЧОК_КОРЗИНЫ, кнопкаПодсказки } from './erase-button.js?v=23.91.26-species.1';
+import { полЧеловека } from '../cast.js?v=23.91.26-species.1';
+import { ручнойПол } from '../manual-gender.js?v=23.91.26-species.1';
+import { buildPregnancy } from './pregnancy.js?v=23.91.26-species.1';
+import { мешаетБлизости, больноПриБлизости } from './rest-hint.js?v=23.91.26-species.1';
+import { buildPostpartum } from './postpartum.js?v=23.91.26-species.1';
+import { состояниеЗачатия, родыЧьи, близостиБезЗачатия, попыткиЗачатия, зарегистрироватьРоды, родыНеВХоде, зарегистрироватьПотерю, закрывшаяПотеря, послеПотери, видПотери, словаПотери, частьПотери, датаИзТекста, дм as деньМесяц, датаЗачатия, датаЗачатияРаскрытая, чертыРодителей, потеряЧья, родыПозже, отцовство } from './conception.js?v=23.91.26-species.1';
+import { блокЗППП } from './sti.js?v=23.91.26-species.1';
+import { видАнализаЗППП } from './sti-views.js?v=23.91.26-species.1';
 // Результат анализа в виде из «Кастомизации» (stiView); бланк — классика sti.js.
 const видАнализа = (м) => видАнализаЗППП(м, видБлока('stiView'));
-import { блокПотери, кнопкаПотери } from './pregnancy-loss.js?v=23.91.25-species.1';
-import { доверияБезПричин, чистаяПричина, шрамыЧеловека, заживлениеВкл, разобратьЗаживление, запущенноеУ, весЧеловека, сдвигВеса, срокСдвигаВеса, историяВеса } from '../turn-notes.js?v=23.91.25-species.1';
-import { видШрамов, видНеЗнает, видВеса } from './views-plus.js?v=23.91.25-species.1';
-import { видОтношений } from './views-story.js?v=23.91.25-species.1';
-import { плодовитость, сбойЦикла, пытаются, послеродовое, видКормления, часовМежду } from './fertility.js?v=23.91.25-species.1';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.25-species.1';
-import { settings, настройка, темаВида } from '../settings.js?v=23.91.25-species.1';
-import { спорВозрастаПерсонажа } from '../age-check.js?v=23.91.25-species.1';
-import { т as тВ } from '../i18n.js?v=23.91.25-species.1';
-import { старина, стариннаяЗабота } from '../era.js?v=23.91.25-species.1';
-import { знакРода } from './heraldry.js?v=23.91.25-species.1';
-import { бракВкл, раныВкл, тонРаны, каплаГумора } from './medieval-life.js?v=23.91.25-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.25-species.1';
-import { namesLikelySame, упомянутВТексте, именаИзPr } from '../names.js?v=23.91.25-species.1';
-import { ЗАКРЕПЛЯЕМЫЕ, БУЛАВКА_SVG, закреплённыеКоды } from '../pinned-fields.js?v=23.91.25-species.1';
-import { ИГРОК as ЗАКРЕП_ИГРОК } from '../cleared-fields.js?v=23.91.25-species.1';
-import { правкаПоля } from '../player-edits.js?v=23.91.25-species.1';
+import { блокПотери, кнопкаПотери } from './pregnancy-loss.js?v=23.91.26-species.1';
+import { доверияБезПричин, чистаяПричина, шрамыЧеловека, заживлениеВкл, разобратьЗаживление, запущенноеУ, весЧеловека, сдвигВеса, срокСдвигаВеса, историяВеса } from '../turn-notes.js?v=23.91.26-species.1';
+import { видШрамов, видНеЗнает, видВеса } from './views-plus.js?v=23.91.26-species.1';
+import { видОтношений } from './views-story.js?v=23.91.26-species.1';
+import { плодовитость, сбойЦикла, пытаются, послеродовое, видКормления, часовМежду } from './fertility.js?v=23.91.26-species.1';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.26-species.1';
+import { settings, настройка, темаВида } from '../settings.js?v=23.91.26-species.1';
+import { спорВозрастаПерсонажа } from '../age-check.js?v=23.91.26-species.1';
+import { т as тВ } from '../i18n.js?v=23.91.26-species.1';
+import { старина, стариннаяЗабота } from '../era.js?v=23.91.26-species.1';
+import { знакРода } from './heraldry.js?v=23.91.26-species.1';
+import { бракВкл, раныВкл, тонРаны, каплаГумора } from './medieval-life.js?v=23.91.26-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.26-species.1';
+import { namesLikelySame, упомянутВТексте, именаИзPr } from '../names.js?v=23.91.26-species.1';
+import { ЗАКРЕПЛЯЕМЫЕ, БУЛАВКА_SVG, закреплённыеКоды } from '../pinned-fields.js?v=23.91.26-species.1';
+import { ИГРОК as ЗАКРЕП_ИГРОК } from '../cleared-fields.js?v=23.91.26-species.1';
+import { правкаПоля } from '../player-edits.js?v=23.91.26-species.1';
 
 // 📌 Строка закреплённого поля (pinned-fields.js): класс is-pinned и булавка
 // в начале строки. Нажатие на булавку снимает закреп (index.js, data-hud-pin).
@@ -73,23 +73,23 @@ function сБулавкой(кусок, ключ, кто, коды) {
   const хвост = с.slice(до + 1).replace(/^(\s*<span class="hud-key[^"]*"[^>]*>)/, (всё) => { вПодписи = true; return всё + булавка; });
   return с.slice(0, до) + (вПодписи ? хвост : булавка.replace('class="hud-pin-mark"', 'class="hud-pin-mark is-corner"') + хвост);
 }
-import { видСостоянияТела } from './extras.js?v=23.91.25-species.1';
-import { мысльОблаком, междуСтрок, интонации } from './decor-card.js?v=23.91.25-species.1';
-import { видСпособностей, видЧар, ступеньОтдачи, лесенкаОтдачи, СТУПЕНИ_ОТДАЧИ, силыНаЭкране, имяЧар } from './powers.js?v=23.91.25-species.1';
-import { видПоля, видТела, ВИД_ПОЛЯ, ШИРОКИЕ_ВИДЫ, разобратьРасписание, времяЦеликом, знакПоДатеРождения } from './views-fields.js?v=23.91.25-species.1';
-import { parseRelationList } from './relations-graph.js?v=23.91.25-species.1';
-import { раскладкаСтатов, пометитьСтроку } from '../custom-stats.js?v=23.91.25-species.1';
-import { плашкаПоследствий } from './consequences.js?v=23.91.25-species.1';
-import { карточкиПари } from './bets.js?v=23.91.25-species.1';
-import { отложитьРисунок } from './lazy-svg.js?v=23.91.25-species.1';
-import { обликИзТекстов, сУчётомРучного, естьОблик } from './look.js?v=23.91.25-species.1';
-import { видБлока, видДоверия, видСтрахов, видОргазма, видРазоблачения, видКартыТела, видПоказателей, видИнвентаря, видВлечений, видВоспоминаний, видРевности } from './views.js?v=23.91.25-species.1';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени, кнопкаТемпаБлока } from './trust-stages.js?v=23.91.25-species.1';
-import { блокКубика } from './notice-dice.js?v=23.91.25-species.1';
-import { девственность, несовершеннолетний, описаниеПерсоны } from '../body-cues.js?v=23.91.25-species.1';
-import { девственностьВЗаметках, подсказки } from '../turn-notes.js?v=23.91.25-species.1';
-import { безДавности } from '../hud-expand.js?v=23.91.25-species.1';
-import { строкаРаботы } from './wallet-plan.js?v=23.91.25-species.1';
+import { видСостоянияТела } from './extras.js?v=23.91.26-species.1';
+import { мысльОблаком, междуСтрок, интонации } from './decor-card.js?v=23.91.26-species.1';
+import { видСпособностей, видЧар, ступеньОтдачи, лесенкаОтдачи, СТУПЕНИ_ОТДАЧИ, силыНаЭкране, имяЧар } from './powers.js?v=23.91.26-species.1';
+import { видПоля, видТела, ВИД_ПОЛЯ, ШИРОКИЕ_ВИДЫ, разобратьРасписание, времяЦеликом, знакПоДатеРождения } from './views-fields.js?v=23.91.26-species.1';
+import { parseRelationList } from './relations-graph.js?v=23.91.26-species.1';
+import { раскладкаСтатов, пометитьСтроку } from '../custom-stats.js?v=23.91.26-species.1';
+import { плашкаПоследствий } from './consequences.js?v=23.91.26-species.1';
+import { карточкиПари } from './bets.js?v=23.91.26-species.1';
+import { отложитьРисунок } from './lazy-svg.js?v=23.91.26-species.1';
+import { обликИзТекстов, сУчётомРучного, естьОблик } from './look.js?v=23.91.26-species.1';
+import { видБлока, видДоверия, видСтрахов, видОргазма, видРазоблачения, видКартыТела, видПоказателей, видИнвентаря, видВлечений, видВоспоминаний, видРевности } from './views.js?v=23.91.26-species.1';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени, кнопкаТемпаБлока } from './trust-stages.js?v=23.91.26-species.1';
+import { блокКубика } from './notice-dice.js?v=23.91.26-species.1';
+import { девственность, несовершеннолетний, описаниеПерсоны } from '../body-cues.js?v=23.91.26-species.1';
+import { девственностьВЗаметках, подсказки } from '../turn-notes.js?v=23.91.26-species.1';
+import { безДавности } from '../hud-expand.js?v=23.91.26-species.1';
+import { строкаРаботы } from './wallet-plan.js?v=23.91.26-species.1';
 
 const FULL_WIDTH_KEYS = ['мысли', 'ключ', 'ожидание vs реальность', 'отношения', 'общие воспоминания', 'флаг-монитор', 'социальное разоблачение', 'детализация nsfw', 'отзыв о сексе', 'nsfw', 'сновидение', 'расписание', 'скрытый подтекст', 'последний секс', 'кинк', 'фетиш', 'никогда не сделает', 'не возбуждает', 'болезни и травмы', 'беременность',
   'цикл', 'защита', 'готовность к оргазму', 'жизненные показатели', 'звуки', 'следы на теле', 'состояние тела', 'способности', 'чары'];
@@ -400,10 +400,11 @@ function уведомлениеВозраста(имя, значение, сце
     + `<p><b>${escapeHtml(тВ('Возраст не сходится с датой рождения'))}</b><span>${escapeHtml(тВ(`Модель пишет ${р.модель}, а по дате рождения к дню сцены выходит ${р.лет}. Что верно?`))}</span></p>`
     + `<div class="hud-age-dispute-btns"><button type="button" data-age-pick="hud">${escapeHtml(тВ(`По дате: ${р.лет}`))}</button><button type="button" data-age-pick="model">${escapeHtml(тВ(`Как у модели: ${р.модель}`))}</button><button type="button" data-age-pick="own">${escapeHtml(тВ('Исправить вручную'))}</button></div></div>`;
 }
-function значениеПоля(ключ, значение, класс = 'hud-value') {
+// чьё — { имя, главный, игрок }: видам с фотографией (удостоверение, пропуск, визитка).
+function значениеПоля(ключ, значение, класс = 'hud-value', чьё = {}) {
   const текст = String(значение ?? '');
   // Свой вид поля из «Кастомизации» (render/views-fields.js).
-  const поВиду = ВИД_ПОЛЯ[ключ] ? видПоля(ключ, текст, видБлока(ВИД_ПОЛЯ[ключ])) : '';
+  const поВиду = ВИД_ПОЛЯ[ключ] ? видПоля(ключ, текст, видБлока(ВИД_ПОЛЯ[ключ]), чьё) : '';
   if (поВиду) return поВиду;
   if (простойВид()) return `<span class="${класс}">${applyTooltips(текст)}</span>`;
   const части = () => разбитьСписок(текст).map(ч => ч.trim()).filter(Boolean);
@@ -976,8 +977,10 @@ function поМеткам(текст) {
   return out;
 }
 
+// Подпись-пилюля над текстом, у каждой графы свой цвет.
+const ЦВЕТ_ГРАФЫ = { 'Симптомы': 'red', 'Лечение': 'green', 'Скажется': 'amber' };
 const строкаПодписи = (подпись, текст) => текст
-  ? `<div class="hud-ill-row"><span>${escapeHtml(подпись)}</span><p>${applyTooltips(текст)}</p></div>`
+  ? `<div class="hud-ill-row"><span class="hud-kp k-${ЦВЕТ_ГРАФЫ[подпись] || 'blue'}">${escapeHtml(подпись)}</span><p>${applyTooltips(текст)}</p></div>`
   : '';
 
 // Болезни и травмы: одна группа на состояние, группы через «|». Стадия
@@ -1118,13 +1121,15 @@ export function сводкаБолезней(о) {
 const ТРАВМА_СЛОВА = /(?<![\p{L}])(?:кров(?:ь|и|ью|оточ|отеч|ян|ав)|перелом|вывих|разрыв|надрыв|трещин|сотрясен|рассеч|глубок\p{L}* ран|ран(?:а|ы|у|ой)(?![\p{L}])|ранен|ожог|шов|швы|зашит|blood|bleed\p{L}*|fractur\p{L}*|broken|dislocat\p{L}*|torn|tear(?![\p{L}])|crack\p{L}*|concussion|gash|laceration|deep (?:cut|wound)|wound\p{L}*|burns?(?![\p{L}])|stitch\p{L}*|sutur\p{L}*)/iu;
 const ЭТО_ТРАВМА = (с) => ['cut', 'burn'].includes(с.вид) || ТРАВМА_СЛОВА.test([с.что, с.где, с.как].join(' '));
 
+// Рана, а не болезнь: в виде «Кратко» значок лежит на пластыре, во всех видах — своя пилюля.
+const этоРана = (б) => ЭТО_ТРАВМА(б) || ['🦴', '🩼', '💥', '🤕', '🔥', '🩸', '🟣', '🩹'].includes(б.значок);
+
 function карточкаБолезни(б) {
   const доля = б.выздоровление;
   const опасна = !!б.опасность && раныВкл();
-  // Рана, а не болезнь: в виде «Кратко» значок лежит на пластыре.
-  const рана = ЭТО_ТРАВМА(б) || ['🦴', '🩼', '💥', '🤕', '🔥', '🩸', '🟣', '🩹'].includes(б.значок);
+  const рана = этоРана(б);
   return `<div class="hud-ill${б.стадия.ключ ? ' is-' + б.стадия.ключ : ''}${б.отдача ? ' is-backlash' : ''}${рана ? ' is-wound' : ''}">`
-    + `<div class="hud-ill-head"><i class="hud-ill-ico" aria-hidden="true">${б.значок}</i><b>${escapeHtml(б.что)}</b>${б.стадия.текст ? `<em class="hud-ill-stage">${escapeHtml(б.стадия.текст)}</em>` : ''}${опасна ? `<em class="hud-ill-danger is-${тонРаны(б.опасность)}" title="Опасность раны">${escapeHtml(б.опасность)}</em>` : ''}${каплаГумора(б.гумор)}</div>`
+    + `<div class="hud-ill-head"><i class="hud-ill-ico" aria-hidden="true">${б.значок}</i><b>${escapeHtml(б.что)}</b>${рана ? ПИЛЮЛЯ_ТРАВМЫ : ''}${б.стадия.текст ? `<em class="hud-ill-stage hud-kp k-${цветСтадии(б.стадия.ключ)}">${escapeHtml(б.стадия.текст)}</em>` : ''}${опасна ? `<em class="hud-ill-danger is-${тонРаны(б.опасность)}" title="Опасность раны">${escapeHtml(б.опасность)}</em>` : ''}${каплаГумора(б.гумор)}</div>`
     + (доля !== null ? `<div class="hud-ill-meter" title="Выздоровление ${Math.round(доля)}%"><i style="width:${доля}%"></i><small>${Math.round(доля)}%</small></div>` : '')
     + (б.отдача ? лесенкаОтдачи(б.отдача, б.отдачаОсталосьЧ) : '')
     + строкаПодписи('Симптомы', б.симптомы)
@@ -1204,7 +1209,7 @@ function собратьЗдоровье(о, вБлизости) {
       if (Number.isFinite(х.момент)) ближе = х.момент;
       if (Number.isFinite(х.момент) && (начало === null || х.момент < начало)) начало = х.момент;
     }
-    const слитый = { ...с, изПамяти: false, стадия: б.стадия, симптомы: б.симптомы, лечение: б.лечение, выздоровление: б.выздоровление };
+    const слитый = { ...с, изПамяти: false, стадия: б.стадия, симптомы: б.симптомы, лечение: б.лечение, выздоровление: б.выздоровление, рана: этоРана(б) };
     // Повязка на травме: карточка зовётся травмой, повязка — её лечение.
     if (с.вид === 'dressing' && б.вид !== 'dressing') Object.assign(слитый, { что: б.что, вид: б.вид, значок: б.значок, лечение: б.лечение || с.что });
     if (с.срокЧасов && момент !== null && начало !== null) {
@@ -1732,8 +1737,8 @@ export function buildUserHTML(userData, uid, isChecked, characters, свои = [
       if (!здоровье) здоровье = собратьЗдоровье(userData, вБлизости);
       if (!здоровьеПоказано) { здоровьеПоказано = true; rows += строкаЗдоровья(здоровье, rowClass, значокПоля('здоровье')) + блокЗППП(userData, 'user', rowClass, видАнализа); }
       if (shortKey === 'Mrk' && здоровье.следы) rows += `<div class="${rowClass} full-width${классСледов()}"><span class="hud-key">${значок}${escapeHtml(label)}:</span> ${здоровье.следы}</div>`;
-    } else if (label.toLowerCase() === 'отношения' && видОтношений(value, видБлока('relationsView'))) {
-      rows += `<div class="${rowClass} full-width"><span class="hud-key">${значок}${escapeHtml(label)}:</span> ${видОтношений(value, видБлока('relationsView'))}</div>`;
+    } else if (label.toLowerCase() === 'отношения' && видОтношений(value, видБлока('relationsView'), getSafeUserName())) {
+      rows += `<div class="${rowClass} full-width"><span class="hud-key">${значок}${escapeHtml(label)}:</span> ${видОтношений(value, видБлока('relationsView'), getSafeUserName())}</div>`;
     } else if (label.toLowerCase() === 'отношения') {
       rows += `<div class="${rowClass}"><span class="hud-key">${значок}${escapeHtml(label)}:</span> <div class="hud-vertical-container">${buildPillList(value, 'hud-detail-pill', false, 'отношения', лицоСобеседника)}</div></div>`;
     } else if (label.toLowerCase().includes('nsfw')) {
@@ -1754,7 +1759,7 @@ export function buildUserHTML(userData, uid, isChecked, characters, свои = [
     } else if (label.toLowerCase() === 'беременность') {
       rows += `<div class="${rowClass} full-width"><span class="hud-key">${правкаПола('user', 'Беременность', значок)}:</span> ${buildPregnancy(value, { сцена: userData && userData.__датаСцены, ход: userData && userData.__ход, ...контекстБеременности(userData, 'user', value, (userData && userData.__соседи) || (Array.isArray(characters) ? characters.map(c => ({ имя: c && c['Имя'], данные: c })) : [])) })}</div>`;
     } else {
-      rows += `<div class="${rowClass}"><span class="hud-key">${значок}${escapeHtml(label)}:</span> ${значениеПоля(label.toLowerCase(), value, 'hud-value')}</div>`;
+      rows += `<div class="${rowClass}"><span class="hud-key">${значок}${escapeHtml(label)}:</span> ${значениеПоля(label.toLowerCase(), value, 'hud-value', { имя: getSafeUserName(), игрок: true })}</div>`;
     }
   });
   закрытьПоле();
@@ -1828,14 +1833,14 @@ export function buildCharacterHTML(charData, uid, isChecked, isPrimary, свои
     : '';
   // data-who — чья это вкладка: по нему правка поля (✎) находит запись в HUD.
   let html = `<div class="hud-tab-content ${isChecked ? 'active' : ''}" id="content-${uid}" data-who="${escapeHtml(charName)}">${СЛОЙ_БУМАГИ}<div class="hud-header${баннер ? ' has-banner' : визитка ? ' is-visit' : ''}">${баннер}${визитка ? полосаВизитки(крупная) : ''}<i class="hud-ghost-letter" aria-hidden="true">${буква}</i>${УКРАШЕНИЯ_ШАПКИ}<div class="hud-header-info">${портретВРамке(avatarHtml, charName)}${имяСтолбиком(charName)}${текстШапки(charName, charData)}</div></div><div class="hud-body">`;
-  html += строкиКарточки(charData, charName, uid, свои);
+  html += строкиКарточки(charData, charName, uid, свои, { главный: isPrimary });
   return сРазделителями(html) + подписьВкладки(charName) + `</div></div>`;
 }
 
 // Строки полей карточки персонажа, без шапки. Игрок берёт отсюда поля, которых
 // нет в его собственном порядке (buildUserHTML): они выглядят так же, как у
 // персонажей. игрок — без пометки «вне сцены» и плашек: их рисует сам игрок.
-export function строкиКарточки(charData, charName, uid, свои = [], { игрок = false } = {}) {
+export function строкиКарточки(charData, charName, uid, свои = [], { игрок = false, главный = false } = {}) {
   const владелец = игрок ? 'user' : 'char:' + String(charData['Имя'] || '').trim();
   let html = '';
   // Вне сцены (render/carryover.js, пометитьВнеСцены): модель пишет только
@@ -2101,8 +2106,8 @@ export function строкиКарточки(charData, charName, uid, свои =
       html += `<div class="${rowClass} full-width"><span class="hud-key">${icon}${escapeHtml(key)}:</span> ${видРевности(value, видБлока('jealousyView'), charName)}</div>`;
     } else if (lowerKey === 'не знает' && видНеЗнает(value, charName, видБлока('knowsNotView'))) {
       html += `<div class="${rowClass} full-width"><span class="hud-key">${icon}${escapeHtml(key)}:</span> ${видНеЗнает(value, charName, видБлока('knowsNotView'))}</div>`;
-    } else if (lowerKey === 'отношения' && видОтношений(value, видБлока('relationsView'))) {
-      html += `<div class="${rowClass} full-width"><span class="hud-key">${icon}${escapeHtml(key)}:</span> ${видОтношений(value, видБлока('relationsView'))}</div>`;
+    } else if (lowerKey === 'отношения' && видОтношений(value, видБлока('relationsView'), charName)) {
+      html += `<div class="${rowClass} full-width"><span class="hud-key">${icon}${escapeHtml(key)}:</span> ${видОтношений(value, видБлока('relationsView'), charName)}</div>`;
     } else if (lowerKey === 'отношения' || lowerKey === 'цели' || lowerKey === 'ревность' || lowerKey === 'флаг-монитор' || lowerKey === 'не знает') {
       html += `<div class="${rowClass}"><span class="hud-key">${icon}${escapeHtml(key)}:</span> <div class="hud-vertical-container">${buildPillList(value, 'hud-detail-pill', (lowerKey === 'общие воспоминания' || lowerKey === 'флаг-монитор'), простойВид() && lowerKey !== 'отношения' ? '' : lowerKey, лицоСобеседника)}</div></div>`;
     } else if (lowerKey === 'количество партнеров' && девственность(value) === true && !несовершеннолетний(charData['Возраст']) && settings.nsfwPrompt !== 'never') {
@@ -2111,7 +2116,7 @@ export function строкиКарточки(charData, charName, uid, свои =
       // полями карточки: эта строка рисуется без них (buildUserHTML).
       html += `<div class="${rowClass}"><span class="hud-key">${icon}${escapeHtml(key)}:</span> <span class="${valueClass}">${escapeHtml(String(value))}</span> ${плашкаДевственности(charData['Внешность'])}</div>`;
     } else {
-      html += `<div class="${rowClass}"><span class="hud-key">${icon}${escapeHtml(key)}:</span> ${значениеПоля(lowerKey, value, valueClass)}</div>`;
+      html += `<div class="${rowClass}"><span class="hud-key">${icon}${escapeHtml(key)}:</span> ${значениеПоля(lowerKey, value, valueClass, { имя: charName, главный, игрок })}</div>`;
       // Годы не сходятся с датой рождения — спросить, что верно (age-check.js, выбор — index.js).
       if (lowerKey === 'возраст') html += уведомлениеВозраста(charName, value, charData && charData.__датаСцены);
     }
