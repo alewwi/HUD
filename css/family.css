@@ -25,7 +25,7 @@
 .hud-flow { display: inline-flex; gap: 3px; margin-right: 8px; vertical-align: -2px; }
 .hud-flow s { width: 10px; height: 13px; background: color-mix(in srgb, currentColor 15%, transparent); clip-path: path('M5 0C5 0 0 6 0 8.6A5 5 0 0 0 10 8.6C10 6 5 0 5 0Z'); }
 .hud-flow s.on { background: linear-gradient(180deg, color-mix(in srgb, var(--fam-acc) 40%, #ff5a6a), color-mix(in srgb, var(--fam-acc) 50%, #a0101e)); }
-.hud-cycle-row.is-shift p, .hud-cycle-row.is-trying p { font-size: .9em; }
+.hud-cycle-row.is-shift p, .hud-cycle-row.is-trying p { font-size: max(calc(11px * var(--hud-fs, 1)), .9em); }
 .hud-cycle-row.is-trying.is-serious span { color: color-mix(in srgb, #e04848 70%, currentColor); }
 
 /* --- Малыши в животе ----------------------------------------------------- */
@@ -61,27 +61,27 @@
 .hud-fetus .sex.is-story b { color: var(--fam-ink); }
 .hud-fetus .fate-mark { font-style: normal; margin-left: 5px; font-size: .8em; color: var(--fam-ink); }
 .hud-fetus .looks { display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
-.hud-fetus .looks-head { font-size: .64em; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, currentColor 65%, var(--hud-grey, #8a8690)); }
+.hud-fetus .looks-head { font-size: max(calc(11px * var(--hud-fs, 1)), .64em); letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, currentColor 65%, var(--hud-grey, #8a8690)); }
 .hud-fetus .looks-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .hud-fetus .looks-row > b { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-size: .7em; background: color-mix(in srgb, var(--fam-acc) 25%, transparent); }
-.hud-fetus .trait { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px 2px 4px; border-radius: var(--hud-r-chip); font-size: .78em;
+.hud-fetus .trait { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px 2px 4px; border-radius: var(--hud-r-chip); font-size: max(calc(11px * var(--hud-fs, 1)), .78em);
   background: color-mix(in srgb, var(--fam-acc) 9%, transparent); box-shadow: inset 0 0 0 1px var(--fam-line); }
 .hud-fetus .trait > i { width: 14px; height: 14px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35), 0 1px 2px rgba(0,0,0,.35);
   background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--tone) 55%, #fff), var(--tone) 60%); }
 .hud-fetus .trait.is-eye > i { background: radial-gradient(circle, #111 0 2px, transparent 2.5px), radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--tone) 55%, #fff), var(--tone) 70%); }
-.hud-fetus .trait small { font-weight: 700; font-size: .9em; color: var(--fam-ink); }
+.hud-fetus .trait small { font-weight: 700; font-size: max(calc(10px * var(--hud-fs, 1)), .9em); color: var(--fam-ink); }
 .hud-fetus .acts { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; margin-top: 3px; }
-.hud-fetus-btn { padding: 3px 10px; border-radius: 999px; font: inherit; font-size: .78em; cursor: pointer; color: inherit; white-space: nowrap;
+.hud-fetus-btn { padding: 3px 10px; border-radius: 999px; font: inherit; font-size: max(calc(11px * var(--hud-fs, 1)), .78em); cursor: pointer; color: inherit; white-space: nowrap;
   border: 1px dashed color-mix(in srgb, var(--fam-acc) 55%, transparent); background: color-mix(in srgb, var(--fam-acc) 8%, transparent); transition: background .2s, box-shadow .2s; }
 @media (hover: hover) and (pointer: fine) { .hud-fetus-btn:hover { border-style: solid; background: color-mix(in srgb, var(--fam-acc) 22%, transparent); box-shadow: 0 0 10px color-mix(in srgb, var(--fam-acc) 40%, transparent); } }
 .hud-fetus-btn.is-on { border-style: solid; background: color-mix(in srgb, var(--fam-acc) 30%, transparent); font-weight: 700; }
 .hud-fetus-btn.is-roll { border-style: solid; align-self: flex-start; }
-.hud-fetus-fate > summary { list-style: none; cursor: pointer; display: inline-block; padding: 3px 10px; border-radius: var(--hud-r-chip); font-size: .78em;
+.hud-fetus-fate > summary { list-style: none; cursor: pointer; display: inline-block; padding: 3px 10px; border-radius: var(--hud-r-chip); font-size: max(calc(11px * var(--hud-fs, 1)), .78em);
   border: 1px dashed color-mix(in srgb, var(--fam-acc) 55%, transparent); background: color-mix(in srgb, var(--fam-acc) 8%, transparent); }
 .hud-fetus-fate > summary::-webkit-details-marker { display: none; }
 .hud-fetus-fate[open] > summary { border-style: solid; background: color-mix(in srgb, var(--fam-acc) 22%, transparent); }
 .hud-fetus-fate .opts { margin-top: 7px; display: flex; flex-direction: column; gap: 4px; }
-.hud-fetus-fate .opts small { font-size: .66em; letter-spacing: .12em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
+.hud-fetus-fate .opts small { font-size: max(calc(11px * var(--hud-fs, 1)), .66em); letter-spacing: .12em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 70%, var(--hud-grey, #8a8690)); }
 .hud-fetus-fate .row { display: flex; flex-wrap: wrap; gap: 5px; }
 .hud-preg-test .hud-fetus { margin-top: 12px; }
 /* Черты родителей: карандашик справа у «на кого похож». Нажал — раскрылась
@@ -107,9 +107,9 @@
 .hud-fetus-traits[open] .pane { animation: hud-traits-in .18s ease-out; }
 @keyframes hud-traits-in { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .hud-fetus-traits[open] .pane { animation: none; } }
-.hud-fetus-traits .lead { flex: 1 1 100%; margin: 0; font-size: .74em; line-height: 1.35; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
+.hud-fetus-traits .lead { flex: 1 1 100%; margin: 0; font-size: max(calc(11px * var(--hud-fs, 1)), .74em); line-height: 1.35; opacity: 1; color: color-mix(in srgb, currentColor 75%, var(--hud-grey, #8a8690)); }
 .hud-fetus-traits .trait-field { flex: 1 1 170px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.hud-fetus-traits .trait-field > .who { display: flex; align-items: center; gap: 5px; font-size: .68em; letter-spacing: .12em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
+.hud-fetus-traits .trait-field > .who { display: flex; align-items: center; gap: 5px; font-size: max(calc(11px * var(--hud-fs, 1)), .68em); letter-spacing: .12em; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 .hud-fetus-traits .trait-field > .who > i { font-style: normal; letter-spacing: 0; color: var(--fam-acc); }
 /* Имя рядом с «Папа»/«Мама», когда родители одного пола (омегаверс). */
 .hud-fetus-traits .trait-field > .who > em.whose { font-style: normal; color: inherit; text-transform: none; letter-spacing: .02em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -117,7 +117,7 @@
   border: 1px solid color-mix(in srgb, var(--fam-acc) 40%, transparent); background: color-mix(in srgb, var(--fam-acc) 6%, rgba(0, 0, 0, .22)); }
 .hud-fetus-traits .trait-field > input::placeholder { color: inherit; opacity: .4; }
 .hud-fetus-traits .trait-field > input:focus { outline: none; border-color: var(--fam-acc); box-shadow: 0 0 0 2px color-mix(in srgb, var(--fam-acc) 25%, transparent); }
-.hud-fetus-traits .trait-field > small { font-size: .7em; opacity: 1; line-height: 1.3; }
+.hud-fetus-traits .trait-field > small { font-size: max(calc(11px * var(--hud-fs, 1)), .7em); opacity: 1; line-height: 1.3; }
 .hud-fetus-traits .trait-field > small.ok { opacity: .9; color: color-mix(in srgb, #6fcf8f 70%, currentColor); }
 .hud-fetus-traits .trait-field > small.warn { opacity: .9; color: color-mix(in srgb, #e0a050 75%, currentColor); }
 .hud-fetus-traits .row { flex: 1 1 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
@@ -141,6 +141,9 @@
 .hud-pp-track > span { position: relative; display: block; text-align: center; font-size: .66em; line-height: 18px; letter-spacing: .08em; text-transform: uppercase; }
 .hud-pp-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px; font-size: .9em; }
 .hud-pp-row > span { font-size: .78em; letter-spacing: .06em; text-transform: uppercase; opacity: 1; padding-top: 2px; }
+/* Подпись-пилюля (как в медкарте и дневнике) — над текстом, а не колонкой слева. */
+.hud-pp .hud-pp-row { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 4px; }
+.hud-pp-row > p { margin: 0; justify-self: stretch; }
 /* --- Молоко: объёмная грудь с уровнем внутри, шкала наполненности ------- */
 .hud-pp-milk { --milk-tone: var(--fam-acc); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 14px; border-radius: 16px;
   background: radial-gradient(circle at 18% 50%, color-mix(in srgb, var(--fam-acc) 16%, transparent), transparent 55%), color-mix(in srgb, var(--fam-acc) 5%, transparent);
@@ -198,7 +201,7 @@
   box-shadow: var(--glass-plate, 0 0 0 0 transparent), inset 0 0 0 1px var(--fam-line), inset 0 -10px 18px -14px color-mix(in srgb, var(--fam-acc) 60%, transparent); }
 .hud-kids-head .title { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; padding-right: 128px; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
 .hud-kids-head b { font: 700 1.3em var(--hud-font-title, Georgia, serif); color: var(--fam-ink); letter-spacing: .04em; }
-.hud-kids-head small { font-size: .78em; }
+.hud-kids-head small { font-size: max(calc(11px * var(--hud-fs, 1)), .78em); }
 .hud-kids-head .cloud { position: absolute; width: 64px; height: 26px; opacity: .13; pointer-events: none;
   background: radial-gradient(circle at 24% 70%, var(--fam-ink) 0 9px, transparent 9.5px), radial-gradient(circle at 48% 46%, var(--fam-ink) 0 12px, transparent 12.5px), radial-gradient(circle at 72% 66%, var(--fam-ink) 0 9px, transparent 9.5px), linear-gradient(var(--fam-ink), var(--fam-ink)) 50% 100% / 64% 9px no-repeat; }
 .hud-kids-head .c0 { left: 46%; top: 8px; } .hud-kids-head .c1 { left: 28%; bottom: -6px; transform: scale(.8); }
@@ -231,8 +234,8 @@
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 40%, transparent), color-mix(in srgb, var(--c) 12%, transparent)); }
 .hud-kid-chip .who { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
 .hud-kid-chip .who b { font-size: 1em; }
-.hud-kid-chip .who small { font-size: .74em; opacity: 1; }
-.hud-kid-chip .who em { font-style: normal; font-size: .74em; color: color-mix(in srgb, var(--c) 55%, currentColor); }
+.hud-kid-chip .who small { font-size: max(calc(11px * var(--hud-fs, 1)), .74em); opacity: 1; }
+.hud-kid-chip .who em { font-style: normal; font-size: max(calc(11px * var(--hud-fs, 1)), .74em); color: color-mix(in srgb, var(--c) 55%, currentColor); }
 .hud-kid-chip .alerts { display: flex; gap: 4px; margin-top: 2px; }
 .hud-kid-chip .alerts i { font-style: normal; font-size: .82em; padding: 0 5px; border-radius: var(--hud-r-chip); background: color-mix(in srgb, #f0a03a 30%, transparent); }
 .hud-kid-chip .alerts i.is-late { background: color-mix(in srgb, #e04848 35%, transparent); }
@@ -329,22 +332,22 @@ body.no-blur .hud-kids > .hud-kid-tabs.is-stuck { background-color: rgb(from var
 .hud-kid-care .ms-book > summary::after { content: ''; position: absolute; right: 13px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border: solid var(--c); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .2s, translate .2s; }
 .hud-kid-care .ms-book[open] > summary::after { rotate: 225deg; translate: 0 4px; }
 .hud-kid-care .ms-book > summary:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
-.hud-kid-care .ms-book > summary .mb-k { font-size: .86em; color: color-mix(in srgb, currentColor 88%, var(--hud-grey, #8a8690)); }
+.hud-kid-care .ms-book > summary .mb-k { font-size: max(calc(11px * var(--hud-fs, 1)), .86em); color: color-mix(in srgb, currentColor 88%, var(--hud-grey, #8a8690)); }
 .hud-kid-care .ms-book > summary b { overflow-wrap: anywhere; }
-.hud-kid-care .ms-book small { font-size: .84em; font-variant-numeric: tabular-nums; opacity: 1; color: color-mix(in srgb, currentColor 88%, var(--hud-grey, #8a8690)); white-space: nowrap; }
+.hud-kid-care .ms-book small { font-size: max(calc(11px * var(--hud-fs, 1)), .84em); font-variant-numeric: tabular-nums; opacity: 1; color: color-mix(in srgb, currentColor 88%, var(--hud-grey, #8a8690)); white-space: nowrap; }
 .hud-kid-care .ms-book ol { list-style: none; margin: 0; padding: 4px 12px 12px; display: grid; gap: 10px; container-type: inline-size; }
 .hud-kid-care .ms-book li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; margin: 0; }
 .hud-kid-care .mb-leaf { display: grid; justify-items: center; min-width: 46px; padding: 6px 5px 4px; border-radius: 4px 4px 7px 7px; line-height: 1.15; text-align: center;
   background: var(--fam-paper); color: var(--fam-ink); border-top: 5px solid var(--c); box-shadow: 0 2px 5px -2px rgba(0,0,0,.5); font-variant-numeric: tabular-nums; }
 .hud-kid-care .mb-leaf b { font-size: .92em; white-space: nowrap; }
-.hud-kid-care .mb-leaf small { font-size: .7em; }
+.hud-kid-care .mb-leaf small { font-size: max(calc(11px * var(--hud-fs, 1)), .7em); }
 .hud-kid-care .ms-book li div { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: .88em; }
 .hud-kid-care .ms-book li p { flex: 1 0 100%; margin: 2px 0 0; line-height: 1.45; overflow-wrap: anywhere; text-wrap: pretty; }
 /* Узкая карточка: слова — под листком во всю ширину, чтобы не рвались по букве. */
 @container (max-width: 190px) {
   .hud-kid-care .ms-book li { gap: 0 10px; align-items: center; }
   .hud-kid-care .ms-book li div { display: contents; }
-  .hud-kid-care .ms-book li div > * { grid-column: 2; font-size: .88em; }
+  .hud-kid-care .ms-book li div > * { grid-column: 2; font-size: max(calc(11px * var(--hud-fs, 1)), .88em); }
   .hud-kid-care .ms-book li .mb-leaf { grid-row: 1 / span 2; }
   .hud-kid-care .ms-book li .mb-leaf > * { grid-column: 1; }
   .hud-kid-care .ms-book li div > b:first-child:not(:has(+ small)) { grid-row: 1 / span 2; }
@@ -389,7 +392,7 @@ body.no-blur .hud-kids > .hud-kid-tabs.is-stuck { background-color: rgb(from var
 .hud-kid-chip .toy::before { content: ''; position: absolute; inset: -4px; border-radius: 50%;
   background: conic-gradient(var(--c) calc(var(--p, 0) * 1%), color-mix(in srgb, var(--c) 16%, transparent) 0);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); }
-.hud-kid-chip .who small.born { font-size: .7em; letter-spacing: .02em; }
+.hud-kid-chip .who small.born { font-size: max(calc(11px * var(--hud-fs, 1)), .7em); letter-spacing: .02em; }
 
 /* Карточка: строчка-«шов» по краю, флажки сверху, узор по полу. */
 .hud-kid-card::after { content: ''; position: absolute; inset: 5px; border-radius: 17px; pointer-events: none; border: 1.5px dashed color-mix(in srgb, var(--c) 50%, transparent); }
@@ -492,16 +495,6 @@ body.no-blur .hud-kids > .hud-kid-tabs.is-stuck { background-color: rgb(from var
 :is(.hud-pp-head small, .hud-pp-head em, .hud-pp-milk .info small, .hud-kids-head small, .hud-kid-chip .who small, .hud-fetus .txt > small, .hud-kid-care .ms-count, .hud-pp-row > span) {
   opacity: 1; color: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690));
 }
-
-/* Беременность: всегда видны срок и шкала, остальное — под «Подробнее». */
-.hud-prg-more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 12px; border-radius: var(--hud-r-chip);
-  font-size: .74em; letter-spacing: .1em; text-transform: uppercase; border: 1px dashed var(--fam-line); background: color-mix(in srgb, var(--fam-acc) 6%, transparent); transition: background .2s; }
-.hud-prg-more > summary::-webkit-details-marker { display: none; }
-.hud-prg-more > summary::after { content: '▾'; transition: rotate .25s; }
-.hud-prg-more[open] > summary::after { rotate: 180deg; }
-@media (hover: hover) and (pointer: fine) { .hud-prg-more > summary:hover { background: color-mix(in srgb, var(--fam-acc) 14%, transparent); } }
-.hud-prg-more:not([open]) .close, .hud-prg-more[open] .open { display: none; }
-.hud-prg-more[open] { display: flex; flex-direction: column; gap: 8px; }
 
 /* Цикл на паузе: беременность или после родов (character.js → циклНаПаузе). */
 .hud-cycle-pause { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; background: var(--fam-inset); box-shadow: inset 0 0 0 1px var(--fam-line); }

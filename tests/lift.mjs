@@ -35,5 +35,12 @@ for (const к of ['fx-lift', 'is-lift', 'has-lift', 'is-behind', 'is-bare', 'is-
 проверить('мышь ушла с плашки — движение замерло', /hover: hover\) and \(pointer: fine\) \{[^@]*\.is-lift:not\(:hover\) \*[^@]*paused !important/.test(стиль));
 проверить('лёгкий вид и без эффектов — без фильтров подъёма', /:root:is\(\.hud-lite, \.hud-no-fx\)[^{]*is-lift[^{]*is-behind[^{]*\{ filter: none; \}/.test(стиль));
 
+// Светлый текст узнаётся в любой записи цвета, иначе под плашкой вспыхивал белый лист.
+{
+  const { светлый } = await import('../render/lift.js?v=' + JSON.parse(читать('manifest.json')).version);
+  проверить('светлый текст: rgb, oklab, color', ['rgb(240, 220, 230)', 'oklab(0.92 0.01 0.01)', 'color(srgb 0.95 0.9 0.92)', 'rgba(255,255,255,.9)'].every(светлый));
+  проверить('тёмный текст: rgb, oklab, color', !['rgb(40, 30, 35)', 'oklab(0.3 0.02 0.01)', 'color(srgb 0.2 0.15 0.17)'].some(светлый));
+}
+
 console.log(`проверок: ${всего}, провалов: ${плохо}`);
 process.exit(плохо ? 1 : 0);

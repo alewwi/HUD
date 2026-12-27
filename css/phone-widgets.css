@@ -64,14 +64,14 @@
 /* --- Дела ------------------------------------------------------------------------ */
 .hud-pw-next .hud-pw-in { gap: 5px; }
 .hud-pw-cal { display: flex; flex-direction: column; flex: none; }
-.hud-pw-cal small { font-size: calc(9.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #ff6961; }
+.hud-pw-cal small { font-size: calc(11px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #ff6961; }
 .hud-pw-cal b { font-size: calc(28px * var(--hud-fs, 1)); font-weight: 300; line-height: 1.02; letter-spacing: -.02em; }
 .hud-pw-evs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; min-width: 0; min-height: 0; overflow: hidden; }
 .hud-pw-evs li { display: grid; grid-template-columns: 3px minmax(0, 1fr); gap: 6px; min-width: 0; }
 .hud-pw-evs li > i { border-radius: 2px; background: var(--hud-phone-accent, #de859f); }
 .hud-pw-evs li.is-bday > i { background: #ffc94d; }
 .hud-pw-evs b { font-size: calc(11px * var(--hud-fs, 1)); font-weight: 600; -webkit-line-clamp: 1; }
-.hud-pw-evs small { display: block; font-size: calc(9.5px * var(--hud-fs, 1)); opacity: .62; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-pw-evs small { display: block; font-size: calc(11px * var(--hud-fs, 1)); opacity: .62; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hud-pw-next[data-s="w"] .hud-pw-in { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; align-content: start; }
 .hud-pw-next[data-s="w"] .hud-pw-cal b { font-size: calc(34px * var(--hud-fs, 1)); }
 .hud-pw-next[data-s="w"] .hud-pw-evs b { -webkit-line-clamp: 2; }

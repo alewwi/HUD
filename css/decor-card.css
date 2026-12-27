@@ -5,7 +5,7 @@
 /* --dk-g — плотность стекла: крупные плашки идут за ползунком «Плашки»,
    текст, рисунки и мелкие предметы на них всегда плотные. */
 .hud-f-looks.is-sketch, .hud-f-body, .hud-f-place.is-crumbs, .hud-f-exp.is-arrow, .hud-f-flags.is-checklist, .hud-bs-bat, .hud-dk-th, .hud-dk-sub, .hud-row.f-lines .hud-lines {
-  --dk-g: calc(8% + var(--hud-card-inner-alpha, 15%) * .92); --dk-min: calc(11px * var(--hud-fs, 1)); }
+  --dk-g: calc(5% + var(--hud-card-inner-alpha, 15%) * .4); --dk-min: calc(11px * var(--hud-fs, 1)); }
 .hud-f-looks.is-sketch, .hud-f-place.is-crumbs, .hud-f-exp.is-arrow, .hud-f-flags.is-checklist, .hud-f-body { width: 100%; box-sizing: border-box; hyphens: auto; hyphenate-limit-chars: 13 5 4; }
 .hud-f-looks.is-sketch, .hud-f-place.is-crumbs, .hud-f-exp.is-arrow, .hud-f-flags.is-checklist, .hud-bs-bat { container-type: inline-size; }
 
@@ -317,14 +317,14 @@
 
 /* ============================== ПОДТЕКСТ ================================= */
 /* Айсберг: над водой — сказанное, под водой — то, о чём молчат. */
-.hud-row.f-subtext .hud-dk-sub { position: relative; display: block; align-self: stretch; box-sizing: border-box; margin-top: 3px; min-height: 46px; padding: 10px 13px 11px clamp(40px, 20%, 50px); border-radius: 11px; hyphens: auto; hyphenate-limit-chars: 8 3 3; background: linear-gradient(118deg, rgba(255,255,255,.09), transparent 40%), color-mix(in srgb, color-mix(in srgb, var(--kind) 20%, var(--hud-card-inner-color, #1d171d)) var(--dk-g), transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kind) 30%, transparent); }
+.hud-row.f-subtext .hud-dk-sub { position: relative; display: block; align-self: stretch; box-sizing: border-box; margin-top: 3px; min-height: 46px; padding: 10px 13px 11px clamp(40px, 20%, 50px); border-radius: 11px; hyphens: auto; hyphenate-limit-chars: 8 3 3; background: var(--glass-sheen, none), linear-gradient(118deg, rgba(255,255,255,.07), transparent 40%), var(--hud-nest); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kind) 30%, transparent); }
 .hud-row.f-subtext:has(> .hud-dk-sub)::before { background: linear-gradient(118deg, color-mix(in srgb, var(--kind) 12%, transparent), transparent 62%); }
 .hud-dk-sub .tx { display: block; line-height: 1.55; }
 .hud-dk-sub .berg { position: absolute; left: 7px; top: 7px; width: clamp(26px, 13%, 32px); height: auto; aspect-ratio: 1; pointer-events: none; }
 .hud-dk-sub .ice { transform-origin: 16px 12.5px; }
 .hud-dk-sub .tip { fill: color-mix(in srgb, var(--kind) 40%, #fff); }
-.hud-dk-sub .deep { fill: color-mix(in srgb, var(--kind) 70%, var(--hud-card-inner-color, #1d171d)); }
-.hud-dk-sub .sea { fill: color-mix(in srgb, var(--kind) 32%, var(--hud-card-inner-color, #1d171d)); }
+.hud-dk-sub .deep { fill: color-mix(in srgb, var(--kind) 88%, #fff); }
+.hud-dk-sub .sea { fill: color-mix(in srgb, var(--kind) 26%, transparent); }
 
 /* =============================== РЕПЛИКИ ================================= */
 /* Облачка: объём, загнутый хвостик и кривая интонации на краю. */
@@ -407,10 +407,10 @@
 :root.hud-scheme-light .hud-os-card .hud-bs-bat .hud-bs-sleep { background: color-mix(in srgb, color-mix(in srgb, #93a6e8 22%, #fff) var(--dk-g), transparent); }
 :root.hud-scheme-light .hud-os-card .hud-bs-bat .hud-bs-work { background: linear-gradient(180deg, rgba(60,30,45,.08), transparent 9px), color-mix(in srgb, color-mix(in srgb, var(--a) 14%, #fff) var(--dk-g), transparent); }
 :root.hud-scheme-light .hud-dk-th .mist { background: linear-gradient(180deg, color-mix(in srgb, var(--kind) 20%, transparent), color-mix(in srgb, var(--kind) 10%, transparent)), color-mix(in srgb, #fff var(--dk-g), transparent); }
-:is(:root.hud-scheme-light, :root.hud-skin-label) .hud-row.f-subtext .hud-dk-sub { background: color-mix(in srgb, color-mix(in srgb, var(--kind) 6%, #fff) var(--dk-g), transparent); }
+:is(:root.hud-scheme-light, :root.hud-skin-label) .hud-row.f-subtext .hud-dk-sub { background: var(--glass-sheen, none), color-mix(in srgb, color-mix(in srgb, var(--kind) 6%, #fff) calc(5% + var(--hud-card-inner-alpha, 15%) * .4), transparent); }
 :is(:root.hud-scheme-light, :root.hud-skin-label) .hud-dk-sub .tip { fill: #fff; stroke: color-mix(in srgb, var(--kind) 55%, #fff); stroke-width: 1.1; stroke-linejoin: round; }
 :is(:root.hud-scheme-light, :root.hud-skin-label) .hud-dk-sub .deep { fill: color-mix(in srgb, var(--kind) 52%, #fff); }
-:is(:root.hud-scheme-light, :root.hud-skin-label) .hud-dk-sub .sea { fill: color-mix(in srgb, var(--kind) 18%, #fff); }
+:is(:root.hud-scheme-light, :root.hud-skin-label) .hud-dk-sub .sea { fill: color-mix(in srgb, var(--kind) 18%, transparent); }
 :root.hud-scheme-light .hud-row.f-lines .hud-line-quote { --tn-bg: #fff; --tn-ink: #2c2028; }
 :root.hud-scheme-light .hud-f-exp.is-arrow .way .road { stroke: color-mix(in srgb, var(--t-acc) 12%, #5c5660); }
 :root.hud-scheme-light .hud-f-exp.is-arrow .way .ghost .road { stroke: #b9b2ba; }

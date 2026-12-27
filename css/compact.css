@@ -52,7 +52,11 @@
 @media (prefers-reduced-motion: reduce) { .hud-os-card .is-capped.is-cap-more.is-cap-anim { transition: none; } }
 .hud-cap-more .to-less, .hud-cap-more.is-open .to-more { display: none; }
 .hud-cap-more.is-open .to-less { display: inline; }
-.hud-cap-more small { margin-left: 3px; font-size: .92em; opacity: 1; font-variant-numeric: tabular-nums; }
+.hud-cap-more small { margin-left: 3px; font-size: max(calc(11px * var(--hud-fs, 1)), .92em); opacity: 1; font-variant-numeric: tabular-nums; }
+/* Внутри вида у b, small и svg свои правила (строкой, по центру) — в кнопке они не действуют: надпись одной строкой. */
+.hud-os-card .hud-cap-more.hud-cap-more { white-space: nowrap; max-width: 100%; }
+.hud-os-card .hud-cap-more.hud-cap-more.hud-cap-more :is(b, small) { display: inline; margin-block: 0; font-family: inherit; font-style: normal; line-height: inherit; }
+.hud-os-card .hud-cap-more.hud-cap-more.hud-cap-more .hud-cap-chev { display: inline-block; width: 10px; height: 10px; }
 .hud-cap-chev { width: 10px; height: 10px; margin-left: 6px; vertical-align: -1px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease; }
 .hud-cap-more.is-open .hud-cap-chev { transform: rotate(180deg); }
 /* Список виден не весь: свайп ведёт вкладка (scroll-chain.js). */
@@ -116,12 +120,12 @@
 .hud-os-card .hud-marks.is-capped-x .hud-mark-timer small { white-space: normal; }
 /* «Симптомы / Лечение» в узкой карточке ленты: подпись в 7.5em оставляла
    тексту ~45px, и «под повязкой» срезалось справа. Подпись — над текстом. */
-.hud-os-card .is-capped-x :is(.hud-ill-row, .hud-pet-row) { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 6px; }
+.hud-os-card .is-capped-x .hud-pet-row { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 6px; }
 /* Узкая карточка ленты: длинное слово рвалось посреди без дефиса (Edge и
    Chrome на Windows не переносят русский по слогам). Ярлык — без разрядки и
    чуть мельче; у записи памяти «✚» уходит в угол, а не отнимает у текста
    колонку: с отступом под него тексту оставалось 85px из 160. */
-.hud-os-card .is-capped-x .hud-pill-label { letter-spacing: 0 !important; font-size: .84em !important; }
+.hud-os-card .is-capped-x .hud-pill-label { letter-spacing: 0 !important; font-size: max(calc(11px * var(--hud-fs, 1)), .84em) !important; }
 /* «Разрешить «Симпатия»» в узкой карточке ленты — в две строки, а не «Разрешит…». */
 .hud-os-card .is-capped-x .hud-tst-up { padding: 4px 6px; gap: 4px; border-radius: 10px; }
 .hud-os-card .is-capped-x .hud-tst-up span { white-space: normal; overflow: visible; overflow-wrap: normal; word-break: normal; letter-spacing: 0; text-align: start; line-height: 1.2; }
@@ -227,7 +231,7 @@
   .hud-os-card .hud-letter-head > .hud-letter-side { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 2px 8px; padding-left: 46px; }
   .hud-os-card .hud-letter-head > .hud-letter-side::after { flex: 1 1 100%; text-align: right; }
   /* Подписи под батарейками в карточке ребёнка — мельче, чтобы слово не рвалось. */
-  .hud-os-card .hud-kid-card .hud-bs-cell em { font-size: .62em; padding: 1px 3px; }
+  .hud-os-card .hud-kid-card .hud-bs-cell em { font-size: max(calc(11px * var(--hud-fs, 1)), .62em); padding: 1px 3px; }
   /* Цикл «Капсула»: плашка фазы, полоса (не уже 50px) и число не помещались в строку — бегунок уходил за край. Полоса — второй строкой. */
   .hud-os-card .hud-cyc-caps { flex-wrap: wrap; justify-content: space-between; row-gap: 10px; }
   .hud-os-card .hud-cyc-caps .bar { flex: 1 1 100%; order: 3; }
@@ -295,13 +299,13 @@
   .hud-os-card .hud-prot-note { justify-self: stretch; text-align: left; }
   /* Билет афиши: корешок 62px оставлял названию ~70px — «Старинны / е».
      Корешок уже, вырезы билета — на новой линии отрыва. */
-  .hud-os-card .hud-afisha-stub { width: 44px; padding: 6px 2px; }
+  .hud-os-card .hud-afisha-stub { width: 52px; padding: 6px 1px; }
   .hud-os-card .hud-afisha-stub > i { font-size: calc(18px * var(--hud-fs, 1)); }
-  .hud-os-card .hud-afisha-kind { font-size: calc(7.5px * var(--hud-fs, 1)); letter-spacing: .04em; }
+  .hud-os-card .hud-afisha-kind { font-size: calc(9px * var(--hud-fs, 1)); letter-spacing: 0; }
   .hud-os-card .hud-afisha-main { padding: 8px 9px 18px; }
   .hud-os-card .hud-afisha-card {
-    -webkit-mask: radial-gradient(circle 6px at 44px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 44px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
-            mask: radial-gradient(circle 6px at 44px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 44px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+    -webkit-mask: radial-gradient(circle 6px at 52px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 52px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle 6px at 52px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 52px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
   }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
@@ -403,7 +407,7 @@
   .hud-os-card .hud-letter-head > .hud-letter-side { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 2px 8px; padding-left: 46px; }
   .hud-os-card .hud-letter-head > .hud-letter-side::after { flex: 1 1 100%; text-align: right; }
   /* Подписи под батарейками в карточке ребёнка — мельче, чтобы слово не рвалось. */
-  .hud-os-card .hud-kid-card .hud-bs-cell em { font-size: .62em; padding: 1px 3px; }
+  .hud-os-card .hud-kid-card .hud-bs-cell em { font-size: max(calc(11px * var(--hud-fs, 1)), .62em); padding: 1px 3px; }
   /* Цикл «Капсула»: плашка фазы, полоса (не уже 50px) и число не помещались в строку — бегунок уходил за край. Полоса — второй строкой. */
   .hud-os-card .hud-cyc-caps { flex-wrap: wrap; justify-content: space-between; row-gap: 10px; }
   .hud-os-card .hud-cyc-caps .bar { flex: 1 1 100%; order: 3; }
@@ -471,13 +475,13 @@
   .hud-os-card .hud-prot-note { justify-self: stretch; text-align: left; }
   /* Билет афиши: корешок 62px оставлял названию ~70px — «Старинны / е».
      Корешок уже, вырезы билета — на новой линии отрыва. */
-  .hud-os-card .hud-afisha-stub { width: 44px; padding: 6px 2px; }
+  .hud-os-card .hud-afisha-stub { width: 52px; padding: 6px 1px; }
   .hud-os-card .hud-afisha-stub > i { font-size: calc(18px * var(--hud-fs, 1)); }
-  .hud-os-card .hud-afisha-kind { font-size: calc(7.5px * var(--hud-fs, 1)); letter-spacing: .04em; }
+  .hud-os-card .hud-afisha-kind { font-size: calc(9px * var(--hud-fs, 1)); letter-spacing: 0; }
   .hud-os-card .hud-afisha-main { padding: 8px 9px 18px; }
   .hud-os-card .hud-afisha-card {
-    -webkit-mask: radial-gradient(circle 6px at 44px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 44px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
-            mask: radial-gradient(circle 6px at 44px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 44px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+    -webkit-mask: radial-gradient(circle 6px at 52px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 52px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle 6px at 52px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 52px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
   }
 } }
 /* cq ↑ */
@@ -500,7 +504,7 @@
    подписи переносятся. Ленты вбок — только на широком экране. */
 @media (max-width: 600px) {
   .hud-os-card .hud-nsfw-pill { padding: 8px 11px !important; font-size: .9em; }
-  .hud-os-card .hud-nsfw-pill .hud-pill-label { font-size: .84em !important; padding: 2px 9px !important; }
+  .hud-os-card .hud-nsfw-pill .hud-pill-label { font-size: max(calc(11px * var(--hud-fs, 1)), .84em) !important; padding: 2px 9px !important; }
   .hud-os-card .hud-ill { padding: 9px 11px !important; }
   .hud-os-card .hud-ill-head b { font-size: .95em; }
   .hud-os-card .hud-ill-row { font-size: .88em; }
@@ -514,7 +518,7 @@
      углу ленты оно наезжало на имя. */
   /* Поворот сюжета: ленточка «поворот» уже, заголовок не ужимается в столбик слов. */
   .hud-os-card .hud-twist h5 { padding-right: 34px; }
-  .hud-os-card .hud-twist-rib { right: -44px; top: 9px; padding: 2px 42px; font-size: .5em; }
+  .hud-os-card .hud-twist-rib { right: -44px; top: 9px; padding: 2px 42px; font-size: max(calc(11px * var(--hud-fs, 1)), .5em); }
   /* Шапка с баннером в узкой карточке: дата под именем, иначе плашки наезжают друг на друга;
      поле под значок темы справа оставляло имени 50 пикселей. */
   .hud-os-card .hud-header.has-banner .hud-banner-vert { max-height: 72px; }
@@ -569,7 +573,7 @@
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
   .hud-os-card .hud-nsfw-pill { padding: 8px 11px !important; font-size: .9em; }
-  .hud-os-card .hud-nsfw-pill .hud-pill-label { font-size: .84em !important; padding: 2px 9px !important; }
+  .hud-os-card .hud-nsfw-pill .hud-pill-label { font-size: max(calc(11px * var(--hud-fs, 1)), .84em) !important; padding: 2px 9px !important; }
   .hud-os-card .hud-ill { padding: 9px 11px !important; }
   .hud-os-card .hud-ill-head b { font-size: .95em; }
   .hud-os-card .hud-ill-row { font-size: .88em; }
@@ -583,7 +587,7 @@
      углу ленты оно наезжало на имя. */
   /* Поворот сюжета: ленточка «поворот» уже, заголовок не ужимается в столбик слов. */
   .hud-os-card .hud-twist h5 { padding-right: 34px; }
-  .hud-os-card .hud-twist-rib { right: -44px; top: 9px; padding: 2px 42px; font-size: .5em; }
+  .hud-os-card .hud-twist-rib { right: -44px; top: 9px; padding: 2px 42px; font-size: max(calc(11px * var(--hud-fs, 1)), .5em); }
   /* Шапка с баннером в узкой карточке: дата под именем, иначе плашки наезжают друг на друга;
      поле под значок темы справа оставляло имени 50 пикселей. */
   .hud-os-card .hud-header.has-banner .hud-banner-vert { max-height: 72px; }

@@ -199,7 +199,7 @@
 .hud-bank-ava { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: calc(13px * var(--hud-fs, 1)); font-weight: 800; color: #fff; letter-spacing: .02em;
   background: linear-gradient(140deg, var(--glow), var(--glow2)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--glow) 25%, transparent), 0 4px 14px -4px var(--glow); text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
 .hud-bank-hi { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.2; }
-.hud-bank-hi small { font-size: calc(10.5px * var(--hud-fs, 1)); opacity: .6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud-bank-hi small { font-size: calc(11px * var(--hud-fs, 1)); opacity: .6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hud-bank-hi b { font-size: calc(14.5px * var(--hud-fs, 1)); font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hud-bank-bell { position: relative; width: 38px; height: 38px; flex: none; border: 0; border-radius: 13px; display: grid; place-items: center; cursor: pointer; color: inherit; transition: scale .15s cubic-bezier(.2, 0, 0, 1); }
 .hud-bank-bell:active, .hud-bank-sub button:active, .hud-bank-quick button:active, .hud-bank-tier:active { scale: .96; }
@@ -248,7 +248,7 @@
 .hud-bank-sub small { grid-column: 2; font-size: calc(10.5px * var(--hud-fs, 1)); opacity: .6; margin-top: -2px; }
 .hud-bank-sub button { grid-row: span 2; width: 34px; height: 34px; border: 0; border-radius: 12px; display: grid; place-items: center; cursor: pointer; color: inherit; transition: scale .15s cubic-bezier(.2, 0, 0, 1); }
 .hud-bank-sub button svg { width: 18px; height: 18px; stroke-width: 2.2; }
-.hud-bank-h { margin: 2px 2px -4px; display: flex; align-items: center; gap: 8px; font-size: calc(10px * var(--hud-fs, 1)); font-weight: 750; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+.hud-bank-h { margin: 2px 2px -4px; display: flex; align-items: center; gap: 8px; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 750; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
 .hud-bank-h::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, currentColor 30%, transparent), transparent); }
 .hud-bank-empty { margin: 0; padding: 16px; text-align: center; font-size: calc(12px * var(--hud-fs, 1)); opacity: .6; border-radius: 16px; border: 1px dashed color-mix(in srgb, currentColor 22%, transparent); }
 .hud-bank-say { margin: 0 2px; min-height: 1.35em; font-size: calc(11.5px * var(--hud-fs, 1)); line-height: 1.35; opacity: .75; text-wrap: pretty; }
@@ -277,7 +277,7 @@
 .hud-bank-card-top { position: absolute; left: 7cqw; right: 7cqw; top: 6cqw; display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
 .hud-bank-logo { font-size: 5.8cqw; font-weight: 850; letter-spacing: -.02em; }
 .hud-bank-logo i { font-style: normal; font-weight: 400; opacity: .75; margin-left: 1px; }
-.hud-bank-card-top em { font-style: normal; font-size: 3.6cqw; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+.hud-bank-card-top em { font-style: normal; font-size: max(calc(9.5px * var(--hud-fs, 1)), 3.6cqw); font-weight: 750; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
 .hud-bank-chip { position: absolute; left: 7cqw; top: 22cqw; width: 12.5cqw; height: 9.5cqw; border-radius: 2cqw;
   background: linear-gradient(90deg, transparent 32%, rgba(0, 0, 0, .25) 33% 35%, transparent 36% 64%, rgba(0, 0, 0, .25) 65% 67%, transparent 68%),
               linear-gradient(0deg, transparent 46%, rgba(0, 0, 0, .25) 47% 53%, transparent 54%), linear-gradient(135deg, #fbe7a8, #c9a24b 60%, #9c7a2c);
@@ -290,9 +290,9 @@
   -webkit-mask: repeating-linear-gradient(45deg, #000 0 1.2cqw, rgba(0, 0, 0, .55) 1.2cqw 2.4cqw); mask: repeating-linear-gradient(45deg, #000 0 1.2cqw, rgba(0, 0, 0, .55) 1.2cqw 2.4cqw); }
 .hud-bank-num { position: absolute; left: 7cqw; bottom: 18cqw; font-size: 6.6cqw; font-weight: 650; letter-spacing: .14em; font-variant-numeric: tabular-nums; text-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
 .hud-bank-card-bottom { position: absolute; left: 7cqw; right: 6cqw; bottom: 5.5cqw; display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
-.hud-bank-holder { display: flex; flex-direction: column; min-width: 0; font-size: 3.9cqw; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+.hud-bank-holder { display: flex; flex-direction: column; min-width: 0; font-size: max(calc(9.5px * var(--hud-fs, 1)), 3.9cqw); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
 .hud-bank-holder, .hud-bank-holder small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hud-bank-holder small { font-size: 3cqw; letter-spacing: .1em; opacity: .7; margin-top: .6cqw; }
+.hud-bank-holder small { font-size: max(calc(9.5px * var(--hud-fs, 1)), 3cqw); letter-spacing: .1em; opacity: .7; margin-top: .6cqw; }
 .hud-bank-net { position: relative; flex: none; width: 13cqw; height: 8cqw; }
 .hud-bank-net i { position: absolute; top: 0; width: 8cqw; height: 8cqw; border-radius: 50%; }
 .hud-bank-net i:first-child { left: 0; background: color-mix(in srgb, var(--ink) 70%, transparent); }
@@ -304,7 +304,7 @@
   background: repeating-linear-gradient(-45deg, #f3eee2 0 1.4cqw, #e2dccb 1.4cqw 2.8cqw); color: #263a78; font: italic 5cqw/1 'Segoe Script', 'Brush Script MT', cursive; }
 .hud-bank-cvv { position: absolute; right: 7cqw; top: 31cqw; padding: 1.5cqw 3cqw; border-radius: 1.5cqw; background: rgba(255, 255, 255, .88); color: #222; font-size: 4.4cqw; font-weight: 700; letter-spacing: .2em; }
 .hud-bank-cvv i { font-style: normal; font-size: 2.8cqw; letter-spacing: .08em; margin-right: 2cqw; opacity: .6; }
-.hud-bank-motto { position: absolute; left: 7cqw; right: 7cqw; bottom: 7cqw; font-size: 4.4cqw; font-style: italic; line-height: 1.3; opacity: .85; text-wrap: balance; }
+.hud-bank-motto { position: absolute; left: 7cqw; right: 7cqw; bottom: 7cqw; font-size: max(calc(9.5px * var(--hud-fs, 1)), 4.4cqw); font-style: italic; line-height: 1.3; opacity: .85; text-wrap: balance; }
 
 /* --- Свой дизайн карты: картинка владельца под логотипом, чипом, номером и именем.
    Картинку и кадр задаёт стиль обоев владельца (render/phone-settings.js,
@@ -371,7 +371,7 @@
 .hud-bank-balance { display: flex; flex-direction: column; gap: 2px; padding: 11px 12px 9px; border-radius: 20px; }
 /* На телефоне «+65 200 с 1 октября» не влезала рядом с «Баланс» и обрезалась — переносится. */
 .hud-bank-balance-top { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 8px; }
-.hud-bank-balance-top small { font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 650; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+.hud-bank-balance-top small { font-size: calc(11px * var(--hud-fs, 1)); font-weight: 650; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
 .hud-bank-trend { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px 2px 5px; border-radius: 999px; font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums;
   color: var(--in); background: color-mix(in srgb, var(--in) 14%, transparent); }
 .hud-bank-trend.is-down { color: var(--out); background: color-mix(in srgb, var(--out) 14%, transparent); }
@@ -449,7 +449,7 @@
 .hud-bank-tileico svg { width: 18px; height: 18px; }
 .hud-bank-op-what { display: flex; flex-direction: column; min-width: 0; }
 .hud-bank-op-what b { font-size: calc(12.5px * var(--hud-fs, 1)); font-weight: 650; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; }
-.hud-bank-op-what small { font-size: calc(10.5px * var(--hud-fs, 1)); opacity: .55; overflow-wrap: break-word; hyphens: auto; }
+.hud-bank-op-what small { font-size: calc(11px * var(--hud-fs, 1)); opacity: .55; overflow-wrap: break-word; hyphens: auto; }
 .hud-bank-op-sum { font-size: calc(13px * var(--hud-fs, 1)); font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; align-self: start; padding-top: 2px; }
 .hud-bank-op-sum.is-in { color: var(--in); }
 .hud-bank-weight { display: inline-flex; align-items: center; gap: 4px; width: fit-content; max-width: 100%; margin-top: 4px; padding: 2px 7px 2px 5px; border-radius: 7px; font-size: calc(10px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.3;

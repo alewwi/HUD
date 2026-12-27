@@ -24,9 +24,9 @@
 // невидимого знака defeatWI (см. medieval-views.js), подслушанное — со знаком.
 // Оформление — css/era-dress.css.
 
-import { старина } from '../era.js?v=23.91.25';
-import * as Сцены from './era-scenes.js?v=23.91.25';
-import { т, безКавычек, рим, рисунок, лист } from './era-scenes.js?v=23.91.25';
+import { старина } from '../era.js?v=23.91.26';
+import * as Сцены from './era-scenes.js?v=23.91.26';
+import { т, безКавычек, рим, рисунок, лист } from './era-scenes.js?v=23.91.26';
 
 const ПОДПИСИ = {
   newsView: { tv: 'Балаган', radio: 'Вестовой колокол' },

@@ -12,13 +12,13 @@
 //   всплыло       — запись памяти (таймлайн, важное), с которой совпадает
 //                   суть спора: «это про тот вечер 12-го».
 
-import { имяДляВкладки } from '../utils.js?v=23.91.25';
-import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.25';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.25';
-import { settings } from '../settings.js?v=23.91.25';
-import { getAvatarUrl } from '../avatars.js?v=23.91.25';
-import { ико, медаль } from './view-icons.js?v=23.91.25';
-import { канатДуэли, запаснойЗнак } from './decor-memory.js?v=23.91.25';
+import { имяДляВкладки } from '../utils.js?v=23.91.26';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.26';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.26';
+import { settings } from '../settings.js?v=23.91.26';
+import { getAvatarUrl } from '../avatars.js?v=23.91.26';
+import { ико, медаль } from './view-icons.js?v=23.91.26';
+import { канатДуэли, запаснойЗнак } from './decor-memory.js?v=23.91.26';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const поле = (о, имя) => {
@@ -298,7 +298,7 @@ function столкновение({ д, прошлые, сейчас, было, 
    Бархатный занавес, у каждого спорщика — трибуна с латунной табличкой и
    свой прожектор: чем больше доля спора, тем ярче свет. Посередине —
    стрелочный прибор «на чьей стороне зал». Свет сцены окрашен накалом.
-   Сданные позиции — карточки-подсказки, перечёркнутые красным; ниже —
+   Сданные позиции — карточки-подсказки с красным росчерком; ниже —
    как зал качался по ходам. */
 function сцена({ д, прошлые, сейчас, было, сдвиг, я, соперник, яК, онК, безПриставок }) {
   const неясно = сейчас === null, п = неясно ? 50 : сейчас;
@@ -324,7 +324,7 @@ function сцена({ д, прошлые, сейчас, было, сдвиг, я
   const итог = неясно ? '<span>Зал ещё не решил</span>'
     : Math.abs(сдвиг) >= 5 ? `<b>${сдвиг > 0 ? яК : онК}</b><span>перетягивает зал:</span><em>+${Math.abs(сдвиг)}</em>`
     : п === 50 ? '<span>Зал разделился поровну</span>' : `<b>${п > 50 ? яК : онК}</b><span>держит зал</span>`;
-  const карточки = [{ ...д, назад: 0 }, ...прошлые].filter(x => x.уступка).map(x => { const к = ктоОтдал(x.уступка, я); return `<li class="cue${к ? ' by-' + к : ''}"><small>${ходНазад(x.назад)}</small><span>${escapeHtml(безПриставок(x.уступка))}</span><i class="strike" aria-hidden="true"></i></li>`; }).join('');
+  const карточки = [{ ...д, назад: 0 }, ...прошлые].filter(x => x.уступка).map(x => { const к = ктоОтдал(x.уступка, я); return `<li class="cue${к ? ' by-' + к : ''}"><small>${ходНазад(x.назад)}<i class="strike" aria-hidden="true"></i></small><span>${escapeHtml(безПриставок(x.уступка))}</span></li>`; }).join('');
   const ходы = [...прошлые].reverse().concat([д]).map(x => ({ v: положение(x, я), г: x.градус, назад: x.назад || 0 }));
   const качели = ходы.length > 1 && ходы.some(x => x.v !== null) ? `<div class="hud-stage-sway"><small>Зал по ходам</small><span class="eq">${ходы.map((x, i) => { const v = x.v === null ? 50 : x.v, h = Math.round(Math.min(100, Math.max(14, Math.abs(v - 50) * 3.2)));
     return `<i class="${v >= 50 ? 'up' : 'down'}${x.г >= 0 ? ' g' + x.г : ''}${i === ходы.length - 1 ? ' is-now' : ''}" style="--bh:${h}%" title="${ходНазад(x.назад)}: ${v >= 50 ? имяКоротко(я) : имяКоротко(соперник)} ${Math.max(v, 100 - v)}${x.г >= 0 ? ' · ' + ГРАДУС[x.г][0] : ''}"></i>`; }).join('')}</span></div>` : '';

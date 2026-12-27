@@ -27,7 +27,7 @@
 .hud-sclock-face { width: 96px; height: 96px; }
 .hud-sclock-face .face { fill: color-mix(in srgb, var(--hud-accent, #d96a8a) 7%, rgba(255,255,255,.03)); stroke: rgba(255,255,255,.18); }
 .hud-sclock-face .ticks line { stroke: rgba(255,255,255,.4); stroke-width: 1; }
-.hud-sclock-face .nums text { font-size: calc(8px * var(--hud-fs, 1)); fill: var(--hud-text-muted, #a8a5ad); text-anchor: middle; dominant-baseline: central; }
+.hud-sclock-face .nums text { font-size: calc(9.5px * var(--hud-fs, 1)); fill: var(--hud-text-muted, #a8a5ad); text-anchor: middle; dominant-baseline: central; }
 .hud-sclock-face .arc { fill: none; stroke: var(--hud-accent, #d96a8a); stroke-width: 5; stroke-linecap: round; opacity: .75; filter: drop-shadow(0 0 3px var(--hud-accent, #d96a8a)); }
 .hud-sclock-face circle.is-missed { fill: #e46a6a; } .hud-sclock-face circle.is-late { fill: #e0a458; } .hud-sclock-face circle.is-wait { fill: #8ab4e8; }
 .hud-sclock-face circle[class^="is-"] { stroke: var(--hud-bg, #1e1826); stroke-width: 1.2; cursor: help; }
@@ -35,7 +35,7 @@
 .hud-sclock-face line.m { stroke: var(--hud-text, #e6e6ee); stroke-width: 1.8; stroke-linecap: round; }
 .hud-sclock-face .hub { fill: var(--hud-accent, #d96a8a); }
 .hud-sclock-side { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; min-width: 0; }
-.hud-sclock-side > small { color: var(--hud-text-muted, #a8a5ad); font-size: calc(10.5px * var(--hud-fs, 1)); margin-right: 4px; }
+.hud-sclock-side > small { color: var(--hud-text-muted, #a8a5ad); font-size: calc(11px * var(--hud-fs, 1)); margin-right: 4px; }
 
 /* Линия времени. */
 .hud-sclock.is-line { display: grid; gap: 4px; }
@@ -73,7 +73,7 @@
 .hud-sclock-chip > i .hud-v-ico { width: 11px; height: 11px; }
 .hud-sclock.is-dial { grid-template-columns: 104px minmax(0, 1fr); padding: 10px 12px; }
 .hud-sclock.is-dial .hud-sclock-face { width: 104px; height: 104px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
-.hud-sclock-face .face { fill: color-mix(in srgb, var(--v-acc) 9%, #17121c); stroke: color-mix(in srgb, var(--v-acc) 45%, #7a6c7c); stroke-width: 2.2; }
+.hud-sclock-face .face { fill: color-mix(in srgb, var(--hud-sheet-c) var(--hud-sheet-a), transparent); stroke: color-mix(in srgb, var(--v-acc) 45%, #7a6c7c); stroke-width: 2.2; }
 .hud-sclock-pin i .hud-v-ico { width: 11px; height: 11px; }
 .hud-sclock-pin i { background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--sc) 40%, #2a2030), #140f18); box-shadow: 0 2px 6px rgba(0,0,0,.5); }
 .hud-sclock-notes span { display: inline-flex; align-items: center; gap: 5px; }
@@ -97,13 +97,15 @@
 /* Циферблат и подписи — переносом: на узкой карточке подписи уходят под часы. */
 .hud-sclock.is-dial { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
 .hud-sclock.is-dial .hud-sclock-face { flex: none; }
-.hud-sclock.is-dial .hud-sclock-side { flex: 1 1 170px; }
+.hud-sclock.is-dial .hud-sclock-side { flex: 1 1 170px; min-width: 0; max-width: 100%; }
+/* На узкой карточке пилюля ломается по словам, а не распирает плашку. */
+.hud-sclock.is-dial .hud-sclock-chip { flex-wrap: wrap; min-width: 0; }
 .hud-sclock-dur { flex-wrap: wrap; }
 /* Плашки переносятся, а не обрезаются: «пропущено» важнее ровной строки. */
 .hud-sclock-chip { white-space: normal; border-radius: 12px; line-height: 1.25; }
 
 /* Светлые темы: подписи исходов — тёмными тонами. */
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-sclock-notes .is-missed { color: #98222a; } :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-sclock-notes .is-late { color: #9a5a12; } :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-sclock-notes .is-wait { color: #2f5f9e; }
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-sclock-face .face { fill: color-mix(in srgb, var(--v-acc) 10%, #fff8fb); }
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-sclock-face .face { fill: color-mix(in srgb, color-mix(in srgb, var(--v-acc) 12%, #fff) calc(24% + var(--hud-card-inner-alpha, 15%) * .5), transparent); }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-sclock-face .ticks line { stroke: rgba(0,0,0,.35); }
 :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-sclock-face line.h, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-sclock-face line.m { stroke: #3a2a30; }

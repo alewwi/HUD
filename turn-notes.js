@@ -21,42 +21,42 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { сохранитьМету } from './chat-save.js?v=23.91.25';
-import { settings } from './settings.js?v=23.91.25';
-import { английский } from './i18n.js?v=23.91.25';
-import { flattenFieldValue, имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.25';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.91.25';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.91.25';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.91.25';
-import { заметкиКубика } from './render/notice-dice.js?v=23.91.25';
-import { истокПриметы } from './cue-sources.js?v=23.91.25';
-import { статусОбещания } from './hud-expand.js?v=23.91.25';
-import { полеВкл } from './deep-fields.js?v=23.91.25';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.91.25';
-import { namesLikelySame } from './names.js?v=23.91.25';
-import { датаИзТекста, дм } from './render/conception.js?v=23.91.25';
-import { срокНити, моментСцены, ключиНити } from './render/thread-due.js?v=23.91.25';
-import { разборХода, чертыИзПрошлого } from './render/carryover.js?v=23.91.25';
-import { напоминанияКошельков } from './render/bank-feed.js?v=23.91.25';
-import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.91.25';
-import { праздникиГода } from './render/holidays.js?v=23.91.25';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.91.25';
-import { заметкаМеста } from './render/place-lore.js?v=23.91.25';
-import { заметкаПоста } from './render/almanac.js?v=23.91.25';
-import { заметкаСил } from './render/powers.js?v=23.91.25';
-import { спор, спрашивать, заметкаСпоров, поправкиОтвета } from './disputes.js?v=23.91.25';
-import { былОтвет, тотЖеКруг } from './reply-target.js?v=23.91.25';
-import { веществаЧеловека, режимВнеСцены } from './body-cues.js?v=23.91.25';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.91.25';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.91.25';
-import { правкаПоля } from './player-edits.js?v=23.91.25';
+import { сохранитьМету } from './chat-save.js?v=23.91.26';
+import { settings } from './settings.js?v=23.91.26';
+import { английский } from './i18n.js?v=23.91.26';
+import { flattenFieldValue, имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.26';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.91.26';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.91.26';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.91.26';
+import { заметкиКубика } from './render/notice-dice.js?v=23.91.26';
+import { истокПриметы } from './cue-sources.js?v=23.91.26';
+import { разобратьОбещание } from './hud-expand.js?v=23.91.26';
+import { полеВкл } from './deep-fields.js?v=23.91.26';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.91.26';
+import { namesLikelySame } from './names.js?v=23.91.26';
+import { датаИзТекста, дм } from './render/conception.js?v=23.91.26';
+import { срокНити, моментСцены, ключиНити } from './render/thread-due.js?v=23.91.26';
+import { разборХода, чертыИзПрошлого } from './render/carryover.js?v=23.91.26';
+import { напоминанияКошельков } from './render/bank-feed.js?v=23.91.26';
+import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.91.26';
+import { праздникиГода } from './render/holidays.js?v=23.91.26';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.91.26';
+import { заметкаМеста } from './render/place-lore.js?v=23.91.26';
+import { заметкаПоста } from './render/almanac.js?v=23.91.26';
+import { заметкаСил } from './render/powers.js?v=23.91.26';
+import { спор, спрашивать, заметкаСпоров, поправкиОтвета } from './disputes.js?v=23.91.26';
+import { былОтвет, тотЖеКруг } from './reply-target.js?v=23.91.26';
+import { веществаЧеловека, режимВнеСцены } from './body-cues.js?v=23.91.26';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD } from './body-cues.js?v=23.91.26';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.91.26';
+import { правкаПоля } from './player-edits.js?v=23.91.26';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.91.25';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.91.25';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.91.25';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.91.25';
-import { малышиСцены, приметыМалыша, приметыРодителя, строкаУмений, строкаЗаКадром } from './kid-notes.js?v=23.91.25';
-import { вехиСюжета } from './render/milestones.js?v=23.91.25';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.91.26';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.91.26';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.91.26';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.91.26';
+import { малышиСцены, приметыМалыша, приметыРодителя, строкаУмений, строкаЗаКадром } from './kid-notes.js?v=23.91.26';
+import { вехиСюжета } from './render/milestones.js?v=23.91.26';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -1899,8 +1899,8 @@ function заметкаСроков(х, снимок, цель, сцена, ча
   }
   // Обещания с прошедшим сроком: сдержали или нарушили — один раз на обещание.
   for (const с of settings.promisesList === false ? [] : Array.isArray(снимок?.me?.prm) ? снимок.me.prm : []) {
-    const [кто = '', что = '', срок = '', статус = ''] = String(с).split('|').map(x => x.trim());
-    if (!что || статусОбещания(статус) !== 'open') continue;
+    const { кто, что, срок, вид } = разобратьОбещание(с);
+    if (!что || вид !== 'open') continue;
     const дата = датаИзТекста(срок, new Date(сцена).getUTCFullYear());
     if (дата === null || дата >= сцена) continue;
     const ключ = 'обещание ' + (кто + что).slice(0, 60);

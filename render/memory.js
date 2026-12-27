@@ -6,32 +6,33 @@
 // Вкладка памяти встраивает граф отношений, поэтому модуль зависит от
 // ./relations-graph.js.
 
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.25';
-import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.25';
-import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.25';
-import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.25';
-import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.25';
-import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.25';
-import { отложитьРисунок } from './lazy-svg.js?v=23.91.25';
-import { длинныйСписок } from './long-list.js?v=23.91.25';
-import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.25';
-import { общиеМеста } from './route-places.js?v=23.91.25';
-import { статусРужья } from '../codes.js?v=23.91.25';
-import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.25';
-import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.25';
-import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.25';
-import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.25';
-import { дм } from './conception.js?v=23.91.25';
-import { settings } from '../settings.js?v=23.91.25';
-import { статусОбещания } from '../hud-expand.js?v=23.91.25';
-import { фотоПоИмени } from '../avatars.js?v=23.91.25';
-import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.25';
-import { событияНаШкале, чипыЭмоций } from './decor-memory.js?v=23.91.25';
-import { видМираСтарины } from './medieval-views.js?v=23.91.25';
-import { namesLikelySame } from '../names.js?v=23.91.25';
-import { полеВкл } from '../deep-fields.js?v=23.91.25';
-import { блокНедопониманий } from './misunderstandings.js?v=23.91.25';
-import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.25';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.26';
+import { escapeHtml, applyTooltips, buildPillList, getSafeUserName } from '../utils.js?v=23.91.26';
+import { сПравкой, гдеПункт } from '../edit-mark.js?v=23.91.26';
+import { isNewLoreItem, loreButtonHTML } from '../lore.js?v=23.91.26';
+import { buildRelGraphHTML, создатьДерево, hudHasRelations, данныеОтношений } from './relations-graph.js?v=23.91.26';
+import { видТаймлайна, видЭмоций, видГрафа, видДрева } from './views-story.js?v=23.91.26';
+import { отложитьРисунок } from './lazy-svg.js?v=23.91.26';
+import { длинныйСписок } from './long-list.js?v=23.91.26';
+import { видБлока, видМаршрута, видСекретов, видРужей, видВажного } from './views.js?v=23.91.26';
+import { общиеМеста } from './route-places.js?v=23.91.26';
+import { статусРужья } from '../codes.js?v=23.91.26';
+import { сеткаСекретов, вопросыСекретов } from './secrets-grid.js?v=23.91.26';
+import { кнопкаУдаления, кнопкаПодсказки } from './erase-button.js?v=23.91.26';
+import { приглашенияБезОтвета, разобратьНить } from '../turn-notes.js?v=23.91.26';
+import { срокНити, моментСцены, текущийХодСроков } from './thread-due.js?v=23.91.26';
+import { дм } from './conception.js?v=23.91.26';
+import { settings } from '../settings.js?v=23.91.26';
+import { разобратьОбещание } from '../hud-expand.js?v=23.91.26';
+import { фотоПоИмени } from '../avatars.js?v=23.91.26';
+import { видПриглашений, видОбещаний, видТемВременем } from './views-plus.js?v=23.91.26';
+import { событияНаШкале, чипыЭмоций } from './decor-memory.js?v=23.91.26';
+import { безПовтора, пунктыЗнания, абзацы } from './know-lines.js?v=23.91.26';
+import { видМираСтарины } from './medieval-views.js?v=23.91.26';
+import { namesLikelySame } from '../names.js?v=23.91.26';
+import { полеВкл } from '../deep-fields.js?v=23.91.26';
+import { блокНедопониманий } from './misunderstandings.js?v=23.91.26';
+import { включено as недопониманияВкл, разобратьСписок as недопониманияСписком } from '../misunderstandings.js?v=23.91.26';
 
 function parseRoutePoint(item) {
   // Модель иногда ставит дату перед временем («09.11, 22:15») — дату отбрасываем.
@@ -168,7 +169,13 @@ export function блокТемВременем(hudData, вМире = false) {
     .filter(т => !вКадре.some(и => namesLikelySame(и, т.имя)));
   if (тем.length) {
     const пусто = (x) => !x || /^(empty|none|нет|—|-)$/i.test(String(x).trim());
-    const строка = (класс, значок, подпись, текст) => пусто(текст) ? '' : `<div class="hud-mw-know ${класс}"><i aria-hidden="true">${значок}</i><b>${подпись}</b><span>${applyTooltips(текст)}</span></div>`;
+    const ЦВЕТ_ЗНАНИЯ = { 'is-yes': 'green', 'is-no': 'red', 'is-guess': 'amber' };
+    const строка = (класс, значок, подпись, текст) => {
+      if (пусто(текст)) return '';
+      const п = пунктыЗнания(класс.slice(3), текст);
+      return `<div class="hud-mw-know ${класс}"><b class="hud-kp k-${ЦВЕТ_ЗНАНИЯ[класс]}"><i aria-hidden="true">${значок}</i><span>${подпись}</span></b>`
+        + (п.length > 1 ? `<ul>${п.map(x => `<li>${applyTooltips(x)}</li>`).join('')}</ul>` : `<p>${applyTooltips(п[0] || безПовтора(класс.slice(3), текст))}</p>`) + '</div>';
+    };
     const лицо = (имя) => {
       const адрес = фотоПоИмени(имя);
       return адрес ? `<img class="hud-mw-face" src="${escapeHtml(адрес)}" alt="" loading="lazy">`
@@ -191,7 +198,7 @@ export function блокТемВременем(hudData, вМире = false) {
     const свой = видТемВременем(тем, видТем);
     const карточки = свой ? '' : тем.map(т => `<div class="hud-v-card hud-mw-card">`
       + `<div class="hud-mw-head">${лицо(т.имя)}<div class="hud-mw-who"><b>${escapeHtml(т.имя)}</b><small class="hud-mw-where">${где(т)}</small></div></div>`
-      + `<p class="hud-mw-text">${applyTooltips(т.текст)}</p>`
+      + `<div class="hud-mw-text">${абзацы(т.текст).map(x => `<p>${applyTooltips(x)}</p>`).join('')}</div>`
       + `<div class="hud-mw-island">${строка('is-yes', '👁', 'знает', т.знает)}${строка('is-no', '🔒', 'не знает', т.неЗнает)}${строка('is-guess', '✨', 'догадывается', т.догадки)}</div></div>`).join('');
     out += `<div class="hud-row full-width"><details class="hud-mw hud-smooth"><summary><span class="hud-key">🕰 Тем временем:</span> <small class="hud-mw-names">${тем.map(т => escapeHtml(т.имя)).join(', ')}</small></summary>${свой || `<div class="hud-v hud-mw-list">${карточки}</div>`}</details></div>`;
   }
@@ -329,23 +336,22 @@ export function buildMemoryHTML(memoryData, uid, isChecked, hudData, extra = {})
     if (ружья) html += `<div class="hud-row full-width" data-edit="me/gun"><span class="hud-key">🔫 Ружья Чехова:${удалитьРужья}</span> <div class="hud-guns">${ружья}</div></div>`;
   }
 
-  // Обещания: «кто → кому | что | срок | open / kept / broken». Срок прошёл, а
+  // Обещания: «кто → кому | что | срок | open / kept / broken / closed». Срок прошёл, а
   // обещание всё ещё в силе — «срок прошёл» (модели напоминает turn-notes.js).
   // Значки — эмодзи: при «Рисунки везде» (настройка iconSet) HUD сам меняет их
   // на рисунки своего набора (render/hud-icons.js), как во всей карточке.
   if (settings.promisesList !== false && Array.isArray(memoryData.promises) && memoryData.promises.length) {
     const сцена = parseSceneDate((hudData && hudData.scene || {})['Дата']);
-    const ЗНАЧОК = { kept: '✅', broken: '💔', overdue: '⏳', open: '🔗' };
+    const ЗНАЧОК = { kept: '✅', broken: '💔', overdue: '⏳', open: '🔗', closed: '🔒' };
+    const СЛОВО = { kept: 'сдержано', broken: 'нарушено', overdue: 'срок прошёл', open: 'в силе', closed: 'закрыто' };
     const разобранные = [];
     const обещания = memoryData.promises.map(строка => {
-      const [кто = '', что = '', срок = '', статус = ''] = String(строка).split('|').map(x => x.trim());
+      const { кто, что, срок, статус, вид: ключ, безСрока } = разобратьОбещание(строка);
       if (!кто && !что) return '';
-      const ключ = статусОбещания(статус);
-      const безСрока = !срок || /^(?:open|нет|без срока|—|-)$/i.test(срок);
       const дата = безСрока ? null : parseSceneDate(срок);
       const просрочено = ключ === 'open' && дата !== null && сцена !== null && дата < сцена;
       const вид = просрочено ? 'overdue' : ключ;
-      const слово = ключ === 'kept' ? 'сдержано' : ключ === 'broken' ? 'нарушено' : просрочено ? 'срок прошёл' : 'в силе';
+      const слово = СЛОВО[вид];
       const [от = '', кому = ''] = кто.split(/\s*(?:→|->|=>)\s*/);
       разобранные.push({ от, кому, что, срок, безСрока, вид, слово, статус });
       return `<div class="hud-v-card hud-promise is-${вид}"><span class="hud-promise-ico" aria-hidden="true">${ЗНАЧОК[вид]}</span>`

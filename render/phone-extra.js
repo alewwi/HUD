@@ -8,22 +8,22 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, getSafeUserName, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.25';
-import { гдеПравка } from '../edit-mark.js?v=23.91.25';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.25';
-import { т, английский } from '../i18n.js?v=23.91.25';
-import { градусы, ДЛИТ } from '../units.js?v=23.91.25';
-import { HUD_AVATAR_COLORS, overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.25';
-import { G_ICONS } from './icons.js?v=23.91.25';
-import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.25';
-import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.25';
-import { parseMsgParties } from './phone-common.js?v=23.91.25';
-import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.25';
-import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.25';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.25';
-import { namesLikelySame } from '../names.js?v=23.91.25';
-import { зоныКарты } from './intimacy.js?v=23.91.25';
-import { сводкаБолезней } from './character.js?v=23.91.25';
+import { escapeHtml, defeatWI, hudHashSeed, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.26';
+import { гдеПравка } from '../edit-mark.js?v=23.91.26';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.26';
+import { т, английский } from '../i18n.js?v=23.91.26';
+import { градусы, ДЛИТ } from '../units.js?v=23.91.26';
+import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.26';
+import { G_ICONS } from './icons.js?v=23.91.26';
+import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.26';
+import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.26';
+import { parseMsgParties } from './phone-common.js?v=23.91.26';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.26';
+import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.26';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.26';
+import { namesLikelySame } from '../names.js?v=23.91.26';
+import { зоныКарты } from './intimacy.js?v=23.91.26';
+import { сводкаБолезней } from './character.js?v=23.91.26';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -34,10 +34,7 @@ const пустойЭкран = (icon, text) => `<div class="hud-phone-empty-app"
 // подпись — имя на экране, если фото ищем по другому: «Любимая» — буква «Л»,
 // а фото — её настоящего имени (phone-common.js → имяДляФото).
 export function лицо(имя, класс, подпись = '') {
-  const игрок = getSafeUserName();
-  let url = overrideAvatarUrl(имя);
-  if (!url && игрок && namesLikelySame(имя, игрок)) url = getUserAvatarUrl();
-  if (!url) { const a = getAvatarUrl(имя, false); url = a && a.url; }
+  const url = фотоПоИмени(имя);
   const наЭкране = текст(подпись) || текст(имя);
   const буква = наЭкране ? инициалыИмени(наЭкране, 1) : '?';
   const фон = `linear-gradient(150deg, ${HUD_AVATAR_COLORS[hudHashSeed(наЭкране) % HUD_AVATAR_COLORS.length]}, rgba(0,0,0,.5))`;

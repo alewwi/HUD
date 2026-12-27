@@ -8,10 +8,10 @@
 // Модуль не знает про граф отношений: получает готовые узлы и рёбра и отдаёт
 // SVG. Так нет круговой зависимости с relations-graph.js.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.25';
-import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.91.25';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.25';
-import { найтиПоИмени } from '../names.js?v=23.91.25';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.26';
+import { escapeHtml, hudHashSeed, commentInitials, имяБезПриставки } from '../utils.js?v=23.91.26';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.26';
+import { найтиПоИмени } from '../names.js?v=23.91.26';
 
 // Кем «кому» приходится тому, у кого записано отношение. Ищем только в
 // первых словах: дальше идёт чувство, где «любит как сына» или «брат по
@@ -786,7 +786,7 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
     // начинается другая. Название — в её левом верхнем углу.
     const высотаВетки = ШАПКА_ВЕТКИ + (в.ряды.length - 1) * ШАГ_РЯДА + H_УЗЛА;
     подписиВеток += `<rect class="hud-fam-branch-bg" x="${(вХ - 12).toFixed(1)}" y="${(вУ - 10).toFixed(1)}" width="${(в.ширина + 24).toFixed(1)}" height="${(высотаВетки + 30).toFixed(1)}" rx="18" data-fb="${fb}"/>`;
-    if (в.подпись) подписиВеток += `<text class="hud-fam-branch" data-fb="${fb}" x="${вХ.toFixed(1)}" y="${вУ.toFixed(1)}">${escapeHtml(в.подпись)}</text>`;
+    if (в.подпись) подписиВеток += `<text class="hud-fam-branch" data-fb="${fb}" data-fe-people="${в.все.filter(id => !люди.get(id).virtual && !люди.get(id).hidden).map(id => encodeURIComponent(id)).join(' ')}" x="${вХ.toFixed(1)}" y="${вУ.toFixed(1)}">${escapeHtml(в.подпись)}</text>`;
     высотаРяда = Math.max(высотаРяда, высотаВетки);
     вХ += в.ширина + ЗАЗОР_ВЕТОК;
   }
@@ -799,11 +799,16 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
   let линии = '';
   // Подписи родства — поверх линий и карточек, чтобы их ничего не закрывало.
   let метки = '';
-  const пилюля = (x, y, текст) => {
+  const пилюля = (x, y, текст, иды = []) => {
     const w = Math.round(String(текст).length * 6.1 + 14);
-    return `<g class="hud-fam-kin"><rect x="${f(x - w / 2)}" y="${f(y - 8)}" width="${w}" height="16" rx="8"/>`
+    return `<g class="hud-fam-kin"><rect x="${f(x - w / 2)}" y="${f(y - 8)}" width="${w}" height="16" rx="8"${иды.length ? ` data-fe="${идыАтр(иды)}"` : ''}/>`
       + `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central">${escapeHtml(текст)}</text></g>`;
   };
+  // Невидимые полосы поверх линий: в режиме правки (family-edit-ui.js) по ним
+  // попадают пальцем. data-fe — чья это связь, data-fe-people — вся семья.
+  const идыАтр = (иды) => иды.filter(id => id && !люди.get(id).virtual).map(id => encodeURIComponent(id)).join(' ');
+  let полосы = '';
+  const полоса = (d, атр, иды) => { полосы += `<path class="hud-fam-hit" ${атр}="${идыАтр(иды)}" d="${d}"/>`; };
   // То же дерево данными — для других видов (render/views-story.js → видДрева).
   const данные = { люди: [], браки: [], семьи: [], ветки: [], корни: [] };
   const шины = new Map();
@@ -854,6 +859,8 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
     const цветШины = веткаУзла.has(д[0]) ? ` data-fb="${веткаУзла.get(д[0])}"` : '';
     линии += `<path class="hud-fam-link${видимыеРодители.length ? '' : ' is-siblings'}${всеПриёмные ? ' is-foster' : ''}" d="${путь}${всеПриёмные ? путьПриёмных : ''}"${цветШины}/>`;
     if (путьПриёмных && !всеПриёмные) линии += `<path class="hud-fam-link is-foster" d="${путьПриёмных}"${цветШины}/>`;
+    полоса(путь, 'data-fe-people', [...видимыеРодители, ...д]);
+    д.forEach((id, i) => полоса(`M${f(детиЦ[i].x)} ${f(шинаY)}V${f(детиЦ[i].y)}`, 'data-fe', [id, ...(видимыеРодители.length ? видимыеРодители : д.filter(b => b !== id))]));
     const семьяДанные = { родители: видимыеРодители.slice(), дети: [] };
     данные.семьи.push(семьяДанные);
     // На ветке к каждому ребёнку — кто кому кем: «мать → дочь». У братьев без
@@ -882,7 +889,7 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
       // при видимых родных родителях подпись приёмных — ниже, чтобы не наложиться.
       const родныеВидны = наДвух.has(id) && [...(родители.get(id) || [])].some(x => !приёмные.has(пара(x, id)) && позиция.has(x) && !люди.get(x).hidden);
       // У братьев без родителей подпись — прямо на низкой скобке.
-      if (подпись && !(наДвух.has(id) && !видимыеРодители.length)) метки += пилюля(p.x + W_УЗЛА / 2, шинаY + (безРодителей ? 0 : родныеВидны && приёмныйРебёнок(id) ? 29 : 11), подпись);
+      if (подпись && !(наДвух.has(id) && !видимыеРодители.length)) метки += пилюля(p.x + W_УЗЛА / 2, шинаY + (безРодителей ? 0 : родныеВидны && приёмныйРебёнок(id) ? 29 : 11), подпись, [id, ...(видимыеРодители.length ? видимыеРодители : д.filter(b => b !== id))]);
       семьяДанные.дети.push(приёмныйРебёнок(id) ? { id, подпись, приёмный: true } : { id, подпись });
     });
   });
@@ -896,13 +903,14 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
       const y = pa.y + H_УЗЛА / 2, x1 = pa.x + W_УЗЛА, x2 = pb.x;
       линии += `<path class="hud-fam-spouse${бывший ? ' is-ex' : ''}" d="M${f(x1)} ${f(y)}H${f(x2)}"/>`
         + `<text class="hud-fam-spouse-mark" x="${f((x1 + x2) / 2)}" y="${f(y - 6)}" text-anchor="middle">${бывший ? '✕' : '⚭'}</text>`;
+      полоса(`M${f(x1)} ${f(y)}H${f(x2)}`, 'data-fe', [a, b]);
       // Над парой — кем каждый приходится другому, слева направо: «жена ⚭ муж».
       const левыйЗаписано = словоРодства.get(пара(b, a)) || '', правыйЗаписано = словоРодства.get(пара(a, b)) || '';
       // Недостающую сторону пары достраиваем по полу: «жена ⚭ …» → «жена ⚭ муж».
       const левый = левыйЗаписано || словоПоРоли('spouse', пол.get(a), правыйЗаписано);
       const правый = правыйЗаписано || словоПоРоли('spouse', пол.get(b), левыйЗаписано);
       данные.браки.push({ a, b, бывший: !!бывший, слова: левыйЗаписано || правыйЗаписано ? `${левый || '…'} ${бывший ? '✕' : '⚭'} ${правый || '…'}` : '' });
-      if (левыйЗаписано || правыйЗаписано) метки += пилюля((x1 + x2) / 2, pa.y - 10, `${левый || '…'} ${бывший ? '✕' : '⚭'} ${правый || '…'}`);
+      if (левыйЗаписано || правыйЗаписано) метки += пилюля((x1 + x2) / 2, pa.y - 10, `${левый || '…'} ${бывший ? '✕' : '⚭'} ${правый || '…'}`, [a, b]);
     }
   });
   кузены.forEach(([a, b]) => {
@@ -910,6 +918,7 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
     if (!pa || !pb) return;
     const ax = pa.x + W_УЗЛА / 2, bx = pb.x + W_УЗЛА / 2;
     линии += `<path class="hud-fam-cousin" d="M${f(ax)} ${f(pa.y)}C${f(ax)} ${f(pa.y - 34)} ${f(bx)} ${f(pb.y - 34)} ${f(bx)} ${f(pb.y)}"/>`;
+    полоса(`M${f(ax)} ${f(pa.y)}C${f(ax)} ${f(pa.y - 34)} ${f(bx)} ${f(pb.y - 34)} ${f(bx)} ${f(pb.y)}`, 'data-fe', [a, b]);
   });
 
   // --- Люди ---
@@ -954,7 +963,7 @@ export function buildFamilyTree(nodes, edges, idBase, опции = {}) {
       + `</g>`;
   });
 
-  const svg = `<svg class="hud-fam-svg" viewBox="0 0 ${ширинаХолста} ${высотаХолста}" width="${ширинаХолста}" height="${высотаХолста}" role="img" aria-label="Генеалогическое дерево">${подписиВеток}${линии}${карточки}${метки}</svg>`;
+  const svg = `<svg class="hud-fam-svg" viewBox="0 0 ${ширинаХолста} ${высотаХолста}" width="${ширинаХолста}" height="${высотаХолста}" role="img" aria-label="Генеалогическое дерево">${подписиВеток}${линии}${полосы}${карточки}${метки}</svg>`;
   // Ветки — несвязанные семьи; корни — блоки сверху вниз: супруги вместе,
   // сватья рядом, дети — под ними. Скрытые звенья (неназванные) не попадают.
   const видна = (id) => позиция.has(id) && !люди.get(id).hidden;

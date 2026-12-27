@@ -42,12 +42,12 @@
 .hud-ntc-chip b { min-width: 0; text-align: start; line-height: 1.2; overflow-wrap: break-word; font-weight: 600; }
 .hud-ntc-face {
   flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
-  font-style: normal; font-size: .62em; font-weight: 800; color: #fff;
+  font-style: normal; font-size: max(calc(10px * var(--hud-fs, 1)), .62em); font-weight: 800; color: #fff;
   background: oklch(from color-mix(in srgb, var(--n-acc) 70%, #222) min(l, .52) c h) center / cover no-repeat;
   box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--n-acc) 40%, transparent);
 }
 :is(em, i).hud-ntc-face { color: #fff; } /* мимо цвета курсива Таверны */
-.hud-ntc-one .hud-ntc-face { width: 26px; height: 26px; font-size: .7em; }
+.hud-ntc-one .hud-ntc-face { width: 26px; height: 26px; font-size: max(calc(10px * var(--hud-fs, 1)), .7em); }
 
 /* После броска */
 .hud-ntc.is-rolled { width: 100%; }

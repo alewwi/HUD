@@ -11,13 +11,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.91.25';
-import { getSafeUserName, имяБезПриставки } from './utils.js?v=23.91.25';
-import { применитьСтупени, ступениВкл } from './render/trust-stages.js?v=23.91.25';
-import { namesLikelySame, упомянутВТексте, namePhoneticLatin } from './names.js?v=23.91.25';
-import { parseSceneDate } from './history-analyzer.js?v=23.91.25';
-import { нормаИмени } from './archive-names.js?v=23.91.25';
-import { этоЗаписьИгрока } from './render/diary.js?v=23.91.25';
+import { нужноПолноеИмя } from './korean-names.js?v=23.91.26';
+import { getSafeUserName, имяБезПриставки } from './utils.js?v=23.91.26';
+import { применитьСтупени, ступениВкл } from './render/trust-stages.js?v=23.91.26';
+import { namesLikelySame, упомянутВТексте, namePhoneticLatin } from './names.js?v=23.91.26';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.26';
+import { нормаИмени } from './archive-names.js?v=23.91.26';
+import { этоЗаписьИгрока } from './render/diary.js?v=23.91.26';
 
 const текст = (v) => (v === null || v === undefined ? '' : typeof v === 'string' ? v : Array.isArray(v) ? v.map(текст).join('; ') : typeof v === 'object' ? Object.values(v).map(текст).join('; ') : String(v)).trim();
 const значимо = (s) => !!s && !/^(?:empty|none|null|—|-|n\/a|nc)$/i.test(String(s).trim());

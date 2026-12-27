@@ -13,11 +13,11 @@
 //
 // Текст модели в новую разметку идёт только через escapeHtml.
 
-import { адресДляCss, escapeHtml } from '../utils.js?v=23.91.25';
-import { settings } from '../settings.js?v=23.91.25';
-import { старина, фэнтези, современныйВид, естьПодМагию, магияОблика, блокПодМагию } from '../era.js?v=23.91.25';
-import { преобразитьФэнтези, СЕЛЕКТОРЫ_ФЭНТЕЗИ, кошель } from './era-fantasy.js?v=23.91.25';
-import { английский } from '../i18n.js?v=23.91.25';
+import { адресДляCss, escapeHtml } from '../utils.js?v=23.91.26';
+import { settings } from '../settings.js?v=23.91.26';
+import { старина, фэнтези, современныйВид, естьПодМагию, магияОблика, блокПодМагию } from '../era.js?v=23.91.26';
+import { преобразитьФэнтези, СЕЛЕКТОРЫ_ФЭНТЕЗИ, кошель } from './era-fantasy.js?v=23.91.26';
+import { английский } from '../i18n.js?v=23.91.26';
 
 // Средневековые виды — в старине; фэнтези-слой (era-fantasy.js) — в обоих фэнтези.
 const включено = () => старина() || фэнтези() || естьПодМагию();
@@ -159,7 +159,7 @@ function возраст(idc) {
 // Место: дорожный указатель — откуда (доска назад), где сейчас (вперёд).
 function место(pl) {
   const точки = [...pl.querySelectorAll('li')].map((li) => { const k = (li.querySelector('span') || li).cloneNode(true); k.querySelector('small')?.remove(); return { т: текст(k), здесь: li.classList.contains('is-here') }; });
-  return блок('era era-post', `<i class="pole" aria-hidden="true"></i>${точки.map(т => т.здесь ? `<div class="board here">${э(т.т)}<span>вы здесь</span></div>` : `<div class="board back">${э(т.т)}</div>`).join('')}`);
+  return блок('era era-post', `<i class="pole" aria-hidden="true" style="--n:${точки.length || 1}"></i>${точки.map(т => т.здесь ? `<div class="board here">${э(т.т)}<span>вы здесь</span></div>` : `<div class="board back">${э(т.т)}</div>`).join('')}`);
 }
 
 // Реплики: речевые ленты, как в рукописях.

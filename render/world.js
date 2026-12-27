@@ -7,15 +7,15 @@
 // settings.showComments напрямую из замыкания index.js. Теперь флаг
 // приходит четвёртым аргументом — модуль не знает про глобальные настройки.
 
-import { кнопкаПодсказки } from './erase-button.js?v=23.91.25';
-import { escapeHtml, hudHashSeed, commentInitials, hudHasMeaningfulValue, безБуквицы } from '../utils.js?v=23.91.25';
-import { сПравкой, гдеПравка } from '../edit-mark.js?v=23.91.25';
-import { HUD_AVATAR_COLORS, кружокФото } from '../avatars.js?v=23.91.25';
-import { buildEconomyHTML, buildEventsHTML, buildCityHTML, разборЭкономики, разборАфиши, разборГорода } from './world-city.js?v=23.91.25';
-import { видБлока } from './views.js?v=23.91.25';
-import { settings } from '../settings.js?v=23.91.25';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.25';
-import { разобратьВесть } from './medieval-life.js?v=23.91.25';
+import { кнопкаПодсказки } from './erase-button.js?v=23.91.26';
+import { escapeHtml, hudHashSeed, commentInitials, hudHasMeaningfulValue, безБуквицы } from '../utils.js?v=23.91.26';
+import { сПравкой, гдеПравка } from '../edit-mark.js?v=23.91.26';
+import { HUD_AVATAR_COLORS, кружокФото } from '../avatars.js?v=23.91.26';
+import { buildEconomyHTML, buildEventsHTML, buildCityHTML, разборЭкономики, разборАфиши, разборГорода } from './world-city.js?v=23.91.26';
+import { видБлока } from './views.js?v=23.91.26';
+import { settings } from '../settings.js?v=23.91.26';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.26';
+import { разобратьВесть } from './medieval-life.js?v=23.91.26';
 
 // Заголовки разделов «Мира» по эпохе: в средневековье нет «новостей»,
 // «афиши» и «комментариев Сети» — есть глашатай, ярмарки и пересуды.
@@ -31,10 +31,10 @@ const СРЕДНЕВЕКОВЬЕ = {
   '💬 Комментарии Сети': '💬 Пересуды',
 };
 const З = (заголовок) => (старина() && СРЕДНЕВЕКОВЬЕ[заголовок]) || заголовок;
-import { знакЗодиака } from '../i18n.js?v=23.91.25';
-import { украшен, запасные, созвездие, ЗНАКОВ, знакЛюбой, РОВНЫХ, стихияЗнака, рисунокДня, шар } from './decor-world.js?v=23.91.25';
-import { ЗНАКИ_ЯВЛЕНИЙ, ЯВЛЕНИЯ, ЯВЛЕНИЯ_ПОСЛЕ, ВЕТЕР_СИЛЬНЫЙ } from './decor-sky.js?v=23.91.25';
-import { видНовостей, видСлухов, видЭкономики, видГорода, видПрогноза, видГороскопа, видАфиши, видОбъявлений, видКомментариев } from './world-views.js?v=23.91.25';
+import { знакЗодиака } from '../i18n.js?v=23.91.26';
+import { украшен, запасные, созвездие, ЗНАКОВ, знакЛюбой, РОВНЫХ, стихияЗнака, рисунокДня, шар } from './decor-world.js?v=23.91.26';
+import { ЗНАКИ_ЯВЛЕНИЙ, ЯВЛЕНИЯ, ЯВЛЕНИЯ_ПОСЛЕ, ВЕТЕР_СИЛЬНЫЙ } from './decor-sky.js?v=23.91.26';
+import { видНовостей, видСлухов, видЭкономики, видГорода, видПрогноза, видГороскопа, видАфиши, видОбъявлений, видКомментариев } from './world-views.js?v=23.91.26';
 
 // Вид блока «Мира» из «Кастомизации»: новый — если выбран и собрался,
 // иначе прежний (render/world-views.js).
@@ -276,9 +276,8 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
     });
     html += вМире('forecastView', вид => видПрогноза(ячейки, вид, З('🌦️ Прогноз погоды'), W_ICONS), () => {
       let h = `<div class="hud-world-section hud-world-section-forecast" title="Нажмите для анимации"><div class="hud-world-title">${З('🌦️ Прогноз погоды')}</div><div class="hud-forecast-row">`;
-      const notes = [];
+      // Заметка — в карточке своего времени: «скользко» должно быть видно, когда.
       ячейки.forEach(f => {
-        if (f.note) notes.push(f.note);
         // data-w говорит CSS, какую погоду разыгрывать в ячейке, а --t
         // задаёт цвет шкалы под числом. Оба эффекта спят до касания.
         const styleAttr = f.warmth === null ? '' : ` style="--t:${f.warmth.toFixed(2)}"`;
@@ -287,11 +286,10 @@ export function buildWorldHTML(worldData, uid, isChecked, showComments, подГ
         <span class="hud-forecast-icon w-${f.icon}">${W_ICONS[f.явление] || W_ICONS[f.icon]}</span>
         ${f.temp ? `<span class="hud-forecast-temp">${escapeHtml(f.temp)}</span><span class="hud-fc-bar" aria-hidden="true"></span>` : ''}
         <span class="hud-forecast-desc">${escapeHtml(f.weather || f.label)}</span>
+        ${f.note && f.note.trim().toLowerCase() !== String(f.weather || f.label).trim().toLowerCase() ? `<span class="hud-forecast-note">${escapeHtml(f.note)}</span>` : ''}
       </div>`;
       });
-      h += `</div>`;
-      if (notes.length) h += `<div class="hud-forecast-note">${escapeHtml(notes.join(' · '))}</div>`;
-      return h + `</div>`;
+      return h + `</div></div>`;
     });
   }
 

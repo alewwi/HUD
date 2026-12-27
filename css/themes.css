@@ -247,16 +247,15 @@
 :root.hud-scheme-light.hud-glass-iridescent {
   --glass-sheen: linear-gradient(118deg, rgba(255,120,195,.24), rgba(150,120,255,.17) 34%, rgba(60,190,245,.22) 66%, rgba(120,230,170,.17));
 }
-/* Плашки, которые остаются тёмными и на светлой теме (граф связей, тёмные
-   листы старины — тот же список в medieval-views.css, лунное
+/* Плашки, которые остаются тёмными и на светлой теме (граф связей, лунное
    приглашение): подписи на них светлые, и белый блик светлой темы их топил.
    Стекло здесь — как на тёмных темах. */
-:root.hud-scheme-light.hud-glass-frosted :is(.hud-rel-shell, .hud-vp-moon, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover, .hud-mv :is(.c-lunar-wheel, .c-candle-note, .c-folded-letters, .c-mail-chest, .c-sealed-charter, .c-town-register, .c-tied-tags, .c-memory-locket, .m-factions, .m-comments, .m-city, .m-meanwhile, .arc-sheet, .arc-roots, .tavern-board)) {
+:root.hud-scheme-light.hud-glass-frosted :is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover) {
   --glass-sheen: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.04));
   --glass-plate: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 22px rgba(255,255,255,.045);
   --glass-chip: inset 0 0 14px rgba(255,255,255,.06);
 }
-:root.hud-scheme-light.hud-glass-liquid :is(.hud-rel-shell, .hud-vp-moon, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover, .hud-mv :is(.c-lunar-wheel, .c-candle-note, .c-folded-letters, .c-mail-chest, .c-sealed-charter, .c-town-register, .c-tied-tags, .c-memory-locket, .m-factions, .m-comments, .m-city, .m-meanwhile, .arc-sheet, .arc-roots, .tavern-board)) {
+:root.hud-scheme-light.hud-glass-liquid :is(.hud-rel-shell, .hud-v-expo.is-mask, .hud-f-exp.is-split .real, .ed-cipher, .ed-tavern, .ed-booth .lower, .ed-spy .cover) {
   --glass-sheen: radial-gradient(70% 46px at 26% 0, rgba(255,255,255,.2), transparent 100%), linear-gradient(0deg, rgba(255,255,255,.085), transparent 34px);
   --glass-plate: inset 0 1.5px 2px rgba(255,255,255,.42), inset 0 -1.5px 2px rgba(255,255,255,.14), inset 5px 0 9px -5px rgba(255,255,255,.26), inset -5px 0 9px -5px rgba(255,255,255,.16), 0 5px 12px -4px rgba(0,0,0,.45);
   --glass-chip: inset 0 1.5px 2px rgba(255,255,255,.3), inset 0 -4px 7px -3px rgba(255,255,255,.16), 0 3px 7px -3px rgba(0,0,0,.4);
@@ -1040,8 +1039,8 @@
 }
 .hud-call-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
 .hud-call-body b { font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 700; }
-.hud-call-body small { font-size: calc(10px * var(--hud-fs, 1)); opacity: 1; }
-.hud-call-time { font-size: calc(10px * var(--hud-fs, 1)); opacity: 1; white-space: nowrap; }
+.hud-call-body small { font-size: calc(11px * var(--hud-fs, 1)); opacity: 1; }
+.hud-call-time { font-size: calc(11px * var(--hud-fs, 1)); opacity: 1; white-space: nowrap; }
 
 /* Кружок со значком звонка. Сама трубка и стрелка — SVG (см. G_ICONS):
    уголками из border-ов трубка не рисуется, получается кривой крючок. */
@@ -1096,7 +1095,7 @@
 .hud-remember {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
   padding: 1px 4px; border-radius: 6px; cursor: pointer;
-  font-weight: 600; font-size: calc(9px * var(--hud-fs, 1)); line-height: 1.5; font-family: inherit;
+  font-weight: 600; font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.5; font-family: inherit;
   letter-spacing: .02em;
   color: var(--hud-text-muted, rgba(226,232,240,.55));
   background: transparent; border: 0;

@@ -82,7 +82,7 @@ small.hud-fam-legit { display: block; font-style: italic; font-size: .78em; colo
    [давность] Откуда. Весть принёс: кто — одной строкой с воздухом между частями. */
 .hud-news-from { --nf: color-mix(in srgb, var(--hud-accent, #c58a3c) 62%, #b98a3e);
   display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 6px 0 10px; min-width: 0;
-  font-family: inherit; font-size: .8rem; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; }
+  font-family: inherit; font-size: calc(12.8px * var(--hud-fs, 1)); font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; }
 .hud-news-pill { flex: none; display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; white-space: nowrap;
   font-size: .9em; font-weight: 700; letter-spacing: .02em; font-variant-numeric: tabular-nums;
   color: color-mix(in srgb, var(--nf) 30%, var(--ink-hi, #fff));

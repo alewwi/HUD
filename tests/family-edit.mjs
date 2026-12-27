@@ -116,5 +116,19 @@ const отложено = записьДерева();
 ошибка = false;
 try { await отложено(хранить(д)); } catch { ошибка = true; }
 проверить('защита при смене чата', ошибка && !правкиДерева().связи.length);
+// Редактор на дереве: у людей и линий есть адреса, пустое место — новый человек.
+{
+  const { цельВДереве, последний } = await import('../family-edit-ui.js');
+  const { сЧерновиком } = await import('../render/family-asks.js');
+  const html = buildFamilyTree(ч, р, 'e', { редактор: {} }).svg;
+  проверить('дерево: линии и подписи знают, чьи они', /class="hud-fam-hit[^"]*"[^>]*data-fe=|data-fe="[^"]+"[^>]*class="hud-fam-hit/.test(html) && /class="hud-fam-kin"><rect[^>]*data-fe="/.test(html));
+  const т = (есть) => ({ closest: (с) => { for (const [ключ, у] of Object.entries(есть)) if (с.includes(ключ)) return { dataset: у, classList: { contains: () => false }, matches: () => true, getAttribute: (а) => у[а] ?? null, querySelector: () => null, closest: () => null }; return null; } });
+  const граф = { querySelector: () => null, querySelectorAll: () => [], contains: () => true };
+  let ц; try { ц = цельВДереве(т({ '.hud-fam-node': { nodeName: 'Маша', nodeId: 'Маша' } }), граф); } catch (е) { ц = { ошибка: е.message }; }
+  проверить('дерево: нажали на человека — его правка', ц?.человек === 'Маша' || JSON.stringify(ц).includes('Маша'));
+  проверить('последний: пустая память не роняет', !последний());
+  const снято = сЧерновиком({ люди: ['Глеб'], связи: [] }, () => JSON.stringify(правкиДерева()));
+  проверить('черновик виден только пока рисуем', /Глеб/.test(снято) && !/Глеб/.test(JSON.stringify(правкиДерева())));
+}
 console.log(`\nпроверок: ${всего}, провалов: ${провалов}`);
 process.exitCode = провалов ? 1 : 0;

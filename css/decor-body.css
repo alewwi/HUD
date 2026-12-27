@@ -31,7 +31,7 @@
 .hud-knw-line > .hud-cap-more { flex: 0 0 auto; }
 /* Стиль имён (span, small) задевал и кнопку «Ещё»: стрелка падала на вторую строку. */
 .hud-knw-line > .hud-cap-more:not(.is-open) .to-more, .hud-knw-line > .hud-cap-more.is-open .to-less { display: inline; font-size: inherit; line-height: inherit; }
-.hud-knw-line > .hud-cap-more small { font-size: .92em; color: inherit; }
+.hud-knw-line > .hud-cap-more small { font-size: max(calc(11px * var(--hud-fs, 1)), .92em); color: inherit; }
 .hud-knw-line > .hud-knw-gap:has(+ .is-cap-hid) { display: none; }
 .hud-knw-line li span { display: block; overflow: visible; -webkit-line-clamp: none; }
 @media (max-width: 480px) { .hud-cycle .hud-cycle-tips { padding: 8px 6px; } .hud-cycle .hud-cycle-tips li { grid-template-columns: 13px minmax(0, 1fr); gap: 5px; letter-spacing: -.01em; } }
@@ -40,19 +40,24 @@
 .hud-cyc.v-moon { position: relative; gap: 12px 16px; }
 .hud-cyc.v-moon .hud-cyc-moon { width: 138px; height: 138px; overflow: visible; }
 .hud-cyc-moon .m-aura { fill: none; stroke: var(--cyc-ovulation); stroke-width: 7; stroke-opacity: .16; }
-.hud-cyc-moon .m-sea { fill: color-mix(in oklab, var(--cyc-menstrual) 78%, #000); fill-opacity: .26; }
-.hud-cyc-moon .m-crater { fill: color-mix(in oklab, var(--cyc-menstrual) 82%, #000); fill-opacity: .3; stroke: #fff; stroke-opacity: .34; stroke-width: .7; }
-.hud-cyc-moon .m-glint { fill: none; stroke: #fff; stroke-opacity: .5; stroke-width: 1.8; stroke-linecap: round; }
+/* Настоящая луна: жемчужная, с лёгким оттенком темы. */
+.hud-cyc-moon { --mn-1: color-mix(in oklab, var(--cyc-a) 5%, #fffaf0); --mn-2: color-mix(in oklab, var(--cyc-a) 12%, #ded6d2); --mn-3: color-mix(in oklab, var(--cyc-a) 24%, #a59da6); --mn-sea: color-mix(in oklab, var(--cyc-a) 20%, #827c8c); --mn-dark: color-mix(in oklab, var(--cyc-a) 16%, #17111a); }
+.hud-cyc-moon .m-c1 { stop-color: var(--mn-1); } .hud-cyc-moon .m-c2 { stop-color: var(--mn-2); } .hud-cyc-moon .m-c3 { stop-color: var(--mn-3); } .hud-cyc-moon .m-limb { stop-opacity: .42; }
+.hud-cyc-moon .m-sea { fill: var(--mn-sea); fill-opacity: .5; }
+.hud-cyc-moon .m-sea.is-soft { fill-opacity: .1; stroke: var(--mn-sea); stroke-opacity: .2; stroke-width: 5; stroke-linejoin: round; }
+.hud-cyc-moon .m-ray { fill: none; stroke: #fffdf6; stroke-opacity: .34; stroke-width: 1.1; stroke-linecap: round; }
+.hud-cyc-moon .m-crater { fill: var(--mn-sea); fill-opacity: .72; }
+.hud-cyc-moon .m-edge { fill: none; stroke: #fffdf6; stroke-width: 1; stroke-linecap: round; }
+.hud-cyc-moon .m-shadow { fill: var(--mn-dark); } .hud-cyc-moon .m-shadow.s0 { fill-opacity: .34; } .hud-cyc-moon .m-shadow.s1 { fill-opacity: .46; } .hud-cyc-moon .m-shadow.s2 { fill-opacity: .62; }
 .hud-cyc-moon .m-star { fill: color-mix(in oklab, var(--cyc-ovulation) 55%, var(--hud-text, #fff)); transform-box: fill-box; transform-origin: center; }
 .hud-cyc-moon .m-rim { stroke-opacity: .7; }
-.hud-cyc-moon .m-day { font-family: var(--hud-font-title, Georgia, serif); font-size: calc(26px * var(--hud-fs, 1)); paint-order: stroke; stroke: var(--cyc-shadow); stroke-width: 4px; stroke-linejoin: round; }
-.hud-cyc-moon .m-sub { font-family: inherit; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 600; fill: var(--hud-text, #fff); paint-order: stroke; stroke: var(--cyc-shadow); stroke-width: 3.4px; stroke-linejoin: round; }
-/* Светлая тема: луна светлая, как днём, — тень и моря чуть темнее неё, цифры тёмные. */
-:is(.hud-scheme-light, .hud-kinds-light) .hud-cyc.v-moon { --moon-1: #fff; --moon-2: color-mix(in oklab, var(--cyc-a) 26%, #fff); --moon-t: color-mix(in oklab, var(--cyc-a) 42%, #cbbcc6); }
-:is(.hud-scheme-light, .hud-kinds-light) .hud-cyc-moon .m-shadow { fill: var(--moon-t); fill-opacity: .62; }
-:is(.hud-scheme-light, .hud-kinds-light) .hud-cyc-moon .m-sea { fill: color-mix(in oklab, var(--cyc-a) 40%, #d8c8d2); fill-opacity: .42; }
-:is(.hud-scheme-light, .hud-kinds-light) .hud-cyc-moon .m-crater { fill: color-mix(in oklab, var(--cyc-a) 46%, #cdbbc7); fill-opacity: .5; stroke-opacity: .9; }
-:is(.hud-scheme-light, .hud-kinds-light) .hud-cyc-moon :is(.m-day, .m-sub) { fill: var(--hud-text-on-light, #2a1620); stroke: rgba(255, 255, 255, .85); }
+/* День цикла — рядом с диском, а не поверх него. */
+.v-moon .m-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; margin: 0; line-height: 1.05; color: color-mix(in srgb, currentColor 82%, var(--hud-grey, #8a8690)); font-size: calc(13px * var(--hud-fs, 1)); }
+.v-moon .m-date b { font: 700 calc(32px * var(--hud-fs, 1))/1 var(--hud-font-title, Georgia, serif); font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--cyc-a) 26%, var(--hud-text, #fff)); }
+/* Светлая тема: диск светлый весь — и освещённая часть, и тень фазы. */
+:is(.hud-scheme-light, .hud-kinds-light) .hud-cyc-moon { --mn-1: #fff; --mn-2: color-mix(in oklab, var(--cyc-a) 5%, #fbf8f4); --mn-3: color-mix(in oklab, var(--cyc-a) 18%, #e6dfe2); --mn-sea: color-mix(in oklab, var(--cyc-a) 22%, #c9c1cb); --mn-dark: color-mix(in oklab, var(--cyc-a) 34%, #b9adb9); }
+:is(.hud-scheme-light, .hud-kinds-light) .hud-cyc-moon .m-limb { stop-opacity: .1; }
+:is(.hud-scheme-light, .hud-kinds-light) .hud-cyc-moon .m-shadow.s2 { fill-opacity: .3; }
 :is(.hud-scheme-light, .hud-kinds-light) .hud-dcb-luna .f { fill: color-mix(in oklab, var(--cyc-a) 24%, #fff); stroke: var(--cyc-ovulation); stroke-width: .8; }
 /* Дни кольцом: прожитые — полные, впереди — колечки, фертильные — с ободком. */
 .hud-cyc-moon circle.is-ahead { fill-opacity: .3; stroke: var(--cyc-ovulation); stroke-width: .7; stroke-opacity: .65; }
@@ -144,10 +149,6 @@
 .hud-prg .hud-kick .hud-kick-text { flex: 1 1 112px; }
 .hud-prg .hud-prg-next::before { content: ''; position: absolute; left: 3px; top: .45em; width: 7px; height: 7px; border-radius: 1.5px; rotate: 45deg; box-shadow: 0 0 0 1.5px var(--prg-3); }
 .hud-prg .hud-prg-next::after { content: ''; position: absolute; left: 5.5px; top: -8px; height: 9px; border-left: 1.5px dotted color-mix(in srgb, var(--prg-3) 70%, transparent); }
-/* Строки «Отец», «Симптомы»: в узкой карточке значение под подписью, а не столбиком. */
-.hud-prg .hud-prg-row { display: flex; flex-wrap: wrap; gap: 1px 10px; }
-.hud-prg .hud-prg-row > span { flex: 0 1 108px; }
-.hud-prg .hud-prg-row > p { flex: 1 1 112px; min-width: 0; overflow-wrap: break-word; }
 /* Плашки осмотров и угрозы: на узкой карточке слово целиком. */
 .hud-prg .hud-note-body b { overflow-wrap: break-word; hyphens: manual; }
 @media (max-width: 600px) {
@@ -242,6 +243,7 @@
 .hud-sclock.is-chips .hud-sclock-dur .hud-v-medal::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(var(--v-acc) 0 var(--span, 100%), color-mix(in srgb, var(--v-acc) 22%, transparent) 0);
   -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); opacity: 1; }
 .hud-sclock.is-chips .hud-sclock-dur b { white-space: nowrap; font-family: var(--hud-font-title, inherit); font-size: calc(15px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; }
+.hud-sclock .hud-sclock-chip > em { color: inherit; }
 .hud-sclock.is-chips .hud-sclock-chip { flex-wrap: wrap; gap: 0 7px; padding: 0 10px 0 6px; border-radius: 9px; border-color: color-mix(in srgb, var(--sc) 45%, transparent); font-size: calc(12px * var(--hud-fs, 1));
   background: var(--glass-sheen, none), linear-gradient(90deg, color-mix(in srgb, var(--sc) 24%, transparent), color-mix(in srgb, var(--sc) 8%, transparent)), var(--hud-nest, transparent); }
 .hud-sclock.is-chips .hud-sclock-chip > * { margin-block: 5px; }
@@ -275,7 +277,7 @@
 /* =============================================================================
    ДНЕВНИК ТЕЛА · ПОЦЕЛУЙ — почтовая бумага цвета темы
    ============================================================================= */
-.hud-jv-kiss { --ks-a: calc(34% + var(--hud-card-inner-alpha, 15%) * .5); --ks-acc: var(--hud-accent, #d96a8a);
+.hud-jv-kiss { --ks-a: calc(12% + var(--hud-card-inner-alpha, 15%) * .5); --ks-acc: var(--hud-accent, #d96a8a);
   --ks-pa: color-mix(in srgb, var(--ks-acc) 20%, var(--hud-card-inner-color, #21151a)); --ks-pb: color-mix(in srgb, var(--ks-acc) 24%, var(--hud-card-inner-color, #171014)); --ks-ink: var(--hud-text-on-dark, #f3e6ea); --ks-name: color-mix(in srgb, var(--ks-acc) 42%, #fff); --ks-soft: color-mix(in srgb, var(--ks-acc) 34%, #d8ccd0); --ks-fold: color-mix(in srgb, var(--ks-acc) 38%, #2b1c22); --ks-glow: color-mix(in srgb, var(--ks-acc) 16%, transparent); }
 :root.hud-scheme-light .hud-jv-kiss { --ks-a: calc(62% + var(--hud-card-inner-alpha, 15%) * .3); --ks-pa: color-mix(in srgb, var(--ks-acc) 5%, #fffaf7); --ks-pb: color-mix(in srgb, var(--ks-acc) 13%, #fbf1ec); --ks-ink: var(--hud-text-on-light, #33202a); --ks-name: color-mix(in srgb, var(--ks-acc) 45%, #2a0f18); --ks-soft: color-mix(in srgb, var(--ks-acc) 30%, #4d3a42); --ks-fold: color-mix(in srgb, var(--ks-acc) 26%, #efdcd6); }
 .hud-jv-kiss .hud-jv-ks-note { padding: 18px 18px 16px; border-radius: 5px 5px 16px 5px;

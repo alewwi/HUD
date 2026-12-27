@@ -48,8 +48,8 @@
   box-shadow: 0 12px 22px -12px rgba(0,0,0,.85), inset 0 0 36px rgba(120,90,40,.14);
 }
 .hud-wv.is-front .mast { text-align: center; border-bottom: 3px double var(--ink); padding-bottom: 6px; margin-bottom: 10px; }
-.hud-wv.is-front .mast small { display: block; font-size: .6em; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); padding-bottom: 4px; margin-bottom: 4px; }
-.hud-wv.is-front .mast .rule { display: flex; justify-content: space-between; margin-top: 4px; font: italic .56em/1 Georgia, serif; color: var(--soft); }
+.hud-wv.is-front .mast small { display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .6em); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); padding-bottom: 4px; margin-bottom: 4px; }
+.hud-wv.is-front .mast .rule { display: flex; justify-content: space-between; margin-top: 4px; font: italic max(calc(11px * var(--hud-fs, 1)), .56em)/1 Georgia, serif; color: var(--soft); }
 .hud-wv.is-front .mast .rule i { font-style: italic; color: inherit; }
 .hud-wv.is-front .mast b { display: block; font: 400 2em/1.05 'Old English Text MT', 'UnifrakturMaguntia', 'Times New Roman', serif; letter-spacing: .01em; }
 .hud-wv.is-front .lead h4 { font: 800 1.3em/1.15 Georgia, serif; margin-bottom: 6px; }
@@ -57,7 +57,7 @@
 .hud-wv.is-front .lead p::first-letter { float: left; font: 700 3em/.8 Georgia, serif; margin: 4px 6px 0 0; color: color-mix(in oklab, #c0392b 62%, var(--ink)); }
 .hud-wv.is-front .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 18px; margin-top: 10px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); }
 .hud-wv.is-front .story h4 { font: 700 1em/1.2 Georgia, serif; margin-bottom: 3px; }
-.hud-wv.is-front .story p { font-size: .84em; line-height: 1.4; color: var(--soft); text-align: justify; hyphens: auto; }
+.hud-wv.is-front .story p { font-size: max(calc(11px * var(--hud-fs, 1)), .84em); line-height: 1.4; color: var(--soft); text-align: justify; hyphens: auto; }
 /* Колонка заметки уже 340px — без русских переносов выключка по ширине даёт дыры
    между словами («Синоптики    обещают»), даже когда сама карточка широкая. */
 .hud-wv.is-front .story { container-type: inline-size; }
@@ -146,7 +146,7 @@
 }
 .hud-wv.is-radio .scale { position: absolute; left: 4%; right: 4%; top: 0; bottom: 0;
   background: repeating-linear-gradient(90deg, rgba(255,205,130,.55) 0 1px, transparent 1px 4%) bottom / 100% 12px no-repeat; }
-.hud-wv.is-radio .scale s { position: absolute; left: var(--x); top: 6px; transform: translateX(-50%); text-decoration: none; font: 700 .64em/1 ui-monospace, Consolas, monospace; color: #ffcf7a; text-shadow: 0 0 6px rgba(255,176,60,.8) !important; }
+.hud-wv.is-radio .scale s { position: absolute; left: var(--x); top: 6px; transform: translateX(-50%); text-decoration: none; font: 700 max(calc(10px * var(--hud-fs, 1)), .64em)/1 ui-monospace, Consolas, monospace; color: #ffcf7a; text-shadow: 0 0 6px rgba(255,176,60,.8) !important; }
 .hud-wv.is-radio .mark { position: absolute; left: calc(4% + var(--x) * .92); bottom: 14px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: rgba(255,207,122,.45); }
 .hud-wv.is-radio .mark.is-on { background: #ffdf9a; box-shadow: 0 0 8px #ffb03c; }
 .hud-wv.is-radio .needle { position: absolute; top: 3px; bottom: 3px; left: calc(4% + var(--x) * .92); width: 2px; margin-left: -1px; border-radius: 2px; background: #ff3b2f; box-shadow: 0 0 8px rgba(255,59,47,.9); transition: left .8s cubic-bezier(.3,.8,.3,1); }
@@ -161,9 +161,9 @@
 .hud-wv.is-radio .waves li { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; padding: 7px 9px; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid color-mix(in srgb, #ffb03c 14%, transparent); }
 .hud-wv.is-radio .waves li.is-on { border-color: color-mix(in srgb, #ffb03c 45%, transparent); box-shadow: 0 0 14px -6px #ffb03c; }
 .hud-wv.is-radio .mhz { font: 800 1em/1.1 ui-monospace, Consolas, monospace; color: #ffcf7a; text-shadow: 0 0 8px rgba(255,176,60,.6) !important; }
-.hud-wv.is-radio .mhz small { display: block; font-size: .62em; letter-spacing: .2em; opacity: 1; }
+.hud-wv.is-radio .mhz small { display: block; font-size: max(calc(10px * var(--hud-fs, 1)), .62em); letter-spacing: .2em; opacity: 1; }
 .hud-wv.is-radio .waves b { display: block; font-size: .9em; line-height: 1.3; }
-.hud-wv.is-radio .waves p { font-size: .84em; color: var(--v-ink-soft); margin-top: 3px; }
+.hud-wv.is-radio .waves p { font-size: max(calc(11px * var(--hud-fs, 1)), .84em); color: var(--v-ink-soft); margin-top: 3px; }
 
 @container (max-width: 300px) {
   .hud-wv.is-radio .scale s:nth-child(even) { display: none; }
@@ -194,7 +194,7 @@
 .hud-wv.is-whisper .w.is-set .tx { -webkit-mask: none; mask: none; }
 @keyframes hud-wv-emerge { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
 @media (prefers-reduced-motion: reduce) { .hud-wv.is-whisper :is(.tx, .mist i, .pair .s) { animation: none; } }
-.hud-wv.is-whisper .hush { display: flex; align-items: center; gap: 6px 10px;font-size: .74em; font-style: italic; letter-spacing: .18em; color: var(--v-ink-soft); }
+.hud-wv.is-whisper .hush { display: flex; align-items: center; gap: 6px 10px;font-size: max(calc(11px * var(--hud-fs, 1)), .74em); font-style: italic; letter-spacing: .18em; color: var(--v-ink-soft); }
 .hud-wv.is-whisper .w {
   position: relative; isolation: isolate; max-width: 90%; padding: 9px 13px; border-radius: 18px 18px 18px 5px;
   font-style: italic; letter-spacing: .02em; color: color-mix(in srgb, var(--hud-text, #eee) 94%, var(--hud-grey, #8a8690));
@@ -234,7 +234,7 @@
 .hud-wv.is-chain .node { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--hud-text-on-dark, #fff); background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--v-acc) 70%, #fff), color-mix(in srgb, var(--v-acc) 80%, #000)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-acc) 20%, transparent), 0 4px 8px rgba(0,0,0,.4); }
 .hud-wv.is-chain .node .hud-v-ico { width: 16px; height: 16px; }
 .hud-wv.is-chain li > div { padding: 7px 11px 8px; border-radius: 12px; background: var(--v-surf); border: 1px solid var(--v-line); }
-.hud-wv.is-chain small { display: block; font-size: .64em; letter-spacing: .14em; text-transform: uppercase; color: var(--v-ink-soft); margin-bottom: 2px; }
+.hud-wv.is-chain small { display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .64em); letter-spacing: .14em; text-transform: uppercase; color: var(--v-ink-soft); margin-bottom: 2px; }
 .hud-wv.is-chain p { font-size: .9em; }
 
 /* --- Экономика: биржевое табло ------------------------------------------- */
@@ -246,12 +246,12 @@
 }
 .hud-wv.is-board .led::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
 .hud-wv.is-board .hd, .hud-wv.is-board .tk { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 12px; align-items: baseline; }
-.hud-wv.is-board .hd { font-size: .6em; letter-spacing: .2em; text-transform: uppercase; color: #7a6532; border-bottom: 1px dashed #3a3020; padding-bottom: 4px; }
+.hud-wv.is-board .hd { font-size: max(calc(11px * var(--hud-fs, 1)), .6em); letter-spacing: .2em; text-transform: uppercase; color: #7a6532; border-bottom: 1px dashed #3a3020; padding-bottom: 4px; }
 .hud-wv.is-board .tk { padding: 5px 0; border-bottom: 1px solid #15181b; }
 .hud-wv.is-board .tk:last-child { border-bottom: 0; }
-.hud-wv.is-board .nm { font-size: .8em; letter-spacing: .05em; text-transform: uppercase; color: #ffcf66; text-shadow: 0 0 6px rgba(255,176,0,.5) !important; }
+.hud-wv.is-board .nm { font-size: max(calc(11px * var(--hud-fs, 1)), .8em); letter-spacing: .05em; text-transform: uppercase; color: #ffcf66; text-shadow: 0 0 6px rgba(255,176,0,.5) !important; }
 .hud-wv.is-board .tk b { color: #fff3c4; text-shadow: 0 0 6px rgba(255,220,140,.5) !important; white-space: nowrap; }
-.hud-wv.is-board .tk em { max-width: 14em; font-style: normal; font-size: .82em; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.hud-wv.is-board .tk em { max-width: 14em; font-style: normal; font-size: max(calc(11px * var(--hud-fs, 1)), .82em); font-weight: 700; text-align: right; overflow-wrap: anywhere; }
 .hud-wv.is-board .is-up em { color: #3dff8a; text-shadow: 0 0 6px rgba(61,255,138,.6) !important; }
 .hud-wv.is-board .is-down em { color: #ff4d4d; text-shadow: 0 0 6px rgba(255,77,77,.6) !important; }
 .hud-wv.is-board .is-flat em { color: var(--hud-muted-on-dark, #9aa3ad); }
@@ -277,17 +277,17 @@
 .hud-wv.is-tiles .face.back { justify-content: center; padding: 9px 10px; transform: rotateY(180deg); background: linear-gradient(160deg, color-mix(in srgb, var(--tc) 24%, rgba(0,0,0,.3)), rgba(0,0,0,.4)); border-color: color-mix(in srgb, var(--tc) 45%, transparent); }
 .hud-wv.is-tiles .tile.is-flipped .front { transform: rotateY(-180deg); }
 .hud-wv.is-tiles .tile.is-flipped .back { transform: rotateY(0); }
-.hud-wv.is-tiles .back small { font-size: .68em; color: var(--v-ink-soft); }
+.hud-wv.is-tiles .back small { font-size: max(calc(11px * var(--hud-fs, 1)), .68em); color: var(--v-ink-soft); }
 .hud-wv.is-tiles .back strong { font-size: .95em; color: color-mix(in srgb, var(--tc) 55%, var(--ink-hi, #fff)); }
-.hud-wv.is-tiles .back p { font-size: .8em; line-height: 1.3; overflow-wrap: anywhere; }
-.hud-wv.is-tiles .back span { margin-top: 2px; font-size: .74em; font-weight: 700; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
+.hud-wv.is-tiles .back p { font-size: max(calc(11px * var(--hud-fs, 1)), .8em); line-height: 1.3; overflow-wrap: anywhere; }
+.hud-wv.is-tiles .back span { margin-top: 2px; font-size: max(calc(11px * var(--hud-fs, 1)), .74em); font-weight: 700; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 @media (hover: hover) and (pointer: fine) { .hud-wv.is-tiles .tile:hover .face { border-color: color-mix(in srgb, var(--tc) 50%, transparent); } }
 .hud-wv.is-tiles .tile.is-up { --tc: #3ccf9a; } .hud-wv.is-tiles .tile.is-down { --tc: #ff7a7a; }
 /* Без изменения — серым: акцент темы бывает красным и читался как падение. */
 .hud-wv.is-tiles .tile.is-flat { --tc: #98a1ab; }
-.hud-wv.is-tiles .nm { font-size: .74em; line-height: 1.25; color: var(--v-ink-soft); }
+.hud-wv.is-tiles .nm { font-size: max(calc(11px * var(--hud-fs, 1)), .74em); line-height: 1.25; color: var(--v-ink-soft); }
 .hud-wv.is-tiles .tile b { font-size: 1.22em; font-weight: 800; line-height: 1.15; color: color-mix(in srgb, var(--tc) 25%, var(--ink-hi, #fff)); }
-.hud-wv.is-tiles .tile em { align-self: flex-start; max-width: 100%; overflow-wrap: anywhere; border-radius: 8px !important; font-style: normal; font-size: .7em; font-weight: 700; padding: 1px 7px; border-radius: var(--hud-r-chip); background: color-mix(in srgb, var(--tc) 20%, transparent); color: color-mix(in srgb, var(--tc) 65%, var(--ink-hi, #fff)); }
+.hud-wv.is-tiles .tile em { align-self: flex-start; max-width: 100%; overflow-wrap: anywhere; border-radius: 8px !important; font-style: normal; font-size: max(calc(11px * var(--hud-fs, 1)), .7em); font-weight: 700; padding: 1px 7px; border-radius: var(--hud-r-chip); background: color-mix(in srgb, var(--tc) 20%, transparent); color: color-mix(in srgb, var(--tc) 65%, var(--ink-hi, #fff)); }
 .hud-wv.is-tiles .spark { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 26px; }
 .hud-wv.is-tiles .spark .ln { fill: none; stroke: var(--tc); stroke-width: 1.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--tc) 60%, transparent)); }
 
@@ -297,7 +297,7 @@
   background: linear-gradient(180deg, #0d1513, #070b0a); border: 1px solid #1d2b27;
   box-shadow: inset 0 0 22px rgba(60,255,170,.06), 0 10px 20px -12px #000;
 }
-.hud-wv.is-dispatch .hd { display: flex; align-items: center; gap: 8px; font-size: .62em; letter-spacing: .22em; text-transform: uppercase; color: #4fbf91; border-bottom: 1px solid #16302a; padding-bottom: 6px; }
+.hud-wv.is-dispatch .hd { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; font-size: max(calc(11px * var(--hud-fs, 1)), .62em); letter-spacing: .06em; text-transform: uppercase; color: #4fbf91; border-bottom: 1px solid #16302a; padding-bottom: 6px; }
 .hud-wv.is-dispatch .wave { display: inline-flex; align-items: center; gap: 2px; height: 12px; }
 .hud-wv.is-dispatch .wave i { width: 2px; height: 5px; border-radius: 1px; background: #4fbf91; }
 .hud-wv.is-dispatch .wave i:nth-child(2) { height: 10px; } .hud-wv.is-dispatch .wave i:nth-child(3) { height: 7px; } .hud-wv.is-dispatch .wave i:nth-child(4) { height: 12px; }
@@ -313,9 +313,9 @@
 .hud-wv-city.is-dispatch:is(.fx-active, .fx-hold) .is-hi .led { animation: hud-wv-blink .8s steps(2) infinite; }
 @media not all and (hover: hover) and (pointer: fine) { .hud-wv-city.is-dispatch.fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .is-hi .led { animation-play-state: paused !important; } }
 @media (hover: hover) and (pointer: fine) { .hud-wv-city.is-dispatch.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .is-hi .led { animation-play-state: paused !important; } }
-.hud-wv.is-dispatch .ch { font-size: .64em; padding: 0 5px; border: 1px solid #1f4a3c; border-radius: 4px; color: #6fdcae; }
-.hud-wv.is-dispatch .call b { min-width: 0; font-size: .72em; letter-spacing: .12em; text-transform: uppercase; color: var(--hud-text-on-dark, #d8fff0); text-shadow: 0 0 6px rgba(80,255,180,.35) !important; overflow-wrap: anywhere; }
-.hud-wv.is-dispatch .call p { grid-column: 2 / -1; font-size: .84em; line-height: 1.4; color: var(--hud-text-on-dark, #a9d9c4); }
+.hud-wv.is-dispatch .ch { font-size: max(calc(10px * var(--hud-fs, 1)), .64em); padding: 0 5px; border: 1px solid #1f4a3c; border-radius: 4px; color: #6fdcae; }
+.hud-wv.is-dispatch .call b { min-width: 0; font-size: max(calc(11px * var(--hud-fs, 1)), .72em); letter-spacing: .03em; text-transform: uppercase; color: var(--hud-text-on-dark, #d8fff0); text-shadow: 0 0 6px rgba(80,255,180,.35) !important; overflow-wrap: anywhere; }
+.hud-wv.is-dispatch .call p { grid-column: 2 / -1; font-size: max(calc(11px * var(--hud-fs, 1)), .84em); line-height: 1.4; color: var(--hud-text-on-dark, #a9d9c4); }
 
 /* --- Прогноз: небо суток ------------------------------------------------- */
 .hud-wv.is-sky .sky { position: relative; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 20px -12px #000, inset 0 0 0 1px rgba(255,255,255,.12); }
@@ -330,11 +330,11 @@
 .hud-wv-fc .w-fog::before { background: linear-gradient(180deg, rgba(225,228,235,.25), rgba(225,228,235,.6)); }
 .hud-wv-fc .w-snow::before { background: radial-gradient(1.5px 1.5px at 15% 30%, #fff, transparent), radial-gradient(1.5px 1.5px at 60% 20%, #fff, transparent), radial-gradient(1.5px 1.5px at 40% 70%, #fff, transparent), radial-gradient(1.5px 1.5px at 80% 60%, #fff, transparent), linear-gradient(180deg, rgba(200,215,235,.4), rgba(200,215,235,.1)); }
 .hud-wv.is-sky .band > * { position: relative; z-index: 1; }
-.hud-wv.is-sky .pd { font-size: .64em; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.hud-wv.is-sky .pd { font-size: max(calc(11px * var(--hud-fs, 1)), .64em); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .hud-wv.is-sky .tp { font-size: 1em; font-weight: 800; letter-spacing: -.01em; }
 .hud-wv.is-sky .curve { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .hud-wv.is-sky .curve polyline { fill: none; stroke: rgba(255,255,255,.85); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 3px rgba(0,0,0,.5)); }
-.hud-wv.is-sky .notes { display: grid; gap: 3px; margin-top: 8px; font-size: .82em; color: var(--v-ink-soft); }
+.hud-wv.is-sky .notes { display: grid; gap: 3px; margin-top: 8px; font-size: max(calc(11px * var(--hud-fs, 1)), .82em); color: var(--v-ink-soft); }
 .hud-wv.is-sky .notes b { color: color-mix(in srgb, var(--v-acc) 45%, var(--ink-hi, #fff)); font-weight: 700; }
 @container (max-width: 300px) {
   .hud-wv.is-sky .sky { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -372,7 +372,7 @@
 .hud-wv.is-window figcaption { position: relative; margin-top: 0; padding: 9px 2px 0; text-align: center; }
 .hud-wv.is-window figcaption::before { content: ''; position: absolute; left: -4px; right: -4px; top: 0; height: 5px; border-radius: 2px; background: linear-gradient(#8a5b36, #4e321c); box-shadow: 0 2px 3px rgba(0,0,0,.4); }
 .hud-wv.is-window figcaption b { display: block; font-size: .7em; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--v-acc) 45%, var(--ink-hi, #fff)); }
-.hud-wv.is-window figcaption span { display: block; font-size: .84em; }
+.hud-wv.is-window figcaption span { display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .84em); }
 .hud-wv.is-window figcaption small { display: block; font-size: .74em; color: var(--v-ink-soft); margin-top: 2px; }
 
 @container (max-width: 300px) {
@@ -384,9 +384,9 @@
 /* --- Гороскоп: общее ----------------------------------------------------- */
 .hud-wv-horo .t-luck { --tn: var(--wv-luck); } .hud-wv-horo .t-bad { --tn: var(--wv-bad); } .hud-wv-horo .t-flat { --tn: var(--wv-flat); }
 .hud-wv-horo .fate { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; font-style: italic; background: radial-gradient(80% 120% at 10% 50%, rgba(160,120,255,.22), transparent 60%), rgba(255,255,255,.03); border: 1px solid rgba(180,150,255,.3); }
-.hud-wv-horo .fate small { display: block; font-style: normal; font-size: .64em; letter-spacing: .18em; text-transform: uppercase; color: #b9a3ff; margin-bottom: 3px; }
+.hud-wv-horo .fate small { display: block; font-style: normal; font-size: max(calc(11px * var(--hud-fs, 1)), .64em); letter-spacing: .18em; text-transform: uppercase; color: #b9a3ff; margin-bottom: 3px; }
 .hud-wv-horo .fate p + p { margin-top: 4px; }
-.hud-wv-horo .disclaimer { margin-top: 8px; text-align: center; font-size: .7em; font-style: italic; color: var(--v-ink-soft); }
+.hud-wv-horo .disclaimer { margin-top: 8px; text-align: center; font-size: max(calc(11px * var(--hud-fs, 1)), .7em); font-style: italic; color: var(--v-ink-soft); }
 .hud-wv-horo :is(.list i, li > i, .gem text, .gl) { font-family: 'Segoe UI Symbol', 'Noto Sans Symbols', 'DejaVu Sans', serif; }
 
 /* --- Гороскоп: стихии ---------------------------------------------------- */
@@ -394,13 +394,13 @@
 .hud-wv-horo.is-elements > .fate, .hud-wv-horo.is-elements > .disclaimer { grid-column: 1 / -1; }
 .hud-wv.is-elements section { --e: var(--v-acc); border-radius: 12px; overflow: hidden; background: rgba(0,0,0,.16); border: 1px solid color-mix(in srgb, var(--e) 35%, transparent); }
 .hud-wv.is-elements .el-fire { --e: #e4573c; } .hud-wv.is-elements .el-earth { --e: #4caf6c; } .hud-wv.is-elements .el-air { --e: #d9bd45; } .hud-wv.is-elements .el-water { --e: #3f86e2; }
-.hud-wv.is-elements h5 { display: flex; align-items: center; gap: 6px; padding: 7px 10px; font-size: .72em; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--hud-text-on-dark, #fff); background: linear-gradient(90deg, color-mix(in srgb, var(--e) 72%, #000), color-mix(in srgb, var(--e) 20%, transparent)); }
+.hud-wv.is-elements h5 { display: flex; align-items: center; gap: 6px; padding: 7px 10px; font-size: max(calc(11px * var(--hud-fs, 1)), .72em); font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--hud-text-on-dark, #fff); background: linear-gradient(90deg, color-mix(in srgb, var(--e) 72%, #000), color-mix(in srgb, var(--e) 20%, transparent)); }
 .hud-wv.is-elements ul { display: grid; gap: 7px; padding: 7px 9px 9px; }
 .hud-wv.is-elements li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; }
 .hud-wv.is-elements li > i { font-style: normal; font-size: 1.25em; line-height: 1.15; text-align: center; color: color-mix(in srgb, var(--e) 70%, var(--ink-hi, #fff)); }
-.hud-wv.is-elements li b { display: flex; align-items: center; gap: 6px; font-size: .82em; }
+.hud-wv.is-elements li b { display: flex; align-items: center; gap: 6px; font-size: max(calc(11px * var(--hud-fs, 1)), .82em); }
 .hud-wv.is-elements .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tn); box-shadow: 0 0 5px var(--tn); }
-.hud-wv.is-elements li p { font-size: .82em; color: var(--v-ink-soft); }
+.hud-wv.is-elements li p { font-size: max(calc(11px * var(--hud-fs, 1)), .82em); color: var(--v-ink-soft); }
 
 /* --- Афиша: вывеска ------------------------------------------------------ */
 .hud-wv.is-marquee .sign { position: relative; padding: 12px; border-radius: 14px; background: linear-gradient(180deg, #5c1111, #2c0606); box-shadow: inset 0 0 0 2px #8a6a20, inset 0 0 0 3px #2c0606, 0 12px 22px -12px #000; }
@@ -414,11 +414,11 @@
 .hud-wv.is-marquee .board { position: relative; margin: 6px; padding: 10px 12px; border-radius: 6px; text-align: center; text-transform: uppercase; color: var(--hud-text-on-dark, #f4f4f4);
   font-family: 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
   background: repeating-linear-gradient(180deg, transparent 0 22px, rgba(255,255,255,.06) 22px 23px), #0b0b0d; box-shadow: inset 0 2px 10px rgba(0,0,0,.85); }
-.hud-wv.is-marquee .now { display: block; margin-bottom: 6px; font-size: .62em; letter-spacing: .4em; color: #ffcf5a; text-shadow: 0 0 8px rgba(255,207,90,.6) !important; }
+.hud-wv.is-marquee .now { display: block; margin-bottom: 6px; font-size: max(calc(11px * var(--hud-fs, 1)), .62em); letter-spacing: .4em; color: #ffcf5a; text-shadow: 0 0 8px rgba(255,207,90,.6) !important; }
 .hud-wv.is-marquee .ln { padding: 5px 0; border-top: 1px solid rgba(255,255,255,.08); }
-.hud-wv.is-marquee .k { display: block; font-size: .6em; letter-spacing: .24em; color: #ff8a8a; }
+.hud-wv.is-marquee .k { display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .6em); letter-spacing: .24em; color: #ff8a8a; }
 .hud-wv.is-marquee .ln b { display: block; font-size: .98em; font-weight: 800; letter-spacing: .1em; line-height: 1.25; overflow-wrap: anywhere; }
-.hud-wv.is-marquee .ln small { display: block; font-size: .66em; letter-spacing: .1em; color: var(--hud-muted-on-dark, #bdbdbd); text-transform: none; margin-top: 2px; }
+.hud-wv.is-marquee .ln small { display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .66em); letter-spacing: .1em; color: var(--hud-muted-on-dark, #bdbdbd); text-transform: none; margin-top: 2px; }
 
 /* Узко: длинные слова заглавными не влезают и рвутся посреди — строчными и мельче. */
 @container (max-width: 300px) {
@@ -435,10 +435,10 @@
   box-shadow: inset 0 0 24px rgba(0,0,0,.35); }
 .hud-wv.is-tearoff .note { position: relative; transform: rotate(var(--r, 0deg)); padding: 10px 10px 0; color: var(--hud-paper-ink); background: var(--hud-paper); box-shadow: 0 4px 8px rgba(0,0,0,.35); font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive; }
 .hud-wv.is-tearoff .note::before { content: ''; position: absolute; left: 50%; top: -6px; width: 42px; height: 13px; margin-left: -21px; transform: rotate(-3deg); background: color-mix(in oklab, var(--hud-paper-ink) 22%, transparent); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
-.hud-wv.is-tearoff .note b { display: block; margin-bottom: 4px; text-align: center; font: 800 .82em/1.2 Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in oklab, #4a7be0 70%, var(--hud-paper-ink)); }
-.hud-wv.is-tearoff .note p { font-size: .82em; line-height: 1.35; padding-bottom: 8px; overflow-wrap: anywhere; }
+.hud-wv.is-tearoff .note b { display: block; margin-bottom: 4px; text-align: center; font: 800 max(calc(11px * var(--hud-fs, 1)), .82em)/1.2 Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in oklab, #4a7be0 56%, var(--hud-paper-ink)); }
+.hud-wv.is-tearoff .note p { font-size: max(calc(11px * var(--hud-fs, 1)), .82em); line-height: 1.35; padding-bottom: 8px; overflow-wrap: anywhere; }
 .hud-wv.is-tearoff .fringe { display: flex; margin: 0 -10px; border-top: 1px dashed var(--hud-paper-line); }
-.hud-wv.is-tearoff .fringe span { flex: 1; min-width: 0; min-height: 54px; padding: 4px 0; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); font: 600 .6em/1 Arial, sans-serif; color: var(--hud-paper-ink-soft); background: var(--hud-paper); border-left: 1px dashed var(--hud-paper-line); }
+.hud-wv.is-tearoff .fringe span { flex: 1; min-width: 0; min-height: 54px; padding: 4px 0; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); font: 600 max(calc(11px * var(--hud-fs, 1)), .6em)/1 Arial, sans-serif; color: var(--hud-paper-ink-soft); background: var(--hud-paper); border-left: 1px dashed var(--hud-paper-line); }
 .hud-wv.is-tearoff .fringe span:last-child { border-left: 0; }
 .hud-wv.is-tearoff .fringe span.gone { visibility: hidden; }
 
@@ -450,10 +450,10 @@
 /* Сеткой, а не газетными колонками: у свёрнутого списка с потолком лишнее уезжало вбок, за край листа. */
 .hud-wv.is-classified .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 0 14px; align-items: start; }
 .hud-wv.is-classified section { break-inside: avoid; margin-bottom: 8px; padding-bottom: 6px; border: 1px solid var(--ink); }
-.hud-wv.is-classified h5 { margin-bottom: 4px; padding: 4px 6px; background: var(--ink); color: var(--hud-paper); font: 800 .64em/1 Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
-.hud-wv.is-classified p { padding: 2px 7px; font-size: .84em; line-height: 1.3; text-align: justify; hyphens: auto; overflow-wrap: anywhere; }
+.hud-wv.is-classified h5 { margin-bottom: 4px; padding: 4px 6px; background: var(--ink); color: var(--hud-paper); font: 800 max(calc(11px * var(--hud-fs, 1)), .64em)/1 Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+.hud-wv.is-classified p { padding: 2px 7px; font-size: max(calc(11px * var(--hud-fs, 1)), .84em); line-height: 1.3; text-align: justify; hyphens: auto; overflow-wrap: anywhere; }
 .hud-wv.is-classified p + p { margin-top: 3px; padding-top: 4px; border-top: 1px dotted var(--hud-paper-line); }
-.hud-wv.is-classified p b { font: 800 .86em/1 Arial, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+.hud-wv.is-classified p b { font: 800 max(calc(11px * var(--hud-fs, 1)), .86em)/1 Arial, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
 
 @container (max-width: 300px) {
   .hud-wv.is-classified p { text-align: left; }
@@ -518,13 +518,22 @@
 
 /* --- Граффити: старые надписи, плакат, стикер, почерки, тротуар ---------- */
 .hud-wv-rumors.is-graffiti { padding: 30px 12px 40px; }
+/* Кладка — полупрозрачная и в цвет темы: сам кирпич рисуют светлые и тёмные грани. */
+.hud-os-card .hud-wv-rumors.is-graffiti { --gr-a: calc(30% + var(--hud-card-inner-alpha, 15%) * .42);
+  background:
+    radial-gradient(70% 50% at 20% 30%, rgba(0,0,0,.2), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cg fill-opacity='.62'%3E%3Crect x='1' y='1' width='26' height='12' rx='1' fill='%23a5402c'/%3E%3Crect x='29' y='1' width='26' height='12' rx='1' fill='%238f3828'/%3E%3Crect x='-13' y='15' width='26' height='12' rx='1' fill='%23842f22'/%3E%3Crect x='43' y='15' width='26' height='12' rx='1' fill='%23842f22'/%3E%3Crect x='15' y='15' width='26' height='12' rx='1' fill='%23b04a34'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 56px 28px,
+    color-mix(in srgb, #2e120d var(--gr-a), transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #ff8d6e 34%, transparent), inset 0 0 30px rgba(20,4,2,.5); }
+/* На светлой теме стена светлая, терракотовая, а краска — густая и тёмная. */
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-os-card .hud-wv-rumors.is-graffiti { background: radial-gradient(70% 50% at 20% 30%, rgba(255,255,255,.34), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cg fill-opacity='.6'%3E%3Crect x='1' y='1' width='26' height='12' rx='1' fill='%23e0957e'/%3E%3Crect x='29' y='1' width='26' height='12' rx='1' fill='%23d98a74'/%3E%3Crect x='-13' y='15' width='26' height='12' rx='1' fill='%23cf7f6b'/%3E%3Crect x='43' y='15' width='26' height='12' rx='1' fill='%23cf7f6b'/%3E%3Crect x='15' y='15' width='26' height='12' rx='1' fill='%23e8a48d'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 56px 28px, color-mix(in srgb, #f4ddd2 calc(var(--gr-a) + 14%), transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, #b5523a 44%, transparent), inset 0 0 26px color-mix(in srgb, #b5523a 20%, transparent); }
 .hud-wv.is-graffiti .tag { z-index: 1; }
 .hud-wv.is-graffiti .ghost { position: absolute; inset: 10px 12px auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; pointer-events: none; opacity: .16; transform: rotate(-4deg); }
 .hud-wv.is-graffiti .ghost i { font: 900 1.7em/1 'Arial Black', Impact, sans-serif; font-style: normal; color: transparent; -webkit-text-stroke: 1px #f1e7d8; letter-spacing: .04em; }
 .hud-wv.is-graffiti .paste { position: absolute; right: 12px; top: 34%; width: 62px; height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); transform: rotate(5deg); pointer-events: none; background: linear-gradient(var(--hud-paper), var(--hud-paper-2)); clip-path: polygon(0 4%, 18% 0, 55% 3%, 100% 0, 96% 40%, 100% 72%, 84% 100%, 40% 96%, 6% 100%, 0 60%); }
 .hud-wv.is-graffiti .paste b { font: 900 .55em/1.05 Impact, 'Arial Black', sans-serif; letter-spacing: .06em; text-align: center; color: var(--hud-paper-ink); text-shadow: none !important; }
 .hud-wv.is-graffiti .paste s { display: block; width: 70%; height: 3px; background: var(--hud-paper-line); text-decoration: none; }
-.hud-wv.is-graffiti .slap { position: absolute; left: 10px; top: 8px; padding: 2px 7px; font: 800 .55em/1.2 Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--hud-paper-ink); background: var(--hud-paper); border: 2px solid #ff4d6d; transform: rotate(-7deg); box-shadow: 1px 2px 0 rgba(0,0,0,.45); text-shadow: none !important; }
+.hud-wv.is-graffiti .slap { position: absolute; left: 10px; top: 8px; padding: 2px 7px; font: 800 max(calc(10px * var(--hud-fs, 1)), .55em)/1.2 Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--hud-paper-ink); background: var(--hud-paper); border: 2px solid #ff4d6d; transform: rotate(-7deg); box-shadow: 1px 2px 0 rgba(0,0,0,.45); text-shadow: none !important; }
 .hud-wv.is-graffiti .st-bubble { font: 900 1.1em/1.25 'Arial Black', 'Segoe UI Black', Impact, sans-serif; letter-spacing: .01em; -webkit-text-stroke: 1.3px #0d0d0d; paint-order: stroke fill; text-shadow: 3px 3px 0 rgba(0,0,0,.6), 0 0 10px color-mix(in srgb, var(--c) 45%, transparent) !important; }
 .hud-wv.is-graffiti .st-stencil { font: 400 1.08em/1.3 Impact, 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: .07em; -webkit-mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 11.5px); mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 11.5px); text-shadow: 0 0 7px color-mix(in srgb, var(--c) 55%, transparent) !important; }
 .hud-wv.is-graffiti .st-marker { transform: rotate(var(--r, 0deg)) skewX(-6deg); text-shadow: 1px 1px 0 rgba(0,0,0,.65) !important; }
@@ -543,7 +552,7 @@
 .hud-wv.is-tiles .face.front { padding: 8px 10px 30px; }
 .hud-wv.is-tiles .top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
 .hud-wv.is-tiles .asset { width: 24px; height: 24px; padding: 4px; border-radius: 7px; color: color-mix(in srgb, var(--tc) 70%, var(--ink-hi, #fff)); background: color-mix(in srgb, var(--tc) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 35%, transparent); }
-.hud-wv.is-tiles .tkr { padding: 2px 5px; border-radius: 4px; font: 800 .6em/1 ui-monospace, Consolas, monospace; letter-spacing: .1em; color: color-mix(in srgb, var(--tc) 50%, var(--ink-hi, #fff)); background: rgba(0,0,0,.28); }
+.hud-wv.is-tiles .tkr { padding: 2px 5px; border-radius: 4px; font: 800 max(calc(10px * var(--hud-fs, 1)), .6em)/1 ui-monospace, Consolas, monospace; letter-spacing: .1em; color: color-mix(in srgb, var(--tc) 50%, var(--ink-hi, #fff)); background: rgba(0,0,0,.28); }
 .hud-wv.is-tiles .live { margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--tc); box-shadow: 0 0 6px var(--tc); }
 .hud-wv-eco.is-tiles:is(.fx-active, .fx-hold) .live { animation: hud-wv-blink 1.2s steps(2) infinite; }
 @media not all and (hover: hover) and (pointer: fine) { .hud-wv-eco.is-tiles.fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .live { animation-play-state: paused !important; } }
@@ -571,13 +580,13 @@
 .hud-wv.is-coins .dir { position: absolute; bottom: 8px; font-style: normal; font-size: .6em; font-weight: 900; }
 .hud-wv.is-coins .is-up .dir { color: #1f7a3a; } .hud-wv.is-coins .is-down .dir { color: #9a2a1c; }
 .hud-wv.is-coins .rev { transform: rotateY(180deg); padding: 10px; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
-.hud-wv.is-coins .rev small { font-size: .48em; letter-spacing: .14em; text-transform: uppercase; }
-.hud-wv.is-coins .rev em { max-width: 100%; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-style: normal; font-size: .62em; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.hud-wv.is-coins .rev small { font-size: max(calc(10px * var(--hud-fs, 1)), .48em); letter-spacing: .14em; text-transform: uppercase; }
+.hud-wv.is-coins .rev em { max-width: 100%; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-style: normal; font-size: max(calc(10px * var(--hud-fs, 1)), .62em); font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
 .hud-wv.is-coins .stack { display: flex; flex-direction: column; align-items: center; margin-top: -12px; }
 .hud-wv.is-coins .stack i { display: block; width: 58px; height: 9px; margin-top: -4px; border-radius: 50%; background: linear-gradient(var(--m2), var(--m3)); box-shadow: inset 0 1px 0 var(--m1), 0 2px 3px rgba(0,0,0,.4); }
 .hud-wv.is-coins .coin b { margin-top: 7px; font-size: 1em; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; color: color-mix(in srgb, var(--m2) 30%, var(--ink-hi, #fff)); }
-.hud-wv.is-coins .coin .nm { font-size: .72em; line-height: 1.25; color: var(--v-ink-soft); overflow-wrap: anywhere; }
-.hud-wv.is-coins .coin .chg { margin-top: 4px; max-width: 100%; padding: 1px 7px; border-radius: 8px; font-style: normal; font-size: .66em; font-weight: 700; overflow-wrap: anywhere; color: color-mix(in srgb, var(--m2) 40%, var(--ink-hi, #fff)); background: color-mix(in srgb, var(--m2) 20%, transparent); }
+.hud-wv.is-coins .coin .nm { font-size: max(calc(11px * var(--hud-fs, 1)), .72em); line-height: 1.25; color: var(--v-ink-soft); overflow-wrap: anywhere; }
+.hud-wv.is-coins .coin .chg { margin-top: 4px; max-width: 100%; padding: 1px 7px; border-radius: 8px; font-style: normal; font-size: max(calc(10.5px * var(--hud-fs, 1)), .66em); font-weight: 700; overflow-wrap: anywhere; color: color-mix(in srgb, var(--m2) 40%, var(--ink-hi, #fff)); background: color-mix(in srgb, var(--m2) 20%, transparent); }
 @container (max-width: 300px) {
   .hud-wv.is-coins .purse { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 6px; }
   .hud-wv.is-coins .disc { width: 52px; height: 52px; }
@@ -612,25 +621,26 @@
 .hud-wv.is-signs .s-round::after, .hud-wv.is-signs .s-blue::after, .hud-wv.is-signs .s-info::after { border-radius: 50%; background: linear-gradient(130deg, rgba(255,255,255,.4), transparent 45%); pointer-events: none; }
 .hud-wv.is-signs .s-info::after { border-radius: 6px; inset: 3px 1px; }
 /* Табличка — по длине самого длинного слова: «Коммунальные» целиком, в две строки со «службы». */
-.hud-wv.is-signs .sub { margin-top: 3px; box-sizing: border-box; width: min-content; min-width: 40px; max-width: 100%; padding: 1px 3px; border: 1.5px solid var(--hud-paper-ink); border-radius: 2px; background: var(--hud-paper); color: var(--hud-paper-ink); font: 800 .5em/1.15 'Arial Narrow', Arial, sans-serif; letter-spacing: 0; text-align: center; text-transform: uppercase; overflow-wrap: break-word; hyphens: manual; text-shadow: none !important; }
+.hud-wv.is-signs .sub { margin-top: 3px; box-sizing: border-box; width: min-content; min-width: 40px; max-width: 100%; padding: 1px 3px; border: 1.5px solid var(--hud-paper-ink); border-radius: 2px; background: var(--hud-paper); color: var(--hud-paper-ink); font: 800 max(calc(8px * var(--hud-fs, 1)), .5em)/1.15 'Arial Narrow', Arial, sans-serif; letter-spacing: 0; text-align: center; text-transform: uppercase; overflow-wrap: break-word; hyphens: manual; text-shadow: none !important; }
 .hud-wv.is-signs .pole { flex: 1; min-height: 10px; width: 4px; border-radius: 0 0 1px 1px; background: repeating-linear-gradient(180deg, #f2f2f2 0 6px, #1a1a1a 6px 12px); box-shadow: 1px 0 0 rgba(0,0,0,.3); }
-.hud-wv.is-signs .txt b { display: block; font-size: .7em; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--v-acc) 50%, var(--ink-hi, #fff)); }
+.hud-wv.is-signs .txt b { display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .7em); letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--v-acc) 50%, var(--ink-hi, #fff)); }
 .hud-wv.is-signs .txt p { margin-top: 2px; font-size: .88em; }
 .hud-wv.is-signs .asphalt { position: absolute; left: -16px; right: -16px; bottom: -16px; height: 14px; background: linear-gradient(90deg, transparent 0 6%, #e6e6e6 6% 18%, transparent 18% 30%, #e6e6e6 30% 42%, transparent 42% 54%, #e6e6e6 54% 66%, transparent 66% 78%, #e6e6e6 78% 90%, transparent 90%) center / 100% 2px no-repeat, #2b2b2e; }
 .hud-wv.is-signs .sg.is-swing .plate { animation: hud-wv-swing 1s ease; }
 @container (max-width: 300px) {
   /* Подпись — строкой над знаком и текстом: рядом со знаком длинное слово не помещалось и рвалось. */
-  .hud-wv.is-signs .sg { grid-template-columns: 50px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); gap: 0 8px; padding: 8px; }
+  .hud-wv.is-signs .sg { grid-template-columns: 66px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); gap: 0 8px; padding: 8px; }
   .hud-wv.is-signs .post { grid-area: 2 / 1 / span 2 / 2; padding-top: 5px; }
   .hud-wv.is-signs .txt { display: contents; }
   .hud-wv.is-signs .txt b { grid-area: 1 / 1 / 2 / -1; letter-spacing: .06em; }
   .hud-wv.is-signs .txt p { grid-area: 2 / 2; hyphens: auto; }
   .hud-wv.is-signs .txt .pips { grid-area: 3 / 2; align-self: start; }
+  .hud-wv.is-dispatch .call b { grid-column: 2 / -1; letter-spacing: 0; }
   .hud-wv.is-signs .plate { width: 38px; height: 38px; }
   .hud-wv.is-signs .plate .hud-v-ico { width: 16px; height: 16px; }
   .hud-wv.is-signs .s-warn .hud-v-ico { width: 12px; height: 12px; margin-top: 10px; }
   .hud-wv.is-signs .bolt { box-shadow: 0 -15px 0 #c5c9cf, 0 15px 0 #c5c9cf; }
-  .hud-wv.is-signs .sub { padding-inline: 2px; font-size: .44em; }
+  .hud-wv.is-signs .sub { min-width: 0; padding-inline: 2px; letter-spacing: 0; font-size: max(calc(8px * var(--hud-fs, 1)), .44em); }
 }
 
 /* --- Оповещение: система, кольцо, код, шкала опасности ------------------- */
@@ -740,7 +750,7 @@
 .hud-wv.is-house .house.is-swap .fig { animation: hud-wv-hop .6s ease; }
 .hud-wv.is-house figcaption { padding-top: 6px; text-align: center; }
 .hud-wv.is-house figcaption strong { display: block; font-size: 1.1em; font-weight: 800; color: color-mix(in srgb, var(--v-acc) 35%, var(--ink-hi, #fff)); }
-.hud-wv.is-house figcaption span { display: block; font-size: .84em; }
+.hud-wv.is-house figcaption span { display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .84em); }
 .hud-wv.is-house figcaption small { display: block; margin-top: 2px; font-size: .74em; color: var(--v-ink-soft); }
 @media (hover: hover) and (pointer: fine) { .hud-wv.is-house .house:hover .hs { box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 0 0 2px color-mix(in srgb, var(--v-acc) 40%, transparent), 0 8px 14px -10px #000; } }
 @container (max-width: 300px) {
@@ -761,7 +771,7 @@
 .hud-wv.is-wheel .wheel svg { position: relative; width: min(260px, 100%); height: auto; overflow: visible; filter: drop-shadow(0 10px 18px rgba(0,0,0,.55)); }
 .hud-wv.is-wheel .rim { fill: #0f0c1d; stroke: rgba(217,180,90,.7); stroke-width: .7; }
 .hud-wv.is-wheel .ring-date { fill: #18142c; stroke: rgba(217,180,90,.3); stroke-width: .3; }
-.hud-wv.is-wheel .dt { font: 600 calc(3px * var(--hud-fs, 1))/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; fill: #e1cfa6; }
+.hud-wv.is-wheel .dt { font: 600 calc(3.8px * var(--hud-fs, 1))/1 system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; fill: #e1cfa6; }
 .hud-wv.is-wheel .sec { fill: #1a1630; stroke: rgba(255,255,255,.14); stroke-width: .35; transition: opacity .3s, filter .2s; }
 .hud-wv.is-wheel .sec.t-luck { fill: color-mix(in srgb, var(--wv-luck) 52%, #1a1630); }
 .hud-wv.is-wheel .sec.t-bad { fill: color-mix(in srgb, var(--wv-bad) 50%, #1a1630); }
@@ -785,23 +795,46 @@
 .hud-wv-horo.is-wheel:is(.fx-active, .fx-hold) .wheel svg { animation: hud-wv-turn 60s linear infinite; }
 @media not all and (hover: hover) and (pointer: fine) { .hud-wv-horo.is-wheel.fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .wheel svg { animation-play-state: paused !important; } }
 @media (hover: hover) and (pointer: fine) { .hud-wv-horo.is-wheel.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .wheel svg { animation-play-state: paused !important; } }
-.hud-wv.is-wheel .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: .68em; color: var(--v-ink-soft); }
+.hud-wv.is-wheel .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: max(calc(11px * var(--hud-fs, 1)), .68em); color: var(--v-ink-soft); }
 .hud-wv.is-wheel .legend span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 2px; background: var(--tn); vertical-align: -1px; }
 .hud-wv.is-wheel .legend .e-fire { --tn: #e4573c; } .hud-wv.is-wheel .legend .e-earth { --tn: #4caf6c; } .hud-wv.is-wheel .legend .e-air { --tn: #d9bd45; } .hud-wv.is-wheel .legend .e-water { --tn: #3f86e2; }
 .hud-wv.is-wheel .legend [class^="e-"]::before { border-radius: 50%; }
 .hud-wv.is-wheel .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 6px; }
 .hud-wv.is-wheel .list li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0 8px; padding: 6px 8px; border-radius: 10px; background: rgba(255,255,255,.03); border-left: 3px solid var(--tn); transition: opacity .25s, background-color .25s, box-shadow .25s; }
 .hud-wv.is-wheel .list i { grid-row: span 2; font-style: normal; font-size: 1.2em; line-height: 1.2; text-align: center; color: var(--tn); }
-.hud-wv.is-wheel .list b { font-size: .8em; }
-.hud-wv.is-wheel .list b small { margin-left: 6px; font-size: .82em; font-weight: 400; color: var(--v-ink-soft); }
-.hud-wv.is-wheel .list p { font-size: .82em; color: var(--v-ink-soft); }
+.hud-wv.is-wheel .list b { font-size: max(calc(11px * var(--hud-fs, 1)), .8em); }
+.hud-wv.is-wheel .list b small { margin-left: 6px; font-size: max(calc(11px * var(--hud-fs, 1)), .82em); font-weight: 400; white-space: nowrap; color: var(--v-ink-soft); }
+.hud-wv.is-wheel .list p { font-size: max(calc(11px * var(--hud-fs, 1)), .82em); color: var(--v-ink-soft); }
 .hud-wv.is-wheel.has-pick .list li:not(.is-pick) { opacity: .5; }
 .hud-wv.is-wheel .list li.is-pick { background: color-mix(in srgb, var(--tn) 16%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tn) 60%, transparent); }
+
+/* Круг — стекло в цвет темы: прозрачны обод, кольца, секторы и середина, а знаки,
+   даты, стихии и месяц плотные. Подложка одна — обод, остальное лишь оттеняет. */
+.hud-wv.is-wheel .wheel svg { filter: none; }
+.hud-wv.is-wheel { --wh: #1d1650; --wh-a: calc(48% + var(--hud-card-inner-alpha, 15%) * .42); --wh-s: 74%; }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-wheel { --wh: #c9bdf0; --wh-s: 58%; }
+.hud-wv.is-wheel .rim { fill: color-mix(in srgb, color-mix(in srgb, var(--wh) 86%, var(--hud-accent, #d96a8a)) var(--wh-a), transparent); stroke: #e0b454; stroke-width: .9; }
+.hud-wv.is-wheel .ring-date { fill: color-mix(in srgb, #7a5cff 26%, transparent); }
+.hud-wv.is-wheel .sec { fill: color-mix(in srgb, #6f5cf0 34%, transparent); stroke: color-mix(in srgb, #e0b454 48%, transparent); }
+.hud-wv.is-wheel .sec.t-luck { fill: color-mix(in srgb, var(--wv-luck) var(--wh-s), transparent); }
+.hud-wv.is-wheel .sec.t-bad { fill: color-mix(in srgb, var(--wv-bad) var(--wh-s), transparent); }
+.hud-wv.is-wheel .sec.t-flat { fill: color-mix(in srgb, var(--wv-flat) calc(var(--wh-s) - 24%), transparent); }
+.hud-wv.is-wheel .core { fill: color-mix(in srgb, color-mix(in srgb, var(--wh) 90%, #000) 62%, transparent); stroke: #e0b454; }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-wheel .core { fill: color-mix(in srgb, #f6f1ff 78%, transparent); }
+.hud-wv.is-wheel .dt { fill: color-mix(in srgb, #f0cf7a 42%, var(--hud-text, #eee)); }
+.hud-wv.is-wheel .gl.t-luck { fill: #1d1238; }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-wheel .dt { fill: color-mix(in srgb, #4a3a7a 40%, var(--hud-text, #2a1d30)); }
+.hud-wv.is-wheel :is(.gl, .ctr) { fill: color-mix(in srgb, #ffe9ae 60%, var(--hud-text, #eee)); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-wheel :is(.gl, .ctr) { fill: color-mix(in srgb, #2c1a5e 60%, var(--hud-text, #2a1d30)); }
+.hud-wv.is-wheel .gl.t-none { fill: color-mix(in srgb, var(--hud-text, #eee) 55%, var(--hud-grey, #8a8690)); }
+.hud-wv.is-wheel .el { opacity: 1; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-wv.is-wheel .sunmoon { fill: #c9962c; filter: none; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-wv.is-wheel .st { fill: #a87c1c; }
 
 /* --- Талисманы: огранка по стихии, подвес, знак стихии фоном ------------- */
 .hud-wv.is-gems .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 10px; }
 .hud-wv.is-gems .charm { --g: var(--v-acc); position: relative; overflow: hidden; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 0 10px; align-items: start; padding: 10px 10px 10px 8px; border-radius: 14px; transition: transform .25s, border-color .25s;
-  background: radial-gradient(90% 70% at 15% 30%, color-mix(in srgb, var(--g) 22%, transparent), transparent 70%), linear-gradient(160deg, rgba(255,255,255,.03), rgba(0,0,0,.25)); border: 1px solid color-mix(in srgb, var(--g) 34%, transparent); }
+  background: radial-gradient(90% 70% at 15% 30%, color-mix(in srgb, var(--g) 22%, transparent), transparent 70%), linear-gradient(160deg, rgba(255,255,255,.04), transparent), var(--hud-nest, rgba(0,0,0,.14)); border: 1px solid color-mix(in srgb, var(--g) 34%, transparent); }
 .hud-wv.is-gems .el-fire { --g: #e2503a; } .hud-wv.is-gems .el-earth { --g: #3fae6a; } .hud-wv.is-gems .el-air { --g: #e3c346; } .hud-wv.is-gems .el-water { --g: #3a7fe0; }
 @media (hover: hover) and (pointer: fine) { .hud-wv.is-gems .charm:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--g) 60%, transparent); } }
 .hud-wv.is-gems .charm > .mark { position: absolute; right: -10px; bottom: -12px; width: 70px; height: 70px; color: var(--g); opacity: .1; stroke-width: 1.3; pointer-events: none; }
@@ -824,10 +857,11 @@
 @media (hover: hover) and (pointer: fine) { .hud-wv-horo.is-gems.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .glint { animation-play-state: paused !important; } }
 .hud-wv-horo.is-gems.fx-active .glint.g2 { animation-delay: .6s; }
 .hud-wv.is-gems .charm > div { position: relative; min-width: 0; }
-.hud-wv.is-gems b { display: block; font-size: .88em; }
-.hud-wv.is-gems small { display: block; font-size: .62em; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tn); }
-.hud-wv.is-gems p { margin-top: 3px; font-size: .82em; color: color-mix(in srgb, currentColor 85%, var(--hud-grey, #8a8690)); }
-.hud-wv.is-gems .meta { display: block; margin-top: 5px; font-size: .66em; letter-spacing: .04em; color: color-mix(in srgb, var(--g) 55%, var(--ink-hi, #fff)); }
+.hud-wv.is-gems b:where(:not(.hud-more-btn *)) { display: block; font-size: max(calc(10px * var(--hud-fs, 1)), .88em); }
+.hud-wv.is-gems small:where(:not(.hud-more-btn *)) { display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .62em); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--tn) 58%, var(--hud-text, #eee)); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-wv.is-gems .charm small { color: color-mix(in srgb, var(--tn) 28%, var(--hud-text, #3a2a30)); }
+.hud-wv.is-gems p { margin-top: 3px; font-size: max(calc(11px * var(--hud-fs, 1)), .82em); color: color-mix(in srgb, currentColor 85%, var(--hud-grey, #8a8690)); }
+.hud-wv.is-gems .meta { display: block; margin-top: 5px; font-size: max(calc(11px * var(--hud-fs, 1)), .66em); letter-spacing: .04em; color: color-mix(in srgb, var(--g) 55%, var(--ink-hi, #fff)); }
 .hud-wv.is-gems .charm.is-spin .gem { animation: hud-wv-gemspin .8s cubic-bezier(.3,.8,.3,1); }
 .hud-wv.is-gems .charm.is-spin .halo { animation: hud-wv-halo .8s ease-out; }
 
@@ -838,7 +872,7 @@
 .hud-wv.is-column .cap { height: 24px; margin: 0 5%; border-radius: 50% 50% 4px 4px / 100% 100% 4px 4px; background: repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0 2px, transparent 2px 14px), linear-gradient(90deg, #142a1e, #3f7356 40%, #2a4d3a 62%, #10221a); box-shadow: inset 0 -3px 0 rgba(0,0,0,.35); }
 .hud-wv.is-column .crown { position: relative; z-index: 2; display: flex; justify-content: center; margin: 0 2%; padding: 3px 0 4px; background: linear-gradient(90deg, #10221a, #2f5a43 45%, #10221a); box-shadow: inset 0 -2px 0 rgba(0,0,0,.4); }
 .hud-wv.is-column .crown::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; background: radial-gradient(circle at 50% 0, #20402f 4px, transparent 4.5px) 0 0 / 12px 6px repeat-x; }
-.hud-wv.is-column .crown i { font: 700 .62em/1 Georgia, serif; font-style: normal; letter-spacing: .5em; text-transform: uppercase; color: #e9d38a; text-shadow: 0 1px 0 #000 !important; }
+.hud-wv.is-column .crown i { font: 700 max(calc(11px * var(--hud-fs, 1)), .62em)/1 Georgia, serif; font-style: normal; letter-spacing: .5em; text-transform: uppercase; color: #e9d38a; text-shadow: 0 1px 0 #000 !important; }
 .hud-wv.is-column .drum { position: relative; display: grid; gap: 9px; padding: 16px 12px 10px; background: linear-gradient(90deg, #262626, #4f4f4f 28%, #5f5f5f 46%, #3f3f3f 72%, #1d1d1d); }
 .hud-wv.is-column .drum::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.4), transparent 20%, transparent 72%, rgba(0,0,0,.45)); }
 .hud-wv.is-column .scraps i { position: absolute; display: block; opacity: .45; clip-path: polygon(0 8%, 30% 0, 70% 6%, 100% 0, 96% 50%, 100% 92%, 60% 100%, 20% 94%, 0 100%, 4% 50%); }
@@ -850,10 +884,10 @@
 .hud-wv.is-column .poster > * { position: relative; }
 .hud-wv.is-column .paste { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(100deg, rgba(255,255,255,.1) 0 2px, transparent 2px 11px); mix-blend-mode: soft-light; }
 .hud-wv.is-column .deco { position: absolute; inset: 0; pointer-events: none; }
-.hud-wv.is-column .kind { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; font: 800 .6em/1 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--hud-paper); background: var(--hud-paper-ink); }
+.hud-wv.is-column .kind { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; font: 800 max(calc(11px * var(--hud-fs, 1)), .6em)/1 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--hud-paper); background: var(--hud-paper-ink); }
 .hud-wv.is-column .kind .hud-v-ico { width: 11px; height: 11px; }
 .hud-wv.is-column .poster b { display: block; margin: 6px 0 4px; font: 900 1.08em/1.12 'Arial Narrow', Impact, 'Arial Black', sans-serif; letter-spacing: .02em; text-transform: uppercase; overflow-wrap: anywhere; }
-.hud-wv.is-column .foot { display: block; margin: 6px -12px -10px; padding: 3px 8px; font-size: .7em; letter-spacing: .03em; color: var(--hud-text-on-dark, #f2f2f2); background: rgba(20,16,12,.82); }
+.hud-wv.is-column .foot { display: block; margin: 6px -12px -10px; padding: 3px 8px; font-size: max(calc(11px * var(--hud-fs, 1)), .7em); letter-spacing: .03em; color: var(--hud-text-on-dark, #f2f2f2); background: rgba(20,16,12,.82); }
 /* Кино — плёнка по краям, тёмный плакат. */
 .hud-wv.is-column .k-cinema { color: var(--hud-text-on-dark, #fff); background: #1c1c24; }
 .hud-wv.is-column .k-cinema .deco { background: repeating-linear-gradient(180deg, #f0f0f0 0 4px, transparent 4px 9px) left 3px top / 4px 100% no-repeat, repeating-linear-gradient(180deg, #f0f0f0 0 4px, transparent 4px 9px) right 3px top / 4px 100% no-repeat; }
@@ -911,10 +945,10 @@
 .hud-wv.is-vinyl .k-exhibition .pat { background: linear-gradient(#fff 1px, transparent 1px) 0 0 / 12px 12px, linear-gradient(90deg, #fff 1px, transparent 1px) 0 0 / 12px 12px; }
 .hud-wv.is-vinyl .k-festival .pat { opacity: .5; background: radial-gradient(circle at 20% 30%, #ffe066 3px, transparent 3.5px), radial-gradient(circle at 70% 20%, #7cf 2.5px, transparent 3px), radial-gradient(circle at 60% 75%, #f7a 3px, transparent 3.5px), radial-gradient(circle at 25% 80%, #9f7 2.5px, transparent 3px); }
 .hud-wv.is-vinyl .sleeve .big { position: relative; z-index: 1; width: 30px; height: 30px; stroke-width: 1.6; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
-.hud-wv.is-vinyl .side { position: absolute; left: 6px; top: 5px; z-index: 1; font: 800 .55em/1 ui-monospace, Consolas, monospace; letter-spacing: .1em; color: var(--hud-text-on-dark, #ededee); }
-.hud-wv.is-vinyl .txt .k { font-size: .62em; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--sl) 55%, var(--ink-hi, #fff)); }
+.hud-wv.is-vinyl .side { position: absolute; left: 6px; top: 5px; z-index: 1; font: 800 max(calc(10px * var(--hud-fs, 1)), .55em)/1 ui-monospace, Consolas, monospace; letter-spacing: .1em; color: var(--hud-text-on-dark, #ededee); }
+.hud-wv.is-vinyl .txt .k { font-size: max(calc(11px * var(--hud-fs, 1)), .62em); letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--sl) 55%, var(--ink-hi, #fff)); }
 .hud-wv.is-vinyl .txt b { display: block; font-size: .98em; line-height: 1.25; overflow-wrap: anywhere; }
-.hud-wv.is-vinyl .txt small { display: block; margin-top: 2px; font-size: .78em; color: var(--v-ink-soft); }
+.hud-wv.is-vinyl .txt small { display: block; margin-top: 2px; font-size: max(calc(11px * var(--hud-fs, 1)), .78em); color: var(--v-ink-soft); }
 .hud-wv.is-vinyl .eq { display: none; align-items: flex-end; gap: 2px; height: 12px; margin-top: 6px; }
 .hud-wv.is-vinyl .eq i { width: 3px; height: 30%; border-radius: 1px; background: var(--sl); animation: hud-wv-eqbar .8s ease-in-out infinite alternate; }
 .hud-wv.is-vinyl .eq i:nth-child(2) { animation-delay: -.2s; } .hud-wv.is-vinyl .eq i:nth-child(3) { animation-delay: -.5s; } .hud-wv.is-vinyl .eq i:nth-child(4) { animation-delay: -.35s; } .hud-wv.is-vinyl .eq i:nth-child(5) { animation-delay: -.65s; }
@@ -933,7 +967,7 @@
   background: linear-gradient(160deg, #3b3f46, #1c1e22 60%, #121315); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 6px rgba(0,0,0,.6), 0 12px 22px -12px #000; }
 .hud-wv.is-pager .clip { position: absolute; right: 18px; top: -6px; width: 34px; height: 10px; border-radius: 4px 4px 0 0; background: linear-gradient(#55595f, #2a2c30); }
 .hud-wv.is-pager .top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.hud-wv.is-pager .brand { font: 800 .6em/1 'Arial Narrow', Arial, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--hud-muted-on-dark, #9aa3ad); }
+.hud-wv.is-pager .brand { font: 800 max(calc(11px * var(--hud-fs, 1)), .6em)/1 'Arial Narrow', Arial, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--hud-muted-on-dark, #9aa3ad); }
 .hud-wv.is-pager .sig { display: flex; align-items: flex-end; gap: 2px; height: 10px; }
 .hud-wv.is-pager .sig i { width: 3px; border-radius: 1px; background: #9fd16a; }
 .hud-wv.is-pager .sig i:nth-child(1) { height: 40%; } .hud-wv.is-pager .sig i:nth-child(2) { height: 70%; } .hud-wv.is-pager .sig i:nth-child(3) { height: 100%; }
@@ -943,13 +977,13 @@
 @media not all and (hover: hover) and (pointer: fine) { .hud-wv-ads.is-pager.fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on):not(.is-read) .led { animation-play-state: paused !important; } }
 @media (hover: hover) and (pointer: fine) { .hud-wv-ads.is-pager.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on):not(.is-read) .led { animation-play-state: paused !important; } }
 .hud-wv.is-pager .lcd { position: relative; min-height: 64px; padding: 8px 10px; overflow: hidden; border-radius: 6px; color: var(--hud-text-on-light, #1d2b12);
-  font: 700 .82em/1.35 ui-monospace, Consolas, 'Courier New', monospace; text-transform: uppercase; letter-spacing: .02em; text-shadow: 1px 1px 0 rgba(29,43,18,.18) !important;
+  font: 700 max(calc(11px * var(--hud-fs, 1)), .82em)/1.35 ui-monospace, Consolas, 'Courier New', monospace; text-transform: uppercase; letter-spacing: .02em; text-shadow: 1px 1px 0 rgba(29,43,18,.18) !important;
   background: linear-gradient(180deg, #a8c47a, #8fae62); box-shadow: inset 0 2px 6px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.35); }
 .hud-wv.is-pager .lcd::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(rgba(0,0,0,.08) .6px, transparent .8px) 0 0 / 3px 3px; }
 .hud-wv.is-pager .msg { display: none; }
 .hud-wv.is-pager .msg.is-cur { display: block; }
 .hud-wv.is-pager .lcd.is-scroll .msg.is-cur { animation: hud-wv-lcd .35s steps(4); }
-.hud-wv.is-pager .hd { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; padding-bottom: 3px; font-size: .78em; border-bottom: 1px dashed rgba(29,43,18,.45); }
+.hud-wv.is-pager .hd { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; padding-bottom: 3px; font-size: max(calc(11px * var(--hud-fs, 1)), .78em); border-bottom: 1px dashed rgba(29,43,18,.45); }
 .hud-wv.is-pager .msg p { overflow-wrap: anywhere; }
 .hud-wv.is-pager .tel { display: block; margin-top: 4px; font-size: .9em; }
 .hud-wv.is-pager .keys { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; }
@@ -960,7 +994,7 @@
 .hud-wv.is-pager .tri { width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 7px solid #cfd5db; }
 .hud-wv.is-pager .tri.is-l { border-left: 0; border-right: 7px solid #cfd5db; }
 .hud-wv.is-pager .grip { width: 40px; height: 8px; border-radius: 4px; background: repeating-linear-gradient(90deg, #2a2d32 0 2px, #3d4148 2px 4px); }
-@container (max-width: 300px) { .hud-wv.is-pager .lcd { font-size: .74em; } }
+@container (max-width: 300px) { .hud-wv.is-pager .lcd { font-size: max(calc(11px * var(--hud-fs, 1)), .74em); } }
 
 /* =========================================================================
    НАЖАТИЯ (render/world-views.js → действиеМира): кликабельные части видов.
@@ -986,7 +1020,7 @@
 /* Первая полоса: заметка в колонке свёрнута до четырёх строк. */
 .hud-wv.is-front .story p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .hud-wv.is-front .story.is-open p { display: block; -webkit-line-clamp: unset; }
-.hud-wv.is-front .story .more { display: inline-block; margin-top: 3px; font: italic 700 .72em/1.2 Georgia, serif; color: color-mix(in oklab, #c0392b 62%, var(--ink)); border-bottom: 1px dotted currentColor; }
+.hud-wv.is-front .story .more { display: inline-block; margin-top: 3px; font: italic 700 max(calc(11px * var(--hud-fs, 1)), .72em)/1.2 Georgia, serif; color: color-mix(in oklab, #c0392b 62%, var(--ink)); border-bottom: 1px dotted currentColor; }
 .hud-wv.is-front .story.is-open .more { display: none; }
 @media (hover: hover) and (pointer: fine) { .hud-wv.is-front .story[data-wv]:hover h4 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; } }
 
@@ -1025,7 +1059,7 @@
 
 /* Сарафанное радио: «передать дальше» — счёт растёт, по узлу бежит волна. */
 .hud-wv.is-chain .cnt { font-weight: 800; color: color-mix(in srgb, var(--v-acc) 50%, var(--ink-hi, #fff)); }
-.hud-wv.is-chain .hint { display: inline-block; margin-top: 5px; font-size: .62em; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, color-mix(in srgb, var(--v-acc) 55%, var(--ink-hi, #fff)) 55%, var(--hud-grey, #8a8690)); opacity: 1; transition: opacity .2s; }
+.hud-wv.is-chain .hint { display: inline-block; margin-top: 5px; font-size: max(calc(11px * var(--hud-fs, 1)), .62em); letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, color-mix(in srgb, var(--v-acc) 55%, var(--ink-hi, #fff)) 55%, var(--hud-grey, #8a8690)); opacity: 1; transition: opacity .2s; }
 @media (hover: hover) and (pointer: fine) { .hud-wv.is-chain li:hover .hint { opacity: 1; } .hud-wv.is-chain li:hover > div { border-color: color-mix(in srgb, var(--v-acc) 50%, transparent); } }
 .hud-wv.is-chain li.is-pass .node { animation: hud-wv-pulse .7s ease-out; }
 .hud-wv.is-chain li.is-pass .cnt { display: inline-block; animation: hud-wv-pop .4s cubic-bezier(.2,.9,.3,1.6); }
@@ -1039,7 +1073,7 @@
 .hud-wv.is-board .tk.is-set .star { width: 13px; }
 .hud-wv.is-board .tk.is-set { background: rgba(255,176,0,.09); }
 .hud-wv.is-board .tk.is-pop { animation: hud-wv-flash .5s ease; }
-.hud-wv.is-board .tape { margin: 6px -10px -8px; padding: 4px 0; overflow: hidden; white-space: nowrap; font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: #c99a3a; border-top: 1px dashed #3a3020; background: rgba(255,176,0,.04); }
+.hud-wv.is-board .tape { margin: 6px -10px -8px; padding: 4px 0; overflow: hidden; white-space: nowrap; font-size: max(calc(11px * var(--hud-fs, 1)), .7em); letter-spacing: .06em; text-transform: uppercase; color: #c99a3a; border-top: 1px dashed #3a3020; background: rgba(255,176,0,.04); }
 .hud-wv.is-board .tape span { display: inline-block; padding-left: 100%; }
 .hud-wv-eco.is-board:is(.fx-active, .fx-hold) .tape span { animation: hud-wv-ticker 22s linear infinite; }
 @media not all and (hover: hover) and (pointer: fine) { .hud-wv-eco.is-board.fx-hold:not(.fx-tap):not(.fx-active):not(.fx-on) .tape span { animation-play-state: paused !important; } }
@@ -1049,7 +1083,10 @@
 @container (max-width: 300px) { .hud-wv.is-board .tape { display: none; } }
 
 /* Диспетчерская: «принято» — лампа зелёная, вызов приглушён. */
-.hud-wv.is-dispatch .hd .cnt { margin-left: auto; color: #2f7d5f; }
+/* Счётчик вызовов — пилюля: цвет берётся от акцента темы, но сдвинут по кругу, поэтому виден рядом с ним. */
+.hud-wv.is-dispatch .hd .cnt { --cn: var(--hud-k-amber); margin-left: auto; padding: 2px 10px; border-radius: var(--hud-r-chip); white-space: nowrap; font-weight: 700; color: color-mix(in srgb, var(--cn) 58%, #fff); background: color-mix(in srgb, var(--cn) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cn) 62%, transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-dispatch .hd .cnt { color: color-mix(in srgb, var(--cn) 92%, #000); background: color-mix(in srgb, var(--cn) 16%, transparent); }
+@supports (color: oklch(from red l c h)) { .hud-wv.is-dispatch .hd .cnt { --cn: oklch(from var(--v-acc) .8 .13 calc(h + 75)); } :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-dispatch .hd .cnt { --cn: oklch(from var(--v-acc) .42 .11 calc(h + 75)); } }
 .hud-wv.is-dispatch .call { transition: background-color .2s, opacity .3s; }
 @media (hover: hover) and (pointer: fine) { .hud-wv.is-dispatch .call:hover { background: rgba(80,255,180,.05); } }
 .hud-wv.is-dispatch .ok { display: none; margin-left: 6px; padding: 0 5px; border-radius: 3px; font-style: normal; font-size: .85em; letter-spacing: .08em; color: #052; background: #5fe3a8; text-shadow: none !important; }
@@ -1081,7 +1118,7 @@
 
 /* Стихии: заголовок сворачивает раздел. */
 .hud-wv.is-elements h5 { user-select: none; }
-.hud-wv.is-elements h5 small { margin-left: auto; font-size: .9em; opacity: 1; }
+.hud-wv.is-elements h5 small { margin-left: auto; font-size: max(calc(10px * var(--hud-fs, 1)), .9em); opacity: 1; }
 .hud-wv.is-elements .chev { width: 7px; height: 7px; margin: -3px 2px 0 6px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg); transition: transform .25s, margin .25s; }
 .hud-wv.is-elements section.is-folded .chev { transform: rotate(-45deg); margin-top: 1px; }
 .hud-wv.is-elements section.is-folded ul { display: none; }
@@ -1219,8 +1256,16 @@
   background: radial-gradient(120% 70% at 25% 0%, color-mix(in oklab, var(--hud-paper-ink) 9%, transparent), transparent 60%), radial-gradient(60% 40% at 90% 100%, rgba(150,110,50,.16), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--pp) var(--wv-a), transparent), color-mix(in srgb, var(--pp2) var(--wv-a), transparent));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent), inset 0 0 36px rgba(120,90,40,.14);
 }
-.hud-wv.is-tv .screen { background: radial-gradient(90% 70% at 50% 15%, color-mix(in srgb, #1d5aa8 var(--wv-a), transparent), color-mix(in srgb, #0b1f45 var(--wv-a), transparent) 60%, color-mix(in srgb, #050b1c var(--wv-a), transparent)); }
-.hud-wv.is-tv .skyline { opacity: .6; }
+/* Синий свет студии — только за ведущим; лист с новостью — стекло в цвет темы. */
+/* Лист с новостью подсвечен студией: синева и немного маджентового поверх цвета темы. */
+.hud-wv.is-tv .screen { background: var(--glass-sheen, none), radial-gradient(90% 80% at 100% 0%, color-mix(in srgb, #d14bd0 26%, transparent), transparent 70%), linear-gradient(100deg, color-mix(in srgb, #2f7bff 34%, transparent), color-mix(in srgb, #2a3fb8 26%, transparent)), color-mix(in srgb, var(--hud-sheet-c) var(--hud-sheet-b), transparent); border-color: color-mix(in srgb, #4b8cff 46%, #14141c); box-shadow: 0 0 0 1px color-mix(in srgb, #7fb4ff 34%, transparent), 0 14px 26px -14px rgba(0,0,0,.8); }
+.hud-wv.is-tv .screen::before { content: ''; grid-area: 1 / 1 / 2 / 2; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 46% at 88% 22%, color-mix(in srgb, #ff5fb4 50%, transparent), transparent 72%), radial-gradient(56% 50% at 8% 34%, color-mix(in srgb, #22d3ee 46%, transparent), transparent 72%), radial-gradient(90% 80% at 50% 12%, color-mix(in srgb, #2f86f0 var(--wv-a), transparent), color-mix(in srgb, #2547b4 var(--wv-a), transparent) 58%, color-mix(in srgb, #3b1f78 var(--wv-a), transparent)); }
+.hud-wv.is-tv :is(.beams, .skyline) { grid-area: 1 / 1 / 2 / 2; border-radius: 0; }
+.hud-wv.is-tv .lower { background: none; }
+.hud-wv.is-tv .seg :is(p, p ~ *) { color: var(--hud-text, #e6eefc); }
+.hud-wv.is-tv .skyline { opacity: 1; }
+/* Окна ночного города: тёплые, голубые и розовые огни. */
+.hud-wv.is-tv .skyline::after { content: ''; position: absolute; inset: 38% 0 0; background: radial-gradient(circle, #ffd76a 1.1px, transparent 1.6px) 0 0 / 17px 13px, radial-gradient(circle, #7fe3ff 1px, transparent 1.5px) 7px 6px / 23px 15px, radial-gradient(circle, #ff8fce 1px, transparent 1.5px) 12px 3px / 31px 19px; }
 .hud-wv.is-tv .lower b { background: linear-gradient(90deg, color-mix(in srgb, var(--hud-paper) var(--wv-sky), transparent), color-mix(in srgb, color-mix(in oklab, #9fb0d0 var(--hud-paper-tint), var(--hud-paper-2)) var(--wv-sky), transparent)); }
 .hud-wv.is-radio .set { background: repeating-linear-gradient(92deg, rgba(0,0,0,.08) 0 2px, transparent 2px 9px), linear-gradient(180deg, color-mix(in srgb, #6b4126 var(--wv-a), transparent), color-mix(in srgb, #3b2314 var(--wv-a), transparent) 70%, color-mix(in srgb, #2a180d var(--wv-a), transparent)); }
 .hud-wv.is-pager .pgr { background: linear-gradient(160deg, color-mix(in srgb, #3b3f46 var(--wv-a), transparent), color-mix(in srgb, #1c1e22 var(--wv-a), transparent) 60%, color-mix(in srgb, #121315 var(--wv-a), transparent)); }
@@ -1248,21 +1293,30 @@
 /* «Фракции» (Совет, Сад) и «Тем временем» (Камеры, Роман): листы те же, что в
    story-layers.css и views-plus.css, но просвечивают. Только в «Мире»: в «Памяти»
    «Тем временем» остаётся прежним. */
-:root:not(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-council { background: radial-gradient(70% 60% at 50% 70%, rgba(226,191,99,.12), transparent 70%), radial-gradient(120% 80% at 50% 0%, rgba(120,130,170,.14), transparent 60%), linear-gradient(180deg, color-mix(in srgb, #17161d var(--wv-a), transparent), color-mix(in srgb, #0f0e13 var(--wv-a), transparent)); }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-council { background: radial-gradient(70% 60% at 50% 70%, rgba(168,129,31,.14), transparent 70%), linear-gradient(180deg, color-mix(in srgb, #fbf6ea var(--wv-a), transparent), color-mix(in srgb, #efe5cf var(--wv-a), transparent)); }
-:root:not(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-greenhouse { background:
-    linear-gradient(90deg, transparent calc(100% / 3 - 1px), rgba(190,230,210,.09) calc(100% / 3 - 1px) calc(100% / 3), transparent calc(100% / 3)) 0 0 / 100% 100%,
-    linear-gradient(0deg, transparent 49.6%, rgba(190,230,210,.07) 49.6% 50.4%, transparent 50.4%),
-    linear-gradient(115deg, transparent 30%, rgba(200,240,220,.05) 38%, transparent 46%),
-    radial-gradient(90% 60% at 50% 0%, rgba(110,180,150,.16), transparent 70%), linear-gradient(180deg, color-mix(in srgb, #0e1916 var(--wv-a), transparent), color-mix(in srgb, #0a1210 var(--wv-a), transparent)); }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-greenhouse { background:
-    linear-gradient(90deg, transparent calc(100% / 3 - 1px), rgba(60,110,90,.12) calc(100% / 3 - 1px) calc(100% / 3), transparent calc(100% / 3)) 0 0 / 100% 100%,
-    linear-gradient(0deg, transparent 49.6%, rgba(60,110,90,.1) 49.6% 50.4%, transparent 50.4%),
-    linear-gradient(115deg, transparent 30%, rgba(255,255,255,.4) 38%, transparent 46%), linear-gradient(180deg, color-mix(in srgb, #eaf4ee var(--wv-a), transparent), color-mix(in srgb, #d9eadf var(--wv-a), transparent)); }
-.hud-world-container .hud-vp-cam-screen { background: radial-gradient(120% 90% at 50% 40%, color-mix(in srgb, #1d2a22 var(--wv-a), transparent), color-mix(in srgb, #070a08 var(--wv-a), transparent)); }
-:root:not(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-vp-novel { background: linear-gradient(90deg, rgba(0,0,0,.4), transparent 14px), radial-gradient(120% 90% at 70% 10%, color-mix(in srgb, #2c251e var(--wv-a), transparent), color-mix(in srgb, #221c16 var(--wv-a), transparent) 70%, color-mix(in srgb, #1b1612 var(--wv-a), transparent)); }
-:root:is(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-vp-novel { background: linear-gradient(90deg, rgba(0,0,0,.22), transparent 14px), radial-gradient(120% 90% at 70% 10%, color-mix(in srgb, #fbf6ea var(--wv-a), transparent), color-mix(in srgb, #efe5cf var(--wv-a), transparent) 70%, color-mix(in srgb, #e4d6b8 var(--wv-a), transparent)); }
+/* Теплица и зал — стекло в цвет темы, лёгкое, как вложенные плашки; скины с бумагой остаются плотными. */
+:root:not(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-world-container :is(.hud-rep-council, .hud-rep-greenhouse) { --wv-a: calc(5% + var(--hud-card-inner-alpha, 15%) * .4); }
+:root:is(.hud-scheme-light, .hud-kinds-light):not(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-world-container :is(.hud-rep-council, .hud-rep-greenhouse) { --wv-a: calc(16% + var(--hud-card-inner-alpha, 15%) * .4); }
+:root:not(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-council { background: var(--glass-sheen, none), radial-gradient(70% 60% at 50% 70%, rgba(226,191,99,.12), transparent 70%), radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--hud-accent, #d96a8a) 14%, transparent), transparent 60%), linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, var(--hud-card-inner-color, #1c161b)) var(--wv-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 16%, var(--hud-card-inner-color, #1c161b)) var(--wv-a), transparent)); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-council { background: var(--glass-sheen, none), radial-gradient(70% 60% at 50% 70%, rgba(168,129,31,.14), transparent 70%), linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 10%, var(--hud-card-inner-color, #fff)) var(--wv-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 18%, var(--hud-card-inner-color, #fff)) var(--wv-a), transparent)); }
+:root:not(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-greenhouse { background: var(--glass-sheen, none),
+    linear-gradient(90deg, transparent calc(100% / 3 - 1px), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 45%, #fff) 16%, transparent) calc(100% / 3 - 1px) calc(100% / 3), transparent calc(100% / 3)) 0 0 / 100% 100%,
+    linear-gradient(115deg, transparent 30%, rgba(255,255,255,.07) 38%, transparent 46%),
+    radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--hud-accent, #d96a8a) 16%, transparent), transparent 70%), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, var(--hud-card-inner-color, #1c161b)) var(--wv-a), transparent); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-greenhouse { background: var(--glass-sheen, none),
+    linear-gradient(90deg, transparent calc(100% / 3 - 1px), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 60%, #3a2c34) 18%, transparent) calc(100% / 3 - 1px) calc(100% / 3), transparent calc(100% / 3)) 0 0 / 100% 100%,
+    linear-gradient(115deg, transparent 30%, rgba(255,255,255,.4) 38%, transparent 46%),
+    radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--hud-accent, #d96a8a) 16%, transparent), transparent 70%), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, var(--hud-card-inner-color, #1c161b)) var(--wv-a), transparent); }
+/* Экран камеры — стекло в цвет темы, строки развёртки и виньетка поверх. */
+.hud-world-container .hud-vp-cam-screen { --cg: #7df0a0; color: color-mix(in srgb, var(--cg) 34%, var(--hud-text, #e6e6ee)); border-color: color-mix(in srgb, #3fae68 62%, #26302a); background: var(--glass-sheen, none), radial-gradient(110% 80% at 50% 42%, color-mix(in srgb, #46c878 34%, transparent), transparent 74%), color-mix(in srgb, #0c2b18 var(--wv-a), transparent); box-shadow: inset 0 0 30px color-mix(in srgb, #03120a 62%, transparent), 0 0 0 1px color-mix(in srgb, #46c878 22%, transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-world-container .hud-vp-cam-screen { --cg: #0f5a2c; color: color-mix(in srgb, var(--cg) 62%, var(--hud-text, #1c1c1c)); border-color: color-mix(in srgb, #3c9a5f 70%, transparent); background: var(--glass-sheen, none), radial-gradient(110% 80% at 50% 42%, color-mix(in srgb, #ffffff 40%, transparent), transparent 74%), color-mix(in srgb, #9fdcb4 var(--wv-a), transparent); box-shadow: inset 0 0 26px color-mix(in srgb, #3c9a5f 30%, transparent); }
 /* В старине под видами объявлений — дощатый щит (era-medieval.css, !important). */
+/* Страница романа — стекло в цвет темы: корешок, тень и стопка листов остаются. */
+:root:not(.hud-scheme-light, .hud-kinds-light, .hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-world-container .hud-vp-novel { color: var(--hud-text, #f1e4cc);
+  background: linear-gradient(90deg, rgba(0,0,0,.42), transparent 14px), var(--glass-sheen, linear-gradient(transparent, transparent)), radial-gradient(120% 90% at 70% 8%, color-mix(in srgb, #b9803c 20%, transparent), transparent 72%), linear-gradient(180deg, color-mix(in srgb, #5e3919 calc(34% + var(--hud-sheet-b)), transparent), color-mix(in srgb, #4a2c14 calc(34% + var(--hud-sheet-b)), transparent)), color-mix(in srgb, var(--hud-sheet-c) var(--hud-sheet-b), transparent);
+  box-shadow: 0 10px 18px -10px rgba(0,0,0,.6), inset 0 0 0 1px color-mix(in srgb, #d6a85e 46%, transparent), inset 0 0 34px color-mix(in srgb, #1d0f05 52%, transparent), 3px 3px 0 -1px #6d4a2a, 5px 5px 0 -2px #523619; }
+:root:is(.hud-scheme-light, .hud-kinds-light):not(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-world-container .hud-vp-novel { color: var(--hud-text, #3a2712);
+  background: linear-gradient(90deg, rgba(90,50,10,.26), transparent 14px), var(--glass-sheen, linear-gradient(transparent, transparent)), radial-gradient(120% 90% at 70% 8%, color-mix(in srgb, #fff6df 60%, transparent), transparent 72%), linear-gradient(180deg, color-mix(in srgb, #f3dcae calc(34% + var(--hud-sheet-b)), transparent), color-mix(in srgb, #e6c688 calc(38% + var(--hud-sheet-b)), transparent)), color-mix(in srgb, var(--hud-sheet-c) var(--hud-sheet-b), transparent);
+  box-shadow: 0 10px 18px -10px rgba(90,55,15,.4), inset 0 0 0 1px color-mix(in srgb, #b98a3e 52%, transparent), inset 0 0 30px color-mix(in srgb, #c2924a 30%, transparent), 3px 3px 0 -1px #e5cd9c, 5px 5px 0 -2px #d4b67c; }
 .hud-world-container.era-skin .hud-wv-ads { background: repeating-linear-gradient(0deg, transparent 0 36px, color-mix(in oklab, var(--e-wood-lo) 40%, transparent) 36px 38px), repeating-linear-gradient(90deg, transparent 0 9px, color-mix(in oklab, var(--e-wood-lo) 18%, transparent) 9px 10px, transparent 10px 23px), linear-gradient(color-mix(in srgb, var(--e-wood-hi) var(--wv-a), transparent), color-mix(in srgb, var(--e-wood) var(--wv-a), transparent) 50%, color-mix(in srgb, var(--e-wood-lo) var(--wv-a), transparent)) !important; }
 
 /* Ячейки прогноза и гороскопа лежат на подложке раздела: то же стекло второй раз
@@ -1309,7 +1363,7 @@
 :where(:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence)) .hud-wv.is-chain .hint { opacity: .85; }
 /* Цветные подписи (отношение, удача, ник, рубрика) на стекле сливались с обоями:
    цвет тот же, но светлее. Смысл цвета сохраняется — красное остаётся красноватым. */
-:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-mw-know b { color: color-mix(in oklab, var(--kn) 45%, var(--hud-text, #eee)); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-mw-know .hud-kp { color: color-mix(in oklab, var(--kn) 45%, var(--hud-text, #eee)); }
 :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-rep em { color: var(--hud-text, #eee); }
 :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-rep-card .att { color: var(--hud-text, #eee); background: color-mix(in srgb, var(--rep) 30%, rgba(0,0,0,.5)); }
 :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :is(.hud-wv.is-wheel .list i, .hud-wv.is-gems small) { color: color-mix(in oklab, var(--tn) 45%, var(--hud-text, #eee)); }
@@ -1326,3 +1380,88 @@
    details.hud-smooth начинается с прозрачного кадра: «Тем временем» открывалось
    пустым и оставалось пустым. Раскрытие — ответ на нажатие, его не держим. */
 .era details.hud-smooth[open] > :not(summary) { animation-play-state: running !important; }
+
+/* Небо суток: у утра низ кремовый, а буквы шли белые (.is-sky .band сильнее цвета полосы). Днём низ голубой и светлый: градусы тёмные, под белыми буквами — тень. */
+.hud-wv.is-sky:not(.dw) .band.b-dawn { color: #3a2418; text-shadow: none; }
+.hud-wv.is-sky:not(.dw) .band.b-dawn > * { color: inherit; text-shadow: none; }
+.hud-wv.is-sky:not(.dw) .band.b-noon .tp { color: #0b2440; text-shadow: none; }
+.hud-wv.is-sky:not(.dw) :is(.b-noon .pd, .b-dusk .pd, .b-dusk .tp) { text-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 5px rgba(10,24,48,.5); }
+
+/* === Листы видов — стекло на тёмных темах ===
+   Цвет темы с оттенком материала, плотность — за ползунком «Плашки» (--hud-sheet-*, base.css).
+   Светлые темы держат бумагу: на ней тёмные чернила. */
+/* Доска и листки объявлений — стекло в цвет темы; у доски деревянная рамка. Скины с бумагой остаются плотными. */
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-wv.is-tearoff:not(.dw) .post { background: var(--glass-sheen, none), color-mix(in srgb, var(--hud-sheet-c) var(--hud-sheet-a), transparent); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--hud-accent) 30%, #8a5f3a), inset 0 0 0 4px rgba(0,0,0,.35); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-wv.is-tearoff:not(.dw) .note { background: var(--glass-sheen, none), color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 26%, var(--hud-card-inner-color, #1c161b)) var(--hud-sheet-b), transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hud-accent) 34%, transparent), 0 3px 7px rgba(0,0,0,.18); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-wv.is-tearoff:not(.dw) .fringe span { background: none; color: var(--hud-paper-ink); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-wv.is-tearoff:not(.dw) .note b { color: color-mix(in srgb, #7fa6ff 20%, #fff); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-wv.is-tearoff:not(.dw) .note::before { background: color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 50%, #fff) 34%, transparent); }
+/* === конец листов === */
+
+/* Эфир: строки выпуска — каждая своим цветом, номер пилюлей. */
+.hud-wv.is-tv .rundown li { --rc: var(--hud-k-blue); border-left-color: var(--rc); background: linear-gradient(90deg, color-mix(in srgb, var(--rc) 24%, transparent), color-mix(in srgb, var(--rc) 7%, transparent)); }
+.hud-wv.is-tv .rundown li:nth-child(6n + 2) { --rc: var(--hud-k-pink); } .hud-wv.is-tv .rundown li:nth-child(6n + 3) { --rc: var(--hud-k-amber); } .hud-wv.is-tv .rundown li:nth-child(6n + 4) { --rc: var(--hud-k-teal); } .hud-wv.is-tv .rundown li:nth-child(6n + 5) { --rc: var(--hud-k-violet); } .hud-wv.is-tv .rundown li:nth-child(6n) { --rc: var(--hud-k-orange); }
+.hud-wv.is-tv .rundown em { padding: 2px 8px; border-radius: var(--hud-r-chip); color: color-mix(in srgb, var(--rc) 34%, #fff); background: color-mix(in srgb, var(--rc) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rc) 56%, transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-tv .rundown em { color: color-mix(in srgb, var(--rc) 66%, #000); background: color-mix(in srgb, var(--rc) 14%, transparent); }
+.hud-wv.is-tv .rundown .go { border-left-color: var(--rc); }
+
+/* Граффити: общий стиль меток Таверны (.tag) рисовал вокруг надписи рамку. Вместо неё — облачко краски под буквами. */
+.hud-wv.is-graffiti .tag { display: block; width: auto; border: 0; border-radius: 14px; margin-inline: 8px; padding: 2px 4px; --hz: rgba(16,5,7,.6); background: var(--hz); box-shadow: 0 0 9px 5px var(--hz); --c: #ff8cc0; }
+.hud-wv.is-graffiti .c1 { --c: #5cf2ff; } .hud-wv.is-graffiti .c2 { --c: #ffe83d; } .hud-wv.is-graffiti .c3 { --c: #a4ff5e; } .hud-wv.is-graffiti .c4 { --c: #fff; }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-graffiti .tag { --c: #a30f58; --hz: rgba(255,246,240,.72); text-shadow: 1px 1px 0 rgba(255,255,255,.7) !important; -webkit-text-stroke-color: #fff; }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-graffiti .c1 { --c: #075a78; } :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-graffiti .c2 { --c: #7a4c00; } :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-graffiti .c3 { --c: #255f10; } :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-graffiti .c4 { --c: #40262a; }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-graffiti .ghost { opacity: .3; } :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-graffiti .ghost i { -webkit-text-stroke-color: #7a3020; }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-graffiti .walk { border-top-color: #a99a94; background: repeating-linear-gradient(90deg, transparent 0 46px, rgba(70,40,30,.28) 46px 48px), linear-gradient(180deg, #d9cec9, #bdb0aa); }
+
+/* Отрывные листки: у каждой рубрики свой цвет — листок, скотч, заголовок и бахрома. */
+.hud-wv.is-tearoff .note { --kc: var(--hud-k-blue); }
+.hud-wv.is-tearoff .rk-green { --kc: var(--hud-k-green); } .hud-wv.is-tearoff .rk-red { --kc: var(--hud-k-red); } .hud-wv.is-tearoff .rk-amber { --kc: var(--hud-k-amber); } .hud-wv.is-tearoff .rk-violet { --kc: var(--hud-k-violet); } .hud-wv.is-tearoff .rk-teal { --kc: var(--hud-k-teal); } .hud-wv.is-tearoff .rk-orange { --kc: var(--hud-k-orange); } .hud-wv.is-tearoff .rk-pink { --kc: var(--hud-k-pink); }
+.hud-os-card .hud-wv.is-tearoff.is-tearoff:not(.dw) .note { box-shadow: 0 4px 9px -2px rgba(0,0,0,.45), inset 0 3px 0 var(--kc), inset 0 0 0 1px color-mix(in srgb, var(--kc) 52%, transparent), inset 0 0 0 1000px color-mix(in srgb, var(--kc) 15%, transparent); }
+.hud-os-card .hud-wv.is-tearoff.is-tearoff:not(.dw) .note::before { background: color-mix(in srgb, var(--kc) 62%, transparent) !important; }
+.hud-os-card .hud-world-container .hud-wv.is-tearoff.is-tearoff.is-tearoff:not(.dw) .note b { display: table; max-width: 100%; box-sizing: border-box; margin: 2px auto 8px; padding: 3px 10px; border-radius: var(--hud-r-chip); letter-spacing: .06em; text-shadow: none; color: color-mix(in srgb, var(--kc) 56%, #fff) !important; background: color-mix(in srgb, var(--kc) 24%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc) 60%, transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-os-card .hud-world-container .hud-wv.is-tearoff.is-tearoff.is-tearoff:not(.dw) .note b { color: color-mix(in srgb, var(--kc) 66%, #000) !important; background: color-mix(in srgb, var(--kc) 14%, transparent); }
+.hud-os-card .hud-wv.is-tearoff.is-tearoff:not(.dw) .fringe { border-top: 1px dashed color-mix(in srgb, var(--kc) 74%, transparent); }
+.hud-os-card .hud-wv.is-tearoff.is-tearoff:not(.dw) .fringe span { border-left-color: color-mix(in srgb, var(--kc) 60%, transparent); background: color-mix(in srgb, var(--kc) 16%, transparent); }
+.hud-os-card .hud-wv.is-tearoff.is-tearoff:not(.dw) .fringe span:nth-child(even) { background: color-mix(in srgb, var(--kc) 28%, transparent); }
+
+/* «Предсказание дня» на светлой теме: сиреневая подпись терялась на сиреневой плашке. */
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) :is(.hud-world-container .hud-horo-prediction-label, .hud-wv-horo .fate small) { color: color-mix(in srgb, #5b3a9e 84%, var(--hud-text, #2a1d30)); }
+/* Знаки в списке гороскопа: свой цвет, но видимый на любом листе. */
+.hud-wv.is-wheel .list i { color: color-mix(in srgb, var(--tn) 74%, #fff); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-wheel .list i { color: color-mix(in srgb, var(--tn) 44%, #1a1020); }
+/* Диспетчерская на светлой теме: розовое на розовом читалось слабо. */
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-dispatch :is(.hd, .ch) { color: color-mix(in srgb, var(--v-acc) 66%, #1a0a12); }
+.hud-wv.is-tv .studio .live { color: #fff; background: #b80f18; }
+
+/* Роман: подписи и пилюли плотнее — страница снова цветная. */
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-world-container .hud-vp-novel-head { color: #f3d8a4; }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-world-container .hud-vp-novel-par p > i { color: #f0e2c8; }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-world-container .hud-vp-novel-margin .pill { color: color-mix(in srgb, var(--kc) 42%, #fff); background: color-mix(in srgb, var(--kc) 20%, rgba(20,8,2,.34)); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-world-container .hud-vp-novel-margin .pill { color: color-mix(in srgb, var(--kc) 68%, #000); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-world-container .hud-vp-novel-folio { color: #5a4522; }
+
+/* На светлой теме доска светлая, цвета тёплого дерева, а листки над ней светлее её. */
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-os-card .hud-wv.is-tearoff:not(.dw) .post { background: repeating-linear-gradient(0deg, transparent 0 25px, rgba(120,76,34,.2) 25px 26px), linear-gradient(160deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 14%, #e6c796) var(--wv-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent) 18%, #d2a86c) var(--wv-a), transparent)); box-shadow: inset 0 0 0 3px color-mix(in srgb, #9a6a38 62%, transparent), inset 0 0 18px rgba(120,76,34,.2); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-os-card .hud-wv.is-tearoff:not(.dw) .note { background: color-mix(in srgb, color-mix(in srgb, var(--kc) 6%, #fffaf4) calc(var(--wv-a) + 22%), transparent); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-os-card .hud-wv.is-tearoff.is-tearoff:not(.dw) .fringe span { color: color-mix(in srgb, var(--kc) 58%, #000); }
+
+/* На тёмной теме под рубрикой и бахромой — затемнённый цвет: буквы читаются и на светлом стекле. */
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-os-card .hud-world-container .hud-wv.is-tearoff.is-tearoff.is-tearoff:not(.dw) .note b { color: color-mix(in srgb, var(--kc) 34%, #fff) !important; background: color-mix(in srgb, var(--kc) 24%, rgba(10,6,10,.66)); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-os-card .hud-wv.is-tearoff.is-tearoff:not(.dw) .fringe span { color: #fff; background: color-mix(in srgb, var(--kc) 26%, rgba(10,6,10,.54)); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-os-card .hud-wv.is-tearoff.is-tearoff:not(.dw) .fringe span:nth-child(even) { background: color-mix(in srgb, var(--kc) 42%, rgba(10,6,10,.54)); }
+
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-os-card .hud-wv.is-tearoff.is-tearoff:not(.dw) .note { box-shadow: 0 4px 9px -2px rgba(0,0,0,.45), inset 0 3px 0 var(--kc), inset 0 0 0 1px color-mix(in srgb, var(--kc) 52%, transparent), inset 0 0 0 1000px color-mix(in srgb, var(--kc) 24%, rgba(10,6,10,.42)); }
+
+/* Телефон: номер сюжета — над заголовком, иначе длинное слово рвалось; у страницы романа поля уже. */
+.hud-world-container .hud-vp-novel-head { text-align: center; }
+@container (max-width: 235px) {
+  .hud-wv.is-tv .rundown li { grid-template-columns: minmax(0, 1fr) 12px; gap: 5px 8px; padding: 7px 9px; }
+  .hud-wv.is-tv .rundown em { grid-column: 1; justify-self: start; }
+  .hud-wv.is-tv .rundown b { grid-area: 2 / 1; min-width: 0; overflow-wrap: break-word; }
+  .hud-wv.is-tv .rundown .go { grid-area: 1 / 2 / 3 / 3; }
+}
+.hud-world-container .hud-vp-novels { container: hud-novel / inline-size; }
+@container hud-novel (max-width: 235px) {
+  .hud-world-container .hud-vp-novels > .hud-vp-novel { padding-inline: 14px 10px; }
+  .hud-world-container .hud-vp-novel-margin .pill { padding-inline: 5px 7px; letter-spacing: 0; }
+}

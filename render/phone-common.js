@@ -4,18 +4,20 @@
 // сообщения и сбор собеседников по строкам переписки. Лежит отдельно,
 // чтобы ни один из двух модулей не пришлось объявлять главным.
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.25';
-import { разобратьАдресСообщения, escapeHtml, defeatWI, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.25';
-import { overrideAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.25';
-import { namesLikelySame, ктоЗаЗаписью, настоящееИмяКонтакта } from '../names.js?v=23.91.25';
-import { G_ICONS } from './icons.js?v=23.91.25';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.26';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.26';
+import { фотоПоИмени } from '../avatars.js?v=23.91.26';
+import { namesLikelySame, ктоЗаЗаписью, настоящееИмяКонтакта } from '../names.js?v=23.91.26';
+import { G_ICONS } from './icons.js?v=23.91.26';
 
 // Обращения без адресата: такие имена в собеседники не годятся.
 const GENERIC_PARTY = /^(все|всем|all|everyone|группа|group|чат|chat|вы|you|user|я|me)$/i;
 
-// Кружок собеседника. Если для имени назначена ручная аватарка, подставляем
-// её фоном прямо в существующий элемент: разметка и классы не меняются, а
-// буква прячется классом has-img. Иначе — прежний кружок с инициалом.
+// Кружок собеседника. Фото ищем как «Контакты» и остальные блоки: ручная
+// аватарка, персона игрока, карточка Таверны (avatars.js → фотоПоИмени). Оно
+// ложится фоном прямо в существующий элемент: разметка и классы не меняются, а
+// буква прячется классом has-img. Фото нет — кружок с инициалом.
+// точно — общий чат или служба: лицо по похожему имени им не положено.
 // Буква остаётся в разметке всегда — при фотографии её прячет класс
 // has-img (color: transparent). Благодаря этому аватарку можно поменять
 // прямо на месте, не пересобирая блок: см. refreshAvatarFaces.
@@ -39,12 +41,12 @@ export function msgTimeOf(raw) {
 }
 // label — имя на экране, если фото ищем по другому (ласковая запись «Любимая»:
 // фото её настоящего имени, буква «Л»).
-export function avaFace(name, cls, fallbackBg, inner, label = '') {
-  const url = адресДляCss(overrideAvatarUrl(name));
+export function avaFace(name, cls, fallbackBg, inner, label = '', точно = false) {
+  const url = адресДляCss(фотоПоИмени(name, точно));
   const наЭкране = String(label || '').trim() || String(name || '').trim();
   const letter = наЭкране ? инициалыИмени(наЭкране, 1) : '?';
   const bg = fallbackBg && fallbackBg !== 'transparent' ? fallbackBg : 'none';
-  return `<span class="${cls}${url ? ' has-img' : ''}" data-ava-auto="1" data-ava-name="${escapeHtml(String(name || ''))}` +
+  return `<span class="${cls}${url ? ' has-img' : ''}" data-ava-auto="1"${точно ? ' data-ava-exact="1"' : ''} data-ava-name="${escapeHtml(String(name || ''))}` +
     `" data-ava-bg="${escapeHtml(bg)}" style="background-image:${url ? `url('${url}')` : bg}"` +
     `>${escapeHtml(letter)}${inner || ''}</span>`;
 }
@@ -120,6 +122,19 @@ export function collectCounterparts(messages, owner) {
     });
   });
   return seen;
+}
+
+/**
+ * Общий чат: собеседников больше одного, и название — не имя одного из них.
+ * Тогда лицо ставим только при полном совпадении имени (avaFace, точно).
+ * Одна чужая строка в личной переписке общим чатом её не делает.
+ */
+export function чатОбщий(чат, имя, владелец) {
+  const люди = collectCounterparts(чат?.messages, владелец);
+  const состав = (Array.isArray(чат?.participants) ? чат.participants : String(чат?.participants || '').split(/[;,]/)).map(s => String(s || '').trim()).filter(Boolean);
+  for (const n of состав) if (!GENERIC_PARTY.test(n) && !(владелец && namesLikelySame(n, владелец)) && !люди.some(л => namesLikelySame(л, n))) люди.push(n);
+  if (люди.length < 2) return false;
+  return состав.length > 0 || !люди.some(л => namesLikelySame(л, имя));
 }
 
 // Разбор «Кто -> Кому: текст» из одной строки сообщения.

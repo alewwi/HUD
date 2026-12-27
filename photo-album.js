@@ -12,9 +12,9 @@
 // который модель сама записала в галерею. Запись у телефона на id одна:
 // «Сгенерировать заново» меняет картинку и здесь, и в переписке.
 
-import { namesLikelySame } from './names.js?v=23.91.25';
-import { владелецИгрок } from './phone-owner.js?v=23.91.25';
-import { msgKey } from './render/msg-parts.js?v=23.91.25';
+import { namesLikelySame } from './names.js?v=23.91.26';
+import { владелецИгрок } from './phone-owner.js?v=23.91.26';
+import { msgKey } from './render/msg-parts.js?v=23.91.26';
 
 const ПОЛЕ = 'tavernosPhotoAlbum';
 const ФАЙЛ = /^hud-photo-[\w-]+\.(?:jpe?g|png|webp|gif)$/i;

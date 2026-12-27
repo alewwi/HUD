@@ -6,13 +6,14 @@
 // или воспоминание, какие образы в нём — HUD выводит из текста сам.
 // Оформление новых видов — css/dream-views.css.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.25';
-import { гдеУпомянут, чейСонПоТексту } from '../names.js?v=23.91.25';
-import { settings } from '../settings.js?v=23.91.25';
-import { видБлока } from './views.js?v=23.91.25';
-import { кружокФото } from '../avatars.js?v=23.91.25';
-import { ико } from './view-icons.js?v=23.91.25';
-import { бусиныСети, ОБОД, ПЕРО, ЛУННЫЙ_СВЕТ, раздача, знакСна, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.25';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, инициалыИмени } from '../utils.js?v=23.91.26';
+import { гдеУпомянут, чейСонПоТексту } from '../names.js?v=23.91.26';
+import { settings } from '../settings.js?v=23.91.26';
+import { видБлока } from './views.js?v=23.91.26';
+import { кружокФото } from '../avatars.js?v=23.91.26';
+import { ико } from './view-icons.js?v=23.91.26';
+import { абзацы } from './know-lines.js?v=23.91.26';
+import { бусиныСети, ОБОД, ПЕРО, ЛУННЫЙ_СВЕТ, раздача, знакСна, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.26';
 
 function buildDreamBubblesHtml() {
   let bubbles = '';
@@ -245,13 +246,15 @@ const образыHTML = (о, класс = 'hud-dv-motifs') => о.length ? `<spa
 function видОблака(сны) {
   return `<div class="hud-dv hud-dv-clouds">${сны.map((с, i) => `<div class="hud-dv-cloud t-${с.тип.ключ}" style="--i:${i}">`
     + `<div class="hud-dv-head">${лицо(с.кто)}<b>${с.кто ? escapeHtml(с.кто) : 'Сон'}</b>${ярлыкТипа(с.тип)}</div>`
-    + `<div class="hud-dv-puff"><i class="hud-dv-fx" aria-hidden="true"></i><p>${escapeHtml(с.текст)}</p>${образыHTML(с.образы)}</div>`
+    + `<div class="hud-dv-puff"><i class="hud-dv-fx" aria-hidden="true"></i>${абзацы(с.текст).map(x => `<p>${escapeHtml(x)}</p>`).join('')}${образыHTML(с.образы)}</div>`
     + `<span class="hud-dv-dots" aria-hidden="true"><i></i><i></i><i></i></span>`
     + (с.смысл ? `<div class="hud-dv-note">${ико('sparkle')}<span><small>смысл</small>${escapeHtml(с.смысл)}</span></div>` : '')
     + `</div>`).join('')}</div>`;
 }
 
 // Сонник: статья словаря — заглавный образ, «см. также», текст и толкование.
+// Рассказ сна: длинный — абзацами.
+const рассказСна = (текст) => абзацы(текст).map(x => `<p class="hud-dv-tale">${escapeHtml(x)}</p>`).join('');
 // На полях — пометка читателя: у кошмара клякса, у воспоминания засушенный
 // лист, у мечты звезда, у сна — месяц. Закладка-ленточка цвета типа.
 const ПОМЕТКИ = { nightmare: 'drop', erotic: 'rose', memory: 'leaf', wish: 'star', dream: 'moon' };
@@ -263,7 +266,7 @@ function видСонник(сны) {
       + `<header><span class="hud-dv-word">${ико(главный ? главный.значок : с.тип.значок)}${escapeHtml(слово)}</span>`
       + `<span class="hud-dv-meta">${с.кто ? escapeHtml(с.кто) + ' · ' : ''}${с.тип.имя}</span></header>`
       + (ещё.length ? `<div class="hud-dv-see">см. также: ${ещё.map(x => `<span>${x.имя}</span>`).join(', ')}</div>` : '')
-      + `<p class="hud-dv-tale">${escapeHtml(с.текст)}</p>`
+      + рассказСна(с.текст)
       + (с.смысл ? `<p class="hud-dv-gloss"><b>Толкование.</b> <span class="hud-dv-hl">${escapeHtml(с.смысл)}</span></p>` : '')
       + `</article>`;
   }).join('')}</div>`;
@@ -274,7 +277,7 @@ function видНочь(сны) {
   return `<div class="hud-dv hud-dv-night">${сны.map((с, i) => `<div class="hud-dv-sky t-${с.тип.ключ}" role="button" tabindex="0" aria-label="Рассеять туман над смыслом" style="--seed:${hudHashSeed(с.текст) % 100}">`
     + `<span class="hud-dv-stars" aria-hidden="true"></span><span class="hud-dv-moon" aria-hidden="true"></span><span class="hud-dv-fx" aria-hidden="true"></span>`
     + `<div class="hud-dv-head">${лицо(с.кто)}<b>${с.кто ? escapeHtml(с.кто) : 'Сон'}</b>${ярлыкТипа(с.тип)}</div>`
-    + `<p class="hud-dv-tale">${escapeHtml(с.текст)}</p>${образыHTML(с.образы)}`
+    + `${рассказСна(с.текст)}${образыHTML(с.образы)}`
     + (с.смысл ? `<div class="hud-dv-fog"><small>${ико('sparkle')}смысл</small><p>${escapeHtml(с.смысл)}</p><span class="hud-dv-fog-veil">нажми, чтобы рассеять туман</span></div>` : '')
     + `</div>`).join('')}</div>`;
 }
@@ -311,7 +314,7 @@ function видЛовец(сны) {
   return `<div class="hud-dv hud-dv-catcher">${сны.map((с, i) => `<div class="hud-dv-catch t-${с.тип.ключ}" style="--i:${i}">`
     + ЛУННЫЙ_СВЕТ + обруч(с, взять)
     + `<div class="hud-dv-head">${лицо(с.кто)}<b>${с.кто ? escapeHtml(с.кто) : 'Сон'}</b>${ярлыкТипа(с.тип)}</div>`
-    + `<p class="hud-dv-tale">${escapeHtml(с.текст)}</p>`
+    + рассказСна(с.текст)
     + `<p class="hud-dv-verdict">${с.тип.ключ === 'nightmare' ? 'Запутался в сети — сгорит с рассветом' : 'Прошёл сквозь центр и стёк по перьям к спящему'}</p>`
     + образыHTML(с.образы)
     + (с.смысл ? `<div class="hud-dv-note">${ико('sparkle')}<span><small>смысл</small>${escapeHtml(с.смысл)}</span></div>` : '')

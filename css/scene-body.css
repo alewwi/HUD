@@ -42,7 +42,7 @@
 .hud-heat-svg .z-pen-tag rect { fill: rgba(14, 10, 16, .82); stroke: var(--pc); stroke-width: .4; }
 .hud-heat-svg .z-pen-tag text { fill: var(--hud-text-on-dark, #fff); font-size: calc(5.4px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .02em; }
 .hud-pen-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
-.hud-pen { --pc: var(--hud-nsfw-color, #d9548a); display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 7px; border-radius: var(--hud-r-chip); font-size: .84em;
+.hud-pen { --pc: var(--hud-nsfw-color, #d9548a); display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 7px; border-radius: var(--hud-r-chip); font-size: max(calc(11px * var(--hud-fs, 1)), .84em);
   background: color-mix(in srgb, var(--pc) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc) 45%, transparent); }
 .hud-pen.p-fingers { --pc: #f0a94a; } .hud-pen.p-tongue { --pc: #ff7aa8; } .hud-pen.p-toy { --pc: #9b7bff; }
 .hud-pen > i { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 6px var(--pc); }
@@ -56,7 +56,7 @@
 /* --v — куда движется: −1 выход, +1 вход, 0 — стоит на глубине. */
 @property --v { syntax: '<number>'; inherits: true; initial-value: 0; }
 .hud-tempo { --tc: var(--hud-nsfw-color, #d9548a); --k: 1; --sw: -1; display: flex; align-items: center; gap: 14px; margin-top: 8px; padding: 10px 14px 10px 12px; border-radius: 14px;
-  background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--tc) 14%, transparent), transparent 60%), rgba(0,0,0,.18);
+  background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--tc) 14%, transparent), transparent 60%), color-mix(in srgb, color-mix(in oklab, var(--hud-nsfw-color, #d9548a) 48%, #1a070e) calc(12% + var(--hud-nsfw-a, 20%)), transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 30%, transparent); }
 .hud-tempo.l0 { --tc: #8fa6c9; } .hud-tempo.l1 { --tc: color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 50%, #c7a0ff); }
 .hud-tempo.l4 { --tc: color-mix(in srgb, var(--hud-nsfw-color, #d9548a) 60%, #ff3b3b); }
