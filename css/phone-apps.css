@@ -1044,6 +1044,13 @@ input.hud-pa-in[type] { position: absolute !important; inset: 0 auto auto 0; dis
 .hud-pgl-item[open] .hud-pgl-ph.has-img { aspect-ratio: auto; min-height: 90px; background: color-mix(in srgb, currentColor 10%, transparent) !important; }
 .hud-pgl-item[open] .hud-pgl-ph.has-img .hud-pgl-img { position: static; height: auto; max-height: 320px; object-fit: contain; }
 .hud-pgl-item:not([open]) .hud-pgl-ph.has-img { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+/* Раскрытая картинка: нажатие — во весь экран, стрелка в углу — свернуть. */
+.hud-pgl-item > summary { position: relative; }
+.hud-pgl-item.is-saved[open] .hud-pgl-ph.has-img { cursor: zoom-in; }
+.hud-pgl-fold { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; display: none; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(12, 14, 20, .72); color: #fff; }
+.hud-pgl-item.is-saved[open] .hud-pgl-ph.has-img + .hud-pgl-fold { display: grid; }
+.hud-pgl-fold::after { content: ''; position: absolute; inset: -7px; }
+.hud-pgl-fold svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .hud-pgl-from { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: calc(11.5px * var(--hud-fs, 1)); }
 .hud-pgl-from .hud-g-ico { width: 14px; height: 14px; flex: none; }
 .hud-pgl-from > span { opacity: .7; }

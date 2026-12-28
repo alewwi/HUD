@@ -26,19 +26,19 @@
 // (номер и свайп). Ни одного живого — акт не в счёт, и заражения от него тоже;
 // вернул свайп — вернулись и они.
 
-import { сохранитьМету } from '../chat-save.js?v=23.91.27';
-import { settings } from '../settings.js?v=23.91.27';
-import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.91.27';
-import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.91.27';
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.27';
-import { parseSceneDate } from '../history-analyzer.js?v=23.91.27';
-import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.91.27';
-import { английский, языкЗначенийМодели } from '../i18n.js?v=23.91.27';
-import { безМатки } from '../cast.js?v=23.91.27';
-import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.91.27';
-import { дм } from './conception.js?v=23.91.27';
-import { зерно, ЗНАК_ЛАБОРАТОРИИ, штрихкод, отметкаПробы, штатив, ПОДПИСЬ_ЛАБОРАНТА, ПЕЧАТЬ_ЛАБОРАТОРИИ, СТУПКА } from './decor-era.js?v=23.91.27';
-import { убралИгрок } from '../player-edits.js?v=23.91.27';
+import { сохранитьМету } from '../chat-save.js?v=23.91.28';
+import { settings } from '../settings.js?v=23.91.28';
+import { escapeHtml, getSafeUserName, имяБезПриставки, имяДляВкладки } from '../utils.js?v=23.91.28';
+import { namesLikelySame, упомянутВТексте, именемОт, именаИзPr } from '../names.js?v=23.91.28';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.28';
+import { parseSceneDate } from '../history-analyzer.js?v=23.91.28';
+import { старина, технологии, заклинанияВМире, магияСкрыта, фэнтези } from '../era.js?v=23.91.28';
+import { английский, языкЗначенийМодели } from '../i18n.js?v=23.91.28';
+import { безМатки } from '../cast.js?v=23.91.28';
+import { близостьНазад, защитаИз, СВЕЖАЯ_БЛИЗОСТЬ } from './intimacy.js?v=23.91.28';
+import { дм } from './conception.js?v=23.91.28';
+import { зерно, ЗНАК_ЛАБОРАТОРИИ, штрихкод, отметкаПробы, штатив, ПОДПИСЬ_ЛАБОРАНТА, ПЕЧАТЬ_ЛАБОРАТОРИИ, СТУПКА } from './decor-era.js?v=23.91.28';
+import { убралИгрок } from '../player-edits.js?v=23.91.28';
 
 const КЛЮЧ = 'tavernosHudSti';
 const Д = 864e5;

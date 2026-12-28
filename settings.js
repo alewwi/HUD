@@ -160,12 +160,16 @@ export const defaultSettings = {
   photoDrawer: 'auto',
   // Людей на новых фото одевать как в карточке HUD, если одежда подходит к снимку.
   photoOutfit: true,
+  // Где был каждый из людей в ходе снимка: модель поймёт, кто рядом, а кто далеко.
+  photoPlaces: true,
   // Кто пишет промпт для фото и что он видит (photo-context.js). Профиль пуст — тот же,
   // что у HUD; токены 0 — длина ответа из Таверны. Справка уходит целиком, без обрезки.
   photoProfileId: '',
   photoMaxTokens: 4096,
   // Сколько слов просить в промпте картинки; 0 — модель решает сама.
   photoPromptWords: 120,
+  // Сколько сообщений истории видит модель: от хода снимка назад, вместе с ним; 0 — нисколько.
+  photoMessages: 2,
   photoIncludeCard: false,
   photoIncludePersona: false,
   photoLorebooks: [],

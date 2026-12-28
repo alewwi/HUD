@@ -16,47 +16,47 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.27';
-import { уверены } from './confirm-erase.js?v=23.91.27';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.27';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.91.27';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.28';
+import { уверены } from './confirm-erase.js?v=23.91.28';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.28';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.91.28';
 // X-ray на всю ширину: кнопка «Крупнее» в шапке темпа (свои обработчики нажатий).
-import './render/xray-full.js?v=23.91.27';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.27';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.27';
-import { прикрытьСырой } from './raw-guard.js?v=23.91.27';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.27';
-import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.27';
-import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.27';
-import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.27';
-import { кнопкиПузыря } from './render/messenger.js?v=23.91.27';
-import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.27';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.27';
-import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.27';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.27';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.27';
-import { общееДляЧата } from './chat-looks.js?v=23.91.27';
-import { полеВкл } from './deep-fields.js?v=23.91.27';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.27';
-import { живойШрифт } from './fonts.js?v=23.91.27';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.27';
-import { полныйПорядок } from './tabs-order.js?v=23.91.27';
-import { getWorldVotes } from './render/world.js?v=23.91.27';
-import { действиеМира } from './render/world-views.js?v=23.91.27';
-import { действиеЛинейки } from './render/views-story.js?v=23.91.27';
-import { действиеПредметов } from './render/views-things.js?v=23.91.27';
-import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.27';
-import { действиеМузыки } from './render/music.js?v=23.91.27';
-import { раскрытьПорцию } from './render/long-list.js?v=23.91.27';
-import { прогретьИсторию } from './render/carryover.js?v=23.91.27';
-import { подключитьПалитру } from './color-picker.js?v=23.91.27';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.27';
-import { вКадр, замер } from './utils.js?v=23.91.27';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.27';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.27';
-import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.27';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.27';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.27';
+import './render/xray-full.js?v=23.91.28';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.28';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.28';
+import { прикрытьСырой } from './raw-guard.js?v=23.91.28';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.28';
+import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.28';
+import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.28';
+import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.28';
+import { кнопкиПузыря } from './render/messenger.js?v=23.91.28';
+import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.28';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.28';
+import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.28';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.28';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.28';
+import { общееДляЧата } from './chat-looks.js?v=23.91.28';
+import { полеВкл } from './deep-fields.js?v=23.91.28';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.28';
+import { живойШрифт } from './fonts.js?v=23.91.28';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.28';
+import { полныйПорядок } from './tabs-order.js?v=23.91.28';
+import { getWorldVotes } from './render/world.js?v=23.91.28';
+import { действиеМира } from './render/world-views.js?v=23.91.28';
+import { действиеЛинейки } from './render/views-story.js?v=23.91.28';
+import { действиеПредметов } from './render/views-things.js?v=23.91.28';
+import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.28';
+import { действиеМузыки } from './render/music.js?v=23.91.28';
+import { раскрытьПорцию } from './render/long-list.js?v=23.91.28';
+import { прогретьИсторию } from './render/carryover.js?v=23.91.28';
+import { подключитьПалитру } from './color-picker.js?v=23.91.28';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.28';
+import { вКадр, замер } from './utils.js?v=23.91.28';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.28';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.28';
+import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.28';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.28';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.28';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -1103,11 +1103,14 @@ export function initGlobalEvents(ctx) {
       }
     };
 
-    // Вложение в переписке: снимок или ролик. Настоящего файла нет — по клику
-    // показываем описание, которое написала модель.
+    // Вложение в переписке: картинка открывается во весь экран, а пока её нет —
+    // описание, которое написала модель. Нажали на подпись под картинкой —
+    // раскрывается сама подпись: в пузыре она обрезана двумя строками.
     const media = e.target.closest('.hud-msg-media');
     if (media) {
       e.preventDefault();
+      const подпись = media.classList.contains('has-img') && e.target.closest('.hud-msg-photo-cap');
+      if (подпись) { подпись.classList.toggle('is-full'); return; }
       openPhoneMediaViewer(media);
       return;
     }
@@ -2004,7 +2007,6 @@ document.addEventListener('error', (e) => {
   if (!к || к.tagName !== 'IMG') return;
   if (к.classList.contains('hud-msg-photo-img')) { к.closest('.hud-msg-photo')?.classList.remove('has-img'); к.remove(); }
   else if (к.classList.contains('hud-pgl-img')) { к.closest('.hud-pgl-ph')?.classList.remove('has-img'); к.remove(); }
-  else if (к.classList.contains('hud-media-img')) { const art = к.closest('.hud-media-art'); art?.nextElementSibling?.removeAttribute('hidden'); art?.remove(); }
 }, true);
 
 // Реакции живут отдельно от чата, и забыть их нужно уметь отдельно.

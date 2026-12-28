@@ -8,22 +8,22 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.27';
-import { гдеПравка } from '../edit-mark.js?v=23.91.27';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.27';
-import { т, английский } from '../i18n.js?v=23.91.27';
-import { градусы, ДЛИТ } from '../units.js?v=23.91.27';
-import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.27';
-import { G_ICONS } from './icons.js?v=23.91.27';
-import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.27';
-import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.27';
-import { parseMsgParties } from './phone-common.js?v=23.91.27';
-import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.27';
-import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.27';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.27';
-import { namesLikelySame } from '../names.js?v=23.91.27';
-import { зоныКарты } from './intimacy.js?v=23.91.27';
-import { сводкаБолезней } from './character.js?v=23.91.27';
+import { escapeHtml, defeatWI, hudHashSeed, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.28';
+import { гдеПравка } from '../edit-mark.js?v=23.91.28';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.28';
+import { т, английский } from '../i18n.js?v=23.91.28';
+import { градусы, ДЛИТ } from '../units.js?v=23.91.28';
+import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.28';
+import { G_ICONS } from './icons.js?v=23.91.28';
+import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.28';
+import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.28';
+import { parseMsgParties } from './phone-common.js?v=23.91.28';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.28';
+import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.28';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.28';
+import { namesLikelySame } from '../names.js?v=23.91.28';
+import { зоныКарты } from './intimacy.js?v=23.91.28';
+import { сводкаБолезней } from './character.js?v=23.91.28';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));
@@ -596,6 +596,8 @@ export function buildHealthApp(phone, scene, characters, владелец, user 
 // .hud-pgl-art): размытые цветные пятна плывут, поверх боке и стеклянный блик.
 // Сетка — как в галерее телефона: квадраты по три в ряд; касание раскрывает
 // снимок во всю ширину с подписью (details, без скриптов).
+// Раскрытую плитку с картинкой нажатие открывает во весь экран, а сворачивает стрелка в углу.
+const СВЕРНУТЬ = '<span class="hud-pgl-fold" title="Свернуть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 14.5 12 9l5.5 5.5"/></svg></span>';
 export const КАРТИНКА_СНИМКА = '<span class="a-o a-o1"></span><span class="a-o a-o2"></span><span class="a-o a-o3"></span><span class="a-bokeh"></span><span class="a-glass"></span>';
 function снимок(p, класс) {
   return `<span class="${класс} hud-pgl-art" aria-hidden="true">${КАРТИНКА_СНИМКА}</span>`;
@@ -621,7 +623,7 @@ function плиткаАльбома(с) {
   const текст = с.описание || с.подпись, имя = текст || т('Фото');
   const есть = (v) => defeatWI(escapeHtml(v));
   return `<details class="hud-pgl-item is-saved" data-edit-no="album" data-pgl-id="${escapeHtml(с.id)}" data-pgl-file="${escapeHtml(с.файл)}" data-pgl-time="${escapeHtml(с.время)}">
-      <summary title="${escapeHtml(имя)}" aria-label="${escapeHtml(имя)}" data-i18n-skip><span class="hud-pgl-ph hud-pgl-art has-img">${КАРТИНКА_СНИМКА}<img class="hud-pgl-img" src="${путь}" alt="" loading="lazy" decoding="async"></span></summary>
+      <summary title="${escapeHtml(имя)}" aria-label="${escapeHtml(имя)}" data-i18n-skip><span class="hud-pgl-ph hud-pgl-art has-img">${КАРТИНКА_СНИМКА}<img class="hud-pgl-img" src="${путь}" alt="" loading="lazy" decoding="async"></span>${СВЕРНУТЬ}</summary>
       <div class="hud-pgl-info">
         ${с.время ? `<time>${escapeHtml(с.время)}</time>` : ''}
         ${текст ? `<p data-i18n-skip>${есть(текст)}</p>` : ''}
@@ -703,13 +705,13 @@ export function buildGalleryApp(gallery, сцена = '', владелец = nul
     const название = текст(p.title) || 'Без названия';
     const к = ключи.get(p);
     return `<details class="hud-pgl-item" data-pgl-k="${к}" data-pgl-time="${escapeHtml(проставитьДень('|' + текст(p.time), сцена).slice(1))}">
-      <summary title="${escapeHtml(название)}">${снимок(p, 'hud-pgl-ph')}</summary>
+      <summary title="${escapeHtml(название)}">${снимок(p, 'hud-pgl-ph')}${СВЕРНУТЬ}</summary>
       <div class="hud-pgl-info">
         ${текст(p.time) ? `<time>${escapeHtml(текст(p.time))}</time>` : ''}
         <b>${defeatWI(escapeHtml(название))}</b>
         ${текст(p.desc) ? `<p>${defeatWI(escapeHtml(текст(p.desc)))}</p>` : ''}
         ${текст(p.meta) ? `<em>${И.info}<span>${defeatWI(escapeHtml(текст(p.meta)))}</span></em>` : ''}
-        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn" data-pgl-photo>${G_ICONS.image}<span>Своё фото</span></button><button type="button" class="hud-pgl-btn" data-phone-generate="${escapeHtml([текст(p.title), текст(p.desc)].filter(Boolean).join('. '))}">Сгенерировать</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-prev title="Поставить прежнюю картинку. Нынешняя не пропадёт: нажмите ещё раз — и она вернётся">Вернуть прежнюю</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-save>Скачать</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-clear>Убрать фото</button></div>
+        <div class="hud-pgl-own"><button type="button" class="hud-pgl-btn" data-pgl-photo>${G_ICONS.image}<span>Своё фото</span></button><button type="button" class="hud-pgl-btn" data-phone-generate="${escapeHtml([текст(p.title), текст(p.desc)].filter(Boolean).join('. '))}">Сгенерировать</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-again title="Перерисовать только картинку: промпт останется прежним">Только картинка</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-prev title="Поставить прежнюю картинку. Нынешняя не пропадёт: нажмите ещё раз — и она вернётся">Вернуть прежнюю</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-save>Скачать</button><button type="button" class="hud-pgl-btn is-clear" data-pgl-clear>Убрать фото</button></div>
         <button type="button" data-uc="shot-options" aria-haspopup="dialog">Детали кадра</button><small role="status" data-phone-gen-status></small>
       </div>
     </details>`;
