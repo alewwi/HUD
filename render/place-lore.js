@@ -19,14 +19,14 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { сохранитьМету } from '../chat-save.js?v=23.91.30-omega.1';
-import { escapeHtml } from '../utils.js?v=23.91.30-omega.1';
-import { settings } from '../settings.js?v=23.91.30-omega.1';
-import { старина } from '../era.js?v=23.91.30-omega.1';
-import { примерМета } from '../sample-meta.js?v=23.91.30-omega.1';
-import { связьПраздников } from './holiday-lore.js?v=23.91.30-omega.1';
-import { видБлока } from './views.js?v=23.91.30-omega.1';
-import { видЖизни, естьВидЖизни } from './world-life-views.js?v=23.91.30-omega.1';
+import { сохранитьМету } from '../chat-save.js?v=23.91.31-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.31-omega.1';
+import { settings } from '../settings.js?v=23.91.31-omega.1';
+import { старина } from '../era.js?v=23.91.31-omega.1';
+import { примерМета } from '../sample-meta.js?v=23.91.31-omega.1';
+import { связьПраздников } from './holiday-lore.js?v=23.91.31-omega.1';
+import { видБлока } from './views.js?v=23.91.31-omega.1';
+import { видЖизни, естьВидЖизни } from './world-life-views.js?v=23.91.31-omega.1';
 
 const КЛЮЧ = 'tavernosHudPlaces';
 export const местоВкл = () => старина() && settings.placeLore !== false;
@@ -296,7 +296,7 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
     if (кнопка.closest('.hud-custom-preview-body')) return;
     const д = кнопка.dataset;
     if (д.hudPlace === 'gen') {
-      import('./place-gen.js?v=23.91.30-omega.1').then(м => м.открытьПравилаМеста({ адрес: д.addr || '', время: д.time || '', дата: д.date || '' }))
+      import('./place-gen.js?v=23.91.31-omega.1').then(м => м.открытьПравилаМеста({ адрес: д.addr || '', время: д.time || '', дата: д.date || '' }))
         .catch(err => console.error('[TavernOS HUD] окно правил места не загрузилось:', err));
     } else if (д.hudPlace === 'del') {
       // Два нажатия: первое спрашивает, второе забывает.

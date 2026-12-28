@@ -4,6 +4,13 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.31-omega.1 — 2026-12-28
+
+- Fixed: an erotic dream without explicit words ("sex", "his member") was not recognised, so it had no "erotic dream" label, hearts or pink look. The HUD now also recognises descriptions such as tearing off a dress, taking someone from behind or "his thick … member". A burst pipe or a board member is still not taken for erotica.
+- Fixed: a dream was credited to the first person named in it instead of the one who dreams it. The model now writes whose dream it is (a new field in the prompt). In older messages the HUD looks at who woke up or is asleep this turn, from the diary and the body state. If the text says a dream comes to someone without a card, the dream stays unsigned instead of going to someone else.
+- Fixed: Daily life and Dreams credit a dream the same way, and in Daily life it sits on the night of the one who saw it.
+- Fixed: a Russian diary line "I had a dream" (Мне приснилось) did not count as a sign of sleep, because "Мне" was taken for the negation "не".
+
 ## 23.91.30-omega.1 — 2026-12-28
 
 - New: the “Something wrong?” window. It names the cause when it knows it, offers to ask the assistant and helps you write to the developer. Open it with the stethoscope in the header of a wide card, the “Something wrong?” line at the bottom of an opened card on a phone, the “What happened?” button next to “Create HUD”, or from the settings: 🚀 Quick start → 🩺 Something wrong?
