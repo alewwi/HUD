@@ -7033,6 +7033,30 @@ html.hud-custom-open body { overflow: hidden; }
 .hud-toast.is-action:focus-visible { outline: 2px solid var(--hud-accent, #c31f38); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .hud-toast.is-action:hover { border-color: rgba(255, 255, 255, .3); } }
 .hud-toast.is-action:active { scale: .97; }
+/* «Разобраться» в уведомлении о несобравшемся HUD. Уведомление тёмное в любой теме. */
+.hud-toast-act {
+  align-self: flex-start; width: auto; min-height: 34px; margin: 6px 0 0; padding: 5px 14px; border-radius: 9px; cursor: pointer;
+  font: inherit; font-size: calc(13px * var(--hud-fs, 1)); font-weight: 600; color: #fff; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .3);
+  transition: background-color .15s ease, scale .15s ease;
+}
+.hud-toast-act:active { scale: .96; }
+.hud-toast-act:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .hud-toast-act:hover { background: rgba(255, 255, 255, .28); } }
+@media (pointer: coarse) { .hud-toast-act { min-height: 44px; } }
+
+/* «Что-то не так?»: на широкой карточке значок в шапке, на узкой строка внизу раскрытой
+   карточки: в тесной шапке значок съедал бы время и дату. Меряется сама карточка, а не экран. */
+.hud-os-topbar, .hud-help-line { container: hud-help / inline-size; }
+.hud-help-btn { cursor: pointer; }
+.hud-os-topbar-right > .hud-help-btn { display: none; align-items: center; justify-content: center; color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); }
+.hud-help-btn .hud-tb-ico { width: 17px; height: 17px; }
+.hud-help-btn:focus-visible { outline: 2px solid var(--hud-accent, #c31f38); outline-offset: 2px; border-radius: 6px; }
+.hud-help-line > .hud-help-btn { display: flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; width: fit-content; min-height: 40px; margin: 6px auto 10px; padding: 4px 12px; font-size: calc(12.5px * var(--hud-fs, 1)); color: color-mix(in srgb, var(--hud-text, #eee) 78%, var(--hud-grey, #8a8690)); }
+@media (hover: hover) and (pointer: fine) { .hud-os-topbar-right > .hud-help-btn:hover, .hud-help-line > .hud-help-btn:hover { color: var(--hud-accent-text, var(--hud-accent)); } }
+@container hud-help (min-width: 560px) {
+  .hud-os-topbar-right > .hud-help-btn { display: inline-flex; }
+  .hud-help-line > .hud-help-btn { display: none; }
+}
 .hud-toast-cancel {
   align-self: flex-start; margin-top: 4px; padding: 3px 12px; border-radius: var(--hud-r-chip); cursor: pointer; font: inherit; font-size: calc(12px * var(--hud-fs, 1));
   background: rgba(127, 127, 127, .18); color: inherit; border: 1px solid rgba(127, 127, 127, .4);

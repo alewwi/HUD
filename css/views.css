@@ -305,6 +305,11 @@
 /* Сердца: пухлые, со светом сверху слева; пустое — ямка. Удар бежит от первого к последнему. */
 .hud-v-bond .hud-v-bond-pack { flex: 1 1 150px; min-width: 0; display: flex; align-items: center; gap: 10px; margin-block: 6px; opacity: 1; }
 .hud-v-bond-pack > .hud-v-num { flex: none; white-space: nowrap; }
+/* На светлых темах пустое — светлая ямка: чёрная на треть серела и читалась закрашенной. */
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-v-bond :is(.hud-v-hearts.is-plush, .hud-v-paw) .bg { fill: color-mix(in srgb, var(--v-acc) 10%, transparent); stroke: color-mix(in srgb, var(--v-acc) 55%, transparent); }
+/* Сердца и лапа — прямо под подписью, от того же края. */
+.hud-v-bond:is(.is-hearts, .is-paw) { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 0; }
+.hud-v-bond:is(.is-hearts, .is-paw) > .hud-v-bond-pack { flex: none; width: 100%; box-sizing: border-box; padding-inline-start: 4px; }
 .hud-v-bond .hud-v-hearts.is-plush { flex: 0 1 162px; flex-wrap: nowrap; min-width: 0; gap: 3px; opacity: 1; }
 .hud-v-hearts.is-plush svg { flex: 1 1 0; min-width: 0; width: auto; height: auto; aspect-ratio: 1; transform-origin: 50% 58%; }
 .hud-v-hearts.is-plush .h0 { stop-color: color-mix(in srgb, var(--v-acc) 42%, #fff); }

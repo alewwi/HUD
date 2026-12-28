@@ -17,14 +17,13 @@
 // — Омегаверс и виды: картинки блоков и выбор кнопками вместо списков.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.91.29';
-import { escapeHtml } from './utils.js?v=23.91.29';
-import { т, английский } from './i18n.js?v=23.91.29';
-import { коротко } from './token-budget.js?v=23.91.29';
-import { разобратьЦвет, яркость } from './contrast.js?v=23.91.29';
-import { открытьПоследний } from './hud-diagnostics.js?v=23.91.29';
-import { строкаСвязи } from './report-window.js?v=23.91.29';
-import { чатСПолнымиHUD } from './offload.js?v=23.91.29';
+import { settings } from './settings.js?v=23.91.30';
+import { escapeHtml } from './utils.js?v=23.91.30';
+import { т, английский } from './i18n.js?v=23.91.30';
+import { коротко } from './token-budget.js?v=23.91.30';
+import { разобратьЦвет, яркость } from './contrast.js?v=23.91.30';
+import { открытьОтчёт, строкаСвязи } from './report-window.js?v=23.91.30';
+import { чатСПолнымиHUD } from './offload.js?v=23.91.30';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const тэ = (s) => э(т(s));
@@ -652,15 +651,13 @@ function следитьЗаТемой(к) {
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
 }
 
-// Контакты и последняя ошибка: после перезагрузки плашки под сообщением уже нет, а отчёт ещё лежит.
+// То же окно, что у карточки: оно есть всегда, даже когда HUD в чате не появился ни разу.
 function связьВНастройках(место) {
   if (!место) return;
-  const итог = document.createElement('div');
-  итог.className = 'hud-qs-note'; итог.setAttribute('role', 'status');
   место.append(строкаСвязи({
     текст: 'Ничего не помогло? Напишите разработчику HUD:',
-    открыть: () => { итог.textContent = открытьПоследний() ? '' : т('Сохранённых ошибок нет: HUD ещё не ломался в этом браузере, или вы удалили ответ.'); },
-  }), итог);
+    открыть: () => открытьОтчёт(),
+  }));
 }
 
 /**

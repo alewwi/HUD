@@ -10,19 +10,19 @@
 // голосового, переключили на обычное и обратно — она на месте. В строку
 // уходит только то, что относится к выбранному виду.
 
-import { т } from './i18n.js?v=23.91.29';
+import { т } from './i18n.js?v=23.91.30';
 import {
   формаЗначения, подписьКлюча, разобратьМетки, собратьМетки, разобратьСписок, собратьСписок, разобратьЧасти, собратьЧасти,
   разобратьДоверие, собратьДоверие, разобратьСообщениеПравки, собратьСообщение, ВИДЫ_СООБЩЕНИЯ, СТАТУСЫ_СООБЩЕНИЯ, пусто,
-} from './block-edit.js?v=23.91.29';
-import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.91.29';
-import { перевестиМетку } from './utils.js?v=23.91.29';
-import { магияВМире } from './era.js?v=23.91.29';
-import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.91.29';
-import { яркость } from './contrast.js?v=23.91.29';
-import { кодСтадии } from './misunderstandings.js?v=23.91.29';
-import { ВИДЫ as УСЛУГИ_ДОМА } from './render/home-logic.js?v=23.91.29';
-import { выборПоля, выборМетки, узнатьКод, дополнитьУслуги } from './edit-choices.js?v=23.91.29';
+} from './block-edit.js?v=23.91.30';
+import { ТЕМЫ_ДНЕВНИКА, normalizeDiaryMood } from './render/diary.js?v=23.91.30';
+import { перевестиМетку } from './utils.js?v=23.91.30';
+import { магияВМире } from './era.js?v=23.91.30';
+import { БУЛАВКА_SVG } from './pinned-fields.js?v=23.91.30';
+import { яркость } from './contrast.js?v=23.91.30';
+import { кодСтадии } from './misunderstandings.js?v=23.91.30';
+import { ВИДЫ as УСЛУГИ_ДОМА } from './render/home-logic.js?v=23.91.30';
+import { выборПоля, выборМетки, узнатьКод, дополнитьУслуги } from './edit-choices.js?v=23.91.30';
 
 дополнитьУслуги(УСЛУГИ_ДОМА);
 
