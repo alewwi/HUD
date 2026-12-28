@@ -4,6 +4,22 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.30-species.1 — 2026-12-28
+
+- New: the “Something wrong?” window. It names the cause when it knows it, offers to ask the assistant and helps you write to the developer. Open it with the stethoscope in the header of a wide card, the “Something wrong?” line at the bottom of an opened card on a phone, the “What happened?” button next to “Create HUD”, or from the settings: 🚀 Quick start → 🩺 Something wrong?
+- New: if a HUD did not come together, a notification says so and has a button that opens this window.
+- New: you can ask the assistant about a problem even if it is switched off: it answers once and does not switch itself on. It sees only this message and its HUD, without cards or lorebooks. The token count is shown before you press. It suggests edits, and you decide whether to save them.
+- New: the HUD puts the error report together by itself, without the assistant or tokens. It has versions, changed settings and HUD errors, but no story text, names or keys. The report is never sent on its own.
+- Changed: “Fix HUD (Cut & Regen)” in the wand menu has a Russian name in the Russian interface. The English name is the same.
+- Fixed: “Fix HUD” cuts out anything left of a broken HUD: an unfinished beginning, a lone tag, a HUD without tags or written as plain text, the first of two attempts. The scrap used to stay in the message next to the new HUD. “Create HUD” and automatic re-creation remove scraps too. The story does not change, and a cut HUD that had data can be restored with “↶”.
+- Fixed: a double press on “Fix HUD” no longer gets in the way of re-creation.
+- Fixed: a badly broken HUD was shown as an empty card, and a separate request could save a scrap and say the HUD was ready. The cause is shown now.
+- Fixed: the first press on “Create HUD” after a page reload could end in an error.
+- Fixed: the “Create HUD” button could not be seen with a light HUD theme in a dark Tavern.
+- Changed: Key thoughts (beads, stickers and telegram views) show the very emoji the model chose instead of a similar drawing. The drawing stays for thoughts without an emoji.
+- Fixed: the hearts in a companion's bond are visible again, and on light themes empty hearts and the paw no longer look filled.
+- Fixed: the word in the telegram header no longer breaks at medium width.
+
 ## 23.91.29-species.1 — 2026-12-28
 
 - New: a layout for wide screens. When the chat is stretched on a computer, blocks stand three in a row, and the dividers (Look, Mind, Ties…) run the full width with everything from their section below. Some blocks used to stretch across the whole screen while others were squeezed. It works in character and persona cards, Memory, Daily life, World, the diary, dreams and Companions.

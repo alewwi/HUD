@@ -7,22 +7,22 @@
 // старые сборщики, а здесь только новые. Данные те же, что у прежних видов,
 // — модель ничего нового не пишет. Оформление — css/views.css.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.29-species.1';
-import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки, адресДляCss } from '../utils.js?v=23.91.29-species.1';
-import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.29-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.29-species.1';
-import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.29-species.1';
-import { settings } from '../settings.js?v=23.91.29-species.1';
-import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.29-species.1';
-import { точкиПоТексту } from './look.js?v=23.91.29-species.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.29-species.1';
-import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.29-species.1';
-import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.29-species.1';
-import { подписиСтарины } from './era-dress.js?v=23.91.29-species.1';
-import { шкалаСвета, маскаОсколками, песочныеЧасы, градусникСтраха, высотаСтраха, коридорСтрахов, состояниеТочки, РОМБЫ } from './views-scenes.js?v=23.91.29-species.1';
-import { видБусины, видПлёнки, видШипов, видБлокнота, видСвитка, видКармашков, видВажности, видБарабана, видШкалСекретов } from './views-things.js?v=23.91.29-species.1';
-import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.29-species.1';
-import { разобратьМаску } from './notice-dice.js?v=23.91.29-species.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.30-species.1';
+import { escapeHtml, applyTooltips, разбитьСписок, hudHashSeed, getSafeUserName, инициалыИмени, именаГруппы, имяБезПриставки, адресДляCss } from '../utils.js?v=23.91.30-species.1';
+import { overrideAvatarUrl, getAvatarUrl, getUserAvatarUrl, фотоПоИмени } from '../avatars.js?v=23.91.30-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.30-species.1';
+import { разобратьСилуСтраха, статусРужья } from '../codes.js?v=23.91.30-species.1';
+import { settings } from '../settings.js?v=23.91.30-species.1';
+import { зоныКарты, ПЯТНА, единица } from './intimacy.js?v=23.91.30-species.1';
+import { точкиПоТексту } from './look.js?v=23.91.30-species.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.30-species.1';
+import { ЭПОХА_ВИДА, условиеЭпохи } from './medieval-views.js?v=23.91.30-species.1';
+import { старина as эпохаСтарины, фэнтези as эпохаФэнтези } from '../era.js?v=23.91.30-species.1';
+import { подписиСтарины } from './era-dress.js?v=23.91.30-species.1';
+import { шкалаСвета, маскаОсколками, песочныеЧасы, градусникСтраха, высотаСтраха, коридорСтрахов, состояниеТочки, РОМБЫ } from './views-scenes.js?v=23.91.30-species.1';
+import { видБусины, видПлёнки, видШипов, видБлокнота, видСвитка, видКармашков, видВажности, видБарабана, видШкалСекретов } from './views-things.js?v=23.91.30-species.1';
+import { поИгрокуВперёд, плашкаСтупени, сведенияДля, ступениВкл, словоСтупени } from './trust-stages.js?v=23.91.30-species.1';
+import { разобратьМаску } from './notice-dice.js?v=23.91.30-species.1';
 
 // Порядок — как строки идут в карточке (character.js → FIELD_ORDER, вкладка
 // «Память» — сверху вниз), чтобы в «Кастомизации» блоки шли так же.
@@ -621,10 +621,12 @@ export function видРазоблачения(value, вид) {
 
 /* --- Привязанность спутника ------------------------------------------------- */
 
+// Рисунок — в div, а не в span: любой span прямо в .hud-pet-bond красится пилюлей
+// подписи (css/extras.css), и сердца в ней сжимались до нуля.
 export function видПривязанности(связь, вид) {
   if (связь === null || !Number.isFinite(связь)) return '';
   const v = огр(связь, 0, 100);
-  if (вид === 'hearts') return `<div class="hud-pet-bond hud-v-bond is-hearts" title="Привязанность ${Math.round(v)} из 100"><span>привязанность</span><span class="hud-v-bond-pack">${сердца(v)}<em class="hud-v-num is-small">${Math.round(v)}</em></span></div>`;
+  if (вид === 'hearts') return `<div class="hud-pet-bond hud-v-bond is-hearts" title="Привязанность ${Math.round(v)} из 100"><span>привязанность</span><div class="hud-v-bond-pack">${сердца(v)}<em class="hud-v-num is-small">${Math.round(v)}</em></div></div>`;
   if (вид === 'tag') {
     // Жетон на кольце: металл по привязанности — бронза, серебро, золото;
     // на жетоне выбита лапа и число, рядом — слово.
@@ -644,8 +646,8 @@ export function видПривязанности(связь, вид) {
     const тепло = лапа.split('/>').filter(Boolean).map((э, i) => `${э} style="--i:${i}"/>`).join('');
     const блики = '<ellipse cx="10.4" cy="14.7" rx="1.9" ry="1"/><circle cx="5" cy="9.4" r=".6"/><circle cx="8.8" cy="5.2" r=".6"/><circle cx="14" cy="5.2" r=".6"/><circle cx="17.8" cy="9.4" r=".6"/>';
     return `<div class="hud-pet-bond hud-v-bond is-paw" title="Привязанность ${Math.round(v)} из 100"><span>привязанность</span>`
-      + `<span class="hud-v-bond-pack"><svg class="hud-v-paw" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${id}"><rect x="0" y="${верх.toFixed(1)}" width="24" height="24"/></clipPath><linearGradient id="${id}g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient></defs>`
-      + `<g class="bg">${лапа}</g><g clip-path="url(#${id})"><g class="fill" fill="url(#${id}g)">${лапа}</g><g class="warm">${тепло}</g><g class="gloss">${блики}</g></g></svg><em class="hud-v-num is-small">${Math.round(v)}</em></span></div>`;
+      + `<div class="hud-v-bond-pack"><svg class="hud-v-paw" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="${id}"><rect x="0" y="${верх.toFixed(1)}" width="24" height="24"/></clipPath><linearGradient id="${id}g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient></defs>`
+      + `<g class="bg">${лапа}</g><g clip-path="url(#${id})"><g class="fill" fill="url(#${id}g)">${лапа}</g><g class="warm">${тепло}</g><g class="gloss">${блики}</g></g></svg><em class="hud-v-num is-small">${Math.round(v)}</em></div></div>`;
   }
   return '';
 }

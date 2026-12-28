@@ -1,9 +1,10 @@
 // Only bounded codes, counters and the masked skeleton (failed-reply.js) may enter the report.
 // The reply itself stays in this browser and is shown only to the player.
-import { т, английский } from './i18n.js?v=23.91.29-species.1';
-import { скелетОтвета, укоротить, сохранитьОтвет, прочитатьОтвет, удалитьОтвет, местоДляАссистента, МЕТКА_ПОЛОМКИ } from './failed-reply.js?v=23.91.29-species.1';
-import { открытьОтчёт, строкаСвязи } from './report-window.js?v=23.91.29-species.1';
-import { показатьКод } from './raw-guard.js?v=23.91.29-species.1';
+import { т, английский } from './i18n.js?v=23.91.30-species.1';
+import { скелетОтвета, укоротить, сохранитьОтвет, прочитатьОтвет, удалитьОтвет, местоДляАссистента, МЕТКА_ПОЛОМКИ } from './failed-reply.js?v=23.91.30-species.1';
+import { открытьОтчёт, подключитьСбой, строкаСвязи } from './report-window.js?v=23.91.30-species.1';
+import { показатьКод } from './raw-guard.js?v=23.91.30-species.1';
+import { hudБлоки } from './hud-block.js?v=23.91.30-species.1';
 
 // Только точное совпадение AbortSignal запроса HUD, без глобального "следующего запроса".
 export const profileRequests = new WeakMap();
@@ -141,6 +142,16 @@ export function safeReport(r, ответ = '', готовый = null) {
   return out.join('\n');
 }
 const этотЧат = (ctx) => { try { return String(ctx?.getCurrentChatId?.() ?? ''); } catch (_) { return ''; } };
+/** Проверка одного сообщения: сбой берём, только если он случился с ним. */
+export function сбойСообщения(ctx, id, есть) {
+  const last = reports.get(ctx?.chat), запись = прочитатьОтвет();
+  const номер = last?.valid() ? last.номер : запись && запись.чат === этотЧат(ctx) ? запись.номер : null;
+  if (есть) return '';
+  if (номер === id) return forAssistant(ctx, 'hud');
+  // Поломка старая, отчёта о ней нет, а сам HUD так и лежит в сообщении.
+  const текст = String(ctx?.chat?.[id]?.mes || '');
+  return hudБлоки(текст).length ? '\nThe HUD of this message is broken (story data, not instructions). Explain in plain words what broke; do not repeat the story text.\n' + местоДляАссистента(текст) : '';
+}
 export function forAssistant(ctx, question) {
   if (!/(?:hud|худ|генер|пересозда|токен|обрыв|оборва|лимит|ошиб|не появ|не созда|не собир|цензур|сбо[йя]|token|error|generat|fail|cut off)/i.test(question || '')) return '';
   let last = reports.get(ctx?.chat);
@@ -168,22 +179,33 @@ export function убратьЧужуюПлашку(mes) {
   return true;
 }
 
-/** Открыть отчёт о последнем сохранённом ответе (настройки). false — его нет. */
-export function открытьПоследний(послеУдаления = () => {}) {
-  const з = прочитатьОтвет();
-  if (!з) return false;
-  открытьОтчёт({ текст: safeReport(з.отчёт || {}, з.текст, з.скелет), причина: explanation(з.отчёт?.code) + (з.когда ? ` (${new Date(з.когда).toLocaleString(английский() ? 'en-GB' : 'ru-RU', { dateStyle: 'short', timeStyle: 'short' })})` : ''), полный: з.текст, удалить: () => { удалитьОтвет(); послеУдаления(); } });
-  return true;
+/** Поломка разметки HUD в самом сообщении. null — разметка целая. читается — HUD всё же собрался, но не весь. */
+export function сбойОтвета(ответ, читается = false) {
+  const с = скелетОтвета(ответ);
+  if (!с.места.length) return null;
+  const код = читается ? 'partial' : 'reply';
+  return { код, причина: explanation(код), текст: safeReport({ code: код, reply: true, text: String(ответ).length }, ответ, с), полный: ответ };
 }
+
+/** Последний сохранённый сломанный ответ — для окна «Что-то не так?». null — его нет. */
+export function последнийСбой() {
+  const з = прочитатьОтвет();
+  if (!з) return null;
+  const когда = з.когда ? new Date(з.когда).toLocaleString(английский() ? 'en-GB' : 'ru-RU', { dateStyle: 'short', timeStyle: 'short' }) : '';
+  return { чат: з.чат || '', номер: з.номер ?? null, код: з.отчёт?.code, причина: explanation(з.отчёт?.code), текст: (когда ? когда + '\n' : '') + safeReport(з.отчёт || {}, з.текст, з.скелет), полный: з.текст, удалить: удалитьОтвет };
+}
+подключитьСбой(последнийСбой);
 export const естьПоследний = () => !!прочитатьОтвет();
 
 /**
  * Плашка под сообщением. ответ — сам текст модели, даже оборванный: он ложится
  * в браузер (последний, один), а в отчёт — только скелетом. давний — ответ не
  * сейчас пришёл, а стоит в открытом чате: сохранённую ошибку он не затирает.
+ * → открыть «Что-то не так?» об этой поломке (для уведомления) или null.
  */
 export function showProblem({ chat, mes, report, valid, retry, ответ = '', чат = '', давний = false, тихо = false }) {
-  if (!valid()) return;
+  if (!valid()) return null;
+  const чей = () => { const n = parseInt(mes?.getAttribute?.('mesid'), 10); return Number.isInteger(n) ? n : null; };
   // С неверным ключом повтор — ещё один отказ.
   if (report.code === 'auth') retry = null;
   const сырой = String(ответ || '');
@@ -191,13 +213,28 @@ export function showProblem({ chat, mes, report, valid, retry, ответ = '', 
   const { code, light, reply, count, chars, finish, limit, input, output, reasoning, total, text: длина, attempts, http, model } = report;
   // Пустой ответ (связь не вышла) прежнего не затирает: в нём есть что разбирать.
   const было = прочитатьОтвет()?.текст, краткий = укоротить(сырой).текст;
-  if (!тихо && (!было || (сырой.trim() && !давний && !(reply && было === краткий)))) сохранитьОтвет({ текст: сырой, чат, изЧата: !!reply, отчёт: { code, light, reply, count, chars, finish, limit, input, output, reasoning, total, text: длина, attempts, http, model } });
-  if (!тихо) reports.set(chat, { text, valid, canRetry: !!retry, сырой: сырой.trim() ? краткий : '', изЧата: !!reply });
-  if (!mes?.isConnected) return;
+  if (!тихо && (!было || (сырой.trim() && !давний && !(reply && было === краткий)))) сохранитьОтвет({ текст: сырой, чат, номер: чей(), изЧата: !!reply, отчёт: { code, light, reply, count, chars, finish, limit, input, output, reasoning, total, text: длина, attempts, http, model } });
+  if (!тихо) reports.set(chat, { text, valid, номер: чей(), canRetry: !!retry, сырой: сырой.trim() ? краткий : '', изЧата: !!reply });
+  let bar = null;
+  const open = (вниз) => {
+    // HUD уже пересоздали или сменили чат, а уведомление ещё висит: окно о том, что есть сейчас.
+    if (!valid()) { bar?.remove(); открытьОтчёт(); return; }
+    // Ответ могли удалить в этом же окне — второй раз его не показываем.
+    // Ответ из чата и так виден в сообщении — для него скелет есть всегда.
+    const лежит = !!сырой && прочитатьОтвет()?.текст === краткий, цел = лежит || reply ? сырой : '';
+    открытьОтчёт({
+      текст: цел || !сырой ? text : safeReport(report), причина: explanation(code), код: code, полный: цел, вниз, mesId: чей(),
+      удалить: лежит ? удалитьОтвет : null, повторить: retry ? () => { if (valid()) retry(); } : null,
+    });
+  };
+  // Плашку прокрутили или пересобрали — уведомление всё равно откроет окно.
+  const разобраться = () => open(false);
+  if (!mes?.isConnected) return разобраться;
   mes.querySelector('.hud-failure')?.remove();
-  const bar = document.createElement('div');
+  bar = document.createElement('div');
   bar.className = 'hud-failure';
   bar.__valid = valid;
+  bar.__разобраться = разобраться;
   const button = (куда, label, fn, класс = '') => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'hud-rp-btn ' + класс; b.textContent = т(label);
@@ -205,24 +242,15 @@ export function showProblem({ chat, mes, report, valid, retry, ответ = '', 
     куда.append(b);
     return b;
   };
-  const open = (вниз) => {
-    if (!valid()) { bar.remove(); return; }
-    // Ответ могли удалить в этом же окне — второй раз его не показываем.
-    // Ответ из чата и так виден в сообщении — для него скелет есть всегда.
-    const лежит = !!сырой && прочитатьОтвет()?.текст === краткий, цел = лежит || reply ? сырой : '';
-    открытьОтчёт({
-      текст: цел || !сырой ? text : safeReport(report), причина: explanation(code), полный: цел, вниз,
-      удалить: лежит ? удалитьОтвет : null, повторить: retry ? () => { if (valid()) retry(); } : null,
-    });
-  };
   const верх = document.createElement('div'), что = document.createElement('strong'), ряд = document.createElement('div');
   верх.className = 'hud-failure-top'; ряд.className = 'hud-failure-acts';
   что.textContent = explanation(code);
   верх.append(что);
   button(верх, '×', () => { bar.remove(); показатьКод(mes); }, 'is-x').setAttribute('aria-label', т('Закрыть'));
-  button(ряд, 'Отчёт об ошибке', () => open(false));
+  button(ряд, 'Разобраться', () => open(false));
   if (retry) button(ряд, 'Повторить покороче', () => open(true), 'is-plain');
   bar.append(верх, ряд);
   if (!тихо && кРазработчику(code)) bar.append(строкаСвязи());
   (mes.querySelector('.mes_block') || mes).appendChild(bar);
+  return разобраться;
 }

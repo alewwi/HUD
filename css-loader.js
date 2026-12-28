@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.29-species.1';
-import { естьПодМагию } from './era.js?v=23.91.29-species.1';
+import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.30-species.1';
+import { естьПодМагию } from './era.js?v=23.91.30-species.1';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -119,6 +119,11 @@ function ссылкаСтиля(head) {
   return [...head.querySelectorAll('link[rel="stylesheet"]')].find(l => { try { return new URL(l.href).pathname === путь; } catch (_) { return false; } }) || null;
 }
 
+// Части, понадобившиеся вопреки настройке: выключенный ассистент отвечает из «Что-то не так?».
+const позванные = new Set();
+/** Подключить часть, даже если настройка её не просит. */
+export function позватьСтиль(имя) { позванные.add(имя); подключитьСтили(); }
+
 /** Нужные части — на свои места; включённое однажды не снимаем (без мигания). */
 export function подключитьСтили(s = settings) {
   const head = typeof document !== 'undefined' && document.head;
@@ -127,7 +132,7 @@ export function подключитьСтили(s = settings) {
   const добавлено = [];
   for (const [имя, нужно] of ЧАСТИ) {
     let l = head.querySelector(`link[${МЕТКА}="${имя}"]`);
-    if (!l && (!нужно || нужно(s || {}))) {
+    if (!l && (!нужно || позванные.has(имя) || нужно(s || {}))) {
       l = document.createElement('link');
       l.rel = 'stylesheet';
       l.setAttribute(МЕТКА, имя);

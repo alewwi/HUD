@@ -12,17 +12,17 @@
 // Не разобрали данные — пустая строка, и поле рисуется по-старому.
 // Оформление — css/views-fields.css.
 
-import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss } from '../utils.js?v=23.91.29-species.1';
-import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.29-species.1';
-import { ИКОНКИ, ико } from './view-icons.js?v=23.91.29-species.1';
-import { запаснойЗнак } from './decor-memory.js?v=23.91.29-species.1';
-import { вещьРисунком } from './clothes-art.js?v=23.91.29-species.1';
-import { вещьНеНаСебе } from './body-layers.js?v=23.91.29-species.1';
-import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, вагон, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.29-species.1';
-import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.29-species.1';
-import { рисункиКлюча, стикер, подвеска, низка } from './key-art.js?v=23.91.29-species.1';
-import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.29-species.1';
-import { settings } from '../settings.js?v=23.91.29-species.1';
+import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss } from '../utils.js?v=23.91.30-species.1';
+import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.30-species.1';
+import { ИКОНКИ, ико } from './view-icons.js?v=23.91.30-species.1';
+import { запаснойЗнак } from './decor-memory.js?v=23.91.30-species.1';
+import { вещьРисунком } from './clothes-art.js?v=23.91.30-species.1';
+import { вещьНеНаСебе } from './body-layers.js?v=23.91.30-species.1';
+import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, вагон, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.30-species.1';
+import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.30-species.1';
+import { рисункиКлюча, стикерПункта, подвескаПункта, настоящийЭмодзи, низка } from './key-art.js?v=23.91.30-species.1';
+import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.30-species.1';
+import { settings } from '../settings.js?v=23.91.30-species.1';
 
 const т = (s) => escapeHtml(String(s ?? '').trim());
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто|—|-|nc|n\/c)$/i.test(String(v).trim());
@@ -111,9 +111,12 @@ const хвостик = (п) => п.length ? `<p class="hud-f-more">${п.map(т).j
 const взять = (о, ...ключи) => { for (const к of ключи) if (о[к] && !пусто(о[к])) return о[к]; return ''; };
 const обёртка = (поле, вид, тело, доп = '', стиль = '') => `<div class="hud-v hud-f hud-f-${поле} is-${вид}${доп}"${стиль ? ` style="${стиль}"` : ''}>${тело}</div>`;
 // Ведущий эмодзи пункта («🔥 Сердце колотится…») — отдельно от текста.
+const ВЕДУЩИЙ_ЭМОДЗИ = /^\s*(\p{Regional_Indicator}{2}|[0-9#*]\uFE0F?\u20E3|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier}|\u200D\p{Extended_Pictographic}|[\u{E0020}-\u{E007F}])*)\s*/u;
 function сЭмодзи(s) {
-  const m = String(s).match(/^\s*(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*)\s*/u);
-  return m ? { значок: m[1], текст: String(s).slice(m[0].length).trim() } : { значок: '', текст: String(s).trim() };
+  const m = String(s).match(ВЕДУЩИЙ_ЭМОДЗИ);
+  // Флаг, который устройство показывает буквами (Windows), остаётся в тексте: буквы страны нужны.
+  if (!m || (/^\p{Regional_Indicator}/u.test(m[1]) && !настоящийЭмодзи(m[1]))) return { значок: '', текст: String(s).trim() };
+  return { значок: m[1], текст: String(s).slice(m[0].length).trim() };
 }
 const путь = (d, класс = '') => `<path${класс ? ` class="${класс}"` : ''} d="${d}"/>`;
 const svgИко = (имя) => ИКОНКИ[имя] || ИКОНКИ.star;
@@ -627,15 +630,15 @@ function видКлюча(value, вид) {
   const п = String(value || '').split(';').map(x => x.trim()).filter(x => x && !пусто(x)).map(сЭмодзи);
   if (!п.length) return '';
   if (вид === 'stickers') {
-    // Листочки на скотче и кнопках, на каждом — вырубной стикер с рисунком по смыслу.
+    // Листочки на скотче и кнопках, на каждом — вырубной стикер: эмодзи пункта.
     const рис = рисункиКлюча(п);
     return обёртка('key', 'stickers', п.map((x, i) => `<div class="note n${i % 4}" style="--r:${[-1.6, 1.2, -.7, 1.8][i % 4]}deg;--h:${[0, 34, -38, 70][i % 4]}">`
-      + `<i class="${i % 2 ? 'pin' : 'tape'}" aria-hidden="true"></i>${стикер(рис[i])}<p>${т(x.текст)}</p><i class="curl" aria-hidden="true"></i></div>`).join(''));
+      + `<i class="${i % 2 ? 'pin' : 'tape'}" aria-hidden="true"></i>${стикерПункта(x.значок, рис[i])}<p>${т(x.текст)}</p><i class="curl" aria-hidden="true"></i></div>`).join(''));
   }
   if (вид === 'bullets') {
-    // Бусы: у каждой записи своя низка, посередине — подвеска с рисунком по смыслу.
+    // Бусы: у каждой записи своя низка, посередине — подвеска: эмодзи пункта.
     const рис = рисункиКлюча(п);
-    return обёртка('key', 'bullets', `<ol>${п.map((x, i) => `<li style="--i:${i}"><span class="neck">${низка(i)}${подвеска(рис[i])}</span><p>${т(x.текст)}</p></li>`).join('')}</ol>`);
+    return обёртка('key', 'bullets', `<ol>${п.map((x, i) => `<li style="--i:${i}"><span class="neck">${низка(i)}${подвескаПункта(x.значок, рис[i])}</span><p>${т(x.текст)}</p></li>`).join('')}</ol>`);
   }
   if (вид === 'headlines') {
     // Телеграмма: почтовый бланк с рожком и графами; каждый пункт — марка со
@@ -647,7 +650,7 @@ function видКлюча(value, вид) {
     return обёртка('key', 'headlines', `<div class="blank"><div class="head"><svg class="horn" viewBox="0 0 48 34" aria-hidden="true"><path class="tube" d="M6 11h22a9 9 0 1 1-9 9 9 9 0 0 1 9-9"/><path class="bell" d="M28 8.500C34 9 40 6 45 2v18c-5-4-11-6.500-17-6.500Z"/><path class="mouth" d="M6 7.500v7"/><path class="cord" d="M22 28.500c-2 3-5 3.500-8 3M33 28c2 3 5 4 8 3.500"/></svg><b>Телеграмма</b>`
       + `<span class="mark" aria-hidden="true"><svg viewBox="0 0 96 60"><circle cx="34" cy="30" r="27"/><circle cx="34" cy="30" r="22.500"/><path d="M8 22h52M8 38h52"/><path class="ww" d="M62 15q5-4 10 0t10 0 10 0M64 25q5-4 10 0t10 0 8-1M64 35q5-4 10 0t10 0 8-1M62 45q5-4 10 0t10 0 10 0"/></svg><i>срочно</i></span></div>`
       + `<div class="cells"><span><small>№</small> <b>${номер}</b></span><span><small>слов</small> <b>${всего}</b></span></div>`
-      + п.map((x, i) => `<div class="msg" style="--i:${i}"><i class="post" aria-hidden="true">${x.значок || i + 1}</i><p><span class="tape">${т(x.текст)}&nbsp;<b aria-hidden="true">тчк</b></span></p></div>`).join('')
+      + п.map((x, i) => `<div class="msg" style="--i:${i}"><i class="post hud-ico-skip" aria-hidden="true">${настоящийЭмодзи(x.значок) || i + 1}</i><p><span class="tape">${т(x.текст)}&nbsp;<b aria-hidden="true">тчк</b></span></p></div>`).join('')
       + `<div class="wire" aria-hidden="true"><svg class="paper" width="100%" height="14"><defs><pattern id="${id}" width="${ф(x0 + 14)}" height="14" patternUnits="userSpaceOnUse"><path d="${лента}"/></pattern></defs><g class="run" style="--step:${ф(x0 + 14)}"><rect width="200%" height="14" fill="url(#${id})"/></g></svg>`
       + `<svg class="key" viewBox="0 0 72 40"><path class="base" d="M2 33h68v5H2Z"/><path class="post2" d="M44 33V20h7v13M10 33v-7h6v7"/><g class="lever"><path class="arm" d="M6 17h54l6 3v3H6Z"/><path class="knob" d="M7 17v-4h12v4M4 9c0-2 1-3 3-3h12c2 0 3 1 3 3v3H4Z"/></g><circle class="pin" cx="47.500" cy="20" r="2.600"/></svg></div></div>`);
   }
