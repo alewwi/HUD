@@ -11,10 +11,10 @@
 // Без модели и без токенов. Из настроек уходят только числа, «да/нет» и
 // варианты из готовых списков: тексты, имена, ключи и промпты — словом «изменено».
 
-import { т } from './i18n.js?v=23.91.30-species.1';
-import { settings, defaultSettings } from './settings.js?v=23.91.30-species.1';
-import { ошибкиHUD } from './hud-errors.js?v=23.91.30-species.1';
-import { HUD_THEME_IDS } from './themes.js?v=23.91.30-species.1';
+import { т } from './i18n.js?v=23.91.31-species.1';
+import { settings, defaultSettings } from './settings.js?v=23.91.31-species.1';
+import { ошибкиHUD } from './hud-errors.js?v=23.91.31-species.1';
+import { HUD_THEME_IDS } from './themes.js?v=23.91.31-species.1';
 
 export const версияHUD = new URL(import.meta.url).searchParams.get('v') || '';
 

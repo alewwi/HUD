@@ -18,31 +18,31 @@
 // 'macro' (макрос {{hudByt}} — куда поставите сами) | 'keys' (строкой при
 // снимке, но только те части, о которых говорили в последних сообщениях).
 
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.30-species.1';
-import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.30-species.1';
-import { тотЖеПоток } from '../story-time.js?v=23.91.30-species.1';
-import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.30-species.1';
-import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.30-species.1';
-import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.30-species.1';
-import { settings } from '../settings.js?v=23.91.30-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.30-species.1';
-import { градусы } from '../units.js?v=23.91.30-species.1';
-import { разобратьХод } from './carryover.js?v=23.91.30-species.1';
-import { моментСцены } from './intimacy.js?v=23.91.30-species.1';
-import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.30-species.1';
-import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.30-species.1';
-import { абзацы } from './know-lines.js?v=23.91.30-species.1';
-import { кольцоСводки, небоСуток, цветНеба, ЛЮВЕРС, раздача, запаснойЗначок, рисунокОдежды, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.30-species.1';
-import { фотоПоИмени, getUserAvatarUrl } from '../avatars.js?v=23.91.30-species.1';
-import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.30-species.1';
-import { namesLikelySame, упомянутВТексте, чейСонПоТексту, именемОт } from '../names.js?v=23.91.30-species.1';
-import { новыйУчётБоя, когдаЗаживёт, зонаСловом } from './life-combat.js?v=23.91.30-species.1';
-import { английский } from '../i18n.js?v=23.91.30-species.1';
-import { чейТелефон } from '../phone-owner.js?v=23.91.30-species.1';
-import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.30-species.1';
-import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.30-species.1';
-import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.30-species.1';
-import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.30-species.1';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.31-species.1';
+import { весЧата, нормаКалорий, историяВеса, сдвигВеса, срокСдвигаВеса, снятыеИзБыта } from '../turn-notes.js?v=23.91.31-species.1';
+import { тотЖеПоток } from '../story-time.js?v=23.91.31-species.1';
+import { спор, спрашивать, основыИгрока, подписьСна } from '../disputes.js?v=23.91.31-species.1';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.31-species.1';
+import { гдеПравка, гдеПункт } from '../edit-mark.js?v=23.91.31-species.1';
+import { settings } from '../settings.js?v=23.91.31-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.31-species.1';
+import { градусы } from '../units.js?v=23.91.31-species.1';
+import { разобратьХод } from './carryover.js?v=23.91.31-species.1';
+import { моментСцены } from './intimacy.js?v=23.91.31-species.1';
+import { одеждаПодробно, полПерсонажа, гдеНазваниеВещи } from './scene-body.js?v=23.91.31-species.1';
+import { ико, медаль, ИКОНКИ } from './view-icons.js?v=23.91.31-species.1';
+import { абзацы } from './know-lines.js?v=23.91.31-species.1';
+import { кольцоСводки, небоСуток, цветНеба, ЛЮВЕРС, раздача, запаснойЗначок, рисунокОдежды, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.31-species.1';
+import { фотоПоИмени, getUserAvatarUrl } from '../avatars.js?v=23.91.31-species.1';
+import { прозаХода, мытьёИзПрозы } from './life-prose.js?v=23.91.31-species.1';
+import { namesLikelySame, упомянутВТексте, чейСонПоТексту, именемОт, спавшиеВХоде } from '../names.js?v=23.91.31-species.1';
+import { новыйУчётБоя, когдаЗаживёт, зонаСловом } from './life-combat.js?v=23.91.31-species.1';
+import { английский } from '../i18n.js?v=23.91.31-species.1';
+import { чейТелефон } from '../phone-owner.js?v=23.91.31-species.1';
+import { кошелёкPhoneST } from '../phone-st-link.js?v=23.91.31-species.1';
+import { безЧужихПереписок } from '../phone-foreign.js?v=23.91.31-species.1';
+import { разобратьПеревод, подписьПеревода } from './msg-parts.js?v=23.91.31-species.1';
+import { правкаПоля, правкиПрефикса } from '../player-edits.js?v=23.91.31-species.1';
 
 const ГЛУБИНА = 300;
 const Ч = 3600e3, СУТКИ = 864e5;
@@ -1069,9 +1069,12 @@ export function журналБыта(chat, конец = chat ? chat.length : 0, 
     учётБоя.ход(d, t, { добавить, главный, люди });
     // Сны — к ночам: сон до 21:00 уже приснился (ночью, днём, под наркозом) — ночь этих суток;
     // поздно вечером — про наступающую. Раньше сон в ходе 20:24 вешался на завтрашнюю ночь.
+    // Кто в этот ход проснулся (дневник, состояние тела) — подсказка, чей сон, как во вкладке «Сны».
+    const спалиВХоде = Array.isArray(d.dreams) && d.dreams.length
+      ? спавшиеВХоде([...люди, ...(d.user ? [{ 'Имя': getSafeUserName(), 'Состояние тела': d.user['Состояние тела'] ?? d.user.Bs }] : [])], d.diary) : [];
     for (const сн of Array.isArray(d.dreams) ? d.dreams : []) {
       const тх = текст(сн && сн.text);
-      if (тх) сны.push({ сутки: new Date(t).getUTCHours() < 21 ? сутки : сутки + СУТКИ, текст: тх, j });
+      if (тх) сны.push({ сутки: new Date(t).getUTCHours() < 21 ? сутки : сутки + СУТКИ, текст: тх, j, автор: текст(сн && сн.author), спалиВХоде });
     }
     // Малыши и спутники тоже видят сны, а карточек и ночей в «Быте» у них нет.
     for (const м of [...(Array.isArray(d.babies) ? d.babies : []).map(b => b && b['Имя']), ...(Array.isArray(d.companions) ? d.companions : []).map(p => p && p.name)]) if (м) безНочей.add(имяКоротко(м));
@@ -1202,17 +1205,17 @@ export function журналБыта(chat, конец = chat ? chat.length : 0, 
   // малыша, спутника, игрока или того, чьей ночи в «Быте» нет, не достаётся
   // единственному спавшему: он идёт отдельной строкой под ночами.
   const знакомые = [...new Set([...сон.map(с => с.имя), ...счётЛюдей.map(х => х.имя), ...безНочей, имяИгрока])].filter(и => и && и !== 'Вы');
-  const чейСон = (сутки, текст) => {
+  const чейСон = (сутки, текст, автор = '', спалиВХоде = []) => {
     const спали = сон.filter(с => с.ночи.some(н => н.сутки === сутки && н.часов > 0));
-    const имя = чейСонПоТексту(текст, знакомые);
+    const имя = чейСонПоТексту(текст, знакомые, { автор, спали: спалиВХоде });
     if (имя) return { имя, кто: спали.find(с => с.имя === имя) || спали.find(с => namesLikelySame(с.имя, имя)) || null };
     return спали.length === 1 ? { кто: спали[0], имя: спали[0].имя } : { кто: null, имя: '' };
   };
   // Один сон модель повторяет из хода в ход своими словами: у каждого остаётся
   // последний за ночь. Два сна одного хода — оба: раньше второй стирал первый.
   const поНочам = new Map();
-  for (const { сутки, текст, j } of сны) {
-    const чей = чейСон(сутки, текст), к = сутки + '|' + чей.имя, было = поНочам.get(к);
+  for (const { сутки, текст, j, автор, спалиВХоде } of сны) {
+    const чей = чейСон(сутки, текст, автор, спалиВХоде), к = сутки + '|' + чей.имя, было = поНочам.get(к);
     if (было && было.j === j) { if (!было.тексты.includes(текст)) было.тексты.push(текст); } else поНочам.set(к, { сутки, j, кто: чей.кто, тексты: [текст] });
   }
   const сныНочей = [];

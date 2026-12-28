@@ -73,7 +73,7 @@ const КОШЕЛЁК = { bl: 'balance', cu: 'currency', trx: 'transactions', lv:
 const ВЫПЛАТА = { ti: 'title', am: 'amount', dd: 'days', kd: 'kind' };
 const ПЛАТЁЖ = { ti: 'title', am: 'amount', tm: 'time', nte: 'note', nt: 'note' };
 const ЗАПИСЬ = { au: 'author', tm: 'time', tx: 'text', ab: 'aboutUser', md: 'mood', about: 'aboutUser' };
-const СОН = { tx: 'text', mn: 'meaning' };
+const СОН = { au: 'author', tx: 'text', mn: 'meaning' };
 const МИР = {
   nws: 'headlines', rm: 'rumors', fc: 'forecast', zd: 'horoscope', fate: 'prediction', ad: 'ads', com: 'comments',
   eco: 'economy', afs: 'events', cty: 'city', rep: 'reputation',
