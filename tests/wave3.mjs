@@ -1155,7 +1155,7 @@ settings.tempoView = 'xray';
     проверить('реген: роли user/assistant — без «model» по имени модели', !рег.includes("'model'") && !рег.includes('isGeminiBackend'));
     проверить('реген: Text Completion — через generateRaw, профиль — до проверки Custom', рег.includes("основнойAPI !== 'openai'") && рег.includes('генерацияТаверны(stContext, { prompt: freshMessages') && рег.includes('!черезПрофиль && !черезТаверну && hudSource'));
     проверить('реген: из клона — без tools и JSON-схемы', рег.includes("['tools', 'tool_choice', 'json_schema', 'n', 'logprobs']"));
-    проверить('реген: сменился свайп или чат — HUD не вставляем, текст сообщения — свежий', рег.includes('targetMessage.swipe_id !== свайпВНачале') && рег.includes('ключЧата() !== чатВНачале') && рег.includes('const текущийТекст = основа.текстСообщенияЧата(targetMessage);') && рег.includes('заменитьHudБлоки(текущийТекст,'));
+    проверить('реген: сменился свайп или чат — HUD не вставляем, текст сообщения — свежий', рег.includes('targetMessage.swipe_id !== свайпВНачале') && рег.includes('ключЧата() !== чатВНачале') && рег.includes('const текущийТекст = основа.текстСообщенияЧата(targetMessage);') && рег.includes('вставитьHUD(текущийТекст, newHudText)'));
     // Живая проверка (GLM, DeepSeek через роутер): пустой ответ приходит как «""»,
     // а рассуждающая модель тратит весь лимит до HUD.
     const обрыв = (c, f = 'length') => ({ choices: [{ finish_reason: f, message: { content: c, reasoning: '…' } }] });
@@ -1309,7 +1309,7 @@ settings.tempoView = 'xray';
       настр.iconSet = было;
       проверить('шапка: «Эмодзи везде» — прежние эмодзи, иначе рисунки', эмодзи === '🕒 🌤️ 📅 ❓ 🔄 ▼ ➕' && рисунки, эмодзи);
       const шапка = инд.slice(инд.indexOf('let subTags = [];'), инд.indexOf('<div class="hud-os-wrapper">'));
-      проверить('шапка: в разметке карточки эмодзи нет — только метки', !/[🕒🌤📅❓🔄▼]/u.test(шапка) && (шапка.match(/меткаШапки\('/g) || []).length === 7 && инд.includes("${меткаШапки('создать')} Создать HUD"));
+      проверить('шапка: в разметке карточки эмодзи нет — только метки', !/[🕒🌤📅❓🔄▼]/u.test(шапка) && (шапка.match(/меткаШапки\('/g) || []).length === 8 && инд.includes("${меткаШапки('создать')} Создать HUD"));
       проверить('значки: выбор в «Виде и языке», три варианта; в «Новом оформлении» дубля нет; разовый переход на рисунки в шапке', раздел("('🎨 Вид и язык'").includes('data-key="iconSet"') && /value="emoji"[\s\S]*value="header"[\s\S]*value="svg"/.test(раздел("('🎨 Вид и язык'")) && !css('customize.js').includes("в('iconSet'") && инд.includes("if (settings.iconSetHeaderMigration !== 1) {"));
       const близость = раздел("('🔞 Близость'");
       проверить('настройки: «Усиления» — не внутри подписи «Часть про близость»', !близость.includes('hud-adapt-prompt') && /🔞 Часть про близость:\s*<select id="hud-nsfw-prompt"/.test(близость));

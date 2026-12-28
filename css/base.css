@@ -210,7 +210,14 @@
 } }
 .hud-create-btn.hud-spinning { opacity: 1; border-style: solid; }
 /* «↶ Вернуть HUD» рядом с «Создать HUD»: тише, без рамки — запасной путь. */
-.hud-missing-placeholder { flex-wrap: wrap; gap: 8px; align-items: center; }
+.hud-missing-placeholder {
+    flex-wrap: wrap; gap: 8px; align-items: center;
+    /* Кнопки стоят прямо в чате, а не на карточке: буквы — цветом Таверны. Тёмные буквы
+       светлой темы HUD на тёмном чате были не видны. */
+    --hud-text: var(--SmartThemeBodyColor, #fff);
+    --hud-text-muted: color-mix(in srgb, var(--SmartThemeBodyColor, #fff) 68%, var(--hud-grey, #8a8690));
+    --hud-accent-text: var(--hud-accent);
+}
 .hud-restore-btn {
     display: inline-flex; align-items: center; min-height: 32px; padding: 6px 10px;
     font-size: 0.85em; font-weight: 600; cursor: pointer; border-radius: 8px;

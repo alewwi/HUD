@@ -762,7 +762,8 @@
 /* ================================= КЛЮЧ =================================== */
 
 /* Стикеры: цветной стеклянный листок, на нём — вырубной стикер с белой кромкой. */
-.hud-f-key:is(.is-stickers, .is-bullets) { --ka: color-mix(in srgb, var(--t-acc) 78%, #fff); --ka-d: color-mix(in srgb, var(--t-acc) 72%, #1c0f18); --ka-l: color-mix(in srgb, var(--t-acc) 40%, #fff); }
+/* --key-k: размер текста для рисунков — внутри svg сам --hud-fs сброшен на 1 (css/base.css). */
+.hud-f-key:is(.is-stickers, .is-bullets) { --key-k: var(--hud-fs, 1); --ka: color-mix(in srgb, var(--t-acc) 78%, #fff); --ka-d: color-mix(in srgb, var(--t-acc) 72%, #1c0f18); --ka-l: color-mix(in srgb, var(--t-acc) 40%, #fff); }
 .hud-f-key.is-stickers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 16px 12px; padding: 8px 4px 4px; }
 .hud-f-key.is-stickers .note {
   --pap: hsl(from var(--t-acc) calc(h + var(--h)) var(--f-tint-s) var(--f-tint-l));
@@ -774,7 +775,7 @@
 .hud-f-key.is-stickers .curl { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; background: linear-gradient(135deg, color-mix(in srgb, var(--pap) 45%, #fff) 6%, color-mix(in srgb, var(--pap) 75%, #000) 50%, transparent 50%); }
 .hud-f-key.is-stickers .tape { position: absolute; left: 50%; top: -7px; width: 54px; height: 15px; margin-left: -27px; transform: rotate(-4deg); background: repeating-linear-gradient(115deg, rgba(255,255,255,.5) 0 4px, transparent 4px 9px), color-mix(in srgb, var(--ka) 60%, transparent); clip-path: polygon(0 0, 4% 20%, 0 40%, 4% 60%, 0 80%, 3% 100%, 97% 100%, 100% 80%, 96% 60%, 100% 40%, 96% 20%, 100% 0); }
 .hud-f-key.is-stickers .pin { position: absolute; left: 50%; top: 3px; width: 13px; height: 13px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--ka) 42%, var(--ka-d)); box-shadow: 0 3px 3px rgba(0,0,0,.4); }
-.hud-f-key.is-stickers .die { float: right; width: 56px; height: 56px; margin: -4px -2px 4px 8px; rotate: 7deg; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+.hud-f-key.is-stickers .die { float: right; width: calc(56px * var(--key-k)); height: calc(56px * var(--key-k)); margin: -4px -2px 4px 8px; rotate: 7deg; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
 .hud-f-key.is-stickers .note:nth-child(even) .die { float: left; margin: -4px 10px 4px -2px; rotate: -8deg; }
 .hud-f-key.is-stickers .cut { fill: #fff; stroke: #fff; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
 .hud-f-key.is-stickers .note p { font: .98em/1.4 var(--f-hand); overflow-wrap: break-word; }
@@ -783,9 +784,15 @@
 /* Бусы: низка дугой, посередине подвеска, под ней — запись. */
 .hud-f-key.is-bullets ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 14px 12px; }
 .hud-f-key.is-bullets li { min-width: 0; }
-.hud-f-key.is-bullets .neck { position: relative; display: block; max-width: 260px; margin: 0 auto -14px; padding-bottom: 46px; }
+.hud-f-key.is-bullets .neck { position: relative; display: block; max-width: 260px; margin: 0 auto -14px; padding-bottom: calc(62px * var(--hud-fs, 1) - 16px); }
 .hud-f-key.is-bullets .swag { display: block; width: 100%; height: auto; overflow: visible; }
-.hud-f-key.is-bullets .charm { position: absolute; left: 50%; bottom: 0; width: 54px; height: 62px; margin-left: -27px; overflow: visible; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); transform-origin: 50% 4px; }
+.hud-f-key.is-bullets .charm { position: absolute; left: 50%; bottom: 0; width: calc(54px * var(--key-k)); height: calc(62px * var(--key-k)); margin-left: calc(-27px * var(--key-k)); overflow: visible; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); transform-origin: 50% 4px; }
+/* Настоящий эмодзи пункта: кромка по его контуру — белая у стикера, золотая у подвески. */
+.hud-f-key .is-emo { font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; font-style: normal; font-weight: 400; line-height: 1; letter-spacing: 0; white-space: nowrap; color: #fff; text-shadow: none; }
+.hud-f-key.is-stickers .die.is-emo { display: grid; place-items: center; font-size: calc(42px * var(--hud-fs, 1)); filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+.hud-f-key.is-bullets .charm.is-emo { display: grid; justify-items: center; align-items: end; font-size: calc(42px * var(--hud-fs, 1)); filter: none; }
+.hud-f-key.is-bullets .charm.is-emo > span { margin-bottom: 5px; filter: drop-shadow(1.5px 0 0 #f3d893) drop-shadow(-1.5px 0 0 #f3d893) drop-shadow(0 1.5px 0 #f3d893) drop-shadow(0 -1.5px 0 #f3d893) drop-shadow(0 0 1px #8f6426) drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+.hud-f-key.is-bullets .charm.is-emo > i { position: absolute; left: 50%; top: 2px; width: 10px; height: 10px; margin-left: -5px; box-sizing: border-box; border: 2px solid #e0b75f; border-radius: 50%; }
 .hud-f-key.is-bullets .swag .thread { fill: none; stroke: #d9b46a; stroke-width: 1.2; }
 .hud-f-key.is-bullets .swag .gd { fill: #e9c677; stroke: #8f6426; stroke-width: .6; }
 .hud-f-key.is-bullets .swag .pl { fill: color-mix(in srgb, var(--t-acc) 12%, #fbf4f0); stroke: color-mix(in srgb, var(--t-acc) 40%, #a79aa2); stroke-width: .6; }
@@ -834,12 +841,15 @@
 .hud-f-key.is-headlines .key .pin { fill: #f3dba6; stroke: #7d5a24; stroke-width: .8; }
 .hud-f-key.is-headlines .lever { transform-origin: 47px 20px; }
 @container (min-width: 400px) { .hud-f-key.is-headlines .msg { align-items: center; } .hud-f-key.is-headlines .tape { font-size: 1em; } }
-@container (max-width: 270px) {
-  .hud-f-key.is-headlines .blank { padding: 8px 9px 0; }
+/* Шапка: слово «Телеграмма» уходит на свою строку раньше, чем начнёт рваться. */
+@container (max-width: 360px) {
   .hud-f-key.is-headlines .head { flex-wrap: wrap; gap: 2px 6px; }
   .hud-f-key.is-headlines .horn { order: 1; width: 36px; }
   .hud-f-key.is-headlines .mark { order: 2; width: 88px; margin: 0 0 0 auto; } .hud-f-key.is-headlines .mark i { left: 31px; }
   .hud-f-key.is-headlines .head > b { order: 3; flex: 1 0 100%; font-size: 1.12em; letter-spacing: .1em; }
+}
+@container (max-width: 270px) {
+  .hud-f-key.is-headlines .blank { padding: 8px 9px 0; }
   .hud-f-key.is-headlines .msg { gap: 8px; }
   .hud-f-key.is-headlines .msg { display: block; }
   .hud-f-key.is-headlines .post { float: left; margin: 0 8px 2px 0; }
