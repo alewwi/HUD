@@ -670,12 +670,13 @@
 .hud-vp-plane .hud-vp-rsvp.is-yes { background: #4f7fb8; color: var(--hud-text-on-dark, #fff); }
 
 /* --- Не знает: пазл --- */
-/* Перенос строкой, а не порогом ширины: в узкой карточке список встаёт под пазл, а не вытягивается в столбик по букве. */
-.hud-vp-puzzle { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center; }
-.hud-vp-puzzle-side { flex: 1 1 min(100%, 170px); min-width: 0; }
+/* Картинка сверху, список во всю ширину под ней: сбоку от длинного списка
+   пазл висел посреди пустой колонки, а тексту оставалась половина карточки. */
+.hud-vp-puzzle { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; }
+.hud-vp-puzzle-side { justify-self: stretch; min-width: 0; }
 .hud-vp-puzzle-art { position: relative; }
 .hud-vp-puzzle-art > svg { position: relative; z-index: 2; width: 100%; height: auto; display: block; overflow: visible; }
-.hud-vp-puzzle-art { flex: 0 1 clamp(110px, 40%, 170px); max-width: 170px; }
+.hud-vp-puzzle-art { width: min(100%, 200px); }
 .hud-vp-puzzle-face { position: absolute; inset: 4%; display: grid; place-items: center; overflow: hidden; }
 .hud-vp-puzzle-face .hud-v-face { height: 86%; width: auto; aspect-ratio: 1; font-size: 1.6em; background-size: cover; background-position: center; opacity: 1; }
 /* На светлой теме детали пазла сами светлые: белые буквы под ними тонут. */
@@ -863,7 +864,7 @@
 /* --- Узкая карточка (телефон) --- */
 @media (max-width: 600px) {
   .hud-vp-kin { grid-template-columns: minmax(0, 1fr); }
-  .hud-vp-patches, .hud-vp-puzzle { grid-template-columns: minmax(0, 1fr); } .hud-vp-heart, .hud-vp-puzzle-art { max-width: 150px; justify-self: center; }
+  .hud-vp-patches { grid-template-columns: minmax(0, 1fr); } .hud-vp-heart { max-width: 150px; justify-self: center; }
   .hud-vp-bubbles { gap: 10px 6px; }
   .hud-vp-kin-bowl { max-width: 150px; justify-self: center; }
   .hud-vp-herb-sheet { grid-template-columns: 64px minmax(0, 1fr); gap: 8px; } .hud-vp-herb-art { width: 64px; } .hud-vp-herb-tape.t1 { left: 18px; top: 58px; } .hud-vp-herb-tape.t2 { left: 20px; top: 20px; }
@@ -875,7 +876,7 @@
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) {
   .hud-vp-kin { grid-template-columns: minmax(0, 1fr); }
-  .hud-vp-patches, .hud-vp-puzzle { grid-template-columns: minmax(0, 1fr); } .hud-vp-heart, .hud-vp-puzzle-art { max-width: 150px; justify-self: center; }
+  .hud-vp-patches { grid-template-columns: minmax(0, 1fr); } .hud-vp-heart { max-width: 150px; justify-self: center; }
   .hud-vp-bubbles { gap: 10px 6px; }
   .hud-vp-kin-bowl { max-width: 150px; justify-self: center; }
   .hud-vp-herb-sheet { grid-template-columns: 64px minmax(0, 1fr); gap: 8px; } .hud-vp-herb-art { width: 64px; } .hud-vp-herb-tape.t1 { left: 18px; top: 58px; } .hud-vp-herb-tape.t2 { left: 20px; top: 20px; }
@@ -887,7 +888,7 @@
 /* cq ↑ */
 @container hud (max-width: 300px) {
   .hud-vp-kin { grid-template-columns: minmax(0, 1fr); }
-  .hud-vp-patches, .hud-vp-puzzle { grid-template-columns: minmax(0, 1fr); } .hud-vp-heart, .hud-vp-puzzle-art { max-width: 150px; justify-self: center; }
+  .hud-vp-patches { grid-template-columns: minmax(0, 1fr); } .hud-vp-heart { max-width: 150px; justify-self: center; }
   .hud-vp-bubbles { gap: 10px 6px; }
   .hud-vp-kin-bowl { max-width: 150px; justify-self: center; }
   .hud-vp-herb-sheet { grid-template-columns: 64px minmax(0, 1fr); gap: 8px; } .hud-vp-herb-art { width: 64px; } .hud-vp-herb-tape.t1 { left: 18px; top: 58px; } .hud-vp-herb-tape.t2 { left: 20px; top: 20px; }

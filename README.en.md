@@ -778,8 +778,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `omegaverse` — **23.91.32-omega.1**
+Test branch `omegaverse` — **23.91.33-omega.1**
 
+- 📏 The HUD height slider moves smoothly and the page no longer jumps. Nothing is cut off on the wide card: the rings of Daily life stand two per row on a phone, and zodiac names, names in secrets and words on event tickets stay whole.
 - 📏 On a phone the HUD takes almost the whole screen, and a live example shows its width and height. On a light Tavern theme the HUD turns light by itself, and every diary mood has its own page there.
 - 🌙 Dreams: an erotic dream is recognised without explicit words, and a dream is credited to the one who dreams it, not to the first person named.
 - 🩺 The “Something wrong?” window: the cause of a problem, a question to the assistant and a report for the developer without your story. “Fix HUD” cuts out every scrap of a broken HUD, and Key thoughts show the model's own emoji.

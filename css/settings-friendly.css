@@ -287,7 +287,7 @@
 .hud-sz-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .hud-sz.is-row .hud-sz-main { flex-direction: row; gap: 14px; align-items: center; }
 .hud-sz-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; flex: 1 1 0; }
-.hud-sz-stage { position: relative; flex: none; margin: 0 auto; }
+.hud-sz-stage { position: relative; flex: none; margin: 0 auto; contain: layout style; }
 .hud-sz.is-row .hud-sz-stage { margin: 0 44px 0 0; }
 .hud-sz:not(.is-row) .hud-sz-stage { translate: -14px 0; }
 .hud-sz-dev {
@@ -302,7 +302,7 @@
 .hud-sz-bottom { height: 46px; gap: 10px; padding: 0 18px; border-top: 1px solid rgba(128, 128, 128, .28); }
 .hud-sz-bottom i { width: 20px; height: 20px; border-radius: 50%; background: color-mix(in srgb, currentColor 34%, var(--hud-grey, #8a8690)); }
 .hud-sz-bottom span { flex: 1; height: 24px; border-radius: 12px; background: rgba(128, 128, 128, .2); }
-.hud-sz-view { flex: 1 1 0; min-height: 0; overflow: hidden; position: relative; }
+.hud-sz-view { flex: 1 1 0; min-height: 0; overflow: hidden; overflow-anchor: none; scroll-behavior: auto; position: relative; contain: layout paint style; }
 .hud-sz-chat { position: relative; }
 .hud-sz-msg { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 10px; padding: 12px 44px 0 11px; }
 .hud-sz-msg > i { width: 50px; height: 50px; border-radius: 50%; background: color-mix(in srgb, var(--hud-accent, #d9a64a) 42%, #6b6873); }

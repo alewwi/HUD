@@ -4720,7 +4720,8 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-secret-body { border-top: 1px solid color-mix(in srgb, var(--hud-accent, #d96a8a) 24%, transparent); padding: 16px; background: color-mix(in srgb, var(--hud-accent, #d96a8a) 7%, transparent); }
 .hud-secret-title { font-size: 1.05em; color: var(--hud-text, #fff); line-height: 1.5; font-weight: normal; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px dashed rgba(255,255,255,0.1); }
 .hud-secret-cols { display: grid; grid-template-columns: 1fr; gap: 16px; }
-@media (min-width: 400px) { .hud-secret-cols { grid-template-columns: 1fr 1fr; } }
+/* две колонки, только если имена помещаются: в карточке тайны в треть экрана они срезались */
+@media (min-width: 400px) { .hud-secret-cols { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(112px * var(--hud-fs, 1))), 1fr)); } }
 .hud-secret-col-title { font-size: max(calc(11px * var(--hud-fs, 1)), 0.75em); color: var(--hud-text-muted); font-weight: bold; margin-bottom: 10px; letter-spacing: 0.5px;}
 .hud-secret-person { font-size: max(calc(11px * var(--hud-fs, 1)), 0.9em); margin-bottom: 10px; line-height: 1.3; }
 .hud-secret-pname { font-weight: bold; color: #e2e8f0; }
