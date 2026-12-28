@@ -9,10 +9,10 @@
 // телефона в примере работают как обычно. Что каждая настройка есть в карте,
 // проверяет tests/unit.mjs.
 
-import { settings } from './settings.js?v=23.91.28';
-import { слои, адресСлоя, файлИз, сПоказаннымиЧастями, запомнитьРазмер, прямоугольникСлоя } from './scene-pieces.js?v=23.91.28';
-import { т } from './i18n.js?v=23.91.28';
-import { адресДляCss } from './utils.js?v=23.91.28';
+import { settings } from './settings.js?v=23.91.29';
+import { слои, адресСлоя, файлИз, сПоказаннымиЧастями, запомнитьРазмер, прямоугольникСлоя } from './scene-pieces.js?v=23.91.29';
+import { т } from './i18n.js?v=23.91.29';
+import { адресДляCss } from './utils.js?v=23.91.29';
 
 const ВИДЫ_ПОД_КЛАСС = {
   age: 'ageView', clothes: 'clothesView', looks: 'looksView', role: 'roleView', body: 'bodyStateView', phys: 'physView', powers: 'abilitiesView', health: 'healthView',
@@ -80,7 +80,7 @@ export const КАРТА = [
   ['.hud-scene-widget, [class*="hud-fx-"]', СЦЕНА],
   // Полоса и вкладки.
   ['.hud-budget-chip', ['tokenBudget']],
-  ['.hud-os-logo, .hud-os-subtitle', ['genIndicator', 'themedControls', 'themedScroll', 'autoAccentText', 'containerQueries', 'startingStyle', 'themeSwitchFade', 'customDetailMode']],
+  ['.hud-os-logo, .hud-os-subtitle', ['genIndicator', 'themedControls', 'themedScroll', 'autoAccentText', 'containerQueries', 'wideLayout', 'startingStyle', 'themeSwitchFade', 'customDetailMode']],
   ['.hud-os-topbar', ['topBarBg', 'topBarAlpha', 'sceneBar', 'peekCat']],
   ['.hud-unread-badge, .hud-tab-badge, .hud-mem-badge', ['badgeColor']],
   ['.hud-tab', ['tabsBg', 'tabsAlpha', 'tabBow', 'accentColor', 'badgeColor']],

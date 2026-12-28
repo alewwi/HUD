@@ -1943,7 +1943,7 @@
     align-items: flex-start; transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; 
     max-width: 100%; overflow-x: auto; overflow-y: hidden;
 }
-.hud-row.full-width { grid-column: 1 / -1; }
+.hud-row.full-width, .hud-body > .is-lone { grid-column: 1 / -1; }
 
 /* Вкладки персонажа и игрока прокручивают список целиком. Высоту каждого
    ряда задаёт его содержимое, в том числе при ограниченной высоте вкладки. */

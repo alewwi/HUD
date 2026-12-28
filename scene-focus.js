@@ -25,10 +25,10 @@
 // Ручной выбор лежит в метаданных чата: { режим: 'closed', круг, доКонца }
 // или { режим: 'open' } — «открыть до конца этой сцены».
 
-import { settings } from './settings.js?v=23.91.28';
-import { связь } from './era.js?v=23.91.28';
-import { namesLikelySame } from './names.js?v=23.91.28';
-import { близостьВСнимке, близостьЧеловека, словаБлизости } from './hud-snapshot.js?v=23.91.28';
+import { settings } from './settings.js?v=23.91.29';
+import { связь } from './era.js?v=23.91.29';
+import { namesLikelySame } from './names.js?v=23.91.29';
+import { близостьВСнимке, близостьЧеловека, словаБлизости } from './hud-snapshot.js?v=23.91.29';
 
 const ПОЛЕ = 'hud_scene_focus';
 

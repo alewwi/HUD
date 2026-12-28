@@ -675,7 +675,7 @@
 .hud-v-names > li { min-width: 0; max-width: 100%; margin: 0; } .hud-v-names > li.has-src { flex-basis: 100%; }
 .hud-v-name { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; box-sizing: border-box; padding: 2px 9px 2px 2px; border-radius: var(--hud-r-chip); font-size: calc(11.5px * var(--hud-fs, 1)); font-weight: 600; line-height: 1.25; background: color-mix(in srgb, currentColor 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent); }
 .hud-v-name > span { min-width: 0; overflow-wrap: break-word; } .hud-v-name .hud-v-face { flex: none; width: 20px; height: 20px; font-size: calc(10px * var(--hud-fs, 1)); }
-.hud-v-names small { display: block; margin: 3px 0 2px 11px; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--v-acc) 55%, transparent); line-height: 1.35; }
+.hud-v-names > li small { display: block; margin: 3px 0 2px 11px; padding-left: 9px; border-left: 2px solid color-mix(in srgb, var(--v-acc) 55%, transparent); line-height: 1.35; }
 .hud-v-file-lines small { font-size: max(calc(11px * var(--hud-fs, 1)), .74em); }
 .hud-v-webs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 10px; }
 .hud-v-web { display: flex; flex-direction: column; gap: 6px; }
@@ -774,10 +774,19 @@
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
 @media (min-width: 601px) { @container hud (max-width: 470px) { .hud-v-gun-cols { grid-template-columns: 1fr; } } }
 /* cq ↑ */
+/* Колонки рядом: «Ещё N из M» — под своей колонкой, а не отдельной ячейкой между ними. */
+.hud-v-gun-box { container: hud-guns / inline-size; }
+@media (min-width: 601px) { @container hud-guns (min-width: 430px) {
+  .hud-v-gun-cols { align-items: start; }
+  .hud-os-card .hud-v-gun-cols > .hud-v-gun-col { grid-row: 1; } .hud-os-card .hud-v-gun-cols > .hud-cap-more { grid-row: 2; justify-self: center; }
+  .hud-os-card .hud-v-gun-cols > .hud-v-gun-col:nth-of-type(1), .hud-os-card .hud-v-gun-cols > .hud-v-gun-col:nth-of-type(1) + .hud-cap-more { grid-column: 1; }
+  .hud-os-card .hud-v-gun-cols > .hud-v-gun-col:nth-of-type(2), .hud-os-card .hud-v-gun-cols > .hud-v-gun-col:nth-of-type(2) + .hud-cap-more { grid-column: 2; }
+  .hud-os-card .hud-v-gun-cols > .hud-v-gun-col:nth-of-type(3), .hud-os-card .hud-v-gun-cols > .hud-v-gun-col:nth-of-type(3) + .hud-cap-more { grid-column: 3; }
+} }
 
 .hud-v-gun-col.is-fired .hud-v-gun-card p { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--col) 60%, transparent); opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 .hud-v-gun-card p { margin: 0; line-height: 1.35; }
-.hud-v-gun-card small { display: block; margin-top: 3px; color: var(--v-ink-soft); }
+.hud-v-gun-card small:not(.hud-gun-due) { display: block; margin-top: 3px; color: var(--v-ink-soft); }
 .hud-v-fuses { display: grid; gap: 8px; }
 .hud-v-fuse p { margin: 0 0 12px; font-size: max(calc(11px * var(--hud-fs, 1)), .9em); }
 .hud-v-fuse > .hud-v-names { margin: -4px 0 12px; }
@@ -2363,7 +2372,7 @@
 .hud-v-web-who > div + div { padding-top: 9px; border-top: 1px dashed color-mix(in srgb, currentColor 24%, transparent); }
 .hud-v-web-who .is-k { --wc: var(--hud-k-green); } .hud-v-web-who .is-u { --wc: var(--hud-k-red); }
 .hud-v-web-who .hud-v-name { background: color-mix(in srgb, var(--wc) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wc) 42%, transparent); }
-.hud-v-web-who .hud-v-names small { border-left-color: color-mix(in srgb, var(--wc) 62%, transparent); font-size: calc(11.5px * var(--hud-fs, 1)); font-style: italic; }
+.hud-v-web-who .hud-v-names > li small { border-left-color: color-mix(in srgb, var(--wc) 62%, transparent); font-size: calc(11.5px * var(--hud-fs, 1)); font-style: italic; }
 .hud-v-web-who .is-u .hud-v-face { filter: grayscale(.85); }
 .hud-v-web path.k { stroke: var(--hud-k-green); filter: none; } .hud-v-web path.u { stroke: color-mix(in srgb, var(--hud-k-red) 72%, var(--hud-grey, #8a8690)); stroke-width: 1.2; }
 .hud-v-web .node.k .ring { stroke: var(--hud-k-green); stroke-width: 1.6; } .hud-v-web .node.u .ring { stroke: var(--hud-k-red); stroke-width: 1.4; }

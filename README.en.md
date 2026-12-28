@@ -473,6 +473,7 @@ The **🎨 Customization** window with a live preview:
 - **27 ready-made themes in 7 sets** — Kawaii, Dark Academia, Vamp, Cyberpunk, Noir, Middle Ages, Fantasy, Crime, Web 1.0, Cottagecore, Ice, Deep sea, Steampunk, Dieselpunk, Solarpunk, Biopunk, Space opera, Feudal Japan, Ancient Egypt, Western, Pirates, Witchcraft, Voodoo, Space horror, Darkroom, Tea Party, Bullet Journal. Light and dark; many themes have spare palettes — the same drawings in other colors.
 - **Your own theme** — palette, glow, glass (frosted, tinted, clear, pearl, liquid), fonts, blur, separate colors for memory, the phone, alerts and intercepts. The theme file takes the whole look: colors, fonts, block views, decorations. You can share it — when loading someone else's file, only known fields are taken and their values are checked.
 - **More than 80 blocks with alternative views** — for example, trust as bars, hearts, a shield, a traffic light or orbits; fears as a list, thermometers, skulls, clouds or a radar; secrets as safes, folders, a web or envelopes; the route as a diagram, a strip, a map or tickets.
+- **Wide screen** — how blocks stand when the chat is stretched on a computer: “Wide blocks, up to three”, “Narrow columns, up to four” or “As before”. Dividers run the full width, with their whole section below. Nothing changes on a phone.
 - **Tab order** — arrange the card's tabs (characters, phone, memory, daily life, diary…) in any order right in the chat: press and hold a tab for half a second and drag it along the strip — with a finger or the mouse, it works on phones too (a short tap still opens the tab, and a swipe scrolls the strip). The same in Customization → 🗂 Tabs: by the ⠿ handle or with ↑ ↓ buttons. Any tab can be pinned first or hidden — a hidden block is still written and accumulates, and you can see what it costs in tokens.
 - **Avatars** — one image for any number of name spellings; names listed together count as one person in the graph, chats and intercepts. Photos show wherever there used to be initials: in relationships, combat, the diary, dreams, intercepts, the phone, pets and other avatar circles, in any block view. The pencil on a portrait changes the picture right in the card: a file, the clipboard or a link, with cropping. Avatars live on your SillyTavern server, so the phone sees them too.
 - **Its own look for every chat** — the era, theme, fonts and block views are remembered for each story separately and come back when you open it. Prompts and turned-on blocks are shared.
@@ -767,8 +768,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.28**
+The latest version is **23.91.29**
 
+- 🖥 A layout for wide screens: blocks stand three in a row, dividers run the full width, and the metro in Location becomes a train. A calmer bell, a correct score in the verbal duel, and sex written as a word in Appearance.
 - 🖼 Pictures in the phone open full screen, and two arrows redraw only the picture without touching the prompt. The model that writes the prompt knows where the characters are and the messages before the photo.
 - 📊 Custom stats have their own set in every chat: a tick for each, a double tick “All”, and in a new chat a small window offers to bring the ones you want from earlier stories.
 - 👗 The wardrobe draws 134 more garments and its own robe. The pencil editor offers plain words instead of codes, the family tree is edited right on the chart, pregnancy is split into sections, and pills are coloured by meaning.

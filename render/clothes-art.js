@@ -9,8 +9,8 @@
 // Красит css/views-fields.css: --c — цвет вещи, .f — заливка, .sh — тень и
 // блик по форме, .l / .d — светлые и тёмные складки.
 
-import { escapeHtml } from '../utils.js?v=23.91.28';
-import { рисунокSP, РАМКИ_SP, СЛОВА_SP, СТИЛИ_SP, ЦВЕТ_SP } from './clothes-art-sp.js?v=23.91.28';
+import { escapeHtml } from '../utils.js?v=23.91.29';
+import { рисунокSP, РАМКИ_SP, СЛОВА_SP, СТИЛИ_SP, ЦВЕТ_SP } from './clothes-art-sp.js?v=23.91.29';
 
 // Слово с начала: перед ним не буква.
 const слово = (s) => {
@@ -20,12 +20,12 @@ const слово = (s) => {
 
 // Цвет из описания: корень слова → цвет ткани.
 const ЦВЕТА = [
-  ['бордо|бургунд|вишн|марсал|винн\\p{L}* цвет|burgundy|maroon|wine-?colou?red|crimson', '#8a2440'], ['алы|алая|алое|красн|рубин|scarlet|red(?![\\p{L}])|ruby', '#c5303c'],
+  ['бордо|бургунд|вишн|марсал|винн(?:ый|ая|ое|ые|ого|ую|ой)(?![\\p{L}])|винн\\p{L}* цвет|burgundy|maroon|wine-?colou?red|crimson', '#8a2440'], ['алы|алая|алое|красн|рубин|scarlet|red(?![\\p{L}])|ruby', '#c5303c'],
   ['роз|пудр|фукси|малин|коралл|персик|pink|rose(?![\\p{L}])|fuchsia|coral|peach|blush', '#dd87a4'], ['оранж|рыж|терракот|orange|terracotta|rust', '#d2703a'],
   ['жёлт|желт|горчич|лимон|yellow|mustard', '#d9b13f'], ['золот|соломен|gold|straw', '#d4a94e'], ['салатов|мятн|mint|lime', '#8fcaa4'], ['олив|хаки|болотн|olive|khaki', '#7a7a48'],
   ['изумруд|зел[её]н|emerald|green', '#2f8463'], ['бирюз|морск\\p{L}* волн|turquoise|teal', '#2f9a9c'], ['голуб|небесн|light blue|sky blue|baby blue', '#7fb2dc'],
   ['сини|синя|сине|синю|кобальт|индиго|navy|blue|indigo', '#3a5ba6'], ['сирен|лаванд|лилов|lilac|lavender|mauve', '#a98fd0'], ['фиолет|пурпур|purple|violet|plum', '#6f4a9e'],
-  ['шоколад|коричн|brown|chocolate', '#6f4a34'], ['беж|песочн|кремов|телесн|верблюж|camel|beige|tan(?![\\p{L}])|cream', '#cdb393'], ['шампанск|champagne', '#e6d3ae'],['молочн|айвор|слонов\\p{L}* кост|ivory', '#e8dfcf'],
+  ['шоколад|коричн|кофейн|brown|chocolate|coffee-?colou?red', '#6f4a34'], ['беж|песочн|кремов|телесн|верблюж|camel|beige|tan(?![\\p{L}])|cream', '#cdb393'], ['шампанск|champagne', '#e6d3ae'],['молочн|айвор|слонов\\p{L}* кост|ivory', '#e8dfcf'],
   ['сереб|silver', '#b9bfca'], ['графит|антрацит|charcoal|graphite', '#4a4c55'], ['сер(?:ы|а|о|е|у)|пепельн|gr[ae]y', '#8b8f99'], ['бел(?:ы|а|о|у)|white', '#e9e6ea'], ['ч[её]рн|black', '#34323b'],
 ].map(([s, c]) => [слово(s), c]);
 // Цвета нет — его подскажет ткань: джинса синяя, кожа коричневая.

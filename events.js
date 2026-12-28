@@ -16,47 +16,48 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.28';
-import { уверены } from './confirm-erase.js?v=23.91.28';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.28';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.91.28';
+import { следить, переложить, вКолонке, приСменеШирины } from './wide-layout.js?v=23.91.29';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.29';
+import { уверены } from './confirm-erase.js?v=23.91.29';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.29';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.91.29';
 // X-ray на всю ширину: кнопка «Крупнее» в шапке темпа (свои обработчики нажатий).
-import './render/xray-full.js?v=23.91.28';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.28';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.28';
-import { прикрытьСырой } from './raw-guard.js?v=23.91.28';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.28';
-import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.28';
-import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.28';
-import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.28';
-import { кнопкиПузыря } from './render/messenger.js?v=23.91.28';
-import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.28';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.28';
-import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.28';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.28';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.28';
-import { общееДляЧата } from './chat-looks.js?v=23.91.28';
-import { полеВкл } from './deep-fields.js?v=23.91.28';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.28';
-import { живойШрифт } from './fonts.js?v=23.91.28';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.28';
-import { полныйПорядок } from './tabs-order.js?v=23.91.28';
-import { getWorldVotes } from './render/world.js?v=23.91.28';
-import { действиеМира } from './render/world-views.js?v=23.91.28';
-import { действиеЛинейки } from './render/views-story.js?v=23.91.28';
-import { действиеПредметов } from './render/views-things.js?v=23.91.28';
-import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.28';
-import { действиеМузыки } from './render/music.js?v=23.91.28';
-import { раскрытьПорцию } from './render/long-list.js?v=23.91.28';
-import { прогретьИсторию } from './render/carryover.js?v=23.91.28';
-import { подключитьПалитру } from './color-picker.js?v=23.91.28';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.28';
-import { вКадр, замер } from './utils.js?v=23.91.28';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.28';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.28';
-import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.28';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.28';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.28';
+import './render/xray-full.js?v=23.91.29';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.29';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.29';
+import { прикрытьСырой } from './raw-guard.js?v=23.91.29';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.29';
+import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.29';
+import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.29';
+import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.29';
+import { кнопкиПузыря } from './render/messenger.js?v=23.91.29';
+import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.29';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.29';
+import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.29';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.29';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.29';
+import { общееДляЧата } from './chat-looks.js?v=23.91.29';
+import { полеВкл } from './deep-fields.js?v=23.91.29';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.29';
+import { живойШрифт } from './fonts.js?v=23.91.29';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.29';
+import { полныйПорядок } from './tabs-order.js?v=23.91.29';
+import { getWorldVotes } from './render/world.js?v=23.91.29';
+import { действиеМира } from './render/world-views.js?v=23.91.29';
+import { действиеЛинейки } from './render/views-story.js?v=23.91.29';
+import { действиеПредметов } from './render/views-things.js?v=23.91.29';
+import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.29';
+import { действиеМузыки } from './render/music.js?v=23.91.29';
+import { раскрытьПорцию } from './render/long-list.js?v=23.91.29';
+import { прогретьИсторию } from './render/carryover.js?v=23.91.29';
+import { подключитьПалитру } from './color-picker.js?v=23.91.29';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.29';
+import { вКадр, замер } from './utils.js?v=23.91.29';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.29';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.29';
+import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.29';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.29';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.29';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -301,7 +302,7 @@ function снимокВида(ещё = []) {
 // Что возвращает «Сброс»: весь вид из Кастомизации. Поведение окна и
 // интерфейса (раскладка «Подробно», клик к настройке, анимации, бюджет,
 // автоподъём секретов) — не вид, его сброс не трогает.
-const НЕ_ВИД = new Set(['customDetailMode', 'customClickNav', 'tokenBudget', 'containerQueries', 'startingStyle', 'themeSwitchFade', 'secretsAutoRaise']);
+const НЕ_ВИД = new Set(['customDetailMode', 'customClickNav', 'tokenBudget', 'containerQueries', 'wideLayout', 'startingStyle', 'themeSwitchFade', 'secretsAutoRaise']);
 export function ключиСброса() {
   const панель = [...document.querySelectorAll('.hud-custom-settings [data-key]')].map(x => x.dataset.key);
   return [...new Set([...КЛЮЧИ_ВИДА, ...КЛЮЧИ_АВТО, ...Object.values(КЛЮЧИ_МЕСТ), ...ВИДЫ_БЛОКОВ.map(б => б.ключ),
@@ -967,19 +968,21 @@ export function initGlobalEvents(ctx) {
         parent.__hudQuestionTimer = setTimeout(() => {
           const вкладка = parent.querySelector('#' + CSS.escape(id));
           if (!вкладка?.isConnected || !вкладка.classList.contains('active')) return;
-          // Список для перехода должен совпадать с категориями, вошедшими в счётчик.
-          const селекторы = ['.hud-age-dispute', '.hud-conseq-item:not(.is-done)', '[data-hud-trust="allow"]:not([data-stage])'];
-          if (полеВкл(settings, 'ui.attn.mem')) селекторы.push('[data-hud-invite][data-val="yes"]', '.hud-sgrid-raise');
-          if (полеВкл(settings, 'ui.attn.preg')) селекторы.push('[data-hud-threat="roll"]', '[data-hud-exam="open"]', '[data-hud-dad="open"]');
-          const цели = вкладка.querySelectorAll(селекторы.join(','));
+          const цели = вопросыВкладки(вкладка);
           if (!цели.length) return;
           const цель = цели[номер % цели.length];
           if (!цель) return;
           // Рамка — вокруг всей записи (чьё доверие, от кого приглашение), а не одной кнопки.
           const блок = цель.closest('.hud-zone, .hud-v-trust > .hud-v-card, .hud-tst-row, .hud-invite, .hud-vp-engr, .hud-vp-seal, .hud-vp-plane, .hud-note-card') || цель.closest('.hud-tst') || цель;
           развернутьДо(блок, вкладка, parent);
-          parent.querySelectorAll('.hud-attn-focus').forEach(x => x.classList.remove('hud-attn-focus'));
+          // Прошлый свет гасим до замера: иначе новая рамка взяла бы цвет ещё не угасшей.
+          for (const x of [блок, ...parent.querySelectorAll('.hud-attn-focus')]) { x.__hudFocusAnim?.cancel(); x.classList.remove('hud-attn-focus'); }
           блок.classList.add('hud-attn-focus');
+          // Свет вокруг записи разгорается, дышит и тает сам, без щелчка в конце.
+          if (!меньшеДвижения() && блок.animate) {
+            const вид = getComputedStyle(блок), горит = { outlineColor: вид.outlineColor, boxShadow: вид.boxShadow }, погас = { outlineColor: 'transparent', boxShadow: '0 0 0 0 transparent' };
+            блок.__hudFocusAnim = блок.animate([погас, { ...горит, offset: .1 }, { ...горит, boxShadow: '0 0 0 0 transparent', offset: .28 }, { ...горит, offset: .46 }, { ...горит, offset: .7 }, погас], { duration: 3800, easing: 'ease-in-out' });
+          }
           clearTimeout(блок.__hudFocusTimer);
           блок.__hudFocusTimer = setTimeout(() => блок.classList.remove('hud-attn-focus'), 3800);
           показатьБлокВопроса(блок, вкладка, цель);
@@ -2559,7 +2562,7 @@ function семьяЖесты(граф) {
   });
 }
 
-const ОЖИВАЮТ_ПО_КАСАНИЮ = ".hud-msg-shot, .hud-state-plaque.is-loss, .hud-dad, .hud-kick, .hud-knw, .hud-names, .hud-tempo,.hud-key-item, .hud-detail-pill, .hud-inventory-pill, .hud-conflict-pill, .hud-kink-pill, .hud-fetish-pill, .hud-nogo-pill, .hud-noturn-pill, .hud-nsfw-pill, .hud-schedule-event, .hud-exp-reality, .hud-phase-step, .hud-fear, .hud-ill, .hud-prg, .hud-zone, .hud-perc, .hud-scene-chip, .hud-prot, .hud-org, .hud-vit, .hud-sound, .hud-heat-row, .hud-mark, .hud-cycle-badge, .hud-eco-row, .hud-afisha-card, .hud-city-row, .hud-news-article, .hud-world-list li, .hud-comment, .hud-horo-card, .hud-timeline-content, .hud-mood-chip, .hud-gun, .hud-pet, .hud-line-quote, .hud-phone-contact, .hud-pc-row, .hud-phone-photo-card, .hud-phone-lock-notice, .hud-phone-note, .hud-phone-chat-row, .hud-phone-search-row, .hud-ps-row, .hud-phone-map-row, .hud-row, .hud-heat, .hud-cycle, .hud-secret-summary, .hud-fam-svg, .hud-phone-app, .hud-phone-lockscreen, .hud-mood-group, .hud-scene-strip-wrap, .hud-pet2, .hud-conseq, .hud-mis, .hud-rep-council, .hud-rep-greenhouse, .hud-tab, .hud-os-topbar, .hud-side-jump";
+const ОЖИВАЮТ_ПО_КАСАНИЮ = ".hud-sgrid-raise, .hud-msg-shot, .hud-state-plaque.is-loss, .hud-dad, .hud-kick, .hud-knw, .hud-names, .hud-tempo,.hud-key-item, .hud-detail-pill, .hud-inventory-pill, .hud-conflict-pill, .hud-kink-pill, .hud-fetish-pill, .hud-nogo-pill, .hud-noturn-pill, .hud-nsfw-pill, .hud-schedule-event, .hud-exp-reality, .hud-phase-step, .hud-fear, .hud-ill, .hud-prg, .hud-zone, .hud-perc, .hud-scene-chip, .hud-prot, .hud-org, .hud-vit, .hud-sound, .hud-heat-row, .hud-mark, .hud-cycle-badge, .hud-eco-row, .hud-afisha-card, .hud-city-row, .hud-news-article, .hud-world-list li, .hud-comment, .hud-horo-card, .hud-timeline-content, .hud-mood-chip, .hud-gun, .hud-pet, .hud-line-quote, .hud-phone-contact, .hud-pc-row, .hud-phone-photo-card, .hud-phone-lock-notice, .hud-phone-note, .hud-phone-chat-row, .hud-phone-search-row, .hud-ps-row, .hud-phone-map-row, .hud-row, .hud-heat, .hud-cycle, .hud-secret-summary, .hud-fam-svg, .hud-phone-app, .hud-phone-lockscreen, .hud-mood-group, .hud-scene-strip-wrap, .hud-pet2, .hud-conseq, .hud-mis, .hud-rep-council, .hud-rep-greenhouse, .hud-tab, .hud-os-topbar, .hud-side-jump";
 const таймерыОживления = new WeakMap();
 // fx-tap — переключатель: первое касание оживляет, второе замораживает
 // движение там, где оно было (css: .fx-hold без касания — на паузе).
@@ -2699,7 +2702,7 @@ document.addEventListener('click', (e) => {
 // ВБОК — плашки и карточки: пилюли, виды блоков, поля персонажа.
 const ВБОК = '.hud-vertical-container, .hud-inventory-grid, .hud-life-items, .hud-bodymap, .hud-ill-list, .hud-marks, .hud-guns, .hud-schedule-container, .hud-lines, .hud-perc-list, .hud-life-wounds, .hud-life-timers, '
   + '.hud-v-bm-legend, .hud-v-vaults, .hud-v-envs, .hud-v-files, .hud-v-webs, .hud-v-inv.is-cards,.hud-v-trust:not(.is-spectrum):not(.is-orbit), .hud-v-fears, .hud-v-kinks, .hud-v-mem.is-polaroid, .hud-v-board, .hud-v-fuses, .hud-v-imp.is-bookmarks, .hud-v-tickets, '
-  + '.hud-f-clothes, .hud-f-key, .hud-f-sched, .hud-f-lines, .hud-f > .rack, .hud-f > .cork, .hud-f > .book';
+  + '.hud-f-clothes, .hud-f-key, .hud-f-sched, .hud-f-lines, .hud-f > .rack, .hud-f > .cork';
 // Только вниз и на широком экране: лист бумаги или ось, которые вбок не лягут.
 // Список карты тела — строки, ощущения и одежда разной ширины: в ленте вбок
 // подписи сжимались в столбик по букве. Он только вниз.
@@ -2723,6 +2726,8 @@ export const ЗАПИСИ = [
   // Поля «как было» — строка за строкой, и виды, где длинного перечня в примере нет.
   ['.hud-list-clothes, .hud-list-body, .hud-status-tags', ':scope > span'],
   ['.hud-f-clothes.is-hanger .wardrobe', '.hang'],
+  // Книга образцов — лоскуты лесенкой друг под другом: в ленте вбок слоёв не видно.
+  ['.hud-f-clothes.is-layers .book', ':scope > .swatch'],
   ['.hud-f-looks.is-sketch .notes', ':scope > li'],
   ['.hud-f-body > ul', ':scope > li'],
   ['.hud-f-status.is-badge .about', ':scope > p'],
@@ -2851,12 +2856,6 @@ const верхиРядов = (дети) => [...new Set(дети.map(x => Math.ro
 // чтениями заставляет браузер пересчитать вёрстку заново на каждом списке —
 // в длинном чате это давало секунды. Теперь пересчётов три на весь проход.
 const РАЗБОР_КУСОК = 40;   // мс разбора подряд, потом кадр браузеру
-const ЗАЗОР_ОКНА = 24;     // столько окна вкладки остаётся вокруг списка
-// Потолок окна вкладки, а не текущая высота: при смене вкладки высота едет.
-function окноВкладки(с) {
-  const тело = с.closest('.hud-body, .hud-memory-body');
-  return (тело && parseFloat(getComputedStyle(тело).maxHeight)) || 0;
-}
 // Очередь карточек для ужатьСписки: проход идёт только по тем, что
 // изменились (вставка, клик, раскрытие). null в очереди — «все сразу»
 // (смена ширины окна, первый проход). Раньше каждый клик по вкладке и каждая
@@ -2878,33 +2877,67 @@ function ужатьСписки() {
     if (к && !набор.includes(к)) замер('ужатьСписки', () => ужатьСпискиСразу([к], в, false, true));
   }
 }
+// Половинная плашка, которой не досталось пары (дальше разделитель или широкая
+// строка), оставляла справа пустую половину: такая встаёт во всю ширину.
+function одиночкиВоВсюШирину(карта) {
+  const тело = карта.querySelector('.hud-tab-content.active[data-who] > .hud-body');
+  if (!тело || тело.classList.contains('hud-wide')) return;
+  const ст = getComputedStyle(тело);
+  if (ст.display !== 'grid') return;
+  const ряды = [...тело.children].map(э => { const с = getComputedStyle(э); return { э, видна: с.display !== 'none' && с.position !== 'absolute', вся: !э.classList.contains('is-lone') && с.gridColumnStart === '1' && с.gridColumnEnd === '-1' }; }).filter(р => р.видна);
+  const двеКолонки = ст.gridTemplateColumns.split(' ').filter(ш => parseFloat(ш) > 1).length === 2;
+  const одни = new Set(); let ждёт = null;
+  if (двеКолонки) for (const р of [...ряды, { вся: true }]) {
+    if (р.вся) { if (ждёт) одни.add(ждёт); ждёт = null; } else ждёт = ждёт ? null : р.э;
+  }
+  ряды.forEach(р => { if (р.э.classList.contains('is-lone') !== одни.has(р.э)) р.э.classList.toggle('is-lone', одни.has(р.э)); });
+}
 function ужатьСпискиСразу(карточки = null, область = null, повтор = false, сГрафом = false) {
+  ужатьПроход(карточки, область, повтор, сГрафом);
+  // Списки свернулись — высоты настоящие: колонки широкой карточки делим по ним.
+  if (повтор) return;
+  const другие = (карточки || [...document.querySelectorAll('.hud-os-card')]).filter(к => переложить(область || к));
+  if (!другие.length) return;
+  // Раздел выбрал другое число колонок: «Ещё N из M» посчитано под прежнюю ширину.
+  ужатьПроход(другие, область, false, сГрафом);
+  другие.forEach(к => переложить(область || к));
+}
+приСменеШирины((карта, вкладка) => ужатьСпискиСразу([карта], вкладка, false, true));
+function ужатьПроход(карточки, область, повтор, сГрафом) {
   if (typeof window.matchMedia !== 'function' || !document.querySelectorAll) return;
   const широкий = window.matchMedia('(min-width: 601px)').matches;
   // 1. Чтения: видимые дети, видим ли сам список, ширина.
   const раскрытые = (карточки || [...document.querySelectorAll('.hud-os-card')]).filter(к => к.querySelector(':scope > .hud-toggle-input:checked'));
+  if (широкий) { раскрытые.forEach(следить); раскрытые.forEach(одиночкиВоВсюШирину); }
   const искать = (селектор) => раскрытые.flatMap(к => [...(область || к).querySelectorAll(селектор)]);
   const свои = new Map();
   for (const [список, запись] of ЗАПИСИ) for (const с of искать(список)) if (!свои.has(с)) свои.set(с, [...с.querySelectorAll(запись)].filter(x => x.getClientRects().length));
   const спрятать = ВНУТРИ.flatMap(([список, запись]) => искать(список).map(с => [с, [...с.querySelectorAll(запись)]]));
   // Список стоит рядом с рисунком (мишень, тепловизор): кнопка вставала третьей в ряд.
   const вРяд = (с) => { const ст = getComputedStyle(с.parentElement); return /flex$/.test(ст.display) && ст.flexDirection.startsWith('row'); };
+  // Широкая карточка (wide-layout.js): то, что было лентой вбок, стоит рядами (css/wide.css, is-rows)
+  // и сворачивается по рядам. Листать нечего, и строки не тянутся на весь экран.
+  const рядами = (с) => широкий && с.clientWidth > 470 && с.matches(ВБОК) && !!с.closest('.hud-wide') && !с.closest('.hud-wide-top')
+    && (!свои.has(с) || свои.get(с).every(з => з.parentElement === с));
   const план = [...new Set([...свои.keys(), ...искать(СПИСКИ)])].map(с => ({
     с,
     вРяд: свои.has(с) && вРяд(с),
     // Свой список: раскладку не трогаем, меняется только высота. Рост в ключе —
     // открыли кармашек или письмо внутри, и потолок меряется заново.
-    свой: свои.has(с),
-    рост: свои.has(с) ? с.scrollHeight : 0,
+    // Папки секретов и гардероб на всю ширину стоят рядами (css/wide.css) — прячем ряды.
+    свой: свои.has(с) || рядами(с),
+    рост: свои.has(с) || рядами(с) ? с.scrollHeight : 0,
+    ряды: рядами(с) && (с.classList.contains('is-rows') || !/grid$/.test(getComputedStyle(с).display)),
     колонка: свои.has(с) && getComputedStyle(с).flexDirection === 'column',
     дети: свои.get(с) || [...с.children].filter(x => { if (x.nodeType !== 1 || x.matches(НЕ_ПУНКТ)) return false; const ст = getComputedStyle(x); return ст.display !== 'none' && ст.position !== 'absolute'; }),
     виден: !!с.offsetParent && !с.closest('.hud-tab-warm:not(.active)'),
     сетка: с.matches(СЕТКИ),
+    // В колонке широкой карточки (wide-layout.js) — вниз, как на телефоне.
+    широкий: широкий && !вКолонке(с),
     сКнопкой: true,
     // В узкой панели лента стоит столбиком, как на телефоне: её тоже ужимаем.
     столбиком: с.matches(ЛЕНТЫ) && getComputedStyle(с).flexDirection === 'column',
     ширина: с.clientWidth,
-    окно: окноВкладки(с),
   }));
   // Ряды сеток — тоже чтение, до записей.
   for (const п of план) if (п.сетка) п.рядов = верхиРядов(п.дети).length;
@@ -2918,17 +2951,18 @@ function ужатьСпискиСразу(карточки = null, област�
   for (const [с, записи] of спрятать) спрятатьЛишние(с, записи);
   for (const п of план) {
     const { с, дети } = п;
+    if (п.виден) с.classList.toggle('is-rows', п.ряды);
     // Скрытая вкладка: записей и ширины «нет», и список терял потолок, кнопку и
     // раскрытость — вернулся на вкладку, а он на миг развёрнут. Меряем при показе.
     if (!п.виден && (п.свой || с.classList.contains('is-capped') || с.classList.contains('is-capped-x'))) continue;
-    const пилюли = широкий && с.matches(ПИЛЮЛИ);
-    if (дети.length < (пилюли ? 3 : 4) || (п.сетка && п.рядов < 4) || (широкий && с.matches(ЛЕНТЫ) && !п.столбиком && !п.свой)) { if (с.classList.contains('is-capped') || с.classList.contains('is-capped-x')) { с.classList.remove('is-capped', 'is-capped-x', 'is-end', 'is-x2', 'is-fit', 'is-cap-more', 'is-cap-open', 'is-cap-own', 'is-cap-col'); с.style.maxHeight = ''; delete с.dataset.cap; убратьКнопкуСписка(с); } continue; }
+    const пилюли = п.широкий && с.matches(ПИЛЮЛИ);
+    if (дети.length < (пилюли ? 3 : 4) || (п.сетка && п.рядов < 4) || (п.широкий && с.matches(ЛЕНТЫ) && !п.столбиком && !п.свой)) { if (с.classList.contains('is-capped') || с.classList.contains('is-capped-x')) { с.classList.remove('is-capped', 'is-capped-x', 'is-end', 'is-x2', 'is-fit', 'is-cap-more', 'is-cap-open', 'is-cap-own', 'is-cap-col'); с.style.maxHeight = ''; delete с.dataset.cap; убратьКнопкуСписка(с); } continue; }
     // Вбок — только когда в ряд помещаются хотя бы две карточки (по 160px).
     // В половинной ячейке узкой карточки (240px) лента вбок показывала
     // полторы карточки с текстом, обрезанным посреди слова, — там вниз.
     // Длинный текст в узкой ячейке: две пилюли в ряд дали бы столбики шириной в слово.
     const длинные = пилюли && п.ширина > 0 && п.ширина < 340 && дети.some(д => (д.textContent || '').length > 60);
-    if (широкий && !п.свой && с.matches(ВБОК) && !длинные && (пилюли || п.ширина === 0 || п.ширина >= 340)) {
+    if (п.широкий && !п.свой && с.matches(ВБОК) && !длинные && (пилюли || п.ширина === 0 || п.ширина >= 340)) {
       if (!с.classList.contains('is-capped-x')) { с.classList.remove('is-capped', 'is-cap-more', 'is-cap-open', 'is-end'); с.style.maxHeight = ''; delete с.dataset.cap; убратьКнопкуСписка(с); с.classList.add('is-capped-x'); }
       if (п.ширина) с.classList.toggle('is-x2', пилюли && п.ширина < 340);
       // Три пилюли — ровный ряд во всю ширину: листать нечего.
@@ -2939,7 +2973,7 @@ function ужатьСпискиСразу(карточки = null, област�
     if (!п.виден) continue;
     // Раскрытый игроком список не сворачиваем обратно; едущий — не трогаем.
     if (п.сКнопкой && (с.classList.contains('is-cap-open') || с.classList.contains('is-cap-anim'))) continue;
-    п.ключ = дети.length + '|' + п.ширина + '|' + п.окно + (п.свой ? '|' + п.рост : '');
+    п.ключ = дети.length + '|' + п.ширина + (п.свой ? '|' + п.рост : '');
     if (с.classList.contains('is-capped') && с.dataset.cap === п.ключ) continue;
     с.classList.remove('is-capped-x', 'is-x2', 'is-fit');
     с.classList.add('is-capped');
@@ -2965,15 +2999,10 @@ function ужатьСпискиСразу(карточки = null, област�
     const четвёртая = узелЧетвёртой.getBoundingClientRect();
     п.краешек = Math.round(Math.min(28, Math.max(10, четвёртая.height * 0.4)));
     п.высота = Math.ceil(четвёртая.top - верх + п.краешек);
-    // Своя прокрутка осталась только у [data-hud-list] на ПК (css/compact.css): такой список
-    // целиком помещается в окно вкладки, иначе низ с прокруткой стоял бы за краем. У остальных
-    // прокрутки нет, остальное под кнопкой — три записи видно целиком на любом экране.
-    if (п.окно && широкий && п.с.hasAttribute('data-hud-list')) п.высота = Math.min(п.высота, п.окно - ЗАЗОР_ОКНА);
-    const полная = Math.ceil(четвёртая.top - верх + п.краешек) === п.высота;
     // Сколько скрыто на самом деле: плашки бывают и по две в ряд, и «всего
     // минус три» врало. Скрыта та, что не видна целиком (краешек — тоже скрыта).
     // Лист с наклоном заходит на соседа: первые три всё равно видны целиком.
-    const граница = Math.max(верх + п.высота - п.краешек, полная ? низ : 0) + 1;
+    const граница = Math.max(верх + п.высота - п.краешек, низ) + 1;
     п.скрыто = п.дети.filter(x => x.getBoundingClientRect().bottom > граница).length;
   }
   // 4. Записи: потолки.
@@ -3052,8 +3081,28 @@ function развернутьДо(блок, вкладка, корень) {
     if (задатьСписок(узел, true)) узел.dataset.bell = '1';
   }
 }
+// Вопросы вкладки по порядку. Список должен совпадать с категориями, вошедшими в счётчик.
+export function вопросыВкладки(вкладка) {
+  const селекторы = ['.hud-age-dispute', '.hud-conseq-item:not(.is-done)', '[data-hud-trust="allow"]:not([data-stage])'];
+  if (полеВкл(settings, 'ui.attn.mem')) селекторы.push('[data-hud-invite][data-val="yes"]', '.hud-sgrid-raise');
+  if (полеВкл(settings, 'ui.attn.preg')) селекторы.push('[data-hud-threat="roll"]', '[data-hud-exam="open"]', '[data-hud-dad="open"]');
+  return [...вкладка.querySelectorAll(селекторы.join(','))];
+}
+// Запись целиком на экране — под шапкой карточки и внутри всех окон прокрутки.
+function виденЦеликом(блок) {
+  const р = блок.getBoundingClientRect(), шапка = блок.closest('.hud-os-card')?.querySelector(':scope > .hud-os-topbar')?.getBoundingClientRect();
+  let верх = Math.max(0, шапка && шапка.top < р.top ? шапка.bottom : 0), низ = window.innerHeight;
+  for (let о = блок.parentElement; о && о !== document.body; о = о.parentElement) {
+    if (о.id !== 'chat' && getComputedStyle(о).overflowY === 'visible') continue;
+    const к = о.getBoundingClientRect(); верх = Math.max(верх, к.top); низ = Math.min(низ, к.bottom);
+    if (о.id === 'chat') break;
+  }
+  return р.height > 0 && р.top >= верх + 4 && р.bottom <= низ - 4;
+}
 function показатьБлокВопроса(блок, вкладка, цель = блок) {
   const встать = () => {
+    // Вопрос и так перед глазами — экран не двигаем.
+    if (виденЦеликом(блок) && !блок.closest('.is-capped-x')) return;
     // Лента вбок (ПК): вКадр крутит только вниз.
     for (let л = блок.parentElement; л && л !== вкладка; л = л.parentElement) if (л.matches('.is-capped-x')) {
       const б = блок.getBoundingClientRect(), к = л.getBoundingClientRect();
@@ -3434,8 +3483,8 @@ const ЧАСТИ_КАРТОЧКИ = '.hud-os-card, .hud-tab-content, .hud-rel-gr
 if (typeof MutationObserver !== 'undefined') new MutationObserver((записи) => замер('наблюдательСписков', () => {
   for (const з of записи) for (const у of з.addedNodes) {
     if (у.nodeType !== 1) continue;
-    if (у.matches(ЧАСТИ_КАРТОЧКИ)) { ужатьПозже(120, у); continue; }
-    if (у.querySelector(ЧАСТИ_КАРТОЧКИ)) ужатьПозже(120, у);
+    if (у.matches(ЧАСТИ_КАРТОЧКИ)) { следить(у); ужатьПозже(120, у); continue; }
+    if (у.querySelector(ЧАСТИ_КАРТОЧКИ)) { следить(у); ужатьПозже(120, у); }
   }
 })).observe(document.body, { childList: true, subtree: true });
 document.addEventListener('click', (e) => {
@@ -3738,7 +3787,7 @@ document.addEventListener('click', (e) => {
 // наведение или включение касанием сыграет их заново с начала. Прерванные на
 // середине не трогаем — они замерли на месте и продолжатся с того же кадра.
 // Имена — разовые анимации из правил с fx-hold (css/misc.css, xray.css, views.css, dream-views.css).
-const РАЗОВЫЕ = new Set(['hud-mo-rise', 'hud-mo-appear', 'hud-mi-pip', 'hud-mi-fill', 'xr-streak', 'hud-mi-ring', 'xr-drip', 'hud-dv-weave', 'hud-mi-draw-300', 'hud-mi-draw-200', 'hud-mi-gauge', 'hud-mi-draw-40', 'hud-mo-fade', 'hud-mi-shine', 'xr-pump', 'xr-canal-fill', 'xr-film', 'xr-jet', 'hud-v-sheen', 'hud-attn-pulse', 'hud-hand-tremor']);
+const РАЗОВЫЕ = new Set(['hud-mo-rise', 'hud-mo-appear', 'hud-mi-pip', 'hud-mi-fill', 'xr-streak', 'hud-mi-ring', 'xr-drip', 'hud-dv-weave', 'hud-mi-draw-300', 'hud-mi-draw-200', 'hud-mi-gauge', 'hud-mi-draw-40', 'hud-mo-fade', 'hud-mi-shine', 'xr-pump', 'xr-canal-fill', 'xr-film', 'xr-jet', 'hud-v-sheen', 'hud-hand-tremor']);
 const КЛАСС_ДОИГРАЛ = { '': 'fx-done', '::before': 'fx-done-b', '::after': 'fx-done-a' };
 const ЕДИНИЦА_ДВИЖЕНИЯ = ОЖИВАЮТ_ПО_КАСАНИЮ + ', .hud-v, .hud-v-bond, .hud-mv, .hud-route-map, ' + СЕМЕЙНЫЕ;
 const доиграли = new Set();

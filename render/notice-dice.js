@@ -19,15 +19,15 @@
 // Хранилище — метаданные чата (tavernosHudNotice), бросок привязан к ходу
 // (mesid), свайпу и человеку. Бросок из старой сцены тоже идёт в ближайший ответ.
 
-import { сохранитьМету } from '../chat-save.js?v=23.91.28';
-import { имяДляВкладки } from '../utils.js?v=23.91.28';
-import { settings } from '../settings.js?v=23.91.28';
-import { namesLikelySame } from '../names.js?v=23.91.28';
-import { адресДляCss, escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.28';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.28';
-import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.91.28';
-import { ико } from './view-icons.js?v=23.91.28';
-import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.91.28';
+import { сохранитьМету } from '../chat-save.js?v=23.91.29';
+import { имяДляВкладки } from '../utils.js?v=23.91.29';
+import { settings } from '../settings.js?v=23.91.29';
+import { namesLikelySame } from '../names.js?v=23.91.29';
+import { адресДляCss, escapeHtml, flattenFieldValue, getSafeUserName, инициалыИмени, имяБезПриставки } from '../utils.js?v=23.91.29';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.29';
+import { extractHudBlock, естьЗаглушкаHUD } from '../hud-block.js?v=23.91.29';
+import { ико } from './view-icons.js?v=23.91.29';
+import { наСдвиг, наСдвигСвайпов, новыйСвайп } from '../chat-shift.js?v=23.91.29';
 
 const КЛЮЧ = 'tavernosHudNotice';
 export const кубикВкл = () => settings.noticeDice !== false;
@@ -178,11 +178,21 @@ const ШАНС = {
   // «(шанс заметить: 80% для Анны)», «(100% замечено Глебом)» — пояснение без знака.
   // Прежде без слова «шанс» шанс не находился, и кубик брал запасные 35%.
   сзадиДля: РХ(String.raw`^([\s\S]*?)\s*[(\[]\s*${СЛОВО_ШАНСА}?${СКОЛЬКО}\s+([^()\[\]]*?)\s*[)\]]\s*[.;,!]?$`),
+  // То же в начале или посреди фразы, и процент после слова: «(100% замечено Глебом)
+  // прячет дрожь в руках», «дрожь (заметно на 80%)». Только скобки со словом
+  // «заметить»: «(94% записей)», «(94% заметок)» — не шанс.
+  посреди: РХ(String.raw`^([\s\S]*?)\s*[(\[]([^()\[\]]*(?:замет(?!к|ок)|замеч(?!ан)|notic)[^()\[\]]*)[)\]]([\s\S]*)$`),
+  внутри: РХ(String.raw`(?<!\d)(?:(?<!\p{L})на\s+)?${СЛОВО_ШАНСА}?${СКОЛЬКО}`),
   сзадиПояснение: РХ(String.raw`^([\s\S]*?)\s*[(\[]\s*([^()\[\]]*?)\s*(?:${ЗНАК}|[,;.])+\s*${СЛОВО_ШАНСА}?${СКОЛЬКО}\s*[)\]]\s*[.;,!]?$`),
   сзадиЧислоСкобки: РХ(String.raw`^([\s\S]*?)\s*[(\[]\s*(${СЛОВО_ШАНСА}?)(\d{1,3})\s*[)\]]\s*[.;,!]?$`),
   сзади: РХ(String.raw`^([\s\S]*?)\s*(?:${ЗНАК}|[,;.])+\s*${СЛОВО_ШАНСА}?${СКОЛЬКО}\s*\.?$`),
   сзадиЧисло: РХ(String.raw`^([\s\S]*?)(?:\s+${ЗНАК}+\s*|${ЗНАК}+\s+)(${СЛОВО_ШАНСА}?)(\d{1,3})\s*\.?$`),
 };
+// «(100% незаметно)», «(90% никто не заметит)» — это шанс остаться незамеченным:
+// заметят в оставшихся случаях. «0% — никто не заметит», «15% — почти никто не
+// заметит» — обычный шанс, поэтому переворачиваем только большую половину.
+const НЕ_ЗАМЕТЯТ = /(?:(?<!\p{L})не\s*|(?<!\p{L})un|(?<!\p{L})not\s+(?:be\s+)?)(?:замет|замеч|notic)\p{L}*/giu;
+const незамеченным = (по, p) => p > 50 && НЕ_ЗАМЕТЯТ.test((НЕ_ЗАМЕТЯТ.lastIndex = 0, по)) && !/замет|замеч|notic/i.test(по.replace(НЕ_ЗАМЕТЯТ, ''));
 const КРАЯ = РХ(String.raw`^(?:${ЗНАК}|[,;]|\s)+|(?:${ЗНАК}|[,;]|\s)+$`);
 // Число без «%» в конце — шанс, если так и сказано или похоже: 0, 10, 15, 20…
 const похожеНаШанс = (слово, n) => +n <= 100 && (!!слово || +n === 0 || (+n >= 10 && +n % 5 === 0));
@@ -190,11 +200,13 @@ export function разобратьМаску(value) {
   const s = String(Array.isArray(value) ? value.join('; ') : value ?? '').trim();
   if (!s || /^(empty|none|нет|пусто|—|-|nc)$/i.test(s)) return null;
   const ответ = (n, n2, текст, пояснение = '') => {
-    const p = n2 === undefined ? parseInt(n, 10) : Math.round((parseInt(n, 10) + parseInt(n2, 10)) / 2);
+    let p = n2 === undefined ? parseInt(n, 10) : Math.round((parseInt(n, 10) + parseInt(n2, 10)) / 2);
     let т = String(текст || '').trim();
     while (КРАЯ.test(т)) т = т.replace(КРАЯ, '').trim();
     if (/^(empty|none|нет|пусто|nc)$/i.test(т)) т = '';
-    const по = String(пояснение || '').trim();
+    let по = String(пояснение || '').trim();
+    while (КРАЯ.test(по)) по = по.replace(КРАЯ, '').trim();
+    if (незамеченным(по, p)) p = Math.max(0, 100 - p);
     return { процент: Math.max(0, Math.min(100, p)), текст: [т, по && `(${по})`].filter(Boolean).join(' ') };
   };
   let m = s.match(ШАНС.спередиСкобки) || s.match(ШАНС.спереди);
@@ -209,6 +221,9 @@ export function разобратьМаску(value) {
   if (m && m[1].trim()) return ответ(m[2], m[3], m[1]);
   m = s.match(ШАНС.сзадиЧислоСкобки) || s.match(ШАНС.сзадиЧисло);
   if (m && m[1].trim() && похожеНаШанс(m[2], m[3])) return ответ(m[3], undefined, m[1]);
+  m = s.match(ШАНС.посреди);
+  const к = m && m[2].match(ШАНС.внутри);
+  if (к) return ответ(к[1], к[2], `${m[1]} ${m[3].trim()}`.replace(/\s+(?=[,.;:!?])/g, ''), m[2].replace(к[0], ' ').replace(/\s+/g, ' '));
   return { процент: null, текст: s };
 }
 /** Стресс из «Состояния тела»: «str: 85 …» или «стресс: 85». */

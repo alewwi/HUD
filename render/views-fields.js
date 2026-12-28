@@ -12,16 +12,17 @@
 // Не разобрали данные — пустая строка, и поле рисуется по-старому.
 // Оформление — css/views-fields.css.
 
-import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss } from '../utils.js?v=23.91.28';
-import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.28';
-import { ИКОНКИ, ико } from './view-icons.js?v=23.91.28';
-import { запаснойЗнак } from './decor-memory.js?v=23.91.28';
-import { вещьРисунком } from './clothes-art.js?v=23.91.28';
-import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.28';
-import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.28';
-import { рисункиКлюча, стикер, подвеска, низка } from './key-art.js?v=23.91.28';
-import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.28';
-import { settings } from '../settings.js?v=23.91.28';
+import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss } from '../utils.js?v=23.91.29';
+import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.29';
+import { ИКОНКИ, ико } from './view-icons.js?v=23.91.29';
+import { запаснойЗнак } from './decor-memory.js?v=23.91.29';
+import { вещьРисунком } from './clothes-art.js?v=23.91.29';
+import { вещьНеНаСебе } from './body-layers.js?v=23.91.29';
+import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, вагон, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.29';
+import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.29';
+import { рисункиКлюча, стикер, подвеска, низка } from './key-art.js?v=23.91.29';
+import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.29';
+import { settings } from '../settings.js?v=23.91.29';
 
 const т = (s) => escapeHtml(String(s ?? '').trim());
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто|—|-|nc|n\/c)$/i.test(String(v).trim());
@@ -251,8 +252,33 @@ const УХОД = [
   'M4 9h16l-2 9H6Z M7 12c1.6-1 3.4-1 5 0s3.4 1 5 0', 'M12 4 21 19H3Z M6 8l12 10 M18 8 6 18', 'M4 17h16l-1-5c-1-3-3-4-6-4H8l-2 3 M13 13h.01 M16 13h.01',
   'M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0', 'M4 4h16v16H4Z M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0',
 ];
+// «платье, туфли, сумка; накидка сдана в гардероб»: из-за одной «;» всё до неё
+// ложилось одним слоем. После запятой новая вещь — только если там названа
+// другая одежда («платье, расстёгнутое на спине» и «рубашка, заправленная в
+// брюки» остаются целыми).
+const ПОСЛЕ_ПРЕДЛОГА = /(?:^|\s)(?:в|во|на|под|с|со|из|от|до|к|над|поверх|без|у|in|into|under|over|with|without|from|on|to|of)\s+(?:[\p{L}-]+\s+){0,2}$/iu;
+function вещиОдежды(value) {
+  const группы = разбитьСписок(String(value ?? '')).map(x => x.trim()).filter(x => x && !пусто(x));
+  if (группы.length < 2) return куски(value);
+  const новая = (x) => { const о = вещьРисунком(x, 'hud-f-probe'); return !!о.имя && !ПОСЛЕ_ПРЕДЛОГА.test(x.slice(0, о.имя[0])); };
+  return группы.flatMap(г => поЗапятым(г).reduce((итог, x) => { if (итог.length && !новая(x)) итог[итог.length - 1] += ', ' + x; else итог.push(x); return итог; }, []))
+    .map(x => x.replace(/[.;]+$/, ''));
+}
+// Подпись лоскута: слои считаются только по тому, что надето на тело. Обувь,
+// сумка и украшения — не слои, а сданное в гардероб пальто не «ближе к телу».
+function слоиОдежды(вещи) {
+  const роль = вещи.map(x => {
+    if (вещьНеНаСебе(x)) return 'не на себе';
+    const { вид, где } = вещьРисунком(x, 'hud-f-probe');
+    if (/^(?:earrings|watch|crown|choker|necklace|ring|bracelet|brooch|glasses)$/.test(вид)) return 'украшение';
+    if (где !== 's') return '';
+    return /сум(?:к|оч)|клатч|рюкзак|портфел|кошел|(?<![\p{L}])(?:bag|handbag|purse|clutch|backpack)(?![\p{L}])/iu.test(x) ? 'с собой' : /туфл|ботин|ботил|сапо|кроссов|кед|лодочк|шпильк|каблук|угг|сандал|босонож|тапо|балетк|лофер|валенк|лапт|обув|shoe|boot|sneaker|heel|sandal|slipper|loafer|flats/i.test(x) ? 'на ногах' : 'в дополнение';
+  });
+  const всего = роль.filter(р => !р).length; let n = 0;
+  return роль.map(р => р || (++n === 1 ? 'сверху' : n === всего ? 'ближе к телу' : `слой ${n}`));
+}
 function видОдежды(value, вид) {
-  const в = куски(value);
+  const в = вещиОдежды(value);
   if (!в.length) return '';
   if (вид === 'hanger') {
     // Шкаф с подсветкой: на штанге сами вещи на плечиках и прищепках, внизу
@@ -282,8 +308,9 @@ function видОдежды(value, вид) {
     const ткань = (x) => /шёлк|шелк|атлас|сатин|silk|satin/i.test(x) ? 'silk' : /джинс|деним|denim|jeans/i.test(x) ? 'denim' : /кружев|чулк|колгот|сетк|капрон|lace|stocking|tights|mesh|nylon|fishnet/i.test(x) ? 'lace'
       : /вязан|свитер|кардиган|шерст|knit|sweater|cardigan|wool|cashmere/i.test(x) ? 'knit' : /кож|замш|лакир|leather|suede|patent|latex/i.test(x) ? 'leather' : /бархат|вельвет|velvet|velour|corduroy/i.test(x) ? 'velvet' : 'linen';
     const ИМЕНА = { silk: 'шёлк', denim: 'деним', lace: 'кружево', knit: 'вязка', leather: 'кожа', velvet: 'бархат', linen: 'ткань' };
+    const слои = слоиОдежды(в);
     return обёртка('clothes', 'layers', `<div class="book">${в.map((x, i) => `<div class="swatch f-${ткань(x)}" style="--i:${i};--h:${(i * 61) % 300 - 150}">`
-      + `<span class="cloth" aria-hidden="true"></span><span class="lbl"><small>${i === 0 ? 'сверху' : i === в.length - 1 ? 'ближе к телу' : `слой ${i + 1}`} · ${ИМЕНА[ткань(x)]}</small><b>${т(с1(x))}</b></span></div>`).join('')}</div>`);
+      + `<span class="cloth" aria-hidden="true"></span><span class="lbl"><small>${слои[i]} · ${ИМЕНА[ткань(x)]}</small><b>${т(с1(x))}</b></span></div>`).join('')}</div>`);
   }
   if (вид === 'tags') {
     // Вшивные бирки: атласная лента с петлёй, тканая строка, значки ухода.
@@ -297,6 +324,7 @@ function видОдежды(value, вид) {
 /* ============================== ВНЕШНОСТЬ ================================ */
 
 const ПРИМЕТЫ = [
+  ['Пол', /^(?:женщина|мужчина|female|male|woman|man)$/i, 'diamond', [50, 66]],
   ['Рост', /\d{2,3}\s*см|\bрост|высок|невысок|низк|миниатюр|\d{2,3}\s*cm|\d['’]\s*\d{1,2}|\btall\b|\bshort\b|height|petite|\bfeet\b|\bft\b/i, 'leg', [0, 0]],
   ['Сложение', /строй|худ|полн|плотн|широк|хрупк|спортив|мускул|сложен|фигур|изящн|крепк|slim|slender|thin|lean|curvy|plump|stocky|broad|fragile|athletic|muscular|built|figure|physique|graceful|sturdy|toned|lithe|wiry|curves/i, 'torso', [50, 92]],
   ['Волосы', /волос|стриж|кос[аы]\b|локон|кудр|блонд|брюнет|рыж|шатен|лыс|чёлк|челк|hair|haircut|braid|curls|curly|blond|brunette|redhead|ginger|bald|bangs|fringe|ponytail/i, 'head', [50, 14]],
@@ -504,14 +532,29 @@ function видФизиологии(value, вид) {
 
 /* ================================ МЕСТО =================================== */
 
+// Адрес — одна станция, а не три: «Город, Лесная улица, 42». Номер дома не живёт
+// отдельно от улицы, а улица — от города, если он назван прямо перед ней.
+const НОМЕР_ДОМА = /^(?:(?:д|дом|корп|корпус|стр|строение)\.?\s*)?\d{1,4}\s?[а-яa-z]?(?:\s?[/-]\s?\d{1,4}[а-яa-z]?)?$/iu;
+const УЛИЦА = /(?<![\p{L}])(?:ул|улица|пр|просп|проспект|пер|переулок|бульвар|б-р|наб|набережная|шоссе|проезд|площадь|пл|аллея|тупик|тракт|street|st|road|rd|avenue|ave|lane|ln|boulevard|blvd|drive|square|(?:[\p{L}]+-)?(?:стрит|роуд|авеню|лейн|драйв|сквер|штрассе))\.?(?![\p{L}-])/iu;
+const этоУлица = (x) => слов(x) <= 4 && УЛИЦА.test(x) && !/(?:^|\s)(?:у|на|в|во|возле|около|рядом|вдоль|напротив|за|near|at|by|on|off)\s/iu.test(x);
+function участкиМеста(value) {
+  // «7, гостиная» склеилось как перечень — это дом и комната.
+  const в = куски(value).flatMap(x => { const м = /^(\d{1,4}\s?[а-яa-z]?),\s+(.+)$/iu.exec(x); return м ? [м[1], м[2]] : [x]; }), итог = [];
+  в.forEach((x, i) => {
+    const улица = этоУлица(x) || (i === 1 && слов(x) <= 3 && НОМЕР_ДОМА.test(в[2] || ''));
+    const кГороду = улица && i === 1 && слов(в[0]) <= 3 && !/\d/.test(в[0]) && !УЛИЦА.test(в[0]);
+    if (итог.length && (НОМЕР_ДОМА.test(x) || кГороду)) итог[итог.length - 1] += ', ' + x; else итог.push(x);
+  });
+  return итог;
+}
 function видМеста(value, вид) {
-  const в = куски(value);
+  const в = участкиМеста(value);
   if (!в.length) return '';
   if (вид === 'crumbs') {
     // Линия метро: станции сверху вниз, последняя — «вы здесь», и на ней стоит
-    // поезд. Стена в плитке, путь со шпалами, таблички станций, указатель выхода.
+    // поезд (на широком блоке линия лежит, станции — вагоны). Стена в плитке, путь со шпалами, таблички станций, указатель выхода.
     // Длинный путь сворачивается в середине: станция «вы здесь» видна всегда (events.js, ВНУТРИ).
-    return обёртка('place', 'crumbs', `${ТОННЕЛЬ}${ВЫХОД}${ПЛАТФОРМА}<div><ol class="line">${в.map((x, i) => `<li class="${i === в.length - 1 ? 'is-here' : i === 0 ? 'is-start' : ''}" style="--i:${i}"><i class="st" aria-hidden="true">${i === в.length - 1 ? поезд() : ''}</i><span>${т(с1(x))}${i === в.length - 1 ? '<small>вы здесь</small>' : ''}</span></li>`).join('')}</ol></div>`);
+    return обёртка('place', 'crumbs', `${ТОННЕЛЬ}<i class="portal" aria-hidden="true"></i>${ВЫХОД}${ПЛАТФОРМА}<div><ol class="line">${в.map((x, i) => `<li class="${i === в.length - 1 ? 'is-here' : i === 0 ? 'is-start' : ''}" style="--i:${i};--g:${Math.min(7, Math.max(2, Math.round(x.length / 12)))}">${вагон(i === в.length - 1)}<i class="st" aria-hidden="true">${i === в.length - 1 ? поезд() : ''}</i><span>${т(с1(x))}${i === в.length - 1 ? '<small>вы здесь</small>' : ''}</span></li>`).join('')}</ol></div>`);
   }
   if (вид === 'pin') {
     // Ключ с биркой: латунный ключ на кольце, на нитке — картонная бирка

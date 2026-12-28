@@ -1785,6 +1785,13 @@ export const СЛОВАРЬ_EN = {
   "о нём": "about him",
   "Анус": "Anus",
   "мужчина": "man",
+  "Мужчина": "Male",
+  "Широкий экран": "Wide screen",
+  "Как стоят блоки, когда чат на компьютере растянут во всю ширину. Окно вкладки тогда тоже выше, по размеру экрана; своё число — «Максимальная высота вкладок» в настройках. На телефоне и в узком чате ничего не меняется": "How the blocks stand when the chat on a computer takes the full width. The tab window is taller then too, matching the screen; set your own number in “Max height of tabs” in the settings. Nothing changes on a phone or in a narrow chat",
+  "Узкие колонки, до четырёх": "Narrow columns, up to four",
+  "Широкие блоки, до трёх": "Wide blocks, up to three",
+  "Размер больших часов в полосе сверху. В свёрнутой полосе часы чуть меньше, но тоже меняются": "Size of the big clock in the strip at the top. In the folded strip the clock is a little smaller, but it changes too",
+  "Женщина": "Female",
   "женщина": "woman",
   "👬 Мужские пары": "👬 Male pairs",
   "Для ролок, где мужчина с мужчиной и игрок — мужчина. Включено: в промте (инструкции модели) у игрока нет цикла, беременности, груди и влаги, в близости — член и анус; у персонажа анус пишется, когда его берут сзади. Карточка игрока — мужская. Выключено — блок близости как раньше, без ануса.": "For roleplays where a man is with a man and the player is a man. On: the player has no cycle, pregnancy, breasts or wetness in the prompt; in intimacy, a penis and an anus; a character's anus is written when they are taken from behind. The player's card is male. Off: the intimacy block as before, with no anus.",
@@ -8345,6 +8352,11 @@ export const СЛОВАРЬ_EN = {
   "ткань": "fabric",
   "сверху": "on top",
   "ближе к телу": "closer to the body",
+  "на ногах": "on the feet",
+  "с собой": "carried",
+  "украшение": "jewellery",
+  "в дополнение": "accessory",
+  "не на себе": "not worn",
   "Лицо": "Face",
   "СТАТУС ЗАВЕРЕН ✦ ЛИЧНОЕ ДЕЛО ✦": "STATUS CERTIFIED ✦ PERSONAL FILE ✦",
   "срочная": "urgent",
@@ -10955,6 +10967,9 @@ export const СЛОВАРЬ_EN = {
 };
 
 export const ШАБЛОНЫ_EN = [
+  // Слои одежды: «кожа» тут — материал. Сроки промежутком: «~2–3 недели».
+  ["^(сверху|ближе к телу|на ногах|с собой|украшение|в дополнение|не на себе|слой \\d+) · кожа$", "$1 · leather"],
+  ["^(~?)(\\d+)–(\\d+) (недели|недель|дня|дней|месяца|месяцев|часа|часов|минуты|минут)$", "$1$2–$3 $4"],
   ["^(.+) — ≈ (\\d+) см · ([\\d.,]+) кг$", "$1 — ≈ $2 cm · $3 kg"],
   ["^Осветить кадр (\\d+)$", "Light up frame $1"],
   // Карандаш: правка записи из прошлого ответа.
