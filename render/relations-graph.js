@@ -7,16 +7,16 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.91.31';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.31';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.31';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.91.31';
-import { settings } from '../settings.js?v=23.91.31';
-import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.91.31';
-import { законностьДляДрева } from './medieval-life.js?v=23.91.31';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.31';
-import { parseRelationList, nameIdentityKey } from '../records-merge.js?v=23.91.31';
-export { parseRelationList, задатьРодныхТёзок, mergeCharacterRecords } from '../records-merge.js?v=23.91.31';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.91.32';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.32';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.32';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.91.32';
+import { settings } from '../settings.js?v=23.91.32';
+import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.91.32';
+import { законностьДляДрева } from './medieval-life.js?v=23.91.32';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.32';
+import { parseRelationList, nameIdentityKey } from '../records-merge.js?v=23.91.32';
+export { parseRelationList, задатьРодныхТёзок, mergeCharacterRecords } from '../records-merge.js?v=23.91.32';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';

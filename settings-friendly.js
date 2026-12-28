@@ -17,13 +17,13 @@
 // — Омегаверс и виды: картинки блоков и выбор кнопками вместо списков.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.91.31';
-import { escapeHtml } from './utils.js?v=23.91.31';
-import { т, английский } from './i18n.js?v=23.91.31';
-import { коротко } from './token-budget.js?v=23.91.31';
-import { разобратьЦвет, яркость } from './contrast.js?v=23.91.31';
-import { открытьОтчёт, строкаСвязи } from './report-window.js?v=23.91.31';
-import { чатСПолнымиHUD } from './offload.js?v=23.91.31';
+import { settings } from './settings.js?v=23.91.32';
+import { escapeHtml } from './utils.js?v=23.91.32';
+import { т, английский } from './i18n.js?v=23.91.32';
+import { коротко } from './token-budget.js?v=23.91.32';
+import { разобратьЦвет, яркость } from './contrast.js?v=23.91.32';
+import { открытьОтчёт, строкаСвязи } from './report-window.js?v=23.91.32';
+import { чатСПолнымиHUD } from './offload.js?v=23.91.32';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const тэ = (s) => э(т(s));
@@ -244,6 +244,9 @@ export const ПОВОДЫ = [
     ids: ['hud-settings-export', 'hud-settings-history', 'hud-chat-backup'] },
   { слова: ['сброс', 'вернуть как было', 'всё сломал', 'все сломал', 'reset', 'restore'], про: 'про возврат прежних настроек',
     ids: ['hud-settings-history', 'hud-settings-import'] },
+  // «Как сделать HUD шире», «узкий HUD на телефоне».
+  { слова: ['узкий', 'узкая', 'узкое', 'узеньк', 'пошире', 'шире hud', 'шире худ', 'hud шире', 'худ шире', 'делать шире', 'маленький hud', 'маленький худ', 'hud больше', 'худ больше', 'увеличить hud', 'увеличить худ', 'narrow', 'wider', 'bigger hud'], про: 'про ширину HUD',
+    ids: ['hud-phone-card-width', 'hud-sidebar'] },
   { слова: ['длинн', 'слишком много', 'огромн', 'too long', 'too big'], про: 'про размер HUD',
     ids: ['hud-away-short', 'hud-cast-mode', 'hud-enable-world', 'hud-enable-phone'] },
 ];

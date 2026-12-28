@@ -9,7 +9,7 @@
 // гайд видят его как любую другую группу.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { т } from './i18n.js?v=23.91.31';
+import { т } from './i18n.js?v=23.91.32';
 
 /**
  * Разметка раздела. главная — id галки, по которой видно, включён ли раздел;
@@ -44,7 +44,8 @@ export function обновитьРазделы(корень) {
     // Спрятанное другой настройкой: внутри раздела, а не он сам.
     const спрятано = (п) => { const х = п.closest('[hidden]'); return !!х && тело.contains(х); };
     const тонкое = (п) => { const х = п.closest('.hud-set-adv'); return !!х && тело.contains(х); };
-    const поля = [...тело.querySelectorAll(ПОЛЯ)].filter(п => !спрятано(п));
+    // Живая миниатюра (size-preview.js) — картинка: её кнопки и галки внутри карточки не настройки.
+    const поля = [...тело.querySelectorAll(ПОЛЯ)].filter(п => !спрятано(п) && !п.closest('.hud-sz'));
     // Открывать нечего — строки нет. Всё внутри тонкое — раздел тоже тонкий.
     if (раздел.hidden !== !поля.length) раздел.hidden = !поля.length;
     if (!('secAdv' in раздел.dataset)) раздел.classList.toggle('hud-set-adv', поля.length > 0 && поля.every(тонкое));

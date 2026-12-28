@@ -853,6 +853,10 @@ export const defaultSettings = {
   // прошлый раз. По ним видно, какие поля человек поправил руками — их
   // смена темы Таверны не трогает.
   tavernThemeVars: null,
+  // Тема Таверны светлая, а вид HUD не настраивали — HUD светлеет сам (tavern-theme.js).
+  // tavernAuto — «Как в Таверне» включил он, а не игрок: с тёмной темой уйдёт сама.
+  tavernAutoLight: true,
+  tavernAuto: false,
   // Свои размеры шрифта, углы и рамка до «Как в Таверне» — вернутся при уходе с неё.
   tavernBefore: null,
   // Свой вид, каким он был до темы из файла (theme-file.js): уходя с неё, возвращаем.
@@ -894,6 +898,9 @@ export const defaultSettings = {
   memoryAccent: '#8c5ad2', memoryGlowAlpha: 28, memoryBlur: 8, memoryMaxHeight: 0, tabMaxHeight: 0,
   // Высота телефона в карточке, px; 0 — стандартная (610 на ПК, 520 на узком экране).
   phoneHeight: 0, phoneHeightNarrow: 0,
+  // Карточка в сообщении на узком экране (phone-width.js): 'full' — почти во весь
+  // экран, 'text' — по ширине текста, как до 23.91.32.
+  phoneCardWidth: 'full',
 
   topBarBg: '#0f0f14', topBarAlpha: 25,
   tabsBg: '#000000', tabsAlpha: 15,

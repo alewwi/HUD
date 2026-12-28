@@ -9,8 +9,8 @@
 //
 // Чистый модуль: ни окна, ни чата. Проверяет tests/edit-choices.mjs.
 
-import { кодЯзыка } from './i18n.js?v=23.91.31';
-import { разобратьОбещание } from './hud-expand.js?v=23.91.31';
+import { кодЯзыка } from './i18n.js?v=23.91.32';
+import { разобратьОбещание } from './hud-expand.js?v=23.91.32';
 
 const чисто = (v) => String(v ?? '').replace(/\r\n?/g, '\n').trim();
 const норма = (v) => чисто(v).toLowerCase().replace(/ё/g, 'е').replace(/^["'«“]+|["'»”.,;!]+$/g, '').replace(/\s+/g, ' ');

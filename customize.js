@@ -5,27 +5,27 @@
 // грузится через import() при первом открытии окна (загрузитьКастомизацию):
 // при старте ни окно, ни пример HUD не нужны.
 
-import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.31';
-import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.31';
-import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.31';
-import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.31';
-import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.31';
-import { запомнитьШаг } from './events.js?v=23.91.31';
-import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.31';
-import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.31';
-import { makeFontOptions } from './fonts.js?v=23.91.31';
-import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.31';
-import { пометкаВыключено } from './customize-off.js?v=23.91.31';
-import { задатьХранилищеЗППП } from './render/sti.js?v=23.91.31';
-import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.31';
-import { порядокГрупп } from './tabs-order.js?v=23.91.31';
-import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.31';
-import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.31';
-import { hudБлоки } from './hud-block.js?v=23.91.31';
-import { parseHUDComplex } from './hud-parser.js?v=23.91.31';
-import { новыеСверху } from './render/carryover.js?v=23.91.31';
-import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.31';
-import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.31';
+import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.32';
+import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.32';
+import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.32';
+import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.32';
+import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.32';
+import { запомнитьШаг } from './events.js?v=23.91.32';
+import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.32';
+import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.32';
+import { makeFontOptions } from './fonts.js?v=23.91.32';
+import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.32';
+import { пометкаВыключено } from './customize-off.js?v=23.91.32';
+import { задатьХранилищеЗППП } from './render/sti.js?v=23.91.32';
+import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.32';
+import { порядокГрупп } from './tabs-order.js?v=23.91.32';
+import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.32';
+import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.32';
+import { hudБлоки } from './hud-block.js?v=23.91.32';
+import { parseHUDComplex } from './hud-parser.js?v=23.91.32';
+import { новыеСверху } from './render/carryover.js?v=23.91.32';
+import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.32';
+import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.32';
 // Пример HUD на языке интерфейса: английский — в режиме ENG (i18n.js).
 // Язык из таблицы переводчика: английский пример с переведёнными кусками
 // (render/sample-translate.js), пересобирается при смене языка или файла.
@@ -33,8 +33,8 @@ import { английский, т, строкаТаблицы, ключЯзык�
 // другом (загрузитьПример зовётся перед каждым открытием окна).
 let ПРИМЕР_RU = null, ПРИМЕР_EN = null;
 export async function загрузитьПример() {
-  if (английский()) ПРИМЕР_EN ||= await import('./render/sample-hud-en.js?v=23.91.31');
-  else ПРИМЕР_RU ||= await import('./render/sample-hud.js?v=23.91.31');
+  if (английский()) ПРИМЕР_EN ||= await import('./render/sample-hud-en.js?v=23.91.32');
+  else ПРИМЕР_RU ||= await import('./render/sample-hud.js?v=23.91.32');
 }
 let примерТаблицы = null, ключПримера = '';
 const пример = () => {
@@ -46,17 +46,17 @@ const пример = () => {
   return примерТаблицы;
 };
 const текстПримера = (s) => (ключЯзыкаТаблицы() ? отобразитьСтроку(s, (к) => строкаТаблицы(к) || к) : s);
-import { задатьПримерСемьи } from './render/conception.js?v=23.91.31';
-import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.31';
-import { задатьПримерМета } from './sample-meta.js?v=23.91.31';
-import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.31';
-import { привязатьИсторию } from './render/intimacy.js?v=23.91.31';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.31';
-import { собратьРисунок } from './render/lazy-svg.js?v=23.91.31';
-import { attachHelpMarks } from './help.js?v=23.91.31';
-import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.31';
-import { строкаВидаЧата } from './chat-looks.js?v=23.91.31';
-import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.31';
+import { задатьПримерСемьи } from './render/conception.js?v=23.91.32';
+import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.32';
+import { задатьПримерМета } from './sample-meta.js?v=23.91.32';
+import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.32';
+import { привязатьИсторию } from './render/intimacy.js?v=23.91.32';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.32';
+import { собратьРисунок } from './render/lazy-svg.js?v=23.91.32';
+import { attachHelpMarks } from './help.js?v=23.91.32';
+import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.32';
+import { строкаВидаЧата } from './chat-looks.js?v=23.91.32';
+import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.32';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyCardUiState, applyThemeColors, getStContextSafe, lastLazyThunks, readCardUiState, renderHUD, saveSettings, РАЗДЕЛИТЕЛИ, РАМКИ_ПОРТРЕТА, УГЛЫ_ШАПКИ, видыМенялись, выбор, перерисоватьКарточкиЧата, путьУзла.
@@ -91,7 +91,7 @@ export function разметкаПанелиТемы() {
           <div class="hud-theme-presets-title">Готовые темы</div>
           <div class="hud-theme-presets-row">${presetRowHTML(s.themePreset)}</div>
           <div class="hud-theme-palettes-row">${paletteRowHTML(s.themePreset, s.themePalette)}</div>
-          <div class="hud-theme-tavern-row">${кнопкаТаверныHTML(settings.themePreset === ID_ТАВЕРНЫ)}</div>
+          <div class="hud-theme-tavern-row">${кнопкаТаверныHTML(settings.themePreset === ID_ТАВЕРНЫ, undefined, settings.tavernAuto === true)}</div>
           <div class="hud-theme-presets-note">Тема просто выставляет ползунки ниже — после неё всё можно править руками.</div>
           <div class="hud-chatlook-line">${строкаВидаЧата()}</div>
           <div class="hud-theme-packs">
@@ -652,28 +652,82 @@ function вернутьАнимации(корень, снимок) {
   }
 }
 
+// Данные источника и всё, что у примера своё вместо чата (до снятьПример).
+function данныеИсточника(источник) {
+  // У примера свои роды и беременность — до закрытия окна (conception.js).
+  задатьПримерСемьи(источник.семья ? источник.семья() : null);
+  // Анализ на ЗППП — тоже свой: иначе близость из примера записалась бы в данные чата.
+  задатьХранилищеЗППП(источник.семья && пример().ПРИМЕР_ЗППП ? пример().ПРИМЕР_ЗППП() : null);
+  // И свои данные чата: праздники, ярмарки, подготовка, правила места (sample-meta.js).
+  задатьПримерМета(источник.мета ? источник.мета() : null);
+  задатьПримерЗаметок(источник.семья && пример().ПРИМЕР_ЗАМЕТОК ? пример().ПРИМЕР_ЗАМЕТОК((() => { try { return getSafeUserName(); } catch (_) { return ''; } })()) : null);
+  // Списки — от свежих к старым, как в карточке чата после склейки ходов.
+  const данные = новыеСверху(источник.данные());
+  if (!данные) throw new Error('пустой разбор');
+  // Ступени доверия: у примера свои пары (потолок, замок), у хода из чата — пары чата.
+  ступениДанных(данные, источник.индекс, данные.__пример ? ПРИМЕР_СТУПЕНЕЙ : null);
+  // Тайный бросок «Заметили ли»: у примера — уже брошенный и открытый.
+  задатьПримерКубика(данные.__пример ? ПРИМЕР_КУБИКА : null);
+  // Момент хода и прошлые ходы — для часов сцены, следов и графиков, как в чате.
+  привязатьИсторию(данные, источник.индекс);
+  return данные;
+}
+function снятьПример() {
+  задатьПримерСемьи(null);
+  задатьХранилищеЗППП(null);
+  задатьПримерКубика(null);
+  задатьПримерЗаметок(null);
+  задатьПримерМета(null);
+}
+
+/**
+ * Карточка примера для превью размеров (size-preview.js): собраны только названные
+ * вкладки, по одной каждого вида, остальные — ярлыками. Всё за один заход: данные
+ * примера снимаются тут же и карточкам чата не достаются. → разметка или null.
+ */
+export function карточкаПримера(вкладки) {
+  if (document.getElementById('hud-custom-modal')?.classList.contains('is-open')) return null;
+  const былПример = толькоПример, былиЗаготовки = основа.lastLazyThunks;
+  толькоПример = true;
+  try {
+    for (const источник of источникиПросмотра()) {
+      try {
+        основа.lastLazyThunks = null;
+        const html = основа.renderHUD(данныеИсточника(источник), { сТелефоном: true });
+        const лист = document.createElement('template');
+        лист.innerHTML = html || '';
+        const карта = лист.content.querySelector('.hud-os-card');
+        if (!карта) continue;
+        const заготовки = основа.lastLazyThunks || {}, нужны = new Set(вкладки);
+        for (const ярлык of карта.querySelectorAll('.hud-tabs-header .hud-tab')) {
+          const место = карта.querySelector('#' + CSS.escape(ярлык.dataset.target || '')), вид = ярлык.dataset.tabId;
+          ярлык.classList.remove('active');
+          if (!место) continue;
+          if (!нужны.delete(вид)) { место.remove(); continue; }
+          let готовое = место;
+          if (место.classList.contains('hud-tab-lazy') && заготовки[место.id]) {
+            const к = document.createElement('template'); к.innerHTML = заготовки[место.id]();
+            готовое = к.content.firstElementChild;
+            if (!готовое) { место.remove(); continue; }
+            место.replaceWith(готовое);
+          }
+          готовое.classList.remove('active');
+          готовое.dataset.szTab = ярлык.dataset.szTab = вид;
+        }
+        return карта.outerHTML;
+      } catch (e) { console.warn('[HUD] превью размеров:', источник.откуда, e); }
+    }
+    return null;
+  } finally { толькоПример = былПример; основа.lastLazyThunks = былиЗаготовки; снятьПример(); }
+}
+
 export function собратьПросмотр(окно) {
   const место = окно.querySelector('.hud-custom-preview-body');
   const ошибки = [];
   let html = '', откуда = '';
   for (const источник of источникиПросмотра()) {
     try {
-      // У примера свои роды и беременность — до закрытия окна (conception.js).
-      задатьПримерСемьи(источник.семья ? источник.семья() : null);
-      // Анализ на ЗППП — тоже свой: иначе близость из примера записалась бы в данные чата.
-      задатьХранилищеЗППП(источник.семья && пример().ПРИМЕР_ЗППП ? пример().ПРИМЕР_ЗППП() : null);
-      // И свои данные чата: праздники, ярмарки, подготовка, правила места (sample-meta.js).
-      задатьПримерМета(источник.мета ? источник.мета() : null);
-      задатьПримерЗаметок(источник.семья && пример().ПРИМЕР_ЗАМЕТОК ? пример().ПРИМЕР_ЗАМЕТОК((() => { try { return getSafeUserName(); } catch (_) { return ''; } })()) : null);
-      // Списки — от свежих к старым, как в карточке чата после склейки ходов.
-      const данные = новыеСверху(источник.данные());
-      if (!данные) throw new Error('пустой разбор');
-      // Ступени доверия: у примера свои пары (потолок, замок), у хода из чата — пары чата.
-      ступениДанных(данные, источник.индекс, данные.__пример ? ПРИМЕР_СТУПЕНЕЙ : null);
-      // Тайный бросок «Заметили ли»: у примера — уже брошенный и открытый.
-      задатьПримерКубика(данные.__пример ? ПРИМЕР_КУБИКА : null);
-      // Момент хода и прошлые ходы — для часов сцены, следов и графиков, как в чате.
-      привязатьИсторию(данные, источник.индекс);
+      const данные = данныеИсточника(источник);
       основа.lastLazyThunks = null;
       // сТелефоном: при «Открывать телефон — только кнопкой» вкладки телефона в
       // карточках нет, а здесь её вид и настраивают.
@@ -978,11 +1032,7 @@ export function закрытьКастомизацию() {
   document.documentElement.classList.remove('hud-custom-open');
   // Сообщения за краем — снова как обычно, до перерисовки карточек чата ниже.
   убратьЧатЗаКраем();
-  задатьПримерСемьи(null);
-  задатьХранилищеЗППП(null);
-  задатьПримерКубика(null);
-  задатьПримерЗаметок(null);
-  задатьПримерМета(null);
+  снятьПример();
   основа.сверитьЗначокЗаглушки();
   // Раскрытый граф из примера живёт в body — убираем его вместе с окном.
   document.querySelectorAll('.hud-rel-graph.is-expanded').forEach(г => {

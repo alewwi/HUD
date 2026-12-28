@@ -478,7 +478,7 @@ The **🎨 Customization** window with a live preview:
 - **Tab order** — arrange the card's tabs (characters, phone, memory, daily life, diary…) in any order right in the chat: press and hold a tab for half a second and drag it along the strip — with a finger or the mouse, it works on phones too (a short tap still opens the tab, and a swipe scrolls the strip). The same in Customization → 🗂 Tabs: by the ⠿ handle or with ↑ ↓ buttons. Any tab can be pinned first or hidden — a hidden block is still written and accumulates, and you can see what it costs in tokens.
 - **Avatars** — one image for any number of name spellings; names listed together count as one person in the graph, chats and intercepts. Photos show wherever there used to be initials: in relationships, combat, the diary, dreams, intercepts, the phone, pets and other avatar circles, in any block view. The pencil on a portrait changes the picture right in the card: a file, the clipboard or a link, with cropping. Avatars live on your SillyTavern server, so the phone sees them too.
 - **Its own look for every chat** — the era, theme, fonts and block views are remembered for each story separately and come back when you open it. Prompts and turned-on blocks are shared.
-- **The Tavern theme stays out of the way** — "🛡️ The Tavern theme doesn't repaint the HUD" leaves its rules to the message text, and the card draws itself.
+- **The Tavern theme stays out of the way** — "🛡️ The Tavern theme doesn't repaint the HUD" leaves its rules to the message text, and the card draws itself. And if the Tavern theme is light and you haven't set up the HUD look, it turns light and readable by itself ("☀️ On a light Tavern theme the HUD is light too", can be turned off).
 - **Banners, portrait frames, decorative details** — plasters, bows on tabs, wax seals, aged paper, hanko, drop caps and more, each separately.
 
 <table><tr>
@@ -624,7 +624,7 @@ All settings are in the **📊 TavernOS** block in "Extensions" and in the "Cust
 | 💬 How the character writes | "Characters don’t know too much", which HUD details reach the story model and the other rules for the character's reply. |
 | 🧩 What the HUD will show | Switch tiles for the main blocks, and below them every block by topic: closed scene, magic, phone or casket, memory and plot, characters, body and health, daily life, intimacy, combat, diary, dreams and world. Each block shows dots ●●○ for what it costs in the request. "🔬 Fine tuning" turns off single fields. |
 | 📊 Your own stats | Master switch; which stats work in this chat, the double tick "All" and "Bring from earlier chats"; the list of stats: name, meaning, view, icon, colour, whose, tab and place; the shared prompt with a "Restore the default text" button. |
-| 🎨 Look and language | Language; where the HUD is (in messages, on the side and in messages, only on the side); date, time and degrees; protection from the Tavern theme; the height of tabs and the phone; icon set; question-mark hints; HUD summaries as a card; 🖌 look per chat; lists from past turns; 🖼️ character avatars. |
+| 🎨 Look and language | Language; where the HUD is (in messages, on the side and in messages, only on the side); date, time and degrees; protection from the Tavern theme; the width of the HUD on a phone, the height of tabs and the phone; icon set; question-mark hints; HUD summaries as a card; 🖌 look per chat; lists from past turns; 🖼️ character avatars. |
 | 💰 Cheaper and faster | Short instruction, sections when needed, HUD on one line, "don't rewrite what hasn't changed", world once per story day, memory: only new, remind the model of the last HUD, how many past HUDs the AI sees in full, who's off-scene — briefly. |
 | 🔧 If the HUD doesn’t appear | How the HUD appears (with the reply or as a separate request); 🩺 reply check: incomplete HUD, "Recover the HUD from the stream", contradictions with daily life, "Fill in what was missed"; 🔄 re-creating the HUD: connection, how many messages to send, HUD and phone reply length, how long to wait. |
 | 🤝 Helpers | ❓ the assistant and 🎵 scene music: connection, reply length, what they see, your own prompt; music also has the player, sources and scene background. |
@@ -769,8 +769,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.31**
+The latest version is **23.91.32**
 
+- 📏 On a phone the HUD takes almost the whole screen, and a live example shows its width and height. On a light Tavern theme the HUD turns light by itself, and every diary mood has its own page there.
 - 🌙 Dreams: an erotic dream is recognised without explicit words, and a dream is credited to the one who dreams it, not to the first person named.
 - 🩺 The “Something wrong?” window: the cause of a problem, a question to the assistant and a report for the developer without your story. “Fix HUD” cuts out every scrap of a broken HUD, and Key thoughts show the model's own emoji.
 - 🖥 A layout for wide screens: blocks stand three in a row, dividers run the full width, and the metro in Location becomes a train. A calmer bell, a correct score in the verbal duel, and sex written as a word in Appearance.

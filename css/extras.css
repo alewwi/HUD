@@ -257,13 +257,15 @@
    со свечением темы и их светлая «бумага» на светлых темах.
    ========================================================================= */
 .hud-moonchip {
-  display: grid; grid-template-columns: auto 1fr; gap: 2px 9px; align-items: center; justify-content: center; align-self: center; position: relative; z-index: 6;
+  /* Справа столько же места, сколько слева занимает диск: подпись ровно посередине плашки. */
+  display: grid; grid-template-columns: 30px minmax(0, auto) 30px; gap: 2px 9px; align-items: center; justify-content: space-between; align-self: center; position: relative; z-index: 6;
   padding: 7px 12px 8px; border-radius: 14px; color: var(--hud-scene-text, #fff);
   background: var(--hud-weather-bg, linear-gradient(160deg, rgba(0,0,0,.5), rgba(0,0,0,.25)));
   backdrop-filter: blur(var(--hud-weather-blur, 6px)); -webkit-backdrop-filter: blur(var(--hud-weather-blur, 6px));
   border: 1px solid rgba(255,255,255,.1);
   box-shadow: 0 4px 14px rgba(0,0,0,.3), inset 0 0 0 1px var(--hud-glow-soft, rgba(255,255,255,.15)), 0 0 calc(14px * var(--hud-glow-r, 1) * var(--hud-glow-wide, 1)) var(--hud-glow-soft, transparent); }
 .hud-moonchip-big svg { width: 30px; height: 30px; display: block; filter: drop-shadow(0 0 7px rgba(244,236,208,.55)); }
+.hud-moonchip-txt { text-align: center; text-wrap: balance; }
 .hud-moonchip-txt b { display: block; font-size: .84em; color: inherit; text-shadow: 0 2px 4px rgba(0,0,0,.9), 0 0 calc(4px * var(--hud-glow-r, 1)) var(--hud-glow-strong, transparent); }
 .hud-moonchip-txt small { display: block; font-size: max(calc(11px * var(--hud-fs, 1)), .66em); line-height: 1.35; margin-top: 2px; opacity: 1; color: inherit; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
 .hud-moonchip-row { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 3px; margin-top: 5px; padding-top: 5px; border-top: 1px dashed color-mix(in srgb, currentColor 30%, transparent); }

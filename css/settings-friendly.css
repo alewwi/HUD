@@ -275,3 +275,65 @@
 /* «Режим без эффектов»: что решил «авто» — своей строкой под выбором. */
 .hud-set-check > .hud-no-fx-now { flex: 1 1 100%; min-width: 0; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.4; opacity: .72; }
 .hud-no-fx-now:empty { display: none; }
+
+/* --- Живая миниатюра размеров (size-preview.js) -------------------------------------
+   Экран рисуется в настоящих пикселях и уменьшается целиком: карточка внутри —
+   та же, что в чате. Линейка и ручка — поверх, уже без уменьшения. */
+.hud-sz { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 40px; }
+.hud-sz:empty { min-height: 200px; }
+.hud-sz-head, .hud-sz-where, .hud-sz-what, .hud-sz-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hud-sz-head { justify-content: space-between; gap: 6px 12px; }
+.hud-sz [data-sz-what][hidden], .hud-sz-grip[hidden] { display: none; }
+.hud-sz-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.hud-sz.is-row .hud-sz-main { flex-direction: row; gap: 14px; align-items: center; }
+.hud-sz-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; flex: 1 1 0; }
+.hud-sz-stage { position: relative; flex: none; margin: 0 auto; }
+.hud-sz.is-row .hud-sz-stage { margin: 0 44px 0 0; }
+.hud-sz:not(.is-row) .hud-sz-stage { translate: -14px 0; }
+.hud-sz-dev {
+  position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden;
+  background: var(--SmartThemeBlurTintColor, #16161a); color: var(--SmartThemeBodyColor, #ddd); border-radius: 34px; pointer-events: none; user-select: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--hud-text, #ddd) 34%, #17171b), 0 0 0 6px rgba(0, 0, 0, .35), 0 18px 40px rgba(0, 0, 0, .35) !important;
+}
+.hud-sz-dev.is-pc { border-radius: 14px; }
+.hud-sz-top, .hud-sz-bottom { flex: none; display: flex; align-items: center; z-index: 3; position: relative; background: color-mix(in srgb, var(--SmartThemeBlurTintColor, #16161a) 100%, #000); }
+.hud-sz-top { height: 36px; justify-content: space-around; padding: 0 20px; border-bottom: 1px solid rgba(128, 128, 128, .28); }
+.hud-sz-top i { width: 16px; height: 16px; border-radius: 5px; background: color-mix(in srgb, currentColor 34%, var(--hud-grey, #8a8690)); }
+.hud-sz-bottom { height: 46px; gap: 10px; padding: 0 18px; border-top: 1px solid rgba(128, 128, 128, .28); }
+.hud-sz-bottom i { width: 20px; height: 20px; border-radius: 50%; background: color-mix(in srgb, currentColor 34%, var(--hud-grey, #8a8690)); }
+.hud-sz-bottom span { flex: 1; height: 24px; border-radius: 12px; background: rgba(128, 128, 128, .2); }
+.hud-sz-view { flex: 1 1 0; min-height: 0; overflow: hidden; position: relative; }
+.hud-sz-chat { position: relative; }
+.hud-sz-msg { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 10px; padding: 12px 44px 0 11px; }
+.hud-sz-msg > i { width: 50px; height: 50px; border-radius: 50%; background: color-mix(in srgb, var(--hud-accent, #d9a64a) 42%, #6b6873); }
+.hud-sz-msg.is-user > i { background: #6b6873; }
+.hud-sz-msg b { display: block; width: 74px; height: 12px; margin: 4px 0 10px; border-radius: 6px; background: color-mix(in srgb, currentColor 72%, var(--hud-grey, #8a8690)); }
+.hud-sz-msg p { height: 9px; margin: 0 0 10px; border-radius: 5px; background: color-mix(in srgb, currentColor 32%, var(--hud-grey, #8a8690)); opacity: .55; }
+.hud-sz-msg p:last-child { width: 62%; }
+/* Числа — от чата Таверны: столбец аватарки слева, поле под стрелку справа (phone-width.js). */
+.hud-sz-card { padding: 0 52px 0 71px !important; margin: 0 !important; max-width: none !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+.hud-sz.is-full .hud-sz-card { padding: 0 18px 0 7px !important; }
+.hud-sz-card > .hud-os-card { margin: 12px 0 40px !important; content-visibility: visible; }
+.hud-sz-wait { padding: 60px 10px; text-align: center; font-size: calc(24px * var(--hud-fs, 1)); line-height: 1.4; }
+/* Линейка: скобка с числом у края того, что меняется. */
+.hud-sz-ruler { position: absolute; left: calc(100% + 9px); width: 8px; border: 2px solid var(--hud-accent, #d9a64a); border-left: 0; border-radius: 0 4px 4px 0; pointer-events: none; box-sizing: border-box; }
+.hud-sz-ruler.is-cut { border-bottom-style: dashed; }
+.hud-sz-ruler > span { position: absolute; left: 11px; top: 50%; translate: 0 -50%; writing-mode: vertical-rl; white-space: nowrap; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.hud-sz-ruler.is-x { height: 7px; border: 2px solid var(--hud-accent, #d9a64a); border-bottom: 0; border-radius: 4px 4px 0 0; }
+.hud-sz-ruler.is-x > span { writing-mode: horizontal-tb; left: 50%; top: -3px; translate: -50% -100%; padding: 3px 8px; border-radius: 9px; background: var(--SmartThemeBlurTintColor, #16161a); border: 1px solid var(--hud-accent, #d9a64a); }
+/* Ручка на нижнем крае: видимая полоска узкая, под палец — 40px. */
+.hud-sz-grip { position: absolute; height: 40px; margin-top: -20px; display: flex; align-items: center; justify-content: center; cursor: ns-resize; touch-action: none; z-index: 4; }
+.hud-sz-grip::before { content: ''; position: absolute; inset: auto 0; height: 2px; background: var(--hud-accent, #d9a64a); }
+.hud-sz-grip > i { position: relative; width: 44px; height: 16px; border-radius: 8px; background: var(--hud-accent, #d9a64a); box-shadow: 0 2px 8px rgba(0, 0, 0, .45); transition: scale .15s cubic-bezier(.2, 0, 0, 1); }
+.hud-sz-grip > i::before { content: ''; position: absolute; inset: 5px 14px; border-block: 2px solid rgba(0, 0, 0, .55); }
+.hud-sz-grip.is-drag > i { scale: 1.15; }
+@media (hover: hover) and (pointer: fine) { .hud-sz-grip:hover > i { scale: 1.1; } }
+.hud-sz-range { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 8px; }
+.hud-sz-range > output { font-size: calc(18px * var(--hud-fs, 1)); font-weight: 700; font-variant-numeric: tabular-nums; }
+.hud-sz-range > input { grid-column: 1 / -1; width: 100%; min-height: 28px; margin: 0; accent-color: var(--hud-accent, #d9a64a); }
+.hud-sz-facts p { margin: 0 0 3px; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.4; text-wrap: pretty; }
+.hud-sz-facts b { font-size: calc(15px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; }
+.hud-sz-facts .hud-sz-verdict { margin-top: 6px; padding-left: 9px; border-left: 3px solid #6fbf8b; }
+.hud-sz-facts .is-low { border-color: #e0b25a; }
+.hud-sz-facts .is-much { border-color: #e0785f; }
+@media (prefers-reduced-motion: reduce) { .hud-sz-grip > i { transition: none; } }
