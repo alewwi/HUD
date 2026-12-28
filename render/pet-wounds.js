@@ -12,9 +12,9 @@
 // тамагочи и прежний список, — вид ей задаёт CSS (css/extras.css, .hud-petw).
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, перевестиМетку } from '../utils.js?v=23.91.28-omega.1';
-import { стадияБолезни } from '../codes.js?v=23.91.28-omega.1';
-import { раныВкл, тонРаны } from './medieval-life.js?v=23.91.28-omega.1';
+import { escapeHtml, перевестиМетку, срокСловами } from '../utils.js?v=23.91.29-omega.1';
+import { стадияБолезни } from '../codes.js?v=23.91.29-omega.1';
+import { раныВкл, тонРаны } from './medieval-life.js?v=23.91.29-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const пусто = (s) => { const т = String(s ?? '').trim(); return !т || /^(empty|none|null|нет|пусто|-|—)$/i.test(т); };
@@ -130,10 +130,10 @@ function карточкаРаны(р, механизм) {
     + `<div class="hud-petw-top"><span class="hud-petw-ico">${ик(вид)}</span><div class="hud-petw-nm"><b>${э(р.что)}</b>${пусто(р.зона) ? '' : `<span>${э(р.зона)}</span>`}</div>`
     + (р.стадия.текст ? `<span class="hud-petw-st">${э(р.стадия.текст)}</span>` : '') + `</div>`
     + (доля !== null ? `<div class="hud-petw-m" title="Выздоровление ${Math.round(доля)}%"><span class="hud-petw-bar"><span style="width:${доля}%"></span></span><span>${Math.round(доля)}%</span></div>` : '')
-    + строка('Заживёт', р.заживёт, ' is-heal')
+    + строка('Заживёт', срокСловами(р.заживёт), ' is-heal')
     + строка('Лечение', р.лечение)
     + строка('Симптомы', р.симптомы)
-    + (опасна ? строка('Опасность', р.опасность, ' is-danger is-' + тонРаны(р.опасность)) + строка('Скажется', р.скажется) : '')
+    + (опасна ? строка('Опасность', р.опасность, ' is-danger is-' + тонРаны(р.опасность)) + строка('Скажется', срокСловами(р.скажется)) : '')
     + строка('Шрам', р.шрам, ' is-scar')
     + `</div>`;
 }

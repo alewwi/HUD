@@ -462,7 +462,7 @@
 .hud-rep-hemi .seat text { font-size: calc(9px * var(--hud-fs, 1)); font-weight: 800; text-anchor: middle; fill: #fff; }
 .hud-rep-hemi .podium { fill: rgba(226,191,99,.18); stroke: #e2bf63; stroke-opacity: .7; stroke-width: .9; }
 .hud-rep-hemi .podium-l { font-size: calc(7.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .08em; text-anchor: middle; fill: #f2e2b6; }
-.hud-rep-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 6px; }
+.hud-rep-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 6px; }
 .hud-rep-legend li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; grid-template-areas: "no t n" "no why why"; column-gap: 8px; row-gap: 3px; align-items: center; color: #ece4d2;
   padding: 7px 10px 7px 8px; border-radius: 10px; background: linear-gradient(100deg, color-mix(in srgb, var(--rep) 16%, transparent), rgba(255,255,255,.02) 70%); box-shadow: inset 2px 0 0 var(--rep), inset 0 0 0 1px rgba(255,255,255,.05); }
 .hud-rep-legend .no { grid-area: no; align-self: start; display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; font-style: normal; font-size: calc(11px * var(--hud-fs, 1)); font-weight: 800; color: #fff;

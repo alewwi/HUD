@@ -5,6 +5,8 @@
    рамка карточки теплеет с градусом спора. */
 .hud-duel { --me: var(--hud-accent, #d96a8a); --them: #8ab4e8; --heat: #d6b94a; display: grid; gap: var(--hud-sp-5); padding: 12px 14px; font-size: var(--hud-fs-md); container-type: inline-size; }
 .hud-duel .hud-v-ico { width: 14px; height: 14px; }
+/* Светлая схема: имена и «в пользу…» темнеют, белая примесь на светлой карточке не читалась. */
+:root.hud-scheme-light .hud-duel { --ink-hi: var(--hud-text-on-light, #1c1016); }
 .hud-duel.is-peace { --heat: #7fc49a; } .hud-duel.is-cold { --heat: #8ab4e8; } .hud-duel.is-argue { --heat: #d6b94a; }
 .hud-duel.is-jab { --heat: #e0a458; } .hud-duel.is-fight { --heat: #e46a6a; } .hud-duel.is-shout { --heat: #ff4f6a; }
 .hud-duel.hud-v-card { border-color: color-mix(in srgb, var(--heat) 40%, transparent);
@@ -27,7 +29,7 @@
 .hud-duel-who.is-lead .hud-duel-face { box-shadow: 0 0 0 2px var(--v-acc), 0 0 14px var(--v-acc); }
 .hud-duel-vs-mid { --v-acc: var(--heat); }
 
-/* Канат: цвет стороны у её края, указатель тянется к тому, кто ведёт. */
+/* Канат: цветной кусок — доля стороны, у ведущего он длиннее. */
 .hud-duel-tug { padding: 4px 6px; }
 .hud-duel-track { position: relative; display: block; height: 10px; border-radius: var(--hud-r-pill);
   background: repeating-linear-gradient(115deg, rgba(255,255,255,.14) 0 3px, transparent 3px 7px),

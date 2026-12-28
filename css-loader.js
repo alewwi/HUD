@@ -18,9 +18,9 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.28-omega.1';
-import { естьПодМагию } from './era.js?v=23.91.28-omega.1';
-import { омегаверсВкл } from './omega-chat.js?v=23.91.28-omega.1';
+import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.29-omega.1';
+import { естьПодМагию } from './era.js?v=23.91.29-omega.1';
+import { омегаверсВкл } from './omega-chat.js?v=23.91.29-omega.1';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -109,6 +109,8 @@ export const ЧАСТИ = [
   ['no-fx', (s) => безЭффектов(s)],
   // Выбранный шрифт — во всех видах, поверх их собственных (fonts.js).
   ['fonts-own'],
+  // Колонки широкой карточки на ПК (wide-layout.js).
+  ['wide'],
   // Платформа: color-scheme, accent-color, вырез экрана, движение в ::before/::after.
   ['platform'],
 ];

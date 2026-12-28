@@ -37,7 +37,7 @@ const файл = (vars, ещё = {}) => Ф.parseThemeFile(JSON.stringify({ forma
   const панель = текст('customize.js');
   const ключи = [...new Set([...панель.matchAll(/(?:основа\.выбор\('|data-key=")([A-Za-z]+)/g)].map(x => x[1]))];
   // Поведение окна (бюджет, контейнеры, анимация появления и смены темы) — не вид.
-  const неВид = new Set(['bgImage', 'customDetailMode', 'bgOpacity', 'bgScale', 'bgOffsetY', 'avatarScale', 'avatarOffsetX', 'avatarOffsetY', 'tokenBudget', 'containerQueries', 'startingStyle', 'themeSwitchFade']);
+  const неВид = new Set(['bgImage', 'customDetailMode', 'bgOpacity', 'bgScale', 'bgOffsetY', 'avatarScale', 'avatarOffsetX', 'avatarOffsetY', 'tokenBudget', 'containerQueries', 'wideLayout', 'startingStyle', 'themeSwitchFade']);
   const мимо = [...ключи, ...КЛЮЧИ_ПАНЕЛИ, ...КЛЮЧИ_ПРЕСЕТА, ...ВИДЫ_БЛОКОВ.map(б => б.ключ)].filter(к => !Ф.КЛЮЧИ_ФАЙЛА.includes(к) && !неВид.has(к));
   проверить('каждая настройка окна «Кастомизация» едет в файле темы', ключи.length > 80 && !мимо.length, мимо.join(', '));
   // Вид чата — тот же вид: сверяем и с его списком. Не едут эпоха и выбор темы.
