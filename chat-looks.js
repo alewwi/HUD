@@ -27,17 +27,17 @@
 //
 // Картинка фона в снимок не входит: она тяжёлая (до 3 МБ) и общая.
 
-import { settings, defaultSettings, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.91.31-omega.1';
-import { КЛЮЧИ_ВИДА } from './themes.js?v=23.91.31-omega.1';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.31-omega.1';
-import { КЛЮЧИ_ПАНЕЛИ, забытьШагиВида } from './events.js?v=23.91.31-omega.1';
-import { ОБЩИЕ_КЛЮЧИ } from './theme-file.js?v=23.91.31-omega.1';
-import { escapeHtml } from './utils.js?v=23.91.31-omega.1';
-import { база, присутствиеМагии, магияВМире, видМагииВМире, технологии } from './era.js?v=23.91.31-omega.1';
+import { settings, defaultSettings, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ } from './settings.js?v=23.91.32-omega.1';
+import { КЛЮЧИ_ВИДА } from './themes.js?v=23.91.32-omega.1';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.32-omega.1';
+import { КЛЮЧИ_ПАНЕЛИ, забытьШагиВида } from './events.js?v=23.91.32-omega.1';
+import { ОБЩИЕ_КЛЮЧИ } from './theme-file.js?v=23.91.32-omega.1';
+import { escapeHtml } from './utils.js?v=23.91.32-omega.1';
+import { база, присутствиеМагии, магияВМире, видМагииВМире, технологии } from './era.js?v=23.91.32-omega.1';
 
 // Эпоха — тоже вид истории: в средневековом чате нет телефона.
 const ЭПОХА = ['era', 'fantasyMagic', 'magicPresence', 'techLevel', 'modernComms', 'eraModern', 'eraMagic'];
-const ЕЩЁ = ['themePreset', 'themePalette', 'tavernThemeVars', 'tavernBefore', 'themeBefore', 'themeBase', 'iconSet', 'glassType', 'themeScene', 'noImages', 'headerOrnament', 'avatarDeco', 'avatarShape', 'sceneHidden', 'petPortrait',
+const ЕЩЁ = ['themePreset', 'themePalette', 'tavernThemeVars', 'tavernAuto', 'tavernBefore', 'themeBefore', 'themeBase', 'iconSet', 'glassType', 'themeScene', 'noImages', 'headerOrnament', 'avatarDeco', 'avatarShape', 'sceneHidden', 'petPortrait',
   // Вкладки (Кастомизация → Вкладки): порядок, закреплённые, скрытые.
   'tabOrder', 'tabPinned', 'tabHidden',
   // Что стояло до «Минимализма»: снять его в чате — вернуть вид этого чата.

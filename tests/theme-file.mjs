@@ -41,7 +41,7 @@ const файл = (vars, ещё = {}) => Ф.parseThemeFile(JSON.stringify({ forma
   const мимо = [...ключи, ...КЛЮЧИ_ПАНЕЛИ, ...КЛЮЧИ_ПРЕСЕТА, ...ВИДЫ_БЛОКОВ.map(б => б.ключ)].filter(к => !Ф.КЛЮЧИ_ФАЙЛА.includes(к) && !неВид.has(к));
   проверить('каждая настройка окна «Кастомизация» едет в файле темы', ключи.length > 80 && !мимо.length, мимо.join(', '));
   // Вид чата — тот же вид: сверяем и с его списком. Не едут эпоха и выбор темы.
-  const неТема = new Set([...неВид, 'era', 'fantasyMagic', 'magicPresence', 'techLevel', 'modernComms', 'themePreset', 'themePalette', 'tavernThemeVars', 'tavernBefore', 'themeBefore', 'themeBase', 'minimalBackup', 'customThemeFile']);
+  const неТема = new Set([...неВид, 'era', 'fantasyMagic', 'magicPresence', 'techLevel', 'modernComms', 'themePreset', 'themePalette', 'tavernThemeVars', 'tavernAuto', 'tavernBefore', 'themeBefore', 'themeBase', 'minimalBackup', 'customThemeFile']);
   const мимоЧата = КЛЮЧИ_ВИДА_ЧАТА().filter(к => !Ф.КЛЮЧИ_ФАЙЛА.includes(к) && !неТема.has(к));
   проверить('всё, что чат помнит как вид, едет в файле темы', !мимоЧата.length, мимоЧата.join(', '));
   const лишнее = Ф.КЛЮЧИ_ФАЙЛА.filter(к => /^enable|Prompt|ProfileId|Tokens|Lorebook|^era$|Img$|^bgImage$|^avatarOverrides|^userLook|^customStats|^chatLooks/i.test(к));

@@ -5889,6 +5889,7 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 .hud-row[class*=" kind-"] .hud-zone.is-low  { --уровень: color-mix(in oklab, var(--kind) 50%, #6e6a6a); }
 .hud-row[class*=" kind-"] .hud-zone.is-mid  { --уровень: var(--kind); }
 .hud-row[class*=" kind-"] .hud-zone.is-high { --уровень: color-mix(in oklab, var(--kind) 70%, #ffffff); }
+:root:is(.hud-kinds-light, .hud-tavern-light, .hud-scheme-light) .hud-row[class*=" kind-"] .hud-zone.is-high { --уровень: color-mix(in oklab, var(--kind) 62%, #000000); }
 .hud-row[class*=" kind-"] .hud-fear.is-low   { --страх: color-mix(in oklab, var(--kind) 45%, #7a7676); }
 .hud-row[class*=" kind-"] .hud-fear.is-mid   { --страх: color-mix(in oklab, var(--kind) 75%, #8a8484); }
 .hud-row[class*=" kind-"] .hud-fear.is-high  { --страх: var(--kind); }
@@ -8845,6 +8846,7 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
 }
 .hud-promise-due > i { font-style: normal; font-size: .95em; opacity: 1; }
 .hud-promise-due .hud-ico { width: 12px; height: 12px; opacity: .85; }
+:root:is(.hud-kinds-light, .hud-tavern-light, .hud-scheme-light) .hud-promise-state { color: color-mix(in srgb, var(--pr) 50%, currentColor); }
 .hud-promise-state { color: color-mix(in srgb, var(--pr) 82%, currentColor); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
 
 .hud-mw > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }

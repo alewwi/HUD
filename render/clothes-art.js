@@ -9,8 +9,8 @@
 // Красит css/views-fields.css: --c — цвет вещи, .f — заливка, .sh — тень и
 // блик по форме, .l / .d — светлые и тёмные складки.
 
-import { escapeHtml } from '../utils.js?v=23.91.31-omega.1';
-import { рисунокSP, РАМКИ_SP, СЛОВА_SP, СТИЛИ_SP, ЦВЕТ_SP } from './clothes-art-sp.js?v=23.91.31-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.32-omega.1';
+import { рисунокSP, РАМКИ_SP, СЛОВА_SP, СТИЛИ_SP, ЦВЕТ_SP } from './clothes-art-sp.js?v=23.91.32-omega.1';
 
 // Слово с начала: перед ним не буква.
 const слово = (s) => {

@@ -778,8 +778,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `omegaverse` — **23.91.31-omega.1**
+Test branch `omegaverse` — **23.91.32-omega.1**
 
+- 📏 On a phone the HUD takes almost the whole screen, and a live example shows its width and height. On a light Tavern theme the HUD turns light by itself, and every diary mood has its own page there.
 - 🌙 Dreams: an erotic dream is recognised without explicit words, and a dream is credited to the one who dreams it, not to the first person named.
 - 🩺 The “Something wrong?” window: the cause of a problem, a question to the assistant and a report for the developer without your story. “Fix HUD” cuts out every scrap of a broken HUD, and Key thoughts show the model's own emoji.
 - 🖥 A layout for wide screens: blocks stand three in a row, dividers run the full width, and the metro in Location becomes a train. A calmer bell, a correct score in the verbal duel, and sex written as a word in Appearance.

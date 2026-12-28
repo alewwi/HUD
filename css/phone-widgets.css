@@ -297,8 +297,8 @@
    Небо погоды и цвет трека остаются: они цветные и в светлом режиме. */
 :root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-widget.hud-pw:where(:not([data-hud-phone-tone] *)),
 :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-phone-widget.hud-pw { color: #2a2230; }
-:root.hud-scheme-light:not(.hud-phone-dark) .hud-pw:not(.hud-pw-weather):not(.hud-pw-music) > .hud-pw-in:where(:not([data-hud-phone-tone] *)),
-:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-pw:not(.hud-pw-weather):not(.hud-pw-music) > .hud-pw-in { background: linear-gradient(160deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .7)); border-color: rgba(60, 30, 70, .08); box-shadow: 0 4px 14px rgba(70, 40, 80, .14); }
+:root.hud-scheme-light:not(.hud-phone-dark) :where(.hud-pw:not(.hud-pw-weather):not(.hud-pw-music)) > .hud-pw-in:where(:not([data-hud-phone-tone] *)),
+:root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) :where(.hud-pw:not(.hud-pw-weather):not(.hud-pw-music)) > .hud-pw-in { background: linear-gradient(160deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .7)); border-color: rgba(60, 30, 70, .08); box-shadow: 0 4px 14px rgba(70, 40, 80, .14); }
 :root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-widget.hud-pw-weather:where(:not([data-hud-phone-tone] *)),
 :root.hud-scheme-light:not(.hud-phone-dark) .hud-phone-widget.hud-pw-music:where(:not([data-hud-phone-tone] *)),
 :root.hud-scheme-light:not(.hud-phone-tone-x) :where([data-hud-phone-tone="light"]) .hud-phone-widget.hud-pw-weather,
