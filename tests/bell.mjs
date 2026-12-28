@@ -38,6 +38,16 @@ for (const с of [дальний, видный, игрока]) с.список.p
 проверить('игрок листает сам — не мешаем', /'touchstart'/.test(показать) && /aborted/.test(показать));
 проверить('рамка вокруг всей записи доверия и приглашения', /цель\.closest\('\.hud-zone, \.hud-v-trust > \.hud-v-card, \.hud-tst-row, \.hud-invite, \.hud-vp-engr, \.hud-vp-seal, \.hud-vp-plane/.test(события));
 проверить('лента не шире своей строки', /\.is-capped-x \{[^}]*max-width: 100%;/.test(сжатие));
-проверить('в списке рамка внутрь', /:is\(\.is-capped, \.is-capped-x, \.hud-tst-list\) \.hud-attn-focus \{[^}]*outline-offset: -2px/.test(вид));
+проверить('в списке рамка внутрь', /:is\(\.is-capped, \.is-capped-x, \.hud-tst-list\) (?:\.hud-attn-focus)+ \{[^}]*outline-offset: -2px/.test(вид));
+// Ответ на «всплыло в споре» не двигает экран.
+const главный = читать('index.js'), сетка = читать('render/secrets-grid.js'), плашка = читать('css/secrets-grid.css');
+const ответ = главный.slice(главный.indexOf("closest('[data-sec-edit]')"), главный.indexOf('// Флешбэк вручную'));
+проверить('место запоминаем до записи ответа', ответ.indexOf('запомнитьМестоСекрета(кн)') > 0 && ответ.indexOf('запомнитьМестоСекрета(кн)') < ответ.indexOf('правитьСнимок('));
+проверить('после ответа — обратно на место, и при полной перерисовке тоже', (ответ.match(/наМесто\(\)/g) || []).length >= 3 && /aborted/.test(ответ));
+проверить('списки пересобранной сетки свёрнуты', /обновитьСеткиСекретов\(document, свернутьКакБыло\)/.test(ответ) && /вернутьРаскрытыеСписки\(card, раскрыты, новая\)/.test(главный));
+проверить('сетку на странице не забываем', /!живые\.has\(к\)/.test(сетка));
+проверить('видимый вопрос не двигаем', /if \(виденЦеликом\(блок\)/.test(показать));
+проверить('прошлая рамка гаснет до замера цвета', события.indexOf('__hudFocusAnim?.cancel()') < события.indexOf('getComputedStyle(блок), горит'));
+проверить('колокольчик и плашка в покое стоят', (вид.match(/hud-(?:bell-swing|bell-tongue|attn-glow) 2\.\ds ease-in-out infinite; animation-play-state: paused/g) || []).length === 3 && /hud-clash-one 1\.9s ease-in-out infinite; animation-play-state: paused/.test(плашка));
 console.log(`проверок: ${всего}, провалов: ${плохо}`);
 process.exit(плохо ? 1 : 0);

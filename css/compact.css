@@ -44,9 +44,6 @@
 /* Длинные списки шрамов и доверия сохраняют оформление каждой записи. */
 .hud-os-card :is(.hud-trust-scars, .hud-trust-why, .hud-trust-deltas).is-capped { flex-flow: column nowrap; align-items: flex-start; }
 .hud-os-card .hud-scars-list.is-capped { grid-template-columns: 1fr; }
-@media (min-width: 601px) {
-  .hud-os-card [data-hud-list].is-capped.is-cap-more:not(.is-cap-open):not(.is-cap-anim) { overflow-y: auto !important; }
-}
 /* Раскрытие и сворачивание едут по высоте (events.js, раскрытьСписок). */
 .hud-os-card .is-capped.is-cap-more.is-cap-anim { overflow: hidden !important; transition: max-height .36s cubic-bezier(.22, .72, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .hud-os-card .is-capped.is-cap-more.is-cap-anim { transition: none; } }
@@ -642,3 +639,4 @@
 /* cq ↑ */
 /* Узкие подписи: длинное слово переносится по слогам, а не рвётся посреди. */
 .hud-os-card :is(.hud-heat-cloth, .hud-heat-organ, .hud-cb-people li, .hud-horo-card, .hud-v-note, .hud-v-tickets) { hyphens: auto; overflow-wrap: break-word; }
+.hud-os-card :is(.hud-wv, .hud-f, .hud-v, .hud-bs-bat, .hud-lore-text) { hyphens: auto; hyphenate-limit-chars: 13 5 4; }

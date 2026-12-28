@@ -5,27 +5,27 @@
 // грузится через import() при первом открытии окна (загрузитьКастомизацию):
 // при старте ни окно, ни пример HUD не нужны.
 
-import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.28-species.1';
-import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.28-species.1';
-import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.28-species.1';
-import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.28-species.1';
-import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.28-species.1';
-import { запомнитьШаг } from './events.js?v=23.91.28-species.1';
-import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.28-species.1';
-import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.28-species.1';
-import { makeFontOptions } from './fonts.js?v=23.91.28-species.1';
-import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.28-species.1';
-import { пометкаВыключено } from './customize-off.js?v=23.91.28-species.1';
-import { задатьХранилищеЗППП } from './render/sti.js?v=23.91.28-species.1';
-import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.28-species.1';
-import { порядокГрупп } from './tabs-order.js?v=23.91.28-species.1';
-import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.28-species.1';
-import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.28-species.1';
-import { hudБлоки } from './hud-block.js?v=23.91.28-species.1';
-import { parseHUDComplex } from './hud-parser.js?v=23.91.28-species.1';
-import { новыеСверху } from './render/carryover.js?v=23.91.28-species.1';
-import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.28-species.1';
-import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.28-species.1';
+import { presetRowHTML, paletteRowHTML, THEME_CATEGORIES, getTheme } from './themes.js?v=23.91.29-species.1';
+import { кнопкаТаверныHTML, ID_ТАВЕРНЫ } from './tavern-theme.js?v=23.91.29-species.1';
+import { ступениДанных, ПРИМЕР_СТУПЕНЕЙ } from './render/trust-stages.js?v=23.91.29-species.1';
+import { задатьПримерКубика, ПРИМЕР_КУБИКА } from './render/notice-dice.js?v=23.91.29-species.1';
+import { нажатиеВПримере, заполнитьКартинки, переключитьКартинку } from './customize-links.js?v=23.91.29-species.1';
+import { запомнитьШаг } from './events.js?v=23.91.29-species.1';
+import { settings, defaultSettings, МИНИМАЛИЗМ, КЛЮЧИ_АВТО, СЦЕНЫ_ЗНАЧКИ, СЦЕНЫ_КАРТИНКИ, СЦЕНЫ_МЕСТА, КЛЮЧИ_МЕСТ, унаследованноеТелефоном } from './settings.js?v=23.91.29-species.1';
+import { escapeHtml, getSafeUserName, guardTouchSwipe } from './utils.js?v=23.91.29-species.1';
+import { makeFontOptions } from './fonts.js?v=23.91.29-species.1';
+import { ВИДЫ_БЛОКОВ, видБлока, доступныеВиды, блокДоступен } from './render/views.js?v=23.91.29-species.1';
+import { пометкаВыключено } from './customize-off.js?v=23.91.29-species.1';
+import { задатьХранилищеЗППП } from './render/sti.js?v=23.91.29-species.1';
+import { эпоха, магия, ОБЛИЧЬЯ, современныйВид, магияВМире, заклинанияВМире, магияСкрыта, база, видМагииВМире, подМагию, видПодМагию, отметитьЭпоху, старина } from './era.js?v=23.91.29-species.1';
+import { порядокГрупп } from './tabs-order.js?v=23.91.29-species.1';
+import { разметкаВкладок, подключитьВкладки, задатьЦены, списокВкладок } from './customize-tabs.js?v=23.91.29-species.1';
+import { ВИДЫ_ЦИКЛА } from './render/intimacy.js?v=23.91.29-species.1';
+import { hudБлоки } from './hud-block.js?v=23.91.29-species.1';
+import { parseHUDComplex } from './hud-parser.js?v=23.91.29-species.1';
+import { новыеСверху } from './render/carryover.js?v=23.91.29-species.1';
+import { перевестиМодуль, отобразитьСтроку } from './render/sample-translate.js?v=23.91.29-species.1';
+import { английский, т, строкаТаблицы, ключЯзыкаТаблицы } from './i18n.js?v=23.91.29-species.1';
 // Пример HUD на языке интерфейса: английский — в режиме ENG (i18n.js).
 // Язык из таблицы переводчика: английский пример с переведёнными кусками
 // (render/sample-translate.js), пересобирается при смене языка или файла.
@@ -33,8 +33,8 @@ import { английский, т, строкаТаблицы, ключЯзык�
 // другом (загрузитьПример зовётся перед каждым открытием окна).
 let ПРИМЕР_RU = null, ПРИМЕР_EN = null;
 export async function загрузитьПример() {
-  if (английский()) ПРИМЕР_EN ||= await import('./render/sample-hud-en.js?v=23.91.28-species.1');
-  else ПРИМЕР_RU ||= await import('./render/sample-hud.js?v=23.91.28-species.1');
+  if (английский()) ПРИМЕР_EN ||= await import('./render/sample-hud-en.js?v=23.91.29-species.1');
+  else ПРИМЕР_RU ||= await import('./render/sample-hud.js?v=23.91.29-species.1');
 }
 let примерТаблицы = null, ключПримера = '';
 const пример = () => {
@@ -46,17 +46,17 @@ const пример = () => {
   return примерТаблицы;
 };
 const текстПримера = (s) => (ключЯзыкаТаблицы() ? отобразитьСтроку(s, (к) => строкаТаблицы(к) || к) : s);
-import { задатьПримерСемьи } from './render/conception.js?v=23.91.28-species.1';
-import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.28-species.1';
-import { задатьПримерМета } from './sample-meta.js?v=23.91.28-species.1';
-import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.28-species.1';
-import { привязатьИсторию } from './render/intimacy.js?v=23.91.28-species.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.28-species.1';
-import { собратьРисунок } from './render/lazy-svg.js?v=23.91.28-species.1';
-import { attachHelpMarks } from './help.js?v=23.91.28-species.1';
-import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.28-species.1';
-import { строкаВидаЧата } from './chat-looks.js?v=23.91.28-species.1';
-import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.28-species.1';
+import { задатьПримерСемьи } from './render/conception.js?v=23.91.29-species.1';
+import { задатьПримерЗаметок } from './turn-notes.js?v=23.91.29-species.1';
+import { задатьПримерМета } from './sample-meta.js?v=23.91.29-species.1';
+import { вьючные, вестиВНовостяхВкл, раныВкл } from './render/medieval-life.js?v=23.91.29-species.1';
+import { привязатьИсторию } from './render/intimacy.js?v=23.91.29-species.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.29-species.1';
+import { собратьРисунок } from './render/lazy-svg.js?v=23.91.29-species.1';
+import { attachHelpMarks } from './help.js?v=23.91.29-species.1';
+import { задатьОткрыто, разложитьПодробно, переключитьПодробно, обновитьЗначкиКонтраста } from './customize-detail.js?v=23.91.29-species.1';
+import { строкаВидаЧата } from './chat-looks.js?v=23.91.29-species.1';
+import { подключитьЛёгкостьОкна } from './customize-easy.js?v=23.91.29-species.1';
 
 // Всё нужное из index.js приходит в «основа» (геттеры — значения живые):
 // applyCardUiState, applyThemeColors, getStContextSafe, lastLazyThunks, readCardUiState, renderHUD, saveSettings, РАЗДЕЛИТЕЛИ, РАМКИ_ПОРТРЕТА, УГЛЫ_ШАПКИ, видыМенялись, выбор, перерисоватьКарточкиЧата, путьУзла.
@@ -353,7 +353,7 @@ export function разметкаПанелиТемы() {
             <div class="hud-theme-row" title="Шрифт больших часов в полосе сверху."><label>Шрифт часов:</label>
               <select class="hud-theme-select-input" data-key="fontClock">${makeFontOptions(s.fontClock)}</select>
             </div>
-            <div class="hud-theme-row" title="Размер больших часов в полосе сверху."><label>Размер часов:</label> <div class="hud-theme-flex"><input type="range" class="hud-theme-range-input" data-key="fontSizeClock" min="20" max="60" value="${s.fontSizeClock}"> <span style="font-size:0.8em;opacity:0.7">${s.fontSizeClock}px</span></div></div>
+            <div class="hud-theme-row" title="Размер больших часов в полосе сверху. В свёрнутой полосе часы чуть меньше, но тоже меняются."><label>Размер часов:</label> <div class="hud-theme-flex"><input type="range" class="hud-theme-range-input" data-key="fontSizeClock" min="20" max="60" value="${s.fontSizeClock}"> <span style="font-size:0.8em;opacity:0.7">${s.fontSizeClock}px</span></div></div>
             
             <div class="hud-theme-row" title="Шрифт всего текста карточки."><label>Основной шрифт:</label>
               <select class="hud-theme-select-input" data-key="fontMain">${makeFontOptions(s.fontMain)}</select>
@@ -387,6 +387,7 @@ const пунктыИнтерфейса = () => [
   основа.выбор('iconSet', 'Значки', 'Эмодзи или рисунки: только в свёрнутой шапке или по всей карточке', [['header', 'Рисунки в свёрнутой шапке'], ['emoji', 'Эмодзи везде'], ['svg', 'Рисунки везде']]),
   основа.выбор('iconStyle', 'Рисунок значков', 'Как нарисованы значки. Выбрали рисунок — он включается по всей карточке вместо эмодзи; «по теме» — пиксель в киберпанке, тушь в нуаре и Японии, округлые в каваи', [['auto', 'По теме'], ['line', 'Линия'], ['duotone', 'Два тона'], ['pixel', 'Пиксель'], ['ink', 'Тушь'], ['rounded', 'Округлые']]),
   основа.выбор('containerQueries', 'Узкая карточка', 'Карточка подстраивается под свою ширину, а не только под ширину окна: в узкой колонке чата на большом мониторе выглядит как на телефоне', [['off', 'Как раньше'], ['on', 'По ширине карточки']]),
+  основа.выбор('wideLayout', 'Широкий экран', 'Как стоят блоки, когда чат на компьютере растянут во всю ширину. Окно вкладки тогда тоже выше, по размеру экрана; своё число — «Максимальная высота вкладок» в настройках. На телефоне и в узком чате ничего не меняется', [['rows', 'Широкие блоки, до трёх'], ['columns', 'Узкие колонки, до четырёх'], ['off', 'Как раньше']]),
   основа.выбор('startingStyle', 'Проявление вкладок', 'Плавное проявление средствами браузера вместо анимации (новые Chrome и Edge)', [['off', 'Как раньше'], ['on', 'Новое']]),
   основа.выбор('themeSwitchFade', 'Смена темы', 'Плавное растворение страницы при смене темы', [['off', 'Сразу'], ['on', 'Растворением']]),
   основа.выбор('customDetailMode', 'Окно кастомизации', 'Подробные разделы — за кнопкой «Подробно» или всё сразу, как раньше', [['split', 'Основное + «Подробно»'], ['flat', 'Всё сразу']]),

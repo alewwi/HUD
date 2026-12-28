@@ -1,0 +1,70 @@
+/* TavernOS HUD — широкая карточка на ПК (wide-layout.js, настройка wideLayout).
+   Разделитель — ряд во всю ширину, под ним ряд его раздела. Блоки раздела лежат
+   в одном ряду: --wn колонок, --wx — какая (с нуля), отступ сверху ставит
+   wide-layout.js, поэтому раскрытый блок двигает только тех, что под ним. */
+/* Место блока — только его дело: наследуясь, оно заставляло пересчитывать стили всего внутри. */
+@property --wn { syntax: "*"; inherits: false; }
+@property --wx { syntax: "*"; inherits: false; }
+@property --wr { syntax: "*"; inherits: false; }
+@property --ww { syntax: "*"; inherits: false; }
+.hud-os-card .hud-wide.hud-wide {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: none; grid-auto-rows: auto; grid-auto-flow: row; gap: 0 !important; align-items: start; align-content: start;
+}
+.hud-os-card .hud-wide.hud-wide > * {
+  --ww: calc((100% + 12px) / var(--wn, 1));
+  grid-column: 1 / -1 !important; grid-row: var(--wr, auto) !important; align-self: start; justify-self: start;
+  width: calc(var(--ww) - 12px) !important; min-width: 0; max-width: 100%; height: auto; margin-block-end: 0 !important;
+  box-sizing: border-box;
+}
+.hud-os-card .hud-wide.hud-wide > :is(.hud-wide-top, .hud-wide-end) { width: 100% !important; margin-inline: 0 !important; }
+.hud-os-card .hud-wide.hud-wide > .hud-wide-top { margin-block: 0 12px !important; }
+.hud-os-card .hud-wide.hud-wide > .hud-wide-end { margin-block: 12px 0 !important; }
+.hud-os-card .hud-wide.hud-wide > :is(.hud-cap-more, .hud-memback).hud-wide-end { width: auto !important; justify-self: center; }
+/* Разделитель: воздуха сверху больше, чем до своих блоков, — видно, чей он. */
+.hud-os-card .hud-wide.hud-wide > .hud-group-div { width: 100% !important; margin: 22px 0 10px !important; }
+.hud-os-card .hud-wide.hud-wide > .hud-group-div:first-child { margin-top: 2px !important; }
+.hud-os-card .hud-wide.hud-wide > .hud-group-div.hud-gd-empty { display: none !important; }
+/* «Близость» — разделитель только широкой карточки (render/character.js). */
+.hud-group-div.hud-gd-wide { display: none; }
+:root:is([data-hud-wide="columns"], [data-hud-wide="rows"]) .hud-card-wide .hud-group-div.hud-gd-wide { display: flex; }
+/* Блок в колонке — свой контейнер: узкая колонка берёт раскладку телефона
+   (копии «cq» в css, tests/tools/build-cq.mjs). */
+.hud-os-card .hud-wide > :not(.hud-group-div, .hud-hint-box, .hud-wide-top, .hud-wide-end) { container: hud / inline-size; }
+
+/* Быт: таймеры дел — рядом, а не лентой вбок. */
+.hud-os-card .hud-wide > .hud-life-timers.hud-wide-top {
+  display: grid !important; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); overflow: visible !important; padding-block: 8px 0 !important; -webkit-mask: none; mask: none;
+}
+.hud-os-card .hud-wide > .hud-life-timers.hud-wide-top > * { width: 100% !important; min-width: 0; max-width: none !important; flex: none; }
+/* Гардероб — по человеку в колонке, подсказки по погоде — над своими людьми. */
+.hud-os-card .hud-wide > .hud-life-sec.hud-wide-end { grid-template-columns: repeat(auto-fit, minmax(max(400px, 30%), 1fr)); gap: 12px 16px; align-items: start; }
+.hud-os-card .hud-wide > .hud-life-sec.hud-wide-end > :is(.hud-v-head, .hud-cap-more) { grid-column: 1 / -1; }
+.hud-os-card .hud-wide > .hud-life-sec.hud-wide-end > .hud-life-hint { margin: 0; align-self: stretch; }
+.hud-os-card .hud-wide > .hud-life-sec.hud-wide-end > .hud-life-wardrobe { border-top: 0; padding-top: 0; min-width: 0; container: hud / inline-size; }
+.hud-os-card .hud-wide > .hud-life-sec.hud-wide-end > :nth-child(1 of .hud-life-wardrobe) { grid-column-start: 1; }
+/* Что на обычной карточке листается вбок, здесь — рядами (events.js, is-rows); под «Ещё» уходят ряды, а не край. */
+.hud-os-card .hud-wide .is-rows.is-rows { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) !important; gap: 10px; align-items: start; overflow-x: clip; }
+.hud-os-card .hud-wide .is-rows.is-rows > * { width: auto !important; min-width: 0 !important; max-width: 100% !important; flex: none; }
+.hud-os-card .hud-wide .is-rows > .hud-cap-more { grid-column: 1 / -1; }
+.hud-os-card .hud-wide .hud-v-webs.is-rows.is-rows { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)) !important; gap: 12px; align-items: start; }
+.hud-os-card .hud-wide .hud-life-items.is-rows.is-rows { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px; align-items: start; }
+/* Подписи под столбиками тела и бирки бусин: слово переносится по слогам. */
+.hud-os-card .hud-wide :is(.hud-bs-cell em, .hud-ob-beads .hud-lore-text) { hyphens: auto; }
+
+/* Столбики «Тела» в узкой колонке — по два в ряд: подпись не рвётся посреди слова. */
+@container hud (max-width: 470px) {
+  .hud-os-card .hud-wide .hud-bs-bat .hud-bs-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Питомец один — подробности рядом с фигуркой, а не строкой во весь экран. */
+:root:is([data-hud-wide="columns"], [data-hud-wide="rows"]) .hud-os-card .hud-tama:only-child > .hud-tama-stats { flex: 1 1 380px; }
+:root:is([data-hud-wide="columns"], [data-hud-wide="rows"]) .hud-os-card .hud-tama:only-child > .hud-tama-info { flex: 2 1 620px; }
+/* Перехваты и переписка: сообщение не длиннее удобной строки. */
+:root:is([data-hud-wide="columns"], [data-hud-wide="rows"]) .hud-os-card .hud-phone-chat-area.is-intercept .hud-msg-wrapper { max-width: min(85%, 640px); }
+
+/* Окно вкладки: на широкой карточке — по высоте экрана, а не 300px. Своё число
+   в настройке «Максимальная высота вкладок» (класс hud-tab-h) главнее. */
+:root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not(.hud-tab-h) .hud-os-card.hud-card-wide { --hud-tab-max-height: max(380px, 62vh); }
+:root:is([data-hud-wide="columns"], [data-hud-wide="rows"]) .hud-os-card.hud-card-wide .hud-phone-mockup.intercept-mode { height: auto; max-height: var(--hud-tab-full); }
+:root:is([data-hud-wide="columns"], [data-hud-wide="rows"]) .hud-os-card.hud-card-wide .hud-phone-mockup.intercept-mode .hud-phone-subbody { height: auto; min-height: 0; max-height: calc(var(--hud-tab-full) - 35px); }

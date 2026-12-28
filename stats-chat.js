@@ -11,10 +11,10 @@
 //   раньше. Созданные позже (byChat) сами в него не попадают.
 // Чат не открыт — считаем включёнными все: это пример и подсчёт токенов.
 
-import { settings } from './settings.js?v=23.91.28-species.1';
-import { escapeHtml } from './utils.js?v=23.91.28-species.1';
-import { т } from './i18n.js?v=23.91.28-species.1';
-import { цветСтата, медальСтата, подключитьВыборСтатов } from './custom-stats.js?v=23.91.28-species.1';
+import { settings } from './settings.js?v=23.91.29-species.1';
+import { escapeHtml } from './utils.js?v=23.91.29-species.1';
+import { т } from './i18n.js?v=23.91.29-species.1';
+import { цветСтата, медальСтата, подключитьВыборСтатов } from './custom-stats.js?v=23.91.29-species.1';
 
 export const КЛЮЧ_СТАТОВ = 'tavernosHudStats';
 

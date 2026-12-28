@@ -4,6 +4,25 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.29-species.1 — 2026-12-28
+
+- New: a layout for wide screens. When the chat is stretched on a computer, blocks stand three in a row, and the dividers (Look, Mind, Ties…) run the full width with everything from their section below. Some blocks used to stretch across the whole screen while others were squeezed. It works in character and persona cards, Memory, Daily life, World, the diary, dreams and Companions.
+- New: Customization → Wide screen: “Wide blocks, up to three” (on by default), “Narrow columns, up to four” or “As before”. Nothing changes on a phone or in a narrow chat.
+- New: the metro view in Location becomes a train on a wide screen. Every station is a car, and “you are here” is the front car with a cab and a headlight. Hover over it: the wheels turn, the doors open and light runs along the windows.
+- New: sex is written as a word in Appearance, with a drawing, for characters and for your persona. It used to be a single letter there, plus a separate plate at the very end of the card. That plate is gone.
+- Changed: on a wide card the tab window is taller and follows the screen size. If you set the maximum tab height yourself, your number is used.
+- Changed: blocks on a computer no longer scroll inside themselves; the rest is folded under “More”. An opened block moves only the blocks below it.
+- Changed: the bell with questions and the badge on the tab use the theme colours, the bell swings, and the outline around a question lights up and fades softly. “Surfaced in an argument” has a drawing of its own.
+- Fixed: after you answered a question from the bell, the screen slid down, long lists in “Who knows what” unfolded, and the bell skipped a question. The next question now takes the same place.
+- Fixed: in the verbal duel the rope was pulled the wrong way: the coloured part was longer on the losing side. At 50 to 50 it now says “Evenly matched”.
+- Fixed: the duel understands a score with a comment, and “72 out of 100” or “72/100”. The rope used to disappear, and a number without a name gave the win to the opponent. Names are readable on a light theme again.
+- Fixed: an address in Location is no longer split into three stations: the city, street and house stay together.
+- Fixed: layered Clothing splits a list into separate items and labels them as on the feet, carried, jewellery or not worn. A coat left in a cloakroom is no longer counted as worn.
+- Fixed: a coffee-coloured coat was drawn as a cup, and wristwatches and ankle boots landed in the wrong wardrobe sections.
+- Fixed: “Chekhov's guns” stand in three columns side by side on a computer, and a lone narrow block takes the full width instead of leaving the right half empty.
+- Fixed: terms like “10d” are written in words, a healing wound is labelled as healing instead of fresh, and the name in Weight is shown in full.
+- Fixed: “Clock size” also works on the folded bar.
+
 ## 23.91.28-species.1 — 2026-12-28
 
 - New: a picture in the phone opens full screen: press it in a chat, in Intercepts or in the Gallery. Zoom with two fingers, a double tap, a click or the mouse wheel, and download it with the button at the top. It used to open a small window with a caption. In a chat, press the caption to read it in full.

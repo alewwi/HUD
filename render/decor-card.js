@@ -9,9 +9,9 @@
 // Словари ищут целые слова: «завтрак» — не «завтра», «рубашка» — не рубли.
 // Оформление — css/decor-card.css.
 
-import { ИКОНКИ } from './view-icons.js?v=23.91.28-species.1';
-import { разобратьОблик, ЦВЕТА_ВОЛОС, ТОНА_КОЖИ } from './look.js?v=23.91.28-species.1';
-import { выборЗапасных } from './decor-body.js?v=23.91.28-species.1';
+import { ИКОНКИ } from './view-icons.js?v=23.91.29-species.1';
+import { разобратьОблик, ЦВЕТА_ВОЛОС, ТОНА_КОЖИ } from './look.js?v=23.91.29-species.1';
+import { выборЗапасных } from './decor-body.js?v=23.91.29-species.1';
 
 const ф = (n) => (Math.round(n * 10) / 10).toString();
 let счёт = 0;
@@ -58,6 +58,9 @@ const прядкой = (изгиб, лишний) => '<path class="card" d="M5 3
   + `<g class="lock">${Array.from({ length: 9 }, (_, i) => `<path class="hr h${i % 3}" d="${волосок(i, 9, изгиб)}"/>`).join('')}<path class="hr h1 fly" d="${лишний}"/></g>`
   + '<path class="tape" d="M11.500 5.200L28 3.800L28.600 8.800L12 10.200Z"/><path class="tape-e" d="M12.600 8.800L27.600 7.500"/>';
 const НАБРОСКИ = {
+  // Пол: знак от руки — зеркальце Венеры, щит и копьё Марса.
+  женщина: Ц('M20 4C27 4 30 9 30 14.500C30 21 26 25 20 25C14 25 10 21 10 14.500C10 9 13 4 20 4Z') + Л('M20 4C27 4 30 9 30 14.500C30 21 26 25 20 25C14 25 10 21 10 14.500C10 9 13 4 20.500 4.500', 1) + Л('M20 25.500C20.500 29 19.700 33 20 37M13.500 31C17 30.500 23 31.500 26.500 31', 1) + Ш('M14 18L22 9M18 21L26 12'),
+  мужчина: Ц('M16 14C23 14 27 19 27 25C27 32 22 36 16 36C9 36 5 31 5 25C5 19 9 14 16 14Z') + Л('M16 14C23 14 27 19 27 25C27 32 22 36 16 36C9 36 5 31 5 25C5 19 9 14 16.500 14.500', 1) + Л('M24 17C28 13 31 9 35.500 4.500M27 4.500C30 4.800 33 4 36 4.300C35.600 7.500 36.200 10.500 35.800 13.500', 1) + Ш('M9 28L18 18M14 32L23 22'),
   // Локон: пряди сходятся к кончику.
   прядь: прядкой((t) => 3.4 * Math.sin(t * 4.4) - 1, 'M22 9C27 15 26.500 21 24.500 26C23.800 28 24 30 25.500 32'),
   // Кудри: тугая пружинка.
@@ -111,6 +114,7 @@ const ЦВЕТ_КУДРЕЙ = [
 // Светлые волосы — на тёмном образце, тёмные — на светлом.
 const тёмныйЦвет = (hex) => { const n = parseInt(hex.slice(1), 16); return .2126 * ((n >> 16) / 255) ** 2.2 + .7152 * (((n >> 8) & 255) / 255) ** 2.2 + .0722 * ((n & 255) / 255) ** 2.2 < .13; };
 const ПРИЗНАКИ = [
+  ['женщина', /^(?:женщина|female|woman)$/i], ['мужчина', /^(?:мужчина|male|man)$/i],
   ['родинка', /родинк|родимо|\bmoles?\b|birthmark|beauty mark/i], ['веснушки', /веснуш|freckle/i], ['шрам', /шрам|(?<![а-яё])рубец|рубц|\bscar(?:s|red|ring)?\b/i],
   ['тату', /(?<![а-яё])тату|tattoo/i], ['пирсинг', /пирсинг|серьг|сер[её]жк|сер[её]жек|кольцо в|piercing|\bearring/i], ['очки', /(?<![а-яё])очк(?:и|ах|ов|ами)(?![а-яё])|\b(?:eye)?glasses\b|spectacles/i],
   ['борода', /(?<![а-яё])бород(?!ин|ав)|щетин|(?<![а-яё])ус(?:ы|ами|ики)(?![а-яё])|небрит|\bbeard|stubble|m(?:o)?ustache/i], ['ямочка', /ямочк|dimple/i], ['зуб', /(?<![а-яё])зуб|клык|\bteeth\b|\btooth|\bfangs?\b/i],
@@ -227,6 +231,12 @@ export const ТОННЕЛЬ = '<svg class="tunnel" viewBox="0 0 44 26" aria-hidd
 export const ПЛАТФОРМА = '<svg class="plat" viewBox="0 0 168 74" aria-hidden="true"><path class="cap" d="M4 0H36V5L30 9H10L4 5ZM8 68H32V74H8Z"/><path class="pil" d="M11 9H29V68H11Z"/><path class="pil-l" d="M14 9H17V68H14Z"/>'
   + '<path class="beam" d="M66 16L46 74H100L80 16Z"/><path class="iron" d="M73 74V22M66 74H80M62 14H84"/><path class="bulb" d="M65 14H81L78 21H68Z"/>'
   + '<path class="iron" d="M98 46L96 74M136 46L138 74M98 60H138M96 66H100M134 66H138"/><path class="slat" d="M96 42H138M96 49H138M95 58H139"/><path class="bin" d="M148 52H164L162 74H150Z"/><path class="bin-l" d="M147 52H165M153 57L154 70M159 57L158 70"/></svg>';
+/** Широкий блок: линия лежит, и каждая станция — вагон, вид сбоку (css/decor-card.css). Кузов и окна
+    рисует CSS — вагон тянется под подпись; здесь двери, тележки, а у головного ещё кабина и упор в конце пути. */
+const ТЕЛЕЖКА = '<svg class="bog" viewBox="0 0 66 20"><path class="frame" d="M5 3H61L57 11H42L38 7H28L24 11H9Z"/><g class="wh"><circle cx="16" cy="12.500" r="7"/><path d="M16 7V18M10.500 12.500H21.500"/></g><g class="wh"><circle cx="50" cy="12.500" r="7"/><path d="M50 7V18M44.500 12.500H55.500"/></g></svg>';
+const КАБИНА = '<svg class="cab" viewBox="0 0 74 84"><path class="glass" d="M8 6H38C50 9 61 23 64 40H8Z"/><path class="shine" d="M15 33L28 13M24 33L37 13"/><path class="wiper" d="M60 39L46 20"/><path class="seam" d="M8 48H67M8 48V84"/><circle class="lamp" cx="62" cy="66" r="5.500"/></svg>'
+  + '<svg class="stop" viewBox="0 0 22 40"><path class="leg" d="M17 14L20 40M17 14L9 40"/><path class="bar" d="M2 10H20V20H2Z"/><path class="str" d="M5 20L9 10M11 20L15 10M17 20L20 12.500"/></svg>';
+export const вагон = (головной) => `<i class="wag" aria-hidden="true"><i class="win"></i><i class="door"><b></b><b></b></i>${ТЕЛЕЖКА}${ТЕЛЕЖКА}${головной ? КАБИНА : ''}</i>`;
 export const ВЫХОД ='<span class="exit" aria-hidden="true"><svg viewBox="0 0 66 30"><path class="rods" d="M12 0V7M54 0V7"/><rect class="plate" x="1" y="7" width="64" height="22" rx="3.500"/><path class="edge" d="M3 8.200H63"/><path class="door" d="M9 25V12.500L20 10.500V26.500Z"/><path class="leaf" d="M20 13H24V25H20"/><circle class="knob" cx="17.500" cy="19" r="1"/><path class="go" d="M31 18H48M42 12L48.500 18L42 24"/><circle class="line" cx="57" cy="18" r="3.600"/></svg></span>';
 
 /* =============================== МЫСЛИ =================================== */

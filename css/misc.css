@@ -3180,8 +3180,18 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
   flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 0;
   padding: 5px 12px; border-radius: 12px;
 }
-.hud-scene-widget.is-compact .hud-time-display { font-size: 1.4em !important; }
-.hud-scene-widget.is-compact .hud-date-display { margin-top: 0; font-size: .7em; }
+/* Свёрнутая полоса: часы чуть меньше раскрытых, но «Размер часов» двигает и их. */
+.hud-scene-widget.is-compact .hud-time-display { --c: var(--hud-font-size-clock, 42px); font-size: min(var(--c), max(13px + var(--c) * .35, var(--c) - 16px)) !important; line-height: 1.15; }
+.hud-scene-widget.is-compact .hud-date-display { margin-top: 0; font-size: max(calc(11px * var(--hud-fs, 1)), .7em); text-wrap: balance; }
+/* Место есть — дата одной строкой: погода уступает ширину и переносится сама. */
+@media (min-width: 601px) {
+  .hud-scene-widget.is-compact .hud-scene-time-group { flex: none; max-width: 100%; }
+  .hud-scene-widget.is-compact .hud-scene-weather-group { flex: 1 1 260px; min-width: 0; }
+}
+@media (max-width: 600px) { .hud-scene-widget.is-compact .hud-time-display { font-size: max(17px + var(--c) * .07, var(--c) - 22px) !important; } }
+/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
+@media (min-width: 601px) { @container hud (max-width: 470px) { .hud-scene-widget.is-compact .hud-time-display { font-size: max(17px + var(--c) * .07, var(--c) - 22px) !important; } } }
+/* cq ↑ */
 .hud-scene-widget.is-compact .hud-weather-item { padding: 4px 10px; font-size: .78em; }
 .hud-scene-widget.is-compact .hud-scene-fold { bottom: calc(50% - 13px); }
 .hud-scene-widget.is-compact .hud-scene-fold i { transform: translateY(-2px) rotate(225deg); }
@@ -7776,18 +7786,11 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 /* «КОНТРАЦЕПЦИЯ» с разрядкой .12em не влезала в узкую карточку и рвалась на «…ЦИ / Я». */
 .hud-prot-kicker { letter-spacing: .05em; }
 
-/* На телефоне вложенная прокрутка в строках карточки (отношения, ключ, цели,
+/* Вложенная прокрутка в строках карточки (отношения, ключ, цели,
    NSFW — 140px) без видимой полосы выглядела обрезанным краем: карточка
    и так прокручивается целиком, поэтому списки раскрываем. Длинные (is-capped,
    events.js) — нет: там видно три, остальное листается вниз. */
-@media (max-width: 600px) {
-  .hud-os-card .hud-body .hud-vertical-container:not(.is-capped), .hud-os-card .hud-body .hud-key-list:not(.is-capped) { max-height: none !important; overflow-y: visible !important; }
-}
-/* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
-@media (min-width: 601px) { @container hud (max-width: 470px) {
-  .hud-os-card .hud-body .hud-vertical-container:not(.is-capped), .hud-os-card .hud-body .hud-key-list:not(.is-capped) { max-height: none !important; overflow-y: visible !important; }
-} }
-/* cq ↑ */
+.hud-os-card .hud-body .hud-vertical-container:not(.is-capped, .is-capped-x), .hud-os-card .hud-body .hud-key-list:not(.is-capped, .is-capped-x) { max-height: none !important; overflow-y: visible !important; }
 
 /* На узкой карточке (телефон до ~390px) плитки пульса, дыхания и
    температуры встают столбиком: втроём в ряд подписи и графики не влезали. */
@@ -8001,8 +8004,8 @@ html.hud-pills-plain .hud-os-card .hud-row.kind-alarm .hud-detail-pill { backgro
 /* Вес: своя карточка у каждого, с кривой и шкалой еды к норме. */
 .hud-weight { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 7px; }
 .hud-weight li { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 8px 10px; border-radius: 11px; background: color-mix(in srgb, var(--hud-text-muted, #c3c2b7) 8%, transparent); border: 1px solid color-mix(in srgb, var(--hud-text-muted, #c3c2b7) 16%, transparent); }
-.hud-weight .top { display: flex; align-items: baseline; gap: 6px; }
-.hud-weight .top b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(12.5px * var(--hud-fs, 1)); }
+.hud-weight .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.hud-weight .top b { flex: 1 1 0; min-width: min-content; line-height: 1.25; font-size: calc(12.5px * var(--hud-fs, 1)); }
 .hud-weight .kg { flex: none; font-size: calc(17px * var(--hud-fs, 1)); font-weight: 600; }
 .hud-weight .kg small { font-size: calc(10.5px * var(--hud-fs, 1)); font-weight: 400; }
 .hud-weight .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; }
@@ -8734,31 +8737,42 @@ button.hud-sum-restore.is-missing { color: var(--hud-muted-text, #9a95a6); text-
 .hud-phone-app > span.has-pi > :not(svg.hud-pi):not(.hud-unread-badge) { display: none; }
 .hud-phone-app > span > svg.hud-pi { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .4)); }
 
-/* Значок «ждёт вашего ответа»: на вкладке и в шапке свёрнутой карточки. Цвет один
-   на все темы: это сигнал, а не оформление. */
+/* Значок «ждёт вашего ответа»: на вкладке и в шапке свёрнутой карточки. Тон — от
+   акцента темы, а светлота и сочность свои: белая цифра читается на любой теме. */
 .hud-tab-attn, .hud-os-attn {
   display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
   min-width: 16px; height: 16px; padding: 0 4px; margin-left: 5px; border-radius: 999px;
   font-size: calc(10px * var(--hud-fs, 1)); font-weight: 700; font-style: normal; line-height: 1; letter-spacing: 0;
   font-variant-numeric: tabular-nums; vertical-align: middle;
-  color: #fff; background: #d0313a; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25);
+  --at-hi: color-mix(in srgb, var(--hud-accent, #b8567a) 62%, #2a1a26); --at-lo: color-mix(in srgb, var(--hud-accent, #b8567a) 44%, #1d121b);
+  color: #fff; background: linear-gradient(165deg, var(--at-hi), var(--at-lo));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 0 0 1px color-mix(in srgb, var(--hud-accent, #b8567a) 55%, transparent);
+}
+@supports (color: oklch(from red l c h)) {
+  .hud-tab-attn, .hud-os-attn { --at-hi: oklch(from var(--hud-accent, #b8567a) .53 min(c, .125) h); --at-lo: oklch(from var(--hud-accent, #b8567a) .4 min(c, .11) h); }
 }
 .hud-os-attn { gap: 3px; height: 18px; padding: 0 6px; margin: 0; flex: none; pointer-events: auto; cursor: pointer; border: 0; }
 @media (pointer: coarse) {
   .hud-os-attn { min-width: 32px; min-height: 28px; touch-action: manipulation; }
 }
-.hud-os-attn svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hud-os-attn svg { width: 13px; height: 13px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform-origin: 50% 12%; }
+.hud-os-attn .hud-bell-dome { fill: rgba(255, 255, 255, .2); transform-origin: 12px 3px; }
+.hud-bell-tongue { transform-origin: 12px 8px; }
 .hud-side-jump > .hud-tab-attn { flex: none; overflow: visible; color: #fff; font-weight: 700; }
-/* Пульсирует только под курсором (вкладка, шапка) или по касанию (fx-tap, events.js);
-   в покое стоит, ушла мышь — замирает на месте. */
+/* Колокол качается, язычок отстаёт; значок вкладки мягко наливается светом. Только под
+   курсором (вкладка, шапка) или по касанию (fx-tap, events.js); ушла мышь — замирает на месте. */
 @media (prefers-reduced-motion: no-preference) {
-  .hud-tab-attn, .hud-os-attn { animation: hud-attn-pulse 1.6s ease-in-out 3; animation-play-state: paused; }
-  :is(.hud-tab, .hud-os-topbar, .hud-side-jump).fx-tap :is(.hud-tab-attn, .hud-os-attn) { animation-play-state: running; }
+  .hud-tab-attn { animation: hud-attn-glow 2.4s ease-in-out infinite; animation-play-state: paused; }
+  .hud-bell-dome { animation: hud-bell-swing 2.6s ease-in-out infinite; animation-play-state: paused; }
+  .hud-bell-tongue { animation: hud-bell-tongue 2.6s ease-in-out infinite; animation-play-state: paused; }
+  :is(.hud-tab, .hud-os-topbar, .hud-side-jump).fx-tap :is(.hud-tab-attn, .hud-bell-dome, .hud-bell-tongue) { animation-play-state: running; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  :is(.hud-tab, .hud-os-topbar, .hud-side-jump):hover :is(.hud-tab-attn, .hud-os-attn) { animation-play-state: running; }
+  :is(.hud-tab, .hud-os-topbar, .hud-side-jump):hover :is(.hud-tab-attn, .hud-bell-dome, .hud-bell-tongue) { animation-play-state: running; }
 }
-@keyframes hud-attn-pulse { 50% { transform: scale(1.18); } }
+@keyframes hud-attn-glow { 50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 1px color-mix(in srgb, var(--hud-accent, #b8567a) 80%, transparent), 0 0 9px 1px color-mix(in srgb, var(--hud-accent, #b8567a) 60%, transparent); } }
+@keyframes hud-bell-swing { 0%, 62%, 100% { transform: none; } 10% { transform: rotate(13deg); } 24% { transform: rotate(-11deg); } 37% { transform: rotate(7deg); } 50% { transform: rotate(-3deg); } }
+@keyframes hud-bell-tongue { 0%, 70%, 100% { transform: none; } 16% { transform: rotate(-16deg); } 30% { transform: rotate(14deg); } 44% { transform: rotate(-8deg); } 57% { transform: rotate(4deg); } }
 
 /* Напоминание о близости: тихая строка, только для игрока. */
 .hud-rest-hint {
@@ -9193,13 +9207,17 @@ html.hud-scheme-light .hud-mw-know.is-guess { --kn: #8f6a14; }
     background-color: color-mix(in srgb, rgb(from var(--hud-header-bg) r g b / 1) var(--hud-header-a, 100%), var(--hud-card-solid, #17151b)) !important;
   }
 }
-.hud-os-card .hud-attn-focus, .hud-os-attn:focus-visible {
-  outline: 3px solid #f34c62 !important; outline-offset: 3px;
-  box-shadow: 0 0 0 7px rgba(243,76,98,.21) !important;
+/* Запись, к которой привёл колокольчик: тонкий контур в тоне темы и мягкий свет.
+   Без !important — цвет контура и свет ведёт анимация из events.js. */
+.hud-os-card .hud-attn-focus.hud-attn-focus.hud-attn-focus, .hud-os-card .hud-os-attn.hud-os-attn:focus-visible {
+  --land: color-mix(in srgb, var(--hud-accent, #d98aa4) 62%, #fff);
+  outline: 2px solid var(--land); outline-offset: 3px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--land) 16%, transparent), 0 0 26px 2px color-mix(in srgb, var(--land) 34%, transparent);
 }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light) .hud-os-card :is(.hud-attn-focus.hud-attn-focus.hud-attn-focus, .hud-os-attn.hud-os-attn:focus-visible) { --land: color-mix(in srgb, var(--hud-accent, #b8567a) 78%, #1c1016); }
 /* В списке рамка — внутрь: снаружи её срезает край списка. */
-.hud-os-card :is(.is-capped, .is-capped-x, .hud-tst-list) .hud-attn-focus {
-  outline-offset: -2px !important; box-shadow: 0 0 14px 2px rgba(243,76,98,.34) !important;
+.hud-os-card :is(.is-capped, .is-capped-x, .hud-tst-list) .hud-attn-focus.hud-attn-focus.hud-attn-focus {
+  outline-offset: -2px; box-shadow: inset 0 0 18px 1px color-mix(in srgb, var(--land) 34%, transparent);
 }
 .hud-os-card.hud-edit-mode .hud-header .hud-ava-in > :is(.hud-avatar,.hud-avatar-placeholder) {
   cursor: pointer; pointer-events: auto; outline: 2px dashed var(--hud-accent, #da9c44); outline-offset: 3px;
