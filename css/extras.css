@@ -477,7 +477,7 @@
 .hud-pet2-bond path { fill: rgba(255,255,255,.18); }
 .hud-pet2-bond path.on { fill: var(--p); }
 .hud-pet2-tiles { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 14px 0; }
-.hud-pet2-tile { flex: 1 1 112px; padding: 8px 9px; border-radius: 12px; background: var(--hud-nest, rgba(0,0,0,.16)); border: 1px solid color-mix(in srgb, var(--p) 22%, transparent); min-width: 0; }
+.hud-pet2-tile { flex: 1 1 calc(112px * var(--hud-fs, 1)); padding: 8px 9px; border-radius: 12px; background: var(--hud-nest, rgba(0,0,0,.16)); border: 1px solid color-mix(in srgb, var(--p) 22%, transparent); min-width: 0; }
 /* Подпись переносится словами, значок остаётся в её начале: «Любимое лакомство» в узкой плитке. */
 .hud-pet2-tile span { display: block; font-size: .56em; font-weight: 800; letter-spacing: .04em; line-height: 1.35; text-transform: uppercase; opacity: 1; color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690)); }
 .hud-pet2-tile svg { display: inline-block; width: 13px; height: 13px; margin-right: 4px; vertical-align: -3px; color: var(--p); }
