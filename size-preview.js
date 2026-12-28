@@ -9,10 +9,10 @@
 // виден, и убирается, когда его закрыли или пролистали.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.91.32';
-import { escapeHtml } from './utils.js?v=23.91.32';
-import { т } from './i18n.js?v=23.91.32';
-import { КРАЙ } from './phone-width.js?v=23.91.32';
+import { settings } from './settings.js?v=23.91.33';
+import { escapeHtml } from './utils.js?v=23.91.33';
+import { т } from './i18n.js?v=23.91.33';
+import { КРАЙ } from './phone-width.js?v=23.91.33';
 
 const тэ = (s) => escapeHtml(т(s));
 
@@ -84,6 +84,33 @@ function чатИгрока() {
   return { шрифт, телефон, поля: { узкая: поля(лево, право), широкая: поля(Math.min(лево, о.left + КРАЙ), Math.max(право, о.right - КРАЙ)) } };
 }
 
+// Текст меняем в готовом узле: новый узел внутри панели заставлял браузер заново
+// разбирать стили всего раздела вместе с карточкой, на каждом шаге ползунка.
+function написать(узел, слова) {
+  if (!узел) return;
+  const т0 = узел.firstChild, с = String(слова);
+  if (т0 && т0.nodeType === 3 && !т0.nextSibling) { if (т0.data !== с) т0.data = с; } else узел.textContent = с;
+}
+function стиль(эл, имя, v) { if (эл.style.getPropertyValue(имя) !== v) { if (v) эл.style.setProperty(имя, v, 'important'); else эл.style.removeProperty(имя); } }
+
+// Два пробных правила в своей таблице стилей: меняем в них только числа.
+const пробные = {
+  правила: null,
+  поставить(имя, свойства) {
+    if (!this.правила) {
+      const лист = document.createElement('style');
+      лист.textContent = ['is-box', 'is-screen'].map(и => `.hud-sz.hud-sz.hud-sz .hud-sz-${и}.hud-sz-${и} {}`).join('\n');
+      document.head.append(лист);
+      this.правила = { 'is-box': лист.sheet.cssRules[0].style, 'is-screen': лист.sheet.cssRules[1].style };
+    }
+    for (const п of ['height', 'max-height', 'min-height']) {
+      const с = this.правила[имя], v = свойства[п] || '';
+      if (с.getPropertyValue(п) === v) continue;
+      if (v) с.setProperty(п, v, 'important'); else с.removeProperty(п);
+    }
+  },
+};
+
 const живые = new WeakSet();
 /** Подключить к готовой панели. связь.пример(вкладки) → Promise<{ html } | null>. */
 export function подключитьПревью(корень, связь) {
@@ -92,7 +119,7 @@ export function подключитьПревью(корень, связь) {
   живые.add(блок);
   const раздел = блок.closest('details');
   let где = сТелефона() ? 'phone' : 'pc', что = где === 'phone' ? 'width' : 'tabs';
-  let карта = null, масштаб = 1, экран = null, номер = 0, пора = 0, кадр = 0, проба = null;
+  let карта = null, масштаб = 1, экран = null, номер = 0, пора = 0, кадр = 0, проба = null, одета = false, сами = false;
 
   const поле = (к) => корень.querySelector('#' + ЧТО[к].поле);
   const полеШирины = () => корень.querySelector('#hud-phone-card-width');
@@ -149,7 +176,7 @@ export function подключитьПревью(корень, связь) {
       место.innerHTML = `<div class="hud-sz-quick" role="group" aria-label="${тэ('Ширина HUD на телефоне')}">
           <button type="button" class="hud-set-chipbtn" data-sz-width="full" aria-pressed="${з === 'full'}">${тэ('во весь экран')}</button>
           <button type="button" class="hud-set-chipbtn" data-sz-width="text" aria-pressed="${з !== 'full'}">${тэ('как текст сообщения')}</button></div>
-        <div class="hud-sz-facts" role="status"></div>`;
+        <div class="hud-sz-facts" role="status"><p>${тэ('Занимает ширины экрана')}: <b>0%</b></p></div>`;
       return;
     }
     const к = ключ(), ч = ЧТО[к];
@@ -159,7 +186,8 @@ export function подключитьПревью(корень, связь) {
         <button type="button" class="hud-set-chipbtn" data-sz-set="0">${тэ('Стандартная')}</button>
         <button type="button" class="hud-set-chipbtn" data-sz-set="half">${тэ('Пол-экрана')}</button>
         <button type="button" class="hud-set-chipbtn" data-sz-set="fit">${тэ('Почти весь экран')}</button></div>
-      <div class="hud-sz-facts" role="status"></div>`;
+      <div class="hud-sz-facts" role="status"><p>${тэ('Занимает экрана')}: <b>0%</b></p><p>${тэ('Строк чата рядом')}: <b>0</b></p><p class="hud-sz-verdict">${тэ(ВЫВОДЫ.удобно)}</p>
+        <p class="hud-sz-verdict is-low" data-sz-memory hidden>${тэ('Память отличается от остальных вкладок: у неё своя высота. 0 в поле ниже — снова одинаковые')}</p></div>`;
   }
 
   const коробка = () => {
@@ -169,6 +197,44 @@ export function подключитьПревью(корень, связь) {
   };
   const добавка = () => (/^(tabs|memory)$/.test(ключ()) ? 60 : 0);
 
+  // Оформление карточки, как в чате: цвета, шрифт, поля, высота телефона по полям панели.
+  function одеть(дев) {
+    // Панель настроек красит себя своими оттенками (settings-friendly.css): карточке возвращаем цвета чата.
+    const корень = getComputedStyle(document.documentElement), чатТемы = чатИгрока();
+    const цвета = СВОИ_У_ПАНЕЛИ.map(п => [п, корень.getPropertyValue(п).trim() || 'initial']);
+    for (const [п, v] of цвета) if (дев.style.getPropertyValue(п) !== v) дев.style.setProperty(п, v);
+    const т_ = карта.querySelector('.hud-phone-emulator'), кт = ключТелефона(), вт = (вГраницах(поле(кт)?.value, ЧТО[кт]) || ЧТО[кт].стандарт) + 'px';
+    if (т_ && т_.style.getPropertyValue('--hud-ph') !== вт) т_.style.setProperty('--hud-ph', вт);
+    const широкая = где === 'phone' && (полеШирины()?.value || 'full') === 'full';
+    блок.classList.toggle('is-full', широкая);
+    const место = блок.querySelector('.hud-sz-card');
+    for (const [имя, v] of Object.entries(чатТемы?.шрифт || {})) стиль(место, имя, v);
+    // Поля верны только для того экрана, на котором их меряли.
+    const поля = чатТемы?.поля && чатТемы.телефон === (где === 'phone') ? чатТемы.поля[широкая ? 'широкая' : 'узкая'] : null;
+    стиль(место, 'padding', поля ? `0px ${поля[1]}px 0px ${поля[0]}px` : '');
+    одета = true;
+  }
+  // Высота, которую примеряют, — отдельным правилом на сам блок. Переменная на карточке
+  // меняла стиль всем её узлам, а атрибут style на вкладке — всем, у кого он тоже есть:
+  // ползунок шёл рывками. Записанную высоту карточка берёт с :root, как в чате: её ставит
+  // applyThemeColors, когда поле сохранилось.
+  function примерка() {
+    const к = ключ(), v = проба && проба.к === к ? проба.v || ЧТО[к].стандарт || 300 : 0;
+    const вкладка = /^(tabs|memory)$/.test(к), в = v + 60;
+    пробные.поставить('is-box', !v ? {} : вкладка
+      ? { 'max-height': в + 'px', 'min-height': (экран.в >= в ? в : Math.min(в, 360)) + 'px' }
+      : { 'min-height': `calc(${v}px + 2 * var(--hud-phone-frame-w, 9px))` });
+    пробные.поставить('is-screen', v && !вкладка ? { height: v + 'px', 'min-height': v + 'px' } : {});
+  }
+  // Метки для пробных правил — на блоке открытой вкладки, ставим один раз при выборе.
+  function пометить() {
+    карта.querySelectorAll('.hud-sz-is-box, .hud-sz-is-screen').forEach(э => э.classList.remove('hud-sz-is-box', 'hud-sz-is-screen'));
+    if (что === 'width') return;
+    const эл = коробка();
+    эл?.classList.add('hud-sz-is-box');
+    if (что === 'phone') эл?.querySelectorAll('.hud-phone-unlocked, .hud-phone-lockscreen').forEach(э => э.classList.add('hud-sz-is-screen'));
+  }
+
   function показать() {
     cancelAnimationFrame(кадр);
     кадр = requestAnimationFrame(нарисовать);
@@ -176,31 +242,21 @@ export function подключитьПревью(корень, связь) {
   function нарисовать() {
     const дев = блок.querySelector('.hud-sz-dev');
     if (!дев || !карта || !блок.clientWidth) return;
-    // Панель настроек красит себя своими оттенками (settings-friendly.css): карточке возвращаем цвета чата.
-    const корень = getComputedStyle(document.documentElement);
-    for (const п of СВОИ_У_ПАНЕЛИ) дев.style.setProperty(п, корень.getPropertyValue(п).trim() || 'initial');
-    // Высоты — на самой карточке, пока значение только примеряют; ноль — как решит CSS.
-    for (const к of ['tabs', 'memory']) { const v = сейчас(к); if (v) карта.style.setProperty(ЧТО[к].перем, v + 'px'); else карта.style.removeProperty(ЧТО[к].перем); }
-    if (!сейчас('memory') && сейчас('tabs')) карта.style.setProperty('--hud-memory-max-height', сейчас('tabs') + 'px');
-    const т_ = карта.querySelector('.hud-phone-emulator'), кт = ключТелефона();
-    if (т_) т_.style.setProperty('--hud-ph', (сейчас(кт) || ЧТО[кт].стандарт) + 'px');
-    const широкая = где === 'phone' && (полеШирины()?.value || 'full') === 'full';
-    блок.classList.toggle('is-full', широкая);
-    const место = блок.querySelector('.hud-sz-card'), чатТемы = чатИгрока();
-    for (const [имя, v] of Object.entries(чатТемы?.шрифт || {})) место.style.setProperty(имя, v, 'important');
-    // Поля верны только для того экрана, на котором их меряли.
-    const поля = чатТемы?.поля && чатТемы.телефон === (где === 'phone') ? чатТемы.поля[широкая ? 'широкая' : 'узкая'] : null;
-    if (поля) место.style.setProperty('padding', `0 ${поля[1]}px 0 ${поля[0]}px`, 'important'); else место.style.removeProperty('padding');
+    // Пока тянут, меняется только высота: цвета, шрифт и поля уже стоят.
+    if (!проба || !одета) одеть(дев);
+    примерка();
     const эл = коробка();
     if (!эл) return;
     // Прямоугольники — в пикселях экрана игрока; делим на масштаб.
     const чат = блок.querySelector('.hud-sz-chat'), вид = блок.querySelector('.hud-sz-view');
     const ч = чат.getBoundingClientRect(), р = эл.getBoundingClientRect(), м = карта.getBoundingClientRect();
-    const px = (x) => x / масштаб, окно = экран.в - ВЕРХ - НИЗ;
+    const px = (x) => x / масштаб, окно = экран.в - ВЕРХ - НИЗ, левоВида = вид.getBoundingClientRect().left;
     const верх = px(р.top - ч.top), высота = px(р.height), // Ширину сравнивают с текстом и аватаркой: над карточкой оставляем кусок сообщения.
-      сдвиг = что === 'width' ? Math.max(0, px(м.top - ч.top) - 170) : прокрутка({ верх, низ: верх + высота, низКарты: px(м.bottom - ч.top), окно });
-    чат.style.transform = `translateY(${-сдвиг}px)`;
-    линейка({ верх: ВЕРХ + верх - сдвиг, высота, лево: px(м.left - вид.getBoundingClientRect().left), ширина: px(м.width), картаСверху: ВЕРХ + px(м.top - ч.top) - сдвиг });
+      надо = что === 'width' ? Math.max(0, px(м.top - ч.top) - 170) : прокрутка({ верх, низ: верх + высота, низКарты: px(м.bottom - ч.top), окно });
+    // Прокрутка, а не transform: стилей она не трогает. Дальше конца не уходит.
+    вид.scrollTop = надо;
+    const сдвиг = вид.scrollTop;
+    линейка({ верх: ВЕРХ + верх - сдвиг, высота, лево: px(м.left - левоВида), ширина: px(м.width), картаСверху: ВЕРХ + px(м.top - ч.top) - сдвиг });
     слова({ эл, высота, окно, ширина: px(м.width) });
   }
 
@@ -212,7 +268,7 @@ export function подключитьПревью(корень, связь) {
     if (вбок) {
       const у = Math.max(ВЕРХ + 4, картаСверху - 7);
       л.style.cssText = `left:${лево * масштаб}px;width:${ширина * масштаб}px;top:${у * масштаб}px`;
-      л.firstElementChild.textContent = Math.round(ширина) + ' px';
+      написать(л.firstElementChild, Math.round(ширина) + ' px');
       return;
     }
     const низ = Math.min(верх + высота, низОкна), сверху = Math.max(ВЕРХ, верх);
@@ -225,7 +281,7 @@ export function подключитьПревью(корень, связь) {
     const место = блок.querySelector('.hud-sz-facts');
     if (что === 'width') {
       const доля = Math.round(ширина / экран.ш * 100);
-      место.innerHTML = `<p>${тэ('Занимает ширины экрана')}: <b>${доля}%</b></p>`;
+      написать(место.querySelector('b'), доля + '%');
       return;
     }
     const к = ключ(), v = сейчас(к);
@@ -235,11 +291,15 @@ export function подключитьПревью(корень, связь) {
     if (Number(ползунок.max) < число) ползунок.max = String(число);
     if (!проба || !проба.ползунок) ползунок.value = String(число);
     // На линейке — то же число, что в поле: рамку телефона и шапку вкладки CSS добавляет сам.
-    вышло.textContent = блок.querySelector('.hud-sz-ruler > span').textContent = число + ' px';
+    написать(вышло, число + ' px'); написать(блок.querySelector('.hud-sz-ruler > span'), число + ' px');
     const стандарт = блок.querySelector('[data-sz-set="0"]');
-    стандарт.setAttribute('aria-pressed', String(!v));
-    место.innerHTML = `<p>${тэ('Занимает экрана')}: <b>${о.доля}%</b></p><p>${тэ('Строк чата рядом')}: <b>${о.строк}</b></p><p class="hud-sz-verdict is-${{ много: 'much', мало: 'low' }[о.итог] || 'ok'}">${тэ(ВЫВОДЫ[о.итог])}</p>`
-      + (к === 'memory' && v && v !== сейчас('tabs') ? `<p class="hud-sz-verdict is-low">${тэ('Память отличается от остальных вкладок: у неё своя высота. 0 в поле ниже — снова одинаковые')}</p>` : '');
+    if (стандарт.getAttribute('aria-pressed') !== String(!v)) стандарт.setAttribute('aria-pressed', String(!v));
+    const [доля, строк] = место.querySelectorAll('b'), итог = место.querySelector('.hud-sz-verdict'), отличие = место.querySelector('[data-sz-memory]');
+    написать(доля, о.доля + '%'); написать(строк, о.строк); написать(итог, т(ВЫВОДЫ[о.итог]));
+    const цвет = 'hud-sz-verdict is-' + ({ много: 'much', мало: 'low' }[о.итог] || 'ok');
+    if (итог.className !== цвет) итог.className = цвет;
+    const своя = к === 'memory' && !!v && v !== сейчас('tabs');
+    if (отличие.hidden === своя) отличие.hidden = !своя;
   }
 
   // Записываем через само поле панели: проверка границ, сохранение и применение — там.
@@ -248,7 +308,9 @@ export function подключитьПревью(корень, связь) {
     проба = null;
     if (!п) return;
     п.value = String(v);
-    п.dispatchEvent(new Event('change', { bubbles: true }));
+    // Поле «узкого экрана» ведёт и узкая карточка на ПК: своя запись экран примера не меняет.
+    сами = true;
+    try { п.dispatchEvent(new Event('change', { bubbles: true })); } finally { сами = false; }
     показать();
   }
   function примерить(v, ползунок = false) { const к = ключ(); проба = { к, v: вГраницах(v, ЧТО[к]), ползунок }; показать(); }
@@ -259,10 +321,11 @@ export function подключитьПревью(корень, связь) {
     let есть = false;
     for (const в of карта.querySelectorAll('.hud-tab-content')) { const та = в.dataset.szTab === нужна; в.classList.toggle('active', та); есть ||= та; }
     карта.querySelectorAll('.hud-tabs-header .hud-tab').forEach(я => я.classList.toggle('active', я.dataset.szTab === нужна));
+    пометить();
     return есть;
   }
   function выбрать(новое) {
-    что = новое; проба = null;
+    что = новое; проба = null; одета = false;
     блок.querySelectorAll('[data-sz-what]').forEach(б => б.setAttribute('aria-pressed', String(б.dataset.szWhat === что)));
     открытьВкладку();
     собратьРучки();
@@ -291,7 +354,7 @@ export function подключитьПревью(корень, связь) {
     // Списки сворачиваются и блоки раскладываются следом (events.js, wide-layout.js).
     for (const мс of [250, 700]) setTimeout(() => { if (мой === номер) показать(); }, мс);
   }
-  function убрать() { номер++; карта = null; проба = null; блок.replaceChildren(); }
+  function убрать() { номер++; карта = null; проба = null; одета = false; блок.replaceChildren(); }
 
   // Виден раздел — собираем; закрыт или давно за краем — убираем.
   let виден = false;
@@ -330,6 +393,22 @@ export function подключитьПревью(корень, связь) {
   блок.addEventListener('input', (e) => { if (e.target.matches('.hud-sz-range input')) { e.stopPropagation(); примерить(e.target.value, true); } });
   блок.addEventListener('change', (e) => { if (e.target.matches('.hud-sz-range input')) { e.stopPropagation(); записать(e.target.value); } });
 
+  // Касание ползунка на телефоне не забирает фокус: он остаётся в поле сообщения, и браузер
+  // подтягивает страницу туда (клавиатура, половина экрана). Пока палец на ползунке или
+  // ручке и чуть после, фокус держим здесь; ткнули в другое место — отпускаем.
+  let держим = 0;
+  const сюда = () => блок.querySelector('.hud-sz-range input')?.focus({ preventScroll: true });
+  const поймать = (e) => { if (!блок.contains(e.target) && e.target.matches?.('input, textarea, [contenteditable]')) сюда(); };
+  const отпуститьФокус = () => { clearTimeout(держим); document.removeEventListener('focusin', поймать, true); document.removeEventListener('pointerdown', отпуститьФокус, true); };
+  блок.addEventListener('pointerdown', (e) => {
+    if (!e.target.closest('.hud-sz-range input, .hud-sz-grip')) return;
+    отпуститьФокус();
+    сюда();
+    document.addEventListener('focusin', поймать, true);
+    document.addEventListener('pointerdown', отпуститьФокус, true);
+  });
+  for (const событие of ['pointerup', 'pointercancel']) блок.addEventListener(событие, () => { clearTimeout(держим); держим = setTimeout(отпуститьФокус, 800); });
+
   // Край вкладки — за ручку.
   let тянем = null;
   блок.addEventListener('pointerdown', (e) => {
@@ -355,6 +434,7 @@ export function подключитьПревью(корень, связь) {
   // Поля с числами: взялись за поле — превью показывает его; печатают — меняется сразу.
   const чьё = (п) => (п?.id === 'hud-phone-card-width' ? 'width' : Object.keys(ЧТО).find(к => ЧТО[к].поле && ЧТО[к].поле === п?.id));
   const кПолю = (e) => {
+    if (сами) return;
     const к = чьё(e.target);
     if (!к || !карта) return;
     const вид = к === 'narrow' ? 'phone' : к;

@@ -65,6 +65,14 @@ const панель = читать('settings-ui.js'), раздел = панель
 проверить('новые карточки раздвигаются', /раздвинуть\(у\)/.test(читать('events.js')));
 const css = читать('css/wide.css');
 проверить('стили только под включённой настройкой, кнопку панели сбоку не трогаем', !/^#chat[^\n]*hud-mes-full/m.test(css) && /:root\.hud-mes-full-on #chat \.mes\.hud-mes-full :is\(\.hud-os-card:not\(\.hud-side-stub\)/.test(css));
+// На широкой карточке телефона (295–430px) четыре кольца «Быта» в ряд не помещались, «Свежесть» срезалась.
+проверить('«Быт»: кольца на телефоне по два в ряд', /@container \(max-width: 460px\) \{\s*\.hud-life \.hud-life-gauges\.is-rings \{ grid-auto-flow: row; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/.test(читать('css/decor-life.css')));
+// «Близнецы» в карточке гороскопа рвались пополам: место уступает созвездие, а не слово.
+проверить('гороскоп: название знака не рвётся', /\.hud-horo-sign span \{ min-width: 0; overflow-wrap: break-word; hyphens: none; \}/.test(читать('css/decor-world.css')) && /grid-template-columns: minmax\(min-content, 1fr\) minmax\(0, 78px\)/.test(читать('css/decor-world.css')));
+проверить('«Быт»: нечётное кольцо стоит посередине', /\.is-rings \.hud-life-gauge:last-child:nth-child\(odd\) \{ grid-column: 1 \/ -1; \}/.test(читать('css/decor-life.css')));
+проверить('тайны: две колонки, только если имена помещаются', /\.hud-secret-cols \{ grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, calc\(112px \* var\(--hud-fs, 1\)\)\), 1fr\)\); \}/.test(читать('css/base.css')));
+проверить('билет афиши: корешок и вырезы растут вместе со шрифтом', (читать('css/misc.css').match(/circle 7px at var\(--st\)/g) || []).length === 4 && !/circle \dpx at \d+px/.test(читать('css/misc.css') + читать('css/compact.css')));
+проверить('билет афиши: под штамп место по размеру шрифта', /\.hud-afisha-main \{[^}]*padding: 9px 12px calc\(9px \+ 12px \* var\(--hud-fs, 1\)\)/.test(читать('css/misc.css')));
 const { повод } = await import(pathToFileURL(path.join(КОРЕНЬ, 'settings-friendly.js')).href).catch(() => ({}));
 if (повод) for (const з of ['узкий hud', 'как сделать худ шире', 'HUD пошире', 'wider hud']) проверить(`поиск понимает «${з}»`, повод(з)?.ids[0] === 'hud-phone-card-width', J(повод(з)));
 if (повод) for (const з of ['расширение', 'загрузка', 'разгрузить чат']) проверить(`«${з}» — не про ширину`, повод(з)?.ids[0] !== 'hud-phone-card-width');

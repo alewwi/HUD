@@ -43,6 +43,17 @@ for (const [имя, ч] of Object.entries(ЧТО)) {
   проверить(`цвета панели не протекают в миниатюру (${new Set(своё).size})`, своё.length > 0 && !мимо.length, мимо.join(' '));
 }
 
+// Ползунок не тормозит: пока тянут, меняются только числа в двух пробных правилах и сам
+// текст подписей. Переменная на карточке или innerHTML — полный пересчёт стилей на каждом шаге.
+{
+  const код = читать('size-preview.js'), кусок = (имя) => (код.match(new RegExp(`\\n  function ${имя}\\([\\s\\S]*?\\n  \\}`)) || [''])[0];
+  const шаг = кусок('нарисовать') + кусок('примерка') + кусок('слова') + кусок('линейка');
+  проверить('шаг ползунка: ни innerHTML, ни textContent, ни переменных на карточке', ['нарисовать', 'примерка', 'слова', 'линейка'].every(и => кусок(и)) && !/innerHTML|textContent|setProperty|\.style\.transform/.test(шаг));
+  проверить('оформление карточки во время примерки не трогаем', /if \(!проба \|\| !одета\) одеть\(дев\);/.test(шаг));
+  проверить('палец на ползунке: фокус не уходит в поле сообщения', /addEventListener\('focusin', поймать, true\)/.test(код) && /focus\(\{ preventScroll: true \}\)/.test(код) && /removeEventListener\('focusin', поймать, true\)/.test(код));
+}
+проверить('«Не знает», пазл: картинка сверху, список во всю ширину', /\.hud-vp-puzzle \{ display: grid; grid-template-columns: minmax\(0, 1fr\)/.test(читать('css/views-plus.css')) && /\.hud-vp-puzzle-side \{ justify-self: stretch/.test(читать('css/views-plus.css')));
+
 // Одна высота у вкладок.
 const база = читать('css/base.css');
 const добор = (база.match(/\.hud-tab-content > :is\(([^)]*)\) \{[^}]*min-height: var\(--hud-tab-min\)/) || [])[1] || '';

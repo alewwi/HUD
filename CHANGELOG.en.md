@@ -4,6 +4,17 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.33 — 2026-12-29
+
+- Fixed: “📏 HUD width and height” no longer lags. The slider and the edge of the example move smoothly, 8–10 times faster than before.
+- Fixed: on a phone the page no longer jumps to the message box or opens the keyboard while you move the height slider.
+- Changed: the puzzle view of “Doesn't know” has the picture on top, and the list takes the whole width of the card.
+- Fixed: on a phone the four rings in Daily life did not fit in a row and Freshness was cut off on the right. They now stand two per row.
+- Fixed: in the daily horoscope the name of the sign is no longer torn in half. The word stays whole and the constellation next to it gets a little smaller.
+- Fixed: in Memory on a wide screen the names in the “In the know” and “In the dark” columns are not cut off. When two columns are too tight, they go one under the other.
+- Fixed: on event tickets long kinds such as Exhibition and Festival fit on the stub with a large font too, and “ADMIT ONE” no longer runs over the date.
+- Fixed: with a large font the companions' Stamina label is not cut off.
+
 ## 23.91.32 — 2026-12-28
 
 - New: on a phone the HUD card takes almost the whole screen. It goes under the avatar and up to the right edge: on a 360-pixel screen that is 335 instead of 237. The message text and the avatar stay where they were. The old width is in 🎨 Look and language → 📏 HUD width and height → “↔️ HUD width on a phone”.

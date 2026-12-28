@@ -329,17 +329,19 @@
 /* === Гороскоп: карточки ======================================================== */
 .dw.hud-world-section-horo { container-type: inline-size; }
 .dw.hud-world-section-horo .hud-horo-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 184px), 1fr)); gap: 9px; }
-.dw .hud-horo-card.hud-horo-card { --el: var(--hud-accent, #c98fa4); --tn: #a9b2c4; --ei: color-mix(in oklab, var(--el) 46%, var(--hud-text, #eee)); display: grid; grid-template-columns: minmax(0, 1fr) 78px; gap: 2px 8px; align-content: start; padding: 11px 11px 0; border: 0; border-radius: 14px; background: radial-gradient(120px 90px at 100% 0, color-mix(in srgb, var(--el) 24%, transparent), transparent), linear-gradient(170deg, color-mix(in srgb, color-mix(in oklab, var(--el) 20%, var(--dw-base)) var(--dw-a), transparent), color-mix(in srgb, color-mix(in oklab, var(--hud-accent, #c98fa4) 10%, var(--dw-base)) var(--dw-a), transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--el) 40%, transparent), inset 0 0 0 3px transparent, inset 0 0 0 4px color-mix(in srgb, var(--el) 13%, transparent); }
+.dw .hud-horo-card.hud-horo-card { --el: var(--hud-accent, #c98fa4); --tn: #a9b2c4; --ei: color-mix(in oklab, var(--el) 46%, var(--hud-text, #eee)); display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, 78px); gap: 2px 8px; align-content: start; padding: 11px 11px 0; border: 0; border-radius: 14px; background: radial-gradient(120px 90px at 100% 0, color-mix(in srgb, var(--el) 24%, transparent), transparent), linear-gradient(170deg, color-mix(in srgb, color-mix(in oklab, var(--el) 20%, var(--dw-base)) var(--dw-a), transparent), color-mix(in srgb, color-mix(in oklab, var(--hud-accent, #c98fa4) 10%, var(--dw-base)) var(--dw-a), transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--el) 40%, transparent), inset 0 0 0 3px transparent, inset 0 0 0 4px color-mix(in srgb, var(--el) 13%, transparent); }
 .dw .e-fire { --el: #ff9468 !important; } .dw .e-earth { --el: #a3c878 !important; } .dw .e-air { --el: #b4c8f5 !important; } .dw .e-water { --el: #6cbce4 !important; }
 .dw .hud-horo-card.tone-luck { --tn: #4fcf90; } .dw .hud-horo-card.tone-bad { --tn: #ff7a66; }
 :root.hud-scheme-light .dw .hud-horo-card.hud-horo-card { --ei: color-mix(in oklab, var(--el) 34%, #1c1216); }
 :root.hud-scheme-light .dw .e-fire { --el: #d9562a !important; } :root.hud-scheme-light .dw .e-earth { --el: #5f8a34 !important; } :root.hud-scheme-light .dw .e-air { --el: #5a74bd !important; } :root.hud-scheme-light .dw .e-water { --el: #2583b0 !important; }
 :root .hud-world-container .dw .hud-horo-sign.hud-horo-sign { grid-column: 1; min-width: 0; gap: 9px; font-size: var(--dw-t3); letter-spacing: .02em; line-height: 1.2; text-transform: none; color: var(--ei) !important; }
-.dw .hud-horo-sign span { min-width: 0; overflow-wrap: anywhere; }
+/* название знака не рвётся: в узкой карточке уступает место рисунок созвездия */
+.dw .hud-horo-sign.hud-horo-sign span { min-width: 0; overflow-wrap: break-word; hyphens: none; }
 /* знак выбит на жетоне */
 .dw .hud-horo-sign.hud-horo-sign i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-size: calc(20px * var(--hud-fs, 1)); color: color-mix(in oklab, var(--el) 24%, #140f16) !important; text-shadow: 0 1px 0 rgba(255,255,255,.5) !important; background: radial-gradient(circle at 34% 24%, color-mix(in oklab, var(--el) 52%, #fff), var(--el) 48%, color-mix(in oklab, var(--el) 62%, #000)); box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--el) 62%, #fff), inset 0 0 0 3.500px color-mix(in oklab, var(--el) 62%, #000), 0 3px 6px -3px rgba(0,0,0,.7); animation: none; }
 .dw .dw-sky { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
-.dw-zod { width: 78px; height: 52px; overflow: visible; }
+.dw .dw-sky { min-width: 0; }
+.dw-zod { width: 78px; max-width: 100%; height: 52px; overflow: visible; }
 .dw-zod .zl { fill: none; stroke: color-mix(in srgb, var(--el) 58%, transparent); stroke-width: 1; stroke-linejoin: round; }
 .dw-zod .zr { fill: none; stroke: color-mix(in oklab, var(--el) 40%, #fff); stroke-width: 1.800; stroke-linecap: round; stroke-dasharray: 7 93; stroke-dashoffset: 60; animation: dw-run 3.200s linear infinite; }
 .dw-zod .zs { fill: color-mix(in oklab, var(--el) 30%, #fff); animation: dw-twinkle 2.800s ease-in-out infinite; } .dw-zod .zs.o { animation-delay: -1.400s; }

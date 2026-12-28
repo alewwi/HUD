@@ -13,17 +13,17 @@
 // секрета, — «при нём об этом нельзя».
 // На узком экране сетку заменяет список по людям (container query).
 
-import { адресДляCss, escapeHtml, getSafeUserName } from '../utils.js?v=23.91.32';
-import { гдеПункт } from '../edit-mark.js?v=23.91.32';
-import { settings } from '../settings.js?v=23.91.32';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.32';
-import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.32';
-import { ико, медаль } from './view-icons.js?v=23.91.32';
-import { запаснойРяд } from './decor-memory.js?v=23.91.32';
-import { правкаСекрета, всплывшиеСекреты, правитьСнимок, правки } from '../snapshot-edits.js?v=23.91.32';
-import { разобратьДуэль } from './duel.js?v=23.91.32';
-import { видБлока } from './views.js?v=23.91.32';
-import { видСеткиСекретов } from './views-plus.js?v=23.91.32';
+import { адресДляCss, escapeHtml, getSafeUserName } from '../utils.js?v=23.91.33';
+import { гдеПункт } from '../edit-mark.js?v=23.91.33';
+import { settings } from '../settings.js?v=23.91.33';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.33';
+import { getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.33';
+import { ико, медаль } from './view-icons.js?v=23.91.33';
+import { запаснойРяд } from './decor-memory.js?v=23.91.33';
+import { правкаСекрета, всплывшиеСекреты, правитьСнимок, правки } from '../snapshot-edits.js?v=23.91.33';
+import { разобратьДуэль } from './duel.js?v=23.91.33';
+import { видБлока } from './views.js?v=23.91.33';
+import { видСеткиСекретов } from './views-plus.js?v=23.91.33';
 // Склонение по числу: склон(3, ['секрет', 'секрета', 'секретов']).
 const склон = (n, [один, два, пять]) => { const к = Math.abs(n) % 100, е = к % 10; return к > 10 && к < 20 ? пять : е === 1 ? один : е >= 2 && е <= 4 ? два : пять; };
 

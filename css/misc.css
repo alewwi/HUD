@@ -2752,14 +2752,14 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 /* --- Мир: афиша билетами ------------------------------------------------- */
 .hud-afisha-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 10px; }
 .hud-afisha-card {
-  --tk: #e0b96a; flex-direction: row; gap: 0; padding: 0; border: 0; border-radius: 8px; overflow: hidden; min-height: 76px;
+  --tk: #e0b96a; --st: calc(62px * max(1, var(--hud-fs, 1))); flex-direction: row; gap: 0; padding: 0; border: 0; border-radius: 8px; overflow: hidden; min-height: 76px;
   background: linear-gradient(135deg, color-mix(in srgb, var(--tk) 22%, #2a2520), #1a1714);
   box-shadow: 0 4px 14px rgba(0,0,0,.35), inset 0 0 0 1px color-mix(in srgb, var(--tk) 40%, transparent);
   /* Вырезы билета на линии отрыва — две маски, каждая на свою половину высоты. */
-  -webkit-mask: radial-gradient(circle 7px at 62px 0, transparent 97%, #000) top / 100% 51% no-repeat,
-                radial-gradient(circle 7px at 62px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
-          mask: radial-gradient(circle 7px at 62px 0, transparent 97%, #000) top / 100% 51% no-repeat,
-                radial-gradient(circle 7px at 62px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+  -webkit-mask: radial-gradient(circle 7px at var(--st) 0, transparent 97%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 7px at var(--st) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 7px at var(--st) 0, transparent 97%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle 7px at var(--st) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
 }
 .hud-afisha-card.is-cinema { --tk: #e0566b; }
 .hud-afisha-card.is-theatre { --tk: #c9a14a; }
@@ -2770,15 +2770,15 @@ button.hud-scene-chip.is-round { order: 1; font: inherit; font-size: calc(12px *
 .hud-afisha-card.is-club { --tk: #e05fc8; }
 .hud-afisha-card.is-street { --tk: #f0c24b; }
 .hud-afisha-stub {
-  width: 62px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px;
+  width: var(--st); flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 2px;
   background: color-mix(in srgb, var(--tk) 32%, #1a1714); border-right: 2px dashed rgba(0,0,0,.45);
 }
 .hud-afisha-stub > i { font-style: normal; font-size: calc(22px * var(--hud-fs, 1)); filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
-.hud-afisha-kind { font-size: calc(8.5px * var(--hud-fs, 1)); letter-spacing: .1em; color: #fff; opacity: 1; text-align: center; line-height: 1.1; }
-.hud-afisha-main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 9px 12px 18px; }
+.hud-afisha-kind { font-size: calc(8.5px * var(--hud-fs, 1)); letter-spacing: .04em; color: #fff; opacity: 1; text-align: center; line-height: 1.1; }
+.hud-afisha-main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 9px 12px calc(9px + 12px * var(--hud-fs, 1)); }
 .hud-afisha-title { font-family: Georgia, serif; font-size: calc(14.5px * var(--hud-fs, 1)); font-weight: 700; color: #fff; }
 .hud-afisha-when { font-size: calc(11px * var(--hud-fs, 1)); color: color-mix(in srgb, var(--tk) 45%, #fff); }
-.hud-afisha-admit { position: absolute; right: 10px; bottom: 5px; font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .22em; color: color-mix(in srgb, color-mix(in srgb, var(--tk) 60%, #fff) 55%, var(--hud-grey, #8a8690)); opacity: 1; font-family: 'Courier New', monospace; }
+.hud-afisha-admit { position: absolute; right: 10px; bottom: 5px; line-height: 1; font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .22em; color: color-mix(in srgb, color-mix(in srgb, var(--tk) 60%, #fff) 55%, var(--hud-grey, #8a8690)); opacity: 1; font-family: 'Courier New', monospace; }
 
 /* --- Мир: сводка происшествий ------------------------------------------ */
 .hud-city-row { grid-template-columns: 150px minmax(0, 1fr); padding: 8px 12px; border-radius: 4px; border-left: 4px solid rgba(255,255,255,.3); background: rgba(255,255,255,.04); }

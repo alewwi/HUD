@@ -296,13 +296,13 @@
   .hud-os-card .hud-prot-note { justify-self: stretch; text-align: left; }
   /* Билет афиши: корешок 62px оставлял названию ~70px — «Старинны / е».
      Корешок уже, вырезы билета — на новой линии отрыва. */
-  .hud-os-card .hud-afisha-stub { width: 52px; padding: 6px 1px; }
+  .hud-os-card .hud-afisha-stub { padding: 6px 1px; }
   .hud-os-card .hud-afisha-stub > i { font-size: calc(18px * var(--hud-fs, 1)); }
-  .hud-os-card .hud-afisha-kind { font-size: calc(9px * var(--hud-fs, 1)); letter-spacing: 0; }
-  .hud-os-card .hud-afisha-main { padding: 8px 9px 18px; }
-  .hud-os-card .hud-afisha-card {
-    -webkit-mask: radial-gradient(circle 6px at 52px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 52px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
-            mask: radial-gradient(circle 6px at 52px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 52px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+  .hud-os-card .hud-afisha-kind { font-size: calc(9px * var(--hud-fs, 1)); letter-spacing: -.01em; }
+  .hud-os-card .hud-afisha-main { padding: 8px 9px calc(9px + 12px * var(--hud-fs, 1)); }
+  .hud-os-card .hud-afisha-card { --st: calc(58px * max(1, var(--hud-fs, 1)));
+    -webkit-mask: radial-gradient(circle 6px at var(--st) 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at var(--st) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle 6px at var(--st) 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at var(--st) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
   }
 }
 /* cq ↓ копия блока выше для узкой карточки в широком окне — tests/tools/build-cq.mjs, руками не править */
@@ -472,13 +472,13 @@
   .hud-os-card .hud-prot-note { justify-self: stretch; text-align: left; }
   /* Билет афиши: корешок 62px оставлял названию ~70px — «Старинны / е».
      Корешок уже, вырезы билета — на новой линии отрыва. */
-  .hud-os-card .hud-afisha-stub { width: 52px; padding: 6px 1px; }
+  .hud-os-card .hud-afisha-stub { padding: 6px 1px; }
   .hud-os-card .hud-afisha-stub > i { font-size: calc(18px * var(--hud-fs, 1)); }
-  .hud-os-card .hud-afisha-kind { font-size: calc(9px * var(--hud-fs, 1)); letter-spacing: 0; }
-  .hud-os-card .hud-afisha-main { padding: 8px 9px 18px; }
-  .hud-os-card .hud-afisha-card {
-    -webkit-mask: radial-gradient(circle 6px at 52px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 52px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
-            mask: radial-gradient(circle 6px at 52px 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 52px 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+  .hud-os-card .hud-afisha-kind { font-size: calc(9px * var(--hud-fs, 1)); letter-spacing: -.01em; }
+  .hud-os-card .hud-afisha-main { padding: 8px 9px calc(9px + 12px * var(--hud-fs, 1)); }
+  .hud-os-card .hud-afisha-card { --st: calc(58px * max(1, var(--hud-fs, 1)));
+    -webkit-mask: radial-gradient(circle 6px at var(--st) 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at var(--st) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle 6px at var(--st) 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at var(--st) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
   }
 } }
 /* cq ↑ */
