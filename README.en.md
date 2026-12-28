@@ -769,8 +769,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.30**
+The latest version is **23.91.31**
 
+- 🌙 Dreams: an erotic dream is recognised without explicit words, and a dream is credited to the one who dreams it, not to the first person named.
 - 🩺 The “Something wrong?” window: the cause of a problem, a question to the assistant and a report for the developer without your story. “Fix HUD” cuts out every scrap of a broken HUD, and Key thoughts show the model's own emoji.
 - 🖥 A layout for wide screens: blocks stand three in a row, dividers run the full width, and the metro in Location becomes a train. A calmer bell, a correct score in the verbal duel, and sex written as a word in Appearance.
 - 🖼 Pictures in the phone open full screen, and two arrows redraw only the picture without touching the prompt. The model that writes the prompt knows where the characters are and the messages before the photo.

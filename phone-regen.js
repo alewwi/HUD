@@ -7,8 +7,8 @@
 // место прежних, а всё остальное в блоке остаётся как было, до символа.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { hudБлоки } from './hud-block.js?v=23.91.30';
-import { битыеСлэши } from './utils.js?v=23.91.30';
+import { hudБлоки } from './hud-block.js?v=23.91.31';
+import { битыеСлэши } from './utils.js?v=23.91.31';
 
 // Код раздела → имена, под которыми модель могла его написать.
 // phx — второй телефон (настройка «оба»): того, за кем сюжет, пока {{char}} нет.

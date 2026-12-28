@@ -17,13 +17,13 @@
 // — Омегаверс и виды: картинки блоков и выбор кнопками вместо списков.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.91.30';
-import { escapeHtml } from './utils.js?v=23.91.30';
-import { т, английский } from './i18n.js?v=23.91.30';
-import { коротко } from './token-budget.js?v=23.91.30';
-import { разобратьЦвет, яркость } from './contrast.js?v=23.91.30';
-import { открытьОтчёт, строкаСвязи } from './report-window.js?v=23.91.30';
-import { чатСПолнымиHUD } from './offload.js?v=23.91.30';
+import { settings } from './settings.js?v=23.91.31';
+import { escapeHtml } from './utils.js?v=23.91.31';
+import { т, английский } from './i18n.js?v=23.91.31';
+import { коротко } from './token-budget.js?v=23.91.31';
+import { разобратьЦвет, яркость } from './contrast.js?v=23.91.31';
+import { открытьОтчёт, строкаСвязи } from './report-window.js?v=23.91.31';
+import { чатСПолнымиHUD } from './offload.js?v=23.91.31';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const тэ = (s) => э(т(s));

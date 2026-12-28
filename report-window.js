@@ -10,9 +10,9 @@
 // кнопкой. Отчёт собирает trouble-report.js, скелет сломанного ответа —
 // hud-diagnostics.js, а прячет историю failed-reply.js. Вид — css/report.css.
 
-import { т, английский } from './i18n.js?v=23.91.30';
-import { settings } from './settings.js?v=23.91.30';
-import { ВИДЫ, вопросАсику, находки, собратьОтчёт, узнатьСреду } from './trouble-report.js?v=23.91.30';
+import { т, английский } from './i18n.js?v=23.91.31';
+import { settings } from './settings.js?v=23.91.31';
+import { ВИДЫ, вопросАсику, находки, собратьОтчёт, узнатьСреду } from './trouble-report.js?v=23.91.31';
 
 export const СВЯЗЬ = { telegram: 'https://t.me/alewwiHUD', discord: 'alewwi' };
 
