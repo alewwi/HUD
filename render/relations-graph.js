@@ -7,16 +7,16 @@
 // index.js импортирует отсюда hudHasRelations, applyRelGraphFocus и
 // setRelGraphExpandedState; render/memory.js — buildRelGraphHTML.
 
-import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.91.27-species.1';
-import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.27-species.1';
-import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.27-species.1';
-import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.91.27-species.1';
-import { settings } from '../settings.js?v=23.91.27-species.1';
-import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.91.27-species.1';
-import { законностьДляДрева } from './medieval-life.js?v=23.91.27-species.1';
-import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.27-species.1';
-import { parseRelationList, nameIdentityKey } from '../records-merge.js?v=23.91.27-species.1';
-export { parseRelationList, задатьРодныхТёзок, mergeCharacterRecords } from '../records-merge.js?v=23.91.27-species.1';
+import { имяДляВкладки, escapeHtml, hudFilled, hudHashSeed, commentInitials, getSafeUserName, guardTouchSwipe, имяБезПриставки, именаГруппы } from '../utils.js?v=23.91.27-species.2';
+import { getAvatarUrl, getUserAvatarUrl, HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.27-species.2';
+import { namesLikelySame, упомянутВТексте } from '../names.js?v=23.91.27-species.2';
+import { buildFamilyTree, родствоИз, родствоСвязи, ложныеБлизнецы, статусБрака } from './family-tree.js?v=23.91.27-species.2';
+import { settings } from '../settings.js?v=23.91.27-species.2';
+import { ответыПроДядей, правкиДерева, естьРучныеСвязи, деревоПравили } from './family-asks.js?v=23.91.27-species.2';
+import { законностьДляДрева } from './medieval-life.js?v=23.91.27-species.2';
+import { правкаПоля, текстЗаписи } from '../player-edits.js?v=23.91.27-species.2';
+import { parseRelationList, nameIdentityKey } from '../records-merge.js?v=23.91.27-species.2';
+export { parseRelationList, задатьРодныхТёзок, mergeCharacterRecords } from '../records-merge.js?v=23.91.27-species.2';
 
 function hudRelField(obj) {
   if (!obj || typeof obj !== 'object') return '';

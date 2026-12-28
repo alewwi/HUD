@@ -10,37 +10,37 @@
 // index.js грузит модуль через import() (загрузитьПромпт) заранее, когда
 // страница затихнет, и в любом случае ждёт его перед отправкой запроса.
 
-import { settings } from './settings.js?v=23.91.27-species.1';
-import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.91.27-species.1';
-import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.27-species.1';
-import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.91.27-species.1';
-import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.91.27-species.1';
+import { settings } from './settings.js?v=23.91.27-species.2';
+import { чейТелефон, телефонВОтсутствие } from './phone-owner.js?v=23.91.27-species.2';
+import { связьPhoneST, нитиPhoneST, телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.27-species.2';
+import { старина, стариннаяЗабота, основаЭпохи, фэнтези, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, технологии, письмаВСовременности, естьТелефоны, связь } from './era.js?v=23.91.27-species.2';
+import { частьСил, МАНА_В_ЧАС } from './render/powers.js?v=23.91.27-species.2';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.91.27-species.1';
-import { промптНаАнглийском } from './prompt-en.js?v=23.91.27-species.1';
-import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.91.27-species.1';
-import { роды, естьЗачатия, открытыеЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.91.27-species.1';
-import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.91.27-species.1';
-import { правилоВидов, полеВидаДляМодели, естьВиды as естьВидыВНастройках } from './species.js?v=23.91.27-species.1';
-import { скрытыеФактыВидов } from './render/species-facts.js?v=23.91.27-species.1';
-import { parseSceneDate } from './history-analyzer.js?v=23.91.27-species.1';
-import { возрастТочно } from './render/babies.js?v=23.91.27-species.1';
-import { вехиСюжета } from './render/milestones.js?v=23.91.27-species.1';
-import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.91.27-species.1';
-import { нужныеРазделы, ОСНОВА_РАЗДЕЛОВ } from './auto-sections.js?v=23.91.27-species.1';
-import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.91.27-species.1';
-import { сжатьСхему } from './compact-fields.js?v=23.91.27-species.1';
-import { короткийПромпт } from './prompt-short.js?v=23.91.27-species.1';
-import { подготовкаИдёт } from './render/holiday-lore.js?v=23.91.27-species.1';
-import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.91.27-species.1';
-import { промптРанСпутника } from './render/pet-wounds.js?v=23.91.27-species.1';
-import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.91.27-species.1';
-import { полДляМодели } from './manual-gender.js?v=23.91.27-species.1';
-import { правилоСостава, безМатки } from './cast.js?v=23.91.27-species.1';
-import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.91.27-species.1';
-import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.91.27-species.1';
-import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.91.27-species.1';
-import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.91.27-species.1';
+import { английский, тМодели as т, языкЗначенийМодели } from './i18n.js?v=23.91.27-species.2';
+import { промптНаАнглийском } from './prompt-en.js?v=23.91.27-species.2';
+import { ПОЛЯ_NC_МОДЕЛИ } from './hud-expand.js?v=23.91.27-species.2';
+import { роды, естьЗачатия, открытыеЗачатия, деньРодов, малышиБезРодов, скрытыеФактыЗачатия, спорыВозраста } from './render/conception.js?v=23.91.27-species.2';
+import { режимЗППП, скрытыеФактыЗППП } from './render/sti.js?v=23.91.27-species.2';
+import { правилоВидов, полеВидаДляМодели, естьВиды as естьВидыВНастройках } from './species.js?v=23.91.27-species.2';
+import { скрытыеФактыВидов } from './render/species-facts.js?v=23.91.27-species.2';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.27-species.2';
+import { возрастТочно } from './render/babies.js?v=23.91.27-species.2';
+import { вехиСюжета } from './render/milestones.js?v=23.91.27-species.2';
+import { детиСнимка, ребёнокВТексте } from './kids-watch.js?v=23.91.27-species.2';
+import { нужныеРазделы, ОСНОВА_РАЗДЕЛОВ } from './auto-sections.js?v=23.91.27-species.2';
+import { выключеноВОтвете, вырезатьИзПромпта, правилоВыключенного, авторовДневника, сколькоЗаХод, полеВкл } from './deep-fields.js?v=23.91.27-species.2';
+import { сжатьСхему } from './compact-fields.js?v=23.91.27-species.2';
+import { короткийПромпт } from './prompt-short.js?v=23.91.27-species.2';
+import { подготовкаИдёт } from './render/holiday-lore.js?v=23.91.27-species.2';
+import { промптЭпохи, промптГрамот, промптПисьмаВПути, промптВьючных, промптБрака, бракВкл, промптВестей, промптРан, кодыРан } from './render/medieval-life.js?v=23.91.27-species.2';
+import { промптРанСпутника } from './render/pet-wounds.js?v=23.91.27-species.2';
+import { промптСвоихСтатов, своиСтаты, ВИДЫ_СТАТОВ } from './custom-stats.js?v=23.91.27-species.2';
+import { полДляМодели, носитУВида } from './manual-gender.js?v=23.91.27-species.2';
+import { правилоСостава, безМатки } from './cast.js?v=23.91.27-species.2';
+import { антивсезнание, ПОРЯДОК_ОТВЕТА, закулисьеСнимка } from './reply-knowledge.js?v=23.91.27-species.2';
+import { подробныйHUD, ПРАВИЛО_HUD_ПОДРОБНО, НАПОМИНАНИЕ_HUD_ПОДРОБНО, подробнееОписания } from './detail-boost.js?v=23.91.27-species.2';
+import { ступениДляПромпта, разрешениеНужно, темпВкл, числаТемпа } from './render/trust-stages.js?v=23.91.27-species.2';
+import { СЛОВА_НАСТРОЕНИЯ } from './render/diary.js?v=23.91.27-species.2';
 
 // Формат цикла: у персонажей, а когда среди них одни мужчины — у игрока.
 const ЦИКЛ_ПРАВИЛА = `'cyd: cycle day, a number; cyl: cycle length, days; phs: menstrual, follicular, ovulation, luteal or late; nxt: next period date; pms: PMS window, dates; dly: days late, 0 if none; rsn: reason for a delay — stress, illness, contraception, pregnancy; empty if none'. Moves with story days: the day grows, the phase follows, the period comes on time unless something delays it. From a known pregnancy (Prg) until the period returns after birth — only 'phs: paused', no day count or delay`;
@@ -216,6 +216,8 @@ export function buildDynamicPrompt({ nsfw = true, режим = 'reply', бой =
   // Мужские пары (settings.malePairs): игрок — мужчина, у него нет женской
   // анатомии; анус — у игрока и у того, кого берут сзади. Без настройки ануса нет.
   const мужскиеПары = settings.malePairs === true;
+  // 🧬 Вид, где носят и мужчины: беременность игроку пишем и в мужской паре.
+  const безБеременности = мужскиеПары && !носитУВида('user');
   // Свои статы — полем "Cst" прямо в шаблоне: правило «в us только перечисленные
   // поля» иначе отсекало статы игрока, и модель их не писала.
   // Имена статов — прямо в шаблоне: с общим «[custom stat name]» модель,
@@ -451,8 +453,8 @@ ${темпВкл() ? `   "TrP": "[trust pace of this character: slow, normal or 
   "Ap": "[appearance of {{user}} — same rules and order as for characters: 'М' or 'Ж', height, build, hair, eyes, skin, permanent marks; no mood, expression, pose or what they hold]",${промптБрака('user')}${работаИгрока ? `
   "Wk": "[OPTIONAL {{user}}'s job or source of income — same as Wk for characters, from {{user}}'s persona and the story; omit if none.${деньгиИгрокаВPhoneST ? " {{user}}'s money itself is kept in Phone-ST" : кошелёкИгрокаВHUD ? " The inc of {{user}}'s wallet follows it: a new job, a firing or a quit changes both on the same turn" : ''}]", "Lv": "[OPTIONAL {{user}}'s means, one code: broke | tight | avg | comfy | rich | tycoon${кошелёкИгрокаВHUD ? " — the same as lv of {{user}}'s wallet" : ''}]",` : ''}
   "H": "[health: ${болезни ? 'overall physical state in a phrase; illnesses and injuries go to Ill, never repeated here' : 'physical state only — wounds, pain, illness, stamina'}]",${болезни ? `
-  "Ill": "[illnesses and injuries of {{user}}, ONLY if any — same format and rules as for characters: groups by |, 'nm; sg; rc; sy; trt; zn${кодыРан()}'; the SAME name every turn, ONE field only${следы ? (интим ? ' — marks left by intimacy (hickeys, bites, scratches, soreness) go to Mrk unless they become a real injury, and nothing is in both Ill and Mrk' : ' — marks that simply fade (bruises, grazes, redness) go to Mrk, and nothing is in both Ill and Mrk') : ''}]",` : ''}${беременностьВПромпт && !мужскиеПары ? `
-  "Prg": "[pregnancy of {{user}}, ONLY if pregnant — same format and rules as for characters: 'wk; due; fa; sy; knw; cnd; gnd; bnm; nmi; vis; crv; brn; lost']",` : ''}${послеродовоеВПромпт && !мужскиеПары ? `
+  "Ill": "[illnesses and injuries of {{user}}, ONLY if any — same format and rules as for characters: groups by |, 'nm; sg; rc; sy; trt; zn${кодыРан()}'; the SAME name every turn, ONE field only${следы ? (интим ? ' — marks left by intimacy (hickeys, bites, scratches, soreness) go to Mrk unless they become a real injury, and nothing is in both Ill and Mrk' : ' — marks that simply fade (bruises, grazes, redness) go to Mrk, and nothing is in both Ill and Mrk') : ''}]",` : ''}${беременностьВПромпт && !безБеременности ? `
+  "Prg": "[pregnancy of {{user}}, ONLY if pregnant — same format and rules as for characters: 'wk; due; fa; sy; knw; cnd; gnd; bnm; nmi; vis; crv; brn; lost']",` : ''}${послеродовоеВПромпт && !безБеременности ? `
   "Pp": "[after childbirth of {{user}}, ONLY if she has given birth — otherwise omit. Same format as for characters: 'bf: breast, formula or mixed${заботаСтарины ? ' (formula here means a wet nurse or animal milk)' : ''}; lfd: last breastfeed HH:MM; brs: breasts; sy: how she feels']",` : ''}${циклИгрока ? (цикл ? `
   "Mns": "[menstrual cycle of {{user}}, ONLY with a uterus — same format and rules as for characters: 'cyd; cyl; phs; nxt; pms; dly; rsn'; while pregnant and until the period returns — only 'phs: paused']",` : `
   "Mns": "[menstrual cycle of {{user}}, ONLY with a uterus — otherwise omit. ${ЦИКЛ_ПРАВИЛА}]",`) : ''}

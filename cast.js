@@ -22,13 +22,14 @@
 //    Не понять — ничего не трогаем. Омегаверс, mpreg, трансгендерность и
 //    интерсекс-тела — исключение: там решает модель.
 
-import { нужноПолноеИмя } from './korean-names.js?v=23.91.27-species.1';
-import { ручнойПол, очиститьКарточку } from './manual-gender.js?v=23.91.27-species.1';
-import { settings } from './settings.js?v=23.91.27-species.1';
-import { namesLikelySame, normalizeNameText, запомнитьРазныхЛюдей } from './names.js?v=23.91.27-species.1';
-import { полПерсонажа, МЕТКА_ПОЛА } from './render/scene-body.js?v=23.91.27-species.1';
-import { текущаяГруппа } from './group-cards.js?v=23.91.27-species.1';
-import { имяБезПриставки, getSafeUserName } from './utils.js?v=23.91.27-species.1';
+import { нужноПолноеИмя } from './korean-names.js?v=23.91.27-species.2';
+import { ручнойПол, очиститьКарточку, задатьНосителей, носитУВида } from './manual-gender.js?v=23.91.27-species.2';
+import { settings } from './settings.js?v=23.91.27-species.2';
+import { namesLikelySame, normalizeNameText, запомнитьРазныхЛюдей } from './names.js?v=23.91.27-species.2';
+import { полПерсонажа, МЕТКА_ПОЛА } from './render/scene-body.js?v=23.91.27-species.2';
+import { естьВиды, видИзПоля, видыИзНастроек, прошлыйВид } from './species.js?v=23.91.27-species.2';
+import { текущаяГруппа } from './group-cards.js?v=23.91.27-species.2';
+import { имяБезПриставки, getSafeUserName } from './utils.js?v=23.91.27-species.2';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const строка = (v) => {
@@ -222,15 +223,40 @@ function разборПола(о, { люди = [], имя = '', игрок = fal
 export function полЧеловека(о, опции = {}) { return разборПола(о, опции).пол; }
 
 const МОЖЕТ = (о) => МОЖЕТ_НОСИТЬ.test([поле(о, ...ВНЕШНОСТЬ), поле(о, ...РОЛЬ), поле(о, ...ТЕЛО), поле(о, ...ФИЗИОЛОГИЯ), поле(о, ...NSFW)].join(' '));
+// 🧬 Вид, у которого цикл и вынашивание бывают и у мужчин (галка в анкете):
+// по полю Sp, без него — по именам из анкеты, а если модель в этом ходе вид не
+// назвала — по прошлым ходам чата (их даёт render/species-calendar.js).
+const ключЧеловека = (о, { игрок = false, имя = '' } = {}) => игрок ? 'user' : 'char:' + (имя || поле(о, ...ИМЯ));
+задатьНосителей((кто, о) => {
+  if (!естьВиды() || !видыИзНастроек().some(в => в.males)) return false;
+  const sp = поле(о, 'Биология вида', 'Sp');
+  const в = видИзПоля(sp);
+  if (в) return в.males;
+  const имя = кто === 'user' ? getSafeUserName() : String(кто || '').replace(/^char:/, '');
+  if (!имя) return false;
+  const поИмени = видыИзНастроек().find(x => x.кто.some(к => namesLikelySame(к, имя)));
+  if (поИмени) return поИмени.males;
+  // Назван человеком или кем-то ещё — прошлое не спрашиваем.
+  if (sp && !/^(?:empty|none|нет|-|—)$/i.test(sp)) return false;
+  return видИзПоля(прошлыйВид(имя, кто === 'user'))?.males === true;
+});
+/** Чего не бывает у мужчины вида: 'всё' (цикл и вынашивание), 'цикл' (пол известен только по имени) или ''. */
+export function чегоНетУМужчины(о, опции = {}) {
+  if (!объект(о)) return '';
+  if (безМатки(о, опции)) return 'всё';
+  return !МОЖЕТ(о) && полЧеловека(о, опции) === 'm' && !носитУВида(ключЧеловека(о, опции), о) ? 'цикл' : '';
+}
 /** Точно мужчина (метка, память, родство, роль), у которого не бывает цикла и беременности. */
 export function безМатки(о, опции = {}) {
   if (!объект(о)) return false;
-  const вручную = ручнойПол(опции.игрок ? 'user' : 'char:' + (опции.имя || поле(о, ...ИМЯ)));
-  if (вручную) return вручную === 'm';
-  if (опции.игрок && settings.malePairs === true) return true;
-  if (МОЖЕТ(о)) return false;
-  const р = разборПола(о, опции);
-  return р.пол === 'm' && р.сила >= 2;
+  const кто = ключЧеловека(о, опции), вручную = ручнойПол(кто);
+  if (вручную === 'f') return false;
+  if (!вручную && !(опции.игрок && settings.malePairs === true)) {
+    if (МОЖЕТ(о)) return false;
+    const р = разборПола(о, опции);
+    if (р.пол !== 'm' || р.сила < 2) return false;
+  }
+  return !носитУВида(кто, о);
 }
 
 const ЖЕНСКИЕ_ПОЛЯ = ['Цикл', 'Mns', 'Беременность', 'Prg', 'Послеродовое', 'Pp'];
@@ -248,7 +274,7 @@ function лишнее(о, опции) {
   }
   if (МОЖЕТ(о)) return null;
   const р = разборПола(о, опции);
-  if (р.пол !== 'm') return null;
+  if (р.пол !== 'm' || носитУВида(ключЧеловека(о, опции), о)) return null;
   return р.сила >= 2 ? ЖЕНСКИЕ_ПОЛЯ : ПОЛЯ_ЦИКЛА;
 }
 // Копия без полей; неперечисляемые пометки (__соседи, __ход…) сохраняются.
@@ -313,7 +339,7 @@ export function составДляПоказа(data) {
     const пол = ручнойПол(кто);
     if (пол) {
       const копия = Object.defineProperties({}, Object.getOwnPropertyDescriptors(о));
-      if (пол === 'm') очиститьКарточку(копия, кто);
+      if (пол === 'm' && !носитУВида(кто, о)) очиститьКарточку(копия, кто);
       if (typeof копия.Внешность === 'string') копия.Внешность = копия.Внешность.replace(МЕТКА_ПОЛА, м => м.replace(/[МЖMF]/u, пол === 'm' ? 'М' : 'Ж'));
       return копия;
     }
@@ -348,7 +374,7 @@ export function составСнимка(снимок) {
     const кто = опции.игрок ? 'user' : 'char:' + поле(о, ...ИМЯ);
     const пол = ручнойПол(кто);
     if (пол) {
-      if (пол === 'm') { очиститьКарточку(о, кто); безЖенскихКодов(о, опции.игрок); }
+      if (пол === 'm') { if (!носитУВида(кто, о)) очиститьКарточку(о, кто); безЖенскихКодов(о, опции.игрок); }
       if (typeof о.Ap === 'string') о.Ap = о.Ap.replace(МЕТКА_ПОЛА, м => м.replace(/[МЖMF]/u, пол === 'm' ? 'M' : 'F'));
       if ('sx' in о) о.sx = пол;
       return;

@@ -13,14 +13,14 @@
 //   • «В файл» и «Из файла» — обмен анкетами: собрал вид — отдал другим.
 // Формат анкеты — species.js (нормализовать).
 
-import { settings } from './settings.js?v=23.91.27-species.1';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from './utils.js?v=23.91.27-species.1';
-import { подписьТокенов } from './render/token-note.js?v=23.91.27-species.1';
-import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА, ЧАСТИ_ЭТАПА, строкиСамочувствия, человеческаяФаза } from './species.js?v=23.91.27-species.1';
-import { превьюВида } from './render/species-block.js?v=23.91.27-species.1';
-import { можноСпросить } from './profile-guard.js?v=23.91.27-species.1';
-import { подключитьСтили } from './css-loader.js?v=23.91.27-species.1';
-import { т } from './i18n.js?v=23.91.27-species.1';
+import { settings } from './settings.js?v=23.91.27-species.2';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from './utils.js?v=23.91.27-species.2';
+import { подписьТокенов } from './render/token-note.js?v=23.91.27-species.2';
+import { нормализовать, новыйВид, словоВида, ЕДИНИЦЫ_ВИДА, УСЛОВИЯ_ВИДА, ЦВЕТА_ВИДА, ВИДЫ_ЭТАПА, ЧАСТИ_ЭТАПА, строкиСамочувствия, человеческаяФаза } from './species.js?v=23.91.27-species.2';
+import { превьюВида } from './render/species-block.js?v=23.91.27-species.2';
+import { можноСпросить } from './profile-guard.js?v=23.91.27-species.2';
+import { подключитьСтили } from './css-loader.js?v=23.91.27-species.2';
+import { т } from './i18n.js?v=23.91.27-species.2';
 
 let основа = null;
 const список = () => { if (!Array.isArray(settings.speciesProfiles)) settings.speciesProfiles = []; return settings.speciesProfiles; };
@@ -57,6 +57,7 @@ const ПОЯСНЕНИЯ = {
   color: 'Цвет значка вида в карточке. Помогает различать виды с первого взгляда.',
   names: 'Имена персонажей этого вида, через запятую. Если модель забудет написать вид, HUD узнает их по имени. Можно оставить пустым.',
   hint: 'Одна-две фразы о том, кто это. Модель читает их каждый ход как правило мира.',
+  males: 'Выключено — цикл, беременность и кладка только у женщин вида. Включите, если в вашем мире их переживают и мужчины. Работает и тогда, когда пол «мужчина» вы отметили в карточке сами.',
   cycleOn: 'Есть ли у вида цикл. Выключите, если цикла нет, — HUD не будет вести календарь фаз.',
   every: 'Как часто повторяется весь цикл, от начала одной плодной фазы до следующей. Например, раз в год.',
   phases: 'Фазы идут по порядку с начала цикла. «Плодная» — в эту фазу можно зачать. «Кровь» — в эту фазу идёт кровь. Всё время после последней фазы и до нового цикла — покой.',
@@ -94,8 +95,8 @@ const раздел = (n, заголовок, суть, тело, { справа 
 function строкаФазы(ф, i, всего) {
   return `<div class="spe-row" data-phase="${i}">
     <span class="spe-idx" aria-hidden="true">${i + 1}</span>
-    <input type="text" class="text_pole" data-f="name" maxlength="30" value="${escapeHtml(ф.name || '')}" placeholder="Название фазы" aria-label="Название фазы">
-    <span class="spe-row-len"><span class="spe-u">длится</span><input type="number" class="text_pole spe-n" data-f="len.n" min="0.1" max="999" step="0.5" inputmode="decimal" value="${escapeHtml(String(ф.len?.n ?? 1))}" aria-label="Длина фазы">
+    <input type="text" class="text_pole" data-f="name" value="${escapeHtml(ф.name || '')}" placeholder="Название фазы" aria-label="Название фазы">
+    <span class="spe-row-len"><span class="spe-u">длится</span><input type="number" class="text_pole spe-n" data-f="len.n" min="0.1" step="0.5" inputmode="decimal" value="${escapeHtml(String(ф.len?.n ?? 1))}" aria-label="Длина фазы">
     <select class="hud-theme-select-input" data-f="len.unit" aria-label="Единица">${опции(ЕДИНИЦЫ_ВИДА, ф.len?.unit || 'weeks')}</select></span>
     <span class="spe-row-ticks"><label class="spe-chip is-fertile"><input type="checkbox" data-f="fertile"${ф.fertile ? ' checked' : ''}>плодная</label>
     <label class="spe-chip is-bleed"><input type="checkbox" data-f="bleed"${ф.bleed ? ' checked' : ''}>кровь</label></span>
@@ -105,8 +106,8 @@ function строкаФазы(ф, i, всего) {
 function строкаЭтапа(э, j) {
   return `<div class="spe-row is-stage" data-stage="${j}">
     <span class="spe-idx" aria-hidden="true">${j + 1}</span>
-    <input type="text" class="text_pole" data-f="name" maxlength="40" value="${escapeHtml(э.name || '')}" placeholder="Название этапа" aria-label="Название этапа">
-    <span class="spe-row-len"><span class="spe-u">длится</span><span class="spe-range"><input type="number" class="text_pole spe-n" data-f="from.n" min="0.1" max="999" step="0.5" inputmode="decimal" value="${escapeHtml(String(э.from?.n ?? 1))}" aria-label="От">–<input type="number" class="text_pole spe-n" data-f="to.n" min="0.1" max="999" step="0.5" inputmode="decimal" value="${escapeHtml(String(э.to?.n ?? э.from?.n ?? 1))}" aria-label="До"></span>
+    <input type="text" class="text_pole" data-f="name" value="${escapeHtml(э.name || '')}" placeholder="Название этапа" aria-label="Название этапа">
+    <span class="spe-row-len"><span class="spe-u">длится</span><span class="spe-range"><input type="number" class="text_pole spe-n" data-f="from.n" min="0.1" step="0.5" inputmode="decimal" value="${escapeHtml(String(э.from?.n ?? 1))}" aria-label="От">–<input type="number" class="text_pole spe-n" data-f="to.n" min="0.1" step="0.5" inputmode="decimal" value="${escapeHtml(String(э.to?.n ?? э.from?.n ?? 1))}" aria-label="До"></span>
     <select class="hud-theme-select-input" data-f="unit" aria-label="Единица">${опции(ЕДИНИЦЫ_ВИДА, э.from?.unit || 'months')}</select></span>
     <span class="spe-row-ticks"><select class="hud-theme-select-input" data-f="kind" aria-label="Где идёт этап">${опции(ВИДЫ_ЭТАПА, э.kind === 'incubate' ? 'incubate' : 'carry')}</select>
     <label class="spe-chip is-temp"><input type="checkbox" data-f="temp"${э.temp ? ' checked' : ''}>температура → пол</label></span>
@@ -134,18 +135,19 @@ function анкета(с) {
   const з = с.conceive && typeof с.conceive === 'object' ? с.conceive : {};
   const поУсловию = з.when === 'cond';
   const циклВкл = ц.on !== false;
-  const число = (f, v, а) => `<input type="number" class="text_pole spe-n" id="spe-i-${а.id}" data-f="${f}" min="${а.min}" max="${а.max}" step="${а.step || 1}" inputmode="${а.step && а.step < 1 ? 'decimal' : 'numeric'}" value="${escapeHtml(String(v))}"${а.label ? ` aria-label="${escapeHtml(а.label)}"` : ''}>`;
+  const число = (f, v, а) => `<input type="number" class="text_pole spe-n" id="spe-i-${а.id}" data-f="${f}" min="${а.min}"${а.max === undefined ? '' : ` max="${а.max}"`} step="${а.step || 1}" inputmode="${а.step && а.step < 1 ? 'decimal' : 'numeric'}" value="${escapeHtml(String(v))}"${а.label ? ` aria-label="${escapeHtml(а.label)}"` : ''}>`;
   const галка = (f, вкл, id = '') => `<input type="checkbox"${id ? ` id="spe-i-${id}"` : ''} data-f="${f}"${вкл ? ' checked' : ''}>`;
   const кто = раздел(1, 'Кто это', 'Имя вида и как модель его узнаёт.', `
       <div class="spe-grid">
-        ${полеСверху('name', 'Название', `<input type="text" class="text_pole" id="spe-i-name" data-f="name" maxlength="40" value="${escapeHtml(с.name || '')}" placeholder="например, Химеры">`)}
-        ${полеСверху('word', 'Слово для модели', `<input type="text" class="text_pole" id="spe-i-word" data-f="word" maxlength="24" value="${escapeHtml(с.word || '')}" placeholder="chimera">`)}
+        ${полеСверху('name', 'Название', `<input type="text" class="text_pole" id="spe-i-name" data-f="name" value="${escapeHtml(с.name || '')}" placeholder="например, Химеры">`)}
+        ${полеСверху('word', 'Слово для модели', `<input type="text" class="text_pole" id="spe-i-word" data-f="word" value="${escapeHtml(с.word || '')}" placeholder="chimera">`)}
         ${полеСверху('color', 'Цвет', `<select class="hud-theme-select-input" id="spe-i-color" data-f="color">${опции(ЦВЕТА_ВИДА, с.color || '')}</select>`)}
         ${полеСверху('names', 'Кто этого вида', `<input type="text" class="text_pole" id="spe-i-names" data-f="names" value="${escapeHtml(с.names || '')}" placeholder="имена через запятую">`)}
       </div>
-      ${полеСверху('hint', 'Коротко о виде', `<textarea class="text_pole" id="spe-i-hint" data-f="hint" rows="2" placeholder="например: двуногие с крыльями; в полной форме — кладка яиц">${escapeHtml(с.hint || '')}</textarea>`)}`);
+      ${полеСверху('hint', 'Коротко о виде', `<textarea class="text_pole" id="spe-i-hint" data-f="hint" rows="2" placeholder="например: двуногие с крыльями; в полной форме — кладка яиц">${escapeHtml(с.hint || '')}</textarea>`)}
+      ${полеГалка('males', 'Цикл и беременность бывают и у мужчин', галка('males', с.males))}`);
   const цикл = раздел(2, 'Цикл', 'Когда вид может зачать и как часто.', `
-      ${полеВРяд('every', 'Весь цикл повторяется раз в', `<input type="number" class="text_pole spe-n" id="spe-i-every" data-f="cycle.every.n" min="0.1" max="999" step="0.5" inputmode="decimal" value="${escapeHtml(String(ц.every?.n ?? 1))}"><select class="hud-theme-select-input" data-f="cycle.every.unit" aria-label="Единица">${опции(ЕДИНИЦЫ_ВИДА, ц.every?.unit || 'years')}</select>`)}
+      ${полеВРяд('every', 'Весь цикл повторяется раз в', `<input type="number" class="text_pole spe-n" id="spe-i-every" data-f="cycle.every.n" min="0.1" step="0.5" inputmode="decimal" value="${escapeHtml(String(ц.every?.n ?? 1))}"><select class="hud-theme-select-input" data-f="cycle.every.unit" aria-label="Единица">${опции(ЕДИНИЦЫ_ВИДА, ц.every?.unit || 'years')}</select>`)}
       <div class="spe-group">
         <div class="spe-lab spe-group-t"><span>Фазы по порядку</span>${вопрос('phases')}</div>${пояснение('phases')}
         <div class="spe-rows">${ц.phases.map((ф, i) => строкаФазы(ф, i, ц.phases.length)).join('') || '<div class="spe-note">Фаз пока нет.</div>'}</div>
@@ -164,7 +166,7 @@ function анкета(с) {
   const зачатие = раздел(3, 'Зачатие', 'Сколько зародышей и что считается попыткой.', `
       <div class="spe-group">
         <div class="spe-group-t">Зародыши</div>
-        ${полеВРяд('litter', 'Сколько за раз', `${число('litter.min', с.litter.min ?? 1, { id: 'litter', min: 1, max: 12, label: 'Зародышей от' })}<span class="spe-u">–</span>${число('litter.max', с.litter.max ?? с.litter.min ?? 1, { id: 'litterMax', min: 1, max: 12, label: 'Зародышей до' })}`)}
+        ${полеВРяд('litter', 'Сколько за раз', `${число('litter.min', с.litter.min ?? 1, { id: 'litter', min: 1, label: 'Зародышей от' })}<span class="spe-u">–</span>${число('litter.max', с.litter.max ?? с.litter.min ?? 1, { id: 'litterMax', min: 1, label: 'Зародышей до' })}`)}
         ${полеГалка('resorb', 'Часть зародышей может остановиться и рассосаться', галка('litter.resorb', с.litter.resorb))}
       </div>
       <div class="spe-group spe-try">
@@ -176,12 +178,12 @@ function анкета(с) {
       </div>
       <div class="spe-group">
         <div class="spe-group-t">После зачатия</div>
-        ${полеВРяд('endAfter', 'Плодная фаза держится ещё', число('conceive.endAfter', з.endAfter ?? 0, { id: 'endAfter', min: 0, max: 60 }), 'дн.')}
+        ${полеВРяд('endAfter', 'Плодная фаза держится ещё', число('conceive.endAfter', з.endAfter ?? 0, { id: 'endAfter', min: 0 }), 'дн.')}
         ${полеВРяд('endShow', 'Конец этой фазы виден', `<select class="hud-theme-select-input" id="spe-i-endShow" data-f="conceive.endShow">${опции([['test', 'после теста'], ['now', 'сразу']], з.endShow === 'now' ? 'now' : 'test')}</select>`)}
       </div>`);
   const пути = раздел(4, 'Пути вынашивания', 'Как растёт потомство: внутри, снаружи и сколько.', `
       ${с.paths.map((п, i) => `<div class="spe-path" data-path="${i}">
-        <div class="spe-path-top"><input type="text" class="text_pole" data-f="name" maxlength="30" value="${escapeHtml(п.name || '')}" placeholder="Название пути, например «Кладка»" aria-label="Название пути"><button type="button" class="spe-mini" data-act="del-path" title="Удалить путь" aria-label="Удалить путь">✕</button></div>
+        <div class="spe-path-top"><input type="text" class="text_pole" data-f="name" value="${escapeHtml(п.name || '')}" placeholder="Название пути, например «Кладка»" aria-label="Название пути"><button type="button" class="spe-mini" data-act="del-path" title="Удалить путь" aria-label="Удалить путь">✕</button></div>
         <div class="spe-rows">${(Array.isArray(п.stages) ? п.stages : []).map((э, j) => строкаЭтапа(э, j)).join('')}</div>
         <div class="spe-path-sum">${escapeHtml(итогПути(п))}</div>
         <button type="button" class="hud-theme-act" data-act="add-stage">➕ Добавить этап</button>
@@ -207,11 +209,10 @@ function частиЧувств(ч) {
   const о = ч && typeof ч === 'object' ? ч : {};
   return { early: String(о.early ?? ''), mid: String(о.mid ?? ''), late: String(о.late ?? '') };
 }
-// Фазы, пути и этапы, которые видит HUD: нормализация берёт 8 фаз (у
-// выключенного цикла — ни одной), 4 пути и по 6 этапов.
-const фазыЧувств = (с) => (с?.cycle?.on !== false && Array.isArray(с?.cycle?.phases) ? с.cycle.phases.slice(0, 8) : []);
-const этапыЧувств = (п) => (п && Array.isArray(п.stages) ? п.stages.slice(0, 6) : []);
-const путиЧувств = (с) => (Array.isArray(с?.paths) ? с.paths.slice(0, 4) : []);
+// Фазы, пути и этапы, которые видит HUD: у выключенного цикла фаз нет.
+const фазыЧувств = (с) => (с?.cycle?.on !== false && Array.isArray(с?.cycle?.phases) ? с.cycle.phases : []);
+const этапыЧувств = (п) => (п && Array.isArray(п.stages) ? п.stages : []);
+const путиЧувств = (с) => (Array.isArray(с?.paths) ? с.paths : []);
 const естьЧерновик = (с) => фазыЧувств(с).some(ф => ф && ф.feelDraft !== undefined)
   || путиЧувств(с).some(п => этапыЧувств(п).some(э => э && э.feelDraft !== undefined));
 /** Признаки строками, целиком, пока влезают в предел поля (600 у фазы, 400 у части этапа). */
@@ -456,8 +457,8 @@ export function открытьОкно() {
     const j = e.key === 'Home' ? 0 : e.key === 'End' ? все.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + все.length) % все.length;
     выбратьЧасть(все[j], true);
   }, true);
-  // «Принять» берёт только видимое (фазы включённого цикла, первые 8 фаз,
-  // 4 пути по 6 этапов); черновик остального просто пропадает.
+  // «Принять» берёт только видимое (фазы включённого цикла,
+  // пути и этапы); черновик остального просто пропадает.
   const принятьЧувства = (с, принять) => {
     const видно = new Set([...фазыЧувств(с), ...путиЧувств(с).flatMap(этапыЧувств)]);
     const снять = (x) => { if (x && x.feelDraft !== undefined) { if (принять && видно.has(x)) x.feel = x.feelDraft; delete x.feelDraft; } };
@@ -618,7 +619,7 @@ export function открытьОкно() {
     if (act === 'export') return выгрузить(с);
     if (act === 'lore') return панельЛора();
     if (act === 'delete' && с) {
-      const { уверены } = await import('./confirm-erase.js?v=23.91.27-species.1');
+      const { уверены } = await import('./confirm-erase.js?v=23.91.27-species.2');
       if (!await уверены({ что: с.name || 'этот вид', текст: 'Анкета пропадёт; у этого вида в карточках снова станет человеческая биология.' })) return;
       settings.speciesProfiles = список().filter(x => x !== с);
       показать(); сохранить(); return;
@@ -631,7 +632,7 @@ export function открытьОкно() {
       return;
     }
     if (act === 'feel-drop') {
-      const { уверены } = await import('./confirm-erase.js?v=23.91.27-species.1');
+      const { уверены } = await import('./confirm-erase.js?v=23.91.27-species.2');
       if (!await уверены({ что: 'черновик самочувствия', текст: 'Признаки, которые предложила модель, пропадут. Принятое раньше останется.' })) return;
       принятьЧувства(с, false); показать(); сохранить();
       return;
@@ -1010,7 +1011,7 @@ async function загрузитьЛорбук(имя) {
 // Этот чат: поля карточек (в группе — участников) и все книги, которые HUD
 // читает для чата (книга чата и карточки, встроенные, глобальные, книги HUD).
 async function записиЧата() {
-  const { подтянутьЛор, записиЛора } = await import('./render/canon.js?v=23.91.27-species.1');
+  const { подтянутьЛор, записиЛора } = await import('./render/canon.js?v=23.91.27-species.2');
   try { await подтянутьЛор({ заново: true }); } catch (_) { /* без лорбуков — только карточки */ }
   const ctx = window.SillyTavern?.getContext?.();
   const карточки = Array.isArray(ctx?.characters) ? ctx.characters : [];
@@ -1052,6 +1053,7 @@ Return ONLY one JSON object, no prose, in exactly this shape:
   "name": "species name in the language of the lore, e.g. Химеры",
   "word": "one latin lowercase word for the species, e.g. chimera",
   "hint": "one or two sentences on what this species is (language of the lore)",
+  "males": false,
   "cycle": {
     "on": true,
     "every": { "n": 1, "unit": "years" },
@@ -1072,6 +1074,8 @@ Return ONLY one JSON object, no prose, in exactly this shape:
 }
 
 Rules:
+- males: true ONLY if the lore says males of this species have the cycle or carry offspring too.
+- List every phase, path and stage the lore names, however many there are; keep names whole.
 - units: "days", "weeks", "months" or "years".
 - cycle.phases: the phases in order from the start of a cycle (estrus, luteal, menstruation…); the rest of the cycle until the next one is rest — do not add it. fertile: true for the phase when conception is possible; bleed: true for bleeding.
 - cycle.early: when the fertile phase can also come early under good conditions; need lists only the conditions the lore names, from: calm (low stress), fed, healthy, warm (good climate), partner (a partner, courtship, intimacy).

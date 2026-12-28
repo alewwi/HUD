@@ -19,15 +19,16 @@
 //     к вылуплению, окно температуры, когда она решает пол.
 // Анимации — через .hud-v: стоят, пока не навели мышь или не коснулись.
 
-import { escapeHtml } from '../utils.js?v=23.91.27-species.1';
-import { ДЕНЬ, срокМс, УСЛОВИЯ_ВИДА } from '../species.js?v=23.91.27-species.1';
-import { отрезкиЦикла, беременностьВида } from './species-calendar.js?v=23.91.27-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.27-species.2';
+import { ДЕНЬ, срокМс, УСЛОВИЯ_ВИДА } from '../species.js?v=23.91.27-species.2';
+import { отрезкиЦикла, беременностьВида } from './species-calendar.js?v=23.91.27-species.2';
 
 const z = (n) => String(n).padStart(2, '0');
 const огр = (x, a, b) => Math.max(a, Math.min(b, x));
 const f1 = (n) => (Math.round(n * 10) / 10).toString();
 function дата(ms, годСцены) {
   const d = new Date(ms);
+  if (Number.isNaN(+d)) return '—';   // срок в миллионы лет: такой даты у календаря нет
   return `${z(d.getUTCDate())}.${z(d.getUTCMonth() + 1)}` + (годСцены && d.getUTCFullYear() !== годСцены ? '.' + d.getUTCFullYear() : '');
 }
 const склон = (n, a, b, c) => { const k = Math.abs(n) % 100, d = k % 10; return k > 10 && k < 20 ? c : d === 1 ? a : d >= 2 && d <= 4 ? b : c; };
@@ -89,7 +90,7 @@ function видВиток(ц, T, годСцены) {
     + отрезки + пройдено
     + `<circle class="spc-now-ring" cx="${f1(x)}" cy="${f1(y)}" r="6"/><circle class="spc-now" cx="${f1(x)}" cy="${f1(y)}" r="3.4"/>`
     + `</svg>`;
-  const ОТКУДА = { first: 'по календарю', calendar: 'по календарю', after: 'после родов', model: 'по сюжету', early: 'раньше срока', cut: 'оборвала попытка' };
+  const ОТКУДА = { first: 'по календарю', calendar: 'по календарю', after: 'после родов', loss: 'после потери', model: 'по сюжету', early: 'раньше срока', cut: 'оборвала попытка' };
   const плодная = ц.отрезки.find(x => x.fertile);
   const след = ц.следующий && !ц.плодная ? `<span class="spc-next"><i aria-hidden="true"></i>${escapeHtml(плодная ? плодная.name : 'плодная фаза')} ≈ ${дата(ц.следующий, годСцены)} · ${через(ц.следующий, T)}</span>` : '';
   const чипы = ц.отрезки.map((ф, i) => {
@@ -131,17 +132,23 @@ const ЗНАК_СОБЫТИЯ = {
   hatch: '<path class="ev-egg" d="M0 -5.5C3 -5.5 4.3 -1.2 4.3 1.4 4.3 4 2.4 5.6 0 5.6S-4.3 4 -4.3 1.4C-4.3 -1.2 -3 -5.5 0 -5.5Z"/><path class="ev-crack" d="M-3.6 0.2L-1.6 -1.4 -0.2 0.6 1.4 -1.2 3.6 0.4"/>',
 };
 const ИМЯ_СОБЫТИЯ = { lay: 'кладка', birth: 'роды', hatch: 'вылупление' };
+// На рисунке не больше двенадцати точек, сколько их на самом деле — рядом числом.
+// Остановившихся — та же доля, что и на самом деле.
+const НА_РИСУНКЕ = 12;
+const живыхНаРисунке = (з) => { const n = Math.min(з.всего, НА_РИСУНКЕ); return Math.max(1, n - Math.round(n * (з.всего - з.останется) / з.всего)); };
 function семена(з, x0, y0) {
   let out = '';
-  const n = Math.min(з.всего, 12);
+  const n = Math.min(з.всего, НА_РИСУНКЕ), живых = живыхНаРисунке(з);
   for (let i = 0; i < n; i++) {
     const у = (i / n) * Math.PI * 2 - Math.PI / 2;
     const r = n === 1 ? 0 : 6.2;
-    const ушло = з.рассосались && i >= з.останется;
+    const ушло = з.рассосались && i >= живых;
     out += `<circle class="spc-seed${ушло ? ' is-gone' : ''}" style="--i:${i}" cx="${f1(x0 + r * Math.cos(у))}" cy="${f1(y0 + r * Math.sin(у))}" r="2.3"/>`;
   }
   return out;
 }
+// Подпись ветки стоит в рисунке одной строкой: длинное имя целиком — на кнопке ниже.
+const коротко = (s) => { const б = [...String(s)]; return б.length > 16 ? б.slice(0, 15).join('') + '…' : б.join(''); };
 function видРазвилка(в, б, T, годСцены, кто, зачатие) {
   const W = 200, X0 = 16, X1 = 192, Y = 34;
   const пути = в.paths;
@@ -157,7 +164,7 @@ function видРазвилка(в, б, T, годСцены, кто, зачат�
       const dy = (i - (пути.length - 1) / 2) * 20;
       const конец = развилкаX + масштаб(длина(п));
       ветки += `<path class="spc-branch" d="M${развилкаX} ${Y} C${развилкаX + 14} ${Y} ${развилкаX + 10} ${Y + dy} ${развилкаX + 26} ${Y + dy} L${f1(Math.min(конец, X1))} ${Y + dy}"/>`
-        + `<text class="spc-branch-name" x="${развилкаX + 30}" y="${Y + dy - 4}">${escapeHtml(п.name)}</text>`;
+        + `<text class="spc-branch-name" x="${развилкаX + 30}" y="${Y + dy - 4}">${escapeHtml(коротко(п.name))}</text>`;
     });
   } else {
     // Выбранная ветка — этапы по настоящим датам, прочие — бледные отростки.
@@ -179,7 +186,11 @@ function видРазвилка(в, б, T, годСцены, кто, зачат�
     });
     ветки += `<circle class="spc-now-ring" cx="${f1(xNow)}" cy="${Y}" r="5.5"/><circle class="spc-now" cx="${f1(xNow)}" cy="${Y}" r="3"/>`;
   }
-  const svg = `<svg class="spc-fork" viewBox="0 0 ${W} ${б.нужноВыбрать ? 34 + пути.length * 12 + 6 : 52}" role="img" aria-label="${escapeHtml(б.нужноВыбрать ? 'Беременность: путь не выбран' : `Беременность: ${б.путь.name}, ${б.этап.name}`)}">`
+  // Веток больше четырёх — рисунок растёт в обе стороны от ствола.
+  const много = б.нужноВыбрать && пути.length > 4;
+  const верх = много ? Y - (пути.length - 1) * 10 - 18 : 0;
+  const высота = много ? (пути.length - 1) * 20 + 26 : б.нужноВыбрать ? 34 + пути.length * 12 + 6 : 52;
+  const svg = `<svg class="spc-fork" viewBox="0 ${верх} ${W} ${высота}" role="img" aria-label="${escapeHtml(б.нужноВыбрать ? 'Беременность: путь не выбран' : `Беременность: ${б.путь.name}, ${б.этап.name}`)}">`
     + `<path class="spc-stem" d="M${X0} ${Y}L${развилкаX} ${Y}"/>`
     + ветки + семена(б.зародыши, X0, Y) + `</svg>`;
   // Текущий этап и что впереди.
@@ -197,7 +208,7 @@ function видРазвилка(в, б, T, годСцены, кто, зачат�
       + (б.выборИгрока ? `<button type="button" class="spc-unpick" data-spc-path="" data-spc-kto="${escapeHtml(кто)}" data-spc-c="${зачатие}">выбрать путь заново</button>` : '')
       + `</div>`;
   const з = б.зародыши;
-  const зародыши = `<div class="spc-embryos"><span class="spc-seeds" aria-hidden="true">${Array.from({ length: Math.min(з.всего, 12) }, (_, i) => `<i class="${з.рассосались && i >= з.останется ? 'is-gone' : ''}"></i>`).join('')}</span><small>${з.рассосались ? `развиваются ${з.живых} из ${з.всего}` : з.всего > 1 ? `${з.всего} ${склон(з.всего, 'зародыш', 'зародыша', 'зародышей')}` : 'один зародыш'}${в.litter.resorb && !з.рассосались && з.всего > 1 ? ' · часть может остановиться' : ''}</small></div>`;
+  const зародыши = `<div class="spc-embryos"><span class="spc-seeds" aria-hidden="true">${Array.from({ length: Math.min(з.всего, НА_РИСУНКЕ) }, (_, i) => `<i class="${з.рассосались && i >= живыхНаРисунке(з) ? 'is-gone' : ''}"></i>`).join('')}</span><small>${з.рассосались ? `развиваются ${з.живых} из ${з.всего}` : з.всего > 1 ? `${з.всего} ${склон(з.всего, 'зародыш', 'зародыша', 'зародышей')}` : 'один зародыш'}${в.litter.resorb && !з.рассосались && з.всего > 1 ? ' · часть может остановиться' : ''}</small></div>`;
   const этапы = б.нужноВыбрать ? '' : `<ol class="spc-stages">${б.этапы.map(x => `<li class="${x.i < б.сейчас ? 'is-past' : x.i === б.сейчас ? 'is-now' : ''}${x.kind === 'incubate' ? ' is-out' : ''}"><b>${escapeHtml(x.name)}</b><small>${срокЭтапа(x)}${x.temp ? ' · температура решает пол' : ''}</small></li>`).join('')}</ol>`;
   return `<div class="spc-preg">${svg}${инфо}${зародыши}${этапы}</div>`;
 }
@@ -210,7 +221,7 @@ function срокЭтапа(э) {
 
 function видГнездо(б, T, годСцены) {
   const э = б.этап;
-  const n = огр(б.зародыши.живых, 1, 12);
+  const всего = Math.max(1, б.зародыши.живых), n = Math.min(всего, НА_РИСУНКЕ);
   const доля = огр((T - э.с) / Math.max(ДЕНЬ, э.по - э.с), 0, 1);
   const ряды = n <= 4 ? [n] : n <= 8 ? [Math.ceil(n / 2), Math.floor(n / 2)] : [4, 4, n - 8];
   let яйца = '', k = 0;
@@ -225,7 +236,7 @@ function видГнездо(б, T, годСцены) {
       яйца += `<g transform="translate(${f1(x)} ${f1(y)}) scale(${м})"><g class="spc-egg" style="--i:${k++}"><ellipse rx="6.4" ry="8.2"/><circle class="sp" cx="-2" cy="-2.6" r=".9"/><circle class="sp" cx="2.2" cy="1.4" r=".7"/>${доля > 0.8 ? '<path class="crack" d="M-5 -1L-2 -3 0 -0.6 2.4 -3.2 5 -1"/>' : ''}</g></g>`;
     }
   });
-  const svg = `<svg class="spc-nest" viewBox="0 0 120 64" role="img" aria-label="${escapeHtml(`Кладка: ${n} ${склон(n, 'яйцо', 'яйца', 'яиц')}`)}">`
+  const svg = `<svg class="spc-nest" viewBox="0 0 120 64" role="img" aria-label="${escapeHtml(`Кладка: ${всего} ${склон(всего, 'яйцо', 'яйца', 'яиц')}`)}">`
     + `<path class="nest-back" d="M14 40 C24 22 96 22 106 40"/>`
     + яйца
     + `<path class="nest-bowl" d="M10 40 C14 60 106 60 110 40 C96 50 24 50 10 40Z"/>`
@@ -233,7 +244,7 @@ function видГнездо(б, T, годСцены) {
     + `</svg>`;
   return `<div class="spc-clutch">${svg}<div class="spc-side">`
     + `<b class="spc-phase is-out">${escapeHtml(э.name)}</b>`
-    + `<small class="spc-day">${n} ${склон(n, 'яйцо', 'яйца', 'яиц')} · ${длительность(Math.max(ДЕНЬ, T - э.с))} из ${срокЭтапа(э)}</small>`
+    + `<small class="spc-day">${всего} ${склон(всего, 'яйцо', 'яйца', 'яиц')} · ${длительность(Math.max(ДЕНЬ, T - э.с))} из ${срокЭтапа(э)}</small>`
     + (б.событие ? `<span class="spc-next is-hatch"><i aria-hidden="true"></i>вылупление ≈ ${дата(б.событие.мин, годСцены)}${б.событие.макс - б.событие.мин > 2 * ДЕНЬ ? '–' + дата(б.событие.макс, годСцены) : ''} · ${T > б.событие.макс ? 'уже пора' : через(б.событие.мин, T)}</span>` : '')
     + (б.тепло ? `<span class="spc-flag is-temp">температура решает пол</span>` : '')
     + `</div></div>`;
@@ -260,8 +271,9 @@ function видСкрытойФазы(с, T, годСцены) {
  * кубик зачатия (готовая разметка от карточки), prg — строки беременности
  * от модели (отец, как проходит) для показа под развилкой.
  */
+// потеряHtml — плашка «Конец беременности» (render/pregnancy-loss.js) над циклом.
 // плюсHtml — «Кто отец?», толчки, «Кто знает», имена (render/pregnancy-plus.js) у идущей беременности.
-export function buildSpeciesBlock(к, { кто = '', зачатиеHtml = '', prgСтроки = '', плюсHtml = '' } = {}) {
+export function buildSpeciesBlock(к, { кто = '', зачатиеHtml = '', prgСтроки = '', плюсHtml = '', потеряHtml = '' } = {}) {
   if (!к || !к.вид) return '';
   const в = к.вид;
   const T = к.T;
@@ -269,12 +281,13 @@ export function buildSpeciesBlock(к, { кто = '', зачатиеHtml = '', pr
   const шапка = `<div class="spc-head"><span class="spc-badge"><i aria-hidden="true">${escapeHtml((в.name || '?').charAt(0).toUpperCase())}</i>${escapeHtml(в.name)}</span>${к.форма ? `<em class="hud-v-tag">${escapeHtml(к.форма)}</em>` : ''}</div>`;
   let тело = '';
   if (!Number.isFinite(T)) тело = `<p class="spc-empty">Нет даты сцены — календарю не от чего считать.</p>`;
+  else if (к.мужчина && !к.беременность) тело = '<p class="spc-empty">У мужчин этого вида нет цикла и вынашивания. Изменить можно в анкете вида.</p>';
   else if (к.беременность && к.беременность.кладкой) тело = видГнездо(к.беременность, T, годСцены) + prgСтроки + плюсHtml;
   else if (к.беременность) тело = видРазвилка(в, к.беременность, T, годСцены, кто, к.зачатие) + prgСтроки + плюсHtml;
   else if (к.скрыто) тело = видСкрытойФазы(к.скрыто, T, годСцены) + зачатиеHtml;
   else if (к.цикл && !к.цикл.пауза) тело = видВиток(к.цикл, T, годСцены) + условияHtml(в, к.цикл) + зачатиеHtml;
   else if (!в.cycle.on) тело = `<p class="spc-empty">Цикла в анкете вида нет.</p>` + зачатиеHtml;
-  return `<div class="hud-v hud-spc"${в.color ? ` data-spc-color="${escapeHtml(в.color)}"` : ''}>${шапка}${тело}</div>`;
+  return `<div class="hud-v hud-spc"${в.color ? ` data-spc-color="${escapeHtml(в.color)}"` : ''}>${шапка}${потеряHtml}${тело}</div>`;
 }
 
 /**

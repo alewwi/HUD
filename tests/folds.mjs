@@ -30,7 +30,7 @@ for (const [список, запись] of [...ЗАПИСИ, ...ВНУТРИ]) f
 
 // Виды, у которых сворачивание терялось: каждый назван в таблице.
 const все = ЗАПИСИ.concat(ВНУТРИ).map(х => х.join(' ')).join(' ');
-for (const с of ['hud-vp-redact', 'hud-vp-blind', 'hud-vp-puzzle', 'hud-ob-beads', 'hud-ob-film', 'hud-ob-pockets', 'hud-ob-case', 'hud-v-kg', 'hud-f-key', 'hud-f-phys', 'hud-sgrid-warns', 'hud-tst-list',
+for (const с of ['hud-vp-redact', 'hud-vp-blind', 'hud-vp-puzzle', 'hud-ob-beads', 'hud-ob-film', 'hud-ob-pockets', 'hud-ob-case', 'hud-v-kg', 'spc-chips', 'spc-early', 'spc-stages', 'spc-choose', 'hud-f-key', 'hud-f-phys', 'hud-sgrid-warns', 'hud-tst-list',
   'hud-diary-container', 'hud-jv', 'hud-pets', 'hud-world-section-news', 'hud-comments-list', 'hud-afisha-grid', 'hud-docs', 'hud-keeps', 'hud-vp-city-list', 'hud-vp-cams', 'hud-vp-novels', 'tavern-notices', 'm-sheet', 'm-content', 'arc-list'])
   проверить(`${с}: длинный список сворачивается`, все.includes('.' + с));
 

@@ -23,8 +23,8 @@
 // settings.speciesProfiles = [профиль], формат — нормализовать() ниже. Тот же
 // формат — в файле для обмена (species-ui.js) и в ответе модели «из лора».
 
-import { режимВидов } from './species-chat.js?v=23.91.27-species.1';
-import { settings } from './settings.js?v=23.91.27-species.1';
+import { режимВидов } from './species-chat.js?v=23.91.27-species.2';
+import { settings } from './settings.js?v=23.91.27-species.2';
 
 export const ДЕНЬ = 864e5;
 export const МС_ЕДИНИЦЫ = { days: ДЕНЬ, weeks: 7 * ДЕНЬ, months: 30.44 * ДЕНЬ, years: 365.25 * ДЕНЬ };
@@ -49,12 +49,13 @@ const текст = (v) => String(v ?? '').replace(/\r\n?/g, '\n').trim();
 
 /** Слово для модели: латиница, цифры, дефис. */
 export function словоВида(s) {
-  return String(s || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24);
+  return String(s || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
 }
+/** Внутренний код пути или фазы: коротким, игрок его не видит. */
+const кодПути = (s) => словоВида(s).slice(0, 24);
 /** Ключ фазы, этапа или пути: из названия, латиницей; пусто — запасной. */
 function ключИз(s, запас) {
-  const к = словоВида(s);
-  return к || запас;
+  return кодПути(s) || запас;
 }
 
 /** Срок { n, unit } → мс. Неверное — null. */
@@ -68,31 +69,31 @@ function срок(с, запасN, запасЕд) {
   const unit = с && МС_ЕДИНИЦЫ[с.unit] ? с.unit : запасЕд;
   let n = Number(String(с && с.n !== undefined ? с.n : запасN).replace(',', '.'));
   if (!Number.isFinite(n) || n <= 0) n = запасN;
-  return { n: Math.round(огр(n, 0.1, 999) * 10) / 10, unit };
+  return { n: Math.max(0.001, Math.round(n * 1000) / 1000), unit };
 }
 
 /** Профиль в рабочем виде: всё проверено и ограничено, лишнее отброшено. */
 export function нормализовать(п, номер = 0) {
   const в = п && typeof п === 'object' ? п : {};
-  const name = строка(в.name, 40);
+  const name = строка(в.name);
   const word = словоВида(в.word) || словоВида(name.normalize('NFD')) || '';
   const ц = в.cycle && typeof в.cycle === 'object' ? в.cycle : {};
-  const фазы = (Array.isArray(ц.phases) ? ц.phases : []).slice(0, 8).map((ф, i) => ({
+  const фазы = (Array.isArray(ц.phases) ? ц.phases : []).map((ф, i) => ({
     key: ключИз(ф && (ф.key || ф.name), 'phase' + (i + 1)),
-    name: строка(ф && ф.name, 30) || 'Фаза ' + (i + 1),
+    name: строка(ф && ф.name) || 'Фаза ' + (i + 1),
     len: срок(ф && ф.len, 1, 'weeks'),
     fertile: !!(ф && ф.fertile),
     bleed: !!(ф && ф.bleed),
     // Самочувствие в эту фазу: признак на строку (живые детали, body-cues.js).
     feel: текст(ф && ф.feel),
   }));
-  const пути = (Array.isArray(в.paths) ? в.paths : []).slice(0, 4).map((пу, i) => {
-    const этапы = (Array.isArray(пу && пу.stages) ? пу.stages : []).slice(0, 6).map((э, j) => {
+  const пути = (Array.isArray(в.paths) ? в.paths : []).map((пу, i) => {
+    const этапы = (Array.isArray(пу && пу.stages) ? пу.stages : []).map((э, j) => {
       const from = срок(э && э.from, 1, 'months');
       let to = срок(э && (э.to || э.from), from.n, from.unit);
       if (срокМс(to) < срокМс(from)) to = { ...from };
       return {
-        name: строка(э && э.name, 40) || 'Этап ' + (j + 1),
+        name: строка(э && э.name) || 'Этап ' + (j + 1),
         from, to,
         kind: э && э.kind === 'incubate' ? 'incubate' : 'carry',
         temp: !!(э && э.temp),
@@ -103,12 +104,14 @@ export function нормализовать(п, номер = 0) {
     if (!этапы.length) этапы.push({ name: 'Вынашивание', from: { n: 9, unit: 'months' }, to: { n: 9, unit: 'months' }, kind: 'carry', temp: false, note: '' });
     // Инкубация не может идти первой: яйца сначала надо выносить.
     if (этапы[0].kind === 'incubate') этапы[0].kind = 'carry';
-    return { id: ключИз(пу && (пу.id || пу.name), 'path' + (i + 1)), name: строка(пу && пу.name, 30) || 'Путь ' + (i + 1), stages: этапы, note: строка(пу && пу.note) };
+    return { id: ключИз(пу && (пу.id || пу.name), 'path' + (i + 1)), name: строка(пу && пу.name) || 'Путь ' + (i + 1), stages: этапы, note: строка(пу && пу.note) };
   });
   // Ключи путей и фаз — уникальные: по ним модель называет путь.
   const занято = new Set();
   for (const пу of пути) { let к = пу.id, i = 2; while (занято.has(к)) к = пу.id + '-' + i++; пу.id = к; занято.add(к); }
-  const мин = огр(Math.round(Number(в.litter?.min) || 1), 1, 12);
+  // Сколько фаз, путей, этапов и зародышей — решает игрок или лор: потолка нет.
+  const штук = (v, запас) => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= 1 ? n : запас; };
+  const мин = штук(в.litter?.min, 1);
   const условия = (Array.isArray(ц.early?.need) ? ц.early.need : []).filter(к => УСЛОВИЕ.has(к));
   // Зачатие по желанию: что считается попыткой, сколько бросков за фазу,
   // когда эструс обрывается. По умолчанию — как у людей: любая близость,
@@ -122,6 +125,8 @@ export function нормализовать(п, номер = 0) {
     color: ЦВЕТ.has(в.color) ? в.color : '',
     names: строка(в.names),
     hint: текст(в.hint),
+    // Цикл и вынашивание бывают и у мужчин вида (cast.js, чегоНетУМужчины).
+    males: !!в.males,
     cycle: {
       on: ц.on !== false && фазы.length > 0,
       every: срок(ц.every, 1, 'years'),
@@ -130,14 +135,14 @@ export function нормализовать(п, номер = 0) {
       chanceIn: огр(Math.round(Number(ц.chanceIn ?? 60)), 0, 100),
       chanceOut: огр(Math.round(Number(ц.chanceOut ?? 2)), 0, 100),
     },
-    litter: { min: мин, max: огр(Math.round(Number(в.litter?.max) || мин), мин, 12), resorb: !!(в.litter && в.litter.resorb) },
+    litter: { min: мин, max: Math.max(мин, штук(в.litter?.max, мин)), resorb: !!(в.litter && в.litter.resorb) },
     conceive: {
       signs: строка(з.signs),
       when: з.when === 'cond' && условиеПопытки ? 'cond' : 'any',
       cond: условиеПопытки,
       once: !!з.once,
       endOnTry: !!з.endOnTry,
-      endAfter: огр(Math.round(Number(з.endAfter) || 0), 0, 60),
+      endAfter: Number.isFinite(Number(з.endAfter)) ? Math.max(0, Math.round(Number(з.endAfter))) : 0,
       // Выбор игрока: конец эструса после зачатия виден только после теста
       // ('test') или сразу ('now') — тогда он подсказывает итог кубика.
       endShow: з.endShow === 'now' ? 'now' : 'test',
@@ -193,7 +198,7 @@ export function человеческаяФаза(ф) {
 export function новыйВид() {
   return {
     id: 'spc' + Date.now().toString(36),
-    name: '', word: '', color: '', names: '', hint: '',
+    name: '', word: '', color: '', names: '', hint: '', males: false,
     cycle: {
       on: true, every: { n: 6, unit: 'months' },
       phases: [
@@ -244,9 +249,24 @@ export const естьВиды = () => видыИзНастроек().length > 0;
 export function видИзПоля(значение) {
   const s = String(значение || '').trim();
   if (!s || /^(?:empty|none|нет|-|—|human|человек)$/i.test(s)) return null;
-  const голова = s.split(/[;|]/)[0];
-  const виды = видыИзНастроек();
-  return виды.find(в => в.rx.test(голова)) || виды.find(в => в.rx.test(s)) || null;
+  // Подошло несколько («dire-wolf» — и dire-wolf, и wolf) — берём самое длинное совпадение.
+  const лучший = (т) => {
+    let вид = null, длина = 0;
+    for (const в of видыИзНастроек()) { const м = т.match(в.rx); if (м && м[0].length > длина) { вид = в; длина = м[0].length; } }
+    return вид;
+  };
+  return лучший(s.split(/[;|]/)[0]) || лучший(s);
+}
+
+// Поле Sp модель иногда пропускает на ход: тогда вид — последний, который она
+// назвала этому человеку в чате. Прошлые ходы читает render/species-calendar.js,
+// он и отдаёт сюда поиск (этот файл о чате не знает).
+let видИзЧата = null;
+export function задатьВидИзЧата(поиск) { видИзЧата = поиск; }
+/** Sp из прошлых ходов до индекса (null — до конца чата) или ''. */
+export function прошлыйВид(имя, игрок = false, индекс = null) {
+  if (!видИзЧата || !естьВиды() || (!имя && !игрок)) return '';
+  try { return видИзЧата(имя, игрок, индекс) || ''; } catch (_) { return ''; }
 }
 
 /**
@@ -263,7 +283,10 @@ export function видВСнимке(снимок, кто, имяИгрока = 
   const в = sp ? видИзПоля(sp) : null;
   if (в) return { вид: в, sp };
   const поИмени = имя ? видыИзНастроек().find(x => x.кто.some(к => норм(к) === норм(имя))) : null;
-  return поИмени ? { вид: поИмени, sp } : null;
+  if (поИмени) return { вид: поИмени, sp };
+  if (!з || typeof з !== 'object' || 'Sp' in з || 'Биология вида' in з) return null;
+  const было = прошлыйВид(имя, кто === 'user'), прошлый = было ? видИзПоля(было) : null;
+  return прошлый ? { вид: прошлый, sp: было } : null;
 }
 
 /** Подкод поля Sp: «est: on; pth: egg» → значение или ''. */
@@ -276,16 +299,16 @@ const НЕТ = /^(?:no|none|off|empty|false|нет|-|—|0)$/i;
 /** Разбор поля Sp в события хода. */
 export function событияПоля(значение) {
   const est = частьПоля(значение, 'est'), lay = частьПоля(значение, 'lay'), hch = частьПоля(значение, 'hch'), try_ = частьПоля(значение, 'try');
-  const деньЭструса = est.match(/(?:day|день)\s*(\d{1,3})/i);
+  const деньЭструса = est.match(/(?:day|день)\s*(\d+)/i);
   return {
     эструс: !!est && !НЕТ.test(est),
     деньЭструса: деньЭструса ? +деньЭструса[1] : null,
-    путь: словоВида(частьПоля(значение, 'pth')),
+    путь: кодПути(частьПоля(значение, 'pth')),
     кладка: !!lay && !НЕТ.test(lay),
     вылупление: !!hch && !НЕТ.test(hch),
     // try: yes — в этом ходу случилось условие зачатия из анкеты (попытка засчитана).
     попытка: !!try_ && !НЕТ.test(try_),
-    форма: строка(частьПоля(значение, 'shp'), 30),
+    форма: строка(частьПоля(значение, 'shp')),
   };
 }
 
@@ -316,6 +339,7 @@ function видДляМодели(в) {
   if (з.endAfter > 0 && в.cycle.on) ч.push(`after conception the fertile phase still lasts about ${з.endAfter} days, then ends`);
   ч.push(в.litter.max > 1 ? `${в.litter.min}–${в.litter.max} embryos${в.litter.resorb ? ', some may stop early and resorb' : ''}` : 'one embryo');
   if (в.paths.length) ч.push(`ways to carry: ${в.paths.map(путьДляМодели).join(' | ')}`);
+  ч.push(в.males ? 'males of this species have this cycle too and can carry offspring themselves' : 'only females have this cycle and carry offspring, never write est or Prg for a male');
   const описание = [в.hint, в.notes].filter(Boolean).join(' ').replace(/\s+/g, ' ');
   return `${в.word} (${в.name}): ${ч.join('; ')}${описание ? '. ' + описание : ''}`;
 }

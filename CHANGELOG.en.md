@@ -4,6 +4,20 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.27-species.2 — 2026-12-28
+
+- New: the species profile has a tick “Males can have the cycle and pregnancy too”. It also works when you marked the character as male in the card yourself. Off by default.
+- New: after a pregnancy loss a species card shows “End of pregnancy” with an undo button, and the cycle starts again from rest. The HUD and the model used to treat the pregnancy as still going.
+- Changed: the profile has no hidden limits any more. There can be any number of phases, paths, stages and embryos, and names are not cut.
+- Changed: long lists of phases, stages and paths fold after three, “More” opens the rest. Small labels are at least 11 px.
+- Faster: cards with species build at once in a long chat. With 600 turns it used to take about five seconds.
+- Fixed: turns hidden with /hide and offloaded turns count as history again, so they no longer shift the species calendar.
+- Fixed: if the model leaves the species out of one reply, the block stays and a clutch is not lost. A species recognised by name from the profile now shows in the card, for characters and for the player.
+- Fixed: the due date and the number of embryos no longer change from turn to turn, and a term over 999 weeks is read in full.
+- Fixed: species with similar names, such as “Elves” and “Dark elves”, are no longer mixed up.
+- Fixed: estrus no longer starts right after birth when the species has a short cycle.
+- Fixed: the “noticed or not” dice understands the chance wherever the model puts it: at the start, mid-sentence, or as “noticeable, 80%”. “100% unnoticed” is no longer read as “surely noticed”, and “94% of the notes” is no longer read as a chance.
+
 ## 23.91.27-species.1 — 2026-12-27
 
 - New: every chat has its own set of custom stats. They used to be switched on all at once and for every story. Now each one has a tick that works only in the open chat.

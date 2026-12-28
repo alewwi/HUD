@@ -8,6 +8,15 @@ const metadata = () => контекст()?.chatMetadata || контекст()?.c
 export function ручнойПол(кто, м = metadata()) {
   return м?.tavernosHudGender?.[кто] || '';
 }
+// 🧬 У вида с галкой «цикл и беременность бывают и у мужчин» отметка «мужчина»
+// цикла не отменяет: он мужчина, просто вид такой. Кто этого вида, знает
+// cast.js — он и отдаёт сюда проверку (этот файл ничего не импортирует).
+let носитель = () => false;
+export function задатьНосителей(проверка) { носитель = проверка; }
+/** Мужчина этого вида носит? кто — 'user' или 'char:Имя', о — его запись, если она под рукой. */
+export function носитУВида(кто, о = null) { try { return носитель(кто, о) === true; } catch (_) { return false; } }
+/** Отмечен мужчиной, и цикла с беременностью у него не бывает. */
+export function отмеченМужчиной(кто, о = null) { return ручнойПол(кто) === 'm' && !носитУВида(кто, о); }
 export function записатьПол(кто, пол, м) {
   if (!м || !(кто === 'user' || /^char:.+/u.test(кто))) throw new Error('Не удалось определить карточку в чате');
   if (м.tavernosHudNotes?.разовые) {
@@ -22,7 +31,7 @@ export function записатьПол(кто, пол, м) {
 export function полДляМодели() {
   return Object.entries(metadata()?.tavernosHudGender || {}).map(([кто, пол]) =>
     (кто === 'user' ? '{{user}} (us)' : JSON.stringify(кто.slice(5))) + (пол === 'm'
-      ? ' is male. Omit Mns, Prg and Pp for him. ' + (кто === 'user' ? 'In UW, use his own anatomy and omit ch.' : 'In W, omit ch and vaginal lb.')
+      ? (носитУВида(кто) ? ' is male. Males of his species have the cycle and carry offspring themselves: keep Sp, Prg and Pp for him. ' : ' is male. Omit Mns, Prg and Pp for him. ') + (кто === 'user' ? 'In UW, use his own anatomy and omit ch.' : 'In W, omit ch and vaginal lb.')
       : ' is female.')).join('\n');
 }
 
@@ -118,7 +127,7 @@ export function применитьРучнойПол(hud) {
   for (const [кто, пол] of Object.entries(записи)) {
     if (пол !== 'm') continue;
     const карточки = кто === 'user' ? [hud.us] : персонажи.filter(о => 'char:' + String(о?.N || '').trim() === кто);
-    if (карточки.length > 1) continue;
+    if (карточки.length > 1 || носитУВида(кто, карточки[0])) continue;
     if (очиститьКарточку(карточки[0], кто)) изменено = true;
     const игрок = контекст()?.name1;
     if (кто === 'user' && персонажи.some(о => String(о?.N || '').trim() === игрок)) continue;
