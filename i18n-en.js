@@ -969,6 +969,7 @@ export const СЛОВАРЬ_EN = {
   "Закрепить нечего: впишите вторичный пол (ss:) или запах (sc:)": "Nothing to pin: type the secondary sex (ss:) or the scent (sc:).",
   "Течка и гон": "Heat and rut",
   "У владельца нет течки и гона": "The owner has no heat or rut",
+  "Владельца нет в сцене": "The owner is not in the scene",
   "Нет даты сцены — сроки не посчитать": "No scene date, so the timing can't be worked out",
   "пауза: беременность": "paused: pregnancy",
   "пауза после родов": "paused after birth",

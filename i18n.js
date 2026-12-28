@@ -26,11 +26,11 @@
 // английское: персонаж по имени Leo не должен стать знаком зодиака.
 // Текст для модели — всегда английский: тМодели().
 
-import { settings } from './settings.js?v=23.91.27-omega.1';
+import { settings } from './settings.js?v=23.91.27-omega.2';
 // Словарь i18n-en.js — больше мегабайта: при русском интерфейсе он не нужен и
 // не грузится. Едет через загрузитьАнглийский() — до первой карточки
 // (index.js, initApp) или перед сменой языка (settings-ui.js).
-import { ЯЗЫКИ } from './translations/languages.js?v=23.91.27-omega.1';
+import { ЯЗЫКИ } from './translations/languages.js?v=23.91.27-omega.2';
 
 /** Выбранный язык интерфейса: 'ru', 'en' или код из translations/ ('zh', 'es' …). */
 // Свой перевод, загруженный файлом в настройках (код 'file'): переводчик
@@ -93,7 +93,7 @@ export const файлПеревода = () => { const ф = прочитатьФ�
  */
 export async function загрузитьФайлПеревода(текст) {
   const [{ собратьЯзык }, { default: мета }] = await Promise.all([
-    import('./translations/table.js?v=23.91.27-omega.1'), import('./translations/meta.js?v=23.91.27-omega.1')]);
+    import('./translations/table.js?v=23.91.27-omega.2'), import('./translations/meta.js?v=23.91.27-omega.2')]);
   await загрузитьАнглийский(); // язык из таблицы собирается поверх него
   const итог = собратьЯзык(текст, мета, 'file');
   if (итог.ошибка) return { ошибка: итог.ошибка };
@@ -158,7 +158,7 @@ export const английскийЗагружен = () => словарьEN.size 
 export function загрузитьАнглийский() {
   // Неудачную загрузку браузер запоминает по адресу: повтор — по новому адресу, иначе он вечно неудачный.
   // Первый import — целой строкой: номер версии в ней меняет bump-version.cjs.
-  return ждёмАнглийский ||= (попыток++ ? import(new URL('./i18n-en.js?n=' + Date.now(), import.meta.url).href) : import('./i18n-en.js?v=23.91.27-omega.1')).then(({ СЛОВАРЬ_EN, ШАБЛОНЫ_EN, ЗОДИАК_EN }) => {
+  return ждёмАнглийский ||= (попыток++ ? import(new URL('./i18n-en.js?n=' + Date.now(), import.meta.url).href) : import('./i18n-en.js?v=23.91.27-omega.2')).then(({ СЛОВАРЬ_EN, ШАБЛОНЫ_EN, ЗОДИАК_EN }) => {
     for (const [ru, en] of Object.entries(СЛОВАРЬ_EN)) словарьEN.set(ru, en);
     for (const [rx, замена] of ШАБЛОНЫ_EN) шаблоныEN.push([rx instanceof RegExp ? rx : new RegExp(rx, 'u'), замена]);
     зодиакEN = ЗОДИАК_EN;

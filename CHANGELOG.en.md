@@ -4,6 +4,15 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.27-omega.2 — 2026-12-28
+
+- Fixed: a heat or rut in the story is no longer skipped when the HUD had assumed one shortly before and the story jumped past it. The conception chance also follows the real one.
+- Fixed: “heat, day 2” in a morning scene no longer moves the start of the heat one extra day back.
+- Fixed: the heat widget on the phone says “The owner is not in the scene” when the phone’s owner has left. It used to claim they had no heat at all.
+- Changed: labels under the heat flames are at least 11 px and no longer overlap. Where space is tight every other day is labelled, and the selected day always is.
+- Changed: the heat calendar no longer rewrites the chat file in the middle of a reply.
+- Fixed: the “noticed or not” dice understands the chance wherever the model puts it: at the start, mid-sentence, or as “noticeable, 80%”. “100% unnoticed” is no longer read as “surely noticed”, and “94% of the notes” is no longer read as a chance.
+
 ## 23.91.27-omega.1 — 2026-12-27
 
 - New: every chat has its own set of custom stats. They used to be switched on all at once and for every story. Now each one has a tick that works only in the open chat.

@@ -23,10 +23,10 @@
 // длится, прошлые течки и влечение по календарю. Анимации — только при
 // наведении или касании (css/views.css держит .hud-v на паузе).
 
-import { escapeHtml } from '../utils.js?v=23.91.27-omega.1';
-import { ико } from './view-icons.js?v=23.91.27-omega.1';
-import { срокСловами, предвестиеЖара, имяПоКлючу, своиДатыМожно } from './omega-heat.js?v=23.91.27-omega.1';
-import { полосаВлеченияЖара } from './cycle-libido.js?v=23.91.27-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.27-omega.2';
+import { ико } from './view-icons.js?v=23.91.27-omega.2';
+import { срокСловами, предвестиеЖара, имяПоКлючу, своиДатыМожно } from './omega-heat.js?v=23.91.27-omega.2';
+import { полосаВлеченияЖара } from './cycle-libido.js?v=23.91.27-omega.2';
 
 const ЧАС = 3600e3, ДЕНЬ = 864e5;
 const ФИТИЛЬ = 0.64;
@@ -258,7 +258,7 @@ export function buildHeatBlock(ж, T, опции = {}) {
     + `<div class="hud-fuse-rows">${строки.map(([к, v]) => `<div class="hud-fuse-row"><span class="k">${к}</span><span class="v">${v}</span></div>`).join('')}</div>${формаСвоихДат(ж, T, опции.кто)}${влечение}</details>`;
 
   // Положение искры, начало предтечки и тепло фона — переменными на одном узле.
-  return `<div class="hud-v hud-v-card hud-fuse ${вид} is-${ж.фаза}${ж.тяжелее ? ' is-harsh' : ''}${часы && (язычков > 5 || !активна) ? ' is-many' : ''}${!активна && язычков >= 5 ? ' is-crowd' : ''}" style="--now:${(сейчас * 100).toFixed(1)}%;--pre:${(предтечка * 100).toFixed(1)}%;--warm:${тепло.toFixed(2)}">`
+  return `<div class="hud-v hud-v-card hud-fuse ${вид} is-${ж.фаза}${ж.тяжелее ? ' is-harsh' : ''}${часы ? ' is-hours' : ''} is-n${язычков}${часы && (язычков > 5 || !активна) ? ' is-many' : ''}${!активна && язычков >= 5 ? ' is-crowd' : ''}" style="--n:${язычков};--now:${(сейчас * 100).toFixed(1)}%;--pre:${(предтечка * 100).toFixed(1)}%;--warm:${тепло.toFixed(2)}">`
     + `<i class="hud-fuse-glow" aria-hidden="true"></i>`
     + шапка(pill, число)
     + `<div class="hud-fuse-track">${фитиль}${заряд}</div>`

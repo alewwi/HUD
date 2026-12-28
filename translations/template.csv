@@ -962,6 +962,7 @@ The model no longer changes the secondary sex and scent: HUD keeps your text.,,�
 Nothing to pin: type the secondary sex (ss:) or the scent (sc:).,,Закрепить нечего: впишите вторичный пол (ss:) или запах (sc:),text,
 Heat and rut,,Течка и гон,text,
 The owner has no heat or rut,,У владельца нет течки и гона,text,
+The owner is not in the scene,,Владельца нет в сцене,text,
 "No scene date, so the timing can't be worked out",,Нет даты сцены — сроки не посчитать,text,
 paused: pregnancy,,пауза: беременность,text,
 paused after birth,,пауза после родов,text,

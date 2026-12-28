@@ -31,12 +31,13 @@
 // Модель узнаёт календарь скрытыми фактами (скрытыеФактыЖара, prompt.js), а
 // кубик зачатия — шанс от течки (шансЖара, render/intimacy.js).
 
-import { settings } from '../settings.js?v=23.91.27-omega.1';
-import { омегаверсВкл } from '../omega-chat.js?v=23.91.27-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.27-omega.1';
-import { текстыМира } from './canon.js?v=23.91.27-omega.1';
-import { примерМета } from '../sample-meta.js?v=23.91.27-omega.1';
-import { getSafeUserName } from '../utils.js?v=23.91.27-omega.1';
+import { settings } from '../settings.js?v=23.91.27-omega.2';
+import { омегаверсВкл } from '../omega-chat.js?v=23.91.27-omega.2';
+import { namesLikelySame } from '../names.js?v=23.91.27-omega.2';
+import { текстыМира } from './canon.js?v=23.91.27-omega.2';
+import { примерМета } from '../sample-meta.js?v=23.91.27-omega.2';
+import { getSafeUserName } from '../utils.js?v=23.91.27-omega.2';
+import { сохранитьМету } from '../chat-save.js?v=23.91.27-omega.2';
 
 // Имя игрока для поиска в bd: N из снимка, иначе имя персоны.
 const имяИгрока = (us) => String((us && us.N) || '').trim() || getSafeUserName();
@@ -307,7 +308,7 @@ function сохранить() {
   // Запись — после отрисовки: карточек на экране много, сохранение одно.
   setTimeout(() => {
     ждёт = false;
-    try { const ctx = window.SillyTavern?.getContext?.(); (ctx?.saveMetadataDebounced || ctx?.saveMetadata)?.call(ctx); } catch (_) { /* без сохранения */ }
+    try { сохранитьМету(window.SillyTavern?.getContext?.()); } catch (_) { /* без сохранения */ }
   }, 0);
 }
 function запись(х, кто) {
@@ -639,14 +640,19 @@ function применитьХод(з, кто, вид, I, { T, ht = '', blk = '',
     const S0 = началоДо(з, T, I);
     // Тот же цикл, а течка по календарю уже кончилась: не новая течка, а
     // затянувшаяся (ниже) — иначе «ht: heat» без конца переносил бы её.
-    const поздно = S0 !== null && T - S0 < 0.5 * I && T - S0 >= длина(кто, S0, I) + запас;
+    // Только если та течка была в сюжете (записана) или её дату назвал игрок.
+    // Начало, которое HUD лишь предположил, а история проскочила, настоящую
+    // течку не отменяет: сюжет главнее календаря.
+    const была = S0 !== null && (з.эпизоды.includes(S0) || (з.свои && з.свои.с === S0));
+    const поздно = была && T - S0 < 0.5 * I && T - S0 >= длина(кто, S0, I) + запас;
     // Окно одного эпизода: 5 дней (не больше 40% срока), а своя длина игрока
     // длиннее — она: иначе «ht: heat» на 6-й день своей 7-дневной течки
     // записался бы новой течкой.
     const окно = (e) => Math.max(Math.min(D, 0.4 * I), длина(кто, e, I));
     const недавний = з.эпизоды.find(e => e <= T && T - e < окно(e) + запас);
     if (!недавний && !поздно) {
-      const начало = м.день && I >= 4 * ДЕНЬ ? T - (Math.min(м.день, 7) - 0.5) * ДЕНЬ : T - Math.min(ЧАС, 0.05 * I);
+      // Не раньше полуночи своего дня: «day 2» утром 10-го — это 10-е, не 9-е.
+      const начало = м.день && I >= 4 * ДЕНЬ ? Math.max(T - (Math.min(м.день, 7) - 0.5) * ДЕНЬ, (Math.floor(T / ДЕНЬ) - (Math.min(м.день, 7) - 1)) * ДЕНЬ) : T - Math.min(ЧАС, 0.05 * I);
       // Тот же эпизод с другой стороны (модель назвала день позже, чем начало HUD).
       if (!з.эпизоды.some(e => Math.abs(e - начало) < окно(e))) {
         з.эпизоды.push(начало); з.эпизоды.sort((a, b) => a - b);
