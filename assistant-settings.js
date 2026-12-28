@@ -11,12 +11,12 @@
 // разгрузка чата, тексты инструкций, файлы и сам ассистент — даже если модель
 // попросит.
 
-import { settings } from './settings.js?v=23.91.31-species.1';
-import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.91.31-species.1';
-import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.91.31-species.1';
-import { повод } from './settings-friendly.js?v=23.91.31-species.1';
-import { собратьДеревья } from './settings-deep.js?v=23.91.31-species.1';
-import { т } from './i18n.js?v=23.91.31-species.1';
+import { settings } from './settings.js?v=23.91.32-species.1';
+import { ключевые, словаТекста, естьКлюч, сколькоНадо, проЧеловека } from './assistant-trace.js?v=23.91.32-species.1';
+import { вСписок, записатьВЖурнал } from './assistant-log.js?v=23.91.32-species.1';
+import { повод } from './settings-friendly.js?v=23.91.32-species.1';
+import { собратьДеревья } from './settings-deep.js?v=23.91.32-species.1';
+import { т } from './i18n.js?v=23.91.32-species.1';
 
 let с = null;
 /** связь: видЧата(ключи), применитьВид(), обновитьПанель(), сохранить(), разметкаВида() → Promise<html>, мета(), сохранитьПамять(). */
@@ -77,7 +77,7 @@ export function изПанели(корень, элементы) {
   for (const поле of корень.querySelectorAll('input, select, textarea, button')) {
     const [метка, приставка] = ПО_МЕТКЕ.find(([м]) => поле.hasAttribute(м)) || ['', ''];
     // «?», слова словарика и лупа у картинки — не настройки.
-    if (поле.matches('#hud-set-search, .hud-set-q, .hud-term, .hud-shot, [type=hidden], [type=file]') || поле.closest('[data-search-results],.hud-set-explanation')) continue;
+    if (поле.matches('#hud-set-search, .hud-set-q, .hud-term, .hud-shot, [type=hidden], [type=file]') || поле.closest('[data-search-results],.hud-set-explanation,.hud-sz')) continue;
     const адрес = поле.id || (метка ? приставка + ':' + поле.getAttribute(метка) : '');
     if (!адрес) поле.dataset.settingAddress ||= String(++следующийАдрес);
     const id = адрес || 'control:' + поле.dataset.settingAddress;

@@ -2076,8 +2076,8 @@
 .hud-phone-subbody.active { display: flex; }
 /* Высота вкладок задана в настройках: перехваты не ровно 380px, а по переписке, но не выше заданной.
    Не ниже 340px: на 200px шапка, собеседник и «Доступ закрыт» оставляли переписке 60px. */
-:root.hud-tab-h .hud-phone-mockup.intercept-mode { height: auto; max-height: max(var(--hud-tab-max-height), 340px); }
-:root.hud-tab-h .hud-phone-mockup.intercept-mode .hud-phone-subbody { height: auto; min-height: 0; max-height: calc(max(var(--hud-tab-max-height), 340px) - 35px); }
+:root.hud-tab-h .hud-phone-mockup.intercept-mode { height: auto; max-height: max(var(--hud-tab-full), 340px); }
+:root.hud-tab-h .hud-phone-mockup.intercept-mode .hud-phone-subbody { height: auto; min-height: 0; max-height: calc(max(var(--hud-tab-full), 340px) - 35px); }
 
 .hud-phone-statusbar { display: flex; justify-content: space-between; align-items: center; padding: 4px 16px; font-size: max(calc(11px * var(--hud-fs, 1)), 0.7em); color: #dcdbde; background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(255,255,255,0.05); }
 .hud-phone-owner-label { opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); font-size: max(calc(11px * var(--hud-fs, 1)), 0.95em); text-transform: uppercase; letter-spacing: 1px; font-weight: bold; transition: color 0.3s; }
@@ -2180,6 +2180,13 @@
 .hud-phone-chat-area,
 .hud-phone-chat-list { overscroll-behavior: contain; touch-action: pan-y; }
 .hud-diary-entry { --dn-a: 95%; --dn-t: 0%; }
+/* Светлые цвета без светлой темы HUD: страницы настроений остаются ночными и плотными,
+   поэтому буквы на них — светлые, а не тёмные из темы. У светлых тем страница бумажная
+   (css/themes/light.css), им это не нужно. */
+:root:is(.hud-scheme-light, .hud-kinds-light):not(.hud-tavern-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-diary-entry[class*="hud-diary-mood-"] {
+  --hud-text: #ece6ef; --hud-text-muted: #bdb4c6; --hud-accent-text: color-mix(in oklab, var(--hud-accent, #d96a8a) 62%, #fff);
+  --x-ink: #ece6ef; --x-surf: #221c2c;
+}
 :root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-diary-entry { --dn-a: calc(15% + var(--hud-card-inner-alpha, 15%) * .6); --dn-t: 24%; }
 .hud-diary-entry {
     background: color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) var(--dn-t), #1a1a24) var(--dn-a), transparent);
@@ -2868,6 +2875,8 @@
 .hud-diary-entry.hud-diary-mood-longing .hud-diary-sticker { background: color-mix(in oklab, rgb(222 214 255) var(--hud-paper-tint), var(--hud-paper)); }
 /* Светлая бумага: буквица и звезда темнее, иначе сиреневое пропадает. */
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-diary-entry.hud-diary-mood-longing .hud-diary-text::first-letter { color: #5f4cc0; text-shadow: 0 1px 6px rgba(120,100,220,0.3); }
+/* Ночная страница при светлых цветах: буквица — светлым цветом настроения, а не притемнённым (после правил выше). */
+:root:is(.hud-scheme-light, .hud-kinds-light):not(.hud-tavern-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-diary-entry[class*="hud-diary-mood-"] .hud-diary-text::first-letter { color: var(--dm, var(--hud-accent)); }
 
 
 /* Надлом: лист пересекают трещины, буквы двоятся красным и голубым. */
@@ -3433,14 +3442,33 @@
 
 /* ОДНА ВЫСОТА У ВКЛАДОК. Вкладки высотой как карточка персонажа: шапка
    с аватаром (48px и 12px отступа) и список под ней (--hud-tab-max-height,
-   по умолчанию 300px). Длинное прокручивается внутри вкладки. Своя высота —
-   только у телефона (и «Перехватов» в виде телефона), дневника и дневника
-   тела. «Память» по умолчанию той же высоты; если в настройках задана своя,
+   по умолчанию 300px). Длинное прокручивается внутри вкладки, короткое
+   добирает до той же высоты: при переходе между вкладками карточка не
+   прыгает. Своя высота — только у телефона. «Память» по умолчанию той же высоты; если в настройках задана своя,
    к ней прибавляется та же шапка (ниже, .hud-memory-scroll).
    Раньше «Бой» и «Быт» были ниже карточки, «Мир», «Сны», «Перехваты» и
    «Спутники» — выше, а «Детская», «Шкатулка» и «Подслушанное» росли без предела. */
-:root, .hud-os-card { --hud-tab-full: calc(var(--hud-tab-max-height, 300px) + 60px); }
-.hud-tab-content > :is(.hud-body.hud-cb, .hud-body.hud-life, .hud-body.hud-pets, .hud-world-container, .hud-dream-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard) { max-height: var(--hud-tab-full); }
+:root, .hud-os-card {
+  --hud-tab-full: calc(var(--hud-tab-max-height, 300px) + 60px);
+  /* Заданная высота больше экрана значит «не листать внутри»: короткую вкладку
+     пустотой на два экрана не растягиваем, ей хватает обычных 360px. */
+  --hud-tab-min: min(var(--hud-tab-full), max(360px, (100vh - var(--hud-tab-full)) * 9999));
+}
+.hud-tab-content > :is(.hud-body, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard) { box-sizing: border-box; align-content: start; min-height: var(--hud-tab-min); }
+/* Одна короткая запись — страница на весь лист, а не полоска над пустотой. */
+.hud-tab-content > .hud-diary-container > .hud-diary-entry:only-child { flex: 1 0 auto; }
+/* Персонаж и вы: шапка бывает любой (баннер, рамка аватарки, имя в три строки), поэтому
+   высоту держит вкладка, а списку достаётся остаток. Ниже 140px список не сжимается. */
+.hud-tab-content[data-who].active { display: flex; flex-direction: column; min-height: var(--hud-tab-min); max-height: var(--hud-tab-full); }
+.hud-tab-content[data-who].active > :not(.hud-body) { flex: none; }
+.hud-tab-content[data-who].active > .hud-body { flex: 1 1 auto; min-height: 140px; max-height: none; }
+/* «Перехваты» своим видом: чужие переписки, ваши телефоном и кнопка — листаются вместе. */
+.hud-tab-content.hud-tab-col.active { display: flex; flex-direction: column; min-height: var(--hud-tab-min); max-height: var(--hud-tab-full); overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; }
+.hud-tab-content.hud-tab-col.active > * { flex: none; }
+.hud-tab-content.hud-tab-col.active > .hud-intercepts-alt { min-height: 0; max-height: none; overflow: visible; }
+.hud-tab-content.hud-tab-col.active > .hud-phone-mockup.intercept-mode { min-height: 340px; }
+.hud-tab-content > .hud-body.hud-memory-scroll { min-height: min(var(--hud-tab-min), calc(var(--hud-memory-max-height, var(--hud-tab-max-height, 300px)) + 60px)); }
+.hud-tab-content > :is(.hud-body.hud-cb, .hud-body.hud-life, .hud-body.hud-pets, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard) { max-height: var(--hud-tab-full); }
 .hud-tab-content > :is(.hud-kids, .hud-cask, .hud-overheard) { overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
 /* В «Детской» листается вся вкладка: у списка в карточке малыша своей
    прокрутки нет, иначе прокрутка в прокрутке. */
@@ -3451,8 +3479,10 @@
 .hud-tab-content > :is(.hud-kids, .hud-cask, .hud-overheard)::-webkit-scrollbar { width: 4px; }
 .hud-tab-content > :is(.hud-kids, .hud-cask, .hud-overheard)::-webkit-scrollbar-track { background: transparent; }
 .hud-tab-content > :is(.hud-kids, .hud-cask, .hud-overheard)::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
-/* «Перехваты» в виде телефона — как телефон, своей высоты: на узком экране
-   шапка перехвата в три строки, и ниже 380px переписке не оставалось места. */
+/* «Перехваты» в виде телефона — той же высоты, но не ниже 340px: на узком экране
+   шапка перехвата в три строки, и переписке не оставалось бы места. */
+.hud-tab-content > .hud-phone-mockup.intercept-mode { box-sizing: border-box; height: auto; min-height: max(var(--hud-tab-min), 340px); max-height: max(var(--hud-tab-full), 340px); }
+.hud-tab-content > .hud-phone-mockup.intercept-mode .hud-phone-subbody { flex: 1 1 auto; height: auto; min-height: 0; }
 
 /* =========================================
    ЗАЩИТА HOVER ДЛЯ СЕНСОРОВ
@@ -9003,7 +9033,7 @@ body.no-blur .hud-scene-time-group, body.no-blur .hud-weather-item, body.no-blur
 .hud-theme-medieval .hud-diary-entry { border-left-color: #8a6a1f; }
 
 /* --- Карточки: светлая бумага вместо чёрного --- */
-:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-notif, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-notif-stack, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-lock-notice, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-section, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-participants-list, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-contact, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-chat-row, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-search-row, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-diary-entry, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-world-section, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-world-section-ads, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-theme-panel, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-mockup {
+:is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-notif, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-notif-stack, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-lock-notice, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-section, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-participants-list, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-contact, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-chat-row, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-search-row, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-world-section, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-world-section-ads, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-theme-panel, :is(.hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty, .hud-tavern-light) .hud-phone-mockup {
   background: var(--lt-paper) !important;
   color: var(--lt-ink);
   border-color: var(--lt-line);

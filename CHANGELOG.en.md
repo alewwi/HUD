@@ -4,6 +4,22 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.32-species.1 — 2026-12-28
+
+- New: on a phone the HUD card takes almost the whole screen. It goes under the avatar and up to the right edge: on a 360-pixel screen that is 335 instead of 237. The message text and the avatar stay where they were. The old width is in 🎨 Look and language → 📏 HUD width and height → “↔️ HUD width on a phone”.
+- New: “📏 HUD width and height” has a live example, a small screen with a real card. Drag the edge right on it, move the slider or press one of the ready sizes. It says how much of the screen the HUD takes and how many chat lines stay visible. On a computer you can look at both the computer and the phone.
+- New: on a light Tavern theme the HUD turns light and readable by itself, and with a dark theme it goes back to its usual look. If you chose a HUD theme or colours yourself, nothing changes. It can be turned off in 🎨 Look and language with “☀️ On a light Tavern theme the HUD is light too”.
+- New: on light themes each of the 41 diary moods has its own page: paper, drawing and drop cap. All pages of the notebook view used to be the same white.
+- Changed: all tabs except the phone have the same height, so the card does not jump when you switch. A single diary entry takes the whole page.
+- Changed: “As in the Tavern” takes the accent from the muted colour of a theme whose quotes are grey. The HUD used to be black and grey there.
+- Fixed: light themes lost colours that carry meaning. You can again see whether a secret is out, how strong trust and fear are, what kind of dream it is, which line is loud and which is quiet, and which news you voted for. Ads have different neon colours again.
+- Fixed: on light themes you could not see ring tracks, the marks on the cycle circle, the “today” line on the desire chart, the numbers on the route map and the label of the open Intercepts tab.
+- Fixed: Health, Notes and Wallet on the phone screen were plain white in light mode. Each has its own card now.
+- Fixed: in the diary on light themes the letters, the mood stamp and the author's name blended into the page.
+- Fixed: the moon phase caption is centred on its plate.
+- Fixed: on Tavern themes with bubbles the card no longer stretches the message sideways.
+- Fixed: long Intercepts in their own view scroll all the way.
+
 ## 23.91.31-species.1 — 2026-12-28
 
 - Fixed: an erotic dream without explicit words ("sex", "his member") was not recognised, so it had no "erotic dream" label, hearts or pink look. The HUD now also recognises descriptions such as tearing off a dress, taking someone from behind or "his thick … member". A burst pipe or a board member is still not taken for erotica.

@@ -16,48 +16,49 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { следить, переложить, вКолонке, приСменеШирины } from './wide-layout.js?v=23.91.31-species.1';
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.31-species.1';
-import { уверены } from './confirm-erase.js?v=23.91.31-species.1';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.31-species.1';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.91.31-species.1';
+import { следить, переложить, вКолонке, приСменеШирины } from './wide-layout.js?v=23.91.32-species.1';
+import { раздвинуть, приСменеШириныТелефона } from './phone-width.js?v=23.91.32-species.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.32-species.1';
+import { уверены } from './confirm-erase.js?v=23.91.32-species.1';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.32-species.1';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.91.32-species.1';
 // X-ray на всю ширину: кнопка «Крупнее» в шапке темпа (свои обработчики нажатий).
-import './render/xray-full.js?v=23.91.31-species.1';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.31-species.1';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.31-species.1';
-import { прикрытьСырой } from './raw-guard.js?v=23.91.31-species.1';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.31-species.1';
-import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.31-species.1';
-import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.31-species.1';
-import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.31-species.1';
-import { кнопкиПузыря } from './render/messenger.js?v=23.91.31-species.1';
-import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.31-species.1';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.31-species.1';
-import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.31-species.1';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.31-species.1';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.31-species.1';
-import { общееДляЧата } from './chat-looks.js?v=23.91.31-species.1';
-import { полеВкл } from './deep-fields.js?v=23.91.31-species.1';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.31-species.1';
-import { живойШрифт } from './fonts.js?v=23.91.31-species.1';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.31-species.1';
-import { полныйПорядок } from './tabs-order.js?v=23.91.31-species.1';
-import { getWorldVotes } from './render/world.js?v=23.91.31-species.1';
-import { действиеМира } from './render/world-views.js?v=23.91.31-species.1';
-import { действиеЛинейки } from './render/views-story.js?v=23.91.31-species.1';
-import { действиеПредметов } from './render/views-things.js?v=23.91.31-species.1';
-import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.31-species.1';
-import { действиеМузыки } from './render/music.js?v=23.91.31-species.1';
-import { раскрытьПорцию } from './render/long-list.js?v=23.91.31-species.1';
-import { прогретьИсторию } from './render/carryover.js?v=23.91.31-species.1';
-import { подключитьПалитру } from './color-picker.js?v=23.91.31-species.1';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.31-species.1';
-import { вКадр, замер } from './utils.js?v=23.91.31-species.1';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.31-species.1';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.31-species.1';
-import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.31-species.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.31-species.1';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.31-species.1';
+import './render/xray-full.js?v=23.91.32-species.1';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.32-species.1';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.32-species.1';
+import { прикрытьСырой } from './raw-guard.js?v=23.91.32-species.1';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.32-species.1';
+import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.32-species.1';
+import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.32-species.1';
+import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.32-species.1';
+import { кнопкиПузыря } from './render/messenger.js?v=23.91.32-species.1';
+import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.32-species.1';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.32-species.1';
+import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.32-species.1';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.32-species.1';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.32-species.1';
+import { общееДляЧата } from './chat-looks.js?v=23.91.32-species.1';
+import { полеВкл } from './deep-fields.js?v=23.91.32-species.1';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.32-species.1';
+import { живойШрифт } from './fonts.js?v=23.91.32-species.1';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.32-species.1';
+import { полныйПорядок } from './tabs-order.js?v=23.91.32-species.1';
+import { getWorldVotes } from './render/world.js?v=23.91.32-species.1';
+import { действиеМира } from './render/world-views.js?v=23.91.32-species.1';
+import { действиеЛинейки } from './render/views-story.js?v=23.91.32-species.1';
+import { действиеПредметов } from './render/views-things.js?v=23.91.32-species.1';
+import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.32-species.1';
+import { действиеМузыки } from './render/music.js?v=23.91.32-species.1';
+import { раскрытьПорцию } from './render/long-list.js?v=23.91.32-species.1';
+import { прогретьИсторию } from './render/carryover.js?v=23.91.32-species.1';
+import { подключитьПалитру } from './color-picker.js?v=23.91.32-species.1';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.32-species.1';
+import { вКадр, замер } from './utils.js?v=23.91.32-species.1';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.32-species.1';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.32-species.1';
+import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.32-species.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.32-species.1';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.32-species.1';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -287,7 +288,7 @@ const историяВида = [];
 const впередВида = [];
 let последнийКлюч = '', последнийМомент = 0;
 function снимокВида(ещё = []) {
-  const о = { themePreset: settings.themePreset || '', themePalette: settings.themePalette || '' };
+  const о = { themePreset: settings.themePreset || '', themePalette: settings.themePalette || '', tavernAuto: settings.tavernAuto === true };
   // «Как в Таверне»: без прошлого замера вернувшиеся цвета сошли бы за правки
   // руками, и за Таверной она бы больше не следила.
   for (const k of ['tavernThemeVars', 'tavernBefore', 'themeBefore', 'themeBase']) о[k] = settings[k] ? structuredClone(settings[k]) : null;
@@ -667,7 +668,7 @@ export function initGlobalEvents(ctx) {
         if (settings.themeEdits) { delete settings.themeEdits[ключПравок('custom', '')]; delete settings.themeEdits.custom; }
         // Сохранили — «★» этого чата теперь своя тема, а не файл.
         settings.customThemeFile = null;
-        settings.themePreset = 'custom'; settings.themePalette = '';
+        settings.themePreset = 'custom'; settings.themePalette = ''; settings.tavernAuto = false;
         основаСвоей();
         if (прежняя) записатьВидДоТемы(Object.keys(settings.customTheme.vars), прежняя);
         saveSettings(); applyThemeColors(); redrawPresets();
@@ -713,7 +714,7 @@ export function initGlobalEvents(ctx) {
             // Тема из файла — вид этого чата: своя тема игрока (customTheme, общая для всех чатов) остаётся.
             settings.customThemeFile = { label: тема.label, icon: тема.icon, base: тема.base, pal: тема.pal, file: true, vars: тема.vars };
             THEME_KEYS.forEach(k => { if (defaultSettings[k] !== undefined) settings[k] = defaultSettings[k]; });
-            settings.themePreset = 'custom'; settings.themePalette = '';
+            settings.themePreset = 'custom'; settings.themePalette = ''; settings.tavernAuto = false;
             // Правки прошлой темы из файла к новой не относятся; правки своей темы — её, их не трогаем.
             if (settings.themeEdits) delete settings.themeEdits[ключПравок('custom', '')];
             Object.assign(settings, structuredClone(тема.vars));
@@ -814,7 +815,7 @@ export function initGlobalEvents(ctx) {
       // вернёт «Шаг назад», — молча они не пропадают.
       const прошлая = settings.themePreset || '';
       const незапомнено = прошлая && прошлая !== id && getTheme(прошлая)
-        && ключиТемы(прошлая).some(k => settings[k] !== undefined && !значенияРавны(settings[k], (themeVars(прошлая, settings.themePalette) || {})[k] ?? defaultSettings[k]));
+        && ключиТемы(прошлая).some(k => settings[k] !== undefined && !(settings.tavernAuto && /^fontSize(Main|Headers)$/.test(k)) && !значенияРавны(settings[k], (themeVars(прошлая, settings.themePalette) || {})[k] ?? defaultSettings[k]));
       // На тему из файла или с неё: меняются и виды блоков, и вкладки, и телефон.
       const изФайла = id === 'custom' && !!своёИзФайла();
       const весьВид = id !== прошлая && (изФайла || !!settings.themeBefore);
@@ -837,6 +838,9 @@ export function initGlobalEvents(ctx) {
       запомнитьЗамерТаверны(theme);
       settings.themePreset = theme ? theme.id : '';
       settings.themePalette = '';
+      // Тему выбрал игрок. Сбросил вид — светлую тему Таверны HUD проверит заново.
+      settings.tavernAuto = false;
+      if (!theme) сброситьСлежку();
       основаСвоей();
       if (прежде) { if (id !== прошлая) settings.minimalBackup = null; записатьВидДоТемы(Object.keys(themeVars(id)), прежде); }
       saveSettings();
@@ -1571,7 +1575,7 @@ export function initGlobalEvents(ctx) {
       row.innerHTML = presetRowHTML(settings.themePreset);
     });
     document.querySelectorAll('.hud-theme-tavern-row').forEach(row => {
-      row.innerHTML = кнопкаТаверныHTML(settings.themePreset === ID_ТАВЕРНЫ);
+      row.innerHTML = кнопкаТаверныHTML(settings.themePreset === ID_ТАВЕРНЫ, undefined, settings.tavernAuto === true);
     });
     redrawPalettes();
     document.querySelectorAll('.hud-theme-acts').forEach(box => {
@@ -3484,9 +3488,12 @@ const ужатьПозже = (мс = 120, куда = null) => {
 // Вставки: только узлы с карточкой или её частью. Граф отношений, развёрнутый
 // в body, тоже карточка — по своей .hud-os-card внутри.
 const ЧАСТИ_КАРТОЧКИ = '.hud-os-card, .hud-tab-content, .hud-rel-graph';
+приСменеШириныТелефона(() => ужатьПозже(60));
 if (typeof MutationObserver !== 'undefined') new MutationObserver((записи) => замер('наблюдательСписков', () => {
   for (const з of записи) for (const у of з.addedNodes) {
     if (у.nodeType !== 1) continue;
+    // На телефоне карточка шире текста (phone-width.js); место свёрнутой — такое же.
+    if (у.matches('.hud-os-card, .hud-evicted') || у.querySelector('.hud-os-card, .hud-evicted')) раздвинуть(у);
     if (у.matches(ЧАСТИ_КАРТОЧКИ)) { следить(у); ужатьПозже(120, у); continue; }
     if (у.querySelector(ЧАСТИ_КАРТОЧКИ)) { следить(у); ужатьПозже(120, у); }
   }

@@ -18,7 +18,7 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { разобратьЦвет, вHex, наложить, яркость, контраст } from './contrast.js?v=23.91.31-species.1';
+import { разобратьЦвет, вHex, наложить, яркость, контраст } from './contrast.js?v=23.91.32-species.1';
 
 export const ID_ТАВЕРНЫ = 'tavern';
 
@@ -74,7 +74,9 @@ export function темаИзЗамера(з = {}) {
   const кандидаты = [цвет(з.quote), заводское ? null : подчёркивание, цвет(з.border), цвет(з.mesBorder), цвет(з.em), подчёркивание]
     .filter(c => c && (c.a ?? 1) > 0.25).map(c => ({ ...c, a: 1 }));
   const цветной = (c) => насыщенность(c) >= 0.18 && светлота(c) > 0.15 && светлота(c) < 0.9 && контраст(c, фон) >= 1.6;
-  let акцент = кандидаты.find(цветной) || кандидаты[0] || текст;
+  // Яркого цвета нет, но есть приглушённый (сиреневый, шалфейный) — он и есть лицо темы, а не серые цитаты.
+  const приглушённыйЦвет = (c) => насыщенность(c) >= 0.1 && светлота(c) > 0.15 && светлота(c) < 0.9 && контраст(c, фон) >= 2.4;
+  let акцент = кандидаты.find(цветной) || кандидаты.find(приглушённыйЦвет) || кандидаты[0] || текст;
   if (контраст(акцент, фон) < 2) акцент = смешать(акцент, текст, 0.5);
   // Свечение — второй цветной цвет темы, заметно другой; нет — тот же акцент.
   // Своя рамка сообщений (её рисует CSS темы) главнее прочих: она и есть лицо темы.
@@ -119,7 +121,8 @@ export function темаИзЗамера(з = {}) {
   const vars = {
     glassType: размытие === 0 ? 'clear' : 'frosted',
     textColor: txt, textMutedColor: hex(приглушённый),
-    accentColor: a, glowColor: hex(свечение), glowAlpha: з.noShadows ? 22 : зажать(24 + тени * 4, 24, 48),
+    accentColor: a, glowColor: hex(свечение), // Почти чёрное свечение на светлой карточке — не сияние, а грязь вокруг букв.
+    glowAlpha: светлая && яркость(свечение) < 0.12 ? 4 : з.noShadows ? 22 : зажать(24 + тени * 4, 24, 48),
     cardBgStart: bg1, cardBgEnd: bg2, cardBgAlpha: альфаКарточки,
     infoBlockBgStart: светлая ? hex(смешать(фон, БЕЛЫЙ, 0.55)) : hex(смешать(фон, текст, 0.06)),
     infoBlockBgEnd: светлая ? hex(смешать(фонКонец, БЕЛЫЙ, 0.35)) : hex(смешать(фонКонец, текст, 0.04)),
@@ -132,7 +135,8 @@ export function темаИзЗамера(з = {}) {
     phoneAccent: a, phoneFrameColor: hex(смешать(фонКонец, акцент, 0.3)), phoneScreenGlow: 24,
     msgInBg: светлая ? '#ffffff' : txt, msgInAlpha: светлая ? 72 : 12,
     msgOutStart: hex(пузырь), msgOutEnd: hex(пузырьКонец), msgOutAlpha: светлая ? 100 : 84,
-    weatherBgColor: bg2, weatherBgAlpha: светлая ? 42 : 52, weatherBlur: зажать(Math.round(размытие * 0.6), 0, 20),
+    // Ночное небо сцены тёмное при любой теме: тёмным буквам нужна плотная светлая плашка.
+    weatherBgColor: bg2, weatherBgAlpha: светлая ? 86 : 52, weatherBlur: зажать(Math.round(размытие * 0.6), 0, 20),
     sceneOverlayColor: hex(свечение), sceneOverlayAlpha: 10,
     badgeColor: a, interceptColor: a, interceptBgAlpha: 14,
     clockColor: txt, backdropBlur: размытие,
@@ -307,12 +311,50 @@ export function перенестиЗамер(настройки, новые, п�
   return поменялись;
 }
 
-/** Кнопка под рядом тем: образцы цветов Таверны сейчас. */
-export function кнопкаТаверныHTML(активная, тема = темаТаверны()) {
+// --- Светлая тема Таверны и HUD без выбранной темы ----------------------------
+// Заводской HUD тёмный и прозрачный, а буквы берёт у Таверны: на светлой теме
+// выходило тёмное на сером. Вид никто не настраивал — HUD сам встаёт «Как в
+// Таверне» (tavernAuto), а с тёмной темой возвращается к заводскому. Выключается
+// настройкой tavernAutoLight. Чистые функции: их гоняет tests/tavern-auto.mjs.
+const СВОЙ_ВИД = ['textColor', 'textMutedColor', 'cardBgStart', 'cardBgEnd', 'infoBlockBgStart', 'infoBlockBgEnd'];
+const равны = (а, б) => String(а ?? '').toLowerCase() === String(б ?? '').toLowerCase();
+/** Темы нет, а цвета букв и карточки заводские: вид можно подобрать самим. */
+export function видНеТронут(s, заводские) {
+  return s.tavernAutoLight !== false && !s.themePreset && !s.themeBase && !s.themeBefore && !s.bgImage
+    && СВОЙ_ВИД.every(к => равны(s[к], заводские[к]));
+}
+/** Включить «Как в Таверне» самим. Что игрок уже настроил (шрифт, акцент, прозрачность), остаётся его. */
+export function посветлеть(s, заводские, vars, правки = {}) {
+  const было = Object.fromEntries(Object.keys(vars).map(к => [к, заводские[к]]));
+  // Размер букв не трогаем: просили читаемый цвет, а не другой шрифт. Отличие от замера
+  // дальше сойдёт за правку игрока, и следующие темы его тоже не сдвинут.
+  const новые = { ...vars, ...правки };
+  delete новые.fontSizeMain; delete новые.fontSizeHeaders;
+  const поменялись = перенестиЗамер(s, новые, было);
+  Object.assign(s, { themePreset: ID_ТАВЕРНЫ, themePalette: '', tavernAuto: true, tavernThemeVars: { ...vars }, tavernBefore: null });
+  return поменялись;
+}
+/** Вернуть заводской вид после посветлеть. null — цвета с тех пор правили руками: тема остаётся. */
+export function вернутьЗаводской(s, заводские, правки = {}) {
+  if (!s.tavernAuto || s.themePreset !== ID_ТАВЕРНЫ) return null;
+  const снято = { ...(s.tavernThemeVars || {}), ...правки };
+  if (СВОЙ_ВИД.some(к => к in снято && !равны(s[к], снято[к]))) return null;
+  const поменялись = [];
+  for (const [к, v] of Object.entries(снято)) {
+    if (!равны(s[к], v)) continue;
+    if (!равны(s[к], заводские[к])) поменялись.push(к);
+    if (заводские[к] === undefined) delete s[к]; else s[к] = заводские[к];
+  }
+  Object.assign(s, { themePreset: '', themePalette: '', tavernAuto: false, tavernThemeVars: null, tavernBefore: null });
+  return поменялись;
+}
+
+/** Кнопка под рядом тем: образцы цветов Таверны сейчас. сама — HUD включил её без игрока. */
+export function кнопкаТаверныHTML(активная, тема = темаТаверны(), сама = false) {
   const v = (тема && тема.vars) || {};
   const образцы = [v.accentColor, v.glowColor, v.cardBgStart, v.textColor].filter(Boolean)
     .map(c => `<i style="background:${String(c).replace(/[^#0-9a-f]/gi, '')}"></i>`).join('');
   return `<button type="button" class="hud-theme-preset hud-theme-tavern${активная ? ' active' : ''}" data-theme-preset="${ID_ТАВЕРНЫ}"`
     + ` title="Цвета, шрифт, размытие и скругления из темы SillyTavern. Сменили тему в Таверне — HUD перекрашивается следом. «↶ Шаг назад» вернёт прошлый вид.">`
-    + `<span class="hud-palette-sw" aria-hidden="true">${образцы}</span><small>Как в Таверне</small><span class="hud-theme-tavern-note">следит за темой SillyTavern</span></button>`;
+    + `<span class="hud-palette-sw" aria-hidden="true">${образцы}</span><small>Как в Таверне</small><span class="hud-theme-tavern-note">${активная && сама ? 'включилась сама: тема Таверны светлая' : 'следит за темой SillyTavern'}</span></button>`;
 }

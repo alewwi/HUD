@@ -68,3 +68,16 @@
 :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not(.hud-tab-h) .hud-os-card.hud-card-wide { --hud-tab-max-height: max(380px, 62vh); }
 :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]) .hud-os-card.hud-card-wide .hud-phone-mockup.intercept-mode { height: auto; max-height: var(--hud-tab-full); }
 :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]) .hud-os-card.hud-card-wide .hud-phone-mockup.intercept-mode .hud-phone-subbody { height: auto; min-height: 0; max-height: calc(var(--hud-tab-full) - 35px); }
+
+/* Тема с «пузырями» тянет сообщение по содержимому, и карточка распирала его на тысячи
+   пикселей. Предел — сам чат; нулевой вес: свой предел темы главнее. */
+:where(#chat .mes.hud-mes) { max-width: 100%; max-width: -moz-available; max-width: -webkit-fill-available; }
+
+/* Телефон: карточка выходит за поля текста почти до краёв экрана (phone-width.js,
+   настройка phoneCardWidth). Отступы — у сообщения, их меряет модуль. */
+:root.hud-mes-full-on #chat .mes.hud-mes-full > .mes_block { min-width: 0; overflow: visible !important; }
+:root.hud-mes-full-on #chat .mes.hud-mes-full > .mes_block > .mes_text { overflow: visible !important; }
+:root.hud-mes-full-on #chat .mes.hud-mes-full :is(.hud-os-card:not(.hud-side-stub), .hud-evicted) {
+  width: auto; max-width: none;
+  margin: calc(12px + var(--hud-mf-t, 0px)) var(--hud-mf-r, 0px) calc(12px + var(--hud-mf-b, 0px)) var(--hud-mf-l, 0px);
+}
