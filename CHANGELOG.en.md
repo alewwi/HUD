@@ -4,6 +4,17 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.28-species.1 — 2026-12-28
+
+- New: a picture in the phone opens full screen: press it in a chat, in Intercepts or in the Gallery. Zoom with two fingers, a double tap, a click or the mouse wheel, and download it with the button at the top. It used to open a small window with a caption. In a chat, press the caption to read it in full.
+- New: the two arrows on a picture redraw only the picture with the same prompt. The HUD does not call the text model again. In the Gallery it is the “Picture only” button. If the photo description has been edited since, a new prompt is written.
+- New: the model that writes the prompt knows where each character was in the same turn: who is near and who is far away. You can turn it off in Photo details → Location, where the list of places is also shown.
+- New: Photo details → Who writes the prompt has a “Story messages” field. The model gets that many messages back from the turn the photo comes from. It does not see anything later. The default is 2, and 0 sends none.
+- Changed: the prompt is more detailed. It covers the camera angle, light, pose, hands, gaze and expression, describes several people one by one, and makes the shot look like an ordinary phone photo.
+- Changed: new Gallery pictures are saved larger, up to 1280 pixels instead of 720.
+- Changed: “Bring back the previous one” restores the picture together with its prompt, and the arrows then use that prompt.
+- Fixed: when the prompt profile failed while Photo details was open, “Who writes the prompt” did not unfold by itself.
+
 ## 23.91.27-species.2 — 2026-12-28
 
 - New: the species profile has a tick “Males can have the cycle and pregnancy too”. It also works when you marked the character as male in the card yourself. Off by default.

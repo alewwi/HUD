@@ -13,7 +13,7 @@
 // Без IntersectionObserver (тесты в Node, очень старый браузер) и при
 // выключенной «Ленивой загрузке вкладок» рисунок собирается сразу.
 
-import { settings } from '../settings.js?v=23.91.27-species.2';
+import { settings } from '../settings.js?v=23.91.28-species.1';
 
 const ЗАГОТОВОК = 300;
 const заготовки = new Map();

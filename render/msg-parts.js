@@ -7,11 +7,11 @@
 // жил в phone.js, и в перехватах теги оставались сырым текстом посреди
 // сообщения просто потому, что до них не доходили руки.
 
-import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.27-species.2';
-import { ДЛИТ } from '../units.js?v=23.91.27-species.2';
-import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.27-species.2';
-import { G_ICONS } from './icons.js?v=23.91.27-species.2';
-import { namesLikelySame } from '../names.js?v=23.91.27-species.2';
+import { escapeHtml, defeatWI, hudHashSeed } from '../utils.js?v=23.91.28-species.1';
+import { ДЛИТ } from '../units.js?v=23.91.28-species.1';
+import { HUD_AVATAR_COLORS } from '../avatars.js?v=23.91.28-species.1';
+import { G_ICONS } from './icons.js?v=23.91.28-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.28-species.1';
 
 // Звонок: [CALL: исходящий, принят, 4:12]. Порядок слов внутри не важен —
 // разбираем по смыслу, а не по позиции: модели путают порядок постоянно.
@@ -306,7 +306,7 @@ export function плиткаВложения(message, снимок = null, св�
     : `<span class="hud-msg-photo-frame">${G_ICONS.image}</span>`;
   const html = `${свой ? '<div class="hud-msg-shot">' : ''}<div class="hud-msg-photo${ролик ? ' hud-msg-video' : ''} hud-msg-media${файл ? ' has-img' : ''}" role="button" tabindex="0" data-media="${ролик ? 'video' : 'photo'}"
               data-media-desc="${escapeHtml(описание)}"${ролик ? ` data-media-dur="${escapeHtml(медиа.dur)}"` : ''}${файл ? ` data-media-src="${escapeHtml(путьСнимка(файл))}"` : ''}${сведения ? ` data-media-from="${escapeHtml(сведения.от || '')}" data-media-time="${escapeHtml(сведения.время || '')}"` : ''}
-              title="${ролик ? 'Открыть описание ролика' : файл ? 'Открыть снимок' : 'Открыть описание снимка'}"
+              title="${файл ? 'Открыть во весь экран' : ролик ? 'Открыть описание ролика' : 'Открыть описание снимка'}"
               style="--shot: ${цвет}">
            ${кадр}${картинка}
            ${медиа.desc ? `<span class="hud-msg-photo-cap">${defeatWI(escapeHtml(медиа.desc))}</span>` : ''}

@@ -1,20 +1,22 @@
 // TavernOS HUD © 2026 alewwi — GNU AGPL-3.0, see LICENSE and NOTICE.md.
-import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.27-species.2';
-import { settings } from './settings.js?v=23.91.27-species.2';
-import { генераторФото, обновитьКнопкиФото, людиФото, ктоБудет, описаниеДляФорка, связьФото } from './photo-engine.js?v=23.91.27-species.2';
-import { обликКадра, людиКарточки, окружениеХода } from './photo-origin.js?v=23.91.27-species.2';
-import { естьЧеловек, тотЖе, сверкаИмён, годныйПромпт } from './photo-prompt.js?v=23.91.27-species.2';
-import { разделЛюдей } from './photo-cast.js?v=23.91.27-species.2';
-import { разделПромпта } from './photo-options.js?v=23.91.27-species.2';
-import { окноПоверх } from './photo-window.js?v=23.91.27-species.2';
-import { т } from './i18n.js?v=23.91.27-species.2';
-import { имяИгрока } from './phone-owner.js?v=23.91.27-species.2';
+import { нуженПатчPhoneST, патчPhoneSTУстарел } from './phone-st-link.js?v=23.91.28-species.1';
+import { settings } from './settings.js?v=23.91.28-species.1';
+import { генераторФото, обновитьКнопкиФото, людиФото, ктоБудет, местаФото, описаниеДляФорка, связьФото } from './photo-engine.js?v=23.91.28-species.1';
+import { обликКадра, людиКарточки, окружениеХода } from './photo-origin.js?v=23.91.28-species.1';
+import { естьЧеловек, тотЖе, сверкаИмён, годныйПромпт } from './photo-prompt.js?v=23.91.28-species.1';
+import { разделЛюдей } from './photo-cast.js?v=23.91.28-species.1';
+import { разделПромпта } from './photo-options.js?v=23.91.28-species.1';
+import { окноПоверх } from './photo-window.js?v=23.91.28-species.1';
+import { адресСообщения, адресПлитки, сменитьПромпт } from './photo-album.js?v=23.91.28-species.1';
+import { т } from './i18n.js?v=23.91.28-species.1';
+import { имяИгрока } from './phone-owner.js?v=23.91.28-species.1';
 
-import { имяФайлаСнимка } from './user-chat.js?v=23.91.27-species.2';
+import { имяФайлаСнимка } from './user-chat.js?v=23.91.28-species.1';
 
 export { обликКадра, людиКарточки };
 
-// Снимок получает только явно выбранные детали, без истории чата.
+// Описание снимка — только явно выбранные детали. Сообщения истории и места людей
+// уходят отдельно, по настройкам (photo-context.js, photo-prompt.js).
 export function параметрыКадра({ описание, автор, игрок, сообщение, видео = false, адресатИгрок = false, окружение = '', имя = '', внешность = '', одежда = '', вКадре = [], только = false, люди = [], пожелания = '' }) {
   const детали = [описание.trim()];
   if (окружение.trim()) детали.push('Surroundings: ' + окружение.trim());
@@ -236,7 +238,7 @@ function окноДеталей() {
 
   // Люди
   const люди = разделЛюдей(блок, {
-    сделать, поле, чат, живо: () => метаФото() === чат, изменилось: () => окно.ход(),
+    сделать, поле, чат, живо: () => метаФото() === чат, изменилось: () => окно.ход(), показали: () => показатьМеста(),
     угадать: люди => {
       const описание = форма ? описаниеФормы(форма).trim() : '';
       return описание ? ктоБудет(параметрыКадра({ описание, автор, игрок: тотЖе(автор, игрок), сообщение: !форма.matches('.hud-pgl-item'), адресатИгрок: !!форма.closest('[data-shot-player-chat="1"]'), люди }), люди) : null;
@@ -248,6 +250,11 @@ function окноДеталей() {
   const где = поле('textarea', 'Место, время и погода', место);
   где.parentElement.hidden = true;
   фон.onchange = () => { где.parentElement.hidden = !фон.checked; };
+  // Кто где был в том же ходе: общая настройка, а под ней — что именно уйдёт модели.
+  const места = поле('checkbox', 'Место персонажей из того же хода', место);
+  const ктоГде = сделать('div', место, '', 'hud-shot-places');
+  сделать('small', место, 'Модель поймёт, кто рядом, а кто далеко. Действует для всех фото.');
+  места.onchange = () => { settings.photoPlaces = места.checked; try { связьФото.saveSettings?.(); } catch (e) { console.warn('[TavernOS HUD] настройки фото:', e); } показатьМеста(); };
   // Пожелания — указание текстовой модели, поэтому отдельно от описания снимка
   const желания = сделать('section', блок);
   const хочу = поле('textarea', 'Пожелания к кадру', желания);
@@ -290,6 +297,24 @@ function окноДеталей() {
   ходФото.setAttribute('role', 'status');
   const готово = сделать('button', низ, 'Готово');
   const рисовать = сделать('button', низ, 'Сгенерировать', 'is-main');
+
+  let людиХода = null;
+  function показатьМеста() {
+    места.checked = settings.photoPlaces !== false;
+    ктоГде.replaceChildren();
+    ктоГде.hidden = !места.checked || !людиХода || !форма;
+    if (ктоГде.hidden) return;
+    const отмечены = люди.состояние().люди;
+    const post = параметрыКадра({ описание: описаниеФормы(форма), автор, игрок: тотЖе(автор, игрок), сообщение: !форма.matches('.hud-pgl-item'),
+      адресатИгрок: !!форма.closest('[data-shot-player-chat="1"]'), вКадре: (отмечены || []).map(имя => ({ имя })), только: !!отмечены, люди: людиХода });
+    const список = Object.entries(местаФото(post, людиХода));
+    for (const [имя, гдеОн] of список) {
+      const строка = сделать('p', ктоГде);
+      сделать('b', строка).textContent = имя;
+      сделать('span', строка).textContent = гдеОн;
+    }
+    if (!список.length) сделать('p', ктоГде, 'В этом ходе место людей со снимка не указано.');
+  }
 
   // Форму могла заменить перерисовка HUD: ищем ту же по адресу.
   const формаСейчас = () => {
@@ -352,11 +377,14 @@ function окноДеталей() {
   };
   const прочестьХод = async (место) => {
     const моя = форма, снимок = снимокФормы(форма);
+    людиХода = null;
     люди.очистить();
     const итог = await людиФото(форма, снимок);
     if (форма !== моя) return;
     // Окружение — из того же хода, что и люди; не прочли его — из карточки на экране.
     поставитьМесто(окружениеХода(итог.данные, { автор, игрок, время: снимок.время, описание: снимок.описание }) || место);
+    людиХода = итог.люди;
+    ктоПишет.ход(итог.ход);
     const сейчас = Number(форма.closest('.mes, .hud-side-mes')?.getAttribute('mesid'));
     люди.наполнить({ данные: итог.данные, люди: итог.люди, игрок,
       откуда: итог.ход >= 0 && итог.ход !== сейчас ? т('Внешность и одежда из хода') + ' #' + итог.ход + (итог.момент ? т(', когда сделан снимок') : '') + '.' : т('Внешность и одежда из этого хода.') });
@@ -433,12 +461,13 @@ export async function создатьФото(параметры, статус, s
       for (const к in вписано) if (String(вписано[к] || '').trim()) delete итог[к];
       return итог;
     });
-    if (api.hudEngine) Object.assign(options, { hudPeople: люди, hudPromptSent: отправлен, ...(готовый ? { hudPrompt: готовый } : {}) });
+    if (api.hudEngine) Object.assign(options, { hudPeople: люди, hudTurn: параметры.ход ?? -1, hudPromptSent: отправлен, ...(готовый ? { hudPrompt: готовый } : {}) });
     else if (готовый && !api.supportsPromptReview) post.imgDesc = готовый.промпт;
     else {
-      const облик = описаниеДляФорка(post, люди);
-      // Без патча форк русский текст не примет — тогда только описание снимка.
-      if (облик && (api.supportsHudEnglishPrompt || !/\p{Script=Cyrillic}/u.test(облик))) post.imgDesc += '\n' + облик;
+      // Без патча форк русский текст не примет: сначала пробуем без мест, потом — только описание снимка.
+      const годен = текст => api.supportsHudEnglishPrompt || !/\p{Script=Cyrillic}/u.test(текст);
+      const облик = [true, false].map(места => описаниеДляФорка(post, люди, места)).find(годен);
+      if (облик) post.imgDesc += '\n' + облик;
       if (post.wish) post.imgDesc += '\nWishes: ' + post.wish;
     }
     const показать = (prompt, abort) => правкаПромпта(prompt, abort ? любойСигнал([signal, abort]) : signal, false, { метка, статус });
@@ -483,10 +512,10 @@ export async function сохранитьФотоФайлом(адресДанн�
 const ЗНАКИ_КЛЮЧА = /^[\w-]{1,80}$/;
 export function адресФормы(форма) {
   const снимок = форма?.matches?.('.hud-message-photo-action') && форма.dataset.shotKey;
-  if (снимок && ЗНАКИ_КЛЮЧА.test(снимок)) return `.hud-message-photo-action[data-shot-key="${снимок}"]`;
+  if (снимок && ЗНАКИ_КЛЮЧА.test(снимок)) return адресСообщения(снимок);
   const пункт = форма?.matches?.('.hud-pgl-item') && форма.dataset.pglK;
   const владелец = пункт && форма.closest('.hud-phone-emulator[data-wall-k]')?.dataset.wallK;
-  if (владелец && ЗНАКИ_КЛЮЧА.test(пункт) && ЗНАКИ_КЛЮЧА.test(владелец)) return `.hud-phone-emulator[data-wall-k="${владелец}"] .hud-pgl-item[data-pgl-k="${пункт}"]`;
+  if (владелец && ЗНАКИ_КЛЮЧА.test(пункт) && ЗНАКИ_КЛЮЧА.test(владелец)) return адресПлитки(владелец, пункт);
   return '';
 }
 /** Имя снимка для ассистента: адрес, а у открытого черновика — 'draft'. */
@@ -499,9 +528,7 @@ export function прошлыйПромпт(метка) {
 }
 function запомнитьПромпт(чат, метка, запись) {
   if (!чат || метка === 'draft' || !метка) return;
-  const все = (чат.tavernosPhotoPrompts && typeof чат.tavernosPhotoPrompts === 'object') ? чат.tavernosPhotoPrompts : (чат.tavernosPhotoPrompts = {});
-  delete все[метка];
-  все[метка] = запись;
+  сменитьПромпт(чат, метка, запись);
   globalThis.SillyTavern?.getContext?.()?.saveMetadataDebounced?.();
 }
 /** Тот же промпт с правкой, а не другой: больше половины слов прежние. */
@@ -581,7 +608,7 @@ function открытьКтоПишет(форма) {
   форма?.querySelector('[data-uc="shot-options"]')?.click();
   let раз = 0;
   const найти = () => {
-    const раздел = document.querySelector('dialog[open] .hud-shot-opts');
+    const раздел = document.querySelector('.hud-shot-over .hud-shot-opts');
     if (!раздел) { if (++раз < 20) setTimeout(найти, 100); return; }
     раздел.open = true;
     раздел.scrollIntoView?.({ block: 'nearest' });
@@ -596,6 +623,10 @@ export async function создатьФотоВФорме(форма, парам�
   const детали = деталиФормы(форма);
   if (детали?.читаем()) return;
   const выбор = детали?.выбор() || {};
+  // «Только картинка»: тот же промпт, без текстовой модели и без окна проверки. Описание
+  // с тех пор поправили — старый промпт уже не о том, HUD составит новый.
+  const был = параметры.повтор ? прошлыйПромпт(метка) : null;
+  if (был && (был.описание === undefined || был.описание === описаниеФормы(форма).trim())) Object.assign(выбор, { готовый: был, просмотр: false });
   const адресатИгрок = !!форма.closest('[data-shot-player-chat="1"]');
   const контроллер = new AbortController();
   const чат = метаФото();
@@ -656,14 +687,14 @@ export async function создатьФотоВФорме(форма, парам�
   показать();
   try {
     // Люди — из хода, где снимок появился, а не из последнего (photo-origin.js).
-    const { люди } = await Promise.race([людиФото(форма, снимокФормы(форма)), остановлено]);
+    const { люди, ход: ходСнимка } = await Promise.race([людиФото(форма, снимокФормы(форма)), остановлено]);
     const отправлен = з => {
       if (!тотЖеЧат() || контроллер.signal.aborted) return;
       const окно = деталиФормы(форма);
       if (окно) окно.прошлый = з;
-      запомнитьПромпт(чат, метка, з);
+      запомнитьПромпт(чат, метка, { ...з, описание: параметры.описание.trim() });
     };
-    const файл = await Promise.race([создатьФото({ люди, ...параметры, ...выбор, адресатИгрок, метка, отправлен }, текст => {
+    const файл = await Promise.race([создатьФото({ люди, ход: ходСнимка, ...параметры, ...выбор, адресатИгрок, метка, отправлен }, текст => {
       if (typeof текст === 'string' && !контроллер.signal.aborted) { ход.статус = текст; показать(); }
     }, контроллер.signal, загрузить), остановлено]);
     if (!тотЖеЧат()) return;

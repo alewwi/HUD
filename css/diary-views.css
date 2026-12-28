@@ -723,9 +723,10 @@ html:not(.hud-phone-image-gen) .hud-iv-shot .hud-msg-photo:not(.has-img) { displ
 }
 .hud-iv-rl-tracks .hud-iv-shot :is(.hud-msg-photo-frame, .hud-msg-photo-img) { border-radius: 0; box-shadow: none; }
 .hud-iv-rl-tracks .hud-iv-shot .hud-message-photo-action:not(.is-open) .hud-shot-btns { inset-block-start: 13px; }
-.hud-iv-rl-tracks .hud-iv-shot .hud-message-photo-action .hud-shot-more, .hud-iv-rl-tracks .hud-iv-shot .hud-message-photo-action.is-busy [data-phone-gen-status] { inset-block-start: 20px; }
+.hud-iv-rl-tracks .hud-iv-shot .hud-message-photo-action :is(.hud-shot-more, .hud-shot-again), .hud-iv-rl-tracks .hud-iv-shot .hud-message-photo-action.is-busy [data-phone-gen-status] { inset-block-start: 20px; }
 .hud-iv-st-lines .hud-iv-shot .hud-message-photo-action:not(.is-open) .hud-shot-btns { inset-block-start: 6px; inset-inline: 6px; }
 .hud-iv-st-lines .hud-iv-shot .hud-message-photo-action .hud-shot-more { inset-block-start: 11px; inset-inline-end: 11px; }
+.hud-iv-st-lines .hud-iv-shot .hud-message-photo-action .hud-shot-again { inset-block-start: 11px; inset-inline-end: 49px; }
 .hud-iv-rl-tracks .hud-iv-shot .hud-message-photo-action .hud-shot-go { background: #f2c14e; color: #1b1a17; }
 .hud-iv-rl-tracks .hud-iv-shot .hud-message-photo-action .hud-shot-stop { inset-block-start: 98px; }
 .hud-iv-st-lines .hud-iv-shot .hud-message-photo-action .hud-shot-stop { inset-block-start: 91px; }

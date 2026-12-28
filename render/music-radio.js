@@ -15,7 +15,7 @@
 // из России первые два закрыты, у FMA API больше нет, ccMixter не отдаёт
 // данные браузеру.
 
-import { СТАНЦИИ_РЕКОРДА, ПОТОК_РЕКОРДА } from './music-stations.js?v=23.91.27-species.2';
+import { СТАНЦИИ_РЕКОРДА, ПОТОК_РЕКОРДА } from './music-stations.js?v=23.91.28-species.1';
 
 const нижн = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е');
 

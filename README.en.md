@@ -777,8 +777,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.27-species.2**
+Test branch `species` — **23.91.28-species.1**
 
+- 🖼 Pictures in the phone open full screen, and two arrows redraw only the picture without touching the prompt. The model that writes the prompt knows where the characters are and the messages before the photo.
 - 🧬 Species biology: a tick for species whose males carry too, an “End of pregnancy” plate after a loss, and a profile with no hidden limits. The calendar no longer slips because of hidden turns or when the model forgets the species for a turn.
 - 📊 Custom stats have their own set in every chat: a tick for each, a double tick “All”, and in a new chat a small window offers to bring the ones you want from earlier stories.
 - 👗 The wardrobe draws 134 more garments and its own robe. The pencil editor offers plain words instead of codes, the family tree is edited right on the chart, pregnancy is split into sections, and pills are coloured by meaning.

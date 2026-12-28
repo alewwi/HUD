@@ -11,24 +11,24 @@
 //
 // Грузится при первом касании поля или кнопки (index.js, загрузитьПереписку).
 
-import { понятнаяОшибка, failureCode } from './hud-diagnostics.js?v=23.91.27-species.2';
-import { settings } from './settings.js?v=23.91.27-species.2';
-import { профильПропал, можноСпросить } from './profile-guard.js?v=23.91.27-species.2';
-import { полеВкл } from './deep-fields.js?v=23.91.27-species.2';
-import { создатьФотоВФорме, показатьДеталиКадра } from './phone-image-gen.js?v=23.91.27-species.2';
-import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.91.27-species.2';
-import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени, лимитИгрока, длинаОтветаТаверны } from './utils.js?v=23.91.27-species.2';
-import { G_ICONS } from './render/icons.js?v=23.91.27-species.2';
-import { контактСНастоящимИменем, имяДляФото } from './render/phone-common.js?v=23.91.27-species.2';
-import { настоящееИмяКонтакта, namesLikelySame } from './names.js?v=23.91.27-species.2';
-import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.91.27-species.2';
-import { разобратьСообщение, проставитьДень } from './render/msg-feed.js?v=23.91.27-species.2';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.27-species.2';
-import { положитьВАльбом, естьВАльбоме, файлИзАдреса, заменитьВАльбоме, прежниеКартинки, запомнитьПрежнюю, вернутьПрежнюю, скачатьСнимок } from './photo-album.js?v=23.91.27-species.2';
-import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.91.27-species.2';
-import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.91.27-species.2';
-import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.91.27-species.2';
-import { фотоПоИмени, кружокФото } from './avatars.js?v=23.91.27-species.2';
+import { понятнаяОшибка, failureCode } from './hud-diagnostics.js?v=23.91.28-species.1';
+import { settings } from './settings.js?v=23.91.28-species.1';
+import { профильПропал, можноСпросить } from './profile-guard.js?v=23.91.28-species.1';
+import { полеВкл } from './deep-fields.js?v=23.91.28-species.1';
+import { создатьФотоВФорме, показатьДеталиКадра } from './phone-image-gen.js?v=23.91.28-species.1';
+import { естьВторойТелефон, телефонИгрокаВторым, телефонИгрокаЗдесь } from './phone-owner.js?v=23.91.28-species.1';
+import { escapeHtml, getSafeUserName, имяБезПриставки, инициалыИмени, лимитИгрока, длинаОтветаТаверны } from './utils.js?v=23.91.28-species.1';
+import { G_ICONS } from './render/icons.js?v=23.91.28-species.1';
+import { контактСНастоящимИменем, имяДляФото } from './render/phone-common.js?v=23.91.28-species.1';
+import { настоящееИмяКонтакта, namesLikelySame } from './names.js?v=23.91.28-species.1';
+import { msgKey, путьСнимка, строкаПеревода } from './render/msg-parts.js?v=23.91.28-species.1';
+import { разобратьСообщение, проставитьДень } from './render/msg-feed.js?v=23.91.28-species.1';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.28-species.1';
+import { положитьВАльбом, естьВАльбоме, файлИзАдреса, заменитьВАльбоме, прежниеКартинки, запомнитьПрежнюю, вернутьПрежнюю, скачатьСнимок, адресСообщения, естьПромпт, промптКартинки, вернутьПромпт } from './photo-album.js?v=23.91.28-species.1';
+import { extractHudBlock, заменитьHudБлоки } from './hud-block.js?v=23.91.28-species.1';
+import { собратьСнимок, строкаСнимка, решитьNSFW, последниеТекстыЧата } from './hud-snapshot.js?v=23.91.28-species.1';
+import { английский, языкЗначенийМодели, т } from './i18n.js?v=23.91.28-species.1';
+import { фотоПоИмени, кружокФото } from './avatars.js?v=23.91.28-species.1';
 import {
   этоИгрок, чатСИгроком, перехватИгрока, времяОтправки, строкаИгрока, найтиПереписку, дописатьВПереписку,
   удалитьСтрокуИгрока, промптОтвета, разобратьОтвет, применитьЗвонок, запомнитьПереписку,
@@ -36,12 +36,12 @@ import {
   имяФайлаСнимка, новыеСнимки, вписатьОписанияСнимков, именаИгрока,
   ответОтложен, отложитьОтвет, строкаОтложено, выключательОтложено,
   номерЗвонка, длительностьЗвонка, строкаЗвонка, промптЗвонка, разобратьЗвонок, разобратьЗвонокСТемой, запомнитьЗвонок, найтиЗвонок,
-} from './user-chat.js?v=23.91.27-species.2';
+} from './user-chat.js?v=23.91.28-species.1';
 
-import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.91.27-species.2';
-import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.91.27-species.2';
-import { пишемЧерезPhoneST, отправитьВPhoneST, печатаетPhoneST } from './phone-st-link.js?v=23.91.27-species.2';
-import { сохранитьЧат } from './chat-save.js?v=23.91.27-species.2';
+import { взятьТелефон, вернутьТелефон, разблокироватьТелефон } from './phone-hand.js?v=23.91.28-species.1';
+import { черновойЧат, завестиЧерновой, убратьЧерновой, убратьВсеЧерновые } from './phone-draft-chat.js?v=23.91.28-species.1';
+import { пишемЧерезPhoneST, отправитьВPhoneST, печатаетPhoneST } from './phone-st-link.js?v=23.91.28-species.1';
+import { сохранитьЧат } from './chat-save.js?v=23.91.28-species.1';
 
 // Всё нужное из index.js (геттеры — значения живые): showHudToast,
 // последнийHUD, hudНомера, разборНомера, записатьПереписку, идётОтвет,
@@ -1269,8 +1269,10 @@ function показатьКартинку(ключ, имя, описание) {
     img.src = фото.dataset.mediaSrc = путьСнимка(имя);
     if (!img.parentNode) фото.querySelector('.hud-msg-photo-frame').after(img);
     фото.classList.add('has-img');
-    if (фото.dataset.media === 'photo') фото.title = т('Открыть снимок');
+    if (фото.dataset.media === 'photo') фото.title = т('Открыть во весь экран');
     блок.querySelector('[data-phone-generate] span').textContent = т('Сгенерировать заново');
+    const стрелки = блок.querySelector('[data-uc="shot-again"]');
+    if (стрелки) стрелки.hidden = !естьПромпт(метаСейчас(), адресСообщения(ключ));
   }
 }
 /** «Вернуть прежнюю»: картинки снимка меняются местами, ни одна не пропадает. */
@@ -1283,11 +1285,13 @@ function прежняяКартинка(кнопка) {
   if (!имя) return;
   (мета.tavernosMessagePhotos ??= {})[ключ] = имя;
   заменитьВАльбоме(мета, ключ, имя);
+  вернутьПромпт(мета, адресСообщения(ключ), имя);
   void (ctx.saveMetadataDebounced || ctx.saveMetadata)?.call(ctx);
   показатьКартинку(ключ, имя, форма.parentElement.querySelector('.hud-msg-photo')?.dataset.mediaDesc || '');
   обновитьГалереи();
 }
-async function фотоИзПереписки(кнопка) {
+/** повтор — только картинка, по прежнему промпту. */
+async function фотоИзПереписки(кнопка, повтор = false) {
   const форма = кнопка.closest('.hud-message-photo-action');
   const плитка = форма?.parentElement.querySelector('.hud-msg-photo');
   const ключ = форма?.dataset.shotKey;
@@ -1306,7 +1310,7 @@ async function фотоИзПереписки(кнопка) {
   };
   вРаботеФото.add(ключ);
   try {
-    await создатьФотоВФорме(форма, { автор, описание, игрок: этоИгрок(автор, игрок()), сообщение: true, видео: плитка.dataset.media === 'video' }, async файл => {
+    await создатьФотоВФорме(форма, { автор, описание, повтор, игрок: этоИгрок(автор, игрок()), сообщение: true, видео: плитка.dataset.media === 'video' }, async файл => {
       const сжатое = await сжатьКартинку(файл, { анимация: false });
       if (!актуально()) return;
       const имя = await загрузитьСнимок(сжатое);
@@ -1314,6 +1318,7 @@ async function фотоИзПереписки(кнопка) {
       мета.tavernosMessagePhotos ??= {};
       запомнитьПрежнюю(мета, ключ, мета.tavernosMessagePhotos[ключ]);
       мета.tavernosMessagePhotos[ключ] = имя;
+      промптКартинки(мета, адресСообщения(ключ), имя);
       if (телефон) { положитьВАльбом(мета, { владелец, ...записьСнимка(форма, описание, имя) }); обновитьГалереи(); }
       await (ctx.saveMetadataDebounced || ctx.saveMetadata)?.call(ctx);
       if (!актуально()) return;
@@ -2096,6 +2101,7 @@ export function нажатие(узел) {
   switch (что) {
     case 'shot-options': менюСнимка(null); return показатьДеталиКадра(узел, отКого(местоУзла(узел)), игрок());
     case 'generate-sent-photo': менюСнимка(null); return фотоИзПереписки(узел);
+    case 'shot-again': менюСнимка(null); return фотоИзПереписки(узел, true);
     case 'shot-menu': менюСнимка(узел); return;
     case 'shot-prev': прежняяКартинка(узел); return;
     case 'shot-save': { const ф = узел.closest('.hud-message-photo-action')?.parentElement.querySelector('.hud-msg-photo'); менюСнимка(null); скачатьСнимок(ф?.dataset.mediaSrc, ф?.dataset.mediaDesc); return; }

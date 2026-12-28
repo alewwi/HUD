@@ -27,7 +27,7 @@
 //
 // Настройка fixStSlowCss (по умолчанию включена); выключение возвращает всё как было.
 
-import { settings } from './settings.js?v=23.91.27-species.2';
+import { settings } from './settings.js?v=23.91.28-species.1';
 
 const ПРИЗНАК_1 = ':has(> .del_checkbox[style*=';
 const ПРИЗНАК_2 = '#adaptive_p_block:has(';
