@@ -6,12 +6,12 @@
 // прежний, его рисуют сами блоки; здесь только новые. Данные те же —
 // модель ничего нового не пишет. Оформление — css/views-plus.css.
 
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.27-omega.2';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.27-omega.2';
-import { ико } from './view-icons.js?v=23.91.27-omega.2';
-import { шовНиткой } from './views-scenes.js?v=23.91.27-omega.2';
-import { безПовтора, пунктыЗнания, фразы, абзацы } from './know-lines.js?v=23.91.27-omega.2';
-import { ВЕНЗЕЛЬ, УГОЛКИ, стрелаОбещания, оттискиОбещаний } from './decor-memory.js?v=23.91.27-omega.2';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.28-omega.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.28-omega.1';
+import { ико } from './view-icons.js?v=23.91.28-omega.1';
+import { шовНиткой } from './views-scenes.js?v=23.91.28-omega.1';
+import { безПовтора, пунктыЗнания, фразы, абзацы } from './know-lines.js?v=23.91.28-omega.1';
+import { ВЕНЗЕЛЬ, УГОЛКИ, стрелаОбещания, оттискиОбещаний } from './decor-memory.js?v=23.91.28-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));

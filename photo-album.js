@@ -12,9 +12,9 @@
 // который модель сама записала в галерею. Запись у телефона на id одна:
 // «Сгенерировать заново» меняет картинку и здесь, и в переписке.
 
-import { namesLikelySame } from './names.js?v=23.91.27-omega.2';
-import { владелецИгрок } from './phone-owner.js?v=23.91.27-omega.2';
-import { msgKey } from './render/msg-parts.js?v=23.91.27-omega.2';
+import { namesLikelySame } from './names.js?v=23.91.28-omega.1';
+import { владелецИгрок } from './phone-owner.js?v=23.91.28-omega.1';
+import { msgKey } from './render/msg-parts.js?v=23.91.28-omega.1';
 
 const ПОЛЕ = 'tavernosPhotoAlbum';
 const ФАЙЛ = /^hud-photo-[\w-]+\.(?:jpe?g|png|webp|gif)$/i;
@@ -146,4 +146,31 @@ export function запомнитьПлитку(мета, был, стал) {
 export function файлИзАдреса(адрес) {
   const имя = String(адрес || '').replace(/^\/user\/files\//, '');
   return ФАЙЛ.test(имя) ? имя : '';
+}
+
+// Адрес снимка на экране — он же его имя в чате (tavernosPhotoPrompts, phone-image-gen.js).
+export const адресСообщения = (ключ) => `.hud-message-photo-action[data-shot-key="${ключ}"]`;
+export const адресПлитки = (телефон, ключ) => `.hud-phone-emulator[data-wall-k="${телефон}"] .hud-pgl-item[data-pgl-k="${ключ}"]`;
+/** Известен ли промпт, по которому снимок рисовали: тогда картинку можно сделать заново без текстовой модели. */
+export const естьПромпт = (мета, адрес) => { const з = мета?.tavernosPhotoPrompts?.[адрес]; return typeof з?.промпт === 'string' && !!з.промпт; };
+// Промпты прежних картинок лежат при снимке по имени файла: вернули картинку — стрелки
+// рисуют по её промпту, а не по последнему.
+/** Рисовальщику ушёл новый промпт. */
+export function сменитьПромпт(мета, адрес, запись) {
+  const все = (мета.tavernosPhotoPrompts && typeof мета.tavernosPhotoPrompts === 'object') ? мета.tavernosPhotoPrompts : (мета.tavernosPhotoPrompts = {});
+  const { прежние, ...был } = все[адрес] || {};
+  const запас = { ...прежние, ...(был.файл ? { [был.файл]: был } : {}) };
+  delete запас[запись.файл];
+  delete все[адрес];
+  все[адрес] = { ...запись, ...(Object.keys(запас).length ? { прежние: запас } : {}) };
+}
+/** По последнему промпту нарисован этот файл. */
+export function промптКартинки(мета, адрес, файл) {
+  const з = мета?.tavernosPhotoPrompts?.[адрес];
+  if (з && ФАЙЛ.test(String(файл))) з.файл = файл;
+}
+/** Картинку вернули: её промпт — снова последний. Не знаем его — остаётся тот, что был. */
+export function вернутьПромпт(мета, адрес, файл) {
+  const з = мета?.tavernosPhotoPrompts?.[адрес]?.прежние?.[файл];
+  if (typeof з?.промпт === 'string') сменитьПромпт(мета, адрес, з);
 }

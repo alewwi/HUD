@@ -776,8 +776,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `omegaverse` — **23.91.27-omega.2**
+Test branch `omegaverse` — **23.91.28-omega.1**
 
+- 🖼 Pictures in the phone open full screen, and two arrows redraw only the picture without touching the prompt. The model that writes the prompt knows where the characters are and the messages before the photo.
 - 🔥 Omegaverse: a heat in the story is no longer lost because of one the HUD had assumed itself, and the day labels under the flames no longer overlap.
 - 📊 Custom stats have their own set in every chat: a tick for each, a double tick “All”, and in a new chat a small window offers to bring the ones you want from earlier stories.
 - 👗 The wardrobe draws 134 more garments and its own robe. The pencil editor offers plain words instead of codes, the family tree is edited right on the chart, pregnancy is split into sections, and pills are coloured by meaning.

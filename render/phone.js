@@ -6,40 +6,40 @@
 // Переписки живут в messenger.js, разбор тегов сообщения — в
 // msg-parts.js, значки — в icons.js, общая мелочь — в phone-common.js.
 
-import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.27-omega.2';
-import { форматВремени } from '../units.js?v=23.91.27-omega.2';
-import { английский } from '../i18n.js?v=23.91.27-omega.2';
-import { settings } from '../settings.js?v=23.91.27-omega.2';
-import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.27-omega.2';
-import { G_ICONS } from './icons.js?v=23.91.27-omega.2';
-import { значокПриложения, естьНабор } from './phone-icons.js?v=23.91.27-omega.2';
-import { раскладкаГлавного, атрибутыТелефона, дизайнКарты, видВладельца } from './phone-settings.js?v=23.91.27-omega.2';
-import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.91.27-omega.2';
-import './phone-home-edit.js?v=23.91.27-omega.2';
-import { buildMessengerHTML } from './messenger.js?v=23.91.27-omega.2';
-import { владелецИгрок, телефонИгрокаЗдесь } from '../phone-owner.js?v=23.91.27-omega.2';
-import { черновойЧат } from '../phone-draft-chat.js?v=23.91.27-omega.2';
-import { естьHudБлок } from '../hud-block.js?v=23.91.27-omega.2';
-import { рукаНомера } from '../phone-hand.js?v=23.91.27-omega.2';
-import { avaFace, чатОбщий, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем, имяДляФото } from './phone-common.js?v=23.91.27-omega.2';
-import { безШапокСообщения } from './msg-parts.js?v=23.91.27-omega.2';
-import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.91.27-omega.2';
-import { операцииСначалаНовые, суммаОперации } from './wallet-transfers.js?v=23.91.27-omega.2';
-import { приложениеБанка, экранБанка } from './bank.js?v=23.91.27-omega.2';
-import { ходыКошелька } from './bank-feed.js?v=23.91.27-omega.2';
-import { домТелефона, банкДомаPhoneST, оплатаДома } from './home-feed.js?v=23.91.27-omega.2';
-import { приложениеДома, шторкаДома } from './home.js?v=23.91.27-omega.2';
-import { приложениеДоставки, валютаКошелька, напоминанияДоставки, уведомленияВПути } from './delivery.js?v=23.91.27-omega.2';
-import { шторкаТелефона } from './phone-shade.js?v=23.91.27-omega.2';
-import { естьТелефоны } from '../era.js?v=23.91.27-omega.2';
-import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.91.27-omega.2';
-import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.91.27-omega.2';
-import { buildCalendarApp } from './calendar.js?v=23.91.27-omega.2';
-import { приложениеМузыки } from './music.js?v=23.91.27-omega.2';
-import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.91.27-omega.2';
+import { escapeHtml, defeatWI, hudHashSeed, guardTouchSwipe, sanitizeText, имяБезПриставки, getSafeUserName } from '../utils.js?v=23.91.28-omega.1';
+import { форматВремени } from '../units.js?v=23.91.28-omega.1';
+import { английский } from '../i18n.js?v=23.91.28-omega.1';
+import { settings } from '../settings.js?v=23.91.28-omega.1';
+import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.28-omega.1';
+import { G_ICONS } from './icons.js?v=23.91.28-omega.1';
+import { значокПриложения, естьНабор } from './phone-icons.js?v=23.91.28-omega.1';
+import { раскладкаГлавного, атрибутыТелефона, дизайнКарты, видВладельца } from './phone-settings.js?v=23.91.28-omega.1';
+import { собратьВиджеты, ПОЛОСА_ПРАВКИ } from './phone-widgets.js?v=23.91.28-omega.1';
+import './phone-home-edit.js?v=23.91.28-omega.1';
+import { buildMessengerHTML } from './messenger.js?v=23.91.28-omega.1';
+import { владелецИгрок, телефонИгрокаЗдесь } from '../phone-owner.js?v=23.91.28-omega.1';
+import { черновойЧат } from '../phone-draft-chat.js?v=23.91.28-omega.1';
+import { естьHudБлок } from '../hud-block.js?v=23.91.28-omega.1';
+import { рукаНомера } from '../phone-hand.js?v=23.91.28-omega.1';
+import { avaFace, чатОбщий, msgTimeOf, collectCounterparts, parseMsgParties, контактСНастоящимИменем, имяДляФото } from './phone-common.js?v=23.91.28-omega.1';
+import { безШапокСообщения } from './msg-parts.js?v=23.91.28-omega.1';
+import { разобратьСообщение, сортироватьЧаты, непрочитанные, времяВСписке, моментПоследнего } from './msg-feed.js?v=23.91.28-omega.1';
+import { операцииСначалаНовые, суммаОперации } from './wallet-transfers.js?v=23.91.28-omega.1';
+import { приложениеБанка, экранБанка } from './bank.js?v=23.91.28-omega.1';
+import { ходыКошелька } from './bank-feed.js?v=23.91.28-omega.1';
+import { домТелефона, банкДомаPhoneST, оплатаДома } from './home-feed.js?v=23.91.28-omega.1';
+import { приложениеДома, шторкаДома } from './home.js?v=23.91.28-omega.1';
+import { приложениеДоставки, валютаКошелька, напоминанияДоставки, уведомленияВПути } from './delivery.js?v=23.91.28-omega.1';
+import { шторкаТелефона } from './phone-shade.js?v=23.91.28-omega.1';
+import { естьТелефоны } from '../era.js?v=23.91.28-omega.1';
+import { buildWeatherApp, buildCallsApp, buildHealthApp, buildGalleryApp, buildNotesApp } from './phone-extra.js?v=23.91.28-omega.1';
+import { buildContactsApp, buildSearchApp, buildMapsApp } from './phone-apps.js?v=23.91.28-omega.1';
+import { buildCalendarApp } from './calendar.js?v=23.91.28-omega.1';
+import { приложениеМузыки } from './music.js?v=23.91.28-omega.1';
+import { временаСлухов, ключСлуха } from './rumor-times.js?v=23.91.28-omega.1';
 
 
-import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.91.27-omega.2';
+import { namesLikelySame, transliterateCyrillic } from '../names.js?v=23.91.28-omega.1';
 
 // Мессенджер как приложение телефона: возвращает только внутренности
 // (полоса чатов + тела переписок), без обёртки вкладки.
@@ -143,10 +143,10 @@ function buildWalletApp(wallet, owner, sceneDate = '', mesId = null, ключ = 
 // --- Календарь ---------------------------------------------------------------
 // Живёт в render/calendar.js; отсюда его по-прежнему берёт альманах
 // (render/medieval.js).
-export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.91.27-omega.2';
-import { ближайшиеДела } from './calendar.js?v=23.91.27-omega.2';
-import { папкаPhoneST } from '../phone-st-apps.js?v=23.91.27-omega.2';
-import { скачатьСнимок } from '../photo-album.js?v=23.91.27-omega.2';
+export { buildCalendarApp, parseDayMonth } from './calendar.js?v=23.91.28-omega.1';
+import { ближайшиеДела } from './calendar.js?v=23.91.28-omega.1';
+import { папкаPhoneST } from '../phone-st-apps.js?v=23.91.28-omega.1';
+import { открытьСнимок } from '../photo-view.js?v=23.91.28-omega.1';
 
 // Слухи города: то, что модель и так пишет в мир, — последние десять, свежие
 // сверху. Экран — анонимная лента соцсети. Два раздела вкладками
@@ -660,16 +660,16 @@ export function buildPhoneTabsHTML(chatsMap, uid, isChecked, mainCharName, phone
 
 // --- Просмотр вложения -------------------------------------------------------
 //
-// Настоящего файла у нас нет — есть описание, которое написала модель. По клику
-// показываем его целиком: в пузыре подпись обрезана двумя строками, а в ней
-// нередко и есть весь смысл кадра.
+// Есть настоящая картинка (нарисована или отправлена из галереи игрока) — открываем её
+// во весь экран, без подписи (photo-view.js). Нет — показываем целиком описание, которое
+// написала модель: в пузыре оно обрезано двумя строками, а в нём и есть весь смысл кадра.
 
-export function openPhoneMediaViewer(tile) {
-  if (!tile || document.querySelector('.hud-media-overlay')) return;
+export function openPhoneMediaViewer(tile, безКартинки = false) {
+  if (!tile || document.querySelector('.hud-media-overlay, .hud-photo-view')) return;
   const вид = tile.dataset.media === 'video' ? 'video' : 'photo';
   const описание = tile.dataset.mediaDesc || '';
-  // Настоящий снимок (отправлен из галереи игрока или нарисован) — показываем его; у ролика это кадр.
-  const картинка = /^\/user\/files\/hud-photo-[\w-]+\.(?:jpe?g|png|webp|gif)$/i.test(tile.dataset.mediaSrc || '') ? tile.dataset.mediaSrc : '';
+  // Файл пропал — остаётся описание.
+  if (!безКартинки && tile.dataset.mediaSrc && открытьСнимок(tile.dataset.mediaSrc, описание, { неВышло: () => openPhoneMediaViewer(tile, true) })) return;
   const длительность = tile.dataset.mediaDur || '';
 
   // Отправителя и время берём из пузыря рядом: в описании их нет, а понять,
@@ -684,7 +684,7 @@ export function openPhoneMediaViewer(tile) {
   overlay.className = 'hud-modal-overlay hud-media-overlay';
   overlay.innerHTML = `
     <div class="hud-media-view" role="dialog" aria-modal="true" aria-label="${вид === 'video' ? 'Описание ролика' : 'Описание снимка'}">
-      ${картинка ? `<div class="hud-media-art has-img"><img class="hud-media-img" src="${escapeHtml(картинка)}" alt="${escapeHtml(описание || 'Фото')}"></div>` : ''}<div class="hud-media-art${вид === 'video' ? ' is-video' : ''}"${картинка ? ' hidden' : ''} style="--shot: ${tile.style.getPropertyValue('--shot') || '#4a5570'}">
+      <div class="hud-media-art${вид === 'video' ? ' is-video' : ''}" style="--shot: ${tile.style.getPropertyValue('--shot') || '#4a5570'}">
         ${вид === 'video'
           ? '<span class="hud-msg-video-play" aria-hidden="true"></span>'
           : G_ICONS.image}
@@ -692,13 +692,12 @@ export function openPhoneMediaViewer(tile) {
       </div>
       <div class="hud-media-body">
         <div class="hud-media-kind">${вид === 'video' ? '🎬 Видео' : '📷 Снимок'}${отправитель ? ' · ' + escapeHtml(отправитель.trim()) : ''}${время ? ' · ' + escapeHtml(время.trim()) : ''}</div>
-        ${описание || !картинка ? `<div class="hud-media-desc">${описание ? defeatWI(escapeHtml(описание)) : 'Описание не приложено.'}</div>` : ''}
+        <div class="hud-media-desc">${описание ? defeatWI(escapeHtml(описание)) : 'Описание не приложено.'}</div>
       </div>
-      <div class="hud-modal-foot">${картинка ? '<button type="button" class="hud-modal-btn is-save">Скачать</button>' : ''}<button type="button" class="hud-modal-btn cancel">Закрыть</button></div>
+      <div class="hud-modal-foot"><button type="button" class="hud-modal-btn cancel">Закрыть</button></div>
     </div>`;
   document.body.appendChild(overlay);
   guardTouchSwipe(overlay);
-  overlay.querySelector('.is-save')?.addEventListener('click', () => скачатьСнимок(картинка, описание));
 
   const закрыть = () => { overlay.remove(); document.removeEventListener('keydown', поКлавише); };
   const поКлавише = (e) => { if (e.key === 'Escape') закрыть(); };

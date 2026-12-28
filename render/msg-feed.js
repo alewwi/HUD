@@ -12,12 +12,12 @@
 // оказываются рядом вчерашнее «22:30» и сегодняшнее «08:30», и без подписи
 // «Вчера» это читается как один разговор подряд.
 
-import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.27-omega.2';
-import { buildBubbleInner, плиткаВложения, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.27-omega.2';
-import { avaFace } from './phone-common.js?v=23.91.27-omega.2';
-import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.27-omega.2';
-import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.27-omega.2';
-import { первыйВид } from '../photo-album.js?v=23.91.27-omega.2';
+import { разобратьАдресСообщения, escapeHtml, defeatWI, hudHashSeed, getSafeUserName } from '../utils.js?v=23.91.28-omega.1';
+import { buildBubbleInner, плиткаВложения, buildCallRow, msgKey, действиеЗаКадром, заКадромHTML, безШапокСообщения } from './msg-parts.js?v=23.91.28-omega.1';
+import { avaFace } from './phone-common.js?v=23.91.28-omega.1';
+import { namesLikelySame, тотЖеСтрого } from '../names.js?v=23.91.28-omega.1';
+import { прочитаноЛи, ключСтроки } from '../phone-read.js?v=23.91.28-omega.1';
+import { первыйВид, адресСообщения, естьПромпт } from '../photo-album.js?v=23.91.28-omega.1';
 
 // Один человек в переписке под разными подписями: «Грей» и «Профессор Грей»,
 // «Butler» и «Private Butler», «Damian» и «THE LANTERNS Damian Hartley».
@@ -403,7 +403,9 @@ export function снимкиЛенты({ переписка, зеркало = nu
     // как GIF или WebP, тоже виден, а не зовёт к новой платной генерации.
     const есть = typeof файл === 'string' && /^hud-photo-[\w-]+\.(?:jpe?g|png|webp|gif)$/i.test(файл);
     // Кнопки лежат на самой плитке; когда снимок готов, их прячет «⋯» в углу (css/misc.css).
+    // Рядом стрелки: та же картинка заново по прежнему промпту. Промпт неизвестен — их нет.
     const кнопки = `<div class="hud-message-photo-action" data-shot-key="${ключ}" data-shot-author="${escapeHtml(автор)}" data-shot-from="${escapeHtml(от)}" data-shot-time="${escapeHtml(проставитьДень('|' + полеВремени(raw), сцена).slice(1))}" data-shot-cap="${escapeHtml(подписьФото)}"${был ? ` data-shot-was="${escapeHtml(был.текст)}"` : ''}>
+      <button type="button" class="hud-shot-again" data-uc="shot-again" aria-label="Перерисовать только картинку" title="Перерисовать только картинку: промпт останется прежним"${естьПромпт(метаЧата, адресСообщения(ключ)) ? '' : ' hidden'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 10.5A7.7 7.7 0 0 0 5.6 7.8M4.5 13.5a7.7 7.7 0 0 0 13.9 2.7"/><path d="M5.2 3.9v4.2h4.2M18.8 20.1v-4.2h-4.2"/></svg></button>
       <button type="button" class="hud-shot-more" data-uc="shot-menu" aria-expanded="false" aria-label="Кнопки снимка" title="Кнопки снимка"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg></button>
       <div class="hud-shot-btns">
         <button type="button" class="hud-shot-go" data-uc="generate-sent-photo" data-phone-generate><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5l1.9 5.6 5.6 1.9-5.6 1.9L10 18.5l-1.9-5.6L2.5 11l5.6-1.9Z"/><path d="M18.5 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z"/></svg><span>${есть ? 'Сгенерировать заново' : 'Сгенерировать'}</span></button>

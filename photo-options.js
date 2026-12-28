@@ -4,11 +4,11 @@
 // подключения, лимит ответа и что модель видит, кроме снимка. Настройки общие
 // для всех фото, читает их photo-context.js. Списки профилей и лорбуков и
 // сохранение отдаёт index.js (связьФото).
-import { т, английский } from './i18n.js?v=23.91.27-omega.2';
-import { settings } from './settings.js?v=23.91.27-omega.2';
-import { связьФото, весКонтекста } from './photo-engine.js?v=23.91.27-omega.2';
-import { лимитИгрока, длинаОтветаТаверны } from './utils.js?v=23.91.27-omega.2';
-import { словаТокенов } from './render/token-note.js?v=23.91.27-omega.2';
+import { т, английский } from './i18n.js?v=23.91.28-omega.1';
+import { settings } from './settings.js?v=23.91.28-omega.1';
+import { связьФото, весКонтекста } from './photo-engine.js?v=23.91.28-omega.1';
+import { лимитИгрока, длинаОтветаТаверны } from './utils.js?v=23.91.28-omega.1';
+import { словаТокенов } from './render/token-note.js?v=23.91.28-omega.1';
 
 const сохранить = () => { try { связьФото.saveSettings?.(); } catch (e) { console.warn('[TavernOS HUD] настройки фото:', e); } };
 const выбранныеКниги = () => (Array.isArray(settings.photoLorebooks) ? settings.photoLorebooks.filter(Boolean) : []);
@@ -16,7 +16,8 @@ const число = n => n.toLocaleString(английский() ? 'en-US' : 'ru-
 
 /**
  * Раздел для окна. сделать(tag, куда, текст, класс) и поле(tag, подпись, куда) — из окна.
- * Возвращает { показать(видно) }: списки и вес справки читаются при каждом открытии окна.
+ * Возвращает { показать(видно), ход(номер) }: списки и вес справки читаются при каждом
+ * открытии окна, а вес сообщений — когда известно, в каком ходе сделан снимок.
  */
 export function разделПромпта(куда, сделать, поле) {
   const раздел = сделать('details', куда, '', 'hud-shot-opts');
@@ -39,6 +40,9 @@ export function разделПромпта(куда, сделать, поле) {
   видит.setAttribute('role', 'group');
   видит.setAttribute('aria-label', т('Что модель видит, кроме снимка'));
   сделать('strong', видит, 'Что модель видит, кроме снимка');
+  const сообщений = поле('input', 'Сообщений истории', видит);
+  Object.assign(сообщений, { type: 'number', min: '0', step: '1', inputMode: 'numeric' });
+  сделать('small', видит, 'Считаются назад от хода, где сделан снимок, вместе с ним: что было позже, модель не увидит. Уходят целиком, без блока HUD. 0 — не давать.');
   const карточка = поле('checkbox', 'Карточка персонажа', видит);
   const персона = поле('checkbox', 'Персона игрока', видит);
 
@@ -48,7 +52,7 @@ export function разделПромпта(куда, сделать, поле) {
   const сколькоКниг = сделать('small', заголовокКниг);
   const список = сделать('div', книги, '', 'hud-shot-books-list');
   const всеЗаписи = поле('checkbox', 'Все записи выбранных лорбуков', книги);
-  сделать('small', книги, 'Выключено — только записи, чьи ключи есть в описании снимка, в именах или в двух последних сообщениях чата, и постоянные записи.');
+  сделать('small', книги, 'Выключено — только записи, чьи ключи есть в описании снимка, в именах или в двух сообщениях до снимка, и постоянные записи.');
   const обновить = сделать('button', книги, 'Обновить списки');
   const вес = сделать('small', видит);
   вес.setAttribute('role', 'status');
@@ -60,9 +64,9 @@ export function разделПромпта(куда, сделать, поле) {
     сколькоКниг.textContent = n ? `${т('Выбрано')}: ${n}` : т('Не выбрано');
   };
   // Предела у справки нет, поэтому её размер видно сразу.
-  let замер = 0;
+  let замер = 0, ход = -1;
   const взвесить = async () => {
-    const мой = ++замер, n = await весКонтекста().catch(() => 0);
+    const мой = ++замер, n = await весКонтекста(ход).catch(() => 0);
     if (мой === замер) вес.textContent = n ? `${т('К каждому запросу добавится примерно токенов')}: ${число(n)}` : '';
   };
 
@@ -113,18 +117,25 @@ export function разделПромпта(куда, сделать, поле) {
     слов.value = String(settings.photoPromptWords);
     сохранить();
   };
+  сообщений.onchange = () => {
+    settings.photoMessages = лимитИгрока(сообщений.value, 2);
+    сообщений.value = String(settings.photoMessages);
+    сохранить(); void взвесить();
+  };
   for (const [галка, ключ] of [[карточка, 'photoIncludeCard'], [персона, 'photoIncludePersona'], [всеЗаписи, 'photoLoreAll']]) {
     галка.onchange = () => { settings[ключ] = галка.checked; сохранить(); void взвесить(); };
   }
   обновить.onclick = () => { заполнитьПрофиль(); подписать(); void заполнитьКниги().then(взвесить); };
 
   return {
+    ход(номер) { ход = номер; if (!раздел.hidden) void взвесить(); },
     показать(видно) {
       раздел.hidden = !видно;
       if (!видно) return;
       заполнитьПрофиль();
       лимит.value = String(settings.photoMaxTokens ?? 4096);
       слов.value = String(settings.photoPromptWords ?? 120);
+      сообщений.value = String(settings.photoMessages ?? 2);
       карточка.checked = settings.photoIncludeCard === true;
       персона.checked = settings.photoIncludePersona === true;
       всеЗаписи.checked = settings.photoLoreAll === true;

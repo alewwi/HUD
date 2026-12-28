@@ -364,6 +364,24 @@ for (const сообщение of [false, true]) {
     api.отпустить(GIF);
     await идёт;
     проверить('перерисовка не отменяет генерацию, снимок доходит до новой формы', принято?.ф?.size > 0 && принято.где === новая && !api.отменён);
+    // Стрелки «только картинка»: прежний промпт без текстовой модели и окна проверки.
+    {
+      const чат = контекст.chatMetadata, было = чат.tavernosPhotoPrompts, адрес = '.hud-message-photo-action[data-shot-key="ee1-ff2-0"]';
+      const снять = async (повтор, запись) => {
+        чат.tavernosPhotoPrompts = запись ? { [адрес]: запись } : {};
+        const ф = форма('ee1-ff2-0'); ф.parentElement = { querySelector: () => ({ dataset: { mediaDesc: 'Лес' } }) };
+        let ушло = null;
+        await PG.создатьФотоВФорме(ф, { ...параметры, повтор }, async () => {}, () => ({ hudEngine: true, supportsHudEnglishPrompt: true, generatePostImage(п, с, к, о) { ушло = о; о.hudPromptSent?.({ промпт: 'new forest', люди: false }); return GIF; } }));
+        return ушло;
+      };
+      const з = { промпт: 'a forest', люди: false, автор: null, кто: null };
+      проверить('стрелки: рисуем по прежнему промпту', (await снять(true, { ...з, описание: 'Лес' }))?.hudPrompt?.промпт === 'a forest');
+      проверить('стрелки: запись старой версии без описания тоже годится', (await снять(true, з))?.hudPrompt?.промпт === 'a forest');
+      проверить('стрелки: описание поправили — промпт пишется заново', !(await снять(true, { ...з, описание: 'Поле' }))?.hudPrompt);
+      проверить('обычная генерация прежний промпт не берёт', !(await снять(false, { ...з, описание: 'Лес' }))?.hudPrompt);
+      проверить('промпт запоминается вместе с описанием', чат.tavernosPhotoPrompts[адрес]?.промпт === 'new forest' && чат.tavernosPhotoPrompts[адрес].описание === 'Лес', чат.tavernosPhotoPrompts);
+      if (было) чат.tavernosPhotoPrompts = было; else delete чат.tavernosPhotoPrompts;
+    }
     проверить('после снимка новая форма снова доступна', !новая.кнопка.disabled && новая.статус.textContent === '' && !PG.фотоИдёт(новая));
 
     const api2 = подставной();
