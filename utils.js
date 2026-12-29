@@ -3,9 +3,9 @@
 // Мелкие утилиты, общие для всех доменов HUD (дневник, мир, сны, телефон,
 // граф отношений, память). Вынесено из index.js без изменения поведения.
 
-import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.91.35-omega.1';
-import { МЕТКИ } from './codes.js?v=23.91.35-omega.1';
-import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.91.35-omega.1';
+import { известнаяФамилия, нужноПолноеИмя } from './korean-names.js?v=23.91.36-omega.1';
+import { МЕТКИ } from './codes.js?v=23.91.36-omega.1';
+import { НАЗВАНИЯ_ПОЛЕЙ } from './key-names.js?v=23.91.36-omega.1';
 
 // Замеры по шагам для поиска узких мест: включаются только объектом
 // window.__hudProf = {} в консоли, копят { шаг: [мс, …] }. Без него — прямой вызов.
@@ -14,6 +14,28 @@ export function замер(имя, fn) {
   if (!п) return fn();
   const t = performance.now();
   try { return fn(); } finally { (п[имя] = п[имя] || []).push(Math.round((performance.now() - t) * 10) / 10); }
+}
+
+/**
+ * Долгую работу — по частям: г (генератор) отдаёт управление после каждого шага, а
+ * страница между порциями рисует и слышит касания. Через канал, а не таймером: в
+ * свёрнутой вкладке таймер ждал бы по секунде на порцию. Перерисовка тяжёлой страницы
+ * бывает дороже самой порции (Safari) — тогда порция растёт вслед за паузой, до 200 мс.
+ * сигнал — «стоп»: бросает AbortError, не дожидаясь конца.
+ */
+export async function поЧастям(г, { порция = 16, сигнал = null } = {}) {
+  let от = performance.now(), ш = г.next();
+  while (!ш.done) {
+    if (performance.now() - от > порция) {
+      const пауза = performance.now();
+      await new Promise(дальше => { const к = new MessageChannel(); к.port1.onmessage = () => { к.port1.close(); дальше(); }; к.port2.postMessage(0); });
+      сигнал?.throwIfAborted();
+      от = performance.now();
+      порция = Math.min(200, Math.max(порция, от - пауза));
+    }
+    ш = г.next();
+  }
+  return ш.value;
 }
 
 /** Экранирование через DOM: браузер сам решает, что считать опасным. */

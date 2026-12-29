@@ -197,22 +197,42 @@ function обрывДанных(s, старт) {
   return -1;
 }
 
+/**
+ * То же, что hudBlockRe('gi', true) по всему тексту, но в один проход по меткам:
+ * [{ index, от, до, конец, закрыт }]. Регулярка проверяет «здесь не новая метка?»
+ * на каждом символе, и движок Safari тратил на это 35 мс на сообщение — на айфоне
+ * длинный чат разбирался десятки секунд. Меток в тексте две-три.
+ */
+function блокиПоМеткам(маска) {
+  if (!/HUD/i.test(маска)) return [];
+  const метки = [...маска.matchAll(new RegExp(`(${ОТКР})|${ЗАКР}`, 'gi'))], out = [];
+  for (let i = 0; i < метки.length; i++) {
+    const м = метки[i], дальше = метки[i + 1];
+    if (!м[1]) continue;
+    const от = м.index + м[0].length;
+    // Закрывающая соединяется с ближайшей открывающей перед ней.
+    if (дальше && !дальше[1]) { out.push({ index: м.index, от, до: дальше.index, конец: дальше.index + дальше[0].length, закрыт: true }); i++; continue; }
+    if (дальше) continue;
+    const данные = new RegExp(НАЧАЛО_ДАННЫХ, 'iy');
+    данные.lastIndex = от;
+    if (данные.test(маска)) out.push({ index: м.index, от, до: маска.length, конец: маска.length, закрыт: false });
+  }
+  return out;
+}
+
 export function hudБлоки(text) {
   const s = String(text ?? '');
-  const маска = маскаРассуждений(s);
   const out = [];
-  const закр = new RegExp(`${ЗАКР}$`, 'i');
-  for (const m of маска.matchAll(new RegExp(hudBlockRe('gi', true).source, 'gid'))) {
-    const [от, до] = m.indices[1];
+  for (const { index, от, до, конец, закрыт } of блокиПоМеткам(маскаРассуждений(s))) {
     let inner = s.slice(от, до);
     if (!похожНаДанные(inner)) continue;
-    let длина = m[0].length;
+    let длина = конец - index;
     // Незакрытый блок: после конца данных идёт текст — он не часть HUD.
-    if (до === m.index + длина && !закр.test(m[0])) {
+    if (!закрыт) {
       const к = конецНезакрытого(inner);
-      if (к > 0 && s.slice(от + к).trim()) { inner = inner.slice(0, к); длина = от + к - m.index; }
+      if (к > 0 && s.slice(от + к).trim()) { inner = inner.slice(0, к); длина = от + к - index; }
     }
-    out.push({ index: m.index, length: длина, full: s.slice(m.index, m.index + длина), inner });
+    out.push({ index, length: длина, full: s.slice(index, index + длина), inner });
   }
   return out;
 }

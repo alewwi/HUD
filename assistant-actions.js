@@ -10,15 +10,16 @@
 // ничего не меняется. У правки обязательно прежний текст: не совпал с тем, что
 // стоит в HUD, — правка не предлагается. Разрешение даёт только игрок кнопкой.
 
-import { битыеСлэши } from './utils.js?v=23.91.35-omega.1';
-import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.91.35-omega.1';
-import { namesLikelySame } from './names.js?v=23.91.35-omega.1';
-import { МЕТКИ, стадияБолезни } from './codes.js?v=23.91.35-omega.1';
-import { новоеМесто, видПункта } from './assistant-fill.js?v=23.91.35-omega.1';
-import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.91.35-omega.1';
-import { разобратьСообщения, ПРАВИЛА_СООБЩЕНИЙ } from './assistant-messages.js?v=23.91.35-omega.1';
-import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.91.35-omega.1';
-import { местаКуска, прибрать } from './edit-past.js?v=23.91.35-omega.1';
+import { возрастПоПравке } from './age-check.js?v=23.91.36-omega.1';
+import { битыеСлэши } from './utils.js?v=23.91.36-omega.1';
+import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.91.36-omega.1';
+import { namesLikelySame } from './names.js?v=23.91.36-omega.1';
+import { МЕТКИ, стадияБолезни } from './codes.js?v=23.91.36-omega.1';
+import { новоеМесто, видПункта } from './assistant-fill.js?v=23.91.36-omega.1';
+import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.91.36-omega.1';
+import { разобратьСообщения, ПРАВИЛА_СООБЩЕНИЙ } from './assistant-messages.js?v=23.91.36-omega.1';
+import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.91.36-omega.1';
+import { местаКуска, прибрать } from './edit-past.js?v=23.91.36-omega.1';
 export { местаКуска };
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -261,7 +262,8 @@ export const НЕЛЬЗЯ = {
   старое: 'прежний текст не совпал с тем, что в HUD',
   закрыто: 'этот ход ассистенту не открыт',
   есть: 'такой человек в HUD уже есть',
-  человек: 'имя и возраст меняет только игрок, через ✎',
+  человек: 'имя меняет только игрок, через ✎',
+  возраст: 'возраст можно поменять, но не стереть',
   пусто: 'ничего не меняется',
   много: 'такой текст стоит в HUD в нескольких местах',
   вид: 'запись устроена иначе',
@@ -272,7 +274,10 @@ export const НЕЛЬЗЯ = {
  * схема — что в HUD вообще бывает (assistant-fill.js): без неё новых мест не завести.
  * → { путь, вид: 'замена' | 'удалить' | 'добавить', было, стало, заголовок } или { нельзя }.
  */
-export function проверитьПравку(hud, правка, схема = null) {
+export function проверитьПравку(hud, правка0, схема = null) {
+  // Число без кавычек («new»: 24) — тот же текст.
+  const правка = { ...правка0 };
+  for (const к of ['old', 'new']) if (typeof правка[к] === 'number') правка[к] = String(правка[к]);
   const адрес = String(правка.path || '').replace(/^#\d+\s*\//, '');
   const стараяСтрока = typeof правка.old === 'string' ? правка.old.trim() : '';
   const новое = typeof правка.new === 'string' ? правка.new.trim() : правка.new;
@@ -288,10 +293,15 @@ export function проверитьПравку(hud, правка, схема = n
   // Нового человека завести можно, переименовать того, кто есть, — нет.
   const новый = путь[0] === 'cs' && путь.length === 2 && Array.isArray(hud.cs) && путь[1] === hud.cs.length;
   if (новый) return новыйЧеловек(hud, путь, новое);
-  const запрет = (п) => (ЛЮДИ.has(п[0]) && (п.length < 3 || п[2] === 'N' || п[2] === 'A')) || (п[0] === 'us' && (п.length < 2 || п[1] === 'N' || п[1] === 'A')) || (п.length < 2 && typeof взять(hud, п) === 'object');
+  const запрет = (п) => (ЛЮДИ.has(п[0]) && (п.length < 3 || п[2] === 'N')) || (п[0] === 'us' && (п.length < 2 || п[1] === 'N')) || (п.length < 2 && typeof взять(hud, п) === 'object');
   if (запрет(путь)) return { нельзя: 'человек' };
   const готово = (вид, п, было, стало) => {
     if (запрет(п)) return { нельзя: 'человек' };
+    // Возраст: пустым не оставляем, а год рождения идёт за числом лет.
+    if ((ЛЮДИ.has(п[0]) && п.length === 3 && п[2] === 'A') || (п[0] === 'us' && п.length === 2 && п[1] === 'A')) {
+      if (вид === 'удалить' || пустое(стало) || typeof стало === 'object' || (!убрать && пустое(новое)) || (убрать && /^\s*\d{1,3}(?![\d./])/.test(String(было)) && !/^\s*\d{1,3}(?![\d./])/.test(String(стало)))) return { нельзя: 'возраст' };
+      стало = возрастПоПравке(было, стало, hud.sc?.Dt);
+    }
     if (вид === 'замена' && JSON.stringify(было) === JSON.stringify(стало)) return { нельзя: 'пусто' };
     return { вид, путь: п, было: было === undefined ? null : копия(было), стало: стало === undefined ? null : копия(стало), заголовок: заголовокБлока(hud, блокЛиста(п)) };
   };
@@ -429,6 +439,7 @@ export function правилаДействий({ править = true, чита
   // О самом HUD — только по его описанию: иначе модель выдумывает кнопки и настройки.
   const оСебе = `<about_the_hud>
 Most questions are about the story: answer them in words, as fully as the question deserves; talk it over, argue, offer ideas. Nothing below is a reason to turn a talk about the story into changes of the HUD.
+Text the player will copy and paste elsewhere (an OOC note, a message, a card or prompt text) goes into its own fenced block: \`\`\`text alone on a new line, the text, \`\`\` alone on a new line. The HUD puts a copy button on it.
 The HUD itself is an extension of SillyTavern called TavernOS. What it can do and where to press you know only from <hud_guide>${настройки ? ' and <hud_settings>' : ''}, given when the question is about the HUD. Never invent its buttons, settings or functions: not there — say you are not sure and point to the guide (the 📘 button at the top of the HUD settings).
 </about_the_hud>`;
   const отдельно = (лор ? '\n\n' + ПРАВИЛА_ЛОРА(читать) : '') + (сообщения ? '\n\n' + ПРАВИЛА_СООБЩЕНИЙ(читать) : '');
@@ -445,7 +456,9 @@ ${править ? `edits — when the player says something in the HUD is wrong
 - "old": the text standing there now, copied word for word. It may be just the wrong fragment of a long line.
 - "new": what replaces "old". Empty string removes it. Keep the language, labels, codes and separators of the line.
 - "why": one short phrase in the player's language.
-- Change only what the player asked about. Never change names or ages.
+- Change only what the player asked about. Never change names.
+- Age (A) is "years, date of birth DD.MM.YYYY". You may correct it when the player says it is wrong. Years and date must agree with the date of the scene: if you change the years, change the year of birth to match, unless the player named the date; one year off is only a birthday nearby — keep the date. Never remove an age. An age that was wrong from the start: "past":true.
+- A [HUD_SUMMARY] line under an older message is not stored text: the HUD builds it from the HUD of that message. To correct something in it, offer an edit of that HUD: "path":"#message number/…" with the same path as in <hud_lines>, "old" — the wrong value as the summary gives it. The HUD then carries the correction forward to the present HUD wherever the same text stands. If the present HUD has the same mistake, one edit there with "past":true is enough.
 - The player wants something gone from the story ("remove it", "this never happened", "it keeps coming back") — one thing is usually written in several places: health, injuries, body marks, clothing, memories, facts, and the text of the messages. Go through all of <hud_lines> and offer an edit for EVERY place where it stands, each copied exactly; do not stop at explaining where it came from. If it also stands in the messages, say so${сообщения ? " and offer to cut it there too" : ""}.
 - "past": the same line is usually repeated in earlier replies, and after a regeneration it comes back from there. Add "past":true when the thing was wrong from the start or must not exist at all: the HUD then fixes the same text in the earlier replies too. Add "past":false when it was true before and has only changed now (healed, undressed, moved). No need to look at the earlier replies or to offer edits for them.
 - Body marks (Mrk) end with "| 5d" or "| 12h": that is how long the mark takes to fade, counted from the day it appeared. It never means "5 days ago". Where a date of getting it stands there instead, the mark is permanent.
@@ -460,6 +473,7 @@ ${дописать ? `- The player asks to fill in, complete or add what the HUD
 ` : ''}${настройки ? `settings — when the player asks how to turn something in the HUD on or off, change how it looks or works, or wants something to stop coming back because a HUD feature keeps producing it.
 - "id": copied from <hud_settings>. "to": one of the values listed there; "on"/"off" for switches, a number for number fields, "#rrggbb" for colors. A setting marked "only show": leave "to" out.
 - If none in <hud_settings> fits, give {"find":"2–4 key words in the player's interface language"} instead of "id" and "to": the HUD finds the setting itself. Never invent ids or settings.
+- In the text of the answer call a setting by its «name», never by its id: the id is only for this block.
 - Several settings fit: list them all (up to ${НАСТРОЕК_НЕ_БОЛЬШЕ}), the best first; the player picks.
 - The player sees each as a card with buttons: say briefly what it will change, never "I turned it off".
 ` : ''}${запрос ? `quotes — <story_request> holds the real request behind the reply. When the player asks why a reply, a reaction or a detail came out like this and a line there asked for it, show that line as proof. Up to ${ЦИТАТ_НЕ_БОЛЬШЕ}.

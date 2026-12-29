@@ -11,10 +11,10 @@
 //     настройки» (код и название) и словарь вопросиков (что это).
 // Слева оглавление по разделам, сверху поиск по всему тексту.
 
-import { английский, т } from './i18n.js?v=23.91.35-omega.1';
-import { escapeHtml } from './utils.js?v=23.91.35-omega.1';
-import { TAB_HELP, findTermHelp } from './help.js?v=23.91.35-omega.1';
-import { КАТАЛОГ } from './deep-fields.js?v=23.91.35-omega.1';
+import { английский, т } from './i18n.js?v=23.91.36-omega.1';
+import { escapeHtml } from './utils.js?v=23.91.36-omega.1';
+import { TAB_HELP, findTermHelp } from './help.js?v=23.91.36-omega.1';
+import { КАТАЛОГ } from './deep-fields.js?v=23.91.36-omega.1';
 
 let открыто = false;
 const э = (s) => escapeHtml(String(s ?? ''));
@@ -190,6 +190,12 @@ export const ПОЯСНЕНИЯ_ПОЛЕЙ = {
   "Значки вопросов": ["Числа на вкладках: сколько вопросов ждёт вашего ответа (память, беременность, «Назревает»).", "Numbers on the tabs: how many questions are waiting for your answer (memory, pregnancy, Building up)."],
   "Разовые подсказки": ["Кнопки у важного, ружей, секретов, слухов и новостей: нажали — одна просьба уйдёт модели в следующий ответ.", "Buttons on important things, guns, secrets, rumours and news: press one and a single request goes to the model with the next reply."],
   "Осмотры": ["Плановые осмотры беременности на 12-й, 20-й и 30-й неделе — HUD предложит их сам.", "Pregnancy check-ups at weeks 12, 20 and 30; the HUD offers them itself."],
+  "Пол": ["Мужчина или женщина. По нему HUD решает, у кого бывает цикл и беременность.", "Male or female. The HUD uses it to decide who can have a cycle or a pregnancy."],
+  "Работа": ["Работа или источник дохода. По ней модель ведёт доходы в кошельке телефона.", "The job or source of income. The model keeps the income in the phone wallet by it."],
+  "Достаток": ["Сколько у человека средств: от «на мели» до «магната».", "How well off the person is, from broke to tycoon."],
+  "Брак (старина)": ["С кем в браке или помолвке, на какой стадии и что с приданым. Нужна галочка «Брак и законность детей».", "Married or betrothed to whom, the stage and the dowry. Needs the “Marriage and legitimacy” switch."],
+  "Происхождение (старина)": ["Законный ли по рождению и кем признан: от этого зависят наследство и имя. Нужна галочка «Брак и законность детей».", "Legitimate by birth or not, and who acknowledged it: inheritance and name depend on it. Needs the “Marriage and legitimacy” switch."],
+  "Темп доверия": ["Как быстро человек начинает доверять: медленно, обычно или быстро.", "How fast the person comes to trust: slow, normal or fast."],
   "Кубик угрозы": ["Когда беременности что-то угрожает, исход решает бросок кубика — его делаете вы.", "When a pregnancy is threatened, the outcome is decided by a dice roll, and you make it."],
 };
 const ВКЛАДКА = { cs: 'character', us: 'user', me: 'memory', dy: 'diary', dr: 'dreams', pet: 'pets', cb: 'combat', bb: 'babies', wd: 'world' };
