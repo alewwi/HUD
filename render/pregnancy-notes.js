@@ -14,14 +14,14 @@
 //     напишет его в bnm.
 // Только когда в сюжете о беременности уже знают: тайну заметки не выдают.
 
-import { settings } from '../settings.js?v=23.91.35';
-import { полеВкл } from '../deep-fields.js?v=23.91.35';
-import { flattenFieldValue } from '../utils.js?v=23.91.35';
-import { namesLikelySame } from '../names.js?v=23.91.35';
-import { стариннаяЗабота } from '../era.js?v=23.91.35';
-import { началоСрока, никтоНеЗнает, датаИзТекста, дм } from './conception.js?v=23.91.35';
-import { выбранныеИмена } from './pregnancy-plus.js?v=23.91.35';
-import { ручнойПол } from '../manual-gender.js?v=23.91.35';
+import { settings } from '../settings.js?v=23.91.36';
+import { полеВкл } from '../deep-fields.js?v=23.91.36';
+import { flattenFieldValue } from '../utils.js?v=23.91.36';
+import { namesLikelySame } from '../names.js?v=23.91.36';
+import { стариннаяЗабота } from '../era.js?v=23.91.36';
+import { началоСрока, никтоНеЗнает, датаИзТекста, дм } from './conception.js?v=23.91.36';
+import { выбранныеИмена } from './pregnancy-plus.js?v=23.91.36';
+import { ручнойПол } from '../manual-gender.js?v=23.91.36';
 
 const ДЕНЬ = 864e5;
 const нота = (путь) => полеВкл(settings, 'nt.prg.' + путь);

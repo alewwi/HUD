@@ -16,49 +16,49 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { следить, переложить, вКолонке, приСменеШирины } from './wide-layout.js?v=23.91.35';
-import { раздвинуть, приСменеШириныТелефона } from './phone-width.js?v=23.91.35';
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.35';
-import { уверены } from './confirm-erase.js?v=23.91.35';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.35';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.91.35';
+import { следить, переложить, вКолонке, приСменеШирины } from './wide-layout.js?v=23.91.36';
+import { раздвинуть, приСменеШириныТелефона } from './phone-width.js?v=23.91.36';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.36';
+import { уверены } from './confirm-erase.js?v=23.91.36';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.36';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.91.36';
 // X-ray на всю ширину: кнопка «Крупнее» в шапке темпа (свои обработчики нажатий).
-import './render/xray-full.js?v=23.91.35';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.35';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.35';
-import { прикрытьСырой } from './raw-guard.js?v=23.91.35';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.35';
-import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.35';
-import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.35';
-import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.35';
-import { кнопкиПузыря } from './render/messenger.js?v=23.91.35';
-import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.35';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.35';
-import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.35';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.35';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.35';
-import { общееДляЧата } from './chat-looks.js?v=23.91.35';
-import { полеВкл } from './deep-fields.js?v=23.91.35';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.35';
-import { живойШрифт } from './fonts.js?v=23.91.35';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.35';
-import { полныйПорядок } from './tabs-order.js?v=23.91.35';
-import { getWorldVotes } from './render/world.js?v=23.91.35';
-import { действиеМира } from './render/world-views.js?v=23.91.35';
-import { действиеЛинейки } from './render/views-story.js?v=23.91.35';
-import { действиеПредметов } from './render/views-things.js?v=23.91.35';
-import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.35';
-import { действиеМузыки } from './render/music.js?v=23.91.35';
-import { раскрытьПорцию } from './render/long-list.js?v=23.91.35';
-import { прогретьИсторию } from './render/carryover.js?v=23.91.35';
-import { подключитьПалитру } from './color-picker.js?v=23.91.35';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.35';
-import { вКадр, замер } from './utils.js?v=23.91.35';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.35';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.35';
-import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.35';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.35';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.35';
+import './render/xray-full.js?v=23.91.36';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.36';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.36';
+import { прикрытьСырой } from './raw-guard.js?v=23.91.36';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.36';
+import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.36';
+import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.36';
+import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.36';
+import { кнопкиПузыря } from './render/messenger.js?v=23.91.36';
+import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.36';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.36';
+import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.36';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.36';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.36';
+import { общееДляЧата } from './chat-looks.js?v=23.91.36';
+import { полеВкл } from './deep-fields.js?v=23.91.36';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.36';
+import { живойШрифт } from './fonts.js?v=23.91.36';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.36';
+import { полныйПорядок } from './tabs-order.js?v=23.91.36';
+import { getWorldVotes } from './render/world.js?v=23.91.36';
+import { действиеМира } from './render/world-views.js?v=23.91.36';
+import { действиеЛинейки } from './render/views-story.js?v=23.91.36';
+import { действиеПредметов } from './render/views-things.js?v=23.91.36';
+import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.36';
+import { действиеМузыки } from './render/music.js?v=23.91.36';
+import { раскрытьПорцию } from './render/long-list.js?v=23.91.36';
+import { прогретьИсторию } from './render/carryover.js?v=23.91.36';
+import { подключитьПалитру } from './color-picker.js?v=23.91.36';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.36';
+import { вКадр, замер } from './utils.js?v=23.91.36';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.36';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.36';
+import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.36';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.36';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.36';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -962,7 +962,11 @@ export function initGlobalEvents(ctx) {
       }
       if (target) target.classList.add('active');
       if (полоса) показатьЯрлык();
-      if (target && былаВысота !== null && !tab.dataset.hudRestoring) плавнаяСменаВкладки(телоВкладок, былаВысота, target);
+      // Колокольчик ведёт к вопросу: вкладка встаёт сразу. Проявление с нуля вместе с рамкой
+      // вокруг вопроса выглядело так, будто моргает вся карточка.
+      // Высота могла ещё ехать от прошлого переключения — останавливаем, иначе прокрутка считается по ней.
+      if (target && tab.dataset.hudQuestion !== undefined) { телоВкладок?.__hudAnim?.cancel(); доиграть(target); }
+      else if (target && былаВысота !== null && !tab.dataset.hudRestoring) плавнаяСменаВкладки(телоВкладок, былаВысота, target);
       // Значок привёл сюда: вопрос может лежать ниже края вкладки.
       clearTimeout(parent.__hudQuestionTimer);
       if (target && !tab.dataset.hudRestoring && tab.dataset.hudQuestion !== undefined) {
@@ -980,15 +984,18 @@ export function initGlobalEvents(ctx) {
           const блок = цель.closest('.hud-zone, .hud-v-trust > .hud-v-card, .hud-tst-row, .hud-invite, .hud-vp-engr, .hud-vp-seal, .hud-vp-plane, .hud-note-card') || цель.closest('.hud-tst') || цель;
           развернутьДо(блок, вкладка, parent);
           // Прошлый свет гасим до замера: иначе новая рамка взяла бы цвет ещё не угасшей.
-          for (const x of [блок, ...parent.querySelectorAll('.hud-attn-focus')]) { x.__hudFocusAnim?.cancel(); x.classList.remove('hud-attn-focus'); }
+          for (const x of [блок, ...parent.querySelectorAll('.hud-attn-focus')]) погаситьСвет(x);
+          // У записи бывает своя тень: она остаётся под светом, а не пропадает и не возвращается рывком.
+          const своя = getComputedStyle(блок).boxShadow;
           блок.classList.add('hud-attn-focus');
-          // Свет вокруг записи разгорается, дышит и тает сам, без щелчка в конце.
+          доиграть(блок);
+          // Свет вокруг записи один раз разгорается, ровно горит и тает сам, без щелчка в конце.
+          // Гаснуть посередине ему нельзя: вторая вспышка читалась как моргание.
           if (!меньшеДвижения() && блок.animate) {
-            const вид = getComputedStyle(блок), горит = { outlineColor: вид.outlineColor, boxShadow: вид.boxShadow }, погас = { outlineColor: 'transparent', boxShadow: '0 0 0 0 transparent' };
-            блок.__hudFocusAnim = блок.animate([погас, { ...горит, offset: .1 }, { ...горит, boxShadow: '0 0 0 0 transparent', offset: .28 }, { ...горит, offset: .46 }, { ...горит, offset: .7 }, погас], { duration: 3800, easing: 'ease-in-out' });
+            const вид = getComputedStyle(блок), горит = { outlineColor: вид.outlineColor, boxShadow: !своя || своя === 'none' ? вид.boxShadow : своя + ', ' + вид.boxShadow }, погас = { outlineColor: 'transparent', boxShadow: своя || 'none' };
+            блок.__hudFocusAnim = блок.animate([{ ...погас, easing: 'ease-out' }, { ...горит, offset: .1 }, { ...горит, offset: .7, easing: 'ease-in-out' }, погас], { duration: 3800, fill: 'forwards' });
           }
-          clearTimeout(блок.__hudFocusTimer);
-          блок.__hudFocusTimer = setTimeout(() => блок.classList.remove('hud-attn-focus'), 3800);
+          блок.__hudFocusTimer = setTimeout(() => погаситьСвет(блок), 3850);
           показатьБлокВопроса(блок, вкладка, цель);
         }, 350);
       }
@@ -3062,6 +3069,22 @@ function задатьСписок(список, открыть) {
 // Колокольчик ведёт к одной записи: разворачиваем только то, что её прячет.
 // Список, который развернул он же (data-bell), при переходе к следующему вопросу
 // сворачивается обратно; развёрнутое игроком не трогаем.
+// Раскрытое колокольчиком — сразу на месте и видно целиком, без проявления с нуля.
+function доиграть(узел) {
+  if (typeof узел.getAnimations !== 'function') return;
+  for (const а of узел.getAnimations({ subtree: true })) {
+    if (!а.transitionProperty && !/^hud-(?:smooth|fade)-in$/.test(а.animationName || '')) continue;
+    try { а.finish(); } catch (_) { /* бесконечную не доиграть */ }
+  }
+}
+// Снять рамку без вспышки: сначала класс, потом переходы самой записи, и только затем анимацию света.
+function погаситьСвет(запись) {
+  clearTimeout(запись.__hudFocusTimer);
+  запись.classList.remove('hud-attn-focus');
+  доиграть(запись);
+  запись.__hudFocusAnim?.cancel();
+  запись.__hudFocusAnim = null;
+}
 function развернутьДо(блок, вкладка, корень) {
   const карта = вкладка.closest('.hud-os-card');
   // Вкладку только что показали: списки могли ещё не свернуться и сделали бы это уже после перехода.
@@ -3084,6 +3107,7 @@ function развернутьДо(блок, вкладка, корень) {
     if (блок.getBoundingClientRect().bottom <= узел.getBoundingClientRect().bottom - запас && !узел.scrollTop) continue;
     if (задатьСписок(узел, true)) узел.dataset.bell = '1';
   }
+  доиграть(выше.at(-1) || блок);
 }
 // Вопросы вкладки по порядку. Список должен совпадать с категориями, вошедшими в счётчик.
 export function вопросыВкладки(вкладка) {

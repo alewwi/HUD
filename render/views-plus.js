@@ -6,12 +6,12 @@
 // прежний, его рисуют сами блоки; здесь только новые. Данные те же —
 // модель ничего нового не пишет. Оформление — css/views-plus.css.
 
-import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.35';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.35';
-import { ико } from './view-icons.js?v=23.91.35';
-import { шовНиткой } from './views-scenes.js?v=23.91.35';
-import { безПовтора, пунктыЗнания, фразы, абзацы } from './know-lines.js?v=23.91.35';
-import { ВЕНЗЕЛЬ, УГОЛКИ, стрелаОбещания, оттискиОбещаний } from './decor-memory.js?v=23.91.35';
+import { escapeHtml, applyTooltips, hudHashSeed, инициалыИмени, имяДляВкладки } from '../utils.js?v=23.91.36';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.36';
+import { ико } from './view-icons.js?v=23.91.36';
+import { шовНиткой } from './views-scenes.js?v=23.91.36';
+import { безПовтора, пунктыЗнания, фразы, абзацы } from './know-lines.js?v=23.91.36';
+import { ВЕНЗЕЛЬ, УГОЛКИ, стрелаОбещания, оттискиОбещаний } from './decor-memory.js?v=23.91.36';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));

@@ -9,8 +9,8 @@
 // Отсюда берут, какое число каким стало. Перенос считается, только если прежней
 // даты в чате больше нет ни у одного хода: иначе записи могут быть её.
 
-import { разобратьХод } from './render/carryover.js?v=23.91.35';
-import { parseSceneDate } from './history-analyzer.js?v=23.91.35';
+import { разобратьХод } from './render/carryover.js?v=23.91.36';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.36';
 
 const объект = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const ПУТЬ_ДАТЫ = '["sc","Dt"]';
