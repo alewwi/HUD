@@ -1,8 +1,9 @@
 // hud-manager/render/assistant-code.js
 //
-// Код в ответах ассистента. Модель пишет его в обратных кавычках, и видов у него четыре:
-//   бирка      — адрес поля HUD (`sc/T`): на лице название поля, на обороте сам код;
-//   маркер     — название по-человечески (`HUD на языке перевода`): нажать — покажет настройку;
+// Код в ответах ассистента. Модель пишет его в обратных кавычках, и видов у него пять:
+//   бирка      — поле HUD (`sc/T`, `slp: 7 ч`): на лице название и значение, на обороте сам код;
+//   тумблер    — настройка (`field:cs.SxL: on`): название и значение, нажать — покажет, где она;
+//   маркер     — слова и числа (`HUD на языке перевода`): нажать — покажет настройку с таким именем;
 //   плашка     — кусочек кода (`{"eng":"60"}`): нажать — скопирует;
 //   распечатка — код на несколько строк (```…```): раскраска, копирование, сворачивание.
 //
@@ -11,11 +12,13 @@
 //
 // Ссылка на источник (`(сообщение #214; HUD: Флаги)`) — сноска: тише текста, сообщение в ней открывается.
 
-import { escapeHtml } from '../utils.js?v=23.91.35-species.1';
-import { подписьКлюча, заголовокБлока } from '../block-edit.js?v=23.91.35-species.1';
-import { т } from '../i18n.js?v=23.91.35-species.1';
-import { меньшеДвижения } from '../settings.js?v=23.91.35-species.1';
-import { ЗНАЧКИ } from './assistant-parts.js?v=23.91.35-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.36-species.1';
+import { подписьКлюча, заголовокБлока, разобратьМетки } from '../block-edit.js?v=23.91.36-species.1';
+import { МЕТКИ } from '../codes.js?v=23.91.36-species.1';
+import { КАТАЛОГ } from '../deep-fields.js?v=23.91.36-species.1';
+import { т } from '../i18n.js?v=23.91.36-species.1';
+import { меньшеДвижения } from '../settings.js?v=23.91.36-species.1';
+import { ЗНАЧКИ } from './assistant-parts.js?v=23.91.36-species.1';
 
 const СТРОК_СРАЗУ = 10;     // длиннее — распечатка свёрнута
 const ЛЮДИ = new Set(['cs', 'bb']);
@@ -54,8 +57,57 @@ export function названиеАдреса(код) {
   } catch (_) { return ''; }
 }
 
-// Слова, а не код: «HUD на языке перевода», «Save and ask».
-const словами = (s) => !/[{}<>[\]=;\\/"_`$|]/.test(s) && (/[а-яё]/i.test(s) || /^\P{L}*\p{Lu}\p{L}*(?:\s+\p{L}+)+[.…!?]*$/u.test(s));
+/* --- Настройка --- */
+
+// «field:cs.Bs.slp» → «Состояние тела · сон»: так же, как в «Глубокой настройке».
+let ПОЛЯ = null;
+function имяПоля(путь) {
+  if (!ПОЛЯ) {
+    ПОЛЯ = new Map();
+    for (const р of КАТАЛОГ) for (const г of р.группы) for (const [к, имя, под] of г.поля) {
+      const адрес = (г.код || р.код) + '.' + к;
+      ПОЛЯ.set(адрес, [имя]);
+      for (const [пк, пимя] of под || []) ПОЛЯ.set(адрес + '.' + пк, [имя, пимя]);
+    }
+  }
+  return (ПОЛЯ.get(путь) || []).map(ч => т(ч)).join(' · ');
+}
+// Остальные настройки зовутся как в панели: названия приходят вместе с каталогом (assistant-settings.js).
+let ЗНАЕМ = new Map();
+/** Запомнить названия настроек; возвращает тот же список. */
+export function знать(каталог) {
+  if (Array.isArray(каталог) && каталог.length) ЗНАЕМ = new Map(каталог.map(н => [н.id, н]));
+  return каталог;
+}
+const НОМЕР = '(?:(?:field|app|chat|cue|num|short|summary|story|look|look-action):[\\p{L}\\p{N}_-]+(?:\\.[\\p{L}\\p{N}_-]+)*|hud-[a-zA-Z][\\w-]*)';
+const НАСТРОЙКА = new RegExp('^(' + НОМЕР + ')(?:\\s*«([^»]*)»)?(?:\\s*(?::|=|→|->)\\s*(\\S.*))?$', 'u');
+const В_ТЕКСТЕ = new RegExp('(?<![\\p{L}\\p{N}_/.#:-])' + НОМЕР + '(?:\\s*[:=]\\s*(?:on|off)(?![\\p{L}\\p{N}_-]))?(?![\\p{L}\\p{N}_/-]|\\.[\\p{L}\\p{N}])', 'gu');
+/** Код настройки → { id, имя, знач, вид: on | off | any }; имя пустое — название ещё не знаем; null — это не настройка. */
+export function настройкаВКоде(код) {
+  const м = НАСТРОЙКА.exec(String(код || '').trim());
+  if (!м) return null;
+  const [, id, своё] = м, н = ЗНАЕМ.get(id);
+  const имя = (id.startsWith('field:') && имяПоля(id.slice(6))) || н?.подпись || своё || '';
+  const сырое = (м[3] || '').replace(/^now\s+/i, '').trim(), слово = сырое.toLowerCase();
+  const вид = /^(?:on|true)$/.test(слово) ? 'on' : /^(?:off|false)$/.test(слово) ? 'off' : 'any';
+  const знач = н?.варианты?.find(([v]) => v === сырое)?.[1] || (вид === 'any' ? сырое : т(вид === 'on' ? 'включено' : 'выключено'));
+  return { id, имя, знач, вид };
+}
+
+/* --- Поле со значением --- */
+
+// «slp: 7 ч; eng: 60», «H: здорова», «cs/Вера/H: здорова» → [{ имя, знач, код }]; null — не они.
+function поляСоЗначением(код) {
+  const адрес = /^((?:#\d+\/)?[a-z]{2,3}(?:\/[^/:]+)+?)\s*:\s*(\S.*)$/.exec(код);
+  if (адрес) { const имя = названиеАдреса(адрес[1]); return имя ? [{ имя, знач: адрес[2], код }] : null; }
+  if (!/^[A-Za-z][A-Za-z0-9]{0,4}\s*:\s*\S/.test(код) || /[{}<>"]/.test(код)) return null;
+  const пары = разобратьМетки(код).map(п => ({ знач: п.значение, код: п.код + ': ' + п.значение,
+    имя: !п.код ? '' : Object.hasOwn(МЕТКИ, п.код) ? т(МЕТКИ[п.код]) : /^[A-Z]/.test(п.код) && естьПодпись(['cs', 0, п.код]) ? т(подписьКлюча(['cs', 0, п.код])) : '' }));
+  return пары.length && пары.every(п => п.имя && п.знач) ? пары : null;
+}
+
+// Слова, а не код: «HUD на языке перевода», «Save and ask». Голое число — значение, а не код.
+const словами = (s) => /^\d[\d\s.,:%]*$/.test(s) || !/[{}<>[\]=;\\/"_`$|]/.test(s) && (/[а-яё]/i.test(s) || /^\P{L}*\p{Lu}\p{L}*(?:\s+\p{L}+)+[.…!?]*$/u.test(s));
 
 /* --- Раскраска --- */
 
@@ -77,10 +129,13 @@ export function раскрасить(код) {
 
 const нажать = (класс, подсказка, html, код) => `<span class="hud-as-code ${класс}" role="button" tabindex="0" data-code="${escapeHtml(код)}" title="${escapeHtml(подсказка)}">${html}</span>`;
 
-const бирка = (код, имя) => нажать('is-tag', т('Поле HUD: нажмите — покажет код'), `<span class="hud-as-tag-a">${escapeHtml(имя)}</span><span class="hud-as-tag-b" aria-hidden="true">${escapeHtml(код)}</span>`, код);
+const значением = (знач) => (знач ? `<span class="hud-as-val">${escapeHtml(знач)}</span>` : '');
+const бирка = (код, имя, знач = '') => нажать('is-tag', т('Поле HUD: нажмите — покажет код'), `<span class="hud-as-tag-a">${escapeHtml(имя)}${значением(знач)}</span><span class="hud-as-tag-b" aria-hidden="true">${escapeHtml(код)}</span>`, код);
+const тумблер = ({ id, имя, знач, вид }) => нажать('is-set is-' + вид, т('Настройка HUD: нажмите — покажет, где она'), `<span class="hud-as-sw" aria-hidden="true"></span>${escapeHtml(имя)}${значением(знач)}`, id);
 
 const СООБЩЕНИЕ = /^(?:(?:сообщени[а-яё]*|ход[а-яё]*|ответ[а-яё]*|запрос[а-яё]*|messages?|turn|reply|request)\s*#\s*(\d+)(?![\d/])|#(0|[1-9]\d{0,4})$)/i;
 const ИСТОЧНИК = /^(?:HUD|лорбук[а-яё]*|lorebooks?)\s*:/i;
+const ИЗ_HUD = /^(HUD\s*:\s*)(\S.*)$/i;
 const ИСТОЧНИК_В_СКОБКАХ = /^(?:HUD|лорбук|lorebook|карт|card|персон|persona|запрос|request|предположени|догадк|guess|профил|заметк|note)/i;
 /** Ссылка на источник; '' — это не она. */
 function сноска(код) {
@@ -90,8 +145,9 @@ function сноска(код) {
   // Имя переписки бывает с запятой: сначала всё целиком.
   for (const [i, кусок] of (названиеАдреса(м[2]) ? [м[2]] : м[2].split(/([;,]\s*)/)).entries()) {
     if (i % 2) { html += escapeHtml(кусок); continue; }
-    const с = кусок.trim(), имя = названиеАдреса(с), сооб = с.match(СООБЩЕНИЕ);
+    const с = кусок.trim(), имя = названиеАдреса(с), изHUD = ИЗ_HUD.exec(с), внутри = изHUD && названиеАдреса(изHUD[2]), сооб = с.match(СООБЩЕНИЕ);
     if (имя) html += бирка(безПояснения(с), имя);
+    else if (внутри) html += escapeHtml(изHUD[1]) + бирка(безПояснения(изHUD[2]), внутри);
     else if (сооб) html += `<span class="hud-as-code is-go" role="button" tabindex="0" data-mes="${сооб[1] || сооб[2]}" title="${escapeHtml(т('Перейти к сообщению'))}">${escapeHtml(сооб[0])}</span>${escapeHtml(с.slice(сооб[0].length))}`;
     else if (!было && !ИСТОЧНИК.test(с) && !((м[1] || м[3]) && ИСТОЧНИК_В_СКОБКАХ.test(с))) return '';
     else html += escapeHtml(с);
@@ -105,6 +161,12 @@ export function кодВСтроке(сырой) {
   const код = String(сырой).trim();
   const имя = названиеАдреса(код);
   if (имя) return бирка(безПояснения(код), имя);
+  const н = настройкаВКоде(код);
+  if (н?.имя) return тумблер(н);
+  // Названия придут с каталогом: до тех пор — просто код с пометкой (уточнить).
+  if (н) return нажать('is-chip', т('Нажмите — скопирует'), раскрасить(код), код).replace('<span ', '<span data-set="1" ');
+  const поля = поляСоЗначением(код);
+  if (поля) return поля.map(п => бирка(п.код, п.имя, п.знач)).join(' ');
   const ссылка = сноска(код);
   if (ссылка) return ссылка;
   if (словами(код)) return нажать('is-mark', т('Найти в настройках HUD или скопировать'), escapeHtml(код), код);
@@ -116,13 +178,24 @@ const ОТ = '\uE0F0', ДО = '\uE0F1';
 /** Вынуть код из строки: { текст — с метками, вернуть(html) — поставить обратно }. */
 export function вынестиКод(строка) {
   const коды = [];
-  const текст = String(строка).replace(/[\uE0F0\uE0F1]/g, '').replace(/(`{1,3})([^`\n]+)\1/g, (всё, _, код) => (код.trim() ? ОТ + (коды.push(код) - 1) + ДО : всё));
+  const текст = String(строка).replace(/[\uE0F0\uE0F1]/g, '').replace(/(`{1,3})([^`\n]+)\1/g, (всё, _, код) => (код.trim() ? ОТ + (коды.push(код) - 1) + ДО : всё))
+  // Без кавычек: «field:cs.SxL» посреди фразы и «(HUD: Mrk)».
+  .replace(В_ТЕКСТЕ, (всё) => (настройкаВКоде(всё)?.имя ? ОТ + (коды.push(всё) - 1) + ДО : всё))
+    .replace(/\(HUD\s*:[^()\n]{1,200}\)/gi, (всё) => (всё.slice(1, -1).replace(/^HUD\s*:/i, '').split(/[;,]/).some(ч => названиеАдреса(ч)) && !/[\uE0F0\uE0F1]/.test(всё) ? ОТ + (коды.push(всё) - 1) + ДО : всё));
   return { текст, вернуть: (html) => (коды.length ? html.replace(/\uE0F0(\d+)\uE0F1/g, (_, i) => кодВСтроке(коды[i])) : html) };
+}
+
+/** Названия настроек пришли: коды, что ждали их, — тумблерами. */
+export function уточнить(корень) {
+  for (const у of корень.querySelectorAll('.hud-as-code[data-set]')) {
+    if (настройкаВКоде(у.dataset.code)?.имя) у.outerHTML = кодВСтроке(у.dataset.code); else if (ЗНАЕМ.size) delete у.dataset.set;
+  }
 }
 
 /* --- Распечатка --- */
 
 const ЯЗЫКИ = { json: 'JSON', js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', css: 'CSS', html: 'HTML', xml: 'XML', md: 'Markdown', markdown: 'Markdown', yaml: 'YAML', yml: 'YAML', py: 'Python', python: 'Python', regex: 'RegExp', sh: 'Shell', bash: 'Shell' };
+const К3 = '```', ПУСТОЙ_ЯЗЫК = /^(?:te?xt|plain|plaintext)\s+/i;
 const ТЕКСТ = /^(?:te?xt|plain|plaintext|md|markdown)?$/i;
 // Черновик реплики, запись в лорбук — это текст, и шрифт у него обычный.
 // Только [ \t]: \s по строкам сразу на длинных пробелах проверял бы каждую позицию заново (поток печатается кусками).
@@ -163,8 +236,56 @@ export function конецРамки(строки, i) {
   }
   return до;
 }
+/** Ответ строками. Рамку из кавычек модель иногда лепит к фразе («скобках.```text»), а текст — к рамке: разносим их по строкам. */
+export function расклеить(текст) {
+  const строки = String(текст || '').split('\n');
+  const есть = строки.map(с => с.includes(К3)), последняя = есть.lastIndexOf(true);
+  if (последняя < 0) return строки;
+  const out = [];
+  let внутри = null, тильды = 0;
+  строки.forEach((с, i) => {
+    const волна = !внутри && /^\s*(~{3,})/.exec(с);
+    if (волна) { if (!тильды) тильды = волна[1].length; else if (волна[1].length >= тильды) тильды = 0; }
+    const черты = тильды || !есть[i] ? [] : [...с.matchAll(/`{3,}/g)];
+    if (!черты.length || черты.length > 2) { out.push(с); return; }
+    const знак = черты[0][0], до = с.slice(0, черты[0].index), дальше = с.slice(черты[0].index + знак.length);
+    if (черты.length === 2) {
+      // Весь текст в одной строке: длинный — тоже блоком, его копируют.
+      const конец = черты[1].index, тело = с.slice(черты[0].index + знак.length, конец).trim().replace(ПУСТОЙ_ЯЗЫК, ''), хвост = с.slice(конец + черты[1][0].length).trim();
+      if (внутри || тело.length < 60) { out.push(с); return; }
+      if (до.trim()) out.push(до.trimEnd());
+      out.push(К3, тело, К3);
+      if (/[\p{L}\p{N}]/u.test(хвост)) out.push(хвост);
+      return;
+    }
+    const рам = рамка(знак + дальше), язык = рам && /^[\w+#.-]*$/.test(рам.язык) ? рам.язык : null;
+    if (внутри) {
+      if (знак.length < внутри.длина) { out.push(с); return; }
+      // Своя рамка внутри завёрнутого ответа.
+      if (внутри.слои) {
+        out.push(с);
+        if (!до.trim()) { if (язык) внутри.глубина++; else if (внутри.глубина) внутри.глубина--; else внутри = null; }
+        return;
+      }
+      if (язык) { out.push(с); return; }
+      if (до.trim()) out.push(до.trimEnd());
+      out.push(знак);
+      if (дальше.trim()) out.push(дальше.trim());
+      внутри = null;
+      return;
+    }
+    const закроют = последняя > i, текстом = язык && ПУСТОЙ_ЯЗЫК.test(язык + ' ') && рам.подпись;
+    if ((до.trim() || язык === null || текстом) && !закроют && !(язык && !рам.подпись)) { out.push(с); return; }
+    if (до.trim()) out.push(до.trimEnd());
+    if (язык === null) out.push(знак, дальше.trim());
+    else if (текстом) out.push(знак + язык, рам.подпись);
+    else out.push(до.trim() ? знак + дальше.trim() : с);
+    внутри = { длина: знак.length, слои: /^(?:md|markdown)$/i.test(язык || ''), глубина: 0 };
+  });
+  return out;
+}
 /** Рамка вокруг обычного текста: размеченный ответ, который модель завернула целиком. */
-export const обёртка = (строки, язык, одна) => /^(?:md|markdown)$/i.test(язык) || (одна && ТЕКСТ.test(язык) && !похожеНаКод(строки.join('\n')));
+export const обёртка = (строки, язык, одна) => /^(?:md|markdown)$/i.test(язык) || (одна && !язык && !похожеНаКод(строки.join('\n')));
 /** Незакрытую рамку считать кодом? Бывает и просто лишняя черта посреди ответа. */
 export const незакрытая = (строки, { язык, подпись }) => (!ТЕКСТ.test(язык) && !подпись && /^[\w+#.-]+$/.test(язык)) || похожеНаКод(строки.join('\n'));
 
@@ -204,6 +325,15 @@ export function слушать(корень, связь) {
       const оборот = у.classList.toggle('is-turned');
       у.querySelector('.hud-as-tag-a').setAttribute('aria-hidden', String(оборот));
       у.querySelector('.hud-as-tag-b').setAttribute('aria-hidden', String(!оборот));
+      return;
+    }
+    if (у.matches('.is-set')) {
+      if (у.classList.contains('is-busy')) return;
+      у.classList.add('is-busy');
+      let нашлась = false;
+      try { нашлась = await связь.настройка(у.dataset.code); } catch (e) { console.warn('[TavernOS HUD] настройка из ответа ассистента', e); }
+      у.classList.remove('is-busy');
+      if (!нашлась) отметить(у, false);
       return;
     }
     if (у.matches('.is-mark')) {

@@ -26,13 +26,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from '../settings.js?v=23.91.35-species.1';
-import { разныеЦвета, близкиеТона } from './tones.js?v=23.91.35-species.1';
-import { магияВМире, заклинанияВМире, смешаннаяМагия } from '../era.js?v=23.91.35-species.1';
-import { кругЧар, раздатьЗапасные } from './decor-era.js?v=23.91.35-species.1';
-import { escapeHtml, перевестиМетку } from '../utils.js?v=23.91.35-species.1';
-import { видБлока } from './views.js?v=23.91.35-species.1';
-import { рисунокАтласа } from './power-atlas.js?v=23.91.35-species.1';
+import { settings } from '../settings.js?v=23.91.36-species.1';
+import { разныеЦвета, близкиеТона } from './tones.js?v=23.91.36-species.1';
+import { магияВМире, заклинанияВМире, смешаннаяМагия } from '../era.js?v=23.91.36-species.1';
+import { кругЧар, раздатьЗапасные } from './decor-era.js?v=23.91.36-species.1';
+import { escapeHtml, перевестиМетку } from '../utils.js?v=23.91.36-species.1';
+import { видБлока } from './views.js?v=23.91.36-species.1';
+import { рисунокАтласа } from './power-atlas.js?v=23.91.36-species.1';
 
 /* --- Включено ли ----------------------------------------------------------- */
 
@@ -167,7 +167,10 @@ const ЭТО_ОТДАЧА = /отдач|перенапряж|надрыв дар
 /** Запись болезни — отдача дара? Тогда её ступень (1–4), иначе 0. */
 export function ступеньОтдачи(что, симптомы = '') {
   if (!ЭТО_ОТДАЧА.test(String(что || ''))) return 0;
-  const текст = String(что || '') + ' ' + String(симптомы || '');
+  // «На грани обморока», «предобморочное» — ещё не обморок, а первая ступень.
+  const текст = (String(что || '') + ' ' + String(симптомы || ''))
+    .replace(/без (?:обморок|потер)\p{L}*(?: сознани\p{L}*)?/giu, ' ')
+    .replace(/предобморочн\p{L}*|(?:на (?:грани|пороге|краю)|близ(?:ка|ок|ко) к|чуть не|едва не|почти|verge of|close to|almost|nearly)\s+(?:обморок|потер|отключил|faint|unconscious|pass|black)\p{L}*(?: сознани\p{L}*| out)?/giu, ' головокружение ');
   let n = 0;
   for (const с of СТУПЕНИ_ОТДАЧИ) if (с.rx.test(текст)) n = Math.max(n, с.n);
   return n || 1;

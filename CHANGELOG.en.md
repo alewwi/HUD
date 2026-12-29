@@ -4,6 +4,23 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.36-species.1 — 2026-12-29
+
+- New: the assistant can correct a character's age and yours. The year of birth moves along with the number, and if it is only one year off, the date stays: that is just a birthday nearby. Names are still yours alone, and the assistant cannot erase an age.
+- New: a fix in an older reply reaches the current HUD. The assistant's card has a tick “Fix it in newer replies too, the current HUD included”, and the summary of that reply changes with it. “Undo” brings everything back at once.
+- New: “Fix it in earlier replies too” works for ages as well, in the ✎ window too. An age is fixed through the whole chat and counted for the day of each scene, and replies where it is already right are left alone.
+- New: in “Fine tuning” Work, Means, Bets, Marriage and Birth (old times) have their own ticks, separately for the player and the characters. Before, these fields could not be turned off. The help on fields explains them too.
+- Changed: your question to the assistant appears in the window right after you press the button, with “Sending…” and “Thinking…” below. A second quick press no longer cancels it, and “stop” works while the request is still being put together.
+- Changed: settings, fields and values in the assistant's answers are neat chips with a name, a switch and a value. Press a setting to open it.
+- Changed: a bandage, an eye patch, a blindfold, a sleep mask, an armband and a handkerchief have their own drawings. Before, a bandage was drawn as a scarf.
+- Fixed: on a long chat the assistant window no longer freezes before a request. In a test with 360 messages it took 25 seconds, now 3.5.
+- Fixed: a long chat opens faster on an iPhone. The HUD finds its block in a message in one pass instead of many.
+- Fixed: the frame that the bell puts around a question no longer blinks. It lights up once, stays steady and fades, and the tab and the right entry appear at once.
+- Fixed: “Unconscious” is not written when a person is holding on (“about to faint”) and is written when they really pass out.
+- Fixed: with “All player fields” your fears are now requested too: the model was never asked about them before. “What it takes to heal” is no longer requested for the player, only characters have it.
+- Fixed: if a field is off for the characters but on for the player, the model gets its description.
+- Fixed: text to paste in the assistant's answer has a “Copy” button even when the model glued its frame to a sentence.
+
 ## 23.91.35-species.1 — 2026-12-29
 
 - Changed: the “contempt” mood in diaries is redrawn. The old pale silver sheet with a lorgnette looked calm. Now you can see that the writer is disgusted: the page is a plum bruise at the top and turns yellow like bile towards the bottom. On light themes it is light, in the same colours.

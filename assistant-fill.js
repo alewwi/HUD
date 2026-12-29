@@ -6,8 +6,8 @@
 //
 // Здесь чистая часть. Правку проверяет assistant-actions.js, принимает игрок.
 
-import { взять, подписьКлюча, пусто } from './block-edit.js?v=23.91.35-species.1';
-import { основы, совпало } from './assistant-trace.js?v=23.91.35-species.1';
+import { взять, подписьКлюча, пусто } from './block-edit.js?v=23.91.36-species.1';
+import { основы, совпало } from './assistant-trace.js?v=23.91.36-species.1';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const NC = /^\s*(?:nc|n\/c|no change|unchanged)\.?\s*$/i;
@@ -115,8 +115,8 @@ export function видПункта(схема, путь) {
 
 /* --- Пустые места ----------------------------------------------------------------- */
 
-// Имя и возраст меняет только игрок; закрытое самим HUD не предлагаем.
-const НЕ_ПРЕДЛАГАТЬ = new Set(['cs.N', 'cs.A', 'us.N', 'us.A', 'phn.ow', 'phn.hd']);
+// Имя меняет только игрок; закрытое самим HUD не предлагаем.
+const НЕ_ПРЕДЛАГАТЬ = new Set(['cs.N', 'us.N', 'phn.ow', 'phn.hd']);
 const ПО_УСЛОВИЮ = /\bONLY\b|\bOPTIONAL\b|\(phase \d/;
 
 /**
