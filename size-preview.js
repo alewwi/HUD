@@ -5,14 +5,16 @@
 // картинке или ползунком; рядом — сколько экрана это займёт и сколько видно без
 // прокрутки. Поля с числами ниже остаются главными: превью пишет в них, а они — в него.
 //
-// Карточка тяжёлая (сотни узлов), поэтому собирается, только когда раздел открыт и
-// виден, и убирается, когда его закрыли или пролистали.
+// Это ещё одна карточка HUD, и правила у неё те же, что у карточек чата, и строже:
+// собирается, только когда раздел открыт и виден; строится одна открытая вкладка;
+// анимаций нет совсем — навести на миниатюру нельзя, а каждая стоящая держит слой
+// видеокарты; закрыли раздел или ушли из настроек — карточка убирается.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.91.33-species.1';
-import { escapeHtml } from './utils.js?v=23.91.33-species.1';
-import { т } from './i18n.js?v=23.91.33-species.1';
-import { КРАЙ } from './phone-width.js?v=23.91.33-species.1';
+import { settings } from './settings.js?v=23.91.34-species.1';
+import { escapeHtml } from './utils.js?v=23.91.34-species.1';
+import { т } from './i18n.js?v=23.91.34-species.1';
+import { КРАЙ } from './phone-width.js?v=23.91.34-species.1';
 
 const тэ = (s) => escapeHtml(т(s));
 
@@ -20,10 +22,10 @@ const тэ = (s) => escapeHtml(т(s));
 // самих полей (settings-ui.js); добавка — шапка вкладки, которую CSS прибавляет к числу.
 export const ЧТО = {
   width: { имя: '↔️ Ширина', вкладка: 'character' },
-  tabs: { имя: '📑 Вкладки', вкладка: 'character', поле: 'hud-tab-max-height', ключ: 'tabMaxHeight', от: 200, до: 1500, перем: '--hud-tab-max-height' },
-  memory: { имя: '🧠 Память', вкладка: 'memory', поле: 'hud-memory-max-height', ключ: 'memoryMaxHeight', от: 200, до: 1500, коробка: '.hud-memory-body', перем: '--hud-memory-max-height' },
-  phone: { имя: '📱 Телефон в HUD', вкладка: 'phone', поле: 'hud-phone-height', ключ: 'phoneHeight', от: 360, до: 1200, стандарт: 610, коробка: '.hud-phone-emulator', перем: '--hud-ph' },
-  narrow: { имя: '📱 Телефон в HUD', вкладка: 'phone', поле: 'hud-phone-height-narrow', ключ: 'phoneHeightNarrow', от: 360, до: 1200, стандарт: 520, коробка: '.hud-phone-emulator', перем: '--hud-ph' },
+  tabs: { имя: '📑 Вкладки', вкладка: 'character', поле: 'hud-tab-max-height', ключ: 'tabMaxHeight', от: 200, до: 1500 },
+  memory: { имя: '🧠 Память', вкладка: 'memory', поле: 'hud-memory-max-height', ключ: 'memoryMaxHeight', от: 200, до: 1500, коробка: '.hud-memory-body' },
+  phone: { имя: '📱 Телефон в HUD', вкладка: 'phone', поле: 'hud-phone-height', ключ: 'phoneHeight', от: 360, до: 1200, стандарт: 610, коробка: '.hud-phone-emulator' },
+  narrow: { имя: '📱 Телефон в HUD', вкладка: 'phone', поле: 'hud-phone-height-narrow', ключ: 'phoneHeightNarrow', от: 360, до: 1200, стандарт: 520, коробка: '.hud-phone-emulator' },
 };
 const ПОЛЗУНОК_ДО = 1000;
 // Верх и низ экрана Таверны: панель значков и строка ввода.
@@ -111,15 +113,49 @@ const пробные = {
   },
 };
 
+// Анимации миниатюры — в неподвижный кадр: то, что они показывали, пишем в сам элемент, а
+// анимацию снимаем. Просто выключить нельзя: у части видов без неё пропадают лучи и ореолы.
+// Сначала всё читаем, потом пишем: стили пересчитываются один раз.
+const НЕ_СВОЙСТВА = new Set(['offset', 'computedOffset', 'easing', 'composite']);
+// Имя из кадра анимации (strokeDashoffset, webkitMaskSize, cssOffset) → имя в CSS.
+export const имяВCSS = (п) => (п.startsWith('--') ? п : п.replace(/^css(?=[A-Z])/, '').replace(/^[wW]ebkit/, '-webkit').replace(/[A-Z]/g, (б, i) => (i ? '-' : '') + б.toLowerCase()));
+let меток = 0;
+function замереть(корень) {
+  if (!корень || typeof корень.getAnimations !== 'function') return;
+  // Идущее (проявление вкладки, разовые появления) — сразу к концу: на первом кадре
+  // оно ещё прозрачно. Стоящее на паузе остаётся на своём кадре.
+  for (const а of корень.getAnimations({ subtree: true })) if (а.playState === 'running') { try { а.finish(); } catch (_) { /* бесконечная: останется на текущем кадре */ } }
+  const кадр = new Map();
+  for (const а of корень.getAnimations({ subtree: true })) {
+    const узел = а.effect?.target, псевдо = а.effect?.pseudoElement || '';
+    if (!узел || !а.animationName) continue;
+    if (!кадр.has(узел)) кадр.set(узел, {});
+    const свойства = (кадр.get(узел)[псевдо] ||= {}), с = getComputedStyle(узел, псевдо || null);
+    for (const к of а.effect.getKeyframes()) for (const п of Object.keys(к)) if (!НЕ_СВОЙСТВА.has(п)) { const имя = имяВCSS(п), v = с.getPropertyValue(имя); if (v) свойства[имя] = v; }
+  }
+  let правила = '';
+  for (const [узел, части] of кадр) for (const [псевдо, свойства] of Object.entries(части)) {
+    if (!псевдо) {
+      for (const [п, v] of Object.entries(свойства)) узел.style.setProperty(п, v);
+      узел.style.setProperty('animation', 'none', 'important');
+      continue;
+    }
+    // У ::before и ::after своего style нет: правило по метке, в листе рядом с карточкой.
+    узел.dataset.szStill ||= String(++меток);
+    правила += `.hud-sz-card [data-sz-still="${узел.dataset.szStill}"]${псевдо} { ${Object.entries(свойства).map(([п, v]) => `${п}: ${v} !important; `).join('')}animation: none !important; }\n`;
+  }
+  if (правила) { const лист = document.createElement('style'); лист.textContent = правила; корень.after(лист); }
+}
+
 const живые = new WeakSet();
-/** Подключить к готовой панели. связь.пример(вкладки) → Promise<{ html } | null>. */
+/** Подключить к готовой панели. связь.пример(вкладки) → Promise<{ html, собрать(вид) } | null>. */
 export function подключитьПревью(корень, связь) {
   const блок = корень?.querySelector('.hud-sz');
   if (!блок || живые.has(блок)) return;
   живые.add(блок);
   const раздел = блок.closest('details');
   let где = сТелефона() ? 'phone' : 'pc', что = где === 'phone' ? 'width' : 'tabs';
-  let карта = null, масштаб = 1, экран = null, номер = 0, пора = 0, кадр = 0, проба = null, одета = false, сами = false;
+  let карта = null, масштаб = 1, экран = null, номер = 0, пора = 0, кадр = 0, проба = null, одета = false, сами = false, вкладкаПримера = null;
 
   const поле = (к) => корень.querySelector('#' + ЧТО[к].поле);
   const полеШирины = () => корень.querySelector('#hud-phone-card-width');
@@ -203,7 +239,7 @@ export function подключитьПревью(корень, связь) {
     const корень = getComputedStyle(document.documentElement), чатТемы = чатИгрока();
     const цвета = СВОИ_У_ПАНЕЛИ.map(п => [п, корень.getPropertyValue(п).trim() || 'initial']);
     for (const [п, v] of цвета) if (дев.style.getPropertyValue(п) !== v) дев.style.setProperty(п, v);
-    const т_ = карта.querySelector('.hud-phone-emulator'), кт = ключТелефона(), вт = (вГраницах(поле(кт)?.value, ЧТО[кт]) || ЧТО[кт].стандарт) + 'px';
+    const т_ = карта?.querySelector('.hud-phone-emulator'), кт = ключТелефона(), вт = (вГраницах(поле(кт)?.value, ЧТО[кт]) || ЧТО[кт].стандарт) + 'px';
     if (т_ && т_.style.getPropertyValue('--hud-ph') !== вт) т_.style.setProperty('--hud-ph', вт);
     const широкая = где === 'phone' && (полеШирины()?.value || 'full') === 'full';
     блок.classList.toggle('is-full', широкая);
@@ -243,7 +279,7 @@ export function подключитьПревью(корень, связь) {
     const дев = блок.querySelector('.hud-sz-dev');
     if (!дев || !карта || !блок.clientWidth) return;
     // Пока тянут, меняется только высота: цвета, шрифт и поля уже стоят.
-    if (!проба || !одета) одеть(дев);
+    if (!проба || !одета) { замереть(карта); одеть(дев); }
     примерка();
     const эл = коробка();
     if (!эл) return;
@@ -319,6 +355,22 @@ export function подключитьПревью(корень, связь) {
     if (!карта) return;
     const нужна = ЧТО[ключ()].вкладка;
     let есть = false;
+    // Вкладку строим, когда её выбрали: три сразу — это четыре тысячи лишних узлов.
+    const заготовка = карта.querySelector(`.hud-tab-lazy[data-sz-tab="${нужна}"]`);
+    if (заготовка && вкладкаПримера) {
+      const лист = document.createElement('template');
+      лист.innerHTML = вкладкаПримера(нужна);
+      const готовая = лист.content.firstElementChild;
+      if (готовая) {
+        готовая.dataset.szTab = нужна;
+        готовая.querySelector('.hud-phone-emulator')?.classList.add('unlocked');
+        одета = false;
+        заготовка.replaceWith(готовая);
+        // Списки в ней сворачиваются следом (events.js): перемерить.
+        const мой = номер;
+        for (const мс of [250, 700]) setTimeout(() => { if (мой === номер) показать(); }, мс);
+      }
+    }
     for (const в of карта.querySelectorAll('.hud-tab-content')) { const та = в.dataset.szTab === нужна; в.classList.toggle('active', та); есть ||= та; }
     карта.querySelectorAll('.hud-tabs-header .hud-tab').forEach(я => я.classList.toggle('active', я.dataset.szTab === нужна));
     пометить();
@@ -341,28 +393,33 @@ export function подключитьПревью(корень, связь) {
     const место = блок.querySelector('.hud-sz-card');
     if (мой !== номер || !место) return;
     if (!готово) { место.innerHTML = `<div class="hud-sz-wait">${тэ('Пример не собрался, числа ниже работают как обычно')}</div>`; return; }
-    место.innerHTML = готово;
+    вкладкаПримера = готово.собрать;
+    // Цвета, шрифт и поля — до вставки: иначе стили карточки считаются дважды.
+    одеть(блок.querySelector('.hud-sz-dev'));
+    место.innerHTML = готово.html;
     карта = место.querySelector('.hud-os-card');
     // Вкладок, выключенных в настройках, в примере нет — и кнопок для них тоже.
     const есть = new Set([...карта.querySelectorAll('.hud-tab-content')].map(в => в.dataset.szTab));
     блок.querySelectorAll('[data-sz-what]').forEach(б => { б.hidden = !есть.has(ЧТО[б.dataset.szWhat].вкладка); });
     const свёртка = карта.querySelector(':scope > .hud-toggle-input');
     if (свёртка) свёртка.checked = true;
-    карта.querySelector('.hud-phone-emulator')?.classList.add('unlocked');
     if (!есть.has(ЧТО[что].вкладка)) { const другой = блок.querySelector('[data-sz-what]:not([hidden])'); if (другой) что = другой.dataset.szWhat; }
     выбрать(что);
     // Списки сворачиваются и блоки раскладываются следом (events.js, wide-layout.js).
     for (const мс of [250, 700]) setTimeout(() => { if (мой === номер) показать(); }, мс);
   }
-  function убрать() { номер++; карта = null; проба = null; одета = false; блок.replaceChildren(); }
+  function убрать() { номер++; карта = null; вкладкаПримера = null; проба = null; одета = false; блок.replaceChildren(); }
 
   // Виден раздел — собираем; закрыт или давно за краем — убираем.
   let виден = false;
+  // Пролистали — может вернуться, ждём 15 секунд; настройки закрыли — убираем сразу. Панель
+  // прячется с анимацией, поэтому смотрим на неё раз в секунду, а не один раз.
+  const ждать = (раз) => { if (раз >= 15 || !блок.getClientRects().length) убрать(); else пора = setTimeout(ждать, 1000, раз + 1); };
   const решить = () => {
     clearTimeout(пора);
     const нужен = виден && раздел.open;
     if (нужен && !блок.childElementCount) собрать();
-    else if (!нужен && блок.childElementCount) пора = setTimeout(убрать, раздел.open ? 15000 : 0);
+    else if (!нужен && блок.childElementCount) { if (раздел.open) пора = setTimeout(ждать, 1000, 1); else убрать(); }
   };
   if (typeof IntersectionObserver === 'function') new IntersectionObserver((з) => { виден = з[з.length - 1].isIntersecting; решить(); }, { rootMargin: '200px' }).observe(блок);
   раздел.addEventListener('toggle', решить);

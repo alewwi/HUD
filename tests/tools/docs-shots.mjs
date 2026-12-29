@@ -254,7 +254,7 @@ window.__shots = {
     // Тело вкладки в чате ограничено по высоте (настройка, 300 px) и
     // прокручивается — на снимке вкладка целиком.
     к.querySelectorAll('.hud-body').forEach(э => { э.style.setProperty('max-height', 'none', 'important'); э.style.setProperty('overflow', 'visible', 'important'); });
-    обёртка.style.setProperty('--hud-memory-max-height', 'none');
+    к.querySelectorAll('.hud-memory-scroll').forEach(э => э.style.setProperty('--hud-memory-max-height', 'none'));
     [...к.querySelectorAll('*')].forEach(э => { const чужой = э.closest('[class*="hud-phone"], .hud-tabs-header, .hud-scene-widget'); if (чужой && к.contains(чужой)) return; const cs = getComputedStyle(э); const предел = cs.maxHeight !== 'none' && parseFloat(cs.maxHeight) < 5000; if ((предел && cs.overflowY !== 'visible') || /auto|scroll/.test(cs.overflowY)) { э.style.setProperty('max-height', 'none', 'important'); if (cs.overflowY !== 'visible') э.style.setProperty('overflow-y', 'visible', 'important'); } });
     // Лента вкладок: активная вкладка — в поле зрения (у копии прокрутка сброшена).
     const вкл = к.querySelector('.hud-tab.active'), лента = вкл && вкл.parentElement;

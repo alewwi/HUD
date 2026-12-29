@@ -81,26 +81,30 @@ const ui = файл('settings-ui.js');
 проверить('поля — в «тонкой настройке», как соседние высоты',
   /'hud-tab-max-height', 'hud-phone-height', 'hud-phone-height-narrow',/.test(файл('settings-easy.js')));
 
-// Переменные на корне (render/phone-settings.js, им пользуется и applyThemeColors):
+// Правила на самих телефонах (card-heights.js через render/phone-settings.js, им пользуется и applyThemeColors):
 // 0 — переменной нет, малое — 360, большое — 1200; true — что-то поменялось.
 globalThis.window = globalThis;
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 globalThis.sessionStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 const узел = () => ({ style: { setProperty() {}, removeProperty() {}, getPropertyValue: () => '' }, dataset: {}, classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, querySelector: () => null, querySelectorAll: () => [], appendChild() {}, setAttribute() {}, getAttribute: () => null, addEventListener() {} });
-globalThis.document = { createElement: узел, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, documentElement: узел(), body: узел(), head: узел(), addEventListener() {} };
+globalThis.document = { createElement: узел, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, documentElement: узел(), body: узел(), head: { append(л) { л.isConnected = true; } }, addEventListener() {} };
+// Лист стилей понарошку: по правилу на каждую высоту.
+const карта = () => ({ м: new Map(), setProperty(к, з) { this.м.set(к, з); }, removeProperty(к) { this.м.delete(к); }, getPropertyValue(к) { return this.м.get(к) || ''; } });
+const создать = globalThis.document.createElement;
+globalThis.document.createElement = (т) => (т === 'style' ? { sheet: { cssRules: [карта(), карта(), карта(), карта()].map(style => ({ style })) } } : создать(т));
 console.info = () => {}; console.warn = () => {}; console.debug = () => {};
 const версия = JSON.parse(файл('manifest.json')).version;
 const пс = await import('file:///' + ROOT + 'render/phone-settings.js?v=' + версия);
-const корень = { style: { м: new Map(), setProperty(к, з) { this.м.set(к, з); }, removeProperty(к) { this.м.delete(к); }, getPropertyValue(к) { return this.м.get(к) || ''; } } };
+const { высотаСейчас } = await import('file:///' + ROOT + 'card-heights.js?v=' + версия);
 проверить('0 — переменных нет, «ничего не поменялось»',
-  пс.применитьВысотуТелефона(корень, { phoneHeight: 0, phoneHeightNarrow: 0 }) === false && !корень.style.м.size);
-проверить('заданная — на корне; слишком малая поднята до 360',
-  пс.применитьВысотуТелефона(корень, { phoneHeight: 700, phoneHeightNarrow: 100 }) === true
-  && корень.style.getPropertyValue('--hud-phone-h') === '700px' && корень.style.getPropertyValue('--hud-phone-h-narrow') === '360px');
-проверить('то же ещё раз — «ничего не поменялось»', пс.применитьВысотуТелефона(корень, { phoneHeight: 700, phoneHeightNarrow: 100 }) === false);
-пс.применитьВысотуТелефона(корень, { phoneHeight: 5000, phoneHeightNarrow: 0 });
+  пс.применитьВысотуТелефона({ phoneHeight: 0, phoneHeightNarrow: 0 }) === false && !высотаСейчас('--hud-phone-h') && !высотаСейчас('--hud-phone-h-narrow'));
+проверить('заданная — на телефонах; слишком малая поднята до 360',
+  пс.применитьВысотуТелефона({ phoneHeight: 700, phoneHeightNarrow: 100 }) === true
+  && высотаСейчас('--hud-phone-h') === '700px' && высотаСейчас('--hud-phone-h-narrow') === '360px');
+проверить('то же ещё раз — «ничего не поменялось»', пс.применитьВысотуТелефона({ phoneHeight: 700, phoneHeightNarrow: 100 }) === false);
+пс.применитьВысотуТелефона({ phoneHeight: 5000, phoneHeightNarrow: 0 });
 проверить('слишком большая — 1200, обнулённая — переменная снята',
-  корень.style.getPropertyValue('--hud-phone-h') === '1200px' && !корень.style.getPropertyValue('--hud-phone-h-narrow'));
+  высотаСейчас('--hud-phone-h') === '1200px' && !высотаСейчас('--hud-phone-h-narrow'));
 проверить('мусор вместо числа — стандартная',
   [undefined, null, '', 'abc', -5, NaN, '0'].every(x => пс.высотаИз(x) === 0) && пс.высотаИз('480') === 480 && пс.высотаИз(480.7) === 480);
 проверить('ключи и стандарты те же, что в панели и в CSS',
@@ -108,7 +112,7 @@ const корень = { style: { м: new Map(), setProperty(к, з) { this.м.set
   && пс.ВЫСОТА_ТЕЛЕФОНА.narrow.ключ === 'phoneHeightNarrow' && пс.ВЫСОТА_ТЕЛЕФОНА.narrow.стандарт === 520 && пс.ВЫСОТА_ТЕЛЕФОНА.narrow.имя === '--hud-phone-h-narrow');
 const idx = файл('index.js');
 проверить('applyThemeColors ставит переменные этой функцией и перекладывает страницы только при смене',
-  /применитьВысотуТелефона\(root\);/.test(idx) && /if \(высоты !== прошлыеВысотыТелефона\) \{ прошлыеВысотыТелефона = высоты; отразитьВысоту\(\); setTimeout\(страницыВидимых, 0\); \}/.test(idx));
+  /применитьВысотуТелефона\(\);/.test(idx) && /if \(высоты !== прошлыеВысотыТелефона\) \{ прошлыеВысотыТелефона = высоты; отразитьВысоту\(\); setTimeout\(страницыВидимых, 0\); \}/.test(idx));
 
 // «Настройки» телефона: та же высота в разделе «Аппарат».
 const psSrc = файл('render/phone-settings.js');
@@ -155,7 +159,7 @@ settings.phoneHeight = 0;
 проверить('ползунок пишет на отпускании, а тянется вживую; «Стандартная» снимает переменную сама',
   /if \(цель\.dataset\.psetHeight\) \{ записатьВысоту\(цель, false\); return true; \}/.test(psSrc)
   && /if \(цель\.dataset\.psetHeight\) \{ записатьВысоту\(цель, true\); return true; \}/.test(psSrc)
-  && /function высотаЗаписана\(\) \{\r?\n  if \(typeof document !== 'undefined'\) применитьВысотуТелефона\(document\.documentElement\);/.test(psSrc));
+  && /function высотаЗаписана\(\) \{\r?\n  применитьВысотуТелефона\(\);/.test(psSrc));
 проверить('режим высоты берётся из метки в стилях; в руке и у кнопочного — пояснение, без ползунка',
   /getPropertyValue\('--hud-ph-mode'\)/.test(psSrc) && /р === 'float'\) return '<p class="hud-pset-hint">/.test(psSrc) && /р === 'keypad'\) return '<p class="hud-pset-hint">/.test(psSrc)
   && /--hud-ph-mode: pc;/.test(base));

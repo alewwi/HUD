@@ -4,6 +4,12 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.34-species.1 — 2026-12-29
+
+- Fixed: in “📏 HUD width and height” the page no longer freezes when you let go of the height slider or type a number. On a slow phone it took up to two and a half seconds, now it is less than half a second.
+- Fixed: the same goes for “Screen height” in the settings of the phone itself, and its slider moves more smoothly.
+- Changed: the live example in “📏 HUD width and height” is lighter. It builds only the tab you are looking at and goes away as soon as you close the settings.
+
 ## 23.91.33-species.1 — 2026-12-29
 
 - Fixed: “📏 HUD width and height” no longer lags. The slider and the edge of the example move smoothly, 8–10 times faster than before.

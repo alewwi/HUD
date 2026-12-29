@@ -53,6 +53,14 @@
     --scene-star-strength: 0;
 }
 
+/* Высоты вкладок, «Памяти» и телефона не наследуются: число стоит на самих блоках
+   (card-heights.js), и его смена не пересчитывает стили всей страницы. */
+@property --hud-tab-max-height { syntax: "*"; inherits: false; }
+@property --hud-memory-max-height { syntax: "*"; inherits: false; }
+@property --hud-tab-full { syntax: "*"; inherits: false; }
+@property --hud-tab-min { syntax: "*"; inherits: false; }
+@property --hud-phone-h { syntax: "*"; inherits: false; }
+@property --hud-phone-h-narrow { syntax: "*"; inherits: false; }
 @property --scene-day-progress {
     syntax: "<number>";
     inherits: true;
@@ -2076,8 +2084,8 @@
 .hud-phone-subbody.active { display: flex; }
 /* Высота вкладок задана в настройках: перехваты не ровно 380px, а по переписке, но не выше заданной.
    Не ниже 340px: на 200px шапка, собеседник и «Доступ закрыт» оставляли переписке 60px. */
-:root.hud-tab-h .hud-phone-mockup.intercept-mode { height: auto; max-height: max(var(--hud-tab-full), 340px); }
-:root.hud-tab-h .hud-phone-mockup.intercept-mode .hud-phone-subbody { height: auto; min-height: 0; max-height: calc(max(var(--hud-tab-full), 340px) - 35px); }
+:root[data-hud-tab-h] .hud-phone-mockup.intercept-mode { height: auto; max-height: max(var(--hud-tab-full), 340px); }
+:root[data-hud-tab-h] .hud-phone-mockup.intercept-mode .hud-phone-subbody { height: auto; min-height: 0; max-height: calc(max(var(--hud-tab-full), 340px) - 35px); }
 
 .hud-phone-statusbar { display: flex; justify-content: space-between; align-items: center; padding: 4px 16px; font-size: max(calc(11px * var(--hud-fs, 1)), 0.7em); color: #dcdbde; background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(255,255,255,0.05); }
 .hud-phone-owner-label { opacity: 1; color: color-mix(in srgb, currentColor 60%, var(--hud-grey, #8a8690)); font-size: max(calc(11px * var(--hud-fs, 1)), 0.95em); text-transform: uppercase; letter-spacing: 1px; font-weight: bold; transition: color 0.3s; }
@@ -3448,7 +3456,8 @@
    к ней прибавляется та же шапка (ниже, .hud-memory-scroll).
    Раньше «Бой» и «Быт» были ниже карточки, «Мир», «Сны», «Перехваты» и
    «Спутники» — выше, а «Детская», «Шкатулка» и «Подслушанное» росли без предела. */
-:root, .hud-os-card {
+/* Список блоков — тот же, что в card-heights.js и css/wide.css: переменные не наследуются. */
+:is(.hud-tab-content, .hud-body, .hud-user-body, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard, .hud-memory-scroll, .hud-phone-mockup, .hud-phone-subbody) {
   --hud-tab-full: calc(var(--hud-tab-max-height, 300px) + 60px);
   /* Заданная высота больше экрана значит «не листать внутри»: короткую вкладку
      пустотой на два экрана не растягиваем, ей хватает обычных 360px. */
