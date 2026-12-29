@@ -10,7 +10,7 @@
  * ближайшую строку списка. Поэтому новый вид ничего объявлять не должен.
  */
 
-import { яркость } from '../contrast.js?v=23.91.33-omega.1';
+import { яркость } from '../contrast.js?v=23.91.34-omega.1';
 
 // Где плашки всплывают. Граф отношений и древо живут по своим правилам.
 export const ВИДЫ_С_ПЛАШКАМИ = '.hud-v, .hud-v-bond, .hud-mv, .hud-health, .hud-marks, .hud-rep';
