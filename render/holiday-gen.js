@@ -12,18 +12,18 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.34';
-import { строкаЗнаков, вПределах, пределЗнаков, подключитьЗнаки } from './char-limit.js?v=23.91.34';
-import { подписьТокенов } from './token-note.js?v=23.91.34';
-import { лорТекстом } from './lore-share.js?v=23.91.34';
-import { понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.34';
-import { settings } from '../settings.js?v=23.91.34';
-import { профильПропал, можноСпросить } from '../profile-guard.js?v=23.91.34';
-import { старина, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, магияВМире, технологии } from '../era.js?v=23.91.34';
-import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.91.34';
-import { связьПраздников, разобратьПраздники, нормализоватьПраздник, праздникиМира, добавитьПраздникиМира, убратьПраздникМира, скрытыеПраздникиЭпохи, скрытьПраздникЭпохи } from './holiday-lore.js?v=23.91.34';
-import { праздникиГода } from './holidays.js?v=23.91.34';
-import { т, английский, языкЗначенийМодели } from '../i18n.js?v=23.91.34';
+import { escapeHtml, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.35';
+import { строкаЗнаков, вПределах, пределЗнаков, подключитьЗнаки } from './char-limit.js?v=23.91.35';
+import { подписьТокенов } from './token-note.js?v=23.91.35';
+import { лорТекстом } from './lore-share.js?v=23.91.35';
+import { понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.35';
+import { settings } from '../settings.js?v=23.91.35';
+import { профильПропал, можноСпросить } from '../profile-guard.js?v=23.91.35';
+import { старина, заклинанияВМире, дарыВМире, смешаннаяМагия, магияСкрыта, магияВМире, технологии } from '../era.js?v=23.91.35';
+import { карточкаПерсонажа, персонаИгрока, parseAssistantAnswer } from './assistant.js?v=23.91.35';
+import { связьПраздников, разобратьПраздники, нормализоватьПраздник, праздникиМира, добавитьПраздникиМира, убратьПраздникМира, скрытыеПраздникиЭпохи, скрытьПраздникЭпохи } from './holiday-lore.js?v=23.91.35';
+import { праздникиГода } from './holidays.js?v=23.91.35';
+import { т, английский, языкЗначенийМодели } from '../i18n.js?v=23.91.35';
 
 // Сколько молчания модели терпеть: та же настройка, что у перегенерации HUD («Ждать ответа», 0 — без предела).
 export const ждёмМс = () => Math.min(2 ** 31 - 1, Math.max(0, Number(settings.hudRegenTimeout ?? 6) || 0) * 60000 || 2 ** 31 - 1);

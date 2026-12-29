@@ -11,10 +11,10 @@
 // Старину (medieval, fantasy-medieval) эти украшения не трогают: у неё своё
 // платье (era-dress.css, era-medieval.css), поэтому и класс dw ей не ставим.
 
-import { старина } from '../era.js?v=23.91.34';
-import { hudHashSeed } from '../utils.js?v=23.91.34';
-import { ТЕМЫ_ЧАСТНЫЕ, ТЕМЫ_ОБЩИЕ, ТЕМЫ_ЗАПАСНЫЕ, гравюрыЕщё } from './decor-news.js?v=23.91.34';
-import { сценаЯвления } from './decor-sky.js?v=23.91.34';
+import { старина } from '../era.js?v=23.91.35';
+import { hudHashSeed } from '../utils.js?v=23.91.35';
+import { ТЕМЫ_ЧАСТНЫЕ, ТЕМЫ_ОБЩИЕ, ТЕМЫ_ЗАПАСНЫЕ, гравюрыЕщё } from './decor-news.js?v=23.91.35';
+import { сценаЯвления } from './decor-sky.js?v=23.91.35';
 
 /** Класс украшенного вида; в старине пусто — там всё остаётся как было. */
 export const украшен = () => (старина() ? '' : ' dw');

@@ -8,22 +8,22 @@
 //               «Тело сейчас» из Vit, карты тела и болезней владельца;
 // Кроме «Здоровья» всё строится из того, что уже есть в HUD.
 
-import { escapeHtml, defeatWI, hudHashSeed, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.34';
-import { гдеПравка } from '../edit-mark.js?v=23.91.34';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.34';
-import { т, английский } from '../i18n.js?v=23.91.34';
-import { градусы, ДЛИТ } from '../units.js?v=23.91.34';
-import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.34';
-import { G_ICONS } from './icons.js?v=23.91.34';
-import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.34';
-import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.34';
-import { parseMsgParties } from './phone-common.js?v=23.91.34';
-import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.34';
-import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.34';
-import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.34';
-import { namesLikelySame } from '../names.js?v=23.91.34';
-import { зоныКарты } from './intimacy.js?v=23.91.34';
-import { сводкаБолезней } from './character.js?v=23.91.34';
+import { escapeHtml, defeatWI, hudHashSeed, инициалыИмени, адресДляCss } from '../utils.js?v=23.91.35';
+import { гдеПравка } from '../edit-mark.js?v=23.91.35';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.35';
+import { т, английский } from '../i18n.js?v=23.91.35';
+import { градусы, ДЛИТ } from '../units.js?v=23.91.35';
+import { HUD_AVATAR_COLORS, фотоПоИмени } from '../avatars.js?v=23.91.35';
+import { G_ICONS } from './icons.js?v=23.91.35';
+import { parseCall, безШапокСообщения, путьСнимка } from './msg-parts.js?v=23.91.35';
+import { контактСНастоящимИменем, ложноеИмяHTML, имяКонтактаHTML, имяДляФото } from './phone-common.js?v=23.91.35';
+import { parseMsgParties } from './phone-common.js?v=23.91.35';
+import { дниСообщений, моментПоследнего, полеВремени, поВремениСверху, проставитьДень } from './msg-feed.js?v=23.91.35';
+import { снимкиАльбома, перваяПлитка } from '../photo-album.js?v=23.91.35';
+import { W_ICONS, forecastLook, parseForecastRow, parseTempC } from './world.js?v=23.91.35';
+import { namesLikelySame } from '../names.js?v=23.91.35';
+import { зоныКарты } from './intimacy.js?v=23.91.35';
+import { сводкаБолезней } from './character.js?v=23.91.35';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 const пусто = (v) => !текст(v) || /^(empty|none|null|нет|пусто)$/i.test(текст(v));

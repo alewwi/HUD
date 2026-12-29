@@ -7,14 +7,14 @@
 // «Убрать беременность» стирает её из HUD совсем (hud-erase.js).
 // Клики ловит index.js (data-hud-fetus). Оформление — css/family.css.
 
-import { escapeHtml } from '../utils.js?v=23.91.34';
-import { settings } from '../settings.js?v=23.91.34';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.34';
-import { плодыОт, ТИПЫ_ПЛОДОВ, СОЧЕТАНИЯ, словоПолов } from './conception.js?v=23.91.34';
-import { наследование, узнатьЧерты } from './fertility.js?v=23.91.34';
-import { видСемьи, видПлодов } from './family-views.js?v=23.91.34';
-import { ЗНАЧОК_КОРЗИНЫ } from './erase-button.js?v=23.91.34';
-import { английский, тМодели } from '../i18n.js?v=23.91.34';
+import { escapeHtml } from '../utils.js?v=23.91.35';
+import { settings } from '../settings.js?v=23.91.35';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.35';
+import { плодыОт, ТИПЫ_ПЛОДОВ, СОЧЕТАНИЯ, словоПолов } from './conception.js?v=23.91.35';
+import { наследование, узнатьЧерты } from './fertility.js?v=23.91.35';
+import { видСемьи, видПлодов } from './family-views.js?v=23.91.35';
+import { ЗНАЧОК_КОРЗИНЫ } from './erase-button.js?v=23.91.35';
+import { английский, тМодели } from '../i18n.js?v=23.91.35';
 
 // Малыш в плодном пузыре: свернувшийся эмбрион (голова, спинка дугой,
 // ручка у лица, ножки), пуповина, объём от градиента и блик.
