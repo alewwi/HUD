@@ -21,10 +21,10 @@
 //               держится на ответах, где её записали (якоря, как у родов).
 // Чтение — состояниеВех(); экран и заметки модели смотрят только в него.
 
-import { settings } from '../settings.js?v=23.91.33';
-import { полеВкл } from '../deep-fields.js?v=23.91.33';
-import { namesLikelySame } from '../names.js?v=23.91.33';
-import { базаСемьи } from './conception.js?v=23.91.33';
+import { settings } from '../settings.js?v=23.91.34';
+import { полеВкл } from '../deep-fields.js?v=23.91.34';
+import { namesLikelySame } from '../names.js?v=23.91.34';
+import { базаСемьи } from './conception.js?v=23.91.34';
 
 const ДЕНЬ = 864e5;
 

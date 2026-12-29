@@ -769,8 +769,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.33**
+The latest version is **23.91.34**
 
+- 📏 Changing the height of the HUD and the phone no longer freezes the page, and the live example in the settings is three times lighter.
 - 📏 The HUD height slider moves smoothly and the page no longer jumps. Nothing is cut off on the wide card: the rings of Daily life stand two per row on a phone, and zodiac names, names in secrets and words on event tickets stay whole.
 - 📏 On a phone the HUD takes almost the whole screen, and a live example shows its width and height. On a light Tavern theme the HUD turns light by itself, and every diary mood has its own page there.
 - 🌙 Dreams: an erotic dream is recognised without explicit words, and a dream is credited to the one who dreams it, not to the first person named.

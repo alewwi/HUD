@@ -64,8 +64,8 @@
 :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]) .hud-os-card .hud-phone-chat-area.is-intercept .hud-msg-wrapper { max-width: min(85%, 640px); }
 
 /* Окно вкладки: на широкой карточке — по высоте экрана, а не 300px. Своё число
-   в настройке «Максимальная высота вкладок» (класс hud-tab-h) главнее. */
-:root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not(.hud-tab-h) .hud-os-card.hud-card-wide { --hud-tab-max-height: max(380px, 62vh); }
+   в настройке «Максимальная высота вкладок» (метка data-hud-tab-h) главнее. */
+:root:is([data-hud-wide="columns"], [data-hud-wide="rows"]):not([data-hud-tab-h]) .hud-os-card.hud-card-wide :is(.hud-tab-content, .hud-body, .hud-user-body, .hud-world-container, .hud-dream-container, .hud-diary-container, .hud-intercepts-alt, .hud-kids, .hud-cask, .hud-overheard, .hud-memory-scroll, .hud-phone-mockup, .hud-phone-subbody) { --hud-tab-max-height: max(380px, 62vh); }
 :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]) .hud-os-card.hud-card-wide .hud-phone-mockup.intercept-mode { height: auto; max-height: var(--hud-tab-full); }
 :root:is([data-hud-wide="columns"], [data-hud-wide="rows"]) .hud-os-card.hud-card-wide .hud-phone-mockup.intercept-mode .hud-phone-subbody { height: auto; min-height: 0; max-height: calc(var(--hud-tab-full) - 35px); }
 

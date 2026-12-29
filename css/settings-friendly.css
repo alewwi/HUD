@@ -314,6 +314,9 @@
 .hud-sz-card { padding: 0 52px 0 71px !important; margin: 0 !important; max-width: none !important; border: 0 !important; background: none !important; box-shadow: none !important; }
 .hud-sz.is-full .hud-sz-card { padding: 0 18px 0 7px !important; }
 .hud-sz-card > .hud-os-card { margin: 12px 0 40px !important; content-visibility: visible; }
+/* Миниатюра неподвижна: стоящая на паузе анимация всё равно держала бы свой слой видеокарты.
+   Снимает их size-preview.js (замереть), оставив тот же кадр. */
+.hud-sz-card :is(.hud-os-card, .hud-os-card *), .hud-sz-card :is(.hud-os-card, .hud-os-card *)::before, .hud-sz-card :is(.hud-os-card, .hud-os-card *)::after { transition: none !important; will-change: auto !important; }
 .hud-sz-wait { padding: 60px 10px; text-align: center; font-size: calc(24px * var(--hud-fs, 1)); line-height: 1.4; }
 /* Линейка: скобка с числом у края того, что меняется. */
 .hud-sz-ruler { position: absolute; left: calc(100% + 9px); width: 8px; border: 2px solid var(--hud-accent, #d9a64a); border-left: 0; border-radius: 0 4px 4px 0; pointer-events: none; box-sizing: border-box; }

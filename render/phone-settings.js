@@ -11,23 +11,24 @@
 // Разметку «Настроек» собираем при открытии приложения: так значения всегда
 // свежие, а каждая карточка с телефоном не тащит сотню полей.
 
-import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.91.33';
-import { полеВкл } from '../deep-fields.js?v=23.91.33';
-import { связьФото } from '../photo-engine.js?v=23.91.33';
-import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.91.33';
-import { открытьСнимок } from '../photo-view.js?v=23.91.33';
-import { этоИгрок } from '../user-chat.js?v=23.91.33';
-import { положитьВАльбом, убратьИзАльбома, файлИзАдреса, заменитьВАльбоме, прежниеКартинки, запомнитьПрежнюю, вернутьПрежнюю, скачатьСнимок, адресПлитки, естьПромпт, промптКартинки, вернутьПромпт } from '../photo-album.js?v=23.91.33';
-import { обновитьГалереи } from './phone-extra.js?v=23.91.33';
-import { уверены } from '../confirm-erase.js?v=23.91.33';
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.33';
-import { ВИДЫ_БЛОКОВ } from './views.js?v=23.91.33';
-import { т, английский } from '../i18n.js?v=23.91.33';
-import { G_ICONS } from './icons.js?v=23.91.33';
-import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.91.33';
-import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.91.33';
-import { makeFontOptions, живойШрифт } from '../fonts.js?v=23.91.33';
-import { яркость } from '../contrast.js?v=23.91.33';
+import { settings, унаследованноеТелефоном, НАСЛЕДУЕТ_ТЕЛЕФОН, hexToRgba } from '../settings.js?v=23.91.34';
+import { полеВкл } from '../deep-fields.js?v=23.91.34';
+import { задатьВысоту } from '../card-heights.js?v=23.91.34';
+import { связьФото } from '../photo-engine.js?v=23.91.34';
+import { создатьФотоВФорме, сохранитьФотоФайлом } from '../phone-image-gen.js?v=23.91.34';
+import { открытьСнимок } from '../photo-view.js?v=23.91.34';
+import { этоИгрок } from '../user-chat.js?v=23.91.34';
+import { положитьВАльбом, убратьИзАльбома, файлИзАдреса, заменитьВАльбоме, прежниеКартинки, запомнитьПрежнюю, вернутьПрежнюю, скачатьСнимок, адресПлитки, естьПромпт, промптКартинки, вернутьПромпт } from '../photo-album.js?v=23.91.34';
+import { обновитьГалереи } from './phone-extra.js?v=23.91.34';
+import { уверены } from '../confirm-erase.js?v=23.91.34';
+import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.34';
+import { ВИДЫ_БЛОКОВ } from './views.js?v=23.91.34';
+import { т, английский } from '../i18n.js?v=23.91.34';
+import { G_ICONS } from './icons.js?v=23.91.34';
+import { значокПриложения, естьНабор, обновитьЗначки } from './phone-icons.js?v=23.91.34';
+import { ВИДЖЕТЫ, МАКС_ВИДЖЕТОВ, виджетыНастроек, виджетДоступен, этоВиджет, видВиджета, idВиджета, названиеВиджета, размерВиджета, следующийРазмер, названиеРазмера } from './phone-widget-list.js?v=23.91.34';
+import { makeFontOptions, живойШрифт } from '../fonts.js?v=23.91.34';
+import { яркость } from '../contrast.js?v=23.91.34';
 
 let сохранить = () => {}, применить = () => {}, перерисовать = () => {};
 export function подключитьТелефонные(связь) {
@@ -563,15 +564,12 @@ export const ВЫСОТА_ТЕЛЕФОНА = {
 export const ВЫСОТА_ОТ = 360, ВЫСОТА_ДО = 1200, ВЫСОТА_ПОЛЗУНОК_ДО = 1000;
 /** 0 или число вне границ → 0 (стандартная), иначе в пределах 360…1200. */
 export function высотаИз(v) { const n = parseInt(v, 10); return !Number.isFinite(n) || n <= 0 ? 0 : Math.max(ВЫСОТА_ОТ, Math.min(ВЫСОТА_ДО, n)); }
-/** Переменные высоты на корне по настройкам; true — что-то поменялось. */
-export function применитьВысотуТелефона(root, s = settings) {
-  if (!root || !root.style) return false;
+/** Высоты телефонов по настройкам, на самих телефонах (card-heights.js); true — что-то поменялось. */
+export function применитьВысотуТелефона(s = settings) {
   let было = false;
   for (const р of Object.values(ВЫСОТА_ТЕЛЕФОНА)) {
     const px = высотаИз(s[р.ключ]);
-    const старое = root.style.getPropertyValue(р.имя);
-    if (px) root.style.setProperty(р.имя, px + 'px'); else root.style.removeProperty(р.имя);
-    if (root.style.getPropertyValue(р.имя) !== старое) было = true;
+    if (задатьВысоту(р.имя, px ? px + 'px' : '')) было = true;
   }
   return было;
 }
@@ -609,10 +607,10 @@ export function отразитьВысоту() {
     document.querySelectorAll(`[data-pset-height-reset="${р}"]`).forEach(б => { б.disabled = !высотаИз(settings[в.ключ]); });
   }
 }
-// Переменные ставим сами, не дожидаясь applyThemeColors: ползунок мог оставить
-// на корне своё значение, а «Стандартная» должна его снять.
+// Высоту ставим сами, не дожидаясь applyThemeColors: ползунок мог оставить
+// своё значение, а «Стандартная» должна его снять.
 function высотаЗаписана() {
-  if (typeof document !== 'undefined') применитьВысотуТелефона(document.documentElement);
+  применитьВысотуТелефона();
   сохранить(); применить();
   отразитьВысоту();
 }
@@ -622,7 +620,7 @@ function записатьВысоту(поле, безЗаписи) {
   const v = высотаИз(поле.value);
   if (поле.nextElementSibling) поле.nextElementSibling.textContent = v + ' px';
   // Тянут ползунок — телефон меняется сразу, запись — на отпускании.
-  if (безЗаписи) { if (typeof document !== 'undefined') document.documentElement.style.setProperty(в.имя, v + 'px'); return; }
+  if (безЗаписи) { задатьВысоту(в.имя, v + 'px'); return; }
   settings[в.ключ] = v === в.стандарт ? 0 : v;
   высотаЗаписана();
 }
@@ -1498,7 +1496,7 @@ async function сказатьПроОбои(лист, тело, что) {
   const игрок = String(ctx?.name1 || '{{user}}');
   const после = Array.isArray(ctx?.chat) && ctx.chat.length ? ctx.chat.length - 1 : null;
   try {
-    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.91.33');
+    const { добавитьПодсказку } = await import('../turn-notes.js?v=23.91.34');
     // Плашка игрока — на его языке, модели — по-английски (как весь промпт).
     const дляМодели = `New wallpaper in the chat${чат ? ` «${чат}»` : ''} — ${(ИМЕНА_ФОНОВ[что] || ИМЕНА_ФОНОВ.night)[1]}`;
     if (добавитьПодсказку('wallpaper', английский() ? дляМодели : `Новые обои в чате${чат ? ` «${чат}»` : ''} — ${имяФона(что)}`, '', после, дляМодели)) document.dispatchEvent(new CustomEvent('hud:hints'));
