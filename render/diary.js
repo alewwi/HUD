@@ -6,13 +6,13 @@
 // index.js импортирует отсюда только buildDiaryHTML и hudHasMeaningfulDiary —
 // остальное экспортируется для тестов и внутренних нужд домена.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, getSafeUserName, безБуквицы } from '../utils.js?v=23.91.34-species.1';
-import { settings } from '../settings.js?v=23.91.34-species.1';
-import { ико } from './view-icons.js?v=23.91.34-species.1';
-import { английский } from '../i18n.js?v=23.91.34-species.1';
-import { видБлока } from './views.js?v=23.91.34-species.1';
-import { кружокФото } from '../avatars.js?v=23.91.34-species.1';
-import { видДневника, видДневникаТела } from './views-diary.js?v=23.91.34-species.1';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, getSafeUserName, безБуквицы } from '../utils.js?v=23.91.35-species.1';
+import { settings } from '../settings.js?v=23.91.35-species.1';
+import { ико } from './view-icons.js?v=23.91.35-species.1';
+import { английский } from '../i18n.js?v=23.91.35-species.1';
+import { видБлока } from './views.js?v=23.91.35-species.1';
+import { кружокФото } from '../avatars.js?v=23.91.35-species.1';
+import { видДневника, видДневникаТела } from './views-diary.js?v=23.91.35-species.1';
 
 // Дневник: словарь эмоциональных синонимов. Раньше всё сводилось к
 // четырём темам (sad / angry / panic / neutral) — «скука», «презрение»,
@@ -445,8 +445,8 @@ export function штампНастроения(mood, key) {
   const тема = ТЕМЫ_ДНЕВНИКА[key];
   const слово = словоНастроения(mood, key);
   if (!слово) return '';
-  const коротко = слово.length > 28 ? слово.slice(0, 27) + '…' : слово;
-  return `<span class="hud-diary-stamp" title="Настроение: ${escapeHtml(слово)} · лист «${тема.имя}»">${ико(тема.значок, 'hud-diary-stamp-ico')}<span>${escapeHtml(коротко)}</span></span>`;
+  // Слово целиком, без обрезки: длинное переносится на вторую строку штампа.
+  return `<span class="hud-diary-stamp" title="Настроение: ${escapeHtml(слово)} · лист «${тема.имя}»">${ико(тема.значок, 'hud-diary-stamp-ico')}<span>${escapeHtml(слово)}</span></span>`;
 }
 
 // Живой слой листа (css/diary-moods.css): у тем с частицами — шесть частиц,

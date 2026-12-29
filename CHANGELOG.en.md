@@ -4,6 +4,14 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.35-species.1 — 2026-12-29
+
+- Changed: the “contempt” mood in diaries is redrawn. The old pale silver sheet with a lorgnette looked calm. Now you can see that the writer is disgusted: the page is a plum bruise at the top and turns yellow like bile towards the bottom. On light themes it is light, in the same colours.
+- Changed: contempt has its own drawing in every diary view. On the classic sheet tweezers hold a dirty scrap and a drop falls off it. In “Spread” an acid drop has burnt through the page. In “Private blog” specks crawl over the header and get flicked away. In “Typewriter” the ink runs from under the stamp.
+- Fixed: a long mood in the diary (“injured pride”) is no longer cut with an ellipsis, it goes on to a second line and no longer slides under the stamp in “Typewriter”. This works for every mood.
+- Fixed: in “Private blog” on dark themes the author's name and the time are readable on a light header too, for example with triumph and joy. The sparkles behind them and behind the “only me” mark are paler.
+- Fixed: in “Spread” the date, the page number and the mood are easier to see.
+
 ## 23.91.34-species.1 — 2026-12-29
 
 - Fixed: in “📏 HUD width and height” the page no longer freezes when you let go of the height slider or type a number. On a slow phone it took up to two and a half seconds, now it is less than half a second.

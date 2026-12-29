@@ -779,8 +779,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `species` — **23.91.34-species.1**
+Test branch `species` — **23.91.35-species.1**
 
+- 📔 Contempt in diaries is redrawn: a plum page turns yellow like bile, with its own drawing in every diary view. Long mood names are no longer cut off.
 - 📏 Changing the height of the HUD and the phone no longer freezes the page, and the live example in the settings is three times lighter.
 - 📏 The HUD height slider moves smoothly and the page no longer jumps. Nothing is cut off on the wide card: the rings of Daily life stand two per row on a phone, and zodiac names, names in secrets and words on event tickets stay whole.
 - 📏 On a phone the HUD takes almost the whole screen, and a live example shows its width and height. On a light Tavern theme the HUD turns light by itself, and every diary mood has its own page there.
