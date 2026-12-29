@@ -23,7 +23,7 @@
 }
 :root.hud-scheme-light .hud-jv-book {
   --pg-a: #e6d6b6; --pg-b: #fbf5e6; --pg-c: #f2e6cc; --pg-glow: rgba(255, 255, 255, .6);
-  --bk-ink: #2c1f15; --bk-ink-soft: #7c6047; --bk-rule: rgba(126, 94, 62, .16); --bk-line: rgba(150, 112, 60, .35);
+  --bk-ink: #2c1f15; --bk-ink-soft: #5c4029; --bk-rule: rgba(126, 94, 62, .16); --bk-line: rgba(150, 112, 60, .35);
   --bk-name: #3a2416; --bk-fold: #d8c39a;
 }
 .hud-jv-bk-page {
@@ -81,7 +81,7 @@
   color: var(--jv-acc); border: 1px solid color-mix(in srgb, var(--jv-acc) 45%, transparent); background: color-mix(in srgb, var(--jv-acc) 12%, transparent);
 }
 .hud-jv-bk-head .mood .hud-v-ico { width: 13px; height: 13px; }
-:root:is(.hud-scheme-light, .hud-tavern-light) .hud-jv-bk-head .mood { color: color-mix(in srgb, var(--jv-acc) 52%, #1c1410); }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-jv-bk-head .mood { color: color-mix(in srgb, var(--jv-acc) 44%, #1c1410); }
 /* Почерк по настроению — как у прежнего листа (diary-moods.css, --hud-dm-font). */
 .hud-jv-bk-text { position: relative; font-family: var(--hud-dm-font, var(--hud-font-diary, 'Caveat', cursive)); font-size: calc(1.12em * var(--hud-dm-k, 1)); line-height: 24px; color: var(--bk-ink); }
 .hud-jv-bk-text::first-letter {
@@ -155,6 +155,77 @@
 .hud-jv-bk-page.is-m-dark { box-shadow: inset 0 0 30px color-mix(in srgb, var(--jv-acc) 35%, transparent), 0 16px 26px -16px rgba(0, 0, 0, .8); }
 .hud-jv-bk-page.is-m-dark .deco { left: 18px; right: auto; top: 60px; bottom: auto; width: 18px; height: 60%; fill: none; opacity: .65; }
 .hud-jv-bk-page.is-m-dark .deco .thorn { fill: var(--jv-acc); stroke: none; }
+/* Презрение: прожжённая едкой каплей дыра на полях — кайма тлеет жёлчью, капля с потёка срывается. */
+.hud-jv-bk-page.hud-diary-mood-contempt { --bile: #c4b452; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-jv-bk-page.hud-diary-mood-contempt { --bile: #8f8318; }
+/* Прожжённая дыра — в нижнем поле рядом с номером страницы, а не под строками:
+   жёлчная кайма под светлыми буквами съедала контраст. Поле выше на её рост. */
+.hud-jv-bk-page.hud-diary-mood-contempt .deco { left: auto; right: 6px; top: auto; bottom: 2px; width: 50px; height: 50px; opacity: .9; }
+.hud-jv-bk-page.hud-diary-mood-contempt .hud-jv-bk-foot { margin-top: 30px; color: var(--bk-ink); }
+.hud-jv-bk-page.hud-diary-mood-contempt .deco .burn { fill: color-mix(in srgb, var(--bile) 16%, transparent); stroke: color-mix(in srgb, var(--bile) 50%, var(--jv-acc)); stroke-width: 1.6; stroke-dasharray: 5 1.6 2.4 1.2; }
+.hud-jv-bk-page.hud-diary-mood-contempt .deco .hole { fill: color-mix(in srgb, var(--jv-acc) 30%, #0d0606); stroke: var(--bile); stroke-width: 1.1; animation: hud-jv-smoulder 2.6s ease-in-out infinite; }
+.hud-jv-bk-page.hud-diary-mood-contempt .deco .drip { stroke: var(--jv-acc); stroke-width: 2.2; }
+.hud-jv-bk-page.hud-diary-mood-contempt .deco :is(.drop, .fleck) { fill: var(--bile); stroke: none; }
+.hud-jv-bk-page.hud-diary-mood-contempt .deco .drop { transform-box: fill-box; transform-origin: 50% 0; animation: hud-jv-dropfall 2.6s ease-in infinite; }
+@keyframes hud-jv-smoulder { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: .35; } }
+@keyframes hud-jv-dropfall { 0%, 30% { translate: 0 0; scale: 1; opacity: 1; } 62% { translate: 0 14px; scale: .8 1.2; opacity: 0; } 63% { translate: 0 0; scale: 0; opacity: 1; } 100% { scale: 1; } }
+/* Презрение во всех трёх видах — цвета обычного листа: сверху сливовый синяк,
+   к низу больная жёлчь, середина мутная. Четыре точки перехода (--cm-a…d)
+   берут цвет темы и следуют ползунку «Плашки», как бумага соседних видов;
+   поверх — цветной слой --cm-tint, он от ползунка не зависит, чтобы слива
+   и жёлчь не растворялись на низкой плотности. */
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) :is(.hud-jv-bk-page, .hud-jv-bl-post, .hud-jv-tp-sheet).hud-diary-mood-contempt {
+  --cm-a: color-mix(in srgb, color-mix(in srgb, #2a0e1e 80%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent);
+  --cm-b: color-mix(in srgb, color-mix(in srgb, #1e1216 80%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent);
+  --cm-c: color-mix(in srgb, color-mix(in srgb, #1c1a10 80%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent);
+  --cm-d: color-mix(in srgb, color-mix(in srgb, #2a2a0e 80%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent);
+  --cm-sick: color-mix(in srgb, #8c9446 40%, transparent);
+  --cm-tint: linear-gradient(172deg in oklab, color-mix(in srgb, #b6648a 20%, transparent) 0%, transparent 36%, color-mix(in srgb, #8c9446 24%, transparent) 64%, color-mix(in srgb, #a99c40 40%, transparent) 100%);
+  --cm-shade: color-mix(in srgb, #000 calc(var(--hud-sheet-b) * .3), transparent);
+  --cm-edge: color-mix(in srgb, #a99c40 40%, var(--cm-d));
+  /* Подписи на жёлчи и сливе светлее обычного --dm: так держат 4.5:1. */
+  --cm-pill: color-mix(in srgb, #b6648a 30%, #fff); --cm-mood: color-mix(in srgb, #b6648a 66%, #fff);
+  --cm-plum: #b6648a; --cm-bile: #a99c40; --cm-bile-sick: #8c9446;
+}
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) :is(.hud-jv-bk-page, .hud-jv-bl-post, .hud-jv-tp-sheet).hud-diary-mood-contempt {
+  --cm-base: color-mix(in srgb, var(--hud-accent, #d96a8a) 14%, var(--hud-card-inner-color, #ffffff));
+  --cm-al: calc(20% + var(--hud-card-inner-alpha, 62%) * .78);
+  --cm-a: color-mix(in srgb, color-mix(in oklab, #f4dce8 80%, var(--cm-base)) var(--cm-al), transparent);
+  --cm-b: color-mix(in srgb, color-mix(in oklab, #eee0d8 80%, var(--cm-base)) var(--cm-al), transparent);
+  --cm-c: color-mix(in srgb, color-mix(in oklab, #e8e0c4 80%, var(--cm-base)) var(--cm-al), transparent);
+  --cm-d: color-mix(in srgb, color-mix(in oklab, #dcd29a 80%, var(--cm-base)) var(--cm-al), transparent);
+  --cm-sick: color-mix(in srgb, #6a7420 30%, transparent);
+  --cm-tint: linear-gradient(172deg in oklab, color-mix(in srgb, #a8507c 18%, transparent) 0%, transparent 36%, color-mix(in srgb, #8a8a2a 22%, transparent) 64%, color-mix(in srgb, #9a8c1c 38%, transparent) 100%);
+  --cm-shade: color-mix(in srgb, #6a4a30 calc(var(--cm-al) * .16), transparent);
+  --cm-edge: color-mix(in srgb, #9a8c1c 38%, var(--cm-d));  --cm-plum: #8c3a62; --cm-bile: #7e7214; --cm-bile-sick: #5f6a1a;
+}
+.hud-jv-bk-page.hud-diary-mood-contempt {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 23px, var(--bk-rule) 23px 24px) 0 64px / 100% calc(100% - 92px) no-repeat,
+    radial-gradient(ellipse 140px 50px at 78% 100%, var(--cm-sick), transparent 72%),
+    linear-gradient(90deg, var(--cm-shade), transparent 9%),
+    var(--cm-tint),
+    linear-gradient(172deg in oklab, var(--cm-a) 0%, var(--cm-b) 40%, var(--cm-c) 62%, var(--cm-d) 100%);
+}
+.hud-jv-bk-page.hud-diary-mood-contempt .deco .drip { stroke: var(--cm-bile); }
+:root .hud-jv-blog .hud-jv-bl-post.hud-diary-mood-contempt.is-m-dark {
+  background: linear-gradient(180deg in oklab, var(--cm-plum), var(--cm-bile-sick)) 0 0 / 3px 100% no-repeat, var(--glass-sheen, none),
+    radial-gradient(ellipse 160px 50px at 74% 100%, var(--cm-sick), transparent 72%),
+    var(--cm-tint),
+    linear-gradient(172deg in oklab, var(--cm-a) 0%, var(--cm-b) 40%, var(--cm-c) 62%, var(--cm-d) 100%);
+  border-color: color-mix(in srgb, var(--cm-plum) 26%, transparent);
+  box-shadow: 0 10px 22px -16px rgba(0, 0, 0, .8);
+}
+:root .hud-jv-blog .hud-jv-bl-post.hud-diary-mood-contempt .hud-jv-bl-meta dd { color: var(--cm-pill, color-mix(in srgb, var(--jv-acc) 38%, var(--ink-hi, #2a1620))); }
+:root .hud-jv-tp-sheet.hud-diary-mood-contempt .hud-jv-tp-paper .red { color: var(--cm-mood, var(--tp-red)); }
+/* Подвал блога лежит на самой жёлтой части: на тёмных темах подписи светлее (4.5:1 и на 100 % «Плашек»). */
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-blog .hud-jv-bl-post.hud-diary-mood-contempt .hud-jv-bl-foot :is(span, small) { color: #f1eee6; }
+:root .hud-jv-tp-sheet.hud-diary-mood-contempt .hud-jv-tp-paper {
+  --tp-pb: var(--cm-edge);
+  background: radial-gradient(140% 60% at 50% 0%, rgba(0, 0, 0, .12), transparent 40%), radial-gradient(ellipse 160px 44px at 70% 100%, var(--cm-sick), transparent 72%),
+    var(--cm-tint),
+    linear-gradient(180deg in oklab, var(--cm-a) 0%, var(--cm-b) 45%, var(--cm-c) 66%, var(--cm-d) 100%);
+}
 @media (hover: hover) and (pointer: fine) {
   .hud-jv-bk-page { transition: transform .35s; }
   .hud-jv-bk-page:hover { transform: translateY(-2px) rotate(-.3deg); }
@@ -281,7 +352,11 @@
 .hud-jv-bl-post.hud-diary-mood-shame { --sh: var(--sh-dot); --pan: hud-jb-hide; --pw: 7px; --pd: 5s; --py: 24%; --po: 0.6; }
 .hud-jv-bl-post.hud-diary-mood-guilt { --sh: var(--sh-drop); --pan: hud-jb-weigh; --pw: 7px; --ph: 9px; --pd: 4.5s; --py: 2%; --po: 0.7; }
 .hud-jv-bl-post.hud-diary-mood-disgust { --sh: var(--sh-ring); --pan: hud-jb-bubble; --pw: 7px; --pd: 3.8s; --py: 80%; --po: 0.75; }
-.hud-jv-bl-post.hud-diary-mood-contempt { --sh: var(--sh-diamond); --pan: hud-jb-slide; --pw: 6px; --pd: 6s; --py: 26%; --po: 0.7; }
+/* Презрение: по шапке поста ползут грязные соринки, их брезгливо смахивают щелчком — каждую в свой черёд. */
+.hud-jv-bl-post.hud-diary-mood-contempt { --sh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M10 2c2 0 2 3 4 3s3-2 5 0-1 4 1 6 3 3 1 5-4 0-5 2-1 4-4 3-2-3-4-3-4 1-5-1 1-4-1-6-3-3-1-5 4 0 5-2 1-4 4-3Z'/%3E%3C/svg%3E"); --pan: hud-jb-flick; --pw: 7px; --pd: 3.2s; --py: 44%; --po: 0.9; }
+.hud-jv-bl-post.hud-diary-mood-contempt .hud-jv-bl-fx b:nth-child(odd) { --pw: 5px; background: #c4b452; }
+:root:is(.hud-scheme-light, .hud-tavern-light) .hud-jv-bl-post.hud-diary-mood-contempt .hud-jv-bl-fx b:nth-child(odd) { background: #7c7212; }
+@keyframes hud-jb-flick { 0%, 44% { transform: translate(0, 0) rotate(0deg); opacity: var(--po); } 50% { transform: translate(-3px, 1px) rotate(-14deg); } 66% { transform: translate(74px, -16px) rotate(260deg); opacity: 0; } 67% { transform: translate(0, 0) scale(0); opacity: 0; } 82% { transform: translate(0, 0) scale(1); opacity: var(--po); } 100% { transform: translate(0, 0); opacity: var(--po); } }
 .hud-jv-bl-post.hud-diary-mood-irritation { --sh: var(--sh-bolt); --pan: hud-jb-flicker; --pw: 9px; --pd: 1.4s; --py: 44%; --po: 0.95; }
 .hud-jv-bl-post.hud-diary-mood-nervous { --sh: var(--sh-dot); --pan: hud-jb-jitter; --pw: 3px; --pd: 0.4s; --py: 48%; --po: 0.8; }
 .hud-jv-bl-post.hud-diary-mood-panic { --sh: var(--sh-tri); --pan: hud-jb-scatter; --pw: 7px; --pd: 1.1s; --py: 48%; --po: 0.9; }
@@ -384,7 +459,18 @@
   -webkit-mask: radial-gradient(circle at 30% 40%, #000 0 60%, rgba(0, 0, 0, .55) 75%, #000 90%); mask: radial-gradient(circle at 30% 40%, #000 0 60%, rgba(0, 0, 0, .55) 75%, #000 90%);
 }
 .hud-jv-tp-stamp .hud-v-ico { width: 18px; height: 18px; stroke-width: 2.1; }
-.hud-jv-tp-paper .head { padding-right: 44px; }
+/* Длинное настроение переносится, а не заезжает под штамп. */
+.hud-jv-tp-paper :is(.head, .red) { padding-right: 44px; }
+/* Презрение: штамп вбили со злостью — краска протекла и стекает потёками. */
+.hud-jv-tp-sheet.hud-diary-mood-contempt .hud-jv-tp-stamp { opacity: .85; border-width: 2.6px; }
+.hud-jv-tp-sheet.hud-diary-mood-contempt .hud-jv-tp-paper::before {
+  content: ''; position: absolute; right: 17px; top: 47px; width: 28px; height: 24px; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg in oklab, var(--tp-red), var(--cm-bile, var(--tp-red)) 70%, var(--cm-bile-sick, var(--tp-red))); opacity: .72; transform-origin: 50% 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'%3E%3Cpath d='M3 0h3v11a1.5 1.5 0 0 1-3 0ZM12.6 0h2.6v17a1.3 1.3 0 0 1-2.6 0ZM21 0h3v7a1.5 1.5 0 0 1-3 0Z'/%3E%3Cpath d='M13.9 19.6s1.9 2.2 1.9 3a1.9 1.9 0 0 1-3.8 0c0-.8 1.9-3 1.9-3Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'%3E%3Cpath d='M3 0h3v11a1.5 1.5 0 0 1-3 0ZM12.6 0h2.6v17a1.3 1.3 0 0 1-2.6 0ZM21 0h3v7a1.5 1.5 0 0 1-3 0Z'/%3E%3Cpath d='M13.9 19.6s1.9 2.2 1.9 3a1.9 1.9 0 0 1-3.8 0c0-.8 1.9-3 1.9-3Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  animation: hud-jv-ooze 3.4s ease-in-out infinite alternate;
+}
+@keyframes hud-jv-ooze { from { scale: 1 1; } to { scale: 1 1.3; } }
 /* Погоды печати */
 .hud-jv-tp-sheet.is-m-sad .hud-jv-tp-text { opacity: .7; -webkit-mask-image: linear-gradient(90deg, #000 0 55%, rgba(0, 0, 0, .45) 80%, #000 100%); mask-image: linear-gradient(90deg, #000 0 55%, rgba(0, 0, 0, .45) 80%, #000 100%); }
 .hud-jv-tp-sheet.is-m-sad .hud-jv-tp-paper .red { opacity: .65; }
@@ -771,8 +857,8 @@ html:not(.hud-phone-image-gen) .hud-iv-shot .hud-msg-photo:not(.has-img) { displ
    Светлые темы держат бумагу: на ней тёмные чернила. */
 :root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-tm-win { background: var(--glass-sheen, none), color-mix(in srgb, color-mix(in srgb, #04150b 40%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent); }
 :root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-iv-tm-body .ln .ts { color: #79c493; }
-:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-bk-page { --bk-ink-soft: #cbb795; }
-:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-bk-page :is(.mood, .lbl) { color: color-mix(in srgb, var(--jv-acc) 62%, #fff); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-bk-page { --bk-ink-soft: #d6c5a6; } /* дата и номер страницы: 4.5:1 и на ярких листах (ревность, крах) */
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-bk-page :is(.mood, .lbl) { color: color-mix(in srgb, var(--jv-acc) 45%, #fff); }
 :root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-bk-text i { color: color-mix(in srgb, var(--bk-ink) 78%, var(--hud-grey, #8a8690)); }
 :root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) :is(.hud-iv-tm-tabs, .hud-iv-tm-tabs .hud-iv-tab, .hud-iv-tm-tabs .hud-iv-tab.active) { background: color-mix(in srgb, color-mix(in srgb, #0a2214 34%, var(--hud-sheet-c)) var(--hud-sheet-a), transparent); }
 :root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-bk-page { --pg-a: color-mix(in srgb, color-mix(in srgb, #241c15 34%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent); --pg-b: color-mix(in srgb, color-mix(in srgb, #c9a870 12%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent); --pg-c: color-mix(in srgb, color-mix(in srgb, #2a2119 28%, var(--hud-sheet-c)) var(--hud-sheet-b), transparent); }

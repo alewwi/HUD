@@ -17,14 +17,14 @@
 // Конечный вид рисуется сразу, без анимации появления: HUD держит анимации
 // на паузе, пока на вид не навели мышь или не нажали (css/views.css).
 
-import { settings } from '../settings.js?v=23.91.34-omega.1';
-import { имяДляВкладки } from '../utils.js?v=23.91.34-omega.1';
-import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки, безБуквицы } from '../utils.js?v=23.91.34-omega.1';
-import { лицоЧеловека as лицо } from './views.js?v=23.91.34-omega.1';
-import { кружокФото } from '../avatars.js?v=23.91.34-omega.1';
-import { ико } from './view-icons.js?v=23.91.34-omega.1';
-import { градусы } from '../units.js?v=23.91.34-omega.1';
-import { ЗАМОК, ЧЕРНОВИК, ЧЕРТА_ПЕРА, раздача, ЗАПАС_НАСТРОЕНИЙ } from './decor-life.js?v=23.91.34-omega.1';
+import { settings } from '../settings.js?v=23.91.35-omega.1';
+import { имяДляВкладки } from '../utils.js?v=23.91.35-omega.1';
+import { escapeHtml, hudHashSeed, инициалыИмени, имяБезПриставки, безБуквицы } from '../utils.js?v=23.91.35-omega.1';
+import { лицоЧеловека as лицо } from './views.js?v=23.91.35-omega.1';
+import { кружокФото } from '../avatars.js?v=23.91.35-omega.1';
+import { ико } from './view-icons.js?v=23.91.35-omega.1';
+import { градусы } from '../units.js?v=23.91.35-omega.1';
+import { ЗАМОК, ЧЕРНОВИК, ЧЕРТА_ПЕРА, раздача, ЗАПАС_НАСТРОЕНИЙ } from './decor-life.js?v=23.91.35-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const огр = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -41,7 +41,7 @@ const ОТТЕНОК = {
   joy: 44, triumph: 40, relief: 150, respect: 48, realization: 52, peace: 175, neutral: 200,
   sad: 214, apathy: 225, bored: 230, disappointment: 236, collapse: 250, cold: 200,
   angry: 4, irritation: 14, panic: 10, madness: 280, stress: 22, nervous: 30,
-  shame: 300, guilt: 270, embarrassment: 335, disgust: 95, contempt: 265,
+  shame: 300, guilt: 270, embarrassment: 335, disgust: 95, contempt: 330,
   control: 262, calc: 205, resolve: 18, thrill: 74, irony: 320, curiosity: 185, protection: 160,
 };
 export const оттенокНастроения = (ключ) => ОТТЕНОК[ключ] ?? 210;
@@ -84,6 +84,12 @@ function приметыСтраницы(семья, r, ключ = '') {
     return svg('thrill', кость(24, 22, -18, 1, [[-5, -5], [5, 5], [0, 0], [5, -5], [-5, 5]]) + кость(44, 44, 24, .8, [[-5, -5], [5, 5], [0, 0]])
       + '<path class="dash" d="M2 34 9 30M4 43l11-6M17 54l11-6M22 60l6-3"/>');
   }
+  // Презрение: страницу прожгла едкая капля — обугленная дыра с жёлчной
+  // каймой, вниз тянется потёк, вокруг брызги.
+  if (ключ === 'contempt') return svg('contempt', '<path class="burn" d="M29 13c7-2 14 2 15 9 2 7-3 12-9 14-7 2-14 0-16-7-2-7 3-14 10-16Z"/>'
+    + '<path class="hole" d="M30 19c4-1 8 2 8 6 0 4-3 7-7 7-4 1-7-2-7-6 0-4 2-6 6-7Z"/>'
+    + '<path class="drip" d="M33 35c0 6 1.4 10 .4 17"/><path class="drop" d="M33.4 53c0 0 2.6 3.3 2.6 4.8a2.6 2.6 0 0 1-5.2 0c0-1.5 2.6-4.8 2.6-4.8Z"/>'
+    + '<circle class="fleck" cx="14" cy="11" r="1.4"/><circle class="fleck" cx="49" cy="38" r="1.1"/><circle class="fleck" cx="17" cy="40" r=".9"/><circle class="fleck" cx="47" cy="9" r=".8"/>');
   if (семья === 'love') return svg('love', [[22, 40, 1.5, -12], [40, 26, 1.1, 14], [44, 46, .8, 4]].map(([x, y, s, a]) => `<path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" d="${СЕРДЦЕ}"/>`).join('') + '<path class="arrow" d="M8 52 52 14M46 14h6v6"/>');
   if (семья === 'joy') return svg('joy', `<circle cx="30" cy="30" r="9"/>${Array.from({ length: 10 }, (_, k) => { const a = k * 36 * Math.PI / 180; return `<path class="ray" d="M${ф(30 + Math.cos(a) * 13)} ${ф(30 + Math.sin(a) * 13)}L${ф(30 + Math.cos(a) * (k % 2 ? 18 : 21))} ${ф(30 + Math.sin(a) * (k % 2 ? 18 : 21))}"/>`; }).join('')}`
     + [[8, 10, .7], [52, 50, .9], [50, 8, .55]].map(([x, y, s]) => `<path class="spark" transform="translate(${x} ${y}) scale(${s})" d="${ИСКРА}"/>`).join(''));

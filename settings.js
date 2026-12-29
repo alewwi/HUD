@@ -920,7 +920,7 @@ export const defaultSettings = {
   // Высота телефона в карточке, px; 0 — стандартная (610 на ПК, 520 на узком экране).
   phoneHeight: 0, phoneHeightNarrow: 0,
   // Карточка в сообщении на узком экране (phone-width.js): 'full' — почти во весь
-  // экран, 'text' — по ширине текста, как до 23.91.31-omega.1.
+  // экран, 'text' — по ширине текста, как до 23.91.32.
   phoneCardWidth: 'full',
 
   topBarBg: '#0f0f14', topBarAlpha: 25,

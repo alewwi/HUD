@@ -2778,14 +2778,16 @@
 .hud-diary-entry { --dm: #a8a5ad; }
 .hud-diary-stamp {
     display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; vertical-align: 1px;
-    padding: 1px 7px 1px 5px; border-radius: 3px; max-width: 62%;
+    padding: 1px 7px 1px 5px; border-radius: 3px; max-width: calc(100% - 8px);
     font: 600 calc(11px * var(--hud-fs, 1))/1.5 system-ui, sans-serif; letter-spacing: .04em; text-transform: lowercase;
     color: var(--dm); border: 1px solid color-mix(in srgb, var(--dm) 55%, transparent);
     background: color-mix(in srgb, var(--dm) 12%, transparent);
-    transform: rotate(-1.5deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transform: rotate(-1.5deg);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dm) 14%, transparent);
 }
-.hud-diary-stamp > span { overflow: hidden; text-overflow: ellipsis; }
+/* Длинное слово («задетая гордость») не режется троеточием, а переходит на
+   вторую строку штампа; слово длиннее строки рвётся только в крайнем случае. */
+.hud-diary-stamp > span { min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
 .hud-diary-stamp-ico { width: 1.15em; height: 1.15em; flex: none; vertical-align: 0; }
 .hud-diary-entry .hud-diary-text::first-letter { color: var(--dm-letter, var(--hud-accent-text, var(--hud-accent))); }
 
@@ -2798,7 +2800,7 @@
 .hud-diary-mood-codependency { --dm: #c886b6; } .hud-diary-mood-jealousy { --dm: #39ff14; }
 .hud-diary-mood-realization { --dm: #6fd0ff; } .hud-diary-mood-collapse { --dm: #b0a9a4; }
 .hud-diary-mood-shame { --dm: #ffcc00; } .hud-diary-mood-guilt { --dm: #a9cde0; }
-.hud-diary-mood-disgust { --dm: #a8b03c; } .hud-diary-mood-contempt { --dm: #d6d9e3; }
+.hud-diary-mood-disgust { --dm: #a8b03c; } .hud-diary-mood-contempt { --dm: #b6648a; }
 .hud-diary-mood-irritation { --dm: #ff9a3c; } .hud-diary-mood-nervous { --dm: #e8e07a; }
 .hud-diary-mood-panic { --dm: #ff6be0; } .hud-diary-mood-angry { --dm: #ff6b5b; }
 .hud-diary-mood-disappointment { --dm: #b9a48a; } .hud-diary-mood-apathy { --dm: #8d8d94; }

@@ -293,28 +293,53 @@
 @keyframes hud-dmf-fade { 0%, 100% { opacity: .3; } 45% { opacity: 1; } }
 @keyframes hud-dmp-crumb { 0% { translate: 0 0; opacity: 0; } 10% { opacity: var(--po, .8); } 100% { translate: var(--dx) 38px; opacity: 0; } }
 
-/* Презрение: чёрный лак и серебро. Срезанный угол, тонкая серебряная
-   рамка, лорнет в углу — по стёклам скользит холодный блик. */
+/* Презрение: брезгливость, раздражение и ненависть разом. Лист сверху в
+   сливовом синяке, к низу болезненно желтеет жёлчью, середина мутная.
+   Срезанный угол обведён жёлчью, под ним подтёки, внизу сальное пятно.
+   Пинцет брезгливо держит грязный клочок: с клочка срывается жёлтая капля,
+   пинцет раздражённо дёргается. Те же цвета — у «Разворота», блога и
+   машинки (diary-views.css). */
 .hud-diary-entry.hud-diary-mood-contempt {
-  background: linear-gradient(160deg, rgba(22,22,27,.98), rgba(10,10,13,.98) 60%, rgba(20,20,25,.98)), repeating-linear-gradient(transparent, transparent 25px, rgba(255,255,255,.035) 25px, rgba(255,255,255,.035) 26px);
-  border-left-color: #d6d9e3; transform: rotate(-.4deg);
-  box-shadow: 0 6px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+  background:
+    linear-gradient(180deg, rgba(196,180,82,.6), transparent) calc(100% - 34px) 22px / 2px 34px no-repeat,
+    linear-gradient(180deg, rgba(196,180,82,.45), transparent) calc(100% - 45px) 15px / 1.5px 20px no-repeat,
+    radial-gradient(ellipse 120px 38px at 80% 96%, rgba(140,148,70,.42), transparent 72%),
+    radial-gradient(ellipse 80px 40px at 14% 18%, rgba(182,100,138,.2), transparent 74%),
+    repeating-linear-gradient(transparent, transparent 25px, rgba(235,214,170,.045) 25px, rgba(235,214,170,.045) 26px),
+    linear-gradient(172deg in oklab, rgba(42,14,30,.97) 0%, rgba(30,16,22,.98) 34%, rgba(26,22,14,.98) 56%, rgba(40,40,12,.97) 100%);
+  border-left-color: transparent; transform: rotate(-.4deg);
+  box-shadow: 0 6px 18px rgba(0,0,0,.5), inset 0 0 30px rgba(120,110,40,.12), inset 0 0 0 1px rgba(182,100,138,.12);
 }
-.hud-diary-entry.hud-diary-mood-contempt::before { background: rgba(214,217,227,.4); }
-.hud-diary-entry.hud-diary-mood-contempt::after { content: ''; position: absolute; inset: 6px 6px 6px 10px; pointer-events: none; border: 1px solid rgba(214,217,227,.16); }
-.hud-diary-entry.hud-diary-mood-contempt :is(.hud-diary-text, .hud-diary-about-user) { color: rgba(234,236,242,.92); }
-.hud-diary-entry.hud-diary-mood-contempt .hud-diary-sticker { background: color-mix(in oklab, rgb(228 230 236) var(--hud-paper-tint), var(--hud-paper)); }
+.hud-diary-entry.hud-diary-mood-contempt::before { background: linear-gradient(180deg in oklab, #b6648a, #8c9446); }
+.hud-diary-entry.hud-diary-mood-contempt::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(225deg, transparent 17px, #c4b452 17px 18.5px, rgba(182,100,138,.34) 18.5px 22px, transparent 22px) top right / 48px 48px no-repeat;
+}
+.hud-diary-entry.hud-diary-mood-contempt :is(.hud-diary-text, .hud-diary-about-user) { color: rgba(242,228,236,.93); }
+/* Слово настроения: сливовый --dm на сливовом листе читался плохо (3.6:1). */
+.hud-diary-entry.hud-diary-mood-contempt .hud-diary-stamp { color: color-mix(in srgb, #b6648a 52%, #fff); }
+.hud-diary-entry.hud-diary-mood-contempt .hud-diary-sticker { background: color-mix(in oklab, rgb(238 214 226) var(--hud-paper-tint), var(--hud-paper)); }
+/* Пинцет (::before) и клочок с каплей (::after) — одна рука: дёргаются вместе
+   вокруг ручки. Капля — второй слой маски, падает сдвигом этого слоя и уходит
+   за низ листа. Внизу, а не в углу: угол занят кружком автора. */
+.hud-diary-entry.hud-diary-mood-contempt { padding-bottom: 44px; }
 .hud-diary-mood-contempt .hud-diary-fx::before, .hud-diary-mood-contempt .hud-diary-fx::after {
-  content: ''; right: 16px; top: 40px; width: 50px; height: 26px;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 30' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='11' r='9'/%3E%3Ccircle cx='35' cy='11' r='9'/%3E%3Cpath d='M21 10q2.5-3 5 0M43 17l11 12'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 30' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='11' r='9'/%3E%3Ccircle cx='35' cy='11' r='9'/%3E%3Cpath d='M21 10q2.5-3 5 0M43 17l11 12'/%3E%3C/svg%3E") center / contain no-repeat;
+  content: ''; right: 22px; bottom: 6px; width: 56px; height: 56px; transform-origin: 50px 6px;
+  animation: hud-dmf-pinch 3.6s ease-in-out infinite; animation-play-state: paused;
 }
-.hud-diary-mood-contempt .hud-diary-fx::before { background: linear-gradient(180deg, rgba(230,232,240,.55), rgba(150,154,166,.45)); }
+.hud-diary-mood-contempt .hud-diary-fx::before {
+  opacity: .72; background: linear-gradient(135deg, #f0e2de, #a89591 45%, #5e4b49);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M57 5C47 15 34 27 23 39M61 9C51 19 39 31 27 42' stroke-width='3'/%3E%3Cpath d='M57 5 61 9' stroke-width='4.4'/%3E%3Cpath d='M49 15l3 3M45 19l3 3' stroke-width='1.3'/%3E%3C/svg%3E") 0 0 / 56px 56px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M57 5C47 15 34 27 23 39M61 9C51 19 39 31 27 42' stroke-width='3'/%3E%3Cpath d='M57 5 61 9' stroke-width='4.4'/%3E%3Cpath d='M49 15l3 3M45 19l3 3' stroke-width='1.3'/%3E%3C/svg%3E") 0 0 / 56px 56px no-repeat;
+}
 .hud-diary-mood-contempt .hud-diary-fx::after {
-  background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,.95) 50%, transparent 60%) 120% 0 / 300% 100% no-repeat;
-  animation: hud-dmf-glance 3.2s ease-in-out infinite; animation-play-state: paused;
+  height: 130px; bottom: -68px; opacity: .85; background: linear-gradient(180deg in oklab, #c4b452, #a99c40 40%, #8c9446);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 41l7-5 4 3 5 1 1 6-4 4-7 2-6-3-2-5z'/%3E%3C/svg%3E") 0 0 / 56px 56px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 9'%3E%3Cpath d='M3 0C3 0 6 4.2 6 6a3 3 0 0 1-6 0C0 4.2 3 0 3 0z'/%3E%3C/svg%3E") 14px 45px / 6px 9px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 41l7-5 4 3 5 1 1 6-4 4-7 2-6-3-2-5z'/%3E%3C/svg%3E") 0 0 / 56px 56px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 9'%3E%3Cpath d='M3 0C3 0 6 4.2 6 6a3 3 0 0 1-6 0C0 4.2 3 0 3 0z'/%3E%3C/svg%3E") 14px 45px / 6px 9px no-repeat;
+  animation: hud-dmf-pinch 3.6s ease-in-out infinite, hud-dmf-bile 3.6s ease-in infinite; animation-play-state: paused;
 }
-@keyframes hud-dmf-glance { 0% { background-position: 120% 0; } 35%, 100% { background-position: -20% 0; } }
+@keyframes hud-dmf-pinch { 0%, 52%, 100% { rotate: 0deg; translate: 0 0; } 56% { rotate: -7deg; translate: 2px -1px; } 60% { rotate: 4deg; } 64% { rotate: -3deg; } 68%, 96% { rotate: 0deg; translate: 3px -2px; } }
+@keyframes hud-dmf-bile { 0%, 30% { -webkit-mask-position: 0 0, 14px 45px; mask-position: 0 0, 14px 45px; } 62% { -webkit-mask-position: 0 0, 14px 132px; mask-position: 0 0, 14px 132px; } 63% { -webkit-mask-position: 0 0, 14px 36px; mask-position: 0 0, 14px 36px; } 100% { -webkit-mask-position: 0 0, 14px 45px; mask-position: 0 0, 14px 45px; } }
 
 /* Одержимость: глубокий фиолетовый, гипнотические круги и глаз, который
    не отрываясь следит — зрачок мечется, изредка моргает. */

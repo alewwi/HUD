@@ -379,6 +379,14 @@
 .hud-jv-blog .hud-jv-bl-post { padding: 14px 15px 12px; border-radius: 16px; }
 .hud-jv-blog .hud-jv-bl-fx, .hud-jv-blog .hud-jv-bl-post::before { height: 66px; }
 .hud-jv-blog .hud-jv-bl-post.hud-diary-mood-angry .hud-jv-bl-fx { height: 4px; }
+/* Искорки настроения пролетают за именем и временем: там они бледнеют, по краям
+   шапки — в полную силу. Иначе звезда триумфа под белой буквой съедала её. */
+.hud-jv-blog .hud-jv-bl-post:not(.hud-diary-mood-angry) .hud-jv-bl-fx {
+  -webkit-mask-image: linear-gradient(90deg, #000 0 40px, rgba(0, 0, 0, .22) 58px, rgba(0, 0, 0, .22));
+  mask-image: linear-gradient(90deg, #000 0 40px, rgba(0, 0, 0, .22) 58px, rgba(0, 0, 0, .22));
+}
+/* Широкий пост: в пустой середине шапки, между временем и «только я», искорки в полную силу. */
+@container (min-width: 420px) { .hud-jv-blog .hud-jv-bl-post:not(.hud-diary-mood-angry) .hud-jv-bl-fx { -webkit-mask-image: linear-gradient(90deg, #000 0 40px, rgba(0, 0, 0, .22) 58px, rgba(0, 0, 0, .22) 200px, #000 230px, #000 calc(100% - 150px), rgba(0, 0, 0, .22) calc(100% - 125px)); mask-image: linear-gradient(90deg, #000 0 40px, rgba(0, 0, 0, .22) 58px, rgba(0, 0, 0, .22) 200px, #000 230px, #000 calc(100% - 150px), rgba(0, 0, 0, .22) calc(100% - 125px)); } }
 .hud-jv-blog .hud-jv-bl-head { gap: 8px 11px; margin-bottom: 0; }
 /* Портрет — в круглой рамке с насечкой. */
 .hud-jv-blog .hud-jv-bl-ava { padding: 4px; border-radius: 50%; background: repeating-conic-gradient(color-mix(in srgb, var(--jv-acc) 85%, #fff) 0 9deg, transparent 9deg 18deg); -webkit-mask: none; }
@@ -387,6 +395,10 @@
 .hud-jv-blog .hud-jv-bl-head .who { gap: 2px; }
 .hud-jv-blog .hud-jv-bl-head .who b { white-space: normal; overflow: visible; overflow-wrap: break-word; line-height: 1.25; font-size: calc(14.5px * var(--hud-fs, 1)); }
 .hud-jv-blog .hud-jv-bl-head .who small { font-size: calc(11.5px * var(--hud-fs, 1)); white-space: normal; font-variant-numeric: tabular-nums; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
+/* Имя и время лежат на светлом зареве шапки (триумф, уют, радость…): на тёмных
+   темах они белее и с тонкой тенью, чтобы читаться и поверх искорок настроения. */
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-blog .hud-jv-bl-head .who :is(b, small) { color: #fffdf8; text-shadow: 0 0 2px rgba(20, 12, 16, .85), 0 1px 3px rgba(20, 12, 16, .7), 0 0 8px rgba(20, 12, 16, .4); }
+:root:not(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-jv-blog .hud-jv-bl-head .who small { color: #f1ede4; }
 .hud-jv-blog .hud-jv-bl-head .priv { font-size: calc(11.5px * var(--hud-fs, 1)); padding: 4px 10px 4px 8px; background: linear-gradient(color-mix(in srgb, var(--jv-acc) 12%, transparent), color-mix(in srgb, var(--jv-acc) 5%, transparent)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 3px 7px -4px rgba(0, 0, 0, .7); }
 :root:not(.hud-scheme-light) .hud-jv-blog .hud-jv-bl-head .priv { color: color-mix(in srgb, var(--jv-acc) 30%, var(--ink-hi, #fff)); }
 .hud-jv-blog .hud-jv-bl-head .priv .hud-v-ico { width: 13px; height: 13px; }

@@ -9,7 +9,7 @@
 // Лиц нет: вместо «испуганного» смайлика — туча с молнией.
 // Оформление — css/views-fields.css, раздел «Ключ».
 
-import { выборЗапасных } from './decor-body.js?v=23.91.34-omega.1';
+import { выборЗапасных } from './decor-body.js?v=23.91.35-omega.1';
 
 const п = (d, fill, ещё = '') => `<path d="${d}" fill="${fill}"${ещё}/>`;
 const л = (d, цвет, w = 1.6) => `<path d="${d}" fill="none" stroke="${цвет}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
