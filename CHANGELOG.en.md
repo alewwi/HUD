@@ -4,6 +4,22 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.38-omega.1 — 2026-12-31
+
+- New: the assistant draws styled blocks and puts them into the chat in full. Ask for a letter, a poster or a diary page in HTML and CSS: the card shows how it will look in the chat, with the “Add” button below. Styles and drawings used to vanish silently on insertion.
+- New: HTML and SVG in the assistant's reply have a “Show” button: the design is drawn right under the code. Code that the model sends without a frame no longer spills out as tags, it has “Copy” and “Show” too.
+- New: a sample from the chat. Paperclip → “Designs from the chat” → choose a block, and the assistant makes a similar one. You can also just write “like in the previous message” or “like in #12”: the sample attaches itself, you see it above the field and can remove it.
+- New: the assistant can replace a styled block in a message without touching the story around it. The card has a “New / Previous” switch, and undo brings everything back as it was. If an edit makes a block disappear, the card shows it beforehand.
+- New: two new engravings for the news. A jubilee or a birthday gets a cake with bunting, balloons and gifts; a ball, a reception or a party gets a hall with a chandelier and a pyramid of glasses.
+- Note: scripts in such designs do not work, the Tavern does not run them. The HUD cuts them out and says so on the card. The styles of an inserted block work only inside it and do not recolour other messages.
+- Changed: the bell takes you to the question at once. A tab that has not been opened yet appears already at the right entry instead of showing its top first. Moving within one tab is several times faster. A collapsed card opens right at the question.
+- Changed: you see the press on the bell right away: it rings before a heavy tab is built.
+- Changed: unfolding entries is lighter on a phone: the HUD measures only the open tab again, not the whole card.
+- Fixed: the screen no longer drifts away from the question while cards above are still loading (iPhone) or new blocks appear, and quick presses do not pull it back to the previous question.
+- Fixed: news about a jubilee no longer shows wedding rings. They are kept for weddings and engagements only.
+- Fixed: news pictures are more accurate. A “stock crash” is money, not a flood, a sports car is the road, not sport, a jewellery house is a shop, not housing.
+- Fixed: in key moments and memories, a ring road or “engaged in talks” no longer gets a ring.
+
 ## 23.91.37-omega.1 — 2026-12-30
 
 - New: “↶ Previous HUD versions” in the “🐢 If the Tavern lags” section. The copies behind the “↶” button bloat the chat file: in a test 92 copies took 18 of 44 MB. You can move them to a file, and “↶” keeps working, or delete them for good. Before deleting, the HUD names the number of copies and the megabytes.

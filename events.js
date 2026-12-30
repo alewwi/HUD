@@ -16,49 +16,49 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { следить, переложить, вКолонке, приСменеШирины } from './wide-layout.js?v=23.91.37-omega.1';
-import { раздвинуть, приСменеШириныТелефона } from './phone-width.js?v=23.91.37-omega.1';
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.37-omega.1';
-import { уверены } from './confirm-erase.js?v=23.91.37-omega.1';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.37-omega.1';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.91.37-omega.1';
+import { следить, переложить, вКолонке, приСменеШирины } from './wide-layout.js?v=23.91.38-omega.1';
+import { раздвинуть, приСменеШириныТелефона } from './phone-width.js?v=23.91.38-omega.1';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.38-omega.1';
+import { уверены } from './confirm-erase.js?v=23.91.38-omega.1';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.38-omega.1';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.91.38-omega.1';
 // X-ray на всю ширину: кнопка «Крупнее» в шапке темпа (свои обработчики нажатий).
-import './render/xray-full.js?v=23.91.37-omega.1';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.37-omega.1';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.37-omega.1';
-import { прикрытьСырой } from './raw-guard.js?v=23.91.37-omega.1';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.37-omega.1';
-import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.37-omega.1';
-import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.37-omega.1';
-import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.37-omega.1';
-import { кнопкиПузыря } from './render/messenger.js?v=23.91.37-omega.1';
-import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.37-omega.1';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.37-omega.1';
-import { открытьПолныйHUD, переключитьРаздел, меткиСразу } from './render/summary-card.js?v=23.91.37-omega.1';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.37-omega.1';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.37-omega.1';
-import { общееДляЧата } from './chat-looks.js?v=23.91.37-omega.1';
-import { полеВкл } from './deep-fields.js?v=23.91.37-omega.1';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.37-omega.1';
-import { живойШрифт } from './fonts.js?v=23.91.37-omega.1';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.37-omega.1';
-import { полныйПорядок } from './tabs-order.js?v=23.91.37-omega.1';
-import { getWorldVotes } from './render/world.js?v=23.91.37-omega.1';
-import { действиеМира } from './render/world-views.js?v=23.91.37-omega.1';
-import { действиеЛинейки } from './render/views-story.js?v=23.91.37-omega.1';
-import { действиеПредметов } from './render/views-things.js?v=23.91.37-omega.1';
-import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.37-omega.1';
-import { действиеМузыки } from './render/music.js?v=23.91.37-omega.1';
-import { раскрытьПорцию } from './render/long-list.js?v=23.91.37-omega.1';
-import { прогретьИсторию } from './render/carryover.js?v=23.91.37-omega.1';
-import { подключитьПалитру } from './color-picker.js?v=23.91.37-omega.1';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.37-omega.1';
-import { вКадр, замер } from './utils.js?v=23.91.37-omega.1';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.37-omega.1';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.37-omega.1';
-import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.37-omega.1';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.37-omega.1';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.37-omega.1';
+import './render/xray-full.js?v=23.91.38-omega.1';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.38-omega.1';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.38-omega.1';
+import { прикрытьСырой } from './raw-guard.js?v=23.91.38-omega.1';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.38-omega.1';
+import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.38-omega.1';
+import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.38-omega.1';
+import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.38-omega.1';
+import { кнопкиПузыря } from './render/messenger.js?v=23.91.38-omega.1';
+import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.38-omega.1';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.38-omega.1';
+import { открытьПолныйHUD, переключитьРаздел, меткиСразу } from './render/summary-card.js?v=23.91.38-omega.1';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.38-omega.1';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.38-omega.1';
+import { общееДляЧата } from './chat-looks.js?v=23.91.38-omega.1';
+import { полеВкл } from './deep-fields.js?v=23.91.38-omega.1';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.38-omega.1';
+import { живойШрифт } from './fonts.js?v=23.91.38-omega.1';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.38-omega.1';
+import { полныйПорядок } from './tabs-order.js?v=23.91.38-omega.1';
+import { getWorldVotes } from './render/world.js?v=23.91.38-omega.1';
+import { действиеМира } from './render/world-views.js?v=23.91.38-omega.1';
+import { действиеЛинейки } from './render/views-story.js?v=23.91.38-omega.1';
+import { действиеПредметов } from './render/views-things.js?v=23.91.38-omega.1';
+import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.38-omega.1';
+import { действиеМузыки } from './render/music.js?v=23.91.38-omega.1';
+import { раскрытьПорцию } from './render/long-list.js?v=23.91.38-omega.1';
+import { прогретьИсторию } from './render/carryover.js?v=23.91.38-omega.1';
+import { подключитьПалитру } from './color-picker.js?v=23.91.38-omega.1';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.38-omega.1';
+import { вКадр, замер } from './utils.js?v=23.91.38-omega.1';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.38-omega.1';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.38-omega.1';
+import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.38-omega.1';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.38-omega.1';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.38-omega.1';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -943,7 +943,8 @@ export function initGlobalEvents(ctx) {
       // содержимое двадцатью восемью селекторами.
       parent.querySelectorAll('.hud-tab').forEach(t => { if (t === tab) return; t.classList.toggle('active', false); if (t.hasAttribute('role')) { t.setAttribute('aria-selected', 'false'); t.tabIndex = -1; } });
       const прежняя = tab.classList.contains('active') ? null : parent.querySelector('.hud-tab-content.active');
-      parent.querySelectorAll('.hud-tab-content').forEach(c => c.classList.toggle('active', false));
+      // Уже открытую не трогаем: снять и вернуть класс — это пересчёт всей вкладки (на телефоне почти секунда).
+      parent.querySelectorAll('.hud-tab-content').forEach(c => { if (c.id !== tab.dataset.target) c.classList.toggle('active', false); });
       помнитьВкладку(parent, прежняя);
       tab.classList.toggle('active', true);
       if (tab.hasAttribute('role')) { tab.setAttribute('aria-selected', 'true'); tab.tabIndex = 0; }
@@ -970,34 +971,14 @@ export function initGlobalEvents(ctx) {
       // Значок привёл сюда: вопрос может лежать ниже края вкладки.
       clearTimeout(parent.__hudQuestionTimer);
       if (target && !tab.dataset.hudRestoring && tab.dataset.hudQuestion !== undefined) {
-        // Свежесобранная вкладка за это время может смениться: ищем уже в ней.
-        const id = target.id;
-        const номер = Number(tab.dataset.hudQuestion) || 0;
-        parent.__hudQuestionTimer = setTimeout(() => {
-          const вкладка = parent.querySelector('#' + CSS.escape(id));
-          if (!вкладка?.isConnected || !вкладка.classList.contains('active')) return;
-          const цели = вопросыВкладки(вкладка);
-          if (!цели.length) return;
-          const цель = цели[номер % цели.length];
-          if (!цель) return;
-          // Рамка — вокруг всей записи (чьё доверие, от кого приглашение), а не одной кнопки.
-          const блок = цель.closest('.hud-zone, .hud-v-trust > .hud-v-card, .hud-tst-row, .hud-invite, .hud-vp-engr, .hud-vp-seal, .hud-vp-plane, .hud-note-card') || цель.closest('.hud-tst') || цель;
-          развернутьДо(блок, вкладка, parent);
-          // Прошлый свет гасим до замера: иначе новая рамка взяла бы цвет ещё не угасшей.
-          for (const x of [блок, ...parent.querySelectorAll('.hud-attn-focus')]) погаситьСвет(x);
-          // У записи бывает своя тень: она остаётся под светом, а не пропадает и не возвращается рывком.
-          const своя = getComputedStyle(блок).boxShadow;
-          блок.classList.add('hud-attn-focus');
-          доиграть(блок);
-          // Свет вокруг записи один раз разгорается, ровно горит и тает сам, без щелчка в конце.
-          // Гаснуть посередине ему нельзя: вторая вспышка читалась как моргание.
-          if (!меньшеДвижения() && блок.animate) {
-            const вид = getComputedStyle(блок), горит = { outlineColor: вид.outlineColor, boxShadow: !своя || своя === 'none' ? вид.boxShadow : своя + ', ' + вид.boxShadow }, погас = { outlineColor: 'transparent', boxShadow: своя || 'none' };
-            блок.__hudFocusAnim = блок.animate([{ ...погас, easing: 'ease-out' }, { ...горит, offset: .1 }, { ...горит, offset: .7, easing: 'ease-in-out' }, погас], { duration: 3800, fill: 'forwards' });
-          }
-          блок.__hudFocusTimer = setTimeout(() => погаситьСвет(блок), 3850);
-          показатьБлокВопроса(блок, вкладка, цель);
-        }, 350);
+        // Сразу, в этом же нажатии: вкладка появляется уже на вопросе. Раньше переход ждал 350 мс,
+        // и на телефоне игрок больше секунды смотрел на верх новой вкладки.
+        const id = target.id, номер = Number(tab.dataset.hudQuestion) || 0;
+        const перейти = () => { const в = parent.querySelector('#' + CSS.escape(id)); return в?.isConnected && в.classList.contains('active') ? кВопросу(в, номер, parent) : null; };
+        const переход = перейти();
+        // Свежесобранную вкладку могли тут же пересобрать, а вопрос — дорисовать позже: ищем ещё раз.
+        // Игрок уже ответил или листает сам (сигнал) — запись пропала из-за него, никуда не ведём.
+        parent.__hudQuestionTimer = setTimeout(() => { if (!переход || (!переход.запись.isConnected && !переход.игрок.aborted)) перейти(); }, 350);
       }
       return;
     }
@@ -3085,7 +3066,8 @@ function доиграть(узел) {
 function погаситьСвет(запись) {
   clearTimeout(запись.__hudFocusTimer);
   запись.classList.remove('hud-attn-focus');
-  доиграть(запись);
+  // В скрытой вкладке доигрывать нечего, а getAnimations там пересчитывает её всю: на телефоне это целая секунда.
+  if (запись.closest('.hud-tab-content.active')) доиграть(запись);
   запись.__hudFocusAnim?.cancel();
   запись.__hudFocusAnim = null;
 }
@@ -3131,7 +3113,10 @@ function виденЦеликом(блок) {
   }
   return р.height > 0 && р.top >= верх + 4 && р.bottom <= низ - 4;
 }
+// Удержание прошлой записи: новый переход его гасит, иначе оно тянуло экран назад, к прежнему вопросу.
+let прошлыйПереход = null;
 function показатьБлокВопроса(блок, вкладка, цель = блок) {
+  прошлыйПереход?.abort();
   const встать = () => {
     // Вопрос и так перед глазами — экран не двигаем.
     if (виденЦеликом(блок) && !блок.closest('.is-capped-x')) return;
@@ -3149,11 +3134,80 @@ function показатьБлокВопроса(блок, вкладка, цел
     }
   };
   встать();
-  // Раскрывашка и высота вкладки ещё едут: встаём точно, когда доехали, — если игрок сам не начал листать.
-  const игрок = new AbortController();
+  // Раскрывашка, списки и картинки ещё меняют высоту: держим запись на том же месте, пока игрок сам не листает.
+  const игрок = прошлыйПереход = new AbortController();
   for (const с of ['wheel', 'touchstart', 'pointerdown', 'keydown']) document.addEventListener(с, () => игрок.abort(), { once: true, passive: true, capture: true, signal: игрок.signal });
-  // Второй раз — для медленного телефона: картинки и высота вкладки доезжают позже.
-  for (const мс of [480, 1100]) setTimeout(() => { if (!игрок.signal.aborted && блок.isConnected && вкладка.classList.contains('active')) встать(); if (мс > 1000) игрок.abort(); }, мс);
+  const наМесте = () => !игрок.signal.aborted && блок.isConnected && вкладка.classList.contains('active');
+  let окно = блок.parentElement;
+  while (окно && окно.id !== 'chat' && !(/(auto|scroll)/.test(getComputedStyle(окно).overflowY) && окно.scrollHeight > окно.clientHeight + 1)) окно = окно.parentElement;
+  // Две прокрутки: окно вкладки и лента чата. Сдвиг каждой возвращаем ей же: выше в ленте могут
+  // достраиваться старые карточки, а Safari сам место не держит.
+  const лента = окно && окно.id !== 'chat' ? блок.closest('#chat') : null;
+  const замерить = () => { const верх = блок.getBoundingClientRect().top, край = лента ? окно.getBoundingClientRect().top : 0; return [верх - край, край]; };
+  let где = замерить();
+  // Пока карточка или вкладка растёт, листать бывает ещё некуда. Подросла — ставим запись в кадр сразу, а не в конце.
+  const рост = () => [окно, лента].map(о => (о ? о.scrollHeight + ':' + о.clientHeight : '')).join();
+  let размер = рост();
+  const вернуть = () => {
+    if (!наМесте()) return;
+    const [внутри, край] = замерить(), вОкне = внутри - где[0], вЛенте = край - где[1];
+    const сейчас = рост(), подросло = сейчас !== размер;
+    размер = сейчас;
+    if (Math.abs(вОкне) < 1 && Math.abs(вЛенте) < 1 && !подросло) return;
+    if (окно && Math.abs(вОкне) >= 1) окно.scrollTop += вОкне;
+    if (Math.abs(вЛенте) >= 1) лента.scrollTop += вЛенте;
+    встать();
+    где = замерить();
+  };
+  // Каждый кадр до отрисовки: сдвиг снимаем раньше, чем его увидят, — вставили блок, доехала раскрывашка.
+  // Кадры считаем вместе со временем: пока медленный телефон стоит, часы идут, а держать ещё надо.
+  const до = performance.now() + 1100;
+  let кадров = 0;
+  const кадр = () => {
+    if (игрок.signal.aborted) return;
+    вернуть();
+    if (++кадров < 12 || performance.now() < до) { requestAnimationFrame(кадр); return; }
+    if (наМесте()) встать();
+    игрок.abort();
+  };
+  // Не держим в памяти карточку, которую уже могли убрать.
+  игрок.signal.addEventListener('abort', () => { if (прошлыйПереход === игрок) прошлыйПереход = null; }, { once: true });
+  requestAnimationFrame(кадр);
+  // Раскладка широкой карточки меняет высоты уже после этого — её ловит наблюдатель размера, в том же кадре.
+  if (typeof ResizeObserver !== 'undefined') {
+    const держать = new ResizeObserver(вернуть);
+    // Окно прокрутки бывает постоянной высоты: растёт не оно, а то, что в нём лежит. То же с лентой: растут сообщения.
+    for (const у of new Set([вкладка, ...вкладка.children, ...(окно ? окно.children : []), ...(лента ? лента.children : [])])) держать.observe(у);
+    игрок.signal.addEventListener('abort', () => держать.disconnect(), { once: true });
+  }
+  return игрок.signal;
+}
+// Вопрос вкладки по номеру: развернуть до него, осветить всю запись и поставить её в кадр. → { запись, игрок: сигнал «игрок взялся сам» } или null.
+function кВопросу(вкладка, номер, корень) {
+  const цели = вопросыВкладки(вкладка);
+  if (!цели.length) return null;
+  const цель = цели[номер % цели.length];
+  if (!цель) return null;
+  // Рамка — вокруг всей записи (чьё доверие, от кого приглашение), а не одной кнопки.
+  const блок = цель.closest('.hud-zone, .hud-v-trust > .hud-v-card, .hud-tst-row, .hud-invite, .hud-vp-engr, .hud-vp-seal, .hud-vp-plane, .hud-note-card') || цель.closest('.hud-tst') || цель;
+  // Свёрнутую карточку открыл сам колокольчик: раскрытие доводим до конца, иначе листать ещё некуда.
+  for (const а of корень.getAnimations?.() || []) if (а.transitionProperty) а.finish();
+  развернутьДо(блок, вкладка, корень);
+  // Прошлый свет гасим до замера: иначе новая рамка взяла бы цвет ещё не угасшей.
+  for (const x of корень.querySelectorAll('.hud-attn-focus')) погаситьСвет(x);
+  // У записи бывает своя тень: она остаётся под светом, а не пропадает и не возвращается рывком.
+  const своя = getComputedStyle(блок).boxShadow;
+  блок.classList.add('hud-attn-focus');
+  доиграть(блок);
+  // Свет вокруг записи один раз разгорается, ровно горит и тает сам, без щелчка в конце.
+  // Гаснуть посередине ему нельзя: вторая вспышка читалась как моргание.
+  if (!меньшеДвижения() && блок.animate) {
+    const вид = getComputedStyle(блок), горит = { outlineColor: вид.outlineColor, boxShadow: !своя || своя === 'none' ? вид.boxShadow : своя + ', ' + вид.boxShadow }, погас = { outlineColor: 'transparent', boxShadow: своя || 'none' };
+    блок.__hudFocusAnim = блок.animate([{ ...погас, easing: 'ease-out' }, { ...горит, offset: .1 }, { ...горит, offset: .7, easing: 'ease-in-out' }, погас], { duration: 3800, fill: 'forwards' });
+  }
+  блок.__hudFocusTimer = setTimeout(() => погаситьСвет(блок), 3850);
+  const игрок = показатьБлокВопроса(блок, вкладка, цель);
+  return { запись: блок, игрок };
 }
 // Кнопка честно пишет, сколько скрыто и сколько всего: «Ещё 9 из 12»;
 // раскрыто — «Свернуть 9». Стрелка поворачивается вместе со списком.
@@ -3522,12 +3576,16 @@ if (typeof MutationObserver !== 'undefined') new MutationObserver((записи)
     if (у.querySelector(ЧАСТИ_КАРТОЧКИ)) { следить(у); ужатьПозже(120, у); }
   }
 })).observe(document.body, { childList: true, subtree: true });
+// Раскрыли что-то внутри вкладки — меряем только её. Замер всей карточки заставлял браузер
+// верстать и скрытые «тёплые» вкладки: на телефоне это целая секунда на каждое раскрытие.
+const гдеРаскрыли = (у) => (у.matches('.hud-tab') ? у : у.closest('.hud-tab-content') || у.closest('.hud-os-card'));
 document.addEventListener('click', (e) => {
   const т = e.target.closest && e.target.closest('.hud-tab, .hud-kid-tab, .hud-kid-chip, summary, .hud-toggle-input, .hud-cask-radio, label');
-  if (т) ужатьПозже(80, т.closest('.hud-os-card') ? т : null);
+  // Колокольчик лежит в шапке-label, но карточку не раскрывает: вкладку, куда он ведёт, меряет её собственное нажатие.
+  if (т && !e.target.closest('.hud-os-attn')) ужатьПозже(80, гдеРаскрыли(т));
 }, true);
 // toggle у <details> Таверны (настройки, панели) к карточкам отношения не имеет.
-document.addEventListener('toggle', (e) => { const к = e.target && e.target.closest && e.target.closest('.hud-os-card'); if (к) ужатьПозже(60, к); }, true);
+document.addEventListener('toggle', (e) => { const к = e.target && e.target.closest && гдеРаскрыли(e.target); if (к) ужатьПозже(60, к); }, true);
 if (typeof window.addEventListener === 'function') window.addEventListener('resize', () => ужатьПозже(200));
 // Долистал до конца — затухание у края убираем.
 document.addEventListener('scroll', (e) => {

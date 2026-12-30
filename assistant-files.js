@@ -4,8 +4,8 @@
 // чате — только его имя и адрес: сам чат от картинок не тяжелеет. Картинка уходит модели
 // картинкой, всё прочее — текстом, целиком.
 
-import { т } from './i18n.js?v=23.91.37-omega.1';
-import { новыйId } from './assistant-log.js?v=23.91.37-omega.1';
+import { т } from './i18n.js?v=23.91.38-omega.1';
+import { новыйId } from './assistant-log.js?v=23.91.38-omega.1';
 
 // Больше провайдеры всё равно ужимают сами, а запрос становится неподъёмным.
 const СТОРОНА = 2048;
@@ -108,12 +108,15 @@ export async function взять(ф) {
   return { id: новыйId(), имя, вид: 'текст', размер: текст.length, расширение: 'txt', данные: текст };
 }
 
+/** Оформление из чата, выбранное образцом: { номер, кто, код } → черновик вложения. */
+export const образец = ({ номер, код }) => ({ id: новыйId(), имя: `${т('Образец из №')}${номер}`, вид: 'текст', размер: код.length, расширение: 'txt', данные: код, образец: номер });
+
 /** Черновик — в файлы Таверны. → то, что останется в чате: { id, имя, вид, размер, url }. */
 export async function сохранить(ч) {
   const base64 = ч.вид === 'картинка' ? ч.данные.split(',')[1] : вBase64(new TextEncoder().encode(ч.данные));
   const url = await наСервер(`hud-as-${ч.id}-${Math.random().toString(36).slice(2, 8)}.${ч.расширение}`, base64);
   кэш.set(url, ч.данные);
-  return { id: ч.id, имя: ч.имя, вид: ч.вид, размер: ч.размер, url };
+  return { id: ч.id, имя: ч.имя, вид: ч.вид, размер: ч.размер, url, ...(Number.isInteger(ч.образец) ? { образец: ч.образец } : {}) };
 }
 
 /** Содержимое вложения: картинка — data:-адресом, файл — текстом. null — его больше нет. */
@@ -142,6 +145,10 @@ export async function дляЗапроса(вопросы) {
       const данные = await прочитать(ф);
       const где = в.сейчас ? 'attached to the question' : `attached earlier, to: ${String(в.q || '').replace(/\s+/g, ' ').slice(0, 120)}`;
       const имя = String(ф.имя || '').replace(/[<>"&\n]/g, ' ');
+      if (Number.isInteger(ф.образец) && данные !== null) {
+        блоки.push(`<design_sample message="${ф.образец}" when="${где.replace(/["<>]/g, ' ')}">\n${данные}\n</design_sample>\nA styled block from message #${ф.образец} of the chat: the player wants a block like this one. Repeat its construction and look (layout, colours, shapes, fonts, how it opens and switches), and fill it with what the player asks for now; give the classes and radio names a prefix of their own. Its words belong to that old message.`);
+        continue;
+      }
       if (данные === null) блоки.push(`<attached_file name="${имя}" when="${где.replace(/["<>]/g, ' ')}">The file is gone.</attached_file>`);
       else if (ф.вид === 'картинка') { картинки.push({ url: данные, подпись: `Picture ${картинки.length + 1}: ${имя} (${где})` }); блоки.push(`<attached_picture number="${картинки.length}" name="${имя}" when="${где.replace(/["<>]/g, ' ')}"/>`); }
       else блоки.push(`<attached_file name="${имя}" when="${где.replace(/["<>]/g, ' ')}">\n${данные}\n</attached_file>`);

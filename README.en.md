@@ -779,8 +779,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-Test branch `omegaverse` — **23.91.37-omega.1**
+Test branch `omegaverse` — **23.91.38-omega.1**
 
+- 🎨 The assistant draws designs for the chat: letters, posters, diary pages. A “Show” button under the code, blocks inserted in full, a sample from the chat under the paperclip. The bell takes you to the question at once, and news about jubilees and balls has its own pictures.
 - 🗜 Unloading the chat: you decide how many of the latest HUDs to leave alone and how many previous versions to keep, and the model gets everything as usual. Playing on two devices is explained. In “Daily life” the weather hint knows clothes better.
 - 🎂 The assistant corrects a character's age and yours, and a fix in an older reply reaches the current HUD. It no longer freezes before a request on a long chat, and the bell frame does not blink.
 - 📔 Contempt in diaries is redrawn: a plum page turns yellow like bile, with its own drawing in every diary view. Long mood names are no longer cut off.

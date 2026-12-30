@@ -11,10 +11,10 @@
 // Старину (medieval, fantasy-medieval) эти украшения не трогают: у неё своё
 // платье (era-dress.css, era-medieval.css), поэтому и класс dw ей не ставим.
 
-import { старина } from '../era.js?v=23.91.37-omega.1';
-import { hudHashSeed } from '../utils.js?v=23.91.37-omega.1';
-import { ТЕМЫ_ЧАСТНЫЕ, ТЕМЫ_ОБЩИЕ, ТЕМЫ_ЗАПАСНЫЕ, гравюрыЕщё } from './decor-news.js?v=23.91.37-omega.1';
-import { сценаЯвления } from './decor-sky.js?v=23.91.37-omega.1';
+import { старина } from '../era.js?v=23.91.38-omega.1';
+import { hudHashSeed } from '../utils.js?v=23.91.38-omega.1';
+import { ТЕМЫ_ЧАСТНЫЕ, ТЕМЫ_ОБЩИЕ, ТЕМЫ_ЗАПАСНЫЕ, гравюрыЕщё } from './decor-news.js?v=23.91.38-omega.1';
+import { сценаЯвления } from './decor-sky.js?v=23.91.38-omega.1';
 
 /** Класс украшенного вида; в старине пусто — там всё остаётся как было. */
 export const украшен = () => (старина() ? '' : ' dw');
@@ -30,7 +30,7 @@ export function слова(перечень) {
     const сл = с.replace(/^=|\*$/g, '').replace(/_/g, ' ');
     return с.endsWith('*') ? сл : сл + (с[0] === '=' ? '' : /[а-я]/.test(сл) ? ОКОНЧАНИЕ : '(?:e?s)?') + '(?![a-zа-я])';
   }).join('|') + ')');
-  return { test: (текст) => rx.test(String(текст ?? '').toLowerCase().replace(/ё/g, 'е')) };
+  return { test: (текст) => rx.test(String(текст ?? '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ')) };
 }
 /**
  * Слова нет в словаре — рисунок из запасных: они подходят любому событию.
@@ -62,11 +62,11 @@ const ТЕМЫ = [
   ['корол* регент* принц принцесс* крепост* трон корон king queen royal crown throne palace castle', 'crown', 'Власти'],
   ['=выборы =выборов =выборам =выборах =выборами мэр =мэрия =мэрии =мэрию президент* министр* министерств* депутат* правительств* губернатор* парламент* election mayor president minister ministry government parliament governor', 'court', 'Власти'],
   ['корабл* барж =судно =судну =судна =мель =мели порт =море =моря =морю =морем морск* рыбак* причал* паром ship harbor harbour port sea ferry boat sailor fisherman портов* портовик* паромн* терминал верф* судостроит* гаван* dock terminal shipyard', 'ship', 'Порт'],
-  ['дтп авари* пробк =пробок =дорога =дороги =дорогу =дороге =дорогам =дорогах дорожн* машин трасс транспорт* мост метро автобус* трамва* road traffic bridge crash car subway bus tram highway', 'road', 'Дороги'],
+  ['дтп авари* пробк =пробок =дорога =дороги =дорогу =дороге =дорогам =дорогах дорожн* машин трасс транспорт* мост метро автобус* трамва* спорткар* road traffic bridge crash car subway bus tram highway', 'road', 'Дороги'],
   ['больниц* поликлиник* врач вирус* болезн* медиц* медик* здоровь* эпидеми* вакцин* hospital doctor virus health clinic disease epidemic vaccine', 'clinic', 'Здоровье'],
   ['банк банковск* бирж* деньг* =денег =цена =цены =цену =цен =ценой =ценах =ценам подорож* подешев* рубл* доллар* налог* бюджет* рынк =рынок bank price money tax market budget dollar stock =акции =акций =акциям =акциями =акциях фьючерс* инвестор* инвестиц* трейдер* аналитик* =аудит =аудита =аудиторы =аудиторов =совет_директоров =совета_директоров shares investor trader audit', 'money', 'Деньги'],
   ['концерт* фестивал* праздник* праздничн* =премьера =премьеры =премьеру театр* =кино кинотеатр* спектакл* ярмарк* concert festival premiere theater theatre movie cinema holiday', 'stage', 'Афиша'],
-  ['матч спорт* чемпион* турнир* футбол* хокке* олимпи* =сборная =сборной =сборную match sport champion* tournament football soccer hockey', 'sport', 'Спорт'],
+  ['матч спорт спортив* спортсмен* спортзал* спортклуб* спорткомплекс* спортшкол* спортплощадк* спортцентр* чемпион* турнир* футбол* хокке* олимпи* =сборная =сборной =сборную match sport champion* tournament football soccer hockey', 'sport', 'Спорт'],
   ...ТЕМЫ_ОБЩИЕ,
   ['ремонт* строит* стройк* =строек construct* repair* renovation', 'crane', 'Стройка'],
   ['=дом =дома =дому =домом =доме =домов =домам =домами =домах жиль жильц* жилищ* квартир* =жк house apartment housing', 'houses', 'Жильё'],

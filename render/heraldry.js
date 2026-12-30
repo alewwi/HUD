@@ -13,11 +13,11 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { сохранитьМету } from '../chat-save.js?v=23.91.37-omega.1';
-import { escapeHtml } from '../utils.js?v=23.91.37-omega.1';
-import { settings } from '../settings.js?v=23.91.37-omega.1';
-import { старина } from '../era.js?v=23.91.37-omega.1';
-import { примерМета } from '../sample-meta.js?v=23.91.37-omega.1';
+import { сохранитьМету } from '../chat-save.js?v=23.91.38-omega.1';
+import { escapeHtml } from '../utils.js?v=23.91.38-omega.1';
+import { settings } from '../settings.js?v=23.91.38-omega.1';
+import { старина } from '../era.js?v=23.91.38-omega.1';
+import { примерМета } from '../sample-meta.js?v=23.91.38-omega.1';
 
 const КЛЮЧ = 'tavernosHudArms';
 export const гербыВкл = () => старина() && settings.heraldry !== false;
@@ -185,7 +185,7 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
     if (!кнопка) return;
     e.preventDefault(); e.stopPropagation();
     if (кнопка.closest('.hud-custom-preview-body')) return;
-    import('./heraldry-edit.js?v=23.91.37-omega.1').then(м => м.открытьГерб(кнопка.dataset.hudArms, кнопка.dataset.role || ''))
+    import('./heraldry-edit.js?v=23.91.38-omega.1').then(м => м.открытьГерб(кнопка.dataset.hudArms, кнопка.dataset.role || ''))
       .catch(err => console.error('[TavernOS HUD] окно герба не загрузилось:', err));
   }, true);
 }
