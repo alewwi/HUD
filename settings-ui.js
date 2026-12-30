@@ -5,60 +5,60 @@
 // грузится через import() в конце запуска (загрузитьПанельНастроек): для
 // первой отрисовки чата она не нужна.
 
-import { разметкаПревью, подключитьПревью } from './size-preview.js?v=23.91.36-omega.1';
-import { показатьЧтоНового } from './whats-new.js?v=23.91.36-omega.1';
-import { разметкаРаздела, подключитьРазделыПанели } from './settings-sections.js?v=23.91.36-omega.1';
-import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.91.36-omega.1';
-import { разметкаЧастоты, привязатьЧастоту, разметкаВнеСцены, привязатьВнеСцены } from './cues-settings.js?v=23.91.36-omega.1';
-import { разметкаОтключений, привязатьОтключения } from './home-cutoffs-settings.js?v=23.91.36-omega.1';
-import { показатьГайд } from './guide.js?v=23.91.36-omega.1';
-import { наборАватарок, общееФотоЧужое, settings, defaultSettings, безЭффектов, ЖЕЛЕЗО } from './settings.js?v=23.91.36-omega.1';
-import { экранВHUDНастройка, задатьЭкранВHUD, сверитьЭкранPhoneST } from './phone-st-link.js?v=23.91.36-omega.1';
-import { режимФото, ктоРисует, найденныеРасширения, обновитьКнопкиФото } from './photo-engine.js?v=23.91.36-omega.1';
-import { присмотретьсяЗаново } from './no-fx.js?v=23.91.36-omega.1';
-import { обновитьДружелюбие } from './settings-friendly.js?v=23.91.36-omega.1';
-import { омегаверсВкл, выборЧата, задатьВыборЧата, чатОткрыт } from './omega-chat.js?v=23.91.36-omega.1';
-import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.91.36-omega.1';
-import { собратьФайл, разобратьФайл, применитьНастройки, служебныйКлюч } from './settings-file.js?v=23.91.36-omega.1';
-import * as История from './settings-history.js?v=23.91.36-omega.1';
-import { убрать as убратьКопиюЗаписей, записиИстории, стеретьЗаписиИстории } from './hud-backup.js?v=23.91.36-omega.1';
-import { убрать as убратьКопиюРазговоров } from './assistant-backup.js?v=23.91.36-omega.1';
-import { видБлока } from './render/views.js?v=23.91.36-omega.1';
-import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.91.36-omega.1';
-import { адресДляCss, escapeHtml } from './utils.js?v=23.91.36-omega.1';
-import { подписьТокенов, следитьЗаДлинойТаверны } from './render/token-note.js?v=23.91.36-omega.1';
-import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.91.36-omega.1';
-import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, чатыСМеткамиВСвайпах, убратьФайлыРазгрузки, перерисоватьСообщения } from './offload.js?v=23.91.36-omega.1';
-import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.91.36-omega.1';
-import { разметкаСвоихВторичных, подключитьСвоиВторичные } from './omega-kinds.js?v=23.91.36-omega.1';
-import { убратьМетку } from './hud-erase.js?v=23.91.36-omega.1';
-import { убратьЛетопись } from './chronicle-store.js?v=23.91.36-omega.1';
-import { включитьПереводчик, загрузитьАнглийский, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.91.36-omega.1';
+import { разметкаПревью, подключитьПревью } from './size-preview.js?v=23.91.37-omega.1';
+import { показатьЧтоНового } from './whats-new.js?v=23.91.37-omega.1';
+import { разметкаРаздела, подключитьРазделыПанели } from './settings-sections.js?v=23.91.37-omega.1';
+import { разметкаСтупеней, привязатьСтупени } from './trust-stages-settings.js?v=23.91.37-omega.1';
+import { разметкаЧастоты, привязатьЧастоту, разметкаВнеСцены, привязатьВнеСцены } from './cues-settings.js?v=23.91.37-omega.1';
+import { разметкаОтключений, привязатьОтключения } from './home-cutoffs-settings.js?v=23.91.37-omega.1';
+import { показатьГайд } from './guide.js?v=23.91.37-omega.1';
+import { наборАватарок, общееФотоЧужое, settings, defaultSettings, безЭффектов, ЖЕЛЕЗО } from './settings.js?v=23.91.37-omega.1';
+import { экранВHUDНастройка, задатьЭкранВHUD, сверитьЭкранPhoneST } from './phone-st-link.js?v=23.91.37-omega.1';
+import { режимФото, ктоРисует, найденныеРасширения, обновитьКнопкиФото } from './photo-engine.js?v=23.91.37-omega.1';
+import { присмотретьсяЗаново } from './no-fx.js?v=23.91.37-omega.1';
+import { обновитьДружелюбие } from './settings-friendly.js?v=23.91.37-omega.1';
+import { омегаверсВкл, выборЧата, задатьВыборЧата, чатОткрыт } from './omega-chat.js?v=23.91.37-omega.1';
+import { старина, основаЭпохи, эпоха, отметитьЭпоху, фэнтези, магия, естьТелефоны, база, присутствиеМагии, магияВМире, видМагииВМире, технологии, собратьЭпоху, ПРИСУТСТВИЕ } from './era.js?v=23.91.37-omega.1';
+import { собратьФайл, разобратьФайл, применитьНастройки, служебныйКлюч } from './settings-file.js?v=23.91.37-omega.1';
+import * as История from './settings-history.js?v=23.91.37-omega.1';
+import { убрать as убратьКопиюЗаписей, записиИстории, стеретьЗаписиИстории } from './hud-backup.js?v=23.91.37-omega.1';
+import { убрать as убратьКопиюРазговоров } from './assistant-backup.js?v=23.91.37-omega.1';
+import { видБлока } from './render/views.js?v=23.91.37-omega.1';
+import { ГАЛКИ_АВАТАРОК, отразитьАватарки } from './render/phone-settings.js?v=23.91.37-omega.1';
+import { адресДляCss, escapeHtml } from './utils.js?v=23.91.37-omega.1';
+import { подписьТокенов, следитьЗаДлинойТаверны } from './render/token-note.js?v=23.91.37-omega.1';
+import { вычиститьHUDИзСообщения } from './hud-block.js?v=23.91.37-omega.1';
+import { разгрузитьЧат, вернутьHUDВЧат, оценитьРазгрузку, ключиВЧате, чатыСМетками, чатыСМеткамиВСвайпах, убратьФайлыРазгрузки, перерисоватьСообщения, оценитьВерсии, удалитьВерсии, унестиВерсии, обновитьКнопкиВерсий, безФайла } from './offload.js?v=23.91.37-omega.1';
+import { разметкаГлубокой, разметкаСвоихСтатов, подключитьРазделы, разметкаСжатия, разметкаРазмеров, разметкаВыбораСводки } from './settings-deep.js?v=23.91.37-omega.1';
+import { разметкаСвоихВторичных, подключитьСвоиВторичные } from './omega-kinds.js?v=23.91.37-omega.1';
+import { убратьМетку } from './hud-erase.js?v=23.91.37-omega.1';
+import { убратьЛетопись } from './chronicle-store.js?v=23.91.37-omega.1';
+import { включитьПереводчик, загрузитьАнглийский, т, английский, кодЯзыка, языкиМеню, файлПеревода, загрузитьФайлПеревода, убратьФайлПеревода } from './i18n.js?v=23.91.37-omega.1';
 
 // Пункты меню языка: русский, английский, собранные из таблиц и свой файл.
 const optionЯзыков = () => языкиМеню().map(я => `<option value="${escapeHtml(я.code)}" ${кодЯзыка() === я.code ? 'selected' : ''}>${escapeHtml(я.name)}</option>`).join('');
-import { уверены } from './confirm-erase.js?v=23.91.36-omega.1';
-import { редакторПромпта } from './render/assistant-prompt-edit.js?v=23.91.36-omega.1';
-import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.91.36-omega.1';
-import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.91.36-omega.1';
-import { cacheUsage, clearCache } from './history-analyzer.js?v=23.91.36-omega.1';
-import { clearReactions, вернутьКарточку } from './events.js?v=23.91.36-omega.1';
-import { проверитьФайлыФото, очиститьФото, встроитьФото } from './avatar-storage.js?v=23.91.36-omega.1';
-import { выбратьАватарку } from './avatar-crop.js?v=23.91.36-omega.1';
-import { invalidateAvatarCache, refreshAvatarFaces, назначитьПортрет, данныеПортрета, закрепитьИмена, фотоИзТаверны } from './avatars.js?v=23.91.36-omega.1';
-import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.91.36-omega.1';
-import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.91.36-omega.1';
-import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.91.36-omega.1';
-import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.91.36-omega.1';
-import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.91.36-omega.1';
-import { меткаШапки } from './render/topbar-icons.js?v=23.91.36-omega.1';
-import { обновитьПереводКарточек } from './translate-guard.js?v=23.91.36-omega.1';
-import { разметкаВидаЧатов, видЧатаПриСмене, видБезПравки, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.91.36-omega.1';
-import { разметкаВерха, разметкаБыстрогоСтарта, разметкаМодели, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.91.36-omega.1';
-import { перевестиДружелюбие } from './settings-friendly.js?v=23.91.36-omega.1';
-import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.91.36-omega.1';
-import { ПОЛЯ_КОНТЕКСТА_ПО_УМОЛЧАНИЮ } from './history-context.js?v=23.91.36-omega.1';
-import { сохранитьЧат } from './chat-save.js?v=23.91.36-omega.1';
+import { уверены } from './confirm-erase.js?v=23.91.37-omega.1';
+import { редакторПромпта } from './render/assistant-prompt-edit.js?v=23.91.37-omega.1';
+import { ПРАВИЛА_МУЗЫКИ } from './render/music.js?v=23.91.37-omega.1';
+import { ЯЗЫКИ_ПЕСЕН } from './render/music-lib.js?v=23.91.37-omega.1';
+import { cacheUsage, clearCache } from './history-analyzer.js?v=23.91.37-omega.1';
+import { clearReactions, вернутьКарточку } from './events.js?v=23.91.37-omega.1';
+import { проверитьФайлыФото, очиститьФото, встроитьФото } from './avatar-storage.js?v=23.91.37-omega.1';
+import { выбратьАватарку } from './avatar-crop.js?v=23.91.37-omega.1';
+import { invalidateAvatarCache, refreshAvatarFaces, назначитьПортрет, данныеПортрета, закрепитьИмена, фотоИзТаверны } from './avatars.js?v=23.91.37-omega.1';
+import { attachHelpMarks, removeHelpMarks } from './help.js?v=23.91.37-omega.1';
+import { применитьПравкуCSSТаверны } from './st-css-fix.js?v=23.91.37-omega.1';
+import { применитьЗаслонкуТемы } from './theme-shield.js?v=23.91.37-omega.1';
+import { подключитьMemoryBooks, отключитьMemoryBooks, состояниеСвязи } from './memorybooks-link.js?v=23.91.37-omega.1';
+import { оформитьСводки, вернутьСводкиТекстом } from './render/summary-card.js?v=23.91.37-omega.1';
+import { меткаШапки } from './render/topbar-icons.js?v=23.91.37-omega.1';
+import { обновитьПереводКарточек } from './translate-guard.js?v=23.91.37-omega.1';
+import { разметкаВидаЧатов, видЧатаПриСмене, видБезПравки, обновитьПанель as обновитьВидыЧатов } from './chat-looks.js?v=23.91.37-omega.1';
+import { разметкаВерха, разметкаБыстрогоСтарта, разметкаМодели, подключитьЛёгкость, обновитьМодель } from './settings-easy.js?v=23.91.37-omega.1';
+import { перевестиДружелюбие } from './settings-friendly.js?v=23.91.37-omega.1';
+import { разметкаПлиток, разметкаЖалоб } from './settings-friendly.js?v=23.91.37-omega.1';
+import { ПОЛЯ_КОНТЕКСТА_ПО_УМОЛЧАНИЮ } from './history-context.js?v=23.91.37-omega.1';
+import { сохранитьЧат } from './chat-save.js?v=23.91.37-omega.1';
 
 const ПОЛЯ_КОНТЕКСТА_ИСТОРИИ = [
   ['sc.Dt', 'Дата'], ['sc.T', 'Время'], ['sc.Wt', 'Погода'], ['sc.At', 'Атмосфера'], ['sc.Md', 'Настроение сцены'],
@@ -868,14 +868,28 @@ export function addSettingsUI() {
         `)}
 
         ${подгруппа('🗜 Разгрузить чат', `
-          ${заметка('Таверна при каждом сохранении переписывает файл чата целиком. В длинном чате бо́льшая часть файла — полные блоки HUD: в старых ответах, в каждом свайпе и в копиях сообщений, которые ведут другие расширения. «Разгрузить» уносит их в отдельные файлы Таверны, а на месте блока оставляет сводку хода. Последние 40 сообщений и свайпы двух последних не трогаются.')}
+          ${заметка('Таверна при каждом сохранении переписывает файл чата целиком. В длинном чате бо́льшая часть файла — полные блоки HUD: в старых ответах, в каждом свайпе и в копиях сообщений, которые ведут другие расширения. «Разгрузить» уносит их в отдельные файлы Таверны, а на месте блока оставляет сводку хода.')}
           ${заметка('Ничего не теряется: модель и так получает старые HUD сводками, быт, архив и списки из прошлых ходов читают полные блоки из файла, свайп на выгруженный вариант возвращает его HUD сам, а у сводки в ленте есть кнопка «вернуть полный HUD». «Вернуть всё» ставит блоки обратно во весь чат.')}
-          <div class="hud-set-apps" style="align-items:center;">
-            <span id="hud-offload-usage" style="font-size:12px; opacity:.78;">откройте чат</span>
-          </div>
+          ${заметка('Чем меньше число ниже, тем легче чат и тем меньше карточек остаётся в ленте. У выгруженного ответа вместо карточки стоит сводка: чтобы поправить его HUD, перегенерировать или написать с его телефона, сначала верните HUD кнопкой на сводке. Модели это не мешает: последний HUD она получает целиком, HUD берёт его из файла.')}
+          <label class="hud-set-check" title="У стольких последних сообщений кнопка «Разгрузить» оставит HUD в чате, а их карточки — в ленте. Ваши сообщения тоже считаются. Предела сверху нет. 0 — выгрузить все, даже последний HUD. Варианты ответа, которые вы пролистнули, уезжают отовсюду, кроме двух последних сообщений.">🗜 Не трогать последних сообщений: ${число('hud-offload-keep', 0, '', settings.offloadKeep ?? 40, 72)}</label>
+          <div id="hud-offload-usage" role="status" style="font-size:13px; line-height:1.5; margin:8px 0;">откройте чат</div>
           <div class="hud-set-apps">
             <button type="button" id="hud-offload-run" class="hud-theme-act" title="Унести полные HUD старых ходов и неактивных свайпов в файлы Таверны">🗜 Разгрузить</button>
             <button type="button" id="hud-offload-back" class="hud-theme-act" title="Поставить выгруженные HUD обратно во все сообщения чата">↩ Вернуть всё</button>
+          </div>
+          ${заметка('<b>📱 Играете на двух устройствах или синхронизируете чаты?</b><br>В самом чате после разгрузки остаются только сводки. Полные HUD лежат отдельно: в папке пользователя Таверны, в user/files, файлы hud-offload-…json. Одного файла чата другому устройству мало. <ul class="hud-set-cases"><li><b>Работает:</b> Таверна одна, а с телефона вы открываете её по сети. Файлы общие, делать ничего не нужно.</li><li><b>Работает, если копируется и user/files:</b> например, вы синхронизируете папку пользователя целиком. Дождитесь конца синхронизации, прежде чем разгружать чаты того же персонажа на другом устройстве: иначе один файл может заменить другой, и часть HUD пропадёт.</li><li><b>Не работает:</b> копируются только чаты. На другом устройстве вместо карточек будут сводки, и модель тоже получит только их. Добавьте в синхронизацию папку user/files или перед переносом нажмите «Вернуть всё» и не разгружайте этот чат.</li></ul> <b>Уже остались одни сводки?</b> Скопируйте файлы hud-offload-…json с того устройства, где чат разгружали, и обновите страницу. Если на этом устройстве есть файл с таким же именем, не заменяйте его: в нём могут быть другие HUD. Тогда на том устройстве нажмите «Вернуть всё» и перенесите сам чат.')}
+        `)}
+
+        ${подгруппа('↶ Прошлые версии HUD', `
+          ${заметка('Перед каждой правкой и перегенерацией HUD сохраняет прежний вариант, чтобы его можно было вернуть кнопкой «↶» на карточке. Каждая такая копия — целый HUD, и в чате, где HUD часто правят, они занимают до половины файла.')}
+          ${заметка('«Унести в файл» — чат становится легче, а «↶» работает как раньше: копии лежат в отдельных файлах Таверны. «Удалить» — убрать их насовсем: вернуть прежний HUD у этих ответов будет нельзя. «Вернуть всё» в «Разгрузить чат» ставит унесённые копии обратно в чат.')}
+          <label class="hud-set-check" title="Столько прошлых версий остаётся за кнопкой «↶». Когда их становится больше, при новой правке уходит самая старая. Предела сверху нет. 0 — не хранить: отменить правку кнопкой «↶» будет нельзя. Если уменьшить число, лишние копии уйдут при следующей правке ответа, а сразу — кнопкой «Удалить…».">↶ Хранить копий у каждого ответа: ${число('hud-offload-ver-max', 0, '', settings.versionsMax ?? 10, 72)}</label>
+          <label class="hud-set-check" title="У последних ответов копии остаются в чате как есть: их ещё могут захотеть вернуть. 0 — убирать у всех ответов.">↶ Не трогать последних ответов: ${число('hud-offload-ver-keep', 0, '', settings.versionsKeep, 72)}</label>
+          <label class="hud-set-check" title="0 — удаляются все. Любое другое число — у каждого ответа останется столько самых новых копий, а те, что старше, уйдут. На «Унести в файл» не влияет.">🧹 При удалении оставить копий у ответа: ${число('hud-offload-ver-leave', 0, '', settings.versionsLeave ?? 0, 72)}</label>
+          <div id="hud-offload-ver-usage" role="status" style="font-size:13px; line-height:1.5; margin:8px 0;">откройте чат</div>
+          <div class="hud-set-apps">
+            <button type="button" id="hud-offload-ver-run" class="hud-theme-act" title="Копии уедут в файлы Таверны, кнопка «↶» продолжит работать">🗜 Унести в файл</button>
+            <button type="button" id="hud-offload-ver-clean" class="hud-theme-act danger" title="Удалить копии насовсем. Перед этим HUD скажет, сколько их, и спросит">🧹 Удалить…</button>
           </div>
         `)}
 
@@ -994,29 +1008,40 @@ export function addSettingsUI() {
   // всем блокам чата со сводками, на каждой отрисовке настроек он ни к чему.
   const метаРазгрузки = document.getElementById('hud-offload-usage');
   const показатьРазгрузку = () => {
-    const ctx = window.SillyTavern?.getContext?.();
-    const чат = ctx && Array.isArray(ctx.chat) ? ctx.chat : null;
+    const чат = открытыйЧат();
     if (!метаРазгрузки) return;
-    if (!чат || !чат.length) { метаРазгрузки.textContent = 'откройте чат'; return; }
-    const { блоков, байт } = оценитьРазгрузку(чат);
+    if (!чат) { метаРазгрузки.textContent = 'откройте чат'; return; }
+    const { блоков, байт } = оценитьРазгрузку(чат, { оставить: settings.offloadKeep });
     const выгружено = ключиВЧате(чат).size;
-    // Части переводим по отдельности: склейка шаблоном словаря не найдётся.
-    const части = [];
-    if (блоков) части.push(т(`можно вынести блоков: ${блоков} · примерно ${(байт / 1048576).toFixed(байт > 1048576 ? 1 : 2)} МБ`));
-    else части.push(т('выносить нечего'));
-    if (выгружено) части.push(т(`уже в файле: ${выгружено}`));
-    метаРазгрузки.textContent = части.join(' · ');
+    // Строками, а не склейкой: каждую переводит обычный переводчик — и при смене языка на ходу.
+    const части = [блоков ? `Можно вынести блоков: ${блоков} · примерно ${(байт / 1048576).toFixed(байт > 1048576 ? 1 : 2)} МБ` : 'Выносить нечего'];
+    const потеряно = безФайла(чат);
+    if (выгружено > потеряно) части.push(`Уже в файле: ${выгружено - потеряно}`);
+    if (потеряно) части.push(`Нет в файлах Таверны: ${потеряно}. У этих ответов только сводка`);
+    метаРазгрузки.replaceChildren(...части.map(ч => Object.assign(document.createElement('div'), { textContent: ч })));
   };
+  // Пока набирают число, чат не пересчитываем на каждую цифру: план — проход по всем блокам.
+  let пересчётРазгрузки = 0;
+  const полеРазгрузки = document.getElementById('hud-offload-keep');
+  полеРазгрузки?.addEventListener('input', (e) => {
+    const v = Math.floor(Number(e.target.value));
+    if (e.target.value.trim() === '' || !Number.isFinite(v) || v < 0) return;   // пока набирают — прежнее число
+    settings.offloadKeep = v; основа.saveSettings();
+    clearTimeout(пересчётРазгрузки); пересчётРазгрузки = setTimeout(показатьРазгрузку, 250);
+  });
+  полеРазгрузки?.addEventListener('change', (e) => { e.target.value = settings.offloadKeep; });
   метаРазгрузки?.closest('details')?.addEventListener('toggle', (e) => { if (e.currentTarget.open) показатьРазгрузку(); });
   document.getElementById('hud-memory-back').addEventListener('click', (e) => { void основа.вернутьПамять(e.currentTarget); });
   document.getElementById('hud-offload-run').addEventListener('click', async (e) => {
     const кнопка = e.currentTarget;
     const ctx = window.SillyTavern?.getContext?.();
     if (!ctx || !Array.isArray(ctx.chat) || !ctx.chat.length) return основа.showHudToast('info', 'Чат не открыт', 'Откройте чат, который нужно разгрузить.');
+    // С маленьким числом под выгрузку попал бы и ответ, который ещё пишется.
+    if (основа.идётОтвет()) return основа.showHudToast('info', 'Подождите', 'Дождитесь конца ответа модели.');
     кнопка.disabled = true;
     метаРазгрузки.textContent = 'выношу…';
     try {
-      const { сообщений, блоков, байт, номера } = await разгрузитьЧат();
+      const { сообщений, блоков, байт, номера } = await разгрузитьЧат({ оставить: settings.offloadKeep });
       if (!блоков) основа.showHudToast('info', 'Выносить нечего', 'Старых HUD в этом чате нет — или они уже в файле.');
       else {
         if (!(await перерисоватьСообщения(номера)) && typeof ctx.reloadCurrentChat === 'function') await ctx.reloadCurrentChat();
@@ -1050,6 +1075,72 @@ export function addSettingsUI() {
       показатьРазгрузку();
     }
   });
+
+  // --- Прошлые версии «↶» (offload.js) ---------------------------------------
+  const метаВерсий = document.getElementById('hud-offload-ver-usage');
+  const полеВерсий = document.getElementById('hud-offload-ver-keep');
+  const кнопкиВерсий = ['hud-offload-ver-run', 'hud-offload-ver-clean'].map(id => document.getElementById(id));
+  const вМБ = (байт) => (байт / 1048576).toFixed(байт > 1048576 ? 1 : 2);
+  // Без открытого чата в ctx.chat лежит экран приветствия — это не чат.
+  const открытыйЧат = () => { const c = window.SillyTavern?.getContext?.(); return c && Array.isArray(c.chat) && c.chat.length && c.getCurrentChatId?.() ? c.chat : null; };
+  const показатьВерсии = () => {
+    if (!метаВерсий) return;
+    const чат = открытыйЧат();
+    if (!чат) { метаВерсий.textContent = 'откройте чат'; кнопкиВерсий.forEach(к => { к.disabled = false; }); return; }
+    const в = оценитьВерсии(чат, settings.versionsKeep, settings.versionsLeave);
+    const вФайле = в.версий + в.единственных + в.сохранится - в.вынести;
+    const части = [в.вынести ? `Лишних копий в чате: ${в.вынести} · примерно ${вМБ(в.байтВынести)} МБ` : 'Лишних копий в чате нет'];
+    if (вФайле) части.push(`Уже в файле: ${вФайле}`);
+    if (в.оставлено) части.push(`Остаётся в последних ответах: ${в.оставлено}`);
+    if (settings.versionsLeave > 0) части.push(`Удалить можно: ${в.версий}`);
+    if (в.единственных) части.push(`Не удаляются, других HUD у ответа нет: ${в.единственных}`);
+    // Строками, а не склейкой: каждую переводит обычный переводчик — и при смене языка на ходу.
+    метаВерсий.replaceChildren(...части.map(ч => Object.assign(document.createElement('div'), { textContent: ч })));
+    кнопкиВерсий[0].disabled = !в.вынести; кнопкиВерсий[1].disabled = !в.версий;
+  };
+  метаВерсий?.closest('details')?.addEventListener('toggle', (e) => { if (e.currentTarget.open) показатьВерсии(); });
+  for (const [поле, ключ] of [[полеВерсий, 'versionsKeep'], [document.getElementById('hud-offload-ver-max'), 'versionsMax'], [document.getElementById('hud-offload-ver-leave'), 'versionsLeave']]) {
+    поле?.addEventListener('input', (e) => {
+      const v = Math.floor(Number(e.target.value));
+      if (e.target.value.trim() === '' || !Number.isFinite(v) || v < 0) return;   // пока набирают — прежнее число
+      settings[ключ] = v; основа.saveSettings(); показатьВерсии();
+    });
+    поле?.addEventListener('change', (e) => { e.target.value = settings[ключ]; });
+  }
+  const убратьВерсии = async (кнопка, дело) => {
+    const чат = открытыйЧат();
+    if (!чат) return основа.showHudToast('info', 'Чат не открыт', 'Откройте чат, в котором нужно убрать копии.');
+    кнопкиВерсий.forEach(к => { к.disabled = true; });
+    try { await дело(чат); }
+    catch (err) {
+      console.error('[TavernOS HUD] прошлые версии:', err);
+      основа.showHudToast('error', 'Не получилось', 'Копии остались в чате. ' + т(String(err && err.message || err)));
+    } finally { показатьВерсии(); }
+  };
+  кнопкиВерсий[0]?.addEventListener('click', (e) => { void убратьВерсии(e.currentTarget, async () => {
+    метаВерсий.textContent = 'выношу…';
+    const { версий, байт, номера } = await унестиВерсии(settings.versionsKeep);
+    обновитьКнопкиВерсий(номера);
+    основа.showHudToast(версий ? 'success' : 'info', версий ? 'Копии в файле' : 'Выносить нечего', версий ? `Вынесено копий: ${версий} — файл чата легче примерно на ${вМБ(байт)} МБ. Кнопка «↶» работает.` : 'Копий, которые можно вынести, нет.');
+  }); });
+  кнопкиВерсий[1]?.addEventListener('click', (e) => { void убратьВерсии(e.currentTarget, async (чат) => {
+    const оставить = settings.versionsKeep, копий = settings.versionsLeave;
+    const в = оценитьВерсии(чат, оставить, копий);
+    if (!в.версий) return;
+    const ctx = window.SillyTavern.getContext();
+    // Окно Таверны — не разметка HUD, переводчик его не видит: переводим сами.
+    const вопрос = т(копий > 0
+      ? `Удалить прошлые версии HUD: ${в.версий} (в чате примерно ${вМБ(в.байт)} МБ)? У каждого ответа останутся самые новые копии, не больше ${копий}. Нынешние HUD и текст ответов останутся. Отменить нельзя.`
+      : `Удалить прошлые версии HUD: ${в.версий} (в чате примерно ${вМБ(в.байт)} МБ)? Кнопка «↶» у этих ответов больше не вернёт прежний HUD. Нынешние HUD и текст ответов останутся. Отменить нельзя.`);
+    const да = typeof ctx.callGenericPopup === 'function' && ctx.POPUP_TYPE
+      ? await ctx.callGenericPopup(вопрос, ctx.POPUP_TYPE.CONFIRM, '', { okButton: т('Удалить'), cancelButton: т('Отмена') })
+      : window.confirm(вопрос);
+    if (!да) return;
+    if (открытыйЧат() !== чат) throw new Error('чат сменился, пока шёл вопрос');
+    const { версий, байт, номера } = await удалитьВерсии(оставить, копий);
+    обновитьКнопкиВерсий(номера);
+    основа.showHudToast('success', 'Копии удалены', в.вынести ? `Удалено копий: ${версий} — файл чата легче примерно на ${вМБ(байт)} МБ.` : `Удалено копий: ${версий}.`);
+  }); });
 
   // --- Перед удалением расширения --------------------------------------------
   // Настройки файлом (settings-file.js). Загрузка применяется на месте: панель
@@ -1124,7 +1215,7 @@ export function addSettingsUI() {
     const новая = document.getElementById('hud-settings-wrapper');
     if (новая && родитель) { родитель.insertBefore(новая, сосед); новая.open = открыта; }
     основа.перерисоватьКарточкиЧата({ сохранитьВид: true });
-    import('./render/music.js?v=23.91.36-omega.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
+    import('./render/music.js?v=23.91.37-omega.1').then(м => { м.сброситьФон(); м.обновитьСтрокуСцены(); м.обновитьВсеПолосы(); }).catch(() => {});
     основа.showHudToast('success', 'Настройки загружены', 'Всё уже применилось.');
   }
   document.getElementById('hud-settings-history').addEventListener('click', async (e) => {
@@ -1685,7 +1776,7 @@ export function addSettingsUI() {
     // за собой окно и вёрстку отчёта. Версию пишем литералом — её
     // подменяет bump-version.cjs, как и во всех остальных импортах.
     try {
-      const mod = await import('./render/archive.js?v=23.91.36-omega.1');
+      const mod = await import('./render/archive.js?v=23.91.37-omega.1');
       mod.openArchiveDialog();
     } catch (e) {
       console.error('[TavernOS HUD] Архив не открылся:', e);
@@ -2099,7 +2190,7 @@ export function addSettingsUI() {
   [['hud-music-enable', 'enableMusic'], ['hud-music-auto', 'musicAuto'], ['hud-music-verify', 'musicVerify'], ['hud-music-line', 'musicSceneLine'], ['hud-music-player', 'musicPlayer']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.91.36-omega.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
+      import('./render/music.js?v=23.91.37-omega.1').then(м => { м.обновитьСтрокуСцены(); if ((ключ === 'enableMusic' || ключ === 'musicPlayer') && !e.target.checked) м.остановитьИгру(); if (ключ === 'enableMusic' || ключ === 'musicPlayer') м.обновитьВсеПолосы(); }).catch(() => {});
     });
   });
   document.getElementById('hud-music-profile').addEventListener('change', (e) => { settings.musicProfileId = e.target.value || ''; основа.saveSettings(); });
@@ -2134,20 +2225,20 @@ export function addSettingsUI() {
     ['hud-music-free-fonau', 'musicFreeFonau'], ['hud-music-free-audius', 'musicFreeAudius'], ['hud-music-free-incompetech', 'musicFreeIncompetech'], ['hud-music-free-commons', 'musicFreeCommons']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.checked; основа.saveSettings();
-      import('./render/music.js?v=23.91.36-omega.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
+      import('./render/music.js?v=23.91.37-omega.1').then(м => { if (ключ.startsWith('musicFree')) м.сброситьФон(); м.обновитьВсеПолосы(); м.обновитьЗначок(); }).catch(() => {});
     });
   });
   [['hud-music-liked-clear', 'musicLiked'], ['hud-music-banned-clear', 'musicBanned']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('click', async () => {
       if ((settings[ключ] || []).length && !await уверены({ текст: ключ === 'musicLiked' ? 'Весь список понравившихся треков очистится.' : 'Весь список запрещённых треков очистится.', кнопка: 'Очистить' })) return;
       settings[ключ] = []; основа.saveSettings(); вкусМузыки();
-      import('./render/music.js?v=23.91.36-omega.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      import('./render/music.js?v=23.91.37-omega.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
   [['hud-music-medieval', 'musicMedieval'], ['hud-music-style', 'musicStyle'], ['hud-music-source', 'musicSource']].forEach(([id, ключ]) => {
     document.getElementById(id).addEventListener('change', (e) => {
       settings[ключ] = e.target.value; основа.saveSettings();
-      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.91.36-omega.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
+      if (ключ === 'musicStyle' || ключ === 'musicSource') import('./render/music.js?v=23.91.37-omega.1').then(м => м.обновитьВсеПолосы()).catch(() => {});
     });
   });
 

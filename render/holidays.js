@@ -8,8 +8,9 @@
 // считается по году: и католическая, и православная, потому что сеттинг
 // бывает любым, а неделя крашеных яиц у тех и других своя.
 
-import { settings } from '../settings.js?v=23.91.36-omega.1';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.36-omega.1';
+import { settings } from '../settings.js?v=23.91.37-omega.1';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.37-omega.1';
+import { развернутьHUD } from '../offload.js?v=23.91.37-omega.1';
 
 // Католическая (григорианская) Пасха — алгоритм Мееуса/Джонса/Бутчера.
 export function пасхаЗападная(год) {
@@ -89,8 +90,10 @@ function местоЧата() {
   const чат = Array.isArray(c?.chat) ? c.chat : [];
   for (let i = чат.length - 1; i >= 0 && i >= чат.length - 40 && !место; i--) {
     const m = чат[i];
-    if (!m || m.is_user || typeof m.mes !== 'string' || !m.mes.includes('"L"')) continue;
-    место = [...m.mes.matchAll(МЕСТО_В_HUD)].map(x => x[1]).join(' ');
+    if (!m || m.is_user || typeof m.mes !== 'string') continue;
+    const текст = развернутьHUD(m.mes);
+    if (!текст.includes('"L"')) continue;
+    место = [...текст.matchAll(МЕСТО_В_HUD)].map(x => x[1]).join(' ');
   }
   последнееМесто = { чат: id, место };
   return место;

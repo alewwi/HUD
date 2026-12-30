@@ -10,18 +10,19 @@
 // Дерево глубокой настройки большое (две с половиной сотни галочек), поэтому
 // собирается при первом раскрытии, а не вместе со всеми настройками.
 
-import { settings } from './settings.js?v=23.91.36-omega.1';
-import { escapeHtml, mapKey } from './utils.js?v=23.91.36-omega.1';
-import { т, английский } from './i18n.js?v=23.91.36-omega.1';
-import { уверены } from './confirm-erase.js?v=23.91.36-omega.1';
-import { КАТАЛОГ, списокВыключенного, каталогДляНастроек, ЧИСЛА_ХОДА, сколькоЗаХод } from './deep-fields.js?v=23.91.36-omega.1';
-import { КАТАЛОГ_СЖАТИЯ, ПУТИ_СЖАТИЯ, лимитПоля, подписьЛимита, очиститьЛимиты, МАКС_СЛОВ, МАКС_ПУНКТОВ } from './compact-fields.js?v=23.91.36-omega.1';
-import { КАТАЛОГ_СВОДКИ, ОСНОВА_СВОДКИ, ПУТИ_СВОДКИ, выборСводки, выборСвой, имяПункта, пунктВыключен } from './summary-fields.js?v=23.91.36-omega.1';
-import { hudБлоки } from './hud-block.js?v=23.91.36-omega.1';
-import { карточкаСводки, следитьЗаСводкой } from './render/summary-card.js?v=23.91.36-omega.1';
-import { оценкаТокенов } from './token-budget.js?v=23.91.36-omega.1';
-import { чатСтатов, включённые, переключитьСтаты, новыйСтатЧата, можноВзять, показатьВыборСтатов, подключитьПанельСтатов } from './stats-chat.js?v=23.91.36-omega.1';
-import { ВИДЫ_СТАТОВ, ЧЬИ_СТАТЫ, ВКЛАДКИ_ИСТОРИИ, ШАБЛОН_СВОИХ, ЗНАКИ_СТАТОВ, ЦВЕТА_СТАТОВ, СВОЙ_ЦВЕТ, цветСтата, медальСтата } from './custom-stats.js?v=23.91.36-omega.1';
+import { settings } from './settings.js?v=23.91.37-omega.1';
+import { escapeHtml, mapKey } from './utils.js?v=23.91.37-omega.1';
+import { т, английский } from './i18n.js?v=23.91.37-omega.1';
+import { уверены } from './confirm-erase.js?v=23.91.37-omega.1';
+import { КАТАЛОГ, списокВыключенного, каталогДляНастроек, ЧИСЛА_ХОДА, сколькоЗаХод } from './deep-fields.js?v=23.91.37-omega.1';
+import { КАТАЛОГ_СЖАТИЯ, ПУТИ_СЖАТИЯ, лимитПоля, подписьЛимита, очиститьЛимиты, МАКС_СЛОВ, МАКС_ПУНКТОВ } from './compact-fields.js?v=23.91.37-omega.1';
+import { КАТАЛОГ_СВОДКИ, ОСНОВА_СВОДКИ, ПУТИ_СВОДКИ, выборСводки, выборСвой, имяПункта, пунктВыключен } from './summary-fields.js?v=23.91.37-omega.1';
+import { hudБлоки } from './hud-block.js?v=23.91.37-omega.1';
+import { развернутьHUD } from './offload.js?v=23.91.37-omega.1';
+import { карточкаСводки, следитьЗаСводкой } from './render/summary-card.js?v=23.91.37-omega.1';
+import { оценкаТокенов } from './token-budget.js?v=23.91.37-omega.1';
+import { чатСтатов, включённые, переключитьСтаты, новыйСтатЧата, можноВзять, показатьВыборСтатов, подключитьПанельСтатов } from './stats-chat.js?v=23.91.37-omega.1';
+import { ВИДЫ_СТАТОВ, ЧЬИ_СТАТЫ, ВКЛАДКИ_ИСТОРИИ, ШАБЛОН_СВОИХ, ЗНАКИ_СТАТОВ, ЦВЕТА_СТАТОВ, СВОЙ_ЦВЕТ, цветСтата, медальСтата } from './custom-stats.js?v=23.91.37-omega.1';
 
 // --- Глубокая настройка -------------------------------------------------------
 
@@ -214,7 +215,7 @@ function примерСводки(основа, корень) {
   for (let i = чат.length - 1; i >= 0 && блоки.length < 2; i--) {
     const m = чат[i];
     if (!m || m.is_user || typeof m.mes !== 'string' || !m.mes.includes('[')) continue;
-    const б = hudБлоки(m.mes);
+    const б = hudБлоки(развернутьHUD(m.mes));
     for (let k = б.length - 1; k >= 0 && блоки.length < 2; k--) блоки.push(б[k].full);
   }
   if (!блоки.length || typeof основа.сводкаHUD !== 'function') {

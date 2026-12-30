@@ -4,6 +4,24 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.37-omega.1 — 2026-12-30
+
+- New: “↶ Previous HUD versions” in the “🐢 If the Tavern lags” section. The copies behind the “↶” button bloat the chat file: in a test 92 copies took 18 of 44 MB. You can move them to a file, and “↶” keeps working, or delete them for good. Before deleting, the HUD names the number of copies and the megabytes.
+- New: you decide how many previous versions to keep for each reply. It used to be exactly 10, and 10 is still the starting number. 0 — keep none, no upper limit. When deleting, you can leave a few of the newest copies for each reply.
+- New: in “🗜 Unload the chat” you decide how many of the latest messages to leave alone. It used to be exactly 40, and 40 is still the starting number. 0 — unload everything, no upper limit. The model still gets the latest HUD in full: the HUD takes it from the file.
+- New: “Unload the chat” shows how many replies have no full HUD in the Tavern files. The bottom of the section explains what happens when you play on two devices or sync your chats, and what to do if only summaries are left. The settings search finds it by “sync”.
+- Changed: reputation, the token budget, holidays, deadlines, music in the chronicle and ✎ edits read unloaded replies too. Looks, height and the cycle that are missing from the latest HUD are taken from them as well.
+- Changed: in “Daily life” the “what to wear for the weather” hint knows clothes better. A hood counts only on a warm garment, gloves, socks and underwear no longer count as warm clothes, and coats and boots come first. Frost goes by the degrees, not by the word “frosty”.
+- Changed: “No washing” appears only for an open wound, a burn, stitches, a cast or a bandage, not for a bruise or a scratch.
+- Fixed: scars, trust, weight, forgiveness and invitations from unloaded replies are not lost and do not linger when you delete a message or swipe.
+- Fixed: a deleted record can be brought back in unloaded replies too, even if the chat was unloaded after the deletion. A ✎ edit on an unloaded reply is no longer treated as undone.
+- Fixed: when a chat opens, the service mark “[HUD_OFF:…]” no longer shows in place of the summaries of unloaded turns. In long chats it stayed for several seconds.
+- Fixed: words from the summary of an unloaded turn are no longer taken for the words of the reply, and the summary itself is compared with the nearest turn, not with a distant one.
+- Fixed: if the network drops while unloaded HUDs are being read, the HUD tries again on the next request. As soon as they are read, story dates, housing and pills are recalculated.
+- Fixed: when the model writes the cycle as a nested object, “[object Object]” no longer appears on the card or in the request.
+- Fixed: felt boots, uggs, ballet flats and slip-ons count as closed shoes. A sheepskin coat, a quilted jacket, an ushanka and a peaked cap no longer vanish from the wardrobe, the peaked cap and boxers have a drawing, and a damp garment is not put in the wardrobe twice.
+- Fixed: “unable to fall asleep” no longer counts as sleep, and a broken vase does not wait for repair.
+
 ## 23.91.36-omega.1 — 2026-12-29
 
 - New: the assistant can correct a character's age and yours. The year of birth moves along with the number, and if it is only one year off, the date stays: that is just a birthday nearby. Names are still yours alone, and the assistant cannot erase an age.

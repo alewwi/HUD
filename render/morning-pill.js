@@ -20,12 +20,13 @@
 // около половины, после 72 часов почти не работает; улипристал (ЭллаОне) и
 // малые дозы мифепристона (Гинепристон, Жененале) держатся до 120 часов.
 
-import { getChatMessages } from '../history-analyzer.js?v=23.91.36-omega.1';
-import { разборХода } from './carryover.js?v=23.91.36-omega.1';
-import { моментСцены } from './thread-due.js?v=23.91.36-omega.1';
-import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.91.36-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.36-omega.1';
-import { датаИзТекста } from './conception.js?v=23.91.36-omega.1';
+import { getChatMessages } from '../history-analyzer.js?v=23.91.37-omega.1';
+import { разборХода } from './carryover.js?v=23.91.37-omega.1';
+import { развернутьHUD } from '../offload.js?v=23.91.37-omega.1';
+import { моментСцены } from './thread-due.js?v=23.91.37-omega.1';
+import { текстБезHUD, маскаРассуждений } from '../hud-block.js?v=23.91.37-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.37-omega.1';
+import { датаИзТекста } from './conception.js?v=23.91.37-omega.1';
 
 const ЧАС = 3600e3;
 // Дальше 120 часов таблетка уже ни при чём.
@@ -357,7 +358,7 @@ function разборТаблетки(mes, опции) {
   // таблеткой, полный шанс возвращался. Служебные Таверны (справка, /comment) — с
   // типом в extra.
   if (!mes || typeof mes !== 'object' || (mes.is_system && mes.extra && mes.extra.type)) return ПУСТО;
-  const текст = String(mes.mes || '');
+  const текст = развернутьHUD(String(mes.mes || ''));
   const ключ = [опции.своё || '', опции.игрок ? 1 : 0, ...(опции.чужие || [])].join('|');
   const было = кэш.get(mes);
   if (было && было.текст === текст && было.ключ === ключ) return было;

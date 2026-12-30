@@ -17,14 +17,14 @@
 // — Омегаверс и виды: картинки блоков и выбор кнопками вместо списков.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { settings } from './settings.js?v=23.91.36-omega.1';
-import { омегаверсВкл } from './omega-chat.js?v=23.91.36-omega.1';
-import { escapeHtml } from './utils.js?v=23.91.36-omega.1';
-import { т, английский } from './i18n.js?v=23.91.36-omega.1';
-import { коротко } from './token-budget.js?v=23.91.36-omega.1';
-import { разобратьЦвет, яркость } from './contrast.js?v=23.91.36-omega.1';
-import { открытьОтчёт, строкаСвязи } from './report-window.js?v=23.91.36-omega.1';
-import { чатСПолнымиHUD } from './offload.js?v=23.91.36-omega.1';
+import { settings } from './settings.js?v=23.91.37-omega.1';
+import { омегаверсВкл } from './omega-chat.js?v=23.91.37-omega.1';
+import { escapeHtml } from './utils.js?v=23.91.37-omega.1';
+import { т, английский } from './i18n.js?v=23.91.37-omega.1';
+import { коротко } from './token-budget.js?v=23.91.37-omega.1';
+import { разобратьЦвет, яркость } from './contrast.js?v=23.91.37-omega.1';
+import { открытьОтчёт, строкаСвязи } from './report-window.js?v=23.91.37-omega.1';
+import { чатСПолнымиHUD } from './offload.js?v=23.91.37-omega.1';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const тэ = (s) => э(т(s));
@@ -211,7 +211,8 @@ export const ЖАЛОБЫ = [
     { b: '🗂️ Собирать вкладку, только когда её открыли', p: 'Остальные вкладки строятся, когда вы на них переключитесь.', id: 'hud-lazy-tabs', знач: true },
     { b: '🍃 Облегчать старые карточки', p: 'У старой свёрнутой карточки остаётся только заголовок.', id: 'hud-lighten-old', знач: true },
     { b: '🧹 Лимит карточек', p: 'HUD рисуется только в последних сообщениях.', куда: 'hud-card-limit' },
-    { b: '🗜 Разгрузить чат', p: 'Старые HUD уходят из файла чата, чат открывается быстрее.', куда: 'hud-offload-run' }]],
+    { b: '🗜 Разгрузить чат', p: 'Старые HUD уходят из файла чата, чат открывается быстрее.', куда: 'hud-offload-run' },
+    { b: '↶ Прошлые версии HUD', p: 'Если вы часто правите HUD: копии для «↶» можно унести в файл или удалить.', куда: 'hud-offload-ver-run' }]],
 ];
 /** Место для «Что-то не так?» — в конце быстрого старта. */
 export function разметкаЖалоб() {
@@ -241,13 +242,16 @@ export const ПОВОДЫ = [
   { слова: ['пропал', 'не появ', 'исчез', 'обрез', 'пуст', 'нет hud', 'не приш', 'оборвал', 'неполн', 'missing', 'empty', 'cut off', 'no hud'], про: 'про проверку ответа',
     ids: ['hud-stream-rescue', 'hud-retry-double', 'hud-complete-check', 'hud-appear', 'hud-every', 'hud-max-tokens'] },
   { слова: ['тормоз', 'лаг', 'виснет', 'зависа', 'медлен', 'долго откры', 'подвиса', 'lag', 'freez', 'slow'], про: 'про скорость Таверны',
-    ids: ['hud-lazy-tabs', 'hud-lighten-old', 'hud-performance-mode', 'hud-card-limit', 'hud-cards-full', 'hud-lite-mode', 'hud-no-fx', 'hud-fix-st-css', 'hud-offload-run'] },
+    ids: ['hud-lazy-tabs', 'hud-lighten-old', 'hud-performance-mode', 'hud-card-limit', 'hud-cards-full', 'hud-lite-mode', 'hud-no-fx', 'hud-fix-st-css', 'hud-offload-run', 'hud-offload-ver-run'] },
   { слова: ['18+', '18 +', 'взросл', 'эротик', 'постельн', 'nsfw', 'adult'], про: 'про сцены 18+',
     ids: ['hud-nsfw-prompt', 'hud-enable-intimacy-extras'] },
   { слова: ['язык', 'англ', 'русск', 'перевод', 'перевест', 'language', 'english', 'translat'], про: 'про язык',
     ids: ['hud-language'] },
   { слова: ['резервн', 'бэкап', 'бекап', 'сохранить чат', 'сохранить настрой', 'backup'], про: 'про копии чата и настроек',
     ids: ['hud-settings-export', 'hud-settings-history', 'hud-chat-backup'] },
+  // «Играю с телефона и с компьютера», «синхронизирую чаты»: выгруженные HUD лежат отдельно от чата.
+  { слова: ['синхрон', 'другое устройство', 'другом устройстве', 'два устройства', 'двух устройств', 'перенести чат', 'перенос чата', 'sync', 'another device', 'other device', 'two devices', 'move chat', 'move the chat'], про: 'про чаты на двух устройствах',
+    ids: ['hud-offload-back', 'hud-offload-run', 'hud-chat-backup'] },
   { слова: ['сброс', 'вернуть как было', 'всё сломал', 'все сломал', 'reset', 'restore'], про: 'про возврат прежних настроек',
     ids: ['hud-settings-history', 'hud-settings-import'] },
   // «Как сделать HUD шире», «узкий HUD на телефоне».

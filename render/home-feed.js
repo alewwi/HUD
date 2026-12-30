@@ -13,23 +13,23 @@
 //     «жильё уже записано — hm не повторяй».
 // Расчёт — home-logic.js, вид — home.js.
 
-import { сохранитьМету as метаПозже } from '../chat-save.js?v=23.91.36-omega.1';
-import { разборХода } from './carryover.js?v=23.91.36-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.36-omega.1';
-import { развернутьHUD } from '../offload.js?v=23.91.36-omega.1';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.36-omega.1';
-import { владелецИгрок } from '../phone-owner.js?v=23.91.36-omega.1';
-import { settings } from '../settings.js?v=23.91.36-omega.1';
-import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.36-omega.1';
-import { ходыКошелька } from './bank-feed.js?v=23.91.36-omega.1';
-import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.36-omega.1';
-import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.36-omega.1';
-import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.36-omega.1';
-import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.36-omega.1';
-import { приОплатеДома } from './home.js?v=23.91.36-omega.1';
-import { операция } from './home-panel.js?v=23.91.36-omega.1';
-import { связьПраздников } from './holiday-lore.js?v=23.91.36-omega.1';
-import { прошлоеЛи } from '../story-time.js?v=23.91.36-omega.1';
+import { сохранитьМету as метаПозже } from '../chat-save.js?v=23.91.37-omega.1';
+import { разборХода } from './carryover.js?v=23.91.37-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.37-omega.1';
+import { развернутьHUD, загруженоБлоков } from '../offload.js?v=23.91.37-omega.1';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from '../phone-st-link.js?v=23.91.37-omega.1';
+import { владелецИгрок } from '../phone-owner.js?v=23.91.37-omega.1';
+import { settings } from '../settings.js?v=23.91.37-omega.1';
+import { журналБыта, температураИз, видыПогоды } from './life.js?v=23.91.37-omega.1';
+import { ходыКошелька } from './bank-feed.js?v=23.91.37-omega.1';
+import { историяОпераций, датаСцены } from './wallet-plan-logic.js?v=23.91.37-omega.1';
+import { разобратьДом, сводкаДома, напоминанияДома, строкиОтключений, ключПоставщика, ВИДЫ } from './home-logic.js?v=23.91.37-omega.1';
+import { темпОтключений, кодМесяца, записиКниги, забытьБудущее, забытьСвайпы, прежнийКлюч, вКнигу, сПомнимыми, оплатыВКнигу, очкиОплаты } from './home-debt.js?v=23.91.37-omega.1';
+import { оплатыДома, оплатитьДома } from './delivery.js?v=23.91.37-omega.1';
+import { приОплатеДома } from './home.js?v=23.91.37-omega.1';
+import { операция } from './home-panel.js?v=23.91.37-omega.1';
+import { связьПраздников } from './holiday-lore.js?v=23.91.37-omega.1';
+import { прошлоеЛи } from '../story-time.js?v=23.91.37-omega.1';
 
 const ДЕНЬ = 864e5;
 const ГЛУБИНА = 300;
@@ -59,13 +59,14 @@ const жильёХода = new WeakMap();
 const КЛЮЧ_ЖИЛЬЯ = /(?:^|[^\p{L}\p{N}_])(?:hm|home)["']?\s*[:=]/iu;
 function телефоныСЖильём(m) {
   const з = жильёХода.get(m);
-  if (з && з.mes === m.mes) return з.тел;
+  // Выгруженные HUD дочитались из файла — тот же текст может дать другой ответ.
+  if (з && з.mes === m.mes && з.блоков === загруженоБлоков()) return з.тел;
   let d = null;
   let сКлючом = true;
   try { сКлючом = КЛЮЧ_ЖИЛЬЯ.test(развернутьHUD(текст(m.mes))); } catch (_) { сКлючом = true; }
   if (сКлючом) { try { d = разборХода(m); } catch (_) { d = null; } }
   const тел = d ? телефоныХода(d).filter(x => x.home) : [];
-  жильёХода.set(m, { mes: m.mes, тел });
+  жильёХода.set(m, { mes: m.mes, блоков: загруженоБлоков(), тел });
   return тел;
 }
 
@@ -226,7 +227,7 @@ const валютаКошелька = (w) => текст(w && w.currency);
 // та же строка сравнивается по ссылке — без разбора и без общего кэша.
 const кэш = new Map();
 const следыЧата = (чат, mesId) => {
-  const с = [];
+  const с = [загруженоБлоков()];
   for (let j = 0; j <= mesId && j < чат.length; j++) {
     const m = чат[j];
     с.push(m && typeof m === 'object' ? m.mes : m);

@@ -21,45 +21,46 @@
 // продолжения это последнее сообщение, у нового ответа — следующее. Заметка
 // с другой целью устарела. Всё лежит в метаданных чата.
 
-import { сохранитьМету } from './chat-save.js?v=23.91.36-omega.1';
-import { settings } from './settings.js?v=23.91.36-omega.1';
-import { омегаверсВкл } from './omega-chat.js?v=23.91.36-omega.1';
-import { английский } from './i18n.js?v=23.91.36-omega.1';
-import { flattenFieldValue, имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.36-omega.1';
-import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.91.36-omega.1';
-import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.91.36-omega.1';
-import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.91.36-omega.1';
-import { заметкиКубика } from './render/notice-dice.js?v=23.91.36-omega.1';
-import { истокПриметы } from './cue-sources.js?v=23.91.36-omega.1';
-import { разобратьОбещание } from './hud-expand.js?v=23.91.36-omega.1';
-import { полеВкл } from './deep-fields.js?v=23.91.36-omega.1';
-import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.91.36-omega.1';
-import { namesLikelySame } from './names.js?v=23.91.36-omega.1';
-import { датаИзТекста, дм } from './render/conception.js?v=23.91.36-omega.1';
-import { срокНити, моментСцены, ключиНити } from './render/thread-due.js?v=23.91.36-omega.1';
-import { разборХода, чертыИзПрошлого } from './render/carryover.js?v=23.91.36-omega.1';
-import { напоминанияКошельков } from './render/bank-feed.js?v=23.91.36-omega.1';
-import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.91.36-omega.1';
-import { праздникиГода } from './render/holidays.js?v=23.91.36-omega.1';
-import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.91.36-omega.1';
-import { заметкаМеста } from './render/place-lore.js?v=23.91.36-omega.1';
-import { заметкаПоста } from './render/almanac.js?v=23.91.36-omega.1';
-import { заметкаСил } from './render/powers.js?v=23.91.36-omega.1';
-import { спор, спрашивать, заметкаСпоров, поправкиОтвета } from './disputes.js?v=23.91.36-omega.1';
-import { былОтвет, тотЖеКруг } from './reply-target.js?v=23.91.36-omega.1';
-import { веществаЧеловека, режимВнеСцены } from './body-cues.js?v=23.91.36-omega.1';
-import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD, несовершеннолетний, партнёрБлизости } from './body-cues.js?v=23.91.36-omega.1';
-import { видВторичногоПола } from './render/omegaverse.js?v=23.91.36-omega.1';
-import { истинныеДруг, параПоМетке } from './render/omega-heat.js?v=23.91.36-omega.1';
-import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.91.36-omega.1';
-import { правкаПоля } from './player-edits.js?v=23.91.36-omega.1';
+import { сохранитьМету } from './chat-save.js?v=23.91.37-omega.1';
+import { settings } from './settings.js?v=23.91.37-omega.1';
+import { омегаверсВкл } from './omega-chat.js?v=23.91.37-omega.1';
+import { английский } from './i18n.js?v=23.91.37-omega.1';
+import { flattenFieldValue, имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.37-omega.1';
+import { ступени, заметкиСтупеней, ходДоверия, применитьСтупени } from './render/trust-stages.js?v=23.91.37-omega.1';
+import { времяХода, последнееНастоящее, подписьПрошлого } from './story-time.js?v=23.91.37-omega.1';
+import { заметкиЗамковФракций } from './render/faction-locks.js?v=23.91.37-omega.1';
+import { заметкиКубика } from './render/notice-dice.js?v=23.91.37-omega.1';
+import { истокПриметы } from './cue-sources.js?v=23.91.37-omega.1';
+import { разобратьОбещание } from './hud-expand.js?v=23.91.37-omega.1';
+import { полеВкл } from './deep-fields.js?v=23.91.37-omega.1';
+import { естьЗаглушкаHUD, текстБезHUD, естьHudБлок } from './hud-block.js?v=23.91.37-omega.1';
+import { развернутьHUD } from './offload.js?v=23.91.37-omega.1';
+import { namesLikelySame } from './names.js?v=23.91.37-omega.1';
+import { датаИзТекста, дм } from './render/conception.js?v=23.91.37-omega.1';
+import { срокНити, моментСцены, ключиНити } from './render/thread-due.js?v=23.91.37-omega.1';
+import { разборХода, чертыИзПрошлого } from './render/carryover.js?v=23.91.37-omega.1';
+import { напоминанияКошельков } from './render/bank-feed.js?v=23.91.37-omega.1';
+import { напоминанияДомов, отключенияДомов } from './render/home-feed.js?v=23.91.37-omega.1';
+import { праздникиГода } from './render/holidays.js?v=23.91.37-omega.1';
+import { заметкаПраздниковМира, заметкаДеталейПраздника, скрытыеПраздникиЭпохи, заметкаПодготовки } from './render/holiday-lore.js?v=23.91.37-omega.1';
+import { заметкаМеста } from './render/place-lore.js?v=23.91.37-omega.1';
+import { заметкаПоста } from './render/almanac.js?v=23.91.37-omega.1';
+import { заметкаСил } from './render/powers.js?v=23.91.37-omega.1';
+import { спор, спрашивать, заметкаСпоров, поправкиОтвета } from './disputes.js?v=23.91.37-omega.1';
+import { былОтвет, тотЖеКруг } from './reply-target.js?v=23.91.37-omega.1';
+import { веществаЧеловека, режимВнеСцены } from './body-cues.js?v=23.91.37-omega.1';
+import { приметыЧеловека, общееСцены, фазаБлизости, девственностьЧеловека, больВТексте, парыРазмера, шансБолиРазмера, ощущенияРазмера, строкаРазмера, размерИзHUD, несовершеннолетний, партнёрБлизости } from './body-cues.js?v=23.91.37-omega.1';
+import { видВторичногоПола } from './render/omegaverse.js?v=23.91.37-omega.1';
+import { истинныеДруг, параПоМетке } from './render/omega-heat.js?v=23.91.37-omega.1';
+import { снимокКруга, заметкаЗакрытойСцены } from './scene-focus.js?v=23.91.37-omega.1';
+import { правкаПоля } from './player-edits.js?v=23.91.37-omega.1';
 // Правки ✎ поверх расчётов заметок (свои имена, чтобы не спорить с соседними импортами).
-import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.91.36-omega.1';
-import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.91.36-omega.1';
-import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.91.36-omega.1';
-import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.91.36-omega.1';
-import { малышиСцены, приметыМалыша, приметыРодителя, строкаУмений, строкаЗаКадром } from './kid-notes.js?v=23.91.36-omega.1';
-import { вехиСюжета } from './render/milestones.js?v=23.91.36-omega.1';
+import { текстЗаписи as текстПравки, правкиПрефикса as правкиПрефиксаИгрока } from './player-edits.js?v=23.91.37-omega.1';
+import { убраноВХоде as убраноИгрокомВХоде } from './cleared-fields.js?v=23.91.37-omega.1';
+import { наложитьНаСнимок, правкаСекрета } from './snapshot-edits.js?v=23.91.37-omega.1';
+import { заметкаБеременности } from './render/pregnancy-notes.js?v=23.91.37-omega.1';
+import { малышиСцены, приметыМалыша, приметыРодителя, строкаУмений, строкаЗаКадром } from './kid-notes.js?v=23.91.37-omega.1';
+import { вехиСюжета } from './render/milestones.js?v=23.91.37-omega.1';
 
 const КЛЮЧ = 'tavernosHudNotes';
 const ДЕНЬ = 864e5;
@@ -584,7 +585,7 @@ export function ходСнимкаЗаметок(чат, цель) {
   if (!Array.isArray(чат)) return null;
   for (let j = Math.min(Number.isInteger(цель) ? цель : чат.length, чат.length) - 1, n = 0; j >= 0 && n < 40; j--, n++) {
     const м = чат[j];
-    if (м && !м.is_user && !м.is_system && typeof м.mes === 'string' && естьHudБлок(м.mes)) return j;
+    if (м && !м.is_user && !м.is_system && typeof м.mes === 'string' && (естьЗаглушкаHUD(м.mes) || естьHudБлок(м.mes))) return j;
   }
   return null;
 }
@@ -1526,10 +1527,17 @@ function записатьВес(х, имя, строка, сцена, индек
   if (з.история.length > 40) з.история.shift();
   return true;
 }
+// Записи хода (вес, доверие, шрамы, приглашения) сверяются с его ответом. HUD ответа
+// могли выгрузить в файл — читаем его оттуда; файла нет — метка так и останется
+// меткой, и судить не по чему: запись живёт.
+const сHUD = (м) => развернутьHUD(м.mes);
+const неПрочесть = (м) => !!м && !м.is_user && typeof м.mes === 'string' && естьЗаглушкаHUD(сHUD(м));
+// Сообщение выше удалили, и ответ съехал на место до шести номеров раньше.
+const БЛИЖНИЕ = [1, 2, 3, 4, 5, 6];
 // Строка веса этого человека в ответе; null — нет.
 function весВОтвете(м, имя) {
   if (!м || м.is_user || typeof м.mes !== 'string') return null;
-  const найдено = м.mes.match(ВЕС_В_ТЕКСТЕ);
+  const найдено = сHUD(м).match(ВЕС_В_ТЕКСТЕ);
   if (!найдено) return null;
   try {
     const пара = Object.entries(JSON.parse(битыеСлэши(найдено[1]))).find(([к]) => namesLikelySame(чисто(к), имя));
@@ -1546,10 +1554,10 @@ function откатВеса(х, чат) {
   for (const [имя, з] of Object.entries(х.вес)) {
     for (let шаг = 0; шаг < 8 && Number.isInteger(з.индекс) && з.индекс >= 0; шаг++) {
       const м = чат[з.индекс];
-      if (м && typeof м.mes === 'string' && естьЗаглушкаHUD(м.mes)) break;   // блок выгружен в летопись — судить не по чему
+      if (неПрочесть(м)) break;
       if (весВОтвете(м, имя) !== null) break;
       // Удалили сообщение выше: ответ цел, только сдвинулся.
-      const сдвиг = з.ответ ? [1, 2, 3, 4, 5, 6].find(d => весВОтвете(чат[з.индекс - d], имя) === з.ответ) : 0;
+      const сдвиг = з.ответ ? БЛИЖНИЕ.find(d => весВОтвете(чат[з.индекс - d], имя) === з.ответ) : 0;
       if (сдвиг) {
         const было0 = з.индекс;
         for (const е of з.история) if (е.индекс === было0) е.индекс = было0 - сдвиг;
@@ -1557,6 +1565,7 @@ function откатВеса(х, чат) {
         было = true;
         break;
       }
+      if (БЛИЖНИЕ.some(d => неПрочесть(чат[з.индекс - d]))) break;   // может, это он, а файла нет
       const убран = з.индекс;
       з.история = з.история.filter(е => !Number.isInteger(е.индекс) || (е.индекс < чат.length && е.индекс !== убран));
       const посл = з.история.at(-1);
@@ -1588,8 +1597,8 @@ function егоДоверие(м, з) {
 // выше удалили — ответ сдвинулся на номер, запись идёт за ним, а не пропадает.
 function сдвигВОтвете(м, з) {
   if (!м || м.is_user || typeof м.mes !== 'string') return false;
-  if (естьЗаглушкаHUD(м.mes)) return true;
-  const блоки = [...м.mes.matchAll(/"(?:Tr|Доверие)"\s*:\s*"((?:[^"\\]|\\.)*)"/g)];
+  if (неПрочесть(м)) return true;
+  const блоки = [...сHUD(м).matchAll(/"(?:Tr|Доверие)"\s*:\s*"((?:[^"\\]|\\.)*)"/g)];
   // В ответе нет доверия вовсе — судить не по чему.
   if (!блоки.length) return true;
   return блоки.some(б => тоЧисло(доверие(б[1], з.кому), з)) && егоДоверие(м, з);
@@ -1602,12 +1611,12 @@ function сдвигВОтвете(м, з) {
 // разбора (не блок HUD) — запись TrH после его "N"/"Имя".
 function прощениеВОтвете(м, п) {
   if (!м || м.is_user || typeof м.mes !== 'string') return false;
-  if (естьЗаглушкаHUD(м.mes)) return true;
+  if (неПрочесть(м)) return true;
   const зажилоУ = (значение) => разобратьЗаживление(значение, true).some(е => е.зажило && namesLikelySame(е.кому, п.кому));
   const люди = разборХода(м)?.characters;
   if (Array.isArray(люди) && люди.length) return люди.some(c => c && namesLikelySame(чисто(c['Имя']), п.кто) && зажилоУ(c['Чтобы зажило']));
   let чей = '';
-  for (const б of м.mes.matchAll(/"(N|Имя|TrH|Чтобы зажило)"\s*:\s*"((?:[^"\\]|\\.)*)"/g)) {
+  for (const б of сHUD(м).matchAll(/"(N|Имя|TrH|Чтобы зажило)"\s*:\s*"((?:[^"\\]|\\.)*)"/g)) {
     if (б[1] === 'N' || б[1] === 'Имя') { чей = б[2]; continue; }
     if (namesLikelySame(чисто(чей), п.кто) && зажилоУ(б[2].replace(/\\"/g, '"'))) return true;
   }
@@ -1629,7 +1638,7 @@ function откатПрощений(х, чат) {
       return true;
     }
     if (прощениеВОтвете(чат[п.индекс], п)) return true;
-    const d = [1, 2, 3, 4, 5, 6].find(n => прощениеВОтвете(чат[п.индекс - n], п) && !х.прощения.some(д => д !== п && д.от === 'model' && д.индекс === п.индекс - n && namesLikelySame(д.кто, п.кто) && namesLikelySame(д.кому, п.кому)));
+    const d = БЛИЖНИЕ.find(n => прощениеВОтвете(чат[п.индекс - n], п) && !х.прощения.some(д => д !== п && д.от === 'model' && д.индекс === п.индекс - n && namesLikelySame(д.кто, п.кто) && namesLikelySame(д.кому, п.кому)));
     if (d) { п.индекс -= d; было = true; return true; }
     было = true;
     return false;
@@ -1641,7 +1650,7 @@ function откатСдвигов(х, чат) {
   let было = false;
   х.сдвиги = х.сдвиги.filter(з => {
     if (сдвигВОтвете(чат[з.индекс], з)) return true;
-    const d = [1, 2, 3, 4, 5, 6].find(n => чат[з.индекс - n] && !чат[з.индекс - n].is_user && typeof чат[з.индекс - n].mes === 'string' && /"(?:Tr|Доверие)"/.test(чат[з.индекс - n].mes) && сдвигВОтвете(чат[з.индекс - n], з));
+    const d = БЛИЖНИЕ.find(n => чат[з.индекс - n] && !чат[з.индекс - n].is_user && typeof чат[з.индекс - n].mes === 'string' && (неПрочесть(чат[з.индекс - n]) || /"(?:Tr|Доверие)"/.test(сHUD(чат[з.индекс - n]))) && сдвигВОтвете(чат[з.индекс - n], з));
     if (d) { з.индекс -= d; было = true; return true; }
     return false;
   });
@@ -1657,8 +1666,8 @@ function откатСдвигов(х, чат) {
 // подтверждает текущий вариант. Убранные игроком остаются убранными.
 export function сдвигПодтверждёнСвайпом(м, з) {
   if (!м || м.is_user || typeof м.mes !== 'string' || !Array.isArray(м.swipes) || м.swipes.length < 2) return true;
-  if (з.убран || естьЗаглушкаHUD(м.mes)) return true;
-  const блоки = [...м.mes.matchAll(/"(?:Tr|Доверие)"\s*:\s*"((?:[^"\\]|\\.)*)"/g)];
+  if (з.убран || неПрочесть(м)) return true;
+  const блоки = [...сHUD(м).matchAll(/"(?:Tr|Доверие)"\s*:\s*"((?:[^"\\]|\\.)*)"/g)];
   return блоки.some(б => тоЧисло(доверие(б[1], з.кому), з)) && егоДоверие(м, з);
 }
 function сдвигиСвайпов(х, чат) {
@@ -1689,7 +1698,7 @@ export function собратьВес(чат, сцена = null) {
   for (let i = Math.max(0, чат.length - 12); i < чат.length; i++) {
     const м = чат[i];
     if (!м || м.is_user || typeof м.mes !== 'string') continue;
-    const найдено = м.mes.match(ВЕС_В_ТЕКСТЕ);
+    const найдено = сHUD(м).match(ВЕС_В_ТЕКСТЕ);
     if (!найдено) continue;
     // Вес, который игрок вписал в ✎, — его: без предела «так быстро не бывает» и без спора.
     try { for (const [имя, значение] of Object.entries(JSON.parse(битыеСлэши(найдено[1])))) было = записатьВес(х, чисто(имя), значение, сцена, i, !!(правкаПоля(i, '', 'wg.' + имя, чат) || правкаПоля(i, '', 'wg', чат))) || было; } catch (_) {}
@@ -1807,8 +1816,8 @@ export function разобратьОтвет(текст) {
 // null — судить не по чему: HUD выгружен в летопись или JSON сломан.
 function приглашенияСообщения(м) {
   if (!м || м.is_user || typeof м.mes !== 'string') return [];
-  const найдено = м.mes.match(ПРИГЛАШЕНИЯ_В_ТЕКСТЕ);
-  if (!найдено) return естьЗаглушкаHUD(м.mes) ? null : [];
+  const найдено = сHUD(м).match(ПРИГЛАШЕНИЯ_В_ТЕКСТЕ);
+  if (!найдено) return неПрочесть(м) ? null : [];
   let список;
   try { список = JSON.parse(битыеСлэши(найдено[1])); } catch (_) { return null; }
   return (Array.isArray(список) ? список : []).map(строка => {
@@ -1830,7 +1839,7 @@ function сверкаПриглашений(х, чат) {
   const найденные = [];
   for (let i = начало; i < чат.length; i++) {
     const м = чат[i];
-    if (!м || м.is_user || typeof м.mes !== 'string' || !ПРИГЛАШЕНИЯ_В_ТЕКСТЕ.test(м.mes)) continue;
+    if (!м || м.is_user || typeof м.mes !== 'string' || !ПРИГЛАШЕНИЯ_В_ТЕКСТЕ.test(сHUD(м))) continue;
     for (const е of приглашенияСообщения(м) || []) найденные.push({ ...е, индекс: i, откуда: idСообщения(м) });
   }
   const вХвосте = new Set(найденные.map(е => е.id));
@@ -1841,7 +1850,7 @@ function сверкаПриглашений(х, чат) {
   const до = х.приглашения.length;
   // Старое сообщение совсем без блока HUD — его вычистила чистка чата
   // (ChatCleaner), а не переписали: судить не по чему, приглашение остаётся.
-  const вычищено = (k) => Number.isInteger(k) && k >= 0 && k < начало && !!чат[k] && !чат[k].is_user && !естьHudБлок(String(чат[k].mes || ''));
+  const вычищено = (k) => Number.isInteger(k) && k >= 0 && k < начало && !!чат[k] && !чат[k].is_user && !естьHudБлок(развернутьHUD(String(чат[k].mes || '')));
   х.приглашения = х.приглашения.filter(п => {
     const i = п.откуда ? найтиСообщение(чат, п.откуда, п.индекс) : -1;
     if (i >= 0) {
@@ -1954,7 +1963,7 @@ function заметкаСроков(х, снимок, цель, сцена, ча
   let индекс = null;
   if (Array.isArray(чат)) for (let i = Math.min(цель, чат.length) - 1; i >= 0; i--) {
     const m = чат[i];
-    if (m && !m.is_user && /\[HUD\]|&lt;HUD|<HUD/i.test(String(m.mes || ''))) { индекс = i; break; }
+    if (m && !m.is_user && /\[HUD(?:\]|_OFF:)|&lt;HUD|<HUD/i.test(String(m.mes || ''))) { индекс = i; break; }
   }
   const полночь = (ms) => { const d = new Date(ms); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
   const нити = (Array.isArray(снимок?.me?.gun) ? снимок.me.gun : []).map(строка => {

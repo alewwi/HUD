@@ -17,13 +17,13 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { датаИзТекста, дм } from './conception.js?v=23.91.36-omega.1';
-import { parseSceneDate, getChatMessages } from '../history-analyzer.js?v=23.91.36-omega.1';
-import { разборХода } from './carryover.js?v=23.91.36-omega.1';
-import { тотЖеПоток } from '../story-time.js?v=23.91.36-omega.1';
-import { namesLikelySame } from '../names.js?v=23.91.36-omega.1';
-import { имяБезПриставки } from '../utils.js?v=23.91.36-omega.1';
-import { правкиПрефикса } from '../player-edits.js?v=23.91.36-omega.1';
+import { датаИзТекста, дм } from './conception.js?v=23.91.37-omega.1';
+import { parseSceneDate, getChatMessages } from '../history-analyzer.js?v=23.91.37-omega.1';
+import { разборХода } from './carryover.js?v=23.91.37-omega.1';
+import { тотЖеПоток } from '../story-time.js?v=23.91.37-omega.1';
+import { namesLikelySame } from '../names.js?v=23.91.37-omega.1';
+import { имяБезПриставки } from '../utils.js?v=23.91.37-omega.1';
+import { правкиПрефикса } from '../player-edits.js?v=23.91.37-omega.1';
 
 const МИНУТА = 6e4, ЧАС = 36e5, ДЕНЬ = 864e5;
 // Запас: точное время — два часа сцены; день без часа — до шести утра
@@ -496,7 +496,7 @@ export function ключиНити(строка, с, индекс = null, чат
 // передали.
 export function текущийХодСроков(чат = getChatMessages()) {
   if (!Array.isArray(чат)) return null;
-  for (let i = чат.length - 1; i >= 0; i--) if (есть(чат[i]) && /\[HUD\]|&lt;HUD|<HUD/i.test(чат[i].mes)) return i;
+  for (let i = чат.length - 1; i >= 0; i--) if (есть(чат[i]) && /\[HUD(?:\]|_OFF:)|&lt;HUD|<HUD/i.test(чат[i].mes)) return i;
   return null;
 }
 

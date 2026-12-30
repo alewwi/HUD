@@ -2,7 +2,7 @@
 // Контекст HUD для модели истории. Полный блок остаётся сценарию HUD.
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { hudБлоки, заменитьHudБлоки } from './hud-block.js?v=23.91.36-omega.1';
+import { hudБлоки, заменитьHudБлоки, естьЗаглушкаHUD } from './hud-block.js?v=23.91.37-omega.1';
 
 export const ПОЛЯ_КОНТЕКСТА_ПО_УМОЛЧАНИЮ = ['sc.Dt', 'sc.T', 'sc.Wt', 'sc.At', 'sc.Md', 'cs.L', 'cs.B', 'cs.H', 'cs.G', 'cs.Rl', 'us.L', 'us.B', 'us.G'];
 
@@ -11,7 +11,7 @@ const СВОДКА_ИСТОРИИ = /\[HUD_SUMMARY\](?:(?!\[\/?HUD_SUMMARY\])[\s
 /** Убирает HUD-разметку и её прежние сводки из запроса прозы, сохраняя текст. */
 export function убратьHUDИзКонтекстаИстории(текст) {
   const исходный = String(текст ?? '');
-  const естьHUD = hudБлоки(исходный).length > 0;
+  const естьHUD = естьЗаглушкаHUD(исходный) || hudБлоки(исходный).length > 0;
   // Сводка не может перешагнуть другой [HUD_SUMMARY]: незакрытая (оборванная)
   // сводка иначе съела бы весь текст истории до следующей закрытой.
   const естьСводка = new RegExp(СВОДКА_ИСТОРИИ.source, 'i').test(исходный);
