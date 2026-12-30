@@ -10,16 +10,16 @@
 // ничего не меняется. У правки обязательно прежний текст: не совпал с тем, что
 // стоит в HUD, — правка не предлагается. Разрешение даёт только игрок кнопкой.
 
-import { возрастПоПравке } from './age-check.js?v=23.91.37-species.1';
-import { битыеСлэши } from './utils.js?v=23.91.37-species.1';
-import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.91.37-species.1';
-import { namesLikelySame } from './names.js?v=23.91.37-species.1';
-import { МЕТКИ, стадияБолезни } from './codes.js?v=23.91.37-species.1';
-import { новоеМесто, видПункта } from './assistant-fill.js?v=23.91.37-species.1';
-import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.91.37-species.1';
-import { разобратьСообщения, ПРАВИЛА_СООБЩЕНИЙ } from './assistant-messages.js?v=23.91.37-species.1';
-import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.91.37-species.1';
-import { местаКуска, прибрать } from './edit-past.js?v=23.91.37-species.1';
+import { возрастПоПравке } from './age-check.js?v=23.91.38-species.1';
+import { битыеСлэши } from './utils.js?v=23.91.38-species.1';
+import { взять, блокЛиста, подписьКлюча, заголовокБлока, пусто } from './block-edit.js?v=23.91.38-species.1';
+import { namesLikelySame } from './names.js?v=23.91.38-species.1';
+import { МЕТКИ, стадияБолезни } from './codes.js?v=23.91.38-species.1';
+import { новоеМесто, видПункта } from './assistant-fill.js?v=23.91.38-species.1';
+import { разобратьЛор, ПРАВИЛА_ЛОРА } from './assistant-lore.js?v=23.91.38-species.1';
+import { разобратьСообщения, ПРАВИЛА_СООБЩЕНИЙ } from './assistant-messages.js?v=23.91.38-species.1';
+import { ПРАВИЛА_ПАМЯТИ } from './assistant-memory.js?v=23.91.38-species.1';
+import { местаКуска, прибрать } from './edit-past.js?v=23.91.38-species.1';
 export { местаКуска };
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -440,6 +440,7 @@ export function правилаДействий({ править = true, чита
   const оСебе = `<about_the_hud>
 Most questions are about the story: answer them in words, as fully as the question deserves; talk it over, argue, offer ideas. Nothing below is a reason to turn a talk about the story into changes of the HUD.
 Text the player will copy and paste elsewhere (an OOC note, a message, a card or prompt text) goes into its own fenced block: \`\`\`text alone on a new line, the text, \`\`\` alone on a new line. The HUD puts a copy button on it.
+HTML or CSS the player asks for goes into ONE block that starts with \`\`\`html and is complete in itself: styles in a <style> or in the tags, up to 360px wide without scrolling sideways, no scripts and nothing loaded from the internet. The player sees the code and a button that draws it right there. Messages of the chat reach you without their HTML: "like the block in the chat" can be followed only by a <design_sample>. When there is none, say that the paperclip next to the input offers the blocks of the chat to attach as a sample.
 The HUD itself is an extension of SillyTavern called TavernOS. What it can do and where to press you know only from <hud_guide>${настройки ? ' and <hud_settings>' : ''}, given when the question is about the HUD. Never invent its buttons, settings or functions: not there — say you are not sure and point to the guide (the 📘 button at the top of the HUD settings).
 </about_the_hud>`;
   const отдельно = (лор ? '\n\n' + ПРАВИЛА_ЛОРА(читать) : '') + (сообщения ? '\n\n' + ПРАВИЛА_СООБЩЕНИЙ(читать) : '');

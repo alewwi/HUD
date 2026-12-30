@@ -9,7 +9,7 @@
 // Лиц нет: вместо «испуганного» смайлика — туча с молнией.
 // Оформление — css/views-fields.css, раздел «Ключ».
 
-import { выборЗапасных } from './decor-body.js?v=23.91.37-species.1';
+import { выборЗапасных } from './decor-body.js?v=23.91.38-species.1';
 
 const п = (d, fill, ещё = '') => `<path d="${d}" fill="${fill}"${ещё}/>`;
 const л = (d, цвет, w = 1.6) => `<path d="${d}" fill="none" stroke="${цвет}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -83,7 +83,7 @@ const СЛОВА = [
   ['broken', /разбит\p{L}* сердц|(?<![а-яё])разлюб|(?<![а-яё])расста(?:л|в|н|т)|(?<![а-яё])обид|(?<![а-яё])предал|\bheartbr|\bbroke up|\bhurt/iu],
   ['lips', new RegExp(нач + '(?:поцелу|целу|целова|губ[аыу])|\\bkiss|\\blips?\\b', 'iu')],
   ['bottle', new RegExp(нач + '(?:беремен|младен|малыш)|\\bpregnan|\\bbaby\\b', 'iu')],
-  ['ring', new RegExp(нач + '(?:кольц|помолв|свадьб|свадеб|замуж|женит)|\\bwedding|\\bengage[dm]|\\bring\\b', 'iu')],
+  ['ring', new RegExp(нач + '(?:кольц(?!ев)|помолв|свадьб|свадеб|замуж|женит)|\\bwedding|\\bengaged\\b(?! in| with)|\\bengagement\\b(?! with)|\\bring\\b', 'iu')],
   ['candle', new RegExp(нач + '(?:смерт|умер|умр[её]|погиб|похорон|могил)|\\bdeath|\\bdied?\\b|\\bgrave|\\bfuneral', 'iu')],
   ['knife', new RegExp(нач + '(?:нож(?![а-яё]*ниц|к)|удар|оруж|кров[ьи](?![а-яё])|уби(?:ть|л|йц)|месть|мести(?![а-яё]))|\\bknife|\\bblade|\\bblood|\\brevenge|\\bkill', 'iu')],
   ['storm', new RegExp(нач + '(?:страх|страшн|ужас|паник|тошнот|тошнит|боюсь|боит|трево[гж]|испуг)|\\bfear|\\bpanic|\\bafraid|\\bnausea|\\bdread|\\bscared', 'iu')],

@@ -5,20 +5,22 @@
 //   тумблер    — настройка (`field:cs.SxL: on`): название и значение, нажать — покажет, где она;
 //   маркер     — слова и числа (`HUD на языке перевода`): нажать — покажет настройку с таким именем;
 //   плашка     — кусочек кода (`{"eng":"60"}`): нажать — скопирует;
-//   распечатка — код на несколько строк (```…```): раскраска, копирование, сворачивание.
+//   распечатка — код на несколько строк (```…```): раскраска, копирование, сворачивание;
+//                HTML под ней ещё и рисуется (assistant-show.js).
 //
 // Разметка — строкой: её ставит и готовый ответ, и печатающийся на глазах. Нажатия слушает
 // одно место на всё окно (слушать).
 //
 // Ссылка на источник (`(сообщение #214; HUD: Флаги)`) — сноска: тише текста, сообщение в ней открывается.
 
-import { escapeHtml } from '../utils.js?v=23.91.37-species.1';
-import { подписьКлюча, заголовокБлока, разобратьМетки } from '../block-edit.js?v=23.91.37-species.1';
-import { МЕТКИ } from '../codes.js?v=23.91.37-species.1';
-import { КАТАЛОГ } from '../deep-fields.js?v=23.91.37-species.1';
-import { т } from '../i18n.js?v=23.91.37-species.1';
-import { меньшеДвижения } from '../settings.js?v=23.91.37-species.1';
-import { ЗНАЧКИ } from './assistant-parts.js?v=23.91.37-species.1';
+import { escapeHtml } from '../utils.js?v=23.91.38-species.1';
+import { подписьКлюча, заголовокБлока, разобратьМетки } from '../block-edit.js?v=23.91.38-species.1';
+import { МЕТКИ } from '../codes.js?v=23.91.38-species.1';
+import { КАТАЛОГ } from '../deep-fields.js?v=23.91.38-species.1';
+import { т } from '../i18n.js?v=23.91.38-species.1';
+import { меньшеДвижения } from '../settings.js?v=23.91.38-species.1';
+import { ЗНАЧКИ } from './assistant-parts.js?v=23.91.38-species.1';
+import { рисуется, показать } from './assistant-show.js?v=23.91.38-species.1';
 
 const СТРОК_СРАЗУ = 10;     // длиннее — распечатка свёрнута
 const ЛЮДИ = new Set(['cs', 'bb']);
@@ -210,10 +212,12 @@ export function распечатка(сырые, язык = '', подпись =
   const л = код.split('\n');
   const текст = ТЕКСТ.test(язык) && !похожеНаКод(код);
   const имя = текст ? т('Текст') : (Object.hasOwn(ЯЗЫКИ, язык.toLowerCase()) && ЯЗЫКИ[язык.toLowerCase()]) || (язык && !ТЕКСТ.test(язык) ? язык : т('Код'));
-  const длинный = л.length > СТРОК_СРАЗУ || код.length > 900;
+  const длинный = л.length > СТРОК_СРАЗУ || код.length > 900, рисунок = !текст && рисуется(код, язык);
+  // Рядом с «Показать» «Показать целиком» путало бы: целиком — код или картинку?
+  const ещё = длинный ? `<button type="button" class="hud-as-print-more" data-more="${рисунок ? 'Весь код' : 'Показать целиком'}" aria-expanded="false">${escapeHtml(т(рисунок ? 'Весь код' : 'Показать целиком'))}</button>` : '';
   return `<div class="hud-as-print${текст ? ' is-text' : ''}${длинный ? ' is-long' : ''}"><div class="hud-as-print-head"><b>${escapeHtml([имя, подпись].filter(Boolean).join(' · '))}</b><button type="button" class="hud-as-tool is-copy hud-as-print-copy" aria-label="${escapeHtml(т('Копировать'))}" title="${escapeHtml(т('Копировать'))}">${ЗНАЧКИ.копия}</button></div>`
-    + `<div class="hud-as-print-in" data-code="${escapeHtml(код)}">${л.map(с => `<div class="hud-as-print-l">${с.trim() ? (текст ? escapeHtml(с) : раскрасить(с)) : ' '}</div>`).join('')}</div>`
-    + (длинный ? `<button type="button" class="hud-as-print-more" aria-expanded="false">${escapeHtml(т('Показать целиком'))}</button>` : '') + '</div>';
+    + `<div class="hud-as-print-in" data-code="${escapeHtml(код)}"${/^css$/i.test(язык) ? ' data-css="1"' : ''}>${л.map(с => `<div class="hud-as-print-l">${с.trim() ? (текст ? escapeHtml(с) : раскрасить(с)) : ' '}</div>`).join('')}</div>`
+    + (рисунок ? `<div class="hud-as-print-foot">${ещё}<button type="button" class="hud-as-print-show" aria-expanded="false">${ЗНАЧКИ.видит}<b>${escapeHtml(т('Показать'))}</b></button></div>` : ещё) + '</div>';
 }
 
 /** Рамка кода: { знак, язык, подпись } у начала, null — не она. */
@@ -295,7 +299,7 @@ const спокойно = меньшеДвижения;
 function развернуть(лист, кнопка) {
   const тело = лист.querySelector('.hud-as-print-in'), открыть = !лист.classList.contains('is-open');
   кнопка.setAttribute('aria-expanded', String(открыть));
-  кнопка.textContent = т(открыть ? 'Свернуть' : 'Показать целиком');
+  кнопка.textContent = т(открыть ? 'Свернуть' : кнопка.dataset.more || 'Показать целиком');
   const было = тело.offsetHeight;
   лист.classList.toggle('is-open', открыть);
   if (спокойно() || !тело.animate) return;
@@ -313,6 +317,7 @@ export function слушать(корень, связь) {
   };
   async function сделать(у) {
     if (у.matches('.hud-as-print-more')) { развернуть(у.closest('.hud-as-print'), у); return; }
+    if (у.matches('.hud-as-print-show')) { показать(у.closest('.hud-as-print'), у, корень); return; }
     if (у.matches('.hud-as-print-copy')) {
       const вышло = await связь.скопировать(у.closest('.hud-as-print').querySelector('.hud-as-print-in').dataset.code);
       у.innerHTML = ЗНАЧКИ[вышло ? 'галочка' : 'закрыть'];
@@ -350,7 +355,7 @@ export function слушать(корень, связь) {
     }
     отметить(у, await связь.скопировать(у.dataset.code));
   }
-  const ЧТО = '.hud-as-code, .hud-as-print-copy, .hud-as-print-more';
+  const ЧТО = '.hud-as-code, .hud-as-print-copy, .hud-as-print-more, .hud-as-print-show';
   const ловить = (e) => {
     const у = e.target.closest?.(ЧТО);
     // Отмечают сообщения на удаление — нажатие про сообщение, а не про код.
