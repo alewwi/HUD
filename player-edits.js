@@ -14,7 +14,7 @@
 // кто: 'user' / '@user' — игрок, 'char:Имя' или просто имя — человек из cs;
 // код: поле человека ('Prg', 'Bs'…) или путь раздела корня ('sc.Dt').
 
-import { namesLikelySame } from './names.js?v=23.91.36';
+import { namesLikelySame } from './names.js?v=23.91.37';
 
 const КЛЮЧ = 'tavernosHudEdits';
 export const ИГРОК = '@user';
@@ -37,7 +37,10 @@ function hudХода(м) {
   const был = кэшРазбора.get(м);
   if (был && был.текст === текст) return был.hud;
   let hud = null;
-  try { hud = разборХода(м) || null; } catch (_) { hud = null; }
+  try { hud = разборХода(м); } catch (_) { hud = null; }
+  // HUD хода выгружен, а файл ещё не прочитан: судить не по чему, запись жива.
+  if (hud === undefined) return undefined;
+  hud = hud || null;
   кэшРазбора.set(м, { текст, hud });
   return hud;
 }

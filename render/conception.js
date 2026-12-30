@@ -17,17 +17,18 @@
 // переформулировка давала бы новый бросок — лишний шанс. Поэтому ключ —
 // время близости и партнёр, а первый бросок по этому ключу запоминается.
 
-import { сохранитьМету } from '../chat-save.js?v=23.91.36';
-import { нужноПолноеИмя } from '../korean-names.js?v=23.91.36';
-import { namesLikelySame } from '../names.js?v=23.91.36';
-import { settings } from '../settings.js?v=23.91.36';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.36';
-import { полеВкл } from '../deep-fields.js?v=23.91.36';
-import { ручнойПол } from '../manual-gender.js?v=23.91.36';
-import { безМатки } from '../cast.js?v=23.91.36';
-import { наСдвиг } from '../chat-shift.js?v=23.91.36';
-import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.91.36';
-import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.91.36';
+import { сохранитьМету } from '../chat-save.js?v=23.91.37';
+import { нужноПолноеИмя } from '../korean-names.js?v=23.91.37';
+import { namesLikelySame } from '../names.js?v=23.91.37';
+import { settings } from '../settings.js?v=23.91.37';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.37';
+import { полеВкл } from '../deep-fields.js?v=23.91.37';
+import { ручнойПол } from '../manual-gender.js?v=23.91.37';
+import { безМатки } from '../cast.js?v=23.91.37';
+import { наСдвиг } from '../chat-shift.js?v=23.91.37';
+import { убралИгрок, последняяПравка, правленаМетка, правкаЖива, правкаПоля } from '../player-edits.js?v=23.91.37';
+import { убраноВХоде, меткиХода, ИГРОК as ИГРОК_УБРАННОГО } from '../cleared-fields.js?v=23.91.37';
+import { развернутьHUD } from '../offload.js?v=23.91.37';
 
 const КЛЮЧ = 'tavernosHudConception';
 const РАЗДЕЛЫ_ПЛЮС = ['отцы', 'толчки', 'знают', 'имена'];
@@ -1342,14 +1343,16 @@ export function послеПотери(кто, сценаMs = null) {
 export const словаПотери = (ход) => ПОТЕРЯ_В_ХОДЕ.test(String(ход || '')) && !НЕ_ПОТЕРЯ.test(String(ход || ''));
 // Есть ли отметка потери в последних ответах модели.
 const МЕТКА_ПОТЕРИ = /(?:^|[;"\s])lost\s*:\s*(?!empty|none)/i;
-const отметкаВХвосте = (чат) => (Array.isArray(чат) ? чат.slice(-4) : []).some(м => м && !м.is_user && typeof м.mes === 'string' && (МЕТКА_ПОТЕРИ.test(м.mes) || ПОТЕРЯ_В_ХОДЕ.test(м.mes)));
+// HUD ответа могли выгрузить в файл (offload.js) — отметку ищем в полном тексте.
+const сОтметкойПотери = (м) => { if (!м || м.is_user || typeof м.mes !== 'string') return false; const т = развернутьHUD(м.mes); return МЕТКА_ПОТЕРИ.test(т) || ПОТЕРЯ_В_ХОДЕ.test(т); };
+const отметкаВХвосте = (чат) => (Array.isArray(чат) ? чат.slice(-4) : []).some(сОтметкойПотери);
 // Якоря последних ответов с отметкой потери (см. якорьСообщения).
 function якоряОтметки(чат) {
   const итог = [];
   if (!Array.isArray(чат)) return итог;
   for (let i = Math.max(0, чат.length - 4); i < чат.length; i++) {
     const м = чат[i];
-    if (м && !м.is_user && typeof м.mes === 'string' && (МЕТКА_ПОТЕРИ.test(м.mes) || ПОТЕРЯ_В_ХОДЕ.test(м.mes))) итог.push(якорьСообщения(м, i));
+    if (сОтметкойПотери(м)) итог.push(якорьСообщения(м, i));
   }
   return итог;
 }

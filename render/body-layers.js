@@ -51,7 +51,7 @@ export function ощущенияИзТекста(...тексты) {
 const КУПАЛЬНИК = слово('бикини|купальник|bikini|swimsuit|bathing suit|swimwear');
 export const ВЕЩИ = [
   ['bra', 'Бельё сверху', слово('бикини|купальник|bikini|swimsuit|bathing suit|swimwear|бюстгальтер|лифчик|бра(?![\\p{L}])|бюстье|корсет|топик-бра|bra(?![\\p{L}])|bralette|bustier|corset')],
-  ['panties', 'Бельё снизу', слово('трусик|трусы|стринг|бельё|белье|боксер|плавк|panties|knickers|thong|underwear|lingerie|boxers|briefs')],
+  ['panties', 'Бельё снизу', слово('трусик|трусы|стринг|бельё|белье|бокс[её]р(?!ск\\p{L}*\\s+(?:\\p{L}+\\s+)?(?:бинт|перчат|ботин|халат))|плавк|panties|knickers|thong|underwear|lingerie|boxers|briefs')],
   ['stockings', 'Чулки', слово('чул|колгот|гольф|гетр|носк|stocking|tights|pantyhose|socks?(?![\\p{L}])|knee-high')],
   // «Сорочка» — мужская рубашка; платье — только ночная, кружевная, на бретельках.
   ['dress', 'Платье', слово('плать|сарафан|халат|комбинезон|ночнушк|ночн\\p{L}* сорочк|(?:кружевн|атласн)\\p{L}* сорочк|сорочк\\p{L}*,? (?:на бретел|до (?:колен|пят|щиколот|середин))|dress|sundress|robe|bathrobe|jumpsuit|overalls|nightgown|nightie|slip dress|gown')],

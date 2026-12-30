@@ -13,12 +13,12 @@
 // Пополняется сама: при открытии чата — фоном, по кусочку, все HUD, которых в
 // летописи ещё нет; после каждого ответа, свайпа и правки — последние ходы.
 
-import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.91.36';
-import { extractHudBlock } from './hud-block.js?v=23.91.36';
-import { развернутьHUD } from './offload.js?v=23.91.36';
-import { parseHUDComplex } from './hud-parser.js?v=23.91.36';
-import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.91.36';
-import { времяОтправки } from './chat-stats.js?v=23.91.36';
+import { прочитатьЛетопись, дописатьЛетопись, выжимкаHUD, ключСообщения, КЛЮЧ_ЛЕТОПИСИ } from './chronicle.js?v=23.91.37';
+import { extractHudBlock } from './hud-block.js?v=23.91.37';
+import { развернутьHUD } from './offload.js?v=23.91.37';
+import { parseHUDComplex } from './hud-parser.js?v=23.91.37';
+import { музыкаХода, музыкаДляЛетописи } from './render/music-data.js?v=23.91.37';
+import { времяОтправки } from './chat-stats.js?v=23.91.37';
 
 const кэш = new Map();   // имя файла → { хранилище: { [КЛЮЧ_ЛЕТОПИСИ]: … }, карта, загрузка, таймер }
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };
@@ -560,9 +560,10 @@ export async function стеретьВЛетописи(правка) {
   if (!await сохранитьЛетописьСейчас()) throw new Error('Не удалось сохранить летопись');
 }
 
-/** Выжимка HUD сообщения (с музыкой хода, если она подобрана) или null. */
-export function выжимкаСообщения(m) {
-  const блок = extractHudBlock(текстСообщения(m));
+/** Выжимка HUD сообщения (с музыкой хода, если она подобрана) или null.
+ *  полный — текст с HUD из файла, если ход выгружен (offload.js). */
+export function выжимкаСообщения(m, полный = текстСообщения(m)) {
+  const блок = extractHudBlock(полный);
   if (!блок) return null;
   try { return выжимкаHUD(parseHUDComplex(блок), музыкаДляЛетописи(музыкаХода(m))); } catch (_) { return null; }
 }

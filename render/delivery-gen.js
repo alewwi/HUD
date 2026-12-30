@@ -11,16 +11,16 @@
 //
 // TavernOS HUD © 2026 alewwi — https://github.com/alewwi/HUD — GNU AGPL-3.0, see LICENSE and NOTICE.md.
 
-import { escapeHtml, битыеСлэши } from '../utils.js?v=23.91.36';
-import { лорТекстом } from './lore-share.js?v=23.91.36';
-import { settings } from '../settings.js?v=23.91.36';
-import { т, английский } from '../i18n.js?v=23.91.36';
-import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.91.36';
-import { связьПраздников } from './holiday-lore.js?v=23.91.36';
-import { отправить, профильОкна, текстОтвета, эпохаПраздников, своиЛорбуки, ждёмМс, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.36';
-import { историяДляПраздника, полеСообщений, подключитьСообщения } from './holiday-day.js?v=23.91.36';
-import { строкаЗнаков, вПределах, подключитьЗнаки } from './char-limit.js?v=23.91.36';
-import { разобратьВитрину, рисунокТовара } from './delivery.js?v=23.91.36';
+import { escapeHtml, битыеСлэши } from '../utils.js?v=23.91.37';
+import { лорТекстом } from './lore-share.js?v=23.91.37';
+import { settings } from '../settings.js?v=23.91.37';
+import { т, английский } from '../i18n.js?v=23.91.37';
+import { карточкаПерсонажа, персонаИгрока } from './assistant.js?v=23.91.37';
+import { связьПраздников } from './holiday-lore.js?v=23.91.37';
+import { отправить, профильОкна, текстОтвета, эпохаПраздников, своиЛорбуки, ждёмМс, языкПраздников, рядПрофиля, подключитьПрофили, полеТокенов, токеныОкна, подключитьТокены, причинаОшибки } from './holiday-gen.js?v=23.91.37';
+import { историяДляПраздника, полеСообщений, подключитьСообщения } from './holiday-day.js?v=23.91.37';
+import { строкаЗнаков, вПределах, подключитьЗнаки } from './char-limit.js?v=23.91.37';
+import { разобратьВитрину, рисунокТовара } from './delivery.js?v=23.91.37';
 
 function контекст() { try { return globalThis.SillyTavern?.getContext?.() || null; } catch (_) { return null; } }
 function сохранитьНастройки() { try { связьПраздников().сохранить?.(); } catch (_) { /* не критично */ } }

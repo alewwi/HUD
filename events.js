@@ -16,49 +16,49 @@
 //                              perf-кластером в index.js по мере смены режима.
 // Всё остальное (settings, функции) — стабильные ссылки.
 
-import { следить, переложить, вКолонке, приСменеШирины } from './wide-layout.js?v=23.91.36';
-import { раздвинуть, приСменеШириныТелефона } from './phone-width.js?v=23.91.36';
-import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.36';
-import { уверены } from './confirm-erase.js?v=23.91.36';
-import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.36';
-import { openPhoneMediaViewer } from './render/phone.js?v=23.91.36';
+import { следить, переложить, вКолонке, приСменеШирины } from './wide-layout.js?v=23.91.37';
+import { раздвинуть, приСменеШириныТелефона } from './phone-width.js?v=23.91.37';
+import { invalidateAvatarCache, refreshAvatarFaces } from './avatars.js?v=23.91.37';
+import { уверены } from './confirm-erase.js?v=23.91.37';
+import { applyRelGraphFocus, setRelGraphExpandedState, растянутьСвойВид } from './render/relations-graph.js?v=23.91.37';
+import { openPhoneMediaViewer } from './render/phone.js?v=23.91.37';
 // X-ray на всю ширину: кнопка «Крупнее» в шапке темпа (свои обработчики нажатий).
-import './render/xray-full.js?v=23.91.36';
-import { обновитьГалереи } from './render/phone-extra.js?v=23.91.36';
-import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.36';
-import { прикрытьСырой } from './raw-guard.js?v=23.91.36';
-import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.36';
-import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.36';
-import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.36';
-import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.36';
-import { кнопкиПузыря } from './render/messenger.js?v=23.91.36';
-import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.36';
-import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.36';
-import { открытьПолныйHUD, переключитьРаздел } from './render/summary-card.js?v=23.91.36';
-import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.36';
-import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.36';
-import { общееДляЧата } from './chat-looks.js?v=23.91.36';
-import { полеВкл } from './deep-fields.js?v=23.91.36';
-import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.36';
-import { живойШрифт } from './fonts.js?v=23.91.36';
-import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.36';
-import { полныйПорядок } from './tabs-order.js?v=23.91.36';
-import { getWorldVotes } from './render/world.js?v=23.91.36';
-import { действиеМира } from './render/world-views.js?v=23.91.36';
-import { действиеЛинейки } from './render/views-story.js?v=23.91.36';
-import { действиеПредметов } from './render/views-things.js?v=23.91.36';
-import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.36';
-import { действиеМузыки } from './render/music.js?v=23.91.36';
-import { раскрытьПорцию } from './render/long-list.js?v=23.91.36';
-import { прогретьИсторию } from './render/carryover.js?v=23.91.36';
-import { подключитьПалитру } from './color-picker.js?v=23.91.36';
-import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.36';
-import { вКадр, замер } from './utils.js?v=23.91.36';
-import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.36';
-import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.36';
-import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.36';
-import { пометитьЭффекты } from './render/fx.js?v=23.91.36';
-import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.36';
+import './render/xray-full.js?v=23.91.37';
+import { обновитьГалереи } from './render/phone-extra.js?v=23.91.37';
+import { обработатьКликКалендаря } from './render/calendar.js?v=23.91.37';
+import { прикрытьСырой } from './raw-guard.js?v=23.91.37';
+import { кликТелефона, изменениеНастроек, вводНастроек, наполнитьНастройки, подключитьТелефонные, КЛЮЧИ_ВИДА as КЛЮЧИ_СВОЕГО_ВИДА } from './render/phone-settings.js?v=23.91.37';
+import { нажатиеВБанке, вводВБанке, указательВБанке } from './render/bank.js?v=23.91.37';
+import { нажатиеВДоме, клавишаВДоме } from './render/home.js?v=23.91.37';
+import { нажатиеВКошельке } from './render/wallet-plan.js?v=23.91.37';
+import { кнопкиПузыря } from './render/messenger.js?v=23.91.37';
+import { пересчитатьШторку } from './render/phone-shade.js?v=23.91.37';
+import { ключСтроки, запомнитьПрочитанное, прочитаноЛи } from './phone-read.js?v=23.91.37';
+import { открытьПолныйHUD, переключитьРаздел, меткиСразу } from './render/summary-card.js?v=23.91.37';
+import { getTheme, themeVars, presetRowHTML, paletteRowHTML, палитрыТемы, развернутьПалитру, ключПравок, темаЗвезды, темаИзФайлаЧата, THEME_KEYS, КЛЮЧИ_ВИДА, КАДР_СВОИХ_КАРТИНОК, ЛИЧНЫЕ_КЛЮЧИ, заготовитьТему, готовностьТемы } from './themes.js?v=23.91.37';
+import { themeSnapshot, parseThemeFile, снимокТемы, основаВида, видыПоУмолчанию, видДоТемы, записатьВидДоТемы, вернутьВидДоТемы, значенияРавны, КЛЮЧИ_ФАЙЛА } from './theme-file.js?v=23.91.37';
+import { общееДляЧата } from './chat-looks.js?v=23.91.37';
+import { полеВкл } from './deep-fields.js?v=23.91.37';
+import { settings, defaultSettings, темаВида, оформлениеТемы, НАСЛЕДУЕТ_ТЕЛЕФОН, унаследованноеТелефоном, КЛЮЧИ_АВТО, КЛЮЧИ_МЕСТ, меньшеДвижения } from './settings.js?v=23.91.37';
+import { живойШрифт } from './fonts.js?v=23.91.37';
+import { ВИДЫ_БЛОКОВ } from './render/views.js?v=23.91.37';
+import { полныйПорядок } from './tabs-order.js?v=23.91.37';
+import { getWorldVotes } from './render/world.js?v=23.91.37';
+import { действиеМира } from './render/world-views.js?v=23.91.37';
+import { действиеЛинейки } from './render/views-story.js?v=23.91.37';
+import { действиеПредметов } from './render/views-things.js?v=23.91.37';
+import { поднять, опустить, плашкаПод } from './render/lift.js?v=23.91.37';
+import { действиеМузыки } from './render/music.js?v=23.91.37';
+import { раскрытьПорцию } from './render/long-list.js?v=23.91.37';
+import { прогретьИсторию } from './render/carryover.js?v=23.91.37';
+import { подключитьПалитру } from './color-picker.js?v=23.91.37';
+import { подключитьЗаменуЭмодзи } from './emoji-fallback.js?v=23.91.37';
+import { вКадр, замер } from './utils.js?v=23.91.37';
+import { подключитьЦепочкуПрокрутки } from './scroll-chain.js?v=23.91.37';
+import { подключитьПропускПодсветки } from './skip-highlight.js?v=23.91.37';
+import { прочитаноВPhoneST } from './phone-st-link.js?v=23.91.37';
+import { пометитьЭффекты } from './render/fx.js?v=23.91.37';
+import { ID_ТАВЕРНЫ, кнопкаТаверныHTML, сброситьСлежку } from './tavern-theme.js?v=23.91.37';
 
 // Приватен для модуля: initObserver — единственное место создания.
 let observer = null;
@@ -2150,7 +2150,11 @@ export function initObserver(ctx, chatContainer) {
     // ниже всё равно пройдёт и выйдет рано: карточка уже на месте.
     if (вернутьЖивуюСразу) touchedMessages.forEach(mes => { if (mes.isConnected) вернутьЖивуюСразу(mes); });
     // Карточки ещё нет — вместо голого кода заглушка, до отрисовки кадра.
-    touchedMessages.forEach(mes => { if (mes.isConnected) прикрытьСырой(mes); });
+    touchedMessages.forEach(mes => {
+      if (!mes.isConnected) return;
+      прикрытьСырой(mes);
+      try { меткиСразу(mes); } catch (e) { console.warn('[TavernOS HUD] сводка выгруженного HUD', e); }
+    });
     touchedMessages.forEach(mes => ЖДУЩИЕ.add(mes));
     if (avatarChanged) аватаркиМенялись = true;
 

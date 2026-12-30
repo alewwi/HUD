@@ -175,7 +175,8 @@ The list is built from the "🔬 Fine tuning" catalog and the question-mark dict
 ### Slow, or the chat takes long to open
 - Turn on **"Build a tab only when it is opened"**, **"Lighten old collapsed cards"** and **"Long chat mode"** (🐢 If the Tavern lags).
 - Lower **"🪶 Build the latest cards right away"** and set a **"🧹 Card limit"**.
-- If the chat itself takes long to save and open — **🗜 Unload the chat**: full HUDs of old turns go to Tavern files, with summaries left in their place. **↩ Restore all** puts them back.
+- If the chat itself takes long to save and open — **🗜 Unload the chat**: full HUDs of old turns go to Tavern files, with summaries left in their place. The number "Leave the last messages alone" decides how many latest messages keep their cards (40; 0 — none). **↩ Restore all** puts the HUDs back. **Two devices and syncing:** full HUDs live apart from the chat, in `user/files/hud-offload-….json`. One Tavern opened from a phone over the network works as usual, and so does syncing the whole user folder. If only the chats are copied, the other device keeps just the summaries: add `user/files` to your sync, or press “↩ Restore all” first.
+- If you often edit the HUD — **↶ Previous HUD versions** (same place): the copies behind the "↶" button can be moved to a file, and the button keeps working, or deleted for good. There you also set how many copies to keep for each reply, how many of the latest replies to leave alone and how many copies to leave when deleting: 0 — all are deleted.
 - After offloading, the archive, the tree and everyday life still see old turns through the chat chronicle.
 
 ### Settings and devices

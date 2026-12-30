@@ -11,9 +11,9 @@
 // Модель о последствиях не вспомнит: что с зашитым предплечьем нельзя под
 // душ, что ночь после схватки короткая, что после боя кусок в горло не лезет.
 
-import { settings } from '../settings.js?v=23.91.36';
-import { flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.36';
-import { namesLikelySame } from '../names.js?v=23.91.36';
+import { settings } from '../settings.js?v=23.91.37';
+import { flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.37';
+import { namesLikelySame } from '../names.js?v=23.91.37';
 
 const Ч = 3600e3, СУТКИ = 864e5;
 const текст = (v) => (v === null || v === undefined ? '' : String(снятьЗаглушки(flattenFieldValue(v)) || '')).trim();
@@ -104,7 +104,16 @@ export function этоРана(р) {
 }
 // Скула, губа, нос — тоже «голова», но свет и чтение им не помеха.
 const ЛИЦО = /(?<![\p{L}])(?:лиц|скул|губ|нос(?:а|у|ом|е|ов\p{L}*)?(?![\p{L}])|перенос|щ[её]к|бров|подбород|ух[оа](?![\p{L}])|мочк|face|cheek|lips?(?![\p{L}])|nose|nasal|chin|brow|ear(?:s|lobe)?(?![\p{L}]))/iu;
-const чемуМешает = (р) => (р.зона === 'голова' && ЛИЦО.test(р.zn + ' ' + р.nm) && !/сотрясен|контуз|череп|concussion|skull/i.test(р.nm) ? [] : МЕШАЕТ[р.зона] || []);
+// Мочить нельзя открытую рану, шов, ожог, гипс и повязку. Ушибу, синяку,
+// растяжению и царапине душ не помеха.
+const МОЧИТЬ_МОЖНО = /(?<![\p{L}])(?:ушиб|синяк|гематом|кровоподт|царапин|исцарап|расцарап|ссадин|растяжен|вывих|подвывих|сбит|содран|ободран|нат[её]рт|мозол|bruis|h(?:a)?ematoma|scratch|sprain|strain|graze|scrape|abrasion|dislocat)/iu;
+const МОЧИТЬ_НЕЛЬЗЯ = /(?<![\p{L}])(?:порез|резан|рассеч|рван|ран(?:а|ы|у|ой)(?![\p{L}])|глубок\p{L}*\s+(?!ушиб|синяк|гематом)|шов(?![\p{L}])|шв(?:ы|ов|ам)|ожог|обожж|пул(?:я|и|ев)|огнестр|нож|колот|перелом|сломан|укус|прокус|прокол|разрыв|гипс|лонгет|повязк|бинт|забинт|cuts?(?![\p{L}])|gash|lacerat|wound|stitch|sutur|burn|bullet|gunshot|stab|fractur|broken|bite|bitten|punctur|deep\s+(?!bruis|h(?:a)?ematoma)|cast(?![\p{L}])|splint|bandag|dress(?:ed|ing))/iu;
+const неМешаетМыться = (р) => { const s = р.nm + ' ' + String(р.trt || '').replace(/(?<![\p{L}])(?:без|снят\p{L}*|no|without)\s+\p{L}+/giu, ' '); return МОЧИТЬ_МОЖНО.test(р.nm) && !МОЧИТЬ_НЕЛЬЗЯ.test(s); };
+// Чем закрыта рана — или, если «без обработки», что за рана.
+const БЕЗ_ЛЕЧЕНИЯ = /^\s*(?:без\s|не\s|нет(?![\p{L}])|никак|none|no\s|not\s|untreated|—|-)/iu;
+export const чемЗакрыта = (р) => (р.trt && !БЕЗ_ЛЕЧЕНИЯ.test(р.trt) ? р.trt : р.nm);
+const чемуМешает = (р) => чемуМешаетЗона(р).filter(д => д !== 'мыться' || !неМешаетМыться(р));
+const чемуМешаетЗона = (р) => (р.зона === 'голова' && ЛИЦО.test(р.zn + ' ' + р.nm) && !/сотрясен|контуз|череп|concussion|skull/i.test(р.nm) ? [] : МЕШАЕТ[р.зона] || []);
 // Модель иногда пишет зону по-английски: «head», «left forearm».
 export function зонаСловом(р) {
   const zn = String((р && р.zn) || '');

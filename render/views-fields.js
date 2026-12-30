@@ -12,17 +12,17 @@
 // Не разобрали данные — пустая строка, и поле рисуется по-старому.
 // Оформление — css/views-fields.css.
 
-import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss } from '../utils.js?v=23.91.36';
-import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.36';
-import { ИКОНКИ, ико } from './view-icons.js?v=23.91.36';
-import { запаснойЗнак } from './decor-memory.js?v=23.91.36';
-import { вещьРисунком } from './clothes-art.js?v=23.91.36';
-import { вещьНеНаСебе } from './body-layers.js?v=23.91.36';
-import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, вагон, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.36';
-import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.36';
-import { рисункиКлюча, стикерПункта, подвескаПункта, настоящийЭмодзи, низка } from './key-art.js?v=23.91.36';
-import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.36';
-import { settings } from '../settings.js?v=23.91.36';
+import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss } from '../utils.js?v=23.91.37';
+import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.37';
+import { ИКОНКИ, ико } from './view-icons.js?v=23.91.37';
+import { запаснойЗнак } from './decor-memory.js?v=23.91.37';
+import { вещьРисунком } from './clothes-art.js?v=23.91.37';
+import { вещьНеНаСебе } from './body-layers.js?v=23.91.37';
+import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, вагон, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.37';
+import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.37';
+import { рисункиКлюча, стикерПункта, подвескаПункта, настоящийЭмодзи, низка } from './key-art.js?v=23.91.37';
+import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.37';
+import { settings } from '../settings.js?v=23.91.37';
 
 const т = (s) => escapeHtml(String(s ?? '').trim());
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто|—|-|nc|n\/c)$/i.test(String(v).trim());

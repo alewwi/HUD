@@ -581,7 +581,8 @@ The extension is built for chats with hundreds of messages and for phones:
 - **Only on the side** — a single full card is built, in the side panel; messages get a small button instead of the card.
 - **Parse cache** in IndexedDB and a background worker for heavy history parsing.
 - **KoboldCpp context cache** — in Text Completion the HUD instruction is a regular SillyTavern extension prompt placed before the reply prefix: it counts toward the context budget and stays the same between turns, so KoboldCpp doesn't reprocess the whole chat on every reply. Requests with a negative prompt also get the instruction and no longer need a second repair request.
-- **🗜 Unload the chat** (🐢 If the Tavern lags) — full HUDs of old turns, inactive swipes and message copies move into SillyTavern files, and a turn summary stays in their place. Earlier HUD versions left by regenerations go there too. SillyTavern rewrites the whole chat on every save, so a lighter file saves noticeably faster: a 111-reply chat went from 67 to 29 MB. The model sees the same summaries as before; daily life, the archive and lists from past turns read the full blocks from the file; «Restore all» brings the chat back byte for byte, and every summary has a «bring back the full HUD» button.
+- **🗜 Unload the chat** (🐢 If the Tavern lags) — full HUDs of old turns, inactive swipes and message copies move into SillyTavern files, and a turn summary stays in their place. You choose how many latest messages to leave alone: 40 by default, and 0 unloads them all. Earlier HUD versions left by regenerations go there too. SillyTavern rewrites the whole chat on every save, so a lighter file saves noticeably faster: a 111-reply chat went from 67 to 29 MB. The model sees the same summaries as before; daily life, the archive and lists from past turns read the full blocks from the file; «Restore all» brings the chat back byte for byte, and every summary has a «bring back the full HUD» button. **Two devices and syncing:** full HUDs live apart from the chat, in `user/files/hud-offload-….json`. One Tavern opened from a phone over the network works as usual, and so does syncing the whole user folder. If only the chats are copied, the other device keeps just the summaries: add `user/files` to your sync, or press “↩ Restore all” first.
+- **↶ Previous HUD versions** (same place) — before every edit and regeneration the HUD keeps the previous version, and in a chat where it is edited often these copies take up to half of the file. You can move them to a file ("↶" keeps working) or delete them for good. You decide how many copies to keep for each reply (10 at first, 0 — none, no upper limit), how many of the latest replies to leave alone and how many copies to leave when deleting (0 — all are deleted), and before deleting the HUD names the number of copies and the megabytes.
 
 ---
 
@@ -769,8 +770,9 @@ Turn on lazy tabs, lighter old cards and "Long chat mode" (🐢 If the Tavern la
 
 ## Changelog
 
-The latest version is **23.91.36**
+The latest version is **23.91.37**
 
+- 🗜 Unloading the chat: you decide how many of the latest HUDs to leave alone and how many previous versions to keep, and the model gets everything as usual. Playing on two devices is explained. In “Daily life” the weather hint knows clothes better.
 - 🎂 The assistant corrects a character's age and yours, and a fix in an older reply reaches the current HUD. It no longer freezes before a request on a long chat, and the bell frame does not blink.
 - 📔 Contempt in diaries is redrawn: a plum page turns yellow like bile, with its own drawing in every diary view. Long mood names are no longer cut off.
 - 📏 Changing the height of the HUD and the phone no longer freezes the page, and the live example in the settings is three times lighter.
