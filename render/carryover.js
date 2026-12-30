@@ -14,36 +14,36 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.91.37';
-import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.91.37';
-import { normalizeJSONData } from '../schema.js?v=23.91.37';
-import { наборАватарок, settings } from '../settings.js?v=23.91.37';
-import { статусРужья } from '../codes.js?v=23.91.37';
-import { extractHudBlock } from '../hud-block.js?v=23.91.37';
-import { развернутьHUD, ждётБлоков } from '../offload.js?v=23.91.37';
-import { естьЗаглушкаHUD } from '../hud-block.js?v=23.91.37';
-import { namesLikelySame } from '../names.js?v=23.91.37';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.91.37';
-import { readParsed, writeParsed } from '../store.js?v=23.91.37';
-import { разобратьПричину, сдвигиЧата, снятьШрамыНаугад, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.91.37';
-import { ключСлуха } from './rumor-times.js?v=23.91.37';
-import { применитьСтупени, ступениВкл, дополнитьШаги, сдвигОтПравки, сведенияДля, разобратьСтроку, забытьЧужиеШаги, починитьДоверие } from './trust-stages.js?v=23.91.37';
-import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.91.37';
-import { родствоИз } from './family-tree.js?v=23.91.37';
-import { другДоЧата } from './old-friends.js?v=23.91.37';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.91.37';
-import { сPhoneST } from '../phone-st-link.js?v=23.91.37';
-import { телефоныБезЧужого } from '../phone-foreign.js?v=23.91.37';
-import { полеВкл } from '../deep-fields.js?v=23.91.37';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.91.37';
-import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.91.37';
-import { платежиДоставки } from './delivery.js?v=23.91.37';
-import { подписьПеревода } from './msg-parts.js?v=23.91.37';
-import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.91.37';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.91.37';
+import { parseHUDComplex } from '../hud-parser.js?v=23.91.38';
+import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.91.38';
+import { normalizeJSONData } from '../schema.js?v=23.91.38';
+import { наборАватарок, settings } from '../settings.js?v=23.91.38';
+import { статусРужья } from '../codes.js?v=23.91.38';
+import { extractHudBlock } from '../hud-block.js?v=23.91.38';
+import { развернутьHUD, ждётБлоков } from '../offload.js?v=23.91.38';
+import { естьЗаглушкаHUD } from '../hud-block.js?v=23.91.38';
+import { namesLikelySame } from '../names.js?v=23.91.38';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.91.38';
+import { readParsed, writeParsed } from '../store.js?v=23.91.38';
+import { разобратьПричину, сдвигиЧата, снятьШрамыНаугад, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.91.38';
+import { ключСлуха } from './rumor-times.js?v=23.91.38';
+import { применитьСтупени, ступениВкл, дополнитьШаги, сдвигОтПравки, сведенияДля, разобратьСтроку, забытьЧужиеШаги, починитьДоверие } from './trust-stages.js?v=23.91.38';
+import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.91.38';
+import { родствоИз } from './family-tree.js?v=23.91.38';
+import { другДоЧата } from './old-friends.js?v=23.91.38';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.91.38';
+import { сPhoneST } from '../phone-st-link.js?v=23.91.38';
+import { телефоныБезЧужого } from '../phone-foreign.js?v=23.91.38';
+import { полеВкл } from '../deep-fields.js?v=23.91.38';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.91.38';
+import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.91.38';
+import { платежиДоставки } from './delivery.js?v=23.91.38';
+import { подписьПеревода } from './msg-parts.js?v=23.91.38';
+import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.91.38';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.91.38';
 // Правка игрока в ✎ главнее склейки ходов (player-edits.js).
-import { правкиПрефикса } from '../player-edits.js?v=23.91.37';
-import { убранноеИзЗаживления } from '../turn-notes.js?v=23.91.37';
+import { правкиПрефикса } from '../player-edits.js?v=23.91.38';
+import { убранноеИзЗаживления } from '../turn-notes.js?v=23.91.38';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
 // Поле, которое модель записала объектом («"Mns": {"phs": "paused"}»), — строкой
@@ -832,7 +832,7 @@ export function новыеСверху(data) {
 }
 // Возраст: HUD показывает то, что написала модель; расхождение с датой рождения
 // спрашивает у игрока карточка персонажа (age-check.js).
-export { возрастКДате } from '../age-check.js?v=23.91.37';
+export { возрастКДате } from '../age-check.js?v=23.91.38';
 // Переводы из переписки — сразу в кошельке (render/wallet-transfers.js), на обоих
 // телефонах: после зеркала переписка у каждого своя. Перевод «подтверждён»,
 // если модель записала такую же операцию в каком-то ходе с этим переводом:

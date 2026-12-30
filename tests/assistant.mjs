@@ -903,6 +903,29 @@ console.log('\nСюжет и HUD');
     }
     проверить('код: одиночная кавычка — просто знак', м('5` и всё') === '<p>5` и всё</p>');
   }
+  {
+    const П = await модуль('render/assistant-show.js'), м = R.разметкаОтвета, к = '```';
+    const див = '<div class="n" style="color:gold">\n  <b>Записка</b>\n</div>', кнопок = (s) => (м(s).match(/hud-as-print-show/g) || []).length, кодов = (s) => [...м(s).matchAll(/hud-as-print-in" data-code="([^"]*)"/g)].map(x => x[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"'));
+    проверить('показать: у HTML и SVG есть кнопка', кнопок(к + 'html\n' + див + '\n' + к) === 1 && кнопок(к + 'svg\n<svg viewBox="0 0 9 9"><path d="M0 0"/></svg>\n' + к) === 1 && кнопок(к + '\n' + див + '\n' + к) === 1);
+    проверить('показать: у остального кода и у одних стилей кнопки нет', ['json\n{"a":"<b>"}', 'css\n.a { color: red; }', 'js\nx = "<div>";', 'xml\n<место>лес</место>', 'html\n<style>.a{color:red}</style>', 'text\nпросто слова'].every(s => кнопок(к + s + '\n' + к) === 0));
+    проверить('показать: HTML без рамки — один блок с кнопкой, слова вокруг целы', кнопок('Вот:\n<style>\n.n { color: red; }\n</style>\n\n' + див + '\nНравится?') === 1
+      && кодов('Вот:\n<style>\n.n { color: red; }\n</style>\n\n' + див + '\nНравится?')[0] === '<style>\n.n { color: red; }\n</style>\n\n' + див && /^<p>Вот:<\/p>.*<p>Нравится\?<\/p>$/s.test(м('Вот:\n' + див + '\nНравится?')), м('Вот:\n' + див + '\nНравится?'));
+    проверить('показать: вложенные теги и целая страница не рвутся', кодов('<div>\n<div>\nа\n</div>\n\nб\n</div>\nслова')[0] === '<div>\n<div>\nа\n</div>\n\nб\n</div>' && кодов('<!DOCTYPE html>\n<html>\n<body>\n<p>а</p>\n</body>\n</html>\nслова')[0].endsWith('</html>'));
+    проверить('показать: фраза про тег остаётся фразой', ['<div> — это просто блок.\nА дальше слова.', 'Тег <div style="x"> в строке', '<место>лес</место>', '<b>раз</b>'].every(s => !/hud-as-print/.test(м(s))));
+    проверить('показать: незакрытый тег не съедает слова после себя', /<p>Дальше просто слова<\/p>$/.test(м('<div class="n">\n<p>а</p>\nДальше просто слова')) && /hud-as-print/.test(м('<div class="n">\n<p>а</p>\nДальше просто слова')));
+    проверить('показать: рамка кода после незакрытого тега цела', кодов('<div class="n">\n' + к + 'json\n{"a":1}\n' + к).length === 2);
+    const б = (...в) => в.map(x => ({ css: x[0] === '.', код: x }));
+    проверить('показать: стили из соседнего блока — к своему HTML', П.стилиК(б('<a>', '.а'), 0) === '.а' && П.стилиК(б('.а', '<a>', '.б'), 1) === '.а\n.б' && П.стилиК(б('<1>', '.1', '<2>', '.2'), 0) === '.1' && П.стилиК(б('<1>', '.1', '<2>', '.2'), 2) === '.2' && П.стилиК(б('.1', '<1>', '.2', '<2>'), 3) === '.2' && П.стилиК(б('<1>'), 0) === '');
+    const стр = П.страница('<p>а</p>', '.a{}</style><script>', { цвет: 'red;}</style>', шрифт: 'A', размер: '14px' });
+    проверить('показать: запрет на интернет стоит раньше кода модели, стили не вырываются', стр.indexOf("default-src 'none'") > 0 && стр.indexOf("default-src 'none'") < стр.indexOf('<p>а</p>') && !/script-src/.test(стр) && (стр.match(/<\/style>/g) || []).length === 2, стр);
+    проверить('показать: предупреждает только о том, чего правда не будет', П.чегоНет(див).length === 0 && П.чегоНет('<svg xmlns="http://www.w3.org/2000/svg"><use href="#a"/></svg><img src="data:image/png;base64,AA"><i style="background:url(#g)">').length === 0
+      && П.чегоНет('<script>x()</script>').length === 1 && П.чегоНет('<b onclick="x()">').length === 1 && П.чегоНет('@import url("https://a.b/c.css");').length === 1 && П.чегоНет('<img class="a" src="https://a.b/c.png">').length === 1 && П.чегоНет('a{background:url(\'https://a.b/c.png\')}').length === 1,
+      [П.чегоНет('<svg xmlns="http://www.w3.org/2000/svg"><use href="#a"/></svg><img src="data:image/png;base64,AA"><i style="background:url(#g)">'), П.чегоНет('a{background:url(\'https://a.b/c.png\')}')]);
+    const исходник = fs.readFileSync(new URL('../render/assistant-show.js', import.meta.url), 'utf8');
+    проверить('показать: рамка без права на скрипты', /setAttribute\('sandbox', 'allow-same-origin'\)/.test(исходник) && !/'[^'\n]*allow-(?:scripts|top-navigation|popups|forms)[^'\n]*'/.test(исходник));
+    const t0 = Date.now(); м('<div class="a">\n'.repeat(4000)); м('<div>'.repeat(20000)); м('<div class="a">x</div>\n\n'.repeat(3000)); П.чегоНет('<img '.repeat(4000));
+    проверить('показать: длинный код не тормозит', Date.now() - t0 < 1500, Date.now() - t0);
+  }
   проверить('списки с номерами остаются с номерами', R.разметкаОтвета('1. а\n2. б') === '<ol><li>а</li><li>б</li></ol>' && R.разметкаОтвета('2. б') === '<ol start="2"><li>б</li></ol>' && R.разметкаОтвета('## Глава\n---\nтекст') === '<p><b>Глава</b></p><p>текст</p>' && !/<script/.test(R.разметкаОтвета('1. <script>x</script>')));
   проверить('раздумья — не ответ', R.parseAssistantAnswer('<think>долго') === '' && R.parseAssistantAnswer('мысли</think>ответ') === 'ответ' && R.parseAssistantAnswer('<think>a</think>да') === 'да');
   const чужой = 'Вот:\n\n```json\n{"a":1}\n```\n\nА слово "settings": {x} — просто слово.';

@@ -12,33 +12,33 @@
 // снимке. Решаем автоматически по снимку (идёт ли сцена) и по словам в
 // последних сообщениях (начинается ли она).
 
-import { settings } from './settings.js?v=23.91.37';
-import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.91.37';
-import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.37';
-import { безЧужихПереписок } from './phone-foreign.js?v=23.91.37';
+import { settings } from './settings.js?v=23.91.38';
+import { чейТелефон, телефонВОтсутствие, естьВторойТелефон, телефонИгрокаВторым, имяИгрока, владелецИгрок } from './phone-owner.js?v=23.91.38';
+import { телефонИгрокаИзPhoneST, кошелёкPhoneST } from './phone-st-link.js?v=23.91.38';
+import { безЧужихПереписок } from './phone-foreign.js?v=23.91.38';
 // Здесь всё — для модели: по-английски и при языке из таблицы (i18n.js, тМодели).
-import { тМодели as т } from './i18n.js?v=23.91.37';
-import { наложитьНаСнимок } from './snapshot-edits.js?v=23.91.37';
-import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.91.37';
-import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.91.37';
-import { разобратьHUDСырой } from './hud-parser.js?v=23.91.37';
-import { заменитьHudБлоки, extractHudBlock, безЗаглушек } from './hud-block.js?v=23.91.37';
-import { развернутьHUD, загруженоБлоков } from './offload.js?v=23.91.37';
-import { упомянутВТексте, названЛасково, namesLikelySame } from './names.js?v=23.91.37';
-import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.91.37';
-import { толькоСвоиСтаты } from './custom-stats.js?v=23.91.37';
-import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.91.37';
-import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.91.37';
-import { заживлениеИзПрошлого } from './render/carryover.js?v=23.91.37';
-import { убранноеИзЗаживления } from './turn-notes.js?v=23.91.37';
-import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.91.37';
-import { замкиВСнимке } from './render/faction-locks.js?v=23.91.37';
-import { людиHUD, безЛюдей } from './faction-groups.js?v=23.91.37';
+import { тМодели as т } from './i18n.js?v=23.91.38';
+import { наложитьНаСнимок } from './snapshot-edits.js?v=23.91.38';
+import { mapKey, имяБезПриставки, getSafeUserName } from './utils.js?v=23.91.38';
+import { свернутьКоды, НАЗВАНИЯ_КОДОВ } from './codes.js?v=23.91.38';
+import { разобратьHUDСырой } from './hud-parser.js?v=23.91.38';
+import { заменитьHudБлоки, extractHudBlock, безЗаглушек } from './hud-block.js?v=23.91.38';
+import { развернутьHUD, загруженоБлоков } from './offload.js?v=23.91.38';
+import { упомянутВТексте, названЛасково, namesLikelySame } from './names.js?v=23.91.38';
+import { выключеноВОтвете, убратьВыключенное } from './deep-fields.js?v=23.91.38';
+import { толькоСвоиСтаты } from './custom-stats.js?v=23.91.38';
+import { закрывшаяПотеря, датаИзТекста } from './render/conception.js?v=23.91.38';
+import { доверияБезПричин, шрамыЧеловека, заживлениеВкл, заживлениеДляСнимка, разобратьЗаживление } from './turn-notes.js?v=23.91.38';
+import { заживлениеИзПрошлого } from './render/carryover.js?v=23.91.38';
+import { убранноеИзЗаживления } from './turn-notes.js?v=23.91.38';
+import { ступениВСнимке, игрокПервымВСтроке } from './render/trust-stages.js?v=23.91.38';
+import { замкиВСнимке } from './render/faction-locks.js?v=23.91.38';
+import { людиHUD, безЛюдей } from './faction-groups.js?v=23.91.38';
 const имяИгрокаСнимка = () => { try { return window.SillyTavern?.getContext?.()?.name1 || ''; } catch (_) { return ''; } };
-import { применитьРучнойПол } from './manual-gender.js?v=23.91.37';
-import { составСнимка } from './cast.js?v=23.91.37';
-import { почиститьСнимок } from './render/medieval-life.js?v=23.91.37';
-import { желаниеВТексте } from './body-cues.js?v=23.91.37';
+import { применитьРучнойПол } from './manual-gender.js?v=23.91.38';
+import { составСнимка } from './cast.js?v=23.91.38';
+import { почиститьСнимок } from './render/medieval-life.js?v=23.91.38';
+import { желаниеВТексте } from './body-cues.js?v=23.91.38';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 

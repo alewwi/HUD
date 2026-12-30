@@ -208,6 +208,51 @@
 .hud-as-empty { margin: auto; padding: 20px; max-width: 30em; text-align: center; text-wrap: balance; opacity: .75; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-as .hud-ask-a :is(b, strong, i, em) { color: inherit; }
 
+/* --- Оформление на карточке: нарисовано так, как встанет в чат --- */
+.hud-as-look { overflow: hidden; border-radius: 12px; background: var(--hud-paper-2, #1b1a20); box-shadow: inset 0 0 0 1px var(--as-line); }
+.hud-as-body > * + .hud-as-look, .hud-as-entry > * + .hud-as-look { margin-top: 8px; }
+.hud-as-look-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 34px; padding: 3px 4px 3px 12px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.3; }
+.hud-as-look-head > :first-child { margin-inline-end: auto; }
+.hud-as-look-tabs { display: flex; gap: 4px; margin-inline-start: -8px; }
+.hud-as .hud-as-look-head button { min-height: 28px; margin: 0; padding: 3px 10px; border: 0; border-radius: 9px; color: inherit; background: none; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); cursor: pointer; }
+.hud-as .hud-as-look-head button[aria-pressed="true"] { font-weight: 600; background: color-mix(in srgb, var(--kd, var(--as-lines)) 32%, transparent); }
+.hud-as .hud-as-look-head > .hud-as-look-eye { display: inline-flex; align-items: center; gap: 7px; margin-inline-start: -8px; }
+.hud-as-look-eye b { color: inherit; font-weight: 600; }
+.hud-as-look-eye svg { flex: none; width: 17px; height: 17px; }
+.hud-as-look-eye .is-eye { animation: hud-as-glance 1.6s ease-in-out infinite paused; }
+.hud-as-look-in > * + * { margin-top: 8px; }
+.hud-modal.hud-as.hud-as-win.is-touch .hud-as-look-head button { min-height: 44px; padding-inline: 14px; }
+.hud-as .hud-as-look .hud-as-look-in .hud-as-show { border-top: 1px solid var(--as-line); }
+
+/* --- Скрепка: файл или блок из чата --- */
+.hud-as-looks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.45; }
+.hud-as .hud-as-looks > h4 { margin: 16px 0 0; font-size: calc(14px * var(--hud-fs, 1)); font-weight: 700; line-height: 1.3; color: inherit; text-align: start; }
+.hud-as .hud-as-looks-file { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; margin: 0; padding: 8px 14px; border: 1px solid var(--as-line); border-radius: 12px; color: inherit; background: var(--as-sheet); font: inherit; font-weight: 600; text-align: start; cursor: pointer; transition: transform .12s ease-out, background-color .15s ease; }
+.hud-as-looks-file svg { flex: none; width: 20px; height: 20px; }
+.hud-as-looks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 12px; margin-top: 4px; }
+.hud-as .hud-as-look-card { position: relative; display: grid; grid-template-rows: auto 1fr; min-width: 0; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 14px; color: var(--hud-text, #e6e6ee); background: var(--hud-paper-2, #1b1a20); box-shadow: inset 0 0 0 1px var(--as-line); font: inherit; text-align: start; cursor: pointer; transition: transform .12s ease-out, box-shadow .15s ease; }
+.hud-as :is(.hud-as-look-card, .hud-as-looks-file):active { transform: scale(.96); }
+.hud-as-look-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--as-line); pointer-events: none; }
+.hud-as-look-card[aria-pressed="true"]::after { box-shadow: inset 0 0 0 2.5px var(--hud-accent-text, var(--hud-accent, #8c5ad2)); }
+.hud-as-mini { display: block; height: 132px; overflow: hidden; }
+.hud-as-mini.is-long { -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.hud-as-mini iframe { display: block; width: 200%; max-width: none; height: 200%; transform: scale(.5); transform-origin: 0 0; margin: 0; padding: 0; border: 0; background: none; color-scheme: normal; pointer-events: none; }
+.hud-as-look-name { overflow: hidden; padding: 6px 12px 10px; font-size: calc(12.5px * var(--hud-fs, 1)); line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.hud-as .hud-as-look-name b { color: inherit; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hud-as .hud-as-looks-more { justify-self: center; margin-top: 4px; }
+.hud-as :is(.hud-as-look-card, .hud-as-looks-file, .hud-as-look-head button):focus-visible { outline: 2px solid var(--hud-accent-text, var(--hud-accent, #8c5ad2)); outline-offset: 2px; }
+.hud-as-look-head button:focus-visible { outline-offset: -2px; }
+.hud-as-view-code > summary { min-height: 44px; padding: 12px 18px; font-size: calc(13px * var(--hud-fs, 1)); cursor: pointer; }
+.hud-as-view-code > pre { margin: 0; padding: 0 18px 20px; max-width: 72ch; font: calc(13px * var(--hud-fs, 1))/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; color: inherit; background: none; border: 0; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.hud-as-view:has(.hud-as-view-code) { width: min(560px, 94vw); }
+@media (hover: hover) and (pointer: fine) {
+  .hud-as .hud-as-looks-file:hover { background: color-mix(in srgb, var(--hud-accent, #8c5ad2) 16%, var(--as-sheet)); }
+  .hud-as-look-card:hover::after { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--hud-accent-text, var(--hud-accent, #8c5ad2)) 70%, transparent); }
+  .hud-as .hud-as-look-head button:hover { background: color-mix(in srgb, var(--kd, var(--as-lines)) 22%, transparent); }
+  .hud-as-look-eye:hover .is-eye { animation-play-state: running; }
+}
+@media (prefers-reduced-motion: reduce) { .hud-as-look-eye .is-eye { animation: none; } .hud-as .hud-as-look-card, .hud-as .hud-as-looks-file { transition: none; } }
+
 /* --- Панели: сессии, настройки, изменения --- */
 .hud-as-panel { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; padding: 14px 16px 18px; }
 .hud-as-menu { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.45; }
@@ -544,6 +589,7 @@ body:has(> .hud-modal-overlay) > .hud-as-fab { z-index: 100010; }
 .hud-as-draft { position: relative; display: flex; align-items: center; min-width: 0; max-width: 100%; border-radius: 12px; background: var(--as-sheet); box-shadow: inset 0 0 0 1px var(--as-line); }
 .hud-as-draft.is-pic > img { display: block; width: 64px; height: 64px; border-radius: 12px; object-fit: cover; outline: 1px solid rgba(255, 255, 255, .1); outline-offset: -1px; }
 .hud-as-draft.is-doc { max-width: 230px; padding: 8px 14px 8px 8px; }
+.hud-as-win.is-touch .hud-as-draft.is-doc { padding-inline-end: 24px; }
 .hud-as-draft.is-read { padding: 10px 14px; font-size: calc(12.5px * var(--hud-fs, 1)); }
 .hud-as-draft-x { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 50%; color: #fff; background: #4a4652; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); cursor: pointer; }
 .hud-modal.hud-as.hud-as-win .hud-as-draft-x { min-width: 0; min-height: 0; }
@@ -1153,6 +1199,25 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
 .hud-as-win .hud-ask-a .hud-as-print-more { display: block; width: 100%; min-height: 34px; margin: 0; padding: 4px 14px; border: 0; border-radius: 0; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); font-weight: 600; text-align: center; color: color-mix(in srgb, var(--cd) 60%, var(--cd-ink)); background: color-mix(in srgb, var(--cd) 8%, transparent); cursor: pointer; }
 .hud-as-win.is-touch .hud-ask-a .hud-as-print-more { min-height: 44px; }
 .hud-as-win .hud-ask-a .hud-as-print-more:focus-visible { outline: 2px solid var(--cd); outline-offset: -2px; }
+/* HTML: под кодом — «Весь код» и «Показать», а под ними сцена с нарисованным (assistant-show.js). */
+.hud-as-win .hud-ask-a .hud-as-print-foot { display: flex; }
+.hud-as-win .hud-ask-a .hud-as-print-foot > button { flex: 1 1 0; width: auto; min-width: 0; }
+.hud-as-win .hud-ask-a .hud-as-print-show { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; margin: 0; padding: 4px 14px; border: 0; border-radius: 0; font: inherit; font-size: calc(12px * var(--hud-fs, 1)); color: var(--cd-ink); background: color-mix(in srgb, var(--cd) 30%, transparent); cursor: pointer; }
+.hud-as-win .hud-ask-a .hud-as-print-show b { color: inherit; font-weight: 600; }
+.hud-as-win .hud-ask-a .hud-as-print-show svg { flex: none; width: 17px; height: 17px; }
+.hud-as-win .hud-ask-a .hud-as-print-show .is-eye { animation: hud-as-glance 1.6s ease-in-out infinite paused; }
+.hud-as-win .hud-ask-a .hud-as-print-show[aria-expanded="true"] .is-eye { animation-play-state: paused; }
+@keyframes hud-as-glance { 0%, 100% { transform: none; } 25%, 40% { transform: translateX(-3px); } 65%, 80% { transform: translateX(3px); } }
+.hud-as-win.is-touch .hud-ask-a .hud-as-print-show { min-height: 44px; }
+.hud-as-win .hud-ask-a .hud-as-print-show:focus-visible { outline: 2px solid var(--cd-ink); outline-offset: -3px; }
+.hud-as-win .hud-ask-a.is-typing .hud-as-print-show { display: none; }
+.hud-as :is(.hud-ask-a, .hud-as-look, .hud-as-view-in) .hud-as-show { overflow: hidden; border-top: 1.5px dashed color-mix(in srgb, var(--cd, var(--kd, #8c5ad2)) 48%, transparent); background: var(--hud-paper-2, #1b1a20); color: var(--hud-text, #fff); }
+.hud-as :is(.hud-ask-a, .hud-as-look, .hud-as-view-in) .hud-as-show-in { overflow: hidden; min-height: 24px; }
+.hud-as :is(.hud-ask-a, .hud-as-look, .hud-as-view-in) .hud-as-show iframe { display: block; width: 100%; height: 0; margin: 0; padding: 0; border: 0; background: none; color-scheme: normal; }
+.hud-as.is-dragging :is(.hud-ask-a, .hud-as-look, .hud-as-view-in) .hud-as-show iframe { pointer-events: none; }
+.hud-as :is(.hud-ask-a, .hud-as-look, .hud-as-view-in) .hud-as-show-note { display: block; opacity: 1; padding: 6px 14px; font-size: calc(12px * var(--hud-fs, 1)); line-height: 1.35; color: color-mix(in srgb, var(--hud-text, #fff) 80%, var(--hud-paper-2, #1b1a20)); background: color-mix(in srgb, var(--cd, var(--kd, #8c5ad2)) 10%, transparent); }
+.hud-as :is(.hud-ask-a, .hud-as-look, .hud-as-view-in) .hud-as-show-note + .hud-as-show-note { padding-top: 0; }
+.hud-as :is(.hud-ask-a, .hud-as-look, .hud-as-view-in) .hud-as-show-empty { margin: 0; padding: 14px; }
 .hud-as-win .hud-ask-a .hud-as-code:is(.is-chip, .is-mark, .is-set):active { opacity: .8; }
 .hud-as-win .hud-ask-a .hud-as-print.is-live :is(.hud-as-print-in)::before, .hud-as-win .hud-ask-a .hud-as-print.is-live :is(.hud-as-print-in)::after { animation-play-state: running; }
 @media (hover: hover) and (pointer: fine) {
@@ -1165,7 +1230,9 @@ dialog.hud-as-view::backdrop { background: rgba(0, 0, 0, .72); }
   .hud-as-win .hud-ask-a .hud-as-code.is-go:hover::after { animation-play-state: running; }
   .hud-as-win .hud-ask-a .hud-as-print:hover .hud-as-print-in::before, .hud-as-win .hud-ask-a .hud-as-print:hover .hud-as-print-in::after { animation-play-state: running; }
   .hud-as-win .hud-ask-a .hud-as-print-more:hover { background: color-mix(in srgb, var(--cd) 20%, transparent); }
+  .hud-as-win .hud-ask-a .hud-as-print-show:hover { background: color-mix(in srgb, var(--cd) 44%, transparent); }
+  .hud-as-win .hud-ask-a .hud-as-print-show[aria-expanded="false"]:hover .is-eye { animation-play-state: running; }
 }
-@media (prefers-reduced-motion: reduce) { .hud-as-win .hud-ask-a .hud-as-code.is-tag { transition: none; animation: none; } .hud-as-win .hud-ask-a .hud-as-code.is-go::after, .hud-as-win .hud-ask-a .hud-as-sw::after { animation: none; } .hud-as-win .hud-ask-a .hud-as-print-in::before, .hud-as-win .hud-ask-a .hud-as-print-in::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hud-as-win .hud-ask-a .hud-as-code.is-tag { transition: none; animation: none; } .hud-as-win .hud-ask-a .hud-as-code.is-go::after, .hud-as-win .hud-ask-a .hud-as-sw::after { animation: none; } .hud-as-win .hud-ask-a .hud-as-print-in::before, .hud-as-win .hud-ask-a .hud-as-print-in::after, .hud-as-win .hud-ask-a .hud-as-print-show .is-eye { animation: none; } }
 /* Отмечают на удаление: нажимается сообщение, а не код в нём. */
-.hud-as-win .hud-ask-log.is-picking :is(.hud-as-code, .hud-as-print-copy, .hud-as-print-more) { pointer-events: none; }
+.hud-as-win .hud-ask-log.is-picking :is(.hud-as-look, .hud-as-code, .hud-as-print-copy, .hud-as-print-more, .hud-as-print-show, .hud-as-show iframe) { pointer-events: none; }

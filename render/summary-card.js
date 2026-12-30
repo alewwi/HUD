@@ -13,13 +13,13 @@
 // выключить (настройка summaryCards). Если в том же сообщении есть полная
 // карточка HUD, нажатие на сводку раскрывает её.
 
-import { escapeHtml } from '../utils.js?v=23.91.37';
-import { значокЧасов, значокПогоды, значокДаты } from './topbar-icons.js?v=23.91.37';
-import { settings } from '../settings.js?v=23.91.37';
-import { т, тМодели, кодЯзыка } from '../i18n.js?v=23.91.37';
-import { меткиСводки, ПУТИ_СВОДКИ, имяПункта as имяПутиСводки } from '../summary-fields.js?v=23.91.37';
-import { МЕТКИ } from '../codes.js?v=23.91.37';
-import { ико } from './view-icons.js?v=23.91.37';
+import { escapeHtml } from '../utils.js?v=23.91.38';
+import { значокЧасов, значокПогоды, значокДаты } from './topbar-icons.js?v=23.91.38';
+import { settings } from '../settings.js?v=23.91.38';
+import { т, тМодели, кодЯзыка } from '../i18n.js?v=23.91.38';
+import { меткиСводки, ПУТИ_СВОДКИ, имяПункта as имяПутиСводки } from '../summary-fields.js?v=23.91.38';
+import { МЕТКИ } from '../codes.js?v=23.91.38';
+import { ико } from './view-icons.js?v=23.91.38';
 
 // Метки пунктов сводки, выбранных игроком сверх основы («Мысли: …»): по-русски,
 // на языке интерфейса и на языке модели (сводку пишет тМодели). Список

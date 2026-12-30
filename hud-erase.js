@@ -32,16 +32,16 @@
 // Здесь — логика. Кнопки и окно подтверждения — index.js, разметка кнопки —
 // render/erase-button.js.
 
-import { ручнойПол, записатьПол, очиститьКарточку, очиститьПамять, вернутьПамять } from './manual-gender.js?v=23.91.37';
-import { hudБлоки, заглушкиHUD, развернутьЗаглушки, заглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.37';
-import { HUDвКодах } from './hud-snapshot.js?v=23.91.37';
-import { namesLikelySame } from './names.js?v=23.91.37';
-import { ячейки, подготовитьВыгруженные, подгрузитьЧат, развернутьHUD, ключБлока, вернутьHUDСообщения } from './offload.js?v=23.91.37';
-import { ключСекрета, правки, снятьПравку } from './snapshot-edits.js?v=23.91.37';
-import { ключСообщения } from './chronicle.js?v=23.91.37';
-import { стеретьВЛетописи, выжимкиЛетописи, пополнитьЛетопись, сохранитьЛетописьСейчас } from './chronicle-store.js?v=23.91.37';
-import { стеретьБеременность, снимокБеременности, вернутьБеременность } from './render/conception.js?v=23.91.37';
-import { сохранитьЧат } from './chat-save.js?v=23.91.37';
+import { ручнойПол, записатьПол, очиститьКарточку, очиститьПамять, вернутьПамять } from './manual-gender.js?v=23.91.38';
+import { hudБлоки, заглушкиHUD, развернутьЗаглушки, заглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.38';
+import { HUDвКодах } from './hud-snapshot.js?v=23.91.38';
+import { namesLikelySame } from './names.js?v=23.91.38';
+import { ячейки, подготовитьВыгруженные, подгрузитьЧат, развернутьHUD, ключБлока, вернутьHUDСообщения } from './offload.js?v=23.91.38';
+import { ключСекрета, правки, снятьПравку } from './snapshot-edits.js?v=23.91.38';
+import { ключСообщения } from './chronicle.js?v=23.91.38';
+import { стеретьВЛетописи, выжимкиЛетописи, пополнитьЛетопись, сохранитьЛетописьСейчас } from './chronicle-store.js?v=23.91.38';
+import { стеретьБеременность, снимокБеременности, вернутьБеременность } from './render/conception.js?v=23.91.38';
+import { сохранитьЧат } from './chat-save.js?v=23.91.38';
 
 const объект = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const ctx = () => { try { return window.SillyTavern?.getContext?.() || null; } catch (_) { return null; } };

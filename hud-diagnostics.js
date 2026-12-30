@@ -1,10 +1,10 @@
 // Only bounded codes, counters and the masked skeleton (failed-reply.js) may enter the report.
 // The reply itself stays in this browser and is shown only to the player.
-import { т, английский } from './i18n.js?v=23.91.37';
-import { скелетОтвета, укоротить, сохранитьОтвет, прочитатьОтвет, удалитьОтвет, местоДляАссистента, МЕТКА_ПОЛОМКИ } from './failed-reply.js?v=23.91.37';
-import { открытьОтчёт, подключитьСбой, строкаСвязи } from './report-window.js?v=23.91.37';
-import { показатьКод } from './raw-guard.js?v=23.91.37';
-import { hudБлоки } from './hud-block.js?v=23.91.37';
+import { т, английский } from './i18n.js?v=23.91.38';
+import { скелетОтвета, укоротить, сохранитьОтвет, прочитатьОтвет, удалитьОтвет, местоДляАссистента, МЕТКА_ПОЛОМКИ } from './failed-reply.js?v=23.91.38';
+import { открытьОтчёт, подключитьСбой, строкаСвязи } from './report-window.js?v=23.91.38';
+import { показатьКод } from './raw-guard.js?v=23.91.38';
+import { hudБлоки } from './hud-block.js?v=23.91.38';
 
 // Только точное совпадение AbortSignal запроса HUD, без глобального "следующего запроса".
 export const profileRequests = new WeakMap();

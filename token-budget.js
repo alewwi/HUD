@@ -11,10 +11,10 @@
 // (index.js → загрузитьПромпт), и статический импорт здесь тянул бы его при
 // старте. Сборщик приходит параметром.
 
-import { settings } from './settings.js?v=23.91.37';
-import { английский, англ } from './i18n.js?v=23.91.37';
-import { extractHudBlock } from './hud-block.js?v=23.91.37';
-import { развернутьHUD } from './offload.js?v=23.91.37';
+import { settings } from './settings.js?v=23.91.38';
+import { английский, англ } from './i18n.js?v=23.91.38';
+import { extractHudBlock } from './hud-block.js?v=23.91.38';
+import { развернутьHUD } from './offload.js?v=23.91.38';
 
 // Раздел = подпись + флаг, выключение которого убирает его из инструкции.
 // «Близость» и «Бой» — не флаги, а состояние сцены (hud-snapshot.js решает

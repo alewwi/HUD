@@ -6,10 +6,10 @@
 // duel.js), здесь только то, чем они нарисованы. Оформление —
 // css/decor-memory.css, приставка классов — mz-.
 
-import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.37';
-import { ико } from './view-icons.js?v=23.91.37';
-import { normalizeDiaryMood, настроениеЗнакомо, ТЕМЫ_ДНЕВНИКА } from './diary.js?v=23.91.37';
-import { семьяНастроения } from './views-diary.js?v=23.91.37';
+import { escapeHtml, applyTooltips, hudHashSeed } from '../utils.js?v=23.91.38';
+import { ико } from './view-icons.js?v=23.91.38';
+import { normalizeDiaryMood, настроениеЗнакомо, ТЕМЫ_ДНЕВНИКА } from './diary.js?v=23.91.38';
+import { семьяНастроения } from './views-diary.js?v=23.91.38';
 
 const э = (s) => escapeHtml(String(s ?? ''));
 const ф = (n) => Number(n).toFixed(1);
@@ -128,7 +128,7 @@ const ЗНАКИ_СОБЫТИЙ = [
   ['bag', 'купил|накупил|магазин|покупк', 'bought|shop|store(?!d)'],
   ['work', 'работ|офис|совещани', 'work|office|meeting'],
   ['music', 'танц|потанц|музык|концерт|пел[аи]?(?!\\p{L})|спел[аи]?(?!\\p{L})|запел', 'danc|music|concert|sang(?![a-z])'],
-  ['gem', 'помолв|свадьб|свадеб|кольц|женил|замуж', 'engag|wedding|ring(?![a-z]| the | out)|propos|married'],
+  ['gem', 'помолв|свадьб|свадеб|кольц(?!ев)|женил|замуж', 'engaged(?![a-z]| in| with)|engagement(?! with)|wedding|ring(?![a-z]| the | out)|propos|married'],
   ['lock', 'секрет(?!ар)|тайн|втайне|скрыл|соврал|солгал', 'secret(?!ar)|lied|hid(?![a-z])'],
   ['speech', 'сказал|рассказ|призна|проговор|говорил|поговор|заговор|разговор|спросил|ответил|обсуд|обсужд', 'said|told|talk|admit|confess|ask(?!ew)'],
   ['run', 'ушёл|ушел|ушл|пришёл|пришел|пришл|вышел|вышл|вернул|сбежал|убежал|прибежал|прогул|гулял', 'left(?! hand)|came(?!ra)|went|ran(?![a-z])|return|walk'],
