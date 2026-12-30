@@ -14,38 +14,41 @@
 // Работы ровно столько, сколько нужно: заглядываем назад на ограниченное число
 // ходов, разобранные блоки держим в кэше, длину каждого списка обрезаем.
 
-import { parseHUDComplex } from '../hud-parser.js?v=23.91.36-species.1';
-import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.91.36-species.1';
-import { normalizeJSONData } from '../schema.js?v=23.91.36-species.1';
-import { наборАватарок, settings } from '../settings.js?v=23.91.36-species.1';
-import { статусРужья } from '../codes.js?v=23.91.36-species.1';
-import { extractHudBlock } from '../hud-block.js?v=23.91.36-species.1';
-import { развернутьHUD, ждётБлоков } from '../offload.js?v=23.91.36-species.1';
-import { естьЗаглушкаHUD } from '../hud-block.js?v=23.91.36-species.1';
-import { namesLikelySame } from '../names.js?v=23.91.36-species.1';
-import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.91.36-species.1';
-import { readParsed, writeParsed } from '../store.js?v=23.91.36-species.1';
-import { разобратьПричину, сдвигиЧата, снятьШрамыНаугад, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.91.36-species.1';
-import { ключСлуха } from './rumor-times.js?v=23.91.36-species.1';
-import { применитьСтупени, ступениВкл, дополнитьШаги, сдвигОтПравки, сведенияДля, разобратьСтроку, забытьЧужиеШаги, починитьДоверие } from './trust-stages.js?v=23.91.36-species.1';
-import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.91.36-species.1';
-import { родствоИз } from './family-tree.js?v=23.91.36-species.1';
-import { другДоЧата } from './old-friends.js?v=23.91.36-species.1';
-import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.91.36-species.1';
-import { сPhoneST } from '../phone-st-link.js?v=23.91.36-species.1';
-import { телефоныБезЧужого } from '../phone-foreign.js?v=23.91.36-species.1';
-import { полеВкл } from '../deep-fields.js?v=23.91.36-species.1';
-import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.91.36-species.1';
-import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.91.36-species.1';
-import { платежиДоставки } from './delivery.js?v=23.91.36-species.1';
-import { подписьПеревода } from './msg-parts.js?v=23.91.36-species.1';
-import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.91.36-species.1';
-import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.91.36-species.1';
+import { parseHUDComplex } from '../hud-parser.js?v=23.91.37-species.1';
+import { проставитьДень, сначалаНовые } from './msg-feed.js?v=23.91.37-species.1';
+import { normalizeJSONData } from '../schema.js?v=23.91.37-species.1';
+import { наборАватарок, settings } from '../settings.js?v=23.91.37-species.1';
+import { статусРужья } from '../codes.js?v=23.91.37-species.1';
+import { extractHudBlock } from '../hud-block.js?v=23.91.37-species.1';
+import { развернутьHUD, ждётБлоков } from '../offload.js?v=23.91.37-species.1';
+import { естьЗаглушкаHUD } from '../hud-block.js?v=23.91.37-species.1';
+import { namesLikelySame } from '../names.js?v=23.91.37-species.1';
+import { звонкиИзЧатов, записьЗдоровья, склеитьЗдоровье } from './phone-extra.js?v=23.91.37-species.1';
+import { readParsed, writeParsed } from '../store.js?v=23.91.37-species.1';
+import { разобратьПричину, сдвигиЧата, снятьШрамыНаугад, сверитьСдвиг, заживлениеВкл, разобратьЗаживление, сверитьПрощенияОтвета } from '../turn-notes.js?v=23.91.37-species.1';
+import { ключСлуха } from './rumor-times.js?v=23.91.37-species.1';
+import { применитьСтупени, ступениВкл, дополнитьШаги, сдвигОтПравки, сведенияДля, разобратьСтроку, забытьЧужиеШаги, починитьДоверие } from './trust-stages.js?v=23.91.37-species.1';
+import { getSafeUserName, имяБезПриставки, flattenFieldValue, именаГруппы } from '../utils.js?v=23.91.37-species.1';
+import { родствоИз } from './family-tree.js?v=23.91.37-species.1';
+import { другДоЧата } from './old-friends.js?v=23.91.37-species.1';
+import { чейТелефон, телефонВОтсутствие, телефонИгрокаВторым, телефонПоНастройке, основнойНеПоНастройке, владелецИгрок, имяИгрока } from '../phone-owner.js?v=23.91.37-species.1';
+import { сPhoneST } from '../phone-st-link.js?v=23.91.37-species.1';
+import { телефоныБезЧужого } from '../phone-foreign.js?v=23.91.37-species.1';
+import { полеВкл } from '../deep-fields.js?v=23.91.37-species.1';
+import { зеркалоДвухТелефонов } from '../user-chat.js?v=23.91.37-species.1';
+import { переводыТелефона, кошелёкСПереводами, естьОперация, суммаОперации } from './wallet-transfers.js?v=23.91.37-species.1';
+import { платежиДоставки } from './delivery.js?v=23.91.37-species.1';
+import { подписьПеревода } from './msg-parts.js?v=23.91.37-species.1';
+import { тотЖеПоток, прошлоеЛи } from '../story-time.js?v=23.91.37-species.1';
+import { убраноВХоде, ИГРОК } from '../cleared-fields.js?v=23.91.37-species.1';
 // Правка игрока в ✎ главнее склейки ходов (player-edits.js).
-import { правкиПрефикса } from '../player-edits.js?v=23.91.36-species.1';
-import { убранноеИзЗаживления } from '../turn-notes.js?v=23.91.36-species.1';
+import { правкиПрефикса } from '../player-edits.js?v=23.91.37-species.1';
+import { убранноеИзЗаживления } from '../turn-notes.js?v=23.91.37-species.1';
 
 const текст = (v) => (v === null || v === undefined ? '' : String(v)).trim();
+// Поле, которое модель записала объектом («"Mns": {"phs": "paused"}»), — строкой
+// с метками. String() давал «[object Object]» — и на карточке, и в снимке для модели.
+const плоско = (v) => текст(v && typeof v === 'object' ? flattenFieldValue(v) : v);
 const ключ = (v) => текст(v).toLowerCase().replace(/[ё]/g, 'е').replace(/[«»"'`.,;:!?()\[\]]/g, '').replace(/\s+/g, ' ');
 
 
@@ -829,7 +832,7 @@ export function новыеСверху(data) {
 }
 // Возраст: HUD показывает то, что написала модель; расхождение с датой рождения
 // спрашивает у игрока карточка персонажа (age-check.js).
-export { возрастКДате } from '../age-check.js?v=23.91.36-species.1';
+export { возрастКДате } from '../age-check.js?v=23.91.37-species.1';
 // Переводы из переписки — сразу в кошельке (render/wallet-transfers.js), на обоих
 // телефонах: после зеркала переписка у каждого своя. Перевод «подтверждён»,
 // если модель записала такую же операцию в каком-то ходе с этим переводом:
@@ -1251,7 +1254,7 @@ function пометитьВнеСцены(data, вернули = new Map()) {
 const частиИстории = (v) => текст(Array.isArray(v) ? v.join('; ') : v).split(';').map(s => s.trim()).filter(Boolean);
 const короткаяИстория = (v) => { const ч = частиИстории(v); return ч.some(s => /^dt\s*[:：]/i.test(s)) && !ч.some(s => /^ak\s*[:：]/i.test(s)); };
 const датаИстории = (v) => { const dt = частиИстории(v).find(s => /^dt\s*[:：]/i.test(s)); return dt ? dt.replace(/^dt\s*[:：]\s*/i, '').toLowerCase().replace(/[\s,.]+/g, ' ').trim() : ''; };
-const пустоЗначение = (v) => { const s = текст(Array.isArray(v) ? v.join('; ') : v); return !s || /^(empty|none|null|нет|пусто)$/i.test(s); };
+const пустоЗначение = (v) => { const s = плоско(v); return !s || /^(empty|none|null|нет|пусто)$/i.test(s); };
 // Черты берём из общего разбора хода (разобратьХод): тот же кэш, база и фоновый
 // поток, что у переноса списков. Раньше здесь был свой parseHUDComplex по
 // своему кэшу — каждый старый ход разбирался второй раз, и первая карточка
@@ -1260,7 +1263,7 @@ const пустоЗначение = (v) => { const s = текст(Array.isArray(v
 const естьЧертыУ = new WeakMap();
 const чертыУ = new WeakMap();
 function чертыХода(mes) {
-  const raw = текст(mes && mes.mes);
+  const raw = развернутьHUD(текст(mes && mes.mes));
   if (!raw) return null;
   const было = естьЧертыУ.get(mes);
   const есть = было && было.raw === raw ? было.есть : ЕСТЬ_ЧЕРТЫ.test(raw);
@@ -1387,7 +1390,7 @@ function деньСцены(s) {
 }
 /** Цикл через «дней» дней сцены: день растёт по кругу, прочие метки устаревают. */
 export function сдвинутьЦикл(значение, дней) {
-  const s = текст(Array.isArray(значение) ? значение.join('; ') : значение);
+  const s = плоско(значение);
   if (!s || !Number.isFinite(дней) || дней <= 0 || /paus|пауз/i.test(s)) return s;
   const метка = (код) => { const m = s.match(new RegExp('(?:^|;)\\s*' + код + '\\s*[:：]\\s*(\\d{1,3})', 'i')); return m ? +m[1] : null; };
   const день = метка('(?:cyd|день цикла)'), длина = Math.min(45, Math.max(21, метка('(?:cyl|длина цикла)') || 28));
@@ -1414,7 +1417,7 @@ function прежнийЦикл(chat, индекс, кто, имя, деньСе
     const сообщение = chat[j];
     // Цикл убран игроком в этом ходу (cleared-fields.js) — старше не ищем.
     if (сообщение && !сообщение.is_user && убраноВХоде(сообщение, кто === 'user' ? ИГРОК : имя, 'Mns')) return null;
-    if (!сообщение || сообщение.is_user || !ЕСТЬ_ЦИКЛ.test(текст(сообщение.mes))) continue;
+    if (!сообщение || сообщение.is_user || !ЕСТЬ_ЦИКЛ.test(развернутьHUD(текст(сообщение.mes)))) continue;
     if (прошлоеЛи(j, chat)) continue;
     const ход = разобратьХод(сообщение);
     if (!ход) continue;
@@ -1425,11 +1428,11 @@ function прежнийЦикл(chat, индекс, кто, имя, деньСе
     if (пустоЗначение(значение)) continue;
     const тогда = деньСцены(ход.scene && ход.scene['Дата']);
     const дней = Number.isFinite(деньСейчас) && Number.isFinite(тогда) ? Math.max(0, Math.round((деньСейчас - тогда) / 864e5)) : 0;
-    return { значение: текст(Array.isArray(значение) ? значение.join('; ') : значение), дней };
+    return { значение: плоско(значение), дней };
   }
   return null;
 }
-const беременна = (о) => !пустоЗначение(о && (о['Беременность'] ?? о.Prg)) && !/lost|потер|выкид|аборт/i.test(текст(о && (о['Беременность'] ?? о.Prg)));
+const беременна = (о) => !пустоЗначение(о && (о['Беременность'] ?? о.Prg)) && !/lost|потер|выкид|аборт/i.test(плоско(о && (о['Беременность'] ?? о.Prg)));
 
 /** Возвращает на экран цикл, который модель в этом ходу не прислала. Новый объект. */
 export function вернутьЦикл(data, messageElement) {

@@ -24,12 +24,12 @@
 //
 // Ручные отметки — в метаданных чата: hud_flashback = { [номер]: 'past' | 'present' }.
 
-import { parseSceneDate } from './history-analyzer.js?v=23.91.36-species.1';
-import { разборХода } from './render/carryover.js?v=23.91.36-species.1';
-import { extractHudBlock } from './hud-block.js?v=23.91.36-species.1';
-import { развернутьHUD } from './offload.js?v=23.91.36-species.1';
-import { наСдвиг, наСдвигСвайпов } from './chat-shift.js?v=23.91.36-species.1';
-import { правкиПрефикса, текстЗаписи } from './player-edits.js?v=23.91.36-species.1';
+import { parseSceneDate } from './history-analyzer.js?v=23.91.37-species.1';
+import { разборХода } from './render/carryover.js?v=23.91.37-species.1';
+import { extractHudBlock } from './hud-block.js?v=23.91.37-species.1';
+import { развернутьHUD, ждётБлоков, загруженоБлоков } from './offload.js?v=23.91.37-species.1';
+import { наСдвиг, наСдвигСвайпов } from './chat-shift.js?v=23.91.37-species.1';
+import { правкиПрефикса, текстЗаписи } from './player-edits.js?v=23.91.37-species.1';
 
 const ПОЛЕ = 'hud_flashback';
 const ЧАС = 3600e3;
@@ -258,7 +258,8 @@ function датаСообщения(m) {
       }
     }
   } catch (_) { итог = null; }
-  датыСообщений.set(m, { mes, итог });
+  // Ход выгружен, а файл ещё не прочитан: «даты нет» не запоминаем.
+  if (итог || !ждётБлоков(mes)) датыСообщений.set(m, { mes, итог });
   return итог;
 }
 
@@ -377,7 +378,7 @@ export function картаВремени(chat = чатСейчас()) {
   // метаданные и отметки (отметитьХод каждый раз кладёт новый объект), тот же
   // хвост. Раз в секунду — ещё и длины всех сообщений.
   const х = хвост(chat);
-  const тотЖеЧат = кэш && кэш.chat === chat && кэш.n === chat.length && кэш.мета === мета && кэш.отметки === отметки;
+  const тотЖеЧат = кэш && кэш.chat === chat && кэш.n === chat.length && кэш.мета === мета && кэш.отметки === отметки && кэш.блоков === загруженоБлоков();   // дочитались выгруженные HUD — даты могли появиться
   if (тотЖеЧат && Date.now() - кэш.сверено >= СВЕРКА_МС) {
     if (длиныЧата(chat) === кэш.длины) кэш.сверено = Date.now();
     else кэш = null;
@@ -405,7 +406,7 @@ export function картаВремени(chat = чатСейчас()) {
     const р = отметкаХода(ручные, chat, i);
     карта[i] = шаг(с, chat[i], р, правкаДаты(chat, i));
   }
-  кэш = { chat, n: chat.length, мета, отметки, длины: длиныЧата(chat), сверено: Date.now(), хвост: х, карта, доПоследнего };
+  кэш = { chat, n: chat.length, мета, отметки, блоков: загруженоБлоков(), длины: длиныЧата(chat), сверено: Date.now(), хвост: х, карта, доПоследнего };
   return карта;
 }
 

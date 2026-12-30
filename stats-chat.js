@@ -11,10 +11,10 @@
 //   раньше. Созданные позже (byChat) сами в него не попадают.
 // Чат не открыт — считаем включёнными все: это пример и подсчёт токенов.
 
-import { settings } from './settings.js?v=23.91.36-species.1';
-import { escapeHtml } from './utils.js?v=23.91.36-species.1';
-import { т } from './i18n.js?v=23.91.36-species.1';
-import { цветСтата, медальСтата, подключитьВыборСтатов } from './custom-stats.js?v=23.91.36-species.1';
+import { settings } from './settings.js?v=23.91.37-species.1';
+import { escapeHtml } from './utils.js?v=23.91.37-species.1';
+import { т } from './i18n.js?v=23.91.37-species.1';
+import { цветСтата, медальСтата, подключитьВыборСтатов } from './custom-stats.js?v=23.91.37-species.1';
 
 export const КЛЮЧ_СТАТОВ = 'tavernosHudStats';
 
@@ -36,7 +36,7 @@ const библиотека = (s = settings) => (Array.isArray(s.customStats) ? s
 const запись = (ctx) => { const з = ctx?.chatMetadata?.[КЛЮЧ_СТАТОВ]; return объект(з) && Array.isArray(з.on) ? з : null; };
 /** Игрок здесь ещё не писал. HUD в приветствии не в счёт: он бывает в самой
  *  карточке, или его создали кнопкой до первого сообщения. */
-export const новыйЧат = (ctx) => !(Array.isArray(ctx?.chat) ? ctx.chat : []).some((м, i) => м && (м.is_user || (i > 0 && typeof м.mes === 'string' && м.mes.includes('[HUD]'))));
+export const новыйЧат = (ctx) => !(Array.isArray(ctx?.chat) ? ctx.chat : []).some((м, i) => м && (м.is_user || (i > 0 && typeof м.mes === 'string' && (м.mes.includes('[HUD]') || м.mes.includes('[HUD_OFF:')))));
 
 // Новый чат, открытый сейчас: статов в нём нет и после первого сообщения.
 let новый = '';

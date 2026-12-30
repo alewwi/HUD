@@ -295,7 +295,9 @@ export function последнийHudБлок(text) {
 /** Текст с блоками HUD (вне рассуждений), заменёнными на замену — строку
     или функцию (блок, номер) → строка. Рассуждения остаются как были. */
 export function заменитьHudБлоки(text, замена = '') {
-  const s = String(text ?? '');
+  // Строка вместо блока — значит, нужна одна проза: метка разгрузки со сводкой
+  // хода (offload.js) — тоже HUD, а не слова ответа.
+  const s = typeof замена === 'string' ? безЗаглушек(String(text ?? ''), замена) : String(text ?? '');
   const блоки = hudБлоки(s);
   if (!блоки.length) return s;
   let out = '', было = 0;
@@ -566,6 +568,9 @@ export function заглушкиHUD(text) {
   if (!s.includes('[HUD_OFF:')) return [];
   return [...s.matchAll(МЕТКА_РАЗГРУЗКИ)].map(m => ({ index: m.index, length: m[0].length, full: m[0], ключ: m[1], сводка: m[2].trim() }));
 }
+
+/** Текст без меток разгрузки: на их месте — чем. */
+export const безЗаглушек = (text, чем = '') => (естьЗаглушкаHUD(text) ? text.replace(МЕТКА_РАЗГРУЗКИ, () => чем) : text);
 
 /** Метка разгрузки для блока: сводка без своих тегов [HUD_SUMMARY]. */
 export function заглушкаHUD(ключ, сводка = '') {

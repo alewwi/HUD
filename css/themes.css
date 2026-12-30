@@ -807,6 +807,9 @@
   padding: 8px 10px; margin: 2px 0 4px;
 }
 .hud-set-note b { color: var(--hud-text, inherit); font-weight: 700; }
+/* Случаи списком внутри пояснения: «работает», «не работает». */
+.hud-set-note .hud-set-cases { margin: 6px 0; padding: 0 0 0 16px; list-style: disc; }
+.hud-set-note .hud-set-cases li { margin: 4px 0; overflow-wrap: anywhere; }
 
 /* Место свёрнутой карточки. Тонкая полоска, чтобы сообщение не схлопнулось
    в ноль и прокрутка не прыгала. */

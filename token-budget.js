@@ -11,9 +11,10 @@
 // (index.js → загрузитьПромпт), и статический импорт здесь тянул бы его при
 // старте. Сборщик приходит параметром.
 
-import { settings } from './settings.js?v=23.91.36-species.1';
-import { английский, англ } from './i18n.js?v=23.91.36-species.1';
-import { extractHudBlock } from './hud-block.js?v=23.91.36-species.1';
+import { settings } from './settings.js?v=23.91.37-species.1';
+import { английский, англ } from './i18n.js?v=23.91.37-species.1';
+import { extractHudBlock } from './hud-block.js?v=23.91.37-species.1';
+import { развернутьHUD } from './offload.js?v=23.91.37-species.1';
 
 // Раздел = подпись + флаг, выключение которого убирает его из инструкции.
 // «Близость» и «Бой» — не флаги, а состояние сцены (hud-snapshot.js решает
@@ -133,7 +134,7 @@ export function медианаОтвета(чат, сколько = 8, токе�
     const m = чат[j];
     if (!m || m.is_user || m.is_system) continue;
     const т = m.swipes && m.swipes[m.swipe_id] !== undefined ? m.swipes[m.swipe_id] : m.mes;
-    const блок = extractHudBlock(String(т || ''));
+    const блок = extractHudBlock(развернутьHUD(String(т || '')));
     if (блок) длины.push(токены(блок));
   }
   return медиана(длины);
@@ -175,7 +176,7 @@ export function медианаСырого(чат, сколько = 8, токе�
     const з = m.extra && m.extra.hud_raw;
     if (!з || !Number.isFinite(з.r) || !Number.isFinite(з.f)) continue;
     const т = m.swipes && m.swipes[m.swipe_id] !== undefined ? m.swipes[m.swipe_id] : m.mes;
-    const блок = extractHudBlock(String(т || ''));
+    const блок = extractHudBlock(развернутьHUD(String(т || '')));
     if (!блок || токены(блок) !== з.f) continue;
     сырые.push(з.r); полные.push(з.f);
   }
