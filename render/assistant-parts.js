@@ -3,8 +3,8 @@
 // Мелочи окна ассистента: значки, узлы, права. Общие у самого окна
 // (render/assistant.js) и его панелей (render/assistant-menu.js).
 
-import { settings, меньшеДвижения } from '../settings.js?v=23.91.39';
-import { т } from '../i18n.js?v=23.91.39';
+import { settings, меньшеДвижения } from '../settings.js?v=23.91.40';
+import { т } from '../i18n.js?v=23.91.40';
 
 export const ПРАВА = [['ask', 'спрашивать'], ['allow', 'разрешать'], ['deny', 'нельзя']];
 export const легкоЧитать = () => settings.assistantEasyRead === 'on' || (settings.assistantEasyRead !== 'off' && settings.settingsEasyRead === true);
@@ -54,7 +54,7 @@ export const ЗНАЧКИ = {
   // Реплика в чате: вторую строку пишут заново.
   сообщение: SVG('<path d="M5.500 4h13A2.500 2.500 0 0 1 21 6.500v8a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 3.600V17h-1A2.500 2.500 0 0 1 3 14.500v-8A2.500 2.500 0 0 1 5.500 4z"/><path d="M7.500 8.500h6"/><path class="hud-as-mv is-said" d="M7.500 12.500h9" pathLength="1"/>'),
   скрепка: SVG('<path class="hud-as-mv is-clip" d="M20 11.2l-8.3 8.3a5 5 0 0 1-7.1-7.1L13.2 3.9a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.5a1.7 1.7 0 0 1-2.4-2.4l7.7-7.6"/>', 22),
-  файл: SVG('<path d="M6 3.5h7.5L18.5 8.5v12H6z"/><path d="M13.2 3.8v5h5M9 13h6M9 16.5h4"/>'),
+  файл: SVG('<path d="M6 3.5h7.5L18.5 8.5v12H6z"/><path d="M13.2 3.8v5h5"/><path class="hud-as-mv" d="M9 13h6M9 16.5h4"/>'),
   // Блок с оформлением и кисть, которой делают такой же.
   образец: SVG('<path d="M12 19.500H5a1.500 1.500 0 0 1-1.500-1.500V6A1.500 1.500 0 0 1 5 4.500h14A1.500 1.500 0 0 1 20.500 6v3M3.500 9h17M7 13h5"/><path class="hud-as-mv is-brush" d="M20.600 12.400l-4.900 5.300c1 .2 1.500.8 1.600 1.700l4.900-5.300c.9-1.200-.500-2.700-1.600-1.700zM15.700 17.700c-1.700 0-1.500 1.900-2.900 2.700 1.700.8 4.300.6 4.500-1"/>'),
   поиск: SVG('<circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l5.3 5.3"/>', 18),

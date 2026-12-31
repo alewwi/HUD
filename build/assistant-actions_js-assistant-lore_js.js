@@ -7890,10 +7890,58 @@ function самОбразец(р) {
   if (о && (n === null || о.номер === n)) взятьОбразец(р, о, true);
 }
 
+const менюСкрепки = () => W?.ввод.querySelector('.hud-as-add');
+function закрытьСкрепку(фокус = false) {
+  const у = W && менюСкрепки();
+  if (!у) return;
+  document.removeEventListener('pointerdown', мимоСкрепки, true);
+  W.скрепка.setAttribute('aria-expanded', 'false');
+  if (фокус) W.скрепка.focus({ preventScroll: true });
+  у.remove();
+}
+const мимоСкрепки = (e) => { if (!e.target.closest?.('.hud-as-add, .hud-as-clip')) закрытьСкрепку(); };
+function открытьСкрепку(e) {
+  if (менюСкрепки()) { закрытьСкрепку(true); return; }
+  закрытьПанель();
+  const у = (0,assistant_parts .vH)('div', 'hud-as-add'), есть = !!assistant_design .yv(таверна()?.chat, { сколько: 1 }).образцы.length;
+  у.setAttribute('role', 'menu'); у.setAttribute('aria-label', (0,i18n .hC)('Что приложить')); у.tabIndex = -1;
+  const пункт = (вид, имя, пояснение, действие, можно = true) => {
+    const к = (0,assistant_parts .Th)('hud-as-add-item is-' + вид, '', () => { if (!можно) return; закрытьСкрепку(true); действие(); });
+    к.innerHTML = вид === 'file' ? assistant_parts .Cf.файл : assistant_parts .Cf.образец;
+    const слова = (0,assistant_parts .vH)('span', 'hud-as-add-words');
+    слова.append((0,assistant_parts .vH)('b', '', (0,i18n .hC)(имя)), (0,assistant_parts .vH)('small', '', (0,i18n .hC)(пояснение)));
+    к.append(слова);
+    к.setAttribute('role', 'menuitem'); к.tabIndex = -1;
+    if (!можно) к.setAttribute('aria-disabled', 'true');
+    return к;
+  };
+  у.append(
+    пункт('file', 'Картинка или файл', 'С этого устройства', () => W.файл.click()),
+    пункт('look', 'Образец из чата', есть ? 'Сделать похожий блок' : 'В этом чате красивых блоков пока нет', () => { панель('образец', W.скрепка, листОбразцов); W.панель.setAttribute('aria-label', (0,i18n .hC)('Какой блок взять за образец?')); W.панель.focus({ preventScroll: true }); }, есть));
+
+  у.__стрелка = (e) => {
+    const п = [...у.children], i = п.indexOf(e.target.closest('.hud-as-add-item')), шаг = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!шаг) return;
+    e.preventDefault();
+
+    п[i < 0 ? (шаг > 0 ? 0 : п.length - 1) : (i + шаг + п.length) % п.length].focus({ preventScroll: true });
+  };
+
+  у.addEventListener('keydown', (e) => { if (e.key === 'Tab') закрытьСкрепку(true); });
+
+
+  у.addEventListener('focusout', (e) => { if (e.relatedTarget && e.relatedTarget !== W.скрепка && e.relatedTarget !== W.окно && !у.contains(e.relatedTarget)) закрытьСкрепку(); });
+  W.скрепка.parentElement.append(у);
+  W.скрепка.setAttribute('aria-expanded', 'true');
+  document.addEventListener('pointerdown', мимоСкрепки, true);
+
+
+  (e?.detail ? у : у.firstElementChild).focus({ preventScroll: true });
+}
+
 function листОбразцов() {
-  const у = (0,assistant_parts .vH)('div', 'hud-as-looks'), файл = (0,assistant_parts .Th)('hud-as-looks-file', '', () => { закрытьПанель(); W.файл.click(); });
-  файл.innerHTML = assistant_parts .Cf.файл;
-  файл.append((0,assistant_parts .vH)('span', '', (0,i18n .hC)('Картинка или файл с устройства')));
+  const у = (0,assistant_parts .vH)('div', 'hud-as-looks'), верх = (0,assistant_parts .vH)('div', 'hud-as-looks-head');
+  верх.append((0,assistant_parts .Oq)('hud-as-icon', 'влево', 'Назад', () => { закрытьПанель(); W.скрепка.focus({ preventScroll: true }); }), (0,assistant_parts .vH)('h4', '', (0,i18n .hC)('Какой блок взять за образец?')));
   const сетка = (0,assistant_parts .vH)('div', 'hud-as-looks-grid'), знаем = new Set(), лента = таверна()?.chat;
   const порция = (от) => assistant_design .yv(лента, { от, знаем });
   const карточка = (о) => {
@@ -7921,7 +7969,8 @@ function листОбразцов() {
 
   const дальше = () => { сетка.append(...след.образцы.map(карточка)); след = порция(след.дальше); ещё.hidden = !след.образцы.length; };
   дальше();
-  у.append(файл, (0,assistant_parts .vH)('h4', '', (0,i18n .hC)('Оформление из чата')), (0,assistant_parts .vH)('small', 'hud-as-note', (0,i18n .hC)('Выберите блок — ассистент увидит, как он сделан, и нарисует похожий.')), сетка, ещё);
+
+  у.append(верх, (0,assistant_parts .vH)('small', 'hud-as-note', (0,i18n .hC)(сетка.children.length ? 'Выберите блок — ассистент увидит, как он сделан, и нарисует похожий.' : 'В этом чате красивых блоков пока нет')), сетка, ещё);
   return у;
 }
 async function принятьФайлы(список) {
@@ -8003,6 +8052,7 @@ function показатьТему() {
 
 
 function закрытьПанель() {
+  закрытьСкрепку();
   if (!панельОткрыта || !W) return;
   панельОткрыта = '';
   W.панель.hidden = true;
@@ -9690,7 +9740,7 @@ function создатьОкно() {
       <div class="hud-as-about hud-as-topic" hidden></div>
       <div class="hud-as-strip" hidden><button type="button" class="hud-as-strip-b is-prev" tabindex="-1" aria-label="Листать назад" title="Листать назад">${assistant_parts .Cf.влево}</button><div class="hud-ask-chips"></div><button type="button" class="hud-as-strip-b is-next" tabindex="-1" aria-label="Листать вперёд" title="Листать вперёд">${assistant_parts .Cf.вправо}</button></div>
       <div class="hud-as-drafts" hidden></div>
-      <div class="hud-as-inrow"><button type="button" class="hud-as-icon hud-as-clip" aria-expanded="false" aria-label="Приложить файл или образец оформления" title="Приложить файл или образец оформления">${assistant_parts .Cf.скрепка}</button><input type="file" multiple hidden tabindex="-1"><textarea class="hud-modal-text hud-ask-input" rows="1" aria-label="Вопрос ассистенту" placeholder="Спросите о сюжете или HUD"></textarea><button type="button" class="hud-ask-send"></button></div>
+      <div class="hud-as-inrow"><button type="button" class="hud-as-icon hud-as-clip" aria-haspopup="menu" aria-expanded="false" aria-label="Приложить файл или блок из чата" title="Приложить файл или блок из чата">${assistant_parts .Cf.скрепка}</button><input type="file" multiple hidden tabindex="-1"><textarea class="hud-modal-text hud-ask-input" rows="1" aria-label="Вопрос ассистенту" placeholder="Спросите о сюжете или HUD"></textarea><button type="button" class="hud-ask-send"></button></div>
       <div class="hud-as-hint"><span class="hud-ask-size"></span></div>
     </div>
     <div class="hud-as-pick" role="group" aria-label="Удаление сообщений" hidden></div>
@@ -9723,8 +9773,7 @@ function создатьОкно() {
   };
   W.спросить.addEventListener('click', послать);
   W.поле.addEventListener('input', расти);
-
-  W.скрепка.addEventListener('click', () => (assistant_design .yv(таверна()?.chat, { сколько: 1 }).образцы.length ? панель('образец', W.скрепка, листОбразцов) : W.файл.click()));
+  W.скрепка.addEventListener('click', открытьСкрепку);
   W.файл.addEventListener('change', () => { void принятьФайлы(W.файл.files); W.файл.value = ''; });
 
   W.поле.addEventListener('paste', (e) => {
@@ -9762,11 +9811,11 @@ function создатьОкно() {
     if (e.key === 'Escape') {
       if (e.isComposing) return;
       e.preventDefault(); e.stopPropagation();
-      if (панельОткрыта) { const к = { меню: W.меню, сессии: W.сессииК, изменения: W.журнал }[панельОткрыта]; закрытьПанель(); к?.focus({ preventScroll: true }); } else if (Р && Р.выбор) Р.выбирать(null); else if (Р && Р.правка()?.форма.contains(e.target)) Р.правка().отказ(); else спрятать();
+      if (менюСкрепки()) закрытьСкрепку(true); else if (панельОткрыта) { const к = { меню: W.меню, сессии: W.сессииК, изменения: W.журнал, образец: W.скрепка }[панельОткрыта]; закрытьПанель(); к?.focus({ preventScroll: true }); } else if (Р && Р.выбор) Р.выбирать(null); else if (Р && Р.правка()?.форма.contains(e.target)) Р.правка().отказ(); else спрятать();
       return;
     }
 
-    if (/^Arrow(?:Left|Right|Up|Down)$/.test(e.key) && !ввод(e.target)) { e.stopPropagation(); e.target.closest('[role="tablist"]')?.__стрелка?.(e); }
+    if (/^Arrow(?:Left|Right|Up|Down)$/.test(e.key) && !ввод(e.target)) { e.stopPropagation(); e.target.closest('[role="tablist"], .hud-as-add')?.__стрелка?.(e); }
   }, true);
 
   for (const тип of ['mousedown', 'pointerdown', 'click']) окно.addEventListener(тип, (e) => e.stopPropagation());

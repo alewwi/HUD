@@ -6,16 +6,16 @@
 // или воспоминание, какие образы в нём — HUD выводит из текста сам.
 // Оформление новых видов — css/dream-views.css.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, инициалыИмени, ключАвтора } from '../utils.js?v=23.91.39';
-import { гдеУпомянут, чейСонПоТексту, спавшиеВХоде } from '../names.js?v=23.91.39';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, инициалыИмени, ключАвтора } from '../utils.js?v=23.91.40';
+import { гдеУпомянут, чейСонПоТексту, спавшиеВХоде } from '../names.js?v=23.91.40';
 // «Кто спал» живёт в names.js: тем же правилом пользуется «Быт».
 export { спавшиеВХоде };
-import { settings } from '../settings.js?v=23.91.39';
-import { видБлока } from './views.js?v=23.91.39';
-import { кружокФото } from '../avatars.js?v=23.91.39';
-import { ико } from './view-icons.js?v=23.91.39';
-import { абзацы } from './know-lines.js?v=23.91.39';
-import { бусиныСети, ОБОД, ПЕРО, ЛУННЫЙ_СВЕТ, раздача, знакСна, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.39';
+import { settings } from '../settings.js?v=23.91.40';
+import { видБлока } from './views.js?v=23.91.40';
+import { кружокФото } from '../avatars.js?v=23.91.40';
+import { ико } from './view-icons.js?v=23.91.40';
+import { абзацы } from './know-lines.js?v=23.91.40';
+import { бусиныСети, ОБОД, ПЕРО, ЛУННЫЙ_СВЕТ, раздача, знакСна, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.40';
 
 function buildDreamBubblesHtml() {
   let bubbles = '';

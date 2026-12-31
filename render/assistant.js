@@ -1,6 +1,6 @@
-import { forAssistant, сбойСообщения, понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.39';
-import { открытьОтчёт, строкаСвязи } from '../report-window.js?v=23.91.39';
-import { правилаПроверки } from '../trouble-report.js?v=23.91.39';
+import { forAssistant, сбойСообщения, понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.40';
+import { открытьОтчёт, строкаСвязи } from '../report-window.js?v=23.91.40';
+import { правилаПроверки } from '../trouble-report.js?v=23.91.40';
 // hud-manager/render/assistant.js
 //
 // «Ассистент»: помощник к истории и HUD прямо из карточки.
@@ -23,45 +23,45 @@ import { правилаПроверки } from '../trouble-report.js?v=23.91.39'
 // (window.__tavernOSHudOwn): перехват запросов в index.js пропускает его как есть,
 // не путая с ответом модели, который в эту минуту может писаться в чат.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.39';
-import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.39';
-import { settings } from '../settings.js?v=23.91.39';
-import { профильГотов } from '../profile-guard.js?v=23.91.39';
-import { заменитьHudБлоки } from '../hud-block.js?v=23.91.39';
-import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.91.39';
-import { промптСейчас } from './assistant-prompt-edit.js?v=23.91.39';
-import { английский, т, тМодели } from '../i18n.js?v=23.91.39';
-import { оценкаТокенов, коротко } from '../token-budget.js?v=23.91.39';
-import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.91.39';
-import { запомнитьВопрос, ктоДумает, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.91.39';
-import { основы, совпало } from '../assistant-trace.js?v=23.91.39';
-import * as Ядро from '../assistant-core.js?v=23.91.39';
-import * as Запас from '../assistant-keep.js?v=23.91.39';
-import { снятьМесто, вернутьМесто } from './assistant-place.js?v=23.91.39';
-import * as Копия from '../assistant-backup.js?v=23.91.39';
-import * as Настройки from '../assistant-settings.js?v=23.91.39';
-import * as Запрос from '../assistant-request.js?v=23.91.39';
-import * as Лор from '../assistant-lore.js?v=23.91.39';
-import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.91.39';
-import * as Память from '../assistant-memory.js?v=23.91.39';
-import * as Чат from '../assistant-messages.js?v=23.91.39';
-import * as Файлы from '../assistant-files.js?v=23.91.39';
-import * as Фото from '../assistant-photo.js?v=23.91.39';
-import { следитьЗаФото, проверкаСнимка } from '../phone-image-gen.js?v=23.91.39';
-import { снимокВОкне, фокусОкну, потесниться } from '../photo-window.js?v=23.91.39';
-import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.91.39';
-import { участникиГруппы } from '../group-cards.js?v=23.91.39';
-import { проПропуски } from '../assistant-fill.js?v=23.91.39';
-import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.91.39';
-import { меню, сколькоHUD } from './assistant-menu.js?v=23.91.39';
-import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.91.39';
-import * as Режимы from '../assistant-modes.js?v=23.91.39';
-import { картаЛорбука, картаПамяти, картаФото, картаСообщения, отличиеЛора, отличиеСообщения } from './assistant-cards.js?v=23.91.39';
-import * as Код from './assistant-code.js?v=23.91.39';
-import * as Вид from '../assistant-design.js?v=23.91.39';
-import { рисунок, миниатюра } from './assistant-show.js?v=23.91.39';
-import { конецРазметки } from './assistant-show.js?v=23.91.39';
-import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.91.39';
+import { имяДляВкладки } from '../utils.js?v=23.91.40';
+import { escapeHtml, guardTouchSwipe, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.40';
+import { settings } from '../settings.js?v=23.91.40';
+import { профильГотов } from '../profile-guard.js?v=23.91.40';
+import { заменитьHudБлоки } from '../hud-block.js?v=23.91.40';
+import { ПРОМПТ_АССИСТЕНТА } from './assistant-prompt.js?v=23.91.40';
+import { промптСейчас } from './assistant-prompt-edit.js?v=23.91.40';
+import { английский, т, тМодели } from '../i18n.js?v=23.91.40';
+import { оценкаТокенов, коротко } from '../token-budget.js?v=23.91.40';
+import { разобратьПредложения, правилаДействий, отличие, словами, поЧеловечески, записиСМетками, чтоИскать, адресПути, норма, НЕЛЬЗЯ } from '../assistant-actions.js?v=23.91.40';
+import { запомнитьВопрос, ктоДумает, найтиСообщение, новаяСессия, открытаяСессия, сессияПоId, вписатьСессию, убратьСообщения, вернутьСообщения, исправитьВопрос, веткаСессии, сессииЧата, отпечаток, новыйId, память as памятьЧата, вариантов, какойВариант, новыйВариант, открытьВариант, убратьВариант, файлыСессий, безОтвета, ответПришёл, убратьВопрос, КЛЮЧ_АССИСТЕНТА } from '../assistant-log.js?v=23.91.40';
+import { основы, совпало } from '../assistant-trace.js?v=23.91.40';
+import * as Ядро from '../assistant-core.js?v=23.91.40';
+import * as Запас from '../assistant-keep.js?v=23.91.40';
+import { снятьМесто, вернутьМесто } from './assistant-place.js?v=23.91.40';
+import * as Копия from '../assistant-backup.js?v=23.91.40';
+import * as Настройки from '../assistant-settings.js?v=23.91.40';
+import * as Запрос from '../assistant-request.js?v=23.91.40';
+import * as Лор from '../assistant-lore.js?v=23.91.40';
+import { атрибуты as тонкоСловами } from '../assistant-lore-fine.js?v=23.91.40';
+import * as Память from '../assistant-memory.js?v=23.91.40';
+import * as Чат from '../assistant-messages.js?v=23.91.40';
+import * as Файлы from '../assistant-files.js?v=23.91.40';
+import * as Фото from '../assistant-photo.js?v=23.91.40';
+import { следитьЗаФото, проверкаСнимка } from '../phone-image-gen.js?v=23.91.40';
+import { снимокВОкне, фокусОкну, потесниться } from '../photo-window.js?v=23.91.40';
+import { отправитьВопрос, написано, приклеить } from '../assistant-stream.js?v=23.91.40';
+import { участникиГруппы } from '../group-cards.js?v=23.91.40';
+import { проПропуски } from '../assistant-fill.js?v=23.91.40';
+import { проHUD, обоВсём, блокСправки } from '../assistant-guide.js?v=23.91.40';
+import { меню, сколькоHUD } from './assistant-menu.js?v=23.91.40';
+import { листСессий, имяСессии, заставка, лицо } from './assistant-sessions.js?v=23.91.40';
+import * as Режимы from '../assistant-modes.js?v=23.91.40';
+import { картаЛорбука, картаПамяти, картаФото, картаСообщения, отличиеЛора, отличиеСообщения } from './assistant-cards.js?v=23.91.40';
+import * as Код from './assistant-code.js?v=23.91.40';
+import * as Вид from '../assistant-design.js?v=23.91.40';
+import { рисунок, миниатюра } from './assistant-show.js?v=23.91.40';
+import { конецРазметки } from './assistant-show.js?v=23.91.40';
+import { эл, чужой, кнопка, значком, листание, легкоЧитать, размерТекста, цветаТемы, сколькоЖдать, ЖДАТЬ_НЕ_БОЛЬШЕ, ЗНАЧКИ, право } from './assistant-parts.js?v=23.91.40';
 
 export { ПРОМПТ_АССИСТЕНТА };
 
@@ -875,11 +875,59 @@ function самОбразец(р) {
   const о = Вид.найтиОбразцы(лента, { сколько: 1, ...(n === null ? {} : { от: n }) }).образцы[0];
   if (о && (n === null || о.номер === n)) взятьОбразец(р, о, true);
 }
-/** Лист под скрепкой: файл с устройства или оформление из чата. */
+/* Скрепка: маленькое меню над полем, как у волшебной палочки Таверны. */
+const менюСкрепки = () => W?.ввод.querySelector('.hud-as-add');
+function закрытьСкрепку(фокус = false) {
+  const у = W && менюСкрепки();
+  if (!у) return;
+  document.removeEventListener('pointerdown', мимоСкрепки, true);
+  W.скрепка.setAttribute('aria-expanded', 'false');
+  if (фокус) W.скрепка.focus({ preventScroll: true });
+  у.remove();
+}
+const мимоСкрепки = (e) => { if (!e.target.closest?.('.hud-as-add, .hud-as-clip')) закрытьСкрепку(); };
+function открытьСкрепку(e) {
+  if (менюСкрепки()) { закрытьСкрепку(true); return; }
+  закрытьПанель();
+  const у = эл('div', 'hud-as-add'), есть = !!Вид.найтиОбразцы(таверна()?.chat, { сколько: 1 }).образцы.length;
+  у.setAttribute('role', 'menu'); у.setAttribute('aria-label', т('Что приложить')); у.tabIndex = -1;
+  const пункт = (вид, имя, пояснение, действие, можно = true) => {
+    const к = кнопка('hud-as-add-item is-' + вид, '', () => { if (!можно) return; закрытьСкрепку(true); действие(); });
+    к.innerHTML = вид === 'file' ? ЗНАЧКИ.файл : ЗНАЧКИ.образец;
+    const слова = эл('span', 'hud-as-add-words');
+    слова.append(эл('b', '', т(имя)), эл('small', '', т(пояснение)));
+    к.append(слова);
+    к.setAttribute('role', 'menuitem'); к.tabIndex = -1;
+    if (!можно) к.setAttribute('aria-disabled', 'true');
+    return к;
+  };
+  у.append(
+    пункт('file', 'Картинка или файл', 'С этого устройства', () => W.файл.click()),
+    пункт('look', 'Образец из чата', есть ? 'Сделать похожий блок' : 'В этом чате красивых блоков пока нет', () => { панель('образец', W.скрепка, листОбразцов); W.панель.setAttribute('aria-label', т('Какой блок взять за образец?')); W.панель.focus({ preventScroll: true }); }, есть));
+  // Стрелки сюда приносит обработчик окна: дальше него они не идут.
+  у.__стрелка = (e) => {
+    const п = [...у.children], i = п.indexOf(e.target.closest('.hud-as-add-item')), шаг = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!шаг) return;
+    e.preventDefault();
+    // Меню открыли пальцем или мышью — ни один пункт ещё не выбран: вниз — первый, вверх — последний.
+    п[i < 0 ? (шаг > 0 ? 0 : п.length - 1) : (i + шаг + п.length) % п.length].focus({ preventScroll: true });
+  };
+  // Tab закрывает меню и идёт дальше от скрепки: само меню последнее в окне, за ним — край страницы.
+  у.addEventListener('keydown', (e) => { if (e.key === 'Tab') закрытьСкрепку(true); });
+  // Фокус ушёл иначе — меню тоже не нужно. Safari по касанию кнопки переводит фокус
+  // на само окно: это не уход, иначе повторное касание скрепки открывало бы меню заново.
+  у.addEventListener('focusout', (e) => { if (e.relatedTarget && e.relatedTarget !== W.скрепка && e.relatedTarget !== W.окно && !у.contains(e.relatedTarget)) закрытьСкрепку(); });
+  W.скрепка.parentElement.append(у);
+  W.скрепка.setAttribute('aria-expanded', 'true');
+  document.addEventListener('pointerdown', мимоСкрепки, true);
+  // С клавиатуры — сразу на первый пункт. Пальцем и мышью — на само меню: рамка на пункте
+  // выглядела бы так, будто он уже выбран.
+  (e?.detail ? у : у.firstElementChild).focus({ preventScroll: true });
+}
+/** Окошко с блоками чата: какой взять за образец. */
 function листОбразцов() {
-  const у = эл('div', 'hud-as-looks'), файл = кнопка('hud-as-looks-file', '', () => { закрытьПанель(); W.файл.click(); });
-  файл.innerHTML = ЗНАЧКИ.файл;
-  файл.append(эл('span', '', т('Картинка или файл с устройства')));
+  const у = эл('div', 'hud-as-looks'), верх = эл('div', 'hud-as-looks-head');
+  верх.append(значком('hud-as-icon', 'влево', 'Назад', () => { закрытьПанель(); W.скрепка.focus({ preventScroll: true }); }), эл('h4', '', т('Какой блок взять за образец?')));
   const сетка = эл('div', 'hud-as-looks-grid'), знаем = new Set(), лента = таверна()?.chat;
   const порция = (от) => Вид.найтиОбразцы(лента, { от, знаем });
   const карточка = (о) => {
@@ -907,7 +955,8 @@ function листОбразцов() {
   // Следующая порция ищется заранее: кнопка есть, только пока есть что показать.
   const дальше = () => { сетка.append(...след.образцы.map(карточка)); след = порция(след.дальше); ещё.hidden = !след.образцы.length; };
   дальше();
-  у.append(файл, эл('h4', '', т('Оформление из чата')), эл('small', 'hud-as-note', т('Выберите блок — ассистент увидит, как он сделан, и нарисует похожий.')), сетка, ещё);
+  // Пока меню было открыто, сообщение с блоком могли удалить.
+  у.append(верх, эл('small', 'hud-as-note', т(сетка.children.length ? 'Выберите блок — ассистент увидит, как он сделан, и нарисует похожий.' : 'В этом чате красивых блоков пока нет')), сетка, ещё);
   return у;
 }
 async function принятьФайлы(список) {
@@ -989,6 +1038,7 @@ function показатьТему() {
 
 /* --- Панели: настройки, сессии, изменения --- */
 function закрытьПанель() {
+  закрытьСкрепку();
   if (!панельОткрыта || !W) return;
   панельОткрыта = '';
   W.панель.hidden = true;
@@ -2676,7 +2726,7 @@ function создатьОкно() {
       <div class="hud-as-about hud-as-topic" hidden></div>
       <div class="hud-as-strip" hidden><button type="button" class="hud-as-strip-b is-prev" tabindex="-1" aria-label="Листать назад" title="Листать назад">${ЗНАЧКИ.влево}</button><div class="hud-ask-chips"></div><button type="button" class="hud-as-strip-b is-next" tabindex="-1" aria-label="Листать вперёд" title="Листать вперёд">${ЗНАЧКИ.вправо}</button></div>
       <div class="hud-as-drafts" hidden></div>
-      <div class="hud-as-inrow"><button type="button" class="hud-as-icon hud-as-clip" aria-expanded="false" aria-label="Приложить файл или образец оформления" title="Приложить файл или образец оформления">${ЗНАЧКИ.скрепка}</button><input type="file" multiple hidden tabindex="-1"><textarea class="hud-modal-text hud-ask-input" rows="1" aria-label="Вопрос ассистенту" placeholder="Спросите о сюжете или HUD"></textarea><button type="button" class="hud-ask-send"></button></div>
+      <div class="hud-as-inrow"><button type="button" class="hud-as-icon hud-as-clip" aria-haspopup="menu" aria-expanded="false" aria-label="Приложить файл или блок из чата" title="Приложить файл или блок из чата">${ЗНАЧКИ.скрепка}</button><input type="file" multiple hidden tabindex="-1"><textarea class="hud-modal-text hud-ask-input" rows="1" aria-label="Вопрос ассистенту" placeholder="Спросите о сюжете или HUD"></textarea><button type="button" class="hud-ask-send"></button></div>
       <div class="hud-as-hint"><span class="hud-ask-size"></span></div>
     </div>
     <div class="hud-as-pick" role="group" aria-label="Удаление сообщений" hidden></div>
@@ -2709,8 +2759,7 @@ function создатьОкно() {
   };
   W.спросить.addEventListener('click', послать);
   W.поле.addEventListener('input', расти);
-  // Оформления в чате нет — выбирать не из чего: сразу файл.
-  W.скрепка.addEventListener('click', () => (Вид.найтиОбразцы(таверна()?.chat, { сколько: 1 }).образцы.length ? панель('образец', W.скрепка, листОбразцов) : W.файл.click()));
+  W.скрепка.addEventListener('click', открытьСкрепку);
   W.файл.addEventListener('change', () => { void принятьФайлы(W.файл.files); W.файл.value = ''; });
   // Ctrl+V: картинка или файл. Из Word приходят и текст, и картинка с ним — нужен текст.
   W.поле.addEventListener('paste', (e) => {
@@ -2748,11 +2797,11 @@ function создатьОкно() {
     if (e.key === 'Escape') {
       if (e.isComposing) return;
       e.preventDefault(); e.stopPropagation();
-      if (панельОткрыта) { const к = { меню: W.меню, сессии: W.сессииК, изменения: W.журнал }[панельОткрыта]; закрытьПанель(); к?.focus({ preventScroll: true }); } else if (Р && Р.выбор) Р.выбирать(null); else if (Р && Р.правка()?.форма.contains(e.target)) Р.правка().отказ(); else спрятать();
+      if (менюСкрепки()) закрытьСкрепку(true); else if (панельОткрыта) { const к = { меню: W.меню, сессии: W.сессииК, изменения: W.журнал, образец: W.скрепка }[панельОткрыта]; закрытьПанель(); к?.focus({ preventScroll: true }); } else if (Р && Р.выбор) Р.выбирать(null); else if (Р && Р.правка()?.форма.contains(e.target)) Р.правка().отказ(); else спрятать();
       return;
     }
     // Стрелки вне полей Таверна понимает как свайп ответа под окном.
-    if (/^Arrow(?:Left|Right|Up|Down)$/.test(e.key) && !ввод(e.target)) { e.stopPropagation(); e.target.closest('[role="tablist"]')?.__стрелка?.(e); }
+    if (/^Arrow(?:Left|Right|Up|Down)$/.test(e.key) && !ввод(e.target)) { e.stopPropagation(); e.target.closest('[role="tablist"], .hud-as-add')?.__стрелка?.(e); }
   }, true);
   // Нажатие мимо закрывает панели Таверны — нажатия в этом окне не «мимо».
   for (const тип of ['mousedown', 'pointerdown', 'click']) окно.addEventListener(тип, (e) => e.stopPropagation());

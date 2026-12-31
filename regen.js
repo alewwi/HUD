@@ -5,33 +5,33 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { т } from './i18n.js?v=23.91.39';
-import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.39';
-import { открытьОтчёт } from './report-window.js?v=23.91.39';
-import { настройка, settings, defaultSettings } from './settings.js?v=23.91.39';
-import { профильПропал, можноСпросить } from './profile-guard.js?v=23.91.39';
-import { заменитьHudБлоки, вставитьHUD, вырезатьHUD, версииИзКусков, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.39';
-import { дождатьсяБлоков, развернутьПоследниеHUD } from './offload.js?v=23.91.39';
-import { непусто, собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.39';
-import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.39';
-import { заметкиКубика } from './render/notice-dice.js?v=23.91.39';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.39';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.39';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.39';
-import { генерацияТаверны, длинаОтветаТаверны, битыеСлэши, лимитИгрока, поставитьЛимит } from './utils.js?v=23.91.39';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.39';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.39';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.39';
-import { сводкаВыключена } from './summary-fields.js?v=23.91.39';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.39';
-import { getSafeUserName } from './utils.js?v=23.91.39';
-import { строкиПропусков } from './hud-check.js?v=23.91.39';
-import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.39';
-import { безУбранного } from './cleared-fields.js?v=23.91.39';
-import { последнийСHUD } from './last-hud.js?v=23.91.39';
-import { запомнитьHUD } from './request-memory.js?v=23.91.39';
-import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.39';
-import { сохранитьЧат } from './chat-save.js?v=23.91.39';
+import { т } from './i18n.js?v=23.91.40';
+import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.40';
+import { открытьОтчёт } from './report-window.js?v=23.91.40';
+import { настройка, settings, defaultSettings } from './settings.js?v=23.91.40';
+import { профильПропал, можноСпросить } from './profile-guard.js?v=23.91.40';
+import { заменитьHudБлоки, вставитьHUD, вырезатьHUD, версииИзКусков, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.40';
+import { дождатьсяБлоков, развернутьПоследниеHUD } from './offload.js?v=23.91.40';
+import { непусто, собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.40';
+import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.40';
+import { заметкиКубика } from './render/notice-dice.js?v=23.91.40';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.40';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.40';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.40';
+import { генерацияТаверны, длинаОтветаТаверны, битыеСлэши, лимитИгрока, поставитьЛимит } from './utils.js?v=23.91.40';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.40';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.40';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.40';
+import { сводкаВыключена } from './summary-fields.js?v=23.91.40';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.40';
+import { getSafeUserName } from './utils.js?v=23.91.40';
+import { строкиПропусков } from './hud-check.js?v=23.91.40';
+import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.40';
+import { безУбранного } from './cleared-fields.js?v=23.91.40';
+import { последнийСHUD } from './last-hud.js?v=23.91.40';
+import { запомнитьHUD } from './request-memory.js?v=23.91.40';
+import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.40';
+import { сохранитьЧат } from './chat-save.js?v=23.91.40';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в
@@ -746,6 +746,8 @@ export async function handleHudRegenButton(regenBtn, { light = false, авто =
 
       let mesEl = regenBtn.closest('.mes, .hud-side-mes');
       const отмена = new AbortController();
+      // Вид кнопки — для той, что встанет на её место, если карточку перерисуют (bindHudRegenButton).
+      отмена.вид = { телефон, создание: isCreateBtn, html: regenBtn.innerHTML, title: regenBtn.title, начато: regenBtn.dataset.hudStartedAt };
       const ключГенерации = основа.ключГенерацииHUD(mesEl && mesEl.getAttribute('mesid'));
       основа.генерацииHUD.set(ключГенерации, отмена);
       const отменено = () => отмена.signal.aborted;
@@ -1082,7 +1084,7 @@ export async function handleHudRegenButton(regenBtn, { light = false, авто =
             основа.updateMessageDataForCurrentSwipe(targetMessage, основа.replaceHudBlockInText(текст, новый));
             показатьБлок(mesIdNum, новый);
             if (loadingToast) { loadingToast.classList.add('hide'); setTimeout(() => loadingToast.remove(), 400); }
-            основа.showHudToast('success', 'Телефон обновлён', 'Телефон вшит в HUD, остальное не тронуто. Прежний телефон — в «↶» на карточке.');
+            основа.showHudToast('success', 'Телефон обновлён', 'Телефон вшит в HUD, остальное не тронуто. Прежний телефон — в меню «⋯» карточки → «↶ Прошлые версии HUD».');
             if (оборвался) основа.showHudToast('info', 'Телефон неполный', 'Ответ оборвался по лимиту токенов — последние разделы телефона могли не войти. Поднимите «Токенов на ответ для телефона» в настройках.');
             сохранитьЧат(stContext).catch(e => основа.showHudToast('error', 'Не сохранено', 'Телефон показан, но не записан: ' + e.message));
             return;
@@ -1196,6 +1198,13 @@ export async function handleHudRegenButton(regenBtn, { light = false, авто =
               const strandedBtn = mesEl && mesEl.querySelector('.hud-regen-btn.hud-spinning');
               if (strandedBtn) strandedBtn.classList.remove('hud-spinning');
           }
+          // Кнопки, вставшие на место прежней при перерисовке, — тоже в обычный вид.
+          document.querySelectorAll('.hud-regen-btn').forEach(к => {
+            const было = к.__доСоздания;
+            if (!было || было.ключ !== ключГенерации) return;
+            к.innerHTML = было.html; к.title = было.title; к.classList.remove('hud-spinning');
+            delete к.__доСоздания;
+          });
       }
       return;
 }

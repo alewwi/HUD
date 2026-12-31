@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.39';
-import { естьПодМагию } from './era.js?v=23.91.39';
+import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.40';
+import { естьПодМагию } from './era.js?v=23.91.40';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -110,6 +110,7 @@ export const ЧАСТИ = [
   ['wide'],
   // Прищепки на плашках (block-pins.js).
   ['block-pins'],
+  ['card-menu'],
   // Платформа: color-scheme, accent-color, вырез экрана, движение в ::before/::after.
   ['platform'],
 ];

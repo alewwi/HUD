@@ -6,7 +6,7 @@
 // ставим и в открытое окно, а слова игрока не трогаем. Правил игрок сам HUD —
 // в окне остаётся его HUD, новый ждёт в «↶» (решает index.js).
 
-import { вставитьHUD, вырезатьHUD, extractHudBlock, hudБлоки, естьЗаглушкаHUD } from './hud-block.js?v=23.91.39';
+import { вставитьHUD, вырезатьHUD, extractHudBlock, hudБлоки, естьЗаглушкаHUD } from './hud-block.js?v=23.91.40';
 
 const ровно = (t) => String(t ?? '').replace(/\r\n?/g, '\n').trim();
 const блоки = (t) => ровно(hudБлоки(ровно(t)).map(б => б.full).join('\n'));

@@ -33,7 +33,7 @@ TavernOS asks the model to send a `[HUD] … [/HUD]` block with every reply — 
 - Character tabs are named after the characters. Tab icons can be changed in Customization.
 - Tabs that take long to build (relationship graph, family tree, archive) are built when first opened.
 - **Clothespins** — you decide which blocks come first on a tab. Every block has a clothespin in its corner: pale means free; bright, with a frame around the block, means clipped. Press a pale one and the block moves to the top of the tab, the others follow in the usual order. Clip as many as you like; press a bright one and the block goes back.
-- **Block order** — the clothespin button in the card's top bar, on a phone at the bottom of the card. It lists the clipped blocks of the tab: move them with ↑ ↓ or by the numbered handle. Everything clipped at once: 🎨 Customization → “Clothespins”, where pale clothespins can also be shown only under the mouse and on tap. The order is shared by all chats and characters; the phone and intercepts have no clothespins.
+- **Block order** — an item of the card's “⋯” menu. It lists the clipped blocks of the tab: move them with ↑ ↓ or by the numbered handle. Everything clipped at once: 🎨 Customization → “Clothespins”, where pale clothespins can also be shown only under the mouse and on tap. The order is shared by all chats and characters; the phone and intercepts have no clothespins.
 
 ### Card buttons
 - **🔄 Regenerate HUD only** — rewrite the HUD block of this reply without touching the reply itself.
@@ -45,7 +45,7 @@ TavernOS asks the model to send a `[HUD] … [/HUD]` block with every reply — 
 - **🗑 Remove plates** — turns on delete mode: tap a plate and confirm. This removes a wrong entry without touching the rest.
 - **Open in the side panel** — this turn's HUD in the side panel.
 - **Turn summary** — old messages show a short summary instead of the full HUD; tap it to open the full one. If the HUD was offloaded to a file, the button brings it back into the message.
-- **❓ Assistant** — answers about the story and the HUD, finds where a record came from, explains why a reply turned out like this, suggests a fix or fills in what was missed. It can invent an NPC and write it to a lorebook, look at your picture or file, and remember what you ask it to. It changes nothing without your consent; nothing goes into the chat. Ask it to design something in HTML and CSS, and there will be a “Show” button under the code: the design is drawn right in the window. If you like a block from the chat, press the paperclip next to the input → “Designs from the chat” and pick it: the assistant will make a similar one. Say “add it to the last message”, and the card shows how the block will look in the chat; scripts are cut out of it.
+- **❓ Assistant** — answers about the story and the HUD, finds where a record came from, explains why a reply turned out like this, suggests a fix or fills in what was missed. It can invent an NPC and write it to a lorebook, look at your picture or file, and remember what you ask it to. It changes nothing without your consent; nothing goes into the chat. Ask it to design something in HTML and CSS, and there will be a “Show” button under the code: the design is drawn right in the window. If you like a block from the chat, press the paperclip next to the input → “Sample from the chat” and pick it: the assistant will make a similar one. Say “add it to the last message”, and the card shows how the block will look in the chat; scripts are cut out of it.
 - **One-time hints** — plates you can tap so that a single request goes to the model with the next reply. It goes with the next reply: a swipe of the reply where you tapped does not get it, swipes of the next one do.
 
 ### Building up
@@ -158,10 +158,10 @@ The list is built from the "🔬 Fine tuning" catalog and the question-mark dict
 - **The model did not send a block.** Check that **🚀 Quick start → "How the HUD appears" → "With the reply"** is on. If it is off, HUD is created only with the **➕ Create HUD** button.
 - **The backend does not accept a system message at the end.** Turn off **"🧩 HUD instruction as a separate message"** — the schema goes inside the normal prompt.
 - **The block is in the text but there is no card.** Reload the page. If the block still shows as text, press “Error report” under the message and send it to the contacts below. If there is no such bar, open the browser console (F12) and send the error from there.
-- **The card came out empty.** HUD rebuilds it by itself; if it stays empty — press 🔄.
+- **The card came out empty.** HUD rebuilds it by itself; if it stays empty — press “⋯” → 🔄 in the card header.
 
 ### HUD is incomplete or broken
-- **"Incomplete HUD: the model skipped …"** — in **🔧 If the HUD doesn’t appear → 🩺 Reply check → "Incomplete HUD"** choose "Complete it by regeneration": HUD completes what is missing with a regeneration. Or press 🔄 by hand.
+- **"Incomplete HUD: the model skipped …"** — in **🔧 If the HUD doesn’t appear → 🩺 Reply check → "Incomplete HUD"** choose "Complete it by regeneration": HUD completes what is missing with a regeneration. Or update it yourself: “⋯” → 🔄.
 - **"The reply was cut off by the token limit"** — raise **"📏 Reply tokens for the HUD"** (🔧 If the HUD doesn’t appear → 🔄 Re-creating the HUD). HUD retries with a doubled limit by itself, but the last sections may be missing.
 - **"The model spent the whole limit on reasoning"** — for thinking models raise the limit or turn reasoning off for HUD regeneration.
 - **"The model returned an empty reply"** — often a provider filter. Try another connection profile for HUD regeneration.

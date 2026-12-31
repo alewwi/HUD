@@ -52,32 +52,6 @@
 @keyframes hud-bp-snap-r { 0% { transform: rotate(-9deg); } 45% { transform: rotate(-16deg); } 80% { transform: rotate(3deg); } 100% { transform: rotate(0); } }
 @keyframes hud-bp-swing { 0%, 50% { transform: rotate(0); } 68% { transform: rotate(7deg); } 86% { transform: rotate(-3deg); } 100% { transform: rotate(0); } }
 
-/* --- Кнопка «Порядок плашек»: в широкой шапке, на узкой карточке — строкой внизу (как «Что-то не так?») --- */
-.hud-bp-open { cursor: pointer; }
-.hud-os-topbar-right > .hud-bp-open { display: none; align-items: center; justify-content: center; min-width: 24px; height: 24px; border-radius: 6px; }
-.hud-os-topbar-right > .hud-bp-open .hud-bp-svg { width: 12px; height: 17px; }
-.hud-bp-open .hud-bp-svg { --bp-ink: currentColor; }
-.hud-bp-open[aria-expanded="true"] .hud-bp-svg { --bp-ink: var(--hud-accent, #c31f38); }
-.hud-os-topbar-right > .hud-bp-open[aria-expanded="true"] { background: color-mix(in oklab, var(--hud-accent, #c31f38) 18%, transparent); }
-.hud-bp-open:focus-visible { outline: 2px solid var(--hud-accent, #c31f38); outline-offset: 2px; border-radius: 6px; }
-/* На телефоне — рядом с «Что-то не так?»; не помещаются — одна под другой. */
-.hud-help-line { display: flex; flex-wrap: wrap; justify-content: center; }
-.hud-help-line > .hud-help-btn, .hud-help-line > .hud-bp-open { margin: 6px 4px 10px; }
-.hud-help-line > .hud-bp-open {
-  display: flex; align-items: center; justify-content: center; gap: 7px; box-sizing: border-box; width: fit-content; min-height: 40px; padding: 4px 12px;
-  font-size: calc(12.5px * var(--hud-fs, 1)); color: color-mix(in srgb, currentColor 78%, var(--hud-grey, #8a8690));
-}
-@media (hover: hover) and (pointer: fine) {
-  .hud-bp-open:hover .hud-bp-svg { --bp-ink: var(--hud-accent, #c31f38); }
-  .hud-bp-open:hover .l { transform: rotate(9deg); }
-  .hud-bp-open:hover .r { transform: rotate(-9deg); }
-  .hud-help-line > .hud-bp-open:hover { color: var(--hud-accent-text, var(--hud-accent)); }
-}
-@container hud-help (min-width: 560px) {
-  .hud-os-topbar-right > .hud-bp-open { display: inline-flex; }
-  .hud-help-line > .hud-bp-open { display: none; }
-}
-
 /* --- Окно «Порядок плашек» --- */
 .hud-bp-panel {
   box-sizing: border-box; margin: 10px 12px 4px; padding: 10px; border-radius: 14px; color: var(--hud-text, #eee);

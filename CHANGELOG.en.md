@@ -4,6 +4,17 @@
 
 All notable changes to TavernOS HUD, newest first, starting from version 23.88.7.
 
+## 23.91.40 — 2026-12-31
+
+- New: a “⋯” menu in the card's top bar. It holds updating the HUD, editing ✎, the assistant, previous versions, block order and “Something wrong?”, each with a label. The bell, ⚖ and tokens stay in view.
+- Changed: the “Something wrong?” and “Block order” bars at the bottom of the card are gone, so the card is shorter on phones. A folded card on a phone is shorter too: the buttons share one line with the title.
+- Changed: the assistant's paperclip opens a menu of two items: “Picture or file” and “Sample from the chat”. The window with blocks used to open at once and was called “Designs from the chat”, as if it changed the look of the assistant itself. Now only the second item opens it. If the chat has no styled blocks, the item says so.
+- Fixed: when the card is redrawn while a HUD is being made, the stars in the top bar no longer disappear, and pressing them stops the HUD. Before, it could be cancelled only from the notice.
+- Fixed: “Block order” and editing ✎ on old folded replies opened the card but did not turn on.
+- Fixed: the theme pattern in the card's top bar no longer lies under the buttons.
+- Fixed: carved Halloween pumpkins leave the weather block at noon on November 1 instead of midnight. The plain autumn ones stay. New Year fireworks run from the evening of December 31 until the morning of January 1: they used to start in the night before the 31st and come back on the evening of the 1st.
+- Fixed: when the assistant window is transparent, the heading of the sample window has its own backing and no longer blends with the chat.
+
 ## 23.91.39 — 2026-12-31
 
 - New: clothespins. Every block now has a clothespin in its corner: pale means free; bright, with a frame around the block, means clipped. Press a pale one and the block moves to the top of the tab, the others follow. Clip as many as you like. Press a bright one and the block goes back to its place.

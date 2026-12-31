@@ -31,7 +31,8 @@
   background: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 3px, transparent 3px 16px, rgba(110,40,60,.12) 16px 19px, transparent 19px 26px), linear-gradient(180deg, var(--tp-rose), var(--tp-rose-d)) !important;
   box-shadow: inset 0 -3px 0 var(--tp-gold), inset 0 -4px 0 var(--tp-gold-d) !important; border: 0 !important; padding-bottom: 12px !important;
 }
-.hud-theme-teaparty .hud-os-topbar .hud-ico, .hud-theme-teaparty .hud-os-topbar .hud-budget-chip, .hud-theme-teaparty .hud-os-topbar .hud-os-subtitle { color: #fffdf9 !important; }
+.hud-theme-teaparty .hud-os-topbar .hud-ico, .hud-theme-teaparty .hud-os-topbar .hud-budget-chip, .hud-theme-teaparty .hud-os-topbar .hud-cm-btn, .hud-theme-teaparty .hud-os-topbar .hud-os-subtitle { color: #fffdf9 !important; }
+.hud-theme-teaparty .hud-os-topbar .hud-cm-btn[aria-expanded="true"] { background: rgba(90, 30, 50, .28); }
 .hud-theme-teaparty .hud-os-topbar .hud-preview-tag { color: #fffdf9 !important; background: rgba(90, 30, 50, .28); }
 .hud-theme-teaparty .hud-os-topbar::after {
   inset: auto 4px 0 4px; width: auto; height: 10px; transform: none; opacity: 1;
