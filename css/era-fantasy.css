@@ -590,9 +590,9 @@
    Блок встаёт на место .hud-v, и общая пауза видов (views.css) до него не
    доходила: свечи, лампы и огоньки двигались без наведения. Стоят, пока на
    блок не навели мышь или не коснулись (events.js ставит .fx-active). */
-:is(.fx, .hud-cask.is-arcane) *, :is(.fx, .hud-cask.is-arcane) *::before, :is(.fx, .hud-cask.is-arcane) *::after, :is(.fx, .hud-cask.is-arcane)::before, :is(.fx, .hud-cask.is-arcane)::after { animation-play-state: paused !important; }
+:is(.fx, .hud-cask.is-arcane) *, :is(.fx, .hud-cask.is-arcane) *::before, :is(.fx, .hud-cask.is-arcane) *::after, :where(.fx):is(.fx, .hud-cask.is-arcane)::before, :where(.hud-cask):is(.fx, .hud-cask.is-arcane)::before, :where(.fx):is(.fx, .hud-cask.is-arcane)::after, :where(.hud-cask):is(.fx, .hud-cask.is-arcane)::after { animation-play-state: paused !important; }
 @media (hover: hover) and (pointer: fine) {
-  :is(.fx, .hud-cask.is-arcane):hover *, :is(.fx, .hud-cask.is-arcane):hover *::before, :is(.fx, .hud-cask.is-arcane):hover *::after, :is(.fx, .hud-cask.is-arcane):hover::before, :is(.fx, .hud-cask.is-arcane):hover::after { animation-play-state: running !important; }
+  :is(.fx, .hud-cask.is-arcane):hover *, :is(.fx, .hud-cask.is-arcane):hover *::before, :is(.fx, .hud-cask.is-arcane):hover *::after, :where(.fx):is(.fx, .hud-cask.is-arcane):hover::before, :where(.hud-cask):is(.fx, .hud-cask.is-arcane):hover::before, :where(.fx):is(.fx, .hud-cask.is-arcane):hover::after, :where(.hud-cask):is(.fx, .hud-cask.is-arcane):hover::after { animation-play-state: running !important; }
 }
 :is(.fx, .hud-cask.is-arcane).fx-active *, :is(.fx, .hud-cask.is-arcane).fx-active *::before, :is(.fx, .hud-cask.is-arcane).fx-active *::after, :is(.fx, .hud-cask.is-arcane).fx-active::before, :is(.fx, .hud-cask.is-arcane).fx-active::after { animation-play-state: running !important; }
 /* Кольца печати на экране блокировки — только пока на телефон навели мышь. */

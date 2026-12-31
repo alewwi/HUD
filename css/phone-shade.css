@@ -8,10 +8,10 @@
    тема телефона под светлым HUD оставляет шторку тёмной. */
 
 /* --- Домашний экран: стопки больше нет (кроме кнопочного) --- */
-.hud-phone-home-screen > :is(.hud-phone-notif-stack, .hud-phone-home-notice) { display: none; }
+.hud-phone-home-screen > .hud-phone-notif-stack, .hud-phone-home-screen > .hud-phone-home-notice { display: none; }
 [data-hud-phone="keypad"] .hud-phone-home-screen > .hud-phone-notif-stack { display: block; }
 [data-hud-phone="keypad"] .hud-phone-home-screen > .hud-phone-home-notice { display: flex; }
-[data-hud-phone="keypad"] .hud-phone-unlocked :is(.hud-shade, .hud-sb-notes) { display: none; }
+[data-hud-phone="keypad"] .hud-phone-unlocked .hud-shade, [data-hud-phone="keypad"] .hud-phone-unlocked .hud-sb-notes { display: none; }
 [data-hud-phone="keypad"] .hud-phone-unlocked > .hud-phone-top-status { cursor: auto; touch-action: auto; }
 
 /* --- Строка состояния: потянуть вниз --- */
@@ -23,7 +23,7 @@
   border: 0; border-radius: 6px; background: none; box-shadow: none;
   color: inherit; font: inherit; line-height: 1; cursor: pointer;
 }
-.hud-sb-notes :is(.hud-sb-note, .hud-sb-more) { display: inline-flex; font-style: normal; }
+.hud-sb-notes .hud-sb-note, .hud-sb-notes .hud-sb-more { display: inline-flex; font-style: normal; }
 .hud-sb-notes :is(.hud-sb-note, .hud-sb-more) svg { width: 10px; height: 10px; }
 .hud-sb-notes .hud-sb-more { opacity: .55; animation: hud-sb-nudge 1.4s ease-in-out infinite; animation-play-state: paused; }
 .hud-sb-notes:focus-visible { outline: 2px solid var(--hud-phone-accent, #e58a98); outline-offset: 1px; }

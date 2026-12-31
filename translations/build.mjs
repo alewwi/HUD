@@ -127,7 +127,7 @@ export function строкиКода() {
   const файлы = [];
   (function обход(d) {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      if (['node_modules', 'tests', 'translations', 'imported-plans', 'docs'].includes(e.name) || e.name.startsWith('.')) continue;
+      if (['node_modules', 'tests', 'translations', 'imported-plans', 'docs', 'build', 'build.new'].includes(e.name) || e.name.startsWith('.')) continue;
       const p = path.join(d, e.name);
       if (e.isDirectory()) обход(p);
       else if (e.name.endsWith('.js') && !/^i18n|^sample-hud/.test(e.name)) файлы.push(p);

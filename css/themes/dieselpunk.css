@@ -36,7 +36,7 @@
   box-shadow: 0 1px 3px rgba(0,0,0,.4);
   opacity: .5;
 }
-.hud-theme-dieselpunk :is(.hud-key, .hud-key-label)::after { content: ' \25B0'; margin-left: 4px; font-size: .75em; opacity: .75; }
+.hud-theme-dieselpunk .hud-key::after, .hud-theme-dieselpunk .hud-key-label::after { content: ' \25B0'; margin-left: 4px; font-size: .75em; opacity: .75; }
 .hud-theme-dieselpunk .hud-world-title::after { content: ' \26ED'; }
 .hud-theme-dieselpunk .hud-key-item { border-left-color: #e0b83a; }
 .hud-theme-dieselpunk .hud-diary-entry { border-left-color: #b08a20; }

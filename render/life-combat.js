@@ -11,17 +11,18 @@
 // Модель о последствиях не вспомнит: что с зашитым предплечьем нельзя под
 // душ, что ночь после схватки короткая, что после боя кусок в горло не лезет.
 
-import { settings } from '../settings.js?v=23.91.38';
-import { flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.38';
-import { namesLikelySame } from '../names.js?v=23.91.38';
+import { settings } from '../settings.js?v=23.91.39';
+import { flattenFieldValue, снятьЗаглушки } from '../utils.js?v=23.91.39';
+import { namesLikelySame } from '../names.js?v=23.91.39';
 
 const Ч = 3600e3, СУТКИ = 864e5;
 const текст = (v) => (v === null || v === undefined ? '' : String(снятьЗаглушки(flattenFieldValue(v)) || '')).trim();
 const пусто = (s) => !s || /^(empty|none|нет|—|-|null)$/i.test(String(s).trim());
 const поле = (о, имя) => {
   if (!о || typeof о !== 'object') return '';
-  const ключ = Object.keys(о).find(k => k.toLowerCase() === имя.toLowerCase());
-  return ключ ? текст(о[ключ]) : '';
+  const надо = имя.toLowerCase();
+  for (const k of Object.keys(о)) if (k.length === надо.length && k.toLowerCase() === надо) return текст(о[k]);
+  return '';
 };
 const имяКоротко = (имя) => String(имя || '').replace(/^.*\s{2,}/, '').trim();
 

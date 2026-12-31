@@ -37,7 +37,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23c8a86a' stroke-opacity='.42' stroke-width='1' stroke-linecap='round'%3E%3Ccircle cx='22' cy='22' r='20'/%3E%3Ccircle cx='22' cy='22' r='15'/%3E%3Cpath d='M22 7l13 22H9z'/%3E%3Cpath d='M22 2v5M22 37v5M2 22h5M37 22h5'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-size: contain;
 }
-.hud-theme-witch :is(.hud-key, .hud-key-label)::after { content: ' \2726'; margin-left: 4px; font-size: .8em; opacity: .75; }
+.hud-theme-witch .hud-key::after, .hud-theme-witch .hud-key-label::after { content: ' \2726'; margin-left: 4px; font-size: .8em; opacity: .75; }
 .hud-theme-witch .hud-world-title::after { content: ' \263E'; }
 .hud-theme-witch .hud-key-item { border-left-color: #c8a86a; }
 .hud-theme-witch .hud-diary-entry { border-left-color: #6a4a8a; }

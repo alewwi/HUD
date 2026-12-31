@@ -65,7 +65,7 @@
 
 /* Узко: без выключки по ширине (дыры между словами), шапка мельче. */
 @container (max-width: 300px) {
-  .hud-wv.is-front :is(.lead p, .story p) { text-align: left; }
+  .hud-wv.is-front :where(p):is(.lead p, .story p) { text-align: left; }
   .hud-wv.is-front .mast b { font-size: 1.55em; }
   .hud-wv.is-front .lead h4 { font-size: 1.12em; }
 }
@@ -177,9 +177,9 @@
 .hud-wv-rumors.is-whisper { display: flex; flex-direction: column; gap: 10px; }
 /* Двое в профиль: шепчет задний, слушает передний; волны шёпота бегут к уху. */
 .hud-wv.is-whisper .pair { flex: none; width: 76px; height: 40px; overflow: visible; }
-.hud-wv.is-whisper .pair :is(.who, .bun, .hand) { fill: color-mix(in srgb, var(--v-acc) 30%, #17121d); stroke: color-mix(in srgb, var(--v-acc) 55%, var(--ink-hi, #fff)); stroke-width: 1.1; stroke-linejoin: round; }
-.hud-wv.is-whisper .pair :is(.b, .bun) { fill: color-mix(in srgb, var(--v-acc) 46%, #17121d); }
-.hud-wv.is-whisper .pair :is(.ear, .s) { fill: none; stroke: color-mix(in srgb, var(--v-acc) 40%, var(--ink-hi, #fff)); stroke-width: 1.3; stroke-linecap: round; }
+.hud-wv.is-whisper .pair .who, .hud-wv.is-whisper .pair .bun, .hud-wv.is-whisper .pair .hand { fill: color-mix(in srgb, var(--v-acc) 30%, #17121d); stroke: color-mix(in srgb, var(--v-acc) 55%, var(--ink-hi, #fff)); stroke-width: 1.1; stroke-linejoin: round; }
+.hud-wv.is-whisper .pair .b, .hud-wv.is-whisper .pair .bun { fill: color-mix(in srgb, var(--v-acc) 46%, #17121d); }
+.hud-wv.is-whisper .pair .ear, .hud-wv.is-whisper .pair .s { fill: none; stroke: color-mix(in srgb, var(--v-acc) 40%, var(--ink-hi, #fff)); stroke-width: 1.3; stroke-linecap: round; }
 .hud-wv.is-whisper .pair .s { animation: hud-wv-breath 1.8s ease-in-out infinite; }
 .hud-wv.is-whisper .pair .s2 { animation-delay: .25s; } .hud-wv.is-whisper .pair .s3 { animation-delay: .5s; }
 @keyframes hud-wv-breath { 0%, 100% { opacity: .85; transform: none; } 45% { opacity: .15; transform: translateX(3px); } }
@@ -193,7 +193,7 @@
 .hud-wv.is-whisper .tx { display: block; -webkit-mask: linear-gradient(100deg, #000 38%, rgba(0,0,0,.42) 50%, #000 62%) 0 0 / 300% 100%; mask: linear-gradient(100deg, #000 38%, rgba(0,0,0,.42) 50%, #000 62%) 0 0 / 300% 100%; animation: hud-wv-emerge 4.6s ease-in-out var(--d, 0s) infinite; }
 .hud-wv.is-whisper .w.is-set .tx { -webkit-mask: none; mask: none; }
 @keyframes hud-wv-emerge { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
-@media (prefers-reduced-motion: reduce) { .hud-wv.is-whisper :is(.tx, .mist i, .pair .s) { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hud-wv.is-whisper :where(.tx):is(.tx, .mist i, .pair .s), .hud-wv.is-whisper :where(i):is(.tx, .mist i, .pair .s), .hud-wv.is-whisper :where(.s):is(.tx, .mist i, .pair .s) { animation: none; } }
 .hud-wv.is-whisper .hush { display: flex; align-items: center; gap: 6px 10px;font-size: max(calc(11px * var(--hud-fs, 1)), .74em); font-style: italic; letter-spacing: .18em; color: var(--v-ink-soft); }
 .hud-wv.is-whisper .w {
   position: relative; isolation: isolate; max-width: 90%; padding: 9px 13px; border-radius: 18px 18px 18px 5px;
@@ -344,12 +344,12 @@
 /* --- Прогноз: окна ------------------------------------------------------- */
 /* Окна и домики — рядами по числу прогнозов: 1, 2, 3, 4 в ряд, 5 — три и два,
    7 и 8 — по четыре; неполный ряд стоит посередине, а не жмётся влево. */
-.hud-wv-fc :is(.panes, .houses) { --k: 3; --g: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px var(--g); }
+.hud-wv-fc .panes, .hud-wv-fc .houses { --k: 3; --g: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px var(--g); }
 .hud-wv-fc :is(.panes, .houses) > figure { box-sizing: border-box; flex: 0 1 calc((100% - (var(--k) - 1) * var(--g)) / var(--k) - .1px); max-width: 220px; }
-.hud-wv-fc :is(.panes, .houses).n-1 { --k: 1; } .hud-wv-fc :is(.panes, .houses).n-2 { --k: 2; } .hud-wv-fc :is(.panes, .houses):is(.n-4, .n-7, .n-8) { --k: 4; }
-@container (max-width: 400px) { .hud-wv-fc :is(.panes, .houses):not(.n-1) { --k: 2; --g: 8px; } }
+.hud-wv-fc :is(.panes, .houses).n-1 { --k: 1; } .hud-wv-fc :is(.panes, .houses).n-2 { --k: 2; } .hud-wv-fc .panes:is(.n-4, .n-7, .n-8), .hud-wv-fc .houses:is(.n-4, .n-7, .n-8) { --k: 4; }
+@container (max-width: 400px) { .hud-wv-fc .panes:not(.n-1), .hud-wv-fc .houses:not(.n-1) { --k: 2; --g: 8px; } }
 .hud-wv.hud-wv-fc :is(.pane, .house) figcaption { overflow-wrap: break-word; }
-.hud-wv.hud-wv-fc :is(.pane, .house) figcaption :is(b, small) { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35; }
+.hud-wv.hud-wv-fc :is(.pane, .house) figcaption b, .hud-wv.hud-wv-fc :is(.pane, .house) figcaption small { font-size: calc(11px * var(--hud-fs, 1)); line-height: 1.35; }
 .hud-wv.hud-wv-fc .pane figcaption b { letter-spacing: .06em; }
 .hud-wv.hud-wv-fc .pane .sticker { font-size: calc(11.5px * var(--hud-fs, 1)); }
 @container (max-width: 300px) { .hud-wv.hud-wv-fc .pane figcaption b { letter-spacing: -.02em; margin-inline: -4px; text-transform: none; } }
@@ -387,7 +387,7 @@
 .hud-wv-horo .fate small { display: block; font-style: normal; font-size: max(calc(11px * var(--hud-fs, 1)), .64em); letter-spacing: .18em; text-transform: uppercase; color: #b9a3ff; margin-bottom: 3px; }
 .hud-wv-horo .fate p + p { margin-top: 4px; }
 .hud-wv-horo .disclaimer { margin-top: 8px; text-align: center; font-size: max(calc(11px * var(--hud-fs, 1)), .7em); font-style: italic; color: var(--v-ink-soft); }
-.hud-wv-horo :is(.list i, li > i, .gem text, .gl) { font-family: 'Segoe UI Symbol', 'Noto Sans Symbols', 'DejaVu Sans', serif; }
+.hud-wv-horo :where(i):is(.list i, li > i, .gem text, .gl), .hud-wv-horo :where(text):is(.list i, li > i, .gem text, .gl), .hud-wv-horo :where(.gl):is(.list i, li > i, .gem text, .gl) { font-family: 'Segoe UI Symbol', 'Noto Sans Symbols', 'DejaVu Sans', serif; }
 
 /* --- Гороскоп: стихии ---------------------------------------------------- */
 .hud-wv-horo.is-elements { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px; }
@@ -468,7 +468,7 @@
 .hud-wv.is-stream .live i { width: 7px; height: 7px; border-radius: 50%; background: #eb0400; box-shadow: 0 0 6px #eb0400; }
 .hud-wv.is-stream .chat > p { padding: 4px 10px; line-height: 1.4; overflow-wrap: break-word; word-break: normal; }
 .hud-wv.is-stream .chat .msg { overflow-wrap: break-word; }
-.hud-wv.is-stream :is(.hd, .pinned, .typing span) { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .04em; }
+.hud-wv.is-stream :where(.hd):is(.hd, .pinned, .typing span), .hud-wv.is-stream :where(.pinned):is(.hd, .pinned, .typing span), .hud-wv.is-stream :where(span):is(.hd, .pinned, .typing span) { font-size: calc(11px * var(--hud-fs, 1)); letter-spacing: .04em; }
 .hud-wv.is-stream .hd { flex-wrap: wrap; }
 .hud-wv.is-stream .chat > p:nth-of-type(odd) { background: rgba(255,255,255,.025); }
 .hud-wv.is-stream .nick { margin-right: 6px; font-weight: 800; color: color-mix(in srgb, var(--c, #9147ff) 70%, #fff); }
@@ -678,7 +678,7 @@
 @media (hover: hover) and (pointer: fine) { .hud-wv-city.is-alert.fx-hold:not(:hover):not(:focus-visible):not(.fx-tap):not(.fx-active):not(.fx-on) .beacon { animation-play-state: paused !important; } }
 .hud-wv.is-alert .seen { display: none; font-style: normal; font-weight: 600; letter-spacing: .1em; opacity: 1; color: color-mix(in srgb, currentColor 80%, var(--hud-grey, #8a8690)); }
 .hud-wv.is-alert .al.is-set { opacity: .72; }
-.hud-wv.is-alert .al.is-set :is(.body p, .pips, .lvl) { display: none; }
+.hud-wv.is-alert .al.is-set :where(p):is(.body p, .pips, .lvl), .hud-wv.is-alert .al.is-set :where(.pips):is(.body p, .pips, .lvl), .hud-wv.is-alert .al.is-set :where(.lvl):is(.body p, .pips, .lvl) { display: none; }
 .hud-wv.is-alert .al.is-set .seen { display: inline; }
 .hud-wv.is-alert .al.is-set .beacon { background: transparent; box-shadow: inset 0 0 0 2px var(--ac); animation: none; }
 @container (max-width: 300px) {
@@ -824,8 +824,8 @@
 .hud-wv.is-wheel .dt { fill: color-mix(in srgb, #f0cf7a 42%, var(--hud-text, #eee)); }
 .hud-wv.is-wheel .gl.t-luck { fill: #1d1238; }
 :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-wheel .dt { fill: color-mix(in srgb, #4a3a7a 40%, var(--hud-text, #2a1d30)); }
-.hud-wv.is-wheel :is(.gl, .ctr) { fill: color-mix(in srgb, #ffe9ae 60%, var(--hud-text, #eee)); }
-:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-wheel :is(.gl, .ctr) { fill: color-mix(in srgb, #2c1a5e 60%, var(--hud-text, #2a1d30)); }
+.hud-wv.is-wheel .gl, .hud-wv.is-wheel .ctr { fill: color-mix(in srgb, #ffe9ae 60%, var(--hud-text, #eee)); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-wheel .gl, :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-wheel .ctr { fill: color-mix(in srgb, #2c1a5e 60%, var(--hud-text, #2a1d30)); }
 .hud-wv.is-wheel .gl.t-none { fill: color-mix(in srgb, var(--hud-text, #eee) 55%, var(--hud-grey, #8a8690)); }
 .hud-wv.is-wheel .el { opacity: 1; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-wv.is-wheel .sunmoon { fill: #c9962c; filter: none; }
@@ -1251,7 +1251,7 @@
   :root:is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container { --hud-world-alpha: min(50%, var(--hud-card-inner-alpha, 50%)); }
   :root:is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-mv { --mv-alpha: var(--hud-world-alpha); }
 }
-:root:is(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) :is(.hud-world-container, .hud-wv) { --wv-a: 100%; --wv-sky: 100%; }
+:root:is(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-world-container, :root:is(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-wv { --wv-a: 100%; --wv-sky: 100%; }
 .hud-wv-news.is-front {
   background: radial-gradient(120% 70% at 25% 0%, color-mix(in oklab, var(--hud-paper-ink) 9%, transparent), transparent 60%), radial-gradient(60% 40% at 90% 100%, rgba(150,110,50,.16), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--pp) var(--wv-a), transparent), color-mix(in srgb, var(--pp2) var(--wv-a), transparent));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent), inset 0 0 36px rgba(120,90,40,.14);
@@ -1260,7 +1260,7 @@
 /* Лист с новостью подсвечен студией: синева и немного маджентового поверх цвета темы. */
 .hud-wv.is-tv .screen { background: var(--glass-sheen, none), radial-gradient(90% 80% at 100% 0%, color-mix(in srgb, #d14bd0 26%, transparent), transparent 70%), linear-gradient(100deg, color-mix(in srgb, #2f7bff 34%, transparent), color-mix(in srgb, #2a3fb8 26%, transparent)), color-mix(in srgb, var(--hud-sheet-c) var(--hud-sheet-b), transparent); border-color: color-mix(in srgb, #4b8cff 46%, #14141c); box-shadow: 0 0 0 1px color-mix(in srgb, #7fb4ff 34%, transparent), 0 14px 26px -14px rgba(0,0,0,.8); }
 .hud-wv.is-tv .screen::before { content: ''; grid-area: 1 / 1 / 2 / 2; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 46% at 88% 22%, color-mix(in srgb, #ff5fb4 50%, transparent), transparent 72%), radial-gradient(56% 50% at 8% 34%, color-mix(in srgb, #22d3ee 46%, transparent), transparent 72%), radial-gradient(90% 80% at 50% 12%, color-mix(in srgb, #2f86f0 var(--wv-a), transparent), color-mix(in srgb, #2547b4 var(--wv-a), transparent) 58%, color-mix(in srgb, #3b1f78 var(--wv-a), transparent)); }
-.hud-wv.is-tv :is(.beams, .skyline) { grid-area: 1 / 1 / 2 / 2; border-radius: 0; }
+.hud-wv.is-tv .beams, .hud-wv.is-tv .skyline { grid-area: 1 / 1 / 2 / 2; border-radius: 0; }
 .hud-wv.is-tv .lower { background: none; }
 .hud-wv.is-tv .seg :is(p, p ~ *) { color: var(--hud-text, #e6eefc); }
 .hud-wv.is-tv .skyline { opacity: 1; }
@@ -1294,8 +1294,8 @@
    story-layers.css и views-plus.css, но просвечивают. Только в «Мире»: в «Памяти»
    «Тем временем» остаётся прежним. */
 /* Теплица и зал — стекло в цвет темы, лёгкое, как вложенные плашки; скины с бумагой остаются плотными. */
-:root:not(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-world-container :is(.hud-rep-council, .hud-rep-greenhouse) { --wv-a: calc(5% + var(--hud-card-inner-alpha, 15%) * .4); }
-:root:is(.hud-scheme-light, .hud-kinds-light):not(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-world-container :is(.hud-rep-council, .hud-rep-greenhouse) { --wv-a: calc(16% + var(--hud-card-inner-alpha, 15%) * .4); }
+:root:not(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-world-container .hud-rep-council, :root:not(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-world-container .hud-rep-greenhouse { --wv-a: calc(5% + var(--hud-card-inner-alpha, 15%) * .4); }
+:root:is(.hud-scheme-light, .hud-kinds-light):not(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-world-container .hud-rep-council, :root:is(.hud-scheme-light, .hud-kinds-light):not(.hud-skin-news, .hud-skin-win95, .hud-skin-mac, .hud-skin-bujo, .hud-skin-label, .hud-skin-stickers) .hud-world-container .hud-rep-greenhouse { --wv-a: calc(16% + var(--hud-card-inner-alpha, 15%) * .4); }
 :root:not(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-council { background: var(--glass-sheen, none), radial-gradient(70% 60% at 50% 70%, rgba(226,191,99,.12), transparent 70%), radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--hud-accent, #d96a8a) 14%, transparent), transparent 60%), linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, var(--hud-card-inner-color, #1c161b)) var(--wv-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 16%, var(--hud-card-inner-color, #1c161b)) var(--wv-a), transparent)); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-council { background: var(--glass-sheen, none), radial-gradient(70% 60% at 50% 70%, rgba(168,129,31,.14), transparent 70%), linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 10%, var(--hud-card-inner-color, #fff)) var(--wv-a), transparent), color-mix(in srgb, color-mix(in srgb, var(--hud-accent, #d96a8a) 18%, var(--hud-card-inner-color, #fff)) var(--wv-a), transparent)); }
 :root:not(.hud-scheme-light, .hud-kinds-light) .hud-world-container .hud-rep-greenhouse { background: var(--glass-sheen, none),
@@ -1321,8 +1321,8 @@
 
 /* Ячейки прогноза и гороскопа лежат на подложке раздела: то же стекло второй раз
    высветляло их до цвета букв. Внутри — затемнение (на светлой теме — осветление). */
-:root:is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :is(.hud-forecast-cell, .hud-horo-card) { --hud-card-inner-bg: linear-gradient(rgba(0,0,0,.3), rgba(0,0,0,.3)); }
-:root.hud-scheme-light:is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :is(.hud-forecast-cell, .hud-horo-card) { --hud-card-inner-bg: linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)); }
+:root:is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-forecast-cell, :root:is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-horo-card { --hud-card-inner-bg: linear-gradient(rgba(0,0,0,.3), rgba(0,0,0,.3)); }
+:root.hud-scheme-light:is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-forecast-cell, :root.hud-scheme-light:is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-horo-card { --hud-card-inner-bg: linear-gradient(rgba(255,255,255,.4), rgba(255,255,255,.4)); }
 
 /* Новости на тёмных темах были коричневыми: в лист «Первой полосы» подмешана охра,
    корпус «Радио» деревянный. Теперь оба — ночной синий с каплей акцента темы:
@@ -1348,8 +1348,8 @@
 /* Сквозь стекло видны обои, поэтому мелкому тексту — плотнее цвет и тень под буквы. */
 :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-wv { --v-ink-soft: color-mix(in oklab, var(--hud-text, #eee) 88%, var(--hud-grey, #8a8690)); }
 :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-wv.is-forum :is(aside b, .foot, .foot *) { color: color-mix(in oklab, var(--v-acc) 40%, var(--hud-text, #eee)); }
-:root:not(.hud-scheme-light) :is(.hud-wv.is-front, .hud-wv.is-tearoff .note, .hud-wv.is-classified .paper, .hud-wv.is-column .poster) :is(b, p, h4, small, i, span, li) { text-shadow: 0 1px 2px rgba(0,0,0,.6); }
-:root:not(.hud-scheme-light) :is(.hud-wv.is-tearoff .fringe span, .hud-wv.is-classified h5, .hud-wv.is-column .kind) { text-shadow: none; }
+:root:not(.hud-scheme-light) :is(.hud-wv.is-front, .hud-wv.is-tearoff .note, .hud-wv.is-classified .paper, .hud-wv.is-column .poster) b, :root:not(.hud-scheme-light) :is(.hud-wv.is-front, .hud-wv.is-tearoff .note, .hud-wv.is-classified .paper, .hud-wv.is-column .poster) p, :root:not(.hud-scheme-light) :is(.hud-wv.is-front, .hud-wv.is-tearoff .note, .hud-wv.is-classified .paper, .hud-wv.is-column .poster) h4, :root:not(.hud-scheme-light) :is(.hud-wv.is-front, .hud-wv.is-tearoff .note, .hud-wv.is-classified .paper, .hud-wv.is-column .poster) small, :root:not(.hud-scheme-light) :is(.hud-wv.is-front, .hud-wv.is-tearoff .note, .hud-wv.is-classified .paper, .hud-wv.is-column .poster) i, :root:not(.hud-scheme-light) :is(.hud-wv.is-front, .hud-wv.is-tearoff .note, .hud-wv.is-classified .paper, .hud-wv.is-column .poster) span, :root:not(.hud-scheme-light) :is(.hud-wv.is-front, .hud-wv.is-tearoff .note, .hud-wv.is-classified .paper, .hud-wv.is-column .poster) li { text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+:root:not(.hud-scheme-light) :where(span):is(.hud-wv.is-tearoff .fringe span, .hud-wv.is-classified h5, .hud-wv.is-column .kind), :root:not(.hud-scheme-light) :where(h5):is(.hud-wv.is-tearoff .fringe span, .hud-wv.is-classified h5, .hud-wv.is-column .kind), :root:not(.hud-scheme-light) :where(.kind):is(.hud-wv.is-tearoff .fringe span, .hud-wv.is-classified h5, .hud-wv.is-column .kind) { text-shadow: none; }
 :root:not(.hud-scheme-light) .hud-wv.is-tearoff .note b { color: color-mix(in oklab, #7fa6ff 60%, var(--hud-paper-ink)); }
 :root:not(.hud-scheme-light) .hud-wv.is-pager .brand { color: var(--hud-text-on-dark, #cdd5de); }
 :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-wv { --wv-row: rgba(0,0,0,.28); }
@@ -1358,19 +1358,19 @@
 :where(:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence)) .hud-wv.is-radio .waves li:not(.is-on) { opacity: .92; }
 :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-wv.is-radio .mhz { color: #ffe0a6; }
 :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-wv.is-alert .sys { background: repeating-linear-gradient(-45deg, color-mix(in srgb, currentColor 6%, transparent) 0 8px, transparent 8px 16px), var(--wv-row); }
-:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) :is(.hud-wv.is-board .led, .hud-wv.is-dispatch .console, .hud-wv.is-marquee .sign, .hud-wv.is-stream .chat, .hud-wv.is-forum .post) { background: color-mix(in srgb, var(--v-acc) 14%, var(--wv-row)); }
-:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :is(.hud-horo-sign, .hud-horo-sign i, .hud-horo-prediction-label) { color: color-mix(in oklab, var(--hud-accent-text, var(--hud-accent)) 45%, var(--hud-text, #eee)); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) :where(.led):is(.hud-wv.is-board .led, .hud-wv.is-dispatch .console, .hud-wv.is-marquee .sign, .hud-wv.is-stream .chat, .hud-wv.is-forum .post), :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) :where(.console):is(.hud-wv.is-board .led, .hud-wv.is-dispatch .console, .hud-wv.is-marquee .sign, .hud-wv.is-stream .chat, .hud-wv.is-forum .post), :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) :where(.sign):is(.hud-wv.is-board .led, .hud-wv.is-dispatch .console, .hud-wv.is-marquee .sign, .hud-wv.is-stream .chat, .hud-wv.is-forum .post), :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) :where(.chat):is(.hud-wv.is-board .led, .hud-wv.is-dispatch .console, .hud-wv.is-marquee .sign, .hud-wv.is-stream .chat, .hud-wv.is-forum .post), :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) :where(.post):is(.hud-wv.is-board .led, .hud-wv.is-dispatch .console, .hud-wv.is-marquee .sign, .hud-wv.is-stream .chat, .hud-wv.is-forum .post) { background: color-mix(in srgb, var(--v-acc) 14%, var(--wv-row)); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :where(.hud-horo-sign):is(.hud-horo-sign, .hud-horo-sign i, .hud-horo-prediction-label), :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :where(i):is(.hud-horo-sign, .hud-horo-sign i, .hud-horo-prediction-label), :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :where(.hud-horo-prediction-label):is(.hud-horo-sign, .hud-horo-sign i, .hud-horo-prediction-label) { color: color-mix(in oklab, var(--hud-accent-text, var(--hud-accent)) 45%, var(--hud-text, #eee)); }
 :where(:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence)) .hud-wv.is-chain .hint { opacity: .85; }
 /* Цветные подписи (отношение, удача, ник, рубрика) на стекле сливались с обоями:
    цвет тот же, но светлее. Смысл цвета сохраняется — красное остаётся красноватым. */
 :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-mw-know .hud-kp { color: color-mix(in oklab, var(--kn) 45%, var(--hud-text, #eee)); }
 :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-rep em { color: var(--hud-text, #eee); }
 :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-rep-card .att { color: var(--hud-text, #eee); background: color-mix(in srgb, var(--rep) 30%, rgba(0,0,0,.5)); }
-:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :is(.hud-wv.is-wheel .list i, .hud-wv.is-gems small) { color: color-mix(in oklab, var(--tn) 45%, var(--hud-text, #eee)); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :where(i):is(.hud-wv.is-wheel .list i, .hud-wv.is-gems small), :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :where(small):is(.hud-wv.is-wheel .list i, .hud-wv.is-gems small) { color: color-mix(in oklab, var(--tn) 45%, var(--hud-text, #eee)); }
 :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-wv.is-elements li > i { color: color-mix(in oklab, var(--e) 45%, var(--hud-text, #eee)); }
 :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-wv.is-stream .nick { color: color-mix(in oklab, var(--c, var(--v-acc)) 45%, var(--hud-text, #eee)); }
-:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :is(.hud-wv.is-board .nm, .hud-wv.is-dispatch .hd, .hud-wv.is-dispatch .ch, .hud-wv.is-marquee .now, .hud-wv.is-marquee .k, .hud-wv.is-vinyl .k) { color: color-mix(in oklab, var(--v-acc) 45%, var(--hud-text, #eee)); }
-:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :is(.hud-news-headline, .hud-comment-name) { color: color-mix(in oklab, var(--hud-accent) 45%, var(--hud-text, #eee)); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :where(.nm):is(.hud-wv.is-board .nm, .hud-wv.is-dispatch .hd, .hud-wv.is-dispatch .ch, .hud-wv.is-marquee .now, .hud-wv.is-marquee .k, .hud-wv.is-vinyl .k), :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :where(.hd):is(.hud-wv.is-board .nm, .hud-wv.is-dispatch .hd, .hud-wv.is-dispatch .ch, .hud-wv.is-marquee .now, .hud-wv.is-marquee .k, .hud-wv.is-vinyl .k), :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :where(.ch):is(.hud-wv.is-board .nm, .hud-wv.is-dispatch .hd, .hud-wv.is-dispatch .ch, .hud-wv.is-marquee .now, .hud-wv.is-marquee .k, .hud-wv.is-vinyl .k), :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :where(.now):is(.hud-wv.is-board .nm, .hud-wv.is-dispatch .hd, .hud-wv.is-dispatch .ch, .hud-wv.is-marquee .now, .hud-wv.is-marquee .k, .hud-wv.is-vinyl .k), :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container :where(.k):is(.hud-wv.is-board .nm, .hud-wv.is-dispatch .hd, .hud-wv.is-dispatch .ch, .hud-wv.is-marquee .now, .hud-wv.is-marquee .k, .hud-wv.is-vinyl .k) { color: color-mix(in oklab, var(--v-acc) 45%, var(--hud-text, #eee)); }
+:root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-news-headline, :root:not(.hud-scheme-light):is(.hud-skin-moonglass, .hud-skin-glass, .hud-skin-evidence) .hud-world-container .hud-comment-name { color: color-mix(in oklab, var(--hud-accent) 45%, var(--hud-text, #eee)); }
 /* тег сюжета в «Телевизоре»: белое на светлом акценте не читалось. */
 @supports (color: oklch(from red l c h)) {
   .hud-wv.is-tv .lower .tag { color: oklch(from var(--hud-accent, #c31f38) clamp(.16, calc((.66 - l) * 100), 1) 0 0); text-shadow: none !important; }
@@ -1385,7 +1385,7 @@
 .hud-wv.is-sky:not(.dw) .band.b-dawn { color: #3a2418; text-shadow: none; }
 .hud-wv.is-sky:not(.dw) .band.b-dawn > * { color: inherit; text-shadow: none; }
 .hud-wv.is-sky:not(.dw) .band.b-noon .tp { color: #0b2440; text-shadow: none; }
-.hud-wv.is-sky:not(.dw) :is(.b-noon .pd, .b-dusk .pd, .b-dusk .tp) { text-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 5px rgba(10,24,48,.5); }
+.hud-wv.is-sky:not(.dw) :where(.pd):is(.b-noon .pd, .b-dusk .pd, .b-dusk .tp), .hud-wv.is-sky:not(.dw) :where(.tp):is(.b-noon .pd, .b-dusk .pd, .b-dusk .tp) { text-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 5px rgba(10,24,48,.5); }
 
 /* === Листы видов — стекло на тёмных темах ===
    Цвет темы с оттенком материала, плотность — за ползунком «Плашки» (--hud-sheet-*, base.css).
@@ -1425,12 +1425,12 @@
 .hud-os-card .hud-wv.is-tearoff.is-tearoff:not(.dw) .fringe span:nth-child(even) { background: color-mix(in srgb, var(--kc) 28%, transparent); }
 
 /* «Предсказание дня» на светлой теме: сиреневая подпись терялась на сиреневой плашке. */
-:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) :is(.hud-world-container .hud-horo-prediction-label, .hud-wv-horo .fate small) { color: color-mix(in srgb, #5b3a9e 84%, var(--hud-text, #2a1d30)); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) :where(.hud-horo-prediction-label):is(.hud-world-container .hud-horo-prediction-label, .hud-wv-horo .fate small), :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) :where(small):is(.hud-world-container .hud-horo-prediction-label, .hud-wv-horo .fate small) { color: color-mix(in srgb, #5b3a9e 84%, var(--hud-text, #2a1d30)); }
 /* Знаки в списке гороскопа: свой цвет, но видимый на любом листе. */
 .hud-wv.is-wheel .list i { color: color-mix(in srgb, var(--tn) 74%, #fff); }
 :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-wheel .list i { color: color-mix(in srgb, var(--tn) 44%, #1a1020); }
 /* Диспетчерская на светлой теме: розовое на розовом читалось слабо. */
-:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-dispatch :is(.hd, .ch) { color: color-mix(in srgb, var(--v-acc) 66%, #1a0a12); }
+:root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-dispatch .hd, :root:is(.hud-scheme-light, .hud-tavern-light, .hud-kinds-light, .hud-theme-kawaii, .hud-theme-medieval, .hud-theme-web1, .hud-theme-cottage, .hud-theme-solarpunk, .hud-theme-japan, .hud-theme-egypt, .hud-theme-western, .hud-theme-pirate, .hud-theme-teaparty) .hud-wv.is-dispatch .ch { color: color-mix(in srgb, var(--v-acc) 66%, #1a0a12); }
 .hud-wv.is-tv .studio .live { color: #fff; background: #b80f18; }
 
 /* Роман: подписи и пилюли плотнее — страница снова цветная. */

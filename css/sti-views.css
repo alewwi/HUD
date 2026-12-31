@@ -107,7 +107,7 @@ small.hud-stiv-note { color: var(--v-ink-soft); font-size: max(calc(11px * var(-
 .hud-stiv-thrchip text { fill: color-mix(in oklab, var(--v-acc) 55%, currentColor); font-size: calc(8.5px * var(--hud-fs, 1)); font-weight: 700; letter-spacing: .04em; }
 .hud-stiv-tick { fill: currentColor; opacity: 1; color: color-mix(in srgb, currentColor 55%, var(--hud-grey, #8a8690)); font-size: calc(10px * var(--hud-fs, 1)); font-variant-numeric: tabular-nums; }
 .hud-stiv-curve { fill: none; stroke: currentColor; stroke-opacity: .24; stroke-width: 1.2; stroke-linejoin: round; }
-.hud-stiv-pcr :is(.hud-stiv-trace, .hud-stiv-ctmark, li.is-pos) { --stiv-col: color-mix(in oklab, var(--v-acc) var(--stiv-p, 100%), var(--stiv-to, #fff)); }
+.hud-stiv-pcr :where(.hud-stiv-trace):is(.hud-stiv-trace, .hud-stiv-ctmark, li.is-pos), .hud-stiv-pcr :where(.hud-stiv-ctmark):is(.hud-stiv-trace, .hud-stiv-ctmark, li.is-pos), .hud-stiv-pcr :where(.is-pos):is(.hud-stiv-trace, .hud-stiv-ctmark, li.is-pos) { --stiv-col: color-mix(in oklab, var(--v-acc) var(--stiv-p, 100%), var(--stiv-to, #fff)); }
 .hud-stiv-area-hi { stop-color: var(--v-acc); stop-opacity: .3; }
 .hud-stiv-area-lo { stop-color: var(--v-acc); stop-opacity: 0; }
 .hud-stiv-halo { fill: none; stroke: var(--stiv-col); stroke-opacity: .22; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }

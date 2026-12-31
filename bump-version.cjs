@@ -32,6 +32,8 @@ const files = [];
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (e.name === 'node_modules' || e.name.startsWith('.')) continue;
+    // Сборку переделает build.mjs в самом конце: версию в ней не правим.
+    if (dir === __dirname && (e.name === 'build' || e.name === 'build.new')) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p);
     else if (e.name.endsWith('.js') && !e.name.endsWith('.cjs')) files.push(p);
@@ -80,7 +82,7 @@ for (const cssPath of [path.join(__dirname, 'style.css'), path.join(__dirname, '
 
 const mPath = path.join(__dirname, 'manifest.json');
 const m = JSON.parse(fs.readFileSync(mPath, 'utf8'));
-m.js = 'index.js?v=' + v;
+m.js = 'build/hud.js?v=' + v;
 m.css = 'style.css?v=' + v;
 m.version = v;
 pending.push({ file: mPath, text: JSON.stringify(m, null, 2) + '\n' });
@@ -125,7 +127,7 @@ for (const s of staged) { fs.renameSync(s.tmp, s.file); touched++; }
 const проверка = JSON.parse(fs.readFileSync(mPath, 'utf8'));
 const беды = [];
 if (проверка.version !== v) беды.push('manifest.version = ' + проверка.version);
-if (проверка.js !== 'index.js?v=' + v) беды.push('manifest.js = ' + проверка.js);
+if (проверка.js !== 'build/hud.js?v=' + v) беды.push('manifest.js = ' + проверка.js);
 if (проверка.css !== 'style.css?v=' + v) беды.push('manifest.css = ' + проверка.css);
 const чужие = new Set();
 // Проверяем и модули, и оглавление стилей: разъехаться может и то, и то.
@@ -143,3 +145,8 @@ if (беды.length) {
 }
 
 console.log(`версия ${v}: обновлено файлов — ${touched} (включая manifest.json), версии сходятся`);
+
+// HUD одним файлом: манифест грузит build/hud.js, и собран он должен быть из этих же исходников.
+try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'build.mjs')], { stdio: 'inherit' }); }
+catch (e) { console.error('Сборка не удалась: выпускать нельзя, пока node build.mjs не пройдёт.'); process.exit(1); }
+console.log('В коммит — вся папка build/. После выпуска в рабочей папке: node build.mjs --dev');

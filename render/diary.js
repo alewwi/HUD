@@ -6,13 +6,13 @@
 // index.js импортирует отсюда только buildDiaryHTML и hudHasMeaningfulDiary —
 // остальное экспортируется для тестов и внутренних нужд домена.
 
-import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, getSafeUserName, безБуквицы } from '../utils.js?v=23.91.38';
-import { settings } from '../settings.js?v=23.91.38';
-import { ико } from './view-icons.js?v=23.91.38';
-import { английский } from '../i18n.js?v=23.91.38';
-import { видБлока } from './views.js?v=23.91.38';
-import { кружокФото } from '../avatars.js?v=23.91.38';
-import { видДневника, видДневникаТела } from './views-diary.js?v=23.91.38';
+import { escapeHtml, hudHasMeaningfulValue, hudHashSeed, имяБезПриставки, getSafeUserName, безБуквицы, ключАвтора } from '../utils.js?v=23.91.39';
+import { settings } from '../settings.js?v=23.91.39';
+import { ико } from './view-icons.js?v=23.91.39';
+import { английский } from '../i18n.js?v=23.91.39';
+import { видБлока } from './views.js?v=23.91.39';
+import { кружокФото } from '../avatars.js?v=23.91.39';
+import { видДневника, видДневникаТела } from './views-diary.js?v=23.91.39';
 
 // Дневник: словарь эмоциональных синонимов. Раньше всё сводилось к
 // четырём темам (sad / angry / panic / neutral) — «скука», «презрение»,
@@ -527,7 +527,7 @@ export function buildDiaryHTML(diaryData, uid, isChecked, пол = '', игро�
       const time = entry && entry.time ? entry.time : 'Скрытая запись';
       const aboutUser = entry && entry.aboutUser && entry.aboutUser.toLowerCase() !== 'none' && entry.aboutUser.toLowerCase() !== 'empty' ? entry.aboutUser : '';
       const text = entry && entry.text ? entry.text : '';
-      html += `<div class="hud-diary-entry hud-diary-mood-${moodKey}">${paper}${sticker}${stains}<span class="hud-diary-damage" aria-hidden="true"></span>${живойСлой(moodKey)}${author ? `<div class="hud-diary-author">${escapeHtml(имяБезПриставки(author))}</div>` : ''}<div class="hud-diary-time">${escapeHtml(time)}${штамп}</div><div class="hud-diary-text${безБуквицы(text)}" data-i18n-skip>${renderDiaryText(text)}</div>${aboutUser ? (settings.diaryVeil === false
+      html += `<div class="hud-diary-entry hud-diary-mood-${moodKey}"${ключАвтора(author)}>${paper}${sticker}${stains}<span class="hud-diary-damage" aria-hidden="true"></span>${живойСлой(moodKey)}${author ? `<div class="hud-diary-author">${escapeHtml(имяБезПриставки(author))}</div>` : ''}<div class="hud-diary-time">${escapeHtml(time)}${штамп}</div><div class="hud-diary-text${безБуквицы(text)}" data-i18n-skip>${renderDiaryText(text)}</div>${aboutUser ? (settings.diaryVeil === false
         ? `<div class="hud-diary-about-user"><span class="hud-diary-about-label">${подпись}:</span> <span data-i18n-skip>${renderDiaryText(aboutUser)}</span></div>`
         : `<div class="hud-diary-about-user hud-wash is-closed" role="button" tabindex="0" aria-expanded="false"><span class="hud-diary-about-label">${подпись}:</span> <span class="hud-wash-text" data-i18n-skip>${renderDiaryText(aboutUser)}</span><span class="hud-veil"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5Z"/></svg>нажми, чтобы прочесть</span></span></div>`) : ''}</div>`;
     }
@@ -624,7 +624,7 @@ export function buildBodyDiaryHTML(items, uid, isChecked, накалАвтора
       const вид = почеркЗаписи({ ...н, mood, text: e.text || '' });
       if (вид !== 'calm') { const р = ритмПочерка(e.text || ''); почерк = ` data-hand="${вид}" style="--h-tilt:${р.наклон}deg;--h-rise:${р.подъём}px"`; }
     }
-    html += `<div class="hud-diary-entry hud-body-entry"${почерк}>${buildWaxDrops(seed)}` +
+    html += `<div class="hud-diary-entry hud-body-entry"${ключАвтора(author)}${почерк}>${buildWaxDrops(seed)}` +
       (author ? `<div class="hud-diary-author">${escapeHtml(имяБезПриставки(author))}</div>` : "") +
       (time ? `<div class="hud-diary-time">${escapeHtml(time)}</div>` : "") +
       `<div class="hud-diary-text${безБуквицы(e.text)}" data-i18n-skip>${renderDiaryText(e.text || "")}</div>` +

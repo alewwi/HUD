@@ -347,7 +347,7 @@
 .is-editing > .hud-phone-dock:empty { min-height: 58px; border: 1.5px dashed color-mix(in srgb, currentColor 30%, transparent); }
 .hud-phone-home-screen.is-editing .hud-phone-pages { overflow-x: hidden; }
 /* В правке полоса «+ Виджет / Готово» стоит поверх верха экрана — уведомление уступает ей место. */
-.hud-phone-home-screen.is-editing > :is(.hud-phone-home-notice, .hud-phone-notif-stack) { margin-top: 30px; }
+.hud-phone-home-screen.is-editing > .hud-phone-home-notice, .hud-phone-home-screen.is-editing > .hud-phone-notif-stack { margin-top: 30px; }
 
 /* --- Кошелёк (render/phone-widgets.js, виджетКошелька): как банковская карта.
    Малый — только баланс; широкий — ещё три последние операции, большой — пять. */

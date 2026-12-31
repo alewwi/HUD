@@ -4,10 +4,10 @@
    Рисунки — render/decor-body.js. */
 
 /* Движение: стоит, пока блок не тронули; мышь ушла — замирает на месте. */
-:is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org) { --dcb: paused; }
-:is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):is(.fx-tap, .fx-active, .fx-on) { --dcb: running; }
+:where(.hud-cycle):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org), :where(.hud-prg):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org), :where(.hud-fetus):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org), :where(.hud-state-plaque):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org), :where(.hud-mark):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org), :where(.hud-sclock):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org), :where(.hud-jv-kiss):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org), :where(.hud-un-card):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org), :where(.hud-org):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org) { --dcb: paused; }
+:where(.fx-tap):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):is(.fx-tap, .fx-active, .fx-on), :where(.fx-active):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):is(.fx-tap, .fx-active, .fx-on), :where(.fx-on):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):is(.fx-tap, .fx-active, .fx-on) { --dcb: running; }
 @media (hover: hover) and (pointer: fine) {
-  :is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):hover { --dcb: running; }
+  :where(.hud-cycle):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):hover, :where(.hud-prg):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):hover, :where(.hud-fetus):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):hover, :where(.hud-state-plaque):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):hover, :where(.hud-mark):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):hover, :where(.hud-sclock):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):hover, :where(.hud-jv-kiss):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):hover, :where(.hud-un-card):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):hover, :where(.hud-org):is(.hud-cycle, .hud-prg, .hud-fetus, .hud-state-plaque.is-loss, .hud-mkv-badges .hud-mark, .hud-sclock.is-chips, .hud-jv-kiss, .hud-un-card.is-set, .hud-org):hover { --dcb: running; }
 }
 
 /* =============================================================================
@@ -191,7 +191,7 @@
 .hud-fetus-baby .limb-line { fill: none; stroke: var(--limb-line); stroke-width: 3.6; stroke-dasharray: 100 24; stroke-dashoffset: -24; stroke-linecap: round; stroke-linejoin: round; }
 .hud-fetus-baby .limb { stroke: var(--limb); stroke-width: 2.6; stroke-linejoin: round; }
 .hud-fetus-baby .tip { fill: var(--limb); stroke: var(--limb-line); stroke-width: .5; }
-.hud-fetus-baby :is(.hand, .legs) { transform-box: fill-box; transform-origin: 0 20%; }
+.hud-fetus-baby .hand, .hud-fetus-baby .legs { transform-box: fill-box; transform-origin: 0 20%; }
 /* Глаз — миндалиной с радужкой, волосы — прядью своего цвета. */
 .hud-fetus > .txt .trait.is-eye > i { width: 22px; height: 13px; border-radius: 12px / 8px; background: radial-gradient(circle, #15100f 0 2px, transparent 2.5px), radial-gradient(circle, var(--tone) 0 4.6px, color-mix(in srgb, var(--tone) 50%, #000) 5px 5.4px, transparent 5.8px), #f4eeea; box-shadow: 0 0 0 1px color-mix(in srgb, var(--fam-ink) 60%, transparent); }
 .hud-fetus > .txt .trait.is-hair > i { width: 18px; height: 16px; border-radius: 2px 14px 3px 14px; background: repeating-radial-gradient(circle at 0 100%, color-mix(in srgb, var(--tone) 70%, #fff) 0 1px, var(--tone) 1.5px 3px, color-mix(in srgb, var(--tone) 75%, #000) 3.5px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--fam-ink) 45%, transparent); }
@@ -271,8 +271,8 @@
 .hud-un-card.is-set .hud-un-set { flex: none; padding: 8px 10px; border-radius: 12px; background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(255,255,255,.035) 5px 6px), color-mix(in srgb, var(--hud-accent, #d96a8a) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hud-accent, #d96a8a) 26%, transparent); }
 .hud-un-card.is-set .hud-un-text { flex: 1 1 130px; min-width: 0; }
 .hud-un-card.is-set .hud-un-text p { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.4; overflow-wrap: break-word; }
-.hud-un-card.is-set :is(.hud-un-for, .hud-un-state) { position: relative; padding: 3px 10px 3px 20px; max-width: 100%; box-sizing: border-box; border-radius: 4px 9px 9px 4px; overflow-wrap: break-word; }
-.hud-un-card.is-set :is(.hud-un-for, .hud-un-state)::before { content: ''; position: absolute; left: 7px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; box-shadow: 0 0 0 1.5px currentColor; }
+.hud-un-card.is-set .hud-un-for, .hud-un-card.is-set .hud-un-state { position: relative; padding: 3px 10px 3px 20px; max-width: 100%; box-sizing: border-box; border-radius: 4px 9px 9px 4px; overflow-wrap: break-word; }
+.hud-un-card.is-set .hud-un-for::before, .hud-un-card.is-set .hud-un-state::before { content: ''; position: absolute; left: 7px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; box-shadow: 0 0 0 1.5px currentColor; }
 
 /* =============================================================================
    ДНЕВНИК ТЕЛА · ПОЦЕЛУЙ — почтовая бумага цвета темы
@@ -316,7 +316,7 @@
   .hud-dcb-ruler > i::after { animation: hud-dcb-heart 2.2s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
   .hud-fetus > .womb-row::before { animation: hud-dcb-rise 4.2s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
   .hud-fetus > .womb-row::after { animation: hud-dcb-rise2 5.6s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
-  .hud-fetus-baby :is(.hand, .legs) { animation: hud-dcb-hand 2.6s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
+  .hud-fetus-baby .hand, .hud-fetus-baby .legs { animation: hud-dcb-hand 2.6s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
   .hud-fetus > .womb-row .halo { animation: hud-dcb-turn 26s linear infinite; animation-play-state: var(--dcb, paused); }
   .hud-mkv-badges .hud-mark-ico { animation: hud-dcb-pin 3.2s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
   .hud-mkv-badges .hud-mark-ico::after { animation: hud-dcb-gloss 3.2s ease-in-out infinite; animation-play-state: var(--dcb, paused); }
@@ -386,7 +386,7 @@
   /* «Кто знает» — ровной сеткой (на телефоне по двое); чёрточки-связки в столбце указывали бы в пустоту. */
   .hud-knw-line { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px 4px; }
   .hud-knw-line > li { min-width: 0; max-width: none; }
-  .hud-knw-line > :is(.is-none, .hud-cap-more) { grid-column: 1 / -1; }
+  .hud-knw-line > .is-none, .hud-knw-line > .hud-cap-more { grid-column: 1 / -1; }
   .hud-os-card .hud-knw-line > .hud-cap-more { padding-inline: 8px; white-space: nowrap; }
   .hud-knw-line > li.is-none { align-items: flex-start; }
   .hud-knw-line > .hud-knw-gap, .hud-knw-line > li.is-knows + li.is-knows::before { display: none; }
@@ -406,7 +406,7 @@
   /* «Кто знает» — ровной сеткой (на телефоне по двое); чёрточки-связки в столбце указывали бы в пустоту. */
   .hud-knw-line { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px 4px; }
   .hud-knw-line > li { min-width: 0; max-width: none; }
-  .hud-knw-line > :is(.is-none, .hud-cap-more) { grid-column: 1 / -1; }
+  .hud-knw-line > .is-none, .hud-knw-line > .hud-cap-more { grid-column: 1 / -1; }
   .hud-os-card .hud-knw-line > .hud-cap-more { padding-inline: 8px; white-space: nowrap; }
   .hud-knw-line > li.is-none { align-items: flex-start; }
   .hud-knw-line > .hud-knw-gap, .hud-knw-line > li.is-knows + li.is-knows::before { display: none; }

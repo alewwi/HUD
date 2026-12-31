@@ -17,26 +17,26 @@
 // версии HUD, и сохраняется в файле чата. Запрос идёт с флагом
 // window.__tavernOSHudSkipInject: инструкция HUD в него не попадает.
 
-import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.38';
-import { строкаЗнаков, вПределах, показатьЗнаки, принятьПредел } from './char-limit.js?v=23.91.38';
-import { понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.38';
-import { settings, темаВида } from '../settings.js?v=23.91.38';
-import { профильПропал, можноСпросить } from '../profile-guard.js?v=23.91.38';
-import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.38';
-import { parseHUDComplex } from '../hud-parser.js?v=23.91.38';
-import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.91.38';
-import { развернутьHUD } from '../offload.js?v=23.91.38';
-import { hudHasCombat } from './combat.js?v=23.91.38';
-import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.91.38';
-import { английский } from '../i18n.js?v=23.91.38';
-import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.91.38';
-import { ключСообщения } from '../chronicle.js?v=23.91.38';
+import { escapeHtml, hudHasMeaningfulValue, имяБезПриставки, генерацияТаверны, длинаОтветаТаверны, лимитИгрока } from '../utils.js?v=23.91.39';
+import { строкаЗнаков, вПределах, показатьЗнаки, принятьПредел } from './char-limit.js?v=23.91.39';
+import { понятнаяОшибка } from '../hud-diagnostics.js?v=23.91.39';
+import { settings, темаВида } from '../settings.js?v=23.91.39';
+import { профильПропал, можноСпросить } from '../profile-guard.js?v=23.91.39';
+import { старина, основаЭпохи, фэнтези } from '../era.js?v=23.91.39';
+import { parseHUDComplex } from '../hud-parser.js?v=23.91.39';
+import { hudБлоки, заменитьHudБлоки } from '../hud-block.js?v=23.91.39';
+import { развернутьHUD } from '../offload.js?v=23.91.39';
+import { hudHasCombat } from './combat.js?v=23.91.39';
+import { музыкаХода, сохранитьМузыку, номерСвайпа } from './music-data.js?v=23.91.39';
+import { английский } from '../i18n.js?v=23.91.39';
+import { дописатьВЛетопись, выжимкаСообщения } from '../chronicle-store.js?v=23.91.39';
+import { ключСообщения } from '../chronicle.js?v=23.91.39';
 import { норм, нормНазв, ключТрека, вСписке, переключить, безЗапрещённых, строкиВкуса, языкПесен, правилоЯзыка, мемныйРежим, правилоМемов,
-  библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.91.38';
-import { станцииСцены } from './music-radio.js?v=23.91.38';
-import { записиКниг } from './lore-share.js?v=23.91.38';
-import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.91.38';
-import { сохранитьЧат as сохранитьНаверняка } from '../chat-save.js?v=23.91.38';
+  библиотека, записьВладельца, записьПоId, плейлистПоId, новыйПлейлист, дописатьПлейлист, удалитьПлейлист } from './music-lib.js?v=23.91.39';
+import { станцииСцены } from './music-radio.js?v=23.91.39';
+import { записиКниг } from './lore-share.js?v=23.91.39';
+import { собратьФон, ИМЕНА_ИСТОЧНИКОВ } from './music-free.js?v=23.91.39';
+import { сохранитьЧат as сохранитьНаверняка } from '../chat-save.js?v=23.91.39';
 
 export { музыкаХода, норм, нормНазв };
 
@@ -686,7 +686,7 @@ async function собратьКонтекстМузыки(ctx, chat, индек�
   let карточка = null, персона = '';
   if (нуженПомощник) {
     try {
-      const A = await import('./assistant.js?v=23.91.38');
+      const A = await import('./assistant.js?v=23.91.39');
       if (settings.musicIncludeCard === true) карточка = A.карточкаПерсонажа(ctx);
       if (settings.musicIncludePersona === true) персона = A.персонаИгрока(ctx);
     } catch (e) { console.warn('[TavernOS HUD] музыка: карточка и персона', e); }

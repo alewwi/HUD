@@ -34,7 +34,7 @@ const есть = (селектор, образец) => правила.some(р =>
 проверить('«Тревога» не теряет полоски', есть('.hud-wv.is-alert .sys {', /repeating-linear-gradient\(-45deg/));
 проверить('табло «Афиши-вывески» не получает вторую плашку', !правила.some(р => /is-marquee \.board/.test(р)));
 for (const с of ['.hud-world-container .hud-rep-council {', '.hud-world-container .hud-rep-greenhouse {', '.hud-world-container .hud-vp-novel {']) {
-  const блоки = блок.split(с).slice(1).map(т => т.slice(0, т.indexOf('}')));
+  const блоки = блок.split(с).slice(1).map(т => т.slice(0, т.indexOf('}'))).filter(т => /background/.test(т));
   проверить(с + ' просвечивает на тёмных и светлых темах', блоки.length === 2 && блоки.every(т => /var\(--(?:wv-a|hud-sheet-b)\), transparent/.test(т)));
 }
 проверить('«Камеры» просвечивают', есть('.hud-world-container .hud-vp-cam-screen {', /var\(--(?:wv-a|hud-sheet-b)\), transparent/));

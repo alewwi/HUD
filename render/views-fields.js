@@ -12,17 +12,17 @@
 // Не разобрали данные — пустая строка, и поле рисуется по-старому.
 // Оформление — css/views-fields.css.
 
-import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss } from '../utils.js?v=23.91.38';
-import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.38';
-import { ИКОНКИ, ико } from './view-icons.js?v=23.91.38';
-import { запаснойЗнак } from './decor-memory.js?v=23.91.38';
-import { вещьРисунком } from './clothes-art.js?v=23.91.38';
-import { вещьНеНаСебе } from './body-layers.js?v=23.91.38';
-import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, вагон, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.38';
-import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.38';
-import { рисункиКлюча, стикерПункта, подвескаПункта, настоящийЭмодзи, низка } from './key-art.js?v=23.91.38';
-import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.38';
-import { settings } from '../settings.js?v=23.91.38';
+import { escapeHtml, разбитьСписок, flattenFieldValue, имяДляВкладки, безБуквицы, адресДляCss, снятьКавычки } from '../utils.js?v=23.91.39';
+import { кружокФото, getAvatarUrl, getUserAvatarUrl } from '../avatars.js?v=23.91.39';
+import { ИКОНКИ, ико } from './view-icons.js?v=23.91.39';
+import { запаснойЗнак } from './decor-memory.js?v=23.91.39';
+import { вещьРисунком } from './clothes-art.js?v=23.91.39';
+import { вещьНеНаСебе } from './body-layers.js?v=23.91.39';
+import { наброскиПримет, пружина, КАРАНДАШ, знакиТела, точкиТела, поезд, вагон, ТОННЕЛЬ, ВЫХОД, ПЛАТФОРМА, дорогаСПоворотом, СТРЕЛКИ_ПОВОРОТА, знакиФлагов, ГАЛОЧНИК, СКРЕПКА, РОСЧЕРК } from './decor-card.js?v=23.91.39';
+import { погодаКонфликта, значокПогоды } from './views-scenes.js?v=23.91.39';
+import { рисункиКлюча, стикерПункта, подвескаПункта, настоящийЭмодзи, низка } from './key-art.js?v=23.91.39';
+import { знакЗодиака as знакНаЯзыке } from '../i18n.js?v=23.91.39';
+import { settings } from '../settings.js?v=23.91.39';
 
 const т = (s) => escapeHtml(String(s ?? '').trim());
 const пусто = (v) => !String(v ?? '').trim() || /^(empty|none|null|нет|пусто|—|-|nc|n\/c)$/i.test(String(v).trim());
@@ -923,7 +923,7 @@ function видКонфликта(value, вид) {
 /* ================================ РЕПЛИКИ ================================= */
 
 function видРеплик(value, вид, имя = '') {
-  const в = String(value || '').split(/[;\n]/).map(x => x.trim().replace(/^[«"'`“„]+|[»"'`”]+$/g, '').trim()).filter(x => x && !пусто(x));
+  const в = String(value || '').split(/[;\n]/).map(x => снятьКавычки(x)).filter(x => x && !пусто(x));
   if (!в.length) return '';
   const кто = имяДляВкладки(имя);
   if (вид === 'quotes') {
@@ -960,7 +960,7 @@ function видРеплик(value, вид, имя = '') {
 /* ================================ МЫСЛИ =================================== */
 
 // Мысль — одна фраза или несколько; кавычки по краям модель иногда ставит сама.
-const безКавычек = (s) => String(s || '').trim().replace(/^[«"'`“„]+|[»"'`”]+$/g, '').trim();
+const безКавычек = снятьКавычки;
 function видМыслей(value, вид) {
   const текст = безКавычек(value);
   if (!текст) return '';

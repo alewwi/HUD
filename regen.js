@@ -5,33 +5,33 @@
 // новый блок в сообщение. Вынесено из index.js и грузится через import() при
 // первом нажатии (загрузитьПерегенерацию).
 
-import { т } from './i18n.js?v=23.91.38';
-import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.38';
-import { открытьОтчёт } from './report-window.js?v=23.91.38';
-import { настройка, settings, defaultSettings } from './settings.js?v=23.91.38';
-import { профильПропал, можноСпросить } from './profile-guard.js?v=23.91.38';
-import { заменитьHudБлоки, вставитьHUD, вырезатьHUD, версииИзКусков, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.38';
-import { дождатьсяБлоков, развернутьПоследниеHUD } from './offload.js?v=23.91.38';
-import { непусто, собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.38';
-import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.38';
-import { заметкиКубика } from './render/notice-dice.js?v=23.91.38';
-import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.38';
-import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.38';
-import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.38';
-import { генерацияТаверны, длинаОтветаТаверны, битыеСлэши, лимитИгрока, поставитьЛимит } from './utils.js?v=23.91.38';
-import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.38';
-import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.38';
-import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.38';
-import { сводкаВыключена } from './summary-fields.js?v=23.91.38';
-import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.38';
-import { getSafeUserName } from './utils.js?v=23.91.38';
-import { строкиПропусков } from './hud-check.js?v=23.91.38';
-import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.38';
-import { безУбранного } from './cleared-fields.js?v=23.91.38';
-import { последнийСHUD } from './last-hud.js?v=23.91.38';
-import { запомнитьHUD } from './request-memory.js?v=23.91.38';
-import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.38';
-import { сохранитьЧат } from './chat-save.js?v=23.91.38';
+import { т } from './i18n.js?v=23.91.39';
+import { profileRequests, finishOf, usageOf, diagnosis, failureCode, reasonFor, explanation, showProblem, clearProblem } from './hud-diagnostics.js?v=23.91.39';
+import { открытьОтчёт } from './report-window.js?v=23.91.39';
+import { настройка, settings, defaultSettings } from './settings.js?v=23.91.39';
+import { профильПропал, можноСпросить } from './profile-guard.js?v=23.91.39';
+import { заменитьHudБлоки, вставитьHUD, вырезатьHUD, версииИзКусков, extractHudBlock, hudБлоки, hudCloseRe, естьЗаглушкаHUD, блокКакБыл } from './hud-block.js?v=23.91.39';
+import { дождатьсяБлоков, развернутьПоследниеHUD } from './offload.js?v=23.91.39';
+import { непусто, собратьСнимок, решитьNSFW, решитьБой, основаПоНастройкам, последниеТекстыЧата, строкаСнимка, короткиеВСнимке, HUDвКодах } from './hud-snapshot.js?v=23.91.39';
+import { заметкаЗакреплённого } from './pinned-fields.js?v=23.91.39';
+import { заметкиКубика } from './render/notice-dice.js?v=23.91.39';
+import { заметкиСтупеней } from './render/trust-stages.js?v=23.91.39';
+import { заметкиЗамковФракций, естьЗамкиФракций } from './render/faction-locks.js?v=23.91.39';
+import { repairGeneratedHudBlock, parseHUDComplex } from './hud-parser.js?v=23.91.39';
+import { генерацияТаверны, длинаОтветаТаверны, битыеСлэши, лимитИгрока, поставитьЛимит } from './utils.js?v=23.91.39';
+import { вырезатьТелефон, вставитьТелефон } from './phone-regen.js?v=23.91.39';
+import { ГЕНЕРАЦИЙ_HUD_НА_СВАЙП } from './chat-stats.js?v=23.91.39';
+import { пометитьПамятьСнимка } from './memory-age.js?v=23.91.39';
+import { сводкаВыключена } from './summary-fields.js?v=23.91.39';
+import { перепискаСвайпа, вернутьПереписку } from './user-chat.js?v=23.91.39';
+import { getSafeUserName } from './utils.js?v=23.91.39';
+import { строкиПропусков } from './hud-check.js?v=23.91.39';
+import { дополнитьВоспоминанияСнимка, дополнитьКарточкиСнимка } from './render/carryover.js?v=23.91.39';
+import { безУбранного } from './cleared-fields.js?v=23.91.39';
+import { последнийСHUD } from './last-hud.js?v=23.91.39';
+import { запомнитьHUD } from './request-memory.js?v=23.91.39';
+import { разрезатьИнструкцию, поставитьГолову } from './prompt-cache.js?v=23.91.39';
+import { сохранитьЧат } from './chat-save.js?v=23.91.39';
 
 /**
  * Переписка игрока, написанная в этом свайпе (user-chat.js), — обратно в
@@ -58,7 +58,8 @@ let основа = null;
 export function показатьБлок(id, блок) {
   const mes = document.querySelector(`#chat .mes[mesid="${id}"]`);
   const текст = mes?.querySelector('.mes_text');
-  if (!текст) return;
+  // Открыто окно правки: блок лёг бы под ним сырым кодом. Закроют — Таверна нарисует сама.
+  if (!текст || текст.querySelector('.edit_textarea')) return;
   const источник = document.createTextNode(блок);
   const карточка = текст.querySelector('.hud-os-card, .hud-evicted, .hud-missing-placeholder');
   if (карточка) карточка.replaceWith(источник);
@@ -824,7 +825,13 @@ export async function handleHudRegenButton(regenBtn, { light = false, авто =
           const ключЧата = () => { try { return String(stContext?.getCurrentChatId?.() ?? ''); } catch (_) { return ''; } };
           const чатВНачале = ключЧата();
           const свайпВНачале = targetMessage.swipe_id;
-          const valid = () => ключЧата() === чатВНачале && chatData[mesIdNum] === targetMessage && targetMessage.swipe_id === свайпВНачале;
+          // Удалили сообщение выше — у нашего другой номер, но HUD ему по-прежнему нужен.
+          const valid = () => {
+            const j = chatData.indexOf(targetMessage);
+            if (j < 0 || ключЧата() !== чатВНачале || targetMessage.swipe_id !== свайпВНачале) return false;
+            mesIdNum = j;
+            return true;
+          };
           {
             const before = основа.текстСообщенияЧата(targetMessage);
             // aiText пуст, если ответ не дошёл до конца: тогда — то, что успело прийти.
@@ -832,7 +839,7 @@ export async function handleHudRegenButton(regenBtn, { light = false, авто =
               chat: chatData, mes: mesEl, report: отчёт, ответ: aiText || черновик, чат: чатВНачале,
               valid: () => valid() && основа.текстСообщенияЧата(targetMessage) === before,
               retry: телефон || light || отчёт.code === 'blocked' ? null : () => {
-                if (!valid() || !mesEl?.isConnected || mesEl.getAttribute('mesid') !== mesId) return;
+                if (!valid() || !mesEl?.isConnected || mesEl.getAttribute('mesid') !== String(mesIdNum)) return;
                 const btn = mesEl.querySelector('.hud-regen-btn:not(.hud-phone-regen), .hud-create-btn');
                 if (btn && !btn.classList.contains('hud-spinning')) void handleHudRegenButton(btn, { light: true });
               },
@@ -1060,7 +1067,7 @@ export async function handleHudRegenButton(regenBtn, { light = false, авто =
           if (телефон) {
             // Из ответа — только телефон, даже если модель прислала весь HUD или
             // целое сообщение. Остальной HUD сообщения не трогаем.
-            if (chatData[mesIdNum] !== targetMessage || targetMessage.swipe_id !== свайпВНачале || ключЧата() !== чатВНачале) {
+            if (!valid()) {
               throw new Error('пока телефон генерировался, сообщение сменилось: другой свайп, другой чат или его удалили — HUD не изменён');
             }
             const присланное = вырезатьТелефон(aiText);
@@ -1100,7 +1107,7 @@ export async function handleHudRegenButton(regenBtn, { light = false, авто =
             }
           } catch (_) { /* остаётся исправленный блок */ }
 
-          if (chatData[mesIdNum] !== targetMessage || targetMessage.swipe_id !== свайпВНачале || ключЧата() !== чатВНачале) {
+          if (!valid()) {
               throw Object.assign(new Error('пока HUD генерировался, сообщение сменилось: другой свайп, другой чат или его удалили — HUD не вставлен'), { сменилось: true });
           }
           // Ответ оборвался, и пришёл только кусок HUD: полный прежний им не затираем.

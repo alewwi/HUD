@@ -86,18 +86,18 @@
 .hud-tst-flow.is-cool { color: #8ec5ea; background: color-mix(in srgb, #8ec5ea 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, #8ec5ea 38%, transparent); padding: 0 5px; }
 .hud-tst-flow.is-cool svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 .hud-tst-flow.is-grudge { color: #b9a6d6; background: color-mix(in srgb, #b9a6d6 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, #b9a6d6 36%, transparent); }
-.hud-tst-flow + :is(.hud-tst-pace, .hud-tst-lock) { margin-left: 0; }
+.hud-tst-flow + .hud-tst-pace, .hud-tst-flow + .hud-tst-lock { margin-left: 0; }
 :root.hud-scheme-light .hud-tst-flow.is-streak { color: #b8641c; }
 :root.hud-scheme-light .hud-tst-flow.is-cool { color: #2f7bb0; }
 :root.hud-scheme-light .hud-tst-flow.is-grudge { color: #6b5592; }
 :root.hud-scheme-light .hud-tst-pace.is-slow rect.on { fill: #3d86c4; }
 :root.hud-scheme-light .hud-tst-pace.is-fast rect.on { fill: #c77a12; }
 .hud-tst.is-compact { justify-content: center; gap: 4px 5px; }
-.hud-tst.is-compact :is(.hud-tst-lock, .hud-tst-pace, .hud-tst-flow) { margin-left: 0; }
+.hud-tst.is-compact .hud-tst-lock, .hud-tst.is-compact .hud-tst-pace, .hud-tst.is-compact .hud-tst-flow { margin-left: 0; }
 /* Значок серии, темп и замок — одной группой справа: переносятся вместе,
    а не по одному (замок один на новой строке выглядел оторванным). */
 .hud-tst-ctl { flex: none; display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
-.hud-tst-ctl > :is(.hud-tst-lock, .hud-tst-pace, .hud-tst-flow) { margin-left: 0; }
+.hud-tst-ctl > .hud-tst-lock, .hud-tst-ctl > .hud-tst-pace, .hud-tst-ctl > .hud-tst-flow { margin-left: 0; }
 .hud-tst-ctl:empty { display: none; }
 .hud-tst.is-compact .hud-tst-ctl { margin-left: 0; }
 /* Темп человека — один раз, у подписи «Доверие». */
@@ -164,7 +164,7 @@
 .hud-tst-row > .hud-tst { display: contents; font-size: max(.72em, calc(11px * var(--hud-fs, 1))); }
 .hud-tst-row .hud-tst-ctl { order: 1; }
 .hud-tst-row::after { content: ''; order: 2; flex: 1 0 100%; height: 0; margin-top: -4px; }
-.hud-tst-row :is(.hud-tst-steps, .hud-tst-name) { order: 3; }
+.hud-tst-row .hud-tst-steps, .hud-tst-row .hud-tst-name { order: 3; }
 .hud-tst-row .hud-tst-name { flex: 1 1 60px; overflow: visible; white-space: normal; overflow-wrap: break-word; }
 .hud-tst-row .hud-tst-up { order: 4; }
 

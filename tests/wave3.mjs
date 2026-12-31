@@ -710,8 +710,9 @@ settings.tempoView = 'xray';
   проверить('маршрут: внутри одного пути «Портленд» и «автовокзал Портленда» — разные точки', внутри(путь[0]) !== внутри(путь[1]));
   const V2 = await модуль('render/views.js');
   const схемаИ = V2.видМаршрута(игрок, 'Мари', 'map', { ключМеста: ключ }), схемаГ = V2.видМаршрута(герой, 'Лилиан', 'map', { ключМеста: ключ });
-  const пин = (html, n) => (html.match(/<g class="pin[^"]*" transform="translate\(([^)]+)\)">/g) || [])[n];
-  проверить('маршрут: на обеих схемах пин места в той же точке', пин(схемаИ, 0) && пин(схемаИ, 0).replace(/ is-now/, '') === пин(схемаГ, 0).replace(/ is-now/, ''));
+  // По номеру, а не по порядку в разметке: ближние пины рисуются поверх дальних.
+  const пин = (html, n) => (html.split('<g class="pin').slice(1).find(ч => ч.includes(`>${n + 1}</text>`)) || '').match(/translate\(([^)]+)\)/)?.[1];
+  проверить('маршрут: на обеих схемах пин места в той же точке', пин(схемаИ, 0) && пин(схемаИ, 0) === пин(схемаГ, 0) && пин(схемаИ, 1) === пин(схемаГ, 1));
 }
 
 // --- Настройки ---------------------------------------------------------------
@@ -989,7 +990,7 @@ settings.tempoView = 'xray';
   проверить('дневник: стили характера грузятся только с дневником', css('css-loader.js').includes("['diary-moods', (s) => s.enableDiary !== false]") && css('css/all.css').includes('diary-moods.css'));
   const правилаDm = [...dm.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@keyframes[^{]*\{(?:[^{}]*\{[^}]*\})*[^}]*\}/g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)];
   const безПаузы = правилаDm.filter(([, , т]) => /infinite/.test(т) && !/animation-play-state: (?:paused|running, paused)/.test(т)).map(([, с]) => с.trim());
-  проверить('дневник: зацикленное ждёт касания', безПаузы.length === 0 && /\.hud-diary-entry\.fx-active :is\(\.hud-dp, \.hud-diary-text\) \{ animation-play-state: running; \}/.test(dm), безПаузы.join(' | '));
+  проверить('дневник: зацикленное ждёт касания', безПаузы.length === 0 && /\.hud-diary-entry\.fx-active \.hud-dp, \.hud-diary-entry\.fx-active \.hud-diary-text \{ animation-play-state: running; \}/.test(dm), безПаузы.join(' | '));
   проверить('дневник: появление не выезжает вправо за поле (scale ≤ 1.02)', ![...dm.matchAll(/@keyframes hud-dm-in-[\w-]+ \{([^\n]*)\}/g)].some(м => [...м[1].matchAll(/scale: ([\d.]+)(?: ([\d.]+))?/g)].some(s => Number(s[1]) > 1.02 && !s[2])));
   проверить('дневник: почерк по настроению — выключатель, по умолчанию включён', S.defaultSettings.diaryMoodHand === 'on' && css('customize.js').includes("основа.выбор('diaryMoodHand'") && css('index.js').includes("setProperty('--hud-dm-gate', 'initial')"));
   {

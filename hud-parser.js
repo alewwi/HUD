@@ -12,9 +12,9 @@
 // Здесь это по очереди чинится, кандидаты оцениваются и лучший отдаётся в
 // нормализацию схемы.
 
-import { normalizeJSONData } from './schema.js?v=23.91.38';
-import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.91.38';
-import { имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.38';
+import { normalizeJSONData } from './schema.js?v=23.91.39';
+import { hudБлоки, блокКакБыл } from './hud-block.js?v=23.91.39';
+import { имяБезПриставки, битыеСлэши } from './utils.js?v=23.91.39';
 
 function decodeHighlightedHudHtml(input) {
   if (typeof input !== 'string') return '';

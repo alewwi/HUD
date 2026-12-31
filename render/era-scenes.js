@@ -14,13 +14,13 @@
 // Рисунки — без id: одинаковые виды на странице не мешают друг другу. Рисованный
 // предмет плотный, плашка под текстом — стекло. Оформление — css/era-scenes.css.
 
-import { escapeHtml, hudHashSeed } from '../utils.js?v=23.91.38';
-import { кружокФото } from '../avatars.js?v=23.91.38';
-import { ико } from './view-icons.js?v=23.91.38';
+import { escapeHtml, hudHashSeed, снятьКавычки } from '../utils.js?v=23.91.39';
+import { кружокФото } from '../avatars.js?v=23.91.39';
+import { ико } from './view-icons.js?v=23.91.39';
 
 const т = (s) => escapeHtml(String(s ?? ''));
 const хэш = (s) => hudHashSeed(String(s ?? '')) >>> 0;
-const безКавычек = (s) => String(s ?? '').trim().replace(/^[«"“„']+\s*/, '').replace(/\s*[»"”']+$/, '').trim();
+const безКавычек = снятьКавычки;
 // Имя в Сети: «Дождливый_кот» переносится после подчёркивания или точки.
 const имя = (s) => т(s).replace(/([_.])/g, '$1<wbr>');
 const рим = (n) => { let s = ''; for (const [ч, з] of [[100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]) while (n >= ч) { s += з; n -= ч; } return s; };

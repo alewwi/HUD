@@ -45,7 +45,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 46' fill='none' stroke='%232e2622' stroke-opacity='.30' stroke-linecap='round'%3E%3Cpath d='M8 34c6-16 16-24 30-26' stroke-width='5'/%3E%3Cpath d='M14 40c10-6 20-8 30-6' stroke-width='3'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-size: contain;
 }
-.hud-theme-japan :is(.hud-key, .hud-key-label)::after { content: ' \2740'; margin-left: 4px; font-size: .85em; opacity: .7; }
+.hud-theme-japan .hud-key::after, .hud-theme-japan .hud-key-label::after { content: ' \2740'; margin-left: 4px; font-size: .85em; opacity: .7; }
 .hud-theme-japan .hud-world-title::after { content: ' \82B1'; }
 .hud-theme-japan .hud-key-item { border-left-color: #b3403f; }
 .hud-theme-japan .hud-diary-entry { border-left-color: #b3403f; }

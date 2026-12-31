@@ -56,8 +56,8 @@ for (const [имя, ч] of Object.entries(ЧТО)) {
 
 // Одна высота у вкладок.
 const база = читать('css/base.css');
-const добор = (база.match(/\.hud-tab-content > :is\(([^)]*)\) \{[^}]*min-height: var\(--hud-tab-min\)/) || [])[1] || '';
-const предел = (база.match(/\.hud-tab-content > :is\(([^)]*)\) \{ max-height: var\(--hud-tab-full\)/) || [])[1] || '';
+const добор = (база.match(/\n(\.hud-tab-content > [^{}]*)\{[^}]*[ {]min-height: var\(--hud-tab-min\)/) || [])[1] || '';
+const предел = (база.match(/\n(\.hud-tab-content > [^{}]*)\{ max-height: var\(--hud-tab-full\)/) || [])[1] || '';
 for (const к of ['.hud-world-container', '.hud-dream-container', '.hud-diary-container', '.hud-intercepts-alt', '.hud-kids', '.hud-cask', '.hud-overheard'])
   проверить(`${к}: и не выше общей высоты, и не ниже`, предел.includes(к) && добор.includes(к));
 проверить('персонаж и игрок: высоту держит вкладка, список — остаток после шапки', /\.hud-tab-content\[data-who\]\.active \{ display: flex;[^}]*min-height: var\(--hud-tab-min\); max-height: var\(--hud-tab-full\)/.test(база) && /\[data-who\]\.active > \.hud-body \{ flex: 1 1 auto;[^}]*max-height: none/.test(база));

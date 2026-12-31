@@ -21,13 +21,154 @@ html:root:root:root.hud-font-own-main .hud-os-card .hud-diary-about-label { font
 
 /* Буквица и даты, нарисованные стилями, — тем же шрифтом. Штампы и печати
    («ДЕЛО № 17», «РАЗЫСКИВАЕТСЯ») — рисунки, их не трогаем. */
-html:root:root:root.hud-font-own-main .hud-os-card :is(.hud-news-article .article-text, .hud-row.ff-thoughts .hud-value, .hud-f-thoughts p, .hud-wv.is-front .lead p, .m-meanwhile .m-scene p)::first-letter,
-html:root:root:root.hud-font-own-main .hud-os-card .hud-header-text::after,
-html:root:root:root.hud-font-own-main .hud-os-card .hud-ava-wrap[data-name]::after,
-html:root:root:root.hud-font-own-main .hud-os-card .hud-cyc-strip .d.today::after { font-family: var(--hud-font-main) !important; }
+html:root:root:root.hud-font-own-main .hud-os-card :where(.article-text):is(.hud-news-article .article-text, .hud-row.ff-thoughts .hud-value, .hud-f-thoughts p, .hud-wv.is-front .lead p, .m-meanwhile .m-scene p)::first-letter, html:root:root:root.hud-font-own-main .hud-os-card :where(.hud-value):is(.hud-news-article .article-text, .hud-row.ff-thoughts .hud-value, .hud-f-thoughts p, .hud-wv.is-front .lead p, .m-meanwhile .m-scene p)::first-letter, html:root:root:root.hud-font-own-main .hud-os-card :where(p):is(.hud-news-article .article-text, .hud-row.ff-thoughts .hud-value, .hud-f-thoughts p, .hud-wv.is-front .lead p, .m-meanwhile .m-scene p)::first-letter, html:root:root:root.hud-font-own-main .hud-os-card .hud-header-text::after, html:root:root:root.hud-font-own-main .hud-os-card .hud-ava-wrap[data-name]::after, html:root:root:root.hud-font-own-main .hud-os-card .hud-cyc-strip .d.today::after { font-family: var(--hud-font-main) !important; }
 
 /* --- Заголовки: названия секций, полей, вкладок и рубрик в видах ----------- */
-html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :is(
+html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-title):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-key):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-key-label):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-pill-label):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-tab):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-world-title):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-phone-name):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-section-title):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-scene-mods-title):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-secret-col-title):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-v-group-head):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-v-bm-area-head):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-v-gun-col-head):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-libido-title):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-conception-title):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-cal-soon-head):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(h3):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(h4):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(h5):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-cask-lid):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(b):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-doc-title):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-ledger-title):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.hud-cal-head):is(
+  .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
+  .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
+  .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
+  .hud-cask-lid, .hud-letter-who b, .hud-doc-title, .hud-quill-note header b, .hud-ledger-title, .hud-ov-head b, .hud-cal-head,
+  .hud-kids-head b, .hud-fetus .kind, .hud-ppv-rings .pr-title b, .hud-ppv-bottles .pb-head b
+), html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :where(.kind):is(
   .hud-title, .hud-key, .hud-key-label, .hud-pill-label, .hud-tab, .hud-world-title, .hud-phone-name,
   .hud-section-title, .hud-scene-mods-title, .hud-secret-col-title, .hud-v-group-head, .hud-v-bm-area-head, .hud-v-gun-col-head,
   .hud-libido-title, .hud-conception-title, .hud-cal-soon-head, h3, h4, h5,
@@ -45,12 +186,12 @@ html:root:root:root.hud-font-own-head .hud-os-card.hud-os-card :is(.hud-title, .
    Очередь одна для всех видов: почерк настроения (если включён) → выбранный
    шрифт дневника → родной шрифт вида. Размер — с ползунка «Размер дневника». */
 /* Письма и записи внутри секций: стили секций красили их своим шрифтом с !important. */
-html:root:root:root:is(.hud-font-own-main, .hud-font-own-diary) .hud-os-card :is(.hud-rl-book .entry p, .hud-letter-sheet, .hud-letter-sheet p, .hud-quill-note p, .hud-ov-sheet p) { font-family: var(--hud-font-diary) !important; }
-.hud-jv :is(.hud-jv-bl-text, .hud-jv-bl-hidden .txt) {
+html:root:root:root:is(.hud-font-own-main, .hud-font-own-diary) .hud-os-card :where(p):is(.hud-rl-book .entry p, .hud-letter-sheet, .hud-letter-sheet p, .hud-quill-note p, .hud-ov-sheet p), html:root:root:root:is(.hud-font-own-main, .hud-font-own-diary) .hud-os-card :where(.hud-letter-sheet):is(.hud-rl-book .entry p, .hud-letter-sheet, .hud-letter-sheet p, .hud-quill-note p, .hud-ov-sheet p) { font-family: var(--hud-font-diary) !important; }
+.hud-jv :where(.hud-jv-bl-text):is(.hud-jv-bl-text, .hud-jv-bl-hidden .txt), .hud-jv :where(.txt):is(.hud-jv-bl-text, .hud-jv-bl-hidden .txt) {
   font-family: var(--hud-dm-font, var(--hud-font-diary-own, inherit));
   font-size: calc(1.12em * var(--hud-dm-k, var(--hud-diary-own-k, .85)) * var(--hud-diary-k, 1));
 }
-.hud-jv :is(.hud-jv-tp-text, .hud-jv-tp-xx .txt) {
+.hud-jv :where(.hud-jv-tp-text):is(.hud-jv-tp-text, .hud-jv-tp-xx .txt), .hud-jv :where(.txt):is(.hud-jv-tp-text, .hud-jv-tp-xx .txt) {
   font-family: var(--hud-dm-font, var(--hud-font-diary-own, inherit));
   font-size: calc(1.3em * var(--hud-dm-k, var(--hud-diary-own-k, .77)) * var(--hud-diary-k, 1));
 }

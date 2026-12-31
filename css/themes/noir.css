@@ -43,7 +43,7 @@
 /* --- 4. Нуар: вёрстка по ширине; Vamp: волнистый курсив ------------------
    Выключка по формату — приём газетной и комиксной полосы. Волнистая
    черта под курсивом читается как подчёркнутое от руки. */
-.hud-theme-noir :is(.hud-diary-text, .hud-diary-about-user, .article-text) {
+.hud-theme-noir .hud-diary-text, .hud-theme-noir .hud-diary-about-user, .hud-theme-noir .article-text {
   text-align: justify;
   hyphens: auto;
 }

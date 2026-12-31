@@ -4,7 +4,7 @@
    цвета, --ed-play — в era-dress.css: этот файл идёт сразу за ним. */
 /* --- Общее для сцен «Мира» -------------------------------------------------- */
 /* Внешняя плашка сцены: стекло с кромкой; размытие только здесь. */
-.hud-ed > :is(.book, .field, .fort, .fair, .hall, .chat, .veche, .th) { position: relative; border: 1px solid var(--ed-edge); border-radius: 12px; box-shadow: var(--ed-rim); -webkit-backdrop-filter: var(--ed-blur); backdrop-filter: var(--ed-blur); }
+.hud-ed > .book, .hud-ed > .field, .hud-ed > .fort, .hud-ed > .fair, .hud-ed > .hall, .hud-ed > .chat, .hud-ed > .veche, .hud-ed > .th { position: relative; border: 1px solid var(--ed-edge); border-radius: 12px; box-shadow: var(--ed-rim); -webkit-backdrop-filter: var(--ed-blur); backdrop-filter: var(--ed-blur); }
 /* Фон сцены — тонкое стекло: сквозь небо, стену и нишу видна карточка, сверху
    блик. Плотность идёт от ползунка «Прозрачность блоков»; камень и кладка
    под текстом плотнее. На светлых темах тоньше нельзя: буквы светлые. */
@@ -45,7 +45,7 @@
 .hud-ed .ava.has-img { opacity: 1; }
 
 /* Киноварь для букв: чуть светлее (на светлой теме — темнее) общей, чтобы читалась на стекле. */
-:is(.ed-watch, .ed-moot) { --ed-rub: color-mix(in srgb, var(--rubric-ink, var(--rubric)) 40%, var(--ink)); }
+.ed-watch, .ed-moot { --ed-rub: color-mix(in srgb, var(--rubric-ink, var(--rubric)) 40%, var(--ink)); }
 
 /* --- Книга караула --------------------------------------------------------- */
 .ed-watch .book { padding: 11px 12px; border-radius: 9px 12px 12px 9px; background: var(--ed-sheen), linear-gradient(90deg, #0000 calc(50% - 16px), #0006 calc(50% - 9px), #ffffff14 50%, #0006 calc(50% + 9px), #0000 calc(50% + 16px)), color-mix(in srgb, color-mix(in srgb, #4b231c 92%, var(--hud-accent, #c58a3c)) var(--ed-a), transparent); }
@@ -122,7 +122,7 @@
 .ed-stones .ed-pips > span { gap: 2px; }
 .ed-stones .ed-pips i { width: 10px; height: 13px; transform: none; border: 0; opacity: 1; background: #00000085; clip-path: polygon(50% 0, 100% 78%, 100% 100%, 50% 34%, 0 100%, 0 78%); }
 .ed-stones .ed-pips i.on { background: #f5cd7e; }
-.ed-stones .is-swing :is(.glyph, .runes) { animation: ed-rune 1.8s ease-out; }
+.ed-stones .is-swing .glyph, .ed-stones .is-swing .runes { animation: ed-rune 1.8s ease-out; }
 @keyframes ed-rune { 0% { color: var(--hud-text-on-dark, #fff6cf); stroke: #fff0b8; filter: drop-shadow(0 0 7px #ffb84a) brightness(1.5); } 60% { filter: drop-shadow(0 0 5px #ffb84a); } 100% { filter: drop-shadow(0 0 0 #ffb84a00); } }
 
 /* --- Сигнальные башни ------------------------------------------------------ */
@@ -140,7 +140,7 @@
 .ed-beacons .f0 { fill: #f26a24; }
 .ed-beacons .f1 { fill: #ffa83c; }
 .ed-beacons .f2 { fill: #fff0b4; }
-.ed-beacons :is(.f0, .f1, .f2) { transform-box: fill-box; transform-origin: 50% 100%; animation: ed-flame .95s ease-in-out infinite; animation-play-state: var(--ed-play); }
+.ed-beacons .f0, .ed-beacons .f1, .ed-beacons .f2 { transform-box: fill-box; transform-origin: 50% 100%; animation: ed-flame .95s ease-in-out infinite; animation-play-state: var(--ed-play); }
 .ed-beacons .f1 { animation-duration: .72s; }
 .ed-beacons .f2 { animation-duration: .55s; }
 .ed-beacons .top::before { content: ''; position: absolute; left: calc(50% - 32px); bottom: 42px; width: 190px; height: 190px; translate: -50% 50%; background: radial-gradient(circle, #ff8a2e 0, #ff8a2e66 26%, #ff8a2e1f 48%, #0000 68%); opacity: calc(.5 * var(--fire)); transition: opacity .3s ease-out; }
@@ -154,7 +154,7 @@
 .ed-beacons .flag .fl { fill: var(--cloth); stroke: #e0b464; stroke-width: 1.4; }
 .ed-beacons .flag .fs { fill: #000; opacity: .17; }
 .ed-beacons .pen .hud-v-ico { position: absolute; left: 23px; top: 15px; width: 24px; height: 24px; }
-.ed-beacons .pen :is(.cloth, .hud-v-ico) { transform-origin: 6px 50%; animation: ed-wave 2.2s ease-in-out infinite; animation-play-state: var(--ed-play); }
+.ed-beacons .pen .cloth, .ed-beacons .pen .hud-v-ico { transform-origin: 6px 50%; animation: ed-wave 2.2s ease-in-out infinite; animation-play-state: var(--ed-play); }
 @keyframes ed-wave { 0%, 100% { transform: skewY(0deg); } 30% { transform: skewY(3.4deg); } 70% { transform: skewY(-2.6deg); } }
 .ed-beacons .crown { position: relative; z-index: 1; display: block; height: 25px; margin: 0 -5px; background: repeating-linear-gradient(90deg, #0000 0 0), linear-gradient(#8d90a4, #8d90a4) 0 12px / 100% 1.5px no-repeat, linear-gradient(180deg, #6d7084, #55586b) 0 12px / 100% 9px no-repeat, repeating-linear-gradient(90deg, #3a3c4b 0 5px, #0000 5px 13px) 4px 21px / calc(100% - 8px) 4px no-repeat, linear-gradient(#8d90a4, #8d90a4) 0 0 / 0 0 no-repeat; }
 .ed-beacons .crown::before { content: ''; position: absolute; inset: 0 0 auto; height: 12px; background: linear-gradient(180deg, #a3a6ba 0 1.5px, #6d7084 1.5px); -webkit-mask: linear-gradient(90deg, #000 0 62%, #0000 62%) 0 0 / calc((100% + 9px) / 6) 100%; mask: linear-gradient(90deg, #000 0 62%, #0000 62%) 0 0 / calc((100% + 9px) / 6) 100%; }
@@ -289,7 +289,7 @@
 .ed-moot .glow { opacity: .55; }
 .ed-moot .arm-up { transform-box: fill-box; transform-origin: 50% 100%; animation: ed-sway 1.6s ease-in-out infinite; animation-play-state: var(--ed-play); }
 .ed-moot .torch .fire path { transform-box: fill-box; transform-origin: 50% 100%; animation: ed-flame .85s ease-in-out infinite; animation-play-state: var(--ed-play); }
-.ed-moot .square :is(.m0, .m1, .m2) { animation: ed-jostle 1.9s ease-in-out infinite; animation-play-state: var(--ed-play); }
+.ed-moot .square .m0, .ed-moot .square .m1, .ed-moot .square .m2 { animation: ed-jostle 1.9s ease-in-out infinite; animation-play-state: var(--ed-play); }
 .ed-moot .square .m1 { animation-duration: 2.4s; animation-delay: -.8s; }
 .ed-moot .square .m2 { animation-duration: 1.5s; animation-delay: -.4s; }
 @keyframes ed-jostle { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(1px, -3px); } 65% { transform: translate(-1.5px, -1px); } }
@@ -355,7 +355,7 @@
 .ed-yards .th:has(.a-repost.is-set) .steps::before { background: #ffe0a0; animation: ed-walk 2.4s steps(4) infinite; animation-play-state: var(--ed-play); }
 
 /* Цифры ровные: сокращённая запись font сбрасывает их к старому рисунку. */
-.hud-ed :is(.ed-tri, .cnt, .heads, .call, .post, .talk, .bub) :is(b, p, small, .n) { font-variant-numeric: lining-nums tabular-nums; }
+.hud-ed :is(.ed-tri, .cnt, .heads, .call, .post, .talk, .bub) :where(b):is(b, p, small, .n), .hud-ed :is(.ed-tri, .cnt, .heads, .call, .post, .talk, .bub) :where(p):is(b, p, small, .n), .hud-ed :is(.ed-tri, .cnt, .heads, .call, .post, .talk, .bub) :where(small):is(b, p, small, .n), .hud-ed :is(.ed-tri, .cnt, .heads, .call, .post, .talk, .bub) :where(.n):is(b, p, small, .n) { font-variant-numeric: lining-nums tabular-nums; }
 
 /* === узкая карточка === */
 @container (max-width: 430px) {

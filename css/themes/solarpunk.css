@@ -52,7 +52,7 @@
   background-repeat: repeat-x; background-size: 120px 22px;
   opacity: .5;
 }
-.hud-theme-solarpunk :is(.hud-key, .hud-key-label)::after { content: ' \2767'; margin-left: 4px; font-size: .9em; opacity: .7; }
+.hud-theme-solarpunk .hud-key::after, .hud-theme-solarpunk .hud-key-label::after { content: ' \2767'; margin-left: 4px; font-size: .9em; opacity: .7; }
 .hud-theme-solarpunk .hud-world-title::after { content: ' \2618'; }
 .hud-theme-solarpunk .hud-key-item { border-left-color: #2e9e6b; }
 .hud-theme-solarpunk .hud-diary-entry { border-left-color: #2e9e6b; }

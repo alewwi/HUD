@@ -22,7 +22,7 @@
   --hud-text: #000; --hud-text-muted: color-mix(in srgb, #000 60%, var(--hud-grey, #8a8690));
   --hud-border: #808080;
 }
-.hud-theme-web1 :is(.hud-os-topbar, .hud-os-logo) { color: #fff; }
+.hud-theme-web1 .hud-os-topbar, .hud-theme-web1 .hud-os-logo { color: #fff; }
 .hud-theme-web1 .hud-os-logo { text-shadow: 1px 1px 0 #000; letter-spacing: 0; }
 .hud-theme-web1 .hud-os-logo::after {
   content: ' \2605 WELCOME \2605'; opacity: 1; color: #ffe94a;
@@ -90,4 +90,4 @@
 /* Исходящие пузыри здесь тёмно-синие, а общий слой светлых тем (light.css)
    красит текст пузырей чернилами — на синем он пропадал. */
 .hud-theme-web1 .hud-msg-wrapper.outgoing .hud-msg-bubble { color: #fff !important; }
-.hud-theme-web1 .hud-msg-wrapper.outgoing .hud-msg-bubble :is(.hud-msg-time, .msg-status) { color: rgba(255,255,255,.8) !important; text-shadow: none; }
+.hud-theme-web1 .hud-msg-wrapper.outgoing .hud-msg-bubble .hud-msg-time, .hud-theme-web1 .hud-msg-wrapper.outgoing .hud-msg-bubble .msg-status { color: rgba(255,255,255,.8) !important; text-shadow: none; }

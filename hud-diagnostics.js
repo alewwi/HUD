@@ -1,10 +1,11 @@
 // Only bounded codes, counters and the masked skeleton (failed-reply.js) may enter the report.
 // The reply itself stays in this browser and is shown only to the player.
-import { т, английский } from './i18n.js?v=23.91.38';
-import { скелетОтвета, укоротить, сохранитьОтвет, прочитатьОтвет, удалитьОтвет, местоДляАссистента, МЕТКА_ПОЛОМКИ } from './failed-reply.js?v=23.91.38';
-import { открытьОтчёт, подключитьСбой, строкаСвязи } from './report-window.js?v=23.91.38';
-import { показатьКод } from './raw-guard.js?v=23.91.38';
-import { hudБлоки } from './hud-block.js?v=23.91.38';
+import { т, английский } from './i18n.js?v=23.91.39';
+import { скелетОтвета, укоротить, сохранитьОтвет, прочитатьОтвет, удалитьОтвет, местоДляАссистента, МЕТКА_ПОЛОМКИ } from './failed-reply.js?v=23.91.39';
+import { открытьОтчёт, подключитьСбой, строкаСвязи } from './report-window.js?v=23.91.39';
+import { показатьКод } from './raw-guard.js?v=23.91.39';
+import { смахивать } from './swipe-away.js?v=23.91.39';
+import { hudБлоки } from './hud-block.js?v=23.91.39';
 
 // Только точное совпадение AbortSignal запроса HUD, без глобального "следующего запроса".
 export const profileRequests = new WeakMap();
@@ -197,6 +198,9 @@ export function последнийСбой() {
 подключитьСбой(последнийСбой);
 export const естьПоследний = () => !!прочитатьОтвет();
 
+// Закрытые плашки о сломанных ответах: чат перерисует сообщение — закрытое не возвращаем.
+const закрытые = new Set();
+
 /**
  * Плашка под сообщением. ответ — сам текст модели, даже оборванный: он ложится
  * в браузер (последний, один), а в отчёт — только скелетом. давний — ответ не
@@ -206,6 +210,8 @@ export const естьПоследний = () => !!прочитатьОтвет()
 export function showProblem({ chat, mes, report, valid, retry, ответ = '', чат = '', давний = false, тихо = false }) {
   if (!valid()) return null;
   const чей = () => { const n = parseInt(mes?.getAttribute?.('mesid'), 10); return Number.isInteger(n) ? n : null; };
+  const ключЗакрытой = report.reply ? чат + '\n' + ответ : '';
+  if (ключЗакрытой && закрытые.has(ключЗакрытой)) { показатьКод(mes); return null; }
   // С неверным ключом повтор — ещё один отказ.
   if (report.code === 'auth') retry = null;
   const сырой = String(ответ || '');
@@ -246,7 +252,9 @@ export function showProblem({ chat, mes, report, valid, retry, ответ = '', 
   верх.className = 'hud-failure-top'; ряд.className = 'hud-failure-acts';
   что.textContent = explanation(code);
   верх.append(что);
-  button(верх, '×', () => { bar.remove(); показатьКод(mes); }, 'is-x').setAttribute('aria-label', т('Закрыть'));
+  const закрыть = () => { if (ключЗакрытой) закрытые.add(ключЗакрытой); bar.remove(); показатьКод(mes); };
+  button(верх, '×', закрыть, 'is-x').setAttribute('aria-label', т('Закрыть'));
+  смахивать(bar, { убрать: закрыть });
   button(ряд, 'Разобраться', () => open(false));
   if (retry) button(ряд, 'Повторить покороче', () => open(true), 'is-plain');
   bar.append(верх, ряд);

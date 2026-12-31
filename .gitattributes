@@ -1,2 +1,4 @@
 # Patches for other extensions are applied with git apply: keep LF on Windows checkouts too.
 *.patch -text
+# The one-file build: byte for byte as build.mjs wrote it, and folded in diffs.
+build/*.js -text linguist-generated=true

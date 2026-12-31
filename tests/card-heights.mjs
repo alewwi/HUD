@@ -33,7 +33,8 @@ const { БЛОКИ_ВКЛАДОК, КОМУ, задатьВысоту, высо�
 const база = читать('css/base.css'), широко = читать('css/wide.css'), инд = читать('index.js'), телефон = читать('render/phone-settings.js');
 for (const имя of [...Object.keys(КОМУ), '--hud-tab-full', '--hud-tab-min'])
   проверить(`${имя}: не наследуется`, база.includes(`@property ${имя} { syntax: "*"; inherits: false; }`));
-проверить('список блоков в css/base.css и css/wide.css — тот же', база.includes(`:is(${БЛОКИ_ВКЛАДОК}) {\n  --hud-tab-full:`) && широко.includes(`.hud-card-wide :is(${БЛОКИ_ВКЛАДОК}) { --hud-tab-max-height:`));
+проверить('список блоков в css/base.css и css/wide.css — тот же', база.includes(`${БЛОКИ_ВКЛАДОК} {\n  --hud-tab-full:`)
+  && (() => { const список = (широко.match(/([^{}]*)\{ --hud-tab-max-height:/) || ['', ''])[1]; return БЛОКИ_ВКЛАДОК.split(', ').every(б => список.includes(`.hud-card-wide ${б}`)); })());
 
 // Раз переменные не наследуются, читать их может только блок из списка.
 const свои = (имя) => (КОМУ[имя] || БЛОКИ_ВКЛАДОК).split(', ');

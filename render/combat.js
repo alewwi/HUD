@@ -19,15 +19,15 @@
 // цветом силуэта: это другая величина. Отходняк после адреналина считает HUD
 // по времени сюжета, а не модель.
 
-import { имяДляВкладки } from '../utils.js?v=23.91.38';
-import { гдеПравка } from '../edit-mark.js?v=23.91.38';
-import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.38';
-import { namesLikelySame } from '../names.js?v=23.91.38';
-import { getAvatarUrl, getUserAvatarUrl, фотоSvg } from '../avatars.js?v=23.91.38';
-import { медаль, ико } from './view-icons.js?v=23.91.38';
-import { видБлока } from './views.js?v=23.91.38';
-import { видБоя } from './views-story.js?v=23.91.38';
-import { АРЕНА, щитокБойца, пульсАдреналина, ЩИТ, раздача, запаснойЗначок, рисунокОружия, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.38';
+import { имяДляВкладки } from '../utils.js?v=23.91.39';
+import { гдеПравка } from '../edit-mark.js?v=23.91.39';
+import { адресДляCss, escapeHtml, flattenFieldValue, снятьЗаглушки, getSafeUserName } from '../utils.js?v=23.91.39';
+import { namesLikelySame } from '../names.js?v=23.91.39';
+import { getAvatarUrl, getUserAvatarUrl, фотоSvg } from '../avatars.js?v=23.91.39';
+import { медаль, ико } from './view-icons.js?v=23.91.39';
+import { видБлока } from './views.js?v=23.91.39';
+import { видБоя } from './views-story.js?v=23.91.39';
+import { АРЕНА, щитокБойца, пульсАдреналина, ЩИТ, раздача, запаснойЗначок, рисунокОружия, СКОЛЬКО_ЗАПАСНЫХ } from './decor-life.js?v=23.91.39';
 
 const текст = (v) => String(снятьЗаглушки(flattenFieldValue(v)) || '').trim();
 const пусто = (s) => !s || /^(empty|none|нет|—|-|null)$/i.test(String(s).trim());
@@ -302,7 +302,7 @@ export function buildCombatHTML(cb, data, uid, active, время = {}) {
   const погоняHtml = погоня ? `<div class="hud-cb-chase">${погоня.дистанция !== null ? `<div class="hud-cb-track" aria-label="Дистанция ${погоня.дистанция} из 100"><span>догнали</span><i class="hud-cb-runner" style="left:${погоня.дистанция}%"></i>${(время.событияПогони || []).map(е => `<i class="hud-cb-evt" style="left:${е.д}%" title="${escapeHtml(е.текст)}"></i>`).join('')}<span>оторвались</span></div>` : ''}`
     + `<p>${[погоня.куда && `Куда: ${escapeHtml(погоня.куда)}`, погоня.мешает && `мешает: ${escapeHtml(погоня.мешает)}`, погоня.событие && escapeHtml(погоня.событие)].filter(Boolean).map(ч => `<span>${ч}</span>`).join('')}</p></div>` : '';
   const В_HUD = { run: 'ch', target: 'pt', bolt: 'ad', head: 'nv', shield: 'cv' };
-  const раздел = (з, т, тело) => тело ? `<section class="hud-v-card hud-cb-sec"${В_HUD[з] ? гдеПравка('cb', В_HUD[з]) : ''}><div class="hud-v-head"><b>${медаль(з)}${т}</b></div>${тело}</section>` : '';
+  const раздел = (з, т, тело) => тело ? `<section class="hud-v-card hud-cb-sec" data-bp="бой:${з}"${В_HUD[з] ? гдеПравка('cb', В_HUD[з]) : ''}><div class="hud-v-head"><b>${медаль(з)}${т}</b></div>${тело}</section>` : '';
   // Новый вид показывает людей, ход и погоню по-своему; остальное прежнего
   // вида — раны с зонами и кровопотерей, заряд оружия, «боль придёт позже» и
   // откат, выдержка, укрытия — идёт под ним сразу, как в «Кольцах», без
@@ -314,7 +314,7 @@ export function buildCombatHTML(cb, data, uid, active, время = {}) {
     const своиУкрытия = вид === 'fight' || вид === 'tac';
     const ниже = раздел('drop', 'Раны', перечень(силуэты)) + раздел('dagger', 'Оружие', перечень(стволы))
       + раздел('bolt', 'Адреналин', перечень(адреналинHtml)) + раздел('head', 'Выдержка', перечень(выдержкаHtml)) + (своиУкрытия ? '' : раздел('shield', 'Укрытия и что под рукой', укрытия));
-    return `<div class="hud-tab-content${active ? ' active' : ''}" id="content-${uid}"><div class="hud-body hud-cb hud-v hud-cb-alt is-view-${вид}${этап ? ' is-' + этап[0] : ''}">${свой}${ниже}</div></div>`;
+    return `<div class="hud-tab-content${active ? ' active' : ''}" id="content-${uid}"><div class="hud-body hud-cb hud-v hud-cb-alt is-view-${вид}${этап ? ' is-' + этап[0] : ''}">${свой.replace('<div ', '<div data-bp="бой:вид" ')}${ниже}</div></div>`;
   }
   return `<div class="hud-tab-content${active ? ' active' : ''}" id="content-${uid}"><div class="hud-body hud-cb hud-v${этап ? ' is-' + этап[0] : ''}">${строка}`
     + раздел('run', 'Погоня', погоняHtml) + раздел('target', 'Кто где', схема) + раздел('drop', 'Раны', перечень(силуэты)) + раздел('dagger', 'Оружие', перечень(стволы))

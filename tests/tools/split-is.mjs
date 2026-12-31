@@ -1,129 +1,177 @@
-// Раскрывает «:is(список)» в правой части селектора на отдельные селекторы.
+// Раскрывает «:is(список)» в конце селектора: браузеру нужен класс или тег снаружи.
 //
-// Зачем: браузер раскладывает правила по «корзинам» по правой части селектора
-// (класс, тег, id). Правило с правой частью «:is(.a, .b, …)» в корзину не
-// попадает и проверяется у КАЖДОГО элемента страницы при каждом пересчёте
-// стилей. В длинном чате это десятки миллисекунд на клик (замер SelectorStats:
-// 74 703 проверки на селектор за четыре переключения вкладок).
+// Зачем: правила лежат у браузера по «корзинам» — по классу, тегу или id последней
+// части селектора. Правило с концом «:is(.a, .b)» в корзину не попадает и
+// примеряется к КАЖДОМУ элементу страницы при каждом пересчёте стилей. Замер
+// 31.12.2026: 1659 таких проверок на элемент, треть времени пересчёта в длинном чате.
 //
-// Раскрываем только там, где смысл и каскад точно прежние:
-//   • это :is (не :where — у того нулевая специфичность);
-//   • все варианты — простые составные селекторы без комбинаторов и скобок;
-//   • у всех вариантов одинаковая специфичность (у :is она — по самому
-//     специфичному варианту, раскрытие её не меняет только при равенстве).
+// Смысл и каскад прежние:
+//   • варианты простые и равной силы — «X :is(.a, .b)» становится «X .a, X .b»;
+//   • сила разная, внутри цепочка («.a > b») или это :where — список остаётся как был,
+//     а рядом встаёт ключ без силы: «X :where(.a):is(…), X :where(b):is(…)».
+//     Всё, что подходило раньше, несёт хотя бы один из ключей.
 //
-//   node tests/tools/split-is.mjs [--write] [файлы…]   (по умолчанию — css/*.css)
+//   node tests/tools/split-is.mjs [--write] [файлы…]   (по умолчанию — css/**/*.css)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const КОРЕНЬ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const аргументы = process.argv.slice(2);
-const писать = аргументы.includes('--write');
-const файлы = аргументы.filter(a => !a.startsWith('--'));
-const список = файлы.length ? файлы : fs.readdirSync(path.join(КОРЕНЬ, 'css')).filter(f => f.endsWith('.css')).map(f => 'css/' + f);
 
-// Делит по запятым верхнего уровня.
-function поЗапятым(s) {
-  const out = []; let глуб = 0, нач = 0, кав = '';
-  for (let i = 0; i < s.length; i++) {
+// Конец скобки, открытой в s[i] «(» или «[»: индекс сразу после парной.
+function послеСкобки(s, i) {
+  let г = 0, к = '';
+  for (; i < s.length; i++) {
     const c = s[i];
-    if (кав) { if (c === '\\') i++; else if (c === кав) кав = ''; continue; }
-    if (c === '"' || c === "'") кав = c;
-    else if (c === '(' || c === '[') глуб++;
-    else if (c === ')' || c === ']') глуб--;
-    else if (c === ',' && глуб === 0) { out.push(s.slice(нач, i)); нач = i + 1; }
+    if (c === '\\') { i++; continue; }
+    if (к) { if (c === к) к = ''; continue; }
+    if (c === '"' || c === "'") к = c;
+    else if (c === '(' || c === '[') г++;
+    else if ((c === ')' || c === ']') && !--г) return i + 1;
+  }
+  return s.length;
+}
+// Запятые верхнего уровня.
+export function поЗапятым(s) {
+  const out = []; let нач = 0;
+  for (let i = 0; i < s.length;) {
+    if (s[i] === '\\') { i += 2; continue; }
+    if (s[i] === '(' || s[i] === '[') { i = послеСкобки(s, i); continue; }
+    if (s[i] === ',') { out.push(s.slice(нач, i)); нач = i + 1; }
+    i++;
   }
   out.push(s.slice(нач));
+  return out.map(x => x.trim()).filter(Boolean);
+}
+// Где начинается последняя часть селектора (после пробела, «>», «+», «~»).
+function началоПоследней(s) {
+  let п = 0;
+  for (let i = 0; i < s.length;) {
+    if (s[i] === '\\') { i += 2; continue; }
+    if (s[i] === '(' || s[i] === '[') { i = послеСкобки(s, i); continue; }
+    if (/[\s>+~]/.test(s[i])) п = i + 1;
+    i++;
+  }
+  return п;
+}
+// «.a:is(.b, c)::before» → ['.a', ':is(.b, c)', '::before']; null — не разобрали.
+function кусочки(s) {
+  const out = [];
+  for (let i = 0; i < s.length;) {
+    let j = i;
+    if (s[i] === '[') j = послеСкобки(s, i);
+    else if (s[i] === '*') j = i + 1;
+    else {
+      while (j < s.length && /[.#:]/.test(s[j]) && j - i < 2) j++;
+      const имя = j;
+      while (j < s.length && (/[-\w\\]/.test(s[j]) || s[j] > '\x7f')) j += s[j] === '\\' ? 2 : 1;
+      if (j === имя) return null;
+      if (s[j] === '(' && s[i] === ':') j = послеСкобки(s, j);
+    }
+    out.push(s.slice(i, j));
+    i = j;
+  }
   return out;
 }
-// Специфичность простого составного селектора без скобок: [id, класс, тег].
-function специфичность(простой) {
-  const s = простой.trim();
-  if (/[()]/.test(s)) return null;
-  const id = (s.match(/#[\w-]+/g) || []).length;
-  const кл = (s.match(/\.[\w-]+/g) || []).length + (s.match(/\[[^\]]*\]/g) || []).length + (s.match(/(?<!:):(?!:)[\w-]+/g) || []).length;
-  const тег = (s.replace(/\[[^\]]*\]/g, '').match(/^[a-z][\w-]*/i) ? 1 : 0) + (s.match(/::[\w-]+/g) || []).length;
-  return id + ',' + кл + ',' + тег;
+const ключевой = (к) => /^[.#[a-zA-Z]/.test(к);
+const списочный = (к) => /^:(?:is|where)\(/.test(к);
+const внутри = (к) => поЗапятым(к.slice(к.indexOf('(') + 1, -1));
+
+// Простой вариант — классы, id, атрибуты, тег без псевдоклассов и цепочек. → сила или null.
+function силаПростого(в) {
+  if (началоПоследней(в)) return null;
+  const ч = кусочки(в);
+  if (!ч || !ч.every(ключевой)) return null;
+  const счёт = (р) => ч.filter(к => р.test(к)).length;
+  return [счёт(/^#/), счёт(/^[.[]/), счёт(/^[a-zA-Z]/)].join();
 }
-// Индекс начала последнего составного (после последнего комбинатора верхнего уровня).
-function началоПоследнего(sel) {
-  let глуб = 0, кав = '', последний = 0;
-  for (let i = 0; i < sel.length; i++) {
-    const c = sel[i];
-    if (кав) { if (c === '\\') i++; else if (c === кав) кав = ''; continue; }
-    if (c === '"' || c === "'") кав = c;
-    else if (c === '(' || c === '[') глуб++;
-    else if (c === ')' || c === ']') глуб--;
-    else if (глуб === 0 && /[\s>+~]/.test(c)) последний = i + 1;
-  }
-  return последний;
+// Ключи варианта: по одному классу, id, атрибуту или тегу, без которого он не подойдёт.
+function ключи(в) {
+  const ч = кусочки(в.slice(началоПоследней(в)));
+  if (!ч) return null;
+  for (const р of [/^#/, /^\./, /^\[/, /^[a-zA-Z]/]) { const к = ч.find(x => р.test(x)); if (к) return [к]; }
+  return ключиСписка(ч);
 }
-// Раскрыть один селектор (без запятых верхнего уровня). null — не трогаем.
-function раскрыть(sel) {
-  const s = sel.trim();
-  const i = началоПоследнего(s);
-  const префикс = s.slice(0, i), последний = s.slice(i);
-  if (!последний.startsWith(':is(')) return null;
-  // Закрывающая скобка :is(
-  let глуб = 0, конец = -1;
-  for (let k = 3; k < последний.length; k++) {
-    if (последний[k] === '(') глуб++;
-    else if (последний[k] === ')') { глуб--; if (глуб === 0) { конец = k; break; } }
+function ключиСписка(ч) {
+  let лучшие = null;
+  for (const к of ч) {
+    if (!списочный(к)) continue;
+    const о = внутри(к).map(ключи);
+    if (!о.length || о.includes(null)) continue;
+    const н = [...new Set(о.flat())];
+    if (!лучшие || н.length < лучшие.length) лучшие = н;
   }
-  if (конец < 0) return null;
-  const внутри = последний.slice(4, конец), хвост = последний.slice(конец + 1);
-  const варианты = поЗапятым(внутри).map(x => x.trim()).filter(Boolean);
-  if (варианты.length < 2) return null;
-  if (варианты.some(v => /[\s>+~()]/.test(v))) return null;
-  const сп = new Set(варианты.map(специфичность));
-  if (сп.size !== 1 || сп.has(null)) return null;
-  // «:is(.a, .b)::before» — хвост приклеивается к каждому варианту.
-  return варианты.map(v => префикс + v + хвост);
+  return лучшие;
 }
 
-let всего = 0;
-for (const ф of список) {
-  const путь = path.join(КОРЕНЬ, ф);
-  const css = fs.readFileSync(путь, 'utf8');
-  const патчи = [];
-  let раскрыто = 0, i = 0, нач = 0;
-  const стек = [];
-  // Проходим текст и берём прелюдии правил (текст перед «{»), кроме @-правил и кадров анимаций.
+/** Селектор, который браузер примерил бы ко всем → список селекторов по корзинам; null — менять нечего. */
+export function раскрыть(селектор) {
+  const s = селектор.trim(), i = началоПоследней(s), голова = s.slice(0, i), тело = s.slice(i);
+  const ч = кусочки(тело);
+  if (!ч || ч.some(ключевой)) return null;
+  // Список из одного варианта браузер раскладывает сам.
+  if (ч.some(к => списочный(к) && внутри(к).length === 1 && ключи(внутри(к)[0]))) return null;
+  if (ч[0].startsWith(':is(')) {
+    const варианты = внутри(ч[0]), силы = new Set(варианты.map(силаПростого));
+    if (силы.size === 1 && !силы.has(null)) return варианты.map(в => голова + в + ч.slice(1).join(''));
+  }
+  const к = ключиСписка(ч);
+  return к && к.map(x => `${голова}:where(${x})${тело}`);
+}
+
+/** Весь файл. → { css, раскрыто: [селекторы, которые пришлось раскрыть] } */
+export function разложить(css) {
+  const раскрыто = [], стек = [];
+  let out = '', нач = 0, i = 0;
   while (i < css.length) {
     const c = css[i];
     if (c === '/' && css[i + 1] === '*') {
-      const к = css.indexOf('*/', i + 2);
-      const пусто = !css.slice(нач, i).trim();
+      const к = css.indexOf('*/', i + 2), пусто = !css.slice(нач, i).trim();
       i = к < 0 ? css.length : к + 2;
       // Комментарий перед правилом — не часть селектора.
-      if (пусто) нач = i;
+      if (пусто) { out += css.slice(нач, i); нач = i; }
       continue;
     }
-    if (c === '"' || c === "'") { const к = css.indexOf(c, i + 1); i = к < 0 ? css.length : к + 1; continue; }
+    if (c === '"' || c === "'") { i++; while (i < css.length && css[i] !== c) i += css[i] === '\\' ? 2 : 1; i++; continue; }
+    if (c === '\\') { i += 2; continue; }
+    if (c === '(') { i = послеСкобки(css, i); continue; }
     if (c === '{') {
-      const прелюдия = css.slice(нач, i);
-      const текст = прелюдия.trim();
-      const вКадрах = стек.includes('keyframes');
-      const at = текст.startsWith('@');
-      стек.push(at ? (/@(-\w+-)?keyframes/.test(текст) ? 'keyframes' : 'at') : 'rule');
-      if (!at && !вКадрах && текст.includes(':is(') && !прелюдия.includes('/*')) {
-        const ведущие = прелюдия.match(/^\s*/)[0];
-        const замыкающие = прелюдия.match(/\s*$/)[0] || ' ';
-        let менял = false;
-        const новые = поЗапятым(текст).flatMap(сел => { const р = раскрыть(сел); if (р) { менял = true; раскрыто++; return р; } return [сел.trim()]; });
-        if (менял) патчи.push([нач, i, ведущие + новые.join(', ') + замыкающие]);
+      const прелюдия = css.slice(нач, i), текст = прелюдия.trim();
+      const вид = !текст.startsWith('@') ? 'правило' : /^@(?:media|supports|container|layer|starting-style)\b/.test(текст) ? 'группа' : 'прочее';
+      let новая = прелюдия;
+      // Вложенные правила («& …») и кадры анимаций не трогаем.
+      if (вид === 'правило' && стек.every(в => в === 'группа') && !прелюдия.includes('/*')) {
+        const список = поЗапятым(текст).map(сел => { const р = раскрыть(сел); if (р) раскрыто.push(сел); return р; });
+        if (список.some(Boolean)) {
+          const новые = поЗапятым(текст).flatMap((сел, n) => список[n] || [сел]);
+          новая = прелюдия.match(/^\s*/)[0] + новые.join(', ') + (прелюдия.match(/\s*$/)[0] || ' ');
+        }
       }
-      нач = i + 1; i++; continue;
+      стек.push(вид);
+      out += новая + '{'; нач = ++i;
+      continue;
     }
-    if (c === '}') { стек.pop(); нач = i + 1; i++; continue; }
-    if (c === ';') { нач = i + 1; i++; continue; }
+    if (c === '}' || c === ';') { if (c === '}') стек.pop(); i++; out += css.slice(нач, i); нач = i; continue; }
     i++;
   }
-  let новый = css;
-  for (const [a, b, т] of патчи.sort((x, y) => y[0] - x[0])) новый = новый.slice(0, a) + т + новый.slice(b);
-  if (раскрыто) console.log(ф.padEnd(30), 'раскрыто:', String(раскрыто).padStart(4), ' размер', css.length, '→', новый.length);
-  всего += раскрыто;
-  if (писать && раскрыто) fs.writeFileSync(путь, новый);
+  return { css: out + css.slice(нач), раскрыто };
 }
-console.log('всего раскрыто:', всего, писать ? '(записано)' : '(пробный прогон; --write — записать)');
+
+/** Все файлы стилей HUD, пути от корня. */
+export function файлыСтилей(папка = path.join(КОРЕНЬ, 'css')) {
+  return fs.readdirSync(папка, { withFileTypes: true }).flatMap(э => (э.isDirectory() ? файлыСтилей(path.join(папка, э.name)) : э.name.endsWith('.css') ? [path.join(папка, э.name)] : [])).sort();
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const аргументы = process.argv.slice(2), писать = аргументы.includes('--write');
+  const свои = аргументы.filter(a => !a.startsWith('--')).map(a => path.resolve(a));
+  let всего = 0;
+  for (const ф of свои.length ? свои : файлыСтилей()) {
+    const было = fs.readFileSync(ф, 'utf8'), { css, раскрыто } = разложить(было);
+    if (!раскрыто.length) continue;
+    всего += раскрыто.length;
+    console.log(path.relative(КОРЕНЬ, ф).padEnd(34), 'раскрыто:', String(раскрыто.length).padStart(4), ' размер', было.length, '→', css.length);
+    if (писать) fs.writeFileSync(ф, css);
+  }
+  console.log('всего раскрыто:', всего, писать ? '(записано)' : '(пробный прогон; --write — записать)');
+}

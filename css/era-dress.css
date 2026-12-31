@@ -41,9 +41,9 @@
 .hud-ed.fx-hold { --ed-play: paused; }
 @media (hover: hover) and (pointer: fine) { .hud-ed:hover { --ed-play: running; } }
 .hud-ed * { text-shadow: none; }
-.hud-ed :is(p, ol, ul) { margin: 0; padding: 0; list-style: none; }
-.hud-ed :is(em, i) { font-style: normal; }
-.hud-ed :is(b, small, span, p) { min-width: 0; }
+.hud-ed p, .hud-ed ol, .hud-ed ul { margin: 0; padding: 0; list-style: none; }
+.hud-ed em, .hud-ed i { font-style: normal; }
+.hud-ed b, .hud-ed small, .hud-ed span, .hud-ed p { min-width: 0; }
 .hud-ed b { font-weight: 700; hyphenate-limit-chars: 12 4 4; }
 .hud-ed small { font-size: calc(13px * var(--hud-fs, 1)); line-height: 1.4; }
 .hud-ed .hud-v-ico { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -51,7 +51,7 @@
 .hud-ed .ed-pano { width: 100%; overflow: hidden; }
 .hud-ed .ed-stars { fill: #fff3d2; opacity: .75; }
 .hud-ed [data-wv] { cursor: pointer; }
-.hud-ed :is([data-wv], summary, .hud-ov-muffle):focus-visible { outline: 2px solid var(--ed-brass); outline-offset: 2px; }
+.hud-ed :where([data-wv]):is([data-wv], summary, .hud-ov-muffle):focus-visible, .hud-ed :where(summary):is([data-wv], summary, .hud-ov-muffle):focus-visible, .hud-ed :where(.hud-ov-muffle):is([data-wv], summary, .hud-ov-muffle):focus-visible { outline: 2px solid var(--ed-brass); outline-offset: 2px; }
 .hud-ed button { font: inherit; color: inherit; margin: 0; }
 .hud-ed :is(.kd, .line b) .hud-v-ico { align-self: flex-start; margin-top: .08em; }
 .hud-ed .hud-news-from { font-size: calc(13px * var(--hud-fs, 1)); margin: 6px 0 0; }
@@ -71,13 +71,13 @@
 
 /* Сцена под предметом (подмостки, звонница, голубятня) — цветное стекло, сквозь
    него видна карточка: тоньше текстовых дощечек, на светлых темах ещё светлее. */
-:is(.ed-booth, .ed-bell, .ed-pigeon) {
+.ed-booth, .ed-bell, .ed-pigeon {
   --ed-pane-a: calc(var(--ed-a) * .6);
   --ed-pane: color-mix(in srgb, color-mix(in srgb, #2a2d52 88%, var(--hud-accent, #c58a3c)) var(--ed-pane-a), transparent);
   --ed-pane-2: color-mix(in srgb, color-mix(in srgb, #171930 90%, var(--hud-accent, #c58a3c)) var(--ed-pane-a), transparent);
   --ed-shine: linear-gradient(112deg, #ffffff2e, #ffffff0d 24%, #0000 24.3% 58%, #ffffff12 58.3% 66%, #0000 66.3%);
 }
-:root:is(.hud-scheme-light, .hud-kinds-light) :is(.ed-booth, .ed-bell, .ed-pigeon) { --ed-pane-a: calc(var(--ed-a) * .34); }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-booth, :root:is(.hud-scheme-light, .hud-kinds-light) .ed-bell, :root:is(.hud-scheme-light, .hud-kinds-light) .ed-pigeon { --ed-pane-a: calc(var(--ed-a) * .34); }
 /* --- Балаган --------------------------------------------------------------- */
 .ed-booth .screen { position: relative; overflow: hidden; border-radius: 12px 12px 8px 8px; border: 1px solid var(--ed-edge); box-shadow: var(--ed-rim); backdrop-filter: var(--ed-blur);
   background: var(--ed-sheen), radial-gradient(70% 60% at 50% 56%, #ffb95a3d, #0000 75%), var(--ed-shine), linear-gradient(180deg, var(--ed-pane-2), var(--ed-pane)); }
@@ -285,7 +285,7 @@
 .hud-ed .ed-ov[open] .ed-chev { transform: translateY(4px) rotate(225deg); }
 .hud-ed .ed-ov .route { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .hud-ed .ed-ov :is(.route, .mark) i { color: color-mix(in srgb, currentColor 84%, var(--hud-grey, #8a8690)); }
-.hud-ed .ed-ov :is(.how, .route, .mark) { font-size: calc(14px * var(--hud-fs, 1)); }
+.hud-ed .ed-ov .how, .hud-ed .ed-ov .route, .hud-ed .ed-ov .mark { font-size: calc(14px * var(--hud-fs, 1)); }
 .hud-ed .ed-ov .lines { margin-top: 9px; font: 400 calc(18px * var(--hud-fs, 1))/1.5 var(--ed-hand); }
 .hud-ed .ed-ov .lines b { font: 700 calc(16px * var(--hud-fs, 1))/1.4 var(--ed-body); }
 .hud-ed .ed-ov .lines b::after { content: ':'; }
@@ -324,7 +324,7 @@
 .ed-cipher .wax { --ink: var(--hud-text-on-dark, #fbeed3); position: relative; z-index: 1; padding: 13px 16px 15px; color: var(--ink); border-radius: 7px; border: 1px solid #0007; background: radial-gradient(ellipse at 20% 0, #ffe9bd14, #0000 60%), var(--ed-wood-2); box-shadow: inset 0 2px 7px #000a, 0 1px 0 #ffffff24; }
 .ed-cipher .ed-ov .route { gap: 8px 22px; font-size: calc(13px * var(--hud-fs, 1)); }
 .ed-cipher .route span { padding-bottom: 3px; border-bottom: 1px solid var(--ed-edge); }
-.ed-cipher .route :is(i, b) { display: block; }
+.ed-cipher .route i, .ed-cipher .route b { display: block; }
 .ed-cipher .route i, .ed-cipher .mark i { color: var(--ed-brass); opacity: 1; }
 .ed-cipher .route b { font: 700 calc(19px * var(--hud-fs, 1))/1.2 var(--ed-head); }
 .ed-cipher .ed-ov .how { margin-top: 9px; font: italic 400 calc(15px * var(--hud-fs, 1))/1.45 var(--ed-body); color: var(--ed-soft); }
@@ -494,7 +494,7 @@
   .ed-pigeon .keys small { order: -1; flex: 1 0 100%; }
   /* Афишка в узкую полосу набрана по середине, как и положено афишке. */
   .ed-booth .rundown li { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4px 0; }
-  .ed-booth .rundown :is(em, li > div, .is-now .onair) { grid-column: 1; grid-row: auto; }
+  .ed-booth .rundown :where(em):is(em, li > div, .is-now .onair), .ed-booth .rundown :where(div):is(em, li > div, .is-now .onair), .ed-booth .rundown :where(.onair):is(em, li > div, .is-now .onair) { grid-column: 1; grid-row: auto; }
   .ed-booth .rundown .is-now .onair { grid-row: 2; }
   .ed-booth .rundown div > b { text-align: center; text-wrap: balance; margin-bottom: 4px; }
   .ed-booth .lower .tag { gap: 6px; }
@@ -539,7 +539,7 @@
   .hud-ed *, .hud-ed *::before, .hud-ed *::after { animation: none; transition: none; }
 }
 /* Тёмные доски на светлой теме: блик слабый, белая дымка топила светлые буквы (список — в themes.css). */
-:root.hud-scheme-light :is(.ed-booth .lower, .ed-spy .cover) { --ed-sheen: var(--glass-sheen, none), linear-gradient(158deg, rgba(255, 244, 222, .1), transparent 45%); }
+:root.hud-scheme-light :where(.lower):is(.ed-booth .lower, .ed-spy .cover), :root.hud-scheme-light :where(.cover):is(.ed-booth .lower, .ed-spy .cover) { --ed-sheen: var(--glass-sheen, none), linear-gradient(158deg, rgba(255, 244, 222, .1), transparent 45%); }
 
 /* ── Светлые темы: доски, камень и небо — светлое стекло с тёмными буквами ────────
    Прозрачность та же, что на тёмных. Рисунки (диск, щиты, огонь, избы) — со своими
@@ -559,7 +559,7 @@
 }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-ed .ed-esc { --ed-brass: #e0b464; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .hud-ed.ed-fair { --ed-a: var(--mv-dark-alpha, 86%); }
-:root:is(.hud-scheme-light, .hud-kinds-light) :is(.ed-cipher, .ed-booth .lower) { --ed-brass: color-mix(in srgb, var(--hud-accent) 16%, #6b3f0c); }
+:root:is(.hud-scheme-light, .hud-kinds-light) :where(.ed-cipher):is(.ed-cipher, .ed-booth .lower), :root:is(.hud-scheme-light, .hud-kinds-light) :where(.lower):is(.ed-cipher, .ed-booth .lower) { --ed-brass: color-mix(in srgb, var(--hud-accent) 16%, #6b3f0c); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .ed-booth .lower { box-shadow: 0 4px 10px -4px #6b456066; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .ed-spy .cover { --ed-lit: #fbf0da; --ed-soft: #e6d6b6; --ed-brass: #f0cd86; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .ed-cipher .ed-ov .where { color: var(--ed-ink); }
@@ -575,5 +575,5 @@
 :root:is(.hud-scheme-light, .hud-kinds-light) .ed-steam .is-letter .paper { background: linear-gradient(180deg, #6b45603d, #0000 12px), var(--leaf); box-shadow: -6px 0 0 var(--env), 6px 0 0 var(--env); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .ed-booth .lower b { color: var(--ed-ink); }
 :root:is(.hud-scheme-light, .hud-kinds-light) .ed-steam .is-letter > summary > .kind { color: #5a2c0a; }
-:root:is(.hud-scheme-light, .hud-kinds-light) .ed-steam .is-letter > summary > :is(.wseal, .seal), :root:is(.hud-scheme-light, .hud-kinds-light) .ed-steam .wseal i { color: #ffeedd; }
+:root:is(.hud-scheme-light, .hud-kinds-light) .ed-steam .is-letter > summary > .wseal, :root:is(.hud-scheme-light, .hud-kinds-light) .ed-steam .is-letter > summary > .seal, :root:is(.hud-scheme-light, .hud-kinds-light) .ed-steam .wseal i { color: #ffeedd; }
 :root:is(.hud-scheme-light, .hud-kinds-light) .ed-booth .lower { background: radial-gradient(circle at 12px 50%, #f5d27a 0 2px, #6b4513 2.5px 3.5px, #0000 4px), radial-gradient(circle at calc(100% - 12px) 50%, #f5d27a 0 2px, #6b4513 2.5px 3.5px, #0000 4px), var(--ed-sheen), repeating-linear-gradient(1.5deg, #0000 0 8px, #6b45130f 9px 10px), var(--ed-wood); }

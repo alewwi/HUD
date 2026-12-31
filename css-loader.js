@@ -18,8 +18,8 @@
 //
 // Стенды (tests/tools) подключают всё разом через css/all.css.
 
-import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.38';
-import { естьПодМагию } from './era.js?v=23.91.38';
+import { settings, лёгкийВид, безЭффектов } from './settings.js?v=23.91.39';
+import { естьПодМагию } from './era.js?v=23.91.39';
 
 const ВЕРСИЯ = (() => { try { return new URL(import.meta.url).search; } catch (_) { return ''; } })();
 const МЕТКА = 'data-hud-css';
@@ -108,6 +108,8 @@ export const ЧАСТИ = [
   ['fonts-own'],
   // Колонки широкой карточки на ПК (wide-layout.js).
   ['wide'],
+  // Прищепки на плашках (block-pins.js).
+  ['block-pins'],
   // Платформа: color-scheme, accent-color, вырез экрана, движение в ::before/::after.
   ['platform'],
 ];
